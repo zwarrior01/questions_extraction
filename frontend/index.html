@@ -595,73 +595,198 @@
 
             <!-- TAB 4: ANALYTICS DASHBOARD -->
             <section id="analytics-tab" class="tab-content">
-                <div class="analytics-stat-grid" id="analytics-stat-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon" style="--stat-color: #6366F1;"><i class="fa-solid fa-bolt"></i></div>
-                        <div class="stat-body">
-                            <div class="stat-value" id="stat-total-calls">—</div>
-                            <div class="stat-label">Total API Calls</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="--stat-color: #10B981;"><i class="fa-solid fa-coins"></i></div>
-                        <div class="stat-body">
-                            <div class="stat-value" id="stat-total-tokens">—</div>
-                            <div class="stat-label">Total Tokens Used</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="--stat-color: #F59E0B;"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-                        <div class="stat-body">
-                            <div class="stat-value" id="stat-prompt-tokens">—</div>
-                            <div class="stat-label">Total Prompt Tokens</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="--stat-color: #06B6D4;"><i class="fa-solid fa-reply"></i></div>
-                        <div class="stat-body">
-                            <div class="stat-value" id="stat-output-tokens">—</div>
-                            <div class="stat-label">Total Output Tokens</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="--stat-color: #EC4899;"><i class="fa-solid fa-chart-bar"></i></div>
-                        <div class="stat-body">
-                            <div class="stat-value" id="stat-avg-tokens">—</div>
-                            <div class="stat-label">Avg Tokens / Call</div>
-                        </div>
-                    </div>
-                </div>
+<!-- Top KPI stat cards -->
+<div class="analytics-stat-grid" id="analytics-stat-grid">
+    <div class="stat-card" style="--stat-color:#6366F1;">
+        <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="stat-body">
+            <div class="stat-value" id="stat-total-calls">—</div>
+            <div class="stat-label">Total API Calls</div>
+        </div>
+    </div>
+    <div class="stat-card" style="--stat-color:#10B981;">
+        <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+        <div class="stat-body">
+            <div class="stat-value" id="stat-total-tokens">—</div>
+            <div class="stat-label">Total Tokens Used</div>
+        </div>
+    </div>
+    <div class="stat-card" style="--stat-color:#818CF8;">
+        <div class="stat-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        <div class="stat-body">
+            <div class="stat-value" id="stat-prompt-tokens">—</div>
+            <div class="stat-label">Prompt Tokens</div>
+        </div>
+    </div>
+    <div class="stat-card" style="--stat-color:#22D3EE;">
+        <div class="stat-icon"><i class="fa-solid fa-reply"></i></div>
+        <div class="stat-body">
+            <div class="stat-value" id="stat-output-tokens">—</div>
+            <div class="stat-label">Output Tokens</div>
+        </div>
+    </div>
+    <div class="stat-card" style="--stat-color:#EC4899;">
+        <div class="stat-icon"><i class="fa-solid fa-chart-bar"></i></div>
+        <div class="stat-body">
+            <div class="stat-value" id="stat-avg-tokens">—</div>
+            <div class="stat-label">Avg / Call</div>
+        </div>
+    </div>
+</div>
 
-                <div class="card glass-card" style="margin-bottom: 20px;">
-                    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3><i class="fa-solid fa-chart-bar"></i> Token Usage Per Call</h3>
-                        <button class="btn btn-outline btn-sm" id="refresh-analytics-btn"><i class="fa-solid fa-rotate"></i> Refresh</button>
-                    </div>
-                    <div class="token-bar-chart" id="token-bar-chart">
-                        <div class="chart-empty"><i class="fa-solid fa-chart-column"></i><p>No data yet.</p></div>
-                    </div>
-                </div>
+<!-- Row 2: Filter Bar -->
+<div class="card glass-card" style="margin-bottom: 20px;">
+    <div class="analytics-filter-bar">
+        <i class="fa-solid fa-sliders" style="color:var(--text-muted); font-size:12px;"></i>
+        <input type="date" id="analytics-date-from" title="From date">
+        <span style="color:var(--text-muted); font-size:11px; flex-shrink:0;">→</span>
+        <input type="date" id="analytics-date-to" title="To date">
+        <div class="analytics-filter-sep"></div>
+        <select id="analytics-filter-model"><option value="">All Models</option></select>
+        <select id="analytics-filter-action"><option value="">All Actions</option></select>
+        <div class="analytics-filter-sep"></div>
+        <div class="analytics-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="analytics-search" placeholder="Search...">
+        </div>
+        <button class="btn btn-outline btn-sm" id="analytics-apply-filter"><i class="fa-solid fa-filter"></i> Filter</button>
+        <button class="btn btn-outline btn-sm" id="analytics-clear-filter"><i class="fa-solid fa-xmark"></i></button>
+        <div style="flex:1;"></div>
+        <button class="btn btn-outline btn-sm" id="refresh-analytics-btn"><i class="fa-solid fa-rotate"></i></button>
+        <button class="btn btn-outline btn-sm" id="export-tokens-analytics-btn"><i class="fa-solid fa-file-csv"></i> CSV</button>
+    </div>
+</div>
 
-                <div class="card glass-card">
-                    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3><i class="fa-solid fa-table"></i> Detailed Token Log</h3>
-                        <button class="btn btn-outline btn-sm" id="export-tokens-analytics-btn"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+<!-- Row 3: Grid of 3 blocks -->
+<div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:16px; margin-bottom:20px; align-items:stretch;">
+    <!-- Block 1: Breakdown by Model -->
+    <div class="card glass-card" style="display:flex; flex-direction:column;">
+        <div class="card-header" style="padding-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:13px; margin:0;"><i class="fa-solid fa-robot"></i> Breakdown by Model</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--text-muted); font-size:11px;"><i class="fa-solid fa-clock"></i> <span id="model-breakdown-time">00:00</span></span>
+                <div class="analytics-search-wrap" style="width:120px;">
+                    <i class="fa-solid fa-magnifying-glass" style="font-size:10px;"></i>
+                    <input type="text" id="model-breakdown-search" placeholder="Search..." style="padding:4px 8px 4px 24px; font-size:11px; height:24px;">
+                </div>
+            </div>
+        </div>
+        <div class="analytics-table-wrap" style="flex:1; overflow-y:auto; border-radius:0 0 var(--radius-md) var(--radius-md);">
+            <table class="analytics-table" id="model-breakdown-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;">Model Name</th>
+                        <th style="text-align:right;">Calls</th>
+                        <th style="text-align:right;">Total Tokens</th>
+                        <th style="text-align:right; color:#818CF8;">↑ Prompt</th>
+                        <th style="text-align:right; color:#22D3EE;">↓ Output</th>
+                    </tr>
+                </thead>
+                <tbody id="model-breakdown-table-body">
+                    <tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">No data yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Block 2: Token Split -->
+    <div class="card glass-card">
+        <div class="card-header" style="padding-bottom:12px;">
+            <h3 style="font-size:13px; margin:0;"><i class="fa-solid fa-circle-half-stroke"></i> Token Split</h3>
+        </div>
+        <div class="analytics-donut-wrap" id="analytics-donut-wrap" style="display:flex; flex-direction:row; align-items:center; gap:16px; padding:0 12px 12px;">
+            <svg class="analytics-donut-svg" width="110" height="110" viewBox="0 0 110 110" id="donut-svg" style="flex-shrink:0;">
+                <circle cx="55" cy="55" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+                <circle cx="55" cy="55" r="40" fill="none" stroke="#4F46E5" stroke-width="14"
+                    stroke-dasharray="251.2" stroke-dashoffset="0"
+                    stroke-linecap="round" transform="rotate(-90 55 55)"
+                    id="donut-prompt-arc" style="transition:stroke-dashoffset 0.8s cubic-bezier(.22,1,.36,1);"/>
+                <circle cx="55" cy="55" r="40" fill="none" stroke="#0891B2" stroke-width="14"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2"
+                    stroke-linecap="round" transform="rotate(-90 55 55)"
+                    id="donut-output-arc" style="transition:stroke-dashoffset 0.8s cubic-bezier(.22,1,.36,1);"/>
+                <text x="55" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#F9FAFB" id="donut-pct-label">—</text>
+                <text x="55" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#9CA3AF">prompt</text>
+            </svg>
+            <div class="donut-legend" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                <div class="donut-legend-item" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="donut-legend-label" style="font-size:12px; color:var(--text-color);">Prompt</span>
                     </div>
-                    <div class="analytics-table-wrap">
-                        <table class="analytics-table" id="analytics-table">
-                            <thead>
-                                <tr>
-                                    <th>#</th><th>Timestamp</th><th>Action</th><th>Model</th>
-                                    <th>Pages</th><th>Prompt Tokens</th><th>Output Tokens</th><th>Total Tokens</th><th>Cost Bar</th>
-                                </tr>
-                            </thead>
-                            <tbody id="analytics-table-body">
-                                <tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:32px;">No data yet.</td></tr>
-                            </tbody>
-                        </table>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="donut-legend-val" id="donut-prompt-val" style="font-family:JetBrains Mono,monospace; font-size:12px;">—</span>
+                        <span id="donut-prompt-badge" style="font-size:10px; background:rgba(79,70,229,0.2); color:#818CF8; padding:2px 6px; border-radius:10px;">[-]</span>
                     </div>
                 </div>
+                <div class="donut-legend-item" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="donut-legend-label" style="font-size:12px; color:var(--text-color);">Output</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="donut-legend-val" id="donut-output-val" style="font-family:JetBrains Mono,monospace; font-size:12px;">—</span>
+                        <span id="donut-output-badge" style="font-size:10px; background:rgba(8,145,178,0.2); color:#22D3EE; padding:2px 6px; border-radius:10px;">[-]</span>
+                    </div>
+                </div>
+                <div style="height:1px; background:var(--border-color); margin:4px 0 8px;"></div>
+                <div class="donut-legend-item" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="donut-legend-label" style="font-size:12px; color:var(--text-color); font-weight:600;">Total</span>
+                    <span class="donut-legend-val" id="donut-total-val" style="font-family:JetBrains Mono,monospace; font-size:16px; font-weight:700;">—</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Block 3: Daily Token Usage -->
+    <div class="card glass-card" id="daily-chart-card" style="display:flex; flex-direction:column; position:relative;">
+        <div id="chart-global-tooltip" class="chart-tooltip" style="display:none; position:absolute; pointer-events:none; z-index:1000; opacity:0; transition:opacity 0.15s;"></div>
+        <div class="card-header" style="padding-bottom:8px;">
+            <h3 style="font-size:13px; margin:0;">Daily Token Usage</h3>
+        </div>
+        <div style="padding:0 16px; flex:1; display:flex; flex-direction:column;">
+            <div class="token-bar-chart" id="token-bar-chart" style="flex:1; min-height:100px; border-top:none; padding:0;">
+                <div class="chart-empty"><i class="fa-solid fa-chart-column"></i><p>No data yet.</p></div>
+            </div>
+            <div style="display:flex; gap:16px; padding:12px 0 8px; border-top:1px solid var(--border-color); justify-content:center;">
+                <span style="font-size:10px; color:var(--text-muted); display:flex; align-items:center; gap:5px;">
+                    <span style="display:inline-block;width:10px;height:10px;background:linear-gradient(to top,#4F46E5,#818CF8);border-radius:2px;"></span>Prompt
+                </span>
+                <span style="font-size:10px; color:var(--text-muted); display:flex; align-items:center; gap:5px;">
+                    <span style="display:inline-block;width:10px;height:10px;background:linear-gradient(to top,#0891B2,#22D3EE);border-radius:2px;"></span>Output
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Log -->
+<div class="card glass-card">
+
+    <!-- Table Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 20px 8px;">
+        <div class="analytics-section-title" style="flex:1;">Detailed Log <span id="analytics-row-count" style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;"></span></div>
+    </div>
+
+    <div class="analytics-table-wrap">
+        <table class="analytics-table" id="analytics-table">
+            <thead>
+                <tr>
+                    <th>#</th><th>Date</th><th>Time</th><th>Action</th><th>Model</th>
+                    <th>Pages</th><th style="color:#818CF8;">Prompt ↑</th><th style="color:#22D3EE;">Output ↓</th><th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="analytics-table-body">
+                <tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:40px;">No data yet.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="analytics-pagination">
+        <button class="btn btn-outline btn-sm" id="analytics-prev-btn" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
+        <span class="analytics-page-info" id="analytics-page-info">—</span>
+        <button class="btn btn-outline btn-sm" id="analytics-next-btn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+</div>
             </section>
         </main>
     </div>

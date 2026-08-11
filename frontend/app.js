@@ -1719,11 +1719,23 @@ function renderMathExpressions() {
 // ================================================
 // ANALYTICS DASHBOARD
 // ================================================
+let _analyticsAllRows = [];   // full dataset
+let _analyticsFiltered = [];  // after filters applied
+let _analyticsPage = 1;
+const ANALYTICS_PAGE_SIZE = 25;
+
 async function loadAnalytics() {
     try {
         const res = await fetch('/api/token-log/json');
         const data = await res.json();
-        if (res.ok && data.status === 'success') renderAnalytics(data);
+        if (res.ok && data.status === 'success') {
+            _analyticsAllRows = data.rows || [];
+            _analyticsFiltered = [..._analyticsAllRows];
+            _analyticsPage = 1;
+            renderAnalytics(data);
+            populateAnalyticsFilterOptions(_analyticsAllRows);
+            wireAnalyticsControls();
+        }
     } catch (err) { console.error('Analytics load error:', err); }
 }
 
@@ -1733,77 +1745,308 @@ function formatNumber(n) {
     return String(n);
 }
 
-function renderAnalytics(data) {
-    document.getElementById('stat-total-calls').textContent = formatNumber(data.total_calls || 0);
-    document.getElementById('stat-total-tokens').textContent = formatNumber(data.total_tokens || 0);
-    document.getElementById('stat-prompt-tokens').textContent = formatNumber(data.total_prompt_tokens || 0);
-    document.getElementById('stat-output-tokens').textContent = formatNumber(data.total_output_tokens || 0);
-    document.getElementById('stat-avg-tokens').textContent = formatNumber(data.avg_tokens_per_call || 0);
-    renderTokenBarChart(data.rows || []);
-    renderAnalyticsTable(data.rows || [], data.total_tokens || 1);
+function animateCounter(el, target) {
+    const duration = 600;
+    const start = performance.now();
+    const isLarge = target >= 1000;
+    function step(now) {
+        const elapsed = Math.min(now - start, duration);
+        const progress = 1 - Math.pow(1 - elapsed / duration, 3); // ease-out cubic
+        const current = Math.round(progress * target);
+        el.textContent = formatNumber(current);
+        if (elapsed < duration) requestAnimationFrame(step);
+        else el.textContent = formatNumber(target);
+    }
+    requestAnimationFrame(step);
 }
 
-function renderTokenBarChart(rows) {
+function renderDonut(promptTokens, outputTokens) {
+    const total = promptTokens + outputTokens;
+    if (total === 0) return;
+    const CIRC = 251.2; // 2 * pi * 40
+    const promptFrac = promptTokens / total;
+    const promptDash = promptFrac * CIRC;
+    const outputOffset = CIRC - promptDash;
+
+    const promptArc = document.getElementById('donut-prompt-arc');
+    const outputArc = document.getElementById('donut-output-arc');
+    const pctLabel  = document.getElementById('donut-pct-label');
+
+    if (promptArc)  promptArc.setAttribute('stroke-dashoffset', String(CIRC - promptDash));
+    if (outputArc)  { outputArc.setAttribute('stroke-dashoffset', String(outputOffset)); outputArc.setAttribute('stroke-dasharray', String(CIRC)); }
+    
+    const pFrac = Math.round(promptFrac * 100);
+    if (pctLabel)   pctLabel.textContent = pFrac + '%';
+
+    const pv = document.getElementById('donut-prompt-val');
+    const ov = document.getElementById('donut-output-val');
+    const tv = document.getElementById('donut-total-val');
+    if (pv) pv.textContent = formatNumber(promptTokens);
+    if (ov) ov.textContent = formatNumber(outputTokens);
+    if (tv) tv.textContent = formatNumber(total);
+
+    const pBadge = document.getElementById('donut-prompt-badge');
+    const oBadge = document.getElementById('donut-output-badge');
+    if (pBadge) pBadge.textContent = `[${pFrac}%]`;
+    if (oBadge) oBadge.textContent = `[${100 - pFrac}%]`;
+}
+
+function renderAnalytics(data) {
+    const fields = [
+        ['stat-total-calls',   data.total_calls           || 0],
+        ['stat-total-tokens',  data.total_tokens          || 0],
+        ['stat-prompt-tokens', data.total_prompt_tokens   || 0],
+        ['stat-output-tokens', data.total_output_tokens   || 0],
+        ['stat-avg-tokens',    data.avg_tokens_per_call   || 0],
+    ];
+    fields.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) animateCounter(el, val);
+    });
+    renderDonut(data.total_prompt_tokens || 0, data.total_output_tokens || 0);
+    renderModelBreakdown(_analyticsAllRows);
+    renderDailyChart(_analyticsAllRows);
+    renderAnalyticsTable(_analyticsFiltered, _analyticsPage);
+}
+
+function populateAnalyticsFilterOptions(rows) {
+    const models = [...new Set(rows.map(r => r.Model_Name).filter(Boolean))].sort();
+    const actions = [...new Set(rows.map(r => r.Action).filter(Boolean))].sort();
+    const mSel = document.getElementById('analytics-filter-model');
+    const aSel = document.getElementById('analytics-filter-action');
+    mSel.innerHTML = '<option value="">All Models</option>' + models.map(m => `<option value="${m}">${m}</option>`).join('');
+    aSel.innerHTML = '<option value="">All Actions</option>' + actions.map(a => `<option value="${a}">${escapeHTML(a)}</option>`).join('');
+}
+
+function wireAnalyticsControls() {
+    document.getElementById('analytics-apply-filter')?.addEventListener('click', applyAnalyticsFilter);
+    document.getElementById('analytics-clear-filter')?.addEventListener('click', clearAnalyticsFilter);
+    document.getElementById('analytics-search')?.addEventListener('input', applyAnalyticsFilter);
+    document.getElementById('analytics-prev-btn')?.addEventListener('click', () => {
+        if (_analyticsPage > 1) { _analyticsPage--; renderAnalyticsTable(_analyticsFiltered, _analyticsPage); }
+    });
+    document.getElementById('analytics-next-btn')?.addEventListener('click', () => {
+        const maxPage = Math.ceil(_analyticsFiltered.length / ANALYTICS_PAGE_SIZE);
+        if (_analyticsPage < maxPage) { _analyticsPage++; renderAnalyticsTable(_analyticsFiltered, _analyticsPage); }
+    });
+    document.getElementById('model-breakdown-search')?.addEventListener('input', () => {
+        renderModelBreakdown(_analyticsFiltered || _analyticsAllRows);
+    });
+}
+
+function applyAnalyticsFilter() {
+    const dateFrom = document.getElementById('analytics-date-from')?.value || '';
+    const dateTo = document.getElementById('analytics-date-to')?.value || '';
+    const model = document.getElementById('analytics-filter-model')?.value || '';
+    const action = document.getElementById('analytics-filter-action')?.value || '';
+    const search = (document.getElementById('analytics-search')?.value || '').toLowerCase();
+
+    _analyticsFiltered = _analyticsAllRows.filter(row => {
+        const ts = (row.Timestamp || '').split(' ')[0]; // date part
+        if (dateFrom && ts < dateFrom) return false;
+        if (dateTo && ts > dateTo) return false;
+        if (model && row.Model_Name !== model) return false;
+        if (action && row.Action !== action) return false;
+        if (search) {
+            const combined = `${row.Action} ${row.Model_Name}`.toLowerCase();
+            if (!combined.includes(search)) return false;
+        }
+        return true;
+    });
+    _analyticsPage = 1;
+    renderDailyChart(_analyticsFiltered);
+    renderAnalyticsTable(_analyticsFiltered, _analyticsPage);
+}
+
+function clearAnalyticsFilter() {
+    document.getElementById('analytics-date-from').value = '';
+    document.getElementById('analytics-date-to').value = '';
+    document.getElementById('analytics-filter-model').value = '';
+    document.getElementById('analytics-filter-action').value = '';
+    document.getElementById('analytics-search').value = '';
+    _analyticsFiltered = [..._analyticsAllRows];
+    _analyticsPage = 1;
+    renderDailyChart(_analyticsFiltered);
+    renderAnalyticsTable(_analyticsFiltered, _analyticsPage);
+}
+
+function renderModelBreakdown(rows) {
+    const tbody = document.getElementById('model-breakdown-table-body');
+    if (!tbody) return;
+    const searchVal = (document.getElementById('model-breakdown-search')?.value || '').toLowerCase();
+    
+    if (!rows || rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">No data yet.</td></tr>';
+        return;
+    }
+
+    const byModel = {};
+    rows.forEach(row => {
+        const m = row.Model_Name || 'Unknown';
+        if (searchVal && !m.toLowerCase().includes(searchVal)) return;
+
+        if (!byModel[m]) byModel[m] = { calls: 0, prompt: 0, output: 0, total: 0 };
+        byModel[m].calls++;
+        byModel[m].prompt += row.Prompt_Tokens || 0;
+        byModel[m].output += row.Output_Tokens || 0;
+        byModel[m].total  += row.Total_Tokens  || 0;
+    });
+
+    const entries = Object.entries(byModel);
+    if (entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">No matching models.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = entries.map(([model, stats]) => {
+        return `
+        <tr>
+            <td style="text-align:left;">${escapeHTML(model)}</td>
+            <td style="text-align:right;">${stats.calls}</td>
+            <td style="text-align:right; font-weight:600;">${formatNumber(stats.total)}</td>
+            <td style="text-align:right; color:#818CF8;">↑ ${formatNumber(stats.prompt)}</td>
+            <td style="text-align:right; color:#22D3EE;">↓ ${formatNumber(stats.output)}</td>
+        </tr>`;
+    }).join('');
+}
+
+function renderDailyChart(rows) {
     const chartEl = document.getElementById('token-bar-chart');
     chartEl.innerHTML = '';
+    // Reset global tooltip state
+    const globalTooltip = document.getElementById('chart-global-tooltip');
+    if (globalTooltip) {
+        globalTooltip.style.display = 'none';
+        globalTooltip.style.opacity = '0';
+    }
+
     if (!rows || rows.length === 0) {
         chartEl.innerHTML = '<div class="chart-empty"><i class="fa-solid fa-chart-column"></i><p>No data yet.</p></div>';
         return;
     }
-    const maxTotal = Math.max(...rows.map(r => r.Total_Tokens || 0), 1);
-    const MAX_HEIGHT = 100;
-    rows.forEach((row, idx) => {
-        const promptH = Math.max(2, Math.round(((row.Prompt_Tokens || 0) / maxTotal) * MAX_HEIGHT));
-        const outputH = Math.max(2, Math.round(((row.Output_Tokens || 0) / maxTotal) * MAX_HEIGHT));
-        const time = (row.Timestamp || '').split(' ')[1] || `#${idx+1}`;
+    // Group by date (YYYY-MM-DD)
+    const byDay = {};
+    rows.forEach(row => {
+        const day = (row.Timestamp || '').split(' ')[0] || 'Unknown';
+        if (!byDay[day]) byDay[day] = { prompt: 0, output: 0, total: 0 };
+        byDay[day].prompt += row.Prompt_Tokens || 0;
+        byDay[day].output += row.Output_Tokens || 0;
+        byDay[day].total += row.Total_Tokens || 0;
+    });
+    const days = Object.keys(byDay).sort();
+    const maxTotal = Math.max(...days.map(d => byDay[d].total), 1);
+    const MAX_HEIGHT = 110;
+    days.forEach(day => {
+        const d = byDay[day];
+        const promptH = Math.max(2, Math.round((d.prompt / maxTotal) * MAX_HEIGHT));
+        const outputH = Math.max(2, Math.round((d.output / maxTotal) * MAX_HEIGHT));
+        // Short label: show month-day only
+        const parts = day.split('-');
+        const label = parts.length === 3 ? `${parts[1]}/${parts[2]}` : day;
         const group = document.createElement('div');
         group.className = 'chart-bar-group';
         group.innerHTML = `
             <div class="chart-bar-stack">
-                <div class="chart-tooltip">
-                    <strong>${row.Action || ''}</strong><br>
-                    Model: ${row.Model_Name || ''}<br>
-                    Prompt: ${(row.Prompt_Tokens||0).toLocaleString()}<br>
-                    Output: ${(row.Output_Tokens||0).toLocaleString()}<br>
-                    Total: ${(row.Total_Tokens||0).toLocaleString()}
-                </div>
                 <div class="chart-bar-prompt" style="height:${promptH}px;"></div>
                 <div class="chart-bar-output" style="height:${outputH}px;"></div>
             </div>
-            <div class="chart-bar-label" title="${time}">${time}</div>
+            <div class="chart-bar-label" title="${day}">${label}</div>
         `;
+
+        // Tooltip dynamic hovering event listeners to avoid clipping
+        const stackEl = group.querySelector('.chart-bar-stack');
+        group.addEventListener('mouseenter', () => {
+            const tooltip = document.getElementById('chart-global-tooltip');
+            const card = document.getElementById('daily-chart-card');
+            if (!tooltip || !card) return;
+
+            tooltip.innerHTML = `
+                <strong>${day}</strong><br>
+                Prompt: ${d.prompt.toLocaleString()}<br>
+                Output: ${d.output.toLocaleString()}<br>
+                Total: ${d.total.toLocaleString()}
+            `;
+            tooltip.style.display = 'block';
+
+            // Calculate exact position relative to the daily chart card container
+            const cardRect = card.getBoundingClientRect();
+            const stackRect = stackEl.getBoundingClientRect();
+
+            const leftOffset = (stackRect.left - cardRect.left) + (stackRect.width / 2);
+            const topOffset = (stackRect.top - cardRect.top) - 8;
+
+            tooltip.style.left = `${leftOffset}px`;
+            tooltip.style.top = `${topOffset}px`;
+            tooltip.style.transform = 'translate(-50%, -100%)';
+            tooltip.style.opacity = '1';
+        });
+
+        group.addEventListener('mouseleave', () => {
+            const tooltip = document.getElementById('chart-global-tooltip');
+            if (tooltip) {
+                tooltip.style.opacity = '0';
+                tooltip.style.display = 'none';
+            }
+        });
+
         chartEl.appendChild(group);
     });
 }
 
-function renderAnalyticsTable(rows, maxTotal) {
+function renderAnalyticsTable(rows, page) {
     const tbody = document.getElementById('analytics-table-body');
     tbody.innerHTML = '';
-    if (!rows || rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:32px;">No data yet.</td></tr>';
+
+    const total = rows.length;
+    const maxPage = Math.max(1, Math.ceil(total / ANALYTICS_PAGE_SIZE));
+    const curPage = Math.min(page, maxPage);
+    const start = (curPage - 1) * ANALYTICS_PAGE_SIZE;
+    const end = Math.min(start + ANALYTICS_PAGE_SIZE, total);
+    const pageRows = rows.slice(start, end);
+
+    // Update row count label
+    const countLabel = document.getElementById('analytics-row-count');
+    if (countLabel) countLabel.textContent = total > 0 ? `(${total.toLocaleString()} rows)` : '';
+
+    // Update pagination
+    const pageInfo = document.getElementById('analytics-page-info');
+    if (pageInfo) pageInfo.textContent = total > 0 ? `Page ${curPage} of ${maxPage}` : '—';
+    const prevBtn = document.getElementById('analytics-prev-btn');
+    const nextBtn = document.getElementById('analytics-next-btn');
+    if (prevBtn) prevBtn.disabled = curPage <= 1;
+    if (nextBtn) nextBtn.disabled = curPage >= maxPage;
+
+    if (!pageRows || pageRows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:32px;">No matching records.</td></tr>';
         return;
     }
-    rows.forEach((row, idx) => {
+
+    pageRows.forEach((row, idx) => {
+        const absIdx = start + idx + 1;
+        const ts = (row.Timestamp || '').split(' ');
+        const dateStr = ts[0] || '—';
+        const timeStr = ts[1] ? ts[1].substring(0, 5) : '—'; // HH:MM only
         const actionLower = (row.Action || '').toLowerCase();
         let pillClass = 'extraction';
         if (actionLower.includes('key')) pillClass = 'key';
-        if (actionLower.includes('retry')) pillClass = 'retry';
-        const pct = Math.min(100, Math.round(((row.Total_Tokens || 0) / maxTotal) * 100));
+        if (actionLower.includes('crop')) pillClass = 'retry';
+        if (actionLower.includes('fix')) pillClass = 'retry';
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td class="mono">${idx+1}</td>
-            <td class="mono">${row.Timestamp || '—'}</td>
-            <td><span class="action-pill ${pillClass}">${row.Action || '?'}</span></td>
-            <td style="font-size:12px;">${row.Model_Name || '—'}</td>
+            <td class="mono" style="color:var(--text-muted);">${absIdx}</td>
+            <td class="mono" style="font-size:11px;">${dateStr}</td>
+            <td class="mono" style="font-size:11px; color:var(--text-muted);">${timeStr}</td>
+            <td><span class="action-pill ${pillClass}">${escapeHTML(row.Action || '?')}</span></td>
+            <td style="font-size:11px; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHTML(row.Model_Name || '')}">${escapeHTML(row.Model_Name || '—')}</td>
             <td class="num">${row.Items_Count || 0}</td>
-            <td class="num" style="color:#818CF8;">${(row.Prompt_Tokens||0).toLocaleString()}</td>
-            <td class="num" style="color:#22D3EE;">${(row.Output_Tokens||0).toLocaleString()}</td>
-            <td class="num" style="font-weight:600;">${(row.Total_Tokens||0).toLocaleString()}</td>
-            <td><div class="token-mini-bar"><div class="token-mini-bar-fill" style="width:${pct}%"></div></div></td>
+            <td class="num" style="color:#818CF8;">${(row.Prompt_Tokens || 0).toLocaleString()}</td>
+            <td class="num" style="color:#22D3EE;">${(row.Output_Tokens || 0).toLocaleString()}</td>
+            <td class="num" style="font-weight:600;">${(row.Total_Tokens || 0).toLocaleString()}</td>
         `;
         tbody.appendChild(tr);
     });
 }
+
 
 // ================================================
 // THEME TOGGLE
