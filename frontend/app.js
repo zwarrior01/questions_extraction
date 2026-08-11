@@ -1,0 +1,2093 @@
+// Q-Extract AI — HITL Wizard Frontend Logic
+
+// ================================================
+// GLOBAL STATE
+// ================================================
+const wizard = {
+    step: 1,
+    questionFiles: [],      // File[] — original uploaded files
+    keyFiles: [],           // File[] — key images (multiple)
+    keyText: '',
+    paperTitle: '',
+    subject: '',
+    modelName: 'muse-spark-1.2-contributor',
+    sections: [],           // [{name, question_count}]
+    pageOrder: [],          // [0, 1, 2...] — indices into questionFiles, in extraction order
+    keyOrder: [],           // [0, 1, 2...] — indices into keyFiles, in extraction order
+    confirmedKeyMap: {},    // {"1":"A","2":"C",...} — confirmed after Step 3
+    allCollectedQuestions: [], // All questions from all pages combined
+    currentPageIdx: 0,     // 0-based index into pageOrder array
+    currentPageQuestions: [], // questions for the page currently being reviewed
+    excludedKeys: new Set(), // Set of Q# strings that are excluded
+    currentPageRawResponse: '', // Raw LLM response text for current page (for debugging)
+};
+
+let currentExtractedQuestions = []; // for Review tab compatibility
+let savedDbQuestions = [];
+
+// ================================================
+// INIT
+// ================================================
+document.addEventListener('DOMContentLoaded', () => {
+    initNavigation();
+    initApiKeyHandler();
+    initDropzones();
+    initWizardStep1();
+    initModal();
+    initThemeToggle();
+    loadDbQuestions();
+
+    const refreshBtn = document.getElementById('refresh-analytics-btn');
+    if (refreshBtn) refreshBtn.addEventListener('click', loadAnalytics);
+    const exportAnalyticsBtn = document.getElementById('export-tokens-analytics-btn');
+    if (exportAnalyticsBtn) exportAnalyticsBtn.addEventListener('click', exportTokenLogCsv);
+
+    // View Raw LLM Response modal
+    document.getElementById('view-raw-btn')?.addEventListener('click', () => {
+        const pre = document.getElementById('raw-response-text');
+        pre.textContent = wizard.currentPageRawResponse || '(No raw response available yet — extract a page first.)';
+        document.getElementById('raw-response-modal').style.display = 'flex';
+    });
+    document.getElementById('close-raw-modal-btn')?.addEventListener('click', () => {
+        document.getElementById('raw-response-modal').style.display = 'none';
+    });
+    document.getElementById('close-raw-btn')?.addEventListener('click', () => {
+        document.getElementById('raw-response-modal').style.display = 'none';
+    });
+});
+
+// ================================================
+// NAVIGATION
+// ================================================
+function initNavigation() {
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const pageTitle = document.getElementById('page-title');
+    const pageSubtitle = document.getElementById('page-subtitle');
+
+    const titles = {
+        'wizard-tab': { title: 'Extraction Wizard', subtitle: 'Human-in-the-Loop guided extraction for maximum accuracy' },
+        'review-tab': { title: 'Review & Beautify', subtitle: 'Verify LaTeX math rendering, check cropped figures, and format questions' },
+        'db-tab': { title: 'Database Explorer', subtitle: 'View, search, edit, and export saved questions stored in SQLite' },
+        'analytics-tab': { title: 'Analytics Dashboard', subtitle: 'Track token usage, model performance, and API call history' }
+    };
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab');
+            navBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+            if (titles[targetTab]) {
+                pageTitle.textContent = titles[targetTab].title;
+                pageSubtitle.textContent = titles[targetTab].subtitle;
+            }
+            if (targetTab === 'db-tab') loadDbQuestions();
+            if (targetTab === 'analytics-tab') loadAnalytics();
+        });
+    });
+}
+
+// ================================================
+// API KEY HANDLER
+// ================================================
+function initApiKeyHandler() {
+    const apiKeyInput = document.getElementById('api-key-input');
+    const toggleBtn = document.getElementById('toggle-key-btn');
+    const verifyBtn = document.getElementById('verify-key-btn');
+
+    const savedKey = localStorage.getItem('gemini_api_key');
+    if (savedKey) {
+        apiKeyInput.value = savedKey;
+        updateApiStatus(true, 'Cached Key Found');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        const type = apiKeyInput.type === 'password' ? 'text' : 'password';
+        apiKeyInput.type = type;
+        toggleBtn.innerHTML = type === 'password' ? '<i class="fa-solid fa-eye"></i>' : '<i class="fa-solid fa-eye-slash"></i>';
+    });
+
+    apiKeyInput.addEventListener('input', () => {
+        const val = apiKeyInput.value.trim();
+        if (val) localStorage.setItem('gemini_api_key', val);
+        else { localStorage.removeItem('gemini_api_key'); updateApiStatus(false, 'Key Missing'); }
+    });
+
+    verifyBtn.addEventListener('click', async () => {
+        const key = apiKeyInput.value.trim();
+        if (!key) { alert('Please enter a Gemini API Key first.'); return; }
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = 'Testing...';
+        try {
+            const formData = new FormData();
+            formData.append('api_key', key);
+            const res = await fetch('/api/test-key', { method: 'POST', body: formData });
+            const data = await res.json();
+            if (res.ok && data.status === 'success') {
+                updateApiStatus(true, 'Key Verified Active');
+                alert('Success: Gemini API Key verified!');
+            } else {
+                updateApiStatus(false, 'Invalid API Key');
+                alert('Error: ' + (data.detail || 'API key verification failed.'));
+            }
+        } catch (err) {
+            updateApiStatus(false, 'Connection Failed');
+            alert('Error: ' + err.message);
+        } finally {
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = 'Verify Key';
+        }
+    });
+}
+
+function updateApiStatus(isValid, message) {
+    const apiStatus = document.getElementById('api-status');
+    const dot = apiStatus.querySelector('.status-dot');
+    const text = apiStatus.querySelector('.status-text');
+    if (isValid) dot.classList.add('valid');
+    else dot.classList.remove('valid');
+    text.textContent = message;
+}
+
+// ================================================
+// DROPZONES
+// ================================================
+function initDropzones() {
+    const questionInput = document.getElementById('question-pages-input');
+    const questionDropzone = document.getElementById('question-dropzone');
+    const keyInput = document.getElementById('key-image-input');
+    const keyDropzone = document.getElementById('key-dropzone');
+
+    questionInput.addEventListener('change', e => {
+        wizard.questionFiles = [...wizard.questionFiles, ...Array.from(e.target.files)];
+        renderQuestionPreviews();
+    });
+    setupDragEvents(questionDropzone, files => {
+        wizard.questionFiles = [...wizard.questionFiles, ...files];
+        renderQuestionPreviews();
+    });
+
+    keyInput.addEventListener('change', e => {
+        wizard.keyFiles = [...wizard.keyFiles, ...Array.from(e.target.files)];
+        renderKeyPreviews();
+    });
+    setupDragEvents(keyDropzone, files => {
+        wizard.keyFiles = [...wizard.keyFiles, ...files];
+        renderKeyPreviews();
+    });
+}
+
+function setupDragEvents(element, onDropCallback) {
+    ['dragenter', 'dragover'].forEach(ev => {
+        element.addEventListener(ev, e => { e.preventDefault(); element.classList.add('dragover'); }, false);
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+        element.addEventListener(ev, e => { e.preventDefault(); element.classList.remove('dragover'); }, false);
+    });
+    element.addEventListener('drop', e => {
+        const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+        onDropCallback(files);
+    });
+}
+
+function renderQuestionPreviews() {
+    const container = document.getElementById('question-files-preview');
+    container.innerHTML = '';
+    wizard.questionFiles.forEach((file, idx) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'preview-thumb';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'remove-btn';
+        removeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        removeBtn.onclick = () => { wizard.questionFiles.splice(idx, 1); renderQuestionPreviews(); };
+        thumb.appendChild(img);
+        thumb.appendChild(removeBtn);
+        container.appendChild(thumb);
+    });
+}
+
+function renderKeyPreviews() {
+    const container = document.getElementById('key-files-preview');
+    container.innerHTML = '';
+    wizard.keyFiles.forEach((file, idx) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'preview-thumb';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'remove-btn';
+        removeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        removeBtn.onclick = () => { wizard.keyFiles.splice(idx, 1); renderKeyPreviews(); };
+        thumb.appendChild(img);
+        thumb.appendChild(removeBtn);
+        container.appendChild(thumb);
+    });
+}
+
+// ================================================
+// WIZARD STEP 1 — Upload
+// ================================================
+function initWizardStep1() {
+    document.getElementById('step1-next-btn').addEventListener('click', () => {
+        if (wizard.questionFiles.length === 0) {
+            alert('Please upload at least one question page image.');
+            return;
+        }
+        wizard.paperTitle = document.getElementById('paper-title').value.trim() || 'Exam Paper';
+        const subjSel = document.getElementById('export-subject-sel');
+        wizard.subject = subjSel && subjSel.selectedIndex > 0 ? subjSel.options[subjSel.selectedIndex].text : '';
+        wizard.modelName = document.getElementById('model-select').value;
+        wizard.keyText = document.getElementById('key-text-input').value.trim();
+        document.getElementById('active-model-badge').textContent = wizard.modelName;
+        // Sync the Step 2 and Step 4 model dropdowns with the initial selection
+        const step2Sel = document.getElementById('step2-model-select');
+        if (step2Sel) step2Sel.value = wizard.modelName;
+        
+        const step4Sel = document.getElementById('step4-model-select');
+        if (step4Sel) step4Sel.value = wizard.modelName;
+
+        goToStep(2);
+    });
+    
+    // Allow changing model mid-extraction in Step 2 and 4
+    const syncModel = (e) => {
+        wizard.modelName = e.target.value;
+        const selects = ['model-select', 'step2-model-select', 'step4-model-select'];
+        selects.forEach(id => {
+            const sel = document.getElementById(id);
+            if (sel && sel.value !== wizard.modelName) sel.value = wizard.modelName;
+        });
+        document.getElementById('active-model-badge').textContent = wizard.modelName;
+    };
+
+    const step2ModelSel = document.getElementById('step2-model-select');
+    if (step2ModelSel) step2ModelSel.addEventListener('change', syncModel);
+
+    const step4ModelSel = document.getElementById('step4-model-select');
+    if (step4ModelSel) step4ModelSel.addEventListener('change', syncModel);
+    
+    // Sync API Keys across steps
+    const syncApiKey = (e) => {
+        const val = e.target.value;
+        const inputs = ['api-key-input', 'step2-api-key-input', 'step4-api-key-input'];
+        inputs.forEach(id => {
+            const inp = document.getElementById(id);
+            if (inp && inp.value !== val) {
+                inp.value = val;
+                // Trigger event so sidebar knows to test/update storage
+                inp.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        });
+    };
+    
+    const step2ApiKeyInp = document.getElementById('step2-api-key-input');
+    if (step2ApiKeyInp) step2ApiKeyInp.addEventListener('input', syncApiKey);
+    
+    const step4ApiKeyInp = document.getElementById('step4-api-key-input');
+    if (step4ApiKeyInp) step4ApiKeyInp.addEventListener('input', syncApiKey);
+    
+    // Initial sync
+    const mainApiKeyInp = document.getElementById('api-key-input');
+    if (mainApiKeyInp) {
+        if (step2ApiKeyInp) step2ApiKeyInp.value = mainApiKeyInp.value;
+        if (step4ApiKeyInp) step4ApiKeyInp.value = mainApiKeyInp.value;
+    }
+}
+
+// ================================================
+// WIZARD STEP 2 — Configure
+// ================================================
+function renderStep2() {
+    // Default: one section "All Questions"
+    if (wizard.sections.length === 0) {
+        wizard.sections = [{ name: 'All Questions', question_count: '' }];
+    }
+    renderSections();
+    initPageSequencer();
+
+    renderKeyOrderGrid();
+
+    document.getElementById('add-section-btn').onclick = () => {
+        wizard.sections.push({ name: '', question_count: '' });
+        renderSections();
+    };
+
+    document.getElementById('step2-back-btn').onclick = () => goToStep(1);
+    document.getElementById('step2-next-btn').onclick = () => {
+        collectSections();
+        collectPageOrder();
+        collectKeyOrder();
+        goToStep(3);
+        runKeyExtraction();
+    };
+}
+
+function renderSections() {
+    const container = document.getElementById('sections-container');
+    container.innerHTML = '';
+    wizard.sections.forEach((sec, idx) => {
+        const row = document.createElement('div');
+        row.className = 'section-row';
+        row.innerHTML = `
+            <input type="text" placeholder="Section name (e.g. Section A)" value="${escapeHTML(sec.name)}" data-sec-idx="${idx}" data-field="name">
+            <input type="number" min="1" placeholder="# Qs" value="${sec.question_count || ''}" data-sec-idx="${idx}" data-field="question_count" title="Number of questions">
+            <button class="section-remove-btn" data-rm-idx="${idx}" title="Remove section"><i class="fa-solid fa-xmark"></i></button>
+        `;
+        container.appendChild(row);
+    });
+
+    container.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', () => {
+            const idx = parseInt(inp.getAttribute('data-sec-idx'));
+            const field = inp.getAttribute('data-field');
+            wizard.sections[idx][field] = field === 'question_count' ? (parseInt(inp.value) || '') : inp.value;
+            updateTotalCount();
+        });
+    });
+
+    container.querySelectorAll('.section-remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-rm-idx'));
+            if (wizard.sections.length > 1) {
+                wizard.sections.splice(idx, 1);
+                renderSections();
+            }
+        });
+    });
+
+    updateTotalCount();
+}
+
+function updateTotalCount() {
+    const total = wizard.sections.reduce((sum, s) => sum + (parseInt(s.question_count) || 0), 0);
+    document.getElementById('total-q-count').textContent = total;
+}
+
+// ================================================
+// PAGE SEQUENCER (Click-to-Assign)
+// ================================================
+let seqSlotAssignments = []; // null | fileIndex for each slot
+let seqActiveSlot = 0;
+
+function initPageSequencer() {
+    const n = wizard.questionFiles.length;
+    seqSlotAssignments = new Array(n).fill(null);
+    seqActiveSlot = 0;
+    renderSlotList();
+    renderAvailablePhotos();
+    updateSequenceStatus();
+
+    document.getElementById('reset-sequence-btn').onclick = () => {
+        seqSlotAssignments = new Array(n).fill(null);
+        seqActiveSlot = 0;
+        renderSlotList();
+        renderAvailablePhotos();
+        updateSequenceStatus();
+    };
+}
+
+function renderSlotList() {
+    const container = document.getElementById('page-slot-list');
+    container.innerHTML = '';
+    seqSlotAssignments.forEach((fileIdx, slotIdx) => {
+        const div = document.createElement('div');
+        const isFilled = fileIdx !== null;
+        const isActive = slotIdx === seqActiveSlot;
+        div.className = 'slot-item' + (isActive ? ' active' : '') + (isFilled ? ' filled' : '');
+
+        const badge = document.createElement('div');
+        badge.className = 'slot-num-badge';
+        badge.textContent = `P${slotIdx + 1}`;
+
+        const content = document.createElement('div');
+        content.className = 'slot-content';
+
+        if (isFilled) {
+            const file = wizard.questionFiles[fileIdx];
+            const img = document.createElement('img');
+            img.className = 'slot-thumb-img';
+            img.src = URL.createObjectURL(file);
+            const label = document.createElement('span');
+            label.className = 'slot-file-label';
+            label.textContent = file.name;
+            const clearBtn = document.createElement('button');
+            clearBtn.className = 'slot-clear-btn';
+            clearBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            clearBtn.title = 'Remove assignment';
+            clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                seqSlotAssignments[slotIdx] = null;
+                seqActiveSlot = slotIdx;
+                renderSlotList();
+                renderAvailablePhotos();
+                updateSequenceStatus();
+            });
+            content.appendChild(img);
+            content.appendChild(label);
+            content.appendChild(clearBtn);
+        } else {
+            const hint = document.createElement('span');
+            hint.className = 'slot-empty-hint';
+            hint.textContent = isActive ? '← Click a photo' : 'Empty';
+            content.appendChild(hint);
+        }
+
+        div.appendChild(badge);
+        div.appendChild(content);
+
+        div.addEventListener('click', () => {
+            seqActiveSlot = slotIdx;
+            renderSlotList();
+            renderAvailablePhotos();
+        });
+
+        container.appendChild(div);
+    });
+}
+
+function renderAvailablePhotos() {
+    const strip = document.getElementById('available-photos-strip');
+    strip.innerHTML = '';
+    const assignedSet = new Set(seqSlotAssignments.filter(x => x !== null));
+
+    wizard.questionFiles.forEach((file, fileIdx) => {
+        const isAssigned = assignedSet.has(fileIdx);
+        const slotNum = seqSlotAssignments.indexOf(fileIdx);
+
+        const item = document.createElement('div');
+        item.className = 'photo-strip-item' + (isAssigned ? ' assigned' : '');
+
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+
+        const name = document.createElement('span');
+        name.className = 'photo-strip-name';
+        name.textContent = file.name.length > 16 ? file.name.substring(0, 14) + '…' : file.name;
+
+        if (isAssigned) {
+            const overlay = document.createElement('div');
+            overlay.className = 'assigned-overlay';
+            const badge = document.createElement('div');
+            badge.className = 'assigned-badge';
+            badge.textContent = `P${slotNum + 1}`;
+            item.appendChild(badge);
+            item.appendChild(overlay);
+        } else {
+            item.addEventListener('click', () => assignPhotoToSlot(fileIdx));
+        }
+
+        item.appendChild(img);
+        item.appendChild(name);
+        strip.appendChild(item);
+    });
+}
+
+function assignPhotoToSlot(fileIdx) {
+    if (seqActiveSlot === null || seqActiveSlot < 0) return;
+    // If file already assigned elsewhere, clear that slot
+    seqSlotAssignments.forEach((v, i) => {
+        if (v === fileIdx) seqSlotAssignments[i] = null;
+    });
+    seqSlotAssignments[seqActiveSlot] = fileIdx;
+    // Auto-advance to next empty slot
+    const nextEmpty = seqSlotAssignments.findIndex((v, i) => i > seqActiveSlot && v === null);
+    if (nextEmpty !== -1) {
+        seqActiveSlot = nextEmpty;
+    } else {
+        const anyEmpty = seqSlotAssignments.findIndex(v => v === null);
+        seqActiveSlot = anyEmpty; // -1 if all filled
+    }
+    renderSlotList();
+    renderAvailablePhotos();
+    updateSequenceStatus();
+}
+
+function updateSequenceStatus() {
+    const filled = seqSlotAssignments.filter(x => x !== null).length;
+    const total = seqSlotAssignments.length;
+    const badge = document.getElementById('sequence-status');
+    if (badge) {
+        badge.textContent = `${filled} / ${total} assigned`;
+        badge.className = filled === total ? 'badge ok' : 'badge secondary';
+    }
+}
+
+function renderKeyOrderGrid() {
+    const section = document.getElementById('key-order-section');
+    const grid = document.getElementById('key-order-grid');
+    grid.innerHTML = '';
+
+    if (wizard.keyFiles.length <= 1) {
+        section.style.display = 'none';
+        return;
+    }
+    section.style.display = 'block';
+
+    wizard.keyFiles.forEach((file, idx) => {
+        const div = document.createElement('div');
+        div.className = 'order-thumb';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        const label = document.createElement('div');
+        label.className = 'order-thumb-label';
+        label.textContent = file.name;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.min = '1';
+        inp.max = wizard.keyFiles.length;
+        inp.value = idx + 1;
+        inp.setAttribute('data-key-idx', idx);
+        div.appendChild(img);
+        div.appendChild(label);
+        div.appendChild(inp);
+        grid.appendChild(div);
+    });
+}
+
+function collectSections() {
+    wizard.sections = wizard.sections.map(s => ({
+        name: s.name || 'Section',
+        question_count: parseInt(s.question_count) || 0
+    }));
+}
+
+function collectPageOrder() {
+    // Use sequencer assignments. Any unassigned slots are skipped.
+    wizard.pageOrder = seqSlotAssignments.filter(x => x !== null);
+    if (wizard.pageOrder.length === 0) {
+        // Fallback: default order
+        wizard.pageOrder = wizard.questionFiles.map((_, i) => i);
+    }
+}
+
+function collectKeyOrder() {
+    const inputs = document.querySelectorAll('#key-order-grid input[data-key-idx]');
+    if (inputs.length === 0) {
+        wizard.keyOrder = wizard.keyFiles.map((_, i) => i);
+        return;
+    }
+    const pairs = [];
+    inputs.forEach(inp => {
+        pairs.push({ idx: parseInt(inp.getAttribute('data-key-idx')), seq: parseInt(inp.value) || 999 });
+    });
+    pairs.sort((a, b) => a.seq - b.seq);
+    wizard.keyOrder = pairs.map(p => p.idx);
+}
+
+// ================================================
+// WIZARD STEP 3 — Key Extraction & Review
+// ================================================
+async function testApiKey() {
+    const apiKey = document.getElementById('api-key-input').value.trim();
+    const modelName = document.getElementById('model-select').value;
+    const statusDot = document.querySelector('#api-status .status-dot');
+    const statusText = document.querySelector('#api-status .status-text');
+
+    if (!apiKey) {
+        statusDot.style.background = '#F87171';
+        statusText.textContent = 'API Key is missing';
+        return;
+    }
+
+    statusDot.style.background = '#FBBF24';
+    statusText.textContent = 'Testing...';
+    
+    const formData = new FormData();
+    formData.append('api_key', apiKey);
+    formData.append('model_name', modelName);
+
+    try {
+        const res = await fetch('/api/test-key', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            statusDot.style.background = '#34D399';
+            statusText.textContent = 'Valid';
+        } else {
+            throw new Error(data.detail || 'Invalid key');
+        }
+    } catch (err) {
+        statusDot.style.background = '#F87171';
+        statusText.textContent = 'Invalid key';
+    }
+}
+
+async function runKeyExtraction() {
+    const apiKey = document.getElementById('api-key-input').value.trim();
+    if (!apiKey) { alert('Please enter a Gemini API Key.'); goToStep(2); return; }
+
+    document.getElementById('key-loading').style.display = 'flex';
+    document.getElementById('key-review-content').style.display = 'none';
+
+    const formData = new FormData();
+    formData.append('api_key', apiKey);
+    formData.append('model_name', wizard.modelName);
+    formData.append('section_config', JSON.stringify(wizard.sections));
+    if (wizard.keyText) formData.append('key_text', wizard.keyText);
+
+    // Append key images in defined order
+    const orderedKeyFiles = wizard.keyOrder.map(i => wizard.keyFiles[i]).filter(Boolean);
+    orderedKeyFiles.forEach(f => formData.append('key_images', f));
+
+    // Show key image thumbs even before response
+    renderKeyImageThumbs(orderedKeyFiles);
+
+    try {
+        const res = await fetch('/api/hitl/extract-key', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') throw new Error(data.detail || 'Key extraction failed.');
+
+        wizard.confirmedKeyMap = data.key_map || {};
+        renderKeyReviewTable(data, orderedKeyFiles);
+    } catch (err) {
+        alert('Key extraction error: ' + err.message);
+        goToStep(2);
+    } finally {
+        document.getElementById('key-loading').style.display = 'none';
+        document.getElementById('key-review-content').style.display = 'block';
+    }
+}
+
+function renderKeyImageThumbs(files) {
+    const container = document.getElementById('key-image-thumbs');
+    container.innerHTML = '';
+    if (!files || files.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:13px; padding:12px;">No key images uploaded.</p>';
+        return;
+    }
+    files.forEach(file => {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+        container.appendChild(img);
+    });
+}
+
+// ================================================
+// KEY REVIEW — Section-Grouped Grid
+// ================================================
+let keyGridOptionStyle = '1234'; // or 'abcd'
+
+function renderKeyReviewTable(data, keyFiles) {
+    // Alias to new grid function
+    renderKeyReviewGrid(data, keyFiles);
+}
+
+function renderKeyReviewGrid(data, keyFiles) {
+    const keyMap = data.key_map || {};
+    const totalExtracted = data.total_extracted || 0;
+    const totalExpected = data.total_expected || wizard.sections.reduce((s, x) => s + (parseInt(x.question_count) || 0), 0);
+    const totalMissing = totalExpected - totalExtracted;
+
+    // Init confirmedKeyMap from extracted
+    wizard.confirmedKeyMap = {};
+    Object.entries(keyMap).forEach(([k, v]) => {
+        const nk = k.replace(/[^\d]/g, '');
+        if (nk) wizard.confirmedKeyMap[nk] = String(v).toUpperCase();
+    });
+
+    // Validation banner
+    const banner = document.getElementById('key-validation-banner');
+    
+    // Subtract excluded keys from expected
+    const excludedCount = wizard.excludedKeys ? wizard.excludedKeys.size : 0;
+    const adjustedExpected = Math.max(0, totalExpected - excludedCount);
+    const totalMissingAdjusted = Math.max(0, adjustedExpected - totalExtracted);
+    
+    if (adjustedExpected > 0 && totalExtracted !== adjustedExpected) {
+        banner.style.display = 'flex';
+        banner.className = 'validation-banner warn';
+        banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Key mismatch: Expected <strong>${adjustedExpected}</strong> but extracted <strong>${totalExtracted}</strong>.
+            <strong>${totalMissingAdjusted}</strong> missing entries shown in red — click to fill them in.</span>`;
+    } else if (adjustedExpected > 0) {
+        banner.style.display = 'flex';
+        banner.className = 'validation-banner ok';
+        banner.innerHTML = `<i class="fa-solid fa-circle-check"></i>
+            <span>Key matched: All <strong>${totalExtracted}</strong> required entries extracted correctly.</span>`;
+    } else {
+        banner.style.display = 'none';
+    }
+
+    document.getElementById('key-count-badge').textContent = totalExtracted;
+    const missingBadge = document.getElementById('key-missing-badge');
+    if (totalMissingAdjusted > 0) {
+        missingBadge.style.display = 'inline-flex';
+        missingBadge.textContent = `${totalMissingAdjusted} missing`;
+    } else {
+        missingBadge.style.display = 'none';
+    }
+
+    // Detect option style from extracted values
+    const vals = Object.values(wizard.confirmedKeyMap);
+    const allNums = vals.every(v => ['1','2','3','4'].includes(v));
+    const allLetters = vals.every(v => ['A','B','C','D'].includes(v));
+    keyGridOptionStyle = allLetters ? 'abcd' : '1234';
+    document.getElementById('opts-1234').classList.toggle('active', keyGridOptionStyle === '1234');
+    document.getElementById('opts-abcd').classList.toggle('active', keyGridOptionStyle === 'abcd');
+
+    buildKeyGrid();
+
+    // Option style toggle
+    document.getElementById('opts-1234').onclick = () => {
+        keyGridOptionStyle = '1234';
+        document.getElementById('opts-1234').classList.add('active');
+        document.getElementById('opts-abcd').classList.remove('active');
+        buildKeyGrid();
+    };
+    document.getElementById('opts-abcd').onclick = () => {
+        keyGridOptionStyle = 'abcd';
+        document.getElementById('opts-abcd').classList.add('active');
+        document.getElementById('opts-1234').classList.remove('active');
+        buildKeyGrid();
+    };
+
+    // Search/jump to question
+    document.getElementById('key-search-input').oninput = (e) => {
+        const q = e.target.value.trim().replace(/[^\d]/g, '');
+        if (!q) return;
+        const el = document.querySelector(`[data-key-q="${q}"]`);
+        if (el) {
+            el.classList.add('highlighted');
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => el.classList.remove('highlighted'), 2000);
+        }
+    };
+
+    // Exclude Keys Logic
+    const excludeInput = document.getElementById('exclude-keys-input');
+    if (excludeInput) {
+        excludeInput.oninput = (e) => {
+            const val = e.target.value;
+            wizard.excludedKeys = parseRangeToSet(val);
+            // Re-run validation math and re-render grid
+            buildKeyGrid();
+        };
+    }
+
+    // Navigation
+    document.getElementById('step3-back-btn').onclick = () => goToStep(2);
+    document.getElementById('step3-confirm-btn').onclick = () => {
+        // Remove excluded keys from confirmed map
+        if (wizard.excludedKeys) {
+            wizard.excludedKeys.forEach(k => {
+                delete wizard.confirmedKeyMap[String(k)];
+            });
+        }
+        wizard.currentPageIdx = 0;
+        wizard.allCollectedQuestions = [];
+        goToStep(4);
+        runPageExtraction();
+    };
+}
+
+// Helper to parse strings like "1-10, 15, 20-30" into a Set of numbers as strings
+function parseRangeToSet(rangeStr) {
+    const res = new Set();
+    if (!rangeStr) return res;
+    const parts = rangeStr.split(',');
+    for (let part of parts) {
+        part = part.trim();
+        if (!part) continue;
+        if (part.includes('-')) {
+            const [start, end] = part.split('-');
+            const s = parseInt(start.trim(), 10);
+            const e = parseInt(end.trim(), 10);
+            if (!isNaN(s) && !isNaN(e) && s <= e) {
+                for (let i = s; i <= e; i++) {
+                    res.add(String(i));
+                }
+            }
+        } else {
+            const n = parseInt(part, 10);
+            if (!isNaN(n)) res.add(String(n));
+        }
+    }
+    return res;
+}
+
+function buildKeyGrid() {
+    const container = document.getElementById('key-sections-container');
+    container.innerHTML = '';
+    const opts = keyGridOptionStyle === 'abcd' ? ['A','B','C','D'] : ['1','2','3','4'];
+
+    let qCounter = 1;
+    wizard.sections.forEach((sec, secIdx) => {
+        const count = parseInt(sec.question_count) || 0;
+        if (count === 0) return;
+        const startQ = qCounter;
+        const endQ = qCounter + count - 1;
+
+        const card = document.createElement('div');
+        card.className = 'key-section-card';
+
+        const header = document.createElement('div');
+        header.className = 'key-section-header';
+        header.innerHTML = `
+            <h4>${escapeHTML(sec.name || `Section ${secIdx + 1}`)}</h4>
+            <div class="key-section-badges">
+                <span class="badge secondary" style="font-size:10px;">Q${startQ} – Q${endQ}</span>
+                <span class="badge" style="font-size:10px;">${count} Qs</span>
+            </div>`;
+        card.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'key-answer-grid';
+
+        for (let i = 0; i < count; i++) {
+            const qNum = String(qCounter);
+            const ans = wizard.confirmedKeyMap[qNum] || '';
+            grid.appendChild(buildKeyQCell(qNum, ans, opts));
+            qCounter++;
+        }
+
+        card.appendChild(grid);
+        container.appendChild(card);
+    });
+
+    // If no sections defined, show all extracted keys
+    if (wizard.sections.length === 0 || wizard.sections.every(s => !parseInt(s.question_count))) {
+        const allKeys = Object.keys(wizard.confirmedKeyMap).sort((a,b) => parseInt(a)-parseInt(b));
+        if (allKeys.length > 0) {
+            const card = document.createElement('div');
+            card.className = 'key-section-card';
+            const header = document.createElement('div');
+            header.className = 'key-section-header';
+            header.innerHTML = `<h4>All Questions</h4><span class="badge secondary">${allKeys.length} keys</span>`;
+            card.appendChild(header);
+            const grid = document.createElement('div');
+            grid.className = 'key-answer-grid';
+            allKeys.forEach(qNum => {
+                grid.appendChild(buildKeyQCell(qNum, wizard.confirmedKeyMap[qNum], opts));
+            });
+            card.appendChild(grid);
+            container.appendChild(card);
+        }
+    }
+}
+
+function buildKeyQCell(qNum, selectedAns, opts) {
+    const ansUp = (selectedAns || '').toUpperCase();
+    const hasAns = !!ansUp && opts.includes(ansUp);
+
+    const cell = document.createElement('div');
+    const isExcluded = wizard.excludedKeys && wizard.excludedKeys.has(String(qNum));
+    let cellClass = 'key-q-item';
+    if (isExcluded) cellClass += ' excluded';
+    else if (hasAns) cellClass += ' has-ans';
+    else cellClass += ' missing-ans';
+    
+    cell.className = cellClass;
+    cell.setAttribute('data-key-q', qNum);
+
+    const numLabel = document.createElement('div');
+    numLabel.className = 'key-q-num';
+    numLabel.textContent = `Q${qNum}`;
+
+    const optRow = document.createElement('div');
+    optRow.className = 'key-opt-row';
+
+    opts.forEach(opt => {
+        const isActive = ansUp === opt;
+        const btn = document.createElement('button');
+        btn.className = 'key-opt-btn' + (isActive ? ' active' : '');
+        btn.textContent = opt;
+        btn.setAttribute('data-q', qNum);
+        btn.setAttribute('data-opt', opt);
+        btn.addEventListener('click', () => {
+            if (isExcluded) return; // Do nothing if excluded
+            
+            // Deselect all in this cell
+            optRow.querySelectorAll('.key-opt-btn').forEach(b => b.classList.remove('active'));
+            if (wizard.confirmedKeyMap[qNum] === opt) {
+                // Toggle off
+                delete wizard.confirmedKeyMap[qNum];
+                cell.classList.remove('has-ans');
+                cell.classList.add('missing-ans');
+            } else {
+                btn.classList.add('active');
+                wizard.confirmedKeyMap[qNum] = opt;
+                cell.classList.add('has-ans');
+                cell.classList.remove('missing-ans');
+            }
+            // Re-render the validation banner logic
+            renderKeyReviewTable({key_map: wizard.confirmedKeyMap, total_extracted: Object.keys(wizard.confirmedKeyMap).length}, []);
+        });
+        optRow.appendChild(btn);
+    });
+
+    cell.appendChild(numLabel);
+    cell.appendChild(optRow);
+    return cell;
+}
+
+function buildSectionMap(sections) {
+    const map = {};
+    let qCounter = 1;
+    sections.forEach(sec => {
+        const count = parseInt(sec.question_count) || 0;
+        for (let i = 0; i < count; i++) {
+            map[String(qCounter++)] = sec.name;
+        }
+    });
+    return map;
+}
+
+function updateKeyCountBadge() {
+    const filled = Object.keys(wizard.confirmedKeyMap).length;
+    document.getElementById('key-count-badge').textContent = filled;
+    const totalExpected = wizard.sections.reduce((s, x) => s + (parseInt(x.question_count) || 0), 0);
+    const missing = totalExpected - filled;
+    const missingBadge = document.getElementById('key-missing-badge');
+    if (missingBadge) {
+        if (missing > 0) { missingBadge.style.display='inline-flex'; missingBadge.textContent=`${missing} missing`; }
+        else { missingBadge.style.display='none'; }
+    }
+}
+
+function updateConfirmedKeyMapFromTable() {
+    // Legacy no-op: grid updates wizard.confirmedKeyMap directly via button clicks
+}
+
+// ================================================
+// WIZARD STEP 4 — Page-by-Page Extraction
+// ================================================
+async function runPageExtraction() {
+    const totalPages = wizard.pageOrder.length;
+    const currentOrderedIdx = wizard.currentPageIdx;
+    const fileIdx = wizard.pageOrder[currentOrderedIdx];
+    const pageFile = wizard.questionFiles[fileIdx];
+    const pageNumber = currentOrderedIdx + 1;
+
+    // Reset page questions and disable confirm button until successfully loaded
+    wizard.currentPageQuestions = [];
+    const confirmBtn = document.getElementById('confirm-page-btn');
+    if (confirmBtn) confirmBtn.disabled = true;
+
+    // Clear current questions UI list so it doesn't show old page's questions
+    const list = document.getElementById('page-questions-list');
+    if (list) {
+        list.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <h3>Loading Page Questions</h3>
+                <p>Please wait while the model extracts questions...</p>
+            </div>
+        `;
+    }
+
+    // Update progress UI
+    updatePageProgress(pageNumber, totalPages);
+
+    const apiKey = document.getElementById('api-key-input').value.trim();
+    if (!apiKey) { alert('Please enter a Gemini API Key.'); return; }
+
+    document.getElementById('page-loading').style.display = 'flex';
+    document.getElementById('page-extract-content').style.display = 'none';
+    document.getElementById('all-done-panel').style.display = 'none';
+    document.getElementById('page-loading-title').textContent = `Extracting Page ${pageNumber} of ${totalPages}...`;
+    document.getElementById('page-loading-subtitle').textContent = `Gemini is analyzing page ${pageNumber}...`;
+
+    const formData = new FormData();
+    formData.append('api_key', apiKey);
+    formData.append('model_name', wizard.modelName);
+    formData.append('crop_model_name', document.getElementById('step4-crop-model-select')?.value || 'gemini-3.5-flash-lite');
+    formData.append('paper_title', wizard.paperTitle);
+    formData.append('page_number', pageNumber);
+    formData.append('section_config', JSON.stringify(wizard.sections));
+    formData.append('key_map', JSON.stringify(wizard.confirmedKeyMap));
+    
+    const chapterId = document.getElementById('export-chapter-sel')?.value || '';
+    formData.append('chapter_id', chapterId);
+    
+    formData.append('page_image', pageFile);
+
+    try {
+        const res = await fetch('/api/hitl/extract-page', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') throw new Error(data.detail || 'Page extraction failed.');
+
+        // Save raw LLM response so user can inspect it
+        wizard.currentPageRawResponse = data.raw_response || '';
+        const viewRawBtn = document.getElementById('view-raw-btn');
+        if (viewRawBtn) viewRawBtn.style.display = 'inline-flex';
+
+        wizard.currentPageQuestions = (data.questions || []).map(q => ({ ...q, subject: wizard.subject }));
+
+        renderPageExtractView(data.page_url, wizard.currentPageQuestions, pageNumber, totalPages);
+    } catch (err) {
+        alert(`Page ${pageNumber} extraction error: ${err.message}`);
+        document.getElementById('page-loading').style.display = 'none';
+        document.getElementById('page-extract-content').style.display = 'block';
+        const viewRawBtn = document.getElementById('view-raw-btn');
+        if (viewRawBtn) viewRawBtn.style.display = 'none';
+        
+        // Show error card in the questions list container
+        const list = document.getElementById('page-questions-list');
+        if (list) {
+            list.innerHTML = `
+                <div class="empty-state" style="border-color: var(--danger-color); color: var(--danger-color);">
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 32px; margin-bottom: 12px;"></i>
+                    <h3>Extraction Failed</h3>
+                    <p>${escapeHTML(err.message)}</p>
+                    <p style="font-size:12px; margin-top:8px; color: var(--text-color);">Please check your API key, model selection, or server connection, then click <strong>Retry Page</strong>.</p>
+                </div>
+            `;
+        }
+        const confirmBtn = document.getElementById('confirm-page-btn');
+        if (confirmBtn) confirmBtn.disabled = true;
+    } finally {
+        document.getElementById('page-loading').style.display = 'none';
+    }
+}
+
+function updatePageProgress(current, total) {
+    document.getElementById('page-progress-label').innerHTML = `Page <strong>${current}</strong> of <strong>${total}</strong>`;
+    const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+    document.getElementById('page-progress-bar').style.width = pct + '%';
+}
+
+function renderPageExtractView(pageUrl, questions, pageNumber, totalPages) {
+    const isLast = (pageNumber >= totalPages);
+
+    document.getElementById('page-extract-content').style.display = 'block';
+    document.getElementById('current-page-img').src = pageUrl;
+    document.getElementById('page-q-count').textContent = questions.length;
+
+    // Render questions list (compact cards)
+    const list = document.getElementById('page-questions-list');
+    list.innerHTML = '';
+    
+    if (questions.length === 0) {
+        list.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 32px; margin-bottom: 12px;"></i>
+                <h3>No Questions Found</h3>
+                <p>No questions could be extracted from this page image.</p>
+            </div>
+        `;
+    } else {
+        questions.forEach((q, idx) => {
+            const card = createPageMcqCard(q, idx);
+            list.appendChild(card);
+        });
+        renderMathExpressions();
+    }
+
+    // Completion message
+    const completionMsg = document.getElementById('page-completion-msg');
+    if (isLast) {
+        completionMsg.style.display = 'flex';
+        const totalSoFar = wizard.allCollectedQuestions.length + questions.length;
+        document.getElementById('total-collected-count').textContent = totalSoFar;
+    } else {
+        completionMsg.style.display = 'none';
+    }
+
+    // Setup and enable Confirm button
+    const confirmBtn = document.getElementById('confirm-page-btn');
+    if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.onclick = () => confirmPageAndContinue(isLast);
+    }
+    document.getElementById('confirm-page-label').textContent = isLast ? 'Confirm & Finish ✓' : 'Confirm & Next Page →';
+
+    // Retry button
+    document.getElementById('retry-page-btn').onclick = runPageExtraction;
+}
+
+function createPageMcqCard(q, idx) {
+    const card = document.createElement('div');
+    card.className = 'page-mcq-card';
+
+    const typeLabels = { mcq:'MCQ', tof:'True/False', mtf:'Match', subjective:'Subjective' };
+    const qType = (q.question_type || 'mcq').toLowerCase();
+    const typeLabel = typeLabels[qType] || 'MCQ';
+
+    let optionsHTML = '';
+    if (q.options && q.options.length > 0) {
+        optionsHTML = '<div class="page-mcq-options">';
+        q.options.forEach(opt => {
+            const isCorrect = q.answer_key && opt.label && q.answer_key.toUpperCase() === opt.label.toUpperCase();
+            optionsHTML += `<div class="page-opt-item ${isCorrect ? 'correct' : ''}">
+                <span class="page-opt-label">${opt.label || ''}</span>
+                <span>${escapeHTML(opt.text || '')}</span>
+            </div>`;
+        });
+        optionsHTML += '</div>';
+    }
+
+    const keyHTML = q.answer_key
+        ? `<span class="key-badge"><i class="fa-solid fa-circle-check"></i> Key: ${q.answer_key}</span>`
+        : '<span class="pill" style="font-size:10px;">No Key</span>';
+
+    const figureHTML = q.has_figure && q.figure_url
+        ? `<div class="figure-container"><img src="${q.figure_url}" alt="Figure" loading="lazy"></div>`
+        : '';
+
+    card.innerHTML = `
+        <div class="page-mcq-header">
+            <div style="display:flex; gap:6px; align-items:center;">
+                <div class="q-badge" style="font-size:11px; padding:3px 8px;">Q${q.question_number || (idx+1)}</div>
+                <span class="pill pill-type pill-${qType}" style="font-size:10px; padding:2px 7px;">${typeLabel}</span>
+            </div>
+            ${keyHTML}
+            <button class="icon-btn" title="Edit" style="font-size:12px;" onclick="openPageEditModal(${idx})">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button class="icon-btn" title="Crop Manually" style="font-size:12px;" onclick="openCropModal(${idx})">
+                <i class="fa-solid fa-crop-simple"></i>
+            </button>
+            <button class="icon-btn" title="Delete" style="font-size:12px; color: var(--danger-color);" onclick="deletePageQuestion(${idx})">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </div>
+        <div class="page-mcq-stem">${escapeHTML(q.question_text)}</div>
+        ${figureHTML}
+        ${optionsHTML}
+    `;
+    return card;
+}
+
+function openPageEditModal(idx) {
+    const q = wizard.currentPageQuestions[idx];
+    if (!q) return;
+    document.getElementById('edit-q-index').value = idx;
+    document.getElementById('edit-q-source').value = 'hitl-page';
+    document.getElementById('edit-q-num').value = q.question_number || '';
+    document.getElementById('edit-q-type').value = q.question_type || 'mcq';
+    document.getElementById('edit-q-text').value = q.question_text || '';
+    const qTextPreview = document.getElementById('edit-q-text-preview');
+    if (qTextPreview) {
+        qTextPreview.style.display = 'block';
+        qTextPreview.innerHTML = escapeHTML(q.question_text || '');
+        if (typeof renderMathExpressions === 'function') renderMathExpressions();
+    }
+    document.getElementById('edit-q-key').value = q.answer_key || '';
+    document.getElementById('edit-q-explanation').value = q.explanation || '';
+
+    const optsContainer = document.getElementById('edit-options-container');
+    optsContainer.innerHTML = '';
+    
+    let labelsToUse = ['A','B','C','D'];
+    if (q.options && q.options.length > 0) {
+        labelsToUse = q.options.map(o => o.label);
+    }
+    
+    const keySelect = document.getElementById('edit-q-key');
+    keySelect.innerHTML = '<option value="">None / Unknown</option>';
+    
+    labelsToUse.forEach(label => {
+        // Add to key dropdown
+        const optEl = document.createElement('option');
+        optEl.value = label;
+        optEl.textContent = label;
+        keySelect.appendChild(optEl);
+        
+        const existing = (q.options || []).find(o => o.label && o.label.toUpperCase() === label.toUpperCase());
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.style.marginBottom = '8px';
+        div.innerHTML = `<div style="display:flex; gap:8px; align-items:center;">
+            <strong style="width:20px;">${label}:</strong>
+            <input type="text" class="edit-opt-text" data-label="${label}" value="${escapeHTML(existing?.text || '')}" placeholder="Option ${label}">
+        </div>`;
+        optsContainer.appendChild(div);
+    });
+    
+    document.getElementById('edit-q-key').value = q.answer_key || '';
+    document.getElementById('edit-modal').style.display = 'flex';
+}
+
+function deletePageQuestion(idx) {
+    if (confirm("Are you sure you want to remove this question?")) {
+        wizard.currentPageQuestions.splice(idx, 1);
+        const pageUrl = document.getElementById('current-page-img').src;
+        renderPageExtractView(pageUrl, wizard.currentPageQuestions, wizard.currentPageIdx + 1, wizard.pageOrder.length);
+    }
+}
+
+function confirmPageAndContinue(isLast) {
+    // Collect current page questions into the global list
+    wizard.allCollectedQuestions.push(...wizard.currentPageQuestions);
+    currentExtractedQuestions = [...wizard.allCollectedQuestions];
+
+    if (isLast) {
+        showAllDonePanel();
+    } else {
+        wizard.currentPageIdx++;
+        runPageExtraction();
+    }
+}
+
+function showAllDonePanel() {
+    document.getElementById('page-extract-content').style.display = 'none';
+    const panel = document.getElementById('all-done-panel');
+    panel.style.display = 'flex';
+    document.getElementById('all-done-summary').textContent =
+        `${wizard.allCollectedQuestions.length} questions extracted from ${wizard.pageOrder.length} pages.`;
+
+    document.getElementById('save-all-hitl-btn').onclick = saveAllHitlToDb;
+    document.getElementById('go-review-btn').onclick = () => {
+        renderReviewQuestions(wizard.allCollectedQuestions, wizard.paperTitle);
+        document.querySelector('.nav-btn[data-tab="review-tab"]').click();
+    };
+}
+
+async function saveAllHitlToDb() {
+    if (wizard.allCollectedQuestions.length === 0) {
+        alert('No questions to save.');
+        return;
+    }
+    try {
+        const res = await fetch('/api/save-questions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questions: wizard.allCollectedQuestions })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            alert(`Success! ${wizard.allCollectedQuestions.length} questions saved to database.`);
+            loadDbQuestions();
+            document.querySelector('.nav-btn[data-tab="db-tab"]').click();
+        } else {
+            alert('Error: ' + (data.detail || 'Unknown error'));
+        }
+    } catch (err) {
+        alert('Save error: ' + err.message);
+    }
+}
+
+// ================================================
+// WIZARD STEP NAVIGATION
+// ================================================
+function goToStep(step) {
+    wizard.step = step;
+
+    // Update progress indicator
+    const steps = document.querySelectorAll('.wizard-step[data-step]');
+    const connectors = document.querySelectorAll('.ws-connector');
+    steps.forEach(s => {
+        const n = parseInt(s.getAttribute('data-step'));
+        s.classList.remove('active', 'done');
+        if (n < step) s.classList.add('done');
+        else if (n === step) s.classList.add('active');
+    });
+    connectors.forEach((c, i) => {
+        c.classList.toggle('done', i + 1 < step);
+    });
+
+    // Show / hide step content
+    [1, 2, 3, 4].forEach(n => {
+        const el = document.getElementById(`wizard-step-${n}`);
+        if (el) el.style.display = n === step ? '' : 'none';
+    });
+
+    // Run step-specific init
+    if (step === 2) renderStep2();
+}
+
+// ================================================
+// REVIEW TAB (kept for compatibility)
+// ================================================
+function renderReviewQuestions(questions, paperTitle) {
+    const container = document.getElementById('questions-list-container');
+    document.getElementById('paper-review-title').textContent = paperTitle || 'Exam Paper';
+    document.getElementById('extracted-count-tag').textContent = `${questions.length} Questions`;
+    container.innerHTML = '';
+
+    if (!questions || questions.length === 0) {
+        container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><h3>No Questions</h3><p>Complete the Extraction Wizard first.</p></div>`;
+        return;
+    }
+
+    questions.forEach((q, idx) => {
+        container.appendChild(createQuestionCardHTML(q, idx, false));
+    });
+
+    const badge = document.getElementById('review-badge');
+    badge.textContent = questions.length;
+    badge.style.display = 'inline-block';
+
+    renderMathExpressions();
+}
+
+function createQuestionCardHTML(q, idx, isDbCard = false) {
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+
+    const typeLabels = { mcq:'MCQ', tof:'True/False', mtf:'Match Following', subjective:'Subjective' };
+    const qTypeStr = (q.question_type || 'mcq').toLowerCase();
+    const typeBadge = `<span class="pill pill-type pill-${qTypeStr}">${typeLabels[qTypeStr] || 'MCQ'}</span>`;
+
+    let figureHTML = '';
+    if (q.has_figure && q.figure_url) {
+        figureHTML = `<div class="figure-container"><span class="fig-caption"><i class="fa-solid fa-crop-simple"></i> Cropped Figure</span><img src="${q.figure_url}" alt="Diagram" loading="lazy"></div>`;
+    }
+
+    let optionsHTML = '';
+    if (q.options && q.options.length > 0) {
+        optionsHTML = '<div class="options-list">';
+        q.options.forEach(opt => {
+            const isCorrect = q.answer_key && opt.label && q.answer_key.trim().toUpperCase() === opt.label.trim().toUpperCase();
+            optionsHTML += `<div class="option-item ${isCorrect ? 'correct' : ''}">
+                <span class="opt-label">${opt.label || ''}</span>
+                <span class="opt-text">${escapeHTML(opt.text || '')}</span>
+            </div>`;
+        });
+        optionsHTML += '</div>';
+    }
+
+    const keyHTML = q.answer_key
+        ? `<span class="key-badge"><i class="fa-solid fa-circle-check"></i> Key: ${q.answer_key}</span>`
+        : '<span class="pill">No Key Set</span>';
+    const explanationHTML = q.explanation
+        ? `<div class="explanation-box"><strong>Explanation:</strong> ${escapeHTML(q.explanation)}</div>`
+        : '';
+
+    const actionsHTML = isDbCard
+        ? `<button class="icon-btn delete-db-q-btn" data-id="${q.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>`
+        : `<button class="icon-btn edit-q-btn" data-index="${idx}" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+           <button class="icon-btn remove-review-q-btn" data-index="${idx}" title="Remove"><i class="fa-solid fa-xmark"></i></button>`;
+
+    card.innerHTML = `
+        <div class="mcq-header">
+            <div style="display:flex; gap:8px; align-items:center;">
+                <div class="q-badge">Question ${q.question_number || (idx+1)}</div>
+                ${typeBadge}
+            </div>
+            ${keyHTML}
+            <div class="mcq-actions">${actionsHTML}</div>
+        </div>
+        <div class="q-stem">${escapeHTML(q.question_text)}</div>
+        ${figureHTML}${optionsHTML}${explanationHTML}
+    `;
+
+    if (!isDbCard) {
+        card.querySelector('.edit-q-btn')?.addEventListener('click', () => openEditModal(idx));
+        card.querySelector('.remove-review-q-btn')?.addEventListener('click', () => {
+            if (!confirm('Are you sure you want to remove this question?')) return;
+            currentExtractedQuestions.splice(idx, 1);
+            if (wizard && wizard.allCollectedQuestions) {
+                wizard.allCollectedQuestions.splice(idx, 1);
+            }
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title').textContent);
+        });
+    } else {
+        card.querySelector('.delete-db-q-btn')?.addEventListener('click', () => deleteDbQuestion(q.id));
+    }
+    return card;
+}
+
+// ================================================
+// MODAL
+// ================================================
+function initModal() {
+    const modal = document.getElementById('edit-modal');
+    document.getElementById('close-modal-btn').onclick = () => modal.style.display = 'none';
+    document.getElementById('cancel-modal-btn').onclick = () => modal.style.display = 'none';
+
+    // Live preview for LaTeX
+    const qTextInput = document.getElementById('edit-q-text');
+    const qTextPreview = document.getElementById('edit-q-text-preview');
+    
+    let debounceTimer;
+    qTextInput.addEventListener('input', () => {
+        qTextPreview.style.display = 'block';
+        qTextPreview.innerHTML = escapeHTML(qTextInput.value);
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            if (typeof renderMathExpressions === 'function') {
+                renderMathExpressions();
+            }
+        }, 500);
+    });
+
+    document.getElementById('fix-latex-btn').onclick = async (e) => {
+        const btn = e.target.closest('button');
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Fixing...';
+        btn.disabled = true;
+
+        try {
+            const qText = qTextInput.value;
+            const optInputs = Array.from(document.querySelectorAll('.edit-opt-text'));
+            const options = optInputs.map(input => ({
+                label: input.getAttribute('data-label'),
+                text: input.value
+            }));
+
+            const modelName = document.getElementById('fix-latex-model').value;
+            let apiKey = document.getElementById('step4-api-key-input').value;
+
+            const res = await fetch('/api/hitl/fix-latex', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    question_text: qText,
+                    options: options,
+                    model_name: modelName,
+                    api_key: apiKey
+                })
+            });
+            const data = await res.json();
+            
+            if (data.status === 'success') {
+                qTextInput.value = data.question_text || '';
+                qTextInput.dispatchEvent(new Event('input')); // trigger live preview
+
+                data.options.forEach((opt, idx) => {
+                    if (optInputs[idx]) {
+                        optInputs[idx].value = opt.text || '';
+                    }
+                });
+                alert('LaTeX fixed successfully!');
+            } else {
+                alert('Failed to fix LaTeX: ' + data.detail);
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Error fixing LaTeX: ' + err.message);
+        } finally {
+            btn.innerHTML = originalHtml;
+            btn.disabled = false;
+        }
+    };
+
+    document.getElementById('save-modal-btn').onclick = () => {
+        const idx = parseInt(document.getElementById('edit-q-index').value);
+        const source = document.getElementById('edit-q-source').value;
+
+        const targetList = source === 'hitl-page' ? wizard.currentPageQuestions : currentExtractedQuestions;
+        if (isNaN(idx) || !targetList[idx]) return;
+
+        const q = targetList[idx];
+        q.question_number = document.getElementById('edit-q-num').value.trim();
+        q.question_type = document.getElementById('edit-q-type').value;
+        q.question_text = document.getElementById('edit-q-text').value.trim();
+        q.answer_key = document.getElementById('edit-q-key').value;
+        q.explanation = document.getElementById('edit-q-explanation').value.trim();
+
+        const optInputs = document.querySelectorAll('.edit-opt-text');
+        q.options = [];
+        optInputs.forEach(input => {
+            const label = input.getAttribute('data-label');
+            const text = input.value.trim();
+            if (label && text) q.options.push({ label, text });
+        });
+
+        modal.style.display = 'none';
+
+        if (source === 'hitl-page') {
+            // Re-render page questions list
+            renderPageExtractView(
+                document.getElementById('current-page-img').src,
+                wizard.currentPageQuestions,
+                wizard.currentPageIdx + 1,
+                wizard.pageOrder.length
+            );
+        } else {
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title').textContent);
+        }
+    };
+}
+
+function openEditModal(idx) {
+    const q = currentExtractedQuestions[idx];
+    if (!q) return;
+    document.getElementById('edit-q-index').value = idx;
+    document.getElementById('edit-q-source').value = 'review';
+    document.getElementById('edit-q-num').value = q.question_number || '';
+    document.getElementById('edit-q-type').value = q.question_type || 'mcq';
+    document.getElementById('edit-q-text').value = q.question_text || '';
+    const qTextPreview = document.getElementById('edit-q-text-preview');
+    if (qTextPreview) {
+        qTextPreview.style.display = 'block';
+        qTextPreview.innerHTML = escapeHTML(q.question_text || '');
+        if (typeof renderMathExpressions === 'function') renderMathExpressions();
+    }
+    document.getElementById('edit-q-key').value = q.answer_key || '';
+    document.getElementById('edit-q-explanation').value = q.explanation || '';
+
+    const optsContainer = document.getElementById('edit-options-container');
+    optsContainer.innerHTML = '';
+    
+    let labelsToUse = ['A','B','C','D'];
+    if (q.options && q.options.length > 0) {
+        labelsToUse = q.options.map(o => o.label);
+    }
+    
+    const keySelect = document.getElementById('edit-q-key');
+    keySelect.innerHTML = '<option value="">None / Unknown</option>';
+    
+    labelsToUse.forEach(label => {
+        // Add to key dropdown
+        const optEl = document.createElement('option');
+        optEl.value = label;
+        optEl.textContent = label;
+        keySelect.appendChild(optEl);
+        
+        const existing = (q.options || []).find(o => o.label && o.label.toUpperCase() === label.toUpperCase());
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.style.marginBottom = '8px';
+        div.innerHTML = `<div style="display:flex; gap:8px; align-items:center;">
+            <strong style="width:20px;">${label}:</strong>
+            <input type="text" class="edit-opt-text" data-label="${label}" value="${escapeHTML(existing?.text || '')}" placeholder="Option ${label}">
+        </div>`;
+        optsContainer.appendChild(div);
+    });
+    
+    document.getElementById('edit-q-key').value = q.answer_key || '';
+    document.getElementById('edit-modal').style.display = 'flex';
+}
+
+// ================================================
+// REVIEW TAB ACTIONS
+// ================================================
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('assign-keys-seq-btn')?.addEventListener('click', assignKeysSequentially);
+    document.getElementById('re-render-math-btn')?.addEventListener('click', renderMathExpressions);
+    document.getElementById('save-all-db-btn')?.addEventListener('click', saveExtractedQuestionsToDb);
+    document.getElementById('export-tokens-btn')?.addEventListener('click', exportTokenLogCsv);
+    document.getElementById('export-json-btn')?.addEventListener('click', exportDbJson);
+    document.getElementById('export-csv-btn')?.addEventListener('click', exportDbCsv);
+    document.getElementById('clear-db-btn')?.addEventListener('click', clearDb);
+    document.getElementById('db-search-input')?.addEventListener('input', filterDbQuestions);
+});
+
+function assignKeysSequentially() {
+    if (!wizard || !wizard.confirmedKeyMap || !currentExtractedQuestions || currentExtractedQuestions.length === 0) {
+        alert('No questions or confirmed keys available.');
+        return;
+    }
+
+    // Sort the key numbers numerically
+    const sortedKeyNums = Object.keys(wizard.confirmedKeyMap).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+    const flatKeys = sortedKeyNums.map(num => wizard.confirmedKeyMap[num]);
+
+    if (flatKeys.length === 0) {
+        alert('No keys confirmed in Step 3 to assign.');
+        return;
+    }
+
+    const confirmMsg = `This will assign the ${flatKeys.length} confirmed keys sequentially to the ${currentExtractedQuestions.length} extracted questions (e.g. mapping Key 1 to Question 1, Key 2 to Question 2, etc. in order, ignoring question number strings).
+
+Do you want to proceed?`;
+
+    if (!confirm(confirmMsg)) return;
+
+    currentExtractedQuestions.forEach((q, idx) => {
+        if (idx < flatKeys.length) {
+            q.answer_key = flatKeys[idx];
+        } else {
+            q.answer_key = ''; // Clear key for excess questions beyond available keys
+        }
+    });
+
+    // Update global wizard collected questions list
+    wizard.allCollectedQuestions = [...currentExtractedQuestions];
+
+    // Re-render Review tab view
+    renderReviewQuestions(currentExtractedQuestions, wizard.paperTitle);
+    alert('Keys assigned sequentially successfully!');
+}
+
+async function saveExtractedQuestionsToDb() {
+    if (currentExtractedQuestions.length === 0) { alert('No questions to save.'); return; }
+    try {
+        const res = await fetch('/api/save-questions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questions: currentExtractedQuestions })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            alert(`Saved ${currentExtractedQuestions.length} questions to database.`);
+            loadDbQuestions();
+            document.querySelector('.nav-btn[data-tab="db-tab"]').click();
+        } else {
+            alert('Error: ' + (data.detail || 'Unknown error'));
+        }
+    } catch (err) { alert('Error: ' + err.message); }
+}
+
+// ================================================
+// DATABASE
+// ================================================
+async function loadDbQuestions() {
+    try {
+        const res = await fetch('/api/questions');
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            savedDbQuestions = data.questions || [];
+            document.getElementById('db-badge').textContent = savedDbQuestions.length;
+            renderDbQuestions(savedDbQuestions);
+        }
+    } catch (err) { console.error('DB load error:', err); }
+}
+
+function renderDbQuestions(questions) {
+    const container = document.getElementById('db-questions-container');
+    container.innerHTML = '';
+    if (!questions || questions.length === 0) {
+        container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-database"></i><h3>Database is Empty</h3><p>Confirmed questions will appear here.</p></div>`;
+        return;
+    }
+    questions.forEach((q, idx) => container.appendChild(createQuestionCardHTML(q, idx, true)));
+    renderMathExpressions();
+}
+
+async function deleteDbQuestion(id) {
+    if (!confirm('Delete this question from the database?')) return;
+    try {
+        const res = await fetch(`/api/questions/${id}`, { method: 'DELETE' });
+        if (res.ok) loadDbQuestions();
+    } catch (err) { alert('Delete error: ' + err.message); }
+}
+
+async function clearDb() {
+    if (!confirm('Clear ALL questions from the database?')) return;
+    try {
+        const res = await fetch('/api/questions', { method: 'DELETE' });
+        if (res.ok) loadDbQuestions();
+    } catch (err) { alert('Clear error: ' + err.message); }
+}
+
+function filterDbQuestions() {
+    const term = document.getElementById('db-search-input').value.toLowerCase();
+    const filtered = savedDbQuestions.filter(q =>
+        (q.question_text && q.question_text.toLowerCase().includes(term)) ||
+        (q.question_number && q.question_number.toLowerCase().includes(term)) ||
+        (q.paper_title && q.paper_title.toLowerCase().includes(term))
+    );
+    renderDbQuestions(filtered);
+}
+
+// ================================================
+// EXPORT
+// ================================================
+function exportTokenLogCsv() { window.open('/api/token-log/csv', '_blank'); }
+
+function exportDbJson() {
+    if (savedDbQuestions.length === 0) return alert('No questions to export.');
+    const blob = new Blob([JSON.stringify(savedDbQuestions, null, 2)], { type: 'application/json' });
+    downloadBlob(blob, 'extracted_questions.json');
+}
+
+function exportDbCsv() {
+    if (savedDbQuestions.length === 0) return alert('No questions to export.');
+    let csv = 'ID,Paper Title,Q#,Type,Question Text,Answer Key,Has Figure,Figure URL\n';
+    savedDbQuestions.forEach(q => {
+        const cleanText = (q.question_text || '').replace(/"/g, '""');
+        csv += `"${q.id}","${q.paper_title || ''}","${q.question_number || ''}","${q.question_type || 'mcq'}","${cleanText}","${q.answer_key || ''}","${q.has_figure ? 'Yes' : 'No'}","${q.figure_url || ''}"\n`;
+    });
+    downloadBlob(new Blob([csv], { type: 'text/csv' }), 'extracted_questions.csv');
+}
+
+function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+}
+
+// ================================================
+// MATH RENDERING
+// ================================================
+function renderMathExpressions() {
+    if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+            delimiters: [
+                { left: '\\[', right: '\\]', display: true },
+                { left: '\\(', right: '\\)', display: false },
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+        });
+    }
+}
+
+// ================================================
+// ANALYTICS DASHBOARD
+// ================================================
+async function loadAnalytics() {
+    try {
+        const res = await fetch('/api/token-log/json');
+        const data = await res.json();
+        if (res.ok && data.status === 'success') renderAnalytics(data);
+    } catch (err) { console.error('Analytics load error:', err); }
+}
+
+function formatNumber(n) {
+    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+    return String(n);
+}
+
+function renderAnalytics(data) {
+    document.getElementById('stat-total-calls').textContent = formatNumber(data.total_calls || 0);
+    document.getElementById('stat-total-tokens').textContent = formatNumber(data.total_tokens || 0);
+    document.getElementById('stat-prompt-tokens').textContent = formatNumber(data.total_prompt_tokens || 0);
+    document.getElementById('stat-output-tokens').textContent = formatNumber(data.total_output_tokens || 0);
+    document.getElementById('stat-avg-tokens').textContent = formatNumber(data.avg_tokens_per_call || 0);
+    renderTokenBarChart(data.rows || []);
+    renderAnalyticsTable(data.rows || [], data.total_tokens || 1);
+}
+
+function renderTokenBarChart(rows) {
+    const chartEl = document.getElementById('token-bar-chart');
+    chartEl.innerHTML = '';
+    if (!rows || rows.length === 0) {
+        chartEl.innerHTML = '<div class="chart-empty"><i class="fa-solid fa-chart-column"></i><p>No data yet.</p></div>';
+        return;
+    }
+    const maxTotal = Math.max(...rows.map(r => r.Total_Tokens || 0), 1);
+    const MAX_HEIGHT = 100;
+    rows.forEach((row, idx) => {
+        const promptH = Math.max(2, Math.round(((row.Prompt_Tokens || 0) / maxTotal) * MAX_HEIGHT));
+        const outputH = Math.max(2, Math.round(((row.Output_Tokens || 0) / maxTotal) * MAX_HEIGHT));
+        const time = (row.Timestamp || '').split(' ')[1] || `#${idx+1}`;
+        const group = document.createElement('div');
+        group.className = 'chart-bar-group';
+        group.innerHTML = `
+            <div class="chart-bar-stack">
+                <div class="chart-tooltip">
+                    <strong>${row.Action || ''}</strong><br>
+                    Model: ${row.Model_Name || ''}<br>
+                    Prompt: ${(row.Prompt_Tokens||0).toLocaleString()}<br>
+                    Output: ${(row.Output_Tokens||0).toLocaleString()}<br>
+                    Total: ${(row.Total_Tokens||0).toLocaleString()}
+                </div>
+                <div class="chart-bar-prompt" style="height:${promptH}px;"></div>
+                <div class="chart-bar-output" style="height:${outputH}px;"></div>
+            </div>
+            <div class="chart-bar-label" title="${time}">${time}</div>
+        `;
+        chartEl.appendChild(group);
+    });
+}
+
+function renderAnalyticsTable(rows, maxTotal) {
+    const tbody = document.getElementById('analytics-table-body');
+    tbody.innerHTML = '';
+    if (!rows || rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:32px;">No data yet.</td></tr>';
+        return;
+    }
+    rows.forEach((row, idx) => {
+        const actionLower = (row.Action || '').toLowerCase();
+        let pillClass = 'extraction';
+        if (actionLower.includes('key')) pillClass = 'key';
+        if (actionLower.includes('retry')) pillClass = 'retry';
+        const pct = Math.min(100, Math.round(((row.Total_Tokens || 0) / maxTotal) * 100));
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="mono">${idx+1}</td>
+            <td class="mono">${row.Timestamp || '—'}</td>
+            <td><span class="action-pill ${pillClass}">${row.Action || '?'}</span></td>
+            <td style="font-size:12px;">${row.Model_Name || '—'}</td>
+            <td class="num">${row.Items_Count || 0}</td>
+            <td class="num" style="color:#818CF8;">${(row.Prompt_Tokens||0).toLocaleString()}</td>
+            <td class="num" style="color:#22D3EE;">${(row.Output_Tokens||0).toLocaleString()}</td>
+            <td class="num" style="font-weight:600;">${(row.Total_Tokens||0).toLocaleString()}</td>
+            <td><div class="token-mini-bar"><div class="token-mini-bar-fill" style="width:${pct}%"></div></div></td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// ================================================
+// THEME TOGGLE
+// ================================================
+function initThemeToggle() {
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        toggle.innerHTML = next === 'light' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    });
+}
+
+// ================================================
+// UTILITY
+// ================================================
+function escapeHTML(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// ================================================
+// SUPABASE EXPORT LOGIC
+// ================================================
+function initSupabaseExport() {
+    document.getElementById('export-board-sel').addEventListener('change', loadSubjects);
+    document.getElementById('export-class-sel').addEventListener('change', loadSubjects);
+    document.getElementById('export-subject-sel').addEventListener('change', loadChapters);
+    
+    // Override the save buttons to directly trigger export
+    const overrideBtn = (id) => {
+        const btn = document.getElementById(id);
+        if (btn) {
+            // Remove old listeners by cloning
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            newBtn.addEventListener('click', performSupabaseExport);
+        }
+    };
+    
+    overrideBtn('save-all-hitl-btn');
+    overrideBtn('save-all-db-btn');
+    
+    // Load initial Boards and Classes right away on Step 1
+    loadBoards();
+    loadClasses();
+}
+
+async function fetchSupabaseData(endpoint, selectId, placeholder) {
+    const sel = document.getElementById(selectId);
+    sel.innerHTML = `<option value="">Loading...</option>`;
+    sel.disabled = true;
+    try {
+        const res = await fetch(endpoint);
+        const json = await res.json();
+        if (json.status === 'success') {
+            sel.innerHTML = `<option value="">${placeholder}</option>`;
+            json.data.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.textContent = item.name || item.title || `ID: ${item.id}`;
+                sel.appendChild(opt);
+            });
+            sel.disabled = false;
+        } else {
+            sel.innerHTML = `<option value="">Error loading</option>`;
+        }
+    } catch (err) {
+        sel.innerHTML = `<option value="">Error loading</option>`;
+    }
+}
+
+async function loadBoards() {
+    await fetchSupabaseData('/api/supabase/boards', 'export-board-sel', 'Select Board / Branch');
+}
+
+async function loadClasses() {
+    await fetchSupabaseData('/api/supabase/classes', 'export-class-sel', 'Select Class');
+}
+
+async function loadSubjects() {
+    const boardId = document.getElementById('export-board-sel').value;
+    const classId = document.getElementById('export-class-sel').value;
+    if (!boardId || !classId) {
+        document.getElementById('export-subject-sel').innerHTML = '<option value="">Select Board & Class first</option>';
+        document.getElementById('export-subject-sel').disabled = true;
+        return;
+    }
+    await fetchSupabaseData(`/api/supabase/subjects?board_id=${boardId}&class_id=${classId}`, 'export-subject-sel', 'Select Subject');
+}
+
+async function loadChapters() {
+    const subjectId = document.getElementById('export-subject-sel').value;
+    if (!subjectId) {
+        document.getElementById('export-chapter-sel').innerHTML = '<option value="">Select Subject first</option>';
+        document.getElementById('export-chapter-sel').disabled = true;
+        return;
+    }
+    await fetchSupabaseData(`/api/supabase/chapters?subject_id=${subjectId}`, 'export-chapter-sel', 'Select Chapter');
+}
+
+
+
+async function performSupabaseExport() {
+    const batchName = document.getElementById('export-batch-input').value.trim();
+    
+    if (!batchName) {
+        alert("Please enter a Batch Name in Step 1.");
+        return;
+    }
+    
+    const targetQuestions = (wizard && wizard.allCollectedQuestions && wizard.allCollectedQuestions.length > 0) 
+        ? wizard.allCollectedQuestions 
+        : (typeof currentExtractedQuestions !== 'undefined' ? currentExtractedQuestions : []);
+        
+    if (!targetQuestions || targetQuestions.length === 0) {
+        alert("No questions to export!");
+        return;
+    }
+        
+    const saveBtn = document.getElementById('save-all-hitl-btn') || document.getElementById('save-all-db-btn');
+    const originalText = saveBtn ? saveBtn.innerHTML : "Save All to Database";
+    
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Exporting to Supabase...";
+    }
+    
+    try {
+        const payload = {
+            batch: batchName,
+            questions: targetQuestions
+        };
+        
+        const res = await fetch('/api/supabase/export', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok && data.status === 'success') {
+            alert(data.message);
+            // Switch to DB view
+            loadDbQuestions();
+            const dbTabBtn = document.querySelector('.nav-btn[data-tab="db-tab"]');
+            if(dbTabBtn) dbTabBtn.click();
+        } else {
+            alert("Error: " + (data.detail || "Unknown error"));
+        }
+    } catch (err) {
+        alert("Error: " + err.message);
+    } finally {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = originalText;
+        }
+    }
+}
+
+// Call initSupabaseExport on load
+document.addEventListener('DOMContentLoaded', () => {
+    // Wait a bit to ensure elements are created
+    setTimeout(initSupabaseExport, 500);
+});
+
+// --- Manual Cropping Logic ---
+let cropperInstance = null;
+
+function openCropModal(idx) {
+    const q = wizard.currentPageQuestions[idx];
+    if (!q) return;
+    
+    document.getElementById('crop-q-index').value = idx;
+    
+    const pageUrl = document.getElementById('current-page-img').src;
+    document.getElementById('crop-page-url').value = pageUrl;
+    
+    const cropImg = document.getElementById('cropper-image');
+    cropImg.src = pageUrl;
+    
+    document.getElementById('crop-modal').style.display = 'flex';
+    
+    if (cropperInstance) {
+        cropperInstance.destroy();
+    }
+    
+    setTimeout(() => {
+        cropperInstance = new Cropper(cropImg, {
+            viewMode: 1,
+            dragMode: 'crop',
+            autoCropArea: 0.2,
+            restore: false,
+            guides: true,
+            center: true,
+            highlight: false,
+            cropBoxMovable: true,
+            cropBoxResizable: true,
+            toggleDragModeOnDblclick: false,
+        });
+    }, 100);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const closeCropBtn = document.getElementById('close-crop-modal-btn');
+    const cancelCropBtn = document.getElementById('cancel-crop-btn');
+    if (closeCropBtn) closeCropBtn.onclick = closeCropModal;
+    if (cancelCropBtn) cancelCropBtn.onclick = closeCropModal;
+});
+
+function closeCropModal() {
+    document.getElementById('crop-modal').style.display = 'none';
+    if (cropperInstance) {
+        cropperInstance.destroy();
+        cropperInstance = null;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const saveCropBtn = document.getElementById('save-crop-btn');
+    if (!saveCropBtn) return;
+    saveCropBtn.onclick = async () => {
+    if (!cropperInstance) return;
+    
+    const idx = parseInt(document.getElementById('crop-q-index').value, 10);
+    const q = wizard.currentPageQuestions[idx];
+    const pageUrl = document.getElementById('crop-page-url').value;
+    
+    const btn = document.getElementById('save-crop-btn');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+    btn.disabled = true;
+    
+    const cropData = cropperInstance.getData(true);
+    const imgData = cropperInstance.getImageData();
+    const naturalWidth = imgData.naturalWidth;
+    const naturalHeight = imgData.naturalHeight;
+    
+    const xmin = (cropData.x / naturalWidth) * 1000;
+    const xmax = ((cropData.x + cropData.width) / naturalWidth) * 1000;
+    const ymin = (cropData.y / naturalHeight) * 1000;
+    const ymax = ((cropData.y + cropData.height) / naturalHeight) * 1000;
+    
+    const box = [ymin, xmin, ymax, xmax];
+    
+    try {
+        const response = await fetch('/api/hitl/manual-crop', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ page_url: pageUrl, box: box })
+        });
+        
+        if (!response.ok) {
+            let detail = 'Crop failed';
+            try {
+                const errData = await response.json();
+                detail = errData.detail || detail;
+            } catch (_) {}
+            throw new Error(detail);
+        }
+        const data = await response.json();
+        
+        q.figure_url = data.figure_url;
+        q.has_figure = true;
+        
+        const list = document.getElementById('page-questions-list');
+        const oldCard = list.children[idx];
+        const newCard = createPageMcqCard(q, idx);
+        list.replaceChild(newCard, oldCard);
+        renderMathExpressions();
+        
+        closeCropModal();
+    } catch (err) {
+        console.error(err);
+        alert('Failed to save crop: ' + err.message);
+    } finally {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Save Crop';
+        btn.disabled = false;
+    }
+    };
+});

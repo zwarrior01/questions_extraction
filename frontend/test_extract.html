@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Extraction Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: Inter, sans-serif; background: #0f1117; color: #e2e8f0; margin: 0; padding: 24px; min-height: 100vh; }
+        * { box-sizing: border-box; }
+        a.back { display: inline-flex; align-items: center; gap: 6px; color: #818cf8; text-decoration: none; font-size: 13px; margin-bottom: 16px; }
+        a.back:hover { color: white; }
+        h1 { font-size: 26px; font-weight: 700; background: linear-gradient(135deg, #6366f1, #a78bfa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+        p.sub { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+        .layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+        .panel { background: #1e2433; border: 1px solid #2d3448; border-radius: 12px; padding: 22px; }
+        .sticky { position: sticky; top: 24px; }
+        .sec-title { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+        label { font-size: 12px; color: #94a3b8; font-weight: 500; display: block; margin-bottom: 5px; }
+        input, select { background: #161b27; border: 1px solid #2d3448; border-radius: 8px; color: #e2e8f0; padding: 9px 12px; font-size: 13px; font-family: inherit; width: 100%; transition: border-color .2s; }
+        input:focus, select:focus { outline: none; border-color: #6366f1; }
+        input[type=file] { cursor: pointer; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .fg { margin-bottom: 14px; }
+        .krow { display: flex; gap: 6px; }
+        .krow input { flex: 1; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all .2s; font-family: inherit; }
+        .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; width: 100%; justify-content: center; }
+        .btn-primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+        .btn-sm { padding: 5px 12px; font-size: 11px; background: transparent; border: 1px solid #2d3448; color: #64748b; border-radius: 6px; }
+        .btn-sm:hover { color: #e2e8f0; border-color: #6366f1; }
+        .banner { display: none; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; margin-bottom: 14px; }
+        .banner.loading { display: flex; background: rgba(99,102,241,.15); border: 1px solid rgba(99,102,241,.3); color: #a5b4fc; }
+        .banner.success { display: flex; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); color: #6ee7b7; }
+        .banner.error   { display: flex; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.3); color: #fca5a5; }
+        .img-preview { max-width: 100%; max-height: 380px; border-radius: 8px; border: 1px solid #2d3448; display: none; margin-top: 10px; }
+        .stats { margin-top: 16px; padding-top: 16px; border-top: 1px solid #2d3448; display: none; }
+        .stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
+        .stat-row:last-child { margin-bottom: 0; }
+        .stat-label { color: #94a3b8; }
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-green { background: rgba(16,185,129,.15); color: #10b981; border: 1px solid rgba(16,185,129,.3); }
+        .badge-purple { background: rgba(99,102,241,.15); color: #818cf8; border: 1px solid rgba(99,102,241,.3); }
+        .badge-orange { background: rgba(245,158,11,.15); color: #fbbf24; border: 1px solid rgba(245,158,11,.3); }
+        .badge-gray { background: rgba(148,163,184,.1); color: #94a3b8; border: 1px solid #2d3448; }
+        #results-section { display: none; }
+        .results-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .res-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #a5b4fc; }
+        .q-card { background: #161b27; border: 1px solid #2d3448; border-radius: 10px; padding: 16px; margin-bottom: 12px; transition: border-color .2s; }
+        .q-card:hover { border-color: rgba(99,102,241,.4); }
+        .q-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .q-num { background: linear-gradient(135deg,#6366f1,#8b5cf6); color: white; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+        .pill { padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 600; }
+        .pill-mcq  { background: rgba(99,102,241,.15); color: #818cf8; }
+        .pill-tof  { background: rgba(16,185,129,.15); color: #10b981; }
+        .pill-mtf  { background: rgba(245,158,11,.15); color: #fbbf24; }
+        .pill-subjective { background: rgba(239,68,68,.15); color: #f87171; }
+        .key-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); color: #10b981; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .q-stem { font-size: 14px; line-height: 1.65; color: #e2e8f0; margin-bottom: 12px; }
+        .q-opts { display: flex; flex-direction: column; gap: 6px; }
+        .opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-radius: 6px; background: rgba(255,255,255,.03); border: 1px solid #2d3448; font-size: 13px; }
+        .opt.correct { background: rgba(16,185,129,.08); border-color: rgba(16,185,129,.3); }
+        .opt-lbl { font-weight: 700; min-width: 18px; color: #818cf8; }
+        .opt.correct .opt-lbl { color: #10b981; }
+        .fig-img { max-width: 100%; max-height: 200px; border-radius: 6px; border: 1px solid #2d3448; margin-top: 10px; }
+        .fig-note { font-size: 11px; color: #64748b; margin-top: 8px; }
+        .explain { margin-top: 10px; padding: 8px 12px; background: rgba(99,102,241,.07); border: 1px solid rgba(99,102,241,.2); border-radius: 6px; font-size: 12px; color: #94a3b8; }
+        .raw-json { background: #0f1117; border: 1px solid #2d3448; border-radius: 8px; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94a3b8; max-height: 280px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; display: none; margin-bottom: 14px; }
+        .empty { text-align: center; color: #64748b; padding: 48px 24px; }
+        .empty i { font-size: 36px; margin-bottom: 12px; color: #2d3448; }
+        .empty p { font-size: 14px; margin-bottom: 4px; }
+        .spin { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        hr { border: none; border-top: 1px solid #2d3448; margin: 14px 0; }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back"><i class="fa-solid fa-arrow-left"></i> Back to Main App</a>
+
+<h1><i class="fa-solid fa-flask" style="-webkit-text-fill-color:inherit;"></i> Quick Extraction Test</h1>
+<p class="sub">Upload one question page image and see extracted questions instantly — no wizard flow required</p>
+
+<div class="layout">
+
+    <!-- Config Panel -->
+    <div class="sticky">
+        <div class="panel">
+            <div class="sec-title"><i class="fa-solid fa-gear"></i> Configuration</div>
+
+            <div class="fg">
+                <label>Gemini API Key *</label>
+                <div class="krow">
+                    <input type="password" id="api-key" placeholder="AIza..." autocomplete="off">
+                    <button class="btn btn-sm" onclick="toggleKey()" id="toggle-btn" style="min-width:40px;"><i class="fa-solid fa-eye"></i></button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="fg">
+                    <label>Model</label>
+                    <select id="model-sel">
+                        <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
+                        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                        <option value="gemini-1.5-flash-8b">gemini-1.5-flash-8b</option>
+                        <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                        <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label>Page #</label>
+                    <input type="number" id="page-num" value="1" min="1">
+                </div>
+            </div>
+
+            <div class="fg">
+                <label>Paper Title (optional)</label>
+                <input type="text" id="paper-title" placeholder="Biology Paper 2024">
+            </div>
+
+            <hr>
+
+            <div class="fg">
+                <label>Question Image *</label>
+                <input type="file" id="img-input" accept="image/*" onchange="previewImg(this)">
+                <img id="img-preview" class="img-preview" alt="Preview">
+            </div>
+
+            <div id="banner" class="banner">
+                <i class="fa-solid fa-circle-notch spin" id="banner-icon"></i>
+                <span id="banner-text">Extracting...</span>
+            </div>
+
+            <button class="btn btn-primary" id="extract-btn" onclick="runExtract()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Extract Questions
+            </button>
+
+            <!-- Stats -->
+            <div class="stats" id="stats">
+                <div class="sec-title" style="margin-bottom:12px;"><i class="fa-solid fa-chart-bar"></i> Results</div>
+                <div class="stat-row"><span class="stat-label">Questions</span><span class="badge badge-green" id="s-q">—</span></div>
+                <div class="stat-row"><span class="stat-label">Model Used</span><span class="badge badge-purple" id="s-m">—</span></div>
+                <div class="stat-row"><span class="stat-label">With Figures</span><span class="badge badge-orange" id="s-f">—</span></div>
+                <div class="stat-row"><span class="stat-label">Time</span><span class="badge badge-gray" id="s-t">—</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div>
+        <div id="empty-state" class="panel">
+            <div class="empty">
+                <div><i class="fa-solid fa-image"></i></div>
+                <p style="font-weight:600;">Select an image and extract</p>
+                <p>Extracted questions will appear here instantly.</p>
+            </div>
+        </div>
+
+        <div id="results-section">
+            <div class="results-bar">
+                <div class="res-title"><i class="fa-solid fa-list-check"></i> Extracted Questions</div>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-sm" onclick="toggleRaw()"><i class="fa-solid fa-code"></i> Raw JSON</button>
+                    <button class="btn btn-sm" id="copy-btn" onclick="copyJson()"><i class="fa-solid fa-copy"></i> Copy</button>
+                </div>
+            </div>
+            <pre class="raw-json" id="raw-json"></pre>
+            <div id="q-container"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let lastData = null;
+
+function toggleKey() {
+    const inp = document.getElementById('api-key');
+    const btn = document.getElementById('toggle-btn');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.innerHTML = inp.type === 'password' ? '<i class="fa-solid fa-eye"></i>' : '<i class="fa-solid fa-eye-slash"></i>';
+}
+
+function previewImg(input) {
+    const p = document.getElementById('img-preview');
+    if (input.files && input.files[0]) {
+        const r = new FileReader();
+        r.onload = e => { p.src = e.target.result; p.style.display = 'block'; };
+        r.readAsDataURL(input.files[0]);
+    }
+}
+
+function setBanner(type, icon, text) {
+    const el = document.getElementById('banner');
+    el.className = 'banner ' + type;
+    document.getElementById('banner-icon').className = 'fa-solid ' + icon + (type === 'loading' ? ' spin' : '');
+    document.getElementById('banner-text').textContent = text;
+}
+
+function clearBanner() { document.getElementById('banner').className = 'banner'; }
+
+async function runExtract() {
+    const key = document.getElementById('api-key').value.trim();
+    const imgFile = document.getElementById('img-input').files[0];
+    if (!key) { alert('Enter API key'); return; }
+    if (!imgFile) { alert('Select an image'); return; }
+
+    const btn = document.getElementById('extract-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-circle-notch spin"></i> Extracting...';
+    setBanner('loading', 'fa-circle-notch', 'Sending to Gemini...');
+
+    const t0 = Date.now();
+    const fd = new FormData();
+    fd.append('api_key', key);
+    fd.append('model_name', document.getElementById('model-sel').value);
+    fd.append('crop_model_name', document.getElementById('model-sel').value);
+    fd.append('page_number', document.getElementById('page-num').value);
+    fd.append('paper_title', document.getElementById('paper-title').value || 'Test Paper');
+    fd.append('section_config', '[]');
+    fd.append('key_map', '{}');
+    fd.append('page_image', imgFile);
+
+    try {
+        const res = await fetch('/api/hitl/extract-page', { method: 'POST', body: fd });
+        const data = await res.json();
+        const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+        if (!res.ok || data.status !== 'success') throw new Error(data.detail || 'Extraction failed');
+        lastData = data;
+        renderResults(data, elapsed);
+        setBanner('success', 'fa-check-circle', `Done! ${data.questions.length} question(s) in ${elapsed}s`);
+    } catch (err) {
+        setBanner('error', 'fa-triangle-exclamation', 'Error: ' + err.message);
+        console.error(err);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Extract Questions';
+    }
+}
+
+function renderResults(data, elapsed) {
+    const qs = data.questions || [];
+    document.getElementById('s-q').textContent = qs.length;
+    document.getElementById('s-m').textContent = data.model_used || 'N/A';
+    document.getElementById('s-f').textContent = qs.filter(q => q.has_figure).length;
+    document.getElementById('s-t').textContent = elapsed + 's';
+    document.getElementById('stats').style.display = 'block';
+    document.getElementById('raw-json').textContent = JSON.stringify(data, null, 2);
+    document.getElementById('empty-state').style.display = 'none';
+    document.getElementById('results-section').style.display = 'block';
+
+    const c = document.getElementById('q-container');
+    c.innerHTML = '';
+
+    if (qs.length === 0) {
+        c.innerHTML = '<div class="panel"><div class="empty"><div><i class="fa-solid fa-circle-question"></i></div><p>No questions extracted</p><p>Try a different image or model.</p></div></div>';
+        return;
+    }
+
+    qs.forEach((q, i) => {
+        const t = (q.question_type || 'mcq').toLowerCase();
+        const tl = { mcq:'MCQ', tof:'True/False', mtf:'Match', subjective:'Subjective' }[t] || 'MCQ';
+
+        let opts = '';
+        if (q.options && q.options.length) {
+            opts = '<div class="q-opts">' + q.options.map(o => {
+                const c = q.answer_key && q.answer_key.toUpperCase() === o.label.toUpperCase();
+                return `<div class="opt ${c ? 'correct' : ''}"><span class="opt-lbl">${o.label}</span><span>${esc(o.text)}</span></div>`;
+            }).join('') + '</div>';
+        }
+
+        let fig = '';
+        if (q.has_figure && q.figure_url) {
+            fig = `<div class="fig-note"><i class="fa-solid fa-crop-simple"></i> Cropped Figure</div><img class="fig-img" src="${q.figure_url}" alt="Figure">`;
+        } else if (q.has_figure) {
+            fig = `<div class="fig-note"><i class="fa-solid fa-image"></i> Figure detected — no crop available${q.figure_box ? ' box: ['+q.figure_box.map(v=>v.toFixed(0)).join(',')+']' : ''}</div>`;
+        }
+
+        const keyBadge = q.answer_key ? `<span class="key-badge"><i class="fa-solid fa-check-circle"></i> ${q.answer_key}</span>` : '';
+        const explain = q.explanation ? `<div class="explain"><strong>Explanation:</strong> ${esc(q.explanation)}</div>` : '';
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+            <div class="q-header">
+                <span class="q-num">Q${q.question_number || (i+1)}</span>
+                <span class="pill pill-${t}">${tl}</span>
+                ${keyBadge}
+            </div>
+            <div class="q-stem">${esc(q.question_text)}</div>
+            ${fig}
+            ${opts}
+            ${explain}
+        `;
+        c.appendChild(card);
+    });
+
+    renderMath();
+}
+
+function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderMath() {
+    if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+            delimiters: [
+                {left:'\\[', right:'\\]', display:true},
+                {left:'\\(', right:'\\)', display:false},
+                {left:'$$', right:'$$', display:true},
+                {left:'$', right:'$', display:false}
+            ],
+            throwOnError: false
+        });
+    }
+}
+
+function toggleRaw() {
+    const el = document.getElementById('raw-json');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+async function copyJson() {
+    if (!lastData) return;
+    await navigator.clipboard.writeText(JSON.stringify(lastData, null, 2));
+    const b = document.getElementById('copy-btn');
+    b.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+    setTimeout(() => { b.innerHTML = '<i class="fa-solid fa-copy"></i> Copy'; }, 2000);
+}
+
+// Auto-load saved API key
+const saved = localStorage.getItem('gemini_api_key');
+if (saved) document.getElementById('api-key').value = saved;
+document.getElementById('api-key').addEventListener('input', e => {
+    if (e.target.value) localStorage.setItem('gemini_api_key', e.target.value);
+});
+</script>
+</body>
+</html>
