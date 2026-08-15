@@ -3,7 +3,7 @@ import json
 import os
 from typing import List, Dict, Any, Optional
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "questions.db")
+DB_PATH = os.getenv("DB_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "questions.db"))
 
 def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
@@ -94,6 +94,10 @@ def save_question_to_db(question_data: Dict[str, Any]) -> int:
     figure_box_str = json.dumps(question_data.get("figure_box")) if question_data.get("figure_box") else None
     q_type = question_data.get("question_type", "mcq")
 
+    explanation_val = question_data.get("explanation", "")
+    if isinstance(explanation_val, (dict, list)):
+        explanation_val = json.dumps(explanation_val)
+
     cursor.execute("""
     INSERT INTO questions (
         paper_title, question_number, question_type, question_text, explanation, answer_key,
@@ -104,7 +108,7 @@ def save_question_to_db(question_data: Dict[str, Any]) -> int:
         str(question_data.get("question_number", "")),
         q_type,
         question_data.get("question_text", ""),
-        question_data.get("explanation", ""),
+        explanation_val,
         question_data.get("answer_key", ""),
         question_data.get("source_page", ""),
         1 if question_data.get("has_figure") else 0,
@@ -146,6 +150,11 @@ def get_all_questions() -> List[Dict[str, Any]]:
         if q_dict.get("figure_box"):
             try:
                 q_dict["figure_box"] = json.loads(q_dict["figure_box"])
+            except Exception:
+                pass
+        if q_dict.get("explanation"):
+            try:
+                q_dict["explanation"] = json.loads(q_dict["explanation"])
             except Exception:
                 pass
         questions.append(q_dict)

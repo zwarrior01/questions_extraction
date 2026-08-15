@@ -211,14 +211,41 @@ def call_llm_with_fallback(provider: str, client_type: str, client: Any, model_n
 
     if provider == "meta":
         print(f"Calling Meta API with model: '{model_name}'")
-        # Add a strong system message so the model always returns a JSON array
-        system_msg = (
-            "You are a precise JSON extraction assistant. "
-            "You MUST always respond with a valid JSON ARRAY (starting with '[' and ending with ']') "
-            "containing all extracted question objects. "
-            "NEVER return a single object, NEVER return a dict keyed by question number. "
-            "ALWAYS return a flat JSON array like: [{...}, {...}, {...}]."
-        )
+        
+        # Detect the task dynamically from the prompt text
+        prompt_text = ""
+        for item in contents:
+            if isinstance(item, str):
+                prompt_text += item.lower()
+                
+        if "answer key" in prompt_text or "flat_answers" in prompt_text:
+            system_msg = (
+                "You are a precise JSON extraction assistant. "
+                "You MUST always respond with a valid JSON object (starting with '{' and ending with '}') "
+                "containing the extracted answer keys as requested. "
+                "NEVER return a JSON array."
+            )
+        elif "expert bounding box extractor" in prompt_text or ("ymin" in prompt_text and "question_text" not in prompt_text):
+            system_msg = (
+                "You are a precise JSON assistant. "
+                "You MUST always respond with a valid JSON object mapping question numbers to bounding boxes. "
+                "NEVER return a JSON array."
+            )
+        elif "latex" in prompt_text:
+            system_msg = (
+                "You are a precise JSON assistant. "
+                "Ensure correct LaTeX math formatting for the question."
+            )
+        else:
+            # Default: Question Extraction
+            system_msg = (
+                "You are a precise JSON extraction assistant. "
+                "You MUST always respond with a valid JSON ARRAY (starting with '[' and ending with ']') "
+                "containing all extracted question objects. "
+                "NEVER return a single object, NEVER return a dict keyed by question number. "
+                "ALWAYS return a flat JSON array like: [{...}, {...}, {...}]."
+            )
+            
         messages = format_contents_for_openai(contents, system_message=system_msg)
         response = client.chat.completions.create(
             model=model_name,
@@ -471,6 +498,54 @@ def process_question_page(image_path: str, api_key: str, model_name: str = "gemi
     """Single page convenience wrapper."""
     return process_question_pages([image_path], api_key, model_name, paper_title)
 
+def normalize_extracted_key(parsed: Any, total_expected: int = 0) -> Dict[str, Any]:
+    """
+    Normalizes the parsed key extraction result into a standard format:
+    {"sections": [...], "flat_answers": {...}}
+    """
+    sections = []
+    flat_answers = {}
+
+    if isinstance(parsed, dict):
+        sections = parsed.get("sections", []) or []
+        flat_answers = parsed.get("flat_answers", {}) or {}
+        
+        # If flat_answers is empty but there are other keys (flat key structure)
+        if not flat_answers and not sections:
+            flat_answers = {k: v for k, v in parsed.items() if k not in ("sections", "flat_answers")}
+            
+    elif isinstance(parsed, list):
+        for idx, item in enumerate(parsed):
+            if isinstance(item, dict):
+                if "question_number" in item and ("answer" in item or "answer_key" in item):
+                    q_num = str(item.get("question_number", ""))
+                    q_ans = str(item.get("answer") or item.get("answer_key", ""))
+                    if q_num and q_ans:
+                        flat_answers[q_num] = q_ans
+                else:
+                    for k, v in item.items():
+                        flat_answers[str(k)] = v
+            elif isinstance(item, str):
+                flat_answers[str(idx + 1)] = item
+
+    # Build clean normalized key_map
+    key_map = {}
+    if isinstance(flat_answers, dict):
+        for k, v in flat_answers.items():
+            nk = re.sub(r"[^\d]", "", str(k))
+            if nk:
+                key_map[nk] = str(v).strip().upper()
+    else:
+        flat_answers = {}
+
+    return {
+        "key_map": key_map,
+        "sections": sections,
+        "flat_answers": key_map,
+        "total_extracted": len(key_map),
+        "total_expected": total_expected
+    }
+
 def process_answer_key(key_image_path: Optional[str], key_text: Optional[str], api_key: str, model_name: str = "gemini-3.5-flash-lite") -> Dict[str, Any]:
     """Extract answer key from image and/or text. Returns the full structured key object."""
     if not key_image_path and not key_text:
@@ -499,10 +574,7 @@ def process_answer_key(key_image_path: Optional[str], key_text: Optional[str], a
     try:
         import json_repair
         parsed = json_repair.repair_json(cleaned, return_objects=True)
-        if isinstance(parsed, dict):
-            return parsed
-        # If model returned a flat dict like {"1": "A"}, wrap it
-        return {"sections": [], "flat_answers": parsed}
+        return normalize_extracted_key(parsed)
     except Exception as e:
         print(f"Error parsing Answer Key JSON: {e}\nRaw:\n{response_text[:300]}")
         return {}
@@ -645,7 +717,13 @@ def merge_questions_and_keys(questions: List[Dict[str, Any]], key_data: Dict[str
 # HITL WIZARD — New focused extraction functions
 # ====================================================
 
-def build_single_page_prompt(section_config: List[Dict], page_number: int, taxonomy: List[Dict] = None) -> str:
+def build_single_page_prompt(
+    section_config: List[Dict],
+    page_number: int,
+    taxonomy: List[Dict] = None,
+    generate_explanation: bool = False,
+    answer_extraction_mode: str = "separate_key"
+) -> str:
     """Builds a focused extraction prompt for a single page."""
     sections_text = ""
     if section_config:
@@ -666,7 +744,64 @@ def build_single_page_prompt(section_config: List[Dict], page_number: int, taxon
                 taxonomy_context += f"    * Subtopic ID: {sub.get('id')} ({sub.get('name')})\n"
         taxonomy_context += "\nMatch the question content to the most relevant Subtopic ID.\n"
 
-    return f"""You are an expert educational AI. You are processing PAGE {page_number} of an exam paper.
+    # Determine explanation description and extra fields based on extraction mode and settings
+    is_embedded = (answer_extraction_mode == "embedded_answers")
+    
+    # 1. Answer Key output field instruction
+    if is_embedded:
+        answer_key_desc = "- answer_key: The correct answer option letter printed next to or below the question/solution on the page (e.g. \"A\", \"B\", \"C\", \"D\")."
+        answer_key_field = "\n- answer_key (string)"
+        predicted_answer_desc = "- predicted_answer: The correct answer option letter (e.g. \"A\", \"B\", \"C\", \"D\"). Should match answer_key."
+    else:
+        answer_key_desc = ""
+        answer_key_field = ""
+        predicted_answer_desc = "- predicted_answer: The correct answer option letter solved by you (e.g. \"A\", \"B\", \"C\", \"D\")."
+
+    # 2. Explanation field instruction
+    use_structured_explanation = is_embedded or generate_explanation
+    
+    if use_structured_explanation:
+        if is_embedded and not generate_explanation:
+            explanation_desc = "- explanation: A detailed JSON Object containing step-by-step solutions extracted from the printed explanations/procedures on the page, conforming to the EXPLANATION SCHEMA below."
+        elif is_embedded and generate_explanation:
+            explanation_desc = "- explanation: A detailed JSON Object containing step-by-step solutions. Extract any printed explanations on the page and enhance/solve them to form a complete solution conforming to the EXPLANATION SCHEMA below."
+        else:
+            # Separate key, generate_explanation is true
+            explanation_desc = "- explanation: A detailed JSON Object containing step-by-step generated solutions conforming to the EXPLANATION SCHEMA below."
+            
+        explanation_extra_fields = f'\n- predicted_answer (string, correct option, e.g. "A", "B", "C", "D"){answer_key_field}'
+        
+        explanation_schema_text = """
+EXPLANATION SCHEMA (Use this schema for the 'explanation' field):
+{
+  "summary": "A high-level text summary of how to solve the question.",
+  "definition": "Key definition or formula to highlight (automatically displayed in a Blue Box).",
+  "steps": [
+    {
+      "step_number": 1,
+      "title": "Step title (optional)",
+      "text": "Detailed step instruction text.",
+      "image_url": ""
+    }
+  ],
+  "common_mistake": "Common pitfalls or wrong assumptions to avoid (automatically displayed in a Yellow Warning Box)."
+}
+
+EXPLANATION FORMATTING RULES:
+1. Bold Text: Wrap text in double asterisks, e.g. **Important Note:**.
+2. Inline Math: Wrap equations inside single dollar signs, e.g. $E = mc^2$ or $x^2 + y^2 = z^2$.
+3. Block Math: Wrap inside double dollar signs, e.g. $$\\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}$$.
+4. Chemistry Equations: Wrap equations inside KaTeX chemistry macro: \\ce{H2O}.
+5. Newlines: Use \\n to force a newline.
+6. Crucial Escaping: In the JSON explanation payload, every backslash (\\) inside string values (like \\frac, \\ce, \\theta, \\n) MUST be double-escaped as \\\\ so that JSON parsers do not strip them.
+"""
+    else:
+        explanation_desc = "- explanation: Any explanation, solution hints, or notes printed on the page for this question (or empty string if none)."
+        explanation_extra_fields = ""
+        explanation_schema_text = ""
+
+    # Build the task instruction prompt
+    task_instructions = f"""You are an expert educational AI. You are processing PAGE {page_number} of an exam paper.
 
 EXAM STRUCTURE (for your reference):
 {sections_text}
@@ -680,6 +815,21 @@ TASK: Extract EVERY SINGLE question that is visible on THIS PAGE.
 - MATH: use LaTeX \\( ... \\) for inline and \\[ ... \\] for block math.
 - FIGURES: if a question has a diagram/graph/figure, set has_figure=true and provide figure_box=[ymin,xmin,ymax,xmax] in 0-1000 normalized coordinates.
 - SUBTOPIC: include `subtopic_id` using the exact ID from the list provided above based on content. Use an empty string if no relevant subtopic exists.
+"""
+
+    if is_embedded:
+        task_instructions += """
+EMBEDDED ANSWERS MODE (CRITICAL):
+- The page contains correct answers and/or detailed solution procedures directly under or near each question.
+- You MUST find and extract these correct options (e.g. "A", "B", "C", "D") and their solutions.
+- Populate `answer_key` and `predicted_answer` with the correct option letter.
+- Parse the printed explanation and map it into the structured explanation schema. If no explanation text is visible, set the fields in the explanation object to empty values.
+"""
+
+    example_ans_key = ',\n    "answer_key": "B"' if is_embedded else ""
+    example_explanation = '{"summary": "", "definition": "", "steps": [], "common_mistake": ""}' if use_structured_explanation else '""'
+
+    return f"""{task_instructions}
 
 OUTPUT: Return ONLY a valid JSON array. No markdown, no commentary.
 
@@ -688,12 +838,19 @@ FIELDS PER QUESTION:
 - question_type ("mcq"/"tof"/"mtf"/"subjective")
 - question_text (full stem with LaTeX)
 - options (list of {{"label":"A","text":"..."}}, empty [] if not MCQ)
-- explanation (string, empty if none)
+{explanation_desc}{explanation_extra_fields}
 - has_figure (boolean)
 - figure_box ([ymin,xmin,ymax,xmax] or null)
 - page_index (always 0 for single-page call)
 - subtopic_id (string, exact ID from list)
+- is_incomplete (boolean, true if this question stem, options, or explanation is cut off at the bottom of the page and continues onto the next page)
+- is_continuation (boolean, true if the text at the top of this page is a continuation/fragment of a question from the previous page)
 
+PAGE BOUNDARY RULES:
+- If a question starts near the bottom of this page but its options or explanation are cut off and continue on the next page, set `is_incomplete` to true.
+- If the text at the top of this page is a continuation/dangling fragment of a question from the previous page, set `is_continuation` to true.
+
+{explanation_schema_text}
 EXAMPLE:
 [
   {{
@@ -701,11 +858,14 @@ EXAMPLE:
     "question_type": "mcq",
     "question_text": "What is \\( 2+2 \\)?",
     "options": [{{"label":"A","text":"3"}},{{"label":"B","text":"4"}},{{"label":"C","text":"5"}},{{"label":"D","text":"6"}}],
-    "explanation": "",
+    "explanation": {example_explanation},
     "has_figure": false,
     "figure_box": null,
     "page_index": 0,
-    "subtopic_id": "subtopic-uuid-here"
+    "subtopic_id": "subtopic-uuid-here",
+    "is_incomplete": false,
+    "is_continuation": false,
+    "predicted_answer": "B"{example_ans_key}
   }}
 ]
 """
@@ -761,33 +921,114 @@ Use this section information to correctly map answer key entries to absolute que
     try:
         import json_repair
         parsed = json_repair.repair_json(cleaned, return_objects=True)
-        if not isinstance(parsed, dict):
-            parsed = {"flat_answers": parsed}
     except Exception as e:
         print(f"Key parse error: {e}\nRaw:\n{response_text[:300]}")
         parsed = {}
 
-    flat_answers = parsed.get("flat_answers", {}) or {}
-    # If nothing in flat_answers, try treating the whole object as flat
-    if not flat_answers and not parsed.get("sections"):
-        flat_answers = {k: v for k, v in parsed.items() if k not in ("sections", "flat_answers")}
-
-    # Build clean normalized key_map
-    key_map = {}
-    for k, v in flat_answers.items():
-        nk = re.sub(r"[^\d]", "", str(k))
-        if nk:
-            key_map[nk] = str(v).strip().upper()
-
+    normalized = normalize_extracted_key(parsed, total_expected=total_expected)
     return {
-        "key_map": key_map,
-        "sections": parsed.get("sections", []),
-        "flat_answers": flat_answers,
-        "total_extracted": len(key_map),
-        "total_expected": total_expected,
+        **normalized,
         "model_used": used_model
     }
 
+
+def generate_explanation_for_question(
+    question_text: str,
+    options: List[Dict[str, str]],
+    correct_answer: str,
+    api_key: str,
+    model_name: str = "gemini-3.5-flash-lite"
+) -> Dict[str, Any]:
+    """
+    Generates a structured explanation in JSON format for a single question
+    and its correct answer key.
+    """
+    provider, client_type, client = get_llm_client(api_key, model_name)
+    
+    options_text = ""
+    if options:
+        options_text = "OPTIONS:\n" + "\n".join([f"- {opt.get('label', '')}: {opt.get('text', '')}" for opt in options])
+        
+    prompt = f"""You are an expert educational AI.
+Your task is to write a detailed, step-by-step explanation for the following exam question.
+
+QUESTION:
+{question_text}
+
+{options_text}
+
+CORRECT ANSWER:
+{correct_answer}
+
+INSTRUCTION:
+Write a detailed explanation of the solution that shows step-by-step how to solve the question and arrive at the correct answer: {correct_answer}.
+
+You MUST return ONLY a valid JSON object representing the explanation. Do NOT include markdown formatting, code block fences, or commentary outside the JSON.
+
+EXPLANATION SCHEMA:
+{{
+  "summary": "A high-level text summary of how to solve the question.",
+  "definition": "Key definition or formula to highlight (automatically displayed in a Blue Box).",
+  "steps": [
+    {{
+      "step_number": 1,
+      "title": "Step title (optional)",
+      "text": "Detailed step instruction text.",
+      "image_url": ""
+    }}
+  ],
+  "common_mistake": "Common pitfalls or wrong assumptions to avoid (automatically displayed in a Yellow Warning Box)."
+}}
+
+FORMATTING RULES:
+1. Bold Text: Wrap text in double asterisks, e.g. **Important Note:**.
+2. Inline Math: Wrap equations inside single dollar signs, e.g. $E = mc^2$ or $x^2 + y^2 = z^2$.
+3. Block Math: Wrap inside double dollar signs, e.g. $$\\frac{{-b \\pm \\sqrt{{b^2-4ac}}}}{{2a}}$$.
+4. Chemistry Equations: Wrap equations inside KaTeX chemistry macro: \\ce{{H2O}} or \\ce{{CO2 + H2O -> H2CO3}}.
+5. Newlines: Use \\n to force a newline.
+
+CRUCIAL ESCAPING RULE:
+Because this is JSON, every backslash (\\) in LaTeX commands (e.g. \\frac, \\ce, \\theta, \\text, \\lambda, \\approx) and newlines (\\n) MUST be double-escaped as \\\\ (e.g., \\\\frac, \\\\ce, \\\\theta, \\\\text, \\\\lambda, \\\\approx, \\\\n) in the JSON payload so they render correctly in KaTeX.
+
+Example Output:
+{{
+  "summary": "We calculate the wavelength of a photon released during an electron transition using Rydberg's formula.",
+  "definition": "Rydberg Formula:\\n$$\\\\frac{{1}}{{\\\\lambda}} = R_H \\\\left( \\\\frac{{1}}{{n_1^2}} - \\\\frac{{1}}{{n_2^2}} \\\\right)$$",
+  "steps": [
+    {{
+      "step_number": 1,
+      "title": "Identify values",
+      "text": "Transition from $n_2 = 3$ to $n_1 = 2$. Rydberg's constant $R_H \\\\approx 1.097 \\\\times 10^7 \\\\text{{ m}}^{{-1}}$."
+    }}
+  ],
+  "common_mistake": "Ensure correct transition levels are used. Reverse order results in negative wavelength."
+}}
+"""
+    contents = [prompt]
+    response_text, raw_response, used_model = call_llm_with_fallback(provider, client_type, client, model_name, contents)
+    log_token_usage("Single Question Explanation Generation", used_model, 1, raw_response)
+    
+    cleaned = clean_json_response(response_text)
+    
+    import json_repair
+    parsed = None
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        try:
+            parsed = json_repair.repair_json(cleaned, return_objects=True)
+        except Exception as e:
+            print(f"[Explanation AI] Failed parsing generated explanation: {e}")
+            
+    if isinstance(parsed, dict) and "summary" in parsed:
+        return parsed
+        
+    return {
+        "summary": cleaned or "Detailed explanation could not be parsed.",
+        "definition": "",
+        "steps": [],
+        "common_mistake": ""
+    }
 
 def extract_single_page(
     image_path: str,
@@ -798,7 +1039,9 @@ def extract_single_page(
     model_name: str = "gemini-3.5-flash-lite",
     crop_model_name: str = "gemini-3.5-flash-lite",
     paper_title: str = "Exam Paper",
-    taxonomy: List[Dict] = None
+    taxonomy: List[Dict] = None,
+    generate_explanation: bool = False,
+    answer_extraction_mode: str = "separate_key"
 ) -> Dict[str, Any]:
     """
     HITL Step 4: Extract questions from a single page image.
@@ -808,7 +1051,13 @@ def extract_single_page(
     provider, client_type, client = get_llm_client(api_key, model_name)
 
     img = Image.open(image_path)
-    prompt = build_single_page_prompt(section_config, page_number, taxonomy)
+    prompt = build_single_page_prompt(
+        section_config,
+        page_number,
+        taxonomy,
+        generate_explanation=generate_explanation,
+        answer_extraction_mode=answer_extraction_mode
+    )
     contents = [f"--- PAGE {page_number} ---", img, prompt]
 
     response_text, raw_response, used_model = call_llm_with_fallback(provider, client_type, client, model_name, contents)
@@ -871,10 +1120,32 @@ Example:
         if q_type not in ["mcq", "tof", "mtf", "subjective"]:
             q_type = "mcq"
 
-        # Match answer key
+        # Resolve correct answer
         q_num_raw = str(q.get("question_number", ""))
         q_num_clean = re.sub(r"[^\d]", "", q_num_raw)
-        answer_key = key_map.get(q_num_clean, "") or key_map.get(q_num_raw, "")
+        
+        answer_key = ""
+        if answer_extraction_mode == "embedded_answers":
+            answer_key = str(q.get("answer_key") or q.get("predicted_answer") or "").strip().upper()
+        else:
+            answer_key = key_map.get(q_num_clean, "") or key_map.get(q_num_raw, "")
+
+        explanation = q.get("explanation", "")
+        if generate_explanation or answer_extraction_mode == "embedded_answers":
+            if isinstance(explanation, str) and explanation.strip():
+                try:
+                    import json_repair
+                    explanation = json_repair.repair_json(explanation, return_objects=True)
+                except Exception:
+                    pass
+            # Ensure it is wrapped if it fails parsing or is still a string
+            if isinstance(explanation, str):
+                explanation = {
+                    "summary": explanation,
+                    "definition": "",
+                    "steps": [],
+                    "common_mistake": ""
+                }
 
         q_item = {
             "paper_title": paper_title,
@@ -882,13 +1153,14 @@ Example:
             "question_type": q_type,
             "question_text": q.get("question_text", ""),
             "options": q.get("options", []),
-            "explanation": q.get("explanation", ""),
-            "answer_key": "",  # Skipped matching during extraction phase; handled in final review
+            "explanation": explanation,
+            "answer_key": answer_key,
             "subtopic_id": q.get("subtopic_id", ""),
             "source_page": source_filename,
             "has_figure": bool(q.get("has_figure", False)),
             "figure_url": None,
-            "figure_box": q.get("figure_box")
+            "figure_box": q.get("figure_box"),
+            "predicted_answer": q.get("predicted_answer", "")
         }
 
         # Crop figure if box provided

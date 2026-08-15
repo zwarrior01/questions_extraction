@@ -93,19 +93,41 @@ def get_chapter_taxonomy(chapter_id: str) -> List[Dict[str, Any]]:
 
 def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
     client = get_supabase_client()
+    import json
     
     db_rows = []
     for q in questions:
         question_type = q.get("question_type", "mcq")
         
+        # Standardize explanation format: must be a dict conforming to the schema or None
+        explanation = q.get("explanation", "")
+        if isinstance(explanation, str) and explanation.strip():
+            try:
+                explanation = json.loads(explanation)
+            except Exception:
+                # Wrap plain text in standard schema
+                explanation = {
+                    "summary": explanation,
+                    "definition": "",
+                    "steps": [],
+                    "common_mistake": ""
+                }
+        elif isinstance(explanation, dict):
+            pass
+        else:
+            explanation = None
+
         # Apply extra escapes for LaTeX rendering in the frontend application
         question_text = add_extra_escapes(q.get("question_text", ""))
-        explanation = add_extra_escapes(q.get("explanation", ""))
+        if explanation is not None:
+            explanation = add_extra_escapes(explanation)
         options = add_extra_escapes(q.get("options", []))
         correct_answer = add_extra_escapes(q.get("answer_key", ""))
         
         media_url = q.get("figure_url")
         subtopic_id = q.get("subtopic_id")
+        if not subtopic_id or not str(subtopic_id).strip():
+            subtopic_id = None
         
         # Determine specific JSON structures based on question type
         question_data = {}
@@ -145,7 +167,8 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
             "subtopic_id": subtopic_id,
             "batch": batch_name,
             "media_url": media_url,
-            "is_ai_generated": True
+            "is_ai_generated": True,
+            "explanation": explanation
         }
         db_rows.append(row)
         

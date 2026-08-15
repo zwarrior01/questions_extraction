@@ -54,6 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('close-raw-btn')?.addEventListener('click', () => {
         document.getElementById('raw-response-modal').style.display = 'none';
     });
+
+    // Step 4 back button
+    document.getElementById('step4-back-btn')?.addEventListener('click', () => {
+        const answerMode = document.getElementById('answer-mode-select').value;
+        if (answerMode === 'embedded_answers') {
+            goToStep(2);
+        } else {
+            goToStep(3);
+        }
+    });
 });
 
 // ================================================
@@ -161,12 +171,25 @@ function initDropzones() {
     const keyDropzone = document.getElementById('key-dropzone');
 
     questionInput.addEventListener('change', e => {
-        wizard.questionFiles = [...wizard.questionFiles, ...Array.from(e.target.files)];
-        renderQuestionPreviews();
+        const files = Array.from(e.target.files);
+        const pdfFile = files.find(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+        if (pdfFile) {
+            handlePdfSelected(pdfFile);
+        } else {
+            clearSelectedPdf();
+            wizard.questionFiles = [...wizard.questionFiles, ...files.filter(f => f.type.startsWith('image/'))];
+            renderQuestionPreviews();
+        }
     });
     setupDragEvents(questionDropzone, files => {
-        wizard.questionFiles = [...wizard.questionFiles, ...files];
-        renderQuestionPreviews();
+        const pdfFile = files.find(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+        if (pdfFile) {
+            handlePdfSelected(pdfFile);
+        } else {
+            clearSelectedPdf();
+            wizard.questionFiles = [...wizard.questionFiles, ...files.filter(f => f.type.startsWith('image/'))];
+            renderQuestionPreviews();
+        }
     });
 
     keyInput.addEventListener('change', e => {
@@ -187,8 +210,138 @@ function setupDragEvents(element, onDropCallback) {
         element.addEventListener(ev, e => { e.preventDefault(); element.classList.remove('dragover'); }, false);
     });
     element.addEventListener('drop', e => {
-        const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+        const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/') || f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
         onDropCallback(files);
+    });
+}
+
+async function handlePdfSelected(file) {
+    wizard.selectedPdf = file;
+    wizard.questionFiles = []; // clear images
+    
+    // Toggle dropzone icons
+    const dropzonePdfIcon = document.getElementById('dropzone-pdf-icon');
+    const dropzoneDefaultIcon = document.getElementById('dropzone-default-icon');
+    if (dropzonePdfIcon) dropzonePdfIcon.style.display = 'block';
+    if (dropzoneDefaultIcon) dropzoneDefaultIcon.style.display = 'none';
+
+    // Show PDF preview card
+    const container = document.getElementById('question-files-preview');
+    if (container) {
+        container.innerHTML = `
+            <div class="pdf-preview-card" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 6px; width: 100%; border: 1px solid var(--border-color); margin-top: 10px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fa-solid fa-file-pdf" style="color: var(--danger-color); font-size: 24px;"></i>
+                    <div style="text-align: left;">
+                        <div style="font-weight: 600; font-size: 14px;">${escapeHTML(file.name)}</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline btn-danger" id="remove-pdf-btn" style="padding: 4px 8px;"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+        `;
+        
+        document.getElementById('remove-pdf-btn').addEventListener('click', () => {
+            clearSelectedPdf();
+        });
+    }
+
+    // Load PDF using pdf.js to get total pages
+    try {
+        const fileReader = new FileReader();
+        fileReader.onload = async function() {
+            try {
+                const typedarray = new Uint8Array(this.result);
+                if (typeof pdfjsLib === 'undefined') {
+                    throw new Error('pdf.js library not loaded yet.');
+                }
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                const pdf = await pdfjsLib.getDocument({data: typedarray}).promise;
+                
+                const totalPages = pdf.numPages;
+                wizard.pdfTotalPages = totalPages;
+                
+                // Show PDF options and prefill range inputs
+                const pdfOptions = document.getElementById('pdf-options-container');
+                if (pdfOptions) pdfOptions.style.display = 'block';
+                
+                const fromPageInput = document.getElementById('pdf-from-page');
+                const toPageInput = document.getElementById('pdf-to-page');
+                const totalLabel = document.getElementById('pdf-total-pages-label');
+                
+                if (fromPageInput) {
+                    fromPageInput.value = 1;
+                    fromPageInput.max = totalPages;
+                }
+                if (toPageInput) {
+                    toPageInput.value = totalPages;
+                    toPageInput.max = totalPages;
+                }
+                if (totalLabel) totalLabel.textContent = `of ${totalPages} pages`;
+            } catch (err) {
+                alert('Error parsing PDF: ' + err.message);
+                clearSelectedPdf();
+            }
+        };
+        fileReader.readAsArrayBuffer(file);
+    } catch (err) {
+        alert('FileReader error: ' + err.message);
+        clearSelectedPdf();
+    }
+}
+
+function clearSelectedPdf() {
+    wizard.selectedPdf = null;
+    wizard.pdfTotalPages = 0;
+    const pdfOptions = document.getElementById('pdf-options-container');
+    if (pdfOptions) pdfOptions.style.display = 'none';
+    
+    const container = document.getElementById('question-files-preview');
+    if (container) container.innerHTML = '';
+    
+    // Toggle dropzone icons back
+    const dropzonePdfIcon = document.getElementById('dropzone-pdf-icon');
+    const dropzoneDefaultIcon = document.getElementById('dropzone-default-icon');
+    if (dropzonePdfIcon) dropzonePdfIcon.style.display = 'none';
+    if (dropzoneDefaultIcon) dropzoneDefaultIcon.style.display = 'block';
+}
+
+async function renderPdfPagesToImages(pdfFile, fromPage, toPage) {
+    return new Promise((resolve, reject) => {
+        const fileReader = new FileReader();
+        fileReader.onload = async function() {
+            try {
+                const typedarray = new Uint8Array(this.result);
+                if (typeof pdfjsLib === 'undefined') {
+                    throw new Error('pdf.js library is not loaded.');
+                }
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                const pdf = await pdfjsLib.getDocument({data: typedarray}).promise;
+                
+                const renderedFiles = [];
+                for (let pageNo = fromPage; pageNo <= toPage; pageNo++) {
+                    const page = await pdf.getPage(pageNo);
+                    const canvas = document.createElement('canvas');
+                    const viewport = page.getViewport({ scale: 2.0 }); // High res for text/diagram clarity
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Render page to canvas context
+                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                    
+                    // Convert canvas to jpeg blob
+                    const blob = await new Promise(resolveBlob => canvas.toBlob(resolveBlob, 'image/jpeg', 0.95));
+                    const file = new File([blob], `${pdfFile.name.replace(/\.pdf$/i, '')}_page_${pageNo}.jpg`, { type: 'image/jpeg' });
+                    renderedFiles.push(file);
+                }
+                resolve(renderedFiles);
+            } catch (err) {
+                reject(err);
+            }
+        };
+        fileReader.onerror = () => reject(fileReader.error);
+        fileReader.readAsArrayBuffer(pdfFile);
     });
 }
 
@@ -232,11 +385,75 @@ function renderKeyPreviews() {
 // WIZARD STEP 1 — Upload
 // ================================================
 function initWizardStep1() {
-    document.getElementById('step1-next-btn').addEventListener('click', () => {
+    // Add answer mode selector listener to hide/show key elements
+    const answerModeSelect = document.getElementById('answer-mode-select');
+    if (answerModeSelect) {
+        // Run once on load to sync initial state
+        const val = answerModeSelect.value;
+        const keyImgGrp = document.getElementById('key-images-group');
+        const keyTextGrp = document.getElementById('key-text-group');
+        if (val === 'embedded_answers') {
+            if (keyImgGrp) keyImgGrp.style.display = 'none';
+            if (keyTextGrp) keyTextGrp.style.display = 'none';
+        }
+        
+        answerModeSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            const keyImgGrp = document.getElementById('key-images-group');
+            const keyTextGrp = document.getElementById('key-text-group');
+            if (val === 'embedded_answers') {
+                if (keyImgGrp) keyImgGrp.style.display = 'none';
+                if (keyTextGrp) keyTextGrp.style.display = 'none';
+            } else {
+                if (keyImgGrp) keyImgGrp.style.display = 'block';
+                if (keyTextGrp) keyTextGrp.style.display = 'block';
+            }
+        });
+    }
+
+    document.getElementById('step1-next-btn').addEventListener('click', async () => {
+        // If a PDF is selected, we need to render the pages
+        if (wizard.selectedPdf) {
+            const fromPage = parseInt(document.getElementById('pdf-from-page').value) || 1;
+            const toPage = parseInt(document.getElementById('pdf-to-page').value) || 1;
+            
+            if (fromPage < 1 || toPage < 1 || fromPage > wizard.pdfTotalPages || toPage > wizard.pdfTotalPages) {
+                alert(`Please enter a page range between 1 and ${wizard.pdfTotalPages}.`);
+                return;
+            }
+            if (fromPage > toPage) {
+                alert('From Page cannot be greater than To Page.');
+                return;
+            }
+
+            const nextBtn = document.getElementById('step1-next-btn');
+            const originalHTML = nextBtn.innerHTML;
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Rendering PDF pages...';
+
+            try {
+                // Render range pages to images
+                const files = await renderPdfPagesToImages(wizard.selectedPdf, fromPage, toPage);
+                if (files.length === 0) {
+                    throw new Error('No pages could be rendered.');
+                }
+                wizard.questionFiles = files;
+            } catch (err) {
+                alert('PDF Rendering failed: ' + err.message);
+                nextBtn.disabled = false;
+                nextBtn.innerHTML = originalHTML;
+                return;
+            }
+
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = originalHTML;
+        }
+
         if (wizard.questionFiles.length === 0) {
-            alert('Please upload at least one question page image.');
+            alert('Please upload at least one question page or PDF.');
             return;
         }
+
         wizard.paperTitle = document.getElementById('paper-title').value.trim() || 'Exam Paper';
         const subjSel = document.getElementById('export-subject-sel');
         wizard.subject = subjSel && subjSel.selectedIndex > 0 ? subjSel.options[subjSel.selectedIndex].text : '';
@@ -307,7 +524,48 @@ function renderStep2() {
         wizard.sections = [{ name: 'All Questions', question_count: '' }];
     }
     renderSections();
-    initPageSequencer();
+
+    // If a PDF is selected, we bypass the manual page sequencer drag/drop UI
+    const sequencerCard = document.querySelector('.step2-sequencer-card');
+    if (wizard.selectedPdf) {
+        let pdfNotice = document.getElementById('step2-pdf-sequencer-notice');
+        if (!pdfNotice) {
+            pdfNotice = document.createElement('div');
+            pdfNotice.id = 'step2-pdf-sequencer-notice';
+            pdfNotice.className = 'empty-state';
+            pdfNotice.style.height = '100%';
+            pdfNotice.style.display = 'flex';
+            pdfNotice.style.flexDirection = 'column';
+            pdfNotice.style.justifyContent = 'center';
+            pdfNotice.style.alignItems = 'center';
+            pdfNotice.style.padding = '30px';
+            pdfNotice.innerHTML = `
+                <i class="fa-solid fa-file-pdf" style="font-size: 48px; color: var(--danger-color); margin-bottom: 15px;"></i>
+                <h3>PDF Auto-Sequenced</h3>
+                <p style="text-align: center; color: var(--text-muted); max-width: 300px; margin-top: 5px;">
+                    All pages from the selected range of your PDF are automatically sequenced in continuous natural order.
+                </p>
+            `;
+            sequencerCard.appendChild(pdfNotice);
+        }
+        
+        // Hide standard sequencer UI
+        const originalHeader = sequencerCard.querySelector('.sequencer-header');
+        if (originalHeader) originalHeader.style.display = 'none';
+        const originalSequencer = sequencerCard.querySelector('.page-sequencer');
+        if (originalSequencer) originalSequencer.style.display = 'none';
+        pdfNotice.style.display = 'flex';
+    } else {
+        // Show standard sequencer UI
+        const pdfNotice = document.getElementById('step2-pdf-sequencer-notice');
+        if (pdfNotice) pdfNotice.style.display = 'none';
+        const originalHeader = sequencerCard.querySelector('.sequencer-header');
+        if (originalHeader) originalHeader.style.display = 'flex';
+        const originalSequencer = sequencerCard.querySelector('.page-sequencer');
+        if (originalSequencer) originalSequencer.style.display = 'flex';
+        
+        initPageSequencer();
+    }
 
     renderKeyOrderGrid();
 
@@ -317,12 +575,29 @@ function renderStep2() {
     };
 
     document.getElementById('step2-back-btn').onclick = () => goToStep(1);
-    document.getElementById('step2-next-btn').onclick = () => {
+
+    const nextBtn = document.getElementById('step2-next-btn');
+    const answerMode = document.getElementById('answer-mode-select').value;
+    if (answerMode === 'embedded_answers') {
+        nextBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> Start Page Extraction →';
+    } else {
+        nextBtn.innerHTML = '<i class="fa-solid fa-key"></i> Extract Answer Key →';
+    }
+
+    nextBtn.onclick = () => {
         collectSections();
         collectPageOrder();
         collectKeyOrder();
-        goToStep(3);
-        runKeyExtraction();
+
+        const answerMode = document.getElementById('answer-mode-select').value;
+        if (answerMode === 'embedded_answers') {
+            // Skip Step 3 (Key Review), go straight to Step 4 (Page Extract)
+            goToStep(4);
+            runPageExtraction();
+        } else {
+            goToStep(3);
+            runKeyExtraction();
+        }
     };
 }
 
@@ -1004,6 +1279,13 @@ async function runPageExtraction() {
     formData.append('section_config', JSON.stringify(wizard.sections));
     formData.append('key_map', JSON.stringify(wizard.confirmedKeyMap));
     
+    const genExplanationCheckbox = document.getElementById('step4-generate-explanation');
+    const genExplanation = genExplanationCheckbox?.checked ? 'true' : 'false';
+    formData.append('generate_explanation', genExplanation);
+    
+    const answerMode = document.getElementById('answer-mode-select').value;
+    formData.append('answer_extraction_mode', answerMode);
+    
     const chapterId = document.getElementById('export-chapter-sel')?.value || '';
     formData.append('chapter_id', chapterId);
     
@@ -1019,7 +1301,33 @@ async function runPageExtraction() {
         const viewRawBtn = document.getElementById('view-raw-btn');
         if (viewRawBtn) viewRawBtn.style.display = 'inline-flex';
 
-        wizard.currentPageQuestions = (data.questions || []).map(q => ({ ...q, subject: wizard.subject }));
+        const questionsList = data.questions || [];
+        wizard.currentPageQuestions = questionsList.map(q => ({ ...q, subject: wizard.subject }));
+
+        // Check if no printed explanation was identified on Page 1
+        if (pageNumber === 1 && genExplanation === 'false' && questionsList.length > 0) {
+            const hasExplanation = questionsList.some(q => {
+                if (!q.explanation) return false;
+                if (typeof q.explanation === 'object') {
+                    return q.explanation.summary && q.explanation.summary.trim() !== '';
+                }
+                return q.explanation.trim && q.explanation.trim() !== '';
+            });
+
+            if (!hasExplanation) {
+                const wantAIExplanations = confirm(
+                    "No printed explanations were detected on this page.\n\n" +
+                    "Would you like the AI to automatically generate detailed step-by-step solutions for you?\n" +
+                    "(This option will remain enabled for all remaining pages in this paper.)"
+                );
+                if (wantAIExplanations) {
+                    if (genExplanationCheckbox) genExplanationCheckbox.checked = true;
+                    // Retry page 1 extraction with explanations enabled
+                    runPageExtraction();
+                    return;
+                }
+            }
+        }
 
         renderPageExtractView(data.page_url, wizard.currentPageQuestions, pageNumber, totalPages);
     } catch (err) {
@@ -1132,11 +1440,25 @@ function createPageMcqCard(q, idx) {
         ? `<div class="figure-container"><img src="${q.figure_url}" alt="Figure" loading="lazy"></div>`
         : '';
 
+    const explanationHTML = renderStructuredExplanation(q.explanation);
+
+    let boundaryBadgeHTML = '';
+    if (q.is_incomplete === true || q.is_incomplete === 'true') {
+        boundaryBadgeHTML = `<span class="pill" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;">
+            <i class="fa-solid fa-scissors"></i> Cut-off (Continues on next page)
+        </span>`;
+    } else if (q.is_continuation === true || q.is_continuation === 'true') {
+        boundaryBadgeHTML = `<span class="pill" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;">
+            <i class="fa-solid fa-link"></i> Continuation (From previous page)
+        </span>`;
+    }
+
     card.innerHTML = `
         <div class="page-mcq-header">
             <div style="display:flex; gap:6px; align-items:center;">
                 <div class="q-badge" style="font-size:11px; padding:3px 8px;">Q${q.question_number || (idx+1)}</div>
                 <span class="pill pill-type pill-${qType}" style="font-size:10px; padding:2px 7px;">${typeLabel}</span>
+                ${boundaryBadgeHTML}
             </div>
             ${keyHTML}
             <button class="icon-btn" title="Edit" style="font-size:12px;" onclick="openPageEditModal(${idx})">
@@ -1152,6 +1474,7 @@ function createPageMcqCard(q, idx) {
         <div class="page-mcq-stem">${escapeHTML(q.question_text)}</div>
         ${figureHTML}
         ${optionsHTML}
+        ${explanationHTML}
     `;
     return card;
 }
@@ -1171,7 +1494,15 @@ function openPageEditModal(idx) {
         if (typeof renderMathExpressions === 'function') renderMathExpressions();
     }
     document.getElementById('edit-q-key').value = q.answer_key || '';
-    document.getElementById('edit-q-explanation').value = q.explanation || '';
+    
+    const explanationTextarea = document.getElementById('edit-q-explanation');
+    if (q.explanation && typeof q.explanation === 'object') {
+        explanationTextarea.value = JSON.stringify(q.explanation, null, 2);
+    } else {
+        explanationTextarea.value = q.explanation || '';
+    }
+    const valError = document.getElementById('explanation-validation-error');
+    if (valError) valError.style.display = 'none';
 
     const optsContainer = document.getElementById('edit-options-container');
     optsContainer.innerHTML = '';
@@ -1344,24 +1675,32 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         });
         optionsHTML += '</div>';
     }
-
     const keyHTML = q.answer_key
         ? `<span class="key-badge"><i class="fa-solid fa-circle-check"></i> Key: ${q.answer_key}</span>`
         : '<span class="pill">No Key Set</span>';
-    const explanationHTML = q.explanation
-        ? `<div class="explanation-box"><strong>Explanation:</strong> ${escapeHTML(q.explanation)}</div>`
-        : '';
-
+    const explanationHTML = renderStructuredExplanation(q.explanation);
     const actionsHTML = isDbCard
         ? `<button class="icon-btn delete-db-q-btn" data-id="${q.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>`
         : `<button class="icon-btn edit-q-btn" data-index="${idx}" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
            <button class="icon-btn remove-review-q-btn" data-index="${idx}" title="Remove"><i class="fa-solid fa-xmark"></i></button>`;
+
+    let boundaryBadgeHTML = '';
+    if (q.is_incomplete === true || q.is_incomplete === 'true') {
+        boundaryBadgeHTML = `<span class="pill" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;">
+            <i class="fa-solid fa-scissors"></i> Cut-off (Continues on next page)
+        </span>`;
+    } else if (q.is_continuation === true || q.is_continuation === 'true') {
+        boundaryBadgeHTML = `<span class="pill" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;">
+            <i class="fa-solid fa-link"></i> Continuation (From previous page)
+        </span>`;
+    }
 
     card.innerHTML = `
         <div class="mcq-header">
             <div style="display:flex; gap:8px; align-items:center;">
                 <div class="q-badge">Question ${q.question_number || (idx+1)}</div>
                 ${typeBadge}
+                ${boundaryBadgeHTML}
             </div>
             ${keyHTML}
             <div class="mcq-actions">${actionsHTML}</div>
@@ -1461,6 +1800,9 @@ function initModal() {
         }
     };
 
+    document.getElementById('btn-format-explanation').onclick = handleFormatExplanation;
+    document.getElementById('btn-generate-ai-explanation').onclick = handleGenerateAIExplanation;
+
     document.getElementById('save-modal-btn').onclick = () => {
         const idx = parseInt(document.getElementById('edit-q-index').value);
         const source = document.getElementById('edit-q-source').value;
@@ -1469,11 +1811,33 @@ function initModal() {
         if (isNaN(idx) || !targetList[idx]) return;
 
         const q = targetList[idx];
+        
+        // Explanation JSON Validation
+        const explanationVal = document.getElementById('edit-q-explanation').value.trim();
+        if (explanationVal.startsWith('{') && explanationVal.endsWith('}')) {
+            try {
+                q.explanation = JSON.parse(explanationVal);
+                const valError = document.getElementById('explanation-validation-error');
+                if (valError) valError.style.display = 'none';
+            } catch (e) {
+                const valError = document.getElementById('explanation-validation-error');
+                if (valError) {
+                    valError.textContent = `Invalid JSON: ${e.message}`;
+                    valError.style.display = 'block';
+                }
+                alert(`The explanation appears to be JSON but has invalid syntax: ${e.message}`);
+                return; // block save
+            }
+        } else {
+            q.explanation = explanationVal;
+            const valError = document.getElementById('explanation-validation-error');
+            if (valError) valError.style.display = 'none';
+        }
+
         q.question_number = document.getElementById('edit-q-num').value.trim();
         q.question_type = document.getElementById('edit-q-type').value;
         q.question_text = document.getElementById('edit-q-text').value.trim();
         q.answer_key = document.getElementById('edit-q-key').value;
-        q.explanation = document.getElementById('edit-q-explanation').value.trim();
 
         const optInputs = document.querySelectorAll('.edit-opt-text');
         q.options = [];
@@ -1514,7 +1878,15 @@ function openEditModal(idx) {
         if (typeof renderMathExpressions === 'function') renderMathExpressions();
     }
     document.getElementById('edit-q-key').value = q.answer_key || '';
-    document.getElementById('edit-q-explanation').value = q.explanation || '';
+    
+    const explanationTextarea = document.getElementById('edit-q-explanation');
+    if (q.explanation && typeof q.explanation === 'object') {
+        explanationTextarea.value = JSON.stringify(q.explanation, null, 2);
+    } else {
+        explanationTextarea.value = q.explanation || '';
+    }
+    const valError = document.getElementById('explanation-validation-error');
+    if (valError) valError.style.display = 'none';
 
     const optsContainer = document.getElementById('edit-options-container');
     optsContainer.innerHTML = '';
@@ -2154,8 +2526,6 @@ async function loadChapters() {
     await fetchSupabaseData(`/api/supabase/chapters?subject_id=${subjectId}`, 'export-chapter-sel', 'Select Chapter');
 }
 
-
-
 async function performSupabaseExport() {
     const batchName = document.getElementById('export-batch-input').value.trim();
     
@@ -2179,6 +2549,100 @@ async function performSupabaseExport() {
     if (saveBtn) {
         saveBtn.disabled = true;
         saveBtn.textContent = "Exporting to Supabase...";
+    }
+    
+    // Count mismatches where AI prediction doesn't match the confirmed key
+    const mismatches = [];
+    targetQuestions.forEach((q, idx) => {
+        const type = (q.question_type || '').toLowerCase();
+        if ((type === 'mcq' || type === 'tof') && q.answer_key && q.predicted_answer) {
+            const cleanPred = q.predicted_answer.trim().toUpperCase();
+            const cleanKey = q.answer_key.trim().toUpperCase();
+            if (cleanPred !== cleanKey) {
+                mismatches.push({ index: idx, question: q });
+            }
+        }
+    });
+
+    if (mismatches.length > 0) {
+        let wantRegen = false;
+        let proceed = true;
+        
+        if (confirm(`Warning: There are ${mismatches.length} questions where the AI solved answer mismatches the confirmed key.\n\nWould you like the AI to automatically regenerate these explanations to align with the correct answer keys before exporting?`)) {
+            wantRegen = true;
+        } else {
+            if (!confirm(`Do you want to proceed with exporting these questions as-is? (Click Cancel to abort and review them manually)`)) {
+                proceed = false;
+            }
+        }
+        
+        if (!proceed) {
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalText;
+            }
+            return;
+        }
+        
+        if (wantRegen) {
+            if (saveBtn) {
+                saveBtn.textContent = "Regenerating explanations...";
+            }
+            const apiKey = document.getElementById('api-key-input').value.trim();
+            const modelName = wizard.modelName || 'gemini-3.5-flash-lite';
+
+            const overlay = document.getElementById('loading-overlay');
+            const title = document.getElementById('loading-title');
+            const subtitle = document.getElementById('loading-subtitle');
+            if (overlay) {
+                title.textContent = "Regenerating Explanations...";
+                subtitle.textContent = `Correcting explanation for 1 of ${mismatches.length}...`;
+                overlay.style.display = 'flex';
+            }
+
+            for (let i = 0; i < mismatches.length; i++) {
+                const item = mismatches[i];
+                const q = item.question;
+                if (subtitle) {
+                    subtitle.textContent = `Correcting explanation for ${i + 1} of ${mismatches.length} (Q${q.question_number})...`;
+                }
+
+                try {
+                    const res = await fetch('/api/hitl/generate-explanation', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            question_text: q.question_text,
+                            options: q.options || [],
+                            correct_answer: q.answer_key,
+                            model_name: modelName,
+                            api_key: apiKey
+                        })
+                    });
+
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.status === 'success') {
+                            q.explanation = data.explanation;
+                            q.predicted_answer = q.answer_key; // Update prediction to match key now
+                        }
+                    }
+                } catch (e) {
+                    console.error(`Error regenerating explanation for question index ${item.index}:`, e);
+                }
+            }
+
+            if (overlay) {
+                overlay.style.display = 'none';
+            }
+            
+            renderReviewQuestions(targetQuestions, wizard.paperTitle || 'Exam Paper');
+            
+            // Restore button text for export phase
+            if (saveBtn) {
+                saveBtn.textContent = "Exporting to Supabase...";
+            }
+        }
     }
     
     try {
@@ -2334,3 +2798,156 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     };
 });
+
+function renderStructuredExplanation(explanation) {
+    if (!explanation) return '';
+    
+    let data = explanation;
+    if (typeof explanation === 'string') {
+        try {
+            data = JSON.parse(explanation);
+        } catch (e) {
+            // Fallback for raw text
+            return `<div class="explanation-box" style="margin-top: 10px;"><strong>Explanation:</strong> ${escapeHTML(explanation)}</div>`;
+        }
+    }
+    
+    if (data && typeof data === 'object') {
+        let html = `<div class="explanation-box structured-explanation" style="margin-top: 10px; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; background: rgba(255, 255, 255, 0.02);">
+            <h4 style="margin: 0 0 8px 0; font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; display: flex; align-items: center; gap: 6px; color: var(--text-color);">
+                <i class="fa-solid fa-graduation-cap"></i> Solution Explanation
+            </h4>`;
+            
+        if (data.summary) {
+            html += `<div style="margin-bottom: 8px; font-size: 13px; line-height: 1.4;"><strong>Summary:</strong> ${escapeHTML(data.summary)}</div>`;
+        }
+        
+        if (data.definition) {
+            html += `<div style="margin-bottom: 8px; padding: 8px 10px; border-left: 3px solid #3b82f6; background: rgba(59, 130, 246, 0.06); border-radius: 4px; font-size: 12px; line-height: 1.4;">
+                <strong style="color: #3b82f6;">Key Formula / Definition:</strong>
+                <div style="margin-top: 2px;">${escapeHTML(data.definition)}</div>
+            </div>`;
+        }
+        
+        if (data.steps && Array.isArray(data.steps) && data.steps.length > 0) {
+            html += `<div style="margin-bottom: 8px; font-size: 13px;">
+                <strong>Steps:</strong>
+                <ol style="margin: 4px 0 0 0; padding-left: 18px;">`;
+            data.steps.forEach(step => {
+                const titleStr = step.title ? `<strong>${escapeHTML(step.title)}:</strong> ` : '';
+                const textStr = escapeHTML(step.text || '');
+                const imgStr = step.image_url ? `<div style="margin-top: 4px;"><img src="${escapeHTML(step.image_url)}" style="max-height: 120px; border-radius: 4px;"></div>` : '';
+                html += `<li style="margin-bottom: 6px; line-height: 1.4;">${titleStr}${textStr}${imgStr}</li>`;
+            });
+            html += `</ol></div>`;
+        }
+        
+        if (data.common_mistake) {
+            html += `<div style="padding: 8px 10px; border-left: 3px solid #f59e0b; background: rgba(245, 158, 11, 0.06); border-radius: 4px; font-size: 12px; line-height: 1.4;">
+                <strong style="color: #f59e0b;"><i class="fa-solid fa-triangle-exclamation"></i> Common Pitfall:</strong>
+                <div style="margin-top: 2px;">${escapeHTML(data.common_mistake)}</div>
+            </div>`;
+        }
+        
+        html += `</div>`;
+        return html;
+    }
+    
+    return `<div class="explanation-box" style="margin-top: 10px;"><strong>Explanation:</strong> ${escapeHTML(String(explanation))}</div>`;
+}
+
+function handleFormatExplanation() {
+    const textarea = document.getElementById('edit-q-explanation');
+    const val = textarea.value.trim();
+    if (!val) {
+        const template = {
+            "summary": "",
+            "definition": "",
+            "steps": [],
+            "common_mistake": ""
+        };
+        textarea.value = JSON.stringify(template, null, 2);
+        return;
+    }
+    
+    try {
+        const parsed = JSON.parse(val);
+        textarea.value = JSON.stringify(parsed, null, 2);
+        document.getElementById('explanation-validation-error').style.display = 'none';
+    } catch (e) {
+        if (val.startsWith('{') || val.startsWith('[')) {
+            alert(`Unable to format. Invalid JSON syntax: ${e.message}`);
+        } else {
+            // Convert plain text explanation to the structured schema format
+            const schema = {
+                "summary": val,
+                "definition": "",
+                "steps": [],
+                "common_mistake": ""
+            };
+            textarea.value = JSON.stringify(schema, null, 2);
+            document.getElementById('explanation-validation-error').style.display = 'none';
+        }
+    }
+}
+
+async function handleGenerateAIExplanation() {
+    const btn = document.getElementById('btn-generate-ai-explanation');
+    const correctKey = document.getElementById('edit-q-key').value;
+    
+    if (!correctKey) {
+        alert('Please select a Correct Answer Key (A, B, C, or D) first, so the AI knows what to explain.');
+        return;
+    }
+    
+    const questionText = document.getElementById('edit-q-text').value.trim();
+    if (!questionText) {
+        alert('Question text is empty.');
+        return;
+    }
+    
+    const optInputs = document.querySelectorAll('.edit-opt-text');
+    const options = [];
+    optInputs.forEach(input => {
+        const label = input.getAttribute('data-label');
+        const text = input.value.trim();
+        if (label && text) options.push({ label, text });
+    });
+    
+    const apiKey = document.getElementById('api-key-input')?.value || '';
+    const modelName = wizard.modelName || 'gemini-3.5-flash-lite';
+    
+    const origHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+    btn.disabled = true;
+    
+    try {
+        const res = await fetch('/api/hitl/generate-explanation', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                question_text: questionText,
+                options: options,
+                correct_answer: correctKey,
+                model_name: modelName,
+                api_key: apiKey
+            })
+        });
+        
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') {
+            throw new Error(data.detail || 'Explanation generation failed.');
+        }
+        
+        const formatted = JSON.stringify(data.explanation, null, 2);
+        document.getElementById('edit-q-explanation').value = formatted;
+        document.getElementById('explanation-validation-error').style.display = 'none';
+        alert('AI Explanation generated successfully!');
+    } catch (err) {
+        console.error(err);
+        alert(`Error generating AI Explanation: ${err.message}`);
+    } finally {
+        btn.innerHTML = origHtml;
+        btn.disabled = false;
+    }
+}

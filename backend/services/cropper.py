@@ -3,7 +3,8 @@ import uuid
 from PIL import Image
 from typing import List, Optional, Tuple
 
-FIGURES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "figures")
+STATIC_DIR = os.getenv("STATIC_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static"))
+FIGURES_DIR = os.path.join(STATIC_DIR, "figures")
 os.makedirs(FIGURES_DIR, exist_ok=True)
 
 def crop_figure_from_image(image_path: str, bbox: List[float], padding: int = 10) -> Optional[str]:

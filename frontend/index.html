@@ -15,6 +15,9 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
 
+    <!-- PDF.js for frontend PDF rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -155,6 +158,13 @@
                                         </optgroup>
                                     </select>
                                 </div>
+                                <div class="form-group">
+                                    <label for="answer-mode-select">Answer Mode</label>
+                                    <select id="answer-mode-select">
+                                        <option value="separate_key" selected>Separate Answer Key (Merge)</option>
+                                        <option value="embedded_answers">Embedded Answers/Procedures</option>
+                                    </select>
+                                </div>
                             </div>
                             
                             <!-- Supabase Metadata -->
@@ -185,21 +195,43 @@
 
                             <!-- Question Pages Dropzone -->
                             <div class="form-group">
-                                <label>Question Page Images <span style="color:var(--text-muted); font-weight:400;">(multiple supported)</span></label>
+                                <label>Question Page Images or PDF <span style="color:var(--text-muted); font-weight:400;">(multiple images or single PDF supported)</span></label>
                                 <div class="dropzone" id="question-dropzone">
-                                    <input type="file" id="question-pages-input" multiple accept="image/*" class="file-input">
+                                    <input type="file" id="question-pages-input" multiple accept="image/*,.pdf" class="file-input">
                                     <div class="dropzone-content">
-                                        <i class="fa-solid fa-images dropzone-icon"></i>
-                                        <h4>Drag &amp; Drop Question Pages</h4>
+                                        <i class="fa-solid fa-file-pdf dropzone-icon" id="dropzone-pdf-icon" style="display:none; color:var(--danger-color);"></i>
+                                        <i class="fa-solid fa-images dropzone-icon" id="dropzone-default-icon"></i>
+                                        <h4>Drag &amp; Drop Pages or PDF</h4>
                                         <p>or <span class="browse-link">browse files</span></p>
-                                        <span class="file-info">JPG, PNG, WEBP</span>
+                                        <span class="file-info">JPG, PNG, WEBP, PDF</span>
                                     </div>
                                 </div>
                                 <div class="file-preview-grid" id="question-files-preview"></div>
                             </div>
 
+                            <!-- PDF Range Selector (Visible only when PDF uploaded) -->
+                            <div class="form-group" id="pdf-options-container" style="display: none; margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 6px; border: 1px solid var(--border-color);">
+                                <label style="font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-file-pdf" style="color: var(--danger-color); font-size: 1.1em;"></i>
+                                    <span>PDF Page Range Selection</span>
+                                </label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 15px; align-items: end;">
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <label for="pdf-from-page" style="font-size: 11px; margin-bottom: 4px;">From Page</label>
+                                        <input type="number" id="pdf-from-page" min="1" value="1" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--input-bg); color: var(--text-color);">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <label for="pdf-to-page" style="font-size: 11px; margin-bottom: 4px;">To Page</label>
+                                        <input type="number" id="pdf-to-page" min="1" value="1" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--input-bg); color: var(--text-color);">
+                                    </div>
+                                    <div style="padding-bottom: 10px; color: var(--text-muted); font-size: 13px;" id="pdf-total-pages-label">
+                                        of 1 pages
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- Key Images Dropzone (multi-image) -->
-                            <div class="form-group">
+                            <div class="form-group" id="key-images-group">
                                 <label>Answer Key Image(s) <span style="color:var(--text-muted); font-weight:400;">(optional, multiple supported)</span></label>
                                 <div class="dropzone dropzone-sm" id="key-dropzone">
                                     <input type="file" id="key-image-input" accept="image/*" multiple class="file-input">
@@ -212,7 +244,7 @@
                             </div>
 
                             <!-- Raw Key Text -->
-                            <div class="form-group">
+                            <div class="form-group" id="key-text-group">
                                 <label for="key-text-input">Or Paste Key Text <span style="color:var(--text-muted); font-weight:400;">(optional)</span></label>
                                 <textarea id="key-text-input" rows="2" placeholder="e.g. 1-A, 2-C, 3-B or 1. A  2. C"></textarea>
                             </div>
@@ -392,18 +424,6 @@
                                 </div>
                                 <div id="key-sections-container" class="key-sections-container"></div>
                             </div>
-                        </div>
-
-                        <div class="wizard-nav-row">
-                            <button class="btn btn-outline" id="step3-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
-                            <button class="btn btn-success" id="step3-confirm-btn">
-                                <i class="fa-solid fa-circle-check"></i> Confirm Key &amp; Start Page Extraction &rarr;
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-
 
                             <!-- Right: Editable Key Table -->
                             <div class="card glass-card">
@@ -476,6 +496,11 @@
                                     </optgroup>
                                 </select>
                             </div>
+                            <div style="display: flex; align-items: center; gap: 6px; margin-top: auto; padding-bottom: 4px;">
+                                <input type="checkbox" id="step4-generate-explanation" style="width: 16px; height: 16px; cursor: pointer;">
+                                <label for="step4-generate-explanation" style="font-size: 12px; color: var(--text-color); cursor: pointer; user-select: none; font-weight: 500;">Generate Explanations</label>
+                            </div>
+                            <button class="btn btn-outline btn-sm" id="step4-back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Keys</button>
                             <button class="btn btn-outline btn-sm" id="retry-page-btn"><i class="fa-solid fa-rotate"></i> Retry Page</button>
                             <button class="btn btn-outline btn-sm" id="view-raw-btn" style="display: none;"><i class="fa-solid fa-code"></i> View Raw Response</button>
                         </div>
@@ -846,8 +871,19 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Explanation</label>
-                    <textarea id="edit-q-explanation" rows="2"></textarea>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <label style="margin-bottom: 0;">Explanation</label>
+                        <div style="display: flex; gap: 6px;">
+                            <button class="btn btn-outline btn-xs" id="btn-format-explanation" type="button" title="Format raw text or JSON explanation nicely" style="padding: 2px 6px; font-size: 11px;">
+                                <i class="fa-solid fa-align-left"></i> Format JSON
+                            </button>
+                            <button class="btn btn-outline btn-xs" id="btn-generate-ai-explanation" type="button" title="Generate AI Explanation for this question using current key" style="padding: 2px 6px; font-size: 11px;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Explanation
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="edit-q-explanation" rows="6" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.4;"></textarea>
+                    <div id="explanation-validation-error" style="color: #ff4d4d; font-size: 11px; margin-top: 4px; display: none;"></div>
                 </div>
             </div>
             <div class="modal-footer">

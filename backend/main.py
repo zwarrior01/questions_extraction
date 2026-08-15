@@ -3,7 +3,7 @@ import json
 import shutil
 import tempfile
 import uuid
-from typing import List, Optional
+from typing import List, Optional, Any
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -30,10 +30,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 # Paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-STATIC_DIR = os.path.join(BASE_DIR, "static")
-FRONTEND_DIR = os.path.join(os.path.dirname(BASE_DIR), "frontend")
+STATIC_DIR = os.getenv("STATIC_DIR", os.path.join(BASE_DIR, "static"))
+FRONTEND_DIR = os.getenv("FRONTEND_DIR", os.path.join(os.path.dirname(BASE_DIR), "frontend"))
 UPLOADS_DIR = os.path.join(STATIC_DIR, "uploads")
 
 os.makedirs(STATIC_DIR, exist_ok=True)
@@ -85,7 +89,7 @@ class SaveQuestionItem(BaseModel):
     question_number: Optional[str] = ""
     question_type: Optional[str] = "mcq"
     question_text: str
-    explanation: Optional[str] = ""
+    explanation: Optional[Any] = ""
     answer_key: Optional[str] = ""
     source_page: Optional[str] = ""
     has_figure: Optional[bool] = False
@@ -94,6 +98,10 @@ class SaveQuestionItem(BaseModel):
     subject: Optional[str] = "General"
     subtopic_id: Optional[str] = None
     options: List[dict] = []
+
+class UpdateExplanationRequest(BaseModel):
+    question_id: Any
+    explanation: Any
 
 class SaveQuestionsRequest(BaseModel):
     questions: List[SaveQuestionItem]
@@ -339,6 +347,8 @@ async def hitl_extract_page(
     key_map: str = Form("{}"),                 # JSON string of {"1":"A", ...}
     chapter_id: Optional[str] = Form(None),
     crop_model_name: str = Form("gemini-3.5-flash-lite"),
+    generate_explanation: bool = Form(False),
+    answer_extraction_mode: str = Form("separate_key"),
     page_image: UploadFile = File(...)
 ):
     """HITL Step 4: Extract questions from a single page image."""
@@ -393,8 +403,9 @@ async def hitl_extract_page(
             model_name=model_name,
             crop_model_name=crop_model_name,
             paper_title=paper_title,
-            taxonomy=taxonomy
-
+            taxonomy=taxonomy,
+            generate_explanation=generate_explanation,
+            answer_extraction_mode=answer_extraction_mode
         )
         return {
             "status": "success",
@@ -403,6 +414,48 @@ async def hitl_extract_page(
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Page extraction failed: {str(e)}")
+
+
+class GenerateExplanationRequest(BaseModel):
+    question_text: str
+    options: List[dict] = []
+    correct_answer: str
+    model_name: str = "gemini-3.5-flash-lite"
+    api_key: Optional[str] = None
+
+@app.post("/api/hitl/generate-explanation")
+async def hitl_generate_explanation(payload: GenerateExplanationRequest):
+    """Endpoint to generate detailed explanation on demand for a single question."""
+    api_key = payload.api_key
+    model_name = payload.model_name
+    
+    if api_key:
+        api_key = api_key.strip("'\" ")
+
+    if model_name.startswith("deepseek") and (not api_key or not api_key.startswith("sk-")):
+        api_key = os.getenv("DEEPSEEK_API_KEY")
+    elif model_name.startswith("muse") and (not api_key or not api_key.startswith("LLM_")):
+        api_key = os.getenv("META_API_KEY")
+    elif not model_name.startswith("deepseek") and not model_name.startswith("muse") and (not api_key or api_key.startswith("sk-") or api_key.startswith("LLM_")):
+        api_key = os.getenv("GEMINI_API_KEY")
+            
+    if not api_key:
+        raise HTTPException(status_code=400, detail=f"API Key is required for model {model_name}.")
+
+    try:
+        from backend.services.extractor import generate_explanation_for_question
+        explanation_obj = generate_explanation_for_question(
+            question_text=payload.question_text,
+            options=payload.options,
+            correct_answer=payload.correct_answer,
+            api_key=api_key,
+            model_name=model_name
+        )
+        return {"status": "success", "explanation": explanation_obj}
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Explanation generation failed: {str(e)}")
 
 
 @app.post("/api/hitl/fix-latex")
@@ -592,6 +645,66 @@ async def api_export_to_supabase(payload: ExportToSupabaseRequest):
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to export to Supabase: {str(e)}")
 
+@app.get("/api/supabase/batches")
+async def api_get_batches():
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        res = client.table("questions").select("batch").execute()
+        batches = sorted(list(set(row.get("batch") for row in res.data if row.get("batch"))))
+        return {"status": "success", "data": batches}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/supabase/batch-questions")
+async def api_get_batch_questions(batch: str):
+    try:
+        import re
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        res = client.table("questions").select("id, question_text, question_type, question_data, explanation, correct_answer").eq("batch", batch).execute()
+        data = res.data or []
+        
+        def get_sort_key(q):
+            qdata = q.get("question_data") or {}
+            q_num_raw = str(qdata.get("question_number") or "")
+            if not q_num_raw and isinstance(q.get("id"), int):
+                return (0, q.get("id"))
+            q_num_clean = re.sub(r"[^\d]", "", q_num_raw)
+            return (int(q_num_clean) if q_num_clean else 99999, q.get("id"))
+            
+        try:
+            data.sort(key=get_sort_key)
+        except Exception:
+            pass
+            
+        return {"status": "success", "data": data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/supabase/update-explanation")
+async def api_update_explanation(payload: UpdateExplanationRequest):
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        
+        explanation = payload.explanation
+        if isinstance(explanation, str) and explanation.strip():
+            try:
+                explanation = json.loads(explanation)
+            except Exception:
+                explanation = {
+                    "summary": explanation,
+                    "definition": "",
+                    "steps": [],
+                    "common_mistake": ""
+                }
+                
+        res = client.table("questions").update({"explanation": explanation}).eq("id", payload.question_id).execute()
+        return {"status": "success", "data": res.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Serve Frontend SPA
 @app.get("/")
 async def serve_index():
@@ -613,4 +726,5 @@ async def serve_frontend_assets(file_name: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=True)
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("backend.main:app", host="0.0.0.0", port=port, reload=True)

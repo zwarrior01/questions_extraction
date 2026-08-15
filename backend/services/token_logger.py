@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Any, Optional
 from backend.database import log_token_usage_to_db
 
-CSV_LOG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "token_usage_log.csv")
+CSV_LOG_PATH = os.getenv("CSV_LOG_PATH", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "token_usage_log.csv"))
 
 def init_token_log_csv():
     """Ensures token_usage_log.csv exists with correct header."""
