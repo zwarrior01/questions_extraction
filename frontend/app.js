@@ -1,5 +1,8 @@
 // Q-Extract AI — HITL Wizard Frontend Logic
 
+// API config fallback (can be set to Render URL if needed)
+const API_BASE_URL = '';
+
 // ================================================
 // GLOBAL STATE
 // ================================================
@@ -133,7 +136,7 @@ function initApiKeyHandler() {
         try {
             const formData = new FormData();
             formData.append('api_key', key);
-            const res = await fetch('/api/test-key', { method: 'POST', body: formData });
+            const res = await fetch(API_BASE_URL + '/api/test-key', { method: 'POST', body: formData });
             const data = await res.json();
             if (res.ok && data.status === 'success') {
                 updateApiStatus(true, 'Key Verified Active');
@@ -877,7 +880,7 @@ async function testApiKey() {
     formData.append('model_name', modelName);
 
     try {
-        const res = await fetch('/api/test-key', {
+        const res = await fetch(API_BASE_URL + '/api/test-key', {
             method: 'POST',
             body: formData
         });
@@ -915,7 +918,7 @@ async function runKeyExtraction() {
     renderKeyImageThumbs(orderedKeyFiles);
 
     try {
-        const res = await fetch('/api/hitl/extract-key', { method: 'POST', body: formData });
+        const res = await fetch(API_BASE_URL + '/api/hitl/extract-key', { method: 'POST', body: formData });
         const data = await res.json();
         if (!res.ok || data.status !== 'success') throw new Error(data.detail || 'Key extraction failed.');
 
@@ -1292,7 +1295,7 @@ async function runPageExtraction() {
     formData.append('page_image', pageFile);
 
     try {
-        const res = await fetch('/api/hitl/extract-page', { method: 'POST', body: formData });
+        const res = await fetch(API_BASE_URL + '/api/hitl/extract-page', { method: 'POST', body: formData });
         const data = await res.json();
         if (!res.ok || data.status !== 'success') throw new Error(data.detail || 'Page extraction failed.');
 
@@ -1578,7 +1581,7 @@ async function saveAllHitlToDb() {
         return;
     }
     try {
-        const res = await fetch('/api/save-questions', {
+        const res = await fetch(API_BASE_URL + '/api/save-questions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ questions: wizard.allCollectedQuestions })
@@ -1766,7 +1769,7 @@ function initModal() {
             const modelName = document.getElementById('fix-latex-model').value;
             let apiKey = document.getElementById('step4-api-key-input').value;
 
-            const res = await fetch('/api/hitl/fix-latex', {
+            const res = await fetch(API_BASE_URL + '/api/hitl/fix-latex', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -1975,7 +1978,7 @@ Do you want to proceed?`;
 async function saveExtractedQuestionsToDb() {
     if (currentExtractedQuestions.length === 0) { alert('No questions to save.'); return; }
     try {
-        const res = await fetch('/api/save-questions', {
+        const res = await fetch(API_BASE_URL + '/api/save-questions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ questions: currentExtractedQuestions })
@@ -1996,7 +1999,7 @@ async function saveExtractedQuestionsToDb() {
 // ================================================
 async function loadDbQuestions() {
     try {
-        const res = await fetch('/api/questions');
+        const res = await fetch(API_BASE_URL + '/api/questions');
         const data = await res.json();
         if (res.ok && data.status === 'success') {
             savedDbQuestions = data.questions || [];
@@ -2020,7 +2023,7 @@ function renderDbQuestions(questions) {
 async function deleteDbQuestion(id) {
     if (!confirm('Delete this question from the database?')) return;
     try {
-        const res = await fetch(`/api/questions/${id}`, { method: 'DELETE' });
+        const res = await fetch(API_BASE_URL + `/api/questions/${id}`, { method: 'DELETE' });
         if (res.ok) loadDbQuestions();
     } catch (err) { alert('Delete error: ' + err.message); }
 }
@@ -2028,7 +2031,7 @@ async function deleteDbQuestion(id) {
 async function clearDb() {
     if (!confirm('Clear ALL questions from the database?')) return;
     try {
-        const res = await fetch('/api/questions', { method: 'DELETE' });
+        const res = await fetch(API_BASE_URL + '/api/questions', { method: 'DELETE' });
         if (res.ok) loadDbQuestions();
     } catch (err) { alert('Clear error: ' + err.message); }
 }
@@ -2098,7 +2101,7 @@ const ANALYTICS_PAGE_SIZE = 25;
 
 async function loadAnalytics() {
     try {
-        const res = await fetch('/api/token-log/json');
+        const res = await fetch(API_BASE_URL + '/api/token-log/json');
         const data = await res.json();
         if (res.ok && data.status === 'success') {
             _analyticsAllRows = data.rows || [];
@@ -2478,7 +2481,7 @@ async function fetchSupabaseData(endpoint, selectId, placeholder) {
     sel.innerHTML = `<option value="">Loading...</option>`;
     sel.disabled = true;
     try {
-        const res = await fetch(endpoint);
+        const res = await fetch(API_BASE_URL + endpoint);
         const json = await res.json();
         if (json.status === 'success') {
             sel.innerHTML = `<option value="">${placeholder}</option>`;
@@ -2608,7 +2611,7 @@ async function performSupabaseExport() {
                 }
 
                 try {
-                    const res = await fetch('/api/hitl/generate-explanation', {
+                    const res = await fetch(API_BASE_URL + '/api/hitl/generate-explanation', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -2651,7 +2654,7 @@ async function performSupabaseExport() {
             questions: targetQuestions
         };
         
-        const res = await fetch('/api/supabase/export', {
+        const res = await fetch(API_BASE_URL + '/api/supabase/export', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -2763,7 +2766,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const box = [ymin, xmin, ymax, xmax];
     
     try {
-        const response = await fetch('/api/hitl/manual-crop', {
+        const response = await fetch(API_BASE_URL + '/api/hitl/manual-crop', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ page_url: pageUrl, box: box })
@@ -2922,7 +2925,7 @@ async function handleGenerateAIExplanation() {
     btn.disabled = true;
     
     try {
-        const res = await fetch('/api/hitl/generate-explanation', {
+        const res = await fetch(API_BASE_URL + '/api/hitl/generate-explanation', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
