@@ -133,8 +133,7 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
         question_data = {}
         if question_type == "tof":
             question_data = {
-                "correct_answer": correct_answer,
-                "explanation": explanation
+                "correct_answer": correct_answer
             }
         elif question_type == "fib":
             pass # Skipping FIB as requested
@@ -155,7 +154,6 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
                     
             question_data = {
                 "options": options_list,
-                "explanation": explanation,
                 "correct_answer": correct_text
             }
             

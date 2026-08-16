@@ -23,6 +23,9 @@ const wizard = {
     currentPageQuestions: [], // questions for the page currently being reviewed
     excludedKeys: new Set(), // Set of Q# strings that are excluded
     currentPageRawResponse: '', // Raw LLM response text for current page (for debugging)
+    sessionId: null,        // UUID string for the current staging session
+    batchSize: 1,           // number of pages processed per API call
+    isAutomatic: true,      // auto-continue page extraction loop
 };
 
 let currentExtractedQuestions = []; // for Review tab compatibility
@@ -67,6 +70,19 @@ document.addEventListener('DOMContentLoaded', () => {
             goToStep(3);
         }
     });
+
+    // DB Explorer filters and actions
+    const dbSearchInput = document.getElementById('db-search-input');
+    if (dbSearchInput) dbSearchInput.addEventListener('input', filterDbQuestions);
+    
+    const dbExportFilter = document.getElementById('db-export-filter');
+    if (dbExportFilter) dbExportFilter.addEventListener('change', filterDbQuestions);
+    
+    const exportPendingBtn = document.getElementById('export-pending-btn');
+    if (exportPendingBtn) exportPendingBtn.addEventListener('click', () => exportFilteredQuestions('pending'));
+    
+    const retryFailedBtn = document.getElementById('retry-failed-btn');
+    if (retryFailedBtn) retryFailedBtn.addEventListener('click', () => exportFilteredQuestions('failed'));
 });
 
 // ================================================
@@ -516,6 +532,27 @@ function initWizardStep1() {
         if (step2ApiKeyInp) step2ApiKeyInp.value = mainApiKeyInp.value;
         if (step4ApiKeyInp) step4ApiKeyInp.value = mainApiKeyInp.value;
     }
+
+    // Sync Auto Extract & Batch Size settings
+    const autoExtractChk = document.getElementById('auto-extract-chk');
+    if (autoExtractChk) {
+        wizard.isAutomatic = autoExtractChk.checked;
+        autoExtractChk.addEventListener('change', (e) => {
+            wizard.isAutomatic = e.target.checked;
+            saveSessionState();
+        });
+    }
+
+    const batchSizeSel = document.getElementById('batch-size-select');
+    if (batchSizeSel) {
+        wizard.batchSize = parseInt(batchSizeSel.value) || 1;
+        batchSizeSel.addEventListener('change', (e) => {
+            wizard.batchSize = parseInt(e.target.value) || 1;
+            saveSessionState();
+        });
+    }
+
+    loadSessionsList();
 }
 
 // ================================================
@@ -1240,9 +1277,28 @@ function updateConfirmedKeyMapFromTable() {
 async function runPageExtraction() {
     const totalPages = wizard.pageOrder.length;
     const currentOrderedIdx = wizard.currentPageIdx;
-    const fileIdx = wizard.pageOrder[currentOrderedIdx];
-    const pageFile = wizard.questionFiles[fileIdx];
-    const pageNumber = currentOrderedIdx + 1;
+    
+    // Determine batch size and pages
+    const batchSize = wizard.batchSize || 1;
+    const batchFileIndices = [];
+    const batchPageNumbers = [];
+    
+    for (let i = 0; i < batchSize; i++) {
+        const idx = currentOrderedIdx + i;
+        if (idx < totalPages) {
+            batchFileIndices.push(wizard.pageOrder[idx]);
+            batchPageNumbers.push(idx + 1);
+        }
+    }
+
+    if (batchFileIndices.length === 0) {
+        showAllDonePanel();
+        return;
+    }
+
+    const pageDisplayStr = batchPageNumbers.length === 1 
+        ? `Page ${batchPageNumbers[0]}` 
+        : `Pages ${batchPageNumbers.join(', ')}`;
 
     // Reset page questions and disable confirm button until successfully loaded
     wizard.currentPageQuestions = [];
@@ -1255,32 +1311,36 @@ async function runPageExtraction() {
         list.innerHTML = `
             <div class="empty-state">
                 <i class="fa-solid fa-spinner fa-spin"></i>
-                <h3>Loading Page Questions</h3>
-                <p>Please wait while the model extracts questions...</p>
+                <h3>Loading Questions</h3>
+                <p>Please wait while the model extracts questions from ${pageDisplayStr}...</p>
             </div>
         `;
     }
 
     // Update progress UI
-    updatePageProgress(pageNumber, totalPages);
+    updatePageProgress(batchPageNumbers[batchPageNumbers.length - 1], totalPages);
 
     const apiKey = document.getElementById('api-key-input').value.trim();
-    if (!apiKey) { alert('Please enter a Gemini API Key.'); return; }
+    if (!apiKey) { alert('Please enter a Gemini/Meta API Key.'); return; }
 
     document.getElementById('page-loading').style.display = 'flex';
     document.getElementById('page-extract-content').style.display = 'none';
     document.getElementById('all-done-panel').style.display = 'none';
-    document.getElementById('page-loading-title').textContent = `Extracting Page ${pageNumber} of ${totalPages}...`;
-    document.getElementById('page-loading-subtitle').textContent = `Gemini is analyzing page ${pageNumber}...`;
+    document.getElementById('page-loading-title').textContent = `Extracting ${pageDisplayStr} of ${totalPages}...`;
+    document.getElementById('page-loading-subtitle').textContent = `AI is analyzing ${pageDisplayStr}...`;
 
     const formData = new FormData();
     formData.append('api_key', apiKey);
     formData.append('model_name', wizard.modelName);
     formData.append('crop_model_name', document.getElementById('step4-crop-model-select')?.value || 'gemini-3.5-flash-lite');
     formData.append('paper_title', wizard.paperTitle);
-    formData.append('page_number', pageNumber);
+    formData.append('page_number', JSON.stringify(batchPageNumbers));
     formData.append('section_config', JSON.stringify(wizard.sections));
     formData.append('key_map', JSON.stringify(wizard.confirmedKeyMap));
+    
+    if (wizard.sessionId) {
+        formData.append('session_id', wizard.sessionId);
+    }
     
     const genExplanationCheckbox = document.getElementById('step4-generate-explanation');
     const genExplanation = genExplanationCheckbox?.checked ? 'true' : 'false';
@@ -1292,12 +1352,15 @@ async function runPageExtraction() {
     const chapterId = document.getElementById('export-chapter-sel')?.value || '';
     formData.append('chapter_id', chapterId);
     
-    formData.append('page_image', pageFile);
+    batchFileIndices.forEach(idx => {
+        const pageFile = wizard.questionFiles[idx];
+        formData.append('page_images', pageFile);
+    });
 
     try {
         const res = await fetch(API_BASE_URL + '/api/hitl/extract-page', { method: 'POST', body: formData });
         const data = await res.json();
-        if (!res.ok || data.status !== 'success') throw new Error(data.detail || 'Page extraction failed.');
+        if (!res.ok || data.status !== 'success') throw new Error(data.detail || 'Extraction failed.');
 
         // Save raw LLM response so user can inspect it
         wizard.currentPageRawResponse = data.raw_response || '';
@@ -1308,7 +1371,7 @@ async function runPageExtraction() {
         wizard.currentPageQuestions = questionsList.map(q => ({ ...q, subject: wizard.subject }));
 
         // Check if no printed explanation was identified on Page 1
-        if (pageNumber === 1 && genExplanation === 'false' && questionsList.length > 0) {
+        if (batchPageNumbers.includes(1) && genExplanation === 'false' && questionsList.length > 0) {
             const hasExplanation = questionsList.some(q => {
                 if (!q.explanation) return false;
                 if (typeof q.explanation === 'object') {
@@ -1325,16 +1388,25 @@ async function runPageExtraction() {
                 );
                 if (wantAIExplanations) {
                     if (genExplanationCheckbox) genExplanationCheckbox.checked = true;
-                    // Retry page 1 extraction with explanations enabled
+                    // Retry page extraction with explanations enabled
                     runPageExtraction();
                     return;
                 }
             }
         }
 
-        renderPageExtractView(data.page_url, wizard.currentPageQuestions, pageNumber, totalPages);
+        const pageUrl = data.page_urls && data.page_urls.length > 0 ? data.page_urls[0] : '';
+        renderPageExtractView(pageUrl, wizard.currentPageQuestions, batchPageNumbers[batchPageNumbers.length - 1], totalPages);
+        
+        // If Automatic Extraction is enabled, automatically click confirm & next
+        if (wizard.isAutomatic) {
+            setTimeout(() => {
+                const isLast = (batchPageNumbers[batchPageNumbers.length - 1] >= totalPages);
+                confirmPageAndContinue(isLast);
+            }, 1000); // 1s delay for visual feedback
+        }
     } catch (err) {
-        alert(`Page ${pageNumber} extraction error: ${err.message}`);
+        alert(`${pageDisplayStr} extraction error: ${err.message}`);
         document.getElementById('page-loading').style.display = 'none';
         document.getElementById('page-extract-content').style.display = 'block';
         const viewRawBtn = document.getElementById('view-raw-btn');
@@ -1542,6 +1614,14 @@ function openPageEditModal(idx) {
 
 function deletePageQuestion(idx) {
     if (confirm("Are you sure you want to remove this question?")) {
+        const q = wizard.currentPageQuestions[idx];
+        if (q && q.id) {
+            fetch(API_BASE_URL + `/api/questions/${q.id}`, { method: 'DELETE' })
+                .then(res => {
+                    if (res.ok) console.log(`Question ${q.id} deleted from SQLite.`);
+                })
+                .catch(err => console.error('Error deleting question from SQLite:', err));
+        }
         wizard.currentPageQuestions.splice(idx, 1);
         const pageUrl = document.getElementById('current-page-img').src;
         renderPageExtractView(pageUrl, wizard.currentPageQuestions, wizard.currentPageIdx + 1, wizard.pageOrder.length);
@@ -1549,14 +1629,24 @@ function deletePageQuestion(idx) {
 }
 
 function confirmPageAndContinue(isLast) {
-    // Collect current page questions into the global list
-    wizard.allCollectedQuestions.push(...wizard.currentPageQuestions);
+    // Append questions that are not already in allCollectedQuestions (prevent duplicates if retrying)
+    wizard.currentPageQuestions.forEach(q => {
+        const exists = wizard.allCollectedQuestions.some(existing => 
+            existing.id === q.id || 
+            (existing.question_number === q.question_number && existing.page_number === q.page_number)
+        );
+        if (!exists) {
+            wizard.allCollectedQuestions.push(q);
+        }
+    });
     currentExtractedQuestions = [...wizard.allCollectedQuestions];
+
+    saveSessionState();
 
     if (isLast) {
         showAllDonePanel();
     } else {
-        wizard.currentPageIdx++;
+        wizard.currentPageIdx += wizard.batchSize;
         runPageExtraction();
     }
 }
@@ -1604,6 +1694,14 @@ async function saveAllHitlToDb() {
 // ================================================
 function goToStep(step) {
     wizard.step = step;
+
+    // Generate session ID when leaving step 1
+    if (step > 1 && !wizard.sessionId) {
+        wizard.sessionId = generateUUID();
+    }
+    if (step > 1) {
+        saveSessionState();
+    }
 
     // Update progress indicator
     const steps = document.querySelectorAll('.wizard-step[data-step]');
@@ -1682,8 +1780,43 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         ? `<span class="key-badge"><i class="fa-solid fa-circle-check"></i> Key: ${q.answer_key}</span>`
         : '<span class="pill">No Key Set</span>';
     const explanationHTML = renderStructuredExplanation(q.explanation);
+    let exportBadgeHTML = '';
+    let exportErrorHTML = '';
+    if (isDbCard) {
+        const status = q.export_status || 'pending';
+        let statusStyle = '';
+        let icon = '';
+        let label = '';
+        
+        if (status === 'exported') {
+            statusStyle = 'background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);';
+            icon = '<i class="fa-solid fa-circle-check"></i>';
+            label = 'Exported';
+        } else if (status === 'failed') {
+            statusStyle = 'background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);';
+            icon = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            label = 'Failed';
+        } else {
+            statusStyle = 'background: rgba(99, 102, 241, 0.15); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.3);';
+            icon = '<i class="fa-solid fa-clock"></i>';
+            label = 'Pending';
+        }
+        
+        exportBadgeHTML = `<span class="pill" style="${statusStyle} font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;" title="${status === 'failed' ? escapeHTML(q.export_error || 'Unknown error') : ''}">
+            ${icon} ${label}
+        </span>`;
+        
+        if (status === 'failed') {
+            exportErrorHTML = `<div style="margin-top: 10px; padding: 8px; border-radius: 4px; background: rgba(239, 68, 68, 0.08); border-left: 3px solid #ef4444; font-size: 11px; color: #ef4444;">
+                <strong><i class="fa-solid fa-circle-exclamation"></i> Export Error:</strong>
+                <span style="font-family: monospace; white-space: pre-wrap; line-height: 1.3; display: block; margin-top: 3px; font-size: 10px;">${escapeHTML(q.export_error || 'Connection failed')}</span>
+            </div>`;
+        }
+    }
+
     const actionsHTML = isDbCard
-        ? `<button class="icon-btn delete-db-q-btn" data-id="${q.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>`
+        ? `<button class="icon-btn edit-db-q-btn" data-index="${idx}" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+           <button class="icon-btn delete-db-q-btn" data-id="${q.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>`
         : `<button class="icon-btn edit-q-btn" data-index="${idx}" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
            <button class="icon-btn remove-review-q-btn" data-index="${idx}" title="Remove"><i class="fa-solid fa-xmark"></i></button>`;
 
@@ -1704,12 +1837,14 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
                 <div class="q-badge">Question ${q.question_number || (idx+1)}</div>
                 ${typeBadge}
                 ${boundaryBadgeHTML}
+                ${exportBadgeHTML}
             </div>
             ${keyHTML}
             <div class="mcq-actions">${actionsHTML}</div>
         </div>
         <div class="q-stem">${escapeHTML(q.question_text)}</div>
         ${figureHTML}${optionsHTML}${explanationHTML}
+        ${exportErrorHTML}
     `;
 
     if (!isDbCard) {
@@ -1723,6 +1858,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
             renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title').textContent);
         });
     } else {
+        card.querySelector('.edit-db-q-btn')?.addEventListener('click', () => openEditModal(idx, 'db'));
         card.querySelector('.delete-db-q-btn')?.addEventListener('click', () => deleteDbQuestion(q.id));
     }
     return card;
@@ -1810,7 +1946,7 @@ function initModal() {
         const idx = parseInt(document.getElementById('edit-q-index').value);
         const source = document.getElementById('edit-q-source').value;
 
-        const targetList = source === 'hitl-page' ? wizard.currentPageQuestions : currentExtractedQuestions;
+        const targetList = source === 'hitl-page' ? wizard.currentPageQuestions : (source === 'db' ? savedDbQuestions : currentExtractedQuestions);
         if (isNaN(idx) || !targetList[idx]) return;
 
         const q = targetList[idx];
@@ -1852,6 +1988,25 @@ function initModal() {
 
         modal.style.display = 'none';
 
+        // Sync change to SQLite backend if the question has an ID
+        if (q.id) {
+            fetch(API_BASE_URL + `/api/questions/${q.id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(q)
+            }).then(async res => {
+                if (res.ok) {
+                    console.log(`Question ${q.id} successfully updated in SQLite database.`);
+                    loadDbQuestions();
+                } else {
+                    const data = await res.json();
+                    console.error('Failed to sync question edit to SQLite:', data.detail || 'Unknown error');
+                }
+            }).catch(err => {
+                console.error('SQLite update sync error:', err);
+            });
+        }
+
         if (source === 'hitl-page') {
             // Re-render page questions list
             renderPageExtractView(
@@ -1860,17 +2015,20 @@ function initModal() {
                 wizard.currentPageIdx + 1,
                 wizard.pageOrder.length
             );
+        } else if (source === 'db') {
+            renderDbQuestions(savedDbQuestions);
         } else {
             renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title').textContent);
         }
     };
 }
 
-function openEditModal(idx) {
-    const q = currentExtractedQuestions[idx];
+function openEditModal(idx, source = 'review') {
+    const targetList = source === 'db' ? savedDbQuestions : currentExtractedQuestions;
+    const q = targetList[idx];
     if (!q) return;
     document.getElementById('edit-q-index').value = idx;
-    document.getElementById('edit-q-source').value = 'review';
+    document.getElementById('edit-q-source').value = source;
     document.getElementById('edit-q-num').value = q.question_number || '';
     document.getElementById('edit-q-type').value = q.question_type || 'mcq';
     document.getElementById('edit-q-text').value = q.question_text || '';
@@ -2038,12 +2196,76 @@ async function clearDb() {
 
 function filterDbQuestions() {
     const term = document.getElementById('db-search-input').value.toLowerCase();
-    const filtered = savedDbQuestions.filter(q =>
-        (q.question_text && q.question_text.toLowerCase().includes(term)) ||
-        (q.question_number && q.question_number.toLowerCase().includes(term)) ||
-        (q.paper_title && q.paper_title.toLowerCase().includes(term))
-    );
+    const statusFilter = document.getElementById('db-export-filter')?.value || 'all';
+    
+    const filtered = savedDbQuestions.filter(q => {
+        const matchesTerm = (q.question_text && q.question_text.toLowerCase().includes(term)) ||
+            (q.question_number && q.question_number.toLowerCase().includes(term)) ||
+            (q.paper_title && q.paper_title.toLowerCase().includes(term));
+            
+        const matchesStatus = statusFilter === 'all' || 
+            (statusFilter === 'pending' && (q.export_status === 'pending' || !q.export_status)) ||
+            (statusFilter === q.export_status);
+            
+        return matchesTerm && matchesStatus;
+    });
     renderDbQuestions(filtered);
+}
+
+async function exportFilteredQuestions(filterType) {
+    let targetQuestions = [];
+    if (filterType === 'pending') {
+        targetQuestions = savedDbQuestions.filter(q => q.export_status === 'pending' || !q.export_status);
+    } else if (filterType === 'failed') {
+        targetQuestions = savedDbQuestions.filter(q => q.export_status === 'failed');
+    }
+    
+    if (targetQuestions.length === 0) {
+        alert(`No questions found with export status: ${filterType}`);
+        return;
+    }
+    
+    const batchName = document.getElementById('export-batch-input').value.trim() || 'batch_import_1';
+    
+    const btn = filterType === 'pending' ? document.getElementById('export-pending-btn') : document.getElementById('retry-failed-btn');
+    const originalHTML = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Exporting...`;
+    }
+    
+    try {
+        const payload = {
+            batch: batchName,
+            questions: targetQuestions
+        };
+        
+        const res = await fetch(API_BASE_URL + '/api/supabase/export', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok && data.status === 'success') {
+            if (data.failures && data.failures.length > 0) {
+                alert(`Export completed with some errors. ${data.inserted_count} succeeded, ${data.failures.length} failed.\n\nCheck individual cards for error details.`);
+            } else {
+                alert(data.message);
+            }
+            loadDbQuestions();
+        } else {
+            alert("Error: " + (data.detail || "Unknown error"));
+        }
+    } catch (err) {
+        alert("Error: " + err.message);
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+        }
+    }
 }
 
 // ================================================
@@ -2952,5 +3174,156 @@ async function handleGenerateAIExplanation() {
     } finally {
         btn.innerHTML = origHtml;
         btn.disabled = false;
+    }
+}
+
+// ================================================
+// FAIL-PROOF SESSION UTILITIES
+// ================================================
+function generateUUID() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+    });
+}
+
+async function saveSessionState() {
+    if (!wizard.sessionId) return;
+    try {
+        const payload = {
+            session_id: wizard.sessionId,
+            paper_title: wizard.paperTitle || 'Exam Paper',
+            model_name: wizard.modelName || 'muse-spark-1.2-contributor',
+            answer_mode: document.getElementById('answer-mode-select')?.value || 'separate_key',
+            page_order: wizard.pageOrder || [],
+            confirmed_key_map: wizard.confirmedKeyMap || {},
+            sections: wizard.sections || [],
+            current_page_idx: wizard.currentPageIdx || 0,
+            batch_size: wizard.batchSize || 1,
+            is_automatic: wizard.isAutomatic
+        };
+        await fetch(API_BASE_URL + '/api/hitl/session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+    } catch (e) {
+        console.error('Failed to save session state:', e);
+    }
+}
+
+async function loadSessionsList() {
+    try {
+        const res = await fetch(API_BASE_URL + '/api/hitl/sessions');
+        const json = await res.json();
+        if (res.ok && json.status === 'success') {
+            const list = document.getElementById('sessions-list');
+            const card = document.getElementById('resume-sessions-card');
+            if (!list || !card) return;
+            
+            if (json.data && json.data.length > 0) {
+                card.style.display = 'block';
+                list.innerHTML = '';
+                json.data.forEach(sess => {
+                    const item = document.createElement('div');
+                    item.className = 'session-list-item';
+                    item.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-color); border-radius:4px; font-size:12px; margin-bottom: 8px;';
+                    
+                    const info = document.createElement('div');
+                    info.innerHTML = `<strong>${escapeHTML(sess.paper_title)}</strong><br><span style="font-size:10px; color:var(--text-muted);">${sess.model_name} | Page index: ${sess.current_page_idx}</span>`;
+                    
+                    const btnGroup = document.createElement('div');
+                    btnGroup.style.display = 'flex';
+                    btnGroup.style.gap = '5px';
+                    
+                    const resumeBtn = document.createElement('button');
+                    resumeBtn.className = 'btn btn-sm btn-primary';
+                    resumeBtn.style.padding = '3px 8px';
+                    resumeBtn.textContent = 'Resume';
+                    resumeBtn.onclick = () => resumeSession(sess.session_id);
+                    
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'btn btn-sm btn-outline';
+                    deleteBtn.style.cssText = 'padding:3px 8px; border-color:var(--danger-color); color:var(--danger-color); background:transparent;';
+                    deleteBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+                    deleteBtn.onclick = async () => {
+                        if (confirm(`Are you sure you want to delete session "${sess.paper_title}" and its staged questions?`)) {
+                            await deleteSession(sess.session_id);
+                            loadSessionsList();
+                        }
+                    };
+                    
+                    btnGroup.appendChild(resumeBtn);
+                    btnGroup.appendChild(deleteBtn);
+                    
+                    item.appendChild(info);
+                    item.appendChild(btnGroup);
+                    list.appendChild(item);
+                });
+            } else {
+                card.style.display = 'none';
+            }
+        }
+    } catch (e) {
+        console.error('Error loading sessions:', e);
+    }
+}
+
+async function deleteSession(sessionId) {
+    try {
+        await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}`, { method: 'DELETE' });
+    } catch (e) {
+        console.error('Error deleting session:', e);
+    }
+}
+
+async function resumeSession(sessionId) {
+    try {
+        if (wizard.questionFiles.length === 0) {
+            alert('Please drop or browse files in Step 1 first, so we can restore the file references.');
+            return;
+        }
+        
+        const res = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}`);
+        const json = await res.json();
+        if (res.ok && json.status === 'success') {
+            const sess = json.data;
+            wizard.sessionId = sess.session_id;
+            wizard.paperTitle = sess.paper_title;
+            wizard.modelName = sess.model_name;
+            wizard.batchSize = sess.batch_size || 1;
+            wizard.isAutomatic = sess.is_automatic === 1;
+            wizard.confirmedKeyMap = sess.confirmed_key_map || {};
+            wizard.sections = sess.sections || [];
+            wizard.currentPageIdx = sess.current_page_idx || 0;
+            wizard.pageOrder = sess.page_order || Array.from({length: wizard.questionFiles.length}, (_, i) => i);
+            
+            // Sync form elements
+            document.getElementById('paper-title').value = wizard.paperTitle;
+            document.getElementById('model-select').value = wizard.modelName;
+            document.getElementById('batch-size-select').value = wizard.batchSize;
+            document.getElementById('auto-extract-chk').checked = wizard.isAutomatic;
+            document.getElementById('answer-mode-select').value = sess.answer_mode || 'separate_key';
+            
+            // Sync badges
+            document.getElementById('active-model-badge').textContent = wizard.modelName;
+            const step2Sel = document.getElementById('step2-model-select');
+            if (step2Sel) step2Sel.value = wizard.modelName;
+            const step4Sel = document.getElementById('step4-model-select');
+            if (step4Sel) step4Sel.value = wizard.modelName;
+            
+            // Load staged questions from database
+            const qRes = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/questions`);
+            const qJson = await qRes.json();
+            if (qRes.ok && qJson.status === 'success') {
+                wizard.allCollectedQuestions = qJson.questions || [];
+                currentExtractedQuestions = [...wizard.allCollectedQuestions];
+            }
+            
+            goToStep(4);
+            runPageExtraction();
+        }
+    } catch (e) {
+        alert('Failed to resume session: ' + e.message);
     }
 }

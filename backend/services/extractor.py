@@ -719,12 +719,12 @@ def merge_questions_and_keys(questions: List[Dict[str, Any]], key_data: Dict[str
 
 def build_single_page_prompt(
     section_config: List[Dict],
-    page_number: int,
+    page_number: Any,
     taxonomy: List[Dict] = None,
     generate_explanation: bool = False,
     answer_extraction_mode: str = "separate_key"
 ) -> str:
-    """Builds a focused extraction prompt for a single page."""
+    """Builds a focused extraction prompt for a page or batch of pages."""
     sections_text = ""
     if section_config:
         for sec in section_config:
@@ -800,16 +800,25 @@ EXPLANATION FORMATTING RULES:
         explanation_extra_fields = ""
         explanation_schema_text = ""
 
+    # Build page description string
+    if isinstance(page_number, (list, tuple)):
+        if len(page_number) == 1:
+            pg_str = f"PAGE {page_number[0]}"
+        else:
+            pg_str = "PAGES " + ", ".join(str(p) for p in page_number[:-1]) + f" and {page_number[-1]}"
+    else:
+        pg_str = f"PAGE {page_number}"
+
     # Build the task instruction prompt
-    task_instructions = f"""You are an expert educational AI. You are processing PAGE {page_number} of an exam paper.
+    task_instructions = f"""You are an expert educational AI. You are processing {pg_str} of an exam paper.
 
 EXAM STRUCTURE (for your reference):
 {sections_text}
 
 {taxonomy_context}
-TASK: Extract EVERY SINGLE question that is visible on THIS PAGE.
-- Do NOT stop after extracting a certain number of questions. Even if the 'EXAM STRUCTURE' reference above lists section question counts, you MUST extract ALL questions that are visually present on the page image (typically 5 to 10 questions).
-- Do NOT skip any questions on this page.
+TASK: Extract EVERY SINGLE question that is visible on the page image(s) provided.
+- Do NOT stop after extracting a certain number of questions. Even if the 'EXAM STRUCTURE' reference above lists section question counts, you MUST extract ALL questions that are visually present on the page images.
+- Do NOT skip any questions on these pages.
 - Do NOT invent or include questions from other pages.
 - QUESTION TYPE: classify each as "mcq", "tof", "mtf", or "subjective".
 - MATH: use LaTeX \\( ... \\) for inline and \\[ ... \\] for block math.
@@ -841,14 +850,14 @@ FIELDS PER QUESTION:
 {explanation_desc}{explanation_extra_fields}
 - has_figure (boolean)
 - figure_box ([ymin,xmin,ymax,xmax] or null)
-- page_index (always 0 for single-page call)
+- page_index (0-based index of the page inside this batch where this question appears, e.g. 0 for the first image, 1 for the second image)
 - subtopic_id (string, exact ID from list)
-- is_incomplete (boolean, true if this question stem, options, or explanation is cut off at the bottom of the page and continues onto the next page)
-- is_continuation (boolean, true if the text at the top of this page is a continuation/fragment of a question from the previous page)
+- is_incomplete (boolean, true if this question stem, options, or explanation is cut off at the bottom of the page/batch and continues onto the next page)
+- is_continuation (boolean, true if the text at the top of the first page of this batch is a continuation/fragment of a question from the previous page)
 
 PAGE BOUNDARY RULES:
-- If a question starts near the bottom of this page but its options or explanation are cut off and continue on the next page, set `is_incomplete` to true.
-- If the text at the top of this page is a continuation/dangling fragment of a question from the previous page, set `is_continuation` to true.
+- If a question starts near the bottom of the last page of this batch but its options or explanation are cut off and continue on the next page, set `is_incomplete` to true.
+- If the text at the top of the first page of this batch is a continuation/dangling fragment of a question from the previous page, set `is_continuation` to true.
 
 {explanation_schema_text}
 EXAMPLE:
@@ -1031,8 +1040,8 @@ Example Output:
     }
 
 def extract_single_page(
-    image_path: str,
-    page_number: int,
+    image_path: Any,
+    page_number: Any,
     section_config: List[Dict],
     key_map: Dict[str, str],
     api_key: str,
@@ -1044,34 +1053,72 @@ def extract_single_page(
     answer_extraction_mode: str = "separate_key"
 ) -> Dict[str, Any]:
     """
-    HITL Step 4: Extract questions from a single page image.
+    HITL Step 4: Extract questions from a single page image or a batch of page images.
     Matches questions to the confirmed key_map.
-    Returns structured question list for this page.
+    Returns structured question list for this page / batch.
     """
+    # Normalize inputs to support list of paths and page numbers (batching)
+    if isinstance(image_path, str):
+        image_paths = [image_path]
+    else:
+        image_paths = list(image_path)
+
+    if isinstance(page_number, (int, str)):
+        if isinstance(page_number, str) and page_number.startswith("["):
+            try:
+                page_numbers = json.loads(page_number)
+            except Exception:
+                page_numbers = [1]
+        elif isinstance(page_number, str) and "," in page_number:
+            page_numbers = [int(p.strip()) for p in page_number.split(",") if p.strip()]
+        else:
+            page_numbers = [int(page_number)]
+    else:
+        page_numbers = [int(p) for p in page_number]
+
     provider, client_type, client = get_llm_client(api_key, model_name)
 
-    img = Image.open(image_path)
+    # Build contents for multi-page batch call
+    contents = []
+    opened_images = []
+    for idx, path in enumerate(image_paths):
+        img = Image.open(path)
+        opened_images.append(img)
+        p_num = page_numbers[idx] if idx < len(page_numbers) else (page_numbers[0] + idx)
+        contents.append(f"--- PAGE {p_num} ---")
+        contents.append(img)
+
     prompt = build_single_page_prompt(
         section_config,
-        page_number,
+        page_numbers,
         taxonomy,
         generate_explanation=generate_explanation,
         answer_extraction_mode=answer_extraction_mode
     )
-    contents = [f"--- PAGE {page_number} ---", img, prompt]
+    contents.append(prompt)
 
     response_text, raw_response, used_model = call_llm_with_fallback(provider, client_type, client, model_name, contents)
-    log_token_usage(f"HITL Page {page_number} Extraction", used_model, 1, raw_response)
+    log_token_usage(f"HITL Page {page_numbers} Extraction", used_model, len(image_paths), raw_response)
 
     raw_questions = parse_questions_from_response(response_text)
-    print(f"[HITL Page {page_number}] Extracted {len(raw_questions)} questions using {used_model}")
+    print(f"[HITL Page {page_numbers}] Extracted {len(raw_questions)} questions using {used_model}")
 
-    # --- Automated Bounding Box Extraction for Figures ---
-    figure_questions = [q for q in raw_questions if q.get("has_figure")]
-    if figure_questions:
+    # --- Automated Bounding Box Extraction for Figures (Page-by-Page) ---
+    from collections import defaultdict
+    figures_by_page = defaultdict(list)
+    for q in raw_questions:
+        if q.get("has_figure"):
+            pg_idx = 0
+            try:
+                pg_idx = int(q.get("page_index", 0))
+            except Exception:
+                pass
+            if pg_idx < 0 or pg_idx >= len(image_paths):
+                pg_idx = 0
+            figures_by_page[pg_idx].append(q)
+
+    if figures_by_page:
         try:
-            print(f"[HITL Page {page_number}] Automated cropping enabled for {len(figure_questions)} figures using {crop_model_name}.")
-            
             # Resolve appropriate API key for the cropping model
             crop_api_key = api_key
             if crop_model_name.startswith("gemini") or not (crop_model_name.startswith("deepseek") or crop_model_name.startswith("muse")):
@@ -1082,12 +1129,16 @@ def extract_single_page(
             elif crop_model_name.startswith("muse"):
                 crop_api_key = os.getenv("META_API_KEY") or api_key
 
-            crop_provider, crop_client_type, crop_client = get_llm_client(crop_api_key, crop_model_name)
-            
-            q_numbers = [str(q.get("question_number", "unknown")) for q in figure_questions]
-            q_nums_str = ", ".join(q_numbers)
-            
-            crop_prompt = f"""You are an expert bounding box extractor.
+            for pg_idx, q_list in figures_by_page.items():
+                target_image_path = image_paths[pg_idx]
+                target_img = opened_images[pg_idx]
+                q_numbers = [str(q.get("question_number", "unknown")) for q in q_list]
+                q_nums_str = ", ".join(q_numbers)
+                
+                print(f"[HITL Batch Cropping] Running crop model {crop_model_name} on image {os.path.basename(target_image_path)} for Qs: {q_nums_str}")
+                
+                crop_provider, crop_client_type, crop_client = get_llm_client(crop_api_key, crop_model_name)
+                crop_prompt = f"""You are an expert bounding box extractor.
 Look at the provided exam page image. Find the figures/diagrams associated with the following question numbers: {q_nums_str}.
 Return ONLY a valid JSON object mapping each question number to its normalized bounding box [ymin, xmin, ymax, xmax] (values 0-1000).
 Example:
@@ -1095,24 +1146,22 @@ Example:
   "{q_numbers[0] if q_numbers else '1'}": [100, 200, 300, 400]
 }}
 """
-            crop_contents = [crop_prompt, img]
-            crop_resp, raw_crop, crop_used_model = call_llm_with_fallback(crop_provider, crop_client_type, crop_client, crop_model_name, crop_contents)
-            log_token_usage(f"HITL Page {page_number} Cropping", crop_used_model, 1, raw_crop)
-            
-            import json_repair
-            crop_boxes = json_repair.repair_json(clean_json_response(crop_resp), return_objects=True)
-            if isinstance(crop_boxes, dict):
-                for q in raw_questions:
-                    if q.get("has_figure"):
+                crop_contents = [crop_prompt, target_img]
+                crop_resp, raw_crop, crop_used_model = call_llm_with_fallback(crop_provider, crop_client_type, crop_client, crop_model_name, crop_contents)
+                log_token_usage(f"HITL Page {page_numbers[pg_idx] if pg_idx < len(page_numbers) else pg_idx} Cropping", crop_used_model, 1, raw_crop)
+                
+                import json_repair
+                crop_boxes = json_repair.repair_json(clean_json_response(crop_resp), return_objects=True)
+                if isinstance(crop_boxes, dict):
+                    for q in q_list:
                         q_num = str(q.get("question_number", "unknown"))
                         if q_num in crop_boxes and isinstance(crop_boxes[q_num], list) and len(crop_boxes[q_num]) == 4:
                             q["figure_box"] = crop_boxes[q_num]
-                            print(f"[HITL Page {page_number}] Found valid crop box for Q{q_num}: {crop_boxes[q_num]}")
+                            print(f"[HITL Batch Cropping] Set crop box for Q{q_num}: {crop_boxes[q_num]}")
         except Exception as e:
-            print(f"[HITL Page {page_number}] Figure automated cropping failed: {e}")
+            print(f"[HITL Batch Cropping] Figure automated cropping failed: {e}")
     # -----------------------------------------------------
 
-    source_filename = os.path.basename(image_path)
     processed = []
 
     for q in raw_questions:
@@ -1147,6 +1196,19 @@ Example:
                     "common_mistake": ""
                 }
 
+        # Resolve correct image details for this specific question based on page_index
+        pg_idx = 0
+        try:
+            pg_idx = int(q.get("page_index", 0))
+        except Exception:
+            pass
+        if pg_idx < 0 or pg_idx >= len(image_paths):
+            pg_idx = 0
+
+        target_image_path = image_paths[pg_idx]
+        source_filename = os.path.basename(target_image_path)
+        abs_page_num = page_numbers[pg_idx] if pg_idx < len(page_numbers) else (page_numbers[0] + pg_idx)
+
         q_item = {
             "paper_title": paper_title,
             "question_number": q_num_raw,
@@ -1157,6 +1219,7 @@ Example:
             "answer_key": answer_key,
             "subtopic_id": q.get("subtopic_id", ""),
             "source_page": source_filename,
+            "page_number": str(abs_page_num),
             "has_figure": bool(q.get("has_figure", False)),
             "figure_url": None,
             "figure_box": q.get("figure_box"),
@@ -1166,7 +1229,7 @@ Example:
         # Crop figure if box provided
         if q_item["has_figure"] and q_item["figure_box"]:
             try:
-                cropped_url = crop_figure_from_image(image_path, q_item["figure_box"])
+                cropped_url = crop_figure_from_image(target_image_path, q_item["figure_box"])
                 if cropped_url:
                     q_item["figure_url"] = cropped_url
             except Exception as e:
@@ -1176,7 +1239,7 @@ Example:
 
     return {
         "questions": processed,
-        "page_number": page_number,
+        "page_number": page_number if isinstance(page_number, (int, str)) else ",".join(str(p) for p in page_number),
         "total_questions": len(processed),
         "model_used": used_model,
         "raw_response": response_text

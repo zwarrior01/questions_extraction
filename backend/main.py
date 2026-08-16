@@ -89,6 +89,7 @@ def backfill_token_usage_from_csv():
                 print(f"Error backfilling token usage: {e}")
 
 class SaveQuestionItem(BaseModel):
+    id: Optional[int] = None
     paper_title: Optional[str] = "Untitled Paper"
     question_number: Optional[str] = ""
     question_type: Optional[str] = "mcq"
@@ -102,6 +103,49 @@ class SaveQuestionItem(BaseModel):
     subject: Optional[str] = "General"
     subtopic_id: Optional[str] = None
     options: List[dict] = []
+    session_id: Optional[str] = None
+    page_number: Optional[str] = None
+    export_status: Optional[str] = "pending"
+    export_error: Optional[str] = None
+    export_batch: Optional[str] = None
+    is_incomplete: Optional[bool] = False
+    is_continuation: Optional[bool] = False
+    predicted_answer: Optional[str] = None
+
+class EditQuestionRequest(BaseModel):
+    paper_title: Optional[str] = "Untitled Paper"
+    question_number: Optional[str] = ""
+    question_type: Optional[str] = "mcq"
+    question_text: str
+    explanation: Optional[Any] = ""
+    answer_key: Optional[str] = ""
+    source_page: Optional[str] = ""
+    has_figure: Optional[bool] = False
+    figure_url: Optional[str] = None
+    figure_box: Optional[List[float]] = None
+    subject: Optional[str] = "General"
+    subtopic_id: Optional[str] = None
+    session_id: Optional[str] = None
+    page_number: Optional[str] = None
+    export_status: Optional[str] = "pending"
+    export_error: Optional[str] = None
+    export_batch: Optional[str] = None
+    is_incomplete: Optional[bool] = False
+    is_continuation: Optional[bool] = False
+    predicted_answer: Optional[str] = None
+    options: List[dict] = []
+
+class SessionDataRequest(BaseModel):
+    session_id: str
+    paper_title: str
+    model_name: str
+    answer_mode: str
+    page_order: List[int]
+    confirmed_key_map: dict
+    sections: List[dict]
+    current_page_idx: int = 0
+    batch_size: int = 1
+    is_automatic: bool = False
 
 class UpdateExplanationRequest(BaseModel):
     question_id: Any
@@ -346,16 +390,17 @@ async def hitl_extract_page(
     api_key: Optional[str] = Form(None),
     model_name: str = Form("gemini-3.5-flash-lite"),
     paper_title: str = Form("Exam Paper"),
-    page_number: int = Form(1),
+    page_number: str = Form("1"),
     section_config: str = Form("[]"),          # JSON string
     key_map: str = Form("{}"),                 # JSON string of {"1":"A", ...}
     chapter_id: Optional[str] = Form(None),
     crop_model_name: str = Form("gemini-3.5-flash-lite"),
     generate_explanation: bool = Form(False),
     answer_extraction_mode: str = Form("separate_key"),
-    page_image: UploadFile = File(...)
+    page_images: List[UploadFile] = File(...),
+    session_id: Optional[str] = Form(None)
 ):
-    """HITL Step 4: Extract questions from a single page image."""
+    """HITL Step 4: Extract questions from one or more page images."""
     if api_key:
         api_key = api_key.strip("'\" ")
 
@@ -379,6 +424,17 @@ async def hitl_extract_page(
     except Exception:
         km = {}
 
+    # Parse page numbers
+    try:
+        if page_number.startswith("["):
+            page_numbers = json.loads(page_number)
+        elif "," in page_number:
+            page_numbers = [int(p.strip()) for p in page_number.split(",") if p.strip()]
+        else:
+            page_numbers = [int(page_number)]
+    except Exception:
+        page_numbers = [1]
+
     # Fetch taxonomy if chapter_id is provided
     taxonomy = []
     if chapter_id:
@@ -388,19 +444,23 @@ async def hitl_extract_page(
         except Exception as e:
             print(f"Warning: Failed to fetch taxonomy: {e}")
 
-    # Save page image
-    ext = os.path.splitext(page_image.filename)[1] if page_image.filename else ".jpg"
-    fname = f"hitlpage_{page_number}_{uuid.uuid4().hex[:8]}{ext}"
-    fpath = os.path.join(UPLOADS_DIR, fname)
-    with open(fpath, "wb") as buf:
-        shutil.copyfileobj(page_image.file, buf)
-
-    page_url = f"/static/uploads/{fname}"
+    # Save page images
+    saved_page_paths = []
+    page_urls = []
+    for idx, page_image in enumerate(page_images):
+        ext = os.path.splitext(page_image.filename)[1] if page_image.filename else ".jpg"
+        p_num = page_numbers[idx] if idx < len(page_numbers) else (page_numbers[0] + idx)
+        fname = f"hitlpage_{p_num}_{uuid.uuid4().hex[:8]}{ext}"
+        fpath = os.path.join(UPLOADS_DIR, fname)
+        with open(fpath, "wb") as buf:
+            shutil.copyfileobj(page_image.file, buf)
+        saved_page_paths.append(fpath)
+        page_urls.append(f"/static/uploads/{fname}")
 
     try:
         result = extract_single_page(
-            image_path=fpath,
-            page_number=page_number,
+            image_path=saved_page_paths,
+            page_number=page_numbers,
             section_config=sections,
             key_map=km,
             api_key=api_key,
@@ -411,12 +471,36 @@ async def hitl_extract_page(
             generate_explanation=generate_explanation,
             answer_extraction_mode=answer_extraction_mode
         )
+        
+        # Save extracted questions to SQLite immediately!
+        staged_questions = []
+        for q in result.get("questions", []):
+            q["session_id"] = session_id
+            # Save to SQLite and get SQLite ID
+            q_id = save_question_to_db(q)
+            q["id"] = q_id
+            staged_questions.append(q)
+
+        # Update session state index in DB if active
+        if session_id:
+            from backend.database import get_extraction_session, save_extraction_session
+            sess = get_extraction_session(session_id)
+            if sess:
+                sess["current_page_idx"] = sess.get("current_page_idx", 0) + len(page_images)
+                save_extraction_session(sess)
+
         return {
             "status": "success",
-            "page_url": page_url,
-            **result
+            "page_urls": page_urls,
+            "questions": staged_questions,
+            "page_number": result.get("page_number"),
+            "total_questions": result.get("total_questions"),
+            "model_used": result.get("model_used"),
+            "raw_response": result.get("raw_response")
         }
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Page extraction failed: {str(e)}")
 
 
@@ -527,10 +611,20 @@ async def hitl_manual_crop(payload: ManualCropRequest):
 @app.post("/api/save-questions")
 async def save_questions(payload: SaveQuestionsRequest):
     saved_ids = []
+    from backend.database import update_question_in_db
     for q in payload.questions:
         q_dict = q.dict()
-        q_id = save_question_to_db(q_dict)
-        saved_ids.append(q_id)
+        q_id = q_dict.get("id")
+        if q_id:
+            success = update_question_in_db(q_id, q_dict)
+            if success:
+                saved_ids.append(q_id)
+            else:
+                new_id = save_question_to_db(q_dict)
+                saved_ids.append(new_id)
+        else:
+            new_id = save_question_to_db(q_dict)
+            saved_ids.append(new_id)
     
     return {
         "status": "success",
@@ -616,11 +710,15 @@ async def api_get_subtopics(topic_id: str):
 
 @app.post("/api/supabase/export")
 async def api_export_to_supabase(payload: ExportToSupabaseRequest):
-    try:
-        questions_to_insert = []
-        for q in payload.questions:
-            q_dict = q.dict()
-            
+    from backend.database import update_question_export_status
+    success_count = 0
+    failures = []
+    
+    for q in payload.questions:
+        q_dict = q.dict()
+        q_id = q_dict.get("id")
+        
+        try:
             # If the question has a local figure, we need to upload it to Supabase first
             if q_dict.get("has_figure") and q_dict.get("figure_url"):
                 local_path = q_dict["figure_url"]
@@ -634,20 +732,48 @@ async def api_export_to_supabase(payload: ExportToSupabaseRequest):
                         public_url = upload_figure(abs_path)
                         if public_url:
                             q_dict["figure_url"] = public_url
-                            
-            questions_to_insert.append(q_dict)
+                            # Update local database with the uploaded public URL
+                            if q_id:
+                                from backend.database import get_db_connection
+                                conn = get_db_connection()
+                                cursor = conn.cursor()
+                                cursor.execute("UPDATE questions SET figure_url = ? WHERE id = ?", (public_url, q_id))
+                                conn.commit()
+                                conn.close()
             
-        inserted_count = insert_questions(questions_to_insert, payload.batch)
-        
+            # Insert a single question to Supabase
+            inserted_count = insert_questions([q_dict], payload.batch)
+            if inserted_count > 0:
+                success_count += 1
+                if q_id:
+                    update_question_export_status(q_id, status='exported', error=None, batch=payload.batch)
+            else:
+                raise RuntimeError("Supabase insert returned 0 rows.")
+                
+        except Exception as e:
+            err_msg = str(e)
+            print(f"Failed to export question Q{q_dict.get('question_number')} (Local ID {q_id}): {err_msg}")
+            failures.append({
+                "id": q_id,
+                "question_number": q_dict.get("question_number"),
+                "error": err_msg
+            })
+            if q_id:
+                update_question_export_status(q_id, status='failed', error=err_msg, batch=payload.batch)
+                
+    if failures:
         return {
-            "status": "success", 
-            "message": f"Successfully exported {inserted_count} questions to Supabase.",
-            "inserted_count": inserted_count
+            "status": "success",
+            "message": f"Export complete with errors. Successfully exported {success_count} of {len(payload.questions)} questions.",
+            "inserted_count": success_count,
+            "failures": failures
         }
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Failed to export to Supabase: {str(e)}")
+        
+    return {
+        "status": "success", 
+        "message": f"Successfully exported all {success_count} questions to Supabase.",
+        "inserted_count": success_count
+    }
 
 @app.get("/api/supabase/batches")
 async def api_get_batches():
@@ -708,6 +834,68 @@ async def api_update_explanation(payload: UpdateExplanationRequest):
         return {"status": "success", "data": res.data}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+# ============================================================
+# EXTRACTION SESSIONS & QUESTION UPDATES ENDPOINTS (FAIL-PROOF)
+# ============================================================
+
+@app.post("/api/hitl/session")
+async def api_save_session(payload: SessionDataRequest):
+    from backend.database import save_extraction_session
+    try:
+        save_extraction_session(payload.dict())
+        return {"status": "success", "message": "Session saved successfully."}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to save session: {e}")
+
+@app.get("/api/hitl/sessions")
+async def api_get_sessions():
+    from backend.database import get_all_extraction_sessions
+    try:
+        return {"status": "success", "data": get_all_extraction_sessions()}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch sessions: {e}")
+
+@app.get("/api/hitl/session/{session_id}")
+async def api_get_session(session_id: str):
+    from backend.database import get_extraction_session
+    sess = get_extraction_session(session_id)
+    if not sess:
+        raise HTTPException(status_code=404, detail="Session not found.")
+    return {"status": "success", "data": sess}
+
+@app.get("/api/hitl/session/{session_id}/questions")
+async def api_get_session_questions(session_id: str):
+    from backend.database import get_questions_by_session
+    try:
+        questions = get_questions_by_session(session_id)
+        return {"status": "success", "questions": questions}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch session questions: {e}")
+
+@app.delete("/api/hitl/session/{session_id}")
+async def api_delete_session(session_id: str):
+    from backend.database import delete_extraction_session
+    try:
+        success = delete_extraction_session(session_id)
+        if not success:
+            raise HTTPException(status_code=404, detail="Session not found.")
+        return {"status": "success", "message": "Session deleted."}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to delete session: {e}")
+
+@app.put("/api/questions/{question_id}")
+async def api_update_question(question_id: int, payload: EditQuestionRequest):
+    from backend.database import update_question_in_db
+    try:
+        success = update_question_in_db(question_id, payload.dict())
+        if not success:
+            raise HTTPException(status_code=404, detail="Question not found.")
+        return {"status": "success", "message": f"Question {question_id} updated successfully."}
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to update question: {e}")
 
 # Serve Frontend SPA
 @app.get("/")
