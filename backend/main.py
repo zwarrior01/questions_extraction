@@ -3,7 +3,7 @@ import json
 import shutil
 import tempfile
 import uuid
-from typing import List, Optional, Any
+from typing import List, Optional, Any, Dict
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
