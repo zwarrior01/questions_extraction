@@ -128,9 +128,20 @@ def init_db():
         current_page_idx INTEGER DEFAULT 0,
         batch_size INTEGER DEFAULT 1,
         is_automatic INTEGER DEFAULT 0,
+        page_files TEXT DEFAULT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     """)
+
+    # Migration check for page_files in extraction_sessions table
+    try:
+        cursor.execute("PRAGMA table_info(extraction_sessions);")
+        columns = [column[1] for column in cursor.fetchall()]
+        if "page_files" not in columns:
+            cursor.execute("ALTER TABLE extraction_sessions ADD COLUMN page_files TEXT DEFAULT NULL;")
+            print("Migrated database: added page_files column to extraction_sessions.")
+    except Exception as e:
+        print(f"Extraction sessions migration check failed: {e}")
 
     conn.commit()
     conn.close()
@@ -363,11 +374,17 @@ def save_extraction_session(session_data: Dict[str, Any]):
     conn = get_db_connection()
     cursor = conn.cursor()
     
+    page_files_val = session_data.get("page_files", [])
+    if isinstance(page_files_val, list):
+        page_files_str = json.dumps(page_files_val)
+    else:
+        page_files_str = str(page_files_val) if page_files_val else None
+
     cursor.execute("""
     INSERT OR REPLACE INTO extraction_sessions (
         session_id, paper_title, model_name, answer_mode, page_order, 
-        confirmed_key_map, sections, current_page_idx, batch_size, is_automatic
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        confirmed_key_map, sections, current_page_idx, batch_size, is_automatic, page_files
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         session_data.get("session_id"),
         session_data.get("paper_title"),
@@ -378,7 +395,8 @@ def save_extraction_session(session_data: Dict[str, Any]):
         json.dumps(session_data.get("sections", [])),
         int(session_data.get("current_page_idx", 0)),
         int(session_data.get("batch_size", 1)),
-        1 if session_data.get("is_automatic") in (True, 1, "true") else 0
+        1 if session_data.get("is_automatic") in (True, 1, "true") else 0,
+        page_files_str
     ))
     
     conn.commit()
@@ -395,7 +413,7 @@ def get_extraction_session(session_id: str) -> Optional[Dict[str, Any]]:
         return None
         
     s_dict = dict(row)
-    for field in ("page_order", "confirmed_key_map", "sections"):
+    for field in ("page_order", "confirmed_key_map", "sections", "page_files"):
         if s_dict.get(field):
             try:
                 s_dict[field] = json.loads(s_dict[field])
@@ -414,7 +432,7 @@ def get_all_extraction_sessions() -> List[Dict[str, Any]]:
     sessions = []
     for row in rows:
         s_dict = dict(row)
-        for field in ("page_order", "confirmed_key_map", "sections"):
+        for field in ("page_order", "confirmed_key_map", "sections", "page_files"):
             if s_dict.get(field):
                 try:
                     s_dict[field] = json.loads(s_dict[field])

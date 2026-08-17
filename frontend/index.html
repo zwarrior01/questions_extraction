@@ -530,6 +530,10 @@
                                 <input type="checkbox" id="step4-generate-explanation" style="width: 16px; height: 16px; cursor: pointer;">
                                 <label for="step4-generate-explanation" style="font-size: 12px; color: var(--text-color); cursor: pointer; user-select: none; font-weight: 500;">Generate Explanations</label>
                             </div>
+                            <div style="display: flex; align-items: center; gap: 6px; margin-top: auto; padding-bottom: 4px;">
+                                <input type="checkbox" id="step4-run-on-server" style="width: 16px; height: 16px; cursor: pointer;" checked>
+                                <label for="step4-run-on-server" style="font-size: 12px; color: var(--text-color); cursor: pointer; user-select: none; font-weight: 500;">Run on Server</label>
+                            </div>
                             <button class="btn btn-outline btn-sm" id="step4-back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Keys</button>
                             <button class="btn btn-outline btn-sm" id="retry-page-btn"><i class="fa-solid fa-rotate"></i> Retry Page</button>
                             <button class="btn btn-outline btn-sm" id="view-raw-btn" style="display: none;"><i class="fa-solid fa-code"></i> View Raw Response</button>
@@ -541,6 +545,24 @@
                         <div class="spinner"></div>
                         <h3 id="page-loading-title">Extracting Page...</h3>
                         <p id="page-loading-subtitle">Gemini is reading the page...</p>
+                    </div>
+
+                    <!-- Background processing panel -->
+                    <div id="background-processing-panel" class="loading-center card glass-card" style="display:none; padding: 40px; text-align: center; max-width: 600px; margin: 40px auto; flex-direction: column; align-items: center; gap: 15px;">
+                        <i class="fa-solid fa-server fa-bounce" style="font-size: 48px; color: var(--primary-color); margin-bottom: 10px;"></i>
+                        <h3 style="margin: 0; font-size: 20px;">Server-Side Background Extraction</h3>
+                        <div class="page-progress-bar-wrap" style="width: 100%; margin: 15px 0; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden;">
+                            <div id="bg-progress-bar" class="page-progress-bar" style="width: 0%; height: 100%; background: var(--primary-color); transition: width 0.3s ease;"></div>
+                        </div>
+                        <p id="bg-progress-label" style="font-size: 15px; font-weight: bold; margin: 0;">Processing Page 0 of 0...</p>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.6;">
+                            The Render server is processing your extraction in the background. 
+                            You can safely close this browser tab, turn off your laptop, or restart. 
+                            The extraction will continue. Simply return to the "Resume Session" section later to view your questions.
+                        </p>
+                        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+                            <button id="bg-cancel-btn" class="btn btn-outline btn-sm" style="border-color: var(--danger-color); color: var(--danger-color); background: transparent;"><i class="fa-solid fa-trash-can"></i> Cancel Session</button>
+                        </div>
                     </div>
 
                     <!-- Page Extract Content -->

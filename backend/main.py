@@ -835,9 +835,236 @@ async def api_update_explanation(payload: UpdateExplanationRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# ============================================================
-# EXTRACTION SESSIONS & QUESTION UPDATES ENDPOINTS (FAIL-PROOF)
-# ============================================================
+active_background_jobs = {}
+
+async def run_background_extraction_task(
+    session_id: str,
+    local_paths: List[str],
+    page_numbers: List[int],
+    section_config: List[Dict],
+    key_map: Dict[str, str],
+    api_key: str,
+    model_name: str,
+    crop_model_name: str,
+    paper_title: str,
+    generate_explanation: bool,
+    answer_extraction_mode: str,
+    taxonomy: List[Dict]
+):
+    from backend.services.extractor import extract_single_page
+    from backend.database import save_question_to_db, get_extraction_session, save_extraction_session
+    import asyncio
+
+    total_pages = len(local_paths)
+    active_background_jobs[session_id] = {
+        "status": "processing",
+        "current_page_idx": 0,
+        "total_pages": total_pages,
+        "error": None
+    }
+
+    try:
+        for i in range(total_pages):
+            # Update active state in-memory
+            active_background_jobs[session_id]["current_page_idx"] = i
+
+            # Fetch current page info
+            img_path = local_paths[i]
+            page_num = page_numbers[i]
+
+            print(f"[BG Worker {session_id}] Processing page {page_num} ({i+1}/{total_pages})...")
+            
+            # Update session state in DB
+            sess = get_extraction_session(session_id)
+            if sess:
+                sess["current_page_idx"] = i
+                save_extraction_session(sess)
+
+            # Extract questions for single page
+            result = extract_single_page(
+                image_path=[img_path],
+                page_number=[page_num],
+                section_config=section_config,
+                key_map=key_map,
+                api_key=api_key,
+                model_name=model_name,
+                crop_model_name=crop_model_name,
+                paper_title=paper_title,
+                taxonomy=taxonomy,
+                generate_explanation=generate_explanation,
+                answer_extraction_mode=answer_extraction_mode
+            )
+
+            # Immediately save questions to SQLite
+            for q in result.get("questions", []):
+                q["session_id"] = session_id
+                save_question_to_db(q)
+
+            # Cooldown to avoid hitting rate limits
+            await asyncio.sleep(2)
+
+        # Mark job as completed
+        active_background_jobs[session_id]["status"] = "completed"
+        active_background_jobs[session_id]["current_page_idx"] = total_pages
+        
+        # Update final session state in DB
+        sess = get_extraction_session(session_id)
+        if sess:
+            sess["current_page_idx"] = total_pages
+            save_extraction_session(sess)
+
+        print(f"[BG Worker {session_id}] Finished successfully.")
+
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        active_background_jobs[session_id]["status"] = "failed"
+        active_background_jobs[session_id]["error"] = str(e)
+        print(f"[BG Worker {session_id}] Failed: {e}")
+
+@app.post("/api/hitl/session/start-background")
+async def api_start_background_extraction(
+    background_tasks: BackgroundTasks,
+    session_id: str = Form(...),
+    api_key: Optional[str] = Form(None),
+    model_name: str = Form("gemini-3.5-flash-lite"),
+    crop_model_name: str = Form("gemini-3.5-flash-lite"),
+    paper_title: str = Form("Exam Paper"),
+    page_order: str = Form("[]"),
+    section_config: str = Form("[]"),
+    key_map: str = Form("{}"),
+    chapter_id: Optional[str] = Form(None),
+    generate_explanation: bool = Form(False),
+    answer_extraction_mode: str = Form("separate_key"),
+    page_images: List[UploadFile] = File(...)
+):
+    """Start server-side background extraction for the entire session."""
+    if api_key:
+        api_key = api_key.strip("'\" ")
+
+    if model_name.startswith("deepseek") and (not api_key or not api_key.startswith("sk-")):
+        api_key = os.getenv("DEEPSEEK_API_KEY")
+    elif model_name.startswith("muse") and (not api_key or not api_key.startswith("LLM_")):
+        api_key = os.getenv("META_API_KEY")
+    elif not model_name.startswith("deepseek") and not model_name.startswith("muse") and (not api_key or api_key.startswith("sk-") or api_key.startswith("LLM_")):
+        api_key = os.getenv("GEMINI_API_KEY")
+            
+    if not api_key:
+        raise HTTPException(status_code=400, detail="API Key is required.")
+
+    try:
+        sections = json.loads(section_config)
+    except Exception:
+        sections = []
+
+    try:
+        km = json.loads(key_map)
+    except Exception:
+        km = {}
+
+    try:
+        pages_list = json.loads(page_order)
+    except Exception:
+        pages_list = [i + 1 for i in range(len(page_images))]
+
+    # Fetch taxonomy if chapter_id is provided
+    taxonomy = []
+    if chapter_id:
+        from backend.services.supabase_service import get_chapter_taxonomy
+        try:
+            taxonomy = get_chapter_taxonomy(chapter_id)
+        except Exception as e:
+            print(f"Warning: Failed to fetch taxonomy: {e}")
+
+    # Save uploaded files
+    saved_page_paths = []
+    page_urls = []
+    for idx, page_image in enumerate(page_images):
+        ext = os.path.splitext(page_image.filename)[1] if page_image.filename else ".jpg"
+        p_num = pages_list[idx] if idx < len(pages_list) else (pages_list[0] + idx)
+        fname = f"hitlpage_{p_num}_{uuid.uuid4().hex[:8]}{ext}"
+        fpath = os.path.join(UPLOADS_DIR, fname)
+        with open(fpath, "wb") as buf:
+            shutil.copyfileobj(page_image.file, buf)
+        saved_page_paths.append(fpath)
+        page_urls.append(f"/static/uploads/{fname}")
+
+    # Save session metadata to SQLite database
+    from backend.database import save_extraction_session
+    session_payload = {
+        "session_id": session_id,
+        "paper_title": paper_title,
+        "model_name": model_name,
+        "answer_mode": answer_extraction_mode,
+        "page_order": pages_list,
+        "confirmed_key_map": km,
+        "sections": sections,
+        "current_page_idx": 0,
+        "batch_size": 1,
+        "is_automatic": True,
+        "page_files": page_urls
+    }
+    save_extraction_session(session_payload)
+
+    # Spawn background task
+    background_tasks.add_task(
+        run_background_extraction_task,
+        session_id=session_id,
+        local_paths=saved_page_paths,
+        page_numbers=pages_list,
+        section_config=sections,
+        key_map=km,
+        api_key=api_key,
+        model_name=model_name,
+        crop_model_name=crop_model_name,
+        paper_title=paper_title,
+        generate_explanation=generate_explanation,
+        answer_extraction_mode=answer_extraction_mode,
+        taxonomy=taxonomy
+    )
+
+    return {
+        "status": "success",
+        "message": "Background extraction started successfully.",
+        "session_id": session_id
+    }
+
+@app.get("/api/hitl/session/{session_id}/status")
+async def api_get_background_status(session_id: str):
+    """Retrieve the real-time background processing status of a session."""
+    from backend.database import get_extraction_session
+    
+    # Check if job is active in-memory
+    job_info = active_background_jobs.get(session_id)
+    if job_info:
+        return {
+            "status": "success",
+            "job": job_info
+        }
+
+    # Fallback to SQLite DB info
+    sess = get_extraction_session(session_id)
+    if not sess:
+        raise HTTPException(status_code=404, detail="Session not found.")
+        
+    page_files = sess.get("page_files") or []
+    total_pages = len(page_files)
+    current_page_idx = sess.get("current_page_idx", 0)
+
+    if total_pages > 0 and current_page_idx >= total_pages:
+        status = "completed"
+    else:
+        status = "failed" if current_page_idx > 0 else "idle"
+
+    return {
+        "status": "success",
+        "job": {
+            "status": status,
+            "current_page_idx": current_page_idx,
+            "total_pages": total_pages,
+            "error": "Session processing was aborted (e.g. server restarted)." if status == "failed" else None
+        }
+    }
 
 @app.post("/api/hitl/session")
 async def api_save_session(payload: SessionDataRequest):

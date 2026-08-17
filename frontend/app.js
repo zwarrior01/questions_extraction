@@ -1286,6 +1286,44 @@ async function runPageExtraction() {
         clearInterval(wizard.retryTimer);
         wizard.retryTimer = null;
     }
+    
+    // Hide background panel by default
+    const bgPanel = document.getElementById('background-processing-panel');
+    if (bgPanel) bgPanel.style.display = 'none';
+
+    // Check if "Run on Server" is checked
+    const runOnServerChk = document.getElementById('step4-run-on-server');
+    const isRunOnServer = runOnServerChk ? runOnServerChk.checked : false;
+
+    if (isRunOnServer) {
+        if (wizard.sessionId) {
+            try {
+                const res = await fetch(API_BASE_URL + `/api/hitl/session/${wizard.sessionId}/status`);
+                const json = await res.json();
+                if (res.ok && json.status === 'success') {
+                    const status = json.job.status;
+                    if (status === 'processing') {
+                        startBackgroundPolling(wizard.sessionId);
+                        return;
+                    } else if (status === 'completed') {
+                        const qRes = await fetch(API_BASE_URL + `/api/hitl/session/${wizard.sessionId}/questions`);
+                        const qJson = await qRes.json();
+                        if (qRes.ok && qJson.status === 'success') {
+                            wizard.allCollectedQuestions = qJson.questions || [];
+                            currentExtractedQuestions = [...wizard.allCollectedQuestions];
+                        }
+                        showAllDonePanel();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Error checking background status:", e);
+            }
+        }
+        startServerBackgroundExtraction();
+        return;
+    }
+
     const totalPages = wizard.pageOrder.length;
     const currentOrderedIdx = wizard.currentPageIdx;
     
@@ -3361,7 +3399,20 @@ async function deleteSession(sessionId) {
 
 async function resumeSession(sessionId) {
     try {
-        if (wizard.questionFiles.length === 0) {
+        // First check status to see if it is/was running in the background
+        const statusRes = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/status`);
+        const statusJson = await statusRes.json();
+        
+        let isBgActive = false;
+        if (statusRes.ok && statusJson.status === 'success') {
+            const status = statusJson.job.status;
+            if (status === 'processing' || status === 'completed' || status === 'failed') {
+                isBgActive = true;
+            }
+        }
+
+        // If not running in background and no files are uploaded, alert
+        if (!isBgActive && wizard.questionFiles.length === 0) {
             alert('Please drop or browse files in Step 1 first, so we can restore the file references.');
             return;
         }
@@ -3378,7 +3429,7 @@ async function resumeSession(sessionId) {
             wizard.confirmedKeyMap = sess.confirmed_key_map || {};
             wizard.sections = sess.sections || [];
             wizard.currentPageIdx = sess.current_page_idx || 0;
-            wizard.pageOrder = sess.page_order || Array.from({length: wizard.questionFiles.length}, (_, i) => i);
+            wizard.pageOrder = sess.page_order || [];
             
             // Sync form elements
             document.getElementById('paper-title').value = wizard.paperTitle;
@@ -3386,6 +3437,10 @@ async function resumeSession(sessionId) {
             document.getElementById('batch-size-select').value = wizard.batchSize;
             document.getElementById('auto-extract-chk').checked = wizard.isAutomatic;
             document.getElementById('answer-mode-select').value = sess.answer_mode || 'separate_key';
+            
+            // Check "Run on Server" checkbox if background files are present
+            const runOnServerChk = document.getElementById('step4-run-on-server');
+            if (runOnServerChk) runOnServerChk.checked = isBgActive;
             
             // Sync badges
             document.getElementById('active-model-badge').textContent = wizard.modelName;
@@ -3403,9 +3458,192 @@ async function resumeSession(sessionId) {
             }
             
             goToStep(4);
-            runPageExtraction();
+            
+            // If background session is currently processing, show progress polling immediately
+            if (isBgActive && statusJson.job.status === 'processing') {
+                startBackgroundPolling(sessionId);
+            } else if (isBgActive && statusJson.job.status === 'completed') {
+                showAllDonePanel();
+            } else {
+                runPageExtraction();
+            }
         }
     } catch (e) {
         alert('Failed to resume session: ' + e.message);
     }
+}
+
+async function startServerBackgroundExtraction() {
+    const bgPanel = document.getElementById('background-processing-panel');
+    const loadingDiv = document.getElementById('page-loading');
+    const extractContentDiv = document.getElementById('page-extract-content');
+    
+    if (loadingDiv) loadingDiv.style.display = 'flex';
+    if (extractContentDiv) extractContentDiv.style.display = 'none';
+    if (bgPanel) bgPanel.style.display = 'none';
+    
+    document.getElementById('page-loading-title').textContent = 'Uploading files to server...';
+    document.getElementById('page-loading-subtitle').textContent = 'Please wait while we transfer the images to Render.';
+
+    if (!wizard.sessionId) {
+        wizard.sessionId = generateUUID();
+    }
+
+    const apiKey = document.getElementById('step4-api-key-input')?.value.trim() || document.getElementById('api-key-input')?.value.trim();
+    if (!apiKey) {
+        alert('Please enter a Gemini/Meta API Key.');
+        if (loadingDiv) loadingDiv.style.display = 'none';
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('session_id', wizard.sessionId);
+    formData.append('api_key', apiKey);
+    formData.append('model_name', wizard.modelName);
+    formData.append('crop_model_name', document.getElementById('step4-crop-model-select')?.value || 'gemini-3.5-flash-lite');
+    formData.append('paper_title', wizard.paperTitle);
+    
+    const pageNumbers = wizard.pageOrder.map(idx => idx + 1);
+    formData.append('page_order', JSON.stringify(pageNumbers));
+    formData.append('section_config', JSON.stringify(wizard.sections));
+    formData.append('key_map', JSON.stringify(wizard.confirmedKeyMap));
+    
+    const genExplanationCheckbox = document.getElementById('step4-generate-explanation');
+    const genExplanation = genExplanationCheckbox?.checked ? 'true' : 'false';
+    formData.append('generate_explanation', genExplanation);
+    
+    const answerMode = document.getElementById('answer-mode-select')?.value || 'separate_key';
+    formData.append('answer_extraction_mode', answerMode);
+    
+    const chapterId = document.getElementById('export-chapter-sel')?.value || '';
+    formData.append('chapter_id', chapterId);
+    
+    let fileAdded = false;
+    wizard.pageOrder.forEach((pageIdx) => {
+        const file = wizard.questionFiles[pageIdx];
+        if (file) {
+            formData.append('page_images', file);
+            fileAdded = true;
+        }
+    });
+
+    if (!fileAdded) {
+        alert('No page images found to upload. Please upload PDF or images first.');
+        if (loadingDiv) loadingDiv.style.display = 'none';
+        return;
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/hitl/session/start-background', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') {
+            throw new Error(data.detail || 'Failed to start background extraction.');
+        }
+
+        if (loadingDiv) loadingDiv.style.display = 'none';
+        startBackgroundPolling(wizard.sessionId);
+    } catch (err) {
+        alert('Failed to start server-side extraction: ' + err.message);
+        if (loadingDiv) loadingDiv.style.display = 'none';
+        
+        const list = document.getElementById('page-questions-list');
+        if (list) {
+            list.innerHTML = `
+                <div class="empty-state" style="border-color: var(--danger-color); color: var(--danger-color);">
+                    <i class="fa-solid fa-triangle-exclamation" style="font-size: 32px; margin-bottom: 12px;"></i>
+                    <h3>Server Connection Failed</h3>
+                    <p>${escapeHTML(err.message)}</p>
+                    <p style="font-size:12px; margin-top:8px;">Ensure your Render backend is running, then try again.</p>
+                </div>
+            `;
+        }
+    }
+}
+
+let bgPollingInterval = null;
+
+function startBackgroundPolling(sessionId) {
+    const extractContentDiv = document.getElementById('page-extract-content');
+    if (extractContentDiv) extractContentDiv.style.display = 'none';
+    const loadingDiv = document.getElementById('page-loading');
+    if (loadingDiv) loadingDiv.style.display = 'none';
+
+    const bgPanel = document.getElementById('background-processing-panel');
+    if (bgPanel) bgPanel.style.display = 'flex';
+
+    if (bgPollingInterval) {
+        clearInterval(bgPollingInterval);
+    }
+
+    const progressBar = document.getElementById('bg-progress-bar');
+    const progressLabel = document.getElementById('bg-progress-label');
+    const cancelBtn = document.getElementById('bg-cancel-btn');
+
+    if (cancelBtn) {
+        cancelBtn.onclick = async () => {
+            if (confirm("Are you sure you want to cancel this session and delete its questions?")) {
+                clearInterval(bgPollingInterval);
+                bgPollingInterval = null;
+                await deleteSession(sessionId);
+                goToStep(1);
+            }
+        };
+    }
+
+    const poll = async () => {
+        try {
+            const res = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/status`);
+            const json = await res.json();
+            if (res.ok && json.status === 'success') {
+                const job = json.job;
+                const status = job.status;
+                const current = job.current_page_idx;
+                const total = job.total_pages;
+
+                const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+                if (progressBar) progressBar.style.width = pct + '%';
+                if (progressLabel) progressLabel.textContent = `Processing Page ${current} of ${total}...`;
+
+                if (status === 'completed') {
+                    clearInterval(bgPollingInterval);
+                    bgPollingInterval = null;
+                    
+                    const qRes = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/questions`);
+                    const qJson = await qRes.json();
+                    if (qRes.ok && qJson.status === 'success') {
+                        wizard.allCollectedQuestions = qJson.questions || [];
+                        currentExtractedQuestions = [...wizard.allCollectedQuestions];
+                    }
+                    
+                    if (bgPanel) bgPanel.style.display = 'none';
+                    showAllDonePanel();
+                } else if (status === 'failed') {
+                    clearInterval(bgPollingInterval);
+                    bgPollingInterval = null;
+                    alert("Background extraction failed: " + (job.error || "Unknown error"));
+                    if (bgPanel) bgPanel.style.display = 'none';
+                    const list = document.getElementById('page-questions-list');
+                    if (list && extractContentDiv) {
+                        extractContentDiv.style.display = 'block';
+                        list.innerHTML = `
+                            <div class="empty-state" style="border-color: var(--danger-color); color: var(--danger-color);">
+                                <i class="fa-solid fa-circle-exclamation" style="font-size: 32px; margin-bottom: 12px;"></i>
+                                <h3>Background Extraction Failed</h3>
+                                <p>${escapeHTML(job.error || 'Server error')}</p>
+                                <p style="font-size:12px; margin-top:8px;">You can retry the extraction by checking your configuration and API key.</p>
+                            </div>
+                        `;
+                    }
+                }
+            }
+        } catch (e) {
+            console.error("Error polling session status:", e);
+        }
+    };
+
+    poll();
+    bgPollingInterval = setInterval(poll, 3000);
 }
