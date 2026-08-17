@@ -1,7 +1,14 @@
 // Q-Extract AI — HITL Wizard Frontend Logic
 
-// API config fallback (can be set to Render URL if needed)
 const API_BASE_URL = '';
+
+function resolveMediaUrl(url) {
+    if (!url) return '';
+    if (url.startsWith('/static/')) {
+        return API_BASE_URL + url;
+    }
+    return url;
+}
 
 // ================================================
 // GLOBAL STATE
@@ -1441,7 +1448,7 @@ function renderPageExtractView(pageUrl, questions, pageNumber, totalPages) {
     const isLast = (pageNumber >= totalPages);
 
     document.getElementById('page-extract-content').style.display = 'block';
-    document.getElementById('current-page-img').src = pageUrl;
+    document.getElementById('current-page-img').src = resolveMediaUrl(pageUrl);
     document.getElementById('page-q-count').textContent = questions.length;
 
     // Render questions list (compact cards)
@@ -1512,7 +1519,7 @@ function createPageMcqCard(q, idx) {
         : '<span class="pill" style="font-size:10px;">No Key</span>';
 
     const figureHTML = q.has_figure && q.figure_url
-        ? `<div class="figure-container"><img src="${q.figure_url}" alt="Figure" loading="lazy"></div>`
+        ? `<div class="figure-container"><img src="${resolveMediaUrl(q.figure_url)}" alt="Figure" loading="lazy"></div>`
         : '';
 
     const explanationHTML = renderStructuredExplanation(q.explanation);
@@ -1761,7 +1768,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
 
     let figureHTML = '';
     if (q.has_figure && q.figure_url) {
-        figureHTML = `<div class="figure-container"><span class="fig-caption"><i class="fa-solid fa-crop-simple"></i> Cropped Figure</span><img src="${q.figure_url}" alt="Diagram" loading="lazy"></div>`;
+        figureHTML = `<div class="figure-container"><span class="fig-caption"><i class="fa-solid fa-crop-simple"></i> Cropped Figure</span><img src="${resolveMediaUrl(q.figure_url)}" alt="Diagram" loading="lazy"></div>`;
     }
 
     let optionsHTML = '';

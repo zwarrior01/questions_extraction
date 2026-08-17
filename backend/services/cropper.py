@@ -74,4 +74,17 @@ def crop_figure_from_image(image_path: str, bbox: List[float], padding: int = 10
         output_path = os.path.join(FIGURES_DIR, filename)
         cropped.save(output_path, "JPEG", quality=92)
 
+        # Automatically upload to Supabase Storage if environment variables are configured
+        try:
+            supabase_url = os.getenv("SUPABASE_URL")
+            supabase_key = os.getenv("SUPABASE_ANON_KEY")
+            if supabase_url and supabase_key and supabase_url != "YOUR_SUPABASE_URL_HERE":
+                from backend.services.supabase_service import upload_figure
+                public_url = upload_figure(output_path)
+                if public_url:
+                    print(f"[Cropper] Successfully uploaded crop to Supabase: {public_url}")
+                    return public_url
+        except Exception as e:
+            print(f"[Cropper] Auto-upload to Supabase failed, falling back to local path: {e}")
+
         return f"/static/figures/{filename}"
