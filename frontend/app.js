@@ -1282,6 +1282,10 @@ function updateConfirmedKeyMapFromTable() {
 // WIZARD STEP 4 — Page-by-Page Extraction
 // ================================================
 async function runPageExtraction() {
+    if (wizard.retryTimer) {
+        clearInterval(wizard.retryTimer);
+        wizard.retryTimer = null;
+    }
     const totalPages = wizard.pageOrder.length;
     const currentOrderedIdx = wizard.currentPageIdx;
     
@@ -1413,24 +1417,95 @@ async function runPageExtraction() {
             }, 1000); // 1s delay for visual feedback
         }
     } catch (err) {
-        alert(`${pageDisplayStr} extraction error: ${err.message}`);
+        console.error("Extraction failed:", err);
         document.getElementById('page-loading').style.display = 'none';
         document.getElementById('page-extract-content').style.display = 'block';
         const viewRawBtn = document.getElementById('view-raw-btn');
         if (viewRawBtn) viewRawBtn.style.display = 'none';
-        
-        // Show error card in the questions list container
-        const list = document.getElementById('page-questions-list');
-        if (list) {
-            list.innerHTML = `
-                <div class="empty-state" style="border-color: var(--danger-color); color: var(--danger-color);">
-                    <i class="fa-solid fa-circle-exclamation" style="font-size: 32px; margin-bottom: 12px;"></i>
-                    <h3>Extraction Failed</h3>
-                    <p>${escapeHTML(err.message)}</p>
-                    <p style="font-size:12px; margin-top:8px; color: var(--text-color);">Please check your API key, model selection, or server connection, then click <strong>Retry Page</strong>.</p>
-                </div>
-            `;
+
+        // Clear existing retry timer if any
+        if (wizard.retryTimer) {
+            clearInterval(wizard.retryTimer);
+            wizard.retryTimer = null;
         }
+
+        const list = document.getElementById('page-questions-list');
+
+        const showManualErrorState = (msg) => {
+            if (list) {
+                list.innerHTML = `
+                    <div class="empty-state" style="border-color: var(--danger-color); color: var(--danger-color);">
+                        <i class="fa-solid fa-circle-exclamation" style="font-size: 32px; margin-bottom: 12px;"></i>
+                        <h3>Extraction Failed</h3>
+                        <p>${escapeHTML(msg)}</p>
+                        <p style="font-size:12px; margin-top:8px; color: var(--text-color);">Please check your API key, model selection, or server connection, then click <strong>Retry Page</strong>.</p>
+                    </div>
+                `;
+            }
+        };
+
+        if (wizard.isAutomatic) {
+            let secondsLeft = 300; // 5-minute cool down
+            
+            const updateRetryMessage = () => {
+                if (list) {
+                    list.innerHTML = `
+                        <div class="empty-state" style="border-color: var(--danger-color); color: var(--danger-color); padding: 25px;">
+                            <i class="fa-solid fa-clock-rotate-left" style="font-size: 36px; margin-bottom: 12px; color: var(--warning-color);"></i>
+                            <h3>Extraction Cooldown (Rate Limit / Error)</h3>
+                            <p>${escapeHTML(err.message)}</p>
+                            <p style="font-weight: bold; margin-top: 15px; font-size: 14px;">Retrying ${pageDisplayStr} automatically in <span style="color: var(--primary-color);">${secondsLeft}s</span>...</p>
+                            <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center;">
+                                <button id="auto-retry-now-btn" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+                                    <i class="fa-solid fa-arrow-rotate-right"></i> Retry Now
+                                </button>
+                                <button id="auto-retry-pause-btn" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+                                    <i class="fa-solid fa-pause"></i> Pause Auto-Extract
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    // Bind button clicks
+                    const retryBtn = document.getElementById('auto-retry-now-btn');
+                    if (retryBtn) {
+                        retryBtn.onclick = () => {
+                            clearInterval(wizard.retryTimer);
+                            wizard.retryTimer = null;
+                            runPageExtraction();
+                        };
+                    }
+
+                    const pauseBtn = document.getElementById('auto-retry-pause-btn');
+                    if (pauseBtn) {
+                        pauseBtn.onclick = () => {
+                            clearInterval(wizard.retryTimer);
+                            wizard.retryTimer = null;
+                            wizard.isAutomatic = false;
+                            showManualErrorState(err.message);
+                        };
+                    }
+                }
+            };
+
+            updateRetryMessage();
+
+            wizard.retryTimer = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft <= 0) {
+                    clearInterval(wizard.retryTimer);
+                    wizard.retryTimer = null;
+                    runPageExtraction();
+                } else {
+                    updateRetryMessage();
+                }
+            }, 1000);
+
+        } else {
+            alert(`${pageDisplayStr} extraction error: ${err.message}`);
+            showManualErrorState(err.message);
+        }
+
         const confirmBtn = document.getElementById('confirm-page-btn');
         if (confirmBtn) confirmBtn.disabled = true;
     } finally {
