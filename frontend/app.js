@@ -3406,7 +3406,7 @@ async function resumeSession(sessionId) {
         let isBgActive = false;
         if (statusRes.ok && statusJson.status === 'success') {
             const status = statusJson.job.status;
-            if (status === 'processing' || status === 'completed' || status === 'failed') {
+            if (status === 'processing' || status === 'completed' || status === 'failed' || status === 'idle') {
                 isBgActive = true;
             }
         }
@@ -3459,8 +3459,8 @@ async function resumeSession(sessionId) {
             
             goToStep(4);
             
-            // If background session is currently processing, show progress polling immediately
-            if (isBgActive && statusJson.job.status === 'processing') {
+            // If background session is currently processing, failed, or idle, show progress polling immediately
+            if (isBgActive && (statusJson.job.status === 'processing' || statusJson.job.status === 'failed' || statusJson.job.status === 'idle')) {
                 startBackgroundPolling(sessionId);
             } else if (isBgActive && statusJson.job.status === 'completed') {
                 showAllDonePanel();
@@ -3701,15 +3701,27 @@ function startBackgroundPolling(sessionId) {
                     
                     if (bgPanel) bgPanel.style.display = 'none';
                     showAllDonePanel();
-                } else if (status === 'failed') {
+                } else if (status === 'failed' || status === 'idle') {
                     clearInterval(bgPollingInterval);
                     bgPollingInterval = null;
                     
                     // Show resume prompt instead of simple alert
                     if (resumePrompt) {
                         resumePrompt.style.display = 'block';
+                        const titleEl = resumePrompt.querySelector('h4');
+                        const pEl = resumePrompt.querySelector('p');
+                        if (titleEl) {
+                            titleEl.innerHTML = status === 'idle' ? 
+                                '<i class="fa-solid fa-play"></i> Extraction Ready' : 
+                                '<i class="fa-solid fa-triangle-exclamation"></i> Extraction Interrupted';
+                        }
+                        if (pEl) {
+                            pEl.textContent = status === 'idle' ? 
+                                'The extraction task has not started yet. Click below to begin server-side background extraction.' : 
+                                'The extraction task was interrupted (possibly due to a server restart). However, all questions extracted so far are safe in Supabase! You can resume extraction from where it left off.';
+                        }
                     } else {
-                        alert("Background extraction failed: " + (job.error || "Unknown error"));
+                        alert("Background extraction is idle/failed: " + (job.error || "Unknown error"));
                     }
                 }
             }

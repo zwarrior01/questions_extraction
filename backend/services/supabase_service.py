@@ -2,6 +2,11 @@ import os
 from supabase import create_client, Client
 from typing import List, Dict, Any, Optional
 import uuid
+from dotenv import load_dotenv
+
+# Load env variables
+env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+load_dotenv(env_path)
 
 def get_supabase_client() -> Client:
     url: str = os.getenv("SUPABASE_URL", "")

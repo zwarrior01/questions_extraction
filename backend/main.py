@@ -54,6 +54,11 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 @app.on_event("startup")
 def startup_event():
     init_db()
+    try:
+        from backend.database import sync_from_supabase_to_sqlite
+        sync_from_supabase_to_sqlite()
+    except Exception as e:
+        print(f"Startup error syncing from Supabase: {e}")
     backfill_token_usage_from_csv()
 
 def backfill_token_usage_from_csv():
@@ -996,7 +1001,18 @@ async def api_start_background_extraction(
         with open(fpath, "wb") as buf:
             shutil.copyfileobj(page_image.file, buf)
         saved_page_paths.append(fpath)
-        page_urls.append(f"/static/uploads/{fname}")
+        
+        # Upload raw page images to Supabase Storage to make them persistent
+        try:
+            from backend.services.supabase_service import upload_figure
+            public_url = upload_figure(fpath)
+            if public_url:
+                page_urls.append(public_url)
+            else:
+                page_urls.append(f"/static/uploads/{fname}")
+        except Exception as e:
+            print(f"[Supabase Session] Failed to upload raw page image: {e}")
+            page_urls.append(f"/static/uploads/{fname}")
 
     # Save session metadata to SQLite database
     from backend.database import save_extraction_session
@@ -1102,7 +1118,7 @@ async def api_resume_background_extraction(
     if not api_key:
         raise HTTPException(status_code=400, detail="API Key is required to resume.")
 
-    # Translate page_files to local paths
+    # Translate page_files to local paths, downloading from remote storage if missing
     page_files = sess.get("page_files") or []
     pages_list = sess.get("page_order") or []
     
@@ -1110,6 +1126,14 @@ async def api_resume_background_extraction(
     for url in page_files:
         fname = os.path.basename(url)
         fpath = os.path.join(UPLOADS_DIR, fname)
+        if not os.path.exists(fpath):
+            if url.startswith("http"):
+                try:
+                    import urllib.request
+                    print(f"[Resume] Downloading missing page image from remote URL: {url} -> {fpath}")
+                    urllib.request.urlretrieve(url, fpath)
+                except Exception as e:
+                    print(f"[Resume] Failed to download {url}: {e}")
         saved_page_paths.append(fpath)
 
     sections = sess.get("sections") or []

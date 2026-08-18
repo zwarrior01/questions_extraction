@@ -2,6 +2,11 @@ import sqlite3
 import json
 import os
 from typing import List, Dict, Any, Optional
+from dotenv import load_dotenv
+
+# Load env variables
+env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+load_dotenv(env_path)
 
 DB_PATH = os.getenv("DB_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "questions.db"))
 
@@ -371,6 +376,18 @@ def get_questions_by_session(session_id: str) -> List[Dict[str, Any]]:
     return questions
 
 def get_all_questions() -> List[Dict[str, Any]]:
+    # Sync from Supabase if SQLite is empty
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) FROM questions")
+        count = cursor.fetchone()[0]
+        conn.close()
+        if count == 0:
+            sync_from_supabase_to_sqlite()
+    except Exception as e:
+        print(f"[Sync] Failed checking questions count for sync: {e}")
+
     conn = get_db_connection()
     cursor = conn.cursor()
 
@@ -519,6 +536,18 @@ def get_extraction_session(session_id: str) -> Optional[Dict[str, Any]]:
     return s_dict
 
 def get_all_extraction_sessions() -> List[Dict[str, Any]]:
+    # Sync from Supabase if SQLite is empty
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) FROM extraction_sessions")
+        count = cursor.fetchone()[0]
+        conn.close()
+        if count == 0:
+            sync_from_supabase_to_sqlite()
+    except Exception as e:
+        print(f"[Sync] Failed checking sessions count for sync: {e}")
+
     conn = get_db_connection()
     cursor = conn.cursor()
     
@@ -573,3 +602,190 @@ def update_question_export_status(question_id: int, status: str, error: Optional
     updated = cursor.rowcount > 0
     conn.close()
     return updated
+
+def sync_from_supabase_to_sqlite():
+    """Synchronize staged sessions and questions from Supabase to SQLite."""
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+    except Exception as e:
+        print(f"[Sync] Supabase client not available: {e}")
+        return
+
+    print("[Sync] Synchronizing from Supabase to SQLite...")
+    
+    # 1. Sync Sessions
+    try:
+        res_sessions = client.table("staged_sessions").select("*").execute()
+        if res_sessions.data:
+            conn = get_db_connection()
+            cursor = conn.cursor()
+            for row in res_sessions.data:
+                session_id = row.get("session_id")
+                session_data = row.get("session_data") or {}
+                
+                # Check if session exists in SQLite
+                cursor.execute("SELECT 1 FROM extraction_sessions WHERE session_id = ?", (session_id,))
+                exists = cursor.fetchone()
+                
+                page_files_val = session_data.get("page_files", [])
+                if isinstance(page_files_val, list):
+                    page_files_str = json.dumps(page_files_val)
+                else:
+                    page_files_str = str(page_files_val) if page_files_val else None
+
+                if exists:
+                    # Update it
+                    cursor.execute("""
+                    UPDATE extraction_sessions SET
+                        paper_title = ?, model_name = ?, answer_mode = ?, page_order = ?,
+                        confirmed_key_map = ?, sections = ?, current_page_idx = ?, batch_size = ?,
+                        is_automatic = ?, page_files = ?
+                    WHERE session_id = ?
+                    """, (
+                        session_data.get("paper_title"),
+                        session_data.get("model_name"),
+                        session_data.get("answer_mode"),
+                        json.dumps(session_data.get("page_order", [])),
+                        json.dumps(session_data.get("confirmed_key_map", {})),
+                        json.dumps(session_data.get("sections", [])),
+                        int(session_data.get("current_page_idx", 0)),
+                        int(session_data.get("batch_size", 1)),
+                        1 if session_data.get("is_automatic") in (True, 1, "true") else 0,
+                        page_files_str,
+                        session_id
+                    ))
+                else:
+                    # Insert it
+                    cursor.execute("""
+                    INSERT INTO extraction_sessions (
+                        session_id, paper_title, model_name, answer_mode, page_order,
+                        confirmed_key_map, sections, current_page_idx, batch_size, is_automatic, page_files
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, (
+                        session_id,
+                        session_data.get("paper_title"),
+                        session_data.get("model_name"),
+                        session_data.get("answer_mode"),
+                        json.dumps(session_data.get("page_order", [])),
+                        json.dumps(session_data.get("confirmed_key_map", {})),
+                        json.dumps(session_data.get("sections", [])),
+                        int(session_data.get("current_page_idx", 0)),
+                        int(session_data.get("batch_size", 1)),
+                        1 if session_data.get("is_automatic") in (True, 1, "true") else 0,
+                        page_files_str
+                    ))
+            conn.commit()
+            conn.close()
+            print(f"[Sync] Synced {len(res_sessions.data)} sessions from Supabase to SQLite.")
+    except Exception as e:
+        print(f"[Sync] Failed to sync sessions: {e}")
+
+    # 2. Sync Questions
+    try:
+        res_questions = client.table("staged_questions").select("*").execute()
+        if res_questions.data:
+            conn = get_db_connection()
+            cursor = conn.cursor()
+            synced_count = 0
+            for row in res_questions.data:
+                q_data = row.get("question_data") or {}
+                session_id = row.get("session_id")
+                q_id = q_data.get("id")
+                
+                if not q_id:
+                    continue
+
+                # Check if question exists in SQLite
+                cursor.execute("SELECT 1 FROM questions WHERE id = ?", (q_id,))
+                exists = cursor.fetchone()
+
+                figure_box_str = json.dumps(q_data.get("figure_box")) if q_data.get("figure_box") else None
+                q_type = q_data.get("question_type", "mcq")
+                explanation_val = q_data.get("explanation", "")
+                if isinstance(explanation_val, (dict, list)):
+                    explanation_val = json.dumps(explanation_val)
+
+                if exists:
+                    cursor.execute("""
+                    UPDATE questions SET
+                        paper_title = ?, question_number = ?, question_type = ?, question_text = ?,
+                        explanation = ?, answer_key = ?, source_page = ?, has_figure = ?,
+                        figure_url = ?, figure_box = ?, subject = ?, subtopic_id = ?,
+                        session_id = ?, page_number = ?, export_status = ?, export_error = ?,
+                        export_batch = ?, is_incomplete = ?, is_continuation = ?, predicted_answer = ?
+                    WHERE id = ?
+                    """, (
+                        q_data.get("paper_title", "Untitled Test"),
+                        str(q_data.get("question_number", "")),
+                        q_type,
+                        q_data.get("question_text", ""),
+                        explanation_val,
+                        q_data.get("answer_key", ""),
+                        q_data.get("source_page", ""),
+                        1 if q_data.get("has_figure") else 0,
+                        q_data.get("figure_url", ""),
+                        figure_box_str,
+                        q_data.get("subject", "General"),
+                        q_data.get("subtopic_id"),
+                        session_id,
+                        str(q_data.get("page_number", "")),
+                        q_data.get("export_status", "pending"),
+                        q_data.get("export_error"),
+                        q_data.get("export_batch"),
+                        1 if q_data.get("is_incomplete") in (True, 1, "true") else 0,
+                        1 if q_data.get("is_continuation") in (True, 1, "true") else 0,
+                        q_data.get("predicted_answer"),
+                        q_id
+                    ))
+                else:
+                    cursor.execute("""
+                    INSERT INTO questions (
+                        id, paper_title, question_number, question_type, question_text, explanation,
+                        answer_key, source_page, has_figure, figure_url, figure_box, subject,
+                        subtopic_id, session_id, page_number, export_status, export_error,
+                        export_batch, is_incomplete, is_continuation, predicted_answer
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, (
+                        q_id,
+                        q_data.get("paper_title", "Untitled Test"),
+                        str(q_data.get("question_number", "")),
+                        q_type,
+                        q_data.get("question_text", ""),
+                        explanation_val,
+                        q_data.get("answer_key", ""),
+                        q_data.get("source_page", ""),
+                        1 if q_data.get("has_figure") else 0,
+                        q_data.get("figure_url", ""),
+                        figure_box_str,
+                        q_data.get("subject", "General"),
+                        q_data.get("subtopic_id"),
+                        session_id,
+                        str(q_data.get("page_number", "")),
+                        q_data.get("export_status", "pending"),
+                        q_data.get("export_error"),
+                        q_data.get("export_batch"),
+                        1 if q_data.get("is_incomplete") in (True, 1, "true") else 0,
+                        1 if q_data.get("is_continuation") in (True, 1, "true") else 0,
+                        q_data.get("predicted_answer")
+                    ))
+                
+                # Sync options
+                cursor.execute("DELETE FROM options WHERE question_id = ?", (q_id,))
+                options = q_data.get("options", [])
+                for opt in options:
+                    label = opt.get("label", "")
+                    text = opt.get("text", "")
+                    if label or text:
+                        cursor.execute("""
+                        INSERT INTO options (question_id, option_label, option_text)
+                        VALUES (?, ?, ?)
+                        """, (q_id, label, text))
+                synced_count += 1
+            
+            conn.commit()
+            conn.close()
+            print(f"[Sync] Synced {synced_count} questions from Supabase to SQLite.")
+    except Exception as e:
+        print(f"[Sync] Failed to sync questions: {e}")
+
