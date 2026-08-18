@@ -440,8 +440,20 @@ def clear_all_questions_db() -> bool:
     cursor = conn.cursor()
     cursor.execute("DELETE FROM questions")
     cursor.execute("DELETE FROM options")
+    cursor.execute("DELETE FROM extraction_sessions")
     conn.commit()
     conn.close()
+
+    # Clear staging tables in Supabase as well
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        # Delete all records using filter condition (session_id not equal to empty string)
+        client.table("staged_questions").delete().neq("session_id", "").execute()
+        client.table("staged_sessions").delete().neq("session_id", "").execute()
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to clear staged tables in Supabase: {e}")
+
     return True
 
 def log_token_usage_to_db(timestamp: str, action: str, model_name: str, items_count: int, prompt_tokens: int, output_tokens: int, total_tokens: int):
