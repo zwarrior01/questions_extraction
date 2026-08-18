@@ -203,6 +203,22 @@ def save_question_to_db(question_data: Dict[str, Any]) -> int:
 
     conn.commit()
     conn.close()
+
+    # Synchronize to Supabase staged_questions
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        q_data = dict(question_data)
+        q_data["id"] = question_id
+        client.table("staged_questions").insert({
+            "session_id": question_data.get("session_id"),
+            "question_number": str(question_data.get("question_number", "")),
+            "page_number": str(question_data.get("page_number", "")),
+            "question_data": q_data
+        }).execute()
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to save question to Supabase: {e}")
+
     return question_id
 
 def update_question_in_db(question_id: int, question_data: Dict[str, Any]) -> bool:
@@ -278,9 +294,56 @@ def update_question_in_db(question_id: int, question_data: Dict[str, Any]) -> bo
     conn.commit()
     updated = cursor.rowcount > 0
     conn.close()
+
+    # Synchronize update to Supabase staged_questions
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        q_data = dict(question_data)
+        q_data["id"] = question_id
+        
+        # Check if the question already exists in staged_questions
+        res = client.table("staged_questions") \
+            .select("id") \
+            .eq("session_id", question_data.get("session_id")) \
+            .filter("question_data->>id", "eq", str(question_id)) \
+            .execute()
+            
+        if res.data and len(res.data) > 0:
+            row_uuid = res.data[0]["id"]
+            client.table("staged_questions").update({
+                "question_number": str(question_data.get("question_number", "")),
+                "page_number": str(question_data.get("page_number", "")),
+                "question_data": q_data
+            }).eq("id", row_uuid).execute()
+        else:
+            # If not found, insert it
+            client.table("staged_questions").insert({
+                "session_id": question_data.get("session_id"),
+                "question_number": str(question_data.get("question_number", "")),
+                "page_number": str(question_data.get("page_number", "")),
+                "question_data": q_data
+            }).execute()
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to update question in Supabase: {e}")
+
     return updated
 
 def get_questions_by_session(session_id: str) -> List[Dict[str, Any]]:
+    # Try querying from Supabase first
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        res = client.table("staged_questions") \
+            .select("question_data") \
+            .eq("session_id", session_id) \
+            .order("created_at") \
+            .execute()
+        if res.data:
+            return [row["question_data"] for row in res.data]
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to get questions from Supabase, falling back to SQLite: {e}")
+
     conn = get_db_connection()
     cursor = conn.cursor()
 
@@ -341,6 +404,18 @@ def delete_question_from_db(question_id: int) -> bool:
     conn.commit()
     deleted = cursor.rowcount > 0
     conn.close()
+
+    # Delete from Supabase staged_questions
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        client.table("staged_questions") \
+            .delete() \
+            .filter("question_data->>id", "eq", str(question_id)) \
+            .execute()
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to delete question from Supabase: {e}")
+
     return deleted
 
 def clear_all_questions_db() -> bool:
@@ -402,7 +477,28 @@ def save_extraction_session(session_data: Dict[str, Any]):
     conn.commit()
     conn.close()
 
+    # Synchronize to Supabase staged_sessions
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        client.table("staged_sessions").upsert({
+            "session_id": session_data.get("session_id"),
+            "session_data": session_data
+        }).execute()
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to save session to Supabase: {e}")
+
 def get_extraction_session(session_id: str) -> Optional[Dict[str, Any]]:
+    # Try querying from Supabase first
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        res = client.table("staged_sessions").select("session_data").eq("session_id", session_id).execute()
+        if res.data and len(res.data) > 0:
+            return res.data[0]["session_data"]
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to get session from Supabase, falling back to SQLite: {e}")
+
     conn = get_db_connection()
     cursor = conn.cursor()
     
@@ -451,6 +547,16 @@ def delete_extraction_session(session_id: str) -> bool:
     conn.commit()
     deleted = cursor.rowcount > 0
     conn.close()
+
+    # Delete from Supabase staged_sessions and staged_questions
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        client = get_supabase_client()
+        client.table("staged_sessions").delete().eq("session_id", session_id).execute()
+        client.table("staged_questions").delete().eq("session_id", session_id).execute()
+    except Exception as e:
+        print(f"[Supabase Draft] Failed to delete session from Supabase: {e}")
+
     return deleted
 
 def update_question_export_status(question_id: int, status: str, error: Optional[str] = None, batch: Optional[str] = None) -> bool:

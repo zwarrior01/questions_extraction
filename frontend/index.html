@@ -548,19 +548,42 @@
                     </div>
 
                     <!-- Background processing panel -->
-                    <div id="background-processing-panel" class="loading-center card glass-card" style="display:none; padding: 40px; text-align: center; max-width: 600px; margin: 40px auto; flex-direction: column; align-items: center; gap: 15px;">
+                    <div id="background-processing-panel" class="loading-center card glass-card" style="display:none; padding: 30px; text-align: center; max-width: 700px; margin: 40px auto; flex-direction: column; align-items: center; gap: 15px;">
                         <i class="fa-solid fa-server fa-bounce" style="font-size: 48px; color: var(--primary-color); margin-bottom: 10px;"></i>
                         <h3 style="margin: 0; font-size: 20px;">Server-Side Background Extraction</h3>
-                        <div class="page-progress-bar-wrap" style="width: 100%; margin: 15px 0; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden;">
+                        <div class="page-progress-bar-wrap" style="width: 100%; margin: 10px 0; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden;">
                             <div id="bg-progress-bar" class="page-progress-bar" style="width: 0%; height: 100%; background: var(--primary-color); transition: width 0.3s ease;"></div>
                         </div>
                         <p id="bg-progress-label" style="font-size: 15px; font-weight: bold; margin: 0;">Processing Page 0 of 0...</p>
+                        
+                        <!-- Resume Prompt (Hidden by default, shown when status is failed/aborted) -->
+                        <div id="bg-resume-prompt" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger-color); padding: 15px; border-radius: 6px; margin: 10px 0; width: 100%; text-align: left;">
+                            <h4 style="color: var(--danger-color); margin: 0 0 5px 0;"><i class="fa-solid fa-triangle-exclamation"></i> Extraction Interrupted</h4>
+                            <p style="font-size: 13px; margin: 0 0 10px 0; line-height: 1.4; color: var(--text-color);">
+                                The extraction task was interrupted (possibly due to a server restart). However, all questions extracted so far are safe in Supabase! You can resume extraction from where it left off.
+                            </p>
+                            <button id="bg-resume-run-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> Resume Extraction now</button>
+                        </div>
+
                         <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.6;">
                             The Render server is processing your extraction in the background. 
-                            You can safely close this browser tab, turn off your laptop, or restart. 
-                            The extraction will continue. Simply return to the "Resume Session" section later to view your questions.
+                            You can safely close this browser tab or restart your device. Return here later to view the draft questions.
                         </p>
-                        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+
+                        <!-- Live extracted questions header & list -->
+                        <div style="width: 100%; text-align: left; margin-top: 15px;">
+                            <h4 style="margin: 0 0 10px 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center;">
+                                <span><i class="fa-solid fa-list-check"></i> Extracted Questions So Far</span>
+                                <span id="bg-live-count-badge" class="badge badge-primary">0 questions</span>
+                            </h4>
+                            <div id="bg-live-questions-list" style="max-height: 250px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; background: rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 8px;">
+                                <div class="empty-state" style="padding: 20px 10px;">
+                                    <p style="font-size: 12px; color: var(--text-muted); margin: 0;">No questions extracted yet. Processing page 1...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px; width: 100%;">
                             <button id="bg-cancel-btn" class="btn btn-outline btn-sm" style="border-color: var(--danger-color); color: var(--danger-color); background: transparent;"><i class="fa-solid fa-trash-can"></i> Cancel Session</button>
                         </div>
                     </div>

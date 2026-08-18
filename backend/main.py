@@ -856,15 +856,24 @@ async def run_background_extraction_task(
     import asyncio
 
     total_pages = len(local_paths)
+    
+    # Check if there is an existing session and if we can resume it
+    start_idx = 0
+    sess = get_extraction_session(session_id)
+    if sess and "current_page_idx" in sess:
+        start_idx = int(sess["current_page_idx"])
+        if start_idx >= total_pages:
+            start_idx = 0  # safety reset if it's already complete
+
     active_background_jobs[session_id] = {
         "status": "processing",
-        "current_page_idx": 0,
+        "current_page_idx": start_idx,
         "total_pages": total_pages,
         "error": None
     }
 
     try:
-        for i in range(total_pages):
+        for i in range(start_idx, total_pages):
             # Update active state in-memory
             active_background_jobs[session_id]["current_page_idx"] = i
 
@@ -895,7 +904,7 @@ async def run_background_extraction_task(
                 answer_extraction_mode=answer_extraction_mode
             )
 
-            # Immediately save questions to SQLite
+            # Immediately save questions to database
             for q in result.get("questions", []):
                 q["session_id"] = session_id
                 save_question_to_db(q)
@@ -1064,6 +1073,72 @@ async def api_get_background_status(session_id: str):
             "total_pages": total_pages,
             "error": "Session processing was aborted (e.g. server restarted)." if status == "failed" else None
         }
+    }
+
+@app.post("/api/hitl/session/{session_id}/resume-background")
+async def api_resume_background_extraction(
+    session_id: str,
+    background_tasks: BackgroundTasks,
+    api_key: Optional[str] = Form(None)
+):
+    """Resume a previously interrupted background extraction session."""
+    from backend.database import get_extraction_session
+    
+    sess = get_extraction_session(session_id)
+    if not sess:
+        raise HTTPException(status_code=404, detail="Session not found.")
+
+    if api_key:
+        api_key = api_key.strip("'\" ")
+        
+    model_name = sess.get("model_name", "gemini-3.5-flash-lite")
+    if model_name.startswith("deepseek") and (not api_key or not api_key.startswith("sk-")):
+        api_key = os.getenv("DEEPSEEK_API_KEY")
+    elif model_name.startswith("muse") and (not api_key or not api_key.startswith("LLM_")):
+        api_key = os.getenv("META_API_KEY")
+    elif not model_name.startswith("deepseek") and not model_name.startswith("muse") and (not api_key or api_key.startswith("sk-") or api_key.startswith("LLM_")):
+        api_key = os.getenv("GEMINI_API_KEY")
+            
+    if not api_key:
+        raise HTTPException(status_code=400, detail="API Key is required to resume.")
+
+    # Translate page_files to local paths
+    page_files = sess.get("page_files") or []
+    pages_list = sess.get("page_order") or []
+    
+    saved_page_paths = []
+    for url in page_files:
+        fname = os.path.basename(url)
+        fpath = os.path.join(UPLOADS_DIR, fname)
+        saved_page_paths.append(fpath)
+
+    sections = sess.get("sections") or []
+    km = sess.get("confirmed_key_map") or {}
+    paper_title = sess.get("paper_title", "Exam Paper")
+    answer_extraction_mode = sess.get("answer_mode", "separate_key")
+    generate_explanation = sess.get("generate_explanation", False)
+
+    # Spawn background task starting from the saved current_page_idx
+    background_tasks.add_task(
+        run_background_extraction_task,
+        session_id=session_id,
+        local_paths=saved_page_paths,
+        page_numbers=pages_list,
+        section_config=sections,
+        key_map=km,
+        api_key=api_key,
+        model_name=model_name,
+        crop_model_name=model_name, # fallback
+        paper_title=paper_title,
+        generate_explanation=generate_explanation,
+        answer_extraction_mode=answer_extraction_mode,
+        taxonomy=[]
+    )
+
+    return {
+        "status": "success",
+        "message": "Background extraction resumed successfully.",
+        "session_id": session_id
     }
 
 @app.post("/api/hitl/session")

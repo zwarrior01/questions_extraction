@@ -3581,6 +3581,13 @@ function startBackgroundPolling(sessionId) {
     const progressBar = document.getElementById('bg-progress-bar');
     const progressLabel = document.getElementById('bg-progress-label');
     const cancelBtn = document.getElementById('bg-cancel-btn');
+    const resumePrompt = document.getElementById('bg-resume-prompt');
+    const resumeRunBtn = document.getElementById('bg-resume-run-btn');
+    const liveList = document.getElementById('bg-live-questions-list');
+    const liveCountBadge = document.getElementById('bg-live-count-badge');
+
+    // Hide resume prompt initially
+    if (resumePrompt) resumePrompt.style.display = 'none';
 
     if (cancelBtn) {
         cancelBtn.onclick = async () => {
@@ -3593,8 +3600,45 @@ function startBackgroundPolling(sessionId) {
         };
     }
 
+    if (resumeRunBtn) {
+        resumeRunBtn.onclick = async () => {
+            const apiKey = document.getElementById('step4-api-key-input')?.value.trim() || document.getElementById('api-key-input')?.value.trim();
+            if (!apiKey) {
+                const promptKey = prompt("Please enter your API Key to resume:");
+                if (!promptKey) return;
+                document.getElementById('step4-api-key-input').value = promptKey;
+            }
+            
+            resumeRunBtn.disabled = true;
+            resumeRunBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Resuming...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('api_key', document.getElementById('step4-api-key-input')?.value.trim() || '');
+                
+                const res = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/resume-background`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (!res.ok || data.status !== 'success') {
+                    throw new Error(data.detail || 'Failed to resume background extraction.');
+                }
+                
+                if (resumePrompt) resumePrompt.style.display = 'none';
+                startBackgroundPolling(sessionId);
+            } catch (err) {
+                alert("Failed to resume session: " + err.message);
+            } finally {
+                resumeRunBtn.disabled = false;
+                resumeRunBtn.innerHTML = '<i class="fa-solid fa-play"></i> Resume Extraction now';
+            }
+        };
+    }
+
     const poll = async () => {
         try {
+            // 1. Fetch current status
             const res = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/status`);
             const json = await res.json();
             if (res.ok && json.status === 'success') {
@@ -3607,14 +3651,51 @@ function startBackgroundPolling(sessionId) {
                 if (progressBar) progressBar.style.width = pct + '%';
                 if (progressLabel) progressLabel.textContent = `Processing Page ${current} of ${total}...`;
 
+                // 2. Fetch live questions list
+                const qRes = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/questions`);
+                const qJson = await qRes.json();
+                if (qRes.ok && qJson.status === 'success') {
+                    const questions = qJson.questions || [];
+                    
+                    // Render questions live list
+                    if (liveList) {
+                        if (questions.length === 0) {
+                            liveList.innerHTML = `
+                                <div class="empty-state" style="padding: 20px 10px;">
+                                    <p style="font-size: 12px; color: var(--text-muted); margin: 0;">No questions extracted yet. Processing page ${current + 1}...</p>
+                                </div>
+                            `;
+                        } else {
+                            liveList.innerHTML = questions.map((q, idx) => {
+                                const qTextClean = escapeHTML(q.question_text || "").substring(0, 120);
+                                const qNum = q.question_number ? `Q${q.question_number}` : `Question ${idx + 1}`;
+                                const pageNumLabel = q.page_number ? `<span class="badge badge-outline" style="border-color: var(--primary-color); color: var(--primary-color); font-size: 11px; padding: 2px 6px;">Page ${q.page_number}</span>` : '';
+                                return `
+                                    <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: rgba(255,255,255,0.02); font-size: 13px;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 12px; color: var(--text-muted);">
+                                            <span>${qNum}</span>
+                                            ${pageNumLabel}
+                                        </div>
+                                        <div style="color: var(--text-color); font-weight: 500;">${qTextClean}${q.question_text && q.question_text.length > 120 ? '...' : ''}</div>
+                                    </div>
+                                `;
+                            }).join('');
+                        }
+                    }
+                    if (liveCountBadge) {
+                        liveCountBadge.textContent = `${questions.length} questions`;
+                    }
+                }
+
+                // 3. Handle status transitions
                 if (status === 'completed') {
                     clearInterval(bgPollingInterval);
                     bgPollingInterval = null;
                     
-                    const qRes = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/questions`);
-                    const qJson = await qRes.json();
-                    if (qRes.ok && qJson.status === 'success') {
-                        wizard.allCollectedQuestions = qJson.questions || [];
+                    const finalQRes = await fetch(API_BASE_URL + `/api/hitl/session/${sessionId}/questions`);
+                    const finalQJson = await finalQRes.json();
+                    if (finalQRes.ok && finalQJson.status === 'success') {
+                        wizard.allCollectedQuestions = finalQJson.questions || [];
                         currentExtractedQuestions = [...wizard.allCollectedQuestions];
                     }
                     
@@ -3623,19 +3704,12 @@ function startBackgroundPolling(sessionId) {
                 } else if (status === 'failed') {
                     clearInterval(bgPollingInterval);
                     bgPollingInterval = null;
-                    alert("Background extraction failed: " + (job.error || "Unknown error"));
-                    if (bgPanel) bgPanel.style.display = 'none';
-                    const list = document.getElementById('page-questions-list');
-                    if (list && extractContentDiv) {
-                        extractContentDiv.style.display = 'block';
-                        list.innerHTML = `
-                            <div class="empty-state" style="border-color: var(--danger-color); color: var(--danger-color);">
-                                <i class="fa-solid fa-circle-exclamation" style="font-size: 32px; margin-bottom: 12px;"></i>
-                                <h3>Background Extraction Failed</h3>
-                                <p>${escapeHTML(job.error || 'Server error')}</p>
-                                <p style="font-size:12px; margin-top:8px;">You can retry the extraction by checking your configuration and API key.</p>
-                            </div>
-                        `;
+                    
+                    // Show resume prompt instead of simple alert
+                    if (resumePrompt) {
+                        resumePrompt.style.display = 'block';
+                    } else {
+                        alert("Background extraction failed: " + (job.error || "Unknown error"));
                     }
                 }
             }
