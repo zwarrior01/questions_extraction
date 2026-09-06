@@ -344,7 +344,7 @@ def generate_questions(
     cache_ids: Optional[List[str]] = None,
     direct_sources: Optional[List[Dict[str, Any]]] = None,
     num_questions: int = 5,
-    question_type: str = "mcq",
+    question_type: str = "mixed",
     difficulty_level: int = 3,
     section_label: Optional[str] = None,
     section_index: Optional[int] = None,
@@ -354,9 +354,9 @@ def generate_questions(
     auto_stage_supabase: bool = False
 ) -> List[Dict[str, Any]]:
     """
-    Generates original questions supporting mcq, theory, tof, and mtf types with prompt context caching,
-    dynamic subtopic classification across chapter taxonomy, 3-Tier Source rules, diagnostic keyword tagging,
-    and adaptive section mapping.
+    Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
+    with prompt context caching, dynamic subtopic classification across chapter taxonomy, 3-Tier Source rules,
+    diagnostic keyword tagging, and adaptive section mapping.
 
     Returns a list of structured question dictionaries ready for verification and staging.
     """
@@ -364,30 +364,37 @@ def generate_questions(
 
     client = get_meta_client(api_key)
 
-    # Determine default section_label and section_index if not supplied
-    if not section_label:
-        if question_type == "theory":
-            section_label = "Section A"
-        elif question_type == "mcq":
-            section_label = "Section B"
-        elif question_type == "tof":
-            section_label = "Section C"
-        elif question_type == "mtf":
-            section_label = "Section D"
-        else:
-            section_label = "Section A"
+    is_mixed = (str(question_type or "").lower() == "mixed")
+    is_auto_section = (not section_label or str(section_label).lower() == "auto")
 
-    if section_index is None:
-        if question_type == "theory":
-            section_index = 0
-        elif question_type == "mcq":
-            section_index = 1
-        elif question_type == "tof":
-            section_index = 2
-        elif question_type == "mtf":
-            section_index = 3
-        else:
-            section_index = 0
+    # Determine default section_label and section_index if not supplied and not in mixed/auto mode
+    resolved_section_label = section_label
+    resolved_section_index = section_index
+
+    if not is_mixed and not is_auto_section:
+        if not resolved_section_label:
+            if question_type == "theory":
+                resolved_section_label = "Section A"
+            elif question_type == "mcq":
+                resolved_section_label = "Section B"
+            elif question_type == "tof":
+                resolved_section_label = "Section C"
+            elif question_type == "mtf":
+                resolved_section_label = "Section D"
+            else:
+                resolved_section_label = "Section A"
+
+        if resolved_section_index is None:
+            if question_type == "theory":
+                resolved_section_index = 0
+            elif question_type == "mcq":
+                resolved_section_index = 1
+            elif question_type == "tof":
+                resolved_section_index = 2
+            elif question_type == "mtf":
+                resolved_section_index = 3
+            else:
+                resolved_section_index = 0
 
     # Resolve context from Cache IDs or direct sources
     all_cache_ids = list(cache_ids or [])
@@ -409,23 +416,48 @@ def generate_questions(
         target_subtopic_display = f"Auto-classify across Chapter ({len(available_subtopics)} subtopics available)"
 
     # Build User Prompt
-    user_prompt_lines = [
-        f"Generate {num_questions} original, high-quality {question_type.upper()} question(s) adhering to the strict blueprint for '{question_type}':",
-        f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
-        f"- Target Subtopic Scope: {target_subtopic_display}",
-        f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
-        f"- Target Section Label: {section_label}",
-        f"- Target Section Index: {section_index}",
-        f"- Target Difficulty Level: {difficulty_level} (Scale 1-5)",
-        f"- Target Question Type: {question_type}",
-        "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
-        source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
-        "\nIMPORTANT REQUIREMENTS:",
-        f"1. Set section_label = '{section_label}' and section_index = {section_index} for each question.",
-        "2. Ensure question_data is strictly structured according to the question_type blueprint.",
-        "3. Provide required_keywords array (2-6 micro-concepts).",
-        "4. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
-    ]
+    if is_mixed:
+        user_prompt_lines = [
+            f"Generate {num_questions} original, high-quality questions in MIXED MODE across multiple question types:",
+            f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
+            f"- Target Subtopic Scope: {target_subtopic_display}",
+            f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
+            f"- Target Difficulty Level: {difficulty_level} (Scale 1-5)",
+            f"- Question Type Distribution: Diverse mix (approx. 20% Theory/Subjective, 60% MCQ, 20% True-False or Match the Following) totaling exactly {num_questions} questions.",
+            "\nSection Blueprint Rules for Mixed Mode:",
+            "  * 'theory' questions MUST have section_label='Section A' and section_index=0",
+            "  * 'mcq' questions MUST have section_label='Section B' and section_index=1",
+            "  * 'tof' and 'mtf' questions MUST have section_label='Section C' and section_index=2",
+            "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
+            source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
+            "\nIMPORTANT REQUIREMENTS:",
+            "1. You MUST dynamically set `question_type` ('theory', 'mcq', 'tof', or 'mtf'), `section_label`, and `section_index` for EACH question JSON object.",
+            "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
+            "3. Provide required_keywords array (2-6 micro-concepts).",
+            "4. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
+        ]
+    else:
+        target_sec_label = resolved_section_label or ("Section A" if question_type == "theory" else "Section B")
+        target_sec_idx = resolved_section_index if resolved_section_index is not None else (0 if question_type == "theory" else 1)
+
+        user_prompt_lines = [
+            f"Generate {num_questions} original, high-quality {question_type.upper()} question(s) adhering to the strict blueprint for '{question_type}':",
+            f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
+            f"- Target Subtopic Scope: {target_subtopic_display}",
+            f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
+            f"- Target Section Label: {target_sec_label}",
+            f"- Target Section Index: {target_sec_idx}",
+            f"- Target Difficulty Level: {difficulty_level} (Scale 1-5)",
+            f"- Target Question Type: {question_type}",
+            "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
+            source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
+            "\nIMPORTANT REQUIREMENTS:",
+            f"1. Set section_label = '{target_sec_label}' and section_index = {target_sec_idx} for each question.",
+            "2. Ensure question_data is strictly structured according to the question_type blueprint.",
+            "3. Provide required_keywords array (2-6 micro-concepts).",
+            "4. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
+        ]
+
     if available_subtopics:
         user_prompt_lines.append("5. Classify each question and assign the exact matching subtopic_id from the allowed subtopics list in the system prompt.")
 
@@ -438,7 +470,7 @@ def generate_questions(
         {"role": "user", "content": user_prompt}
     ]
 
-    print(f"[LLM Generation] Calling Meta API model '{model_name}' for {num_questions} {question_type} questions in {section_label}...")
+    print(f"[LLM Generation] Calling Meta API model '{model_name}' for {num_questions} {question_type} questions...")
 
     # Attempt primary model with fallback
     response = None
@@ -494,9 +526,53 @@ def generate_questions(
         if not q_text:
             continue
 
-        q_type = item.get("question_type", question_type)
-        q_section_label = item.get("section_label") or section_label
-        q_section_index = item.get("section_index") if item.get("section_index") is not None else section_index
+        # Determine actual question_type from item or requested type
+        raw_type = str(item.get("question_type") or "").strip().lower()
+        if raw_type in ["mcq", "theory", "tof", "mtf"]:
+            q_type = raw_type
+        elif is_mixed:
+            if "left_column" in (item.get("question_data") or {}) or "left_column" in item:
+                q_type = "mtf"
+            elif item.get("options") or (item.get("question_data") or {}).get("options"):
+                q_type = "mcq"
+            else:
+                q_type = "theory"
+        else:
+            q_type = question_type if question_type in ["mcq", "theory", "tof", "mtf"] else "mcq"
+
+        # Determine section_label and section_index
+        q_section_label = item.get("section_label")
+        q_section_index = item.get("section_index")
+
+        if not q_section_label or is_auto_section or is_mixed:
+            if not q_section_label:
+                if q_type == "theory":
+                    q_section_label = "Section A"
+                    q_section_index = 0
+                elif q_type == "mcq":
+                    q_section_label = "Section B"
+                    q_section_index = 1
+                elif q_type in ["tof", "mtf"]:
+                    q_section_label = "Section C"
+                    q_section_index = 2
+                else:
+                    q_section_label = "Section A"
+                    q_section_index = 0
+            elif q_section_index is None:
+                if "A" in q_section_label:
+                    q_section_index = 0
+                elif "B" in q_section_label:
+                    q_section_index = 1
+                elif "C" in q_section_label:
+                    q_section_index = 2
+                elif "D" in q_section_label:
+                    q_section_index = 3
+                else:
+                    q_section_index = 0
+        else:
+            q_section_label = q_section_label or resolved_section_label or "Section A"
+            if q_section_index is None:
+                q_section_index = resolved_section_index if resolved_section_index is not None else 0
         req_kw = item.get("required_keywords", [])
         diff = int(item.get("difficulty_level", difficulty_level))
         

@@ -4098,10 +4098,12 @@ async function handleStartGeneration() {
         return;
     }
 
-    const questionType = qtypeSel?.value || 'mcq';
+    const questionType = qtypeSel?.value || 'mixed';
     const sectionOption = sectionSel?.options[sectionSel?.selectedIndex];
-    const sectionLabel = sectionOption?.value || 'Section A';
-    const sectionIndex = parseInt(sectionOption?.getAttribute('data-index') || '0', 10);
+    const rawSectionLabel = sectionOption?.value || 'auto';
+    const sectionLabel = rawSectionLabel === 'auto' ? 'auto' : rawSectionLabel;
+    const rawSectionIndex = parseInt(sectionOption?.getAttribute('data-index') || '-1', 10);
+    const sectionIndex = rawSectionIndex >= 0 ? rawSectionIndex : null;
     const difficultyLevel = parseInt(diffRange?.value || '3', 10);
     const numQuestions = parseInt(numQInput?.value || '5', 10);
     const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
