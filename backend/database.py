@@ -219,7 +219,15 @@ def save_question_to_db(question_data: Dict[str, Any]) -> int:
             "session_id": question_data.get("session_id"),
             "question_number": str(question_data.get("question_number", "")),
             "page_number": str(question_data.get("page_number", "")),
-            "question_data": q_data
+            "question_data": q_data,
+            "verified": question_data.get("verified"),
+            "verification_data": question_data.get("verification_data") or {
+                "remarks": None,
+                "regeneration_attempts": 0,
+                "needs_human_review": False,
+                "history": []
+            },
+            "sources": question_data.get("sources") or []
         }).execute()
     except Exception as e:
         print(f"[Supabase Draft] Failed to save question to Supabase: {e}")
@@ -316,18 +324,34 @@ def update_question_in_db(question_id: int, question_data: Dict[str, Any]) -> bo
             
         if res.data and len(res.data) > 0:
             row_uuid = res.data[0]["id"]
-            client.table("staged_questions").update({
+            update_payload = {
                 "question_number": str(question_data.get("question_number", "")),
                 "page_number": str(question_data.get("page_number", "")),
                 "question_data": q_data
-            }).eq("id", row_uuid).execute()
+            }
+            if "verified" in question_data:
+                update_payload["verified"] = question_data.get("verified")
+            if "verification_data" in question_data and question_data.get("verification_data") is not None:
+                update_payload["verification_data"] = question_data.get("verification_data")
+            if "sources" in question_data and question_data.get("sources") is not None:
+                update_payload["sources"] = question_data.get("sources")
+
+            client.table("staged_questions").update(update_payload).eq("id", row_uuid).execute()
         else:
             # If not found, insert it
             client.table("staged_questions").insert({
                 "session_id": question_data.get("session_id"),
                 "question_number": str(question_data.get("question_number", "")),
                 "page_number": str(question_data.get("page_number", "")),
-                "question_data": q_data
+                "question_data": q_data,
+                "verified": question_data.get("verified"),
+                "verification_data": question_data.get("verification_data") or {
+                    "remarks": None,
+                    "regeneration_attempts": 0,
+                    "needs_human_review": False,
+                    "history": []
+                },
+                "sources": question_data.get("sources") or []
             }).execute()
     except Exception as e:
         print(f"[Supabase Draft] Failed to update question in Supabase: {e}")

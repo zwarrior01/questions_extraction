@@ -18,8 +18,12 @@ load_dotenv(env_path)
 from backend.database import init_db, save_question_to_db, get_all_questions, delete_question_from_db, clear_all_questions_db
 from backend.services.extractor import process_question_pages, process_answer_key, merge_questions_and_keys, get_llm_client, extract_key_only, extract_single_page
 from backend.services.token_logger import get_token_log_csv_path
+from backend.routers.generation import router as generation_router
 
 app = FastAPI(title="Agentic Question & Key Extractor API", version="1.0.0")
+
+# Mount Generation & Verification Pipeline Router
+app.include_router(generation_router)
 
 # Enable CORS for frontend
 app.add_middleware(
@@ -116,6 +120,9 @@ class SaveQuestionItem(BaseModel):
     is_incomplete: Optional[bool] = False
     is_continuation: Optional[bool] = False
     predicted_answer: Optional[str] = None
+    verified: Optional[bool] = None
+    verification_data: Optional[Dict[str, Any]] = None
+    sources: Optional[List[Dict[str, Any]]] = None
 
 class EditQuestionRequest(BaseModel):
     paper_title: Optional[str] = "Untitled Paper"
@@ -138,6 +145,9 @@ class EditQuestionRequest(BaseModel):
     is_incomplete: Optional[bool] = False
     is_continuation: Optional[bool] = False
     predicted_answer: Optional[str] = None
+    verified: Optional[bool] = None
+    verification_data: Optional[Dict[str, Any]] = None
+    sources: Optional[List[Dict[str, Any]]] = None
     options: List[dict] = []
 
 class SessionDataRequest(BaseModel):

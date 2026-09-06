@@ -96,6 +96,77 @@ def get_chapter_taxonomy(chapter_id: str) -> List[Dict[str, Any]]:
     res = client.table("topics").select("id, name, subtopics(id, name)").eq("chapter_id", chapter_id).execute()
     return res.data
 
+def save_staged_question(
+    session_id: str,
+    question_data: Dict[str, Any],
+    question_number: str = "",
+    page_number: str = "",
+    verified: Optional[bool] = None,
+    verification_data: Optional[Dict[str, Any]] = None,
+    sources: Optional[List[Dict[str, Any]]] = None
+) -> Dict[str, Any]:
+    """Insert a question into public.staged_questions with verification and source metadata."""
+    client = get_supabase_client()
+    payload = {
+        "session_id": session_id,
+        "question_number": str(question_number or question_data.get("question_number", "")),
+        "page_number": str(page_number or question_data.get("page_number", "")),
+        "question_data": question_data,
+        "verified": verified if verified is not None else question_data.get("verified"),
+        "verification_data": verification_data or question_data.get("verification_data") or {
+            "remarks": None,
+            "regeneration_attempts": 0,
+            "needs_human_review": False,
+            "history": []
+        },
+        "sources": sources if sources is not None else (question_data.get("sources") or [])
+    }
+    res = client.table("staged_questions").insert(payload).execute()
+    return res.data[0] if res.data else {}
+
+def update_staged_question(
+    staged_id: str,
+    question_data: Optional[Dict[str, Any]] = None,
+    question_number: Optional[str] = None,
+    page_number: Optional[str] = None,
+    verified: Optional[bool] = None,
+    verification_data: Optional[Dict[str, Any]] = None,
+    sources: Optional[List[Dict[str, Any]]] = None
+) -> bool:
+    """Update a specific row in public.staged_questions."""
+    client = get_supabase_client()
+    payload = {}
+    if question_data is not None:
+        payload["question_data"] = question_data
+    if question_number is not None:
+        payload["question_number"] = str(question_number)
+    if page_number is not None:
+        payload["page_number"] = str(page_number)
+    if verified is not None:
+        payload["verified"] = verified
+    if verification_data is not None:
+        payload["verification_data"] = verification_data
+    if sources is not None:
+        payload["sources"] = sources
+
+    if not payload:
+        return True
+
+    res = client.table("staged_questions").update(payload).eq("id", staged_id).execute()
+    return bool(res.data)
+
+def get_staged_questions(session_id: str) -> List[Dict[str, Any]]:
+    """Fetch all staged questions for a given session."""
+    client = get_supabase_client()
+    res = client.table("staged_questions").select("*").eq("session_id", session_id).order("created_at").execute()
+    return res.data or []
+
+def delete_staged_questions(session_id: str) -> bool:
+    """Delete all staged questions for a session."""
+    client = get_supabase_client()
+    res = client.table("staged_questions").delete().eq("session_id", session_id).execute()
+    return True
+
 def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
     client = get_supabase_client()
     import json
@@ -162,6 +233,17 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
                 "correct_answer": correct_text
             }
             
+        verified = q.get("verified")
+        verification_data = q.get("verification_data") or {
+            "remarks": None,
+            "regeneration_attempts": 0,
+            "needs_human_review": False,
+            "history": []
+        }
+        sources = q.get("sources")
+        if sources is None:
+            sources = []
+
         row = {
             "question_text": question_text,
             "question_type": question_type,
@@ -171,7 +253,10 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
             "batch": batch_name,
             "media_url": media_url,
             "is_ai_generated": True,
-            "explanation": explanation
+            "explanation": explanation,
+            "verified": verified,
+            "verification_data": verification_data,
+            "sources": sources
         }
         db_rows.append(row)
         

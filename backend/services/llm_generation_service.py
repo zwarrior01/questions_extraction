@@ -1,0 +1,604 @@
+import os
+import json
+import re
+import hashlib
+import urllib.request
+from typing import List, Dict, Any, Optional, Tuple
+from dotenv import load_dotenv
+
+# Load environment variables
+env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+load_dotenv(env_path)
+
+from backend.services.token_logger import log_token_usage
+
+# Supported Meta / Muse Models
+DEFAULT_GENERATION_MODEL = "muse-spark-1.3-contributor"
+FALLBACK_GENERATION_MODEL = "muse-spark-1.2-contributor"
+
+# Source Tiers
+TIER_TEXTBOOK = "textbook"
+TIER_OPEN_SOURCE_QA = "open_source_qa"
+TIER_PRIVATE_REFERENCE = "private_reference"
+
+VALID_SOURCE_TIERS = {TIER_TEXTBOOK, TIER_OPEN_SOURCE_QA, TIER_PRIVATE_REFERENCE}
+
+def get_meta_client(api_key: Optional[str] = None):
+    """Initializes and returns the OpenAI-compatible Meta / Muse API client."""
+    from openai import OpenAI
+    key = api_key or os.getenv("META_API_KEY")
+    if not key:
+        raise ValueError("META_API_KEY is not configured in environment or request.")
+    key = key.strip("'\" ")
+    base_url = os.getenv("META_BASE_URL", "https://api.meta.ai/v1")
+    return OpenAI(api_key=key, base_url=base_url)
+
+class MetaCacheManager:
+    """
+    Manages document caching for large references (Textbooks, PYQs, Coaching materials)
+    to optimize token usage and context reuse across question generation requests.
+    """
+    _cache_store: Dict[str, Dict[str, Any]] = {}
+
+    @classmethod
+    def generate_cache_id(cls, source_type: str, content: str, title: str = "") -> str:
+        """Generates a deterministic cache ID based on tier, title, and content hash."""
+        h = hashlib.sha256(f"{source_type}:{title}:{content[:1000]}".encode("utf-8")).hexdigest()[:16]
+        return f"mcache_{source_type}_{h}"
+
+    @classmethod
+    def upload_and_cache_source(
+        cls,
+        url_or_path: str,
+        source_type: str,
+        title: str = "",
+        content_override: Optional[str] = None
+    ) -> str:
+        """
+        Parses and caches text from a URL, local file, or direct content string.
+        Returns the unique cache_id.
+        """
+        if source_type not in VALID_SOURCE_TIERS:
+            raise ValueError(f"Invalid source_type '{source_type}'. Must be one of: {list(VALID_SOURCE_TIERS)}")
+
+        extracted_text = ""
+        if content_override:
+            extracted_text = content_override.strip()
+        elif url_or_path.startswith("http://") or url_or_path.startswith("https://"):
+            # Fetch remote document
+            try:
+                req = urllib.request.Request(
+                    url_or_path,
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+                )
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    raw_bytes = resp.read()
+                    
+                # If PDF, attempt text extraction
+                if url_or_path.lower().endswith(".pdf") or b"%PDF" in raw_bytes[:10]:
+                    try:
+                        import io
+                        import pypdf
+                        reader = pypdf.PdfReader(io.BytesIO(raw_bytes))
+                        pages_text = [page.extract_text() or "" for page in reader.pages]
+                        extracted_text = "\n\n".join(pages_text)
+                    except Exception as e:
+                        print(f"[MetaCacheManager] PDF parsing failed, using decoded string: {e}")
+                        extracted_text = raw_bytes.decode("utf-8", errors="ignore")
+                else:
+                    extracted_text = raw_bytes.decode("utf-8", errors="ignore")
+            except Exception as e:
+                print(f"[MetaCacheManager] Remote fetch failed for {url_or_path}: {e}")
+                extracted_text = f"[Source URL Reference: {url_or_path} (Title: {title})]"
+        elif os.path.exists(url_or_path):
+            if url_or_path.lower().endswith(".pdf"):
+                try:
+                    import pypdf
+                    reader = pypdf.PdfReader(url_or_path)
+                    pages_text = [page.extract_text() or "" for page in reader.pages]
+                    extracted_text = "\n\n".join(pages_text)
+                except Exception as e:
+                    print(f"[MetaCacheManager] Local PDF read failed: {e}")
+            else:
+                with open(url_or_path, "r", encoding="utf-8", errors="ignore") as f:
+                    extracted_text = f.read()
+        else:
+            extracted_text = url_or_path
+
+        cache_id = cls.generate_cache_id(source_type, extracted_text, title)
+        
+        cls._cache_store[cache_id] = {
+            "cache_id": cache_id,
+            "source_type": source_type,
+            "title": title or url_or_path,
+            "url_or_path": url_or_path,
+            "content": extracted_text,
+            "char_count": len(extracted_text)
+        }
+        
+        print(f"[MetaCacheManager] Cached '{title or url_or_path}' as '{cache_id}' ({len(extracted_text)} chars).")
+        return cache_id
+
+    @classmethod
+    def get_cached_source(cls, cache_id: str) -> Optional[Dict[str, Any]]:
+        """Retrieves cached source metadata and content."""
+        return cls._cache_store.get(cache_id)
+
+    @classmethod
+    def build_cached_context(cls, cache_ids: List[str]) -> Tuple[str, List[Dict[str, Any]]]:
+        """
+        Builds the structured 3-Tier Source context block from the provided cache IDs.
+        Returns a formatted markdown string and a list of source metadata dicts.
+        """
+        tier_sources: Dict[str, List[Dict[str, Any]]] = {
+            TIER_TEXTBOOK: [],
+            TIER_OPEN_SOURCE_QA: [],
+            TIER_PRIVATE_REFERENCE: []
+        }
+        source_metadata_list = []
+
+        for cid in cache_ids:
+            cached = cls.get_cached_source(cid)
+            if not cached:
+                continue
+            stype = cached["source_type"]
+            tier_sources[stype].append(cached)
+            source_metadata_list.append({
+                "cache_id": cid,
+                "type": stype,
+                "title": cached["title"],
+                "url": cached["url_or_path"]
+            })
+
+        context_parts = []
+
+        # Tier 1: Textbook / Ground Truth
+        if tier_sources[TIER_TEXTBOOK]:
+            context_parts.append("### TIER 1: GROUND TRUTH (Textbooks / NCERT Standards)")
+            context_parts.append("All scientific facts, laws, definitions, and formulas MUST strictly align with this truth:\n")
+            for item in tier_sources[TIER_TEXTBOOK]:
+                context_parts.append(f"#### Reference: {item['title']}\n{item['content'][:8000]}\n")
+
+        # Tier 2: Open Source QA / PYQs / Exemplar
+        if tier_sources[TIER_OPEN_SOURCE_QA]:
+            context_parts.append("### TIER 2: BENCHMARK & STYLE STANDARDS (PYQs & Exemplars)")
+            context_parts.append("Match the competitive exam framing, difficulty progression, and question formats shown here:\n")
+            for item in tier_sources[TIER_OPEN_SOURCE_QA]:
+                context_parts.append(f"#### Reference: {item['title']}\n{item['content'][:8000]}\n")
+
+        # Tier 3: Private Reference (Coaching Material) - Strict Hard Constraint
+        if tier_sources[TIER_PRIVATE_REFERENCE]:
+            context_parts.append("### TIER 3: COGNITIVE DEPTH & DISTRACTOR PATTERNS (Private Reference)")
+            context_parts.append(
+                "CRITICAL COPYRIGHT CONSTRAINT: Use the following material ONLY to analyze problem-solving depth, "
+                "conceptual traps, and distractor designs. DO NOT copy text, proprietary scenarios, or exact figures:\n"
+            )
+            for item in tier_sources[TIER_PRIVATE_REFERENCE]:
+                context_parts.append(f"#### Cognitive Reference: {item['title']}\n{item['content'][:8000]}\n")
+
+        return ("\n".join(context_parts), source_metadata_list)
+
+
+def build_generation_system_prompt() -> str:
+    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types."""
+    return """You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
+
+You will generate original, conceptually deep, and rigorous questions based on the provided topic, subtopic, question type, and 3-Tier Source references.
+
+================================================================================
+CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
+================================================================================
+1. TIER 1: GROUND TRUTH (Textbook / NCERT)
+   - Every fact, definition, scientific convention, chemical IUPAC name, and physical constant MUST strictly adhere to Tier 1 references.
+   - Zero tolerance for scientific hallucination or out-of-syllabus tangents.
+
+2. TIER 2: BENCHMARK & STYLE STANDARDS (PYQs & Exemplars)
+   - Emulate authentic competitive exam question styles (e.g. numerical calculation, graphical interpretation, multi-statement evaluation, Assertion-Reason).
+   - Calibrate the difficulty and time-to-solve to match the target exam benchmark.
+
+3. TIER 3: COGNITIVE DEPTH & DISTRACTOR PATTERNS (Private Reference)
+   - HARD COPYRIGHT CONSTRAINT: You may analyze this material ONLY to understand cognitive depth, multi-step trickiness, and common student traps.
+   - YOU ARE STRICTLY FORBIDDEN FROM COPYING ANY QUESTION TEXT, PROPRIETARY SCENARIOS, OR EXACT NUMERICAL SETUPS FROM TIER 3.
+   - All generated questions must be 100% ORIGINAL.
+
+================================================================================
+DIAGNOSTIC KEYWORDS & TAXONOMY REQUIREMENTS:
+================================================================================
+- For EVERY question generated, you MUST output a `required_keywords` array containing 2 to 6 micro-diagnostic concept tags (e.g., ["snell_law", "critical_angle", "total_internal_reflection", "refraction_dense_medium"]).
+- These micro-diagnostic keywords identify the exact theoretical concepts, formulas, or common misconceptions tested by the question and its distractors.
+
+================================================================================
+SECTION & ADAPTIVE TEST MAPPING:
+================================================================================
+- Every question must include `section_label` (String, e.g. "Section A", "Section B", "Section C") and `section_index` (Integer, e.g. 0, 1, 2).
+
+================================================================================
+QUESTION TYPE BLUEPRINTS & JSON STRUCTURE:
+================================================================================
+Each question type must format its `question_data` object strictly according to these blueprints:
+
+1. MULTIPLE CHOICE QUESTION ("mcq"):
+   - `question_data`: {
+       "options": ["Option A text", "Option B text", "Option C text", "Option D text"],
+       "correct_answer": "Option A text" // Exact text of the correct option
+     }
+
+2. THEORY / SUBJECTIVE ("theory"):
+   - `question_data`: {
+       "correct_answer": "Comprehensive model answer, key derivation steps, and final value/expression."
+     }
+
+3. TRUE / FALSE ("tof"):
+   - `question_data`: {
+       "correct_answer": "True" // Or "False"
+     }
+
+4. MATCH THE FOLLOWING ("mtf"):
+   - `question_data`: {
+       "left_column": [{"id": "1", "text": "Item 1"}, {"id": "2", "text": "Item 2"}, {"id": "3", "text": "Item 3"}, {"id": "4", "text": "Item 4"}],
+       "right_column": [{"id": "A", "text": "Match A"}, {"id": "B", "text": "Match B"}, {"id": "C", "text": "Match C"}, {"id": "D", "text": "Match D"}],
+       "correct_pairs": [{"left_id": "1", "right_id": "A"}, {"left_id": "2", "right_id": "B"}, {"left_id": "3", "right_id": "C"}, {"left_id": "4", "right_id": "D"}],
+       "options": ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-C, 2-D, 3-A, 4-B", "1-D, 2-C, 3-B, 4-A"],
+       "correct_answer": "1-A, 2-B, 3-C, 4-D"
+     }
+
+================================================================================
+STRUCTURED EXPLANATION SCHEMA:
+================================================================================
+Every question MUST include an `explanation` object with:
+- `summary`: High-level summary of the solution logic.
+- `definition`: Key physical/chemical definitions, theorems, or laws applied.
+- `steps`: Array of step objects, where each step has:
+  - `step_number` (Integer, 1-indexed)
+  - `title` (String, e.g. "Identify Key Governing Equation")
+  - `text` (String, complete mathematical derivation or logical argument with LaTeX)
+- `common_mistake`: Specific misconception explanation (why wrong options/traps fail).
+
+================================================================================
+OUTPUT FORMAT (STRICT JSON ARRAY ONLY):
+================================================================================
+Return ONLY a valid JSON array of question objects. Do not include markdown code blocks, backticks, or commentary.
+
+Example MCQ Schema:
+[
+  {
+    "question_text": "A light ray enters a denser medium... what is the critical angle \\( \\theta_c \\)?",
+    "question_type": "mcq",
+    "section_label": "Section B",
+    "section_index": 1,
+    "question_data": {
+      "options": [
+        "\\( \\sin^{-1}(n_2 / n_1) \\)",
+        "\\( \\sin^{-1}(n_1 / n_2) \\)",
+        "\\( \\cos^{-1}(n_2 / n_1) \\)",
+        "\\( \\tan^{-1}(n_2 / n_1) \\)"
+      ],
+      "correct_answer": "\\( \\sin^{-1}(n_2 / n_1) \\)"
+    },
+    "correct_answer": "A",
+    "explanation": {
+      "summary": "Applying Snell's Law at the boundary gives the critical angle when the angle of refraction is 90 degrees.",
+      "definition": "Total internal reflection occurs when angle of incidence exceeds the critical angle.",
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Apply Snell's Law",
+          "text": "By Snell's Law, \\( n_1 \\sin(\\theta_c) = n_2 \\sin(90^\\circ) \\)."
+        },
+        {
+          "step_number": 2,
+          "title": "Solve for Critical Angle",
+          "text": "Since \\( \\sin(90^\\circ) = 1 \\), we have \\( \\sin(\\theta_c) = \\frac{n_2}{n_1} \\implies \\theta_c = \\sin^{-1}\\left(\\frac{n_2}{n_1}\\right) \\)."
+        }
+      ],
+      "common_mistake": "Inverting the refractive indices (using n1/n2 instead of n2/n1) which is invalid since the argument of arcsin cannot exceed 1."
+    },
+    "required_keywords": [
+      "snell_law",
+      "critical_angle",
+      "total_internal_reflection",
+      "refractive_index"
+    ],
+    "difficulty_level": 3
+  }
+]
+"""
+
+
+def clean_json_text(text: str) -> str:
+    """Strips markdown code fences and cleans whitespace."""
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\n?", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\n?```$", "", text)
+    return text.strip()
+
+
+def generate_questions(
+    subtopic_id: str,
+    topic_name: str = "",
+    subtopic_name: str = "",
+    cache_ids: Optional[List[str]] = None,
+    direct_sources: Optional[List[Dict[str, Any]]] = None,
+    num_questions: int = 5,
+    question_type: str = "mcq",
+    difficulty_level: int = 3,
+    section_label: Optional[str] = None,
+    section_index: Optional[int] = None,
+    model_name: str = DEFAULT_GENERATION_MODEL,
+    api_key: Optional[str] = None,
+    session_id: Optional[str] = None,
+    auto_stage_supabase: bool = False
+) -> List[Dict[str, Any]]:
+    """
+    Generates original questions supporting mcq, theory, tof, and mtf types with prompt context caching,
+    3-Tier Source rules, diagnostic keyword tagging, and adaptive section mapping.
+
+    Returns a list of structured question dictionaries ready for verification and staging.
+    """
+    import json_repair
+
+    client = get_meta_client(api_key)
+
+    # Determine default section_label and section_index if not supplied
+    if not section_label:
+        if question_type == "theory":
+            section_label = "Section A"
+        elif question_type == "mcq":
+            section_label = "Section B"
+        elif question_type == "tof":
+            section_label = "Section C"
+        elif question_type == "mtf":
+            section_label = "Section D"
+        else:
+            section_label = "Section A"
+
+    if section_index is None:
+        if question_type == "theory":
+            section_index = 0
+        elif question_type == "mcq":
+            section_index = 1
+        elif question_type == "tof":
+            section_index = 2
+        elif question_type == "mtf":
+            section_index = 3
+        else:
+            section_index = 0
+
+    # Resolve context from Cache IDs or direct sources
+    all_cache_ids = list(cache_ids or [])
+    if direct_sources:
+        for s in direct_sources:
+            cid = MetaCacheManager.upload_and_cache_source(
+                url_or_path=s.get("url", s.get("reference", "")),
+                source_type=s.get("type", TIER_TEXTBOOK),
+                title=s.get("title", ""),
+                content_override=s.get("content")
+            )
+            all_cache_ids.append(cid)
+
+    source_context, sources_metadata = MetaCacheManager.build_cached_context(all_cache_ids)
+
+    # Build User Prompt
+    user_prompt_lines = [
+        f"Generate {num_questions} original, high-quality {question_type.upper()} question(s) adhering to the strict blueprint for '{question_type}':",
+        f"- Target Topic: {topic_name or 'General STEM'}",
+        f"- Target Subtopic: {subtopic_name or 'Subtopic'}",
+        f"- Subtopic ID: {subtopic_id}",
+        f"- Target Section Label: {section_label}",
+        f"- Target Section Index: {section_index}",
+        f"- Target Difficulty Level: {difficulty_level} (Scale 1-5)",
+        f"- Target Question Type: {question_type}",
+        "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
+        source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
+        "\nIMPORTANT REQUIREMENTS:",
+        f"1. Set section_label = '{section_label}' and section_index = {section_index} for each question.",
+        "2. Ensure question_data is strictly structured according to the question_type blueprint.",
+        "3. Provide required_keywords array (2-6 micro-concepts).",
+        "4. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
+    ]
+    user_prompt = "\n".join(user_prompt_lines)
+
+    system_prompt = build_generation_system_prompt()
+
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt}
+    ]
+
+    print(f"[LLM Generation] Calling Meta API model '{model_name}' for {num_questions} {question_type} questions in {section_label}...")
+
+    # Attempt primary model with fallback
+    response = None
+    used_model = model_name
+    try:
+        response = client.chat.completions.create(
+            model=model_name,
+            messages=messages,
+            temperature=0.7
+        )
+    except Exception as e:
+        print(f"[LLM Generation] Primary model '{model_name}' failed: {e}. Trying fallback '{FALLBACK_GENERATION_MODEL}'...")
+        used_model = FALLBACK_GENERATION_MODEL
+        response = client.chat.completions.create(
+            model=FALLBACK_GENERATION_MODEL,
+            messages=messages,
+            temperature=0.7
+        )
+
+    # Log token usage
+    log_token_usage(
+        action=f"Question Generation ({topic_name or 'STEM'}) - {question_type}",
+        model_name=used_model,
+        items_count=num_questions,
+        response_obj=response
+    )
+
+    raw_text = response.choices[0].message.content or ""
+    cleaned = clean_json_text(raw_text)
+
+    parsed = None
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        try:
+            parsed = json_repair.repair_json(cleaned, return_objects=True)
+        except Exception as e:
+            print(f"[LLM Generation] JSON repair failed: {e}")
+
+    raw_list = []
+    if isinstance(parsed, list):
+        raw_list = [q for q in parsed if isinstance(q, dict)]
+    elif isinstance(parsed, dict):
+        if "questions" in parsed and isinstance(parsed["questions"], list):
+            raw_list = [q for q in parsed["questions"] if isinstance(q, dict)]
+        else:
+            raw_list = [parsed]
+
+    # Post-process and standardize question records
+    final_questions = []
+    for idx, item in enumerate(raw_list):
+        q_text = item.get("question_text", "")
+        if not q_text:
+            continue
+
+        q_type = item.get("question_type", question_type)
+        q_section_label = item.get("section_label") or section_label
+        q_section_index = item.get("section_index") if item.get("section_index") is not None else section_index
+        req_kw = item.get("required_keywords", [])
+        diff = int(item.get("difficulty_level", difficulty_level))
+        
+        raw_q_data = item.get("question_data") or {}
+        c_ans = str(item.get("correct_answer") or raw_q_data.get("correct_answer", ""))
+        expl = item.get("explanation", {})
+
+        # Standardize question_data by question type
+        standard_q_data = {}
+        standard_options = []
+
+        if q_type == "mcq":
+            opts = raw_q_data.get("options") or item.get("options", [])
+            options_text_list = []
+            if isinstance(opts, list):
+                for opt_idx, opt in enumerate(opts):
+                    if isinstance(opt, dict):
+                        lbl = opt.get("label", chr(65 + opt_idx))
+                        txt = opt.get("text", "")
+                        standard_options.append({"label": lbl, "text": txt})
+                        options_text_list.append(txt)
+                    elif isinstance(opt, str):
+                        standard_options.append({"label": chr(65 + opt_idx), "text": opt})
+                        options_text_list.append(opt)
+            
+            # Resolve correct answer text for question_data
+            correct_opt_text = raw_q_data.get("correct_answer") or c_ans
+            # If c_ans is a label like 'A', find matching option text
+            if len(c_ans.strip()) == 1 and c_ans.strip().upper() in ["A", "B", "C", "D"]:
+                label_idx = ord(c_ans.strip().upper()) - 65
+                if label_idx < len(options_text_list):
+                    correct_opt_text = options_text_list[label_idx]
+
+            standard_q_data = {
+                "options": options_text_list,
+                "correct_answer": correct_opt_text
+            }
+
+        elif q_type == "tof":
+            standard_q_data = {
+                "correct_answer": raw_q_data.get("correct_answer") or c_ans
+            }
+
+        elif q_type == "mtf":
+            standard_q_data = {
+                "left_column": raw_q_data.get("left_column", []),
+                "right_column": raw_q_data.get("right_column", []),
+                "correct_pairs": raw_q_data.get("correct_pairs", []),
+                "options": raw_q_data.get("options", []),
+                "correct_answer": raw_q_data.get("correct_answer") or c_ans
+            }
+
+        else: # theory / subjective
+            standard_q_data = {
+                "correct_answer": raw_q_data.get("correct_answer") or c_ans
+            }
+
+        # Standardize explanation structure with step objects
+        expl_obj = {
+            "summary": "",
+            "definition": "",
+            "steps": [],
+            "common_mistake": ""
+        }
+
+        if isinstance(expl, dict):
+            expl_obj["summary"] = expl.get("summary", "")
+            expl_obj["definition"] = expl.get("definition", "")
+            expl_obj["common_mistake"] = expl.get("common_mistake", "")
+            raw_steps = expl.get("steps", [])
+            formatted_steps = []
+            if isinstance(raw_steps, list):
+                for s_idx, step_item in enumerate(raw_steps):
+                    if isinstance(step_item, dict):
+                        formatted_steps.append({
+                            "step_number": int(step_item.get("step_number", s_idx + 1)),
+                            "title": step_item.get("title", f"Step {s_idx + 1}"),
+                            "text": step_item.get("text", "")
+                        })
+                    elif isinstance(step_item, str):
+                        formatted_steps.append({
+                            "step_number": s_idx + 1,
+                            "title": f"Step {s_idx + 1}",
+                            "text": step_item
+                        })
+            expl_obj["steps"] = formatted_steps
+
+        elif isinstance(expl, str):
+            expl_obj["summary"] = expl
+            expl_obj["steps"] = [{"step_number": 1, "title": "Solution", "text": expl}]
+
+        q_obj = {
+            "question_number": str(idx + 1),
+            "question_text": q_text,
+            "question_type": q_type,
+            "section_label": q_section_label,
+            "section_index": int(q_section_index),
+            "question_data": standard_q_data,
+            "options": standard_options,
+            "correct_answer": c_ans,
+            "answer_key": c_ans,
+            "explanation": expl_obj,
+            "required_keywords": req_kw,
+            "subtopic_id": subtopic_id,
+            "difficulty_level": diff,
+            "subject": topic_name or "General",
+            "session_id": session_id,
+            "is_ai_generated": True,
+            "verified": None,
+            "verification_data": {
+                "remarks": None,
+                "regeneration_attempts": 0,
+                "needs_human_review": False,
+                "history": []
+            },
+            "sources": sources_metadata
+        }
+
+        # Optional auto-staging to Supabase
+        if auto_stage_supabase and session_id:
+            try:
+                from backend.services.supabase_service import save_staged_question
+                save_staged_question(
+                    session_id=session_id,
+                    question_data=q_obj,
+                    question_number=str(idx + 1),
+                    verified=None,
+                    verification_data=q_obj["verification_data"],
+                    sources=sources_metadata
+                )
+            except Exception as e:
+                print(f"[LLM Generation] Auto-stage to Supabase failed: {e}")
+
+        final_questions.append(q_obj)
+
+    print(f"[LLM Generation] Successfully generated {len(final_questions)} questions ({question_type}) for {section_label}.")
+    return final_questions
