@@ -14,7 +14,7 @@ from backend.services.verification_batch_service import (
     process_corrections,
     DEFAULT_VERIFIER_MODEL
 )
-from backend.services.supabase_service import get_supabase_client
+from backend.services.supabase_service import get_supabase_client, update_staged_question, get_chapter_taxonomy
 
 router = APIRouter(prefix="/api/generation", tags=["Question Generation & Verification Pipeline"])
 
@@ -23,7 +23,8 @@ router = APIRouter(prefix="/api/generation", tags=["Question Generation & Verifi
 # ==============================================================================
 
 class GenerateQuestionsRequest(BaseModel):
-    subtopic_id: str = Field(..., description="Target subtopic ID / UUID")
+    chapter_id: Optional[str] = Field(None, description="Target chapter ID / UUID for chapter-level generation")
+    subtopic_id: Optional[str] = Field(None, description="Target subtopic ID / UUID")
     topic_name: Optional[str] = Field("", description="Main chapter or topic name")
     subtopic_name: Optional[str] = Field("", description="Target subtopic name")
     num_questions: Optional[int] = Field(5, ge=1, le=50, description="Number of questions to generate")
@@ -44,6 +45,20 @@ class ProcessCorrectionsRequest(BaseModel):
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for corrections")
     meta_api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
+class UpdateStagedQuestionRequest(BaseModel):
+    question_text: Optional[str] = None
+    question_type: Optional[str] = None
+    question_number: Optional[str] = None
+    options: Optional[List[Dict[str, Any]]] = None
+    answer_key: Optional[str] = None
+    explanation: Optional[Any] = None
+    subtopic_id: Optional[str] = None
+    sources: Optional[List[Dict[str, Any]]] = None
+    verified: Optional[bool] = None
+    approve: Optional[bool] = False
+    review_notes: Optional[str] = None
+
+
 # ==============================================================================
 # 1. INITIAL GENERATION TRIGGER
 # ==============================================================================
@@ -52,15 +67,44 @@ class ProcessCorrectionsRequest(BaseModel):
 async def api_generate_questions(payload: GenerateQuestionsRequest):
     """
     Triggers question generation using Meta's Model API with 3-Tier Source caching,
-    strict question type blueprints, diagnostic keywords, and automatic staging in Supabase.
+    strict question type blueprints, dynamic subtopic mapping, diagnostic keywords, and automatic staging in Supabase.
     """
+    if not payload.chapter_id and not payload.subtopic_id and not payload.subtopic_name:
+        raise HTTPException(status_code=400, detail="Either chapter_id or subtopic_id (or subtopic_name) must be provided.")
+
     session_id = payload.session_id or f"gen_session_{uuid.uuid4().hex[:10]}"
+
+    available_subtopics = None
+    subtopic_id = payload.subtopic_id
+
+    # If chapter_id is provided and no specific subtopic_id or custom subtopic, fetch chapter's subtopic taxonomy
+    if payload.chapter_id and (not subtopic_id or subtopic_id.startswith("custom_")):
+        try:
+            taxonomy_data = get_chapter_taxonomy(payload.chapter_id)
+            if taxonomy_data:
+                subtopics_list = []
+                for topic in taxonomy_data:
+                    top_name = topic.get("name", "")
+                    for sub in topic.get("subtopics", []) or []:
+                        s_id = sub.get("id")
+                        s_name = sub.get("name")
+                        if s_id and s_name:
+                            full_name = f"{top_name} - {s_name}" if top_name else s_name
+                            subtopics_list.append({"id": str(s_id), "name": full_name})
+                if subtopics_list:
+                    available_subtopics = subtopics_list
+                    if not subtopic_id:
+                        subtopic_id = available_subtopics[0]["id"]
+        except Exception as e:
+            print(f"[Generation Router] Warning: Could not fetch taxonomy for chapter {payload.chapter_id}: {e}")
 
     try:
         questions = generate_questions(
-            subtopic_id=payload.subtopic_id,
+            subtopic_id=subtopic_id or "",
             topic_name=payload.topic_name or "",
             subtopic_name=payload.subtopic_name or "",
+            chapter_id=payload.chapter_id,
+            available_subtopics=available_subtopics,
             direct_sources=payload.sources,
             num_questions=payload.num_questions or 5,
             question_type=payload.question_type or "mcq",
@@ -194,3 +238,93 @@ async def api_get_manual_review_queue():
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to fetch manual review queue: {str(e)}")
+
+
+@router.put("/staged-questions/{staged_id}")
+async def api_update_staged_question(staged_id: str, payload: UpdateStagedQuestionRequest):
+    """
+    Updates a question in Supabase staged_questions. If approve is True, marks verified = True,
+    sets needs_human_review = False, and logs human review resolution in history.
+    """
+    # Validate UUID format
+    try:
+        uuid.UUID(str(staged_id))
+    except (ValueError, AttributeError, TypeError):
+        raise HTTPException(status_code=404, detail="Staged question not found.")
+
+    try:
+        from datetime import datetime
+        client_sb = get_supabase_client()
+        res = client_sb.table("staged_questions").select("*").eq("id", staged_id).execute()
+        if not res.data:
+            raise HTTPException(status_code=404, detail="Staged question not found.")
+
+        row = res.data[0]
+        q_data = row.get("question_data") or {}
+        v_data = row.get("verification_data") or {
+            "remarks": None,
+            "regeneration_attempts": 0,
+            "needs_human_review": False,
+            "history": []
+        }
+
+        # Update question_data fields if supplied
+        if payload.question_text is not None:
+            q_data["question_text"] = payload.question_text
+        if payload.question_type is not None:
+            q_data["question_type"] = payload.question_type
+        if payload.question_number is not None:
+            q_data["question_number"] = payload.question_number
+        if payload.options is not None:
+            q_data["options"] = payload.options
+        if payload.answer_key is not None:
+            q_data["answer_key"] = payload.answer_key
+            q_data["correct_answer"] = payload.answer_key
+        if payload.explanation is not None:
+            q_data["explanation"] = payload.explanation
+        if payload.subtopic_id is not None:
+            q_data["subtopic_id"] = payload.subtopic_id
+
+        verified = payload.verified
+        if payload.approve:
+            verified = True
+            v_data["needs_human_review"] = False
+            v_data["remarks"] = payload.review_notes or "Manually approved by human reviewer."
+            history = v_data.get("history") or []
+            history.append({
+                "attempt": len(history) + 1,
+                "timestamp": datetime.utcnow().isoformat(),
+                "verdict": "approved_by_human",
+                "remarks": v_data["remarks"]
+            })
+            v_data["history"] = history
+
+        success = update_staged_question(
+            staged_id=staged_id,
+            question_data=q_data,
+            question_number=payload.question_number or row.get("question_number"),
+            verified=verified if verified is not None else row.get("verified"),
+            verification_data=v_data,
+            sources=payload.sources or row.get("sources")
+        )
+
+        if not success:
+            raise HTTPException(status_code=500, detail="Failed to update staged question in database.")
+
+        return {
+            "status": "success",
+            "message": "Question updated successfully.",
+            "question": {
+                "id": staged_id,
+                "question_data": q_data,
+                "verified": verified,
+                "verification_data": v_data
+            }
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to update staged question: {str(e)}")
+

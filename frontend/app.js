@@ -49,6 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initModal();
     initThemeToggle();
     loadDbQuestions();
+    initGenerationStudio();
+    initReviewFilterEvents();
+    initHeaderBatchPoller();
+    loadManualReviewQueue();
 
     const refreshBtn = document.getElementById('refresh-analytics-btn');
     if (refreshBtn) refreshBtn.addEventListener('click', loadAnalytics);
@@ -102,8 +106,9 @@ function initNavigation() {
     const pageSubtitle = document.getElementById('page-subtitle');
 
     const titles = {
+        'generate-tab': { title: 'AI Question Generation Studio', subtitle: 'Synthesize original NEET/JEE questions with 3-Tier Source caching & adaptive blueprints' },
         'wizard-tab': { title: 'Extraction Wizard', subtitle: 'Human-in-the-Loop guided extraction for maximum accuracy' },
-        'review-tab': { title: 'Review & Beautify', subtitle: 'Verify LaTeX math rendering, check cropped figures, and format questions' },
+        'review-tab': { title: 'Review & Verification', subtitle: 'Verify LaTeX math rendering, check verifier feedback, and approve questions' },
         'db-tab': { title: 'Database Explorer', subtitle: 'View, search, edit, and export saved questions stored in SQLite' },
         'analytics-tab': { title: 'Analytics Dashboard', subtitle: 'Track token usage, model performance, and API call history' }
     };
@@ -114,11 +119,14 @@ function initNavigation() {
             navBtns.forEach(b => b.classList.remove('active'));
             tabContents.forEach(c => c.classList.remove('active'));
             btn.classList.add('active');
-            document.getElementById(targetTab).classList.add('active');
+            const targetContent = document.getElementById(targetTab);
+            if (targetContent) targetContent.classList.add('active');
             if (titles[targetTab]) {
                 pageTitle.textContent = titles[targetTab].title;
                 pageSubtitle.textContent = titles[targetTab].subtitle;
             }
+            if (targetTab === 'generate-tab') initGenerationStudio();
+            if (targetTab === 'review-tab') loadManualReviewQueue();
             if (targetTab === 'db-tab') loadDbQuestions();
             if (targetTab === 'analytics-tab') loadAnalytics();
         });
@@ -1847,26 +1855,55 @@ function goToStep(step) {
 }
 
 // ================================================
-// REVIEW TAB (kept for compatibility)
+// REVIEW TAB & VERIFICATION CONTROLLER
 // ================================================
+let currentReviewFilter = 'all';
+
 function renderReviewQuestions(questions, paperTitle) {
     const container = document.getElementById('questions-list-container');
-    document.getElementById('paper-review-title').textContent = paperTitle || 'Exam Paper';
-    document.getElementById('extracted-count-tag').textContent = `${questions.length} Questions`;
+    if (!container) return;
+    
+    const titleEl = document.getElementById('paper-review-title');
+    if (titleEl) titleEl.textContent = paperTitle || 'Review Workspace';
+
+    const allList = questions || [];
+    const allCount = allList.length;
+    const reviewCount = allList.filter(q => q.verification_data?.needs_human_review === true || q.verified === false).length;
+    const verifiedCount = allList.filter(q => q.verified === true).length;
+
+    const filterAllCountEl = document.getElementById('filter-all-count');
+    if (filterAllCountEl) filterAllCountEl.textContent = allCount;
+    const filterReviewCountEl = document.getElementById('filter-review-count');
+    if (filterReviewCountEl) filterReviewCountEl.textContent = reviewCount;
+    const filterVerifiedCountEl = document.getElementById('filter-verified-count');
+    if (filterVerifiedCountEl) filterVerifiedCountEl.textContent = verifiedCount;
+
+    let filtered = allList;
+    if (currentReviewFilter === 'needs_review') {
+        filtered = allList.filter(q => q.verification_data?.needs_human_review === true || q.verified === false);
+    } else if (currentReviewFilter === 'verified') {
+        filtered = allList.filter(q => q.verified === true);
+    }
+
+    const countTag = document.getElementById('extracted-count-tag');
+    if (countTag) countTag.textContent = `${filtered.length} of ${allCount} Questions`;
     container.innerHTML = '';
 
-    if (!questions || questions.length === 0) {
-        container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><h3>No Questions</h3><p>Complete the Extraction Wizard first.</p></div>`;
+    if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><h3>No Questions Match</h3><p>No questions found under filter "${currentReviewFilter}".</p></div>`;
         return;
     }
 
-    questions.forEach((q, idx) => {
-        container.appendChild(createQuestionCardHTML(q, idx, false));
+    filtered.forEach((q, idx) => {
+        const origIdx = allList.indexOf(q);
+        container.appendChild(createQuestionCardHTML(q, origIdx >= 0 ? origIdx : idx, false));
     });
 
     const badge = document.getElementById('review-badge');
-    badge.textContent = questions.length;
-    badge.style.display = 'inline-block';
+    if (badge) {
+        badge.textContent = allCount;
+        badge.style.display = allCount > 0 ? 'inline-block' : 'none';
+    }
 
     renderMathExpressions();
 }
@@ -1875,9 +1912,75 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     const card = document.createElement('div');
     card.className = 'mcq-card';
 
-    const typeLabels = { mcq:'MCQ', tof:'True/False', mtf:'Match Following', subjective:'Subjective' };
+    const typeLabels = { mcq:'MCQ', tof:'True/False', mtf:'Match Following', theory:'Theory/Subjective', subjective:'Subjective' };
     const qTypeStr = (q.question_type || 'mcq').toLowerCase();
     const typeBadge = `<span class="pill pill-type pill-${qTypeStr}">${typeLabels[qTypeStr] || 'MCQ'}</span>`;
+
+    // Verification Status Badge
+    let verificationBadgeHTML = '';
+    const vdata = q.verification_data || {};
+    const isVerified = q.verified === true || q.verified === 'true';
+    const needsReview = vdata.needs_human_review === true || vdata.needs_human_review === 'true';
+    const isFailed = q.verified === false || q.verified === 'false';
+
+    if (isVerified) {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-circle-check"></i> Verified Valid</span>`;
+    } else if (needsReview || isFailed) {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-triangle-exclamation"></i> Needs Review</span>`;
+    } else if (q.verification_batch_id) {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(6, 182, 212, 0.15); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-clock"></i> In Verification Batch</span>`;
+    }
+
+    // Verifier Remarks Alert Banner
+    let verificationBannerHTML = '';
+    if ((needsReview || isFailed) && vdata.remarks) {
+        verificationBannerHTML = `
+            <div class="verification-alert-banner banner-danger">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-robot"></i> Gemini Verifier Remarks:
+                    </span>
+                    <span style="font-size: 10px; opacity: 0.85;">Attempts: ${vdata.regeneration_attempts || 0}</span>
+                </div>
+                <div style="font-size: 11px; white-space: pre-wrap; margin-top: 3px;">${escapeHTML(vdata.remarks)}</div>
+            </div>
+        `;
+    }
+
+    // Verification History Accordion
+    let verificationHistoryHTML = '';
+    if (vdata.history && vdata.history.length > 0) {
+        let historyItems = '';
+        vdata.history.forEach((h, hIdx) => {
+            const hVerdict = h.verdict || 'failed';
+            const isApprove = hVerdict === 'approved_by_human' || hVerdict === 'verified_true' || h.verified === true;
+            const color = isApprove ? '#10B981' : '#EF4444';
+            const icon = isApprove ? 'fa-circle-check' : 'fa-circle-xmark';
+            const dateStr = h.timestamp ? new Date(h.timestamp).toLocaleTimeString() : `Attempt #${h.attempt || (hIdx+1)}`;
+
+            historyItems += `
+                <div class="history-step-item">
+                    <div class="history-step-header" style="color: ${color};">
+                        <span><i class="fa-solid ${icon}"></i> ${escapeHTML(hVerdict.toUpperCase())}</span>
+                        <span style="color: var(--text-muted); font-size: 10px;">${dateStr}</span>
+                    </div>
+                    ${h.remarks ? `<div class="history-step-remarks">${escapeHTML(h.remarks)}</div>` : ''}
+                    ${h.scratchpad_excerpt ? `<div style="font-size: 9px; color: var(--text-muted); margin-top: 2px; font-style: italic;">Scratchpad: ${escapeHTML(h.scratchpad_excerpt)}</div>` : ''}
+                </div>
+            `;
+        });
+
+        verificationHistoryHTML = `
+            <details class="verification-history-details">
+                <summary class="verification-history-summary">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Attempt History (${vdata.history.length})
+                </summary>
+                <div class="history-timeline">
+                    ${historyItems}
+                </div>
+            </details>
+        `;
+    }
 
     let figureHTML = '';
     if (q.has_figure && q.figure_url) {
@@ -1934,10 +2037,15 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         }
     }
 
+    const quickApproveBtnHTML = (!isDbCard && (needsReview || isFailed || !isVerified))
+        ? `<button class="icon-btn approve-q-btn" data-index="${idx}" title="Approve & Mark Verified" style="color: #10B981;"><i class="fa-solid fa-circle-check"></i></button>`
+        : '';
+
     const actionsHTML = isDbCard
         ? `<button class="icon-btn edit-db-q-btn" data-index="${idx}" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
            <button class="icon-btn delete-db-q-btn" data-id="${q.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>`
-        : `<button class="icon-btn edit-q-btn" data-index="${idx}" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+        : `${quickApproveBtnHTML}
+           <button class="icon-btn edit-q-btn" data-index="${idx}" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
            <button class="icon-btn remove-review-q-btn" data-index="${idx}" title="Remove"><i class="fa-solid fa-xmark"></i></button>`;
 
     let boundaryBadgeHTML = '';
@@ -1953,9 +2061,10 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
 
     card.innerHTML = `
         <div class="mcq-header">
-            <div style="display:flex; gap:8px; align-items:center;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap: wrap;">
                 <div class="q-badge">Question ${q.question_number || (idx+1)}</div>
                 ${typeBadge}
+                ${verificationBadgeHTML}
                 ${boundaryBadgeHTML}
                 ${exportBadgeHTML}
             </div>
@@ -1964,10 +2073,13 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         </div>
         <div class="q-stem">${escapeHTML(q.question_text)}</div>
         ${figureHTML}${optionsHTML}${explanationHTML}
+        ${verificationBannerHTML}
+        ${verificationHistoryHTML}
         ${exportErrorHTML}
     `;
 
     if (!isDbCard) {
+        card.querySelector('.approve-q-btn')?.addEventListener('click', () => quickApproveQuestion(idx));
         card.querySelector('.edit-q-btn')?.addEventListener('click', () => openEditModal(idx));
         card.querySelector('.remove-review-q-btn')?.addEventListener('click', () => {
             if (!confirm('Are you sure you want to remove this question?')) return;
@@ -1975,7 +2087,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
             if (wizard && wizard.allCollectedQuestions) {
                 wizard.allCollectedQuestions.splice(idx, 1);
             }
-            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title').textContent);
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
         });
     } else {
         card.querySelector('.edit-db-q-btn')?.addEventListener('click', () => openEditModal(idx, 'db'));
@@ -1985,7 +2097,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
 }
 
 // ================================================
-// MODAL
+// MODAL & APPROVAL CONTROLLER
 // ================================================
 function initModal() {
     const modal = document.getElementById('edit-modal');
@@ -2108,27 +2220,28 @@ function initModal() {
 
         modal.style.display = 'none';
 
-        // Sync change to SQLite backend if the question has an ID
-        if (q.id) {
-            fetch(API_BASE_URL + `/api/questions/${q.id}`, {
+        // Sync change to backend if the question has a staged_id or id
+        const stagedId = q.staged_id || q.id;
+        if (stagedId) {
+            fetch(API_BASE_URL + `/api/generation/staged-questions/${stagedId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(q)
+                body: JSON.stringify({
+                    question_text: q.question_text,
+                    options: q.options,
+                    answer_key: q.answer_key,
+                    explanation: q.explanation,
+                    question_type: q.question_type,
+                    question_number: q.question_number
+                })
             }).then(async res => {
                 if (res.ok) {
-                    console.log(`Question ${q.id} successfully updated in SQLite database.`);
-                    loadDbQuestions();
-                } else {
-                    const data = await res.json();
-                    console.error('Failed to sync question edit to SQLite:', data.detail || 'Unknown error');
+                    showToast(`Question ${q.question_number} updated in Supabase.`, 'success');
                 }
-            }).catch(err => {
-                console.error('SQLite update sync error:', err);
-            });
+            }).catch(err => console.error('Staged update error:', err));
         }
 
         if (source === 'hitl-page') {
-            // Re-render page questions list
             renderPageExtractView(
                 document.getElementById('current-page-img').src,
                 wizard.currentPageQuestions,
@@ -2138,9 +2251,85 @@ function initModal() {
         } else if (source === 'db') {
             renderDbQuestions(savedDbQuestions);
         } else {
-            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title').textContent);
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
         }
     };
+
+    // Save & Approve Action Handler
+    const saveApproveBtn = document.getElementById('save-approve-modal-btn');
+    if (saveApproveBtn) {
+        saveApproveBtn.onclick = async () => {
+            const idx = parseInt(document.getElementById('edit-q-index').value);
+            const source = document.getElementById('edit-q-source').value;
+            const targetList = source === 'hitl-page' ? wizard.currentPageQuestions : (source === 'db' ? savedDbQuestions : currentExtractedQuestions);
+            if (isNaN(idx) || !targetList[idx]) return;
+
+            const q = targetList[idx];
+
+            const explanationVal = document.getElementById('edit-q-explanation').value.trim();
+            if (explanationVal.startsWith('{') && explanationVal.endsWith('}')) {
+                try {
+                    q.explanation = JSON.parse(explanationVal);
+                } catch (e) {
+                    alert(`Invalid JSON in explanation: ${e.message}`);
+                    return;
+                }
+            } else {
+                q.explanation = explanationVal;
+            }
+
+            q.question_number = document.getElementById('edit-q-num').value.trim();
+            q.question_type = document.getElementById('edit-q-type').value;
+            q.question_text = document.getElementById('edit-q-text').value.trim();
+            q.answer_key = document.getElementById('edit-q-key').value;
+
+            const optInputs = document.querySelectorAll('.edit-opt-text');
+            q.options = [];
+            optInputs.forEach(input => {
+                const label = input.getAttribute('data-label');
+                const text = input.value.trim();
+                if (label && text) q.options.push({ label, text });
+            });
+
+            q.verified = true;
+            if (!q.verification_data) q.verification_data = {};
+            q.verification_data.needs_human_review = false;
+            q.verification_data.remarks = 'Manually reviewed and approved.';
+
+            modal.style.display = 'none';
+
+            const stagedId = q.staged_id || q.id;
+            if (stagedId) {
+                try {
+                    const res = await fetch(API_BASE_URL + `/api/generation/staged-questions/${stagedId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            approve: true,
+                            question_text: q.question_text,
+                            options: q.options,
+                            answer_key: q.answer_key,
+                            explanation: q.explanation,
+                            question_type: q.question_type,
+                            question_number: q.question_number,
+                            review_notes: 'Approved via Human Review Modal'
+                        })
+                    });
+                    if (res.ok) {
+                        showToast(`Question ${q.question_number} saved & approved in Supabase!`, 'success');
+                        loadManualReviewQueue();
+                    }
+                } catch (err) {
+                    console.error('Save & Approve sync error:', err);
+                }
+            } else {
+                showToast(`Question ${q.question_number} approved!`, 'success');
+            }
+
+            if (source === 'db') renderDbQuestions(savedDbQuestions);
+            else renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+        };
+    }
 }
 
 function openEditModal(idx, source = 'review') {
@@ -2181,7 +2370,6 @@ function openEditModal(idx, source = 'review') {
     keySelect.innerHTML = '<option value="">None / Unknown</option>';
     
     labelsToUse.forEach(label => {
-        // Add to key dropdown
         const optEl = document.createElement('option');
         optEl.value = label;
         optEl.textContent = label;
@@ -2199,6 +2387,14 @@ function openEditModal(idx, source = 'review') {
     });
     
     document.getElementById('edit-q-key').value = q.answer_key || '';
+
+    // Show Save & Approve button if review needed or staged ID exists
+    const saveApproveBtn = document.getElementById('save-approve-modal-btn');
+    if (saveApproveBtn) {
+        const needsApproval = q.verification_data?.needs_human_review === true || q.verified === false || q.staged_id || q.id;
+        saveApproveBtn.style.display = needsApproval ? 'inline-flex' : 'none';
+    }
+
     document.getElementById('edit-modal').style.display = 'flex';
 }
 
@@ -3733,3 +3929,489 @@ function startBackgroundPolling(sessionId) {
     poll();
     bgPollingInterval = setInterval(poll, 3000);
 }
+
+// ================================================
+// TOAST NOTIFICATIONS HELPER
+// ================================================
+function showToast(message, type = 'info') {
+    const existing = document.querySelector('.toast-notification');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    
+    let icon = '<i class="fa-solid fa-circle-info" style="color: var(--primary);"></i>';
+    if (type === 'success') icon = '<i class="fa-solid fa-circle-check" style="color: #10B981;"></i>';
+    if (type === 'error' || type === 'danger') icon = '<i class="fa-solid fa-triangle-exclamation" style="color: #EF4444;"></i>';
+    if (type === 'warning') icon = '<i class="fa-solid fa-triangle-exclamation" style="color: #F59E0B;"></i>';
+
+    toast.innerHTML = `${icon} <span>${escapeHTML(message)}</span>`;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.transition = 'opacity 0.4s, transform 0.4s';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(20px)';
+        setTimeout(() => toast.remove(), 400);
+    }, 4000);
+}
+
+// ================================================
+// GENERATION STUDIO CONTROLLER
+// ================================================
+let genStudioInitialized = false;
+
+function initGenerationStudio() {
+    if (genStudioInitialized) return;
+    genStudioInitialized = true;
+
+    // Difficulty slider label
+    const diffRange = document.getElementById('gen-difficulty-range');
+    const diffVal = document.getElementById('gen-diff-val');
+    const diffLabels = {
+        '1': '1 (Easy / Direct)',
+        '2': '2 (Easy-Moderate)',
+        '3': '3 (Moderate / NEET Standard)',
+        '4': '4 (Advanced / JEE Main)',
+        '5': '5 (Hard / Olympiad / Multi-Concept)'
+    };
+    if (diffRange && diffVal) {
+        diffRange.addEventListener('input', () => {
+            diffVal.textContent = diffLabels[diffRange.value] || diffRange.value;
+        });
+    }
+
+    // Taxonomy cascading listeners
+    const boardSel = document.getElementById('gen-board-sel');
+    const classSel = document.getElementById('gen-class-sel');
+    const subjectSel = document.getElementById('gen-subject-sel');
+    const chapterSel = document.getElementById('gen-chapter-sel');
+    const topicSel = document.getElementById('gen-topic-sel');
+    const subtopicSel = document.getElementById('gen-subtopic-sel');
+    const customSubtopicInput = document.getElementById('gen-custom-subtopic');
+
+    if (boardSel) boardSel.addEventListener('change', loadGenSubjects);
+    if (classSel) classSel.addEventListener('change', loadGenSubjects);
+    if (subjectSel) subjectSel.addEventListener('change', loadGenChapters);
+    if (chapterSel) chapterSel.addEventListener('change', loadGenTopics);
+    if (topicSel) topicSel.addEventListener('change', loadGenSubtopics);
+    if (subtopicSel) {
+        subtopicSel.addEventListener('change', () => {
+            const selectedText = subtopicSel.options[subtopicSel.selectedIndex]?.text;
+            if (selectedText && subtopicSel.value) {
+                if (customSubtopicInput) customSubtopicInput.value = selectedText;
+            }
+        });
+    }
+
+    // Generation trigger
+    const startBtn = document.getElementById('start-generation-btn');
+    if (startBtn) startBtn.addEventListener('click', handleStartGeneration);
+
+    // Initial load
+    loadGenBoards();
+    loadGenClasses();
+}
+
+async function loadGenBoards() {
+    await fetchSupabaseData('/api/supabase/boards', 'gen-board-sel', 'Select Board / Branch');
+}
+
+async function loadGenClasses() {
+    await fetchSupabaseData('/api/supabase/classes', 'gen-class-sel', 'Select Class');
+}
+
+async function loadGenSubjects() {
+    const boardId = document.getElementById('gen-board-sel')?.value;
+    const classId = document.getElementById('gen-class-sel')?.value;
+    const subjectSel = document.getElementById('gen-subject-sel');
+    if (!subjectSel) return;
+
+    if (!boardId || !classId) {
+        subjectSel.innerHTML = '<option value="">Select Board & Class first</option>';
+        subjectSel.disabled = true;
+        return;
+    }
+    await fetchSupabaseData(`/api/supabase/subjects?board_id=${boardId}&class_id=${classId}`, 'gen-subject-sel', 'Select Subject');
+}
+
+async function loadGenChapters() {
+    const subjectId = document.getElementById('gen-subject-sel')?.value;
+    const chapterSel = document.getElementById('gen-chapter-sel');
+    if (!chapterSel) return;
+
+    if (!subjectId) {
+        chapterSel.innerHTML = '<option value="">Select Subject first</option>';
+        chapterSel.disabled = true;
+        return;
+    }
+    await fetchSupabaseData(`/api/supabase/chapters?subject_id=${subjectId}`, 'gen-chapter-sel', 'Select Chapter');
+}
+
+async function loadGenTopics() {
+    const chapterId = document.getElementById('gen-chapter-sel')?.value;
+    const topicSel = document.getElementById('gen-topic-sel');
+    if (!topicSel) return;
+
+    if (!chapterId) {
+        topicSel.innerHTML = '<option value="">Select Chapter first</option>';
+        topicSel.disabled = true;
+        return;
+    }
+    await fetchSupabaseData(`/api/supabase/topics?chapter_id=${chapterId}`, 'gen-topic-sel', 'Select Topic');
+}
+
+async function loadGenSubtopics() {
+    const topicId = document.getElementById('gen-topic-sel')?.value;
+    const subtopicSel = document.getElementById('gen-subtopic-sel');
+    if (!subtopicSel) return;
+
+    if (!topicId) {
+        subtopicSel.innerHTML = '<option value="">Select Topic first</option>';
+        subtopicSel.disabled = true;
+        return;
+    }
+    await fetchSupabaseData(`/api/supabase/subtopics?topic_id=${topicId}`, 'gen-subtopic-sel', 'Select Subtopic');
+}
+
+async function handleStartGeneration() {
+    const chapterSel = document.getElementById('gen-chapter-sel');
+    const topicSel = document.getElementById('gen-topic-sel');
+    const subtopicSel = document.getElementById('gen-subtopic-sel');
+    const customSubtopicInput = document.getElementById('gen-custom-subtopic');
+    const qtypeSel = document.getElementById('gen-qtype-sel');
+    const sectionSel = document.getElementById('gen-section-sel');
+    const diffRange = document.getElementById('gen-difficulty-range');
+    const numQInput = document.getElementById('gen-num-q');
+    const modelSel = document.getElementById('gen-model-sel');
+
+    const chapterId = chapterSel?.value || null;
+    const subtopicId = (subtopicSel?.value && subtopicSel.value !== "") ? subtopicSel.value : (customSubtopicInput?.value ? `custom_${customSubtopicInput.value.replace(/\s+/g, '_').toLowerCase()}` : null);
+    const subtopicName = customSubtopicInput?.value || (subtopicSel?.options[subtopicSel.selectedIndex]?.text && subtopicSel.value ? subtopicSel.options[subtopicSel.selectedIndex].text : '');
+    const chapterName = chapterSel?.options[chapterSel.selectedIndex]?.text && chapterSel.value ? chapterSel.options[chapterSel.selectedIndex].text : '';
+    const topicName = (topicSel?.options[topicSel.selectedIndex]?.text && topicSel.value) ? topicSel.options[topicSel.selectedIndex].text : (chapterName || 'General');
+
+    if (!chapterId && !subtopicId && !subtopicName) {
+        alert('Please select at least a Chapter or enter a Target Subtopic name.');
+        if (chapterSel && !chapterSel.disabled) chapterSel.focus();
+        else customSubtopicInput?.focus();
+        return;
+    }
+
+    const questionType = qtypeSel?.value || 'mcq';
+    const sectionOption = sectionSel?.options[sectionSel?.selectedIndex];
+    const sectionLabel = sectionOption?.value || 'Section A';
+    const sectionIndex = parseInt(sectionOption?.getAttribute('data-index') || '0', 10);
+    const difficultyLevel = parseInt(diffRange?.value || '3', 10);
+    const numQuestions = parseInt(numQInput?.value || '5', 10);
+    const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
+
+    // 3-Tier Sources
+    const sources = [];
+    const tbTitle = document.getElementById('source-textbook-title')?.value.trim();
+    const tbContent = document.getElementById('source-textbook-content')?.value.trim();
+    if (tbTitle || tbContent) {
+        sources.push({
+            type: 'textbook',
+            title: tbTitle || 'NCERT Textbook Truth',
+            content: tbContent
+        });
+    }
+
+    const pyqTitle = document.getElementById('source-pyq-title')?.value.trim();
+    const pyqContent = document.getElementById('source-pyq-content')?.value.trim();
+    if (pyqTitle || pyqContent) {
+        sources.push({
+            type: 'open_source_qa',
+            title: pyqTitle || 'PYQ Exemplar Reference',
+            content: pyqContent
+        });
+    }
+
+    const privTitle = document.getElementById('source-private-title')?.value.trim();
+    const privContent = document.getElementById('source-private-content')?.value.trim();
+    if (privTitle || privContent) {
+        sources.push({
+            type: 'private_reference',
+            title: privTitle || 'Coaching Pattern Reference',
+            content: privContent
+        });
+    }
+
+    const payload = {
+        chapter_id: chapterId,
+        subtopic_id: subtopicId,
+        topic_name: topicName,
+        subtopic_name: subtopicName,
+        question_type: questionType,
+        section_label: sectionLabel,
+        section_index: sectionIndex,
+        difficulty_level: difficultyLevel,
+        num_questions: numQuestions,
+        model_name: modelName,
+        sources: sources.length > 0 ? sources : null
+    };
+
+    const startBtn = document.getElementById('start-generation-btn');
+    const statusMsg = document.getElementById('gen-status-msg');
+    const statusText = document.getElementById('gen-status-text');
+
+    const origBtnHtml = startBtn.innerHTML;
+    startBtn.disabled = true;
+    startBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating with Meta AI...';
+    if (statusMsg) {
+        statusMsg.style.display = 'block';
+        if (statusText) statusText.textContent = `Prompting Meta model for ${numQuestions} ${questionType.toUpperCase()} questions...`;
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const generatedQuestions = data.questions || [];
+            showToast(`Successfully generated ${generatedQuestions.length} questions and auto-staged in Supabase!`, 'success');
+
+            // Set global review questions
+            currentExtractedQuestions = generatedQuestions;
+            if (wizard) wizard.allCollectedQuestions = [...generatedQuestions];
+
+            // Switch to review tab
+            const reviewNavBtn = document.querySelector('.nav-btn[data-tab="review-tab"]');
+            if (reviewNavBtn) reviewNavBtn.click();
+            renderReviewQuestions(currentExtractedQuestions, subtopicName ? `${topicName} - ${subtopicName}` : topicName);
+        } else {
+            alert('Generation failed: ' + (data.detail || 'Unknown server error'));
+            showToast('Generation failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Generation error:', err);
+        alert('Network/API error during generation: ' + err.message);
+        showToast('Error: ' + err.message, 'danger');
+    } finally {
+        startBtn.disabled = false;
+        startBtn.innerHTML = origBtnHtml;
+        if (statusMsg) statusMsg.style.display = 'none';
+    }
+}
+
+// ================================================
+// REVIEW FILTER & QUEUE CONTROLLER
+// ================================================
+function initReviewFilterEvents() {
+    const filterBtns = document.querySelectorAll('.review-filter-group .filter-pill');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentReviewFilter = btn.getAttribute('data-filter') || 'all';
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+        });
+    });
+
+    const fetchQueueBtn = document.getElementById('fetch-manual-queue-btn');
+    if (fetchQueueBtn) {
+        fetchQueueBtn.addEventListener('click', async () => {
+            fetchQueueBtn.disabled = true;
+            fetchQueueBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading...';
+            try {
+                const count = await loadManualReviewQueue(true);
+                showToast(`Loaded ${count} question(s) needing human review from Supabase.`, count > 0 ? 'warning' : 'info');
+                const reviewFilterBtn = document.getElementById('filter-review-btn');
+                if (reviewFilterBtn) reviewFilterBtn.click();
+            } finally {
+                fetchQueueBtn.disabled = false;
+                fetchQueueBtn.innerHTML = '<i class="fa-solid fa-inbox"></i> Fetch Review Queue';
+            }
+        });
+    }
+
+    const submitBatchBtn = document.getElementById('submit-batch-verify-btn');
+    if (submitBatchBtn) {
+        submitBatchBtn.addEventListener('click', handleBatchVerificationSubmit);
+    }
+}
+
+async function loadManualReviewQueue(populateReviewView = false) {
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/manual-review');
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const rawQuestions = data.questions || [];
+            const formattedQueue = rawQuestions.map(r => {
+                const qdata = r.question_data || {};
+                return {
+                    id: r.id,
+                    staged_id: r.id,
+                    question_number: r.question_number || qdata.question_number || '1',
+                    question_text: qdata.question_text || '',
+                    question_type: qdata.question_type || 'mcq',
+                    options: qdata.options || [],
+                    answer_key: qdata.answer_key || qdata.correct_answer || '',
+                    explanation: qdata.explanation || null,
+                    verified: r.verified,
+                    verification_data: r.verification_data || {},
+                    sources: r.sources || [],
+                    session_id: r.session_id,
+                    created_at: r.created_at
+                };
+            });
+
+            const needsReviewBadge = document.getElementById('needs-review-badge');
+            if (needsReviewBadge) {
+                needsReviewBadge.textContent = formattedQueue.length;
+                needsReviewBadge.style.display = formattedQueue.length > 0 ? 'inline-block' : 'none';
+            }
+
+            if (populateReviewView) {
+                currentExtractedQuestions = formattedQueue;
+                renderReviewQuestions(currentExtractedQuestions, 'Manual Review Queue (Supabase)');
+            }
+
+            return formattedQueue.length;
+        }
+    } catch (err) {
+        console.error('Failed to load manual review queue:', err);
+    }
+    return 0;
+}
+
+async function handleBatchVerificationSubmit() {
+    const btn = document.getElementById('submit-batch-verify-btn');
+    const origHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Batch...';
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/submit-batch', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const count = data.question_count || 0;
+            const batchId = data.batch_id || '';
+            showToast(`Submitted ${count} questions to Gemini Batch Verifier! Batch ID: ${batchId.slice(-10)}`, 'success');
+            loadManualReviewQueue();
+        } else {
+            showToast('Batch submission: ' + (data.detail || 'No unverified questions found'), 'info');
+        }
+    } catch (err) {
+        console.error('Batch submission error:', err);
+        showToast('Error: ' + err.message, 'danger');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+    }
+}
+
+// ================================================
+// HEADER BATCH POLLER
+// ================================================
+function initHeaderBatchPoller() {
+    const pollBtn = document.getElementById('check-batch-status-btn');
+    if (!pollBtn) return;
+
+    pollBtn.addEventListener('click', async () => {
+        pollBtn.classList.add('polling');
+        pollBtn.disabled = true;
+        const statusText = document.getElementById('batch-status-text');
+        if (statusText) statusText.textContent = 'Polling Gemini...';
+
+        try {
+            const res = await fetch(API_BASE_URL + '/api/generation/poll-batches');
+            const data = await res.json();
+            if (res.ok && data.status === 'success') {
+                const batchesCount = data.processed_batches_count || 0;
+                let totalUpdated = 0;
+                (data.batches || []).forEach(b => {
+                    totalUpdated += (b.results_count || b.processed_questions_count || 0);
+                });
+
+                if (batchesCount > 0) {
+                    showToast(`Checked ${batchesCount} batch(es). Processed updates for ${totalUpdated} questions.`, 'success');
+                } else {
+                    showToast('Batch status checked: All active verification batches up to date.', 'info');
+                }
+
+                await loadManualReviewQueue();
+                if (typeof loadDbQuestions === 'function') loadDbQuestions();
+                if (currentExtractedQuestions && currentExtractedQuestions.length > 0) {
+                    renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+                }
+            } else {
+                showToast('Poll failed: ' + (data.detail || 'Unknown error'), 'danger');
+            }
+        } catch (err) {
+            console.error('Batch polling error:', err);
+            showToast('Error checking batch status: ' + err.message, 'danger');
+        } finally {
+            pollBtn.classList.remove('polling');
+            pollBtn.disabled = false;
+            if (statusText) statusText.textContent = 'Check Batch Status';
+        }
+    });
+}
+
+// ================================================
+// QUICK APPROVAL HELPER
+// ================================================
+async function quickApproveQuestion(idx) {
+    const q = currentExtractedQuestions[idx];
+    if (!q) return;
+
+    const stagedId = q.staged_id || q.id;
+    if (!stagedId) {
+        q.verified = true;
+        if (!q.verification_data) q.verification_data = {};
+        q.verification_data.needs_human_review = false;
+        q.verification_data.remarks = 'Approved locally by human reviewer.';
+        showToast(`Question ${q.question_number || (idx+1)} approved!`, 'success');
+        renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+        return;
+    }
+
+    try {
+        const payload = {
+            approve: true,
+            question_text: q.question_text,
+            options: q.options,
+            answer_key: q.answer_key,
+            explanation: q.explanation,
+            question_type: q.question_type,
+            review_notes: 'Approved via Quick Action'
+        };
+
+        const res = await fetch(API_BASE_URL + `/api/generation/staged-questions/${stagedId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            q.verified = true;
+            if (data.question?.verification_data) {
+                q.verification_data = data.question.verification_data;
+            } else {
+                if (!q.verification_data) q.verification_data = {};
+                q.verification_data.needs_human_review = false;
+                q.verification_data.remarks = 'Manually approved.';
+            }
+            showToast(`Question ${q.question_number || (idx+1)} approved & verified in Supabase!`, 'success');
+            loadManualReviewQueue();
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+        } else {
+            alert('Approval failed: ' + (data.detail || 'Unknown error'));
+        }
+    } catch (err) {
+        console.error('Approval error:', err);
+        alert('Error approving question: ' + err.message);
+    }
+}
+

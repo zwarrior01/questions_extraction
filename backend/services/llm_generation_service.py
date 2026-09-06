@@ -179,12 +179,32 @@ class MetaCacheManager:
         return ("\n".join(context_parts), source_metadata_list)
 
 
-def build_generation_system_prompt() -> str:
-    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types."""
-    return """You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
+def build_generation_system_prompt(available_subtopics: Optional[List[Dict[str, str]]] = None) -> str:
+    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types with dynamic subtopic auto-mapping."""
+    subtopics_prompt_block = ""
+    if available_subtopics:
+        subtopic_lines = []
+        for s in available_subtopics:
+            subtopic_lines.append(f'- ID: "{s["id"]}" -> Name: "{s["name"]}"')
+        subtopics_str = "\n".join(subtopic_lines)
+
+        subtopics_prompt_block = f"""
+================================================================================
+DYNAMIC SUBTOPIC CLASSIFICATION & AUTO-MAPPING:
+================================================================================
+You are generating questions at the Chapter level across multiple subtopics.
+For EVERY question generated, you MUST evaluate which subtopic it tests and assign the exact matching subtopic ID string to the `subtopic_id` field in the question JSON.
+
+ALLOWED SUBTOPICS LIST (Use the exact ID string as `subtopic_id`):
+{subtopics_str}
+
+Ensure each question object has `subtopic_id` set to one of the above IDs.
+"""
+
+    return f"""You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
 
 You will generate original, conceptually deep, and rigorous questions based on the provided topic, subtopic, question type, and 3-Tier Source references.
-
+{subtopics_prompt_block}
 ================================================================================
 CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
 ================================================================================
@@ -218,29 +238,29 @@ QUESTION TYPE BLUEPRINTS & JSON STRUCTURE:
 Each question type must format its `question_data` object strictly according to these blueprints:
 
 1. MULTIPLE CHOICE QUESTION ("mcq"):
-   - `question_data`: {
+   - `question_data`: {{
        "options": ["Option A text", "Option B text", "Option C text", "Option D text"],
        "correct_answer": "Option A text" // Exact text of the correct option
-     }
+     }}
 
 2. THEORY / SUBJECTIVE ("theory"):
-   - `question_data`: {
+   - `question_data`: {{
        "correct_answer": "Comprehensive model answer, key derivation steps, and final value/expression."
-     }
+     }}
 
 3. TRUE / FALSE ("tof"):
-   - `question_data`: {
+   - `question_data`: {{
        "correct_answer": "True" // Or "False"
-     }
+     }}
 
 4. MATCH THE FOLLOWING ("mtf"):
-   - `question_data`: {
-       "left_column": [{"id": "1", "text": "Item 1"}, {"id": "2", "text": "Item 2"}, {"id": "3", "text": "Item 3"}, {"id": "4", "text": "Item 4"}],
-       "right_column": [{"id": "A", "text": "Match A"}, {"id": "B", "text": "Match B"}, {"id": "C", "text": "Match C"}, {"id": "D", "text": "Match D"}],
-       "correct_pairs": [{"left_id": "1", "right_id": "A"}, {"left_id": "2", "right_id": "B"}, {"left_id": "3", "right_id": "C"}, {"left_id": "4", "right_id": "D"}],
+   - `question_data`: {{
+       "left_column": [{{"id": "1", "text": "Item 1"}}, {{"id": "2", "text": "Item 2"}}, {{"id": "3", "text": "Item 3"}}, {{"id": "4", "text": "Item 4"}}],
+       "right_column": [{{"id": "A", "text": "Match A"}}, {{"id": "B", "text": "Match B"}}, {{"id": "C", "text": "Match C"}}, {{"id": "D", "text": "Match D"}}],
+       "correct_pairs": [{{"left_id": "1", "right_id": "A"}}, {{"left_id": "2", "right_id": "B"}}, {{"left_id": "3", "right_id": "C"}}, {{"left_id": "4", "right_id": "D"}}],
        "options": ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-C, 2-D, 3-A, 4-B", "1-D, 2-C, 3-B, 4-A"],
        "correct_answer": "1-A, 2-B, 3-C, 4-D"
-     }
+     }}
 
 ================================================================================
 STRUCTURED EXPLANATION SCHEMA:
@@ -261,38 +281,39 @@ Return ONLY a valid JSON array of question objects. Do not include markdown code
 
 Example MCQ Schema:
 [
-  {
+  {{
     "question_text": "A light ray enters a denser medium... what is the critical angle \\( \\theta_c \\)?",
     "question_type": "mcq",
+    "subtopic_id": "UUID_OF_MATCHING_SUBTOPIC",
     "section_label": "Section B",
     "section_index": 1,
-    "question_data": {
+    "question_data": {{
       "options": [
-        "\\( \\sin^{-1}(n_2 / n_1) \\)",
-        "\\( \\sin^{-1}(n_1 / n_2) \\)",
-        "\\( \\cos^{-1}(n_2 / n_1) \\)",
-        "\\( \\tan^{-1}(n_2 / n_1) \\)"
+        "\\( \\sin^{{-1}}(n_2 / n_1) \\)",
+        "\\( \\sin^{{-1}}(n_1 / n_2) \\)",
+        "\\( \\cos^{{-1}}(n_2 / n_1) \\)",
+        "\\( \\tan^{{-1}}(n_2 / n_1) \\)"
       ],
-      "correct_answer": "\\( \\sin^{-1}(n_2 / n_1) \\)"
-    },
+      "correct_answer": "\\( \\sin^{{-1}}(n_2 / n_1) \\)"
+    }},
     "correct_answer": "A",
-    "explanation": {
+    "explanation": {{
       "summary": "Applying Snell's Law at the boundary gives the critical angle when the angle of refraction is 90 degrees.",
       "definition": "Total internal reflection occurs when angle of incidence exceeds the critical angle.",
       "steps": [
-        {
+        {{
           "step_number": 1,
           "title": "Apply Snell's Law",
           "text": "By Snell's Law, \\( n_1 \\sin(\\theta_c) = n_2 \\sin(90^\\circ) \\)."
-        },
-        {
+        }},
+        {{
           "step_number": 2,
           "title": "Solve for Critical Angle",
-          "text": "Since \\( \\sin(90^\\circ) = 1 \\), we have \\( \\sin(\\theta_c) = \\frac{n_2}{n_1} \\implies \\theta_c = \\sin^{-1}\\left(\\frac{n_2}{n_1}\\right) \\)."
-        }
+          "text": "Since \\( \\sin(90^\\circ) = 1 \\), we have \\( \\sin(\\theta_c) = \\frac{{n_2}}{{n_1}} \\implies \\theta_c = \\sin^{{-1}}\\left(\\frac{{n_2}}{{n_1}}\\right) \\)."
+        }}
       ],
       "common_mistake": "Inverting the refractive indices (using n1/n2 instead of n2/n1) which is invalid since the argument of arcsin cannot exceed 1."
-    },
+    }},
     "required_keywords": [
       "snell_law",
       "critical_angle",
@@ -300,7 +321,7 @@ Example MCQ Schema:
       "refractive_index"
     ],
     "difficulty_level": 3
-  }
+  }}
 ]
 """
 
@@ -315,9 +336,11 @@ def clean_json_text(text: str) -> str:
 
 
 def generate_questions(
-    subtopic_id: str,
+    subtopic_id: str = "",
     topic_name: str = "",
     subtopic_name: str = "",
+    chapter_id: Optional[str] = None,
+    available_subtopics: Optional[List[Dict[str, str]]] = None,
     cache_ids: Optional[List[str]] = None,
     direct_sources: Optional[List[Dict[str, Any]]] = None,
     num_questions: int = 5,
@@ -332,7 +355,8 @@ def generate_questions(
 ) -> List[Dict[str, Any]]:
     """
     Generates original questions supporting mcq, theory, tof, and mtf types with prompt context caching,
-    3-Tier Source rules, diagnostic keyword tagging, and adaptive section mapping.
+    dynamic subtopic classification across chapter taxonomy, 3-Tier Source rules, diagnostic keyword tagging,
+    and adaptive section mapping.
 
     Returns a list of structured question dictionaries ready for verification and staging.
     """
@@ -379,12 +403,17 @@ def generate_questions(
 
     source_context, sources_metadata = MetaCacheManager.build_cached_context(all_cache_ids)
 
+    # Target subtopic scope display for prompt
+    target_subtopic_display = subtopic_name or "Chapter Subtopics"
+    if available_subtopics and not subtopic_name:
+        target_subtopic_display = f"Auto-classify across Chapter ({len(available_subtopics)} subtopics available)"
+
     # Build User Prompt
     user_prompt_lines = [
         f"Generate {num_questions} original, high-quality {question_type.upper()} question(s) adhering to the strict blueprint for '{question_type}':",
-        f"- Target Topic: {topic_name or 'General STEM'}",
-        f"- Target Subtopic: {subtopic_name or 'Subtopic'}",
-        f"- Subtopic ID: {subtopic_id}",
+        f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
+        f"- Target Subtopic Scope: {target_subtopic_display}",
+        f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
         f"- Target Section Label: {section_label}",
         f"- Target Section Index: {section_index}",
         f"- Target Difficulty Level: {difficulty_level} (Scale 1-5)",
@@ -397,9 +426,12 @@ def generate_questions(
         "3. Provide required_keywords array (2-6 micro-concepts).",
         "4. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
     ]
+    if available_subtopics:
+        user_prompt_lines.append("5. Classify each question and assign the exact matching subtopic_id from the allowed subtopics list in the system prompt.")
+
     user_prompt = "\n".join(user_prompt_lines)
 
-    system_prompt = build_generation_system_prompt()
+    system_prompt = build_generation_system_prompt(available_subtopics=available_subtopics)
 
     messages = [
         {"role": "system", "content": system_prompt},
@@ -556,6 +588,18 @@ def generate_questions(
             expl_obj["summary"] = expl
             expl_obj["steps"] = [{"step_number": 1, "title": "Solution", "text": expl}]
 
+        # Resolve subtopic_id for question from LLM mapping or fallback
+        raw_subtopic_id = str(item.get("subtopic_id") or "").strip()
+        final_subtopic_id = subtopic_id or ""
+        if available_subtopics:
+            valid_ids = {str(s["id"]).strip() for s in available_subtopics}
+            if raw_subtopic_id in valid_ids:
+                final_subtopic_id = raw_subtopic_id
+            elif not final_subtopic_id and available_subtopics:
+                final_subtopic_id = str(available_subtopics[0]["id"])
+        elif raw_subtopic_id:
+            final_subtopic_id = raw_subtopic_id
+
         q_obj = {
             "question_number": str(idx + 1),
             "question_text": q_text,
@@ -568,7 +612,7 @@ def generate_questions(
             "answer_key": c_ans,
             "explanation": expl_obj,
             "required_keywords": req_kw,
-            "subtopic_id": subtopic_id,
+            "subtopic_id": final_subtopic_id,
             "difficulty_level": diff,
             "subject": topic_name or "General",
             "session_id": session_id,

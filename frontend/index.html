@@ -40,14 +40,20 @@
             </div>
 
             <nav class="nav-menu">
-                <button class="nav-btn active" data-tab="wizard-tab">
+                <button class="nav-btn" data-tab="generate-tab">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Generate Questions</span>
+                    <span class="badge" style="background: linear-gradient(135deg, #6366F1, #EC4899); color: white; display: inline-block;">AI</span>
+                </button>
+                <button class="nav-btn active" data-tab="wizard-tab">
+                    <i class="fa-solid fa-file-arrow-up"></i>
                     <span>Extraction Wizard</span>
                 </button>
                 <button class="nav-btn" data-tab="review-tab">
                     <i class="fa-solid fa-list-check"></i>
                     <span>Review &amp; Format</span>
                     <span class="badge" id="review-badge" style="display: none;">0</span>
+                    <span class="badge" id="needs-review-badge" style="display: none; background: #EF4444; color: white;" title="Needs Human Review">0</span>
                 </button>
                 <button class="nav-btn" data-tab="db-tab">
                     <i class="fa-solid fa-database"></i>
@@ -86,15 +92,223 @@
                     <p id="page-subtitle">Human-in-the-Loop guided extraction for maximum accuracy</p>
                 </div>
                 <div class="header-actions">
+                    <button class="btn btn-outline btn-sm header-batch-btn" id="check-batch-status-btn" title="Poll active verification batches from Google GenAI">
+                        <i class="fa-solid fa-arrows-rotate" id="batch-poll-icon"></i>
+                        <span id="batch-status-text">Check Batch Status</span>
+                    </button>
                     <div class="model-badge">
                         <i class="fa-solid fa-microchip"></i>
-                        <span id="active-model-badge">gemini-2.0-flash-lite</span>
+                        <span id="active-model-badge">muse-spark-1.2-contributor</span>
                     </div>
                     <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">
                         <i class="fa-solid fa-moon"></i>
                     </button>
                 </div>
             </header>
+
+            <!-- ======================== -->
+            <!-- TAB 0: GENERATION STUDIO -->
+            <!-- ======================== -->
+            <section id="generate-tab" class="tab-content">
+                <div class="generation-studio-container">
+                    <!-- Top banner card -->
+                    <div class="card glass-card studio-hero-card" style="margin-bottom: 20px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(236, 72, 153, 0.08)); border: 1px solid rgba(99, 102, 241, 0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                            <div>
+                                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--primary);"></i>
+                                    AI Question Generation Studio
+                                </h2>
+                                <p style="color: var(--text-muted); font-size: 13px; margin: 0;">
+                                    Synthesize original NEET/JEE questions with 3-Tier Source context caching, adaptive test blueprints, and diagnostic keywords.
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 11px;">
+                                    <i class="fa-solid fa-microchip"></i> Meta Muse Spark 1.2/1.3
+                                </span>
+                                <span class="pill" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 11px;">
+                                    <i class="fa-solid fa-bolt"></i> Context Cached
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-col" style="gap: 20px; align-items: start;">
+                        <!-- Left Column: Taxonomy & Configuration -->
+                        <div class="card glass-card">
+                            <div class="card-header" style="margin-bottom: 16px;">
+                                <h3><i class="fa-solid fa-sitemap"></i> Taxonomy &amp; Target Setup</h3>
+                            </div>
+
+                            <!-- Board & Class -->
+                            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-board-sel">Branch / Board</label>
+                                    <select id="gen-board-sel"><option value="">Loading boards...</option></select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-class-sel">Class</label>
+                                    <select id="gen-class-sel"><option value="">Loading classes...</option></select>
+                                </div>
+                            </div>
+
+                            <!-- Subject & Chapter -->
+                            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-subject-sel">Subject</label>
+                                    <select id="gen-subject-sel" disabled><option value="">Select Board &amp; Class first</option></select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-chapter-sel">Chapter</label>
+                                    <select id="gen-chapter-sel" disabled><option value="">Select Subject first</option></select>
+                                </div>
+                            </div>
+
+                            <!-- Topic & Subtopic -->
+                            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-topic-sel">Topic <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(Optional)</span></label>
+                                    <select id="gen-topic-sel" disabled><option value="">Select Chapter first</option></select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-subtopic-sel">Subtopic <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(Optional - Auto-mapped)</span></label>
+                                    <select id="gen-subtopic-sel" disabled><option value="">Select Topic first</option></select>
+                                </div>
+                            </div>
+
+                            <!-- Fallback / Custom Subtopic Name Input -->
+                            <div class="form-group" style="margin-bottom: 16px;">
+                                <label for="gen-custom-subtopic" style="display: flex; justify-content: space-between;">
+                                    <span>Target Subtopic Keyword / Override</span>
+                                    <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(Optional / AI Auto-classifies)</span>
+                                </label>
+                                <input type="text" id="gen-custom-subtopic" placeholder="Leave empty for full chapter auto-mapping, or type specific focus">
+                            </div>
+
+                            <div style="height: 1px; background: var(--border-color); margin: 16px 0;"></div>
+
+                            <div class="card-header" style="margin-bottom: 14px;">
+                                <h3><i class="fa-solid fa-sliders"></i> Question Specifications</h3>
+                            </div>
+
+                            <!-- Question Type & Section -->
+                            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-qtype-sel">Question Type</label>
+                                    <select id="gen-qtype-sel">
+                                        <option value="mcq" selected>Multiple Choice (MCQ)</option>
+                                        <option value="theory">Theory / Subjective</option>
+                                        <option value="tof">True / False (TOF)</option>
+                                        <option value="mtf">Match the Following (MTF)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-section-sel">Exam Section</label>
+                                    <select id="gen-section-sel">
+                                        <option value="Section A" data-index="0" selected>Section A (Core / Theory)</option>
+                                        <option value="Section B" data-index="1">Section B (Application / Numerical)</option>
+                                        <option value="Section C" data-index="2">Section C (Advanced / Matching)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Difficulty & Count -->
+                            <div class="form-grid" style="grid-template-columns: 1.2fr 0.8fr; gap: 12px; margin-bottom: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label style="display: flex; justify-content: space-between;">
+                                        <span>Difficulty: <strong id="gen-diff-val" style="color: var(--warning);">3 (Moderate)</strong></span>
+                                    </label>
+                                    <input type="range" id="gen-difficulty-range" min="1" max="5" value="3" step="1" style="width: 100%; cursor: pointer; accent-color: var(--primary);">
+                                    <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 2px;">
+                                        <span>1 (Easy)</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5 (Hard)</span>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-num-q">Count</label>
+                                    <input type="number" id="gen-num-q" min="1" max="25" value="5" style="text-align: center; font-weight: bold;">
+                                </div>
+                            </div>
+
+                            <!-- Model Selector -->
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="gen-model-sel">Generation Model</label>
+                                <select id="gen-model-sel">
+                                    <option value="muse-spark-1.2-contributor" selected>Meta Muse Spark 1.2 Contributor [Recommended]</option>
+                                    <option value="muse-spark-1.3-contributor">Meta Muse Spark 1.3 Contributor</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: 3-Tier Source Strategy Inputs -->
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div class="card glass-card">
+                                <div class="card-header" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                                    <h3><i class="fa-solid fa-layer-group"></i> 3-Tier Source References</h3>
+                                    <span class="pill" style="font-size: 10px; background: rgba(99, 102, 241, 0.15); color: #818CF8;">Multi-Tier Context</span>
+                                </div>
+
+                                <!-- Tier 1: Textbook -->
+                                <div class="source-tier-box tier-textbook" style="margin-bottom: 12px; padding: 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2);">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                                        <label style="font-weight: 600; font-size: 12px; color: #10B981; margin: 0;">
+                                            <i class="fa-solid fa-book-bookmark"></i> Tier 1: Textbook Truth (NCERT)
+                                        </label>
+                                        <span style="font-size: 10px; color: var(--text-muted);">Strict factual basis</span>
+                                    </div>
+                                    <input type="text" id="source-textbook-title" placeholder="Document / Chapter Title (e.g. NCERT Class 12 Physics Chapter 11)" style="margin-bottom: 6px; font-size: 12px;">
+                                    <textarea id="source-textbook-content" rows="2" placeholder="Paste key formulas, definitions, or textbook excerpts here..." style="font-size: 12px;"></textarea>
+                                </div>
+
+                                <!-- Tier 2: Open Source QA -->
+                                <div class="source-tier-box tier-qa" style="margin-bottom: 12px; padding: 12px; border-radius: 8px; background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.2);">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                                        <label style="font-weight: 600; font-size: 12px; color: #06B6D4; margin: 0;">
+                                            <i class="fa-solid fa-graduation-cap"></i> Tier 2: Open Source QA (PYQs / Exemplars)
+                                        </label>
+                                        <span style="font-size: 10px; color: var(--text-muted);">Standard matching</span>
+                                    </div>
+                                    <input type="text" id="source-pyq-title" placeholder="PYQ Reference (e.g. NEET 2023 / JEE Main 2024)" style="margin-bottom: 6px; font-size: 12px;">
+                                    <textarea id="source-pyq-content" rows="2" placeholder="Paste sample question patterns or previous year questions..." style="font-size: 12px;"></textarea>
+                                </div>
+
+                                <!-- Tier 3: Private Coaching Reference -->
+                                <div class="source-tier-box tier-private" style="padding: 12px; border-radius: 8px; background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2);">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+                                        <label style="font-weight: 600; font-size: 12px; color: #F59E0B; margin: 0;">
+                                            <i class="fa-solid fa-shield-halved"></i> Tier 3: Private Coaching Material
+                                        </label>
+                                        <span class="pill" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; font-size: 9px; padding: 1px 5px;">
+                                            Copyright Guard
+                                        </span>
+                                    </div>
+                                    <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 6px 0; line-height: 1.3;">
+                                        Model analyzes cognitive depth &amp; distractor patterns only. Direct copying of text is strictly prohibited.
+                                    </p>
+                                    <input type="text" id="source-private-title" placeholder="Reference Title / Coaching Module" style="margin-bottom: 6px; font-size: 12px;">
+                                    <textarea id="source-private-content" rows="2" placeholder="Paste coaching trick notes or distractor paradigms (analyzed for depth only)..." style="font-size: 12px;"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Generate Action Card -->
+                            <div class="card glass-card" style="padding: 20px; text-align: center;">
+                                <button class="btn btn-primary btn-lg" id="start-generation-btn" style="width: 100%; justify-content: center; font-size: 15px; font-weight: 600; padding: 14px 20px; background: linear-gradient(135deg, var(--primary), #EC4899); box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span>Generate Questions &amp; Auto-Stage</span>
+                                </button>
+                                <div id="gen-status-msg" style="display: none; margin-top: 12px; font-size: 13px; color: var(--text-muted);">
+                                    <i class="fa-solid fa-spinner fa-spin" style="color: var(--primary); margin-right: 6px;"></i>
+                                    <span id="gen-status-text">Synthesizing questions via Meta AI...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- ======================== -->
             <!-- TAB 1: HITL WIZARD      -->
@@ -661,6 +875,31 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Review Filter & Batch Controls Bar -->
+                <div class="card glass-card review-filters-card" style="margin-bottom: 16px; padding: 10px 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div class="review-filter-group" style="display: flex; gap: 8px; align-items: center;">
+                            <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Show:</span>
+                            <button class="filter-pill active" id="filter-all-btn" data-filter="all">All (<span id="filter-all-count">0</span>)</button>
+                            <button class="filter-pill" id="filter-review-btn" data-filter="needs_review" style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444;">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Needs Review (<span id="filter-review-count">0</span>)
+                            </button>
+                            <button class="filter-pill" id="filter-verified-btn" data-filter="verified" style="border-color: rgba(16, 185, 129, 0.4); color: #10B981;">
+                                <i class="fa-solid fa-circle-check"></i> Verified (<span id="filter-verified-count">0</span>)
+                            </button>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <button class="btn btn-outline btn-sm" id="fetch-manual-queue-btn" title="Load questions flagged for human review from Supabase">
+                                <i class="fa-solid fa-inbox"></i> Fetch Review Queue
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="submit-batch-verify-btn" style="border-color: var(--secondary); color: var(--secondary);" title="Submit pending questions to Gemini Batch Verifier">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Batch Verification
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="questions-grid" id="questions-list-container">
                     <div class="empty-state">
                         <i class="fa-solid fa-folder-open"></i>
@@ -971,9 +1210,14 @@
                     <div id="explanation-validation-error" style="color: #ff4d4d; font-size: 11px; margin-top: 4px; display: none;"></div>
                 </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
                 <button class="btn btn-outline" id="cancel-modal-btn">Cancel</button>
-                <button class="btn btn-primary" id="save-modal-btn">Save Changes</button>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-primary" id="save-modal-btn">Save Changes</button>
+                    <button class="btn btn-success" id="save-approve-modal-btn" style="display: none; background: #10B981; border-color: #10B981;">
+                        <i class="fa-solid fa-circle-check"></i> Save &amp; Approve
+                    </button>
+                </div>
             </div>
         </div>
     </div>
