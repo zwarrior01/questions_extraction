@@ -10,6 +10,17 @@ function resolveMediaUrl(url) {
     return url;
 }
 
+// Utility function to escape HTML characters and prevent injection
+function escapeHtml(unsafe) {
+    if (unsafe === null || unsafe === undefined) return '';
+    return String(unsafe)
+         .replace(/&/g, "&amp;")
+         .replace(/</g, "&lt;")
+         .replace(/>/g, "&gt;")
+         .replace(/"/g, "&quot;")
+         .replace(/'/g, "&#039;");
+}
+
 // ================================================
 // GLOBAL STATE
 // ================================================
