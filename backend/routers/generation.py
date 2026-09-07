@@ -9,6 +9,7 @@ from backend.services.llm_generation_service import (
     generate_curriculum_blueprint,
     execute_curriculum_blueprint,
     extract_chapter_taxonomy,
+    auto_fix_questions_bulk,
     DEFAULT_GENERATION_MODEL
 )
 from backend.services.verification_batch_service import (
@@ -86,6 +87,11 @@ class SubmitBatchRequest(BaseModel):
 class ProcessCorrectionsRequest(BaseModel):
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for corrections")
     meta_api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+
+class AutoFixBulkRequest(BaseModel):
+    question_ids: List[str] = Field(..., description="List of staged question UUIDs to auto-fix")
+    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for auto-fix")
+    api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
 class UpdateStagedQuestionRequest(BaseModel):
     question_text: Optional[str] = None
@@ -458,6 +464,33 @@ async def api_process_corrections(payload: Optional[ProcessCorrectionsRequest] =
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to process corrections: {str(e)}")
+
+
+@router.post("/auto-fix-bulk")
+async def api_auto_fix_bulk(payload: AutoFixBulkRequest):
+    """
+    Auto-fixes a list of failed staged questions using Meta AI based on Gemini QA verifier remarks.
+    """
+    if not payload.question_ids:
+        raise HTTPException(status_code=400, detail="No question_ids provided for auto-fix.")
+
+    try:
+        fixed = auto_fix_questions_bulk(
+            question_ids=payload.question_ids,
+            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            api_key=payload.api_key
+        )
+        return {
+            "status": "success",
+            "message": f"Successfully auto-fixed {len(fixed)} question(s).",
+            "total_requested": len(payload.question_ids),
+            "fixed_count": len(fixed),
+            "questions": fixed
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Bulk auto-fix failed: {str(e)}")
 
 # ==============================================================================
 # 3. HUMAN REVIEW ENDPOINT (FOR FLUTTERFLOW FRONTEND UI)

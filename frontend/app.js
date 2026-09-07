@@ -1918,6 +1918,15 @@ function renderReviewQuestions(questions, paperTitle) {
     }
 
     renderMathExpressions();
+    updateSelectedFailedCount();
+}
+
+function updateSelectedFailedCount() {
+    const checked = document.querySelectorAll('.q-select-checkbox:checked');
+    const countSpan = document.getElementById('selected-failed-count');
+    if (countSpan) {
+        countSpan.textContent = checked.length;
+    }
 }
 
 function createQuestionCardHTML(q, idx, isDbCard = false) {
@@ -1947,7 +1956,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     let verificationBannerHTML = '';
     if ((needsReview || isFailed) && vdata.remarks) {
         verificationBannerHTML = `
-            <div class="verification-alert-banner banner-danger">
+            <div class="verification-alert-banner banner-danger" style="margin-bottom: 12px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-weight: 700; display: flex; align-items: center; gap: 6px;">
                         <i class="fa-solid fa-robot"></i> Gemini Verifier Remarks:
@@ -2071,9 +2080,15 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         </span>`;
     }
 
+    const qId = q.staged_id || q.id || '';
+    const checkboxHTML = !isDbCard
+        ? `<input type="checkbox" class="q-select-checkbox" data-id="${qId}" data-index="${idx}" data-failed="${(isFailed || needsReview) ? 'true' : 'false'}" style="width: 16px; height: 16px; cursor: pointer; accent-color: #6366F1; margin-right: 4px;" title="Select question for bulk actions">`
+        : '';
+
     card.innerHTML = `
         <div class="mcq-header">
             <div style="display:flex; gap:8px; align-items:center; flex-wrap: wrap;">
+                ${checkboxHTML}
                 <div class="q-badge">Question ${q.question_number || (idx+1)}</div>
                 ${typeBadge}
                 ${verificationBadgeHTML}
@@ -2083,14 +2098,15 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
             ${keyHTML}
             <div class="mcq-actions">${actionsHTML}</div>
         </div>
+        ${verificationBannerHTML}
         <div class="q-stem">${escapeHTML(q.question_text)}</div>
         ${figureHTML}${optionsHTML}${explanationHTML}
-        ${verificationBannerHTML}
         ${verificationHistoryHTML}
         ${exportErrorHTML}
     `;
 
     if (!isDbCard) {
+        card.querySelector('.q-select-checkbox')?.addEventListener('change', updateSelectedFailedCount);
         card.querySelector('.approve-q-btn')?.addEventListener('click', () => quickApproveQuestion(idx));
         card.querySelector('.edit-q-btn')?.addEventListener('click', () => openEditModal(idx));
         card.querySelector('.remove-review-q-btn')?.addEventListener('click', () => {
@@ -4998,6 +5014,92 @@ function initReviewFilterEvents() {
     const submitBatchBtn = document.getElementById('submit-batch-verify-btn');
     if (submitBatchBtn) {
         submitBatchBtn.addEventListener('click', handleBatchVerificationSubmit);
+    }
+
+    const selectAllFailedBtn = document.getElementById('select-all-failed-btn');
+    if (selectAllFailedBtn) {
+        selectAllFailedBtn.addEventListener('click', () => {
+            const failedCheckboxes = Array.from(document.querySelectorAll('.q-select-checkbox[data-failed="true"]'));
+            if (failedCheckboxes.length === 0) {
+                showToast('No failed questions currently displayed.', 'info');
+                return;
+            }
+            const allChecked = failedCheckboxes.every(cb => cb.checked);
+            failedCheckboxes.forEach(cb => {
+                cb.checked = !allChecked;
+            });
+            updateSelectedFailedCount();
+        });
+    }
+
+    const bulkAutoFixBtn = document.getElementById('bulk-auto-fix-btn');
+    if (bulkAutoFixBtn) {
+        bulkAutoFixBtn.addEventListener('click', handleBulkAutoFixSubmit);
+    }
+}
+
+async function handleBulkAutoFixSubmit() {
+    const checkedBoxes = Array.from(document.querySelectorAll('.q-select-checkbox:checked'));
+    const questionIds = checkedBoxes
+        .map(cb => cb.getAttribute('data-id'))
+        .filter(id => id && id.length > 5);
+
+    if (questionIds.length === 0) {
+        showToast('Please select at least one question to auto-fix.', 'warning');
+        return;
+    }
+
+    const btn = document.getElementById('bulk-auto-fix-btn');
+    const origHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Auto-Fixing (${questionIds.length})...`;
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/auto-fix-bulk', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                question_ids: questionIds
+            })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            showToast(`Successfully auto-fixed ${data.fixed_count} question(s)!`, 'success');
+
+            // Update in-memory questions
+            if (data.questions && data.questions.length > 0) {
+                const fixedMap = new Map(data.questions.map(item => [item.id, item]));
+                currentExtractedQuestions.forEach(q => {
+                    const targetId = q.staged_id || q.id;
+                    if (fixedMap.has(targetId)) {
+                        const fixedItem = fixedMap.get(targetId);
+                        const qdata = fixedItem.question_data || {};
+                        q.question_text = qdata.question_text || q.question_text;
+                        q.question_type = qdata.question_type || q.question_type;
+                        q.options = qdata.options || q.options;
+                        q.answer_key = qdata.answer_key || qdata.correct_answer || q.answer_key;
+                        q.explanation = qdata.explanation || q.explanation;
+                        q.verified = null;
+                        q.verification_batch_id = null;
+                        q.verification_data = fixedItem.verification_data || {
+                            needs_human_review: false,
+                            remarks: null
+                        };
+                    }
+                });
+            }
+
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+            updateSelectedFailedCount();
+        } else {
+            showToast('Bulk auto-fix failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Bulk auto-fix error:', err);
+        showToast('Error: ' + err.message, 'danger');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
     }
 }
 

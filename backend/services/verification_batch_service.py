@@ -361,14 +361,8 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
 
                     if is_verified:
                         passed_count += 1
-                        vdata["remarks"] = remarks
-                        vdata["needs_human_review"] = False
-                        history.append({
-                            "timestamp": datetime.now().isoformat(),
-                            "status": "passed",
-                            "derived_answer": derived_ans,
-                            "remarks": remarks
-                        })
+                        # Storage & bandwidth optimization: minimal payload for passed questions
+                        vdata = {"status": "passed", "score": "10/10"}
                     else:
                         failed_count += 1
                         vdata["remarks"] = remarks
@@ -383,8 +377,7 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
                             "derived_answer": derived_ans,
                             "remarks": remarks
                         })
-
-                    vdata["history"] = history
+                        vdata["history"] = history
 
                     # Update question_data embedded structure
                     q_data = q_row.get("question_data") or {}

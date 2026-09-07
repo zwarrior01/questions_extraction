@@ -1520,3 +1520,207 @@ Requirements:
 
     print(f"[Taxonomy Extractor] Extracted {len(normalized_topics)} topics with {sum(len(t['subtopics']) for t in normalized_topics)} subtopics.")
     return normalized_topics
+
+
+# ==============================================================================
+# 5. BULK AUTO-FIX REPAIR ENGINE
+# ==============================================================================
+
+def auto_fix_questions_bulk(
+    question_ids: List[str],
+    model_name: str = DEFAULT_GENERATION_MODEL,
+    api_key: Optional[str] = None
+) -> List[Dict[str, Any]]:
+    """
+    Auto-fixes a list of failed staged questions using Meta AI based on Gemini QA verifier critique.
+    Refines question_text and question_data, enforces Universal Field Isolation, and updates Supabase.
+    """
+    import json_repair
+    from datetime import datetime
+    from backend.services.supabase_service import get_supabase_client
+
+    if not question_ids:
+        return []
+
+    client_sb = get_supabase_client()
+    meta_client = get_meta_client(api_key)
+
+    fixed_questions = []
+
+    print(f"[Bulk Auto-Fix] Starting auto-fix for {len(question_ids)} question(s) using model '{model_name}'...")
+
+    for q_id in question_ids:
+        try:
+            # 1. Fetch current question row
+            res = client_sb.table("staged_questions").select("*").eq("id", q_id).execute()
+            if not res.data:
+                print(f"[Bulk Auto-Fix] Question ID '{q_id}' not found in staged_questions.")
+                continue
+
+            row = res.data[0]
+            q_data = row.get("question_data") or {}
+            v_data = row.get("verification_data") or {}
+            q_type = str(q_data.get("question_type") or "mcq").strip().lower()
+            verifier_remarks = v_data.get("remarks") or "Fix LaTeX math formatting, scientific accuracy, and stem/data field isolation."
+
+            # 2. Build targeted Meta AI prompt
+            system_prompt = """You are an expert STEM Curriculum Editor and Senior Examination Architect for NEET / JEE competitive examinations.
+Your task is to fix, refine, and correct a question JSON that failed QA verification based on the verifier's critique.
+
+CRITICAL RULES & TWO-FIELD ARCHITECTURE:
+1. Field Isolation (Zero Data Leakage):
+   - "question_text": Contains ONLY the core stem or introductory directive. NEVER put options, answer keys, or column tables in "question_text".
+   - "question_data": Houses all structural elements:
+     * 'mcq': {"options": ["Option A", "Option B", "Option C", "Option D"], "correct_answer": "Option text"}
+     * 'tof': {"correct_answer": "True"} or {"correct_answer": "False"}
+     * 'mtf': {"left_column": [...], "right_column": [...], "correct_pairs": [...], "options": [...], "correct_answer": "1-A, 2-B, ..."}
+     * 'theory': {"correct_answer": "Complete derivation/solution and final expression"}
+2. LaTeX Delimiters:
+   - ALL math, physics, and chemistry variables, equations, and units MUST be enclosed in valid LaTeX delimiters ($...$, $$...$$, \\(...\\), or \\[...\\]).
+3. Distractor & Scientific Accuracy:
+   - Resolve all scientific errors, distractor flaws, or ambiguous phrasing flagged in the critique.
+4. Output Format: Return ONLY the complete, corrected question JSON object. Do not include markdown code blocks, backticks, or commentary."""
+
+            user_prompt = f"""Here is the question JSON that failed verification:
+{json.dumps(q_data, indent=2)}
+
+QA VERIFIER CRITIQUE / REASONS FOR REJECTION:
+{verifier_remarks}
+
+Please fix the question to resolve the critique completely while preserving question_type '{q_type}' and Two-Field Architecture. Output ONLY the fixed JSON object."""
+
+            messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ]
+
+            response = None
+            used_model = model_name
+            try:
+                response = meta_client.chat.completions.create(
+                    model=model_name,
+                    messages=messages,
+                    temperature=0.3
+                )
+            except Exception as e:
+                print(f"[Bulk Auto-Fix] Primary model failed: {e}. Fallback to '{FALLBACK_GENERATION_MODEL}'...")
+                used_model = FALLBACK_GENERATION_MODEL
+                response = meta_client.chat.completions.create(
+                    model=FALLBACK_GENERATION_MODEL,
+                    messages=messages,
+                    temperature=0.3
+                )
+
+            log_token_usage(
+                action=f"Bulk Auto-Fix Question ({q_id})",
+                model_name=used_model,
+                items_count=1,
+                response_obj=response
+            )
+
+            raw_text = response.choices[0].message.content or ""
+            cleaned = clean_json_text(raw_text)
+
+            parsed = None
+            try:
+                parsed = json.loads(cleaned)
+            except Exception:
+                try:
+                    parsed = json_repair.repair_json(cleaned, return_objects=True)
+                except Exception as e:
+                    print(f"[Bulk Auto-Fix] JSON parse failed for {q_id}: {e}")
+                    continue
+
+            if isinstance(parsed, list) and parsed:
+                fixed_item = parsed[0]
+            elif isinstance(parsed, dict):
+                if "questions" in parsed and isinstance(parsed["questions"], list) and parsed["questions"]:
+                    fixed_item = parsed["questions"][0]
+                else:
+                    fixed_item = parsed
+            else:
+                continue
+
+            # 3. Post-Process & Sanitize
+            fixed_q_text = str(fixed_item.get("question_text") or q_data.get("question_text", "")).strip()
+            fixed_type = str(fixed_item.get("question_type") or q_type).strip().lower()
+
+            if fixed_type == "tof":
+                fixed_q_text = re.sub(r"^(?:State\s+whether\s+)?(?:True\s+or\s+False|True/False|Is\s+it\s+true\s+that)\s*[:\-]?\s*", "", fixed_q_text, flags=re.IGNORECASE).strip()
+                fixed_q_text = re.sub(r"\s*(?:\([Tt]rue\)|\([Ff]alse\)|\[[Tt]rue\]|\[[Ff]alse\]|[-–—:]\s*(?:True|False))\s*$", "", fixed_q_text, flags=re.IGNORECASE).strip()
+            elif fixed_type == "mcq":
+                mcq_lines = fixed_q_text.splitlines()
+                clean_lines = []
+                for m_l in mcq_lines:
+                    if re.match(r"^\s*(?:\([A-Da-d1-4]\)|[A-Da-d1-4][\.\)]|\bOption\s+[A-Da-d1-4]\b)", m_l):
+                        break
+                    clean_lines.append(m_l)
+                fixed_q_text = "\n".join(clean_lines).strip()
+            elif fixed_type == "mtf":
+                mtf_match = re.search(r"^(.*?)(?:\n+\s*(?:Column|List|Table)\s*[-–—:]?\s*[I1A-Da-d0-9])", fixed_q_text, flags=re.IGNORECASE | re.DOTALL)
+                if mtf_match and mtf_match.group(1).strip():
+                    fixed_q_text = mtf_match.group(1).strip()
+                elif "\n" in fixed_q_text:
+                    lines = [l.strip() for l in fixed_q_text.splitlines() if l.strip()]
+                    if lines:
+                        fixed_q_text = lines[0]
+                if not fixed_q_text.endswith(":") and not fixed_q_text.endswith("."):
+                    fixed_q_text += ":"
+            elif fixed_type == "theory":
+                theory_match = re.search(r"^(.*?)(?:\n\s*|\s+)(?:Solution\s*:|Answer\s*:|Derivation\s+Steps\s*:)", fixed_q_text, flags=re.IGNORECASE | re.DOTALL)
+                if theory_match and theory_match.group(1).strip():
+                    fixed_q_text = theory_match.group(1).strip()
+
+            # Merge updated fields into q_data
+            q_data["question_text"] = fixed_q_text
+            q_data["question_type"] = fixed_type
+
+            if "question_data" in fixed_item and isinstance(fixed_item["question_data"], dict):
+                q_data["question_data"] = fixed_item["question_data"]
+            if "options" in fixed_item:
+                q_data["options"] = fixed_item["options"]
+            if "correct_answer" in fixed_item:
+                q_data["correct_answer"] = fixed_item["correct_answer"]
+                q_data["answer_key"] = fixed_item["correct_answer"]
+            if "explanation" in fixed_item:
+                q_data["explanation"] = fixed_item["explanation"]
+            if "required_keywords" in fixed_item:
+                q_data["required_keywords"] = fixed_item["required_keywords"]
+
+            # Update verification data state
+            v_data["regeneration_attempts"] = (v_data.get("regeneration_attempts") or 0) + 1
+            v_data["needs_human_review"] = False
+            v_data["remarks"] = f"Auto-fixed by Meta AI based on verifier feedback: {verifier_remarks[:100]}"
+            history = v_data.get("history") or []
+            history.append({
+                "attempt": len(history) + 1,
+                "timestamp": datetime.utcnow().isoformat(),
+                "verdict": "auto_fixed_by_meta_ai",
+                "remarks": f"Resolved critique: {verifier_remarks}"
+            })
+            v_data["history"] = history
+
+            # 4. Save to Supabase (reset verified and verification_batch_id)
+            client_sb.table("staged_questions").update({
+                "question_data": q_data,
+                "verified": None,
+                "verification_batch_id": None,
+                "verification_data": v_data
+            }).eq("id", q_id).execute()
+
+            fixed_questions.append({
+                "id": q_id,
+                "staged_id": q_id,
+                "question_data": q_data,
+                "verified": None,
+                "verification_data": v_data,
+                "session_id": row.get("session_id")
+            })
+            print(f"[Bulk Auto-Fix] Successfully auto-fixed question '{q_id}'.")
+
+        except Exception as e:
+            print(f"[Bulk Auto-Fix] Failed to auto-fix question '{q_id}': {e}")
+
+    print(f"[Bulk Auto-Fix] Completed. {len(fixed_questions)} of {len(question_ids)} questions auto-fixed.")
+    return fixed_questions
+
