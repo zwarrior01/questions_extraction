@@ -3980,6 +3980,7 @@ function initGenerationStudio() {
     const diffRange = document.getElementById('gen-difficulty-range');
     const diffVal = document.getElementById('gen-diff-val');
     const diffLabels = {
+        '0': 'Auto (Flexible Multi-Level 1-5)',
         '1': '1 (Easy / Direct)',
         '2': '2 (Easy-Moderate)',
         '3': '3 (Moderate / NEET Standard)',
@@ -4133,7 +4134,8 @@ async function handleStartGeneration() {
     const sectionLabel = rawSectionLabel === 'auto' ? 'auto' : rawSectionLabel;
     const rawSectionIndex = parseInt(sectionOption?.getAttribute('data-index') || '-1', 10);
     const sectionIndex = rawSectionIndex >= 0 ? rawSectionIndex : null;
-    const difficultyLevel = parseInt(diffRange?.value || '3', 10);
+    const rawDiff = parseInt(diffRange?.value || '0', 10);
+    const difficultyLevel = rawDiff > 0 ? rawDiff : null;
     const numQuestions = parseInt(numQInput?.value || '5', 10);
     const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
 
@@ -4335,52 +4337,56 @@ function renderBlueprintTable() {
     if (!tbody) return;
 
     if (!currentBlueprint || currentBlueprint.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--text-muted);">No blueprint slots defined. Click "+ Add Slot" to create a quota.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 20px; color: var(--text-muted);">No blueprint slots defined. Click "+ Add Slot" to create a quota.</td></tr>';
         updateBlueprintTotals();
         return;
     }
 
     tbody.innerHTML = currentBlueprint.map((slot, idx) => {
         const slotNum = idx + 1;
-        const subtopicName = slot.subtopic_name || slot.topic_name || '';
+        const topicName = slot.topic_name || blueprintChapterContext.name || '';
+        const subtopicName = slot.subtopic_name || '';
         const focusStr = Array.isArray(slot.focus_concepts) ? slot.focus_concepts.join(', ') : (slot.focus_concepts || '');
         const isHybridChecked = slot.is_hybrid ? 'checked' : '';
 
         return `
             <tr data-slot-index="${idx}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-                <td style="padding: 8px 10px; text-align: center; font-weight: 600; color: var(--text-muted);">${slotNum}</td>
-                <td style="padding: 8px 10px;">
+                <td style="padding: 8px 6px; text-align: center; font-weight: 600; color: var(--text-muted);">${slotNum}</td>
+                <td style="padding: 8px 6px;">
+                    <input type="text" class="bp-input bp-topic" value="${escapeHtml(topicName)}" placeholder="Topic Name" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                </td>
+                <td style="padding: 8px 6px;">
                     <input type="text" class="bp-input bp-subtopic" value="${escapeHtml(subtopicName)}" placeholder="Subtopic Name" style="width: 100%; font-size: 11px; padding: 4px 6px;">
                 </td>
-                <td style="padding: 8px 10px;">
-                    <select class="bp-input bp-type" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                <td style="padding: 8px 6px;">
+                    <select class="bp-input bp-type" style="width: 100%; font-size: 11px; padding: 4px 4px;">
                         <option value="mcq" ${slot.question_type === 'mcq' ? 'selected' : ''}>MCQ</option>
                         <option value="theory" ${slot.question_type === 'theory' ? 'selected' : ''}>Theory</option>
                         <option value="tof" ${slot.question_type === 'tof' ? 'selected' : ''}>TOF</option>
                         <option value="mtf" ${slot.question_type === 'mtf' ? 'selected' : ''}>MTF</option>
                     </select>
                 </td>
-                <td style="padding: 8px 10px;">
-                    <select class="bp-input bp-section" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                <td style="padding: 8px 6px;">
+                    <select class="bp-input bp-section" style="width: 100%; font-size: 11px; padding: 4px 4px;">
                         <option value="Section A" data-index="0" ${slot.section_label === 'Section A' ? 'selected' : ''}>Section A</option>
                         <option value="Section B" data-index="1" ${slot.section_label === 'Section B' ? 'selected' : ''}>Section B</option>
                         <option value="Section C" data-index="2" ${slot.section_label === 'Section C' ? 'selected' : ''}>Section C</option>
                         <option value="Section D" data-index="3" ${slot.section_label === 'Section D' ? 'selected' : ''}>Section D</option>
                     </select>
                 </td>
-                <td style="padding: 8px 10px; text-align: center;">
-                    <input type="number" class="bp-input bp-diff" min="1" max="5" value="${slot.difficulty_level || 3}" style="width: 50px; text-align: center; font-size: 11px; padding: 4px 2px;">
+                <td style="padding: 8px 4px; text-align: center;">
+                    <input type="number" class="bp-input bp-diff" min="1" max="5" value="${slot.difficulty_level || 3}" style="width: 46px; text-align: center; font-size: 11px; padding: 4px 2px;">
                 </td>
-                <td style="padding: 8px 10px; text-align: center;">
-                    <input type="number" class="bp-input bp-count" min="1" max="50" value="${slot.count || 1}" style="width: 55px; text-align: center; font-size: 11px; font-weight: bold; color: var(--primary); padding: 4px 2px;" oninput="updateBlueprintTotals()">
+                <td style="padding: 8px 4px; text-align: center;">
+                    <input type="number" class="bp-input bp-count" min="1" max="50" value="${slot.count || 1}" style="width: 50px; text-align: center; font-size: 11px; font-weight: bold; color: var(--primary); padding: 4px 2px;" oninput="updateBlueprintTotals()">
                 </td>
-                <td style="padding: 8px 10px;">
-                    <input type="text" class="bp-input bp-focus" value="${escapeHtml(focusStr)}" placeholder="e.g. snell_law, critical_angle" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                <td style="padding: 8px 6px;">
+                    <input type="text" class="bp-input bp-focus" value="${escapeHtml(focusStr)}" placeholder="e.g. lens_formula, critical_angle" style="width: 100%; font-size: 11px; padding: 4px 6px;">
                 </td>
-                <td style="padding: 8px 10px; text-align: center;">
+                <td style="padding: 8px 4px; text-align: center;">
                     <input type="checkbox" class="bp-input bp-hybrid" ${isHybridChecked} style="cursor: pointer;">
                 </td>
-                <td style="padding: 8px 10px; text-align: center;">
+                <td style="padding: 8px 4px; text-align: center;">
                     <button class="btn btn-sm btn-outline" style="color: #EF4444; border-color: rgba(239,68,68,0.3); padding: 2px 6px;" onclick="handleDeleteBlueprintRow(${idx})" title="Delete slot">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
@@ -4429,6 +4435,7 @@ function syncCurrentBlueprintFromDOM() {
     const updated = [];
 
     rows.forEach((tr, idx) => {
+        const topicInput = tr.querySelector('.bp-topic');
         const subtopicInput = tr.querySelector('.bp-subtopic');
         const typeSel = tr.querySelector('.bp-type');
         const secSel = tr.querySelector('.bp-section');
@@ -4446,7 +4453,7 @@ function syncCurrentBlueprintFromDOM() {
 
         updated.push({
             slot_index: idx + 1,
-            topic_name: origSlot.topic_name || blueprintChapterContext.name || 'General STEM',
+            topic_name: topicInput?.value.trim() || origSlot.topic_name || blueprintChapterContext.name || 'General STEM',
             subtopic_id: origSlot.subtopic_id || '',
             subtopic_name: subtopicInput.value.trim() || `Subtopic ${idx + 1}`,
             question_type: typeSel?.value || 'mcq',

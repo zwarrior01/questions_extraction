@@ -173,7 +173,12 @@ async def api_generate_curriculum_plan(payload: PlanGenerationRequest):
                         s_name = sub.get("name")
                         if s_id and s_name:
                             full_name = f"{top_name} - {s_name}" if top_name else s_name
-                            subtopics_list.append({"id": str(s_id), "name": full_name})
+                            subtopics_list.append({
+                                "id": str(s_id),
+                                "name": full_name,
+                                "topic_name": top_name or payload.chapter_name or "",
+                                "subtopic_name": s_name
+                            })
                 if subtopics_list:
                     available_subtopics = subtopics_list
         except Exception as e:

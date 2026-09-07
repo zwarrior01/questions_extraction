@@ -62,20 +62,27 @@ class MetaCacheManager:
             raise ValueError(f"Invalid source_type '{source_type}'. Must be one of: {list(VALID_SOURCE_TIERS)}")
 
         extracted_text = ""
-        if content_override:
-            extracted_text = content_override.strip()
-        elif url_or_path.startswith("http://") or url_or_path.startswith("https://"):
-            # Fetch remote document
+        # Determine if content_override or url_or_path is an HTTP/HTTPS URL
+        raw_target = (url_or_path or "").strip()
+        override_clean = (content_override or "").strip() if content_override else ""
+        
+        is_override_url = override_clean.startswith("http://") or override_clean.startswith("https://")
+        is_path_url = raw_target.startswith("http://") or raw_target.startswith("https://")
+        
+        target_url = override_clean if is_override_url else (raw_target if is_path_url else "")
+
+        if target_url:
+            # Fetch remote document / web page / PDF
             try:
                 req = urllib.request.Request(
-                    url_or_path,
-                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+                    target_url,
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
                 )
                 with urllib.request.urlopen(req, timeout=15) as resp:
                     raw_bytes = resp.read()
                     
                 # If PDF, attempt text extraction
-                if url_or_path.lower().endswith(".pdf") or b"%PDF" in raw_bytes[:10]:
+                if target_url.lower().endswith(".pdf") or b"%PDF" in raw_bytes[:10]:
                     try:
                         import io
                         import pypdf
@@ -88,22 +95,24 @@ class MetaCacheManager:
                 else:
                     extracted_text = raw_bytes.decode("utf-8", errors="ignore")
             except Exception as e:
-                print(f"[MetaCacheManager] Remote fetch failed for {url_or_path}: {e}")
-                extracted_text = f"[Source URL Reference: {url_or_path} (Title: {title})]"
-        elif os.path.exists(url_or_path):
-            if url_or_path.lower().endswith(".pdf"):
+                print(f"[MetaCacheManager] Remote fetch failed for {target_url}: {e}")
+                extracted_text = f"[Source URL Reference: {target_url} (Title: {title})]"
+        elif override_clean:
+            extracted_text = override_clean
+        elif os.path.exists(raw_target):
+            if raw_target.lower().endswith(".pdf"):
                 try:
                     import pypdf
-                    reader = pypdf.PdfReader(url_or_path)
+                    reader = pypdf.PdfReader(raw_target)
                     pages_text = [page.extract_text() or "" for page in reader.pages]
                     extracted_text = "\n\n".join(pages_text)
                 except Exception as e:
                     print(f"[MetaCacheManager] Local PDF read failed: {e}")
             else:
-                with open(url_or_path, "r", encoding="utf-8", errors="ignore") as f:
+                with open(raw_target, "r", encoding="utf-8", errors="ignore") as f:
                     extracted_text = f.read()
         else:
-            extracted_text = url_or_path
+            extracted_text = raw_target or override_clean
 
         cache_id = cls.generate_cache_id(source_type, extracted_text, title)
         
@@ -415,6 +424,9 @@ def generate_questions(
     if available_subtopics and not subtopic_name:
         target_subtopic_display = f"Auto-classify across Chapter ({len(available_subtopics)} subtopics available)"
 
+    # Difficulty display
+    diff_str = f"{difficulty_level} (Scale 1-5)" if (difficulty_level and int(difficulty_level) > 0) else "Auto / Diverse (Span realistic, varied difficulty levels from Level 2 foundational to Level 5 advanced across the generated questions)"
+
     # Build User Prompt
     if is_mixed:
         user_prompt_lines = [
@@ -422,7 +434,7 @@ def generate_questions(
             f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
             f"- Target Subtopic Scope: {target_subtopic_display}",
             f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
-            f"- Target Difficulty Level: {difficulty_level} (Scale 1-5)",
+            f"- Target Difficulty Level: {diff_str}",
             f"- Question Type Distribution: Diverse mix (approx. 20% Theory/Subjective, 60% MCQ, 20% True-False or Match the Following) totaling exactly {num_questions} questions.",
             "\nSection Blueprint Rules for Mixed Mode:",
             "  * 'theory' questions MUST have section_label='Section A' and section_index=0",
@@ -433,8 +445,9 @@ def generate_questions(
             "\nIMPORTANT REQUIREMENTS:",
             "1. You MUST dynamically set `question_type` ('theory', 'mcq', 'tof', or 'mtf'), `section_label`, and `section_index` for EACH question JSON object.",
             "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
-            "3. Provide required_keywords array (2-6 micro-concepts).",
-            "4. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
+            "3. Dynamically assign realistic, varied `difficulty_level` (1 to 5) for each question according to its cognitive depth.",
+            "4. Provide required_keywords array (2-6 micro-concepts).",
+            "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
         ]
     else:
         target_sec_label = resolved_section_label or ("Section A" if question_type == "theory" else "Section B")
@@ -447,15 +460,16 @@ def generate_questions(
             f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
             f"- Target Section Label: {target_sec_label}",
             f"- Target Section Index: {target_sec_idx}",
-            f"- Target Difficulty Level: {difficulty_level} (Scale 1-5)",
+            f"- Target Difficulty Level: {diff_str}",
             f"- Target Question Type: {question_type}",
             "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
             source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
             "\nIMPORTANT REQUIREMENTS:",
             f"1. Set section_label = '{target_sec_label}' and section_index = {target_sec_idx} for each question.",
             "2. Ensure question_data is strictly structured according to the question_type blueprint.",
-            "3. Provide required_keywords array (2-6 micro-concepts).",
-            "4. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
+            "3. Dynamically assign realistic, varied `difficulty_level` (1 to 5) for each question according to its cognitive depth.",
+            "4. Provide required_keywords array (2-6 micro-concepts).",
+            "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
         ]
 
     if available_subtopics:
@@ -728,40 +742,77 @@ def generate_questions(
 # HITL CURRICULUM BLUEPRINTING & MASS GENERATION ENGINE
 # ==============================================================================
 
-def build_planner_system_prompt(available_subtopics: Optional[List[Dict[str, str]]] = None) -> str:
+def build_planner_system_prompt(available_subtopics: Optional[List[Dict[str, Any]]] = None) -> str:
     """System prompt for Meta acting as Curriculum Architect & Examination Blueprint Designer."""
     subtopics_block = ""
     if available_subtopics:
-        subtopic_lines = []
+        # Group by topic_name
+        grouped_topics: Dict[str, List[Dict[str, Any]]] = {}
         for s in available_subtopics:
-            subtopic_lines.append(f'- ID: "{s["id"]}" -> Name: "{s["name"]}"')
-        subtopics_str = "\n".join(subtopic_lines)
+            t_name = s.get("topic_name") or "General Syllabus"
+            if t_name not in grouped_topics:
+                grouped_topics[t_name] = []
+            grouped_topics[t_name].append(s)
+
+        lines = []
+        for t_name, subs in grouped_topics.items():
+            lines.append(f"TOPIC: \"{t_name}\"")
+            for sub in subs:
+                s_id = sub.get("id") or ""
+                s_name = sub.get("subtopic_name") or sub.get("name") or ""
+                lines.append(f'  - Subtopic ID: "{s_id}" -> Subtopic Name: "{s_name}"')
+        subtopics_str = "\n".join(lines)
         subtopics_block = f"""
-ALLOWED SUBTOPICS TAXONOMY:
+================================================================================
+OFFICIAL SYLLABUS TAXONOMY HIERARCHY (USE THESE EXACT TOPICS & SUBTOPICS):
+================================================================================
 {subtopics_str}
 """
 
     return f"""You are an elite STEM Curriculum Architect and Examination Blueprint Designer for competitive national exams (NEET / JEE Main & Advanced).
 
-Your mission is to construct a balanced, pedagogically rigorous examination blueprint (matrix) that distributes a requested total number of questions across subtopics, question types, sections, and cognitive difficulty levels.
+Your mission is to construct a balanced, pedagogically rigorous examination blueprint (matrix) that distributes a requested total number of questions across topics, subtopics, question types, sections, and cognitive difficulty levels.
 {subtopics_block}
 ================================================================================
-CURRICULUM BLUEPRINTING RULES:
+CRITICAL BLUEPRINTING RULES:
 ================================================================================
-1. COMPREHENSIVE SUBTOPIC COVERAGE:
-   - Distribute questions equitably across all available subtopics. Ensure foundational topics receive adequate weight while advanced topics test deeper mastery.
-2. QUESTION TYPE & SECTION DISTRIBUTION:
+1. HIERARCHICAL TOPIC & SUBTOPIC EXTRACTION & MAPPING:
+   - Carefully analyze the provided textbook / syllabus source material. Extract all distinct overarching Topics (thematic chapters/major sections) and all constituent granular Subtopics discussed in those topics.
+   - For EVERY slot, specify BOTH `topic_name` (the overarching thematic topic) and `subtopic_name` (the specific granular subtopic). DO NOT leave either empty or conflate them into a single string.
+   - If the OFFICIAL SYLLABUS TAXONOMY list is provided above, you MUST map each slot to the exact `topic_name`, `subtopic_name`, and `subtopic_id` from that taxonomy.
+   - If generating directly from textbook/source text without an official taxonomy list, extract the major Topics and granular Subtopics faithfully and consistently from the textbook structure.
+
+2. MULTI-TYPE & MULTI-SECTION DISTRIBUTION PER TOPIC/SUBTOPIC:
+   - A single Topic or Subtopic MUST NOT be confined to only one question type or one section!
+   - In competitive examinations (NEET / JEE), core subtopics (e.g., 'Refraction at Spherical Surfaces & Lens Maker Formula', 'Young\\'s Double Slit Interference', 'Total Internal Reflection') are tested from multiple angles and modalities:
+     * Section A (`theory`): Conceptual derivations, definition of laws, qualitative reasoning, step-by-step principles.
+     * Section B (`mcq`): Single-choice numerical problem solving, formula calculations, distractor traps.
+     * Section C (`tof` or `mtf`): True/False assertions, statement evaluations, multi-parameter Match the Following tables.
+   - You MUST generate MULTIPLE matrix slots for key topics and subtopics across different `question_type` ('theory', 'mcq', 'tof', 'mtf'), `section_label` ('Section A', 'Section B', 'Section C'), and `difficulty_level` (1 to 5).
+
+3. EXAM SECTION RATIOS:
    - Section A (Theory / Subjective derivations & core principles): ~15-25% of total questions (`question_type`: "theory", `section_label`: "Section A", `section_index`: 0).
    - Section B (Multiple Choice single-correct application & calculations): ~55-65% of total questions (`question_type`: "mcq", `section_label`: "Section B", `section_index`: 1).
    - Section C (True/False evaluation or Match the Following synthesis): ~15-25% of total questions (`question_type`: "tof" or "mtf", `section_label`: "Section C", `section_index`: 2).
-3. COGNITIVE DEPTH & HYBRID SYNTHESIS:
-   - Allocate 10-20% of slots as cross-subtopic hybrid synthesis (`is_hybrid`: true) where two or more subtopics combine.
+
+4. COGNITIVE DEPTH & HYBRID SYNTHESIS:
+   - Allocate 10-20% of slots as cross-subtopic hybrid synthesis (`is_hybrid`: true) where two or more subtopics combine into higher-order questions.
    - For every slot, specify 2 to 4 micro-diagnostic concepts in `focus_concepts`.
-4. DIFFICULTY SPREAD:
-   - Level 1-2 (Fundamental definitions & direct formulas): ~20%
-   - Level 3 (Standard competitive exam benchmark): ~50-60%
-   - Level 4-5 (Complex multi-step numericals & edge cases): ~20-30%
-5. STRICT SUM CONSTRAINT:
+
+5. AUTONOMOUS & DIVERSE DIFFICULTY ALLOCATION PER TOPIC/SUBTOPIC:
+   - The LLM has full autonomous flexibility to evaluate concept depth and decide difficulty levels (1 to 5).
+   - DO NOT assign a single uniform difficulty level across an entire topic or subtopic!
+   - Every major topic and subtopic should span MULTIPLE distinct difficulty levels:
+     * Difficulty 1-2 (Fundamental definitions, basic standard formula recall, easy qualitative checks).
+     * Difficulty 3 (Standard competitive exam benchmark application & calculations).
+     * Difficulty 4-5 (Complex multi-step numericals, tricky edge cases, deep conceptual synthesis, and advanced tier reasoning).
+   - For example, within the SAME subtopic (e.g., 'Refraction at Spherical Surfaces & Lenses'):
+     - Slot A: Theory / Difficulty 2 (Basic assumptions and standard sign convention).
+     - Slot B: MCQ / Difficulty 3 (Standard single-lens focal length calculation).
+     - Slot C: MCQ / Difficulty 4 (Combination of lenses immersed in liquid with curved silvering).
+     - Slot D: MTF / Difficulty 5 (Multi-parameter matching of focal shifts and aberration patterns).
+
+6. STRICT SUM CONSTRAINT:
    - The sum of `count` across all rows in your output JSON array MUST EXACTLY EQUAL the requested `total_questions`.
 
 ================================================================================
@@ -769,31 +820,91 @@ OUTPUT FORMAT (STRICT JSON ARRAY ONLY):
 ================================================================================
 Return ONLY a valid JSON array of blueprint slot objects. Do not include commentary, markdown code blocks, or preamble.
 
-Schema:
+Schema Example showing multiple question types, sections, and diverse difficulty levels for topics/subtopics:
 [
   {{
-    "topic_name": "Optics",
+    "topic_name": "Ray Optics and Optical Instruments",
     "subtopic_id": "<valid_subtopic_id_or_empty>",
-    "subtopic_name": "Ray Optics - Refraction through Prism",
+    "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
+    "question_type": "theory",
+    "section_label": "Section A",
+    "section_index": 0,
+    "difficulty_level": 2,
+    "count": 1,
+    "focus_concepts": ["lens_maker_assumptions", "cartesian_sign_convention", "focal_length_definition"],
+    "is_hybrid": false
+  }},
+  {{
+    "topic_name": "Ray Optics and Optical Instruments",
+    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
     "question_type": "mcq",
     "section_label": "Section B",
     "section_index": 1,
     "difficulty_level": 3,
     "count": 3,
-    "focus_concepts": ["prism_formula", "minimum_deviation", "angle_of_emergence"],
+    "focus_concepts": ["thin_lens_formula", "power_of_lens_in_air", "image_distance_calculation"],
     "is_hybrid": false
   }},
   {{
-    "topic_name": "Optics",
+    "topic_name": "Ray Optics and Optical Instruments",
     "subtopic_id": "<valid_subtopic_id_or_empty>",
-    "subtopic_name": "Wave Optics - Polarisation & Brewster's Law",
+    "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
+    "question_type": "mcq",
+    "section_label": "Section B",
+    "section_index": 1,
+    "difficulty_level": 5,
+    "count": 2,
+    "focus_concepts": ["combination_of_lenses_in_liquid", "silvered_curved_surface", "equivalent_focal_length"],
+    "is_hybrid": true
+  }},
+  {{
+    "topic_name": "Ray Optics and Optical Instruments",
+    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
+    "question_type": "mtf",
+    "section_label": "Section C",
+    "section_index": 2,
+    "difficulty_level": 4,
+    "count": 1,
+    "focus_concepts": ["lens_shapes_and_focal_signs", "aberration_types", "magnification_cases"],
+    "is_hybrid": false
+  }},
+  {{
+    "topic_name": "Wave Optics",
+    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_name": "Interference and Young\\'s Double Slit Experiment",
     "question_type": "theory",
     "section_label": "Section A",
     "section_index": 0,
+    "difficulty_level": 3,
+    "count": 1,
+    "focus_concepts": ["coherent_sources", "fringe_width_derivation", "path_difference_condition"],
+    "is_hybrid": false
+  }},
+  {{
+    "topic_name": "Wave Optics",
+    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_name": "Interference and Young\\'s Double Slit Experiment",
+    "question_type": "mcq",
+    "section_label": "Section B",
+    "section_index": 1,
     "difficulty_level": 4,
     "count": 2,
-    "focus_concepts": ["brewster_angle", "polarising_angle", "refraction_relation"],
-    "is_hybrid": true
+    "focus_concepts": ["fringe_shift_with_mica_sheet", "angular_fringe_width", "intensity_ratio"],
+    "is_hybrid": false
+  }},
+  {{
+    "topic_name": "Wave Optics",
+    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_name": "Polarisation of Light and Brewster\\'s Law",
+    "question_type": "tof",
+    "section_label": "Section C",
+    "section_index": 2,
+    "difficulty_level": 2,
+    "count": 2,
+    "focus_concepts": ["malus_law_intensity", "brewster_angle_polarisation", "transverse_wave_nature"],
+    "is_hybrid": false
   }}
 ]
 """
@@ -803,13 +914,13 @@ def generate_curriculum_blueprint(
     chapter_name: str,
     total_questions: int = 20,
     chapter_id: Optional[str] = None,
-    available_subtopics: Optional[List[Dict[str, str]]] = None,
+    available_subtopics: Optional[List[Dict[str, Any]]] = None,
     direct_sources: Optional[List[Dict[str, Any]]] = None,
     model_name: str = DEFAULT_GENERATION_MODEL,
     api_key: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
-    Generates a balanced curriculum blueprint matrix distributing total_questions across subtopics,
+    Generates a balanced curriculum blueprint matrix distributing total_questions across topics, subtopics,
     question types, sections, and difficulties using Meta's Model API.
     """
     import json_repair
@@ -832,17 +943,17 @@ def generate_curriculum_blueprint(
 
     subtopics_count = len(available_subtopics) if available_subtopics else 0
 
-    user_prompt = f"""Construct a curriculum blueprint matrix for:
+    user_prompt = f"""Construct a comprehensive curriculum blueprint matrix for:
 - Chapter / Syllabus Topic: {chapter_name or 'General STEM'}
 - Total Questions Target: {total_questions}
 - Available Subtopics Count: {subtopics_count}
 \nSource Reference Context:
 {source_context or '(Standard NEET/JEE syllabus standards)'}
 \nRequirements:
-1. Provide a well-balanced distribution totaling exactly {total_questions} questions.
-2. Distribute across Section A (theory), Section B (mcq), and Section C (tof/mtf).
-3. Assign appropriate difficulty_level (1-5) and specific focus_concepts.
-4. Ensure every slot has a valid count >= 1 and the sum of counts == {total_questions}.
+1. Systematically extract all overarching Topics and granular Subtopics discussed in the chapter/textbook.
+2. Ensure major Topics and Subtopics are NOT restricted to a single question type: create multiple slots across Section A (theory), Section B (mcq), and Section C (tof/mtf).
+3. Assign appropriate difficulty_level (1-5), distinct focus_concepts, and hybrid synthesis.
+4. Ensure the sum of counts across all blueprint rows equals exactly {total_questions}.
 """
 
     system_prompt = build_planner_system_prompt(available_subtopics=available_subtopics)
@@ -904,26 +1015,40 @@ def generate_curriculum_blueprint(
     # Post-process and normalize blueprint matrix
     normalized_blueprint = []
     current_sum = 0
-    valid_subtopic_map = {str(s["id"]).strip(): s["name"] for s in (available_subtopics or [])}
+    valid_subtopic_map = {str(s["id"]).strip(): s for s in (available_subtopics or []) if "id" in s}
 
     for idx, slot in enumerate(raw_slots):
         sub_id = str(slot.get("subtopic_id") or "").strip()
         sub_name = str(slot.get("subtopic_name") or "").strip()
-        top_name = str(slot.get("topic_name") or chapter_name).strip()
+        top_name = str(slot.get("topic_name") or "").strip()
 
-        # If sub_id not matched but available, try to resolve by name
-        if sub_id not in valid_subtopic_map and available_subtopics:
-            matched = False
-            for s in available_subtopics:
-                if s["name"].lower() in sub_name.lower() or sub_name.lower() in s["name"].lower():
-                    sub_id = s["id"]
-                    sub_name = s["name"]
-                    matched = True
-                    break
-            if not matched and available_subtopics:
-                sub_id = available_subtopics[idx % len(available_subtopics)]["id"]
-                if not sub_name:
-                    sub_name = available_subtopics[idx % len(available_subtopics)]["name"]
+        # If sub_id not matched but available, try to resolve by taxonomy
+        if available_subtopics:
+            matched_entry = None
+            if sub_id in valid_subtopic_map:
+                matched_entry = valid_subtopic_map[sub_id]
+            else:
+                for s in available_subtopics:
+                    s_clean = (s.get("subtopic_name") or s.get("name") or "").lower()
+                    if s_clean and (s_clean in sub_name.lower() or sub_name.lower() in s_clean):
+                        matched_entry = s
+                        break
+            if matched_entry:
+                sub_id = str(matched_entry.get("id", "")).strip()
+                if not sub_name or sub_name.startswith("Subtopic"):
+                    sub_name = matched_entry.get("subtopic_name") or matched_entry.get("name") or ""
+                if not top_name:
+                    top_name = matched_entry.get("topic_name") or chapter_name
+        
+        # If top_name is still empty, fallback to chapter_name
+        if not top_name:
+            top_name = chapter_name or "General STEM"
+        
+        # If sub_name contains "Topic - Subtopic", clean it up
+        if " - " in sub_name and not top_name:
+            parts = sub_name.split(" - ", 1)
+            top_name = parts[0].strip()
+            sub_name = parts[1].strip()
 
         qtype = str(slot.get("question_type") or "mcq").strip().lower()
         if qtype not in ["mcq", "theory", "tof", "mtf"]:
@@ -940,7 +1065,7 @@ def generate_curriculum_blueprint(
 
         norm_item = {
             "slot_index": idx + 1,
-            "topic_name": top_name or chapter_name,
+            "topic_name": top_name or chapter_name or "General STEM",
             "subtopic_id": sub_id,
             "subtopic_name": sub_name or f"Subtopic {idx + 1}",
             "question_type": qtype,
@@ -963,7 +1088,7 @@ def generate_curriculum_blueprint(
         else:
             normalized_blueprint[0]["count"] = max(1, normalized_blueprint[0]["count"] + diff_count)
 
-    print(f"[Curriculum Planner] Generated {len(normalized_blueprint)} blueprint slot(s) totaling {sum(s['count'] for s in normalized_blueprint)} questions.")
+    print(f"[Curriculum Planner] Generated {len(normalized_blueprint)} blueprint slot(s) totaling {sum(s['count'] for s in normalized_blueprint)} questions across topics.")
     return normalized_blueprint
 
 
