@@ -231,6 +231,18 @@ CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
    - All generated questions must be 100% ORIGINAL.
 
 ================================================================================
+CRITICAL FIELD ISOLATION RULES (ZERO DATA LEAKAGE):
+================================================================================
+1. "question_text" MUST CONTAIN ONLY THE CORE PROMPT/STEM:
+   - 'mcq': The question scenario only. DO NOT append options (A, B, C, D) or the answer into "question_text".
+   - 'theory': The derivation/question directive only. NEVER include the solution or derivation steps in "question_text".
+   - 'tof': The factual statement only. DO NOT prefix with "State whether True/False" and NEVER append the answer into "question_text".
+   - 'mtf': A single introductory directive only (e.g., "Match the concepts in Column-I with their consequences in Column-II:"). DO NOT put Column-I or Column-II items, equations, or matching codes in "question_text".
+
+2. "question_data" MUST HOUSE ALL STRUCTURAL ELEMENTS:
+   - All options, choices, columns, pairs, and answers belong strictly inside "question_data".
+
+================================================================================
 DIAGNOSTIC KEYWORDS & TAXONOMY REQUIREMENTS:
 ================================================================================
 - For EVERY question generated, you MUST output a `required_keywords` array containing 2 to 6 micro-diagnostic concept tags (e.g., ["snell_law", "critical_angle", "total_internal_reflection", "refraction_dense_medium"]).
@@ -553,6 +565,40 @@ def generate_questions(
                 q_type = "theory"
         else:
             q_type = question_type if question_type in ["mcq", "theory", "tof", "mtf"] else "mcq"
+
+        # Python Sanitation: Clean up any accidental field leakage in question_text
+        q_text = q_text.strip()
+        if q_type == "tof":
+            # Remove leading "State whether True/False" prefixes
+            q_text = re.sub(r"^(?:State\s+whether\s+)?(?:True\s+or\s+False|True/False|Is\s+it\s+true\s+that)\s*[:\-]?\s*", "", q_text, flags=re.IGNORECASE).strip()
+            # Remove trailing (True) / (False) indicators
+            q_text = re.sub(r"\s*(?:\([Tt]rue\)|\([Ff]alse\)|\[[Tt]rue\]|\[[Ff]alse\]|[-–—:]\s*(?:True|False))\s*$", "", q_text, flags=re.IGNORECASE).strip()
+        elif q_type == "mcq":
+            # Strip trailing lines that start with option markers like A), (A), A., 1), 1., Option A:
+            mcq_lines = q_text.splitlines()
+            clean_mcq_lines = []
+            for m_line in mcq_lines:
+                if re.match(r"^\s*(?:\([A-Da-d1-4]\)|[A-Da-d1-4][\.\)]|\bOption\s+[A-Da-d1-4]\b)", m_line):
+                    break
+                clean_mcq_lines.append(m_line)
+            q_text = "\n".join(clean_mcq_lines).strip()
+        elif q_type == "mtf":
+            # Keep only the leading directive sentence; truncate if Column-I, Column 1, List-I, etc. is leaked into question_text
+            mtf_match = re.search(r"^(.*?)(?:\n+\s*(?:Column|List|Table)\s*[-–—:]?\s*[I1A-Da-d0-9])", q_text, flags=re.IGNORECASE | re.DOTALL)
+            if mtf_match and mtf_match.group(1).strip():
+                q_text = mtf_match.group(1).strip()
+            elif re.search(r"\n", q_text):
+                # If multiple lines, take the first non-empty line as directive
+                lines = [l.strip() for l in q_text.splitlines() if l.strip()]
+                if lines:
+                    q_text = lines[0]
+            if not q_text.endswith(":") and not q_text.endswith("."):
+                q_text = q_text + ":"
+        elif q_type == "theory":
+            # Strip accidental solution or derivation sections leaked into question_text
+            theory_match = re.search(r"^(.*?)(?:\n\s*|\s+)(?:Solution\s*:|Answer\s*:|Derivation\s+Steps\s*:)", q_text, flags=re.IGNORECASE | re.DOTALL)
+            if theory_match and theory_match.group(1).strip():
+                q_text = theory_match.group(1).strip()
 
         # Determine section_label and section_index
         q_section_label = item.get("section_label")
@@ -1079,14 +1125,30 @@ def generate_curriculum_blueprint(
         normalized_blueprint.append(norm_item)
         current_sum += count
 
-    # Adjust count total if there is a minor variance
-    if normalized_blueprint and current_sum != total_questions:
-        diff_count = total_questions - current_sum
-        largest_slot = max(normalized_blueprint, key=lambda x: x["count"])
-        if largest_slot["count"] + diff_count >= 1:
-            largest_slot["count"] += diff_count
-        else:
-            normalized_blueprint[0]["count"] = max(1, normalized_blueprint[0]["count"] + diff_count)
+    # Auto-scale blueprint quota to match total_questions proportionally
+    if normalized_blueprint and current_sum > 0 and current_sum != total_questions:
+        scale_factor = total_questions / current_sum
+        for slot in normalized_blueprint:
+            slot["count"] = max(1, int(round(slot["count"] * scale_factor)))
+
+        # Re-sum the counts and adjust any remaining difference due to rounding
+        new_total = sum(slot["count"] for slot in normalized_blueprint)
+        diff = total_questions - new_total
+
+        if diff > 0:
+            # Distribute +1 to the slots with the highest current counts
+            sorted_indices = sorted(range(len(normalized_blueprint)), key=lambda i: normalized_blueprint[i]["count"], reverse=True)
+            for i in range(diff):
+                idx = sorted_indices[i % len(sorted_indices)]
+                normalized_blueprint[idx]["count"] += 1
+        elif diff < 0:
+            # Subtract 1 from largest slots ensuring count >= 1
+            sorted_indices = sorted(range(len(normalized_blueprint)), key=lambda i: normalized_blueprint[i]["count"], reverse=True)
+            for i in range(abs(diff)):
+                for idx in sorted_indices:
+                    if normalized_blueprint[idx]["count"] > 1:
+                        normalized_blueprint[idx]["count"] -= 1
+                        break
 
     print(f"[Curriculum Planner] Generated {len(normalized_blueprint)} blueprint slot(s) totaling {sum(s['count'] for s in normalized_blueprint)} questions across topics.")
     return normalized_blueprint

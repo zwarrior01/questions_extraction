@@ -275,14 +275,19 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
 
             if "SUCCEEDED" in state_str:
                 # Batch finished successfully
-                output_file_name = getattr(job, "output_file", None) or getattr(job, "dest", None)
+                output_file_name = None
+                if hasattr(job, "dest") and job.dest:
+                    output_file_name = getattr(job.dest, "file_name", None) or job.dest
+                if not output_file_name:
+                    output_file_name = getattr(job, "output_file", None)
+
                 results_map = {}
 
                 # Read output content
                 if output_file_name:
                     print(f"[Verification Polling] Downloading output file: {output_file_name}...")
-                    file_content_bytes = client_genai.files.download(name=output_file_name)
-                    output_text = file_content_bytes.decode("utf-8")
+                    file_content_bytes = client_genai.files.download(file=output_file_name)
+                    output_text = file_content_bytes.decode("utf-8") if isinstance(file_content_bytes, bytes) else str(file_content_bytes)
                     for line in output_text.strip().split("\n"):
                         if not line.strip():
                             continue
