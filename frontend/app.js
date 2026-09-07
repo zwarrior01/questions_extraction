@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     loadDbQuestions();
     initGenerationStudio();
+    initTaxonomyModal();
     initReviewFilterEvents();
     initHeaderBatchPoller();
     loadManualReviewQueue();
@@ -4038,6 +4039,9 @@ function initGenerationStudio() {
     const approveExecBtn = document.getElementById('approve-execute-blueprint-btn');
     if (approveExecBtn) approveExecBtn.addEventListener('click', handleApproveAndExecuteBlueprint);
 
+    // Initialize HITL Taxonomy Review Modal
+    initTaxonomyModal();
+
     // Initial load
     loadGenBoards();
     loadGenClasses();
@@ -4240,6 +4244,29 @@ let initialGeneratedBlueprint = [];
 let blueprintTargetCount = 20;
 let blueprintChapterContext = { id: '', name: '' };
 
+// HITL Taxonomy Discovery State
+let currentExtractedTaxonomy = [];
+let pendingTaxonomyContext = {
+    chapterId: '',
+    chapterName: '',
+    sources: [],
+    modelName: 'muse-spark-1.2-contributor',
+    totalQuestions: 20
+};
+
+function initTaxonomyModal() {
+    const modal = document.getElementById('taxonomy-review-modal');
+    const closeBtn = document.getElementById('close-taxonomy-modal-btn');
+    const cancelBtn = document.getElementById('cancel-taxonomy-modal-btn');
+    const addTopicBtn = document.getElementById('tax-add-topic-btn');
+    const saveBtn = document.getElementById('save-taxonomy-modal-btn');
+
+    if (closeBtn) closeBtn.onclick = () => { if (modal) modal.style.display = 'none'; };
+    if (cancelBtn) cancelBtn.onclick = () => { if (modal) modal.style.display = 'none'; };
+    if (addTopicBtn) addTopicBtn.onclick = handleAddTaxonomyTopic;
+    if (saveBtn) saveBtn.onclick = handleSaveTaxonomyModal;
+}
+
 async function handleGeneratePlan() {
     const chapterSel = document.getElementById('gen-chapter-sel');
     const topicSel = document.getElementById('gen-topic-sel');
@@ -4280,13 +4307,303 @@ async function handleGeneratePlan() {
         sources.push({ type: 'private_reference', title: privTitle || 'Coaching Pattern Reference', content: privContent });
     }
 
+    // Step 1: Check if syllabus taxonomy exists in database for this chapter
+    if (chapterId) {
+        try {
+            const checkRes = await fetch(API_BASE_URL + '/api/generation/check-taxonomy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chapter_id: chapterId })
+            });
+            const checkData = await checkRes.json();
+
+            if (checkRes.ok && !checkData.has_taxonomy) {
+                const proceedExtraction = confirm(
+                    `No syllabus Topics or Subtopics found in database for "${topicName}".\n\n` +
+                    `Would you like Meta AI to extract the official syllabus Topics & Subtopics from your provided Textbook Source now?`
+                );
+                if (proceedExtraction) {
+                    await handleExtractTaxonomy(chapterId, topicName, sources, modelName, totalQuestions);
+                    return;
+                }
+            }
+        } catch (err) {
+            console.warn('Taxonomy check warning, proceeding to plan:', err);
+        }
+    }
+
+    // Step 2: Proceed to direct blueprint generation
+    await executePlanGeneration(chapterId, topicName, totalQuestions, sources, modelName);
+}
+
+async function handleExtractTaxonomy(chapterId, chapterName, sources, modelName, totalQuestions) {
+    pendingTaxonomyContext = {
+        chapterId: chapterId,
+        chapterName: chapterName,
+        sources: sources,
+        modelName: modelName,
+        totalQuestions: totalQuestions
+    };
+
     const planBtn = document.getElementById('start-plan-btn');
     const statusMsg = document.getElementById('gen-status-msg');
     const statusText = document.getElementById('gen-status-text');
 
-    const origHtml = planBtn.innerHTML;
-    planBtn.disabled = true;
-    planBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Planning Blueprint...';
+    const origHtml = planBtn ? planBtn.innerHTML : '';
+    if (planBtn) {
+        planBtn.disabled = true;
+        planBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Extracting Taxonomy...';
+    }
+    if (statusMsg) {
+        statusMsg.style.display = 'block';
+        if (statusText) statusText.textContent = `Meta AI is extracting official Topics & Subtopics from your Textbook Source for "${chapterName}"...`;
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/extract-taxonomy', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chapter_id: chapterId,
+                chapter_name: chapterName,
+                sources: sources.length > 0 ? sources : null,
+                model_name: modelName
+            })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            currentExtractedTaxonomy = data.topics || [];
+            showToast(`Extracted ${data.topics_count} topics and ${data.subtopics_count} subtopics from textbook source!`, 'success');
+
+            // Open Taxonomy Review Modal
+            const modal = document.getElementById('taxonomy-review-modal');
+            const chapSpan = document.getElementById('tax-modal-chapter-name');
+            if (chapSpan) chapSpan.textContent = chapterName;
+            
+            renderTaxonomyTree();
+            if (modal) modal.style.display = 'flex';
+        } else {
+            alert('Taxonomy extraction failed: ' + (data.detail || 'Unknown server error'));
+            showToast('Taxonomy extraction failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Taxonomy extraction error:', err);
+        alert('Error extracting taxonomy: ' + err.message);
+        showToast('Error: ' + err.message, 'danger');
+    } finally {
+        if (planBtn) {
+            planBtn.disabled = false;
+            planBtn.innerHTML = origHtml;
+        }
+        if (statusMsg) statusMsg.style.display = 'none';
+    }
+}
+
+function renderTaxonomyTree() {
+    const container = document.getElementById('taxonomy-tree-container');
+    if (!container) return;
+
+    if (!currentExtractedTaxonomy || currentExtractedTaxonomy.length === 0) {
+        container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">No topics defined. Click "+ Add Topic" to add one.</div>';
+        return;
+    }
+
+    container.innerHTML = currentExtractedTaxonomy.map((topic, tIdx) => {
+        const tName = topic.name || '';
+        const subs = topic.subtopics || [];
+
+        const subHtml = subs.map((sub, sIdx) => {
+            const sName = typeof sub === 'object' ? (sub.name || '') : sub;
+            const focus = typeof sub === 'object' && Array.isArray(sub.focus_concepts) ? sub.focus_concepts.join(', ') : '';
+
+            return `
+                <div class="tax-subtopic-row" data-topic-idx="${tIdx}" data-sub-idx="${sIdx}" style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; background: rgba(0,0,0,0.25); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
+                    <div style="font-size: 11px; color: var(--text-muted); width: 24px; text-align: center; font-weight: bold;">${sIdx + 1}.</div>
+                    <div style="flex: 1.3;">
+                        <input type="text" class="tax-subtopic-name" value="${escapeHtml(sName)}" placeholder="Subtopic Name (e.g. Lens Maker Formula)" style="width: 100%; font-size: 12px; padding: 5px 8px;">
+                    </div>
+                    <div style="flex: 1.1;">
+                        <input type="text" class="tax-subtopic-focus" value="${escapeHtml(focus)}" placeholder="Focus concepts (comma-separated)" style="width: 100%; font-size: 11px; padding: 5px 8px; color: #818CF8;">
+                    </div>
+                    <button class="btn btn-sm btn-outline" style="color: #EF4444; border-color: rgba(239,68,68,0.3); padding: 4px 8px;" onclick="handleDeleteTaxonomySubtopic(${tIdx}, ${sIdx})" title="Delete subtopic">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `;
+        }).join('');
+
+        return `
+            <div class="tax-topic-card" data-topic-idx="${tIdx}" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 8px; padding: 14px;">
+                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px;">
+                    <div style="font-size: 12px; font-weight: bold; color: var(--primary);"><i class="fa-solid fa-folder-open"></i> Topic ${tIdx + 1}:</div>
+                    <input type="text" class="tax-topic-name" value="${escapeHtml(tName)}" placeholder="Topic Name (e.g. Refraction of Light)" style="flex: 1; font-weight: 600; font-size: 13px; padding: 6px 10px;">
+                    <button class="btn btn-sm btn-outline" style="color: #EF4444; border-color: rgba(239,68,68,0.3); padding: 4px 8px;" onclick="handleDeleteTaxonomyTopic(${tIdx})" title="Delete topic">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+
+                <div class="tax-subtopics-list" style="margin-left: 12px; margin-bottom: 10px;">
+                    ${subHtml || '<div style="color: var(--text-muted); font-size: 11px; margin-bottom: 8px;">No subtopics. Click below to add one.</div>'}
+                </div>
+
+                <div style="margin-left: 12px;">
+                    <button class="btn btn-sm btn-outline" onclick="handleAddTaxonomySubtopic(${tIdx})" style="font-size: 11px; padding: 3px 8px;">
+                        <i class="fa-solid fa-plus"></i> Add Subtopic
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function syncTaxonomyFromDOM() {
+    const topicCards = document.querySelectorAll('.tax-topic-card');
+    const synced = [];
+
+    topicCards.forEach(card => {
+        const topInput = card.querySelector('.tax-topic-name');
+        const topName = topInput ? topInput.value.trim() : '';
+        if (!topName) return;
+
+        const subRows = card.querySelectorAll('.tax-subtopic-row');
+        const subs = [];
+
+        subRows.forEach(row => {
+            const subInput = row.querySelector('.tax-subtopic-name');
+            const focusInput = row.querySelector('.tax-subtopic-focus');
+            const subName = subInput ? subInput.value.trim() : '';
+            if (!subName) return;
+
+            const focusArr = (focusInput ? focusInput.value : '').split(',').map(s => s.trim()).filter(Boolean);
+            subs.push({
+                name: subName,
+                focus_concepts: focusArr
+            });
+        });
+
+        synced.push({
+            name: topName,
+            subtopics: subs
+        });
+    });
+
+    currentExtractedTaxonomy = synced;
+    return synced;
+}
+
+function handleAddTaxonomyTopic() {
+    syncTaxonomyFromDOM();
+    currentExtractedTaxonomy.push({
+        name: 'New Chapter Topic',
+        subtopics: [
+            { name: 'Core Subtopic 1', focus_concepts: [] }
+        ]
+    });
+    renderTaxonomyTree();
+}
+
+function handleDeleteTaxonomyTopic(tIdx) {
+    syncTaxonomyFromDOM();
+    if (tIdx >= 0 && tIdx < currentExtractedTaxonomy.length) {
+        currentExtractedTaxonomy.splice(tIdx, 1);
+        renderTaxonomyTree();
+    }
+}
+
+function handleAddTaxonomySubtopic(tIdx) {
+    syncTaxonomyFromDOM();
+    if (tIdx >= 0 && tIdx < currentExtractedTaxonomy.length) {
+        if (!currentExtractedTaxonomy[tIdx].subtopics) currentExtractedTaxonomy[tIdx].subtopics = [];
+        currentExtractedTaxonomy[tIdx].subtopics.push({
+            name: `New Subtopic ${currentExtractedTaxonomy[tIdx].subtopics.length + 1}`,
+            focus_concepts: []
+        });
+        renderTaxonomyTree();
+    }
+}
+
+function handleDeleteTaxonomySubtopic(tIdx, sIdx) {
+    syncTaxonomyFromDOM();
+    if (tIdx >= 0 && tIdx < currentExtractedTaxonomy.length) {
+        const subs = currentExtractedTaxonomy[tIdx].subtopics;
+        if (subs && sIdx >= 0 && sIdx < subs.length) {
+            subs.splice(sIdx, 1);
+            renderTaxonomyTree();
+        }
+    }
+}
+
+async function handleSaveTaxonomyModal() {
+    const topics = syncTaxonomyFromDOM();
+    if (!topics || topics.length === 0) {
+        alert('Please define at least one Topic with Subtopics before saving.');
+        return;
+    }
+
+    const chapterId = pendingTaxonomyContext.chapterId;
+    if (!chapterId) {
+        alert('No chapter selected.');
+        return;
+    }
+
+    const modal = document.getElementById('taxonomy-review-modal');
+    const saveBtn = document.getElementById('save-taxonomy-modal-btn');
+    const statusDiv = document.getElementById('tax-modal-status');
+
+    if (saveBtn) saveBtn.disabled = true;
+    if (statusDiv) statusDiv.style.display = 'block';
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/save-taxonomy', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chapter_id: chapterId,
+                topics: topics
+            })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            showToast('Taxonomy saved to database! Generating Curriculum Blueprint...', 'success');
+            if (modal) modal.style.display = 'none';
+
+            // Refresh topics dropdown in Generation Studio
+            loadGenTopics();
+
+            // Seamlessly generate blueprint with the new taxonomy
+            await executePlanGeneration(
+                pendingTaxonomyContext.chapterId,
+                pendingTaxonomyContext.chapterName,
+                pendingTaxonomyContext.totalQuestions,
+                pendingTaxonomyContext.sources,
+                pendingTaxonomyContext.modelName
+            );
+        } else {
+            alert('Failed to save taxonomy: ' + (data.detail || 'Unknown server error'));
+            showToast('Save failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Save taxonomy error:', err);
+        alert('Error saving taxonomy: ' + err.message);
+        showToast('Error: ' + err.message, 'danger');
+    } finally {
+        if (saveBtn) saveBtn.disabled = false;
+        if (statusDiv) statusDiv.style.display = 'none';
+    }
+}
+
+async function executePlanGeneration(chapterId, chapterName, totalQuestions, sources, modelName) {
+    const planBtn = document.getElementById('start-plan-btn');
+    const statusMsg = document.getElementById('gen-status-msg');
+    const statusText = document.getElementById('gen-status-text');
+
+    const origHtml = planBtn ? planBtn.innerHTML : '';
+    if (planBtn) {
+        planBtn.disabled = true;
+        planBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Planning Blueprint...';
+    }
     if (statusMsg) {
         statusMsg.style.display = 'block';
         if (statusText) statusText.textContent = `Meta AI is architecting a curriculum blueprint for ${totalQuestions} questions across syllabus...`;
@@ -4298,9 +4615,9 @@ async function handleGeneratePlan() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 chapter_id: chapterId,
-                chapter_name: topicName,
+                chapter_name: chapterName,
                 total_questions: totalQuestions,
-                sources: sources.length > 0 ? sources : null,
+                sources: sources && sources.length > 0 ? sources : null,
                 model_name: modelName
             })
         });
@@ -4326,8 +4643,10 @@ async function handleGeneratePlan() {
         alert('Network/API error during blueprint planning: ' + err.message);
         showToast('Error: ' + err.message, 'danger');
     } finally {
-        planBtn.disabled = false;
-        planBtn.innerHTML = origHtml;
+        if (planBtn) {
+            planBtn.disabled = false;
+            planBtn.innerHTML = origHtml;
+        }
         if (statusMsg) statusMsg.style.display = 'none';
     }
 }

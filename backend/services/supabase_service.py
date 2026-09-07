@@ -265,3 +265,65 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
         return len(res.data)
     
     return 0
+
+
+def save_chapter_taxonomy(chapter_id: str, topics_data: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Persists an approved list of topics and nested subtopics into Supabase tables `topics` and `subtopics`.
+    topics_data: [
+        {
+            "name": "Topic Name",
+            "subtopics": [
+                {"name": "Subtopic Name 1"},
+                {"name": "Subtopic Name 2"}
+            ]
+        }
+    ]
+    Returns the refreshed taxonomy with generated UUIDs.
+    """
+    client = get_supabase_client()
+    created_topics = []
+
+    for top in topics_data:
+        top_name = (top.get("name") or "").strip()
+        if not top_name:
+            continue
+            
+        # Insert topic
+        topic_res = client.table("topics").insert({
+            "chapter_id": chapter_id,
+            "name": top_name
+        }).execute()
+        
+        if not topic_res.data:
+            continue
+            
+        new_topic = topic_res.data[0]
+        topic_id = new_topic.get("id")
+        
+        # Insert subtopics
+        sub_items = top.get("subtopics") or []
+        created_subtopics = []
+        
+        for sub in sub_items:
+            sub_name = sub.get("name") if isinstance(sub, dict) else str(sub)
+            sub_name = (sub_name or "").strip()
+            if not sub_name:
+                continue
+                
+            sub_res = client.table("subtopics").insert({
+                "topic_id": topic_id,
+                "name": sub_name
+            }).execute()
+            
+            if sub_res.data:
+                created_subtopics.append(sub_res.data[0])
+                
+        created_topics.append({
+            "id": topic_id,
+            "name": top_name,
+            "chapter_id": chapter_id,
+            "subtopics": created_subtopics
+        })
+        
+    return created_topics

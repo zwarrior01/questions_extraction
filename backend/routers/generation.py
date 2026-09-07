@@ -8,6 +8,7 @@ from backend.services.llm_generation_service import (
     generate_questions,
     generate_curriculum_blueprint,
     execute_curriculum_blueprint,
+    extract_chapter_taxonomy,
     DEFAULT_GENERATION_MODEL
 )
 from backend.services.verification_batch_service import (
@@ -16,13 +17,32 @@ from backend.services.verification_batch_service import (
     process_corrections,
     DEFAULT_VERIFIER_MODEL
 )
-from backend.services.supabase_service import get_supabase_client, update_staged_question, get_chapter_taxonomy
+from backend.services.supabase_service import (
+    get_supabase_client,
+    update_staged_question,
+    get_chapter_taxonomy,
+    save_chapter_taxonomy
+)
 
 router = APIRouter(prefix="/api/generation", tags=["Question Generation & Verification Pipeline"])
 
 # ==============================================================================
 # Request & Response Pydantic Schemas
 # ==============================================================================
+
+class CheckTaxonomyRequest(BaseModel):
+    chapter_id: Optional[str] = Field(None, description="Chapter UUID to check")
+
+class ExtractTaxonomyRequest(BaseModel):
+    chapter_id: Optional[str] = Field(None, description="Target chapter UUID")
+    chapter_name: Optional[str] = Field("", description="Main chapter name")
+    sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references (esp. Textbook)")
+    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
+    api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+
+class SaveTaxonomyRequest(BaseModel):
+    chapter_id: str = Field(..., description="Target chapter UUID")
+    topics: List[Dict[str, Any]] = Field(..., description="Approved topics and subtopics hierarchy")
 
 class GenerateQuestionsRequest(BaseModel):
     chapter_id: Optional[str] = Field(None, description="Target chapter ID / UUID for chapter-level generation")
@@ -244,6 +264,95 @@ async def api_execute_curriculum_plan(payload: ExecutePlanRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to execute curriculum blueprint: {str(e)}")
+
+
+@router.post("/check-taxonomy")
+async def api_check_chapter_taxonomy(payload: CheckTaxonomyRequest):
+    """
+    Checks if a chapter already has topics and subtopics stored in Supabase.
+    """
+    if not payload.chapter_id:
+        return {"has_taxonomy": False, "topics_count": 0, "subtopics_count": 0, "taxonomy": []}
+
+    try:
+        taxonomy_data = get_chapter_taxonomy(payload.chapter_id) or []
+        topics_count = len(taxonomy_data)
+        subtopics_count = sum(len(t.get("subtopics") or []) for t in taxonomy_data)
+
+        return {
+            "chapter_id": payload.chapter_id,
+            "has_taxonomy": (topics_count > 0 and subtopics_count > 0),
+            "topics_count": topics_count,
+            "subtopics_count": subtopics_count,
+            "taxonomy": taxonomy_data
+        }
+    except Exception as e:
+        print(f"[Check Taxonomy] Error checking taxonomy for {payload.chapter_id}: {e}")
+        return {"has_taxonomy": False, "topics_count": 0, "subtopics_count": 0, "taxonomy": []}
+
+
+@router.post("/extract-taxonomy")
+async def api_extract_chapter_taxonomy(payload: ExtractTaxonomyRequest):
+    """
+    Extracts a canonical hierarchical list of Topics & Subtopics from the provided Textbook Source
+    using Meta AI (Senior NCERT Taxonomist).
+    """
+    if not payload.chapter_name and not payload.chapter_id:
+        raise HTTPException(status_code=400, detail="chapter_name or chapter_id is required.")
+
+    try:
+        topics = extract_chapter_taxonomy(
+            chapter_name=payload.chapter_name or "General STEM",
+            direct_sources=payload.sources,
+            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            api_key=payload.api_key
+        )
+
+        total_subtopics = sum(len(t.get("subtopics") or []) for t in topics)
+
+        return {
+            "status": "success",
+            "message": f"Successfully extracted {len(topics)} topics and {total_subtopics} subtopics from textbook context.",
+            "chapter_id": payload.chapter_id,
+            "chapter_name": payload.chapter_name,
+            "topics_count": len(topics),
+            "subtopics_count": total_subtopics,
+            "topics": topics
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to extract chapter taxonomy: {str(e)}")
+
+
+@router.post("/save-taxonomy")
+async def api_save_chapter_taxonomy(payload: SaveTaxonomyRequest):
+    """
+    Saves approved Topics and Subtopics into Supabase tables `topics` and `subtopics`.
+    """
+    if not payload.chapter_id:
+        raise HTTPException(status_code=400, detail="chapter_id is required to save taxonomy.")
+    if not payload.topics:
+        raise HTTPException(status_code=400, detail="topics array cannot be empty.")
+
+    try:
+        created_taxonomy = save_chapter_taxonomy(
+            chapter_id=payload.chapter_id,
+            topics_data=payload.topics
+        )
+
+        total_subtopics = sum(len(t.get("subtopics") or []) for t in created_taxonomy)
+
+        return {
+            "status": "success",
+            "message": f"Successfully saved {len(created_taxonomy)} topics and {total_subtopics} subtopics to Supabase.",
+            "chapter_id": payload.chapter_id,
+            "topics": created_taxonomy
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to save taxonomy to database: {str(e)}")
 
 
 # ==============================================================================

@@ -1177,3 +1177,167 @@ def execute_curriculum_blueprint(
         "chunks_executed": len(chunk_tasks),
         "questions": all_generated
     }
+
+
+# ==============================================================================
+# 4. TAXONOMY DISCOVERY & EXTRACTION ENGINE
+# ==============================================================================
+
+def build_taxonomy_extractor_prompt() -> str:
+    """System prompt for Meta acting as Senior NCERT Syllabus Taxonomist."""
+    return """You are a Senior NCERT Curriculum Taxonomist & Examination Syllabus Architect for NEET / JEE competitive exams.
+
+Your mission is to analyze the provided chapter textbook source text, table of contents, or syllabus reference, and extract a complete, canonical, hierarchical tree of Topics and Subtopics.
+
+RULES:
+1. HIERARCHICAL INTEGRITY:
+   - Identify all distinct major overarching Topics (thematic modules/sections) covered in the chapter.
+   - Under each Topic, identify all specific, granular constituent Subtopics.
+2. PROFESSIONAL ACADEMIC STANDARD:
+   - Topic and Subtopic names must follow standard NCERT textbook nomenclature (e.g., "Refraction at Spherical Surfaces and Lenses", "Total Internal Reflection and Optical Fibres").
+   - Do NOT invent fake, vague, or overly broad topic names.
+3. FOCUS CONCEPTS:
+   - For every subtopic, provide 2 to 4 micro-diagnostic concepts in `focus_concepts` (e.g., ["lens_maker_formula", "power_of_combination", "focal_length_in_liquid"]).
+
+OUTPUT FORMAT (STRICT JSON ARRAY ONLY):
+Return ONLY a valid JSON array of topic objects adhering to this schema:
+[
+  {
+    "name": "Overarching Topic Name",
+    "subtopics": [
+      {
+        "name": "Granular Subtopic Name",
+        "focus_concepts": ["concept_1", "concept_2", "concept_3"]
+      }
+    ]
+  }
+]
+"""
+
+
+def extract_chapter_taxonomy(
+    chapter_name: str,
+    direct_sources: Optional[List[Dict[str, Any]]] = None,
+    model_name: str = DEFAULT_GENERATION_MODEL,
+    api_key: Optional[str] = None
+) -> List[Dict[str, Any]]:
+    """
+    Extracts a canonical hierarchical list of Topics and Subtopics from textbook source material using Meta AI.
+    """
+    import json_repair
+
+    client = get_meta_client(api_key)
+
+    all_cache_ids = []
+    if direct_sources:
+        for s in direct_sources:
+            cid = MetaCacheManager.upload_and_cache_source(
+                url_or_path=s.get("url", s.get("reference", "")),
+                source_type=s.get("type", TIER_TEXTBOOK),
+                title=s.get("title", ""),
+                content_override=s.get("content")
+            )
+            all_cache_ids.append(cid)
+
+    source_context, _ = MetaCacheManager.build_cached_context(all_cache_ids)
+
+    user_prompt = f"""Extract the official syllabus Topics and Subtopics for:
+- Chapter: {chapter_name or 'General STEM'}
+
+Source Textbook Reference Context:
+{source_context or '(Standard NCERT textbook structure for this chapter)'}
+
+Requirements:
+1. Extract all major Topics and each of their granular Subtopics discussed in the chapter.
+2. Include 2-4 key focus_concepts for each subtopic.
+3. Output ONLY the JSON array schema specified in the system prompt.
+"""
+
+    system_prompt = build_taxonomy_extractor_prompt()
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt}
+    ]
+
+    print(f"[Taxonomy Extractor] Calling Meta model '{model_name}' to extract taxonomy for '{chapter_name}'...")
+    response = None
+    used_model = model_name
+    try:
+        response = client.chat.completions.create(
+            model=model_name,
+            messages=messages,
+            temperature=0.4
+        )
+    except Exception as e:
+        print(f"[Taxonomy Extractor] Primary model failed: {e}. Fallback to '{FALLBACK_GENERATION_MODEL}'...")
+        used_model = FALLBACK_GENERATION_MODEL
+        response = client.chat.completions.create(
+            model=FALLBACK_GENERATION_MODEL,
+            messages=messages,
+            temperature=0.4
+        )
+
+    log_token_usage(
+        action=f"Taxonomy Extraction ({chapter_name})",
+        model_name=used_model,
+        items_count=1,
+        response_obj=response
+    )
+
+    raw_text = response.choices[0].message.content or ""
+    cleaned = clean_json_text(raw_text)
+
+    parsed = None
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        try:
+            parsed = json_repair.repair_json(cleaned, return_objects=True)
+        except Exception as e:
+            print(f"[Taxonomy Extractor] JSON parse error: {e}")
+
+    topics_list = []
+    if isinstance(parsed, list):
+        topics_list = parsed
+    elif isinstance(parsed, dict):
+        if "topics" in parsed and isinstance(parsed["topics"], list):
+            topics_list = parsed["topics"]
+        else:
+            topics_list = [parsed]
+
+    # Normalize structure
+    normalized_topics = []
+    for top in topics_list:
+        if not isinstance(top, dict):
+            continue
+        t_name = (top.get("name") or top.get("topic_name") or "").strip()
+        if not t_name:
+            continue
+            
+        subs = top.get("subtopics") or []
+        normalized_subs = []
+        for s in subs:
+            if isinstance(s, dict):
+                s_name = (s.get("name") or s.get("subtopic_name") or "").strip()
+                focus = s.get("focus_concepts") or []
+                if isinstance(focus, str):
+                    focus = [focus]
+                if s_name:
+                    normalized_subs.append({
+                        "name": s_name,
+                        "focus_concepts": focus
+                    })
+            elif isinstance(s, str) and s.strip():
+                normalized_subs.append({
+                    "name": s.strip(),
+                    "focus_concepts": []
+                })
+                
+        if normalized_subs:
+            normalized_topics.append({
+                "name": t_name,
+                "subtopics": normalized_subs
+            })
+
+    print(f"[Taxonomy Extractor] Extracted {len(normalized_topics)} topics with {sum(len(t['subtopics']) for t in normalized_topics)} subtopics.")
+    return normalized_topics
