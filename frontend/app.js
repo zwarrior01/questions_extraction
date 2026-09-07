@@ -4004,9 +4004,27 @@ function initGenerationStudio() {
         });
     }
 
-    // Generation trigger
+    // Generation triggers
     const startBtn = document.getElementById('start-generation-btn');
     if (startBtn) startBtn.addEventListener('click', handleStartGeneration);
+
+    const planBtn = document.getElementById('start-plan-btn');
+    if (planBtn) planBtn.addEventListener('click', handleGeneratePlan);
+
+    const addRowBtn = document.getElementById('add-blueprint-row-btn');
+    if (addRowBtn) addRowBtn.addEventListener('click', handleAddBlueprintRow);
+
+    const closeBpBtn = document.getElementById('close-blueprint-btn');
+    if (closeBpBtn) closeBpBtn.addEventListener('click', () => {
+        const bpContainer = document.getElementById('blueprint-container');
+        if (bpContainer) bpContainer.style.display = 'none';
+    });
+
+    const resetBpBtn = document.getElementById('reset-blueprint-btn');
+    if (resetBpBtn) resetBpBtn.addEventListener('click', handleResetBlueprint);
+
+    const approveExecBtn = document.getElementById('approve-execute-blueprint-btn');
+    if (approveExecBtn) approveExecBtn.addEventListener('click', handleApproveAndExecuteBlueprint);
 
     // Initial load
     loadGenBoards();
@@ -4197,6 +4215,355 @@ async function handleStartGeneration() {
     } finally {
         startBtn.disabled = false;
         startBtn.innerHTML = origBtnHtml;
+        if (statusMsg) statusMsg.style.display = 'none';
+    }
+}
+
+// ================================================
+// HITL CURRICULUM BLUEPRINTING & MASS GENERATION
+// ================================================
+let currentBlueprint = [];
+let initialGeneratedBlueprint = [];
+let blueprintTargetCount = 20;
+let blueprintChapterContext = { id: '', name: '' };
+
+async function handleGeneratePlan() {
+    const chapterSel = document.getElementById('gen-chapter-sel');
+    const topicSel = document.getElementById('gen-topic-sel');
+    const numQInput = document.getElementById('gen-num-q');
+    const modelSel = document.getElementById('gen-model-sel');
+
+    const chapterId = chapterSel?.value || null;
+    const chapterName = chapterSel?.options[chapterSel.selectedIndex]?.text && chapterSel.value ? chapterSel.options[chapterSel.selectedIndex].text : '';
+    const topicName = (topicSel?.options[topicSel.selectedIndex]?.text && topicSel.value) ? topicSel.options[topicSel.selectedIndex].text : (chapterName || 'General STEM');
+
+    if (!chapterId && !chapterName) {
+        alert('Please select at least a Chapter to generate a Curriculum Blueprint.');
+        if (chapterSel && !chapterSel.disabled) chapterSel.focus();
+        return;
+    }
+
+    const totalQuestions = parseInt(numQInput?.value || '20', 10);
+    const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
+
+    blueprintChapterContext = { id: chapterId, name: topicName };
+    blueprintTargetCount = totalQuestions;
+
+    // 3-Tier Sources
+    const sources = [];
+    const tbTitle = document.getElementById('source-textbook-title')?.value.trim();
+    const tbContent = document.getElementById('source-textbook-content')?.value.trim();
+    if (tbTitle || tbContent) {
+        sources.push({ type: 'textbook', title: tbTitle || 'NCERT Textbook Truth', content: tbContent });
+    }
+    const pyqTitle = document.getElementById('source-pyq-title')?.value.trim();
+    const pyqContent = document.getElementById('source-pyq-content')?.value.trim();
+    if (pyqTitle || pyqContent) {
+        sources.push({ type: 'open_source_qa', title: pyqTitle || 'PYQ Exemplar Reference', content: pyqContent });
+    }
+    const privTitle = document.getElementById('source-private-title')?.value.trim();
+    const privContent = document.getElementById('source-private-content')?.value.trim();
+    if (privTitle || privContent) {
+        sources.push({ type: 'private_reference', title: privTitle || 'Coaching Pattern Reference', content: privContent });
+    }
+
+    const planBtn = document.getElementById('start-plan-btn');
+    const statusMsg = document.getElementById('gen-status-msg');
+    const statusText = document.getElementById('gen-status-text');
+
+    const origHtml = planBtn.innerHTML;
+    planBtn.disabled = true;
+    planBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Planning Blueprint...';
+    if (statusMsg) {
+        statusMsg.style.display = 'block';
+        if (statusText) statusText.textContent = `Meta AI is architecting a curriculum blueprint for ${totalQuestions} questions across syllabus...`;
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/plan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chapter_id: chapterId,
+                chapter_name: topicName,
+                total_questions: totalQuestions,
+                sources: sources.length > 0 ? sources : null,
+                model_name: modelName
+            })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            currentBlueprint = data.blueprint || [];
+            initialGeneratedBlueprint = JSON.parse(JSON.stringify(currentBlueprint));
+            showToast(`Generated blueprint with ${currentBlueprint.length} quota slots totaling ${data.total_questions} questions!`, 'success');
+
+            const container = document.getElementById('blueprint-container');
+            if (container) {
+                container.style.display = 'block';
+                renderBlueprintTable();
+                container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        } else {
+            alert('Blueprint planning failed: ' + (data.detail || 'Unknown error'));
+            showToast('Planning failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Plan generation error:', err);
+        alert('Network/API error during blueprint planning: ' + err.message);
+        showToast('Error: ' + err.message, 'danger');
+    } finally {
+        planBtn.disabled = false;
+        planBtn.innerHTML = origHtml;
+        if (statusMsg) statusMsg.style.display = 'none';
+    }
+}
+
+function renderBlueprintTable() {
+    const tbody = document.getElementById('blueprint-table-body');
+    if (!tbody) return;
+
+    if (!currentBlueprint || currentBlueprint.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--text-muted);">No blueprint slots defined. Click "+ Add Slot" to create a quota.</td></tr>';
+        updateBlueprintTotals();
+        return;
+    }
+
+    tbody.innerHTML = currentBlueprint.map((slot, idx) => {
+        const slotNum = idx + 1;
+        const subtopicName = slot.subtopic_name || slot.topic_name || '';
+        const focusStr = Array.isArray(slot.focus_concepts) ? slot.focus_concepts.join(', ') : (slot.focus_concepts || '');
+        const isHybridChecked = slot.is_hybrid ? 'checked' : '';
+
+        return `
+            <tr data-slot-index="${idx}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 8px 10px; text-align: center; font-weight: 600; color: var(--text-muted);">${slotNum}</td>
+                <td style="padding: 8px 10px;">
+                    <input type="text" class="bp-input bp-subtopic" value="${escapeHtml(subtopicName)}" placeholder="Subtopic Name" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                </td>
+                <td style="padding: 8px 10px;">
+                    <select class="bp-input bp-type" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                        <option value="mcq" ${slot.question_type === 'mcq' ? 'selected' : ''}>MCQ</option>
+                        <option value="theory" ${slot.question_type === 'theory' ? 'selected' : ''}>Theory</option>
+                        <option value="tof" ${slot.question_type === 'tof' ? 'selected' : ''}>TOF</option>
+                        <option value="mtf" ${slot.question_type === 'mtf' ? 'selected' : ''}>MTF</option>
+                    </select>
+                </td>
+                <td style="padding: 8px 10px;">
+                    <select class="bp-input bp-section" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                        <option value="Section A" data-index="0" ${slot.section_label === 'Section A' ? 'selected' : ''}>Section A</option>
+                        <option value="Section B" data-index="1" ${slot.section_label === 'Section B' ? 'selected' : ''}>Section B</option>
+                        <option value="Section C" data-index="2" ${slot.section_label === 'Section C' ? 'selected' : ''}>Section C</option>
+                        <option value="Section D" data-index="3" ${slot.section_label === 'Section D' ? 'selected' : ''}>Section D</option>
+                    </select>
+                </td>
+                <td style="padding: 8px 10px; text-align: center;">
+                    <input type="number" class="bp-input bp-diff" min="1" max="5" value="${slot.difficulty_level || 3}" style="width: 50px; text-align: center; font-size: 11px; padding: 4px 2px;">
+                </td>
+                <td style="padding: 8px 10px; text-align: center;">
+                    <input type="number" class="bp-input bp-count" min="1" max="50" value="${slot.count || 1}" style="width: 55px; text-align: center; font-size: 11px; font-weight: bold; color: var(--primary); padding: 4px 2px;" oninput="updateBlueprintTotals()">
+                </td>
+                <td style="padding: 8px 10px;">
+                    <input type="text" class="bp-input bp-focus" value="${escapeHtml(focusStr)}" placeholder="e.g. snell_law, critical_angle" style="width: 100%; font-size: 11px; padding: 4px 6px;">
+                </td>
+                <td style="padding: 8px 10px; text-align: center;">
+                    <input type="checkbox" class="bp-input bp-hybrid" ${isHybridChecked} style="cursor: pointer;">
+                </td>
+                <td style="padding: 8px 10px; text-align: center;">
+                    <button class="btn btn-sm btn-outline" style="color: #EF4444; border-color: rgba(239,68,68,0.3); padding: 2px 6px;" onclick="handleDeleteBlueprintRow(${idx})" title="Delete slot">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    updateBlueprintTotals();
+}
+
+function updateBlueprintTotals() {
+    const rows = document.querySelectorAll('#blueprint-table-body tr');
+    let totalCount = 0;
+
+    rows.forEach(tr => {
+        const countInput = tr.querySelector('.bp-count');
+        if (countInput) {
+            const val = parseInt(countInput.value, 10);
+            if (!isNaN(val) && val > 0) totalCount += val;
+        }
+    });
+
+    const totalSpan = document.getElementById('blueprint-total-count');
+    const targetSpan = document.getElementById('blueprint-target-count');
+    const pill = document.getElementById('blueprint-quota-pill');
+
+    if (totalSpan) totalSpan.textContent = totalCount;
+    if (targetSpan) targetSpan.textContent = blueprintTargetCount;
+
+    if (pill) {
+        if (totalCount === blueprintTargetCount) {
+            pill.style.background = 'rgba(16, 185, 129, 0.15)';
+            pill.style.color = '#10B981';
+            pill.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+        } else {
+            pill.style.background = 'rgba(245, 158, 11, 0.15)';
+            pill.style.color = '#F59E0B';
+            pill.style.borderColor = 'rgba(245, 158, 11, 0.4)';
+        }
+    }
+}
+
+function syncCurrentBlueprintFromDOM() {
+    const rows = document.querySelectorAll('#blueprint-table-body tr');
+    const updated = [];
+
+    rows.forEach((tr, idx) => {
+        const subtopicInput = tr.querySelector('.bp-subtopic');
+        const typeSel = tr.querySelector('.bp-type');
+        const secSel = tr.querySelector('.bp-section');
+        const diffInput = tr.querySelector('.bp-diff');
+        const countInput = tr.querySelector('.bp-count');
+        const focusInput = tr.querySelector('.bp-focus');
+        const hybridCheckbox = tr.querySelector('.bp-hybrid');
+
+        if (!subtopicInput) return;
+
+        const origSlot = currentBlueprint[idx] || {};
+        const focusArr = (focusInput?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+        const secOpt = secSel?.options[secSel?.selectedIndex];
+        const secIndex = parseInt(secOpt?.getAttribute('data-index') || '1', 10);
+
+        updated.push({
+            slot_index: idx + 1,
+            topic_name: origSlot.topic_name || blueprintChapterContext.name || 'General STEM',
+            subtopic_id: origSlot.subtopic_id || '',
+            subtopic_name: subtopicInput.value.trim() || `Subtopic ${idx + 1}`,
+            question_type: typeSel?.value || 'mcq',
+            section_label: secSel?.value || 'Section B',
+            section_index: secIndex,
+            difficulty_level: parseInt(diffInput?.value || '3', 10),
+            count: parseInt(countInput?.value || '1', 10),
+            focus_concepts: focusArr,
+            is_hybrid: Boolean(hybridCheckbox?.checked)
+        });
+    });
+
+    currentBlueprint = updated;
+    return updated;
+}
+
+function handleAddBlueprintRow() {
+    syncCurrentBlueprintFromDOM();
+    currentBlueprint.push({
+        slot_index: currentBlueprint.length + 1,
+        topic_name: blueprintChapterContext.name || 'General STEM',
+        subtopic_id: '',
+        subtopic_name: 'Custom Target Concept Slot',
+        question_type: 'mcq',
+        section_label: 'Section B',
+        section_index: 1,
+        difficulty_level: 3,
+        count: 2,
+        focus_concepts: [],
+        is_hybrid: false
+    });
+    renderBlueprintTable();
+}
+
+function handleDeleteBlueprintRow(idx) {
+    syncCurrentBlueprintFromDOM();
+    if (idx >= 0 && idx < currentBlueprint.length) {
+        currentBlueprint.splice(idx, 1);
+        renderBlueprintTable();
+    }
+}
+
+function handleResetBlueprint() {
+    if (initialGeneratedBlueprint && initialGeneratedBlueprint.length > 0) {
+        currentBlueprint = JSON.parse(JSON.stringify(initialGeneratedBlueprint));
+        renderBlueprintTable();
+        showToast('Reset blueprint to initial AI plan.', 'info');
+    }
+}
+
+async function handleApproveAndExecuteBlueprint() {
+    const blueprint = syncCurrentBlueprintFromDOM();
+    if (!blueprint || blueprint.length === 0) {
+        alert('Please add at least one blueprint slot before generating.');
+        return;
+    }
+
+    const totalCount = blueprint.reduce((acc, row) => acc + (row.count || 0), 0);
+    const modelSel = document.getElementById('gen-model-sel');
+    const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
+
+    // 3-Tier Sources
+    const sources = [];
+    const tbTitle = document.getElementById('source-textbook-title')?.value.trim();
+    const tbContent = document.getElementById('source-textbook-content')?.value.trim();
+    if (tbTitle || tbContent) {
+        sources.push({ type: 'textbook', title: tbTitle || 'NCERT Textbook Truth', content: tbContent });
+    }
+    const pyqTitle = document.getElementById('source-pyq-title')?.value.trim();
+    const pyqContent = document.getElementById('source-pyq-content')?.value.trim();
+    if (pyqTitle || pyqContent) {
+        sources.push({ type: 'open_source_qa', title: pyqTitle || 'PYQ Exemplar Reference', content: pyqContent });
+    }
+    const privTitle = document.getElementById('source-private-title')?.value.trim();
+    const privContent = document.getElementById('source-private-content')?.value.trim();
+    if (privTitle || privContent) {
+        sources.push({ type: 'private_reference', title: privTitle || 'Coaching Pattern Reference', content: privContent });
+    }
+
+    const execBtn = document.getElementById('approve-execute-blueprint-btn');
+    const statusMsg = document.getElementById('blueprint-status-msg');
+    const statusText = document.getElementById('blueprint-status-text');
+
+    const origHtml = execBtn.innerHTML;
+    execBtn.disabled = true;
+    execBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Executing Batches...';
+    if (statusMsg) {
+        statusMsg.style.display = 'block';
+        if (statusText) statusText.textContent = `Executing chunked generation for ${totalCount} questions across ${blueprint.length} blueprint slots...`;
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/execute-plan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chapter_id: blueprintChapterContext.id,
+                chapter_name: blueprintChapterContext.name,
+                blueprint: blueprint,
+                sources: sources.length > 0 ? sources : null,
+                model_name: modelName,
+                max_chunk_size: 15
+            })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const questions = data.questions || [];
+            showToast(`Successfully generated ${questions.length} questions from blueprint and auto-staged in Supabase!`, 'success');
+
+            currentExtractedQuestions = questions;
+            if (wizard) wizard.allCollectedQuestions = [...questions];
+
+            // Switch to review tab
+            const reviewNavBtn = document.querySelector('.nav-btn[data-tab="review-tab"]');
+            if (reviewNavBtn) reviewNavBtn.click();
+            renderReviewQuestions(currentExtractedQuestions, `Blueprint: ${blueprintChapterContext.name}`);
+        } else {
+            alert('Blueprint execution failed: ' + (data.detail || 'Unknown server error'));
+            showToast('Execution failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Blueprint execution error:', err);
+        alert('Network/API error during blueprint execution: ' + err.message);
+        showToast('Error: ' + err.message, 'danger');
+    } finally {
+        execBtn.disabled = false;
+        execBtn.innerHTML = origHtml;
         if (statusMsg) statusMsg.style.display = 'none';
     }
 }

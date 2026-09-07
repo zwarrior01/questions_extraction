@@ -722,3 +722,333 @@ def generate_questions(
 
     print(f"[LLM Generation] Successfully generated {len(final_questions)} questions ({question_type}) for {section_label}.")
     return final_questions
+
+
+# ==============================================================================
+# HITL CURRICULUM BLUEPRINTING & MASS GENERATION ENGINE
+# ==============================================================================
+
+def build_planner_system_prompt(available_subtopics: Optional[List[Dict[str, str]]] = None) -> str:
+    """System prompt for Meta acting as Curriculum Architect & Examination Blueprint Designer."""
+    subtopics_block = ""
+    if available_subtopics:
+        subtopic_lines = []
+        for s in available_subtopics:
+            subtopic_lines.append(f'- ID: "{s["id"]}" -> Name: "{s["name"]}"')
+        subtopics_str = "\n".join(subtopic_lines)
+        subtopics_block = f"""
+ALLOWED SUBTOPICS TAXONOMY:
+{subtopics_str}
+"""
+
+    return f"""You are an elite STEM Curriculum Architect and Examination Blueprint Designer for competitive national exams (NEET / JEE Main & Advanced).
+
+Your mission is to construct a balanced, pedagogically rigorous examination blueprint (matrix) that distributes a requested total number of questions across subtopics, question types, sections, and cognitive difficulty levels.
+{subtopics_block}
+================================================================================
+CURRICULUM BLUEPRINTING RULES:
+================================================================================
+1. COMPREHENSIVE SUBTOPIC COVERAGE:
+   - Distribute questions equitably across all available subtopics. Ensure foundational topics receive adequate weight while advanced topics test deeper mastery.
+2. QUESTION TYPE & SECTION DISTRIBUTION:
+   - Section A (Theory / Subjective derivations & core principles): ~15-25% of total questions (`question_type`: "theory", `section_label`: "Section A", `section_index`: 0).
+   - Section B (Multiple Choice single-correct application & calculations): ~55-65% of total questions (`question_type`: "mcq", `section_label`: "Section B", `section_index`: 1).
+   - Section C (True/False evaluation or Match the Following synthesis): ~15-25% of total questions (`question_type`: "tof" or "mtf", `section_label`: "Section C", `section_index`: 2).
+3. COGNITIVE DEPTH & HYBRID SYNTHESIS:
+   - Allocate 10-20% of slots as cross-subtopic hybrid synthesis (`is_hybrid`: true) where two or more subtopics combine.
+   - For every slot, specify 2 to 4 micro-diagnostic concepts in `focus_concepts`.
+4. DIFFICULTY SPREAD:
+   - Level 1-2 (Fundamental definitions & direct formulas): ~20%
+   - Level 3 (Standard competitive exam benchmark): ~50-60%
+   - Level 4-5 (Complex multi-step numericals & edge cases): ~20-30%
+5. STRICT SUM CONSTRAINT:
+   - The sum of `count` across all rows in your output JSON array MUST EXACTLY EQUAL the requested `total_questions`.
+
+================================================================================
+OUTPUT FORMAT (STRICT JSON ARRAY ONLY):
+================================================================================
+Return ONLY a valid JSON array of blueprint slot objects. Do not include commentary, markdown code blocks, or preamble.
+
+Schema:
+[
+  {{
+    "topic_name": "Optics",
+    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_name": "Ray Optics - Refraction through Prism",
+    "question_type": "mcq",
+    "section_label": "Section B",
+    "section_index": 1,
+    "difficulty_level": 3,
+    "count": 3,
+    "focus_concepts": ["prism_formula", "minimum_deviation", "angle_of_emergence"],
+    "is_hybrid": false
+  }},
+  {{
+    "topic_name": "Optics",
+    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_name": "Wave Optics - Polarisation & Brewster's Law",
+    "question_type": "theory",
+    "section_label": "Section A",
+    "section_index": 0,
+    "difficulty_level": 4,
+    "count": 2,
+    "focus_concepts": ["brewster_angle", "polarising_angle", "refraction_relation"],
+    "is_hybrid": true
+  }}
+]
+"""
+
+
+def generate_curriculum_blueprint(
+    chapter_name: str,
+    total_questions: int = 20,
+    chapter_id: Optional[str] = None,
+    available_subtopics: Optional[List[Dict[str, str]]] = None,
+    direct_sources: Optional[List[Dict[str, Any]]] = None,
+    model_name: str = DEFAULT_GENERATION_MODEL,
+    api_key: Optional[str] = None
+) -> List[Dict[str, Any]]:
+    """
+    Generates a balanced curriculum blueprint matrix distributing total_questions across subtopics,
+    question types, sections, and difficulties using Meta's Model API.
+    """
+    import json_repair
+
+    client = get_meta_client(api_key)
+
+    # Resolve context from direct sources
+    all_cache_ids = []
+    if direct_sources:
+        for s in direct_sources:
+            cid = MetaCacheManager.upload_and_cache_source(
+                url_or_path=s.get("url", s.get("reference", "")),
+                source_type=s.get("type", TIER_TEXTBOOK),
+                title=s.get("title", ""),
+                content_override=s.get("content")
+            )
+            all_cache_ids.append(cid)
+
+    source_context, _ = MetaCacheManager.build_cached_context(all_cache_ids)
+
+    subtopics_count = len(available_subtopics) if available_subtopics else 0
+
+    user_prompt = f"""Construct a curriculum blueprint matrix for:
+- Chapter / Syllabus Topic: {chapter_name or 'General STEM'}
+- Total Questions Target: {total_questions}
+- Available Subtopics Count: {subtopics_count}
+\nSource Reference Context:
+{source_context or '(Standard NEET/JEE syllabus standards)'}
+\nRequirements:
+1. Provide a well-balanced distribution totaling exactly {total_questions} questions.
+2. Distribute across Section A (theory), Section B (mcq), and Section C (tof/mtf).
+3. Assign appropriate difficulty_level (1-5) and specific focus_concepts.
+4. Ensure every slot has a valid count >= 1 and the sum of counts == {total_questions}.
+"""
+
+    system_prompt = build_planner_system_prompt(available_subtopics=available_subtopics)
+
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt}
+    ]
+
+    print(f"[Curriculum Planner] Calling Meta model '{model_name}' for blueprint of {total_questions} questions on '{chapter_name}'...")
+
+    response = None
+    used_model = model_name
+    try:
+        response = client.chat.completions.create(
+            model=model_name,
+            messages=messages,
+            temperature=0.7
+        )
+    except Exception as e:
+        print(f"[Curriculum Planner] Primary model failed: {e}. Fallback to '{FALLBACK_GENERATION_MODEL}'...")
+        used_model = FALLBACK_GENERATION_MODEL
+        response = client.chat.completions.create(
+            model=FALLBACK_GENERATION_MODEL,
+            messages=messages,
+            temperature=0.7
+        )
+
+    log_token_usage(
+        action=f"Curriculum Blueprinting ({chapter_name})",
+        model_name=used_model,
+        items_count=total_questions,
+        response_obj=response
+    )
+
+    raw_text = response.choices[0].message.content or ""
+    cleaned = clean_json_text(raw_text)
+
+    parsed = None
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        try:
+            parsed = json_repair.repair_json(cleaned, return_objects=True)
+        except Exception as e:
+            print(f"[Curriculum Planner] JSON parse failed: {e}")
+
+    raw_slots = []
+    if isinstance(parsed, list):
+        raw_slots = [s for s in parsed if isinstance(s, dict)]
+    elif isinstance(parsed, dict):
+        if "blueprint" in parsed and isinstance(parsed["blueprint"], list):
+            raw_slots = [s for s in parsed["blueprint"] if isinstance(s, dict)]
+        elif "slots" in parsed and isinstance(parsed["slots"], list):
+            raw_slots = [s for s in parsed["slots"] if isinstance(s, dict)]
+        else:
+            raw_slots = [parsed]
+
+    # Post-process and normalize blueprint matrix
+    normalized_blueprint = []
+    current_sum = 0
+    valid_subtopic_map = {str(s["id"]).strip(): s["name"] for s in (available_subtopics or [])}
+
+    for idx, slot in enumerate(raw_slots):
+        sub_id = str(slot.get("subtopic_id") or "").strip()
+        sub_name = str(slot.get("subtopic_name") or "").strip()
+        top_name = str(slot.get("topic_name") or chapter_name).strip()
+
+        # If sub_id not matched but available, try to resolve by name
+        if sub_id not in valid_subtopic_map and available_subtopics:
+            matched = False
+            for s in available_subtopics:
+                if s["name"].lower() in sub_name.lower() or sub_name.lower() in s["name"].lower():
+                    sub_id = s["id"]
+                    sub_name = s["name"]
+                    matched = True
+                    break
+            if not matched and available_subtopics:
+                sub_id = available_subtopics[idx % len(available_subtopics)]["id"]
+                if not sub_name:
+                    sub_name = available_subtopics[idx % len(available_subtopics)]["name"]
+
+        qtype = str(slot.get("question_type") or "mcq").strip().lower()
+        if qtype not in ["mcq", "theory", "tof", "mtf"]:
+            qtype = "mcq"
+
+        sec_label = str(slot.get("section_label") or ("Section A" if qtype == "theory" else ("Section C" if qtype in ["tof", "mtf"] else "Section B"))).strip()
+        sec_idx = int(slot.get("section_index", 0 if "A" in sec_label else (1 if "B" in sec_label else 2)))
+        diff = int(slot.get("difficulty_level", 3))
+        count = max(1, int(slot.get("count", 1)))
+        focus = slot.get("focus_concepts") or []
+        if isinstance(focus, str):
+            focus = [focus]
+        is_hyb = bool(slot.get("is_hybrid", False))
+
+        norm_item = {
+            "slot_index": idx + 1,
+            "topic_name": top_name or chapter_name,
+            "subtopic_id": sub_id,
+            "subtopic_name": sub_name or f"Subtopic {idx + 1}",
+            "question_type": qtype,
+            "section_label": sec_label,
+            "section_index": sec_idx,
+            "difficulty_level": max(1, min(5, diff)),
+            "count": count,
+            "focus_concepts": focus,
+            "is_hybrid": is_hyb
+        }
+        normalized_blueprint.append(norm_item)
+        current_sum += count
+
+    # Adjust count total if there is a minor variance
+    if normalized_blueprint and current_sum != total_questions:
+        diff_count = total_questions - current_sum
+        largest_slot = max(normalized_blueprint, key=lambda x: x["count"])
+        if largest_slot["count"] + diff_count >= 1:
+            largest_slot["count"] += diff_count
+        else:
+            normalized_blueprint[0]["count"] = max(1, normalized_blueprint[0]["count"] + diff_count)
+
+    print(f"[Curriculum Planner] Generated {len(normalized_blueprint)} blueprint slot(s) totaling {sum(s['count'] for s in normalized_blueprint)} questions.")
+    return normalized_blueprint
+
+
+def execute_curriculum_blueprint(
+    blueprint: List[Dict[str, Any]],
+    session_id: Optional[str] = None,
+    chapter_id: Optional[str] = None,
+    chapter_name: str = "",
+    direct_sources: Optional[List[Dict[str, Any]]] = None,
+    model_name: str = DEFAULT_GENERATION_MODEL,
+    api_key: Optional[str] = None,
+    max_chunk_size: int = 15
+) -> Dict[str, Any]:
+    """
+    Executes a validated curriculum blueprint by chunking large quotas into safe batches (<= max_chunk_size)
+    and generating targeted questions auto-staged in Supabase.
+    """
+    import uuid
+    session_id = session_id or f"blueprint_session_{uuid.uuid4().hex[:10]}"
+    all_generated = []
+    total_planned = sum(int(item.get("count", 1)) for item in blueprint)
+    chunk_tasks = []
+
+    # Decompose blueprint items into safe chunk tasks (<= 15 questions per call)
+    for slot in blueprint:
+        slot_count = max(1, int(slot.get("count", 1)))
+        sub_id = slot.get("subtopic_id") or ""
+        sub_name = slot.get("subtopic_name") or ""
+        top_name = slot.get("topic_name") or chapter_name
+        q_type = slot.get("question_type") or "mcq"
+        sec_label = slot.get("section_label") or "Section B"
+        sec_idx = int(slot.get("section_index", 1))
+        diff = int(slot.get("difficulty_level", 3))
+        focus = slot.get("focus_concepts") or []
+
+        remaining = slot_count
+        while remaining > 0:
+            chunk_size = min(remaining, max_chunk_size)
+            chunk_tasks.append({
+                "subtopic_id": sub_id,
+                "subtopic_name": sub_name,
+                "topic_name": top_name,
+                "question_type": q_type,
+                "section_label": sec_label,
+                "section_index": sec_idx,
+                "difficulty_level": diff,
+                "num_questions": chunk_size,
+                "focus_concepts": focus
+            })
+            remaining -= chunk_size
+
+    print(f"[Blueprint Executor] Executing {len(chunk_tasks)} chunk tasks for {total_planned} total questions (session: {session_id})...")
+
+    # Run generation for each chunk
+    for c_idx, task in enumerate(chunk_tasks):
+        enriched_subtopic = task["subtopic_name"]
+        if task["focus_concepts"]:
+            enriched_subtopic += f" (Focus: {', '.join(task['focus_concepts'])})"
+
+        try:
+            questions = generate_questions(
+                subtopic_id=task["subtopic_id"],
+                topic_name=task["topic_name"],
+                subtopic_name=enriched_subtopic,
+                chapter_id=chapter_id,
+                direct_sources=direct_sources,
+                num_questions=task["num_questions"],
+                question_type=task["question_type"],
+                difficulty_level=task["difficulty_level"],
+                section_label=task["section_label"],
+                section_index=task["section_index"],
+                model_name=model_name,
+                api_key=api_key,
+                session_id=session_id,
+                auto_stage_supabase=True
+            )
+            all_generated.extend(questions)
+            print(f"[Blueprint Executor] Chunk {c_idx + 1}/{len(chunk_tasks)}: generated {len(questions)} {task['question_type']} questions.")
+        except Exception as e:
+            print(f"[Blueprint Executor] Chunk {c_idx + 1}/{len(chunk_tasks)} failed: {e}")
+
+    return {
+        "session_id": session_id,
+        "total_planned": total_planned,
+        "total_generated": len(all_generated),
+        "chunks_executed": len(chunk_tasks),
+        "questions": all_generated
+    }

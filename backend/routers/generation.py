@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field
 
 from backend.services.llm_generation_service import (
     generate_questions,
+    generate_curriculum_blueprint,
+    execute_curriculum_blueprint,
     DEFAULT_GENERATION_MODEL
 )
 from backend.services.verification_batch_service import (
@@ -36,6 +38,24 @@ class GenerateQuestionsRequest(BaseModel):
     sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+
+class PlanGenerationRequest(BaseModel):
+    chapter_id: Optional[str] = Field(None, description="Target chapter UUID")
+    chapter_name: Optional[str] = Field("", description="Main chapter or topic name")
+    total_questions: Optional[int] = Field(20, ge=1, le=200, description="Total target questions across blueprint")
+    sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
+    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
+    api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+
+class ExecutePlanRequest(BaseModel):
+    session_id: Optional[str] = Field(None, description="Staging session ID")
+    chapter_id: Optional[str] = Field(None, description="Target chapter UUID")
+    chapter_name: Optional[str] = Field("", description="Main chapter name")
+    blueprint: List[Dict[str, Any]] = Field(..., description="List of blueprint slot allocations")
+    sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
+    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
+    api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+    max_chunk_size: Optional[int] = Field(15, ge=1, le=25, description="Maximum question chunk size per LLM call")
 
 class SubmitBatchRequest(BaseModel):
     model_name: Optional[str] = Field(DEFAULT_VERIFIER_MODEL, description="Gemini verifier model")
@@ -129,6 +149,97 @@ async def api_generate_questions(payload: GenerateQuestionsRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Question generation failed: {str(e)}")
+
+
+@router.post("/plan")
+async def api_generate_curriculum_plan(payload: PlanGenerationRequest):
+    """
+    Generates a balanced curriculum blueprint matrix distributing total_questions across subtopics,
+    question types, sections, and difficulties using Meta's Model API.
+    """
+    if not payload.chapter_id and not payload.chapter_name:
+        raise HTTPException(status_code=400, detail="Either chapter_id or chapter_name must be provided.")
+
+    available_subtopics = None
+    if payload.chapter_id:
+        try:
+            taxonomy_data = get_chapter_taxonomy(payload.chapter_id)
+            if taxonomy_data:
+                subtopics_list = []
+                for topic in taxonomy_data:
+                    top_name = topic.get("name", "")
+                    for sub in topic.get("subtopics", []) or []:
+                        s_id = sub.get("id")
+                        s_name = sub.get("name")
+                        if s_id and s_name:
+                            full_name = f"{top_name} - {s_name}" if top_name else s_name
+                            subtopics_list.append({"id": str(s_id), "name": full_name})
+                if subtopics_list:
+                    available_subtopics = subtopics_list
+        except Exception as e:
+            print(f"[Plan Endpoint] Warning: Could not fetch taxonomy for chapter {payload.chapter_id}: {e}")
+
+    try:
+        blueprint = generate_curriculum_blueprint(
+            chapter_name=payload.chapter_name or "General STEM",
+            total_questions=payload.total_questions or 20,
+            chapter_id=payload.chapter_id,
+            available_subtopics=available_subtopics,
+            direct_sources=payload.sources,
+            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            api_key=payload.api_key
+        )
+
+        total_planned = sum(int(slot.get("count", 1)) for slot in blueprint)
+
+        return {
+            "status": "success",
+            "message": f"Generated curriculum blueprint with {len(blueprint)} slots totaling {total_planned} questions.",
+            "chapter_name": payload.chapter_name,
+            "chapter_id": payload.chapter_id,
+            "total_questions": total_planned,
+            "slots_count": len(blueprint),
+            "blueprint": blueprint
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to generate curriculum blueprint: {str(e)}")
+
+
+@router.post("/execute-plan")
+async def api_execute_curriculum_plan(payload: ExecutePlanRequest):
+    """
+    Executes a human-approved curriculum blueprint matrix by chunking large counts into safe sizes
+    (<= 15 questions per LLM call) and auto-staging all generated questions to Supabase.
+    """
+    if not payload.blueprint:
+        raise HTTPException(status_code=400, detail="Blueprint array cannot be empty.")
+
+    session_id = payload.session_id or f"plan_exec_{uuid.uuid4().hex[:10]}"
+
+    try:
+        result = execute_curriculum_blueprint(
+            blueprint=payload.blueprint,
+            session_id=session_id,
+            chapter_id=payload.chapter_id,
+            chapter_name=payload.chapter_name or "",
+            direct_sources=payload.sources,
+            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            api_key=payload.api_key,
+            max_chunk_size=payload.max_chunk_size or 15
+        )
+
+        return {
+            "status": "success",
+            "message": f"Successfully executed blueprint: generated and staged {result.get('total_generated', 0)} of {result.get('total_planned', 0)} questions.",
+            **result
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to execute curriculum blueprint: {str(e)}")
+
 
 # ==============================================================================
 # 2. BATCH VERIFICATION STATE MACHINE (FOR CRON TRIGGERS)
