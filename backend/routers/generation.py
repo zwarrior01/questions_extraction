@@ -1,7 +1,7 @@
 import os
 import uuid
 from typing import List, Dict, Any, Optional
-from fastapi import APIRouter, HTTPException, Query, Body
+from fastapi import APIRouter, HTTPException, Query, Body, BackgroundTasks
 from pydantic import BaseModel, Field
 
 from backend.services.llm_generation_service import (
@@ -20,6 +20,7 @@ from backend.services.verification_batch_service import (
 from backend.services.supabase_service import (
     get_supabase_client,
     update_staged_question,
+    get_staged_questions,
     get_chapter_taxonomy,
     save_chapter_taxonomy
 )
@@ -233,18 +234,21 @@ async def api_generate_curriculum_plan(payload: PlanGenerationRequest):
 
 
 @router.post("/execute-plan")
-async def api_execute_curriculum_plan(payload: ExecutePlanRequest):
+async def api_execute_curriculum_plan(payload: ExecutePlanRequest, background_tasks: BackgroundTasks):
     """
-    Executes a human-approved curriculum blueprint matrix by chunking large counts into safe sizes
-    (<= 15 questions per LLM call) and auto-staging all generated questions to Supabase.
+    Executes a human-approved curriculum blueprint matrix asynchronously using BackgroundTasks.
+    Returns immediately with status='processing' and session_id to prevent gateway timeouts (502).
     """
     if not payload.blueprint:
         raise HTTPException(status_code=400, detail="Blueprint array cannot be empty.")
 
     session_id = payload.session_id or f"plan_exec_{uuid.uuid4().hex[:10]}"
+    total_planned = sum(int(slot.get("count", 1)) for slot in payload.blueprint)
 
     try:
-        result = execute_curriculum_blueprint(
+        # Spawn execution in background thread without blocking main request
+        background_tasks.add_task(
+            execute_curriculum_blueprint,
             blueprint=payload.blueprint,
             session_id=session_id,
             chapter_id=payload.chapter_id,
@@ -256,14 +260,46 @@ async def api_execute_curriculum_plan(payload: ExecutePlanRequest):
         )
 
         return {
-            "status": "success",
-            "message": f"Successfully executed blueprint: generated and staged {result.get('total_generated', 0)} of {result.get('total_planned', 0)} questions.",
-            **result
+            "status": "processing",
+            "message": f"Blueprint execution started in background for {len(payload.blueprint)} slots totaling {total_planned} questions.",
+            "session_id": session_id,
+            "total_planned": total_planned,
+            "slots_count": len(payload.blueprint)
         }
     except Exception as e:
         import traceback
         traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Failed to execute curriculum blueprint: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to start blueprint execution: {str(e)}")
+
+
+@router.get("/session/{session_id}")
+async def api_get_session_questions(session_id: str):
+    """
+    Fetches staged questions generated for a specific blueprint execution session.
+    """
+    try:
+        rows = get_staged_questions(session_id)
+        questions = []
+        for r in rows:
+            q_data = r.get("question_data") or {}
+            if "verified" not in q_data:
+                q_data["verified"] = r.get("verified")
+            if "verification_data" not in q_data:
+                q_data["verification_data"] = r.get("verification_data")
+            if "staged_id" not in q_data:
+                q_data["staged_id"] = r.get("id")
+            questions.append(q_data)
+
+        return {
+            "status": "success",
+            "session_id": session_id,
+            "count": len(questions),
+            "questions": questions
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to fetch session questions: {str(e)}")
 
 
 @router.post("/check-taxonomy")

@@ -4878,8 +4878,68 @@ async function handleApproveAndExecuteBlueprint() {
             })
         });
 
+        // Strict error checking before JSON parse to prevent HTML/502 Bad Gateway crashes
+        if (!res.ok) {
+            const errorText = await res.text();
+            console.error(`Server error response (${res.status}):`, errorText);
+            alert(`Server error (${res.status}). Check backend logs.`);
+            showToast(`Server error (${res.status}). Check backend logs.`, 'danger');
+            throw new Error(`Server error (${res.status}). Check backend logs.`);
+        }
+
         const data = await res.json();
-        if (res.ok && data.status === 'success') {
+
+        // Case A: Background task execution (Non-blocking)
+        if (data.status === 'processing') {
+            const sessionId = data.session_id;
+            const targetQuestions = data.total_planned || totalCount;
+            showToast(`Blueprint generation started in background (${targetQuestions} questions)...`, 'info');
+
+            // Progressive background polling loop
+            let pollAttempts = 0;
+            const maxPollAttempts = 100; // 5 minutes max (3s interval)
+            let finalQuestions = [];
+
+            while (pollAttempts < maxPollAttempts) {
+                await new Promise(r => setTimeout(r, 3000));
+                pollAttempts++;
+
+                try {
+                    const sessionRes = await fetch(API_BASE_URL + `/api/generation/session/${sessionId}`);
+                    if (sessionRes.ok) {
+                        const sessionData = await sessionRes.json();
+                        const stagedCount = sessionData.count || 0;
+                        finalQuestions = sessionData.questions || [];
+
+                        if (statusText) {
+                            statusText.textContent = `Generating & staging questions in background: ${stagedCount} of ${targetQuestions} completed...`;
+                        }
+
+                        // If all expected questions are generated
+                        if (stagedCount >= targetQuestions && targetQuestions > 0) {
+                            break;
+                        }
+                    }
+                } catch (pollErr) {
+                    console.warn('Session poll check warning:', pollErr);
+                }
+            }
+
+            if (finalQuestions.length > 0) {
+                showToast(`Successfully generated ${finalQuestions.length} questions from blueprint and staged in Supabase!`, 'success');
+                currentExtractedQuestions = finalQuestions;
+                if (wizard) wizard.allCollectedQuestions = [...finalQuestions];
+
+                // Switch to review tab
+                const reviewNavBtn = document.querySelector('.nav-btn[data-tab="review-tab"]');
+                if (reviewNavBtn) reviewNavBtn.click();
+                renderReviewQuestions(currentExtractedQuestions, `Blueprint: ${blueprintChapterContext.name}`);
+            } else {
+                showToast('Background generation in progress. Check Supabase or Review tab shortly.', 'info');
+            }
+        }
+        // Case B: Synchronous immediate execution fallback
+        else if (data.status === 'success') {
             const questions = data.questions || [];
             showToast(`Successfully generated ${questions.length} questions from blueprint and auto-staged in Supabase!`, 'success');
 
@@ -4896,7 +4956,6 @@ async function handleApproveAndExecuteBlueprint() {
         }
     } catch (err) {
         console.error('Blueprint execution error:', err);
-        alert('Network/API error during blueprint execution: ' + err.message);
         showToast('Error: ' + err.message, 'danger');
     } finally {
         execBtn.disabled = false;
