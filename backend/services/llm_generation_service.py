@@ -797,7 +797,7 @@ CRITICAL BLUEPRINTING RULES:
 
 4. COGNITIVE DEPTH & HYBRID SYNTHESIS:
    - Allocate 10-20% of slots as cross-subtopic hybrid synthesis (`is_hybrid`: true) where two or more subtopics combine into higher-order questions.
-   - For every slot, specify 2 to 4 micro-diagnostic concepts in `focus_concepts`.
+   - For every slot, specify comprehensive micro-diagnostic concepts, formulas, and explicit numerical problem archetypes (e.g. `numerical_<problem_type>`) in `focus_concepts` without arbitrary limits.
 
 5. AUTONOMOUS & DIVERSE DIFFICULTY ALLOCATION PER TOPIC/SUBTOPIC:
    - The LLM has full autonomous flexibility to evaluate concept depth and decide difficulty levels (1 to 5).
@@ -1187,17 +1187,26 @@ def build_taxonomy_extractor_prompt() -> str:
     """System prompt for Meta acting as Senior NCERT Syllabus Taxonomist."""
     return """You are a Senior NCERT Curriculum Taxonomist & Examination Syllabus Architect for NEET / JEE competitive exams.
 
-Your mission is to analyze the provided chapter textbook source text, table of contents, or syllabus reference, and extract a complete, canonical, hierarchical tree of Topics and Subtopics.
+Your mission is to analyze the provided 3-Tier source reference context (Tier 1 Textbook Truth, Tier 2 PYQ Past Exams, Tier 3 Coaching Notes) and extract a complete, canonical, exhaustive hierarchical tree of Topics and Subtopics.
 
-RULES:
-1. HIERARCHICAL INTEGRITY:
-   - Identify all distinct major overarching Topics (thematic modules/sections) covered in the chapter.
-   - Under each Topic, identify all specific, granular constituent Subtopics.
+CRITICAL RULES:
+1. EXHAUSTIVE SYLLABUS COVERAGE (NO ARTIFICIAL CAP ON SUBTOPICS):
+   - Identify ALL distinct major overarching Topics (thematic modules/sections) covered in the chapter.
+   - Under each Topic, extract EVERY granular Subtopic, sub-section, derivation, and theory module covered in the source materials.
+   - DO NOT artificially limit, compress, or cap the number of subtopics (do not restrict to 3 subtopics). If a topic covers 4, 6, 8, or 12 distinct sub-themes or derivations, list ALL of them exhaustively.
+
 2. PROFESSIONAL ACADEMIC STANDARD:
-   - Topic and Subtopic names must follow standard NCERT textbook nomenclature (e.g., "Refraction at Spherical Surfaces and Lenses", "Total Internal Reflection and Optical Fibres").
-   - Do NOT invent fake, vague, or overly broad topic names.
-3. FOCUS CONCEPTS:
-   - For every subtopic, provide 2 to 4 micro-diagnostic concepts in `focus_concepts` (e.g., ["lens_maker_formula", "power_of_combination", "focal_length_in_liquid"]).
+   - Topic and Subtopic names must follow standard NCERT textbook and competitive exam nomenclature (e.g., "Refraction at Spherical Surfaces and Lenses", "Total Internal Reflection and Optical Fibres", "Young's Double Slit Experiment and Fringe Width").
+   - Do NOT invent vague, non-standard, or generic names.
+
+3. CROSS-SOURCE NUMERICAL ARCHETYPE & FORMULA HARVESTING:
+   - Cross-examine ALL provided sources: Tier 1 Textbook, Tier 2 PYQ Exam papers, and Tier 3 Coaching references.
+   - If numerical questions, calculation setups, formula applications, or standard numerical problem types are asked, discussed, or implied in the PYQ or reference sources for a subtopic, EXPLICITLY extract those numerical problem archetypes as dedicated keywords.
+   - Tag numerical problem types with descriptive prefixes or labels (e.g., "numerical_lens_maker_formula", "numerical_refrigerator_cop", "numerical_apparent_depth_shift", "numerical_carnot_engine_efficiency", "numerical_fringe_shift_with_slab", "numerical_combination_power").
+
+4. COMPREHENSIVE MICRO-DIAGNOSTIC CONCEPTS & KEYWORDS (NO COUNT LIMIT):
+   - For every subtopic, provide ALL essential micro-diagnostic concepts, fundamental laws, key variables, derivation names, and numerical archetypes in `focus_concepts` (e.g., ["lens_maker_assumptions", "cartesian_sign_convention", "power_of_combination", "focal_length_in_liquid", "numerical_lens_displacement_method", "numerical_equivalent_power"]).
+   - There is NO arbitrary limit on the number of keywords per subtopic. Include all relevant keywords to enable precise downstream question mapping and student diagnostic tracking.
 
 OUTPUT FORMAT (STRICT JSON ARRAY ONLY):
 Return ONLY a valid JSON array of topic objects adhering to this schema:
@@ -1207,7 +1216,13 @@ Return ONLY a valid JSON array of topic objects adhering to this schema:
     "subtopics": [
       {
         "name": "Granular Subtopic Name",
-        "focus_concepts": ["concept_1", "concept_2", "concept_3"]
+        "focus_concepts": [
+          "core_concept_1",
+          "core_concept_2",
+          "derivation_formula_name",
+          "numerical_calculation_archetype_1",
+          "numerical_calculation_archetype_2"
+        ]
       }
     ]
   }
@@ -1241,16 +1256,17 @@ def extract_chapter_taxonomy(
 
     source_context, _ = MetaCacheManager.build_cached_context(all_cache_ids)
 
-    user_prompt = f"""Extract the official syllabus Topics and Subtopics for:
+    user_prompt = f"""Extract the exhaustive, canonical syllabus Topics and Subtopics for:
 - Chapter: {chapter_name or 'General STEM'}
 
-Source Textbook Reference Context:
-{source_context or '(Standard NCERT textbook structure for this chapter)'}
+Available Multi-Tier Source Context (Textbook Truth, PYQs & Past Exams, Coaching Notes):
+{source_context or '(Standard NCERT textbook & competitive exam structure for this chapter)'}
 
 Requirements:
-1. Extract all major Topics and each of their granular Subtopics discussed in the chapter.
-2. Include 2-4 key focus_concepts for each subtopic.
-3. Output ONLY the JSON array schema specified in the system prompt.
+1. Extract ALL major Topics and ALL granular Subtopics discussed across the provided textbook and exam sources. Do NOT limit or truncate the number of subtopics (cover the entire syllabus without caps).
+2. Cross-examine PYQs and problem references: If numerical questions or calculation problems are asked for any subtopic, explicitly include dedicated numerical keywords (e.g. `numerical_<problem_pattern>`) in `focus_concepts`.
+3. Provide comprehensive micro-diagnostic concepts, formulas, and keywords for each subtopic without any artificial count limits.
+4. Output ONLY the JSON array schema specified in the system prompt.
 """
 
     system_prompt = build_taxonomy_extractor_prompt()

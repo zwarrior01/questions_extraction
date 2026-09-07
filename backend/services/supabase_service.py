@@ -232,6 +232,19 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
                 "options": options_list,
                 "correct_answer": correct_text
             }
+
+        # Preserve micro-diagnostic keywords and metadata inside question_data JSONB
+        req_kw = q.get("required_keywords") or q.get("focus_concepts") or (q.get("question_data") or {}).get("required_keywords") or (q.get("question_data") or {}).get("focus_concepts") or []
+        if req_kw:
+            question_data["required_keywords"] = req_kw
+            question_data["focus_concepts"] = req_kw
+
+        if q.get("difficulty_level"):
+            question_data["difficulty_level"] = q.get("difficulty_level")
+        if q.get("section_label"):
+            question_data["section_label"] = q.get("section_label")
+        if q.get("section_index") is not None:
+            question_data["section_index"] = q.get("section_index")
             
         verified = q.get("verified")
         verification_data = q.get("verification_data") or {
@@ -317,7 +330,10 @@ def save_chapter_taxonomy(chapter_id: str, topics_data: List[Dict[str, Any]]) ->
             }).execute()
             
             if sub_res.data:
-                created_subtopics.append(sub_res.data[0])
+                sub_dict = dict(sub_res.data[0])
+                if isinstance(sub, dict) and "focus_concepts" in sub:
+                    sub_dict["focus_concepts"] = sub["focus_concepts"]
+                created_subtopics.append(sub_dict)
                 
         created_topics.append({
             "id": topic_id,
