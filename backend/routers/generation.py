@@ -57,6 +57,7 @@ class GenerateQuestionsRequest(BaseModel):
     section_index: Optional[int] = Field(None, description="Adaptive test section index (e.g. 0, 1, 2)")
     session_id: Optional[str] = Field(None, description="Staging session ID; generated automatically if omitted")
     sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
+    distribution_targets: Optional[List[Dict[str, Any]]] = Field(None, description="Grouped targets for multi-subtopic/type distribution")
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
@@ -152,6 +153,7 @@ async def api_generate_questions(payload: GenerateQuestionsRequest):
             difficulty_level=payload.difficulty_level or 3,
             section_label=payload.section_label,
             section_index=payload.section_index,
+            distribution_targets=payload.distribution_targets,
             model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
             api_key=payload.api_key,
             session_id=session_id,

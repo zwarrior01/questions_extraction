@@ -188,8 +188,21 @@ class MetaCacheManager:
         return ("\n".join(context_parts), source_metadata_list)
 
 
-def build_generation_system_prompt(available_subtopics: Optional[List[Dict[str, str]]] = None) -> str:
-    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types with dynamic subtopic auto-mapping."""
+def build_generation_system_prompt(
+    available_subtopics: Optional[List[Dict[str, str]]] = None,
+    distribution_targets: Optional[List[Dict[str, Any]]] = None,
+    num_questions: int = 5
+) -> str:
+    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types with dynamic subtopic auto-mapping and distribution targets."""
+    distribution_prompt_block = ""
+    if distribution_targets:
+        distribution_prompt_block = f"""
+================================================================================
+EXACT TARGET DISTRIBUTION BREAKDOWN:
+================================================================================
+You must generate EXACTLY {num_questions} questions. You MUST strictly follow this exact distribution breakdown across topics and question types: {json.dumps(distribution_targets)}. Ensure the 'question_type' field in your JSON output exactly matches the type requested for each generated question.
+"""
+
     subtopics_prompt_block = ""
     if available_subtopics:
         subtopic_lines = []
@@ -213,6 +226,7 @@ Ensure each question object has `subtopic_id` set to one of the above IDs.
     return f"""You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
 
 You will generate original, conceptually deep, and rigorous questions based on the provided topic, subtopic, question type, and 3-Tier Source references.
+{distribution_prompt_block}
 {subtopics_prompt_block}
 ================================================================================
 CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
@@ -369,6 +383,7 @@ def generate_questions(
     difficulty_level: int = 3,
     section_label: Optional[str] = None,
     section_index: Optional[int] = None,
+    distribution_targets: Optional[List[Dict[str, Any]]] = None,
     model_name: str = DEFAULT_GENERATION_MODEL,
     api_key: Optional[str] = None,
     session_id: Optional[str] = None,
@@ -377,7 +392,7 @@ def generate_questions(
     """
     Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
     with prompt context caching, dynamic subtopic classification across chapter taxonomy, 3-Tier Source rules,
-    diagnostic keyword tagging, and adaptive section mapping.
+    diagnostic keyword tagging, adaptive section mapping, and grouped distribution targets.
 
     Returns a list of structured question dictionaries ready for verification and staging.
     """
@@ -385,7 +400,7 @@ def generate_questions(
 
     client = get_meta_client(api_key)
 
-    is_mixed = (str(question_type or "").lower() == "mixed")
+    is_mixed = (str(question_type or "").lower() == "mixed") or bool(distribution_targets)
     is_auto_section = (not section_label or str(section_label).lower() == "auto")
 
     # Determine default section_label and section_index if not supplied and not in mixed/auto mode
@@ -440,7 +455,27 @@ def generate_questions(
     diff_str = f"{difficulty_level} (Scale 1-5)" if (difficulty_level and int(difficulty_level) > 0) else "Auto / Diverse (Span realistic, varied difficulty levels from Level 2 foundational to Level 5 advanced across the generated questions)"
 
     # Build User Prompt
-    if is_mixed:
+    if distribution_targets:
+        user_prompt_lines = [
+            f"Generate EXACTLY {num_questions} original, high-quality questions following this target distribution breakdown:",
+            f"- Grouped Distribution Breakdown: {json.dumps(distribution_targets)}",
+            f"- Target Chapter / Topic: {topic_name or 'General STEM'}",
+            f"- Target Subtopic Scope: {target_subtopic_display}",
+            f"- Target Difficulty: {diff_str}",
+            "\nSection Blueprint Rules for Question Types:",
+            "  * 'theory' questions MUST have section_label='Section A' and section_index=0",
+            "  * 'mcq' questions MUST have section_label='Section B' and section_index=1",
+            "  * 'tof' and 'mtf' questions MUST have section_label='Section C' and section_index=2",
+            "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
+            source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
+            "\nIMPORTANT REQUIREMENTS:",
+            "1. You MUST generate the exact count and question_type specified for each item in the distribution breakdown.",
+            "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
+            "3. Dynamically assign realistic, varied `difficulty_level` (1 to 5) for each question according to its cognitive depth.",
+            "4. Provide required_keywords array (2-6 micro-concepts).",
+            "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
+        ]
+    elif is_mixed:
         user_prompt_lines = [
             f"Generate {num_questions} original, high-quality questions in MIXED MODE across multiple question types:",
             f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
@@ -489,7 +524,11 @@ def generate_questions(
 
     user_prompt = "\n".join(user_prompt_lines)
 
-    system_prompt = build_generation_system_prompt(available_subtopics=available_subtopics)
+    system_prompt = build_generation_system_prompt(
+        available_subtopics=available_subtopics,
+        distribution_targets=distribution_targets,
+        num_questions=num_questions
+    )
 
     messages = [
         {"role": "system", "content": system_prompt},
@@ -545,9 +584,18 @@ def generate_questions(
         else:
             raw_list = [parsed]
 
+    # Build expanded fallback slot list if distribution_targets is provided
+    expanded_slot_fallbacks = []
+    if distribution_targets:
+        for dt in distribution_targets:
+            c = max(1, int(dt.get("count", 1)))
+            for _ in range(c):
+                expanded_slot_fallbacks.append(dt)
+
     # Post-process and standardize question records
     final_questions = []
     for idx, item in enumerate(raw_list):
+        slot_fallback = expanded_slot_fallbacks[idx] if idx < len(expanded_slot_fallbacks) else (expanded_slot_fallbacks[-1] if expanded_slot_fallbacks else {})
         q_text = item.get("question_text", "")
         if not q_text:
             continue
@@ -634,7 +682,7 @@ def generate_questions(
             if q_section_index is None:
                 q_section_index = resolved_section_index if resolved_section_index is not None else 0
         req_kw = item.get("required_keywords", [])
-        diff = int(item.get("difficulty_level", difficulty_level))
+        diff = int(item.get("difficulty_level") or slot_fallback.get("difficulty") or difficulty_level)
         
         raw_q_data = item.get("question_data") or {}
         c_ans = str(item.get("correct_answer") or raw_q_data.get("correct_answer", ""))
@@ -731,10 +779,17 @@ def generate_questions(
             valid_ids = {str(s["id"]).strip() for s in available_subtopics}
             if raw_subtopic_id in valid_ids:
                 final_subtopic_id = raw_subtopic_id
-            elif not final_subtopic_id and available_subtopics:
-                final_subtopic_id = str(available_subtopics[0]["id"])
+            elif not final_subtopic_id:
+                if slot_fallback.get("subtopic_id") and str(slot_fallback.get("subtopic_id")) in valid_ids:
+                    final_subtopic_id = str(slot_fallback.get("subtopic_id"))
+                elif available_subtopics:
+                    final_subtopic_id = str(available_subtopics[0]["id"])
         elif raw_subtopic_id:
             final_subtopic_id = raw_subtopic_id
+        elif slot_fallback.get("subtopic_id"):
+            final_subtopic_id = str(slot_fallback.get("subtopic_id"))
+
+        subj_name = item.get("topic_name") or slot_fallback.get("topic") or topic_name or "General"
 
         q_obj = {
             "question_number": str(idx + 1),
@@ -750,7 +805,7 @@ def generate_questions(
             "required_keywords": req_kw,
             "subtopic_id": final_subtopic_id,
             "difficulty_level": diff,
-            "subject": topic_name or "General",
+            "subject": subj_name,
             "session_id": session_id,
             "is_ai_generated": True,
             "verified": None,
@@ -1165,31 +1220,31 @@ def execute_curriculum_blueprint(
     max_chunk_size: int = 15
 ) -> Dict[str, Any]:
     """
-    Executes a validated curriculum blueprint by chunking large quotas into safe batches (<= max_chunk_size)
-    and generating targeted questions auto-staged in Supabase.
+    Executes a human-approved curriculum blueprint by aggregating slots into smart unified chunks
+    (<= max_chunk_size questions per API call) sorted by question_type and topic, drastically reducing
+    API calls while preserving exact syllabus distribution targets.
     """
     import uuid
     session_id = session_id or f"blueprint_session_{uuid.uuid4().hex[:10]}"
     all_generated = []
     total_planned = sum(int(item.get("count", 1)) for item in blueprint)
-    chunk_tasks = []
 
-    # Decompose blueprint items into safe chunk tasks (<= 15 questions per call)
+    # Step 1: Flatten
+    # Iterate through blueprint slots. For every slot, create a single-question dict slot["count"] times.
+    flat_items = []
     for slot in blueprint:
-        slot_count = max(1, int(slot.get("count", 1)))
+        count = max(1, int(slot.get("count", 1)))
         sub_id = slot.get("subtopic_id") or ""
         sub_name = slot.get("subtopic_name") or ""
         top_name = slot.get("topic_name") or chapter_name
-        q_type = slot.get("question_type") or "mcq"
-        sec_label = slot.get("section_label") or "Section B"
-        sec_idx = int(slot.get("section_index", 1))
+        q_type = str(slot.get("question_type") or "mcq").strip().lower()
+        sec_label = slot.get("section_label") or ("Section A" if q_type == "theory" else ("Section B" if q_type == "mcq" else "Section C"))
+        sec_idx = int(slot.get("section_index", 0 if q_type == "theory" else (1 if q_type == "mcq" else 2)))
         diff = int(slot.get("difficulty_level", 3))
         focus = slot.get("focus_concepts") or []
 
-        remaining = slot_count
-        while remaining > 0:
-            chunk_size = min(remaining, max_chunk_size)
-            chunk_tasks.append({
+        for _ in range(count):
+            flat_items.append({
                 "subtopic_id": sub_id,
                 "subtopic_name": sub_name,
                 "topic_name": top_name,
@@ -1197,46 +1252,92 @@ def execute_curriculum_blueprint(
                 "section_label": sec_label,
                 "section_index": sec_idx,
                 "difficulty_level": diff,
-                "num_questions": chunk_size,
-                "focus_concepts": focus
+                "focus_concepts": list(focus)
             })
-            remaining -= chunk_size
 
-    print(f"[Blueprint Executor] Executing {len(chunk_tasks)} chunk tasks for {total_planned} total questions (session: {session_id})...")
+    # Step 2: Sort
+    # Sort flat list by question_type and then by topic and subtopic to prevent violent LLM context switching
+    flat_items.sort(key=lambda x: (x["question_type"], x["topic_name"], x["subtopic_name"]))
 
-    # Run generation for each chunk
-    for c_idx, task in enumerate(chunk_tasks):
-        enriched_subtopic = task["subtopic_name"]
-        if task["focus_concepts"]:
-            enriched_subtopic += f" (Focus: {', '.join(task['focus_concepts'])})"
+    # Step 3: Chunk
+    # Slice sorted list into chunks of max_chunk_size (default 15)
+    chunk_size = max(1, min(max_chunk_size or 15, 25))
+    chunks = [flat_items[i:i + chunk_size] for i in range(0, len(flat_items), chunk_size)]
 
+    # Fetch available chapter subtopics for canonical UUID auto-mapping
+    available_subtopics = []
+    if chapter_id:
+        try:
+            from backend.services.supabase_service import get_chapter_taxonomy
+            tax = get_chapter_taxonomy(chapter_id) or []
+            for t in tax:
+                for s in (t.get("subtopics") or []):
+                    available_subtopics.append({
+                        "id": str(s.get("id")),
+                        "name": f"{t.get('name')} - {s.get('name')}" if t.get('name') else str(s.get('name'))
+                    })
+        except Exception as e:
+            print(f"[Blueprint Executor] Could not fetch taxonomy for chapter {chapter_id}: {e}")
+
+    print(f"[Blueprint Executor] Flattened {len(flat_items)} questions from {len(blueprint)} slots into {len(chunks)} smart aggregated chunk(s) (session: {session_id})...")
+
+    # Step 4 & 5: Compress & Execute each chunk
+    for c_idx, chunk in enumerate(chunks):
+        # Step 4: Compress single-question dicts back into a summary array
+        compressed_summary = []
+        for item in chunk:
+            matched = False
+            for target in compressed_summary:
+                if (target["topic"] == item["topic_name"] and
+                    target["subtopic"] == item["subtopic_name"] and
+                    target["question_type"] == item["question_type"] and
+                    target["difficulty"] == item["difficulty_level"] and
+                    target.get("subtopic_id") == item["subtopic_id"] and
+                    target.get("section_label") == item["section_label"] and
+                    target.get("section_index") == item["section_index"] and
+                    target.get("focus_concepts") == item["focus_concepts"]):
+                    target["count"] += 1
+                    matched = True
+                    break
+            if not matched:
+                compressed_summary.append({
+                    "topic": item["topic_name"],
+                    "subtopic": item["subtopic_name"],
+                    "subtopic_id": item["subtopic_id"],
+                    "question_type": item["question_type"],
+                    "section_label": item["section_label"],
+                    "section_index": item["section_index"],
+                    "difficulty": item["difficulty_level"],
+                    "focus_concepts": item["focus_concepts"],
+                    "count": 1
+                })
+
+        # Step 5: Execute
+        print(f"[Blueprint Executor] Executing chunk {c_idx + 1}/{len(chunks)} ({len(chunk)} questions across {len(compressed_summary)} distribution targets)...")
         try:
             questions = generate_questions(
-                subtopic_id=task["subtopic_id"],
-                topic_name=task["topic_name"],
-                subtopic_name=enriched_subtopic,
+                topic_name=chapter_name or (chunk[0]["topic_name"] if chunk else ""),
                 chapter_id=chapter_id,
+                available_subtopics=available_subtopics if available_subtopics else None,
                 direct_sources=direct_sources,
-                num_questions=task["num_questions"],
-                question_type=task["question_type"],
-                difficulty_level=task["difficulty_level"],
-                section_label=task["section_label"],
-                section_index=task["section_index"],
+                num_questions=len(chunk),
+                question_type="mixed",
+                distribution_targets=compressed_summary,
                 model_name=model_name,
                 api_key=api_key,
                 session_id=session_id,
                 auto_stage_supabase=True
             )
             all_generated.extend(questions)
-            print(f"[Blueprint Executor] Chunk {c_idx + 1}/{len(chunk_tasks)}: generated {len(questions)} {task['question_type']} questions.")
+            print(f"[Blueprint Executor] Chunk {c_idx + 1}/{len(chunks)} completed: generated {len(questions)} questions.")
         except Exception as e:
-            print(f"[Blueprint Executor] Chunk {c_idx + 1}/{len(chunk_tasks)} failed: {e}")
+            print(f"[Blueprint Executor] Chunk {c_idx + 1}/{len(chunks)} failed: {e}")
 
     return {
         "session_id": session_id,
         "total_planned": total_planned,
         "total_generated": len(all_generated),
-        "chunks_executed": len(chunk_tasks),
+        "chunks_executed": len(chunks),
         "questions": all_generated
     }
 
