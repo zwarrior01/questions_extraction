@@ -131,6 +131,7 @@ def submit_verification_batch(
         .execute()
 
     rows = res.data or []
+    rows = [r for r in rows if not (r.get("verification_data") or {}).get("needs_human_review")]
     if not rows:
         return {
             "status": "idle",
@@ -351,6 +352,12 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
                         continue
 
                     q_row = q_res.data[0]
+                    if q_row.get("verification_batch_id") != batch_id:
+                        continue
+
+                    if (q_row.get("verification_data") or {}).get("needs_human_review"):
+                        continue
+
                     vdata = q_row.get("verification_data") or {
                         "remarks": None,
                         "regeneration_attempts": 0,
@@ -365,19 +372,24 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
                         vdata = {"status": "passed", "score": "10/10"}
                     else:
                         failed_count += 1
-                        vdata["remarks"] = remarks
-                        attempts = int(vdata.get("regeneration_attempts", 0)) + 1
-                        vdata["regeneration_attempts"] = attempts
-                        if attempts >= 3:
+                        attempts = int(vdata.get("regeneration_attempts", 0))
+                        if attempts >= 2:
                             vdata["needs_human_review"] = True
-                        history.append({
-                            "timestamp": datetime.now().isoformat(),
-                            "status": "failed",
-                            "attempt": attempts,
-                            "derived_answer": derived_ans,
-                            "remarks": remarks
-                        })
-                        vdata["history"] = history
+                            # do not increment further, do not touch remarks/history again
+                        else:
+                            attempts += 1
+                            vdata["regeneration_attempts"] = attempts
+                            vdata["remarks"] = remarks
+                            if attempts >= 2:
+                                vdata["needs_human_review"] = True
+                            history.append({
+                                "timestamp": datetime.now().isoformat(),
+                                "status": "failed",
+                                "attempt": attempts,
+                                "derived_answer": derived_ans,
+                                "remarks": remarks
+                            })
+                            vdata["history"] = history
 
                     # Update question_data embedded structure
                     q_data = q_row.get("question_data") or {}
@@ -523,10 +535,10 @@ def process_corrections(
             if new_qs:
                 new_q = new_qs[0]
 
-                # Preserve history and incremented attempt count
+                # Preserve history and attempt count
                 new_vdata = {
                     "remarks": None,
-                    "regeneration_attempts": vdata.get("regeneration_attempts", 1),
+                    "regeneration_attempts": vdata.get("regeneration_attempts", 0),
                     "needs_human_review": False,
                     "history": vdata.get("history", [])
                 }

@@ -1558,8 +1558,12 @@ def auto_fix_questions_bulk(
                 continue
 
             row = res.data[0]
-            q_data = row.get("question_data") or {}
             v_data = row.get("verification_data") or {}
+            if v_data.get("needs_human_review") is True:
+                print(f"[Bulk Auto-Fix] Skipping {q_id}: locked for human review.")
+                continue
+
+            q_data = row.get("question_data") or {}
             q_type = str(q_data.get("question_type") or "mcq").strip().lower()
             verifier_remarks = v_data.get("remarks") or "Fix LaTeX math formatting, scientific accuracy, and stem/data field isolation."
 
@@ -1688,8 +1692,6 @@ Please fix the question to resolve the critique completely while preserving ques
                 q_data["required_keywords"] = fixed_item["required_keywords"]
 
             # Update verification data state
-            v_data["regeneration_attempts"] = (v_data.get("regeneration_attempts") or 0) + 1
-            v_data["needs_human_review"] = False
             v_data["remarks"] = f"Auto-fixed by Meta AI based on verifier feedback: {verifier_remarks[:100]}"
             history = v_data.get("history") or []
             history.append({
