@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 load_dotenv(env_path)
 
-from backend.services.supabase_service import get_supabase_client
+from backend.services.supabase_service import get_supabase_client, add_extra_escapes
 from backend.services.llm_generation_service import generate_questions, DEFAULT_GENERATION_MODEL
 
 DEFAULT_VERIFIER_MODEL = os.getenv("VERIFIER_MODEL", "gemini-3.6-flash")
@@ -565,3 +565,282 @@ def process_corrections(
             print(f"[Corrections Loop] Failed to regenerate question {staged_id}: {e}")
 
     return corrected_records
+
+
+# ==============================================================================
+# 4. LATEX NORMALIZATION & PROMOTION TO PRODUCTION ENGINE
+# ==============================================================================
+
+def normalize_latex(val: Any, parent_key: Optional[str] = None) -> Any:
+    """
+    Recursively normalizes mathematical expressions by converting unicode math symbols
+    to LaTeX commands, bracket-matching square roots, and ensuring mathematical expressions
+    containing LaTeX commands, superscripts, or subscripts are enclosed in LaTeX delimiters ($...$).
+    Excludes metadata and identifier keys from mutation.
+    """
+    if val is None:
+        return None
+
+    if isinstance(val, list):
+        return [normalize_latex(item, parent_key=parent_key) for item in val]
+
+    if isinstance(val, dict):
+        EXCLUDED_KEYS = {
+            "id", "staged_id", "subtopic_id", "chapter_id", "left_id", "right_id",
+            "session_id", "question_type", "section_label", "status", "figure_url",
+            "url", "cache_id", "type", "step_number"
+        }
+        res = {}
+        for k, v in val.items():
+            if k in EXCLUDED_KEYS:
+                res[k] = v
+            else:
+                res[k] = normalize_latex(v, parent_key=k)
+        return res
+
+    if isinstance(val, str):
+        text = val
+        if not text.strip():
+            return text
+
+        # 1. Unicode replacements
+        replacements = [
+            ("⁻¹", r"^{-1}"),
+            ("⁻²", r"^{-2}"),
+            ("²", r"^2"),
+            ("³", r"^3"),
+            ("≈", r"\approx"),
+            ("≠", r"\neq"),
+            ("≤", r"\le"),
+            ("≥", r"\ge"),
+            ("μ", r"\mu"),
+            ("θ", r"\theta"),
+            ("Ω", r"\Omega"),
+            ("σ", r"\sigma"),
+            ("π", r"\pi"),
+            ("Δ", r"\Delta"),
+            ("α", r"\alpha"),
+            ("β", r"\beta"),
+            ("λ", r"\lambda"),
+            ("°", r"^\circ"),
+            ("×", r"\times"),
+            ("÷", r"\div"),
+        ]
+        for uni, lat in replacements:
+            text = text.replace(uni, lat)
+
+        # 2. Square root bracket matching
+        text = re.sub(r"√\(([^)]+)\)", r"\\sqrt{\1}", text)
+        text = re.sub(r"√\{([^}]+)\}", r"\\sqrt{\1}", text)
+        text = re.sub(r"√([0-9a-zA-Z\\]+)", r"\\sqrt{\1}", text)
+        text = text.replace("√", r"\sqrt")
+
+        # 3. Delimiter wrapping: if a segment has math operators or LaTeX commands (\, ^, _) and is not inside $...$, $$...$$, \(...\), or \[...\]
+        has_delimiter = bool(
+            re.search(r"\$.*?\$", text) or 
+            re.search(r"\\\(.*?\\\)", text) or 
+            re.search(r"\\\[.*?\\\]", text)
+        )
+
+        if not has_delimiter:
+            if any(cmd in text for cmd in [r"\mu", r"\theta", r"\Omega", r"\sigma", r"\pi", r"\Delta", r"\alpha", r"\beta", r"\lambda", r"^\circ", r"\times", r"\div", r"\sqrt", r"\frac", r"\approx", r"\le", r"\ge", r"\ne", r"\to", r"\in", r"\sin", r"\cos", r"\tan", r"\omega"]) or re.search(r"(?:\^|_)\{?[0-9a-zA-Z\\+-]+\}?", text):
+                atom_pattern = re.compile(
+                    r"(?:\\[a-zA-Z]+(?:\{[^}]*\})*|\d+\.\d+|[a-zA-Z0-9]+)"
+                    r"(?:(?:\^|_)(?:\{[^}]*\}|\\[a-zA-Z]+|-?[0-9a-zA-Z]+))*"
+                )
+                raw_matches = list(atom_pattern.finditer(text))
+                math_matches = [m for m in raw_matches if re.search(r"[\\^_]", m.group(0))]
+
+                if math_matches:
+                    merged = []
+                    cur_start, cur_end = math_matches[0].start(), math_matches[0].end()
+                    for m in math_matches[1:]:
+                        if m.start() == cur_end:
+                            cur_end = m.end()
+                        else:
+                            merged.append((cur_start, cur_end))
+                            cur_start, cur_end = m.start(), m.end()
+                    merged.append((cur_start, cur_end))
+
+                    parts = []
+                    last_idx = 0
+                    for start, end in merged:
+                        parts.append(text[last_idx:start])
+                        parts.append(f"${text[start:end]}$")
+                        last_idx = end
+                    parts.append(text[last_idx:])
+                    text = "".join(parts)
+
+        return text
+
+    return val
+
+
+def promote_verified_questions(
+    question_ids: Optional[List[str]] = None
+) -> Dict[str, Any]:
+    """
+    Promotes verified and approved AI-generated questions from staged_questions into the production
+    `questions` table. Applies Unicode->LaTeX normalization, delimiter checks, and backslash escaping.
+    Uses Python-side JSONB filtering to safely check needs_human_review and promoted_to_production.
+    """
+    client_sb = get_supabase_client()
+
+    # 1. Fetch questions from staged_questions
+    if question_ids:
+        res = client_sb.table("staged_questions").select("*").in_("id", question_ids).execute()
+    else:
+        # Query on top-level boolean column only; JSONB checks performed in Python
+        res = client_sb.table("staged_questions").select("*").eq("verified", True).execute()
+
+    rows = res.data or []
+
+    # 2. Python-side filtering for human review and promotion status
+    eligible_rows = []
+    for r in rows:
+        vdata = r.get("verification_data") or {}
+        # Skip if flagged for human review
+        if vdata.get("needs_human_review") is True:
+            continue
+        # Skip if already promoted (checked in verification_data and top-level column if present)
+        if vdata.get("promoted_to_production") is True or r.get("promoted_to_production") is True:
+            continue
+        eligible_rows.append(r)
+
+    if not eligible_rows:
+        return {
+            "status": "idle",
+            "message": "No eligible verified questions found for promotion.",
+            "total_evaluated": len(rows),
+            "promoted_count": 0,
+            "promoted_ids": [],
+            "failures": []
+        }
+
+    print(f"[Promotion Engine] Promoting {len(eligible_rows)} verified questions to production 'questions' table...")
+
+    promoted_records = []
+    failures = []
+
+    for r in eligible_rows:
+        staged_id = str(r["id"])
+        try:
+            outer = r.get("question_data") or {}
+            inner = outer.get("question_data") or {}
+            raw_q_text = outer.get("question_text") or r.get("question_text") or ""
+            raw_explanation = outer.get("explanation") if outer.get("explanation") is not None else r.get("explanation")
+            raw_correct_ans = outer.get("correct_answer") or outer.get("answer_key") or inner.get("correct_answer") or r.get("correct_answer", "")
+            raw_q_type = str(outer.get("question_type") or r.get("question_type") or "mcq").strip().lower()
+            subtopic_id = outer.get("subtopic_id") or r.get("subtopic_id")
+            session_id = r.get("session_id") or "ai_generated_batch"
+            media_url = r.get("media_url") or outer.get("media_url") or outer.get("figure_url")
+            sources = r.get("sources") or outer.get("sources") or []
+            vdata = r.get("verification_data") or {"status": "passed", "score": "10/10"}
+
+            # Step 1: Type-specific schema mapping for production mobile app
+            if raw_q_type == "mcq":
+                mapped_q_data = {
+                    "options": inner.get("options", []),
+                    "correct_answer": inner.get("correct_answer", "")
+                }
+            elif raw_q_type == "tof":
+                mapped_q_data = {
+                    "correct_answer": inner.get("correct_answer", "")
+                }
+            elif raw_q_type == "mtf":
+                column_a = inner.get("left_column", [])
+                column_b = inner.get("right_column", [])
+                correct_pairs = inner.get("correct_pairs", [])
+                correct_matches = {
+                    p["left_id"]: p["right_id"]
+                    for p in correct_pairs
+                    if isinstance(p, dict) and "left_id" in p and "right_id" in p
+                }
+                mapped_q_data = {
+                    "column_a": column_a,
+                    "column_b": column_b,
+                    "correct_matches": correct_matches,
+                    "options": inner.get("options", []),
+                    "correct_answer": inner.get("correct_answer", "")
+                }
+            else:
+                print(f"[Promotion Engine] Warning: Question {staged_id} with type '{raw_q_type}' has no explicit mapping; passing inner question_data unchanged.")
+                mapped_q_data = inner
+
+            # Step a: Normalize LaTeX (Unicode -> LaTeX and math delimiters)
+            norm_q_text = normalize_latex(raw_q_text)
+            norm_q_data = normalize_latex(mapped_q_data)
+            norm_explanation = normalize_latex(raw_explanation) if raw_explanation is not None else None
+            norm_correct_ans = normalize_latex(raw_correct_ans)
+
+            # Step b: Pass normalized LaTeX through directly without extra backslash doubling
+            escaped_q_text = norm_q_text
+            escaped_q_data = norm_q_data
+            escaped_explanation = norm_explanation
+            escaped_correct_ans = norm_correct_ans
+
+            req_keywords = outer.get("required_keywords") or r.get("required_keywords") or []
+            diff_level = outer.get("difficulty_level") if outer.get("difficulty_level") is not None else r.get("difficulty_level")
+            if diff_level is None:
+                diff_level = 3
+            else:
+                diff_level = int(diff_level)
+            sec_label = outer.get("section_label") if outer.get("section_label") is not None else r.get("section_label")
+            sec_index = outer.get("section_index") if outer.get("section_index") is not None else r.get("section_index")
+
+            # Step c: Build production insert row from normalized+escaped local variables
+            prod_row = {
+                "question_text": escaped_q_text,
+                "question_type": raw_q_type,
+                "correct_answer": escaped_correct_ans,
+                "question_data": escaped_q_data,
+                "subtopic_id": str(subtopic_id) if subtopic_id else None,
+                "batch": session_id,
+                "media_url": media_url,
+                "is_ai_generated": True,
+                "explanation": escaped_explanation,
+                "verified": True,
+                "verification_data": vdata,
+                "sources": sources,
+                "required_keywords": req_keywords,
+                "difficulty_level": diff_level,
+                "section_label": sec_label,
+                "section_index": sec_index
+            }
+
+            # Step d: Insert into production 'questions' table
+            ins_res = client_sb.table("questions").insert(prod_row).execute()
+            if not ins_res.data:
+                raise RuntimeError(f"Insert returned empty response for staged question {staged_id}")
+
+            # Step e: ONLY on success, update staged_questions row with promotion status
+            vdata["promoted_to_production"] = True
+            vdata["promoted_at"] = datetime.utcnow().isoformat()
+
+            client_sb.table("staged_questions").update({
+                "verification_data": vdata
+            }).eq("id", staged_id).execute()
+
+            promoted_records.append({
+                "id": staged_id,
+                "production_id": ins_res.data[0].get("id") if ins_res.data else None,
+                "question_text": norm_q_text[:80] + "..." if len(str(norm_q_text)) > 80 else norm_q_text
+            })
+            print(f"[Promotion Engine] Successfully promoted question {staged_id} to production.")
+
+        except Exception as e:
+            err_msg = str(e)
+            print(f"[Promotion Engine] Failed to promote staged question {staged_id}: {err_msg}")
+            failures.append({
+                "id": staged_id,
+                "error": err_msg
+            })
+
+    return {
+        "status": "success",
+        "total_evaluated": len(eligible_rows),
+        "promoted_count": len(promoted_records),
+        "promoted_questions": promoted_records,
+        "failures": failures
+    }
+

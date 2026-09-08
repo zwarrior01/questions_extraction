@@ -257,6 +257,17 @@ CRITICAL FIELD ISOLATION RULES (ZERO DATA LEAKAGE):
    - All options, choices, columns, pairs, and answers belong strictly inside "question_data".
 
 ================================================================================
+CRITICAL LATEX & UNICODE COMPLIANCE RULES:
+================================================================================
+1. NEVER use raw unicode math symbols anywhere in "question_text", "question_data", or "explanation" fields. This includes but is not limited to: μ, √, °, Ω, σ, π, Δ, α, β, λ, ×, ÷, superscript/subscript unicode characters (², ³, ⁻¹, ₁, ₂), and arrow symbols.
+2. ALWAYS use the equivalent LaTeX command instead:
+   - μ -> \\mu, θ -> \\theta, Ω -> \\Omega, σ -> \\sigma, π -> \\pi, Δ -> \\Delta,
+     α -> \\alpha, β -> \\beta, λ -> \\lambda, ° -> ^\\circ, × -> \\times, ÷ -> \\div,
+     √(x) -> \\sqrt{{x}}, x² -> x^2, x⁻¹ -> x^{{-1}}
+3. EVERY mathematical expression, equation, variable, or unit — including inside "options", "left_column", "right_column", and "correct_answer" — MUST be enclosed in valid LaTeX delimiters: $...$ for inline math or $$...$$ for display math (or \\(...\\) and \\[...\\]).
+4. Before finalizing output, scan every string field for any of the banned unicode characters listed in Rule 1. If found, replace them with the correct LaTeX command and wrap the surrounding expression in delimiters. Do not rely on any downstream normalization step to catch this — output must already be correct.
+
+================================================================================
 DIAGNOSTIC KEYWORDS & TAXONOMY REQUIREMENTS:
 ================================================================================
 - For EVERY question generated, you MUST output a `required_keywords` array containing 2 to 6 micro-diagnostic concept tags (e.g., ["snell_law", "critical_angle", "total_internal_reflection", "refraction_dense_medium"]).
@@ -1568,7 +1579,7 @@ def auto_fix_questions_bulk(
             verifier_remarks = v_data.get("remarks") or "Fix LaTeX math formatting, scientific accuracy, and stem/data field isolation."
 
             # 2. Build targeted Meta AI prompt
-            system_prompt = """You are an expert STEM Curriculum Editor and Senior Examination Architect for NEET / JEE competitive examinations.
+            system_prompt = r"""You are an expert STEM Curriculum Editor and Senior Examination Architect for NEET / JEE competitive examinations.
 Your task is to fix, refine, and correct a question JSON that failed QA verification based on the verifier's critique.
 
 CRITICAL RULES & TWO-FIELD ARCHITECTURE:
@@ -1579,19 +1590,23 @@ CRITICAL RULES & TWO-FIELD ARCHITECTURE:
      * 'tof': {"correct_answer": "True"} or {"correct_answer": "False"}
      * 'mtf': {"left_column": [...], "right_column": [...], "correct_pairs": [...], "options": [...], "correct_answer": "1-A, 2-B, ..."}
      * 'theory': {"correct_answer": "Complete derivation/solution and final expression"}
-2. LaTeX Delimiters:
-   - ALL math, physics, and chemistry variables, equations, and units MUST be enclosed in valid LaTeX delimiters ($...$, $$...$$, \\(...\\), or \\[...\\]).
-3. Distractor & Scientific Accuracy:
-   - Resolve all scientific errors, distractor flaws, or ambiguous phrasing flagged in the critique.
+2. Strict LaTeX & Unicode Compliance Rules:
+   - NEVER use raw unicode math symbols anywhere in "question_text", "question_data", or "explanation" fields. This includes: μ, √, °, Ω, σ, π, Δ, α, β, λ, ×, ÷, superscript/subscript unicode characters (², ³, ⁻¹, ₁, ₂), and arrow symbols.
+   - ALWAYS use equivalent LaTeX commands: \mu, \theta, \Omega, \sigma, \pi, \Delta, \alpha, \beta, \lambda, ^\circ, \times, \div, \sqrt{x}, x^2, x^{-1}.
+   - EVERY mathematical expression, equation, variable, or unit — including inside "options", "left_column", "right_column", and "correct_answer" — MUST be enclosed in valid LaTeX delimiters ($...$ for inline math or $$...$$ for display math, or \(...\) and \[...\]).
+   - Before finalizing output, scan every string field for banned unicode characters and replace with valid delimited LaTeX.
+3. Itemized Critique Resolution:
+   - Carefully analyze every single point and critique category flagged in the QA Verifier Critique (e.g., [LATEX_ERROR], [SCIENTIFIC_FLAW], [POOR_DISTRACTOR], [AMBIGUOUS_STEM]).
+   - Fix EVERY individual flagged issue in both stem and structural elements without missing any sub-points.
 4. Output Format: Return ONLY the complete, corrected question JSON object. Do not include markdown code blocks, backticks, or commentary."""
 
             user_prompt = f"""Here is the question JSON that failed verification:
 {json.dumps(q_data, indent=2)}
 
-QA VERIFIER CRITIQUE / REASONS FOR REJECTION:
+QA VERIFIER CRITIQUE / REASONS FOR REJECTION (treat each point as a separate issue to resolve):
 {verifier_remarks}
 
-Please fix the question to resolve the critique completely while preserving question_type '{q_type}' and Two-Field Architecture. Output ONLY the fixed JSON object."""
+Please fix the question to resolve EVERY point of the critique completely while preserving question_type '{q_type}', Two-Field Architecture, and strict LaTeX formatting. Before responding, confirm internally that your fix addresses every single point listed above — do not skip or partially address any point. Output ONLY the fixed JSON object."""
 
             messages = [
                 {"role": "system", "content": system_prompt},

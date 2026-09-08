@@ -16,6 +16,7 @@ from backend.services.verification_batch_service import (
     submit_verification_batch,
     poll_and_process_batches,
     process_corrections,
+    promote_verified_questions,
     DEFAULT_VERIFIER_MODEL
 )
 from backend.services.supabase_service import (
@@ -92,6 +93,9 @@ class AutoFixBulkRequest(BaseModel):
     question_ids: List[str] = Field(..., description="List of staged question UUIDs to auto-fix")
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for auto-fix")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+
+class PromoteQuestionsRequest(BaseModel):
+    question_ids: Optional[List[str]] = Field(None, description="Optional list of staged question UUIDs to promote. If omitted, all verified & approved questions are promoted.")
 
 class UpdateStagedQuestionRequest(BaseModel):
     question_text: Optional[str] = None
@@ -491,6 +495,22 @@ async def api_auto_fix_bulk(payload: AutoFixBulkRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Bulk auto-fix failed: {str(e)}")
+
+
+@router.post("/promote-to-production")
+async def api_promote_to_production(payload: Optional[PromoteQuestionsRequest] = None):
+    """
+    Promotes verified and approved AI-generated staged questions into the production `questions` table
+    after applying Unicode->LaTeX normalization and delimiter escaping.
+    """
+    question_ids = payload.question_ids if payload else None
+    try:
+        result = promote_verified_questions(question_ids=question_ids)
+        return result
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to promote questions: {str(e)}")
 
 # ==============================================================================
 # 3. HUMAN REVIEW ENDPOINT (FOR FLUTTERFLOW FRONTEND UI)
