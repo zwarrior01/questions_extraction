@@ -556,6 +556,68 @@ async def api_get_manual_review_queue():
         raise HTTPException(status_code=500, detail=f"Failed to fetch manual review queue: {str(e)}")
 
 
+@router.get("/staged-questions")
+async def api_get_staged_questions(
+    status: Optional[str] = Query("all", description="Filter by status: 'all', 'verified', 'failed', 'unverified'")
+):
+    """
+    Retrieves questions from Supabase staged_questions with database-level verification status filtering.
+    Allowed status values:
+    - 'verified': verified == True
+    - 'failed': verified == False
+    - 'unverified': verified IS NULL
+    - 'all' (or omitted): no filter, returns all questions
+    """
+    try:
+        client_sb = get_supabase_client()
+        query = client_sb.table("staged_questions").select("*")
+
+        status_clean = (status or "all").strip().lower()
+        if status_clean == "verified":
+            query = query.eq("verified", True)
+        elif status_clean == "failed":
+            query = query.eq("verified", False)
+        elif status_clean == "unverified":
+            query = query.is_("verified", "null")
+        elif status_clean == "all":
+            pass
+        else:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Invalid status filter '{status}'. Allowed values: 'all', 'verified', 'failed', 'unverified'."
+            )
+
+        res = query.order("created_at", desc=True).execute()
+        rows = res.data or []
+
+        staged_list = []
+        for r in rows:
+            vdata = r.get("verification_data") or {}
+            staged_list.append({
+                "id": r.get("id"),
+                "session_id": r.get("session_id"),
+                "question_number": r.get("question_number"),
+                "page_number": r.get("page_number"),
+                "verified": r.get("verified"),
+                "verification_data": vdata,
+                "sources": r.get("sources"),
+                "question_data": r.get("question_data"),
+                "created_at": r.get("created_at")
+            })
+
+        return {
+            "status": "success",
+            "count": len(staged_list),
+            "questions": staged_list
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to fetch staged questions: {str(e)}")
+
+
 @router.put("/staged-questions/{staged_id}")
 async def api_update_staged_question(staged_id: str, payload: UpdateStagedQuestionRequest):
     """

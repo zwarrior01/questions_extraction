@@ -699,6 +699,9 @@ def promote_verified_questions(
     eligible_rows = []
     for r in rows:
         vdata = r.get("verification_data") or {}
+        # Explicit guard: only verified=True questions can be promoted
+        if r.get("verified") is not True:
+            continue
         # Skip if flagged for human review
         if vdata.get("needs_human_review") is True:
             continue
@@ -748,13 +751,19 @@ def promote_verified_questions(
                     "correct_answer": inner.get("correct_answer", "")
                 }
             elif raw_q_type == "mtf":
-                column_a = inner.get("left_column", [])
-                column_b = inner.get("right_column", [])
+                column_a = [
+                    {**item, "id": str(item["id"])} if isinstance(item, dict) and "id" in item else item
+                    for item in inner.get("left_column", [])
+                ]
+                column_b = [
+                    {**item, "id": str(item["id"])} if isinstance(item, dict) and "id" in item else item
+                    for item in inner.get("right_column", [])
+                ]
                 correct_pairs = inner.get("correct_pairs", [])
                 correct_matches = {
-                    p["left_id"]: p["right_id"]
+                    str(p["left_id"]): str(p["right_id"])
                     for p in correct_pairs
-                    if isinstance(p, dict) and "left_id" in p and "right_id" in p
+                    if isinstance(p, dict) and p.get("left_id") is not None and p.get("right_id") is not None
                 }
                 mapped_q_data = {
                     "column_a": column_a,
