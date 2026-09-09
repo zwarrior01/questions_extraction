@@ -1870,6 +1870,51 @@ function goToStep(step) {
 // REVIEW TAB & VERIFICATION CONTROLLER
 // ================================================
 let currentReviewFilter = 'all';
+let selectedReviewQuestionIds = new Set();
+
+function updateSelectedReviewCounts() {
+    const selectedCount = selectedReviewQuestionIds.size;
+
+    const countSpan = document.getElementById('selected-questions-count');
+    if (countSpan) countSpan.textContent = `${selectedCount} selected`;
+
+    const failedCountSpan = document.getElementById('selected-failed-count');
+    if (failedCountSpan) failedCountSpan.textContent = selectedCount;
+
+    // Count selected by category
+    let selectedVerifiedCount = 0;
+    let selectedFailedCount = 0;
+    let selectedUnverifiedCount = 0;
+
+    currentExtractedQuestions.forEach(q => {
+        const qId = q.staged_id || q.id;
+        if (qId && selectedReviewQuestionIds.has(qId)) {
+            if (q.verified === true || q.verified === 'true') selectedVerifiedCount++;
+            else if (q.verified === false || q.verified === 'false') selectedFailedCount++;
+            else selectedUnverifiedCount++;
+        }
+    });
+
+    const bulkApproveBtn = document.getElementById('bulk-approve-btn');
+    if (bulkApproveBtn) {
+        bulkApproveBtn.disabled = (selectedFailedCount + selectedUnverifiedCount) === 0;
+    }
+
+    const resendSelectedBtn = document.getElementById('resend-selected-btn');
+    if (resendSelectedBtn) {
+        resendSelectedBtn.disabled = (selectedFailedCount + selectedUnverifiedCount) === 0;
+    }
+
+    const bulkAutoFixBtn = document.getElementById('bulk-auto-fix-btn');
+    if (bulkAutoFixBtn) {
+        bulkAutoFixBtn.disabled = selectedFailedCount === 0;
+    }
+
+    const promoteSelectedBtn = document.getElementById('promote-selected-btn');
+    if (promoteSelectedBtn) {
+        promoteSelectedBtn.disabled = selectedVerifiedCount === 0;
+    }
+}
 
 function renderReviewQuestions(questions, paperTitle) {
     const container = document.getElementById('questions-list-container');
@@ -1880,21 +1925,31 @@ function renderReviewQuestions(questions, paperTitle) {
 
     const allList = questions || [];
     const allCount = allList.length;
+    const verifiedCount = allList.filter(q => q.verified === true || q.verified === 'true').length;
+    const failedCount = allList.filter(q => q.verified === false || q.verified === 'false').length;
+    const unverifiedCount = allList.filter(q => q.verified === null || q.verified === undefined || q.verified === 'null').length;
     const reviewCount = allList.filter(q => q.verification_data?.needs_human_review === true || q.verified === false).length;
-    const verifiedCount = allList.filter(q => q.verified === true).length;
 
     const filterAllCountEl = document.getElementById('filter-all-count');
     if (filterAllCountEl) filterAllCountEl.textContent = allCount;
-    const filterReviewCountEl = document.getElementById('filter-review-count');
-    if (filterReviewCountEl) filterReviewCountEl.textContent = reviewCount;
     const filterVerifiedCountEl = document.getElementById('filter-verified-count');
     if (filterVerifiedCountEl) filterVerifiedCountEl.textContent = verifiedCount;
+    const filterFailedCountEl = document.getElementById('filter-failed-count');
+    if (filterFailedCountEl) filterFailedCountEl.textContent = failedCount;
+    const filterUnverifiedCountEl = document.getElementById('filter-unverified-count');
+    if (filterUnverifiedCountEl) filterUnverifiedCountEl.textContent = unverifiedCount;
+    const filterReviewCountEl = document.getElementById('filter-review-count');
+    if (filterReviewCountEl) filterReviewCountEl.textContent = reviewCount;
 
     let filtered = allList;
-    if (currentReviewFilter === 'needs_review') {
+    if (currentReviewFilter === 'verified') {
+        filtered = allList.filter(q => q.verified === true || q.verified === 'true');
+    } else if (currentReviewFilter === 'failed') {
+        filtered = allList.filter(q => q.verified === false || q.verified === 'false');
+    } else if (currentReviewFilter === 'unverified') {
+        filtered = allList.filter(q => q.verified === null || q.verified === undefined || q.verified === 'null');
+    } else if (currentReviewFilter === 'needs_review') {
         filtered = allList.filter(q => q.verification_data?.needs_human_review === true || q.verified === false);
-    } else if (currentReviewFilter === 'verified') {
-        filtered = allList.filter(q => q.verified === true);
     }
 
     const countTag = document.getElementById('extracted-count-tag');
@@ -1903,6 +1958,7 @@ function renderReviewQuestions(questions, paperTitle) {
 
     if (filtered.length === 0) {
         container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><h3>No Questions Match</h3><p>No questions found under filter "${currentReviewFilter}".</p></div>`;
+        updateSelectedReviewCounts();
         return;
     }
 
@@ -1918,15 +1974,11 @@ function renderReviewQuestions(questions, paperTitle) {
     }
 
     renderMathExpressions();
-    updateSelectedFailedCount();
+    updateSelectedReviewCounts();
 }
 
 function updateSelectedFailedCount() {
-    const checked = document.querySelectorAll('.q-select-checkbox:checked');
-    const countSpan = document.getElementById('selected-failed-count');
-    if (countSpan) {
-        countSpan.textContent = checked.length;
-    }
+    updateSelectedReviewCounts();
 }
 
 function createQuestionCardHTML(q, idx, isDbCard = false) {
@@ -1937,19 +1989,24 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     const qTypeStr = (q.question_type || 'mcq').toLowerCase();
     const typeBadge = `<span class="pill pill-type pill-${qTypeStr}">${typeLabels[qTypeStr] || 'MCQ'}</span>`;
 
-    // Verification Status Badge
+    // Verification Status Badge & Active Batch Visibility
     let verificationBadgeHTML = '';
     const vdata = q.verification_data || {};
     const isVerified = q.verified === true || q.verified === 'true';
     const needsReview = vdata.needs_human_review === true || vdata.needs_human_review === 'true';
     const isFailed = q.verified === false || q.verified === 'false';
+    const isInBatch = Boolean(q.verification_batch_id);
 
     if (isVerified) {
         verificationBadgeHTML = `<span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-circle-check"></i> Verified Valid</span>`;
-    } else if (needsReview || isFailed) {
-        verificationBadgeHTML = `<span class="pill" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-triangle-exclamation"></i> Needs Review</span>`;
-    } else if (q.verification_batch_id) {
-        verificationBadgeHTML = `<span class="pill" style="background: rgba(6, 182, 212, 0.15); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-clock"></i> In Verification Batch</span>`;
+    } else if (needsReview) {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-triangle-exclamation"></i> Needs Human Review</span>`;
+    } else if (isFailed) {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-circle-xmark"></i> Verification Failed</span>`;
+    } else if (isInBatch) {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(6, 182, 212, 0.15); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;" title="Batch ID: ${escapeHTML(q.verification_batch_id)}"><i class="fa-solid fa-clock"></i> In Verification Batch</span><span style="font-size: 11px; color: #06B6D4; margin-left: 6px; font-style: italic;">In batch — awaiting Gemini verification.</span>`;
+    } else {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(148, 163, 184, 0.15); color: #94A3B8; border: 1px solid rgba(148, 163, 184, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-hourglass-half"></i> Unverified</span>`;
     }
 
     // Verifier Remarks Alert Banner
@@ -1973,10 +2030,11 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     if (vdata.history && vdata.history.length > 0) {
         let historyItems = '';
         vdata.history.forEach((h, hIdx) => {
-            const hVerdict = h.verdict || 'failed';
+            const hVerdict = h.verdict || h.action || h.status || 'failed';
             const isApprove = hVerdict === 'approved_by_human' || hVerdict === 'verified_true' || h.verified === true;
-            const color = isApprove ? '#10B981' : '#EF4444';
-            const icon = isApprove ? 'fa-circle-check' : 'fa-circle-xmark';
+            const isHumanResend = hVerdict === 'human_initiated_resend' || h.action === 'human_initiated_resend';
+            const color = isApprove ? '#10B981' : (isHumanResend ? '#6366F1' : '#EF4444');
+            const icon = isApprove ? 'fa-circle-check' : (isHumanResend ? 'fa-arrows-rotate' : 'fa-circle-xmark');
             const dateStr = h.timestamp ? new Date(h.timestamp).toLocaleTimeString() : `Attempt #${h.attempt || (hIdx+1)}`;
 
             historyItems += `
@@ -1985,6 +2043,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
                         <span><i class="fa-solid ${icon}"></i> ${escapeHTML(hVerdict.toUpperCase())}</span>
                         <span style="color: var(--text-muted); font-size: 10px;">${dateStr}</span>
                     </div>
+                    ${h.fix_prompt ? `<div style="font-size: 10px; color: var(--primary); margin-top: 2px;">Fix Guidance: ${escapeHTML(h.fix_prompt)}</div>` : ''}
                     ${h.remarks ? `<div class="history-step-remarks">${escapeHTML(h.remarks)}</div>` : ''}
                     ${h.scratchpad_excerpt ? `<div style="font-size: 9px; color: var(--text-muted); margin-top: 2px; font-style: italic;">Scratchpad: ${escapeHTML(h.scratchpad_excerpt)}</div>` : ''}
                 </div>
@@ -2081,9 +2140,15 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     }
 
     const qId = q.staged_id || q.id || '';
-    const checkboxHTML = !isDbCard
-        ? `<input type="checkbox" class="q-select-checkbox" data-id="${qId}" data-index="${idx}" data-failed="${(isFailed || needsReview) ? 'true' : 'false'}" style="width: 16px; height: 16px; cursor: pointer; accent-color: #6366F1; margin-right: 4px;" title="Select question for bulk actions">`
-        : '';
+    let checkboxHTML = '';
+    if (!isDbCard) {
+        if (isInBatch) {
+            checkboxHTML = `<input type="checkbox" class="q-select-checkbox" data-id="${qId}" data-index="${idx}" disabled style="width: 16px; height: 16px; margin-right: 4px; opacity: 0.4; cursor: not-allowed;" title="Question is already in an active verification batch">`;
+        } else {
+            const isChecked = selectedReviewQuestionIds.has(qId);
+            checkboxHTML = `<input type="checkbox" class="q-select-checkbox" data-id="${qId}" data-index="${idx}" data-failed="${(isFailed || needsReview) ? 'true' : 'false'}" data-verified="${isVerified ? 'true' : 'false'}" ${isChecked ? 'checked' : ''} style="width: 16px; height: 16px; cursor: pointer; accent-color: #6366F1; margin-right: 4px;" title="Select question for bulk actions">`;
+        }
+    }
 
     card.innerHTML = `
         <div class="mcq-header">
@@ -2106,11 +2171,26 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     `;
 
     if (!isDbCard) {
-        card.querySelector('.q-select-checkbox')?.addEventListener('change', updateSelectedFailedCount);
+        const cb = card.querySelector('.q-select-checkbox');
+        if (cb && !cb.disabled) {
+            cb.addEventListener('change', () => {
+                const targetId = cb.getAttribute('data-id');
+                if (targetId) {
+                    if (cb.checked) {
+                        selectedReviewQuestionIds.add(targetId);
+                    } else {
+                        selectedReviewQuestionIds.delete(targetId);
+                    }
+                }
+                updateSelectedReviewCounts();
+            });
+        }
         card.querySelector('.approve-q-btn')?.addEventListener('click', () => quickApproveQuestion(idx));
         card.querySelector('.edit-q-btn')?.addEventListener('click', () => openEditModal(idx));
         card.querySelector('.remove-review-q-btn')?.addEventListener('click', () => {
             if (!confirm('Are you sure you want to remove this question?')) return;
+            const targetId = q.staged_id || q.id;
+            if (targetId) selectedReviewQuestionIds.delete(targetId);
             currentExtractedQuestions.splice(idx, 1);
             if (wizard && wizard.allCollectedQuestions) {
                 wizard.allCollectedQuestions.splice(idx, 1);
@@ -4997,44 +5077,383 @@ function initReviewFilterEvents() {
     const fetchQueueBtn = document.getElementById('fetch-manual-queue-btn');
     if (fetchQueueBtn) {
         fetchQueueBtn.addEventListener('click', async () => {
-            fetchQueueBtn.disabled = true;
-            fetchQueueBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading...';
-            try {
-                const count = await loadManualReviewQueue(true);
-                showToast(`Loaded ${count} question(s) needing human review from Supabase.`, count > 0 ? 'warning' : 'info');
-                const reviewFilterBtn = document.getElementById('filter-review-btn');
-                if (reviewFilterBtn) reviewFilterBtn.click();
-            } finally {
-                fetchQueueBtn.disabled = false;
-                fetchQueueBtn.innerHTML = '<i class="fa-solid fa-inbox"></i> Fetch Review Queue';
-            }
+            await loadAllStagedQuestions('all');
         });
+    }
+
+    const selectAllBtn = document.getElementById('select-all-visible-btn') || document.getElementById('select-all-failed-btn');
+    if (selectAllBtn) {
+        selectAllBtn.addEventListener('click', handleSelectAllVisibleToggle);
+    }
+
+    const bulkApproveBtn = document.getElementById('bulk-approve-btn');
+    if (bulkApproveBtn) {
+        bulkApproveBtn.addEventListener('click', handleBulkApproveSubmit);
+    }
+
+    const resendBtn = document.getElementById('resend-selected-btn');
+    if (resendBtn) {
+        resendBtn.addEventListener('click', openResendModal);
+    }
+
+    const confirmResendBtn = document.getElementById('confirm-resend-btn');
+    if (confirmResendBtn) {
+        confirmResendBtn.addEventListener('click', handleResendSelectedSubmit);
+    }
+
+    const closeResendModalBtn = document.getElementById('close-resend-modal-btn');
+    if (closeResendModalBtn) {
+        closeResendModalBtn.addEventListener('click', closeResendModal);
+    }
+
+    const cancelResendModalBtn = document.getElementById('cancel-resend-modal-btn');
+    if (cancelResendModalBtn) {
+        cancelResendModalBtn.addEventListener('click', closeResendModal);
+    }
+
+    const bulkAutoFixBtn = document.getElementById('bulk-auto-fix-btn');
+    if (bulkAutoFixBtn) {
+        bulkAutoFixBtn.addEventListener('click', handleBulkAutoFixSubmit);
+    }
+
+    const promoteSelectedBtn = document.getElementById('promote-selected-btn');
+    if (promoteSelectedBtn) {
+        promoteSelectedBtn.addEventListener('click', handlePromoteSelectedSubmit);
+    }
+
+    const promoteAllBtn = document.getElementById('promote-all-btn');
+    if (promoteAllBtn) {
+        promoteAllBtn.addEventListener('click', handlePromoteAllVerifiedSubmit);
     }
 
     const submitBatchBtn = document.getElementById('submit-batch-verify-btn');
     if (submitBatchBtn) {
         submitBatchBtn.addEventListener('click', handleBatchVerificationSubmit);
     }
+}
 
-    const selectAllFailedBtn = document.getElementById('select-all-failed-btn');
-    if (selectAllFailedBtn) {
-        selectAllFailedBtn.addEventListener('click', () => {
-            const failedCheckboxes = Array.from(document.querySelectorAll('.q-select-checkbox[data-failed="true"]'));
-            if (failedCheckboxes.length === 0) {
-                showToast('No failed questions currently displayed.', 'info');
-                return;
-            }
-            const allChecked = failedCheckboxes.every(cb => cb.checked);
-            failedCheckboxes.forEach(cb => {
-                cb.checked = !allChecked;
-            });
-            updateSelectedFailedCount();
-        });
+function handleSelectAllVisibleToggle() {
+    const visibleCheckboxes = Array.from(document.querySelectorAll('#questions-list-container .q-select-checkbox:not([disabled])'));
+    if (visibleCheckboxes.length === 0) {
+        showToast('No selectable questions currently displayed.', 'info');
+        return;
     }
 
-    const bulkAutoFixBtn = document.getElementById('bulk-auto-fix-btn');
-    if (bulkAutoFixBtn) {
-        bulkAutoFixBtn.addEventListener('click', handleBulkAutoFixSubmit);
+    const allChecked = visibleCheckboxes.every(cb => cb.checked);
+    visibleCheckboxes.forEach(cb => {
+        cb.checked = !allChecked;
+        const targetId = cb.getAttribute('data-id');
+        if (targetId) {
+            if (!allChecked) {
+                selectedReviewQuestionIds.add(targetId);
+            } else {
+                selectedReviewQuestionIds.delete(targetId);
+            }
+        }
+    });
+
+    updateSelectedReviewCounts();
+}
+
+async function loadAllStagedQuestions(statusFilter = 'all') {
+    const fetchBtn = document.getElementById('fetch-manual-queue-btn');
+    const origHtml = fetchBtn ? fetchBtn.innerHTML : '';
+    if (fetchBtn) {
+        fetchBtn.disabled = true;
+        fetchBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading...';
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + `/api/generation/staged-questions?status=${encodeURIComponent(statusFilter)}`);
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const rawQuestions = data.questions || [];
+            const formattedList = rawQuestions.map(r => {
+                const qdata = r.question_data || {};
+                return {
+                    id: r.id,
+                    staged_id: r.id,
+                    question_number: r.question_number || qdata.question_number || '1',
+                    question_text: qdata.question_text || '',
+                    question_type: qdata.question_type || 'mcq',
+                    options: qdata.options || [],
+                    answer_key: qdata.answer_key || qdata.correct_answer || '',
+                    explanation: qdata.explanation || null,
+                    verified: r.verified,
+                    verification_batch_id: r.verification_batch_id || null,
+                    verification_data: r.verification_data || {},
+                    sources: r.sources || [],
+                    session_id: r.session_id,
+                    created_at: r.created_at
+                };
+            });
+
+            currentExtractedQuestions = formattedList;
+            
+            // Set active filter to 'all' and render
+            currentReviewFilter = 'all';
+            const filterBtns = document.querySelectorAll('.review-filter-group .filter-pill');
+            filterBtns.forEach(b => {
+                if (b.getAttribute('data-filter') === 'all') b.classList.add('active');
+                else b.classList.remove('active');
+            });
+
+            renderReviewQuestions(currentExtractedQuestions, 'Staged Questions (Supabase)');
+            showToast(`Loaded ${formattedList.length} staged question(s) from Supabase.`, formattedList.length > 0 ? 'success' : 'info');
+
+            // Refresh top-nav badge for items needing review
+            loadManualReviewQueue();
+
+            return formattedList.length;
+        } else {
+            showToast('Failed to fetch staged questions: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Failed to load staged questions:', err);
+        showToast('Error fetching staged questions: ' + err.message, 'danger');
+    } finally {
+        if (fetchBtn) {
+            fetchBtn.disabled = false;
+            fetchBtn.innerHTML = origHtml || '<i class="fa-solid fa-cloud-arrow-down"></i> Fetch All Staged Questions';
+        }
+    }
+    return 0;
+}
+
+async function handleBulkApproveSubmit() {
+    const targetIds = Array.from(selectedReviewQuestionIds).filter(id => {
+        const q = currentExtractedQuestions.find(item => (item.staged_id || item.id) === id);
+        return q && (q.verified !== true && q.verified !== 'true');
+    });
+
+    if (targetIds.length === 0) {
+        showToast('Please select at least one unverified or failed question to approve.', 'warning');
+        return;
+    }
+
+    const btn = document.getElementById('bulk-approve-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Approving (${targetIds.length})...`;
+    }
+
+    let successCount = 0;
+    let failCount = 0;
+
+    try {
+        const results = await Promise.allSettled(
+            targetIds.map(async (stagedId) => {
+                const q = currentExtractedQuestions.find(item => (item.staged_id || item.id) === stagedId) || {};
+                const payload = {
+                    approve: true,
+                    question_text: q.question_text,
+                    options: q.options,
+                    answer_key: q.answer_key,
+                    explanation: q.explanation,
+                    question_type: q.question_type,
+                    review_notes: 'Approved via Bulk Action'
+                };
+                const res = await fetch(API_BASE_URL + `/api/generation/staged-questions/${stagedId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.detail || 'Failed to approve');
+                }
+                return stagedId;
+            })
+        );
+
+        results.forEach((r, idx) => {
+            if (r.status === 'fulfilled') {
+                successCount++;
+                selectedReviewQuestionIds.delete(targetIds[idx]);
+            } else {
+                failCount++;
+            }
+        });
+
+        showToast(`Approval complete: ${successCount} approved, ${failCount} failed.`, successCount > 0 ? 'success' : 'danger');
+        await loadAllStagedQuestions('all');
+    } catch (err) {
+        console.error('Bulk approval error:', err);
+        showToast('Error approving questions: ' + err.message, 'danger');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
+    }
+}
+
+function openResendModal() {
+    const targetIds = Array.from(selectedReviewQuestionIds).filter(id => {
+        const q = currentExtractedQuestions.find(item => (item.staged_id || item.id) === id);
+        return q && (q.verified !== true && q.verified !== 'true');
+    });
+
+    if (targetIds.length === 0) {
+        showToast('Please select at least one failed or unverified question to resend.', 'warning');
+        return;
+    }
+
+    const countEl = document.getElementById('resend-modal-count');
+    if (countEl) countEl.textContent = targetIds.length;
+    const promptInput = document.getElementById('resend-fix-prompt');
+    if (promptInput) promptInput.value = '';
+
+    const modal = document.getElementById('resend-modal');
+    if (modal) modal.style.display = 'flex';
+}
+
+function closeResendModal() {
+    const modal = document.getElementById('resend-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+async function handleResendSelectedSubmit() {
+    const targetIds = Array.from(selectedReviewQuestionIds).filter(id => {
+        const q = currentExtractedQuestions.find(item => (item.staged_id || item.id) === id);
+        return q && (q.verified !== true && q.verified !== 'true');
+    });
+
+    if (targetIds.length === 0) {
+        showToast('Please select at least one question to resend.', 'warning');
+        closeResendModal();
+        return;
+    }
+
+    const fixPrompt = document.getElementById('resend-fix-prompt')?.value?.trim() || '';
+    const btn = document.getElementById('confirm-resend-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Resending...';
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/human-correct', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                question_ids: targetIds,
+                fix_prompt: fixPrompt || null
+            })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const processed = data.processed || 0;
+            const skipped = data.skipped?.length || 0;
+            const failures = data.failures?.length || 0;
+
+            showToast(`Resend summary: ${processed} resent, ${skipped} skipped (at review cap), ${failures} failed.`, processed > 0 ? 'success' : 'warning');
+            
+            // Remove processed IDs from selection
+            targetIds.forEach(id => selectedReviewQuestionIds.delete(id));
+            closeResendModal();
+            await loadAllStagedQuestions('all');
+        } else {
+            showToast('Resend failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Human resend error:', err);
+        showToast('Error resending questions: ' + err.message, 'danger');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
+    }
+}
+
+async function handlePromoteSelectedSubmit() {
+    const verifiedIds = Array.from(selectedReviewQuestionIds).filter(id => {
+        const q = currentExtractedQuestions.find(item => (item.staged_id || item.id) === id);
+        return q && (q.verified === true || q.verified === 'true');
+    });
+
+    if (verifiedIds.length === 0) {
+        showToast('Please select at least one verified question to promote.', 'warning');
+        return;
+    }
+
+    const btn = document.getElementById('promote-selected-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Promoting (${verifiedIds.length})...`;
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/promote-to-production', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                question_ids: verifiedIds
+            })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const count = data.promoted_count || verifiedIds.length;
+            const skipped = data.skipped_count || 0;
+            showToast(`Successfully promoted ${count} verified question(s) to production!` + (skipped > 0 ? ` (${skipped} skipped)` : ''), 'success');
+            
+            verifiedIds.forEach(id => selectedReviewQuestionIds.delete(id));
+            await loadAllStagedQuestions('all');
+            if (typeof loadDbQuestions === 'function') loadDbQuestions();
+        } else {
+            showToast('Promotion failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Promotion error:', err);
+        showToast('Error promoting questions: ' + err.message, 'danger');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
+    }
+}
+
+async function handlePromoteAllVerifiedSubmit() {
+    if (!confirm('Are you sure you want to promote ALL eligible verified questions to the production database?')) {
+        return;
+    }
+
+    const btn = document.getElementById('promote-all-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Promoting All...';
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/promote-to-production', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+            const count = data.promoted_count || 0;
+            showToast(`Successfully promoted ${count} verified question(s) to production!`, 'success');
+            selectedReviewQuestionIds.clear();
+            await loadAllStagedQuestions('all');
+            if (typeof loadDbQuestions === 'function') loadDbQuestions();
+        } else {
+            showToast('Promotion failed: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Promote all error:', err);
+        showToast('Error promoting questions: ' + err.message, 'danger');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
     }
 }
 
@@ -5090,7 +5509,7 @@ async function handleBulkAutoFixSubmit() {
             }
 
             renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
-            updateSelectedFailedCount();
+            updateSelectedReviewCounts();
         } else {
             showToast('Bulk auto-fix failed: ' + (data.detail || 'Unknown error'), 'danger');
         }
@@ -5121,6 +5540,7 @@ async function loadManualReviewQueue(populateReviewView = false) {
                     answer_key: qdata.answer_key || qdata.correct_answer || '',
                     explanation: qdata.explanation || null,
                     verified: r.verified,
+                    verification_batch_id: r.verification_batch_id || null,
                     verification_data: r.verification_data || {},
                     sources: r.sources || [],
                     session_id: r.session_id,

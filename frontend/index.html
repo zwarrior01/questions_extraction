@@ -952,29 +952,44 @@
                 </div>
 
                 <!-- Review Filter & Batch Controls Bar -->
-                <div class="card glass-card review-filters-card" style="margin-bottom: 16px; padding: 10px 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                        <div class="review-filter-group" style="display: flex; gap: 8px; align-items: center;">
+                <div class="card glass-card review-filters-card" style="margin-bottom: 16px; padding: 12px 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div class="review-filter-group" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Show:</span>
                             <button class="filter-pill active" id="filter-all-btn" data-filter="all">All (<span id="filter-all-count">0</span>)</button>
-                            <button class="filter-pill" id="filter-review-btn" data-filter="needs_review" style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444;">
-                                <i class="fa-solid fa-triangle-exclamation"></i> Needs Review (<span id="filter-review-count">0</span>)
-                            </button>
                             <button class="filter-pill" id="filter-verified-btn" data-filter="verified" style="border-color: rgba(16, 185, 129, 0.4); color: #10B981;">
                                 <i class="fa-solid fa-circle-check"></i> Verified (<span id="filter-verified-count">0</span>)
                             </button>
+                            <button class="filter-pill" id="filter-failed-btn" data-filter="failed" style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444;">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Failed (<span id="filter-failed-count">0</span>)
+                            </button>
+                            <button class="filter-pill" id="filter-unverified-btn" data-filter="unverified" style="border-color: rgba(148, 163, 184, 0.4); color: #94A3B8;">
+                                <i class="fa-solid fa-hourglass-half"></i> Unverified (<span id="filter-unverified-count">0</span>)
+                            </button>
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                            <button class="btn btn-outline btn-sm" id="select-all-failed-btn" style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444;" title="Select all questions that failed verification">
-                                <i class="fa-solid fa-square-check"></i> Select All Failed
+                            <button class="btn btn-outline btn-sm" id="select-all-visible-btn" title="Toggle selection of visible questions under active filter">
+                                <i class="fa-solid fa-square-check"></i> Select All (<span id="selected-questions-count">0</span>)
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="bulk-approve-btn" style="border-color: rgba(16, 185, 129, 0.4); color: #10B981;" title="Approve selected questions and mark them verified in Supabase">
+                                <i class="fa-solid fa-circle-check"></i> Approve Selected
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="resend-selected-btn" style="border-color: rgba(99, 102, 241, 0.4); color: #6366F1;" title="Resend selected questions to Meta AI for correction with optional fix guidance">
+                                <i class="fa-solid fa-arrows-rotate"></i> Resend Selected
                             </button>
                             <button class="btn btn-primary btn-sm" id="bulk-auto-fix-btn" style="background: linear-gradient(135deg, #6366F1, #EC4899); border: none; color: white;" title="Auto-fix selected questions using Meta AI based on QA verifier critique">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Bulk Auto-Fix Selected (<span id="selected-failed-count">0</span>)
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Bulk Auto-Fix
                             </button>
-                            <button class="btn btn-outline btn-sm" id="fetch-manual-queue-btn" title="Load questions flagged for human review from Supabase">
-                                <i class="fa-solid fa-inbox"></i> Fetch Review Queue
+                            <button class="btn btn-success btn-sm" id="promote-selected-btn" style="background: #10B981; border: none; color: white;" title="Promote selected verified questions to production questions table">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Promote Selected
                             </button>
-                            <button class="btn btn-outline btn-sm" id="submit-batch-verify-btn" style="border-color: var(--secondary); color: var(--secondary);" title="Submit pending questions to Gemini Batch Verifier">
+                            <button class="btn btn-outline btn-sm" id="promote-all-btn" style="border-color: rgba(16, 185, 129, 0.6); color: #10B981;" title="Promote all verified questions to production table">
+                                <i class="fa-solid fa-rocket"></i> Promote All Verified
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="fetch-manual-queue-btn" title="Fetch all staged questions from Supabase">
+                                <i class="fa-solid fa-cloud-arrow-down"></i> Fetch All Staged Questions
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="submit-batch-verify-btn" style="border-color: var(--secondary); color: var(--secondary);" title="Submit pending unverified questions to Gemini Batch Verifier">
                                 <i class="fa-solid fa-paper-plane"></i> Submit Batch Verification
                             </button>
                         </div>
@@ -1382,6 +1397,37 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" id="close-raw-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Human Resend / Fix Modal -->
+    <div id="resend-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-content glass-card" style="max-width: 550px; width: 90%; display: flex; flex-direction: column; border: 1px solid rgba(99, 102, 241, 0.4); background: rgba(15, 23, 42, 0.95);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 14px 18px;">
+                <h3 style="margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-arrows-rotate" style="color: var(--primary);"></i>
+                    <span>Resend Selected Questions for Re-Verification</span>
+                </h3>
+                <button class="icon-btn" id="close-resend-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 16px;">
+                <p style="font-size: 13px; color: var(--text-color); margin-top: 0;">
+                    You are resending <strong id="resend-modal-count" style="color: var(--primary);">0</strong> question(s) to Meta AI for correction and subsequent Gemini verification.
+                </p>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label for="resend-fix-prompt" style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">
+                        Additional Fix Guidance (Optional):
+                    </label>
+                    <textarea id="resend-fix-prompt" rows="4" placeholder="e.g. Ensure all options use standard SI units and format square roots with LaTeX \sqrt{...}" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-size: 13px; resize: vertical; box-sizing: border-box;"></textarea>
+                    <span style="font-size: 11px; color: var(--text-muted);">Leave empty to use Gemini Verifier critique remarks only.</span>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1); padding: 12px 18px; display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="btn btn-outline" id="cancel-resend-modal-btn">Cancel</button>
+                <button class="btn btn-primary" id="confirm-resend-btn" style="background: linear-gradient(135deg, #6366F1, #8B5CF6); border: none; font-weight: 600;">
+                    <i class="fa-solid fa-paper-plane"></i> Confirm &amp; Resend
+                </button>
             </div>
         </div>
     </div>
