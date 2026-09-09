@@ -461,6 +461,104 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
 # 3. PROCESS CORRECTIONS
 # ==============================================================================
 
+def correct_single_staged_question(
+    row: Dict[str, Any],
+    fix_prompt: Optional[str] = None,
+    model_name: str = DEFAULT_GENERATION_MODEL,
+    meta_api_key: Optional[str] = None,
+    is_human_initiated: bool = False
+) -> Optional[Dict[str, Any]]:
+    """
+    Core helper to re-generate/correct a single staged question using Meta LLM.
+    Used by both automated process_corrections() and human_correct_questions().
+    """
+    client_sb = get_supabase_client()
+    staged_id = row["id"]
+    q_data = row.get("question_data") or {}
+    vdata = row.get("verification_data") or {}
+    subtopic_id = row.get("subtopic_id") or q_data.get("subtopic_id", "General")
+    subject = q_data.get("subject", "General")
+    q_type = q_data.get("question_type", "mcq")
+    diff_level = q_data.get("difficulty_level", 3)
+    sources = row.get("sources") or q_data.get("sources") or []
+
+    verifier_remarks = vdata.get("remarks") or "Fix scientific and distractor inaccuracies."
+    prev_q_text = q_data.get("question_text", "")
+    prev_answer = q_data.get("correct_answer", q_data.get("answer_key", ""))
+
+    human_guidance = ""
+    if fix_prompt and fix_prompt.strip():
+        human_guidance = f"\nHUMAN REVIEWER FIX INSTRUCTION:\n{fix_prompt.strip()}\n"
+
+    correction_guidance = (
+        f"PREVIOUS REJECTED QUESTION:\n"
+        f"Question: {prev_q_text}\n"
+        f"Claimed Answer: {prev_answer}\n\n"
+        f"VERIFIER CRITIQUE & REASONS FOR REJECTION:\n"
+        f"{verifier_remarks}\n"
+        f"{human_guidance}\n"
+        f"CORRECTION INSTRUCTION:\n"
+        f"Create a corrected, scientifically rigorous question on the same subtopic that completely "
+        f"resolves the critique and guidance above. Ensure the correct option is unambiguous and distractors are distinct."
+    )
+
+    try:
+        # Re-generate question using Meta's Model API
+        new_qs = generate_questions(
+            subtopic_id=subtopic_id,
+            topic_name=subject,
+            subtopic_name=subject,
+            direct_sources=[{"type": "textbook", "title": "Correction Guidance", "content": correction_guidance}] + sources,
+            num_questions=1,
+            question_type=q_type,
+            difficulty_level=diff_level,
+            model_name=model_name,
+            api_key=meta_api_key
+        )
+
+        if not new_qs:
+            return None
+
+        new_q = new_qs[0]
+
+        history = list(vdata.get("history") or [])
+        if is_human_initiated:
+            prompt_used = fix_prompt.strip() if fix_prompt and fix_prompt.strip() else "none"
+            history.append({
+                "timestamp": datetime.utcnow().isoformat(),
+                "action": "human_initiated_resend",
+                "fix_prompt": prompt_used,
+                "remarks": f"Human-initiated resend. Fix prompt: {prompt_used}"
+            })
+
+        # Preserve history and attempt count, leave attempt-cap logic untouched
+        new_vdata = {
+            "remarks": None,
+            "regeneration_attempts": vdata.get("regeneration_attempts", 0),
+            "needs_human_review": False,
+            "history": history
+        }
+        new_q["verification_data"] = new_vdata
+        new_q["verified"] = None
+        new_q["id"] = staged_id
+
+        # Overwrite staged_questions row and reset lock & verification status
+        client_sb.table("staged_questions").update({
+            "question_data": new_q,
+            "verified": None,
+            "verification_batch_id": None,
+            "verification_data": new_vdata
+        }).eq("id", staged_id).execute()
+
+        return {
+            "id": staged_id,
+            "question_text": new_q.get("question_text")
+        }
+    except Exception as e:
+        print(f"[Corrections] Failed to regenerate question {staged_id}: {e}")
+        return None
+
+
 def process_corrections(
     model_name: str = DEFAULT_GENERATION_MODEL,
     meta_api_key: Optional[str] = None
@@ -492,79 +590,100 @@ def process_corrections(
     print(f"[Corrections Loop] Processing corrections for {len(eligible_rows)} failed questions...")
 
     corrected_records = []
-
     for r in eligible_rows:
         staged_id = r["id"]
-        q_data = r.get("question_data") or {}
-        vdata = r.get("verification_data") or {}
-        subtopic_id = r.get("subtopic_id") or q_data.get("subtopic_id", "General")
-        subject = q_data.get("subject", "General")
-        q_type = q_data.get("question_type", "mcq")
-        diff_level = q_data.get("difficulty_level", 3)
-        sources = r.get("sources") or q_data.get("sources") or []
-
-        verifier_remarks = vdata.get("remarks") or "Fix scientific and distractor inaccuracies."
-        prev_q_text = q_data.get("question_text", "")
-        prev_answer = q_data.get("correct_answer", q_data.get("answer_key", ""))
-
-        correction_guidance = (
-            f"PREVIOUS REJECTED QUESTION:\n"
-            f"Question: {prev_q_text}\n"
-            f"Claimed Answer: {prev_answer}\n\n"
-            f"VERIFIER CRITIQUE & REASONS FOR REJECTION:\n"
-            f"{verifier_remarks}\n\n"
-            f"CORRECTION INSTRUCTION:\n"
-            f"Create a corrected, scientifically rigorous question on the same subtopic that completely "
-            f"resolves the critique above. Ensure the correct option is unambiguous and distractors are distinct."
+        res_item = correct_single_staged_question(
+            row=r,
+            fix_prompt=None,
+            model_name=model_name,
+            meta_api_key=meta_api_key,
+            is_human_initiated=False
         )
+        if res_item:
+            print(f"[Corrections Loop] Successfully regenerated and reset question {staged_id}.")
+            corrected_records.append({
+                "id": staged_id,
+                "status": "regenerated",
+                "question_text": res_item.get("question_text")
+            })
 
+    return corrected_records
+
+
+def human_correct_questions(
+    question_ids: List[str],
+    fix_prompt: Optional[str] = None,
+    model_name: str = DEFAULT_GENERATION_MODEL,
+    meta_api_key: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Human-initiated question correction and resend with optional fix prompt.
+    Reuses the Meta LLM correction/regeneration pipeline from process_corrections.
+    Strictly enforces attempt cap: skips rows where needs_human_review is True AND regeneration_attempts >= 2.
+    """
+    client_sb = get_supabase_client()
+    processed = []
+    skipped = []
+    failures = []
+
+    clean_fix_prompt = (fix_prompt or "").strip()
+
+    for q_id in question_ids:
         try:
-            # Re-generate question using Meta's Model API
-            new_qs = generate_questions(
-                subtopic_id=subtopic_id,
-                topic_name=subject,
-                subtopic_name=subject,
-                direct_sources=[{"type": "textbook", "title": "Correction Guidance", "content": correction_guidance}] + sources,
-                num_questions=1,
-                question_type=q_type,
-                difficulty_level=diff_level,
+            # 1. Fetch current question row
+            res = client_sb.table("staged_questions").select("*").eq("id", q_id).execute()
+            if not res.data:
+                failures.append({
+                    "id": q_id,
+                    "reason": "Question not found in staged_questions."
+                })
+                continue
+
+            row = res.data[0]
+            vdata = row.get("verification_data") or {}
+            attempts = int(vdata.get("regeneration_attempts", 0))
+            needs_review = vdata.get("needs_human_review") is True
+
+            # 2. Check if permanently parked at attempt cap
+            if needs_review and attempts >= 2:
+                skipped.append({
+                    "id": q_id,
+                    "reason": f"Question permanently parked for human review (regeneration_attempts={attempts} >= 2, needs_human_review=True)."
+                })
+                continue
+
+            # 3. Perform correction/regeneration
+            res_item = correct_single_staged_question(
+                row=row,
+                fix_prompt=clean_fix_prompt if clean_fix_prompt else None,
                 model_name=model_name,
-                api_key=meta_api_key
+                meta_api_key=meta_api_key,
+                is_human_initiated=True
             )
 
-            if new_qs:
-                new_q = new_qs[0]
-
-                # Preserve history and attempt count
-                new_vdata = {
-                    "remarks": None,
-                    "regeneration_attempts": vdata.get("regeneration_attempts", 0),
-                    "needs_human_review": False,
-                    "history": vdata.get("history", [])
-                }
-                new_q["verification_data"] = new_vdata
-                new_q["verified"] = None
-                new_q["id"] = staged_id
-
-                # Overwrite staged_questions row and reset lock & verification status
-                client_sb.table("staged_questions").update({
-                    "question_data": new_q,
-                    "verified": None,
-                    "verification_batch_id": None,
-                    "verification_data": new_vdata
-                }).eq("id", staged_id).execute()
-
-                print(f"[Corrections Loop] Successfully regenerated and reset question {staged_id}.")
-                corrected_records.append({
-                    "id": staged_id,
-                    "status": "regenerated",
-                    "question_text": new_q.get("question_text")
+            if res_item:
+                processed.append({
+                    "id": q_id,
+                    "question_text": res_item.get("question_text")
+                })
+            else:
+                failures.append({
+                    "id": q_id,
+                    "reason": "Meta LLM generation failed or returned empty results."
                 })
 
         except Exception as e:
-            print(f"[Corrections Loop] Failed to regenerate question {staged_id}: {e}")
+            failures.append({
+                "id": q_id,
+                "reason": str(e)
+            })
 
-    return corrected_records
+    return {
+        "status": "success",
+        "processed": len(processed),
+        "skipped": skipped,
+        "failures": failures
+    }
 
 
 # ==============================================================================

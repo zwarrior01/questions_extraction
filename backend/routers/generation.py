@@ -16,6 +16,7 @@ from backend.services.verification_batch_service import (
     submit_verification_batch,
     poll_and_process_batches,
     process_corrections,
+    human_correct_questions,
     promote_verified_questions,
     DEFAULT_VERIFIER_MODEL
 )
@@ -86,6 +87,12 @@ class SubmitBatchRequest(BaseModel):
     api_key: Optional[str] = Field(None, description="Optional Gemini API key override")
 
 class ProcessCorrectionsRequest(BaseModel):
+    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for corrections")
+    meta_api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+
+class HumanCorrectRequest(BaseModel):
+    question_ids: List[str] = Field(..., description="List of staged question UUIDs to correct and resend")
+    fix_prompt: Optional[str] = Field(None, description="Optional human fix prompt/guidance")
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for corrections")
     meta_api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
@@ -470,6 +477,29 @@ async def api_process_corrections(payload: Optional[ProcessCorrectionsRequest] =
         raise HTTPException(status_code=500, detail=f"Failed to process corrections: {str(e)}")
 
 
+@router.post("/human-correct")
+async def api_human_correct_questions(payload: HumanCorrectRequest):
+    """
+    Human-initiated question correction and resend with optional fix prompt.
+    Reuses the Meta LLM correction pipeline from process_corrections, respecting attempt cap rules.
+    """
+    if not payload.question_ids:
+        raise HTTPException(status_code=400, detail="No question_ids provided for correction.")
+
+    try:
+        result = human_correct_questions(
+            question_ids=payload.question_ids,
+            fix_prompt=payload.fix_prompt,
+            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            meta_api_key=payload.meta_api_key
+        )
+        return result
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to process human correction: {str(e)}")
+
+
 @router.post("/auto-fix-bulk")
 async def api_auto_fix_bulk(payload: AutoFixBulkRequest):
     """
@@ -538,6 +568,7 @@ async def api_get_manual_review_queue():
                     "question_number": r.get("question_number"),
                     "page_number": r.get("page_number"),
                     "verified": r.get("verified"),
+                    "verification_batch_id": r.get("verification_batch_id"),
                     "verification_data": vdata,
                     "sources": r.get("sources"),
                     "question_data": r.get("question_data"),
@@ -599,6 +630,7 @@ async def api_get_staged_questions(
                 "question_number": r.get("question_number"),
                 "page_number": r.get("page_number"),
                 "verified": r.get("verified"),
+                "verification_batch_id": r.get("verification_batch_id"),
                 "verification_data": vdata,
                 "sources": r.get("sources"),
                 "question_data": r.get("question_data"),
