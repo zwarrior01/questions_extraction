@@ -368,8 +368,11 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
 
                     if is_verified:
                         passed_count += 1
-                        # Storage & bandwidth optimization: minimal payload for passed questions
-                        vdata = {"status": "passed", "score": "10/10"}
+                        vdata = {
+                            "status": "passed",
+                            "derived_answer": derived_ans,
+                            "remarks": remarks
+                        }
                     else:
                         failed_count += 1
                         attempts = int(vdata.get("regeneration_attempts", 0))
@@ -857,7 +860,11 @@ def promote_verified_questions(
             session_id = r.get("session_id") or "ai_generated_batch"
             media_url = r.get("media_url") or outer.get("media_url") or outer.get("figure_url")
             sources = r.get("sources") or outer.get("sources") or []
-            vdata = r.get("verification_data") or {"status": "passed", "score": "10/10"}
+            vdata = r.get("verification_data") or {
+                "status": "passed",
+                "derived_answer": raw_correct_ans,
+                "remarks": "Verified valid."
+            }
 
             # Step 1: Type-specific schema mapping for production mobile app
             if raw_q_type == "mcq":
