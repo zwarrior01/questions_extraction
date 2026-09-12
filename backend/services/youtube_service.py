@@ -761,7 +761,10 @@ def detect_unmatched_stretches(
 ) -> List[Dict[str, Any]]:
     """
     Step 8: Fail-Proof Handling for content not in the existing taxonomy.
-    - Stretches < min_unmatched_sec are assumed to be instructor chatter/transition.
+    - Stretches < min_unmatched_sec are short transition/chatter gaps — absorbed into whichever
+      neighboring window scores closer (embedding similarity), per the addendum's "Fail-Proof
+      Handling" spec, by extending that window's boundary to close the gap. Mutates the winning
+      window dict in place (shared by reference with the caller's windows list/output).
     - Stretches >= min_unmatched_sec are flagged as "possible topic/subtopic not in current taxonomy".
     - RECONCILIATION: before proposing "Create new [entity]: X", embeds the gap text
       and compares cosine similarity against each known candidate embedding. If a strong
@@ -773,41 +776,38 @@ def detect_unmatched_stretches(
     if total_duration_sec <= window_offset_sec:
         return []
 
-    # Sort all occupied intervals
-    intervals = sorted(
-        [(w["start_seconds"], w["end_seconds"]) for w in all_topic_windows],
-        key=lambda x: x[0]
-    )
+    # Sort windows by start, keeping dict references (not just start/end tuples) so a short gap
+    # can extend the winning neighbor's boundary in place.
+    sorted_windows = sorted(all_topic_windows, key=lambda w: w["start_seconds"])
 
-    # Merge overlapping/adjacent covered intervals
-    merged_covered: List[Tuple[float, float]] = []
-    for start, end in intervals:
-        if not merged_covered:
-            merged_covered.append((start, end))
-        else:
-            prev_start, prev_end = merged_covered[-1]
-            if start <= prev_end + 5.0:  # within 5 seconds considered continuous
-                merged_covered[-1] = (prev_start, max(prev_end, end))
-            else:
-                merged_covered.append((start, end))
+    # Merge only genuinely overlapping/touching windows into coverage intervals, tracking which
+    # window dict leads/trails each interval (the ones short gaps on either side would extend).
+    merged_covered: List[Dict[str, Any]] = []
+    for w in sorted_windows:
+        start, end = w["start_seconds"], w["end_seconds"]
+        if not merged_covered or start > merged_covered[-1]["end"]:
+            merged_covered.append({"start": start, "end": end, "lead_window": w, "trail_window": w})
+        elif end > merged_covered[-1]["end"]:
+            merged_covered[-1]["end"] = end
+            merged_covered[-1]["trail_window"] = w
 
-    # Find gaps in coverage
-    unmatched_gaps: List[Tuple[float, float]] = []
+    # Find gaps in coverage, each carrying its immediate neighbor window (None at a scope edge).
+    gaps: List[Dict[str, Any]] = []
     curr_time = window_offset_sec
-
-    for cov_start, cov_end in merged_covered:
-        if cov_start > curr_time:
-            unmatched_gaps.append((curr_time, cov_start))
-        curr_time = max(curr_time, cov_end)
-
+    prev_trail_window = None
+    for interval in merged_covered:
+        if interval["start"] > curr_time:
+            gaps.append({"start": curr_time, "end": interval["start"], "prev_window": prev_trail_window, "next_window": interval["lead_window"]})
+        curr_time = max(curr_time, interval["end"])
+        prev_trail_window = interval["trail_window"]
 
     if curr_time < total_duration_sec:
-        unmatched_gaps.append((curr_time, total_duration_sec))
+        gaps.append({"start": curr_time, "end": total_duration_sec, "prev_window": prev_trail_window, "next_window": None})
 
     # Load textbook embeddings once if any unmatched gaps exist
     textbook_chunks = None
     textbook_embeddings = None
-    if any(round(gap_end - gap_start, 2) >= min_unmatched_sec for gap_start, gap_end in unmatched_gaps):
+    if any(round(g["end"] - g["start"], 2) >= min_unmatched_sec for g in gaps):
         try:
             from backend.services.textbook_service import (
                 get_or_compute_textbook_embeddings,
@@ -823,9 +823,63 @@ def detect_unmatched_stretches(
         except Exception as tb_init_err:
             print(f"[Textbook Service Notice] Could not initialize textbook embeddings: {tb_init_err}")
 
+    # entity_id -> embedding lookup, used to score which neighbor a short gap is closer to.
+    entity_embedding_by_id: Dict[str, List[float]] = {}
+    if known_topics and topic_embeddings:
+        for idx, t in enumerate(known_topics):
+            entity_embedding_by_id[str(t.get("id"))] = topic_embeddings[idx]
+
+    def _extend_window(window: Dict[str, Any], new_start: Optional[float] = None, new_end: Optional[float] = None) -> None:
+        if new_start is not None:
+            window["start_seconds"] = round(new_start, 2)
+        if new_end is not None:
+            window["end_seconds"] = round(new_end, 2)
+        window["formatted_start"] = format_timestamp(window["start_seconds"])
+        window["formatted_end"] = format_timestamp(window["end_seconds"])
+        window["duration_seconds"] = round(window["end_seconds"] - window["start_seconds"], 2)
+        window["duration_formatted"] = format_timestamp(window["duration_seconds"])
+
     unmatched_stretches = []
-    for gap_start, gap_end in unmatched_gaps:
+    for gap in gaps:
+        gap_start, gap_end = gap["start"], gap["end"]
         dur = round(gap_end - gap_start, 2)
+        if dur <= 0:
+            continue
+
+        if dur < min_unmatched_sec:
+            # SHORT GAP: absorb into whichever neighbor scores closer, rather than leaving it
+            # unassigned (Fail-Proof Handling, addendum spec — previously unimplemented).
+            prev_w, next_w = gap["prev_window"], gap["next_window"]
+            if prev_w is None and next_w is None:
+                continue
+            if prev_w is None:
+                _extend_window(next_w, new_start=gap_start)
+                continue
+            if next_w is None:
+                _extend_window(prev_w, new_end=gap_end)
+                continue
+
+            winner = "prev"
+            if entity_embedding_by_id:
+                prev_emb = entity_embedding_by_id.get(str(prev_w.get("entity_id")))
+                next_emb = entity_embedding_by_id.get(str(next_w.get("entity_id")))
+                if prev_emb is not None and next_emb is not None:
+                    gap_text = sample_transcript_excerpt(snippets, gap_start, gap_end)
+                    if gap_text:
+                        try:
+                            gap_vector = embed_texts([gap_text[:1200]], api_key=api_key)[0]
+                            prev_sim = cosine_similarity(gap_vector, prev_emb)
+                            next_sim = cosine_similarity(gap_vector, next_emb)
+                            winner = "next" if next_sim > prev_sim else "prev"
+                        except Exception as merge_err:
+                            print(f"[Short-Gap Merge Scoring Error]: {merge_err}")
+
+            if winner == "prev":
+                _extend_window(prev_w, new_end=gap_end)
+            else:
+                _extend_window(next_w, new_start=gap_start)
+            continue
+
         if dur >= min_unmatched_sec:
             # Extract a representative sample spread ACROSS the gap
             # (not just first 10 lines which may be at a topic boundary/transition)
@@ -1086,7 +1140,8 @@ def localize_topics_layer1(
                 "duration_formatted": format_timestamp(dur_sec),
                 "max_similarity": w["max_similarity"],
                 "mean_margin": w.get("mean_margin", 0.0),
-                "is_seed_confident": w.get("is_seed_confident", True)
+                "is_seed_confident": w.get("is_seed_confident", True),
+                "entity_id": topic_id,  # internal only, dropped by the strict Pydantic response model
             }
             refined_windows.append(window_item)
             all_flattened_windows.append(window_item)
@@ -1483,7 +1538,8 @@ def localize_subtopics_in_window(
             "max_similarity": win["max_similarity"],
             "mean_margin": win["mean_margin"],
             "is_seed_confident": win["is_seed_confident"],
-            "parent_topic_low_confidence": parent_low_conf
+            "parent_topic_low_confidence": parent_low_conf,
+            "entity_id": win["subtopic_id"],
         })
 
     # 6. Low-Confidence Flagging (1.0 sigma floor within this window)
