@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReviewFilterEvents();
     initHeaderBatchPoller();
     loadManualReviewQueue();
+    initYouTubeIngestion();
 
     const refreshBtn = document.getElementById('refresh-analytics-btn');
     if (refreshBtn) refreshBtn.addEventListener('click', loadAnalytics);
@@ -122,27 +123,52 @@ function initNavigation() {
         'wizard-tab': { title: 'Extraction Wizard', subtitle: 'Human-in-the-Loop guided extraction for maximum accuracy' },
         'review-tab': { title: 'Review & Verification', subtitle: 'Verify LaTeX math rendering, check verifier feedback, and approve questions' },
         'db-tab': { title: 'Database Explorer', subtitle: 'View, search, edit, and export saved questions stored in SQLite' },
-        'analytics-tab': { title: 'Analytics Dashboard', subtitle: 'Track token usage, model performance, and API call history' }
+        'analytics-tab': { title: 'Analytics Dashboard', subtitle: 'Track token usage, model performance, and API call history' },
+        'youtube-tab': { title: 'YouTube Video Ingestion — Layer 1', subtitle: 'Embedding-based topic localization with hysteresis, boundary refinement, and non-contiguous detection' }
     };
+
+    function activateTab(targetTab) {
+        const targetBtn = document.querySelector(`.nav-btn[data-tab="${targetTab}"]`);
+        if (!targetBtn) return;
+        navBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        targetBtn.classList.add('active');
+        const targetContent = document.getElementById(targetTab);
+        if (targetContent) targetContent.classList.add('active');
+        if (titles[targetTab]) {
+            pageTitle.textContent = titles[targetTab].title;
+            pageSubtitle.textContent = titles[targetTab].subtitle;
+        }
+        if (targetTab === 'generate-tab') initGenerationStudio();
+        if (targetTab === 'review-tab') loadManualReviewQueue();
+        if (targetTab === 'db-tab') loadDbQuestions();
+        if (targetTab === 'analytics-tab') loadAnalytics();
+    }
 
     navBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const targetTab = btn.getAttribute('data-tab');
-            navBtns.forEach(b => b.classList.remove('active'));
-            tabContents.forEach(c => c.classList.remove('active'));
-            btn.classList.add('active');
-            const targetContent = document.getElementById(targetTab);
-            if (targetContent) targetContent.classList.add('active');
-            if (titles[targetTab]) {
-                pageTitle.textContent = titles[targetTab].title;
-                pageSubtitle.textContent = titles[targetTab].subtitle;
+            activateTab(targetTab);
+            const routeName = targetTab.replace('-tab', '');
+            if (window.location.hash !== `#${routeName}`) {
+                window.location.hash = `#${routeName}`;
             }
-            if (targetTab === 'generate-tab') initGenerationStudio();
-            if (targetTab === 'review-tab') loadManualReviewQueue();
-            if (targetTab === 'db-tab') loadDbQuestions();
-            if (targetTab === 'analytics-tab') loadAnalytics();
         });
     });
+
+    function handleHashRoute() {
+        const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (!hash) return;
+        const mappedTab = `${hash}-tab`;
+        if (titles[mappedTab]) {
+            activateTab(mappedTab);
+        }
+    }
+
+    window.addEventListener('hashchange', handleHashRoute);
+    if (window.location.hash) {
+        handleHashRoute();
+    }
 }
 
 // ================================================
@@ -5701,4 +5727,762 @@ async function quickApproveQuestion(idx) {
         alert('Error approving question: ' + err.message);
     }
 }
+
+// ================================================
+// YOUTUBE INGESTION & LAYER 1 TOPIC LOCALIZATION
+// ================================================
+let currentYouTubeTranscript = null;
+let currentLocalizedTopics = null;
+let currentChapterTopics = [];
+
+function initYouTubeIngestion() {
+    // Stage 0 Elements
+    const urlInput = document.getElementById('yt-url-input');
+    const fetchBtn = document.getElementById('yt-fetch-btn');
+    const clearBtn = document.getElementById('yt-clear-input-btn');
+    const pasteBtn = document.getElementById('yt-paste-clipboard-btn');
+    const sampleBtns = document.querySelectorAll('.yt-sample-btn');
+    const loadingBanner = document.getElementById('yt-loading-banner');
+    const loadingText = document.getElementById('yt-loading-text');
+    const loadingSubtext = document.getElementById('yt-loading-subtext');
+    const errorBanner = document.getElementById('yt-error-banner');
+    const errorMessage = document.getElementById('yt-error-message');
+    const resultsCard = document.getElementById('yt-results-card');
+    const searchFilter = document.getElementById('yt-search-filter');
+    const copyTextBtn = document.getElementById('yt-copy-text-btn');
+    const exportJsonBtn = document.getElementById('yt-export-json-btn');
+
+    // Taxonomy Elements
+    const boardSel = document.getElementById('yt-board-sel');
+    const classSel = document.getElementById('yt-class-sel');
+    const subjectSel = document.getElementById('yt-subject-sel');
+    const chapterSel = document.getElementById('yt-chapter-sel');
+    const topicsBadge = document.getElementById('yt-topics-loaded-badge');
+    const taxonomyHint = document.getElementById('yt-taxonomy-status-hint');
+
+    // Layer 1 Controls
+    const localizationPanel = document.getElementById('yt-localization-panel');
+    const chunkSizeSel = document.getElementById('yt-chunk-size-sel');
+    const highThresholdSlider = document.getElementById('yt-high-threshold');
+    const highValDisplay = document.getElementById('yt-high-val');
+    const lowThresholdSlider = document.getElementById('yt-low-threshold');
+    const lowValDisplay = document.getElementById('yt-low-val');
+    const boundaryModelSel = document.getElementById('yt-boundary-model');
+    const localizeBtn = document.getElementById('yt-localize-btn');
+    const localizeIcon = document.getElementById('yt-localize-icon');
+    const localizeText = document.getElementById('yt-localize-text');
+
+    // Layer 1 Results Elements
+    const localizedResultsCard = document.getElementById('yt-localized-results-card');
+    const statDetectedTopics = document.getElementById('yt-stat-detected-topics');
+    const statTotalTopics = document.getElementById('yt-stat-total-topics');
+    const noncontiguousBadge = document.getElementById('yt-noncontiguous-badge');
+    const statNoncontiguous = document.getElementById('yt-stat-noncontiguous');
+    const unmatchedBadge = document.getElementById('yt-unmatched-badge');
+    const statUnmatched = document.getElementById('yt-stat-unmatched');
+    const unmatchedContainer = document.getElementById('yt-unmatched-stretches-container');
+    const unmatchedList = document.getElementById('yt-unmatched-stretches-list');
+    const localizedTopicsList = document.getElementById('yt-localized-topics-list');
+    const copyTopicsBtn = document.getElementById('yt-copy-topics-btn');
+    const exportTopicsJsonBtn = document.getElementById('yt-export-topics-json-btn');
+
+    if (!urlInput || !fetchBtn) return;
+
+    // 1. Initialize Taxonomy Dropdowns
+    initTaxonomyPickers();
+
+    // 2. Initialize Slider Event Listeners
+    if (highThresholdSlider && highValDisplay) {
+        highThresholdSlider.addEventListener('input', (e) => {
+            highValDisplay.textContent = parseFloat(e.target.value).toFixed(2);
+        });
+    }
+
+    if (lowThresholdSlider && lowValDisplay) {
+        lowThresholdSlider.addEventListener('input', (e) => {
+            lowValDisplay.textContent = parseFloat(e.target.value).toFixed(2);
+        });
+    }
+
+    // Toggle clear button on input
+    urlInput.addEventListener('input', () => {
+        if (clearBtn) clearBtn.style.display = urlInput.value ? 'block' : 'none';
+    });
+
+    clearBtn?.addEventListener('click', () => {
+        urlInput.value = '';
+        clearBtn.style.display = 'none';
+        urlInput.focus();
+    });
+
+    // Enter key triggers fetch
+    urlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleFetchTranscript();
+        }
+    });
+
+    // Paste from clipboard
+    pasteBtn?.addEventListener('click', async () => {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (text) {
+                urlInput.value = text.trim();
+                if (clearBtn) clearBtn.style.display = 'block';
+                handleFetchTranscript();
+            }
+        } catch (err) {
+            console.warn('Could not read clipboard:', err);
+        }
+    });
+
+    // Quick samples
+    sampleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const url = btn.getAttribute('data-url');
+            if (url) {
+                urlInput.value = url;
+                if (clearBtn) clearBtn.style.display = 'block';
+                handleFetchTranscript();
+            }
+        });
+    });
+
+    // Search / filter within transcript
+    searchFilter?.addEventListener('input', () => {
+        filterTranscriptRows(searchFilter.value);
+    });
+
+    // Copy Stage 0 full text
+    copyTextBtn?.addEventListener('click', () => {
+        if (!currentYouTubeTranscript || !currentYouTubeTranscript.snippets) return;
+        const fullText = currentYouTubeTranscript.snippets
+            .map(s => `[${s.formatted_start}]  ${s.text}`)
+            .join('\n');
+        navigator.clipboard.writeText(fullText).then(() => {
+            const originalHtml = copyTextBtn.innerHTML;
+            copyTextBtn.innerHTML = '<i class="fa-solid fa-check" style="color: #10B981;"></i> Copied!';
+            setTimeout(() => { copyTextBtn.innerHTML = originalHtml; }, 2000);
+        }).catch(err => {
+            console.error('Clipboard write failed:', err);
+        });
+    });
+
+    // Export Stage 0 raw JSON
+    exportJsonBtn?.addEventListener('click', () => {
+        if (!currentYouTubeTranscript) return;
+        const blob = new Blob([JSON.stringify(currentYouTubeTranscript, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `transcript_${currentYouTubeTranscript.video_id || 'youtube'}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    });
+
+    // Fetch button click
+    fetchBtn.addEventListener('click', handleFetchTranscript);
+
+    // Layer 1 Localize Topics button click
+    localizeBtn?.addEventListener('click', handleLocalizeTopics);
+
+    // Copy Layer 1 Summary
+    copyTopicsBtn?.addEventListener('click', () => {
+        if (!currentLocalizedTopics) return;
+        let summary = `YouTube Video ID: ${currentLocalizedTopics.video_id}\n`;
+        summary += `Chapter ID: ${currentLocalizedTopics.chapter_id}\n`;
+        summary += `Topics Localized: ${currentLocalizedTopics.detected_topics_count} / ${currentLocalizedTopics.total_known_topics}\n`;
+        summary += `Non-Contiguous Topics: ${currentLocalizedTopics.non_contiguous_count}\n`;
+        summary += `Unmatched Stretches (>=2m): ${currentLocalizedTopics.unmatched_stretches_count}\n\n`;
+        summary += `========================================================\n`;
+        summary += `LOCALIZED SYLLABUS TOPICS:\n`;
+        summary += `========================================================\n`;
+
+        currentLocalizedTopics.topics.forEach((top, i) => {
+            summary += `\n${i + 1}. [${top.topic_name}] ${top.is_non_contiguous ? '(NON-CONTIGUOUS - ' + top.occurrences_count + ' windows)' : ''}\n`;
+            if (top.description) summary += `   Desc: ${top.description}\n`;
+            top.windows.forEach(w => {
+                summary += `   • Window #${w.window_index}: ${w.formatted_start} - ${w.formatted_end} (${w.duration_formatted}) | Match: ${(w.max_similarity * 100).toFixed(1)}%\n`;
+            });
+        });
+
+        if (currentLocalizedTopics.unmatched_stretches && currentLocalizedTopics.unmatched_stretches.length > 0) {
+            summary += `\n========================================================\n`;
+            summary += `UNMATCHED STRETCHES (Possible topics not in taxonomy):\n`;
+            summary += `========================================================\n`;
+            currentLocalizedTopics.unmatched_stretches.forEach((u, i) => {
+                summary += `${i + 1}. ${u.formatted_start} - ${u.formatted_end} (${u.duration_formatted}) - ${u.reason}\n`;
+                if (u.sample_text) summary += `   Sample: "${u.sample_text}"\n`;
+            });
+        }
+
+        navigator.clipboard.writeText(summary).then(() => {
+            const orig = copyTopicsBtn.innerHTML;
+            copyTopicsBtn.innerHTML = '<i class="fa-solid fa-check" style="color: #10B981;"></i> Summary Copied!';
+            setTimeout(() => { copyTopicsBtn.innerHTML = orig; }, 2000);
+        });
+    });
+
+    // Export Layer 1 JSON
+    exportTopicsJsonBtn?.addEventListener('click', () => {
+        if (!currentLocalizedTopics) return;
+        const blob = new Blob([JSON.stringify(currentLocalizedTopics, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `localized_topics_${currentLocalizedTopics.video_id || 'video'}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    });
+
+    // Promote SQLite Cache to Supabase pgvector
+    const promoteSupabaseBtn = document.getElementById('yt-promote-supabase-btn');
+    promoteSupabaseBtn?.addEventListener('click', async () => {
+        const origHtml = promoteSupabaseBtn.innerHTML;
+        try {
+            promoteSupabaseBtn.disabled = true;
+            promoteSupabaseBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Promoting...';
+
+            const res = await fetch(API_BASE_URL + '/api/youtube/promote-cache-to-supabase', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                throw new Error(data.detail || 'Promotion failed');
+            }
+
+            if (data.status === 'success') {
+                showToast(`Successfully promoted ${data.transcripts_promoted} transcripts and ${data.embeddings_promoted} chunk embeddings to Supabase!`, 'success');
+            } else if (data.status === 'partial_success') {
+                showToast(`Partial promotion: ${data.transcripts_promoted} transcripts, ${data.embeddings_promoted} embeddings. Check server logs.`, 'warning');
+            } else {
+                showToast(`Supabase promotion notice: ${data.message || 'No records promoted.'}`, 'info');
+            }
+        } catch (err) {
+            console.error('Supabase promotion error:', err);
+            showToast(`Failed to promote cache to Supabase: ${err.message}`, 'error');
+        } finally {
+            promoteSupabaseBtn.disabled = false;
+            promoteSupabaseBtn.innerHTML = origHtml;
+        }
+    });
+
+    // ================================================
+    // TAXONOMY PICKER FUNCTIONS
+    // ================================================
+    async function initTaxonomyPickers() {
+        if (boardSel) {
+            await fetchSupabaseData('/api/supabase/boards', 'yt-board-sel', 'Select Board / Branch');
+            boardSel.addEventListener('change', onBoardOrClassChange);
+        }
+        if (classSel) {
+            await fetchSupabaseData('/api/supabase/classes', 'yt-class-sel', 'Select Class');
+            classSel.addEventListener('change', onBoardOrClassChange);
+        }
+        if (subjectSel) {
+            subjectSel.addEventListener('change', onSubjectChange);
+        }
+        if (chapterSel) {
+            chapterSel.addEventListener('change', onChapterChange);
+        }
+    }
+
+    async function onBoardOrClassChange() {
+        const b = boardSel?.value;
+        const c = classSel?.value;
+        if (!b || !c) {
+            if (subjectSel) {
+                subjectSel.innerHTML = '<option value="">Select Board & Class first</option>';
+                subjectSel.disabled = true;
+            }
+            if (chapterSel) {
+                chapterSel.innerHTML = '<option value="">Select Subject first</option>';
+                chapterSel.disabled = true;
+            }
+            resetTopicBadge();
+            return;
+        }
+        await fetchSupabaseData(`/api/supabase/subjects?board_id=${b}&class_id=${c}`, 'yt-subject-sel', 'Select Subject');
+        if (chapterSel) {
+            chapterSel.innerHTML = '<option value="">Select Subject first</option>';
+            chapterSel.disabled = true;
+        }
+        resetTopicBadge();
+    }
+
+    async function onSubjectChange() {
+        const s = subjectSel?.value;
+        if (!s) {
+            if (chapterSel) {
+                chapterSel.innerHTML = '<option value="">Select Subject first</option>';
+                chapterSel.disabled = true;
+            }
+            resetTopicBadge();
+            return;
+        }
+        await fetchSupabaseData(`/api/supabase/chapters?subject_id=${s}`, 'yt-chapter-sel', 'Select Chapter');
+        resetTopicBadge();
+    }
+
+    async function onChapterChange() {
+        const chId = chapterSel?.value;
+        if (!chId) {
+            resetTopicBadge();
+            return;
+        }
+        if (topicsBadge) {
+            topicsBadge.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading topics...';
+            topicsBadge.style.color = '#818CF8';
+        }
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/supabase/topics?chapter_id=${chId}`);
+            const json = await res.json();
+            if (json.status === 'success' && Array.isArray(json.data)) {
+                currentChapterTopics = json.data;
+                const count = json.data.length;
+                if (topicsBadge) {
+                    topicsBadge.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10B981;"></i> ${count} syllabus topic${count === 1 ? '' : 's'} loaded`;
+                    topicsBadge.style.color = '#10B981';
+                    topicsBadge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                    topicsBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+                }
+                if (taxonomyHint) {
+                    taxonomyHint.innerHTML = `<strong style="color: #10B981;">Chapter ready</strong> (${count} known topics). Ready to localize.`;
+                }
+                updateLocalizeBtnState();
+            } else {
+                throw new Error('Could not fetch topics');
+            }
+        } catch (err) {
+            console.error('Error fetching chapter topics:', err);
+            if (topicsBadge) {
+                topicsBadge.textContent = 'Failed to load chapter topics';
+                topicsBadge.style.color = '#EF4444';
+            }
+            if (taxonomyHint) {
+                taxonomyHint.textContent = 'Error loading syllabus topics for this chapter.';
+            }
+            updateLocalizeBtnState();
+        }
+    }
+
+    function resetTopicBadge() {
+        currentChapterTopics = [];
+        if (topicsBadge) {
+            topicsBadge.textContent = 'Select Chapter to load syllabus topics';
+            topicsBadge.style.color = 'var(--text-muted)';
+            topicsBadge.style.borderColor = 'var(--border-color)';
+            topicsBadge.style.background = 'rgba(148, 163, 184, 0.1)';
+        }
+        if (taxonomyHint) {
+            taxonomyHint.textContent = 'Please select a chapter above to enable topic localization.';
+        }
+        updateLocalizeBtnState();
+    }
+
+    function updateLocalizeBtnState() {
+        const hasTranscript = !!(currentYouTubeTranscript && currentYouTubeTranscript.snippets && currentYouTubeTranscript.snippets.length > 0);
+        const hasChapter = !!(chapterSel && chapterSel.value && currentChapterTopics.length > 0);
+        if (localizeBtn) {
+            localizeBtn.disabled = !(hasTranscript && hasChapter);
+        }
+    }
+
+    // ================================================
+    // STAGE 0: FETCH TRANSCRIPT
+    // ================================================
+    async function handleFetchTranscript() {
+        const query = urlInput.value.trim();
+        if (!query) {
+            urlInput.focus();
+            return;
+        }
+
+        // Reset UI states
+        if (loadingBanner) {
+            loadingText.textContent = 'Fetching timestamped captions from YouTube...';
+            loadingSubtext.textContent = 'This usually takes 1–3 seconds';
+            loadingBanner.style.display = 'block';
+        }
+        if (errorBanner) errorBanner.style.display = 'none';
+        if (resultsCard) resultsCard.style.display = 'none';
+        if (localizedResultsCard) localizedResultsCard.style.display = 'none';
+
+        fetchBtn.disabled = true;
+        const fetchIcon = document.getElementById('yt-fetch-icon');
+        const fetchText = document.getElementById('yt-fetch-text');
+        if (fetchIcon) fetchIcon.className = 'fa-solid fa-spinner fa-spin';
+        if (fetchText) fetchText.textContent = 'Fetching...';
+
+        try {
+            const response = await fetch(API_BASE_URL + '/api/youtube/transcript', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url_or_id: query })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errDetail = data.detail || 'Failed to fetch transcript from YouTube.';
+                throw new Error(errDetail);
+            }
+
+            currentYouTubeTranscript = data;
+            renderTranscriptResults(data);
+
+            // Show Layer 1 localization panel
+            if (localizationPanel) localizationPanel.style.display = 'block';
+            updateLocalizeBtnState();
+
+        } catch (err) {
+            console.error('YouTube transcript error:', err);
+            if (errorMessage) errorMessage.textContent = err.message || 'An unexpected error occurred.';
+            if (errorBanner) errorBanner.style.display = 'block';
+        } finally {
+            if (loadingBanner) loadingBanner.style.display = 'none';
+            fetchBtn.disabled = false;
+            if (fetchIcon) fetchIcon.className = 'fa-solid fa-cloud-arrow-down';
+            if (fetchText) fetchText.textContent = 'Fetch Transcript';
+        }
+    }
+
+    function renderTranscriptResults(data) {
+        const segEl = document.getElementById('yt-stat-segments');
+        const durEl = document.getElementById('yt-stat-duration');
+        const vidEl = document.getElementById('yt-stat-video-id');
+        const videoLink = document.getElementById('yt-video-link');
+
+        if (segEl) segEl.textContent = data.total_segments.toLocaleString();
+        if (durEl) durEl.textContent = data.total_duration_formatted;
+        if (vidEl) vidEl.textContent = data.video_id;
+        if (videoLink) videoLink.href = data.video_url;
+
+        // Reset search filter
+        if (searchFilter) searchFilter.value = '';
+        const filterCountEl = document.getElementById('yt-filter-count');
+        if (filterCountEl) filterCountEl.textContent = `Showing all ${data.total_segments} segments`;
+
+        const listContainer = document.getElementById('yt-transcript-list');
+        if (!listContainer) return;
+        listContainer.innerHTML = '';
+
+        if (!data.snippets || data.snippets.length === 0) {
+            listContainer.innerHTML = '<div class="transcript-empty-state">No transcript lines found.</div>';
+        } else {
+            const fragment = document.createDocumentFragment();
+            data.snippets.forEach((snippet, idx) => {
+                const row = document.createElement('div');
+                row.className = 'transcript-row';
+                row.id = `yt-snippet-${idx}`;
+                row.setAttribute('data-idx', idx);
+                row.setAttribute('data-start', snippet.start);
+                row.setAttribute('data-text', (snippet.text || '').toLowerCase());
+                
+                const tsSpan = document.createElement('span');
+                tsSpan.className = 'transcript-ts';
+                tsSpan.textContent = `[${snippet.formatted_start}]`;
+                tsSpan.title = `Start: ${snippet.start}s, Duration: ${snippet.duration}s`;
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'transcript-text';
+                textSpan.textContent = snippet.text;
+
+                row.appendChild(tsSpan);
+                row.appendChild(textSpan);
+                fragment.appendChild(row);
+            });
+            listContainer.appendChild(fragment);
+        }
+
+        if (resultsCard) resultsCard.style.display = 'block';
+    }
+
+    function filterTranscriptRows(searchTerm) {
+        const term = searchTerm.trim().toLowerCase();
+        const rows = document.querySelectorAll('#yt-transcript-list .transcript-row');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const text = row.getAttribute('data-text') || '';
+            const textSpan = row.querySelector('.transcript-text');
+            const idx = parseInt(row.getAttribute('data-idx'));
+            const originalText = (currentYouTubeTranscript && currentYouTubeTranscript.snippets[idx]) ? currentYouTubeTranscript.snippets[idx].text : '';
+
+            if (!term || text.includes(term)) {
+                row.style.display = 'flex';
+                visibleCount++;
+                if (term) {
+                    const regex = new RegExp(`(${escapeRegExp(term)})`, 'gi');
+                    textSpan.innerHTML = escapeHtml(originalText).replace(regex, '<mark class="transcript-highlight">$1</mark>');
+                } else {
+                    textSpan.textContent = originalText;
+                }
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        const filterCount = document.getElementById('yt-filter-count');
+        if (filterCount) {
+            if (term) {
+                filterCount.textContent = `Showing ${visibleCount} of ${rows.length} segments`;
+            } else {
+                filterCount.textContent = `Showing all ${rows.length} segments`;
+            }
+        }
+    }
+
+    // ================================================
+    // LAYER 1: LOCALIZATION & HYSTERESIS
+    // ================================================
+    async function handleLocalizeTopics() {
+        if (!currentYouTubeTranscript || !currentYouTubeTranscript.snippets) {
+            alert('Please fetch a valid transcript first.');
+            return;
+        }
+        const chapterId = chapterSel?.value;
+        if (!chapterId) {
+            alert('Please select a target chapter with syllabus topics.');
+            return;
+        }
+
+        const chunkDuration = parseInt(chunkSizeSel?.value || '360', 10);
+        const highThresh = parseFloat(highThresholdSlider?.value || '0.55');
+        const lowThresh = parseFloat(lowThresholdSlider?.value || '0.45');
+        const boundaryModel = boundaryModelSel?.value || 'muse-spark-1.2-contributor';
+
+        // Set Loading UI
+        if (loadingBanner) {
+            loadingText.textContent = 'Running Layer 1 Topic Localization (gemini-embedding-2)...';
+            loadingSubtext.textContent = 'Embedding chunks, computing similarity matrix, running hysteresis & recursive boundary refinement...';
+            loadingBanner.style.display = 'block';
+        }
+        if (errorBanner) errorBanner.style.display = 'none';
+        if (localizedResultsCard) localizedResultsCard.style.display = 'none';
+
+        if (localizeBtn) {
+            localizeBtn.disabled = true;
+            if (localizeIcon) localizeIcon.className = 'fa-solid fa-spinner fa-spin';
+            if (localizeText) localizeText.textContent = 'Localizing Topics...';
+        }
+
+        try {
+            const payload = {
+                video_id: currentYouTubeTranscript.video_id,
+                chapter_id: chapterId,
+                transcript_snippets: currentYouTubeTranscript.snippets,
+                chunk_duration_sec: chunkDuration,
+                high_threshold: highThresh,
+                low_threshold: lowThresh,
+                boundary_model_name: boundaryModel
+            };
+
+            const response = await fetch(API_BASE_URL + '/api/youtube/localize-topics', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errDetail = data.detail || 'Failed to localize topics.';
+                throw new Error(errDetail);
+            }
+
+            currentLocalizedTopics = data;
+            renderLocalizedResults(data);
+
+        } catch (err) {
+            console.error('Topic localization error:', err);
+            if (errorMessage) errorMessage.textContent = err.message || 'An unexpected error occurred during topic localization.';
+            if (errorBanner) errorBanner.style.display = 'block';
+        } finally {
+            if (loadingBanner) loadingBanner.style.display = 'none';
+            if (localizeBtn) {
+                localizeBtn.disabled = false;
+                if (localizeIcon) localizeIcon.className = 'fa-solid fa-play';
+                if (localizeText) localizeText.textContent = 'Localize Topics (Layer 1)';
+            }
+        }
+    }
+
+    function renderLocalizedResults(data) {
+        if (!localizedResultsCard) return;
+
+        // 1. Stats
+        if (statDetectedTopics) statDetectedTopics.textContent = data.detected_topics_count;
+        if (statTotalTopics) statTotalTopics.textContent = data.total_known_topics;
+
+        // Non-contiguous badge
+        if (noncontiguousBadge && statNoncontiguous) {
+            if (data.non_contiguous_count > 0) {
+                statNoncontiguous.textContent = data.non_contiguous_count;
+                noncontiguousBadge.style.display = 'inline-flex';
+            } else {
+                noncontiguousBadge.style.display = 'none';
+            }
+        }
+
+        // Unmatched badge
+        if (unmatchedBadge && statUnmatched) {
+            if (data.unmatched_stretches_count > 0) {
+                statUnmatched.textContent = data.unmatched_stretches_count;
+                unmatchedBadge.style.display = 'inline-flex';
+            } else {
+                unmatchedBadge.style.display = 'none';
+            }
+        }
+
+        // 2. Unmatched stretches alert container
+        if (unmatchedContainer && unmatchedList) {
+            if (data.unmatched_stretches && data.unmatched_stretches.length > 0) {
+                unmatchedList.innerHTML = '';
+                data.unmatched_stretches.forEach((stretch) => {
+                    const uCard = document.createElement('div');
+                    uCard.className = 'unmatched-stretch-card';
+                    uCard.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="unmatched-ts-pill" onclick="window.jumpToTranscriptTimestamp(${stretch.start_seconds})" title="Click to jump to transcript" style="cursor: pointer;">
+                                    <i class="fa-regular fa-clock"></i> [${stretch.formatted_start} &rarr; ${stretch.formatted_end}]
+                                </span>
+                                <span class="pill" style="background: rgba(239, 68, 68, 0.2); color: #FCA5A5; font-size: 11px; font-weight: 600;">
+                                    ${stretch.duration_formatted} duration
+                                </span>
+                            </div>
+                            <span style="font-size: 11px; color: #F87171; font-weight: 500;">
+                                <i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(stretch.reason)}
+                            </span>
+                        </div>
+                        ${stretch.sample_text ? `
+                            <div style="font-size: 12px; color: var(--text-muted); font-style: italic; border-left: 2px solid rgba(239, 68, 68, 0.4); padding-left: 10px; margin-top: 4px;">
+                                "${escapeHtml(stretch.sample_text)}"
+                            </div>
+                        ` : ''}
+                    `;
+                    unmatchedList.appendChild(uCard);
+                });
+                unmatchedContainer.style.display = 'block';
+            } else {
+                unmatchedContainer.style.display = 'none';
+            }
+        }
+
+        // 3. Localized topics list
+        if (localizedTopicsList) {
+            localizedTopicsList.innerHTML = '';
+
+            if (!data.topics || data.topics.length === 0) {
+                localizedTopicsList.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: var(--text-muted);">
+                        <i class="fa-solid fa-circle-question" style="font-size: 28px; margin-bottom: 8px; color: #94A3B8;"></i>
+                        <p style="margin: 0; font-size: 14px;">No topics reached the similarity threshold (${(parseFloat(highThresholdSlider?.value || 0.55) * 100).toFixed(0)}%).</p>
+                        <p style="font-size: 12px; margin-top: 4px;">Try lowering the High/Low thresholds or verifying that the video matches the selected chapter.</p>
+                    </div>
+                `;
+            } else {
+                data.topics.forEach((topic, tIdx) => {
+                    const card = document.createElement('div');
+                    card.className = `localized-topic-card ${topic.is_non_contiguous ? 'is-non-contiguous' : ''}`;
+
+                    // Header
+                    let headerHtml = `
+                        <div class="topic-card-header">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px;">
+                                    <span class="topic-index-badge">#${tIdx + 1}</span>
+                                    <h4 style="margin: 0; font-size: 15px; font-weight: 600; color: var(--text-main);">${escapeHtml(topic.topic_name)}</h4>
+                                    ${topic.is_non_contiguous ? `
+                                        <span class="pill non-contiguous-pill" title="This topic occurs across multiple non-adjacent segments of the lecture">
+                                            <i class="fa-solid fa-repeat"></i> Non-Contiguous (${topic.occurrences_count} occurrences)
+                                        </span>
+                                    ` : `
+                                        <span class="pill" style="background: rgba(148, 163, 184, 0.12); color: var(--text-muted); font-size: 11px;">
+                                            1 occurrence
+                                        </span>
+                                    `}
+                                </div>
+                                ${topic.description ? `<p style="margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.4;">${escapeHtml(topic.description)}</p>` : ''}
+                            </div>
+                        </div>
+                    `;
+
+                    // Windows List
+                    let windowsHtml = `<div class="topic-windows-container">`;
+                    topic.windows.forEach((win) => {
+                        const scorePercent = (win.max_similarity * 100).toFixed(1);
+                        windowsHtml += `
+                            <div class="topic-window-row">
+                                <div class="topic-window-time" onclick="window.jumpToTranscriptTimestamp(${win.start_seconds})" title="Click to jump to transcript at ${win.formatted_start}">
+                                    <i class="fa-regular fa-clock" style="color: var(--secondary);"></i>
+                                    <span class="topic-window-ts">[${win.formatted_start} &rarr; ${win.formatted_end}]</span>
+                                    <span class="topic-window-dur">(${win.duration_formatted})</span>
+                                </div>
+
+                                <div class="topic-window-meta">
+                                    <span class="score-badge ${win.is_seed_confident ? 'score-seed' : 'score-extended'}" title="Similarity: ${scorePercent}%">
+                                        <i class="fa-solid fa-bolt"></i> ${scorePercent}% Match
+                                        <span style="opacity: 0.75; font-size: 10px;">${win.is_seed_confident ? '(Core)' : '(Extended)'}</span>
+                                    </span>
+                                    <button class="btn btn-outline btn-xs jump-btn" onclick="window.jumpToTranscriptTimestamp(${win.start_seconds})" title="Jump to this part in transcript">
+                                        <i class="fa-solid fa-arrow-down"></i> Jump
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    windowsHtml += `</div>`;
+
+                    card.innerHTML = headerHtml + windowsHtml;
+                    localizedTopicsList.appendChild(card);
+                });
+            }
+        }
+
+        localizedResultsCard.style.display = 'block';
+        localizedResultsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function escapeRegExp(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+}
+
+// Global helper to scroll and highlight snippet in transcript list
+window.jumpToTranscriptTimestamp = function(seconds) {
+    const resultsCard = document.getElementById('yt-results-card');
+    if (resultsCard) resultsCard.style.display = 'block';
+
+    const rows = document.querySelectorAll('#yt-transcript-list .transcript-row');
+    if (!rows || rows.length === 0) return;
+
+    let targetRow = null;
+    let minDiff = Infinity;
+
+    rows.forEach(row => {
+        row.classList.remove('active');
+        const start = parseFloat(row.getAttribute('data-start') || '0');
+        const diff = Math.abs(start - seconds);
+        if (diff < minDiff) {
+            minDiff = diff;
+            targetRow = row;
+        }
+    });
+
+    if (targetRow) {
+        targetRow.classList.add('active');
+        targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Flash animation
+        targetRow.style.transition = 'background-color 0.3s ease';
+        targetRow.style.backgroundColor = 'rgba(99, 102, 241, 0.35)';
+        setTimeout(() => {
+            targetRow.style.backgroundColor = '';
+        }, 2000);
+    }
+};
+
+
 

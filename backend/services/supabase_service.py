@@ -343,3 +343,122 @@ def save_chapter_taxonomy(chapter_id: str, topics_data: List[Dict[str, Any]]) ->
         })
         
     return created_topics
+
+
+def promote_youtube_cache_to_supabase() -> Dict[str, Any]:
+    """
+    On-demand admin promotion: copies local SQLite video_transcripts and
+    video_chunk_embeddings rows into Supabase.
+    Stores embeddings as native pgvector float arrays in Supabase.
+    Safe to re-run multiple times (upsert on conflict key).
+    """
+    import json
+    from backend.database import (
+        get_all_video_transcripts_for_sync,
+        get_all_video_chunk_embeddings_for_sync
+    )
+
+    client = get_supabase_client()
+    
+    local_transcripts = get_all_video_transcripts_for_sync()
+    local_embeddings = get_all_video_chunk_embeddings_for_sync()
+
+    transcripts_promoted = 0
+    transcripts_errors = []
+    embeddings_promoted = 0
+    embeddings_errors = []
+
+    # 1. Promote Transcripts
+    if local_transcripts:
+        batch_size = 20
+        for i in range(0, len(local_transcripts), batch_size):
+            chunk = local_transcripts[i:i + batch_size]
+            payload_batch = []
+            for row in chunk:
+                snippets_val = row.get("snippets")
+                if isinstance(snippets_val, str):
+                    try:
+                        snippets_val = json.loads(snippets_val)
+                    except Exception:
+                        pass
+
+                payload_batch.append({
+                    "video_id": row["video_id"],
+                    "video_url": row.get("video_url"),
+                    "total_segments": row.get("total_segments"),
+                    "total_duration_seconds": row.get("total_duration_seconds"),
+                    "total_duration_formatted": row.get("total_duration_formatted"),
+                    "snippets": snippets_val
+                })
+
+            try:
+                res = client.table("video_transcripts").upsert(
+                    payload_batch,
+                    on_conflict="video_id"
+                ).execute()
+                if res.data:
+                    transcripts_promoted += len(res.data)
+                else:
+                    transcripts_promoted += len(payload_batch)
+            except Exception as e:
+                err_msg = f"Batch [{i}:{i+len(chunk)}] failed: {str(e)}"
+                print(f"[Supabase Promote] Error promoting transcripts: {err_msg}")
+                transcripts_errors.append(err_msg)
+
+    # 2. Promote Chunk Embeddings (pgvector array)
+    if local_embeddings:
+        batch_size = 50
+        for i in range(0, len(local_embeddings), batch_size):
+            chunk = local_embeddings[i:i + batch_size]
+            payload_batch = []
+            for row in chunk:
+                emb_val = row.get("embedding")
+                if isinstance(emb_val, str):
+                    try:
+                        emb_val = json.loads(emb_val)
+                    except Exception:
+                        pass
+
+                payload_batch.append({
+                    "video_id": row["video_id"],
+                    "embedding_model_version": row["embedding_model_version"],
+                    "chunk_duration_seconds": row["chunk_duration_seconds"],
+                    "chunk_index": row["chunk_index"],
+                    "start_seconds": row["start_seconds"],
+                    "end_seconds": row["end_seconds"],
+                    "chunk_text": row["chunk_text"],
+                    "embedding": emb_val
+                })
+
+            try:
+                res = client.table("video_chunk_embeddings").upsert(
+                    payload_batch,
+                    on_conflict="video_id,embedding_model_version,chunk_duration_seconds,chunk_index"
+                ).execute()
+                if res.data:
+                    embeddings_promoted += len(res.data)
+                else:
+                    embeddings_promoted += len(payload_batch)
+            except Exception as e:
+                err_msg = f"Batch [{i}:{i+len(chunk)}] failed: {str(e)}"
+                print(f"[Supabase Promote] Error promoting embeddings: {err_msg}")
+                embeddings_errors.append(err_msg)
+
+    status = "success" if (not transcripts_errors and not embeddings_errors) else (
+        "partial_success" if (transcripts_promoted > 0 or embeddings_promoted > 0) else "error"
+    )
+
+    return {
+        "status": status,
+        "transcripts_total_local": len(local_transcripts),
+        "transcripts_promoted": transcripts_promoted,
+        "transcripts_errors": transcripts_errors,
+        "embeddings_total_local": len(local_embeddings),
+        "embeddings_promoted": embeddings_promoted,
+        "embeddings_errors": embeddings_errors,
+        "message": (
+            f"Promoted {transcripts_promoted}/{len(local_transcripts)} transcripts and "
+            f"{embeddings_promoted}/{len(local_embeddings)} chunk embeddings to Supabase."
+        )
+    }
+

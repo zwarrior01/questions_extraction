@@ -138,19 +138,111 @@ def init_db():
     );
     """)
 
-    # Migration check for page_files in extraction_sessions table
-    try:
-        cursor.execute("PRAGMA table_info(extraction_sessions);")
-        columns = [column[1] for column in cursor.fetchall()]
-        if "page_files" not in columns:
-            cursor.execute("ALTER TABLE extraction_sessions ADD COLUMN page_files TEXT DEFAULT NULL;")
-            print("Migrated database: added page_files column to extraction_sessions.")
-    except Exception as e:
-        print(f"Extraction sessions migration check failed: {e}")
+    # Create YouTube Video Transcripts table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS video_transcripts (
+        video_id TEXT PRIMARY KEY,
+        video_url TEXT,
+        total_segments INTEGER,
+        total_duration_seconds REAL,
+        total_duration_formatted TEXT,
+        snippets TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    """)
+
+    # Create YouTube Video Chunk Embeddings Cache table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS video_chunk_embeddings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        video_id TEXT NOT NULL,
+        embedding_model_version TEXT NOT NULL,
+        chunk_duration_seconds INTEGER NOT NULL,
+        chunk_index INTEGER NOT NULL,
+        start_seconds REAL NOT NULL,
+        end_seconds REAL NOT NULL,
+        chunk_text TEXT NOT NULL,
+        embedding TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    """)
+
+    cursor.execute("""
+    CREATE INDEX IF NOT EXISTS idx_vce_lookup 
+    ON video_chunk_embeddings(video_id, embedding_model_version, chunk_duration_seconds, chunk_index);
+    """)
+
+    cursor.execute("""
+    CREATE INDEX IF NOT EXISTS idx_vce_video 
+    ON video_chunk_embeddings(video_id);
+    """)
+
+    # Create Textbook Chunk Embeddings Cache table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS textbook_chunk_embeddings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        source_id TEXT NOT NULL,
+        embedding_model_version TEXT NOT NULL,
+        chunk_index INTEGER NOT NULL,
+        section_title TEXT,
+        page_number INTEGER,
+        chunk_text TEXT NOT NULL,
+        embedding TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    """)
+
+    cursor.execute("""
+    CREATE INDEX IF NOT EXISTS idx_tce_lookup 
+    ON textbook_chunk_embeddings(source_id, embedding_model_version, chunk_index);
+    """)
+
+    cursor.execute("""
+    CREATE INDEX IF NOT EXISTS idx_tce_source 
+    ON textbook_chunk_embeddings(source_id);
+    """)
+
+    # Create Chapter Topic Embeddings Cache table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS chapter_topic_embeddings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        chapter_id TEXT NOT NULL,
+        topic_id TEXT NOT NULL,
+        embedding_model_version TEXT NOT NULL,
+        topic_text TEXT,
+        embedding TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    """)
+
+    cursor.execute("""
+    CREATE INDEX IF NOT EXISTS idx_cte_lookup 
+    ON chapter_topic_embeddings(chapter_id, embedding_model_version);
+    """)
+
+    # Create Topic Subtopic Embeddings Cache table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS topic_subtopic_embeddings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        topic_id TEXT NOT NULL,
+        subtopic_id TEXT NOT NULL,
+        embedding_model_version TEXT NOT NULL,
+        subtopic_text TEXT,
+        embedding TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    """)
+
+    cursor.execute("""
+    CREATE INDEX IF NOT EXISTS idx_tse_lookup 
+    ON topic_subtopic_embeddings(topic_id, embedding_model_version);
+    """)
 
     conn.commit()
     conn.close()
     print("Database initialized successfully.")
+
 
 def save_question_to_db(question_data: Dict[str, Any]) -> int:
     conn = get_db_connection()
@@ -825,3 +917,445 @@ def sync_from_supabase_to_sqlite():
     except Exception as e:
         print(f"[Sync] Failed to sync questions: {e}")
 
+
+# =========================================================================
+# YOUTUBE TRANSCRIPT & CHUNK EMBEDDING CACHING
+# =========================================================================
+
+def save_video_transcript(video_id: str, transcript_data: Dict[str, Any]) -> None:
+    """Persists raw YouTube transcript (snippets and metadata) into SQLite."""
+    if not video_id or not transcript_data:
+        return
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        snippets = transcript_data.get("snippets", [])
+        snippets_json = json.dumps(snippets)
+        cursor.execute("""
+        INSERT INTO video_transcripts (
+            video_id, video_url, total_segments, total_duration_seconds,
+            total_duration_formatted, snippets, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        ON CONFLICT(video_id) DO UPDATE SET
+            video_url = excluded.video_url,
+            total_segments = excluded.total_segments,
+            total_duration_seconds = excluded.total_duration_seconds,
+            total_duration_formatted = excluded.total_duration_formatted,
+            snippets = excluded.snippets,
+            updated_at = CURRENT_TIMESTAMP;
+        """, (
+            video_id,
+            transcript_data.get("video_url", f"https://www.youtube.com/watch?v={video_id}"),
+            transcript_data.get("total_segments", len(snippets)),
+            float(transcript_data.get("total_duration_seconds", 0.0)),
+            transcript_data.get("total_duration_formatted", ""),
+            snippets_json
+        ))
+        conn.commit()
+    except Exception as e:
+        print(f"[SQLite Transcript] Failed to save transcript for '{video_id}': {e}")
+    finally:
+        conn.close()
+
+
+def get_saved_video_transcript(video_id: str) -> Optional[Dict[str, Any]]:
+    """Retrieves saved raw YouTube transcript from SQLite."""
+    if not video_id:
+        return None
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT * FROM video_transcripts WHERE video_id = ?", (video_id,))
+        row = cursor.fetchone()
+        if not row:
+            return None
+        data = dict(row)
+        if data.get("snippets"):
+            data["snippets"] = json.loads(data["snippets"])
+        return data
+    except Exception as e:
+        print(f"[SQLite Transcript] Failed to load transcript for '{video_id}': {e}")
+        return None
+    finally:
+        conn.close()
+
+
+def get_video_chunk_embeddings_from_cache(
+    video_id: str,
+    embedding_model_version: str,
+    chunk_duration_seconds: int
+) -> Optional[List[Dict[str, Any]]]:
+    """
+    Retrieves cached chunk embeddings from SQLite for (video_id, model, chunk_duration).
+    Returns list of chunk dicts ordered by chunk_index, or None if cache miss.
+    """
+    if not video_id or not embedding_model_version:
+        return None
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+        SELECT chunk_index, start_seconds, end_seconds, chunk_text, embedding
+        FROM video_chunk_embeddings
+        WHERE video_id = ? AND embedding_model_version = ? AND chunk_duration_seconds = ?
+        ORDER BY chunk_index ASC
+        """, (video_id, embedding_model_version, chunk_duration_seconds))
+        rows = cursor.fetchall()
+        if not rows:
+            return None
+        
+        results = []
+        for r in rows:
+            emb_list = json.loads(r["embedding"]) if isinstance(r["embedding"], str) else r["embedding"]
+            results.append({
+                "chunk_index": r["chunk_index"],
+                "start_seconds": r["start_seconds"],
+                "end_seconds": r["end_seconds"],
+                "chunk_text": r["chunk_text"],
+                "embedding": emb_list
+            })
+        return results
+    except Exception as e:
+        print(f"[SQLite Chunk Cache] Error reading cache for '{video_id}': {e}")
+        return None
+    finally:
+        conn.close()
+
+
+def save_video_chunk_embeddings_to_cache(
+    video_id: str,
+    embedding_model_version: str,
+    chunk_duration_seconds: int,
+    chunks: List[Dict[str, Any]],
+    embeddings: List[List[float]]
+) -> None:
+    """
+    Saves computed chunk embeddings into SQLite cache table.
+    Overwrites previous entries for this exact (video_id, model, chunk_duration) tuple.
+    """
+    if not video_id or not chunks or not embeddings or len(chunks) != len(embeddings):
+        return
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        # Atomic clear of prior entries for this key
+        cursor.execute("""
+        DELETE FROM video_chunk_embeddings
+        WHERE video_id = ? AND embedding_model_version = ? AND chunk_duration_seconds = ?
+        """, (video_id, embedding_model_version, chunk_duration_seconds))
+
+        for idx, (c, emb) in enumerate(zip(chunks, embeddings)):
+            start_s = float(c.get("start_time", c.get("start", 0.0)))
+            end_s = float(c.get("end_time", c.get("end", 0.0)))
+            text = c.get("text", "")
+            emb_json = json.dumps(emb)
+
+            cursor.execute("""
+            INSERT INTO video_chunk_embeddings (
+                video_id, embedding_model_version, chunk_duration_seconds,
+                chunk_index, start_seconds, end_seconds, chunk_text, embedding
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                video_id,
+                embedding_model_version,
+                chunk_duration_seconds,
+                idx,
+                start_s,
+                end_s,
+                text,
+                emb_json
+            ))
+        conn.commit()
+    except Exception as e:
+        print(f"[SQLite Chunk Cache] Failed to save chunk embeddings for '{video_id}': {e}")
+    finally:
+        conn.close()
+
+
+def clear_video_chunk_embeddings_cache(video_id: Optional[str] = None) -> int:
+    """Clears chunk embeddings cache for a specific video or all videos."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        if video_id:
+            cursor.execute("DELETE FROM video_chunk_embeddings WHERE video_id = ?", (video_id,))
+        else:
+            cursor.execute("DELETE FROM video_chunk_embeddings")
+        count = cursor.rowcount
+        conn.commit()
+        return count
+    except Exception as e:
+        print(f"[SQLite Chunk Cache] Error clearing cache: {e}")
+        return 0
+    finally:
+        conn.close()
+
+
+def get_all_video_transcripts_for_sync() -> List[Dict[str, Any]]:
+    """Returns all raw transcript rows for Supabase promotion."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT * FROM video_transcripts ORDER BY created_at ASC")
+        rows = cursor.fetchall()
+        return [dict(r) for r in rows]
+    except Exception as e:
+        print(f"[SQLite Transcript] Error fetching all transcripts: {e}")
+        return []
+    finally:
+        conn.close()
+
+
+def get_all_video_chunk_embeddings_for_sync() -> List[Dict[str, Any]]:
+    """Returns all chunk embedding rows for Supabase promotion."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT * FROM video_chunk_embeddings ORDER BY video_id, chunk_index ASC")
+        rows = cursor.fetchall()
+        return [dict(r) for r in rows]
+    except Exception as e:
+        print(f"[SQLite Chunk Cache] Error fetching all embeddings: {e}")
+        return []
+    finally:
+        conn.close()
+
+
+def get_textbook_chunk_embeddings_from_cache(
+    source_id: str,
+    embedding_model_version: str
+) -> Optional[List[Dict[str, Any]]]:
+    """
+    Retrieves cached textbook chunk embeddings for a specific source_id and model.
+    """
+    if not source_id or not embedding_model_version:
+        return None
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+        SELECT chunk_index, section_title, page_number, chunk_text, embedding
+        FROM textbook_chunk_embeddings
+        WHERE source_id = ? AND embedding_model_version = ?
+        ORDER BY chunk_index ASC
+        """, (source_id, embedding_model_version))
+        rows = cursor.fetchall()
+        if not rows:
+            return None
+        results = []
+        for r in rows:
+            emb_list = json.loads(r["embedding"]) if isinstance(r["embedding"], str) else r["embedding"]
+            results.append({
+                "chunk_index": r["chunk_index"],
+                "section_title": r["section_title"],
+                "page_number": r["page_number"],
+                "chunk_text": r["chunk_text"],
+                "embedding": emb_list
+            })
+        return results
+    except Exception as e:
+        print(f"[SQLite Textbook Cache] Error reading cache for '{source_id}': {e}")
+        return None
+    finally:
+        conn.close()
+
+
+def save_textbook_chunk_embeddings_to_cache(
+    source_id: str,
+    embedding_model_version: str,
+    chunks: List[Dict[str, Any]],
+    embeddings: List[List[float]]
+) -> None:
+    """
+    Saves computed textbook chunk embeddings into SQLite cache table.
+    """
+    if not source_id or not chunks or not embeddings or len(chunks) != len(embeddings):
+        return
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+        DELETE FROM textbook_chunk_embeddings
+        WHERE source_id = ? AND embedding_model_version = ?
+        """, (source_id, embedding_model_version))
+
+        for idx, (c, emb) in enumerate(zip(chunks, embeddings)):
+            title = c.get("section_title", "")
+            page = c.get("page_number", 0)
+            text = c.get("chunk_text", c.get("text", ""))
+            emb_json = json.dumps(emb)
+
+            cursor.execute("""
+            INSERT INTO textbook_chunk_embeddings (
+                source_id, embedding_model_version, chunk_index,
+                section_title, page_number, chunk_text, embedding
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (
+                source_id,
+                embedding_model_version,
+                idx,
+                title,
+                page,
+                text,
+                emb_json
+            ))
+        conn.commit()
+    except Exception as e:
+        print(f"[SQLite Textbook Cache] Failed to save embeddings for '{source_id}': {e}")
+    finally:
+        conn.close()
+
+
+def clear_textbook_chunk_embeddings_cache(source_id: Optional[str] = None) -> int:
+    """Clears textbook embeddings cache for a specific source or all."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        if source_id:
+            cursor.execute("DELETE FROM textbook_chunk_embeddings WHERE source_id = ?", (source_id,))
+        else:
+            cursor.execute("DELETE FROM textbook_chunk_embeddings")
+        count = cursor.rowcount
+        conn.commit()
+        return count
+    except Exception as e:
+        print(f"[SQLite Textbook Cache] Error clearing cache: {e}")
+        return 0
+    finally:
+        conn.close()
+
+
+def get_chapter_topic_embeddings_from_cache(
+    chapter_id: str,
+    embedding_model_version: str
+) -> Optional[Dict[str, List[float]]]:
+    """Retrieves cached chapter topic embeddings from SQLite."""
+    if not chapter_id or not embedding_model_version:
+        return None
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+        SELECT topic_id, embedding
+        FROM chapter_topic_embeddings
+        WHERE chapter_id = ? AND embedding_model_version = ?
+        """, (chapter_id, embedding_model_version))
+        rows = cursor.fetchall()
+        if not rows:
+            return None
+        res = {}
+        for r in rows:
+            emb = json.loads(r["embedding"]) if isinstance(r["embedding"], str) else r["embedding"]
+            res[r["topic_id"]] = emb
+        return res
+    except Exception as e:
+        print(f"[SQLite Chapter Topic Cache] Error reading cache for '{chapter_id}': {e}")
+        return None
+    finally:
+        conn.close()
+
+
+def save_chapter_topic_embeddings_to_cache(
+    chapter_id: str,
+    embedding_model_version: str,
+    topic_embeddings: Dict[str, List[float]]
+) -> None:
+    """Saves chapter topic embeddings to SQLite cache."""
+    if not chapter_id or not topic_embeddings:
+        return
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        for tid, emb in topic_embeddings.items():
+            emb_json = json.dumps(emb)
+            cursor.execute("""
+            INSERT OR REPLACE INTO chapter_topic_embeddings (
+                chapter_id, topic_id, embedding_model_version, embedding
+            ) VALUES (?, ?, ?, ?)
+            """, (chapter_id, tid, embedding_model_version, emb_json))
+        conn.commit()
+    except Exception as e:
+        print(f"[SQLite Chapter Topic Cache] Failed saving for '{chapter_id}': {e}")
+    finally:
+        conn.close()
+
+
+def get_topic_subtopic_embeddings_from_cache(
+    topic_id: str,
+    embedding_model_version: str
+) -> Optional[Dict[str, List[float]]]:
+    """Retrieves cached topic subtopic embeddings from SQLite."""
+    if not topic_id or not embedding_model_version:
+        return None
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS topic_subtopic_embeddings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topic_id TEXT NOT NULL,
+            subtopic_id TEXT NOT NULL,
+            embedding_model_version TEXT NOT NULL,
+            subtopic_text TEXT,
+            embedding TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(topic_id, subtopic_id, embedding_model_version)
+        )
+        """)
+        cursor.execute("""
+        SELECT subtopic_id, embedding
+        FROM topic_subtopic_embeddings
+        WHERE topic_id = ? AND embedding_model_version = ?
+        """, (topic_id, embedding_model_version))
+        rows = cursor.fetchall()
+        if not rows:
+            return None
+        res = {}
+        for r in rows:
+            emb = json.loads(r["embedding"]) if isinstance(r["embedding"], str) else r["embedding"]
+            res[r["subtopic_id"]] = emb
+        return res
+    except Exception as e:
+        print(f"[SQLite Subtopic Cache] Error reading cache for topic '{topic_id}': {e}")
+        return None
+    finally:
+        conn.close()
+
+
+def save_topic_subtopic_embeddings_to_cache(
+    topic_id: str,
+    embedding_model_version: str,
+    subtopic_embeddings: Dict[str, List[float]],
+    subtopic_texts: Optional[Dict[str, str]] = None
+) -> None:
+    """Saves topic subtopic embeddings to SQLite cache."""
+    if not topic_id or not subtopic_embeddings:
+        return
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS topic_subtopic_embeddings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topic_id TEXT NOT NULL,
+            subtopic_id TEXT NOT NULL,
+            embedding_model_version TEXT NOT NULL,
+            subtopic_text TEXT,
+            embedding TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(topic_id, subtopic_id, embedding_model_version)
+        )
+        """)
+        for sid, emb in subtopic_embeddings.items():
+            emb_json = json.dumps(emb)
+            txt = subtopic_texts.get(sid, "") if subtopic_texts else ""
+            cursor.execute("""
+            INSERT OR REPLACE INTO topic_subtopic_embeddings (
+                topic_id, subtopic_id, embedding_model_version, subtopic_text, embedding
+            ) VALUES (?, ?, ?, ?, ?)
+            """, (topic_id, sid, embedding_model_version, txt, emb_json))
+        conn.commit()
+    except Exception as e:
+        print(f"[SQLite Subtopic Cache] Failed saving for topic '{topic_id}': {e}")
+    finally:
+        conn.close()

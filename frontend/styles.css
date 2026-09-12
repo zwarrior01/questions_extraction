@@ -2597,3 +2597,241 @@ input:focus, select:focus, textarea:focus {
     }
 }
 
+/* ========================================================
+   YouTube Ingestion & Transcript Viewer Styles
+   ======================================================== */
+.transcript-viewport {
+    background: var(--bg-main);
+    border-radius: 0;
+    font-family: var(--font-sans);
+}
+
+.transcript-viewport::-webkit-scrollbar {
+    width: 8px;
+}
+
+.transcript-viewport::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.transcript-viewport::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.transcript-viewport::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+.transcript-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background-color 0.15s ease;
+    cursor: default;
+}
+
+.transcript-row:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.015);
+}
+
+.transcript-row:hover {
+    background-color: rgba(99, 102, 241, 0.08);
+}
+
+.transcript-row.active {
+    background-color: rgba(99, 102, 241, 0.15);
+    border-left: 3px solid var(--primary);
+}
+
+.transcript-ts {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--secondary);
+    background: rgba(6, 182, 212, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    user-select: all;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.transcript-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-main);
+    word-break: break-word;
+}
+
+.transcript-highlight {
+    background: rgba(245, 158, 11, 0.3);
+    color: #FDE68A;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+.transcript-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* ========================================================
+   Layer 1 Topic Localization & Hysteresis Styles
+   ======================================================== */
+.localized-topic-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    transition: all 0.2s ease;
+}
+
+.localized-topic-card:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(30, 41, 59, 0.85);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.localized-topic-card.is-non-contiguous {
+    border-color: rgba(245, 158, 11, 0.35);
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(245, 158, 11, 0.04));
+}
+
+.topic-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.topic-index-badge {
+    background: rgba(99, 102, 241, 0.2);
+    color: #A5B4FC;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.non-contiguous-pill {
+    background: rgba(245, 158, 11, 0.15) !important;
+    color: #FBBF24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.topic-windows-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.topic-window-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    transition: background-color 0.15s ease;
+}
+
+.topic-window-row:hover {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(99, 102, 241, 0.25);
+}
+
+.topic-window-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.topic-window-time:hover .topic-window-ts {
+    color: #38BDF8;
+    text-decoration: underline;
+}
+
+.topic-window-ts {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--secondary);
+    transition: color 0.15s ease;
+}
+
+.topic-window-dur {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.topic-window-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.score-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.score-seed {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.score-extended {
+    background: rgba(6, 182, 212, 0.15);
+    color: #06B6D4;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.jump-btn {
+    font-size: 11px;
+    padding: 2px 7px;
+}
+
+.unmatched-stretch-card {
+    background: rgba(239, 68, 68, 0.06);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+}
+
+.unmatched-ts-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: #F87171;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+
+
