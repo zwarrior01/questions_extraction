@@ -96,6 +96,42 @@ def maybe_supersede_topic_level_item(
     return upd.data[0] if upd.data else None
 
 
+# Two windows count as the same committed segment if their boundaries overlap at all, or sit
+# within this many seconds of each other — same rationale/value as the queue-side tolerance
+# above (LLM boundary refinement drift observed up to ~33s across independent runs).
+SEGMENT_DUPLICATE_TOLERANCE_SECONDS = 30
+
+
+def _find_conflicting_segment(
+    client,
+    source_video_id: str,
+    topic_id: Optional[str],
+    subtopic_id: Optional[str],
+    start: float,
+    end: float,
+    tolerance: int = SEGMENT_DUPLICATE_TOLERANCE_SECONDS,
+) -> Optional[Dict[str, Any]]:
+    """
+    Looks for an already-committed video_subtopic_segments row for the same video and same
+    topic/subtopic that overlaps this time range, or nearly matches it. Distinguishes a
+    topic-only row (subtopic_id IS NULL) from a subtopic-level row under that same topic --
+    they're different things and shouldn't collide with each other.
+    """
+    query = client.table("video_subtopic_segments").select("*").eq("video_id", source_video_id)
+    if subtopic_id:
+        query = query.eq("subtopic_id", subtopic_id)
+    else:
+        query = query.eq("topic_id", topic_id).is_("subtopic_id", "null")
+
+    for seg in query.execute().data or []:
+        s_start, s_end = seg["start_seconds"], seg["end_seconds"]
+        overlaps = end > s_start and s_end > start
+        near_identical = abs(start - s_start) <= tolerance and abs(end - s_end) <= tolerance
+        if overlaps or near_identical:
+            return seg
+    return None
+
+
 def find_or_create_video_resource(youtube_video_id: str, title: Optional[str] = None) -> Dict[str, Any]:
     """Looks up a video_resources row by youtube_video_id, creating one if it doesn't exist yet."""
     client = get_supabase_client()
@@ -110,17 +146,51 @@ def find_or_create_video_resource(youtube_video_id: str, title: Optional[str] = 
     return ins.data[0]
 
 
-def _existing_pending_keys(client, source_video_id: str, entity_type: str, kind: str) -> set:
+# Two independent localization runs on the same video can re-derive the same real window with
+# boundaries that differ by a few seconds up to ~30s -- LLM-based boundary refinement isn't
+# perfectly deterministic run-to-run, and empirically observed drift on repeated real reruns of
+# the same video topped out around 33s. 30s comfortably absorbs that normal drift while staying
+# well below the duration of the shortest real subtopic windows seen in practice (~50-90s), so
+# two genuinely distinct, closely-adjacent windows won't be mistaken for a single re-detected one.
+DUPLICATE_WINDOW_TOLERANCE_SECONDS = 30
+
+
+def _existing_pending_rows(client, source_video_id: str, entity_type: str, kind: str) -> List[Dict[str, Any]]:
     res = (
         client.table("subtopic_match_candidates")
-        .select("start_seconds,end_seconds")
+        .select("start_seconds,end_seconds,matched_topic_id,matched_subtopic_id,parent_topic_id")
         .eq("source_video_id", source_video_id)
         .eq("entity_type", entity_type)
         .eq("kind", kind)
         .eq("status", "pending")
         .execute()
     )
-    return {(row["start_seconds"], row["end_seconds"]) for row in (res.data or [])}
+    return res.data or []
+
+
+def _is_duplicate_window(
+    existing_rows: List[Dict[str, Any]],
+    start_s: int,
+    end_s: int,
+    entity_type: str,
+    matched_entity_id: Optional[str] = None,
+    parent_topic_id: Optional[str] = None,
+    tolerance: int = DUPLICATE_WINDOW_TOLERANCE_SECONDS,
+) -> bool:
+    """
+    True if an existing pending row represents essentially the same window: same matched entity
+    (when known — e.g. two different topics landing near each other in time must NOT collide),
+    same parent topic scope (for subtopic-level rows), and start/end both within `tolerance`.
+    """
+    entity_col = "matched_topic_id" if entity_type == "topic" else "matched_subtopic_id"
+    for row in existing_rows:
+        if matched_entity_id is not None and row.get(entity_col) != matched_entity_id:
+            continue
+        if parent_topic_id is not None and row.get("parent_topic_id") != parent_topic_id:
+            continue
+        if abs(row["start_seconds"] - start_s) <= tolerance and abs(row["end_seconds"] - end_s) <= tolerance:
+            return True
+    return False
 
 
 def persist_review_queue_items(
@@ -142,8 +212,10 @@ def persist_review_queue_items(
         end_seconds, sample_text, proposed_topic_name, matched_concept, textbook_matches,
         optional 'reconciliation' dict with matched_id/matched_topic_name/similarity/margin).
 
-    Idempotent: skips inserting a window if a pending row already covers the same
-    (source_video_id, entity_type, kind, start_seconds, end_seconds).
+    Idempotent: skips inserting a window if a pending row already covers essentially the same
+    one (same source_video_id/entity_type/kind/matched entity/parent topic, boundaries within
+    DUPLICATE_WINDOW_TOLERANCE_SECONDS of each other) — not just an exact boundary match, since
+    two independent localization runs rarely land on identical LLM-refined boundaries.
     """
     client = get_supabase_client()
     video_resource = find_or_create_video_resource(youtube_video_id, video_title)
@@ -153,11 +225,11 @@ def persist_review_queue_items(
     proposal_rows: List[Dict[str, Any]] = []
 
     if confident_windows:
-        existing = _existing_pending_keys(client, source_video_id, entity_type, "confident_match")
+        existing = _existing_pending_rows(client, source_video_id, entity_type, "confident_match")
         for w in confident_windows:
             start_s = int(round(w["start_seconds"]))
             end_s = int(round(w["end_seconds"]))
-            if (start_s, end_s) in existing:
+            if _is_duplicate_window(existing, start_s, end_s, entity_type, matched_entity_id=w.get("matched_id"), parent_topic_id=parent_topic_id):
                 continue
             row: Dict[str, Any] = {
                 "entity_type": entity_type,
@@ -180,11 +252,11 @@ def persist_review_queue_items(
             confident_rows.append(row)
 
     if unmatched_stretches:
-        existing = _existing_pending_keys(client, source_video_id, entity_type, "proposal")
+        existing = _existing_pending_rows(client, source_video_id, entity_type, "proposal")
         for stretch in unmatched_stretches:
             start_s = int(round(stretch["start_seconds"]))
             end_s = int(round(stretch["end_seconds"]))
-            if (start_s, end_s) in existing:
+            if _is_duplicate_window(existing, start_s, end_s, entity_type, parent_topic_id=parent_topic_id):
                 continue
             reconciliation = stretch.get("reconciliation")
             row = {
@@ -361,6 +433,23 @@ def apply_review_decision(
             # it's what Sadhana's description field is meant to give an LLM to judge relevance with.
             excerpt = item.get("sample_text")
             description = excerpt if excerpt else f"Newly created {entity_type}: {name}"
+
+    # Second layer of duplicate protection (queue-side tolerance dedup is the first): block a
+    # commit that would overlap or near-duplicate an already-committed segment for the same
+    # video + topic/subtopic. Re-running localization on the same video is expected to keep
+    # happening, and independent runs can each produce an approvable item for what's really the
+    # same real-world window.
+    conflict = _find_conflicting_segment(
+        client, item["source_video_id"], resolved_topic_id, resolved_subtopic_id, final_start, final_end
+    )
+    if conflict:
+        raise ValueError(
+            f"Refusing to commit: an existing video_subtopic_segments row (id={conflict['id']}, "
+            f"{conflict['start_seconds']}-{conflict['end_seconds']}s) already covers this same "
+            f"{'subtopic' if resolved_subtopic_id else 'topic'} for this video, overlapping or "
+            f"nearly matching this window ({final_start}-{final_end}s). Reject this item if it's "
+            f"genuinely a duplicate, or adjust its timestamps first if it isn't."
+        )
 
     # matched_concept is only ever populated for proposal rows (computed during textbook
     # reconciliation) — None for confident_match rows, which leaves the column null as before.
