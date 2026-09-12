@@ -6594,14 +6594,20 @@ function initYouTubeIngestion() {
         card.style.cssText = `padding: 14px 16px; border-left: 3px solid ${item.low_confidence ? '#F59E0B' : (isProposal ? '#818CF8' : '#10B981')};`;
 
         const entityLabel = item.entity_type === 'topic' ? 'Topic' : 'Subtopic';
+        // Prominent, always-shown level badge — the one signal every card must carry regardless
+        // of kind, so a reviewer can tell topic vs subtopic apart without reading the full card.
+        const levelBadge = item.entity_type === 'topic'
+            ? `<span class="pill" style="background: rgba(56, 189, 248, 0.18); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 3px 9px;"><i class="fa-solid fa-bookmark"></i> TOPIC</span>`
+            : `<span class="pill" style="background: rgba(217, 70, 239, 0.18); color: #E879F9; border: 1px solid rgba(217, 70, 239, 0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 3px 9px;"><i class="fa-solid fa-layer-group"></i> SUBTOPIC</span>`;
         const kindBadge = isProposal
             ? `<span class="pill" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-circle-question"></i> Proposal (${item.proposed_action === 'merge_existing' ? 'Likely Match' : 'New'})</span>`
             : `<span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-bullseye"></i> Confident Match</span>`;
         const lowConfBadge = item.low_confidence
             ? `<span class="pill" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-triangle-exclamation"></i> Low Confidence — review carefully</span>`
             : '';
+        // Positive statement, not an absence-based hint — only ever present for subtopic-level items.
         const parentTopicLine = item.parent_topic?.name
-            ? `<div style="font-size: 11px; color: var(--text-muted); margin-bottom: 2px;">Under topic: <strong>${escapeHtml(item.parent_topic.name)}</strong></div>`
+            ? `<div style="font-size: 12px; color: #E879F9; margin: 4px 0 2px; display: flex; align-items: center; gap: 5px;"><i class="fa-solid fa-diagram-project" style="opacity: 0.8;"></i> Subtopic of: <strong>${escapeHtml(item.parent_topic.name)}</strong></div>`
             : '';
 
         let bodyHtml = '';
@@ -6667,6 +6673,7 @@ function initYouTubeIngestion() {
         card.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
                 <div>
+                    <div style="margin-bottom: 5px;">${levelBadge}</div>
                     ${parentTopicLine}
                     <span class="unmatched-ts-pill" onclick="window.jumpToTranscriptTimestamp(${item.start_seconds})" style="cursor: pointer;">
                         <i class="fa-regular fa-clock"></i> [${formatSecs(item.start_seconds)} &rarr; ${formatSecs(item.end_seconds)}]

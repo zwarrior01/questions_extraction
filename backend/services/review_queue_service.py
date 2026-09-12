@@ -29,6 +29,73 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+# Fraction of a Layer-1 topic window's duration that Layer 2's subtopic windows/proposals must
+# account for before that window's topic-level confident_match item is considered redundant.
+SUBTOPIC_COVERAGE_SUPERSEDE_THRESHOLD = 0.9
+
+
+def maybe_supersede_topic_level_item(
+    youtube_video_id: str,
+    matched_topic_id: str,
+    parent_window_start: float,
+    parent_window_end: float,
+    coverage_ratio: float,
+    threshold: float = SUBTOPIC_COVERAGE_SUPERSEDE_THRESHOLD,
+) -> Optional[Dict[str, Any]]:
+    """
+    If Layer 2 subtopic coverage for a given Layer-1 topic window is high enough, marks that
+    window's topic-level confident_match queue item 'superseded_by_subtopics' so it can no longer
+    be independently approved — approving both it and its subtopic-level windows would create a
+    redundant, overlapping video_subtopic_segments row for the same stretch (a topic-only row
+    alongside subtopic rows that already imply the same topic via subtopics.topic_id).
+
+    Only ever touches a row still 'pending' (apply_review_decision already refuses to act on
+    anything else), and only when coverage clears `threshold` — genuine topic-only fallback
+    windows (no reliable subtopic coverage, e.g. marathon-lecture cases) are left untouched and
+    stay independently approvable, matching the original spec's intent.
+    """
+    if coverage_ratio < threshold:
+        return None
+
+    client = get_supabase_client()
+    vr = client.table("video_resources").select("id").eq("youtube_video_id", youtube_video_id).limit(1).execute()
+    if not vr.data:
+        return None
+    source_video_id = vr.data[0]["id"]
+
+    start_i = int(round(parent_window_start))
+    end_i = int(round(parent_window_end))
+
+    res = (
+        client.table("subtopic_match_candidates")
+        .select("id,start_seconds,end_seconds")
+        .eq("source_video_id", source_video_id)
+        .eq("entity_type", "topic")
+        .eq("kind", "confident_match")
+        .eq("matched_topic_id", matched_topic_id)
+        .eq("status", "pending")
+        .execute()
+    )
+    # Match by (start, end) with a small tolerance rather than an exact eq — Layer 1's own
+    # boundary refinement and Layer 2's re-derivation of the same window can differ by a second
+    # or two even when they're clearly the same window.
+    target = next(
+        (r for r in (res.data or []) if abs(r["start_seconds"] - start_i) <= 3 and abs(r["end_seconds"] - end_i) <= 3),
+        None,
+    )
+    if not target:
+        return None
+
+    upd = (
+        client.table("subtopic_match_candidates")
+        .update({"status": "superseded_by_subtopics"})
+        .eq("id", target["id"])
+        .eq("status", "pending")
+        .execute()
+    )
+    return upd.data[0] if upd.data else None
+
+
 def find_or_create_video_resource(youtube_video_id: str, title: Optional[str] = None) -> Dict[str, Any]:
     """Looks up a video_resources row by youtube_video_id, creating one if it doesn't exist yet."""
     client = get_supabase_client()

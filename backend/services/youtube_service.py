@@ -1702,7 +1702,7 @@ def localize_subtopics_layer2(
     # Persist confident subtopic windows + unmatched-stretch proposals to the review queue,
     # scoped per parent topic window (non-fatal on failure — see Layer 1 for rationale).
     try:
-        from backend.services.review_queue_service import persist_review_queue_items
+        from backend.services.review_queue_service import persist_review_queue_items, maybe_supersede_topic_level_item
         for topic_item in topics_output:
             if topic_item.get("status") != "LOCALIZED":
                 continue
@@ -1729,6 +1729,26 @@ def localize_subtopics_layer2(
                     unmatched_stretches=w_res.get("unmatched_stretches", []),
                     parent_topic_id=t_id,
                 )
+
+                # If this parent window's subtopic coverage (confident matches + still-actionable
+                # proposals) accounts for nearly all of it, the Layer-1 topic-level item for this
+                # same window is now redundant — supersede it so it can't be double-committed.
+                parent_start = w_res["start_seconds"]
+                parent_end = w_res["end_seconds"]
+                parent_duration = parent_end - parent_start
+                if parent_duration > 0:
+                    covered = sum(w["end_seconds"] - w["start_seconds"] for w in confident_windows)
+                    covered += sum(
+                        s["end_seconds"] - s["start_seconds"] for s in w_res.get("unmatched_stretches", [])
+                    )
+                    coverage_ratio = covered / parent_duration
+                    maybe_supersede_topic_level_item(
+                        youtube_video_id=video_id,
+                        matched_topic_id=t_id,
+                        parent_window_start=parent_start,
+                        parent_window_end=parent_end,
+                        coverage_ratio=coverage_ratio,
+                    )
     except Exception as persist_err:
         print(f"[Review Queue Persistence Warning] Layer 2 ({video_id}): {persist_err}")
 
