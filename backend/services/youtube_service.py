@@ -718,6 +718,33 @@ def recursive_zoom_in_boundary(
     return refine_boundary_with_llm(target_snips, topic_name, boundary_type, model_name, api_key)
 
 
+def sample_transcript_excerpt(snippets: List[Dict[str, Any]], start_sec: float, end_sec: float) -> str:
+    """
+    Samples ~12 transcript lines spread across [start_sec, end_sec] (first 4, middle 4, last 4)
+    rather than just the first lines, which may sit right at a topic boundary/transition.
+    Used both for unmatched-stretch proposals and for confident-window review-queue descriptions.
+    """
+    window_snippets = [s for s in snippets if s["start"] >= start_sec and s["start"] <= end_sec]
+    if not window_snippets:
+        return ""
+
+    n = len(window_snippets)
+    mid_start = max(0, n // 2 - 2)
+    sampled = (
+        window_snippets[:4]
+        + window_snippets[mid_start:mid_start + 4]
+        + window_snippets[max(0, n - 4):]
+    )
+    seen = set()
+    deduped = []
+    for s in sampled:
+        key = s["start"]
+        if key not in seen:
+            seen.add(key)
+            deduped.append(s)
+    return " ".join(s["text"] for s in deduped)
+
+
 def detect_unmatched_stretches(
     total_duration_sec: float,
     all_topic_windows: List[Dict[str, Any]],
@@ -802,27 +829,7 @@ def detect_unmatched_stretches(
         if dur >= min_unmatched_sec:
             # Extract a representative sample spread ACROSS the gap
             # (not just first 10 lines which may be at a topic boundary/transition)
-            gap_snippets = [s for s in snippets if s["start"] >= gap_start and s["start"] <= gap_end]
-            if gap_snippets:
-                # Take ~12 snippets spread across the gap: first 4, middle 4, last 4
-                n = len(gap_snippets)
-                mid_start = max(0, n // 2 - 2)
-                sampled = (
-                    gap_snippets[:4]
-                    + gap_snippets[mid_start:mid_start + 4]
-                    + gap_snippets[max(0, n - 4):]
-                )
-                # Deduplicate while preserving order
-                seen = set()
-                deduped = []
-                for s in sampled:
-                    key = s["start"]
-                    if key not in seen:
-                        seen.add(key)
-                        deduped.append(s)
-                sample_text = " ".join(s["text"] for s in deduped)
-            else:
-                sample_text = ""
+            sample_text = sample_transcript_excerpt(snippets, gap_start, gap_end)
 
             entity_title = entity_label.capitalize()
             proposed_topic_name = f"Create new {entity_label}: Unassigned Video {entity_title}"
@@ -850,6 +857,7 @@ def detect_unmatched_stretches(
                         matched_topic_name = matched_topic.get("name", f"{entity_title} {top_idx}")
                         reconciliation_result = {
                             "matched_topic_name": matched_topic_name,
+                            "matched_id": str(matched_topic.get("id")) if matched_topic.get("id") else None,
                             "similarity": round(top_sim, 4),
                             "margin": round(margin, 4)
                         }
@@ -1164,6 +1172,33 @@ def localize_topics_layer1(
         "llm_cost": llm_cost,
         "total_cost_usd": total_cost_usd
     }
+
+    # 10. Persist confident windows + unmatched-stretch proposals to the review queue
+    # (non-fatal: a persistence failure should not block returning localization results)
+    try:
+        from backend.services.review_queue_service import persist_review_queue_items
+        confident_windows = [
+            {
+                "matched_id": topic_entry["topic_id"],
+                "matched_name": topic_entry["topic_name"],
+                "start_seconds": w["start_seconds"],
+                "end_seconds": w["end_seconds"],
+                "max_similarity": w["max_similarity"],
+                "low_confidence": w.get("low_confidence", False),
+                "sample_text": sample_transcript_excerpt(snippets, w["start_seconds"], w["end_seconds"]),
+            }
+            for topic_entry in final_topics_output
+            for w in topic_entry["windows"]
+        ]
+        persist_review_queue_items(
+            youtube_video_id=video_id,
+            chapter_id=chapter_id,
+            entity_type="topic",
+            confident_windows=confident_windows,
+            unmatched_stretches=unmatched_stretches,
+        )
+    except Exception as persist_err:
+        print(f"[Review Queue Persistence Warning] Layer 1 ({video_id}): {persist_err}")
 
     return {
         "video_id": video_id,
@@ -1663,6 +1698,39 @@ def localize_subtopics_layer2(
             "subtopics": aggregated_subtopics,
             "subtopic_windows_by_parent": windows_results
         })
+
+    # Persist confident subtopic windows + unmatched-stretch proposals to the review queue,
+    # scoped per parent topic window (non-fatal on failure — see Layer 1 for rationale).
+    try:
+        from backend.services.review_queue_service import persist_review_queue_items
+        for topic_item in topics_output:
+            if topic_item.get("status") != "LOCALIZED":
+                continue
+            t_id = topic_item["topic_id"]
+            for w_res in topic_item.get("subtopic_windows_by_parent", []):
+                confident_windows = [
+                    {
+                        "matched_id": w["subtopic_id"],
+                        "matched_name": w["subtopic_name"],
+                        "start_seconds": w["start_seconds"],
+                        "end_seconds": w["end_seconds"],
+                        "max_similarity": w["max_similarity"],
+                        "low_confidence": w.get("low_confidence", False),
+                        "sample_text": sample_transcript_excerpt(snippets, w["start_seconds"], w["end_seconds"]),
+                    }
+                    for sub_entry in w_res.get("subtopics", [])
+                    for w in sub_entry.get("windows", [])
+                ]
+                persist_review_queue_items(
+                    youtube_video_id=video_id,
+                    chapter_id=chapter_id,
+                    entity_type="subtopic",
+                    confident_windows=confident_windows,
+                    unmatched_stretches=w_res.get("unmatched_stretches", []),
+                    parent_topic_id=t_id,
+                )
+    except Exception as persist_err:
+        print(f"[Review Queue Persistence Warning] Layer 2 ({video_id}): {persist_err}")
 
     return {
         "video_id": video_id,

@@ -5886,6 +5886,10 @@ function initYouTubeIngestion() {
     // Layer 1 Localize Topics button click
     localizeBtn?.addEventListener('click', handleLocalizeTopics);
 
+    // Layer 2 Localize Subtopics button click
+    const localizeSubtopicsBtn = document.getElementById('yt-localize-subtopics-btn');
+    localizeSubtopicsBtn?.addEventListener('click', handleLocalizeSubtopics);
+
     // Copy Layer 1 Summary
     copyTopicsBtn?.addEventListener('click', () => {
         if (!currentLocalizedTopics) return;
@@ -6294,6 +6298,7 @@ function initYouTubeIngestion() {
 
             currentLocalizedTopics = data;
             renderLocalizedResults(data);
+            window.dispatchEvent(new CustomEvent('yt-localization-complete'));
 
         } catch (err) {
             console.error('Topic localization error:', err);
@@ -6305,6 +6310,64 @@ function initYouTubeIngestion() {
                 localizeBtn.disabled = false;
                 if (localizeIcon) localizeIcon.className = 'fa-solid fa-play';
                 if (localizeText) localizeText.textContent = 'Localize Topics (Layer 1)';
+            }
+        }
+    }
+
+    async function handleLocalizeSubtopics() {
+        if (!currentLocalizedTopics || !currentLocalizedTopics.topics || currentLocalizedTopics.topics.length === 0) {
+            alert('Please run Layer 1 topic localization first.');
+            return;
+        }
+        const localizeSubtopicsBtn = document.getElementById('yt-localize-subtopics-btn');
+        const icon = document.getElementById('yt-localize-subtopics-icon');
+        const text = document.getElementById('yt-localize-subtopics-text');
+
+        if (loadingBanner) {
+            loadingText.textContent = 'Running Layer 2 Subtopic Localization...';
+            loadingSubtext.textContent = 'Scoping into each detected topic window and localizing subtopics...';
+            loadingBanner.style.display = 'block';
+        }
+        if (errorBanner) errorBanner.style.display = 'none';
+        if (localizeSubtopicsBtn) {
+            localizeSubtopicsBtn.disabled = true;
+            if (icon) icon.className = 'fa-solid fa-spinner fa-spin';
+            if (text) text.textContent = 'Localizing Subtopics...';
+        }
+
+        try {
+            const payload = {
+                video_id: currentLocalizedTopics.video_id,
+                chapter_id: currentLocalizedTopics.chapter_id,
+                transcript_snippets: currentYouTubeTranscript.snippets,
+                topics_layer1_result: currentLocalizedTopics.topics,
+                boundary_model_name: boundaryModelSel?.value || 'muse-spark-1.2-contributor'
+            };
+
+            const response = await fetch(API_BASE_URL + '/api/youtube/localize-subtopics', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.detail || 'Failed to localize subtopics.');
+
+            const detected = data.total_subtopics_detected || 0;
+            const unmatched = data.total_unmatched_subtopic_stretches || 0;
+            showToast(`Layer 2 complete: ${detected} subtopics localized, ${unmatched} unmatched stretch(es) proposed. Check the Review Queue below.`, 'success');
+            window.dispatchEvent(new CustomEvent('yt-localization-complete'));
+
+        } catch (err) {
+            console.error('Subtopic localization error:', err);
+            if (errorMessage) errorMessage.textContent = err.message || 'An unexpected error occurred during subtopic localization.';
+            if (errorBanner) errorBanner.style.display = 'block';
+        } finally {
+            if (loadingBanner) loadingBanner.style.display = 'none';
+            if (localizeSubtopicsBtn) {
+                localizeSubtopicsBtn.disabled = false;
+                if (icon) icon.className = 'fa-solid fa-magnifying-glass-chart';
+                if (text) text.textContent = 'Localize Subtopics (Layer 2)';
             }
         }
     }
@@ -6449,6 +6512,246 @@ function initYouTubeIngestion() {
     function escapeRegExp(string) {
         return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
+
+    // ================================================
+    // REVIEW QUEUE: persisted Layer 1 / Layer 2 proposals + confident windows
+    // ================================================
+    const reviewQueueCard = document.getElementById('yt-review-queue-card');
+    const reviewQueueCount = document.getElementById('yt-review-queue-count');
+    const reviewQueueList = document.getElementById('yt-review-queue-list');
+    const reviewQueueEmpty = document.getElementById('yt-review-queue-empty');
+    const reviewQueueRefreshBtn = document.getElementById('yt-review-queue-refresh-btn');
+    const reviewFilterBtns = document.querySelectorAll('[data-yt-review-status]');
+
+    let currentReviewQueueStatus = 'pending';
+
+    function formatSecs(s) {
+        s = Math.max(0, Math.round(s || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        const mm = String(m).padStart(2, '0');
+        const ss = String(sec).padStart(2, '0');
+        return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+    }
+
+    reviewFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            reviewFilterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentReviewQueueStatus = btn.getAttribute('data-yt-review-status');
+            loadReviewQueue();
+        });
+    });
+
+    reviewQueueRefreshBtn?.addEventListener('click', loadReviewQueue);
+
+    async function loadReviewQueue() {
+        const videoId = currentYouTubeTranscript?.video_id;
+        const chapterId = chapterSel?.value;
+        if (!videoId || !chapterId) {
+            if (reviewQueueCard) reviewQueueCard.style.display = 'none';
+            return;
+        }
+
+        if (reviewQueueCard) reviewQueueCard.style.display = 'block';
+        if (reviewQueueList) reviewQueueList.innerHTML = '<div style="text-align:center; padding: 20px; color: var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Loading review queue...</div>';
+        if (reviewQueueEmpty) reviewQueueEmpty.style.display = 'none';
+
+        try {
+            const params = new URLSearchParams({ video_id: videoId, chapter_id: chapterId, status: currentReviewQueueStatus });
+            const res = await fetch(`${API_BASE_URL}/api/youtube/review-queue?${params.toString()}`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Failed to load review queue.');
+            renderReviewQueue(data.items || []);
+        } catch (err) {
+            console.error('Review queue load error:', err);
+            if (reviewQueueList) reviewQueueList.innerHTML = `<div style="text-align:center; padding: 20px; color: #EF4444;">Failed to load review queue: ${escapeHtml(err.message)}</div>`;
+        }
+    }
+
+    function renderReviewQueue(items) {
+        if (reviewQueueCount) reviewQueueCount.textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
+        if (!reviewQueueList) return;
+        reviewQueueList.innerHTML = '';
+
+        if (!items.length) {
+            if (reviewQueueEmpty) reviewQueueEmpty.style.display = 'block';
+            return;
+        }
+        if (reviewQueueEmpty) reviewQueueEmpty.style.display = 'none';
+
+        items.forEach(item => {
+            reviewQueueList.appendChild(buildReviewQueueCard(item));
+        });
+    }
+
+    function buildReviewQueueCard(item) {
+        const card = document.createElement('div');
+        const isPending = item.status === 'pending';
+        const isProposal = item.kind === 'proposal';
+        card.className = 'card glass-card';
+        card.style.cssText = `padding: 14px 16px; border-left: 3px solid ${item.low_confidence ? '#F59E0B' : (isProposal ? '#818CF8' : '#10B981')};`;
+
+        const entityLabel = item.entity_type === 'topic' ? 'Topic' : 'Subtopic';
+        const kindBadge = isProposal
+            ? `<span class="pill" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-circle-question"></i> Proposal (${item.proposed_action === 'merge_existing' ? 'Likely Match' : 'New'})</span>`
+            : `<span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-bullseye"></i> Confident Match</span>`;
+        const lowConfBadge = item.low_confidence
+            ? `<span class="pill" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-triangle-exclamation"></i> Low Confidence — review carefully</span>`
+            : '';
+        const parentTopicLine = item.parent_topic?.name
+            ? `<div style="font-size: 11px; color: var(--text-muted); margin-bottom: 2px;">Under topic: <strong>${escapeHtml(item.parent_topic.name)}</strong></div>`
+            : '';
+
+        let bodyHtml = '';
+        if (!isProposal) {
+            const matchedName = item.matched_topic?.name || item.matched_subtopic?.name || item.new_subtopic_label || 'Unknown';
+            const confPct = item.confidence != null ? `${(item.confidence * 100).toFixed(1)}%` : 'n/a';
+            bodyHtml = `
+                <div style="font-size: 13px; color: var(--text-main); margin: 6px 0;">
+                    Matched <strong>${entityLabel}</strong>: <strong>${escapeHtml(matchedName)}</strong>
+                    <span class="pill" style="background: rgba(148,163,184,0.12); color: var(--text-muted); font-size: 10px; margin-left: 6px;">${confPct} match</span>
+                </div>
+            `;
+        } else {
+            bodyHtml = `
+                <div style="font-size: 13px; color: var(--text-main); margin: 6px 0;">
+                    Proposed name: <strong>${escapeHtml(item.new_subtopic_label || 'Untitled')}</strong>
+                </div>
+                ${item.matched_concept ? `<div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">${escapeHtml(item.matched_concept)}</div>` : ''}
+                ${item.sample_text ? `<div style="font-size: 12px; color: var(--text-muted); font-style: italic; border-left: 2px solid rgba(129,140,248,0.4); padding-left: 10px;">"${escapeHtml(item.sample_text)}"</div>` : ''}
+                ${(item.textbook_matches && item.textbook_matches.length > 0) ? `
+                    <div style="margin-top: 6px; font-size: 11px; color: var(--text-muted);">
+                        <strong>Textbook backing:</strong>
+                        ${item.textbook_matches.slice(0, 2).map(tm => `<div style="margin-top:2px;">📖 ${escapeHtml(tm.section_title || '')} (p.${tm.page_number || '?'}, ${((tm.similarity || 0) * 100).toFixed(0)}%)</div>`).join('')}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        let actionsHtml = '';
+        if (isPending) {
+            if (!isProposal) {
+                actionsHtml = `
+                    <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
+                        <label style="font-size: 11px; color: var(--text-muted);">Start (s): <input type="number" class="rq-start-input" value="${item.start_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                        <label style="font-size: 11px; color: var(--text-muted);">End (s): <input type="number" class="rq-end-input" value="${item.end_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                        <button class="btn btn-sm rq-approve-btn" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-check"></i> Approve</button>
+                        <button class="btn btn-outline btn-sm rq-reject-btn" style="color: #EF4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-xmark"></i> Reject</button>
+                    </div>
+                `;
+            } else {
+                actionsHtml = `
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <input type="text" class="rq-name-input" value="${escapeHtml(item.new_subtopic_label || '')}" placeholder="New ${entityLabel.toLowerCase()} name" style="flex: 1; min-width: 160px; padding: 5px 8px; font-size: 12px;">
+                            <button class="btn btn-sm rq-approve-new-btn" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-plus"></i> Approve as New</button>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <select class="rq-merge-select" style="flex: 1; min-width: 160px; padding: 5px 8px; font-size: 12px;">
+                                <option value="">Loading existing ${entityLabel.toLowerCase()}s...</option>
+                            </select>
+                            <button class="btn btn-sm rq-merge-btn" style="background: rgba(99,102,241,0.15); color: #818CF8; border: 1px solid rgba(99,102,241,0.3);"><i class="fa-solid fa-code-merge"></i> Merge Into Existing</button>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline btn-sm rq-reject-btn" style="color: #EF4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-xmark"></i> Reject</button>
+                        </div>
+                    </div>
+                `;
+            }
+        } else {
+            actionsHtml = `<div style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">Reviewed ${item.reviewed_at ? new Date(item.reviewed_at).toLocaleString() : ''}</div>`;
+        }
+
+        card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+                <div>
+                    ${parentTopicLine}
+                    <span class="unmatched-ts-pill" onclick="window.jumpToTranscriptTimestamp(${item.start_seconds})" style="cursor: pointer;">
+                        <i class="fa-regular fa-clock"></i> [${formatSecs(item.start_seconds)} &rarr; ${formatSecs(item.end_seconds)}]
+                    </span>
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">${kindBadge}${lowConfBadge}</div>
+            </div>
+            ${bodyHtml}
+            ${actionsHtml}
+        `;
+
+        if (isPending) {
+            card.querySelector('.rq-reject-btn')?.addEventListener('click', () => submitReviewDecision(item.id, { decision: 'reject' }, card));
+
+            if (!isProposal) {
+                card.querySelector('.rq-approve-btn')?.addEventListener('click', () => {
+                    const startVal = parseInt(card.querySelector('.rq-start-input')?.value, 10);
+                    const endVal = parseInt(card.querySelector('.rq-end-input')?.value, 10);
+                    submitReviewDecision(item.id, { decision: 'approve', start_seconds: startVal, end_seconds: endVal }, card);
+                });
+            } else {
+                card.querySelector('.rq-approve-new-btn')?.addEventListener('click', () => {
+                    const name = card.querySelector('.rq-name-input')?.value.trim();
+                    if (!name) { showToast('Please enter a name before approving as new.', 'warning'); return; }
+                    submitReviewDecision(item.id, { decision: 'approve', proposed_name: name }, card);
+                });
+                card.querySelector('.rq-merge-btn')?.addEventListener('click', () => {
+                    const selectEl = card.querySelector('.rq-merge-select');
+                    const targetId = selectEl?.value;
+                    if (!targetId) { showToast('Please select an existing item to merge into.', 'warning'); return; }
+                    const payload = { decision: 'approve' };
+                    if (item.entity_type === 'topic') payload.target_topic_id = targetId;
+                    else payload.target_subtopic_id = targetId;
+                    submitReviewDecision(item.id, payload, card);
+                });
+                populateMergeDropdown(card, item);
+            }
+        }
+
+        return card;
+    }
+
+    async function populateMergeDropdown(card, item) {
+        const selectEl = card.querySelector('.rq-merge-select');
+        if (!selectEl) return;
+        try {
+            let options = [];
+            if (item.entity_type === 'topic') {
+                options = currentChapterTopics || [];
+            } else if (item.parent_topic_id) {
+                const res = await fetch(`${API_BASE_URL}/api/supabase/subtopics?topic_id=${item.parent_topic_id}`);
+                const json = await res.json();
+                options = (json.status === 'success' && Array.isArray(json.data)) ? json.data : [];
+            }
+            const preselect = item.matched_topic_id || item.matched_subtopic_id || '';
+            selectEl.innerHTML = `<option value="">Select existing ${item.entity_type}...</option>` +
+                options.map(o => `<option value="${o.id}" ${o.id === preselect ? 'selected' : ''}>${escapeHtml(o.name)}</option>`).join('');
+        } catch (err) {
+            console.error('Failed to load merge dropdown options:', err);
+            selectEl.innerHTML = '<option value="">Failed to load options</option>';
+        }
+    }
+
+    async function submitReviewDecision(itemId, payload, cardEl) {
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/review-queue/${itemId}/decision`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Failed to apply decision.');
+
+            showToast(payload.decision === 'reject' ? 'Proposal rejected.' : 'Committed successfully.', 'success');
+            cardEl.style.opacity = '0.4';
+            cardEl.style.pointerEvents = 'none';
+            setTimeout(() => loadReviewQueue(), 400);
+        } catch (err) {
+            console.error('Review decision error:', err);
+            showToast(`Failed to apply decision: ${err.message}`, 'error');
+        }
+    }
+
+    // Load the review queue whenever Layer 1 or Layer 2 localization completes for the current chapter/video
+    window.addEventListener('yt-localization-complete', loadReviewQueue);
 }
 
 // Global helper to scroll and highlight snippet in transcript list

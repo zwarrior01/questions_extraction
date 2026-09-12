@@ -12,10 +12,12 @@ from backend.services.youtube_service import (
     fetch_youtube_transcript,
     extract_video_id,
     localize_topics_layer1,
+    localize_subtopics_layer2,
     chunk_transcript,
     detect_topic_windows_with_argmax,
     get_or_compute_video_chunk_embeddings,
     DEFAULT_CHUNK_DURATION_SECONDS,
+    DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS,
     DEFAULT_MIN_RUN_LENGTH,
     DEFAULT_LOW_MARGIN_THRESHOLD,
     DEFAULT_STANDALONE_MARGIN_THRESHOLD,
@@ -29,6 +31,7 @@ from backend.services.embedding_service import (
     EMBEDDING_MODEL_NAME,
 )
 from backend.services.supabase_service import get_topics, promote_youtube_cache_to_supabase
+from backend.services.review_queue_service import list_review_queue_items, apply_review_decision
 from backend.database import clear_video_chunk_embeddings_cache, get_saved_video_transcript
 
 router = APIRouter(prefix="/api/youtube", tags=["YouTube Ingestion"])
@@ -70,6 +73,8 @@ class LocalizedTopicWindowItem(BaseModel):
     max_similarity: float
     mean_margin: Optional[float] = 0.0
     is_seed_confident: bool
+    low_confidence: Optional[bool] = False
+    low_confidence_reason: Optional[str] = None
 
 
 class LocalizedTopicItem(BaseModel):
@@ -93,6 +98,7 @@ class UnmatchedStretchItem(BaseModel):
     proposed_topic_name: Optional[str] = None
     matched_concept: Optional[str] = None
     textbook_matches: Optional[List[Dict[str, Any]]] = None
+    reconciliation: Optional[Dict[str, Any]] = None
 
 
 class YouTubeLocalizeTopicsRequest(BaseModel):
@@ -124,6 +130,27 @@ class YouTubeLocalizeTopicsResponse(BaseModel):
     cost_estimate_usd: Optional[Dict[str, float]] = None
     topics: List[LocalizedTopicItem]
     unmatched_stretches: List[UnmatchedStretchItem]
+
+
+class YouTubeLocalizeSubtopicsRequest(BaseModel):
+    video_id: str
+    chapter_id: str
+    transcript_snippets: List[TranscriptSnippetItem]
+    topics_layer1_result: List[Dict[str, Any]]
+    target_topic_id: Optional[str] = None
+    subtopic_chunk_duration_sec: Optional[int] = DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS
+    boundary_model_name: Optional[str] = "muse-spark-1.2-contributor"
+    textbook_url: Optional[str] = None
+    api_key: Optional[str] = None
+
+
+class ReviewQueueDecisionRequest(BaseModel):
+    decision: str  # "approve" | "reject"
+    proposed_name: Optional[str] = None
+    target_topic_id: Optional[str] = None
+    target_subtopic_id: Optional[str] = None
+    start_seconds: Optional[int] = None
+    end_seconds: Optional[int] = None
 
 
 # =========================================================================
@@ -209,6 +236,98 @@ async def api_localize_topics_layer1(payload: YouTubeLocalizeTopicsRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Layer 1 topic localization failed ({type(e).__name__}): {str(e)}")
+
+
+@router.post("/localize-subtopics")
+async def api_localize_subtopics_layer2(payload: YouTubeLocalizeSubtopicsRequest):
+    """
+    Executes Layer 2 embedding-based subtopic localization, scoped inside each
+    already-detected Layer 1 topic window (or a single target_topic_id).
+    Response is intentionally untyped (Dict) — Layer 2's output shape varies per-topic
+    (SKIPPED_NO_SUBTOPICS / NOT_DETECTED_IN_LAYER_1 / LOCALIZED) and a strict
+    response_model previously caused low_confidence/reconciliation fields to be
+    silently stripped from Layer 1's response; avoid repeating that here.
+    """
+    if not payload.chapter_id or not payload.chapter_id.strip():
+        raise HTTPException(status_code=400, detail="chapter_id is required.")
+    if not payload.transcript_snippets:
+        raise HTTPException(status_code=400, detail="transcript_snippets cannot be empty.")
+    if not payload.topics_layer1_result:
+        raise HTTPException(status_code=400, detail="topics_layer1_result (Layer 1 output) cannot be empty.")
+
+    try:
+        snippets_dicts = [s.dict() for s in payload.transcript_snippets]
+
+        result = localize_subtopics_layer2(
+            video_id=payload.video_id,
+            chapter_id=payload.chapter_id,
+            snippets=snippets_dicts,
+            topics_layer1_result=payload.topics_layer1_result,
+            target_topic_id=payload.target_topic_id,
+            subtopic_chunk_duration_sec=payload.subtopic_chunk_duration_sec or DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS,
+            boundary_model_name=payload.boundary_model_name or "muse-spark-1.2-contributor",
+            textbook_url=payload.textbook_url,
+            api_key=payload.api_key
+        )
+        return result
+
+    except HTTPException:
+        raise
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Layer 2 subtopic localization failed ({type(e).__name__}): {str(e)}")
+
+
+@router.get("/review-queue")
+async def api_list_review_queue(
+    video_id: Optional[str] = Query(None, description="YouTube video ID (11-char), filters to that video"),
+    chapter_id: Optional[str] = Query(None, description="Chapter UUID, filters to that chapter"),
+    status: Optional[str] = Query("pending", description="pending | approved | rejected | merged"),
+    kind: Optional[str] = Query(None, description="confident_match | proposal")
+):
+    """
+    Lists review queue items (confidently-matched windows and unmatched-stretch
+    proposals) awaiting human review, joined with matched/parent topic-subtopic names.
+    """
+    try:
+        items = list_review_queue_items(
+            youtube_video_id=video_id,
+            chapter_id=chapter_id,
+            status=status,
+            kind=kind
+        )
+        return {"status": "success", "count": len(items), "items": items}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to list review queue: {str(e)}")
+
+
+@router.post("/review-queue/{item_id}/decision")
+async def api_apply_review_decision(item_id: str, payload: ReviewQueueDecisionRequest):
+    """
+    Applies a human reviewer's decision to a single review queue item.
+    Only on 'approve' does anything write to topics/subtopics or video_subtopic_segments —
+    'reject' discards the proposal with no other side effects. No bulk actions by design.
+    """
+    try:
+        updated = apply_review_decision(
+            item_id=item_id,
+            decision=payload.decision,
+            proposed_name=payload.proposed_name,
+            target_topic_id=payload.target_topic_id,
+            target_subtopic_id=payload.target_subtopic_id,
+            start_seconds=payload.start_seconds,
+            end_seconds=payload.end_seconds
+        )
+        return {"status": "success", "item": updated}
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to apply review decision: {str(e)}")
 
 
 @router.get("/parse-id")

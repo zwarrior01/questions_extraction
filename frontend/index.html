@@ -1458,7 +1458,10 @@
                                 </span>
                             </div>
 
-                            <div style="display: flex; gap: 8px; align-items: center;">
+                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <button class="btn btn-sm" id="yt-localize-subtopics-btn" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3);" title="Runs Layer 2 subtopic localization inside every detected topic window">
+                                    <i class="fa-solid fa-magnifying-glass-chart" id="yt-localize-subtopics-icon"></i> <span id="yt-localize-subtopics-text">Localize Subtopics (Layer 2)</span>
+                                </button>
                                 <button class="btn btn-outline btn-sm" id="yt-copy-topics-btn">
                                     <i class="fa-regular fa-copy"></i> Copy Summary
                                 </button>
@@ -1483,6 +1486,45 @@
                         <div style="padding: 20px;">
                             <div id="yt-localized-topics-list" style="display: flex; flex-direction: column; gap: 12px;">
                                 <!-- Dynamically populated topic cards -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4b. Review Queue Card (persisted Layer 1 / Layer 2 proposals + confident windows) -->
+                    <div id="yt-review-queue-card" class="card glass-card" style="display: none; padding: 0; overflow: hidden;">
+                        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fa-solid fa-list-check" style="color: #818CF8;"></i>
+                                <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Review Queue</h3>
+                                <span id="yt-review-queue-count" class="badge" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 12px; padding: 4px 10px;">0 items</span>
+                            </div>
+                            <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                                <div class="review-filter-group" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                                    <button class="filter-pill active" data-yt-review-status="pending" style="border-color: rgba(148, 163, 184, 0.4); color: #94A3B8;">
+                                        <i class="fa-solid fa-hourglass-half"></i> Pending
+                                    </button>
+                                    <button class="filter-pill" data-yt-review-status="approved" style="border-color: rgba(16, 185, 129, 0.4); color: #10B981;">
+                                        <i class="fa-solid fa-circle-check"></i> Approved
+                                    </button>
+                                    <button class="filter-pill" data-yt-review-status="merged" style="border-color: rgba(99, 102, 241, 0.4); color: #818CF8;">
+                                        <i class="fa-solid fa-code-merge"></i> Merged
+                                    </button>
+                                    <button class="filter-pill" data-yt-review-status="rejected" style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444;">
+                                        <i class="fa-solid fa-xmark"></i> Rejected
+                                    </button>
+                                </div>
+                                <button class="btn btn-outline btn-sm" id="yt-review-queue-refresh-btn" title="Reload review queue">
+                                    <i class="fa-solid fa-rotate"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div id="yt-review-queue-list" style="display: flex; flex-direction: column; gap: 12px;">
+                                <!-- Dynamically populated review queue item cards -->
+                            </div>
+                            <div id="yt-review-queue-empty" style="display: none; text-align: center; padding: 30px; color: var(--text-muted);">
+                                <i class="fa-solid fa-circle-check" style="font-size: 28px; margin-bottom: 8px; color: #10B981;"></i>
+                                <p style="margin: 0; font-size: 14px;">No items in this filter.</p>
                             </div>
                         </div>
                     </div>
