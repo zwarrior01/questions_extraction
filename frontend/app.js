@@ -1926,7 +1926,50 @@ function goToStep(step) {
 // REVIEW TAB & VERIFICATION CONTROLLER
 // ================================================
 let currentReviewFilter = 'all';
+let currentSessionFilter = 'all';
 let selectedReviewQuestionIds = new Set();
+
+function sessionFilterLabel(q) {
+    const video = q.video_title || q.video_id;
+    const topic = q.topic_name || q.topic_id;
+    if (video && topic) return `${video} — ${topic}`;
+    return q.session_id || 'Unknown Batch';
+}
+
+function populateSessionFilterOptions(allList) {
+    const select = document.getElementById('filter-session-select');
+    if (!select) return;
+
+    const groups = new Map(); // session_id -> { label, count, latest }
+    allList.forEach(q => {
+        const sid = q.session_id || '__none__';
+        if (!groups.has(sid)) {
+            groups.set(sid, { label: sessionFilterLabel(q), count: 0, latest: q.created_at || '' });
+        }
+        const g = groups.get(sid);
+        g.count += 1;
+        if ((q.created_at || '') > g.latest) g.latest = q.created_at || '';
+    });
+
+    const sortedEntries = Array.from(groups.entries()).sort((a, b) => (b[1].latest || '').localeCompare(a[1].latest || ''));
+
+    const previousValue = select.value || 'all';
+    select.innerHTML = `<option value="all">All Videos (${allList.length})</option>`;
+    sortedEntries.forEach(([sid, g]) => {
+        const opt = document.createElement('option');
+        opt.value = sid;
+        opt.textContent = `${g.label} (${g.count})`;
+        select.appendChild(opt);
+    });
+
+    // Preserve the active selection if it's still a valid option; otherwise reset to 'all'.
+    if (previousValue !== 'all' && groups.has(previousValue)) {
+        select.value = previousValue;
+    } else {
+        select.value = 'all';
+        currentSessionFilter = 'all';
+    }
+}
 
 function updateSelectedReviewCounts() {
     const selectedCount = selectedReviewQuestionIds.size;
@@ -1970,6 +2013,11 @@ function updateSelectedReviewCounts() {
     if (promoteSelectedBtn) {
         promoteSelectedBtn.disabled = selectedVerifiedCount === 0;
     }
+
+    const deleteSelectedBtn = document.getElementById('delete-selected-btn');
+    if (deleteSelectedBtn) {
+        deleteSelectedBtn.disabled = selectedCount === 0;
+    }
 }
 
 function renderReviewQuestions(questions, paperTitle) {
@@ -1997,15 +2045,21 @@ function renderReviewQuestions(questions, paperTitle) {
     const filterReviewCountEl = document.getElementById('filter-review-count');
     if (filterReviewCountEl) filterReviewCountEl.textContent = reviewCount;
 
+    populateSessionFilterOptions(allList);
+
     let filtered = allList;
     if (currentReviewFilter === 'verified') {
-        filtered = allList.filter(q => q.verified === true || q.verified === 'true');
+        filtered = filtered.filter(q => q.verified === true || q.verified === 'true');
     } else if (currentReviewFilter === 'failed') {
-        filtered = allList.filter(q => q.verified === false || q.verified === 'false');
+        filtered = filtered.filter(q => q.verified === false || q.verified === 'false');
     } else if (currentReviewFilter === 'unverified') {
-        filtered = allList.filter(q => q.verified === null || q.verified === undefined || q.verified === 'null');
+        filtered = filtered.filter(q => q.verified === null || q.verified === undefined || q.verified === 'null');
     } else if (currentReviewFilter === 'needs_review') {
-        filtered = allList.filter(q => q.verification_data?.needs_human_review === true || q.verified === false);
+        filtered = filtered.filter(q => q.verification_data?.needs_human_review === true || q.verified === false);
+    }
+
+    if (currentSessionFilter !== 'all') {
+        filtered = filtered.filter(q => (q.session_id || '__none__') === currentSessionFilter);
     }
 
     const countTag = document.getElementById('extracted-count-tag');
@@ -5225,6 +5279,34 @@ function initReviewFilterEvents() {
     if (submitBatchBtn) {
         submitBatchBtn.addEventListener('click', handleBatchVerificationSubmit);
     }
+
+    const sessionFilterSelect = document.getElementById('filter-session-select');
+    if (sessionFilterSelect) {
+        sessionFilterSelect.addEventListener('change', () => {
+            currentSessionFilter = sessionFilterSelect.value || 'all';
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+        });
+    }
+
+    const deleteSelectedBtn = document.getElementById('delete-selected-btn');
+    if (deleteSelectedBtn) {
+        deleteSelectedBtn.addEventListener('click', openDeleteConfirmModal);
+    }
+
+    const closeDeleteModalBtn = document.getElementById('close-delete-modal-btn');
+    if (closeDeleteModalBtn) {
+        closeDeleteModalBtn.addEventListener('click', closeDeleteConfirmModal);
+    }
+
+    const cancelDeleteModalBtn = document.getElementById('cancel-delete-modal-btn');
+    if (cancelDeleteModalBtn) {
+        cancelDeleteModalBtn.addEventListener('click', closeDeleteConfirmModal);
+    }
+
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+    if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', handleConfirmDeleteSelected);
+    }
 }
 
 function handleSelectAllVisibleToggle() {
@@ -5279,6 +5361,10 @@ async function loadAllStagedQuestions(statusFilter = 'all') {
                     verification_data: r.verification_data || {},
                     sources: r.sources || [],
                     session_id: r.session_id,
+                    video_id: r.video_id || null,
+                    topic_id: r.topic_id || null,
+                    video_title: r.video_title || null,
+                    topic_name: r.topic_name || null,
                     created_at: r.created_at
                 };
             });
@@ -5376,6 +5462,107 @@ async function handleBulkApproveSubmit() {
     } catch (err) {
         console.error('Bulk approval error:', err);
         showToast('Error approving questions: ' + err.message, 'danger');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
+    }
+}
+
+function openDeleteConfirmModal() {
+    const targetIds = Array.from(selectedReviewQuestionIds);
+    if (targetIds.length === 0) {
+        showToast('Please select at least one question to delete.', 'warning');
+        return;
+    }
+
+    const targetQuestions = targetIds
+        .map(id => currentExtractedQuestions.find(item => (item.staged_id || item.id) === id))
+        .filter(Boolean);
+
+    let unverifiedCount = 0;
+    let failedCount = 0;
+    let verifiedNotPromotedCount = 0;
+    let promotedCount = 0;
+
+    targetQuestions.forEach(q => {
+        const vdata = q.verification_data || {};
+        const isVerified = q.verified === true || q.verified === 'true';
+        const isFailed = q.verified === false || q.verified === 'false';
+        const isPromoted = vdata.promoted_to_production === true || vdata.promoted_to_production === 'true';
+
+        if (isPromoted) promotedCount++;
+        else if (isVerified) verifiedNotPromotedCount++;
+        else if (isFailed) failedCount++;
+        else unverifiedCount++;
+    });
+
+    const countEl = document.getElementById('delete-modal-count');
+    if (countEl) countEl.textContent = targetIds.length;
+
+    const breakdownEl = document.getElementById('delete-modal-breakdown');
+    if (breakdownEl) {
+        const items = [];
+        if (unverifiedCount > 0) items.push(`<li>${unverifiedCount} unverified</li>`);
+        if (failedCount > 0) items.push(`<li>${failedCount} failed</li>`);
+        if (verifiedNotPromotedCount > 0) items.push(`<li>${verifiedNotPromotedCount} verified — NOT yet promoted</li>`);
+        if (promotedCount > 0) items.push(`<li>${promotedCount} already promoted to production (safe to delete)</li>`);
+        breakdownEl.innerHTML = items.join('');
+    }
+
+    const warningEl = document.getElementById('delete-modal-warning');
+    if (warningEl) warningEl.style.display = verifiedNotPromotedCount > 0 ? 'block' : 'none';
+
+    const confirmLabel = document.getElementById('confirm-delete-btn-label');
+    if (confirmLabel) confirmLabel.textContent = `Delete ${targetIds.length}`;
+
+    const modal = document.getElementById('delete-confirm-modal');
+    if (modal) modal.style.display = 'flex';
+}
+
+function closeDeleteConfirmModal() {
+    const modal = document.getElementById('delete-confirm-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+async function handleConfirmDeleteSelected() {
+    const targetIds = Array.from(selectedReviewQuestionIds);
+    if (targetIds.length === 0) {
+        closeDeleteConfirmModal();
+        return;
+    }
+
+    const btn = document.getElementById('confirm-delete-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Deleting...';
+    }
+
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/staged-questions', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question_ids: targetIds })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.status === 'success') {
+            const deletedIds = new Set(data.deleted_ids || targetIds);
+
+            currentExtractedQuestions = currentExtractedQuestions.filter(q => !deletedIds.has(q.staged_id || q.id));
+            deletedIds.forEach(id => selectedReviewQuestionIds.delete(id));
+
+            closeDeleteConfirmModal();
+            renderReviewQuestions(currentExtractedQuestions, document.getElementById('paper-review-title')?.textContent);
+            showToast(`Deleted ${data.deleted_count || deletedIds.size} question(s).`, 'success');
+        } else {
+            showToast('Failed to delete questions: ' + (data.detail || 'Unknown error'), 'danger');
+        }
+    } catch (err) {
+        console.error('Delete error:', err);
+        showToast('Error deleting questions: ' + err.message, 'danger');
     } finally {
         if (btn) {
             btn.disabled = false;
@@ -5639,6 +5826,10 @@ async function loadManualReviewQueue(populateReviewView = false) {
                     verification_data: r.verification_data || {},
                     sources: r.sources || [],
                     session_id: r.session_id,
+                    video_id: r.video_id || null,
+                    topic_id: r.topic_id || null,
+                    video_title: r.video_title || null,
+                    topic_name: r.topic_name || null,
                     created_at: r.created_at
                 };
             });

@@ -1,4 +1,5 @@
 import os
+import re
 import uuid
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, HTTPException, Query, Body, BackgroundTasks
@@ -103,6 +104,10 @@ class AutoFixBulkRequest(BaseModel):
 
 class PromoteQuestionsRequest(BaseModel):
     question_ids: Optional[List[str]] = Field(None, description="Optional list of staged question UUIDs to promote. If omitted, all verified & approved questions are promoted.")
+
+class DeleteStagedQuestionsRequest(BaseModel):
+    question_ids: List[str] = Field(..., min_length=1, description="Staged question UUIDs to permanently delete")
+
 
 class UpdateStagedQuestionRequest(BaseModel):
     question_text: Optional[str] = None
@@ -587,6 +592,21 @@ async def api_get_manual_review_queue():
         raise HTTPException(status_code=500, detail=f"Failed to fetch manual review queue: {str(e)}")
 
 
+SESSION_ID_PATTERN = re.compile(r"^([A-Za-z0-9_-]{11})_([0-9a-fA-F-]{36}|topic)$")
+
+
+def _parse_session_id(session_id: Optional[str]):
+    """Splits a '{video_id}_{topic_id}' session_id into (video_id, topic_id).
+    Returns (None, None) if session_id doesn't match the video-ingest convention
+    (e.g. legacy chapter-level generation sessions like 'gen_session_xxxx')."""
+    if not session_id:
+        return None, None
+    m = SESSION_ID_PATTERN.match(session_id)
+    if not m:
+        return None, None
+    return m.group(1), m.group(2)
+
+
 @router.get("/staged-questions")
 async def api_get_staged_questions(
     status: Optional[str] = Query("all", description="Filter by status: 'all', 'verified', 'failed', 'unverified'")
@@ -598,6 +618,9 @@ async def api_get_staged_questions(
     - 'failed': verified == False
     - 'unverified': verified IS NULL
     - 'all' (or omitted): no filter, returns all questions
+
+    Each row also carries `video_id`/`topic_id` (parsed from session_id, where available)
+    and best-effort `video_title`/`topic_name` labels for the Review & Format video/batch filter.
     """
     try:
         client_sb = get_supabase_client()
@@ -621,12 +644,54 @@ async def api_get_staged_questions(
         res = query.order("created_at", desc=True).execute()
         rows = res.data or []
 
+        # Parse video_id/topic_id out of each session_id, then batch-resolve
+        # human-readable labels (video title, topic name) in two lookups total.
+        parsed_by_session: Dict[str, tuple] = {}
+        video_ids = set()
+        topic_ids = set()
+        for r in rows:
+            sid = r.get("session_id")
+            if sid not in parsed_by_session:
+                v_id, t_id = _parse_session_id(sid)
+                parsed_by_session[sid] = (v_id, t_id)
+                if v_id:
+                    video_ids.add(v_id)
+                if t_id and t_id != "topic":
+                    topic_ids.add(t_id)
+
+        video_titles: Dict[str, str] = {}
+        if video_ids:
+            try:
+                vres = client_sb.table("video_resources").select("youtube_video_id, title") \
+                    .in_("youtube_video_id", list(video_ids)).execute()
+                for v in (vres.data or []):
+                    if v.get("title"):
+                        video_titles[v["youtube_video_id"]] = v["title"]
+            except Exception as e:
+                print(f"[Staged Questions] Video title lookup failed (non-fatal): {e}")
+
+        topic_names: Dict[str, str] = {}
+        if topic_ids:
+            try:
+                tres = client_sb.table("topics").select("id, name").in_("id", list(topic_ids)).execute()
+                for t in (tres.data or []):
+                    if t.get("name"):
+                        topic_names[t["id"]] = t["name"]
+            except Exception as e:
+                print(f"[Staged Questions] Topic name lookup failed (non-fatal): {e}")
+
         staged_list = []
         for r in rows:
             vdata = r.get("verification_data") or {}
+            sid = r.get("session_id")
+            v_id, t_id = parsed_by_session.get(sid, (None, None))
             staged_list.append({
                 "id": r.get("id"),
-                "session_id": r.get("session_id"),
+                "session_id": sid,
+                "video_id": v_id,
+                "topic_id": t_id,
+                "video_title": video_titles.get(v_id) if v_id else None,
+                "topic_name": topic_names.get(t_id) if t_id else None,
                 "question_number": r.get("question_number"),
                 "page_number": r.get("page_number"),
                 "verified": r.get("verified"),
@@ -648,6 +713,41 @@ async def api_get_staged_questions(
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to fetch staged questions: {str(e)}")
+
+
+@router.delete("/staged-questions")
+async def api_delete_staged_questions(payload: DeleteStagedQuestionsRequest):
+    """
+    Permanently deletes the given staged questions from Supabase staged_questions.
+    Irreversible. Rows already promoted to production are unaffected (their data
+    already lives in the `questions` table); rows that are verified but not yet
+    promoted are lost for good if deleted here -- the caller is expected to have
+    confirmed this with the user before calling.
+    """
+    valid_ids = []
+    for qid in payload.question_ids:
+        try:
+            uuid.UUID(str(qid))
+            valid_ids.append(str(qid))
+        except (ValueError, AttributeError, TypeError):
+            continue
+
+    if not valid_ids:
+        raise HTTPException(status_code=400, detail="No valid staged question UUIDs provided.")
+
+    try:
+        client_sb = get_supabase_client()
+        res = client_sb.table("staged_questions").delete().in_("id", valid_ids).execute()
+        deleted_count = len(res.data or [])
+        return {
+            "status": "success",
+            "deleted_count": deleted_count,
+            "deleted_ids": [row.get("id") for row in (res.data or [])]
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to delete staged questions: {str(e)}")
 
 
 @router.put("/staged-questions/{staged_id}")
