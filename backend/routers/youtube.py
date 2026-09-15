@@ -7,10 +7,11 @@ Provides endpoints for:
 
 from typing import List, Optional, Dict, Any
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from backend.services.youtube_service import (
     fetch_youtube_transcript,
     extract_video_id,
+    format_timestamp,
     localize_topics_layer1,
     localize_subtopics_layer2,
     chunk_transcript,
@@ -30,8 +31,10 @@ from backend.services.embedding_service import (
     compute_similarity_matrix,
     EMBEDDING_MODEL_NAME,
 )
-from backend.services.supabase_service import get_topics, promote_youtube_cache_to_supabase
-from backend.services.review_queue_service import list_review_queue_items, apply_review_decision
+import math
+from backend.services.supabase_service import get_supabase_client, get_topics, promote_youtube_cache_to_supabase
+from backend.services.review_queue_service import list_review_queue_items, apply_review_decision, bulk_apply_decisions
+from backend.services.llm_generation_service import generate_questions, DEFAULT_GENERATION_MODEL, MetaCacheManager, TIER_TEXTBOOK
 from backend.database import clear_video_chunk_embeddings_cache, get_saved_video_transcript
 
 router = APIRouter(prefix="/api/youtube", tags=["YouTube Ingestion"])
@@ -40,6 +43,23 @@ router = APIRouter(prefix="/api/youtube", tags=["YouTube Ingestion"])
 # =========================================================================
 # SCHEMAS
 # =========================================================================
+
+class BulkReviewDecisionRequest(BaseModel):
+    item_ids: List[str]
+    decision: str  # approve | reject
+
+class GenerateQuestionsFromReviewItemRequest(BaseModel):
+    item_id: str = Field(..., description="Review queue item UUID in subtopic_match_candidates")
+    textbook_url: Optional[str] = Field(None, description="Optional textbook / NCERT source URL or reference text")
+    num_questions: Optional[int] = Field(5, ge=1, le=20, description="Total questions to generate")
+    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta LLM model for generation")
+    approve_first: Optional[bool] = Field(True, description="Automatically approve the review queue item if pending")
+
+class BatchGenerateQuestionsRequest(BaseModel):
+    item_ids: List[str] = Field(..., description="List of review queue item UUIDs to generate questions for")
+    textbook_url: Optional[str] = Field(None, description="Shared textbook / NCERT source URL or reference")
+    total_questions: Optional[int] = Field(100, ge=1, le=500, description="Total questions to distribute across selected topics")
+    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta LLM model for generation")
 
 class YouTubeTranscriptRequest(BaseModel):
     url_or_id: str
@@ -147,6 +167,7 @@ class YouTubeLocalizeSubtopicsRequest(BaseModel):
 class ReviewQueueDecisionRequest(BaseModel):
     decision: str  # "approve" | "reject"
     proposed_name: Optional[str] = None
+    proposed_subtopic_name: Optional[str] = None
     target_topic_id: Optional[str] = None
     target_subtopic_id: Optional[str] = None
     start_seconds: Optional[int] = None
@@ -316,6 +337,7 @@ async def api_apply_review_decision(item_id: str, payload: ReviewQueueDecisionRe
             item_id=item_id,
             decision=payload.decision,
             proposed_name=payload.proposed_name,
+            proposed_subtopic_name=payload.proposed_subtopic_name,
             target_topic_id=payload.target_topic_id,
             target_subtopic_id=payload.target_subtopic_id,
             start_seconds=payload.start_seconds,
@@ -328,6 +350,488 @@ async def api_apply_review_decision(item_id: str, payload: ReviewQueueDecisionRe
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to apply review decision: {str(e)}")
+
+
+@router.post("/review-queue/bulk-decide")
+async def api_bulk_apply_review_decision(payload: BulkReviewDecisionRequest):
+    """
+    Applies a review decision (approve or reject) across multiple review queue IDs in one call.
+    """
+    try:
+        summary = bulk_apply_decisions(
+            item_ids=payload.item_ids,
+            decision=payload.decision
+        )
+        return {"status": "success", "data": summary}
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to bulk apply review decisions: {str(e)}")
+
+
+@router.post("/review-queue/generate-questions")
+async def api_generate_questions_from_review_item(payload: GenerateQuestionsFromReviewItemRequest):
+    """
+    Approves a video topic segment (if still pending) and immediately triggers question generation
+    using the existing llm_generation_service.py pipeline.
+    
+    1. Fetches full video transcript (from local SQLite cache or YouTube).
+    2. Slices transcript between start_seconds and end_seconds.
+    3. Caches textbook reference URL (if provided) & transcript slice as direct sources.
+    4. Derives structured distribution_targets (MCQ, Theory, TOF, MTF) across available segment types.
+    5. Calls generate_questions() with session_id = f"{video_id}_{topic_id}" and auto_stage_supabase=True.
+    6. All questions staged into public.staged_questions with batch = "{video_id}_{topic_id}".
+    """
+    client = get_supabase_client()
+    try:
+        # 1. Fetch review queue item
+        try:
+            res = client.table("subtopic_match_candidates").select("*").eq("id", payload.item_id).limit(1).execute()
+        except Exception:
+            raise HTTPException(status_code=404, detail=f"Review queue item '{payload.item_id}' not found.")
+        if not res.data:
+            raise HTTPException(status_code=404, detail=f"Review queue item '{payload.item_id}' not found.")
+        item = res.data[0]
+
+        # 2. Approve first if pending
+        if payload.approve_first and item.get("status") == "pending":
+            item = apply_review_decision(item_id=payload.item_id, decision="approve")
+
+        # 3. Resolve video ID
+        source_video_id = item.get("source_video_id")
+        youtube_video_id = None
+        if source_video_id:
+            vr = client.table("video_resources").select("youtube_video_id").eq("id", source_video_id).limit(1).execute()
+            if vr.data:
+                youtube_video_id = vr.data[0].get("youtube_video_id")
+        if not youtube_video_id:
+            agent_payload = item.get("agent_ingest_payload") or {}
+            yt_url = agent_payload.get("youtube_url")
+            if yt_url:
+                try:
+                    youtube_video_id = extract_video_id(yt_url)
+                except Exception:
+                    pass
+        if not youtube_video_id:
+            youtube_video_id = str(source_video_id or payload.item_id)[:11]
+
+        derived_video_url = f"https://www.youtube.com/watch?v={youtube_video_id}"
+
+        # 4. Resolve topic ID and display name
+        topic_id = item.get("resolved_entity_id") or item.get("matched_topic_id") or item.get("parent_topic_id")
+        topic_name = item.get("new_subtopic_label") or "Syllabus Topic"
+        if topic_id:
+            top_res = client.table("topics").select("name").eq("id", topic_id).limit(1).execute()
+            if top_res.data and top_res.data[0].get("name"):
+                topic_name = top_res.data[0]["name"]
+
+        # 5. Fetch and slice transcript
+        start_s = float(item.get("start_seconds") or 0.0)
+        end_s = float(item.get("end_seconds") or 0.0)
+        transcript_text = ""
+        try:
+            transcript_data = fetch_youtube_transcript(youtube_video_id)
+            snippets = transcript_data.get("snippets") or []
+            matching_snippets = [
+                s.get("text", "") for s in snippets
+                if (s.get("start", 0) + s.get("duration", 0)) >= start_s and s.get("start", 0) <= end_s
+            ]
+            transcript_text = " ".join(matching_snippets).strip()
+        except Exception as t_err:
+            print(f"[Generate From Segment] Warning: Could not fetch transcript for {youtube_video_id}: {t_err}")
+            transcript_text = item.get("sample_text") or f"Topic covering {topic_name}"
+
+        # 6. Prepare direct sources
+        direct_sources = []
+        if payload.textbook_url and payload.textbook_url.strip():
+            direct_sources.append({
+                "type": "textbook",
+                "url": payload.textbook_url.strip(),
+                "title": f"Textbook Truth: {topic_name}"
+            })
+        if transcript_text:
+            direct_sources.append({
+                "type": "open_source_qa",
+                "content": transcript_text,
+                "title": f"Video Lecture Transcript ({format_timestamp(start_s)} - {format_timestamp(end_s)}): {topic_name}"
+            })
+
+        # 7. Derive structured distribution_targets (MCQ, Theory, TOF, MTF)
+        num_q = max(1, min(payload.num_questions or 5, 20))
+        mcq_count = max(1, int(round(num_q * 0.5)))
+        theory_count = max(1, int(round(num_q * 0.2))) if num_q >= 4 else 1
+        tof_count = 1 if num_q >= 3 else 0
+        mtf_count = max(0, num_q - (mcq_count + theory_count + tof_count))
+        if (mcq_count + theory_count + tof_count + mtf_count) < num_q:
+            mcq_count += num_q - (mcq_count + theory_count + tof_count + mtf_count)
+
+        distribution_targets = [
+            {"topic": topic_name, "question_type": "mcq", "count": mcq_count, "difficulty": 3, "section_label": "Section B", "section_index": 1},
+            {"topic": topic_name, "question_type": "theory", "count": theory_count, "difficulty": 3, "section_label": "Section A", "section_index": 0},
+        ]
+        if tof_count > 0:
+            distribution_targets.append({"topic": topic_name, "question_type": "tof", "count": tof_count, "difficulty": 2, "section_label": "Section C", "section_index": 2})
+        if mtf_count > 0:
+            distribution_targets.append({"topic": topic_name, "question_type": "mtf", "count": mtf_count, "difficulty": 4, "section_label": "Section C", "section_index": 2})
+
+        # 8. Generate and auto-stage questions into staged_questions with batch = "{video_id}_{topic_id}"
+        session_id = f"{youtube_video_id}_{topic_id or 'topic'}"
+        key_concepts_summary = item.get("sample_text") or (item.get("agent_ingest_payload") or {}).get("key_concepts_summary") or ""
+        subtopic_display = key_concepts_summary or topic_name
+
+        questions = generate_questions(
+            subtopic_id=str(topic_id or ""),
+            topic_name=topic_name,
+            subtopic_name=subtopic_display,
+            chapter_id=item.get("chapter_id"),
+            direct_sources=direct_sources,
+            num_questions=num_q,
+            question_type="mixed",
+            difficulty_level=3,
+            distribution_targets=distribution_targets,
+            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            session_id=session_id,
+            auto_stage_supabase=True
+        )
+
+        return {
+            "status": "success",
+            "message": f"Successfully generated {len(questions)} question(s) from video topic segment '{topic_name}'.",
+            "session_id": session_id,
+            "batch": session_id,
+            "count": len(questions),
+            "topic_name": topic_name,
+            "questions": questions
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Question generation from segment failed: {str(e)}")
+
+
+@router.post("/review-queue/batch-generate-questions")
+async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQuestionsRequest):
+    """
+    Batch question generation across multiple approved topics from the YouTube Agent Ingest flow.
+
+    1. Fetches all selected review queue items from subtopic_match_candidates.
+    2. Resolves Chapter and Subject name (Physics, Chemistry, Biology, etc.) from Supabase.
+    3. Pre-caches textbook URL once via MetaCacheManager and reuses across calls.
+    4. Auto-distributes total_questions across selected topics, weighted by duration and distinct subtopics.
+    5. Calls generate_questions() once per topic with subject-aware quantitative calibration.
+    6. Guarantees at least 1 Theory question per distinct subtopic label found in topic_segments_detail.
+    7. Staged into public.staged_questions under session_id = batch = f"{video_id}_{topic_id}".
+    """
+    if not payload.item_ids:
+        raise HTTPException(status_code=400, detail="No item_ids provided for batch question generation.")
+
+    client = get_supabase_client()
+    try:
+        # 1. Fetch all requested review items
+        try:
+            res = client.table("subtopic_match_candidates").select("*").in_("id", payload.item_ids).execute()
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Failed to query review queue items: {str(e)}")
+
+        raw_items = res.data or []
+        if not raw_items:
+            raise HTTPException(status_code=404, detail="No matching review queue items found.")
+
+        # Preserve ordering from payload
+        items_map = {item["id"]: item for item in raw_items}
+        items = [items_map[iid] for iid in payload.item_ids if iid in items_map]
+
+        # Auto-approve any pending items in batch
+        for it in items:
+            if it.get("status") == "pending":
+                try:
+                    apply_review_decision(item_id=it["id"], decision="approve")
+                except Exception as ap_err:
+                    print(f"[Batch Generate] Auto-approve warning for {it.get('id')}: {ap_err}")
+
+        # 2. Resolve Chapter and Subject Name
+        subject_name = None
+        chapter_id = items[0].get("chapter_id")
+        if chapter_id:
+            try:
+                ch_res = client.table("chapters").select("name, subject_id, subjects(name)").eq("id", chapter_id).limit(1).execute()
+                if ch_res.data:
+                    ch_data = ch_res.data[0]
+                    subj = ch_data.get("subjects")
+                    if isinstance(subj, dict) and subj.get("name"):
+                        subject_name = subj["name"]
+                    elif ch_data.get("subject_id"):
+                        s_res = client.table("subjects").select("name").eq("id", ch_data["subject_id"]).limit(1).execute()
+                        if s_res.data:
+                            subject_name = s_res.data[0].get("name")
+            except Exception as s_err:
+                print(f"[Batch Generate] Warning: Failed to resolve subject name: {s_err}")
+
+        # 3. Pre-cache Textbook URL once via MetaCacheManager
+        textbook_cache_id = None
+        if payload.textbook_url and payload.textbook_url.strip():
+            try:
+                textbook_cache_id = MetaCacheManager.upload_and_cache_source(
+                    url_or_path=payload.textbook_url.strip(),
+                    source_type=TIER_TEXTBOOK,
+                    title=f"Textbook Ground Truth ({subject_name or 'Curriculum Standards'})"
+                )
+                print(f"[Batch Generate] Pre-cached shared textbook URL as '{textbook_cache_id}'")
+            except Exception as c_err:
+                print(f"[Batch Generate] Warning: Failed to pre-cache textbook URL: {c_err}")
+
+        # 4. Compute weighted question count distribution across topics
+        topic_infos = []
+        total_questions = max(1, min(payload.total_questions or 100, 500))
+
+        for it in items:
+            start_s = float(it.get("start_seconds") or 0.0)
+            end_s = float(it.get("end_seconds") or 0.0)
+            duration_s = max(30.0, end_s - start_s)
+
+            # Extract distinct subtopic labels
+            payload_data = it.get("agent_ingest_payload") or {}
+            segments = payload_data.get("segments") or it.get("topic_segments_detail") or []
+            distinct_subtopics = []
+            for s in segments:
+                if isinstance(s, dict):
+                    lbl = (s.get("label") or "").strip()
+                    if lbl and lbl not in distinct_subtopics:
+                        distinct_subtopics.append(lbl)
+
+            subtopic_count = max(1, len(distinct_subtopics))
+            # Weight formula: sqrt(duration) * (1 + 0.5 * subtopic_count)
+            weight = math.sqrt(duration_s) * (1.0 + 0.5 * subtopic_count)
+
+            topic_infos.append({
+                "item": it,
+                "start_seconds": start_s,
+                "end_seconds": end_s,
+                "duration_seconds": duration_s,
+                "distinct_subtopics": distinct_subtopics,
+                "subtopic_count": subtopic_count,
+                "weight": weight
+            })
+
+        sum_weights = sum(t["weight"] for t in topic_infos) or 1.0
+
+        # Allocate initial counts proportionally, guaranteeing at least subtopic_count questions
+        allocated_counts = []
+        for t in topic_infos:
+            prop_count = max(t["subtopic_count"], int(round(total_questions * (t["weight"] / sum_weights))))
+            allocated_counts.append(prop_count)
+
+        # Rebalance sum to match total_questions exactly
+        diff = total_questions - sum(allocated_counts)
+        if diff != 0:
+            # Adjust topic with highest weight
+            max_idx = max(range(len(topic_infos)), key=lambda i: topic_infos[i]["weight"])
+            allocated_counts[max_idx] = max(topic_infos[max_idx]["subtopic_count"], allocated_counts[max_idx] + diff)
+
+        # 5. Process each topic sequentially with generate_questions()
+        topic_results = []
+        total_generated = 0
+
+        for idx, t in enumerate(topic_infos):
+            item = t["item"]
+            allocated_q = max(1, allocated_counts[idx])
+            start_s = t["start_seconds"]
+            end_s = t["end_seconds"]
+            distinct_subtopics = t["distinct_subtopics"]
+
+            # Resolve video ID
+            source_video_id = item.get("source_video_id")
+            youtube_video_id = None
+            if source_video_id:
+                try:
+                    vr = client.table("video_resources").select("youtube_video_id").eq("id", source_video_id).limit(1).execute()
+                    if vr.data:
+                        youtube_video_id = vr.data[0].get("youtube_video_id")
+                except Exception:
+                    pass
+            if not youtube_video_id:
+                agent_payload = item.get("agent_ingest_payload") or {}
+                yt_url = agent_payload.get("youtube_url")
+                if yt_url:
+                    try:
+                        youtube_video_id = extract_video_id(yt_url)
+                    except Exception:
+                        pass
+            if not youtube_video_id:
+                youtube_video_id = str(source_video_id or item.get("id"))[:11]
+
+            # Resolve topic ID and display name
+            topic_id = item.get("resolved_entity_id") or item.get("matched_topic_id") or item.get("parent_topic_id")
+            topic_name = item.get("new_subtopic_label") or "Syllabus Topic"
+            if topic_id:
+                try:
+                    top_res = client.table("topics").select("name").eq("id", topic_id).limit(1).execute()
+                    if top_res.data and top_res.data[0].get("name"):
+                        topic_name = top_res.data[0]["name"]
+                except Exception:
+                    pass
+
+            # Fetch and slice transcript in memory
+            transcript_text = ""
+            try:
+                transcript_data = fetch_youtube_transcript(youtube_video_id)
+                snippets = transcript_data.get("snippets") or []
+                matching_snippets = [
+                    s.get("text", "") for s in snippets
+                    if (s.get("start", 0) + s.get("duration", 0)) >= start_s and s.get("start", 0) <= end_s
+                ]
+                transcript_text = " ".join(matching_snippets).strip()
+            except Exception as t_err:
+                print(f"[Batch Generate] Warning: Could not fetch transcript for {youtube_video_id}: {t_err}")
+                transcript_text = item.get("sample_text") or f"Topic covering {topic_name}"
+
+            # Prepare direct sources (in-memory slice) & shared cache IDs
+            direct_sources = []
+            if transcript_text:
+                direct_sources.append({
+                    "type": "open_source_qa",
+                    "content": transcript_text,
+                    "title": f"Video Lecture Segment ({format_timestamp(start_s)} - {format_timestamp(end_s)}): {topic_name}"
+                })
+
+            cache_ids = [textbook_cache_id] if textbook_cache_id else []
+
+            # Construct distribution targets
+            # Step 6: Guarantee at least 1 Theory question per distinct subtopic label
+            distribution_targets = []
+            for st_label in distinct_subtopics:
+                distribution_targets.append({
+                    "topic": topic_name,
+                    "subtopic": st_label,
+                    "question_type": "theory",
+                    "count": 1,
+                    "difficulty": 3,
+                    "section_label": "Section A",
+                    "section_index": 0
+                })
+
+            # Allocate remaining questions across MCQ, TOF, MTF, and extra Theory
+            guaranteed_theory_count = len(distinct_subtopics)
+            remaining_q = max(0, allocated_q - guaranteed_theory_count)
+
+            if remaining_q > 0:
+                mcq_count = max(1, int(round(remaining_q * 0.55)))
+                tof_count = 1 if remaining_q >= 4 else (1 if remaining_q >= 2 else 0)
+                mtf_count = 1 if remaining_q >= 5 else 0
+                extra_theory = max(0, remaining_q - (mcq_count + tof_count + mtf_count))
+
+                if (mcq_count + tof_count + mtf_count + extra_theory) < remaining_q:
+                    mcq_count += remaining_q - (mcq_count + tof_count + mtf_count + extra_theory)
+
+                if mcq_count > 0:
+                    distribution_targets.append({
+                        "topic": topic_name,
+                        "question_type": "mcq",
+                        "count": mcq_count,
+                        "difficulty": 3,
+                        "section_label": "Section B",
+                        "section_index": 1
+                    })
+                if tof_count > 0:
+                    distribution_targets.append({
+                        "topic": topic_name,
+                        "question_type": "tof",
+                        "count": tof_count,
+                        "difficulty": 2,
+                        "section_label": "Section C",
+                        "section_index": 2
+                    })
+                if mtf_count > 0:
+                    distribution_targets.append({
+                        "topic": topic_name,
+                        "question_type": "mtf",
+                        "count": mtf_count,
+                        "difficulty": 4,
+                        "section_label": "Section C",
+                        "section_index": 2
+                    })
+                if extra_theory > 0:
+                    distribution_targets.append({
+                        "topic": topic_name,
+                        "question_type": "theory",
+                        "count": extra_theory,
+                        "difficulty": 4,
+                        "section_label": "Section A",
+                        "section_index": 0
+                    })
+            elif not distribution_targets:
+                # If no subtopic labels and 0 remaining, generate at least 1 mixed question
+                distribution_targets = [
+                    {"topic": topic_name, "question_type": "mcq", "count": 1, "difficulty": 3, "section_label": "Section B", "section_index": 1}
+                ]
+
+            session_id = f"{youtube_video_id}_{topic_id or 'topic'}"
+            key_concepts_summary = item.get("sample_text") or (item.get("agent_ingest_payload") or {}).get("key_concepts_summary") or ""
+            subtopic_display = key_concepts_summary or topic_name
+
+            print(f"[Batch Generate] [{idx+1}/{len(topic_infos)}] Generating {allocated_q} questions for '{topic_name}' (session_id: {session_id})...")
+
+            try:
+                questions = generate_questions(
+                    subtopic_id=str(topic_id or ""),
+                    topic_name=topic_name,
+                    subtopic_name=subtopic_display,
+                    chapter_id=item.get("chapter_id"),
+                    subject=subject_name,
+                    cache_ids=cache_ids,
+                    direct_sources=direct_sources,
+                    num_questions=allocated_q,
+                    question_type="mixed",
+                    difficulty_level=3,
+                    distribution_targets=distribution_targets,
+                    model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+                    session_id=session_id,
+                    auto_stage_supabase=True
+                )
+
+                q_count = len(questions)
+                total_generated += q_count
+                topic_results.append({
+                    "item_id": item.get("id"),
+                    "topic_name": topic_name,
+                    "session_id": session_id,
+                    "batch": session_id,
+                    "allocated_questions": allocated_q,
+                    "generated_count": q_count,
+                    "status": "success"
+                })
+            except Exception as gen_err:
+                print(f"[Batch Generate] Error generating for topic '{topic_name}': {gen_err}")
+                topic_results.append({
+                    "item_id": item.get("id"),
+                    "topic_name": topic_name,
+                    "session_id": session_id,
+                    "batch": session_id,
+                    "allocated_questions": allocated_q,
+                    "generated_count": 0,
+                    "status": "error",
+                    "error": str(gen_err)
+                })
+
+        return {
+            "status": "success",
+            "message": f"Successfully generated {total_generated} question(s) across {len(topic_results)} topic(s).",
+            "total_generated": total_generated,
+            "topics_processed": len(topic_results),
+            "subject": subject_name,
+            "batches": [r["batch"] for r in topic_results],
+            "topic_results": topic_results
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Batch question generation failed: {str(e)}")
 
 
 @router.get("/parse-id")

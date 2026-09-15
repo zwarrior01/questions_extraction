@@ -20,6 +20,7 @@ from backend.services.extractor import process_question_pages, process_answer_ke
 from backend.services.token_logger import get_token_log_csv_path
 from backend.routers.generation import router as generation_router
 from backend.routers.youtube import router as youtube_router
+from backend.routers.video_ingest import router as video_ingest_router
 
 app = FastAPI(title="Agentic Question & Key Extractor API", version="1.0.0")
 
@@ -27,6 +28,8 @@ app = FastAPI(title="Agentic Question & Key Extractor API", version="1.0.0")
 app.include_router(generation_router)
 # Mount YouTube Ingestion Router
 app.include_router(youtube_router)
+# Mount YouTube Agent Ingest Router
+app.include_router(video_ingest_router)
 
 # Enable CORS for frontend
 app.add_middleware(

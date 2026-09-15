@@ -944,6 +944,9 @@
                         <span class="meta-tag" id="extracted-count-tag">0 Questions</span>
                     </div>
                     <div class="toolbar-actions">
+                        <button class="btn btn-outline" id="rq-sidebar-toggle-btn" title="Collapse the sidebar to give this page more width">
+                            <i class="fa-solid fa-angles-left" id="rq-sidebar-toggle-icon"></i> <span id="rq-sidebar-toggle-label">Collapse Sidebar</span>
+                        </button>
                         <button class="btn btn-outline" id="assign-keys-seq-btn">
                             <i class="fa-solid fa-arrow-down-1-9"></i> Assign Keys Sequentially
                         </button>
@@ -1251,27 +1254,29 @@
                             <div>
                                 <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 10px;">
                                     <i class="fa-brands fa-youtube" style="color: #EF4444; font-size: 24px;"></i>
-                                    YouTube Video Ingestion — Layer 1
+                                    YouTube Video Ingestion
                                 </h2>
                                 <p style="color: var(--text-muted); font-size: 13px; margin: 0;">
-                                    Embedding-based topic localization with hysteresis boundary extension, recursive zoom-in, and non-contiguous topic mapping.
+                                    Automated lecture segment localization &amp; external AI video-watching agent ingestion.
                                 </p>
                             </div>
                             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                                <span class="pill" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 11px;">
-                                    <i class="fa-solid fa-vector-square"></i> gemini-embedding-2 (8k tokens)
-                                </span>
-                                <span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 11px;">
-                                    <i class="fa-solid fa-database"></i> SQLite Chunk Cache
-                                </span>
-                                <button id="yt-promote-supabase-btn" class="btn btn-outline btn-xs" style="font-size: 11px; padding: 4px 10px; display: inline-flex; align-items: center; gap: 5px;" title="Promote local SQLite chunk embeddings and transcripts to Supabase pgvector">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i> Promote Cache to Supabase
+                                <div class="yti-mode-toggle">
+                                    <button class="yti-mode-btn active" id="yt-mode-classic-btn">
+                                        <i class="fa-solid fa-waveform-lines"></i> Embedding Pipeline
+                                    </button>
+                                    <button class="yti-mode-btn" id="yt-mode-agent-btn">
+                                        <i class="fa-solid fa-robot"></i> External Agent Ingest
+                                    </button>
+                                </div>
+                                <button id="yt-promote-supabase-btn" class="btn btn-outline btn-xs" style="font-size: 11px; padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px;" title="Promote local SQLite chunk embeddings and transcripts to Supabase pgvector">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Promote Cache
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 1. Chapter Taxonomy Selector Card -->
+                    <!-- 1. Chapter Taxonomy Selector Card (Shared by both pipelines) -->
                     <div class="card glass-card">
                         <div class="card-header" style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
                             <h3><i class="fa-solid fa-sitemap"></i> Target Chapter Taxonomy (Known Syllabus Topics)</h3>
@@ -1305,97 +1310,268 @@
                         </div>
                     </div>
 
-                    <!-- 2. Video Input Card (Stage 0) -->
-                    <div class="card glass-card">
-                        <div class="card-header" style="margin-bottom: 14px;">
-                            <h3><i class="fa-solid fa-link"></i> YouTube Lecture URL or Video ID</h3>
-                        </div>
-
-                        <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
-                            <div style="flex: 1; min-width: 280px; position: relative;">
-                                <input 
-                                    type="text" 
-                                    id="yt-url-input" 
-                                    placeholder="Paste YouTube URL (e.g. https://www.youtube.com/watch?v=... or youtu.be/... or 11-char ID)" 
-                                    style="width: 100%; padding: 12px 40px 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 14px;"
-                                >
-                                <button id="yt-clear-input-btn" title="Clear input" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; display: none; padding: 4px;">
-                                    <i class="fa-solid fa-xmark"></i>
+                    <!-- ========================================================= -->
+                    <!-- NEW PIPELINE: AGENT VIDEO INGESTION PANEL -->
+                    <!-- ========================================================= -->
+                    <div id="yti-panel" style="display: none; flex-direction: column; gap: 20px;">
+                        
+                        <!-- Step 1 Prompt Display Card -->
+                        <div class="card glass-card">
+                            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <h3><i class="fa-solid fa-terminal" style="color: #A855F7;"></i> Step 1: External Agent Prompt</h3>
+                                <button class="btn btn-outline btn-sm" id="yti-copy-prompt-btn" style="font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
+                                    <i class="fa-regular fa-copy"></i> <span>Copy Prompt</span>
                                 </button>
                             </div>
-                            <button class="btn btn-primary" id="yt-fetch-btn" style="min-width: 180px; font-weight: 600; padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                                <i class="fa-solid fa-cloud-arrow-down" id="yt-fetch-icon"></i>
-                                <span id="yt-fetch-text">Fetch Transcript</span>
-                            </button>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                                Copy and paste this prompt into your video-watching AI agent (Gemini 1.5 Pro, Claude, etc.) along with the YouTube video URL, then paste the agent's output below.
+                            </p>
+                            <pre id="yti-prompt-box" class="yti-prompt-pre">Loading agent prompt...</pre>
                         </div>
 
-                        <!-- Quick Samples / Helpers -->
-                        <div style="display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap;">
-                            <span style="font-size: 12px; color: var(--text-muted);">Quick Test Samples:</span>
-                            <button class="btn btn-outline btn-xs yt-sample-btn" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ" style="font-size: 11px; padding: 3px 8px;">
-                                Test Video (Rick Astley)
-                            </button>
-                            <button class="btn btn-outline btn-xs yt-sample-btn" data-url="https://www.youtube.com/watch?v=kqtD5dpn9C8" style="font-size: 11px; padding: 3px 8px;">
-                                Python Lecture (Mosh)
-                            </button>
-                            <button class="btn btn-outline btn-xs" id="yt-paste-clipboard-btn" style="font-size: 11px; padding: 3px 8px; margin-left: auto;">
-                                <i class="fa-solid fa-paste"></i> Paste Clipboard
-                            </button>
+                        <!-- Step 2 Video URL & Metadata Card -->
+                        <div class="card glass-card">
+                            <div class="card-header" style="margin-bottom: 12px;">
+                                <h3><i class="fa-solid fa-link" style="color: #38BDF8;"></i> Step 2: YouTube Video Link &amp; Metadata</h3>
+                            </div>
+                            <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
+                                <div style="flex: 1; min-width: 280px; position: relative;">
+                                    <input 
+                                        type="text" 
+                                        id="yti-url-input" 
+                                        placeholder="Paste YouTube lecture URL (e.g. https://www.youtube.com/watch?v=...)" 
+                                        style="width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 14px;"
+                                    >
+                                </div>
+                                <button class="btn btn-primary" id="yti-fetch-meta-btn" style="min-width: 180px; font-weight: 600; padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <span>Fetch Metadata</span>
+                                </button>
+                            </div>
+
+                            <!-- Metadata Preview Card -->
+                            <div id="yti-meta-card" style="display: none; margin-top: 16px;">
+                                <div class="yti-meta-grid">
+                                    <div class="yti-meta-item">
+                                        <span class="yti-meta-label">Title</span>
+                                        <span class="yti-meta-val" id="yti-meta-title">—</span>
+                                    </div>
+                                    <div class="yti-meta-item">
+                                        <span class="yti-meta-label">Channel / Creator</span>
+                                        <span class="yti-meta-val" id="yti-meta-author">—</span>
+                                    </div>
+                                    <div class="yti-meta-item">
+                                        <span class="yti-meta-label">Duration</span>
+                                        <span class="yti-meta-val" id="yti-meta-duration">—</span>
+                                    </div>
+                                    <div class="yti-meta-item">
+                                        <span class="yti-meta-label">Educator / Teacher</span>
+                                        <span class="yti-meta-val" id="yti-meta-teacher">—</span>
+                                    </div>
+                                </div>
+                                <div id="yti-creator-confirm-box" style="display: none; margin-top: 10px; padding: 10px 14px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: var(--radius-sm); font-size: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                    <span id="yti-creator-confirm-text">Plausible creator match found: <b>...</b></span>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button class="btn btn-primary btn-xs" id="yti-confirm-creator-btn">Confirm Match</button>
+                                        <button class="btn btn-outline btn-xs" id="yti-dismiss-creator-btn">Skip / New</button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+
+                        <!-- Step 3 Raw Agent Output Paste Box -->
+                        <div class="card glass-card">
+                            <div class="card-header" style="margin-bottom: 12px;">
+                                <h3><i class="fa-solid fa-file-code" style="color: #10B981;"></i> Step 3: Raw Agent Breakdown Output</h3>
+                            </div>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                                Paste the AI video agent's output below in any format (JSON, Markdown, or raw text). Our Meta LLM normalizer will convert it to the strict schema.
+                            </p>
+                            <textarea 
+                                id="yti-raw-output" 
+                                placeholder="Paste raw agent breakdown here..." 
+                                style="width: 100%; min-height: 240px; font-family: var(--font-mono, monospace); font-size: 12px; line-height: 1.5; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); resize: vertical;"
+                            ></textarea>
+                            <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
+                                <button class="btn btn-primary" id="yti-normalize-btn" style="padding: 10px 24px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span>Normalize &amp; Validate Breakdown</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 & 5 Validation & Gap Handling Card -->
+                        <div id="yti-validation-card" class="card glass-card" style="display: none;">
+                            <div class="card-header" style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                                <h3><i class="fa-solid fa-shield-halved"></i> Step 4 &amp; 5: Coverage Validation</h3>
+                                <span id="yti-validation-status-badge" class="pill" style="font-size: 12px;">Checking...</span>
+                            </div>
+
+                            <!-- Valid Coverage Banner -->
+                            <div id="yti-valid-banner" style="display: none; padding: 16px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-sm); color: #10B981;">
+                                <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px;">
+                                    <i class="fa-solid fa-circle-check" style="font-size: 20px;"></i>
+                                    <span>Coverage Verified — 100% Contiguous with Zero Gaps!</span>
+                                </div>
+                                <p style="margin: 6px 0 0 30px; font-size: 12px; color: var(--text-muted);">
+                                    All topics and inner concept/practice segments seamlessly tile from 00:00:00 to the video end. Ready for topic matching.
+                                </p>
+                            </div>
+
+                            <!-- Invalid Coverage & Gaps Box -->
+                            <div id="yti-invalid-banner" style="display: none;">
+                                <div style="padding: 12px 16px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-sm); color: #F87171; margin-bottom: 14px;">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <b>Validation Failed:</b> The video breakdown has missing coverage windows or timestamp gaps.
+                                </div>
+                                <div id="yti-gaps-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+                                    <!-- Populated with gap prompt cards -->
+                                </div>
+
+                                <!-- Gap Fill Input & Merge -->
+                                <div style="background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px;">
+                                    <h4 style="margin: 0 0 8px 0; font-size: 13px; font-weight: 600;">Paste Agent's Gap Response:</h4>
+                                    <textarea 
+                                        id="yti-gap-fill-input" 
+                                        placeholder="Paste agent response to the gap prompt here..." 
+                                        style="width: 100%; min-height: 100px; font-family: var(--font-mono, monospace); font-size: 12px; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main);"
+                                    ></textarea>
+                                    <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+                                        <button class="btn btn-primary btn-sm" id="yti-merge-gaps-btn" style="display: inline-flex; align-items: center; gap: 6px;">
+                                            <i class="fa-solid fa-code-merge"></i>
+                                            <span>Merge Gap &amp; Re-validate</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Normalized JSON Preview details -->
+                            <details style="margin-top: 14px;">
+                                <summary style="font-size: 12px; color: var(--text-muted); cursor: pointer; user-select: none;">
+                                    <i class="fa-solid fa-code"></i> View Normalized JSON Structure (<span id="yti-normalized-topics-count">0</span> topics)
+                                </summary>
+                                <pre id="yti-normalized-json-pre" class="yti-prompt-pre" style="margin-top: 8px; max-height: 200px;"></pre>
+                            </details>
+                        </div>
+
+                        <!-- Step 6 & 7 Topic Matching & Staging Card -->
+                        <div id="yti-staging-card" class="card glass-card" style="display: none;">
+                            <div class="card-header" style="margin-bottom: 14px;">
+                                <h3><i class="fa-solid fa-graduation-cap" style="color: #F59E0B;"></i> Step 6 &amp; 7: Curriculum Topic Matching &amp; Staging</h3>
+                            </div>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                                Each validated video topic will be matched to the syllabus taxonomy using Meta LLM, with an LLM-optimized key concepts summary synthesized for downstream question recommendation.
+                            </p>
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <label for="yti-model-select" style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 0;">Matching Model:</label>
+                                    <select id="yti-model-select" class="form-select form-select-sm" style="padding: 6px 12px; font-size: 12px; border-radius: var(--radius-sm); background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color);">
+                                        <option value="muse-spark-1.2-contributor" selected>Meta Muse Spark 1.2 [Reasoning / Recommended]</option>
+                                        <option value="muse-spark-1.3-contributor">Meta Muse Spark 1.3 [Reasoning]</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" id="yti-stage-btn" style="padding: 10px 24px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #6366F1, #8B5CF6);">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Match Topics &amp; Stage for Review</span>
+                                </button>
+                            </div>
+                            <div id="yti-staging-results" style="display: none; margin-top: 16px;">
+                                <!-- Populated after staging -->
+                            </div>
+                        </div>
+
                     </div>
+                    <!-- END OF AGENT INGESTION PANEL -->
+
+                    <!-- ========================================================= -->
+                    <!-- CLASSIC PIPELINE: TRANSCRIPT LOCALIZATION -->
+                    <!-- ========================================================= -->
+                    <div id="yt-classic-panel" style="display: flex; flex-direction: column; gap: 20px;">
+
+                        <!-- 2. Video Input Card (Stage 0) -->
+                        <div class="card glass-card">
+                            <div class="card-header" style="margin-bottom: 14px;">
+                                <h3><i class="fa-solid fa-link"></i> YouTube Lecture URL or Video ID</h3>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
+                                <div style="flex: 1; min-width: 280px; position: relative;">
+                                    <input 
+                                        type="text" 
+                                        id="yt-url-input" 
+                                        placeholder="Paste YouTube URL (e.g. https://www.youtube.com/watch?v=... or youtu.be/... or 11-char ID)" 
+                                        style="width: 100%; padding: 12px 40px 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 14px;"
+                                    >
+                                    <button id="yt-clear-input-btn" title="Clear input" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; display: none; padding: 4px;">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                                <button class="btn btn-primary" id="yt-fetch-btn" style="min-width: 180px; font-weight: 600; padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fa-solid fa-cloud-arrow-down" id="yt-fetch-icon"></i>
+                                    <span id="yt-fetch-text">Fetch Transcript</span>
+                                </button>
+                            </div>
+
+                            <!-- Quick Samples / Helpers -->
+                            <div style="display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap;">
+                                <span style="font-size: 12px; color: var(--text-muted);">Quick Test Samples:</span>
+                                <button class="btn btn-outline btn-xs yt-sample-btn" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ" style="font-size: 11px; padding: 3px 8px;">
+                                    Test Video (Rick Astley)
+                                </button>
+                                <button class="btn btn-outline btn-xs yt-sample-btn" data-url="https://www.youtube.com/watch?v=kqtD5dpn9C8" style="font-size: 11px; padding: 3px 8px;">
+                                    Python Lecture (Mosh)
+                                </button>
+                                <button class="btn btn-outline btn-xs" id="yt-paste-clipboard-btn" style="font-size: 11px; padding: 3px 8px; margin-left: auto;">
+                                    <i class="fa-solid fa-paste"></i> Paste Clipboard
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- END OF CLASSIC PANEL -->
 
                     <!-- Loading State Banner -->
                     <div id="yt-loading-banner" style="display: none; background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.35); border-radius: var(--radius-md); padding: 20px; text-align: center; color: #A5B4FC;">
                         <i class="fa-solid fa-spinner fa-spin" id="yt-loading-spinner" style="font-size: 24px; margin-bottom: 8px; color: var(--primary);"></i>
                         <p id="yt-loading-text" style="margin: 0; font-size: 14px; font-weight: 500;">Fetching timestamped captions from YouTube...</p>
-                        <p id="yt-loading-subtext" style="margin: 4px 0 0 0; font-size: 12px; color: var(--text-muted);">This usually takes 1–3 seconds</p>
+                        <p id="yt-loading-subtext" style="margin: 4px 0 0 0; font-size: 12px; color: var(--text-muted);">Checking English, Hindi, and Indian English auto-captions</p>
                     </div>
 
-                    <!-- Error Alert Banner -->
-                    <div id="yt-error-banner" style="display: none; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: var(--radius-md); padding: 16px 20px; color: #FCA5A5;">
+                    <!-- Error State Banner -->
+                    <div id="yt-error-banner" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: var(--radius-md); padding: 18px 20px; color: #FCA5A5;">
                         <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px; color: #EF4444; margin-top: 2px;"></i>
+                            <i class="fa-solid fa-circle-exclamation" style="font-size: 20px; color: #EF4444; margin-top: 2px;"></i>
                             <div style="flex: 1;">
-                                <h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #F87171;">Action Failed</h4>
-                                <p id="yt-error-message" style="margin: 0 0 8px 0; font-size: 13px; color: #FCA5A5;"></p>
-                                <div style="font-size: 12px; color: var(--text-muted);">
-                                    <strong>Troubleshooting tips:</strong>
-                                    <ul style="margin: 4px 0 0 18px; padding: 0;">
-                                        <li>Ensure a chapter with syllabus topics is selected in the taxonomy picker above</li>
-                                        <li>Ensure the YouTube video has captions enabled</li>
-                                        <li>Verify your Gemini API key is valid</li>
-                                    </ul>
-                                </div>
+                                <h4 id="yt-error-title" style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #F87171;">Caption Fetch Error</h4>
+                                <p id="yt-error-msg" style="margin: 0; font-size: 13px; color: #CBD5E1;"></p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 3. Layer 1 Topic Localization Control Panel (Shown when transcript is ready) -->
-                    <div id="yt-localization-panel" class="card glass-card" style="display: none; background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(6, 182, 212, 0.05)); border: 1px solid rgba(99, 102, 241, 0.3);">
-                        <div class="card-header" style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <!-- 3. Layer 1 Localization & Hysteresis Control Panel -->
+                    <div id="yt-localization-panel" class="card glass-card" style="display: none; border: 1px solid rgba(99, 102, 241, 0.3);">
+                        <div class="card-header" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                             <div>
-                                <h3 style="margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px;">
-                                    <i class="fa-solid fa-crosshairs" style="color: var(--primary);"></i>
-                                    Layer 1: Embedding Topic Localization &amp; Hysteresis
+                                <h3 style="display: flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-sliders" style="color: var(--primary);"></i>
+                                    Layer 1 Topic Localization Controls
                                 </h3>
-                                <p style="font-size: 12px; color: var(--text-muted); margin: 3px 0 0 0;">
-                                    Chunk &rarr; Embed (gemini-embedding-2) &rarr; Cosine Score &rarr; Hysteresis Sweep &rarr; Recursive Zoom-in
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">
+                                    Configures sliding window duration and hysteresis dual-threshold margins.
                                 </p>
                             </div>
-                            <span class="pill" style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #10B981;">
-                                <i class="fa-solid fa-check-double"></i> Stage 0 Ready
-                            </span>
+                            <button class="btn btn-primary" id="yt-localize-btn" style="font-weight: 600; padding: 10px 22px; display: inline-flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-bullseye"></i>
+                                <span>Localize Topics (Layer 1)</span>
+                            </button>
                         </div>
 
-                        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px;">
+                        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label for="yt-chunk-size-sel" style="display: flex; justify-content: space-between;">
-                                    <span>Chunk Window</span>
-                                    <span style="font-size: 10px; color: var(--text-muted);">5–8 min optimal</span>
-                                </label>
+                                <label for="yt-chunk-size-sel">Window Size (Chunk Duration)</label>
                                 <select id="yt-chunk-size-sel">
                                     <option value="300">5 minutes (300s)</option>
-                                    <option value="360" selected>6 minutes (360s) [Default]</option>
+                                    <option value="360" selected>6 minutes (360s) — Recommended</option>
                                     <option value="480">8 minutes (480s)</option>
                                     <option value="600">10 minutes (600s)</option>
                                     <option value="900">15 minutes (900s)</option>
@@ -1403,94 +1579,63 @@
                             </div>
 
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label for="yt-high-threshold" style="display: flex; justify-content: space-between;">
-                                    <span>High Threshold (Seed)</span>
-                                    <span id="yt-high-val" style="color: var(--primary); font-weight: 600;">0.55</span>
-                                </label>
-                                <input type="range" id="yt-high-threshold" min="0.40" max="0.80" step="0.01" value="0.55" style="width: 100%; accent-color: var(--primary);">
+                                <label>Seed Threshold (High): <b id="yt-high-val" style="color: #10B981;">0.55</b></label>
+                                <input type="range" id="yt-high-threshold" min="0.40" max="0.80" step="0.01" value="0.55" style="width: 100%;">
                             </div>
 
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label for="yt-low-threshold" style="display: flex; justify-content: space-between;">
-                                    <span>Low Threshold (Hysteresis)</span>
-                                    <span id="yt-low-val" style="color: var(--secondary); font-weight: 600;">0.45</span>
-                                </label>
-                                <input type="range" id="yt-low-threshold" min="0.30" max="0.60" step="0.01" value="0.45" style="width: 100%; accent-color: var(--secondary);">
+                                <label>Boundary Threshold (Low): <b id="yt-low-val" style="color: #06B6D4;">0.45</b></label>
+                                <input type="range" id="yt-low-threshold" min="0.30" max="0.60" step="0.01" value="0.45" style="width: 100%;">
                             </div>
 
                             <div class="form-group" style="margin-bottom: 0;">
                                 <label for="yt-boundary-model">Boundary Precision LLM</label>
                                 <select id="yt-boundary-model">
-                                    <option value="muse-spark-1.2-contributor" selected>Meta Muse Spark 1.2 [Default]</option>
-                                    <option value="muse-spark-1.3-contributor">Meta Muse Spark 1.3</option>
+                                    <option value="muse-spark-1.2-contributor" selected>Muse Spark 1.2 (Default)</option>
+                                    <option value="muse-spark-1.3-contributor">Muse Spark 1.3</option>
                                     <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite</option>
                                     <option value="deepseek-chat">DeepSeek V3</option>
                                 </select>
                             </div>
                         </div>
-
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 14px;">
-                            <div style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
-                                <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i>
-                                <span id="yt-taxonomy-status-hint">Please select a chapter above to enable topic localization.</span>
-                            </div>
-                            <button class="btn btn-primary" id="yt-localize-btn" disabled style="min-width: 240px; font-weight: 600; padding: 10px 22px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                                <i class="fa-solid fa-play" id="yt-localize-icon"></i>
-                                <span id="yt-localize-text">Localize Topics (Layer 1)</span>
-                            </button>
-                        </div>
                     </div>
 
                     <!-- 4. Localized Topics Results Card -->
                     <div id="yt-localized-results-card" class="card glass-card" style="display: none; padding: 0; overflow: hidden;">
-                        
-                        <!-- Summary Stats Header -->
-                        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                                <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 12px; padding: 4px 10px;">
-                                    <i class="fa-solid fa-bullseye"></i> <span id="yt-stat-detected-topics">0</span> / <span id="yt-stat-total-topics">0</span> Topics Localized
+                        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                                <span class="badge" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    <i class="fa-solid fa-list-check"></i> <span id="yt-stat-detected-topics">0</span> Topics Localized
                                 </span>
-                                <span id="yt-noncontiguous-badge" class="badge" style="display: none; background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 12px; padding: 4px 10px;">
-                                    <i class="fa-solid fa-repeat"></i> <span id="yt-stat-noncontiguous">0</span> Non-Contiguous
+                                <span class="badge" style="background: rgba(6, 182, 212, 0.15); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    <i class="fa-solid fa-arrows-split-up-and-left"></i> <span id="yt-stat-noncontiguous">0</span> Non-Contiguous
                                 </span>
-                                <span id="yt-unmatched-badge" class="badge" style="display: none; background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 12px; padding: 4px 10px;">
-                                    <i class="fa-solid fa-triangle-exclamation"></i> <span id="yt-stat-unmatched">0</span> Unmatched Stretch(es)
+                                <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> <span id="yt-stat-unmatched">0</span> Unmatched
                                 </span>
                             </div>
-
-                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                                <button class="btn btn-sm" id="yt-localize-subtopics-btn" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3);" title="Runs Layer 2 subtopic localization inside every detected topic window">
-                                    <i class="fa-solid fa-magnifying-glass-chart" id="yt-localize-subtopics-icon"></i> <span id="yt-localize-subtopics-text">Localize Subtopics (Layer 2)</span>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <button class="btn btn-primary btn-sm" id="yt-localize-subtopics-btn" title="Drill down into subtopic segments for all detected topic windows" style="font-weight: 600;">
+                                    <i class="fa-solid fa-layer-group"></i> Localize Subtopics (Layer 2)
                                 </button>
-                                <button class="btn btn-outline btn-sm" id="yt-copy-topics-btn">
+                                <button class="btn btn-outline btn-sm" id="yt-copy-topics-btn" title="Copy localized topic list to clipboard">
                                     <i class="fa-regular fa-copy"></i> Copy Summary
                                 </button>
-                                <button class="btn btn-outline btn-sm" id="yt-export-topics-json-btn">
+                                <button class="btn btn-outline btn-sm" id="yt-export-topics-json-btn" title="Export topics JSON">
                                     <i class="fa-solid fa-download"></i> Export JSON
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Unmatched Stretches Alert Container (if any) -->
-                        <div id="yt-unmatched-stretches-container" style="display: none; padding: 14px 20px; background: rgba(239, 68, 68, 0.08); border-bottom: 1px solid rgba(239, 68, 68, 0.25);">
-                            <div style="font-size: 13px; font-weight: 600; color: #F87171; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                                <i class="fa-solid fa-triangle-exclamation"></i>
-                                <span>Unmatched Video Stretches (&ge; 2 min) — Possible Topics Not In Current Taxonomy</span>
-                            </div>
-                            <div id="yt-unmatched-stretches-list" style="display: flex; flex-direction: column; gap: 8px;">
-                                <!-- Dynamically populated unmatched stretch items -->
-                            </div>
-                        </div>
-
-                        <!-- Localized Topics List -->
                         <div style="padding: 20px;">
-                            <div id="yt-localized-topics-list" style="display: flex; flex-direction: column; gap: 12px;">
-                                <!-- Dynamically populated topic cards -->
+                            <div id="yt-unmatched-stretches-container" style="display: none; margin-bottom: 16px;">
+                                <div id="yt-unmatched-stretches-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
                             </div>
+                            <div id="yt-localized-topics-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
                         </div>
                     </div>
 
-                    <!-- 4b. Review Queue Card (persisted Layer 1 / Layer 2 proposals + confident windows) -->
+                    <!-- 4b. Review Queue Card (persisted Layer 1 / Layer 2 proposals + confident windows + agent ingest candidates) -->
                     <div id="yt-review-queue-card" class="card glass-card" style="display: none; padding: 0; overflow: hidden;">
                         <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
@@ -1518,7 +1663,61 @@
                                 </button>
                             </div>
                         </div>
-                        <div style="padding: 20px;">
+
+                        <!-- Step 8: Bulk Actions Toolbar & Confidence Filter -->
+                        <div style="padding: 14px 20px 0 20px;">
+                            <div class="rq-bulk-bar">
+                                <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                                    <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; user-select: none; margin: 0;">
+                                        <input type="checkbox" id="yt-rq-select-all-cb" class="rq-checkbox">
+                                        <span>Select All</span>
+                                    </label>
+                                    <div style="display: flex; align-items: center; gap: 6px;">
+                                        <label for="yt-rq-conf-filter" style="font-size: 12px; color: var(--text-muted); margin: 0;">Confidence:</label>
+                                        <select id="yt-rq-conf-filter" style="font-size: 12px; padding: 4px 8px; border-radius: var(--radius-sm); background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color);">
+                                            <option value="all">All Confidences</option>
+                                            <option value="0.9">High (≥ 90%)</option>
+                                            <option value="0.8">Medium-High (≥ 80%)</option>
+                                            <option value="0.7">Acceptable (≥ 70%)</option>
+                                            <option value="low">Low (&lt; 70%)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <button class="btn btn-success btn-sm" id="yt-rq-bulk-approve-btn" disabled style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+                                        <i class="fa-solid fa-check-double"></i>
+                                        <span>Approve Selected (<span id="yt-rq-selected-count">0</span>)</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" id="yt-rq-bulk-reject-btn" disabled style="display: inline-flex; align-items: center; gap: 6px; color: #EF4444; border-color: rgba(239, 68, 68, 0.4);">
+                                        <i class="fa-solid fa-trash"></i>
+                                        <span>Reject Selected</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Batch Question Generation Bar (for multi-selected topics) -->
+                            <div id="yt-rq-batch-gen-bar" style="margin-top: 10px; padding: 12px 16px; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                                <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px; flex-wrap: wrap;">
+                                    <div style="display: flex; align-items: center; gap: 6px; color: #C084FC; font-size: 12px; font-weight: 600;">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        <span>Batch Generation:</span>
+                                    </div>
+                                    <input type="text" id="yt-rq-batch-textbook-url" class="form-input form-input-sm" placeholder="Textbook / Reference URL (applies to all selected topics)" style="flex: 1; min-width: 200px; font-size: 11px; background: rgba(0,0,0,0.3);" />
+                                    <div style="display: flex; align-items: center; gap: 6px;">
+                                        <label for="yt-rq-batch-total-questions" style="font-size: 11px; color: var(--text-muted); margin: 0; white-space: nowrap;">Total Questions:</label>
+                                        <input type="number" id="yt-rq-batch-total-questions" class="form-input form-input-sm" value="100" min="5" max="500" style="width: 75px; font-size: 12px; padding: 3px 6px; text-align: center; background: rgba(0,0,0,0.3);" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary btn-sm" id="yt-rq-batch-generate-btn" disabled style="background: linear-gradient(135deg, #6366F1, #8B5CF6); font-size: 12px; font-weight: 600; padding: 6px 14px; border: none; box-shadow: 0 2px 6px rgba(99,102,241,0.35); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        <span>Generate Questions (<span id="yt-rq-gen-selected-count">0</span> topics)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 10px 20px 20px 20px;">
                             <div id="yt-review-queue-list" style="display: flex; flex-direction: column; gap: 12px;">
                                 <!-- Dynamically populated review queue item cards -->
                             </div>

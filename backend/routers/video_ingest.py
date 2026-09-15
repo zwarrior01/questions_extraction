@@ -1,0 +1,227 @@
+
+
+"""
+Router for YouTube Agent Ingest Flow.
+
+Provides endpoints for:
+- Retrieving the external video agent prompt
+- Fetching oEmbed metadata, duration, teacher name, creator matching
+- Normalizing arbitrary agent outputs into structured JSON
+- Deterministic coverage validation
+- Gap prompt generation & merging
+- Topic matching to curriculum taxonomy & staging into subtopic_match_candidates
+"""
+
+from typing import List, Dict, Any, Optional
+from fastapi import APIRouter, HTTPException, Query, Body
+from pydantic import BaseModel, Field
+
+from backend.services.supabase_service import get_topics, get_supabase_client
+from backend.services.video_ingest_service import (
+    get_ingest_prompt,
+    fetch_video_metadata,
+    normalize_agent_output,
+    validate_coverage,
+    generate_gap_prompts,
+    merge_gap_fills,
+    match_topics_to_curriculum,
+    reconcile_unmatched_segments,
+    stage_for_review,
+    extract_video_id,
+)
+
+router = APIRouter(prefix="/api/youtube/agent-ingest", tags=["YouTube Agent Ingest"])
+
+
+# =========================================================================
+# PYDANTIC REQUEST / RESPONSE MODELS
+# =========================================================================
+
+class MetadataRequest(BaseModel):
+    youtube_url: str = Field(..., description="Full YouTube video URL or 11-char ID")
+
+
+class NormalizeRequest(BaseModel):
+    raw_agent_output: str = Field(..., description="Raw text, markdown, or JSON from video agent")
+
+
+class ValidateRequest(BaseModel):
+    normalized_json: Dict[str, Any] = Field(..., description="Normalized video breakdown JSON")
+
+
+class MergeGapsRequest(BaseModel):
+    normalized_json: Dict[str, Any] = Field(..., description="Current normalized breakdown JSON")
+    gap_responses: List[Any] = Field(..., description="List of raw or parsed gap response objects")
+
+
+class MatchAndStageRequest(BaseModel):
+    validated_json: Dict[str, Any] = Field(..., description="Validated video breakdown JSON")
+    chapter_id: str = Field(..., description="Supabase chapter UUID")
+    youtube_url: str = Field(..., description="YouTube video URL")
+    title: Optional[str] = Field(None, description="Video title")
+    creator_id: Optional[str] = Field(None, description="Content creator UUID if matched")
+    model_name: Optional[str] = Field("muse-spark-1.2-contributor", description="Meta LLM model for topic matching")
+
+
+# =========================================================================
+# ENDPOINTS
+# =========================================================================
+
+@router.get("/prompt")
+def get_prompt():
+    """
+    Returns the video-watching agent prompt text live from prompt/youtube_prompt.md.txt.
+    """
+    try:
+        text = get_ingest_prompt()
+        return {"status": "success", "prompt_text": text}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to read agent prompt: {str(e)}")
+
+
+@router.post("/metadata")
+def get_metadata(req: MetadataRequest):
+    """
+    Fetches video title, channel name via oEmbed, checks public Data API duration,
+    extracts teacher name, and checks against content_creators table.
+    """
+    try:
+        metadata = fetch_video_metadata(req.youtube_url)
+        return {"status": "success", "data": metadata}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch video metadata: {str(e)}")
+
+
+@router.post("/normalize")
+def normalize_output(req: NormalizeRequest):
+    """
+    Normalizes arbitrary agent output into standardized JSON schema using Meta LLM.
+    """
+    try:
+        normalized = normalize_agent_output(req.raw_agent_output)
+        return {"status": "success", "data": normalized}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Normalization failed: {str(e)}")
+
+
+@router.post("/validate")
+def validate_output(req: ValidateRequest):
+    """
+    Deterministically validates video coverage (zero gaps, contiguous topics and segments).
+    Generates copy-able gap prompts if validation fails.
+    """
+    try:
+        validation = validate_coverage(req.normalized_json)
+        gap_prompts = []
+        if not validation["valid"]:
+            gap_prompts = generate_gap_prompts(validation)
+        return {
+            "status": "success",
+            "data": {
+                "valid": validation["valid"],
+                "gaps": validation["gaps"],
+                "gap_prompts": gap_prompts,
+            }
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Validation failed: {str(e)}")
+
+
+@router.post("/merge-gaps")
+def merge_gaps(req: MergeGapsRequest):
+    """
+    Merges user-pasted gap fills into the normalized JSON by timestamp position,
+    and re-runs deterministic validation.
+    """
+    try:
+        merged = merge_gap_fills(req.normalized_json, req.gap_responses)
+        validation = validate_coverage(merged)
+        gap_prompts = []
+        if not validation["valid"]:
+            gap_prompts = generate_gap_prompts(validation)
+
+        return {
+            "status": "success",
+            "data": {
+                "normalized_json": merged,
+                "valid": validation["valid"],
+                "gaps": validation["gaps"],
+                "gap_prompts": gap_prompts,
+            }
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to merge gaps: {str(e)}")
+
+
+@router.post("/match-and-stage")
+def match_and_stage(req: MatchAndStageRequest):
+    """
+    Matches validated topics against curriculum topics for the chapter using Meta LLM,
+    generates key concepts summary, and stages the candidates in subtopic_match_candidates.
+    """
+    try:
+        # Pre-check: Duplicate Staging Guard before incurring LLM API token costs
+        from backend.services.video_ingest_service import extract_video_id
+        from backend.services.supabase_service import get_supabase_client
+        
+        v_id = extract_video_id(req.youtube_url)
+        sb = get_supabase_client()
+        vr_check = sb.table("video_resources").select("id").eq("youtube_video_id", v_id).limit(1).execute()
+        if vr_check.data:
+            existing_vr_id = vr_check.data[0]["id"]
+            pending_res = sb.table("subtopic_match_candidates")\
+                .select("id")\
+                .eq("source_video_id", existing_vr_id)\
+                .eq("status", "pending")\
+                .execute()
+            pending_cnt = len(pending_res.data or [])
+            if pending_cnt > 0:
+                raise HTTPException(
+                    status_code=409,
+                    detail=f"This video already has {pending_cnt} pending item{'s' if pending_cnt != 1 else ''} awaiting review in the review queue. Resolve those first (approve or reject) before staging again."
+                )
+
+        # 1. Fetch syllabus topics for this chapter from Supabase
+        db_topics = get_topics(req.chapter_id)
+        if not db_topics:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No curriculum topics found in database for chapter '{req.chapter_id}'."
+            )
+
+        # 2. Run Step 6 Topic Matching LLM calls with selected model
+        topic_matches = match_topics_to_curriculum(
+            validated_json=req.validated_json,
+            db_topics=db_topics,
+            model_name=req.model_name or "muse-spark-1.2-contributor",
+        )
+
+        # 2.5. Reconcile unmatched segments: Rule A absorption + Rule B new-topic gate.
+        # Runs strictly after matching finishes, over its finalized results only -- does not
+        # re-open or affect the guard/retry logic inside match_topics_to_curriculum.
+        topic_matches = reconcile_unmatched_segments(topic_matches, db_topics)
+
+        # 3. Run Step 7 Staging into subtopic_match_candidates
+        staged_result = stage_for_review(
+            youtube_url=req.youtube_url,
+            chapter_id=req.chapter_id,
+            validated_json=req.validated_json,
+            topic_matches=topic_matches,
+            title=req.title,
+            creator_id=req.creator_id,
+        )
+
+        return {
+            "status": "success",
+            "data": staged_result,
+        }
+    except HTTPException:
+        raise
+    except ValueError as ve:
+        raise HTTPException(status_code=409, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Topic matching and staging failed: {str(e)}")

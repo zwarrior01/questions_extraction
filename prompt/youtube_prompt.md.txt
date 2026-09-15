@@ -1,0 +1,42 @@
+Watch this full lecture video and break it into chronological segments
+based on genuine topic changes — not fixed time intervals.
+
+Respond with ONLY a JSON array, no markdown, no headers, no preamble.
+Each item must have exactly these fields:
+
+[
+  {
+    "topic_label": "string",
+    "start_timestamp": "HH:MM:SS",
+    "end_timestamp": "HH:MM:SS",
+    "concept_summary": "2-3 sentences: what this topic covers and how it connects to the broader lecture",
+    "is_prerequisite": true or false,
+    "segments": [
+      {
+        "label": "string",
+        "type": "concept" or "practice_questions",
+        "question_types": ["array of strings describing question types/sources discussed, e.g. 'JEE Advanced PYQ - pulley constraint', 'MCQ - spring cutting'; empty array if type is concept"],
+        "start_timestamp": "HH:MM:SS",
+        "end_timestamp": "HH:MM:SS"
+      }
+    ]
+  }
+]
+
+CRITICAL — coverage rules, check these before responding:
+1. Topics together must cover the ENTIRE video with zero gaps: each
+   topic's end_timestamp must exactly equal the next topic's
+   start_timestamp. The first topic starts at 00:00:00.
+2. Within each topic, "segments" must cover that topic's ENTIRE span
+   with zero gaps: each segment's end_timestamp must exactly equal the
+   next segment's start_timestamp, the first segment's start must equal
+   the topic's start, and the last segment's end must equal the topic's
+   end.
+3. Every stretch of the video belongs somewhere. If it's teaching a
+   concept, mark it "concept". If it's solving problems, PYQs, or
+   worked examples, mark it "practice_questions" and describe what
+   kinds of questions in question_types. Never skip a stretch because
+   it doesn't fit neatly — classify it as one or the other.
+
+Timestamps must be absolute positions in the full video, not relative
+to any topic's start.

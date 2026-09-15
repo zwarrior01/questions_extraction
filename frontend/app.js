@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGenerationStudio();
     initTaxonomyModal();
     initReviewFilterEvents();
+    initSidebarToggle();
     initHeaderBatchPoller();
     loadManualReviewQueue();
     initYouTubeIngestion();
@@ -135,6 +136,14 @@ function initNavigation() {
         targetBtn.classList.add('active');
         const targetContent = document.getElementById(targetTab);
         if (targetContent) targetContent.classList.add('active');
+        // Sidebar collapse is only ever meaningful on the Review & Format tab -- leaving that
+        // tab (by any route: manual nav click, or one of the several programmatic tab
+        // switches elsewhere that all funnel through this same function) always restores it,
+        // so no other tab is ever left with a collapsed sidebar behind the user's back.
+        if (targetTab !== 'review-tab') {
+            document.querySelector('.sidebar')?.classList.remove('rq-sidebar-collapsed');
+            updateSidebarToggleLabel(false);
+        }
         if (titles[targetTab]) {
             pageTitle.textContent = titles[targetTab].title;
             pageSubtitle.textContent = titles[targetTab].subtitle;
@@ -169,6 +178,27 @@ function initNavigation() {
     if (window.location.hash) {
         handleHashRoute();
     }
+}
+
+// ================================================
+// SIDEBAR COLLAPSE (Review & Format tab only)
+// ================================================
+function updateSidebarToggleLabel(isCollapsed) {
+    const icon = document.getElementById('rq-sidebar-toggle-icon');
+    const label = document.getElementById('rq-sidebar-toggle-label');
+    if (icon) icon.className = isCollapsed ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
+    if (label) label.textContent = isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar';
+}
+
+function initSidebarToggle() {
+    const btn = document.getElementById('rq-sidebar-toggle-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        const sidebar = document.querySelector('.sidebar');
+        if (!sidebar) return;
+        const isNowCollapsed = sidebar.classList.toggle('rq-sidebar-collapsed');
+        updateSidebarToggleLabel(isNowCollapsed);
+    });
 }
 
 // ================================================
@@ -2009,7 +2039,22 @@ function updateSelectedFailedCount() {
 
 function createQuestionCardHTML(q, idx, isDbCard = false) {
     const card = document.createElement('div');
-    card.className = 'mcq-card';
+
+    // Review & Format gets its own dedicated class names (rq-*) for every element whose
+    // layout/spacing this function controls, so the redesign below can never affect the
+    // Database Explorer tab's cards, which keep rendering the original mcq-* classes and
+    // CSS completely untouched.
+    const CARD_CLS = isDbCard ? 'mcq-card' : 'rq-card';
+    const HEADER_CLS = isDbCard ? 'mcq-header' : 'rq-card-header';
+    const ACTIONS_CLS = isDbCard ? 'mcq-actions' : 'rq-card-actions';
+    const BADGE_CLS = isDbCard ? 'q-badge' : 'rq-question-badge';
+    const STEM_CLS = isDbCard ? 'q-stem' : 'rq-question-stem';
+    const OPTIONS_LIST_CLS = isDbCard ? 'options-list' : 'rq-options-list';
+    const OPTION_ITEM_CLS = isDbCard ? 'option-item' : 'rq-option-item';
+    const OPT_LABEL_CLS = isDbCard ? 'opt-label' : 'rq-opt-label';
+    const OPT_TEXT_CLS = isDbCard ? 'opt-text' : 'rq-opt-text';
+
+    card.className = CARD_CLS;
 
     const typeLabels = { mcq:'MCQ', tof:'True/False', mtf:'Match Following', theory:'Theory/Subjective', subjective:'Subjective' };
     const qTypeStr = (q.question_type || 'mcq').toLowerCase();
@@ -2022,8 +2067,11 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     const needsReview = vdata.needs_human_review === true || vdata.needs_human_review === 'true';
     const isFailed = q.verified === false || q.verified === 'false';
     const isInBatch = Boolean(q.verification_batch_id);
+    const isPromoted = vdata.promoted_to_production === true || vdata.promoted_to_production === 'true';
 
-    if (isVerified) {
+    if (isPromoted) {
+        verificationBadgeHTML = `<span class="pill" style="background: rgba(217, 119, 6, 0.15); color: #D97706; border: 1px solid rgba(217, 119, 6, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-rocket"></i> Promoted to Production</span>`;
+    } else if (isVerified) {
         verificationBadgeHTML = `<span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-circle-check"></i> Verified Valid</span>`;
     } else if (needsReview) {
         verificationBadgeHTML = `<span class="pill" style="background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 10px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;"><i class="fa-solid fa-triangle-exclamation"></i> Needs Human Review</span>`;
@@ -2095,12 +2143,12 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
 
     let optionsHTML = '';
     if (q.options && q.options.length > 0) {
-        optionsHTML = '<div class="options-list">';
+        optionsHTML = `<div class="${OPTIONS_LIST_CLS}">`;
         q.options.forEach(opt => {
             const isCorrect = q.answer_key && opt.label && q.answer_key.trim().toUpperCase() === opt.label.trim().toUpperCase();
-            optionsHTML += `<div class="option-item ${isCorrect ? 'correct' : ''}">
-                <span class="opt-label">${opt.label || ''}</span>
-                <span class="opt-text">${escapeHTML(opt.text || '')}</span>
+            optionsHTML += `<div class="${OPTION_ITEM_CLS} ${isCorrect ? 'correct' : ''}">
+                <span class="${OPT_LABEL_CLS}">${opt.label || ''}</span>
+                <span class="${OPT_TEXT_CLS}">${escapeHTML(opt.text || '')}</span>
             </div>`;
         });
         optionsHTML += '</div>';
@@ -2176,25 +2224,46 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         }
     }
 
-    card.innerHTML = `
-        <div class="mcq-header">
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap: wrap;">
-                ${checkboxHTML}
-                <div class="q-badge">Question ${q.question_number || (idx+1)}</div>
-                ${typeBadge}
-                ${verificationBadgeHTML}
-                ${boundaryBadgeHTML}
-                ${exportBadgeHTML}
-            </div>
-            ${keyHTML}
-            <div class="mcq-actions">${actionsHTML}</div>
+    const headerInnerHTML = `
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap: wrap;">
+            ${checkboxHTML}
+            <div class="${BADGE_CLS}">Question ${q.question_number || (idx+1)}</div>
+            ${typeBadge}
+            ${verificationBadgeHTML}
+            ${boundaryBadgeHTML}
+            ${exportBadgeHTML}
         </div>
+        ${keyHTML}
+        <div class="${ACTIONS_CLS}">${actionsHTML}</div>
+        ${!isDbCard ? '<i class="fa-solid fa-chevron-down rq-chevron"></i>' : ''}
+    `;
+
+    const bodyInnerHTML = `
         ${verificationBannerHTML}
-        <div class="q-stem">${escapeHTML(q.question_text)}</div>
+        <div class="${STEM_CLS}">${escapeHTML(q.question_text)}</div>
         ${figureHTML}${optionsHTML}${explanationHTML}
         ${verificationHistoryHTML}
         ${exportErrorHTML}
     `;
+
+    // Review & Format tab: collapsed-by-default <details>/<summary> card with its own
+    // dedicated rq-* classes (redesigned layout, doesn't affect Database Explorer's mcq-*
+    // cards below, which keep the original always-expanded plain-div layout).
+    card.innerHTML = isDbCard
+        ? `<div class="${HEADER_CLS}">${headerInnerHTML}</div>${bodyInnerHTML}`
+        : `<details class="rq-details">
+               <summary class="${HEADER_CLS}">${headerInnerHTML}</summary>
+               <div class="rq-card-body">${bodyInnerHTML}</div>
+           </details>`;
+
+    if (!isDbCard) {
+        // Clicking the checkbox or any header action button must not also toggle the
+        // <details> open/closed state -- both live inside <summary>, whose native click
+        // handling would otherwise treat any click on them as "toggle the disclosure."
+        card.querySelectorAll(`summary.${HEADER_CLS} input, summary.${HEADER_CLS} button`).forEach(el => {
+            el.addEventListener('click', (e) => e.stopPropagation());
+        });
+    }
 
     if (!isDbCard) {
         const cb = card.querySelector('.q-select-checkbox');
@@ -6514,7 +6583,447 @@ function initYouTubeIngestion() {
     }
 
     // ================================================
-    // REVIEW QUEUE: persisted Layer 1 / Layer 2 proposals + confident windows
+    // AGENT INGESTION PIPELINE (NEW FLOW)
+    // ================================================
+    const modeClassicBtn = document.getElementById('yt-mode-classic-btn');
+    const modeAgentBtn = document.getElementById('yt-mode-agent-btn');
+    const classicPanel = document.getElementById('yt-classic-panel');
+    const agentPanel = document.getElementById('yti-panel');
+
+    // Step 1 Prompt Elements
+    const ytiPromptBox = document.getElementById('yti-prompt-box');
+    const ytiCopyPromptBtn = document.getElementById('yti-copy-prompt-btn');
+
+    // Step 2 Metadata Elements
+    const ytiUrlInput = document.getElementById('yti-url-input');
+    const ytiFetchMetaBtn = document.getElementById('yti-fetch-meta-btn');
+    const ytiMetaCard = document.getElementById('yti-meta-card');
+    const ytiMetaTitle = document.getElementById('yti-meta-title');
+    const ytiMetaAuthor = document.getElementById('yti-meta-author');
+    const ytiMetaDuration = document.getElementById('yti-meta-duration');
+    const ytiMetaTeacher = document.getElementById('yti-meta-teacher');
+    const ytiCreatorConfirmBox = document.getElementById('yti-creator-confirm-box');
+    const ytiCreatorConfirmText = document.getElementById('yti-creator-confirm-text');
+    const ytiConfirmCreatorBtn = document.getElementById('yti-confirm-creator-btn');
+    const ytiDismissCreatorBtn = document.getElementById('yti-dismiss-creator-btn');
+
+    // Step 3 Normalization Elements
+    const ytiRawOutput = document.getElementById('yti-raw-output');
+    const ytiNormalizeBtn = document.getElementById('yti-normalize-btn');
+
+    // Step 4 & 5 Validation Elements
+    const ytiValidationCard = document.getElementById('yti-validation-card');
+    const ytiValidationBadge = document.getElementById('yti-validation-status-badge');
+    const ytiValidBanner = document.getElementById('yti-valid-banner');
+    const ytiInvalidBanner = document.getElementById('yti-invalid-banner');
+    const ytiGapsList = document.getElementById('yti-gaps-list');
+    const ytiGapFillInput = document.getElementById('yti-gap-fill-input');
+    const ytiMergeGapsBtn = document.getElementById('yti-merge-gaps-btn');
+    const ytiNormalizedJsonPre = document.getElementById('yti-normalized-json-pre');
+    const ytiNormalizedTopicsCount = document.getElementById('yti-normalized-topics-count');
+
+    // Step 6 & 7 Staging Elements
+    const ytiStagingCard = document.getElementById('yti-staging-card');
+    const ytiStageBtn = document.getElementById('yti-stage-btn');
+    const ytiStagingResults = document.getElementById('yti-staging-results');
+
+    // Agent Ingest State
+    let currentAgentPromptText = '';
+    let currentIngestMetadata = null;
+    let currentIngestCreatorId = null;
+    let currentNormalizedBreakdown = null;
+
+    // Mode switching
+    modeClassicBtn?.addEventListener('click', () => {
+        modeClassicBtn.classList.add('active');
+        modeAgentBtn.classList.remove('active');
+        if (classicPanel) classicPanel.style.display = 'flex';
+        if (agentPanel) agentPanel.style.display = 'none';
+    });
+
+    modeAgentBtn?.addEventListener('click', () => {
+        modeAgentBtn.classList.add('active');
+        modeClassicBtn.classList.remove('active');
+        if (classicPanel) classicPanel.style.display = 'none';
+        if (agentPanel) agentPanel.style.display = 'flex';
+        if (!currentAgentPromptText) {
+            loadAgentPrompt();
+        }
+    });
+
+    // Step 1: Prompt loading & copying
+    async function loadAgentPrompt() {
+        if (!ytiPromptBox) return;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/prompt`);
+            const data = await res.json();
+            if (res.ok && data.prompt_text) {
+                currentAgentPromptText = data.prompt_text;
+                ytiPromptBox.textContent = currentAgentPromptText;
+            } else {
+                ytiPromptBox.textContent = 'Could not load prompt from backend.';
+            }
+        } catch (err) {
+            console.error('Failed to load agent prompt:', err);
+            ytiPromptBox.textContent = 'Error loading agent prompt: ' + err.message;
+        }
+    }
+
+    ytiCopyPromptBtn?.addEventListener('click', () => {
+        if (!currentAgentPromptText) return;
+        navigator.clipboard.writeText(currentAgentPromptText).then(() => {
+            const origHtml = ytiCopyPromptBtn.innerHTML;
+            ytiCopyPromptBtn.innerHTML = '<i class="fa-solid fa-check" style="color: #10B981;"></i> Copied!';
+            setTimeout(() => { ytiCopyPromptBtn.innerHTML = origHtml; }, 2000);
+        }).catch(err => {
+            console.error('Copy prompt failed:', err);
+            showToast('Failed to copy prompt to clipboard.', 'warning');
+        });
+    });
+
+    // Step 2: Fetch metadata
+    ytiFetchMetaBtn?.addEventListener('click', async () => {
+        const url = ytiUrlInput?.value?.trim();
+        if (!url) {
+            showToast('Please enter a YouTube video URL first.', 'warning');
+            ytiUrlInput?.focus();
+            return;
+        }
+
+        const origHtml = ytiFetchMetaBtn.innerHTML;
+        ytiFetchMetaBtn.disabled = true;
+        ytiFetchMetaBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Fetching...';
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/metadata`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ youtube_url: url })
+            });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.detail || 'Failed to fetch video metadata.');
+
+            currentIngestMetadata = json.data;
+            if (ytiMetaCard) ytiMetaCard.style.display = 'block';
+            if (ytiMetaTitle) ytiMetaTitle.textContent = currentIngestMetadata.title || '(No title available)';
+            if (ytiMetaAuthor) ytiMetaAuthor.textContent = currentIngestMetadata.author_name || '(Unknown author)';
+            if (ytiMetaDuration) {
+                if (currentIngestMetadata.duration) {
+                    ytiMetaDuration.textContent = `${currentIngestMetadata.duration} (via Data API)`;
+                } else {
+                    ytiMetaDuration.textContent = 'Self-reported in breakdown';
+                }
+            }
+            if (ytiMetaTeacher) ytiMetaTeacher.textContent = currentIngestMetadata.teacher_name || 'None detected';
+
+            // Check content creator match
+            const creatorMatch = currentIngestMetadata.creator_match || {};
+            if (creatorMatch.exact_match) {
+                currentIngestCreatorId = creatorMatch.exact_match.id;
+                if (ytiCreatorConfirmBox) ytiCreatorConfirmBox.style.display = 'none';
+            } else if (creatorMatch.fuzzy_candidates && creatorMatch.fuzzy_candidates.length > 0) {
+                const candidate = creatorMatch.fuzzy_candidates[0];
+                currentIngestCreatorId = null;
+                if (ytiCreatorConfirmText) {
+                    ytiCreatorConfirmText.innerHTML = `Plausible creator match found: <b>${escapeHtml(candidate.channel_name)}</b>. Link video to this creator?`;
+                }
+                if (ytiCreatorConfirmBox) ytiCreatorConfirmBox.style.display = 'flex';
+                ytiConfirmCreatorBtn.onclick = () => {
+                    currentIngestCreatorId = candidate.id;
+                    ytiCreatorConfirmBox.style.display = 'none';
+                    showToast(`Linked to content creator: ${candidate.channel_name}`, 'success');
+                };
+                ytiDismissCreatorBtn.onclick = () => {
+                    currentIngestCreatorId = null;
+                    ytiCreatorConfirmBox.style.display = 'none';
+                };
+            } else {
+                currentIngestCreatorId = null;
+                if (ytiCreatorConfirmBox) ytiCreatorConfirmBox.style.display = 'none';
+            }
+
+            showToast('Video metadata fetched successfully.', 'success');
+        } catch (err) {
+            console.error('Metadata fetch error:', err);
+            showToast(err.message, 'error');
+        } finally {
+            ytiFetchMetaBtn.disabled = false;
+            ytiFetchMetaBtn.innerHTML = origHtml;
+        }
+    });
+
+    // Step 3: Normalize
+    ytiNormalizeBtn?.addEventListener('click', async () => {
+        const rawText = ytiRawOutput?.value?.trim();
+        if (!rawText) {
+            showToast('Please paste the video agent raw breakdown first.', 'warning');
+            ytiRawOutput?.focus();
+            return;
+        }
+
+        const origHtml = ytiNormalizeBtn.innerHTML;
+        ytiNormalizeBtn.disabled = true;
+        ytiNormalizeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Normalizing &amp; Validating...';
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/normalize`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ raw_agent_output: rawText })
+            });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.detail || 'Normalization failed.');
+
+            currentNormalizedBreakdown = json.data;
+            showToast('Breakdown normalized successfully.', 'success');
+            await runCoverageValidation(currentNormalizedBreakdown);
+        } catch (err) {
+            console.error('Normalization error:', err);
+            showToast(err.message, 'error');
+        } finally {
+            ytiNormalizeBtn.disabled = false;
+            ytiNormalizeBtn.innerHTML = origHtml;
+        }
+    });
+
+    // Step 4: Coverage validation
+    async function runCoverageValidation(normalizedData) {
+        if (!normalizedData) return;
+        if (ytiValidationCard) ytiValidationCard.style.display = 'block';
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/validate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ normalized_json: normalizedData })
+            });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.detail || 'Validation failed.');
+
+            const valData = json.data;
+            renderValidationState(valData, normalizedData);
+        } catch (err) {
+            console.error('Validation check error:', err);
+            showToast(err.message, 'error');
+        }
+    }
+
+    function renderValidationState(valData, normalizedData) {
+        if (ytiNormalizedJsonPre) {
+            ytiNormalizedJsonPre.textContent = JSON.stringify(normalizedData, null, 2);
+        }
+        if (ytiNormalizedTopicsCount) {
+            ytiNormalizedTopicsCount.textContent = (normalizedData.topics || []).length;
+        }
+
+        if (valData.valid) {
+            if (ytiValidBanner) ytiValidBanner.style.display = 'block';
+            if (ytiInvalidBanner) ytiInvalidBanner.style.display = 'none';
+            if (ytiValidationBadge) {
+                ytiValidationBadge.className = 'pill';
+                ytiValidationBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+                ytiValidationBadge.style.color = '#10B981';
+                ytiValidationBadge.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+                ytiValidationBadge.textContent = '✓ 100% Valid Coverage';
+            }
+            if (ytiStagingCard) {
+                ytiStagingCard.style.display = 'block';
+                ytiStagingCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        } else {
+            if (ytiValidBanner) ytiValidBanner.style.display = 'none';
+            if (ytiInvalidBanner) ytiInvalidBanner.style.display = 'block';
+            if (ytiValidationBadge) {
+                ytiValidationBadge.className = 'pill';
+                ytiValidationBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+                ytiValidationBadge.style.color = '#F87171';
+                ytiValidationBadge.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                ytiValidationBadge.textContent = `⚠ ${valData.gaps.length} Gap(s) Found`;
+            }
+            if (ytiStagingCard) ytiStagingCard.style.display = 'none';
+
+            // Render gaps list
+            if (ytiGapsList) {
+                ytiGapsList.innerHTML = '';
+                (valData.gap_prompts || []).forEach((gp, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'yti-gap-card';
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span style="font-size: 12px; font-weight: 700; color: #F87171;">
+                                Gap #${idx + 1}: [${escapeHtml(gp.missing_start)} &rarr; ${escapeHtml(gp.missing_end)}]
+                            </span>
+                            <button class="btn btn-outline btn-xs copy-gap-prompt-btn" style="font-size: 11px;">
+                                <i class="fa-regular fa-copy"></i> Copy Prompt
+                            </button>
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-muted);">${escapeHtml(gp.context)}</div>
+                        <pre class="yti-gap-prompt-pre">${escapeHtml(gp.prompt_text)}</pre>
+                    `;
+                    card.querySelector('.copy-gap-prompt-btn')?.addEventListener('click', (e) => {
+                        const btn = e.currentTarget;
+                        navigator.clipboard.writeText(gp.prompt_text).then(() => {
+                            btn.innerHTML = '<i class="fa-solid fa-check" style="color: #10B981;"></i> Copied!';
+                            setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Prompt'; }, 2000);
+                        });
+                    });
+                    ytiGapsList.appendChild(card);
+                });
+            }
+        }
+    }
+
+    // Step 5: Merge gaps
+    ytiMergeGapsBtn?.addEventListener('click', async () => {
+        const gapText = ytiGapFillInput?.value?.trim();
+        if (!gapText) {
+            showToast('Please paste the agent response for the missing gap window.', 'warning');
+            ytiGapFillInput?.focus();
+            return;
+        }
+
+        const origHtml = ytiMergeGapsBtn.innerHTML;
+        ytiMergeGapsBtn.disabled = true;
+        ytiMergeGapsBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Merging...';
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/merge-gaps`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    normalized_json: currentNormalizedBreakdown,
+                    gap_responses: [gapText]
+                })
+            });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.detail || 'Failed to merge gaps.');
+
+            currentNormalizedBreakdown = json.data.normalized_json;
+            renderValidationState(json.data, currentNormalizedBreakdown);
+
+            if (json.data.valid) {
+                showToast('Gaps resolved! All windows covered seamlessly.', 'success');
+                if (ytiGapFillInput) ytiGapFillInput.value = '';
+            } else {
+                showToast(`Merged fill. ${json.data.gaps.length} remaining gap(s) to resolve.`, 'info');
+            }
+        } catch (err) {
+            console.error('Gap merge error:', err);
+            showToast(err.message, 'error');
+        } finally {
+            ytiMergeGapsBtn.disabled = false;
+            ytiMergeGapsBtn.innerHTML = origHtml;
+        }
+    });
+
+    // Step 6 & 7: Match topics & Stage
+    ytiStageBtn?.addEventListener('click', async () => {
+        const chapterId = chapterSel?.value;
+        if (!chapterId) {
+            showToast('Please select a Chapter in the taxonomy selector above.', 'warning');
+            chapterSel?.focus();
+            return;
+        }
+
+        const ytUrl = ytiUrlInput?.value?.trim() || (currentIngestMetadata ? currentIngestMetadata.youtube_url : '');
+        if (!ytUrl) {
+            showToast('Please enter the YouTube video URL.', 'warning');
+            ytiUrlInput?.focus();
+            return;
+        }
+
+        if (!currentNormalizedBreakdown) {
+            showToast('Please normalize and validate the breakdown first.', 'warning');
+            return;
+        }
+
+        const origHtml = ytiStageBtn.innerHTML;
+        ytiStageBtn.disabled = true;
+        ytiStageBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Matching Topics &amp; Staging...';
+
+        try {
+            const modelName = document.getElementById('yti-model-select')?.value || 'muse-spark-1.2-contributor';
+            const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/match-and-stage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    validated_json: currentNormalizedBreakdown,
+                    chapter_id: chapterId,
+                    youtube_url: ytUrl,
+                    title: currentIngestMetadata?.title || '',
+                    creator_id: currentIngestCreatorId,
+                    model_name: modelName,
+                })
+            });
+            const json = await res.json();
+            if (!res.ok) {
+                const errorMsg = json.detail || json.message || 'Topic matching and staging failed.';
+                if (res.status === 409) {
+                    showToast(errorMsg, 'warning', 7000);
+                    if (ytiStagingResults) {
+                        ytiStagingResults.style.display = 'block';
+                        ytiStagingResults.innerHTML = `
+                            <div style="padding: 14px 18px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: var(--radius-sm); margin-bottom: 12px;">
+                                <h4 style="margin: 0 0 6px 0; color: #F59E0B; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Staging Prevented (Pending Items Exist)
+                                </h4>
+                                <p style="margin: 0; font-size: 13px; color: var(--text-main);">${escapeHtml(errorMsg)}</p>
+                            </div>
+                        `;
+                    }
+                    loadReviewQueue();
+                    if (reviewQueueCard) {
+                        reviewQueueCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    return;
+                }
+                throw new Error(errorMsg);
+            }
+
+            const stageData = json.data;
+            showToast(`Successfully staged ${stageData.staged_count} topic candidates for review!`, 'success');
+
+            // Render staging result summary
+            if (ytiStagingResults) {
+                ytiStagingResults.style.display = 'block';
+                let matchesHtml = (stageData.topic_matches || []).map(m => {
+                    const confPct = ((m.confidence || 0) * 100).toFixed(0);
+                    return `
+                        <div style="padding: 10px 14px; background: rgba(0,0,0,0.18); border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <b>${escapeHtml(m.topic_label)}</b>
+                                <span class="pill" style="font-size: 11px; background: rgba(99,102,241,0.15); color: #818CF8;">${confPct}% match</span>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-muted);">${escapeHtml(m.key_concepts_summary || m.concept_summary || '')}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                ytiStagingResults.innerHTML = `
+                    <div style="padding: 14px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); margin-bottom: 12px;">
+                        <h4 style="margin: 0 0 6px 0; color: #10B981;"><i class="fa-solid fa-circle-check"></i> Staged ${stageData.staged_count} Topics</h4>
+                        <p style="margin: 0; font-size: 12px; color: var(--text-muted);">The topics have been placed in the Review Queue. Scroll down to review and approve them individually or in bulk.</p>
+                    </div>
+                    ${matchesHtml}
+                `;
+            }
+
+            // Load Review Queue and scroll to it
+            loadReviewQueue();
+            if (reviewQueueCard) {
+                reviewQueueCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        } catch (err) {
+            console.error('Staging error:', err);
+            showToast(err.message, 'error');
+        } finally {
+            ytiStageBtn.disabled = false;
+            ytiStageBtn.innerHTML = origHtml;
+        }
+    });
+
+    // ================================================
+    // REVIEW QUEUE: persisted Layer 1 / Layer 2 proposals + confident windows + agent ingest candidates
     // ================================================
     const reviewQueueCard = document.getElementById('yt-review-queue-card');
     const reviewQueueCount = document.getElementById('yt-review-queue-count');
@@ -6523,7 +7032,23 @@ function initYouTubeIngestion() {
     const reviewQueueRefreshBtn = document.getElementById('yt-review-queue-refresh-btn');
     const reviewFilterBtns = document.querySelectorAll('[data-yt-review-status]');
 
+    // Bulk action elements
+    const rqSelectAllCb = document.getElementById('yt-rq-select-all-cb');
+    const rqConfFilterSel = document.getElementById('yt-rq-conf-filter');
+    const rqBulkApproveBtn = document.getElementById('yt-rq-bulk-approve-btn');
+    const rqBulkRejectBtn = document.getElementById('yt-rq-bulk-reject-btn');
+    const rqSelectedCountSpan = document.getElementById('yt-rq-selected-count');
+
+    // Batch Generation elements
+    const rqBatchGenBar = document.getElementById('yt-rq-batch-gen-bar');
+    const rqBatchTextbookUrlInput = document.getElementById('yt-rq-batch-textbook-url');
+    const rqBatchTotalQuestionsInput = document.getElementById('yt-rq-batch-total-questions');
+    const rqBatchGenerateBtn = document.getElementById('yt-rq-batch-generate-btn');
+    const rqGenSelectedCountSpan = document.getElementById('yt-rq-gen-selected-count');
+
     let currentReviewQueueStatus = 'pending';
+    let currentReviewQueueItems = [];
+    const selectedReviewQueueIds = new Set();
 
     function formatSecs(s) {
         s = Math.max(0, Math.round(s || 0));
@@ -6540,16 +7065,195 @@ function initYouTubeIngestion() {
             reviewFilterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentReviewQueueStatus = btn.getAttribute('data-yt-review-status');
+            selectedReviewQueueIds.clear();
+            updateBulkButtonsState();
             loadReviewQueue();
         });
     });
 
-    reviewQueueRefreshBtn?.addEventListener('click', loadReviewQueue);
+    reviewQueueRefreshBtn?.addEventListener('click', () => {
+        selectedReviewQueueIds.clear();
+        updateBulkButtonsState();
+        loadReviewQueue();
+    });
+
+    // Confidence filter change
+    rqConfFilterSel?.addEventListener('change', () => {
+        applyConfidenceFilter();
+    });
+
+    function applyConfidenceFilter() {
+        const threshold = rqConfFilterSel?.value || 'all';
+        const cards = document.querySelectorAll('#yt-review-queue-list .rq-item-card');
+        cards.forEach(card => {
+            const conf = parseFloat(card.getAttribute('data-confidence') || '0');
+            let show = true;
+            if (threshold === '0.9') show = conf >= 0.90;
+            else if (threshold === '0.8') show = conf >= 0.80;
+            else if (threshold === '0.7') show = conf >= 0.70;
+            else if (threshold === 'low') show = conf < 0.70;
+            card.style.display = show ? 'block' : 'none';
+        });
+        updateSelectAllState();
+    }
+
+    // Select all checkbox
+    rqSelectAllCb?.addEventListener('change', (e) => {
+        const isChecked = e.target.checked;
+        const visibleCheckboxes = document.querySelectorAll('#yt-review-queue-list .rq-item-card:not([style*="display: none"]) .yt-rq-card-cb');
+        visibleCheckboxes.forEach(cb => {
+            cb.checked = isChecked;
+            const itemId = cb.getAttribute('data-item-id');
+            if (isChecked) selectedReviewQueueIds.add(itemId);
+            else selectedReviewQueueIds.delete(itemId);
+        });
+        updateBulkButtonsState();
+    });
+
+    function updateSelectAllState() {
+        const visibleCheckboxes = document.querySelectorAll('#yt-review-queue-list .rq-item-card:not([style*="display: none"]) .yt-rq-card-cb');
+        if (!visibleCheckboxes.length) {
+            if (rqSelectAllCb) rqSelectAllCb.checked = false;
+            return;
+        }
+        let allChecked = true;
+        visibleCheckboxes.forEach(cb => {
+            if (!cb.checked) allChecked = false;
+        });
+        if (rqSelectAllCb) rqSelectAllCb.checked = allChecked;
+    }
+
+    function updateBulkButtonsState() {
+        const count = selectedReviewQueueIds.size;
+        if (rqSelectedCountSpan) rqSelectedCountSpan.textContent = count;
+        if (rqGenSelectedCountSpan) rqGenSelectedCountSpan.textContent = count;
+
+        const isPending = currentReviewQueueStatus === 'pending';
+        const isApproved = currentReviewQueueStatus === 'approved';
+
+        if (rqBulkApproveBtn) rqBulkApproveBtn.disabled = (!isPending || count === 0);
+        if (rqBulkRejectBtn) rqBulkRejectBtn.disabled = (!isPending || count === 0);
+        if (rqBatchGenerateBtn) rqBatchGenerateBtn.disabled = (!isApproved || count === 0);
+
+        if (rqBatchGenBar) {
+            rqBatchGenBar.style.display = isApproved ? 'flex' : 'none';
+        }
+
+        updateSelectAllState();
+    }
+
+    // Bulk Approve
+    rqBulkApproveBtn?.addEventListener('click', async () => {
+        const ids = Array.from(selectedReviewQueueIds);
+        if (!ids.length) return;
+
+        const origHtml = rqBulkApproveBtn.innerHTML;
+        rqBulkApproveBtn.disabled = true;
+        rqBulkApproveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Approving...';
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/review-queue/bulk-decide`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ item_ids: ids, decision: 'approve' })
+            });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.detail || 'Bulk approve failed.');
+
+            const summary = json.data;
+            showToast(`Approved ${summary.success_count} item(s). ${summary.error_count ? `(${summary.error_count} errors)` : ''}`, 'success');
+            selectedReviewQueueIds.clear();
+            updateBulkButtonsState();
+            loadReviewQueue();
+        } catch (err) {
+            console.error('Bulk approve error:', err);
+            showToast(err.message, 'error');
+        } finally {
+            rqBulkApproveBtn.disabled = false;
+            rqBulkApproveBtn.innerHTML = origHtml;
+        }
+    });
+
+    // Bulk Reject
+    rqBulkRejectBtn?.addEventListener('click', async () => {
+        const ids = Array.from(selectedReviewQueueIds);
+        if (!ids.length) return;
+
+        const origHtml = rqBulkRejectBtn.innerHTML;
+        rqBulkRejectBtn.disabled = true;
+        rqBulkRejectBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Rejecting...';
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/review-queue/bulk-decide`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ item_ids: ids, decision: 'reject' })
+            });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.detail || 'Bulk reject failed.');
+
+            const summary = json.data;
+            showToast(`Rejected ${summary.success_count} item(s).`, 'info');
+            selectedReviewQueueIds.clear();
+            updateBulkButtonsState();
+            loadReviewQueue();
+        } catch (err) {
+            console.error('Bulk reject error:', err);
+            showToast(err.message, 'error');
+        } finally {
+            rqBulkRejectBtn.disabled = false;
+            rqBulkRejectBtn.innerHTML = origHtml;
+        }
+    });
+
+    // Batch Generate Questions (Approved topics)
+    rqBatchGenerateBtn?.addEventListener('click', async () => {
+        const ids = Array.from(selectedReviewQueueIds);
+        if (!ids.length) {
+            showToast('Please select at least one approved topic for batch generation.', 'warning');
+            return;
+        }
+
+        const textbookUrl = rqBatchTextbookUrlInput ? rqBatchTextbookUrlInput.value.trim() : '';
+        const totalQuestions = parseInt(rqBatchTotalQuestionsInput ? rqBatchTotalQuestionsInput.value : '100', 10) || 100;
+        const modelSelect = document.getElementById('yti-model-select');
+        const modelName = modelSelect ? modelSelect.value : 'muse-spark-1.2-contributor';
+
+        const origHtml = rqBatchGenerateBtn.innerHTML;
+        rqBatchGenerateBtn.disabled = true;
+        rqBatchGenerateBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating Questions...';
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/youtube/review-queue/batch-generate-questions`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    item_ids: ids,
+                    textbook_url: textbookUrl || null,
+                    total_questions: totalQuestions,
+                    model_name: modelName
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Batch question generation failed.');
+
+            showToast(`Batch Complete: Generated & staged ${data.total_generated || 0} questions across ${data.topics_processed || 0} topics! Check Generation tab.`, 'success', 9000);
+            selectedReviewQueueIds.clear();
+            updateBulkButtonsState();
+            loadReviewQueue();
+        } catch (err) {
+            console.error('Batch question generation error:', err);
+            showToast(`Batch generation failed: ${err.message}`, 'error');
+        } finally {
+            rqBatchGenerateBtn.disabled = false;
+            rqBatchGenerateBtn.innerHTML = origHtml;
+        }
+    });
 
     async function loadReviewQueue() {
-        const videoId = currentYouTubeTranscript?.video_id;
+        const videoId = currentYouTubeTranscript?.video_id || currentIngestMetadata?.video_id;
         const chapterId = chapterSel?.value;
-        if (!videoId || !chapterId) {
+        if (!chapterId) {
             if (reviewQueueCard) reviewQueueCard.style.display = 'none';
             return;
         }
@@ -6559,11 +7263,14 @@ function initYouTubeIngestion() {
         if (reviewQueueEmpty) reviewQueueEmpty.style.display = 'none';
 
         try {
-            const params = new URLSearchParams({ video_id: videoId, chapter_id: chapterId, status: currentReviewQueueStatus });
+            const params = new URLSearchParams({ chapter_id: chapterId, status: currentReviewQueueStatus });
+            if (videoId) params.append('video_id', videoId);
+
             const res = await fetch(`${API_BASE_URL}/api/youtube/review-queue?${params.toString()}`);
             const data = await res.json();
             if (!res.ok) throw new Error(data.detail || 'Failed to load review queue.');
-            renderReviewQueue(data.items || []);
+            currentReviewQueueItems = data.items || [];
+            renderReviewQueue(currentReviewQueueItems);
         } catch (err) {
             console.error('Review queue load error:', err);
             if (reviewQueueList) reviewQueueList.innerHTML = `<div style="text-align:center; padding: 20px; color: #EF4444;">Failed to load review queue: ${escapeHtml(err.message)}</div>`;
@@ -6577,6 +7284,7 @@ function initYouTubeIngestion() {
 
         if (!items.length) {
             if (reviewQueueEmpty) reviewQueueEmpty.style.display = 'block';
+            updateBulkButtonsState();
             return;
         }
         if (reviewQueueEmpty) reviewQueueEmpty.style.display = 'none';
@@ -6584,34 +7292,148 @@ function initYouTubeIngestion() {
         items.forEach(item => {
             reviewQueueList.appendChild(buildReviewQueueCard(item));
         });
+
+        applyConfidenceFilter();
+        updateBulkButtonsState();
     }
 
     function buildReviewQueueCard(item) {
         const card = document.createElement('div');
         const isPending = item.status === 'pending';
         const isProposal = item.kind === 'proposal';
-        card.className = 'card glass-card';
-        card.style.cssText = `padding: 14px 16px; border-left: 3px solid ${item.low_confidence ? '#F59E0B' : (isProposal ? '#818CF8' : '#10B981')};`;
+        const isAgentIngest = item.kind === 'agent_ingest';
+        const isNewTopicCandidate = isAgentIngest && item.proposed_action === 'new_topic_candidate';
+        const confidenceVal = item.confidence != null ? item.confidence : 0;
+
+        card.className = 'card glass-card rq-item-card' + (isAgentIngest ? ' agent-ingest-card' : '');
+        card.setAttribute('data-confidence', confidenceVal);
+        card.setAttribute('data-item-id', item.id);
+
+        let borderLeftColor = '#10B981';
+        if (item.low_confidence) borderLeftColor = '#F59E0B';
+        else if (isAgentIngest) borderLeftColor = '#C084FC';
+        else if (isProposal) borderLeftColor = '#818CF8';
+
+        card.style.cssText = `padding: 14px 16px; border-left: 3px solid ${borderLeftColor}; margin-bottom: 0;`;
 
         const entityLabel = item.entity_type === 'topic' ? 'Topic' : 'Subtopic';
-        // Prominent, always-shown level badge — the one signal every card must carry regardless
-        // of kind, so a reviewer can tell topic vs subtopic apart without reading the full card.
-        const levelBadge = item.entity_type === 'topic'
-            ? `<span class="pill" style="background: rgba(56, 189, 248, 0.18); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 3px 9px;"><i class="fa-solid fa-bookmark"></i> TOPIC</span>`
-            : `<span class="pill" style="background: rgba(217, 70, 239, 0.18); color: #E879F9; border: 1px solid rgba(217, 70, 239, 0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 3px 9px;"><i class="fa-solid fa-layer-group"></i> SUBTOPIC</span>`;
-        const kindBadge = isProposal
-            ? `<span class="pill" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-circle-question"></i> Proposal (${item.proposed_action === 'merge_existing' ? 'Likely Match' : 'New'})</span>`
-            : `<span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-bullseye"></i> Confident Match</span>`;
+
+        // Badges
+        let levelBadge = '';
+        if (isAgentIngest) {
+            levelBadge = `<span class="pill" style="background: rgba(168, 85, 247, 0.18); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 3px 9px;"><i class="fa-solid fa-robot"></i> AGENT INGEST TOPIC</span>`;
+        } else if (item.entity_type === 'topic') {
+            levelBadge = `<span class="pill" style="background: rgba(56, 189, 248, 0.18); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 3px 9px;"><i class="fa-solid fa-bookmark"></i> TOPIC</span>`;
+        } else {
+            levelBadge = `<span class="pill" style="background: rgba(217, 70, 239, 0.18); color: #E879F9; border: 1px solid rgba(217, 70, 239, 0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 3px 9px;"><i class="fa-solid fa-layer-group"></i> SUBTOPIC</span>`;
+        }
+
+        let kindBadge = '';
+        if (isNewTopicCandidate) {
+            kindBadge = `<span class="pill" style="background: rgba(192, 132, 252, 0.18); color: #C084FC; border: 1px solid rgba(192,132,252,0.4); font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-lightbulb"></i> New Topic Candidate</span>`;
+        } else if (isAgentIngest) {
+            kindBadge = `<span class="pill" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-bullseye"></i> Topic Match</span>`;
+        } else if (isProposal) {
+            kindBadge = `<span class="pill" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-circle-question"></i> Proposal (${item.proposed_action === 'merge_existing' ? 'Likely Match' : 'New'})</span>`;
+        } else {
+            kindBadge = `<span class="pill" style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-bullseye"></i> Confident Match</span>`;
+        }
+
         const lowConfBadge = item.low_confidence
             ? `<span class="pill" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B; font-size: 10px; padding: 2px 7px;"><i class="fa-solid fa-triangle-exclamation"></i> Low Confidence — review carefully</span>`
             : '';
-        // Positive statement, not an absence-based hint — only ever present for subtopic-level items.
+
         const parentTopicLine = item.parent_topic?.name
             ? `<div style="font-size: 12px; color: #E879F9; margin: 4px 0 2px; display: flex; align-items: center; gap: 5px;"><i class="fa-solid fa-diagram-project" style="opacity: 0.8;"></i> Subtopic of: <strong>${escapeHtml(item.parent_topic.name)}</strong></div>`
             : '';
 
         let bodyHtml = '';
-        if (!isProposal) {
+        if (isNewTopicCandidate) {
+            const payload = item.agent_ingest_payload || {};
+            const suggestion = payload.new_topic_suggestion || {};
+            const segments = payload.segments || [];
+
+            let segmentsTableHtml = '';
+            if (segments.length > 0) {
+                segmentsTableHtml = `
+                    <details style="margin-top: 8px;">
+                        <summary style="font-size: 11px; color: #818CF8; cursor: pointer; user-select: none;">
+                            <i class="fa-solid fa-list-check"></i> View ${segments.length} Video Segments
+                        </summary>
+                        <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 4px; max-height: 160px; overflow-y: auto; padding-right: 4px;">
+                            ${segments.map(s => `
+                                <div style="font-size: 11px; padding: 4px 8px; background: rgba(0,0,0,0.25); border-radius: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                    <div>
+                                        <span class="pill" style="font-size: 9px; padding: 1px 5px; ${s.type === 'practice_questions' ? 'background: rgba(245,158,11,0.15); color: #F59E0B;' : 'background: rgba(6,182,212,0.15); color: #06B6D4;'}">${s.type === 'practice_questions' ? 'Practice' : 'Concept'}</span>
+                                        <span style="font-weight: 500; margin-left: 4px;">${escapeHtml(s.label || '')}</span>
+                                    </div>
+                                    <span style="font-family: var(--font-mono); color: var(--text-muted); font-size: 10px;">[${escapeHtml(s.start_timestamp)} &rarr; ${escapeHtml(s.end_timestamp)}]</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </details>
+                `;
+            }
+
+            const positionText = suggestion.position_anchor_topic_name
+                ? `Chronologically falls <strong>${escapeHtml(suggestion.position_relation || 'near')}</strong> "<strong>${escapeHtml(suggestion.position_anchor_topic_name)}</strong>" (advisory only — placement isn't stored; this system doesn't track topic order yet)`
+                : `No matched neighboring topic to position against (advisory only)`;
+
+            bodyHtml = `
+                <div style="font-size: 13px; color: var(--text-main); margin: 6px 0;">
+                    Video Topic: <strong>${escapeHtml(item.new_subtopic_label || 'Untitled')}</strong>
+                    <span class="pill" style="background: rgba(192,132,252,0.15); color: #C084FC; font-size: 10px; margin-left: 6px;">${(suggestion.duration_minutes ?? ((item.end_seconds - item.start_seconds) / 60)).toFixed(1)} min, no curriculum match</span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-main); background: rgba(192,132,252,0.08); border-left: 2px solid #C084FC; padding: 8px 12px; border-radius: 4px; margin: 6px 0; line-height: 1.4;">
+                    <div style="margin-bottom: 6px;"><i class="fa-solid fa-wand-magic-sparkles" style="opacity:0.8;"></i> Why this might be a new topic (context only — not the trigger): ${escapeHtml(suggestion.rationale || item.sample_text || '')}</div>
+                    <div style="font-size: 11px; color: var(--text-muted);">${positionText}</div>
+                </div>
+                ${segmentsTableHtml}
+            `;
+        } else if (isAgentIngest) {
+            const matchedName = item.matched_topic?.name || 'No Direct Match';
+            // Only show a confidence percentage when there's an actual matched topic to attach it
+            // to -- a null match paired with a confidence number (from a model output the backend
+            // guard didn't catch, or from data staged before that guard existed) is meaningless and
+            // misleading to a reviewer ("No Direct Match (89%)" reads as a confident non-match).
+            const confPct = (item.matched_topic?.name && item.confidence != null) ? `${(item.confidence * 100).toFixed(0)}%` : null;
+            const payload = item.agent_ingest_payload || {};
+            const keySummary = payload.key_concepts_summary || item.sample_text || '';
+            const segments = payload.segments || [];
+            const absorbedCount = payload.absorbed_segments_count || 0;
+
+            let segmentsTableHtml = '';
+            if (segments.length > 0) {
+                segmentsTableHtml = `
+                    <details style="margin-top: 8px;">
+                        <summary style="font-size: 11px; color: #818CF8; cursor: pointer; user-select: none;">
+                            <i class="fa-solid fa-list-check"></i> View ${segments.length} Video Segments${absorbedCount > 0 ? ` (${absorbedCount} absorbed)` : ''}
+                        </summary>
+                        <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 4px; max-height: 160px; overflow-y: auto; padding-right: 4px;">
+                            ${segments.map(s => `
+                                <div style="font-size: 11px; padding: 4px 8px; background: rgba(0,0,0,0.25); border-radius: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px;" ${s.absorbed_note ? `title="${escapeHtml(s.absorbed_note)}"` : ''}>
+                                    <div>
+                                        <span class="pill" style="font-size: 9px; padding: 1px 5px; ${s.type === 'practice_questions' ? 'background: rgba(245,158,11,0.15); color: #F59E0B;' : 'background: rgba(6,182,212,0.15); color: #06B6D4;'}">${s.type === 'practice_questions' ? 'Practice' : 'Concept'}</span>
+                                        <span style="font-weight: 500; margin-left: 4px;">${escapeHtml(s.label || '')}</span>
+                                        ${s.absorbed_note ? `<span class="pill" style="font-size: 9px; padding: 1px 5px; background: rgba(192,132,252,0.15); color: #C084FC; margin-left: 4px;"><i class="fa-solid fa-layer-group"></i> absorbed</span>` : ''}
+                                    </div>
+                                    <span style="font-family: var(--font-mono); color: var(--text-muted); font-size: 10px;">[${escapeHtml(s.start_timestamp)} &rarr; ${escapeHtml(s.end_timestamp)}]</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </details>
+                `;
+            }
+
+            bodyHtml = `
+                <div style="font-size: 13px; color: var(--text-main); margin: 6px 0;">
+                    Video Topic: <strong>${escapeHtml(item.new_subtopic_label || 'Untitled')}</strong>
+                    <span class="pill" style="background: rgba(99,102,241,0.15); color: #818CF8; font-size: 10px; margin-left: 6px;">Matched to: <b>${escapeHtml(matchedName)}</b>${confPct ? ` (${confPct})` : ''}</span>
+                </div>
+                ${keySummary ? `<div style="font-size: 12px; color: var(--text-main); background: rgba(0,0,0,0.18); border-left: 2px solid #C084FC; padding: 8px 12px; border-radius: 4px; margin: 6px 0; line-height: 1.4;">${escapeHtml(keySummary)}</div>` : ''}
+                ${segmentsTableHtml}
+            `;
+        } else if (!isProposal) {
             const matchedName = item.matched_topic?.name || item.matched_subtopic?.name || item.new_subtopic_label || 'Unknown';
             const confPct = item.confidence != null ? `${(item.confidence * 100).toFixed(1)}%` : 'n/a';
             bodyHtml = `
@@ -6638,7 +7460,21 @@ function initYouTubeIngestion() {
 
         let actionsHtml = '';
         if (isPending) {
-            if (!isProposal) {
+            if (isNewTopicCandidate) {
+                const suggestion = (item.agent_ingest_payload || {}).new_topic_suggestion || {};
+                actionsHtml = `
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <input type="text" class="rq-new-topic-name-input" value="${escapeHtml(suggestion.suggested_topic_name || item.new_subtopic_label || '')}" placeholder="New topic name" style="flex: 1; min-width: 160px; padding: 5px 8px; font-size: 12px;">
+                            <input type="text" class="rq-new-subtopic-name-input" value="${escapeHtml(suggestion.suggested_subtopic_name || '')}" placeholder="New subtopic name" style="flex: 1; min-width: 160px; padding: 5px 8px; font-size: 12px;">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-sm rq-approve-new-topic-btn" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-plus"></i> Create New Topic + Subtopic</button>
+                            <button class="btn btn-outline btn-sm rq-reject-btn" style="color: #EF4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-xmark"></i> Reject</button>
+                        </div>
+                    </div>
+                `;
+            } else if (!isProposal) {
                 actionsHtml = `
                     <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
                         <label style="font-size: 11px; color: var(--text-muted);">Start (s): <input type="number" class="rq-start-input" value="${item.start_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
@@ -6667,17 +7503,25 @@ function initYouTubeIngestion() {
                 `;
             }
         } else {
-            actionsHtml = `<div style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">Reviewed ${item.reviewed_at ? new Date(item.reviewed_at).toLocaleString() : ''}</div>`;
+            actionsHtml = `<div style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">Reviewed ${item.reviewed_at ? new Date(item.reviewed_at).toLocaleString() : ''} (${item.status})</div>`;
         }
+
+        const canSelect = isPending || item.status === 'approved';
+        const checkboxHtml = canSelect
+            ? `<input type="checkbox" class="rq-checkbox yt-rq-card-cb" data-item-id="${item.id}" ${selectedReviewQueueIds.has(item.id) ? 'checked' : ''} style="margin-right: 8px;">`
+            : '';
 
         card.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
-                <div>
-                    <div style="margin-bottom: 5px;">${levelBadge}</div>
-                    ${parentTopicLine}
-                    <span class="unmatched-ts-pill" onclick="window.jumpToTranscriptTimestamp(${item.start_seconds})" style="cursor: pointer;">
-                        <i class="fa-regular fa-clock"></i> [${formatSecs(item.start_seconds)} &rarr; ${formatSecs(item.end_seconds)}]
-                    </span>
+                <div style="display: flex; align-items: flex-start; gap: 8px;">
+                    ${checkboxHtml}
+                    <div>
+                        <div style="margin-bottom: 5px;">${levelBadge}</div>
+                        ${parentTopicLine}
+                        <span class="unmatched-ts-pill" onclick="window.jumpToTranscriptTimestamp(${item.start_seconds})" style="cursor: pointer;">
+                            <i class="fa-regular fa-clock"></i> [${formatSecs(item.start_seconds)} &rarr; ${formatSecs(item.end_seconds)}]
+                        </span>
+                    </div>
                 </div>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">${kindBadge}${lowConfBadge}</div>
             </div>
@@ -6685,10 +7529,30 @@ function initYouTubeIngestion() {
             ${actionsHtml}
         `;
 
+        if (canSelect) {
+            // Checkbox event
+            card.querySelector('.yt-rq-card-cb')?.addEventListener('change', (e) => {
+                if (e.target.checked) selectedReviewQueueIds.add(item.id);
+                else selectedReviewQueueIds.delete(item.id);
+                updateBulkButtonsState();
+            });
+        }
+
         if (isPending) {
             card.querySelector('.rq-reject-btn')?.addEventListener('click', () => submitReviewDecision(item.id, { decision: 'reject' }, card));
 
-            if (!isProposal) {
+            if (isNewTopicCandidate) {
+                card.querySelector('.rq-approve-new-topic-btn')?.addEventListener('click', () => {
+                    const topicName = card.querySelector('.rq-new-topic-name-input')?.value.trim();
+                    const subtopicName = card.querySelector('.rq-new-subtopic-name-input')?.value.trim();
+                    if (!topicName) { showToast('Please enter a topic name before approving.', 'warning'); return; }
+                    submitReviewDecision(item.id, {
+                        decision: 'approve',
+                        proposed_name: topicName,
+                        proposed_subtopic_name: subtopicName || topicName,
+                    }, card);
+                });
+            } else if (!isProposal) {
                 card.querySelector('.rq-approve-btn')?.addEventListener('click', () => {
                     const startVal = parseInt(card.querySelector('.rq-start-input')?.value, 10);
                     const endVal = parseInt(card.querySelector('.rq-end-input')?.value, 10);
@@ -6747,9 +7611,11 @@ function initYouTubeIngestion() {
             const data = await res.json();
             if (!res.ok) throw new Error(data.detail || 'Failed to apply decision.');
 
-            showToast(payload.decision === 'reject' ? 'Proposal rejected.' : 'Committed successfully.', 'success');
+            showToast(payload.decision === 'reject' ? 'Item rejected.' : 'Approved and committed successfully.', 'success');
             cardEl.style.opacity = '0.4';
             cardEl.style.pointerEvents = 'none';
+            selectedReviewQueueIds.delete(itemId);
+            updateBulkButtonsState();
             setTimeout(() => loadReviewQueue(), 400);
         } catch (err) {
             console.error('Review decision error:', err);
@@ -6760,6 +7626,7 @@ function initYouTubeIngestion() {
     // Load the review queue whenever Layer 1 or Layer 2 localization completes for the current chapter/video
     window.addEventListener('yt-localization-complete', loadReviewQueue);
 }
+
 
 // Global helper to scroll and highlight snippet in transcript list
 window.jumpToTranscriptTimestamp = function(seconds) {

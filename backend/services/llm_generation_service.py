@@ -39,6 +39,7 @@ class MetaCacheManager:
     to optimize token usage and context reuse across question generation requests.
     """
     _cache_store: Dict[str, Dict[str, Any]] = {}
+    _url_cache_index: Dict[str, str] = {}
 
     @classmethod
     def generate_cache_id(cls, source_type: str, content: str, title: str = "") -> str:
@@ -70,6 +71,12 @@ class MetaCacheManager:
         is_path_url = raw_target.startswith("http://") or raw_target.startswith("https://")
         
         target_url = override_clean if is_override_url else (raw_target if is_path_url else "")
+
+        if target_url and target_url in cls._url_cache_index:
+            existing_cid = cls._url_cache_index[target_url]
+            if existing_cid in cls._cache_store:
+                print(f"[MetaCacheManager] Reusing cached URL entry '{target_url}' as '{existing_cid}' without re-fetching.")
+                return existing_cid
 
         if target_url:
             # Fetch remote document / web page / PDF
@@ -124,6 +131,8 @@ class MetaCacheManager:
             "content": extracted_text,
             "char_count": len(extracted_text)
         }
+        if target_url:
+            cls._url_cache_index[target_url] = cache_id
         
         print(f"[MetaCacheManager] Cached '{title or url_or_path}' as '{cache_id}' ({len(extracted_text)} chars).")
         return cache_id
@@ -191,9 +200,10 @@ class MetaCacheManager:
 def build_generation_system_prompt(
     available_subtopics: Optional[List[Dict[str, str]]] = None,
     distribution_targets: Optional[List[Dict[str, Any]]] = None,
-    num_questions: int = 5
+    num_questions: int = 5,
+    subject: Optional[str] = None
 ) -> str:
-    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types with dynamic subtopic auto-mapping and distribution targets."""
+    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types with dynamic subtopic auto-mapping, distribution targets, and subject-aware guidance."""
     distribution_prompt_block = ""
     if distribution_targets:
         distribution_prompt_block = f"""
@@ -223,11 +233,27 @@ ALLOWED SUBTOPICS LIST (Use the exact ID string as `subtopic_id`):
 Ensure each question object has `subtopic_id` set to one of the above IDs.
 """
 
+    subject_guidance_block = ""
+    if subject:
+        subject_guidance_block = f"""
+================================================================================
+SUBJECT-AWARE QUESTION TYPE & QUANTITATIVE GUIDANCE ({subject.upper()}):
+================================================================================
+Target Subject: {subject}
+1. Quantitative vs. Descriptive Judgment:
+   - Generate numerical calculations, quantitative derivations, or formula-based problems ONLY where the subject and specific subtopic content are genuinely quantitative (e.g. Physics, Physical Chemistry, Mathematical problem solving).
+   - For purely descriptive subjects (e.g. Biology, Botany, Zoology) or descriptive/qualitative subtopics (e.g. Organic reaction naming, Inorganic trends, Biological classifications, Cell Biology, Ecology), DO NOT force artificial numeric calculations.
+   - For descriptive topics, favor high-order conceptual MCQs, Assertion-Reason, mechanism and pathway evaluation, multi-statement correctness checks, and rigorous Theory questions requiring precise scientific definitions and structured explanations.
+2. Dynamic Per-Subtopic Calibration:
+   - Make this calibration dynamically on a per-subtopic basis based on the inherent scientific nature of the content.
+"""
+
     return f"""You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
 
 You will generate original, conceptually deep, and rigorous questions based on the provided topic, subtopic, question type, and 3-Tier Source references.
 {distribution_prompt_block}
 {subtopics_prompt_block}
+{subject_guidance_block}
 ================================================================================
 CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
 ================================================================================
@@ -386,6 +412,7 @@ def generate_questions(
     topic_name: str = "",
     subtopic_name: str = "",
     chapter_id: Optional[str] = None,
+    subject: Optional[str] = None,
     available_subtopics: Optional[List[Dict[str, str]]] = None,
     cache_ids: Optional[List[str]] = None,
     direct_sources: Optional[List[Dict[str, Any]]] = None,
@@ -403,7 +430,7 @@ def generate_questions(
     """
     Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
     with prompt context caching, dynamic subtopic classification across chapter taxonomy, 3-Tier Source rules,
-    diagnostic keyword tagging, adaptive section mapping, and grouped distribution targets.
+    diagnostic keyword tagging, adaptive section mapping, subject-aware quantitative calibration, and grouped distribution targets.
 
     Returns a list of structured question dictionaries ready for verification and staging.
     """
@@ -465,12 +492,15 @@ def generate_questions(
     # Difficulty display
     diff_str = f"{difficulty_level} (Scale 1-5)" if (difficulty_level and int(difficulty_level) > 0) else "Auto / Diverse (Span realistic, varied difficulty levels from Level 2 foundational to Level 5 advanced across the generated questions)"
 
+    subject_display = f" ({subject})" if subject else ""
+
     # Build User Prompt
     if distribution_targets:
         user_prompt_lines = [
             f"Generate EXACTLY {num_questions} original, high-quality questions following this target distribution breakdown:",
             f"- Grouped Distribution Breakdown: {json.dumps(distribution_targets)}",
-            f"- Target Chapter / Topic: {topic_name or 'General STEM'}",
+            f"- Target Subject: {subject or 'General STEM'}",
+            f"- Target Chapter / Topic: {topic_name or 'General STEM'}{subject_display}",
             f"- Target Subtopic Scope: {target_subtopic_display}",
             f"- Target Difficulty: {diff_str}",
             "\nSection Blueprint Rules for Question Types:",
@@ -489,7 +519,8 @@ def generate_questions(
     elif is_mixed:
         user_prompt_lines = [
             f"Generate {num_questions} original, high-quality questions in MIXED MODE across multiple question types:",
-            f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
+            f"- Target Subject: {subject or 'General STEM'}",
+            f"- Target Topic / Chapter: {topic_name or 'General STEM'}{subject_display}",
             f"- Target Subtopic Scope: {target_subtopic_display}",
             f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
             f"- Target Difficulty Level: {diff_str}",
@@ -513,7 +544,8 @@ def generate_questions(
 
         user_prompt_lines = [
             f"Generate {num_questions} original, high-quality {question_type.upper()} question(s) adhering to the strict blueprint for '{question_type}':",
-            f"- Target Topic / Chapter: {topic_name or 'General STEM'}",
+            f"- Target Subject: {subject or 'General STEM'}",
+            f"- Target Topic / Chapter: {topic_name or 'General STEM'}{subject_display}",
             f"- Target Subtopic Scope: {target_subtopic_display}",
             f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
             f"- Target Section Label: {target_sec_label}",
@@ -538,7 +570,8 @@ def generate_questions(
     system_prompt = build_generation_system_prompt(
         available_subtopics=available_subtopics,
         distribution_targets=distribution_targets,
-        num_questions=num_questions
+        num_questions=num_questions,
+        subject=subject
     )
 
     messages = [

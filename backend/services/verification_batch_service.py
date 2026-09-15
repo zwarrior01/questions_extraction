@@ -1,6 +1,7 @@
 import os
 import json
 import re
+import random
 import tempfile
 from datetime import datetime
 from typing import List, Dict, Any, Optional, Tuple
@@ -798,6 +799,78 @@ def normalize_latex(val: Any, parent_key: Optional[str] = None) -> Any:
     return val
 
 
+# =========================================================================
+# MCQ OPTION-ORDER SHUFFLING (de-biasing the correct answer's position)
+#
+# Staged MCQ generation has a measured bias toward the correct answer landing
+# on option A (~66% of a 50-question sample vs. ~25% expected by chance).
+# Shuffling is applied here, at promotion time, operating only on the
+# text-matched representation (options: plain text array, correct_answer:
+# the literal correct text) -- that representation's correctness is
+# order-independent by construction, so reordering it requires no other
+# bookkeeping. The separate, letter/position-based top-level representation
+# is retired in favor of storing the same text everywhere (see
+# promote_verified_questions) rather than recomputing a letter to match.
+#
+# Skipped (left in original order) whenever the explanation text names a
+# specific option by letter (e.g. "Distractor A") -- shuffling would make
+# that reference point at the wrong option. Measured at ~2% of staged MCQs
+# in a 50-question sample; skip counts are returned so real scope is visible
+# rather than silently accepted.
+# =========================================================================
+
+LETTER_REFERENCE_PATTERN = re.compile(
+    r"\b(option|choice|distractor|answer)\s+[A-D]\b"
+    r"|\b[A-D]\s+(is|was|reflects|represents|correctly|incorrectly)\b",
+    re.IGNORECASE
+)
+
+
+def _explanation_references_option_letter(explanation: Any) -> bool:
+    """True if explanation text names a specific option by letter (A-D)."""
+    if explanation is None:
+        return False
+    text = json.dumps(explanation) if isinstance(explanation, (dict, list)) else str(explanation)
+    return bool(LETTER_REFERENCE_PATTERN.search(text))
+
+
+def shuffle_mcq_options_if_safe(
+    options: List[str],
+    correct_answer_text: str,
+    explanation: Any,
+) -> Tuple[List[str], str, bool, Optional[str]]:
+    """
+    Attempts to shuffle an MCQ's option order. Returns
+    (new_options, correct_answer_text, was_shuffled, skip_reason).
+
+    correct_answer_text is returned unchanged in all cases -- it identifies
+    the correct option by content, not position, so it never needs
+    recomputing; only the options array order changes.
+
+    skip_reason is None when shuffled; otherwise one of:
+      - "not_enough_options": fewer than 2 options to shuffle
+      - "answer_not_found_in_options": correct_answer_text isn't an exact
+        match in options (can't safely confirm which one is correct)
+      - "explanation_references_letter": explanation names a specific
+        option by letter; shuffling could make that reference point at
+        the wrong option
+    """
+    opts = list(options or [])
+
+    if len(opts) < 2:
+        return opts, correct_answer_text, False, "not_enough_options"
+
+    if correct_answer_text not in opts:
+        return opts, correct_answer_text, False, "answer_not_found_in_options"
+
+    if _explanation_references_option_letter(explanation):
+        return opts, correct_answer_text, False, "explanation_references_letter"
+
+    shuffled = list(opts)
+    random.shuffle(shuffled)
+    return shuffled, correct_answer_text, True, None
+
+
 def promote_verified_questions(
     question_ids: Optional[List[str]] = None
 ) -> Dict[str, Any]:
@@ -846,6 +919,7 @@ def promote_verified_questions(
 
     promoted_records = []
     failures = []
+    mcq_shuffle_stats = {"shuffled": 0, "skipped": 0, "skip_reasons": []}
 
     for r in eligible_rows:
         staged_id = str(r["id"])
@@ -868,10 +942,27 @@ def promote_verified_questions(
 
             # Step 1: Type-specific schema mapping for production mobile app
             if raw_q_type == "mcq":
+                new_options, mcq_correct_text, was_shuffled, skip_reason = shuffle_mcq_options_if_safe(
+                    options=inner.get("options", []),
+                    correct_answer_text=inner.get("correct_answer", ""),
+                    explanation=raw_explanation,
+                )
                 mapped_q_data = {
-                    "options": inner.get("options", []),
-                    "correct_answer": inner.get("correct_answer", "")
+                    "options": new_options,
+                    "correct_answer": mcq_correct_text
                 }
+                mcq_shuffle_stats["shuffled" if was_shuffled else "skipped"] += 1
+                if skip_reason:
+                    mcq_shuffle_stats["skip_reasons"].append({"staged_id": staged_id, "reason": skip_reason})
+                # Consolidate the top-level correct_answer column onto the same text-matched
+                # representation used here -- the letter/position-based value this field held
+                # previously was unreliable even before shuffling (raw formulas and full
+                # sentences were observed leaking through the LLM's raw answer field for some
+                # questions), and text is what the documented question_data contract already
+                # uses for every question type. This assumption (that nothing external reads
+                # this column positionally) is not verified against Sadhana's own code, which
+                # isn't in this repo -- flagged, not confirmed.
+                raw_correct_ans = mcq_correct_text
             elif raw_q_type == "tof":
                 mapped_q_data = {
                     "correct_answer": inner.get("correct_answer", "")
@@ -971,11 +1062,103 @@ def promote_verified_questions(
                 "error": err_msg
             })
 
+    print(
+        f"[Promotion Engine] MCQ option shuffling: {mcq_shuffle_stats['shuffled']} shuffled, "
+        f"{mcq_shuffle_stats['skipped']} skipped (kept in original order)."
+    )
+
     return {
         "status": "success",
         "total_evaluated": len(eligible_rows),
         "promoted_count": len(promoted_records),
         "promoted_questions": promoted_records,
-        "failures": failures
+        "failures": failures,
+        "mcq_option_shuffle": mcq_shuffle_stats
     }
+
+
+def batch_shuffle_staged_mcq_options(dry_run: bool = False) -> Dict[str, Any]:
+    """
+    One-time pass: shuffles option order for MCQ questions currently sitting in staged_questions
+    that have not yet been promoted to production. Intended to be run once, directly -- not wired
+    to a recurring endpoint or scheduled job.
+
+    Unlike promote_verified_questions(), this does NOT consolidate the top-level correct_answer/
+    answer_key onto text. staged_questions rows are still read by this app's own "Review & Format"
+    tab (createQuestionCardHTML in app.js), which highlights the correct option by matching
+    answer_key against each option's letter label -- confirmed directly in that code. So here the
+    top-level {label, text} options array and the answer_key/correct_answer letter are both
+    recomputed to stay internally consistent after the shuffle, rather than replaced with text.
+    Only the separate, external-facing `questions` production table (via promote_verified_questions)
+    switches that representation to text.
+
+    dry_run=True computes and reports what would happen without writing anything.
+    """
+    client_sb = get_supabase_client()
+
+    res = client_sb.table("staged_questions").select("*").execute()
+    rows = res.data or []
+
+    stats = {
+        "total_staged": len(rows),
+        "mcq_total": 0,
+        "already_promoted_skipped": 0,
+        "shuffled": 0,
+        "skipped": 0,
+        "skip_reasons": [],
+        "updated_ids": [],
+    }
+
+    for r in rows:
+        qd = r.get("question_data") or {}
+        if str(qd.get("question_type") or "").strip().lower() != "mcq":
+            continue
+        stats["mcq_total"] += 1
+
+        vdata = r.get("verification_data") or {}
+        if vdata.get("promoted_to_production") is True:
+            stats["already_promoted_skipped"] += 1
+            continue
+
+        inner = qd.get("question_data") or {}
+        explanation = qd.get("explanation")
+
+        new_options, correct_text, was_shuffled, skip_reason = shuffle_mcq_options_if_safe(
+            options=inner.get("options", []),
+            correct_answer_text=inner.get("correct_answer", ""),
+            explanation=explanation,
+        )
+
+        if not was_shuffled:
+            stats["skipped"] += 1
+            if skip_reason:
+                stats["skip_reasons"].append({"staged_id": str(r["id"]), "reason": skip_reason})
+            continue
+
+        stats["shuffled"] += 1
+
+        # Recompute the letter matching the correct text's new position, keeping the top-level
+        # {label, text} representation internally consistent for this app's own review UI.
+        new_correct_idx = new_options.index(correct_text)
+        new_letter = chr(65 + new_correct_idx)
+
+        updated_qd = dict(qd)
+        updated_qd["question_data"] = {**inner, "options": new_options, "correct_answer": correct_text}
+        updated_qd["options"] = [{"label": chr(65 + i), "text": opt} for i, opt in enumerate(new_options)]
+        updated_qd["correct_answer"] = new_letter
+        updated_qd["answer_key"] = new_letter
+
+        stats["updated_ids"].append(str(r["id"]))
+
+        if not dry_run:
+            client_sb.table("staged_questions").update({"question_data": updated_qd}).eq("id", r["id"]).execute()
+
+    print(
+        f"[Batch Shuffle] {stats['mcq_total']} MCQ staged question(s) found, "
+        f"{stats['already_promoted_skipped']} already promoted (untouched), "
+        f"{stats['shuffled']} shuffled, {stats['skipped']} skipped."
+        + (" [DRY RUN -- nothing written]" if dry_run else "")
+    )
+
+    return stats
 

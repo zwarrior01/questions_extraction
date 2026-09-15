@@ -352,6 +352,7 @@ def apply_review_decision(
     item_id: str,
     decision: str,
     proposed_name: Optional[str] = None,
+    proposed_subtopic_name: Optional[str] = None,
     target_topic_id: Optional[str] = None,
     target_subtopic_id: Optional[str] = None,
     start_seconds: Optional[int] = None,
@@ -363,6 +364,15 @@ def apply_review_decision(
     decision='reject': marks rejected, writes nothing else.
     decision='approve', kind='confident_match': commits straight to video_subtopic_segments
         using the item's already-resolved matched topic/subtopic id.
+    decision='approve', kind='agent_ingest', proposed_action='new_topic_candidate': creates a new
+        topic (chapter-scoped) AND a subtopic under it -- using the same insert pattern as
+        save_chapter_taxonomy() (plain {chapter_id, name} / {topic_id, name} inserts, no ordering
+        column touched, matching that function's existing behavior) -- then commits the segment
+        against both. proposed_name/proposed_subtopic_name let the reviewer override the LLM's
+        suggested names; falling back to the stored suggestion, and finally to the topic label,
+        if not given. Position is advisory-only (see new_topic_suggestion in agent_ingest_payload)
+        and is never written anywhere -- topics has no ordering column, out of scope for this
+        feature.
     decision='approve', kind='proposal', no target_*_id given: creates a new topic/subtopic
         (using proposed_name or the item's own proposed label) then commits the segment.
     decision='approve', kind='proposal', target_topic_id/target_subtopic_id given: merges into
@@ -403,6 +413,54 @@ def apply_review_decision(
             resolved_topic_id = item.get("parent_topic_id")
             resolved_subtopic_id = item.get("matched_subtopic_id")
         description = item.get("sample_text") or item.get("new_subtopic_label") or "Localized video segment"
+
+    elif kind == "agent_ingest" and item.get("proposed_action") == "new_topic_candidate":
+        agent_payload = item.get("agent_ingest_payload") or {}
+        suggestion = agent_payload.get("new_topic_suggestion") or {}
+
+        final_topic_name = (
+            (proposed_name or "").strip()
+            or (suggestion.get("suggested_topic_name") or "").strip()
+            or (item.get("new_subtopic_label") or "").strip()
+            or "Untitled Topic"
+        )
+        final_subtopic_name = (
+            (proposed_subtopic_name or "").strip()
+            or (suggestion.get("suggested_subtopic_name") or "").strip()
+            or final_topic_name
+        )
+
+        # Same insert pattern as save_chapter_taxonomy() -- plain {chapter_id, name} / {topic_id,
+        # name}, no ordering column touched (topics has none; out of scope for this feature).
+        new_topic = client.table("topics").insert({
+            "chapter_id": item["chapter_id"],
+            "name": final_topic_name,
+        }).execute().data[0]
+        resolved_topic_id = new_topic["id"]
+
+        new_subtopic = client.table("subtopics").insert({
+            "topic_id": resolved_topic_id,
+            "name": final_subtopic_name,
+        }).execute().data[0]
+        resolved_subtopic_id = new_subtopic["id"]
+
+        description = (
+            suggestion.get("rationale")
+            or agent_payload.get("key_concepts_summary")
+            or item.get("sample_text")
+            or f"Newly created topic: {final_topic_name}"
+        )
+
+    elif kind == "agent_ingest":
+        resolved_topic_id = target_topic_id or item.get("matched_topic_id")
+        resolved_subtopic_id = None
+        agent_payload = item.get("agent_ingest_payload") or {}
+        description = (
+            agent_payload.get("key_concepts_summary")
+            or item.get("sample_text")
+            or item.get("new_subtopic_label")
+            or "Agent ingested topic segment"
+        )
 
     else:  # kind == "proposal"
         if target_topic_id or target_subtopic_id:
@@ -453,7 +511,7 @@ def apply_review_decision(
 
     # matched_concept is only ever populated for proposal rows (computed during textbook
     # reconciliation) — None for confident_match rows, which leaves the column null as before.
-    segment = client.table("video_subtopic_segments").insert({
+    segment_payload: Dict[str, Any] = {
         "video_id": item["source_video_id"],
         "topic_id": resolved_topic_id,
         "subtopic_id": resolved_subtopic_id,
@@ -461,15 +519,59 @@ def apply_review_decision(
         "end_seconds": final_end,
         "description": description,
         "common_misconceptions": item.get("matched_concept"),
-    }).execute().data[0]
+    }
+
+    if kind == "agent_ingest":
+        agent_payload = item.get("agent_ingest_payload") or {}
+        if agent_payload.get("segments"):
+            segment_payload["topic_segments_detail"] = agent_payload["segments"]
+
+    try:
+        segment = client.table("video_subtopic_segments").insert(segment_payload).execute().data[0]
+    except Exception as e:
+        # If topic_segments_detail column does not exist yet in schema, retry without it
+        if "topic_segments_detail" in segment_payload:
+            segment_payload.pop("topic_segments_detail", None)
+            segment = client.table("video_subtopic_segments").insert(segment_payload).execute().data[0]
+        else:
+            raise e
 
     _resequence_video_segments(client, item["source_video_id"])
 
-    upd = client.table("subtopic_match_candidates").update({
+    upd_dict = {
         "status": new_status,
+        "reviewed": True,
         "reviewed_at": _now_iso(),
         "resolved_entity_id": resolved_subtopic_id or resolved_topic_id,
         "video_segment_id": segment["id"],
-    }).eq("id", item_id).execute()
+    }
+    upd = client.table("subtopic_match_candidates").update(upd_dict).eq("id", item_id).execute()
 
     return upd.data[0]
+
+
+def bulk_apply_decisions(item_ids: List[str], decision: str) -> Dict[str, Any]:
+    """
+    Applies a review decision (approve or reject) across multiple review queue IDs in one call.
+    Continues processing even if an individual item fails, returning a detailed summary.
+    """
+    if not item_ids:
+        return {"success_count": 0, "error_count": 0, "results": [], "errors": []}
+
+    results: List[Dict[str, Any]] = []
+    errors: List[Dict[str, Any]] = []
+
+    for item_id in item_ids:
+        try:
+            res = apply_review_decision(item_id=item_id, decision=decision)
+            results.append({"id": item_id, "status": "success", "data": res})
+        except Exception as e:
+            errors.append({"id": item_id, "status": "error", "error": str(e)})
+
+    return {
+        "success_count": len(results),
+        "error_count": len(errors),
+        "results": results,
+        "errors": errors,
+    }
+
