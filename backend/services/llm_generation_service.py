@@ -241,11 +241,35 @@ SUBJECT-AWARE QUESTION TYPE & QUANTITATIVE GUIDANCE ({subject.upper()}):
 ================================================================================
 Target Subject: {subject}
 1. Quantitative vs. Descriptive Judgment:
-   - Generate numerical calculations, quantitative derivations, or formula-based problems ONLY where the subject and specific subtopic content are genuinely quantitative (e.g. Physics, Physical Chemistry, Mathematical problem solving).
+   - Generate numerical calculations, quantitative derivations, or formula-based problems ONLY where the subject and specific subtopic content are genuinely quantitative (e.g. Physics, Physical Chemistry, Mathematical problem solving), and ONLY as 'mcq' questions — never as 'theory' (see THEORY QUESTION CONSTRAINT below).
    - For purely descriptive subjects (e.g. Biology, Botany, Zoology) or descriptive/qualitative subtopics (e.g. Organic reaction naming, Inorganic trends, Biological classifications, Cell Biology, Ecology), DO NOT force artificial numeric calculations.
    - For descriptive topics, favor high-order conceptual MCQs, Assertion-Reason, mechanism and pathway evaluation, multi-statement correctness checks, and rigorous Theory questions requiring precise scientific definitions and structured explanations.
 2. Dynamic Per-Subtopic Calibration:
    - Make this calibration dynamically on a per-subtopic basis based on the inherent scientific nature of the content.
+"""
+
+    theory_constraint_block = """
+================================================================================
+THEORY QUESTION CONSTRAINT (SPOKEN-ANSWER FORMAT):
+================================================================================
+Students answer 'theory' questions by speaking their answer aloud into an
+audio-to-text interface, not by writing on paper. This makes it impractical
+to answer anything that requires numeric working, formula substitution, or a
+multi-step derivation -- a spoken answer cannot show calculation steps or
+reliably arrive at a precise numeric result.
+
+Therefore, for question_type 'theory':
+- Test broad subject- and subtopic-level CONCEPTUAL understanding only:
+  definitions, laws, principles, cause-and-effect reasoning, comparisons,
+  and qualitative "why/how" explanations.
+- NEVER require the student to perform a calculation, substitute into a
+  formula, derive a numeric value, or state a final numeric answer/expression.
+- This applies even in quantitative subjects (Physics, Physical Chemistry,
+  Math) -- route numeric/calculation-based testing to 'mcq' instead, never
+  to 'theory'.
+- `question_data.correct_answer` for 'theory' must be a model answer stated
+  in words/concepts -- not a derivation with algebraic steps or a boxed
+  numeric result.
 """
 
     return f"""You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
@@ -254,6 +278,7 @@ You will generate original, conceptually deep, and rigorous questions based on t
 {distribution_prompt_block}
 {subtopics_prompt_block}
 {subject_guidance_block}
+{theory_constraint_block}
 ================================================================================
 CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
 ================================================================================
@@ -317,7 +342,7 @@ Each question type must format its `question_data` object strictly according to 
 
 2. THEORY / SUBJECTIVE ("theory"):
    - `question_data`: {{
-       "correct_answer": "Comprehensive model answer, key derivation steps, and final value/expression."
+       "correct_answer": "Comprehensive model answer stated in words -- key concepts, definitions, and reasoning only. NEVER a calculation, formula substitution, or numeric derivation (see THEORY QUESTION CONSTRAINT)."
      }}
 
 3. TRUE / FALSE ("tof"):
@@ -919,6 +944,19 @@ OFFICIAL SYLLABUS TAXONOMY HIERARCHY (USE THESE EXACT TOPICS & SUBTOPICS):
 Your mission is to construct a balanced, pedagogically rigorous examination blueprint (matrix) that distributes a requested total number of questions across topics, subtopics, question types, sections, and cognitive difficulty levels.
 {subtopics_block}
 ================================================================================
+THEORY QUESTION CONSTRAINT (SPOKEN-ANSWER FORMAT):
+================================================================================
+Students answer 'theory' questions by speaking their answer aloud into an
+audio-to-text interface, not by writing on paper. This makes it impractical
+to answer anything that requires numeric working, formula substitution, or a
+multi-step derivation. Every `theory` slot you plan MUST test broad subject-
+and subtopic-level conceptual understanding only (definitions, laws,
+principles, cause-and-effect reasoning) -- NEVER a calculation, formula
+derivation, or numeric result, even in quantitative subjects like Physics or
+Physical Chemistry. Route all numeric/calculation-based testing to `mcq`
+slots instead.
+
+================================================================================
 CRITICAL BLUEPRINTING RULES:
 ================================================================================
 1. HIERARCHICAL TOPIC & SUBTOPIC EXTRACTION & MAPPING:
@@ -930,19 +968,19 @@ CRITICAL BLUEPRINTING RULES:
 2. MULTI-TYPE & MULTI-SECTION DISTRIBUTION PER TOPIC/SUBTOPIC:
    - A single Topic or Subtopic MUST NOT be confined to only one question type or one section!
    - In competitive examinations (NEET / JEE), core subtopics (e.g., 'Refraction at Spherical Surfaces & Lens Maker Formula', 'Young\\'s Double Slit Interference', 'Total Internal Reflection') are tested from multiple angles and modalities:
-     * Section A (`theory`): Conceptual derivations, definition of laws, qualitative reasoning, step-by-step principles.
+     * Section A (`theory`): Definitions of laws, qualitative reasoning, and cause-effect explanations, stated purely in words (no numeric derivation or calculation -- students answer these by speaking aloud, so a derivation with algebraic steps cannot be tested here).
      * Section B (`mcq`): Single-choice numerical problem solving, formula calculations, distractor traps.
      * Section C (`tof` or `mtf`): True/False assertions, statement evaluations, multi-parameter Match the Following tables.
    - You MUST generate MULTIPLE matrix slots for key topics and subtopics across different `question_type` ('theory', 'mcq', 'tof', 'mtf'), `section_label` ('Section A', 'Section B', 'Section C'), and `difficulty_level` (1 to 5).
 
 3. EXAM SECTION RATIOS:
-   - Section A (Theory / Subjective derivations & core principles): ~15-25% of total questions (`question_type`: "theory", `section_label`: "Section A", `section_index`: 0).
+   - Section A (Theory / Subjective conceptual explanations & core principles, no numeric derivation -- see THEORY QUESTION CONSTRAINT below): ~15-25% of total questions (`question_type`: "theory", `section_label`: "Section A", `section_index`: 0).
    - Section B (Multiple Choice single-correct application & calculations): ~55-65% of total questions (`question_type`: "mcq", `section_label`: "Section B", `section_index`: 1).
    - Section C (True/False evaluation or Match the Following synthesis): ~15-25% of total questions (`question_type`: "tof" or "mtf", `section_label`: "Section C", `section_index`: 2).
 
 4. COGNITIVE DEPTH & HYBRID SYNTHESIS:
    - Allocate 10-20% of slots as cross-subtopic hybrid synthesis (`is_hybrid`: true) where two or more subtopics combine into higher-order questions.
-   - For every slot, specify comprehensive micro-diagnostic concepts, formulas, and explicit numerical problem archetypes (e.g. `numerical_<problem_type>`) in `focus_concepts` without arbitrary limits.
+   - For every slot, specify comprehensive micro-diagnostic concepts, formulas, and explicit numerical problem archetypes (e.g. `numerical_<problem_type>`) in `focus_concepts` without arbitrary limits. For `theory` slots, keep `focus_concepts` conceptual (definitions, laws, reasoning) -- do not tag them with `numerical_*` archetypes, since theory questions must never test calculation.
 
 5. AUTONOMOUS & DIVERSE DIFFICULTY ALLOCATION PER TOPIC/SUBTOPIC:
    - The LLM has full autonomous flexibility to evaluate concept depth and decide difficulty levels (1 to 5).
@@ -1024,7 +1062,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
     "section_index": 0,
     "difficulty_level": 3,
     "count": 1,
-    "focus_concepts": ["coherent_sources", "fringe_width_derivation", "path_difference_condition"],
+    "focus_concepts": ["coherent_sources", "interference_condition_reasoning", "path_difference_condition"],
     "is_hybrid": false
   }},
   {{
@@ -1622,16 +1660,19 @@ CRITICAL RULES & TWO-FIELD ARCHITECTURE:
      * 'mcq': {"options": ["Option A", "Option B", "Option C", "Option D"], "correct_answer": "Option text"}
      * 'tof': {"correct_answer": "True"} or {"correct_answer": "False"}
      * 'mtf': {"left_column": [...], "right_column": [...], "correct_pairs": [...], "options": [...], "correct_answer": "1-A, 2-B, ..."}
-     * 'theory': {"correct_answer": "Complete derivation/solution and final expression"}
+     * 'theory': {"correct_answer": "Complete model answer stated in words -- concepts, definitions, and reasoning only, NEVER a calculation or numeric derivation"}
 2. Strict LaTeX & Unicode Compliance Rules:
    - NEVER use raw unicode math symbols anywhere in "question_text", "question_data", or "explanation" fields. This includes: μ, √, °, Ω, σ, π, Δ, α, β, λ, ×, ÷, superscript/subscript unicode characters (², ³, ⁻¹, ₁, ₂), and arrow symbols.
    - ALWAYS use equivalent LaTeX commands: \mu, \theta, \Omega, \sigma, \pi, \Delta, \alpha, \beta, \lambda, ^\circ, \times, \div, \sqrt{x}, x^2, x^{-1}.
    - EVERY mathematical expression, equation, variable, or unit — including inside "options", "left_column", "right_column", and "correct_answer" — MUST be enclosed in valid LaTeX delimiters ($...$ for inline math or $$...$$ for display math, or \(...\) and \[...\]).
    - Before finalizing output, scan every string field for banned unicode characters and replace with valid delimited LaTeX.
-3. Itemized Critique Resolution:
+3. Theory Question Constraint (Spoken-Answer Format):
+   - Students answer 'theory' questions by speaking aloud into an audio-to-text interface, so a 'theory' question can never require numeric working, formula substitution, or a multi-step derivation.
+   - If you are fixing a 'theory' question, ensure the fixed version stays purely conceptual (definitions, laws, reasoning) even if the critique or original draft included a calculation -- rewrite it into a conceptual form instead of preserving the numeric content.
+4. Itemized Critique Resolution:
    - Carefully analyze every single point and critique category flagged in the QA Verifier Critique (e.g., [LATEX_ERROR], [SCIENTIFIC_FLAW], [POOR_DISTRACTOR], [AMBIGUOUS_STEM]).
    - Fix EVERY individual flagged issue in both stem and structural elements without missing any sub-points.
-4. Output Format: Return ONLY the complete, corrected question JSON object. Do not include markdown code blocks, backticks, or commentary."""
+5. Output Format: Return ONLY the complete, corrected question JSON object. Do not include markdown code blocks, backticks, or commentary."""
 
             user_prompt = f"""Here is the question JSON that failed verification:
 {json.dumps(q_data, indent=2)}
