@@ -42,6 +42,7 @@ from backend.services.llm_generation_service import (
     build_generation_system_prompt,
     build_shared_batch_context,
     get_transcript_chunk,
+    truncate_chunk_transcript,
 )
 from backend.database import clear_video_chunk_embeddings_cache, get_saved_video_transcript
 
@@ -530,15 +531,19 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
     2. Resolves Chapter and Subject name (Physics, Chemistry, Biology, etc.) from Supabase.
     3. Pre-caches textbook URL once via MetaCacheManager (hard dependency -- required=True).
     4. Auto-distributes total_questions across selected topics, weighted by duration and distinct subtopics.
-    4.5. Builds ONE shared batch context per distinct youtube_video_id in this batch: the full
-         textbook text (primary/authoritative) + the video's full transcript as structured JSON,
-         chunked by topic (supplementary reference, chunk_id = review item's own id). This is
-         computed once per video (not once per topic, not once per whole batch) and reused
-         verbatim as part of the system prompt across every topic call for that video, so the
-         provider's own prompt caching can engage on the large shared portion.
+    4.5. Builds ONE shared batch context per distinct youtube_video_id in this batch: just the
+         full textbook text (primary/authoritative). Computed once per video (not once per
+         topic, not once per whole batch) and reused verbatim as part of the system prompt
+         across every topic call for that video, so the provider's own prompt caching can
+         engage on it. The video's transcript is also chunked by topic here (chunk_id = review
+         item's own id) but is deliberately NOT part of this shared block -- only the relevant
+         topic's own chunk gets embedded per-request (see step 5), since a real-data check
+         showed every topic's request was otherwise receiving every OTHER topic's full
+         transcript too (~77-91% wasted per call).
     5. Calls generate_questions() once per topic with a SMALL per-topic user prompt (topic
-       metadata + DB summary + a chunk_id reference resolved via get_transcript_chunk()) --
-       the textbook/transcript content itself is never re-embedded per topic.
+       metadata + DB summary + that topic's own transcript chunk, resolved via
+       get_transcript_chunk() and embedded directly) -- the textbook is never re-embedded per
+       topic, and no other topic's transcript is ever included in a given call.
     6. Guarantees at least 1 Theory question per distinct subtopic label found in topic_segments_detail.
     7. Staged into public.staged_questions under session_id = batch = f"{video_id}_{topic_id}".
     """
@@ -741,14 +746,12 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
                 })
 
             chunks_by_video[vid] = chunks
-            shared_context, was_truncated = build_shared_batch_context(textbook_text, chunks)
-            if was_truncated:
-                print(f"[Batch Generate] Shared context for video {vid} exceeded MAX_SHARED_CONTEXT_CHARS; transcript chunks were truncated (textbook preserved in full).")
+            shared_context, _ = build_shared_batch_context(textbook_text)
 
             shared_context_by_video[vid] = (
                 build_generation_system_prompt(subject=subject_name) + "\n\n" + shared_context
             )
-            print(f"[Batch Generate] Built shared batch context for video {vid}: {len(video_topics)} topic(s), {len(shared_context_by_video[vid])} chars (reused verbatim across this video's topic calls).")
+            print(f"[Batch Generate] Built shared batch context for video {vid}: {len(video_topics)} topic(s), {len(shared_context_by_video[vid])} chars (textbook only -- reused verbatim across this video's topic calls; each topic's own chunk is embedded separately in its small per-topic request).")
 
         # 5. Process each topic sequentially with generate_questions()
         topic_results = []
@@ -765,9 +768,13 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
             topic_name = t["topic_name"]
 
             # Deterministic chunk lookup by stable chunk_id (the review item's own id) --
-            # never assume topic ordering corresponds to chunk ordering.
+            # never assume topic ordering corresponds to chunk ordering. Only THIS topic's
+            # own chunk text is embedded in its request -- other topics' chunks are never sent.
             chunk = get_transcript_chunk(chunks_by_video[youtube_video_id], item["id"])
-            chunk_reference = {"chunk_id": item["id"], "topic": topic_name} if chunk else None
+            chunk_reference = None
+            if chunk:
+                chunk = truncate_chunk_transcript(chunk)
+                chunk_reference = {"chunk_id": item["id"], "topic": topic_name, "transcript": chunk.get("transcript", "")}
 
             # Construct distribution targets
             # Step 6: Guarantee at least 1 Theory question per distinct subtopic label

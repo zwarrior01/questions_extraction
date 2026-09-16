@@ -248,28 +248,37 @@ class MetaCacheManager:
 
 
 # ==============================================================================
-# SHARED BATCH CONTEXT (textbook + full transcript-chunks JSON, per video)
+# SHARED BATCH CONTEXT (textbook only, per video) + per-topic chunk lookup
 # ==============================================================================
 #
-# Real-data derivation of MAX_SHARED_CONTEXT_CHARS: the largest real textbook we've
-# fetched is 136,710 chars (NCERT kech102.pdf); the largest real video's combined
-# transcript across all its approved topics is 446,847 chars (mE8w2uxm6XY, 5 topics)
-# -- combined worst case observed = ~584,600 chars, confirmed live against the actual
-# provider to fit its context window and produce a real cache hit (~195,700 of
-# ~195,700 prompt tokens cached on a repeat call). A naive `json.dumps(...)` on the
-# chunk JSON (default ensure_ascii=True) inflates non-ASCII transcript text (e.g. Hindi)
-# by ~4.7x -- confirmed to blow past the context window (400 error at ~2.25M chars) --
-# so ensure_ascii=False is mandatory here, not a style choice.
-# 1,000,000 gives ~1.7x headroom over the real worst case while staying well clear of
-# the confirmed-failing size.
+# The shared, cached context now carries ONLY the textbook -- not the other topics'
+# transcript chunks. Real-data check confirmed every topic call was receiving every
+# OTHER topic's full transcript too (e.g. 325,652 chars of chunks-JSON on every one of
+# 6 calls in a real batch, ~77-91% of it irrelevant to that specific call). Each topic's
+# own chunk is now embedded directly in its small per-topic request instead (see
+# chunk_reference in generate_questions()) -- the textbook remains the stable, byte-
+# identical shared prefix across a video's topic calls, which is what the provider's
+# real prompt caching keys off; the chunk text is deliberately NOT part of that shared
+# prefix since it differs per topic.
+#
+# Real-data derivation of MAX_SHARED_CONTEXT_CHARS: the largest real textbook fetched so
+# far is 136,710 chars (NCERT kech102.pdf). 1,000,000 gives ample headroom for a textbook
+# alone while staying well clear of the ~2.25M char size confirmed to blow past the
+# provider's context window in earlier testing.
 MAX_SHARED_CONTEXT_CHARS = 1_000_000
+
+# Real-data derivation: the largest single real transcript chunk seen so far is 155,913
+# chars (mE8w2uxm6XY, "Friction and Advanced Dynamics", ~172 min window). 400,000 gives
+# ~2.5x headroom for one chunk embedded directly in a per-topic request.
+MAX_CHUNK_TRANSCRIPT_CHARS = 400_000
 
 
 def get_transcript_chunk(chunks: List[Dict[str, Any]], chunk_id: str) -> Optional[Dict[str, Any]]:
     """
     Deterministic chunk_id -> chunk lookup. Never assume positional/ordering correspondence
     between topics and chunks -- always resolve by the stable chunk_id (the review-queue
-    item's own id) before building that topic's generation request.
+    item's own id) before building that topic's generation request. The returned chunk's
+    own transcript text is what gets embedded directly into that topic's small request.
     """
     for c in chunks:
         if str(c.get("chunk_id")) == str(chunk_id):
@@ -277,61 +286,45 @@ def get_transcript_chunk(chunks: List[Dict[str, Any]], chunk_id: str) -> Optiona
     return None
 
 
-def build_shared_batch_context(textbook_text: str, chunks: List[Dict[str, Any]]) -> Tuple[str, bool]:
+def build_shared_batch_context(textbook_text: str) -> Tuple[str, bool]:
     """
     Builds the ONE reusable shared context block for a batch/video: the full NCERT textbook
-    text (primary/authoritative, never truncated) followed by the full video transcript as
-    structured JSON, chunked by topic (supplementary reference). This block is meant to be
-    appended once to a batch-stable system prompt and reused verbatim across every topic's
-    generation call for this video -- callers must not rebuild or vary it per topic, since an
-    identical prefix across calls is what lets the provider's real prompt caching engage.
+    text (primary/authoritative, never truncated). Meant to be appended once to a batch-
+    stable system prompt and reused verbatim across every topic's generation call for this
+    video -- callers must not rebuild or vary it per topic, since an identical prefix
+    across calls is what lets the provider's real prompt caching engage.
 
-    Returns (context_str, was_truncated). If the combined size would exceed
-    MAX_SHARED_CONTEXT_CHARS, only the transcript chunks are truncated (proportionally,
-    preserving valid JSON) -- the textbook is never cut, since it's the authoritative source.
-    Raises RuntimeError if the textbook alone already exceeds the ceiling (should not happen
-    with any real textbook seen so far).
+    Returns (context_str, was_truncated) -- was_truncated is always False here (kept for
+    call-site compatibility); textbook content is never truncated. Raises RuntimeError if
+    the textbook alone exceeds MAX_SHARED_CONTEXT_CHARS (should not happen with any real
+    textbook seen so far).
     """
     textbook_block = (
         f"### PRIMARY SOURCE -- NCERT TEXTBOOK (AUTHORITATIVE GROUND TRUTH):\n{textbook_text}\n"
         if textbook_text else ""
     )
 
-    if len(textbook_block) >= MAX_SHARED_CONTEXT_CHARS:
+    if len(textbook_block) > MAX_SHARED_CONTEXT_CHARS:
         raise RuntimeError(
             f"Textbook content alone ({len(textbook_block)} chars) exceeds MAX_SHARED_CONTEXT_CHARS "
             f"({MAX_SHARED_CONTEXT_CHARS}). Refusing to truncate the authoritative source -- raise the "
             "ceiling or split the batch."
         )
 
-    def _chunks_block(chunk_list: List[Dict[str, Any]]) -> str:
-        chunk_json = json.dumps({"chunks": chunk_list}, ensure_ascii=False)
-        return f"### SUPPLEMENTARY SOURCE -- FULL VIDEO TRANSCRIPT (CHUNKED BY TOPIC, JSON):\n{chunk_json}\n"
+    return textbook_block, False
 
-    transcript_block = _chunks_block(chunks)
-    combined = textbook_block + transcript_block
 
-    if len(combined) <= MAX_SHARED_CONTEXT_CHARS:
-        return combined, False
-
-    # Over budget -- shrink transcript text proportionally across all chunks (never the
-    # textbook), preserving valid JSON structure rather than slicing the serialized string.
-    budget_for_transcripts = MAX_SHARED_CONTEXT_CHARS - len(textbook_block)
-    total_transcript_chars = sum(len(c.get("transcript", "")) for c in chunks) or 1
-    # Leave headroom for JSON structural overhead (keys, punctuation) in the budget estimate.
-    overhead_estimate = len(_chunks_block([{**c, "transcript": ""} for c in chunks]))
-    usable_budget = max(0, budget_for_transcripts - overhead_estimate)
-    ratio = min(1.0, usable_budget / total_transcript_chars)
-
-    truncated_chunks = []
-    for c in chunks:
-        text = c.get("transcript", "")
-        keep_len = int(len(text) * ratio)
-        truncated_chunks.append({**c, "transcript": text[:keep_len]})
-        if keep_len < len(text):
-            print(f"[Shared Batch Context] Truncated transcript for chunk_id={c.get('chunk_id')} from {len(text)} to {keep_len} chars to fit MAX_SHARED_CONTEXT_CHARS.")
-
-    return textbook_block + _chunks_block(truncated_chunks), True
+def truncate_chunk_transcript(chunk: Dict[str, Any], max_chars: int = MAX_CHUNK_TRANSCRIPT_CHARS) -> Dict[str, Any]:
+    """
+    Caps a single chunk's transcript text before it's embedded in a per-topic request.
+    Simple truncation is sufficient here -- unlike the old multi-chunk JSON, there's only
+    one chunk's text to size, so no proportional budget-sharing logic is needed.
+    """
+    text = chunk.get("transcript", "")
+    if len(text) <= max_chars:
+        return chunk
+    print(f"[Transcript Chunk] Truncated transcript for chunk_id={chunk.get('chunk_id')} from {len(text)} to {max_chars} chars (MAX_CHUNK_TRANSCRIPT_CHARS).")
+    return {**chunk, "transcript": text[:max_chars]}
 
 
 def build_generation_system_prompt(
@@ -599,10 +592,12 @@ def generate_questions(
     `prebuilt_system_prompt` + `chunk_reference` support the shared-batch-context path (see
     build_shared_batch_context / get_transcript_chunk): when both are supplied, this call skips
     building its own system prompt and skips resolving cache_ids/direct_sources into inline source
-    text -- it uses the caller's already-built, batch-stable system prompt (textbook + full
-    transcript-chunks JSON) as-is, and references the relevant chunk by `chunk_id` in the small user
-    prompt instead of re-embedding source text. Reusing the exact same system prompt string across
-    every topic call in a batch is what lets the provider's own prompt caching engage.
+    text -- it uses the caller's already-built, batch-stable system prompt (textbook only) as-is,
+    and embeds this topic's own transcript chunk text directly in the small user prompt.
+    `chunk_reference` is `{"chunk_id", "topic", "transcript"}` -- the transcript text is this
+    topic's own chunk only, never other topics' chunks, so it's small and deliberately NOT part of
+    the shared prefix. Reusing the exact same (textbook-only) system prompt string across every
+    topic call in a batch is what lets the provider's own prompt caching engage on that portion.
 
     Returns a list of structured question dictionaries ready for verification and staging.
     """
@@ -666,17 +661,18 @@ def generate_questions(
 
     subject_display = f" ({subject})" if subject else ""
 
-    # Source reference: either the small chunk_id reference (shared-batch-context path, where the
-    # full textbook + transcript JSON already live in prebuilt_system_prompt) or the traditional
-    # inline source_context text (all other callers, unchanged).
+    # Source reference: either this topic's own chunk transcript embedded directly
+    # (shared-batch-context path, where the textbook alone lives in prebuilt_system_prompt) or the
+    # traditional inline source_context text (all other callers, unchanged).
     if chunk_reference:
         chunk_id = chunk_reference.get("chunk_id", "")
         chunk_topic_label = chunk_reference.get("topic", topic_name)
-        source_header = "\nYour shared source context (NCERT textbook + full transcript chunks JSON) is already provided above in the system prompt. Use it as follows:\n"
+        chunk_transcript = chunk_reference.get("transcript", "")
+        source_header = "\nYour source context is as follows:\n"
         source_reference_block = (
-            f"- This request is for the transcript chunk with `chunk_id`: \"{chunk_id}\" (topic: \"{chunk_topic_label}\") "
-            "in the TRANSCRIPT CHUNKS JSON above -- use ONLY that chunk's transcript as supplementary reference for this topic.\n"
-            "- The NCERT TEXTBOOK provided above is the PRIMARY, AUTHORITATIVE source. The transcript chunk is SUPPLEMENTARY reference only.\n"
+            "- The NCERT TEXTBOOK provided above in the system prompt is the PRIMARY, AUTHORITATIVE source.\n"
+            f"- SUPPLEMENTARY video transcript excerpt for this specific topic only (chunk_id: \"{chunk_id}\", topic: \"{chunk_topic_label}\"):\n"
+            f"\"\"\"\n{chunk_transcript}\n\"\"\"\n"
             "- Do NOT introduce facts, terminology, numeric values, or scope not supported by the textbook, even if the transcript mentions them."
         )
     else:
