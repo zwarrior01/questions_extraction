@@ -34,7 +34,15 @@ from backend.services.embedding_service import (
 import math
 from backend.services.supabase_service import get_supabase_client, get_topics, promote_youtube_cache_to_supabase
 from backend.services.review_queue_service import list_review_queue_items, apply_review_decision, bulk_apply_decisions
-from backend.services.llm_generation_service import generate_questions, DEFAULT_GENERATION_MODEL, MetaCacheManager, TIER_TEXTBOOK
+from backend.services.llm_generation_service import (
+    generate_questions,
+    DEFAULT_GENERATION_MODEL,
+    MetaCacheManager,
+    TIER_TEXTBOOK,
+    build_generation_system_prompt,
+    build_shared_batch_context,
+    get_transcript_chunk,
+)
 from backend.database import clear_video_chunk_embeddings_cache, get_saved_video_transcript
 
 router = APIRouter(prefix="/api/youtube", tags=["YouTube Ingestion"])
@@ -520,9 +528,17 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
 
     1. Fetches all selected review queue items from subtopic_match_candidates.
     2. Resolves Chapter and Subject name (Physics, Chemistry, Biology, etc.) from Supabase.
-    3. Pre-caches textbook URL once via MetaCacheManager and reuses across calls.
+    3. Pre-caches textbook URL once via MetaCacheManager (hard dependency -- required=True).
     4. Auto-distributes total_questions across selected topics, weighted by duration and distinct subtopics.
-    5. Calls generate_questions() once per topic with subject-aware quantitative calibration.
+    4.5. Builds ONE shared batch context per distinct youtube_video_id in this batch: the full
+         textbook text (primary/authoritative) + the video's full transcript as structured JSON,
+         chunked by topic (supplementary reference, chunk_id = review item's own id). This is
+         computed once per video (not once per topic, not once per whole batch) and reused
+         verbatim as part of the system prompt across every topic call for that video, so the
+         provider's own prompt caching can engage on the large shared portion.
+    5. Calls generate_questions() once per topic with a SMALL per-topic user prompt (topic
+       metadata + DB summary + a chunk_id reference resolved via get_transcript_chunk()) --
+       the textbook/transcript content itself is never re-embedded per topic.
     6. Guarantees at least 1 Theory question per distinct subtopic label found in topic_segments_detail.
     7. Staged into public.staged_questions under session_id = batch = f"{video_id}_{topic_id}".
     """
@@ -571,18 +587,29 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
             except Exception as s_err:
                 print(f"[Batch Generate] Warning: Failed to resolve subject name: {s_err}")
 
-        # 3. Pre-cache Textbook URL once via MetaCacheManager
+        # 3. Pre-cache Textbook URL once via MetaCacheManager.
+        # Hard dependency: the textbook is our only source of truth for this batch, so a
+        # failed fetch (after retries) must stop the whole batch before any topic's
+        # generation starts -- never fall back to a placeholder and generate anyway.
         textbook_cache_id = None
         if payload.textbook_url and payload.textbook_url.strip():
             try:
                 textbook_cache_id = MetaCacheManager.upload_and_cache_source(
                     url_or_path=payload.textbook_url.strip(),
                     source_type=TIER_TEXTBOOK,
-                    title=f"Textbook Ground Truth ({subject_name or 'Curriculum Standards'})"
+                    title=f"Textbook Ground Truth ({subject_name or 'Curriculum Standards'})",
+                    required=True
                 )
                 print(f"[Batch Generate] Pre-cached shared textbook URL as '{textbook_cache_id}'")
             except Exception as c_err:
-                print(f"[Batch Generate] Warning: Failed to pre-cache textbook URL: {c_err}")
+                raise HTTPException(
+                    status_code=502,
+                    detail=(
+                        f"Could not fetch the textbook from '{payload.textbook_url.strip()}' after retries: {c_err}. "
+                        "No questions were generated for this batch -- we have no source of truth without the "
+                        "textbook. Please check the URL and try again."
+                    )
+                )
 
         # 4. Compute weighted question count distribution across topics
         topic_infos = []
@@ -632,18 +659,15 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
             max_idx = max(range(len(topic_infos)), key=lambda i: topic_infos[i]["weight"])
             allocated_counts[max_idx] = max(topic_infos[max_idx]["subtopic_count"], allocated_counts[max_idx] + diff)
 
-        # 5. Process each topic sequentially with generate_questions()
-        topic_results = []
-        total_generated = 0
-
-        for idx, t in enumerate(topic_infos):
+        # 4.5. Resolve video/topic identity for every topic upfront, then build ONE shared
+        # batch context (textbook + full transcript-chunks JSON) per distinct youtube_video_id.
+        # A single batch-generate call can span multiple videos, so this is keyed per video,
+        # not built once for the whole batch. Each video's full transcript is fetched exactly
+        # once here (not once per topic), and the resulting shared context string is reused
+        # verbatim across every topic call for that video so the provider's own prompt caching
+        # can engage on it.
+        for t in topic_infos:
             item = t["item"]
-            allocated_q = max(1, allocated_counts[idx])
-            start_s = t["start_seconds"]
-            end_s = t["end_seconds"]
-            distinct_subtopics = t["distinct_subtopics"]
-
-            # Resolve video ID
             source_video_id = item.get("source_video_id")
             youtube_video_id = None
             if source_video_id:
@@ -664,7 +688,6 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
             if not youtube_video_id:
                 youtube_video_id = str(source_video_id or item.get("id"))[:11]
 
-            # Resolve topic ID and display name
             topic_id = item.get("resolved_entity_id") or item.get("matched_topic_id") or item.get("parent_topic_id")
             topic_name = item.get("new_subtopic_label") or "Syllabus Topic"
             if topic_id:
@@ -675,30 +698,76 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
                 except Exception:
                     pass
 
-            # Fetch and slice transcript in memory
-            transcript_text = ""
+            t["youtube_video_id"] = youtube_video_id
+            t["topic_id"] = topic_id
+            t["topic_name"] = topic_name
+
+        textbook_text = ""
+        if textbook_cache_id:
+            cached_entry = MetaCacheManager.get_cached_source(textbook_cache_id)
+            textbook_text = (cached_entry or {}).get("content", "")
+
+        video_ids_in_batch = sorted({t["youtube_video_id"] for t in topic_infos})
+        shared_context_by_video: Dict[str, str] = {}
+        chunks_by_video: Dict[str, List[Dict[str, Any]]] = {}
+
+        for vid in video_ids_in_batch:
+            video_topics = [t for t in topic_infos if t["youtube_video_id"] == vid]
             try:
-                transcript_data = fetch_youtube_transcript(youtube_video_id)
+                transcript_data = fetch_youtube_transcript(vid)
                 snippets = transcript_data.get("snippets") or []
+            except Exception as t_err:
+                print(f"[Batch Generate] Warning: Could not fetch transcript for {vid}: {t_err}")
+                snippets = []
+
+            chunks = []
+            for t in video_topics:
+                item = t["item"]
+                start_s, end_s = t["start_seconds"], t["end_seconds"]
                 matching_snippets = [
                     s.get("text", "") for s in snippets
                     if (s.get("start", 0) + s.get("duration", 0)) >= start_s and s.get("start", 0) <= end_s
                 ]
                 transcript_text = " ".join(matching_snippets).strip()
-            except Exception as t_err:
-                print(f"[Batch Generate] Warning: Could not fetch transcript for {youtube_video_id}: {t_err}")
-                transcript_text = item.get("sample_text") or f"Topic covering {topic_name}"
-
-            # Prepare direct sources (in-memory slice) & shared cache IDs
-            direct_sources = []
-            if transcript_text:
-                direct_sources.append({
-                    "type": "open_source_qa",
-                    "content": transcript_text,
-                    "title": f"Video Lecture Segment ({format_timestamp(start_s)} - {format_timestamp(end_s)}): {topic_name}"
+                if not transcript_text:
+                    transcript_text = item.get("sample_text") or f"Topic covering {t['topic_name']}"
+                chunks.append({
+                    "chunk_id": item["id"],
+                    "topic_id": t["topic_id"],
+                    "topic": t["topic_name"],
+                    "start": start_s,
+                    "end": end_s,
+                    "transcript": transcript_text
                 })
 
-            cache_ids = [textbook_cache_id] if textbook_cache_id else []
+            chunks_by_video[vid] = chunks
+            shared_context, was_truncated = build_shared_batch_context(textbook_text, chunks)
+            if was_truncated:
+                print(f"[Batch Generate] Shared context for video {vid} exceeded MAX_SHARED_CONTEXT_CHARS; transcript chunks were truncated (textbook preserved in full).")
+
+            shared_context_by_video[vid] = (
+                build_generation_system_prompt(subject=subject_name) + "\n\n" + shared_context
+            )
+            print(f"[Batch Generate] Built shared batch context for video {vid}: {len(video_topics)} topic(s), {len(shared_context_by_video[vid])} chars (reused verbatim across this video's topic calls).")
+
+        # 5. Process each topic sequentially with generate_questions()
+        topic_results = []
+        total_generated = 0
+
+        for idx, t in enumerate(topic_infos):
+            item = t["item"]
+            allocated_q = max(1, allocated_counts[idx])
+            start_s = t["start_seconds"]
+            end_s = t["end_seconds"]
+            distinct_subtopics = t["distinct_subtopics"]
+            youtube_video_id = t["youtube_video_id"]
+            topic_id = t["topic_id"]
+            topic_name = t["topic_name"]
+
+            # Deterministic chunk lookup by stable chunk_id (the review item's own id) --
+            # never assume topic ordering corresponds to chunk ordering.
+            chunk = get_transcript_chunk(chunks_by_video[youtube_video_id], item["id"])
+            chunk_reference = {"chunk_id": item["id"], "topic": topic_name} if chunk else None
 
             # Construct distribution targets
             # Step 6: Guarantee at least 1 Theory question per distinct subtopic label
@@ -782,15 +851,15 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
                     subtopic_name=subtopic_display,
                     chapter_id=item.get("chapter_id"),
                     subject=subject_name,
-                    cache_ids=cache_ids,
-                    direct_sources=direct_sources,
                     num_questions=allocated_q,
                     question_type="mixed",
                     difficulty_level=3,
                     distribution_targets=distribution_targets,
                     model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
                     session_id=session_id,
-                    auto_stage_supabase=True
+                    auto_stage_supabase=True,
+                    prebuilt_system_prompt=shared_context_by_video[youtube_video_id],
+                    chunk_reference=chunk_reference
                 )
 
                 q_count = len(questions)

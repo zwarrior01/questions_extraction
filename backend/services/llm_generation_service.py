@@ -2,6 +2,7 @@ import os
 import json
 import re
 import hashlib
+import time
 import urllib.request
 from typing import List, Dict, Any, Optional, Tuple
 from dotenv import load_dotenv
@@ -13,8 +14,13 @@ load_dotenv(env_path)
 from backend.services.token_logger import log_token_usage
 
 # Supported Meta / Muse Models
-DEFAULT_GENERATION_MODEL = "muse-spark-1.3-contributor"
-FALLBACK_GENERATION_MODEL = "muse-spark-1.2-contributor"
+# 1.2-contributor is the default (not 1.3): verified against the real provider API that
+# 1.2-contributor supports/reports prompt caching (~99% cache hit on a shared prefix across
+# calls) while 1.3-contributor does not (cached_tokens stayed 0 across every repeat-prefix
+# test). Matches the frontend's own model dropdown default ("Recommended"). Any caller that
+# omits model_name now gets the caching benefit instead of silently getting none.
+DEFAULT_GENERATION_MODEL = "muse-spark-1.2-contributor"
+FALLBACK_GENERATION_MODEL = "muse-spark-1.3-contributor"
 
 # Source Tiers
 TIER_TEXTBOOK = "textbook"
@@ -53,16 +59,26 @@ class MetaCacheManager:
         url_or_path: str,
         source_type: str,
         title: str = "",
-        content_override: Optional[str] = None
+        content_override: Optional[str] = None,
+        required: bool = False,
+        max_attempts: int = 3
     ) -> str:
         """
         Parses and caches text from a URL, local file, or direct content string.
         Returns the unique cache_id.
+
+        `required=True` makes a remote URL fetch a hard dependency: transient failures
+        are retried up to `max_attempts` times with a short backoff, and if every attempt
+        still fails, this raises RuntimeError instead of caching a near-empty placeholder
+        string. Use this for sources the generation has no truth without (e.g. the
+        textbook). `required=False` (default) preserves the original soft-fallback
+        behavior for optional sources.
         """
         if source_type not in VALID_SOURCE_TIERS:
             raise ValueError(f"Invalid source_type '{source_type}'. Must be one of: {list(VALID_SOURCE_TIERS)}")
 
         extracted_text = ""
+        is_placeholder = False
         # Determine if content_override or url_or_path is an HTTP/HTTPS URL
         raw_target = (url_or_path or "").strip()
         override_clean = (content_override or "").strip() if content_override else ""
@@ -74,20 +90,45 @@ class MetaCacheManager:
 
         if target_url and target_url in cls._url_cache_index:
             existing_cid = cls._url_cache_index[target_url]
-            if existing_cid in cls._cache_store:
+            existing_entry = cls._cache_store.get(existing_cid)
+            if existing_entry and not (required and existing_entry.get("is_placeholder")):
                 print(f"[MetaCacheManager] Reusing cached URL entry '{target_url}' as '{existing_cid}' without re-fetching.")
                 return existing_cid
+            if existing_entry and required and existing_entry.get("is_placeholder"):
+                print(f"[MetaCacheManager] Cached entry for '{target_url}' is a placeholder from a prior failed fetch -- required=True, re-fetching instead of reusing it.")
 
         if target_url:
-            # Fetch remote document / web page / PDF
-            try:
-                req = urllib.request.Request(
-                    target_url,
-                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-                )
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    raw_bytes = resp.read()
-                    
+            # Fetch remote document / web page / PDF, retrying transient network errors
+            # (e.g. WinError 10054 connection resets) when the caller marked this required.
+            attempts = max(1, max_attempts) if required else 1
+            last_error: Optional[Exception] = None
+            raw_bytes = None
+
+            for attempt in range(1, attempts + 1):
+                try:
+                    req = urllib.request.Request(
+                        target_url,
+                        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+                    )
+                    with urllib.request.urlopen(req, timeout=15) as resp:
+                        raw_bytes = resp.read()
+                    last_error = None
+                    break
+                except Exception as e:
+                    last_error = e
+                    print(f"[MetaCacheManager] Fetch attempt {attempt}/{attempts} failed for {target_url}: {e}")
+                    if attempt < attempts:
+                        time.sleep(2 * attempt)
+
+            if last_error is not None:
+                if required:
+                    raise RuntimeError(
+                        f"Failed to fetch required source '{title or target_url}' from '{target_url}' "
+                        f"after {attempts} attempt(s): {last_error}"
+                    )
+                extracted_text = f"[Source URL Reference: {target_url} (Title: {title})]"
+                is_placeholder = True
+            else:
                 # If PDF, attempt text extraction
                 if target_url.lower().endswith(".pdf") or b"%PDF" in raw_bytes[:10]:
                     try:
@@ -101,9 +142,6 @@ class MetaCacheManager:
                         extracted_text = raw_bytes.decode("utf-8", errors="ignore")
                 else:
                     extracted_text = raw_bytes.decode("utf-8", errors="ignore")
-            except Exception as e:
-                print(f"[MetaCacheManager] Remote fetch failed for {target_url}: {e}")
-                extracted_text = f"[Source URL Reference: {target_url} (Title: {title})]"
         elif override_clean:
             extracted_text = override_clean
         elif os.path.exists(raw_target):
@@ -121,6 +159,17 @@ class MetaCacheManager:
         else:
             extracted_text = raw_target or override_clean
 
+        # A "successful" fetch that yields near-empty content (e.g. a scanned/image-only
+        # PDF with no extractable text) is just as unusable as a fetch failure for a
+        # required source -- fail loudly instead of silently caching near-nothing.
+        MIN_REQUIRED_CONTENT_CHARS = 200
+        if required and len((extracted_text or "").strip()) < MIN_REQUIRED_CONTENT_CHARS:
+            raise RuntimeError(
+                f"Required source '{title or url_or_path}' yielded only "
+                f"{len((extracted_text or '').strip())} usable character(s) after fetch/parse "
+                f"(minimum {MIN_REQUIRED_CONTENT_CHARS}) -- treating as unavailable."
+            )
+
         cache_id = cls.generate_cache_id(source_type, extracted_text, title)
         
         cls._cache_store[cache_id] = {
@@ -129,7 +178,8 @@ class MetaCacheManager:
             "title": title or url_or_path,
             "url_or_path": url_or_path,
             "content": extracted_text,
-            "char_count": len(extracted_text)
+            "char_count": len(extracted_text),
+            "is_placeholder": is_placeholder
         }
         if target_url:
             cls._url_cache_index[target_url] = cache_id
@@ -195,6 +245,93 @@ class MetaCacheManager:
                 context_parts.append(f"#### Cognitive Reference: {item['title']}\n{item['content'][:8000]}\n")
 
         return ("\n".join(context_parts), source_metadata_list)
+
+
+# ==============================================================================
+# SHARED BATCH CONTEXT (textbook + full transcript-chunks JSON, per video)
+# ==============================================================================
+#
+# Real-data derivation of MAX_SHARED_CONTEXT_CHARS: the largest real textbook we've
+# fetched is 136,710 chars (NCERT kech102.pdf); the largest real video's combined
+# transcript across all its approved topics is 446,847 chars (mE8w2uxm6XY, 5 topics)
+# -- combined worst case observed = ~584,600 chars, confirmed live against the actual
+# provider to fit its context window and produce a real cache hit (~195,700 of
+# ~195,700 prompt tokens cached on a repeat call). A naive `json.dumps(...)` on the
+# chunk JSON (default ensure_ascii=True) inflates non-ASCII transcript text (e.g. Hindi)
+# by ~4.7x -- confirmed to blow past the context window (400 error at ~2.25M chars) --
+# so ensure_ascii=False is mandatory here, not a style choice.
+# 1,000,000 gives ~1.7x headroom over the real worst case while staying well clear of
+# the confirmed-failing size.
+MAX_SHARED_CONTEXT_CHARS = 1_000_000
+
+
+def get_transcript_chunk(chunks: List[Dict[str, Any]], chunk_id: str) -> Optional[Dict[str, Any]]:
+    """
+    Deterministic chunk_id -> chunk lookup. Never assume positional/ordering correspondence
+    between topics and chunks -- always resolve by the stable chunk_id (the review-queue
+    item's own id) before building that topic's generation request.
+    """
+    for c in chunks:
+        if str(c.get("chunk_id")) == str(chunk_id):
+            return c
+    return None
+
+
+def build_shared_batch_context(textbook_text: str, chunks: List[Dict[str, Any]]) -> Tuple[str, bool]:
+    """
+    Builds the ONE reusable shared context block for a batch/video: the full NCERT textbook
+    text (primary/authoritative, never truncated) followed by the full video transcript as
+    structured JSON, chunked by topic (supplementary reference). This block is meant to be
+    appended once to a batch-stable system prompt and reused verbatim across every topic's
+    generation call for this video -- callers must not rebuild or vary it per topic, since an
+    identical prefix across calls is what lets the provider's real prompt caching engage.
+
+    Returns (context_str, was_truncated). If the combined size would exceed
+    MAX_SHARED_CONTEXT_CHARS, only the transcript chunks are truncated (proportionally,
+    preserving valid JSON) -- the textbook is never cut, since it's the authoritative source.
+    Raises RuntimeError if the textbook alone already exceeds the ceiling (should not happen
+    with any real textbook seen so far).
+    """
+    textbook_block = (
+        f"### PRIMARY SOURCE -- NCERT TEXTBOOK (AUTHORITATIVE GROUND TRUTH):\n{textbook_text}\n"
+        if textbook_text else ""
+    )
+
+    if len(textbook_block) >= MAX_SHARED_CONTEXT_CHARS:
+        raise RuntimeError(
+            f"Textbook content alone ({len(textbook_block)} chars) exceeds MAX_SHARED_CONTEXT_CHARS "
+            f"({MAX_SHARED_CONTEXT_CHARS}). Refusing to truncate the authoritative source -- raise the "
+            "ceiling or split the batch."
+        )
+
+    def _chunks_block(chunk_list: List[Dict[str, Any]]) -> str:
+        chunk_json = json.dumps({"chunks": chunk_list}, ensure_ascii=False)
+        return f"### SUPPLEMENTARY SOURCE -- FULL VIDEO TRANSCRIPT (CHUNKED BY TOPIC, JSON):\n{chunk_json}\n"
+
+    transcript_block = _chunks_block(chunks)
+    combined = textbook_block + transcript_block
+
+    if len(combined) <= MAX_SHARED_CONTEXT_CHARS:
+        return combined, False
+
+    # Over budget -- shrink transcript text proportionally across all chunks (never the
+    # textbook), preserving valid JSON structure rather than slicing the serialized string.
+    budget_for_transcripts = MAX_SHARED_CONTEXT_CHARS - len(textbook_block)
+    total_transcript_chars = sum(len(c.get("transcript", "")) for c in chunks) or 1
+    # Leave headroom for JSON structural overhead (keys, punctuation) in the budget estimate.
+    overhead_estimate = len(_chunks_block([{**c, "transcript": ""} for c in chunks]))
+    usable_budget = max(0, budget_for_transcripts - overhead_estimate)
+    ratio = min(1.0, usable_budget / total_transcript_chars)
+
+    truncated_chunks = []
+    for c in chunks:
+        text = c.get("transcript", "")
+        keep_len = int(len(text) * ratio)
+        truncated_chunks.append({**c, "transcript": text[:keep_len]})
+        if keep_len < len(text):
+            print(f"[Shared Batch Context] Truncated transcript for chunk_id={c.get('chunk_id')} from {len(text)} to {keep_len} chars to fit MAX_SHARED_CONTEXT_CHARS.")
+
+    return textbook_block + _chunks_block(truncated_chunks), True
 
 
 def build_generation_system_prompt(
@@ -450,12 +587,22 @@ def generate_questions(
     model_name: str = DEFAULT_GENERATION_MODEL,
     api_key: Optional[str] = None,
     session_id: Optional[str] = None,
-    auto_stage_supabase: bool = False
+    auto_stage_supabase: bool = False,
+    prebuilt_system_prompt: Optional[str] = None,
+    chunk_reference: Optional[Dict[str, Any]] = None
 ) -> List[Dict[str, Any]]:
     """
     Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
     with prompt context caching, dynamic subtopic classification across chapter taxonomy, 3-Tier Source rules,
     diagnostic keyword tagging, adaptive section mapping, subject-aware quantitative calibration, and grouped distribution targets.
+
+    `prebuilt_system_prompt` + `chunk_reference` support the shared-batch-context path (see
+    build_shared_batch_context / get_transcript_chunk): when both are supplied, this call skips
+    building its own system prompt and skips resolving cache_ids/direct_sources into inline source
+    text -- it uses the caller's already-built, batch-stable system prompt (textbook + full
+    transcript-chunks JSON) as-is, and references the relevant chunk by `chunk_id` in the small user
+    prompt instead of re-embedding source text. Reusing the exact same system prompt string across
+    every topic call in a batch is what lets the provider's own prompt caching engage.
 
     Returns a list of structured question dictionaries ready for verification and staging.
     """
@@ -519,6 +666,23 @@ def generate_questions(
 
     subject_display = f" ({subject})" if subject else ""
 
+    # Source reference: either the small chunk_id reference (shared-batch-context path, where the
+    # full textbook + transcript JSON already live in prebuilt_system_prompt) or the traditional
+    # inline source_context text (all other callers, unchanged).
+    if chunk_reference:
+        chunk_id = chunk_reference.get("chunk_id", "")
+        chunk_topic_label = chunk_reference.get("topic", topic_name)
+        source_header = "\nYour shared source context (NCERT textbook + full transcript chunks JSON) is already provided above in the system prompt. Use it as follows:\n"
+        source_reference_block = (
+            f"- This request is for the transcript chunk with `chunk_id`: \"{chunk_id}\" (topic: \"{chunk_topic_label}\") "
+            "in the TRANSCRIPT CHUNKS JSON above -- use ONLY that chunk's transcript as supplementary reference for this topic.\n"
+            "- The NCERT TEXTBOOK provided above is the PRIMARY, AUTHORITATIVE source. The transcript chunk is SUPPLEMENTARY reference only.\n"
+            "- Do NOT introduce facts, terminology, numeric values, or scope not supported by the textbook, even if the transcript mentions them."
+        )
+    else:
+        source_header = "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n"
+        source_reference_block = source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)"
+
     # Build User Prompt
     if distribution_targets:
         user_prompt_lines = [
@@ -532,8 +696,8 @@ def generate_questions(
             "  * 'theory' questions MUST have section_label='Section A' and section_index=0",
             "  * 'mcq' questions MUST have section_label='Section B' and section_index=1",
             "  * 'tof' and 'mtf' questions MUST have section_label='Section C' and section_index=2",
-            "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
-            source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
+            source_header,
+            source_reference_block,
             "\nIMPORTANT REQUIREMENTS:",
             "1. You MUST generate the exact count and question_type specified for each item in the distribution breakdown.",
             "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
@@ -554,8 +718,8 @@ def generate_questions(
             "  * 'theory' questions MUST have section_label='Section A' and section_index=0",
             "  * 'mcq' questions MUST have section_label='Section B' and section_index=1",
             "  * 'tof' and 'mtf' questions MUST have section_label='Section C' and section_index=2",
-            "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
-            source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
+            source_header,
+            source_reference_block,
             "\nIMPORTANT REQUIREMENTS:",
             "1. You MUST dynamically set `question_type` ('theory', 'mcq', 'tof', or 'mtf'), `section_label`, and `section_index` for EACH question JSON object.",
             "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
@@ -577,8 +741,8 @@ def generate_questions(
             f"- Target Section Index: {target_sec_idx}",
             f"- Target Difficulty Level: {diff_str}",
             f"- Target Question Type: {question_type}",
-            "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n",
-            source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)",
+            source_header,
+            source_reference_block,
             "\nIMPORTANT REQUIREMENTS:",
             f"1. Set section_label = '{target_sec_label}' and section_index = {target_sec_idx} for each question.",
             "2. Ensure question_data is strictly structured according to the question_type blueprint.",
@@ -592,12 +756,15 @@ def generate_questions(
 
     user_prompt = "\n".join(user_prompt_lines)
 
-    system_prompt = build_generation_system_prompt(
-        available_subtopics=available_subtopics,
-        distribution_targets=distribution_targets,
-        num_questions=num_questions,
-        subject=subject
-    )
+    if prebuilt_system_prompt is not None:
+        system_prompt = prebuilt_system_prompt
+    else:
+        system_prompt = build_generation_system_prompt(
+            available_subtopics=available_subtopics,
+            distribution_targets=distribution_targets,
+            num_questions=num_questions,
+            subject=subject
+        )
 
     messages = [
         {"role": "system", "content": system_prompt},

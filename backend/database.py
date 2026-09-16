@@ -116,9 +116,24 @@ def init_db():
         items_count INTEGER,
         prompt_tokens INTEGER,
         output_tokens INTEGER,
-        total_tokens INTEGER
+        total_tokens INTEGER,
+        cached_tokens INTEGER DEFAULT 0,
+        cache_write_tokens INTEGER DEFAULT NULL
     );
     """)
+
+    # Migration check for token_usage columns in existing DBs
+    try:
+        cursor.execute("PRAGMA table_info(token_usage);")
+        tu_columns = [column[1] for column in cursor.fetchall()]
+        if "cached_tokens" not in tu_columns:
+            cursor.execute("ALTER TABLE token_usage ADD COLUMN cached_tokens INTEGER DEFAULT 0;")
+            print("Migrated database: added token_usage.cached_tokens column.")
+        if "cache_write_tokens" not in tu_columns:
+            cursor.execute("ALTER TABLE token_usage ADD COLUMN cache_write_tokens INTEGER DEFAULT NULL;")
+            print("Migrated database: added token_usage.cache_write_tokens column.")
+    except Exception as e:
+        print(f"Database migration check info (token_usage): {e}")
 
     # Create Extraction Sessions table
     cursor.execute("""
@@ -572,13 +587,13 @@ def clear_all_questions_db() -> bool:
 
     return True
 
-def log_token_usage_to_db(timestamp: str, action: str, model_name: str, items_count: int, prompt_tokens: int, output_tokens: int, total_tokens: int):
+def log_token_usage_to_db(timestamp: str, action: str, model_name: str, items_count: int, prompt_tokens: int, output_tokens: int, total_tokens: int, cached_tokens: int = 0, cache_write_tokens: Optional[int] = None):
     conn = get_db_connection()
     cursor = conn.cursor()
     cursor.execute("""
-    INSERT INTO token_usage (timestamp, action, model_name, items_count, prompt_tokens, output_tokens, total_tokens)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-    """, (timestamp, action, model_name, items_count, prompt_tokens, output_tokens, total_tokens))
+    INSERT INTO token_usage (timestamp, action, model_name, items_count, prompt_tokens, output_tokens, total_tokens, cached_tokens, cache_write_tokens)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (timestamp, action, model_name, items_count, prompt_tokens, output_tokens, total_tokens, cached_tokens, cache_write_tokens))
     conn.commit()
     conn.close()
 

@@ -332,81 +332,98 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
                 failed_count = 0
 
                 for q_id, raw_verdict_text in results_map.items():
-                    # Parse JSON verdict
-                    cleaned = clean_json_response(raw_verdict_text)
-                    verdict_json = {}
+                    # Each result is processed independently -- a malformed/truncated verdict
+                    # for one question (e.g. Gemini output cut off before the JSON verdict was
+                    # emitted) must never abort processing of the other results in this batch.
                     try:
-                        verdict_json = json.loads(cleaned)
-                    except Exception:
+                        # Parse JSON verdict
+                        cleaned = clean_json_response(raw_verdict_text)
+                        verdict_json: Any = {}
                         try:
-                            verdict_json = json_repair.repair_json(cleaned, return_objects=True)
-                        except Exception as e:
-                            print(f"[Verification Polling] Failed parsing verdict for {q_id}: {e}")
+                            verdict_json = json.loads(cleaned)
+                        except Exception:
+                            try:
+                                verdict_json = json_repair.repair_json(cleaned, return_objects=True)
+                            except Exception as e:
+                                print(f"[Verification Polling] Failed parsing verdict for {q_id}: {e}")
 
-                    is_verified = bool(verdict_json.get("verified", False))
-                    remarks = verdict_json.get("remarks", "No remarks provided.")
-                    derived_ans = verdict_json.get("derived_answer", "")
+                        if not isinstance(verdict_json, dict):
+                            # json.loads/json_repair succeeded but produced a non-dict (e.g. an
+                            # empty string) -- typically an incomplete/truncated model response
+                            # with no closing </scratchpad> or JSON body at all.
+                            print(f"[Verification Polling] Verdict for {q_id} was not a JSON object (got {type(verdict_json).__name__}); treating as unparseable.")
+                            verdict_json = {
+                                "verified": False,
+                                "remarks": "Verifier response could not be parsed as a JSON object (raw output was likely incomplete or truncated). Treated as failed verification for retry."
+                            }
 
-                    # Fetch current question
-                    q_res = client_sb.table("staged_questions").select("*").eq("id", q_id).execute()
-                    if not q_res.data:
-                        continue
+                        is_verified = bool(verdict_json.get("verified", False))
+                        remarks = verdict_json.get("remarks", "No remarks provided.")
+                        derived_ans = verdict_json.get("derived_answer", "")
 
-                    q_row = q_res.data[0]
-                    if q_row.get("verification_batch_id") != batch_id:
-                        continue
+                        # Fetch current question
+                        q_res = client_sb.table("staged_questions").select("*").eq("id", q_id).execute()
+                        if not q_res.data:
+                            continue
 
-                    if (q_row.get("verification_data") or {}).get("needs_human_review"):
-                        continue
+                        q_row = q_res.data[0]
+                        if q_row.get("verification_batch_id") != batch_id:
+                            continue
 
-                    vdata = q_row.get("verification_data") or {
-                        "remarks": None,
-                        "regeneration_attempts": 0,
-                        "needs_human_review": False,
-                        "history": []
-                    }
-                    history = vdata.get("history") or []
+                        if (q_row.get("verification_data") or {}).get("needs_human_review"):
+                            continue
 
-                    if is_verified:
-                        passed_count += 1
-                        vdata = {
-                            "status": "passed",
-                            "derived_answer": derived_ans,
-                            "remarks": remarks
+                        vdata = q_row.get("verification_data") or {
+                            "remarks": None,
+                            "regeneration_attempts": 0,
+                            "needs_human_review": False,
+                            "history": []
                         }
-                    else:
-                        failed_count += 1
-                        attempts = int(vdata.get("regeneration_attempts", 0))
-                        if attempts >= 2:
-                            vdata["needs_human_review"] = True
-                            # do not increment further, do not touch remarks/history again
-                        else:
-                            attempts += 1
-                            vdata["regeneration_attempts"] = attempts
-                            vdata["remarks"] = remarks
-                            if attempts >= 2:
-                                vdata["needs_human_review"] = True
-                            history.append({
-                                "timestamp": datetime.now().isoformat(),
-                                "status": "failed",
-                                "attempt": attempts,
+                        history = vdata.get("history") or []
+
+                        if is_verified:
+                            passed_count += 1
+                            vdata = {
+                                "status": "passed",
                                 "derived_answer": derived_ans,
                                 "remarks": remarks
-                            })
-                            vdata["history"] = history
+                            }
+                        else:
+                            failed_count += 1
+                            attempts = int(vdata.get("regeneration_attempts", 0))
+                            if attempts >= 2:
+                                vdata["needs_human_review"] = True
+                                # do not increment further, do not touch remarks/history again
+                            else:
+                                attempts += 1
+                                vdata["regeneration_attempts"] = attempts
+                                vdata["remarks"] = remarks
+                                if attempts >= 2:
+                                    vdata["needs_human_review"] = True
+                                history.append({
+                                    "timestamp": datetime.now().isoformat(),
+                                    "status": "failed",
+                                    "attempt": attempts,
+                                    "derived_answer": derived_ans,
+                                    "remarks": remarks
+                                })
+                                vdata["history"] = history
 
-                    # Update question_data embedded structure
-                    q_data = q_row.get("question_data") or {}
-                    q_data["verified"] = is_verified
-                    q_data["verification_data"] = vdata
+                        # Update question_data embedded structure
+                        q_data = q_row.get("question_data") or {}
+                        q_data["verified"] = is_verified
+                        q_data["verification_data"] = vdata
 
-                    # Clear lock and save to Supabase
-                    client_sb.table("staged_questions").update({
-                        "verified": is_verified,
-                        "verification_data": vdata,
-                        "question_data": q_data,
-                        "verification_batch_id": None
-                    }).eq("id", q_id).execute()
+                        # Clear lock and save to Supabase
+                        client_sb.table("staged_questions").update({
+                            "verified": is_verified,
+                            "verification_data": vdata,
+                            "question_data": q_data,
+                            "verification_batch_id": None
+                        }).eq("id", q_id).execute()
+                    except Exception as item_err:
+                        print(f"[Verification Polling] Unexpected error processing verdict for {q_id}, skipping (will remain locked and retried on next poll): {item_err}")
+                        continue
 
                 # Mark batch session as completed
                 sdata["status"] = "completed"
