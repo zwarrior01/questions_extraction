@@ -6799,8 +6799,21 @@ function initYouTubeIngestion() {
     const ytiDismissCreatorBtn = document.getElementById('yti-dismiss-creator-btn');
 
     // Step 3 Normalization Elements
+    const ytiStep3Card = document.getElementById('yti-step3-card');
     const ytiRawOutput = document.getElementById('yti-raw-output');
     const ytiNormalizeBtn = document.getElementById('yti-normalize-btn');
+
+    // Existing-Data Check Elements (runs right after Step 2 metadata fetch)
+    const ytiStepsSkippedBanner = document.getElementById('yti-steps-skipped-banner');
+    const ytiStepsSkippedText = document.getElementById('yti-steps-skipped-text');
+    const videoExistsModal = document.getElementById('video-exists-modal');
+    const videoExistsSummary = document.getElementById('video-exists-summary');
+    const videoExistsMergedNote = document.getElementById('video-exists-merged-note');
+    const videoExistsQuestion = document.getElementById('video-exists-question');
+    const closeVideoExistsModalBtn = document.getElementById('close-video-exists-modal-btn');
+    const rerunFromScratchBtn = document.getElementById('rerun-from-scratch-btn');
+    const useExistingDataBtn = document.getElementById('use-existing-data-btn');
+    const goToPendingReviewBtn = document.getElementById('go-to-pending-review-btn');
 
     // Step 4 & 5 Validation Elements
     const ytiValidationCard = document.getElementById('yti-validation-card');
@@ -6934,6 +6947,8 @@ function initYouTubeIngestion() {
             }
 
             showToast('Video metadata fetched successfully.', 'success');
+
+            await checkExistingVideoData(url);
         } catch (err) {
             console.error('Metadata fetch error:', err);
             showToast(err.message, 'error');
@@ -6942,6 +6957,85 @@ function initYouTubeIngestion() {
             ytiFetchMetaBtn.innerHTML = origHtml;
         }
     });
+
+    // Existing-Data Check: right after Step 2 metadata succeeds, before Step 3 is touched.
+    // Lets the user skip re-running the external video-watching agent if this video/chapter
+    // combination already has staged review-queue data.
+    async function checkExistingVideoData(youtubeUrl) {
+        const chapterId = chapterSel?.value;
+        if (!chapterId) return; // Can't scope the check without a chapter selected yet.
+
+        try {
+            const params = new URLSearchParams({ youtube_url: youtubeUrl, chapter_id: chapterId });
+            const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/check-existing?${params.toString()}`);
+            const data = await res.json();
+            if (!res.ok || !data.exists) return;
+
+            openVideoExistsModal(data.counts || {});
+        } catch (err) {
+            // Non-fatal: if the check itself fails, just let the user proceed with Step 3 as normal.
+            console.error('Existing-data check failed:', err);
+        }
+    }
+
+    function openVideoExistsModal(counts) {
+        const approved = counts.approved || 0;
+        const merged = counts.merged || 0;
+        const pending = counts.pending || 0;
+        const rejected = counts.rejected || 0;
+
+        if (videoExistsSummary) {
+            videoExistsSummary.textContent = `${approved} approved, ${pending} pending, ${rejected} rejected topic(s) found.`;
+        }
+        if (videoExistsMergedNote) {
+            if (merged > 0) {
+                videoExistsMergedNote.textContent = `(+${merged} merged into existing topics — see the Merged tab)`;
+                videoExistsMergedNote.style.display = 'block';
+            } else {
+                videoExistsMergedNote.style.display = 'none';
+            }
+        }
+
+        const hasApproved = approved > 0;
+        if (videoExistsQuestion) {
+            videoExistsQuestion.textContent = hasApproved
+                ? 'Use the existing approved data and skip straight to question generation, or re-run the full pipeline from scratch?'
+                : 'Nothing approved yet to reuse. Review the pending topics first, or re-run the full pipeline from scratch?';
+        }
+        if (useExistingDataBtn) useExistingDataBtn.style.display = hasApproved ? 'inline-flex' : 'none';
+        if (goToPendingReviewBtn) goToPendingReviewBtn.style.display = hasApproved ? 'none' : 'inline-flex';
+
+        if (videoExistsModal) videoExistsModal.style.display = 'flex';
+    }
+
+    function closeVideoExistsModal() {
+        if (videoExistsModal) videoExistsModal.style.display = 'none';
+    }
+
+    function skipToReviewQueue(status) {
+        closeVideoExistsModal();
+
+        if (ytiStep3Card) ytiStep3Card.style.display = 'none';
+        if (ytiValidationCard) ytiValidationCard.style.display = 'none';
+        if (ytiStagingCard) ytiStagingCard.style.display = 'none';
+        if (ytiStepsSkippedText) {
+            ytiStepsSkippedText.textContent = status === 'approved'
+                ? 'Using existing approved data for this video — Steps 3–7 skipped.'
+                : 'Reviewing existing pending data for this video — Steps 3–7 skipped.';
+        }
+        if (ytiStepsSkippedBanner) ytiStepsSkippedBanner.style.display = 'block';
+
+        setReviewQueueStatusFilter(status);
+
+        if (reviewQueueCard) {
+            reviewQueueCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    closeVideoExistsModalBtn?.addEventListener('click', closeVideoExistsModal);
+    rerunFromScratchBtn?.addEventListener('click', closeVideoExistsModal);
+    useExistingDataBtn?.addEventListener('click', () => skipToReviewQueue('approved'));
+    goToPendingReviewBtn?.addEventListener('click', () => skipToReviewQueue('pending'));
 
     // Step 3: Normalize
     ytiNormalizeBtn?.addEventListener('click', async () => {
@@ -7251,14 +7345,19 @@ function initYouTubeIngestion() {
         return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
     }
 
+    function setReviewQueueStatusFilter(status) {
+        reviewFilterBtns.forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-yt-review-status') === status);
+        });
+        currentReviewQueueStatus = status;
+        selectedReviewQueueIds.clear();
+        updateBulkButtonsState();
+        loadReviewQueue();
+    }
+
     reviewFilterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            reviewFilterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentReviewQueueStatus = btn.getAttribute('data-yt-review-status');
-            selectedReviewQueueIds.clear();
-            updateBulkButtonsState();
-            loadReviewQueue();
+            setReviewQueueStatusFilter(btn.getAttribute('data-yt-review-status'));
         });
     });
 

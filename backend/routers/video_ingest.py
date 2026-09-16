@@ -94,6 +94,50 @@ def get_metadata(req: MetadataRequest):
         raise HTTPException(status_code=500, detail=f"Failed to fetch video metadata: {str(e)}")
 
 
+@router.get("/check-existing")
+def check_existing_data(
+    youtube_url: str = Query(..., description="Full YouTube video URL or 11-char ID"),
+    chapter_id: str = Query(..., description="Supabase chapter UUID to scope the check to")
+):
+    """
+    Checks whether this video already has subtopic_match_candidates staged for the given
+    chapter, before the user re-runs the external video-watching agent. Lets the frontend
+    offer 'use existing data' vs 're-run from scratch' right after Step 2 (metadata fetch),
+    before any of Steps 3-7 (paste output, normalize, validate, match & stage) run.
+    """
+    try:
+        v_id = extract_video_id(youtube_url)
+        sb = get_supabase_client()
+
+        vr = sb.table("video_resources").select("id").eq("youtube_video_id", v_id).limit(1).execute()
+        empty_counts = {"approved": 0, "merged": 0, "pending": 0, "rejected": 0}
+        if not vr.data:
+            return {"status": "success", "exists": False, "video_id": v_id, "counts": empty_counts}
+
+        source_video_id = vr.data[0]["id"]
+        res = sb.table("subtopic_match_candidates").select("status") \
+            .eq("source_video_id", source_video_id) \
+            .eq("chapter_id", chapter_id) \
+            .execute()
+
+        counts = dict(empty_counts)
+        for row in (res.data or []):
+            st = row.get("status")
+            if st in counts:
+                counts[st] += 1
+
+        return {
+            "status": "success",
+            "exists": sum(counts.values()) > 0,
+            "video_id": v_id,
+            "counts": counts
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to check existing video data: {str(e)}")
+
+
 @router.post("/normalize")
 def normalize_output(req: NormalizeRequest):
     """
