@@ -582,7 +582,8 @@ def generate_questions(
     session_id: Optional[str] = None,
     auto_stage_supabase: bool = False,
     prebuilt_system_prompt: Optional[str] = None,
-    chunk_reference: Optional[Dict[str, Any]] = None
+    chunk_reference: Optional[Dict[str, Any]] = None,
+    is_simulation_only: bool = False
 ) -> List[Dict[str, Any]]:
     """
     Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
@@ -1040,6 +1041,7 @@ def generate_questions(
             "subject": subj_name,
             "session_id": session_id,
             "is_ai_generated": True,
+            "is_simulation_only": is_simulation_only,
             "verified": None,
             "verification_data": {
                 "remarks": None,
@@ -1050,6 +1052,18 @@ def generate_questions(
             "sources": sources_metadata
         }
 
+        # Simulation-only batches skip the Gemini verification pass by design (R&D use,
+        # never served to real students) -- stage them as already verified so the normal
+        # promote_verified_questions() step can pick them up unchanged.
+        if is_simulation_only:
+            q_obj["verified"] = True
+            q_obj["verification_data"]["remarks"] = "Simulation-only batch: Gemini verification bypassed by request (R&D use, not served to real students)."
+            q_obj["verification_data"]["history"] = [{
+                "attempt": 1,
+                "verdict": "bypassed_verification_simulation_only",
+                "remarks": q_obj["verification_data"]["remarks"]
+            }]
+
         # Optional auto-staging to Supabase
         if auto_stage_supabase and session_id:
             try:
@@ -1058,7 +1072,7 @@ def generate_questions(
                     session_id=session_id,
                     question_data=q_obj,
                     question_number=str(idx + 1),
-                    verified=None,
+                    verified=q_obj.get("verified"),
                     verification_data=q_obj["verification_data"],
                     sources=sources_metadata
                 )

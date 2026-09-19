@@ -23,6 +23,7 @@ from backend.services.supabase_service import get_supabase_client
 from backend.services.extractor import get_llm_client
 from backend.services.token_logger import log_token_usage
 from backend.services.review_queue_service import find_or_create_video_resource
+from backend.services.embedding_service import embed_texts_openai, cosine_similarity
 
 logger = logging.getLogger("video_ingest_service")
 
@@ -677,26 +678,225 @@ def merge_gap_fills(normalized: Dict[str, Any], gap_responses: List[Any]) -> Dic
 
 
 # =========================================================================
-# STEP 6: TOPIC MATCHING & KEY CONCEPTS SUMMARY (LLM CALL)
+# STEP 6: TOPIC & SUBTOPIC MATCHING (EMBEDDING RETRIEVAL + LLM CONFIRMATION)
 # =========================================================================
 
-TOPIC_MATCH_PROMPT_TEMPLATE = """Match this video topic to the correct topic in the curriculum database, and prepare the data to store for it.
+def find_topic_subtopic_candidates(
+    topic_label: Optional[str] = None,
+    concept_summary: Optional[str] = None,
+    chapter_id: Optional[str] = None,
+    query_text: Optional[str] = None,
+    top_k_topics: int = 5,
+    top_k_subtopics: int = 5,
+    api_key: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Given a video topic label + concept summary, OR a direct query_text (such as key_concepts_summary),
+    generates an OpenAI embedding (text-embedding-3-small) and finds:
+    1. Top-k candidate topics for the chapter with similarity scores.
+    2. Candidate subtopics under each candidate topic with similarity scores.
+
+    Returns:
+    {
+        "topic_candidates": [
+            {
+                "topic_id": "...",
+                "name": "...",
+                "similarity": 0.85,
+                "subtopics": [
+                    {"subtopic_id": "...", "name": "...", "similarity": 0.88},
+                    ...
+                ]
+            },
+            ...
+        ]
+    }
+    """
+    if not chapter_id:
+        return {"topic_candidates": []}
+
+    sb = get_supabase_client()
+
+    # 1. Format query text and compute OpenAI embedding
+    if not query_text or not query_text.strip():
+        query_parts = [p.strip() for p in [topic_label, concept_summary] if p and p.strip()]
+        resolved_query = ". ".join(query_parts) if query_parts else "Topic"
+    else:
+        resolved_query = query_text.strip()
+
+    query_embs = embed_texts_openai([resolved_query], api_key=api_key)
+    if not query_embs:
+        return {"topic_candidates": []}
+    query_vec = query_embs[0]
+
+    # 2. Query all topic embeddings for this chapter
+    topic_rows_query = sb.table("topic_subtopic_embeddings")\
+        .select("id, topic_id, name, embedding")\
+        .eq("chapter_id", chapter_id)\
+        .not_.is_("topic_id", "null")
+    topic_rows = topic_rows_query.execute().data or []
+
+    # If no embeddings found for this chapter, trigger on-demand embedding backfill for the chapter
+    if not topic_rows:
+        try:
+            from backend.services.embedding_service import embed_and_store_topic_subtopic_taxonomy
+            embed_and_store_topic_subtopic_taxonomy(chapter_id=chapter_id, api_key=api_key)
+            topic_rows = topic_rows_query.execute().data or []
+        except Exception as e:
+            logger.warning(f"On-demand chapter taxonomy embedding failed for chapter '{chapter_id}': {e}")
+
+    # 3. Query textbook chunks for this chapter to blend textbook similarity into scoring
+    tb_topic_embs: Dict[str, List[List[float]]] = {}
+    tb_subtopic_embs: Dict[str, List[List[float]]] = {}
+    try:
+        tb_res = sb.table("textbook_chunks")\
+            .select("id, topic_id, subtopic_id, embedding")\
+            .eq("chapter_id", chapter_id)\
+            .not_.is_("embedding", "null")\
+            .execute()
+        for row in (tb_res.data or []):
+            raw_emb = row.get("embedding")
+            if not raw_emb:
+                continue
+            if isinstance(raw_emb, str):
+                raw_emb = json.loads(raw_emb)
+            tid = row.get("topic_id")
+            sid = row.get("subtopic_id")
+            if tid:
+                tb_topic_embs.setdefault(str(tid), []).append(raw_emb)
+            if sid:
+                tb_subtopic_embs.setdefault(str(sid), []).append(raw_emb)
+    except Exception as tb_err:
+        logger.warning(f"Failed to fetch textbook chunks for blending in chapter '{chapter_id}': {tb_err}")
+
+    # 4. Compute similarity against topics (blended: 0.5 * taxonomy + 0.5 * best_textbook_chunk)
+    scored_topics = []
+    for r in topic_rows:
+        tid = str(r.get("topic_id"))
+        t_name = r.get("name")
+        emb = r.get("embedding")
+        if not tid or not emb:
+            continue
+        if isinstance(emb, str):
+            emb = json.loads(emb)
+        tax_sim = float(cosine_similarity(query_vec, emb))
+
+        # Best textbook chunk score for this topic
+        topic_chunk_embs = tb_topic_embs.get(tid, [])
+        best_tb_score = max((float(cosine_similarity(query_vec, te)) for te in topic_chunk_embs), default=None)
+
+        if best_tb_score is not None:
+            blended_sim = 0.5 * tax_sim + 0.5 * best_tb_score
+        else:
+            blended_sim = tax_sim
+
+        scored_topics.append({
+            "topic_id": tid,
+            "name": t_name,
+            "similarity": round(blended_sim, 4),
+            "taxonomy_similarity": round(tax_sim, 4),
+            "textbook_similarity": round(best_tb_score, 4) if best_tb_score is not None else None
+        })
+
+    # Sort topics descending by blended similarity
+    scored_topics.sort(key=lambda x: x["similarity"], reverse=True)
+    top_topics = scored_topics[:top_k_topics]
+
+    # 5. For candidate topics, fetch and score subtopics
+    candidate_topic_ids = [t["topic_id"] for t in top_topics]
+
+    subtopics_db = []
+    if candidate_topic_ids:
+        sub_meta_res = sb.table("subtopics")\
+            .select("id, topic_id, name")\
+            .in_("topic_id", candidate_topic_ids)\
+            .execute()
+        subtopics_db = sub_meta_res.data or []
+
+    subtopic_ids = [s["id"] for s in subtopics_db]
+
+    subtopic_embs_map = {}
+    if subtopic_ids:
+        sub_embs_res = sb.table("topic_subtopic_embeddings")\
+            .select("subtopic_id, name, embedding")\
+            .in_("subtopic_id", subtopic_ids)\
+            .execute()
+        for se in (sub_embs_res.data or []):
+            sid = se.get("subtopic_id")
+            s_emb = se.get("embedding")
+            if sid and s_emb:
+                if isinstance(s_emb, str):
+                    s_emb = json.loads(s_emb)
+                subtopic_embs_map[str(sid)] = s_emb
+
+    # Group and score subtopics per candidate topic
+    topic_candidates_result = []
+    for t in top_topics:
+        t_id = t["topic_id"]
+        t_subs_meta = [s for s in subtopics_db if str(s.get("topic_id")) == t_id]
+
+        scored_subs = []
+        for sm in t_subs_meta:
+            s_id = str(sm["id"])
+            s_name = sm.get("name")
+            s_emb = subtopic_embs_map.get(s_id)
+            sub_tax_sim = float(cosine_similarity(query_vec, s_emb)) if s_emb else 0.0
+
+            # Best textbook chunk score for this subtopic
+            sub_chunk_embs = tb_subtopic_embs.get(s_id, [])
+            best_sub_tb_score = max((float(cosine_similarity(query_vec, te)) for te in sub_chunk_embs), default=None)
+
+            if best_sub_tb_score is not None:
+                sub_blended_sim = 0.5 * sub_tax_sim + 0.5 * best_sub_tb_score
+            else:
+                sub_blended_sim = sub_tax_sim
+
+            scored_subs.append({
+                "subtopic_id": s_id,
+                "name": s_name,
+                "similarity": round(sub_blended_sim, 4),
+                "taxonomy_similarity": round(sub_tax_sim, 4),
+                "textbook_similarity": round(best_sub_tb_score, 4) if best_sub_tb_score is not None else None
+            })
+
+        scored_subs.sort(key=lambda x: x["similarity"], reverse=True)
+        top_subs = scored_subs[:top_k_subtopics]
+
+        topic_candidates_result.append({
+            "topic_id": t["topic_id"],
+            "name": t["name"],
+            "similarity": t["similarity"],
+            "taxonomy_similarity": t["taxonomy_similarity"],
+            "textbook_similarity": t["textbook_similarity"],
+            "subtopics": top_subs
+        })
+
+    return {
+        "topic_candidates": topic_candidates_result
+    }
+
+
+TOPIC_MATCH_PROMPT_TEMPLATE = """Match this video topic to the correct curriculum topic and subtopic in the database, and synthesize an LLM-optimized concept summary.
 
 Video topic label: "{topic_label}"
 Video topic summary: "{concept_summary}"
 Video segments (concept and practice sections with timestamps):
 {segments_json}
 
-Available topics in this chapter:
-{db_topics_list}
+Available candidate topics and subtopics in this chapter (pre-filtered and ranked by semantic relevance):
+{candidate_curriculum_text}
 
 Task:
-1. Match the video topic label to the correct database topic — different phrasing for the same concept should still match. Return null if no topic is a genuine conceptual match; do not guess.
-2. Write a key_concepts_summary: 3-5 sentences covering what this video topic teaches, how it connects to the broader chapter, and which specific sub-concepts and practice-question types it covers (pull from the segments' labels and question_types) — written for another LLM to later judge relevance to a specific missed question, not for a human reader.
+1. Match the video topic label to the best curriculum topic and subtopic:
+   - "matched_topic_id": UUID of the matching topic from the candidates above. Return null if no topic is a genuine conceptual match; do not guess.
+   - "matched_subtopic_id": UUID of the matching subtopic under that topic. Return null if no candidate subtopic fits the specific lesson (meaning a new subtopic should be proposed under this topic), or if matched_topic_id is null.
+2. "confidence": Number between 0.0 and 1.0 reflecting confidence in the match.
+3. "key_concepts_summary": 3-5 sentences covering what this video topic teaches, how it connects to the broader chapter, and which specific sub-concepts and practice-question types it covers (pull from the segments' labels and question_types) — written for another LLM to later judge relevance to a specific missed question, not for a human reader.
 
 Respond as JSON:
 {{
   "matched_topic_id": "uuid or null",
+  "matched_subtopic_id": "uuid or null",
   "confidence": number,
   "key_concepts_summary": "string"
 }}"""
@@ -774,25 +974,50 @@ def _is_truncated_empty(content_str: str, finish_reason: Optional[str], reasonin
     return reasoning_tokens >= TRUNCATION_REASONING_TOKEN_FRACTION * max_tokens
 
 
+def _format_candidate_curriculum_text(candidate_topics: List[Dict[str, Any]], fallback_db_topics: List[Dict[str, Any]]) -> str:
+    """Formats candidate topics and their subtopics into a clean, structured prompt text."""
+    if not candidate_topics:
+        # Fallback to flat topic list if embedding search returned empty
+        lines = []
+        for t in fallback_db_topics:
+            lines.append(f'- Topic ID: {t.get("id")}, Name: "{t.get("name")}"')
+        return "\n".join(lines) if lines else "No topics registered for this chapter."
+
+    lines = []
+    for t in candidate_topics:
+        sim_str = f" (relevance: {t['similarity']:.2f})" if "similarity" in t else ""
+        lines.append(f'- Topic ID: {t.get("topic_id")}, Name: "{t.get("name")}"{sim_str}')
+        subtopics = t.get("subtopics") or []
+        if subtopics:
+            for s in subtopics:
+                s_sim_str = f" (relevance: {s['similarity']:.2f})" if "similarity" in s else ""
+                lines.append(f'  * Subtopic ID: {s.get("subtopic_id")}, Name: "{s.get("name")}"{s_sim_str}')
+        else:
+            lines.append('  * (No registered subtopics under this topic)')
+    return "\n".join(lines)
+
+
 def match_topics_to_curriculum(
     validated_json: Dict[str, Any],
     db_topics: List[Dict[str, Any]],
+    chapter_id: Optional[str] = None,
     model_name: str = "muse-spark-1.2-contributor"
 ) -> List[Dict[str, Any]]:
     """
-    For each topic in the validated JSON, makes one Meta LLM call to:
-    1. Match to the best syllabus topic in the chapter.
-    2. Synthesize an LLM-optimized key_concepts_summary.
+    For each topic in the validated JSON:
+    1. Uses OpenAI embeddings (text-embedding-3-small) to retrieve candidate topics + subtopics
+       ranked by cosine similarity.
+    2. Makes one LLM call to match the video topic to the best syllabus topic AND subtopic.
+    3. Synthesizes an LLM-optimized key_concepts_summary.
     """
     topics = validated_json.get("topics", [])
     if not topics:
         return []
 
-    # Format db_topics into a clean prompt list
-    db_topics_lines = []
-    for t in db_topics:
-        db_topics_lines.append(f'- ID: {t.get("id")}, Name: "{t.get("name")}"')
-    db_topics_str = "\n".join(db_topics_lines) if db_topics_lines else "No topics registered for this chapter."
+    # Derive chapter_id from db_topics if not explicitly provided
+    resolved_chapter_id = chapter_id
+    if not resolved_chapter_id and db_topics:
+        resolved_chapter_id = db_topics[0].get("chapter_id")
 
     meta_key = os.getenv("META_API_KEY")
     if not meta_key:
@@ -801,18 +1026,34 @@ def match_topics_to_curriculum(
     target_model = model_name or "muse-spark-1.2-contributor"
     provider, client_type, client = get_llm_client(api_key=meta_key, model_name=target_model)
 
-
     results = []
     for topic in topics:
         t_label = topic.get("topic_label", "")
         c_summary = topic.get("concept_summary", "")
         segments_json_str = json.dumps(topic.get("segments", []), indent=2)
 
+        # 1. Embedding-based candidate retrieval
+        candidate_hierarchy = []
+        if resolved_chapter_id:
+            try:
+                candidates_res = find_topic_subtopic_candidates(
+                    topic_label=t_label,
+                    concept_summary=c_summary,
+                    chapter_id=resolved_chapter_id,
+                    top_k_topics=5,
+                    top_k_subtopics=5
+                )
+                candidate_hierarchy = candidates_res.get("topic_candidates", [])
+            except Exception as cand_err:
+                logger.warning(f"Candidate retrieval error for '{t_label}': {cand_err}")
+
+        candidate_curriculum_str = _format_candidate_curriculum_text(candidate_hierarchy, db_topics)
+
         prompt = TOPIC_MATCH_PROMPT_TEMPLATE.format(
             topic_label=t_label,
             concept_summary=c_summary,
             segments_json=segments_json_str,
-            db_topics_list=db_topics_str,
+            candidate_curriculum_text=candidate_curriculum_str,
         )
 
         content_str, finish_reason, reasoning_tokens = "", None, None
@@ -825,7 +1066,7 @@ def match_topics_to_curriculum(
             logger.warning(f"Topic matching LLM call failed for '{t_label}': {e}")
             call_failed = True
 
-        retry_outcome = None  # None | "retried-and-succeeded" | "retried-and-still-failed"
+        retry_outcome = None
         if not call_failed and _is_truncated_empty(content_str, finish_reason, reasoning_tokens, TOPIC_MATCH_MAX_TOKENS):
             logger.warning(
                 f"Truncation detected for '{t_label}' (model={target_model}): empty content, "
@@ -858,32 +1099,36 @@ def match_topics_to_curriculum(
             parsed_match = {}
 
         matched_id = parsed_match.get("matched_topic_id")
+        matched_subtopic_id = parsed_match.get("matched_subtopic_id")
+
         # Validate that matched_id actually belongs to the db_topics list
         valid_ids = {str(t["id"]) for t in db_topics if "id" in t}
         if matched_id and str(matched_id) not in valid_ids:
             matched_id = None
 
+        # Validate that matched_subtopic_id belongs to that matched topic
+        if matched_id:
+            candidate_topic_entry = next((tc for tc in candidate_hierarchy if tc["topic_id"] == str(matched_id)), None)
+            valid_sub_ids = {s["subtopic_id"] for s in (candidate_topic_entry.get("subtopics") or [])} if candidate_topic_entry else set()
+            if matched_subtopic_id and valid_sub_ids and str(matched_subtopic_id) not in valid_sub_ids:
+                matched_subtopic_id = None
+        else:
+            matched_subtopic_id = None
+
         confidence = float(parsed_match.get("confidence", 0.0) if parsed_match.get("confidence") is not None else 0.0)
 
-        # Guard: a null match paired with non-zero confidence is a contradiction the model
-        # should never produce (it either found a genuine match or it didn't) -- observed in
-        # practice from muse-spark-1.2-contributor, but nothing about this is model-specific,
-        # so it's enforced here unconditionally. Treat it the same as a failed match rather than
-        # staging the contradictory pair, so low_confidence (computed downstream from confidence
-        # in stage_for_review) correctly flags it for review instead of looking like a confident hit.
-        if matched_id is None and confidence > 0.0:
-            logger.warning(
-                f"Match guard: '{t_label}' returned matched_topic_id=null with confidence={confidence} "
-                f"(model={target_model}) -- treating as a failed match, forcing confidence to 0.0."
-            )
-            confidence = 0.0
+        # Guard: a null match paired with non-zero confidence is a contradiction
+        if matched_id is None:
+            if confidence > 0.0:
+                logger.warning(
+                    f"Match guard: '{t_label}' returned matched_topic_id=null with confidence={confidence} "
+                    f"(model={target_model}) -- treating as a failed match, forcing confidence to 0.0."
+                )
+                confidence = 0.0
+            matched_subtopic_id = None
 
         key_concepts = parsed_match.get("key_concepts_summary") or c_summary or f"Topic covering {t_label}"
 
-        # Outcome tagging so a null/0-confidence row can be told apart after the fact: was this a
-        # genuine no-match (model responded normally and found nothing), or did it only end up here
-        # because a truncated call couldn't be recovered even after retrying? retry_outcome is only
-        # set when the truncation signature actually fired above; otherwise this was a normal call.
         if retry_outcome is not None:
             match_outcome = retry_outcome
         else:
@@ -891,7 +1136,7 @@ def match_topics_to_curriculum(
 
         logger.info(
             f"Match outcome for '{t_label}' (model={target_model}): {match_outcome} | "
-            f"matched_topic_id={matched_id} confidence={confidence}"
+            f"matched_topic_id={matched_id} matched_subtopic_id={matched_subtopic_id} confidence={confidence}"
         )
 
         results.append({
@@ -899,8 +1144,10 @@ def match_topics_to_curriculum(
             "start_timestamp": topic.get("start_timestamp"),
             "end_timestamp": topic.get("end_timestamp"),
             "matched_topic_id": matched_id,
+            "matched_subtopic_id": matched_subtopic_id,
             "confidence": confidence,
             "key_concepts_summary": key_concepts,
+            "candidate_matches": candidate_hierarchy,
             "segments": topic.get("segments", []),
             "is_prerequisite": topic.get("is_prerequisite", False),
             "concept_summary": c_summary,
@@ -1116,6 +1363,8 @@ def stage_for_review(
         }
         if match.get("absorbed_segments_count"):
             agent_payload["absorbed_segments_count"] = match["absorbed_segments_count"]
+        if match.get("candidate_matches"):
+            agent_payload["candidate_matches"] = match["candidate_matches"]
         if is_new_topic_candidate:
             agent_payload["new_topic_suggestion"] = match.get("new_topic_suggestion")
 
@@ -1130,7 +1379,7 @@ def stage_for_review(
             "low_confidence": bool(conf < 0.70),
             "new_subtopic_label": match.get("topic_label", "Untitled Topic"),
             "matched_topic_id": match.get("matched_topic_id"),
-            "matched_subtopic_id": None,
+            "matched_subtopic_id": match.get("matched_subtopic_id"),
             "sample_text": match.get("key_concepts_summary", "")[:1000],
             "model_name": match.get("model_name"),
             "proposed_action": "new_topic_candidate" if is_new_topic_candidate else None,

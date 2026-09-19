@@ -69,6 +69,11 @@
                     <span>YouTube Ingest</span>
                     <span class="badge" style="background: linear-gradient(135deg, #EF4444, #F43F5E); color: white; display: inline-block;">Stage 0</span>
                 </button>
+                <button class="nav-btn" data-tab="embedding-tab">
+                    <i class="fa-solid fa-vector-square" style="color: #10B981;"></i>
+                    <span>Embedding Studio</span>
+                    <span class="badge" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white; display: inline-block;">pgvector</span>
+                </button>
             </nav>
 
             <div class="api-card">
@@ -1806,6 +1811,279 @@
 
                 </div>
             </section>
+
+            <!-- EMBEDDING STUDIO TAB -->
+            <section id="embedding-tab" class="tab-content">
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+
+                    <!-- Hero Banner -->
+                    <div class="card glass-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%); border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                            <div>
+                                <h2 style="margin: 0 0 6px 0; font-size: 20px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-solid fa-vector-square" style="color: #10B981;"></i>
+                                    Textbook pgvector Embedding Studio
+                                </h2>
+                                <p style="margin: 0; font-size: 13px; color: var(--text-muted);">
+                                    Chunk, embed, and store textbook PDFs directly into Supabase <code style="color: #10B981;">public.textbook_chunks</code> with 1536-dimensional vectors.
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    <i class="fa-solid fa-brain"></i> text-embedding-3-small
+                                </span>
+                                <span class="badge" style="background: rgba(6, 182, 212, 0.15); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    <i class="fa-solid fa-database"></i> pgvector (1536d)
+                                </span>
+                                <span class="badge" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    <i class="fa-solid fa-scissors"></i> 1000ch / 150ch overlap
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chapter & Source Selection Card -->
+                    <div class="card glass-card">
+                        <div class="card-header" style="margin-bottom: 18px;">
+                            <h3 style="display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                                <i class="fa-solid fa-book-open" style="color: #10B981;"></i>
+                                Select Target Chapter &amp; Textbook Source
+                            </h3>
+                            <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">
+                                Choose the taxonomy hierarchy to query existing embeddings or trigger background extraction &amp; embedding.
+                            </p>
+                        </div>
+
+                        <!-- 4-Level Cascading Dropdowns -->
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="emb-board-sel"><i class="fa-solid fa-building-columns"></i> Board / Branch</label>
+                                <select id="emb-board-sel">
+                                    <option value="">Loading boards...</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="emb-class-sel"><i class="fa-solid fa-graduation-cap"></i> Class / Grade</label>
+                                <select id="emb-class-sel" disabled>
+                                    <option value="">Select Board first</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="emb-subject-sel"><i class="fa-solid fa-flask"></i> Subject</label>
+                                <select id="emb-subject-sel" disabled>
+                                    <option value="">Select Class first</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="emb-chapter-sel"><i class="fa-solid fa-book"></i> Chapter</label>
+                                <select id="emb-chapter-sel" disabled>
+                                    <option value="">Select Subject first</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Chapter Status / Embedding Metadata Bar -->
+                        <div id="emb-chapter-meta-card" style="display: none; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span id="emb-chapter-status-dot" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #94A3B8;"></span>
+                                    <div>
+                                        <span id="emb-chapter-status-title" style="font-weight: 600; font-size: 14px; color: var(--text-main);">Checking Status...</span>
+                                        <div id="emb-chapter-status-desc" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;"></div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span id="emb-chunk-count-badge" class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 13px; font-weight: 600; padding: 4px 12px;">
+                                        0 Chunks
+                                    </span>
+                                    <button id="emb-delete-chunks-btn" class="btn btn-outline btn-xs" style="color: #EF4444; border-color: rgba(239, 68, 68, 0.4); display: none;" title="Delete all pgvector chunks for this chapter">
+                                        <i class="fa-solid fa-trash"></i> Delete Chunks
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Textbook URL Input and OpenAI API Key -->
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="emb-textbook-url">
+                                    <i class="fa-solid fa-file-pdf"></i> Textbook PDF URL / Google Drive / S3 Link
+                                    <span style="font-weight: normal; color: var(--text-muted); font-size: 11px;">(Auto-loaded from chapter record, or enter custom URL)</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="emb-textbook-url" 
+                                    placeholder="https://... (Direct PDF link, Google Drive view/download link, or S3 URL)"
+                                    style="width: 100%; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 13px;"
+                                >
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="emb-openai-key-input">
+                                    <i class="fa-solid fa-key"></i> OpenAI API Key <span style="font-weight: normal; color: var(--text-muted); font-size: 11px;">(Optional override)</span>
+                                </label>
+                                <input 
+                                    type="password" 
+                                    id="emb-openai-key-input" 
+                                    placeholder="sk-... (Leave blank for server .env)"
+                                    style="width: 100%; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 13px;"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div style="display: flex; gap: 12px; align-items: center; justify-content: flex-end; flex-wrap: wrap;">
+                            <button class="btn btn-outline" id="emb-refresh-btn" disabled>
+                                <i class="fa-solid fa-rotate"></i> Refresh Status
+                            </button>
+                            <button class="btn btn-outline" id="emb-reembed-btn" style="color: #F59E0B; border-color: rgba(245, 158, 11, 0.4); display: none;">
+                                <i class="fa-solid fa-arrows-rotate"></i> Force Re-embed
+                            </button>
+                            <button class="btn btn-primary" id="emb-start-btn" disabled style="min-width: 180px; font-weight: 600; padding: 10px 20px;">
+                                <i class="fa-solid fa-play"></i>
+                                <span id="emb-start-btn-text">Embed Textbook</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Progress & Job Monitoring Card -->
+                    <div id="emb-progress-card" class="card glass-card" style="display: none;">
+                        <div class="card-header" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h3 style="display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                                    <i class="fa-solid fa-circle-notch fa-spin" id="emb-spinner-icon" style="color: #10B981;"></i>
+                                    Embedding Job Progress
+                                </h3>
+                                <p id="emb-progress-subtitle" style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">
+                                    Job initialized...
+                                </p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span id="emb-stage-badge" class="badge" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    QUEUED
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div style="margin-bottom: 14px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 600;">
+                                <span id="emb-progress-label" style="color: var(--text-muted);">Initializing...</span>
+                                <span id="emb-progress-percent" style="color: #10B981;">0%</span>
+                            </div>
+                            <div style="width: 100%; height: 10px; background: rgba(0, 0, 0, 0.3); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+                                <div id="emb-progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #10B981, #06B6D4); border-radius: 6px; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Execution Logs Stream Console -->
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin: 0;">
+                                    <i class="fa-solid fa-terminal"></i> Live Execution Log
+                                </label>
+                                <button id="emb-clear-logs-btn" class="btn btn-outline btn-xs" style="font-size: 11px; padding: 2px 8px;">
+                                    Clear Logs
+                                </button>
+                            </div>
+                            <div id="emb-log-console" style="background: rgba(10, 15, 29, 0.85); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; color: #CBD5E1; max-height: 240px; overflow-y: auto; line-height: 1.5; white-space: pre-wrap; word-break: break-word;">
+                                <div style="color: var(--text-muted); font-style: italic;">Log output will appear here as the embedding pipeline runs...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Global Questions Table Embedding Backfill Card -->
+                    <div class="card glass-card" style="border: 1px solid rgba(6, 182, 212, 0.3); background: linear-gradient(135deg, rgba(6, 182, 212, 0.04) 0%, rgba(99, 102, 241, 0.04) 100%);">
+                        <div class="card-header" style="margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <h3 style="display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                                    <i class="fa-solid fa-layer-group" style="color: #06B6D4;"></i>
+                                    Global Questions Table Embedding Backfill (pgvector)
+                                </h3>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">
+                                    One-time batch backfill to populate 1536-dimensional embeddings for all rows in <code style="color: #06B6D4;">public.questions</code> where embedding is NULL.
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <button class="btn btn-outline btn-xs" id="qemb-refresh-stats-btn" title="Refresh questions table embedding stats">
+                                    <i class="fa-solid fa-rotate"></i> Refresh Stats
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Questions Stats Summary Grid -->
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px;">
+                            <div style="background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
+                                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Total Questions</div>
+                                <div id="qemb-stat-total" style="font-size: 22px; font-weight: 700; color: var(--text-main); margin-top: 4px;">...</div>
+                            </div>
+                            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
+                                <div style="font-size: 11px; color: #10B981; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Embedded in pgvector</div>
+                                <div id="qemb-stat-embedded" style="font-size: 22px; font-weight: 700; color: #10B981; margin-top: 4px;">...</div>
+                            </div>
+                            <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
+                                <div style="font-size: 11px; color: #F59E0B; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Requires Embedding (NULL)</div>
+                                <div id="qemb-stat-null" style="font-size: 22px; font-weight: 700; color: #F59E0B; margin-top: 4px;">...</div>
+                            </div>
+                            <div style="background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: var(--radius-sm); padding: 14px; text-align: center;">
+                                <div style="font-size: 11px; color: #818CF8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Coverage</div>
+                                <div id="qemb-stat-coverage" style="font-size: 22px; font-weight: 700; color: #818CF8; margin-top: 4px;">...</div>
+                            </div>
+                        </div>
+
+                        <!-- Backfill Action Bar -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 12px 16px; background: rgba(0, 0, 0, 0.2); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <div style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-info-circle" style="color: #06B6D4;"></i>
+                                <span>Uses OpenAI <b style="color: var(--text-main);">text-embedding-3-small</b> (1536d) in batches of 50 with concurrent persistence.</span>
+                            </div>
+                            <button class="btn btn-primary" id="qemb-start-btn" style="min-width: 220px; font-weight: 600; padding: 10px 20px; background: linear-gradient(135deg, #06B6D4, #3B82F6); border-color: #06B6D4;">
+                                <i class="fa-solid fa-play" id="qemb-start-btn-icon"></i>
+                                <span id="qemb-start-btn-text">Start Questions Backfill</span>
+                            </button>
+                        </div>
+
+                        <!-- Backfill Progress Card -->
+                        <div id="qemb-progress-card" style="display: none; margin-top: 18px; border-top: 1px solid var(--border-color); padding-top: 18px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-circle-notch fa-spin" id="qemb-spinner-icon" style="color: #06B6D4;"></i>
+                                    <span id="qemb-progress-subtitle" style="font-size: 13px; font-weight: 600; color: var(--text-main);">Backfill in progress...</span>
+                                </div>
+                                <span id="qemb-stage-badge" class="badge" style="background: rgba(6, 182, 212, 0.15); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.3); font-size: 12px; font-weight: 600; padding: 4px 10px;">
+                                    STARTING
+                                </span>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div style="margin-bottom: 14px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 600;">
+                                    <span id="qemb-progress-label" style="color: var(--text-muted);">Initializing...</span>
+                                    <span id="qemb-progress-percent" style="color: #06B6D4;">0%</span>
+                                </div>
+                                <div style="width: 100%; height: 10px; background: rgba(0, 0, 0, 0.3); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+                                    <div id="qemb-progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #06B6D4, #3B82F6); border-radius: 6px; transition: width 0.3s ease;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Execution Logs Console -->
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                    <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin: 0;">
+                                        <i class="fa-solid fa-terminal"></i> Live Backfill Log
+                                    </label>
+                                    <button id="qemb-clear-logs-btn" class="btn btn-outline btn-xs" style="font-size: 11px; padding: 2px 8px;">
+                                        Clear Logs
+                                    </button>
+                                </div>
+                                <div id="qemb-log-console" style="background: rgba(10, 15, 29, 0.85); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; color: #CBD5E1; max-height: 220px; overflow-y: auto; line-height: 1.5; white-space: pre-wrap; word-break: break-word;">
+                                    <div style="color: var(--text-muted); font-style: italic;">Log output will appear here as the backfill executes...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
         </main>
     </div>
 
@@ -2063,6 +2341,6 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=20260919_phase3_v2"></script>
 </body>
 </html>

@@ -365,3 +365,487 @@ Return JSON only."""
             "confidence": top_matches[0]["similarity"] if top_matches else 0.5,
             "textbook_matches": top_matches
         }
+
+
+# =========================================================================
+# TOPIC / SUBTOPIC ATTRIBUTION VIA SECTION HEADERS
+# =========================================================================
+
+HEADER_SECTION_REGEX = re.compile(
+    r'(?:^|\n|\.\s+)(\d+\.\d+(?:\.\d+)?)\s+([A-Z][A-Za-z0-9\s,\-–—\(\)\'\"]{3,})'
+)
+
+
+def _clean_str(s: str) -> str:
+    """Normalize string by keeping only alphanumeric characters in lowercase."""
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def _normalize_words(s: str) -> List[str]:
+    """Tokenize string into lowercase alphanumeric words longer than 2 chars."""
+    return [w for w in re.split(r'[^a-z0-9]+', s.lower()) if len(w) > 2]
+
+
+def _is_toc_summary_context(text: str) -> bool:
+    """
+    Heuristic: Multiple section-number patterns appearing close together
+    in the same chunk indicates a Table of Contents / chapter overview block,
+    not a genuine section start.
+    """
+    matches = list(HEADER_SECTION_REGEX.finditer(text[:400]))
+    valid_sec_nums = []
+    for m in matches:
+        start_idx = m.start()
+        prefix = text[max(0, start_idx - 15):start_idx].lower()
+        if 'example' not in prefix and 'table' not in prefix and 'fig' not in prefix:
+            valid_sec_nums.append(m.group(1))
+    return len(valid_sec_nums) >= 3
+
+
+def _resolve_header_to_curriculum(
+    h_num: str,
+    h_title: str,
+    topics: List[Dict[str, Any]],
+    subtopics: List[Dict[str, Any]]
+) -> Tuple[Optional[str], Optional[str], Optional[str], Optional[str]]:
+    """
+    Matches extracted section number and title against curriculum topics & subtopics.
+    Differentiates top-level topics (e.g. '1.2', '1.3') from subtopics (e.g. '1.3.1', '1.6.1')
+    based on section number numbering depth.
+    Returns (topic_id, subtopic_id, matched_name, match_type).
+    """
+    num_parts = h_num.strip().split('.')
+    is_subtopic = (len(num_parts) >= 3)
+
+    clean_h_num = _clean_str(h_num)
+    clean_title = _clean_str(h_title)
+
+    if is_subtopic:
+        for s in subtopics:
+            s_name = s.get("name", "")
+            clean_s = _clean_str(s_name)
+            if clean_s.startswith(clean_h_num):
+                return s.get("topic_id"), s.get("id"), s_name, "subtopic"
+            clean_s_title = re.sub(r'^\d+', '', clean_s)
+            prefix_len = min(20, len(clean_s_title))
+            if (clean_s_title[:prefix_len] in clean_title) or (clean_title[:prefix_len] in clean_s_title):
+                return s.get("topic_id"), s.get("id"), s_name, "subtopic"
+    else:
+        for t in topics:
+            t_name = t.get("name", "")
+            clean_t = _clean_str(t_name)
+            if clean_t.startswith(clean_h_num):
+                return t.get("id"), None, t_name, "topic"
+            clean_t_title = re.sub(r'^\d+', '', clean_t)
+            prefix_len = min(15, len(clean_t_title))
+            if (clean_t_title[:prefix_len] in clean_title) or (clean_title[:prefix_len] in clean_t_title):
+                return t.get("id"), None, t_name, "topic"
+
+    return None, None, None, None
+
+
+def attribute_textbook_chunks_by_section_header(
+    chapter_id: str,
+    commit_to_db: bool = True,
+    chunks_data: Optional[List[Dict[str, Any]]] = None
+) -> Dict[str, Any]:
+    """
+    Attribution state machine:
+    1. Fetches all textbook chunks for chapter in document order (by page_start then id/created_at)
+       or takes in-memory chunks_data.
+    2. Performs a forward-sweep state machine tracking (current_topic_id, current_subtopic_id).
+    3. Handles guards:
+       a. TOC lists: ignores multi-header summary blocks.
+       b. Example/Table/Fig: discards matches with 'Example', 'Table', 'Fig' prefixes.
+       c. Exercises/Summary freeze: once 'EXERCISES', 'SUMMARY', or 'POINTS TO PONDER'
+          are reached, leaves remaining chunks as chapter-level (topic_id=None, subtopic_id=None).
+    4. Updates DB rows when commit_to_db is True.
+    """
+    if not chapter_id or not str(chapter_id).strip():
+        raise ValueError("chapter_id is required.")
+
+    from backend.services.supabase_service import get_supabase_client
+    client = get_supabase_client()
+    clean_chapter_id = str(chapter_id).strip()
+
+    # Fetch curriculum topics and subtopics for this chapter
+    topics_res = client.table("topics").select("id, name").eq("chapter_id", clean_chapter_id).execute()
+    topics = topics_res.data or []
+    topic_ids = [t["id"] for t in topics]
+
+    subtopics = []
+    if topic_ids:
+        sub_res = client.table("subtopics").select("id, topic_id, name").in_("topic_id", topic_ids).execute()
+        subtopics = sub_res.data or []
+
+    # Get chunks either from parameter or database
+    if chunks_data is not None:
+        chunks = chunks_data
+    else:
+        chunks_res = client.table("textbook_chunks")\
+            .select("id, page_start, page_end, chunk_text")\
+            .eq("chapter_id", clean_chapter_id)\
+            .order("page_start")\
+            .execute()
+        raw_chunks = chunks_res.data or []
+
+        # Sort chunks sequentially within each page using sliding text overlap chaining
+        pages: Dict[int, List[Dict[str, Any]]] = {}
+        for c in raw_chunks:
+            p_num = int(c.get("page_start", 1))
+            pages.setdefault(p_num, []).append(c)
+
+        chunks = []
+        for p in sorted(pages.keys()):
+            p_chunks = pages[p]
+            if len(p_chunks) <= 1:
+                chunks.extend(p_chunks)
+                continue
+
+            def _find_best_chain(remaining: List[Dict[str, Any]], current_chain: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+                if not remaining:
+                    return current_chain
+                last_txt = current_chain[-1].get("chunk_text") or ""
+                best_cand = None
+                best_cand_idx = -1
+                max_overlap = -1
+                for idx_c, cand in enumerate(remaining):
+                    cand_txt = cand.get("chunk_text") or ""
+                    overlap_len = 0
+                    for l in range(15, min(200, len(last_txt), len(cand_txt))):
+                        if last_txt[-l:] in cand_txt[:200]:
+                            overlap_len = l
+                    if overlap_len > max_overlap:
+                        max_overlap = overlap_len
+                        best_cand = cand
+                        best_cand_idx = idx_c
+                if best_cand and max_overlap >= 15:
+                    return _find_best_chain(remaining[:best_cand_idx] + remaining[best_cand_idx+1:], current_chain + [best_cand])
+                return current_chain + remaining
+
+            first_cand_idx = 0
+            min_incoming = 999
+            for i, c in enumerate(p_chunks):
+                c_start = (c.get("chunk_text") or "")[:80]
+                incoming = sum(1 for j, other in enumerate(p_chunks) if i != j and c_start in (other.get("chunk_text") or ""))
+                if incoming < min_incoming:
+                    min_incoming = incoming
+                    first_cand_idx = i
+
+            start_c = p_chunks[first_cand_idx]
+            rem = p_chunks[:first_cand_idx] + p_chunks[first_cand_idx+1:]
+            chunks.extend(_find_best_chain(rem, [start_c]))
+
+    # Default to first topic for early introductory chunks before explicit section headers
+    current_topic_id: Optional[str] = topics[0]["id"] if topics else None
+    current_subtopic_id: Optional[str] = None
+    current_label: str = topics[0]["name"] if topics else "None"
+    frozen: bool = False
+
+    unmatched_headers: List[Dict[str, Any]] = []
+    breakdown_counts: Dict[str, int] = {}
+    topic_chunks_count = 0
+    subtopic_chunks_count = 0
+    chapter_level_count = 0
+
+    for idx, c in enumerate(chunks):
+        txt = c.get("chunk_text") or c.get("text") or ""
+        p_start = c.get("page_start") or c.get("page_number", 1)
+
+        # Guard C: Exercises / Summary / Points to Ponder freeze
+        if not frozen:
+            start_lower = txt[:150].lower()
+            if re.search(r'\b(exercises?|summary|points to ponder)\b', start_lower):
+                frozen = True
+                current_topic_id = None
+                current_subtopic_id = None
+                current_label = "Chapter-level Exercises/Summary"
+
+        # Check for section headers if not frozen and not inside a TOC summary block
+        if not frozen:
+            if not _is_toc_summary_context(txt):
+                matches = list(HEADER_SECTION_REGEX.finditer(txt[:350]))
+                for m in matches:
+                    start_idx = m.start()
+                    prefix = txt[max(0, start_idx - 15):start_idx].lower()
+                    # Guard B: Skip worked examples, tables, figures
+                    if 'example' in prefix or 'table' in prefix or 'fig' in prefix:
+                        continue
+
+                    num_str = m.group(1)
+                    title_str = m.group(2).strip()
+                    t_id, s_id, matched_name, m_type = _resolve_header_to_curriculum(
+                        num_str, title_str, topics, subtopics
+                    )
+
+                    if t_id:
+                        # Guard: If this is a repeat of current parent topic header (e.g. running header at top of page)
+                        # while already inside a subtopic of that same topic, do not reset the active subtopic
+                        if m_type == "topic" and t_id == current_topic_id and current_subtopic_id is not None:
+                            continue
+                        current_topic_id = t_id
+                        current_subtopic_id = s_id
+                        current_label = f"{num_str} {matched_name}"
+                        break
+                    else:
+                        unmatched_headers.append({
+                            "chunk_index": idx,
+                            "page": p_start,
+                            "section_num": num_str,
+                            "header_text": title_str
+                        })
+
+        # Apply resolved attribution
+        c["topic_id"] = current_topic_id
+        c["subtopic_id"] = current_subtopic_id
+
+        # Update database if requested and chunk has an existing record id
+        if commit_to_db and c.get("id"):
+            try:
+                client.table("textbook_chunks").update({
+                    "topic_id": current_topic_id,
+                    "subtopic_id": current_subtopic_id
+                }).eq("id", c["id"]).execute()
+            except Exception as upd_err:
+                print(f"[Textbook Attribution Update Warning] Chunk {c['id']}: {upd_err}")
+
+        # Tally counts
+        if current_subtopic_id:
+            subtopic_chunks_count += 1
+            breakdown_counts[current_label] = breakdown_counts.get(current_label, 0) + 1
+        elif current_topic_id:
+            topic_chunks_count += 1
+            breakdown_counts[current_label] = breakdown_counts.get(current_label, 0) + 1
+        else:
+            chapter_level_count += 1
+
+    return {
+        "status": "success",
+        "chapter_id": clean_chapter_id,
+        "total_chunks": len(chunks),
+        "topic_chunks_count": topic_chunks_count,
+        "subtopic_chunks_count": subtopic_chunks_count,
+        "chapter_level_count": chapter_level_count,
+        "unmatched_headers": unmatched_headers,
+        "breakdown": breakdown_counts
+    }
+
+
+# =========================================================================
+# SUPABASE PGVECTOR TEXTBOOK CHUNKS INGESTION (Phase 1)
+# =========================================================================
+
+def embed_and_store_textbook_chunks_supabase(
+    chapter_id: str,
+    textbook_url: str,
+    force_reembed: bool = False,
+    api_key: Optional[str] = None,
+    progress_callback: Optional[Any] = None
+) -> Dict[str, Any]:
+    """
+    Downloads/loads PDF from textbook_url, splits text into semantic chunks via
+    extract_and_chunk_textbook_pdf(), computes 1536-dim embeddings with OpenAI
+    text-embedding-3-small, and stores chunks into Supabase public.textbook_chunks.
+
+    Key guarantees:
+    1. Incremental persistence on initial/fresh runs: chunks are inserted into Supabase
+       batch-by-batch as they are embedded so partial progress is not lost on network/quota drops.
+    2. Safe deletion on force_reembed=True: all new chunk embeddings are computed and
+       verified in memory BEFORE deleting old rows, guaranteeing a failed re-embed never
+       leaves a chapter with zero chunks.
+    3. Respects existing chunks: if chunks exist and force_reembed=False, returns 'already_exists'.
+    4. Auto-attributes chunks to topic_id and subtopic_id via section header parsing.
+    """
+    if not chapter_id or not str(chapter_id).strip():
+        raise ValueError("chapter_id is required.")
+    if not textbook_url or not str(textbook_url).strip():
+        raise ValueError("textbook_url is required.")
+
+    from backend.services.supabase_service import get_supabase_client
+    from backend.services.embedding_service import embed_texts_openai, OPENAI_EMBEDDING_MODEL
+
+    client = get_supabase_client()
+    clean_chapter_id = str(chapter_id).strip()
+    clean_url = str(textbook_url).strip()
+
+    # 1. Check existing rows in public.textbook_chunks
+    try:
+        existing_res = client.table("textbook_chunks") \
+            .select("id", count="exact") \
+            .eq("chapter_id", clean_chapter_id) \
+            .execute()
+        existing_count = existing_res.count if existing_res.count is not None else len(existing_res.data or [])
+    except Exception as check_err:
+        print(f"[Textbook Supabase Check Warning]: {check_err}")
+        existing_count = 0
+
+    if existing_count > 0 and not force_reembed:
+        if progress_callback:
+            progress_callback({
+                "stage": "already_exists",
+                "progress": 100,
+                "chunk_count": existing_count,
+                "message": f"Textbook chunks already exist for chapter ({existing_count} chunks). Use force_reembed to replace."
+            })
+        return {
+            "status": "already_exists",
+            "chapter_id": clean_chapter_id,
+            "chunk_count": existing_count,
+            "message": f"Textbook chunks already exist for this chapter ({existing_count} chunks). Set force_reembed=True to re-process."
+        }
+
+    # 2. Download / Load PDF
+    if progress_callback:
+        progress_callback({
+            "stage": "downloading",
+            "progress": 10,
+            "message": "Downloading and caching textbook PDF..."
+        })
+
+    pdf_bytes = download_or_load_pdf(clean_url)
+    if not pdf_bytes:
+        raise RuntimeError(f"Could not load PDF content from URL '{clean_url}'.")
+
+    # 3. Extract & Chunk PDF
+    if progress_callback:
+        progress_callback({
+            "stage": "chunking",
+            "progress": 25,
+            "message": "Parsing pages and creating semantic section chunks..."
+        })
+
+    chunks = extract_and_chunk_textbook_pdf(pdf_bytes)
+    if not chunks:
+        raise RuntimeError(f"Textbook parsed from '{clean_url}' contained 0 text chunks.")
+
+    # Automatically attribute chunks to topic_id / subtopic_id by section headers
+    try:
+        attribute_textbook_chunks_by_section_header(
+            chapter_id=clean_chapter_id,
+            commit_to_db=False,
+            chunks_data=chunks
+        )
+    except Exception as attr_err:
+        print(f"[Textbook Chunk Attribution Warning]: {attr_err}")
+
+    total_chunks = len(chunks)
+    batch_size = 50
+
+    # 4. Ingestion Execution
+    if force_reembed and existing_count > 0:
+        # ---------------------------------------------------------------------
+        # Case A (force_reembed): Generate all embeddings first to confirm success
+        # before touching old database rows.
+        # ---------------------------------------------------------------------
+        all_embeddings: List[List[float]] = []
+        for i in range(0, total_chunks, batch_size):
+            batch_chunks = chunks[i:i + batch_size]
+            batch_texts = [c["chunk_text"] for c in batch_chunks]
+            batch_embs = embed_texts_openai(batch_texts, api_key=api_key, batch_size=batch_size)
+            all_embeddings.extend(batch_embs)
+            pct = 25 + int(50 * (len(all_embeddings) / total_chunks))
+            if progress_callback:
+                progress_callback({
+                    "stage": "embedding",
+                    "progress": pct,
+                    "embedded_count": len(all_embeddings),
+                    "total_chunks": total_chunks,
+                    "message": f"Generated OpenAI embeddings for {len(all_embeddings)}/{total_chunks} chunks..."
+                })
+
+        if len(all_embeddings) != total_chunks:
+            raise RuntimeError(f"Embedding count mismatch: {len(all_embeddings)} generated for {total_chunks} chunks.")
+
+        # Delete old rows safely after new embeddings are confirmed ready
+        if progress_callback:
+            progress_callback({
+                "stage": "replacing",
+                "progress": 78,
+                "message": "Removing previous chunks in Supabase..."
+            })
+        client.table("textbook_chunks").delete().eq("chapter_id", clean_chapter_id).execute()
+
+        # Insert new rows in batches
+        inserted_count = 0
+        for i in range(0, total_chunks, batch_size):
+            batch_chunks = chunks[i:i + batch_size]
+            batch_embs = all_embeddings[i:i + batch_size]
+            payload_batch = []
+            for c, emb in zip(batch_chunks, batch_embs):
+                p_num = int(c.get("page_number", 1))
+                payload_batch.append({
+                    "chapter_id": clean_chapter_id,
+                    "page_start": p_num,
+                    "page_end": p_num,
+                    "chunk_text": c.get("chunk_text", ""),
+                    "embedding": emb,
+                    "topic_id": c.get("topic_id"),
+                    "subtopic_id": c.get("subtopic_id")
+                })
+
+            ins_res = client.table("textbook_chunks").insert(payload_batch).execute()
+            batch_count = len(ins_res.data) if (ins_res and isinstance(ins_res.data, list) and len(ins_res.data) > 0) else len(payload_batch)
+            inserted_count += batch_count
+            pct = 78 + int(20 * (inserted_count / total_chunks))
+            if progress_callback:
+                progress_callback({
+                    "stage": "storing",
+                    "progress": pct,
+                    "inserted_count": inserted_count,
+                    "total_chunks": total_chunks,
+                    "message": f"Stored {inserted_count}/{total_chunks} chunks in Supabase pgvector..."
+                })
+
+    else:
+        # ---------------------------------------------------------------------
+        # Case B (Fresh run): Incremental embedding and insertion per batch-of-50.
+        # Partial progress is preserved if any failure occurs midway.
+        # ---------------------------------------------------------------------
+        inserted_count = 0
+        for i in range(0, total_chunks, batch_size):
+            batch_chunks = chunks[i:i + batch_size]
+            batch_texts = [c["chunk_text"] for c in batch_chunks]
+            batch_embs = embed_texts_openai(batch_texts, api_key=api_key, batch_size=batch_size)
+
+            payload_batch = []
+            for c, emb in zip(batch_chunks, batch_embs):
+                p_num = int(c.get("page_number", 1))
+                payload_batch.append({
+                    "chapter_id": clean_chapter_id,
+                    "page_start": p_num,
+                    "page_end": p_num,
+                    "chunk_text": c.get("chunk_text", ""),
+                    "embedding": emb,
+                    "topic_id": c.get("topic_id"),
+                    "subtopic_id": c.get("subtopic_id")
+                })
+
+            ins_res = client.table("textbook_chunks").insert(payload_batch).execute()
+            batch_count = len(ins_res.data) if (ins_res and isinstance(ins_res.data, list) and len(ins_res.data) > 0) else len(payload_batch)
+            inserted_count += batch_count
+            pct = 25 + int(70 * (inserted_count / total_chunks))
+            if progress_callback:
+                progress_callback({
+                    "stage": "embedding_and_storing",
+                    "progress": pct,
+                    "inserted_count": inserted_count,
+                    "total_chunks": total_chunks,
+                    "message": f"Embedded and stored {inserted_count}/{total_chunks} chunks in Supabase..."
+                })
+
+    if progress_callback:
+        progress_callback({
+            "stage": "completed",
+            "progress": 100,
+            "inserted_count": inserted_count,
+            "total_chunks": total_chunks,
+            "message": f"Successfully completed: {inserted_count} textbook chunks embedded into Supabase pgvector."
+        })
+
+    return {
+        "status": "success",
+        "chapter_id": clean_chapter_id,
+        "chunk_count": inserted_count,
+        "model_used": OPENAI_EMBEDDING_MODEL,
+        "message": f"Successfully embedded and stored {inserted_count} textbook chunks into Supabase pgvector."
+    }

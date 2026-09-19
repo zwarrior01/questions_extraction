@@ -1030,6 +1030,7 @@ def promote_verified_questions(
                 diff_level = int(diff_level)
             sec_label = outer.get("section_label") if outer.get("section_label") is not None else r.get("section_label")
             sec_index = outer.get("section_index") if outer.get("section_index") is not None else r.get("section_index")
+            is_simulation_only = bool(outer.get("is_simulation_only") or r.get("is_simulation_only") or False)
 
             # Step c: Build production insert row from normalized+escaped local variables
             prod_row = {
@@ -1041,6 +1042,7 @@ def promote_verified_questions(
                 "batch": session_id,
                 "media_url": media_url,
                 "is_ai_generated": True,
+                "is_simulation_only": is_simulation_only,
                 "explanation": escaped_explanation,
                 "verified": True,
                 "verification_data": vdata,

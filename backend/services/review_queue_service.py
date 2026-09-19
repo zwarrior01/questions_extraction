@@ -414,53 +414,129 @@ def apply_review_decision(
             resolved_subtopic_id = item.get("matched_subtopic_id")
         description = item.get("sample_text") or item.get("new_subtopic_label") or "Localized video segment"
 
-    elif kind == "agent_ingest" and item.get("proposed_action") == "new_topic_candidate":
+    elif kind == "agent_ingest":
         agent_payload = item.get("agent_ingest_payload") or {}
         suggestion = agent_payload.get("new_topic_suggestion") or {}
 
-        final_topic_name = (
-            (proposed_name or "").strip()
-            or (suggestion.get("suggested_topic_name") or "").strip()
-            or (item.get("new_subtopic_label") or "").strip()
-            or "Untitled Topic"
-        )
-        final_subtopic_name = (
-            (proposed_subtopic_name or "").strip()
-            or (suggestion.get("suggested_subtopic_name") or "").strip()
-            or final_topic_name
-        )
+        clean_prop_name = (proposed_name or "").strip()
+        clean_prop_subtopic = (proposed_subtopic_name or "").strip()
+        existing_topic_id = target_topic_id or item.get("matched_topic_id")
 
-        # Same insert pattern as save_chapter_taxonomy() -- plain {chapter_id, name} / {topic_id,
-        # name}, no ordering column touched (topics has none; out of scope for this feature).
-        new_topic = client.table("topics").insert({
-            "chapter_id": item["chapter_id"],
-            "name": final_topic_name,
-        }).execute().data[0]
-        resolved_topic_id = new_topic["id"]
+        # Case 1: New subtopic under an existing topic
+        # Reviewer provided proposed_subtopic_name, no proposed_name (or empty), and an existing topic is present
+        is_new_subtopic_only = bool(clean_prop_subtopic) and not bool(clean_prop_name) and bool(existing_topic_id)
 
-        new_subtopic = client.table("subtopics").insert({
-            "topic_id": resolved_topic_id,
-            "name": final_subtopic_name,
-        }).execute().data[0]
-        resolved_subtopic_id = new_subtopic["id"]
-
-        description = (
-            suggestion.get("rationale")
-            or agent_payload.get("key_concepts_summary")
-            or item.get("sample_text")
-            or f"Newly created topic: {final_topic_name}"
+        # Case 2: New topic + subtopic
+        # Reviewer provided proposed_name OR item was flagged as new_topic_candidate (and no target_topic_id override was selected)
+        is_new_topic_and_subtopic = bool(clean_prop_name) or (
+            item.get("proposed_action") == "new_topic_candidate" and not target_topic_id
         )
 
-    elif kind == "agent_ingest":
-        resolved_topic_id = target_topic_id or item.get("matched_topic_id")
-        resolved_subtopic_id = None
-        agent_payload = item.get("agent_ingest_payload") or {}
-        description = (
-            agent_payload.get("key_concepts_summary")
-            or item.get("sample_text")
-            or item.get("new_subtopic_label")
-            or "Agent ingested topic segment"
-        )
+        if is_new_subtopic_only:
+            resolved_topic_id = existing_topic_id
+            final_subtopic_name = clean_prop_subtopic
+
+            new_subtopic = client.table("subtopics").insert({
+                "topic_id": resolved_topic_id,
+                "name": final_subtopic_name,
+            }).execute().data[0]
+            resolved_subtopic_id = new_subtopic["id"]
+
+            # Embed newly created subtopic immediately
+            try:
+                from backend.services.embedding_service import embed_and_store_single_taxonomy_entity
+                embed_and_store_single_taxonomy_entity(
+                    entity_type="subtopic",
+                    entity_id=resolved_subtopic_id,
+                    name=final_subtopic_name,
+                    chapter_id=item["chapter_id"],
+                    parent_topic_id=resolved_topic_id,
+                )
+            except Exception as emb_err:
+                print(f"[Review Queue Embed Warning] Failed to embed new subtopic {resolved_subtopic_id}: {emb_err}")
+
+            description = (
+                agent_payload.get("key_concepts_summary")
+                or item.get("sample_text")
+                or item.get("new_subtopic_label")
+                or f"Newly created subtopic: {final_subtopic_name}"
+            )
+
+        elif is_new_topic_and_subtopic:
+            final_topic_name = (
+                clean_prop_name
+                or (suggestion.get("suggested_topic_name") or "").strip()
+                or (item.get("new_subtopic_label") or "").strip()
+                or "Untitled Topic"
+            )
+            final_subtopic_name = (
+                clean_prop_subtopic
+                or (suggestion.get("suggested_subtopic_name") or "").strip()
+                or final_topic_name
+            )
+
+            # Same insert pattern as save_chapter_taxonomy() -- plain {chapter_id, name} / {topic_id,
+            # name}, no ordering column touched (topics has none; out of scope for this feature).
+            new_topic = client.table("topics").insert({
+                "chapter_id": item["chapter_id"],
+                "name": final_topic_name,
+            }).execute().data[0]
+            resolved_topic_id = new_topic["id"]
+
+            # Embed newly created topic immediately
+            try:
+                from backend.services.embedding_service import embed_and_store_single_taxonomy_entity
+                embed_and_store_single_taxonomy_entity(
+                    entity_type="topic",
+                    entity_id=resolved_topic_id,
+                    name=final_topic_name,
+                    chapter_id=item["chapter_id"],
+                )
+            except Exception as emb_err:
+                print(f"[Review Queue Embed Warning] Failed to embed new topic {resolved_topic_id}: {emb_err}")
+
+            new_subtopic = client.table("subtopics").insert({
+                "topic_id": resolved_topic_id,
+                "name": final_subtopic_name,
+            }).execute().data[0]
+            resolved_subtopic_id = new_subtopic["id"]
+
+            # Embed newly created subtopic immediately
+            try:
+                from backend.services.embedding_service import embed_and_store_single_taxonomy_entity
+                embed_and_store_single_taxonomy_entity(
+                    entity_type="subtopic",
+                    entity_id=resolved_subtopic_id,
+                    name=final_subtopic_name,
+                    chapter_id=item["chapter_id"],
+                    parent_topic_id=resolved_topic_id,
+                )
+            except Exception as emb_err:
+                print(f"[Review Queue Embed Warning] Failed to embed new subtopic {resolved_subtopic_id}: {emb_err}")
+
+            description = (
+                suggestion.get("rationale")
+                or agent_payload.get("key_concepts_summary")
+                or item.get("sample_text")
+                or f"Newly created topic: {final_topic_name}"
+            )
+
+        else:
+            resolved_topic_id = target_topic_id or item.get("matched_topic_id")
+            resolved_subtopic_id = target_subtopic_id or item.get("matched_subtopic_id")
+
+            if not resolved_topic_id:
+                raise ValueError(
+                    "Cannot approve unmatched video segment: no curriculum topic was matched or selected, "
+                    "and no new topic name was provided. Please select an existing topic or create a new topic."
+                )
+
+            description = (
+                agent_payload.get("key_concepts_summary")
+                or item.get("sample_text")
+                or item.get("new_subtopic_label")
+                or "Agent ingested topic segment"
+            )
 
     else:  # kind == "proposal"
         if target_topic_id or target_subtopic_id:
@@ -477,6 +553,18 @@ def apply_review_decision(
                     "name": name,
                 }).execute().data[0]
                 resolved_topic_id = created["id"]
+
+                # Embed newly created topic immediately
+                try:
+                    from backend.services.embedding_service import embed_and_store_single_taxonomy_entity
+                    embed_and_store_single_taxonomy_entity(
+                        entity_type="topic",
+                        entity_id=resolved_topic_id,
+                        name=name,
+                        chapter_id=item["chapter_id"]
+                    )
+                except Exception as emb_err:
+                    print(f"[Review Queue Embed Warning] Failed to embed new proposal topic {resolved_topic_id}: {emb_err}")
             else:
                 parent_topic_id = item.get("parent_topic_id")
                 if not parent_topic_id:
@@ -487,6 +575,19 @@ def apply_review_decision(
                 }).execute().data[0]
                 resolved_subtopic_id = created["id"]
                 resolved_topic_id = parent_topic_id
+
+                # Embed newly created subtopic immediately
+                try:
+                    from backend.services.embedding_service import embed_and_store_single_taxonomy_entity
+                    embed_and_store_single_taxonomy_entity(
+                        entity_type="subtopic",
+                        entity_id=resolved_subtopic_id,
+                        name=name,
+                        chapter_id=item.get("chapter_id"),
+                        parent_topic_id=parent_topic_id
+                    )
+                except Exception as emb_err:
+                    print(f"[Review Queue Embed Warning] Failed to embed new proposal subtopic {resolved_subtopic_id}: {emb_err}")
             # Prefer the real transcript excerpt over a generic label-based placeholder —
             # it's what Sadhana's description field is meant to give an LLM to judge relevance with.
             excerpt = item.get("sample_text")
@@ -520,6 +621,16 @@ def apply_review_decision(
         "description": description,
         "common_misconceptions": item.get("matched_concept"),
     }
+
+    # Embed segment description (key_concepts_summary / rationale / excerpt) into embedding column
+    if description and description.strip():
+        try:
+            from backend.services.embedding_service import embed_texts_openai
+            desc_embs = embed_texts_openai([description.strip()])
+            if desc_embs:
+                segment_payload["embedding"] = desc_embs[0]
+        except Exception as emb_err:
+            print(f"[Review Queue Video Segment Embed Warning] Failed to embed segment description for item {item_id}: {emb_err}")
 
     if kind == "agent_ingest":
         agent_payload = item.get("agent_ingest_payload") or {}

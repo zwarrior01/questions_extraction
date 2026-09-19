@@ -25,6 +25,7 @@ from backend.services.video_ingest_service import (
     generate_gap_prompts,
     merge_gap_fills,
     match_topics_to_curriculum,
+    find_topic_subtopic_candidates,
     reconcile_unmatched_segments,
     stage_for_review,
     extract_video_id,
@@ -241,6 +242,7 @@ def match_and_stage(req: MatchAndStageRequest):
         topic_matches = match_topics_to_curriculum(
             validated_json=req.validated_json,
             db_topics=db_topics,
+            chapter_id=req.chapter_id,
             model_name=req.model_name or "muse-spark-1.2-contributor",
         )
 
@@ -269,3 +271,64 @@ def match_and_stage(req: MatchAndStageRequest):
         raise HTTPException(status_code=409, detail=str(ve))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Topic matching and staging failed: {str(e)}")
+
+
+@router.post("/review-queue/{item_id}/rematch")
+def rematch_review_item(item_id: str):
+    """
+    On-demand rescue pass: takes a pending agent_ingest review queue item's LLM-generated summary
+    (key_concepts_summary) and runs semantic similarity against topic_subtopic_embeddings to surface
+    candidate topic and subtopic matches for human review. Read-only, does not commit to database.
+    """
+    try:
+        sb = get_supabase_client()
+        res = sb.table("subtopic_match_candidates").select("*").eq("id", item_id).limit(1).execute()
+        if not res.data:
+            raise HTTPException(status_code=404, detail=f"Review queue item '{item_id}' not found.")
+
+        item = res.data[0]
+        if item.get("kind") != "agent_ingest":
+            raise HTTPException(status_code=400, detail="Only 'agent_ingest' review queue items can be re-matched via summary embedding.")
+
+        if item.get("status") != "pending":
+            raise HTTPException(
+                status_code=400,
+                detail=f"Item '{item_id}' is already {item.get('status')}. Only pending items can be re-matched."
+            )
+
+        chapter_id = item.get("chapter_id")
+        if not chapter_id:
+            raise HTTPException(status_code=400, detail=f"Item '{item_id}' has no associated chapter_id.")
+
+        agent_payload = item.get("agent_ingest_payload") or {}
+        summary_text = (
+            agent_payload.get("key_concepts_summary")
+            or item.get("sample_text")
+            or agent_payload.get("concept_summary")
+            or item.get("new_subtopic_label")
+        )
+        if not summary_text or not summary_text.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="No substantive concept summary found on this review queue item for embedding search."
+            )
+
+        candidates_res = find_topic_subtopic_candidates(
+            query_text=summary_text.strip(),
+            chapter_id=chapter_id,
+            top_k_topics=5,
+            top_k_subtopics=5
+        )
+
+        return {
+            "status": "success",
+            "item_id": item_id,
+            "chapter_id": chapter_id,
+            "query_text": summary_text.strip(),
+            "candidates": candidates_res.get("topic_candidates", [])
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to re-match review item: {str(e)}")
+

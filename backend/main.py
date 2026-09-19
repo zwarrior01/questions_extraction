@@ -21,6 +21,7 @@ from backend.services.token_logger import get_token_log_csv_path
 from backend.routers.generation import router as generation_router
 from backend.routers.youtube import router as youtube_router
 from backend.routers.video_ingest import router as video_ingest_router
+from backend.routers.embedding import router as embedding_router
 
 app = FastAPI(title="Agentic Question & Key Extractor API", version="1.0.0")
 
@@ -30,6 +31,8 @@ app.include_router(generation_router)
 app.include_router(youtube_router)
 # Mount YouTube Agent Ingest Router
 app.include_router(video_ingest_router)
+# Mount PgVector Embedding Router
+app.include_router(embedding_router)
 
 # Enable CORS for frontend
 app.add_middleware(
@@ -1292,7 +1295,7 @@ async def api_update_question(question_id: int, payload: EditQuestionRequest):
 async def serve_index():
     index_path = os.path.join(FRONTEND_DIR, "index.html")
     if os.path.exists(index_path):
-        return FileResponse(index_path)
+        return FileResponse(index_path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
     return JSONResponse({"status": "running", "message": "API Backend is running."})
 
 # Serve Frontend static assets
@@ -1300,10 +1303,10 @@ async def serve_index():
 async def serve_frontend_assets(file_name: str):
     file_path = os.path.join(FRONTEND_DIR, file_name)
     if os.path.exists(file_path) and os.path.isfile(file_path):
-        return FileResponse(file_path)
+        return FileResponse(file_path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
     index_path = os.path.join(FRONTEND_DIR, "index.html")
     if os.path.exists(index_path):
-        return FileResponse(index_path)
+        return FileResponse(index_path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
     raise HTTPException(status_code=404, detail="File not found")
 
 if __name__ == "__main__":

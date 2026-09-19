@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeaderBatchPoller();
     loadManualReviewQueue();
     initYouTubeIngestion();
+    initEmbeddingStudio();
 
     const refreshBtn = document.getElementById('refresh-analytics-btn');
     if (refreshBtn) refreshBtn.addEventListener('click', loadAnalytics);
@@ -125,7 +126,8 @@ function initNavigation() {
         'review-tab': { title: 'Review & Verification', subtitle: 'Verify LaTeX math rendering, check verifier feedback, and approve questions' },
         'db-tab': { title: 'Database Explorer', subtitle: 'View, search, edit, and export saved questions stored in SQLite' },
         'analytics-tab': { title: 'Analytics Dashboard', subtitle: 'Track token usage, model performance, and API call history' },
-        'youtube-tab': { title: 'YouTube Video Ingestion — Layer 1', subtitle: 'Embedding-based topic localization with hysteresis, boundary refinement, and non-contiguous detection' }
+        'youtube-tab': { title: 'YouTube Video Ingestion — Layer 1', subtitle: 'Embedding-based topic localization with hysteresis, boundary refinement, and non-contiguous detection' },
+        'embedding-tab': { title: 'Textbook pgvector Embedding Studio', subtitle: 'Chunk, embed, and store source textbook PDFs into Supabase pgvector with OpenAI text-embedding-3-small' }
     };
 
     function activateTab(targetTab) {
@@ -152,6 +154,7 @@ function initNavigation() {
         if (targetTab === 'review-tab') loadManualReviewQueue();
         if (targetTab === 'db-tab') loadDbQuestions();
         if (targetTab === 'analytics-tab') loadAnalytics();
+        if (targetTab === 'embedding-tab') initEmbeddingStudio();
     }
 
     navBtns.forEach(btn => {
@@ -7590,8 +7593,8 @@ function initYouTubeIngestion() {
     function buildReviewQueueCard(item) {
         const card = document.createElement('div');
         const isPending = item.status === 'pending';
-        const isProposal = item.kind === 'proposal';
-        const isAgentIngest = item.kind === 'agent_ingest';
+        const isAgentIngest = item.kind === 'agent_ingest' || Boolean(item.agent_ingest_payload);
+        const isProposal = item.kind === 'proposal' && !isAgentIngest;
         const isNewTopicCandidate = isAgentIngest && item.proposed_action === 'new_topic_candidate';
         const confidenceVal = item.confidence != null ? item.confidence : 0;
 
@@ -7682,6 +7685,7 @@ function initYouTubeIngestion() {
             `;
         } else if (isAgentIngest) {
             const matchedName = item.matched_topic?.name || 'No Direct Match';
+            const matchedSubtopicName = item.matched_subtopic?.name;
             // Only show a confidence percentage when there's an actual matched topic to attach it
             // to -- a null match paired with a confidence number (from a model output the backend
             // guard didn't catch, or from data staged before that guard existed) is meaningless and
@@ -7691,6 +7695,7 @@ function initYouTubeIngestion() {
             const keySummary = payload.key_concepts_summary || item.sample_text || '';
             const segments = payload.segments || [];
             const absorbedCount = payload.absorbed_segments_count || 0;
+            const candidateMatches = payload.candidate_matches || [];
 
             let segmentsTableHtml = '';
             if (segments.length > 0) {
@@ -7715,13 +7720,51 @@ function initYouTubeIngestion() {
                 `;
             }
 
+            let candidatesHtml = '';
+            if (candidateMatches.length > 0) {
+                candidatesHtml = `
+                    <details style="margin-top: 6px;">
+                        <summary style="font-size: 11px; color: var(--text-muted); cursor: pointer; user-select: none;">
+                            <i class="fa-solid fa-diagram-project"></i> View Semantic Candidates (${candidateMatches.length})
+                        </summary>
+                        <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 6px; font-size: 11px; padding: 6px 10px; background: rgba(0,0,0,0.2); border-radius: 4px;">
+                            ${candidateMatches.map(c => `
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 6px;">
+                                        <strong style="color: #818CF8;">${escapeHtml(c.name || '')}</strong>
+                                        <span class="pill" style="font-size: 9px; padding: 1px 5px; background: rgba(99,102,241,0.15); color: #818CF8;">${((c.similarity || 0) * 100).toFixed(0)}% match</span>
+                                    </div>
+                                    ${(c.subtopics && c.subtopics.length > 0) ? `
+                                        <div style="padding-left: 12px; margin-top: 3px; display: flex; flex-direction: column; gap: 2px;">
+                                            ${c.subtopics.map(sub => `
+                                                <div style="color: var(--text-muted); font-size: 10px; display: flex; align-items: center; gap: 4px;">
+                                                    <span>&bull;</span>
+                                                    <span>${escapeHtml(sub.name || '')}</span>
+                                                    <span style="opacity: 0.7;">(${((sub.similarity || 0) * 100).toFixed(0)}%)</span>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </details>
+                `;
+            }
+
+            const subtopicBadge = matchedSubtopicName
+                ? `<span class="pill" style="background: rgba(217, 70, 239, 0.15); color: #E879F9; font-size: 10px; margin-left: 6px;"><i class="fa-solid fa-layer-group"></i> Subtopic: <b>${escapeHtml(matchedSubtopicName)}</b></span>`
+                : '';
+
             bodyHtml = `
-                <div style="font-size: 13px; color: var(--text-main); margin: 6px 0;">
-                    Video Topic: <strong>${escapeHtml(item.new_subtopic_label || 'Untitled')}</strong>
-                    <span class="pill" style="background: rgba(99,102,241,0.15); color: #818CF8; font-size: 10px; margin-left: 6px;">Matched to: <b>${escapeHtml(matchedName)}</b>${confPct ? ` (${confPct})` : ''}</span>
+                <div style="font-size: 13px; color: var(--text-main); margin: 6px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
+                    <span>Video Topic: <strong>${escapeHtml(item.new_subtopic_label || 'Untitled')}</strong></span>
+                    <span class="pill" style="background: rgba(99,102,241,0.15); color: #818CF8; font-size: 10px; margin-left: 6px;">Matched Topic: <b>${escapeHtml(matchedName)}</b>${confPct ? ` (${confPct})` : ''}</span>
+                    ${subtopicBadge}
                 </div>
                 ${keySummary ? `<div style="font-size: 12px; color: var(--text-main); background: rgba(0,0,0,0.18); border-left: 2px solid #C084FC; padding: 8px 12px; border-radius: 4px; margin: 6px 0; line-height: 1.4;">${escapeHtml(keySummary)}</div>` : ''}
                 ${segmentsTableHtml}
+                ${candidatesHtml}
             `;
         } else if (!isProposal) {
             const matchedName = item.matched_topic?.name || item.matched_subtopic?.name || item.new_subtopic_label || 'Unknown';
@@ -7750,27 +7793,64 @@ function initYouTubeIngestion() {
 
         let actionsHtml = '';
         if (isPending) {
-            if (isNewTopicCandidate) {
+            const isUnmatched = isAgentIngest && !item.matched_topic_id;
+            const isUnmatchedOrLowConf = isAgentIngest && (isUnmatched || item.low_confidence || isNewTopicCandidate);
+            const rematchBtnHtml = isUnmatchedOrLowConf
+                ? `<button type="button" class="btn btn-sm rq-rematch-embedding-btn" style="background: rgba(192,132,252,0.15); color: #C084FC; border: 1px solid rgba(192,132,252,0.3); font-size: 11px;"><i class="fa-solid fa-wand-magic-sparkles"></i> Re-match via Summary Embedding</button>`
+                : '';
+            const rematchResultsContainer = isUnmatchedOrLowConf
+                ? `<div class="rq-rematch-results" style="display: none; margin-top: 8px; flex-direction: column; gap: 6px; padding: 8px 10px; background: rgba(0,0,0,0.25); border-radius: 6px; border: 1px solid rgba(192,132,252,0.2);"></div>`
+                : '';
+
+            if (isNewTopicCandidate || (isAgentIngest && isUnmatched)) {
                 const suggestion = (item.agent_ingest_payload || {}).new_topic_suggestion || {};
                 actionsHtml = `
                     <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <label style="font-size: 11px; color: var(--text-muted);">Start (s): <input type="number" class="rq-start-input" value="${item.start_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                            <label style="font-size: 11px; color: var(--text-muted);">End (s): <input type="number" class="rq-end-input" value="${item.end_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <input type="text" class="rq-new-topic-name-input" value="${escapeHtml(suggestion.suggested_topic_name || item.new_subtopic_label || '')}" placeholder="New topic name" style="flex: 1; min-width: 160px; padding: 5px 8px; font-size: 12px;">
                             <input type="text" class="rq-new-subtopic-name-input" value="${escapeHtml(suggestion.suggested_subtopic_name || '')}" placeholder="New subtopic name" style="flex: 1; min-width: 160px; padding: 5px 8px; font-size: 12px;">
                         </div>
-                        <div style="display: flex; gap: 8px;">
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <button class="btn btn-sm rq-approve-new-topic-btn" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-plus"></i> Create New Topic + Subtopic</button>
                             <button class="btn btn-outline btn-sm rq-reject-btn" style="color: #EF4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-xmark"></i> Reject</button>
+                            ${rematchBtnHtml}
                         </div>
+                        ${rematchResultsContainer}
+                    </div>
+                `;
+            } else if (isAgentIngest && item.low_confidence) {
+                actionsHtml = `
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <label style="font-size: 11px; color: var(--text-muted);">Start (s): <input type="number" class="rq-start-input" value="${item.start_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                            <label style="font-size: 11px; color: var(--text-muted);">End (s): <input type="number" class="rq-end-input" value="${item.end_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                            <button class="btn btn-sm rq-approve-btn" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-check"></i> Approve Match</button>
+                            <button class="btn btn-outline btn-sm rq-reject-btn" style="color: #EF4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-xmark"></i> Reject</button>
+                            ${rematchBtnHtml}
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 2px;">
+                            <input type="text" class="rq-new-topic-name-input" value="${escapeHtml(item.new_subtopic_label || '')}" placeholder="Or override with new topic name" style="flex: 1; min-width: 140px; padding: 4px 8px; font-size: 11px;">
+                            <input type="text" class="rq-new-subtopic-name-input" placeholder="New subtopic name" style="flex: 1; min-width: 140px; padding: 4px 8px; font-size: 11px;">
+                            <button class="btn btn-sm rq-approve-new-topic-btn" style="background: rgba(192,132,252,0.15); color: #C084FC; border: 1px solid rgba(192,132,252,0.3); font-size: 11px;"><i class="fa-solid fa-plus"></i> Create as New</button>
+                        </div>
+                        ${rematchResultsContainer}
                     </div>
                 `;
             } else if (!isProposal) {
                 actionsHtml = `
-                    <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
-                        <label style="font-size: 11px; color: var(--text-muted);">Start (s): <input type="number" class="rq-start-input" value="${item.start_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
-                        <label style="font-size: 11px; color: var(--text-muted);">End (s): <input type="number" class="rq-end-input" value="${item.end_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
-                        <button class="btn btn-sm rq-approve-btn" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-check"></i> Approve</button>
-                        <button class="btn btn-outline btn-sm rq-reject-btn" style="color: #EF4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-xmark"></i> Reject</button>
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <label style="font-size: 11px; color: var(--text-muted);">Start (s): <input type="number" class="rq-start-input" value="${item.start_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                            <label style="font-size: 11px; color: var(--text-muted);">End (s): <input type="number" class="rq-end-input" value="${item.end_seconds}" style="width: 70px; padding: 3px 6px; font-size: 12px;"></label>
+                            <button class="btn btn-sm rq-approve-btn" style="background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3);"><i class="fa-solid fa-check"></i> Approve</button>
+                            <button class="btn btn-outline btn-sm rq-reject-btn" style="color: #EF4444; border-color: rgba(239,68,68,0.3);"><i class="fa-solid fa-xmark"></i> Reject</button>
+                            ${rematchBtnHtml}
+                        </div>
+                        ${rematchResultsContainer}
                     </div>
                 `;
             } else {
@@ -7831,40 +7911,244 @@ function initYouTubeIngestion() {
         if (isPending) {
             card.querySelector('.rq-reject-btn')?.addEventListener('click', () => submitReviewDecision(item.id, { decision: 'reject' }, card));
 
-            if (isNewTopicCandidate) {
-                card.querySelector('.rq-approve-new-topic-btn')?.addEventListener('click', () => {
+            // Rematch via Summary Embedding handler
+            const rematchBtn = card.querySelector('.rq-rematch-embedding-btn');
+            const rematchResultsEl = card.querySelector('.rq-rematch-results');
+            if (rematchBtn && rematchResultsEl) {
+                rematchBtn.addEventListener('click', async () => {
+                    const originalHtml = rematchBtn.innerHTML;
+                    rematchBtn.disabled = true;
+                    rematchBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Finding Candidates...`;
+                    try {
+                        const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/review-queue/${item.id}/rematch`, {
+                            method: 'POST'
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.detail || 'Rematch failed');
+
+                        const candidates = data.candidates || [];
+                        const candidatesListHtml = candidates.length === 0
+                            ? `<div style="font-size: 11px; color: var(--text-muted);"><i class="fa-solid fa-circle-info"></i> No existing candidates found for this chapter.</div>`
+                            : `
+                                <div style="display: flex; flex-direction: column; gap: 6px;">
+                                    ${candidates.map(c => `
+                                        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 4px; padding: 6px 8px;">
+                                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                                <div>
+                                                    <strong style="color: #818CF8; font-size: 11px;">${escapeHtml(c.name || '')}</strong>
+                                                    <span class="pill" style="font-size: 9px; padding: 1px 5px; background: rgba(99,102,241,0.15); color: #818CF8; margin-left: 4px;">${((c.similarity || 0) * 100).toFixed(0)}%</span>
+                                                </div>
+                                                <button type="button" class="btn btn-xs rq-use-match-btn" data-topic-id="${c.topic_id}" data-topic-name="${escapeHtml(c.name || '')}" data-subtopic-id="" data-subtopic-name="" style="background: rgba(99,102,241,0.15); color: #818CF8; border: 1px solid rgba(99,102,241,0.3); font-size: 10px; padding: 2px 7px;">
+                                                    <i class="fa-solid fa-check"></i> Match Topic
+                                                </button>
+                                            </div>
+                                            ${(c.subtopics && c.subtopics.length > 0) ? `
+                                                <div style="margin-top: 4px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 3px;">
+                                                    ${c.subtopics.map(sub => `
+                                                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                                            <div style="font-size: 10px; color: var(--text-muted);">
+                                                                <span>&bull; ${escapeHtml(sub.name || '')}</span>
+                                                                <span style="opacity: 0.8; margin-left: 2px;">(${((sub.similarity || 0) * 100).toFixed(0)}%)</span>
+                                                            </div>
+                                                            <button type="button" class="btn btn-xs rq-use-match-btn" data-topic-id="${c.topic_id}" data-topic-name="${escapeHtml(c.name || '')}" data-subtopic-id="${sub.subtopic_id}" data-subtopic-name="${escapeHtml(sub.name || '')}" style="background: rgba(217,70,239,0.15); color: #E879F9; border: 1px solid rgba(217,70,239,0.3); font-size: 9px; padding: 1px 6px;">
+                                                                <i class="fa-solid fa-check"></i> Match Subtopic
+                                                            </button>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `;
+
+                        rematchResultsEl.style.display = 'flex';
+                        rematchResultsEl.innerHTML = `
+                            <div style="font-size: 11px; font-weight: 600; color: #C084FC; margin-bottom: 2px;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Semantic Candidates from Summary Embedding:
+                            </div>
+                            ${candidatesListHtml}
+                            <div class="rq-rematch-create-section" style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(192,132,252,0.3); display: flex; flex-direction: column; gap: 6px;">
+                                <div style="font-size: 11px; font-weight: 600; color: #C084FC;">
+                                    <i class="fa-solid fa-circle-plus"></i> None of these fit? Create New:
+                                </div>
+                                
+                                <!-- Option A: New subtopic under selected existing topic -->
+                                <div class="rq-drawer-subtopic-under-topic-box" style="display: ${card.dataset.selectedTargetTopicId ? 'flex' : 'none'}; background: rgba(217,70,239,0.08); border: 1px solid rgba(217,70,239,0.25); border-radius: 4px; padding: 6px 8px; flex-direction: column; gap: 4px;">
+                                    <div style="font-size: 10px; color: #E879F9;">Create new subtopic under <strong class="rq-drawer-selected-topic-name">${escapeHtml(card.dataset.selectedTargetTopicName || '')}</strong>:</div>
+                                    <div style="display: flex; gap: 6px; align-items: center;">
+                                        <input type="text" class="rq-drawer-subtopic-only-input" placeholder="New subtopic name" style="flex: 1; padding: 4px 6px; font-size: 11px;">
+                                        <button type="button" class="btn btn-xs rq-drawer-create-subtopic-btn" style="background: rgba(217,70,239,0.2); color: #E879F9; border: 1px solid rgba(217,70,239,0.4); font-size: 10px; padding: 3px 8px; white-space: nowrap;">
+                                            <i class="fa-solid fa-plus"></i> Add Subtopic
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Option B: Full new topic + subtopic -->
+                                <div style="background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.25); border-radius: 4px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px;">
+                                    <div style="font-size: 10px; color: #C084FC;">Create new Topic + Subtopic:</div>
+                                    <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                                        <input type="text" class="rq-drawer-new-topic-input" value="${escapeHtml(item.new_subtopic_label || '')}" placeholder="New topic name" style="flex: 1; min-width: 120px; padding: 4px 6px; font-size: 11px;">
+                                        <input type="text" class="rq-drawer-new-subtopic-input" placeholder="New subtopic name" style="flex: 1; min-width: 120px; padding: 4px 6px; font-size: 11px;">
+                                        <button type="button" class="btn btn-xs rq-drawer-create-both-btn" style="background: rgba(16,185,129,0.2); color: #10B981; border: 1px solid rgba(16,185,129,0.4); font-size: 10px; padding: 3px 8px; white-space: nowrap;">
+                                            <i class="fa-solid fa-plus"></i> Create Topic + Subtopic
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        // Attach click handlers to "Use this match" buttons
+                        rematchResultsEl.querySelectorAll('.rq-use-match-btn').forEach(btn => {
+                            btn.addEventListener('click', (ev) => {
+                                ev.preventDefault();
+                                const tId = btn.dataset.topicId;
+                                const tName = btn.dataset.topicName;
+                                const sId = btn.dataset.subtopicId;
+                                const sName = btn.dataset.subtopicName;
+
+                                card.dataset.selectedTargetTopicId = tId;
+                                card.dataset.selectedTargetTopicName = tName;
+                                card.dataset.selectedTargetSubtopicId = sId || '';
+
+                                // Update visual feedback on card
+                                let selectionBadge = card.querySelector('.rq-selected-match-pill');
+                                if (!selectionBadge) {
+                                    selectionBadge = document.createElement('span');
+                                    selectionBadge.className = 'pill rq-selected-match-pill';
+                                    selectionBadge.style.cssText = 'background: rgba(16,185,129,0.2); color: #10B981; border: 1px solid #10B981; font-size: 10px; padding: 2px 8px; margin-left: 6px;';
+                                    card.querySelector('.unmatched-ts-pill')?.insertAdjacentElement('afterend', selectionBadge);
+                                }
+                                selectionBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Selected: <b>${escapeHtml(tName)}</b>${sName ? ` &rarr; <b>${escapeHtml(sName)}</b>` : ''}`;
+
+                                // Update drawer subtopic box visibility
+                                const subtopicBox = rematchResultsEl.querySelector('.rq-drawer-subtopic-under-topic-box');
+                                const topicLabel = rematchResultsEl.querySelector('.rq-drawer-selected-topic-name');
+                                if (subtopicBox && topicLabel) {
+                                    subtopicBox.style.display = 'flex';
+                                    topicLabel.textContent = tName;
+                                }
+
+                                // Highlight active button
+                                rematchResultsEl.querySelectorAll('.rq-use-match-btn').forEach(b => b.style.outline = 'none');
+                                btn.style.outline = '2px solid #10B981';
+
+                                showToast(`Selected match: "${tName}${sName ? ' > ' + sName : ''}". Click Approve or Create to commit.`, 'success');
+                            });
+                        });
+
+                        // Attach handler for drawer option A: new subtopic under selected topic
+                        rematchResultsEl.querySelector('.rq-drawer-create-subtopic-btn')?.addEventListener('click', () => {
+                            const targetTopicId = card.dataset.selectedTargetTopicId || item.matched_topic_id;
+                            const subName = rematchResultsEl.querySelector('.rq-drawer-subtopic-only-input')?.value.trim();
+                            if (!targetTopicId) {
+                                showToast('Please click "Match Topic" on an existing topic candidate first.', 'warning');
+                                return;
+                            }
+                            if (!subName) {
+                                showToast('Please enter a subtopic name.', 'warning');
+                                return;
+                            }
+                            const startVal = parseInt(card.querySelector('.rq-start-input')?.value, 10);
+                            const endVal = parseInt(card.querySelector('.rq-end-input')?.value, 10);
+                            const payload = {
+                                decision: 'approve',
+                                target_topic_id: targetTopicId,
+                                proposed_subtopic_name: subName,
+                                start_seconds: isNaN(startVal) ? undefined : startVal,
+                                end_seconds: isNaN(endVal) ? undefined : endVal
+                            };
+                            submitReviewDecision(item.id, payload, card);
+                        });
+
+                        // Attach handler for drawer option B: create full new topic + subtopic
+                        rematchResultsEl.querySelector('.rq-drawer-create-both-btn')?.addEventListener('click', () => {
+                            const topicName = rematchResultsEl.querySelector('.rq-drawer-new-topic-input')?.value.trim();
+                            const subtopicName = rematchResultsEl.querySelector('.rq-drawer-new-subtopic-input')?.value.trim();
+                            if (!topicName) {
+                                showToast('Please enter a topic name.', 'warning');
+                                return;
+                            }
+                            const startVal = parseInt(card.querySelector('.rq-start-input')?.value, 10);
+                            const endVal = parseInt(card.querySelector('.rq-end-input')?.value, 10);
+                            const payload = {
+                                decision: 'approve',
+                                proposed_name: topicName,
+                                proposed_subtopic_name: subtopicName || topicName,
+                                start_seconds: isNaN(startVal) ? undefined : startVal,
+                                end_seconds: isNaN(endVal) ? undefined : endVal
+                            };
+                            submitReviewDecision(item.id, payload, card);
+                        });
+                    } catch (err) {
+                        console.error('Rematch error:', err);
+                        showToast(`Re-match failed: ${err.message}`, 'error');
+                    } finally {
+                        rematchBtn.disabled = false;
+                        rematchBtn.innerHTML = originalHtml;
+                    }
+                });
+            }
+
+            // Card button handlers
+            card.querySelectorAll('.rq-approve-new-topic-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
                     const topicName = card.querySelector('.rq-new-topic-name-input')?.value.trim();
                     const subtopicName = card.querySelector('.rq-new-subtopic-name-input')?.value.trim();
-                    if (!topicName) { showToast('Please enter a topic name before approving.', 'warning'); return; }
-                    submitReviewDecision(item.id, {
-                        decision: 'approve',
-                        proposed_name: topicName,
-                        proposed_subtopic_name: subtopicName || topicName,
-                    }, card);
-                });
-            } else if (!isProposal) {
-                card.querySelector('.rq-approve-btn')?.addEventListener('click', () => {
                     const startVal = parseInt(card.querySelector('.rq-start-input')?.value, 10);
                     const endVal = parseInt(card.querySelector('.rq-end-input')?.value, 10);
-                    submitReviewDecision(item.id, { decision: 'approve', start_seconds: startVal, end_seconds: endVal }, card);
-                });
-            } else {
-                card.querySelector('.rq-approve-new-btn')?.addEventListener('click', () => {
-                    const name = card.querySelector('.rq-name-input')?.value.trim();
-                    if (!name) { showToast('Please enter a name before approving as new.', 'warning'); return; }
-                    submitReviewDecision(item.id, { decision: 'approve', proposed_name: name }, card);
-                });
-                card.querySelector('.rq-merge-btn')?.addEventListener('click', () => {
-                    const selectEl = card.querySelector('.rq-merge-select');
-                    const targetId = selectEl?.value;
-                    if (!targetId) { showToast('Please select an existing item to merge into.', 'warning'); return; }
-                    const payload = { decision: 'approve' };
-                    if (item.entity_type === 'topic') payload.target_topic_id = targetId;
-                    else payload.target_subtopic_id = targetId;
+                    const payload = {
+                        decision: 'approve',
+                        start_seconds: isNaN(startVal) ? undefined : startVal,
+                        end_seconds: isNaN(endVal) ? undefined : endVal
+                    };
+                    if (card.dataset.selectedTargetTopicId) {
+                        payload.target_topic_id = card.dataset.selectedTargetTopicId;
+                        if (card.dataset.selectedTargetSubtopicId) {
+                            payload.target_subtopic_id = card.dataset.selectedTargetSubtopicId;
+                        }
+                    } else {
+                        if (!topicName) { showToast('Please enter a topic name before approving.', 'warning'); return; }
+                        payload.proposed_name = topicName;
+                        payload.proposed_subtopic_name = subtopicName || topicName;
+                    }
                     submitReviewDecision(item.id, payload, card);
                 });
-                populateMergeDropdown(card, item);
-            }
+            });
+
+            card.querySelector('.rq-approve-btn')?.addEventListener('click', () => {
+                const startVal = parseInt(card.querySelector('.rq-start-input')?.value, 10);
+                const endVal = parseInt(card.querySelector('.rq-end-input')?.value, 10);
+                const payload = {
+                    decision: 'approve',
+                    start_seconds: isNaN(startVal) ? undefined : startVal,
+                    end_seconds: isNaN(endVal) ? undefined : endVal
+                };
+                if (card.dataset.selectedTargetTopicId) {
+                    payload.target_topic_id = card.dataset.selectedTargetTopicId;
+                }
+                if (card.dataset.selectedTargetSubtopicId) {
+                    payload.target_subtopic_id = card.dataset.selectedTargetSubtopicId;
+                }
+                submitReviewDecision(item.id, payload, card);
+            });
+
+            card.querySelector('.rq-approve-new-btn')?.addEventListener('click', () => {
+                const name = card.querySelector('.rq-name-input')?.value.trim();
+                if (!name) { showToast('Please enter a name before approving as new.', 'warning'); return; }
+                submitReviewDecision(item.id, { decision: 'approve', proposed_name: name }, card);
+            });
+
+            card.querySelector('.rq-merge-btn')?.addEventListener('click', () => {
+                const selectEl = card.querySelector('.rq-merge-select');
+                const targetId = selectEl?.value;
+                if (!targetId) { showToast('Please select an existing item to merge into.', 'warning'); return; }
+                const payload = { decision: 'approve' };
+                if (item.entity_type === 'topic') payload.target_topic_id = targetId;
+                else payload.target_subtopic_id = targetId;
+                submitReviewDecision(item.id, payload, card);
+            });
+            populateMergeDropdown(card, item);
         }
 
         return card;
@@ -7950,6 +8234,676 @@ window.jumpToTranscriptTimestamp = function(seconds) {
         }, 2000);
     }
 };
+
+// ================================================
+// EMBEDDING STUDIO (pgvector Textbook Embeddings)
+// ================================================
+let embeddingStudioInitialized = false;
+
+function initEmbeddingStudio() {
+    if (embeddingStudioInitialized) return;
+    embeddingStudioInitialized = true;
+
+    const boardSel = document.getElementById('emb-board-sel');
+    const classSel = document.getElementById('emb-class-sel');
+    const subjectSel = document.getElementById('emb-subject-sel');
+    const chapterSel = document.getElementById('emb-chapter-sel');
+    const textbookUrlInput = document.getElementById('emb-textbook-url');
+    const openaiKeyInput = document.getElementById('emb-openai-key-input');
+    const refreshBtn = document.getElementById('emb-refresh-btn');
+    const reembedBtn = document.getElementById('emb-reembed-btn');
+    const startBtn = document.getElementById('emb-start-btn');
+    const startBtnText = document.getElementById('emb-start-btn-text');
+    const deleteChunksBtn = document.getElementById('emb-delete-chunks-btn');
+
+    const metaCard = document.getElementById('emb-chapter-meta-card');
+    const statusDot = document.getElementById('emb-chapter-status-dot');
+    const statusTitle = document.getElementById('emb-chapter-status-title');
+    const statusDesc = document.getElementById('emb-chapter-status-desc');
+    const chunkBadge = document.getElementById('emb-chunk-count-badge');
+
+    const progressCard = document.getElementById('emb-progress-card');
+    const spinnerIcon = document.getElementById('emb-spinner-icon');
+    const progressSubtitle = document.getElementById('emb-progress-subtitle');
+    const stageBadge = document.getElementById('emb-stage-badge');
+    const progressLabel = document.getElementById('emb-progress-label');
+    const progressPercent = document.getElementById('emb-progress-percent');
+    const progressBarFill = document.getElementById('emb-progress-bar-fill');
+    const logConsole = document.getElementById('emb-log-console');
+    const clearLogsBtn = document.getElementById('emb-clear-logs-btn');
+
+    let currentChapterMeta = null;
+    let activePollInterval = null;
+    let activeJobId = null;
+
+    // Load cached OpenAI API Key
+    const cachedOpenAiKey = localStorage.getItem('openai_api_key');
+    if (cachedOpenAiKey && openaiKeyInput) {
+        openaiKeyInput.value = cachedOpenAiKey;
+    }
+    openaiKeyInput?.addEventListener('input', () => {
+        const val = openaiKeyInput.value.trim();
+        if (val) localStorage.setItem('openai_api_key', val);
+        else localStorage.removeItem('openai_api_key');
+    });
+
+    // Clear logs button
+    clearLogsBtn?.addEventListener('click', () => {
+        if (logConsole) {
+            logConsole.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">Logs cleared.</div>';
+        }
+    });
+
+    // Load initial boards
+    loadEmbBoards();
+
+    async function loadEmbBoards() {
+        if (!boardSel) return;
+        boardSel.innerHTML = '<option value="">Loading boards...</option>';
+        await fetchSupabaseData('/api/supabase/boards', 'emb-board-sel', 'Select Board / Branch');
+    }
+
+    boardSel?.addEventListener('change', async () => {
+        const boardId = boardSel.value;
+        resetChapterSelection();
+        if (!boardId) {
+            classSel.innerHTML = '<option value="">Select Board first</option>';
+            classSel.disabled = true;
+            subjectSel.innerHTML = '<option value="">Select Class first</option>';
+            subjectSel.disabled = true;
+            chapterSel.innerHTML = '<option value="">Select Subject first</option>';
+            chapterSel.disabled = true;
+            return;
+        }
+        classSel.disabled = false;
+        await fetchSupabaseData('/api/supabase/classes', 'emb-class-sel', 'Select Class');
+    });
+
+    classSel?.addEventListener('change', async () => {
+        const boardId = boardSel?.value;
+        const classId = classSel?.value;
+        resetChapterSelection();
+        if (!boardId || !classId) {
+            subjectSel.innerHTML = '<option value="">Select Board & Class first</option>';
+            subjectSel.disabled = true;
+            chapterSel.innerHTML = '<option value="">Select Subject first</option>';
+            chapterSel.disabled = true;
+            return;
+        }
+        subjectSel.disabled = false;
+        await fetchSupabaseData(`/api/supabase/subjects?board_id=${boardId}&class_id=${classId}`, 'emb-subject-sel', 'Select Subject');
+    });
+
+    subjectSel?.addEventListener('change', async () => {
+        const subjectId = subjectSel?.value;
+        resetChapterSelection();
+        if (!subjectId) {
+            chapterSel.innerHTML = '<option value="">Select Subject first</option>';
+            chapterSel.disabled = true;
+            return;
+        }
+        chapterSel.disabled = false;
+        await fetchSupabaseData(`/api/supabase/chapters?subject_id=${subjectId}`, 'emb-chapter-sel', 'Select Chapter');
+    });
+
+    chapterSel?.addEventListener('change', async () => {
+        const chapterId = chapterSel?.value;
+        if (!chapterId) {
+            resetChapterSelection();
+            return;
+        }
+        await inspectChapter(chapterId);
+    });
+
+    refreshBtn?.addEventListener('click', async () => {
+        const chapterId = chapterSel?.value;
+        if (chapterId) {
+            await inspectChapter(chapterId);
+        }
+    });
+
+    function resetChapterSelection() {
+        currentChapterMeta = null;
+        if (metaCard) metaCard.style.display = 'none';
+        if (textbookUrlInput) textbookUrlInput.value = '';
+        if (startBtn) {
+            startBtn.disabled = true;
+            if (startBtnText) startBtnText.textContent = 'Embed Textbook';
+        }
+        if (reembedBtn) reembedBtn.style.display = 'none';
+        if (deleteChunksBtn) deleteChunksBtn.style.display = 'none';
+        if (refreshBtn) refreshBtn.disabled = true;
+    }
+
+    async function inspectChapter(chapterId) {
+        if (!chapterId) return;
+        if (metaCard) metaCard.style.display = 'block';
+        if (statusDot) statusDot.style.background = '#94A3B8';
+        if (statusTitle) statusTitle.textContent = 'Checking pgvector status...';
+        if (statusDesc) statusDesc.textContent = 'Querying Supabase public.textbook_chunks...';
+        if (chunkBadge) chunkBadge.textContent = '...';
+        if (startBtn) startBtn.disabled = true;
+        if (refreshBtn) refreshBtn.disabled = true;
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/embedding/textbook/chapter/${chapterId}`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Failed to fetch chapter embedding status');
+
+            currentChapterMeta = data;
+            const chunksCount = data.chunks_count || 0;
+            const hasUrl = Boolean(data.textbook_url);
+
+            if (textbookUrlInput && data.textbook_url) {
+                textbookUrlInput.value = data.textbook_url;
+            }
+
+            if (chunksCount > 0) {
+                if (statusDot) statusDot.style.background = '#10B981';
+                if (statusTitle) statusTitle.textContent = `Embedded (${chunksCount} chunks in pgvector)`;
+                if (statusDesc) {
+                    statusDesc.textContent = `Model: ${data.embedding_model || 'text-embedding-3-small'} • Dim: ${data.embedding_dimensions || 1536} • Chapter: ${data.chapter_name || chapterId}`;
+                }
+                if (chunkBadge) {
+                    chunkBadge.textContent = `${chunksCount} Chunks`;
+                    chunkBadge.style.color = '#10B981';
+                    chunkBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+                    chunkBadge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                }
+                if (reembedBtn) reembedBtn.style.display = 'inline-flex';
+                if (deleteChunksBtn) deleteChunksBtn.style.display = 'inline-flex';
+                if (startBtnText) startBtnText.textContent = 'Embed Textbook (Append)';
+            } else {
+                if (statusDot) statusDot.style.background = '#F59E0B';
+                if (statusTitle) statusTitle.textContent = 'Not Embedded Yet';
+                if (statusDesc) {
+                    statusDesc.textContent = hasUrl 
+                        ? `Textbook URL configured. Ready for chunking and embedding.` 
+                        : `No textbook URL configured on chapter. Enter URL below to embed.`;
+                }
+                if (chunkBadge) {
+                    chunkBadge.textContent = '0 Chunks';
+                    chunkBadge.style.color = '#F59E0B';
+                    chunkBadge.style.background = 'rgba(245, 158, 11, 0.15)';
+                    chunkBadge.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+                }
+                if (reembedBtn) reembedBtn.style.display = 'none';
+                if (deleteChunksBtn) deleteChunksBtn.style.display = 'none';
+                if (startBtnText) startBtnText.textContent = 'Embed Textbook';
+            }
+
+            if (startBtn) startBtn.disabled = false;
+            if (refreshBtn) refreshBtn.disabled = false;
+        } catch (err) {
+            console.error('Error fetching chapter status:', err);
+            if (statusDot) statusDot.style.background = '#EF4444';
+            if (statusTitle) statusTitle.textContent = 'Status Check Failed';
+            if (statusDesc) statusDesc.textContent = err.message;
+            if (startBtn) startBtn.disabled = false;
+            if (refreshBtn) refreshBtn.disabled = false;
+            showToast(`Chapter status check failed: ${err.message}`, 'danger');
+        }
+    }
+
+    // Delete chunks handler
+    deleteChunksBtn?.addEventListener('click', async () => {
+        const chapterId = chapterSel?.value;
+        if (!chapterId) return;
+
+        const count = currentChapterMeta?.chunks_count || 0;
+        const confirmed = confirm(`Are you sure you want to delete all ${count} pgvector chunks for this chapter? This action cannot be undone.`);
+        if (!confirmed) return;
+
+        deleteChunksBtn.disabled = true;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/embedding/textbook/chapter/${chapterId}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Failed to delete chunks');
+
+            showToast(`Deleted ${data.deleted_count || 0} chunks from Supabase pgvector.`, 'success');
+            await inspectChapter(chapterId);
+        } catch (err) {
+            console.error('Delete chunks error:', err);
+            showToast(`Failed to delete chunks: ${err.message}`, 'danger');
+        } finally {
+            deleteChunksBtn.disabled = false;
+        }
+    });
+
+    // Start Embedding & Force Re-embed button listeners
+    startBtn?.addEventListener('click', () => triggerEmbedding(false));
+    reembedBtn?.addEventListener('click', () => triggerEmbedding(true));
+
+    async function triggerEmbedding(isForce) {
+        const chapterId = chapterSel?.value;
+        if (!chapterId) {
+            showToast('Please select a target chapter first.', 'warning');
+            return;
+        }
+
+        const textbookUrl = textbookUrlInput?.value.trim();
+        if (!textbookUrl) {
+            showToast('Please enter a valid Textbook PDF URL / Drive link.', 'warning');
+            textbookUrlInput?.focus();
+            return;
+        }
+
+        const chunksCount = currentChapterMeta?.chunks_count || 0;
+        if (chunksCount > 0 && !isForce) {
+            const proceed = confirm(`This chapter already has ${chunksCount} chunks in Supabase.\n\nClick OK to Force Re-embed (generate new embeddings and safely replace old chunks), or Cancel.`);
+            if (!proceed) return;
+            isForce = true;
+        }
+
+        const openAiKey = openaiKeyInput?.value.trim() || undefined;
+
+        // UI updates for starting
+        if (startBtn) startBtn.disabled = true;
+        if (reembedBtn) reembedBtn.disabled = true;
+        if (deleteChunksBtn) deleteChunksBtn.disabled = true;
+        if (refreshBtn) refreshBtn.disabled = true;
+
+        if (progressCard) progressCard.style.display = 'block';
+        if (spinnerIcon) spinnerIcon.className = 'fa-solid fa-circle-notch fa-spin';
+        if (spinnerIcon) spinnerIcon.style.color = '#10B981';
+        if (stageBadge) {
+            stageBadge.textContent = 'STARTING';
+            stageBadge.style.background = 'rgba(99, 102, 241, 0.15)';
+            stageBadge.style.color = '#818CF8';
+            stageBadge.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+        }
+        if (progressLabel) progressLabel.textContent = 'Submitting job to server...';
+        if (progressPercent) progressPercent.textContent = '0%';
+        if (progressBarFill) progressBarFill.style.width = '2%';
+        if (progressSubtitle) progressSubtitle.textContent = `Target Chapter: ${currentChapterMeta?.chapter_name || chapterId}`;
+
+        if (logConsole) {
+            logConsole.innerHTML = `<div>[${new Date().toLocaleTimeString()}] Submitting embedding job (force_reembed=${isForce})...</div>`;
+        }
+
+        try {
+            const payload = {
+                chapter_id: chapterId,
+                textbook_url: textbookUrl,
+                force_reembed: isForce,
+                api_key: openAiKey || null
+            };
+
+            const res = await fetch(`${API_BASE_URL}/api/embedding/textbook/start`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                throw new Error(data.detail || 'Failed to start embedding job');
+            }
+
+            if (data.status === 'already_embedded') {
+                showToast(`Chapter already embedded (${data.chunks_count} chunks). Use Force Re-embed to overwrite.`, 'info');
+                if (progressCard) progressCard.style.display = 'none';
+                if (startBtn) startBtn.disabled = false;
+                if (reembedBtn) reembedBtn.disabled = false;
+                if (deleteChunksBtn) deleteChunksBtn.disabled = false;
+                if (refreshBtn) refreshBtn.disabled = false;
+                return;
+            }
+
+            activeJobId = data.job_id;
+            showToast(`Embedding job started in background (Job ID: ${activeJobId.slice(0, 8)}...)`, 'info');
+
+            // Begin polling status
+            startPollingStatus(activeJobId, chapterId);
+
+        } catch (err) {
+            console.error('Trigger embedding error:', err);
+            showToast(`Failed to start embedding job: ${err.message}`, 'danger');
+            if (stageBadge) {
+                stageBadge.textContent = 'FAILED';
+                stageBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+                stageBadge.style.color = '#EF4444';
+                stageBadge.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+            }
+            if (spinnerIcon) spinnerIcon.className = 'fa-solid fa-circle-xmark';
+            if (spinnerIcon) spinnerIcon.style.color = '#EF4444';
+            if (progressLabel) progressLabel.textContent = `Error: ${err.message}`;
+
+            if (startBtn) startBtn.disabled = false;
+            if (reembedBtn) reembedBtn.disabled = false;
+            if (deleteChunksBtn) deleteChunksBtn.disabled = false;
+            if (refreshBtn) refreshBtn.disabled = false;
+        }
+    }
+
+    function startPollingStatus(jobId, chapterId) {
+        if (activePollInterval) {
+            clearInterval(activePollInterval);
+        }
+
+        activePollInterval = setInterval(async () => {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/embedding/textbook/status/${jobId}`);
+                const data = await res.json();
+
+                if (!res.ok) {
+                    console.error('Status check error:', data);
+                    return;
+                }
+
+                // Update Progress UI
+                const pct = data.progress_pct || 0;
+                if (progressBarFill) progressBarFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+                if (progressPercent) progressPercent.textContent = `${pct}%`;
+                if (progressLabel) progressLabel.textContent = data.status_message || data.stage;
+
+                const stageUpper = (data.stage || '').toUpperCase();
+                if (stageBadge) {
+                    stageBadge.textContent = stageUpper;
+                    if (stageUpper === 'COMPLETED') {
+                        stageBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+                        stageBadge.style.color = '#10B981';
+                        stageBadge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                    } else if (stageUpper === 'FAILED') {
+                        stageBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+                        stageBadge.style.color = '#EF4444';
+                        stageBadge.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                    } else {
+                        stageBadge.style.background = 'rgba(99, 102, 241, 0.15)';
+                        stageBadge.style.color = '#818CF8';
+                        stageBadge.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+                    }
+                }
+
+                // Render Logs
+                if (logConsole && Array.isArray(data.logs) && data.logs.length > 0) {
+                    logConsole.innerHTML = data.logs.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+                    logConsole.scrollTop = logConsole.scrollHeight;
+                }
+
+                // Handle Terminal States
+                if (data.stage === 'completed') {
+                    clearInterval(activePollInterval);
+                    activePollInterval = null;
+                    if (spinnerIcon) {
+                        spinnerIcon.className = 'fa-solid fa-circle-check';
+                        spinnerIcon.style.color = '#10B981';
+                    }
+                    if (progressBarFill) progressBarFill.style.width = '100%';
+                    if (progressPercent) progressPercent.textContent = '100%';
+
+                    const storedCount = data.chunks_stored || data.chunks_count || 0;
+                    showToast(`Textbook embedding completed! Stored ${storedCount} chunks in Supabase pgvector.`, 'success', 8000);
+
+                    // Re-enable controls and refresh chapter metadata
+                    if (startBtn) startBtn.disabled = false;
+                    if (reembedBtn) reembedBtn.disabled = false;
+                    if (deleteChunksBtn) deleteChunksBtn.disabled = false;
+                    if (refreshBtn) refreshBtn.disabled = false;
+
+                    await inspectChapter(chapterId);
+
+                } else if (data.stage === 'failed') {
+                    clearInterval(activePollInterval);
+                    activePollInterval = null;
+                    if (spinnerIcon) {
+                        spinnerIcon.className = 'fa-solid fa-circle-xmark';
+                        spinnerIcon.style.color = '#EF4444';
+                    }
+                    showToast(`Textbook embedding failed: ${data.error_message || 'Unknown error'}`, 'danger', 10000);
+
+                    if (startBtn) startBtn.disabled = false;
+                    if (reembedBtn) reembedBtn.disabled = false;
+                    if (deleteChunksBtn) deleteChunksBtn.disabled = false;
+                    if (refreshBtn) refreshBtn.disabled = false;
+
+                    await inspectChapter(chapterId);
+                }
+
+            } catch (err) {
+                console.error('Polling status network error:', err);
+            }
+        }, 1500);
+    }
+
+    // ----------------------------------------------------
+    // Questions Table Embedding Backfill Logic (Phase 2)
+    // ----------------------------------------------------
+    const qStatTotal = document.getElementById('qemb-stat-total');
+    const qStatEmbedded = document.getElementById('qemb-stat-embedded');
+    const qStatNull = document.getElementById('qemb-stat-null');
+    const qStatCoverage = document.getElementById('qemb-stat-coverage');
+    const qRefreshStatsBtn = document.getElementById('qemb-refresh-stats-btn');
+    const qStartBtn = document.getElementById('qemb-start-btn');
+    const qStartBtnText = document.getElementById('qemb-start-btn-text');
+    const qStartBtnIcon = document.getElementById('qemb-start-btn-icon');
+
+    const qProgressCard = document.getElementById('qemb-progress-card');
+    const qSpinnerIcon = document.getElementById('qemb-spinner-icon');
+    const qStageBadge = document.getElementById('qemb-stage-badge');
+    const qProgressSubtitle = document.getElementById('qemb-progress-subtitle');
+    const qProgressLabel = document.getElementById('qemb-progress-label');
+    const qProgressPercent = document.getElementById('qemb-progress-percent');
+    const qProgressBarFill = document.getElementById('qemb-progress-bar-fill');
+    const qLogConsole = document.getElementById('qemb-log-console');
+    const qClearLogsBtn = document.getElementById('qemb-clear-logs-btn');
+
+    let activeQuestionsJobId = null;
+    let activeQuestionsPollInterval = null;
+    let cachedQuestionsStats = null;
+
+    qClearLogsBtn?.addEventListener('click', () => {
+        if (qLogConsole) {
+            qLogConsole.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">Logs cleared.</div>';
+        }
+    });
+
+    qRefreshStatsBtn?.addEventListener('click', () => loadQuestionsStats());
+    loadQuestionsStats();
+
+    async function loadQuestionsStats() {
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/embedding/questions/stats`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Failed to fetch question embedding stats');
+
+            cachedQuestionsStats = data;
+            const total = data.total_questions || 0;
+            const embedded = data.embedded_count || 0;
+            const nullCount = data.null_embedding_count || 0;
+            const pct = total > 0 ? ((embedded / total) * 100).toFixed(1) : '0.0';
+
+            if (qStatTotal) qStatTotal.textContent = total.toLocaleString();
+            if (qStatEmbedded) qStatEmbedded.textContent = embedded.toLocaleString();
+            if (qStatNull) qStatNull.textContent = nullCount.toLocaleString();
+            if (qStatCoverage) qStatCoverage.textContent = `${pct}%`;
+
+            if (data.is_backfill_running) {
+                if (qStartBtn) qStartBtn.disabled = true;
+                if (qStartBtnText) qStartBtnText.textContent = 'Backfill Running...';
+                if (qProgressCard) qProgressCard.style.display = 'block';
+            } else if (nullCount === 0 && total > 0) {
+                if (qStartBtn) qStartBtn.disabled = true;
+                if (qStartBtnText) qStartBtnText.textContent = 'All Questions Embedded';
+            } else {
+                if (qStartBtn) qStartBtn.disabled = false;
+                if (qStartBtnText) qStartBtnText.textContent = `Start Questions Backfill (${nullCount})`;
+            }
+        } catch (err) {
+            console.error('Error loading questions stats:', err);
+            if (qStatTotal) qStatTotal.textContent = 'Error';
+            if (qStatEmbedded) qStatEmbedded.textContent = 'Error';
+            if (qStatNull) qStatNull.textContent = 'Error';
+            if (qStatCoverage) qStatCoverage.textContent = 'Error';
+        }
+    }
+
+    qStartBtn?.addEventListener('click', async () => {
+        const nullCount = cachedQuestionsStats?.null_embedding_count || 0;
+        if (nullCount === 0) {
+            showToast('All questions in database are already embedded in pgvector!', 'info');
+            return;
+        }
+
+        const openAiKey = openaiKeyInput?.value.trim() || undefined;
+        const confirmMsg = `Start embedding backfill for ${nullCount} questions in Supabase public.questions?\n\nThis will compute 1536d embeddings via OpenAI text-embedding-3-small and update the table in batches of 50.`;
+        if (!confirm(confirmMsg)) return;
+
+        if (qStartBtn) qStartBtn.disabled = true;
+        if (qStartBtnText) qStartBtnText.textContent = 'Starting Backfill...';
+        if (qProgressCard) qProgressCard.style.display = 'block';
+        if (qSpinnerIcon) qSpinnerIcon.className = 'fa-solid fa-circle-notch fa-spin';
+        if (qSpinnerIcon) qSpinnerIcon.style.color = '#06B6D4';
+        if (qStageBadge) {
+            qStageBadge.textContent = 'STARTING';
+            qStageBadge.style.background = 'rgba(6, 182, 212, 0.15)';
+            qStageBadge.style.color = '#06B6D4';
+        }
+        if (qProgressLabel) qProgressLabel.textContent = 'Submitting backfill request...';
+        if (qProgressPercent) qProgressPercent.textContent = '0%';
+        if (qProgressBarFill) qProgressBarFill.style.width = '2%';
+        if (qLogConsole) {
+            qLogConsole.innerHTML = `<div>[${new Date().toLocaleTimeString()}] Submitting backfill job for ${nullCount} questions...</div>`;
+        }
+
+        try {
+            const payload = {
+                batch_size: 50,
+                api_key: openAiKey || null
+            };
+
+            const res = await fetch(`${API_BASE_URL}/api/embedding/questions/backfill/start`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                if (res.status === 409) {
+                    showToast('Question embedding backfill is already running.', 'warning');
+                } else {
+                    throw new Error(data.detail || 'Failed to start question backfill');
+                }
+                return;
+            }
+
+            if (data.status === 'already_completed') {
+                showToast('All questions in Supabase already have embeddings!', 'info');
+                if (qProgressCard) qProgressCard.style.display = 'none';
+                await loadQuestionsStats();
+                return;
+            }
+
+            activeQuestionsJobId = data.job_id;
+            showToast(`Question backfill job started in background (${data.total_to_process} questions)`, 'info');
+
+            // Begin polling status
+            startPollingQuestionsBackfill(activeQuestionsJobId);
+
+        } catch (err) {
+            console.error('Start questions backfill error:', err);
+            showToast(`Failed to start backfill: ${err.message}`, 'danger');
+            if (qStageBadge) {
+                qStageBadge.textContent = 'FAILED';
+                qStageBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+                qStageBadge.style.color = '#EF4444';
+            }
+            if (qSpinnerIcon) {
+                qSpinnerIcon.className = 'fa-solid fa-circle-xmark';
+                qSpinnerIcon.style.color = '#EF4444';
+            }
+            if (qProgressLabel) qProgressLabel.textContent = `Error: ${err.message}`;
+            if (qStartBtn) qStartBtn.disabled = false;
+            if (qStartBtnText) qStartBtnText.textContent = 'Start Questions Backfill';
+        }
+    });
+
+    function startPollingQuestionsBackfill(jobId) {
+        if (activeQuestionsPollInterval) {
+            clearInterval(activeQuestionsPollInterval);
+        }
+
+        activeQuestionsPollInterval = setInterval(async () => {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/embedding/questions/backfill/status/${jobId}`);
+                const data = await res.json();
+
+                if (!res.ok) {
+                    console.error('Questions backfill status check error:', data);
+                    return;
+                }
+
+                // Update Progress UI
+                const pct = data.progress_pct || 0;
+                if (qProgressBarFill) qProgressBarFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+                if (qProgressPercent) qProgressPercent.textContent = `${pct}%`;
+                if (qProgressLabel) qProgressLabel.textContent = data.status_message || data.stage;
+
+                const stageUpper = (data.stage || '').toUpperCase();
+                if (qStageBadge) {
+                    qStageBadge.textContent = stageUpper;
+                    if (stageUpper === 'COMPLETED') {
+                        qStageBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+                        qStageBadge.style.color = '#10B981';
+                        qStageBadge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                    } else if (stageUpper === 'FAILED') {
+                        qStageBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+                        qStageBadge.style.color = '#EF4444';
+                        qStageBadge.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                    } else {
+                        qStageBadge.style.background = 'rgba(6, 182, 212, 0.15)';
+                        qStageBadge.style.color = '#06B6D4';
+                        qStageBadge.style.borderColor = 'rgba(6, 182, 212, 0.3)';
+                    }
+                }
+
+                // Render Logs
+                if (qLogConsole && Array.isArray(data.logs) && data.logs.length > 0) {
+                    qLogConsole.innerHTML = data.logs.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+                    qLogConsole.scrollTop = qLogConsole.scrollHeight;
+                }
+
+                // Handle Terminal States
+                if (data.stage === 'completed') {
+                    clearInterval(activeQuestionsPollInterval);
+                    activeQuestionsPollInterval = null;
+                    if (qSpinnerIcon) {
+                        qSpinnerIcon.className = 'fa-solid fa-circle-check';
+                        qSpinnerIcon.style.color = '#10B981';
+                    }
+                    if (qProgressBarFill) qProgressBarFill.style.width = '100%';
+                    if (qProgressPercent) qProgressPercent.textContent = '100%';
+
+                    const processed = data.total_processed || data.processed_count || 0;
+                    const failed = data.failed_count || 0;
+                    showToast(`Question backfill complete! Embedded ${processed} questions in Supabase pgvector.` + (failed > 0 ? ` (${failed} failed)` : ''), 'success', 9000);
+
+                    await loadQuestionsStats();
+
+                } else if (data.stage === 'failed') {
+                    clearInterval(activeQuestionsPollInterval);
+                    activeQuestionsPollInterval = null;
+                    if (qSpinnerIcon) {
+                        qSpinnerIcon.className = 'fa-solid fa-circle-xmark';
+                        qSpinnerIcon.style.color = '#EF4444';
+                    }
+                    showToast(`Question backfill failed: ${data.error_message || 'Unknown error'}`, 'danger', 10000);
+
+                    if (qStartBtn) qStartBtn.disabled = false;
+                    if (qStartBtnText) qStartBtnText.textContent = 'Start Questions Backfill';
+
+                    await loadQuestionsStats();
+                }
+
+            } catch (err) {
+                console.error('Polling questions backfill status error:', err);
+            }
+        }, 1500);
+    }
+}
 
 
 
