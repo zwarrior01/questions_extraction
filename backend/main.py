@@ -22,6 +22,7 @@ from backend.routers.generation import router as generation_router
 from backend.routers.youtube import router as youtube_router
 from backend.routers.video_ingest import router as video_ingest_router
 from backend.routers.embedding import router as embedding_router
+from backend.routers.exemplar import router as exemplar_router
 
 app = FastAPI(title="Agentic Question & Key Extractor API", version="1.0.0")
 
@@ -33,6 +34,8 @@ app.include_router(youtube_router)
 app.include_router(video_ingest_router)
 # Mount PgVector Embedding Router
 app.include_router(embedding_router)
+# Mount Chapter Sources & NCERT Exemplar Router
+app.include_router(exemplar_router)
 
 # Enable CORS for frontend
 app.add_middleware(
@@ -737,6 +740,8 @@ from backend.services.supabase_service import (
 class ExportToSupabaseRequest(BaseModel):
     batch: str
     questions: List[SaveQuestionItem]
+    chapter_id: Optional[str] = None
+    auto_link_subtopics: bool = True
 
 @app.get("/api/supabase/boards")
 async def api_get_boards():
@@ -783,11 +788,24 @@ async def api_get_subtopics(topic_id: str):
 @app.post("/api/supabase/export")
 async def api_export_to_supabase(payload: ExportToSupabaseRequest):
     from backend.database import update_question_export_status
+    from backend.services.taxonomy_resolver import load_chapter_catalog, classify_questions, is_uuid
     success_count = 0
     failures = []
-    
-    for q in payload.questions:
-        q_dict = q.dict()
+    linked_count = 0
+
+    # Link every wizard question to a subtopic of the selected chapter (previously exported unlinked).
+    question_dicts = [q.dict() for q in payload.questions]
+    catalog = load_chapter_catalog(payload.chapter_id) if payload.chapter_id else []
+    if catalog and payload.auto_link_subtopics:
+        needs_link = [i for i, qd in enumerate(question_dicts) if not is_uuid(qd.get("subtopic_id"))]
+        if needs_link:
+            results = classify_questions([question_dicts[i] for i in needs_link], catalog)
+            for i, res in zip(needs_link, results):
+                if res["subtopic_id"]:
+                    question_dicts[i]["subtopic_id"] = res["subtopic_id"]
+                    linked_count += 1
+
+    for q_dict in question_dicts:
         q_id = q_dict.get("id")
         
         try:
@@ -838,13 +856,16 @@ async def api_export_to_supabase(payload: ExportToSupabaseRequest):
             "status": "success",
             "message": f"Export complete with errors. Successfully exported {success_count} of {len(payload.questions)} questions.",
             "inserted_count": success_count,
+            "subtopics_linked": linked_count,
             "failures": failures
         }
         
     return {
         "status": "success", 
-        "message": f"Successfully exported all {success_count} questions to Supabase.",
-        "inserted_count": success_count
+        "message": f"Successfully exported all {success_count} questions to Supabase"
+                   + (f" ({linked_count} auto-linked to subtopics)." if linked_count else "."),
+        "inserted_count": success_count,
+        "subtopics_linked": linked_count
     }
 
 @app.get("/api/supabase/batches")

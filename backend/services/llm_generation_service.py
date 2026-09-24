@@ -97,7 +97,20 @@ class MetaCacheManager:
             if existing_entry and required and existing_entry.get("is_placeholder"):
                 print(f"[MetaCacheManager] Cached entry for '{target_url}' is a placeholder from a prior failed fetch -- required=True, re-fetching instead of reusing it.")
 
-        if target_url:
+        from backend.services.chapter_sources import is_drive_url, load_document_text
+
+        if target_url and is_drive_url(target_url):
+            # Google Drive share links return an HTML viewer page, not the file. Route them
+            # through the Drive-aware downloader (confirm-token handling + disk cache).
+            try:
+                extracted_text = load_document_text(target_url)
+            except Exception as e:
+                if required:
+                    raise RuntimeError(f"Failed to fetch required source '{title or target_url}' from Google Drive: {e}")
+                print(f"[MetaCacheManager] Drive fetch failed for {target_url}: {e}")
+                extracted_text = f"[Source URL Reference: {target_url} (Title: {title})]"
+                is_placeholder = True
+        elif target_url:
             # Fetch remote document / web page / PDF, retrying transient network errors
             # (e.g. WinError 10054 connection resets) when the caller marked this required.
             attempts = max(1, max_attempts) if required else 1
@@ -224,8 +237,9 @@ class MetaCacheManager:
         if tier_sources[TIER_TEXTBOOK]:
             context_parts.append("### TIER 1: GROUND TRUTH (Textbooks / NCERT Standards)")
             context_parts.append("All scientific facts, laws, definitions, and formulas MUST strictly align with this truth:\n")
+            from backend.services.chapter_sources import TEXTBOOK_CONTEXT_CHARS
             for item in tier_sources[TIER_TEXTBOOK]:
-                context_parts.append(f"#### Reference: {item['title']}\n{item['content'][:8000]}\n")
+                context_parts.append(f"#### Reference: {item['title']}\n{item['content'][:TEXTBOOK_CONTEXT_CHARS]}\n")
 
         # Tier 2: Open Source QA / PYQs / Exemplar
         if tier_sources[TIER_OPEN_SOURCE_QA]:
@@ -345,22 +359,19 @@ You must generate EXACTLY {num_questions} questions. You MUST strictly follow th
 
     subtopics_prompt_block = ""
     if available_subtopics:
-        subtopic_lines = []
-        for s in available_subtopics:
-            subtopic_lines.append(f'- ID: "{s["id"]}" -> Name: "{s["name"]}"')
-        subtopics_str = "\n".join(subtopic_lines)
+        from backend.services.taxonomy_resolver import catalog_from_available_subtopics, format_catalog_for_prompt
+        subtopics_str = format_catalog_for_prompt(catalog_from_available_subtopics(available_subtopics))
 
         subtopics_prompt_block = f"""
 ================================================================================
-DYNAMIC SUBTOPIC CLASSIFICATION & AUTO-MAPPING:
+SUBTOPIC TAGGING (MANDATORY):
 ================================================================================
-You are generating questions at the Chapter level across multiple subtopics.
-For EVERY question generated, you MUST evaluate which subtopic it tests and assign the exact matching subtopic ID string to the `subtopic_id` field in the question JSON.
+Every question MUST be tagged with the subtopic it primarily tests. Set `subtopic_id` to the
+short KEY (e.g. "S3") from the list below -- never a name, never an invented key.
+If a question genuinely combines subtopics, list the others in `also_subtopics` (e.g. ["S5"]).
 
-ALLOWED SUBTOPICS LIST (Use the exact ID string as `subtopic_id`):
+SUBTOPICS (KEY: name, grouped by topic):
 {subtopics_str}
-
-Ensure each question object has `subtopic_id` set to one of the above IDs.
 """
 
     subject_guidance_block = ""
@@ -402,12 +413,27 @@ Therefore, for question_type 'theory':
   numeric result.
 """
 
+    exam_calibration_block = """
+================================================================================
+EXAM CALIBRATION & DIFFICULTY RUBRIC:
+================================================================================
+Target exam profiles (the user prompt names the target):
+- neet: NEET-UG. Single-correct 4-option MCQs anchored to NCERT lines; conceptual, statement-based and assertion-reason items; numericals of 1-2 steps solvable in ~1 minute.
+- jee_main: JEE Main. Single-correct MCQs and numerical-value style problems; 2-3 step application combining concepts within the chapter; ~2 minutes.
+- jee_advanced: JEE Advanced. Non-routine multi-concept problems; subtle traps; deeper reasoning (~3-4 minutes); distractors from genuine conceptual errors, never from arithmetic noise.
+- board: CBSE board. NCERT-language definitions, laws, reasoning and direct application.
+- mixed: blend NEET and JEE Main styles.
+difficulty_level rubric: 1 = direct recall; 2 = single-step application; 3 = NEET standard;
+4 = JEE Main multi-step; 5 = JEE Advanced multi-concept. The assigned difficulty_level MUST match the item.
+"""
+
     return f"""You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
 
 You will generate original, conceptually deep, and rigorous questions based on the provided topic, subtopic, question type, and 3-Tier Source references.
 {distribution_prompt_block}
 {subtopics_prompt_block}
 {subject_guidance_block}
+{exam_calibration_block}
 {theory_constraint_block}
 ================================================================================
 CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
@@ -511,7 +537,7 @@ Example MCQ Schema:
   {{
     "question_text": "A light ray enters a denser medium... what is the critical angle \\( \\theta_c \\)?",
     "question_type": "mcq",
-    "subtopic_id": "UUID_OF_MATCHING_SUBTOPIC",
+    "subtopic_id": "S1",
     "section_label": "Section B",
     "section_index": 1,
     "question_data": {{
@@ -583,7 +609,8 @@ def generate_questions(
     auto_stage_supabase: bool = False,
     prebuilt_system_prompt: Optional[str] = None,
     chunk_reference: Optional[Dict[str, Any]] = None,
-    is_simulation_only: bool = False
+    is_simulation_only: bool = False,
+    exam_target: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
     Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
@@ -638,6 +665,25 @@ def generate_questions(
             else:
                 resolved_section_index = 0
 
+    from backend.services.taxonomy_resolver import (
+        catalog_from_available_subtopics, resolve_subtopic_id, lexical_classify,
+        question_text_for_matching, is_uuid, dedupe_ids,
+    )
+    catalog = catalog_from_available_subtopics(available_subtopics)
+    key_by_id = {c["id"]: c["key"] for c in catalog}
+    if subtopic_id and not is_uuid(subtopic_id):
+        # e.g. legacy 'custom_<name>' ids from the UI: keep the name as focus, never store the fake id.
+        subtopic_id = resolve_subtopic_id(subtopic_id, catalog) or ""
+
+    # Auto-attach the chapter textbook (chapters.textbook_url) when the caller gave none.
+    if chapter_id and not chunk_reference:
+        from backend.services.chapter_sources import build_chapter_sources
+        focus_terms = [t for t in [subtopic_name] if t]
+        for dt in distribution_targets or []:
+            focus_terms.append(str(dt.get("subtopic") or dt.get("subtopic_name") or ""))
+            focus_terms.extend(str(f).replace("_", " ") for f in dt.get("focus_concepts") or [])
+        direct_sources = build_chapter_sources(chapter_id, direct_sources, [t for t in focus_terms if t])
+
     # Resolve context from Cache IDs or direct sources
     all_cache_ids = list(cache_ids or [])
     if direct_sources:
@@ -680,11 +726,21 @@ def generate_questions(
         source_header = "\nUse the 3-Tier Source References provided below to guide truth, standards, and cognitive depth:\n"
         source_reference_block = source_context or "(No external source references provided; use standard NCERT/NEET/JEE curriculum standards.)"
 
+    compact_targets = []
+    for dt in distribution_targets or []:
+        item = {k: v for k, v in dt.items() if k not in ("subtopic_id", "section_index") and v not in (None, "", [])}
+        if dt.get("subtopic_id") and key_by_id.get(str(dt["subtopic_id"])):
+            item["subtopic_key"] = key_by_id[str(dt["subtopic_id"])]
+        compact_targets.append(item)
+
+    default_subtopic_ref = key_by_id.get(subtopic_id or "", "") or ("Auto-classify using the subtopic keys" if catalog else "N/A")
+
     # Build User Prompt
     if distribution_targets:
         user_prompt_lines = [
             f"Generate EXACTLY {num_questions} original, high-quality questions following this target distribution breakdown:",
-            f"- Grouped Distribution Breakdown: {json.dumps(distribution_targets)}",
+            f"- Grouped Distribution Breakdown: {json.dumps(compact_targets, ensure_ascii=False)}",
+            "- Each target's question_type, count and difficulty must be honoured; tag each question with its target's subtopic_key when given.",
             f"- Target Subject: {subject or 'General STEM'}",
             f"- Target Chapter / Topic: {topic_name or 'General STEM'}{subject_display}",
             f"- Target Subtopic Scope: {target_subtopic_display}",
@@ -708,7 +764,7 @@ def generate_questions(
             f"- Target Subject: {subject or 'General STEM'}",
             f"- Target Topic / Chapter: {topic_name or 'General STEM'}{subject_display}",
             f"- Target Subtopic Scope: {target_subtopic_display}",
-            f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
+            f"- Default Subtopic: {default_subtopic_ref}",
             f"- Target Difficulty Level: {diff_str}",
             f"- Question Type Distribution: Diverse mix (approx. 20% Theory/Subjective, 60% MCQ, 20% True-False or Match the Following) totaling exactly {num_questions} questions.",
             "\nSection Blueprint Rules for Mixed Mode:",
@@ -733,7 +789,7 @@ def generate_questions(
             f"- Target Subject: {subject or 'General STEM'}",
             f"- Target Topic / Chapter: {topic_name or 'General STEM'}{subject_display}",
             f"- Target Subtopic Scope: {target_subtopic_display}",
-            f"- Default Subtopic ID: {subtopic_id or 'Auto-mapped from subtopics list'}",
+            f"- Default Subtopic: {default_subtopic_ref}",
             f"- Target Section Label: {target_sec_label}",
             f"- Target Section Index: {target_sec_idx}",
             f"- Target Difficulty Level: {diff_str}",
@@ -749,17 +805,20 @@ def generate_questions(
         ]
 
     if available_subtopics:
-        user_prompt_lines.append("5. Classify each question and assign the exact matching subtopic_id from the allowed subtopics list in the system prompt.")
+        user_prompt_lines.append("6. Set subtopic_id to the matching short KEY (e.g. \"S3\") from the SUBTOPICS list in the system prompt.")
+
+    exam_key = str(exam_target or "mixed").strip().lower()
+    user_prompt_lines.insert(1, f"- Target Exam: {exam_key} (follow the EXAM CALIBRATION profile for '{exam_key}')")
 
     user_prompt = "\n".join(user_prompt_lines)
 
     if prebuilt_system_prompt is not None:
         system_prompt = prebuilt_system_prompt
     else:
+        # Distribution targets and counts live in the user prompt so the system prompt stays
+        # byte-identical across calls for the same chapter (provider prompt caching).
         system_prompt = build_generation_system_prompt(
             available_subtopics=available_subtopics,
-            distribution_targets=distribution_targets,
-            num_questions=num_questions,
             subject=subject
         )
 
@@ -915,7 +974,10 @@ def generate_questions(
             if q_section_index is None:
                 q_section_index = resolved_section_index if resolved_section_index is not None else 0
         req_kw = item.get("required_keywords", [])
-        diff = int(item.get("difficulty_level") or slot_fallback.get("difficulty") or difficulty_level)
+        try:
+            diff = int(item.get("difficulty_level") or slot_fallback.get("difficulty") or difficulty_level or 3)
+        except (TypeError, ValueError):
+            diff = int(difficulty_level or 3)
         
         raw_q_data = item.get("question_data") or {}
         c_ans = str(item.get("correct_answer") or raw_q_data.get("correct_answer", ""))
@@ -1005,22 +1067,31 @@ def generate_questions(
             expl_obj["summary"] = expl
             expl_obj["steps"] = [{"step_number": 1, "title": "Solution", "text": expl}]
 
-        # Resolve subtopic_id for question from LLM mapping or fallback
-        raw_subtopic_id = str(item.get("subtopic_id") or "").strip()
-        final_subtopic_id = subtopic_id or ""
-        if available_subtopics:
-            valid_ids = {str(s["id"]).strip() for s in available_subtopics}
-            if raw_subtopic_id in valid_ids:
-                final_subtopic_id = raw_subtopic_id
-            elif not final_subtopic_id:
-                if slot_fallback.get("subtopic_id") and str(slot_fallback.get("subtopic_id")) in valid_ids:
-                    final_subtopic_id = str(slot_fallback.get("subtopic_id"))
-                elif available_subtopics:
-                    final_subtopic_id = str(available_subtopics[0]["id"])
-        elif raw_subtopic_id:
-            final_subtopic_id = raw_subtopic_id
-        elif slot_fallback.get("subtopic_id"):
-            final_subtopic_id = str(slot_fallback.get("subtopic_id"))
+        # Resolve subtopic: LLM key/UUID/name -> slot target -> requested subtopic -> lexical match.
+        # Never silently default to the chapter's first subtopic.
+        raw_subtopic_ref = item.get("subtopic_id") or item.get("subtopic_key") or item.get("subtopic")
+        subtopic_link_method = None
+        final_subtopic_id = None
+        if catalog:
+            final_subtopic_id = resolve_subtopic_id(raw_subtopic_ref, catalog)
+            subtopic_link_method = "llm_tag" if final_subtopic_id else None
+            if not final_subtopic_id:
+                final_subtopic_id = resolve_subtopic_id(slot_fallback.get("subtopic_key") or slot_fallback.get("subtopic_id"), catalog)
+                subtopic_link_method = "slot_target" if final_subtopic_id else None
+            if not final_subtopic_id and subtopic_id and subtopic_id in key_by_id:
+                final_subtopic_id, subtopic_link_method = subtopic_id, "requested"
+            if not final_subtopic_id:
+                final_subtopic_id = lexical_classify(question_text_for_matching({**item, "question_text": q_text}), catalog)
+                subtopic_link_method = "lexical" if final_subtopic_id else None
+        else:
+            for cand in (raw_subtopic_ref, slot_fallback.get("subtopic_id"), subtopic_id):
+                if is_uuid(cand):
+                    final_subtopic_id, subtopic_link_method = str(cand), "provided"
+                    break
+        secondary_subtopic_ids = [
+            sid for sid in dedupe_ids(resolve_subtopic_id(x, catalog) for x in (item.get("also_subtopics") or []))
+            if sid != final_subtopic_id
+        ] if catalog else []
 
         subj_name = item.get("topic_name") or slot_fallback.get("topic") or topic_name or "General"
 
@@ -1037,7 +1108,11 @@ def generate_questions(
             "explanation": expl_obj,
             "required_keywords": req_kw,
             "subtopic_id": final_subtopic_id,
-            "difficulty_level": diff,
+            "secondary_subtopic_ids": secondary_subtopic_ids,
+            "subtopic_link": subtopic_link_method,
+            "chapter_id": chapter_id,
+            "exam_target": exam_key,
+            "difficulty_level": max(1, min(5, diff)),
             "subject": subj_name,
             "session_id": session_id,
             "is_ai_generated": True,
@@ -1101,13 +1176,14 @@ def build_planner_system_prompt(available_subtopics: Optional[List[Dict[str, Any
                 grouped_topics[t_name] = []
             grouped_topics[t_name].append(s)
 
+        key_by_id = {str(s.get("id")): f"S{i + 1}" for i, s in enumerate(available_subtopics)}
         lines = []
         for t_name, subs in grouped_topics.items():
             lines.append(f"TOPIC: \"{t_name}\"")
             for sub in subs:
-                s_id = sub.get("id") or ""
+                s_key = key_by_id.get(str(sub.get("id")), "")
                 s_name = sub.get("subtopic_name") or sub.get("name") or ""
-                lines.append(f'  - Subtopic ID: "{s_id}" -> Subtopic Name: "{s_name}"')
+                lines.append(f'  - {s_key}: "{s_name}"')
         subtopics_str = "\n".join(lines)
         subtopics_block = f"""
 ================================================================================
@@ -1139,7 +1215,7 @@ CRITICAL BLUEPRINTING RULES:
 1. HIERARCHICAL TOPIC & SUBTOPIC EXTRACTION & MAPPING:
    - Carefully analyze the provided textbook / syllabus source material. Extract all distinct overarching Topics (thematic chapters/major sections) and all constituent granular Subtopics discussed in those topics.
    - For EVERY slot, specify BOTH `topic_name` (the overarching thematic topic) and `subtopic_name` (the specific granular subtopic). DO NOT leave either empty or conflate them into a single string.
-   - If the OFFICIAL SYLLABUS TAXONOMY list is provided above, you MUST map each slot to the exact `topic_name`, `subtopic_name`, and `subtopic_id` from that taxonomy.
+   - If the OFFICIAL SYLLABUS TAXONOMY list is provided above, you MUST map each slot to the exact `topic_name` and `subtopic_name` from that taxonomy and set `subtopic_id` to its short key (e.g. "S4").
    - If generating directly from textbook/source text without an official taxonomy list, extract the major Topics and granular Subtopics faithfully and consistently from the textbook structure.
 
 2. MULTI-TYPE & MULTI-SECTION DISTRIBUTION PER TOPIC/SUBTOPIC:
@@ -1184,7 +1260,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
 [
   {{
     "topic_name": "Ray Optics and Optical Instruments",
-    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_id": "<S-key or empty>",
     "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
     "question_type": "theory",
     "section_label": "Section A",
@@ -1196,7 +1272,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
   }},
   {{
     "topic_name": "Ray Optics and Optical Instruments",
-    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_id": "<S-key or empty>",
     "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
     "question_type": "mcq",
     "section_label": "Section B",
@@ -1208,7 +1284,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
   }},
   {{
     "topic_name": "Ray Optics and Optical Instruments",
-    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_id": "<S-key or empty>",
     "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
     "question_type": "mcq",
     "section_label": "Section B",
@@ -1220,7 +1296,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
   }},
   {{
     "topic_name": "Ray Optics and Optical Instruments",
-    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_id": "<S-key or empty>",
     "subtopic_name": "Refraction at Spherical Surfaces and Lenses",
     "question_type": "mtf",
     "section_label": "Section C",
@@ -1232,7 +1308,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
   }},
   {{
     "topic_name": "Wave Optics",
-    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_id": "<S-key or empty>",
     "subtopic_name": "Interference and Young\\'s Double Slit Experiment",
     "question_type": "theory",
     "section_label": "Section A",
@@ -1244,7 +1320,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
   }},
   {{
     "topic_name": "Wave Optics",
-    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_id": "<S-key or empty>",
     "subtopic_name": "Interference and Young\\'s Double Slit Experiment",
     "question_type": "mcq",
     "section_label": "Section B",
@@ -1256,7 +1332,7 @@ Schema Example showing multiple question types, sections, and diverse difficulty
   }},
   {{
     "topic_name": "Wave Optics",
-    "subtopic_id": "<valid_subtopic_id_or_empty>",
+    "subtopic_id": "<S-key or empty>",
     "subtopic_name": "Polarisation of Light and Brewster\\'s Law",
     "question_type": "tof",
     "section_label": "Section C",
@@ -1284,8 +1360,12 @@ def generate_curriculum_blueprint(
     question types, sections, and difficulties using Meta's Model API.
     """
     import json_repair
+    from backend.services.chapter_sources import build_chapter_sources
+    from backend.services.taxonomy_resolver import catalog_from_available_subtopics, resolve_subtopic_id
 
     client = get_meta_client(api_key)
+    direct_sources = build_chapter_sources(chapter_id, direct_sources)
+    planner_catalog = catalog_from_available_subtopics(available_subtopics)
 
     # Resolve context from direct sources
     all_cache_ids = []
@@ -1385,9 +1465,11 @@ def generate_curriculum_blueprint(
         # If sub_id not matched but available, try to resolve by taxonomy
         if available_subtopics:
             matched_entry = None
-            if sub_id in valid_subtopic_map:
-                matched_entry = valid_subtopic_map[sub_id]
+            resolved_id = resolve_subtopic_id(sub_id, planner_catalog) or resolve_subtopic_id(sub_name, planner_catalog)
+            if resolved_id and resolved_id in valid_subtopic_map:
+                matched_entry = valid_subtopic_map[resolved_id]
             else:
+                sub_id = ""
                 for s in available_subtopics:
                     s_clean = (s.get("subtopic_name") or s.get("name") or "").lower()
                     if s_clean and (s_clean in sub_name.lower() or sub_name.lower() in s_clean):
@@ -1476,7 +1558,8 @@ def execute_curriculum_blueprint(
     direct_sources: Optional[List[Dict[str, Any]]] = None,
     model_name: str = DEFAULT_GENERATION_MODEL,
     api_key: Optional[str] = None,
-    max_chunk_size: int = 15
+    max_chunk_size: int = 15,
+    exam_target: Optional[str] = None
 ) -> Dict[str, Any]:
     """
     Executes a human-approved curriculum blueprint by aggregating slots into smart unified chunks
@@ -1585,7 +1668,8 @@ def execute_curriculum_blueprint(
                 model_name=model_name,
                 api_key=api_key,
                 session_id=session_id,
-                auto_stage_supabase=True
+                auto_stage_supabase=True,
+                exam_target=exam_target
             )
             all_generated.extend(questions)
             print(f"[Blueprint Executor] Chunk {c_idx + 1}/{len(chunks)} completed: generated {len(questions)} questions.")
@@ -1656,14 +1740,24 @@ def extract_chapter_taxonomy(
     chapter_name: str,
     direct_sources: Optional[List[Dict[str, Any]]] = None,
     model_name: str = DEFAULT_GENERATION_MODEL,
-    api_key: Optional[str] = None
+    api_key: Optional[str] = None,
+    chapter_id: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
     Extracts a canonical hierarchical list of Topics and Subtopics from textbook source material using Meta AI.
+    When chapter_id is given, the chapter's own textbook PDF is used automatically and its numbered
+    section headings are passed as a skeleton so no part of the chapter is left without subtopics.
     """
     import json_repair
+    from backend.services.chapter_sources import build_chapter_sources, split_into_sections
 
     client = get_meta_client(api_key)
+    direct_sources = build_chapter_sources(chapter_id, direct_sources, budget_chars=60000)
+    headings = []
+    for src in direct_sources or []:
+        if src.get("type", TIER_TEXTBOOK) == TIER_TEXTBOOK and src.get("content"):
+            headings = [sec["heading"] for sec in split_into_sections(src["content"]) if sec["heading"][0].isdigit()]
+            break
 
     all_cache_ids = []
     if direct_sources:
@@ -1683,6 +1777,9 @@ def extract_chapter_taxonomy(
 
 Available Multi-Tier Source Context (Textbook Truth, PYQs & Past Exams, Coaching Notes):
 {source_context or '(Standard NCERT textbook & competitive exam structure for this chapter)'}
+
+Numbered section headings detected in the textbook (cover EVERY one of them; X.Y headings are usually topics, X.Y.Z sub-headings subtopics):
+{chr(10).join(headings) if headings else '(none detected)'}
 
 Requirements:
 1. Extract ALL major Topics and ALL granular Subtopics discussed across the provided textbook and exam sources. Do NOT limit or truncate the number of subtopics (cover the entire syllabus without caps).

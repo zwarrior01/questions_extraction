@@ -25,81 +25,70 @@ def get_gemini_client(api_key: Optional[str] = None):
     key = key.strip("'\" ")
     return genai.Client(api_key=key)
 
+
+# ==============================================================================
+# TOKEN-EFFICIENT VERIFIER DESIGN
+# ------------------------------------------------------------------------------
+# The previous verifier sent, for EVERY question, a ~1.4k-token system prompt
+# glued into the user turn, the question as indent=2 JSON (options duplicated
+# in two places, plus keywords/section metadata the verifier never needs), and
+# asked for a free-form <scratchpad> derivation -- output tokens on top of the
+# model's own internal thinking. Now:
+#   1. Deterministic local checks (question_quality) run first; structurally
+#      broken questions never reach Gemini.
+#   2. VERIFIER_GROUP_SIZE questions share one request, so the compact system
+#      instruction is paid once per group instead of once per question.
+#   3. Questions are rendered as compact plain text (no JSON indentation, no
+#      duplicated options, no metadata).
+#   4. Output is schema-constrained JSON with a short verdict per question --
+#      no written scratchpad; the model reasons internally (optionally capped
+#      via VERIFIER_THINKING_LEVEL / VERIFIER_THINKING_BUDGET).
+#   5. Real token usage from each batch is logged to the analytics table.
+# ==============================================================================
+
+VERIFIER_GROUP_SIZE = max(1, int(os.getenv("VERIFIER_GROUP_SIZE", "8")))
+VERIFIER_EXPLANATION_CHARS = int(os.getenv("VERIFIER_EXPLANATION_CHARS", "1200"))
+MAX_REGENERATION_ATTEMPTS = 2
+OPTION_LETTERS = "ABCDEFGH"
+
+VERDICT_RESPONSE_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "id": {"type": "STRING"},
+            "ok": {"type": "BOOLEAN"},
+            "ans": {"type": "STRING"},
+            "cat": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "fix": {"type": "STRING"},
+        },
+        "required": ["id", "ok", "ans", "cat", "fix"],
+    },
+}
+
+
 def build_verifier_system_prompt() -> str:
-    """Rigorous system prompt for the Honest Solver verification loop with stringent QA checks, schema awareness, and delimiter tolerance."""
-    return """You are an elite STEM Senior Professor and Independent Chief Examination Verifier for competitive NEET / JEE Main & Advanced examinations.
+    """Compact auditor instruction, shared by every question in a request group."""
+    return """You are the independent answer-key auditor for a NEET / JEE question bank.
+For EACH question: first solve it yourself from first principles, then compare with the claimed answer.
 
-You are given a proposed question JSON containing the question text, question type, question data (housing all structural elements), options, proposed correct answer, and structured explanation.
+Set ok=false only for real defects, using these codes in "cat":
+- WRONG_ANSWER: your answer differs from the claim; an MCQ has zero or several correct options; for mcq_multi the claimed set is not exactly the correct set.
+- SCIENTIFIC_FLAW: incorrect science/maths, missing data, or unrealistic/out-of-syllabus assumptions.
+- AMBIGUOUS_STEM: the stem cannot be answered uniquely.
+- POOR_DISTRACTOR: an option is trivially eliminable (e.g. wrong units) or duplicates another.
+- EXPLANATION: the explanation is wrong, contradicts the answer, or skips the decisive step.
+- LATEX_ERROR: maths left as raw plaintext (x^2, H2O, sin(theta) with no delimiters). $..$, $$..$$, \\(..\\), \\[..\\] are all valid.
 
-================================================================================
-CRITICAL UNIVERSAL ARCHITECTURE & EVALUATION RULES:
-================================================================================
-1. UNIVERSAL SCHEMA AWARENESS (TWO-FIELD ARCHITECTURE):
-   Understand our Two-Field Architecture. "question_text" contains ONLY the core question stem or directive. "question_data" houses all structural elements:
-   - For 'mtf': Columns and pairings are in "question_data" (e.g. left_column, right_column, correct_pairs, options).
-   - For 'tof': The true/false nature and answer are in "question_data".
-   - For 'fib': The blanks and answers are in "question_data".
-   - For 'mcq': The choices (A, B, C, D) are in "question_data" (or options).
-   - For 'theory': The core derivation or problem directive is in "question_text", and the model answer/solution is in "question_data".
-   NEVER fail a question for an 'Incomplete Stem' just because the options, columns, or true/false labels are missing from the "question_text". You must evaluate the question by combining both fields.
+Never fail a question because options/columns are not repeated in the stem (they are stored separately), for style preferences, for tof/mtf/theory not being MCQs, or because a theory answer is conceptual rather than numeric.
+"official key" means the answer came from the official NCERT key: still flag it if it is clearly wrong.
 
-2. LATEX DELIMITER TOLERANCE:
-   - Do NOT fail a question for using $...$ or $$...$$ delimiters. Single and double dollar signs are perfectly valid LaTeX delimiters alongside \\( ... \\) and \\[ ... \\].
-   - Only flag LaTeX errors if mathematical variables or equations are left entirely as raw plaintext without ANY valid delimiters (e.g., raw unformatted x^2, H2O without sub, sin(theta), m/s^2).
+Return a JSON array with one object per question, in the given order:
+{"id": "<question id>", "ok": true|false, "ans": "<your answer: letter(s), True/False, match code, or <=12 words>", "cat": [<codes, empty if ok>], "fix": "<empty if ok, else <=40 words of specific, actionable correction>"}"""
 
-3. EXAM PATTERN & QUESTION TYPE EXEMPTION:
-   - While this system targets NEET/JEE, it also builds foundational knowledge across diverse assessment modalities.
-   - Do NOT reject theory, tof (True/False), or fib (Fill-in-the-blanks) questions for violating the 'strictly objective/MCQ' competitive exam pattern. Evaluate them on their scientific accuracy, conceptual depth, and clarity based on their specific question type.
-
-================================================================================
-CRITICAL VERIFICATION WORKFLOW:
-================================================================================
-1. INDEPENDENT FIRST-PRINCIPLES SOLUTION (<scratchpad>):
-   - DO NOT look at or bias yourself with the proposed correct answer initially.
-   - You MUST solve the question independently from fundamental physical, mathematical, and chemical laws inside a `<scratchpad> ... </scratchpad>` block.
-   - Show all necessary formulas, derivations, unit conversions, and calculations step-by-step.
-   - Arrive at your own independently derived answer (e.g. "A", "B", "C", "D", "True", "False", or specific numerical/algebraic derivation).
-
-2. STRINGENT QUALITY ASSURANCE CHECKS:
-   You MUST set `"verified": false` and detail the exact failure in `"remarks"` if the question fails ANY of the following criteria:
-
-   a) SCIENTIFIC & MATHEMATICAL SOUNDNESS:
-      - Is the question physically, chemically, and mathematically flawless?
-      - Are all physical constants, approximations, and boundary conditions standard and accurate?
-      - Does your independently derived answer match the provided `correct_answer`?
-
-   b) STRICT LATEX FORMATTING COMPLIANCE:
-      - ALL math, physics, and chemistry variables, equations, chemical formulas, fractions, powers, Greek letters, vectors, and units MUST be enclosed in valid LaTeX delimiters (\\( ... \\), \\[ ... \\], $...$, or $$...$$).
-      - Reject only if equations/symbols are left as raw plaintext or have broken syntax.
-
-   c) PROFESSIONAL NEET / JEE & ACADEMIC STANDARD:
-      - The phrasing, depth, and terminology must be academically rigorous and match high competitive standards.
-      - The question stem must be self-contained and unambiguous given its type and question_data parameters (e.g., standard approximations or boundary conditions).
-      - The question must be free from colloquialisms or grammatical tells that hint at the answer.
-
-   d) DISTRACTOR PLAUSIBILITY & TRAP INTEGRITY (MCQ / MTF):
-      - Distractors (incorrect options) must NOT be trivially eliminable via obvious dimensional analysis errors, unit mismatches, or grammatical discrepancies (unless testing dimensional analysis).
-      - Distractors must represent genuine conceptual misconceptions or common calculation slips.
-      - Exactly ONE option/code must be correct. Reject questions with multiple correct options or zero matching options.
-
-   e) EXPLANATION QUALITY:
-      - Is the provided explanation accurate, rigorous, and step-by-step?
-      - Does it correctly explain why the correct option/answer holds and why common student misconceptions fail?
-
-3. STRUCTURED JSON OUTPUT:
-   After the `<scratchpad>`, return a single JSON object with this exact schema:
-   {
-     "verified": true, // true ONLY if the question passes ALL scientific, LaTeX, academic standard, and distractor checks
-     "derived_answer": "A", // Your independently derived answer (e.g. "A", "True", "1-A, 2-B, 3-C, 4-D", or derived expression)
-     "remarks": "Comprehensive critique. If verified=false, clearly specify the exact failure category (e.g. [LATEX_ERROR], [SCIENTIFIC_FLAW], [POOR_DISTRACTOR], [AMBIGUOUS_STEM]) and provide actionable correction guidance."
-   }
-
-Return ONLY the `<scratchpad>` followed by the valid JSON object.
-"""
 
 def clean_json_response(text: str) -> str:
-    """Removes scratchpad, markdown fences, and isolates the JSON object."""
-    # Strip scratchpad if present
+    """Removes scratchpad, markdown fences, and isolates the JSON payload."""
     if "</scratchpad>" in text:
         text = text.split("</scratchpad>")[-1]
     text = text.strip()
@@ -108,375 +97,513 @@ def clean_json_response(text: str) -> str:
         text = re.sub(r"\n?```$", "", text)
     return text.strip()
 
+
+def _one_line(text: Any, limit: int = 0) -> str:
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    return (s[:limit] + "...") if limit and len(s) > limit else s
+
+
+def _explanation_text(expl: Any) -> str:
+    if isinstance(expl, dict):
+        parts = [expl.get("summary") or ""]
+        for step in expl.get("steps") or []:
+            parts.append(step.get("text", "") if isinstance(step, dict) else str(step))
+        if expl.get("common_mistake"):
+            parts.append(f"Trap: {expl['common_mistake']}")
+        return _one_line(" | ".join(p for p in parts if p), VERIFIER_EXPLANATION_CHARS)
+    return _one_line(expl, VERIFIER_EXPLANATION_CHARS)
+
+
+def render_question_for_verifier(q_data: Dict[str, Any], label: str) -> str:
+    """Renders one staged question as compact plain text for the verifier."""
+    q_type = str(q_data.get("question_type") or "mcq").lower()
+    inner = q_data.get("question_data") if isinstance(q_data.get("question_data"), dict) else {}
+    official = " (official key)" if q_data.get("official_answer") or q_data.get("source_kind") == "ncert_exemplar" else ""
+    lines = [f"### {label} [{q_type}]", f"Stem: {_one_line(q_data.get('question_text'))}"]
+
+    if q_type in ("mcq", "mcq_multi"):
+        options = [str(o) for o in inner.get("options") or []]
+        for i, opt in enumerate(options[:len(OPTION_LETTERS)]):
+            lines.append(f"{OPTION_LETTERS[i]}) {_one_line(opt)}")
+        if q_type == "mcq":
+            ans = inner.get("correct_answer", "")
+            claimed = OPTION_LETTERS[options.index(ans)] if ans in options else _one_line(ans)
+        else:
+            claimed = ",".join(
+                OPTION_LETTERS[options.index(a)] if a in options else _one_line(a)
+                for a in inner.get("correct_answers") or []
+            )
+        lines.append(f"Claimed{official}: {claimed}")
+    elif q_type == "mtf":
+        left = "; ".join(f"{i.get('id')}. {_one_line(i.get('text'))}" for i in inner.get("left_column") or [] if isinstance(i, dict))
+        right = "; ".join(f"{i.get('id')}. {_one_line(i.get('text'))}" for i in inner.get("right_column") or [] if isinstance(i, dict))
+        lines.append(f"Column I: {left}")
+        lines.append(f"Column II: {right}")
+        if inner.get("options"):
+            lines.append("Codes: " + " / ".join(_one_line(o) for o in inner["options"]))
+        lines.append(f"Claimed{official}: {_one_line(inner.get('correct_answer'))}")
+    else:
+        label_name = "Model answer" if q_type == "theory" else "Claimed"
+        lines.append(f"{label_name}{official}: {_one_line(inner.get('correct_answer') or q_data.get('correct_answer'), 900)}")
+
+    lines.append(f"Explanation: {_explanation_text(q_data.get('explanation'))}")
+    return "\n".join(lines)
+
+
+def build_verifier_generation_config() -> Dict[str, Any]:
+    config: Dict[str, Any] = {
+        "temperature": 0,
+        "responseMimeType": "application/json",
+        "responseSchema": VERDICT_RESPONSE_SCHEMA,
+    }
+    level = os.getenv("VERIFIER_THINKING_LEVEL", "").strip()
+    budget = os.getenv("VERIFIER_THINKING_BUDGET", "").strip()
+    if level:
+        config["thinkingConfig"] = {"thinkingLevel": level}
+    elif budget.lstrip("-").isdigit():
+        config["thinkingConfig"] = {"thinkingBudget": int(budget)}
+    return config
+
+
+def build_batch_request_lines(
+    rows: List[Dict[str, Any]],
+    group_size: int = VERIFIER_GROUP_SIZE,
+) -> Tuple[List[str], Dict[str, List[str]]]:
+    """
+    Packs staged rows into grouped Gemini batch requests.
+    Returns (jsonl_lines, groups) where groups maps each request key to the
+    ordered staged-question ids it covers (label Qn <-> ids[n-1]).
+    """
+    system_prompt = build_verifier_system_prompt()
+    gen_config = build_verifier_generation_config()
+    lines: List[str] = []
+    groups: Dict[str, List[str]] = {}
+
+    for g_idx, start in enumerate(range(0, len(rows), group_size)):
+        chunk = rows[start:start + group_size]
+        key = f"g{g_idx}"
+        ids = [str(r["id"]) for r in chunk]
+        rendered = [
+            render_question_for_verifier(r.get("question_data") or {}, f"Q{i + 1}")
+            for i, r in enumerate(chunk)
+        ]
+        user_text = (
+            f"Audit these {len(chunk)} questions independently. Use ids Q1..Q{len(chunk)}.\n\n"
+            + "\n\n".join(rendered)
+        )
+        lines.append(json.dumps({
+            "key": key,
+            "request": {
+                "systemInstruction": {"parts": [{"text": system_prompt}]},
+                "contents": [{"role": "user", "parts": [{"text": user_text}]}],
+                "generationConfig": gen_config,
+            },
+        }, ensure_ascii=False))
+        groups[key] = ids
+    return lines, groups
+
+
+def parse_group_verdicts(raw_text: str, ids: List[str]) -> Dict[str, Dict[str, Any]]:
+    """Maps a grouped verifier response back onto staged ids. Unknown/missing ids are omitted."""
+    import json_repair
+
+    cleaned = clean_json_response(raw_text or "")
+    try:
+        parsed: Any = json.loads(cleaned)
+    except Exception:
+        try:
+            parsed = json_repair.repair_json(cleaned, return_objects=True)
+        except Exception:
+            parsed = None
+    if isinstance(parsed, dict):
+        parsed = parsed.get("results") or parsed.get("verdicts") or [parsed]
+    if not isinstance(parsed, list):
+        return {}
+
+    verdicts: Dict[str, Dict[str, Any]] = {}
+    for pos, item in enumerate(parsed):
+        if not isinstance(item, dict):
+            continue
+        m = re.search(r"(\d+)", str(item.get("id") or ""))
+        idx = int(m.group(1)) - 1 if m else pos
+        if not 0 <= idx < len(ids) or ids[idx] in verdicts:
+            continue
+        ok = item.get("ok", item.get("verified"))
+        cats = item.get("cat") or []
+        if isinstance(cats, str):
+            cats = [cats]
+        verdicts[ids[idx]] = {
+            "verified": ok is True or str(ok).lower() == "true",
+            "derived_answer": str(item.get("ans") or item.get("derived_answer") or ""),
+            "categories": [str(c).strip("[] ").upper() for c in cats if str(c).strip()],
+            "fix": str(item.get("fix") or item.get("remarks") or "").strip(),
+        }
+    return verdicts
+
+
+def format_verdict_remarks(verdict: Dict[str, Any]) -> str:
+    if verdict.get("verified"):
+        ans = verdict.get("derived_answer")
+        return f"Verified: independent solution agrees{f' ({ans})' if ans else ''}."
+    tags = " ".join(f"[{c}]" for c in verdict.get("categories") or []) or "[UNSPECIFIED]"
+    fix = verdict.get("fix") or "Verifier rejected the question without details."
+    ans = verdict.get("derived_answer")
+    return f"{tags} {fix}" + (f" (Verifier's answer: {ans})" if ans else "")
+
+
+def _default_vdata() -> Dict[str, Any]:
+    return {"remarks": None, "regeneration_attempts": 0, "needs_human_review": False, "history": []}
+
+
+def apply_verification_result(
+    vdata: Optional[Dict[str, Any]],
+    passed: bool,
+    remarks: str,
+    derived_answer: str = "",
+    source: str = "gemini",
+) -> Dict[str, Any]:
+    """
+    Pure state transition for a verification outcome. Unlike the previous
+    implementation, a pass no longer discards history/attempt counters.
+    """
+    vdata = dict(vdata or _default_vdata())
+    history = list(vdata.get("history") or [])
+    now = datetime.now().isoformat()
+
+    if passed:
+        vdata.update({
+            "status": "passed",
+            "derived_answer": derived_answer,
+            "remarks": remarks,
+            "needs_human_review": False,
+        })
+        history.append({"timestamp": now, "status": "passed", "source": source,
+                        "derived_answer": derived_answer, "remarks": remarks})
+        vdata["history"] = history
+        return vdata
+
+    attempts = int(vdata.get("regeneration_attempts", 0) or 0)
+    vdata["status"] = "failed"
+    if attempts >= MAX_REGENERATION_ATTEMPTS:
+        vdata["needs_human_review"] = True
+        return vdata
+    attempts += 1
+    vdata["regeneration_attempts"] = attempts
+    vdata["remarks"] = remarks
+    vdata["needs_human_review"] = attempts >= MAX_REGENERATION_ATTEMPTS
+    history.append({"timestamp": now, "status": "failed", "source": source, "attempt": attempts,
+                    "derived_answer": derived_answer, "remarks": remarks})
+    vdata["history"] = history
+    return vdata
+
+
+def _chunked(items: List[Any], size: int = 100):
+    for i in range(0, len(items), size):
+        yield items[i:i + size]
+
+
+def _fetch_rows_by_ids(client_sb, ids: List[str]) -> Dict[str, Dict[str, Any]]:
+    rows: Dict[str, Dict[str, Any]] = {}
+    for chunk in _chunked(ids):
+        res = client_sb.table("staged_questions").select("*").in_("id", chunk).execute()
+        for r in res.data or []:
+            rows[str(r["id"])] = r
+    return rows
+
+
+def _save_verification(client_sb, row: Dict[str, Any], passed: Optional[bool], vdata: Dict[str, Any],
+                       q_data: Optional[Dict[str, Any]] = None) -> None:
+    q_data = dict(q_data if q_data is not None else (row.get("question_data") or {}))
+    q_data["verified"] = passed
+    q_data["verification_data"] = vdata
+    client_sb.table("staged_questions").update({
+        "verified": passed,
+        "verification_data": vdata,
+        "question_data": q_data,
+        "verification_batch_id": None,
+    }).eq("id", row["id"]).execute()
+
+
+def _log_batch_usage(model_name: str, count: int, prompt: int, output: int, total: int) -> None:
+    from types import SimpleNamespace
+    from backend.services.token_logger import log_token_usage
+    usage = SimpleNamespace(prompt_token_count=prompt, candidates_token_count=output,
+                            total_token_count=total or prompt + output)
+    log_token_usage(action=f"Batch Verification ({count} questions)", model_name=model_name,
+                    items_count=count, response_obj=SimpleNamespace(usage_metadata=usage))
+
+
 # ==============================================================================
 # 1. SUBMIT VERIFICATION BATCH
 # ==============================================================================
 
 def submit_verification_batch(
     model_name: str = DEFAULT_VERIFIER_MODEL,
-    api_key: Optional[str] = None
+    api_key: Optional[str] = None,
+    question_ids: Optional[List[str]] = None,
+    session_id: Optional[str] = None,
+    group_size: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
-    Queries Supabase staged_questions for rows where verified IS NULL AND verification_batch_id IS NULL,
-    formats them into Google GenAI JSONL batch format, uploads, creates the batch job,
-    and updates the database state machine.
+    Collects unverified, unlocked staged questions (optionally limited to
+    ``question_ids`` or one ``session_id``), runs the free local quality gate,
+    and submits the survivors to the Gemini Batch API in grouped requests.
     """
     client_sb = get_supabase_client()
-    client_genai = get_gemini_client(api_key)
 
-    # 1. Query unverified & unassigned staged questions
-    res = client_sb.table("staged_questions") \
-        .select("*") \
-        .is_("verified", "null") \
-        .is_("verification_batch_id", "null") \
-        .execute()
-
-    rows = res.data or []
+    query = client_sb.table("staged_questions").select("*").is_("verified", "null").is_("verification_batch_id", "null")
+    if session_id:
+        query = query.eq("session_id", session_id)
+    rows = query.execute().data or []
+    if question_ids:
+        wanted = {str(i) for i in question_ids}
+        rows = [r for r in rows if str(r.get("id")) in wanted]
     rows = [r for r in rows if not (r.get("verification_data") or {}).get("needs_human_review")]
+
     if not rows:
-        return {
-            "status": "idle",
-            "message": "No unverified questions pending batch submission.",
-            "submitted_count": 0
-        }
+        return {"status": "idle", "message": "No unverified questions pending batch submission.", "submitted_count": 0}
 
-    print(f"[Verification Batch] Found {len(rows)} unverified questions. Preparing JSONL batch...")
-
-    system_prompt = build_verifier_system_prompt()
-    batch_lines = []
-    question_ids = []
-
-    # 2. Format JSONL for GenAI Batch API
+    # --- Local quality gate (0 tokens) ---
+    from backend.services.question_quality import prepare_for_verification
+    ready: List[Dict[str, Any]] = []
+    lint_failed: List[Dict[str, Any]] = []
+    repaired_count = 0
     for r in rows:
-        q_id = str(r["id"])
         q_data = r.get("question_data") or {}
-        
-        question_payload = {
-            "question_text": q_data.get("question_text", ""),
-            "question_type": q_data.get("question_type", "mcq"),
-            "question_data": q_data.get("question_data", {}),
-            "options": q_data.get("options", []),
-            "correct_answer": q_data.get("correct_answer", q_data.get("answer_key", "")),
-            "explanation": q_data.get("explanation", {}),
-            "required_keywords": q_data.get("required_keywords", []),
-            "section_label": q_data.get("section_label", ""),
-            "section_index": q_data.get("section_index", 0)
+        repaired, changes, issues = prepare_for_verification(q_data)
+        if changes:
+            repaired_count += 1
+        if issues:
+            remarks = "[LOCAL_CHECK] " + " ".join(issues)
+            vdata = apply_verification_result(r.get("verification_data"), False, remarks, source="local_check")
+            _save_verification(client_sb, r, False, vdata, repaired)
+            lint_failed.append({"id": str(r["id"]), "issues": issues})
+            continue
+        if changes:
+            client_sb.table("staged_questions").update({"question_data": repaired}).eq("id", r["id"]).execute()
+        ready.append({**r, "question_data": repaired})
+
+    print(f"[Verification Batch] {len(rows)} pending: {len(ready)} sent to Gemini, "
+          f"{len(lint_failed)} failed local checks, {repaired_count} auto-repaired.")
+
+    if not ready:
+        return {
+            "status": "local_only",
+            "message": f"All {len(lint_failed)} pending question(s) failed local checks; no Gemini tokens spent.",
+            "submitted_count": 0,
+            "lint_failed_count": len(lint_failed),
+            "lint_failed": lint_failed,
+            "repaired_count": repaired_count,
         }
 
-        user_content = (
-            f"Please independently solve and rigorously verify the following question:\n\n"
-            f"{json.dumps(question_payload, indent=2)}"
-        )
+    client_genai = get_gemini_client(api_key)
+    batch_lines, groups = build_batch_request_lines(ready, group_size or VERIFIER_GROUP_SIZE)
+    question_ids_sent = [qid for ids in groups.values() for qid in ids]
 
-        line_dict = {
-            "custom_id": q_id,
-            "request": {
-                "contents": [
-                    {"role": "user", "parts": [{"text": f"{system_prompt}\n\n{user_content}"}]}
-                ]
-            }
-        }
-        batch_lines.append(json.dumps(line_dict))
-        question_ids.append(q_id)
-
-    # 3. Write temp JSONL file
     with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False, encoding="utf-8") as f:
         for line in batch_lines:
             f.write(line + "\n")
         temp_file_path = f.name
 
     try:
-        # Upload batch file to Google GenAI
-        print(f"[Verification Batch] Uploading JSONL file ({len(batch_lines)} items) to Google GenAI...")
-        uploaded_file = client_genai.files.upload(
-            file=temp_file_path,
-            config={"mime_type": "text/plain"}
-        )
-        print(f"[Verification Batch] Uploaded file reference: {uploaded_file.name}")
+        uploaded_file = client_genai.files.upload(file=temp_file_path, config={"mime_type": "text/plain"})
 
-        # Create batch job with fallback
-        candidates = [model_name, "gemini-2.5-flash", "gemini-3.6-flash"]
+        candidates = [model_name, DEFAULT_VERIFIER_MODEL, "gemini-2.5-flash"]
         seen = set()
         ordered_candidates = [c for c in candidates if c and not (c in seen or seen.add(c))]
-        
-        batch_job = None
-        used_batch_model = model_name
-        last_err = None
+        batch_job, used_batch_model, last_err = None, model_name, None
         for candidate in ordered_candidates:
             try:
-                print(f"[Verification Batch] Attempting batch creation with model '{candidate}'...")
-                batch_job = client_genai.batches.create(
-                    model=candidate,
-                    src=uploaded_file.name
-                )
+                batch_job = client_genai.batches.create(model=candidate, src=uploaded_file.name)
                 used_batch_model = candidate
                 break
             except Exception as e:
                 print(f"[Verification Batch] Model '{candidate}' batch creation failed: {e}")
                 last_err = e
-
         if not batch_job:
             raise last_err or RuntimeError("All batch model candidates failed.")
 
         batch_id = batch_job.name
-        print(f"[Verification Batch] Created batch job: {batch_id} with model '{used_batch_model}' (State: {batch_job.state})")
+        print(f"[Verification Batch] Created {batch_id} on '{used_batch_model}': "
+              f"{len(question_ids_sent)} questions in {len(batch_lines)} grouped requests.")
 
-        # 4. Update Supabase staged_questions with verification_batch_id
-        for q_id in question_ids:
-            client_sb.table("staged_questions").update({
-                "verification_batch_id": batch_id
-            }).eq("id", q_id).execute()
+        for chunk in _chunked(question_ids_sent):
+            client_sb.table("staged_questions").update({"verification_batch_id": batch_id}).in_("id", chunk).execute()
 
-        # 5. Insert tracking session in staged_sessions
-        session_record = {
+        client_sb.table("staged_sessions").upsert({
             "session_id": f"batch_{batch_id.replace('/', '_')}",
             "session_data": {
                 "batch_id": batch_id,
-                "model_name": model_name,
+                "model_name": used_batch_model,
                 "status": "polling",
-                "question_count": len(question_ids),
-                "question_ids": question_ids,
+                "format": "grouped_v2",
+                "question_count": len(question_ids_sent),
+                "request_count": len(batch_lines),
+                "question_ids": question_ids_sent,
+                "groups": groups,
                 "created_at": datetime.now().isoformat(),
-                "file_name": uploaded_file.name
-            }
-        }
-        client_sb.table("staged_sessions").upsert(session_record).execute()
+                "file_name": uploaded_file.name,
+            },
+        }).execute()
 
         return {
             "status": "submitted",
             "batch_id": batch_id,
-            "submitted_count": len(question_ids),
-            "question_ids": question_ids
+            "model_name": used_batch_model,
+            "submitted_count": len(question_ids_sent),
+            "request_count": len(batch_lines),
+            "question_ids": question_ids_sent,
+            "lint_failed_count": len(lint_failed),
+            "lint_failed": lint_failed,
+            "repaired_count": repaired_count,
         }
-
     finally:
-        if os.path.exists(temp_file_path):
-            try:
-                os.remove(temp_file_path)
-            except Exception:
-                pass
+        try:
+            os.remove(temp_file_path)
+        except Exception:
+            pass
+
 
 # ==============================================================================
 # 2. POLL AND PROCESS BATCHES
 # ==============================================================================
 
+def _read_batch_output(client_genai, job) -> List[Dict[str, Any]]:
+    output_file_name = None
+    if getattr(job, "dest", None):
+        output_file_name = getattr(job.dest, "file_name", None)
+    if not output_file_name:
+        output_file_name = getattr(job, "output_file", None)
+    if not output_file_name:
+        return []
+    content = client_genai.files.download(file=output_file_name)
+    text = content.decode("utf-8") if isinstance(content, bytes) else str(content)
+    items = []
+    for line in text.strip().split("\n"):
+        if line.strip():
+            try:
+                items.append(json.loads(line))
+            except Exception as e:
+                print(f"[Verification Polling] Error parsing result line: {e}")
+    return items
+
+
+def _response_text(resp: Dict[str, Any]) -> str:
+    candidates = (resp or {}).get("candidates") or []
+    if not candidates:
+        return ""
+    parts = (candidates[0].get("content") or {}).get("parts") or []
+    # Skip thought-summary parts; the verdict is in the regular text parts.
+    return "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
+
+
+def process_batch_output(client_sb, batch_id: str, sdata: Dict[str, Any], items: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Applies batch output lines to staged_questions. Returns pass/fail/release counters + token usage."""
+    groups: Dict[str, List[str]] = sdata.get("groups") or {}
+    stats = {"passed": 0, "failed": 0, "released": 0, "prompt_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+
+    verdicts: Dict[str, Dict[str, Any]] = {}
+    for item in items:
+        key = str(item.get("key") or item.get("custom_id") or "")
+        resp = item.get("response") or {}
+        usage = resp.get("usageMetadata") or resp.get("usage_metadata") or {}
+        stats["prompt_tokens"] += int(usage.get("promptTokenCount", 0) or 0)
+        stats["output_tokens"] += int(usage.get("candidatesTokenCount", 0) or 0) + int(usage.get("thoughtsTokenCount", 0) or 0)
+        stats["total_tokens"] += int(usage.get("totalTokenCount", 0) or 0)
+        text = _response_text(resp)
+        if key in groups:
+            verdicts.update(parse_group_verdicts(text, groups[key]))
+        elif key and text:
+            # Legacy one-question-per-request batches submitted before the grouped format.
+            legacy = parse_group_verdicts("[" + clean_json_response(text) + "]", [key])
+            if key in legacy and not legacy[key]["fix"]:
+                legacy[key]["fix"] = "Verifier rejected the question."
+            verdicts.update(legacy)
+
+    all_ids = sdata.get("question_ids") or [qid for ids in groups.values() for qid in ids]
+    rows = _fetch_rows_by_ids(client_sb, [str(i) for i in all_ids])
+
+    for qid in all_ids:
+        row = rows.get(str(qid))
+        if not row or row.get("verification_batch_id") != batch_id:
+            continue
+        try:
+            verdict = verdicts.get(str(qid))
+            if verdict is None or (row.get("verification_data") or {}).get("needs_human_review"):
+                # No usable verdict: release the lock so the question is retried next batch.
+                client_sb.table("staged_questions").update({"verification_batch_id": None}).eq("id", qid).execute()
+                stats["released"] += 1
+                continue
+            passed = verdict["verified"]
+            vdata = apply_verification_result(row.get("verification_data"), passed,
+                                              format_verdict_remarks(verdict), verdict["derived_answer"])
+            _save_verification(client_sb, row, passed, vdata)
+            stats["passed" if passed else "failed"] += 1
+        except Exception as item_err:
+            print(f"[Verification Polling] Error applying verdict for {qid} (left locked for retry): {item_err}")
+    return stats
+
+
 def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, Any]]:
     """
-    Polls active batches from staged_sessions, retrieves completed batch results from Gemini,
-    parses verification verdicts, and updates staged_questions and staged_sessions.
+    Polls active batches from staged_sessions, applies completed verdicts to
+    staged_questions, releases locks for failed/expired batches, and logs the
+    real token usage reported by Gemini.
     """
-    import json_repair
-
     client_sb = get_supabase_client()
-    client_genai = get_gemini_client(api_key)
-
-    # 1. Fetch all polling batch sessions
-    res_sess = client_sb.table("staged_sessions").select("*").execute()
-    sessions = res_sess.data or []
-
-    polling_sessions = []
-    for s in sessions:
-        sdata = s.get("session_data") or {}
-        if sdata.get("status") == "polling" and sdata.get("batch_id"):
-            polling_sessions.append(s)
-
+    sessions = client_sb.table("staged_sessions").select("*").execute().data or []
+    polling_sessions = [
+        s for s in sessions
+        if (s.get("session_data") or {}).get("status") == "polling" and (s.get("session_data") or {}).get("batch_id")
+    ]
     if not polling_sessions:
-        print("[Verification Polling] No active batches in 'polling' state.")
         return []
 
+    client_genai = get_gemini_client(api_key)
     processed_results = []
 
     for s in polling_sessions:
         sdata = s.get("session_data") or {}
         batch_id = sdata["batch_id"]
         sess_id = s["session_id"]
-
-        print(f"[Verification Polling] Checking status for batch: {batch_id}...")
-
         try:
             job = client_genai.batches.get(name=batch_id)
             state_str = str(job.state).upper()
-            print(f"[Verification Polling] Batch {batch_id} state: {state_str}")
 
             if "SUCCEEDED" in state_str:
-                # Batch finished successfully
-                output_file_name = None
-                if hasattr(job, "dest") and job.dest:
-                    output_file_name = getattr(job.dest, "file_name", None) or job.dest
-                if not output_file_name:
-                    output_file_name = getattr(job, "output_file", None)
-
-                results_map = {}
-
-                # Read output content
-                if output_file_name:
-                    print(f"[Verification Polling] Downloading output file: {output_file_name}...")
-                    file_content_bytes = client_genai.files.download(file=output_file_name)
-                    output_text = file_content_bytes.decode("utf-8") if isinstance(file_content_bytes, bytes) else str(file_content_bytes)
-                    for line in output_text.strip().split("\n"):
-                        if not line.strip():
-                            continue
-                        try:
-                            item = json.loads(line)
-                            cid = item.get("custom_id")
-                            resp = item.get("response", {})
-                            candidates = resp.get("candidates", [])
-                            if candidates:
-                                text_content = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "")
-                                results_map[cid] = text_content
-                        except Exception as e:
-                            print(f"[Verification Polling] Error parsing result line: {e}")
-
-                # Update staged_questions
-                passed_count = 0
-                failed_count = 0
-
-                for q_id, raw_verdict_text in results_map.items():
-                    # Each result is processed independently -- a malformed/truncated verdict
-                    # for one question (e.g. Gemini output cut off before the JSON verdict was
-                    # emitted) must never abort processing of the other results in this batch.
-                    try:
-                        # Parse JSON verdict
-                        cleaned = clean_json_response(raw_verdict_text)
-                        verdict_json: Any = {}
-                        try:
-                            verdict_json = json.loads(cleaned)
-                        except Exception:
-                            try:
-                                verdict_json = json_repair.repair_json(cleaned, return_objects=True)
-                            except Exception as e:
-                                print(f"[Verification Polling] Failed parsing verdict for {q_id}: {e}")
-
-                        if not isinstance(verdict_json, dict):
-                            # json.loads/json_repair succeeded but produced a non-dict (e.g. an
-                            # empty string) -- typically an incomplete/truncated model response
-                            # with no closing </scratchpad> or JSON body at all.
-                            print(f"[Verification Polling] Verdict for {q_id} was not a JSON object (got {type(verdict_json).__name__}); treating as unparseable.")
-                            verdict_json = {
-                                "verified": False,
-                                "remarks": "Verifier response could not be parsed as a JSON object (raw output was likely incomplete or truncated). Treated as failed verification for retry."
-                            }
-
-                        is_verified = bool(verdict_json.get("verified", False))
-                        remarks = verdict_json.get("remarks", "No remarks provided.")
-                        derived_ans = verdict_json.get("derived_answer", "")
-
-                        # Fetch current question
-                        q_res = client_sb.table("staged_questions").select("*").eq("id", q_id).execute()
-                        if not q_res.data:
-                            continue
-
-                        q_row = q_res.data[0]
-                        if q_row.get("verification_batch_id") != batch_id:
-                            continue
-
-                        if (q_row.get("verification_data") or {}).get("needs_human_review"):
-                            continue
-
-                        vdata = q_row.get("verification_data") or {
-                            "remarks": None,
-                            "regeneration_attempts": 0,
-                            "needs_human_review": False,
-                            "history": []
-                        }
-                        history = vdata.get("history") or []
-
-                        if is_verified:
-                            passed_count += 1
-                            vdata = {
-                                "status": "passed",
-                                "derived_answer": derived_ans,
-                                "remarks": remarks
-                            }
-                        else:
-                            failed_count += 1
-                            attempts = int(vdata.get("regeneration_attempts", 0))
-                            if attempts >= 2:
-                                vdata["needs_human_review"] = True
-                                # do not increment further, do not touch remarks/history again
-                            else:
-                                attempts += 1
-                                vdata["regeneration_attempts"] = attempts
-                                vdata["remarks"] = remarks
-                                if attempts >= 2:
-                                    vdata["needs_human_review"] = True
-                                history.append({
-                                    "timestamp": datetime.now().isoformat(),
-                                    "status": "failed",
-                                    "attempt": attempts,
-                                    "derived_answer": derived_ans,
-                                    "remarks": remarks
-                                })
-                                vdata["history"] = history
-
-                        # Update question_data embedded structure
-                        q_data = q_row.get("question_data") or {}
-                        q_data["verified"] = is_verified
-                        q_data["verification_data"] = vdata
-
-                        # Clear lock and save to Supabase
-                        client_sb.table("staged_questions").update({
-                            "verified": is_verified,
-                            "verification_data": vdata,
-                            "question_data": q_data,
-                            "verification_batch_id": None
-                        }).eq("id", q_id).execute()
-                    except Exception as item_err:
-                        print(f"[Verification Polling] Unexpected error processing verdict for {q_id}, skipping (will remain locked and retried on next poll): {item_err}")
-                        continue
-
-                # Mark batch session as completed
-                sdata["status"] = "completed"
-                sdata["passed_count"] = passed_count
-                sdata["failed_count"] = failed_count
-                sdata["completed_at"] = datetime.now().isoformat()
-                client_sb.table("staged_sessions").update({
-                    "session_data": sdata
-                }).eq("session_id", sess_id).execute()
-
-                print(f"[Verification Polling] Batch {batch_id} completed: {passed_count} passed, {failed_count} failed.")
-                processed_results.append({
-                    "batch_id": batch_id,
+                items = _read_batch_output(client_genai, job)
+                stats = process_batch_output(client_sb, batch_id, sdata, items)
+                if stats["total_tokens"] or stats["prompt_tokens"]:
+                    _log_batch_usage(sdata.get("model_name") or DEFAULT_VERIFIER_MODEL,
+                                     int(sdata.get("question_count") or 0),
+                                     stats["prompt_tokens"], stats["output_tokens"], stats["total_tokens"])
+                sdata.update({
                     "status": "completed",
-                    "passed": passed_count,
-                    "failed": failed_count
+                    "passed_count": stats["passed"],
+                    "failed_count": stats["failed"],
+                    "released_count": stats["released"],
+                    "token_usage": {k: stats[k] for k in ("prompt_tokens", "output_tokens", "total_tokens")},
+                    "completed_at": datetime.now().isoformat(),
                 })
+                client_sb.table("staged_sessions").update({"session_data": sdata}).eq("session_id", sess_id).execute()
+                processed_results.append({"batch_id": batch_id, "status": "completed", "passed": stats["passed"],
+                                          "failed": stats["failed"], "released": stats["released"],
+                                          "total_tokens": stats["total_tokens"]})
 
             elif "FAILED" in state_str or "CANCELLED" in state_str or "EXPIRED" in state_str:
-                # Release locks
                 err_msg = getattr(job, "error", None) or "Batch failed in Gemini API"
-                print(f"[Verification Polling] Batch {batch_id} ended with state: {state_str}. Error: {err_msg}")
-                
-                # Release locks for questions in this batch
-                client_sb.table("staged_questions").update({
-                    "verification_batch_id": None
-                }).eq("verification_batch_id", batch_id).execute()
-
-                sdata["status"] = "failed"
-                sdata["error"] = str(err_msg)
-                client_sb.table("staged_sessions").update({
-                    "session_data": sdata
-                }).eq("session_id", sess_id).execute()
-
-                processed_results.append({
-                    "batch_id": batch_id,
-                    "status": "failed",
-                    "error": str(err_msg)
-                })
-
+                client_sb.table("staged_questions").update({"verification_batch_id": None}).eq("verification_batch_id", batch_id).execute()
+                sdata.update({"status": "failed", "error": str(err_msg)})
+                client_sb.table("staged_sessions").update({"session_data": sdata}).eq("session_id", sess_id).execute()
+                processed_results.append({"batch_id": batch_id, "status": "failed", "error": str(err_msg)})
             else:
-                # Still running / pending
-                print(f"[Verification Polling] Batch {batch_id} is still in progress ({state_str}).")
-                processed_results.append({
-                    "batch_id": batch_id,
-                    "status": "in_progress",
-                    "state": state_str
-                })
-
+                processed_results.append({"batch_id": batch_id, "status": "in_progress", "state": state_str})
         except Exception as e:
             print(f"[Verification Polling] Error checking batch {batch_id}: {e}")
+            processed_results.append({"batch_id": batch_id, "status": "error", "error": str(e)})
 
     return processed_results
+
 
 # ==============================================================================
 # 3. PROCESS CORRECTIONS
@@ -534,7 +661,9 @@ def correct_single_staged_question(
             question_type=q_type,
             difficulty_level=diff_level,
             model_name=model_name,
-            api_key=meta_api_key
+            api_key=meta_api_key,
+            chapter_id=q_data.get("chapter_id"),
+            exam_target=q_data.get("exam_target")
         )
 
         if not new_qs:
@@ -888,6 +1017,50 @@ def shuffle_mcq_options_if_safe(
     return shuffled, correct_answer_text, True, None
 
 
+def _resolve_promotion_subtopics(
+    outer: Dict[str, Any],
+    catalog_cache: Dict[str, List[Dict[str, Any]]],
+) -> Tuple[Optional[str], List[str]]:
+    """
+    Guarantees production rows never carry a fake/truncated subtopic id
+    (e.g. 'custom_xyz' or a hallucinated UUID). Invalid ids are re-resolved
+    against the question's chapter taxonomy, then lexically classified.
+    """
+    from backend.services.taxonomy_resolver import (
+        is_uuid, load_chapter_catalog, resolve_subtopic_id, lexical_classify,
+        question_text_for_matching, dedupe_ids,
+    )
+    raw = outer.get("subtopic_id")
+    chapter_id = outer.get("chapter_id")
+    catalog: List[Dict[str, Any]] = []
+    if chapter_id:
+        if chapter_id not in catalog_cache:
+            catalog_cache[chapter_id] = load_chapter_catalog(chapter_id)
+        catalog = catalog_cache[chapter_id]
+
+    primary: Optional[str] = None
+    if catalog:
+        primary = resolve_subtopic_id(raw, catalog) or lexical_classify(question_text_for_matching(outer), catalog)
+    elif is_uuid(raw):
+        primary = str(raw)
+
+    secondary = dedupe_ids(
+        (resolve_subtopic_id(s, catalog) if catalog else s) for s in outer.get("secondary_subtopic_ids") or []
+    )
+    return primary, [s for s in secondary if s != primary]
+
+
+def _link_question_subtopics(client_sb, question_id: Optional[str], subtopic_ids: List[Optional[str]]) -> None:
+    """Populates the question_subtopics join table (primary + secondary). Non-fatal."""
+    rows = [{"question_id": question_id, "subtopic_id": sid} for sid in dict.fromkeys(s for s in subtopic_ids if s)]
+    if not question_id or not rows:
+        return
+    try:
+        client_sb.table("question_subtopics").upsert(rows).execute()
+    except Exception as e:
+        print(f"[Promotion Engine] question_subtopics link skipped for {question_id}: {e}")
+
+
 def promote_verified_questions(
     question_ids: Optional[List[str]] = None
 ) -> Dict[str, Any]:
@@ -936,6 +1109,7 @@ def promote_verified_questions(
 
     promoted_records = []
     failures = []
+    catalog_cache: Dict[str, List[Dict[str, Any]]] = {}
     mcq_shuffle_stats = {"shuffled": 0, "skipped": 0, "skip_reasons": []}
 
     for r in eligible_rows:
@@ -947,7 +1121,7 @@ def promote_verified_questions(
             raw_explanation = outer.get("explanation") if outer.get("explanation") is not None else r.get("explanation")
             raw_correct_ans = outer.get("correct_answer") or outer.get("answer_key") or inner.get("correct_answer") or r.get("correct_answer", "")
             raw_q_type = str(outer.get("question_type") or r.get("question_type") or "mcq").strip().lower()
-            subtopic_id = outer.get("subtopic_id") or r.get("subtopic_id")
+            subtopic_id, secondary_ids = _resolve_promotion_subtopics(outer, catalog_cache)
             session_id = r.get("session_id") or "ai_generated_batch"
             media_url = r.get("media_url") or outer.get("media_url") or outer.get("figure_url")
             sources = r.get("sources") or outer.get("sources") or []
@@ -980,6 +1154,13 @@ def promote_verified_questions(
                 # this column positionally) is not verified against Sadhana's own code, which
                 # isn't in this repo -- flagged, not confirmed.
                 raw_correct_ans = mcq_correct_text
+            elif raw_q_type == "mcq_multi":
+                mapped_q_data = {
+                    "options": inner.get("options", []),
+                    "correct_answers": inner.get("correct_answers", []),
+                    "correct_answer": inner.get("correct_answer", "")
+                }
+                raw_correct_ans = mapped_q_data["correct_answer"]
             elif raw_q_type == "tof":
                 mapped_q_data = {
                     "correct_answer": inner.get("correct_answer", "")
@@ -1041,7 +1222,7 @@ def promote_verified_questions(
                 "subtopic_id": str(subtopic_id) if subtopic_id else None,
                 "batch": session_id,
                 "media_url": media_url,
-                "is_ai_generated": True,
+                "is_ai_generated": outer.get("source_kind") != "ncert_exemplar",
                 "is_simulation_only": is_simulation_only,
                 "explanation": escaped_explanation,
                 "verified": True,
@@ -1058,6 +1239,9 @@ def promote_verified_questions(
             if not ins_res.data:
                 raise RuntimeError(f"Insert returned empty response for staged question {staged_id}")
 
+            production_id = ins_res.data[0].get("id")
+            _link_question_subtopics(client_sb, production_id, [subtopic_id] + secondary_ids)
+
             # Step e: ONLY on success, update staged_questions row with promotion status
             vdata["promoted_to_production"] = True
             vdata["promoted_at"] = datetime.utcnow().isoformat()
@@ -1068,7 +1252,8 @@ def promote_verified_questions(
 
             promoted_records.append({
                 "id": staged_id,
-                "production_id": ins_res.data[0].get("id") if ins_res.data else None,
+                "production_id": production_id,
+                "subtopic_id": subtopic_id,
                 "question_text": norm_q_text[:80] + "..." if len(str(norm_q_text)) > 80 else norm_q_text
             })
             print(f"[Promotion Engine] Successfully promoted question {staged_id} to production.")

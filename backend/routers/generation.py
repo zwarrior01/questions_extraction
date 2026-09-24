@@ -64,6 +64,7 @@ class GenerateQuestionsRequest(BaseModel):
     distribution_targets: Optional[List[Dict[str, Any]]] = Field(None, description="Grouped targets for multi-subtopic/type distribution")
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+    exam_target: Optional[str] = Field("mixed", description="neet | jee_main | jee_advanced | board | mixed")
 
 class PlanGenerationRequest(BaseModel):
     chapter_id: Optional[str] = Field(None, description="Target chapter UUID")
@@ -82,10 +83,14 @@ class ExecutePlanRequest(BaseModel):
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
     max_chunk_size: Optional[int] = Field(15, ge=1, le=25, description="Maximum question chunk size per LLM call")
+    exam_target: Optional[str] = Field("mixed", description="neet | jee_main | jee_advanced | board | mixed")
 
 class SubmitBatchRequest(BaseModel):
     model_name: Optional[str] = Field(DEFAULT_VERIFIER_MODEL, description="Gemini verifier model")
     api_key: Optional[str] = Field(None, description="Optional Gemini API key override")
+    question_ids: Optional[List[str]] = Field(None, description="Limit submission to these staged question UUIDs")
+    session_id: Optional[str] = Field(None, description="Limit submission to one staging session")
+    group_size: Optional[int] = Field(None, ge=1, le=20, description="Questions per Gemini request (default VERIFIER_GROUP_SIZE)")
 
 class ProcessCorrectionsRequest(BaseModel):
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for corrections")
@@ -105,6 +110,15 @@ class AutoFixBulkRequest(BaseModel):
 class PromoteQuestionsRequest(BaseModel):
     question_ids: Optional[List[str]] = Field(None, description="Optional list of staged question UUIDs to promote. If omitted, all verified & approved questions are promoted.")
 
+class RelinkSubtopicsRequest(BaseModel):
+    question_ids: List[str] = Field(..., min_length=1, description="Staged question UUIDs to (re)link")
+    chapter_id: Optional[str] = Field(None, description="Chapter to classify against when a question has none recorded")
+    use_llm: bool = Field(True, description="Use the Meta model (short keys, cheap); falls back to lexical matching")
+    only_unlinked: bool = Field(False, description="Skip questions that already have a valid subtopic")
+    model_name: Optional[str] = None
+    api_key: Optional[str] = None
+
+
 class DeleteStagedQuestionsRequest(BaseModel):
     question_ids: List[str] = Field(..., min_length=1, description="Staged question UUIDs to permanently delete")
 
@@ -123,6 +137,28 @@ class UpdateStagedQuestionRequest(BaseModel):
     review_notes: Optional[str] = None
 
 
+def _chapter_available_subtopics(chapter_id: Optional[str]) -> Optional[List[Dict[str, Any]]]:
+    """Chapter taxonomy as [{id, name: 'Topic - Subtopic', topic_name, subtopic_name}] (None if unavailable)."""
+    if not chapter_id:
+        return None
+    try:
+        subtopics_list = []
+        for topic in get_chapter_taxonomy(chapter_id) or []:
+            top_name = topic.get("name", "")
+            for sub in topic.get("subtopics", []) or []:
+                if sub.get("id") and sub.get("name"):
+                    subtopics_list.append({
+                        "id": str(sub["id"]),
+                        "name": f"{top_name} - {sub['name']}" if top_name else sub["name"],
+                        "topic_name": top_name,
+                        "subtopic_name": sub["name"],
+                    })
+        return subtopics_list or None
+    except Exception as e:
+        print(f"[Generation Router] Warning: Could not fetch taxonomy for chapter {chapter_id}: {e}")
+        return None
+
+
 # ==============================================================================
 # 1. INITIAL GENERATION TRIGGER
 # ==============================================================================
@@ -138,29 +174,10 @@ async def api_generate_questions(payload: GenerateQuestionsRequest):
 
     session_id = payload.session_id or f"gen_session_{uuid.uuid4().hex[:10]}"
 
-    available_subtopics = None
+    available_subtopics = _chapter_available_subtopics(payload.chapter_id)
     subtopic_id = payload.subtopic_id
-
-    # If chapter_id is provided and no specific subtopic_id or custom subtopic, fetch chapter's subtopic taxonomy
-    if payload.chapter_id and (not subtopic_id or subtopic_id.startswith("custom_")):
-        try:
-            taxonomy_data = get_chapter_taxonomy(payload.chapter_id)
-            if taxonomy_data:
-                subtopics_list = []
-                for topic in taxonomy_data:
-                    top_name = topic.get("name", "")
-                    for sub in topic.get("subtopics", []) or []:
-                        s_id = sub.get("id")
-                        s_name = sub.get("name")
-                        if s_id and s_name:
-                            full_name = f"{top_name} - {s_name}" if top_name else s_name
-                            subtopics_list.append({"id": str(s_id), "name": full_name})
-                if subtopics_list:
-                    available_subtopics = subtopics_list
-                    if not subtopic_id:
-                        subtopic_id = available_subtopics[0]["id"]
-        except Exception as e:
-            print(f"[Generation Router] Warning: Could not fetch taxonomy for chapter {payload.chapter_id}: {e}")
+    if subtopic_id and subtopic_id.startswith("custom_"):
+        subtopic_id = None  # legacy UI placeholder id; the name is used as focus instead
 
     try:
         questions = generate_questions(
@@ -172,7 +189,8 @@ async def api_generate_questions(payload: GenerateQuestionsRequest):
             direct_sources=payload.sources,
             num_questions=payload.num_questions or 5,
             question_type=payload.question_type or "mcq",
-            difficulty_level=payload.difficulty_level or 3,
+            difficulty_level=payload.difficulty_level,
+            exam_target=payload.exam_target,
             section_label=payload.section_label,
             section_index=payload.section_index,
             distribution_targets=payload.distribution_targets,
@@ -280,7 +298,8 @@ async def api_execute_curriculum_plan(payload: ExecutePlanRequest, background_ta
             direct_sources=payload.sources,
             model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
             api_key=payload.api_key,
-            max_chunk_size=payload.max_chunk_size or 15
+            max_chunk_size=payload.max_chunk_size or 15,
+            exam_target=payload.exam_target
         )
 
         return {
@@ -365,7 +384,8 @@ async def api_extract_chapter_taxonomy(payload: ExtractTaxonomyRequest):
             chapter_name=payload.chapter_name or "General STEM",
             direct_sources=payload.sources,
             model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
-            api_key=payload.api_key
+            api_key=payload.api_key,
+            chapter_id=payload.chapter_id
         )
 
         total_subtopics = sum(len(t.get("subtopics") or []) for t in topics)
@@ -429,7 +449,13 @@ async def api_submit_verification_batch(payload: Optional[SubmitBatchRequest] = 
     api_key = payload.api_key if payload else None
 
     try:
-        result = submit_verification_batch(model_name=model_name, api_key=api_key)
+        result = submit_verification_batch(
+            model_name=model_name,
+            api_key=api_key,
+            question_ids=payload.question_ids if payload else None,
+            session_id=payload.session_id if payload else None,
+            group_size=payload.group_size if payload else None,
+        )
         batch_status = result.pop("status", "submitted")
         return {
             "status": "success",
@@ -680,6 +706,26 @@ async def api_get_staged_questions(
             except Exception as e:
                 print(f"[Staged Questions] Topic name lookup failed (non-fatal): {e}")
 
+        # Resolve subtopic/topic labels so every review card shows what it is linked to.
+        from backend.services.taxonomy_resolver import is_uuid
+        sub_ids = {
+            str((r.get("question_data") or {}).get("subtopic_id"))
+            for r in rows if is_uuid((r.get("question_data") or {}).get("subtopic_id"))
+        }
+        subtopic_labels: Dict[str, Dict[str, Any]] = {}
+        if sub_ids:
+            try:
+                sub_list = list(sub_ids)
+                for i in range(0, len(sub_list), 100):
+                    sres = client_sb.table("subtopics").select("id, name, topics(name)").in_("id", sub_list[i:i + 100]).execute()
+                    for srow in sres.data or []:
+                        subtopic_labels[srow["id"]] = {
+                            "subtopic_name": srow.get("name"),
+                            "subtopic_topic_name": (srow.get("topics") or {}).get("name"),
+                        }
+            except Exception as e:
+                print(f"[Staged Questions] Subtopic label lookup failed (non-fatal): {e}")
+
         staged_list = []
         for r in rows:
             vdata = r.get("verification_data") or {}
@@ -699,7 +745,9 @@ async def api_get_staged_questions(
                 "verification_data": vdata,
                 "sources": r.get("sources"),
                 "question_data": r.get("question_data"),
-                "created_at": r.get("created_at")
+                "created_at": r.get("created_at"),
+                **subtopic_labels.get(str((r.get("question_data") or {}).get("subtopic_id")),
+                                      {"subtopic_name": None, "subtopic_topic_name": None}),
             })
 
         return {
@@ -838,3 +886,72 @@ async def api_update_staged_question(staged_id: str, payload: UpdateStagedQuesti
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to update staged question: {str(e)}")
 
+
+
+@router.post("/relink-subtopics")
+async def api_relink_subtopics(payload: RelinkSubtopicsRequest):
+    """
+    (Re)links staged questions to subtopics of their chapter using the shared resolver
+    (compact LLM classification with short keys, lexical fallback). Fixes questions that
+    were generated or imported without a usable subtopic.
+    """
+    from backend.services.taxonomy_resolver import load_chapter_catalog, classify_questions, is_uuid
+
+    ids = [q for q in payload.question_ids if is_uuid(q)]
+    if not ids:
+        raise HTTPException(status_code=400, detail="No valid staged question UUIDs provided.")
+    try:
+        client_sb = get_supabase_client()
+        rows = []
+        for i in range(0, len(ids), 100):
+            rows.extend(client_sb.table("staged_questions").select("*").in_("id", ids[i:i + 100]).execute().data or [])
+
+        by_chapter: Dict[str, List[Dict[str, Any]]] = {}
+        no_chapter = []
+        for r in rows:
+            qd = r.get("question_data") or {}
+            if payload.only_unlinked and is_uuid(qd.get("subtopic_id")):
+                continue
+            chapter_id = qd.get("chapter_id") or payload.chapter_id
+            if chapter_id:
+                by_chapter.setdefault(chapter_id, []).append(r)
+            else:
+                no_chapter.append(str(r["id"]))
+
+        linked, unresolved = 0, []
+        for chapter_id, chapter_rows in by_chapter.items():
+            catalog = load_chapter_catalog(chapter_id)
+            if not catalog:
+                unresolved.extend(str(r["id"]) for r in chapter_rows)
+                continue
+            results = classify_questions([r.get("question_data") or {} for r in chapter_rows], catalog,
+                                         use_llm=payload.use_llm, model_name=payload.model_name, api_key=payload.api_key)
+            for r, res in zip(chapter_rows, results):
+                if not res["subtopic_id"]:
+                    unresolved.append(str(r["id"]))
+                    continue
+                qd = dict(r.get("question_data") or {})
+                qd.update({
+                    "subtopic_id": res["subtopic_id"],
+                    "secondary_subtopic_ids": res["secondary_subtopic_ids"],
+                    "subtopic_link": f"relinked_{res['method']}",
+                    "chapter_id": chapter_id,
+                })
+                client_sb.table("staged_questions").update({"question_data": qd}).eq("id", r["id"]).execute()
+                linked += 1
+
+        return {
+            "status": "success",
+            "linked_count": linked,
+            "unresolved_ids": unresolved,
+            "missing_chapter_ids": no_chapter,
+            "message": f"Linked {linked} question(s) to subtopics."
+                       + (f" {len(no_chapter)} had no chapter (select a chapter and retry)." if no_chapter else "")
+                       + (f" {len(unresolved)} could not be matched." if unresolved else ""),
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to relink subtopics: {e}")

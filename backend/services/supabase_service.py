@@ -275,6 +275,15 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
         
     if db_rows:
         res = client.table("questions").insert(db_rows).execute()
+        links = [
+            {"question_id": r.get("id"), "subtopic_id": r.get("subtopic_id")}
+            for r in (res.data or []) if r.get("id") and r.get("subtopic_id")
+        ]
+        if links:
+            try:
+                client.table("question_subtopics").upsert(links).execute()
+            except Exception as e:
+                print(f"[Supabase Export] question_subtopics link skipped: {e}")
         return len(res.data)
     
     return 0
