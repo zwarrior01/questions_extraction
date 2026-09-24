@@ -49,7 +49,9 @@ def test_numerical_split_into_mcqs_and_bad_items_dropped():
          patch("backend.services.token_logger.log_token_usage"):
         res = conv.convert_subjective_questions([_parent()], CATALOG, "Motion In A Plane")
     items = res[0]
-    assert [i["question_type"] for i in items] == ["mcq", "mcq"]
+    # "Max height of the same ball" refers to another part; the mocked repair pass returns
+    # nothing usable, so that item is dropped rather than staged dependent.
+    assert [i["question_type"] for i in items] == ["mcq"]
     assert items[0]["question_data"]["correct_answer"] == "$35.3$ m" and items[0]["answer_key"] == "A"
     assert items[0]["question_number"] == "3.25-1" and items[0]["derived_from"] == "3.25"
     assert items[0]["subtopic_id"] == S1 and items[0]["needs_verification"] is True
@@ -91,3 +93,40 @@ def test_converted_items_reuse_parent_figure():
             "question_data": {"correct_answer": "True"}}
     out = conv.normalize_converted_item(item, parent, 1, [])
     assert out["figure_url"] == out["media_url"] == "https://x/fig.jpg" and out["has_figure"] is True
+
+
+def test_dependent_and_derivation_items_are_repaired_to_be_self_contained():
+    first = [{"id": "X1", "category": "derivation", "items": [
+        {"question_type": "theory", "question_text": "Derive the expression for the range of a projectile.",
+         "question_data": {"correct_answer": "R = u^2 sin 2θ / g"}},
+        {"question_type": "mcq", "question_text": "For the same ball, the time of flight is",
+         "question_data": {"options": ["$2.04$ s", "$1.02$ s", "$4.08$ s", "$3.5$ s"], "correct_answer": "$2.04$ s"}},
+    ]}]
+    repaired = [
+        {"id": "R1", "item": {"question_type": "theory",
+                              "question_text": "Why is the horizontal velocity of a projectile constant when air resistance is neglected?",
+                              "question_data": {"correct_answer": "No horizontal force acts, so horizontal acceleration is zero."}}},
+        {"id": "R2", "item": {"question_type": "mcq",
+                              "question_text": "A ball is thrown at 30° above the horizontal with 20 m/s. Its time of flight is",
+                              "question_data": {"options": ["$2.04$ s", "$1.02$ s", "$4.08$ s", "$3.5$ s"], "correct_answer": "$2.04$ s"}}},
+    ]
+    client = MagicMock()
+    client.chat.completions.create.side_effect = [
+        SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(p)))], usage=None)
+        for p in (first, repaired)
+    ]
+    with patch("backend.services.llm_generation_service.get_meta_client", return_value=client), \
+         patch("backend.services.token_logger.log_token_usage"):
+        items = conv.convert_subjective_questions([_parent()], [], "Motion")[0]
+    assert [i["question_type"] for i in items] == ["theory", "mcq"]
+    assert "Derive" not in items[0]["question_text"] and "same ball" not in items[1]["question_text"]
+    assert [i["question_number"] for i in items] == ["3.25-1", "3.25-2"]
+    assert "_problems" not in items[0] and "_raw_item" not in items[0]
+
+
+def test_item_problem_detection():
+    assert conv.item_problems("mcq", "For the same ball find its speed")
+    assert conv.item_problems("mcq", "Using the result of part (a), find h")
+    assert conv.item_problems("theory", "Prove that the path is parabolic")
+    assert not conv.item_problems("mcq", "In the figure shown, the ball is thrown at 20 m/s. Find its range.")
+    assert not conv.item_problems("mcq", "Obtain the range numerically: a ball thrown at 20 m/s at 30°")

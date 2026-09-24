@@ -177,6 +177,8 @@ def lint_question(q: Dict[str, Any]) -> List[str]:
     else:
         if len(str(inner.get("correct_answer") or "").strip()) < 3:
             issues.append("[STRUCTURE] Subjective question has no model answer.")
+        if re.search(r"\b(?:derive|prove|show\s+that|deduce)\b", stem, re.IGNORECASE):
+            issues.append("[STRUCTURE] Theory questions are answered in text/speech: ask about the concept, not a derivation or proof.")
 
     # LaTeX/formatting is intentionally NOT checked: the mobile app normalises it.
 

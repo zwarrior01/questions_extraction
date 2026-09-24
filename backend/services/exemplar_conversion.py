@@ -19,6 +19,7 @@ Converted items contain newly written distractors/wording, so they are queued
 for (grouped, compact) Gemini verification; deterministic conversions are not.
 """
 
+import json
 import re
 from itertools import combinations
 from typing import Any, Callable, Dict, List, Optional
@@ -107,15 +108,26 @@ Classify each question (category) and convert:
    official value (plus mcq items for the hardest parts).
 2. "conceptual_short" (answerable in 2-3 spoken sentences): ONE "theory" item; the model answer is the official answer, condensed.
    "theory" and "tof" items must test ONE concept and be easy to answer in text; never put calculations in them.
-3. "long_answer" (derivations, multi-part explanations, several concepts): split into 2-4 atomic items. Use "theory" for
+3. "long_answer" (multi-part explanations, several concepts): split into 2-4 atomic items. Use "theory" for
    single concepts (each answerable in <= 60 words), "tof" for key facts, "mtf" for quantity<->expression/unit/graph
-   relations, and "mcq" for the final derived result. Together they must cover the official answer.
+   relations, and "mcq" for the final result. Together they must cover the official answer.
+4. "derivation" (prove that / derive / show that / deduce / obtain an expression / theorem): NEVER ask the student to
+   derive or prove anything. Test the concepts behind it instead:
+   - 1-2 "theory" items on the underlying idea (the principle used, an assumption and why it is needed, the physical
+     meaning of the result or of a term in it, when it holds);
+   - one "mcq" whose correct option is the final derived result/expression (distractors = typical wrong forms);
+   - optionally an "mtf" matching quantities/steps to their expressions, or a "tof" on a key step.
+
+INDEPENDENCE (mandatory): every item must be COMPLETE and SELF-CONTAINED, readable on its own in any order.
+Restate the full situation and every given value in each item. NEVER write "the same ball", "the above question",
+"the previous part", "part (a)", "question 3.2", "as before", "the original question" or similar references.
+(Referring to "the figure shown" is allowed when the question has a figure.)
 If a question has a Figure, the SAME figure image is attached to every item you create, so items may say
 "in the figure shown"; keep the figure's labels/values consistent with it.
 Every correct answer MUST follow from the official answer/solution; do not add facts beyond NCERT. All maths in LaTeX $...$.
 Each item also needs: "explanation": {"summary":..,"steps":[{"title":..,"text":..}],"common_mistake":..},
 "s": subtopic key, "difficulty": 1-5 (1 recall .. 3 NEET .. 4 JEE Main .. 5 JEE Advanced), "keywords": 2-5 snake_case concepts.
-Return ONLY JSON: [{"id":"X1","category":"numerical|conceptual_short|long_answer","items":[{"question_type":..,"question_text":..,"question_data":{..},"explanation":{..},"s":"S3","difficulty":3,"keywords":[..]}]}]"""
+Return ONLY JSON: [{"id":"X1","category":"numerical|conceptual_short|long_answer|derivation","items":[{"question_type":..,"question_text":..,"question_data":{..},"explanation":{..},"s":"S3","difficulty":3,"keywords":[..]}]}]"""
 
 
 def build_conversion_prompt(batch: List[Dict[str, Any]], catalog: List[Dict[str, Any]], chapter_name: str) -> str:
@@ -133,6 +145,30 @@ def build_conversion_prompt(batch: List[Dict[str, Any]], catalog: List[Dict[str,
 
 def _clean_str_list(values: Any) -> List[str]:
     return [str(v).strip() for v in values or [] if str(v).strip()]
+
+
+CROSS_REFERENCE_RE = re.compile(
+    r"\b(?:same|above|previous|preceding|earlier|former|latter|said|aforementioned)\s+"
+    r"(?:ball|body|bodies|particle|object|question|part|case|situation|problem|block|car|projectile|system|"
+    r"stone|body|motion|train|boat|man|person|vehicle|rod|wire|values?|data|setup|scenario)\b"
+    r"|\bpart\s*\(?[a-e]\)\b|\bpart\s+[a-e]\b|\b(?:question|q\.?)\s*\d+(?:\.\d+)*\b"
+    r"|\bas\s+(?:above|before|in\s+the\s+previous)\b|\boriginal\s+question\b|\bin\s+the\s+above\b",
+    re.IGNORECASE,
+)
+DERIVATION_RE = re.compile(
+    r"\b(?:derive|derivation|prove|proof|show\s+that|deduce|obtain\s+(?:an?\s+)?(?:expression|relation|formula))\b",
+    re.IGNORECASE,
+)
+
+
+def item_problems(q_type: str, stem: str) -> List[str]:
+    """Deterministic checks for converted items (independence + no derivation in theory/tof)."""
+    problems = []
+    if CROSS_REFERENCE_RE.search(stem or ""):
+        problems.append("refers to another question/part; restate the full situation and all given values")
+    if q_type in ("theory", "tof") and DERIVATION_RE.search(stem or ""):
+        problems.append("asks for a derivation/proof; test the underlying concept instead")
+    return problems
 
 
 def normalize_converted_item(item: Dict[str, Any], parent: Dict[str, Any], index: int,
@@ -188,6 +224,7 @@ def normalize_converted_item(item: Dict[str, Any], parent: Dict[str, Any], index
         difficulty = 3
 
     section_label, section_index = SECTION_BY_TYPE[q_type]
+    problems = item_problems(q_type, stem)
     converted = {
         **{k: v for k, v in parent.items() if k not in ("question_data", "options", "explanation", "import_notes")},
         "question_number": f"{parent.get('question_number')}-{index}",
@@ -212,6 +249,8 @@ def normalize_converted_item(item: Dict[str, Any], parent: Dict[str, Any], index
         "original_format": parent.get("exemplar_section") or "subjective",
         "import_notes": [],
         "needs_verification": True,
+        "_problems": problems,
+        "_raw_item": item,
     }
     sid = resolve_subtopic_id(item.get("s"), catalog) if catalog else None
     method = "llm_tag" if sid else None
@@ -249,24 +288,24 @@ def convert_subjective_questions(
     model = model_name or DEFAULT_GENERATION_MODEL
     batches = [targets[i:i + CONVERT_BATCH_SIZE] for i in range(0, len(targets), CONVERT_BATCH_SIZE)]
 
+    def call(messages: List[Dict[str, str]], count: int, action: str):
+        try:
+            resp = client.chat.completions.create(model=model, messages=messages, temperature=0.3)
+            used = model
+        except Exception:
+            resp = client.chat.completions.create(model=FALLBACK_GENERATION_MODEL, messages=messages, temperature=0.3)
+            used = FALLBACK_GENERATION_MODEL
+        log_token_usage(action=f"{action} ({chapter_name})", model_name=used, items_count=count, response_obj=resp)
+        return json_repair.repair_json(clean_json_text(resp.choices[0].message.content or ""), return_objects=True)
+
     for b, idxs in enumerate(batches, 1):
         if progress:
-            progress({"message": f"Converting numericals / long answers into app question types ({b}/{len(batches)})..."})
+            progress({"message": f"Converting numericals / long answers / derivations into app question types ({b}/{len(batches)})..."})
         batch = [questions[i] for i in idxs]
-        messages = [
-            {"role": "system", "content": CONVERSION_RULES},
-            {"role": "user", "content": build_conversion_prompt(batch, catalog, chapter_name)},
-        ]
         try:
-            try:
-                resp = client.chat.completions.create(model=model, messages=messages, temperature=0.3)
-                used = model
-            except Exception:
-                resp = client.chat.completions.create(model=FALLBACK_GENERATION_MODEL, messages=messages, temperature=0.3)
-                used = FALLBACK_GENERATION_MODEL
-            log_token_usage(action=f"Exemplar Conversion ({chapter_name})", model_name=used,
-                            items_count=len(batch), response_obj=resp)
-            parsed = json_repair.repair_json(clean_json_text(resp.choices[0].message.content or ""), return_objects=True)
+            parsed = call([{"role": "system", "content": CONVERSION_RULES},
+                           {"role": "user", "content": build_conversion_prompt(batch, catalog, chapter_name)}],
+                          len(batch), "Exemplar Conversion")
         except Exception as e:
             print(f"[Exemplar Conversion] Batch {b} failed: {e}")
             continue
@@ -288,4 +327,50 @@ def convert_subjective_questions(
                 it["conversion"] = f"subjective_{entry.get('category') or 'unknown'}"
             if items:
                 results[idxs[local]] = items
+
+    # --- One repair pass for items that reference other parts or ask for derivations ---
+    flagged = [(pi, k, it) for pi, its in results.items() for k, it in enumerate(its) if it.get("_problems")]
+    if flagged:
+        if progress:
+            progress({"message": f"Making {len(flagged)} converted item(s) self-contained..."})
+        lines = []
+        for n, (pi, _k, it) in enumerate(flagged, 1):
+            parent = questions[pi]
+            lines.append(
+                f"R{n} PROBLEMS: {'; '.join(it['_problems'])}\n"
+                f"Original question: {parent['question_text'][:1000]}\n"
+                f"Official answer: {parent.get('official_answer') or ''}\n"
+                f"Item to fix: {json.dumps(it['_raw_item'], ensure_ascii=False)[:2500]}"
+            )
+        repair_prompt = ("Rewrite each item below so it fixes the listed PROBLEMS while keeping its type, correct answer "
+                         "and explanation. Return ONLY JSON: [{\"id\":\"R1\",\"item\":{...same item schema...}}]\n\n"
+                         + "\n\n".join(lines))
+        fixed_by_n: Dict[int, Dict[str, Any]] = {}
+        try:
+            parsed = call([{"role": "system", "content": CONVERSION_RULES}, {"role": "user", "content": repair_prompt}],
+                          len(flagged), "Exemplar Conversion Repair")
+            for pos, entry in enumerate(parsed if isinstance(parsed, list) else []):
+                if isinstance(entry, dict) and isinstance(entry.get("item"), dict):
+                    m = re.search(r"(\d+)", str(entry.get("id") or ""))
+                    fixed_by_n[int(m.group(1)) if m else pos + 1] = entry["item"]
+        except Exception as e:
+            print(f"[Exemplar Conversion] Repair pass failed: {e}")
+        for n, (pi, k, it) in enumerate(flagged, 1):
+            repaired = None
+            if n in fixed_by_n:
+                repaired = normalize_converted_item(fixed_by_n[n], questions[pi], k + 1, catalog)
+                if repaired:
+                    repaired["conversion"] = it.get("conversion")
+            results[pi][k] = repaired if repaired and not repaired["_problems"] else None
+        for pi in list(results):
+            results[pi] = [it for it in results[pi] if it]
+            if not results[pi]:
+                del results[pi]
+
+    # Renumber and drop internal fields
+    for pi, its in results.items():
+        for n, it in enumerate(its, 1):
+            it["question_number"] = f"{questions[pi].get('question_number')}-{n}"
+            it.pop("_problems", None)
+            it.pop("_raw_item", None)
     return results
