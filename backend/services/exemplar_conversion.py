@@ -151,7 +151,7 @@ CROSS_REFERENCE_RE = re.compile(
     r"\b(?:same|above|previous|preceding|earlier|former|latter|said|aforementioned)\s+"
     r"(?:ball|body|bodies|particle|object|question|part|case|situation|problem|block|car|projectile|system|"
     r"stone|body|motion|train|boat|man|person|vehicle|rod|wire|values?|data|setup|scenario)\b"
-    r"|\bpart\s*\(?[a-e]\)\b|\bpart\s+[a-e]\b|\b(?:question|q\.?)\s*\d+(?:\.\d+)*\b"
+    r"|\bpart\s*\(\s*[a-e]\s*\)|\bpart\s+[a-e]\b|\bresult\s+of\s+(?:the\s+)?(?:previous|above|earlier)\b|\b(?:question|q\.?)\s*\d+(?:\.\d+)*\b"
     r"|\bas\s+(?:above|before|in\s+the\s+previous)\b|\boriginal\s+question\b|\bin\s+the\s+above\b",
     re.IGNORECASE,
 )
