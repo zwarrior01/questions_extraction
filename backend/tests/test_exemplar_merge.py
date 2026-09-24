@@ -130,3 +130,52 @@ def test_import_orchestration_fetches_next_file_only_when_needed():
     assert summary["answer_files_used"] == ["own", "next"]
     assert saved[2]["question_data"]["question_data"]["correct_answer"] == "p"
     assert all(s["session_id"] == summary["session_id"] for s in saved)
+
+
+def test_render_and_crop_figures(tmp_path):
+    import io
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (600, 800), "white")
+    ImageDraw.Draw(img).rectangle([150, 200, 450, 400], outline="black", width=5)
+    buf = io.BytesIO()
+    img.save(buf, "PDF")
+    with patch("backend.services.cropper.STATIC_DIR", str(tmp_path)), \
+         patch("backend.services.cropper.FIGURES_DIR", str(tmp_path)), \
+         patch.dict("os.environ", {"SUPABASE_URL": ""}):
+        pages = ex.render_pdf_pages(buf.getvalue(), "testfile", scale=1.0)
+        assert len(pages) == 1
+        items = [
+            {"number": "3.1", "has_figure": True, "figure_box": [250, 250, 500, 750], "page": 1},
+            {"number": "3.2", "has_figure": True, "figure_box": [1, 2, 3, 4], "page": 9},
+            {"number": "3.3", "has_figure": False},
+        ]
+        ex.crop_question_figures(items, pages)
+    assert items[0]["figure_url"].startswith("/static/figures/")
+    assert "out of range" in items[1]["figure_error"]
+    q = ex.build_staged_question({**items[0], "kind": "subjective", "text": "Explain the figure."},
+                                 a(CH3, "3.1", "ans", "sol"), {"id": "c", "name": NAME}, [])
+    assert q["figure_url"] == items[0]["figure_url"] and not q["import_notes"]
+
+
+def test_exemplar_staging_auto_verifies_without_gemini():
+    chapter = {"id": "c3", "name": NAME, "subject_id": None, "exemplar_questions": "Q3", "exemplar_answers": "A3"}
+    raws = [{"number": "3.1", "kind": "single", "text": "A vector quantity is", "options": ["speed", "velocity", "mass", "time"]},
+            {"number": "3.2", "kind": "single", "text": "Unanswered question here", "options": ["a1", "b1", "c1", "d1"]}]
+    extracted = {("Q3", "questions"): raws, ("A3", "answers"): [a(CH3, "3.1", "(b)", "Velocity has direction.")]}
+
+    class SB:
+        def table(self, _): return self
+        def select(self, *_): return self
+        def eq(self, *_): return self
+        def execute(self): return type("R", (), {"data": []})()
+
+    saved = []
+    with patch.object(ex, "get_chapter_record", return_value=chapter), \
+         patch.object(ex, "extract_from_pdf", side_effect=lambda url, kind, *x, **k: extracted[(url, kind)]), \
+         patch.object(ex, "load_chapter_catalog", return_value=[]), \
+         patch("backend.services.supabase_service.get_supabase_client", return_value=SB()), \
+         patch("backend.services.supabase_service.save_staged_question", side_effect=lambda **kw: saved.append(kw)):
+        summary = ex.import_chapter_exemplar("c3", enrich=False)
+    assert saved[0]["verified"] is True and saved[0]["verification_data"]["needs_human_review"] is False
+    assert saved[1]["verified"] is None and saved[1]["verification_data"]["needs_human_review"] is True
+    assert summary["auto_verified"] == 1 and summary["parked_for_review"] == 1

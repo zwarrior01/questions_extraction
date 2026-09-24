@@ -17,10 +17,16 @@ For a chapter row (``chapters.exemplar_questions`` / ``chapters.exemplar_answers
 4. Enrich        -> one compact Meta call per 8 questions writes the structured
                     explanation (grounded on the official answer), difficulty,
                     keywords and the subtopic key.
-5. Stage         -> rows land in staged_questions (session ``exemplar_<chapter>``),
-                    ready for the normal verify -> promote flow. Questions whose
-                    answer is missing or which need a figure are parked for human
-                    review instead of wasting verification tokens.
+   Figures       -> question pages are rendered to images and the same Gemini
+                    Flash(-Lite) call returns figure_box coordinates; the existing
+                    cropper (backend/services/cropper.py) cuts the figure out and
+                    uploads it, and the URL is stored on the question.
+5. Stage         -> rows land in staged_questions (session ``exemplar_<chapter>``).
+                    Nothing is generated except the explanation (which is written to
+                    reach the official answer), so NO Gemini verification is spent:
+                    questions passing the free local checks are staged as verified
+                    ("official key"); missing answers, failed crops, explainer
+                    disputes or local-check failures are parked for human review.
 """
 
 import hashlib
@@ -39,8 +45,11 @@ from backend.services.taxonomy_resolver import (
     question_text_for_matching, dedupe_ids,
 )
 
-EXEMPLAR_MODEL = os.getenv("EXEMPLAR_MODEL", os.getenv("VERIFIER_MODEL", "gemini-3.6-flash"))
-EXEMPLAR_PAGES_PER_CALL = int(os.getenv("EXEMPLAR_PAGES_PER_CALL", "6"))
+# Same Flash-Lite family the Extraction Wizard uses for figure_box detection.
+EXEMPLAR_MODEL = os.getenv("EXEMPLAR_MODEL", "gemini-3.5-flash-lite")
+EXEMPLAR_FALLBACK_MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash"]
+EXEMPLAR_PAGES_PER_CALL = int(os.getenv("EXEMPLAR_PAGES_PER_CALL", "4"))
+PAGE_RENDER_SCALE = float(os.getenv("EXEMPLAR_RENDER_SCALE", "2.0"))  # ~144 dpi
 EXTRACTION_CACHE_DIR = os.path.join(DATA_DIR, "exemplar_cache")
 ENRICH_BATCH_SIZE = 8
 LETTERS = "ABCDEFGH"
@@ -59,6 +68,7 @@ QUESTION_SCHEMA = {
             "options": {"type": "ARRAY", "items": {"type": "STRING"}},
             "has_figure": {"type": "BOOLEAN"},
             "figure_description": {"type": "STRING"},
+            "figure_box": {"type": "ARRAY", "items": {"type": "NUMBER"}},
             "page": {"type": "INTEGER"},
         },
         "required": ["number", "kind", "text"],
@@ -80,6 +90,7 @@ ANSWER_SCHEMA = {
 }
 
 QUESTION_PROMPT = """You are digitising pages {start}-{end} of an NCERT Exemplar QUESTIONS chapter.
+The page images are given in order; each is preceded by its label "Page N".
 Extract EVERY question that starts on these pages, in order.
 - number: exactly as printed (e.g. "3.12"). Keep sub-parts (a), (b) inside the text of the same question.
 - section: the heading it sits under (e.g. "MCQ I", "MCQ II", "Very Short Answer", "Short Answer", "Long Answer").
@@ -87,7 +98,9 @@ Extract EVERY question that starts on these pages, in order.
 - text: the full stem only (no options, no answers). Write ALL mathematics in LaTeX inside $...$.
 - options: option texts in order WITHOUT their (a)/(b) labels, LaTeX in $...$; [] for subjective.
 - has_figure: true if the question depends on a figure/graph/diagram; describe it briefly in figure_description.
-- page: absolute page number ({start}-{end}).
+- figure_box: when has_figure is true, the figure's bounding box on ITS page image as [ymin, xmin, ymax, xmax]
+  normalised to 0-1000 (box only the figure, not the question text); [] otherwise.
+- page: the "Page N" label of the image the question starts on (for figures: the page the figure is on).
 Skip chapter introductions, section headings and any answers/hints. If a question continues beyond page {end}, include the text visible here."""
 
 ANSWER_PROMPT = """You are digitising pages {start}-{end} of the NCERT Exemplar ANSWERS book. These pages may contain
@@ -122,8 +135,9 @@ def split_pdf(pdf_bytes: bytes, pages_per_part: int = EXEMPLAR_PAGES_PER_CALL) -
     return parts
 
 
-def _gemini_json(pdf_part: bytes, prompt: str, schema: Dict[str, Any], api_key: Optional[str], action: str,
+def _gemini_json(parts: Any, prompt: str, schema: Dict[str, Any], api_key: Optional[str], action: str,
                  model_name: Optional[str] = None) -> List[Dict[str, Any]]:
+    """``parts`` is PDF bytes or a list of google.genai Part/str objects."""
     import json_repair
     from google.genai import types
     from backend.services.verification_batch_service import get_gemini_client
@@ -131,9 +145,11 @@ def _gemini_json(pdf_part: bytes, prompt: str, schema: Dict[str, Any], api_key: 
 
     client = get_gemini_client(api_key)
     config = types.GenerateContentConfig(response_mime_type="application/json", response_schema=schema, temperature=0)
-    contents = [types.Part.from_bytes(data=pdf_part, mime_type="application/pdf"), prompt]
+    if isinstance(parts, (bytes, bytearray)):
+        parts = [types.Part.from_bytes(data=bytes(parts), mime_type="application/pdf")]
+    contents = list(parts) + [prompt]
     last_err: Optional[Exception] = None
-    for model in dict.fromkeys([model_name or EXEMPLAR_MODEL, "gemini-2.5-flash"]):
+    for model in dict.fromkeys([model_name or EXEMPLAR_MODEL] + EXEMPLAR_FALLBACK_MODELS):
         try:
             resp = client.models.generate_content(model=model, contents=contents, config=config)
             log_token_usage(action=action, model_name=model, items_count=1, response_obj=resp)
@@ -150,25 +166,91 @@ def _file_key(url: str) -> str:
     return extract_gdrive_id(url) or hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
 
 
+def render_pdf_pages(pdf_bytes: bytes, file_key: str, scale: float = PAGE_RENDER_SCALE) -> List[str]:
+    """Renders every PDF page to a JPEG (cached under static/uploads) and returns the paths."""
+    import pypdfium2 as pdfium
+    from backend.services.cropper import STATIC_DIR
+
+    out_dir = os.path.join(STATIC_DIR, "uploads", "exemplar", file_key)
+    os.makedirs(out_dir, exist_ok=True)
+    pdf = pdfium.PdfDocument(pdf_bytes)
+    paths = []
+    try:
+        for i in range(len(pdf)):
+            path = os.path.join(out_dir, f"page_{i + 1}.jpg")
+            if not os.path.exists(path):
+                pdf[i].render(scale=scale).to_pil().convert("RGB").save(path, "JPEG", quality=90)
+            paths.append(path)
+    finally:
+        pdf.close()
+    return paths
+
+
+def crop_question_figures(items: List[Dict[str, Any]], page_paths: List[str]) -> None:
+    """Crops figure_box regions with the existing cropper and stores figure_url on each question."""
+    from backend.services.cropper import crop_figure_from_image
+    for it in items:
+        box = it.get("figure_box") or []
+        if not it.get("has_figure") or len(box) != 4:
+            continue
+        try:
+            page = int(it.get("page") or 0)
+        except (TypeError, ValueError):
+            page = 0
+        if not 1 <= page <= len(page_paths):
+            it["figure_error"] = f"figure page {it.get('page')} out of range"
+            continue
+        try:
+            it["figure_url"] = crop_figure_from_image(page_paths[page - 1], [float(v) for v in box])
+        except Exception as e:
+            it["figure_error"] = str(e)
+
+
 def extract_from_pdf(url: str, kind: str, api_key: Optional[str] = None, model_name: Optional[str] = None,
                      progress: ProgressFn = None) -> List[Dict[str, Any]]:
-    """kind: 'questions' | 'answers'. Results are cached on disk per file."""
-    cache_path = os.path.join(EXTRACTION_CACHE_DIR, f"{_file_key(url)}_{kind}.json")
+    """
+    kind: 'questions' | 'answers'. Results (including cropped figure URLs) are cached on disk per file.
+    Questions are read from rendered page images so figure boxes map to a concrete page image;
+    answer keys are text-only and are sent as native PDF windows.
+    """
+    key = _file_key(url)
+    cache_path = os.path.join(EXTRACTION_CACHE_DIR, f"{key}_{kind}_v2.json")
     if os.path.exists(cache_path):
         with open(cache_path, "r", encoding="utf-8") as f:
             return json.load(f)
 
-    schema, template = (QUESTION_SCHEMA, QUESTION_PROMPT) if kind == "questions" else (ANSWER_SCHEMA, ANSWER_PROMPT)
-    parts = split_pdf(load_pdf_bytes(url))
+    pdf_bytes = load_pdf_bytes(url)
     items: List[Dict[str, Any]] = []
-    for i, (start, end, part) in enumerate(parts, 1):
+    if kind == "questions":
+        from google.genai import types
+        page_paths = render_pdf_pages(pdf_bytes, key)
+        windows = [(s, min(len(page_paths), s + EXEMPLAR_PAGES_PER_CALL)) for s in range(0, len(page_paths), EXEMPLAR_PAGES_PER_CALL)]
+        for i, (s0, s1) in enumerate(windows, 1):
+            start, end = s0 + 1, s1
+            if progress:
+                progress({"message": f"Reading question pages {start}-{end} ({i}/{len(windows)})..."})
+            parts: List[Any] = []
+            for n in range(start, end + 1):
+                with open(page_paths[n - 1], "rb") as f:
+                    parts += [f"Page {n}", types.Part.from_bytes(data=f.read(), mime_type="image/jpeg")]
+            for entry in _gemini_json(parts, QUESTION_PROMPT.format(start=start, end=end), QUESTION_SCHEMA,
+                                      api_key, "Exemplar Questions Extraction", model_name):
+                entry.setdefault("page", start)
+                entry["_window"] = i
+                items.append(entry)
         if progress:
-            progress({"message": f"Reading {kind} pages {start}-{end} ({i}/{len(parts)})..."})
-        for entry in _gemini_json(part, template.format(start=start, end=end), schema, api_key,
-                                  f"Exemplar {kind.title()} Extraction", model_name):
-            entry.setdefault("page", start)
-            entry["_window"] = i
-            items.append(entry)
+            progress({"message": "Cropping figures..."})
+        crop_question_figures(items, page_paths)
+    else:
+        parts_list = split_pdf(pdf_bytes)
+        for i, (start, end, part) in enumerate(parts_list, 1):
+            if progress:
+                progress({"message": f"Reading answer pages {start}-{end} ({i}/{len(parts_list)})..."})
+            for entry in _gemini_json(part, ANSWER_PROMPT.format(start=start, end=end), ANSWER_SCHEMA,
+                                      api_key, "Exemplar Answers Extraction", model_name):
+                entry.setdefault("page", start)
+                entry["_window"] = i
+                items.append(entry)
 
     os.makedirs(EXTRACTION_CACHE_DIR, exist_ok=True)
     with open(cache_path, "w", encoding="utf-8") as f:
@@ -306,8 +388,9 @@ def build_staged_question(raw: Dict[str, Any], answer: Optional[Dict[str, Any]],
 
     if not answer:
         notes.append("Official answer not found in the exemplar answer key.")
-    if raw.get("has_figure"):
-        notes.append(f"Figure required: {raw.get('figure_description') or 'attach the figure'} (page {raw.get('page')}).")
+    if raw.get("has_figure") and not raw.get("figure_url"):
+        reason = f" ({raw['figure_error']})" if raw.get("figure_error") else ""
+        notes.append(f"Figure required: {raw.get('figure_description') or 'attach the figure'} (page {raw.get('page')}){reason}.")
 
     return {
         "question_number": str(raw.get("number") or ""),
@@ -332,6 +415,9 @@ def build_staged_question(raw: Dict[str, Any], answer: Optional[Dict[str, Any]],
         "official_answer": ans_text,
         "official_solution": solution,
         "has_figure": bool(raw.get("has_figure")),
+        "figure_url": raw.get("figure_url"),
+        "media_url": raw.get("figure_url"),
+        "figure_box": raw.get("figure_box") or None,
         "figure_description": raw.get("figure_description") or "",
         "page_number": str(raw.get("page") or ""),
         "import_notes": notes,
@@ -582,23 +668,38 @@ def import_chapter_exemplar(
             q["subtopic_id"] = lexical_classify(question_text_for_matching(q), catalog)
             q["subtopic_link"] = "lexical" if q["subtopic_id"] else None
 
-    report("Staging questions for review...", 90)
-    staged, parked = 0, 0
-    for q in questions:
-        blocking = [n for n in q["import_notes"] if n.startswith(("Official answer not found", "Figure required", "Official answer '"))]
+    report("Staging questions...", 90)
+    from backend.services.question_quality import prepare_for_verification
+    from datetime import datetime
+    staged, parked, auto_verified = 0, 0, 0
+    for i, q in enumerate(questions):
+        # Extracted content + official key: no Gemini verification. Free local checks only.
+        repaired, _changes, issues = prepare_for_verification(q)
+        q = questions[i] = {**q, **repaired}
+        blocking = [n for n in q["import_notes"] if n.startswith(
+            ("Official answer not found", "Figure required", "Official answer '", "Explainer disputes"))]
+        blocking += [f"[LOCAL_CHECK] {x}" for x in issues]
+        passed = not blocking
+        remarks = (" ".join(blocking) if blocking
+                   else "Official NCERT Exemplar question and answer key; Gemini verification not required.")
         vdata = {
-            "remarks": " ".join(blocking) or None,
+            "status": "passed" if passed else "needs_review",
+            "remarks": remarks,
             "regeneration_attempts": 0,
-            "needs_human_review": bool(blocking),
-            "history": [],
+            "needs_human_review": not passed,
+            "history": [{"timestamp": datetime.utcnow().isoformat(),
+                         "status": "passed" if passed else "parked",
+                         "source": "official_exemplar_key", "remarks": remarks}],
         }
-        q["verified"] = None
+        verified = True if passed else None
+        q["verified"] = verified
         q["verification_data"] = vdata
         q["session_id"] = session_id
         save_staged_question(session_id=session_id, question_data=q, question_number=q["question_number"],
-                             page_number=q["page_number"], verified=None, verification_data=vdata, sources=sources)
+                             page_number=q["page_number"], verified=verified, verification_data=vdata, sources=sources)
         staged += 1
-        parked += int(bool(blocking))
+        parked += int(not passed)
+        auto_verified += int(passed)
 
     linked = sum(1 for q in questions if q.get("subtopic_id"))
     summary = {
@@ -613,9 +714,12 @@ def import_chapter_exemplar(
         "answers_missing": sorted(wanted - set(answers), key=lambda x: int(x) if x.isdigit() else 0),
         "answer_files_used": [r for r in ("previous", "own", "next") if r in answer_files],
         "parked_for_review": parked,
+        "auto_verified": auto_verified,
+        "figures_cropped": sum(1 for q in questions if q.get("figure_url")),
         "subtopics_linked": linked,
         "message": f"Staged {staged} exemplar question(s): {matched}/{len(wanted)} with official answers, "
-                   f"{linked} linked to subtopics, {parked} parked for human review.",
+                   f"{linked} linked to subtopics, {sum(1 for q in questions if q.get('figure_url'))} figures cropped, "
+                   f"{auto_verified} ready to promote (no Gemini verification), {parked} parked for human review.",
     }
     report(summary["message"], 100)
     return summary
