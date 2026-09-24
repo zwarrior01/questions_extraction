@@ -1933,6 +1933,7 @@ let currentSessionFilter = 'all';
 let selectedReviewQuestionIds = new Set();
 
 function sessionFilterLabel(q) {
+    if ((q.session_id || '').startsWith('exemplar_')) return `NCERT Exemplar — ${q.subject || q.session_id}`;
     const video = q.video_title || q.video_id;
     const topic = q.topic_name || q.topic_id;
     if (video && topic) return `${video} — ${topic}`;
@@ -1957,7 +1958,7 @@ function populateSessionFilterOptions(allList) {
     const sortedEntries = Array.from(groups.entries()).sort((a, b) => (b[1].latest || '').localeCompare(a[1].latest || ''));
 
     const previousValue = select.value || 'all';
-    select.innerHTML = `<option value="all">All Videos (${allList.length})</option>`;
+    select.innerHTML = `<option value="all">All Batches (${allList.length})</option>`;
     sortedEntries.forEach(([sid, g]) => {
         const opt = document.createElement('option');
         opt.value = sid;
@@ -2020,6 +2021,11 @@ function updateSelectedReviewCounts() {
     const deleteSelectedBtn = document.getElementById('delete-selected-btn');
     if (deleteSelectedBtn) {
         deleteSelectedBtn.disabled = selectedCount === 0;
+    }
+
+    const relinkBtn = document.getElementById('relink-subtopics-btn');
+    if (relinkBtn) {
+        relinkBtn.disabled = selectedCount === 0;
     }
 }
 
@@ -2113,7 +2119,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
 
     card.className = CARD_CLS;
 
-    const typeLabels = { mcq:'MCQ', tof:'True/False', mtf:'Match Following', theory:'Theory/Subjective', subjective:'Subjective' };
+    const typeLabels = { mcq:'MCQ', mcq_multi:'MCQ (Multi-correct)', tof:'True/False', mtf:'Match Following', theory:'Theory/Subjective', subjective:'Subjective' };
     const qTypeStr = (q.question_type || 'mcq').toLowerCase();
     const typeBadge = `<span class="pill pill-type pill-${qTypeStr}">${typeLabels[qTypeStr] || 'MCQ'}</span>`;
 
@@ -2202,7 +2208,8 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
     if (q.options && q.options.length > 0) {
         optionsHTML = `<div class="${OPTIONS_LIST_CLS}">`;
         q.options.forEach(opt => {
-            const isCorrect = q.answer_key && opt.label && q.answer_key.trim().toUpperCase() === opt.label.trim().toUpperCase();
+            const keyLetters = String(q.answer_key || '').toUpperCase().split(/[\s,]+/).filter(Boolean);
+            const isCorrect = Boolean(opt.label) && keyLetters.includes(String(opt.label).trim().toUpperCase());
             optionsHTML += `<div class="${OPTION_ITEM_CLS} ${isCorrect ? 'correct' : ''}">
                 <span class="${OPT_LABEL_CLS}">${opt.label || ''}</span>
                 <span class="${OPT_TEXT_CLS}">${escapeHTML(opt.text || '')}</span>
@@ -2270,6 +2277,25 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         </span>`;
     }
 
+    let taxonomyBadgeHTML = '';
+    if (!isDbCard) {
+        if (q.subtopic_name) {
+            const title = q.subtopic_topic_name ? `${q.subtopic_topic_name} › ${q.subtopic_name}` : q.subtopic_name;
+            taxonomyBadgeHTML = `<span class="pill pill-subtopic" title="${escapeHTML(title)}"><i class="fa-solid fa-diagram-project"></i> ${escapeHTML(q.subtopic_name)}</span>`;
+        } else if (q.subtopic_id) {
+            taxonomyBadgeHTML = `<span class="pill pill-subtopic" title="${escapeHTML(q.subtopic_id)}"><i class="fa-solid fa-diagram-project"></i> Subtopic linked</span>`;
+        } else {
+            taxonomyBadgeHTML = `<span class="pill pill-unlinked" title="Select and use 'Link Subtopics'"><i class="fa-solid fa-link-slash"></i> No subtopic</span>`;
+        }
+        if (q.source_kind === 'ncert_exemplar') {
+            taxonomyBadgeHTML += `<span class="pill pill-exemplar"><i class="fa-solid fa-book"></i> NCERT Exemplar</span>`;
+        }
+    }
+
+    const importNotesHTML = (!isDbCard && Array.isArray(q.import_notes) && q.import_notes.length)
+        ? `<div class="verification-alert-banner" style="margin-bottom: 12px;"><strong><i class="fa-solid fa-circle-info"></i> Import notes:</strong><ul style="margin: 4px 0 0 18px; font-size: 11px;">${q.import_notes.map(n => `<li>${escapeHTML(n)}</li>`).join('')}</ul></div>`
+        : '';
+
     const qId = q.staged_id || q.id || '';
     let checkboxHTML = '';
     if (!isDbCard) {
@@ -2287,6 +2313,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
             <div class="${BADGE_CLS}">Question ${q.question_number || (idx+1)}</div>
             ${typeBadge}
             ${verificationBadgeHTML}
+            ${taxonomyBadgeHTML}
             ${boundaryBadgeHTML}
             ${exportBadgeHTML}
         </div>
@@ -2297,6 +2324,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
 
     const bodyInnerHTML = `
         ${verificationBannerHTML}
+        ${importNotesHTML}
         <div class="${STEM_CLS}">${escapeHTML(q.question_text)}</div>
         ${figureHTML}${optionsHTML}${explanationHTML}
         ${verificationHistoryHTML}
@@ -2813,7 +2841,8 @@ async function exportFilteredQuestions(filterType) {
     try {
         const payload = {
             batch: batchName,
-            questions: targetQuestions
+            questions: targetQuestions,
+            chapter_id: document.getElementById('export-chapter-sel')?.value || null
         };
         
         const res = await fetch(API_BASE_URL + '/api/supabase/export', {
@@ -3449,7 +3478,8 @@ async function performSupabaseExport() {
     try {
         const payload = {
             batch: batchName,
-            questions: targetQuestions
+            questions: targetQuestions,
+            chapter_id: document.getElementById('export-chapter-sel')?.value || null
         };
         
         const res = await fetch(API_BASE_URL + '/api/supabase/export', {
@@ -4254,7 +4284,10 @@ function initGenerationStudio() {
     if (boardSel) boardSel.addEventListener('change', loadGenSubjects);
     if (classSel) classSel.addEventListener('change', loadGenSubjects);
     if (subjectSel) subjectSel.addEventListener('change', loadGenChapters);
-    if (chapterSel) chapterSel.addEventListener('change', loadGenTopics);
+    if (chapterSel) chapterSel.addEventListener('change', () => {
+        loadGenTopics();
+        loadGenChapterSources();
+    });
     if (topicSel) topicSel.addEventListener('change', loadGenSubtopics);
     if (subtopicSel) {
         subtopicSel.addEventListener('change', () => {
@@ -4286,6 +4319,9 @@ function initGenerationStudio() {
 
     const approveExecBtn = document.getElementById('approve-execute-blueprint-btn');
     if (approveExecBtn) approveExecBtn.addEventListener('click', handleApproveAndExecuteBlueprint);
+
+    document.getElementById('exemplar-import-btn')?.addEventListener('click', handleExemplarImport);
+    document.getElementById('exemplar-open-review-btn')?.addEventListener('click', openExemplarReview);
 
     // Initialize HITL Taxonomy Review Modal
     initTaxonomyModal();
@@ -4368,7 +4404,8 @@ async function handleStartGeneration() {
     const modelSel = document.getElementById('gen-model-sel');
 
     const chapterId = chapterSel?.value || null;
-    const subtopicId = (subtopicSel?.value && subtopicSel.value !== "") ? subtopicSel.value : (customSubtopicInput?.value ? `custom_${customSubtopicInput.value.replace(/\s+/g, '_').toLowerCase()}` : null);
+    // Only real subtopic UUIDs are sent; a typed focus is passed as subtopic_name and resolved server-side.
+    const subtopicId = (subtopicSel?.value && subtopicSel.value !== "") ? subtopicSel.value : null;
     const subtopicName = customSubtopicInput?.value || (subtopicSel?.options[subtopicSel.selectedIndex]?.text && subtopicSel.value ? subtopicSel.options[subtopicSel.selectedIndex].text : '');
     const chapterName = chapterSel?.options[chapterSel.selectedIndex]?.text && chapterSel.value ? chapterSel.options[chapterSel.selectedIndex].text : '';
     const topicName = (topicSel?.options[topicSel.selectedIndex]?.text && topicSel.value) ? topicSel.options[topicSel.selectedIndex].text : (chapterName || 'General');
@@ -4434,6 +4471,7 @@ async function handleStartGeneration() {
         difficulty_level: difficultyLevel,
         num_questions: numQuestions,
         model_name: modelName,
+        exam_target: document.getElementById('gen-exam-sel')?.value || 'mixed',
         sources: sources.length > 0 ? sources : null
     };
 
@@ -4481,6 +4519,144 @@ async function handleStartGeneration() {
         startBtn.disabled = false;
         startBtn.innerHTML = origBtnHtml;
         if (statusMsg) statusMsg.style.display = 'none';
+    }
+}
+
+// ================================================
+// CHAPTER SOURCES & NCERT EXEMPLAR IMPORT
+// ================================================
+let genChapterSources = null;
+let exemplarPollTimer = null;
+
+function sourceChip(ok, label, href) {
+    const icon = ok ? 'fa-circle-check' : 'fa-circle-minus';
+    const cls = ok ? 'source-chip ok' : 'source-chip missing';
+    const link = ok && href ? ` <a href="${escapeHtml(href)}" target="_blank" rel="noopener" title="Open source"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : '';
+    return `<span class="${cls}"><i class="fa-solid ${icon}"></i> ${label}${link}</span>`;
+}
+
+async function loadGenChapterSources() {
+    const chapterId = document.getElementById('gen-chapter-sel')?.value;
+    const body = document.getElementById('gen-chapter-sources-body');
+    const panel = document.getElementById('exemplar-import-panel');
+    genChapterSources = null;
+    if (!body) return;
+    if (!chapterId) {
+        body.innerHTML = '<p class="muted-note">Select a chapter: its NCERT textbook and exemplar links are read from the chapter record automatically &mdash; no URLs to paste.</p>';
+        if (panel) panel.style.display = 'none';
+        return;
+    }
+    body.innerHTML = '<p class="muted-note"><i class="fa-solid fa-spinner fa-spin"></i> Checking chapter sources...</p>';
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/chapters/${encodeURIComponent(chapterId)}/sources`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Failed to load chapter sources');
+        genChapterSources = data;
+        body.innerHTML = `
+            <div class="source-chip-row">
+                ${sourceChip(data.has_textbook, 'Textbook', data.textbook_url)}
+                ${sourceChip(data.has_exemplar, 'Exemplar Questions', data.exemplar_questions_url)}
+                ${sourceChip(data.has_exemplar_answers, 'Exemplar Answers', data.exemplar_answers_url)}
+            </div>
+            <div class="source-stats">
+                <span><strong>${data.topics_count}</strong> topics</span>
+                <span><strong>${data.subtopics_count}</strong> subtopics</span>
+                <span><strong>${data.textbook_chunks_count}</strong> embedded chunks</span>
+                <span><strong>${data.exemplar_staged_count}</strong> exemplar Qs staged</span>
+            </div>
+            <p class="muted-note">${data.has_textbook
+                ? 'Generation, blueprints and taxonomy extraction use this chapter\'s textbook automatically. Only the sections relevant to the requested subtopics are sent to the model.'
+                : 'No textbook link on this chapter: add <code>textbook_url</code> to the chapter row, or paste an excerpt under Extra References.'}</p>`;
+        if (panel) panel.style.display = data.has_exemplar ? 'block' : 'none';
+        const reviewBtn = document.getElementById('exemplar-open-review-btn');
+        if (reviewBtn) reviewBtn.style.display = data.exemplar_staged_count > 0 ? 'inline-flex' : 'none';
+    } catch (err) {
+        body.innerHTML = `<p class="muted-note" style="color: #EF4444;">Could not load chapter sources: ${escapeHtml(err.message)}</p>`;
+        if (panel) panel.style.display = 'none';
+    }
+}
+
+function setExemplarProgress(pct, text) {
+    const wrap = document.getElementById('exemplar-progress');
+    const bar = document.getElementById('exemplar-progress-bar');
+    const label = document.getElementById('exemplar-progress-text');
+    if (wrap) wrap.style.display = 'block';
+    if (bar && typeof pct === 'number') bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    if (label && text) label.textContent = text;
+}
+
+async function handleExemplarImport() {
+    const chapterId = document.getElementById('gen-chapter-sel')?.value;
+    if (!chapterId || !genChapterSources?.has_exemplar) {
+        showToast('Select a chapter that has exemplar links first.', 'warning');
+        return;
+    }
+    const btn = document.getElementById('exemplar-import-btn');
+    const replace = document.getElementById('exemplar-replace-chk')?.checked || false;
+    if (replace && !confirm('This deletes the previously staged exemplar questions for this chapter before re-importing. Continue?')) return;
+
+    btn.disabled = true;
+    setExemplarProgress(2, 'Starting exemplar import...');
+    try {
+        const res = await fetch(API_BASE_URL + '/api/exemplar/import', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chapter_id: chapterId,
+                replace_existing: replace,
+                meta_model: document.getElementById('gen-model-sel')?.value || null
+            })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Could not start import');
+        pollExemplarJob(data.job_id);
+    } catch (err) {
+        btn.disabled = false;
+        setExemplarProgress(0, `Import failed to start: ${err.message}`);
+        showToast('Exemplar import error: ' + err.message, 'danger');
+    }
+}
+
+function pollExemplarJob(jobId) {
+    clearTimeout(exemplarPollTimer);
+    const btn = document.getElementById('exemplar-import-btn');
+    const tick = async () => {
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/exemplar/status/${jobId}`);
+            const job = await res.json();
+            if (!res.ok) throw new Error(job.detail || 'Status unavailable');
+            setExemplarProgress(job.progress, job.message);
+            if (job.status === 'completed') {
+                btn.disabled = false;
+                showToast(job.result?.message || 'Exemplar import completed.', 'success');
+                loadGenChapterSources();
+                return;
+            }
+            if (job.status === 'failed') {
+                btn.disabled = false;
+                showToast('Exemplar import failed: ' + (job.error || 'unknown error'), 'danger');
+                return;
+            }
+            exemplarPollTimer = setTimeout(tick, 3000);
+        } catch (err) {
+            btn.disabled = false;
+            setExemplarProgress(null, `Lost track of the import: ${err.message}`);
+        }
+    };
+    tick();
+}
+
+async function openExemplarReview() {
+    const reviewNavBtn = document.querySelector('.nav-btn[data-tab="review-tab"]');
+    if (reviewNavBtn) reviewNavBtn.click();
+    await loadAllStagedQuestions('all');
+    const chapterId = document.getElementById('gen-chapter-sel')?.value || '';
+    const sessionId = 'exemplar_' + chapterId.replace(/-/g, '').slice(0, 12);
+    const select = document.getElementById('filter-session-select');
+    if (select && Array.from(select.options).some(o => o.value === sessionId)) {
+        select.value = sessionId;
+        currentSessionFilter = sessionId;
+        renderReviewQuestions(currentExtractedQuestions, 'NCERT Exemplar Import');
     }
 }
 
@@ -4568,7 +4744,7 @@ async function handleGeneratePlan() {
             if (checkRes.ok && !checkData.has_taxonomy) {
                 const proceedExtraction = confirm(
                     `No syllabus Topics or Subtopics found in database for "${topicName}".\n\n` +
-                    `Would you like Meta AI to extract the official syllabus Topics & Subtopics from your provided Textbook Source now?`
+                    `Would you like Meta AI to extract the official syllabus Topics & Subtopics from the chapter's textbook now?`
                 );
                 if (proceedExtraction) {
                     await handleExtractTaxonomy(chapterId, topicName, sources, modelName, totalQuestions);
@@ -5122,6 +5298,7 @@ async function handleApproveAndExecuteBlueprint() {
                 blueprint: blueprint,
                 sources: sources.length > 0 ? sources : null,
                 model_name: modelName,
+                exam_target: document.getElementById('gen-exam-sel')?.value || 'mixed',
                 max_chunk_size: 15
             })
         });
@@ -5283,6 +5460,8 @@ function initReviewFilterEvents() {
         submitBatchBtn.addEventListener('click', handleBatchVerificationSubmit);
     }
 
+    document.getElementById('relink-subtopics-btn')?.addEventListener('click', handleRelinkSubtopicsSubmit);
+
     const sessionFilterSelect = document.getElementById('filter-session-select');
     if (sessionFilterSelect) {
         sessionFilterSelect.addEventListener('change', () => {
@@ -5335,6 +5514,40 @@ function handleSelectAllVisibleToggle() {
     updateSelectedReviewCounts();
 }
 
+// Maps a /api/generation/staged-questions row onto the review-card shape (shared by all staged views).
+function formatStagedRow(r) {
+    const qdata = r.question_data || {};
+    return {
+        id: r.id,
+        staged_id: r.id,
+        question_number: r.question_number || qdata.question_number || '1',
+        question_text: qdata.question_text || '',
+        question_type: qdata.question_type || 'mcq',
+        options: qdata.options || [],
+        answer_key: qdata.answer_key || qdata.correct_answer || '',
+        explanation: qdata.explanation || null,
+        verified: r.verified,
+        verification_batch_id: r.verification_batch_id || null,
+        verification_data: r.verification_data || {},
+        sources: r.sources || [],
+        session_id: r.session_id,
+        video_id: r.video_id || null,
+        topic_id: r.topic_id || null,
+        video_title: r.video_title || null,
+        topic_name: r.topic_name || null,
+        subtopic_id: qdata.subtopic_id || null,
+        subtopic_name: r.subtopic_name || null,
+        subtopic_topic_name: r.subtopic_topic_name || null,
+        chapter_id: qdata.chapter_id || null,
+        subject: qdata.subject || null,
+        source_kind: qdata.source_kind || null,
+        has_figure: qdata.has_figure || false,
+        figure_url: qdata.figure_url || null,
+        import_notes: qdata.import_notes || [],
+        created_at: r.created_at
+    };
+}
+
 async function loadAllStagedQuestions(statusFilter = 'all') {
     const fetchBtn = document.getElementById('fetch-manual-queue-btn');
     const origHtml = fetchBtn ? fetchBtn.innerHTML : '';
@@ -5348,29 +5561,7 @@ async function loadAllStagedQuestions(statusFilter = 'all') {
         const data = await res.json();
         if (res.ok && data.status === 'success') {
             const rawQuestions = data.questions || [];
-            const formattedList = rawQuestions.map(r => {
-                const qdata = r.question_data || {};
-                return {
-                    id: r.id,
-                    staged_id: r.id,
-                    question_number: r.question_number || qdata.question_number || '1',
-                    question_text: qdata.question_text || '',
-                    question_type: qdata.question_type || 'mcq',
-                    options: qdata.options || [],
-                    answer_key: qdata.answer_key || qdata.correct_answer || '',
-                    explanation: qdata.explanation || null,
-                    verified: r.verified,
-                    verification_batch_id: r.verification_batch_id || null,
-                    verification_data: r.verification_data || {},
-                    sources: r.sources || [],
-                    session_id: r.session_id,
-                    video_id: r.video_id || null,
-                    topic_id: r.topic_id || null,
-                    video_title: r.video_title || null,
-                    topic_name: r.topic_name || null,
-                    created_at: r.created_at
-                };
-            });
+            const formattedList = rawQuestions.map(formatStagedRow);
 
             currentExtractedQuestions = formattedList;
             
@@ -5813,29 +6004,7 @@ async function loadManualReviewQueue(populateReviewView = false) {
         const data = await res.json();
         if (res.ok && data.status === 'success') {
             const rawQuestions = data.questions || [];
-            const formattedQueue = rawQuestions.map(r => {
-                const qdata = r.question_data || {};
-                return {
-                    id: r.id,
-                    staged_id: r.id,
-                    question_number: r.question_number || qdata.question_number || '1',
-                    question_text: qdata.question_text || '',
-                    question_type: qdata.question_type || 'mcq',
-                    options: qdata.options || [],
-                    answer_key: qdata.answer_key || qdata.correct_answer || '',
-                    explanation: qdata.explanation || null,
-                    verified: r.verified,
-                    verification_batch_id: r.verification_batch_id || null,
-                    verification_data: r.verification_data || {},
-                    sources: r.sources || [],
-                    session_id: r.session_id,
-                    video_id: r.video_id || null,
-                    topic_id: r.topic_id || null,
-                    video_title: r.video_title || null,
-                    topic_name: r.topic_name || null,
-                    created_at: r.created_at
-                };
-            });
+            const formattedQueue = rawQuestions.map(formatStagedRow);
 
             const needsReviewBadge = document.getElementById('needs-review-badge');
             if (needsReviewBadge) {
@@ -5862,18 +6031,35 @@ async function handleBatchVerificationSubmit() {
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Batch...';
 
+    // Verify only the selected unverified questions when there is a selection; otherwise all pending.
+    const selectedUnverified = Array.from(selectedReviewQuestionIds).filter(id => {
+        const q = currentExtractedQuestions.find(item => (item.staged_id || item.id) === id);
+        return q && (q.verified === null || q.verified === undefined) && !q.verification_batch_id;
+    });
+    if (selectedReviewQuestionIds.size > 0 && selectedUnverified.length === 0) {
+        showToast('None of the selected questions are pending verification.', 'info');
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        return;
+    }
+
     try {
         const res = await fetch(API_BASE_URL + '/api/generation/submit-batch', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({})
+            body: JSON.stringify(selectedUnverified.length ? { question_ids: selectedUnverified } : {})
         });
         const data = await res.json();
         if (res.ok && data.status === 'success') {
-            const count = data.question_count || 0;
-            const batchId = data.batch_id || '';
-            showToast(`Submitted ${count} questions to Gemini Batch Verifier! Batch ID: ${batchId.slice(-10)}`, 'success');
+            const count = data.submitted_count || 0;
+            const localFails = data.lint_failed_count || 0;
+            const parts = [];
+            if (count) parts.push(`${count} question(s) sent to Gemini in ${data.request_count || 1} grouped request(s)`);
+            if (localFails) parts.push(`${localFails} failed free local checks (no tokens spent) — use Bulk Auto-Fix`);
+            if (data.repaired_count) parts.push(`${data.repaired_count} auto-repaired`);
+            showToast(parts.join(' · ') || (data.message || 'Nothing pending verification.'), count || localFails ? 'success' : 'info');
             loadManualReviewQueue();
+            if (localFails) await loadAllStagedQuestions('all');
         } else {
             showToast('Batch submission: ' + (data.detail || 'No unverified questions found'), 'info');
         }
@@ -5883,6 +6069,37 @@ async function handleBatchVerificationSubmit() {
     } finally {
         btn.disabled = false;
         btn.innerHTML = origHtml;
+    }
+}
+
+async function handleRelinkSubtopicsSubmit() {
+    const ids = Array.from(selectedReviewQuestionIds);
+    if (!ids.length) {
+        showToast('Select questions to link first.', 'info');
+        return;
+    }
+    const btn = document.getElementById('relink-subtopics-btn');
+    const origHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Linking...';
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/relink-subtopics', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                question_ids: ids,
+                chapter_id: document.getElementById('gen-chapter-sel')?.value || null
+            })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Relink failed');
+        showToast(data.message, data.linked_count ? 'success' : 'warning');
+        await loadAllStagedQuestions('all');
+    } catch (err) {
+        showToast('Link subtopics error: ' + err.message, 'danger');
+    } finally {
+        btn.innerHTML = origHtml;
+        updateSelectedReviewCounts();
     }
 }
 
@@ -5905,12 +6122,14 @@ function initHeaderBatchPoller() {
             if (res.ok && data.status === 'success') {
                 const batchesCount = data.processed_batches_count || 0;
                 let totalUpdated = 0;
+                let totalTokens = 0;
                 (data.batches || []).forEach(b => {
-                    totalUpdated += (b.results_count || b.processed_questions_count || 0);
+                    totalUpdated += (b.passed || 0) + (b.failed || 0);
+                    totalTokens += (b.total_tokens || 0);
                 });
 
                 if (batchesCount > 0) {
-                    showToast(`Checked ${batchesCount} batch(es). Processed updates for ${totalUpdated} questions.`, 'success');
+                    showToast(`Checked ${batchesCount} batch(es). Applied ${totalUpdated} verdict(s)` + (totalTokens ? ` using ${totalTokens.toLocaleString()} tokens.` : '.'), 'success');
                 } else {
                     showToast('Batch status checked: All active verification batches up to date.', 'info');
                 }

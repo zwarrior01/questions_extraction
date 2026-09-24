@@ -247,21 +247,60 @@
                                 </div>
                             </div>
 
-                            <!-- Model Selector -->
-                            <div class="form-group" style="margin-bottom: 0;">
-                                <label for="gen-model-sel">Generation Model</label>
-                                <select id="gen-model-sel">
-                                    <option value="muse-spark-1.2-contributor" selected>Meta Muse Spark 1.2 Contributor [Recommended]</option>
-                                    <option value="muse-spark-1.3-contributor">Meta Muse Spark 1.3 Contributor</option>
-                                </select>
+                            <!-- Target Exam & Model -->
+                            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-exam-sel">Target Exam</label>
+                                    <select id="gen-exam-sel">
+                                        <option value="neet">NEET-UG</option>
+                                        <option value="jee_main">JEE Main</option>
+                                        <option value="jee_advanced">JEE Advanced</option>
+                                        <option value="board">CBSE Board</option>
+                                        <option value="mixed" selected>Mixed (NEET + JEE Main)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="gen-model-sel">Generation Model</label>
+                                    <select id="gen-model-sel">
+                                        <option value="muse-spark-1.2-contributor" selected>Muse Spark 1.2 [Recommended]</option>
+                                        <option value="muse-spark-1.3-contributor">Muse Spark 1.3</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Right Column: 3-Tier Source Strategy Inputs -->
+                        <!-- Right Column: Chapter Sources, Exemplar Import & Optional Extra References -->
                         <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div class="card glass-card" id="gen-chapter-sources-card">
+                                <div class="card-header" style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                    <h3><i class="fa-solid fa-book-open-reader"></i> Chapter Sources</h3>
+                                    <span class="pill" style="font-size: 10px; background: rgba(16, 185, 129, 0.15); color: #10B981;">Auto-loaded</span>
+                                </div>
+                                <div id="gen-chapter-sources-body" class="chapter-sources-body">
+                                    <p class="muted-note">Select a chapter: its NCERT textbook and exemplar links are read from the chapter record automatically &mdash; no URLs to paste.</p>
+                                </div>
+                                <div id="exemplar-import-panel" class="exemplar-panel" style="display: none;">
+                                    <div class="exemplar-panel-row">
+                                        <div>
+                                            <div class="exemplar-title"><i class="fa-solid fa-file-circle-question"></i> NCERT Exemplar Import</div>
+                                            <div class="muted-note">Extracts every question, matches the official answer key (including answers that continue in the neighbouring chapter's file), writes explanations and links subtopics.</div>
+                                        </div>
+                                    </div>
+                                    <label class="exemplar-option"><input type="checkbox" id="exemplar-replace-chk"> Replace this chapter's previously imported exemplar questions</label>
+                                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <button class="btn btn-primary btn-sm" id="exemplar-import-btn"><i class="fa-solid fa-file-import"></i> Import Exemplar Questions</button>
+                                        <button class="btn btn-outline btn-sm" id="exemplar-open-review-btn" style="display: none;"><i class="fa-solid fa-list-check"></i> Review Imported</button>
+                                    </div>
+                                    <div id="exemplar-progress" style="display: none; margin-top: 10px;">
+                                        <div class="page-progress-bar-wrap"><div class="page-progress-bar" id="exemplar-progress-bar" style="width: 0%"></div></div>
+                                        <div class="muted-note" id="exemplar-progress-text" style="margin-top: 6px;">Starting...</div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="card glass-card">
                                 <div class="card-header" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-                                    <h3><i class="fa-solid fa-layer-group"></i> 3-Tier Source References</h3>
+                                    <h3><i class="fa-solid fa-layer-group"></i> Extra References <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(optional)</span></h3>
                                     <span class="pill" style="font-size: 10px; background: rgba(99, 102, 241, 0.15); color: #818CF8;">Multi-Tier Context</span>
                                 </div>
 
@@ -273,8 +312,8 @@
                                         </label>
                                         <span style="font-size: 10px; color: var(--text-muted);">Strict factual basis</span>
                                     </div>
-                                    <input type="text" id="source-textbook-title" placeholder="Document / Chapter Title (e.g. NCERT Class 12 Physics Chapter 11)" style="margin-bottom: 6px; font-size: 12px;">
-                                    <textarea id="source-textbook-content" rows="2" placeholder="Paste key formulas, definitions, or textbook excerpts here..." style="font-size: 12px;"></textarea>
+                                    <input type="text" id="source-textbook-title" placeholder="Leave empty to use the chapter's own textbook automatically" style="margin-bottom: 6px; font-size: 12px;">
+                                    <textarea id="source-textbook-content" rows="2" placeholder="Optional: paste excerpts or a textbook URL to override the chapter textbook..." style="font-size: 12px;"></textarea>
                                 </div>
 
                                 <!-- Tier 2: Open Source QA -->
@@ -481,7 +520,7 @@
                                     <select id="export-subject-sel" disabled><option value="">Select Board & Class first</option></select>
                                 </div>
                                 <div class="form-group">
-                                    <label>Chapter</label>
+                                    <label>Chapter <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(questions are auto-linked to its subtopics)</span></label>
                                     <select id="export-chapter-sel" disabled><option value="">Select Subject first</option></select>
                                 </div>
                             </div>
@@ -980,9 +1019,9 @@
                                 <i class="fa-solid fa-hourglass-half"></i> Unverified (<span id="filter-unverified-count">0</span>)
                             </button>
                             <span style="width: 1px; height: 20px; background: var(--border-color); margin: 0 2px;"></span>
-                            <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Video/Batch:</span>
+                            <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Batch:</span>
                             <select id="filter-session-select" style="padding: 6px 10px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-size: 12px; max-width: 260px;">
-                                <option value="all">All Videos (0)</option>
+                                <option value="all">All Batches (0)</option>
                             </select>
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -998,6 +1037,9 @@
                             <button class="btn btn-primary btn-sm" id="bulk-auto-fix-btn" style="background: linear-gradient(135deg, #6366F1, #EC4899); border: none; color: white;" title="Auto-fix selected questions using Meta AI based on QA verifier critique">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Bulk Auto-Fix
                             </button>
+                            <button class="btn btn-outline btn-sm" id="relink-subtopics-btn" style="border-color: rgba(217, 70, 239, 0.45); color: #D946EF;" title="Link selected questions to the right subtopic of their chapter">
+                                <i class="fa-solid fa-diagram-project"></i> Link Subtopics
+                            </button>
                             <button class="btn btn-success btn-sm" id="promote-selected-btn" style="background: #10B981; border: none; color: white;" title="Promote selected verified questions to production questions table">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Promote Selected
                             </button>
@@ -1010,7 +1052,7 @@
                             <button class="btn btn-outline btn-sm" id="fetch-manual-queue-btn" title="Fetch all staged questions from Supabase">
                                 <i class="fa-solid fa-cloud-arrow-down"></i> Fetch All Staged Questions
                             </button>
-                            <button class="btn btn-outline btn-sm" id="submit-batch-verify-btn" style="border-color: var(--secondary); color: var(--secondary);" title="Submit pending unverified questions to Gemini Batch Verifier (applies to ALL staged questions, not just the current filter)">
+                            <button class="btn btn-outline btn-sm" id="submit-batch-verify-btn" style="border-color: var(--secondary); color: var(--secondary);" title="Verify selected unverified questions (or ALL pending ones when nothing is selected). Structural problems are caught locally first so no Gemini tokens are spent on them.">
                                 <i class="fa-solid fa-paper-plane"></i> Submit Batch Verification
                             </button>
                         </div>
