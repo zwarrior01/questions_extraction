@@ -75,7 +75,17 @@ See `Q_PROJECT_CONTEXT.md` for schemas and data-flow details.
 
 ## Question types
 
-`mcq` (single correct), `mcq_multi` (one or more correct: used for Exemplar MCQ-II, with `question_data.correct_answers`), `tof`, `mtf`, `theory`.
+The app serves `mcq` (single correct), `theory` (short typed/spoken answer), `tof` and `mtf`. Exemplar items are converted to fit them, with the official answer as ground truth:
+
+| Exemplar item | Becomes | Verification |
+|---|---|---|
+| MCQ-I | `mcq` as extracted | none (official key) |
+| MCQ-II (multiple correct) | `mcq` in NEET statement format, e.g. "(i) and (iii) only" (deterministic) | none |
+| Short conceptual answer | `theory` with a concise, speakable model answer | Gemini (grouped) |
+| Numerical | one self-contained `mcq` per computed part: official value plus 3 mistake-based distractors | Gemini (grouped) |
+| Long answer / derivation | 2-4 atomic items: `theory`, `tof`, `mtf` and an `mcq` on the final result | Gemini (grouped) |
+
+Converted items are numbered `<original>-<n>` (e.g. `3.25-1`) and keep `derived_from`.
 
 ## Tests
 

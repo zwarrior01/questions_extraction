@@ -582,6 +582,7 @@ def import_chapter_exemplar(
     chapter_id: str,
     replace_existing: bool = False,
     enrich: bool = True,
+    convert_subjective: bool = True,
     gemini_model: Optional[str] = None,
     gemini_api_key: Optional[str] = None,
     meta_model: Optional[str] = None,
@@ -658,37 +659,71 @@ def import_chapter_exemplar(
         if key in staged_numbers:
             continue
         questions.append(build_staged_question(raw, answers.get(key), chapter, sources))
+    skipped_existing = len(raw_questions) - len(questions)
 
     catalog = load_chapter_catalog(chapter_id)
-    if enrich and questions:
-        enrich_questions(questions, catalog, chapter.get("name") or "", meta_model, meta_api_key,
+
+    # --- Fit every item into the app's 4 types (mcq / theory / tof / mtf) ---
+    from backend.services.exemplar_conversion import convert_multi_correct, convert_subjective_questions
+    questions = [convert_multi_correct(q) if q["question_type"] == "mcq_multi" else q for q in questions]
+    subjective_idx = [i for i, q in enumerate(questions) if q["question_type"] == "theory"]
+    converted: Dict[int, List[Dict[str, Any]]] = {}
+    if convert_subjective and subjective_idx:
+        try:
+            sub_results = convert_subjective_questions(
+                [questions[i] for i in subjective_idx], catalog, chapter.get("name") or "",
+                meta_model, meta_api_key, progress=lambda p: report(p["message"]))
+            converted = {subjective_idx[k]: v for k, v in sub_results.items()}
+        except Exception as e:
+            print(f"[Exemplar] Subjective conversion unavailable: {e}")
+    for i in subjective_idx:
+        if i not in converted:
+            questions[i]["import_notes"].append(
+                "Not converted: this subjective exemplar item could not be turned into an mcq/theory/tof/mtf item "
+                "(numericals and long answers cannot be answered as spoken theory). Edit it or re-run the import.")
+
+    direct = [q for i, q in enumerate(questions) if i not in converted]
+    if enrich and direct:
+        enrich_questions(direct, catalog, chapter.get("name") or "", meta_model, meta_api_key,
                          progress=lambda p: report(p["message"]))
     elif catalog:
-        for q in questions:
+        for q in direct:
             q["subtopic_id"] = lexical_classify(question_text_for_matching(q), catalog)
             q["subtopic_link"] = "lexical" if q["subtopic_id"] else None
+
+    expanded: List[Dict[str, Any]] = []
+    for i, q in enumerate(questions):
+        expanded.extend(converted.get(i, [q]))
+    converted_count = sum(len(v) for v in converted.values())
+    questions = expanded
 
     report("Staging questions...", 90)
     from backend.services.question_quality import prepare_for_verification
     from datetime import datetime
-    staged, parked, auto_verified = 0, 0, 0
+    staged, parked, auto_verified, queued = 0, 0, 0, 0
     for i, q in enumerate(questions):
         # Extracted content + official key: no Gemini verification. Free local checks only.
         repaired, _changes, issues = prepare_for_verification(q)
         q = questions[i] = {**q, **repaired}
         blocking = [n for n in q["import_notes"] if n.startswith(
-            ("Official answer not found", "Figure required", "Official answer '", "Explainer disputes"))]
+            ("Official answer not found", "Figure required", "Official answer '", "Explainer disputes", "Not converted"))]
         blocking += [f"[LOCAL_CHECK] {x}" for x in issues]
-        passed = not blocking
-        remarks = (" ".join(blocking) if blocking
-                   else "Official NCERT Exemplar question and answer key; Gemini verification not required.")
+        needs_gemini = bool(q.get("needs_verification")) and not blocking
+        passed = not blocking and not needs_gemini
+        if blocking:
+            remarks = " ".join(blocking)
+        elif needs_gemini:
+            remarks = (f"Converted from exemplar {q.get('original_format') or 'subjective'} Q{q.get('derived_from')} "
+                       "(new wording/distractors): queued for compact Gemini verification.")
+        else:
+            remarks = "Official NCERT Exemplar question and answer key; Gemini verification not required."
         vdata = {
-            "status": "passed" if passed else "needs_review",
+            "status": "passed" if passed else ("pending" if needs_gemini else "needs_review"),
             "remarks": remarks,
             "regeneration_attempts": 0,
-            "needs_human_review": not passed,
+            "needs_human_review": bool(blocking),
             "history": [{"timestamp": datetime.utcnow().isoformat(),
-                         "status": "passed" if passed else "parked",
+                         "status": "passed" if passed else ("queued" if needs_gemini else "parked"),
                          "source": "official_exemplar_key", "remarks": remarks}],
         }
         verified = True if passed else None
@@ -698,8 +733,9 @@ def import_chapter_exemplar(
         save_staged_question(session_id=session_id, question_data=q, question_number=q["question_number"],
                              page_number=q["page_number"], verified=verified, verification_data=vdata, sources=sources)
         staged += 1
-        parked += int(not passed)
+        parked += int(bool(blocking))
         auto_verified += int(passed)
+        queued += int(needs_gemini)
 
     linked = sum(1 for q in questions if q.get("subtopic_id"))
     summary = {
@@ -708,18 +744,21 @@ def import_chapter_exemplar(
         "chapter_name": chapter.get("name"),
         "session_id": session_id,
         "questions_found": len(raw_questions),
-        "already_staged_skipped": len(raw_questions) - len(questions),
+        "already_staged_skipped": skipped_existing,
         "staged_count": staged,
         "answers_matched": matched,
         "answers_missing": sorted(wanted - set(answers), key=lambda x: int(x) if x.isdigit() else 0),
         "answer_files_used": [r for r in ("previous", "own", "next") if r in answer_files],
         "parked_for_review": parked,
         "auto_verified": auto_verified,
+        "converted_items": converted_count,
+        "queued_for_verification": queued,
         "figures_cropped": sum(1 for q in questions if q.get("figure_url")),
         "subtopics_linked": linked,
         "message": f"Staged {staged} exemplar question(s): {matched}/{len(wanted)} with official answers, "
                    f"{linked} linked to subtopics, {sum(1 for q in questions if q.get('figure_url'))} figures cropped, "
-                   f"{auto_verified} ready to promote (no Gemini verification), {parked} parked for human review.",
+                   f"{converted_count} items created from numericals/long answers ({queued} queued for verification), "
+                   f"{auto_verified} ready to promote, {parked} parked for human review.",
     }
     report(summary["message"], 100)
     return summary

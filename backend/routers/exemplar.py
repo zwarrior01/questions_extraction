@@ -28,6 +28,7 @@ class ExemplarImportRequest(BaseModel):
     chapter_id: str = Field(..., description="Chapter UUID (exemplar links are read from the chapters table)")
     replace_existing: bool = Field(False, description="Delete this chapter's previously staged exemplar questions first")
     enrich: bool = Field(True, description="Write explanations, difficulty, keywords and subtopic links with the Meta model")
+    convert_subjective: bool = Field(True, description="Convert numericals / long answers into mcq, theory, tof or mtf items")
     gemini_model: Optional[str] = Field(None, description="Gemini model for PDF reading (default EXEMPLAR_MODEL)")
     gemini_api_key: Optional[str] = None
     meta_model: Optional[str] = None
@@ -53,6 +54,7 @@ def _run_import(job_id: str, payload: ExemplarImportRequest) -> None:
             chapter_id=payload.chapter_id,
             replace_existing=payload.replace_existing,
             enrich=payload.enrich,
+            convert_subjective=payload.convert_subjective,
             gemini_model=payload.gemini_model,
             gemini_api_key=payload.gemini_api_key,
             meta_model=payload.meta_model,
