@@ -81,3 +81,13 @@ def test_questions_without_official_answer_are_not_sent():
     with patch("backend.services.llm_generation_service.get_meta_client") as client:
         assert conv.convert_subjective_questions([p], [], "Motion") == {}
         client.assert_not_called()
+
+
+def test_converted_items_reuse_parent_figure():
+    parent = _parent()
+    parent.update(has_figure=True, figure_url="https://x/fig.jpg", media_url="https://x/fig.jpg",
+                  figure_description="trajectory diagram", figure_box=[1, 2, 3, 4])
+    item = {"question_type": "tof", "question_text": "In the figure shown, the path is parabolic.",
+            "question_data": {"correct_answer": "True"}}
+    out = conv.normalize_converted_item(item, parent, 1, [])
+    assert out["figure_url"] == out["media_url"] == "https://x/fig.jpg" and out["has_figure"] is True

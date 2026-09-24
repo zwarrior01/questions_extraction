@@ -107,6 +107,8 @@ Classify each question (category) and convert:
 3. "long_answer" (derivations, multi-part explanations, several concepts): split into 2-4 atomic items. Use "theory" for
    single concepts (each answerable in <= 60 words), "tof" for key facts, "mtf" for quantity<->expression/unit/graph
    relations, and "mcq" for the final derived result. Together they must cover the official answer.
+If a question has a Figure, the SAME figure image is attached to every item you create, so items may say
+"in the figure shown"; keep the figure's labels/values consistent with it.
 Every correct answer MUST follow from the official answer/solution; do not add facts beyond NCERT. All maths in LaTeX $...$.
 Each item also needs: "explanation": {"summary":..,"steps":[{"title":..,"text":..}],"common_mistake":..},
 "s": subtopic key, "difficulty": 1-5 (1 recall .. 3 NEET .. 4 JEE Main .. 5 JEE Advanced), "keywords": 2-5 snake_case concepts.

@@ -955,3 +955,33 @@ async def api_relink_subtopics(payload: RelinkSubtopicsRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to relink subtopics: {e}")
+
+
+@router.post("/requeue-latex-failures")
+async def api_requeue_latex_failures():
+    """
+    LaTeX/formatting is no longer a verification failure (the app normalises it).
+    Questions previously failed ONLY for formatting are reset to unverified (their attempt is
+    refunded) so the next batch verifies them on content alone.
+    """
+    try:
+        client_sb = get_supabase_client()
+        rows = client_sb.table("staged_questions").select("id, verification_data, question_data").eq("verified", False).execute().data or []
+        reset = 0
+        for r in rows:
+            vdata = r.get("verification_data") or {}
+            tags = set(re.findall(r"\[([A-Z_]+)\]", str(vdata.get("remarks") or "")))
+            if not tags or not tags <= {"LATEX_ERROR", "LOCAL_CHECK"} or "LATEX_ERROR" not in tags:
+                continue
+            vdata.update(remarks=None, status="pending", needs_human_review=False,
+                         regeneration_attempts=max(0, int(vdata.get("regeneration_attempts") or 0) - 1))
+            qd = r.get("question_data") or {}
+            qd.update(verified=None, verification_data=vdata)
+            client_sb.table("staged_questions").update({
+                "verified": None, "verification_data": vdata, "question_data": qd, "verification_batch_id": None
+            }).eq("id", r["id"]).execute()
+            reset += 1
+        return {"status": "success", "reset_count": reset,
+                "message": f"Reset {reset} LaTeX-only failure(s) to unverified. Submit a batch to re-verify them."}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to requeue LaTeX failures: {e}")

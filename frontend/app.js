@@ -5461,6 +5461,17 @@ function initReviewFilterEvents() {
     }
 
     document.getElementById('relink-subtopics-btn')?.addEventListener('click', handleRelinkSubtopicsSubmit);
+    document.getElementById('requeue-latex-btn')?.addEventListener('click', async () => {
+        try {
+            const res = await fetch(API_BASE_URL + '/api/generation/requeue-latex-failures', { method: 'POST' });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Reset failed');
+            showToast(data.message, data.reset_count ? 'success' : 'info');
+            if (data.reset_count) await loadAllStagedQuestions('all');
+        } catch (err) {
+            showToast('Reset LaTeX failures error: ' + err.message, 'danger');
+        }
+    });
 
     const sessionFilterSelect = document.getElementById('filter-session-select');
     if (sessionFilterSelect) {

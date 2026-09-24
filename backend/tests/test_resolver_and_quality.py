@@ -82,8 +82,9 @@ def test_lint_catches_structural_defects():
     }
     _, _, issues = prepare_for_verification(q)
     joined = " ".join(issues)
-    for tag in ("[STRUCTURE]", "[POOR_DISTRACTOR]", "[ANSWER_MISMATCH]", "[LATEX_ERROR]", "[EXPLANATION]"):
+    for tag in ("[STRUCTURE]", "[POOR_DISTRACTOR]", "[ANSWER_MISMATCH]", "[EXPLANATION]"):
         assert tag in joined
+    assert "LATEX" not in joined  # formatting is normalised by the app, never blocking
 
 
 def test_tof_and_multi_correct():

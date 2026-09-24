@@ -148,3 +148,17 @@ def test_verdict_text_is_capped_to_ten_words():
     assert len(v["fix"].split()) == 10 and len(v["derived_answer"].split()) == 6
     assert vbs.format_verdict_remarks({"verified": True, "derived_answer": "A"}) == "Verified."
     assert "max 10 words" in vbs.build_verifier_system_prompt()
+
+
+def test_latex_only_failures_count_as_pass_and_figure_is_described():
+    raw = json.dumps([
+        {"id": "Q1", "ok": False, "ans": "A", "cat": ["LATEX_ERROR"], "fix": "Wrap x^2 in delimiters"},
+        {"id": "Q2", "ok": False, "ans": "C", "cat": ["LATEX_ERROR", "WRONG_ANSWER"], "fix": "Answer is C"},
+    ])
+    v = vbs.parse_group_verdicts(raw, [ID_A, ID_B])
+    assert v[ID_A]["verified"] is True
+    assert v[ID_B]["verified"] is False and v[ID_B]["categories"] == ["WRONG_ANSWER"]
+    assert "LATEX" not in vbs.build_verifier_system_prompt().split("IGNORE ALL FORMATTING")[0]
+    q = _mcq()
+    q.update(has_figure=True, figure_description="velocity-time graph")
+    assert "Figure: velocity-time graph" in vbs.render_question_for_verifier(q, "Q1")

@@ -49,6 +49,7 @@ def get_gemini_client(api_key: Optional[str] = None):
 VERIFIER_GROUP_SIZE = max(1, int(os.getenv("VERIFIER_GROUP_SIZE", "8")))
 VERIFIER_EXPLANATION_CHARS = int(os.getenv("VERIFIER_EXPLANATION_CHARS", "1200"))
 VERIFIER_MAX_FIX_WORDS = 10
+FORMATTING_CATEGORIES = {"LATEX_ERROR", "LATEX", "FORMATTING", "FORMAT", "NOTATION"}
 MAX_REGENERATION_ATTEMPTS = 2
 OPTION_LETTERS = "ABCDEFGH"
 
@@ -79,8 +80,9 @@ Set ok=false only for real defects, using these codes in "cat":
 - AMBIGUOUS_STEM: the stem cannot be answered uniquely.
 - POOR_DISTRACTOR: an option is trivially eliminable (e.g. wrong units) or duplicates another.
 - EXPLANATION: the explanation is wrong, contradicts the answer, or skips the decisive step.
-- LATEX_ERROR: maths left as raw plaintext (x^2, H2O, sin(theta) with no delimiters). $..$, $$..$$, \\(..\\), \\[..\\] are all valid.
 
+IGNORE ALL FORMATTING: LaTeX, delimiters, unicode symbols, notation style and markdown are normalised by the app; never fail or comment on them.
+If a question has a figure, you only see its description; do not fail it for missing visual details.
 Never fail a question because options/columns are not repeated in the stem (they are stored separately), for style preferences, for tof/mtf/theory not being MCQs, or because a theory answer is conceptual rather than numeric.
 "official key" means the answer came from the official NCERT key: still flag it if it is clearly wrong.
 
@@ -121,6 +123,8 @@ def render_question_for_verifier(q_data: Dict[str, Any], label: str) -> str:
     inner = q_data.get("question_data") if isinstance(q_data.get("question_data"), dict) else {}
     official = " (official key)" if q_data.get("official_answer") or q_data.get("source_kind") == "ncert_exemplar" else ""
     lines = [f"### {label} [{q_type}]", f"Stem: {_one_line(q_data.get('question_text'))}"]
+    if q_data.get("has_figure") or q_data.get("figure_url"):
+        lines.append(f"Figure: {_one_line(q_data.get('figure_description') or 'attached (not shown)', 200)}")
 
     if q_type in ("mcq", "mcq_multi"):
         options = [str(o) for o in inner.get("options") or []]
@@ -238,10 +242,15 @@ def parse_group_verdicts(raw_text: str, ids: List[str]) -> Dict[str, Dict[str, A
         cats = item.get("cat") or []
         if isinstance(cats, str):
             cats = [cats]
+        categories = [str(c).strip("[] ").upper() for c in cats if str(c).strip()]
+        passed = ok is True or str(ok).lower() == "true"
+        substantive = [c for c in categories if c not in FORMATTING_CATEGORIES]
+        if not passed and categories and not substantive:
+            passed, categories = True, []  # formatting-only complaint: the app normalises LaTeX
         verdicts[ids[idx]] = {
-            "verified": ok is True or str(ok).lower() == "true",
+            "verified": passed,
             "derived_answer": _clip_words(item.get("ans") or item.get("derived_answer") or "", 6),
-            "categories": [str(c).strip("[] ").upper() for c in cats if str(c).strip()],
+            "categories": substantive if not passed else [],
             "fix": _clip_words(item.get("fix") or item.get("remarks") or "", VERIFIER_MAX_FIX_WORDS),
         }
     return verdicts

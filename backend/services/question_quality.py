@@ -178,10 +178,7 @@ def lint_question(q: Dict[str, Any]) -> List[str]:
         if len(str(inner.get("correct_answer") or "").strip()) < 3:
             issues.append("[STRUCTURE] Subjective question has no model answer.")
 
-    for s in _iter_strings([stem, inner, q.get("explanation")]):
-        if _unbalanced_dollars(s):
-            issues.append("[LATEX_ERROR] Unbalanced $ delimiters.")
-            break
+    # LaTeX/formatting is intentionally NOT checked: the mobile app normalises it.
 
     expl = q.get("explanation")
     if isinstance(expl, dict):
