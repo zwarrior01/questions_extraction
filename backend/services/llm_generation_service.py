@@ -413,6 +413,18 @@ Therefore, for question_type 'theory':
   numeric result.
 """
 
+    type_policy_block = """
+================================================================================
+QUESTION TYPE POLICY (HOW STUDENTS ANSWER IN THE APP):
+================================================================================
+- mcq: the home of ALL numericals, calculations and multi-step application problems.
+- mtf: multi-quantity relations -- match quantities to formulas, units, graphs or computed values
+  (numerical matching is welcome here).
+- theory: ONE concept per question, answerable by typing or speaking 2-3 sentences (<= 60 words);
+  never a calculation or derivation.
+- tof: ONE conceptual statement (a fact or a common misconception); never a calculation.
+"""
+
     exam_calibration_block = """
 ================================================================================
 EXAM CALIBRATION & DIFFICULTY RUBRIC:
@@ -433,6 +445,7 @@ You will generate original, conceptually deep, and rigorous questions based on t
 {distribution_prompt_block}
 {subtopics_prompt_block}
 {subject_guidance_block}
+{type_policy_block}
 {exam_calibration_block}
 {theory_constraint_block}
 ================================================================================
@@ -1230,6 +1243,7 @@ CRITICAL BLUEPRINTING RULES:
    - Section A (Theory / Subjective conceptual explanations & core principles, no numeric derivation -- see THEORY QUESTION CONSTRAINT below): ~15-25% of total questions (`question_type`: "theory", `section_label`: "Section A", `section_index`: 0).
    - Section B (Multiple Choice single-correct application & calculations): ~55-65% of total questions (`question_type`: "mcq", `section_label`: "Section B", `section_index`: 1).
    - Section C (True/False evaluation or Match the Following synthesis): ~15-25% of total questions (`question_type`: "tof" or "mtf", `section_label`: "Section C", `section_index`: 2).
+   - Numericals go ONLY to `mcq` (or `mtf` when matching several computed values/relations). `theory` and `tof` slots test single concepts that are easy to answer in text.
 
 4. COGNITIVE DEPTH & HYBRID SYNTHESIS:
    - Allocate 10-20% of slots as cross-subtopic hybrid synthesis (`is_hybrid`: true) where two or more subtopics combine into higher-order questions.

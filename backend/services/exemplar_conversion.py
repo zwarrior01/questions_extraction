@@ -103,7 +103,10 @@ Classify each question (category) and convert:
    into each stem (restate results of earlier parts if needed). The correct option is the OFFICIAL final value
    (same units). The 3 distractors must come from specific, realistic mistakes (wrong formula, missed factor of 2,
    unit slip, sign error) and must all be different from the correct value. Never "theory" for numericals.
+   When a numerical asks for 3-4 related quantities, you MAY instead create one "mtf" matching each quantity to its
+   official value (plus mcq items for the hardest parts).
 2. "conceptual_short" (answerable in 2-3 spoken sentences): ONE "theory" item; the model answer is the official answer, condensed.
+   "theory" and "tof" items must test ONE concept and be easy to answer in text; never put calculations in them.
 3. "long_answer" (derivations, multi-part explanations, several concepts): split into 2-4 atomic items. Use "theory" for
    single concepts (each answerable in <= 60 words), "tof" for key facts, "mtf" for quantity<->expression/unit/graph
    relations, and "mcq" for the final derived result. Together they must cover the official answer.

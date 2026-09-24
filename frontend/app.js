@@ -4709,6 +4709,11 @@ async function handleGeneratePlan() {
 
     const totalQuestions = parseInt(numQInput?.value || '20', 10);
     const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
+    const autoCount = document.getElementById('gen-auto-count-chk')?.checked || false;
+    if (autoCount && !chapterId) {
+        alert('Auto count needs a chapter.');
+        return;
+    }
 
     blueprintChapterContext = { id: chapterId, name: topicName };
     blueprintTargetCount = totalQuestions;
@@ -4757,7 +4762,7 @@ async function handleGeneratePlan() {
     }
 
     // Step 2: Proceed to direct blueprint generation
-    await executePlanGeneration(chapterId, topicName, totalQuestions, sources, modelName);
+    await executePlanGeneration(chapterId, topicName, totalQuestions, sources, modelName, autoCount);
 }
 
 async function handleExtractTaxonomy(chapterId, chapterName, sources, modelName, totalQuestions) {
@@ -5018,7 +5023,7 @@ async function handleSaveTaxonomyModal() {
     }
 }
 
-async function executePlanGeneration(chapterId, chapterName, totalQuestions, sources, modelName) {
+async function executePlanGeneration(chapterId, chapterName, totalQuestions, sources, modelName, autoCount = false) {
     const planBtn = document.getElementById('start-plan-btn');
     const statusMsg = document.getElementById('gen-status-msg');
     const statusText = document.getElementById('gen-status-text');
@@ -5040,7 +5045,8 @@ async function executePlanGeneration(chapterId, chapterName, totalQuestions, sou
             body: JSON.stringify({
                 chapter_id: chapterId,
                 chapter_name: chapterName,
-                total_questions: totalQuestions,
+                total_questions: autoCount ? null : totalQuestions,
+                auto_count: autoCount,
                 sources: sources && sources.length > 0 ? sources : null,
                 model_name: modelName
             })
@@ -5049,6 +5055,11 @@ async function executePlanGeneration(chapterId, chapterName, totalQuestions, sou
         const data = await res.json();
         if (res.ok && data.status === 'success') {
             currentBlueprint = data.blueprint || [];
+            if (autoCount) {
+                blueprintTargetCount = data.total_questions || 0;
+                showToast(data.message, 'info');
+                if (!currentBlueprint.length) return;
+            }
             initialGeneratedBlueprint = JSON.parse(JSON.stringify(currentBlueprint));
             showToast(`Generated blueprint with ${currentBlueprint.length} quota slots totaling ${data.total_questions} questions!`, 'success');
 

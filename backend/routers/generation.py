@@ -69,10 +69,12 @@ class GenerateQuestionsRequest(BaseModel):
 class PlanGenerationRequest(BaseModel):
     chapter_id: Optional[str] = Field(None, description="Target chapter UUID")
     chapter_name: Optional[str] = Field("", description="Main chapter or topic name")
-    total_questions: Optional[int] = Field(20, ge=1, le=200, description="Total target questions across blueprint")
+    total_questions: Optional[int] = Field(20, ge=1, le=500, description="Total target questions across blueprint")
     sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
     model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
+    auto_count: bool = Field(False, description="Ignore total_questions: generate only what is missing per subtopic/type after counting existing (incl. exemplar) questions")
+    target_per_subtopic: Optional[Dict[str, int]] = Field(None, description="Auto mode target per subtopic, e.g. {'mcq':5,'theory':1,'tof':1,'mtf':1}")
 
 class ExecutePlanRequest(BaseModel):
     session_id: Optional[str] = Field(None, description="Staging session ID")
@@ -222,6 +224,32 @@ async def api_generate_curriculum_plan(payload: PlanGenerationRequest):
     """
     if not payload.chapter_id and not payload.chapter_name:
         raise HTTPException(status_code=400, detail="Either chapter_id or chapter_name must be provided.")
+
+    if payload.auto_count:
+        if not payload.chapter_id:
+            raise HTTPException(status_code=400, detail="Auto count needs a chapter.")
+        from backend.services.coverage_service import get_chapter_coverage, blueprint_from_gaps
+        from backend.services.taxonomy_resolver import load_chapter_catalog
+        try:
+            coverage = get_chapter_coverage(payload.chapter_id, payload.target_per_subtopic)
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Could not compute chapter coverage: {e}")
+        if not coverage["subtopics_count"]:
+            raise HTTPException(status_code=400, detail="This chapter has no topics/subtopics yet. Extract the taxonomy first.")
+        blueprint = blueprint_from_gaps(coverage["gaps"], load_chapter_catalog(payload.chapter_id))
+        total = sum(s["count"] for s in blueprint)
+        return {
+            "status": "success",
+            "message": (f"Existing questions (incl. exemplar) cover part of the chapter; {total} more needed "
+                        f"({', '.join(f'{v} {k}' for k, v in coverage['to_generate_by_type'].items() if v)})."
+                        if total else "This chapter already meets the coverage target. Nothing to generate."),
+            "chapter_name": payload.chapter_name,
+            "chapter_id": payload.chapter_id,
+            "total_questions": total,
+            "slots_count": len(blueprint),
+            "blueprint": blueprint,
+            "coverage": coverage,
+        }
 
     available_subtopics = None
     if payload.chapter_id:
@@ -985,3 +1013,13 @@ async def api_requeue_latex_failures():
                 "message": f"Reset {reset} LaTeX-only failure(s) to unverified. Submit a batch to re-verify them."}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to requeue LaTeX failures: {e}")
+
+
+@router.get("/coverage/{chapter_id}")
+async def api_chapter_coverage(chapter_id: str):
+    """Existing questions per subtopic/type (incl. exemplar) and what still needs generating."""
+    from backend.services.coverage_service import get_chapter_coverage
+    try:
+        return {"status": "success", **get_chapter_coverage(chapter_id)}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Could not compute coverage: {e}")
