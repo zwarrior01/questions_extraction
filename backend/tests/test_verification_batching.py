@@ -139,3 +139,12 @@ def test_legacy_single_question_output_still_parses():
     items = [{"custom_id": ID_A, "response": {"candidates": [{"content": {"parts": [{"text": legacy_text}]}}]}}]
     stats = vbs.process_batch_output(sb, batch, {"question_ids": [ID_A]}, items)
     assert stats["failed"] == 1
+
+
+def test_verdict_text_is_capped_to_ten_words():
+    raw = json.dumps([{"id": "Q1", "ok": False, "ans": "the answer is definitely option B here",
+                       "cat": ["WRONG_ANSWER"], "fix": " ".join(["word"] * 30)}])
+    v = vbs.parse_group_verdicts(raw, [ID_A])[ID_A]
+    assert len(v["fix"].split()) == 10 and len(v["derived_answer"].split()) == 6
+    assert vbs.format_verdict_remarks({"verified": True, "derived_answer": "A"}) == "Verified."
+    assert "max 10 words" in vbs.build_verifier_system_prompt()

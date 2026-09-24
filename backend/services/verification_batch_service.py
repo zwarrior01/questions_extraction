@@ -48,6 +48,7 @@ def get_gemini_client(api_key: Optional[str] = None):
 
 VERIFIER_GROUP_SIZE = max(1, int(os.getenv("VERIFIER_GROUP_SIZE", "8")))
 VERIFIER_EXPLANATION_CHARS = int(os.getenv("VERIFIER_EXPLANATION_CHARS", "1200"))
+VERIFIER_MAX_FIX_WORDS = 10
 MAX_REGENERATION_ATTEMPTS = 2
 OPTION_LETTERS = "ABCDEFGH"
 
@@ -83,8 +84,8 @@ Set ok=false only for real defects, using these codes in "cat":
 Never fail a question because options/columns are not repeated in the stem (they are stored separately), for style preferences, for tof/mtf/theory not being MCQs, or because a theory answer is conceptual rather than numeric.
 "official key" means the answer came from the official NCERT key: still flag it if it is clearly wrong.
 
-Return a JSON array with one object per question, in the given order:
-{"id": "<question id>", "ok": true|false, "ans": "<your answer: letter(s), True/False, match code, or <=12 words>", "cat": [<codes, empty if ok>], "fix": "<empty if ok, else <=40 words of specific, actionable correction>"}"""
+Be terse. Return a JSON array with one object per question, in the given order:
+{"id": "<question id>", "ok": true|false, "ans": "<your answer, max 5 words>", "cat": [<codes, empty if ok>], "fix": "<empty if ok, else max 10 words, e.g. 'Correct answer is C, not B'>"}"""
 
 
 def clean_json_response(text: str) -> str:
@@ -156,6 +157,11 @@ def build_verifier_generation_config() -> Dict[str, Any]:
         "responseMimeType": "application/json",
         "responseSchema": VERDICT_RESPONSE_SCHEMA,
     }
+    # Optional hard ceiling on output tokens per grouped request (thinking tokens count
+    # toward it on some models, so it is off by default to avoid truncated verdicts).
+    max_out = os.getenv("VERIFIER_MAX_OUTPUT_TOKENS", "").strip()
+    if max_out.isdigit():
+        config["maxOutputTokens"] = int(max_out)
     level = os.getenv("VERIFIER_THINKING_LEVEL", "").strip()
     budget = os.getenv("VERIFIER_THINKING_BUDGET", "").strip()
     if level:
@@ -234,21 +240,26 @@ def parse_group_verdicts(raw_text: str, ids: List[str]) -> Dict[str, Dict[str, A
             cats = [cats]
         verdicts[ids[idx]] = {
             "verified": ok is True or str(ok).lower() == "true",
-            "derived_answer": str(item.get("ans") or item.get("derived_answer") or ""),
+            "derived_answer": _clip_words(item.get("ans") or item.get("derived_answer") or "", 6),
             "categories": [str(c).strip("[] ").upper() for c in cats if str(c).strip()],
-            "fix": str(item.get("fix") or item.get("remarks") or "").strip(),
+            "fix": _clip_words(item.get("fix") or item.get("remarks") or "", VERIFIER_MAX_FIX_WORDS),
         }
     return verdicts
 
 
+def _clip_words(text: Any, limit: int) -> str:
+    """Hard cap on verifier text in case the model ignores the word limit."""
+    words = str(text or "").split()
+    return " ".join(words[:limit]) + ("..." if len(words) > limit else "")
+
+
 def format_verdict_remarks(verdict: Dict[str, Any]) -> str:
     if verdict.get("verified"):
-        ans = verdict.get("derived_answer")
-        return f"Verified: independent solution agrees{f' ({ans})' if ans else ''}."
+        return "Verified."
     tags = " ".join(f"[{c}]" for c in verdict.get("categories") or []) or "[UNSPECIFIED]"
-    fix = verdict.get("fix") or "Verifier rejected the question without details."
+    fix = verdict.get("fix") or "Rejected."
     ans = verdict.get("derived_answer")
-    return f"{tags} {fix}" + (f" (Verifier's answer: {ans})" if ans else "")
+    return f"{tags} {fix}" + (f" (Ans: {ans})" if ans else "")
 
 
 def _default_vdata() -> Dict[str, Any]:
