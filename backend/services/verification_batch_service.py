@@ -1234,6 +1234,10 @@ def promote_verified_questions(
             is_simulation_only = bool(outer.get("is_simulation_only") or r.get("is_simulation_only") or False)
 
             # Step c: Build production insert row from normalized+escaped local variables
+            # Provenance travels with the production row because the staged row is deleted after promotion.
+            vdata = {**vdata, "source_session_id": r.get("session_id"),
+                     "source_question_number": r.get("question_number"),
+                     "promoted_at": datetime.utcnow().isoformat()}
             prod_row = {
                 "question_text": escaped_q_text,
                 "question_type": raw_q_type,
@@ -1262,13 +1266,14 @@ def promote_verified_questions(
             production_id = ins_res.data[0].get("id")
             _link_question_subtopics(client_sb, production_id, [subtopic_id] + secondary_ids)
 
-            # Step e: ONLY on success, update staged_questions row with promotion status
-            vdata["promoted_to_production"] = True
-            vdata["promoted_at"] = datetime.utcnow().isoformat()
-
-            client_sb.table("staged_questions").update({
-                "verification_data": vdata
-            }).eq("id", staged_id).execute()
+            # Step e: ONLY on success, remove the row from staging (it now lives in `questions`).
+            try:
+                client_sb.table("staged_questions").delete().eq("id", staged_id).execute()
+            except Exception as del_err:
+                # Keep a promoted marker so a failed delete can never cause a double promotion.
+                print(f"[Promotion Engine] Promoted {staged_id} but could not delete staged row: {del_err}")
+                vdata["promoted_to_production"] = True
+                client_sb.table("staged_questions").update({"verification_data": vdata}).eq("id", staged_id).execute()
 
             promoted_records.append({
                 "id": staged_id,

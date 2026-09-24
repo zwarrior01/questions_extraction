@@ -653,6 +653,13 @@ def import_chapter_exemplar(
     sources += [{"type": "open_source_qa", "title": "NCERT Exemplar Answers", "url": u} for u in answer_urls_used]
 
     staged_numbers = {number_key(r.get("question_number"), prefix) for r in existing}
+    # Promoted questions are deleted from staging; skip them too (provenance kept in production).
+    try:
+        promoted = client_sb.table("questions").select("verification_data").eq("batch", session_id).execute().data or []
+        staged_numbers |= {number_key((p.get("verification_data") or {}).get("source_question_number"), prefix)
+                           for p in promoted if (p.get("verification_data") or {}).get("source_question_number")}
+    except Exception as e:
+        print(f"[Exemplar] Could not read promoted exemplar questions (duplicates possible): {e}")
     questions = []
     for raw in raw_questions:
         key = number_key(raw.get("number"), prefix)
