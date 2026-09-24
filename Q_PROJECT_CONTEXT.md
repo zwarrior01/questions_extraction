@@ -480,20 +480,19 @@ The codebase currently assumes source material is a static document or page-base
 
 ---
 
-### B. Batch Verification State Machine Gotchas (`backend/services/verification_batch_service.py`)
+### B. Batch Verification State Machine (current behaviour)
 
-1. **Metadata Loss on Verification Pass**:
-   - In `poll_and_process_batches()` (lines 370–375), when a question passes verification (`is_verified == True`), `vdata` is completely overwritten:
-     ```python
-     vdata = {
-         "status": "passed",
-         "derived_answer": derived_ans,
-         "remarks": remarks
-     }
-     ```
-   - **Gotcha**: This overwrites and discards pre-existing `history`, `regeneration_attempts`, and `needs_human_review` flags recorded during previous failed attempts.
-2. **Conflation of Failures vs. Regeneration Attempts**:
-   - `attempts = int(vdata.get("regeneration_attempts", 0))` is incremented inside `poll_and_process_batches()` every time verification returns `verified: false`.
-   - As a result, the counter actually tracks **verification failures**, rather than the number of times Meta AI was invoked to regenerate the question. When this reaches `2`, the row is locked with `needs_human_review = True`.
-3. **Attempt Cap Locking**:
-   - Once a question has `needs_human_review = True` and `regeneration_attempts >= 2`, automated retry endpoints (`process_corrections`, `human_correct_questions`, `auto_fix_bulk`) permanently skip the question until a human reviewer explicitly approves or edits it via `PUT /api/generation/staged-questions/{staged_id}`.
+1. **Local gate before Gemini**: `submit_verification_batch()` runs `question_quality.prepare_for_verification()` on every pending row. Mechanical issues are repaired in place; structural defects mark the row failed with `[LOCAL_CHECK]` remarks without spending tokens.
+2. **Grouped requests**: rows are packed `VERIFIER_GROUP_SIZE` per request (`key` = `g0`, `g1`, ...). The group → ordered staged-id mapping is stored in `staged_sessions.session_data.groups` (`format: "grouped_v2"`). Legacy one-question batches (`custom_id` = staged id) are still parsed.
+3. **Verdicts**: schema-constrained JSON `[{id, ok, ans, cat, fix}]`. Missing verdicts release the lock (`verification_batch_id = NULL`) so the question is retried rather than failed.
+4. **History preserved on pass**: `apply_verification_result()` keeps `history` and `regeneration_attempts` when a question passes (previously wiped).
+5. **Attempt cap**: each failure (local or Gemini) increments `regeneration_attempts`; at 2 the row is parked with `needs_human_review = True`. Automated fix endpoints skip parked rows until a human approves/edits them.
+6. **Promotion**: invalid or fake subtopic ids are re-resolved against the question's `chapter_id` taxonomy; `question_subtopics` is filled with the primary and secondary subtopics; exemplar rows are promoted with `is_ai_generated = false`.
+
+### C. Subtopic linking
+
+All pipelines tag questions with short catalog keys (`S1`, `S2`, ...) instead of UUIDs; `taxonomy_resolver.resolve_subtopic_id()` maps keys, UUIDs, truncated UUIDs and (fuzzy) names back to real ids. Unresolvable values stay `NULL` (surfaced as "No subtopic" in Review, fixable with *Link Subtopics*); they are never defaulted to the chapter's first subtopic.
+
+### D. NCERT Exemplar answers across chapter files
+
+Answer PDFs are split arbitrarily between chapters. Each answer entry is tagged with the chapter heading in force when printed; entries before a file's first heading inherit the previous file's last heading. Prefixed numbers (`3.12`) decide membership directly. Neighbouring chapters' answer files are fetched only when answers are still missing, and all Gemini PDF extractions are cached per file under `backend/data/exemplar_cache/`.
