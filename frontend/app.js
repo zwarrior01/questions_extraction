@@ -5466,6 +5466,8 @@ function initReviewFilterEvents() {
         promoteAllBtn.addEventListener('click', handlePromoteAllVerifiedSubmit);
     }
 
+    document.getElementById('reconcile-staging-btn')?.addEventListener('click', handleReconcileStaging);
+
     const submitBatchBtn = document.getElementById('submit-batch-verify-btn');
     if (submitBatchBtn) {
         submitBatchBtn.addEventListener('click', handleBatchVerificationSubmit);
@@ -5947,6 +5949,51 @@ async function handlePromoteAllVerifiedSubmit() {
     } catch (err) {
         console.error('Promote all error:', err);
         showToast('Error promoting questions: ' + err.message, 'danger');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
+    }
+}
+
+async function handleReconcileStaging() {
+    const btn = document.getElementById('reconcile-staging-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    const call = async (apply) => {
+        const res = await fetch(API_BASE_URL + '/api/generation/reconcile-staging', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ apply })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Unknown error');
+        return data;
+    };
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+    }
+    try {
+        const preview = await call(false);
+        const c = preview.before.counts || {};
+        if (!c.in_production && !c.eligible_to_promote) {
+            alert(preview.report + '\n\nNothing to delete or promote.');
+            return;
+        }
+        if (!confirm(preview.report + '\n\nDelete the rows already in the questions table and promote the verified ones that are missing? Other rows stay in staging.')) {
+            return;
+        }
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Cleaning up...';
+        const result = await call(true);
+        alert(result.report);
+        showToast(`Removed ${result.deleted_already_in_production} duplicate(s), promoted ${result.promotion.promoted} question(s).`, 'success');
+        selectedReviewQuestionIds.clear();
+        await loadAllStagedQuestions('all');
+        if (typeof loadDbQuestions === 'function') loadDbQuestions();
+    } catch (err) {
+        console.error('Reconcile staging error:', err);
+        showToast('Staging clean-up failed: ' + err.message, 'danger');
     } finally {
         if (btn) {
             btn.disabled = false;

@@ -601,6 +601,26 @@ async def api_promote_to_production(payload: Optional[PromoteQuestionsRequest] =
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to promote questions: {str(e)}")
 
+class ReconcileStagingRequest(BaseModel):
+    apply: bool = Field(False, description="False = report only. True = delete rows already in production and promote the eligible rest.")
+
+
+@router.post("/reconcile-staging")
+async def api_reconcile_staging(payload: Optional[ReconcileStagingRequest] = None):
+    """
+    Cross-checks every staged question against the production `questions` table. With apply=True,
+    deletes staged rows confirmed to be in production, promotes verified ones that are not, and
+    re-checks staging afterwards. Unverified/failed/needs-review rows are left in staging.
+    """
+    from backend.services.staging_reconcile import reconcile_staging, format_report
+    try:
+        result = reconcile_staging(apply=bool(payload and payload.apply))
+        return {"status": "success", "report": format_report(result), **result}
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to reconcile staging: {str(e)}")
+
 # ==============================================================================
 # 3. HUMAN REVIEW ENDPOINT (FOR FLUTTERFLOW FRONTEND UI)
 # ==============================================================================
