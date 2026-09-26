@@ -149,7 +149,10 @@ def _gemini_json(parts: Any, prompt: str, schema: Dict[str, Any], api_key: Optio
         parts = [types.Part.from_bytes(data=bytes(parts), mime_type="application/pdf")]
     contents = list(parts) + [prompt]
     last_err: Optional[Exception] = None
-    for model in dict.fromkeys([model_name or EXEMPLAR_MODEL] + EXEMPLAR_FALLBACK_MODELS):
+    from backend.services.model_registry import get_task_model, get_task_fallback
+    chosen = get_task_model("exemplar_read", model_name)
+    chain = [chosen, get_task_fallback("exemplar_read")] + EXEMPLAR_FALLBACK_MODELS
+    for model in dict.fromkeys(m for m in chain if m):
         try:
             resp = client.models.generate_content(model=model, contents=contents, config=config)
             log_token_usage(action=action, model_name=model, items_count=1, response_obj=resp)

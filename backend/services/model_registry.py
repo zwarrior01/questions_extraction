@@ -1,0 +1,150 @@
+"""
+Central model registry: which model runs each kind of work.
+
+Before this, model names were hard-coded per function and repeated in ~8 UI
+dropdowns. Now every task (generation, verification, extraction, ...) has one
+entry here with a default and a fallback; the Settings page edits them and the
+choice is persisted to ``model_settings.json`` (gitignored), so switching models
+before a run is one click and applies everywhere that task is used.
+
+Resolution order for a task's model: explicit per-request value -> saved
+setting -> environment override (``<TASK>_MODEL``) -> built-in default.
+"""
+
+import json
+import os
+import threading
+from typing import Any, Dict, List, Optional
+
+_BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SETTINGS_PATH = os.getenv("MODEL_SETTINGS_PATH", os.path.join(_BACKEND_DIR, "model_settings.json"))
+_lock = threading.Lock()
+
+# Models offered in the UI per provider. Free-text model ids are still accepted, so a new
+# provider release does not need a code change.
+CATALOG: Dict[str, List[Dict[str, str]]] = {
+    "meta": [
+        {"id": "muse-spark-1.2-contributor", "label": "Muse Spark 1.2", "note": "Prompt caching (cheapest on repeat chapters)"},
+        {"id": "muse-spark-1.3-contributor", "label": "Muse Spark 1.3", "note": "Newer, no prompt caching"},
+    ],
+    "gemini": [
+        {"id": "gemini-3.6-flash", "label": "Gemini 3.6 Flash", "note": "Strong reasoning, batch verification"},
+        {"id": "gemini-3.5-flash-lite", "label": "Gemini 3.5 Flash-Lite", "note": "Fast, cheap vision"},
+        {"id": "gemini-2.5-flash", "label": "Gemini 2.5 Flash", "note": ""},
+        {"id": "gemini-2.5-flash-lite", "label": "Gemini 2.5 Flash-Lite", "note": ""},
+        {"id": "gemini-2.0-flash-lite", "label": "Gemini 2.0 Flash-Lite", "note": "Legacy"},
+    ],
+    "deepseek": [
+        {"id": "deepseek-v4-pro", "label": "DeepSeek V4 Pro", "note": ""},
+        {"id": "deepseek-v4-flash", "label": "DeepSeek V4 Flash", "note": ""},
+    ],
+}
+
+# task -> provider, default, fallback, what it is used for (shown in Settings).
+TASKS: Dict[str, Dict[str, Any]] = {
+    "generation": {"label": "Question generation", "group": "Create", "provider": "meta",
+                   "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                   "help": "Writes new questions from the chapter textbook (Generate, Blueprint, YouTube)."},
+    "planning": {"label": "Blueprint planning", "group": "Create", "provider": "meta",
+                 "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                 "help": "Plans the topic x type x difficulty matrix before a large run."},
+    "taxonomy": {"label": "Topic & subtopic extraction", "group": "Create", "provider": "meta",
+                 "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                 "help": "Builds a chapter's topic/subtopic tree from its textbook."},
+    "exemplar_convert": {"label": "Exemplar conversion & explanations", "group": "Create", "provider": "meta",
+                         "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                         "help": "Turns exemplar items into app types and writes explanations to the official answer."},
+    "autofix": {"label": "Auto-fix", "group": "Review", "provider": "meta",
+                "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                "help": "Repairs questions that failed verification."},
+    "classification": {"label": "Subtopic linking", "group": "Review", "provider": "meta",
+                       "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                       "help": "Links questions to the right subtopic when lexical matching is unsure."},
+    "verification": {"label": "Verification (independent solver)", "group": "Review", "provider": "gemini",
+                     "default": "gemini-3.6-flash", "fallback": "", "env": "VERIFIER_MODEL",
+                     "help": "Solves each question cold and checks the key. Uses the Gemini Batch API."},
+    "extraction": {"label": "Paper extraction (Wizard)", "group": "Extract", "provider": "gemini",
+                   "default": "gemini-3.5-flash-lite", "fallback": "gemini-2.5-flash-lite",
+                   "help": "Reads scanned exam pages and answer keys."},
+    "exemplar_read": {"label": "Exemplar PDF reading", "group": "Extract", "provider": "gemini",
+                      "default": "gemini-3.5-flash-lite", "fallback": "gemini-2.5-flash-lite", "env": "EXEMPLAR_MODEL",
+                      "help": "Reads NCERT Exemplar pages and figure boxes."},
+    "video": {"label": "Video topic detection", "group": "Sources", "provider": "meta",
+              "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+              "help": "Finds topic boundaries in lecture transcripts."},
+}
+
+
+def _read() -> Dict[str, Any]:
+    try:
+        with open(SETTINGS_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def _env_override(task: str) -> str:
+    spec = TASKS.get(task, {})
+    name = spec.get("env") or f"{task.upper()}_MODEL"
+    return (os.getenv(name) or "").strip()
+
+
+def get_task_model(task: str, explicit: Optional[str] = None) -> str:
+    """Model to use for ``task``. A non-empty ``explicit`` value (per-request choice) always wins."""
+    if explicit and str(explicit).strip() and str(explicit).strip().lower() not in ("auto", "default"):
+        return str(explicit).strip()
+    saved = (_read().get("tasks") or {}).get(task) or {}
+    return saved.get("model") or _env_override(task) or TASKS.get(task, {}).get("default", "")
+
+
+def get_task_fallback(task: str) -> str:
+    saved = (_read().get("tasks") or {}).get(task) or {}
+    if "fallback" in saved:
+        return saved.get("fallback") or ""
+    return TASKS.get(task, {}).get("fallback", "")
+
+
+def get_settings() -> Dict[str, Any]:
+    """Everything the Settings page needs: catalog, tasks with their effective models."""
+    tasks = []
+    for key, spec in TASKS.items():
+        tasks.append({
+            "task": key, "label": spec["label"], "group": spec["group"], "provider": spec["provider"],
+            "help": spec["help"], "default": spec["default"],
+            "model": get_task_model(key), "fallback": get_task_fallback(key),
+        })
+    return {"catalog": CATALOG, "tasks": tasks}
+
+
+def update_settings(changes: Dict[str, Dict[str, str]]) -> Dict[str, Any]:
+    """Persist ``{task: {"model": ..., "fallback": ...}}``. Unknown tasks are rejected."""
+    unknown = [t for t in changes if t not in TASKS]
+    if unknown:
+        raise ValueError(f"Unknown task(s): {', '.join(unknown)}")
+    with _lock:
+        data = _read()
+        saved = data.setdefault("tasks", {})
+        for task, vals in changes.items():
+            entry = saved.setdefault(task, {})
+            for field in ("model", "fallback"):
+                if field in (vals or {}):
+                    val = str(vals[field] or "").strip()
+                    if field == "model" and not val:
+                        entry.pop("model", None)  # empty model => back to default
+                    else:
+                        entry[field] = val
+        tmp = SETTINGS_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2)
+        os.replace(tmp, SETTINGS_PATH)
+    return get_settings()
+
+
+def reset_settings() -> Dict[str, Any]:
+    with _lock:
+        try:
+            os.remove(SETTINGS_PATH)
+        except FileNotFoundError:
+            pass
+    return get_settings()

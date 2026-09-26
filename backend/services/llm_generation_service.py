@@ -12,6 +12,8 @@ env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 load_dotenv(env_path)
 
 from backend.services.token_logger import log_token_usage
+from backend.services.model_registry import get_task_model, get_task_fallback
+from backend.services.item_writing import difficulty_directive, rigor_issues, rigor_upgrade_enabled, build_upgrade_prompt
 
 # Supported Meta / Muse Models
 # 1.2-contributor is the default (not 1.3): verified against the real provider API that
@@ -19,6 +21,7 @@ from backend.services.token_logger import log_token_usage
 # calls) while 1.3-contributor does not (cached_tokens stayed 0 across every repeat-prefix
 # test). Matches the frontend's own model dropdown default ("Recommended"). Any caller that
 # omits model_name now gets the caching benefit instead of silently getting none.
+# Built-in defaults; the effective model per task comes from model_registry (Settings -> Models).
 DEFAULT_GENERATION_MODEL = "muse-spark-1.2-contributor"
 FALLBACK_GENERATION_MODEL = "muse-spark-1.3-contributor"
 
@@ -435,9 +438,12 @@ Target exam profiles (the user prompt names the target):
 - jee_advanced: JEE Advanced. Non-routine multi-concept problems; subtle traps; deeper reasoning (~3-4 minutes); distractors from genuine conceptual errors, never from arithmetic noise.
 - board: CBSE board. NCERT-language definitions, laws, reasoning and direct application.
 - mixed: blend NEET and JEE Main styles.
-difficulty_level rubric: 1 = direct recall; 2 = single-step application; 3 = NEET standard;
-4 = JEE Main multi-step; 5 = JEE Advanced multi-concept. The assigned difficulty_level MUST match the item.
+difficulty_level follows the RIGOR LADDER below; the declared level MUST match the item's real depth.
 """
+
+    from backend.services.item_writing import item_writing_blocks, anchor_example_json
+    item_writing = item_writing_blocks()
+    anchor_json = anchor_example_json()
 
     return f"""You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
 
@@ -447,6 +453,7 @@ You will generate original, conceptually deep, and rigorous questions based on t
 {subject_guidance_block}
 {type_policy_block}
 {exam_calibration_block}
+{item_writing}
 {theory_constraint_block}
 ================================================================================
 CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
@@ -545,50 +552,8 @@ OUTPUT FORMAT (STRICT JSON ARRAY ONLY):
 ================================================================================
 Return ONLY a valid JSON array of question objects. Do not include markdown code blocks, backticks, or commentary.
 
-Example MCQ Schema:
-[
-  {{
-    "question_text": "A light ray enters a denser medium... what is the critical angle \\( \\theta_c \\)?",
-    "question_type": "mcq",
-    "subtopic_id": "S1",
-    "section_label": "Section B",
-    "section_index": 1,
-    "question_data": {{
-      "options": [
-        "\\( \\sin^{{-1}}(n_2 / n_1) \\)",
-        "\\( \\sin^{{-1}}(n_1 / n_2) \\)",
-        "\\( \\cos^{{-1}}(n_2 / n_1) \\)",
-        "\\( \\tan^{{-1}}(n_2 / n_1) \\)"
-      ],
-      "correct_answer": "\\( \\sin^{{-1}}(n_2 / n_1) \\)"
-    }},
-    "correct_answer": "A",
-    "explanation": {{
-      "summary": "Applying Snell's Law at the boundary gives the critical angle when the angle of refraction is 90 degrees.",
-      "definition": "Total internal reflection occurs when angle of incidence exceeds the critical angle.",
-      "steps": [
-        {{
-          "step_number": 1,
-          "title": "Apply Snell's Law",
-          "text": "By Snell's Law, \\( n_1 \\sin(\\theta_c) = n_2 \\sin(90^\\circ) \\)."
-        }},
-        {{
-          "step_number": 2,
-          "title": "Solve for Critical Angle",
-          "text": "Since \\( \\sin(90^\\circ) = 1 \\), we have \\( \\sin(\\theta_c) = \\frac{{n_2}}{{n_1}} \\implies \\theta_c = \\sin^{{-1}}\\left(\\frac{{n_2}}{{n_1}}\\right) \\)."
-        }}
-      ],
-      "common_mistake": "Inverting the refractive indices (using n1/n2 instead of n2/n1) which is invalid since the argument of arcsin cannot exceed 1."
-    }},
-    "required_keywords": [
-      "snell_law",
-      "critical_angle",
-      "total_internal_reflection",
-      "refractive_index"
-    ],
-    "difficulty_level": 3
-  }}
-]
+Example (a genuine L3 item; shows structure AND the depth expected):
+{anchor_json}
 """
 
 
@@ -599,6 +564,41 @@ def clean_json_text(text: str) -> str:
         text = re.sub(r"^```(?:json)?\n?", "", text, flags=re.IGNORECASE)
         text = re.sub(r"\n?```$", "", text)
     return text.strip()
+
+
+def _chat_with_fallback(client, messages, model_name: Optional[str], label: str, temperature: float = 0.7,
+                        task: str = "generation"):
+    """One chat completion on the task's model, retrying once on the task's fallback. Returns (response, model_used)."""
+    model_name = get_task_model(task, model_name)
+    try:
+        return client.chat.completions.create(model=model_name, messages=messages, temperature=temperature), model_name
+    except Exception as e:
+        fallback = get_task_fallback(task)
+        if not fallback or fallback == model_name:
+            raise
+        print(f"[{label}] Primary model '{model_name}' failed: {e}. Trying fallback '{fallback}'...")
+        return client.chat.completions.create(model=fallback, messages=messages, temperature=temperature), fallback
+
+
+def _parse_question_items(raw_text: str) -> List[Dict[str, Any]]:
+    """Parse a model's JSON array (or {"questions": [...]}) of question objects, repairing if needed."""
+    import json_repair
+    cleaned = clean_json_text(raw_text)
+    parsed = None
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        try:
+            parsed = json_repair.repair_json(cleaned, return_objects=True)
+        except Exception as e:
+            print(f"[LLM Generation] JSON repair failed: {e}")
+    if isinstance(parsed, list):
+        return [q for q in parsed if isinstance(q, dict)]
+    if isinstance(parsed, dict):
+        if isinstance(parsed.get("questions"), list):
+            return [q for q in parsed["questions"] if isinstance(q, dict)]
+        return [parsed]
+    return []
 
 
 def generate_questions(
@@ -616,14 +616,16 @@ def generate_questions(
     section_label: Optional[str] = None,
     section_index: Optional[int] = None,
     distribution_targets: Optional[List[Dict[str, Any]]] = None,
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     api_key: Optional[str] = None,
     session_id: Optional[str] = None,
     auto_stage_supabase: bool = False,
     prebuilt_system_prompt: Optional[str] = None,
     chunk_reference: Optional[Dict[str, Any]] = None,
     is_simulation_only: bool = False,
-    exam_target: Optional[str] = None
+    exam_target: Optional[str] = None,
+    use_bank_context: bool = True,
+    rigor_upgrade: Optional[bool] = None
 ) -> List[Dict[str, Any]]:
     """
     Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
@@ -642,6 +644,7 @@ def generate_questions(
 
     Returns a list of structured question dictionaries ready for verification and staging.
     """
+    model_name = get_task_model("generation", model_name)
     import json_repair
 
     client = get_meta_client(api_key)
@@ -767,7 +770,7 @@ def generate_questions(
             "\nIMPORTANT REQUIREMENTS:",
             "1. You MUST generate the exact count and question_type specified for each item in the distribution breakdown.",
             "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
-            "3. Dynamically assign realistic, varied `difficulty_level` (1 to 5) for each question according to its cognitive depth.",
+            "3. Each target's difficulty is a contract: every item meets the RIGOR LADDER level of its target (never easier).",
             "4. Provide required_keywords array (2-6 micro-concepts).",
             "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
         ]
@@ -789,7 +792,7 @@ def generate_questions(
             "\nIMPORTANT REQUIREMENTS:",
             "1. You MUST dynamically set `question_type` ('theory', 'mcq', 'tof', or 'mtf'), `section_label`, and `section_index` for EACH question JSON object.",
             "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
-            "3. Dynamically assign realistic, varied `difficulty_level` (1 to 5) for each question according to its cognitive depth.",
+            f"3. {difficulty_directive(difficulty_level)}",
             "4. Provide required_keywords array (2-6 micro-concepts).",
             "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
         ]
@@ -812,13 +815,24 @@ def generate_questions(
             "\nIMPORTANT REQUIREMENTS:",
             f"1. Set section_label = '{target_sec_label}' and section_index = {target_sec_idx} for each question.",
             "2. Ensure question_data is strictly structured according to the question_type blueprint.",
-            "3. Dynamically assign realistic, varied `difficulty_level` (1 to 5) for each question according to its cognitive depth.",
+            f"3. {difficulty_directive(difficulty_level)}",
             "4. Provide required_keywords array (2-6 micro-concepts).",
             "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
         ]
 
     if available_subtopics:
         user_prompt_lines.append("6. Set subtopic_id to the matching short KEY (e.g. \"S3\") from the SUBTOPICS list in the system prompt.")
+    user_prompt_lines.append("7. Start every question object with its `design` block; use a different archetype for consecutive items.")
+
+    # Real exemplar items as difficulty/style anchors + concepts already in the bank (anti-repetition).
+    if chapter_id and use_bank_context:
+        from backend.services.item_writing import style_anchor_block
+        from backend.services.bank_context import get_bank_context
+        focus = [subtopic_name] + [str(dt.get("subtopic") or dt.get("subtopic_name") or "") for dt in distribution_targets or []]
+        anchors, covered = get_bank_context(chapter_id, [f for f in focus if f], question_type)
+        block = style_anchor_block(anchors, covered)
+        if block:
+            user_prompt_lines.append(block)
 
     exam_key = str(exam_target or "mixed").strip().lower()
     user_prompt_lines.insert(1, f"- Target Exam: {exam_key} (follow the EXAM CALIBRATION profile for '{exam_key}')")
@@ -842,23 +856,7 @@ def generate_questions(
 
     print(f"[LLM Generation] Calling Meta API model '{model_name}' for {num_questions} {question_type} questions...")
 
-    # Attempt primary model with fallback
-    response = None
-    used_model = model_name
-    try:
-        response = client.chat.completions.create(
-            model=model_name,
-            messages=messages,
-            temperature=0.7
-        )
-    except Exception as e:
-        print(f"[LLM Generation] Primary model '{model_name}' failed: {e}. Trying fallback '{FALLBACK_GENERATION_MODEL}'...")
-        used_model = FALLBACK_GENERATION_MODEL
-        response = client.chat.completions.create(
-            model=FALLBACK_GENERATION_MODEL,
-            messages=messages,
-            temperature=0.7
-        )
+    response, used_model = _chat_with_fallback(client, messages, model_name, "LLM Generation")
 
     # Log token usage
     log_token_usage(
@@ -869,25 +867,31 @@ def generate_questions(
     )
 
     raw_text = response.choices[0].message.content or ""
-    cleaned = clean_json_text(raw_text)
+    raw_list = _parse_question_items(raw_text)
 
-    parsed = None
-    try:
-        parsed = json.loads(cleaned)
-    except Exception:
+    # Zero-token rigor gate: only items that are recall-level / give-away get ONE rewrite round.
+    # The follow-up reuses the same conversation, so the system prompt + sources are a cached prefix.
+    if rigor_upgrade is None:
+        rigor_upgrade = rigor_upgrade_enabled()
+    failing = [{"idx": i, "item": it, "issues": rigor_issues(it, difficulty_level if not distribution_targets else None)}
+               for i, it in enumerate(raw_list)]
+    failing = [f for f in failing if f["issues"]]
+    if failing and rigor_upgrade:
+        print(f"[LLM Generation] Rigor gate: rewriting {len(failing)}/{len(raw_list)} item(s).")
         try:
-            parsed = json_repair.repair_json(cleaned, return_objects=True)
+            up_messages = messages + [
+                {"role": "assistant", "content": raw_text},
+                {"role": "user", "content": build_upgrade_prompt(failing)},
+            ]
+            up_resp, up_model = _chat_with_fallback(client, up_messages, used_model, "Rigor Upgrade")
+            log_token_usage(action=f"Rigor Upgrade ({topic_name or 'STEM'})", model_name=up_model,
+                            items_count=len(failing), response_obj=up_resp)
+            rewrites = _parse_question_items(up_resp.choices[0].message.content or "")
+            for f, new_item in zip(failing, rewrites):
+                if new_item.get("question_text"):
+                    raw_list[f["idx"]] = new_item
         except Exception as e:
-            print(f"[LLM Generation] JSON repair failed: {e}")
-
-    raw_list = []
-    if isinstance(parsed, list):
-        raw_list = [q for q in parsed if isinstance(q, dict)]
-    elif isinstance(parsed, dict):
-        if "questions" in parsed and isinstance(parsed["questions"], list):
-            raw_list = [q for q in parsed["questions"] if isinstance(q, dict)]
-        else:
-            raw_list = [parsed]
+            print(f"[LLM Generation] Rigor upgrade skipped: {e}")
 
     # Build expanded fallback slot list if distribution_targets is provided
     expanded_slot_fallbacks = []
@@ -1120,6 +1124,8 @@ def generate_questions(
             "answer_key": c_ans,
             "explanation": expl_obj,
             "required_keywords": req_kw,
+            "design": item.get("design") if isinstance(item.get("design"), dict) else None,
+            "quality_flags": rigor_issues(item, difficulty_level if not distribution_targets else None),
             "subtopic_id": final_subtopic_id,
             "secondary_subtopic_ids": secondary_subtopic_ids,
             "subtopic_link": subtopic_link_method,
@@ -1366,13 +1372,14 @@ def generate_curriculum_blueprint(
     chapter_id: Optional[str] = None,
     available_subtopics: Optional[List[Dict[str, Any]]] = None,
     direct_sources: Optional[List[Dict[str, Any]]] = None,
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     api_key: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
     Generates a balanced curriculum blueprint matrix distributing total_questions across topics, subtopics,
     question types, sections, and difficulties using Meta's Model API.
     """
+    model_name = get_task_model("planning", model_name)
     import json_repair
     from backend.services.chapter_sources import build_chapter_sources
     from backend.services.taxonomy_resolver import catalog_from_available_subtopics, resolve_subtopic_id
@@ -1419,22 +1426,7 @@ def generate_curriculum_blueprint(
 
     print(f"[Curriculum Planner] Calling Meta model '{model_name}' for blueprint of {total_questions} questions on '{chapter_name}'...")
 
-    response = None
-    used_model = model_name
-    try:
-        response = client.chat.completions.create(
-            model=model_name,
-            messages=messages,
-            temperature=0.7
-        )
-    except Exception as e:
-        print(f"[Curriculum Planner] Primary model failed: {e}. Fallback to '{FALLBACK_GENERATION_MODEL}'...")
-        used_model = FALLBACK_GENERATION_MODEL
-        response = client.chat.completions.create(
-            model=FALLBACK_GENERATION_MODEL,
-            messages=messages,
-            temperature=0.7
-        )
+    response, used_model = _chat_with_fallback(client, messages, model_name, "Curriculum Planner", temperature=0.7, task="planning")
 
     log_token_usage(
         action=f"Curriculum Blueprinting ({chapter_name})",
@@ -1570,7 +1562,7 @@ def execute_curriculum_blueprint(
     chapter_id: Optional[str] = None,
     chapter_name: str = "",
     direct_sources: Optional[List[Dict[str, Any]]] = None,
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     api_key: Optional[str] = None,
     max_chunk_size: int = 15,
     exam_target: Optional[str] = None
@@ -1580,6 +1572,7 @@ def execute_curriculum_blueprint(
     (<= max_chunk_size questions per API call) sorted by question_type and topic, drastically reducing
     API calls while preserving exact syllabus distribution targets.
     """
+    model_name = get_task_model("generation", model_name)
     import uuid
     session_id = session_id or f"blueprint_session_{uuid.uuid4().hex[:10]}"
     all_generated = []
@@ -1753,7 +1746,7 @@ Return ONLY a valid JSON array of topic objects adhering to this schema:
 def extract_chapter_taxonomy(
     chapter_name: str,
     direct_sources: Optional[List[Dict[str, Any]]] = None,
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     api_key: Optional[str] = None,
     chapter_id: Optional[str] = None
 ) -> List[Dict[str, Any]]:
@@ -1762,6 +1755,7 @@ def extract_chapter_taxonomy(
     When chapter_id is given, the chapter's own textbook PDF is used automatically and its numbered
     section headings are passed as a skeleton so no part of the chapter is left without subtopics.
     """
+    model_name = get_task_model("taxonomy", model_name)
     import json_repair
     from backend.services.chapter_sources import build_chapter_sources, split_into_sections
 
@@ -1809,22 +1803,7 @@ Requirements:
     ]
 
     print(f"[Taxonomy Extractor] Calling Meta model '{model_name}' to extract taxonomy for '{chapter_name}'...")
-    response = None
-    used_model = model_name
-    try:
-        response = client.chat.completions.create(
-            model=model_name,
-            messages=messages,
-            temperature=0.4
-        )
-    except Exception as e:
-        print(f"[Taxonomy Extractor] Primary model failed: {e}. Fallback to '{FALLBACK_GENERATION_MODEL}'...")
-        used_model = FALLBACK_GENERATION_MODEL
-        response = client.chat.completions.create(
-            model=FALLBACK_GENERATION_MODEL,
-            messages=messages,
-            temperature=0.4
-        )
+    response, used_model = _chat_with_fallback(client, messages, model_name, "Taxonomy Extractor", temperature=0.4, task="taxonomy")
 
     log_token_usage(
         action=f"Taxonomy Extraction ({chapter_name})",
@@ -1898,13 +1877,14 @@ Requirements:
 
 def auto_fix_questions_bulk(
     question_ids: List[str],
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     api_key: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
     Auto-fixes a list of failed staged questions using Meta AI based on Gemini QA verifier critique.
     Refines question_text and question_data, enforces Universal Field Isolation, and updates Supabase.
     """
+    model_name = get_task_model("autofix", model_name)
     import json_repair
     from datetime import datetime
     from backend.services.supabase_service import get_supabase_client
@@ -1975,22 +1955,7 @@ Please fix the question to resolve EVERY point of the critique completely while 
                 {"role": "user", "content": user_prompt}
             ]
 
-            response = None
-            used_model = model_name
-            try:
-                response = meta_client.chat.completions.create(
-                    model=model_name,
-                    messages=messages,
-                    temperature=0.3
-                )
-            except Exception as e:
-                print(f"[Bulk Auto-Fix] Primary model failed: {e}. Fallback to '{FALLBACK_GENERATION_MODEL}'...")
-                used_model = FALLBACK_GENERATION_MODEL
-                response = meta_client.chat.completions.create(
-                    model=FALLBACK_GENERATION_MODEL,
-                    messages=messages,
-                    temperature=0.3
-                )
+            response, used_model = _chat_with_fallback(meta_client, messages, model_name, "Bulk Auto-Fix", temperature=0.3, task="autofix")
 
             log_token_usage(
                 action=f"Bulk Auto-Fix Question ({q_id})",

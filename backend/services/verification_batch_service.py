@@ -15,6 +15,7 @@ from backend.services.supabase_service import get_supabase_client, add_extra_esc
 from backend.services.llm_generation_service import generate_questions, DEFAULT_GENERATION_MODEL
 
 DEFAULT_VERIFIER_MODEL = os.getenv("VERIFIER_MODEL", "gemini-3.6-flash")
+from backend.services.model_registry import get_task_model  # noqa: E402
 
 def get_gemini_client(api_key: Optional[str] = None):
     """Initializes and returns the Google GenAI client."""
@@ -632,7 +633,7 @@ def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, An
 def correct_single_staged_question(
     row: Dict[str, Any],
     fix_prompt: Optional[str] = None,
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     meta_api_key: Optional[str] = None,
     is_human_initiated: bool = False
 ) -> Optional[Dict[str, Any]]:
@@ -680,7 +681,7 @@ def correct_single_staged_question(
             num_questions=1,
             question_type=q_type,
             difficulty_level=diff_level,
-            model_name=model_name,
+            model_name=get_task_model("autofix", model_name),
             api_key=meta_api_key,
             chapter_id=q_data.get("chapter_id"),
             exam_target=q_data.get("exam_target")
@@ -730,7 +731,7 @@ def correct_single_staged_question(
 
 
 def process_corrections(
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     meta_api_key: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
@@ -783,7 +784,7 @@ def process_corrections(
 def human_correct_questions(
     question_ids: List[str],
     fix_prompt: Optional[str] = None,
-    model_name: str = DEFAULT_GENERATION_MODEL,
+    model_name: Optional[str] = None,
     meta_api_key: Optional[str] = None
 ) -> Dict[str, Any]:
     """

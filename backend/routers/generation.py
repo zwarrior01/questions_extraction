@@ -42,7 +42,7 @@ class ExtractTaxonomyRequest(BaseModel):
     chapter_id: Optional[str] = Field(None, description="Target chapter UUID")
     chapter_name: Optional[str] = Field("", description="Main chapter name")
     sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references (esp. Textbook)")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
+    model_name: Optional[str] = Field(None, description="Meta model string (default: Settings -> Models)")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
 class SaveTaxonomyRequest(BaseModel):
@@ -62,7 +62,7 @@ class GenerateQuestionsRequest(BaseModel):
     session_id: Optional[str] = Field(None, description="Staging session ID; generated automatically if omitted")
     sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
     distribution_targets: Optional[List[Dict[str, Any]]] = Field(None, description="Grouped targets for multi-subtopic/type distribution")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
+    model_name: Optional[str] = Field(None, description="Meta model string (default: Settings -> Models)")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
     exam_target: Optional[str] = Field("mixed", description="neet | jee_main | jee_advanced | board | mixed")
 
@@ -71,7 +71,7 @@ class PlanGenerationRequest(BaseModel):
     chapter_name: Optional[str] = Field("", description="Main chapter or topic name")
     total_questions: Optional[int] = Field(20, ge=1, le=500, description="Total target questions across blueprint")
     sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
+    model_name: Optional[str] = Field(None, description="Meta model string (default: Settings -> Models)")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
     auto_count: bool = Field(False, description="Ignore total_questions: generate only what is missing per subtopic/type after counting existing (incl. exemplar) questions")
     target_per_subtopic: Optional[Dict[str, int]] = Field(None, description="Auto mode target per subtopic, e.g. {'mcq':5,'theory':1,'tof':1,'mtf':1}")
@@ -82,31 +82,31 @@ class ExecutePlanRequest(BaseModel):
     chapter_name: Optional[str] = Field("", description="Main chapter name")
     blueprint: List[Dict[str, Any]] = Field(..., description="List of blueprint slot allocations")
     sources: Optional[List[Dict[str, Any]]] = Field(None, description="3-Tier source references")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string")
+    model_name: Optional[str] = Field(None, description="Meta model string (default: Settings -> Models)")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
     max_chunk_size: Optional[int] = Field(15, ge=1, le=25, description="Maximum question chunk size per LLM call")
     exam_target: Optional[str] = Field("mixed", description="neet | jee_main | jee_advanced | board | mixed")
 
 class SubmitBatchRequest(BaseModel):
-    model_name: Optional[str] = Field(DEFAULT_VERIFIER_MODEL, description="Gemini verifier model")
+    model_name: Optional[str] = Field(None, description="Gemini verifier model (default: Settings -> Models -> Verification)")
     api_key: Optional[str] = Field(None, description="Optional Gemini API key override")
     question_ids: Optional[List[str]] = Field(None, description="Limit submission to these staged question UUIDs")
     session_id: Optional[str] = Field(None, description="Limit submission to one staging session")
     group_size: Optional[int] = Field(None, ge=1, le=20, description="Questions per Gemini request (default VERIFIER_GROUP_SIZE)")
 
 class ProcessCorrectionsRequest(BaseModel):
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for corrections")
+    model_name: Optional[str] = Field(None, description="Meta model string for corrections (default: Settings -> Models)")
     meta_api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
 class HumanCorrectRequest(BaseModel):
     question_ids: List[str] = Field(..., description="List of staged question UUIDs to correct and resend")
     fix_prompt: Optional[str] = Field(None, description="Optional human fix prompt/guidance")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for corrections")
+    model_name: Optional[str] = Field(None, description="Meta model string for corrections (default: Settings -> Models)")
     meta_api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
 class AutoFixBulkRequest(BaseModel):
     question_ids: List[str] = Field(..., description="List of staged question UUIDs to auto-fix")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta model string for auto-fix")
+    model_name: Optional[str] = Field(None, description="Meta model string for auto-fix (default: Settings -> Models)")
     api_key: Optional[str] = Field(None, description="Optional Meta API key override")
 
 class PromoteQuestionsRequest(BaseModel):
@@ -196,7 +196,7 @@ async def api_generate_questions(payload: GenerateQuestionsRequest):
             section_label=payload.section_label,
             section_index=payload.section_index,
             distribution_targets=payload.distribution_targets,
-            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            model_name=payload.model_name,
             api_key=payload.api_key,
             session_id=session_id,
             auto_stage_supabase=True
@@ -282,7 +282,7 @@ async def api_generate_curriculum_plan(payload: PlanGenerationRequest):
             chapter_id=payload.chapter_id,
             available_subtopics=available_subtopics,
             direct_sources=payload.sources,
-            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            model_name=payload.model_name,
             api_key=payload.api_key
         )
 
@@ -324,7 +324,7 @@ async def api_execute_curriculum_plan(payload: ExecutePlanRequest, background_ta
             chapter_id=payload.chapter_id,
             chapter_name=payload.chapter_name or "",
             direct_sources=payload.sources,
-            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            model_name=payload.model_name,
             api_key=payload.api_key,
             max_chunk_size=payload.max_chunk_size or 15,
             exam_target=payload.exam_target
@@ -411,7 +411,7 @@ async def api_extract_chapter_taxonomy(payload: ExtractTaxonomyRequest):
         topics = extract_chapter_taxonomy(
             chapter_name=payload.chapter_name or "General STEM",
             direct_sources=payload.sources,
-            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            model_name=payload.model_name,
             api_key=payload.api_key,
             chapter_id=payload.chapter_id
         )
@@ -473,7 +473,8 @@ async def api_submit_verification_batch(payload: Optional[SubmitBatchRequest] = 
     Submits all pending, unverified staged questions to Google GenAI Batch API for 50% cost-saving
     verification. Sets verification_batch_id locks in Supabase and starts polling state.
     """
-    model_name = payload.model_name if payload and payload.model_name else DEFAULT_VERIFIER_MODEL
+    from backend.services.model_registry import get_task_model
+    model_name = get_task_model("verification", payload.model_name if payload else None)
     api_key = payload.api_key if payload else None
 
     try:
@@ -520,7 +521,8 @@ async def api_process_corrections(payload: Optional[ProcessCorrectionsRequest] =
     Finds failed questions (verified=False and needs_human_review=False), injects the verifier's
     critique as strict correction constraints, and triggers Meta's Model API to re-generate fixed versions.
     """
-    model_name = payload.model_name if payload and payload.model_name else DEFAULT_GENERATION_MODEL
+    from backend.services.model_registry import get_task_model
+    model_name = get_task_model("autofix", payload.model_name if payload else None)
     meta_api_key = payload.meta_api_key if payload else None
 
     try:
@@ -549,7 +551,7 @@ async def api_human_correct_questions(payload: HumanCorrectRequest):
         result = human_correct_questions(
             question_ids=payload.question_ids,
             fix_prompt=payload.fix_prompt,
-            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            model_name=payload.model_name,
             meta_api_key=payload.meta_api_key
         )
         return result
@@ -570,7 +572,7 @@ async def api_auto_fix_bulk(payload: AutoFixBulkRequest):
     try:
         fixed = auto_fix_questions_bulk(
             question_ids=payload.question_ids,
-            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            model_name=payload.model_name,
             api_key=payload.api_key
         )
         return {

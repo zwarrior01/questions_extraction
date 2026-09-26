@@ -276,8 +276,9 @@ def convert_subjective_questions(
     """
     import json_repair
     from backend.services.llm_generation_service import (
-        get_meta_client, DEFAULT_GENERATION_MODEL, FALLBACK_GENERATION_MODEL, clean_json_text,
+        get_meta_client, clean_json_text,
     )
+    from backend.services.model_registry import get_task_model, get_task_fallback
     from backend.services.token_logger import log_token_usage
 
     results: Dict[int, List[Dict[str, Any]]] = {}
@@ -285,7 +286,8 @@ def convert_subjective_questions(
     if not targets:
         return results
     client = get_meta_client(api_key)
-    model = model_name or DEFAULT_GENERATION_MODEL
+    model = get_task_model("exemplar_convert", model_name)
+    fallback = get_task_fallback("exemplar_convert") or model
     batches = [targets[i:i + CONVERT_BATCH_SIZE] for i in range(0, len(targets), CONVERT_BATCH_SIZE)]
 
     def call(messages: List[Dict[str, str]], count: int, action: str):
@@ -293,8 +295,8 @@ def convert_subjective_questions(
             resp = client.chat.completions.create(model=model, messages=messages, temperature=0.3)
             used = model
         except Exception:
-            resp = client.chat.completions.create(model=FALLBACK_GENERATION_MODEL, messages=messages, temperature=0.3)
-            used = FALLBACK_GENERATION_MODEL
+            resp = client.chat.completions.create(model=fallback, messages=messages, temperature=0.3)
+            used = fallback
         log_token_usage(action=f"{action} ({chapter_name})", model_name=used, items_count=count, response_obj=resp)
         return json_repair.repair_json(clean_json_text(resp.choices[0].message.content or ""), return_objects=True)
 

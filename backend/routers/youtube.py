@@ -61,14 +61,14 @@ class GenerateQuestionsFromReviewItemRequest(BaseModel):
     item_id: str = Field(..., description="Review queue item UUID in subtopic_match_candidates")
     textbook_url: Optional[str] = Field(None, description="Optional textbook / NCERT source URL or reference text")
     num_questions: Optional[int] = Field(5, ge=1, le=20, description="Total questions to generate")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta LLM model for generation")
+    model_name: Optional[str] = Field(None, description="Meta LLM model for generation (default: Settings -> Models)")
     approve_first: Optional[bool] = Field(True, description="Automatically approve the review queue item if pending")
 
 class BatchGenerateQuestionsRequest(BaseModel):
     item_ids: List[str] = Field(..., description="List of review queue item UUIDs to generate questions for")
     textbook_url: Optional[str] = Field(None, description="Shared textbook / NCERT source URL or reference")
     total_questions: Optional[int] = Field(100, ge=1, le=500, description="Total questions to distribute across selected topics")
-    model_name: Optional[str] = Field(DEFAULT_GENERATION_MODEL, description="Meta LLM model for generation")
+    model_name: Optional[str] = Field(None, description="Meta LLM model for generation (default: Settings -> Models)")
 
 class YouTubeTranscriptRequest(BaseModel):
     url_or_id: str
@@ -500,7 +500,7 @@ async def api_generate_questions_from_review_item(payload: GenerateQuestionsFrom
             question_type="mixed",
             difficulty_level=3,
             distribution_targets=distribution_targets,
-            model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+            model_name=payload.model_name,
             session_id=session_id,
             auto_stage_supabase=True
         )
@@ -862,7 +862,7 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
                     question_type="mixed",
                     difficulty_level=3,
                     distribution_targets=distribution_targets,
-                    model_name=payload.model_name or DEFAULT_GENERATION_MODEL,
+                    model_name=payload.model_name,
                     session_id=session_id,
                     auto_stage_supabase=True,
                     prebuilt_system_prompt=shared_context_by_video[youtube_video_id],

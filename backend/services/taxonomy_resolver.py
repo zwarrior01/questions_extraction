@@ -284,12 +284,14 @@ def classify_questions(
         try:
             import json_repair
             from backend.services.llm_generation_service import (
-                get_meta_client, DEFAULT_GENERATION_MODEL, FALLBACK_GENERATION_MODEL, clean_json_text,
+                get_meta_client, clean_json_text,
             )
+            from backend.services.model_registry import get_task_model, get_task_fallback
             from backend.services.token_logger import log_token_usage
 
             client = get_meta_client(api_key)
-            model = model_name or DEFAULT_GENERATION_MODEL
+            model = get_task_model("classification", model_name)
+            fallback = get_task_fallback("classification") or model
             for start in range(0, len(questions), chunk_size):
                 chunk = questions[start:start + chunk_size]
                 messages = [
@@ -300,8 +302,8 @@ def classify_questions(
                     resp = client.chat.completions.create(model=model, messages=messages, temperature=0)
                     used = model
                 except Exception:
-                    resp = client.chat.completions.create(model=FALLBACK_GENERATION_MODEL, messages=messages, temperature=0)
-                    used = FALLBACK_GENERATION_MODEL
+                    resp = client.chat.completions.create(model=fallback, messages=messages, temperature=0)
+                    used = fallback
                 log_token_usage(action="Subtopic Classification", model_name=used, items_count=len(chunk), response_obj=resp)
                 parsed = json_repair.repair_json(clean_json_text(resp.choices[0].message.content or ""), return_objects=True)
                 if isinstance(parsed, dict):
