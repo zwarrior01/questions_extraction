@@ -64,6 +64,7 @@ VERDICT_RESPONSE_SCHEMA = {
             "ans": {"type": "STRING"},
             "cat": {"type": "ARRAY", "items": {"type": "STRING"}},
             "fix": {"type": "STRING"},
+            "lvl": {"type": "INTEGER"},
         },
         "required": ["id", "ok", "ans", "cat", "fix"],
     },
@@ -87,8 +88,11 @@ If a question has a figure, you only see its description; do not fail it for mis
 Never fail a question because options/columns are not repeated in the stem (they are stored separately), for style preferences, for tof/mtf/theory not being MCQs, or because a theory answer is conceptual rather than numeric.
 "official key" means the answer came from the official NCERT key: still flag it if it is clearly wrong.
 
+Also rate "lvl", the difficulty the item REALLY has (ignore any label): 1 recall of one NCERT fact; 2 one concept, one step;
+3 NEET standard, two linked ideas or steps; 4 JEE Main, several concepts, 2-4 steps; 5 JEE Advanced, non-standard multi-step.
+
 Be terse. Return a JSON array with one object per question, in the given order:
-{"id": "<question id>", "ok": true|false, "ans": "<your answer, max 5 words>", "cat": [<codes, empty if ok>], "fix": "<empty if ok, else max 10 words, e.g. 'Correct answer is C, not B'>"}"""
+{"id": "<question id>", "ok": true|false, "ans": "<your answer, max 5 words>", "cat": [<codes, empty if ok>], "fix": "<empty if ok, else max 10 words, e.g. 'Correct answer is C, not B'>", "lvl": 1-5}"""
 
 
 def clean_json_response(text: str) -> str:
@@ -248,7 +252,12 @@ def parse_group_verdicts(raw_text: str, ids: List[str]) -> Dict[str, Dict[str, A
         substantive = [c for c in categories if c not in FORMATTING_CATEGORIES]
         if not passed and categories and not substantive:
             passed, categories = True, []  # formatting-only complaint: the app normalises LaTeX
+        try:
+            level = int(item.get("lvl") or 0)
+        except (TypeError, ValueError):
+            level = 0
         verdicts[ids[idx]] = {
+            "level": level if 1 <= level <= 5 else None,
             "verified": passed,
             "derived_answer": _clip_words(item.get("ans") or item.get("derived_answer") or "", 6),
             "categories": substantive if not passed else [],
@@ -684,11 +693,30 @@ def _apply_verdicts(client_sb, batch_id: str, all_ids: List[str], verdicts: Dict
             passed = verdict["verified"]
             vdata = apply_verification_result(row.get("verification_data"), passed,
                                               format_verdict_remarks(verdict), verdict["derived_answer"])
-            _save_verification(client_sb, row, passed, vdata)
+            q_data = apply_moderator_level(row.get("question_data") or {}, verdict.get("level"), vdata)
+            _save_verification(client_sb, row, passed, vdata, q_data)
             stats["passed" if passed else "failed"] += 1
         except Exception as item_err:
             print(f"[Verification Polling] Error applying verdict for {qid} (left locked for retry): {item_err}")
     return stats
+
+
+LEVEL_RELABEL_GAP = int(os.getenv("VERIFIER_LEVEL_RELABEL_GAP", "2"))
+
+
+def apply_moderator_level(q_data: Dict[str, Any], level: Optional[int], vdata: Dict[str, Any]) -> Dict[str, Any]:
+    """Records the moderator's difficulty rating; relabels the item when it is off by >= LEVEL_RELABEL_GAP."""
+    if not level:
+        return q_data
+    vdata["moderator_level"] = level
+    try:
+        declared = int(q_data.get("difficulty_level") or 0)
+    except (TypeError, ValueError):
+        declared = 0
+    if declared and abs(declared - level) >= LEVEL_RELABEL_GAP:
+        q_data = {**q_data, "difficulty_level": level, "declared_difficulty": declared}
+        vdata["difficulty_relabelled"] = f"{declared}->{level}"
+    return q_data
 
 
 def process_batch_output(client_sb, batch_id: str, sdata: Dict[str, Any], items: List[Dict[str, Any]]) -> Dict[str, int]:
