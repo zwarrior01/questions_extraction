@@ -36,7 +36,11 @@ CATALOG: Dict[str, List[Dict[str, str]]] = {
     ],
     "deepseek": [
         {"id": "deepseek-v4-pro", "label": "DeepSeek V4 Pro", "note": ""},
-        {"id": "deepseek-v4-flash", "label": "DeepSeek V4 Flash", "note": ""},
+        {"id": "deepseek-v4-flash", "label": "DeepSeek V4 Flash", "note": "Cheap, strong at maths"},
+    ],
+    "openai": [
+        {"id": "gpt-5-mini", "label": "GPT-5 mini", "note": "Batch API (50% off)"},
+        {"id": "gpt-5-nano", "label": "GPT-5 nano", "note": "Cheapest OpenAI, Batch API"},
     ],
 }
 
@@ -60,9 +64,11 @@ TASKS: Dict[str, Dict[str, Any]] = {
     "classification": {"label": "Subtopic linking", "group": "Review", "provider": "meta",
                        "default": "muse-spark-1.3-contributor", "fallback": "",
                        "help": "Links questions to the right subtopic when lexical matching is unsure."},
-    "verification": {"label": "Verification (independent solver)", "group": "Review", "provider": "gemini",
-                     "default": "gemini-3.6-flash", "fallback": "", "env": "VERIFIER_MODEL",
-                     "help": "Solves each question cold and checks the key. Uses the Gemini Batch API."},
+    "verification": {"label": "Verification (independent solver)", "group": "Review", "provider": "meta",
+                     "providers": ["meta", "deepseek", "openai", "gemini"],
+                     "default": "muse-spark-1.3-contributor", "fallback": "", "env": "VERIFIER_MODEL",
+                     "help": "Solves each question cold and checks the key. Any provider: Gemini/OpenAI use their "
+                             "Batch API (50% off), Muse/DeepSeek run grouped calls right away."},
     "extraction": {"label": "Paper extraction (Wizard)", "group": "Extract", "provider": "gemini",
                    "default": "gemini-3.5-flash-lite", "fallback": "gemini-2.5-flash-lite",
                    "help": "Reads scanned exam pages and answer keys."},
@@ -108,11 +114,15 @@ def get_task_fallback(task: str) -> str:
 def get_settings() -> Dict[str, Any]:
     """Everything the Settings page needs: catalog, tasks with their effective models."""
     tasks = []
+    from backend.services.llm_providers import provider_for_model
     for key, spec in TASKS.items():
+        model = get_task_model(key)
+        providers = spec.get("providers") or [spec["provider"]]
         tasks.append({
-            "task": key, "label": spec["label"], "group": spec["group"], "provider": spec["provider"],
+            "task": key, "label": spec["label"], "group": spec["group"],
+            "provider": provider_for_model(model) if len(providers) > 1 else spec["provider"], "providers": providers,
             "help": spec["help"], "default": spec["default"],
-            "model": get_task_model(key), "fallback": get_task_fallback(key),
+            "model": model, "fallback": get_task_fallback(key),
         })
     return {"catalog": CATALOG, "tasks": tasks}
 

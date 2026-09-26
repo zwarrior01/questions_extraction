@@ -113,7 +113,7 @@
                     <button class="cmdk-trigger" id="cmdk-open" aria-label="Search pages and actions">
                         <i class="fa-solid fa-magnifying-glass"></i><span class="label">Jump to…</span><kbd>Ctrl K</kbd>
                     </button>
-                    <button class="btn btn-outline btn-sm header-batch-btn" id="check-batch-status-btn" title="Poll active verification batches from Google GenAI">
+                    <button class="btn btn-outline btn-sm header-batch-btn" id="check-batch-status-btn" title="Check active verification jobs and apply finished verdicts">
                         <i class="fa-solid fa-arrows-rotate" id="batch-poll-icon"></i>
                         <span id="batch-status-text">Check batches</span>
                     </button>
@@ -2399,14 +2399,14 @@
             </div>
             <div class="modal-body" style="padding: 16px;">
                 <p style="font-size: 13px; color: var(--text-color); margin-top: 0;">
-                    You are resending <strong id="resend-modal-count" style="color: var(--primary);">0</strong> question(s) to Meta AI for correction and subsequent Gemini verification.
+                    You are resending <strong id="resend-modal-count" style="color: var(--primary);">0</strong> question(s) for auto-fix and then re-verification with the models chosen in Settings.
                 </p>
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label for="resend-fix-prompt" style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">
                         Additional Fix Guidance (Optional):
                     </label>
                     <textarea id="resend-fix-prompt" rows="4" placeholder="e.g. Ensure all options use standard SI units and format square roots with LaTeX \sqrt{...}" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-size: 13px; resize: vertical; box-sizing: border-box;"></textarea>
-                    <span style="font-size: 11px; color: var(--text-muted);">Leave empty to use Gemini Verifier critique remarks only.</span>
+                    <span style="font-size: 11px; color: var(--text-muted);">Leave empty to use the verifier's remarks only.</span>
                 </div>
             </div>
             <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1); padding: 12px 18px; display: flex; justify-content: flex-end; gap: 10px;">
@@ -2476,7 +2476,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-    <script src="app.js?v=20260926_ui2"></script>
-    <script src="shell.js?v=20260926_ui2"></script>
+    <script src="app.js?v=20260926_ui3"></script>
+    <script src="shell.js?v=20260926_ui3"></script>
 </body>
 </html>

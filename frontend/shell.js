@@ -266,11 +266,19 @@
         }
         return id;
     }
+    // Tasks that accept several providers (e.g. verification) get one <optgroup> per provider.
+    const PROVIDER_LABELS = { meta: 'Meta Muse', deepseek: 'DeepSeek', openai: 'OpenAI', gemini: 'Gemini' };
+    function taskProviders(task) { return task.providers?.length ? task.providers : [task.provider]; }
+    function taskCatalog(task) { return taskProviders(task).flatMap(p => modelSettings.catalog[p] || []); }
     function modelOptions(task, current) {
-        const opts = [...(modelSettings.catalog[task.provider] || [])];
-        if (current && !opts.some(o => o.id === current)) opts.unshift({ id: current, label: current, note: 'custom' });
-        return opts.map(o => `<option value="${esc(o.id)}" title="${esc(o.note || o.id)}" ${o.id === current ? 'selected' : ''}>${esc(o.label)}${o.id === task.default ? ' · default' : ''}</option>`).join('')
-            + '<option value="__custom__">Custom model id…</option>';
+        const opt = o => `<option value="${esc(o.id)}" title="${esc(o.note || o.id)}" ${o.id === current ? 'selected' : ''}>${esc(o.label)}${o.id === task.default ? ' · default' : ''}</option>`;
+        const providers = taskProviders(task);
+        let html = '';
+        if (current && !taskCatalog(task).some(o => o.id === current)) html += opt({ id: current, label: current, note: 'custom' });
+        html += providers.length > 1
+            ? providers.map(p => `<optgroup label="${esc(PROVIDER_LABELS[p] || p)}">${(modelSettings.catalog[p] || []).map(opt).join('')}</optgroup>`).join('')
+            : taskCatalog(task).map(opt).join('');
+        return html + '<option value="__custom__">Custom model id…</option>';
     }
     async function saveModels(changes, quiet) {
         const res = await fetch(`${API}/api/settings/models`, {
@@ -302,7 +310,7 @@
             html += `<tr><td colspan="3" style="background:var(--bg-subtle);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle)">${esc(g)}</td></tr>`;
             tasks.forEach(t => {
                 const fbOpts = `<option value="" ${!t.fallback ? 'selected' : ''}>None</option>` +
-                    (modelSettings.catalog[t.provider] || []).map(o => `<option value="${esc(o.id)}" ${o.id === t.fallback ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
+                    taskCatalog(t).map(o => `<option value="${esc(o.id)}" ${o.id === t.fallback ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
                 html += `<tr data-task="${t.task}">
                     <td><div class="task-name">${esc(t.label)} <span class="provider-tag">${esc(t.provider)}</span></div><div class="task-help">${esc(t.help)}</div></td>
                     <td><select data-field="model" aria-label="${esc(t.label)} model">${modelOptions(t, t.model)}</select></td>

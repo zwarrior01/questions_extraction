@@ -14,7 +14,7 @@ load_dotenv(env_path)
 from backend.services.supabase_service import get_supabase_client, add_extra_escapes
 from backend.services.llm_generation_service import generate_questions, DEFAULT_GENERATION_MODEL
 
-DEFAULT_VERIFIER_MODEL = os.getenv("VERIFIER_MODEL", "gemini-3.6-flash")
+DEFAULT_VERIFIER_MODEL = os.getenv("VERIFIER_MODEL", "muse-spark-1.3-contributor")
 from backend.services.model_registry import get_task_model  # noqa: E402
 
 def get_gemini_client(api_key: Optional[str] = None):
@@ -356,10 +356,190 @@ def _log_batch_usage(model_name: str, count: int, prompt: int, output: int, tota
 
 # ==============================================================================
 # 1. SUBMIT VERIFICATION BATCH
+# ------------------------------------------------------------------------------
+# The verifier model can be any provider (Settings -> Models -> Verification):
+#   gemini -> Gemini Batch API (async, ~50% cheaper)
+#   openai -> OpenAI Batch API (async, ~50% cheaper; VERIFIER_OPENAI_BATCH=0 runs direct)
+#   meta / deepseek -> grouped requests run now in a background worker
+# All modes share the same local gate, grouping, prompt, verdict parsing and
+# staged_sessions bookkeeping, so the Review page and poller treat them alike.
 # ==============================================================================
 
+VERIFIER_DIRECT_CONCURRENCY = max(1, int(os.getenv("VERIFIER_DIRECT_CONCURRENCY", "4")))
+_DIRECT_JOBS: Dict[str, Any] = {}  # batch_id -> threading.Thread (direct mode, this process only)
+
+
+def build_chat_requests(
+    rows: List[Dict[str, Any]],
+    provider: str,
+    group_size: int = VERIFIER_GROUP_SIZE,
+) -> Tuple[List[Tuple[str, List[Dict[str, str]]]], Dict[str, List[str]]]:
+    """Same grouping as ``build_batch_request_lines`` but as OpenAI-style chat messages."""
+    from backend.services.llm_providers import NO_JSON_MODE
+    system_prompt = build_verifier_system_prompt()
+    if provider not in NO_JSON_MODE:
+        # JSON mode needs a top-level object; parse_group_verdicts unwraps "results".
+        system_prompt += '\nWrap the array in an object: {"results": [...]}.'
+    requests: List[Tuple[str, List[Dict[str, str]]]] = []
+    groups: Dict[str, List[str]] = {}
+    for g_idx, start in enumerate(range(0, len(rows), group_size)):
+        chunk = rows[start:start + group_size]
+        key = f"g{g_idx}"
+        groups[key] = [str(r["id"]) for r in chunk]
+        requests.append((key, [{"role": "system", "content": system_prompt},
+                               {"role": "user", "content": _group_user_text(chunk)}]))
+    return requests, groups
+
+
+def _group_user_text(chunk: List[Dict[str, Any]]) -> str:
+    rendered = [render_question_for_verifier(r.get("question_data") or {}, f"Q{i + 1}") for i, r in enumerate(chunk)]
+    return f"Audit these {len(chunk)} questions independently. Use ids Q1..Q{len(chunk)}.\n\n" + "\n\n".join(rendered)
+
+
+def _chat_create_kwargs(provider: str, model_name: str, messages: List[Dict[str, str]]) -> Dict[str, Any]:
+    from backend.services.llm_providers import chat_json_kwargs
+    kw: Dict[str, Any] = {"model": model_name, "messages": messages, **chat_json_kwargs(provider)}
+    if provider != "openai":  # newer OpenAI reasoning models only accept the default temperature
+        kw["temperature"] = 0
+    return kw
+
+
+def _lock_and_record(client_sb, batch_id: str, question_ids: List[str], session_data: Dict[str, Any]) -> None:
+    for chunk in _chunked(question_ids):
+        client_sb.table("staged_questions").update({"verification_batch_id": batch_id}).in_("id", chunk).execute()
+    client_sb.table("staged_sessions").upsert({
+        "session_id": f"batch_{batch_id.replace('/', '_')}",
+        "session_data": {"batch_id": batch_id, "question_ids": question_ids,
+                         "created_at": datetime.now().isoformat(), **session_data},
+    }).execute()
+
+
+def _submit_gemini(ready, model_name, api_key, group_size) -> Dict[str, Any]:
+    client_genai = get_gemini_client(api_key)
+    batch_lines, groups = build_batch_request_lines(ready, group_size)
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False, encoding="utf-8") as f:
+        for line in batch_lines:
+            f.write(line + "\n")
+        temp_file_path = f.name
+    try:
+        uploaded_file = client_genai.files.upload(file=temp_file_path, config={"mime_type": "text/plain"})
+        candidates = [model_name, "gemini-3.6-flash", "gemini-2.5-flash"]
+        seen = set()
+        ordered = [c for c in candidates if c and not (c in seen or seen.add(c))]
+        batch_job, used_model, last_err = None, model_name, None
+        for candidate in ordered:
+            try:
+                batch_job = client_genai.batches.create(model=candidate, src=uploaded_file.name)
+                used_model = candidate
+                break
+            except Exception as e:
+                print(f"[Verification Batch] Model '{candidate}' batch creation failed: {e}")
+                last_err = e
+        if not batch_job:
+            raise last_err or RuntimeError("All batch model candidates failed.")
+        return {"batch_id": batch_job.name, "model_name": used_model, "groups": groups,
+                "request_count": len(batch_lines), "status": "polling", "format": "grouped_v2",
+                "file_name": uploaded_file.name}
+    finally:
+        try:
+            os.remove(temp_file_path)
+        except Exception:
+            pass
+
+
+def _submit_openai_batch(ready, model_name, api_key, group_size) -> Dict[str, Any]:
+    from backend.services.llm_providers import get_chat_client
+    client = get_chat_client("openai", api_key)
+    requests, groups = build_chat_requests(ready, "openai", group_size)
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False, encoding="utf-8") as f:
+        for key, messages in requests:
+            f.write(json.dumps({"custom_id": key, "method": "POST", "url": "/v1/chat/completions",
+                                "body": _chat_create_kwargs("openai", model_name, messages)}, ensure_ascii=False) + "\n")
+        temp_file_path = f.name
+    try:
+        with open(temp_file_path, "rb") as fh:
+            uploaded = client.files.create(file=fh, purpose="batch")
+        job = client.batches.create(input_file_id=uploaded.id, endpoint="/v1/chat/completions", completion_window="24h")
+        return {"batch_id": job.id, "model_name": model_name, "groups": groups, "request_count": len(requests),
+                "status": "polling", "format": "openai_batch_v1", "file_name": uploaded.id}
+    finally:
+        try:
+            os.remove(temp_file_path)
+        except Exception:
+            pass
+
+
+def _run_direct(batch_id: str, provider: str, model_name: str, requests, groups, api_key: Optional[str]) -> None:
+    """Background worker for providers without a batch API: grouped calls with limited concurrency."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from backend.services.llm_providers import get_chat_client
+
+    client_sb = get_supabase_client()
+    sess_id = f"batch_{batch_id}"
+    all_ids = [qid for ids in groups.values() for qid in ids]
+    try:
+        client = get_chat_client(provider, api_key)
+
+        def one(item):
+            key, messages = item
+            last_err = None
+            for attempt in range(3):
+                try:
+                    return key, client.chat.completions.create(**_chat_create_kwargs(provider, model_name, messages)), None
+                except Exception as e:
+                    last_err = e
+                    if "quota" in str(e).lower() or "insufficient" in str(e).lower():
+                        break
+                    time.sleep(2 * (attempt + 1))
+            print(f"[Verification Direct] {provider}:{model_name} group {key} failed: {str(last_err)[:160]}")
+            return key, None, str(last_err)[:200]
+
+        with ThreadPoolExecutor(max_workers=VERIFIER_DIRECT_CONCURRENCY) as ex:
+            results = list(ex.map(one, requests))
+
+        verdicts: Dict[str, Dict[str, Any]] = {}
+        usage = {"prompt_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+        errors = []
+        for key, resp, err in results:
+            if resp is None:
+                errors.append(err)
+                continue
+            u = getattr(resp, "usage", None)
+            if u is not None:
+                usage["prompt_tokens"] += int(getattr(u, "prompt_tokens", 0) or 0)
+                usage["output_tokens"] += int(getattr(u, "completion_tokens", 0) or 0)
+                usage["total_tokens"] += int(getattr(u, "total_tokens", 0) or 0)
+            text = (resp.choices[0].message.content or "") if resp.choices else ""
+            verdicts.update(parse_group_verdicts(text, groups[key]))
+
+        stats = _apply_verdicts(client_sb, batch_id, all_ids, verdicts)
+        if usage["prompt_tokens"] or usage["total_tokens"]:
+            _log_batch_usage(model_name, len(all_ids), usage["prompt_tokens"], usage["output_tokens"], usage["total_tokens"])
+        _finish_session(client_sb, sess_id, {
+            "status": "completed", "passed_count": stats["passed"], "failed_count": stats["failed"],
+            "released_count": stats["released"], "token_usage": usage,
+            **({"error": f"{len(errors)} group(s) failed: {errors[0]}"} if errors else {}),
+        })
+        print(f"[Verification Direct] {batch_id} done: {stats['passed']} passed, {stats['failed']} failed, "
+              f"{stats['released']} released, {usage['total_tokens']} tokens.")
+    except Exception as e:
+        print(f"[Verification Direct] {batch_id} crashed: {e}")
+        client_sb.table("staged_questions").update({"verification_batch_id": None}).eq("verification_batch_id", batch_id).execute()
+        _finish_session(client_sb, sess_id, {"status": "failed", "error": str(e)[:300]})
+    finally:
+        _DIRECT_JOBS.pop(batch_id, None)
+
+
+def _finish_session(client_sb, sess_id: str, updates: Dict[str, Any]) -> None:
+    res = client_sb.table("staged_sessions").select("*").eq("session_id", sess_id).execute()
+    sdata = ((res.data or [{}])[0] or {}).get("session_data") or {}
+    sdata.update({**updates, "completed_at": datetime.now().isoformat()})
+    client_sb.table("staged_sessions").update({"session_data": sdata}).eq("session_id", sess_id).execute()
+
+
 def submit_verification_batch(
-    model_name: str = DEFAULT_VERIFIER_MODEL,
+    model_name: Optional[str] = None,
     api_key: Optional[str] = None,
     question_ids: Optional[List[str]] = None,
     session_id: Optional[str] = None,
@@ -368,8 +548,14 @@ def submit_verification_batch(
     """
     Collects unverified, unlocked staged questions (optionally limited to
     ``question_ids`` or one ``session_id``), runs the free local quality gate,
-    and submits the survivors to the Gemini Batch API in grouped requests.
+    and sends the survivors to the configured verifier model in grouped requests.
     """
+    import threading
+    import uuid
+    from backend.services.llm_providers import provider_for_model
+
+    model_name = get_task_model("verification", model_name)
+    provider = provider_for_model(model_name)
     client_sb = get_supabase_client()
 
     query = client_sb.table("staged_questions").select("*").is_("verified", "null").is_("verification_batch_id", "null")
@@ -404,85 +590,44 @@ def submit_verification_batch(
             client_sb.table("staged_questions").update({"question_data": repaired}).eq("id", r["id"]).execute()
         ready.append({**r, "question_data": repaired})
 
-    print(f"[Verification Batch] {len(rows)} pending: {len(ready)} sent to Gemini, "
+    print(f"[Verification Batch] {len(rows)} pending: {len(ready)} sent to {provider}:{model_name}, "
           f"{len(lint_failed)} failed local checks, {repaired_count} auto-repaired.")
 
+    local = {"lint_failed_count": len(lint_failed), "lint_failed": lint_failed, "repaired_count": repaired_count}
     if not ready:
-        return {
-            "status": "local_only",
-            "message": f"All {len(lint_failed)} pending question(s) failed local checks; no Gemini tokens spent.",
-            "submitted_count": 0,
-            "lint_failed_count": len(lint_failed),
-            "lint_failed": lint_failed,
-            "repaired_count": repaired_count,
-        }
+        return {"status": "local_only", "submitted_count": 0, **local,
+                "message": f"All {len(lint_failed)} pending question(s) failed local checks; no tokens spent."}
 
-    client_genai = get_gemini_client(api_key)
-    batch_lines, groups = build_batch_request_lines(ready, group_size or VERIFIER_GROUP_SIZE)
+    size = group_size or VERIFIER_GROUP_SIZE
+    if provider == "gemini":
+        job = _submit_gemini(ready, model_name, api_key, size)
+    elif provider == "openai" and os.getenv("VERIFIER_OPENAI_BATCH", "1") != "0":
+        job = _submit_openai_batch(ready, model_name, api_key, size)
+    else:
+        requests, groups = build_chat_requests(ready, provider, size)
+        job = {"batch_id": f"direct-{uuid.uuid4().hex[:12]}", "model_name": model_name, "groups": groups,
+               "request_count": len(requests), "status": "running", "format": "direct_v1", "_requests": requests}
+
+    batch_id = job["batch_id"]
+    groups = job["groups"]
     question_ids_sent = [qid for ids in groups.values() for qid in ids]
+    requests = job.pop("_requests", None)
+    _lock_and_record(client_sb, batch_id, question_ids_sent, {
+        **{k: v for k, v in job.items() if k != "batch_id"},
+        "provider": provider, "question_count": len(question_ids_sent),
+    })
+    print(f"[Verification Batch] {batch_id} on {provider}:{job['model_name']}: "
+          f"{len(question_ids_sent)} questions in {job['request_count']} grouped requests.")
 
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False, encoding="utf-8") as f:
-        for line in batch_lines:
-            f.write(line + "\n")
-        temp_file_path = f.name
+    if requests is not None:
+        t = threading.Thread(target=_run_direct, name=f"verify-{batch_id}", daemon=True,
+                             args=(batch_id, provider, model_name, requests, groups, api_key))
+        _DIRECT_JOBS[batch_id] = t
+        t.start()
 
-    try:
-        uploaded_file = client_genai.files.upload(file=temp_file_path, config={"mime_type": "text/plain"})
-
-        candidates = [model_name, DEFAULT_VERIFIER_MODEL, "gemini-2.5-flash"]
-        seen = set()
-        ordered_candidates = [c for c in candidates if c and not (c in seen or seen.add(c))]
-        batch_job, used_batch_model, last_err = None, model_name, None
-        for candidate in ordered_candidates:
-            try:
-                batch_job = client_genai.batches.create(model=candidate, src=uploaded_file.name)
-                used_batch_model = candidate
-                break
-            except Exception as e:
-                print(f"[Verification Batch] Model '{candidate}' batch creation failed: {e}")
-                last_err = e
-        if not batch_job:
-            raise last_err or RuntimeError("All batch model candidates failed.")
-
-        batch_id = batch_job.name
-        print(f"[Verification Batch] Created {batch_id} on '{used_batch_model}': "
-              f"{len(question_ids_sent)} questions in {len(batch_lines)} grouped requests.")
-
-        for chunk in _chunked(question_ids_sent):
-            client_sb.table("staged_questions").update({"verification_batch_id": batch_id}).in_("id", chunk).execute()
-
-        client_sb.table("staged_sessions").upsert({
-            "session_id": f"batch_{batch_id.replace('/', '_')}",
-            "session_data": {
-                "batch_id": batch_id,
-                "model_name": used_batch_model,
-                "status": "polling",
-                "format": "grouped_v2",
-                "question_count": len(question_ids_sent),
-                "request_count": len(batch_lines),
-                "question_ids": question_ids_sent,
-                "groups": groups,
-                "created_at": datetime.now().isoformat(),
-                "file_name": uploaded_file.name,
-            },
-        }).execute()
-
-        return {
-            "status": "submitted",
-            "batch_id": batch_id,
-            "model_name": used_batch_model,
-            "submitted_count": len(question_ids_sent),
-            "request_count": len(batch_lines),
-            "question_ids": question_ids_sent,
-            "lint_failed_count": len(lint_failed),
-            "lint_failed": lint_failed,
-            "repaired_count": repaired_count,
-        }
-    finally:
-        try:
-            os.remove(temp_file_path)
-        except Exception:
-            pass
+    return {"status": "submitted", "batch_id": batch_id, "model_name": job["model_name"], "provider": provider,
+            "mode": job["format"], "submitted_count": len(question_ids_sent), "request_count": job["request_count"],
+            "question_ids": question_ids_sent, **local}
 
 
 # ==============================================================================
@@ -499,8 +644,12 @@ def _read_batch_output(client_genai, job) -> List[Dict[str, Any]]:
         return []
     content = client_genai.files.download(file=output_file_name)
     text = content.decode("utf-8") if isinstance(content, bytes) else str(content)
+    return _parse_jsonl(text)
+
+
+def _parse_jsonl(text: str) -> List[Dict[str, Any]]:
     items = []
-    for line in text.strip().split("\n"):
+    for line in (text or "").strip().split("\n"):
         if line.strip():
             try:
                 items.append(json.loads(line))
@@ -518,8 +667,32 @@ def _response_text(resp: Dict[str, Any]) -> str:
     return "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
 
 
+def _apply_verdicts(client_sb, batch_id: str, all_ids: List[str], verdicts: Dict[str, Dict[str, Any]]) -> Dict[str, int]:
+    """Writes verdicts to rows still locked by ``batch_id``; rows without a verdict are unlocked for retry."""
+    stats = {"passed": 0, "failed": 0, "released": 0}
+    rows = _fetch_rows_by_ids(client_sb, [str(i) for i in all_ids])
+    for qid in all_ids:
+        row = rows.get(str(qid))
+        if not row or row.get("verification_batch_id") != batch_id:
+            continue
+        try:
+            verdict = verdicts.get(str(qid))
+            if verdict is None or (row.get("verification_data") or {}).get("needs_human_review"):
+                client_sb.table("staged_questions").update({"verification_batch_id": None}).eq("id", qid).execute()
+                stats["released"] += 1
+                continue
+            passed = verdict["verified"]
+            vdata = apply_verification_result(row.get("verification_data"), passed,
+                                              format_verdict_remarks(verdict), verdict["derived_answer"])
+            _save_verification(client_sb, row, passed, vdata)
+            stats["passed" if passed else "failed"] += 1
+        except Exception as item_err:
+            print(f"[Verification Polling] Error applying verdict for {qid} (left locked for retry): {item_err}")
+    return stats
+
+
 def process_batch_output(client_sb, batch_id: str, sdata: Dict[str, Any], items: List[Dict[str, Any]]) -> Dict[str, int]:
-    """Applies batch output lines to staged_questions. Returns pass/fail/release counters + token usage."""
+    """Applies Gemini batch output lines to staged_questions. Returns pass/fail/release counters + token usage."""
     groups: Dict[str, List[str]] = sdata.get("groups") or {}
     stats = {"passed": 0, "failed": 0, "released": 0, "prompt_tokens": 0, "output_tokens": 0, "total_tokens": 0}
 
@@ -542,81 +715,110 @@ def process_batch_output(client_sb, batch_id: str, sdata: Dict[str, Any], items:
             verdicts.update(legacy)
 
     all_ids = sdata.get("question_ids") or [qid for ids in groups.values() for qid in ids]
-    rows = _fetch_rows_by_ids(client_sb, [str(i) for i in all_ids])
-
-    for qid in all_ids:
-        row = rows.get(str(qid))
-        if not row or row.get("verification_batch_id") != batch_id:
-            continue
-        try:
-            verdict = verdicts.get(str(qid))
-            if verdict is None or (row.get("verification_data") or {}).get("needs_human_review"):
-                # No usable verdict: release the lock so the question is retried next batch.
-                client_sb.table("staged_questions").update({"verification_batch_id": None}).eq("id", qid).execute()
-                stats["released"] += 1
-                continue
-            passed = verdict["verified"]
-            vdata = apply_verification_result(row.get("verification_data"), passed,
-                                              format_verdict_remarks(verdict), verdict["derived_answer"])
-            _save_verification(client_sb, row, passed, vdata)
-            stats["passed" if passed else "failed"] += 1
-        except Exception as item_err:
-            print(f"[Verification Polling] Error applying verdict for {qid} (left locked for retry): {item_err}")
+    stats.update(_apply_verdicts(client_sb, batch_id, [str(i) for i in all_ids], verdicts))
     return stats
+
+
+def process_openai_batch_output(client_sb, batch_id: str, sdata: Dict[str, Any], items: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Same as ``process_batch_output`` for OpenAI Batch API output lines."""
+    groups: Dict[str, List[str]] = sdata.get("groups") or {}
+    stats = {"passed": 0, "failed": 0, "released": 0, "prompt_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+    verdicts: Dict[str, Dict[str, Any]] = {}
+    for item in items:
+        key = str(item.get("custom_id") or "")
+        body = ((item.get("response") or {}).get("body")) or {}
+        usage = body.get("usage") or {}
+        stats["prompt_tokens"] += int(usage.get("prompt_tokens", 0) or 0)
+        stats["output_tokens"] += int(usage.get("completion_tokens", 0) or 0)
+        stats["total_tokens"] += int(usage.get("total_tokens", 0) or 0)
+        choices = body.get("choices") or []
+        text = ((choices[0].get("message") or {}).get("content") or "") if choices else ""
+        if key in groups:
+            verdicts.update(parse_group_verdicts(text, groups[key]))
+    all_ids = sdata.get("question_ids") or [qid for ids in groups.values() for qid in ids]
+    stats.update(_apply_verdicts(client_sb, batch_id, [str(i) for i in all_ids], verdicts))
+    return stats
+
+
+def _complete_session(client_sb, sess_id: str, sdata: Dict[str, Any], batch_id: str, stats: Dict[str, int]) -> Dict[str, Any]:
+    if stats["total_tokens"] or stats["prompt_tokens"]:
+        _log_batch_usage(sdata.get("model_name") or DEFAULT_VERIFIER_MODEL, int(sdata.get("question_count") or 0),
+                         stats["prompt_tokens"], stats["output_tokens"], stats["total_tokens"])
+    sdata.update({
+        "status": "completed", "passed_count": stats["passed"], "failed_count": stats["failed"],
+        "released_count": stats["released"],
+        "token_usage": {k: stats[k] for k in ("prompt_tokens", "output_tokens", "total_tokens")},
+        "completed_at": datetime.now().isoformat(),
+    })
+    client_sb.table("staged_sessions").update({"session_data": sdata}).eq("session_id", sess_id).execute()
+    return {"batch_id": batch_id, "status": "completed", "passed": stats["passed"], "failed": stats["failed"],
+            "released": stats["released"], "total_tokens": stats["total_tokens"]}
+
+
+def _fail_session(client_sb, sess_id: str, sdata: Dict[str, Any], batch_id: str, err: str) -> Dict[str, Any]:
+    client_sb.table("staged_questions").update({"verification_batch_id": None}).eq("verification_batch_id", batch_id).execute()
+    sdata.update({"status": "failed", "error": err})
+    client_sb.table("staged_sessions").update({"session_data": sdata}).eq("session_id", sess_id).execute()
+    return {"batch_id": batch_id, "status": "failed", "error": err}
 
 
 def poll_and_process_batches(api_key: Optional[str] = None) -> List[Dict[str, Any]]:
     """
-    Polls active batches from staged_sessions, applies completed verdicts to
-    staged_questions, releases locks for failed/expired batches, and logs the
-    real token usage reported by Gemini.
+    Polls active verification jobs from staged_sessions (Gemini / OpenAI batches and
+    direct-mode workers), applies completed verdicts, releases locks for failed,
+    expired or interrupted jobs, and logs the real token usage.
     """
     client_sb = get_supabase_client()
     sessions = client_sb.table("staged_sessions").select("*").execute().data or []
-    polling_sessions = [
+    active = [
         s for s in sessions
-        if (s.get("session_data") or {}).get("status") == "polling" and (s.get("session_data") or {}).get("batch_id")
+        if (s.get("session_data") or {}).get("status") in ("polling", "running") and (s.get("session_data") or {}).get("batch_id")
     ]
-    if not polling_sessions:
+    if not active:
         return []
 
-    client_genai = get_gemini_client(api_key)
+    clients: Dict[str, Any] = {}
     processed_results = []
 
-    for s in polling_sessions:
+    for s in active:
         sdata = s.get("session_data") or {}
         batch_id = sdata["batch_id"]
         sess_id = s["session_id"]
+        provider = sdata.get("provider") or "gemini"
         try:
+            if sdata.get("format") == "direct_v1":
+                if batch_id in _DIRECT_JOBS:
+                    processed_results.append({"batch_id": batch_id, "status": "in_progress", "state": "RUNNING"})
+                else:  # worker died with the process (e.g. server reload): unlock so it can be resubmitted
+                    processed_results.append(_fail_session(client_sb, sess_id, sdata, batch_id,
+                                                           "Interrupted (server restarted); questions released."))
+                continue
+
+            if provider == "openai":
+                from backend.services.llm_providers import get_chat_client
+                client = clients.get("openai") or clients.setdefault("openai", get_chat_client("openai"))
+                job = client.batches.retrieve(batch_id)
+                state = str(job.status or "").lower()
+                if state in ("completed", "expired", "cancelled") and job.output_file_id:
+                    items = _parse_jsonl(client.files.content(job.output_file_id).text)
+                    stats = process_openai_batch_output(client_sb, batch_id, sdata, items)
+                    processed_results.append(_complete_session(client_sb, sess_id, sdata, batch_id, stats))
+                elif state in ("failed", "expired", "cancelled", "completed"):
+                    processed_results.append(_fail_session(client_sb, sess_id, sdata, batch_id,
+                                                           f"OpenAI batch {state}: {getattr(job, 'errors', '') or ''}"[:300]))
+                else:
+                    processed_results.append({"batch_id": batch_id, "status": "in_progress", "state": state.upper()})
+                continue
+
+            client_genai = clients.get("gemini") or clients.setdefault("gemini", get_gemini_client(api_key))
             job = client_genai.batches.get(name=batch_id)
             state_str = str(job.state).upper()
-
             if "SUCCEEDED" in state_str:
-                items = _read_batch_output(client_genai, job)
-                stats = process_batch_output(client_sb, batch_id, sdata, items)
-                if stats["total_tokens"] or stats["prompt_tokens"]:
-                    _log_batch_usage(sdata.get("model_name") or DEFAULT_VERIFIER_MODEL,
-                                     int(sdata.get("question_count") or 0),
-                                     stats["prompt_tokens"], stats["output_tokens"], stats["total_tokens"])
-                sdata.update({
-                    "status": "completed",
-                    "passed_count": stats["passed"],
-                    "failed_count": stats["failed"],
-                    "released_count": stats["released"],
-                    "token_usage": {k: stats[k] for k in ("prompt_tokens", "output_tokens", "total_tokens")},
-                    "completed_at": datetime.now().isoformat(),
-                })
-                client_sb.table("staged_sessions").update({"session_data": sdata}).eq("session_id", sess_id).execute()
-                processed_results.append({"batch_id": batch_id, "status": "completed", "passed": stats["passed"],
-                                          "failed": stats["failed"], "released": stats["released"],
-                                          "total_tokens": stats["total_tokens"]})
-
+                stats = process_batch_output(client_sb, batch_id, sdata, _read_batch_output(client_genai, job))
+                processed_results.append(_complete_session(client_sb, sess_id, sdata, batch_id, stats))
             elif "FAILED" in state_str or "CANCELLED" in state_str or "EXPIRED" in state_str:
                 err_msg = getattr(job, "error", None) or "Batch failed in Gemini API"
-                client_sb.table("staged_questions").update({"verification_batch_id": None}).eq("verification_batch_id", batch_id).execute()
-                sdata.update({"status": "failed", "error": str(err_msg)})
-                client_sb.table("staged_sessions").update({"session_data": sdata}).eq("session_id", sess_id).execute()
-                processed_results.append({"batch_id": batch_id, "status": "failed", "error": str(err_msg)})
+                processed_results.append(_fail_session(client_sb, sess_id, sdata, batch_id, str(err_msg)))
             else:
                 processed_results.append({"batch_id": batch_id, "status": "in_progress", "state": state_str})
         except Exception as e:

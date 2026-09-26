@@ -2163,7 +2163,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
             <div class="verification-alert-banner banner-danger" style="margin-bottom: 12px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                        <i class="fa-solid fa-robot"></i> Gemini Verifier Remarks:
+                        <i class="fa-solid fa-robot"></i> Verifier Remarks:
                     </span>
                     <span style="font-size: 10px; opacity: 0.85;">Attempts: ${vdata.regeneration_attempts || 0}</span>
                 </div>
@@ -6104,7 +6104,8 @@ async function handleBatchVerificationSubmit() {
             const count = data.submitted_count || 0;
             const localFails = data.lint_failed_count || 0;
             const parts = [];
-            if (count) parts.push(`${count} question(s) sent to Gemini in ${data.request_count || 1} grouped request(s)`);
+            if (count) parts.push(`${count} question(s) sent to ${data.model_name || 'the verifier'} in ${data.request_count || 1} grouped request(s)`
+                + (data.mode === 'direct_v1' ? ' — results arrive in a minute or two, use Check batches' : ''));
             if (localFails) parts.push(`${localFails} failed free local checks (no tokens spent) — use Auto-fix`);
             if (data.repaired_count) parts.push(`${data.repaired_count} auto-repaired`);
             showToast(parts.join(' · ') || (data.message || 'Nothing pending verification.'), count || localFails ? 'success' : 'info');
@@ -6164,7 +6165,7 @@ function initHeaderBatchPoller() {
         pollBtn.classList.add('polling');
         pollBtn.disabled = true;
         const statusText = document.getElementById('batch-status-text');
-        if (statusText) statusText.textContent = 'Polling Gemini...';
+        if (statusText) statusText.textContent = 'Checking verification jobs...';
 
         try {
             const res = await fetch(API_BASE_URL + '/api/generation/poll-batches');

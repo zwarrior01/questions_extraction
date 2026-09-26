@@ -39,11 +39,21 @@ class FakeQuery:
         self.filters.append((col, {str(value)}))
         return self
 
+    def is_(self, col, value):
+        self.filters.append((col, {"None"} if value == "null" else {str(value)}))
+        return self
+
+    def upsert(self, payload):
+        rows = self.db.setdefault(self.table, [])
+        rows[:] = [r for r in rows if r.get("session_id") != payload.get("session_id")] + [dict(payload)]
+        self.op = "noop"
+        return self
+
     def _match(self, row):
         return all(str(row.get(c)) in vals for c, vals in self.filters)
 
     def execute(self):
-        rows = [r for r in self.db[self.table] if self._match(r)]
+        rows = [r for r in self.db.setdefault(self.table, []) if self._match(r)]
         if self.op == "update":
             for r in rows:
                 r.update(self.payload)
@@ -162,3 +172,82 @@ def test_latex_only_failures_count_as_pass_and_figure_is_described():
     q = _mcq()
     q.update(has_figure=True, figure_description="velocity-time graph")
     assert "Figure: velocity-time graph" in vbs.render_question_for_verifier(q, "Q1")
+
+
+# ---------------------------------------------------------------------------
+# Provider-agnostic verification
+# ---------------------------------------------------------------------------
+
+def test_provider_for_model():
+    from backend.services.llm_providers import provider_for_model
+    assert provider_for_model("muse-spark-1.3-contributor") == "meta"
+    assert provider_for_model("deepseek-v4-flash") == "deepseek"
+    assert provider_for_model("gpt-5-mini") == "openai"
+    assert provider_for_model("gemini-3.6-flash") == "gemini"
+
+
+def test_chat_requests_group_and_json_mode():
+    rows = [{"id": f"id{i}", "question_data": _mcq()} for i in range(5)]
+    reqs, groups = vbs.build_chat_requests(rows, "deepseek", group_size=4)
+    assert [k for k, _ in reqs] == ["g0", "g1"] and groups["g1"] == ["id4"]
+    assert '{"results": [...]}' in reqs[0][1][0]["content"]
+    meta_reqs, _ = vbs.build_chat_requests(rows, "meta", group_size=4)
+    assert '"results"' not in meta_reqs[0][1][0]["content"]  # Muse has no JSON mode: plain array
+    assert "response_format" not in vbs._chat_create_kwargs("meta", "muse-spark-1.3-contributor", [])
+    assert "temperature" not in vbs._chat_create_kwargs("openai", "gpt-5-mini", [])
+
+
+def _chat_resp(text, prompt=500, completion=80):
+    from types import SimpleNamespace as NS
+    return NS(choices=[NS(message=NS(content=text))],
+              usage=NS(prompt_tokens=prompt, completion_tokens=completion, total_tokens=prompt + completion))
+
+
+def test_direct_mode_verifies_in_background(monkeypatch):
+    from unittest.mock import MagicMock
+    rows = [{"id": qid, "verification_batch_id": None, "verified": None, "question_data": _mcq(),
+             "verification_data": None, "session_id": "s1"} for qid in (ID_A, ID_B)]
+    sb = FakeSupabase(rows)
+    client = MagicMock()
+    client.chat.completions.create.return_value = _chat_resp(json.dumps({"results": [
+        {"id": "Q1", "ok": True, "ans": "A", "cat": [], "fix": ""},
+        {"id": "Q2", "ok": False, "ans": "B", "cat": ["WRONG_ANSWER"], "fix": "Answer is B"},
+    ]}))
+    monkeypatch.setattr(vbs, "get_supabase_client", lambda: sb)
+    monkeypatch.setattr("backend.services.llm_providers.get_chat_client", lambda provider, key=None: client)
+    monkeypatch.setattr(vbs, "_log_batch_usage", lambda *a, **k: None)
+
+    res = vbs.submit_verification_batch(model_name="deepseek-v4-flash")
+    assert res["status"] == "submitted" and res["mode"] == "direct_v1" and res["provider"] == "deepseek"
+    worker = vbs._DIRECT_JOBS.get(res["batch_id"])
+    if worker:
+        worker.join(5)
+
+    by_id = {r["id"]: r for r in sb.db["staged_questions"]}
+    assert by_id[ID_A]["verified"] is True and by_id[ID_A]["verification_batch_id"] is None
+    assert by_id[ID_B]["verified"] is False
+    sess = sb.db["staged_sessions"][0]["session_data"]
+    assert sess["status"] == "completed" and sess["token_usage"]["total_tokens"] == 580
+    assert client.chat.completions.create.call_args.kwargs["model"] == "deepseek-v4-flash"
+
+
+def test_interrupted_direct_job_is_released_on_poll(monkeypatch):
+    batch = "direct-dead"
+    sb = FakeSupabase([{"id": ID_A, "verification_batch_id": batch, "verified": None, "question_data": _mcq()}])
+    sb.db["staged_sessions"] = [{"session_id": f"batch_{batch}", "session_data": {
+        "batch_id": batch, "status": "running", "format": "direct_v1", "provider": "meta", "question_ids": [ID_A]}}]
+    monkeypatch.setattr(vbs, "get_supabase_client", lambda: sb)
+    out = vbs.poll_and_process_batches()
+    assert out[0]["status"] == "failed"
+    assert sb.db["staged_questions"][0]["verification_batch_id"] is None
+
+
+def test_openai_batch_output_applies():
+    batch = "batch_abc"
+    sb = FakeSupabase([{"id": ID_A, "verification_batch_id": batch, "verified": None, "question_data": _mcq(),
+                        "verification_data": None}])
+    items = [{"custom_id": "g0", "response": {"status_code": 200, "body": {
+        "choices": [{"message": {"content": json.dumps({"results": [{"id": "Q1", "ok": True, "ans": "A", "cat": [], "fix": ""}]})}}],
+        "usage": {"prompt_tokens": 400, "completion_tokens": 50, "total_tokens": 450}}}}]
+    stats = vbs.process_openai_batch_output(sb, batch, {"groups": {"g0": [ID_A]}, "question_ids": [ID_A]}, items)
+    assert stats["passed"] == 1 and stats["total_tokens"] == 450

@@ -470,8 +470,9 @@ async def api_save_chapter_taxonomy(payload: SaveTaxonomyRequest):
 @router.post("/submit-batch")
 async def api_submit_verification_batch(payload: Optional[SubmitBatchRequest] = None):
     """
-    Submits all pending, unverified staged questions to Google GenAI Batch API for 50% cost-saving
-    verification. Sets verification_batch_id locks in Supabase and starts polling state.
+    Submits pending, unverified staged questions to the verification model chosen in Settings
+    (Gemini/OpenAI Batch API, or grouped direct calls for Muse/DeepSeek). Sets
+    verification_batch_id locks in Supabase and records the job for /poll-batches.
     """
     from backend.services.model_registry import get_task_model
     model_name = get_task_model("verification", payload.model_name if payload else None)
