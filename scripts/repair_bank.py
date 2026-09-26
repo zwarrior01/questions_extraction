@@ -14,6 +14,7 @@ Rows already promoted to production are never touched.
 import argparse
 import os
 import sys
+import zlib
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -71,7 +72,7 @@ def main():
     mtf_fixed, mtf_skipped = 0, {}
     for r in work:
         q = qds[r["id"]]
-        new, reason = pe.fix_mtf_identity(q, seed=hash(r["id"]) & 0xFFFF)
+        new, reason = pe.fix_mtf_identity(q, seed=zlib.crc32(str(r["id"]).encode()))
         if reason:
             mtf_skipped[reason] = mtf_skipped.get(reason, 0) + 1
         elif new is not q:

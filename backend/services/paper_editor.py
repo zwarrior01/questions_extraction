@@ -83,40 +83,45 @@ def _movable(q: Dict[str, Any]) -> bool:
 
 def balance_answer_positions(items: Sequence[Dict[str, Any]], seed: Optional[int] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """
-    Moves each movable item's key to a target position so A-D are used equally across the set.
-    Items that cannot be moved safely keep their order but still count toward the balance.
+    Spreads the key evenly over A-D across the set with the FEWEST moves: only surplus items at
+    over-used positions move, into under-used positions. Items that cannot be moved safely keep
+    their order but still count toward the balance.
     """
     rng = random.Random(seed)
     out = [copy.deepcopy(q) for q in items]
-    fixed_counts = {L: 0 for L in LETTERS}
-    movable = []
+    counts = {L: 0 for L in LETTERS}
+    movable_at: Dict[str, List[int]] = {L: [] for L in LETTERS}
     for i, q in enumerate(out):
         if q.get("question_type") not in ("mcq", "mtf"):
             continue
         opts, key = _mcq_parts(q)
+        if key not in opts or opts.index(key) >= 4:
+            continue
+        L = LETTERS[opts.index(key)]
+        counts[L] += 1
         if _movable(q):
-            movable.append(i)
-        elif key in opts and opts.index(key) < 4:
-            fixed_counts[LETTERS[opts.index(key)]] += 1
+            movable_at[L].append(i)
 
-    total = len(movable) + sum(fixed_counts.values())
+    total = sum(counts.values())
     quota = {L: total // 4 + (1 if idx < total % 4 else 0) for idx, L in enumerate(rng.sample(LETTERS, 4))}
-    targets: List[str] = []
+    pool: List[int] = []
     for L in LETTERS:
-        targets += [L] * max(0, quota[L] - fixed_counts[L])
-    rng.shuffle(targets)
-    while len(targets) < len(movable):
-        targets.append(rng.choice(LETTERS))
+        surplus = counts[L] - quota[L]
+        if surplus > 0:
+            pool += rng.sample(movable_at[L], min(surplus, len(movable_at[L])))
+    deficits: List[str] = []
+    for L in LETTERS:
+        deficits += [L] * max(0, quota[L] - counts[L])
+    rng.shuffle(deficits)
 
     moved = 0
-    for i, target in zip(movable, targets):
+    for i, target in zip(pool, deficits):
         opts, key = _mcq_parts(out[i])
         others = [o for o in opts if o != key]
         t = LETTERS.index(target)
-        new = others[:t] + [key] + others[t:]
-        if new != opts:
-            out[i] = set_option_order(out[i], new)
-            moved += 1
+        out[i] = set_option_order(out[i], others[:t] + [key] + others[t:])
+        moved += 1
+    movable = [i for L in LETTERS for i in movable_at[L]]
     final = {L: 0 for L in LETTERS}
     for q in out:
         if q.get("question_type") in ("mcq", "mtf"):
