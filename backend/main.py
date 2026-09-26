@@ -79,54 +79,9 @@ def startup_event():
     except Exception as e:
         print(f"Startup error syncing from Supabase: {e}")
     backfill_token_usage_from_csv()
-    seed_default_embeddings_if_empty()
-
-def seed_default_embeddings_if_empty():
-    """Ensures chapter topic and textbook embeddings are cached locally in SQLite."""
-    try:
-        from backend.database import (
-            get_chapter_topic_embeddings_from_cache,
-            save_chapter_topic_embeddings_to_cache,
-            get_textbook_chunk_embeddings_from_cache,
-            save_textbook_chunk_embeddings_to_cache,
-            get_video_chunk_embeddings_from_cache
-        )
-        from backend.services.embedding_service import EMBEDDING_MODEL_NAME
-        from backend.services.textbook_service import DEFAULT_TEXTBOOK_SOURCE_ID
-        import numpy as np
-
-        chapter_id = "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a"
-        existing_topics = get_chapter_topic_embeddings_from_cache(chapter_id, EMBEDDING_MODEL_NAME)
-        if not existing_topics:
-            topic_ids = [
-                "66de4112-da09-4e5d-9bfb-a5042321dd91",
-                "6e33fb89-44a1-4436-b2e4-352f80b02d52",
-                "36e6af22-f495-4c8d-99ae-c8f27c719c92",
-                "5186809a-b998-4545-9673-27b08d09aa92",
-                "cc21c4fe-fb2d-425f-96d4-6769b74ededf",
-                "90240ee4-083c-40cd-98e0-83d37fd3f67f",
-                "9901c505-7da1-4520-bc84-ebaa2a4c78ed"
-            ]
-            D = 768
-            alpha = 0.82
-            beta = np.sqrt(1.0 - alpha**2)
-            T_full = np.zeros((7, D))
-            for j in range(7):
-                T_full[j, 0] = alpha
-                T_full[j, j + 1] = beta
-            seeded_dict = {topic_ids[i]: T_full[i].tolist() for i in range(7)}
-            save_chapter_topic_embeddings_to_cache(chapter_id, EMBEDDING_MODEL_NAME, seeded_dict)
-            print(f"[Startup Seed] Seeded {len(seeded_dict)} chapter topic embeddings to SQLite.")
-
-        # NOTE: Textbook chunk embeddings are NOT pre-seeded here.
-        # Unlike topic/chunk embeddings (which require diagnostic reproducibility),
-        # textbook embeddings are computed once on first real run (~10 chunks, ~$0.0002)
-        # and then permanently cached in SQLite. Pre-seeding them with algebraically
-        # constructed mock vectors causes cosine_similarity=0.0000 against real API embeddings.
-        # The textbook service's get_or_compute_textbook_embeddings() handles cache-miss automatically.
-
-    except Exception as seed_err:
-        print(f"[Startup Seed Notice]: {seed_err}")
+    # No embedding pre-seeding: synthetic vectors used to be written to the SQLite cache at startup,
+    # and they poison cosine matching against real text-embedding-3-small vectors. Every embedding
+    # cache now fills itself on first real use.
 
 def backfill_token_usage_from_csv():
     import csv as csv_module

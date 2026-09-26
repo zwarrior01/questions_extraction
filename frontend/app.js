@@ -6821,7 +6821,7 @@ function initYouTubeIngestion() {
 
         // Set Loading UI
         if (loadingBanner) {
-            loadingText.textContent = 'Running Layer 1 Topic Localization (gemini-embedding-2)...';
+            loadingText.textContent = 'Running Layer 1 Topic Localization (text-embedding-3-small)...';
             loadingSubtext.textContent = 'Embedding chunks, computing similarity matrix, running hysteresis & recursive boundary refinement...';
             loadingBanner.style.display = 'block';
         }

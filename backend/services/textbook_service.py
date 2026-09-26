@@ -1,7 +1,7 @@
 """
 Textbook Service for Q-Extract AI.
 Handles downloading NCERT / reference physics textbooks (e.g. from Google Drive),
-parsing PDF content, chunking into semantic sections, embedding with gemini-embedding-2,
+parsing PDF content, chunking into semantic sections, embedding with text-embedding-3-small,
 caching vectors in SQLite (textbook_chunk_embeddings), and cross-referencing unmatched
 video stretches to propose new syllabus topic definitions.
 """
@@ -173,7 +173,7 @@ def get_or_compute_textbook_embeddings(
     """
     Retrieves textbook chunks & embeddings from SQLite cache if present;
     otherwise downloads PDF, extracts chunks, computes batch embeddings with
-    gemini-embedding-2, and persists to SQLite.
+    text-embedding-3-small, and persists to SQLite.
     Returns (chunks_list, embeddings_list, is_from_cache).
     """
     # 1. Check SQLite Cache

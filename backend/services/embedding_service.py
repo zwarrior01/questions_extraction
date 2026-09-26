@@ -1,8 +1,11 @@
 """
-Embeddings service for Q-Extract AI YouTube ingestion (Layer 1 & Layer 2).
-Uses Google GenAI models/gemini-embedding-2 (8192 token input context, 3072 dimensions).
-Implements per-chapter topic embedding caching, subtopic caching, exponential backoff on 429,
-and cosine similarity matrix math.
+Embeddings service (project-wide standard: OpenAI text-embedding-3-small, 1536 dimensions).
+
+Used for YouTube/video ingestion (topic & subtopic localisation), textbook chunk matching and the
+pgvector columns in Supabase. Gemini embeddings were removed: Gemini is kept only for reading
+page images / figure coordinates. Implements per-chapter topic and per-topic subtopic caching
+(in-memory + SQLite, keyed by model name so vectors from different models never mix) and cosine
+similarity math.
 """
 
 import os
@@ -17,8 +20,8 @@ from backend.services.supabase_service import get_supabase_client
 env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 load_dotenv(env_path)
 
-# Default embedding model as specified: gemini-embedding-2
-EMBEDDING_MODEL_NAME = "models/gemini-embedding-2"
+# The one embedding model. SQLite caches are keyed by this name, so changing it re-embeds cleanly.
+EMBEDDING_MODEL_NAME = "text-embedding-3-small"
 
 # In-memory caches:
 # {chapter_id: {topic_id: [float, ...]}}
@@ -27,123 +30,18 @@ _CHAPTER_TOPIC_EMBEDDING_CACHE: Dict[str, Dict[str, List[float]]] = {}
 _TOPIC_SUBTOPIC_EMBEDDING_CACHE: Dict[str, Dict[str, List[float]]] = {}
 
 
-def get_gemini_client(api_key: Optional[str] = None):
-    """Initializes Google GenAI Client."""
-    from google import genai
-    key = api_key or os.getenv("GEMINI_API_KEY")
-    if not key:
-        raise ValueError("GEMINI_API_KEY is not configured in environment or request.")
-    key = key.strip("'\" ")
-    return genai.Client(api_key=key)
-
-
-def format_embedding_prompt(content: str) -> str:
-    """
-    Format prompt for gemini-embedding-2 classification matching.
-    gemini-embedding-2 does not use task_type parameter; task prefix is embedded directly in text.
-    """
-    clean_text = (content or "").strip()
-    return f"task: classification | query: {clean_text}"
-
-
-def _build_content_object(text: str):
-    """Wraps a single text string with classification task prompt inside its own types.Content object."""
-    from google.genai import types
-    formatted_prompt = format_embedding_prompt(text)
-    return types.Content(parts=[types.Part.from_text(text=formatted_prompt)])
-
-
-def _embed_with_retry(client, model: str, contents, max_retries: int = 6):
-    """
-    Executes embed_content with exponential backoff on 429 / RESOURCE_EXHAUSTED.
-    """
-    for attempt in range(max_retries):
-        try:
-            return client.models.embed_content(
-                model=model,
-                contents=contents
-            )
-        except Exception as e:
-            err_str = str(e)
-            if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "Quota" in err_str:
-                wait_sec = (2 ** attempt) * 2 + 3  # 5s, 7s, 11s, 19s, 35s, 67s
-                print(f"[Embedding Rate Limit 429] Backing off for {wait_sec}s (attempt {attempt + 1}/{max_retries})...")
-                time.sleep(wait_sec)
-            elif attempt < max_retries - 1 and ("503" in err_str or "500" in err_str or "UNAVAILABLE" in err_str):
-                time.sleep(2)
-            else:
-                raise
-    raise RuntimeError(f"Failed to embed content after {max_retries} attempts due to persistent rate limiting.")
-
-
 def embed_texts(
     texts: List[str],
     api_key: Optional[str] = None,
-    batch_size: int = 16
+    batch_size: int = 50
 ) -> List[List[float]]:
     """
-    Embeds a list of texts using models/gemini-embedding-2 with batched synchronous API calls.
-    Wraps each input text in its own types.Content object to ensure the Gemini API returns
-    one distinct 3072-dimensional embedding per Content item in exact input order in a single request.
-    Batches up to `batch_size` (default 16) items per request for optimal throughput and quota safety.
+    Embeds texts with OpenAI text-embedding-3-small (1536-dim), exact input order.
+    ``api_key`` is used only when it is an OpenAI key: some legacy routes forward the UI's
+    Gemini/DeepSeek key here, which must not be sent to OpenAI.
     """
-    if not texts:
-        return []
-
-    client = get_gemini_client(api_key=api_key)
-    all_embeddings: List[List[float]] = []
-
-    for i in range(0, len(texts), batch_size):
-        chunk_texts = texts[i:i + batch_size]
-        contents = [_build_content_object(t) for t in chunk_texts]
-
-        try:
-            res = _embed_with_retry(
-                client=client,
-                model=EMBEDDING_MODEL_NAME,
-                contents=contents
-            )
-
-            # Extract embeddings list from response
-            if hasattr(res, "embeddings") and res.embeddings:
-                if len(res.embeddings) != len(chunk_texts):
-                    raise RuntimeError(
-                        f"Batch embedding returned {len(res.embeddings)} embeddings for {len(chunk_texts)} contents."
-                    )
-                for item in res.embeddings:
-                    all_embeddings.append(list(item.values))
-            elif hasattr(res, "embedding") and res.embedding and len(chunk_texts) == 1:
-                all_embeddings.append(list(res.embedding.values))
-            else:
-                raise RuntimeError(f"Unexpected response structure for batch of {len(chunk_texts)} items: {res}")
-
-        except Exception as batch_err:
-            # Fallback to single-item Content calls with retry for this batch
-            print(f"Batch embedding fallback for slice [{i}:{i+len(chunk_texts)}]: {batch_err}")
-            for single_text in chunk_texts:
-                single_content = _build_content_object(single_text)
-                res_single = _embed_with_retry(
-                    client=client,
-                    model=EMBEDDING_MODEL_NAME,
-                    contents=single_content
-                )
-                if hasattr(res_single, "embedding") and res_single.embedding and hasattr(res_single.embedding, "values"):
-                    all_embeddings.append(list(res_single.embedding.values))
-                elif hasattr(res_single, "embeddings") and res_single.embeddings and len(res_single.embeddings) > 0:
-                    all_embeddings.append(list(res_single.embeddings[0].values))
-                else:
-                    raise RuntimeError(f"Failed single-item embedding fallback for '{single_text[:60]}...'") from batch_err
-                time.sleep(0.2)
-
-        # Brief delay between batches to respect API quota
-        if i + batch_size < len(texts):
-            time.sleep(0.4)
-
-    # Strict length guarantee
-    if len(all_embeddings) != len(texts):
-        raise RuntimeError(f"Total embeddings generated ({len(all_embeddings)}) does not match input count ({len(texts)}).")
-
-    return all_embeddings
+    key = api_key if (api_key and str(api_key).strip("'\" ").startswith("sk-")) else None
+    return embed_texts_openai(texts, api_key=key, batch_size=batch_size)
 
 
 def cosine_similarity(vec_a: List[float], vec_b: List[float]) -> float:

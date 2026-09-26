@@ -2,7 +2,7 @@
 YouTube transcript & embedding-based topic localization service for Q-Extract AI.
 Implements Layer 1 of qextract-youtube-ingestion-spec-v2-addendum.md:
 - Transcript chunking (5–8 min windows)
-- gemini-embedding-2 embeddings with per-chapter caching
+- text-embedding-3-small embeddings with per-chapter caching
 - Hysteresis (two-threshold) boundary detection
 - Non-contiguous topic occurrence detection
 - Recursive zoom-in on crossing boundaries
@@ -44,7 +44,7 @@ from backend.database import (
 )
 
 # Configuration Defaults
-DEFAULT_CHUNK_DURATION_SECONDS = 360    # 6 minutes (within 5–8 min range for gemini-embedding-2 8k tokens)
+DEFAULT_CHUNK_DURATION_SECONDS = 360    # 6 minutes (~1.2k tokens, well inside text-embedding-3-small's 8k limit)
 DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS = 75  # 75 seconds (appropriate for subtopic granularity, 60–90s)
 DEFAULT_MIN_RUN_LENGTH = 2              # Minimum consecutive chunks agreeing on a topic to confirm a topic switch
 DEFAULT_LOW_MARGIN_THRESHOLD = 0.008    # Margin below which a chunk is flagged as near a transition (seed for zoom-in)
@@ -257,7 +257,7 @@ def get_or_compute_video_chunk_embeddings(
 ) -> Tuple[List[List[float]], bool]:
     """
     Retrieves chunk embeddings for a video from the SQLite cache table or
-    computes them via Gemini API batch embedding and saves to cache.
+    computes them via OpenAI batch embedding and saves to cache.
     Returns (embeddings_list, is_from_cache).
     """
     if not chunks:
@@ -273,7 +273,7 @@ def get_or_compute_video_chunk_embeddings(
     if cached_entries is not None and len(cached_entries) == len(chunks):
         print(
             f"[Chunk Cache HIT] Reused {len(cached_entries)} cached embeddings for video '{video_id}' "
-            f"(model: '{embedding_model_name}', chunk_duration: {chunk_duration_sec}s). Skipped Gemini API call."
+            f"(model: '{embedding_model_name}', chunk_duration: {chunk_duration_sec}s). Skipped embedding API call."
         )
         embeddings = [entry["embedding"] for entry in cached_entries]
         return embeddings, True
@@ -1262,7 +1262,7 @@ def localize_topics_layer1(
         "detected_topics_count": detected_count,
         "non_contiguous_count": non_contiguous_count,
         "unmatched_stretches_count": len(unmatched_stretches),
-        "embedding_model_used": "models/gemini-embedding-2",
+        "embedding_model_used": EMBEDDING_MODEL_NAME,
         "boundary_model_used": boundary_model_name,
         "chunk_embeddings_from_cache": chunk_embeddings_from_cache,
         "token_usage": token_usage,
