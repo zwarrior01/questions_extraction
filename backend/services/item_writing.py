@@ -77,11 +77,8 @@ STEM
   scope. Never reproduce a textbook or exemplar question.
 - Positive phrasing; if a negative is essential write NOT / INCORRECT in capitals.
 - Exactly one answer an expert would defend. No clue words shared only with the key.
-- Geometry must be unambiguous: state which way an incline faces, the side of a pulley, the direction
-  of every acceleration relative to the body (e.g. "the incline rises to the left; the wedge is pushed
-  to the right, towards the incline's face"). If the answer changes with orientation, say it in words.
-- Conceptual items: every distractor must be clearly wrong on a careful reading, not a rewording of the
-  key or a statement a student could defend with the textbook.
+- State every orientation the answer depends on (which way an incline faces, pulley side, direction of
+  each acceleration). No distractor may be defensible from the textbook on a careful reading.
 DISTRACTORS (mcq / mtf options)
 - Every wrong option is the result of ONE specific, realistic student error (sign slip, factor 2,
   sin/cos swap, wrong frame, unit slip, textbook misconception). Name each in design.traps.

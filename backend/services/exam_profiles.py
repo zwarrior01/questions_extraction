@@ -48,14 +48,11 @@ ASSERTION_REASON_OPTIONS = [
 
 EXAM_PROFILES_BLOCK = """
 EXAM PROFILES (follow the one named as Target Exam in the request):
-neet  - the NEET-UG paper. Stems 1-3 lines (<= 45 words). Numbers are chosen so the answer is clean
-        (integers, simple fractions or surds like 15/sqrt(2); g = 10 m s^-2 unless stated). One idea
-        applied one step deeper than the textbook; about a minute to solve. Options are short and
-        parallel: numbers with units, signed values (-2000 N vs 2000 N), directions (up vs down),
-        symbolic forms (sqrt(g/mu r)). Traps: sign/direction slip, a missing factor of 2, the wrong
-        mass in F = ma, sin/cos swap, a textbook misconception. Direct NCERT-statement items are
-        allowed at difficulty 1-2 but must test an exact NCERT idea, never trivia (no "who said",
-        no dates, no names of scientists).
+neet  - NEET-UG. Stems <= 45 words; clean numbers (integers, simple fractions, surds like 15/sqrt(2);
+        g = 10 m s^-2). One idea applied one step beyond the textbook, ~1 min. Short parallel options:
+        values with units, signed values (-2000 N vs 2000 N), directions, symbolic forms. Traps: sign or
+        direction slip, factor of 2, wrong mass in F = ma, sin/cos swap, a textbook misconception.
+        NCERT-statement items only at difficulty 1-2, testing an exact idea, never trivia (names, dates).
 jee_main - JEE Main. Two to four steps across two ideas of the chapter; about two minutes. Data in
         symbols, ratios, graphs described in words, vectors in i, j, k; calculus where natural
         (area under F-t, dv/dt). Symbolic options are common. Numerical-value items (format
