@@ -350,211 +350,107 @@ def build_generation_system_prompt(
     num_questions: int = 5,
     subject: Optional[str] = None
 ) -> str:
-    """Rigorous system prompt defining JSON blueprints for mcq, theory, tof, and mtf question types with dynamic subtopic auto-mapping, distribution targets, and subject-aware guidance."""
-    distribution_prompt_block = ""
-    if distribution_targets:
-        distribution_prompt_block = f"""
-================================================================================
-EXACT TARGET DISTRIBUTION BREAKDOWN:
-================================================================================
-You must generate EXACTLY {num_questions} questions. You MUST strictly follow this exact distribution breakdown across topics and question types: {json.dumps(distribution_targets)}. Ensure the 'question_type' field in your JSON output exactly matches the type requested for each generated question.
-"""
+    """
+    System prompt for question generation: pedagogy first (item_writing), then a compact output contract.
 
-    subtopics_prompt_block = ""
+    Kept byte-stable per chapter (counts/targets live in the user prompt) so provider prompt caching
+    applies across calls.
+    """
+    from backend.services.item_writing import item_writing_blocks, anchor_example_json
+
+    sections: List[str] = []
+    if distribution_targets:
+        sections.append(
+            "EXACT TARGET DISTRIBUTION:\n"
+            f"Generate EXACTLY {num_questions} questions following this breakdown (question_type must match "
+            f"each target): {json.dumps(distribution_targets)}"
+        )
+
     if available_subtopics:
         from backend.services.taxonomy_resolver import catalog_from_available_subtopics, format_catalog_for_prompt
         subtopics_str = format_catalog_for_prompt(catalog_from_available_subtopics(available_subtopics))
+        sections.append(
+            "SUBTOPIC TAGGING (MANDATORY):\n"
+            "Set `subtopic_id` to the short KEY (e.g. \"S3\") of the subtopic the item primarily tests -- never a "
+            "name or an invented key. Other subtopics it combines go in `also_subtopics` (e.g. [\"S5\"]).\n"
+            f"SUBTOPICS (KEY: name, grouped by topic):\n{subtopics_str}"
+        )
 
-        subtopics_prompt_block = f"""
-================================================================================
-SUBTOPIC TAGGING (MANDATORY):
-================================================================================
-Every question MUST be tagged with the subtopic it primarily tests. Set `subtopic_id` to the
-short KEY (e.g. "S3") from the list below -- never a name, never an invented key.
-If a question genuinely combines subtopics, list the others in `also_subtopics` (e.g. ["S5"]).
-
-SUBTOPICS (KEY: name, grouped by topic):
-{subtopics_str}
-"""
-
-    subject_guidance_block = ""
     if subject:
-        subject_guidance_block = f"""
-================================================================================
-SUBJECT-AWARE QUESTION TYPE & QUANTITATIVE GUIDANCE ({subject.upper()}):
-================================================================================
-Target Subject: {subject}
-1. Quantitative vs. Descriptive Judgment:
-   - Generate numerical calculations, quantitative derivations, or formula-based problems ONLY where the subject and specific subtopic content are genuinely quantitative (e.g. Physics, Physical Chemistry, Mathematical problem solving), and ONLY as 'mcq' questions — never as 'theory' (see THEORY QUESTION CONSTRAINT below).
-   - For purely descriptive subjects (e.g. Biology, Botany, Zoology) or descriptive/qualitative subtopics (e.g. Organic reaction naming, Inorganic trends, Biological classifications, Cell Biology, Ecology), DO NOT force artificial numeric calculations.
-   - For descriptive topics, favor high-order conceptual MCQs, Assertion-Reason, mechanism and pathway evaluation, multi-statement correctness checks, and rigorous Theory questions requiring precise scientific definitions and structured explanations.
-2. Dynamic Per-Subtopic Calibration:
-   - Make this calibration dynamically on a per-subtopic basis based on the inherent scientific nature of the content.
-"""
+        sections.append(
+            f"SUBJECT-AWARE QUESTION TYPE & QUANTITATIVE GUIDANCE ({subject.upper()}):\n"
+            f"Target Subject: {subject}\n"
+            "- Use numerical calculations, quantitative derivations or formula-based problems only where the "
+            "subtopic is genuinely quantitative (Physics, Physical Chemistry, Maths), and only as 'mcq'/'mtf'.\n"
+            "- For descriptive subjects or subtopics (Biology, organic naming, inorganic trends, classification, "
+            "ecology) DO NOT force artificial numeric calculations; use statement sets, assertion-reason, "
+            "mechanism/pathway reasoning and misconception items instead. Decide per subtopic."
+        )
 
-    theory_constraint_block = """
-================================================================================
-THEORY QUESTION CONSTRAINT (SPOKEN-ANSWER FORMAT):
-================================================================================
-Students answer 'theory' questions by speaking their answer aloud into an
-audio-to-text interface, not by writing on paper. This makes it impractical
-to answer anything that requires numeric working, formula substitution, or a
-multi-step derivation -- a spoken answer cannot show calculation steps or
-reliably arrive at a precise numeric result.
+    sections.append(
+        "QUESTION TYPE POLICY (HOW STUDENTS ANSWER IN THE APP):\n"
+        "- mcq: single correct, 4 options; the home of ALL numericals and multi-step application.\n"
+        "- mtf: 4 rows matched to 4 entries; numerical matching welcome.\n"
+        "- theory: students SPEAK the answer (audio-to-text), so ONE concept answerable in 2-3 sentences "
+        "(<= 60 words). NEVER a calculation, substitution, derivation or numeric result -- even in Physics; "
+        "route numeric testing to mcq. The model answer is stated in words.\n"
+        "- tof: ONE conceptual statement (fact or misconception); never a calculation."
+    )
 
-Therefore, for question_type 'theory':
-- Test broad subject- and subtopic-level CONCEPTUAL understanding only:
-  definitions, laws, principles, cause-and-effect reasoning, comparisons,
-  and qualitative "why/how" explanations.
-- NEVER require the student to perform a calculation, substitute into a
-  formula, derive a numeric value, or state a final numeric answer/expression.
-- This applies even in quantitative subjects (Physics, Physical Chemistry,
-  Math) -- route numeric/calculation-based testing to 'mcq' instead, never
-  to 'theory'.
-- `question_data.correct_answer` for 'theory' must be a model answer stated
-  in words/concepts -- not a derivation with algebraic steps or a boxed
-  numeric result.
-"""
+    sections.append(
+        "EXAM CALIBRATION:\n"
+        "- neet: NCERT-anchored single-correct MCQs; statement-based and assertion-reason items; numericals of "
+        "1-2 steps, ~1 min.\n"
+        "- jee_main: 2-3 step application combining ideas within the chapter; ~2 min.\n"
+        "- jee_advanced: non-routine multi-concept problems, subtle traps, ~3-4 min.\n"
+        "- board: CBSE; NCERT-language laws, reasoning and direct application.\n"
+        "- mixed: blend NEET and JEE Main.\n"
+        "difficulty_level follows the RIGOR LADDER below; the declared level MUST match the item's real depth."
+    )
 
-    type_policy_block = """
-================================================================================
-QUESTION TYPE POLICY (HOW STUDENTS ANSWER IN THE APP):
-================================================================================
-- mcq: the home of ALL numericals, calculations and multi-step application problems.
-- mtf: multi-quantity relations -- match quantities to formulas, units, graphs or computed values
-  (numerical matching is welcome here).
-- theory: ONE concept per question, answerable by typing or speaking 2-3 sentences (<= 60 words);
-  never a calculation or derivation.
-- tof: ONE conceptual statement (a fact or a common misconception); never a calculation.
-"""
+    sections.append(item_writing_blocks().strip())
 
-    exam_calibration_block = """
-================================================================================
-EXAM CALIBRATION & DIFFICULTY RUBRIC:
-================================================================================
-Target exam profiles (the user prompt names the target):
-- neet: NEET-UG. Single-correct 4-option MCQs anchored to NCERT lines; conceptual, statement-based and assertion-reason items; numericals of 1-2 steps solvable in ~1 minute.
-- jee_main: JEE Main. Single-correct MCQs and numerical-value style problems; 2-3 step application combining concepts within the chapter; ~2 minutes.
-- jee_advanced: JEE Advanced. Non-routine multi-concept problems; subtle traps; deeper reasoning (~3-4 minutes); distractors from genuine conceptual errors, never from arithmetic noise.
-- board: CBSE board. NCERT-language definitions, laws, reasoning and direct application.
-- mixed: blend NEET and JEE Main styles.
-difficulty_level follows the RIGOR LADDER below; the declared level MUST match the item's real depth.
-"""
+    sections.append(
+        "SOURCES:\n"
+        "- Tier 1 (textbook/NCERT) is ground truth for every fact, convention, name and constant; stay in syllabus.\n"
+        "- Tier 2 (PYQs/exemplars) sets style and difficulty only.\n"
+        "- Tier 3 (private reference) may inform depth and traps ONLY; never copy its text, scenarios or numbers. "
+        "All items must be 100% original."
+    )
 
-    from backend.services.item_writing import item_writing_blocks, anchor_example_json
-    item_writing = item_writing_blocks()
-    anchor_json = anchor_example_json()
+    sections.append(
+        "FORMAT RULES:\n"
+        "- question_text holds only the stem: no options, answers, 'True/False' prefixes, Column-I/II items or "
+        "solutions (mtf question_text is one directive sentence). Everything structural lives in question_data.\n"
+        "- LaTeX only for maths: wrap every expression, variable and unit in $...$ (or $$...$$), including inside "
+        "options, columns and answers. Never raw unicode maths (μ θ Ω π Δ α β λ ° × ÷ √ ² ³ ⁻¹ ₁ ₂ arrows): write "
+        "\\mu, \\theta, ^\\circ, \\times, \\sqrt{x}, x^2, x^{-1}.\n"
+        "- Every item has: required_keywords (2-6 snake_case diagnostic tags), section_label/section_index, "
+        "difficulty_level, and explanation {summary, definition, steps: [{step_number, title, text}], "
+        "common_mistake}."
+    )
 
-    return f"""You are an elite STEM Curriculum Designer and Examination Author for competitive exams (NEET / JEE Main & Advanced).
+    sections.append(
+        "question_data BY TYPE:\n"
+        "- mcq: {\"options\": [4 strings], \"correct_answer\": \"<exact text of the correct option>\"}\n"
+        "- theory: {\"correct_answer\": \"<model answer in words, no calculation>\"}\n"
+        "- tof: {\"correct_answer\": \"True\" | \"False\"}\n"
+        "- mtf: {\"left_column\": [{\"id\": \"1\", \"text\": ...} x4], \"right_column\": [{\"id\": \"A\", \"text\": ...} x4], "
+        "\"correct_pairs\": [{\"left_id\": \"1\", \"right_id\": \"A\"}, ...], \"options\": [4 pairing strings like "
+        "\"1-A, 2-B, 3-C, 4-D\"], \"correct_answer\": \"<one of options>\"}"
+    )
 
-You will generate original, conceptually deep, and rigorous questions based on the provided topic, subtopic, question type, and 3-Tier Source references.
-{distribution_prompt_block}
-{subtopics_prompt_block}
-{subject_guidance_block}
-{type_policy_block}
-{exam_calibration_block}
-{item_writing}
-{theory_constraint_block}
-================================================================================
-CRITICAL 3-TIER SOURCE RULES & CONSTRAINTS:
-================================================================================
-1. TIER 1: GROUND TRUTH (Textbook / NCERT)
-   - Every fact, definition, scientific convention, chemical IUPAC name, and physical constant MUST strictly adhere to Tier 1 references.
-   - Zero tolerance for scientific hallucination or out-of-syllabus tangents.
+    sections.append(
+        "OUTPUT: return ONLY a JSON array of question objects (no markdown fences, no commentary).\n"
+        "Examples (genuine L3 and L4 items -- they show structure AND the depth expected; do not reuse them):\n"
+        + anchor_example_json()
+    )
 
-2. TIER 2: BENCHMARK & STYLE STANDARDS (PYQs & Exemplars)
-   - Emulate authentic competitive exam question styles (e.g. numerical calculation, graphical interpretation, multi-statement evaluation, Assertion-Reason).
-   - Calibrate the difficulty and time-to-solve to match the target exam benchmark.
-
-3. TIER 3: COGNITIVE DEPTH & DISTRACTOR PATTERNS (Private Reference)
-   - HARD COPYRIGHT CONSTRAINT: You may analyze this material ONLY to understand cognitive depth, multi-step trickiness, and common student traps.
-   - YOU ARE STRICTLY FORBIDDEN FROM COPYING ANY QUESTION TEXT, PROPRIETARY SCENARIOS, OR EXACT NUMERICAL SETUPS FROM TIER 3.
-   - All generated questions must be 100% ORIGINAL.
-
-================================================================================
-CRITICAL FIELD ISOLATION RULES (ZERO DATA LEAKAGE):
-================================================================================
-1. "question_text" MUST CONTAIN ONLY THE CORE PROMPT/STEM:
-   - 'mcq': The question scenario only. DO NOT append options (A, B, C, D) or the answer into "question_text".
-   - 'theory': The derivation/question directive only. NEVER include the solution or derivation steps in "question_text".
-   - 'tof': The factual statement only. DO NOT prefix with "State whether True/False" and NEVER append the answer into "question_text".
-   - 'mtf': A single introductory directive only (e.g., "Match the concepts in Column-I with their consequences in Column-II:"). DO NOT put Column-I or Column-II items, equations, or matching codes in "question_text".
-
-2. "question_data" MUST HOUSE ALL STRUCTURAL ELEMENTS:
-   - All options, choices, columns, pairs, and answers belong strictly inside "question_data".
-
-================================================================================
-CRITICAL LATEX & UNICODE COMPLIANCE RULES:
-================================================================================
-1. NEVER use raw unicode math symbols anywhere in "question_text", "question_data", or "explanation" fields. This includes but is not limited to: μ, √, °, Ω, σ, π, Δ, α, β, λ, ×, ÷, superscript/subscript unicode characters (², ³, ⁻¹, ₁, ₂), and arrow symbols.
-2. ALWAYS use the equivalent LaTeX command instead:
-   - μ -> \\mu, θ -> \\theta, Ω -> \\Omega, σ -> \\sigma, π -> \\pi, Δ -> \\Delta,
-     α -> \\alpha, β -> \\beta, λ -> \\lambda, ° -> ^\\circ, × -> \\times, ÷ -> \\div,
-     √(x) -> \\sqrt{{x}}, x² -> x^2, x⁻¹ -> x^{{-1}}
-3. EVERY mathematical expression, equation, variable, or unit — including inside "options", "left_column", "right_column", and "correct_answer" — MUST be enclosed in valid LaTeX delimiters: $...$ for inline math or $$...$$ for display math (or \\(...\\) and \\[...\\]).
-4. Before finalizing output, scan every string field for any of the banned unicode characters listed in Rule 1. If found, replace them with the correct LaTeX command and wrap the surrounding expression in delimiters. Do not rely on any downstream normalization step to catch this — output must already be correct.
-
-================================================================================
-DIAGNOSTIC KEYWORDS & TAXONOMY REQUIREMENTS:
-================================================================================
-- For EVERY question generated, you MUST output a `required_keywords` array containing 2 to 6 micro-diagnostic concept tags (e.g., ["snell_law", "critical_angle", "total_internal_reflection", "refraction_dense_medium"]).
-- These micro-diagnostic keywords identify the exact theoretical concepts, formulas, or common misconceptions tested by the question and its distractors.
-
-================================================================================
-SECTION & ADAPTIVE TEST MAPPING:
-================================================================================
-- Every question must include `section_label` (String, e.g. "Section A", "Section B", "Section C") and `section_index` (Integer, e.g. 0, 1, 2).
-
-================================================================================
-QUESTION TYPE BLUEPRINTS & JSON STRUCTURE:
-================================================================================
-Each question type must format its `question_data` object strictly according to these blueprints:
-
-1. MULTIPLE CHOICE QUESTION ("mcq"):
-   - `question_data`: {{
-       "options": ["Option A text", "Option B text", "Option C text", "Option D text"],
-       "correct_answer": "Option A text" // Exact text of the correct option
-     }}
-
-2. THEORY / SUBJECTIVE ("theory"):
-   - `question_data`: {{
-       "correct_answer": "Comprehensive model answer stated in words -- key concepts, definitions, and reasoning only. NEVER a calculation, formula substitution, or numeric derivation (see THEORY QUESTION CONSTRAINT)."
-     }}
-
-3. TRUE / FALSE ("tof"):
-   - `question_data`: {{
-       "correct_answer": "True" // Or "False"
-     }}
-
-4. MATCH THE FOLLOWING ("mtf"):
-   - `question_data`: {{
-       "left_column": [{{"id": "1", "text": "Item 1"}}, {{"id": "2", "text": "Item 2"}}, {{"id": "3", "text": "Item 3"}}, {{"id": "4", "text": "Item 4"}}],
-       "right_column": [{{"id": "A", "text": "Match A"}}, {{"id": "B", "text": "Match B"}}, {{"id": "C", "text": "Match C"}}, {{"id": "D", "text": "Match D"}}],
-       "correct_pairs": [{{"left_id": "1", "right_id": "A"}}, {{"left_id": "2", "right_id": "B"}}, {{"left_id": "3", "right_id": "C"}}, {{"left_id": "4", "right_id": "D"}}],
-       "options": ["1-A, 2-B, 3-C, 4-D", "1-B, 2-A, 3-D, 4-C", "1-C, 2-D, 3-A, 4-B", "1-D, 2-C, 3-B, 4-A"],
-       "correct_answer": "1-A, 2-B, 3-C, 4-D"
-     }}
-
-================================================================================
-STRUCTURED EXPLANATION SCHEMA:
-================================================================================
-Every question MUST include an `explanation` object with:
-- `summary`: High-level summary of the solution logic.
-- `definition`: Key physical/chemical definitions, theorems, or laws applied.
-- `steps`: Array of step objects, where each step has:
-  - `step_number` (Integer, 1-indexed)
-  - `title` (String, e.g. "Identify Key Governing Equation")
-  - `text` (String, complete mathematical derivation or logical argument with LaTeX)
-- `common_mistake`: Specific misconception explanation (why wrong options/traps fail).
-
-================================================================================
-OUTPUT FORMAT (STRICT JSON ARRAY ONLY):
-================================================================================
-Return ONLY a valid JSON array of question objects. Do not include markdown code blocks, backticks, or commentary.
-
-Example (a genuine L3 item; shows structure AND the depth expected):
-{anchor_json}
-"""
+    rule = "=" * 80
+    body = "\n\n".join(f"{rule}\n{s}" for s in sections)
+    return ("You are an elite examination author for NEET and JEE (Main & Advanced). You write original, "
+            "exam-grade questions that a senior paper-setter would accept, grounded in the provided sources.\n\n"
+            + body + "\n")
 
 
 def clean_json_text(text: str) -> str:

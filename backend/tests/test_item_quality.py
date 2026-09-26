@@ -139,3 +139,21 @@ def test_anchor_selection_prefers_relevant_hard_exemplar_items():
     anchors = select_anchors(rows, ["Projectile Motion"], "mcq", k=1)
     assert anchors and anchors[0].startswith("A projectile is fired")
     assert covered_concepts(rows) == ["projectile_range"]
+
+
+def test_depth_levers_required_by_level():
+    few = _mcq("A 2 kg block on a rough incline is pushed by a horizontal force; find the work done by friction.",
+               diff=4, design={"concepts": ["friction", "work"], "steps": 3, "levers": ["combine"]})
+    enough = _mcq("A 2 kg block on a rough incline is pushed by a horizontal force; find the work done by friction.",
+                  diff=4, design={"concepts": ["friction", "work"], "steps": 3, "levers": ["combine", "hidden"]})
+    assert any("lever" in i for i in iw.rigor_issues(few))
+    assert iw.rigor_issues(enough) == []
+
+
+def test_prompt_is_compact_and_has_both_anchors():
+    prompt = gen.build_generation_system_prompt(subject="Physics")
+    assert len(prompt) < 16000  # was ~18.4k chars before compaction
+    assert "DEPTH LEVERS" in prompt and "SOLVE BEFORE OPTIONS" in prompt
+    anchors = json.loads(iw.anchor_example_json())
+    assert [a["difficulty_level"] for a in anchors] == [3, 4]
+    assert all(iw.rigor_issues(a) == [] for a in anchors)

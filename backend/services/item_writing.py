@@ -33,11 +33,19 @@ L4 JEE Main    - >= 2 concepts integrated, 2-4 steps. Data arrives in a non-obvi
                  relative change, a graph/table, an intermediate quantity to find first). ~2 min.
 L5 JEE Adv     - >= 3 steps across >= 2 concepts; a non-standard model, special/limiting case or
                  "how does X change when..." analysis. No plug-and-chug. ~3-4 min.
+DEPTH LEVERS (L3 needs >= 1, L4 >= 2, L5 >= 3; name them in design.levers):
+  combine   - two laws/subtopics must both be used (e.g. friction + kinematics, momentum + energy)
+  hidden    - an intermediate quantity must be found first; it is not asked for directly
+  form      - data arrives as a ratio, relative change, graph/table described in words, or symbols only
+  condition - a limiting/special case or a change mid-problem (string snaps, surface turns rough, lift decelerates)
+  model     - a real or experimental situation the student must translate (choose system, frame, FBD)
+  trap      - a step where the hasty method gives one of the distractors
 BANNED for difficulty_level >= 2 (these are what make a bank look amateur):
 - "What is the SI unit / dimension / formula of ...", "Define ...", "... is called / known as",
   "Who discovered / proposed ...", "Which of the following is a vector/scalar".
 - Single-substitution numericals (every value given, one formula, one step).
 - Copying a textbook sentence and blanking a word.
+- A textbook worked example with only the numbers changed (e.g. plain Atwood tension, v proportional to sqrt(R)).
 """
 
 ARCHETYPES = """
@@ -75,7 +83,9 @@ DISTRACTORS (mcq / mtf options)
 - The key must not be the longest or most hedged option.
 - Never "all of the above", "none of the above" or "both (a) and (b)" (statement-set archetype
   uses "I and II only" style options instead).
-SELF-CHECK before output: solve each item cold from the stem; confirm the key, confirm every trap
+SOLVE BEFORE OPTIONS: write design.work (the actual solution to the final value) BEFORE the options.
+The key must equal that result; each distractor must be the value produced by one named trap.
+SELF-CHECK before output: re-solve each item cold from the stem; confirm the key, confirm every trap
 is actually wrong, confirm the item meets its RIGOR LADDER level. Rewrite anything that fails.
 """
 
@@ -85,8 +95,10 @@ DESIGN FIRST (plan-then-write, keep it terse):
 ================================================================================
 Each question object STARTS with a `design` object, written before the question itself:
   "design": {"archetype": "<one archetype name>", "concepts": ["<concept 1>", "<concept 2>"],
-             "steps": <int reasoning steps>, "traps": ["<option text or letter>: <error it models>", ...]}
-<= 40 words total. concepts/steps must satisfy the RIGOR LADDER for the item's difficulty_level.
+             "levers": ["<lever>", ...], "steps": <int reasoning steps>,
+             "work": "<compact solution to the final value; formulas ok; <= 35 words>",
+             "traps": ["<option letter>: <error it models>", ...]}
+Keep it terse. concepts/levers/steps must satisfy the RIGOR LADDER for the item's difficulty_level.
 """
 
 # A genuine L3 anchor. json.dumps keeps LaTeX backslashes valid JSON (\\sin), which
@@ -96,7 +108,9 @@ _ANCHOR_EXAMPLE = [{
     "design": {
         "archetype": "compare-and-rank",
         "concepts": ["complementary launch angles give equal range", "T proportional to sin(theta), H to sin^2(theta)"],
+        "levers": ["combine", "trap"],
         "steps": 3,
+        "work": "sin60 = sin120 so R equal; T ratio sin30:sin60 = 1:sqrt3; H ratio sin^2 30:sin^2 60 = 1:3",
         "traps": ["1: takes H proportional to sin(theta)", "2: assumes equal range means equal flight time",
                   "4: takes range proportional to cos(theta)"],
     },
@@ -127,11 +141,44 @@ _ANCHOR_EXAMPLE = [{
         "common_mistake": "Assuming equal range implies equal flight time, or scaling height with $\\sin\\theta$ instead of $\\sin^2\\theta$.",
     },
     "required_keywords": ["projectile_range", "complementary_angles", "time_of_flight", "maximum_height"],
+}, {
+    "design": {
+        "archetype": "multi-step numerical with a hidden intermediate",
+        "concepts": ["connected bodies with kinetic friction", "kinematics after a condition change"],
+        "levers": ["combine", "hidden", "condition"],
+        "steps": 4,
+        "work": "a = (30 - 0.25*20)/5 = 5; v(2 s) = 10; after snap A decelerates at mu*g = 2.5; s = 10^2/(2*2.5) = 20 m",
+        "traps": ["A: friction on total mass in phase 1 (a = 3.5, v = 7)", "B: keeps a = 5 as the deceleration",
+                  "D: ignores friction in phase 1 (a = 6, v = 12)"],
+    },
+    "question_text": "Block A of mass $2\\,\\text{kg}$ on a rough horizontal table ($\\mu_k = 0.25$) is tied by a light string over a smooth pulley at the edge to block B of mass $3\\,\\text{kg}$ hanging freely. The system is released from rest and the string snaps after $2\\,\\text{s}$. How far does A slide on the table after the string snaps? (Take $g = 10\\,\\text{m s}^{-2}$; A does not reach the pulley.)",
+    "question_type": "mcq",
+    "subtopic_id": "S2",
+    "section_label": "Section B",
+    "section_index": 1,
+    "difficulty_level": 4,
+    "question_data": {
+        "options": ["$9.8\\,\\text{m}$", "$10\\,\\text{m}$", "$20\\,\\text{m}$", "$28.8\\,\\text{m}$"],
+        "correct_answer": "$20\\,\\text{m}$",
+    },
+    "correct_answer": "C",
+    "explanation": {
+        "summary": "Find the common acceleration with friction, the speed at the snap, then the friction-only deceleration of A.",
+        "definition": "Connected bodies share one acceleration; after the string snaps only kinetic friction acts on A.",
+        "steps": [
+            {"step_number": 1, "title": "Common acceleration", "text": "$a = \\frac{m_B g - \\mu_k m_A g}{m_A + m_B} = \\frac{30 - 5}{5} = 5\\,\\text{m s}^{-2}$."},
+            {"step_number": 2, "title": "Speed at the snap", "text": "$v = a t = 10\\,\\text{m s}^{-1}$."},
+            {"step_number": 3, "title": "Deceleration of A", "text": "Only friction acts: $a' = \\mu_k g = 2.5\\,\\text{m s}^{-2}$."},
+            {"step_number": 4, "title": "Sliding distance", "text": "$s = \\frac{v^2}{2a'} = \\frac{100}{5} = 20\\,\\text{m}$."},
+        ],
+        "common_mistake": "Using friction on both blocks, or keeping the pre-snap acceleration after the string snaps.",
+    },
+    "required_keywords": ["connected_bodies", "kinetic_friction", "string_snaps", "kinematics"],
 }]
 
 
 def anchor_example_json() -> str:
-    return json.dumps(_ANCHOR_EXAMPLE, ensure_ascii=False, indent=1)
+    return json.dumps(_ANCHOR_EXAMPLE, ensure_ascii=False, separators=(",", ":"))
 
 
 def item_writing_blocks() -> str:
@@ -238,6 +285,9 @@ def rigor_issues(item: Dict[str, Any], target_difficulty: Optional[int] = None) 
             steps = 0
         if len(concepts) < 2 and steps < 2:
             issues.append(f"design shows 1 concept / {steps} step, L{level} needs >= 2 ideas or steps")
+        levers = design.get("levers")
+        if isinstance(levers, list) and q_type in ("mcq", "mtf") and len(levers) < level - 2:
+            issues.append(f"only {len(levers)} depth lever(s); L{level} needs >= {level - 2}")
 
     if q_type == "mcq":
         opts = _option_texts(item)
