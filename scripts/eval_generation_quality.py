@@ -5,9 +5,13 @@ Question-quality evaluation: baseline prompt (commit 2f961f5) vs the current ite
     AB_ARMS=new AB_OUT=run2.json python scripts/eval_generation_quality.py
     python scripts/eval_generation_quality.py --report run2.json [more.json ...]
 
-Uses GEMINI_API_KEY (OpenAI-compatible endpoint) for generator, solver and judge, so it runs
-without Supabase / Muse access. Watch your Gemini spend cap: one full run is ~60 generator
-calls' worth of tokens plus ~55 solver and ~55 judge calls. Results land in eval_runs/.
+Generator defaults to Muse (muse-spark-1.2-contributor via META_API_KEY / META_BASE_URL); the
+independent solver and blind judge default to Gemini. Override per role:
+    AB_GEN_PROVIDER=meta|gemini|deepseek   AB_GEN_MODEL=...
+    AB_SOLVER_PROVIDER=...                 AB_SOLVER_MODEL=...
+    AB_JUDGE_PROVIDER=...                  AB_JUDGE_MODEL=...
+A preflight call per role runs first, and the run stops on a spend-cap error instead of retrying.
+Cost: ~18 generator calls, ~55 solver and ~55 judge calls. Results land in eval_runs/.
 
 Same NCERT chapter text (Class 11 Physics Ch.4 Laws of Motion, real PDF in backend/data),
 same generator model, same requests. Then:
@@ -34,14 +38,47 @@ from dotenv import dotenv_values
 from openai import OpenAI
 import pdfplumber
 
-GEN_MODEL = os.getenv("AB_GEN_MODEL", "gemini-3.5-flash-lite")
-SOLVER_MODEL = os.getenv("AB_SOLVER_MODEL", "gemini-3.6-flash")
-JUDGE_MODEL = os.getenv("AB_JUDGE_MODEL", "gemini-3.1-pro-preview")
+# Each role picks a provider: meta (Muse, the production generator), gemini or deepseek.
+GEN_PROVIDER = os.getenv("AB_GEN_PROVIDER", "meta")
+SOLVER_PROVIDER = os.getenv("AB_SOLVER_PROVIDER", "gemini")
+JUDGE_PROVIDER = os.getenv("AB_JUDGE_PROVIDER", "gemini")
+_DEFAULT_MODEL = {"meta": "muse-spark-1.2-contributor", "gemini": "gemini-3.6-flash", "deepseek": "deepseek-v4-pro"}
+GEN_MODEL = os.getenv("AB_GEN_MODEL", _DEFAULT_MODEL[GEN_PROVIDER])
+SOLVER_MODEL = os.getenv("AB_SOLVER_MODEL", _DEFAULT_MODEL[SOLVER_PROVIDER])
+JUDGE_MODEL = os.getenv("AB_JUDGE_MODEL", "gemini-3.1-pro-preview" if JUDGE_PROVIDER == "gemini" else _DEFAULT_MODEL[JUDGE_PROVIDER])
 
 env = dotenv_values("backend/.env")
-KEY = env["GEMINI_API_KEY"].strip("'\" ")
-BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
-raw_client = OpenAI(api_key=KEY, base_url=BASE, timeout=300, max_retries=3)
+_PROVIDERS = {
+    "meta": ("META_API_KEY", env.get("META_BASE_URL") or os.getenv("META_BASE_URL") or "https://api.meta.ai/v1"),
+    "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+    "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com"),
+}
+
+
+def _client(provider):
+    key_name, base = _PROVIDERS[provider]
+    key = (env.get(key_name) or os.getenv(key_name) or "").strip("'\" ")
+    return OpenAI(api_key=key, base_url=base, timeout=300, max_retries=2)
+
+
+gen_client, solver_client, judge_client = _client(GEN_PROVIDER), _client(SOLVER_PROVIDER), _client(JUDGE_PROVIDER)
+CLIENT_FOR_MODEL = {GEN_MODEL: gen_client, SOLVER_MODEL: solver_client, JUDGE_MODEL: judge_client}
+PROVIDER_FOR_MODEL = {GEN_MODEL: GEN_PROVIDER, SOLVER_MODEL: SOLVER_PROVIDER, JUDGE_MODEL: JUDGE_PROVIDER}
+
+
+def preflight():
+    """One tiny call per role; stop before spending anything if a provider is unreachable or capped."""
+    ok = True
+    for role, model in (("generator", GEN_MODEL), ("solver", SOLVER_MODEL), ("judge", JUDGE_MODEL)):
+        try:
+            CLIENT_FOR_MODEL[model].chat.completions.create(
+                model=model, messages=[{"role": "user", "content": "Reply with: ok"}], max_tokens=5)
+            print(f"preflight {role:9s} {PROVIDER_FOR_MODEL[model]}:{model} ok")
+        except Exception as e:
+            ok = False
+            print(f"preflight {role:9s} {PROVIDER_FOR_MODEL[model]}:{model} FAILED: {str(e)[:160]}")
+    if not ok:
+        sys.exit("Aborting before any test spend. Fix access/quota or choose another provider (AB_*_PROVIDER).")
 
 usage = {"old": {"calls": 0, "in": 0, "out": 0, "upgrade_calls": 0}, "new": {"calls": 0, "in": 0, "out": 0, "upgrade_calls": 0}}
 lock = threading.Lock()
@@ -56,7 +93,7 @@ class Recorder:
 
     def create(self, **kw):
         kw["model"] = GEN_MODEL  # generator is fixed for both arms
-        resp = raw_client.chat.completions.create(**kw)
+        resp = gen_client.chat.completions.create(**kw)
         u = getattr(resp, "usage", None)
         with lock:
             d = usage[self.cond]
@@ -150,12 +187,15 @@ def key_letter(q):
 def ask_json(model, prompt, retries=8):
     for a in range(retries):
         try:
-            r = raw_client.chat.completions.create(model=model, messages=[{"role": "user", "content": prompt}],
-                                                   response_format={"type": "json_object"})
+            extra = {} if PROVIDER_FOR_MODEL.get(model) == "meta" else {"response_format": {"type": "json_object"}}
+            r = CLIENT_FOR_MODEL[model].chat.completions.create(
+                model=model, messages=[{"role": "user", "content": prompt}], **extra)
             import json_repair
             return json_repair.repair_json(r.choices[0].message.content or "{}", return_objects=True)
         except Exception as e:
             print(f"[{model}] retry {a + 1}: {str(e)[:80]}")
+            if "spending cap" in str(e) or "insufficient" in str(e).lower():
+                sys.exit(f"{model}: quota/spend cap reached -- stopping. {str(e)[:120]}")
             time.sleep(20 if "429" in str(e) else 4)
     return {}
 
@@ -201,6 +241,7 @@ def judge(q):
 
 
 def main():
+    preflight()
     t0 = time.time()
     arms = [a for a in (("old", old), ("new", new)) if a[0] in os.getenv("AB_ARMS", "old,new")]
     tasks = [(c, m, j) for j in JOBS for c, m in arms]
