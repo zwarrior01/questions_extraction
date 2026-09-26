@@ -2129,7 +2129,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
 
     card.className = CARD_CLS;
 
-    const typeLabels = { mcq:'MCQ', mcq_multi:'MCQ (Multi-correct)', tof:'True/False', mtf:'Match Following', theory:'Theory/Subjective', subjective:'Subjective' };
+    const typeLabels = { mcq:'MCQ', mcq_multi:'MCQ (Multi-correct)', tof:'True/False', mtf:'Match Following', theory:'Theory/Subjective', subjective:'Subjective', fib:'Numerical / Fill-in' };
     const qTypeStr = (q.question_type || 'mcq').toLowerCase();
     const typeBadge = `<span class="pill pill-type pill-${qTypeStr}">${typeLabels[qTypeStr] || 'MCQ'}</span>`;
 
@@ -2226,6 +2226,25 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
             </div>`;
         });
         optionsHTML += '</div>';
+    }
+    const innerQD = q.question_data || {};
+    if (qTypeStr === 'fib' && Array.isArray(innerQD.blanks)) {
+        // Numerical-value / fill-in items: show each blank's key, unit, tolerance and word bank
+        optionsHTML = `<div class="${OPTIONS_LIST_CLS}">` + innerQD.blanks.map(b => `
+            <div class="${OPTION_ITEM_CLS} correct">
+                <span class="${OPT_LABEL_CLS}">[${escapeHTML(String(b.id ?? ''))}]</span>
+                <span class="${OPT_TEXT_CLS}">${escapeHTML(String(b.correct ?? ''))} ${escapeHTML(b.unit || '')}${b.tolerance != null && b.tolerance !== '' ? ` <small>(± ${escapeHTML(String(b.tolerance))})</small>` : ''}${Array.isArray(b.word_bank) && b.word_bank.length ? ` <small style="color: var(--text-muted);">· word bank: ${b.word_bank.map(w => escapeHTML(String(w))).join(', ')}</small>` : ''}</span>
+            </div>`).join('') + '</div>';
+    } else if (qTypeStr === 'mtf' && Array.isArray(innerQD.left_column) && !optionsHTML) {
+        const colRows = (col) => col.map(r => `<div><strong>${escapeHTML(String(r.id ?? ''))}.</strong> ${escapeHTML(r.text || '')}</div>`).join('');
+        optionsHTML = `<div class="${OPTIONS_LIST_CLS}" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><em>Column I</em>${colRows(innerQD.left_column)}</div><div><em>Column II</em>${colRows(innerQD.right_column || [])}</div></div>`
+            + (Array.isArray(innerQD.options) ? `<div class="${OPTIONS_LIST_CLS}">` + innerQD.options.map((o, i) =>
+                `<div class="${OPTION_ITEM_CLS} ${o === innerQD.correct_answer ? 'correct' : ''}"><span class="${OPT_LABEL_CLS}">${'ABCD'[i] || ''}</span><span class="${OPT_TEXT_CLS}">${escapeHTML(o)}</span></div>`).join('') + '</div>' : '');
+    }
+    const formatLabels = { statement_set: 'Statement set', assertion_reason: 'Assertion-Reason', case_based: 'Case-based', numerical: 'Numerical value' };
+    if (formatLabels[q.format]) {
+        optionsHTML = `<span class="pill" style="font-size:10px;margin-bottom:6px;display:inline-block;">${formatLabels[q.format]}${q.case_group_id ? ' · ' + escapeHTML(q.case_group_id) : ''}</span>` + optionsHTML;
     }
     const keyHTML = q.answer_key
         ? `<span class="key-badge"><i class="fa-solid fa-circle-check"></i> Key: ${q.answer_key}</span>`

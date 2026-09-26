@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Q-Extract AI · Question Bank Studio</title>
+    <title>Q-Extract AI Â· Question Bank Studio</title>
     <meta name="description" content="Create, extract, verify and publish exam-grade NEET/JEE questions.">
     <script>/* apply the saved theme before first paint (no flash) */
     (function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
@@ -111,7 +111,7 @@
                 </div>
                 <div class="header-actions">
                     <button class="cmdk-trigger" id="cmdk-open" aria-label="Search pages and actions">
-                        <i class="fa-solid fa-magnifying-glass"></i><span class="label">Jump to…</span><kbd>Ctrl K</kbd>
+                        <i class="fa-solid fa-magnifying-glass"></i><span class="label">Jump toâ€¦</span><kbd>Ctrl K</kbd>
                     </button>
                     <button class="btn btn-outline btn-sm header-batch-btn" id="check-batch-status-btn" title="Check active verification jobs and apply finished verdicts">
                         <i class="fa-solid fa-arrows-rotate" id="batch-poll-icon"></i>
@@ -151,7 +151,7 @@
                         <div class="card" id="settings-models">
                             <div class="section-title">Models per task</div>
                             <div class="section-sub">Pick which model runs each kind of work. Saved choices apply everywhere that task runs; a page can still override its own run.</div>
-                            <div id="model-settings-root"><p class="muted">Loading…</p></div>
+                            <div id="model-settings-root"><p class="muted">Loadingâ€¦</p></div>
                         </div>
                         <div class="card" id="settings-keys">
                             <div class="section-title">API keys</div>
@@ -293,6 +293,7 @@
                                         <option value="theory">Theory / Subjective</option>
                                         <option value="tof">True / False (TOF)</option>
                                         <option value="mtf">Match the Following (MTF)</option>
+                                        <option value="fib">Numerical Value (JEE Main Sec. B)</option>
                                     </select>
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
@@ -693,7 +694,7 @@
                             <div class="form-actions">
                                 <button id="step1-next-btn" class="btn btn-primary btn-lg btn-block">
                                     <i class="fa-solid fa-sliders"></i>
-                                    <span>Next: Configure Extraction →</span>
+                                    <span>Next: Configure Extraction â†’</span>
                                 </button>
                             </div>
                         </div>
@@ -799,7 +800,7 @@
                                 <!-- RIGHT: Available photos strip -->
                                 <div class="photo-panel">
                                     <div class="photo-panel-header">
-                                        <span>Available Photos — <em>click to assign to selected slot</em></span>
+                                        <span>Available Photos â€” <em>click to assign to selected slot</em></span>
                                     </div>
                                     <div class="photo-strip" id="available-photos-strip"></div>
                                 </div>
@@ -828,7 +829,7 @@
                             </optgroup>
                         </select>
                         <button class="btn btn-primary" id="step2-next-btn">
-                            <i class="fa-solid fa-key"></i> Extract Answer Key →
+                            <i class="fa-solid fa-key"></i> Extract Answer Key â†’
                         </button>
                     </div>
                 </div>
@@ -902,7 +903,7 @@
                         <div class="wizard-nav-row">
                             <button class="btn btn-outline" id="step3-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
                             <button class="btn btn-success" id="step3-confirm-btn">
-                                <i class="fa-solid fa-circle-check"></i> Confirm Key &amp; Start Page Extraction →
+                                <i class="fa-solid fa-circle-check"></i> Confirm Key &amp; Start Page Extraction â†’
                             </button>
                         </div>
                     </div>
@@ -1036,7 +1037,7 @@
                                 All pages extracted! <strong id="total-collected-count">0</strong> questions ready.
                             </div>
                             <button class="btn btn-success" id="confirm-page-btn">
-                                <i class="fa-solid fa-circle-check"></i> <span id="confirm-page-label">Confirm &amp; Next Page →</span>
+                                <i class="fa-solid fa-circle-check"></i> <span id="confirm-page-label">Confirm &amp; Next Page â†’</span>
                             </button>
                         </div>
                     </div>
@@ -1201,35 +1202,35 @@
     <div class="stat-card" style="--stat-color:#6366F1;">
         <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
         <div class="stat-body">
-            <div class="stat-value" id="stat-total-calls">—</div>
+            <div class="stat-value" id="stat-total-calls">â€”</div>
             <div class="stat-label">Total API Calls</div>
         </div>
     </div>
     <div class="stat-card" style="--stat-color:#10B981;">
         <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
         <div class="stat-body">
-            <div class="stat-value" id="stat-total-tokens">—</div>
+            <div class="stat-value" id="stat-total-tokens">â€”</div>
             <div class="stat-label">Total Tokens Used</div>
         </div>
     </div>
     <div class="stat-card" style="--stat-color:#818CF8;">
         <div class="stat-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
         <div class="stat-body">
-            <div class="stat-value" id="stat-prompt-tokens">—</div>
+            <div class="stat-value" id="stat-prompt-tokens">â€”</div>
             <div class="stat-label">Prompt Tokens</div>
         </div>
     </div>
     <div class="stat-card" style="--stat-color:#22D3EE;">
         <div class="stat-icon"><i class="fa-solid fa-reply"></i></div>
         <div class="stat-body">
-            <div class="stat-value" id="stat-output-tokens">—</div>
+            <div class="stat-value" id="stat-output-tokens">â€”</div>
             <div class="stat-label">Output Tokens</div>
         </div>
     </div>
     <div class="stat-card" style="--stat-color:#EC4899;">
         <div class="stat-icon"><i class="fa-solid fa-chart-bar"></i></div>
         <div class="stat-body">
-            <div class="stat-value" id="stat-avg-tokens">—</div>
+            <div class="stat-value" id="stat-avg-tokens">â€”</div>
             <div class="stat-label">Avg / Call</div>
         </div>
     </div>
@@ -1240,7 +1241,7 @@
     <div class="analytics-filter-bar">
         <i class="fa-solid fa-sliders" style="color:var(--text-muted); font-size:12px;"></i>
         <input type="date" id="analytics-date-from" title="From date">
-        <span style="color:var(--text-muted); font-size:11px; flex-shrink:0;">→</span>
+        <span style="color:var(--text-muted); font-size:11px; flex-shrink:0;">â†’</span>
         <input type="date" id="analytics-date-to" title="To date">
         <div class="analytics-filter-sep"></div>
         <select id="analytics-filter-model"><option value="">All Models</option></select>
@@ -1279,8 +1280,8 @@
                         <th style="text-align:left;">Model Name</th>
                         <th style="text-align:right;">Calls</th>
                         <th style="text-align:right;">Total Tokens</th>
-                        <th style="text-align:right; color:#818CF8;">↑ Prompt</th>
-                        <th style="text-align:right; color:#22D3EE;">↓ Output</th>
+                        <th style="text-align:right; color:#818CF8;">â†‘ Prompt</th>
+                        <th style="text-align:right; color:#22D3EE;">â†“ Output</th>
                     </tr>
                 </thead>
                 <tbody id="model-breakdown-table-body">
@@ -1306,7 +1307,7 @@
                     stroke-dasharray="251.2" stroke-dashoffset="251.2"
                     stroke-linecap="round" transform="rotate(-90 55 55)"
                     id="donut-output-arc" style="transition:stroke-dashoffset 0.8s cubic-bezier(.22,1,.36,1);"/>
-                <text x="55" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#F9FAFB" id="donut-pct-label">—</text>
+                <text x="55" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#F9FAFB" id="donut-pct-label">â€”</text>
                 <text x="55" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#9CA3AF">prompt</text>
             </svg>
             <div class="donut-legend" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -1315,7 +1316,7 @@
                         <span class="donut-legend-label" style="font-size:12px; color:var(--text-color);">Prompt</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px;">
-                        <span class="donut-legend-val" id="donut-prompt-val" style="font-family:JetBrains Mono,monospace; font-size:12px;">—</span>
+                        <span class="donut-legend-val" id="donut-prompt-val" style="font-family:JetBrains Mono,monospace; font-size:12px;">â€”</span>
                         <span id="donut-prompt-badge" style="font-size:10px; background:rgba(79,70,229,0.2); color:#818CF8; padding:2px 6px; border-radius:10px;">[-]</span>
                     </div>
                 </div>
@@ -1324,14 +1325,14 @@
                         <span class="donut-legend-label" style="font-size:12px; color:var(--text-color);">Output</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px;">
-                        <span class="donut-legend-val" id="donut-output-val" style="font-family:JetBrains Mono,monospace; font-size:12px;">—</span>
+                        <span class="donut-legend-val" id="donut-output-val" style="font-family:JetBrains Mono,monospace; font-size:12px;">â€”</span>
                         <span id="donut-output-badge" style="font-size:10px; background:rgba(8,145,178,0.2); color:#22D3EE; padding:2px 6px; border-radius:10px;">[-]</span>
                     </div>
                 </div>
                 <div style="height:1px; background:var(--border-color); margin:4px 0 8px;"></div>
                 <div class="donut-legend-item" style="display:flex; justify-content:space-between; align-items:center;">
                     <span class="donut-legend-label" style="font-size:12px; color:var(--text-color); font-weight:600;">Total</span>
-                    <span class="donut-legend-val" id="donut-total-val" style="font-family:JetBrains Mono,monospace; font-size:16px; font-weight:700;">—</span>
+                    <span class="donut-legend-val" id="donut-total-val" style="font-family:JetBrains Mono,monospace; font-size:16px; font-weight:700;">â€”</span>
                 </div>
             </div>
         </div>
@@ -1372,7 +1373,7 @@
             <thead>
                 <tr>
                     <th>#</th><th>Date</th><th>Time</th><th>Action</th><th>Model</th>
-                    <th>Pages</th><th style="color:#818CF8;">Prompt ↑</th><th style="color:#22D3EE;">Output ↓</th><th>Total</th>
+                    <th>Pages</th><th style="color:#818CF8;">Prompt â†‘</th><th style="color:#22D3EE;">Output â†“</th><th>Total</th>
                 </tr>
             </thead>
             <tbody id="analytics-table-body">
@@ -1384,7 +1385,7 @@
     <!-- Pagination -->
     <div class="analytics-pagination">
         <button class="btn btn-outline btn-sm" id="analytics-prev-btn" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
-        <span class="analytics-page-info" id="analytics-page-info">—</span>
+        <span class="analytics-page-info" id="analytics-page-info">â€”</span>
         <button class="btn btn-outline btn-sm" id="analytics-next-btn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
     </div>
 </div>
@@ -1502,19 +1503,19 @@
                                 <div class="yti-meta-grid">
                                     <div class="yti-meta-item">
                                         <span class="yti-meta-label">Title</span>
-                                        <span class="yti-meta-val" id="yti-meta-title">—</span>
+                                        <span class="yti-meta-val" id="yti-meta-title">â€”</span>
                                     </div>
                                     <div class="yti-meta-item">
                                         <span class="yti-meta-label">Channel / Creator</span>
-                                        <span class="yti-meta-val" id="yti-meta-author">—</span>
+                                        <span class="yti-meta-val" id="yti-meta-author">â€”</span>
                                     </div>
                                     <div class="yti-meta-item">
                                         <span class="yti-meta-label">Duration</span>
-                                        <span class="yti-meta-val" id="yti-meta-duration">—</span>
+                                        <span class="yti-meta-val" id="yti-meta-duration">â€”</span>
                                     </div>
                                     <div class="yti-meta-item">
                                         <span class="yti-meta-label">Educator / Teacher</span>
-                                        <span class="yti-meta-val" id="yti-meta-teacher">—</span>
+                                        <span class="yti-meta-val" id="yti-meta-teacher">â€”</span>
                                     </div>
                                 </div>
                                 <div id="yti-creator-confirm-box" style="display: none; margin-top: 10px; padding: 10px 14px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: var(--radius-sm); font-size: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
@@ -1531,7 +1532,7 @@
                         <div id="yti-steps-skipped-banner" class="card glass-card" style="display:none; padding: 14px 18px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);">
                             <p style="margin:0; font-size: 13px; color: var(--text-main); display:flex; align-items:center; gap:8px;">
                                 <i class="fa-solid fa-circle-info" style="color:#38BDF8;"></i>
-                                <span id="yti-steps-skipped-text">Using existing data for this video — Steps 3–7 skipped.</span>
+                                <span id="yti-steps-skipped-text">Using existing data for this video â€” Steps 3â€“7 skipped.</span>
                             </p>
                         </div>
 
@@ -1567,7 +1568,7 @@
                             <div id="yti-valid-banner" style="display: none; padding: 16px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-sm); color: #10B981;">
                                 <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px;">
                                     <i class="fa-solid fa-circle-check" style="font-size: 20px;"></i>
-                                    <span>Coverage Verified — 100% Contiguous with Zero Gaps!</span>
+                                    <span>Coverage Verified â€” 100% Contiguous with Zero Gaps!</span>
                                 </div>
                                 <p style="margin: 6px 0 0 30px; font-size: 12px; color: var(--text-muted);">
                                     All topics and inner concept/practice segments seamlessly tile from 00:00:00 to the video end. Ready for topic matching.
@@ -1727,7 +1728,7 @@
                                 <label for="yt-chunk-size-sel">Window Size (Chunk Duration)</label>
                                 <select id="yt-chunk-size-sel">
                                     <option value="300">5 minutes (300s)</option>
-                                    <option value="360" selected>6 minutes (360s) — Recommended</option>
+                                    <option value="360" selected>6 minutes (360s) â€” Recommended</option>
                                     <option value="480">8 minutes (480s)</option>
                                     <option value="600">10 minutes (600s)</option>
                                     <option value="900">15 minutes (900s)</option>
@@ -1832,9 +1833,9 @@
                                         <label for="yt-rq-conf-filter" style="font-size: 12px; color: var(--text-muted); margin: 0;">Confidence:</label>
                                         <select id="yt-rq-conf-filter" style="font-size: 12px; padding: 4px 8px; border-radius: var(--radius-sm); background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color);">
                                             <option value="all">All Confidences</option>
-                                            <option value="0.9">High (≥ 90%)</option>
-                                            <option value="0.8">Medium-High (≥ 80%)</option>
-                                            <option value="0.7">Acceptable (≥ 70%)</option>
+                                            <option value="0.9">High (â‰¥ 90%)</option>
+                                            <option value="0.8">Medium-High (â‰¥ 80%)</option>
+                                            <option value="0.7">Acceptable (â‰¥ 70%)</option>
                                             <option value="low">Low (&lt; 70%)</option>
                                         </select>
                                     </div>
@@ -2435,7 +2436,7 @@
                 <ul id="delete-modal-breakdown" style="font-size: 13px; color: var(--text-muted); margin: 0 0 4px 0; padding-left: 18px; line-height: 1.7;"></ul>
                 <p id="delete-modal-warning" style="display:none; font-size: 12px; color: #EF4444; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; padding: 8px 10px; margin-bottom: 0;">
                     <i class="fa-solid fa-circle-exclamation"></i>
-                    Some selected questions are verified but not yet promoted to production — deleting them permanently loses that work.
+                    Some selected questions are verified but not yet promoted to production â€” deleting them permanently loses that work.
                 </p>
             </div>
             <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1); padding: 12px 18px; display: flex; justify-content: flex-end; gap: 10px;">
@@ -2476,7 +2477,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-    <script src="app.js?v=20260926_ui3"></script>
-    <script src="shell.js?v=20260926_ui3"></script>
+    <script src="app.js?v=20260926_ui4"></script>
+    <script src="shell.js?v=20260926_ui4"></script>
 </body>
 </html>

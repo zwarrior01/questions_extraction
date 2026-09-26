@@ -174,6 +174,14 @@ def lint_question(q: Dict[str, Any]) -> List[str]:
         opts = inner.get("options") or []
         if opts and inner.get("correct_answer") not in opts:
             issues.append("[ANSWER_MISMATCH] MTF correct_answer is not one of its options.")
+    elif q_type == "fib":
+        blanks = inner.get("blanks") or []
+        if not blanks or any(not isinstance(b, dict) or not str(b.get("correct") or "").strip() for b in blanks):
+            issues.append("[STRUCTURE] Fill-in item needs every blank to have a correct answer.")
+        for b in blanks:
+            if isinstance(b, dict) and f"[{b.get('id')}]" not in stem:
+                issues.append(f"[STRUCTURE] Blank [{b.get('id')}] is missing from the question text.")
+                break
     else:
         if len(str(inner.get("correct_answer") or "").strip()) < 3:
             issues.append("[STRUCTURE] Subjective question has no model answer.")
@@ -181,6 +189,10 @@ def lint_question(q: Dict[str, Any]) -> List[str]:
             issues.append("[STRUCTURE] Theory questions are answered in text/speech: ask about the concept, not a derivation or proof.")
 
     # LaTeX/formatting is intentionally NOT checked: the mobile app normalises it.
+
+    # Numerical key check against the setter's own calculation (design.calc) -- free and exact.
+    from backend.services.numeric_check import check_item
+    issues.extend(f"[WRONG_ANSWER] {i}." for i in check_item(q))
 
     expl = q.get("explanation")
     if isinstance(expl, dict):

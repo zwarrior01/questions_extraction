@@ -55,7 +55,7 @@ def test_system_prompt_uses_short_keys_not_uuids():
     prompt = gen.build_generation_system_prompt(available_subtopics=AVAILABLE, subject="Physics")
     assert "S2: Range of a Projectile" in prompt
     assert S1 not in prompt
-    assert "EXAM CALIBRATION" in prompt
+    assert "EXAM PROFILES" in prompt
 
 
 def test_section_split_and_focus_selection():

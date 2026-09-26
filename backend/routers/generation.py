@@ -56,7 +56,7 @@ class GenerateQuestionsRequest(BaseModel):
     subtopic_name: Optional[str] = Field("", description="Target subtopic name")
     num_questions: Optional[int] = Field(5, ge=1, le=50, description="Number of questions to generate")
     question_type: Optional[str] = Field("mixed", description="Question type: mcq, theory, tof, mtf, mixed")
-    difficulty_level: Optional[int] = Field(3, ge=1, le=5, description="Difficulty level 1 (Easy) to 5 (Hard)")
+    difficulty_level: Optional[int] = Field(None, ge=1, le=5, description="1 (Easy) to 5 (Hard); omit for the exam's real difficulty mix")
     section_label: Optional[str] = Field(None, description="Adaptive test section label (e.g. 'Section A', 'auto')")
     section_index: Optional[int] = Field(None, description="Adaptive test section index (e.g. 0, 1, 2)")
     session_id: Optional[str] = Field(None, description="Staging session ID; generated automatically if omitted")

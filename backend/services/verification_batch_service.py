@@ -77,7 +77,7 @@ def build_verifier_system_prompt() -> str:
 For EACH question: first solve it yourself from first principles, then compare with the claimed answer.
 
 Set ok=false only for real defects, using these codes in "cat":
-- WRONG_ANSWER: your answer differs from the claim; an MCQ has zero or several correct options; for mcq_multi the claimed set is not exactly the correct set.
+- WRONG_ANSWER: your answer differs from the claim; an MCQ has zero or several correct options; for mcq_multi the claimed set is not exactly the correct set; a [fib] numerical blank is outside its tolerance.
 - SCIENTIFIC_FLAW: incorrect science/maths, missing data, or unrealistic/out-of-syllabus assumptions.
 - AMBIGUOUS_STEM: the stem cannot be answered uniquely.
 - POOR_DISTRACTOR: an option is trivially eliminable (e.g. wrong units) or duplicates another.
@@ -152,6 +152,11 @@ def render_question_for_verifier(q_data: Dict[str, Any], label: str) -> str:
         if inner.get("options"):
             lines.append("Codes: " + " / ".join(_one_line(o) for o in inner["options"]))
         lines.append(f"Claimed{official}: {_one_line(inner.get('correct_answer'))}")
+    elif q_type == "fib":
+        for b in inner.get("blanks") or []:
+            if isinstance(b, dict):
+                tol = f" (tolerance {b['tolerance']})" if b.get("tolerance") not in (None, "") else ""
+                lines.append(f"Blank [{b.get('id')}] claimed{official}: {_one_line(b.get('correct'))} {b.get('unit') or ''}{tol}".rstrip())
     else:
         label_name = "Model answer" if q_type == "theory" else "Claimed"
         lines.append(f"{label_name}{official}: {_one_line(inner.get('correct_answer') or q_data.get('correct_answer'), 900)}")
@@ -1224,11 +1229,12 @@ LETTER_REFERENCE_PATTERN = re.compile(
 
 
 def _explanation_references_option_letter(explanation: Any) -> bool:
-    """True if explanation text names a specific option by letter (A-D)."""
+    """True if explanation text names a specific option by letter (A-D), number or position."""
     if explanation is None:
         return False
-    text = json.dumps(explanation) if isinstance(explanation, (dict, list)) else str(explanation)
-    return bool(LETTER_REFERENCE_PATTERN.search(text))
+    from backend.services.paper_editor import _OPTION_LETTER_REF, _explanation_blob
+    text = _explanation_blob({"explanation": explanation})
+    return bool(LETTER_REFERENCE_PATTERN.search(text) or _OPTION_LETTER_REF.search(text))
 
 
 def shuffle_mcq_options_if_safe(
@@ -1384,11 +1390,17 @@ def promote_verified_questions(
 
             # Step 1: Type-specific schema mapping for production mobile app
             if raw_q_type == "mcq":
-                new_options, mcq_correct_text, was_shuffled, skip_reason = shuffle_mcq_options_if_safe(
-                    options=inner.get("options", []),
-                    correct_answer_text=inner.get("correct_answer", ""),
-                    explanation=raw_explanation,
-                )
+                if outer.get("editor_balanced"):
+                    # the editor already balanced key positions across the generated set; a random
+                    # re-shuffle here would undo that balance
+                    new_options, mcq_correct_text, was_shuffled, skip_reason = (
+                        list(inner.get("options", [])), inner.get("correct_answer", ""), False, "editor_balanced")
+                else:
+                    new_options, mcq_correct_text, was_shuffled, skip_reason = shuffle_mcq_options_if_safe(
+                        options=inner.get("options", []),
+                        correct_answer_text=inner.get("correct_answer", ""),
+                        explanation=raw_explanation,
+                    )
                 mapped_q_data = {
                     "options": new_options,
                     "correct_answer": mcq_correct_text

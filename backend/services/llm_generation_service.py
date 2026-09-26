@@ -394,19 +394,14 @@ def build_generation_system_prompt(
         "- theory: students SPEAK the answer (audio-to-text), so ONE concept answerable in 2-3 sentences "
         "(<= 60 words). NEVER a calculation, substitution, derivation or numeric result -- even in Physics; "
         "route numeric testing to mcq. The model answer is stated in words.\n"
-        "- tof: ONE conceptual statement (fact or misconception); never a calculation."
+        "- tof: ONE conceptual statement (fact or misconception); never a calculation.\n"
+        "- fib: numerical-value answer typed by the student (JEE Main Section B); one blank [1]."
     )
 
-    sections.append(
-        "EXAM CALIBRATION:\n"
-        "- neet: NCERT-anchored single-correct MCQs; statement-based and assertion-reason items; numericals of "
-        "1-2 steps, ~1 min.\n"
-        "- jee_main: 2-3 step application combining ideas within the chapter; ~2 min.\n"
-        "- jee_advanced: non-routine multi-concept problems, subtle traps, ~3-4 min.\n"
-        "- board: CBSE; NCERT-language laws, reasoning and direct application.\n"
-        "- mixed: blend NEET and JEE Main.\n"
-        "difficulty_level follows the RIGOR LADDER below; the declared level MUST match the item's real depth."
-    )
+    from backend.services.exam_profiles import EXAM_PROFILES_BLOCK, FORMATS_BLOCK
+    sections.append(EXAM_PROFILES_BLOCK.strip() + "\n\n" + FORMATS_BLOCK.strip() + "\n"
+                    "difficulty_level follows the RIGOR LADDER below; an independent moderator re-rates every item "
+                    "and relabels any whose declared level does not match its real depth.")
 
     sections.append(item_writing_blocks().strip())
 
@@ -437,7 +432,10 @@ def build_generation_system_prompt(
         "- tof: {\"correct_answer\": \"True\" | \"False\"}\n"
         "- mtf: {\"left_column\": [{\"id\": \"1\", \"text\": ...} x4], \"right_column\": [{\"id\": \"A\", \"text\": ...} x4], "
         "\"correct_pairs\": [{\"left_id\": \"1\", \"right_id\": \"A\"}, ...], \"options\": [4 pairing strings like "
-        "\"1-A, 2-B, 3-C, 4-D\"], \"correct_answer\": \"<one of options>\"}"
+        "\"1-A, 2-B, 3-C, 4-D\"], \"correct_answer\": \"<one of options>\"} -- the key must NOT be the in-order "
+        "pairing 1-A, 2-B, 3-C, 4-D\n"
+        "- fib: {\"blanks\": [{\"id\": \"1\", \"correct\": \"<number>\", \"unit\": ..., \"tolerance\": ..., \"hint\": ..., "
+        "\"word_bank\": [4 numbers]}]} (see FORMATS: numerical)"
     )
 
     sections.append(
@@ -495,6 +493,52 @@ def _parse_question_items(raw_text: str) -> List[Dict[str, Any]]:
             return [q for q in parsed["questions"] if isinstance(q, dict)]
         return [parsed]
     return []
+
+
+def expand_case_items(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """A case object {passage, questions: [...]} becomes self-contained mcqs sharing a case_group_id."""
+    import uuid
+    out: List[Dict[str, Any]] = []
+    for it in items:
+        subs = it.get("questions") if isinstance(it.get("questions"), list) else None
+        is_case = str(it.get("question_type") or "").lower() == "case" or str(it.get("format") or "") == "case_based"
+        if not (is_case and subs):
+            out.append(it)
+            continue
+        passage = str(it.get("passage") or it.get("question_text") or "").strip()
+        group = f"case-{uuid.uuid4().hex[:10]}"
+        for sub in subs:
+            if not isinstance(sub, dict) or not sub.get("question_text"):
+                continue
+            out.append({**sub, "question_type": "mcq", "format": "case_based", "case_group_id": group,
+                        "case_passage": passage,
+                        "question_text": f"{passage}\n\n{sub['question_text']}".strip(),
+                        "subtopic_id": sub.get("subtopic_id") or it.get("subtopic_id")})
+    return out
+
+
+def _canonical_assertion_reason(options: List[str], key_text: str) -> Tuple[List[str], str]:
+    """Forces the four standard A-R options (same order); the key keeps its position."""
+    from backend.services.exam_profiles import ASSERTION_REASON_OPTIONS as AR
+    if len(options) != 4 or key_text not in options:
+        return options, key_text
+    return list(AR), AR[options.index(key_text)]
+
+
+def _numeric_blanks(raw_q_data: Dict[str, Any], c_ans: str) -> List[Dict[str, Any]]:
+    blanks = raw_q_data.get("blanks") or []
+    out = []
+    for i, b in enumerate(blanks if isinstance(blanks, list) else []):
+        if not isinstance(b, dict):
+            continue
+        correct = str(b.get("correct") or (c_ans if i == 0 else "")).strip()
+        bank = [str(w) for w in b.get("word_bank") or [] if str(w).strip()]
+        if correct and correct not in bank:
+            bank = [correct] + bank
+        out.append({"id": str(b.get("id") or i + 1), "correct": correct, "unit": b.get("unit") or "",
+                    "tolerance": b.get("tolerance"), "hint": b.get("hint") or "", "word_bank": bank[:4],
+                    "answer_mode": "numeric"})
+    return out
 
 
 def generate_questions(
@@ -647,6 +691,15 @@ def generate_questions(
 
     default_subtopic_ref = key_by_id.get(subtopic_id or "", "") or ("Auto-classify using the subtopic keys" if catalog else "N/A")
 
+    # Paper blueprint for this request: format + difficulty per slot from the exam profile.
+    from backend.services.exam_profiles import plan_slots, slot_plan_block
+    slots: List[Dict[str, Any]] = []
+    if not distribution_targets and str(question_type or "mixed").lower() in ("mixed", "mcq", "fib", ""):
+        slots = plan_slots(num_questions, exam_target, question_type, difficulty_level)
+        diff_str = "fixed per slot by the SLOT PLAN"
+    difficulty_line = ("Each slot's format and difficulty are fixed by the SLOT PLAN; meet the RIGOR LADDER for each."
+                       if slots else difficulty_directive(difficulty_level))
+
     # Build User Prompt
     if distribution_targets:
         user_prompt_lines = [
@@ -678,7 +731,7 @@ def generate_questions(
             f"- Target Subtopic Scope: {target_subtopic_display}",
             f"- Default Subtopic: {default_subtopic_ref}",
             f"- Target Difficulty Level: {diff_str}",
-            f"- Question Type Distribution: Diverse mix (approx. 20% Theory/Subjective, 60% MCQ, 20% True-False or Match the Following) totaling exactly {num_questions} questions.",
+            f"- Question Type Distribution: exactly {num_questions} questions as listed in the SLOT PLAN below.",
             "\nSection Blueprint Rules for Mixed Mode:",
             "  * 'theory' questions MUST have section_label='Section A' and section_index=0",
             "  * 'mcq' questions MUST have section_label='Section B' and section_index=1",
@@ -686,9 +739,9 @@ def generate_questions(
             source_header,
             source_reference_block,
             "\nIMPORTANT REQUIREMENTS:",
-            "1. You MUST dynamically set `question_type` ('theory', 'mcq', 'tof', or 'mtf'), `section_label`, and `section_index` for EACH question JSON object.",
+            "1. You MUST set `question_type`, `format`, `section_label`, and `section_index` for EACH question JSON object.",
             "2. Ensure question_data is strictly structured according to the specific question_type blueprint defined in the system prompt.",
-            f"3. {difficulty_directive(difficulty_level)}",
+            f"3. {difficulty_line}",
             "4. Provide required_keywords array (2-6 micro-concepts).",
             "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
         ]
@@ -711,7 +764,7 @@ def generate_questions(
             "\nIMPORTANT REQUIREMENTS:",
             f"1. Set section_label = '{target_sec_label}' and section_index = {target_sec_idx} for each question.",
             "2. Ensure question_data is strictly structured according to the question_type blueprint.",
-            f"3. {difficulty_directive(difficulty_level)}",
+            f"3. {difficulty_line}",
             "4. Provide required_keywords array (2-6 micro-concepts).",
             "5. Provide structured explanation with summary, definition, common_mistake, and steps array (each step with step_number, title, and text)."
         ]
@@ -719,6 +772,10 @@ def generate_questions(
     if available_subtopics:
         user_prompt_lines.append("6. Set subtopic_id to the matching short KEY (e.g. \"S3\") from the SUBTOPICS list in the system prompt.")
     user_prompt_lines.append("7. Start every question object with its `design` block; use a different archetype for consecutive items.")
+    user_prompt_lines.append("8. Set `format` on every item (standard, statement_set, assertion_reason, case_based, numerical, match, "
+                             "tof, theory) and follow the EXAM PROFILE for the target exam.")
+    if slots:
+        user_prompt_lines.append(slot_plan_block(slots))
 
     # Real exemplar items as difficulty/style anchors + concepts already in the bank (anti-repetition).
     if chapter_id and use_bank_context:
@@ -763,7 +820,7 @@ def generate_questions(
     )
 
     raw_text = response.choices[0].message.content or ""
-    raw_list = _parse_question_items(raw_text)
+    raw_list = expand_case_items(_parse_question_items(raw_text))
 
     # Zero-token rigor gate: only items that are recall-level / give-away get ONE rewrite round.
     # The follow-up reuses the same conversation, so the system prompt + sources are a cached prefix.
@@ -782,7 +839,7 @@ def generate_questions(
             up_resp, up_model = _chat_with_fallback(client, up_messages, used_model, "Rigor Upgrade")
             log_token_usage(action=f"Rigor Upgrade ({topic_name or 'STEM'})", model_name=up_model,
                             items_count=len(failing), response_obj=up_resp)
-            rewrites = _parse_question_items(up_resp.choices[0].message.content or "")
+            rewrites = expand_case_items(_parse_question_items(up_resp.choices[0].message.content or ""))
             for f, new_item in zip(failing, rewrites):
                 if new_item.get("question_text"):
                     raw_list[f["idx"]] = new_item
@@ -806,9 +863,12 @@ def generate_questions(
             continue
 
         # Determine actual question_type from item or requested type
+        slot = slots[idx] if idx < len(slots) else {}
         raw_type = str(item.get("question_type") or "").strip().lower()
-        if raw_type in ["mcq", "theory", "tof", "mtf"]:
+        if raw_type in ["mcq", "theory", "tof", "mtf", "fib"]:
             q_type = raw_type
+        elif str(item.get("format") or "") == "numerical" or (item.get("question_data") or {}).get("blanks"):
+            q_type = "fib"
         elif is_mixed:
             if "left_column" in (item.get("question_data") or {}) or "left_column" in item:
                 q_type = "mtf"
@@ -817,7 +877,13 @@ def generate_questions(
             else:
                 q_type = "theory"
         else:
-            q_type = question_type if question_type in ["mcq", "theory", "tof", "mtf"] else "mcq"
+            q_type = question_type if question_type in ["mcq", "theory", "tof", "mtf", "fib"] else "mcq"
+
+        default_fmt = {"fib": "numerical", "mtf": "match", "tof": "tof", "theory": "theory"}.get(q_type, "standard")
+        q_format = str(item.get("format") or "").strip().lower()
+        allowed = {"mcq": {"standard", "statement_set", "assertion_reason", "case_based"}}.get(q_type, {default_fmt})
+        if q_format not in allowed:
+            q_format = slot.get("format") if slot.get("format") in allowed else default_fmt
 
         # Python Sanitation: Clean up any accidental field leakage in question_text
         q_text = q_text.strip()
@@ -862,7 +928,7 @@ def generate_questions(
                 if q_type == "theory":
                     q_section_label = "Section A"
                     q_section_index = 0
-                elif q_type == "mcq":
+                elif q_type in ("mcq", "fib"):
                     q_section_label = "Section B"
                     q_section_index = 1
                 elif q_type in ["tof", "mtf"]:
@@ -888,7 +954,8 @@ def generate_questions(
                 q_section_index = resolved_section_index if resolved_section_index is not None else 0
         req_kw = item.get("required_keywords", [])
         try:
-            diff = int(item.get("difficulty_level") or slot_fallback.get("difficulty") or difficulty_level or 3)
+            diff = int(item.get("difficulty_level") or slot_fallback.get("difficulty") or slot.get("difficulty_level")
+                       or difficulty_level or 3)
         except (TypeError, ValueError):
             diff = int(difficulty_level or 3)
         
@@ -922,10 +989,20 @@ def generate_questions(
                 if label_idx < len(options_text_list):
                     correct_opt_text = options_text_list[label_idx]
 
+            if q_format == "assertion_reason":
+                options_text_list, correct_opt_text = _canonical_assertion_reason(options_text_list, correct_opt_text)
+                standard_options = [{"label": chr(65 + i), "text": t} for i, t in enumerate(options_text_list)]
             standard_q_data = {
                 "options": options_text_list,
                 "correct_answer": correct_opt_text
             }
+            if correct_opt_text in options_text_list:
+                c_ans = chr(65 + options_text_list.index(correct_opt_text))
+
+        elif q_type == "fib":
+            standard_q_data = {"blanks": _numeric_blanks(raw_q_data, c_ans)}
+            if standard_q_data["blanks"]:
+                c_ans = standard_q_data["blanks"][0]["correct"]
 
         elif q_type == "tof":
             standard_q_data = {
@@ -1021,7 +1098,12 @@ def generate_questions(
             "explanation": expl_obj,
             "required_keywords": req_kw,
             "design": item.get("design") if isinstance(item.get("design"), dict) else None,
-            "quality_flags": rigor_issues(item, difficulty_level if not distribution_targets else None),
+            "format": q_format,
+            "case_group_id": item.get("case_group_id"),
+            "case_passage": item.get("case_passage"),
+            "quality_flags": rigor_issues({**item, "question_type": q_type, "format": q_format,
+                                           "question_data": standard_q_data},
+                                          difficulty_level if not distribution_targets else None),
             "subtopic_id": final_subtopic_id,
             "secondary_subtopic_ids": secondary_subtopic_ids,
             "subtopic_link": subtopic_link_method,
@@ -1042,26 +1124,32 @@ def generate_questions(
             "sources": sources_metadata
         }
 
-        # Simulation-only batches skip the Gemini verification pass by design (R&D use,
-        # never served to real students) -- stage them as already verified so the normal
-        # promote_verified_questions() step can pick them up unchanged.
-        if is_simulation_only:
+        # Simulation-only batches used to skip verification and were staged as verified; 149 such
+        # items reached production unchecked. They are now verified like any other batch unless
+        # SIMULATION_SKIP_VERIFICATION=1 is set explicitly.
+        if is_simulation_only and os.getenv("SIMULATION_SKIP_VERIFICATION", "0") == "1":
             q_obj["verified"] = True
-            q_obj["verification_data"]["remarks"] = "Simulation-only batch: Gemini verification bypassed by request (R&D use, not served to real students)."
+            q_obj["verification_data"]["remarks"] = "Simulation-only batch: verification bypassed by SIMULATION_SKIP_VERIFICATION=1 (R&D use, not served to real students)."
             q_obj["verification_data"]["history"] = [{
                 "attempt": 1,
                 "verdict": "bypassed_verification_simulation_only",
                 "remarks": q_obj["verification_data"]["remarks"]
             }]
 
-        # Optional auto-staging to Supabase
-        if auto_stage_supabase and session_id:
+        final_questions.append(q_obj)
+
+    final_questions = apply_editor_stage(final_questions, chapter_id if use_bank_context else None,
+                                         [c["id"] for c in catalog] if use_bank_context else [])
+
+    # Optional auto-staging to Supabase (after the editor, so balanced option order is what gets stored)
+    if auto_stage_supabase and session_id:
+        from backend.services.supabase_service import save_staged_question
+        for q_obj in final_questions:
             try:
-                from backend.services.supabase_service import save_staged_question
                 save_staged_question(
                     session_id=session_id,
                     question_data=q_obj,
-                    question_number=str(idx + 1),
+                    question_number=q_obj["question_number"],
                     verified=q_obj.get("verified"),
                     verification_data=q_obj["verification_data"],
                     sources=sources_metadata
@@ -1069,10 +1157,39 @@ def generate_questions(
             except Exception as e:
                 print(f"[LLM Generation] Auto-stage to Supabase failed: {e}")
 
-        final_questions.append(q_obj)
-
     print(f"[LLM Generation] Successfully generated {len(final_questions)} questions ({question_type}) for {section_label}.")
     return final_questions
+
+
+def apply_editor_stage(questions: List[Dict[str, Any]], chapter_id: Optional[str] = None,
+                       subtopic_ids: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    """
+    Zero-token editor pass over a freshly generated set: MTF keys that are the in-order pairing are
+    relabelled, answer positions are balanced across the set, and near-duplicates (within the set or
+    of the chapter's existing bank) are flagged for the reviewer.
+    """
+    from backend.services import paper_editor as pe
+    out = []
+    for q in questions:
+        fixed, _ = pe.fix_mtf_identity(q)
+        out.append(fixed)
+    out, stats = pe.balance_answer_positions(out)
+    for q in out:
+        if q.get("question_type") in ("mcq", "mtf"):
+            q["editor_balanced"] = True
+
+    reference: List[Any] = []
+    if chapter_id or subtopic_ids:
+        try:
+            from backend.services.bank_context import load_reference_questions
+            reference = load_reference_questions(chapter_id, list(subtopic_ids or []))
+        except Exception as e:
+            print(f"[Editor] bank reference unavailable: {e}")
+    for i, src, sim in pe.find_near_duplicates(out, reference, threshold=0.88):
+        what = f"question {int(src.split(':')[1]) + 1} of this set" if src.startswith("item:") else "an existing bank question"
+        out[i]["quality_flags"] = list(out[i].get("quality_flags") or []) + [f"near-duplicate ({sim:.0%}) of {what}"]
+    print(f"[Editor] balanced keys {({k: v for k, v in stats.items() if k.startswith('key_')})}, moved {stats['moved']}.")
+    return out
 
 
 # ==============================================================================
@@ -1499,6 +1616,12 @@ def execute_curriculum_blueprint(
                 "difficulty_level": diff,
                 "focus_concepts": list(focus)
             })
+
+    # Step 1b: The paper's difficulty mix is fixed by the exam profile, not left to the planner (planner
+    # levels skewed high). The planner's ranking is kept: slots it rated harder get the higher levels.
+    if exam_target:
+        from backend.services.exam_profiles import rebalance_difficulty
+        rebalance_difficulty(flat_items, exam_target)
 
     # Step 2: Sort
     # Sort flat list by question_type and then by topic and subtopic to prevent violent LLM context switching

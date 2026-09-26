@@ -75,9 +75,22 @@ def set_option_order(q: Dict[str, Any], new_options: List[str]) -> Dict[str, Any
     return q
 
 
+_AR_OPTION = re.compile(r"\b(both\s+)?A\s+(and\s+R\s+)?(is|are)\s+(true|false|correct|incorrect)\b|\bR\s+is\s+(the\s+)?(correct|not)", re.I)
+
+
+def _is_assertion_reason(q: Dict[str, Any], opts: List[str]) -> bool:
+    """Assertion-reason options have a fixed conventional order and must never move."""
+    if str(q.get("format") or "") == "assertion_reason":
+        return True
+    return re.search(r"\bassertion\b", str(q.get("question_text") or ""), re.I) is not None \
+        and sum(1 for o in opts if _AR_OPTION.search(o)) >= 3
+
+
 def _movable(q: Dict[str, Any]) -> bool:
     opts, key = _mcq_parts(q)
     if len(opts) != 4 or key not in opts or len(set(opts)) != 4:
+        return False
+    if _is_assertion_reason(q, opts):
         return False
     return not _OPTION_LETTER_REF.search(_explanation_blob(q))
 
@@ -211,7 +224,7 @@ def _norm_stem(q: Any) -> str:
 
 def find_near_duplicates(
     items: Sequence[Dict[str, Any]],
-    reference_texts: Sequence[str] = (),
+    reference_texts: Sequence[Any] = (),  # strings or question dicts
     threshold: float = 0.85,
 ) -> List[Tuple[int, str, float]]:
     """

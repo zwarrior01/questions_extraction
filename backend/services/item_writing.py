@@ -25,8 +25,9 @@ RIGOR_LADDER = """
 ================================================================================
 RIGOR LADDER (difficulty_level is a CONTRACT, not a label):
 ================================================================================
-L1 Recall      - one NCERT fact. Allowed ONLY when difficulty_level = 1.
-L2 Apply       - one concept applied to a situation the textbook does not show; 1 reasoning step.
+L1 Recall      - one exact NCERT idea (a law, a condition, a direction), never trivia. Only when difficulty_level = 1.
+L2 Apply       - one concept, one step, in a situation or with numbers the textbook does not use; at least one
+                 distractor models a real slip (sign, factor 2, wrong mass).
 L3 NEET        - >= 2 linked ideas OR >= 2 reasoning steps. The student must interpret something
                  (a scenario, statement set, graph described in words, limiting case). ~60-75 s.
 L4 JEE Main    - >= 2 concepts integrated, 2-4 steps. Data arrives in a non-obvious form (ratios,
@@ -43,8 +44,8 @@ DEPTH LEVERS (L3 needs >= 1, L4 >= 2, L5 >= 3; name them in design.levers):
 BANNED for difficulty_level >= 2 (these are what make a bank look amateur):
 - "What is the SI unit / dimension / formula of ...", "Define ...", "... is called / known as",
   "Who discovered / proposed ...", "Which of the following is a vector/scalar".
-- Single-substitution numericals (every value given, one formula, one step).
-- Copying a textbook sentence and blanking a word.
+- Single-substitution numericals at difficulty >= 3 (every value given, one formula, one step).
+- Copying a textbook sentence and blanking a word; "who said / who discovered / in which year".
 - A textbook worked example with only the numbers changed (e.g. plain Atwood tension, v proportional to sqrt(R)).
 """
 
@@ -79,12 +80,15 @@ STEM
 DISTRACTORS (mcq / mtf options)
 - Every wrong option is the result of ONE specific, realistic student error (sign slip, factor 2,
   sin/cos swap, wrong frame, unit slip, textbook misconception). Name each in design.traps.
-- Options are parallel in grammar, length, precision and units. Numeric options in ascending order.
-- The key must not be the longest or most hedged option.
+- Options are parallel in grammar, length, precision and units. Any option position may hold the key.
+- The key must not be the longest or most hedged option, and must not restate the reasoning.
 - Never "all of the above", "none of the above" or "both (a) and (b)" (statement-set archetype
   uses "I and II only" style options instead).
 SOLVE BEFORE OPTIONS: write design.work (the actual solution to the final value) BEFORE the options.
 The key must equal that result; each distractor must be the value produced by one named trap.
+EXPLANATIONS teach: summary (the idea in one line), definition (the law/formula used), steps (every
+substitution shown with units), common_mistake (name the trap behind each wrong option by its text,
+never by letter or position -- options are re-ordered after writing).
 SELF-CHECK before output: re-solve each item cold from the stem; confirm the key, confirm every trap
 is actually wrong, confirm the item meets its RIGOR LADDER level. Rewrite anything that fails.
 """
@@ -97,7 +101,11 @@ Each question object STARTS with a `design` object, written before the question 
   "design": {"archetype": "<one archetype name>", "concepts": ["<concept 1>", "<concept 2>"],
              "levers": ["<lever>", ...], "steps": <int reasoning steps>,
              "work": "<compact solution to the final value; formulas ok; <= 35 words>",
-             "traps": ["<option letter>: <error it models>", ...]}
+             "calc": "<numeric items only: ONE arithmetic expression that evaluates to the key, e.g.
+                      'sqrt(45*10*2)' or '(30-0.25*20)/5*2'; use sqrt, sind/cosd/tand (degrees), pi, ^;
+                      numbers only, no variables, no units; empty string for non-numeric items>",
+             "traps": ["<distractor text>: <error it models>", ...]}
+The app evaluates design.calc and rejects the item if it does not equal the key, so compute carefully.
 Keep it terse. concepts/levers/steps must satisfy the RIGOR LADDER for the item's difficulty_level.
 """
 
@@ -111,9 +119,12 @@ _ANCHOR_EXAMPLE = [{
         "levers": ["combine", "trap"],
         "steps": 3,
         "work": "sin60 = sin120 so R equal; T ratio sin30:sin60 = 1:sqrt3; H ratio sin^2 30:sin^2 60 = 1:3",
-        "traps": ["1: takes H proportional to sin(theta)", "2: assumes equal range means equal flight time",
-                  "4: takes range proportional to cos(theta)"],
+        "calc": "",
+        "traps": ["heights 1:sqrt3: takes H proportional to sin(theta)",
+                  "equal times of flight: assumes equal range means equal flight time",
+                  "ranges sqrt3:1: takes range proportional to cos(theta)"],
     },
+    "format": "standard",
     "question_text": "Two identical balls are projected simultaneously from the same point on level ground with equal speeds, one at $30^\\circ$ and the other at $60^\\circ$ to the horizontal. Neglecting air resistance, which option correctly compares the $30^\\circ$ ball to the $60^\\circ$ ball?",
     "question_type": "mcq",
     "subtopic_id": "S1",
@@ -148,9 +159,11 @@ _ANCHOR_EXAMPLE = [{
         "levers": ["combine", "hidden", "condition"],
         "steps": 4,
         "work": "a = (30 - 0.25*20)/5 = 5; v(2 s) = 10; after snap A decelerates at mu*g = 2.5; s = 10^2/(2*2.5) = 20 m",
-        "traps": ["A: friction on total mass in phase 1 (a = 3.5, v = 7)", "B: keeps a = 5 as the deceleration",
-                  "D: ignores friction in phase 1 (a = 6, v = 12)"],
+        "calc": "((30-0.25*20)/5*2)^2/(2*0.25*10)",
+        "traps": ["9.8 m: friction on total mass in phase 1 (a = 3.5, v = 7)", "10 m: keeps a = 5 as the deceleration",
+                  "28.8 m: ignores friction in phase 1 (a = 6, v = 12)"],
     },
+    "format": "standard",
     "question_text": "Block A of mass $2\\,\\text{kg}$ on a rough horizontal table ($\\mu_k = 0.25$) is tied by a light string over a smooth pulley at the edge to block B of mass $3\\,\\text{kg}$ hanging freely. The system is released from rest and the string snaps after $2\\,\\text{s}$. How far does A slide on the table after the string snaps? (Take $g = 10\\,\\text{m s}^{-2}$; A does not reach the pulley.)",
     "question_type": "mcq",
     "subtopic_id": "S2",
@@ -178,7 +191,9 @@ _ANCHOR_EXAMPLE = [{
 
 
 def anchor_example_json() -> str:
-    return json.dumps(_ANCHOR_EXAMPLE, ensure_ascii=False, separators=(",", ":"))
+    # section fields are assigned by type in post-processing; leaving them out keeps the prompt lean
+    lean = [{k: v for k, v in ex.items() if k not in ("section_label", "section_index")} for ex in _ANCHOR_EXAMPLE]
+    return json.dumps(lean, ensure_ascii=False, separators=(",", ":"))
 
 
 def item_writing_blocks() -> str:
@@ -289,6 +304,7 @@ def rigor_issues(item: Dict[str, Any], target_difficulty: Optional[int] = None) 
         if isinstance(levers, list) and q_type in ("mcq", "mtf") and len(levers) < level - 2:
             issues.append(f"only {len(levers)} depth lever(s); L{level} needs >= {level - 2}")
 
+    fmt = str(item.get("format") or "standard").lower()
     if q_type == "mcq":
         opts = _option_texts(item)
         if opts:
@@ -298,8 +314,27 @@ def rigor_issues(item: Dict[str, Any], target_difficulty: Optional[int] = None) 
                 issues.append("duplicate options")
             key = _key_text(item, opts)
             others = [len(o) for o in opts if _squash(o) != _squash(key)]
-            if key and others and len(key) > 25 and len(key) > 1.8 * (sorted(others)[len(others) // 2] or 1):
+            if fmt not in ("assertion_reason", "statement_set") and key and others and len(key) > 25 \
+                    and len(key) > 1.8 * (sorted(others)[len(others) // 2] or 1):
                 issues.append("key is conspicuously longer than the distractors (give-away)")
+        if fmt == "assertion_reason" and not re.search(r"assertion", stem, re.I):
+            issues.append("assertion_reason item needs 'Assertion (A): ...' and 'Reason (R): ...' in question_text")
+        if fmt == "statement_set" and len(re.findall(r"(?:^|\n|\s)(?:I|II|III|IV)[\.\):]", stem)) < 3:
+            issues.append("statement_set item needs at least 3 statements labelled I, II, III in question_text")
+    elif q_type == "fib":
+        qd = item.get("question_data") if isinstance(item.get("question_data"), dict) else {}
+        blanks = qd.get("blanks") or []
+        if not blanks or not isinstance(blanks[0], dict) or not str(blanks[0].get("correct") or "").strip():
+            issues.append("numerical item needs question_data.blanks[0].correct")
+        elif fmt == "numerical":
+            from backend.services.numeric_check import number_from_text
+            if number_from_text(blanks[0].get("correct")) is None:
+                issues.append("numerical answer must be a plain number")
+        if "[1]" not in stem:
+            issues.append("numerical stem must contain the blank marker [1]")
+
+    from backend.services.numeric_check import check_item
+    issues.extend(check_item(item))
     return issues
 
 

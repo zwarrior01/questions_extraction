@@ -59,7 +59,7 @@ def test_difficulty_directive_pins_level():
 
 def test_system_prompt_has_pedagogy_and_valid_json_example():
     prompt = gen.build_generation_system_prompt(subject="Physics")
-    for block in ("RIGOR LADDER", "ARCHETYPES", "DISTRACTORS", "DESIGN FIRST", "EXAM CALIBRATION"):
+    for block in ("RIGOR LADDER", "ARCHETYPES", "DISTRACTORS", "DESIGN FIRST", "EXAM PROFILES"):
         assert block in prompt
     example = json.loads(iw.anchor_example_json())
     q = example[0]
@@ -152,7 +152,8 @@ def test_depth_levers_required_by_level():
 
 def test_prompt_is_compact_and_has_both_anchors():
     prompt = gen.build_generation_system_prompt(subject="Physics")
-    assert len(prompt) < 16000  # was ~18.4k chars before compaction
+    # ~16k after compaction; +~1.8k for the NEET/JEE exam profiles and format rules (~450 tokens a call)
+    assert len(prompt) < 18000
     assert "DEPTH LEVERS" in prompt and "SOLVE BEFORE OPTIONS" in prompt
     anchors = json.loads(iw.anchor_example_json())
     assert [a["difficulty_level"] for a in anchors] == [3, 4]

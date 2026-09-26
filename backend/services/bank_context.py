@@ -36,6 +36,29 @@ def _load_chapter_rows(chapter_id: str) -> List[Dict[str, Any]]:
     return data
 
 
+def load_reference_questions(chapter_id: Optional[str], subtopic_ids: List[str]) -> List[Dict[str, Any]]:
+    """
+    Existing questions a new item must not duplicate: the chapter's staged rows plus production rows of
+    its subtopics (promoted rows leave staging, so staging alone misses most of the bank). Cached.
+    """
+    out: List[Dict[str, Any]] = list(_load_chapter_rows(chapter_id)) if chapter_id else []
+    ids = sorted({str(s) for s in subtopic_ids if s})
+    if not ids:
+        return out
+    key = "prod:" + ",".join(ids)
+    hit = _cache.get(key)
+    if hit and time.time() - hit[0] < _TTL:
+        return out + hit[1]
+    from backend.services.supabase_service import get_supabase_client
+    sb = get_supabase_client()
+    prod: List[Dict[str, Any]] = []
+    for i in range(0, len(ids), 50):
+        prod += sb.table("questions").select("question_text,question_type,question_data") \
+            .in_("subtopic_id", ids[i:i + 50]).limit(2000).execute().data or []
+    _cache[key] = (time.time(), prod)
+    return out + prod
+
+
 def _terms(text: str) -> set:
     return {w for w in re.findall(r"[a-z]{4,}", (text or "").lower())}
 

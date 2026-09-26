@@ -33,6 +33,17 @@ def test_numbered_and_ordinal_option_references_block_moves():
     assert pe._movable(_mcq(0, expl="Using (i) and (ii), a = 2 m/s^2 in 2 steps."))
 
 
+def test_assertion_reason_items_never_move_even_untagged():
+    opts = ["Both A and R are true and R is the correct explanation of A",
+            "Both A and R are true but R is NOT the correct explanation of A",
+            "A is true but R is false", "A is false but R is true"]
+    q = {"question_type": "mcq", "question_text": "Assertion (A): x. Reason (R): y.",
+         "question_data": {"options": opts, "correct_answer": opts[0]}, "explanation": {"summary": "s"}}
+    assert not pe._movable(q)
+    out, stats = pe.balance_answer_positions([q] * 4, seed=1)
+    assert stats["moved"] == 0 and all(x["question_data"]["options"] == opts for x in out)
+
+
 def _mtf():
     return {"question_type": "mtf", "question_text": "Match",
             "question_data": {
