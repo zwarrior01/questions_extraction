@@ -247,7 +247,7 @@ def extract_teacher_name(title: str, channel_name: str, api_key: Optional[str] =
 
     # Try Meta LLM call
     try:
-        provider, client_type, client = get_llm_client(api_key=api_key or os.getenv("META_API_KEY", ""), model_name="muse-spark-1.2-contributor")
+        provider, client_type, client = get_llm_client(api_key=api_key or os.getenv("META_API_KEY", ""), model_name="muse-spark-1.3-contributor")
         prompt = f"""Given this educational YouTube video title and channel name, extract the teacher or educator's personal name if mentioned.
 Title: "{title}"
 Channel: "{channel_name}"
@@ -256,7 +256,7 @@ Respond with ONLY the teacher's name (e.g. "Alakh Pandey", "Mohit Tyagi", "HC Ve
 
         if provider == "meta" or provider == "deepseek":
             res = client.chat.completions.create(
-                model="muse-spark-1.2-contributor",
+                model="muse-spark-1.3-contributor",
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.0,
                 max_tokens=30,
@@ -380,7 +380,7 @@ def normalize_agent_output(raw_agent_output: str) -> Dict[str, Any]:
         except Exception as e:
             logger.warning(f"Primary Meta model failed, falling back to 1.2: {e}")
             res = client.chat.completions.create(
-                model="muse-spark-1.2-contributor",
+                model="muse-spark-1.3-contributor",
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.1,
                 max_tokens=4000,
@@ -902,7 +902,7 @@ Respond as JSON:
 }}"""
 
 
-# Default completion budget for a topic-match call. Reasoning models (muse-spark-1.2-contributor
+# Default completion budget for a topic-match call. Reasoning models (muse-spark-1.3-contributor
 # in particular) sometimes burn nearly the entire budget on hidden reasoning tokens before ever
 # emitting the JSON answer, returning empty content with finish_reason="length" -- observed live
 # even on short prompts, not just long/complex ones. See TOPIC_MATCH_RETRY_MAX_TOKENS below.
@@ -1001,7 +1001,7 @@ def match_topics_to_curriculum(
     validated_json: Dict[str, Any],
     db_topics: List[Dict[str, Any]],
     chapter_id: Optional[str] = None,
-    model_name: str = "muse-spark-1.2-contributor"
+    model_name: str = "muse-spark-1.3-contributor"
 ) -> List[Dict[str, Any]]:
     """
     For each topic in the validated JSON:
@@ -1023,7 +1023,7 @@ def match_topics_to_curriculum(
     if not meta_key:
         raise ValueError("META_API_KEY is not configured in environment (.env).")
     meta_key = meta_key.strip("'\" ")
-    target_model = model_name or "muse-spark-1.2-contributor"
+    target_model = model_name or "muse-spark-1.3-contributor"
     provider, client_type, client = get_llm_client(api_key=meta_key, model_name=target_model)
 
     results = []

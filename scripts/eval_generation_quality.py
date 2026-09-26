@@ -5,7 +5,7 @@ Question-quality evaluation: baseline prompt (commit 2f961f5) vs the current ite
     AB_ARMS=new AB_OUT=run2.json python scripts/eval_generation_quality.py
     python scripts/eval_generation_quality.py --report run2.json [more.json ...]
 
-Generator defaults to Muse (muse-spark-1.2-contributor via META_API_KEY / META_BASE_URL); the
+Generator defaults to Muse (muse-spark-1.3-contributor via META_API_KEY / META_BASE_URL); the
 independent solver and blind judge default to Gemini. Override per role:
     AB_GEN_PROVIDER=meta|gemini|deepseek   AB_GEN_MODEL=...
     AB_SOLVER_PROVIDER=...                 AB_SOLVER_MODEL=...

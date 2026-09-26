@@ -212,7 +212,7 @@ def suggest_topic_from_textbook(
     textbook_chunks: List[Dict[str, Any]],
     textbook_embeddings: List[List[float]],
     top_k: int = 3,
-    model_name: str = "muse-spark-1.2-contributor",
+    model_name: str = "muse-spark-1.3-contributor",
     api_key: Optional[str] = None,
     override_proposed_name: Optional[str] = None
 ) -> Dict[str, Any]:

@@ -596,7 +596,7 @@ def refine_boundary_with_llm(
     candidate_snippets: List[Dict[str, Any]],
     topic_name: str,
     boundary_type: str = "start",
-    model_name: str = "muse-spark-1.2-contributor",
+    model_name: str = "muse-spark-1.3-contributor",
     api_key: Optional[str] = None
 ) -> float:
     """
@@ -703,7 +703,7 @@ def recursive_zoom_in_boundary(
     topic_name: str,
     topic_vector: List[float],
     boundary_type: str = "start",
-    model_name: str = "muse-spark-1.2-contributor",
+    model_name: str = "muse-spark-1.3-contributor",
     api_key: Optional[str] = None
 ) -> float:
     """
@@ -751,7 +751,7 @@ def detect_unmatched_stretches(
     snippets: List[Dict[str, Any]],
     min_unmatched_sec: int = MIN_UNMATCHED_DURATION_SECONDS,
     textbook_url: Optional[str] = None,
-    boundary_model_name: str = "muse-spark-1.2-contributor",
+    boundary_model_name: str = "muse-spark-1.3-contributor",
     api_key: Optional[str] = None,
     known_topics: Optional[List[Dict[str, Any]]] = None,
     topic_embeddings: Optional[List[List[float]]] = None,
@@ -978,7 +978,7 @@ def localize_topics_layer1(
     standalone_margin_threshold: float = DEFAULT_STANDALONE_MARGIN_THRESHOLD,
     oscillation_margin_threshold: float = DEFAULT_OSCILLATION_MARGIN_THRESHOLD,
     unmatched_z_score: float = DEFAULT_UNMATCHED_Z_SCORE,
-    boundary_model_name: str = "muse-spark-1.2-contributor",
+    boundary_model_name: str = "muse-spark-1.3-contributor",
     textbook_url: Optional[str] = None,
     api_key: Optional[str] = None
 ) -> Dict[str, Any]:
@@ -1372,7 +1372,7 @@ def localize_subtopics_in_window(
     subtopic_embeddings: List[List[float]],
     snippets: List[Dict[str, Any]],
     subtopic_chunk_duration_sec: int = DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS,
-    boundary_model_name: str = "muse-spark-1.2-contributor",
+    boundary_model_name: str = "muse-spark-1.3-contributor",
     textbook_url: Optional[str] = None,
     api_key: Optional[str] = None
 ) -> Dict[str, Any]:
@@ -1628,7 +1628,7 @@ def localize_subtopics_layer2(
     topics_layer1_result: List[Dict[str, Any]],
     target_topic_id: Optional[str] = None,
     subtopic_chunk_duration_sec: int = DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS,
-    boundary_model_name: str = "muse-spark-1.2-contributor",
+    boundary_model_name: str = "muse-spark-1.3-contributor",
     textbook_url: Optional[str] = None,
     api_key: Optional[str] = None
 ) -> Dict[str, Any]:

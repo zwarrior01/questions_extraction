@@ -140,7 +140,7 @@ class YouTubeLocalizeTopicsRequest(BaseModel):
     standalone_margin_threshold: Optional[float] = DEFAULT_STANDALONE_MARGIN_THRESHOLD
     oscillation_margin_threshold: Optional[float] = DEFAULT_OSCILLATION_MARGIN_THRESHOLD
     unmatched_z_score: Optional[float] = DEFAULT_UNMATCHED_Z_SCORE
-    boundary_model_name: Optional[str] = "muse-spark-1.2-contributor"
+    boundary_model_name: Optional[str] = "muse-spark-1.3-contributor"
     textbook_url: Optional[str] = None
     api_key: Optional[str] = None
 
@@ -168,7 +168,7 @@ class YouTubeLocalizeSubtopicsRequest(BaseModel):
     topics_layer1_result: List[Dict[str, Any]]
     target_topic_id: Optional[str] = None
     subtopic_chunk_duration_sec: Optional[int] = DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS
-    boundary_model_name: Optional[str] = "muse-spark-1.2-contributor"
+    boundary_model_name: Optional[str] = "muse-spark-1.3-contributor"
     textbook_url: Optional[str] = None
     api_key: Optional[str] = None
 
@@ -245,7 +245,7 @@ async def api_localize_topics_layer1(payload: YouTubeLocalizeTopicsRequest):
             standalone_margin_threshold=payload.standalone_margin_threshold or DEFAULT_STANDALONE_MARGIN_THRESHOLD,
             oscillation_margin_threshold=payload.oscillation_margin_threshold or DEFAULT_OSCILLATION_MARGIN_THRESHOLD,
             unmatched_z_score=payload.unmatched_z_score or DEFAULT_UNMATCHED_Z_SCORE,
-            boundary_model_name=payload.boundary_model_name or "muse-spark-1.2-contributor",
+            boundary_model_name=payload.boundary_model_name or "muse-spark-1.3-contributor",
             textbook_url=payload.textbook_url,
             api_key=payload.api_key
         )
@@ -295,7 +295,7 @@ async def api_localize_subtopics_layer2(payload: YouTubeLocalizeSubtopicsRequest
             topics_layer1_result=payload.topics_layer1_result,
             target_topic_id=payload.target_topic_id,
             subtopic_chunk_duration_sec=payload.subtopic_chunk_duration_sec or DEFAULT_SUBTOPIC_CHUNK_DURATION_SECONDS,
-            boundary_model_name=payload.boundary_model_name or "muse-spark-1.2-contributor",
+            boundary_model_name=payload.boundary_model_name or "muse-spark-1.3-contributor",
             textbook_url=payload.textbook_url,
             api_key=payload.api_key
         )

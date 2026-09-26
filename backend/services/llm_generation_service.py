@@ -22,7 +22,7 @@ from backend.services.item_writing import difficulty_directive, rigor_issues, ri
 # test). Matches the frontend's own model dropdown default ("Recommended"). Any caller that
 # omits model_name now gets the caching benefit instead of silently getting none.
 # Built-in defaults; the effective model per task comes from model_registry (Settings -> Models).
-DEFAULT_GENERATION_MODEL = "muse-spark-1.2-contributor"
+DEFAULT_GENERATION_MODEL = "muse-spark-1.3-contributor"
 FALLBACK_GENERATION_MODEL = "muse-spark-1.3-contributor"
 
 # Source Tiers

@@ -31,7 +31,7 @@ const wizard = {
     keyText: '',
     paperTitle: '',
     subject: '',
-    modelName: 'muse-spark-1.2-contributor',
+    modelName: 'muse-spark-1.3-contributor',
     sections: [],           // [{name, question_count}]
     pageOrder: [],          // [0, 1, 2...] — indices into questionFiles, in extraction order
     keyOrder: [],           // [0, 1, 2...] — indices into keyFiles, in extraction order
@@ -3826,7 +3826,7 @@ async function saveSessionState() {
         const payload = {
             session_id: wizard.sessionId,
             paper_title: wizard.paperTitle || 'Exam Paper',
-            model_name: wizard.modelName || 'muse-spark-1.2-contributor',
+            model_name: wizard.modelName || 'muse-spark-1.3-contributor',
             answer_mode: document.getElementById('answer-mode-select')?.value || 'separate_key',
             page_order: wizard.pageOrder || [],
             confirmed_key_map: wizard.confirmedKeyMap || {},
@@ -4454,7 +4454,7 @@ async function handleStartGeneration() {
     const rawDiff = parseInt(diffRange?.value || '0', 10);
     const difficultyLevel = rawDiff > 0 ? rawDiff : null;
     const numQuestions = parseInt(numQInput?.value || '5', 10);
-    const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
+    const modelName = modelSel?.value || 'muse-spark-1.3-contributor';
 
     // 3-Tier Sources
     const sources = [];
@@ -4702,7 +4702,7 @@ let pendingTaxonomyContext = {
     chapterId: '',
     chapterName: '',
     sources: [],
-    modelName: 'muse-spark-1.2-contributor',
+    modelName: 'muse-spark-1.3-contributor',
     totalQuestions: 20
 };
 
@@ -4736,7 +4736,7 @@ async function handleGeneratePlan() {
     }
 
     const totalQuestions = parseInt(numQInput?.value || '20', 10);
-    const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
+    const modelName = modelSel?.value || 'muse-spark-1.3-contributor';
     const autoCount = document.getElementById('gen-auto-count-chk')?.checked || false;
     if (autoCount && !chapterId) {
         alert('Auto count needs a chapter.');
@@ -5295,7 +5295,7 @@ async function handleApproveAndExecuteBlueprint() {
 
     const totalCount = blueprint.reduce((acc, row) => acc + (row.count || 0), 0);
     const modelSel = document.getElementById('gen-model-sel');
-    const modelName = modelSel?.value || 'muse-spark-1.2-contributor';
+    const modelName = modelSel?.value || 'muse-spark-1.3-contributor';
 
     // 3-Tier Sources
     const sources = [];
@@ -6788,7 +6788,7 @@ function initYouTubeIngestion() {
         const chunkDuration = parseInt(chunkSizeSel?.value || '360', 10);
         const highThresh = parseFloat(highThresholdSlider?.value || '0.55');
         const lowThresh = parseFloat(lowThresholdSlider?.value || '0.45');
-        const boundaryModel = boundaryModelSel?.value || 'muse-spark-1.2-contributor';
+        const boundaryModel = boundaryModelSel?.value || 'muse-spark-1.3-contributor';
 
         // Set Loading UI
         if (loadingBanner) {
@@ -6874,7 +6874,7 @@ function initYouTubeIngestion() {
                 chapter_id: currentLocalizedTopics.chapter_id,
                 transcript_snippets: currentYouTubeTranscript.snippets,
                 topics_layer1_result: currentLocalizedTopics.topics,
-                boundary_model_name: boundaryModelSel?.value || 'muse-spark-1.2-contributor'
+                boundary_model_name: boundaryModelSel?.value || 'muse-spark-1.3-contributor'
             };
 
             const response = await fetch(API_BASE_URL + '/api/youtube/localize-subtopics', {
@@ -7500,7 +7500,7 @@ function initYouTubeIngestion() {
         ytiStageBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Matching Topics &amp; Staging...';
 
         try {
-            const modelName = document.getElementById('yti-model-select')?.value || 'muse-spark-1.2-contributor';
+            const modelName = document.getElementById('yti-model-select')?.value || 'muse-spark-1.3-contributor';
             const res = await fetch(`${API_BASE_URL}/api/youtube/agent-ingest/match-and-stage`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -7780,7 +7780,7 @@ function initYouTubeIngestion() {
         const textbookUrl = rqBatchTextbookUrlInput ? rqBatchTextbookUrlInput.value.trim() : '';
         const totalQuestions = parseInt(rqBatchTotalQuestionsInput ? rqBatchTotalQuestionsInput.value : '100', 10) || 100;
         const modelSelect = document.getElementById('yti-model-select');
-        const modelName = modelSelect ? modelSelect.value : 'muse-spark-1.2-contributor';
+        const modelName = modelSelect ? modelSelect.value : 'muse-spark-1.3-contributor';
 
         const origHtml = rqBatchGenerateBtn.innerHTML;
         rqBatchGenerateBtn.disabled = true;

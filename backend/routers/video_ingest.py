@@ -61,7 +61,7 @@ class MatchAndStageRequest(BaseModel):
     youtube_url: str = Field(..., description="YouTube video URL")
     title: Optional[str] = Field(None, description="Video title")
     creator_id: Optional[str] = Field(None, description="Content creator UUID if matched")
-    model_name: Optional[str] = Field("muse-spark-1.2-contributor", description="Meta LLM model for topic matching")
+    model_name: Optional[str] = Field("muse-spark-1.3-contributor", description="Meta LLM model for topic matching")
 
 
 # =========================================================================
@@ -243,7 +243,7 @@ def match_and_stage(req: MatchAndStageRequest):
             validated_json=req.validated_json,
             db_topics=db_topics,
             chapter_id=req.chapter_id,
-            model_name=req.model_name or "muse-spark-1.2-contributor",
+            model_name=req.model_name or "muse-spark-1.3-contributor",
         )
 
         # 2.5. Reconcile unmatched segments: Rule A absorption + Rule B new-topic gate.
