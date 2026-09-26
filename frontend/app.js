@@ -120,22 +120,26 @@ function initNavigation() {
     const pageTitle = document.getElementById('page-title');
     const pageSubtitle = document.getElementById('page-subtitle');
 
-    const titles = {
-        'generate-tab': { title: 'AI Question Generation Studio', subtitle: 'Synthesize original NEET/JEE questions with 3-Tier Source caching & adaptive blueprints' },
-        'wizard-tab': { title: 'Extraction Wizard', subtitle: 'Human-in-the-Loop guided extraction for maximum accuracy' },
-        'review-tab': { title: 'Review & Verification', subtitle: 'Verify LaTeX math rendering, check verifier feedback, and approve questions' },
-        'db-tab': { title: 'Database Explorer', subtitle: 'View, search, edit, and export saved questions stored in SQLite' },
-        'analytics-tab': { title: 'Analytics Dashboard', subtitle: 'Track token usage, model performance, and API call history' },
-        'youtube-tab': { title: 'YouTube Video Ingestion — Layer 1', subtitle: 'Embedding-based topic localization with hysteresis, boundary refinement, and non-contiguous detection' },
-        'embedding-tab': { title: 'Textbook pgvector Embedding Studio', subtitle: 'Chunk, embed, and store source textbook PDFs into Supabase pgvector with OpenAI text-embedding-3-small' }
+    // Page copy lives in one place; the shell (shell.js) also reads it for breadcrumbs and the command palette.
+    const titles = window.QX_PAGES || {
+        'home-tab': { title: 'Overview', subtitle: 'Your question-bank pipeline at a glance' },
+        'generate-tab': { title: 'Generate questions', subtitle: 'Exam-grade NEET / JEE items written from the chapter textbook' },
+        'wizard-tab': { title: 'Extract from papers', subtitle: 'Pull questions from scanned papers and PDFs, with a human check at each step' },
+        'review-tab': { title: 'Review queue', subtitle: 'Check rendering, read verifier feedback, fix and approve' },
+        'db-tab': { title: 'Question bank', subtitle: 'Search, edit and export saved questions' },
+        'analytics-tab': { title: 'Usage & cost', subtitle: 'Token usage and model performance per run' },
+        'youtube-tab': { title: 'Video ingest', subtitle: 'Map lecture videos to syllabus topics' },
+        'embedding-tab': { title: 'Embeddings', subtitle: 'Chunk and embed textbooks into pgvector for retrieval' },
+        'settings-tab': { title: 'Settings', subtitle: 'Models per task, API keys and preferences' }
     };
 
     function activateTab(targetTab) {
         const targetBtn = document.querySelector(`.nav-btn[data-tab="${targetTab}"]`);
         if (!targetBtn) return;
-        navBtns.forEach(b => b.classList.remove('active'));
+        navBtns.forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
         tabContents.forEach(c => c.classList.remove('active'));
         targetBtn.classList.add('active');
+        targetBtn.setAttribute('aria-current', 'page');
         const targetContent = document.getElementById(targetTab);
         if (targetContent) targetContent.classList.add('active');
         // Sidebar collapse is only ever meaningful on the Review & Format tab -- leaving that
@@ -155,7 +159,13 @@ function initNavigation() {
         if (targetTab === 'db-tab') loadDbQuestions();
         if (targetTab === 'analytics-tab') loadAnalytics();
         if (targetTab === 'embedding-tab') initEmbeddingStudio();
+        if (window.QXShell) window.QXShell.onTabActivated(targetTab);
     }
+    window.QXActivateTab = (tab) => {
+        activateTab(tab);
+        const routeName = tab.replace('-tab', '');
+        if (window.location.hash !== `#${routeName}`) history.replaceState(null, '', `#${routeName}`);
+    };
 
     navBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2285,10 +2295,32 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         } else if (q.subtopic_id) {
             taxonomyBadgeHTML = `<span class="pill pill-subtopic" title="${escapeHTML(q.subtopic_id)}"><i class="fa-solid fa-diagram-project"></i> Subtopic linked</span>`;
         } else {
-            taxonomyBadgeHTML = `<span class="pill pill-unlinked" title="Select and use 'Link Subtopics'"><i class="fa-solid fa-link-slash"></i> No subtopic</span>`;
+            taxonomyBadgeHTML = `<span class="pill pill-unlinked" title="Select and use 'Link subtopics'"><i class="fa-solid fa-link-slash"></i> No subtopic</span>`;
         }
         if (q.source_kind === 'ncert_exemplar') {
             taxonomyBadgeHTML += `<span class="pill pill-exemplar"><i class="fa-solid fa-book"></i> NCERT Exemplar</span>`;
+        }
+    }
+
+    // Item-writing engine metadata: declared difficulty, remaining rigor flags, and the design plan.
+    let qualityBadgeHTML = '';
+    let designHTML = '';
+    if (!isDbCard) {
+        const lvl = parseInt(q.difficulty_level, 10);
+        if (lvl >= 1 && lvl <= 5) {
+            qualityBadgeHTML += `<span class="badge secondary" title="Difficulty (rigor ladder level)">L${lvl}</span>`;
+        }
+        const flags = Array.isArray(q.quality_flags) ? q.quality_flags : [];
+        if (flags.length) {
+            qualityBadgeHTML += `<span class="badge warn" title="${escapeHTML(flags.join('\n'))}"><i class="fa-solid fa-triangle-exclamation"></i> ${flags.length} rigor flag${flags.length > 1 ? 's' : ''}</span>`;
+        }
+        const d = q.design && typeof q.design === 'object' ? q.design : null;
+        if (d) {
+            const concepts = Array.isArray(d.concepts) ? d.concepts.join(', ') : '';
+            const traps = Array.isArray(d.traps) ? d.traps : [];
+            designHTML = `<div class="q-design"><b>Design:</b> ${escapeHTML(d.archetype || 'item')}${d.steps ? ` · ${escapeHTML(String(d.steps))} step(s)` : ''}${concepts ? ` · <b>Concepts:</b> ${escapeHTML(concepts)}` : ''}
+                ${traps.length ? `<div style="margin-top:4px"><b>Distractor traps:</b> ${traps.map(t => escapeHTML(t)).join(' · ')}</div>` : ''}
+                ${flags.length ? `<div class="q-flags">${flags.map(f => `<span class="badge warn">${escapeHTML(f)}</span>`).join('')}</div>` : ''}</div>`;
         }
     }
 
@@ -2314,6 +2346,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
             ${typeBadge}
             ${verificationBadgeHTML}
             ${taxonomyBadgeHTML}
+            ${qualityBadgeHTML}
             ${boundaryBadgeHTML}
             ${exportBadgeHTML}
         </div>
@@ -2326,7 +2359,7 @@ function createQuestionCardHTML(q, idx, isDbCard = false) {
         ${verificationBannerHTML}
         ${importNotesHTML}
         <div class="${STEM_CLS}">${escapeHTML(q.question_text)}</div>
-        ${figureHTML}${optionsHTML}${explanationHTML}
+        ${figureHTML}${optionsHTML}${designHTML}${explanationHTML}
         ${verificationHistoryHTML}
         ${exportErrorHTML}
     `;
@@ -3254,13 +3287,7 @@ function renderAnalyticsTable(rows, page) {
 // THEME TOGGLE
 // ================================================
 function initThemeToggle() {
-    const toggle = document.getElementById('theme-toggle');
-    toggle.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'light' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', next);
-        toggle.innerHTML = next === 'light' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-    });
+    // Theme (light / dark / system, persisted) is owned by shell.js.
 }
 
 // ================================================
@@ -4224,6 +4251,7 @@ function startBackgroundPolling(sessionId) {
 // TOAST NOTIFICATIONS HELPER
 // ================================================
 function showToast(message, type = 'info') {
+    if (window.QXShell) return window.QXShell.toast(message, type);
     const existing = document.querySelector('.toast-notification');
     if (existing) existing.remove();
 
@@ -5611,7 +5639,7 @@ async function loadAllStagedQuestions(statusFilter = 'all') {
     } finally {
         if (fetchBtn) {
             fetchBtn.disabled = false;
-            fetchBtn.innerHTML = origHtml || '<i class="fa-solid fa-cloud-arrow-down"></i> Fetch All Staged Questions';
+            fetchBtn.innerHTML = origHtml || '<i class="fa-solid fa-cloud-arrow-down"></i> Fetch staged';
         }
     }
     return 0;
@@ -6077,7 +6105,7 @@ async function handleBatchVerificationSubmit() {
             const localFails = data.lint_failed_count || 0;
             const parts = [];
             if (count) parts.push(`${count} question(s) sent to Gemini in ${data.request_count || 1} grouped request(s)`);
-            if (localFails) parts.push(`${localFails} failed free local checks (no tokens spent) — use Bulk Auto-Fix`);
+            if (localFails) parts.push(`${localFails} failed free local checks (no tokens spent) — use Auto-fix`);
             if (data.repaired_count) parts.push(`${data.repaired_count} auto-repaired`);
             showToast(parts.join(' · ') || (data.message || 'Nothing pending verification.'), count || localFails ? 'success' : 'info');
             loadManualReviewQueue();

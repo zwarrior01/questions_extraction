@@ -29,9 +29,31 @@ Every path links questions to a subtopic of the chapter through one shared resol
 | **Blueprint planning** | A matrix of topic × type × difficulty slots, which you review before generation runs in the background. |
 | **NCERT Exemplar import** | One click per chapter. Pages are rendered to images and Gemini Flash-Lite extracts every question plus figure boxes; figures are cropped with the existing cropper and attached. Official answers are matched, including answers that continue in neighbouring chapters' answer files. Explanations are written to reach the official answer and subtopics are linked. **No Gemini verification**: questions passing the free local checks are staged as verified, and anything doubtful is parked for review. |
 | **Verification** | Local structural checks first (0 tokens). Survivors go to the Gemini Batch API in grouped, compact requests that return a schema-constrained verdict. Token usage is logged to Analytics. |
-| **Review & Format** | Subtopic and exemplar badges on each question. Actions: *Link Subtopics*, approve, auto-fix, resend with guidance, promote. |
+| **Review queue** | Subtopic, exemplar, difficulty (L1-L5) and rigor-flag badges on each question, plus the item's design (archetype, concepts, distractor traps). Queue actions (fetch, verify, promote all) are separated from selection actions (approve, auto-fix, resend, link subtopics, promote, delete). |
+| **Settings → Models** | One place to choose the model (and fallback) for every task. The header model chip switches the main ones before a run. |
 | **Extraction Wizard** | HITL extraction from page images. Export auto-links each question to a subtopic of the selected chapter. |
 | **YouTube Ingest / Embedding Studio** | Video topic localisation and pgvector embeddings for textbook chunks and questions. |
+
+## Question quality engine
+
+Generated items are held to an explicit standard (`backend/services/item_writing.py`), not just a JSON format:
+
+1. **Rigor ladder.** `difficulty_level` is a contract. L1 is recall only; L3 (NEET) needs two or more linked ideas or reasoning steps; L4 and L5 add multi-concept integration and non-standard models. Recall stems ("What is the SI unit of…", "Define…", "…is called") are banned above L1. When you pick a difficulty, the prompt pins it instead of letting the model "vary" it downward.
+2. **Archetypes and distractor rules.** The prompt covers these item types: statement analysis, assertion-reason, graph/table reading, proportional reasoning, limiting case, misconception diagnosis and others. Every wrong option must model one named student error. Options are parallel, and "all/none of the above" is never used.
+3. **Design first.** Each item starts with a short `design` block (archetype, concepts, steps, traps), so the model plans depth before writing. Reviewers see it on the card.
+4. **Style anchors and anti-repetition** (`bank_context.py`). The chapter's hardest relevant NCERT Exemplar items are shown as calibration, together with the concepts the bank already covers heavily. This costs about 400 prompt tokens and is cached per chapter.
+5. **Zero-token rigor gate.** Recall stems, give-away keys, catch-all options and thin designs are detected locally. Only those items get one rewrite, sent in the same conversation so the provider's prompt cache covers the prefix. Anything still flagged is stored in `quality_flags` for review. Set `GEN_RIGOR_UPGRADE=0` to turn the rewrite off.
+
+## Models per task
+
+`backend/services/model_registry.py` defines every task: generation, planning, taxonomy, exemplar conversion, auto-fix, subtopic linking, verification, paper extraction, exemplar reading and video topic detection. Each has a default and a fallback. Choices made in **Settings → Models** or the header chip are saved to `backend/model_settings.json` (gitignored). A model is resolved in this order: per-request choice, then saved setting, then `<TASK>_MODEL` env var (`VERIFIER_MODEL` and `EXEMPLAR_MODEL` still work), then the built-in default. API: `GET/PUT /api/settings/models`, `POST /api/settings/models/reset`.
+
+## Using the app
+
+- **Overview** (home) shows the pipeline (awaiting verification → needs attention → verified → production), quick starts, the models in use, and 7-day token usage.
+- **Navigation:** the sidebar is grouped by job (Create, Review, Sources, Insights). Collapse it with `[`; on phones it becomes a drawer.
+- **Keyboard:** `Ctrl/⌘ K` opens the command palette; `G` then a letter jumps to a page (`G G` Generate, `G R` Review, `G B` Question bank, `G S` Settings…); `Shift T` toggles the theme; `?` lists every shortcut.
+- **Theme:** light, dark, or match system (Settings → Preferences), applied before first paint.
 
 ## Setup
 
@@ -61,6 +83,8 @@ On a representative MCQ this cuts verifier input by about 90% per question. Real
 
 | Method | Path | Purpose |
 |---|---|---|
+| GET/PUT | `/api/settings/models` | Model per task (Settings → Models) |
+| GET | `/api/overview` | Home dashboard: pipeline counts, 7-day token usage, models in use |
 | GET | `/api/chapters/{id}/sources` | Textbook/exemplar links and processing status for a chapter |
 | POST | `/api/exemplar/import` · GET `/api/exemplar/status/{job}` | Background NCERT Exemplar import |
 | POST | `/api/generation/generate` | Direct generation (`exam_target`, `difficulty_level`, `question_type`, ...) |

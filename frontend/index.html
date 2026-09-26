@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Q-Extract AI - HITL Question Extractor</title>
+    <title>Q-Extract AI · Question Bank Studio</title>
+    <meta name="description" content="Create, extract, verify and publish exam-grade NEET/JEE questions.">
+    <script>/* apply the saved theme before first paint (no flash) */
+    (function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+    </script>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,59 +28,135 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="design-system.css?v=20260926">
 </head>
 <body>
-    <div class="app-container">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="app-container" id="app-container">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="app-sidebar" aria-label="Primary navigation">
             <div class="brand">
-                <div class="logo-icon">
-                    <i class="fa-solid fa-brain-circuit"></i>
-                </div>
+                <div class="logo-icon" aria-hidden="true">Q</div>
                 <div class="brand-text">
                     <h2>Q-Extract <span>AI</span></h2>
-                    <p>HITL MCQ Pipeline</p>
+                    <p>Question Bank Studio</p>
                 </div>
             </div>
 
             <nav class="nav-menu">
-                <button class="nav-btn" data-tab="generate-tab">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>Generate Questions</span>
-                    <span class="badge" style="background: linear-gradient(135deg, #6366F1, #EC4899); color: white; display: inline-block;">AI</span>
-                </button>
-                <button class="nav-btn active" data-tab="wizard-tab">
-                    <i class="fa-solid fa-file-arrow-up"></i>
-                    <span>Extraction Wizard</span>
-                </button>
-                <button class="nav-btn" data-tab="review-tab">
-                    <i class="fa-solid fa-list-check"></i>
-                    <span>Review &amp; Format</span>
-                    <span class="badge" id="review-badge" style="display: none;">0</span>
-                    <span class="badge" id="needs-review-badge" style="display: none; background: #EF4444; color: white;" title="Needs Human Review">0</span>
-                </button>
-                <button class="nav-btn" data-tab="db-tab">
-                    <i class="fa-solid fa-database"></i>
-                    <span>Database Explorer</span>
-                    <span class="badge secondary" id="db-badge">0</span>
-                </button>
-                <button class="nav-btn" data-tab="analytics-tab">
-                    <i class="fa-solid fa-chart-column"></i>
-                    <span>Analytics</span>
-                </button>
-                <button class="nav-btn" data-tab="youtube-tab">
-                    <i class="fa-brands fa-youtube" style="color: #EF4444;"></i>
-                    <span>YouTube Ingest</span>
-                    <span class="badge" style="background: linear-gradient(135deg, #EF4444, #F43F5E); color: white; display: inline-block;">Stage 0</span>
-                </button>
-                <button class="nav-btn" data-tab="embedding-tab">
-                    <i class="fa-solid fa-vector-square" style="color: #10B981;"></i>
-                    <span>Embedding Studio</span>
-                    <span class="badge" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white; display: inline-block;">pgvector</span>
-                </button>
+                <div class="nav-group">
+                    <button class="nav-btn" data-tab="home-tab" title="Overview">
+                        <i class="fa-solid fa-house" aria-hidden="true"></i><span class="nav-label">Overview</span>
+                    </button>
+                </div>
+                <div class="nav-group" role="group" aria-label="Create">
+                    <div class="nav-group-label">Create</div>
+                    <button class="nav-btn" data-tab="generate-tab" title="Generate">
+                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="nav-label">Generate</span>
+                    </button>
+                    <button class="nav-btn" data-tab="wizard-tab" title="Extract from papers">
+                        <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i><span class="nav-label">Extract from papers</span>
+                    </button>
+                </div>
+                <div class="nav-group" role="group" aria-label="Review">
+                    <div class="nav-group-label">Review</div>
+                    <button class="nav-btn" data-tab="review-tab" title="Review queue">
+                        <i class="fa-solid fa-list-check" aria-hidden="true"></i><span class="nav-label">Review queue</span>
+                        <span class="badge" id="review-badge" style="display: none;">0</span>
+                        <span class="badge alert" id="needs-review-badge" style="display: none;" title="Needs human review">0</span>
+                    </button>
+                    <button class="nav-btn" data-tab="db-tab" title="Question bank">
+                        <i class="fa-solid fa-database" aria-hidden="true"></i><span class="nav-label">Question bank</span>
+                        <span class="badge secondary" id="db-badge">0</span>
+                    </button>
+                </div>
+                <div class="nav-group" role="group" aria-label="Sources">
+                    <div class="nav-group-label">Sources</div>
+                    <button class="nav-btn" data-tab="youtube-tab" title="Video ingest">
+                        <i class="fa-brands fa-youtube" aria-hidden="true"></i><span class="nav-label">Video ingest</span>
+                    </button>
+                    <button class="nav-btn" data-tab="embedding-tab" title="Embeddings">
+                        <i class="fa-solid fa-vector-square" aria-hidden="true"></i><span class="nav-label">Embeddings</span>
+                    </button>
+                </div>
+                <div class="nav-group" role="group" aria-label="Insights">
+                    <div class="nav-group-label">Insights</div>
+                    <button class="nav-btn" data-tab="analytics-tab" title="Usage &amp; cost">
+                        <i class="fa-solid fa-chart-column" aria-hidden="true"></i><span class="nav-label">Usage &amp; cost</span>
+                    </button>
+                </div>
             </nav>
 
-            <div class="api-card">
+            <div class="sidebar-footer">
+                    <button class="nav-btn" data-tab="settings-tab" title="Settings">
+                        <i class="fa-solid fa-gear" aria-hidden="true"></i><span class="nav-label">Settings</span>
+                    </button>
+                <button class="nav-btn collapse-toggle" id="nav-collapse-btn" title="Collapse sidebar ([)" aria-expanded="true">
+                    <i class="fa-solid fa-angles-left" aria-hidden="true"></i><span class="nav-label collapse-label">Collapse</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main" tabindex="-1">
+            <!-- Top Header -->
+            <header class="top-header">
+                <button class="icon-btn mobile-nav-toggle" id="mobile-nav-btn" aria-label="Open navigation" aria-controls="app-sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-title">
+                    <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+                    <h1 id="page-title">Overview</h1>
+                    <p id="page-subtitle">Your question-bank pipeline at a glance</p>
+                </div>
+                <div class="header-actions">
+                    <button class="cmdk-trigger" id="cmdk-open" aria-label="Search pages and actions">
+                        <i class="fa-solid fa-magnifying-glass"></i><span class="label">Jump to…</span><kbd>Ctrl K</kbd>
+                    </button>
+                    <button class="btn btn-outline btn-sm header-batch-btn" id="check-batch-status-btn" title="Poll active verification batches from Google GenAI">
+                        <i class="fa-solid fa-arrows-rotate" id="batch-poll-icon"></i>
+                        <span id="batch-status-text">Check batches</span>
+                    </button>
+                    <button class="model-chip" id="model-chip" aria-haspopup="dialog" aria-expanded="false" title="Models used for each task">
+                        <span class="dot"></span><i class="fa-solid fa-microchip"></i><span class="model-chip-label" id="model-chip-label">Models</span><i class="fa-solid fa-chevron-down" style="font-size:10px"></i>
+                    </button>
+                    <span class="model-badge" aria-hidden="true"><span id="active-model-badge"></span></span>
+                    <button class="theme-toggle-btn" id="theme-toggle" title="Toggle theme (Shift+T)" aria-label="Toggle dark mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" id="shortcuts-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+                        <i class="fa-regular fa-keyboard"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ======================== -->
+            <!-- HOME: OVERVIEW           -->
+            <!-- ======================== -->
+            <section id="home-tab" class="tab-content active">
+                <div id="overview-root"></div>
+            </section>
+
+            <!-- ======================== -->
+            <!-- SETTINGS                 -->
+            <!-- ======================== -->
+            <section id="settings-tab" class="tab-content">
+                <div class="settings-layout">
+                    <nav class="settings-nav" aria-label="Settings sections">
+                        <a href="#settings" data-target="settings-models" class="active">Models</a>
+                        <a href="#settings" data-target="settings-keys">API keys</a>
+                        <a href="#settings" data-target="settings-prefs">Preferences</a>
+                    </nav>
+                    <div class="page-grid">
+                        <div class="card" id="settings-models">
+                            <div class="section-title">Models per task</div>
+                            <div class="section-sub">Pick which model runs each kind of work. Saved choices apply everywhere that task runs; a page can still override its own run.</div>
+                            <div id="model-settings-root"><p class="muted">Loading…</p></div>
+                        </div>
+                        <div class="card" id="settings-keys">
+                            <div class="section-title">API keys</div>
+                            <div class="section-sub">Server keys live in <code>backend/.env</code>. A key entered here is stored only in this browser and is used for extraction requests.</div>
+                            <div class="api-card">
                 <div class="api-header">
                     <i class="fa-solid fa-key"></i>
                     <span>API Key (Gemini/DeepSeek)</span>
@@ -91,30 +171,31 @@
                 </div>
                 <button id="verify-key-btn" class="btn btn-sm btn-outline">Verify Key</button>
             </div>
-        </aside>
-
-        <!-- Main Content Area -->
-        <main class="main-content">
-            <!-- Top Header -->
-            <header class="top-header">
-                <div class="header-title">
-                    <h1 id="page-title">Extraction Wizard</h1>
-                    <p id="page-subtitle">Human-in-the-Loop guided extraction for maximum accuracy</p>
-                </div>
-                <div class="header-actions">
-                    <button class="btn btn-outline btn-sm header-batch-btn" id="check-batch-status-btn" title="Poll active verification batches from Google GenAI">
-                        <i class="fa-solid fa-arrows-rotate" id="batch-poll-icon"></i>
-                        <span id="batch-status-text">Check Batch Status</span>
-                    </button>
-                    <div class="model-badge">
-                        <i class="fa-solid fa-microchip"></i>
-                        <span id="active-model-badge">muse-spark-1.2-contributor</span>
+                        </div>
+                        <div class="card" id="settings-prefs">
+                            <div class="section-title">Preferences</div>
+                            <div class="section-sub">Stored in this browser.</div>
+                            <div class="form-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+                                <div class="form-group">
+                                    <label for="pref-theme">Theme</label>
+                                    <select id="pref-theme">
+                                        <option value="system">Match system</option>
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pref-start">Start page</label>
+                                    <select id="pref-start">
+                                        <option value="home">Overview</option>
+                                        <option value="last">Last page I used</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">
-                        <i class="fa-solid fa-moon"></i>
-                    </button>
                 </div>
-            </header>
+            </section>
 
             <!-- ======================== -->
             <!-- TAB 0: GENERATION STUDIO -->
@@ -440,7 +521,7 @@
             <!-- ======================== -->
             <!-- TAB 1: HITL WIZARD      -->
             <!-- ======================== -->
-            <section id="wizard-tab" class="tab-content active">
+            <section id="wizard-tab" class="tab-content">
 
                 <!-- Wizard Progress Bar -->
                 <div class="wizard-progress card glass-card">
@@ -1012,54 +1093,60 @@
                         <div class="review-filter-group" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Show:</span>
                             <button class="filter-pill active" id="filter-all-btn" data-filter="all">All (<span id="filter-all-count">0</span>)</button>
-                            <button class="filter-pill" id="filter-verified-btn" data-filter="verified" style="border-color: rgba(16, 185, 129, 0.4); color: #10B981;">
+                            <button class="filter-pill" id="filter-verified-btn" data-filter="verified">
                                 <i class="fa-solid fa-circle-check"></i> Verified (<span id="filter-verified-count">0</span>)
                             </button>
-                            <button class="filter-pill" id="filter-failed-btn" data-filter="failed" style="border-color: rgba(239, 68, 68, 0.4); color: #EF4444;">
+                            <button class="filter-pill" id="filter-failed-btn" data-filter="failed">
                                 <i class="fa-solid fa-triangle-exclamation"></i> Failed (<span id="filter-failed-count">0</span>)
                             </button>
-                            <button class="filter-pill" id="filter-unverified-btn" data-filter="unverified" style="border-color: rgba(148, 163, 184, 0.4); color: #94A3B8;">
+                            <button class="filter-pill" id="filter-unverified-btn" data-filter="unverified">
                                 <i class="fa-solid fa-hourglass-half"></i> Unverified (<span id="filter-unverified-count">0</span>)
                             </button>
                             <span style="width: 1px; height: 20px; background: var(--border-color); margin: 0 2px;"></span>
                             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Batch:</span>
-                            <select id="filter-session-select" style="padding: 6px 10px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-size: 12px; max-width: 260px;">
+                            <select id="filter-session-select" style="max-width: 260px; min-height: 30px; font-size: 12.5px;">
                                 <option value="all">All Batches (0)</option>
                             </select>
                         </div>
-                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                            <button class="btn btn-outline btn-sm" id="select-all-visible-btn" title="Toggle selection of visible questions under active status + video/batch filter">
-                                <i class="fa-solid fa-square-check"></i> Select All (<span id="selected-questions-count">0</span>)
-                            </button>
-                            <button class="btn btn-outline btn-sm" id="bulk-approve-btn" style="border-color: rgba(16, 185, 129, 0.4); color: #10B981;" title="Approve selected questions and mark them verified in Supabase">
-                                <i class="fa-solid fa-circle-check"></i> Approve Selected
-                            </button>
-                            <button class="btn btn-outline btn-sm" id="resend-selected-btn" style="border-color: rgba(99, 102, 241, 0.4); color: #6366F1;" title="Resend selected questions to Meta AI for correction with optional fix guidance">
-                                <i class="fa-solid fa-arrows-rotate"></i> Resend Selected
-                            </button>
-                            <button class="btn btn-primary btn-sm" id="bulk-auto-fix-btn" style="background: linear-gradient(135deg, #6366F1, #EC4899); border: none; color: white;" title="Auto-fix selected questions using Meta AI based on QA verifier critique">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Bulk Auto-Fix
-                            </button>
-                            <button class="btn btn-outline btn-sm" id="relink-subtopics-btn" style="border-color: rgba(217, 70, 239, 0.45); color: #D946EF;" title="Link selected questions to the right subtopic of their chapter">
-                                <i class="fa-solid fa-diagram-project"></i> Link Subtopics
-                            </button>
-                            <button class="btn btn-success btn-sm" id="promote-selected-btn" style="background: #10B981; border: none; color: white;" title="Promote selected verified questions to production questions table">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Promote Selected
-                            </button>
-                            <button class="btn btn-danger btn-sm" id="delete-selected-btn" title="Permanently delete selected questions from staged_questions">
-                                <i class="fa-solid fa-trash"></i> Delete Selected
-                            </button>
-                            <button class="btn btn-outline btn-sm" id="promote-all-btn" style="border-color: rgba(16, 185, 129, 0.6); color: #10B981;" title="Promote all verified questions to production table (applies to ALL staged questions, not just the current filter)">
-                                <i class="fa-solid fa-rocket"></i> Promote All Verified
-                            </button>
+                    </div>
+                    <div class="rq-actions">
+                        <div class="rq-action-group" role="group" aria-label="Queue actions">
+                            <span class="rq-action-label">Queue</span>
                             <button class="btn btn-outline btn-sm" id="fetch-manual-queue-btn" title="Fetch all staged questions from Supabase">
-                                <i class="fa-solid fa-cloud-arrow-down"></i> Fetch All Staged Questions
+                                <i class="fa-solid fa-cloud-arrow-down"></i> Fetch staged
                             </button>
-                            <button class="btn btn-outline btn-sm" id="requeue-latex-btn" title="Questions failed only for LaTeX/formatting are reset to unverified (the app normalises LaTeX)">
-                                <i class="fa-solid fa-square-root-variable"></i> Reset LaTeX-only Failures
+                            <button class="btn btn-primary btn-sm" id="submit-batch-verify-btn" title="Verify selected unverified questions (or ALL pending ones when nothing is selected). Structural problems are caught locally first so no Gemini tokens are spent on them.">
+                                <i class="fa-solid fa-paper-plane"></i> Submit verification
                             </button>
-                            <button class="btn btn-outline btn-sm" id="submit-batch-verify-btn" style="border-color: var(--secondary); color: var(--secondary);" title="Verify selected unverified questions (or ALL pending ones when nothing is selected). Structural problems are caught locally first so no Gemini tokens are spent on them.">
-                                <i class="fa-solid fa-paper-plane"></i> Submit Batch Verification
+                            <button class="btn btn-outline btn-sm" id="promote-all-btn" title="Promote all verified questions to production (applies to ALL staged questions, not just the current filter)">
+                                <i class="fa-solid fa-rocket"></i> Promote all verified
+                            </button>
+                            <button class="btn btn-ghost btn-sm" id="requeue-latex-btn" title="Questions failed only for LaTeX/formatting are reset to unverified (the app normalises LaTeX)">
+                                <i class="fa-solid fa-square-root-variable"></i> Reset LaTeX-only failures
+                            </button>
+                        </div>
+                        <div class="rq-action-group" role="group" aria-label="Selection actions">
+                            <span class="rq-action-label">Selection</span>
+                            <button class="btn btn-outline btn-sm" id="select-all-visible-btn" title="Toggle selection of visible questions under active status + video/batch filter">
+                                <i class="fa-solid fa-square-check"></i> Select all (<span id="selected-questions-count">0</span>)
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="bulk-approve-btn" title="Approve selected questions and mark them verified in Supabase">
+                                <i class="fa-solid fa-circle-check"></i> Approve
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="bulk-auto-fix-btn" title="Auto-fix selected questions using the verifier's critique">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-fix
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="resend-selected-btn" title="Resend selected questions for correction with optional fix guidance">
+                                <i class="fa-solid fa-arrows-rotate"></i> Resend with guidance
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="relink-subtopics-btn" title="Link selected questions to the right subtopic of their chapter">
+                                <i class="fa-solid fa-diagram-project"></i> Link subtopics
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="promote-selected-btn" title="Promote selected verified questions to the production questions table">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Promote
+                            </button>
+                            <button class="btn btn-ghost btn-sm rq-danger" id="delete-selected-btn" title="Permanently delete selected questions from staged_questions">
+                                <i class="fa-solid fa-trash"></i> Delete
                             </button>
                         </div>
                     </div>
@@ -1069,7 +1156,7 @@
                     <div class="empty-state">
                         <i class="fa-solid fa-folder-open"></i>
                         <h3>No Questions Yet</h3>
-                        <p>Complete the Extraction Wizard to see questions here.</p>
+                        <p>Generate questions, import an exemplar or extract a paper, then press <b>Fetch staged</b>.</p>
                     </div>
                 </div>
             </section>
@@ -2389,6 +2476,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-    <script src="app.js?v=20260919_phase3_v2"></script>
+    <script src="app.js?v=20260926_ui2"></script>
+    <script src="shell.js?v=20260926_ui2"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ from backend.routers.youtube import router as youtube_router
 from backend.routers.video_ingest import router as video_ingest_router
 from backend.routers.embedding import router as embedding_router
 from backend.routers.exemplar import router as exemplar_router
-from backend.routers.settings import router as settings_router
+from backend.routers.settings import router as settings_router, overview_router
 
 app = FastAPI(title="Agentic Question & Key Extractor API", version="1.0.0")
 
@@ -38,6 +38,7 @@ app.include_router(embedding_router)
 # Mount Chapter Sources & NCERT Exemplar Router
 app.include_router(exemplar_router)
 app.include_router(settings_router)
+app.include_router(overview_router)
 
 # Enable CORS for frontend
 app.add_middleware(

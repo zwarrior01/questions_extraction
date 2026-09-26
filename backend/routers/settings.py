@@ -36,3 +36,59 @@ async def put_model_settings(payload: ModelSettingsUpdate):
 @router.post("/models/reset")
 async def reset_model_settings():
     return model_registry.reset_settings()
+
+
+# ---------------------------------------------------------------------------
+# Overview (home dashboard): pipeline counts + recent token spend. Every part is
+# best-effort so the home page renders even when Supabase is unreachable.
+# ---------------------------------------------------------------------------
+
+overview_router = APIRouter(prefix="/api", tags=["Overview"])
+
+
+def _count(query) -> int:
+    return int(query.execute().count or 0)
+
+
+@overview_router.get("/overview")
+async def get_overview():
+    from datetime import datetime, timedelta
+
+    pipeline = {"staged": None, "pending": None, "failed": None, "needs_review": None,
+                "verified": None, "production": None}
+    try:
+        from backend.services.supabase_service import get_supabase_client
+        sb = get_supabase_client()
+        staged = lambda: sb.table("staged_questions").select("id", count="exact", head=True)  # noqa: E731
+        pipeline["staged"] = _count(staged())
+        pipeline["pending"] = _count(staged().is_("verified", "null"))
+        pipeline["failed"] = _count(staged().eq("verified", False))
+        pipeline["verified"] = _count(staged().eq("verified", True))
+        pipeline["needs_review"] = _count(staged().eq("verification_data->>needs_human_review", "true"))
+        pipeline["production"] = _count(sb.table("questions").select("id", count="exact", head=True))
+        pipeline_error = None
+    except Exception as e:
+        pipeline_error = str(e)[:200]
+
+    tokens = {"days": 7, "prompt": 0, "output": 0, "calls": 0, "by_action": {}}
+    try:
+        from backend.database import get_all_token_usage_from_db
+        since = datetime.utcnow() - timedelta(days=7)
+        for r in get_all_token_usage_from_db():
+            try:
+                ts = datetime.fromisoformat(str(r.get("timestamp", "")).replace("Z", "")[:19])
+            except ValueError:
+                continue
+            if ts < since:
+                continue
+            p, o = int(r.get("prompt_tokens") or 0), int(r.get("output_tokens") or 0)
+            tokens["prompt"] += p
+            tokens["output"] += o
+            tokens["calls"] += 1
+            action = str(r.get("action") or "Other").split(" (")[0]
+            tokens["by_action"][action] = tokens["by_action"].get(action, 0) + p + o
+    except Exception:
+        pass
+
+    return {"pipeline": pipeline, "pipeline_error": pipeline_error, "tokens": tokens,
+            "models": model_registry.get_settings()["tasks"]}
