@@ -21,11 +21,12 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 LETTERS = "ABCD"
 
-# Explanation text that names an option by letter; moving options would make it wrong.
+# Explanation text that names an option by letter, number or position; moving options would make it wrong.
 _OPTION_LETTER_REF = re.compile(
-    r"\b(option|choice|distractor|answer)\s*\(?[A-D]\)?(?![a-z])"
+    r"\b(option|choice|distractor|answer|alternative)s?\s*\(?\s*([A-D]|[1-4]|i{1,3}|iv)\s*\)?(?![a-z0-9])"
     r"|\b[A-D]\s+(is|was|reflects|represents|correctly|incorrectly)\b"
-    r"|\(\s*[A-D]\s*\)\s*(is|was)\b",
+    r"|\(\s*([A-D]|[1-4])\s*\)\s*(is|was|and|or)\b"
+    r"|\b(first|second|third|fourth|last|1st|2nd|3rd|4th)\s+(option|choice|alternative)\b",
     re.IGNORECASE,
 )
 

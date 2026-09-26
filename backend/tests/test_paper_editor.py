@@ -26,6 +26,13 @@ def test_items_whose_explanation_names_a_letter_are_not_moved():
     assert stats["movable"] == 0 and all(x["correct_answer"] == "A" for x in out)
 
 
+def test_numbered_and_ordinal_option_references_block_moves():
+    for expl in ("Hence option (2) is correct.", "So (3) is the answer.", "The first option ignores friction.",
+                 "Option 4) doubles g.", "Thus answer (B)."):
+        assert not pe._movable(_mcq(0, expl=expl)), expl
+    assert pe._movable(_mcq(0, expl="Using (i) and (ii), a = 2 m/s^2 in 2 steps."))
+
+
 def _mtf():
     return {"question_type": "mtf", "question_text": "Match",
             "question_data": {
