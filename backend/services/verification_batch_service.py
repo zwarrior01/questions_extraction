@@ -83,6 +83,10 @@ Set ok=false only for real defects, using these codes in "cat":
 - POOR_DISTRACTOR: an option is trivially eliminable (e.g. wrong units) or duplicates another.
 - EXPLANATION: the explanation is wrong, contradicts the answer, or skips the decisive step.
 
+Before you pass an item, try to DEFEND EACH WRONG OPTION as a careful student would: if one can be defended from the
+textbook, or the stem leaves out a direction/orientation/condition the answer depends on (which way an incline faces,
+pulley side, direction of acceleration), set ok=false with AMBIGUOUS_STEM and say what is missing.
+
 IGNORE ALL FORMATTING: LaTeX, delimiters, unicode symbols, notation style and markdown are normalised by the app; never fail or comment on them.
 If a question has a figure, you only see its description; do not fail it for missing visual details.
 Never fail a question because options/columns are not repeated in the stem (they are stored separately), for style preferences, for tof/mtf/theory not being MCQs, or because a theory answer is conceptual rather than numeric.
