@@ -21,6 +21,7 @@ from backend.services.token_logger import get_token_log_csv_path
 from backend.routers.generation import router as generation_router
 from backend.routers.youtube import router as youtube_router
 from backend.routers.video_ingest import router as video_ingest_router
+from backend.routers.video_auto import router as video_auto_router
 from backend.routers.embedding import router as embedding_router
 from backend.routers.exemplar import router as exemplar_router
 from backend.routers.settings import router as settings_router, overview_router
@@ -33,6 +34,7 @@ app.include_router(generation_router)
 app.include_router(youtube_router)
 # Mount YouTube Agent Ingest Router
 app.include_router(video_ingest_router)
+app.include_router(video_auto_router)
 # Mount PgVector Embedding Router
 app.include_router(embedding_router)
 # Mount Chapter Sources & NCERT Exemplar Router

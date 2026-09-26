@@ -6348,10 +6348,11 @@ function initYouTubeIngestion() {
     const copyTopicsBtn = document.getElementById('yt-copy-topics-btn');
     const exportTopicsJsonBtn = document.getElementById('yt-export-topics-json-btn');
 
-    if (!urlInput || !fetchBtn) return;
-
-    // 1. Initialize Taxonomy Dropdowns
+    // 1. Initialize Taxonomy Dropdowns (shared by the auto and agent pipelines, so before the guard below)
     initTaxonomyPickers();
+
+    // The old transcript-localisation controls were replaced by the auto-ingest panel (video-auto.js).
+    if (!urlInput || !fetchBtn) return;
 
     // 2. Initialize Slider Event Listeners
     if (highThresholdSlider && highValDisplay) {

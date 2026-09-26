@@ -423,7 +423,10 @@ def apply_review_decision(
         existing_topic_id = target_topic_id or item.get("matched_topic_id")
 
         # Case 1: New subtopic under an existing topic
-        # Reviewer provided proposed_subtopic_name, no proposed_name (or empty), and an existing topic is present
+        # Reviewer provided proposed_subtopic_name (or the auto pipeline flagged new_subtopic_candidate with a
+        # suggested name), no proposed_name (or empty), and an existing topic is present
+        if not clean_prop_subtopic and item.get("proposed_action") == "new_subtopic_candidate":
+            clean_prop_subtopic = (suggestion.get("suggested_subtopic_name") or "").strip()
         is_new_subtopic_only = bool(clean_prop_subtopic) and not bool(clean_prop_name) and bool(existing_topic_id)
 
         # Case 2: New topic + subtopic

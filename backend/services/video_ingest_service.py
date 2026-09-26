@@ -1365,8 +1365,10 @@ def stage_for_review(
             agent_payload["absorbed_segments_count"] = match["absorbed_segments_count"]
         if match.get("candidate_matches"):
             agent_payload["candidate_matches"] = match["candidate_matches"]
-        if is_new_topic_candidate:
+        if is_new_topic_candidate or match.get("new_topic_suggestion"):
             agent_payload["new_topic_suggestion"] = match.get("new_topic_suggestion")
+        if match.get("ranges"):
+            agent_payload["ranges"] = match["ranges"]
 
         payload = {
             "entity_type": "topic",
@@ -1382,7 +1384,7 @@ def stage_for_review(
             "matched_subtopic_id": match.get("matched_subtopic_id"),
             "sample_text": match.get("key_concepts_summary", "")[:1000],
             "model_name": match.get("model_name"),
-            "proposed_action": "new_topic_candidate" if is_new_topic_candidate else None,
+            "proposed_action": match.get("proposed_action") or ("new_topic_candidate" if is_new_topic_candidate else None),
             "status": "pending",
             "agent_ingest_payload": agent_payload,
         }

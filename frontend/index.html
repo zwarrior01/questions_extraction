@@ -1406,13 +1406,13 @@
                                     YouTube Video Ingestion
                                 </h2>
                                 <p style="color: var(--text-muted); font-size: 13px; margin: 0;">
-                                    Automated lecture segment localization &amp; external AI video-watching agent ingestion.
+                                    Automatic ingestion from lecture captions, or paste an external AI agent's breakdown.
                                 </p>
                             </div>
                             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                                 <div class="yti-mode-toggle">
                                     <button class="yti-mode-btn active" id="yt-mode-classic-btn">
-                                        <i class="fa-solid fa-waveform-lines"></i> Embedding Pipeline
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> Auto from Transcript
                                     </button>
                                     <button class="yti-mode-btn" id="yt-mode-agent-btn">
                                         <i class="fa-solid fa-robot"></i> External Agent Ingest
@@ -1644,46 +1644,40 @@
                     <!-- CLASSIC PIPELINE: TRANSCRIPT LOCALIZATION -->
                     <!-- ========================================================= -->
                     <div id="yt-classic-panel" style="display: flex; flex-direction: column; gap: 20px;">
-
-                        <!-- 2. Video Input Card (Stage 0) -->
                         <div class="card glass-card">
-                            <div class="card-header" style="margin-bottom: 14px;">
-                                <h3><i class="fa-solid fa-link"></i> YouTube Lecture URL or Video ID</h3>
+                            <div class="card-header" style="margin-bottom: 10px;">
+                                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: #22C55E;"></i> Auto ingest from YouTube captions</h3>
                             </div>
-
-                            <div style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap;">
-                                <div style="flex: 1; min-width: 280px; position: relative;">
-                                    <input 
-                                        type="text" 
-                                        id="yt-url-input" 
-                                        placeholder="Paste YouTube URL (e.g. https://www.youtube.com/watch?v=... or youtu.be/... or 11-char ID)" 
-                                        style="width: 100%; padding: 12px 40px 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font-size: 14px;"
-                                    >
-                                    <button id="yt-clear-input-btn" title="Clear input" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; display: none; padding: 4px;">
-                                        <i class="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
-                                <button class="btn btn-primary" id="yt-fetch-btn" style="min-width: 180px; font-weight: 600; padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                                    <i class="fa-solid fa-cloud-arrow-down" id="yt-fetch-icon"></i>
-                                    <span id="yt-fetch-text">Fetch Transcript</span>
-                                </button>
-                            </div>
-
-                            <!-- Quick Samples / Helpers -->
-                            <div style="display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap;">
-                                <span style="font-size: 12px; color: var(--text-muted);">Quick Test Samples:</span>
-                                <button class="btn btn-outline btn-xs yt-sample-btn" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ" style="font-size: 11px; padding: 3px 8px;">
-                                    Test Video (Rick Astley)
-                                </button>
-                                <button class="btn btn-outline btn-xs yt-sample-btn" data-url="https://www.youtube.com/watch?v=kqtD5dpn9C8" style="font-size: 11px; padding: 3px 8px;">
-                                    Python Lecture (Mosh)
-                                </button>
-                                <button class="btn btn-outline btn-xs" id="yt-paste-clipboard-btn" style="font-size: 11px; padding: 3px 8px; margin-left: auto;">
-                                    <i class="fa-solid fa-paste"></i> Paste Clipboard
-                                </button>
+                            <p style="color: var(--text-muted); font-size: 12px; margin: 0 0 10px;">
+                                Paste one or more lecture links for the chapter selected above (one per line). Each video's captions are read,
+                                split into 3-minute pieces, described, matched to the chapter's topics and subtopics (new ones are proposed),
+                                and staged in the Review Queue. Transcripts are not stored.
+                            </p>
+                            <textarea id="yva-urls" rows="4" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..." style="width: 100%; font-family: var(--font-mono, monospace); font-size: 12px;"></textarea>
+                            <div style="display: flex; gap: 12px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
+                                <label style="display: inline-flex; gap: 6px; align-items: center; font-size: 12px; margin: 0;">
+                                    <input type="checkbox" id="yva-reprocess"> Reprocess videos that were already ingested
+                                </label>
+                                <span style="flex: 1;"></span>
+                                <button class="btn btn-outline btn-sm" id="yva-open-review-btn"><i class="fa-solid fa-list-check"></i> Open Review Queue</button>
+                                <button class="btn btn-primary btn-sm" id="yva-start-btn"><i class="fa-solid fa-play"></i> Start</button>
                             </div>
                         </div>
-
+                        <div class="card glass-card" id="yva-jobs-card" style="display: none;">
+                            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <h3><i class="fa-solid fa-list-ol"></i> Queue</h3>
+                                <button class="btn btn-outline btn-xs" id="yva-clear-btn" title="Remove finished jobs from this list">Clear finished</button>
+                            </div>
+                            <div id="yva-jobs" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                        </div>
+                        <!-- Inert stand-ins for the retired transcript-localisation controls: app.js still binds to
+                             these ids, and the shared chapter pickers are initialised in the same function. -->
+                        <div hidden aria-hidden="true">
+                            <input id="yt-url-input" type="text">
+                            <button id="yt-clear-input-btn" type="button"></button>
+                            <button id="yt-fetch-btn" type="button"><span id="yt-fetch-icon"></span><span id="yt-fetch-text"></span></button>
+                            <button id="yt-paste-clipboard-btn" type="button"></button>
+                        </div>
                     </div>
                     <!-- END OF CLASSIC PANEL -->
 
@@ -2477,7 +2471,8 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-    <script src="app.js?v=20260926_ui5"></script>
-    <script src="shell.js?v=20260926_ui5"></script>
+    <script src="app.js?v=20260926_ui6"></script>
+    <script src="shell.js?v=20260926_ui6"></script>
+    <script src="video-auto.js?v=20260927_1"></script>
 </body>
 </html>
