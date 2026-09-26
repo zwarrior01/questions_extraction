@@ -1293,22 +1293,76 @@ def _resolve_promotion_subtopics(
     )
     raw = outer.get("subtopic_id")
     chapter_id = outer.get("chapter_id")
+    ref = _taxonomy_index(catalog_cache)
+    topic_id: Optional[str] = None
+
+    # Older generations stored no chapter_id and sometimes put a TOPIC id (or an invented id) in
+    # subtopic_id; infer the chapter/topic from that id or from the topic name the row carries.
+    if not chapter_id:
+        if str(raw) in ref["subtopics"]:
+            chapter_id = ref["topic_chapter"].get(ref["subtopics"][str(raw)])
+        elif str(raw) in ref["topic_chapter"]:
+            topic_id = str(raw)
+            chapter_id = ref["topic_chapter"][topic_id]
+        else:
+            for name in (outer.get("topic_name"), outer.get("subject"), outer.get("topic")):
+                hit = ref["topic_by_name"].get(str(name or "").strip().lower())
+                if hit:
+                    topic_id, chapter_id = hit, ref["topic_chapter"][hit]
+                    break
+    elif str(raw) in ref["topic_chapter"]:
+        topic_id = str(raw)
+
     catalog: List[Dict[str, Any]] = []
     if chapter_id:
         if chapter_id not in catalog_cache:
             catalog_cache[chapter_id] = load_chapter_catalog(chapter_id)
         catalog = catalog_cache[chapter_id]
 
+    text = question_text_for_matching(outer)
     primary: Optional[str] = None
     if catalog:
-        primary = resolve_subtopic_id(raw, catalog) or lexical_classify(question_text_for_matching(outer), catalog)
+        primary = resolve_subtopic_id(raw, catalog)
+        in_topic = [c for c in catalog if topic_id and c.get("topic_id") == topic_id]
+        if not primary and in_topic:  # the topic is known: best-matching subtopic inside it
+            primary = lexical_classify(text, in_topic, min_score=0.0) or in_topic[0]["id"]
+        if not primary:
+            primary = lexical_classify(text, catalog)
     elif is_uuid(raw):
         primary = str(raw)
 
+    # Final guard: never insert an id the subtopics table does not have (the FK would reject the row).
+    if primary and ref["subtopics"] and str(primary) not in ref["subtopics"]:
+        primary = None
     secondary = dedupe_ids(
         (resolve_subtopic_id(s, catalog) if catalog else s) for s in outer.get("secondary_subtopic_ids") or []
     )
-    return primary, [s for s in secondary if s != primary]
+    secondary = [s for s in secondary if s != primary and (not ref["subtopics"] or str(s) in ref["subtopics"])]
+    return primary, secondary
+
+
+def _taxonomy_index(cache: Dict[str, Any]) -> Dict[str, Any]:
+    """subtopic id -> topic id, topic id -> chapter id, topic name -> topic id. One read per promotion run."""
+    if "__index__" in cache:
+        return cache["__index__"]
+    index: Dict[str, Any] = {"subtopics": {}, "topic_chapter": {}, "topic_by_name": {}}
+    try:
+        sb = get_supabase_client()
+        for t in sb.table("topics").select("id,name,chapter_id").execute().data or []:
+            index["topic_chapter"][str(t["id"])] = t.get("chapter_id")
+            index["topic_by_name"].setdefault(str(t.get("name") or "").strip().lower(), str(t["id"]))
+        start = 0
+        while True:
+            chunk = sb.table("subtopics").select("id,topic_id").range(start, start + 999).execute().data or []
+            for s in chunk:
+                index["subtopics"][str(s["id"])] = str(s.get("topic_id") or "")
+            if len(chunk) < 1000:
+                break
+            start += 1000
+    except Exception as e:
+        print(f"[Promotion Engine] taxonomy index unavailable: {e}")
+    cache["__index__"] = index
+    return index
 
 
 def _link_question_subtopics(client_sb, question_id: Optional[str], subtopic_ids: List[Optional[str]]) -> None:

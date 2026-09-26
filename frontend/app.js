@@ -5942,10 +5942,8 @@ async function handlePromoteSelectedSubmit() {
         });
         const data = await res.json();
         if (res.ok && data.status === 'success') {
-            const count = data.promoted_count || verifiedIds.length;
-            const skipped = data.skipped_count || 0;
-            showToast(`Successfully promoted ${count} verified question(s) to production!` + (skipped > 0 ? ` (${skipped} skipped)` : ''), 'success');
-            
+            showPromotionResult(data);
+
             verifiedIds.forEach(id => selectedReviewQuestionIds.delete(id));
             await loadAllStagedQuestions('all');
             if (typeof loadDbQuestions === 'function') loadDbQuestions();
@@ -5961,6 +5959,19 @@ async function handlePromoteSelectedSubmit() {
             btn.innerHTML = origHtml;
         }
     }
+}
+
+// Reports what the server actually did: a 200 response can still carry per-question failures.
+function showPromotionResult(data) {
+    const count = data.promoted_count || 0;
+    const failures = Array.isArray(data.failures) ? data.failures : [];
+    if (!failures.length) {
+        showToast(`Promoted ${count} verified question(s) to production.`, count ? 'success' : 'info');
+        return;
+    }
+    const first = String(failures[0].error || '').replace(/\s+/g, ' ').slice(0, 160);
+    showToast(`Promoted ${count}; ${failures.length} failed and stayed in staging. First error: ${first}`, count ? 'warning' : 'danger');
+    console.warn('[Promotion] failures', failures);
 }
 
 async function handlePromoteAllVerifiedSubmit() {
@@ -5983,8 +5994,7 @@ async function handlePromoteAllVerifiedSubmit() {
         });
         const data = await res.json();
         if (res.ok && data.status === 'success') {
-            const count = data.promoted_count || 0;
-            showToast(`Successfully promoted ${count} verified question(s) to production!`, 'success');
+            showPromotionResult(data);
             selectedReviewQuestionIds.clear();
             await loadAllStagedQuestions('all');
             if (typeof loadDbQuestions === 'function') loadDbQuestions();
