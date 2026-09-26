@@ -1,4 +1,4 @@
-"""
+﻿"""
 Question-quality evaluation: baseline prompt (commit 2f961f5) vs the current item-writing engine.
 
     python scripts/eval_generation_quality.py                 # both arms
@@ -40,9 +40,9 @@ import pdfplumber
 
 # Each role picks a provider: meta (Muse, the production generator), gemini or deepseek.
 GEN_PROVIDER = os.getenv("AB_GEN_PROVIDER", "meta")
-SOLVER_PROVIDER = os.getenv("AB_SOLVER_PROVIDER", "gemini")
-JUDGE_PROVIDER = os.getenv("AB_JUDGE_PROVIDER", "gemini")
-_DEFAULT_MODEL = {"meta": "muse-spark-1.2-contributor", "gemini": "gemini-3.6-flash", "deepseek": "deepseek-v4-pro"}
+SOLVER_PROVIDER = os.getenv("AB_SOLVER_PROVIDER", "meta")
+JUDGE_PROVIDER = os.getenv("AB_JUDGE_PROVIDER", "meta")
+_DEFAULT_MODEL = {"meta": "muse-spark-1.3-contributor", "gemini": "gemini-3.6-flash", "deepseek": "deepseek-v4-pro"}
 GEN_MODEL = os.getenv("AB_GEN_MODEL", _DEFAULT_MODEL[GEN_PROVIDER])
 SOLVER_MODEL = os.getenv("AB_SOLVER_MODEL", _DEFAULT_MODEL[SOLVER_PROVIDER])
 JUDGE_MODEL = os.getenv("AB_JUDGE_MODEL", "gemini-3.1-pro-preview" if JUDGE_PROVIDER == "gemini" else _DEFAULT_MODEL[JUDGE_PROVIDER])

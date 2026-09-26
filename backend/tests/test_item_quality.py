@@ -1,4 +1,4 @@
-import json
+﻿import json
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -105,16 +105,16 @@ def test_no_follow_up_call_when_everything_passes_or_disabled():
 
 def test_registry_resolution_and_persistence(tmp_path, monkeypatch):
     monkeypatch.setattr(reg, "SETTINGS_PATH", str(tmp_path / "models.json"))
-    assert reg.get_task_model("generation") == "muse-spark-1.2-contributor"
-    reg.update_settings({"generation": {"model": "muse-spark-1.3-contributor", "fallback": ""}})
     assert reg.get_task_model("generation") == "muse-spark-1.3-contributor"
+    reg.update_settings({"generation": {"model": "muse-spark-1.2-contributor", "fallback": ""}})
+    assert reg.get_task_model("generation") == "muse-spark-1.2-contributor"
     assert reg.get_task_fallback("generation") == ""
     assert reg.get_task_model("generation", "custom-x") == "custom-x"      # per-request wins
-    assert reg.get_task_model("generation", "auto") == "muse-spark-1.3-contributor"
+    assert reg.get_task_model("generation", "auto") == "muse-spark-1.2-contributor"
     with pytest.raises(ValueError):
         reg.update_settings({"nope": {"model": "x"}})
     reg.reset_settings()
-    assert reg.get_task_model("generation") == "muse-spark-1.2-contributor"
+    assert reg.get_task_model("generation") == "muse-spark-1.3-contributor"
 
 
 def test_generation_uses_saved_model(tmp_path, monkeypatch):

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Central model registry: which model runs each kind of work.
 
 Before this, model names were hard-coded per function and repeated in ~8 UI
@@ -43,22 +43,22 @@ CATALOG: Dict[str, List[Dict[str, str]]] = {
 # task -> provider, default, fallback, what it is used for (shown in Settings).
 TASKS: Dict[str, Dict[str, Any]] = {
     "generation": {"label": "Question generation", "group": "Create", "provider": "meta",
-                   "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                   "default": "muse-spark-1.3-contributor", "fallback": "",
                    "help": "Writes new questions from the chapter textbook (Generate, Blueprint, YouTube)."},
     "planning": {"label": "Blueprint planning", "group": "Create", "provider": "meta",
-                 "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                 "default": "muse-spark-1.3-contributor", "fallback": "",
                  "help": "Plans the topic x type x difficulty matrix before a large run."},
     "taxonomy": {"label": "Topic & subtopic extraction", "group": "Create", "provider": "meta",
-                 "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                 "default": "muse-spark-1.3-contributor", "fallback": "",
                  "help": "Builds a chapter's topic/subtopic tree from its textbook."},
     "exemplar_convert": {"label": "Exemplar conversion & explanations", "group": "Create", "provider": "meta",
-                         "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                         "default": "muse-spark-1.3-contributor", "fallback": "",
                          "help": "Turns exemplar items into app types and writes explanations to the official answer."},
     "autofix": {"label": "Auto-fix", "group": "Review", "provider": "meta",
-                "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                "default": "muse-spark-1.3-contributor", "fallback": "",
                 "help": "Repairs questions that failed verification."},
     "classification": {"label": "Subtopic linking", "group": "Review", "provider": "meta",
-                       "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+                       "default": "muse-spark-1.3-contributor", "fallback": "",
                        "help": "Links questions to the right subtopic when lexical matching is unsure."},
     "verification": {"label": "Verification (independent solver)", "group": "Review", "provider": "gemini",
                      "default": "gemini-3.6-flash", "fallback": "", "env": "VERIFIER_MODEL",
@@ -70,7 +70,7 @@ TASKS: Dict[str, Dict[str, Any]] = {
                       "default": "gemini-3.5-flash-lite", "fallback": "gemini-2.5-flash-lite", "env": "EXEMPLAR_MODEL",
                       "help": "Reads NCERT Exemplar pages and figure boxes."},
     "video": {"label": "Video topic detection", "group": "Sources", "provider": "meta",
-              "default": "muse-spark-1.2-contributor", "fallback": "muse-spark-1.3-contributor",
+              "default": "muse-spark-1.3-contributor", "fallback": "",
               "help": "Finds topic boundaries in lecture transcripts."},
 }
 
