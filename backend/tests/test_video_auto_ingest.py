@@ -69,6 +69,36 @@ def test_in_window_switch_splits_the_window():
     assert pieces[1]["keywords"] == ["static friction"]
 
 
+def test_grounding_rechecks_unbacked_windows_and_flags_the_rest():
+    text = "[00:00:00] तो F = ma लगाओ ब्लॉक पर। एक्सेलरेशन क्या आएगा? दो मीटर पर सेकंड स्क्वायर।"
+    windows = [{"i": 0, "start": 0, "end": 180, "text": text}, {"i": 1, "start": 180, "end": 360, "text": text}]
+    first = ('[{"w":1,"sum":"Newton second law on a block","kw":["Newton\'s second law"],"type":"concept","q":[],'
+             '"ev":["F = ma लगाओ ब्लॉक पर"]},'
+             '{"w":2,"sum":"Coulomb law between charges","kw":["Coulomb\'s law"],"type":"concept","q":[],'
+             '"ev":["दो आवेशों के बीच बल"]}]')
+    recheck = '[{"w":1,"sum":"still invented","kw":["x"],"type":"concept","q":[],"ev":["not in the text at all"]}]'
+    calls = []
+
+    class FakeLLM:
+        tokens = {}
+
+        def ask(self, stage, system, user):
+            calls.append(stage)
+            return first if stage == "describe" else recheck
+
+    pieces = vai.describe_windows(windows, FakeLLM())
+    assert calls == ["describe", "recheck"]            # only the unbacked window was re-read
+    assert pieces[0]["grounded"] and not pieces[0]["needs_check"]
+    assert pieces[1]["needs_check"] and pieces[1]["rechecked"]
+    assert [e["found"] for e in pieces[0]["evidence"]] == [True]
+
+
+def test_ground_quotes_is_punctuation_and_spacing_insensitive():
+    text = "[00:01:10] वेलोसिटी  कैसी है?  नेगेटिव।  v = u + at"
+    res = vai.ground_quotes(["वेलोसिटी कैसी है नेगेटिव", "v=u+at", "acceleration is constant"], text)
+    assert [r["found"] for r in res] == [True, True, False]
+
+
 def test_staging_splits_new_subtopics_into_their_own_review_items():
     rows = [{"topic_id": "TA", "topic_name": "Laws of motion", "is_new_topic": False, "start": 0, "end": 540,
              "confidence": 0.7, "ranges": [{"start": "00:00:00", "end": "00:09:00", "role": "main"}],

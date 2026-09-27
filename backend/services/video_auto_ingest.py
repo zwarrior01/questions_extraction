@@ -180,9 +180,40 @@ or invent a syllabus, just describe.
   revision (quick recap of earlier topics) | offtopic (intro, break, ads, motivation, other subject).
 - "q": for practice_questions, kinds like "NEET PYQ", "JEE Main PYQ", "JEE Advanced", "numericals",
   "conceptual MCQs", "assertion-reason"; else [].
+- "ev": 2-3 EVIDENCE quotes copied VERBATIM from the window text (same script and spelling, 3-12 words
+  each): the formula, definition or question sentence that shows what is taught. Never translate or
+  paraphrase a quote; if nothing is taught, [].
 - If the subject clearly CHANGES inside the window, "switch_at" is the [h:mm:ss] marker where the new
-  part starts and "after" describes that part with the same fields (sum, kw, type, q). Else null.
-Return ONLY JSON: [{"w":1,"sum":"...","kw":["..."],"type":"concept","q":[],"switch_at":null,"after":null}]"""
+  part starts and "after" describes that part with the same fields (sum, kw, type, q, ev). Else null.
+Describe only what the text shows; the evidence quotes are checked against the transcript.
+Return ONLY JSON: [{"w":1,"sum":"...","kw":["..."],"type":"concept","q":[],"ev":["..."],"switch_at":null,"after":null}]"""
+
+STRICT_SYSTEM = DESCRIBE_SYSTEM + """
+STRICT RE-CHECK: an earlier description of this window could not be backed by quotes from its text. Read the
+text again, copy the evidence quotes character-for-character first, and base "sum" and "kw" ONLY on them."""
+
+
+def _norm_quote(s: str) -> str:
+    s = re.sub(r"\[\d{1,2}:\d{2}(?::\d{2})?\]", " ", str(s or ""))
+    return re.sub(r"[\s।॥.,!?;:'\"()\-]+", "", s).lower()
+
+
+def ground_quotes(quotes: List[Any], text: str) -> List[Dict[str, Any]]:
+    """Which evidence quotes really occur in the window text (whitespace/punctuation-insensitive, 80% fuzzy)."""
+    from difflib import SequenceMatcher
+    hay = _norm_quote(text)
+    out = []
+    for q in quotes or []:
+        q = str(q or "").strip()
+        n = _norm_quote(q)
+        if len(n) < 4:
+            continue
+        found = n in hay
+        if not found and hay:
+            m = SequenceMatcher(None, hay, n, autojunk=False).find_longest_match(0, len(hay), 0, len(n))
+            found = m.size >= 0.8 * len(n)
+        out.append({"quote": q[:160], "found": bool(found)})
+    return out
 
 
 def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
@@ -229,6 +260,43 @@ def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
             if progress:
                 progress("describe", done[0] / max(1, len(batches)))
 
+    # Grounding: a teaching window whose evidence quotes are not in its own text may be a misreading.
+    # Re-read it once with a strict prompt; if it still cannot be backed, it is flagged for review.
+    text_of = {w["i"]: w["text"] for w in windows}
+
+    def grounded(d: Dict[str, Any], text: str) -> bool:
+        if str(d.get("type") or "").lower() == "offtopic":
+            return True
+        return any(e["found"] for e in ground_quotes(d.get("ev") or [], text))
+
+    suspects = [w for w in windows if w["i"] in by_window and not by_window[w["i"]].get("_rechecked")
+                and not (grounded(by_window[w["i"]], w["text"]) and
+                         (not isinstance(by_window[w["i"]].get("after"), dict) or grounded(by_window[w["i"]]["after"], w["text"])))]
+    for b in range(0, len(suspects), 4):
+        batch = suspects[b:b + 4]
+        user = "\n\n".join(f"#{j + 1} ({hms(w['start'])}-{hms(w['end'])}):\n{w['text'][:5000]}" for j, w in enumerate(batch))
+        try:
+            out = _json_list(llm.ask("recheck", STRICT_SYSTEM, user))
+        except Exception:
+            out = []
+        for x in out:
+            if not isinstance(x, dict):
+                continue
+            try:
+                j = int(x.get("w") or 0)
+            except (TypeError, ValueError):
+                continue
+            if 1 <= j <= len(batch):
+                w = batch[j - 1]
+                x["_rechecked"] = True
+                if grounded(x, w["text"]) or not grounded(by_window[w["i"]], w["text"]):
+                    by_window[w["i"]] = x
+                cache[str(w["i"])] = by_window[w["i"]]
+        for w in batch:
+            by_window[w["i"]]["_rechecked"] = True
+        if on_batch:
+            on_batch(cache)
+
     pieces: List[Dict[str, Any]] = []
     for w in windows:
         x = by_window.get(w["i"]) or {"sum": "", "kw": [], "type": "offtopic", "q": []}
@@ -238,12 +306,19 @@ def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
             else [(w["start"], w["end"], x)]
         for start, end, d in spans:
             t = str(d.get("type") or "concept").lower()
+            t = t if t in PIECE_TYPES else "concept"
+            evidence = ground_quotes(d.get("ev") or [], text_of.get(w["i"], ""))
+            ok = t == "offtopic" or any(e["found"] for e in evidence)
             pieces.append({
                 "start": int(start), "end": int(end),
                 "summary": str(d.get("sum") or "").strip(),
                 "keywords": [str(k).strip() for k in (d.get("kw") or []) if str(k).strip()][:8],
-                "type": t if t in PIECE_TYPES else "concept",
+                "type": t,
                 "question_types": [str(q) for q in (d.get("q") or []) if str(q).strip()],
+                "evidence": evidence,
+                "grounded": ok,
+                "needs_check": not ok,
+                "rechecked": bool(x.get("_rechecked") and w in suspects),
             })
     return pieces
 
@@ -316,7 +391,7 @@ def match_pieces(pieces: List[Dict[str, Any]], idx: Dict[str, Any]) -> np.ndarra
         p["candidates"] = [(int(j), float(combined[j])) for j in order[:5]]
         top, second = combined[order[0]], (combined[order[1]] if len(order) > 1 else 0.0)
         p["score"], p["margin"] = float(top), float(top - second)
-        if top >= ACCEPT_SCORE and top - second >= ACCEPT_MARGIN:
+        if top >= ACCEPT_SCORE and top - second >= ACCEPT_MARGIN and p.get("grounded", True):
             p["sub_idx"], p["status"], p["method"] = int(order[0]), "matched", "embedding"
         else:
             p["status"] = "unsure"
@@ -324,8 +399,10 @@ def match_pieces(pieces: List[Dict[str, Any]], idx: Dict[str, Any]) -> np.ndarra
 
 
 ADJUDICATE_SYSTEM = """Match each lecture piece to the ONE chapter subtopic it actually teaches. The candidates are
-the closest subtopics by meaning. Judge by what is taught, not by shared words. If none of the candidates is
-what the piece teaches (the concept is missing from the syllabus list), answer "NEW".
+the closest subtopics by meaning. Judge by what is taught, not by shared words. Each piece has an English
+summary and verbatim quotes from the (Hindi/Hinglish) lecture; trust the quotes over the summary when they
+disagree. If none of the candidates is what the piece teaches (the concept is missing from the syllabus
+list), answer "NEW".
 Return ONLY JSON: [{"p":1,"s":"S4"}] -- "s" is a candidate key or "NEW"."""
 
 
@@ -337,7 +414,9 @@ def adjudicate(pieces: List[Dict[str, Any]], idx: Dict[str, Any], llm: _LLM) -> 
         lines = []
         for k, p in enumerate(batch, 1):
             cands = "; ".join(f"{subs[j]['key']} {subs[j]['topic_name']} > {subs[j]['name']}" for j, _ in p["candidates"])
-            lines.append(f"P{k} [{p['type']}] {_piece_text(p)}\n   candidates: {cands}")
+            quotes = " | ".join(e["quote"] for e in p.get("evidence") or [] if e.get("found"))[:300]
+            lines.append(f"P{k} [{p['type']}] {_piece_text(p)}" + (f"\n   quotes: {quotes}" if quotes else "")
+                         + f"\n   candidates: {cands}")
         out = _json_list(llm.ask("adjudicate", ADJUDICATE_SYSTEM, "\n".join(lines)))
         by_key = {s["key"]: j for j, s in enumerate(subs)}
         for x in out:
@@ -562,11 +641,12 @@ def consolidate(pieces: List[Dict[str, Any]], idx: Dict[str, Any], video_end: in
                     subsegs[-1]["end_timestamp"] = hms(p["end"])
                     subsegs[-1]["question_types"] = sorted(set(subsegs[-1]["question_types"]) | set(p["question_types"]))
                     subsegs[-1]["_summaries"].append(p["summary"])
+                    subsegs[-1]["needs_check"] = subsegs[-1]["needs_check"] or bool(p.get("needs_check"))
                 else:
                     subsegs.append({"label": label, "subtopic_id": sid, "type": ptype, "role": role,
                                     "start_timestamp": hms(p["start"]), "end_timestamp": hms(p["end"]),
                                     "question_types": list(p["question_types"]), "_summaries": [p["summary"]],
-                                    "new_subtopic": sid is None})
+                                    "new_subtopic": sid is None, "needs_check": bool(p.get("needs_check"))})
         confs = [p.get("score", 0.5) for r in row["ranges"] for p in r["pieces"]]
         out.append({
             "topic_id": None if str(row["topic"]).startswith("new:") else row["topic"],
@@ -618,7 +698,8 @@ _CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 def _describe_cache(video_id: str, model: str) -> Tuple[Dict[str, Any], Callable[[Dict[str, Any]], None]]:
     """Per-video describe results on disk, so an interrupted 12-hour run resumes instead of re-paying."""
     os.makedirs(_CACHE_DIR, exist_ok=True)
-    path = os.path.join(_CACHE_DIR, f"{video_id}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}_w{WINDOW_SEC}.json")
+    # v2: descriptions carry verbatim evidence quotes (older cached descriptions are not reused)
+    path = os.path.join(_CACHE_DIR, f"{video_id}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}_w{WINDOW_SEC}_v2.json")
     try:
         with open(path, "r", encoding="utf-8") as fh:
             cache = json.load(fh)
@@ -673,6 +754,8 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
             "mapped_to_existing_after_discovery": sum(1 for p in pieces if p.get("method") == "discovered_existing"),
             "out_of_scope": sum(1 for p in pieces if p.get("status") == "out_of_scope"),
             "rows": len(rows), "proposals": len(proposals),
+            "rechecked": sum(1 for p in pieces if p.get("rechecked")),
+            "needs_check": sum(1 for p in pieces if p.get("needs_check")),
             "transcript_chars": sum(len(w["text"]) for w in windows),
             "llm_tokens": dict(llm.tokens), "model": llm.model, "seconds": round(time.time() - t0),
         },
