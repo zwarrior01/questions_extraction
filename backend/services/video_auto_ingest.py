@@ -303,6 +303,26 @@ def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
             if progress:
                 progress("describe", done[0] / max(1, len(batches)))
 
+    # Windows the model returned nothing usable for (truncated / malformed JSON) are retried in small
+    # batches; they must never silently turn into "off-topic" (that once dropped 18 minutes of teaching).
+    for _ in range(2):
+        missing = [w for w in windows if w["i"] not in by_window]
+        if not missing:
+            break
+        for b in range(0, len(missing), 3):
+            small = missing[b:b + 3]
+            user = "\n\n".join(f"#{j + 1} ({hms(w['start'])}-{hms(w['end'])}):\n{w['text'][:5000]}" for j, w in enumerate(small))
+            try:
+                got = parse(_json_list(llm.ask("describe_retry", DESCRIBE_SYSTEM, user)), small)
+            except Exception:
+                got = {}
+            by_window.update(got)
+            for i, d in got.items():
+                cache[str(i)] = d
+        if on_batch:
+            on_batch(cache)
+    undescribed = {w["i"] for w in windows if w["i"] not in by_window}
+
     # Grounding: a window whose teaching parts cannot be backed by quotes from its own text may be a
     # misreading. Re-read it once with a strict prompt; if still unbacked it is flagged for review.
     def grounded(x: Dict[str, Any], text: str) -> bool:
@@ -330,7 +350,12 @@ def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
 
     pieces: List[Dict[str, Any]] = []
     for w in windows:
-        x = by_window.get(w["i"]) or {"parts": [{"kind": "offtopic", "sum": "", "kw": [], "q": [], "ev": []}]}
+        if w["i"] in undescribed:  # visible gap for the reviewer, excluded from matching
+            pieces.append({"start": w["start"], "end": w["end"], "summary": "(not described: the model returned no answer)",
+                           "keywords": [], "type": "offtopic", "kind": "undescribed", "question_types": [], "evidence": [],
+                           "grounded": False, "needs_check": True, "undescribed": True, "cont": False, "rechecked": False})
+            continue
+        x = by_window[w["i"]]
         parts = _parts_of(x)
         starts = []
         for k, p in enumerate(parts):
@@ -395,6 +420,7 @@ def build_units(pieces: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             "question_types": sorted({q for m in ms for q in m["question_types"]}),
             "evidence": [e for m in ms for e in m["evidence"]],
             "grounded": not needs, "needs_check": needs,
+            "undescribed": any(m.get("undescribed") for m in ms),
             "rechecked": any(m["rechecked"] for m in ms),
             "parts": [{"start": m["start"], "end": m["end"], "summary": m["summary"], "kind": m["kind"]} for m in ms],
         })
@@ -864,6 +890,7 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
             "rows": len(rows), "proposals": len(proposals),
             "rechecked": sum(1 for p in pieces if p.get("rechecked")),
             "needs_check": sum(1 for p in pieces if p.get("needs_check")),
+            "undescribed_minutes": round(sum(p["end"] - p["start"] for p in parts if p.get("undescribed")) / 60, 1),
             "transcript_chars": sum(len(w["text"]) for w in windows),
             "llm_tokens": dict(llm.tokens), "model": llm.model, "seconds": round(time.time() - t0),
         },

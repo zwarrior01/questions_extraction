@@ -103,6 +103,28 @@ def test_similar_consecutive_units_share_one_llm_decision():
     assert [u["method"] for u in units] == ["llm", "llm_block", "llm_block", "llm"]
 
 
+def test_windows_the_model_skipped_are_retried_then_flagged_not_dropped():
+    windows = [{"i": k, "start": k * 180, "end": (k + 1) * 180, "text": f"[00:0{k}:00] v = u + at {k}"} for k in range(3)]
+    part = '{"at":null,"cont":false,"kind":"concept","sum":"equations of motion","kw":["equations of motion"],"q":[],"ev":["v = u + at"]}'
+    calls = []
+
+    class FakeLLM:
+        tokens = {}
+
+        def ask(self, stage, system, user):
+            calls.append(stage)
+            if stage == "describe":
+                return f'[{{"w":1,"parts":[{part}]}}]'          # windows 2 and 3 missing from the answer
+            if len(calls) == 2:
+                return f'[{{"w":1,"parts":[{part}]}}]'          # retry recovers window 2 only
+            return "not json"
+
+    pieces = vai.describe_windows(windows, FakeLLM())
+    assert calls[0] == "describe" and calls.count("describe_retry") == 2   # one small batch per retry round
+    assert [p["type"] for p in pieces] == ["concept", "concept", "offtopic"]
+    assert pieces[2]["undescribed"] and pieces[2]["needs_check"]
+
+
 def test_a_continuation_with_unrelated_content_is_not_joined():
     parts = [{"start": 0, "end": 180, "summary": "friction", "keywords": [], "type": "concept", "kind": "concept",
               "question_types": [], "evidence": [], "grounded": True, "needs_check": False, "cont": False, "rechecked": False},

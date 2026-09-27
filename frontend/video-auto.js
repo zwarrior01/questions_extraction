@@ -34,6 +34,7 @@
                 <span style="flex:1;"></span>${retry}
             </div>${bar}
             ${j.error ? `<div style="font-size:11px;color:#EF4444;margin-top:4px;">${esc(j.error)}</div>` : ''}
+            ${j.status === 'done' && (st.undescribed_minutes || 0) > 0 ? `<div style="font-size:11px;color:#F59E0B;margin-top:4px;">⚠ ${st.undescribed_minutes} min could not be read by the model and are missing from the result. Resolve this video's review items, then queue it again with “Reprocess” (finished parts are reused).</div>` : ''}
             ${j.status === 'done' ? `<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${j.staged_count || 0} item(s) staged · ${st.rows || 0} topic rows · ${st.pieces || 0} pieces · ${tokens.toLocaleString()} tokens · ${Math.round((st.seconds || 0) / 60)} min</div><div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${rows}</div>${props}` : ''}
         </div>`;
     }
