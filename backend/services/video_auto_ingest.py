@@ -124,14 +124,18 @@ class _LLM:
         self.provider = provider_for_model(self.model)
         self.client = get_chat_client(self.provider)
         self.tokens: Dict[str, int] = {}
+        # Hidden reasoning was ~91% of Muse's output on describe batches; "low" cut a batch from 25.8k to
+        # 13.8k tokens (3x faster) with equally good descriptions. Empty = provider default.
+        self.effort = os.getenv("VIDEO_REASONING_EFFORT", "low").strip().lower() if self.provider in ("meta", "openai") else ""
 
     def ask(self, stage: str, system: str, user: str, retries: int = 3) -> str:
         from backend.services.token_logger import log_token_usage
         last = None
         for attempt in range(retries):
             try:
+                extra = {"reasoning_effort": self.effort} if self.effort else {}
                 r = self.client.chat.completions.create(
-                    model=self.model, temperature=0,
+                    model=self.model, temperature=0, **extra,
                     messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
                 self.tokens[stage] = self.tokens.get(stage, 0) + int(getattr(r.usage, "total_tokens", 0) or 0)
                 try:
@@ -141,6 +145,9 @@ class _LLM:
                 return r.choices[0].message.content or ""
             except Exception as e:
                 last = e
+                if self.effort and "reasoning" in str(e).lower():  # model does not take the parameter
+                    self.effort = ""
+                    continue
                 if "quota" in str(e).lower() or "insufficient" in str(e).lower():
                     break
                 time.sleep(2 * (attempt + 1))
@@ -192,6 +199,16 @@ For each window return "parts" (1-3, in time order). Each part:
 Start a new part only for a real change of unit (new question, derivation finished, new idea).
 The evidence quotes are checked against the transcript.
 Return ONLY JSON: [{"w":1,"parts":[{"at":null,"cont":false,"kind":"concept","sum":"...","kw":["..."],"q":[],"ev":["..."]}]}]"""
+
+# "fine" (default): the model splits windows into parts wherever a unit changes.
+# "lean": one part per window unless something really changes. Measured on a 1.9 h lecture it saved no tokens
+# (the cost is reading/reasoning over the transcript, not writing) and lost accuracy (69% -> 52% agreement,
+# 20 -> 11 solved questions), so it is kept only as an option.
+PARTS_MODE = os.getenv("VIDEO_PARTS_MODE", "fine").strip().lower()
+if PARTS_MODE != "fine":
+    DESCRIBE_SYSTEM += """
+MOST WINDOWS ARE ONE PART. Add a second part only when a NEW question starts or the subject clearly changes
+inside the window; never split one explanation, one derivation or one solution into several parts."""
 
 STRICT_SYSTEM = DESCRIBE_SYSTEM + """
 STRICT RE-CHECK: an earlier description of this window could not be backed by quotes from its text. Read the
@@ -467,32 +484,56 @@ list), answer "NEW".
 Return ONLY JSON: [{"p":1,"s":"S4"}] -- "s" is a candidate key or "NEW"."""
 
 
-def adjudicate(pieces: List[Dict[str, Any]], idx: Dict[str, Any], llm: _LLM) -> None:
+BLOCK_SIM = 0.80  # consecutive unsure units this alike (same kind, same top candidate) share one decision
+
+
+def _blocks(unsure: List[Dict[str, Any]], P: Optional[np.ndarray], pieces: List[Dict[str, Any]]) -> List[List[Dict[str, Any]]]:
+    """Runs of adjacent, similar unsure units (e.g. five significant-figure questions in a row)."""
+    if P is None:
+        return [[p] for p in unsure]
+    pos = {id(p): i for i, p in enumerate(pieces)}
+    blocks: List[List[Dict[str, Any]]] = []
+    for p in unsure:
+        prev = blocks[-1][-1] if blocks else None
+        if prev is not None and pos[id(p)] == pos[id(prev)] + 1 and p["type"] == prev["type"] \
+                and p["candidates"][0][0] == prev["candidates"][0][0] \
+                and float(_unit(P[pos[id(p)]]) @ _unit(P[pos[id(blocks[-1][0])]]).T) >= BLOCK_SIM:
+            blocks[-1].append(p)
+        else:
+            blocks.append([p])
+    return blocks
+
+
+def adjudicate(pieces: List[Dict[str, Any]], idx: Dict[str, Any], llm: _LLM, P: Optional[np.ndarray] = None) -> None:
     unsure = [p for p in pieces if p.get("status") == "unsure"]
     subs = idx["subs"]
-    for b in range(0, len(unsure), ADJUDICATE_BATCH):
-        batch = unsure[b:b + ADJUDICATE_BATCH]
+    by_key = {s["key"]: j for j, s in enumerate(subs)}
+    blocks = _blocks(unsure, P, pieces)
+    for b in range(0, len(blocks), ADJUDICATE_BATCH):
+        batch = blocks[b:b + ADJUDICATE_BATCH]
         lines = []
-        for k, p in enumerate(batch, 1):
+        for k, blk in enumerate(batch, 1):
+            p = blk[0]
             cands = "; ".join(f"{subs[j]['key']} {subs[j]['topic_name']} > {subs[j]['name']}" for j, _ in p["candidates"])
-            quotes = " | ".join(e["quote"] for e in p.get("evidence") or [] if e.get("found"))[:300]
-            lines.append(f"P{k} [{p['type']}] {_piece_text(p)}" + (f"\n   quotes: {quotes}" if quotes else "")
+            quotes = " | ".join(e["quote"] for q in blk[:2] for e in q.get("evidence") or [] if e.get("found"))[:300]
+            more = f" (+{len(blk) - 1} similar consecutive: " + "; ".join(q["summary"][:60] for q in blk[1:3]) + ")" if len(blk) > 1 else ""
+            lines.append(f"P{k} [{p['type']}] {_piece_text(p)}{more}" + (f"\n   quotes: {quotes}" if quotes else "")
                          + f"\n   candidates: {cands}")
         out = _json_list(llm.ask("adjudicate", ADJUDICATE_SYSTEM, "\n".join(lines)))
-        by_key = {s["key"]: j for j, s in enumerate(subs)}
         for x in out:
             if not isinstance(x, dict):
                 continue
             m = re.search(r"\d+", str(x.get("p") or ""))
             if not m or not 1 <= int(m.group()) <= len(batch):
                 continue
-            p = batch[int(m.group()) - 1]
+            blk = batch[int(m.group()) - 1]
             choice = str(x.get("s") or "").strip().upper()
-            allowed = {subs[j]["key"] for j, _ in p["candidates"]}
-            if choice in allowed:
-                p["sub_idx"], p["status"], p["method"] = by_key[choice], "matched", "llm"
-            elif choice == "NEW":
-                p["status"] = "new"
+            allowed = {subs[j]["key"] for j, _ in blk[0]["candidates"]}
+            for p in blk:
+                if choice in allowed:
+                    p["sub_idx"], p["status"], p["method"] = by_key[choice], "matched", "llm" if p is blk[0] else "llm_block"
+                elif choice == "NEW":
+                    p["status"] = "new"
     for p in unsure:  # no usable answer: keep the best candidate, flagged low-confidence
         if p.get("status") == "unsure":
             p["sub_idx"], p["status"], p["method"] = p["candidates"][0][0], "matched", "fallback"
@@ -654,7 +695,7 @@ def consolidate(pieces: List[Dict[str, Any]], idx: Dict[str, Any], video_end: in
     for k in range(1, len(seq) - 1):
         a, b, c = seq[k - 1], seq[k], seq[k + 1]
         if a["entity"][0] == c["entity"][0] != b["entity"][0] and b["end"] - b["start"] <= FLIP_MAX_SEC \
-                and b.get("method") in ("fallback", "llm") and b.get("score", 0) < ACCEPT_SCORE:
+                and b.get("method") in ("fallback", "llm", "llm_block") and b.get("score", 0) < ACCEPT_SCORE:
             b["entity"], b["smoothed"] = a["entity"], True
 
     # contiguous ranges per topic (a range continues across pieces of the same topic)
@@ -761,7 +802,10 @@ def _describe_cache(video_id: str, model: str) -> Tuple[Dict[str, Any], Callable
     """Per-video describe results on disk, so an interrupted 12-hour run resumes instead of re-paying."""
     os.makedirs(_CACHE_DIR, exist_ok=True)
     # v3: descriptions are split into teaching parts with evidence quotes (older caches are not reused)
-    path = os.path.join(_CACHE_DIR, f"{video_id}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}_w{WINDOW_SEC}_v3.json")
+    mode = "" if PARTS_MODE == "fine" else "_lean"
+    effort = os.getenv("VIDEO_REASONING_EFFORT", "low").strip().lower()
+    mode += f"_{effort}" if effort else ""
+    path = os.path.join(_CACHE_DIR, f"{video_id}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}_w{WINDOW_SEC}_v3{mode}.json")
     try:
         with open(path, "r", encoding="utf-8") as fh:
             cache = json.load(fh)
@@ -796,7 +840,7 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
     pieces = build_units(parts)  # the rest of the pipeline works on teaching units
     P = match_pieces(pieces, idx)
     accepted_by_embedding = sum(1 for p in pieces if p.get("method") == "embedding")
-    adjudicate(pieces, idx, llm)
+    adjudicate(pieces, idx, llm, P)
     proposals = discover(pieces, P, idx, llm)
     rows = consolidate(pieces, idx, video_end)
     summarize_rows(rows, llm)
@@ -812,6 +856,7 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
             "offtopic": sum(1 for p in pieces if p["type"] == "offtopic"),
             "accepted_by_embedding": accepted_by_embedding,
             "matched_by_llm": sum(1 for p in pieces if p.get("method") == "llm"),
+            "matched_with_block": sum(1 for p in pieces if p.get("method") == "llm_block"),
             "fallback": sum(1 for p in pieces if p.get("method") == "fallback"),
             "new_pieces": sum(1 for p in pieces if p.get("status") == "proposed"),
             "mapped_to_existing_after_discovery": sum(1 for p in pieces if p.get("method") == "discovered_existing"),

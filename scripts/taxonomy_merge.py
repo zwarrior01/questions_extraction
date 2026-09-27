@@ -29,6 +29,7 @@ import numpy as np  # noqa: E402
 from backend.services.supabase_service import get_supabase_client  # noqa: E402
 from backend.services.embedding_service import embed_texts  # noqa: E402
 
+REPLAN = False
 DUP_SUB = 0.80
 HOME_TOPIC = 0.50
 RENAME = {"measuring instruments and conclusion": "Measuring Instruments (Vernier Callipers, Screw Gauge)"}
@@ -110,7 +111,22 @@ def plan_chapter(sb, name):
     for t in custom:  # what the custom topic's video segments actually teach
         rows = sb.table("video_subtopic_segments").select("description").eq("topic_id", t["id"]).execute().data or []
         descs[t["id"]] = [str(r.get("description") or "")[:350] for r in rows if r.get("description")]
-    decisions, tokens = judge(ncert, n_subs, tname, custom, c_subs, descs) if c_subs else ({}, 0)
+    # decisions are saved with the plan, so --apply does exactly what was shown (an LLM may answer differently)
+    plan_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backups", f"taxonomy_merge_plan_{ch['id']}.json")
+    by_id = {s["id"]: s for s in subs}
+    saved = None
+    if os.path.exists(plan_path) and not REPLAN:
+        with open(plan_path, encoding="utf-8") as fh:
+            saved = json.load(fh)
+    if saved and set(saved) == {s["id"] for s in c_subs}:
+        decisions = {sid: (a, by_id.get(tid) or next((t for t in topics if t["id"] == tid), None), why)
+                     for sid, (a, tid, why) in saved.items()}
+        tokens = 0
+    else:
+        decisions, tokens = judge(ncert, n_subs, tname, custom, c_subs, descs) if c_subs else ({}, 0)
+        os.makedirs(os.path.dirname(plan_path), exist_ok=True)
+        with open(plan_path, "w", encoding="utf-8") as fh:
+            json.dump({sid: (a, (tgt or {}).get("id"), why) for sid, (a, tgt, why) in decisions.items()}, fh, ensure_ascii=False)
 
     # embedding similarity of the content, shown as supporting evidence
     content = lambda s: f"{s['name']}. " + " ".join(descs.get(s["topic_id"], []))[:800]  # noqa: E731
@@ -151,6 +167,10 @@ def show(ch, steps):
     print(f"\n=== {ch['name']}")
     for st in steps:
         t = st["topic"]
+        if st.get("drop"):
+            print(f"\n  CUSTOM TOPIC  {t['name']}   [{st['refs']} rows point at it]\n     -> DROP entirely "
+                  f"(topic + {len(st['subs'])} subtopic(s); its video segments deleted with a backup, review items unlinked)")
+            continue
         if st["keep"]:
             verdict = "KEEP as its own topic" + (f' -- renamed to "{st["rename"]}"' if st["rename"] else "")
         else:
@@ -170,6 +190,9 @@ def show(ch, steps):
 def apply(sb, ch, steps, ref, backup):
     for st in steps:
         t = st["topic"]
+        if st.get("drop"):
+            drop_topic(sb, st, ref, backup)
+            continue
         for s in st["subs"]:
             sub = s["subtopic"]
             if s["action"] == "duplicate":
@@ -200,14 +223,76 @@ def apply(sb, ch, steps, ref, backup):
         sb.table("topics").delete().eq("id", t["id"]).execute()
 
 
+def override_moves(sb, ch, steps, moves):
+    """Reviewer overrides like "Distance and Displacement=2.1 Introduction"; written back into the saved plan."""
+    if not moves:
+        return
+    topics = sb.table("topics").select("id,name").eq("chapter_id", ch["id"]).execute().data
+    plan_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backups", f"taxonomy_merge_plan_{ch['id']}.json")
+    with open(plan_path, encoding="utf-8") as fh:
+        saved = json.load(fh)
+    for m in moves:
+        sub_name, _, topic_name = m.partition("=")
+        target = next((t for t in topics if t["name"].strip().lower() == topic_name.strip().lower()), None)
+        for st in steps:
+            for x in st["subs"]:
+                if x["subtopic"]["name"].strip().lower() == sub_name.strip().lower() and target:
+                    x.update(action="move", to_topic=target, why="reviewer override")
+                    saved[x["subtopic"]["id"]] = ["move", target["id"], "reviewer override"]
+                    dest = [y.get("to_topic") for y in st["subs"] if y["action"] == "move"]
+                    st["home"] = dest[0] if dest else st["home"]
+    with open(plan_path, "w", encoding="utf-8") as fh:
+        json.dump(saved, fh, ensure_ascii=False)
+
+
+def mark_drops(steps, drop_names):
+    """Topics the user wants gone entirely (e.g. a course intro that is mostly advertising)."""
+    wanted = {d.strip().lower() for d in drop_names}
+    for st in steps:
+        if st["topic"]["name"].strip().lower() in wanted:
+            st["drop"], st["keep"] = True, False
+
+
+def drop_topic(sb, st, ref, backup):
+    """Removes a topic and its subtopics. Video segments pointing at them are deleted (full rows backed up);
+    review items and chunks lose the link; never touches questions."""
+    t = st["topic"]
+    ids = [t["id"]] + [x["subtopic"]["id"] for x in st["subs"]]
+    if any(table in ("questions", "question_subtopics") for i in ids for table, _, _ in ref.get(i, [])):
+        raise RuntimeError(f"'{t['name']}' has questions linked to it; re-link them before dropping.")
+    for i in ids:
+        for table, col, rid in ref.get(i, []):
+            if table in ("video_subtopic_segments", "topic_subtopic_embeddings"):
+                row = sb.table(table).select("*").eq("id", rid).execute().data
+                if row:
+                    backup.append({"table": table, "deleted_row": row[0]})
+                    sb.table(table).delete().eq("id", rid).execute()
+            else:
+                backup.append({"table": table, "id": rid, "col": col, "old": i})
+                sb.table(table).update({col: None}).eq("id", rid).execute()
+    for x in st["subs"]:
+        backup.append({"table": "subtopics", "deleted_row": x["subtopic"]})
+        sb.table("subtopics").delete().eq("id", x["subtopic"]["id"]).execute()
+    backup.append({"table": "topics", "deleted_row": t})
+    sb.table("topics").delete().eq("id", t["id"]).execute()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("chapters", nargs="+")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--drop", action="append", default=[], help="custom topic to remove entirely (repeatable)")
+    ap.add_argument("--replan", action="store_true", help="ask the model again instead of using the saved plan")
+    ap.add_argument("--move", action="append", default=[],
+                    help='override one decision: "custom subtopic name=NCERT topic name" (saved into the plan)')
     args = ap.parse_args()
+    global REPLAN
+    REPLAN = args.replan
     sb = get_supabase_client()
     plans = [plan_chapter(sb, c) for c in args.chapters]
     for ch, steps, _ in plans:
+        mark_drops(steps, args.drop)
+        override_moves(sb, ch, steps, args.move)
         show(ch, steps)
     if not args.apply:
         print("\n[PLAN ONLY -- nothing changed]")

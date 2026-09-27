@@ -81,6 +81,28 @@ def test_parts_split_windows_and_continuations_join_into_units():
     assert units[1]["title"] == "Q: block speed after 2 s" and len(units[1]["parts"]) == 2
 
 
+def test_similar_consecutive_units_share_one_llm_decision():
+    idx = _idx()
+    units = [{"start": k * 120, "end": (k + 1) * 120, "type": "practice_questions", "status": "unsure", "summary": f"Q{k}",
+              "keywords": [], "evidence": [], "candidates": [(2, 0.5), (0, 0.4)]} for k in range(3)]
+    units.append({"start": 360, "end": 480, "type": "concept", "status": "unsure", "summary": "impulse", "keywords": [],
+                  "evidence": [], "candidates": [(1, 0.5), (0, 0.45)]})
+    P = np.array([[1, 0, 0], [0.98, 0.1, 0], [0.97, 0.12, 0], [0, 1, 0]], dtype=np.float32)
+    seen = []
+
+    class FakeLLM:
+        tokens = {}
+
+        def ask(self, stage, system, user):
+            seen.append(user)
+            return '[{"p":1,"s":"S3"},{"p":2,"s":"S2"}]'
+
+    vai.adjudicate(units, idx, FakeLLM(), P)
+    assert seen[0].count("\nP") + seen[0].startswith("P") == 2          # 4 units, 2 decisions
+    assert [u["sub_idx"] for u in units] == [2, 2, 2, 1]
+    assert [u["method"] for u in units] == ["llm", "llm_block", "llm_block", "llm"]
+
+
 def test_a_continuation_with_unrelated_content_is_not_joined():
     parts = [{"start": 0, "end": 180, "summary": "friction", "keywords": [], "type": "concept", "kind": "concept",
               "question_types": [], "evidence": [], "grounded": True, "needs_check": False, "cont": False, "rechecked": False},
