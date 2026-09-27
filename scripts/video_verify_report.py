@@ -297,6 +297,10 @@ def main():
               f"{sum(1 for x in a['topic_cmp'] if x['status'] == 'match')}/{len(a['topic_cmp'])}; needs check {a['stats']['needs_check']}; "
               f"tokens {sum(a['stats']['llm_tokens'].values()):,}")
     os.makedirs(OUT_DIR, exist_ok=True)
+    for a in analyses:  # keep the data too, so later runs can be compared with this one
+        with open(os.path.join(OUT_DIR, f"video_verify_{a['yid']}.json"), "w", encoding="utf-8") as fh:
+            json.dump({k: a[k] for k in ("yid", "rows", "pieces", "proposals", "stats", "agreement", "stretches")},
+                      fh, ensure_ascii=False, default=str)
     path = os.path.join(OUT_DIR, "video_verify.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(PAGE.replace("__SECTIONS__", "".join(section(a) for a in analyses)))
