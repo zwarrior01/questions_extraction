@@ -47,6 +47,7 @@ def test_video_segment_embedding_at_approval_and_backfill():
         }).execute()
 
         res1 = apply_review_decision(
+            allow_similar_name=True,  # synthetic __Test_ names are intentionally alike
             item_id=cand_id1,
             decision="approve",
             proposed_name=test_topic_name,
@@ -88,6 +89,7 @@ def test_video_segment_embedding_at_approval_and_backfill():
         }).execute()
 
         res2 = apply_review_decision(
+            allow_similar_name=True,  # synthetic __Test_ names are intentionally alike
             item_id=cand_id2,
             decision="approve"
         )
@@ -119,6 +121,7 @@ def test_video_segment_embedding_at_approval_and_backfill():
         }).execute()
 
         res3 = apply_review_decision(
+            allow_similar_name=True,  # synthetic __Test_ names are intentionally alike
             item_id=cand_id3,
             decision="approve"
         )

@@ -335,6 +335,43 @@ def list_review_queue_items(
     return res.data or []
 
 
+DUPLICATE_NAME_SIM = 0.86
+
+
+def _guard_duplicate_name(client, chapter_id: Optional[str], name: str, kind: str) -> None:
+    """
+    Blocks creating a topic/subtopic whose name means the same as one the chapter already has -- the
+    way Path 2 approvals once created a second, overlapping topic set. Raises ValueError naming the
+    existing entity so the reviewer can pick it instead. Best effort: never blocks on lookup errors.
+    """
+    if not chapter_id or not (name or "").strip():
+        return
+    try:
+        topics = client.table("topics").select("id,name").eq("chapter_id", chapter_id).execute().data or []
+        subs = client.table("subtopics").select("id,name,topic_id").in_("topic_id", [t["id"] for t in topics]).execute().data \
+            if topics else []
+        existing = [("topic", t["name"]) for t in topics] + [("subtopic", s["name"]) for s in subs]
+        if not existing:
+            return
+        clean = name.strip().lower()
+        for ekind, ename in existing:
+            if ename.strip().lower() == clean:
+                raise ValueError(f"A {ekind} named '{ename}' already exists in this chapter; select it instead of creating a new {kind}.")
+        import numpy as np
+        from backend.services.embedding_service import embed_texts
+        vecs = np.asarray(embed_texts([name] + [e for _, e in existing]), dtype=np.float32)
+        vecs /= np.linalg.norm(vecs, axis=1, keepdims=True) + 1e-9
+        sims = vecs[1:] @ vecs[0]
+        j = int(sims.argmax())
+        if sims[j] >= DUPLICATE_NAME_SIM:
+            raise ValueError(f"'{name}' means the same as the existing {existing[j][0]} '{existing[j][1]}' "
+                             f"(similarity {sims[j]:.2f}); select it instead of creating a duplicate {kind}.")
+    except ValueError:
+        raise
+    except Exception as e:
+        print(f"[Review Queue] duplicate-name check skipped: {e}")
+
+
 def _resequence_video_segments(client, video_resource_id: str) -> None:
     """Re-ranks sequence_order for all of a video's segments by chronological start_seconds."""
     res = (
@@ -357,9 +394,12 @@ def apply_review_decision(
     target_subtopic_id: Optional[str] = None,
     start_seconds: Optional[int] = None,
     end_seconds: Optional[int] = None,
+    allow_similar_name: bool = False,
 ) -> Dict[str, Any]:
     """
     Applies a human reviewer's decision to one review-queue item.
+    ``allow_similar_name`` lets a reviewer deliberately create a topic/subtopic whose name is close to an
+    existing one (otherwise such approvals are blocked to prevent duplicate taxonomy).
 
     decision='reject': marks rejected, writes nothing else.
     decision='approve', kind='confident_match': commits straight to video_subtopic_segments
@@ -438,6 +478,7 @@ def apply_review_decision(
         if is_new_subtopic_only:
             resolved_topic_id = existing_topic_id
             final_subtopic_name = clean_prop_subtopic
+            _guard_duplicate_name(client, None if allow_similar_name else item.get("chapter_id"), final_subtopic_name, "subtopic")
 
             new_subtopic = client.table("subtopics").insert({
                 "topic_id": resolved_topic_id,
@@ -477,6 +518,7 @@ def apply_review_decision(
                 or (suggestion.get("suggested_subtopic_name") or "").strip()
                 or final_topic_name
             )
+            _guard_duplicate_name(client, None if allow_similar_name else item.get("chapter_id"), final_topic_name, "topic")
 
             # Same insert pattern as save_chapter_taxonomy() -- plain {chapter_id, name} / {topic_id,
             # name}, no ordering column touched (topics has none; out of scope for this feature).
@@ -550,12 +592,16 @@ def apply_review_decision(
         else:
             raw_name = proposed_name or item.get("new_subtopic_label") or "Untitled"
             name = _clean_proposal_label(raw_name) or "Untitled"
+            _guard_duplicate_name(client, None if allow_similar_name else item.get("chapter_id"), name, entity_type)
             if entity_type == "topic":
                 created = client.table("topics").insert({
                     "chapter_id": item["chapter_id"],
                     "name": name,
                 }).execute().data[0]
                 resolved_topic_id = created["id"]
+                # every topic has at least one subtopic: a topic with no finer division gets its own name
+                same_name = client.table("subtopics").insert({"topic_id": resolved_topic_id, "name": name}).execute().data[0]
+                resolved_subtopic_id = same_name["id"]
 
                 # Embed newly created topic immediately
                 try:

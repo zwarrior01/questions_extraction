@@ -181,6 +181,7 @@ class ReviewQueueDecisionRequest(BaseModel):
     target_subtopic_id: Optional[str] = None
     start_seconds: Optional[int] = None
     end_seconds: Optional[int] = None
+    allow_similar_name: bool = False  # create even if the name means the same as an existing topic/subtopic
 
 
 # =========================================================================
@@ -350,7 +351,8 @@ async def api_apply_review_decision(item_id: str, payload: ReviewQueueDecisionRe
             target_topic_id=payload.target_topic_id,
             target_subtopic_id=payload.target_subtopic_id,
             start_seconds=payload.start_seconds,
-            end_seconds=payload.end_seconds
+            end_seconds=payload.end_seconds,
+            allow_similar_name=payload.allow_similar_name,
         )
         return {"status": "success", "item": updated}
     except ValueError as ve:

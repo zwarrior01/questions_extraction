@@ -171,27 +171,47 @@ def build_windows(snippets: List[Dict[str, Any]], window_sec: int = WINDOW_SEC) 
 # ---------------------------------------------------------------------------
 
 DESCRIBE_SYSTEM = """You index a recorded physics/chemistry/biology lecture (usually Hindi or Hinglish) for an
-Indian exam-prep app. For EACH 3-minute window, describe in ENGLISH what is actually taught -- do not use
-or invent a syllabus, just describe.
-- "sum": <= 22 words, the idea being taught or the question being solved.
-- "kw": 3-8 STANDARD concept names as a textbook would write them, even when the teacher never says the
-  name (e.g. teacher writes F = ma for a block -> "Newton's second law"; v^2 - u^2 = 2as -> "equations of
-  motion"). Concepts only; no filler, no teacher or channel names.
-- "type": concept | practice_questions (solving questions/examples) | doubt (answering a student) |
-  revision (quick recap of earlier topics) | offtopic (intro, break, ads, motivation, other subject).
-- "q": for practice_questions, kinds like "NEET PYQ", "JEE Main PYQ", "JEE Advanced", "numericals",
+Indian exam-prep app. Each 3-minute window is split into PARTS = teaching units as the teacher runs them: one
+solved question, one derivation, one explanation. Describe each part in ENGLISH -- do not use or invent a
+syllabus, just describe what the text shows.
+For each window return "parts" (1-3, in time order). Each part:
+- "at": the [h:mm:ss] marker where the part starts (null for the first part, which starts with the window).
+- "cont": FIRST part only -- true if it continues the unit already running at the end of the previous window
+  (the same question, derivation or explanation carries on); false if something new starts. Later parts: false.
+  Teachers signal new units: "next question", "अगला सवाल", "question number 3", reading options, "answer is".
+- "kind": question (solving a question/numerical/MCQ) | example (worked example) | derivation | concept |
+  doubt (answering a student) | revision (quick recap of earlier topics) | offtopic (intro, break, ads,
+  motivation, other subject).
+- "sum": <= 22 words. For a question: what it asks (e.g. "Q: time for two trains to cross each other").
+- "kw": 3-8 STANDARD concept names as a textbook would write them, even when the teacher never says the name
+  (teacher writes F = ma for a block -> "Newton's second law"). Concepts only.
+- "q": for questions/examples, kinds like "NEET PYQ", "JEE Main PYQ", "JEE Advanced", "numericals",
   "conceptual MCQs", "assertion-reason"; else [].
-- "ev": 2-3 EVIDENCE quotes copied VERBATIM from the window text (same script and spelling, 3-12 words
-  each): the formula, definition or question sentence that shows what is taught. Never translate or
-  paraphrase a quote; if nothing is taught, [].
-- If the subject clearly CHANGES inside the window, "switch_at" is the [h:mm:ss] marker where the new
-  part starts and "after" describes that part with the same fields (sum, kw, type, q, ev). Else null.
-Describe only what the text shows; the evidence quotes are checked against the transcript.
-Return ONLY JSON: [{"w":1,"sum":"...","kw":["..."],"type":"concept","q":[],"ev":["..."],"switch_at":null,"after":null}]"""
+- "ev": 2-3 EVIDENCE quotes copied VERBATIM from the window text (same script and spelling, 3-12 words each):
+  the formula, definition or question sentence. Never translate or paraphrase a quote; [] for offtopic.
+Start a new part only for a real change of unit (new question, derivation finished, new idea).
+The evidence quotes are checked against the transcript.
+Return ONLY JSON: [{"w":1,"parts":[{"at":null,"cont":false,"kind":"concept","sum":"...","kw":["..."],"q":[],"ev":["..."]}]}]"""
 
 STRICT_SYSTEM = DESCRIBE_SYSTEM + """
 STRICT RE-CHECK: an earlier description of this window could not be backed by quotes from its text. Read the
 text again, copy the evidence quotes character-for-character first, and base "sum" and "kw" ONLY on them."""
+
+KIND_TYPE = {"question": "practice_questions", "example": "practice_questions", "practice_questions": "practice_questions",
+             "derivation": "concept", "concept": "concept", "doubt": "doubt", "revision": "revision", "offtopic": "offtopic"}
+UNIT_MAX_SEC = 25 * 60     # a continued unit is split after this long
+UNIT_JOIN_SIM = 0.50       # a "continues" link is ignored when the two parts do not look alike
+
+
+def _parts_of(x: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Parts of one window description; also reads the older single-description format."""
+    if isinstance(x.get("parts"), list) and x["parts"]:
+        return [p for p in x["parts"] if isinstance(p, dict)]
+    first = {**x, "at": None, "cont": None, "kind": x.get("type")}
+    parts = [first]
+    if isinstance(x.get("after"), dict) and x.get("switch_at"):
+        parts.append({**x["after"], "at": x["switch_at"], "cont": False, "kind": x["after"].get("type")})
+    return parts
 
 
 def _norm_quote(s: str) -> str:
@@ -217,28 +237,21 @@ def ground_quotes(quotes: List[Any], text: str) -> List[Dict[str, Any]]:
     return out
 
 
+def _part_type(p: Dict[str, Any]) -> str:
+    return KIND_TYPE.get(str(p.get("kind") or p.get("type") or "concept").lower(), "concept")
+
+
 def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
                      progress: Optional[Callable[[str, float], None]] = None,
                      cache: Optional[Dict[str, Any]] = None,
                      on_batch: Optional[Callable[[Dict[str, Any]], None]] = None) -> List[Dict[str, Any]]:
-    """``cache`` maps str(window index) -> description; batches fully in it cost no tokens (resume)."""
+    """Returns the lecture as parts (pieces). ``cache``: str(window index) -> description (resume)."""
     batches = [windows[b:b + DESCRIBE_BATCH] for b in range(0, len(windows), DESCRIBE_BATCH)]
     by_window: Dict[int, Dict[str, Any]] = {}
     cache = cache if cache is not None else {}
     done = [0]
 
-    def run(batch_idx: int):
-        batch = batches[batch_idx]
-        if all(str(w["i"]) in cache for w in batch):
-            return {w["i"]: cache[str(w["i"])] for w in batch}
-        prev_tail = ""
-        first = batch[0]["i"]
-        prev = next((w for w in windows if w["i"] == first - 1), None)
-        if prev:
-            prev_tail = f"(end of the previous window, for context only: ...{prev['text'][-300:]})\n\n"
-        user = prev_tail + "\n\n".join(
-            f"#{j + 1} ({hms(w['start'])}-{hms(w['end'])}):\n{w['text'][:5000]}" for j, w in enumerate(batch))
-        out = _json_list(llm.ask("describe", DESCRIBE_SYSTEM, user))
+    def parse(out, batch):
         res = {}
         for x in out:
             if isinstance(x, dict):
@@ -249,6 +262,18 @@ def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
                 if 1 <= j <= len(batch):
                     res[batch[j - 1]["i"]] = x
         return res
+
+    def run(batch_idx: int):
+        batch = batches[batch_idx]
+        if all(str(w["i"]) in cache for w in batch):
+            return {w["i"]: cache[str(w["i"])] for w in batch}
+        prev_tail = ""
+        prev = next((w for w in windows if w["i"] == batch[0]["i"] - 1), None)
+        if prev:
+            prev_tail = f"(end of the previous window, for context only: ...{prev['text'][-400:]})\n\n"
+        user = prev_tail + "\n\n".join(
+            f"#{j + 1} ({hms(w['start'])}-{hms(w['end'])}):\n{w['text'][:5000]}" for j, w in enumerate(batch))
+        return parse(_json_list(llm.ask("describe", DESCRIBE_SYSTEM, user)), batch)
 
     with ThreadPoolExecutor(max_workers=DESCRIBE_WORKERS) as ex:
         for res in ex.map(run, range(len(batches))):
@@ -261,67 +286,102 @@ def describe_windows(windows: List[Dict[str, Any]], llm: _LLM,
             if progress:
                 progress("describe", done[0] / max(1, len(batches)))
 
-    # Grounding: a teaching window whose evidence quotes are not in its own text may be a misreading.
-    # Re-read it once with a strict prompt; if it still cannot be backed, it is flagged for review.
-    text_of = {w["i"]: w["text"] for w in windows}
-
-    def grounded(d: Dict[str, Any], text: str) -> bool:
-        if str(d.get("type") or "").lower() == "offtopic":
-            return True
-        return any(e["found"] for e in ground_quotes(d.get("ev") or [], text))
+    # Grounding: a window whose teaching parts cannot be backed by quotes from its own text may be a
+    # misreading. Re-read it once with a strict prompt; if still unbacked it is flagged for review.
+    def grounded(x: Dict[str, Any], text: str) -> bool:
+        return all(_part_type(p) == "offtopic" or any(e["found"] for e in ground_quotes(p.get("ev") or [], text))
+                   for p in _parts_of(x))
 
     suspects = [w for w in windows if w["i"] in by_window and not by_window[w["i"]].get("_rechecked")
-                and not (grounded(by_window[w["i"]], w["text"]) and
-                         (not isinstance(by_window[w["i"]].get("after"), dict) or grounded(by_window[w["i"]]["after"], w["text"])))]
+                and not grounded(by_window[w["i"]], w["text"])]
     for b in range(0, len(suspects), 4):
         batch = suspects[b:b + 4]
         user = "\n\n".join(f"#{j + 1} ({hms(w['start'])}-{hms(w['end'])}):\n{w['text'][:5000]}" for j, w in enumerate(batch))
         try:
-            out = _json_list(llm.ask("recheck", STRICT_SYSTEM, user))
+            redo = parse(_json_list(llm.ask("recheck", STRICT_SYSTEM, user)), batch)
         except Exception:
-            out = []
-        for x in out:
-            if not isinstance(x, dict):
-                continue
-            try:
-                j = int(x.get("w") or 0)
-            except (TypeError, ValueError):
-                continue
-            if 1 <= j <= len(batch):
-                w = batch[j - 1]
-                x["_rechecked"] = True
-                if grounded(x, w["text"]) or not grounded(by_window[w["i"]], w["text"]):
-                    by_window[w["i"]] = x
-                cache[str(w["i"])] = by_window[w["i"]]
+            redo = {}
         for w in batch:
+            x = redo.get(w["i"])
+            if x and (grounded(x, w["text"]) or not grounded(by_window[w["i"]], w["text"])):
+                by_window[w["i"]] = x
             by_window[w["i"]]["_rechecked"] = True
+            cache[str(w["i"])] = by_window[w["i"]]
         if on_batch:
             on_batch(cache)
+    suspect_ids = {w["i"] for w in suspects}
 
     pieces: List[Dict[str, Any]] = []
     for w in windows:
-        x = by_window.get(w["i"]) or {"sum": "", "kw": [], "type": "offtopic", "q": []}
-        cut = to_sec(x.get("switch_at")) if x.get("switch_at") else None
-        after = x.get("after") if isinstance(x.get("after"), dict) else None
-        spans = [(w["start"], cut, x), (cut, w["end"], after)] if (after and cut and w["start"] < cut < w["end"]) \
-            else [(w["start"], w["end"], x)]
-        for start, end, d in spans:
-            t = str(d.get("type") or "concept").lower()
-            t = t if t in PIECE_TYPES else "concept"
-            evidence = ground_quotes(d.get("ev") or [], text_of.get(w["i"], ""))
+        x = by_window.get(w["i"]) or {"parts": [{"kind": "offtopic", "sum": "", "kw": [], "q": [], "ev": []}]}
+        parts = _parts_of(x)
+        starts = []
+        for k, p in enumerate(parts):
+            t = to_sec(p.get("at")) if (k and p.get("at")) else None
+            starts.append(t if (t is not None and w["start"] < t < w["end"]) else (w["start"] if k == 0 else None))
+        kept = [(s, p) for s, p in zip(starts, parts) if s is not None]
+        kept.sort(key=lambda sp: sp[0])
+        for k, (start, p) in enumerate(kept):
+            end = kept[k + 1][0] if k + 1 < len(kept) else w["end"]
+            if end <= start:
+                continue
+            t = _part_type(p)
+            evidence = ground_quotes(p.get("ev") or [], w["text"])
             ok = t == "offtopic" or any(e["found"] for e in evidence)
             pieces.append({
                 "start": int(start), "end": int(end),
-                "summary": str(d.get("sum") or "").strip(),
-                "keywords": [str(k).strip() for k in (d.get("kw") or []) if str(k).strip()][:8],
-                "type": t,
-                "question_types": [str(q) for q in (d.get("q") or []) if str(q).strip()],
-                "evidence": evidence,
-                "grounded": ok,
-                "needs_check": not ok,
-                "rechecked": bool(x.get("_rechecked") and w in suspects),
+                "summary": str(p.get("sum") or "").strip(),
+                "keywords": [str(kw).strip() for kw in (p.get("kw") or []) if str(kw).strip()][:8],
+                "type": t, "kind": str(p.get("kind") or t),
+                "question_types": [str(q) for q in (p.get("q") or []) if str(q).strip()],
+                "evidence": evidence, "grounded": ok, "needs_check": not ok,
+                "cont": bool(p.get("cont")) if k == 0 else False,
+                "rechecked": w["i"] in suspect_ids,
             })
     return pieces
+
+
+def build_units(pieces: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Joins parts that continue each other into teaching units (one question, one derivation...).
+    A "continues" link is honoured only for compatible kinds, similar content and units under 25 minutes,
+    so one wrong link cannot glue two topics together.
+    """
+    from backend.services.embedding_service import embed_texts
+    if not pieces:
+        return []
+    V = _unit(embed_texts([_piece_text(p) for p in pieces]))
+    units: List[Dict[str, Any]] = []
+    for i, p in enumerate(pieces):
+        u = units[-1] if units else None
+        join = (u is not None and p["cont"] and p["type"] != "offtopic" and u["type"] != "offtopic"
+                and (p["type"] == u["type"] or {p["type"], u["type"]} <= {"concept", "revision"})
+                and p["end"] - u["start"] <= UNIT_MAX_SEC and p["start"] - u["end"] <= 5
+                and float(V[i] @ _unit(V[u["_members"]].mean(0)).T) >= UNIT_JOIN_SIM)
+        if join:
+            u["_members"].append(i)
+            u["end"] = p["end"]
+        else:
+            units.append({"_members": [i], "start": p["start"], "end": p["end"], "type": p["type"]})
+    out = []
+    for u in units:
+        ms = [pieces[i] for i in u["_members"]]
+        kws: List[str] = []
+        for m in ms:
+            kws += [k for k in m["keywords"] if k not in kws]
+        needs = any(m["needs_check"] for m in ms)
+        out.append({
+            "start": u["start"], "end": u["end"], "type": u["type"], "kind": ms[0]["kind"],
+            "title": ms[0]["summary"],
+            "summary": " / ".join(m["summary"] for m in ms if m["summary"])[:400],
+            "keywords": kws[:10],
+            "question_types": sorted({q for m in ms for q in m["question_types"]}),
+            "evidence": [e for m in ms for e in m["evidence"]],
+            "grounded": not needs, "needs_check": needs,
+            "rechecked": any(m["rechecked"] for m in ms),
+            "parts": [{"start": m["start"], "end": m["end"], "summary": m["summary"], "kind": m["kind"]} for m in ms],
+        })
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -637,7 +697,7 @@ def consolidate(pieces: List[Dict[str, Any]], idx: Dict[str, Any], video_end: in
             for p in r["pieces"]:
                 label, sid = p["entity"][3], p["entity"][2]
                 ptype = p["type"] if p["type"] != "revision" else "concept"
-                if subsegs and subsegs[-1]["label"] == label and subsegs[-1]["type"] == ptype \
+                if subsegs and subsegs[-1]["label"] == label and subsegs[-1]["type"] == ptype != "practice_questions" \
                         and subsegs[-1]["role"] == role and p["start"] - to_sec(subsegs[-1]["end_timestamp"]) <= WINDOW_SEC:
                     subsegs[-1]["end_timestamp"] = hms(p["end"])
                     subsegs[-1]["question_types"] = sorted(set(subsegs[-1]["question_types"]) | set(p["question_types"]))
@@ -645,6 +705,7 @@ def consolidate(pieces: List[Dict[str, Any]], idx: Dict[str, Any], video_end: in
                     subsegs[-1]["needs_check"] = subsegs[-1]["needs_check"] or bool(p.get("needs_check"))
                 else:
                     subsegs.append({"label": label, "subtopic_id": sid, "type": ptype, "role": role,
+                                    "title": p.get("title") or p["summary"][:120],
                                     "start_timestamp": hms(p["start"]), "end_timestamp": hms(p["end"]),
                                     "question_types": list(p["question_types"]), "_summaries": [p["summary"]],
                                     "new_subtopic": sid is None, "needs_check": bool(p.get("needs_check"))})
@@ -699,8 +760,8 @@ _CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 def _describe_cache(video_id: str, model: str) -> Tuple[Dict[str, Any], Callable[[Dict[str, Any]], None]]:
     """Per-video describe results on disk, so an interrupted 12-hour run resumes instead of re-paying."""
     os.makedirs(_CACHE_DIR, exist_ok=True)
-    # v2: descriptions carry verbatim evidence quotes (older cached descriptions are not reused)
-    path = os.path.join(_CACHE_DIR, f"{video_id}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}_w{WINDOW_SEC}_v2.json")
+    # v3: descriptions are split into teaching parts with evidence quotes (older caches are not reused)
+    path = os.path.join(_CACHE_DIR, f"{video_id}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}_w{WINDOW_SEC}_v3.json")
     try:
         with open(path, "r", encoding="utf-8") as fh:
             cache = json.load(fh)
@@ -731,7 +792,8 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
     if progress:
         progress("fetched", 0.05)
     cache, save_cache = _describe_cache(extract_video_id(youtube_url), llm.model)
-    pieces = describe_windows(windows, llm, progress, cache=cache, on_batch=save_cache)
+    parts = describe_windows(windows, llm, progress, cache=cache, on_batch=save_cache)
+    pieces = build_units(parts)  # the rest of the pipeline works on teaching units
     P = match_pieces(pieces, idx)
     accepted_by_embedding = sum(1 for p in pieces if p.get("method") == "embedding")
     adjudicate(pieces, idx, llm)
@@ -746,7 +808,7 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
         "rows": rows, "proposals": [{k: v for k, v in p.items() if k != "members"} for p in proposals],
         "pieces": pieces,
         "stats": {
-            "windows": len(windows), "pieces": len(pieces),
+            "windows": len(windows), "parts": len(parts), "pieces": len(pieces),
             "offtopic": sum(1 for p in pieces if p["type"] == "offtopic"),
             "accepted_by_embedding": accepted_by_embedding,
             "matched_by_llm": sum(1 for p in pieces if p.get("method") == "llm"),

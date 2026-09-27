@@ -1,4 +1,5 @@
 """Offline tests for the automatic video pipeline's consolidation and staging rules (no network)."""
+import json
 from unittest.mock import patch
 
 import numpy as np
@@ -44,13 +45,50 @@ def test_short_unsure_flip_is_smoothed_but_a_confident_one_is_kept():
     assert {r["topic_name"] for r in rows} == {"Laws of motion", "Friction"}
 
 
-def test_practice_questions_stay_in_their_topic_with_kinds():
-    pieces = [_p(0, 180, 0), _p(180, 360, 0, typ="practice_questions", q=["NEET PYQ"]),
-              _p(360, 540, 0, typ="practice_questions", q=["JEE Main PYQ"])]
+def test_each_solved_question_keeps_its_own_timestamped_subsegment():
+    pieces = [_p(0, 180, 0), _p(180, 360, 0, typ="practice_questions", q=["NEET PYQ"], summary="Q1: block on incline"),
+              _p(360, 540, 0, typ="practice_questions", q=["JEE Main PYQ"], summary="Q2: two blocks with pulley")]
     rows = vai.consolidate(pieces, _idx(), video_end=540)
     segs = rows[0]["segments"]
-    assert [s["type"] for s in segs] == ["concept", "practice_questions"]
-    assert segs[1]["question_types"] == ["JEE Main PYQ", "NEET PYQ"] and segs[1]["end_timestamp"] == "00:09:00"
+    assert [s["type"] for s in segs] == ["concept", "practice_questions", "practice_questions"]
+    assert [(s["start_timestamp"], s["end_timestamp"]) for s in segs[1:]] == [("00:03:00", "00:06:00"), ("00:06:00", "00:09:00")]
+    assert segs[1]["question_types"] == ["NEET PYQ"] and segs[2]["title"] == "Q2: two blocks with pulley"
+
+
+def test_parts_split_windows_and_continuations_join_into_units():
+    text = "[00:00:00] अगला सवाल एक ब्लॉक इनक्लाइन पर है [00:01:30] v = u + at से निकालो"
+    windows = [{"i": 0, "start": 0, "end": 180, "text": text}, {"i": 1, "start": 180, "end": 360, "text": text}]
+    reply = json.dumps([
+        {"w": 1, "parts": [
+            {"at": None, "cont": False, "kind": "concept", "sum": "incline forces", "kw": ["inclined plane"], "q": [], "ev": ["एक ब्लॉक इनक्लाइन पर है"]},
+            {"at": "[00:01:30]", "cont": False, "kind": "question", "sum": "Q: block speed after 2 s", "kw": ["equations of motion"],
+             "q": ["numericals"], "ev": ["v = u + at से निकालो"]}]},
+        {"w": 2, "parts": [
+            {"at": None, "cont": True, "kind": "question", "sum": "Q continued: final speed", "kw": ["equations of motion"],
+             "q": ["numericals"], "ev": ["v = u + at से निकालो"]}]}], ensure_ascii=False)
+
+    class FakeLLM:
+        tokens = {}
+
+        def ask(self, *a, **k):
+            return reply
+
+    parts = vai.describe_windows(windows, FakeLLM())
+    assert [(p["start"], p["end"], p["kind"]) for p in parts] == [(0, 90, "concept"), (90, 180, "question"), (180, 360, "question")]
+    with patch("backend.services.embedding_service.embed_texts", side_effect=lambda t: [[1.0, 0.0] if "incline" in x else [0.0, 1.0] for x in t]):
+        units = vai.build_units(parts)
+    assert [(u["start"], u["end"], u["type"]) for u in units] == [(0, 90, "concept"), (90, 360, "practice_questions")]
+    assert units[1]["title"] == "Q: block speed after 2 s" and len(units[1]["parts"]) == 2
+
+
+def test_a_continuation_with_unrelated_content_is_not_joined():
+    parts = [{"start": 0, "end": 180, "summary": "friction", "keywords": [], "type": "concept", "kind": "concept",
+              "question_types": [], "evidence": [], "grounded": True, "needs_check": False, "cont": False, "rechecked": False},
+             {"start": 180, "end": 360, "summary": "relative velocity", "keywords": [], "type": "concept", "kind": "concept",
+              "question_types": [], "evidence": [], "grounded": True, "needs_check": False, "cont": True, "rechecked": False}]
+    with patch("backend.services.embedding_service.embed_texts", side_effect=lambda t: [[1.0, 0.0], [0.0, 1.0]]):
+        units = vai.build_units(parts)
+    assert len(units) == 2
 
 
 def test_in_window_switch_splits_the_window():
@@ -116,6 +154,41 @@ def test_staging_splits_new_subtopics_into_their_own_review_items():
     assert matches[1]["proposed_action"] == "new_subtopic_candidate"
     assert matches[1]["new_topic_suggestion"]["suggested_subtopic_name"] == "Pseudo force"
     assert matches[1]["matched_topic_id"] == "TA"
+
+
+def test_review_approval_blocks_duplicate_names():
+    import pytest
+    from backend.services import review_queue_service as rq
+
+    class Q:
+        def __init__(self, data):
+            self.data = data
+
+        def select(self, *a, **k):
+            return self
+
+        def eq(self, *a, **k):
+            return self
+
+        def in_(self, *a, **k):
+            return self
+
+        def execute(self):
+            return type("R", (), {"data": self.data})()
+
+    class Client:
+        def table(self, name):
+            return Q([{"id": "T1", "name": "2.3 Acceleration"}] if name == "topics"
+                     else [{"id": "S1", "name": "Instantaneous Speed", "topic_id": "T1"}])
+
+    with pytest.raises(ValueError, match="already exists"):
+        rq._guard_duplicate_name(Client(), "ch", "instantaneous speed", "subtopic")
+    vec = {"Instantaneous speed of a body": [1, 0.1], "2.3 Acceleration": [0, 1], "Instantaneous Speed": [1, 0.12],
+           "Pseudo force": [0.2, -1]}
+    with patch("backend.services.embedding_service.embed_texts", side_effect=lambda t: [vec[x] for x in t]):
+        with pytest.raises(ValueError, match="means the same"):
+            rq._guard_duplicate_name(Client(), "ch", "Instantaneous speed of a body", "subtopic")
+        rq._guard_duplicate_name(Client(), "ch", "Pseudo force", "subtopic")  # genuinely new: allowed
 
 
 def test_topic_without_subtopics_is_matchable_under_its_own_name():

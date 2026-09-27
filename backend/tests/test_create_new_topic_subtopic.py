@@ -53,6 +53,7 @@ def test_create_new_topic_and_subtopic_flow():
 
         # Apply review decision with proposed_name and proposed_subtopic_name
         res1 = apply_review_decision(
+            allow_similar_name=True,  # synthetic __Test_ names are intentionally alike
             item_id=item1_id,
             decision="approve",
             proposed_name=test_topic_name,
@@ -122,6 +123,7 @@ def test_create_new_topic_and_subtopic_flow():
 
         # Apply decision: target existing new_topic_id + new proposed_subtopic_name
         res2 = apply_review_decision(
+            allow_similar_name=True,  # synthetic __Test_ names are intentionally alike
             item_id=item2_id,
             decision="approve",
             target_topic_id=new_topic_id,

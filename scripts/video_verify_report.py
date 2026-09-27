@@ -207,6 +207,10 @@ def section(a):
             f'<td><ul class="ev">{ev or "<li>—</li>"}</ul></td><td>{e(match)}<br><small>{e(p.get("method") or p.get("status") or "")}'
             f'{" · %.2f" % p["score"] if p.get("score") is not None else ""}</small> {flag}</td></tr>')
 
+    questions = "".join(
+        f'<tr><td>{ts_link(yid, p["start"])} – {ts_link(yid, p["end"])}</td><td>{(p["end"] - p["start"]) / 60:.1f} min</td>'
+        f'<td>{e(p.get("title") or p["summary"])}</td><td>{e(", ".join(p["question_types"]))}</td><td>{e(p.get("_match_label", ""))}</td></tr>'
+        for p in a["pieces"] if p["type"] == "practice_questions")
     props = "".join(f'<li><b>{"new subtopic" if p.get("parent_topic_id") else "NEW TOPIC"}</b>: {e(p["topic_name"])} › {e(p["subtopic_name"])} '
                     f'<small>({p["duration"] // 60} min, textbook support {p["book_support"]:.2f}, nearest existing: '
                     f'{e((p.get("nearest_existing") or {}).get("name"))} {((p.get("nearest_existing") or {}).get("similarity") or 0):.2f})</small></li>'
@@ -221,7 +225,7 @@ def section(a):
     <div class="kpis">
       <div class="kpi"><b>{ag["merged"]:.0%}</b><span>topic agreement (merge-aware)</span><small>raw {ag["raw"]:.0%} · {ag["samples"]} samples @30 s</small></div>
       <div class="kpi"><b>{n_match}/{len(tc)}</b><span>Path 2 topic rows matched (overlap ≥ 50%)</span><small>median start Δ {med(starts)} · end Δ {med(ends)}</small></div>
-      <div class="kpi"><b>{st["needs_check"]}</b><span>pieces needing a check</span><small>{st["rechecked"]} re-read after failed quotes · {st["pieces"]} pieces</small></div>
+      <div class="kpi"><b>{st["needs_check"]}</b><span>pieces needing a check</span><small>{st["rechecked"]} re-read after failed quotes · {st["pieces"]} units from {st.get("parts", st["pieces"])} parts</small></div>
       <div class="kpi"><b>{tokens:,}</b><span>LLM tokens</span><small>{e(st["model"])} · {st["seconds"]} s</small></div>
     </div>
   </div>
@@ -236,6 +240,8 @@ def section(a):
   <table><tr><th>Path 2 segment</th><th>Time</th><th>New segments covering it</th><th>Time covered</th><th>Label sim.</th></tr>{"".join(sub_rows)}</table>
   <h3>Where they disagree <small>stretches ≥ 1 min — play them to see who is right</small></h3>
   <table><tr><th>Time</th><th>Length</th><th>Path 2 says</th><th>New pipeline says</th></tr>{stretch_rows or "<tr><td colspan=4>none</td></tr>"}</table>
+  <h3>Solved questions found <small>each is its own unit with its own timestamps</small></h3>
+  <table><tr><th>Time</th><th>Length</th><th>Question</th><th>Kind</th><th>Filed under</th></tr>{questions or "<tr><td colspan=5>none</td></tr>"}</table>
   <h3>Discovered</h3><ul class="props">{props or "<li>nothing new</li>"}</ul>
   <details><summary><h3 style="display:inline">Every piece with its verbatim evidence ({len(a["pieces"])})</h3></summary>
   <table class="pieces"><tr><th>Time</th><th>Type</th><th>LLM summary / concepts</th><th>Quotes from the transcript (✓ = found in the captions)</th><th>Matched to</th></tr>{"".join(piece_rows)}</table>
