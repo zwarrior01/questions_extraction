@@ -37,7 +37,14 @@ async def enqueue(payload: EnqueueRequest):
 
 @router.get("/jobs")
 async def list_jobs(chapter_id: Optional[str] = Query(None)):
-    return {"status": "success", "jobs": jobs.list_jobs(chapter_id)}
+    listed = jobs.list_jobs(chapter_id)
+    for j in listed:
+        if j.get("status") == "done":  # staged earlier: show what the reviewer has done with it since
+            try:
+                j["review"] = jobs.existing_state(j["url"], j["chapter_id"])
+            except Exception:
+                pass
+    return {"status": "success", "jobs": listed}
 
 
 @router.post("/jobs/{job_id}/retry")

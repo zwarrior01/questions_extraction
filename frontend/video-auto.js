@@ -9,7 +9,7 @@
         queued: ['#94A3B8', 'Queued'], running: ['#6366F1', 'Running'], done: ['#10B981', 'Ready for review'],
         failed: ['#EF4444', 'Failed'], skipped: ['#F59E0B', 'Skipped'], interrupted: ['#F59E0B', 'Interrupted'],
     };
-    const STAGE = { checking: 'Checking', fetched: 'Captions fetched', describe: 'Reading lecture', staging: 'Staging', 'ready for review': 'Done' };
+    const STAGE = { checking: 'Checking', fetched: 'Captions fetched', describe: 'Reading lecture', boundaries: 'Refining topic boundaries', staging: 'Staging', 'ready for review': 'Done' };
 
     function toast(msg, kind) {
         if (typeof showToast === 'function') showToast(msg, kind || 'info'); else alert(msg);
@@ -18,7 +18,15 @@
     function chapterId() { return $('yt-chapter-sel')?.value || ''; }
 
     function jobHTML(j) {
-        const [color, label] = STATUS[j.status] || ['#94A3B8', j.status];
+        let [color, label] = STATUS[j.status] || ['#94A3B8', j.status];
+        const rv = j.review;
+        let reviewLine = '';
+        if (j.status === 'done' && rv) {
+            const accepted = (rv.approved || 0) + (rv.merged || 0);
+            if (!rv.pending && accepted) [color, label] = ['#0EA5E9', 'Reviewed · saved'];
+            else if (!rv.pending && rv.rejected) [color, label] = ['#94A3B8', 'Reviewed · all rejected'];
+            reviewLine = `<div style="font-size:11px;margin-top:4px;">Review: <b>${rv.pending || 0}</b> pending · <b>${accepted}</b> approved · ${rv.rejected || 0} rejected · <b>${rv.segments || 0}</b> segment(s) saved to the database</div>`;
+        }
         const pct = Math.round((j.progress || 0) * 100);
         const st = j.stats || {};
         const tokens = st.llm_tokens ? Object.values(st.llm_tokens).reduce((a, b) => a + b, 0) : 0;
@@ -35,7 +43,7 @@
             </div>${bar}
             ${j.error ? `<div style="font-size:11px;color:#EF4444;margin-top:4px;">${esc(j.error)}</div>` : ''}
             ${j.status === 'done' && (st.undescribed_minutes || 0) > 0 ? `<div style="font-size:11px;color:#F59E0B;margin-top:4px;">⚠ ${st.undescribed_minutes} min could not be read by the model and are missing from the result. Resolve this video's review items, then queue it again with “Reprocess” (finished parts are reused).</div>` : ''}
-            ${j.status === 'done' ? `<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${j.staged_count || 0} item(s) staged · ${st.rows || 0} topic rows · ${st.pieces || 0} pieces · ${tokens.toLocaleString()} tokens · ${Math.round((st.seconds || 0) / 60)} min</div><div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${rows}</div>${props}` : ''}
+            ${j.status === 'done' ? `<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${j.staged_count || 0} item(s) staged · ${st.rows || 0} topic rows · ${st.pieces || 0} pieces · ${tokens.toLocaleString()} tokens · ${Math.round((st.seconds || 0) / 60)} min</div><div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${rows}</div>${props}${reviewLine}` : ''}
         </div>`;
     }
 

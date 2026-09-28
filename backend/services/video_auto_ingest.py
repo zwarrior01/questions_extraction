@@ -22,6 +22,9 @@ Stages (LLM tokens only where marked):
   5. DISCOVER  [LLM, one call]  NEW pieces grouped and named as a new subtopic of an existing topic or a
                       new topic (subtopic = topic name when there is no finer split); names that
                       duplicate the taxonomy (embedding) are mapped to the existing entity
+  5b. BOUNDARIES [Jev, one small call per topic change]  each place where the topic changes (or teaching starts
+                      or stops next to an off-topic stretch) is moved from Muse's ~30 s marker onto the caption line
+                      where the teacher actually switches; topics are never changed (VIDEO_BOUNDARY_REFINE=off disables)
   6. CONSOLIDATE (code) + one LLM call for summaries: one row per topic per video, every time range
                       with its role (main / preview / practice / revision / continued), sub-segments
   7. STAGE     rows -> review queue (subtopic_match_candidates, kind 'agent_ingest')
@@ -49,6 +52,9 @@ ACCEPT_MARGIN = 0.05      # ... and its lead over the second candidate
 DUPLICATE_NAME_SIM = 0.86  # a discovered name this close to an existing subtopic IS that subtopic
 BOOK_SUPPORT_SIM = 0.45   # a piece this close to a textbook chunk is "in the textbook"
 FLIP_MAX_SEC = 240        # an A-B-A flip this short (and unsure) is smoothed back to A
+BOUNDARY_REFINE = os.getenv("VIDEO_BOUNDARY_REFINE", "jev").strip().lower()  # "jev" | "off"
+BOUNDARY_SPAN_SEC = 45    # caption lines this far either side of Muse's boundary are the candidates (its error was <= ~35 s)
+BOUNDARY_WORKERS = 4
 
 PIECE_TYPES = {"concept", "practice_questions", "doubt", "revision", "offtopic"}
 
@@ -697,6 +703,77 @@ def discover(pieces: List[Dict[str, Any]], P: np.ndarray, idx: Dict[str, Any], l
 
 
 # ---------------------------------------------------------------------------
+# 5b. topic boundaries (Jev)
+# ---------------------------------------------------------------------------
+
+BOUNDARY_QUESTION = ("In `transcript_lines` (a Hindi/Hinglish lecture), at which line does the teacher stop `before` "
+                     "and begin `after`?")
+
+
+def _side(p: Dict[str, Any], idx: Dict[str, Any]) -> Tuple[Optional[str], Dict[str, str]]:
+    """(topic key or None when not teaching, what the boundary question is told about this side)."""
+    ent = _entity(p, idx) if p["type"] != "offtopic" else None
+    if not ent:
+        return None, {"topic": "not teaching (intro, break, chat, other subject)", "what_happens": p.get("summary") or ""}
+    label = ent[1] if ent[3] == ent[1] else f"{ent[1]} > {ent[3]}"
+    return ent[0], {"topic": label, "what_happens": p.get("summary") or ""}
+
+
+def refine_boundaries(pieces: List[Dict[str, Any]], snippets: List[Dict[str, Any]], idx: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Moves each topic boundary from Muse's ~30 s marker onto the caption line where the teacher actually switches
+    ("अब बढ़ते हैं ... की तरफ"). Only where the topic changes, or teaching starts/stops next to an off-topic stretch;
+    only within +/- BOUNDARY_SPAN_SEC; Muse's topic decisions are never changed. Measured on a 2 h lecture: Muse's
+    boundaries were 3-35 s off and Jev picked the spoken transition line at all 10 of them, including the ones it
+    gave low confidence, so there is no confidence gate. Any failure keeps Muse's boundary.
+    """
+    from backend.services import jev_client
+    stats: Dict[str, Any] = {"considered": 0, "moved": 0, "errors": 0}
+    if BOUNDARY_REFINE == "off":
+        return {**stats, "skipped": "VIDEO_BOUNDARY_REFINE=off"}
+    if not jev_client.jev_available():
+        return {**stats, "skipped": "no JEV_API_KEY"}
+    from typesafe_sdk import Choice
+
+    seq = sorted((p for p in pieces if not p.get("undescribed")), key=lambda p: p["start"])
+    jobs = []
+    for a, b in zip(seq, seq[1:]):
+        (ka, sa), (kb, sb) = _side(a, idx), _side(b, idx)
+        if ka == kb or abs(b["start"] - a["end"]) > 5:  # same topic, both off-topic, or not adjacent
+            continue
+        t = b["start"]
+        lines = [s for s in snippets if t - BOUNDARY_SPAN_SEC <= float(s.get("start") or 0) < t + BOUNDARY_SPAN_SEC][:120]
+        if len(lines) < 3:
+            continue
+        state = {"before": sa, "after": sb,
+                 "transcript_lines": "\n".join(f"L{i:03d}| [{hms(float(s['start']))}] {s.get('text') or ''}" for i, s in enumerate(lines))}
+        jobs.append((a, b, t, lines, state))
+    stats["considered"] = len(jobs)
+
+    def decide(job):
+        _, _, _, lines, state = job
+        q = {"start": Choice(instructions=BOUNDARY_QUESTION, criteria={f"L{i:03d}": None for i in range(len(lines))})}
+        return jev_client.ask(state, q, action="Video Auto-Ingest (boundary)")["start"]
+
+    with ThreadPoolExecutor(max_workers=BOUNDARY_WORKERS) as ex:
+        futures = [ex.submit(decide, j) for j in jobs]
+    for (a, b, t, lines, _), fut in zip(jobs, futures):
+        try:
+            ans = fut.result()
+            new_t = int(float(lines[int(ans.choice[1:])]["start"]))
+        except Exception as e:
+            stats["errors"] += 1
+            stats["last_error"] = str(e)[:200]
+            continue
+        # checked against the current times: a neighbouring boundary may already have moved
+        if new_t != t and a["start"] < new_t < b["end"] and b["start"] == t:
+            a["end"] = b["start"] = new_t
+            b["boundary"] = {"muse": t, "jev": new_t, "confidence": round(float(ans.confidence), 3)}
+            stats["moved"] += 1
+    return stats
+
+
+# ---------------------------------------------------------------------------
 # 6. consolidate into rows
 # ---------------------------------------------------------------------------
 
@@ -868,6 +945,9 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
     accepted_by_embedding = sum(1 for p in pieces if p.get("method") == "embedding")
     adjudicate(pieces, idx, llm, P)
     proposals = discover(pieces, P, idx, llm)
+    if progress:
+        progress("boundaries", 0.95)
+    boundaries = refine_boundaries(pieces, snippets, idx)
     rows = consolidate(pieces, idx, video_end)
     summarize_rows(rows, llm)
     if progress:
@@ -889,6 +969,7 @@ def run_video(youtube_url: str, chapter_id: str, model: Optional[str] = None,
             "out_of_scope": sum(1 for p in pieces if p.get("status") == "out_of_scope"),
             "rows": len(rows), "proposals": len(proposals),
             "rechecked": sum(1 for p in pieces if p.get("rechecked")),
+            "boundaries": boundaries,
             "needs_check": sum(1 for p in pieces if p.get("needs_check")),
             "undescribed_minutes": round(sum(p["end"] - p["start"] for p in parts if p.get("undescribed")) / 60, 1),
             "transcript_chars": sum(len(w["text"]) for w in windows),
@@ -937,8 +1018,10 @@ def stage_result(result: Dict[str, Any], title: Optional[str] = None) -> Dict[st
         for label, segs in by_label.items():
             matches.append({**base, "topic_label": f"{r['topic_name']} > {label}",
                             "start_timestamp": segs[0]["start_timestamp"], "end_timestamp": segs[-1]["end_timestamp"],
-                            "segments": clean(segs), "proposed_action": "new_subtopic_candidate",
-                            "new_topic_suggestion": {"suggested_subtopic_name": label,
+                            "segments": clean(segs),
+                            # marked in the payload: the table's proposed_action CHECK constraint only allows the
+                            # older values (create_new / merge_existing / new_topic_candidate / null)
+                            "new_topic_suggestion": {"kind": "new_subtopic", "suggested_subtopic_name": label,
                                                      "rationale": r.get("concept_summary", "")}})
     return stage_for_review(result["youtube_url"], result["chapter_id"], {"total_video_duration": hms(result["duration_sec"])},
                             matches, title=title)

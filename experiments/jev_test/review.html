@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jev Timestamp Review</title>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--text:#1c1c1a;--dim:#6d6d66;--line:#e1e1da;--accent:#2563eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--chip:#efefe9;--play:#dc2626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151514;--card:#1e1e1c;--text:#ecece7;--dim:#9b9b93;--line:#33332e;--accent:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--chip:#2b2b27;--play:#f87171}}
+:root[data-theme="dark"]{--bg:#151514;--card:#1e1e1c;--text:#ecece7;--dim:#9b9b93;--line:#33332e;--accent:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--chip:#2b2b27;--play:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:16px}
+h1{font-size:19px;margin:0}
+h2{font-size:15px;margin:0 0 8px}
+.dim{color:var(--dim)} .small{font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media (max-width:1000px){.top{grid-template-columns:1fr}}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.player iframe,.player>div{position:absolute;inset:0;width:100%;height:100%}
+.transport{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+button{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)} button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.clock{font:600 18px/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;margin-left:auto}
+.caption{margin-top:8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--chip);border-radius:4px;min-height:2.9em}
+select,input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.lab-controls .full{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.lab-controls select{width:100%;min-width:0}
+.top>section{min-width:0}
+.gt-table{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);font-weight:600;font-size:12px;color:var(--dim)}
+.gt-table input.t{width:78px;font-variant-numeric:tabular-nums} .gt-table select{max-width:190px}
+tr.bad td{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.lanes{margin-top:14px}
+.lane{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:8px;margin:3px 0}
+.lane-label{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane-label b{font-weight:600}
+.track{position:relative;height:22px;background:var(--chip);border-radius:4px;overflow:hidden;cursor:pointer}
+.bar{position:absolute;top:0;bottom:0;border-right:1px solid var(--card);opacity:.9}
+.bar.new{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.35) 4px 8px)}
+.head{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--play);pointer-events:none;z-index:2}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:var(--text);opacity:.55;pointer-events:none}
+.axis{position:relative;height:16px;margin-left:198px;font-size:11px;color:var(--dim)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+a.ts{color:var(--accent);text-decoration:none;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+a.ts:hover{text-decoration:underline}
+tr.now td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.badge{display:inline-block;background:var(--chip);border-radius:4px;padding:0 5px;font-size:12px;margin:1px 2px 1px 0}
+.badge.jev{color:var(--accent)} .badge.muse{color:var(--warn)} .badge.emb{color:var(--ok)}
+.units{max-height:520px;overflow:auto}
+.scores table td,.scores table th{font-size:12px}
+.note{font-size:12px;color:var(--dim);margin-top:6px}
+.row-flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+  <div class="row-flex">
+    <h1>Jev experiment: timestamp review</h1>
+    <span class="dim small" id="vid"></span>
+    <label class="small" style="margin-left:auto"><input type="checkbox" id="showRuns" checked> Show pipeline results</label>
+  </div>
+  <p class="dim small" style="margin:4px 0 0">Click any bar, timestamp or the timeline to jump the video there. Label what the teacher is actually teaching; hide the pipeline results while labelling if you want an unbiased answer key.</p>
+
+  <div class="top">
+    <section class="card">
+      <div class="player"><div id="player"></div></div>
+      <div class="transport">
+        <button data-skip="-30">−30 s</button><button data-skip="-5">−5 s</button>
+        <button id="playPause">Play / Pause</button>
+        <button data-skip="5">+5 s</button><button data-skip="30">+30 s</button>
+        <span class="clock" id="clock">0:00:00</span>
+      </div>
+      <div class="caption" id="caption"><span class="dim">Captions follow the video…</span></div>
+      <div class="note">Keys (click outside the video first): <b>k</b> play/pause · <b>j</b>/<b>l</b> −5/+5 s · <b>[</b> start stretch at current time · <b>]</b> end stretch</div>
+    </section>
+
+    <section class="card">
+      <h2>Your ground truth <span class="dim small" id="gtCount"></span></h2>
+      <div class="lab-controls">
+        <select id="curTopic" aria-label="Topic"></select>
+        <select id="curSub" aria-label="Subtopic"></select>
+        <div class="full">
+          <button class="primary" id="startHere">[ Start stretch here</button>
+          <button id="endHere">] End stretch here</button>
+          <button id="sortRows">Sort</button>
+          <button class="primary" id="save" style="margin-left:auto">Save to CSV</button>
+          <button id="scoreBtn">Score now</button>
+        </div>
+      </div>
+      <div class="gt-table"><table><thead><tr><th>Start</th><th>End</th><th>Topic</th><th>Subtopic</th><th>Notes</th><th></th></tr></thead><tbody id="gtBody"></tbody></table></div>
+      <div class="note" id="saveMsg">Rows with an empty end get the next row's start (or the video end) on save. Unlabelled time counts as off-topic.</div>
+    </section>
+  </div>
+
+  <section class="card lanes">
+    <div class="row-flex"><h2 style="margin:0">Whole video</h2><span class="dim small">Hatched = a subtopic the pipeline proposed as new · black ticks on J3 = boundaries Jev moved</span></div>
+    <div id="lanesAll"></div><div class="axis" id="axisAll"></div>
+    <div class="row-flex" style="margin-top:12px"><h2 style="margin:0">Zoom: 10 minutes around the playhead</h2></div>
+    <div id="lanesZoom"></div><div class="axis" id="axisZoom"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <div class="row-flex"><h2 style="margin:0">Units and decisions</h2><div class="tabs" id="tabs" style="margin:0 0 0 12px"></div>
+      <label class="small" style="margin-left:auto"><input type="checkbox" id="follow" checked> Follow playhead</label></div>
+    <div class="units"><table><thead><tr><th>Time</th><th>Final topic › subtopic</th><th>Decided by</th><th>What the teacher does (Muse summary) · verified quote</th><th>Top embedding candidates</th></tr></thead><tbody id="unitBody"></tbody></table></div>
+  </section>
+
+  <section class="card scores" style="margin-top:14px" id="scoreBox" hidden>
+    <h2>Scores against your ground truth</h2><div id="scoreOut"></div>
+  </section>
+</main>
+
+<script>
+const PALETTE = ["#6366F1","#10B981","#F59E0B","#EF4444","#06B6D4","#A855F7","#84CC16","#EC4899","#14B8A6","#F97316","#3B82F6"];
+const RUNS = ["B","B2","J1","J2","J3"];
+let D = null, player = null, now = 0, activeRun = "B", gt = [];
+
+const fmt = s => { s = Math.max(0, Math.round(s||0)); return `${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; };
+const parse = v => { v = String(v||"").trim(); if (!v) return null; if (/^\d+(\.\d+)?$/.test(v)) return Math.round(+v);
+  const p = v.split(":").map(Number); if (p.some(isNaN)) return null; return p.length === 3 ? p[0]*3600+p[1]*60+p[2] : p[0]*60+p[1]; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const canon = t => { const n = String(t||"").trim().toLowerCase(); if (!n || n === "offtopic") return null; return (D.merge[n] || n); };
+let colorOf = () => "#94A3B8";
+
+function seek(t){ if (player && player.seekTo) { player.seekTo(Math.max(0,t), true); } now = t; tick(true); }
+
+// ---------------- data ----------------
+async function init(){
+  D = await (await fetch("/api/data")).json();
+  document.getElementById("vid").textContent = `video ${D.video_id} · ${fmt(D.duration)}`;
+  const topics = [...new Set(D.taxonomy.map(x => x.topic))];
+  const canonTopics = [...new Set(topics.map(canon))];
+  const cmap = Object.fromEntries(canonTopics.map((t,i) => [t, PALETTE[i % PALETTE.length]]));
+  colorOf = t => cmap[canon(t)] || "#94A3B8";
+  document.getElementById("legend").innerHTML = canonTopics.map(t => `<span><i style="background:${cmap[t]}"></i>${esc(topics.filter(x=>canon(x)===t).join(" = "))}</span>`).join("")
+    + `<span><i style="background:#94A3B8"></i>new topic proposed by the pipeline</span>`;
+  const tSel = document.getElementById("curTopic");
+  tSel.innerHTML = topics.map(t => `<option>${esc(t)}</option>`).join("") + `<option value="offtopic">offtopic</option>`;
+  tSel.onchange = fillSubs; fillSubs();
+  gt = (D.gt || []).map(r => ({...r}));
+  try { const draft = JSON.parse(localStorage.getItem("jevgt_"+D.video_id) || "null"); if (draft && draft.length && draft.length >= gt.length) gt = draft; } catch(e) {}
+  document.getElementById("tabs").innerHTML = RUNS.map(r => `<button data-run="${r}" class="${r===activeRun?"on":""}" title="${esc(D.runs[r].label)}">${r}</button>`).join("");
+  document.getElementById("tabs").onclick = e => { const r = e.target.dataset.run; if (!r) return; activeRun = r;
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.run === r)); renderUnits(); };
+  renderGT(); renderAll(); renderUnits(); loadYT();
+}
+function fillSubs(){
+  const t = document.getElementById("curTopic").value;
+  document.getElementById("curSub").innerHTML = `<option value="">(no subtopic)</option>` +
+    D.taxonomy.filter(x => x.topic === t).map(x => `<option>${esc(x.subtopic)}</option>`).join("");
+}
+
+// ---------------- YouTube ----------------
+function loadYT(){ const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("player", {videoId: D.video_id, playerVars: {rel: 0, modestbranding: 1}, events: {onReady: () => setInterval(poll, 250)}});
+};
+function poll(){ if (!player || !player.getCurrentTime) return; const t = player.getCurrentTime(); if (Math.abs(t - now) > 0.2) { now = t; tick(); } }
+
+// ---------------- lanes ----------------
+function laneData(){
+  const lanes = [{key:"GT", label:"<b>Your ground truth</b>", segs: gtSegs()}];
+  if (document.getElementById("showRuns").checked)
+    for (const r of RUNS) lanes.push({key:r, label:`<b>${r}</b> <span class="dim">${esc(D.runs[r].label)}</span>`, segs: D.runs[r].segments});
+  return lanes;
+}
+function gtSegs(){
+  const rows = [...gt].map(r => ({...r, s: parse(r.start), e: parse(r.end)})).filter(r => r.s != null).sort((a,b) => a.s - b.s);
+  return rows.map((r,i) => ({topic: r.topic, subtopic: r.subtopic, start: r.s, end: r.e ?? (rows[i+1] ? rows[i+1].s : Math.max(r.s, now)), role:"", new:false}))
+             .filter(r => canon(r.topic));
+}
+function renderLanes(id, axisId, t0, t1){
+  const span = Math.max(1, t1 - t0);
+  const html = laneData().map(l => {
+    const bars = l.segs.filter(s => s.end > t0 && s.start < t1).map(s => {
+      const a = Math.max(s.start, t0), b = Math.min(s.end, t1);
+      const known = D.taxonomy.some(x => canon(x.topic) === canon(s.topic));
+      return `<div class="bar ${s.new?"new":""}" style="left:${(a-t0)/span*100}%;width:${Math.max(.15,(b-a)/span*100)}%;background:${known?colorOf(s.topic):"#94A3B8"}"
+        title="${esc(s.topic)}${s.subtopic?" › "+esc(s.subtopic):""}\n${fmt(s.start)}–${fmt(s.end)} ${esc(s.role||"")}" data-t="${s.start}"></div>`; }).join("");
+    const ticks = l.key === "J3" ? D.boundaries.filter(m => m.applied && m.proposed >= t0 && m.proposed <= t1)
+      .map(m => `<div class="tick" style="left:${(m.proposed-t0)/span*100}%" title="moved ${fmt(m.old)} → ${fmt(m.proposed)} (conf ${m.confidence})"></div>`).join("") : "";
+    const head = now >= t0 && now <= t1 ? `<div class="head" style="left:${(now-t0)/span*100}%"></div>` : "";
+    return `<div class="lane"><div class="lane-label">${l.label}</div><div class="track" data-t0="${t0}" data-span="${span}">${bars}${ticks}${head}</div></div>`;
+  }).join("");
+  document.getElementById(id).innerHTML = html;
+  const step = span > 3600 ? 900 : 60, first = Math.ceil(t0/step)*step;
+  let ax = ""; for (let t = first; t <= t1; t += step) ax += `<span style="left:${(t-t0)/span*100}%">${fmt(t)}</span>`;
+  document.getElementById(axisId).innerHTML = ax;
+}
+function renderAll(){
+  renderLanes("lanesAll", "axisAll", 0, D.duration);
+  const z0 = Math.max(0, Math.min(now - 300, D.duration - 600));
+  renderLanes("lanesZoom", "axisZoom", z0, Math.min(D.duration, z0 + 600));
+}
+document.addEventListener("click", e => {
+  const bar = e.target.closest(".bar"); if (bar) { seek(+bar.dataset.t); return; }
+  const tr = e.target.closest(".track"); if (tr) { const r = tr.getBoundingClientRect(); seek(+tr.dataset.t0 + (e.clientX - r.left) / r.width * +tr.dataset.span); return; }
+  const ts = e.target.closest("a.ts"); if (ts) { e.preventDefault(); seek(+ts.dataset.t); }
+});
+document.getElementById("showRuns").onchange = () => { renderAll(); };
+
+// ---------------- units ----------------
+function who(u){
+  const d = u.decider || "";
+  const cls = d.startsWith("jev") ? "jev" : d.startsWith("muse") ? "muse" : d.startsWith("embedding") ? "emb" : "";
+  return `<span class="badge ${cls}">${esc(d || "—")}</span>` + (u.jev_conf != null ? ` <span class="badge jev">conf ${u.jev_conf.toFixed(2)}</span>` : "")
+       + (u.score != null ? ` <span class="badge">emb ${(+u.score).toFixed(2)}</span>` : "")
+       + (u.boundary_moved_from != null ? ` <span class="badge jev">start moved from ${fmt(u.boundary_moved_from)}</span>` : "");
+}
+function renderUnits(){
+  const us = D.runs[activeRun].units;
+  document.getElementById("unitBody").innerHTML = us.map(u => `<tr data-s="${u.start}" data-e="${u.end}">
+    <td><a class="ts" data-t="${u.start}">${fmt(u.start)}</a>–<a class="ts" data-t="${u.end}">${fmt(u.end)}</a></td>
+    <td>${u.final_topic ? `<span style="border-left:4px solid ${colorOf(u.final_topic)};padding-left:5px">${esc(u.final_topic)} › ${esc(u.final_subtopic)}</span>${u.is_new?' <span class="badge">new</span>':""}` : `<span class="dim">${esc(u.type)}</span>`}</td>
+    <td>${who(u)}</td>
+    <td>${esc(u.summary)}${u.quotes.length ? `<div class="dim small">“${esc(u.quotes[0])}”</div>` : ""}</td>
+    <td class="small">${u.candidates.map(c => `${esc(c.label)} <span class="dim">${c.score}</span>`).join("<br>")}</td></tr>`).join("");
+  tick(true);
+}
+
+// ---------------- ground truth editor ----------------
+function persist(){ try { localStorage.setItem("jevgt_"+D.video_id, JSON.stringify(gt)); } catch(e) {} }
+function renderGT(){
+  const topics = [...new Set(D.taxonomy.map(x => x.topic)), "offtopic"];
+  const sorted = gt.map((r,i) => ({r,i}));
+  document.getElementById("gtBody").innerHTML = sorted.map(({r,i}) => {
+    const s = parse(r.start), e = parse(r.end), bad = s == null || (r.end && (e == null || e <= s));
+    const subs = D.taxonomy.filter(x => x.topic === r.topic);
+    return `<tr class="${bad?"bad":""}" data-i="${i}">
+      <td><input class="t" data-f="start" value="${esc(r.start)}"> <a class="ts" data-t="${s ?? 0}" title="play from here">▶</a></td>
+      <td><input class="t" data-f="end" value="${esc(r.end)}" placeholder="auto"></td>
+      <td><select data-f="topic">${topics.map(t => `<option ${t===r.topic?"selected":""}>${esc(t)}</option>`).join("")}</select></td>
+      <td><select data-f="subtopic"><option value="">—</option>${subs.map(x => `<option ${x.subtopic===r.subtopic?"selected":""}>${esc(x.subtopic)}</option>`).join("")}</select></td>
+      <td><input data-f="notes" value="${esc(r.notes)}" style="width:110px"></td>
+      <td><button data-del="${i}" title="delete row">✕</button></td></tr>`; }).join("");
+  document.getElementById("gtCount").textContent = `${gt.length} row${gt.length===1?"":"s"}`;
+  persist();
+}
+document.getElementById("gtBody").addEventListener("change", e => {
+  const tr = e.target.closest("tr"); if (!tr) return; const r = gt[+tr.dataset.i]; r[e.target.dataset.f] = e.target.value.trim();
+  if (e.target.dataset.f === "topic") r.subtopic = ""; renderGT(); renderAll();
+});
+document.getElementById("gtBody").addEventListener("click", e => { if (e.target.dataset.del != null) { gt.splice(+e.target.dataset.del, 1); renderGT(); renderAll(); } });
+function startStretch(){
+  const open = [...gt].reverse().find(r => !r.end && parse(r.start) != null && parse(r.start) < now);
+  if (open) open.end = fmt(now);
+  gt.push({topic: document.getElementById("curTopic").value, subtopic: document.getElementById("curSub").value, start: fmt(now), end: "", notes: ""});
+  renderGT(); renderAll();
+}
+function endStretch(){ const open = [...gt].reverse().find(r => !r.end); if (open) { open.end = fmt(now); renderGT(); renderAll(); } }
+document.getElementById("startHere").onclick = startStretch;
+document.getElementById("endHere").onclick = endStretch;
+document.getElementById("sortRows").onclick = () => { gt.sort((a,b) => (parse(a.start)??0) - (parse(b.start)??0)); renderGT(); };
+document.getElementById("save").onclick = async () => {
+  gt.sort((a,b) => (parse(a.start)??0) - (parse(b.start)??0));
+  gt.forEach((r,i) => { if (!r.end) r.end = fmt(i+1 < gt.length ? parse(gt[i+1].start) : D.duration); });
+  const bad = gt.filter(r => parse(r.start) == null || parse(r.end) == null || parse(r.end) <= parse(r.start));
+  renderGT(); renderAll();
+  if (bad.length) { document.getElementById("saveMsg").textContent = `Fix ${bad.length} highlighted row(s) first (end must be after start).`; return; }
+  const res = await (await fetch("/api/gt", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({rows: gt})})).json();
+  document.getElementById("saveMsg").textContent = `Saved ${res.saved} rows to ${res.path}`;
+};
+document.getElementById("scoreBtn").onclick = async () => {
+  const box = document.getElementById("scoreBox"); box.hidden = false;
+  document.getElementById("scoreOut").textContent = "Scoring…";
+  const res = await (await fetch("/api/score", {method:"POST", headers:{"Content-Type":"application/json"}, body:"{}"})).json();
+  if (!res.ground_truth) { document.getElementById("scoreOut").textContent = "Save at least one ground-truth row first."; return; }
+  const pct = v => v == null ? "—" : (v*100).toFixed(1) + "%";
+  document.getElementById("scoreOut").innerHTML = ["merge_aware","raw"].map(mode => `<h3 class="small">${mode.replace("_","-")} topic names</h3>
+    <table><thead><tr><th>Run</th><th>Topic acc. (taught)</th><th>As staged</th><th>Coverage</th><th>Subtopic acc.</th><th>Unit acc.</th><th>Matched/GT segs</th><th>Missing</th><th>Wrong</th><th>Start err (s)</th><th>End err (s)</th><th>Jev confidence vs correct</th></tr></thead><tbody>` +
+    Object.entries(res.scores[mode]).map(([r,m]) => `<tr><td><b>${r}</b></td><td>${pct(m.topic_accuracy_taught_seconds)}</td><td>${pct(m.topic_accuracy_as_staged_main_range_only)}</td>
+      <td>${pct(m.coverage_of_taught_seconds)}</td><td>${pct(m.subtopic_accuracy_where_labelled)}</td><td>${pct(m.unit_accuracy)}</td><td>${m.matched_segments_iou50}/${m.gt_segments}</td>
+      <td>${m.missing_segments}</td><td>${m.wrong_segments}</td><td>${m.start_error_sec_median ?? "—"}</td><td>${m.end_error_sec_median ?? "—"}</td>
+      <td class="small">${Object.entries(m.jev_calibration||{}).map(([k,v]) => `${k}: ${v}`).join("<br>") || "—"}</td></tr>`).join("") + `</tbody></table>`).join("")
+    + `<p class="note">Also written to report.md (SCORES block) and out/scores.json.</p>`;
+};
+
+// ---------------- playhead ----------------
+let lastRender = -99, lastCap = -1;
+function tick(force){
+  document.getElementById("clock").textContent = fmt(now);
+  let lo = 0, hi = D.captions.length - 1, k = -1;
+  while (lo <= hi) { const m = (lo+hi) >> 1; if (D.captions[m][0] <= now) { k = m; lo = m + 1; } else hi = m - 1; }
+  if (k !== lastCap) { lastCap = k; const c = D.captions.slice(Math.max(0,k-1), k+2);
+    document.getElementById("caption").innerHTML = c.map((x,i) => `<div class="${x===D.captions[k]?"":"dim"}"><a class="ts" data-t="${x[0]}">${fmt(x[0])}</a> ${esc(x[1])}</div>`).join(""); }
+  if (force || Math.abs(now - lastRender) >= 1) { lastRender = now; renderAll(); }
+  const rows = document.querySelectorAll("#unitBody tr"); let cur = null;
+  rows.forEach(r => { const on = +r.dataset.s <= now && now < +r.dataset.e; r.classList.toggle("now", on); if (on) cur = r; });
+  if (cur && document.getElementById("follow").checked && force !== "noscroll") {
+    const box = cur.closest(".units"), top = cur.offsetTop - box.clientHeight / 3;
+    if (Math.abs(box.scrollTop - top) > box.clientHeight / 3) box.scrollTop = top;
+  }
+}
+
+// ---------------- keys ----------------
+document.getElementById("playPause").onclick = () => { if (!player) return; player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); };
+document.querySelectorAll("[data-skip]").forEach(b => b.onclick = () => seek(now + +b.dataset.skip));
+document.addEventListener("keydown", e => {
+  if (["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (e.key === "k") document.getElementById("playPause").click();
+  else if (e.key === "j") seek(now - 5); else if (e.key === "l") seek(now + 5);
+  else if (e.key === "[") startStretch(); else if (e.key === "]") endStretch();
+});
+init();
+</script>
+</body>
+</html>

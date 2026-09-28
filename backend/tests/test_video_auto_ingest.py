@@ -195,7 +195,8 @@ def test_staging_splits_new_subtopics_into_their_own_review_items():
         matches = vai.stage_result(result)
     assert len(matches) == 2
     assert matches[0]["segments"][0]["subtopic_id"] == "sA1" and len(matches[0]["segments"]) == 1
-    assert matches[1]["proposed_action"] == "new_subtopic_candidate"
+    assert matches[1].get("proposed_action") is None               # not allowed by the table's CHECK constraint
+    assert matches[1]["new_topic_suggestion"]["kind"] == "new_subtopic"
     assert matches[1]["new_topic_suggestion"]["suggested_subtopic_name"] == "Pseudo force"
     assert matches[1]["matched_topic_id"] == "TA"
 
@@ -246,3 +247,102 @@ def test_topic_without_subtopics_is_matchable_under_its_own_name():
         q.in_.return_value.execute.return_value = type("R", (), {"data": []})()  # no subtopics
         idx = vai.load_chapter_index("ch")
     assert idx["subs"][0]["name"] == "Dynamics" and idx["subs"][0]["id"] is None and idx["subs"][0]["virtual"]
+
+
+def _fake_jev(calls):
+    """Stands in for jev_client.ask: picks the transcript line that contains 'SWITCH'."""
+    from types import SimpleNamespace
+
+    def ask(state, questions, action="Jev"):
+        calls.append(state)
+        line = next(l for l in state["transcript_lines"].split("\n") if "SWITCH" in l)
+        return {"start": SimpleNamespace(choice=line.split("|")[0], confidence=0.3)}
+    return ask
+
+
+def _snips(switch_at):
+    return [{"start": float(t), "text": "अब बढ़ते हैं SWITCH" if t in switch_at else "बात चल रही है"} for t in range(100, 460, 4)]
+
+
+def test_boundaries_move_to_the_spoken_switch_and_never_change_topics():
+    pieces = [_p(0, 180, 0), _p(180, 360, 2), {**_p(360, 540, 0), "type": "offtopic", "status": "skip"}]
+    calls = []
+    with patch("backend.services.jev_client.jev_available", return_value=True), \
+            patch("backend.services.jev_client.ask", side_effect=_fake_jev(calls)):
+        stats = vai.refine_boundaries(pieces, _snips({168, 372}), _idx())
+    assert stats["considered"] == 2 and stats["moved"] == 2       # topic change + teaching -> off-topic edge
+    assert (pieces[0]["end"], pieces[1]["start"]) == (168, 168)   # low confidence still moves (no gate)
+    assert (pieces[1]["end"], pieces[2]["start"]) == (372, 372)
+    assert [p["sub_idx"] for p in pieces[:2]] == [0, 2]            # decisions untouched
+    assert pieces[1]["boundary"] == {"muse": 180, "jev": 168, "confidence": 0.3}
+    assert calls[0]["before"]["topic"].startswith("Laws of motion") and calls[1]["after"]["topic"].startswith("not teaching")
+
+
+def test_boundaries_skip_same_topic_and_keep_muse_on_failure_or_when_disabled():
+    same = [_p(0, 180, 0), _p(180, 360, 1)]                        # two subtopics of the same topic: not asked
+    with patch("backend.services.jev_client.jev_available", return_value=True), \
+            patch("backend.services.jev_client.ask", side_effect=AssertionError("must not be called")):
+        assert vai.refine_boundaries(same, _snips({168}), _idx())["considered"] == 0
+    pieces = [_p(0, 180, 0), _p(180, 360, 2)]
+    with patch("backend.services.jev_client.jev_available", return_value=True), \
+            patch("backend.services.jev_client.ask", side_effect=RuntimeError("timeout")):
+        stats = vai.refine_boundaries(pieces, _snips({168}), _idx())
+    assert stats["errors"] == 1 and pieces[1]["start"] == 180
+    with patch.object(vai, "BOUNDARY_REFINE", "off"):
+        assert vai.refine_boundaries(pieces, _snips({168}), _idx())["skipped"] == "VIDEO_BOUNDARY_REFINE=off"
+
+
+def _approve_new_subtopic(existing_siblings):
+    """Approves a staged new-subtopic item against a fake Supabase; returns the recorded inserts."""
+    from backend.services import review_queue_service as rq
+    item = {"id": "i1", "status": "pending", "kind": "agent_ingest", "entity_type": "topic", "chapter_id": "ch",
+            "source_video_id": "v1", "start_seconds": 60, "end_seconds": 240, "matched_topic_id": "T1",
+            "matched_subtopic_id": None, "proposed_action": None, "sample_text": "k",
+            "agent_ingest_payload": {"segments": [], "key_concepts_summary": "k",
+                                     "new_topic_suggestion": {"kind": "new_subtopic", "suggested_subtopic_name": "Retardation"}}}
+    inserts = []
+
+    class Q:
+        def __init__(self, name):
+            self.name = name
+
+        def __getattr__(self, _):
+            return lambda *a, **k: self
+
+        def insert(self, row):
+            inserts.append((self.name, row))
+            self.row = {"id": f"new-{self.name}", **row}
+            return self
+
+        def execute(self):
+            if self.name == "subtopic_match_candidates":
+                data = [item]
+            elif "row" in self.__dict__:
+                data = [self.row]
+            else:
+                data = existing_siblings if self.name == "subtopics" else [{"id": "x"}]
+            return type("R", (), {"data": data})()
+
+    client = type("C", (), {"table": lambda self, n: Q(n)})()
+    with patch.object(rq, "get_supabase_client", return_value=client), \
+            patch.object(rq, "_guard_duplicate_name"), patch.object(rq, "_find_conflicting_segment", return_value=None), \
+            patch.object(rq, "_resequence_video_segments"), \
+            patch("backend.services.embedding_service.embed_and_store_single_taxonomy_entity"), \
+            patch("backend.services.embedding_service.embed_texts_openai", return_value=[[0.0]]):
+        rq.apply_review_decision("i1", "approve")
+    return inserts
+
+
+def test_approving_a_new_subtopic_item_creates_it_under_the_matched_topic():
+    """Staged with proposed_action=None and the marker in the payload (the table's CHECK constraint)."""
+    inserts = _approve_new_subtopic([{"id": "S0", "name": "Uniform acceleration"}])
+    assert ("subtopics", {"topic_id": "T1", "name": "Retardation"}) in inserts
+    seg = next(r for n, r in inserts if n == "video_subtopic_segments")
+    assert (seg["topic_id"], seg["subtopic_id"]) == ("T1", "new-subtopics")
+
+
+def test_a_new_subtopic_another_video_already_created_is_reused_not_blocked():
+    inserts = _approve_new_subtopic([{"id": "S9", "name": "retardation "}])
+    assert not [r for n, r in inserts if n == "subtopics"]
+    seg = next(r for n, r in inserts if n == "video_subtopic_segments")
+    assert (seg["topic_id"], seg["subtopic_id"]) == ("T1", "S9")

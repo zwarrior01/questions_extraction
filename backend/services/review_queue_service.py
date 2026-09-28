@@ -465,7 +465,9 @@ def apply_review_decision(
         # Case 1: New subtopic under an existing topic
         # Reviewer provided proposed_subtopic_name (or the auto pipeline flagged new_subtopic_candidate with a
         # suggested name), no proposed_name (or empty), and an existing topic is present
-        if not clean_prop_subtopic and item.get("proposed_action") == "new_subtopic_candidate":
+        flagged_new_subtopic = (item.get("proposed_action") == "new_subtopic_candidate"
+                                or suggestion.get("kind") == "new_subtopic")
+        if not clean_prop_subtopic and flagged_new_subtopic:
             clean_prop_subtopic = (suggestion.get("suggested_subtopic_name") or "").strip()
         is_new_subtopic_only = bool(clean_prop_subtopic) and not bool(clean_prop_name) and bool(existing_topic_id)
 
@@ -478,26 +480,33 @@ def apply_review_decision(
         if is_new_subtopic_only:
             resolved_topic_id = existing_topic_id
             final_subtopic_name = clean_prop_subtopic
-            _guard_duplicate_name(client, None if allow_similar_name else item.get("chapter_id"), final_subtopic_name, "subtopic")
+            # Another video's approval may already have created this exact subtopic under this topic: attach to it
+            # instead of failing the duplicate-name guard forever. Similar-but-different names are still blocked.
+            siblings = client.table("subtopics").select("id,name").eq("topic_id", resolved_topic_id).execute().data or []
+            same = next((s for s in siblings if (s.get("name") or "").strip().lower() == final_subtopic_name.lower()), None)
+            if same:
+                resolved_subtopic_id = same["id"]
+            else:
+                _guard_duplicate_name(client, None if allow_similar_name else item.get("chapter_id"), final_subtopic_name, "subtopic")
 
-            new_subtopic = client.table("subtopics").insert({
-                "topic_id": resolved_topic_id,
-                "name": final_subtopic_name,
-            }).execute().data[0]
-            resolved_subtopic_id = new_subtopic["id"]
+                new_subtopic = client.table("subtopics").insert({
+                    "topic_id": resolved_topic_id,
+                    "name": final_subtopic_name,
+                }).execute().data[0]
+                resolved_subtopic_id = new_subtopic["id"]
 
-            # Embed newly created subtopic immediately
-            try:
-                from backend.services.embedding_service import embed_and_store_single_taxonomy_entity
-                embed_and_store_single_taxonomy_entity(
-                    entity_type="subtopic",
-                    entity_id=resolved_subtopic_id,
-                    name=final_subtopic_name,
-                    chapter_id=item["chapter_id"],
-                    parent_topic_id=resolved_topic_id,
-                )
-            except Exception as emb_err:
-                print(f"[Review Queue Embed Warning] Failed to embed new subtopic {resolved_subtopic_id}: {emb_err}")
+                # Embed newly created subtopic immediately
+                try:
+                    from backend.services.embedding_service import embed_and_store_single_taxonomy_entity
+                    embed_and_store_single_taxonomy_entity(
+                        entity_type="subtopic",
+                        entity_id=resolved_subtopic_id,
+                        name=final_subtopic_name,
+                        chapter_id=item["chapter_id"],
+                        parent_topic_id=resolved_topic_id,
+                    )
+                except Exception as emb_err:
+                    print(f"[Review Queue Embed Warning] Failed to embed new subtopic {resolved_subtopic_id}: {emb_err}")
 
             description = (
                 agent_payload.get("key_concepts_summary")
