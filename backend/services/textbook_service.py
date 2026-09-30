@@ -20,6 +20,7 @@ from backend.services.embedding_service import (
 )
 from backend.services.extractor import get_llm_client
 from backend.services.pdf_text import PdfTextQualityError, extract_pages, text_quality
+from backend.services.chunk_verification import embedding_text
 from backend.services.token_logger import log_token_usage
 from backend.database import (
     get_textbook_chunk_embeddings_from_cache,
@@ -638,14 +639,37 @@ def attribute_textbook_chunks_by_section_header(
 # SUPABASE PGVECTOR TEXTBOOK CHUNKS INGESTION (Phase 1)
 # =========================================================================
 
-def chunk_textbook_for_chapter(chapter_id: str, pdf_bytes: bytes) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+ENRICHMENT_FIELDS = ("section_number", "check_status", "repaired_by", "formulas", "key_terms", "summary", "figures",
+                     "enriched_by")
+
+
+def _has_enrichment_columns(client) -> bool:
+    """True once migration 20260930_textbook_first.sql has added the enrichment columns to textbook_chunks."""
+    try:
+        client.table("textbook_chunks").select("formulas").limit(1).execute()
+        return True
+    except Exception:
+        return False
+
+
+def _enrichment_fields(chunk: Dict[str, Any]) -> Dict[str, Any]:
+    return {k: chunk.get(k) for k in ENRICHMENT_FIELDS}
+
+
+def chunk_textbook_for_chapter(chapter_id: str, pdf_bytes: bytes, verify: bool = True,
+                               allow_heading_fallback: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
     Chunks for textbook_chunks, with topic_id assigned by position inside the chapter's outline (textbook-first):
     every chunk lies inside one section, so its topic is known, not guessed from a heading near its start.
-    If the outline fails its completeness check (a missing or out-of-order section), falls back to the older
-    heading-based attribution and says so. Raises PdfTextQualityError when the text is not readable.
+    verify: code + Jev + Muse (fallback GPT-6 Luna batch) check the chunks first (chunk_verification); the report is
+    saved to data/chunk_reports/<chapter_id>.json.
+    Raises PdfTextQualityError when the text is not readable, and ChapterNeedsReview when the outline fails its
+    completeness check or the chunk review leaves open questions, so nothing untrusted gets embedded.
+    allow_heading_fallback: the old heading-based attribution for books without a usable outline (known to miss
+    most sections; only when explicitly asked).
     """
     from backend.services.chapter_sources import get_chapter_record
+    from backend.services.chunk_verification import ChapterNeedsReview, save_report, verify_chapter_chunks
     from backend.services.supabase_service import get_chapter_taxonomy
     from backend.services.textbook_outline import build_outline, completeness, outline_chunks, reconcile
 
@@ -657,19 +681,35 @@ def chunk_textbook_for_chapter(chapter_id: str, pdf_bytes: bytes) -> Tuple[List[
     seq = chapter.get("sequence_order")
     outline = build_outline("\n\n".join(pages), seq if str(seq or "").isdigit() else None)
     check = completeness(outline, quality)
-    if check["complete"]:
-        rows = reconcile(outline, get_chapter_taxonomy(chapter_id))["rows"]
-        chunks = outline_chunks(pages, outline, rows)
-        if chunks:
-            unmatched = [r["number"] for r in rows if r["status"] == "book-only"]
-            return chunks, {"method": "by textbook section", "sections": len([s for s in outline["sections"] if s["start"] is not None]),
-                            "sections_without_db_topic": unmatched, "warnings": check["warnings"]}
-    chunks = extract_and_chunk_textbook_pdf(pdf_bytes)
-    try:
-        attribute_textbook_chunks_by_section_header(chapter_id=chapter_id, commit_to_db=False, chunks_data=chunks)
-    except Exception as attr_err:
-        print(f"[Textbook Chunk Attribution Warning]: {attr_err}")
-    return chunks, {"method": "by nearby headings (outline incomplete)", "blockers": check["blockers"]}
+    if not check["complete"]:
+        if not allow_heading_fallback:
+            report = {"chapter": chapter.get("name"), "status": "needs-review", "stage": "outline",
+                      "reasons": [f"outline: {b}" for b in check["blockers"]], "warnings": check["warnings"]}
+            save_report(chapter_id, report)
+            raise ChapterNeedsReview(report)
+        chunks = extract_and_chunk_textbook_pdf(pdf_bytes)
+        try:
+            attribute_textbook_chunks_by_section_header(chapter_id=chapter_id, commit_to_db=False, chunks_data=chunks)
+        except Exception as attr_err:
+            print(f"[Textbook Chunk Attribution Warning]: {attr_err}")
+        return chunks, {"method": "by nearby headings (outline incomplete)", "blockers": check["blockers"]}
+    taxonomy = get_chapter_taxonomy(chapter_id)
+    rows = reconcile(outline, taxonomy)["rows"]
+    chunks = outline_chunks(pages, outline, rows)
+    by_id = {t["id"]: t for t in taxonomy}
+    subtopics_by_section = {r["number"]: by_id[r["db_topic"]["id"]].get("subtopics") or []
+                            for r in rows if r["status"] == "matched" and r["db_topic"]["id"] in by_id}
+    info = {"method": "by textbook section", "sections": len([s for s in outline["sections"] if s["start"] is not None]),
+            "sections_without_db_topic": [r["number"] for r in rows if r["status"] == "book-only"],
+            "warnings": check["warnings"]}
+    if verify and chunks:
+        chunks, report = verify_chapter_chunks(chapter.get("name") or chapter_id, outline, chunks, subtopics_by_section)
+        report.update(stage="chunks", outline_warnings=check["warnings"])
+        info.update(verification=report["status"], report=save_report(chapter_id, report),
+                    counts=report["counts"], usd=report["cost"].get("total_usd"))
+        if report["status"] != "ok":
+            raise ChapterNeedsReview(report)
+    return chunks, info
 
 
 def embed_and_store_textbook_chunks_supabase(
@@ -748,12 +788,19 @@ def embed_and_store_textbook_chunks_supabase(
     # 3. Extract & Chunk PDF
     if progress_callback:
         progress_callback({
-            "stage": "chunking",
-            "progress": 25,
-            "message": "Parsing pages and creating semantic section chunks..."
+            "stage": "checking",
+            "progress": 15,
+            "message": "Reading the textbook, checking its topics against the contents list, and having Muse review "
+                       "and enrich every section (usually 2-5 minutes; reruns reuse saved answers)..."
         })
 
-    chunks, attribution = chunk_textbook_for_chapter(clean_chapter_id, pdf_bytes)
+    from backend.services.chunk_verification import ChapterNeedsReview
+    try:
+        chunks, attribution = chunk_textbook_for_chapter(clean_chapter_id, pdf_bytes)
+    except ChapterNeedsReview as needs:
+        # nothing was deleted or embedded: say exactly what to look at
+        raise RuntimeError("Not embedded, needs review: " + "; ".join(needs.report.get("reasons") or [])
+                           + f". Details: backend/data/chunk_reports/{clean_chapter_id}.json") from None
     if not chunks:
         raise RuntimeError(f"Textbook parsed from '{clean_url}' contained 0 text chunks.")
     if progress_callback:
@@ -762,6 +809,7 @@ def embed_and_store_textbook_chunks_supabase(
 
     total_chunks = len(chunks)
     batch_size = 50
+    enriched_columns = _has_enrichment_columns(client)
 
     # 4. Ingestion Execution
     if force_reembed and existing_count > 0:
@@ -772,7 +820,7 @@ def embed_and_store_textbook_chunks_supabase(
         all_embeddings: List[List[float]] = []
         for i in range(0, total_chunks, batch_size):
             batch_chunks = chunks[i:i + batch_size]
-            batch_texts = [c["chunk_text"] for c in batch_chunks]
+            batch_texts = [embedding_text(c) for c in batch_chunks]
             batch_embs = embed_texts_openai(batch_texts, api_key=api_key, batch_size=batch_size)
             all_embeddings.extend(batch_embs)
             pct = 25 + int(50 * (len(all_embeddings) / total_chunks))
@@ -812,7 +860,8 @@ def embed_and_store_textbook_chunks_supabase(
                     "chunk_text": c.get("chunk_text", ""),
                     "embedding": emb,
                     "topic_id": c.get("topic_id"),
-                    "subtopic_id": c.get("subtopic_id")
+                    "subtopic_id": c.get("subtopic_id"),
+                    **(_enrichment_fields(c) if enriched_columns else {})
                 })
 
             ins_res = client.table("textbook_chunks").insert(payload_batch).execute()
@@ -836,7 +885,7 @@ def embed_and_store_textbook_chunks_supabase(
         inserted_count = 0
         for i in range(0, total_chunks, batch_size):
             batch_chunks = chunks[i:i + batch_size]
-            batch_texts = [c["chunk_text"] for c in batch_chunks]
+            batch_texts = [embedding_text(c) for c in batch_chunks]
             batch_embs = embed_texts_openai(batch_texts, api_key=api_key, batch_size=batch_size)
 
             payload_batch = []
@@ -849,7 +898,8 @@ def embed_and_store_textbook_chunks_supabase(
                     "chunk_text": c.get("chunk_text", ""),
                     "embedding": emb,
                     "topic_id": c.get("topic_id"),
-                    "subtopic_id": c.get("subtopic_id")
+                    "subtopic_id": c.get("subtopic_id"),
+                    **(_enrichment_fields(c) if enriched_columns else {})
                 })
 
             ins_res = client.table("textbook_chunks").insert(payload_batch).execute()

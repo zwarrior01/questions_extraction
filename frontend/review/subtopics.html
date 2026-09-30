@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subtopic Review · Q-Extract AI</title>
+    <meta name="description" content="Approve or reject the subtopics the textbook pipeline proposed, by subject and chapter. Approved ones are inserted and linked to their textbook chunks.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2230; --muted:#667085; --line:#e4e7ec; --accent:#3050d8; --accent-ink:#fff;
+                --ok:#157f3b; --ok-bg:#e7f6ec; --no:#b42318; --no-bg:#fdecea; --warn:#9a6700; --warn-bg:#fff6db; --chip:#eef2ff; --sel:#f0f4ff; }
+        :root[data-theme="dark"] { --bg:#11151c; --card:#1a2029; --ink:#e7eaf0; --muted:#98a2b3; --line:#2b3340; --accent:#8ea2ff; --accent-ink:#0d1220;
+                --ok:#6fd49a; --ok-bg:#16331f; --no:#ff8a80; --no-bg:#3a1b19; --warn:#f5c451; --warn-bg:#3a2f12; --chip:#232b3d; --sel:#1f2740; }
+        * { box-sizing:border-box; }
+        body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 Inter, system-ui, sans-serif; }
+        button, select, input { font:inherit; color:inherit; }
+        header { position:sticky; top:0; z-index:3; background:var(--card); border-bottom:1px solid var(--line); }
+        .bar { max-width:1040px; margin:0 auto; padding:10px 16px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+        .bar h1 { font-size:17px; margin:0 8px 0 0; }
+        .back { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
+        .back:hover { color:var(--accent); }
+        .sum { color:var(--muted); font-size:13px; }
+        .grow { flex:1; }
+        select { border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:5px 8px; font-size:13px; max-width:230px; }
+        .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+        .seg button { border:0; background:transparent; padding:4px 11px; cursor:pointer; font-size:13px; }
+        .seg button.on { background:var(--accent); color:var(--accent-ink); }
+        .actions-bar { position:sticky; top:var(--hdr, 52px); z-index:3; border-bottom:1px solid var(--line); background:var(--sel); }
+        .actions-bar .bar { padding:8px 16px; }
+        .btn { border:1px solid var(--line); background:var(--card); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
+        .btn.primary { background:var(--ok); border-color:var(--ok); color:#fff; }
+        .btn.danger { color:var(--no); }
+        .btn:disabled { opacity:.45; cursor:default; }
+        .progress { font-size:13px; color:var(--muted); }
+        .progress.ok { color:var(--ok); font-weight:600; } .progress.bad { color:var(--no); font-weight:600; }
+        .confirm { border-top:1px solid var(--line); font-weight:600; font-size:14px; }
+        .confirm[hidden] { display:none; }
+        .done.pending { background:var(--chip); color:var(--muted); }
+        main { max-width:1040px; margin:0 auto; padding:16px; }
+        .intro { color:var(--muted); font-size:14px; margin:0 0 12px; }
+        details.subject { margin:0 0 14px; }
+        details.subject > summary, details.chapter > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; }
+        details.subject > summary::-webkit-details-marker, details.chapter > summary::-webkit-details-marker { display:none; }
+        details.subject > summary { font-size:17px; font-weight:700; padding:8px 0; }
+        details.chapter { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 10px; }
+        details.chapter > summary { padding:12px 14px; font-weight:600; }
+        .caret { width:10px; transition:transform .15s; color:var(--muted); }
+        details[open] > summary .caret { transform:rotate(90deg); }
+        .count { font-size:12px; font-weight:600; color:var(--muted); background:var(--chip); border-radius:999px; padding:1px 8px; }
+        .unit { font-size:12px; color:var(--muted); font-weight:500; }
+        .chapter-body { padding:0 14px 6px; }
+        .sec { border-top:1px solid var(--line); padding:10px 0 4px; }
+        .sec-h { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-weight:600; }
+        .note { font-size:12px; padding:1px 8px; border-radius:999px; background:var(--warn-bg); color:var(--warn); font-weight:500; }
+        .existing { color:var(--muted); font-size:12px; margin:4px 0 6px 26px; }
+        .existing span { display:inline-block; background:var(--chip); color:var(--ink); border-radius:6px; padding:0 7px; margin:2px 4px 2px 0; }
+        .prop { display:grid; grid-template-columns:auto 1fr auto; gap:4px 10px; align-items:start; padding:8px; border-radius:8px; margin:0 0 4px; }
+        .prop.checked { background:var(--sel); }
+        .prop input[type=text] { width:100%; border:1px solid var(--line); border-radius:7px; padding:5px 8px; background:var(--bg); font-weight:600; }
+        .prop input[type=checkbox], summary input[type=checkbox], .sec-h input[type=checkbox] { width:16px; height:16px; margin-top:6px; accent-color:var(--accent); }
+        summary input[type=checkbox], .sec-h input[type=checkbox] { margin-top:0; }
+        .meta { grid-column:2 / -1; font-size:12.5px; color:var(--muted); }
+        .meta q { font-style:italic; }
+        .badge { font-size:11px; padding:0 7px; border-radius:999px; margin-left:6px; white-space:nowrap; }
+        .badge.good { background:var(--ok-bg); color:var(--ok); }
+        .badge.bad { background:var(--no-bg); color:var(--no); }
+        .one { display:flex; gap:6px; }
+        .one button { border:1px solid var(--line); background:var(--card); padding:5px 10px; border-radius:7px; cursor:pointer; font-weight:600; font-size:13px; }
+        .one .yes:hover { border-color:var(--ok); color:var(--ok); }
+        .one .no:hover { border-color:var(--no); color:var(--no); }
+        .done { font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:7px; white-space:nowrap; }
+        .done.approved { background:var(--ok-bg); color:var(--ok); }
+        .done.rejected { background:var(--no-bg); color:var(--no); }
+        .err { color:var(--no); }
+        .empty { color:var(--muted); padding:40px 0; text-align:center; }
+        @media (max-width:640px) {
+            .prop { grid-template-columns:auto 1fr; } .one, .done { grid-column:2; } select { max-width:100%; flex:1 1 45%; }
+            header { position:static; }                          /* on a phone only the action bar stays pinned */
+            .actions-bar { top:0; }
+            .actions-bar .bar { gap:6px; } .actions-bar .btn { padding:5px 9px; }
+            #sel-all { order:1; } #sel-none { order:2; } #sel-count { order:3; } .actions-bar .grow { display:none; }
+            #bulk-yes { order:4; } #bulk-no { order:5; } #progress { order:6; flex-basis:100%; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="bar">
+        <a class="back" href="../index.html" title="Back to Q-Extract">← Q-Extract</a>
+        <h1>Subtopic review</h1>
+        <span class="sum" id="sum">Loading…</span>
+        <span class="grow"></span>
+        <select id="f-subject" aria-label="Subject"><option value="">All subjects</option></select>
+        <select id="f-chapter" aria-label="Chapter"><option value="">All chapters</option></select>
+        <div class="seg" role="group" aria-label="Show">
+            <button type="button" data-f="open" class="on">Open</button>
+            <button type="button" data-f="all">All</button>
+            <button type="button" data-f="done">Decided</button>
+        </div>
+    </div>
+</header>
+    <div class="actions-bar">
+        <div class="bar">
+            <button type="button" class="btn" id="sel-all">Select all shown</button>
+            <button type="button" class="btn" id="sel-none">Clear</button>
+            <span class="progress" id="sel-count">0 selected</span>
+            <span class="grow"></span>
+            <span class="progress" id="progress"></span>
+            <button type="button" class="btn primary" id="bulk-yes" disabled>Approve selected</button>
+            <button type="button" class="btn danger" id="bulk-no" disabled>Reject selected</button>
+        </div>
+        <div class="bar confirm" id="confirm" hidden>
+            <span id="confirm-text"></span>
+            <span class="grow"></span>
+            <button type="button" class="btn primary" id="confirm-yes">Yes</button>
+            <button type="button" class="btn" id="confirm-no">Cancel</button>
+        </div>
+    </div>
+<main>
+    <p class="intro">Proposed subtopics from the textbook pipeline, by subject and chapter. Approving inserts the subtopic under the
+        section's topic and links the textbook chunks that teach it; a section without a topic gets one first, with a subtopic
+        of the same name. You can rename before approving. Nothing is ever deleted.</p>
+    <div id="list"></div>
+</main>
+<script>
+(function () {
+    var state = { filter: 'open', subject: '', chapter: '', busy: false }, data = [], selected = new Set(), openState = {};
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+    function decided(p) { return p.decision && p.decision.decision; }
+    function pid(si, pi) { return si + ':' + pi; }
+    function chLabel(order, name) { return (order && !/^\s*\d+\./.test(name) ? order + '. ' : '') + name; }   // "1. The Living World" already has it
+    function measure() { var h = document.querySelector('header'); document.documentElement.style.setProperty('--hdr', (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'); }
+    window.addEventListener('resize', measure); measure();
+    try { openState = JSON.parse(localStorage.getItem('qx_review_open') || '{}'); } catch (e) { openState = {}; }
+    function saveOpen() { try { localStorage.setItem('qx_review_open', JSON.stringify(openState)); } catch (e) {} }
+
+    function visible(p, s) {
+        if (state.subject && s.subject !== state.subject) return false;
+        if (state.chapter && s.chapter_id !== state.chapter) return false;
+        return state.filter === 'all' || (state.filter === 'open' ? (!decided(p) || p.recent || p.pending) : !!decided(p));
+    }
+
+    function fillFilters() {
+        var subjects = [], chapters = [];
+        data.forEach(function (s) {
+            if (subjects.indexOf(s.subject) < 0) subjects.push(s.subject);
+            if ((!state.subject || s.subject === state.subject) && !chapters.some(function (c) { return c[0] === s.chapter_id; }))
+                chapters.push([s.chapter_id, chLabel(s.chapter_order, s.chapter)]);
+        });
+        $('#f-subject').innerHTML = '<option value="">All subjects</option>' + subjects.map(function (x) {
+            return '<option' + (x === state.subject ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('');
+        if (state.chapter && !chapters.some(function (c) { return c[0] === state.chapter; })) state.chapter = '';
+        $('#f-chapter').innerHTML = '<option value="">All chapters</option>' + chapters.map(function (c) {
+            return '<option value="' + esc(c[0]) + '"' + (c[0] === state.chapter ? ' selected' : '') + '>' + esc(c[1]) + '</option>'; }).join('');
+    }
+
+    function render() {
+        var total = 0, open = 0;
+        data.forEach(function (s) { s.proposals.forEach(function (p) { total++; if (!decided(p)) open++; }); });
+        $('#sum').textContent = open + ' open of ' + total;
+        // subject -> chapter -> sections
+        var tree = [], bySubject = {};
+        data.forEach(function (s, si) {
+            var props = s.proposals.map(function (p, pi) { return { p: p, pi: pi }; }).filter(function (x) { return visible(x.p, s); });
+            if (!props.length) return;
+            var sub = bySubject[s.subject];
+            if (!sub) { sub = bySubject[s.subject] = { name: s.subject, chapters: [], byId: {} }; tree.push(sub); }
+            var ch = sub.byId[s.chapter_id];
+            if (!ch) { ch = sub.byId[s.chapter_id] = { id: s.chapter_id, name: s.chapter, order: s.chapter_order, unit: s.unit, sections: [] }; sub.chapters.push(ch); }
+            ch.sections.push({ s: s, si: si, props: props });
+        });
+        var html = tree.map(function (sub) {
+            var subIds = [], subOpen = 0;
+            var chapters = sub.chapters.map(function (ch) {
+                var ids = [], chOpen = 0;
+                var secs = ch.sections.map(function (x) {
+                    var s = x.s, secIds = [];
+                    var rows = x.props.map(function (y) {
+                        var p = y.p, d = p.decision, id = pid(x.si, y.pi);
+                        if (!d && !p.pending) { secIds.push(id); chOpen++; }
+                        var on = selected.has(id);
+                        return '<div class="prop' + (on ? ' checked' : '') + '" data-id="' + id + '">' +
+                            (d || p.pending ? '<span></span>' : '<input type="checkbox" class="pick"' + (on ? ' checked' : '') + ' aria-label="Select">') +
+                            '<input type="text" value="' + esc(d && d.name || p.edit || p.name) + '" aria-label="Subtopic name"' + (d ? ' disabled' : '') + '>' +
+                            (p.pending ? '<span class="done pending">' + (p.pending === 'yes' ? 'Approving…' : 'Rejecting…') + '</span>'
+                             : d ? '<span class="done ' + esc(d.decision) + '">' + (d.decision === 'approved' ? 'Approved ✓' + (d.chunks_linked != null ? ' · ' + d.chunks_linked + ' chunk' + (d.chunks_linked === 1 ? '' : 's') + ' linked' : '') : 'Rejected') + '</span>'
+                             : '<div class="one"><button type="button" class="yes">Approve</button><button type="button" class="no">Reject</button></div>') +
+                            '<div class="meta">' + esc(p.covers || '') +
+                            (p.starts_with ? '<br>Starts at <q>' + esc(p.starts_with) + '</q><span class="badge ' + (p.anchor_found ? 'good">found in text' : 'bad">not found in text') + '</span>' : '') +
+                            '<span class="badge good">' + p.chunks + ' chunk' + (p.chunks === 1 ? '' : 's') + '</span><span class="err"></span></div></div>';
+                    }).join('');
+                    ids = ids.concat(secIds);
+                    var allOn = secIds.length && secIds.every(function (i) { return selected.has(i); });
+                    return '<div class="sec"><div class="sec-h">' +
+                        (secIds.length ? '<input type="checkbox" class="pick-group" data-ids="' + secIds.join(',') + '"' + (allOn ? ' checked' : '') + ' aria-label="Select section">' : '') +
+                        '<span>' + esc(s.section_title) + '</span>' +
+                        (s.topic ? '' : '<span class="note">No topic yet: approving creates it</span>') + '</div>' +
+                        '<div class="existing">Current: ' + (s.existing.length ? s.existing.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') : 'none') + '</div>' +
+                        rows + '</div>';
+                }).join('');
+                subIds = subIds.concat(ids); subOpen += chOpen;
+                var key = 'c:' + ch.id, isOpen = openState[key] !== false;
+                var chAll = ids.length && ids.every(function (i) { return selected.has(i); });
+                return '<details class="chapter" data-key="' + key + '"' + (isOpen ? ' open' : '') + '><summary>' +
+                    '<span class="caret">▶</span>' +
+                    (ids.length ? '<input type="checkbox" class="pick-group" data-ids="' + ids.join(',') + '"' + (chAll ? ' checked' : '') + ' aria-label="Select chapter">' : '') +
+                    '<span>' + esc(chLabel(ch.order, ch.name)) + (ch.unit ? ' <span class="unit">' + esc(ch.unit) + '</span>' : '') + '</span>' +
+                    '<span class="count">' + chOpen + ' open</span></summary><div class="chapter-body">' + secs + '</div></details>';
+            }).join('');
+            var key = 's:' + sub.name, isOpen = openState[key] !== false;
+            var subAll = subIds.length && subIds.every(function (i) { return selected.has(i); });
+            return '<details class="subject" data-key="' + esc(key) + '"' + (isOpen ? ' open' : '') + '><summary><span class="caret">▶</span>' +
+                (subIds.length ? '<input type="checkbox" class="pick-group" data-ids="' + subIds.join(',') + '"' + (subAll ? ' checked' : '') + ' aria-label="Select subject">' : '') +
+                '<span>' + esc(sub.name) + '</span><span class="count">' + subOpen + ' open</span></summary>' + chapters + '</details>';
+        }).join('');
+        $('#list').innerHTML = html || '<p class="empty">' + (state.filter === 'open' ? 'Nothing left to review here.' : 'Nothing here.') + '</p>';
+        updateBar();
+    }
+
+    function updateBar() {
+        var n = selected.size;
+        $('#sel-count').textContent = n + ' selected';
+        $('#bulk-yes').disabled = $('#bulk-no').disabled = !n || state.busy;
+        $('#bulk-yes').textContent = 'Approve selected' + (n ? ' (' + n + ')' : '');
+        $('#bulk-no').textContent = 'Reject selected' + (n ? ' (' + n + ')' : '');
+    }
+
+    function send(id, approve) {
+        var parts = id.split(':'), s = data[+parts[0]], p = s.proposals[+parts[1]];
+        var name = (p.edit || p.name).trim();
+        p.pending = approve ? 'yes' : 'no'; render();
+        return fetch('/api/taxonomy/decide', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chapter_id: s.chapter_id, section: s.section, name: p.name, approve: approve, new_name: name && name !== p.name ? name : '' }) })
+            .then(function (r) { return r.ok ? r.json() : r.json().then(function (e) { throw new Error(e.detail || r.status); }); })
+            .then(function (res) {
+                p.pending = false; p.recent = true;
+                p.decision = { decision: res.decision, name: name || p.name, chunks_linked: res.chunks_linked };
+                if (res.topic && res.topic.created) s.topic = { id: res.topic.id, name: res.topic.name };
+                if (approve && s.existing.indexOf(name) < 0) s.existing.push(name);
+                selected.delete(id);
+                return res;
+            }, function (err) { p.pending = false; throw err; });
+    }
+
+    var pendingBulk = null;
+    function askConfirm(approve, n) {
+        pendingBulk = approve;
+        $('#confirm-text').textContent = (approve ? 'Approve ' : 'Reject ') + n + ' subtopic' + (n === 1 ? '' : 's') + '?' +
+            (approve ? ' They go into the live database and get linked to their textbook chunks.' : '');
+        $('#confirm-yes').textContent = approve ? 'Yes, approve ' + n : 'Yes, reject ' + n;
+        $('#confirm').hidden = false;
+    }
+    function bulk(approve, confirmed) {
+        var ids = Array.from(selected);
+        if (!ids.length) return;
+        if (!confirmed) { askConfirm(approve, ids.length); return; }
+        state.busy = true; updateBar();
+        var done = 0, failed = [];
+        (function next() {
+            if (!ids.length) {
+                state.busy = false;
+                $('#progress').textContent = done + ' ' + (approve ? 'approved ✓' : 'rejected') + (failed.length ? ', ' + failed.length + ' failed (still selected)' : '');
+                $('#progress').className = 'progress ' + (failed.length ? 'bad' : 'ok');
+                render(); return;
+            }
+            var id = ids.shift();
+            $('#progress').textContent = (approve ? 'Approving ' : 'Rejecting ') + (done + failed.length + 1) + ' of ' + (done + failed.length + ids.length + 1) + '…';
+            $('#progress').className = 'progress';
+            send(id, approve).then(function () { done++; }, function () { failed.push(id); }).then(next);
+        })();
+    }
+
+    document.addEventListener('input', function (e) {   // keep a rename across re-renders (checkbox clicks redraw the list)
+        var row = e.target.closest && e.target.closest('.prop');
+        if (row && e.target.type === 'text') { var q = row.dataset.id.split(':'); data[+q[0]].proposals[+q[1]].edit = e.target.value; }
+    });
+    document.addEventListener('change', function (e) {
+        var t = e.target;
+        if (t.id === 'f-subject') { state.subject = t.value; state.chapter = ''; fillFilters(); render(); return; }
+        if (t.id === 'f-chapter') { state.chapter = t.value; render(); return; }
+        if (t.classList.contains('pick')) { var id = t.closest('.prop').dataset.id; t.checked ? selected.add(id) : selected.delete(id); render(); return; }
+        if (t.classList.contains('pick-group')) { t.dataset.ids.split(',').forEach(function (id) { t.checked ? selected.add(id) : selected.delete(id); }); render(); }
+    });
+    document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.closest('summary input')) { e.stopPropagation(); return; }   // a checkbox in a summary must not fold the group
+        var f = t.closest('[data-f]');
+        if (f) { state.filter = f.dataset.f; $$('[data-f]').forEach(function (b) { b.classList.toggle('on', b === f); }); render(); return; }
+        if (t.id === 'sel-all') { $$('.prop .pick').forEach(function (c) { selected.add(c.closest('.prop').dataset.id); }); render(); return; }
+        if (t.id === 'sel-none') { selected.clear(); render(); return; }
+        if (t.id === 'bulk-yes') return bulk(true);
+        if (t.id === 'bulk-no') return bulk(false);
+        if (t.id === 'confirm-yes') { $('#confirm').hidden = true; return bulk(pendingBulk, true); }
+        if (t.id === 'confirm-no') { $('#confirm').hidden = true; pendingBulk = null; return; }
+        var row = t.closest('.prop');
+        if (row && (t.closest('.yes') || t.closest('.no'))) {
+            var yes = !!t.closest('.yes');
+            send(row.dataset.id, yes).then(function (res) {
+                $('#progress').textContent = (yes ? 'Approved ✓' : 'Rejected') + (yes && res.chunks_linked != null ? ' · ' + res.chunks_linked + ' chunks linked' : '');
+                $('#progress').className = 'progress ok';
+                render();
+            }, function (err) {
+                render();
+                $('#progress').textContent = 'Failed: ' + err.message; $('#progress').className = 'progress bad';
+            });
+        }
+    });
+    document.addEventListener('toggle', function (e) {
+        var d = e.target;
+        if (d.dataset && d.dataset.key) { openState[d.dataset.key] = d.open; saveOpen(); }
+    }, true);
+
+    fetch('/api/taxonomy/proposals').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { data = d.sections; fillFilters(); render(); })
+        .catch(function (e) { $('#sum').textContent = 'Could not load proposals (' + e.message + ')'; });
+})();
+</script>
+</body>
+</html>

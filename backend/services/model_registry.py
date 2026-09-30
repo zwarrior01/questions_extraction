@@ -84,6 +84,12 @@ TASKS: Dict[str, Dict[str, Any]] = {
               "default": "muse-spark-1.3-contributor", "fallback": "gpt-6-luna",
               "help": "Writes a topic's study notes from the NCERT section. The fallback runs through the OpenAI "
                       "Batch API (half price, results within the batch window) when Muse fails or is unavailable."},
+    "textbook_check": {"label": "Textbook chunk review", "group": "Sources", "provider": "meta",
+                       "providers": ["meta", "openai"],
+                       "default": "muse-spark-1.3-contributor", "fallback": "gpt-6-luna",
+                       "help": "Reviews textbook chunks that the code or Jev flagged (unreadable, or filed under the "
+                               "wrong section) and reviews each chapter's outline once. May only repair damage, never "
+                               "reword; the fallback runs through the OpenAI Batch API."},
     "video": {"label": "Video topic detection", "group": "Sources", "provider": "meta",
               "default": "muse-spark-1.3-contributor", "fallback": "",
               "help": "Finds topic boundaries in lecture transcripts."},

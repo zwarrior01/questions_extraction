@@ -40,6 +40,12 @@ def test_repair_maps_windows_1252_punctuation():
     assert fixed == "7.2 Kepler’s laws"
 
 
+def test_repair_drops_bracket_pieces():
+    # tall-bracket parts from symbol fonts (Gravitation F001-F00A, Work, Energy and Power F8EB-F8F8) are not text
+    fixed, _ = repair_pdf_text("K" + chr(0xF001) + " = m" + chr(0xF8EB) + chr(0xF8F6) + " v")
+    assert fixed == "K = m v"
+
+
 def test_repair_leaves_normal_text_alone():
     assert repair_pdf_text("2.1 INTRODUCTION") == ("2.1 INTRODUCTION", 0)
     assert repair_pdf_text(None) == ("", 0)
