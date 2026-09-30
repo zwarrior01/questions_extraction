@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagram Lab · Q-Extract AI</title>
+    <meta name="description" content="R&D: textbook diagrams drawn by Muse vs GPT-6 Luna, as raw SVG and as compact specs, with cost per figure.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notes.css?v=3">
+    <link rel="stylesheet" href="diagrams.css?v=1">
+    <script defer src="https://cdn.jsdelivr.net/npm/smiles-drawer@2.1.7/dist/smiles-drawer.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+    <script defer src="figures.js?v=1"></script>
+    <script defer src="notes.js?v=4"></script>
+    <script defer src="diagrams.js?v=1"></script>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="nb-rough" filterUnits="userSpaceOnUse" x="-40" y="-40" width="720" height="400">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="3" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2"/>
+        </filter>
+    </svg>
+    <header class="nb-bar">
+        <a class="nb-back" href="index.html" title="Back to the notes"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Notes</span></a>
+        <div class="nb-bar-title">
+            <span class="nb-eyebrow">Study notes · R&amp;D</span>
+            <strong>Diagram lab: who draws textbook figures well, and at what cost?</strong>
+        </div>
+        <div class="nb-controls">
+            <button type="button" class="nb-icon-btn" id="ctl-theme" title="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <main class="dl-page" id="dl-page"><p class="nb-loading">Loading diagrams…</p></main>
+</body>
+</html>

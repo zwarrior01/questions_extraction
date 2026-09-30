@@ -7,14 +7,11 @@ video stretches to propose new syllabus topic definitions.
 """
 
 import os
-import io
 import re
 import json
 import urllib.request
 import http.cookiejar
 from typing import List, Dict, Any, Optional, Tuple
-
-import pypdf
 
 from backend.services.embedding_service import (
     embed_texts,
@@ -22,6 +19,7 @@ from backend.services.embedding_service import (
     EMBEDDING_MODEL_NAME,
 )
 from backend.services.extractor import get_llm_client
+from backend.services.pdf_text import PdfTextQualityError, extract_pages, text_quality
 from backend.services.token_logger import log_token_usage
 from backend.database import (
     get_textbook_chunk_embeddings_from_cache,
@@ -117,8 +115,6 @@ def extract_and_chunk_textbook_pdf(
     Parses PDF pages, identifies section headers (e.g. '5.1 Introduction', '5.10 Common Forces'),
     and splits text into clean semantic chunks with section title and page metadata.
     """
-    reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
-    num_pages = len(reader.pages)
     chunks = []
     chunk_idx = 0
     current_section = "General / Introduction"
@@ -129,10 +125,17 @@ def extract_and_chunk_textbook_pdf(
         re.MULTILINE
     )
 
+    # column-aware reading order, symbol-font pages (e.g. Gravitation) repaired; refuse to chunk text that is
+    # still unreadable rather than storing and embedding it
+    raw_pages, _ = extract_pages(pdf_bytes)
+    num_pages = len(raw_pages)
+    quality = text_quality(raw_pages)
+    if not quality["ok"]:
+        raise PdfTextQualityError(quality)
+
     for p_idx in range(num_pages):
         page_num = p_idx + 1
-        page_text = reader.pages[p_idx].extract_text() or ""
-        page_text = re.sub(r"\s+", " ", page_text).strip()
+        page_text = re.sub(r"\s+", " ", raw_pages[p_idx]).strip()
         if not page_text:
             continue
 
@@ -635,6 +638,40 @@ def attribute_textbook_chunks_by_section_header(
 # SUPABASE PGVECTOR TEXTBOOK CHUNKS INGESTION (Phase 1)
 # =========================================================================
 
+def chunk_textbook_for_chapter(chapter_id: str, pdf_bytes: bytes) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """
+    Chunks for textbook_chunks, with topic_id assigned by position inside the chapter's outline (textbook-first):
+    every chunk lies inside one section, so its topic is known, not guessed from a heading near its start.
+    If the outline fails its completeness check (a missing or out-of-order section), falls back to the older
+    heading-based attribution and says so. Raises PdfTextQualityError when the text is not readable.
+    """
+    from backend.services.chapter_sources import get_chapter_record
+    from backend.services.supabase_service import get_chapter_taxonomy
+    from backend.services.textbook_outline import build_outline, completeness, outline_chunks, reconcile
+
+    pages, _ = extract_pages(pdf_bytes)
+    quality = text_quality(pages)
+    if not quality["ok"]:
+        raise PdfTextQualityError(quality)
+    chapter = get_chapter_record(chapter_id) or {}
+    seq = chapter.get("sequence_order")
+    outline = build_outline("\n\n".join(pages), seq if str(seq or "").isdigit() else None)
+    check = completeness(outline, quality)
+    if check["complete"]:
+        rows = reconcile(outline, get_chapter_taxonomy(chapter_id))["rows"]
+        chunks = outline_chunks(pages, outline, rows)
+        if chunks:
+            unmatched = [r["number"] for r in rows if r["status"] == "book-only"]
+            return chunks, {"method": "by textbook section", "sections": len([s for s in outline["sections"] if s["start"] is not None]),
+                            "sections_without_db_topic": unmatched, "warnings": check["warnings"]}
+    chunks = extract_and_chunk_textbook_pdf(pdf_bytes)
+    try:
+        attribute_textbook_chunks_by_section_header(chapter_id=chapter_id, commit_to_db=False, chunks_data=chunks)
+    except Exception as attr_err:
+        print(f"[Textbook Chunk Attribution Warning]: {attr_err}")
+    return chunks, {"method": "by nearby headings (outline incomplete)", "blockers": check["blockers"]}
+
+
 def embed_and_store_textbook_chunks_supabase(
     chapter_id: str,
     textbook_url: str,
@@ -654,7 +691,9 @@ def embed_and_store_textbook_chunks_supabase(
        verified in memory BEFORE deleting old rows, guaranteeing a failed re-embed never
        leaves a chapter with zero chunks.
     3. Respects existing chunks: if chunks exist and force_reembed=False, returns 'already_exists'.
-    4. Auto-attributes chunks to topic_id and subtopic_id via section header parsing.
+    4. Assigns topic_id by position in the textbook outline (chunk_textbook_for_chapter); falls back to
+       section-header parsing only when the outline fails its completeness check.
+    5. Refuses to store chunks built from unreadable PDF text (PdfTextQualityError).
     """
     if not chapter_id or not str(chapter_id).strip():
         raise ValueError("chapter_id is required.")
@@ -714,19 +753,12 @@ def embed_and_store_textbook_chunks_supabase(
             "message": "Parsing pages and creating semantic section chunks..."
         })
 
-    chunks = extract_and_chunk_textbook_pdf(pdf_bytes)
+    chunks, attribution = chunk_textbook_for_chapter(clean_chapter_id, pdf_bytes)
     if not chunks:
         raise RuntimeError(f"Textbook parsed from '{clean_url}' contained 0 text chunks.")
-
-    # Automatically attribute chunks to topic_id / subtopic_id by section headers
-    try:
-        attribute_textbook_chunks_by_section_header(
-            chapter_id=clean_chapter_id,
-            commit_to_db=False,
-            chunks_data=chunks
-        )
-    except Exception as attr_err:
-        print(f"[Textbook Chunk Attribution Warning]: {attr_err}")
+    if progress_callback:
+        progress_callback({"stage": "chunking", "progress": 25, "attribution": attribution,
+                           "message": f"{len(chunks)} chunks; topics assigned {attribution['method']}"})
 
     total_chunks = len(chunks)
     batch_size = 50
@@ -776,7 +808,7 @@ def embed_and_store_textbook_chunks_supabase(
                 payload_batch.append({
                     "chapter_id": clean_chapter_id,
                     "page_start": p_num,
-                    "page_end": p_num,
+                    "page_end": int(c.get("page_end", p_num)),
                     "chunk_text": c.get("chunk_text", ""),
                     "embedding": emb,
                     "topic_id": c.get("topic_id"),
@@ -813,7 +845,7 @@ def embed_and_store_textbook_chunks_supabase(
                 payload_batch.append({
                     "chapter_id": clean_chapter_id,
                     "page_start": p_num,
-                    "page_end": p_num,
+                    "page_end": int(c.get("page_end", p_num)),
                     "chunk_text": c.get("chunk_text", ""),
                     "embedding": emb,
                     "topic_id": c.get("topic_id"),
@@ -847,5 +879,7 @@ def embed_and_store_textbook_chunks_supabase(
         "chapter_id": clean_chapter_id,
         "chunk_count": inserted_count,
         "model_used": OPENAI_EMBEDDING_MODEL,
-        "message": f"Successfully embedded and stored {inserted_count} textbook chunks into Supabase pgvector."
+        "attribution": attribution,
+        "message": f"Successfully embedded and stored {inserted_count} textbook chunks into Supabase pgvector "
+                   f"(topics assigned {attribution['method']})."
     }

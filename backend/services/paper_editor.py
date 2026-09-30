@@ -31,6 +31,19 @@ _OPTION_LETTER_REF = re.compile(
 )
 
 
+# An option that points at other options ("Both (a) and (b)", "All of the above") only makes sense in its printed order.
+_OPTION_POINTS_AT_OPTIONS = re.compile(
+    r"\b(all|none)\s+of\s+(the\s+)?(above|these)\b"
+    r"|\(\s*[a-dA-D]\s*\)\s*(and|or|&|,)\s*\(\s*[a-dA-D]\s*\)"
+    r"|\b(both|either|neither)\s+\(?[a-dA-D]\)?\s+(and|or|nor)\s+\(?[a-dA-D]\)?(?![a-z])",
+    re.IGNORECASE,
+)
+
+
+def options_point_at_options(options: Sequence[Any]) -> bool:
+    return any(_OPTION_POINTS_AT_OPTIONS.search(_text(o)) for o in options or [])
+
+
 def _text(o: Any) -> str:
     return str(o.get("text", "") if isinstance(o, dict) else o)
 
@@ -90,7 +103,7 @@ def _movable(q: Dict[str, Any]) -> bool:
     opts, key = _mcq_parts(q)
     if len(opts) != 4 or key not in opts or len(set(opts)) != 4:
         return False
-    if _is_assertion_reason(q, opts):
+    if _is_assertion_reason(q, opts) or options_point_at_options(opts):
         return False
     return not _OPTION_LETTER_REF.search(_explanation_blob(q))
 

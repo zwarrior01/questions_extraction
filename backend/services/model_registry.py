@@ -41,6 +41,7 @@ CATALOG: Dict[str, List[Dict[str, str]]] = {
     "openai": [
         {"id": "gpt-5-mini", "label": "GPT-5 mini", "note": "Batch API (50% off)"},
         {"id": "gpt-5-nano", "label": "GPT-5 nano", "note": "Cheapest OpenAI, Batch API"},
+        {"id": "gpt-6-luna", "label": "GPT-6 Luna", "note": "$0.10/$0.50 per M (half via Batch API); study-notes fallback"},
     ],
 }
 
@@ -72,9 +73,17 @@ TASKS: Dict[str, Dict[str, Any]] = {
     "extraction": {"label": "Paper extraction (Wizard)", "group": "Extract", "provider": "gemini",
                    "default": "gemini-3.5-flash-lite", "fallback": "gemini-2.5-flash-lite",
                    "help": "Reads scanned exam pages and answer keys."},
-    "exemplar_read": {"label": "Exemplar PDF reading", "group": "Extract", "provider": "gemini",
+    "exemplar_text": {"label": "Exemplar text structuring", "group": "Extract", "provider": "meta",
+                      "default": "muse-spark-1.3-contributor", "fallback": "",
+                      "help": "Turns exemplar page text (PDF text layer or local OCR) into questions and printed answers."},
+    "exemplar_read": {"label": "Exemplar figure boxes", "group": "Extract", "provider": "gemini",
                       "default": "gemini-3.5-flash-lite", "fallback": "gemini-2.5-flash-lite", "env": "EXEMPLAR_MODEL",
-                      "help": "Reads NCERT Exemplar pages and figure boxes."},
+                      "help": "Only finds figure coordinates for cropping (and reads pages that have no text and fail OCR)."},
+    "notes": {"label": "Study notes", "group": "Create", "provider": "meta",
+              "providers": ["meta", "openai"],
+              "default": "muse-spark-1.3-contributor", "fallback": "gpt-6-luna",
+              "help": "Writes a topic's study notes from the NCERT section. The fallback runs through the OpenAI "
+                      "Batch API (half price, results within the batch window) when Muse fails or is unavailable."},
     "video": {"label": "Video topic detection", "group": "Sources", "provider": "meta",
               "default": "muse-spark-1.3-contributor", "fallback": "",
               "help": "Finds topic boundaries in lecture transcripts."},

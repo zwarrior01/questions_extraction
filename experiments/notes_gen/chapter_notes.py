@@ -1,0 +1,276 @@
+"""
+Generate study notes for a whole chapter, one note per NCERT topic, plus a manifest for the chapter page.
+
+    python experiments/notes_gen/chapter_notes.py <chapter_id>                      # every NCERT topic
+    python experiments/notes_gen/chapter_notes.py <chapter_id> --topics 2.1,2.4     # some topics
+    python experiments/notes_gen/chapter_notes.py <chapter_id> --reuse 2.3=<note.json>
+    python experiments/notes_gen/chapter_notes.py <chapter_id> --manifest-only      # rebuild manifest from files
+
+Reads chapters/topics/subtopics from Supabase and the textbook PDF (read-only). Writes only local files:
+frontend/notes/data/chapters/<chapter_id>/<topic>.note.json, verify/<topic>.verify.json, manifest.json,
+and appends run costs to experiments/notes_gen/chapter_runs.json. Models: registry task "notes".
+"""
+
+import json
+import os
+import re
+import shutil
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, HERE)
+import notes_core as core  # noqa: E402  (loads backend/.env)
+import generate_notes as g  # noqa: E402
+import textbook_outline as tob  # noqa: E402
+from backend.services.chapter_sources import get_chapter_record  # noqa: E402
+from backend.services.model_registry import get_task_fallback, get_task_model  # noqa: E402
+from backend.services.supabase_service import get_chapter_taxonomy, get_supabase_client  # noqa: E402
+
+DATA = os.path.join(ROOT, "frontend", "notes", "data", "chapters")
+RUNS = os.path.join(HERE, "chapter_runs.json")
+# topic 2.3 keeps the concept keys the sample student answers are tagged with
+KNOWN = {"c303d4c5-e6f7-4a8b-0c1d-2e3f4a5b6c7d": {"subtopics": g.SUBTOPICS, "concepts": g.CONCEPTS}}
+
+
+def chapter_meta(chapter_id: str) -> dict:
+    ch = get_chapter_record(chapter_id) or {}
+    subject, cls = "Physics", 11
+    try:
+        sub = get_supabase_client().table("subjects").select("*").eq("id", ch.get("subject_id")).execute().data
+        if sub:
+            subject = sub[0].get("name") or subject
+            m = re.search(r"\d+", str(sub[0].get("class_level") or sub[0].get("grade") or ""))
+            cls = int(m.group(0)) if m else cls
+    except Exception:
+        pass
+    return {"id": chapter_id, "number": ch.get("sequence_order"), "name": (ch.get("name") or "").title(),
+            "subject": subject.title() if subject.isupper() else subject, "class": cls}
+
+
+def order_subtopics(subs: list, source: str) -> list:
+    """Subtopics in the order the textbook introduces them (first appearance of their distinctive words)."""
+    low = source.lower()
+
+    def pos(name):
+        words = [w for w in re.findall(r"[a-z]{5,}", name.lower()) if w not in ("motion", "velocity", "acceleration")]
+        hits = [low.find(w) for w in words if low.find(w) >= 0]
+        return min(hits) if hits else len(low)
+    return sorted(subs, key=lambda s: pos(s["name"]))
+
+
+def _find_anchor(text: str, anchor: str) -> int:
+    """Position of a quoted phrase in the section, ignoring spacing, case and PDF hyphenation."""
+    want = tob.norm(anchor)[:40]
+    if len(want) < 12:
+        return -1
+    letters, where = [], []
+    for i, ch in enumerate(text):
+        if ch.isalpha():
+            letters.append(ch.lower())
+            where.append(i)
+    hit = "".join(letters).find(want)
+    return where[hit] if hit >= 0 else -1
+
+
+def propose_subtopics(chapter: dict, num: str, title: str, source: str, book_subs: list, model: str) -> dict:
+    """A section the database has no topic for: Muse splits it into subtopics in textbook order, each anchored to the
+    exact words where it begins, and code checks every anchor is really in the text. Proposal only (local file)."""
+    hints = ("The book's own sub-headings (use them as subtopics, keep their wording):\n" +
+             "\n".join(f"- {s}" for s in book_subs) + "\n\n") if book_subs else ""
+    prompt = (f"You are organising NCERT {chapter['subject']} Class {chapter['class']}, Chapter {chapter['number']} "
+              f"{chapter['name']}, section {num} {title}, into subtopics for a question bank and study notes.\n\n"
+              "Split the section into 2-6 subtopics, in the order the textbook teaches them. Each subtopic is one idea a "
+              "teacher would test on its own (a definition with its properties, a law, a derivation, a named application). "
+              "Worked examples belong to the subtopic they practise; do not make a subtopic out of an example.\n"
+              "Names: short, exam-style, no numbering (e.g. \"Impulse\", \"Newton's second law in component form\").\n"
+              "starts_with: copy the first 8-12 words of the paragraph where the subtopic begins, EXACTLY as in the text.\n\n"
+              f"{hints}Return ONLY JSON: {{\"subtopics\": [{{\"name\": \"...\", \"starts_with\": \"...\", \"covers\": \"one line\"}}]}}\n\n"
+              f"Section text:\n<<<\n{source}\n>>>\n")
+    raw, info = core.realtime(model, prompt)
+    body = g.parse_json(raw) or {}
+    subs, last = [], -1
+    for s in body.get("subtopics") or []:
+        name = (s.get("name") or "").strip()
+        if not name:
+            continue
+        pos = _find_anchor(source, s.get("starts_with") or "")
+        key = core.slug(name)
+        subs.append({"key": key, "id": f"new:{num}:{key}", "name": name, "covers": s.get("covers"),
+                     "starts_with": s.get("starts_with"), "anchor_found": pos >= 0, "in_order": pos > last})
+        last = max(last, pos)
+    return {"number": num, "title": title, "model": model, "usd": info.get("usd"), "seconds": info.get("seconds"),
+            "subtopics": subs, "checked": {"anchors_found": sum(s["anchor_found"] for s in subs),
+                                           "in_textbook_order": all(s["in_order"] for s in subs), "count": len(subs)}}
+
+
+def proposals_path(chapter_id: str) -> str:
+    return os.path.join(tob.OUT_DIR, f"{chapter_id}.proposals.json")
+
+
+def load_proposals(chapter_id: str) -> dict:
+    p = proposals_path(chapter_id)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+def topic_configs(chapter_id: str, only: set = None, propose: bool = True, force: bool = False) -> tuple:
+    """Textbook-first: every section the book really has becomes a topic config, whether or not the DB has it.
+    matched  -> DB topic id + DB subtopics (ordered as the book teaches them)
+    book-only / matched without subtopics -> subtopics proposed by the model (cached in outlines/<id>.proposals.json),
+                ids "new:<num>:<key>", so the page works now and the personal layer switches on once topics are mapped
+    not-in-book / heading-only -> skipped with a reason, shown dashed in the topic bar."""
+    chapter = chapter_meta(chapter_id)
+    report = tob.chapter_outline(chapter_id)
+    outline = report.pop("_outline")
+    comp = report["completeness"]
+    if not comp["complete"] and not force:
+        # subtopics and notes are only as good as the topic list under them: stop before spending anything
+        raise SystemExit(f"{chapter['name']}: topic list is not complete, nothing generated.\n  - " +
+                         "\n  - ".join(comp["blockers"]) + "\n(see experiments/notes_gen/outlines/" + chapter_id +
+                         ".json; --force to generate anyway)")
+    tax = {t["id"]: t for t in get_chapter_taxonomy(chapter_id)}
+    proposals, model = load_proposals(chapter_id), get_task_model("notes")
+    cfgs, skipped = [], []
+    for row in report["rows"]:
+        num = row["number"]
+        if num is None or (only and num not in only):
+            continue   # custom (unnumbered) topics: see the taxonomy merge plan
+        db = tax.get((row.get("db_topic") or {}).get("id"))
+        name = re.sub(r"^\d{1,2}\.\d{1,2}\s+", "", db["name"]) if db else row["title"]
+        if row["status"] in ("not-in-book", "heading-only"):
+            skipped.append({"number": num, "id": db["id"] if db else None, "name": name, "status": "not-in-textbook",
+                            "note": "This section has no body text in the current NCERT book (rationalised syllabus)."})
+            continue
+        source = tob.section_text(outline, num)
+        known = KNOWN.get(db["id"]) if db else None
+        topic = {"id": db["id"] if db else None, "number": num, "name": name}
+        if known:
+            subs = known["subtopics"]
+        elif db and db.get("subtopics"):
+            subs = [{"key": core.slug(s["name"]), "id": s["id"], "name": s["name"]} for s in order_subtopics(db["subtopics"], source)]
+        else:
+            if num not in proposals:
+                if not propose:
+                    skipped.append({"number": num, "id": None, "name": name, "status": "needs-subtopics",
+                                    "note": "In the book, not in the database yet."})
+                    continue
+                proposals[num] = propose_subtopics(chapter, num, row["title"], source, row.get("book_subsections") or [], model)
+                with open(proposals_path(chapter_id), "w", encoding="utf-8") as fh:
+                    json.dump(proposals, fh, ensure_ascii=False, indent=1)
+            subs = [{k: s[k] for k in ("key", "id", "name")} for s in proposals[num]["subtopics"]]
+            topic["unmapped"] = True   # the page shows it; no DB topic yet, so no personal layer
+        cfgs.append({"chapter": chapter, "topic": topic,
+                     "source": f"NCERT {chapter['subject']} Class {chapter['class']}, Chapter {chapter['number']} ({chapter['name']}), Section {num}",
+                     "source_text": source, "subtopics": subs, "concepts": known["concepts"] if known else None,
+                     "out_path": os.path.join(DATA, chapter_id, f"{num}.note.json")})
+    cfgs.sort(key=lambda c: [int(x) for x in c["topic"]["number"].split(".")])
+    return chapter, cfgs, skipped
+
+
+def verify_topic(cfg: dict) -> dict:
+    """Jev coverage summary for the manifest (and the reviewer view)."""
+    note = json.load(open(cfg["out_path"], encoding="utf-8"))
+    statements, ans = core.coverage_verdicts(note, cfg["source_text"])
+    cov = {k: {"statement": statements[int(k[1:])], "verdict": a.choice, "confidence": round(a.confidence, 3)} for k, a in ans.items()}
+    vdir = os.path.join(os.path.dirname(cfg["out_path"]), "verify")
+    os.makedirs(vdir, exist_ok=True)
+    with open(os.path.join(vdir, f"{cfg['topic']['number']}.verify.json"), "w", encoding="utf-8") as fh:
+        json.dump({"model": "jev", "coverage": cov, "blocks": {}, "keywords": {}}, fh, ensure_ascii=False, indent=1)
+    vs = [c["verdict"] for c in cov.values()]
+    return {v: vs.count(v) for v in ("covered", "partly", "missing", "contradicted")}
+
+
+def textbook_check(chapter_id: str) -> dict:
+    """Book vs database summary from the outline report, so gaps are visible next to the notes."""
+    p = os.path.join(tob.OUT_DIR, f"{chapter_id}.json")
+    if not os.path.exists(p):
+        return {}
+    r = json.load(open(p, encoding="utf-8"))
+    return {"counts": r.get("counts"), "problems": r.get("problems"), "generated": r.get("generated")}
+
+
+def write_manifest(chapter: dict, cfgs: list, skipped: list, runs: dict):
+    path = os.path.join(DATA, chapter["id"], "manifest.json")
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"topics": []}
+    by_num = {t["number"]: t for t in old.get("topics", [])}
+    for cfg in cfgs:
+        if not os.path.exists(cfg["out_path"]):
+            continue
+        note = json.load(open(cfg["out_path"], encoding="utf-8"))
+        r = runs.get(cfg["topic"]["number"], {})
+        prev = by_num.get(cfg["topic"]["number"], {})
+        by_num[cfg["topic"]["number"]] = {
+            **prev, **cfg["topic"], "file": os.path.basename(cfg["out_path"]), "status": "ready",
+            # in the note's (textbook) order
+            "subtopics": [{"id": s.get("id"), "key": s.get("key"), "name": s.get("name")} for s in note.get("subtopics") or []],
+            "model": (note.get("author") or {}).get("model"), "mode": (note.get("author") or {}).get("mode"),
+            "generated_on": note.get("generated_on"),
+            **({"usd": r["total"]["usd"], "remaining_problems": len(r["remaining_problems"])} if r.get("total") else {}),
+            **({"jev": r["jev"]} if r.get("jev") else {})}
+    for s in skipped:
+        by_num.setdefault(s["number"], s)
+    topics = sorted(by_num.values(), key=lambda t: [int(x) for x in t["number"].split(".")])
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"schema": "qx-notes-chapter/v1", "chapter": chapter, "updated": time.strftime("%Y-%m-%d %H:%M"),
+                   "topics": topics, "textbook_check": textbook_check(chapter["id"])}, fh, ensure_ascii=False, indent=1)
+    return path
+
+
+def main():
+    args = sys.argv[1:]
+    chapter_id = args[0]
+    only = set(args[args.index("--topics") + 1].split(",")) if "--topics" in args else None
+    reuse = dict(x.split("=", 1) for x in args[args.index("--reuse") + 1].split(";")) if "--reuse" in args else {}
+    plan = "--plan" in args   # free: outline + what would be generated, no model calls
+    chapter, cfgs, skipped = topic_configs(chapter_id, only, propose=not plan, force="--force" in args)
+    print(f"{chapter['name']}: {len(cfgs)} topics with textbook text, {len(skipped)} without "
+          f"({', '.join(s['number'] + ' ' + s['status'] for s in skipped)})", flush=True)
+    for cfg in cfgs:
+        t = cfg["topic"]
+        print(f"   {t['number']:6} {'NEW ' if t.get('unmapped') else 'DB  '} {t['name'][:50]:50} {len(cfg['subtopics'])} subtopics, "
+              f"{len(cfg['source_text'])} chars", flush=True)
+    if plan or "--propose-only" in args:
+        return
+    runs = {}
+    if "--manifest-only" not in args:
+        primary, fallback = get_task_model("notes"), get_task_fallback("notes")
+        todo = []
+        for cfg in cfgs:
+            num = cfg["topic"]["number"]
+            if num in reuse:
+                os.makedirs(os.path.dirname(cfg["out_path"]), exist_ok=True)
+                shutil.copyfile(os.path.join(ROOT, reuse[num]), cfg["out_path"])
+                runs[num] = {"reused": reuse[num]}
+            else:
+                todo.append(cfg)
+
+        def go(cfg):
+            try:
+                r = core.run_topic(cfg, primary, fallback, force_fallback="--force-fallback" in args)
+            except Exception as e:
+                r = {"topic": cfg["topic"]["number"], "error": f"{type(e).__name__}: {e}"}
+            print(f"   {cfg['topic']['number']}: {r.get('model')} {r.get('mode')} ${r.get('total', {}).get('usd')} "
+                  f"{r.get('total', {}).get('seconds')}s, {len(r.get('remaining_problems') or [])} problems left {r.get('error', '')}", flush=True)
+            return r
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for r in pool.map(go, todo):
+                runs[r["topic"]] = r
+        for cfg in cfgs:  # Jev summary for every ready topic (also reused ones)
+            if os.path.exists(cfg["out_path"]):
+                try:
+                    runs.setdefault(cfg["topic"]["number"], {})["jev"] = verify_topic(cfg)
+                except Exception as e:
+                    print(f"   Jev verify {cfg['topic']['number']} skipped: {e}", flush=True)
+        old = json.load(open(RUNS, encoding="utf-8")) if os.path.exists(RUNS) else []
+        with open(RUNS, "w", encoding="utf-8") as fh:
+            json.dump(old + [{"chapter": chapter_id, "date": time.strftime("%Y-%m-%d %H:%M"), "runs": runs}], fh, ensure_ascii=False, indent=1)
+    print("manifest:", write_manifest(chapter, cfgs, skipped, runs))
+    for num, r in sorted(runs.items()):
+        print(f"   {num}: jev={r.get('jev')} usd={r.get('total', {}).get('usd')}")
+
+
+if __name__ == "__main__":
+    main()

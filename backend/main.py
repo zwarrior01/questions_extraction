@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import uuid
 from typing import List, Optional, Any, Dict
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException, BackgroundTasks
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, BackgroundTasks, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
@@ -1270,6 +1270,17 @@ async def api_update_question(question_id: int, payload: EditQuestionRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to update question: {e}")
+
+# Study notes, local preview of a real student's personal layer. Returns only what the Flutter app already
+# ships (Supabase URL + public anon key); the notes page then reads that student's answers read-only.
+# Localhost only: in the app, Flutter posts the student's own session to the page instead.
+@app.get("/api/notes/dev-session")
+async def notes_dev_session(request: Request, student: str):
+    if (request.client.host if request.client else "") not in ("127.0.0.1", "::1", "localhost"):
+        raise HTTPException(status_code=403, detail="Local preview only")
+    return {"type": "qx-notes:session", "supabaseUrl": os.getenv("SUPABASE_URL", ""),
+            "anonKey": os.getenv("SUPABASE_ANON_KEY", ""), "studentId": student}
+
 
 # Serve Frontend SPA
 @app.get("/")

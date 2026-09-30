@@ -170,6 +170,7 @@ function initNavigation() {
     navBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const targetTab = btn.getAttribute('data-tab');
+            if (!targetTab) return; // plain links (e.g. Study notes) navigate on their own
             activateTab(targetTab);
             const routeName = targetTab.replace('-tab', '');
             if (window.location.hash !== `#${routeName}`) {
@@ -4614,9 +4615,15 @@ async function loadGenChapterSources() {
             <p class="muted-note">${data.has_textbook
                 ? 'Generation, blueprints and taxonomy extraction use this chapter\'s textbook automatically. Only the sections relevant to the requested subtopics are sent to the model.'
                 : 'No textbook link on this chapter: add <code>textbook_url</code> to the chapter row, or paste an excerpt under Extra References.'}</p>`;
+        if (data.has_exemplar && data.exemplar_answers_inline) {
+            body.insertAdjacentHTML('beforeend', '<p class="muted-note"><i class="fa-solid fa-circle-info"></i> Answers are read from the questions PDF (printed under each question).</p>');
+        }
         if (panel) panel.style.display = data.has_exemplar ? 'block' : 'none';
         const reviewBtn = document.getElementById('exemplar-open-review-btn');
         if (reviewBtn) reviewBtn.style.display = data.exemplar_staged_count > 0 ? 'inline-flex' : 'none';
+        if (data.has_exemplar && !data.has_exemplar_answers && !exemplarNoKeyChosen(chapterId)) {
+            openExemplarAnswersModal(data);
+        }
     } catch (err) {
         body.innerHTML = `<p class="muted-note" style="color: #EF4444;">Could not load chapter sources: ${escapeHtml(err.message)}</p>`;
         if (panel) panel.style.display = 'none';
@@ -4632,10 +4639,85 @@ function setExemplarProgress(pct, text) {
     if (label && text) label.textContent = text;
 }
 
+// ---- Missing exemplar answer key: ask once per chapter ----
+function exemplarNoKeyChosen(chapterId) {
+    try { return localStorage.getItem('exemplar_no_key_' + chapterId) === '1'; } catch (e) { return false; }
+}
+
+function openExemplarAnswersModal(sources) {
+    const modal = document.getElementById('exemplar-answers-modal');
+    if (!modal) return;
+    document.getElementById('exemplar-answers-chapter').textContent = sources.chapter_name || 'This chapter';
+    document.getElementById('exemplar-answers-error').style.display = 'none';
+    document.getElementById('exemplar-answers-url').value = '';
+    modal.dataset.chapterId = sources.chapter_id;
+    modal.style.display = 'flex';
+}
+
+function closeExemplarAnswersModal() {
+    const modal = document.getElementById('exemplar-answers-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+async function saveExemplarAnswers() {
+    const modal = document.getElementById('exemplar-answers-modal');
+    const chapterId = modal?.dataset.chapterId;
+    const mode = document.querySelector('input[name="exemplar-answers-mode"]:checked')?.value || 'same';
+    const errBox = document.getElementById('exemplar-answers-error');
+    const btn = document.getElementById('exemplar-answers-save');
+    if (!chapterId) return;
+    if (mode === 'none') {
+        try { localStorage.setItem('exemplar_no_key_' + chapterId, '1'); } catch (e) { /* private mode */ }
+        closeExemplarAnswersModal();
+        showToast('Import will work out answers from the textbook and park them for your review.', 'info');
+        return;
+    }
+    const url = document.getElementById('exemplar-answers-url').value.trim();
+    if (mode === 'url' && !url) {
+        errBox.textContent = 'Paste the answers PDF link, or choose another option.';
+        errBox.style.display = 'block';
+        return;
+    }
+    btn.disabled = true;
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/chapters/${encodeURIComponent(chapterId)}/exemplar-answers`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: mode === 'url' ? url : '', same_as_questions: mode === 'same' })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Could not save the answers link');
+        closeExemplarAnswersModal();
+        showToast(mode === 'same' ? 'Answers will be read from the questions PDF.' : 'Answers link saved.', 'success');
+        loadGenChapterSources();
+    } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+function initExemplarAnswersModal() {
+    document.getElementById('exemplar-answers-close')?.addEventListener('click', closeExemplarAnswersModal);
+    document.getElementById('exemplar-answers-later')?.addEventListener('click', closeExemplarAnswersModal);
+    document.getElementById('exemplar-answers-save')?.addEventListener('click', saveExemplarAnswers);
+    document.querySelectorAll('input[name="exemplar-answers-mode"]').forEach(r => r.addEventListener('change', () => {
+        const urlInput = document.getElementById('exemplar-answers-url');
+        urlInput.disabled = document.querySelector('input[name="exemplar-answers-mode"]:checked')?.value !== 'url';
+        if (!urlInput.disabled) urlInput.focus();
+    }));
+}
+document.addEventListener('DOMContentLoaded', initExemplarAnswersModal);
+
 async function handleExemplarImport() {
     const chapterId = document.getElementById('gen-chapter-sel')?.value;
     if (!chapterId || !genChapterSources?.has_exemplar) {
         showToast('Select a chapter that has exemplar links first.', 'warning');
+        return;
+    }
+    if (!genChapterSources.has_exemplar_answers && !exemplarNoKeyChosen(chapterId)) {
+        openExemplarAnswersModal(genChapterSources);
         return;
     }
     const btn = document.getElementById('exemplar-import-btn');

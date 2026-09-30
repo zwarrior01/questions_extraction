@@ -1,0 +1,247 @@
+{
+  "schema": "qx-notes/v1",
+  "id": "phy11-ch2-2.3.claude",
+  "status": "prototype",
+  "generated_on": "2026-08-22",
+  "reading_level": "class10-75",
+  "language": "en",
+  "source": "NCERT Physics Class XI Part 1, Chapter 2 (Motion in a Straight Line), Section 2.3",
+  "chapter": { "id": "f4639796-d4a8-49ff-b761-032cde9d4ee2", "number": 2, "name": "Motion in a Straight Line", "subject": "Physics", "class": 11 },
+  "topic": { "id": "c303d4c5-e6f7-4a8b-0c1d-2e3f4a5b6c7d", "number": "2.3", "name": "Acceleration" },
+  "author": { "kind": "llm", "model": "claude-opus-5-5", "tag": "claude", "settings": { "written": "by hand in the Claude Code session, same spec" } },
+
+  "concepts": {
+    "avg-acc-formula":        { "label": "Average acceleration = Δv ÷ Δt", "block": "a-def-avg", "tip": "Change in velocity ÷ time interval. The bottom is always $(t_2 - t_1)$, never $(t_2 + t_1)$." },
+    "inst-acc-derivative":    { "label": "a = dv/dt (differentiate carefully)", "block": "a-ex-calc", "tip": "Differentiate twice from $x$. If $x$ is hidden inside (like $x^2 = 2 + t$), use the chain rule." },
+    "uniform-vs-nonuniform":  { "label": "Uniform vs non-uniform acceleration", "block": "a-trap-uniform", "tip": "Find $a$ first. If $a$ still has $t$ in it, the acceleration is non-uniform." },
+    "sign-speeding-up":       { "label": "Signs of v and a decide speeding up / slowing down", "block": "b-def-signs", "tip": "Same sign → speeding up. Opposite signs → slowing down. The size of $a$ can drop while speed still rises." },
+    "zero-v-nonzero-a":       { "label": "Zero velocity can have non-zero acceleration", "block": "c-trap-zero-v", "tip": "At the top of a throw, $v = 0$ but $a = g$ downward. That's why it comes back." },
+    "speed-vs-velocity-acc":  { "label": "Constant speed ≠ zero acceleration", "block": "c-para-both", "tip": "Acceleration watches velocity, not speed. If the direction changes, there is acceleration." },
+    "vt-slope":               { "label": "Slope of v–t graph = acceleration", "block": "d-para-shapes", "tip": "Constant $a$: v–t is a straight sloping line, and a–t is the flat horizontal line." },
+    "xt-curvature":           { "label": "Bend of x–t graph tells the sign of a", "block": "d-para-curves", "tip": "Curving up ∪ → $a > 0$, straight → $a = 0$, curving down ∩ → $a < 0$." },
+    "a-from-v-x":             { "label": "Acceleration from a v–x graph", "block": "d-trap-vx", "tip": "On a v–x graph, $a = v\\,\\dfrac{dv}{dx}$: velocity × slope, not just the slope." },
+    "vt-area-displacement":   { "label": "Area under v–t = displacement (not distance)", "block": "e-def-area", "tip": "Area above the axis is +, below is −. Distance = add the sizes of the areas." },
+    "at-area-dv":             { "label": "Area under a–t = change in velocity", "block": "e-ex-at", "tip": "Area gives Δv. Final velocity = initial velocity (with its sign) + area." },
+    "graph-shape-conversion": { "label": "Changing one graph into another", "block": "e-trap-shapes", "tip": "Constant $v$ → straight x–t. Steadily changing $v$ → curved x–t. The x–t peak is where $v = 0$." }
+  },
+
+  "intro": [
+    { "id": "i-para-1", "type": "para", "level": "core",
+      "text": "See, velocity doesn't stay the same for long. When the signal turns green, an auto goes from 0 to 30 km/h in a few seconds. Near a speed breaker, a bike slows right down. In both cases __velocity is changing__, and the quantity that measures **how fast velocity changes** is **acceleration**." },
+    { "id": "i-para-2", "type": "para", "level": "core", "quick": "Acceleration = rate of change of velocity with TIME (not distance). Galileo showed it is constant in free fall.",
+      "text": "Now the question people argued about: rate of change with *distance* or with *time*? Galileo studied falling objects and balls on inclined planes. He found that ==the change in velocity per unit time stays constant in free fall==, while the change per unit distance keeps decreasing as the object falls. So acceleration is defined **with time**." },
+    { "id": "i-hook-1", "type": "hook", "level": "more",
+      "text": "Position ➜ (changes) ➜ velocity ➜ (changes) ➜ acceleration. Each one is the *rate of change* of the one before it." }
+  ],
+
+  "subtopics": [
+    {
+      "key": "avg-inst", "id": "f3a3e3d1-1234-4567-890a-bcdef1234567", "name": "Average vs. Instantaneous Acceleration",
+      "blocks": [
+        { "id": "a-def-avg", "type": "definition", "level": "core", "term": "Average acceleration", "concepts": ["avg-acc-formula"],
+          "quick": "$\\bar a = \\dfrac{v_2 - v_1}{t_2 - t_1}$: change in velocity ÷ time interval, unit $\\mathrm{m\\,s^{-2}}$.",
+          "text": "The average acceleration over a time interval is the **change in velocity divided by the time interval**.",
+          "latex": "\\bar{a} = \\dfrac{v_2 - v_1}{t_2 - t_1} = \\dfrac{\\Delta v}{\\Delta t}",
+          "own_words": "How much the velocity changed ÷ how long it took." },
+        { "id": "a-para-graph", "type": "para", "level": "core", "concepts": ["avg-acc-formula"],
+          "text": "Think of it as velocity changing per second. SI unit is $\\mathrm{m\\,s^{-2}}$, meaning (m/s) per second. On a v–t graph, average acceleration is just the {{fig-vt-slope.chord|slope of the straight line (chord) joining the two points}}. Only the start and the end matter." },
+        { "id": "a-def-inst", "type": "definition", "level": "core", "term": "Instantaneous acceleration",
+          "quick": "$a = \\dfrac{dv}{dt}$ = slope of the tangent to the v–t curve at that instant.",
+          "text": "The acceleration at a particular instant: the limit of average acceleration as the time interval tends to zero. It equals the **slope of the tangent to the v–t curve** at that instant.",
+          "latex": "a = \\lim_{\\Delta t \\to 0} \\dfrac{\\Delta v}{\\Delta t} = \\dfrac{dv}{dt}",
+          "own_words": "Average acceleration over a super tiny bit of time." },
+        { "id": "a-para-tangent", "type": "para", "level": "core",
+          "text": "Now here's the neat part. Bring $t_2$ closer and closer to $t_1$, and the {{fig-vt-slope.chord|chord}} slowly turns into the {{fig-vt-slope.tangent|tangent}}. That's exactly how average becomes instantaneous." },
+        { "id": "a-fig-slope", "type": "figure", "level": "core", "template": "fig-vt-slope",
+          "caption": "Chord slope = average a. Tangent slope = instantaneous a. Tap the dotted words above to light up each part." },
+        { "id": "a-formula-const", "type": "formula", "level": "core", "name": "Constant acceleration",
+          "quick": "Constant $a$: average = instantaneous, and $v = v_0 + at$.",
+          "latex": "a = \\dfrac{v - v_0}{t - 0} \\quad\\Rightarrow\\quad v = v_0 + a t",
+          "where": [["v_0", "velocity at $t = 0$"], ["v", "velocity at time $t$"]],
+          "note": "In this chapter acceleration is **constant**, so the average equals the actual value at every instant." },
+        { "id": "a-formula-forms", "type": "formula", "level": "more", "name": "Other forms of instantaneous acceleration", "concepts": ["inst-acc-derivative"],
+          "quick": "$a = \\dfrac{dv}{dt} = \\dfrac{d^2x}{dt^2} = v\\dfrac{dv}{dx}$",
+          "latex": "a = \\dfrac{dv}{dt} = \\dfrac{d^2x}{dt^2} = v\\,\\dfrac{dv}{dx}",
+          "note": "Use $v\\dfrac{dv}{dx}$ when velocity is given in terms of **position** $x$, not time." },
+        { "id": "a-ex-calc", "type": "example", "level": "more", "concepts": ["inst-acc-derivative"],
+          "problem": "(i) $x = 4t^2 - 12t$. Find $a$.  (ii) $x^2 = 2 + t$. Find $a$ in terms of $x$.",
+          "steps": [
+            "(i) $v = \\dfrac{dx}{dt} = 8t - 12$, then $a = \\dfrac{dv}{dt} = 8\\ \\mathrm{m\\,s^{-2}}$. It's constant, so uniform acceleration.",
+            "(ii) Differentiate both sides with respect to $t$: $2x\\,\\dfrac{dx}{dt} = 1$, so $v = \\dfrac{1}{2x}$.",
+            "$a = \\dfrac{dv}{dt} = -\\dfrac{1}{2x^2}\\cdot\\dfrac{dx}{dt} = -\\dfrac{1}{2x^2}\\cdot\\dfrac{1}{2x} = -\\dfrac{1}{4x^3}$",
+            "==The extra $\\dfrac{dx}{dt}$ from the chain rule is where most people lose the mark.=="
+          ], "answer": "(i) $8\\ \\mathrm{m\\,s^{-2}}$  (ii) $-\\dfrac{1}{4x^3}$" },
+        { "id": "a-trap-uniform", "type": "trap", "level": "more", "concepts": ["uniform-vs-nonuniform"],
+          "quick": "If $a$ still contains $t$, the acceleration is non-uniform.",
+          "text": "**Uniform or non-uniform?** Don't guess from the shape of the equation. Find $a$. For $v = \\dfrac{t^2}{10} + 20$, $a = \\dfrac{t}{5}$, which still changes with time, so it's __non-uniform__." },
+        { "id": "a-trap-interval", "type": "trap", "level": "more", "concepts": ["avg-acc-formula"],
+          "quick": "Average a with variable a: $\\dfrac{\\int a\\,dt}{t_2 - t_1}$. Bottom is $t_2 - t_1$.",
+          "text": "With variable acceleration, $\\bar{a} = \\dfrac{\\int_{t_1}^{t_2} a\\,dt}{t_2 - t_1}$. The bottom is the **time interval** $(t_2 - t_1)$. Options with $(t_2 + t_1)$ are the classic trap." },
+        { "id": "a-topper", "type": "topper", "level": "more", "theory_key": "T-avg-inst",
+          "prompt": "What is average acceleration?",
+          "average": "Average acceleration is total velocity by total time.",
+          "topper": "Average acceleration over a time interval is the **change in velocity divided by the time interval**, $\\bar a = \\dfrac{v_2 - v_1}{t_2 - t_1}$. It is a **vector**, and its SI unit is $\\mathrm{m\\,s^{-2}}$.",
+          "why": "\"Total velocity ÷ total time\" isn't a physics quantity. The words **change in** and **time interval** get the mark, and *vector* plus the *unit* make it full marks." },
+        { "id": "a-check", "type": "check", "level": "more",
+          "questions": [
+            { "id": "a-q1", "q": "A bike's velocity drops from $10\\ \\mathrm{m/s}$ to $4\\ \\mathrm{m/s}$ in $3\\ \\mathrm{s}$ before a speed breaker. Average acceleration?", "options": ["$2\\ \\mathrm{m\\,s^{-2}}$", "$-2\\ \\mathrm{m\\,s^{-2}}$", "$4.7\\ \\mathrm{m\\,s^{-2}}$", "$-6\\ \\mathrm{m\\,s^{-2}}$"], "answer": 1, "why": "$\\bar a = \\dfrac{4 - 10}{3} = -2\\ \\mathrm{m\\,s^{-2}}$. The minus sign means it acts opposite to the motion." },
+            { "id": "a-q2", "q": "$x = 3t^3$ (SI units). Acceleration at $t = 1\\ \\mathrm{s}$ is", "options": ["$9\\ \\mathrm{m\\,s^{-2}}$", "$18\\ \\mathrm{m\\,s^{-2}}$", "$27\\ \\mathrm{m\\,s^{-2}}$", "$3\\ \\mathrm{m\\,s^{-2}}$"], "answer": 1, "why": "$v = 9t^2$ and $a = 18t$, so $a = 18\\ \\mathrm{m\\,s^{-2}}$ at $t = 1$. Differentiate twice." }
+          ],
+          "explain": { "prompt": "In your own words: how is instantaneous acceleration different from average acceleration?",
+            "key_points": ["Average = change in velocity ÷ a finite time interval", "Instantaneous = limit as Δt → 0, i.e. dv/dt", "Graph: chord slope (average) vs tangent slope (instantaneous)", "For constant acceleration both are equal"] } }
+      ]
+    },
+    {
+      "key": "signs", "id": "8d4ae8b3-a39b-48f9-a08e-7bd7228dbda6", "name": "Positive, negative acceleration and retardation",
+      "blocks": [
+        { "id": "b-para-dir", "type": "para", "level": "core",
+          "text": "Acceleration has a **direction**, just like velocity. In a straight line we first pick one direction as positive. After that, the __sign of $a$__ (+ or −) tells its direction, and nothing more." },
+        { "id": "b-def-signs", "type": "definition", "level": "core", "term": "The sign rule", "concepts": ["sign-speeding-up"],
+          "quick": "Same sign of v and a → speeding up. Opposite signs → slowing down (retardation).",
+          "text": "Speed **increases** when $v$ and $a$ have the ==same sign==. Speed **decreases** (retardation) when $v$ and $a$ have ==opposite signs==.",
+          "own_words": "Same sign → faster. Opposite sign → braking." },
+        { "id": "b-para-fig", "type": "para", "level": "core",
+          "text": "Look at the arrows: {{fig-signs.same|arrows pointing the same way}} mean speeding up, and {{fig-signs.opp|arrows pointing opposite ways}} mean slowing down. It doesn't matter which way the ball is moving." },
+        { "id": "b-fig-signs", "type": "figure", "level": "core", "template": "fig-signs", "caption": "Blue arrow = velocity, red arrow = acceleration." },
+        { "id": "b-para-cases", "type": "para", "level": "more",
+          "text": "NCERT shows four v–t lines for constant acceleration: {{fig-four-cases.a|(a) moving + and speeding up}}, {{fig-four-cases.b|(b) moving + and slowing down}}, {{fig-four-cases.c|(c) moving − and speeding up}}, and {{fig-four-cases.d|(d) slowing down, stopping at $t_1$, then coming back}}." },
+        { "id": "b-fig-cases", "type": "figure", "level": "more", "caption": "Velocity–time lines for constant acceleration (NCERT Fig. 2.3 idea). Below the t-axis means moving in the − direction.",
+          "spec": { "id": "fig-four-cases", "x": { "label": "t", "min": 0, "max": 4 }, "y": { "label": "v", "min": -4, "max": 4 },
+            "items": [
+              { "id": "a", "type": "curve", "fn": "1 + 0.6*x", "color": "v", "label": "(a)" },
+              { "id": "b", "type": "curve", "fn": "3.5 - 0.5*x", "color": "amber", "label": "(b)" },
+              { "id": "c", "type": "curve", "fn": "-1 - 0.6*x", "color": "red", "label": "(c)" },
+              { "id": "d", "type": "curve", "fn": "3 - 1.2*x", "color": "green", "label": "(d)" },
+              { "id": "d", "type": "point", "at": [2.5, 0], "label": "t₁: turns back" }
+            ] } },
+        { "id": "b-trap-neg", "type": "trap", "level": "more", "concepts": ["sign-speeding-up"],
+          "quick": "Negative a ≠ slowing down. Negative a with negative v = speeding up.",
+          "text": "**Negative acceleration ≠ slowing down.** A car moving in the − direction with negative acceleration is actually __speeding up__. Line (c) in the graph is exactly this." },
+        { "id": "b-trap-trend", "type": "trap", "level": "more", "concepts": ["sign-speeding-up"],
+          "quick": "Speed can rise while a decreases; speed can fall while a increases.",
+          "text": "Speed and the *size* of acceleration are separate stories. On a flyover you can ease off the accelerator, so $a$ gets smaller, yet you still go faster because $a$ hasn't become zero. In the same way, a body slowing down can have an __increasing__ acceleration." },
+        { "id": "b-def-ret", "type": "definition", "level": "more", "term": "Retardation (deceleration)",
+          "quick": "Retardation = acceleration opposite to velocity, so speed decreases.",
+          "text": "Acceleration that acts **opposite to the velocity**, so the speed decreases.", "own_words": "Braking." },
+        { "id": "b-topper", "type": "topper", "level": "more",
+          "prompt": "What does negative acceleration mean?",
+          "average": "Negative acceleration means the body is slowing down.",
+          "topper": "A negative sign only shows that acceleration points along the **negative direction** of the chosen axis. The body slows down only when acceleration is **opposite to its velocity**.",
+          "why": "Toppers separate the *sign* (direction) from the *effect* (speeding up or slowing down)." },
+        { "id": "b-check", "type": "check", "level": "more",
+          "questions": [
+            { "id": "b-q1", "q": "$v = -4\\ \\mathrm{m/s}$ and $a = -2\\ \\mathrm{m\\,s^{-2}}$. The body is", "options": ["slowing down", "speeding up", "at rest", "moving with constant speed"], "answer": 1, "why": "Same signs mean speeding up, here in the − direction." },
+            { "id": "b-q2", "q": "A particle's speed is increasing. Which of these MUST be true?", "options": ["Its acceleration is increasing", "Its acceleration is positive", "$v$ and $a$ have the same sign", "Its velocity is positive"], "answer": 2, "why": "Only the sign rule is guaranteed. The size of $a$ can even be decreasing." }
+          ],
+          "explain": { "prompt": "Can a body have negative acceleration and still speed up? Explain with an example.",
+            "key_points": ["Yes, if its velocity is also negative", "Same sign of v and a → speed increases", "Example: a car moving in the −x direction, accelerator pressed", "Negative only tells direction, not slowing down"] } }
+      ]
+    },
+    {
+      "key": "zero", "id": "e4ec37c1-be9a-4e12-afbd-cfe1665ead00", "name": "Zero acceleration",
+      "blocks": [
+        { "id": "c-para-both", "type": "para", "level": "core", "concepts": ["speed-vs-velocity-acc"],
+          "quick": "Acceleration can come from a change in speed, in direction, or both. Zero a = neither changes.",
+          "text": "Velocity has size (speed) and direction, so acceleration can come from ==a change in speed, a change in direction, or both==. Zero acceleration means __neither__ changes: the body moves with **uniform velocity** or stays at rest, and its x–t graph is a straight line." },
+        { "id": "c-trap-zero-v", "type": "trap", "level": "core", "concepts": ["zero-v-nonzero-a"],
+          "quick": "$v = 0$ does not mean $a = 0$ (top of a throw: $a = g$).",
+          "text": "**Zero velocity ≠ zero acceleration.** Throw a cricket ball straight up. At the very top $v = 0$ for an instant, but $a = g$ downward. That's exactly why it comes back down!" },
+        { "id": "c-trap-speed", "type": "trap", "level": "more", "concepts": ["speed-vs-velocity-acc"],
+          "quick": "Constant speed ≠ zero a, because direction can change.",
+          "text": "**Constant speed ≠ zero acceleration.** A ball bouncing back at the same speed, or a car going round a circular track, has changing velocity, so there *is* acceleration. It can even be variable." },
+        { "id": "c-hook", "type": "hook", "level": "more", "text": "Acceleration watches **velocity**, not speed." },
+        { "id": "c-check", "type": "check", "level": "more",
+          "questions": [
+            { "id": "c-q1", "q": "A ball thrown straight up is at its highest point. Then", "options": ["$v = 0,\\ a = 0$", "$v = 0,\\ a = g$ downward", "$v = g,\\ a = 0$", "$v$ and $a$ both upward"], "answer": 1, "why": "Velocity is zero for an instant, but gravity still pulls, so $a = g$ downward." },
+            { "id": "c-q2", "q": "A body moves with constant speed. Its acceleration", "options": ["must be zero", "must be constant", "may be non-zero", "must be negative"], "answer": 2, "why": "Speed can stay constant while the direction changes, and a change in direction is acceleration." }
+          ] }
+      ]
+    },
+    {
+      "key": "graphs", "id": "f3a3e3d2-1234-4567-890a-bcdef1234567", "name": "Graphical Interpretation",
+      "blocks": [
+        { "id": "d-para-rules", "type": "para", "level": "core", "quick": "v–t: slope = a. x–t: the bend tells the sign of a.",
+          "text": "Two graphs, two rules. On a **v–t graph**, ==slope = acceleration==. On an **x–t graph**, the ==bend (curvature)== tells you the sign of acceleration." },
+        { "id": "d-para-shapes", "type": "para", "level": "core", "concepts": ["vt-slope"],
+          "text": "For constant acceleration, the {{fig-vt-shapes.vt|v–t graph is a straight sloping line}} and the {{fig-vt-shapes.at|a–t graph is a flat, horizontal line}}. People mix these two up all the time. Remember, __the flat one is the a–t graph__." },
+        { "id": "d-fig-shapes", "type": "figure", "level": "more", "template": "fig-vt-shapes", "caption": "Same motion, two graphs. The slope of the left one is the height of the right one." },
+        { "id": "d-para-curves", "type": "para", "level": "core", "concepts": ["xt-curvature"],
+          "text": "{{fig-xt-curves.up|Curving upward like a cup ∪}} → $a > 0$. {{fig-xt-curves.straight|Straight line}} → $a = 0$. {{fig-xt-curves.down|Curving downward like a cap ∩}} → $a < 0$." },
+        { "id": "d-fig-curves", "type": "figure", "level": "core", "template": "fig-xt-curves", "caption": "Three x–t graphs starting at the same point (NCERT Fig. 2.2 idea)." },
+        { "id": "d-hook", "type": "hook", "level": "more", "text": "**Cup ∪ = plus (+)**: it holds water. **Cap ∩ = minus (−)**: water runs off." },
+        { "id": "d-trap-vx", "type": "trap", "level": "more", "concepts": ["a-from-v-x"],
+          "quick": "v–x graph: $a = v\\dfrac{dv}{dx}$, not just the slope.",
+          "text": "**Got a v–x graph (velocity vs position)?** The slope is NOT the acceleration. Use $a = v\\,\\dfrac{dv}{dx}$. Example: $v = 2x - 4$ gives $\\dfrac{dv}{dx} = 2$, so $a = (2x - 4)(2) = 4x - 8$." },
+        { "id": "d-para-kinks", "type": "para", "level": "more",
+          "text": "Side note from NCERT: textbook graphs often have sharp corners (kinks). Real motion never does, because velocity and acceleration __can't jump suddenly__. Real graphs are always smooth." },
+        { "id": "d-topper", "type": "topper", "level": "more", "theory_key": "T-graphs",
+          "prompt": "How do you find acceleration from graphs?",
+          "average": "Slope of the graph gives acceleration.",
+          "topper": "The **slope of the tangent to a v–t graph** gives instantaneous acceleration. On an **x–t graph**, upward curvature means $a > 0$, downward curvature means $a < 0$, and a straight line means $a = 0$.",
+          "why": "Always say *which* graph. \"Slope of the graph\" gives velocity on an x–t graph but acceleration on a v–t graph." },
+        { "id": "d-check", "type": "check", "level": "more",
+          "questions": [
+            { "id": "d-q1", "q": "An x–t graph is a straight line with positive slope. The acceleration is", "options": ["positive", "negative", "zero", "increasing"], "answer": 2, "why": "A straight x–t line means constant velocity, so $a = 0$." },
+            { "id": "d-q2", "q": "A v–t graph is a straight line going downward. The acceleration is", "options": ["zero", "constant and negative", "increasing", "constant and positive"], "answer": 1, "why": "The slope is constant and negative." }
+          ],
+          "explain": { "prompt": "Looking at an x–t graph, how can you tell whether acceleration is positive, negative or zero?",
+            "key_points": ["Look at the bend (curvature), not the slope", "Curving up (∪) → a > 0", "Curving down (∩) → a < 0", "Straight line → a = 0 (uniform velocity)"] } }
+      ]
+    },
+    {
+      "key": "area", "id": "f3a3e3d3-1234-4567-890a-bcdef1234567", "name": "Area Under the Curve",
+      "blocks": [
+        { "id": "e-def-area", "type": "definition", "level": "core", "term": "Area under a v–t graph", "concepts": ["vt-area-displacement"],
+          "quick": "Area under v–t = displacement (above axis +, below −).",
+          "text": "The area under the velocity–time curve over a given time interval equals the **displacement** in that interval.",
+          "own_words": "Area above the time axis counts +, area below counts −." },
+        { "id": "e-para-why", "type": "para", "level": "core",
+          "text": "Easy check: if velocity stays constant at $u$, the v–t graph is a flat line. The area under it from $0$ to $T$ is a rectangle, $u \\times T$, and that's exactly the displacement. The same idea works for any shape." },
+        { "id": "e-para-slider", "type": "para", "level": "core",
+          "text": "Drag the slider below. The {{fig-area.pos|green area}} (moving forward) adds, and the {{fig-area.neg|red area}} (moving back) __subtracts__. Watch displacement and distance split apart after $t = 3\\ \\mathrm{s}$." },
+        { "id": "e-fig-area", "type": "figure", "level": "core", "template": "fig-area", "caption": "v = 6 − 2t. It moves forward, stops at t = 3 s, then comes back." },
+        { "id": "e-para-units", "type": "para", "level": "more",
+          "text": "NCERT asks: *how can an area be a distance?* Check the axes. The height is in m/s and the base is in s, so the area is $\\mathrm{m/s} \\times \\mathrm{s} = \\mathrm{m}$. Units never lie." },
+        { "id": "e-trap-dist", "type": "trap", "level": "more", "concepts": ["vt-area-displacement"],
+          "quick": "Distance = sum of the sizes of the areas; displacement = signed sum.",
+          "text": "**Distance ≠ displacement.** Distance = add the areas as positive numbers. Displacement = add them *with signs*. They're equal only when the graph never dips below the time axis." },
+        { "id": "e-def-at", "type": "definition", "level": "core", "term": "Area under an a–t graph", "concepts": ["at-area-dv"],
+          "quick": "Area under a–t = Δv. Then $v = u + \\text{area}$.",
+          "text": "The area under the acceleration–time curve gives the **change in velocity** ($\\Delta v$), not the velocity itself.",
+          "latex": "v_{\\text{final}} = v_{\\text{initial}} + (\\text{area under the a–t graph})",
+          "own_words": "Area tells how much velocity changed. Add it to where you started." },
+        { "id": "e-ex-at", "type": "example", "level": "more", "concepts": ["at-area-dv"],
+          "problem": "Initial velocity $u = -5\\ \\mathrm{m/s}$. The area under the a–t graph from 0 to 8 s is $+20\\ \\mathrm{m/s}$. Find $v$ at 8 s.",
+          "steps": [
+            "Area = change in velocity, so $\\Delta v = +20\\ \\mathrm{m/s}$.",
+            "$v = u + \\Delta v = (-5) + 20 = +15\\ \\mathrm{m/s}$.",
+            "==Keep the sign of $u$. Don't just subtract the numbers.=="
+          ], "answer": "$+15\\ \\mathrm{m/s}$" },
+        { "id": "e-trap-shapes", "type": "trap", "level": "more", "concepts": ["graph-shape-conversion"],
+          "quick": "v–t → x–t: constant v gives a straight line, changing v gives a curve; the peak is where v = 0.",
+          "text": "**Turning a v–t graph into an x–t graph:** where $v$ is constant, x–t is a straight line. Where $v$ changes steadily, x–t is a __curve (parabola)__, not a straight line. The x–t peak is where $v = 0$." },
+        { "id": "e-topper", "type": "topper", "level": "more", "theory_key": "T-area",
+          "prompt": "What does the area under a v–t graph represent?",
+          "average": "Area under v–t graph is distance travelled.",
+          "topper": "The area under a v–t graph gives the **displacement**. Areas above the time axis are positive and areas below are negative. **Distance** is the sum of the *magnitudes* of these areas.",
+          "why": "*Displacement* is the word that gets the mark. \"Above +, below −\" shows you really get it." },
+        { "id": "e-check", "type": "check", "level": "more",
+          "questions": [
+            { "id": "e-q1", "q": "$v = +4\\ \\mathrm{m/s}$ for 0–2 s, then $v = -4\\ \\mathrm{m/s}$ for 2–3 s. Displacement in 0–3 s?", "options": ["$12\\ \\mathrm{m}$", "$4\\ \\mathrm{m}$", "$8\\ \\mathrm{m}$", "$-4\\ \\mathrm{m}$"], "answer": 1, "why": "$(+4)(2) + (-4)(1) = 8 - 4 = 4\\ \\mathrm{m}$." },
+            { "id": "e-q2", "q": "For the same motion, the distance travelled in 0–3 s is", "options": ["$4\\ \\mathrm{m}$", "$8\\ \\mathrm{m}$", "$12\\ \\mathrm{m}$", "$0\\ \\mathrm{m}$"], "answer": 2, "why": "Add the sizes: $8 + 4 = 12\\ \\mathrm{m}$." }
+          ],
+          "explain": { "prompt": "What do the area under a v–t graph and the area under an a–t graph each tell you?",
+            "key_points": ["v–t area = displacement (with signs)", "Distance = sum of the sizes of the v–t areas", "a–t area = change in velocity Δv", "Final velocity = initial velocity + a–t area"] } }
+      ]
+    }
+  ],
+
+  "recap": [
+    "$\\bar a = \\dfrac{\\Delta v}{\\Delta t}$ (average) and $a = \\dfrac{dv}{dt}$ (instantaneous). Unit $\\mathrm{m\\,s^{-2}}$.",
+    "Constant acceleration: $v = v_0 + at$.",
+    "Same sign of $v$ and $a$ → speeding up. Opposite signs → slowing down.",
+    "$v = 0$ doesn't mean $a = 0$. Constant speed doesn't mean $a = 0$.",
+    "v–t slope = $a$. x–t bend: ∪ → $a > 0$, ∩ → $a < 0$, straight → $a = 0$.",
+    "Area under v–t = displacement (signed). Area under a–t = change in velocity."
+  ]
+}

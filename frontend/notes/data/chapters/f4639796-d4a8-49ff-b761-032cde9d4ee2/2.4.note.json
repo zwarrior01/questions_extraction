@@ -1,0 +1,1139 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "f4639796-2.4",
+ "status": "draft",
+ "generated_on": "2026-09-29",
+ "reading_level": "class10-75",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 2 (Motion In A Straight Line), Section 2.4",
+ "chapter": {
+  "id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "number": 2,
+  "name": "Motion In A Straight Line",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "d404e5d6-f7a8-4b9c-1d2e-3f4a5b6c7d8e",
+  "number": "2.4",
+  "name": "Kinematic equations for uniformly accelerated motion"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "muse-spark-1.3-contributor",
+  "mode": "realtime",
+  "spec": "v1.1",
+  "settings": {
+   "reasoning_effort": "low",
+   "temperature": 0.4
+  }
+ },
+ "concepts": {
+  "selection-of-kinematic-equations-v-t-relation": {
+   "label": "First equation v = v0 + at",
+   "block": "sel-para-1",
+   "tip": "If a is constant, v grows linearly with t — check v0 at t=0."
+  },
+  "selection-of-kinematic-equations-avg-velocity": {
+   "label": "Average velocity for uniform a",
+   "block": "sel-def-avg",
+   "tip": "Use (v0+v)/2 only when acceleration is constant."
+  },
+  "selection-of-kinematic-equations-choice": {
+   "label": "Choosing equation without t or x",
+   "block": "sel-para-2",
+   "tip": "Missing t? Use v² = v0² + 2ax; missing x? Use v = v0+at."
+  },
+  "selection-of-kinematic-equations-general-x0": {
+   "label": "General form with x0",
+   "block": "sel-form-all",
+   "tip": "If x≠0 at t=0, replace x by (x−x0)."
+  },
+  "displacement-in-nth-second-formula": {
+   "label": "Snth = v0 + a(2n−1)/2",
+   "block": "nth-form-1",
+   "tip": "Snth is only the nth second, not total n seconds."
+  },
+  "displacement-in-nth-second-sign": {
+   "label": "Sign of Snth with retardation",
+   "block": "nth-para-1",
+   "tip": "Keep signs: v0 positive, a negative if slowing — Snth can turn negative."
+  },
+  "displacement-in-nth-second-vs-total": {
+   "label": "Snth vs total displacement",
+   "block": "nth-trap-1",
+   "tip": "Total x = v0n+½an²; nth = x(n)−x(n−1)."
+  },
+  "graphical-derivation-area": {
+   "label": "Displacement as area under v–t",
+   "block": "graph-para-1",
+   "tip": "Displacement = area under v–t, not slope."
+  },
+  "graphical-derivation-split": {
+   "label": "Rectangle + triangle to x = v0t+½at²",
+   "block": "graph-form-1",
+   "tip": "Rectangle v0t + triangle ½(v−v0)t = total x."
+  },
+  "graphical-derivation-third-eq": {
+   "label": "Eliminating t to get v² equation",
+   "block": "graph-para-2",
+   "tip": "Put t=(v−v0)/a in x=vt_avg to get v² relation."
+  },
+  "calculus-derivation-vt": {
+   "label": "Integrating a = dv/dt",
+   "block": "calc-para-1",
+   "tip": "Constant a integrates to v0+at; don't forget +v0 constant."
+  },
+  "calculus-derivation-xv": {
+   "label": "Using v dv = a dx",
+   "block": "calc-form-3",
+   "tip": "For v–x relation use a = v dv/dx, not a = dv/dt."
+  },
+  "calculus-derivation-nonuniform": {
+   "label": "Calculus works for non-uniform a",
+   "block": "calc-para-2",
+   "tip": "Graphical area trick needs constant a; calculus works even if a varies."
+  },
+  "stopping-distance-formula": {
+   "label": "Stopping distance ds = v0²/2|a|",
+   "block": "stop-form-1",
+   "tip": "Final v=0, so 0 = v0²+2a·ds with a negative."
+  },
+  "stopping-distance-square": {
+   "label": "Doubling speed quadruples distance",
+   "block": "stop-para-1",
+   "tip": "ds ∝ v0² — 2× speed means 4× distance."
+  },
+  "stopping-distance-braking": {
+   "label": "Deceleration vs stopping distance",
+   "block": "stop-trap-1",
+   "tip": "Bigger brakes = bigger |a| = smaller ds."
+  },
+  "galileo-s-law-of-odd-numbers-ratio": {
+   "label": "1:3:5:7 ratio for successive intervals",
+   "block": "gal-para-1",
+   "tip": "Ratio is for successive equal times, starting from rest."
+  },
+  "galileo-s-law-of-odd-numbers-condition": {
+   "label": "Starts from rest, uniform g",
+   "block": "gal-trap-1",
+   "tip": "Check v0=0; if thrown, odd-number rule fails."
+  },
+  "galileo-s-law-of-odd-numbers-proof": {
+   "label": "Difference of t² positions",
+   "block": "gal-form-1",
+   "tip": "Distance in nth interval = y(nτ)−y((n−1)τ)."
+  },
+  "reaction-time-concept": {
+   "label": "Reaction time as free fall time",
+   "block": "react-para-1",
+   "tip": "During reaction, car moves uniformly; after braking, retarded."
+  },
+  "reaction-time-ruler": {
+   "label": "Ruler drop d = ½g tr²",
+   "block": "react-form-1",
+   "tip": "Ruler starts at rest: tr = √(2d/g)."
+  },
+  "reaction-time-thinking-distance": {
+   "label": "Thinking distance = v0·tr",
+   "block": "react-trap-1",
+   "tip": "Add v0·tr to braking distance for total stopping distance."
+  },
+  "free-fall-sign": {
+   "label": "Sign convention with upward positive",
+   "block": "free-para-1",
+   "tip": "Up positive → a=−g, v and y turn negative on fall."
+  },
+  "free-fall-equations": {
+   "label": "Free-fall equations from rest",
+   "block": "free-form-1",
+   "tip": "Put v0=0, a=−g in the three equations."
+  },
+  "free-fall-graphs": {
+   "label": "a–t, v–t, y–t shapes",
+   "block": "free-para-2",
+   "tip": "a flat, v straight line down, y parabola opening down."
+  }
+ },
+ "intro": [
+  {
+   "id": "intro-para-1",
+   "type": "para",
+   "level": "core",
+   "text": "See, till now velocity was mostly constant. But what about a Metro starting from a station or a bike braking before a speed breaker? Here __velocity changes at a steady rate__, and we need equations that connect $x$, $v_0$, $v$, $a$ and $t$. That is exactly what ==uniformly accelerated motion== gives you."
+  }
+ ],
+ "subtopics": [
+  {
+   "key": "selection-of-kinematic-equations",
+   "id": "bcce2d08-a2d6-48cc-b842-801ee75d5fc2",
+   "name": "Selection of kinematic equations",
+   "blocks": [
+    {
+     "id": "sel-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "selection-of-kinematic-equations-v-t-relation"
+     ],
+     "text": "See, when an auto starts at a green signal with steady pickup, its **velocity** grows uniformly. If initial velocity is $v_0$ and **acceleration** $a$ is constant, after time $t$ what is $v$? You just add the gain $at$, so ==$v = v_0 + at$==. Isn't that just speed plus extra speed? And remember __acceleration must be constant__ for all these equations.",
+     "quick": "Constant a: velocity gain in time t is at."
+    },
+    {
+     "id": "sel-def-avg",
+     "type": "definition",
+     "level": "core",
+     "concepts": [
+      "selection-of-kinematic-equations-avg-velocity"
+     ],
+     "term": "Average velocity (uniform acceleration)",
+     "text": "For motion with constant acceleration, average velocity is the arithmetic mean of initial and final velocities.",
+     "latex": "v_{av} = \\dfrac{v_0 + v}{2}",
+     "own_words": "See, steady rise means average is just middle of start and end.",
+     "quick": "Constant a only: vav = (v0+v)/2."
+    },
+    {
+     "id": "sel-form-all",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "selection-of-kinematic-equations-general-x0",
+      "selection-of-kinematic-equations-choice"
+     ],
+     "name": "Kinematic equations (constant a, x0 = 0)",
+     "latex": "v = v_0 + at, \\quad x = v_0t + \\dfrac{1}{2}at^2, \\quad v^2 = v_0^2 + 2ax",
+     "where": [
+      [
+       "$v_0$",
+       "velocity at t=0"
+      ],
+      [
+       "$v$",
+       "velocity at time t"
+      ],
+      [
+       "$a$",
+       "constant acceleration"
+      ],
+      [
+       "$x$",
+       "displacement from origin"
+      ]
+     ],
+     "note": "If position at t=0 is $x_0$, replace $x$ by $x-x_0$.",
+     "quick": "Three equations link v0, v, a, t, x for constant a."
+    },
+    {
+     "id": "sel-para-2",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "selection-of-kinematic-equations-choice"
+     ],
+     "text": "Now here's the catch: which formula to use in a numerical? Think of what is missing. No displacement $x$ given? Use {{fig-vt-shapes.vt|$v = v_0 + at$}}. No time $t$? Use $v^2 = v_0^2 + 2ax$. No final $v$? Use $x = v_0t + \\frac{1}{2}at^2$. See, __pick by the missing quantity__ and you save two minutes.",
+     "quick": "Missing x, t, or v decides which equation to pick."
+    },
+    {
+     "id": "sel-trap-1",
+     "type": "trap",
+     "level": "more",
+     "text": "Using $x = v_0t + \\frac{1}{2}at^2$ when $x_0 \\ne 0$. If the body does not start at origin, use $x = x_0 + v_0t + \\frac{1}{2}at^2$ and $v^2 = v_0^2 + 2a(x-x_0)$.",
+     "quick": "If start not at 0, use (x−x0) not x."
+    },
+    {
+     "id": "sel-hook-1",
+     "type": "hook",
+     "level": "more",
+     "text": "VAT-XV: V=v0+at, AT: x=v0t+½at², XV: v²=v0²+2ax — the missing letter tells you the formula."
+    },
+    {
+     "id": "sel-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "State the kinematic equations for uniformly accelerated motion.",
+     "average": "v = u+at, s = ut+½at², v²-u² = 2as. They are for acceleration motion.",
+     "topper": "For motion in a straight line with constant acceleration $a$, with $v_0$ at $t=0$ and position $x_0$: $v = v_0+at$, $x = x_0+v_0t+\\frac{1}{2}at^2$, $v^2 = v_0^2+2a(x-x_0)$.",
+     "why": "States constant-a condition, defines symbols, includes general x0 form."
+    },
+    {
+     "id": "sel-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sel-q1",
+       "q": "Which equation is correct for constant acceleration with x=0 at t=0?",
+       "options": [
+        "$x = v_0t + \\frac{1}{2}at^2$",
+        "$x = vt - \\frac{1}{2}at^2$ only",
+        "$v_{av} = v_0 + v$",
+        "$v^2 = v_0 + 2ax^2$"
+       ],
+       "answer": 0,
+       "why": "Standard second equation; others have wrong factors."
+      },
+      {
+       "id": "sel-q2",
+       "q": "A car has v0=5 m/s, a=2 m/s². v after 3 s?",
+       "options": [
+        "8 m/s",
+        "11 m/s",
+        "10 m/s",
+        "6 m/s"
+       ],
+       "answer": 1,
+       "why": "v = 5+2×3 = 11 m/s."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "graphical-derivation",
+   "id": "f4a4e4d1-1234-4567-890a-bcdef1234567",
+   "name": "Graphical Derivation",
+   "blocks": [
+    {
+     "id": "graph-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "graphical-derivation-area"
+     ],
+     "text": "See, a **v-t graph** is like a speedometer record. For constant **acceleration**, it is a straight sloping line starting at $v_0$. Now what is the {{fig-vt-graph.line|area under this line}} from $0$ to $t$? That area is exactly ==displacement $x$==. Can you see why area becomes distance? And __area under $v$-$t$ = displacement__ is the golden rule.",
+     "quick": "Displacement = area under v–t graph."
+    },
+    {
+     "id": "graph-fig-1",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-vt-graph",
+     "tool": "graph",
+     "params": {
+      "x": {
+       "label": "t",
+       "min": 0,
+       "max": 5
+      },
+      "y": {
+       "label": "v",
+       "min": 0,
+       "max": 12
+      },
+      "items": [
+       {
+        "id": "line",
+        "type": "line",
+        "from": [
+         0,
+         4
+        ],
+        "to": [
+         4,
+         10
+        ],
+        "color": "v",
+        "label": "v = v0 + at"
+       },
+       {
+        "id": "rect",
+        "type": "area",
+        "fn": "4",
+        "from": 0,
+        "to": 4,
+        "color": "pos"
+       }
+      ]
+     },
+     "caption": "Area under v–t line: rectangle v0t plus triangle ½at²"
+    },
+    {
+     "id": "graph-form-1",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "graphical-derivation-split"
+     ],
+     "name": "Displacement from area",
+     "latex": "x = v_0t + \\dfrac{1}{2}(v-v_0)t = v_0t + \\dfrac{1}{2}at^2",
+     "where": [
+      [
+       "$v_0t$",
+       "rectangle area"
+      ],
+      [
+       "$\\frac{1}{2}(v-v_0)t$",
+       "triangle ABC area"
+      ]
+     ],
+     "quick": "Area = rectangle v0t + triangle ½at²."
+    },
+    {
+     "id": "graph-para-2",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "graphical-derivation-third-eq"
+     ],
+     "text": "Think of **average velocity** on a flyover. Since $v$ rises steadily with constant **acceleration**, average is just middle value $\\frac{v_0+v}{2}$, so $x = \\frac{v_0+v}{2}t$. Now eliminate $t = \\frac{v-v_0}{a}$ and you get ==$v^2 = v_0^2 + 2ax$==. See, __no $t$ in this one__ — perfect for speed breakers where time is not known.",
+     "quick": "Average (v0+v)/2 times t gives v² = v0²+2ax."
+    },
+    {
+     "id": "graph-trap-1",
+     "type": "trap",
+     "level": "more",
+     "text": "Taking slope of v–t as displacement. Slope of v–t is acceleration $a$, area is displacement $x$. For x–t graph it is reverse: slope is velocity.",
+     "quick": "v–t slope = a; v–t area = x."
+    },
+    {
+     "id": "graph-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Derive x = v0t + ½at² graphically.",
+     "average": "Area under v-t graph gives displacement, so we get the formula with rectangle and triangle.",
+     "topper": "For uniform $a$, $v$-$t$ graph is a straight line $v=v_0+at$. Displacement $x$ = area between 0 and $t$ = area of rectangle $v_0t$ + area of triangle $\\frac{1}{2}(v-v_0)t = v_0t+\\frac{1}{2}at^2$ since $v-v_0=at$.",
+     "why": "Names graph shape, splits area, substitutes v−v0=at."
+    },
+    {
+     "id": "graph-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "graph-q1",
+       "q": "Area under v–t graph between 0 and t equals?",
+       "options": [
+        "acceleration",
+        "displacement",
+        "average speed",
+        "jerk"
+       ],
+       "answer": 1,
+       "why": "Area = v×t summed = displacement."
+      },
+      {
+       "id": "graph-q2",
+       "q": "Triangle part of area equals?",
+       "options": [
+        "$v_0t$",
+        "$\\frac{1}{2}at^2$",
+        "$at$",
+        "$v^2/2a$"
+       ],
+       "answer": 1,
+       "why": "Base t, height at, area ½×t×at."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "calculus-derivation",
+   "id": "f4a4e4d2-1234-4567-890a-bcdef1234567",
+   "name": "Calculus Derivation",
+   "blocks": [
+    {
+     "id": "calc-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "calculus-derivation-vt"
+     ],
+     "text": "See, calculus sounds scary but it only means rate of change. **Acceleration** is rate of change of velocity, written once as $a = \\frac{dv}{dt}$. So small change $dv = a\\,dt$. Add up all small changes from $0$ to $t$ and you get ==$v = v_0 + at$==. Isn't integration just smart adding? And __$v_0$ is the starting value__ you cannot forget.",
+     "quick": "a = dv/dt integrates to v = v0+at."
+    },
+    {
+     "id": "calc-form-2",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "calculus-derivation-vt"
+     ],
+     "name": "Velocity and position by integration",
+     "latex": "v = v_0 + at, \\quad x = x_0 + v_0t + \\dfrac{1}{2}at^2",
+     "where": [
+      [
+       "$\\frac{dx}{dt}$",
+       "velocity v"
+      ],
+      [
+       "$x_0$",
+       "position at t=0"
+      ]
+     ],
+     "quick": "Integrate v = dx/dt to get x0+v0t+½at²."
+    },
+    {
+     "id": "calc-para-2",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "calculus-derivation-nonuniform",
+      "calculus-derivation-xv"
+     ],
+     "text": "Now here's the neat part. Velocity is rate of change of **displacement**, $v = \\frac{dx}{dt}$, so $dx = v\\,dt = (v_0+at)dt$. Add it up and the $\\frac{1}{2}at^2$ pops out. The bonus? This method also works when $a$ is not constant. So __calculus is the general tool__, graphs need constant $a$.",
+     "quick": "Calculus works even when a is not constant."
+    },
+    {
+     "id": "calc-form-3",
+     "type": "formula",
+     "level": "more",
+     "concepts": [
+      "calculus-derivation-xv"
+     ],
+     "name": "Third equation via chain rule",
+     "latex": "v\\,dv = a\\,dx, \\quad v^2 = v_0^2 + 2a(x-x_0)",
+     "where": [
+      [
+       "$v\\frac{dv}{dx}$",
+       "acceleration a"
+      ]
+     ],
+     "quick": "v dv = a dx gives v² = v0²+2a(x−x0)."
+    },
+    {
+     "id": "calc-trap-1",
+     "type": "trap",
+     "level": "more",
+     "text": "Dropping the constant of integration $v_0$ or $x_0$. $\\int dv = v-v_0$, not $v$; $\\int dx = x-x_0$, not $x$. Always apply limits $v_0\\to v$, $x_0\\to x$.",
+     "quick": "Integrate with limits: v−v0 and x−x0."
+    },
+    {
+     "id": "calc-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Obtain equations of motion by calculus method.",
+     "average": "dv/dt = a so integrating we get v = u+at and similarly s = ut+½at².",
+     "topper": "With constant $a$: $a=dv/dt$ gives $\\int_{v_0}^{v}dv = a\\int_0^t dt$, so $v=v_0+at$. Then $v=dx/dt$ gives $\\int_{x_0}^{x}dx = \\int_0^t(v_0+at)dt$, so $x=x_0+v_0t+\\frac{1}{2}at^2$. Also $a=v\\,dv/dx$ gives $v^2=v_0^2+2a(x-x_0)$.",
+     "why": "Shows limits, constant-a step, all three equations with x0."
+    },
+    {
+     "id": "calc-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "calc-q1",
+       "q": "Which step gives v = v0+at?",
+       "options": [
+        "$\\int_{v_0}^{v}dv = \\int_0^t a\\,dt$ with a constant",
+        "$\\int dv = \\int v\\,dt$",
+        "$v\\,dv = a\\,dx$ with v constant",
+        "$\\int dx = \\int a\\,dt$"
+       ],
+       "answer": 0,
+       "why": "Integrating dv = a dt with limits gives v−v0 = at."
+      },
+      {
+       "id": "calc-q2",
+       "q": "Advantage of calculus method?",
+       "options": [
+        "Needs no maths",
+        "Works for non-uniform a also",
+        "Gives only v-t relation",
+        "Works only if v0=0"
+       ],
+       "answer": 1,
+       "why": "Integration holds even if a(t) varies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "displacement-in-nth-second",
+   "id": "d1e8d386-1f9a-4ccf-b590-413be95d91e9",
+   "name": "Displacement in nth second",
+   "blocks": [
+    {
+     "id": "nth-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "displacement-in-nth-second-vs-total",
+      "displacement-in-nth-second-sign"
+     ],
+     "text": "See, total **displacement** in $n$ seconds and distance in the $n$th second are different. Think of a Metro with constant **acceleration**: distance in the 3rd second means only from $t=2$ to $t=3$. So subtract: $x(n)-x(n-1)$. That gives ==distance in just that one second==. Got it? And __use $n$, not $t$, here__.",
+     "quick": "nth-second = total(n) minus total(n−1)."
+    },
+    {
+     "id": "nth-form-1",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "displacement-in-nth-second-formula"
+     ],
+     "name": "Displacement in nth second",
+     "latex": "x_{nth} = v_0 + \\dfrac{a}{2}(2n-1)",
+     "where": [
+      [
+       "$x_{nth}$",
+       "displacement during nth second only"
+      ],
+      [
+       "$n$",
+       "1,2,3,... integer"
+      ]
+     ],
+     "note": "Valid for constant a with x=0 at t=0; else it gives (x_n − x_{n−1}).",
+     "quick": "Snth = v0 + a(2n−1)/2 for constant a."
+    },
+    {
+     "id": "nth-ex-1",
+     "type": "example",
+     "level": "more",
+     "problem": "Car v0=5 m/s, a=2 m/s². Find displacement in 3rd second.",
+     "steps": [
+      "Total 3 s: x3 = 5×3+½×2×9 = 24 m",
+      "Total 2 s: x2 = 5×2+½×2×4 = 14 m",
+      "3rd second: 24−14 = 10 m; by formula 5+1×(5)=10 m"
+     ],
+     "answer": "10 m"
+    },
+    {
+     "id": "nth-trap-1",
+     "type": "trap",
+     "level": "more",
+     "concepts": [
+      "displacement-in-nth-second-vs-total"
+     ],
+     "text": "Putting $t=n$ in $x_{nth}$ formula to get total distance. $x_{nth}$ is only one second; total $n$ seconds is $x = v_0n+\\frac{1}{2}an^2$. Check whether question says “in nth second” or “in n seconds”.",
+     "quick": "nth second ≠ n seconds; check wording twice."
+    },
+    {
+     "id": "nth-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Write expression for displacement in nth second.",
+     "average": "Distance in nth second is u + a(2n-1)/2. It gives total distance.",
+     "topper": "For constant $a$ with $x=0$ at $t=0$, displacement during the nth second (from $t=n-1$ to $t=n$) is $x_{nth}=x(n)-x(n-1)=v_0+\\frac{a}{2}(2n-1)$.",
+     "why": "Defines interval, states conditions, distinguishes from total."
+    },
+    {
+     "id": "nth-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "nth-q1",
+       "q": "v0=0, a=4 m/s². Displacement in 2nd second?",
+       "options": [
+        "4 m",
+        "6 m",
+        "8 m",
+        "2 m"
+       ],
+       "answer": 1,
+       "why": "0+2×(3)=6 m."
+      },
+      {
+       "id": "nth-q2",
+       "q": "Which is total displacement in n seconds?",
+       "options": [
+        "$v_0+\\frac{a}{2}(2n-1)$",
+        "$v_0n+\\frac{1}{2}an^2$",
+        "$v_0n+\\frac{a}{2}(2n-1)$",
+        "$\\frac{a}{2}n^2$ only"
+       ],
+       "answer": 1,
+       "why": "Standard second equation with t=n."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "free-fall",
+   "id": "f4a4e4d3-1234-4567-890a-bcdef1234567",
+   "name": "Free-fall",
+   "blocks": [
+    {
+     "id": "free-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "free-fall-sign"
+     ],
+     "text": "See, drop a cricket ball from your balcony. If air is ignored, it is in **free fall** — motion under **acceleration due to gravity** $g$ only. Take upward as positive, like NCERT. Then which way is $a$? Downward, so $a = -g$. So ==falling means $v$ and $y$ turn negative==. Isn't sign the whole game? And __never change signs midway__.",
+     "quick": "Up positive: a = −g for free fall."
+    },
+    {
+     "id": "free-form-1",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "free-fall-equations"
+     ],
+     "name": "Free-fall equations (y0=0, v0=0)",
+     "latex": "v = -gt, \\quad y = -\\dfrac{1}{2}gt^2, \\quad v^2 = -2gy",
+     "where": [
+      [
+       "$g$",
+       "9.8 m/s² downward"
+      ],
+      [
+       "$y$",
+       "position (negative below origin)"
+      ]
+     ],
+     "quick": "From rest: v=−gt, y=−½gt², v²=−2gy."
+    },
+    {
+     "id": "free-fig-1",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-area",
+     "tool": "fig-area",
+     "params": {},
+     "caption": "Free-fall velocity v = −gt; area below axis gives negative displacement"
+    },
+    {
+     "id": "free-para-2",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "free-fall-graphs"
+     ],
+     "text": "Now look at the {{fig-area.pos|graphs}} for a drop from rest. $a$-$t$ is flat at $-g$, $v$-$t$ is a straight line going down, $y$-$t$ is a parabola curving down. See, steeper $v$-$t$ means bigger $g$. Can you sketch all three without seeing? That is a favourite 3-marker.",
+     "quick": "a flat, v straight, y parabola for free fall."
+    },
+    {
+     "id": "free-ex-ball",
+     "type": "example",
+     "level": "more",
+     "problem": "Ball thrown up at 20 m/s from 25 m building, g=10 m/s². How high will it rise? Total time to ground?",
+     "steps": [
+      "Take y up, ground 0: y0=25 m, v0=+20, a=−10, v=0 at top: 0=400+2(−10)(y−25) → rise 20 m, top at 45 m",
+      "Up time: 0=20−10t1 → t1=2 s",
+      "Fall from 45 m: 0=45−5t2² → t2=3 s; total 5 s; direct: 0=25+20t−5t² → t=5 s"
+     ],
+     "answer": "Rises 20 m; hits ground after 5 s"
+    },
+    {
+     "id": "free-trap-1",
+     "type": "trap",
+     "level": "more",
+     "text": "Taking $g$ positive while displacement upward is positive. If up is +y, use $a=-g$ in all three equations. Mixing $+g$ for $v$ and $-g$ for $y$ gives wrong time.",
+     "quick": "Fix sign once: up +ve means a = −g everywhere."
+    },
+    {
+     "id": "free-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "What is free fall? Give equations.",
+     "average": "Free fall is falling under gravity. v = gt, s = ½gt², v² = 2gs.",
+     "topper": "If air resistance is neglected, a body released near Earth falls with uniform acceleration $g=9.8$ m/s² downward. With upward positive, $a=-g$; from rest at $y=0$: $v=-gt$, $y=-\\frac{1}{2}gt^2$, $v^2=-2gy$.",
+     "why": "Defines neglect of air, constant g condition, sign convention with equations."
+    },
+    {
+     "id": "free-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "free-q1",
+       "q": "Dropped from rest, up positive. y after t?",
+       "options": [
+        "$+\\frac{1}{2}gt^2$",
+        "$-\\frac{1}{2}gt^2$",
+        "$+gt$",
+        "$-gt^2$"
+       ],
+       "answer": 1,
+       "why": "y0=0, v0=0, a=−g gives y=−½gt²."
+      },
+      {
+       "id": "free-q2",
+       "q": "At top of vertical throw, a equals?",
+       "options": [
+        "0",
+        "$+g$",
+        "$-g$ (downward)",
+        "depends on v0"
+       ],
+       "answer": 2,
+       "why": "v=0 instant but gravity still acts downward."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "galileo-s-law-of-odd-numbers",
+   "id": "f4a4e4d4-1234-4567-890a-bcdef1234567",
+   "name": "Galileo's Law of Odd Numbers",
+   "blocks": [
+    {
+     "id": "gal-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "galileo-s-law-of-odd-numbers-ratio"
+     ],
+     "text": "See, drop a stone and note where it is after every second. Does it cover equal gaps? No, it speeds up. **Galileo** found the gaps grow as 1, 3, 5, 7... Think of a Metro gaining speed — later seconds cover more track. So ==distances in successive equal times are as odd numbers==. Cool, no? And __this needs start from rest__.",
+     "quick": "Fall from rest: successive gaps as 1:3:5:7…"
+    },
+    {
+     "id": "gal-form-1",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "galileo-s-law-of-odd-numbers-proof"
+     ],
+     "name": "Proof with equal interval τ",
+     "latex": "y = -\\dfrac{1}{2}g t^2, \\quad \\Delta y_n \\propto (2n-1) = 1:3:5:7\\ldots",
+     "where": [
+      [
+       "$\\tau$",
+       "equal time interval"
+      ],
+      [
+       "$\\Delta y_n$",
+       "distance in nth interval"
+      ]
+     ],
+     "quick": "y∝t² difference gives (2n−1) odd ratio."
+    },
+    {
+     "id": "gal-para-2",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "galileo-s-law-of-odd-numbers-condition"
+     ],
+     "text": "Why odd numbers? Position after $\\tau, 2\\tau, 3\\tau$ goes as $1, 4, 9$ times $\\frac{1}{2}g\\tau^2$ because of $t^2$. Subtract neighbours: $4-1=3$, $9-4=5$. That is the {{fig-xt-curves.down|curving $y$-$t$}} idea. So __total goes as squares, gaps go as odds__.",
+     "quick": "Totals 1,4,9… so gaps 1,3,5…"
+    },
+    {
+     "id": "gal-fig-1",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-xt-curves",
+     "tool": "fig-xt-curves",
+     "params": {},
+     "caption": "Free-fall y–t curves down; slope grows showing odd-number gaps"
+    },
+    {
+     "id": "gal-trap-1",
+     "type": "trap",
+     "level": "more",
+     "concepts": [
+      "galileo-s-law-of-odd-numbers-condition"
+     ],
+     "text": "Applying 1:3:5 when initial velocity is not zero or intervals are unequal. Law needs $v_0=0$, constant $g$, equal $\\tau$ from start. If thrown down, compute $y(n\\tau)-y((n-1)\\tau)$ directly.",
+     "quick": "No v0=0 and equal τ, no odd-number rule."
+    },
+    {
+     "id": "gal-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "State and prove Galileo's law of odd numbers.",
+     "average": "Falling body covers distances 1:3:5 in equal times. It is because speed increases.",
+     "topper": "A body falling from rest covers distances in successive equal intervals $\\tau$ in ratio 1:3:5:7…. Proof: $y=-\\frac{1}{2}gt^2$ gives positions $\\propto 1,4,9…$ at $\\tau,2\\tau,3\\tau…$, so successive distances $\\propto 1,3,5…$.",
+     "why": "States conditions (rest, equal τ), gives ratio and t² proof."
+    },
+    {
+     "id": "gal-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "gal-q1",
+       "q": "Distances in 1st, 2nd, 3rd second of free fall from rest are in ratio?",
+       "options": [
+        "1:2:3",
+        "1:3:5",
+        "1:4:9",
+        "3:5:7"
+       ],
+       "answer": 1,
+       "why": "Odd-number law: (2n−1) gives 1,3,5."
+      },
+      {
+       "id": "gal-q2",
+       "q": "Positions after τ,2τ,3τ from rest are proportional to?",
+       "options": [
+        "1:2:3",
+        "1:3:5",
+        "1:4:9",
+        "2:4:6"
+       ],
+       "answer": 2,
+       "why": "y ∝ t² gives 1,4,9."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "stopping-distance",
+   "id": "f4a4e4d5-1234-4567-890a-bcdef1234567",
+   "name": "Stopping Distance",
+   "blocks": [
+    {
+     "id": "stop-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "stopping-distance-formula",
+      "stopping-distance-square"
+     ],
+     "text": "See, you press the brake before a speed breaker. How far will the bike go before it stops? That is **stopping distance** $d_s$, with final **velocity** $v=0$ and **deceleration** $a$ negative. Put $v=0$ in $v^2 = v_0^2+2ax$ and you get ==$d_s = v_0^2/2|a|$==. So __double speed, four times distance__ — scary, no?",
+     "quick": "Stopping distance ds = v0²/2|a|."
+    },
+    {
+     "id": "stop-form-1",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "stopping-distance-formula"
+     ],
+     "name": "Stopping distance",
+     "latex": "d_s = -\\dfrac{v_0^2}{2a} = \\dfrac{v_0^2}{2|a|}",
+     "where": [
+      [
+       "$v_0$",
+       "initial velocity"
+      ],
+      [
+       "$a$",
+       "braking acceleration (negative)"
+      ]
+     ],
+     "note": "Proportional to square of initial velocity for same brakes.",
+     "quick": "ds proportional to square of initial velocity."
+    },
+    {
+     "id": "stop-fig-1",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-stop-line",
+     "tool": "line_motion",
+     "params": {
+      "points": [
+       {
+        "label": "O",
+        "x": 0,
+        "note": "brakes applied"
+       },
+       {
+        "label": "S",
+        "x": 20,
+        "note": "v=0"
+       }
+      ],
+      "moves": [
+       {
+        "from": 0,
+        "to": 20,
+        "label": "ds = v0²/2|a|",
+        "color": "a"
+       }
+      ],
+      "unit": "m"
+     },
+     "caption": "Braking from O to stop S over distance ds"
+    },
+    {
+     "id": "stop-para-2",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "stopping-distance-braking"
+     ],
+     "text": "Think of school zones. At 11 m/s the {{fig-stop-line.m-1|braking stretch}} was 10 m, at 22 m/s it would be 40 m with same brakes. That is why speed limits matter so much. Can you now see why NCERT says $d_s$ decides road safety?",
+     "quick": "Same brakes: 2× v0 gives 4× ds."
+    },
+    {
+     "id": "stop-trap-1",
+     "type": "trap",
+     "level": "more",
+     "concepts": [
+      "stopping-distance-braking"
+     ],
+     "text": "Using $a$ positive for braking or forgetting the minus. Braking $a$ is opposite to $v_0$, so $a=-|a|$. Then $0=v_0^2+2a d_s$ gives $d_s=v_0^2/2|a|$, always positive.",
+     "quick": "Braking a is negative; ds stays positive."
+    },
+    {
+     "id": "stop-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Derive stopping distance in terms of v0 and a.",
+     "average": "Stopping distance is v0²/2a. It increases when velocity increases.",
+     "topper": "Let $d_s$ be distance before $v=0$ with constant deceleration $a$ (negative). From $v^2=v_0^2+2ax$, $0=v_0^2+2ad_s$, so $d_s=-v_0^2/2a=v_0^2/2|a|$, proportional to $v_0^2$.",
+     "why": "Sets v=0, keeps sign of a, states square proportionality."
+    },
+    {
+     "id": "stop-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "stop-q1",
+       "q": "If v0 doubled with same deceleration, ds becomes?",
+       "options": [
+        "double",
+        "four times",
+        "half",
+        "same"
+       ],
+       "answer": 1,
+       "why": "ds ∝ v0², so 2²=4 times."
+      },
+      {
+       "id": "stop-q2",
+       "q": "v0=20 m/s, a=−5 m/s². ds?",
+       "options": [
+        "20 m",
+        "40 m",
+        "80 m",
+        "10 m"
+       ],
+       "answer": 1,
+       "why": "ds = 400/(2×5)=40 m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "reaction-time",
+   "id": "f4a4e4d6-1234-4567-890a-bcdef1234567",
+   "name": "Reaction Time",
+   "blocks": [
+    {
+     "id": "react-para-1",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "reaction-time-concept"
+     ],
+     "text": "See, a boy runs onto the road and you take a moment before pressing the brake. That gap is **reaction time** $t_r$ — time to observe, think and act. During $t_r$ the car runs at full speed $v_0$. So ==thinking distance $= v_0 t_r$== adds to braking distance. Scary, no? And __$t_r$ depends on you and the situation__.",
+     "quick": "Reaction time: observe-think-act delay before braking."
+    },
+    {
+     "id": "react-form-1",
+     "type": "formula",
+     "level": "core",
+     "concepts": [
+      "reaction-time-ruler"
+     ],
+     "name": "Ruler-drop for reaction time",
+     "latex": "d = \\dfrac{1}{2}g t_r^2, \\quad t_r = \\sqrt{\\dfrac{2d}{g}}",
+     "where": [
+      [
+       "$d$",
+       "distance ruler falls"
+      ],
+      [
+       "$g$",
+       "9.8 m/s²"
+      ]
+     ],
+     "quick": "Ruler falls d: tr = √(2d/g)."
+    },
+    {
+     "id": "react-para-2",
+     "type": "para",
+     "level": "core",
+     "concepts": [
+      "reaction-time-ruler"
+     ],
+     "text": "How to measure it? Ask a friend to drop a ruler through your fingers and catch it. The {{fig-ruler-drop.m-1|fall distance $d$}} starts from rest, so $d = \\frac{1}{2}gt_r^2$. For $d = 21$ cm, $t_r$ is about 0.2 s. Try it — is your $t_r$ smaller after practice? And __do not use driving speed here__ since the ruler starts from rest.",
+     "quick": "Catch falling ruler: bigger d means bigger tr."
+    },
+    {
+     "id": "react-fig-1",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-ruler-drop",
+     "tool": "line_motion",
+     "params": {
+      "points": [
+       {
+        "label": "T",
+        "x": 21,
+        "note": "caught"
+       },
+       {
+        "label": "B",
+        "x": 0,
+        "note": "released"
+       }
+      ],
+      "moves": [
+       {
+        "from": 21,
+        "to": 0,
+        "label": "d = 21 cm fall",
+        "color": "v"
+       }
+      ],
+      "unit": "cm"
+     },
+     "caption": "Ruler drop distance measures reaction time"
+    },
+    {
+     "id": "react-trap-1",
+     "type": "trap",
+     "level": "more",
+     "concepts": [
+      "reaction-time-thinking-distance"
+     ],
+     "text": "Forgetting thinking distance $v_0t_r$ in total stopping distance. Total = $v_0t_r + v_0^2/2|a|$. Also in ruler experiment $v_0=0$; do not use $d=v_0t_r$.",
+     "quick": "Total stop = v0tr + braking ds."
+    },
+    {
+     "id": "react-topper-1",
+     "type": "topper",
+     "level": "more",
+     "prompt": "What is reaction time? How is it measured with a ruler?",
+     "average": "Reaction time is time to react. We drop a ruler and see distance to find time.",
+     "topper": "Reaction time $t_r$ is time taken to observe, think and act. A ruler dropped from rest falls $d=\\frac{1}{2}gt_r^2$, so $t_r=\\sqrt{2d/g}$. For $d=21.0$ cm, $t_r\\approx 0.21$ s.",
+     "why": "Defines tr, states free-fall with v0=0, gives formula and value."
+    },
+    {
+     "id": "react-check-1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "react-q1",
+       "q": "Ruler falls 21 cm. tr is about? (g=9.8)",
+       "options": [
+        "0.02 s",
+        "0.21 s",
+        "2.1 s",
+        "0.41 s"
+       ],
+       "answer": 1,
+       "why": "tr=√(2×0.21/9.8)≈0.21 s."
+      },
+      {
+       "id": "react-q2",
+       "q": "During reaction time, car moves with?",
+       "options": [
+        "retardation a",
+        "constant v0",
+        "zero velocity",
+        "acceleration g"
+       ],
+       "answer": 1,
+       "why": "Brakes not yet applied, so uniform velocity."
+      }
+     ]
+    }
+   ],
+   "recap": [
+    "$v=v_0+at$, $x=x_0+v_0t+\\frac{1}{2}at^2$, $v^2=v_0^2+2a(x-x_0)$ for constant $a$.",
+    "Displacement = area under $v$–$t$; slope of $v$–$t$ = $a$.",
+    "$x_{nth}=v_0+\\frac{a}{2}(2n-1)$ for the nth second only.",
+    "Free fall (up +ve): $a=-g$, $v=-gt$, $y=-\\frac{1}{2}gt^2$.",
+    "Galileo: successive equal-time gaps as $1:3:5:7\\ldots$ from rest.",
+    "Stopping $d_s=v_0^2/2|a|$; double $v_0$ quadruples $d_s$.",
+    "Ruler $d=\\frac{1}{2}gt_r^2$; total stop $=v_0t_r+d_s$."
+   ]
+  }
+ ],
+ "recap": []
+}

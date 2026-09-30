@@ -1,0 +1,26 @@
+/* Colour tokens for the figure library (figures.js) on pages that don't load notes.css.
+   Same values as notes.css. Light by default, dark via prefers-color-scheme or [data-theme="dark"]. */
+:root {
+    --ink: #22357A; --pencil: #6B6F7A; --paper: #FCFAF4; --sticky: #FFF4B8;
+    --fig-v: #2B59C3; --fig-a: #D0442F; --amber: #A86A12; --green: #1E7B4E; --red: #C0392B;
+    --fig-pos: rgba(30, 150, 90, 0.28); --fig-neg: rgba(210, 60, 50, 0.26); --marker-lit: rgba(255, 190, 40, 0.75);
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --ink: #C9D6FF; --pencil: #979EAD; --paper: #1A1D23; --sticky: #3A3620;
+        --fig-v: #7FA6FF; --fig-a: #FF8C7A; --amber: #F2C06B; --green: #7ED8A6; --red: #FF8C7A;
+        --fig-pos: rgba(126, 216, 166, 0.25); --fig-neg: rgba(255, 140, 122, 0.25); --marker-lit: rgba(255, 200, 50, 0.42);
+    }
+}
+:root[data-theme="dark"] {
+    --ink: #C9D6FF; --pencil: #979EAD; --paper: #1A1D23; --sticky: #3A3620;
+    --fig-v: #7FA6FF; --fig-a: #FF8C7A; --amber: #F2C06B; --green: #7ED8A6; --red: #FF8C7A;
+    --fig-pos: rgba(126, 216, 166, 0.25); --fig-neg: rgba(255, 140, 122, 0.25); --marker-lit: rgba(255, 200, 50, 0.42);
+}
+svg[data-fig] { font-family: 'Caveat', 'Kalam', cursive; }
+svg[data-fig] .axis { stroke: var(--ink); stroke-width: 2; fill: none; }
+svg[data-fig] .grid { stroke: rgba(66, 120, 190, 0.15); stroke-width: 1; }
+svg[data-fig] .curve { stroke: var(--ink); stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg[data-fig] [data-figpart] { transition: opacity .15s ease; }
+svg[data-fig].has-lit [data-figpart]:not(.lit) { opacity: .28; }
+svg[data-fig] [data-figpart].lit { filter: drop-shadow(0 0 4px var(--marker-lit)); }

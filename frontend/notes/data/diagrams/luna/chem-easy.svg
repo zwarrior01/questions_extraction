@@ -1,0 +1,43 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="chem-easy-nb-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
+    </filter>
+    <marker id="chem-easy-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1 L7 4 L1 7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+    </marker>
+  </defs>
+
+  <g data-figpart="chem-easy:oxygen">
+    <g filter="url(#chem-easy-nb-rough)" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round">
+      <path d="M269 166 Q224 200 178 235"/>
+      <path d="M291 166 Q336 200 382 235"/>
+    </g>
+    <text x="280" y="165" text-anchor="middle" font-family="Caveat, cursive" font-size="24" style="fill:var(--ink)">O</text>
+    <text x="280" y="105" text-anchor="middle" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">δ−</text>
+  </g>
+
+  <g data-figpart="chem-easy:lone-pairs">
+    <g filter="url(#chem-easy-nb-rough)" style="fill:var(--ink);stroke:none">
+      <circle cx="247" cy="130" r="2.7"/>
+      <circle cx="257" cy="135" r="2.7"/>
+      <circle cx="303" cy="135" r="2.7"/>
+      <circle cx="313" cy="130" r="2.7"/>
+    </g>
+  </g>
+
+  <g data-figpart="chem-easy:angle">
+    <g filter="url(#chem-easy-nb-rough)" style="fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round">
+      <path d="M247 192 Q280 224 313 192"/>
+    </g>
+    <text x="280" y="245" text-anchor="middle" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">104.5°</text>
+  </g>
+
+  <g data-figpart="chem-easy:hydrogens">
+    <text x="166" y="264" text-anchor="middle" font-family="Caveat, cursive" font-size="23" style="fill:var(--ink)">H</text>
+    <text x="136" y="286" text-anchor="middle" font-family="Caveat, cursive" font-size="19" style="fill:var(--ink)">δ+</text>
+    <text x="394" y="264" text-anchor="middle" font-family="Caveat, cursive" font-size="23" style="fill:var(--ink)">H</text>
+    <text x="424" y="286" text-anchor="middle" font-family="Caveat, cursive" font-size="19" style="fill:var(--ink)">δ+</text>
+  </g>
+</svg>

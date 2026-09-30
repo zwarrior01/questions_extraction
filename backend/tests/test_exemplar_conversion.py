@@ -54,7 +54,7 @@ def test_numerical_split_into_mcqs_and_bad_items_dropped():
     assert [i["question_type"] for i in items] == ["mcq"]
     assert items[0]["question_data"]["correct_answer"] == "$35.3$ m" and items[0]["answer_key"] == "A"
     assert items[0]["question_number"] == "3.25-1" and items[0]["derived_from"] == "3.25"
-    assert items[0]["subtopic_id"] == S1 and items[0]["needs_verification"] is True
+    assert items[0]["subtopic_id"] == S1 and items[0]["needs_verification"] is False and items[0]["answer_source"] == "official"
     assert items[0]["section_label"] == "Section B"
 
 

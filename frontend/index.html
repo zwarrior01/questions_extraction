@@ -57,6 +57,10 @@
                     <button class="nav-btn" data-tab="wizard-tab" title="Extract from papers">
                         <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i><span class="nav-label">Extract from papers</span>
                     </button>
+                    <a class="nav-btn" href="notes/index.html" title="Study notes (R&amp;D prototype)">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i><span class="nav-label">Study notes</span>
+                        <span class="badge secondary">R&amp;D</span>
+                    </a>
                 </div>
                 <div class="nav-group" role="group" aria-label="Review">
                     <div class="nav-group-label">Review</div>
@@ -368,7 +372,7 @@
                                     <div class="exemplar-panel-row">
                                         <div>
                                             <div class="exemplar-title"><i class="fa-solid fa-file-circle-question"></i> NCERT Exemplar Import</div>
-                                            <div class="muted-note">Imports ALL questions of this chapter (the Count field does not apply). Extracts every question, matches the official answer key (including answers that continue in the neighbouring chapter's file), writes explanations and links subtopics.</div>
+                                            <div class="muted-note">Imports ALL questions of this chapter (the Count field does not apply). Reads the PDF text (local OCR for photocopies), matches the official answers (printed under each question, or in a separate answer PDF), explains from the printed solution or the NCERT textbook, and crops figures. No verification calls: official answers are the key.</div>
                                         </div>
                                     </div>
                                     <label class="exemplar-option"><input type="checkbox" id="exemplar-replace-chk"> Replace this chapter's previously imported exemplar questions</label>
@@ -2218,6 +2222,36 @@
     </div>
 
     <!-- Edit Question Modal -->
+    <div class="modal-overlay" id="exemplar-answers-modal" style="display: none;">
+        <div class="modal-card card glass-card" style="width: 560px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-key"></i> Exemplar answer key missing</h3>
+                <button class="modal-close-btn" id="exemplar-answers-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="muted-note" style="margin-bottom: 12px;"><strong id="exemplar-answers-chapter"></strong> has an exemplar <em>questions</em> link but no <em>answers</em> link. Official answers make the import accurate and cheap (no verification calls).</p>
+                <label class="exemplar-option" style="display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px;">
+                    <input type="radio" name="exemplar-answers-mode" value="same" checked>
+                    <span><strong>Answers are printed in the questions PDF</strong><br><span class="muted-note">Use the questions link for both (books that print "Ans." under each question). Answers are read in the same pass.</span></span>
+                </label>
+                <label class="exemplar-option" style="display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px;">
+                    <input type="radio" name="exemplar-answers-mode" value="url">
+                    <span><strong>Separate answers PDF</strong></span>
+                </label>
+                <input type="url" id="exemplar-answers-url" class="form-control" placeholder="Paste the answers PDF link (Google Drive share link)" style="width: 100%; margin: 0 0 10px 24px; max-width: calc(100% - 24px);" disabled>
+                <label class="exemplar-option" style="display: flex; gap: 8px; align-items: flex-start;">
+                    <input type="radio" name="exemplar-answers-mode" value="none">
+                    <span><strong>No answer key</strong><br><span class="muted-note">Answers are worked out from the NCERT textbook and every one is parked for your review before promotion.</span></span>
+                </label>
+                <div id="exemplar-answers-error" class="muted-note" style="color: #EF4444; margin-top: 8px; display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-sm" id="exemplar-answers-later">Later</button>
+                <button class="btn btn-primary btn-sm" id="exemplar-answers-save"><i class="fa-solid fa-check"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="edit-modal" style="display: none;">
         <div class="modal-card card glass-card">
             <div class="modal-header">
@@ -2471,7 +2505,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-    <script src="app.js?v=20260926_ui6"></script>
+    <script src="app.js?v=20260927_exm1"></script>
     <script src="shell.js?v=20260926_ui6"></script>
     <script src="video-auto.js?v=20260927_2"></script>
 </body>

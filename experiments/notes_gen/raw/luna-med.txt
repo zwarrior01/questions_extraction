@@ -1,0 +1,637 @@
+{
+  "concepts": {
+    "avg-acc-formula": {
+      "label": "Average acceleration = Δv ÷ Δt",
+      "block": "avg-formula",
+      "tip": "Subtract the initial velocity from the final velocity, then divide by the elapsed time."
+    },
+    "inst-acc-derivative": {
+      "label": "a = dv/dt (differentiate carefully)",
+      "block": "inst-formula",
+      "tip": "Instantaneous acceleration is the slope of the tangent to the velocity–time graph."
+    },
+    "uniform-vs-nonuniform": {
+      "label": "Uniform vs non-uniform acceleration",
+      "block": "uniform-acc",
+      "tip": "Uniform acceleration stays constant; with non-uniform acceleration, it changes with time."
+    },
+    "sign-speeding-up": {
+      "label": "Signs of v and a decide speeding up / slowing down",
+      "block": "sign-rule",
+      "tip": "Same signs for velocity and acceleration mean speeding up; opposite signs mean slowing down."
+    },
+    "zero-v-nonzero-a": {
+      "label": "Zero velocity can have non-zero acceleration",
+      "block": "zero-at-turn",
+      "tip": "At a turning point, velocity can be zero for an instant while acceleration remains non-zero."
+    },
+    "speed-vs-velocity-acc": {
+      "label": "Constant speed ≠ zero acceleration",
+      "block": "constant-speed",
+      "tip": "Acceleration depends on change in velocity, so a change of direction can mean acceleration even at constant speed."
+    },
+    "vt-slope": {
+      "label": "Slope of v–t graph = acceleration",
+      "block": "vt-slope",
+      "tip": "Use the slope of the velocity–time graph: gradient upward is positive acceleration, downward is negative."
+    },
+    "xt-curvature": {
+      "label": "Bend of x–t graph tells the sign of a",
+      "block": "xt-curves",
+      "tip": "An x–t curve bending upward indicates positive acceleration; bending downward indicates negative acceleration."
+    },
+    "a-from-v-x": {
+      "label": "Acceleration from a v–x graph",
+      "block": "acc-from-vx",
+      "tip": "For a velocity–position graph, use a = v(dv/dx), not its slope alone."
+    },
+    "vt-area-displacement": {
+      "label": "Area under v–t = displacement (not distance)",
+      "block": "vt-area",
+      "tip": "Count area below the time axis as negative: the signed total gives displacement, not total distance."
+    },
+    "at-area-dv": {
+      "label": "Area under a–t = change in velocity",
+      "block": "at-area",
+      "tip": "The signed area under an acceleration–time graph gives the change in velocity."
+    },
+    "graph-shape-conversion": {
+      "label": "Changing one graph into another",
+      "block": "graph-conversion",
+      "tip": "Use slope links x–t to v–t and v–t to a–t; use signed area to move back from a–t to v–t."
+    }
+  },
+  "intro": [
+    {
+      "id": "accel-intro",
+      "type": "para",
+      "level": "core",
+      "text": "See, an object's velocity may change in magnitude, direction, or both. **Acceleration** describes this change with time, not with distance. Galileo's study of falling objects showed that the change of velocity with time is constant in free fall, whereas the change with distance is not.",
+      "quick": "Acceleration describes how velocity changes with time."
+    }
+  ],
+  "subtopics": [
+    {
+      "key": "avg-inst",
+      "id": "f3a3e3d1-1234-4567-890a-bcdef1234567",
+      "name": "Average vs. Instantaneous Acceleration",
+      "blocks": [
+        {
+          "id": "avg-def",
+          "type": "definition",
+          "level": "core",
+          "concepts": [
+            "avg-acc-formula"
+          ],
+          "term": "Average acceleration",
+          "text": "The average acceleration over a time interval is the change in velocity divided by the time interval. Its SI unit is $\\mathrm{m\\,s^{-2}}$.",
+          "latex": "\\vec{a}_{\\mathrm{avg}}=\\dfrac{\\Delta\\vec{v}}{\\Delta t}=\\dfrac{\\vec{v}_2-\\vec{v}_1}{t_2-t_1}",
+          "own_words": "It tells you how much the velocity changes per second, on average.",
+          "quick": "Average acceleration = change in velocity ÷ time interval."
+        },
+        {
+          "id": "avg-formula",
+          "type": "formula",
+          "level": "core",
+          "concepts": [
+            "avg-acc-formula"
+          ],
+          "name": "Average acceleration",
+          "latex": "\\vec{a}_{\\mathrm{avg}}=\\dfrac{\\vec{v}_2-\\vec{v}_1}{t_2-t_1}",
+          "where": [
+            [
+              "\\vec{v}_1",
+              "velocity at time $t_1$"
+            ],
+            [
+              "\\vec{v}_2",
+              "velocity at time $t_2$"
+            ],
+            [
+              "\\Delta t=t_2-t_1",
+              "time interval"
+            ]
+          ],
+          "quick": "Average acceleration is $\\Delta\\vec{v}/\\Delta t$."
+        },
+        {
+          "id": "inst-accel",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "inst-acc-derivative"
+          ],
+          "text": "Average acceleration describes a whole interval. For acceleration at one instant, imagine making the interval smaller and smaller; its limit is the **rate of change** of velocity, written $a=\\dfrac{dv}{dt}$. You can also read it from a graph: it is the slope of the tangent to the v–t curve at that instant.",
+          "quick": "Instantaneous acceleration is the rate of change of velocity at an instant."
+        },
+        {
+          "id": "inst-formula",
+          "type": "formula",
+          "level": "core",
+          "concepts": [
+            "inst-acc-derivative"
+          ],
+          "name": "Instantaneous acceleration",
+          "latex": "a=\\lim_{\\Delta t\\to 0}\\dfrac{\\Delta v}{\\Delta t}=\\dfrac{dv}{dt}",
+          "where": [
+            [
+              "a",
+              "instantaneous acceleration"
+            ],
+            [
+              "v",
+              "velocity"
+            ],
+            [
+              "t",
+              "time"
+            ]
+          ],
+          "quick": "Instantaneous acceleration is $a=dv/dt$."
+        },
+        {
+          "id": "uniform-acc",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "uniform-vs-nonuniform"
+          ],
+          "text": "If acceleration has the same value throughout, it is **uniform acceleration**; if it changes with time, it is non-uniform. For uniform acceleration, average acceleration over an interval equals the constant acceleration. In particular, when the initial velocity is $v_0$ at $t=0$, the velocity after time $t$ is $v=v_0+at$.",
+          "quick": "For uniform acceleration, $v=v_0+at$ and average acceleration equals the constant acceleration."
+        },
+        {
+          "id": "uniform-formula",
+          "type": "formula",
+          "level": "core",
+          "name": "Velocity for constant acceleration",
+          "latex": "v=v_0+at",
+          "where": [
+            [
+              "v_0",
+              "velocity at $t=0$"
+            ],
+            [
+              "v",
+              "velocity at time $t$"
+            ],
+            [
+              "a",
+              "constant acceleration"
+            ]
+          ],
+          "quick": "For constant acceleration, final velocity is $v_0+at$."
+        },
+        {
+          "id": "avg-example",
+          "type": "example",
+          "level": "more",
+          "problem": "An auto-rickshaw's velocity changes from $4\\,\\mathrm{m\\,s^{-1}}$ to $10\\,\\mathrm{m\\,s^{-1}}$ in $3\\,\\mathrm{s}$. Find its average acceleration.",
+          "steps": [
+            "Use $a_{\\mathrm{avg}}=(v_2-v_1)/(t_2-t_1)$.",
+            "Substitute: $a_{\\mathrm{avg}}=(10-4)/3=2\\,\\mathrm{m\\,s^{-2}}$."
+          ],
+          "answer": "$2\\,\\mathrm{m\\,s^{-2}}$"
+        },
+        {
+          "id": "avg-check",
+          "type": "check",
+          "level": "core",
+          "questions": [
+            {
+              "id": "avg-q1",
+              "q": "A body's velocity changes from $2$ to $8\\,\\mathrm{m\\,s^{-1}}$ in $2\\,\\mathrm{s}$. What is its average acceleration?",
+              "options": [
+                "$2\\,\\mathrm{m\\,s^{-2}}$",
+                "$3\\,\\mathrm{m\\,s^{-2}}$",
+                "$4\\,\\mathrm{m\\,s^{-2}}$",
+                "$6\\,\\mathrm{m\\,s^{-2}}$"
+              ],
+              "answer": 1,
+              "why": "$(8-2)/2=3\\,\\mathrm{m\\,s^{-2}}$."
+            },
+            {
+              "id": "avg-q2",
+              "q": "For uniform acceleration, which statement is correct?",
+              "options": [
+                "Average acceleration changes from moment to moment.",
+                "Average acceleration equals the constant acceleration.",
+                "Velocity must remain constant.",
+                "Acceleration is measured in $\\mathrm{m\\,s^{-1}}$."
+              ],
+              "answer": 1,
+              "why": "When acceleration is constant, its average over any interval has that same value."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "id": "8d4ae8b3-a39b-48f9-a08e-7bd7228dbda6",
+      "name": "Positive, negative acceleration and retardation",
+      "blocks": [
+        {
+          "id": "signs-explain",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "sign-speeding-up"
+          ],
+          "text": "The sign of acceleration depends on the chosen positive direction; it does not by itself tell you whether an object is speeding up. In straight-line motion, **velocity and acceleration with the same sign** mean speed is increasing, while opposite signs mean speed is decreasing. Retardation means slowing down, so its acceleration points opposite to the velocity.",
+          "quick": "Same signs of $v$ and $a$: speed increases; opposite signs: speed decreases."
+        },
+        {
+          "id": "sign-rule",
+          "type": "formula",
+          "level": "core",
+          "concepts": [
+            "sign-speeding-up"
+          ],
+          "name": "Speeding up or slowing down",
+          "latex": "\\begin{aligned}va&>0 &&\\text{speed increases},\\\\va&<0 &&\\text{speed decreases}\\end{aligned}",
+          "quick": "In straight-line motion, $va>0$ means speeding up; $va<0$ means slowing down."
+        },
+        {
+          "id": "signs-figure",
+          "type": "figure",
+          "level": "core",
+          "caption": "Velocity and acceleration can point in the same or opposite directions; their signs determine whether speed rises or falls.",
+          "template": "fig-signs"
+        },
+        {
+          "id": "signs-example",
+          "type": "example",
+          "level": "more",
+          "problem": "A bike moves in the positive direction but brakes before a speed breaker. What are the signs of its velocity and acceleration while it slows?",
+          "steps": [
+            "The bike is moving in the positive direction, so $v>0$.",
+            "Braking makes its acceleration opposite to its motion, so $a<0$.",
+            "The signs are opposite, so its speed decreases."
+          ],
+          "answer": "Positive velocity and negative acceleration."
+        },
+        {
+          "id": "signs-trap",
+          "type": "trap",
+          "level": "more",
+          "concepts": [
+            "sign-speeding-up"
+          ],
+          "text": "Now here's the catch: negative acceleration does not always mean slowing down. If both velocity and acceleration are negative, the object moves in the negative direction and speeds up.",
+          "quick": "Negative acceleration can speed an object up when its velocity is also negative."
+        },
+        {
+          "id": "signs-check",
+          "type": "check",
+          "level": "core",
+          "questions": [
+            {
+              "id": "signs-q1",
+              "q": "An object has $v<0$ and $a<0$. What happens to its speed?",
+              "options": [
+                "It increases.",
+                "It decreases.",
+                "It stays constant.",
+                "It must become zero immediately."
+              ],
+              "answer": 0,
+              "why": "Velocity and acceleration have the same sign, so the speed increases."
+            },
+            {
+              "id": "signs-q2",
+              "q": "A car moving in the positive direction slows down. What is the sign of its acceleration?",
+              "options": [
+                "Positive",
+                "Negative",
+                "Zero",
+                "Cannot be determined even with the direction given"
+              ],
+              "answer": 1,
+              "why": "While slowing, acceleration is opposite to the positive velocity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zero",
+      "id": "e4ec37c1-be9a-4e12-afbd-cfe1665ead00",
+      "name": "Zero acceleration",
+      "blocks": [
+        {
+          "id": "zero-explain",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "zero-v-nonzero-a",
+            "speed-vs-velocity-acc"
+          ],
+          "text": "Zero acceleration means velocity is not changing; it does not mean velocity itself is zero. A cricket ball thrown vertically has zero velocity for an instant at its highest point, yet gravity still gives it non-zero downward acceleration. Also, constant speed alone does not guarantee zero acceleration: when direction changes, velocity changes too.",
+          "quick": "Zero acceleration means constant velocity; zero velocity does not necessarily mean zero acceleration."
+        },
+        {
+          "id": "zero-at-turn",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "zero-v-nonzero-a"
+          ],
+          "text": "At the top of the ball's flight, it pauses momentarily before coming down. Its velocity is zero at that instant, but its acceleration is still directed downward, so the velocity immediately starts changing.",
+          "quick": "At a turning point, velocity may be zero while acceleration is non-zero."
+        },
+        {
+          "id": "constant-speed",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "speed-vs-velocity-acc"
+          ],
+          "text": "Think of a Metro moving around a bend at constant speed: its direction changes, so its velocity changes and it has acceleration. On a straight track, constant speed in an unchanged direction means constant velocity and zero acceleration. The key is to check velocity, not speed alone.",
+          "quick": "Constant speed with changing direction can still mean non-zero acceleration."
+        },
+        {
+          "id": "zero-hook",
+          "type": "hook",
+          "level": "more",
+          "text": "Speed tells you how fast; velocity also tells you which way. If the way changes, velocity changes even when the speedometer reading stays the same."
+        },
+        {
+          "id": "zero-check",
+          "type": "check",
+          "level": "core",
+          "questions": [
+            {
+              "id": "zero-q1",
+              "q": "At the highest point of a ball thrown vertically upward, which statement is correct?",
+              "options": [
+                "Velocity and acceleration are both zero.",
+                "Velocity is zero but acceleration is downward.",
+                "Velocity is upward and acceleration is zero.",
+                "Velocity and acceleration are both upward."
+              ],
+              "answer": 1,
+              "why": "The ball's velocity is momentarily zero, but gravity still acts downward."
+            },
+            {
+              "id": "zero-q2",
+              "q": "An object moves at constant speed while changing direction. What can be concluded?",
+              "options": [
+                "Its velocity is constant.",
+                "Its acceleration must be zero.",
+                "Its velocity changes, so it has acceleration.",
+                "Its speed must decrease."
+              ],
+              "answer": 2,
+              "why": "A direction change changes velocity, even if speed stays constant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "graphs",
+      "id": "f3a3e3d2-1234-4567-890a-bcdef1234567",
+      "name": "Graphical Interpretation",
+      "blocks": [
+        {
+          "id": "graph-slope",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "vt-slope",
+            "xt-curvature"
+          ],
+          "text": "On a velocity–time graph, average acceleration is the slope of the straight line joining two points; instantaneous acceleration is the slope of the tangent at a point. On a position–time graph, the bend shows the sign of acceleration: it curves upward for positive acceleration, downward for negative acceleration, and is straight for zero acceleration.",
+          "quick": "The slope of a v–t graph gives acceleration; the bend of an x–t graph indicates its sign."
+        },
+        {
+          "id": "vt-slope",
+          "type": "formula",
+          "level": "core",
+          "concepts": [
+            "vt-slope"
+          ],
+          "name": "Acceleration from a v–t graph",
+          "latex": "a=\\dfrac{\\Delta v}{\\Delta t}",
+          "where": [
+            [
+              "\\Delta v",
+              "change in velocity between two points"
+            ],
+            [
+              "\\Delta t",
+              "time elapsed between those points"
+            ]
+          ],
+          "quick": "The slope of a v–t graph is acceleration."
+        },
+        {
+          "id": "xt-curves",
+          "type": "figure",
+          "level": "core",
+          "concepts": [
+            "xt-curvature"
+          ],
+          "caption": "Position–time graphs curve upward for positive acceleration, are straight for zero acceleration, and curve downward for negative acceleration.",
+          "template": "fig-xt-curves"
+        },
+        {
+          "id": "acc-from-vx",
+          "type": "formula",
+          "level": "more",
+          "concepts": [
+            "a-from-v-x"
+          ],
+          "name": "Acceleration from a v–x graph",
+          "latex": "a=v\\dfrac{dv}{dx}",
+          "where": [
+            [
+              "v",
+              "velocity at position $x$"
+            ],
+            [
+              "\\dfrac{dv}{dx}",
+              "slope of the velocity–position graph"
+            ]
+          ],
+          "note": "A v–x graph's slope alone is not acceleration; multiply it by the velocity.",
+          "quick": "From a v–x graph, $a=v(dv/dx)$."
+        },
+        {
+          "id": "graph-kinks",
+          "type": "para",
+          "level": "more",
+          "text": "A sharp kink means the graph's slope changes abruptly, so the function is not differentiable at that point. Idealised textbook graphs may show kinks, but in a realistic motion velocity and acceleration change continuously and the graphs are smooth."
+        },
+        {
+          "id": "graphs-topper",
+          "type": "topper",
+          "level": "more",
+          "prompt": "What does the slope of a velocity–time graph represent?",
+          "average": "It shows how the velocity changes.",
+          "topper": "The slope of a velocity–time graph gives acceleration. Over a finite interval it gives average acceleration; the tangent's slope at an instant gives instantaneous acceleration.",
+          "why": "This distinguishes average from instantaneous acceleration and states the graph link precisely."
+        },
+        {
+          "id": "graphs-check",
+          "type": "check",
+          "level": "core",
+          "questions": [
+            {
+              "id": "graphs-q1",
+              "q": "What does the slope of a velocity–time graph represent?",
+              "options": [
+                "Displacement",
+                "Acceleration",
+                "Velocity",
+                "Distance"
+              ],
+              "answer": 1,
+              "why": "The slope is change in velocity divided by change in time."
+            },
+            {
+              "id": "graphs-q2",
+              "q": "An x–t graph bends downward. What is the sign of the acceleration?",
+              "options": [
+                "Positive",
+                "Negative",
+                "Zero",
+                "It must be changing direction"
+              ],
+              "answer": 1,
+              "why": "A downward-curving position–time graph indicates negative acceleration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "area",
+      "id": "f3a3e3d3-1234-4567-890a-bcdef1234567",
+      "name": "Area Under the Curve",
+      "blocks": [
+        {
+          "id": "area-meaning",
+          "type": "para",
+          "level": "core",
+          "concepts": [
+            "vt-area-displacement",
+            "at-area-dv"
+          ],
+          "text": "The signed area under a velocity–time graph over an interval gives displacement. Area below the time axis counts as negative, so this is not necessarily the total distance travelled. Similarly, the signed area under an acceleration–time graph gives the change in velocity over that interval.",
+          "quick": "Signed area under v–t gives displacement; signed area under a–t gives change in velocity."
+        },
+        {
+          "id": "area-figure",
+          "type": "figure",
+          "level": "core",
+          "concepts": [
+            "vt-area-displacement"
+          ],
+          "caption": "For the shown velocity–time graph, area above the time axis contributes positive displacement and area below it contributes negative displacement.",
+          "template": "fig-area"
+        },
+        {
+          "id": "vt-area",
+          "type": "formula",
+          "level": "core",
+          "concepts": [
+            "vt-area-displacement"
+          ],
+          "name": "Displacement from a v–t graph",
+          "latex": "\\Delta x=\\text{signed area under the }v\\text{–}t\\text{ graph}",
+          "quick": "Signed area under a v–t graph equals displacement, not necessarily distance."
+        },
+        {
+          "id": "at-area",
+          "type": "formula",
+          "level": "core",
+          "concepts": [
+            "at-area-dv"
+          ],
+          "name": "Change in velocity from an a–t graph",
+          "latex": "\\Delta v=\\text{signed area under the }a\\text{–}t\\text{ graph}",
+          "quick": "Signed area under an a–t graph equals change in velocity."
+        },
+        {
+          "id": "area-constant-v",
+          "type": "example",
+          "level": "more",
+          "problem": "An object moves with constant velocity $u$ for time $T$. What does the area under its v–t graph represent?",
+          "steps": [
+            "The graph is a horizontal line at height $u$.",
+            "The area is the rectangle's height times its base: $uT$.",
+            "Since displacement equals velocity multiplied by time for constant velocity, the area equals displacement."
+          ],
+          "answer": "$\\Delta x=uT$"
+        },
+        {
+          "id": "graph-conversion",
+          "type": "para",
+          "level": "more",
+          "concepts": [
+            "graph-shape-conversion"
+          ],
+          "text": "To move between motion graphs, use the links carefully: the slope of an x–t graph gives velocity, and the slope of a v–t graph gives acceleration. Going the other way, signed area under an a–t graph gives the change in velocity, while signed area under a v–t graph gives displacement. For a flat a–t line, velocity changes uniformly, so the v–t graph is a straight sloping line.",
+          "quick": "Slopes link x–t to v–t to a–t; signed areas link a–t back to v–t and v–t to displacement."
+        },
+        {
+          "id": "area-dimensions",
+          "type": "hook",
+          "level": "more",
+          "text": "Why can a graph area represent displacement? Check the units: velocity multiplied by time is $(\\mathrm{m\\,s^{-1}})\\mathrm{s}=\\mathrm{m}$."
+        },
+        {
+          "id": "area-trap",
+          "type": "trap",
+          "level": "more",
+          "concepts": [
+            "vt-area-displacement"
+          ],
+          "text": "Do not add every v–t area as positive when asked for displacement. Area below the time axis represents motion in the negative direction, so subtract it; for total distance, add the magnitudes of all areas.",
+          "quick": "For displacement, keep area below the v–t axis negative; for distance, add area magnitudes."
+        },
+        {
+          "id": "area-check",
+          "type": "check",
+          "level": "core",
+          "questions": [
+            {
+              "id": "area-q1",
+              "q": "What does the signed area under a v–t graph give?",
+              "options": [
+                "Acceleration",
+                "Displacement",
+                "Change in acceleration",
+                "Speed"
+              ],
+              "answer": 1,
+              "why": "The signed area under a velocity–time graph represents displacement."
+            },
+            {
+              "id": "area-q2",
+              "q": "What does the signed area under an a–t graph give?",
+              "options": [
+                "Change in velocity",
+                "Displacement",
+                "Average speed",
+                "Position"
+              ],
+              "answer": 0,
+              "why": "Acceleration multiplied by time gives change in velocity; graphically, this is the signed area."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recap": [
+    "Average acceleration is $\\vec{a}_{\\mathrm{avg}}=\\Delta\\vec{v}/\\Delta t$; its SI unit is $\\mathrm{m\\,s^{-2}}$.",
+    "Instantaneous acceleration is the rate of change of velocity: $a=dv/dt$.",
+    "For straight-line motion, matching signs of $v$ and $a$ mean speeding up; opposite signs mean slowing down.",
+    "Zero velocity at an instant does not require zero acceleration; constant speed does not rule out acceleration if direction changes.",
+    "The slope of a v–t graph gives acceleration; the bend of an x–t graph indicates the sign of acceleration.",
+    "Signed area under a v–t graph gives displacement, while signed area under an a–t graph gives change in velocity.",
+    "For a v–x graph, $a=v(dv/dx)$; its slope alone is not acceleration."
+  ]
+}

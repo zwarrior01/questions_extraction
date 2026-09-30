@@ -1273,6 +1273,10 @@ def shuffle_mcq_options_if_safe(
     if _explanation_references_option_letter(explanation):
         return opts, correct_answer_text, False, "explanation_references_letter"
 
+    from backend.services.paper_editor import options_point_at_options
+    if options_point_at_options(opts):
+        return opts, correct_answer_text, False, "options_reference_other_options"
+
     shuffled = list(opts)
     random.shuffle(shuffled)
     return shuffled, correct_answer_text, True, None
@@ -1427,10 +1431,15 @@ def promote_verified_questions(
     catalog_cache: Dict[str, List[Dict[str, Any]]] = {}
     mcq_shuffle_stats = {"shuffled": 0, "skipped": 0, "skip_reasons": []}
 
+    from backend.services.question_quality import lint_question
     for r in eligible_rows:
         staged_id = str(r["id"])
         try:
             outer = r.get("question_data") or {}
+            structural = [i for i in lint_question(outer) if i.startswith(("[STRUCTURE]", "[ANSWER_MISMATCH]", "[AMBIGUOUS_STEM]"))]
+            if structural:
+                failures.append({"staged_id": staged_id, "error": "Not promoted: " + " ".join(structural)})
+                continue
             inner = outer.get("question_data") or {}
             raw_q_text = outer.get("question_text") or r.get("question_text") or ""
             raw_explanation = outer.get("explanation") if outer.get("explanation") is not None else r.get("explanation")
@@ -1539,13 +1548,18 @@ def promote_verified_questions(
             vdata = {**vdata, "source_session_id": r.get("session_id"),
                      "source_question_number": r.get("question_number"),
                      "promoted_at": datetime.utcnow().isoformat()}
+            # All NCERT Exemplar rows share batch='exemplar' so they are easy to find; the chapter session stays in
+            # verification_data.source_session_id (used to skip already-promoted items on re-import).
+            is_exemplar = str(session_id).startswith("exemplar_")
+            if is_exemplar:
+                vdata["source_kind"] = outer.get("source_kind") or "ncert_exemplar"
             prod_row = {
                 "question_text": escaped_q_text,
                 "question_type": raw_q_type,
                 "correct_answer": escaped_correct_ans,
                 "question_data": escaped_q_data,
                 "subtopic_id": str(subtopic_id) if subtopic_id else None,
-                "batch": session_id,
+                "batch": "exemplar" if is_exemplar else session_id,
                 "media_url": media_url,
                 "is_ai_generated": outer.get("source_kind") != "ncert_exemplar",
                 "is_simulation_only": is_simulation_only,

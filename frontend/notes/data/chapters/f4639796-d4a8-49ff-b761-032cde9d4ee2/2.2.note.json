@@ -1,0 +1,531 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "f4639796-2.2",
+ "status": "draft",
+ "generated_on": "2026-09-29",
+ "reading_level": "class10-75",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 2 (Motion In A Straight Line), Section 2.2",
+ "chapter": {
+  "id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "number": 2,
+  "name": "Motion In A Straight Line",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "b202c3b4-d5e6-4f7a-9b0c-1d2e3f4a5b6c",
+  "number": "2.2",
+  "name": "Instantaneous velocity and speed"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "muse-spark-1.3-contributor",
+  "mode": "realtime",
+  "spec": "v1.1",
+  "settings": {
+   "reasoning_effort": "low",
+   "temperature": 0.4
+  }
+ },
+ "concepts": {
+  "defining-instantaneous-velocity-limit": {
+   "label": "Instantaneous velocity as limit of average velocity",
+   "block": "def-inst-vel-def",
+   "tip": "If Δt is not →0, it is still average — shrink interval to an instant."
+  },
+  "defining-instantaneous-velocity-rate": {
+   "label": "Velocity as rate of change of position",
+   "block": "def-inst-vel-para1",
+   "tip": "Velocity asks: how fast is x changing right now, with direction?"
+  },
+  "defining-instantaneous-velocity-uniform": {
+   "label": "Uniform motion: velocity equals average velocity",
+   "block": "def-inst-vel-uniform-tip",
+   "tip": "Only for uniform motion can you replace v by Δx/Δt directly."
+  },
+  "instantaneous-speed-magnitude": {
+   "label": "Instantaneous speed equals magnitude of velocity",
+   "block": "inst-speed-def",
+   "tip": "Drop the sign for speed: speed = |v| at that instant."
+  },
+  "instantaneous-speed-avg-inequality": {
+   "label": "Average speed ≥ |average velocity|",
+   "block": "inst-speed-avg-trap",
+   "tip": "Average can differ due to U-turns; instantaneous never differs."
+  },
+  "calculus-method-differentiation": {
+   "label": "Finding v by dx/dt for x(t)",
+   "block": "calc-method-formula",
+   "tip": "If x = a + bt², differentiate term by term: v = 2bt."
+  },
+  "calculus-method-numerical-limit": {
+   "label": "Numerical limit with shrinking Δt",
+   "block": "calc-method-para1",
+   "tip": "Centre Δt at t and shrink: values settle at dx/dt."
+  },
+  "graphical-determination-tangent-slope": {
+   "label": "Velocity as slope of x–t tangent",
+   "block": "graph-det-def-tangent",
+   "tip": "Tangent slope = instantaneous; secant slope = average."
+  },
+  "graphical-determination-secant-to-tangent": {
+   "label": "Secant P1P2 becoming tangent as Δt→0",
+   "block": "graph-det-para1",
+   "tip": "Smaller Δt centred at t → chord tilts into tangent."
+  }
+ },
+ "intro": [
+  {
+   "id": "intro-hook-vel",
+   "type": "para",
+   "level": "core",
+   "text": "See, **average velocity** over a long trip hides the full story. When the signal turns green, an auto goes from 0 to 30 km/h in seconds; before a speed breaker, a bike slows right down. So what is your velocity ==at that exact instant==? That is what we will learn to find."
+  }
+ ],
+ "subtopics": [
+  {
+   "key": "defining-instantaneous-velocity",
+   "id": "f2a2e2d1-1234-4567-890a-bcdef1234567",
+   "name": "Defining Instantaneous Velocity",
+   "blocks": [
+    {
+     "id": "def-inst-vel-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "Instantaneous velocity = velocity at an instant, with direction.",
+     "text": "See, average velocity tells you how fast you moved over 3 s to 5 s, but not how fast you were moving __at exactly 4 s__. Think of a Metro pulling out of a station — slow at first, then fast. Can one number for the whole interval describe every instant? No, so we define **instantaneous velocity** for each instant $t$."
+    },
+    {
+     "id": "def-inst-vel-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Instantaneous velocity",
+     "text": "The velocity at an instant is defined as the limit of the average velocity as the time interval $\\Delta t$ becomes infinitesimally small.",
+     "latex": "v = \\lim_{\\Delta t \\to 0} \\dfrac{\\Delta x}{\\Delta t} = \\dfrac{dx}{dt}",
+     "own_words": "Shrink the time interval to zero around t — that ratio is your velocity now.",
+     "quick": "v = limit Δx/Δt = dx/dt at instant t."
+    },
+    {
+     "id": "def-inst-vel-para2",
+     "type": "para",
+     "level": "core",
+     "text": "Now here's the catch: $\\dfrac{dx}{dt}$ looks scary, but read it as __rate of change of position__. It just means how fast $x$ is changing right now, with direction. We show this calculus symbol once, and ==you can still find velocity from a graph without it==. Is that fair?"
+    },
+    {
+     "id": "def-inst-vel-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Instantaneous velocity",
+     "latex": "v = \\lim_{\\Delta t \\to 0} \\dfrac{\\Delta x}{\\Delta t} = \\dfrac{dx}{dt}",
+     "where": [
+      [
+       "$v$",
+       "velocity at instant $t$"
+      ],
+      [
+       "$\\Delta x/\\Delta t$",
+       "average velocity over $\\Delta t$"
+      ],
+      [
+       "$dx/dt$",
+       "differential coefficient, rate of change of $x$"
+      ]
+     ],
+     "quick": "v = lim Δx/Δt = dx/dt."
+    },
+    {
+     "id": "fig-iv-tangent",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-iv-tangent",
+     "tool": "graph",
+     "params": {
+      "x": {
+       "label": "t (s)",
+       "min": 0,
+       "max": 6
+      },
+      "y": {
+       "label": "x (m)",
+       "min": 0,
+       "max": 16
+      },
+      "items": [
+       {
+        "id": "xt",
+        "type": "curve",
+        "fn": "0.08*x^3",
+        "color": "v",
+        "label": "x = 0.08 t³"
+       },
+       {
+        "id": "tan",
+        "type": "line",
+        "from": [
+         2.7,
+         0.13
+        ],
+        "to": [
+         5.3,
+         10.11
+        ],
+        "color": "a",
+        "label": "tangent at P"
+       },
+       {
+        "id": "P",
+        "type": "point",
+        "at": [
+         4,
+         5.12
+        ],
+        "label": "P t = 4 s"
+       }
+      ]
+     },
+     "caption": "x–t curve for the car with tangent at t = 4 s; its slope is the instantaneous velocity."
+    },
+    {
+     "id": "def-inst-vel-para3",
+     "type": "para",
+     "level": "core",
+     "text": "Look at the {{fig-iv-tangent.xt|x–t curve}} and the {{fig-iv-tangent.tan|tangent at P}}. A secant over 3 s to 5 s gives average velocity, but as you shrink $\\Delta t$ around 4 s, that line tilts into the tangent. So the ==slope of the tangent is the velocity at that instant==. Is it not just average becoming instantaneous?"
+    },
+    {
+     "id": "def-inst-vel-uniform-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "NCERT note: for uniform motion, velocity is the same as the average velocity at all instants. In board answers, state this before replacing $v$ by $\\Delta x/\\Delta t$."
+    },
+    {
+     "id": "def-inst-vel-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Do not call $\\Delta x/\\Delta t$ over 2 s the velocity at 4 s — it is still an average. Centre the interval at $t$ and let $\\Delta t \\to 0$; only the tangent slope is $v$.",
+     "quick": "Big Δt gives average, not instantaneous velocity."
+    },
+    {
+     "id": "def-inst-vel-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Define instantaneous velocity.",
+     "average": "Velocity at an instant is Δx/Δt for a very small time.",
+     "topper": "The instantaneous velocity at an instant $t$ is the limit of the average velocity as $\\Delta t$ tends to zero: $v = \\lim_{\\Delta t \\to 0} \\Delta x/\\Delta t = dx/dt$, the rate of change of position with respect to time at that instant.",
+     "why": "Gives limit operation, formula and rate-of-change meaning — full NCERT wording earns full marks."
+    },
+    {
+     "id": "def-inst-vel-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "def-check-1",
+       "q": "Instantaneous velocity at instant t is defined as:",
+       "options": [
+        "Δx/Δt over a large interval",
+        "limit of Δx/Δt as Δt→0",
+        "total distance / total time",
+        "slope of a–t graph"
+       ],
+       "answer": 1,
+       "why": "By definition v = lim Δx/Δt = dx/dt."
+      },
+      {
+       "id": "def-check-2",
+       "q": "For uniform motion along a straight line:",
+       "options": [
+        "v changes at every instant",
+        "v equals average velocity at all instants",
+        "dx/dt cannot be defined",
+        "instantaneous velocity is zero"
+       ],
+       "answer": 1,
+       "why": "Uniform motion has constant velocity, same as average."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "instantaneous-speed",
+   "id": "f2a2e2d4-1234-4567-890a-bcdef1234567",
+   "name": "Instantaneous Speed",
+   "blocks": [
+    {
+     "id": "inst-speed-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "Instantaneous speed = size of velocity, no direction.",
+     "text": "See, velocity on a flyover tells direction too — +24 m/s going forward, −24 m/s coming back. But your bike's speedometer shows only 24, right? So what is **speed** at an instant? It is just ==the magnitude of velocity==, with __no sign, no direction__."
+    },
+    {
+     "id": "inst-speed-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Instantaneous speed",
+     "text": "Instantaneous speed or simply speed is the magnitude of velocity at that instant.",
+     "latex": "\\text{speed} = |v|",
+     "own_words": "Just drop the + or − sign — that number is your speed.",
+     "quick": "Instantaneous speed = |v| at that instant."
+    },
+    {
+     "id": "inst-speed-para2",
+     "type": "para",
+     "level": "core",
+     "text": "Now here's the twist students miss. Over a long trip with a U-turn, **average speed** can be bigger than the size of **average velocity**. But at one instant there is no U-turn to hide in. So is instantaneous speed ever different from $|v|$? Never — they are equal."
+    },
+    {
+     "id": "inst-speed-avg-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "Though average speed over a finite interval is greater than or equal to the magnitude of average velocity, ==instantaneous speed equals the magnitude of instantaneous velocity==. Do not apply the average inequality to an instant; __always use |v| at that instant__.",
+     "quick": "Avg: speed ≥ |avg vel|; instant: speed = |v|."
+    },
+    {
+     "id": "inst-speed-hook",
+     "type": "hook",
+     "level": "more",
+     "text": "Remember: Average can cheat with to-and-fro; Instant cannot. At an instant, speed = |v|."
+    },
+    {
+     "id": "inst-speed-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "How is instantaneous speed related to velocity?",
+     "average": "Speed is velocity without direction, and average speed equals average velocity.",
+     "topper": "Instantaneous speed is the magnitude of the instantaneous velocity at that instant. Though average speed is greater than or equal to the magnitude of average velocity, instantaneous speed is equal to the magnitude of instantaneous velocity.",
+     "why": "States both the instant equality and the average inequality precisely."
+    },
+    {
+     "id": "inst-speed-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sp-check-1",
+       "q": "If velocity at an instant is −24.0 m/s, the instantaneous speed is:",
+       "options": [
+        "−24.0 m/s",
+        "24.0 m/s",
+        "0 m/s",
+        "cannot say"
+       ],
+       "answer": 1,
+       "why": "Speed = |v| = 24.0 m/s."
+      },
+      {
+       "id": "sp-check-2",
+       "q": "Which statement is correct?",
+       "options": [
+        "Instantaneous speed > |v| always",
+        "Average speed = |average velocity| always",
+        "Instantaneous speed = |v| at that instant",
+        "Speed has direction like velocity"
+       ],
+       "answer": 2,
+       "why": "At an instant speed equals magnitude of velocity; average speed ≥ |average velocity|."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "calculus-method",
+   "id": "f2a2e2d3-1234-4567-890a-bcdef1234567",
+   "name": "Calculus Method",
+   "blocks": [
+    {
+     "id": "calc-method-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "If x(t) is known, shrink Δt or use dx/dt.",
+     "text": "See, drawing tangents neatly every time is slow. If you know **position** at different times, or you have a formula like $x = 0.08t^3$, there is an easier way. Can you just calculate **average velocity** $\\Delta x/\\Delta t$ for smaller and smaller $\\Delta t$ centred at $t$? Yes — the numbers settle to ==the limiting value $dx/dt$==."
+    },
+    {
+     "id": "calc-method-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Velocity from position function",
+     "latex": "v = \\dfrac{dx}{dt}",
+     "where": [
+      [
+       "$x(t)$",
+       "position as function of time"
+      ],
+      [
+       "$dx/dt$",
+       "differentiate $x$ with respect to $t$"
+      ]
+     ],
+     "note": "For $x = a + bt^2$, $v = 2bt$. For $x = 0.08t^3$, $v = 0.24t^2$; at $t = 4.0$ s, $v = 3.84$ m/s.",
+     "quick": "v = dx/dt; for a+bt², v = 2bt."
+    },
+    {
+     "id": "calc-method-para2",
+     "type": "para",
+     "level": "core",
+     "text": "Think of Table 2.1 in NCERT: at $t = 4.0$ s, $\\Delta t = 2.0, 1.0, 0.5, 0.1, 0.01$ s gives **average velocity** creeping to 3.84 m/s. That table is the **limit** in action. So __numerical shrinking and differentiation give the same answer__ — which one would you pick in an exam?"
+    },
+    {
+     "id": "calc-method-example",
+     "type": "example",
+     "level": "more",
+     "problem": "The position along x-axis is $x = a + bt^2$ with $a = 8.5$ m, $b = 2.5$ m/s². Find $v$ at $t = 0$ s and $t = 2.0$ s, and average velocity between $t = 2.0$ s and $t = 4.0$ s.",
+     "steps": [
+      "$v = dx/dt = d/dt(a + bt^2) = 2bt = 5.0t$ m/s.",
+      "At $t = 0$ s, $v = 0$ m/s; at $t = 2.0$ s, $v = 5.0 \\times 2.0 = 10$ m/s.",
+      "Average velocity $= [x(4.0)-x(2.0)]/(4.0-2.0) = b(16-4)/2 = 6b = 15$ m/s."
+     ],
+     "answer": "$v(0) = 0$ m/s, $v(2) = 10$ m/s, average $2$–$4$ s $= 15$ m/s."
+    },
+    {
+     "id": "calc-method-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Do not confuse instantaneous $v = 2bt$ with average $\\Delta x/\\Delta t$ between two times. Here $v(2) = 10$ m/s but average from 2 s to 4 s is 15 m/s. __Always check whether the question asks at an instant or between instants__.",
+     "quick": "At instant use 2bt; between instants use Δx/Δt."
+    },
+    {
+     "id": "calc-method-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Find velocity if x = a + bt².",
+     "average": "v = Δx/Δt = (a+bt²)/t or 2b or something.",
+     "topper": "Velocity $v = dx/dt = d/dt(a + bt^2) = 2bt$. With $b = 2.5$ m/s², $v = 5.0t$ m/s, so $v = 0$ at $t = 0$ s and $v = 10$ m/s at $t = 2.0$ s.",
+     "why": "Differentiates correctly, keeps units, evaluates at both instants separately."
+    },
+    {
+     "id": "calc-method-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cal-check-1",
+       "q": "If x = 8.5 + 2.5t² (SI), velocity at t = 2.0 s is:",
+       "options": [
+        "5.0 m/s",
+        "10 m/s",
+        "15 m/s",
+        "18.5 m/s"
+       ],
+       "answer": 1,
+       "why": "v = dx/dt = 5.0t = 10 m/s at 2 s."
+      },
+      {
+       "id": "cal-check-2",
+       "q": "For x = 0.08t³, as Δt→0 centred at 4.0 s, Δx/Δt approaches:",
+       "options": [
+        "0 m/s",
+        "3.84 m/s",
+        "5.12 m/s",
+        "7.68 m/s"
+       ],
+       "answer": 1,
+       "why": "Limit is dx/dt = 0.24t² = 3.84 m/s at 4 s."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "graphical-determination",
+   "id": "f2a2e2d2-1234-4567-890a-bcdef1234567",
+   "name": "Graphical Determination",
+   "blocks": [
+    {
+     "id": "graph-det-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "Velocity at t = slope of x–t tangent at t.",
+     "text": "See, take the car graph in Fig. 2.1. Take $\\Delta t = 2$ s centred at 4 s — the line $P_1P_2$ from 3 s to 5 s gives **average velocity**. Shrink to $\\Delta t = 1$ s, you get $Q_1Q_2$ from 3.5 s to 4.5 s. What happens as $\\Delta t \\to 0$? The **secant** becomes ==the tangent at P==."
+    },
+    {
+     "id": "graph-det-def-tangent",
+     "type": "definition",
+     "level": "core",
+     "term": "Velocity from x–t graph",
+     "text": "The **velocity** at an instant $t$ is given by the **slope of the tangent** to the position–time curve at that point.",
+     "own_words": "Touch the curve at that instant — steepness of that touch-line is v.",
+     "quick": "v at t = slope of x–t tangent at t."
+    },
+    {
+     "id": "graph-det-fig",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-xt-curves",
+     "tool": "fig-xt-curves",
+     "params": {},
+     "caption": "x–t shapes: curving up (speeding), straight (uniform), curving down (slowing)."
+    },
+    {
+     "id": "graph-det-para2",
+     "type": "para",
+     "level": "core",
+     "text": "Now look at the {{fig-xt-curves.up|curving-up graph}} versus the {{fig-xt-curves.straight|straight line}}. Steeper **tangent** means larger **velocity**, flat means slow. So __the shape tells the motion at a glance__. But is freehand tangent drawing accurate enough for marks? Not always — that is why the calculus or numerical method is easier."
+    },
+    {
+     "id": "graph-det-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Do not take the slope of the chord $P_1P_2$ as $v$ at $P$ — it is the average from 3 s to 5 s. ==Only the tangent at P gives v at 4 s==. __Always draw the tangent at the point, not a line joining two distant points__.",
+     "quick": "Chord = average; tangent = instantaneous."
+    },
+    {
+     "id": "graph-det-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "In exams, if asked graphically: mark P at given t, draw tangent, pick two wide points on tangent for slope Δx/Δt to reduce error."
+    },
+    {
+     "id": "graph-det-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "How do you get velocity at t = 4 s from an x–t graph?",
+     "average": "Find Δx/Δt between 3 s and 5 s, that is velocity at 4 s.",
+     "topper": "Draw the tangent to the x–t curve at t = 4 s (point P). Its slope gives the instantaneous velocity at 4 s. The line P1P2 joining 3 s and 5 s gives only the average velocity; as Δt→0, P1P2 tends to the tangent at P.",
+     "why": "Distinguishes secant-average from tangent-instantaneous and names the limit process."
+    },
+    {
+     "id": "graph-det-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "gr-check-1",
+       "q": "Velocity at t = 4 s from x–t graph equals slope of:",
+       "options": [
+        "chord P1P2 from 3 s to 5 s",
+        "tangent at P (t = 4 s)",
+        "any line through origin",
+        "a–t graph at 4 s"
+       ],
+       "answer": 1,
+       "why": "Limit of secants as Δt→0 is the tangent at P."
+      },
+      {
+       "id": "gr-check-2",
+       "q": "Why is graphical method not always convenient?",
+       "options": [
+        "It needs careful plotting and shrinking Δt",
+        "It cannot give average velocity",
+        "It works only for uniform motion",
+        "It gives speed, not velocity"
+       ],
+       "answer": 0,
+       "why": "Needs careful plot and limit process; formula/numerical data is easier."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$v = \\lim_{\\Delta t \\to 0} \\Delta x/\\Delta t = dx/dt$ at instant $t$.",
+  "v at t = slope of tangent to x–t graph at t.",
+  "Secant P1P2 → tangent at P as Δt → 0.",
+  "Instantaneous speed = |v|; average speed ≥ |average velocity|.",
+  "For $x = a+bt^2$, $v = 2bt$.",
+  "Uniform motion: v = average velocity at all instants."
+ ]
+}

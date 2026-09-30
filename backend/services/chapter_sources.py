@@ -15,17 +15,19 @@ user to paste textbook text for each generation, pipelines call
 """
 
 import hashlib
-import io
 import json
 import os
 import re
 from typing import Any, Dict, List, Optional, Tuple
+
+from backend.services.pdf_text import extract_pages, text_quality
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 TEXT_CACHE_DIR = os.path.join(DATA_DIR, "text_cache")
 TEXTBOOK_CONTEXT_CHARS = int(os.getenv("TEXTBOOK_CONTEXT_CHARS", "24000"))
 
 _page_cache: Dict[str, List[str]] = {}
+_repaired_chars: Dict[str, int] = {}   # symbol-font characters fixed per PDF (reported by chapter checks)
 
 # NCERT-style numbered headings, e.g. "3.4 Addition and Subtraction of Vectors"
 SECTION_HEADING_RE = re.compile(r"(?m)^[ \t]*(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)[ \t]+([A-Z][^\n]{2,90})$")
@@ -55,24 +57,24 @@ def load_pdf_pages(url: str) -> List[str]:
     if key in _page_cache:
         return _page_cache[key]
 
-    cache_path = os.path.join(TEXT_CACHE_DIR, f"{key}.json")
+    # v2: column-aware reading order + symbol-font repair (v1 caches hold pypdf text and are ignored)
+    cache_path = os.path.join(TEXT_CACHE_DIR, f"{key}.v2.json")
     if os.path.exists(cache_path):
         try:
             with open(cache_path, "r", encoding="utf-8") as f:
-                pages = json.load(f)
+                cached = json.load(f)
+            pages, _repaired_chars[key] = cached["pages"], cached.get("repaired_chars", 0)
             _page_cache[key] = pages
             return pages
         except Exception:
             pass
 
-    import pypdf
-    reader = pypdf.PdfReader(io.BytesIO(load_pdf_bytes(url)))
-    pages = [(p.extract_text() or "") for p in reader.pages]
+    pages, _repaired_chars[key] = extract_pages(load_pdf_bytes(url))
     _page_cache[key] = pages
     try:
         os.makedirs(TEXT_CACHE_DIR, exist_ok=True)
         with open(cache_path, "w", encoding="utf-8") as f:
-            json.dump(pages, f)
+            json.dump({"reader": "pdfium-columns", "repaired_chars": _repaired_chars[key], "pages": pages}, f)
     except Exception as e:
         print(f"[Chapter Sources] Could not write text cache: {e}")
     return pages
@@ -116,6 +118,9 @@ def get_chapter_textbook_text(chapter_id: str, chapter: Optional[Dict[str, Any]]
             text = load_document_text(url)
             if len(text.strip()) >= 200:
                 info["origin"] = "pdf"
+                # callers decide whether unreadable text is acceptable
+                info["quality"] = text_quality(_page_cache.get(_cache_key(url)) or [text])
+                info["repaired_chars"] = _repaired_chars.get(_cache_key(url), 0)
                 return text, info
             info["error"] = "PDF contained no extractable text"
         except Exception as e:
@@ -265,11 +270,29 @@ def chapter_sources_status(chapter_id: str) -> Dict[str, Any]:
         "has_textbook": bool((chapter.get("textbook_url") or "").strip()),
         "has_exemplar": bool((chapter.get("exemplar_questions") or "").strip()),
         "has_exemplar_answers": bool((chapter.get("exemplar_answers") or "").strip()),
+        "exemplar_answers_inline": bool((chapter.get("exemplar_answers") or "").strip())
+            and _cache_key((chapter.get("exemplar_answers") or "").strip()) == _cache_key((chapter.get("exemplar_questions") or "").strip()),
         "textbook_chunks_count": _count("textbook_chunks", "chapter_id", chapter_id),
         "topics_count": len(taxonomy),
         "subtopics_count": sum(len(t.get("subtopics") or []) for t in taxonomy),
         "exemplar_staged_count": _count("staged_questions", "session_id", exemplar_session_id(chapter_id)),
     }
+
+
+def set_exemplar_answers(chapter_id: str, url: str = "", same_as_questions: bool = False) -> Dict[str, Any]:
+    """Fills chapters.exemplar_answers. same_as_questions: the questions PDF prints the answers too."""
+    from backend.services.supabase_service import get_supabase_client
+    chapter = get_chapter_record(chapter_id)
+    if not chapter:
+        raise ValueError("Chapter not found.")
+    q_url = (chapter.get("exemplar_questions") or "").strip()
+    value = q_url if same_as_questions else (url or "").strip()
+    if not value:
+        raise ValueError("Give an answers URL, or choose to use the questions PDF for answers too.")
+    if not re.match(r"^(https?://|[A-Za-z]:\\|/)", value):
+        raise ValueError("The answers link must be a URL (e.g. a Google Drive share link).")
+    get_supabase_client().table("chapters").update({"exemplar_answers": value}).eq("id", chapter_id).execute()
+    return chapter_sources_status(chapter_id)
 
 
 def exemplar_session_id(chapter_id: str) -> str:

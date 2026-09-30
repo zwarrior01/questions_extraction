@@ -1,0 +1,525 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "f4639796-2.1",
+ "status": "draft",
+ "generated_on": "2026-09-29",
+ "reading_level": "class10-75",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 2 (Motion In A Straight Line), Section 2.1",
+ "chapter": {
+  "id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "number": 2,
+  "name": "Motion In A Straight Line",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "a101b2a3-c4d5-4e6f-8a9b-0c1d2e3f4a5b",
+  "number": "2.1",
+  "name": "Introduction"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "muse-spark-1.3-contributor",
+  "mode": "realtime",
+  "spec": "v1.1",
+  "settings": {
+   "reasoning_effort": "low",
+   "temperature": 0.4
+  }
+ },
+ "concepts": {
+  "defining-motion-change-position": {
+   "label": "Motion as change in position with time",
+   "block": "def-motion-def",
+   "tip": "If position does not change with time, there is no motion — check x(t)."
+  },
+  "defining-motion-universe-examples": {
+   "label": "Motion is universal",
+   "block": "def-motion-para1",
+   "tip": "Recall one living, one natural and one cosmic example of motion."
+  },
+  "defining-motion-describe-how": {
+   "label": "Describing how position changes with time",
+   "block": "def-motion-para2",
+   "tip": "This chapter asks 'how does position change?' — answer with velocity and acceleration."
+  },
+  "rectilinear-motion-straight-line": {
+   "label": "Rectilinear motion",
+   "block": "rect-def",
+   "tip": "One straight line = one axis is enough; no left-right turning."
+  },
+  "rectilinear-motion-uniform-acc-eqns": {
+   "label": "Uniform acceleration equations",
+   "block": "rect-para2",
+   "tip": "Simple constant-a formulas come only for straight-line motion with uniform acceleration."
+  },
+  "rectilinear-motion-relative-velocity": {
+   "label": "Relative velocity",
+   "block": "rect-para3",
+   "tip": "Motion looks different from different frames — always ask: seen by whom?"
+  },
+  "point-object-approximation-condition": {
+   "label": "Point object condition",
+   "block": "point-def",
+   "tip": "Compare size vs distance moved: size << distance means point object is OK."
+  },
+  "point-object-approximation-neglect-size": {
+   "label": "Neglecting size without much error",
+   "block": "point-para1",
+   "tip": "If rotation and shape do not affect position, drop them and track one point."
+  },
+  "kinematics-no-cause": {
+   "label": "Kinematics studies motion without cause",
+   "block": "kin-def",
+   "tip": "If question asks why force acts, it is not kinematics — it is Chapter 4."
+  },
+  "kinematics-velocity-acceleration-tools": {
+   "label": "Velocity and acceleration as tools",
+   "block": "kin-para1",
+   "tip": "Kinematics = describe with x, v, a; dynamics = explain with force."
+  }
+ },
+ "intro": [
+  {
+   "id": "intro-hook",
+   "type": "para",
+   "level": "core",
+   "text": "See, you are never really at rest. Even when you sleep, air moves in and out of your lungs and blood flows in your veins. So how do we describe all this changing position neatly? That is what this whole chapter is about."
+  }
+ ],
+ "subtopics": [
+  {
+   "key": "defining-motion",
+   "id": "f1a1e1d1-1234-4567-890a-bcdef1234567",
+   "name": "Defining Motion",
+   "blocks": [
+    {
+     "id": "def-motion-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "Motion is everywhere — from lungs to galaxies.",
+     "text": "See, **motion** is common to everything in the universe. You walk, run and ride a bicycle, right? Even when you sleep, air moves into and out of your lungs. Think of leaves falling from trees, water flowing down a dam, and an auto-rickshaw showing the {{fig-def-motion-1.m-1|change in position}} from one place to another."
+    },
+    {
+     "id": "def-motion-para2",
+     "type": "para",
+     "level": "core",
+     "text": "And it is not only small things. The Earth rotates once every 24 hours and revolves round the Sun once a year, while the Sun itself moves in the Milky Way. So the big question is: ==how does position change with time==? In this chapter we learn to answer it using **velocity** and **acceleration**, and __do not miss the link to time__."
+    },
+    {
+     "id": "def-motion-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Motion",
+     "text": "Motion is change in position of an object with time.",
+     "own_words": "See, if its position with time is changing, it is in motion.",
+     "quick": "Motion = change in position with time."
+    },
+    {
+     "id": "def-motion-fig",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-def-motion-1",
+     "tool": "line_motion",
+     "params": {
+      "points": [
+       {
+        "label": "A",
+        "x": 0,
+        "note": "at t = 0"
+       },
+       {
+        "label": "B",
+        "x": 60,
+        "note": "at t later"
+       }
+      ],
+      "moves": [
+       {
+        "from": 0,
+        "to": 60,
+        "label": "change in position",
+        "color": "v"
+       }
+      ],
+      "unit": "m"
+     },
+     "caption": "Motion: position changes from A to B with time on a straight path."
+    },
+    {
+     "id": "def-motion-trap",
+     "type": "trap",
+     "level": "more",
+     "quick": "Moving parts inside you still count as motion.",
+     "text": "See, many students say “I am sleeping, so I am at rest.” Now here's the catch: breathing and blood flow are still __change in position with time__. In exams, do not say motion means only walking or vehicles."
+    },
+    {
+     "id": "def-motion-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Define motion and state what this chapter aims to learn.",
+     "average": "Motion means movement of things like vehicles and people from one place to another.",
+     "topper": "Motion is change in position of an object with time. In this chapter, we learn how to describe motion by developing the concepts of velocity and acceleration.",
+     "why": "Gives exact NCERT definition and names both quantities to be developed."
+    },
+    {
+     "id": "def-motion-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "def-q1",
+       "q": "Which of these is described as motion in the introduction?",
+       "options": [
+        "Change in position of an object with time",
+        "Change in colour of an object with time",
+        "Change in temperature of an object with time",
+        "Change in mass of an object with time"
+       ],
+       "answer": 0,
+       "why": "Motion is defined as change in position with time."
+      },
+      {
+       "id": "def-q2",
+       "q": "Which example shows motion even when a person is sleeping?",
+       "options": [
+        "Earth revolving round the Sun",
+        "Air moving into and out of lungs",
+        "Water flowing down a dam",
+        "Sun moving in the Milky Way"
+       ],
+       "answer": 1,
+       "why": "Breathing continues during sleep and is change in position with time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rectilinear-motion",
+   "id": "f1a1e1d2-1234-4567-890a-bcdef1234567",
+   "name": "Rectilinear Motion",
+   "blocks": [
+    {
+     "id": "rect-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "Rectilinear motion = motion along a straight line.",
+     "text": "See, a Metro on a straight track is easy to track, but a bike zig-zagging in traffic is not. So we start simple. When an object moves along a straight line, like a bike on a straight flyover, we call it **rectilinear motion**. Can you guess why toppers love it? __Only one direction to worry about__."
+    },
+    {
+     "id": "rect-para2",
+     "type": "para",
+     "level": "core",
+     "text": "Now here's the neat part. For ==rectilinear motion with uniform acceleration==, we get a set of simple equations. Think of a Metro picking up speed steadily between two stations. That steady rate keeps the maths clean, and you will use those equations again and again in numericals."
+    },
+    {
+     "id": "rect-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Rectilinear motion",
+     "text": "Rectilinear motion is the motion of objects along a straight line.",
+     "own_words": "See, straight-line motion — one road, no turning.",
+     "quick": "Rectilinear motion = motion along a straight line."
+    },
+    {
+     "id": "rect-fig",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-rect-1",
+     "tool": "line_motion",
+     "params": {
+      "points": [
+       {
+        "label": "O",
+        "x": 0
+       },
+       {
+        "label": "P",
+        "x": 100,
+        "note": "Metro moves O to P"
+       }
+      ],
+      "moves": [
+       {
+        "from": 0,
+        "to": 100,
+        "label": "straight-line path",
+        "color": "v"
+       }
+      ],
+      "unit": "m"
+     },
+     "caption": "Rectilinear motion: movement confined to a straight line."
+    },
+    {
+     "id": "rect-para3",
+     "type": "para",
+     "level": "core",
+     "text": "See, motion also looks different depending on who watches it. From the platform the Metro rushes past, but inside it you feel almost still. That idea is **relative velocity**, and it tells us motion is __relative in nature__. We will introduce it at the end to compare two moving objects. The {{fig-rect-1.m-1|straight-line path}} shows why one axis is enough here."
+    },
+    {
+     "id": "rect-trap",
+     "type": "trap",
+     "level": "more",
+     "quick": "Uniform acceleration needed for simple equations, not just straight line.",
+     "text": "See, students write the constant-acceleration formulas for any straight road. Now here's the catch: the road must be straight __and__ acceleration must be uniform. Braking before a speed breaker is straight but not uniform, so those simple equations will fail."
+    },
+    {
+     "id": "rect-hook",
+     "type": "hook",
+     "level": "more",
+     "text": "Remember it as: **Recti = straight**, like a rectangle has straight sides. Straight line, straight formulas."
+    },
+    {
+     "id": "rect-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "What is rectilinear motion and what special result do we obtain for uniform acceleration?",
+     "average": "Rectilinear motion is motion in a line and we get equations of motion for it.",
+     "topper": "Rectilinear motion is motion of objects along a straight line. For the case of rectilinear motion with uniform acceleration, a set of simple equations can be obtained.",
+     "why": "Keeps exact phrase 'along a straight line' and adds the condition 'with uniform acceleration'."
+    },
+    {
+     "id": "rect-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "rect-q1",
+       "q": "What is rectilinear motion?",
+       "options": [
+        "Motion of objects along a straight line",
+        "Motion of objects along a circle",
+        "Motion of objects in a plane",
+        "Motion with changing direction"
+       ],
+       "answer": 0,
+       "why": "Rectilinear means confined to a straight line."
+      },
+      {
+       "id": "rect-q2",
+       "q": "For which case is a set of simple equations obtained?",
+       "options": [
+        "Rectilinear motion with uniform acceleration",
+        "Circular motion with uniform speed",
+        "Any motion with non-uniform acceleration",
+        "Motion with no velocity"
+       ],
+       "answer": 0,
+       "why": "Source states simple equations for rectilinear motion with uniform acceleration."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "point-object-approximation",
+   "id": "f1a1e1d3-1234-4567-890a-bcdef1234567",
+   "name": "Point Object Approximation",
+   "blocks": [
+    {
+     "id": "point-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "Size << distance means treat as point object.",
+     "text": "See, do you really need the length of a train going from Delhi to Mumbai? No, right? When the distance moved is huge compared to the size, we just treat the whole object as a **point object**. That one dot still tells us __where it is at each time__."
+    },
+    {
+     "id": "point-para2",
+     "type": "para",
+     "level": "core",
+     "text": "Think of a cricket ball thrown far across the ground, or an automobile on a highway. Is the size important next to kilometres of travel? Not really. So ==we neglect size without much error== when size is much smaller than the distance moved in a reasonable time. The {{fig-point-1.m-1|long trip}} makes this clear."
+    },
+    {
+     "id": "point-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Point object approximation",
+     "text": "An object can be treated as a point object if its size is much smaller than the distance it moves in a reasonable duration of time.",
+     "own_words": "See, tiny thing, long trip — just mark it as a dot.",
+     "quick": "Size << distance moved = point object is valid."
+    },
+    {
+     "id": "point-fig",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-point-1",
+     "tool": "line_motion",
+     "params": {
+      "points": [
+       {
+        "label": "A",
+        "x": 0,
+        "note": "start"
+       },
+       {
+        "label": "B",
+        "x": 5000,
+        "note": "after long travel"
+       }
+      ],
+      "moves": [
+       {
+        "from": 0,
+        "to": 5000,
+        "label": "long trip >> size",
+        "color": "v"
+       }
+      ],
+      "unit": "m"
+     },
+     "caption": "Point approximation: size negligible compared to distance AB."
+    },
+    {
+     "id": "point-trap",
+     "type": "trap",
+     "level": "more",
+     "quick": "Point object valid only if size << distance moved.",
+     "text": "See, students call every car a point object. Now here's the catch: a car parking in a tight spot cannot be a point — size matters there. Always check __size versus distance moved__, not just size alone."
+    },
+    {
+     "id": "point-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "When can a moving object be treated as a point object?",
+     "average": "When the object is very small we can treat it as a point.",
+     "topper": "An object in motion can be treated as a point object so far as its size is much smaller than the distance it moves in a reasonable duration of time, so its size can be neglected without much error.",
+     "why": "States the comparison condition and the reasonable time idea instead of just 'small'."
+    },
+    {
+     "id": "point-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "point-q1",
+       "q": "When is the point object approximation valid?",
+       "options": [
+        "Size is much smaller than distance moved in reasonable time",
+        "Size is larger than distance moved",
+        "Distance moved is zero",
+        "Object is at rest for long time"
+       ],
+       "answer": 0,
+       "why": "Approximation needs size << distance moved in reasonable time."
+      },
+      {
+       "id": "point-q2",
+       "q": "A train travelling 500 km is treated as a point object because:",
+       "options": [
+        "Its size can be neglected without much error",
+        "It has zero velocity",
+        "It moves in a circle",
+        "It causes motion"
+       ],
+       "answer": 0,
+       "why": "Large distance makes size negligible, so error is small."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "kinematics",
+   "id": "f1a1e1d4-1234-4567-890a-bcdef1234567",
+   "name": "Kinematics",
+   "blocks": [
+    {
+     "id": "kin-para1",
+     "type": "para",
+     "level": "core",
+     "quick": "Kinematics describes motion; force comes in Chapter 4.",
+     "text": "See, there are two questions: how is it moving, and why is it moving? An auto speeding up from a signal — we first note its **velocity** and **acceleration**. Why did it speed up? Was it the engine force? That why-part we __keep aside for now__."
+    },
+    {
+     "id": "kin-para2",
+     "type": "para",
+     "level": "core",
+     "text": "That how-part has a special name. In ==Kinematics, we study ways to describe motion without going into the causes of motion==. What causes the motion in this chapter and the next forms Chapter 4. If you like maths, rate of change $\\dfrac{dx}{dt}$ just means how fast $x$ changes with $t$ — but you do not need it to understand this idea. The {{fig-kin-1.vt|sloping v-t line}} shows description using velocity."
+    },
+    {
+     "id": "kin-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Kinematics",
+     "text": "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+     "own_words": "See, first say how it moves, worry about force later.",
+     "quick": "Kinematics = describe motion, no causes."
+    },
+    {
+     "id": "kin-fig",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-kin-1",
+     "tool": "fig-vt-shapes",
+     "params": {},
+     "caption": "Kinematics describes motion using velocity and acceleration graphs."
+    },
+    {
+     "id": "kin-trap",
+     "type": "trap",
+     "level": "more",
+     "quick": "Do not bring force into a kinematics description.",
+     "text": "See, in a describe-the-motion question students quickly write about engine force or friction. Now here's the catch: Kinematics wants only **position, velocity and acceleration**. Save causes and forces for __Chapter 4__."
+    },
+    {
+     "id": "kin-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "If a 1-mark question asks what kinematics studies, write the exact line about without going into causes. That phrase earns the mark."
+    },
+    {
+     "id": "kin-topper",
+     "type": "topper",
+     "level": "more",
+     "prompt": "What is studied in kinematics?",
+     "average": "Kinematics is the study of motion of objects.",
+     "topper": "In Kinematics, we study ways to describe motion without going into the causes of motion. What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4.",
+     "why": "Adds the exclusion of causes and correctly locates causes in Chapter 4."
+    },
+    {
+     "id": "kin-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "kin-q1",
+       "q": "What does kinematics study?",
+       "options": [
+        "Ways to describe motion without going into causes",
+        "Causes of motion like forces",
+        "Structure of atoms",
+        "Motion of galaxies only"
+       ],
+       "answer": 0,
+       "why": "Kinematics is description of motion; causes are excluded."
+      },
+      {
+       "id": "kin-q2",
+       "q": "What causes motion described in this and the next chapter forms:",
+       "options": [
+        "The subject matter of Chapter 4",
+        "The subject matter of kinematics",
+        "Relative velocity",
+        "Point object approximation"
+       ],
+       "answer": 0,
+       "why": "Source places causes of motion in Chapter 4."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Motion = change in position of an object with time.",
+  "Rectilinear motion = motion along a straight line.",
+  "Uniform acceleration + straight line gives simple equations.",
+  "Size << distance moved means point object approximation is valid.",
+  "Kinematics describes motion without going into its causes.",
+  "Causes of motion form the subject matter of Chapter 4.",
+  "Relative velocity shows motion is relative in nature."
+ ]
+}

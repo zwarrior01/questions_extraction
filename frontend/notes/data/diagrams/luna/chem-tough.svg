@@ -1,0 +1,64 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="chem-tough-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="chem-tough-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" style="fill:var(--ink);stroke:none"/>
+    </marker>
+  </defs>
+
+  <g filter="url(#chem-tough-rough)" style="stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none">
+    <path d="M165 124 L165 43 L240 43"/>
+    <path d="M320 43 L395 43 L395 124"/>
+    <path d="M55 145 L55 225 Q57 247 77 247 L203 247 Q223 247 225 225 L225 145"/>
+    <path d="M325 145 L325 225 Q327 247 347 247 L473 247 Q493 247 495 225 L495 145"/>
+    <path d="M155 124 L175 124 L175 224 L155 224 Z"/>
+    <path d="M385 124 L405 124 L405 224 L385 224 Z"/>
+    <path d="M190 194 L190 119 Q190 108 202 108 L358 108 Q370 108 370 119 L370 194"/>
+  </g>
+
+  <path d="M59 188 L221 188 L221 225 Q219 243 202 243 L78 243 Q61 243 59 225 Z" style="fill:var(--fig-v);fill-opacity:0.22;stroke:none"/>
+  <path d="M329 188 L491 188 L491 225 Q489 243 472 243 L348 243 Q331 243 329 225 Z" style="fill:var(--fig-a);fill-opacity:0.22;stroke:none"/>
+
+  <g data-figpart="anode">
+    <g filter="url(#chem-tough-rough)" style="stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none">
+      <path d="M155 124 L175 124 L175 224 L155 224 Z"/>
+    </g>
+    <text x="67" y="235" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">ZnSO₄(aq)</text>
+    <text x="34" y="269" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">anode (−), oxidation:</text>
+    <text x="43" y="294" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">Zn → Zn²⁺ + 2e⁻</text>
+  </g>
+
+  <g data-figpart="cathode">
+    <g filter="url(#chem-tough-rough)" style="stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none">
+      <path d="M385 124 L405 124 L405 224 L385 224 Z"/>
+    </g>
+    <text x="408" y="235" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">CuSO₄(aq)</text>
+    <text x="325" y="269" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">cathode (+), reduction:</text>
+    <text x="341" y="294" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">Cu²⁺ + 2e⁻ → Cu</text>
+  </g>
+
+  <g data-figpart="salt-bridge">
+    <g filter="url(#chem-tough-rough)" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none">
+      <path d="M190 194 L190 119 Q190 108 202 108 L358 108 Q370 108 370 119 L370 194"/>
+    </g>
+    <text x="231" y="139" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">salt bridge</text>
+  </g>
+
+  <g data-figpart="voltmeter">
+    <g filter="url(#chem-tough-rough)" style="stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none">
+      <path d="M240 24 Q240 21 244 21 L316 21 Q320 21 320 25 L320 61 Q320 65 316 65 L244 65 Q240 65 240 61 Z"/>
+    </g>
+    <text x="260" y="51" font-family="Caveat, cursive" font-size="21" style="fill:var(--ink)">1.1 V</text>
+    <text x="245" y="91" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">voltmeter</text>
+  </g>
+
+  <g data-figpart="electron-flow">
+    <g filter="url(#chem-tough-rough)" style="stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;fill:none">
+      <path d="M326 43 L383 43" marker-end="url(#chem-tough-arrow)"/>
+    </g>
+    <text x="320" y="83" font-family="Caveat, cursive" font-size="18" style="fill:var(--ink)">e⁻ flow</text>
+  </g>
+</svg>

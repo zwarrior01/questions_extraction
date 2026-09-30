@@ -14,7 +14,7 @@ from typing import Any, Dict, Optional
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel, Field
 
-from backend.services.chapter_sources import chapter_sources_status
+from backend.services.chapter_sources import chapter_sources_status, set_exemplar_answers
 from backend.services.exemplar_service import import_chapter_exemplar
 
 router = APIRouter(tags=["Chapter Sources & NCERT Exemplar"])
@@ -33,6 +33,11 @@ class ExemplarImportRequest(BaseModel):
     gemini_api_key: Optional[str] = None
     meta_model: Optional[str] = None
     meta_api_key: Optional[str] = None
+
+
+class ExemplarAnswersRequest(BaseModel):
+    url: str = Field("", description="Answers PDF link (Drive share link or URL)")
+    same_as_questions: bool = Field(False, description="The questions PDF prints the answers too: use it for both")
 
 
 def _update_job(job_id: str, **fields: Any) -> None:
@@ -78,6 +83,16 @@ async def api_chapter_sources(chapter_id: str):
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to read chapter sources: {e}")
+
+
+@router.put("/api/chapters/{chapter_id}/exemplar-answers")
+async def api_set_exemplar_answers(chapter_id: str, payload: ExemplarAnswersRequest):
+    try:
+        return {"status": "success", **set_exemplar_answers(chapter_id, payload.url, payload.same_as_questions)}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to save the answers link: {e}")
 
 
 @router.post("/api/exemplar/import")

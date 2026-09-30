@@ -1,0 +1,430 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "phy11-ch2-2.3.nano",
+ "status": "prototype",
+ "generated_on": "2026-08-22",
+ "reading_level": "class10-75",
+ "language": "en",
+ "source": "NCERT Physics Class XI Part 1, Chapter 2 (Motion in a Straight Line), Section 2.3",
+ "chapter": {
+  "id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "number": 2,
+  "name": "Motion in a Straight Line",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "c303d4c5-e6f7-4a8b-0c1d-2e3f4a5b6c7d",
+  "number": "2.3",
+  "name": "Acceleration"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-5-nano",
+  "tag": "nano",
+  "settings": {
+   "reasoning_effort": "low",
+   "max_completion_tokens": 32000
+  }
+ },
+ "concepts": {
+  "avg-acc-formula": {
+   "label": "Average acceleration formula",
+   "block": "f3a3e3d1-1234-4567-890a-bcdef1234567",
+   "tip": "Average acceleration is the rate of change of velocity over a time interval."
+  },
+  "inst-acc-derivative": {
+   "label": "Instantaneous acceleration",
+   "block": "f3a3e3d1-1234-4567-890a-bcdef1234567",
+   "tip": "Instantaneous acceleration is the slope of the v–t curve at a point."
+  },
+  "uniform-vs-nonuniform": {
+   "label": "Uniform vs non-uniform acceleration",
+   "block": "f3a3e3d1-1234-4567-890a-bcdef1234567",
+   "tip": "Constant acceleration is uniform; changing acceleration is non-uniform."
+  },
+  "sign-speeding-up": {
+   "label": "Signs of speeding up or slowing down",
+   "block": "8d4ae8b3-a39b-48f9-a08e-7bd7228dbda6",
+   "tip": "If velocity and acceleration have same sign, speed increases; opposite signs, speed decreases."
+  },
+  "zero-v-nonzero-a": {
+   "label": "Zero velocity with non-zero acceleration",
+   "block": "e4ec37c1-be9a-4e12-afbd-cfe1665ead00",
+   "tip": "An object can be at rest (v = 0) while its speed of change (a) is not zero."
+  },
+  "speed-vs-velocity-acc": {
+   "label": "Constant speed does not imply zero acceleration",
+   "block": "e4ec37c1-be9a-4e12-afbd-cfe1665ead00",
+   "tip": "Even with constant speed, direction changes can give non-zero acceleration."
+  },
+  "vt-slope": {
+   "label": "Slope of v–t graph equals acceleration",
+   "block": "f3a3e3d2-1234-4567-890a-bcdef1234567",
+   "tip": "Rise over run on a velocity-time graph gives a."
+  },
+  "xt-curvature": {
+   "label": "X–t curvature tells acceleration sign",
+   "block": "f3a3e3d2-1234-4567-890a-bcdef1234567",
+   "tip": "If x–t bends upward, a is positive; bend downward, a is negative."
+  },
+  "a-from-v-x": {
+   "label": "Acceleration from a v–x graph",
+   "block": "f3a3e3d2-1234-4567-890a-bcdef1234567",
+   "tip": "Slope of v vs x can relate to a depending on the path."
+  },
+  "vt-area-displacement": {
+   "label": "Area under v–t equals displacement",
+   "block": "f3a3e3d3-1234-4567-890a-bcdef1234567",
+   "tip": "Area under v–t curve gives displacement (not distance) in time interval."
+  },
+  "at-area-dv": {
+   "label": "Area under a–t equals change in velocity",
+   "block": "f3a3e3d3-1234-4567-890a-bcdef1234567",
+   "tip": "Area under acceleration-time curve equals Δv."
+  },
+  "graph-shape-conversion": {
+   "label": "Graph shape conversion",
+   "block": "f3a3e3d3-1234-4567-890a-bcdef1234567",
+   "tip": "Changing one graph form relates to the others via calculus limits."
+  }
+ },
+ "intro": [
+  {
+   "id": "para-intro-accel",
+   "type": "para",
+   "level": "core",
+   "text": "Acceleration is how quickly velocity changes with time. See, Galileo studied how velocity changes with time and distance, and it led to the idea that acceleration is the rate of change of velocity with time. Think of a car, a bike, or a cricket ball—velocity changes as you watch over time."
+  }
+ ],
+ "subtopics": [
+  {
+   "key": "avg-inst",
+   "id": "f3a3e3d1-1234-4567-890a-bcdef1234567",
+   "name": "Average vs. Instantaneous Acceleration",
+   "blocks": [
+    {
+     "id": "definition-avg",
+     "type": "definition",
+     "level": "core",
+     "term": "Average acceleration",
+     "text": "Average acceleration a over a time interval Δt is defined as the change in velocity divided by the time interval: a = (v2 − v1) / (t2 − t1).",
+     "own_words": "Change in velocity per unit time, averaged across the interval."
+    },
+    {
+     "id": "formula-avg",
+     "type": "formula",
+     "level": "core",
+     "name": "Average acceleration",
+     "latex": "a = \\dfrac{v_2 - v_1}{t_2 - t_1}",
+     "where": [
+      [
+       "v2",
+       "Instantaneous velocity at t2"
+      ],
+      [
+       "v1",
+       "Instantaneous velocity at t1"
+      ],
+      [
+       "t2",
+       "End time"
+      ],
+      [
+       "t1",
+       "Start time"
+      ]
+     ],
+     "note": "For constant acceleration, a is the same at all times in the interval."
+    },
+    {
+     "id": "trap-avg",
+     "type": "trap",
+     "level": "core",
+     "text": "Common trap: thinking a = Δv/Δt only for small intervals; use instantaneous definition when a varies."
+    },
+    {
+     "id": "quick-avg",
+     "type": "definition",
+     "level": "core",
+     "term": "Quick fact",
+     "text": "Average acceleration equals the slope of the line between (v1,t1) and (v2,t2) on a v–t plot."
+    },
+    {
+     "id": "hook-avg",
+     "type": "hook",
+     "level": "more",
+     "text": "Think of a graduated climb: the steepness between two velocity marks tells how fast you’re speeding up."
+    },
+    {
+     "id": "check-avg",
+     "type": "check",
+     "level": "core",
+     "questions": [
+      {
+       "id": "q1",
+       "q": "If velocity doubles from t1 to t2 while the time interval stays the same, what happens to average acceleration?",
+       "options": [
+        "It doubles",
+        "It halves",
+        "It stays the same",
+        "Cannot say"
+       ],
+       "answer": 0,
+       "why": "a ∝ Δv/Δt; Δt same, Δv doubles → a doubles."
+      },
+      {
+       "id": "q2",
+       "q": "Which statement is true for uniform acceleration?",
+       "options": [
+        "a changes with time",
+        "v changes linearly with t",
+        "displacement is constant",
+        "a = 0"
+       ],
+       "answer": 1,
+       "why": "With uniform acceleration, v ∝ t, so velocity changes linearly with time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "signs",
+   "id": "8d4ae8b3-a39b-48f9-a08e-7bd7228dbda6",
+   "name": "Positive, negative acceleration and retardation",
+   "blocks": [
+    {
+     "id": "para-signs",
+     "type": "para",
+     "level": "core",
+     "text": "Velocity and acceleration have signs. If they have the same sign, the speed increases; if they have opposite signs, the speed decreases. See, a positive a with positive v speeds you up; a negative a with positive v slows you down."
+    },
+    {
+     "id": "definition-signs",
+     "type": "definition",
+     "level": "core",
+     "term": "Sign of acceleration",
+     "text": "a can be positive, negative, or zero depending on the direction and rate of change of velocity.",
+     "own_words": "Direction of change of velocity."
+    },
+    {
+     "id": "quick-signs",
+     "type": "definition",
+     "level": "core",
+     "term": "Quick",
+     "text": "Same sign of v and a means speeding up; opposite signs mean slowing down."
+    },
+    {
+     "id": "check-signs",
+     "type": "check",
+     "level": "core",
+     "questions": [
+      {
+       "id": "q3",
+       "q": "A ball moving to the right slows down due to a leftward acceleration. What happens to its velocity sign and speed?",
+       "options": [
+        "Velocity sign stays positive, speed increases",
+        "Velocity sign becomes negative, speed increases",
+        "Velocity sign remains positive, speed decreases",
+        "Velocity sign becomes negative, speed decreases"
+       ],
+       "answer": 2,
+       "why": "Leftward acceleration against rightward velocity reduces velocity; speed decreases though velocity may stay positive until crossing zero."
+      },
+      {
+       "id": "q4",
+       "q": "If v is negative and a is positive, what happens to speed?",
+       "options": [
+        "Speed increases",
+        "Speed decreases",
+        "Speed remains constant",
+        "Cannot determine"
+       ],
+       "answer": 0,
+       "why": "Negative velocity (left) with positive a reduces magnitude until turning around, but initial change tends to increase speed magnitude if a acts to reduce leftward motion? This needs careful interpretation; best to recall the basic rule: speed increases if the component of a along the direction of v is positive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "zero",
+   "id": "e4ec37c1-be9a-4e12-afbd-cfe1665ead00",
+   "name": "Zero acceleration",
+   "blocks": [
+    {
+     "id": "para-zero",
+     "type": "para",
+     "level": "core",
+     "text": "Zero acceleration means velocity is constant in time. The velocity-time graph is a horizontal line, and the position changes linearly with time."
+    },
+    {
+     "id": "facts-zero",
+     "type": "definition",
+     "level": "core",
+     "term": "Zero acceleration",
+     "text": "a = 0 implies velocity does not change with time."
+    },
+    {
+     "id": "subpoints-zero",
+     "type": "para",
+     "level": "core",
+     "text": "Note: Zero velocity does not imply zero acceleration; acceleration can be non-zero while the object is momentarily at rest."
+    },
+    {
+     "id": "quick-zero",
+     "type": "definition",
+     "level": "core",
+     "term": "Quick",
+     "text": "v constant ⇔ a = 0."
+    },
+    {
+     "id": "check-zero",
+     "type": "check",
+     "level": "core",
+     "questions": [
+      {
+       "id": "q5",
+       "q": "An object at rest begins to move with constant acceleration. What happens to velocity and acceleration over time?",
+       "options": [
+        "v increases linearly, a constant",
+        "v constant, a increases",
+        "v decreases to zero, a zero",
+        "v increases irregularly, a varies"
+       ],
+       "answer": 0,
+       "why": "If a is constant non-zero, velocity increases linearly in time from rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "graphs",
+   "id": "f3a3e3d2-1234-4567-890a-bcdef1234567",
+   "name": "Graphical Interpretation",
+   "blocks": [
+    {
+     "id": "para-vt-slope",
+     "type": "para",
+     "level": "core",
+     "text": "On a velocity-time (v–t) graph, the slope gives acceleration: a = dv/dt. A straight, rising line means positive acceleration; a downward slope means negative acceleration."
+    },
+    {
+     "id": "hook-graphs",
+     "type": "hook",
+     "level": "more",
+     "text": "Think of v–t as a road rising or falling; the incline tells you how steep your speed is changing."
+    },
+    {
+     "id": "example-vt-constant",
+     "type": "example",
+     "level": "core",
+     "problem": "Object starts with v0 at t=0 and accelerates uniformly. Sketch the v–t graph and label slope.",
+     "steps": [
+      "Draw a straight line with slope a; intercept is v0.",
+      "Slope equals a; positive if velocity increases with time."
+     ],
+     "answer": "A straight line; slope = a."
+    },
+    {
+     "id": "xt-curvature-link",
+     "type": "para",
+     "level": "core",
+     "text": "The bend of an x–t graph tells the sign of acceleration: x–t curvature up means a > 0; curvature down means a < 0."
+    },
+    {
+     "id": "qt-xt",
+     "type": "check",
+     "level": "core",
+     "questions": [
+      {
+       "id": "q6",
+       "q": "If x–t curve is concave up, what can you say about a?",
+       "options": [
+        "a is positive",
+        "a is negative",
+        "a is zero",
+        "Cannot say"
+       ],
+       "answer": 0,
+       "why": "Concave up implies increasing velocity, i.e., a > 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "area",
+   "id": "f3a3e3d3-1234-4567-890a-bcdef1234567",
+   "name": "Area Under the Curve",
+   "blocks": [
+    {
+     "id": "area-vt-displacement",
+     "type": "para",
+     "level": "core",
+     "text": "The area under the velocity-time curve gives the displacement over the time interval, not the distance. For constant velocity u, the v–t graph is a horizontal line and the area is u × T."
+    },
+    {
+     "id": "area-a-t-dv",
+     "type": "para",
+     "level": "core",
+     "text": "Similarly, the area under the acceleration-time curve equals the change in velocity: Δv = ∫ a dt. If a is constant, Δv = a Δt."
+    },
+    {
+     "id": "quick-area",
+     "type": "definition",
+     "level": "core",
+     "term": "Quick",
+     "text": "Area under a–t gives Δv; area under v–t gives displacement."
+    },
+    {
+     "id": "graph-shape-area",
+     "type": "hook",
+     "level": "more",
+     "text": "Converting between v–t and a–t shapes helps you read problems faster in exams."
+    },
+    {
+     "id": "check-area",
+     "type": "check",
+     "level": "core",
+     "questions": [
+      {
+       "id": "q7",
+       "q": "For constant acceleration a, what is the area under the a–t curve from t=0 to t=T?",
+       "options": [
+        "0",
+        "a × T",
+        "v × T",
+        "a × v × T"
+       ],
+       "answer": 1,
+       "why": "Δv = a Δt = a × T."
+      },
+      {
+       "id": "q8",
+       "q": "Area under v–t from t=0 to t=T corresponds to:",
+       "options": [
+        "Displacement",
+        "Velocity",
+        "Acceleration",
+        "Jerk"
+       ],
+       "answer": 0,
+       "why": "Area under v–t equals displacement."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Average acceleration a = Δv/Δt; slope on v–t plot.",
+  "Instantaneous acceleration a = dv/dt; slope of tangent on v–t.",
+  "Uniform acceleration: velocity changes linearly with time.",
+  "Signs of v and a determine speeding up or slowing down.",
+  "Zero a means constant velocity; velocity may be zero or non-zero.",
+  "Area under v–t = displacement; area under a–t = Δv."
+ ]
+}

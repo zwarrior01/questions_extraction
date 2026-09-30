@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Notes · Q-Extract AI</title>
+    <meta name="description" content="R&D prototype: handwritten-style chapter notes with a live personal layer from the student's answers.">
+    <script>/* same theme key as the main app, applied before first paint */
+    (function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <script defer src="https://unpkg.com/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
+    <link rel="stylesheet" href="notes.css?v=4">
+    <script defer src="figures.js?v=1"></script>
+    <script defer src="notes.js?v=6"></script>
+</head>
+<body>
+    <!-- shared SVG filter: gives diagram strokes a hand-drawn wobble -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <!-- userSpaceOnUse: an objectBoundingBox region would make straight axis lines (zero height/width) vanish -->
+        <filter id="nb-rough" filterUnits="userSpaceOnUse" x="-40" y="-40" width="720" height="400">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="3" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2"/>
+        </filter>
+    </svg>
+
+    <header class="nb-bar">
+        <a class="nb-back" href="../index.html" title="Back to Q-Extract"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Q-Extract</span></a>
+        <div class="nb-bar-title">
+            <span class="nb-eyebrow">Study notes · R&amp;D prototype</span>
+            <strong id="nb-bar-heading">Loading…</strong>
+        </div>
+        <div class="nb-controls">
+            <div class="nb-seg" role="group" aria-label="View">
+                <button type="button" data-mode="notes" class="on"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Notes</button>
+                <button type="button" data-mode="revise"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick revision</button>
+            </div>
+            <label class="nb-ctl" title="The same topic written from the same spec by different models">
+                <span>Notes written by</span>
+                <select id="ctl-version"></select>
+            </label>
+            <a class="nb-icon-btn nb-link-btn" href="diagrams.html" title="Diagram lab: Muse vs Luna drawing figures"><i class="fa-solid fa-shapes" aria-hidden="true"></i></a>
+            <button type="button" class="nb-icon-btn" id="ctl-review" title="Show Jev checks against the NCERT text"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></button>
+            <label class="nb-ctl">
+                <span>Student</span>
+                <select id="ctl-student">
+                    <option value="rik">Rik (real + sample theory)</option>
+                    <option value="">None (plain notes)</option>
+                </select>
+            </label>
+            <label class="nb-ctl" title="See Rik's record as it was on any date. The notes don't change; only the personal layer does.">
+                <span>Record as of</span>
+                <input type="date" id="ctl-asof">
+            </label>
+            <div class="nb-seg" role="group" aria-label="Font">
+                <button type="button" data-font="hand" class="on">Handwritten</button>
+                <button type="button" data-font="clean">Clean</button>
+            </div>
+            <button type="button" class="nb-icon-btn" id="ctl-theme" title="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <!-- chapter mode: every topic of the chapter, one tap to switch -->
+    <nav class="topic-bar" id="nb-topics" aria-label="Topics in this chapter" hidden></nav>
+
+    <div class="nb-layout">
+        <nav class="nb-toc" id="nb-toc" aria-label="Sections"></nav>
+        <main class="nb-page" id="nb-page" tabindex="-1">
+            <p class="nb-loading">Opening the notebook…</p>
+        </main>
+    </div>
+
+    <dialog id="nb-dialog" class="nb-dialog" aria-label="Details">
+        <button type="button" class="dlg-x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <div class="dlg-body"></div>
+    </dialog>
+
+    <footer class="nb-foot">
+        Prototype. Nothing on this page is saved to the database. Your practice answers, drafts and ticks stay in this browser (localStorage).
+        <button type="button" id="ctl-reset" class="nb-linkbtn">Clear my practice data</button>
+    </footer>
+</body>
+</html>

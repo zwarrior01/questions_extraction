@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figure Library · Q-Extract AI</title>
+    <meta name="description" content="Parametric, hand-drawn textbook figures: the tools an LLM picks and fills, drawn correct by construction.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notes.css?v=3">
+    <link rel="stylesheet" href="diagrams.css?v=1">
+    <script defer src="figures.js?v=1"></script>
+</head>
+<body>
+    <header class="nb-bar">
+        <a class="nb-back" href="index.html" title="Back to the notes"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Notes</span></a>
+        <div class="nb-bar-title">
+            <span class="nb-eyebrow">Study notes · R&amp;D</span>
+            <strong>Figure library: tools an LLM picks and fills</strong>
+        </div>
+        <div class="nb-controls"><a class="nb-icon-btn nb-link-btn" href="diagrams.html" title="Diagram lab"><i class="fa-solid fa-shapes" aria-hidden="true"></i></a></div>
+    </header>
+    <main class="dl-page" id="fl-page"><p class="nb-loading">Loading…</p></main>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const F = window.QXFigures, esc = F.esc;
+        // each tool's own example plus variants: same tool, different values
+        const VARIANTS = {
+            vectors: [
+                { vectors: [{ label: 'A', magnitude: 5, angle: 37, color: 'v' }], show_components: true, show_angles: true, unit: 'N' },
+                { vectors: [{ label: 'P', magnitude: 3, angle: 0, color: 'v' }, { label: 'Q', magnitude: 4, angle: 90, color: 'a', from: 'tip:P' }], show_resultant: true }
+            ],
+            triangle: [{ b: 6, c: 6, A: 40, names: { A: 'P', B: 'Q', C: 'R' }, unit: 'cm' }, { a: 8, B: 30, C: 60 }],
+            incline: [{ angle: 45, forces: ['weight', 'normal', 'applied'], applied: 'up', labels: { applied: 'F' } }, { angle: 20, forces: ['weight', 'normal', 'friction', 'components'], friction: 'down', angle_label: '20°' }],
+            cycle: [{ stages: [{ id: 'evap', label: 'Evaporation' }, { id: 'cond', label: 'Condensation' }, { id: 'prec', label: 'Precipitation' }, { id: 'coll', label: 'Collection' }], center: 'Water cycle' }],
+            graph: [{ x: { label: 't', min: 0, max: 5 }, y: { label: 'x', min: 0, max: 26 }, items: [{ id: 'x', type: 'curve', fn: 'x^2 + 1', color: 'v', label: 'x = t² + 1' }, { id: 'tan', type: 'line', from: [1, -2], to: [4, 16], color: 'a', label: 'tangent at t = 2' }, { id: 'p', type: 'point', at: [2, 5], label: 't = 2' }] }]
+        };
+        const cell = (tool, params, i) => `<div class="dl-cell"><figure class="figure dl-fig">${F.renderSafe(tool, params, { id: `fig-${tool}-${i}` })}</figure>
+            <details class="dl-src"><summary>values the LLM wrote (${JSON.stringify(params).length} chars)</summary><pre>${esc(JSON.stringify(params, null, 1))}</pre></details></div>`;
+        const cat = F.catalog();
+        document.getElementById('fl-page').innerHTML = `<div class="dl-intro"><h1>Figure library</h1>
+            <p>Each tool is drawn once in code (hand-tuned, correct by construction). A model only picks a tool and fills its values, about 100–300 characters instead of ~10,000 tokens of SVG, so a figure costs about $0.0001. Code checks the values first: an impossible triangle or a 90° incline is rejected with a reason the model can fix. The same values redraw identically in notes, questions, the student site and the app.</p>
+            <p><b>${cat.length} tools</b> so far. Molecules use SMILES and SmilesDrawer (see the Diagram lab).</p></div>
+            ${cat.map(t => {
+                const vars = [t.example, ...(VARIANTS[t.tool] || [])].filter(p => p && (Object.keys(p).length || !Object.keys(t.params).length));
+                return `<section class="dl-task"><div class="dl-task-head"><h3>${esc(t.tool)}</h3><span class="pill">${esc(t.subjects.join(' · '))}</span></div>
+                    <p class="rev-sub" style="margin:4px 0 6px">${esc(t.use_when)} <b>Parts:</b> ${esc(t.parts)}</p>
+                    ${Object.keys(t.params).length ? `<details class="dl-brief"><summary>What the LLM sees (tool definition)</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(JSON.stringify({ tool: t.tool, use_when: t.use_when, params: t.params }, null, 1))}</pre></details>` : ''}
+                    <div class="dl-grid">${vars.map((p, i) => cell(t.tool, p, i)).join('')}</div></section>`;
+            }).join('')}`;
+    });
+    </script>
+</body>
+</html>

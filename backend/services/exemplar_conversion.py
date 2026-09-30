@@ -15,8 +15,9 @@ Rules (the official answer is always the ground truth):
                    official value + 3 distractors built from specific mistakes.
   * long answer -> 2-4 atomic items (theory for one concept each, tof facts,
                    mtf relations, mcq on the final result).
-Converted items contain newly written distractors/wording, so they are queued
-for (grouped, compact) Gemini verification; deterministic conversions are not.
+The official answer is ground truth, so there is NO LLM verification: converted items must pass free
+local checks (structure, independence, speakable theory answers, numeric key vs official value); anything
+failing them, or built without an official answer (textbook-derived), is parked for a human.
 """
 
 import json
@@ -94,7 +95,7 @@ def convert_multi_correct(q: Dict[str, Any]) -> Dict[str, Any]:
 CONVERSION_RULES = """You convert official NCERT Exemplar SUBJECTIVE questions into items for an app that supports ONLY these types:
 - "mcq": single correct, exactly 4 options. question_data = {"options":[4 strings],"correct_answer":"<exact text of the correct option>"}
 - "theory": answered by typing or SPEAKING a short answer. NEVER calculations, formula substitution or derivations.
-  question_data = {"correct_answer":"model answer in words, <= 60 words"}
+  question_data = {"correct_answer":"model answer in plain words, <= 60 words, NO LaTeX/$ and no formulas"}
 - "tof": question_text is ONE factual statement. question_data = {"correct_answer":"True"|"False"}
 - "mtf": question_data = {"left_column":[{"id":"1","text":..}..], "right_column":[{"id":"A","text":..}..],
   "correct_pairs":[{"left_id":"1","right_id":"A"}..], "options":[4 code strings like "1-A, 2-B, 3-C, 4-D"], "correct_answer":"<one of options>"}
@@ -118,13 +119,26 @@ Classify each question (category) and convert:
    - one "mcq" whose correct option is the final derived result/expression (distractors = typical wrong forms);
    - optionally an "mtf" matching quantities/steps to their expressions, or a "tof" on a key step.
 
+DISTRACTORS (NEET/JEE standard, mandatory for every mcq):
+- All 4 options are from the SAME domain and of similar length and detail; the correct option must NOT be the
+  longest or the only detailed one.
+- Each wrong option is a specific misconception a real student holds (a neighbouring stage/category, a confused
+  term, a reversed relation, a partially correct statement). Never absurd options (unrelated lab equipment,
+  "without studying", "only habitat") that can be ruled out without knowing the topic.
+- No "all of the above"/"none of the above". Do not reveal the answer in the stem.
+- Options are re-ordered by code afterwards: the explanation must name options by content, never by letter or
+  position ("option A", "the first option").
+
 INDEPENDENCE (mandatory): every item must be COMPLETE and SELF-CONTAINED, readable on its own in any order.
 Restate the full situation and every given value in each item. NEVER write "the same ball", "the above question",
 "the previous part", "part (a)", "question 3.2", "as before", "the original question" or similar references.
 (Referring to "the figure shown" is allowed when the question has a figure.)
 If a question has a Figure, the SAME figure image is attached to every item you create, so items may say
 "in the figure shown"; keep the figure's labels/values consistent with it.
-Every correct answer MUST follow from the official answer/solution; do not add facts beyond NCERT. All maths in LaTeX $...$.
+Every correct answer MUST follow from the official answer/solution; do not add facts beyond NCERT. All maths in LaTeX $...$
+(except theory model answers, which are plain words). If the official answer is missing, derive it ONLY from the
+"Textbook excerpt" given with the question.
+Match-the-following column texts must NOT carry their own labels like "(a)" or "(i)".
 Each item also needs: "explanation": {"summary":..,"steps":[{"title":..,"text":..}],"common_mistake":..},
 "s": subtopic key, "difficulty": 1-5 (1 recall .. 3 NEET .. 4 JEE Main .. 5 JEE Advanced), "keywords": 2-5 snake_case concepts.
 Return ONLY JSON: [{"id":"X1","category":"numerical|conceptual_short|long_answer|derivation","items":[{"question_type":..,"question_text":..,"question_data":{..},"explanation":{..},"s":"S3","difficulty":3,"keywords":[..]}]}]"""
@@ -136,8 +150,9 @@ def build_conversion_prompt(batch: List[Dict[str, Any]], catalog: List[Dict[str,
         blocks.append(
             f"X{i} [{q.get('exemplar_section') or 'subjective'}] {q['question_text'][:1200]}"
             + (f"\nFigure: {q['figure_description']}" if q.get("figure_description") else "")
-            + f"\nOfficial answer: {q.get('official_answer') or ''}"
+            + f"\nOfficial answer: {q.get('official_answer') or '(missing: derive from the textbook excerpt)'}"
             + (f"\nOfficial solution: {q['official_solution'][:1500]}" if q.get("official_solution") else "")
+            + (f"\nTextbook excerpt: {q['_textbook'][:1200]}" if q.get("_textbook") else "")
         )
     subtopics = format_catalog_for_prompt(catalog) if catalog else '(no taxonomy: use "")'
     return f"Chapter: {chapter_name}\n\nSUBTOPICS:\n{subtopics}\n\nQUESTIONS:\n" + "\n\n".join(blocks)
@@ -152,7 +167,8 @@ CROSS_REFERENCE_RE = re.compile(
     r"(?:ball|body|bodies|particle|object|question|part|case|situation|problem|block|car|projectile|system|"
     r"stone|body|motion|train|boat|man|person|vehicle|rod|wire|values?|data|setup|scenario)\b"
     r"|\bpart\s*\(\s*[a-e]\s*\)|\bpart\s+[a-e]\b|\bresult\s+of\s+(?:the\s+)?(?:previous|above|earlier)\b|\b(?:question|q\.?)\s*\d+(?:\.\d+)*\b"
-    r"|\bas\s+(?:above|before|in\s+the\s+previous)\b|\boriginal\s+question\b|\bin\s+the\s+above\b",
+    r"|\bas\s+(?:above|before|in\s+the\s+previous)\b|\boriginal\s+question\b|\bin\s+the\s+above\b"
+    r"|\b(?:for|in|on|from|of)\s+the\s+same\s+(?!time|speed|velocity|direction|magnitude|height|rate|amount|value|level|way)\w+",
     re.IGNORECASE,
 )
 DERIVATION_RE = re.compile(
@@ -161,14 +177,73 @@ DERIVATION_RE = re.compile(
 )
 
 
-def item_problems(q_type: str, stem: str) -> List[str]:
-    """Deterministic checks for converted items (independence + no derivation in theory/tof)."""
+LABEL_RE = re.compile(r"^\s*\((?:[a-h]|[ivx]{1,4}|\d)\)\s*", re.IGNORECASE)
+NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def item_problems(q_type: str, stem: str, answer: str = "") -> List[str]:
+    """Deterministic checks for converted items (independence, no derivation, speakable theory answers)."""
     problems = []
     if CROSS_REFERENCE_RE.search(stem or ""):
         problems.append("refers to another question/part; restate the full situation and all given values")
     if q_type in ("theory", "tof") and DERIVATION_RE.search(stem or ""):
         problems.append("asks for a derivation/proof; test the underlying concept instead")
+    if q_type == "theory" and ("$" in answer or "\\" in answer or len(answer.split()) > 60):
+        problems.append("theory model answer must be plain words (<= 60 words, no formulas/LaTeX) so it can be spoken")
     return problems
+
+
+def option_length_problem(options: List[str], answer: str) -> Optional[str]:
+    """Test-wise students pick the longest, most detailed option; flag a key that stands out by length."""
+    others = [len(o) for o in options if o != answer]
+    if not others or len(answer) < 40:
+        return None
+    if len(answer) > 1.6 * (sum(others) / len(others)) and len(answer) > max(others) + 15:
+        return "correct option is much longer/more detailed than the distractors; make all four similar in length and detail"
+    return None
+
+
+def shuffle_mtf(question_data: Dict[str, Any], seed: str) -> Dict[str, Any]:
+    """Re-letters the right column in a seeded random order so the key is never 1-A, 2-B, 3-C, 4-D."""
+    import random
+    right = question_data.get("right_column") or []
+    ids = [str(r.get("id")) for r in right if isinstance(r, dict)]
+    if len(ids) < 2 or len(ids) != len(right):
+        return question_data
+    rng = random.Random(seed)
+    for _ in range(20):
+        perm = ids[:]
+        rng.shuffle(perm)
+        if all(a != b for a, b in zip(ids, perm)):
+            break
+    rename = dict(zip(ids, perm))  # old id -> new id
+    new_right = sorted(({**r, "id": rename[str(r["id"])]} for r in right), key=lambda r: r["id"])
+    pairs = [{**pr, "right_id": rename.get(str(pr.get("right_id")), pr.get("right_id"))}
+             for pr in question_data.get("correct_pairs") or [] if isinstance(pr, dict)]
+
+    def recode(code: str) -> str:
+        return re.sub(r"(\d+)\s*-\s*([A-Za-z])", lambda m: f"{m.group(1)}-{rename.get(m.group(2), m.group(2))}", code)
+
+    options = [recode(o) for o in question_data.get("options") or []]
+    return {**question_data, "right_column": new_right, "correct_pairs": pairs, "options": options,
+            "correct_answer": recode(question_data.get("correct_answer") or "")}
+
+
+def numeric_key_note(key_text: str, official: str) -> Optional[str]:
+    """Free check: a numeric MCQ key should match a number in the short official answer (any power-of-10 unit shift)."""
+    from backend.services.numeric_check import number_from_text
+    official = str(official or "")
+    if not official or len(official) > 120:
+        return None
+    key = number_from_text(key_text)
+    nums = [float(x) for x in NUM_RE.findall(official.replace(",", ""))]
+    if key is None or not nums or key == 0:
+        return None
+    for n in nums:
+        for scale in (1, 1e3, 1e-3, 1e2, 1e-2, 1e6, 1e-6):
+            if n and abs(key * scale - n) <= 0.03 * abs(n):
+                return None
+    return f"Check: keyed value {key:g} does not match the official answer '{official[:60]}'."
 
 
 def normalize_converted_item(item: Dict[str, Any], parent: Dict[str, Any], index: int,
@@ -198,13 +273,16 @@ def normalize_converted_item(item: Dict[str, Any], parent: Dict[str, Any], index
             return None
         question_data, key = {"correct_answer": answer}, answer
     elif q_type == "mtf":
+        def _strip(col):
+            return [{**c, "text": LABEL_RE.sub("", str(c.get("text") or ""))} if isinstance(c, dict) else c for c in col or []]
         question_data = {
-            "left_column": raw.get("left_column") or [],
-            "right_column": raw.get("right_column") or [],
+            "left_column": _strip(raw.get("left_column")),
+            "right_column": _strip(raw.get("right_column")),
             "correct_pairs": raw.get("correct_pairs") or [],
             "options": _clean_str_list(raw.get("options")),
             "correct_answer": str(raw.get("correct_answer") or "").strip(),
         }
+        question_data = shuffle_mtf(question_data, f"{parent.get('question_number')}-{index}-{stem[:40]}")
         key = question_data["correct_answer"]
     else:
         answer = str(raw.get("correct_answer") or "").strip()
@@ -224,7 +302,18 @@ def normalize_converted_item(item: Dict[str, Any], parent: Dict[str, Any], index
         difficulty = 3
 
     section_label, section_index = SECTION_BY_TYPE[q_type]
-    problems = item_problems(q_type, stem)
+    problems = item_problems(q_type, stem, str(question_data.get("correct_answer") or ""))
+    notes: List[str] = []
+    if q_type == "mcq":
+        length_issue = option_length_problem(question_data["options"], question_data["correct_answer"])
+        if length_issue:
+            problems.append(length_issue)
+        note = numeric_key_note(question_data["correct_answer"], parent.get("official_answer") or "")
+        if note:
+            notes.append(note)
+    derived = not (parent.get("official_answer") or parent.get("official_solution"))
+    if derived:
+        notes.append("Answer derived from the NCERT textbook (no official key): check it before promoting.")
     converted = {
         **{k: v for k, v in parent.items() if k not in ("question_data", "options", "explanation", "import_notes")},
         "question_number": f"{parent.get('question_number')}-{index}",
@@ -247,8 +336,9 @@ def normalize_converted_item(item: Dict[str, Any], parent: Dict[str, Any], index
         "source_kind": "ncert_exemplar_converted",
         "derived_from": parent.get("question_number"),
         "original_format": parent.get("exemplar_section") or "subjective",
-        "import_notes": [],
-        "needs_verification": True,
+        "import_notes": notes,
+        "needs_verification": False,
+        "answer_source": "derived_from_textbook" if derived else "official",
         "_problems": problems,
         "_raw_item": item,
     }
@@ -282,7 +372,8 @@ def convert_subjective_questions(
     from backend.services.token_logger import log_token_usage
 
     results: Dict[int, List[Dict[str, Any]]] = {}
-    targets = [i for i, q in enumerate(questions) if q.get("official_answer") or q.get("official_solution")]
+    targets = [i for i, q in enumerate(questions)
+               if q.get("official_answer") or q.get("official_solution") or q.get("_textbook")]
     if not targets:
         return results
     client = get_meta_client(api_key)
