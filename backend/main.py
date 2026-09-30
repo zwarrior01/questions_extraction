@@ -26,6 +26,7 @@ from backend.routers.embedding import router as embedding_router
 from backend.routers.exemplar import router as exemplar_router
 from backend.routers.settings import router as settings_router, overview_router
 from backend.routers.taxonomy import router as taxonomy_router
+from backend.routers.notes import router as notes_router
 
 app = FastAPI(title="Agentic Question & Key Extractor API", version="1.0.0")
 
@@ -43,6 +44,7 @@ app.include_router(exemplar_router)
 app.include_router(settings_router)
 app.include_router(overview_router)
 app.include_router(taxonomy_router)
+app.include_router(notes_router)
 
 # Enable CORS for frontend
 app.add_middleware(

@@ -219,9 +219,42 @@ def write_manifest(chapter: dict, cfgs: list, skipped: list, runs: dict):
     return path
 
 
+def store_in_db(chapter_id: str, numbers: set = None, source_hashes: dict = None) -> None:
+    """Publish the chapter's ready notes (files written by this script) to the chapter_notes table.
+    Skips a topic whose published note is already identical. Needs SUPABASE_SERVICE_ROLE_KEY in backend/.env."""
+    from backend.services import notes_store
+    from backend.services.supabase_service import get_supabase_client
+    folder = os.path.join(DATA, chapter_id)
+    manifest = json.load(open(os.path.join(folder, "manifest.json"), encoding="utf-8"))
+    db_topics = {t["section_number"]: t["id"] for t in get_supabase_client().table("topics").select("id,section_number")
+                 .eq("chapter_id", chapter_id).execute().data or [] if t.get("section_number")}
+    for t in manifest["topics"]:
+        num = t["number"]
+        if t.get("status") != "ready" or (numbers and num not in numbers):
+            continue
+        content = json.load(open(os.path.join(folder, t["file"]), encoding="utf-8"))
+        if notes_store.published_note(chapter_id, num) == content:
+            print(f"   db {num}: already published, unchanged", flush=True)
+            continue
+        vpath = os.path.join(folder, "verify", f"{num}.verify.json")
+        verification = {"jev": t.get("jev"), "remaining_problems": t.get("remaining_problems"),
+                        "report": json.load(open(vpath, encoding="utf-8")) if os.path.exists(vpath) else None}
+        try:
+            row = notes_store.save_note(chapter_id, num, t["name"], content, topic_id=db_topics.get(num) or t.get("id"),
+                                        subtopics=t.get("subtopics"), verification=verification, model=t.get("model"),
+                                        cost_usd=t.get("usd"), source_hash=(source_hashes or {}).get(num))
+        except notes_store.NotesStoreUnavailable as e:
+            print(f"   db: {e}", flush=True)
+            return
+        print(f"   db {num}: published version {row['version']}", flush=True)
+
+
 def main():
     args = sys.argv[1:]
     chapter_id = args[0]
+    if "--store-only" in args:   # publish the existing note files to the database, no generation
+        store_in_db(chapter_id, set(args[args.index("--topics") + 1].split(",")) if "--topics" in args else None)
+        return
     only = set(args[args.index("--topics") + 1].split(",")) if "--topics" in args else None
     reuse = dict(x.split("=", 1) for x in args[args.index("--reuse") + 1].split(";")) if "--reuse" in args else {}
     plan = "--plan" in args   # free: outline + what would be generated, no model calls
@@ -270,6 +303,9 @@ def main():
     print("manifest:", write_manifest(chapter, cfgs, skipped, runs))
     for num, r in sorted(runs.items()):
         print(f"   {num}: jev={r.get('jev')} usd={r.get('total', {}).get('usd')}")
+    if runs:   # the database is the source of truth; files stay as the local copy
+        import hashlib
+        store_in_db(chapter_id, set(runs), {c["topic"]["number"]: hashlib.md5(c["source_text"].encode("utf-8")).hexdigest() for c in cfgs})
 
 
 if __name__ == "__main__":
