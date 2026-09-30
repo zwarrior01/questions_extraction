@@ -13,6 +13,8 @@ import re
 from typing import Dict, List, Tuple
 
 SYMBOL_FONT = re.compile("[\uf020-\uf0ff]")
+# parts of tall brackets and braces in equations, drawn from symbol fonts (F000-F01F; Adobe Symbol F8E5-F8FE)
+BRACKET_PIECES = re.compile("[\uf000-\uf01f\uf8e5-\uf8fe]")
 # anything a reader cannot use: other private-use code points and the replacement character
 UNREADABLE = re.compile("[\ue000-\uf8ff\ufffd]")
 MAX_UNREADABLE_RATIO = 0.02      # whole chapter
@@ -26,8 +28,8 @@ def _unshift(code: int) -> str:
 
 
 def repair_pdf_text(text: str) -> Tuple[str, int]:
-    """Returns (repaired text, number of characters repaired)."""
-    text = text or ""
+    """Returns (repaired text, number of characters repaired). Bracket pieces (U+F000–F01F) are dropped."""
+    text = BRACKET_PIECES.sub("", text or "")
     n = len(SYMBOL_FONT.findall(text))
     if not n:
         return text, 0
@@ -72,6 +74,8 @@ def _page_chars(page) -> Tuple[list, int]:
     try:
         for k in range(tp.count_chars()):
             code = pdfium_c.FPDFText_GetUnicode(tp.raw, k)
+            if 0xF000 <= code < 0xF020 or 0xF8E5 <= code <= 0xF8FE:   # pieces of tall brackets/braces, not text
+                continue
             if 0xF020 <= code <= 0xF0FF:
                 ch, repaired = _unshift(code - 0xF000), repaired + 1
             else:

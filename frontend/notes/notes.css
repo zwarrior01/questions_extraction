@@ -35,6 +35,10 @@
     --fig-a: #D0442F;
     --fig-pos: rgba(30, 150, 90, 0.28);
     --fig-neg: rgba(210, 60, 50, 0.26);
+    /* biology figures (figures-bio.js): tissue colours */
+    --bio-line: #6E3B47; --bio-tissue: #F2B3C1; --bio-tissue-2: #FAD9E0; --bio-oxy: #C62D58; --bio-deoxy: #6DB3E6;
+    --bio-fluid: #DCEFFA; --bio-bone: #F4E1BD; --bio-membrane: #E3AA1E; --bio-pfluid: #FFF1B8; --bio-cell: #F3E8A2;
+    --bio-basement: #FBF6DE; --bio-nucleus: #8B5A9C; --bio-muscle: #B8404C; --bio-rbc: #D9435F; --bio-rbc-2: #F08A9C; --bio-plasma: #FCE3E3;
     --bar-bg: rgba(252, 250, 244, 0.92);
     --bar-border: #DCD4C2;
     --shadow-paper: 0 1px 0 var(--paper-edge), 0 18px 40px -22px rgba(60, 45, 20, 0.35);
@@ -54,6 +58,9 @@
         --marker: rgba(255, 208, 50, 0.24); --marker-lit: rgba(255, 200, 50, 0.42);
         --sticky: #3A3620; --sticky-red: #3B2624; --sticky-green: #1F3328; --sticky-amber: #3A3020; --sticky-gray: #262A31;
         --fig-v: #7FA6FF; --fig-a: #FF8C7A; --fig-pos: rgba(126, 216, 166, 0.25); --fig-neg: rgba(255, 140, 122, 0.25);
+        --bio-line: #E7C6CE; --bio-tissue: #8E4A5C; --bio-tissue-2: #5E3440; --bio-oxy: #D9557A; --bio-deoxy: #4E8FC4;
+        --bio-fluid: #1F3547; --bio-bone: #7A6844; --bio-membrane: #D2A23A; --bio-pfluid: #5A5024; --bio-cell: #6E6734;
+        --bio-basement: #3A3826; --bio-nucleus: #C9A2DA; --bio-muscle: #C7505D; --bio-rbc: #E0607B; --bio-rbc-2: #F4A2B2; --bio-plasma: #4A2A30;
         --bar-bg: rgba(26, 29, 35, 0.92); --bar-border: #2C313B;
         --shadow-paper: 0 1px 0 var(--paper-edge), 0 18px 40px -22px rgba(0, 0, 0, 0.8);
         --shadow-note: 0 6px 14px -8px rgba(0, 0, 0, 0.8);
@@ -70,6 +77,9 @@
     --marker: rgba(255, 208, 50, 0.24); --marker-lit: rgba(255, 200, 50, 0.42);
     --sticky: #3A3620; --sticky-red: #3B2624; --sticky-green: #1F3328; --sticky-amber: #3A3020; --sticky-gray: #262A31;
     --fig-v: #7FA6FF; --fig-a: #FF8C7A; --fig-pos: rgba(126, 216, 166, 0.25); --fig-neg: rgba(255, 140, 122, 0.25);
+    --bio-line: #E7C6CE; --bio-tissue: #8E4A5C; --bio-tissue-2: #5E3440; --bio-oxy: #D9557A; --bio-deoxy: #4E8FC4;
+    --bio-fluid: #1F3547; --bio-bone: #7A6844; --bio-membrane: #D2A23A; --bio-pfluid: #5A5024; --bio-cell: #6E6734;
+    --bio-basement: #3A3826; --bio-nucleus: #C9A2DA; --bio-muscle: #C7505D; --bio-rbc: #E0607B; --bio-rbc-2: #F4A2B2; --bio-plasma: #4A2A30;
     --bar-bg: rgba(26, 29, 35, 0.92); --bar-border: #2C313B;
     --shadow-paper: 0 1px 0 var(--paper-edge), 0 18px 40px -22px rgba(0, 0, 0, 0.8);
     --shadow-note: 0 6px 14px -8px rgba(0, 0, 0, 0.8);
@@ -310,9 +320,20 @@ body.rn-on .mk-ul { text-decoration: none; }
 .figure svg .grid { stroke: var(--rule); stroke-width: 1; }
 .figure svg .curve { stroke: var(--ink); stroke-width: 2.6; fill: none; stroke-linecap: round; }
 .figure svg [data-figpart] { transition: opacity .15s ease, stroke-width .15s ease; cursor: pointer; }
-.figure svg.has-lit [data-figpart]:not(.lit) { opacity: .28; }
+.figure svg.has-lit [data-figpart]:not(.lit):not(.lit-path) { opacity: .28; }
 .figure svg [data-figpart].lit { filter: drop-shadow(0 0 4px var(--marker-lit)); }
-.figure svg [data-figpart].lit .curve, .figure svg [data-figpart].lit path, .figure svg [data-figpart].lit line { stroke-width: 3.6; }
+.figure svg:not(.fig-bio) [data-figpart].lit .curve, .figure svg:not(.fig-bio) [data-figpart].lit path, .figure svg:not(.fig-bio) [data-figpart].lit line { stroke-width: 3.6; }
+/* biology figures: clearer handwriting for labels; a lit part glows, its label turns amber, the rest of the drawing fades */
+:root { --f-label: 'Kalam', 'Caveat', cursive; }
+body.font-clean { --f-label: var(--f-clean); }
+.figure svg.fig-bio text { font-family: var(--f-label); }
+.figure svg.fig-bio [data-figpart] { transition: opacity .18s ease, filter .18s ease; }
+.figure svg.fig-bio.has-lit > :not(defs):not(metadata):not(clipPath):not(.lit):not(.lit-path) { opacity: .22; }
+.figure svg.fig-bio [data-figpart].lit:not(.fig-label) { filter: drop-shadow(0 0 2px var(--amber)) drop-shadow(0 0 7px var(--marker-lit)); }
+.figure svg.fig-bio .fig-label.lit text, .figure svg.fig-bio .fig-label.lit tspan { fill: var(--amber) !important; font-weight: 700; }
+.figure svg.fig-bio .fig-label.lit polyline { stroke: var(--amber) !important; stroke-width: 2 !important; }
+.figure svg.fig-bio .fig-label.lit circle.dot { fill: var(--amber) !important; }
+.figure svg.fig-bio .fig-label .hit { fill: transparent; }
 .fig-area-ctl { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; max-width: 640px; margin-top: 6px; font-family: var(--f-clean); font-size: 13.5px; line-height: 1.4; }
 .fig-area-ctl input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--fig-v); }
 .fig-area-ctl .read { display: flex; gap: 10px; flex-wrap: wrap; }

@@ -218,8 +218,10 @@ def section_text(outline: dict, number: str) -> str:
 def reconcile(outline: dict, taxonomy: list) -> dict:
     numbered, custom = {}, []
     for t in taxonomy:
+        # the section_number column (set when a topic is linked to the book) wins over a number in the name
         m = re.match(r"(\d{1,2}\.\d{1,2})\s+(.*)", t.get("name") or "")
-        (numbered.__setitem__(m.group(1), t) if m else custom.append(t))
+        num = (t.get("section_number") or "").strip() or (m.group(1) if m else None)
+        (numbered.__setitem__(num, t) if num else custom.append(t))
     book = {s["number"]: s for s in outline["sections"]}
     rows = []
     for s in outline["sections"]:

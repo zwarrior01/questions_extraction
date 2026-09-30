@@ -230,52 +230,154 @@
     function plotSpec(spec, label) {
         const id = spec.id || 'fig-plot';
         const xr = spec.x || { min: 0, max: 1 }, yr = spec.y || { min: 0, max: 1 };
-        const L = 64, R = 516, T = 22, B = 262;
+        // data graphs (x.ticks / y.ticks given): numbered scales, optional grid, axis titles along the axes
+        const scaled = xr.ticks > 0 || yr.ticks > 0;
+        const L = scaled ? 92 : 64, R = 516, T = 22, B = scaled ? 236 : 262, H = scaled ? 300 : 290;
         const X = x => L + (x - xr.min) / ((xr.max - xr.min) || 1) * (R - L);
         const Y = y => B - (y - yr.min) / ((yr.max - yr.min) || 1) * (B - T);
         const ax = yr.min <= 0 && yr.max >= 0 ? Y(0) : B;      // time axis where y = 0
         const ay = xr.min <= 0 && xr.max >= 0 ? X(0) : L;
         const col = c => `var(${PLOT_COLOR[c] || '--ink'})`;
-        let body = `<g filter="url(#nb-rough)">
-            <line class="axis" x1="${ay}" y1="${B + 6}" x2="${ay}" y2="${T - 6}" marker-end="url(#${id}-ink)"/>
-            <line class="axis" x1="${L - 6}" y1="${ax}" x2="${R + 16}" y2="${ax}" marker-end="url(#${id}-ink)"/></g>
-            <text x="${R + 18}" y="${ax - 8}" font-size="22" text-anchor="end">${esc(xr.label || 'x')}</text>
+        const place = labelPlacer(560, H);
+        const steps = (r) => {
+            const out = [];
+            if (!(r.ticks > 0) || (r.max - r.min) / r.ticks > 40) return out;
+            for (let v = Math.ceil(r.min / r.ticks) * r.ticks; v <= r.max + 1e-9; v += r.ticks) out.push(+v.toFixed(6));
+            return out;
+        };
+        let body = '';
+        if (scaled) {
+            const xs = steps(xr), ys = steps(yr);
+            if (spec.grid) {
+                body += `<g style="stroke:var(--pencil)" stroke-width="0.8" opacity="0.35">${xs.map(v => `<line x1="${num(X(v), 1)}" y1="${T}" x2="${num(X(v), 1)}" y2="${B}"/>`).join('')}${ys.map(v => `<line x1="${L}" y1="${num(Y(v), 1)}" x2="${R}" y2="${num(Y(v), 1)}"/>`).join('')}</g>`;
+            }
+            body += xs.map(v => `<line x1="${num(X(v), 1)}" y1="${ax}" x2="${num(X(v), 1)}" y2="${ax + 6}" style="stroke:var(--ink)" stroke-width="1.4"/><text x="${num(X(v), 1)}" y="${ax + 24}" font-size="17" text-anchor="middle" style="fill:var(--pencil)">${num(v)}</text>`).join('');
+            body += ys.map(v => (v === 0 && xs.includes(0) && ax === B) ? '' : `<line x1="${ay - 6}" y1="${num(Y(v), 1)}" x2="${ay}" y2="${num(Y(v), 1)}" style="stroke:var(--ink)" stroke-width="1.4"/><text x="${ay - 10}" y="${num(Y(v) + 6, 1)}" font-size="17" text-anchor="end" style="fill:var(--pencil)">${num(v)}</text>`).join('');
+            xs.forEach(v => place.box(textBox(X(v), ax + 24, 'middle', num(v), 17)));
+            ys.forEach(v => place.box(textBox(ay - 10, Y(v) + 6, 'end', num(v), 17)));
+        }
+        // data graphs are read off their scale, so they stay crisp (no hand-drawn wobble)
+        const rough = scaled ? '' : ' filter="url(#nb-rough)"', top = scaled ? T - 16 : T - 6;
+        body += `<g${rough}>
+            <line class="axis" x1="${ay}" y1="${B + 6}" x2="${ay}" y2="${top}" marker-end="url(#${id}-ink)"/>
+            <line class="axis" x1="${L - 6}" y1="${ax}" x2="${R + 16}" y2="${ax}" marker-end="url(#${id}-ink)"/></g>`;
+        if (scaled) {
+            // long titles shrink to fit their axis (handwriting glyphs ≈ 0.46 em wide)
+            const fit = (s, room) => num(Math.max(13, Math.min(20, room / (String(s).replace(/_/g, '').length * 0.46))), 1);
+            body += `<text x="${(L + R) / 2}" y="${B + 54}" font-size="${fit(xr.label || 'x', R - L)}" text-anchor="middle">${richText(xr.label || 'x')}</text>
+                <text x="${L - 58}" y="${(T + B) / 2}" font-size="${fit(yr.label || 'y', B - T + 20)}" text-anchor="middle" transform="rotate(-90 ${L - 58} ${(T + B) / 2})">${richText(yr.label || 'y')}</text>`;
+        } else {
+            body += `<text x="${R + 18}" y="${ax - 8}" font-size="22" text-anchor="end">${esc(xr.label || 'x')}</text>
             <text x="${ay - 10}" y="${T + 4}" font-size="22" text-anchor="end">${esc(yr.label || 'y')}</text>`;
+            place.box(textBox(R + 18, ax - 8, 'end', xr.label || 'x', 22));
+            place.box(textBox(ay - 10, T + 4, 'end', yr.label || 'y', 22));
+        }
         const items = Array.isArray(spec.items) ? spec.items : [];
-        const drawn = items.map(it => {
+
+        // pass 1: geometry of every item (so labels can avoid all of it)
+        place.segment(ay, B + 6, ay, top);
+        place.segment(L - 6, ax, R + 16, ax);
+        const geo = items.map(it => {
             try {
-                const part = `data-figpart="${esc(id)}:${esc(it.id || '')}"`;
                 if (it.type === 'curve' || it.type === 'area') {
                     const f = compileFn(it.fn);
                     const a = it.type === 'area' ? +it.from : xr.min, b = it.type === 'area' ? +it.to : xr.max;
                     const pts = [];
                     for (let k = 0; k <= 80; k++) { const x = a + (b - a) * k / 80, y = f(x); if (isFinite(y) && y >= yr.min - 1e-9 && y <= yr.max + 1e-9) pts.push([X(x), Y(y)]); }
-                    if (pts.length < 2) return '';
-                    if (it.type === 'area') {
-                        return `<g ${part}><path d="${P([[pts[0][0], ax], ...pts, [pts[pts.length - 1][0], ax]])} Z" style="fill:${col(it.color || 'pos')};stroke:none"/></g>`;
-                    }
-                    const end = pts[pts.length - 1];
-                    return `<g ${part}><path class="curve" d="${P(pts)}" style="stroke:${col(it.color)}" filter="url(#nb-rough)"/>
-                        ${it.label ? `<text x="${Math.min(end[0] + 6, 548)}" y="${end[1] + 6}" font-size="21" style="fill:${col(it.color)}">${esc(it.label)}</text>` : ''}</g>`;
+                    if (pts.length < 2) return null;
+                    if (it.type === 'curve') pts.slice(1).forEach((q, k) => place.segment(pts[k][0], pts[k][1], q[0], q[1]));
+                    return { it, pts };
                 }
                 if (it.type === 'line') {
-                    const [x1, y1] = it.from, [x2, y2] = it.to;
-                    return `<g ${part}><line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" style="stroke:${col(it.color)}" stroke-width="2.4" ${it.dashed ? 'stroke-dasharray="6 5"' : ''}/>
-                        ${it.label ? `<text x="${(X(x1) + X(x2)) / 2}" y="${(Y(y1) + Y(y2)) / 2 - 8}" font-size="20" text-anchor="middle" style="fill:${col(it.color)}">${esc(it.label)}</text>` : ''}</g>`;
+                    const p1 = [X(it.from[0]), Y(it.from[1])], p2 = [X(it.to[0]), Y(it.to[1])];
+                    place.segment(p1[0], p1[1], p2[0], p2[1]);
+                    return { it, p1, p2 };
                 }
                 if (it.type === 'point') {
-                    const [x, y] = it.at;
-                    return `<g ${part}><circle cx="${X(x)}" cy="${Y(y)}" r="5" style="fill:${col(it.color)}"/>
-                        ${it.label ? `<text x="${X(x) + 8}" y="${Y(y) - 10}" font-size="20" style="fill:${col(it.color)}">${esc(it.label)}</text>` : ''}</g>`;
+                    const p = [X(it.at[0]), Y(it.at[1])];
+                    place.box([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]);
+                    return { it, p };
                 }
-                if (it.type === 'text') {
-                    const [x, y] = it.at;
-                    return `<g ${part}><text x="${X(x)}" y="${Y(y)}" font-size="21" style="fill:${col(it.color)}">${esc(it.text)}</text></g>`;
-                }
+                if (it.type === 'text') return { it, p: [X(it.at[0]), Y(it.at[1])] };
             } catch (e) { console.warn('[notes] plot item skipped', it, e.message); }
+            return null;
+        });
+
+        // pass 2: labels, most specific first (points, then lines, then curves), each where it collides least
+        const labels = {};
+        const order = ['point', 'text', 'line', 'curve'];
+        geo.map((g, i) => [g, i]).filter(([g]) => g && (g.it.label || g.it.type === 'text'))
+            .sort((a, b) => order.indexOf(a[0].it.type) - order.indexOf(b[0].it.type))
+            .forEach(([g, i]) => {
+                const it = g.it, size = it.type === 'curve' || it.type === 'text' ? 21 : 20;
+                if (it.type === 'text') {   // placed by the author: keep it, but let others avoid it
+                    labels[i] = { x: g.p[0], y: g.p[1], anchor: 'start', s: it.text, size };
+                    place.box(textBox(g.p[0], g.p[1], 'start', it.text, size));
+                    return;
+                }
+                let anchors;
+                if (it.type === 'point') anchors = [g.p];
+                else if (it.type === 'line') anchors = [0.82, 0.18, 0.65, 0.35, 0.5].map(t => [g.p1[0] + (g.p2[0] - g.p1[0]) * t, g.p1[1] + (g.p2[1] - g.p1[1]) * t]);
+                else anchors = [1, 0.9, 0.8, 0.65].map(t => g.pts[Math.round((g.pts.length - 1) * t)]);
+                labels[i] = place.label(anchors, it.label, size, it.type === 'point' ? 10 : 8);
+            });
+
+        const drawn = geo.map((g, i) => {
+            if (!g) return '';
+            const it = g.it, part = `data-figpart="${esc(id)}:${esc(it.id || '')}"`, lb = labels[i];
+            const text = lb ? `<text x="${num(lb.x, 1)}" y="${num(lb.y, 1)}" font-size="${lb.size}" text-anchor="${lb.anchor}" style="fill:${col(it.color)}">${esc(lb.s)}</text>` : '';
+            if (it.type === 'area') {
+                return `<g ${part}><path d="${P([[g.pts[0][0], ax], ...g.pts, [g.pts[g.pts.length - 1][0], ax]])} Z" style="fill:${col(it.color || 'pos')};stroke:none"/></g>`;
+            }
+            if (it.type === 'curve') return `<g ${part}><path class="curve" d="${P(g.pts)}" style="stroke:${col(it.color)}"${rough}/>${text}</g>`;
+            if (it.type === 'line') {
+                return `<g ${part}><line x1="${g.p1[0]}" y1="${g.p1[1]}" x2="${g.p2[0]}" y2="${g.p2[1]}" style="stroke:${col(it.color)}" stroke-width="2.4" ${it.dashed ? 'stroke-dasharray="6 5"' : ''}/>${text}</g>`;
+            }
+            if (it.type === 'point') return `<g ${part}><circle cx="${g.p[0]}" cy="${g.p[1]}" r="5" style="fill:${col(it.color)}"/>${text}</g>`;
+            if (it.type === 'text') return `<g ${part}>${text}</g>`;
             return '';
         }).join('');
-        return svg(id, '0 0 560 290', body + drawn, label);
+        return svg(id, `0 0 560 ${H}`, body + drawn, label);
+    }
+
+    /* Label placement: try positions around each anchor and keep the one that stays inside the figure and collides
+       least with drawn lines, points and earlier labels. Widths are estimated for the handwriting font. */
+    function textBox(x, y, anchor, s, size) {
+        const w = String(s).length * size * 0.46 + 4, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+        return [x0, y - size * 0.78, x0 + w, y + size * 0.22];
+    }
+    function labelPlacer(W, H) {
+        const segs = [], boxes = [];
+        const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+        const hits = (s, b) => {   // does segment s cross box b (sampled every ~3 px)
+            const n = Math.max(2, Math.ceil(Math.hypot(s[2] - s[0], s[3] - s[1]) / 3));
+            for (let k = 0; k <= n; k++) {
+                const x = s[0] + (s[2] - s[0]) * k / n, y = s[1] + (s[3] - s[1]) * k / n;
+                if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true;
+            }
+            return false;
+        };
+        return {
+            segment(x1, y1, x2, y2) { segs.push([x1, y1, x2, y2]); },
+            box(b) { boxes.push(b); },
+            label(anchors, s, size, gap) {
+                let best = null;
+                anchors.forEach((a, ai) => {
+                    const d = gap, h = size * 0.35;
+                    [[d, -d, 'start'], [-d, -d, 'end'], [d, d + size * 0.7, 'start'], [-d, d + size * 0.7, 'end'],
+                     [0, -d - 4, 'middle'], [0, d + size, 'middle'], [d + 2, h, 'start'], [-d - 2, h, 'end']].forEach(([dx, dy, anchor], ci) => {
+                        const x = a[0] + dx, y = a[1] + dy, b = textBox(x, y, anchor, s, size);
+                        const out = Math.max(0, -b[0]) + Math.max(0, b[2] - W) + Math.max(0, -b[1]) + Math.max(0, b[3] - H);
+                        let cost = out * 60 + ai * 3 + ci;
+                        boxes.forEach(o => { cost += overlap(b, o) * 4; });
+                        segs.forEach(sg => { if (hits(sg, b)) cost += 90; });
+                        if (!best || cost < best.cost) best = { cost, x, y, anchor, b };
+                    });
+                });
+                boxes.push(best.b);
+                return { x: best.x, y: best.y, anchor: best.anchor, s, size };
+            }
+        };
     }
 
 
@@ -290,7 +392,9 @@
     const deg = d => d * Math.PI / 180;
     const num = (v, p = 2) => (Math.round(v * 10 ** p) / 10 ** p).toString();
     // "_x" in a label becomes a real subscript (handwriting fonts lack glyphs like ᵧ)
-    const richText = s => esc(s).replace(/_(\w+)/g, '<tspan baseline-shift="sub" font-size="72%">$1</tspan>');
+    // explicit dy instead of baseline-shift: handwriting fonts drop a baseline-shifted subscript too far and leave a gap;
+    // the zero-width tspan after it brings the baseline back so any following text (or line) stays level
+    const richText = s => esc(s).replace(/_(\w+)/g, '<tspan dy="0.36em" font-size="72%">$1</tspan><tspan dy="-0.26em">\u200B</tspan>');
     const T = (x, y, s, o = {}) => {
         let anchor = o.anchor;
         // keep labels inside the 560-wide viewBox: flip the anchor near the edges
@@ -682,9 +786,10 @@
     FAMILIES.graph = {
         title: 'Graph of functions (x–t, v–t, a–t, any y = f(x))',
         use_when: 'Any graph: motion graphs, areas under curves, chords and tangents, straight-line relations, sketching y = f(x).',
-        subjects: ['Physics', 'Chemistry', 'Mathematics'],
+        subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
         params: {
-            x: { type: 'object', required: true, desc: '{label, min, max}' }, y: { type: 'object', required: true, desc: '{label, min, max}' },
+            x: { type: 'object', required: true, desc: '{label, min, max, ticks (optional step for a numbered scale, e.g. 20)}' }, y: { type: 'object', required: true, desc: '{label, min, max, ticks}' },
+            grid: { type: 'boolean', desc: 'graph-paper grid at the ticks (data graphs from a book or experiment)' },
             items: { type: 'array', required: true, desc: 'curve {id, fn: formula in x, color, label} | area {id, fn, from, to, color: pos|neg} | line {id, from:[x,y], to:[x,y], color, dashed, label} | point {id, at:[x,y], label} | text {id, at:[x,y], text}' }
         },
         parts: 'the id of each item',
@@ -700,6 +805,56 @@
             return errs;
         },
         render(p, id, label) { return plotSpec(Object.assign({}, p, { id }), label); }
+    };
+
+    /* ---- table: a data table drawn as a figure (so questions and notes can show the book's tables too) */
+    FAMILIES.table = {
+        title: 'Data table',
+        use_when: 'A table of values from the book or a question: readings, comparisons, partial pressures, observations. "\\n" in a cell breaks the line, "_" makes a subscript (O_2).',
+        subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Social Science'],
+        params: {
+            columns: { type: 'array', required: true, desc: 'header cells, left to right' },
+            rows: { type: 'array', required: true, desc: 'list of rows; each row is a list of cells (text or numbers), as many as columns' },
+            title: { type: 'string', desc: 'optional heading drawn above the table' },
+            first_column_bold: { type: 'boolean', desc: 'the first column names the rows' }
+        },
+        parts: 'row-<n> (from 1), head',
+        example: { columns: ['Gas', 'Alveoli', 'Tissues'], rows: [['O_2', 104, 40], ['CO_2', 40, 45]], first_column_bold: true },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            const n = (p.columns || []).length;
+            if (n < 1 || n > 8) errs.push('columns must have 1–8 cells');
+            if (!(p.rows || []).length || p.rows.length > 20) errs.push('rows must have 1–20 rows');
+            (p.rows || []).forEach((r, i) => { if (!Array.isArray(r) || r.length !== n) errs.push(`rows[${i}] must have ${n} cells`); });
+            return errs;
+        },
+        render(p, id, label) {
+            const size = 18, lh = size * 1.18, padX = 12, padY = 8;
+            const lines = c => String(c == null ? '' : c).split('\n');
+            const wid = s => s.replace(/_(\w+)/g, '$1').length * size * 0.47;
+            const cw = p.columns.map((c, j) => Math.max(...[c, ...p.rows.map(r => r[j])].flatMap(lines).map(wid), 24) + 2 * padX);
+            const hh = Math.max(...p.columns.map(c => lines(c).length)) * lh + 2 * padY;
+            const rh = p.rows.map(r => Math.max(...r.map(c => lines(c).length)) * lh + 2 * padY);
+            const top = p.title ? 38 : 6, left = 6, Wt = cw.reduce((a, b) => a + b, 0), Ht = hh + rh.reduce((a, b) => a + b, 0);
+            const xs = cw.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [left]);
+            const cell = (c, x, y, w, h, o = {}) => {
+                const ls = lines(c), y0 = y + (h - ls.length * lh) / 2 + size * 0.86;
+                return `<text x="${num(x + w / 2, 1)}" y="${num(y0, 1)}" font-size="${size}" text-anchor="middle"${o.bold ? ' font-weight="700"' : ''} style="fill:var(--ink)">${ls.map((l, i) => `<tspan x="${num(x + w / 2, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${richText(l)}</tspan>`).join('')}</text>`;
+            };
+            let body = p.title ? `<text x="${num(left + Wt / 2, 1)}" y="24" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${richText(p.title)}</text>` : '';
+            body += `<g data-figpart="${id}:head"><rect x="${left}" y="${top}" width="${num(Wt, 1)}" height="${num(hh, 1)}" style="fill:var(--sticky-amber, #FCEBCB)"/>${p.columns.map((c, j) => cell(c, xs[j], top, cw[j], hh, { bold: true })).join('')}</g>`;
+            let y = top + hh;
+            p.rows.forEach((r, i) => {
+                body += `<g data-figpart="${id}:row-${i + 1}">${i % 2 ? `<rect x="${left}" y="${num(y, 1)}" width="${num(Wt, 1)}" height="${num(rh[i], 1)}" style="fill:var(--sticky-gray, #EEF0F3)" opacity="0.6"/>` : ''}${r.map((c, j) => cell(c, xs[j], y, cw[j], rh[i], { bold: p.first_column_bold && j === 0 })).join('')}</g>`;
+                y += rh[i];
+            });
+            let grid = `<rect x="${left}" y="${top}" width="${num(Wt, 1)}" height="${num(Ht, 1)}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"/>`;
+            xs.slice(1, -1).forEach(x => { grid += `<line x1="${num(x, 1)}" y1="${top}" x2="${num(x, 1)}" y2="${num(top + Ht, 1)}" style="stroke:var(--pencil)" stroke-width="1"/>`; });
+            let yy = top + hh;
+            grid += `<line x1="${left}" y1="${num(yy, 1)}" x2="${num(left + Wt, 1)}" y2="${num(yy, 1)}" style="stroke:var(--ink)" stroke-width="1.4"/>`;
+            rh.slice(0, -1).forEach(h => { yy += h; grid += `<line x1="${left}" y1="${num(yy, 1)}" x2="${num(left + Wt, 1)}" y2="${num(yy, 1)}" style="stroke:var(--pencil)" stroke-width="1"/>`; });
+            return svg(id, `0 0 ${num(Wt + 12, 0)} ${num(top + Ht + 8, 0)}`, body + grid, label);
+        }
     };
 
     /* the hand-tuned templates from the first notes, as zero-parameter tools */
@@ -750,7 +905,54 @@
             }));
     }
 
-    const api = { catalog, validate, render, renderSafe, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc };
+    /* Part highlighting: a label and its part share data-figpart="<figure id>:<part>". Lighting one lights both,
+       plus anything drawn inside it; everything else in the figure fades (CSS: .has-lit, .lit, .lit-path). */
+    function setLit(svgEl, fp) {
+        svgEl.querySelectorAll('.lit, .lit-path').forEach(el => el.classList.remove('lit', 'lit-path'));
+        if (fp) {
+            const sel = `[data-figpart="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(fp) : fp}"]`;
+            svgEl.querySelectorAll(sel).forEach(el => {
+                el.classList.add('lit');
+                el.querySelectorAll('[data-figpart]').forEach(d => d.classList.add('lit'));
+                for (let a = el.parentElement; a && a !== svgEl; a = a.parentElement) a.classList.add('lit-path');
+            });
+        }
+        svgEl.classList.toggle('has-lit', !!fp && !!svgEl.querySelector('.lit'));
+    }
+    // hover, keyboard focus and tap (phones) inside `container`: tap a label or a part to pin it, tap elsewhere to clear
+    function interact(container) {
+        let pinned = null;
+        const partOf = t => t && t.closest && t.closest('svg[data-fig] [data-figpart]');
+        const svgOf = p => p.closest('svg[data-fig]');
+        const clearAll = () => container.querySelectorAll('svg.has-lit').forEach(s => setLit(s, null));
+        container.addEventListener('mouseover', e => { const p = partOf(e.target); if (p && !pinned) setLit(svgOf(p), p.dataset.figpart); });
+        container.addEventListener('mouseout', e => {
+            const p = partOf(e.target);
+            if (p && !pinned && !(e.relatedTarget && svgOf(p).contains(e.relatedTarget) && partOf(e.relatedTarget))) setLit(svgOf(p), null);
+        });
+        container.addEventListener('click', e => {
+            const p = partOf(e.target);
+            if (!p) { if (pinned) { pinned = null; clearAll(); } return; }
+            e.stopPropagation();
+            const fp = p.dataset.figpart;
+            clearAll();
+            if (pinned === fp) { pinned = null; return; }
+            pinned = fp;
+            setLit(svgOf(p), fp);
+        });
+        document.addEventListener('click', e => { if (pinned && !container.contains(e.target)) { pinned = null; clearAll(); } });
+    }
+
+    // subject packs (figures-bio.js, …) add their tools here; they share the helpers below so every figure looks alike
+    function register(name, fam) {
+        if (!name || !fam || typeof fam.render !== 'function' || typeof fam.validate !== 'function') {
+            throw new Error('register(name, {title, use_when, subjects, params, parts, example, validate, render})');
+        }
+        FAMILIES[name] = Object.assign({ subjects: [], params: {}, parts: '', example: {} }, fam);
+    }
+    const kit = { esc, num, deg, cvar, P, richText, checkParams, textBox, labelPlacer, compileFn, defs, svg };
+
+    const api = { catalog, validate, render, renderSafe, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

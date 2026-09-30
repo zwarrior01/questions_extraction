@@ -1,9 +1,11 @@
 // Bridge from Python to the figure library (frontend/notes/figures.js), which runs unchanged in Node.
 //   node figtools.js catalog [subject]   → JSON tool definitions for the prompt
 //   node figtools.js check <note.json>   → JSON list of {block, tool, errors} for figure blocks with bad values
+//   node figtools.js checkbank <bank.json> → JSON list of {id, tool, errors} for a chapter's figure bank (data/figures)
 const path = require('path');
 const fs = require('fs');
 const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio.js'));   // biology tools register themselves
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {
@@ -25,7 +27,17 @@ if (cmd === 'catalog') {
         if (errors.length) out.push({ block: b.id, tool: b.tool, errors });
     });
     process.stdout.write(JSON.stringify(out));
+} else if (cmd === 'checkbank') {
+    const bank = JSON.parse(fs.readFileSync(arg, 'utf8'));
+    const out = (bank.figures || []).map(f => {
+        const errors = F.validate(f.tool, f.params || {});
+        if (!errors.length) {
+            try { F.render(f.tool, f.params || {}, { id: f.id }); } catch (e) { errors.push(`could not draw: ${e.message}`); }
+        }
+        return { id: f.id, tool: f.tool, errors };
+    });
+    process.stdout.write(JSON.stringify(out));
 } else {
-    console.error('usage: node figtools.js catalog [subject] | check <note.json>');
+    console.error('usage: node figtools.js catalog [subject] | check <note.json> | checkbank <bank.json>');
     process.exit(2);
 }

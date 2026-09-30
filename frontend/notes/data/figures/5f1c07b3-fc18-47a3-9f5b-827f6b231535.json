@@ -1,0 +1,210 @@
+{
+  "schema": "qx-figure-bank/1",
+  "chapter_id": "5f1c07b3-fc18-47a3-9f5b-827f6b231535",
+  "chapter": "Breathing and Exchange of Gases",
+  "chapter_number": 14,
+  "class": "Class 11",
+  "subject": "Biology",
+  "unit": "Human Physiology",
+  "book": "NCERT Biology, Class 11",
+  "updated": "2026-09-30",
+  "figures": [
+    {
+      "id": "bio11-14-fig-14-1",
+      "book_ref": "Figure 14.1",
+      "origin": "textbook",
+      "title": "Human respiratory system",
+      "caption": "The human respiratory system from the front, with the left lung cut open to show the bronchial tree, alveoli and the two pleural membranes.",
+      "section": "14.1",
+      "topic_id": "36f5348e-a6cc-4767-b10f-af9a37642fb4",
+      "subtopic_id": "08befca3-ff29-476b-82b0-0be1aca88ae7",
+      "tool": "anatomy",
+      "params": {
+        "base": "human_respiratory_system"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "bio11-14-fig-14-2",
+      "book_ref": "Figure 14.2",
+      "origin": "textbook",
+      "title": "Mechanism of breathing",
+      "caption": "Side view of the thorax in (a) inspiration: diaphragm contracted, ribs and sternum raised; and (b) expiration: diaphragm relaxed and arched, ribs back in place.",
+      "section": "14.2",
+      "topic_id": "51c06075-858f-4934-89e0-2c3fb8f740d9",
+      "subtopic_id": "f9539c95-0f72-4d0c-ba55-9bb9d93fffe5",
+      "tool": "breathing_mechanism",
+      "params": {
+        "phase": "both"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "bio11-14-fig-14-3",
+      "book_ref": "Figure 14.3",
+      "origin": "textbook",
+      "title": "Exchange of gases at the alveolus and the body tissues",
+      "caption": "Gas exchange at the alveolus and at the body tissues, and how blood carries O₂ and CO₂ between them. Partial pressures in mm Hg.",
+      "section": "14.3",
+      "topic_id": "986ce224-aab8-44ac-904c-3de48bdef6d0",
+      "subtopic_id": "78467d01-e1af-4502-83c8-f235b5fc238d",
+      "tool": "gas_exchange_circuit",
+      "params": {
+        "alveolar": {
+          "pO2": 104,
+          "pCO2": 40
+        },
+        "arterial": {
+          "pO2": 95,
+          "pCO2": 40
+        },
+        "venous": {
+          "pO2": 40,
+          "pCO2": 45
+        }
+      },
+      "status": "checked"
+    },
+    {
+      "id": "bio11-14-fig-14-4",
+      "book_ref": "Figure 14.4",
+      "origin": "textbook",
+      "title": "Section of an alveolus with a pulmonary capillary",
+      "caption": "The diffusion membrane: squamous epithelium of the alveolus, basement substance and capillary endothelium, together much thinner than a millimetre.",
+      "section": "14.3",
+      "topic_id": "986ce224-aab8-44ac-904c-3de48bdef6d0",
+      "subtopic_id": "78467d01-e1af-4502-83c8-f235b5fc238d",
+      "tool": "layered_section",
+      "params": {
+        "shape": "sac",
+        "cavity": "Alveolar cavity",
+        "opening": "Air",
+        "layers": [
+          {
+            "id": "epithelium",
+            "label": "Squamous epithelium\nof alveolar wall\n(one-celled thick)",
+            "kind": "cells",
+            "thickness": 14
+          },
+          {
+            "id": "basement",
+            "label": "Basement\nsubstance",
+            "kind": "membrane",
+            "thickness": 6
+          },
+          {
+            "id": "endothelium",
+            "label": "Endothelium of\nblood capillary",
+            "kind": "thin_cells",
+            "thickness": 6,
+            "vessel_only": true
+          }
+        ],
+        "vessel": {
+          "label": "Blood\ncapillary",
+          "cell_label": "Red blood\ncell",
+          "from": 0.2,
+          "to": 0.88
+        }
+      },
+      "status": "checked"
+    },
+    {
+      "id": "bio11-14-fig-14-5",
+      "book_ref": "Figure 14.5",
+      "origin": "textbook",
+      "title": "Oxygen dissociation curve",
+      "caption": "Percentage saturation of haemoglobin with O₂ against pO₂: a sigmoid curve. High pO₂ in the alveoli loads haemoglobin; low pO₂ in the tissues unloads it.",
+      "section": "14.4",
+      "topic_id": "f74f5349-5ed6-4054-8f53-40e927273e05",
+      "subtopic_id": "76651697-5998-459d-93ca-a33891e5d3e2",
+      "tool": "graph",
+      "params": {
+        "x": {
+          "label": "Partial pressure of oxygen (mm Hg)",
+          "min": 0,
+          "max": 110,
+          "ticks": 20
+        },
+        "y": {
+          "label": "% saturation of haemoglobin with O_2",
+          "min": 0,
+          "max": 100,
+          "ticks": 20
+        },
+        "grid": true,
+        "items": [
+          {
+            "id": "curve",
+            "type": "curve",
+            "fn": "100*x^2.7/(x^2.7+26.8^2.7)",
+            "color": "a"
+          },
+          {
+            "id": "tissues",
+            "type": "point",
+            "at": [
+              40,
+              74.7
+            ],
+            "color": "v",
+            "label": "tissues"
+          },
+          {
+            "id": "alveoli",
+            "type": "point",
+            "at": [
+              104,
+              97.5
+            ],
+            "color": "a",
+            "label": "alveoli"
+          }
+        ]
+      },
+      "notes": "Hill curve, n = 2.7 and P50 = 26.8 mm Hg (adult haemoglobin): about 75% saturated at 40 mm Hg and 97% at 104 mm Hg.",
+      "status": "checked"
+    },
+    {
+      "id": "bio11-14-table-14-1",
+      "book_ref": "Table 14.1",
+      "origin": "textbook",
+      "title": "Partial pressures of O₂ and CO₂ (mm Hg)",
+      "caption": "Partial pressures at each site of diffusion compared with the atmosphere; the gradients show which way each gas moves.",
+      "section": "14.3",
+      "topic_id": "986ce224-aab8-44ac-904c-3de48bdef6d0",
+      "subtopic_id": "78467d01-e1af-4502-83c8-f235b5fc238d",
+      "tool": "table",
+      "params": {
+        "columns": [
+          "Respiratory\ngas",
+          "Atmospheric\nair",
+          "Alveoli",
+          "Blood\n(deoxygenated)",
+          "Blood\n(oxygenated)",
+          "Tissues"
+        ],
+        "rows": [
+          [
+            "O_2",
+            159,
+            104,
+            40,
+            95,
+            40
+          ],
+          [
+            "CO_2",
+            0.3,
+            40,
+            45,
+            40,
+            45
+          ]
+        ],
+        "first_column_bold": true
+      },
+      "status": "checked"
+    }
+  ]
+}

@@ -10,9 +10,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="notes.css?v=3">
+    <link rel="stylesheet" href="notes.css?v=6">
     <link rel="stylesheet" href="diagrams.css?v=1">
-    <script defer src="figures.js?v=1"></script>
+    <script defer src="figures.js?v=4"></script>
+    <script defer src="figures-bio.js?v=2"></script>
 </head>
 <body>
     <header class="nb-bar">
@@ -21,7 +22,7 @@
             <span class="nb-eyebrow">Study notes · R&amp;D</span>
             <strong>Figure library: tools an LLM picks and fills</strong>
         </div>
-        <div class="nb-controls"><a class="nb-icon-btn nb-link-btn" href="diagrams.html" title="Diagram lab"><i class="fa-solid fa-shapes" aria-hidden="true"></i></a></div>
+        <div class="nb-controls"><a class="nb-icon-btn nb-link-btn" href="gallery.html" title="Figure bank: every figure, chapter by chapter"><i class="fa-solid fa-images" aria-hidden="true"></i></a><a class="nb-icon-btn nb-link-btn" href="diagrams.html" title="Diagram lab"><i class="fa-solid fa-shapes" aria-hidden="true"></i></a></div>
     </header>
     <main class="dl-page" id="fl-page"><p class="nb-loading">Loading…</p></main>
     <script>
@@ -36,7 +37,11 @@
             triangle: [{ b: 6, c: 6, A: 40, names: { A: 'P', B: 'Q', C: 'R' }, unit: 'cm' }, { a: 8, B: 30, C: 60 }],
             incline: [{ angle: 45, forces: ['weight', 'normal', 'applied'], applied: 'up', labels: { applied: 'F' } }, { angle: 20, forces: ['weight', 'normal', 'friction', 'components'], friction: 'down', angle_label: '20°' }],
             cycle: [{ stages: [{ id: 'evap', label: 'Evaporation' }, { id: 'cond', label: 'Condensation' }, { id: 'prec', label: 'Precipitation' }, { id: 'coll', label: 'Collection' }], center: 'Water cycle' }],
-            graph: [{ x: { label: 't', min: 0, max: 5 }, y: { label: 'x', min: 0, max: 26 }, items: [{ id: 'x', type: 'curve', fn: 'x^2 + 1', color: 'v', label: 'x = t² + 1' }, { id: 'tan', type: 'line', from: [1, -2], to: [4, 16], color: 'a', label: 'tangent at t = 2' }, { id: 'p', type: 'point', at: [2, 5], label: 't = 2' }] }]
+            graph: [{ x: { label: 't', min: 0, max: 5 }, y: { label: 'x', min: 0, max: 26 }, items: [{ id: 'x', type: 'curve', fn: 'x^2 + 1', color: 'v', label: 'x = t² + 1' }, { id: 'tan', type: 'line', from: [1, -2], to: [4, 16], color: 'a', label: 'tangent at t = 2' }, { id: 'p', type: 'point', at: [2, 5], label: 't = 2' }] }],
+            anatomy: [{ base: 'human_respiratory_system', label_mode: 'numbers', highlight: ['alveoli'] }, { base: 'human_respiratory_system', labels: ['trachea', 'bronchus', 'bronchiole', 'alveoli'], label_mode: 'blank' }],
+            breathing_mechanism: [{ phase: 'inspiration', highlight: ['diaphragm'] }],
+            gas_exchange_circuit: [{ highlight: ['pulmonary_vein', 'systemic_arteries'], show_chambers: false }],
+            layered_section: [{ shape: 'flat', cavity: 'Alveolar air', layers: [{ id: 'epi', label: 'Squamous epithelium', kind: 'cells', thickness: 14 }, { id: 'bm', label: 'Basement membrane', kind: 'membrane', thickness: 6 }, { id: 'endo', label: 'Capillary endothelium', kind: 'thin_cells', thickness: 6, vessel_only: true }], vessel: { label: 'Capillary', cell_label: 'Red blood cell', from: 0.1, to: 1 }, diffusion: [{ gas: 'O_2', dir: 'out' }, { gas: 'CO_2', dir: 'in' }] }]
         };
         const cell = (tool, params, i) => `<div class="dl-cell"><figure class="figure dl-fig">${F.renderSafe(tool, params, { id: `fig-${tool}-${i}` })}</figure>
             <details class="dl-src"><summary>values the LLM wrote (${JSON.stringify(params).length} chars)</summary><pre>${esc(JSON.stringify(params, null, 1))}</pre></details></div>`;
@@ -51,6 +56,7 @@
                     ${Object.keys(t.params).length ? `<details class="dl-brief"><summary>What the LLM sees (tool definition)</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(JSON.stringify({ tool: t.tool, use_when: t.use_when, params: t.params }, null, 1))}</pre></details>` : ''}
                     <div class="dl-grid">${vars.map((p, i) => cell(t.tool, p, i)).join('')}</div></section>`;
             }).join('')}`;
+        F.interact(document.getElementById('fl-page'));   // hover / tap a label or part to highlight it
     });
     </script>
 </body>
