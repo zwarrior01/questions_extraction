@@ -93,7 +93,7 @@ def add_extra_escapes(val: Any) -> Any:
 
 def get_chapter_taxonomy(chapter_id: str) -> List[Dict[str, Any]]:
     client = get_supabase_client()
-    res = client.table("topics").select("id, name, subtopics(id, name)").eq("chapter_id", chapter_id).execute()
+    res = client.table("topics").select("id, name, section_number, subtopics(id, name)").eq("chapter_id", chapter_id).execute()
     return res.data
 
 def save_staged_question(

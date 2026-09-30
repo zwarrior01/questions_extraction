@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figure Bank · Q-Extract AI</title>
+    <meta name="description" content="Every figure we have drawn, chapter by chapter: textbook figures rebuilt as parametric figures, and the figures used in notes.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notes.css?v=6">
+    <link rel="stylesheet" href="gallery.css?v=5">
+    <script defer src="figures.js?v=4"></script>
+    <script defer src="figures-bio.js?v=2"></script>
+    <script defer src="gallery.js?v=4"></script>
+</head>
+<body class="fg">
+    <header class="nb-bar" id="fg-bar">
+        <a class="nb-back" href="../index.html" title="Back to Q-Extract"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Q-Extract</span></a>
+        <div class="nb-bar-title">
+            <span class="nb-eyebrow">Study material · figures</span>
+            <strong>Figure bank</strong>
+        </div>
+        <div class="nb-controls">
+            <div class="nb-seg" role="group" aria-label="Labels on labelled diagrams" title="Labelled diagrams can show names, numbers (identify-the-part questions) or empty boxes">
+                <button type="button" data-mode="text" class="on"><i class="fa-solid fa-tag" aria-hidden="true"></i> Labels</button>
+                <button type="button" data-mode="numbers"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Numbers</button>
+                <button type="button" data-mode="blank"><i class="fa-regular fa-square" aria-hidden="true"></i> Blank</button>
+            </div>
+            <a class="nb-icon-btn nb-link-btn" href="figures.html" title="Tool library: every figure tool with examples"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></a>
+            <button type="button" class="nb-icon-btn" id="fg-theme" title="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <div class="fg-toolbar" role="search">
+        <label class="fg-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="fg-q" placeholder="Search figures: alveolus, graph, Figure 14.3…" aria-label="Search figures"></label>
+        <select id="fg-class" aria-label="Class"><option value="">All classes</option></select>
+        <select id="fg-subject" aria-label="Subject"><option value="">All subjects</option></select>
+        <select id="fg-origin" aria-label="Source">
+            <option value="">Textbook and notes</option>
+            <option value="textbook">Textbook figures</option>
+            <option value="notes">Used in notes</option>
+        </select>
+        <select id="fg-jump" class="fg-jump" aria-label="Go to chapter"><option value="">Go to chapter…</option></select>
+        <span class="fg-count" id="fg-count" aria-live="polite"></span>
+    </div>
+    <div class="fg-layout">
+        <nav class="fg-rail" id="fg-rail" aria-label="Chapters"></nav>
+        <main id="fg-main"><p class="fg-loading">Loading figures…</p></main>
+    </div>
+    <dialog class="fg-dialog" id="fg-dialog" aria-label="Figure">
+        <div class="dlg-head"><strong id="fg-dlg-title"></strong><button type="button" class="fg-btn" id="fg-dlg-close"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Close</button></div>
+        <div class="dlg-fig figure" id="fg-dlg-fig"></div>
+        <p class="dlg-cap" id="fg-dlg-cap"></p>
+    </dialog>
+</body>
+</html>

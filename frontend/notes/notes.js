@@ -714,14 +714,15 @@
     }
 
     /* ---------- text ↔ diagram linking ---------- */
+    // the figure side is QXFigures.setLit (shared with the figure bank and questions); the text links light here
     function light(fp, on) {
-        $$(`[data-figpart="${fp}"]`).forEach(el => el.classList.toggle('lit', on));
+        $$(`.fig-link[data-figpart="${fp}"]`).forEach(el => el.classList.toggle('lit', on));
         const fig = fp.split(':')[0];
-        $$(`svg[data-fig="${fig}"]`).forEach(s => s.classList.toggle('has-lit', !!s.querySelector('.lit')));
+        $$(`svg[data-fig="${fig}"]`).forEach(s => window.QXFigures.setLit(s, on ? fp : null));
     }
     function clearLit() {
-        $$('.lit').forEach(el => el.classList.remove('lit'));
-        $$('svg.has-lit').forEach(s => s.classList.remove('has-lit'));
+        $$('.fig-link.lit').forEach(el => el.classList.remove('lit'));
+        $$('svg.has-lit').forEach(s => window.QXFigures.setLit(s, null));
     }
     function wireLinks() {
         const partOf = t => t && t.closest && t.closest('[data-figpart]');
@@ -1013,15 +1014,19 @@
        Chapter mode: one note per topic, listed in data/chapters/<id>/manifest.json
        ========================================================================== */
     async function loadChapter(chapterId, wantTopic) {
-        try {
-            state.manifest = await loadJSON(`data/chapters/${encodeURIComponent(chapterId)}/manifest.json`);
-        } catch (e) {
+        // published notes come from the database (backend /api/notes); the JSON files are the fallback when the page
+        // is hosted without the backend or the chapter is not in the database yet
+        const bases = [`/api/notes/chapters/${encodeURIComponent(chapterId)}/`, `data/chapters/${encodeURIComponent(chapterId)}/`];
+        let base = null;
+        for (const b of bases) {
+            try { state.manifest = await loadJSON(`${b}manifest.json`); base = b; break; } catch (e) { /* try the next source */ }
+        }
+        if (!base) {
             $('#nb-page').innerHTML = `<p class="nb-loading">Notes for this chapter aren't ready yet.</p>`;
             tellHost({ type: 'qx-notes:missing', chapter: chapterId });
             return false;
         }
         Object.keys(NOTE_VERSIONS).forEach(k => delete NOTE_VERSIONS[k]);
-        const base = `data/chapters/${encodeURIComponent(chapterId)}/`;
         state.manifest.topics.filter(t => t.status === 'ready').forEach(t => {
             NOTE_VERSIONS[t.number] = { label: `${t.number} ${t.name}`, url: base + t.file, verify: `${base}verify/${t.number}.verify.json` };
         });
