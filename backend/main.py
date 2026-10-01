@@ -85,6 +85,10 @@ def startup_event():
     except Exception as e:
         print(f"Startup error syncing from Supabase: {e}")
     backfill_token_usage_from_csv()
+    # the notes API's database client takes seconds to create; make it now so the first student doesn't wait
+    import threading
+    from backend.services import notes_store
+    threading.Thread(target=notes_store.warm, daemon=True).start()
     # No embedding pre-seeding: synthetic vectors used to be written to the SQLite cache at startup,
     # and they poison cosine matching against real text-embedding-3-small vectors. Every embedding
     # cache now fills itself on first real use.

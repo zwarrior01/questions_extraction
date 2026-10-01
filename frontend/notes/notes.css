@@ -39,6 +39,9 @@
     --bio-line: #6E3B47; --bio-tissue: #F2B3C1; --bio-tissue-2: #FAD9E0; --bio-oxy: #C62D58; --bio-deoxy: #6DB3E6;
     --bio-fluid: #DCEFFA; --bio-bone: #F4E1BD; --bio-membrane: #E3AA1E; --bio-pfluid: #FFF1B8; --bio-cell: #F3E8A2;
     --bio-basement: #FBF6DE; --bio-nucleus: #8B5A9C; --bio-muscle: #B8404C; --bio-rbc: #D9435F; --bio-rbc-2: #F08A9C; --bio-plasma: #FCE3E3;
+    --bio-bact: #D9B25C; --bio-cyto: #CFE6B8; --bio-chloro: #5E9E3C; --bio-sheath: #CFE9F7; --bio-hypha: #EFE2C4; --bio-cap: #C8623B;
+    --bio-gill: #EDC3A5; --bio-capsid: #A6CE63; --bio-phage: #B8A3DC; --bio-slime: #C8703E; --bio-theca: #D8B77C; --bio-spot: #D63A2F;
+    --bio-plasmod: #D5E6F3; --bio-nucleus-2: #DCC6E8; --bio-sporangium: #8C7A68; --bio-conidia: #B9C35C; --bio-stipe: #F4EDDB; --bio-wall: #CFD96B;
     --bar-bg: rgba(252, 250, 244, 0.92);
     --bar-border: #DCD4C2;
     --shadow-paper: 0 1px 0 var(--paper-edge), 0 18px 40px -22px rgba(60, 45, 20, 0.35);
@@ -61,6 +64,9 @@
         --bio-line: #E7C6CE; --bio-tissue: #8E4A5C; --bio-tissue-2: #5E3440; --bio-oxy: #D9557A; --bio-deoxy: #4E8FC4;
         --bio-fluid: #1F3547; --bio-bone: #7A6844; --bio-membrane: #D2A23A; --bio-pfluid: #5A5024; --bio-cell: #6E6734;
         --bio-basement: #3A3826; --bio-nucleus: #C9A2DA; --bio-muscle: #C7505D; --bio-rbc: #E0607B; --bio-rbc-2: #F4A2B2; --bio-plasma: #4A2A30;
+        --bio-bact: #9C7F3E; --bio-cyto: #3E5A33; --bio-chloro: #7FBF5E; --bio-sheath: #1E3A4D; --bio-hypha: #6B5D3F; --bio-cap: #B8603E;
+        --bio-gill: #7A5A45; --bio-capsid: #6F9A3A; --bio-phage: #7E68AE; --bio-slime: #D08A5A; --bio-theca: #8C7446; --bio-spot: #FF6A5C;
+        --bio-plasmod: #2A3E52; --bio-nucleus-2: #5E4A6E; --bio-sporangium: #A8957F; --bio-conidia: #8A9440; --bio-stipe: #6E6450; --bio-wall: #8C9A3A;
         --bar-bg: rgba(26, 29, 35, 0.92); --bar-border: #2C313B;
         --shadow-paper: 0 1px 0 var(--paper-edge), 0 18px 40px -22px rgba(0, 0, 0, 0.8);
         --shadow-note: 0 6px 14px -8px rgba(0, 0, 0, 0.8);
@@ -80,6 +86,9 @@
     --bio-line: #E7C6CE; --bio-tissue: #8E4A5C; --bio-tissue-2: #5E3440; --bio-oxy: #D9557A; --bio-deoxy: #4E8FC4;
     --bio-fluid: #1F3547; --bio-bone: #7A6844; --bio-membrane: #D2A23A; --bio-pfluid: #5A5024; --bio-cell: #6E6734;
     --bio-basement: #3A3826; --bio-nucleus: #C9A2DA; --bio-muscle: #C7505D; --bio-rbc: #E0607B; --bio-rbc-2: #F4A2B2; --bio-plasma: #4A2A30;
+    --bio-bact: #9C7F3E; --bio-cyto: #3E5A33; --bio-chloro: #7FBF5E; --bio-sheath: #1E3A4D; --bio-hypha: #6B5D3F; --bio-cap: #B8603E;
+    --bio-gill: #7A5A45; --bio-capsid: #6F9A3A; --bio-phage: #7E68AE; --bio-slime: #D08A5A; --bio-theca: #8C7446; --bio-spot: #FF6A5C;
+    --bio-plasmod: #2A3E52; --bio-nucleus-2: #5E4A6E; --bio-sporangium: #A8957F; --bio-conidia: #8A9440; --bio-stipe: #6E6450; --bio-wall: #8C9A3A;
     --bar-bg: rgba(26, 29, 35, 0.92); --bar-border: #2C313B;
     --shadow-paper: 0 1px 0 var(--paper-edge), 0 18px 40px -22px rgba(0, 0, 0, 0.8);
     --shadow-note: 0 6px 14px -8px rgba(0, 0, 0, 0.8);
@@ -326,7 +335,7 @@ body.rn-on .mk-ul { text-decoration: none; }
 /* biology figures: clearer handwriting for labels; a lit part glows, its label turns amber, the rest of the drawing fades */
 :root { --f-label: 'Kalam', 'Caveat', cursive; }
 body.font-clean { --f-label: var(--f-clean); }
-.figure svg.fig-bio text { font-family: var(--f-label); }
+.figure svg.fig-bio text, .figure svg.fig-panels > text { font-family: var(--f-label); }
 .figure svg.fig-bio [data-figpart] { transition: opacity .18s ease, filter .18s ease; }
 .figure svg.fig-bio.has-lit > :not(defs):not(metadata):not(clipPath):not(.lit):not(.lit-path) { opacity: .22; }
 .figure svg.fig-bio [data-figpart].lit:not(.fig-label) { filter: drop-shadow(0 0 2px var(--amber)) drop-shadow(0 0 7px var(--marker-lit)); }
@@ -512,7 +521,11 @@ body.font-clean { --f-label: var(--f-clean); }
     border: 1.5px dashed var(--bar-border); border-radius: 999px;
     padding: 6px 12px; cursor: pointer; max-width: 100%; text-align: left;
 }
-.chip span { overflow: hidden; text-overflow: ellipsis; }
+/* only the chip's own label span: KaTeX builds maths out of nested spans, and clipping those hides subscripts */
+.chip > span { overflow: hidden; text-overflow: ellipsis; }
+/* maths in a chip (already cut to a few words): let fractions and subscripts show instead of clipping them */
+.chip > span:has(.katex) { overflow: visible; line-height: 1.7; }
+.chip .katex { font-size: 1.08em; }
 .chip:hover { border-color: var(--ink-soft); color: var(--ink); }
 .chip.on { border-style: solid; border-color: var(--ink); color: var(--ink); background: color-mix(in srgb, var(--paper) 85%, var(--fig-v) 6%); }
 .chip-check { border-style: solid; border-color: var(--ink-soft); color: var(--ink); font-weight: 600; }
@@ -532,6 +545,121 @@ body.font-clean { --f-label: var(--f-clean); }
 .tipbox { margin: 4px 0 24px; padding: 10px 18px; border-left: 4px solid var(--amber); border-radius: 2px 14px 14px 2px; background: var(--amber-soft); }
 .tipbox .box-label { color: var(--amber); padding-left: 0; }
 .tipbox p { margin: 0; }
+
+/* ---------- figure dock: the figure of the text being read, when its own place is off screen ---------- */
+.fig-dock {
+    position: fixed; right: 18px; bottom: 18px; z-index: 40;
+    width: min(400px, calc(100vw - 36px)); max-height: 58vh;
+    display: flex; flex-direction: column;
+    background: var(--paper); color: var(--ink);
+    border: 1.5px solid var(--bar-border); border-radius: 14px;
+    box-shadow: 0 22px 48px -20px rgba(30, 25, 10, 0.5);
+    font-family: var(--f-clean); line-height: 1.3;
+    opacity: 0; transform: translateY(10px); transition: opacity .18s ease, transform .18s ease;
+}
+.fig-dock.on { opacity: 1; transform: none; }
+.fig-dock[hidden] { display: none; }
+.fd-head { display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 8px; border-bottom: 1px solid var(--bar-border); }
+.fd-toggle {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px 4px;
+    border: 0; background: none; color: var(--ink); cursor: pointer; text-align: left; font-size: 13px; font-weight: 600;
+}
+.fd-toggle > .fa-image { color: var(--fig-v); }
+.fd-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-chev { color: var(--pencil); font-size: 11px; transition: transform .15s ease; }
+.fig-dock.collapsed .fd-chev { transform: rotate(180deg); }
+.fd-go, .fd-close {
+    flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none;
+    color: var(--pencil); cursor: pointer; font-size: 13px;
+}
+.fd-go:hover, .fd-close:hover, .fd-toggle:hover .fd-title { color: var(--ink); }
+.fd-body { overflow: auto; padding: 6px 12px 10px; overscroll-behavior: contain; }
+.fd-body .figure { margin: 0; }
+.fd-body .figure svg { max-height: 44vh; }
+.fd-body .figure figcaption { display: none; }
+.fig-dock.collapsed { width: auto; max-width: min(360px, calc(100vw - 36px)); }
+.fig-dock.collapsed .fd-body { display: none; }
+.fig-dock.collapsed .fd-head { border-bottom: 0; }
+
+/* figure peek: the hover preview, placed beside the text or above the line (notes.js placePeek) */
+.fig-peek {
+    position: fixed; z-index: 45; max-height: calc(100vh - 24px);
+    display: flex; flex-direction: column;
+    background: var(--paper); color: var(--ink);
+    border: 1.5px solid var(--bar-border); border-radius: 12px;
+    box-shadow: 0 18px 44px -16px rgba(30, 25, 10, 0.5);
+    font-family: var(--f-clean); line-height: 1.3;
+    opacity: 0; transition: opacity .14s ease;
+}
+.fig-peek.on { opacity: 1; }
+.fig-peek[hidden] { display: none; }
+.fp-head { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border-bottom: 1px solid var(--bar-border); font-size: 12.5px; font-weight: 600; }
+.fp-head > .fa-image { color: var(--fig-v); }
+.fp-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-pin, .fp-min { flex: none; width: 30px; height: 30px; border: 0; border-radius: 8px; background: none; color: var(--pencil); cursor: pointer; font-size: 13px; }
+.fp-pin:hover, .fp-min:hover { color: var(--ink); background: var(--rule); }
+.fp-body { overflow: auto; padding: 6px 10px 8px; }
+.fp-body .figure { margin: 0; }
+.fp-body .figure figcaption { display: none; }
+.fp-body .figure svg { max-height: 40vh; }
+@media (prefers-reduced-motion: reduce) { .fig-peek { transition: none; } }
+
+/* placements (notes.js placeDock): the dock never covers the text being read */
+/* side: the page column narrows to make room for the open panel */
+body.dock-side .nb-layout { padding-right: calc(var(--dock-w, 400px) + 36px); }
+.fig-dock.at-side { max-height: calc(100vh - 110px); }
+.fig-dock.at-side .fd-body .figure svg { max-height: calc(100vh - 190px); }
+/* tab: collapsed with no free space beside the page, a slim vertical tab on the right edge, outside the text */
+.fig-dock.at-tab { right: 0; bottom: auto; top: 34vh; width: auto; max-width: none; border-right: 0; border-radius: 12px 0 0 12px; }
+.fig-dock.at-tab .fd-head { padding: 2px; border: 0; }
+.fig-dock.at-tab .fd-toggle { writing-mode: vertical-rl; transform: rotate(180deg); padding: 12px 6px; gap: 8px; }
+.fig-dock.at-tab .fd-title { max-height: 30vh; }
+.fig-dock.at-tab .fd-chev, .fig-dock.at-tab .fd-go, .fig-dock.at-tab .fd-close { display: none; }
+/* sheet: phones and tablets, a pill or a bottom sheet; the page gets the same bottom padding so text scrolls above it */
+body.dock-sheet .nb-layout { padding-bottom: calc(var(--dock-h, 56px) + 24px); }
+.fig-dock.at-sheet { left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 46vh; border-radius: 16px; }
+.fig-dock.at-sheet.collapsed { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 20px); }
+.fig-dock.at-sheet .fd-body .figure svg { max-height: 34vh; }
+@media (prefers-reduced-motion: reduce) { .fig-dock { transition: none; } }
+
+/* ---------- list, table, derivation (spec v1.2) ---------- */
+.nlist { margin: 0 0 26px; }
+.nlist .box-label { color: var(--ink-soft); padding-left: 0; margin-bottom: 2px; }
+.nlist ul, .nlist ol { margin: 0; padding-left: 28px; }
+.nlist li { margin: 2px 0; }
+.nlist li ul { padding-left: 24px; }
+.nlist-bullet > ul > li::marker { content: "➜  "; color: var(--fig-v); }
+.nlist li ul > li::marker { content: "–  "; color: var(--pencil); }
+.nlist-number > ol > li::marker { font-family: var(--f-note); font-weight: 700; color: var(--fig-v); }
+.nlist-check > ul > li::marker { content: "✓  "; color: var(--green); font-weight: 700; }
+
+.ntable { margin: 4px 0 30px; }
+.ntable .box-label { color: var(--ink-soft); padding-left: 0; }
+.ntable-scroll { overflow-x: auto; }
+.ntable table { border-collapse: collapse; width: 100%; line-height: 1.5; font-size: .95em; }
+.ntable th, .ntable td { border: 1.4px solid color-mix(in srgb, var(--ink-soft) 55%, transparent); padding: 8px 12px; text-align: left; vertical-align: top; }
+.ntable thead th { background: color-mix(in srgb, var(--paper) 86%, var(--fig-v) 10%); font-weight: 700; }
+.ntable tbody th { font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--paper) 94%, var(--ink) 4%); }
+.ntable figcaption { font-family: var(--f-note); font-size: 21px; line-height: 1.3; color: var(--pencil); margin-top: 4px; }
+
+.derive { margin: 4px 0 28px; padding: 12px 20px; border: 1.6px solid var(--ink-soft); border-radius: 16px 6px 18px 8px; }
+.derive .box-label { color: var(--ink-soft); padding-left: 0; }
+.derive .d-given { margin: 0 0 6px; }
+.derive ol { margin: 0; padding-left: 26px; }
+.derive li { padding: 4px 0; border-bottom: 1px dashed var(--rule); }
+.derive li::marker { color: var(--pencil); font-family: var(--f-note); font-weight: 700; }
+.derive .d-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 16px; align-items: center; }
+.derive .d-math { overflow-x: auto; overflow-y: hidden; }
+.derive .d-math .katex-display { margin: .2em 0; text-align: left; }
+.derive .d-math .katex-display > .katex { text-align: left; }
+.derive .d-why { font-family: var(--f-note); font-size: 21px; line-height: 1.3; color: var(--ink-soft); }
+.derive .d-why::before { content: "∵ "; color: var(--pencil); }
+.derive .d-why:empty::before { content: none; }
+.derive .d-result { margin-top: 8px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 10px; overflow-x: auto; }
+@media (max-width: 720px) {
+    .derive .d-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .derive .d-why { font-size: 19px; margin-bottom: 4px; }
+}
 .fig-missing { font-family: var(--f-clean); font-size: 13px; color: var(--amber); }
 
 /* margin note: the question opens in a popup */

@@ -61,6 +61,13 @@ def flatten(b: dict) -> str:
         parts = [b.get("prompt", ""), b.get("topper", ""), b.get("why", "")]
     elif t == "figure":
         parts = [b.get("caption", "")]
+    elif t == "list":
+        parts = [b.get("title", "")] + [x.get("text", "") + " " + " ".join(x.get("sub") or []) if isinstance(x, dict) else str(x)
+                                        for x in b.get("items") or []]
+    elif t == "table":
+        parts = [b.get("title", ""), " | ".join(b.get("columns") or [])] + [" | ".join(map(str, r)) for r in b.get("rows") or []] + [b.get("caption", "")]
+    elif t == "derivation":
+        parts = [b.get("title", ""), b.get("given", "")] + [f"{s.get('latex', '')} ({s.get('why', '')})" for s in b.get("steps") or []] + [b.get("result", "")]
     elif t == "check":
         parts = [q.get("q", "") + " " + " / ".join(q.get("options") or []) + " — " + q.get("why", "") for q in b.get("questions") or []]
     else:

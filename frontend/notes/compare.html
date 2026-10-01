@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Compare · Q-Extract AI</title>
+    <meta name="description" content="The same chapter's study notes from two models, side by side, with run cost and NCERT coverage.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="notes.css?v=12">
+    <style>
+        body { font-family: var(--f-clean); font-size: 14px; line-height: 1.4; background: var(--desk); color: var(--ink); margin: 0; }
+        .cmp-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+                   padding: 10px 16px; background: var(--bar-bg); border-bottom: 1px solid var(--bar-border); backdrop-filter: blur(8px); }
+        .cmp-bar h1 { font-size: 15px; margin: 0 8px 0 0; }
+        .cmp-bar button { border: 1px solid var(--bar-border); background: var(--paper); color: var(--ink-soft); border-radius: 999px;
+                          padding: 5px 11px; cursor: pointer; font: inherit; font-size: 13px; }
+        .cmp-bar button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+        .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px 16px; }
+        .cmp-col { display: flex; flex-direction: column; min-width: 0; }
+        .cmp-head { background: var(--paper); border: 1px solid var(--bar-border); border-radius: 10px 10px 0 0; padding: 8px 12px; }
+        .cmp-head b { font-size: 14px; }
+        .cmp-stats { color: var(--pencil); font-size: 12.5px; margin-top: 2px; }
+        .cmp-col iframe { width: 100%; height: calc(100vh - 170px); min-height: 520px; border: 1px solid var(--bar-border); border-top: 0;
+                          border-radius: 0 0 10px 10px; background: var(--paper); }
+        @media (max-width: 900px) { .cmp-grid { grid-template-columns: 1fr; } .cmp-col iframe { height: 80vh; } }
+    </style>
+</head>
+<body>
+    <div class="cmp-bar"><h1>Notes compare</h1><div id="cmp-topics"></div></div>
+    <div class="cmp-grid" id="cmp-grid"></div>
+    <script>
+    (async () => {
+        // ?a=<folder>&b=<folder>&topic=<n>: two chapter folders under data/chapters written by compare_models.py
+        const qp = new URLSearchParams(location.search);
+        const cols = [qp.get('a') || 'cmp-5f1c07b3-muse', qp.get('b') || 'cmp-5f1c07b3-luna'];
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const load = f => fetch(`data/chapters/${encodeURIComponent(f)}/manifest.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+        const manifests = await Promise.all(cols.map(load));
+        let runs = null;
+        try { runs = await fetch('data/compare_summary.json').then(r => r.ok ? r.json() : null); } catch (e) { runs = null; }
+        const topics = (manifests.find(Boolean) || { topics: [] }).topics.map(t => t.number);
+        let topic = qp.get('topic') || topics[0];
+        const frame = f => `index.html?chapter=${encodeURIComponent(f)}&topic=${encodeURIComponent(topic)}&src=files&embed=1`;
+        const stat = (m, i) => {
+            if (!m) return 'No notes in this folder yet.';
+            const t = m.topics.find(x => x.number === topic) || {};
+            const s = runs && runs[cols[i]];
+            const j = t.jev ? `NCERT coverage ${t.jev.covered} covered · ${t.jev.partly} partly · ${t.jev.missing} missing · ${t.jev.contradicted} contradicted` : '';
+            const c = s && s.topics && s.topics[topic] ? ` · this topic $${s.topics[topic].usd} · ${s.topics[topic].seconds}s` : '';
+            return esc(j + c);
+        };
+        const draw = () => {
+            document.getElementById('cmp-topics').innerHTML = topics.map(n => `<button type="button" data-t="${esc(n)}" class="${n === topic ? 'on' : ''}">${esc(n)}</button>`).join(' ');
+            document.getElementById('cmp-grid').innerHTML = cols.map((f, i) => `<div class="cmp-col">
+                <div class="cmp-head"><b>${esc((manifests[i] && manifests[i].topics[0] && manifests[i].topics[0].model) || f)}</b>
+                <div class="cmp-stats">${stat(manifests[i], i)}</div></div>
+                <iframe title="Notes by ${esc(f)}" src="${frame(f)}"></iframe></div>`).join('');
+        };
+        document.getElementById('cmp-topics').addEventListener('click', e => {
+            const b = e.target.closest('[data-t]');
+            if (!b) return;
+            topic = b.dataset.t;
+            history.replaceState(null, '', `?a=${encodeURIComponent(cols[0])}&b=${encodeURIComponent(cols[1])}&topic=${encodeURIComponent(topic)}`);
+            draw();
+        });
+        draw();
+    })();
+    </script>
+</body>
+</html>

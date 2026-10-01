@@ -178,11 +178,16 @@
         formula: ['fa-square-root-variable', b => b.name || 'Formula'],
         definition: ['fa-book', b => b.term || 'Definition'],
         figure: ['fa-chart-line', b => 'Figure: ' + plainStart(b.caption, 4)],
+        list: ['fa-list-ul', b => b.title || plainStart(listText(b.items && b.items[0]), 5)],
+        table: ['fa-table', b => b.title || 'Table'],
+        derivation: ['fa-stairs', b => 'Derivation: ' + (b.title || 'step by step')],
         para: ['fa-align-left', b => plainStart(b.text, 6)]
     };
+    const listText = it => (it && typeof it === 'object' ? it.text : it) || '';
+    /* the first few words of a block, for chips and flashcards; a $math$ span counts as one word and is kept whole */
     function plainStart(text, words) {
-        const t = String(text || '').replace(/\{\{[\w-]+\.[\w-]+\|(.+?)\}\}/g, '$1').replace(/\$[^$]*\$/g, '…').replace(/[*=_]{2}/g, '').trim();
-        const w = t.split(/\s+/);
+        const t = String(text || '').replace(/\{\{[\w-]+\.[\w-]+\|(.+?)\}\}/g, '$1').replace(/==|__|\*\*/g, '').trim();
+        const w = t.match(/\$[^$]+\$\S*|\S+/g) || [];
         return w.slice(0, words).join(' ') + (w.length > words ? '…' : '');
     }
     function slipIn(b, ctx) {
@@ -199,7 +204,7 @@
                 const slip = slipIn(b, ctx);
                 const open = state.open.has(b.id);
                 return `<button type="button" class="chip ${b.type === 'check' ? 'chip-check' : ''} ${slip ? 'chip-slip' : ''} ${open ? 'on' : ''}" data-more="${b.id}" aria-expanded="${open}">
-                    <i class="fa-solid ${icon}" aria-hidden="true"></i><span>${esc(name(b))}</span>${slip ? '<span class="chip-flag">you slipped here</span>' : ''}</button>`;
+                    <i class="fa-solid ${icon}" aria-hidden="true"></i><span>${inline(name(b))}</span>${slip ? '<span class="chip-flag">you slipped here</span>' : ''}</button>`;
             }).join('');
             const bodies = group.map(b => `<div class="more-body" id="blk-${b.id}" ${state.open.has(b.id) ? '' : 'hidden'}>${blockMain(b, ctx)}${reviewChip(b)}</div>`).join('');
             const side = ctx.sig ? group.map(b => sideNotes(b, ctx)).join('') : '';
@@ -220,13 +225,13 @@
             case 'para':
                 main = `<p>${inline(b.text)}</p>`; break;
             case 'definition':
-                main = `<div class="def"><span class="box-label">Definition</span><span class="term">${esc(b.term)}</span>
+                main = `<div class="def"><span class="box-label">Definition</span><span class="term">${inline(b.term)}</span>
                     <p>${inline(b.text)}</p>
                     ${b.latex ? `<div class="def-math">$$${esc(b.latex)}$$</div>` : ''}
                     ${b.own_words ? `<div class="own">${inline(b.own_words)}</div>` : ''}</div>`;
                 break;
             case 'formula':
-                main = `<div class="formula">${b.name ? `<span class="box-label fname">${esc(b.name)}</span>` : ''}<div class="fx">$$${esc(b.latex)}$$</div>
+                main = `<div class="formula">${b.name ? `<span class="box-label fname">${inline(b.name)}</span>` : ''}<div class="fx">$$${esc(b.latex)}$$</div>
                     ${b.where ? `<ul>${b.where.map(([s, m]) => `<li><span class="sym">$${esc(s)}$</span> ${inline(m)}</li>`).join('')}</ul>` : ''}
                     ${b.note ? `<p class="fnote">${inline(b.note)}</p>` : ''}</div>`;
                 break;
@@ -248,6 +253,12 @@
                 main = `<figure class="figure">${art}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
                 break;
             }
+            case 'list':
+                main = renderList(b); break;
+            case 'table':
+                main = renderTable(b); break;
+            case 'derivation':
+                main = renderDerivation(b); break;
             case 'tip':
                 main = `<div class="tipbox">${label('fa-star', 'Exam tip')}<p>${inline(b.text)}</p></div>`; break;
             case 'topper':
@@ -258,6 +269,37 @@
                 main = `<p>${inline(b.text || '')}</p>`;
         }
         return main;
+    }
+
+    /* list: bullet / numbered / checklist points; an item may carry one level of sub-points */
+    function renderList(b) {
+        const tag = b.style === 'number' ? 'ol' : 'ul';
+        const items = (b.items || []).map(it => {
+            const sub = it && typeof it === 'object' && Array.isArray(it.sub) && it.sub.length
+                ? `<ul>${it.sub.map(s => `<li>${inline(s)}</li>`).join('')}</ul>` : '';
+            return `<li>${inline(listText(it))}${sub}</li>`;
+        }).join('');
+        return `<div class="nlist nlist-${esc(b.style || 'bullet')}">${b.title ? `<span class="box-label">${inline(b.title)}</span>` : ''}<${tag}>${items}</${tag}></div>`;
+    }
+
+    /* table: comparisons (distance vs displacement, kingdom vs kingdom); cells take inline markup and $math$ */
+    function renderTable(b) {
+        const head = (b.columns || []).map(c => `<th scope="col">${inline(c)}</th>`).join('');
+        const rows = (b.rows || []).map(r => `<tr>${r.map((c, i) => i === 0 && b.row_headers !== false
+            ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('');
+        return `<figure class="ntable">${b.title ? `<span class="box-label">${inline(b.title)}</span>` : ''}
+            <div class="ntable-scroll"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+            ${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
+    }
+
+    /* derivation: one line of maths per step with the reason beside it, ending in the boxed result */
+    function renderDerivation(b) {
+        const steps = (b.steps || []).map(s => `<li><div class="d-row"><div class="d-math">${s.latex ? `$$${esc(s.latex)}$$` : ''}</div>
+            <div class="d-why">${inline(s.why || '')}</div></div></li>`).join('');
+        return `<div class="derive">${label('fa-stairs', 'Derivation' + (b.title ? ': ' + inline(b.title) : ''))}
+            ${b.given ? `<p class="d-given"><b>Start from:</b> ${inline(b.given)}</p>` : ''}
+            <ol>${steps}</ol>
+            ${b.result ? `<div class="d-result">$$${esc(b.result)}$$</div>` : ''}</div>`;
     }
 
     /* reviewer view: what Jev found missing from the NCERT section, and keyword coverage */
@@ -460,7 +502,7 @@
             return `<section class="rev-sec"><h3>${i + 1}. ${esc(s.name)} ${st ? `<span class="pill s-${st}">${STATUS_TEXT[st]}</span>` : ''}</h3>
                 <ul>${items.map(it => {
                     const [tag, icon] = REV_KIND[it.kind];
-                    const term = it.b.type === 'definition' ? `<b>${esc(it.b.term)}:</b> ` : it.b.type === 'formula' && it.b.name ? `<b>${esc(it.b.name)}:</b> ` : '';
+                    const term = it.b.type === 'definition' ? `<b>${inline(it.b.term)}:</b> ` : it.b.type === 'formula' && it.b.name ? `<b>${inline(it.b.name)}:</b> ` : '';
                     return `<li class="rev-item k-${it.kind}"><span class="k"><i class="fa-solid ${icon}"></i> ${tag}</span><span class="rev-text">${term}${inline(it.text)}</span>
                         <button type="button" class="rev-go" data-goto="${esc(it.b.id)}" title="Open in the notes">↗</button></li>`;
                 }).join('') || '<li class="rev-empty">Nothing marked for revision in this subtopic.</li>'}</ul></section>`;
@@ -481,9 +523,9 @@
         const weakSubs = new Set(state.note.subtopics.filter(s => ctx.sig && ctx.sig.subs[s.key] && ctx.sig.subs[s.key].status === 'revise').map(s => s.key));
         const cards = [];
         revisionItems().forEach(({ s, items }) => items.filter(i => i.kind !== 'para').forEach(it => {
-            const front = it.b.type === 'definition' ? `Define: <b>${esc(it.b.term)}</b>`
-                : it.b.type === 'formula' ? `Write the formula: <b>${esc(it.b.name || 'formula')}</b>`
-                : `What's the trap here? <b>${esc(plainStart(it.b.text, 7))}</b>`;
+            const front = it.b.type === 'definition' ? `Define: <b>${inline(it.b.term)}</b>`
+                : it.b.type === 'formula' ? `Write the formula: <b>${inline(it.b.name || 'formula')}</b>`
+                : `What's the trap here? <b>${inline(plainStart(it.b.text, 7))}</b>`;
             cards.push({ id: it.b.id, sub: s.name, front, back: inline(it.text), weight: weakIds.has(it.b.id) ? 0 : weakSubs.has(s.key) ? 1 : 2 });
         }));
         cards.sort((a, b) => a.weight - b.weight);
@@ -562,7 +604,7 @@
         state.annotations = [];
 
         const author = note.author ? `<b>Written by:</b> ${esc(note.author.model || note.author.kind)}` : '';
-        const level = note.reading_level === 'class10-75' ? 'Class 10 student scoring ~75% (baseline)' : 'simple language, average student';
+        const level = { 'class10-75': 'Class 10 student scoring ~75% (baseline)', 'class11-neet': 'Class 11 · CBSE and NEET' }[note.reading_level] || 'simple language, average student';
         const head = `<div class="doc-head">
                 <div class="crumb">${esc(note.chapter.subject)} · Class ${note.chapter.class} · Ch ${note.chapter.number} ${esc(note.chapter.name)}</div>
                 <h1>${esc(note.topic.number)} ${esc(note.topic.name)}</h1>
@@ -595,7 +637,7 @@
         page.innerHTML = `${head}
             ${renderReviewSummary()}
             ${renderMap(ctx)}
-            <section class="sec" id="sec-intro" data-sec="intro" style="margin-top:34px">${intro}</section>
+            <section class="sec" id="sec-intro" data-sec="intro" style="margin-top:34px">${note.intro_title ? `<div class="sec-head"><span class="num">◆</span><h2 class="sec-title">${inline(note.intro_title)}</h2></div>` : ''}${intro}</section>
             ${secs}
             <section class="sec recap" id="sec-recap" data-sec="recap">
                 <div class="sec-head"><span class="num">★</span><h2 class="sec-title">30-second recap</h2></div>
@@ -632,6 +674,7 @@
         renderMath($('#nb-toc'));
         wireAreaFigure(page);
         watchSections(page);
+        initDock(page);
         const annotate = () => {
             if (!window.RoughNotation) return;
             document.body.classList.add('rn-on');
@@ -729,7 +772,8 @@
         document.addEventListener('mouseover', e => { const p = partOf(e.target); if (p && !state.pinned) light(p.dataset.figpart, true); });
         document.addEventListener('mouseout', e => {
             const p = partOf(e.target);
-            if (p && !state.pinned && !(e.relatedTarget && p.contains(e.relatedTarget))) light(p.dataset.figpart, false);
+            const intoPeek = e.relatedTarget && peek.el && peek.el.contains(e.relatedTarget);   // keep the part lit while moving into the preview
+            if (p && !state.pinned && !intoPeek && !(e.relatedTarget && p.contains(e.relatedTarget))) light(p.dataset.figpart, false);
         });
         document.addEventListener('focusin', e => { const p = partOf(e.target); if (p && !state.pinned) light(p.dataset.figpart, true); });
         document.addEventListener('focusout', e => { const p = partOf(e.target); if (p && !state.pinned) light(p.dataset.figpart, false); });
@@ -740,19 +784,334 @@
             clearLit();
             if (state.pinned === fp) { state.pinned = null; return; }
             state.pinned = fp;
-            light(fp, true);
+            // a linked word never scrolls the reader away: if its figure is off screen, the figure dock brings it here
             if (p.classList.contains('fig-link')) {
-                const svgEl = $(`svg[data-fig="${fp.split(':')[0]}"]`);
-                if (svgEl) {
-                    const r = svgEl.getBoundingClientRect();
-                    if (r.top < 80 || r.bottom > window.innerHeight) svgEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                const fig = figureOf(fp.split(':')[0]);
+                hidePeek(true);   // the click pins the figure beside the text (split view / sheet)
+                if (fig && !dock.visible.has(fig)) {
+                    dock.anchor = p;  // the clicked word keeps its place on screen while the column narrows
+                    dockShow(fig, { expand: true, user: true });
                 }
+                keepInView(p);
             }
+            light(fp, true);
         });
         document.addEventListener('keydown', e => {
             const p = partOf(e.target);
             if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); p.click(); }
         });
+    }
+
+    /* ---------- figure dock ----------
+       A figure keeps its place in the notes. While the reader is on a block that links to a figure that is off screen,
+       a copy of the figure appears in the dock: a panel at the bottom right on wide screens, a pill that opens a bottom
+       sheet on phones. Words and parts light each other in both copies (the copy keeps the figure's part ids).
+       Tapping a linked word opens the dock instead of scrolling the page away. */
+    const dock = { el: null, fig: null, visible: new Set(), inBand: new Set(), closed: new Set(), user: false, observers: [] };
+    const PHONE = window.matchMedia('(max-width: 720px)');
+
+    function figureOf(figId) {
+        const svg = $(`#nb-page svg[data-fig="${(window.CSS && CSS.escape) ? CSS.escape(figId) : figId}"]`);
+        return svg ? svg.closest('figure.figure') : null;
+    }
+    function figuresLinkedFrom(el) {
+        const out = [];
+        $$('.fig-link', el).forEach(l => {
+            if (!l.getClientRects().length) return;   // inside a collapsed detail
+            const f = figureOf(l.dataset.figpart.split(':')[0]);
+            if (f && !out.includes(f) && !el.contains(f)) out.push(f);
+        });
+        return out;
+    }
+    function ensureDock() {
+        if (dock.el) return dock.el;
+        const el = document.createElement('aside');
+        el.className = 'fig-dock';
+        el.hidden = true;
+        el.setAttribute('aria-label', 'Figure for the text you are reading');
+        el.innerHTML = `<div class="fd-head">
+                <button type="button" class="fd-toggle" aria-expanded="true"><i class="fa-solid fa-image" aria-hidden="true"></i><span class="fd-title"></span><i class="fa-solid fa-chevron-down fd-chev" aria-hidden="true"></i></button>
+                <button type="button" class="fd-go" title="Go to the figure in the notes" aria-label="Go to the figure in the notes"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+                <button type="button" class="fd-close" title="Hide" aria-label="Hide figure"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div><div class="fd-body"></div>`;
+        el.querySelector('.fd-toggle').addEventListener('click', () => {
+            const open = el.classList.contains('collapsed');
+            if (open) dock.user = true;
+            setDockOpen(open);
+        });
+        el.querySelector('.fd-close').addEventListener('click', () => { if (dock.fig) dock.closed.add(dock.fig); dockHide(); });
+        el.querySelector('.fd-go').addEventListener('click', () => { if (dock.fig) { const f = dock.fig; dockHide(); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+        document.body.appendChild(el);
+        dock.el = el;
+        return el;
+    }
+    function setDockOpen(open) {
+        dock.el.classList.toggle('collapsed', !open);
+        dock.el.querySelector('.fd-toggle').setAttribute('aria-expanded', String(open));
+        placeDock();
+    }
+
+    /* The dock never covers what is being read. It takes one of four placements:
+         gutter  wide screen with free space beside the page: the panel sits in that space; nothing moves
+         side    open, but no free space: the page column narrows to leave room for the panel (like a split view)
+         tab     collapsed, no free space: a slim vertical tab on the right edge, outside the text
+         sheet   phone: a pill or a bottom sheet; the page gets bottom padding of the same height, so text can always
+                 scroll above it
+       Whenever the layout changes, the line being read keeps its place on screen. */
+    const DOCK_W = 400;
+    function readingAnchor() {
+        // a click anchors on the clicked word itself; otherwise on the first block in the reading zone
+        if (dock.anchor && dock.anchor.isConnected) return { el: dock.anchor, top: dock.anchor.getBoundingClientRect().top };
+        const rows = $$('#nb-page .row, #nb-page .sec-head');
+        const top = Math.max(70, window.innerHeight * 0.22);
+        const r = rows.find(el => el.getBoundingClientRect().bottom > top);
+        return r ? { el: r, top: r.getBoundingClientRect().top } : null;
+    }
+    function placeDock() {
+        const el = dock.el;
+        if (!el) return;
+        const shown = !el.hidden;
+        const open = shown && !el.classList.contains('collapsed');
+        const anchor = readingAnchor();
+        const body = document.body;
+        let mode = null;
+        // phones and tablets: a side panel would squeeze the text too much, so the dock is a bottom sheet
+        if (shown && window.innerWidth < 1000) mode = 'sheet';
+        else if (shown) {
+            // free space beside the page, measured without any space reserved for the dock
+            const was = body.classList.contains('dock-side');
+            body.classList.remove('dock-side');
+            const page = $('#nb-page');
+            const gutter = page ? window.innerWidth - page.getBoundingClientRect().right : 0;
+            if (was) body.classList.add('dock-side');
+            mode = gutter >= DOCK_W + 28 ? 'gutter' : open ? 'side' : 'tab';
+        }
+        ['gutter', 'side', 'tab', 'sheet'].forEach(m => el.classList.toggle(`at-${m}`, mode === m));
+        body.classList.toggle('dock-side', mode === 'side');
+        body.classList.toggle('dock-sheet', mode === 'sheet');
+        document.documentElement.style.setProperty('--dock-w', `${DOCK_W}px`);
+        if (mode === 'sheet') document.documentElement.style.setProperty('--dock-h', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+        // keep the reading line where it was (the column width or the bottom padding may just have changed)
+        if (anchor && anchor.el.isConnected) {
+            const moved = anchor.el.getBoundingClientRect().top - anchor.top;
+            if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
+        }
+        dock.anchor = null;
+        scheduleLayout();
+    }
+    /* ---------- figure peek (hover) ----------
+       Hovering (or keyboard-focusing) a linked word whose figure is off screen shows a floating preview. It is placed
+       so that it never covers the word or the words after it: in the free space beside the text if there is any,
+       otherwise above the line (over text already read), and below it only when there is no room above.
+       It closes when the pointer leaves the word and the preview; "pin" opens the split view, "minimise" leaves the tab.
+       A click on the word opens the split view directly (wireLinks). Touch screens have no hover: a tap opens the sheet. */
+    const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const peek = { el: null, fig: null, link: null, showT: 0, hideT: 0 };
+    function ensurePeek() {
+        if (peek.el) return peek.el;
+        const el = document.createElement('div');
+        el.className = 'fig-peek';
+        el.hidden = true;
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-label', 'Figure preview');
+        el.innerHTML = `<div class="fp-head"><i class="fa-solid fa-image" aria-hidden="true"></i><span class="fp-title"></span>
+                <button type="button" class="fp-pin" title="Open beside the text" aria-label="Open the figure beside the text"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
+                <button type="button" class="fp-min" title="Minimise" aria-label="Minimise the figure"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+            </div><div class="fp-body"></div>`;
+        el.addEventListener('mouseenter', () => clearTimeout(peek.hideT));
+        el.addEventListener('mouseleave', () => schedulePeekHide());
+        el.querySelector('.fp-pin').addEventListener('click', e => {
+            e.stopPropagation();
+            const fig = peek.fig;
+            hidePeek(true);
+            if (fig) dockShow(fig, { expand: true, user: true });
+        });
+        el.querySelector('.fp-min').addEventListener('click', e => {
+            e.stopPropagation();
+            const fig = peek.fig;
+            hidePeek(true);
+            if (fig) dockShow(fig, { user: true });   // stays as the tab / pill
+        });
+        document.body.appendChild(el);
+        peek.el = el;
+        return el;
+    }
+    function showPeek(link) {
+        const fig = figureOf(link.dataset.figpart.split(':')[0]);
+        // nothing to preview when the figure is on screen, or already open beside the text
+        if (!fig || dock.visible.has(fig) || (dock.fig === fig && dock.el && !dock.el.hidden && !dock.el.classList.contains('collapsed'))) return;
+        const el = ensurePeek();
+        if (peek.fig !== fig) {
+            const body = el.querySelector('.fp-body');
+            body.innerHTML = '';
+            body.appendChild(cloneFigure(fig, 'peek'));
+            const cap = fig.querySelector('figcaption');
+            el.querySelector('.fp-title').textContent = (cap ? cap.textContent : 'Figure').replace(/\s+/g, ' ').trim();
+            peek.fig = fig;
+        }
+        peek.link = link;
+        el.hidden = false;
+        placePeek(link);
+        light(link.dataset.figpart, true);
+        requestAnimationFrame(() => el.classList.add('on'));
+    }
+    function placePeek(link) {
+        const el = peek.el, gap = 10, vw = window.innerWidth, vh = window.innerHeight;
+        const w = Math.min(380, vw - 24);
+        el.style.width = `${w}px`;
+        const h = Math.min(el.getBoundingClientRect().height, vh - 24);
+        const rects = Array.from(link.getClientRects());
+        const word = rects[rects.length - 1] || link.getBoundingClientRect();
+        const line = { top: Math.min(...rects.map(r => r.top)), bottom: Math.max(...rects.map(r => r.bottom)) };
+        const block = link.closest('p, li, td, th, .def, .formula, .trap, .tipbox, .hook') || link.parentElement;
+        const col = (link.closest('.main') || block).getBoundingClientRect();
+        const clampY = y => Math.max(12, Math.min(y, vh - h - 12));
+        const clampX = x => Math.max(12, Math.min(x, vw - w - 12));
+        let left, top;
+        if (vw - col.right >= w + 2 * gap) {               // 1. free space right of the text column
+            left = col.right + gap; top = clampY(word.top + word.height / 2 - h / 2);
+        } else if (col.left >= w + 2 * gap) {              // 2. free space left of it
+            left = col.left - gap - w; top = clampY(word.top + word.height / 2 - h / 2);
+        } else if (line.top - gap - h >= 12) {             // 3. above the line: covers only text already read
+            left = clampX(word.left + word.width / 2 - w / 2); top = line.top - gap - h;
+        } else {                                           // 4. below the line, the last resort
+            left = clampX(word.left + word.width / 2 - w / 2); top = Math.min(line.bottom + gap, vh - h - 12);
+        }
+        el.style.left = `${Math.round(left)}px`;
+        el.style.top = `${Math.round(top)}px`;
+    }
+    function schedulePeekHide() {
+        clearTimeout(peek.hideT);
+        peek.hideT = setTimeout(() => hidePeek(), 320);
+    }
+    function hidePeek(now) {
+        clearTimeout(peek.showT);
+        clearTimeout(peek.hideT);
+        if (!peek.el || peek.el.hidden) return;
+        if (peek.link && !state.pinned) light(peek.link.dataset.figpart, false);
+        peek.el.classList.remove('on');
+        peek.el.hidden = true;
+        peek.link = null;
+        if (now) peek.fig = null;
+    }
+    function wirePeek() {
+        const linkOf = t => t && t.closest && t.closest('.fig-link');
+        document.addEventListener('mouseover', e => {
+            if (!HOVER.matches) return;
+            const l = linkOf(e.target);
+            if (!l) return;
+            clearTimeout(peek.hideT);
+            if (peek.link === l) return;
+            clearTimeout(peek.showT);
+            peek.showT = setTimeout(() => showPeek(l), peek.el && !peek.el.hidden ? 0 : 220);
+        });
+        document.addEventListener('mouseout', e => {
+            const l = linkOf(e.target);
+            if (!l || (e.relatedTarget && (l.contains(e.relatedTarget) || (peek.el && peek.el.contains(e.relatedTarget))))) return;
+            clearTimeout(peek.showT);
+            schedulePeekHide();
+        });
+        document.addEventListener('focusin', e => { const l = linkOf(e.target); if (l && e.target.matches(':focus-visible')) showPeek(l); });
+        document.addEventListener('focusout', e => { if (linkOf(e.target)) schedulePeekHide(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePeek(true); });
+        window.addEventListener('scroll', () => { if (peek.el && !peek.el.hidden) hidePeek(); }, { passive: true });
+    }
+
+    // after a tap: if the tapped word is now under the bottom sheet, scroll it just above
+    function keepInView(target) {
+        if (!dock.el || dock.el.hidden || !document.body.classList.contains('dock-sheet')) return;
+        const limit = window.innerHeight - dock.el.getBoundingClientRect().height - 20;
+        const r = target.getBoundingClientRect();
+        if (r.bottom > limit) window.scrollBy({ top: r.bottom - limit + 8, behavior: 'smooth' });
+    }
+    // copy a figure for the dock or the peek: same part ids (so lighting works in all copies), unique SVG ids
+    function cloneFigure(fig, suffix = 'dock') {
+        const c = fig.cloneNode(true);
+        c.querySelectorAll('.lit, .lit-path, .has-lit').forEach(n => n.classList.remove('lit', 'lit-path', 'has-lit'));
+        c.querySelectorAll('.fig-area-ctl, .fig-controls').forEach(n => n.remove());
+        const ids = {};
+        c.querySelectorAll('[id]').forEach(n => { ids[n.id] = `${n.id}--${suffix}`; n.id = ids[n.id]; });
+        c.querySelectorAll('*').forEach(n => Array.from(n.attributes).forEach(a => {
+            if (a.value.includes('url(#')) a.value = a.value.replace(/url\(#([^)]+)\)/g, (m, id) => (ids[id] ? `url(#${ids[id]})` : m));
+        }));
+        c.removeAttribute('id');
+        c.classList.add('fd-figure');
+        return c;
+    }
+    function dockShow(fig, { expand = false, user = false } = {}) {
+        const el = ensureDock();
+        if (user) { dock.closed.delete(fig); dock.user = true; }
+        if (dock.fig !== fig) {
+            const body = el.querySelector('.fd-body');
+            body.innerHTML = '';
+            body.appendChild(cloneFigure(fig));
+            const cap = fig.querySelector('figcaption');
+            el.querySelector('.fd-title').textContent = (cap ? cap.textContent : 'Figure').replace(/\s+/g, ' ').trim();
+            dock.fig = fig;
+        }
+        // Shown while scrolling: only the small tab / pill, so the page never re-flows on its own. Once the reader has
+        // opened it (a click on a word, the tab or the pin), it stays open and follows the reading to the next figure.
+        const open = expand || (!el.hidden && !el.classList.contains('collapsed'));
+        const wasHidden = el.hidden;
+        el.hidden = false;
+        setDockOpen(open);   // also places it
+        if (wasHidden) requestAnimationFrame(() => el.classList.add('on'));
+    }
+    function dockHide() {
+        if (!dock.el) return;
+        dock.el.classList.remove('on');
+        dock.el.hidden = true;
+        dock.fig = null;
+        dock.user = false;
+        placeDock();   // give the page its full width / height back, keeping the reading line in place
+    }
+    // which figure belongs to what is being read: the first block in the reading band that links to a figure off screen
+    function updateDock() {
+        if (state.mode !== 'notes') return dockHide();
+        const rows = [...dock.inBand].filter(r => r.isConnected && !r.hidden)
+            .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+        let want = null;
+        for (const r of rows) {
+            const figs = figuresLinkedFrom(r);
+            if (figs.length) { want = figs[0]; break; }
+        }
+        if (dock.user && dock.fig && !dock.visible.has(dock.fig) && (!want || want === dock.fig)) return;   // opened by a tap: keep it
+        if (!want || dock.visible.has(want) || dock.closed.has(want)) {
+            if (!dock.user || (dock.fig && dock.visible.has(dock.fig))) dockHide();
+            return;
+        }
+        if (want !== dock.fig) dock.user = false;
+        dockShow(want);
+    }
+    function initDock(page) {
+        hidePeek(true);
+        dockHide();
+        dock.visible.clear();
+        dock.inBand.clear();
+        dock.closed.clear();
+        if (state.mode !== 'notes') return;
+        const figs = $$('figure.figure', page);
+        if (!figs.length) return;
+        const figIo = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.intersectionRatio >= 0.35) dock.visible.add(e.target); else dock.visible.delete(e.target); });
+            updateDock();
+        }, { threshold: [0, 0.35, 0.7] });
+        figs.forEach(f => figIo.observe(f));
+        // the reading band: the upper-middle of the screen, where the eye is while reading (above a phone's bottom sheet)
+        const bandIo = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) dock.inBand.add(e.target); else dock.inBand.delete(e.target); });
+            updateDock();
+        }, { rootMargin: '-22% 0px -52% 0px' });
+        $$('.row', page).forEach(r => { if ($('.fig-link', r)) bandIo.observe(r); });
+        // the placement depends on the window: re-place on resize or rotation
+        let t = 0;
+        const onResize = () => { clearTimeout(t); t = setTimeout(placeDock, 120); };
+        window.addEventListener('resize', onResize);
+        PHONE.addEventListener('change', onResize);
+        state.annotations.push({ remove: () => {
+            figIo.disconnect(); bandIo.disconnect(); dockHide();
+            window.removeEventListener('resize', onResize); PHONE.removeEventListener('change', onResize);
+        } });
     }
 
     /* ---------- practice interactions (localStorage only) ---------- */
@@ -1003,6 +1362,7 @@
         wireControls();
         initAsOf();
         wireLinks();
+        wirePeek();
         wirePractice();
         window.addEventListener('resize', scheduleLayout);
         renderTopicBar();
@@ -1015,8 +1375,9 @@
        ========================================================================== */
     async function loadChapter(chapterId, wantTopic) {
         // published notes come from the database (backend /api/notes); the JSON files are the fallback when the page
-        // is hosted without the backend or the chapter is not in the database yet
-        const bases = [`/api/notes/chapters/${encodeURIComponent(chapterId)}/`, `data/chapters/${encodeURIComponent(chapterId)}/`];
+        // is hosted without the backend or the chapter is not in the database yet. ?src=files previews local drafts.
+        const bases = [`/api/notes/chapters/${encodeURIComponent(chapterId)}/`, `data/chapters/${encodeURIComponent(chapterId)}/`]
+            .slice(new URLSearchParams(location.search).get('src') === 'files' ? 1 : 0);
         let base = null;
         for (const b of bases) {
             try { state.manifest = await loadJSON(`${b}manifest.json`); base = b; break; } catch (e) { /* try the next source */ }

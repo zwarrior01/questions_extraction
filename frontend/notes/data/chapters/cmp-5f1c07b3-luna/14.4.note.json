@@ -1,0 +1,383 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "5f1c07b3-14.4",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Human Physiology Class 11, Chapter 14 (14: Breathing And Exchange Of Gases), Section 14.4",
+ "chapter": {
+  "id": "cmp-5f1c07b3-luna",
+  "number": 14,
+  "name": "Breathing And Exchange Of Gases",
+  "subject": "Biology",
+  "class": 11
+ },
+ "topic": {
+  "id": "f74f5349-5ed6-4054-8f53-40e927273e05",
+  "number": "14.4",
+  "name": "Transport of Gases"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6-luna",
+  "mode": "realtime",
+  "spec": "v2",
+  "settings": {
+   "reasoning_effort": "low",
+   "max_completion_tokens": 32000
+  }
+ },
+ "concepts": {
+  "transport-of-oxygen-carriage": {
+   "label": "How oxygen is carried",
+   "block": "oxy-carriage",
+   "tip": "About 97% of $O_2$ is carried by RBCs; the remaining 3% is dissolved in plasma."
+  },
+  "transport-of-oxygen-dissociation": {
+   "label": "Oxygen dissociation curve and tissue delivery",
+   "block": "oxy-curve",
+   "tip": "High $pO_2$ favours loading in alveoli; low $pO_2$ favours unloading in tissues."
+  },
+  "transport-of-carbon-dioxide-carriage": {
+   "label": "Forms of carbon dioxide transport",
+   "block": "co2-carriage",
+   "tip": "$CO_2$ travels mainly as bicarbonate; smaller amounts are carried by RBCs and dissolved in plasma."
+  },
+  "transport-of-carbon-dioxide-conversion": {
+   "label": "Bicarbonate formation and release",
+   "block": "co2-reaction",
+   "tip": "The reaction forms bicarbonate in tissues and reverses in alveoli."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "transport-of-oxygen",
+   "id": "76651697-5998-459d-93ca-a33891e5d3e2",
+   "name": "Transport of Oxygen",
+   "blocks": [
+    {
+     "id": "oxy-carriage",
+     "type": "para",
+     "level": "core",
+     "text": "Blood is the medium of transport for $O_2$ and $CO_2$. About 97% of $O_2$ is transported by red blood cells (RBCs); the remaining 3% is carried dissolved in plasma.",
+     "quick": "About 97% of $O_2$ is carried by RBCs and 3% dissolved in plasma.",
+     "concepts": [
+      "transport-of-oxygen-carriage"
+     ]
+    },
+    {
+     "id": "oxy-hb",
+     "type": "definition",
+     "level": "core",
+     "term": "Haemoglobin",
+     "text": "Haemoglobin is a red-coloured, iron-containing pigment present in RBCs. $O_2$ binds to haemoglobin reversibly to form **oxyhaemoglobin**. Each haemoglobin molecule can carry a maximum of four molecules of $O_2$.",
+     "quick": "Haemoglobin binds $O_2$ reversibly; one molecule carries up to four $O_2$ molecules."
+    },
+    {
+     "id": "oxy-factors",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Factors affecting oxygen binding to haemoglobin",
+     "items": [
+      "**Partial pressure of oxygen** is the primary factor related to oxygen binding.",
+      "**Partial pressure of carbon dioxide**, **hydrogen ion concentration** and **temperature** can also interfere with oxygen binding."
+     ],
+     "concepts": [
+      "transport-of-oxygen-dissociation"
+     ]
+    },
+    {
+     "id": "oxy-curve",
+     "type": "para",
+     "level": "core",
+     "text": "When percentage saturation of haemoglobin with $O_2$ is plotted against $pO_2$, the resulting sigmoid curve is called the **oxygen dissociation curve**. It is useful for studying how factors such as $pCO_2$ and $H^+$ concentration affect oxygen binding to haemoglobin.",
+     "quick": "The oxygen dissociation curve is a sigmoid plot of haemoglobin $O_2$ saturation against $pO_2$.",
+     "concepts": [
+      "transport-of-oxygen-dissociation"
+     ]
+    },
+    {
+     "id": "oxy-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "bio11-14-fig-14-5",
+     "tool": "graph",
+     "params": {
+      "x": {
+       "label": "Partial pressure of oxygen ($\\text{mm Hg}$)",
+       "min": 0,
+       "max": 110,
+       "ticks": 20
+      },
+      "y": {
+       "label": "% saturation of haemoglobin with $O_2$",
+       "min": 0,
+       "max": 100,
+       "ticks": 20
+      },
+      "grid": true,
+      "items": [
+       {
+        "id": "curve",
+        "type": "curve",
+        "fn": "100*x^2.7/(x^2.7+26.8^2.7)",
+        "color": "a"
+       },
+       {
+        "id": "tissues",
+        "type": "point",
+        "at": [
+         40,
+         74.7
+        ],
+        "color": "v",
+        "label": "tissues"
+       },
+       {
+        "id": "alveoli",
+        "type": "point",
+        "at": [
+         104,
+         97.5
+        ],
+        "color": "a",
+        "label": "alveoli"
+       }
+      ]
+     },
+     "caption": "Figure 14.5. Oxygen dissociation curve: haemoglobin saturation rises sigmoidally with $pO_2$. High $pO_2$ in alveoli favours loading; low $pO_2$ in tissues favours unloading."
+    },
+    {
+     "id": "oxy-sites",
+     "type": "table",
+     "level": "core",
+     "title": "Conditions affecting oxygen binding at the two sites",
+     "columns": [
+      "Site",
+      "Conditions",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "Alveoli",
+       "High $pO_2$, low $pCO_2$, lower $H^+$ concentration and lower temperature",
+       "Conditions favour formation of oxyhaemoglobin"
+      ],
+      [
+       "Tissues",
+       "Low $pO_2$, high $pCO_2$, high $H^+$ concentration and higher temperature",
+       "Conditions favour dissociation of oxygen from oxyhaemoglobin"
+      ]
+     ],
+     "caption": "Oxygen binds to haemoglobin at the lung surface and dissociates from it in the tissues.",
+     "quick": "Alveoli favour oxyhaemoglobin formation; tissue conditions favour oxygen dissociation.",
+     "concepts": [
+      "transport-of-oxygen-dissociation"
+     ]
+    },
+    {
+     "id": "oxy-delivery",
+     "type": "para",
+     "level": "core",
+     "text": "Every 100 ml of oxygenated blood can deliver around 5 ml of $O_2$ to the {{bio11-14-fig-14-5.tissues|tissues}} under normal physiological conditions.",
+     "quick": "100 ml of oxygenated blood delivers around 5 ml of $O_2$ to tissues.",
+     "concepts": [
+      "transport-of-oxygen-dissociation"
+     ]
+    },
+    {
+     "id": "oxy-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "oxy-check-q1",
+       "q": "Which set of conditions favours formation of oxyhaemoglobin?",
+       "options": [
+        "Low $pO_2$, high $pCO_2$, high $H^+$ concentration and higher temperature",
+        "High $pO_2$, low $pCO_2$, lower $H^+$ concentration and lower temperature",
+        "High $pCO_2$, low $pO_2$ and lower temperature",
+        "Low $pO_2$, low $pCO_2$, high $H^+$ concentration and higher temperature"
+       ],
+       "answer": 1,
+       "why": "The alveoli have high $pO_2$, low $pCO_2$, lower $H^+$ concentration and lower temperature, favouring oxyhaemoglobin formation."
+      },
+      {
+       "id": "oxy-check-q2",
+       "q": "How much $O_2$ can 100 ml of oxygenated blood deliver to tissues under normal physiological conditions?",
+       "options": [
+        "Around 3 ml",
+        "Around 4 ml",
+        "Around 5 ml",
+        "Around 20 ml"
+       ],
+       "answer": 2,
+       "why": "Every 100 ml of oxygenated blood can deliver around 5 ml of $O_2$ to tissues."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how conditions in alveoli and tissues affect oxygen binding to haemoglobin.",
+      "key_points": [
+       "In alveoli, high $pO_2$, low $pCO_2$, lower $H^+$ concentration and lower temperature favour oxyhaemoglobin formation.",
+       "In tissues, low $pO_2$, high $pCO_2$, high $H^+$ concentration and higher temperature favour oxygen dissociation.",
+       "Thus, oxygen binds to haemoglobin at the lung surface and dissociates at the tissues."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "transport-of-carbon-dioxide",
+   "id": "371ec937-3415-4fdc-b069-052faaba4245",
+   "name": "Transport of Carbon dioxide",
+   "blocks": [
+    {
+     "id": "co2-carriage",
+     "type": "table",
+     "level": "core",
+     "title": "Forms of carbon dioxide transport",
+     "columns": [
+      "Form of transport",
+      "Approximate proportion"
+     ],
+     "rows": [
+      [
+       "Carried by RBCs as **carbamino-haemoglobin**",
+       "20–25%"
+      ],
+      [
+       "Carried as **bicarbonate**",
+       "70%"
+      ],
+      [
+       "Dissolved in plasma",
+       "7%"
+      ]
+     ],
+     "quick": "$CO_2$: 20–25% as carbamino-haemoglobin, 70% as bicarbonate and 7% dissolved in plasma.",
+     "concepts": [
+      "transport-of-carbon-dioxide-carriage"
+     ]
+    },
+    {
+     "id": "co2-binding",
+     "type": "para",
+     "level": "core",
+     "text": "$CO_2$ binds to haemoglobin as **carbamino-haemoglobin**. This binding is related to $pCO_2$; $pO_2$ is a major factor that can affect it. In tissues, where $pCO_2$ is high and $pO_2$ is low, more $CO_2$ binds to haemoglobin. In alveoli, where $pCO_2$ is low and $pO_2$ is high, $CO_2$ dissociates from carbamino-haemoglobin and is delivered to the alveoli.",
+     "quick": "High $pCO_2$ and low $pO_2$ favour $CO_2$ binding in tissues; alveolar conditions favour its release.",
+     "concepts": [
+      "transport-of-carbon-dioxide-carriage"
+     ]
+    },
+    {
+     "id": "co2-enzyme",
+     "type": "para",
+     "level": "core",
+     "text": "RBCs contain a very high concentration of the enzyme **carbonic anhydrase**; minute quantities are also present in plasma. This enzyme facilitates the following reaction in both directions:",
+     "concepts": [
+      "transport-of-carbon-dioxide-conversion"
+     ]
+    },
+    {
+     "id": "co2-reaction",
+     "type": "derivation",
+     "level": "core",
+     "title": "Carbon dioxide conversion",
+     "steps": [
+      {
+       "latex": "\\mathrm{CO_2 + H_2O}",
+       "why": "Carbon dioxide combines with water."
+      },
+      {
+       "latex": "\\mathrm{H_2CO_3}",
+       "why": "Carbonic anhydrase facilitates formation of carbonic acid."
+      },
+      {
+       "latex": "\\mathrm{HCO_3^- + H^+}",
+       "why": "Carbonic acid dissociates into bicarbonate and hydrogen ions."
+      }
+     ],
+     "result": "\\mathrm{CO_2 + H_2O \\rightleftharpoons H_2CO_3 \\rightleftharpoons HCO_3^- + H^+}",
+     "quick": "In tissues, $CO_2$ forms $HCO_3^-$ and $H^+$; the reaction reverses in alveoli.",
+     "concepts": [
+      "transport-of-carbon-dioxide-conversion"
+     ]
+    },
+    {
+     "id": "co2-sites",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Carbon dioxide conversion at tissues and alveoli",
+     "items": [
+      "**At tissues**: Catabolism raises $pCO_2$. $CO_2$ diffuses into blood, including RBCs and plasma, and forms $HCO_3^-$ and $H^+$.",
+      "**At alveoli**: Low $pCO_2$ favours the reverse reaction, forming $CO_2$ and $H_2O$. The $CO_2$ transported from tissues as bicarbonate is released at the alveoli."
+     ],
+     "quick": "Tissues: $CO_2$ forms bicarbonate; alveoli: the reaction reverses and releases $CO_2$.",
+     "concepts": [
+      "transport-of-carbon-dioxide-conversion"
+     ]
+    },
+    {
+     "id": "co2-delivery",
+     "type": "para",
+     "level": "core",
+     "text": "Every 100 ml of deoxygenated blood delivers approximately 4 ml of $CO_2$ to the alveoli.",
+     "quick": "100 ml of deoxygenated blood delivers approximately 4 ml of $CO_2$ to alveoli."
+    },
+    {
+     "id": "co2-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "co2-check-q1",
+       "q": "What is the main form in which carbon dioxide is transported in blood?",
+       "options": [
+        "Dissolved in plasma",
+        "As oxyhaemoglobin",
+        "As bicarbonate",
+        "As carbonic acid only"
+       ],
+       "answer": 2,
+       "why": "About 70% of carbon dioxide is transported as bicarbonate."
+      },
+      {
+       "id": "co2-check-q2",
+       "q": "Which conditions favour greater binding of carbon dioxide to haemoglobin in tissues?",
+       "options": [
+        "Low $pCO_2$ and high $pO_2$",
+        "High $pCO_2$ and low $pO_2$",
+        "Low $pCO_2$ and low $pO_2$",
+        "High $pCO_2$ and high $pO_2$"
+       ],
+       "answer": 1,
+       "why": "High $pCO_2$ and low $pO_2$ in tissues favour more binding of carbon dioxide to haemoglobin."
+      }
+     ],
+     "explain": {
+      "prompt": "Describe how carbon dioxide is transported from tissues to alveoli.",
+      "key_points": [
+       "About 20–25% is carried by RBCs as carbamino-haemoglobin, about 70% as bicarbonate and about 7% dissolved in plasma.",
+       "In tissues, high $pCO_2$ causes $CO_2$ to diffuse into blood and form bicarbonate and hydrogen ions; carbonic anhydrase facilitates the reaction.",
+       "At alveoli, low $pCO_2$ favours the reverse reaction, forming $CO_2$ and water.",
+       "Carbon dioxide transported from tissues as bicarbonate is released at alveoli; 100 ml of deoxygenated blood delivers approximately 4 ml of $CO_2$."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Blood transports both $O_2$ and $CO_2$.",
+  "About 97% of $O_2$ is carried by RBCs; 3% is dissolved in plasma.",
+  "Haemoglobin binds $O_2$ reversibly; each molecule can carry up to four molecules of $O_2$.",
+  "High $pO_2$ and alveolar conditions favour oxyhaemoglobin formation; tissue conditions favour oxygen dissociation.",
+  "About 20–25% of $CO_2$ is carried as carbamino-haemoglobin, 70% as bicarbonate and 7% dissolved in plasma.",
+  "Carbonic anhydrase in RBCs facilitates the reversible conversion of $CO_2$ and water to bicarbonate and hydrogen ions.",
+  "Every 100 ml of oxygenated blood delivers around 5 ml of $O_2$ to tissues; every 100 ml of deoxygenated blood delivers approximately 4 ml of $CO_2$ to alveoli."
+ ]
+}

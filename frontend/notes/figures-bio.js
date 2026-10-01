@@ -21,7 +21,7 @@
     'use strict';
     const F = root.QXFigures || (typeof module !== 'undefined' && typeof require === 'function' ? require('./figures.js') : null);
     if (!F || !F.register) throw new Error('figures-bio.js needs figures.js loaded first');
-    const { esc, num, checkParams, defs } = F.kit;
+    const { esc, num, checkParams, defs, texToSvg } = F.kit;
 
     // tissue colours: CSS tokens (notes.css defines light and dark values), with fallbacks for pages without it
     const C = {
@@ -31,6 +31,11 @@
         cell: 'var(--bio-cell, #F3E8A2)', basement: 'var(--bio-basement, #FBF6DE)', nucleus: 'var(--bio-nucleus, #8B5A9C)',
         muscle: 'var(--bio-muscle, #B8404C)', rbc: 'var(--bio-rbc, #D9435F)', rbc2: 'var(--bio-rbc-2, #F08A9C)',
         plasma: 'var(--bio-plasma, #FCE3E3)',
+        // microbes, protists, fungi, viruses (figures-bio-diversity.js)
+        bact: 'var(--bio-bact, #D9B25C)', cyto: 'var(--bio-cyto, #CFE6B8)', chloro: 'var(--bio-chloro, #5E9E3C)',
+        sheath: 'var(--bio-sheath, #CFE9F7)', hypha: 'var(--bio-hypha, #EFE2C4)', cap: 'var(--bio-cap, #C8623B)',
+        gill: 'var(--bio-gill, #EDC3A5)', capsid: 'var(--bio-capsid, #A6CE63)', phage: 'var(--bio-phage, #B8A3DC)',
+        slime: 'var(--bio-slime, #C8703E)', theca: 'var(--bio-theca, #D8B77C)', spot: 'var(--bio-spot, #D63A2F)',
         label: 'var(--ink, #22357A)', leader: 'var(--pencil, #6B6F7A)', hl: 'var(--amber, #A86A12)', paper: 'var(--paper, #FCFAF4)'
     };
     const COL = { ink: 'var(--ink)', v: 'var(--fig-v)', a: 'var(--fig-a)', amber: 'var(--amber)', green: 'var(--green)', pencil: 'var(--pencil)' };
@@ -46,12 +51,16 @@
         return `<text x="${num(x, 1)}" y="${num(y0, 1)}" font-size="${size}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.label}">`
             + lines.map((l, i) => `<tspan x="${num(x, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${sub(l, size)}</tspan>`).join('') + '</text>';
     }
-    // "_2" → a subscript moved by an explicit dy (baseline-shift drops too far in handwriting fonts and leaves a gap)
+    // "_2" → a subscript moved by an explicit dy (baseline-shift drops too far in handwriting fonts and leaves a gap);
+    // "*Nostoc*" → italic (scientific names); $...$ → LaTeX
     function sub(s, size) {
         const d = num(size * 0.28, 1);
-        return String(s).split(/_(\w+)/).map((part, k) => k % 2
+        const subs = t => String(t).split(/_(\w+)/).map((part, k) => k % 2
             ? `<tspan dy="${d}" font-size="${num(size * 0.7, 1)}">${esc(part)}</tspan>`
             : (k ? `<tspan dy="-${d}">${esc(part)}</tspan>` : esc(part))).join('');
+        const plain = t => String(t).split(/\*([^*]+)\*/).map((part, k) => k % 2 ? `<tspan font-style="italic">${subs(part)}</tspan>` : subs(part)).join('');
+        // $...$ is LaTeX (same renderer as the core figure labels)
+        return String(s).split(/(\$[^$]+\$)/).map((part, k) => k % 2 ? texToSvg(part.slice(1, -1)).svg : plain(part)).join('');
     }
     const arrow = (id, a, b, c = 'ink', w = 2) =>
         `<line x1="${num(a[0], 1)}" y1="${num(a[1], 1)}" x2="${num(b[0], 1)}" y2="${num(b[1], 1)}" style="stroke:${COL[c]}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#${id}-${c})"/>`;
@@ -283,15 +292,17 @@
         }
     };
 
+    const baseDesc = () => 'the drawing: ' + Object.entries(BASES).map(([k, b]) => `${k} (${b.title}; parts: ${Object.keys(b.parts).join(', ')}${(b.extras || []).length ? `; extras: ${b.extras.join(', ')}` : ''})`).join('; ');
     F.register('anatomy', {
         title: 'Labelled anatomy diagram (organ systems)',
         use_when: 'Any "draw a labelled diagram of …" organ system. Pick the base drawing, which parts to label, and optionally highlight parts or number the labels for an identify-the-part question.',
         subjects: ['Biology'],
         params: {
-            base: { type: 'string', required: true, enum: Object.keys(BASES), desc: 'the drawing: ' + Object.entries(BASES).map(([k, b]) => `${k} (${b.title}; parts: ${Object.keys(b.parts).join(', ')})`).join('; ') },
+            base: { type: 'string', required: true, enum: Object.keys(BASES), desc: baseDesc() },
             labels: { type: 'array', desc: 'part ids to label, default the textbook set; [] for no labels' },
             highlight: { type: 'array', desc: 'part ids to emphasise (bold amber label and a ring on the part)' },
             rename: { type: 'object', desc: 'label text per part id, e.g. {"ribs": "Ribs"}; "\\n" breaks a line' },
+            extras: { type: 'array', desc: 'optional parts a base can add to its drawing (listed per base as "extras")' },
             label_mode: { type: 'string', enum: LABEL_MODES, desc: '"text" (default), "numbers" (identify-the-part question) or "blank" (boxes to fill in)' }
         },
         parts: 'the base drawing\'s part ids',
@@ -302,12 +313,15 @@
             if (!b) return errs.length ? errs : [`base must be one of ${Object.keys(BASES).join(', ')}`];
             ['labels', 'highlight'].forEach(k => (p[k] || []).forEach(x => { if (!b.parts[x]) errs.push(`${k}: "${x}" is not a part of ${p.base} (parts: ${Object.keys(b.parts).join(', ')})`); }));
             Object.keys(p.rename || {}).forEach(x => { if (!b.parts[x]) errs.push(`rename: "${x}" is not a part of ${p.base}`); });
+            (p.extras || []).forEach(x => { if (!(b.extras || []).includes(x)) errs.push(`extras: "${x}" is not an extra of ${p.base} (extras: ${(b.extras || []).join(', ') || 'none'})`); });
             return errs;
         },
         render(p, id, label) {
-            const b = BASES[p.base], d = b.draw(id);
+            const b = BASES[p.base], d = b.draw(id, { extras: new Set(p.extras || []) });
             const want = p.labels || b.default_labels;
-            const items = want.map(k => ({ part: k, text: (p.rename && p.rename[k]) || b.parts[k][0], side: b.parts[k][1], at: d.anchors[k] }));
+            // a part that is not drawn (an extra left out) has no anchor, so it gets no label
+            const items = want.filter(k => d.anchors[k] && d.anchors[k].length)
+                .map(k => ({ part: k, text: (p.rename && p.rename[k]) || b.parts[k][0], side: b.parts[k][1], at: d.anchors[k], ly: (b.label_y || {})[k], lx: (b.label_x || {})[k] }));
             const L = leaders(items, Object.assign({ id, mode: p.label_mode, highlight: p.highlight }, b.cols));
             return figure(id, b.W, b.H, d.svg + L.svg, label || b.title, L.key);
         }
@@ -674,13 +688,25 @@
     });
 
     /* answer key of a numbered figure: [{n, part, text}] (for "identify the part" questions) */
+    // a panels figure carries one key per panel (tagged with its letter); numbering restarts in each panel
     function answerKey(tool, params, opts = {}) {
         const svgText = F.render(tool, Object.assign({}, params, { label_mode: 'numbers' }), opts);
-        const m = /data-answer-key="([^"]*)"/.exec(svgText);
-        if (!m) return [];
-        return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+        const unesc = t => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        const out = [];
+        for (const m of svgText.matchAll(/<metadata data-answer-key="([^"]*)"(?: data-panel="([^"]*)")?/g)) {
+            JSON.parse(unesc(m[1])).forEach(k => out.push(m[2] ? Object.assign({ panel: m[2] }, k) : k));
+        }
+        return out;
     }
 
-    F.bio = { bases: BASES, addBase: (name, def) => { BASES[name] = def; F.families.anatomy.params.base.enum.push(name); }, leaders, answerKey };
+    function addBase(name, def) {
+        BASES[name] = def;
+        const p = F.families.anatomy.params.base;
+        if (!p.enum.includes(name)) p.enum.push(name);
+        p.desc = baseDesc();
+    }
+    // drawing helpers for base packs in other files (figures-bio-diversity.js, …)
+    const kit = { C, COL, tx, arrow, carrow, tube, leaders, figure, bez, bezTan, qbez, qtan, unit, ang, nearest, spline, normals, offset, lengths, rad, pt, poly };
+    F.bio = { bases: BASES, addBase, leaders, answerKey, kit, LABEL_MODES };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

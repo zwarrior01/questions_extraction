@@ -19,6 +19,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 _service = None
+_anon_client = None
 
 
 class NotesStoreUnavailable(RuntimeError):
@@ -26,8 +27,20 @@ class NotesStoreUnavailable(RuntimeError):
 
 
 def _anon():
-    from backend.services.supabase_service import get_supabase_client
-    return get_supabase_client()
+    # one client for the process: creating one takes seconds, and a reused one keeps its connection open
+    global _anon_client
+    if _anon_client is None:
+        from backend.services.supabase_service import get_supabase_client
+        _anon_client = get_supabase_client()
+    return _anon_client
+
+
+def warm() -> None:
+    """Create the read client and open its connection (called in the background at startup)."""
+    try:
+        _anon().table("chapter_notes").select("id").limit(1).execute()
+    except Exception as e:
+        print(f"notes: warm-up failed ({e}); the first request will connect instead")
 
 
 def _service_client():
@@ -70,7 +83,7 @@ def save_note(chapter_id: str, section: str, title: str, content: Dict[str, Any]
 def published_manifest(chapter_id: str) -> Optional[Dict[str, Any]]:
     """The chapter manifest the notes page expects, built from published notes (+ out-of-syllabus topics)."""
     sb = _anon()
-    rows = sb.table("chapter_notes").select("section_number,title,topic_id,subtopics,verification,model,version,published_at") \
+    rows = sb.table("chapter_notes").select("section_number,title,topic_id,subtopics,jev:verification->jev,model,version,published_at") \
         .eq("chapter_id", chapter_id).eq("status", "published").execute().data or []
     if not rows:
         return None
@@ -82,11 +95,10 @@ def published_manifest(chapter_id: str) -> Optional[Dict[str, Any]]:
         subject = cat if cat and cat.lower() not in ("science", "general") else name
     topics = []
     for r in rows:
-        v = r.get("verification") or {}
         topics.append({"id": r.get("topic_id"), "number": r["section_number"], "name": r["title"], "status": "ready",
                        "file": f"{r['section_number']}.note.json", "subtopics": r.get("subtopics") or [],
                        "model": r.get("model"), "version": r.get("version"), "generated_on": (r.get("published_at") or "")[:10],
-                       **({"jev": v["jev"]} if v.get("jev") else {}), **({"unmapped": True} if not r.get("topic_id") else {})})
+                       **({"jev": r["jev"]} if r.get("jev") else {}), **({"unmapped": True} if not r.get("topic_id") else {})})
     done = {t["number"] for t in topics}
     for t in sb.table("topics").select("id,name,section_number").eq("chapter_id", chapter_id).eq("in_syllabus", False).execute().data or []:
         if t.get("section_number") and t["section_number"] not in done:

@@ -4,13 +4,22 @@
     {
       "name": "backend",
       "runtimeExecutable": "uvicorn",
-      "runtimeArgs": ["backend.main:app", "--reload", "--port", "8000"],
+      "runtimeArgs": [
+        "backend.main:app",
+        "--reload",
+        "--port",
+        "8000",
+        "--reload-dir",
+        "backend"
+      ],
       "port": 8000
     },
     {
       "name": "jev-review",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["experiments/jev_test/review_server.py"],
+      "runtimeArgs": [
+        "experiments/jev_test/review_server.py"
+      ],
       "port": 8765
     }
   ]

@@ -1,0 +1,454 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "5f1c07b3-14.4",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Human Physiology Class 11, Chapter 14 (14: Breathing And Exchange Of Gases), Section 14.4",
+ "chapter": {
+  "id": "cmp-5f1c07b3-muse",
+  "number": 14,
+  "name": "Breathing And Exchange Of Gases",
+  "subject": "Biology",
+  "class": 11
+ },
+ "topic": {
+  "id": "f74f5349-5ed6-4054-8f53-40e927273e05",
+  "number": "14.4",
+  "name": "Transport of Gases"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "muse-spark-1.3-contributor",
+  "mode": "realtime",
+  "spec": "v2",
+  "settings": {
+   "reasoning_effort": "low",
+   "temperature": 0.4
+  }
+ },
+ "concepts": {
+  "transport-of-oxygen-modes": {
+   "label": "Modes of oxygen transport",
+   "block": "tox-t1",
+   "tip": "97% by RBCs, 3% dissolved in plasma."
+  },
+  "transport-of-oxygen-binding": {
+   "label": "Oxyhaemoglobin formation and dissociation",
+   "block": "tox-p1",
+   "tip": "4 $O_2$ per haemoglobin; reversible; governed by $pO_2$."
+  },
+  "transport-of-oxygen-curve": {
+   "label": "Oxygen dissociation curve",
+   "block": "tox-p2",
+   "tip": "Sigmoid % saturation vs $pO_2$; alveoli load, tissues unload."
+  },
+  "transport-of-oxygen-conditions": {
+   "label": "Alveoli vs tissue conditions",
+   "block": "tox-t2",
+   "tip": "High $pO_2$, low $pCO_2$, low $H^+$, low temp loads; opposite unloads."
+  },
+  "transport-of-carbon-dioxide-modes": {
+   "label": "Modes of carbon dioxide transport",
+   "block": "tcd-t1",
+   "tip": "20-25% carbamino, 70% bicarbonate, 7% dissolved."
+  },
+  "transport-of-carbon-dioxide-carbamino": {
+   "label": "Carbamino-haemoglobin transport",
+   "block": "tcd-d1",
+   "tip": "Binding follows $pCO_2$; $pO_2$ decides loading vs release."
+  },
+  "transport-of-carbon-dioxide-bicarbonate": {
+   "label": "Carbonic anhydrase bicarbonate system",
+   "block": "tcd-der1",
+   "tip": "$CO_2 + H_2O \\rightleftharpoons HCO_3^- + H^+$; forward in tissues, reverse in alveoli."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "transport-of-oxygen",
+   "id": "76651697-5998-459d-93ca-a33891e5d3e2",
+   "name": "Transport of Oxygen",
+   "blocks": [
+    {
+     "id": "tox-t1",
+     "type": "table",
+     "level": "core",
+     "title": "How $O_2$ is transported",
+     "columns": [
+      "Mode",
+      "Share"
+     ],
+     "rows": [
+      [
+       "By **RBCs**",
+       "About **97 per cent** of $O_2$"
+      ],
+      [
+       "**Dissolved** in plasma",
+       "About **3 per cent** of $O_2$"
+      ]
+     ],
+     "quick": "About 97% $O_2$ by RBCs; 3% dissolved in plasma.",
+     "concepts": [
+      "transport-of-oxygen-modes"
+     ]
+    },
+    {
+     "id": "tox-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Haemoglobin and oxyhaemoglobin",
+     "text": "**Haemoglobin** is a red coloured iron containing pigment present in the **RBCs**. $O_2$ can bind with haemoglobin in a reversible manner to form **oxyhaemoglobin**. Each haemoglobin molecule can carry a maximum of **four molecules of $O_2**.",
+     "quick": "Haemoglobin binds max 4 $O_2$ reversibly to form oxyhaemoglobin.",
+     "concepts": [
+      "transport-of-oxygen-binding"
+     ]
+    },
+    {
+     "id": "tox-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Binding of oxygen with haemoglobin is primarily related to ==partial pressure of $O_2$ ($pO_2$)==. **Partial pressure of $CO_2$ ($pCO_2$)**, **hydrogen ion concentration ($H^+$)** and **temperature** are the other factors which can interfere with this binding.",
+     "concepts": [
+      "transport-of-oxygen-binding"
+     ]
+    },
+    {
+     "id": "tox-p2",
+     "type": "para",
+     "level": "core",
+     "text": "A **sigmoid curve** is obtained when **percentage saturation of haemoglobin with $O_2$** is plotted against the $pO_2$. This curve is called the **oxygen dissociation curve** and is highly useful in studying the effect of factors like $pCO_2$, $H^+$ concentration, etc., on binding of $O_2$ with haemoglobin.",
+     "quick": "Sigmoid % saturation vs $pO_2$ = oxygen dissociation curve.",
+     "concepts": [
+      "transport-of-oxygen-curve"
+     ]
+    },
+    {
+     "id": "blk-bio11-14-fig-14-5",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "bio11-14-fig-14-5",
+     "tool": "graph",
+     "params": {
+      "x": {
+       "label": "Partial pressure of oxygen ($\\text{mm Hg}$)",
+       "min": 0,
+       "max": 110,
+       "ticks": 20
+      },
+      "y": {
+       "label": "$\\% \\text{saturation of haemoglobin with } O_2$",
+       "min": 0,
+       "max": 100,
+       "ticks": 20
+      },
+      "grid": true,
+      "items": [
+       {
+        "id": "curve",
+        "type": "curve",
+        "fn": "100*x^2.7/(x^2.7+26.8^2.7)",
+        "color": "a"
+       },
+       {
+        "id": "tissues",
+        "type": "point",
+        "at": [
+         40,
+         74.7
+        ],
+        "color": "v",
+        "label": "tissues"
+       },
+       {
+        "id": "alveoli",
+        "type": "point",
+        "at": [
+         104,
+         97.5
+        ],
+        "color": "a",
+        "label": "alveoli"
+       }
+      ]
+     },
+     "caption": "Percentage saturation of haemoglobin with $O_2$ against $pO_2$: a sigmoid curve. High $pO_2$ in the alveoli loads haemoglobin; low $pO_2$ in the tissues unloads it.",
+     "concepts": [
+      "transport-of-oxygen-curve"
+     ]
+    },
+    {
+     "id": "tox-t2",
+     "type": "table",
+     "level": "core",
+     "title": "Where $O_2$ loads and unloads",
+     "columns": [
+      "Site",
+      "Conditions",
+      "Result"
+     ],
+     "rows": [
+      [
+       "**Alveoli** (lung surface)",
+       "High $pO_2$, low $pCO_2$, lesser $H^+$ concentration and lower temperature",
+       "Factors favourable for **formation of oxyhaemoglobin**; $O_2$ gets bound to haemoglobin"
+      ],
+      [
+       "**Tissues**",
+       "Low $pO_2$, high $pCO_2$, high $H^+$ concentration and higher temperature",
+       "Conditions favourable for **dissociation** of oxygen from oxyhaemoglobin"
+      ]
+     ],
+     "caption": "The {{bio11-14-fig-14-5.alveoli|high $pO_2$ point}} loads haemoglobin; the {{bio11-14-fig-14-5.tissues|low $pO_2$ point}} unloads it on the {{bio11-14-fig-14-5.curve|sigmoid curve}}.",
+     "quick": "Alveoli load $O_2$; tissues unload $O_2$; $pO_2$, $pCO_2$, $H^+$, temperature decide.",
+     "concepts": [
+      "transport-of-oxygen-conditions"
+     ]
+    },
+    {
+     "id": "tox-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Every **100 ml of oxygenated blood** can deliver around **5 ml of $O_2$** to the {{bio11-14-fig-14-5.tissues|tissues}} under normal physiological conditions.",
+     "quick": "100 ml oxygenated blood delivers ~5 ml $O_2$ to tissues.",
+     "concepts": [
+      "transport-of-oxygen-conditions"
+     ]
+    },
+    {
+     "id": "tox-trap1",
+     "type": "trap",
+     "level": "more",
+     "text": "$pO_2$ is the primary factor for $O_2$ binding; $pCO_2$, $H^+$ and temperature only interfere. Do not reverse this with $CO_2$ transport, where $pCO_2$ governs binding and $pO_2$ affects it.",
+     "quick": "$O_2$ binding primarily $pO_2$; $CO_2$ binding primarily $pCO_2$.",
+     "concepts": [
+      "transport-of-oxygen-binding"
+     ]
+    },
+    {
+     "id": "tox-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "tox-chk-q1",
+       "q": "In the alveoli, which set of conditions favours formation of oxyhaemoglobin?",
+       "options": [
+        "Low $pO_2$, high $pCO_2$, high $H^+$, higher temperature",
+        "High $pO_2$, low $pCO_2$, lesser $H^+$, lower temperature",
+        "High $pO_2$, high $pCO_2$, high $H^+$, lower temperature",
+        "Low $pO_2$, low $pCO_2$, lesser $H^+$, higher temperature"
+       ],
+       "answer": 1,
+       "why": "Alveoli have high $pO_2$, low $pCO_2$, lesser $H^+$ and lower temperature, all favourable for loading."
+      },
+      {
+       "id": "tox-chk-q2",
+       "q": "About 100 ml of oxygenated blood delivers how much $O_2$ to tissues normally?",
+       "options": [
+        "About 4 ml",
+        "About 7 ml",
+        "About 5 ml",
+        "About 20 ml"
+       ],
+       "answer": 2,
+       "why": "Every 100 ml of oxygenated blood delivers around 5 ml of $O_2$ under normal conditions."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how $O_2$ binds haemoglobin in the lungs and is released in the tissues.",
+      "key_points": [
+       "Each haemoglobin binds up to 4 $O_2$ reversibly as oxyhaemoglobin, primarily decided by $pO_2$",
+       "Oxygen dissociation curve is sigmoid % saturation vs $pO_2$",
+       "Alveoli: high $pO_2$, low $pCO_2$, low $H^+$, low temperature favour formation",
+       "Tissues: low $pO_2$, high $pCO_2$, high $H^+$, high temperature favour dissociation",
+       "100 ml oxygenated blood delivers ~5 ml $O_2$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "transport-of-carbon-dioxide",
+   "id": "371ec937-3415-4fdc-b069-052faaba4245",
+   "name": "Transport of Carbon dioxide",
+   "blocks": [
+    {
+     "id": "tcd-t1",
+     "type": "table",
+     "level": "core",
+     "title": "How $CO_2$ is transported",
+     "columns": [
+      "Mode",
+      "Share"
+     ],
+     "rows": [
+      [
+       "As **bicarbonate**",
+       "**70 per cent**"
+      ],
+      [
+       "By **RBCs** as carbamino-haemoglobin",
+       "**20-25 per cent**"
+      ],
+      [
+       "**Dissolved** through plasma",
+       "About **7 per cent**"
+      ]
+     ],
+     "quick": "70% $CO_2$ as bicarbonate; 20-25% by RBCs; 7% dissolved.",
+     "concepts": [
+      "transport-of-carbon-dioxide-modes"
+     ]
+    },
+    {
+     "id": "tcd-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Carbamino-haemoglobin",
+     "text": "$CO_2$ carried by haemoglobin as **carbamino-haemoglobin** forms about **20-25 per cent** of $CO_2$ transport. This binding is related to the **partial pressure of $CO_2**.",
+     "quick": "Carbamino-haemoglobin carries 20-25% $CO_2$; binding follows $pCO_2$.",
+     "concepts": [
+      "transport-of-carbon-dioxide-carbamino"
+     ]
+    },
+    {
+     "id": "tcd-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "$pO_2$ is a major factor which could affect binding of $CO_2$ with haemoglobin.",
+      "In the **tissues**, where $pCO_2$ is high and $pO_2$ is low, **more binding** of carbon dioxide occurs.",
+      "In the **alveoli**, where $pCO_2$ is low and $pO_2$ is high, **dissociation of $CO_2$ from carbamino-haemoglobin** takes place.",
+      "$CO_2$ bound to haemoglobin from the tissues is thus **delivered at the alveoli**."
+     ],
+     "title": "Effect of $pCO_2$ and $pO_2$ on carbamino transport",
+     "concepts": [
+      "transport-of-carbon-dioxide-carbamino"
+     ]
+    },
+    {
+     "id": "tcd-p1",
+     "type": "para",
+     "level": "core",
+     "text": "**RBCs** contain a very high concentration of the enzyme **carbonic anhydrase**, and minute quantities of the same is present in the **plasma** too. This enzyme facilitates the reaction in **both directions**.",
+     "concepts": [
+      "transport-of-carbon-dioxide-bicarbonate"
+     ]
+    },
+    {
+     "id": "tcd-der1",
+     "type": "derivation",
+     "level": "core",
+     "title": "Carbonic anhydrase reaction",
+     "steps": [
+      {
+       "latex": "CO_2 + H_2O \\xrightarrow{\\text{carbonic anhydrase}} H_2CO_3",
+       "why": "carbonic anhydrase forms carbonic acid"
+      },
+      {
+       "latex": "H_2CO_3 \\xrightarrow{\\text{carbonic anhydrase}} HCO_3^- + H^+",
+       "why": "carbonic acid dissociates to bicarbonate and hydrogen ion"
+      }
+     ],
+     "result": "CO_2 + H_2O \\rightleftharpoons H_2CO_3 \\rightleftharpoons HCO_3^- + H^+",
+     "quick": "$CO_2 + H_2O \\rightleftharpoons H_2CO_3 \\rightleftharpoons HCO_3^- + H^+$.",
+     "concepts": [
+      "transport-of-carbon-dioxide-bicarbonate"
+     ]
+    },
+    {
+     "id": "tcd-l2",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "At the **tissue site**, partial pressure of $CO_2$ is high due to **catabolism**. $CO_2$ diffuses into blood (**RBCs and plasma**) and forms **$HCO_3^-$ and $H^+$**.",
+      "At the **alveolar site**, where $pCO_2$ is low, the reaction proceeds in the **opposite direction**, leading to the formation of **$CO_2$ and $H_2O$**.",
+      "Thus $CO_2$ trapped as **bicarbonate** at the tissue level and transported to the alveoli is **released out as $CO_2$**."
+     ],
+     "title": "Bicarbonate route tissue to alveoli",
+     "quick": "Tissues make $HCO_3^-$; alveoli remake $CO_2$ for release.",
+     "concepts": [
+      "transport-of-carbon-dioxide-bicarbonate"
+     ]
+    },
+    {
+     "id": "tcd-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Every **100 ml of deoxygenated blood** delivers approximately **4 ml of $CO_2$** to the alveoli.",
+     "quick": "100 ml deoxygenated blood delivers ~4 ml $CO_2$ to alveoli.",
+     "concepts": [
+      "transport-of-carbon-dioxide-modes"
+     ]
+    },
+    {
+     "id": "tcd-trap1",
+     "type": "trap",
+     "level": "more",
+     "text": "Do not swap the volumes: **100 ml oxygenated blood delivers ~5 ml $O_2$** to tissues, while **100 ml deoxygenated blood delivers ~4 ml $CO_2$** to alveoli.",
+     "quick": "5 ml $O_2$ per 100 ml oxygenated blood; 4 ml $CO_2$ per 100 ml deoxygenated blood.",
+     "concepts": [
+      "transport-of-carbon-dioxide-modes"
+     ]
+    },
+    {
+     "id": "tcd-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "tcd-chk-q1",
+       "q": "Which statement about $CO_2$ transport is correct?",
+       "options": [
+        "About 70% is carried as bicarbonate, 20-25% by RBCs as carbamino-haemoglobin, 7% dissolved",
+        "About 97% is carried by RBCs and 3% dissolved in plasma",
+        "About 70% is carried by RBCs and 20-25% as bicarbonate",
+        "About 7% is carried as bicarbonate and 70% dissolved in plasma"
+       ],
+       "answer": 0,
+       "why": "70% as bicarbonate, 20-25% by RBCs, 7% dissolved; 97%/3% are $O_2$ figures."
+      },
+      {
+       "id": "tcd-chk-q2",
+       "q": "At the tissue site, $CO_2$ entering blood forms:",
+       "options": [
+        "Oxyhaemoglobin",
+        "$HCO_3^-$ and $H^+$ by carbonic anhydrase",
+        "$CO_2$ and $H_2O$ by reverse reaction",
+        "Dissolved $O_2$ in plasma"
+       ],
+       "answer": 1,
+       "why": "High $pCO_2$ from catabolism drives $CO_2 + H_2O$ to $HCO_3^- + H^+$; the reverse occurs at alveoli."
+      }
+     ],
+     "explain": {
+      "prompt": "Describe transport of $CO_2$ as carbamino-haemoglobin and as bicarbonate.",
+      "key_points": [
+       "20-25% $CO_2$ as carbamino-haemoglobin; binding follows $pCO_2$, affected by $pO_2$",
+       "Tissues high $pCO_2$ low $pO_2$ favour binding; alveoli low $pCO_2$ high $pO_2$ favour release",
+       "Carbonic anhydrase high in RBCs, minute in plasma; catalyses both directions",
+       "$CO_2 + H_2O \\rightleftharpoons H_2CO_3 \\rightleftharpoons HCO_3^- + H^+$ forward in tissues, reverse in alveoli",
+       "100 ml deoxygenated blood delivers ~4 ml $CO_2$ to alveoli"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "About 97% $O_2$ by RBCs, 3% dissolved; 70% $CO_2$ as bicarbonate, 20-25% by RBCs, 7% dissolved.",
+  "Haemoglobin binds max 4 $O_2$ reversibly as oxyhaemoglobin; binding primarily depends on $pO_2$.",
+  "Oxygen dissociation curve is sigmoid % saturation vs $pO_2$.",
+  "Alveoli: high $pO_2$, low $pCO_2$, low $H^+$, low temp load $O_2$; tissues reverse unload $O_2$.",
+  "100 ml oxygenated blood delivers ~5 ml $O_2$ to tissues.",
+  "$CO_2$ as carbamino-haemoglobin follows $pCO_2$; $pO_2$ affects it; loads in tissues, releases in alveoli.",
+  "$CO_2 + H_2O \\rightleftharpoons H_2CO_3 \\rightleftharpoons HCO_3^- + H^+$ via carbonic anhydrase; forward in tissues, reverse in alveoli.",
+  "100 ml deoxygenated blood delivers ~4 ml $CO_2$ to alveoli."
+ ]
+}
