@@ -1,0 +1,359 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.6",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.6",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "0abf4d86-b44b-4d05-bc04-836f6338d9ad",
+  "number": "5.6",
+  "name": "The work-energy theorem for a variable force"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "we-variable": {
+   "label": "WE theorem for a variable force",
+   "block": "vp-der",
+   "tip": "dK = F dx integrated gives Kf − Ki = ∫F dx."
+  },
+  "integral-form": {
+   "label": "Integral form of Newton's second law",
+   "block": "vn-t1",
+   "tip": "Scalar, over a path; no time or direction information."
+  },
+  "retarding-example": {
+   "label": "Position-dependent retarding force",
+   "block": "va6-ex1",
+   "tip": "Kf = Ki − k ln(xf/xi)."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "we-proof",
+   "id": "1fb9d583-8f74-4802-85d9-d83834464b4e",
+   "name": "Proof of the work-energy theorem using integration",
+   "blocks": [
+    {
+     "id": "vp-p1",
+     "type": "para",
+     "level": "core",
+     "text": "So far the work-energy theorem was proved only for a **constant** force. Calculus extends it to any force $F(x)$ in one dimension: start from how fast the kinetic energy changes.",
+     "concepts": [
+      "we-variable"
+     ]
+    },
+    {
+     "id": "vp-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Work-energy theorem for a variable force",
+     "given": "a particle of mass $m$ moving along $x$ under a force $F(x)$",
+     "steps": [
+      {
+       "latex": "\\frac{dK}{dt} = \\frac{d}{dt}\\left(\\tfrac{1}{2}mv^2\\right) = m\\frac{dv}{dt}\\,v",
+       "why": "differentiate the kinetic energy with respect to time"
+      },
+      {
+       "latex": "= F\\,v",
+       "why": "Newton's second law: $m\\,dv/dt = F$"
+      },
+      {
+       "latex": "= F\\,\\frac{dx}{dt}",
+       "why": "velocity $v = dx/dt$"
+      },
+      {
+       "latex": "dK = F\\,dx",
+       "why": "multiply through by dt"
+      },
+      {
+       "latex": "\\int_{K_i}^{K_f} dK = \\int_{x_i}^{x_f} F\\,dx",
+       "why": "integrate from the initial to the final position"
+      }
+     ],
+     "result": "K_f - K_i = \\int_{x_i}^{x_f} F\\,dx = W",
+     "quick": "$dK/dt = Fv \\Rightarrow dK = F\\,dx \\Rightarrow K_f - K_i = W$.",
+     "concepts": [
+      "we-variable"
+     ]
+    },
+    {
+     "id": "vp-hook",
+     "type": "hook",
+     "level": "more",
+     "text": "**Differentiate K, use Newton, swap v for dx/dt, integrate**: four moves give $K_f - K_i = W$."
+    },
+    {
+     "id": "vp-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "vp-chk-q1",
+       "q": "In the proof, the step $m\\dfrac{dv}{dt}v = Fv$ uses:",
+       "options": [
+        "Newton's second law",
+        "Newton's first law",
+        "Newton's third law",
+        "conservation of momentum"
+       ],
+       "answer": 0,
+       "why": "$m\\,dv/dt$ is the net force $F$."
+      },
+      {
+       "id": "vp-chk-q2",
+       "q": "$\\dfrac{dK}{dt}$ for a particle equals:",
+       "options": [
+        "$F/v$",
+        "$\\tfrac{1}{2}Fv$",
+        "$F\\,dt$",
+        "$Fv$"
+       ],
+       "answer": 3,
+       "why": "$dK/dt = mv\\,dv/dt = Fv$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "integral-newton",
+   "id": "43795903-c19e-4b4b-8fe1-d38f6e9a337d",
+   "name": "Integral form of Newton's second law",
+   "blocks": [
+    {
+     "id": "vn-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The work-energy theorem is an **integral form of Newton's second law**. Newton's law relates force and acceleration at **each instant**; the theorem adds up (integrates) the force over the **path**.",
+     "concepts": [
+      "integral-form"
+     ]
+    },
+    {
+     "id": "vn-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "",
+      "Newton's second law",
+      "Work-energy theorem"
+     ],
+     "rows": [
+      [
+       "Form",
+       "$\\mathbf{F} = m\\mathbf{a}$ at each instant",
+       "$K_f - K_i = \\int F\\,dx$ over a path"
+      ],
+      [
+       "Vector or scalar",
+       "**vector** (three equations)",
+       "**scalar** (one equation)"
+      ],
+      [
+       "Information about time",
+       "yes: acceleration at every instant",
+       "**no**: time is integrated out"
+      ],
+      [
+       "Information about direction",
+       "yes",
+       "**no**: the scalar form loses it"
+      ],
+      [
+       "When it is handy",
+       "forces known at every moment",
+       "speeds at two positions, forces as functions of position"
+      ]
+     ],
+     "title": "Newton's law vs the work-energy theorem",
+     "quick": "WE theorem: scalar, over a path, no time or direction information.",
+     "concepts": [
+      "integral-form"
+     ]
+    },
+    {
+     "id": "vn-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The work-energy theorem is **not independent** of Newton's second law; it is derived from it. It also does not give **how long** the motion takes.",
+     "quick": "WE theorem comes from Newton's 2nd law; it gives no time information.",
+     "concepts": [
+      "integral-form"
+     ]
+    },
+    {
+     "id": "vn-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "vn-chk-q1",
+       "q": "Compared with Newton's second law, the work-energy theorem:",
+       "options": [
+        "contains more information",
+        "is a vector equation",
+        "is a scalar relation without time information",
+        "applies only to constant forces"
+       ],
+       "answer": 2,
+       "why": "Integrating over the path removes time; the scalar form drops direction."
+      },
+      {
+       "id": "vn-chk-q2",
+       "q": "The work-energy theorem is best described as:",
+       "options": [
+        "a consequence of Newton's third law",
+        "an integral form of Newton's second law",
+        "unrelated to Newton's laws",
+        "true only for conservative forces"
+       ],
+       "answer": 1,
+       "why": "It comes from integrating F = m dv/dt over the displacement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "retarding-force",
+   "id": "9649a389-9e62-463d-bc9b-1b5e7802d1c5",
+   "name": "Application to a position-dependent retarding force",
+   "blocks": [
+    {
+     "id": "va6-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The theorem shines when a force depends on **position**: integrate the force over the path to get the change in kinetic energy directly, with no need to know the acceleration at each instant.",
+     "concepts": [
+      "retarding-example"
+     ]
+    },
+    {
+     "id": "va6-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.6** A block of mass $m = 1$ kg moves on a horizontal surface at $v_i = 2$ m s$^{-1}$ and enters a rough patch from $x = 0.10$ m to $x = 2.01$ m. There the retarding force is $F_r = -k/x$ with $k = 0.5$ J (zero outside the patch). Find the final kinetic energy and speed.",
+     "steps": [
+      "WE theorem: $K_f = K_i + \\int_{0.1}^{2.01}\\left(-\\dfrac{k}{x}\\right)dx = \\tfrac{1}{2}mv_i^2 - k\\,\\ln x\\,\\Big|_{0.1}^{2.01}$.",
+      "$K_i = \\tfrac{1}{2}\\times1\\times2^2 = 2$ J and $k\\ln(2.01/0.1) = 0.5\\ln 20.1 \\approx 0.5\\times3 = 1.5$ J.",
+      "$K_f = 2 - 1.5 = 0.5$ J.",
+      "$v_f = \\sqrt{2K_f/m} = \\sqrt{2\\times0.5/1} = 1$ m s$^{-1}$."
+     ],
+     "concepts": [
+      "retarding-example"
+     ]
+    },
+    {
+     "id": "blk-fig-retard",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-retard",
+     "tool": "force_area",
+     "params": {
+      "fn": "-0.5/x",
+      "x_max": 2.3,
+      "y_max": 0.6,
+      "y_min": -5.5,
+      "xi": 0.1,
+      "xf": 2.01,
+      "strips": 0,
+      "ticks": true,
+      "unit": "J",
+      "x_label": "x (m)",
+      "y_label": "F (N)"
+     },
+     "caption": "The retarding force $F_r = -0.5/x$ over the rough patch. The shaded area, below the axis, is the negative work $-1.5$ J.",
+     "controls": [
+      "xi",
+      "xf",
+      "strips"
+     ],
+     "concepts": [
+      "retarding-example"
+     ]
+    },
+    {
+     "id": "va6-p2",
+     "type": "para",
+     "level": "core",
+     "text": "The {{fig-retard.area|shaded area}} lies **below** the axis, so the work is negative and the kinetic energy falls from 2 J to 0.5 J. Most of it is lost near {{fig-retard.xi|the start of the patch}}, where $|F_r|$ is largest.",
+     "concepts": [
+      "retarding-example"
+     ]
+    },
+    {
+     "id": "va6-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "$\\ln$ is the **natural** logarithm (base $e$): $\\ln X = 2.303\\log_{10}X$. Using $\\log_{10}$ directly gives the wrong answer.",
+     "quick": "$\\ln X = 2.303\\log_{10}X$.",
+     "concepts": [
+      "retarding-example"
+     ]
+    },
+    {
+     "id": "va6-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "va6-chk-q1",
+       "q": "$\\int \\dfrac{dx}{x}$ equals:",
+       "options": [
+        "$\\ln x$",
+        "$x^2/2$",
+        "$-1/x^2$",
+        "$\\log_{10}x$"
+       ],
+       "answer": 0,
+       "why": "The integral of 1/x is the natural logarithm."
+      },
+      {
+       "id": "va6-chk-q2",
+       "q": "In Example 5.6, the kinetic energy after the patch is:",
+       "options": [
+        "2 J",
+        "1.5 J",
+        "0 J",
+        "0.5 J"
+       ],
+       "answer": 3,
+       "why": "$2 - 0.5\\ln 20.1 \\approx 2 - 1.5 = 0.5$ J."
+      }
+     ],
+     "explain": {
+      "prompt": "Why is the work-energy theorem convenient in Example 5.6?",
+      "key_points": [
+       "The retarding force depends on position, $F = -k/x$",
+       "Newton's law would need the acceleration at every instant",
+       "The WE theorem only needs $\\int F\\,dx$ over the patch",
+       "$K_f = K_i + \\int F\\,dx$ gives the final energy directly: 0.5 J, so $v = 1$ m/s"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$\\dfrac{dK}{dt} = m\\dfrac{dv}{dt}v = Fv = F\\dfrac{dx}{dt}$, so $dK = F\\,dx$.",
+  "Integrating: $K_f - K_i = \\int_{x_i}^{x_f} F\\,dx = W$, for any force $F(x)$.",
+  "The WE theorem is the integral form of Newton's second law: scalar, over a path, no time information.",
+  "Example 5.6: $K_f = 2 - 0.5\\ln 20.1 = 0.5$ J, so $v_f = 1$ m s$^{-1}$.",
+  "$\\ln X = 2.303\\log_{10}X$: use the natural logarithm."
+ ]
+}

@@ -1,0 +1,721 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.9",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.9",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "f8ce1482-dbcc-4190-8f84-dfc83de105cd",
+  "number": "5.9",
+  "name": "The potential energy of a spring"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "spring-setup": {
+   "label": "Block-spring system",
+   "block": "sh-p1",
+   "tip": "Smooth surface, light spring, x from equilibrium."
+  },
+  "hookes-law": {
+   "label": "Hooke's law",
+   "block": "sh-fx",
+   "tip": "F_s = −kx; k in N/m; stiff vs soft."
+  },
+  "spring-signs": {
+   "label": "Signs of x and F_s",
+   "block": "sh-t1",
+   "tip": "Always opposite: restoring force."
+  },
+  "spring-work": {
+   "label": "Work done by the spring",
+   "block": "sp5-der1",
+   "tip": "W_s = −½kx_m² (triangle area)."
+  },
+  "spring-conservative": {
+   "label": "Spring force is conservative",
+   "block": "sp5-der2",
+   "tip": "W_s = ½kxᵢ² − ½kx_f²; zero over a cycle."
+  },
+  "spring-pe": {
+   "label": "Spring potential energy",
+   "block": "sp5-fx",
+   "tip": "V(x) = ½kx², zero at equilibrium."
+  },
+  "spring-oscillation": {
+   "label": "Energy in spring oscillation",
+   "block": "so-fx1",
+   "tip": "½kx_m² = ½kx² + ½mv²."
+  },
+  "spring-max-speed": {
+   "label": "Maximum speed",
+   "block": "so-der",
+   "tip": "v_m = x_m√(k/m) at x = 0."
+  },
+  "turning-points": {
+   "label": "Turning points",
+   "block": "blk-fig-turn",
+   "tip": "K = E − V ≥ 0; turn back where V = E."
+  },
+  "remarks": {
+   "label": "Remarks on energy methods",
+   "block": "sr-l1",
+   "tip": "No time info; friction non-conservative; zero of V arbitrary."
+  },
+  "non-conservative": {
+   "label": "Non-conservative forces",
+   "block": "sr-der",
+   "tip": "E_f − E_i = W_nc."
+  },
+  "zero-of-pe": {
+   "label": "Zero of potential energy",
+   "block": "sr-t1",
+   "tip": "Choose for convenience, keep it fixed."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "hookes-law",
+   "id": "78cc6990-67cd-454f-88cf-e2406c3a3446",
+   "name": "Hooke's law and the spring force",
+   "blocks": [
+    {
+     "id": "sh-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The {{fig-spring.spring-force|spring force}} is the standard example of a **variable force that is conservative**. Picture a block on a **smooth** horizontal surface, tied to a light (massless) spring whose other end is fixed to a rigid wall. Measure the block's {{fig-spring.displacement|displacement}} $x$ from the **{{fig-spring.equilibrium|equilibrium}} position** (spring neither stretched nor compressed).",
+     "concepts": [
+      "spring-setup"
+     ]
+    },
+    {
+     "id": "blk-fig-spring",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-spring",
+     "tool": "spring_block",
+     "params": {
+      "x": 0.3,
+      "k": 200
+     },
+     "caption": "Block on a spring (Fig. 5.7 a–c). Drag $x$ through zero: the spring force always points back towards $x = 0$.",
+     "concepts": [
+      "hookes-law"
+     ]
+    },
+    {
+     "id": "sh-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Hooke's law",
+     "latex": "F_s = -kx",
+     "where": [
+      [
+       "F_s",
+       "spring force on the block"
+      ],
+      [
+       "x",
+       "displacement from equilibrium (+ stretched, − compressed)"
+      ],
+      [
+       "k",
+       "spring constant, N m$^{-1}$: large $k$ = **stiff** spring, small $k$ = **soft** spring"
+      ]
+     ],
+     "note": "The minus sign: the force always acts towards the equilibrium position (a restoring force).",
+     "quick": "$F_s = -kx$: the spring force opposes the displacement.",
+     "concepts": [
+      "hookes-law"
+     ]
+    },
+    {
+     "id": "sh-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Pull the {{fig-spring.block|block}} out and the {{fig-spring.spring-force|spring force}} points back towards the {{fig-spring.wall|wall}}; push it in and the force points away. In both cases it points back towards {{fig-spring.equilibrium|$x = 0$}}.",
+     "concepts": [
+      "hookes-law"
+     ]
+    },
+    {
+     "id": "sh-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "State (Fig. 5.7)",
+      "Displacement $x$",
+      "Spring force $F_s$"
+     ],
+     "rows": [
+      [
+       "(a) Equilibrium",
+       "0",
+       "0"
+      ],
+      [
+       "(b) Stretched",
+       "$x > 0$",
+       "$F_s < 0$ (towards the {{fig-spring.wall|wall}})"
+      ],
+      [
+       "(c) Compressed",
+       "$x < 0$",
+       "$F_s > 0$ (away from the wall)"
+      ]
+     ],
+     "title": "Signs of x and the spring force",
+     "quick": "Stretched: $x > 0$, $F_s < 0$. Compressed: $x < 0$, $F_s > 0$.",
+     "concepts": [
+      "spring-signs"
+     ]
+    },
+    {
+     "id": "sh-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The minus sign in $F_s = -kx$ is about **direction**, not size. The magnitude is $k|x|$; the force always points towards {{fig-spring.equilibrium|equilibrium}}.",
+     "quick": "$|F_s| = k|x|$, always towards $x = 0$.",
+     "concepts": [
+      "spring-signs"
+     ]
+    },
+    {
+     "id": "sh-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sh-chk-q1",
+       "q": "A spring of constant 200 N/m is compressed by 0.1 m. The spring force on the block is:",
+       "options": [
+        "20 N away from the wall",
+        "20 N towards the wall",
+        "2000 N away from the wall",
+        "zero"
+       ],
+       "answer": 0,
+       "why": "$|F| = kx = 200\\times0.1 = 20$ N; for a compression it pushes away from the wall."
+      },
+      {
+       "id": "sh-chk-q2",
+       "q": "A stiff spring has:",
+       "options": [
+        "a small spring constant",
+        "a negative spring constant",
+        "no spring constant",
+        "a large spring constant"
+       ],
+       "answer": 3,
+       "why": "Large k: a large force for a small stretch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "spring-pe",
+   "id": "57b3a6d1-0bbd-4a81-ad69-f1196d0d5874",
+   "name": "Potential energy of a spring, $V(x) = \\tfrac{1}{2}kx^2$",
+   "blocks": [
+    {
+     "id": "sp5-der1",
+     "type": "derivation",
+     "level": "core",
+     "title": "Work done by the spring as the block is pulled out",
+     "given": "block pulled slowly from $x = 0$ to $x = x_m$",
+     "steps": [
+      {
+       "latex": "W_s = \\int_0^{x_m} F_s\\,dx",
+       "why": "work of a variable force"
+      },
+      {
+       "latex": "= -\\int_0^{x_m} kx\\,dx",
+       "why": "Hooke's law, $F_s = -kx$"
+      }
+     ],
+     "result": "W_s = -\\frac{kx_m^2}{2}",
+     "quick": "Spring's work from 0 to $x_m$: $W_s = -\\tfrac{1}{2}kx_m^2$ (the pulling force does $+\\tfrac{1}{2}kx_m^2$).",
+     "concepts": [
+      "spring-work"
+     ]
+    },
+    {
+     "id": "blk-fig-spring-graph",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-spring-graph",
+     "tool": "spring_work_graph",
+     "params": {
+      "k": 200,
+      "xm": 0.4
+     },
+     "caption": "$F_s$ against $x$ (Fig. 5.7 d): the spring's work is the shaded triangle, $-\\tfrac{1}{2}kx_m^2$.",
+     "concepts": [
+      "spring-work"
+     ]
+    },
+    {
+     "id": "sp5-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The same result is the {{fig-spring-graph.area|area of the shaded triangle}} under {{fig-spring-graph.line|the line $F_s = -kx$}}: base $x_m$, height $kx_m$, and it lies below the axis, so the work is negative. The **external** pulling force does **positive** work $+\\tfrac{1}{2}kx_m^2$ because it overcomes the spring force. Compressing the spring by $x_c$ also gives $W_s = -\\tfrac{1}{2}kx_c^2$.",
+     "concepts": [
+      "spring-work"
+     ]
+    },
+    {
+     "id": "sp5-der2",
+     "type": "derivation",
+     "level": "core",
+     "title": "From any position to any other",
+     "given": "block moved from $x_i$ to $x_f$",
+     "steps": [
+      {
+       "latex": "W_s = -\\int_{x_i}^{x_f} kx\\,dx",
+       "why": "integrate Hooke's law"
+      },
+      {
+       "latex": "= \\frac{kx_i^2}{2} - \\frac{kx_f^2}{2}",
+       "why": "depends only on the end points"
+      },
+      {
+       "latex": "x_f = x_i \\Rightarrow W_s = 0",
+       "why": "a cyclic process (out and back)"
+      }
+     ],
+     "result": "W_s = \\frac{kx_i^2}{2} - \\frac{kx_f^2}{2}",
+     "quick": "$W_s = \\tfrac{1}{2}kx_i^2 - \\tfrac{1}{2}kx_f^2$; zero over a cycle: the spring force is conservative.",
+     "concepts": [
+      "spring-conservative"
+     ]
+    },
+    {
+     "id": "sp5-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Potential energy of a spring",
+     "latex": "V(x) = \\frac{kx^2}{2}",
+     "where": [
+      [
+       "x",
+       "extension or compression from equilibrium"
+      ],
+      [
+       "k",
+       "spring constant"
+      ]
+     ],
+     "note": "The zero of V is chosen at the equilibrium position. Check: $-dV/dx = -kx$, which is Hooke's law.",
+     "quick": "$V(x) = \\tfrac{1}{2}kx^2$, zero at equilibrium; check: $-dV/dx = -kx = F_s$.",
+     "concepts": [
+      "spring-pe"
+     ]
+    },
+    {
+     "id": "sp5-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sp5-chk-q1",
+       "q": "A spring (k = 400 N/m) is stretched by 0.05 m. Its potential energy is:",
+       "options": [
+        "10 J",
+        "1 J",
+        "0.5 J",
+        "20 J"
+       ],
+       "answer": 2,
+       "why": "$V = \\tfrac{1}{2}kx^2 = \\tfrac{1}{2}\\times400\\times0.0025 = 0.5$ J."
+      },
+      {
+       "id": "sp5-chk-q2",
+       "q": "The work done by a spring force when the block goes out to x and comes back to the start is:",
+       "options": [
+        "positive",
+        "zero",
+        "negative",
+        "$kx^2$"
+       ],
+       "answer": 1,
+       "why": "$W = \\tfrac{1}{2}kx_i^2 - \\tfrac{1}{2}kx_f^2$ with $x_f = x_i$: a conservative force does zero work over a cycle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "spring-oscillation",
+   "id": "b02cf9a3-d91b-4e5d-825e-b1d4e9d1491a",
+   "name": "Conservation of energy in spring-mass oscillations",
+   "blocks": [
+    {
+     "id": "so-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Pull the block to $x_m$ and release it. Only the spring force does work, so mechanical {{fig-turn.energy|energy}} is conserved. At any point $x$ between $-x_m$ and $+x_m$:",
+     "concepts": [
+      "spring-oscillation"
+     ]
+    },
+    {
+     "id": "so-fx1",
+     "type": "formula",
+     "level": "core",
+     "name": "Energy of the oscillating block",
+     "latex": "\\tfrac{1}{2}kx_m^2 = \\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2",
+     "quick": "$\\tfrac{1}{2}kx_m^2 = \\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2$; fastest at $x = 0$: $v_m = x_m\\sqrt{k/m}$.",
+     "concepts": [
+      "spring-oscillation"
+     ]
+    },
+    {
+     "id": "blk-fig-spring-energy",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-spring-energy",
+     "tool": "spring_energy",
+     "params": {
+      "k": 200,
+      "xm": 0.3,
+      "x": 0.15,
+      "m": 2
+     },
+     "caption": "$V$ and $K$ against $x$ (Fig. 5.8): two parabolas that always add up to the same $E$. Move $x$ and read both.",
+     "concepts": [
+      "spring-oscillation"
+     ]
+    },
+    {
+     "id": "so-p2",
+     "type": "para",
+     "level": "core",
+     "text": "The {{fig-spring-energy.potential|potential energy}} is largest at {{fig-spring-energy.turning|the turning points $\\pm x_m$}}, where the block stops; the {{fig-spring-energy.kinetic|kinetic energy}} is largest at $x = 0$. Their sum is the {{fig-spring-energy.total|constant total $E$}}.",
+     "concepts": [
+      "spring-oscillation"
+     ]
+    },
+    {
+     "id": "so-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Maximum speed",
+     "given": "all energy kinetic at $x = 0$",
+     "steps": [
+      {
+       "latex": "\\tfrac{1}{2}mv_m^2 = \\tfrac{1}{2}kx_m^2",
+       "why": "at equilibrium V = 0"
+      },
+      {
+       "latex": "v_m = x_m\\sqrt{\\frac{k}{m}}",
+       "why": "solve for the speed"
+      }
+     ],
+     "result": "v_m = x_m\\sqrt{k/m}",
+     "quick": "$v_m = x_m\\sqrt{k/m}$; $k/m$ has dimensions $[T^{-2}]$.",
+     "concepts": [
+      "spring-max-speed"
+     ]
+    },
+    {
+     "id": "so-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.8** A car of mass 1000 kg moving at 18.0 km/h on a smooth road hits a horizontally mounted spring of constant $6.25\\times10^3$ N m$^{-1}$. What is the maximum compression of the spring?",
+     "steps": [
+      "Speed: $18$ km/h $= 5$ m s$^{-1}$ (useful: 36 km/h = 10 m s$^{-1}$).",
+      "Kinetic energy: $K = \\tfrac{1}{2}mv^2 = \\tfrac{1}{2}\\times10^3\\times5\\times5 = 1.25\\times10^4$ J.",
+      "At maximum compression all of it is spring energy: $\\tfrac{1}{2}kx_m^2 = 1.25\\times10^4$ J.",
+      "$x_m = \\sqrt{\\dfrac{2\\times1.25\\times10^4}{6.25\\times10^3}} = \\sqrt{4} = 2.00$ m."
+     ],
+     "concepts": [
+      "spring-oscillation"
+     ]
+    },
+    {
+     "id": "so-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "The current reprint prints this spring constant as $5.25\\times10^3$ N m$^{-1}$, a misprint: the book's answers (2.00 m here, 1.35 m in Example 5.9) come from $6.25\\times10^3$ N m$^{-1}$. With $5.25\\times10^3$ they would be 2.18 m and 1.43 m."
+    },
+    {
+     "id": "blk-fig-turn",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-turn",
+     "tool": "potential_curve",
+     "params": {
+      "fn": "0.25*x^2",
+      "x_min": -3,
+      "x_max": 3,
+      "y_min": 0,
+      "y_max": 2,
+      "E": 1,
+      "x_ticks": [
+       -2,
+       2
+      ],
+      "y_ticks": [
+       1
+      ],
+      "unit": "J",
+      "x_label": "x (m)"
+     },
+     "caption": "$V(x) = kx^2/2$ with $k = 0.5$ N m$^{-1}$ (Exercise 5.4, Fig. 5.12). Raise or lower $E$: the particle can only be where $V \\le E$.",
+     "concepts": [
+      "turning-points"
+     ]
+    },
+    {
+     "id": "so-p3",
+     "type": "para",
+     "level": "core",
+     "text": "A particle can be only where $K = E - V \\ge 0$. Where the {{fig-turn.curve|curve}} rises above the {{fig-turn.energy|energy level $E$}}, the particle cannot go ({{fig-turn.forbidden|shaded}}); it turns back at the {{fig-turn.turning|points where $V = E$}}. For $E = 1$ J and $k = 0.5$ N m$^{-1}$: $\\tfrac{1}{2}(0.5)x^2 = 1$ gives $x = \\pm2$ m.",
+     "concepts": [
+      "turning-points"
+     ]
+    },
+    {
+     "id": "so-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "so-chk-q1",
+       "q": "A block on a spring oscillates between $-x_m$ and $+x_m$. Its speed is greatest at:",
+       "options": [
+        "$x = 0$",
+        "$x = -x_m$",
+        "$x = +x_m$",
+        "$x = x_m/2$"
+       ],
+       "answer": 0,
+       "why": "At $x = 0$ the spring energy is zero, so all the energy is kinetic."
+      },
+      {
+       "id": "so-chk-q2",
+       "q": "If the amplitude $x_m$ of a spring-block oscillation is doubled (same $k$, $m$), the maximum speed:",
+       "options": [
+        "halves",
+        "stays the same",
+        "quadruples",
+        "doubles"
+       ],
+       "answer": 3,
+       "why": "$v_m = x_m\\sqrt{k/m} \\propto x_m$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "spring-remarks",
+   "id": "b79bd26f-e7ce-443a-b768-88b1ec6d88db",
+   "name": "Remarks: non-conservative forces and the zero of potential",
+   "blocks": [
+    {
+     "id": "sr-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "**Time is missing.** Energy methods give the compression of the {{fig-car.spring|spring}}, but not **how long** it takes; for that you need Newton's second law.",
+      "**Not all forces are conservative.** {{fig-car.friction|Friction}} is non-conservative, and then mechanical energy is not conserved (Example 5.9).",
+      "**The zero of potential energy is arbitrary.** Choose it for convenience, then keep it fixed for the whole problem."
+     ],
+     "title": "Three remarks the textbook makes",
+     "concepts": [
+      "remarks"
+     ]
+    },
+    {
+     "id": "sr-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.9** Repeat Example 5.8 with a coefficient of friction $\\mu = 0.5$ between the car and the road. Find the maximum compression.",
+     "steps": [
+      "Friction and the spring force both oppose the compression (figure below), so use the work-energy theorem, not conservation of mechanical energy.",
+      "$\\Delta K = 0 - \\tfrac{1}{2}mv^2$; work by the net force $W = -\\tfrac{1}{2}kx_m^2 - \\mu mg\\,x_m$.",
+      "Equate: $\\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kx_m^2 + \\mu mg\\,x_m$, with $\\mu mg = 0.5\\times10^3\\times10 = 5\\times10^3$ N.",
+      "Quadratic: $kx_m^2 + 2\\mu mg\\,x_m - mv^2 = 0$, so $x_m = \\dfrac{-\\mu mg + \\left[\\mu^2m^2g^2 + mkv^2\\right]^{1/2}}{k}$ (positive root).",
+      "With $k = 6.25\\times10^3$ N m$^{-1}$: $x_m = 1.35$ m, less than the 2.00 m without friction, as expected."
+     ],
+     "concepts": [
+      "non-conservative"
+     ]
+    },
+    {
+     "id": "blk-fig-car",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-car",
+     "tool": "spring_block",
+     "params": {
+      "x": -1.35,
+      "k": 6250,
+      "x_max": 2,
+      "body": "car",
+      "forces": [
+       "spring",
+       "normal",
+       "weight",
+       "friction"
+      ],
+      "moving": "left",
+      "m": 1000,
+      "mu": 0.5,
+      "g": 10
+     },
+     "caption": "The forces on the car as it compresses the spring (Fig. 5.9): the spring force and friction both oppose the compression.",
+     "controls": [
+      "x"
+     ],
+     "concepts": [
+      "non-conservative"
+     ]
+    },
+    {
+     "id": "sr-p1",
+     "type": "para",
+     "level": "core",
+     "text": "On the {{fig-car.block|car}}, the {{fig-car.spring-force|spring force}} and {{fig-car.friction|friction}} both point opposite to its {{fig-car.velocity|motion}}, while {{fig-car.normal|the normal force}} and {{fig-car.weight|the weight}} do no work.",
+     "concepts": [
+      "non-conservative"
+     ]
+    },
+    {
+     "id": "sr-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Energy with a non-conservative force",
+     "given": "a conservative force $F_c$ and a non-conservative force $F_{nc}$",
+     "steps": [
+      {
+       "latex": "(F_c + F_{nc})\\,\\Delta x = \\Delta K",
+       "why": "work-energy theorem"
+      },
+      {
+       "latex": "F_c\\,\\Delta x = -\\Delta V",
+       "why": "the conservative part has a potential energy"
+      },
+      {
+       "latex": "\\Delta(K + V) = F_{nc}\\,\\Delta x",
+       "why": "combine"
+      },
+      {
+       "latex": "\\Delta E = F_{nc}\\,\\Delta x",
+       "why": "E = K + V"
+      }
+     ],
+     "result": "E_f - E_i = W_{nc}",
+     "quick": "$E_f - E_i = W_{nc}$: friction's work changes the mechanical energy; it depends on the path.",
+     "concepts": [
+      "non-conservative"
+     ]
+    },
+    {
+     "id": "sr-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Force",
+      "Zero of potential energy usually chosen at"
+     ],
+     "rows": [
+      [
+       "Spring, $V = \\tfrac{1}{2}kx^2$",
+       "the {{fig-car.equilibrium|equilibrium}} position ($x = 0$)"
+      ],
+      [
+       "Gravity near the earth, $V = mgh$",
+       "the earth's surface (or any convenient level)"
+      ],
+      [
+       "Universal gravitation (Chapter 7)",
+       "an infinite distance from the source"
+      ]
+     ],
+     "title": "Where to put V = 0",
+     "quick": "Spring: equilibrium; gravity: ground; universal gravitation: infinity.",
+     "concepts": [
+      "zero-of-pe"
+     ]
+    },
+    {
+     "id": "sr-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Once you fix the zero of potential energy in a problem, **keep it fixed**: \\\"you cannot change horses in midstream\\\". Only differences of $V$ matter physically.",
+     "quick": "Fix $V = 0$ once; only $\\Delta V$ matters.",
+     "concepts": [
+      "zero-of-pe"
+     ]
+    },
+    {
+     "id": "sr-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sr-chk-q1",
+       "q": "In Example 5.9, conservation of mechanical energy cannot be used directly because:",
+       "options": [
+        "the spring is massless",
+        "the car is too heavy",
+        "friction is non-conservative",
+        "the road is horizontal"
+       ],
+       "answer": 2,
+       "why": "Friction does work, so $E$ changes by $W_{nc}$."
+      },
+      {
+       "id": "sr-chk-q2",
+       "q": "With friction present, the maximum compression of the spring is:",
+       "options": [
+        "more than without friction",
+        "less than without friction",
+        "the same",
+        "zero"
+       ],
+       "answer": 1,
+       "why": "Part of the kinetic energy goes into friction's negative work: 1.35 m instead of 2.00 m."
+      }
+     ],
+     "explain": {
+      "prompt": "Why does the energy equation in Example 5.9 have an extra $\\mu mg\\,x_m$ term?",
+      "key_points": [
+       "Friction $\\mu mg$ acts opposite to the motion during the compression",
+       "Its work over the compression $x_m$ is $-\\mu mg\\,x_m$",
+       "WE theorem: $\\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kx_m^2 + \\mu mg\\,x_m$",
+       "This gives a quadratic in $x_m$ with the positive root 1.35 m"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Hooke's law $F_s = -kx$: a restoring force; $k$ in N m$^{-1}$ (stiff = large $k$).",
+  "Spring's work from 0 to $x_m$: $-\\tfrac{1}{2}kx_m^2$ (triangle area); from $x_i$ to $x_f$: $\\tfrac{1}{2}kx_i^2 - \\tfrac{1}{2}kx_f^2$.",
+  "Zero work over a cycle, so the spring force is conservative; $V(x) = \\tfrac{1}{2}kx^2$.",
+  "Oscillation: $\\tfrac{1}{2}kx_m^2 = \\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2$; $v_m = x_m\\sqrt{k/m}$ at $x = 0$.",
+  "Turning points where $V = E$: $V = 0.25x^2 = 1$ J gives $x = \\pm2$ m.",
+  "With friction: $E_f - E_i = W_{nc}$; Example 5.9 gives $x_m = 1.35$ m instead of 2.00 m.",
+  "The zero of potential energy is arbitrary but must stay fixed within a problem."
+ ]
+}

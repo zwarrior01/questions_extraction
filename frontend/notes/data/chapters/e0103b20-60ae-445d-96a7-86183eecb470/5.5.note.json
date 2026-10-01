@@ -1,0 +1,474 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.5",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.5",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "127d22b6-5453-47c5-a313-7af1d285152b",
+  "number": "5.5",
+  "name": "Work done by a variable force"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "variable-force": {
+   "label": "Variable force",
+   "block": "vf-p1",
+   "tip": "Cut the motion into small Δx where F is nearly constant."
+  },
+  "strip-sum": {
+   "label": "Strips under the curve",
+   "block": "blk-fig-strips",
+   "tip": "ΔW = F(x)Δx for each thin rectangle."
+  },
+  "work-integral": {
+   "label": "Work as an integral",
+   "block": "vf-der",
+   "tip": "W = ∫F(x)dx from xi to xf."
+  },
+  "area-work": {
+   "label": "Work = area under F–x",
+   "block": "va-d1",
+   "tip": "Above the axis positive, below negative."
+  },
+  "area-shapes": {
+   "label": "Areas of simple shapes",
+   "block": "va-t1",
+   "tip": "Rectangle, triangle, trapezium."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "variable-force-graph",
+   "id": "eab8f52f-b5b2-4607-b77a-07dfc647e277",
+   "name": "Graphical representation of a variable force",
+   "blocks": [
+    {
+     "id": "vf-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A constant force is rare; most forces **vary** with position (a spring, a tiring person, air drag). For a force $F(x)$ along $x$, the trick is to cut the motion into **small displacements** $\\Delta x$ over which the force is almost constant.",
+     "concepts": [
+      "variable-force"
+     ]
+    },
+    {
+     "id": "blk-fig-strips",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-strips",
+     "tool": "force_area",
+     "params": {
+      "fn": "2.2 + 2.2*(1 - exp(-0.45*x)) - 0.05*x",
+      "x_max": 10,
+      "y_max": 5,
+      "xi": 1.5,
+      "xf": 8.5,
+      "strips": 6,
+      "highlight": 2,
+      "ticks": true,
+      "unit": "J"
+     },
+     "caption": "Work by a varying force as strips (Fig. 5.3). Increase the number of strips: the sum closes in on the exact area.",
+     "controls": [
+      "strips",
+      "xi",
+      "xf"
+     ],
+     "concepts": [
+      "strip-sum"
+     ]
+    },
+    {
+     "id": "vf-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Over one small step the force is nearly constant, so {{fig-strips.strip|one strip}} gives $\\Delta W = F(x)\\,\\Delta x$, the area of a thin rectangle. {{fig-strips.strips|All the strips}} together give the total work from {{fig-strips.xi|$x_i$}} to {{fig-strips.xf|$x_f$}}.",
+     "concepts": [
+      "strip-sum"
+     ]
+    },
+    {
+     "id": "vf-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "From rectangles to an integral",
+     "given": "a force $F(x)$ from $x_i$ to $x_f$",
+     "steps": [
+      {
+       "latex": "\\Delta W = F(x)\\,\\Delta x",
+       "why": "over a small step the force is almost constant"
+      },
+      {
+       "latex": "W \\cong \\sum_{x_i}^{x_f} F(x)\\,\\Delta x",
+       "why": "add the rectangles (an approximation)"
+      },
+      {
+       "latex": "W = \\lim_{\\Delta x \\to 0}\\sum_{x_i}^{x_f} F(x)\\,\\Delta x",
+       "why": "let the steps shrink: the sum becomes exact"
+      },
+      {
+       "latex": "W = \\int_{x_i}^{x_f} F(x)\\,dx",
+       "why": "this limit is the definite integral"
+      }
+     ],
+     "result": "W = \\int_{x_i}^{x_f} F(x)\\,dx",
+     "quick": "$W = \\int_{x_i}^{x_f} F(x)\\,dx$, the limit of $\\sum F\\,\\Delta x$.",
+     "concepts": [
+      "work-integral"
+     ]
+    },
+    {
+     "id": "vf-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "In a question, \\\"work done by a variable force\\\" means either **integrate** $F(x)$ (when a formula is given) or **find the area** under the $F$–$x$ graph (when a graph is given)."
+    },
+    {
+     "id": "vf-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "vf-chk-q1",
+       "q": "The work done by a variable force $F(x)$ from $x_i$ to $x_f$ is:",
+       "options": [
+        "$\\int_{x_i}^{x_f} F(x)\\,dx$",
+        "$F(x_f)\\,(x_f - x_i)$",
+        "$F(x_f) - F(x_i)$",
+        "$dF/dx$"
+       ],
+       "answer": 0,
+       "why": "Add $F\\,\\Delta x$ over the path and let $\\Delta x \\to 0$: the integral."
+      },
+      {
+       "id": "vf-chk-q2",
+       "q": "Using more and thinner strips under an $F$–$x$ curve:",
+       "options": [
+        "changes the work done",
+        "makes the force constant",
+        "always overestimates the work",
+        "brings the sum closer to the exact work"
+       ],
+       "answer": 3,
+       "why": "As $\\Delta x \\to 0$ the sum of strips approaches the area under the curve."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "area-under-curve",
+   "id": "5d8bdad6-e679-4a32-8daa-47a38d3f4bc1",
+   "name": "Area under the force-displacement curve",
+   "blocks": [
+    {
+     "id": "va-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Work as an area",
+     "text": "The work done by a force $F(x)$ is the **area under the $F$–$x$ curve** between the initial and final positions. Area **above** the $x$-axis is positive work; area **below** it is negative work.",
+     "latex": "W = \\int_{x_i}^{x_f} F(x)\\,dx",
+     "quick": "Work = area under the $F$–$x$ graph; area below the axis counts negative.",
+     "concepts": [
+      "area-work"
+     ]
+    },
+    {
+     "id": "va-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.5** A woman pushes a trunk on a rough platform with 100 N over 10 m. Then she tires, and her force falls **linearly** to 50 N over the next 10 m. Friction is 50 N throughout. Find the work done by each force over 20 m.",
+     "steps": [
+      "Plot both forces against displacement (graph below). Friction opposes the motion, so it is drawn on the negative side.",
+      "Woman's work = area of rectangle ABCD + area of trapezium CEID: $W_F = 100\\times10 + \\tfrac{1}{2}(100 + 50)\\times10$.",
+      "$W_F = 1000 + 750 = 1750$ J.",
+      "Friction's work = area of rectangle AGHI: $W_f = (-50)\\times20 = -1000$ J.",
+      "Net work = $1750 - 1000 = 750$ J, which by the WE theorem is the trunk's gain in kinetic energy."
+     ],
+     "concepts": [
+      "area-work"
+     ]
+    },
+    {
+     "id": "blk-fig-trunk",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-trunk",
+     "tool": "fx_graph",
+     "params": {
+      "forces": [
+       {
+        "id": "F",
+        "label": "F",
+        "points": [
+         [
+          0,
+          100
+         ],
+         [
+          10,
+          100
+         ],
+         [
+          20,
+          50
+         ]
+        ],
+        "color": "v"
+       },
+       {
+        "id": "f",
+        "label": "f",
+        "points": [
+         [
+          0,
+          -50
+         ],
+         [
+          20,
+          -50
+         ]
+        ],
+        "color": "a"
+       }
+      ],
+      "x_max": 23,
+      "y_max": 125,
+      "y_min": -70,
+      "x_ticks": [
+       {
+        "at": 10,
+        "label": "10 m"
+       },
+       {
+        "at": 20,
+        "label": "20 m"
+       }
+      ],
+      "y_ticks": [
+       100,
+       50,
+       -50
+      ],
+      "x_label": "x",
+      "y_label": "Force (N)",
+      "vertices": [
+       {
+        "at": [
+         0,
+         100
+        ],
+        "text": "B"
+       },
+       {
+        "at": [
+         10,
+         100
+        ],
+        "text": "C"
+       },
+       {
+        "at": [
+         20,
+         50
+        ],
+        "text": "E"
+       },
+       {
+        "at": [
+         0,
+         0
+        ],
+        "text": "A"
+       },
+       {
+        "at": [
+         10,
+         0
+        ],
+        "text": "D"
+       },
+       {
+        "at": [
+         20,
+         0
+        ],
+        "text": "I"
+       },
+       {
+        "at": [
+         0,
+         -50
+        ],
+        "text": "G"
+       },
+       {
+        "at": [
+         20,
+         -50
+        ],
+        "text": "H"
+       }
+      ]
+     },
+     "caption": "The woman's force F and friction f against displacement (Fig. 5.4). Change her push or the friction and read each area.",
+     "controls": [
+      {
+       "param": "forces.0.points.0.1",
+       "paths": [
+        "forces.0.points.0.1",
+        "forces.0.points.1.1"
+       ],
+       "label": "push at first",
+       "min": 0,
+       "max": 120,
+       "step": 5,
+       "unit": "N"
+      },
+      {
+       "param": "forces.0.points.1.0",
+       "label": "tires after",
+       "min": 0,
+       "max": 20,
+       "step": 1,
+       "unit": "m"
+      },
+      {
+       "param": "forces.0.points.2.1",
+       "label": "push at 20 m",
+       "min": 0,
+       "max": 120,
+       "step": 5,
+       "unit": "N"
+      },
+      {
+       "param": "forces.1.points.0.1",
+       "paths": [
+        "forces.1.points.0.1",
+        "forces.1.points.1.1"
+       ],
+       "label": "friction",
+       "min": -100,
+       "max": 0,
+       "step": 5,
+       "unit": "N"
+      }
+     ],
+     "concepts": [
+      "area-work"
+     ]
+    },
+    {
+     "id": "va-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Read the graph as areas: {{fig-trunk.f-F|the woman's force}} encloses a rectangle and a trapezium above the axis (positive work), while {{fig-trunk.f-f|friction}} encloses a rectangle **below** the axis (negative work).",
+     "concepts": [
+      "area-work"
+     ]
+    },
+    {
+     "id": "va-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Shape under the graph",
+      "Area"
+     ],
+     "rows": [
+      [
+       "Rectangle (constant force)",
+       "$F\\times\\Delta x$"
+      ],
+      [
+       "Triangle (force rising or falling from zero)",
+       "$\\tfrac{1}{2}\\times\\text{base}\\times\\text{height}$"
+      ],
+      [
+       "Trapezium (force changing linearly)",
+       "$\\tfrac{1}{2}(F_1 + F_2)\\times\\Delta x$"
+      ]
+     ],
+     "title": "Areas you will need",
+     "quick": "Rectangle $F\\Delta x$; triangle $\\tfrac{1}{2}bh$; trapezium $\\tfrac{1}{2}(F_1 + F_2)\\Delta x$.",
+     "concepts": [
+      "area-shapes"
+     ]
+    },
+    {
+     "id": "va-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "At $x = 20$ m the woman's force is 50 N, **not zero**: her graph ends at E, above the axis. Do not close the trapezium down to zero force.",
+     "quick": "Her force at 20 m is 50 N, not 0.",
+     "concepts": [
+      "area-work"
+     ]
+    },
+    {
+     "id": "va-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "va-chk-q1",
+       "q": "A force rises linearly from 0 to 20 N over 4 m. The work done is:",
+       "options": [
+        "80 J",
+        "20 J",
+        "40 J",
+        "5 J"
+       ],
+       "answer": 2,
+       "why": "Triangle area: $\\tfrac{1}{2}\\times4\\times20 = 40$ J."
+      },
+      {
+       "id": "va-chk-q2",
+       "q": "On an F–x graph, area below the x-axis represents:",
+       "options": [
+        "no work",
+        "negative work",
+        "positive work",
+        "power"
+       ],
+       "answer": 1,
+       "why": "F is negative there, so F dx is negative."
+      }
+     ],
+     "explain": {
+      "prompt": "In Example 5.5, how do you get the woman's work from the graph?",
+      "key_points": [
+       "Her force is 100 N from 0 to 10 m: a rectangle of area $100\\times10 = 1000$ J",
+       "From 10 m to 20 m it falls linearly to 50 N: a trapezium",
+       "Trapezium area $= \\tfrac{1}{2}(100 + 50)\\times10 = 750$ J",
+       "Total $W = 1000 + 750 = 1750$ J"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "For a varying force, take small steps: $\\Delta W = F(x)\\,\\Delta x$, a thin rectangle.",
+  "Add the rectangles and let $\\Delta x \\to 0$: $W = \\int_{x_i}^{x_f} F(x)\\,dx$.",
+  "Work = area under the $F$–$x$ graph; area below the $x$-axis is negative work.",
+  "Trunk: $W_F = 100\\times10 + \\tfrac{1}{2}(100 + 50)\\times10 = 1750$ J; friction $W_f = -1000$ J.",
+  "Shapes: rectangle $F\\Delta x$, triangle $\\tfrac{1}{2}bh$, trapezium $\\tfrac{1}{2}(F_1 + F_2)\\Delta x$."
+ ]
+}

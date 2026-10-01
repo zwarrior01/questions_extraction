@@ -5,6 +5,7 @@ const F = require(path.join(repo, 'frontend/notes/figures.js'));
 global.QXFigures = F;
 require(path.join(repo, 'frontend/notes/figures-bio.js'));
 require(path.join(repo, 'frontend/notes/figures-bio-diversity.js'));
+require(path.join(repo, 'frontend/notes/figures-phys.js'));
 const bank = require(path.join(repo, 'frontend/notes/data/figures', ch + '.json'));
 const out = bank.figures.map(f => {
     const svg = F.render(f.tool, f.params, { id: f.id });

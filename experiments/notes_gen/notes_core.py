@@ -227,6 +227,9 @@ def plain_math_fields(note: dict) -> list:
     # figure-link ids ({{mom-vec.p1|words}}) are not maths
     out = []
     for p, s in text_fields(body):
+        # a formula's symbol list is drawn as maths by the page ($sym$), and slider names are never shown as text
+        if "controls" in p or (len(p) >= 3 and p[-3] == "where" and p[-1] == 0):
+            continue
         t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
         if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
             t = re.sub(r"[A-Za-z]_\{?\w+\}?", " ", t)

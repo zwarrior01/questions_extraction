@@ -1,0 +1,1148 @@
+/* ==========================================================================
+   Physics figure tools (QXFigures pack). Load after figures.js.
+
+   Each tool draws a textbook situation from values, so the same drawing serves
+   the notes (with sliders: controls + readout, see figures.js "Live figures")
+   and questions (fixed values, no sliders, no worked-out numbers on the figure).
+   A figure shows the given values and symbols only; anything a student would
+   be asked to find stays in the readout, which questions never show.
+
+     Class 11, Work, Energy and Power:
+       dot_product (Fig 5.1), work_force (5.2), force_area (5.3),
+       fx_graph (5.4), free_fall_energy (5.5), vertical_circle (5.6),
+       spring_block (5.7 a–c, 5.9), spring_work_graph (5.7 d),
+       spring_energy (5.8), collision_2d (5.10), potential_curve (5.11, 5.12),
+       carry_vs_pull (5.13), ball_rows (5.14), pendulum (5.15),
+       collision_1d, energy_bars, incline_energy, lift_power
+   ========================================================================== */
+(function (root) {
+    'use strict';
+    const F = root.QXFigures || (typeof module !== 'undefined' && typeof require === 'function' ? require('./figures.js') : null);
+    if (!F) throw new Error('figures-phys.js needs figures.js loaded first');
+    const { esc, num, deg, cvar, richText, checkParams, compileFn, defs, MK } = F.kit;
+    const G = 9.8;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    /* ---- numbers for readouts: about 3 significant figures, a real minus sign ---- */
+    const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+    function fmt(v, unit) {
+        if (v == null || !isFinite(v)) return '—';
+        const a = Math.abs(v);
+        let s;
+        if (a < 5e-4) s = '0';
+        else if (a >= 1e5 || a < 1e-2) {
+            const e = Math.floor(Math.log10(a));
+            s = `${num(v / 10 ** e, 2)} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
+        } else s = a >= 100 ? num(v, 0) : a >= 10 ? num(v, 1) : num(v, 2);
+        return s.replace(/^-/, '−') + (unit ? ` ${unit}` : '');
+    }
+    // a given value on the figure ("F = 50 N"), or just the symbol when values are hidden
+    const given = (p, sym, v, unit) => (p.values === false ? sym : `${sym} = ${fmt(v, unit)}`);
+
+    /* ---- drawing helpers ---- */
+    function figure(id, W, H, body, label, key) {
+        const dim = (n, c) => `<marker id="${id}-dim-${n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:var(${c})"/></marker>`;
+        return `<svg data-fig="${esc(id)}" class="fig-phys" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="Caveat, Kalam, cursive">${defs(id)}`
+            + `<defs><filter id="${id}-rough" filterUnits="userSpaceOnUse" x="-30" y="-30" width="${W + 60}" height="${H + 60}"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter>`
+            + `${dim('ink', '--ink')}${dim('pencil', '--pencil')}${dim('amber', '--amber')}${dim('v', '--fig-v')}${dim('a', '--fig-a')}${dim('green', '--green')}</defs>`
+            + (key && key.length ? `<metadata data-answer-key="${esc(JSON.stringify(key))}"></metadata>` : '') + body + '</svg>';
+    }
+    const R = id => ` filter="url(#${id}-rough)"`;
+    const tx = (x, y, s, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 20}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.rotate != null ? ` transform="rotate(${num(o.rotate, 1)} ${num(x, 1)} ${num(y, 1)})"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color ? cvar(o.color) : 'var(--ink)'}">${richText(String(s))}</text>`;
+    const ln = (x1, y1, x2, y2, c = 'ink', w = 2, dash) => `<line x1="${num(x1, 1)}" y1="${num(y1, 1)}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${cvar(c)}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash === true ? '6 5' : dash}"` : ''} stroke-linecap="round"/>`;
+    const arr = (id, x1, y1, x2, y2, c = 'ink', w = 2.6, dash) => Math.hypot(x2 - x1, y2 - y1) < 3 ? '' :
+        `<line x1="${num(x1, 1)}" y1="${num(y1, 1)}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${cvar(c)}" stroke-width="${w}"${dash ? ' stroke-dasharray="7 5"' : ''} stroke-linecap="round"${Math.hypot(x2 - x1, y2 - y1) > 9 ? ` marker-end="url(#${id}-${MK[c] || 'ink'})"` : ''}/>`;
+    // a dimension line with heads at both ends
+    const dim = (id, x1, y1, x2, y2, c = 'ink', w = 1.5) => Math.hypot(x2 - x1, y2 - y1) < 6 ? '' :
+        `<line x1="${num(x1, 1)}" y1="${num(y1, 1)}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${cvar(c)}" stroke-width="${w}" marker-start="url(#${id}-dim-${MK[c] || 'ink'})" marker-end="url(#${id}-dim-${MK[c] || 'ink'})"/>`;
+    // arc for angles given anticlockwise from +x (y up), in degrees
+    function arc(cx, cy, r, a0, a1, c = 'ink', w = 1.6) {
+        if (Math.abs(a1 - a0) < 0.5) return '';
+        const p = a => [cx + r * Math.cos(deg(a)), cy - r * Math.sin(deg(a))];
+        const [x0, y0] = p(a0), [x1, y1] = p(a1);
+        return `<path d="M${num(x0, 1)},${num(y0, 1)} A${r},${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 0 : 1} ${num(x1, 1)},${num(y1, 1)}" style="fill:none;stroke:${cvar(c)}" stroke-width="${w}"/>`;
+    }
+    // small square marking a right angle at (x, y) between unit directions u and v (screen coordinates)
+    const rightMark = (x, y, u, v, s = 9, c = 'pencil') => `<path d="M${num(x + u[0] * s, 1)},${num(y + u[1] * s, 1)} L${num(x + (u[0] + v[0]) * s, 1)},${num(y + (u[1] + v[1]) * s, 1)} L${num(x + v[0] * s, 1)},${num(y + v[1] * s, 1)}" style="fill:none;stroke:${cvar(c)}" stroke-width="1.3"/>`;
+    function ground(x1, x2, y, c = 'ink') {
+        let h = '';
+        for (let x = x1 + 10; x <= x2; x += 14) h += `<line x1="${num(x, 1)}" y1="${num(y, 1)}" x2="${num(x - 9, 1)}" y2="${num(y + 9, 1)}"/>`;
+        return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" style="stroke:${cvar(c)}" stroke-width="2.2"/><g style="stroke:${cvar(c)}" stroke-width="1.2">${h}</g>`;
+    }
+    function wall(x, y1, y2, c = 'ink') {
+        let h = '';
+        for (let y = y1 + 4; y <= y2; y += 14) h += `<line x1="${x}" y1="${num(y, 1)}" x2="${x - 9}" y2="${num(y + 9, 1)}"/>`;
+        return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" style="stroke:${cvar(c)}" stroke-width="2.4"/><g style="stroke:${cvar(c)}" stroke-width="1.2">${h}</g>`;
+    }
+    function ceiling(x1, x2, y, c = 'ink') {
+        let h = '';
+        for (let x = x1 + 4; x <= x2; x += 14) h += `<line x1="${num(x, 1)}" y1="${y}" x2="${num(x + 9, 1)}" y2="${y - 9}"/>`;
+        return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" style="stroke:${cvar(c)}" stroke-width="2.4"/><g style="stroke:${cvar(c)}" stroke-width="1.2">${h}</g>`;
+    }
+    // a drawn coil spring from x1 to x2 at height y: loops crowd together when it is compressed
+    function coil(x1, x2, y, n = 9, r = 10, c = 'ink') {
+        const lead = 10, a = x1 + lead, b = x2 - lead, L = b - a, N = n * 28, pts = [[x1, y], [a, y]];
+        for (let k = 0; k <= N; k++) {
+            const t = k / N, th = 2 * Math.PI * n * t;
+            pts.push([a + L * t + 0.8 * r * Math.cos(th) - 0.8 * r, y - r * Math.sin(th)]);
+        }
+        pts.push([b, y], [x2, y]);
+        return `<path d="M${pts.map(q => `${num(q[0], 1)},${num(q[1], 1)}`).join(' L')}" style="fill:none;stroke:${cvar(c)}" stroke-width="1.9" stroke-linejoin="round"/>`;
+    }
+    const ball = (x, y, r, fill = 'var(--fig-v)', c = 'ink') => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(r, 1)}" style="fill:${fill};stroke:${cvar(c)}" stroke-width="1.6"/>`;
+    const box = (x, y, w, h, fill = 'var(--fig-box, #9CCBEA)', dash) => `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(w, 1)}" height="${num(h, 1)}" rx="2" style="fill:${dash ? 'none' : fill};stroke:${dash ? 'var(--pencil)' : 'var(--ink)'}" stroke-width="${dash ? 1.6 : 2}"${dash ? ' stroke-dasharray="6 4"' : ''}/>`;
+    const part = (id, name, body, extra = '') => `<g data-figpart="${id}:${name}"${extra}>${body}</g>`;
+    const shade = (pts, fill, opacity = 1) => `<path d="M${pts.map(q => `${num(q[0], 1)},${num(q[1], 1)}`).join(' L')} Z" style="fill:${fill};stroke:none" opacity="${opacity}"/>`;
+    const poly = (pts, c = 'ink', w = 2.4, dash) => `<path d="M${pts.map(q => `${num(q[0], 1)},${num(q[1], 1)}`).join(' L')}" style="fill:none;stroke:${cvar(c)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash ? ' stroke-dasharray="6 5"' : ''}/>`;
+
+    // a plot frame: maps values to the box [L, R] × [T, B]; axes cross at 0 when 0 is in range
+    function frame(o) {
+        const { L, R: Rr, T, B } = o;
+        const X = x => L + (x - o.x0) / ((o.x1 - o.x0) || 1) * (Rr - L);
+        const Y = y => B - (y - o.y0) / ((o.y1 - o.y0) || 1) * (B - T);
+        const ax = o.y0 <= 0 && o.y1 >= 0 ? Y(0) : B, ay = o.x0 <= 0 && o.x1 >= 0 ? X(0) : L;
+        let body = `<g style="stroke:var(--ink)" stroke-width="2"><line x1="${num(ay, 1)}" y1="${B + 6}" x2="${num(ay, 1)}" y2="${T - 14}" marker-end="url(#${o.id}-ink)"/>
+            <line x1="${L - 6}" y1="${num(ax, 1)}" x2="${Rr + 18}" y2="${num(ax, 1)}" marker-end="url(#${o.id}-ink)"/></g>`;
+        body += tx(Rr + 18, ax + 26, o.xLabel || 'x', { anchor: 'end', size: 21 }) + tx(ay - 10, T - 2, o.yLabel || 'y', { anchor: 'end', size: 21 });
+        (o.xTicks || []).forEach(t => {
+            const v = typeof t === 'object' ? t.at : t, s = typeof t === 'object' ? t.label : fmt(t);
+            body += ln(X(v), ax, X(v), ax + 6, 'ink', 1.4) + tx(X(v), ax + 24, s, { anchor: 'middle', size: 18, color: 'pencil' });
+        });
+        (o.yTicks || []).forEach(t => {
+            const v = typeof t === 'object' ? t.at : t, s = typeof t === 'object' ? t.label : fmt(t);
+            body += ln(ay - 6, Y(v), ay, Y(v), 'ink', 1.4) + tx(ay - 10, Y(v) + 6, s, { anchor: 'end', size: 18, color: 'pencil' });
+        });
+        return { X, Y, ax, ay, body };
+    }
+    // evenly spaced round tick values covering [a, b]
+    function niceTicks(a, b, n = 5) {
+        const span = b - a || 1, raw = span / n, mag = 10 ** Math.floor(Math.log10(raw));
+        const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || raw;
+        const out = [];
+        for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(10));
+        return out;
+    }
+    const key = list => list.map(([p, t], i) => ({ n: i + 1, part: p, text: t }));
+
+    const reg = (name, fam) => F.register(name, Object.assign({ subjects: ['Physics'], pack: 'phys' }, fam));
+    const VALUES = { type: 'boolean', desc: 'false: show symbols only (F, d, θ) instead of the given numbers' };
+
+    /* ======================================================================
+       Fig 5.1  scalar product: A·B = AB cos θ, and the two projections
+       ====================================================================== */
+    reg('dot_product', {
+        title: 'Scalar (dot) product of two vectors, with projections',
+        use_when: 'A·B = AB cos θ; the projection of B on A (B cos θ) or of A on B (A cos θ); the sign of a dot product.',
+        params: {
+            A: { type: 'number', required: true, min: 0.1, desc: 'magnitude of A (drawn along +x)' },
+            B: { type: 'number', required: true, min: 0.1, desc: 'magnitude of B' },
+            theta: { type: 'number', required: true, min: 0, max: 180, desc: 'angle between A and B, degrees' },
+            show: { type: 'string', enum: ['angle', 'proj_b', 'proj_a', 'both'], desc: 'angle only, projection of B on A, of A on B, or both' },
+            names: { type: 'object', desc: 'vector names, default {"A":"A","B":"B"}' },
+            values: VALUES
+        },
+        parts: 'vec-a, vec-b, angle, proj-b, proj-a',
+        example: { A: 4, B: 3, theta: 50, show: 'proj_b' },
+        controls: [
+            { param: 'A', label: 'A', min: 1, max: 6, step: 0.5 },
+            { param: 'B', label: 'B', min: 1, max: 6, step: 0.5 },
+            { param: 'theta', label: 'θ', min: 0, max: 180, step: 5, unit: '°' }
+        ],
+        readout(p) {
+            const c = Math.cos(deg(p.theta)), d = p.A * p.B * c;
+            return [['A·B = AB cos θ', fmt(d)], ['B cos θ (B along A)', fmt(p.B * c)], ['A cos θ (A along B)', fmt(p.A * c)],
+                ['sign of A·B', Math.abs(c) < 1e-9 ? 'zero: A ⟂ B' : c > 0 ? 'positive: θ < 90°' : 'negative: θ > 90°', Math.abs(c) < 1e-9 ? 'note' : c > 0 ? 'good' : 'bad']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const nA = (p.names && p.names.A) || 'A', nB = (p.names && p.names.B) || 'B', show = p.show || 'angle';
+            const t = deg(p.theta), c = Math.cos(t), s = Math.sin(t);
+            const tipB = [p.B * c, p.B * s], footB = [p.B * c, 0], kA = p.A * c, footA = [kA * c, kA * s];
+            const pts = [[0, 0], [p.A, 0], tipB];
+            if (show === 'proj_a' || show === 'both') pts.push(footA);
+            const minX = Math.min(...pts.map(q => q[0])), maxX = Math.max(...pts.map(q => q[0]));
+            const maxY = Math.max(0.2, ...pts.map(q => q[1]));
+            const sc = Math.min(400 / ((maxX - minX) || 1), 190 / maxY, 80);
+            const ox = 80 + (400 - (maxX - minX) * sc) / 2 - minX * sc, oy = 240;
+            const X = x => ox + x * sc, Y = y => oy - y * sc;
+            let body = '';
+            // projection of B on A: drop a perpendicular from B's tip to A's line
+            if (show === 'proj_b' || show === 'both') {
+                const ext = footB[0] < 0 ? ln(X(0), Y(0), X(footB[0]) - 10, Y(0), 'pencil', 1.4, true) : '';
+                body += part(id, 'proj-b', `${ext}${ln(X(tipB[0]), Y(tipB[1]), X(footB[0]), Y(0), 'amber', 1.6, true)}
+                    ${Math.abs(c) > 0.05 && s > 0.05 ? rightMark(X(footB[0]), Y(0), [footB[0] < 0 ? 1 : -1, 0], [0, -1], 8, 'amber') : ''}
+                    ${dim(id, X(0), oy + 24, X(footB[0]), oy + 24, 'amber')}
+                    ${tx((X(0) + X(footB[0])) / 2, oy + 48, `${nB} cos θ`, { anchor: 'middle', color: 'amber', size: 20 })}`);
+            }
+            // projection of A on B: drop a perpendicular from A's tip to B's line
+            if (show === 'proj_a' || show === 'both') {
+                const u = [c, -s], nrm = [-s, -c];                     // along B and its outward normal (screen)
+                const ext = kA < 0 ? ln(X(0), Y(0), X(footA[0]) + u[0] * -10, Y(footA[1]) + u[1] * -10, 'pencil', 1.4, true) : '';
+                const off = 22, a0 = [X(0) + nrm[0] * off, Y(0) + nrm[1] * off], a1 = [X(footA[0]) + nrm[0] * off, Y(footA[1]) + nrm[1] * off];
+                const mid = [(a0[0] + a1[0]) / 2 + nrm[0] * 14, (a0[1] + a1[1]) / 2 + nrm[1] * 14];
+                let rot = -p.theta;
+                if (rot < -90) rot += 180;
+                body += part(id, 'proj-a', `${ext}${ln(X(p.A), Y(0), X(footA[0]), Y(footA[1]), 'v', 1.6, true)}
+                    ${Math.abs(kA) > 0.05 && s > 0.05 ? rightMark(X(footA[0]), Y(footA[1]), kA > 0 ? [-u[0], -u[1]] : u, [(X(p.A) - X(footA[0])) / (Math.hypot(X(p.A) - X(footA[0]), Y(0) - Y(footA[1])) || 1), (Y(0) - Y(footA[1])) / (Math.hypot(X(p.A) - X(footA[0]), Y(0) - Y(footA[1])) || 1)], 8, 'v') : ''}
+                    ${dim(id, a0[0], a0[1], a1[0], a1[1], 'v')}
+                    ${tx(mid[0], mid[1] + 6, `${nA} cos θ`, { anchor: 'middle', color: 'v', size: 20, rotate: rot })}`);
+            }
+            body += part(id, 'vec-a', `<g${R(id)}>${arr(id, X(0), Y(0), X(p.A), Y(0), 'ink', 3)}</g>${tx(X(p.A) - 4, Y(0) + (show === 'proj_b' || show === 'both' ? -12 : 26), given(p, nA, p.A), { anchor: 'end', weight: 700 })}`);
+            const mb = [X(tipB[0] * 0.55), Y(tipB[1] * 0.55)], side = c >= 0 ? -1 : 1;
+            body += part(id, 'vec-b', `<g${R(id)}>${arr(id, X(0), Y(0), X(tipB[0]), Y(tipB[1]), 'a', 3)}</g>${tx(mb[0] + side * s * 20 - 4 * side, mb[1] - c * 0 - 12, given(p, nB, p.B), { anchor: side < 0 ? 'end' : 'start', color: 'a', weight: 700 })}`);
+            if (p.theta > 0.5) {
+                const r = 30, mid = deg(p.theta / 2);
+                body += part(id, 'angle', `${arc(X(0), Y(0), r, 0, p.theta, 'ink')}${tx(X(0) + (r + 14) * Math.cos(mid), Y(0) - (r + 14) * Math.sin(mid) + 7, p.values === false ? 'θ' : `θ = ${num(p.theta, 0)}°`, { anchor: Math.cos(mid) > 0.3 ? 'start' : Math.cos(mid) < -0.3 ? 'end' : 'middle', size: 19 })}`);
+            }
+            return figure(id, 560, 300, body, label, key([['vec-a', `vector ${nA}`], ['vec-b', `vector ${nB}`], ['angle', 'angle θ between them'],
+                ['proj-b', `projection of ${nB} on ${nA}`], ['proj-a', `projection of ${nA} on ${nB}`]]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.2  a constant force F at angle θ moves a block through d
+       ====================================================================== */
+    reg('work_force', {
+        title: 'Work done by a constant force at an angle to the displacement',
+        use_when: 'W = F d cos θ; positive, zero and negative work; the component of a force along the displacement.',
+        params: {
+            F: { type: 'number', required: true, min: 0, desc: 'force, N' },
+            theta: { type: 'number', required: true, min: 0, max: 180, desc: 'angle between F and the displacement, degrees' },
+            d: { type: 'number', required: true, min: 0, desc: 'displacement, m (to the right)' },
+            components: { type: 'boolean', desc: 'show F cos θ and F sin θ (default true)' },
+            values: VALUES
+        },
+        parts: 'block, force, along, perp, displacement, angle',
+        example: { F: 50, theta: 30, d: 4 },
+        controls: [
+            { param: 'F', label: 'F', min: 0, max: 100, step: 5, unit: 'N' },
+            { param: 'theta', label: 'θ', min: 0, max: 180, step: 5, unit: '°' },
+            { param: 'd', label: 'd', min: 0.5, max: 10, step: 0.5, unit: 'm' }
+        ],
+        readout(p) {
+            const c = Math.cos(deg(p.theta)), W = p.F * p.d * c;
+            const kind = Math.abs(c) < 1e-9 || p.F === 0 || p.d === 0 ? ['zero work', 'note'] : c > 0 ? ['positive work', 'good'] : ['negative work', 'bad'];
+            return [['F cos θ (along d)', fmt(p.F * c, 'N')], ['F sin θ (across d)', fmt(p.F * Math.sin(deg(p.theta)), 'N')],
+                ['W = F d cos θ', fmt(W, 'J')], ['so the force does', kind[0], kind[1]]];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const gy = 236, bw = 92, bh = 66, t = deg(p.theta), Lf = p.F > 0 ? clamp(70 + p.F * 1.25, 70, 200) : 0;
+            // a force pulling backwards starts at the block's back corner, with room left for it
+            const back = p.theta > 90, x0 = back ? 40 + Lf * -Math.cos(t) + 50 : 50, dpx = Math.min(clamp(150 + p.d * 26, 170, 420), 548 - bw - x0);
+            const ox = back ? x0 : x0 + bw, oy = gy - bh;
+            const tip = [ox + Lf * Math.cos(t), oy - Lf * Math.sin(t)];
+            let body = ground(14, 548, gy);
+            body += part(id, 'displacement', `${box(x0 + dpx, gy - bh, bw, bh, '', true)}${dim(id, x0, gy + 30, x0 + dpx, gy + 30, 'v', 2)}
+                ${ln(x0, gy + 16, x0, gy + 40, 'pencil', 1.2)}${ln(x0 + dpx, gy + 16, x0 + dpx, gy + 40, 'pencil', 1.2)}
+                ${tx(x0 + dpx / 2, gy + 58, given(p, 'd', p.d, 'm'), { anchor: 'middle', color: 'v', size: 22 })}`);
+            body += part(id, 'block', `${box(x0, gy - bh, bw, bh)}${tx(x0 + bw / 2, gy - bh / 2 + 8, 'm', { anchor: 'middle', size: 24 })}`);
+            if (Lf) {
+                const tilted = p.theta % 180 !== 0 && Math.abs(p.theta - 90) > 0.5;
+                if (p.components !== false && tilted) {
+                    body += part(id, 'along', `${arr(id, ox, oy, tip[0], oy, 'amber', 2.4, true)}${tx((ox + tip[0]) / 2, oy + 24, 'F cos θ', { anchor: 'middle', color: 'amber', size: 20 })}`);
+                    body += part(id, 'perp', `${arr(id, tip[0], oy, tip[0], tip[1], 'pencil', 2, true)}${tx(tip[0] + (p.theta < 90 ? 10 : -10), (oy + tip[1]) / 2 + 6, 'F sin θ', { anchor: p.theta < 90 ? 'start' : 'end', color: 'pencil', size: 19 })}`);
+                }
+                const lx = tip[0] + (Math.cos(t) >= 0 ? 10 : -10);
+                body += part(id, 'force', `<g${R(id)}>${arr(id, ox, oy, tip[0], tip[1], 'a', 3.4)}</g>${tx(lx, tip[1] - 10, given(p, 'F', p.F, 'N'), { anchor: Math.cos(t) >= 0 ? 'start' : 'end', color: 'a', weight: 700, size: 23 })}`);
+                if (p.theta > 0.5 && p.theta < 179.5) {
+                    const mid = deg(p.theta / 2), r = p.theta < 40 ? 44 : 34;
+                    body += part(id, 'angle', `${tilted ? '' : ln(ox, oy, ox + 80, oy, 'pencil', 1.2, '3 4')}${arc(ox, oy, r, 0, p.theta)}${tx(ox + (r + 16) * Math.cos(mid), oy - (r + 16) * Math.sin(mid) + 7, p.values === false ? 'θ' : `${num(p.theta, 0)}°`, { anchor: Math.cos(mid) > 0.3 ? 'start' : 'middle', size: 20 })}`);
+                }
+            } else body += tx(ox + 12, oy - 12, 'F = 0', { color: 'a', size: 21 });
+            body += tx(548, 32, 'direction of motion →', { anchor: 'end', color: 'pencil', size: 19 });
+            return figure(id, 560, 310, body, label, key([['block', 'the block (mass m)'], ['force', 'force F'], ['along', 'component F cos θ along the displacement'],
+                ['perp', 'component F sin θ perpendicular to the displacement'], ['displacement', 'displacement d'], ['angle', 'angle θ between F and d']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.3  work by a variable force = area under F(x): strips → integral
+       ====================================================================== */
+    const area = (f, a, b, n = 400) => {                            // Simpson's rule
+        if (b === a) return 0;
+        const h = (b - a) / n;
+        let s = f(a) + f(b);
+        for (let k = 1; k < n; k++) s += f(a + k * h) * (k % 2 ? 4 : 2);
+        return s * h / 3;
+    };
+    reg('force_area', {
+        title: 'Work by a variable force: strips under F(x) and the area under the curve',
+        use_when: 'W ≈ Σ F(x)Δx with rectangular strips, and W = ∫F dx as the strips get thinner; area under a force–displacement graph.',
+        params: {
+            fn: { type: 'string', required: true, desc: 'F(x) as a formula in x, e.g. "2 + 3*(1 - exp(-x/2))"' },
+            x_max: { type: 'number', required: true, min: 0.1, desc: 'right end of the x axis' },
+            y_max: { type: 'number', required: true, desc: 'top of the F axis' },
+            y_min: { type: 'number', desc: 'bottom of the F axis (default 0)' },
+            xi: { type: 'number', required: true, desc: 'initial position' },
+            xf: { type: 'number', required: true, desc: 'final position' },
+            strips: { type: 'number', min: 0, max: 60, desc: 'number of rectangles; 0 = the exact area' },
+            highlight: { type: 'number', desc: 'strip number (1 = first) drawn hatched, with ΔW = F(x)Δx' },
+            ticks: { type: 'boolean', desc: 'numbered axes (default false: the textbook look, only xᵢ and x_f)' },
+            x_label: { type: 'string' }, y_label: { type: 'string' }, unit: { type: 'string', desc: 'unit of the work, e.g. "J"' }
+        },
+        parts: 'curve, strips, strip, area, xi, xf',
+        example: { fn: '2.2 + 2.2*(1 - exp(-0.45*x)) - 0.05*x', x_max: 10, y_max: 5, xi: 1.5, xf: 8.5, strips: 10, highlight: 3 },
+        controls(p) {
+            return [{ param: 'strips', label: 'strips', min: 0, max: 40, step: 1 },
+                { param: 'xi', label: 'start x', min: 0, max: p.x_max, step: p.x_max / 40 }, { param: 'xf', label: 'end x', min: 0, max: p.x_max, step: p.x_max / 40 }];
+        },
+        readout(p) {
+            const f = compileFn(p.fn), a = Math.min(p.xi, p.xf), b = Math.max(p.xi, p.xf), n = Math.round(p.strips || 0), exact = area(f, a, b);
+            const rows = [['exact area ∫F dx', fmt(exact, p.unit || '')]];
+            if (!n) rows.push(['strips = 0', 'shows the exact area', 'note']);
+            if (n > 0) {
+                const dx = (b - a) / n;
+                let sum = 0;
+                for (let k = 0; k < n; k++) sum += f(a + k * dx) * dx;
+                rows.unshift(['Δx', fmt(dx)], [`sum of ${n} strips Σ F Δx`, fmt(sum, p.unit || '')]);
+                rows.push(['strips miss by', exact ? `${fmt(Math.abs(sum - exact) / Math.abs(exact) * 100)} %` : '—', 'note']);
+            }
+            return rows;
+        },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            try { const f = compileFn(p.fn); if (!isFinite(f(p.xi)) || !isFinite(f(p.xf))) errs.push('fn is not finite between xi and xf'); }
+            catch (e) { errs.push(e.message); }
+            if (!(p.xi >= 0 && p.xf <= p.x_max && p.xi <= p.x_max)) errs.push('xi and xf must lie between 0 and x_max');
+            return errs;
+        },
+        render(p, id, label) {
+            const f = compileFn(p.fn), y0 = p.y_min || 0, n = Math.round(p.strips || 0);
+            const a = Math.min(p.xi, p.xf), b = Math.max(p.xi, p.xf);
+            const fr = frame({ id, L: 70, R: 520, T: 30, B: 268, x0: 0, x1: p.x_max, y0, y1: p.y_max, xLabel: p.x_label || 'x', yLabel: p.y_label || 'F(x)',
+                xTicks: p.ticks ? niceTicks(0, p.x_max) : [], yTicks: p.ticks ? niceTicks(y0, p.y_max).filter(v => v !== 0) : [] });
+            const { X, Y, ax } = fr;
+            let body = '';
+            if (n > 0) {
+                const dx = (b - a) / n;
+                let rects = '';
+                for (let k = 0; k < n; k++) {
+                    const xa = a + k * dx, v = f(xa);
+                    const hi = p.highlight === k + 1;
+                    rects += `<rect x="${num(X(xa), 1)}" y="${num(Math.min(Y(v), ax), 1)}" width="${num(X(xa + dx) - X(xa), 1)}" height="${num(Math.abs(ax - Y(v)), 1)}" style="fill:${hi ? `url(#${id}-hatch)` : v >= 0 ? 'var(--fig-strip, rgba(120,128,140,.28))' : 'var(--fig-neg)'};stroke:var(--pencil)" stroke-width="1"/>`;
+                }
+                body += `<defs><pattern id="${id}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--amber-soft, rgba(183,121,31,.15))"/><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--amber)" stroke-width="2"/></pattern></defs>`;
+                body += part(id, 'strips', rects);
+                if (p.highlight >= 1 && p.highlight <= n) {
+                    const xa = a + (p.highlight - 1) * dx, v = f(xa);
+                    body += part(id, 'strip', `${arr(id, X(xa + dx / 2) + 40, Y(v) - 46, X(xa + dx / 2) + 3, Y(v) - 6, 'amber', 1.6)}
+                        ${tx(X(xa + dx / 2) + 44, Y(v) - 52, 'ΔW = F(x)Δx', { color: 'amber', size: 20 })}
+                        ${dim(id, X(xa), ax + 40, X(xa + dx), ax + 40, 'amber', 1.3)}${tx(X(xa + dx / 2), ax + 60, 'Δx', { anchor: 'middle', color: 'amber', size: 18 })}`);
+                }
+            } else {
+                const pts = [];
+                for (let k = 0; k <= 80; k++) { const x = a + (b - a) * k / 80; pts.push([X(x), Y(f(x))]); }
+                body += part(id, 'area', `${shade([[X(a), ax], ...pts, [X(b), ax]], 'var(--fig-strip, rgba(120,128,140,.28))')}
+                    ${ln(X(a), ax, X(a), Y(f(a)), 'ink', 1.8)}${ln(X(b), ax, X(b), Y(f(b)), 'ink', 1.8)}
+                    ${tx((X(a) + X(b)) / 2, (ax + Y(f((a + b) / 2))) / 2 + 8, 'Work', { anchor: 'middle', size: 23 })}`);
+            }
+            const cpts = [];
+            for (let k = 0; k <= 160; k++) { const x = p.x_max * k / 160, v = f(x); if (isFinite(v) && v <= p.y_max && v >= y0) cpts.push([X(x), Y(v)]); }
+            body += part(id, 'curve', `<g${R(id)}>${poly(cpts, 'v', 2.8)}</g>`);
+            body += part(id, 'xi', `${ln(X(a), ax, X(a), ax + 8, 'ink', 1.6)}${tx(X(a), ax + 26, p.values === false || !p.ticks ? 'xᵢ' : `xᵢ = ${fmt(a)}`, { anchor: 'middle', size: 20 })}`);
+            body += part(id, 'xf', `${ln(X(b), ax, X(b), ax + 8, 'ink', 1.6)}${tx(X(b), ax + 26, p.values === false || !p.ticks ? 'x_f' : `x_f = ${fmt(b)}`, { anchor: 'middle', size: 20 })}`);
+            body += tx(X(0) - 10, ax + 24, 'O', { anchor: 'end', size: 19 });
+            return figure(id, 560, 340, fr.body + body, label, key([['curve', 'the force curve F(x)'], ['strips', 'rectangular strips'], ['strip', 'one strip: ΔW = F(x)Δx'],
+                ['area', 'area under the curve = work'], ['xi', 'initial position xᵢ'], ['xf', 'final position x_f']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.4  force–displacement graph made of straight pieces; areas = work
+       ====================================================================== */
+    const trapz = pts => pts.slice(1).reduce((s, q, i) => s + (q[0] - pts[i][0]) * (q[1] + pts[i][1]) / 2, 0);
+    reg('fx_graph', {
+        title: 'Force–displacement graph of straight pieces, with the work shown as areas',
+        use_when: 'Work from the area under an F–x graph made of lines (rectangles, triangles, trapeziums); applied and frictional forces; positive and negative areas.',
+        params: {
+            forces: { type: 'array', required: true, desc: 'list of {id, label, points: [[x, F], ...] in order of x, color (v|a|amber|green|ink), shade (default true)}' },
+            x_max: { type: 'number', required: true, min: 0.1 }, y_max: { type: 'number', required: true }, y_min: { type: 'number' },
+            x_ticks: { type: 'array', desc: 'numbers or {at, label}' }, y_ticks: { type: 'array', desc: 'numbers or {at, label}' },
+            vertices: { type: 'array', desc: 'letters at points: [{at: [x, F], text}]' },
+            x_label: { type: 'string' }, y_label: { type: 'string' }, unit: { type: 'string', desc: 'unit of work (default J)' }
+        },
+        parts: 'f-<id> for each force',
+        example: { forces: [{ id: 'F', label: 'F', points: [[0, 100], [10, 100], [20, 50]], color: 'v' }, { id: 'f', label: 'f', points: [[0, -50], [20, -50]], color: 'a' }],
+            x_max: 22, y_max: 120, y_min: -70, x_ticks: [10, 20], y_ticks: [50, 100, -50], x_label: 'x (m)', y_label: 'Force (N)' },
+        controls: [],
+        readout(p) {
+            const rows = p.forces.map(fz => [`work by ${fz.label || fz.id} (area)`, fmt(trapz(fz.points), p.unit || 'J')]);
+            if (p.forces.length > 1) rows.push(['net work (sum of areas)', fmt(p.forces.reduce((s, fz) => s + trapz(fz.points), 0), p.unit || 'J'), 'note']);
+            return rows;
+        },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            (p.forces || []).forEach((fz, i) => {
+                if (!Array.isArray(fz.points) || fz.points.length < 2) errs.push(`forces[${i}] needs at least 2 points`);
+                else fz.points.forEach((q, k) => { if (!Array.isArray(q) || q.length !== 2 || !q.every(isFinite)) errs.push(`forces[${i}].points[${k}] must be [x, F]`); else if (k && q[0] < fz.points[k - 1][0]) errs.push(`forces[${i}] points must go left to right`); });
+            });
+            return errs;
+        },
+        render(p, id, label) {
+            const y0 = p.y_min != null ? p.y_min : Math.min(0, ...p.forces.flatMap(fz => fz.points.map(q => q[1]))) * 1.2;
+            const fr = frame({ id, L: 92, R: 512, T: 30, B: 282, x0: 0, x1: p.x_max, y0, y1: p.y_max, xLabel: p.x_label || 'x', yLabel: p.y_label || 'F',
+                xTicks: p.x_ticks || niceTicks(0, p.x_max, 4), yTicks: p.y_ticks || niceTicks(y0, p.y_max, 4).filter(v => v !== 0) });
+            const { X, Y, ax } = fr;
+            let body = '';
+            p.forces.forEach(fz => {
+                const c = fz.color || 'ink', pts = fz.points.map(q => [X(q[0]), Y(q[1])]);
+                const sh = fz.shade === false ? '' : shade([[pts[0][0], ax], ...pts, [pts[pts.length - 1][0], ax]], cvar(c), 0.16);
+                const drops = fz.points.slice(1, -1).map(q => ln(X(q[0]), Y(q[1]), X(q[0]), ax, 'pencil', 1.2, '4 4')).join('')
+                    + ln(pts[pts.length - 1][0], pts[pts.length - 1][1], pts[pts.length - 1][0], ax, 'pencil', 1.2, '4 4');
+                const m = fz.points.length > 2 ? 1 : 0, lx = (fz.points[m][0] + fz.points[m + 1][0]) / 2, ly = (fz.points[m][1] + fz.points[m + 1][1]) / 2;
+                body += part(id, `f-${esc(fz.id)}`, `${sh}${drops}<g${R(id)}>${poly(pts, c, 2.8)}</g>${tx(X(lx), Y(ly) + (ly >= 0 ? -10 : 24), fz.label || fz.id, { anchor: 'middle', color: c, weight: 700, size: 22 })}`);
+            });
+            (p.vertices || []).forEach(v => { body += tx(X(v.at[0]) + 4, Y(v.at[1]) - 6, v.text, { size: 18 }); });
+            return figure(id, 560, 340, fr.body + body, label, key(p.forces.map(fz => [`f-${fz.id}`, `${fz.label || fz.id} (its area is its work)`])));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.5  a ball dropped from height H: U turns into K, E stays the same
+       ====================================================================== */
+    reg('free_fall_energy', {
+        title: 'Ball dropped from a height: potential energy turning into kinetic energy',
+        use_when: 'Conservation of mechanical energy in free fall: E = mgH = mgh + ½mv² = ½mv_f²; speed at a height.',
+        params: {
+            H: { type: 'number', required: true, min: 0.1, desc: 'height of the drop, m' },
+            h: { type: 'number', required: true, min: 0, desc: 'a height on the way down, m (≤ H)' },
+            m: { type: 'number', min: 0, desc: 'mass, kg (for the energies)' },
+            g: { type: 'number', min: 0.1, desc: 'default 9.8' },
+            bars: { type: 'boolean', desc: 'energy bars beside the drop (default true)' },
+            values: VALUES
+        },
+        parts: 'cliff, ball-top, ball-h, ball-ground, height-H, height-h, energy-U, energy-K',
+        example: { H: 20, h: 8, m: 1 },
+        controls(p) {
+            return [{ param: 'H', label: 'H', min: 5, max: 100, step: 5, unit: 'm' }, { param: 'h', label: 'h', min: 0, max: p.H, step: p.H / 20, unit: 'm' },
+                { param: 'm', label: 'm', min: 0.5, max: 10, step: 0.5, unit: 'kg' }];
+        },
+        readout(p) {
+            const g = p.g || G, m = p.m || 1, h = Math.min(p.h, p.H);
+            return [['E = mgH (at the top)', fmt(m * g * p.H, 'J')], ['U at h = mgh', fmt(m * g * h, 'J')], ['K at h = mg(H − h)', fmt(m * g * (p.H - h), 'J')],
+                ['speed at h = √(2g(H − h))', fmt(Math.sqrt(2 * g * (p.H - h)), 'm/s')], ['speed at the ground = √(2gH)', fmt(Math.sqrt(2 * g * p.H), 'm/s')]];
+        },
+        validate(p) { const e = checkParams(this.params, p); if (p.h > p.H) e.push('h must be ≤ H'); return e; },
+        render(p, id, label) {
+            const gy = 300, top = 52, Hp = gy - top, h = Math.min(p.h, p.H), yh = gy - h / p.H * Hp, bx = 178, g = p.g || G;
+            const vmax = Math.sqrt(2 * g * p.H), vh = Math.sqrt(2 * g * (p.H - h));
+            let body = ground(14, 305, gy);
+            body += part(id, 'cliff', `<rect x="24" y="${top + 9}" width="110" height="${gy - top - 9}" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="1.8"/>`);
+            body += part(id, 'ball-top', `${ball(bx, top, 9)}${tx(bx + 16, top + 6, 'v = 0', { size: 19 })}`);
+            body += part(id, 'ball-h', `${ball(bx, yh, 9)}${arr(id, bx, yh + 12, bx, yh + 12 + 8 + 34 * vh / vmax, 'v', 2.2)}${tx(bx + 16, yh + 6, 'v = v_h', { size: 19 })}`);
+            body += part(id, 'ball-ground', `${ball(bx, gy - 9, 9)}${tx(bx + 16, gy - 4, 'v = v_f', { size: 19 })}`);
+            body += part(id, 'height-H', `${dim(id, 292, top, 292, gy)}${ln(252, top, 300, top, 'pencil', 1, '3 4')}${tx(286, (top + gy) / 2 + 6, given(p, 'H', p.H, 'm'), { anchor: 'end', size: 20 })}`);
+            if (h > 0.02 * p.H) body += part(id, 'height-h', `${dim(id, 150, yh, 150, gy, 'amber')}${tx(144, (yh + gy) / 2 + 6, given(p, 'h', h, 'm'), { anchor: 'end', color: 'amber', size: 19 })}`);
+            if (p.bars !== false) {
+                const bw = 42, base = gy, full = 210, xs = [338, 408, 478], labels = ['top', 'at h', 'ground'], fr = [1, h / p.H, 0];
+                let u = '', k = '';
+                xs.forEach((x, i) => {
+                    const uh = full * fr[i], kh = full - uh;
+                    u += `<rect x="${x}" y="${num(base - uh, 1)}" width="${bw}" height="${num(uh, 1)}" style="fill:var(--amber);opacity:.75"/>`;
+                    k += `<rect x="${x}" y="${num(base - full, 1)}" width="${bw}" height="${num(kh, 1)}" style="fill:var(--fig-v);opacity:.65"/>`;
+                    body += `<rect x="${x}" y="${base - full}" width="${bw}" height="${full}" style="fill:none;stroke:var(--ink)" stroke-width="1.4"/>${tx(x + bw / 2, base + 22, labels[i], { anchor: 'middle', size: 17, color: 'pencil' })}`;
+                });
+                body += part(id, 'energy-U', u) + part(id, 'energy-K', k);
+                body += tx(336, top - 22, 'U = mgh', { color: 'amber', size: 19 }) + tx(426, top - 22, 'K = ½mv²', { color: 'v', size: 19 });
+                body += ln(330, base - full, 534, base - full, 'green', 1.6, '6 4') + tx(534, base - full - 8, 'E', { anchor: 'end', color: 'green', size: 19, weight: 700 });
+            }
+            return figure(id, 560, 330, body, label, key([['cliff', 'cliff'], ['ball-top', 'ball at the top (v = 0)'], ['ball-h', 'ball at height h'], ['ball-ground', 'ball at the ground'],
+                ['height-H', 'height H'], ['height-h', 'height h'], ['energy-U', 'potential energy U'], ['energy-K', 'kinetic energy K']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.6  bob on a string in a vertical circle (Example 5.7)
+       ====================================================================== */
+    function circleMotion(p) {
+        const g = p.g || G, L = p.L, v0 = p.v0;
+        const v2 = phi => v0 * v0 - 2 * g * L * (1 - Math.cos(phi));          // speed² at angle φ from the bottom
+        const T = phi => (p.m || 1) * (v2(phi) / L + g * Math.cos(phi));       // tension there
+        let slack = null, stop = null;
+        for (let k = 1; k <= 1800; k++) {
+            const phi = Math.PI * k / 1800;
+            if (v2(phi) < 0 && stop == null && slack == null) { stop = phi; break; }
+            if (T(phi) < -1e-9) { slack = phi; break; }
+        }
+        // refine the turning point or the slack point by bisection
+        const refine = (f, lo, hi) => { for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (f(mid) < 0) hi = mid; else lo = mid; } return (lo + hi) / 2; };
+        if (stop != null) stop = refine(v2, stop - Math.PI / 1800, stop);
+        if (slack != null) slack = refine(T, slack - Math.PI / 1800, slack);
+        return { g, v2, T, slack, stop, full: slack == null && stop == null };
+    }
+    reg('vertical_circle', {
+        title: 'Bob on a string moving in a vertical circle',
+        use_when: 'Motion in a vertical circle: speed and tension at the lowest point, the side and the top; the least speed for a complete circle (√(5gL)); where the string goes slack.',
+        params: {
+            L: { type: 'number', required: true, min: 0.05, desc: 'string length, m' },
+            v0: { type: 'number', required: true, min: 0, desc: 'speed given at the lowest point A, m/s' },
+            m: { type: 'number', min: 0, desc: 'mass of the bob, kg (for the tensions)' },
+            g: { type: 'number', min: 0.1, desc: 'default 9.8' },
+            forces: { type: 'boolean', desc: 'tension and weight arrows at A and C (default true)' },
+            hints: { type: 'boolean', desc: 'false: no verdict, no slack point and a plain path (for questions: the figure must not show the answer)' },
+            values: VALUES
+        },
+        parts: 'string, bob, v0, tension-a, weight-a, point-b, point-c, tension-c, weight-c, path, slack',
+        example: { L: 1, v0: 7, m: 0.5 },
+        controls(p) {
+            const vmin = Math.sqrt(5 * (p.g || G) * p.L);
+            return [{ param: 'v0', label: 'v₀ at A', min: 0, max: +(vmin * 1.4).toFixed(1), step: 0.1, unit: 'm/s' },
+                { param: 'L', label: 'L', min: 0.5, max: 3, step: 0.1, unit: 'm' }];
+        },
+        readout(p) {
+            const s = circleMotion(p), g = s.g, L = p.L, m = p.m || 1, sq = v => Math.sqrt(Math.max(0, v));
+            const rows = [['least v₀ for a full circle √(5gL)', fmt(Math.sqrt(5 * g * L), 'm/s')], ['tension at A = mv₀²/L + mg', fmt(m * (p.v0 * p.v0 / L + g), 'N')]];
+            if (s.v2(Math.PI / 2) >= 0) rows.push(['speed at B √(v₀² − 2gL)', fmt(sq(s.v2(Math.PI / 2)), 'm/s')]);
+            if (s.full) {
+                rows.push(['speed at C √(v₀² − 4gL)', fmt(sq(s.v2(Math.PI)), 'm/s')], ['tension at C = mv_C²/L − mg', fmt(s.T(Math.PI), 'N')]);
+                if (s.v2(Math.PI) > 0) rows.push(['K_B / K_C', fmt(s.v2(Math.PI / 2) / s.v2(Math.PI))]);
+                rows.push(['result', 'completes the circle', 'good']);
+            } else if (s.slack != null) rows.push(['result', `string goes slack at ${fmt(s.slack * 180 / Math.PI)}° from the bottom`, 'bad']);
+            else rows.push(['result', `swings up to ${fmt(s.stop * 180 / Math.PI)}° and back (never above B)`, 'note']);
+            return rows;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const cx = 210, cy = 178, r = 130, real = circleMotion(p), hints = p.hints !== false;
+            // without hints the drawing is the textbook's: a full circle, tension at the top, no verdict
+            const s = hints ? real : Object.assign({}, real, { full: true, slack: null, stop: null, T: () => 1 });
+            const at = phi => [cx + r * Math.sin(phi), cy + r * Math.cos(phi)];
+            const A = at(0), B = at(Math.PI / 2), C = at(Math.PI);
+            let body = `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--pencil)" stroke-width="1.4" stroke-dasharray="${s.full ? '0' : '5 5'}"/>`;
+            // the part of the circle the bob really travels, drawn over the dashed guide
+            const end = s.full ? 2 * Math.PI : (s.slack != null ? s.slack : s.stop);
+            const pts = [];
+            for (let k = 0; k <= 120; k++) pts.push(at(end * k / 120));
+            body += part(id, 'path', poly(pts, !hints ? 'pencil' : s.full ? 'green' : 'amber', hints ? 2.6 : 1.6));
+            if (s.slack != null) {
+                // after the string slackens the bob is a projectile from that point
+                const g = s.g, sp = Math.sqrt(Math.max(0, s.v2(s.slack))), S = at(s.slack), sc = r / p.L;
+                const vx = sp * Math.cos(s.slack), vy = sp * Math.sin(s.slack);   // tangent direction (anticlockwise on screen)
+                const pr = [];
+                for (let t = 0; t < 4; t += 0.004) {
+                    const x = S[0] + vx * t * sc, y = S[1] - (vy * t - 0.5 * g * t * t) * sc;
+                    pr.push([x, y]);
+                    if (t > 0.05 && Math.hypot(x - cx, y - cy) >= r) break;
+                }
+                body += part(id, 'slack', `${poly(pr, 'a', 2, true)}<path d="M${num(S[0] - 7, 1)},${num(S[1] - 7, 1)} L${num(S[0] + 7, 1)},${num(S[1] + 7, 1)} M${num(S[0] + 7, 1)},${num(S[1] - 7, 1)} L${num(S[0] - 7, 1)},${num(S[1] + 7, 1)}" style="stroke:var(--fig-a)" stroke-width="2.4"/>${tx(S[0] + (S[0] > cx ? 12 : -12), S[1] - 10, 'string slack', { anchor: S[0] > cx ? 'start' : 'end', color: 'a', size: 18 })}`);
+            }
+            if (s.stop != null) { const S = at(s.stop); body += part(id, 'slack', `${ball(S[0], S[1], 6, 'none', 'amber')}${tx(S[0] + 12, S[1] + 4, 'turns back', { color: 'amber', size: 18 })}`); }
+            body += ln(cx, cy, B[0], B[1], 'pencil', 1.3, '6 5') + `<circle cx="${cx}" cy="${cy}" r="3" style="fill:var(--ink)"/>`;
+            body += part(id, 'string', `${ln(cx, cy, A[0], A[1], 'ink', 1.8)}${tx(cx - 8, cy + r / 2 + 6, given(p, 'L', p.L, 'm'), { anchor: 'end', size: 19 })}`);
+            body += part(id, 'point-b', `${ball(B[0], B[1], 4, 'var(--ink)')}${tx(B[0] + 10, B[1] + 6, 'B', { size: 21, weight: 700 })}`);
+            body += part(id, 'point-c', `${ball(C[0], C[1], 4, 'var(--ink)')}${tx(C[0] - 12, C[1] - 6, 'C', { anchor: 'end', size: 21, weight: 700 })}`);
+            body += part(id, 'bob', `${ball(A[0], A[1], 9)}${tx(A[0] - 14, A[1] + 6, 'A', { anchor: 'end', size: 21, weight: 700 })}`);
+            if (p.v0 > 0) body += part(id, 'v0', `${arr(id, A[0] + 12, A[1], A[0] + 12 + clamp(p.v0 * 9, 22, 90), A[1], 'v', 2.6)}${tx(A[0] + 20, A[1] + 26, given(p, 'v₀', p.v0, 'm/s'), { color: 'v', size: 19 })}`);
+            if (p.forces !== false) {
+                body += part(id, 'tension-a', `${arr(id, A[0] + 4, A[1] - 12, A[0] + 4, A[1] - 58, 'a', 2.2)}${tx(A[0] + 10, A[1] - 46, 'T_A', { color: 'a', size: 18 })}`);
+                body += part(id, 'weight-a', `${arr(id, A[0], A[1] + 10, A[0], A[1] + 46, 'ink', 2.2)}${tx(A[0] + 8, A[1] + 44, 'mg', { size: 18 })}`);
+                if (s.full) {
+                    body += part(id, 'weight-c', `${arr(id, C[0] + 4, C[1] + 6, C[0] + 4, C[1] + 44, 'ink', 2.2)}${tx(C[0] + 10, C[1] + 40, 'mg', { size: 18 })}`);
+                    if (s.T(Math.PI) > 1e-6) body += part(id, 'tension-c', `${arr(id, C[0] - 6, C[1] + 6, C[0] - 6, C[1] + 34, 'a', 2.2)}${tx(C[0] - 12, C[1] + 30, 'T_C', { anchor: 'end', color: 'a', size: 18 })}`);
+                }
+            }
+            // legend on the right
+            const msg = !hints ? ['', ''] : s.full ? ['full circle:', 'string stays tight'] : s.slack != null ? ['string goes slack', 'before reaching C'] : ['too slow to pass B:', 'bob swings back'];
+            const mc = s.full ? 'green' : s.slack != null ? 'a' : 'amber';
+            body += tx(400, 40, msg[0], { color: mc, size: 20 }) + tx(400, 62, msg[1], { color: mc, size: 20 });
+            return figure(id, 560, 360, body, label, key([['string', 'string of length L'], ['bob', 'bob at the lowest point A'], ['v0', 'velocity v₀ at A'], ['tension-a', 'tension T_A at A'],
+                ['weight-a', 'weight mg'], ['point-b', 'point B (string horizontal)'], ['point-c', 'top point C'], ['tension-c', 'tension at C'], ['path', 'path of the bob'], ['slack', 'where the string goes slack']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.7 (a)–(c), 5.9  block (or car) on a spring: x and F_s = −kx
+       ====================================================================== */
+    reg('spring_block', {
+        title: 'Block on a spring fixed to a wall: displacement x and the spring force F_s = −kx',
+        use_when: "Hooke's law and the sign of the spring force (stretched, compressed, at equilibrium); spring potential energy ½kx²; a car hitting a spring with friction (Fig 5.9).",
+        params: {
+            x: { type: 'number', required: true, desc: 'displacement from equilibrium, m (+ stretched, − compressed)' },
+            k: { type: 'number', required: true, min: 0, desc: 'spring constant, N/m' },
+            x_max: { type: 'number', min: 0.01, desc: 'largest |x| the drawing has room for (default 1.5 × |x|, at least 0.5 m)' },
+            body: { type: 'string', enum: ['block', 'car'], desc: 'block (default) or car on wheels' },
+            forces: { type: 'array', items: { enum: ['spring', 'normal', 'weight', 'friction'] }, desc: 'forces to draw (default ["spring"])' },
+            moving: { type: 'string', enum: ['left', 'right', 'none'], desc: 'direction of motion (velocity arrow; friction opposes it)' },
+            m: { type: 'number', min: 0, desc: 'mass, kg (for weight and friction)' },
+            mu: { type: 'number', min: 0, desc: 'coefficient of kinetic friction' },
+            signs: { type: 'boolean', desc: 'write "x is positive, F_s is negative" (default true)' },
+            values: VALUES
+        },
+        parts: 'wall, spring, block, equilibrium, displacement, spring-force, normal, weight, friction, velocity',
+        example: { x: 0.3, k: 200 },
+        controls(p) {
+            const xm = p.x_max || Math.max(0.5, Math.abs(p.x) * 1.5);
+            return [{ param: 'x', label: 'x', min: +(-xm).toFixed(2), max: +xm.toFixed(2), step: +(xm / 20).toFixed(3), unit: 'm' },
+                p.k > 1000 ? { param: 'k', label: 'k', min: 1000, max: 10000, step: 250, unit: 'N/m' } : { param: 'k', label: 'k', min: 10, max: 1000, step: 10, unit: 'N/m' }];
+        },
+        readout(p) {
+            const Fs = -p.k * p.x, rows = [['F_s = −kx', fmt(Fs, 'N')], ['direction of F_s', Math.abs(p.x) < 1e-9 ? 'none: at equilibrium' : Fs < 0 ? 'towards the wall (−x)' : 'away from the wall (+x)', 'note'],
+                ['V = ½kx² (stored energy)', fmt(0.5 * p.k * p.x * p.x, 'J')]];
+            if (p.mu && p.m) rows.push(['friction μmg', fmt(p.mu * p.m * (p.g || G), 'N')]);
+            return rows;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const gy = 190, wx = 46, xe = 300, xm = p.x_max || Math.max(0.5, Math.abs(p.x) * 1.5), sc = 170 / xm;
+            const car = p.body === 'car', bw = car ? 96 : 76, bh = car ? 54 : 62, lift = car ? 22 : 0;
+            const bx = xe + p.x * sc, by = gy - lift - bh, cy = by + bh / 2, forces = p.forces || ['spring'];
+            let body = ground(wx, 548, gy) + part(id, 'wall', wall(wx, 70, gy));
+            body += part(id, 'equilibrium', `${ln(xe, 58, xe, gy + 34, 'pencil', 1.3, '5 5')}${tx(xe, 50, 'x = 0', { anchor: 'middle', size: 19, color: 'pencil' })}`);
+            body += part(id, 'spring', coil(wx, bx, cy, 10, 11));
+            const blk = car
+                ? `${box(bx, by, bw, bh)}${ball(bx + 22, gy - 11, 11, 'var(--pencil)')}${ball(bx + bw - 22, gy - 11, 11, 'var(--pencil)')}`
+                : box(bx, by, bw, bh);
+            body += part(id, 'block', `${blk}${tx(bx + bw / 2, cy + 8, 'm', { anchor: 'middle', size: 22 })}`);
+            if (Math.abs(p.x) > 1e-9) {
+                body += part(id, 'displacement', `${arr(id, xe, gy + 26, bx, gy + 26, 'v', 2.2)}${tx((xe + bx) / 2, gy + 52, p.values === false ? 'x' : `x = ${fmt(p.x, 'm')}`, { anchor: 'middle', color: 'v', size: 20 })}`);
+            }
+            const Fs = -p.k * p.x, top = by - 18;
+            if (forces.includes('spring') && Math.abs(Fs) > 1e-9) {
+                const len = clamp(36 + Math.abs(Fs) / (p.k * xm) * 90, 36, 130), dir = Fs > 0 ? 1 : -1, sx = bx + bw / 2;
+                body += part(id, 'spring-force', `${arr(id, sx, top, sx + dir * len, top, 'a', 3)}${tx(sx + dir * len + dir * 6, top + 6, 'F_s', { anchor: dir > 0 ? 'start' : 'end', color: 'a', weight: 700, size: 21 })}`);
+            }
+            if (p.signs !== false && !forces.includes('normal')) {
+                const msg = Math.abs(p.x) < 1e-9 ? ['x = 0', 'F_s = 0'] : p.x > 0 ? ['x is positive', 'F_s is negative'] : ['x is negative', 'F_s is positive'];
+                body += tx(548, 40, msg[0], { anchor: 'end', size: 19, color: 'v' }) + tx(548, 62, msg[1], { anchor: 'end', size: 19, color: 'a' });
+            }
+            if (forces.includes('normal')) body += part(id, 'normal', `${arr(id, bx + bw / 2 - 18, by, bx + bw / 2 - 18, by - 52, 'ink', 2.4)}${tx(bx + bw / 2 - 24, by - 40, 'N', { anchor: 'end', weight: 700 })}`);
+            if (forces.includes('weight')) body += part(id, 'weight', `${arr(id, bx + bw / 2, gy, bx + bw / 2, gy + 50, 'ink', 2.4)}${tx(bx + bw / 2 + 8, gy + 50, 'mg', {})}`);
+            if (forces.includes('friction') && p.moving && p.moving !== 'none') {
+                const d = p.moving === 'left' ? 1 : -1, fx = bx + (d > 0 ? bw : 0);
+                body += part(id, 'friction', `${arr(id, fx, gy - 4, fx + d * 64, gy - 4, 'amber', 2.6)}${tx(fx + d * 70, gy, p.values === false || !p.mu ? 'μmg' : `μmg = ${fmt(p.mu * (p.m || 1) * (p.g || G), 'N')}`, { anchor: d > 0 ? 'start' : 'end', color: 'amber', size: 19 })}`);
+            }
+            if (p.moving && p.moving !== 'none') {
+                const d = p.moving === 'left' ? -1 : 1, vx = bx + bw / 2;
+                body += part(id, 'velocity', `${arr(id, vx - d * 20, by - 44, vx + d * 40, by - 44, 'v', 2.4)}${tx(vx + d * 46, by - 38, 'v', { anchor: d > 0 ? 'start' : 'end', color: 'v', size: 20 })}`);
+            }
+            return figure(id, 560, 270, body, label, key([['wall', 'rigid wall'], ['spring', 'spring'], ['block', car ? 'car' : 'block'], ['equilibrium', 'equilibrium position x = 0'],
+                ['displacement', 'displacement x'], ['spring-force', 'spring force F_s'], ['normal', 'normal force N'], ['weight', 'weight mg'], ['friction', 'friction μmg'], ['velocity', 'velocity']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.7 (d)  F_s = −kx against x: the triangle's area is the spring's work
+       ====================================================================== */
+    reg('spring_work_graph', {
+        title: 'Spring force against displacement: work done by the spring as a triangle area',
+        use_when: 'F_s = −kx is a straight line through the origin; the work done by the spring from 0 to x_m is the triangle area −½kx_m²; the pulling force does +½kx_m².',
+        params: {
+            k: { type: 'number', required: true, min: 0.01, desc: 'N/m' },
+            xm: { type: 'number', required: true, desc: 'final displacement x_m, m (negative for compression)' },
+            x_lim: { type: 'number', min: 0.01, desc: 'half-width of the x axis (default 1.4 |x_m|)' },
+            values: VALUES
+        },
+        parts: 'line, area, xm',
+        example: { k: 200, xm: 0.4 },
+        controls(p) {
+            const L = p.x_lim || Math.max(0.2, Math.abs(p.xm) * 1.4);
+            return [{ param: 'xm', label: 'x_m', min: +(-L / 1.1).toFixed(2), max: +(L / 1.1).toFixed(2), step: +(L / 30).toFixed(3), unit: 'm' },
+                { param: 'k', label: 'k', min: 10, max: 1000, step: 10, unit: 'N/m' }];
+        },
+        readout(p) {
+            const w = 0.5 * p.k * p.xm * p.xm;
+            return [['spring force at x_m (−kx_m)', fmt(-p.k * p.xm, 'N')], ['work by the spring W_s = −½kx_m²', fmt(-w, 'J'), 'bad'], ['work by the pulling force = +½kx_m²', fmt(w, 'J'), 'good']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const L = p.x_lim || Math.max(0.2, Math.abs(p.xm) * 1.4), Fm = p.k * L;
+            const fr = frame({ id, L: 60, R: 510, T: 34, B: 290, x0: -L, x1: L, y0: -Fm, y1: Fm, xLabel: 'x', yLabel: 'F_s' });
+            const { X, Y, ax, ay } = fr;
+            let body = part(id, 'area', `${shade([[X(0), Y(0)], [X(p.xm), Y(0)], [X(p.xm), Y(-p.k * p.xm)]], 'var(--fig-strip, rgba(120,128,140,.35))')}
+                ${ln(X(p.xm), Y(0), X(p.xm), Y(-p.k * p.xm), 'pencil', 1.4)}
+                ${tx(X(p.xm) + (p.xm > 0 ? 12 : -12), (Y(0) + Y(-p.k * p.xm)) / 2 + 8, 'Area = −½kx_m²', { anchor: p.xm > 0 ? 'start' : 'end', size: 20 })}`);
+            body += part(id, 'line', `<g${R(id)}>${ln(X(-L), Y(p.k * L), X(L), Y(-p.k * L), 'v', 2.8)}</g>${tx(X(-L * 0.62), Y(p.k * L * 0.62) - 12, 'F_s = −kx', { color: 'v', size: 21, rotate: Math.atan2(Y(-p.k * L) - Y(p.k * L), X(L) - X(-L)) * 180 / Math.PI })}`);
+            body += part(id, 'xm', `${tx(X(p.xm) + (p.xm > 0 ? 6 : -6), ax - 8, p.values === false ? 'x_m' : `x_m = ${fmt(p.xm, 'm')}`, { anchor: p.xm > 0 ? 'start' : 'end', size: 19 })}
+                ${tx(X(p.xm) + (p.xm > 0 ? 6 : -6), Y(-p.k * p.xm) + (p.xm > 0 ? 22 : -10), 'A', { anchor: p.xm > 0 ? 'start' : 'end', size: 19, weight: 700 })}
+                ${tx(X(p.xm) + (p.xm > 0 ? 6 : -6), ax + 24, 'B', { anchor: p.xm > 0 ? 'start' : 'end', size: 19, weight: 700 })}`);
+            body += tx(ay - 8, ax + 22, 'O', { anchor: 'end', size: 19 });
+            return figure(id, 560, 320, fr.body + body, label, key([['line', 'spring force line F_s = −kx'], ['area', 'shaded area = work done by the spring'], ['xm', 'final extension x_m']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.8  V = ½kx² and K = E − V between the turning points ±x_m
+       ====================================================================== */
+    reg('spring_energy', {
+        title: 'Potential and kinetic energy of a block on a spring (parabolas), with E = K + V constant',
+        use_when: 'Energy exchange in spring–mass oscillation: V = ½kx², K = ½k(x_m² − x²), E = ½kx_m²; speed is largest at x = 0; turning points at ±x_m.',
+        params: {
+            k: { type: 'number', required: true, min: 0.01 }, xm: { type: 'number', required: true, min: 0.001, desc: 'amplitude x_m, m' },
+            x: { type: 'number', desc: 'mark a position x (between −x_m and x_m)' },
+            m: { type: 'number', min: 0, desc: 'mass, kg (for the speed)' },
+            values: VALUES
+        },
+        parts: 'potential, kinetic, total, marker, turning',
+        example: { k: 200, xm: 0.3, x: 0.15, m: 2 },
+        controls(p) {
+            return [{ param: 'x', label: 'x', min: +(-p.xm).toFixed(3), max: +p.xm.toFixed(3), step: +(p.xm / 20).toFixed(4), unit: 'm' },
+                { param: 'xm', label: 'x_m', min: 0.05, max: 1, step: 0.05, unit: 'm' }, { param: 'k', label: 'k', min: 10, max: 1000, step: 10, unit: 'N/m' }];
+        },
+        readout(p) {
+            const E = 0.5 * p.k * p.xm * p.xm, x = clamp(p.x != null ? p.x : 0, -p.xm, p.xm), V = 0.5 * p.k * x * x, K = E - V;
+            const rows = [['E = ½kx_m²', fmt(E, 'J')], ['V = ½kx²', fmt(V, 'J')], ['K = E − V', fmt(K, 'J')]];
+            if (p.m) rows.push(['speed √(2K/m)', fmt(Math.sqrt(2 * K / p.m), 'm/s')], ['top speed x_m√(k/m)', fmt(p.xm * Math.sqrt(p.k / p.m), 'm/s'), 'note']);
+            return rows;
+        },
+        validate(p) { const e = checkParams(this.params, p); if (p.x != null && Math.abs(p.x) > p.xm + 1e-9) e.push('|x| must be ≤ xm'); return e; },
+        render(p, id, label) {
+            const E = 0.5 * p.k * p.xm * p.xm, lim = p.xm * 1.18;
+            const fr = frame({ id, L: 50, R: 510, T: 40, B: 280, x0: -lim, x1: lim, y0: 0, y1: E * 1.12, xLabel: 'x', yLabel: 'Energy' });
+            const { X, Y, ax } = fr;
+            const V = [], K = [];
+            for (let k = 0; k <= 120; k++) {
+                const x = -lim + 2 * lim * k / 120, v = 0.5 * p.k * x * x;
+                if (v <= E * 1.12) V.push([X(x), Y(v)]);
+                if (Math.abs(x) <= p.xm) K.push([X(x), Y(E - v)]);
+            }
+            K.unshift([X(-p.xm), Y(0)]); K.push([X(p.xm), Y(0)]);
+            let body = part(id, 'total', `${ln(X(-lim), Y(E), X(lim), Y(E), 'green', 2.2)}${tx(X(p.xm * 0.3), Y(E) - 10, 'E = K + V', { color: 'green', size: 20, weight: 700 })}`);
+            body += part(id, 'potential', `<g${R(id)}>${poly(V, 'amber', 2.8)}</g>${tx(X(p.xm * 0.92) + 8, Y(0.5 * p.k * (p.xm * 0.92) ** 2) + 30, 'V = ½kx²', { color: 'amber', size: 20 })}`);
+            body += part(id, 'kinetic', `<g${R(id)}>${poly(K, 'v', 2.8)}</g>${tx(X(-p.xm * 0.5) - 8, Y(E - 0.5 * p.k * (p.xm * 0.5) ** 2) - 8, 'K', { anchor: 'end', color: 'v', size: 22, weight: 700 })}`);
+            body += part(id, 'turning', `${ln(X(-p.xm), ax, X(-p.xm), ax + 6, 'ink', 1.4)}${ln(X(p.xm), ax, X(p.xm), ax + 6, 'ink', 1.4)}
+                ${tx(X(-p.xm), ax + 24, '−x_m', { anchor: 'middle', size: 19 })}${tx(X(p.xm), ax + 24, 'x_m', { anchor: 'middle', size: 19 })}${tx(X(0), ax + 24, '0', { anchor: 'middle', size: 19 })}`);
+            if (p.x != null) {
+                const x = clamp(p.x, -p.xm, p.xm), v = 0.5 * p.k * x * x;
+                body += part(id, 'marker', `${ln(X(x), ax, X(x), Y(E), 'pencil', 1.4, '4 4')}${ball(X(x), Y(v), 5, 'var(--amber)')}${ball(X(x), Y(E - v), 5, 'var(--fig-v)')}
+                    ${tx(X(x), ax + 46, p.values === false ? 'x' : `x = ${fmt(x, 'm')}`, { anchor: 'middle', size: 18, color: 'pencil' })}`);
+            }
+            return figure(id, 560, 340, fr.body + body, label, key([['potential', 'potential energy V = ½kx²'], ['kinetic', 'kinetic energy K'], ['total', 'total energy E = K + V'],
+                ['marker', 'the block at position x'], ['turning', 'turning points ±x_m']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.10  m₁ hits m₂ at rest and both fly off at angles (elastic: computed)
+       ====================================================================== */
+    function elastic2d(p) {
+        const m1 = p.m1, m2 = p.m2, u = p.v1i;
+        const tmax = m1 > m2 ? Math.asin(m2 / m1) * 180 / Math.PI : 90;
+        const th1 = clamp(p.theta1, 0, Math.min(tmax, 90) - 1e-6), t = deg(th1);
+        const disc = Math.max(0, m2 * m2 - m1 * m1 * Math.sin(t) ** 2);
+        const v1f = u * (m1 * Math.cos(t) + Math.sqrt(disc)) / (m1 + m2);
+        const px = m1 * u - m1 * v1f * Math.cos(t), py = m1 * v1f * Math.sin(t);       // m₂'s momentum after
+        const v2f = Math.hypot(px, py) / m2, th2 = Math.atan2(py, px) * 180 / Math.PI;
+        return { th1, th2, v1f, v2f, tmax, limited: th1 < p.theta1 - 1e-6 };
+    }
+    reg('collision_2d', {
+        title: 'Collision in two dimensions: m₁ strikes m₂ at rest and both fly off at angles',
+        use_when: 'Oblique collisions: momentum conserved along x and y; elastic case (kinetic energy also conserved); equal masses fly off at 90° to each other.',
+        params: {
+            m1: { type: 'number', required: true, min: 0.01 }, m2: { type: 'number', required: true, min: 0.01 },
+            v1i: { type: 'number', required: true, min: 0, desc: 'speed of m₁ before, m/s' },
+            theta1: { type: 'number', required: true, min: 0, max: 89, desc: 'angle of m₁ after, degrees above x' },
+            mode: { type: 'string', enum: ['elastic', 'given'], desc: 'elastic: v₁f, v₂f and θ₂ follow from the values; given: use v1f, v2f, theta2' },
+            v1f: { type: 'number', min: 0 }, v2f: { type: 'number', min: 0 }, theta2: { type: 'number', min: 0, max: 89 },
+            values: VALUES
+        },
+        parts: 'm1-before, m2-before, m1-after, m2-after, angle-1, angle-2',
+        example: { m1: 1, m2: 1, v1i: 4, theta1: 37 },
+        controls(p) {
+            return [{ param: 'theta1', label: 'θ₁', min: 0, max: 89, step: 1, unit: '°' }, { param: 'm1', label: 'm₁', min: 0.5, max: 5, step: 0.5, unit: 'kg' },
+                { param: 'm2', label: 'm₂', min: 0.5, max: 5, step: 0.5, unit: 'kg' }, { param: 'v1i', label: 'v₁ᵢ', min: 1, max: 10, step: 0.5, unit: 'm/s' }];
+        },
+        readout(p) {
+            const s = p.mode === 'given' ? { th1: p.theta1, th2: p.theta2, v1f: p.v1f, v2f: p.v2f } : elastic2d(p);
+            const t1 = deg(s.th1), t2 = deg(s.th2);
+            const rows = [['v₁f', fmt(s.v1f, 'm/s')], ['v₂f', fmt(s.v2f, 'm/s')], ['θ₂', fmt(s.th2, '°')], ['θ₁ + θ₂', fmt(s.th1 + s.th2, '°'), Math.abs(s.th1 + s.th2 - 90) < 0.5 ? 'note' : ''],
+                ['p_x before → after', `${fmt(p.m1 * p.v1i)} → ${fmt(p.m1 * s.v1f * Math.cos(t1) + p.m2 * s.v2f * Math.cos(t2))} kg m/s`],
+                ['p_y after (m₁ up, m₂ down)', `${fmt(p.m1 * s.v1f * Math.sin(t1))} − ${fmt(p.m2 * s.v2f * Math.sin(t2))} = ${fmt(p.m1 * s.v1f * Math.sin(t1) - p.m2 * s.v2f * Math.sin(t2))}`],
+                ['K before → after', `${fmt(0.5 * p.m1 * p.v1i ** 2)} → ${fmt(0.5 * p.m1 * s.v1f ** 2 + 0.5 * p.m2 * s.v2f ** 2)} J`]];
+            if (s.limited) rows.push(['note', `for m₁ > m₂, θ₁ can be at most ${fmt(s.tmax)}°`, 'bad']);
+            return rows;
+        },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if (p.mode === 'given' && [p.v1f, p.v2f, p.theta2].some(v => typeof v !== 'number')) e.push('mode "given" needs v1f, v2f and theta2');
+            return e;
+        },
+        render(p, id, label) {
+            const s = p.mode === 'given' ? { th1: p.theta1, th2: p.theta2, v1f: p.v1f, v2f: p.v2f } : elastic2d(p);
+            const ox = 290, oy = 170, vmax = Math.max(p.v1i, s.v1f, s.v2f, 0.1), L = v => 50 + 120 * v / vmax;
+            const rb = m => 8 + 7 * Math.cbrt(m / Math.max(p.m1, p.m2));
+            const r1 = rb(p.m1), r2 = rb(p.m2), t1 = deg(s.th1), t2 = deg(s.th2);
+            let body = `${ln(30, oy, 540, oy, 'pencil', 1.4)}${arr(id, 520, oy, 545, oy, 'pencil', 1.4)}${tx(545, oy + 24, 'x', { anchor: 'end', size: 19, color: 'pencil' })}
+                ${ln(ox, 300, ox, 30, 'pencil', 1.4)}${arr(id, ox, 50, ox, 26, 'pencil', 1.4)}${tx(ox + 8, 34, 'y', { size: 19, color: 'pencil' })}`;
+            const p1 = [ox + L(s.v1f) * Math.cos(t1), oy - L(s.v1f) * Math.sin(t1)], p2 = [ox + L(s.v2f) * Math.cos(t2), oy + L(s.v2f) * Math.sin(t2)];
+            body += part(id, 'm1-before', `${ball(70, oy, r1)}${arr(id, 70 + r1 + 4, oy, 70 + r1 + 4 + L(p.v1i) * 0.6, oy, 'v', 2.6)}
+                ${tx(70, oy - r1 - 26, given(p, 'v_1i', p.v1i, 'm/s'), { color: 'v', size: 19 })}${tx(70, oy + r1 + 24, p.values === false ? 'm_1' : `m_1 = ${fmt(p.m1, 'kg')}`, { anchor: 'middle', size: 19 })}`);
+            body += part(id, 'm2-before', `${ball(ox, oy, r2, 'var(--pencil)')}${tx(ox - 10, oy + r2 + 22, p.values === false ? 'm_2' : `m_2 = ${fmt(p.m2, 'kg')}`, { anchor: 'end', size: 19 })}`);
+            body += part(id, 'm1-after', `${ln(ox, oy, p1[0], p1[1], 'v', 1.6, '7 5')}${ball(p1[0], p1[1], r1)}${arr(id, p1[0] + (r1 + 3) * Math.cos(t1), p1[1] - (r1 + 3) * Math.sin(t1), p1[0] + (r1 + 34) * Math.cos(t1), p1[1] - (r1 + 34) * Math.sin(t1), 'v', 2.4)}
+                ${tx(p1[0] + (r1 + 40) * Math.cos(t1), p1[1] - (r1 + 40) * Math.sin(t1) - 4, 'v_1f', { color: 'v', size: 20 })}${tx(p1[0] - 6, p1[1] - r1 - 8, 'm_1', { anchor: 'end', size: 19 })}`);
+            body += part(id, 'm2-after', `${ln(ox, oy, p2[0], p2[1], 'pencil', 1.6, '7 5')}${ball(p2[0], p2[1], r2, 'var(--pencil)')}${arr(id, p2[0] + (r2 + 3) * Math.cos(t2), p2[1] + (r2 + 3) * Math.sin(t2), p2[0] + (r2 + 34) * Math.cos(t2), p2[1] + (r2 + 34) * Math.sin(t2), 'pencil', 2.4)}
+                ${tx(p2[0] + (r2 + 40) * Math.cos(t2), p2[1] + (r2 + 40) * Math.sin(t2) + 14, 'v_2f', { color: 'pencil', size: 20 })}${tx(p2[0] - 6, p2[1] + r2 + 20, 'm_2', { anchor: 'end', size: 19 })}`);
+            if (s.th1 > 1) body += part(id, 'angle-1', `${arc(ox, oy, 42, 0, s.th1)}${tx(ox + 50 * Math.cos(t1 / 2) + 4, oy - 50 * Math.sin(t1 / 2) + 6, p.values === false ? 'θ_1' : `θ_1 = ${num(s.th1, 0)}°`, { size: 18 })}`);
+            if (s.th2 > 1) body += part(id, 'angle-2', `${arc(ox, oy, 54, -s.th2, 0)}${tx(ox + 62 * Math.cos(t2 / 2) + 4, oy + 62 * Math.sin(t2 / 2) + 10, 'θ_2', { size: 18 })}`);
+            body += tx(30, 30, 'before: m₂ at rest', { size: 18, color: 'pencil' });
+            return figure(id, 560, 330, body, label, key([['m1-before', 'm₁ moving in with v₁ᵢ'], ['m2-before', 'm₂ at rest'], ['m1-after', 'm₁ after the collision'], ['m2-after', 'm₂ after the collision'],
+                ['angle-1', 'angle θ₁'], ['angle-2', 'angle θ₂']]));
+        }
+    });
+
+    /* ======================================================================
+       Collision in one dimension: before and after (elastic or perfectly inelastic)
+       ====================================================================== */
+    function oneD(p) {
+        const { m1, m2 } = p, u1 = p.u1, u2 = p.u2 || 0, P = m1 * u1 + m2 * u2;
+        if (p.type === 'perfectly_inelastic') { const v = P / (m1 + m2); return { v1: v, v2: v, stuck: true }; }
+        return { v1: ((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2), v2: ((m2 - m1) * u2 + 2 * m1 * u1) / (m1 + m2), stuck: false };
+    }
+    reg('collision_1d', {
+        title: 'Collision in one dimension: velocities before and after',
+        use_when: 'Head-on collisions: momentum always conserved; elastic (kinetic energy also conserved, v₁ = (m₁ − m₂)u₁/(m₁ + m₂), v₂ = 2m₁u₁/(m₁ + m₂)) or perfectly inelastic (they stick, kinetic energy lost).',
+        params: {
+            m1: { type: 'number', required: true, min: 0.01 }, m2: { type: 'number', required: true, min: 0.01 },
+            u1: { type: 'number', required: true, desc: 'velocity of m₁ before, m/s (+ to the right)' }, u2: { type: 'number', desc: 'velocity of m₂ before (default 0)' },
+            type: { type: 'string', enum: ['elastic', 'perfectly_inelastic'], desc: 'default elastic' },
+            values: VALUES
+        },
+        parts: 'before, after, m1, m2',
+        example: { m1: 2, m2: 1, u1: 3, u2: 0, type: 'elastic' },
+        controls: [{ param: 'm1', label: 'm₁', min: 0.5, max: 10, step: 0.5, unit: 'kg' }, { param: 'm2', label: 'm₂', min: 0.5, max: 10, step: 0.5, unit: 'kg' },
+            { param: 'u1', label: 'u₁', min: -10, max: 10, step: 0.5, unit: 'm/s' }, { param: 'u2', label: 'u₂', min: -10, max: 10, step: 0.5, unit: 'm/s' }],
+        readout(p) {
+            const s = oneD(p), u2 = p.u2 || 0, Kb = 0.5 * p.m1 * p.u1 ** 2 + 0.5 * p.m2 * u2 ** 2, Ka = 0.5 * p.m1 * s.v1 ** 2 + 0.5 * p.m2 * s.v2 ** 2;
+            return [[s.stuck ? 'common velocity v' : 'v₁ after', fmt(s.v1, 'm/s')], ...(s.stuck ? [] : [['v₂ after', fmt(s.v2, 'm/s')]]),
+                ['momentum before → after', `${fmt(p.m1 * p.u1 + p.m2 * u2)} → ${fmt(p.m1 * s.v1 + p.m2 * s.v2)} kg m/s`, 'good'],
+                ['kinetic energy before → after', `${fmt(Kb)} → ${fmt(Ka)} J`], ['kinetic energy lost', fmt(Kb - Ka, 'J'), Kb - Ka > 1e-9 ? 'bad' : 'good']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = oneD(p), u2 = p.u2 || 0, vmax = Math.max(Math.abs(p.u1), Math.abs(u2), Math.abs(s.v1), Math.abs(s.v2), 0.1);
+            const rb = m => 12 + 9 * Math.cbrt(m / Math.max(p.m1, p.m2)), r1 = rb(p.m1), r2 = rb(p.m2);
+            const vArrow = (x, y, v, c, lbl) => Math.abs(v) < 1e-9 ? tx(x, y - 30, lbl.includes('=') ? lbl : `${lbl} = 0`, { anchor: 'middle', color: c, size: 18 })
+                : `${arr(id, x, y - 30, x + Math.sign(v) * (18 + 70 * Math.abs(v) / vmax), y - 30, c, 2.4)}${tx(x, y - 42, lbl, { anchor: 'middle', color: c, size: 18 })}`;
+            const row = (y, cap, x1, x2, v1, v2, l1, l2, stuck) => `${tx(20, y - 56, cap, { size: 20, weight: 700 })}${ln(20, y + 24, 540, y + 24, 'pencil', 1.4)}
+                ${ball(x1, y + 24 - r1, r1)}${tx(x1, y + 30 - r1, '1', { anchor: 'middle', size: 16, color: 'ink' })}
+                ${ball(x2, y + 24 - r2, r2, 'var(--pencil)')}${tx(x2, y + 30 - r2, '2', { anchor: 'middle', size: 16 })}
+                ${stuck ? vArrow((x1 + x2) / 2, y + 24 - Math.max(r1, r2), v1, 'v', l1) : vArrow(x1, y + 24 - r1, v1, 'v', l1) + vArrow(x2, y + 24 - r2, v2, 'pencil', l2)}`;
+            const u1l = p.values === false ? 'u_1' : `u_1 = ${fmt(p.u1, 'm/s')}`, u2l = p.values === false ? 'u_2' : `u_2 = ${fmt(u2, 'm/s')}`;
+            let body = part(id, 'before', row(100, 'Before', 170, 360, p.u1, u2, u1l, u2l, false));
+            const gap = s.stuck ? r1 + r2 : r1 + r2 + 70;
+            body += part(id, 'after', row(240, s.stuck ? 'After: they stick together' : 'After', 270 - gap / 2, 270 + gap / 2, s.v1, s.v2, s.stuck ? 'v' : 'v_1', 'v_2', s.stuck));
+            body += tx(540, 30, p.values === false ? '' : `m₁ = ${fmt(p.m1, 'kg')}, m₂ = ${fmt(p.m2, 'kg')}`, { anchor: 'end', size: 18, color: 'pencil' });
+            return figure(id, 560, 290, body, label, key([['before', 'before the collision'], ['after', 'after the collision']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.14  rows of balls with speeds (options for "which result is possible?")
+       ====================================================================== */
+    reg('ball_rows', {
+        title: 'Rows of balls with their speeds (before, and possible results after)',
+        use_when: 'Multiple-choice collision pictures: a starting arrangement and several "after" rows, each ball numbered, groups touching, speeds written under them.',
+        params: {
+            before: { type: 'object', required: true, desc: '{groups: [{balls: [{label, color}], speed: "V", moving: true}]} drawn on the left' },
+            rows: { type: 'array', required: true, desc: '[{tag: "(i)", groups: [...]}] options drawn on the right, one per row' }
+        },
+        parts: 'before, row-1, row-2, …',
+        example: { before: { groups: [{ balls: [{ label: '1', color: 'v' }], speed: 'V', moving: true }, { balls: [{ label: '2', color: 'ink' }, { label: '3', color: 'sky' }] }] },
+            rows: [{ tag: '(i)', groups: [{ balls: [{ label: '1', color: 'v' }], speed: 'V = 0' }, { balls: [{ label: '2', color: 'ink' }, { label: '3', color: 'sky' }], speed: 'V/2', moving: true }] },
+                { tag: '(ii)', groups: [{ balls: [{ label: '1', color: 'v' }, { label: '2', color: 'ink' }], speed: 'V = 0' }, { balls: [{ label: '3', color: 'sky' }], speed: 'V', moving: true }] },
+                { tag: '(iii)', groups: [{ balls: [{ label: '1', color: 'v' }, { label: '2', color: 'ink' }, { label: '3', color: 'sky' }], speed: 'V/3', moving: true }] }] },
+        validate(p) { const e = checkParams(this.params, p); if (!(p.rows || []).length) e.push('rows needs at least one row'); return e; },
+        render(p, id, label) {
+            const rH = 92, H = Math.max(160, p.rows.length * rH + 40), r = 12;
+            const fill = c => c === 'ink' ? 'var(--ink)' : c === 'sky' ? 'var(--fig-sky, #8FC9F2)' : c === 'v' ? 'var(--fig-v)' : cvar(c);
+            const group = (x, y, g) => {
+                let s = '', bx = x;
+                g.balls.forEach((b, i) => { s += ball(bx, y, r, fill(b.color || 'v')) + tx(bx, y - r - 6, b.label, { anchor: 'middle', size: 18 }); bx += 2 * r; });
+                const cx = x + (g.balls.length - 1) * r;
+                if (g.moving) s += `${ln(cx - 16, y + r + 12, cx + 14, y + r + 12, 'ink', 1.6, '4 3')}${arr(id, cx + 10, y + r + 12, cx + 26, y + r + 12, 'ink', 1.8)}`;
+                if (g.speed) s += tx(cx, y + r + (g.moving ? 34 : 24), g.speed, { anchor: 'middle', size: 18 });
+                return { s, w: g.balls.length * 2 * r };
+            };
+            const lay = (x, y, gs) => { let s = '', cx = x; gs.forEach(g => { const o = group(cx, y, g); s += o.s; cx += o.w + 46; }); return s; };
+            let body = part(id, 'before', lay(36, H / 2 - 10, p.before.groups || []));
+            p.rows.forEach((row, i) => {
+                const y = 40 + i * rH + 10;
+                body += tx(222, y + 8, '⟹', { size: 34 });
+                body += part(id, `row-${i + 1}`, `${lay(300, y, row.groups || [])}${row.tag ? tx(548, y + 6, row.tag, { anchor: 'end', size: 20 }) : ''}`);
+            });
+            return figure(id, 560, H, body, label, key([['before', 'before the collision'], ...p.rows.map((row, i) => [`row-${i + 1}`, `option ${row.tag || i + 1}`])]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.11, 5.12  potential energy curve V(x), energy level E, where the particle can be
+       ====================================================================== */
+    function pieceFns(p) {
+        const ps = p.pieces || [{ from: p.x_min, to: p.x_max, fn: p.fn }];
+        return ps.map(q => ({ from: q.from, to: q.to, f: compileFn(String(q.fn)) }));
+    }
+    const pieceAt = (ps, x) => ps.find(q => x >= q.from - 1e-12 && x <= q.to + 1e-12);
+    function allowed(p) {
+        const ps = pieceFns(p), N = 2400, xs = [], ok = [];
+        for (let k = 0; k <= N; k++) { const x = p.x_min + (p.x_max - p.x_min) * k / N, q = pieceAt(ps, x); xs.push(x); ok.push(q ? q.f(x) <= p.E + 1e-9 : false); }
+        const runs = [];
+        let a = null;
+        ok.forEach((v, i) => { if (v && a == null) a = xs[i]; if ((!v || i === N) && a != null) { runs.push([a, v ? xs[i] : xs[i - 1]]); a = null; } });
+        const vmin = Math.min(...xs.map(x => { const q = pieceAt(ps, x); return q ? q.f(x) : Infinity; }));
+        return { runs, vmin };
+    }
+    reg('potential_curve', {
+        title: 'Potential energy curve V(x) with a total energy level E',
+        use_when: 'Where a particle of total energy E can and cannot be (K = E − V ≥ 0), turning points, the least energy needed; step, well and parabolic (½kx²) potentials.',
+        params: {
+            fn: { type: 'string', desc: 'V(x) as one formula (use pieces for steps)' },
+            pieces: { type: 'array', desc: '[{from, to, fn}] in order of x; fn may be a number for a flat step' },
+            x_min: { type: 'number', required: true }, x_max: { type: 'number', required: true },
+            y_min: { type: 'number', required: true }, y_max: { type: 'number', required: true },
+            E: { type: 'number', required: true, desc: 'total energy' },
+            forbidden: { type: 'boolean', desc: 'shade where V > E (default true)' },
+            x_ticks: { type: 'array', desc: 'numbers or {at, label}' }, y_ticks: { type: 'array', desc: 'numbers or {at, label}' },
+            x_label: { type: 'string' }, y_label: { type: 'string' }, unit: { type: 'string' }
+        },
+        parts: 'curve, energy, forbidden, turning',
+        example: { fn: '0.25*x^2', x_min: -3, x_max: 3, y_min: 0, y_max: 2, E: 1, x_ticks: [-2, 2], y_label: 'V(x)', unit: 'J' },
+        controls(p) { return [{ param: 'E', label: 'E', min: p.y_min, max: p.y_max, step: +((p.y_max - p.y_min) / 50).toFixed(3), unit: p.unit || '' }]; },
+        readout(p) {
+            const { runs, vmin } = allowed(p), u = p.unit ? ` ${p.unit}` : '';
+            const iv = runs.map(([a, b]) => `${fmt(a)} ≤ x ≤ ${fmt(b)}`).join(';  ');
+            return [['can be found in', runs.length ? iv : 'nowhere: E is below V everywhere', runs.length ? 'good' : 'bad'],
+                ['least E needed (lowest V)', `${fmt(vmin)}${u}`], ['K = E − V', 'never negative where it can be', 'note']];
+        },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if (!p.fn && !(p.pieces || []).length) e.push('give fn or pieces');
+            try { pieceFns(p); } catch (err) { e.push(err.message); }
+            return e;
+        },
+        render(p, id, label) {
+            const fr = frame({ id, L: 80, R: 516, T: 36, B: 270, x0: p.x_min, x1: p.x_max, y0: p.y_min, y1: p.y_max, xLabel: p.x_label || 'x', yLabel: p.y_label || 'V(x)',
+                xTicks: p.x_ticks || [], yTicks: p.y_ticks || [] });
+            const { X, Y, ax, ay } = fr, ps = pieceFns(p), clipY = v => clamp(v, p.y_min, p.y_max);
+            let curve = '', prevEnd = null;
+            ps.forEach(q => {
+                const pts = [];
+                for (let k = 0; k <= 100; k++) { const x = q.from + (q.to - q.from) * k / 100; pts.push([X(x), Y(clipY(q.f(x)))]); }
+                if (prevEnd && Math.abs(prevEnd[1] - pts[0][1]) > 0.5) curve += ln(pts[0][0], prevEnd[1], pts[0][0], pts[0][1], 'v', 2.6);
+                curve += poly(pts, 'v', 2.6);
+                prevEnd = pts[pts.length - 1];
+            });
+            let body = '';
+            if (p.forbidden !== false) {
+                const { runs } = allowed(p);
+                let bands = '', a = p.x_min;
+                runs.forEach(([s, e]) => { if (s > a + 1e-9) bands += `<rect x="${num(X(a), 1)}" y="${fr.ax > 270 ? 36 : 36}" width="${num(X(s) - X(a), 1)}" height="${num(270 - 36, 1)}" style="fill:var(--fig-neg)" opacity=".55"/>`; a = e; });
+                if (a < p.x_max - 1e-9) bands += `<rect x="${num(X(a), 1)}" y="36" width="${num(X(p.x_max) - X(a), 1)}" height="234" style="fill:var(--fig-neg)" opacity=".55"/>`;
+                body += part(id, 'forbidden', bands);
+                body += part(id, 'turning', runs.flatMap(([s, e]) => [s, e]).filter(x => x > p.x_min + 1e-6 && x < p.x_max - 1e-6)
+                    .map(x => `${ln(X(x), Y(p.E), X(x), ax, 'pencil', 1.3, '4 4')}${ball(X(x), Y(p.E), 4.5, 'var(--amber)')}`).join(''));
+            }
+            body += part(id, 'curve', `<g${R(id)}>${curve}</g>`);
+            body += part(id, 'energy', `${ln(X(p.x_min), Y(p.E), X(p.x_max), Y(p.E), 'amber', 2, '8 5')}
+                <path d="M${num(ay - 6, 1)},${num(Y(p.E) - 6, 1)} l12,12 m0,-12 l-12,12" style="stroke:var(--ink)" stroke-width="2"/>${tx(ay - 12, Y(p.E) + 6, 'E', { anchor: 'end', size: 21, weight: 700 })}`);
+            return figure(id, 560, 310, fr.body + body, label, key([['curve', 'potential energy V(x)'], ['energy', 'total energy E'], ['forbidden', 'region where V > E (particle cannot be there)'], ['turning', 'turning points (V = E)']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.13  carrying a load across vs pulling it up over a pulley
+       ====================================================================== */
+    function person(x, gy, facing = -1, pose = 'carry') {
+        // a simple drawn figure: head, body, arms for the pose, walking legs; facing −1 = left
+        const hip = [x, gy - 62], neck = [x, gy - 112], head = [x, gy - 126];
+        const f = facing;
+        let arms;
+        if (pose === 'carry') arms = `M${neck[0]},${neck[1] + 8} L${x + f * 18},${gy - 92} L${x + f * 34},${gy - 98} M${neck[0]},${neck[1] + 8} L${x + f * 10},${gy - 86} L${x + f * 30},${gy - 92}`;
+        else arms = `M${neck[0]},${neck[1] + 8} L${x - f * 20},${gy - 106} L${x - f * 40},${gy - 112} M${neck[0]},${neck[1] + 8} L${x - f * 14},${gy - 98} L${x - f * 38},${gy - 106}`;
+        const lean = pose === 'pull' ? f * -8 : 0;
+        return `<g style="fill:none;stroke:var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(${lean} ${hip[0]} ${hip[1]})">
+            <circle cx="${head[0]}" cy="${head[1]}" r="11" style="fill:var(--paper)"/>
+            <path d="M${neck[0]},${neck[1]} L${hip[0]},${hip[1]}"/><path d="${arms}"/>
+            <path d="M${hip[0]},${hip[1]} L${x + f * 18},${gy - 30} L${x + f * 26},${gy} M${hip[0]},${hip[1]} L${x - f * 10},${gy - 30} L${x - f * 22},${gy - 2}"/></g>`;
+    }
+    reg('carry_vs_pull', {
+        title: 'Carrying a load horizontally vs pulling it up with a rope over a pulley',
+        use_when: 'Work is zero when the force is perpendicular to the displacement (carrying a load across level ground); work = mgh when the load is raised.',
+        params: {
+            m: { type: 'number', required: true, min: 0, desc: 'mass of the load, kg' },
+            d: { type: 'number', required: true, min: 0, desc: 'distance walked, m' },
+            g: { type: 'number', min: 0.1 }, values: VALUES
+        },
+        parts: 'carry, carry-force, carry-displacement, pull, rope, pulley, load-rise',
+        example: { m: 15, d: 2 },
+        controls: [{ param: 'm', label: 'm', min: 1, max: 30, step: 1, unit: 'kg' }, { param: 'd', label: 'd', min: 0.5, max: 5, step: 0.5, unit: 'm' }],
+        readout(p) {
+            const g = p.g || G;
+            return [['(i) force on the load (up) · displacement (across)', 'θ = 90°, so W = 0', 'note'], ['(ii) the load rises by d: W = mgd', fmt(p.m * g * p.d, 'J'), 'good']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const gy = 250;
+            let body = ground(10, 270, gy) + ground(300, 550, gy);
+            // (i) carrying across
+            body += part(id, 'carry', `${person(150, gy, -1, 'carry')}${box(96, gy - 120, 30, 28, 'var(--fig-v)')}${tx(80, gy - 128, p.values === false ? 'm' : `${fmt(p.m)} kg`, { anchor: 'end', size: 18 })}`);
+            body += part(id, 'carry-force', `${arr(id, 111, gy - 124, 111, gy - 168, 'a', 2.4)}${tx(118, gy - 160, 'force on load', { color: 'a', size: 17 })}`);
+            body += part(id, 'carry-displacement', `${arr(id, 200, gy + 26, 70, gy + 26, 'v', 2.4)}${tx(135, gy + 48, p.values === false ? 'displacement d' : `d = ${fmt(p.d, 'm')}`, { anchor: 'middle', color: 'v', size: 18 })}`);
+            body += tx(140, 26, '(i)', { anchor: 'middle', size: 21 });
+            // (ii) pulling over a pulley on a wall
+            const wx = 470, py = 70;
+            body += `<rect x="${wx - 32}" y="${py + 14}" width="40" height="${gy - py - 14}" style="fill:var(--fig-brick, rgba(66,120,190,.18));stroke:var(--ink)" stroke-width="1.6"/>`;
+            for (let y = py + 30; y < gy; y += 18) body += ln(wx - 32, y, wx + 8, y, 'pencil', 0.8);
+            body += part(id, 'pulley', `${ball(wx + 14, py, 13, 'var(--paper)')}${ball(wx + 14, py, 3, 'var(--ink)')}${ln(wx + 8, py + 14, wx + 2, py + 22, 'ink', 2)}`);
+            body += part(id, 'pull', person(355, gy, -1, 'pull'));
+            body += part(id, 'rope', `${ln(395, gy - 108, wx + 14, py - 13, 'ink', 1.6)}${ln(wx + 27, py, wx + 27, py + 104, 'ink', 1.6)}`);
+            body += part(id, 'load-rise', `${box(wx + 14, py + 104, 28, 28, 'var(--fig-v)')}${arr(id, wx + 52, py + 150, wx + 52, py + 110, 'v', 2.2)}${tx(wx + 30, py + 154, p.values === false ? 'rises d' : `rises ${fmt(p.d, 'm')}`, { color: 'v', size: 17, anchor: 'middle' })}
+                ${arr(id, 400, gy + 26, 330, gy + 26, 'v', 2.2)}${tx(365, gy + 48, 'walks d', { anchor: 'middle', color: 'v', size: 18 })}`);
+            body += tx(420, 26, '(ii)', { anchor: 'middle', size: 21 });
+            return figure(id, 560, 310, body, label, key([['carry', 'man carrying the load'], ['carry-force', 'upward force on the load'], ['carry-displacement', 'horizontal displacement'],
+                ['pull', 'man pulling the rope'], ['rope', 'rope'], ['pulley', 'pulley'], ['load-rise', 'load rising']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 5.15  pendulum bob released from an angle (may hit a bob at rest)
+       ====================================================================== */
+    reg('pendulum', {
+        title: 'Pendulum bob released from an angle θ: height fallen h = L(1 − cos θ)',
+        use_when: 'Speed at the lowest point √(2gL(1 − cos θ)); energy lost to air; a bob hitting an identical bob at rest (elastic: they exchange velocities).',
+        params: {
+            L: { type: 'number', required: true, min: 0.05, desc: 'm' }, theta: { type: 'number', required: true, min: 1, max: 90, desc: 'release angle from the vertical, degrees' },
+            bob_b: { type: 'boolean', desc: 'a second bob B at rest at the bottom, on a table' },
+            loss: { type: 'number', min: 0, max: 100, desc: 'per cent of the energy lost on the way down' },
+            g: { type: 'number', min: 0.1 }, values: VALUES
+        },
+        parts: 'string, bob-a, bob-b, angle, height, path',
+        example: { L: 1.5, theta: 30, bob_b: true },
+        controls: [{ param: 'theta', label: 'θ', min: 5, max: 90, step: 5, unit: '°' }, { param: 'L', label: 'L', min: 0.5, max: 3, step: 0.1, unit: 'm' },
+            { param: 'loss', label: 'energy lost', min: 0, max: 50, step: 5, unit: '%' }],
+        readout(p) {
+            const g = p.g || G, h = p.L * (1 - Math.cos(deg(p.theta))), v = Math.sqrt(2 * g * h * (1 - (p.loss || 0) / 100));
+            const rows = [['h = L(1 − cos θ)', fmt(h, 'm')], ['speed at the bottom', fmt(v, 'm/s')]];
+            if (p.bob_b) rows.push(['after an elastic hit (equal masses)', 'A stops, B moves off with that speed', 'note'], ['height A rises after the hit', '0 m', 'note']);
+            return rows;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const px = 270, py = 40, Lp = 210, t = deg(p.theta), A = [px + Lp * Math.sin(t), py + Lp * Math.cos(t)], bot = [px, py + Lp];
+            let body = ceiling(180, 360, py);
+            body += ln(px, py, px, bot[1] + 10, 'pencil', 1.3, '5 5');
+            const path = [];
+            for (let k = 0; k <= 40; k++) { const a = t * k / 40; path.push([px + Lp * Math.sin(a), py + Lp * Math.cos(a)]); }
+            body += part(id, 'path', poly(path, 'pencil', 1.4, true) + arr(id, path[6][0], path[6][1], path[3][0], path[3][1], 'pencil', 1.4));
+            body += part(id, 'angle', `${arc(px, py, 40, -90, -90 + p.theta)}${tx(px + 46 * Math.sin(t / 2) + 2, py + 46 * Math.cos(t / 2) + 6, p.values === false ? 'θ' : `${num(p.theta, 0)}°`, { size: 18 })}`);
+            body += part(id, 'string', `${ln(px, py, A[0], A[1], 'v', 2)}${tx((px + A[0]) / 2 + 10, (py + A[1]) / 2, given(p, 'L', p.L, 'm'), { size: 19 })}`);
+            body += part(id, 'bob-a', `${ball(A[0], A[1], 11)}${tx(A[0] + 16, A[1] - 6, 'A', { size: 21, weight: 700 })}`);
+            body += part(id, 'height', `${ln(A[0], A[1], 470, A[1], 'pencil', 1.2, '3 4')}${ln(bot[0] + 14, bot[1], 470, bot[1], 'pencil', 1.2, '3 4')}${dim(id, 462, A[1], 462, bot[1], 'amber')}
+                ${tx(470, (A[1] + bot[1]) / 2 + 6, 'h', { color: 'amber', size: 21, weight: 700 })}`);
+            if (p.bob_b) body += part(id, 'bob-b', `${ground(160, 420, bot[1] + 11)}${ball(bot[0], bot[1], 11, 'var(--pencil)')}${tx(bot[0] - 16, bot[1] - 8, 'B', { anchor: 'end', size: 21, weight: 700 })}`);
+            return figure(id, 560, 300, body, label, key([['string', 'string of length L'], ['bob-a', 'bob A'], ['bob-b', 'bob B at rest'], ['angle', 'release angle θ'], ['height', 'height h it falls'], ['path', 'path of bob A']]));
+        }
+    });
+
+    /* ======================================================================
+       extra: energy bar chart for several moments (K, U and heat lost)
+       ====================================================================== */
+    reg('energy_bars', {
+        title: 'Energy bar chart: kinetic, potential and heat at several moments',
+        use_when: 'Showing where the energy is at each stage of a motion (top, middle, bottom; before and after a collision); conservation and losses to friction.',
+        params: {
+            states: { type: 'array', required: true, desc: '[{label, K, U, Q}] energies at each moment (Q = heat or work lost to friction)' },
+            unit: { type: 'string', desc: 'default J' }, values: VALUES
+        },
+        parts: 'kinetic, potential, heat, state-1, state-2, …',
+        example: { states: [{ label: 'top', K: 0, U: 100 }, { label: 'halfway', K: 45, U: 50, Q: 5 }, { label: 'bottom', K: 90, U: 0, Q: 10 }] },
+        controls: [],
+        readout(p) { return p.states.map(s => [`${s.label}: K + U + heat`, fmt((s.K || 0) + (s.U || 0) + (s.Q || 0), p.unit || 'J')]); },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            (p.states || []).forEach((s, i) => ['K', 'U', 'Q'].forEach(k => { if (s[k] != null && !(s[k] >= 0)) e.push(`states[${i}].${k} must be ≥ 0`); }));
+            if (!(p.states || []).length || p.states.length > 6) e.push('give 1–6 states');
+            return e;
+        },
+        render(p, id, label) {
+            const n = p.states.length, max = Math.max(...p.states.map(s => (s.K || 0) + (s.U || 0) + (s.Q || 0)), 1e-9);
+            const B = 250, Hb = 190, slot = 440 / n, bw = Math.min(70, slot * 0.55);
+            let body = ln(70, B, 530, B, 'ink', 2), K = '', U = '', Q = '';
+            p.states.forEach((s, i) => {
+                const x = 80 + slot * i + (slot - bw) / 2, hu = Hb * (s.U || 0) / max, hk = Hb * (s.K || 0) / max, hq = Hb * (s.Q || 0) / max;
+                U += `<rect x="${num(x, 1)}" y="${num(B - hu, 1)}" width="${num(bw, 1)}" height="${num(hu, 1)}" style="fill:var(--amber)" opacity=".8"/>`;
+                K += `<rect x="${num(x, 1)}" y="${num(B - hu - hk, 1)}" width="${num(bw, 1)}" height="${num(hk, 1)}" style="fill:var(--fig-v)" opacity=".7"/>`;
+                if (hq) Q += `<rect x="${num(x, 1)}" y="${num(B - hu - hk - hq, 1)}" width="${num(bw, 1)}" height="${num(hq, 1)}" style="fill:var(--pencil)" opacity=".45"/>`;
+                body += part(id, `state-${i + 1}`, `${tx(x + bw / 2, B + 24, s.label, { anchor: 'middle', size: 19 })}${p.values === false ? '' : tx(x + bw / 2, B - hu - hk - hq - 8, fmt((s.K || 0) + (s.U || 0) + (s.Q || 0)), { anchor: 'middle', size: 16, color: 'pencil' })}`);
+            });
+            body += part(id, 'potential', U) + part(id, 'kinetic', K) + part(id, 'heat', Q);
+            body += `<rect x="80" y="20" width="14" height="14" style="fill:var(--amber)"/>${tx(100, 33, 'U potential', { size: 18 })}<rect x="210" y="20" width="14" height="14" style="fill:var(--fig-v)"/>${tx(230, 33, 'K kinetic', { size: 18 })}`
+                + (p.states.some(s => s.Q) ? `<rect x="330" y="20" width="14" height="14" style="fill:var(--pencil)" opacity=".5"/>${tx(350, 33, 'heat (friction)', { size: 18 })}` : '');
+            return figure(id, 560, 290, body, label, key([['kinetic', 'kinetic energy K'], ['potential', 'potential energy U'], ['heat', 'energy lost as heat'], ...p.states.map((s, i) => [`state-${i + 1}`, s.label])]));
+        }
+    });
+
+    /* ======================================================================
+       extra: block sliding down an incline: W_g = mgh whatever the angle
+       ====================================================================== */
+    reg('incline_energy', {
+        title: 'Block sliding down an incline of height h: energy at the bottom',
+        use_when: 'Work done by gravity depends only on the height (mgh), not on the slope or path (conservative force); with friction some energy is lost: W_f = −μmg cos θ · (h / sin θ).',
+        params: {
+            h: { type: 'number', required: true, min: 0.01, desc: 'height, m' }, theta: { type: 'number', required: true, min: 5, max: 85, desc: 'slope angle, degrees' },
+            mu: { type: 'number', min: 0, desc: 'coefficient of kinetic friction (default 0)' }, m: { type: 'number', min: 0 }, g: { type: 'number', min: 0.1 }, values: VALUES
+        },
+        parts: 'incline, block, height, slope, angle',
+        example: { h: 5, theta: 30, mu: 0, m: 2 },
+        controls: [{ param: 'theta', label: 'θ', min: 10, max: 80, step: 5, unit: '°' }, { param: 'h', label: 'h', min: 1, max: 10, step: 0.5, unit: 'm' },
+            { param: 'mu', label: 'μ', min: 0, max: 0.6, step: 0.05 }],
+        readout(p) {
+            const g = p.g || G, m = p.m || 1, t = deg(p.theta), s = p.h / Math.sin(t), mu = p.mu || 0;
+            const Wg = m * g * p.h, Wf = -mu * m * g * Math.cos(t) * s, K = Wg + Wf;
+            return [['slope length h / sin θ', fmt(s, 'm')], ['work by gravity mgh', fmt(Wg, 'J'), 'good'], ['work by friction', fmt(Wf, 'J'), Wf < 0 ? 'bad' : ''],
+                [K > 0 ? 'speed at the bottom' : 'result', K > 0 ? fmt(Math.sqrt(2 * K / m), 'm/s') : 'friction is too large: it does not slide down', K > 0 ? '' : 'bad'],
+                ['frictionless speed √(2gh)', fmt(Math.sqrt(2 * g * p.h), 'm/s'), 'note']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const gy = 260, Hp = clamp(40 + p.h * 18, 60, 210), t = deg(p.theta), base = Hp / Math.tan(t);
+            const bw = Math.min(base, 400), sc = bw / base, Hd = Hp * sc, x1 = 450, x0 = x1 - bw, top = [x1, gy - Hd];
+            let body = ground(20, 548, gy);
+            body += part(id, 'incline', `<path d="M${num(x0, 1)},${gy} L${x1},${gy} L${x1},${num(gy - Hd, 1)} Z" style="fill:var(--fig-cliff, rgba(150,150,160,.3));stroke:var(--ink)" stroke-width="2"/>`);
+            body += part(id, 'height', `${dim(id, x1 + 22, gy, x1 + 22, gy - Hd, 'amber')}${tx(x1 + 28, gy - Hd / 2 + 6, given(p, 'h', p.h, 'm'), { color: 'amber', size: 20 })}`);
+            body += part(id, 'angle', `${arc(x0, gy, 36, 0, p.theta)}${tx(x0 + 44 * Math.cos(t / 2) + 4, gy - 44 * Math.sin(t / 2) + 4, p.values === false ? 'θ' : `${num(p.theta, 0)}°`, { size: 18 })}`);
+            // block on the slope near the top, drawn rotated with the slope
+            const along = 46, bx = top[0] - along * Math.cos(t), by = top[1] + along * Math.sin(t);
+            body += part(id, 'block', `<g transform="rotate(${num(-p.theta, 1)} ${num(bx, 1)} ${num(by, 1)})">${box(bx - 18, by - 32, 36, 32)}</g>`);
+            const mid = [(x0 + top[0]) / 2, (gy + top[1]) / 2];
+            body += part(id, 'slope', `${arr(id, mid[0] + 40 * Math.cos(t), mid[1] - 40 * Math.sin(t), mid[0] - 30 * Math.cos(t), mid[1] + 30 * Math.sin(t), 'v', 2.2)}${tx(mid[0] - 14, mid[1] - 16, 'slides down', { color: 'v', size: 17, anchor: 'end' })}`);
+            if (p.mu) body += tx(30, 40, `μ = ${fmt(p.mu)}`, { size: 19, color: 'amber' });
+            return figure(id, 560, 290, body, label, key([['incline', 'inclined plane'], ['block', 'block'], ['height', 'height h'], ['slope', 'path down the slope'], ['angle', 'angle of the incline θ']]));
+        }
+    });
+
+    /* ======================================================================
+       extra: lift pulled up at a steady speed (Example 5.10): P = F v
+       ====================================================================== */
+    reg('lift_power', {
+        title: 'Lift moving up at constant speed: the motor\'s power P = F v',
+        use_when: 'Power delivered by a force at constant velocity, P = F·v; the motor balances weight plus friction; watts and horsepower.',
+        params: {
+            m: { type: 'number', required: true, min: 0, desc: 'lift + load, kg' }, v: { type: 'number', required: true, min: 0, desc: 'speed, m/s' },
+            f: { type: 'number', min: 0, desc: 'friction opposing the motion, N' }, g: { type: 'number', min: 0.1 }, values: VALUES
+        },
+        parts: 'motor, cable, cabin, weight, friction, velocity',
+        example: { m: 1800, v: 2, f: 4000, g: 10 },
+        controls: [{ param: 'm', label: 'm', min: 200, max: 2500, step: 50, unit: 'kg' }, { param: 'v', label: 'v', min: 0.5, max: 5, step: 0.5, unit: 'm/s' },
+            { param: 'f', label: 'friction', min: 0, max: 8000, step: 500, unit: 'N' }],
+        readout(p) {
+            const g = p.g || G, F = p.m * g + (p.f || 0), P = F * p.v;
+            return [['force needed F = mg + f', fmt(F, 'N')], ['power P = F v', fmt(P, 'W'), 'good'], ['in horsepower (÷ 746)', fmt(P / 746, 'hp')]];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            let body = `<rect x="180" y="20" width="200" height="270" style="fill:none;stroke:var(--pencil)" stroke-width="1.4" stroke-dasharray="5 5"/>`;
+            body += part(id, 'motor', `<rect x="240" y="22" width="80" height="34" rx="6" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="2"/>${tx(280, 45, 'motor', { anchor: 'middle', size: 18 })}`);
+            body += part(id, 'cable', `${ln(280, 56, 280, 120, 'ink', 2.2)}${arr(id, 292, 118, 292, 82, 'a', 2.4)}${tx(300, 92, 'F', { color: 'a', weight: 700 })}`);
+            body += part(id, 'cabin', `${box(225, 120, 110, 110)}${tx(280, 182, p.values === false ? 'm' : fmt(p.m, 'kg'), { anchor: 'middle', size: 19 })}`);
+            body += part(id, 'velocity', `${arr(id, 360, 200, 360, 140, 'v', 2.6)}${tx(368, 168, given(p, 'v', p.v, 'm/s'), { color: 'v', size: 19 })}`);
+            body += part(id, 'weight', `${arr(id, 260, 230, 260, 284, 'ink', 2.4)}${tx(252, 278, 'mg', { anchor: 'end' })}`);
+            if (p.f) body += part(id, 'friction', `${arr(id, 305, 230, 305, 270, 'amber', 2.2)}${tx(313, 266, given(p, 'f', p.f, 'N'), { color: 'amber', size: 18 })}`);
+            return figure(id, 560, 300, body, label, key([['motor', 'motor'], ['cable', 'cable pulling up with force F'], ['cabin', 'lift with its load'], ['weight', 'weight mg'], ['friction', 'friction f'], ['velocity', 'velocity v (constant)']]));
+        }
+    });
+
+    /* @@MORE@@ */
+
+    F.phys = { fmt };
+    if (typeof module !== 'undefined' && module.exports) module.exports = F;
+})(typeof window !== 'undefined' ? window : globalThis);

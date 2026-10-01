@@ -1,0 +1,356 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.10",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.10",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "a9ef129e-7a2e-4ec7-ae97-e0d3228f9fb9",
+  "number": "5.10",
+  "name": "Power"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "power-idea": {
+   "label": "Power",
+   "block": "pw-p1",
+   "tip": "Rate of doing work or transferring energy."
+  },
+  "power-avg": {
+   "label": "Average power",
+   "block": "pw-fx1",
+   "tip": "P_av = W/t."
+  },
+  "power-inst": {
+   "label": "Instantaneous power",
+   "block": "pw-fx2",
+   "tip": "P = dW/dt."
+  },
+  "power-fv": {
+   "label": "Power as F·v",
+   "block": "pw-der",
+   "tip": "P = F·v."
+  },
+  "power-units": {
+   "label": "Unit and dimensions of power",
+   "block": "pw-l1",
+   "tip": "Watt = J/s; [ML²T⁻³]; scalar."
+  },
+  "power-units-table": {
+   "label": "Units around power",
+   "block": "pu-t1",
+   "tip": "1 hp = 746 W; kWh is energy."
+  },
+  "kwh": {
+   "label": "The kilowatt hour",
+   "block": "pu-der",
+   "tip": "1 kWh = 3.6 × 10⁶ J."
+  },
+  "lift-power": {
+   "label": "Lift example",
+   "block": "pu-ex1",
+   "tip": "P = (mg + f)v = 44000 W ≈ 59 hp."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "power-definition",
+   "id": "e98f25c1-6aa3-43ab-92c7-e27f68b772a1",
+   "name": "Average and instantaneous power",
+   "blocks": [
+    {
+     "id": "pw-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Two people can do the same work, one slowly and one quickly. **Power** measures the **rate** at which work is done or energy is transferred: climbing four floors fast takes more power than climbing them slowly.",
+     "concepts": [
+      "power-idea"
+     ]
+    },
+    {
+     "id": "pw-fx1",
+     "type": "formula",
+     "level": "core",
+     "name": "Average power",
+     "latex": "P_{av} = \\frac{W}{t}",
+     "where": [
+      [
+       "W",
+       "work done"
+      ],
+      [
+       "t",
+       "total time taken"
+      ]
+     ],
+     "quick": "$P_{av} = W/t$: total work over total time.",
+     "concepts": [
+      "power-avg"
+     ]
+    },
+    {
+     "id": "pw-fx2",
+     "type": "formula",
+     "level": "core",
+     "name": "Instantaneous power",
+     "latex": "P = \\frac{dW}{dt}",
+     "quick": "$P = dW/dt$: the limit of the average power as the interval → 0.",
+     "concepts": [
+      "power-inst"
+     ]
+    },
+    {
+     "id": "pw-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Power in terms of force and velocity",
+     "given": "a force $\\mathbf{F}$ moving its point of application by $d\\mathbf{r}$",
+     "steps": [
+      {
+       "latex": "dW = \\mathbf{F}\\cdot d\\mathbf{r}",
+       "why": "work in a small displacement"
+      },
+      {
+       "latex": "P = \\frac{dW}{dt} = \\mathbf{F}\\cdot\\frac{d\\mathbf{r}}{dt}",
+       "why": "divide by dt"
+      },
+      {
+       "latex": "\\frac{d\\mathbf{r}}{dt} = \\mathbf{v}",
+       "why": "instantaneous velocity"
+      }
+     ],
+     "result": "P = \\mathbf{F}\\cdot\\mathbf{v}",
+     "quick": "$P = \\mathbf{F}\\cdot\\mathbf{v} = Fv\\cos\\theta$.",
+     "concepts": [
+      "power-fv"
+     ]
+    },
+    {
+     "id": "pw-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Power is a **scalar** (it is a dot product).",
+      "Dimensions: $[ML^2T^{-3}]$.",
+      "SI unit: the **watt** (W): $1\\,\\text{W} = 1\\,\\text{J s}^{-1}$, named after James Watt, an innovator of the steam engine."
+     ],
+     "title": "Power at a glance",
+     "quick": "Scalar; $[ML^2T^{-3}]$; watt = J/s.",
+     "concepts": [
+      "power-units"
+     ]
+    },
+    {
+     "id": "pw-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pw-chk-q1",
+       "q": "A force of 10 N moves a body at a steady 3 m/s along the force. The power delivered is:",
+       "options": [
+        "3.3 W",
+        "30 W",
+        "13 W",
+        "0.3 W"
+       ],
+       "answer": 1,
+       "why": "$P = Fv = 10\\times3 = 30$ W."
+      },
+      {
+       "id": "pw-chk-q2",
+       "q": "The dimensional formula of power is:",
+       "options": [
+        "$[ML^2T^{-3}]$",
+        "$[ML^2T^{-2}]$",
+        "$[MLT^{-3}]$",
+        "$[ML^2T^{-1}]$"
+       ],
+       "answer": 0,
+       "why": "Work per time: $[ML^2T^{-2}]/[T]$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "power-units",
+   "id": "3590e101-4a84-4a15-8205-cf546246e1e2",
+   "name": "Units of power: watt, kilowatt hour, horse-power",
+   "blocks": [
+    {
+     "id": "pu-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Unit",
+      "Value",
+      "Where it is used"
+     ],
+     "rows": [
+      [
+       "watt (W)",
+       "$1$ J s$^{-1}$",
+       "SI unit of power"
+      ],
+      [
+       "horse-power (hp)",
+       "1 hp = 746 W",
+       "Output of automobiles, motorbikes"
+      ],
+      [
+       "kilowatt hour (kWh)",
+       "$3.6\\times10^6$ J",
+       "**Energy** on electricity bills: a unit of energy, not power"
+      ]
+     ],
+     "title": "Units around power",
+     "quick": "1 hp = 746 W; 1 kWh = 3.6 × 10⁶ J (energy).",
+     "concepts": [
+      "power-units-table"
+     ]
+    },
+    {
+     "id": "pu-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Why 1 kWh = 3.6 × 10⁶ J",
+     "given": "a 100 W bulb on for 10 hours",
+     "steps": [
+      {
+       "latex": "100\\,\\text{W}\\times10\\,\\text{h} = 1000\\,\\text{W h}",
+       "why": "power × time = energy"
+      },
+      {
+       "latex": "= 1\\,\\text{kWh}",
+       "why": "1000 W h is one kilowatt hour"
+      },
+      {
+       "latex": "= 10^3\\,\\text{W}\\times3600\\,\\text{s}",
+       "why": "convert to SI"
+      }
+     ],
+     "result": "1\\,\\text{kWh} = 3.6\\times10^6\\,\\text{J}",
+     "quick": "$1$ kWh $= 10^3$ W $\\times 3600$ s $= 3.6\\times10^6$ J.",
+     "concepts": [
+      "kwh"
+     ]
+    },
+    {
+     "id": "pu-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.10** A lift can carry a maximum load of 1800 kg (lift + passengers) and moves up at a constant 2 m s$^{-1}$. Friction opposing the motion is 4000 N. Find the minimum power the motor must deliver, in watts and in horse-power.",
+     "steps": [
+      "Downward force on the lift: $F = mg + F_f = 1800\\times10 + 4000 = 22000$ N.",
+      "At constant speed the motor's pull must balance this force.",
+      "Power: $P = Fv = 22000\\times2 = 44000$ W.",
+      "In horse-power: $44000/746 \\approx 59$ hp."
+     ],
+     "concepts": [
+      "lift-power"
+     ]
+    },
+    {
+     "id": "blk-fig-lift",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-lift",
+     "tool": "lift_power",
+     "params": {
+      "m": 1800,
+      "v": 2,
+      "f": 4000,
+      "g": 10
+     },
+     "caption": "The lift of Example 5.10. Change the load, the speed or the friction and read the motor power $P = Fv$.",
+     "concepts": [
+      "lift-power"
+     ]
+    },
+    {
+     "id": "pu-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The {{fig-lift.cable|cable's pull}} must balance the {{fig-lift.weight|weight}} plus {{fig-lift.friction|friction}}, because the {{fig-lift.velocity|velocity}} is constant. Power is that force times the speed.",
+     "concepts": [
+      "lift-power"
+     ]
+    },
+    {
+     "id": "pu-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Your electricity bill counts **energy** in kWh, not power. A 1 kW heater used for 3 hours uses 3 kWh $= 1.08\\times10^7$ J.",
+     "quick": "kWh is energy; kW is power.",
+     "concepts": [
+      "kwh"
+     ]
+    },
+    {
+     "id": "pu-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pu-chk-q1",
+       "q": "A 60 W bulb runs for 50 hours. The energy used is:",
+       "options": [
+        "3000 kWh",
+        "30 kWh",
+        "0.3 kWh",
+        "3 kWh"
+       ],
+       "answer": 3,
+       "why": "$60$ W $\\times$ $50$ h $= 3000$ W h $= 3$ kWh."
+      },
+      {
+       "id": "pu-chk-q2",
+       "q": "One horse-power is:",
+       "options": [
+        "746 J",
+        "1000 W",
+        "746 W",
+        "$3.6\\times10^{6}$ J"
+       ],
+       "answer": 2,
+       "why": "1 hp = 746 W, a unit of power."
+      }
+     ],
+     "explain": {
+      "prompt": "In Example 5.10, why is the motor's force $mg$ + friction, and not just $mg$?",
+      "key_points": [
+       "The lift moves up at a constant speed: no acceleration, so net force is zero",
+       "Down: weight $mg$ and friction 4000 N (friction opposes the upward motion)",
+       "Up: the motor's pull must balance both: $F = mg + f = 22000$ N",
+       "Power $P = Fv = 22000\\times2 = 44000$ W $\\approx 59$ hp"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Power is the rate of doing work: $P_{av} = W/t$, $P = dW/dt$.",
+  "$P = \\mathbf{F}\\cdot\\mathbf{v}$: a scalar; $[ML^2T^{-3}]$; watt $= 1$ J s$^{-1}$.",
+  "1 hp = 746 W (engines, motorbikes).",
+  "1 kWh $= 10^3$ W $\\times 3600$ s $= 3.6\\times10^6$ J: a unit of **energy** on electricity bills.",
+  "Lift at constant speed: $P = (mg + f)v = 22000\\times2 = 44000$ W $\\approx 59$ hp."
+ ]
+}

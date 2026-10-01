@@ -1,0 +1,548 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.7",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.7",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "0a4442b7-f82e-466e-a29d-091dff00edf6",
+  "number": "5.7",
+  "name": "The concept of potential energy"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "pe-def": {
+   "label": "Potential energy",
+   "block": "pe-d1",
+   "tip": "Stored energy of position or configuration."
+  },
+  "pe-examples": {
+   "label": "Examples of stored energy",
+   "block": "pe-t1",
+   "tip": "Bow-string, fault lines, a raised ball."
+  },
+  "gpe": {
+   "label": "Gravitational potential energy",
+   "block": "pg-fx",
+   "tip": "V(h) = mgh near the earth (h ≪ R_E)."
+  },
+  "gpe-to-ke": {
+   "label": "From V to F and to K",
+   "block": "pg-der",
+   "tip": "F = −dV/dh = −mg; ½mv² = mgh."
+  },
+  "force-from-v": {
+   "label": "Force from potential energy",
+   "block": "pr-d1",
+   "tip": "F(x) = −dV/dx."
+  },
+  "work-v": {
+   "label": "Work and potential energy",
+   "block": "pr-der",
+   "tip": "W = Vi − Vf; ΔV = −F Δx."
+  },
+  "conservative-def": {
+   "label": "Conservative force",
+   "block": "pc-p1",
+   "tip": "Work independent of path (smooth incline: v = √2gh)."
+  },
+  "conservative-tests": {
+   "label": "Tests for a conservative force",
+   "block": "pc-t1",
+   "tip": "F = −dV/dx; end points only; zero over a closed path."
+  },
+  "conservative-examples": {
+   "label": "Conservative vs non-conservative",
+   "block": "pc-t2",
+   "tip": "Gravity, spring vs friction, air drag."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "stored-energy",
+   "id": "0276b43a-378f-4a90-a2ea-f7c8f893aef9",
+   "name": "Definition and concept of stored energy",
+   "blocks": [
+    {
+     "id": "pe-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Potential energy",
+     "text": "The **stored energy** a body has by virtue of its **position or configuration**. Left to itself, the body releases this stored energy as **kinetic energy**.",
+     "quick": "Potential energy: stored by position or configuration; released as kinetic energy.",
+     "concepts": [
+      "pe-def"
+     ]
+    },
+    {
+     "id": "pe-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Example",
+      "What stores the energy",
+      "How it is released"
+     ],
+     "rows": [
+      [
+       "Stretched bow-string",
+       "Its stretched configuration",
+       "The arrow flies off at great speed"
+      ],
+      [
+       "Fault lines in the earth's crust",
+       "Rocks strained like **compressed springs**",
+       "When they readjust: an **earthquake**"
+      ],
+      [
+       "A ball raised to a height",
+       "Its position above the ground",
+       "It falls with increasing speed"
+      ]
+     ],
+     "title": "Potential energy in everyday life",
+     "quick": "Bow-string, fault lines (earthquakes), raised ball.",
+     "concepts": [
+      "pe-examples"
+     ]
+    },
+    {
+     "id": "pe-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The word *potential* suggests a **capacity for action**. Potential energy is energy that is ready to become motion; the next subtopics make this precise for gravity and then for any force of this kind.",
+     "concepts": [
+      "pe-def"
+     ]
+    },
+    {
+     "id": "pe-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pe-chk-q1",
+       "q": "Potential energy is energy that a body has because of its:",
+       "options": [
+        "position or configuration",
+        "speed",
+        "temperature",
+        "momentum"
+       ],
+       "answer": 0,
+       "why": "It is stored by position (a raised ball) or configuration (a stretched string)."
+      },
+      {
+       "id": "pe-chk-q2",
+       "q": "The energy that is released as an earthquake was stored in the earth's crust as:",
+       "options": [
+        "kinetic energy",
+        "sound",
+        "heat",
+        "potential energy"
+       ],
+       "answer": 3,
+       "why": "Strained fault lines act like compressed springs: stored potential energy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gravitational-pe",
+   "id": "5798a4de-eb9c-4f2e-ac94-039b9e7a2a18",
+   "name": "Gravitational potential energy",
+   "blocks": [
+    {
+     "id": "pg-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Near the earth's surface ($h \\ll R_E$) the gravitational force on a ball is $mg$, with $g$ treated as constant. Take **upward as positive**. An external agency that raises the ball slowly through $h$ does work $mgh$ against gravity; this work is **stored** as gravitational potential energy.",
+     "concepts": [
+      "gpe"
+     ]
+    },
+    {
+     "id": "pg-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Gravitational potential energy (near the earth)",
+     "latex": "V(h) = mgh",
+     "where": [
+      [
+       "m",
+       "mass (kg)"
+      ],
+      [
+       "g",
+       "acceleration due to gravity, about $9.8$ m s$^{-2}$"
+      ],
+      [
+       "h",
+       "height above the chosen zero level (m)"
+      ]
+     ],
+     "note": "V(h) is the negative of the work done by gravity in raising the body to h.",
+     "quick": "$V(h) = mgh$, measured from a chosen zero ($h = 0$).",
+     "concepts": [
+      "gpe"
+     ]
+    },
+    {
+     "id": "pg-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "From the potential energy back to the force, and to kinetic energy",
+     "given": "$V(h) = mgh$ with upward positive",
+     "steps": [
+      {
+       "latex": "F = -\\frac{d}{dh}V(h) = -mg",
+       "why": "the force is the negative slope of V(h)"
+      },
+      {
+       "latex": "\\text{negative sign} \\Rightarrow \\text{downward}",
+       "why": "gravity points down"
+      },
+      {
+       "latex": "v^2 = 2gh",
+       "why": "released from h, speed just before reaching the ground (kinematics)"
+      },
+      {
+       "latex": "\\tfrac{1}{2}mv^2 = mgh",
+       "why": "multiply by m/2"
+      }
+     ],
+     "result": "\\tfrac{1}{2}mv^2 = mgh",
+     "quick": "$F = -dV/dh = -mg$; falling through $h$: $\\tfrac{1}{2}mv^2 = mgh$.",
+     "concepts": [
+      "gpe-to-ke"
+     ]
+    },
+    {
+     "id": "pg-p2",
+     "type": "para",
+     "level": "core",
+     "text": "So the potential energy at height $h$ shows up as **kinetic energy** on reaching the ground. Potential energy makes sense only for forces where the work done against them is **stored up**; when the constraint is removed, it reappears as kinetic energy.",
+     "concepts": [
+      "gpe-to-ke"
+     ]
+    },
+    {
+     "id": "pg-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "$V = mgh$ holds only **near the earth's surface** ($h \\ll R_E$), where $g$ is constant. For large heights you need the law of gravitation (Chapter 7).",
+     "quick": "$mgh$ only for $h \\ll R_E$.",
+     "concepts": [
+      "gpe"
+     ]
+    },
+    {
+     "id": "pg-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pg-chk-q1",
+       "q": "A 2 kg book is lifted 3 m. Taking $g = 10$ m s$^{-2}$, the gain in its potential energy is:",
+       "options": [
+        "6 J",
+        "15 J",
+        "60 J",
+        "30 J"
+       ],
+       "answer": 2,
+       "why": "$V = mgh = 2\\times10\\times3 = 60$ J."
+      },
+      {
+       "id": "pg-chk-q2",
+       "q": "From $V(h) = mgh$, the force $F = -dV/dh$ is:",
+       "options": [
+        "$+mg$, upward",
+        "$-mg$, downward",
+        "$mgh$",
+        "zero"
+       ],
+       "answer": 1,
+       "why": "$dV/dh = mg$, so $F = -mg$: downward, with upward taken positive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "force-pe-relation",
+   "id": "e9fceb77-0357-4f38-a9a3-95b7cc098cc3",
+   "name": "Relation between force and potential energy",
+   "blocks": [
+    {
+     "id": "pr-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Force from potential energy",
+     "text": "For a force $F(x)$ that has a potential energy $V(x)$ (in one dimension), the force is the **negative derivative** of the potential energy: $F(x) = -\\dfrac{dV}{dx}$.",
+     "latex": "F(x) = -\\frac{dV}{dx}",
+     "quick": "$F(x) = -dV/dx$: the force points towards lower potential energy.",
+     "concepts": [
+      "force-from-v"
+     ]
+    },
+    {
+     "id": "pr-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Work done by such a force",
+     "given": "$F(x) = -dV/dx$",
+     "steps": [
+      {
+       "latex": "\\int_{x_i}^{x_f} F(x)\\,dx = -\\int_{V_i}^{V_f} dV",
+       "why": "integrate both sides over the displacement"
+      },
+      {
+       "latex": "= V_i - V_f",
+       "why": "the work depends only on the end values of V"
+      }
+     ],
+     "result": "W = \\int_{x_i}^{x_f} F(x)\\,dx = V_i - V_f",
+     "quick": "$W = V_i - V_f$: work by the force = decrease in potential energy.",
+     "concepts": [
+      "work-v"
+     ]
+    },
+    {
+     "id": "pr-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Over a small step: $\\Delta V = -F(x)\\,\\Delta x$. The change in potential energy is the **negative** of the work done by the force.",
+      "Dimensions of potential energy: $[ML^2T^{-2}]$, unit joule, the same as kinetic energy and work.",
+      "Gravity raised through $h$: $W_g = -mgh$, so $\\Delta V = +mgh$."
+     ],
+     "title": "Read the relation three ways",
+     "quick": "$\\Delta V = -F\\,\\Delta x$; joule; $[ML^2T^{-2}]$.",
+     "concepts": [
+      "work-v"
+     ]
+    },
+    {
+     "id": "pr-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Sign check: if the force does **positive** work (the body moves with the force), the potential energy **falls**; lifting against gravity (gravity does negative work) **raises** it."
+    },
+    {
+     "id": "pr-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pr-chk-q1",
+       "q": "If $V(x) = 3x^2$ J (x in m), the force at $x = 2$ m is:",
+       "options": [
+        "−12 N",
+        "12 N",
+        "6 N",
+        "−6 N"
+       ],
+       "answer": 0,
+       "why": "$F = -dV/dx = -6x = -12$ N."
+      },
+      {
+       "id": "pr-chk-q2",
+       "q": "The work done by such a force from xi to xf equals:",
+       "options": [
+        "$V_f - V_i$",
+        "zero always",
+        "$V_i + V_f$",
+        "$V_i - V_f$"
+       ],
+       "answer": 3,
+       "why": "$\\int F\\,dx = -\\int dV = V_i - V_f$: the decrease in potential energy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "conservative-forces",
+   "id": "4a8a2e39-b458-4c4c-9750-937e7c90569d",
+   "name": "Conservative forces",
+   "blocks": [
+    {
+     "id": "pc-p1",
+     "type": "para",
+     "level": "core",
+     "text": "From the top of a **smooth** {{fig-incline.incline|inclined plane}} of {{fig-incline.height|height}} $h$, a body reaches the bottom with speed $\\sqrt{2gh}$, **whatever the {{fig-incline.angle|angle}}** of the incline. It gains kinetic energy $mgh$ no matter which path it took down. A force with this property is called **conservative**.",
+     "concepts": [
+      "conservative-def"
+     ]
+    },
+    {
+     "id": "blk-fig-incline",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-incline",
+     "tool": "incline_energy",
+     "params": {
+      "h": 5,
+      "theta": 30,
+      "mu": 0,
+      "m": 2
+     },
+     "caption": "Slide $\\theta$: with no friction the speed at the bottom stays $\\sqrt{2gh}$. Add friction ($\\mu$) and energy is lost: friction is non-conservative.",
+     "controls": [
+      "theta",
+      "h",
+      "mu"
+     ],
+     "concepts": [
+      "conservative-def"
+     ]
+    },
+    {
+     "id": "pc-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Change {{fig-incline.angle|the angle of the incline}}: the {{fig-incline.slope|path down the slope}} gets longer or shorter, but gravity's work depends only on {{fig-incline.height|the height}} $h$. Friction is different: its work grows with the path length, so it cannot be stored as potential energy.",
+     "concepts": [
+      "conservative-def"
+     ]
+    },
+    {
+     "id": "pc-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "A force is conservative if…",
+      "In symbols"
+     ],
+     "rows": [
+      [
+       "it can be derived from a scalar potential energy $V(x)$",
+       "$F(x) = -\\dfrac{dV}{dx}$"
+      ],
+      [
+       "the work it does depends **only on the end points**, not on the path",
+       "$W = K_f - K_i = V(x_i) - V(x_f)$"
+      ],
+      [
+       "the work it does around any **closed path** is zero",
+       "$W_{\\text{closed}} = 0$ (since $x_i = x_f$)"
+      ]
+     ],
+     "title": "Three equivalent ways to recognise a conservative force",
+     "quick": "Conservative: F = −dV/dx; path independent; zero work round a closed path.",
+     "concepts": [
+      "conservative-tests"
+     ]
+    },
+    {
+     "id": "pc-t2",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Conservative",
+      "Non-conservative"
+     ],
+     "rows": [
+      [
+       "Gravity (near the earth)",
+       "Friction"
+      ],
+      [
+       "Spring force (ideal spring)",
+       "Air resistance, viscous drag"
+      ],
+      [
+       "Has a potential energy $V(x)$",
+       "Has **no** potential energy"
+      ],
+      [
+       "Work depends on end points only",
+       "Work depends on the path taken"
+      ]
+     ],
+     "title": "Examples",
+     "quick": "Gravity, spring: conservative. Friction, air drag: non-conservative.",
+     "concepts": [
+      "conservative-examples"
+     ]
+    },
+    {
+     "id": "pc-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "**Not every force has a potential energy.** Friction's work over a closed path is not zero, so no $V(x)$ can be defined for it.",
+     "quick": "Friction: no potential energy.",
+     "concepts": [
+      "conservative-examples"
+     ]
+    },
+    {
+     "id": "pc-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pc-chk-q1",
+       "q": "Which force is non-conservative?",
+       "options": [
+        "gravitational force",
+        "spring force",
+        "friction",
+        "electrostatic force"
+       ],
+       "answer": 2,
+       "why": "Friction's work depends on the path; it has no potential energy."
+      },
+      {
+       "id": "pc-chk-q2",
+       "q": "The work done by a conservative force around a closed path is:",
+       "options": [
+        "always positive",
+        "zero",
+        "always negative",
+        "equal to the path length"
+       ],
+       "answer": 1,
+       "why": "W = V(xi) − V(xf) and the path returns to its start."
+      }
+     ],
+     "explain": {
+      "prompt": "Why does a body sliding down a smooth incline reach the same speed at any angle?",
+      "key_points": [
+       "Gravity is conservative: its work depends only on the start and end heights",
+       "Work by gravity from top to bottom is $mgh$ for every angle",
+       "The normal force is perpendicular to the motion and does no work",
+       "So $\\tfrac{1}{2}mv^2 = mgh$ and $v = \\sqrt{2gh}$, independent of the angle"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Potential energy: energy stored by position or configuration (bow-string, fault lines, raised ball).",
+  "Near the earth: $V(h) = mgh$; $F = -dV/dh = -mg$ (downward).",
+  "In general $F(x) = -dV/dx$, and the work $W = V_i - V_f$; $\\Delta V = -F\\,\\Delta x$.",
+  "Released from $h$: $\\tfrac{1}{2}mv^2 = mgh$, the potential energy reappears as kinetic energy.",
+  "Conservative force: derivable from $V(x)$, path-independent work, zero work round a closed path.",
+  "Gravity and spring forces are conservative; friction and air drag are not (no potential energy)."
+ ]
+}

@@ -247,7 +247,8 @@
             case 'figure': {
                 // v1.1: {tool, params, fig_id} from the figure library; older notes: template / spec
                 const tpl = b.template || b.figure;
-                const art = b.tool ? QF.renderSafe(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: b.caption || '' })
+                // tools with sliders come with them in the notes (renderLive); a block can narrow them (controls) or turn them off (interactive: false)
+                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: b.caption || '', controls: b.controls, interactive: b.interactive })
                     : b.spec ? plotSpec(b.spec, b.caption || '') : FIG[tpl] ? FIG[tpl](b.caption || '')
                     : `<p class="fig-missing">Figure "${esc(tpl)}" isn't in the template library.</p>`;
                 main = `<figure class="figure">${art}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
@@ -673,6 +674,7 @@
         renderMath(page);
         renderMath($('#nb-toc'));
         wireAreaFigure(page);
+        if (QF.wireLive) QF.wireLive(page);
         watchSections(page);
         initDock(page);
         const annotate = () => {
@@ -1029,6 +1031,8 @@
         const c = fig.cloneNode(true);
         c.querySelectorAll('.lit, .lit-path, .has-lit').forEach(n => n.classList.remove('lit', 'lit-path', 'has-lit'));
         c.querySelectorAll('.fig-area-ctl, .fig-controls').forEach(n => n.remove());
+        // live figures: the hover peek shows the drawing only; the dock keeps the sliders (wired again after it is placed)
+        c.querySelectorAll('.fig-live').forEach(n => { n.removeAttribute('data-wired'); if (suffix === 'peek') n.querySelector('.fl-panel')?.remove(); });
         const ids = {};
         c.querySelectorAll('[id]').forEach(n => { ids[n.id] = `${n.id}--${suffix}`; n.id = ids[n.id]; });
         c.querySelectorAll('*').forEach(n => Array.from(n.attributes).forEach(a => {
@@ -1045,6 +1049,7 @@
             const body = el.querySelector('.fd-body');
             body.innerHTML = '';
             body.appendChild(cloneFigure(fig));
+            if (QF.wireLive) QF.wireLive(body);
             const cap = fig.querySelector('figcaption');
             el.querySelector('.fd-title').textContent = (cap ? cap.textContent : 'Figure').replace(/\s+/g, ' ').trim();
             dock.fig = fig;

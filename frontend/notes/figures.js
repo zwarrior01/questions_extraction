@@ -1057,13 +1057,106 @@
         catch (e) { return `<p class="fig-missing">Figure "${esc(tool)}" could not be drawn: ${esc(e.message)}</p>`; }
     }
     // what an LLM sees: one entry per tool, like function definitions
+    /* ==========================================================================
+       Live figures. A family may declare
+         controls: [{param, label, min, max, step, unit}]   sliders shown in the notes; param is a path into the
+                   values ('theta', 'forces.0.points.1.1'); paths: [...] moves several values together;
+                   controls(params) may also be a function of the values (a slider's range can depend on them)
+         readout(params) → [[label, value, tone?], ...]      numbers worked out from the current values
+       renderLive() returns the figure with its sliders as HTML (a figure without controls is returned as it is);
+       wireLive(root) makes every live figure inside root respond. A question draws the same tool and values with
+       render(): its own fixed numbers, no sliders and no readout, so the figure never gives the answer away.
+       A figure in a note or the bank can narrow or retune its sliders: controls: ['theta', {param: 'd', max: 20}].
+       ========================================================================== */
+    const getPath = (o, path) => String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+    function setPath(o, path, v) {
+        const out = JSON.parse(JSON.stringify(o)), keys = String(path).split('.');
+        let a = out;
+        for (const k of keys.slice(0, -1)) { if (a[k] == null) return out; a = a[k]; }
+        a[keys[keys.length - 1]] = v;
+        return out;
+    }
+    const stepDigits = s => { const t = String(s || 1); return t.includes('.') ? t.split('.')[1].length : 0; };
+    function liveControls(tool, params, only) {
+        const fam = FAMILIES[tool];
+        if (!fam || !fam.controls) return [];
+        const all = typeof fam.controls === 'function' ? fam.controls(params || {}) : fam.controls;
+        let list = all;
+        if (Array.isArray(only)) {
+            list = only.map(c => typeof c === 'string' ? all.find(x => x.param === c)
+                : Object.assign({}, all.find(x => x.param === c.param) || {}, c)).filter(Boolean);
+        }
+        return list.filter(c => c && c.param != null && c.min != null && c.max != null && typeof getPath(params || {}, c.param) === 'number');
+    }
+    function readoutRows(tool, params) {
+        const fam = FAMILIES[tool];
+        if (!fam || typeof fam.readout !== 'function') return [];
+        try { return fam.readout(params || {}) || []; } catch (e) { return []; }
+    }
+    const readoutHtml = rows => rows.map(([k, v, tone]) =>
+        `<div class="fl-row${tone ? ` fl-${esc(tone)}` : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const ctlValue = (c, v) => `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`;
+    function renderLive(tool, params, opts = {}) {
+        const art = renderSafe(tool, params, opts);
+        const ctl = opts.interactive === false ? [] : liveControls(tool, params, opts.controls);
+        if (!ctl.length) return art;
+        const sliders = ctl.map(c => {
+            const v = getPath(params, c.param);
+            return `<label class="fl-ctl"><span class="fl-name">${esc(c.label || c.param)}</span>
+                <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${v}" data-param="${esc(c.param)}"${c.paths ? ` data-paths="${esc(c.paths.join(' '))}"` : ''} aria-label="${esc(c.label || c.param)}">
+                <output>${esc(ctlValue(c, v))}</output></label>`;
+        }).join('');
+        const state = { tool, params, opts: { id: opts.id, label: opts.label }, controls: ctl };
+        return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
+            <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-sliders" aria-hidden="true"></i> Try it: change the numbers</span>
+                <button type="button" class="fl-reset">Reset</button></div>
+                <div class="fl-ctls">${sliders}</div><dl class="fl-out">${readoutHtml(readoutRows(tool, params))}</dl></div></div>`;
+    }
+    function wireLive(root) {
+        if (!root || !root.querySelectorAll) return;
+        root.querySelectorAll('.fig-live').forEach(box => {
+            if (box.dataset.wired === '1') return;
+            box.dataset.wired = '1';
+            let st;
+            try { st = JSON.parse(box.dataset.live); } catch (e) { return; }
+            const base = st.params;
+            let params = base, frame = 0;
+            const draw = () => {
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(() => {
+                    box.querySelector('.fl-art').innerHTML = renderSafe(st.tool, params, st.opts);
+                    box.querySelector('.fl-out').innerHTML = readoutHtml(readoutRows(st.tool, params));
+                });
+            };
+            box.addEventListener('input', e => {
+                const r = e.target.closest('input[data-param]');
+                if (!r) return;
+                const v = +r.value, paths = r.dataset.paths ? r.dataset.paths.split(' ') : [r.dataset.param];
+                paths.forEach(pth => { params = setPath(params, pth, v); });
+                const c = st.controls.find(x => x.param === r.dataset.param) || {};
+                r.nextElementSibling.textContent = ctlValue(c, v);
+                draw();
+            });
+            box.querySelector('.fl-reset').addEventListener('click', () => {
+                params = base;
+                box.querySelectorAll('input[data-param]').forEach(r => {
+                    const c = st.controls.find(x => x.param === r.dataset.param) || {}, v = getPath(base, r.dataset.param);
+                    r.value = v;
+                    r.nextElementSibling.textContent = ctlValue(c, v);
+                });
+                draw();
+            });
+        });
+    }
+
     function catalog(filter = {}) {
         return Object.entries(FAMILIES)
             .filter(([, f]) => !filter.subject || f.subjects.includes(filter.subject))
             .map(([name, f]) => ({
                 tool: name, title: f.title, use_when: f.use_when, subjects: f.subjects, parts: f.parts,
                 params: Object.fromEntries(Object.entries(f.params).map(([k, s]) => [k, `${s.type}${s.required ? ', required' : ''}${s.min != null ? `, ≥ ${s.min}` : ''}${s.max != null ? `, ≤ ${s.max}` : ''}${s.enum ? `, one of ${s.enum.join('|')}` : ''}${s.desc ? `: ${s.desc}` : ''}`])),
-                example: f.example
+                example: f.example,
+                ...(f.controls ? { sliders: (typeof f.controls === 'function' ? f.controls(f.example || {}) : f.controls).map(c => c.param) } : {})
             }));
     }
 
@@ -1112,9 +1205,9 @@
         }
         FAMILIES[name] = Object.assign({ subjects: [], params: {}, parts: '', example: {} }, fam);
     }
-    const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg };
+    const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg, T, arrow, labelAt, axes, MK, COLORS };
 
-    const api = { catalog, validate, render, renderSafe, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
+    const api = { catalog, validate, render, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

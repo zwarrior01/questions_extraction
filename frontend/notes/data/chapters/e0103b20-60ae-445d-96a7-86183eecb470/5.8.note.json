@@ -1,0 +1,527 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.8",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.8",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "4e3f7731-1dcb-455a-8c01-88f785b867d6",
+  "number": "5.8",
+  "name": "The conservation of mechanical energy"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "mech-energy": {
+   "label": "Total mechanical energy",
+   "block": "cm-fx",
+   "tip": "E = K + V constant under conservative forces."
+  },
+  "conservation-principle": {
+   "label": "Principle of conservation",
+   "block": "cm-d1",
+   "tip": "Conserved if the forces doing work are conservative."
+  },
+  "free-fall-energy": {
+   "label": "Energy of a falling ball",
+   "block": "ff-t1",
+   "tip": "mgH = mgh + ½mv_h² = ½mv_f²."
+  },
+  "free-fall-speeds": {
+   "label": "Speeds from energy",
+   "block": "ff-der",
+   "tip": "v_f = √(2gH); v_h² = 2g(H − h)."
+  },
+  "circle-setup": {
+   "label": "Bob in a vertical circle",
+   "block": "vc-p1",
+   "tip": "Tension does no work; mechanical energy is conserved."
+  },
+  "circle-forces": {
+   "label": "Forces at the bottom and top",
+   "block": "vc-p2",
+   "tip": "T_A − mg = mv₀²/L; at C mg = mv_C²/L."
+  },
+  "circle-speeds": {
+   "label": "Speeds at A, B, C",
+   "block": "vc-der",
+   "tip": "√(5gL), √(3gL), √(gL); K_B/K_C = 3."
+  },
+  "circle-after-c": {
+   "label": "After the top",
+   "block": "vc-p3",
+   "tip": "Velocity horizontal; projectile if the string is cut."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "conservation-principle",
+   "id": "b6b0ba24-7aee-47fc-ac0d-24157808b3e4",
+   "name": "Principle of conservation of total mechanical energy",
+   "blocks": [
+    {
+     "id": "cm-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Why K + V stays constant",
+     "given": "a body moving through $\\Delta x$ under a conservative force $F$",
+     "steps": [
+      {
+       "latex": "\\Delta K = F(x)\\,\\Delta x",
+       "why": "work-energy theorem for a small step"
+      },
+      {
+       "latex": "-\\Delta V = F(x)\\,\\Delta x",
+       "why": "the force is conservative, so it has a potential energy"
+      },
+      {
+       "latex": "\\Delta K + \\Delta V = 0",
+       "why": "subtract the two"
+      },
+      {
+       "latex": "\\Delta(K + V) = 0",
+       "why": "the change in the sum is zero"
+      }
+     ],
+     "result": "K_i + V(x_i) = K_f + V(x_f)",
+     "quick": "$\\Delta K = F\\Delta x = -\\Delta V \\Rightarrow K + V$ is constant.",
+     "concepts": [
+      "mech-energy"
+     ]
+    },
+    {
+     "id": "cm-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Total mechanical energy",
+     "latex": "E = K + V(x) = \\text{constant}",
+     "where": [
+      [
+       "E",
+       "total mechanical energy"
+      ],
+      [
+       "K",
+       "kinetic energy $\\tfrac{1}{2}mv^2$"
+      ],
+      [
+       "V(x)",
+       "potential energy"
+      ]
+     ],
+     "note": "Individually K and V change from point to point; their sum does not.",
+     "quick": "$E = K + V$ is constant when only conservative forces do work.",
+     "concepts": [
+      "mech-energy"
+     ]
+    },
+    {
+     "id": "cm-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Principle of conservation of mechanical energy",
+     "text": "**The total mechanical energy of a system is conserved if the forces doing work on it are conservative.**",
+     "quick": "E = K + V conserved when only conservative forces do work.",
+     "concepts": [
+      "conservation-principle"
+     ]
+    },
+    {
+     "id": "cm-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The principle needs **only conservative forces doing work**. A force that does no work (like a normal force or a string's tension perpendicular to the motion) is allowed; friction doing work breaks it.",
+     "quick": "Only conservative forces may do work; zero-work forces are fine.",
+     "concepts": [
+      "conservation-principle"
+     ]
+    },
+    {
+     "id": "cm-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cm-chk-q1",
+       "q": "Mechanical energy is conserved when:",
+       "options": [
+        "only conservative forces do work",
+        "no forces act",
+        "the body moves at constant speed",
+        "friction acts"
+       ],
+       "answer": 0,
+       "why": "Then $\\Delta K = -\\Delta V$ at every step, so $K + V$ is constant."
+      },
+      {
+       "id": "cm-chk-q2",
+       "q": "As a body falls freely, its kinetic energy rises by 30 J. Its potential energy:",
+       "options": [
+        "rises by 30 J",
+        "stays the same",
+        "falls by 60 J",
+        "falls by 30 J"
+       ],
+       "answer": 3,
+       "why": "$K + V$ is constant, so $\\Delta V = -\\Delta K = -30$ J."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "free-fall-energy",
+   "id": "db3d2b07-c20a-4f3c-b8f4-c8ccbeb605ab",
+   "name": "Energy transformation of a freely falling body",
+   "blocks": [
+    {
+     "id": "blk-fig-fall",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-fall",
+     "tool": "free_fall_energy",
+     "params": {
+      "H": 20,
+      "h": 8,
+      "m": 1
+     },
+     "caption": "A ball of mass m dropped from a cliff of height H (Fig. 5.5). Move h: the potential and kinetic bars trade places; their total E never changes.",
+     "concepts": [
+      "free-fall-energy"
+     ]
+    },
+    {
+     "id": "ff-p1",
+     "type": "para",
+     "level": "core",
+     "text": "At {{fig-fall.ball-top|the top}} the energy is purely potential. At {{fig-fall.ball-h|height h}} it is partly kinetic. At {{fig-fall.ball-ground|ground level}} it is entirely kinetic. Compare the {{fig-fall.energy-U|potential bars}} with the {{fig-fall.energy-K|kinetic bars}}: one shrinks as the other grows.",
+     "concepts": [
+      "free-fall-energy"
+     ]
+    },
+    {
+     "id": "ff-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Position",
+      "Potential energy",
+      "Kinetic energy",
+      "Total E"
+     ],
+     "rows": [
+      [
+       "Top (height $H$, $v = 0$)",
+       "$mgH$",
+       "0",
+       "$E_H = mgH$"
+      ],
+      [
+       "Height $h$ (speed $v_h$)",
+       "$mgh$",
+       "$\\tfrac{1}{2}mv_h^2$",
+       "$E_h = mgh + \\tfrac{1}{2}mv_h^2$"
+      ],
+      [
+       "Ground (speed $v_f$)",
+       "0",
+       "$\\tfrac{1}{2}mv_f^2$",
+       "$E_0 = \\tfrac{1}{2}mv_f^2$"
+      ]
+     ],
+     "title": "Energy at three heights (Eq. 5.11)",
+     "quick": "$E_H = mgH$, $E_h = mgh + \\tfrac{1}{2}mv_h^2$, $E_0 = \\tfrac{1}{2}mv_f^2$, all equal.",
+     "concepts": [
+      "free-fall-energy"
+     ]
+    },
+    {
+     "id": "ff-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Speeds from energy conservation",
+     "given": "$E_H = E_h = E_0$ (gravity is conservative)",
+     "steps": [
+      {
+       "latex": "mgH = \\tfrac{1}{2}mv_f^2",
+       "why": "$E_H = E_0$"
+      },
+      {
+       "latex": "v_f = \\sqrt{2gH}",
+       "why": "the result of free-fall kinematics, obtained without time"
+      },
+      {
+       "latex": "mgH = mgh + \\tfrac{1}{2}mv_h^2",
+       "why": "$E_H = E_h$"
+      }
+     ],
+     "result": "v_h^2 = 2g(H - h)",
+     "quick": "$v_f = \\sqrt{2gH}$; $v_h^2 = 2g(H - h)$.",
+     "concepts": [
+      "free-fall-speeds"
+     ]
+    },
+    {
+     "id": "ff-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "A ball is dropped from $H = 20$ m. Find its speed at $h = 8$ m and on reaching the ground. ($g = 9.8$ m s$^{-2}$)",
+     "steps": [
+      "At $h = 8$ m: $v_h = \\sqrt{2g(H - h)} = \\sqrt{2\\times9.8\\times12} \\approx 15.3$ m s$^{-1}$.",
+      "At the ground: $v_f = \\sqrt{2gH} = \\sqrt{2\\times9.8\\times20} \\approx 19.8$ m s$^{-1}$.",
+      "The mass cancels: every body dropped from 20 m lands at the same speed (no air resistance)."
+     ],
+     "concepts": [
+      "free-fall-speeds"
+     ]
+    },
+    {
+     "id": "ff-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ff-chk-q1",
+       "q": "A ball dropped from height H has speed v at the ground. At height H/2 its kinetic energy is:",
+       "options": [
+        "all of its total energy",
+        "a quarter of its total energy",
+        "half of its total energy",
+        "zero"
+       ],
+       "answer": 2,
+       "why": "At $H/2$, $V = mgH/2$ so $K = E - V = mgH/2$: half."
+      },
+      {
+       "id": "ff-chk-q2",
+       "q": "The speed of a freely falling body after falling through 5 m ($g = 10$ m s$^{-2}$) is:",
+       "options": [
+        "5 m/s",
+        "10 m/s",
+        "50 m/s",
+        "100 m/s"
+       ],
+       "answer": 1,
+       "why": "$v = \\sqrt{2gh} = \\sqrt{100} = 10$ m/s."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "vertical-circle",
+   "id": "963e9870-116d-41e8-8e84-b683a9f5813e",
+   "name": "Motion in a vertical circle",
+   "blocks": [
+    {
+     "id": "vc-p1",
+     "type": "para",
+     "level": "core",
+     "text": "**Example 5.7** A {{fig-circle.bob|bob}} of mass $m$ hangs on a light {{fig-circle.string|string}} of length $L$. At the lowest point A it is given a horizontal velocity $v_0$ just large enough to go round a semicircle, the string becoming slack **only at the top C**. Two forces act: gravity and the tension $T$. The **tension does no work**: the bob's displacement is always perpendicular to the string. So mechanical energy is conserved (take $V = 0$ at A).",
+     "concepts": [
+      "circle-setup"
+     ]
+    },
+    {
+     "id": "blk-fig-circle",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-circle",
+     "tool": "vertical_circle",
+     "params": {
+      "L": 1,
+      "v0": 7,
+      "m": 0.5
+     },
+     "caption": "The bob in a vertical circle (Fig. 5.6). Lower $v_0$ below $\\sqrt{5gL}$ and see where the string goes slack.",
+     "concepts": [
+      "circle-setup"
+     ]
+    },
+    {
+     "id": "vc-p2",
+     "type": "para",
+     "level": "core",
+     "text": "At {{fig-circle.bob|the lowest point A}} the {{fig-circle.tension-a|tension}} must exceed the {{fig-circle.weight-a|weight}} to supply the centripetal force. At {{fig-circle.point-c|the top C}} gravity alone supplies it when the {{fig-circle.string|string}} is just slack.",
+     "concepts": [
+      "circle-forces"
+     ]
+    },
+    {
+     "id": "vc-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Least speed at the bottom for the circle",
+     "given": "string just slack at C: $T_C = 0$",
+     "steps": [
+      {
+       "latex": "E_A = \\tfrac{1}{2}mv_0^2",
+       "why": "at A, V = 0"
+      },
+      {
+       "latex": "E_C = \\tfrac{1}{2}mv_C^2 + 2mgL",
+       "why": "at C, height 2L above A"
+      },
+      {
+       "latex": "mg = \\frac{mv_C^2}{L}",
+       "why": "at C gravity alone gives the centripetal force ($T_C = 0$)"
+      },
+      {
+       "latex": "E_C = \\tfrac{1}{2}mgL + 2mgL = \\tfrac{5}{2}mgL",
+       "why": "substitute $v_C^2 = gL$"
+      },
+      {
+       "latex": "\\tfrac{1}{2}mv_0^2 = \\tfrac{5}{2}mgL",
+       "why": "conservation: $E_A = E_C$"
+      }
+     ],
+     "result": "v_0 = \\sqrt{5gL}",
+     "quick": "$v_0 = \\sqrt{5gL}$, $v_C = \\sqrt{gL}$, $v_B = \\sqrt{3gL}$.",
+     "concepts": [
+      "circle-speeds"
+     ]
+    },
+    {
+     "id": "vc-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Point",
+      "Height above A",
+      "Speed",
+      "Note"
+     ],
+     "rows": [
+      [
+       "A (lowest)",
+       "0",
+       "$v_0 = \\sqrt{5gL}$",
+       "$T_A - mg = mv_0^2/L$, so $T_A = 6mg$"
+      ],
+      [
+       "B (string horizontal)",
+       "L",
+       "$v_B = \\sqrt{3gL}$",
+       "from $\\tfrac{1}{2}mv_B^2 + mgL = \\tfrac{5}{2}mgL$"
+      ],
+      [
+       "C (top)",
+       "2L",
+       "$v_C = \\sqrt{gL}$",
+       "$T_C = 0$: {{fig-circle.string|string}} just slack"
+      ]
+     ],
+     "title": "The three points",
+     "quick": "$v_A^2 : v_B^2 : v_C^2 = 5 : 3 : 1$; $K_B/K_C = 3$.",
+     "concepts": [
+      "circle-speeds"
+     ]
+    },
+    {
+     "id": "vc-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Ratio of kinetic energies at B and C",
+     "latex": "\\frac{K_B}{K_C} = \\frac{\\tfrac{1}{2}mv_B^2}{\\tfrac{1}{2}mv_C^2} = \\frac{3gL}{gL} = 3",
+     "quick": "$K_B/K_C = 3$.",
+     "concepts": [
+      "circle-speeds"
+     ]
+    },
+    {
+     "id": "vc-p3",
+     "type": "para",
+     "level": "core",
+     "text": "At C the {{fig-circle.string|string}} is slack and the velocity is **horizontal, to the left**. If the string were cut at that instant, the {{fig-circle.bob|bob}} would move as a **projectile** launched horizontally (like a rock kicked off a cliff). Otherwise it continues on the circle and completes the revolution.",
+     "concepts": [
+      "circle-after-c"
+     ]
+    },
+    {
+     "id": "vc-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Do not include the tension in the energy equation: it is always perpendicular to the motion and does **zero work**. It enters only Newton's law for the centripetal force.",
+     "quick": "Tension: no work; it appears only in the force equation.",
+     "concepts": [
+      "circle-setup"
+     ]
+    },
+    {
+     "id": "vc-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Why is the least speed at the bottom $\\sqrt{5gL}$ and not $\\sqrt{4gL}$?",
+     "average": "To rise $2L$ the bob needs $\\tfrac{1}{2}mv_0^2 = 2mgL$, so $v_0 = \\sqrt{4gL}$.",
+     "topper": "$\\sqrt{4gL}$ would bring the bob to C with **zero** speed, but at C it still needs $v_C^2 = gL$ to stay on the circle (gravity supplies the centripetal force). Energy: $\\tfrac{1}{2}mv_0^2 = 2mgL + \\tfrac{1}{2}mgL$, so $v_0 = \\sqrt{5gL}$.",
+     "why": "The topper remembers that the bob must still be moving at the top.",
+     "concepts": [
+      "circle-speeds"
+     ]
+    },
+    {
+     "id": "vc-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "vc-chk-q1",
+       "q": "For a bob on a string of length L to just complete the vertical circle, its speed at the lowest point must be:",
+       "options": [
+        "$\\sqrt{5gL}$",
+        "$\\sqrt{3gL}$",
+        "$\\sqrt{4gL}$",
+        "$\\sqrt{2gL}$"
+       ],
+       "answer": 0,
+       "why": "Energy plus $mg = mv_C^2/L$ at the top give $v_0 = \\sqrt{5gL}$."
+      },
+      {
+       "id": "vc-chk-q2",
+       "q": "In Example 5.7, the tension in the string does no work because:",
+       "options": [
+        "the string is light",
+        "the bob moves at constant speed",
+        "it is zero everywhere",
+        "it is perpendicular to the bob's displacement"
+       ],
+       "answer": 3,
+       "why": "The displacement is along the circle, the tension along the radius."
+      }
+     ],
+     "explain": {
+      "prompt": "Find the speed of the bob at B in Example 5.7.",
+      "key_points": [
+       "Total energy at A: $E = \\tfrac{1}{2}mv_0^2 = \\tfrac{5}{2}mgL$",
+       "At B the bob is a height L above A",
+       "$\\tfrac{1}{2}mv_B^2 + mgL = \\tfrac{5}{2}mgL$",
+       "$v_B^2 = 3gL$, so $v_B = \\sqrt{3gL}$"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$\\Delta K = F\\Delta x = -\\Delta V$ for a conservative force, so $E = K + V$ is constant.",
+  "Mechanical energy is conserved if the forces doing work are conservative (zero-work forces are allowed).",
+  "Free fall: $mgH = mgh + \\tfrac{1}{2}mv_h^2 = \\tfrac{1}{2}mv_f^2$; $v_f = \\sqrt{2gH}$, $v_h^2 = 2g(H - h)$.",
+  "Vertical circle: tension does no work; the least speed at the bottom is $\\sqrt{5gL}$.",
+  "Speeds: $v_A = \\sqrt{5gL}$, $v_B = \\sqrt{3gL}$, $v_C = \\sqrt{gL}$; $K_B/K_C = 3$; $T_A = 6mg$.",
+  "At the top the string is just slack; if cut there, the bob becomes a horizontal projectile."
+ ]
+}

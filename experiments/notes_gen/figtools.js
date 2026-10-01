@@ -7,6 +7,7 @@ const fs = require('fs');
 const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio.js'));   // biology tools register themselves
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-diversity.js'));   // + their base drawings, unit by unit
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js'));   // physics tools (with sliders for the notes)
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {

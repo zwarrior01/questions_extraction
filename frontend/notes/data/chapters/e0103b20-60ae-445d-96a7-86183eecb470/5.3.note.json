@@ -1,0 +1,505 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.3",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.3",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "49e097a5-569e-4dcc-8593-49910061f30d",
+  "number": "5.3",
+  "name": "Work"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "work-formula": {
+   "label": "Work by a constant force",
+   "block": "wk-d1",
+   "tip": "W = F d cos θ = F·d."
+  },
+  "work-components": {
+   "label": "Only the parallel component works",
+   "block": "wk-p1",
+   "tip": "F cos θ does the work; F sin θ does none."
+  },
+  "zero-work": {
+   "label": "Zero work",
+   "block": "ws-t1",
+   "tip": "d = 0, F = 0 or F ⟂ d."
+  },
+  "work-sign": {
+   "label": "Sign of work",
+   "block": "ws-t2",
+   "tip": "θ < 90° positive, 90° zero, > 90° negative."
+  },
+  "work-units": {
+   "label": "Units of work",
+   "block": "wu-t1",
+   "tip": "[ML²T⁻²], joule; erg, eV, cal, kWh."
+  },
+  "pair-work": {
+   "label": "Work in action-reaction pairs",
+   "block": "wp-l1",
+   "tip": "Forces cancel; works need not."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "work-formula",
+   "id": "92575e09-c8b3-4807-a6be-6a4f6ee01b4d",
+   "name": "Definition and formula of work (W = F·d)",
+   "blocks": [
+    {
+     "id": "wk-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Work done by a constant force",
+     "text": "The product of the **component of the {{fig-work.force|force}} in the direction of the {{fig-work.displacement|displacement}}** and the **magnitude of the displacement**: $W = (F\\cos\\theta)\\,d = \\mathbf{F}\\cdot\\mathbf{d}$.",
+     "latex": "W = (F\\cos\\theta)\\,d = \\mathbf{F}\\cdot\\mathbf{d}",
+     "quick": "$W = Fd\\cos\\theta$; only the force's component along $\\mathbf{d}$ works.",
+     "concepts": [
+      "work-formula"
+     ]
+    },
+    {
+     "id": "blk-fig-work",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-work",
+     "tool": "work_force",
+     "params": {
+      "F": 50,
+      "theta": 30,
+      "d": 4
+     },
+     "caption": "A constant force $F$ at angle $\\theta$ moves the block through $d$ (Fig. 5.2). Slide $\\theta$ from $0^\\circ$ to $180^\\circ$ and watch the work change sign.",
+     "concepts": [
+      "work-formula"
+     ]
+    },
+    {
+     "id": "wk-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Split the {{fig-work.force|force}} into two parts. The part {{fig-work.along|$F\\cos\\theta$, along the displacement}}, does all the work. The part {{fig-work.perp|$F\\sin\\theta$, perpendicular to it}}, does **none**: it neither speeds up nor slows down the motion along {{fig-work.displacement|the displacement}}.",
+     "concepts": [
+      "work-components"
+     ]
+    },
+    {
+     "id": "wk-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Work by a constant force",
+     "latex": "W = Fd\\cos\\theta",
+     "where": [
+      [
+       "F",
+       "magnitude of the force (N)"
+      ],
+      [
+       "d",
+       "magnitude of the displacement (m)"
+      ],
+      [
+       "\\theta",
+       "angle **between** $\\mathbf{F}$ and $\\mathbf{d}$"
+      ]
+     ],
+     "note": "Measure $\\theta$ between the force and the displacement, not between the force and the floor.",
+     "quick": "$W = Fd\\cos\\theta$, joules; $\\theta$ is the angle between $\\mathbf{F}$ and $\\mathbf{d}$.",
+     "concepts": [
+      "work-formula"
+     ]
+    },
+    {
+     "id": "wk-chk1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "wk-chk1-q1",
+       "q": "A 50 N force at 60° to the displacement moves a box 4 m. The work done is:",
+       "options": [
+        "100 J",
+        "173 J",
+        "200 J",
+        "0 J"
+       ],
+       "answer": 0,
+       "why": "$W = 50\\times4\\times\\cos60^\\circ = 200\\times0.5 = 100$ J."
+      },
+      {
+       "id": "wk-chk1-q2",
+       "q": "Which part of an applied force does work on a block moving along the floor?",
+       "options": [
+        "the component along the displacement",
+        "the component perpendicular to it",
+        "both components equally",
+        "neither"
+       ],
+       "answer": 0,
+       "why": "Only $F\\cos\\theta$, the component along $\\mathbf{d}$, does work."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "work-sign",
+   "id": "6729f985-a646-4a34-848f-70877daf001e",
+   "name": "Zero, positive and negative work",
+   "blocks": [
+    {
+     "id": "ws-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Case",
+      "Why W = 0",
+      "Textbook example"
+     ],
+     "rows": [
+      [
+       "**No displacement** ($d = 0$)",
+       "$W = Fd\\cos\\theta$ with $d = 0$",
+       "Pushing a rigid wall; a weightlifter holding 150 kg steadily on his shoulder for 30 s"
+      ],
+      [
+       "**No force** ($F = 0$)",
+       "nothing to do work",
+       "A block sliding on a smooth table: no horizontal force, yet a large displacement"
+      ],
+      [
+       "**Force ⟂ displacement** ($\\theta = 90^\\circ$)",
+       "$\\cos 90^\\circ = 0$",
+       "Gravity on a block moving on a horizontal table; the earth's {{fig-carry.pull|pull}} on the moon in a circular orbit"
+      ]
+     ],
+     "title": "Three ways the work is zero",
+     "quick": "W = 0 when d = 0, F = 0, or F ⟂ d.",
+     "concepts": [
+      "zero-work"
+     ]
+    },
+    {
+     "id": "blk-fig-carry",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-carry",
+     "tool": "carry_vs_pull",
+     "params": {
+      "m": 15,
+      "d": 2
+     },
+     "caption": "Carrying a load across level ground vs pulling it up over a pulley (Exercise 5.5 d).",
+     "concepts": [
+      "zero-work"
+     ]
+    },
+    {
+     "id": "ws-p1",
+     "type": "para",
+     "level": "core",
+     "text": "In the {{fig-carry.carry|first picture}} the man holds the load up with an {{fig-carry.carry-force|upward force}} while walking {{fig-carry.carry-displacement|horizontally}}: the angle is $90^\\circ$, so he does **no work against gravity**. In the {{fig-carry.pull|second}}, the {{fig-carry.rope|rope}} lifts {{fig-carry.load-rise|the load through a height}} equal to the distance walked, so the work is $mgd$.",
+     "concepts": [
+      "zero-work"
+     ]
+    },
+    {
+     "id": "ws-t2",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Angle $\\theta$ between $\\mathbf{F}$ and $\\mathbf{d}$",
+      "$\\cos\\theta$",
+      "Work",
+      "Example"
+     ],
+     "rows": [
+      [
+       "$0^\\circ \\le \\theta < 90^\\circ$",
+       "+",
+       "**positive**: the force helps the motion",
+       "Gravity on a falling ball; a horse pulling a cart"
+      ],
+      [
+       "$90^\\circ$",
+       "0",
+       "**zero**",
+       "Normal force on a block sliding along a horizontal floor"
+      ],
+      [
+       "$90^\\circ < \\theta \\le 180^\\circ$",
+       "−",
+       "**negative**: the force opposes the motion",
+       "Friction on a sliding block ($\\theta = 180^\\circ$, $\\cos 180^\\circ = -1$)"
+      ]
+     ],
+     "title": "Positive, zero and negative work",
+     "quick": "$\\theta < 90^\\circ$: $W > 0$; $\\theta = 90^\\circ$: $W = 0$; $\\theta > 90^\\circ$: $W < 0$.",
+     "concepts": [
+      "work-sign"
+     ]
+    },
+    {
+     "id": "ws-hook",
+     "type": "hook",
+     "level": "more",
+     "text": "**Helps, ignores, fights**: a force that *helps* the motion does positive work, one *at right angles ignores* it (zero), one that *fights* it does negative work."
+    },
+    {
+     "id": "ws-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Work can be **negative**, but it is still a **scalar**: the minus sign says the force takes energy away, not that the work points backwards.",
+     "quick": "Negative work is a scalar with a minus sign, not a direction.",
+     "concepts": [
+      "work-sign"
+     ]
+    },
+    {
+     "id": "ws-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ws-chk-q1",
+       "q": "The work done by friction on a block sliding along a floor is:",
+       "options": [
+        "positive",
+        "zero",
+        "positive or negative depending on speed",
+        "negative"
+       ],
+       "answer": 3,
+       "why": "Friction acts opposite to the displacement: $\\theta = 180^\\circ$, $\\cos\\theta = -1$."
+      },
+      {
+       "id": "ws-chk-q2",
+       "q": "A satellite moves in a circular orbit. The work done by gravity in one small displacement is zero because:",
+       "options": [
+        "gravity is zero in space",
+        "the satellite has no mass",
+        "the force is perpendicular to the displacement",
+        "the displacement is zero"
+       ],
+       "answer": 2,
+       "why": "Gravity points to the centre; the displacement is along the tangent: $\\theta = 90^\\circ$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "work-units",
+   "id": "7bbd8c57-8d8f-415a-9297-53ccf17583df",
+   "name": "Units and dimensions of work",
+   "blocks": [
+    {
+     "id": "wu-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Quantity",
+      "Formula",
+      "Dimensions",
+      "SI unit"
+     ],
+     "rows": [
+      [
+       "Work",
+       "$W = \\mathbf{F}\\cdot\\mathbf{d}$",
+       "$[ML^2T^{-2}]$",
+       "joule (J) = N m"
+      ],
+      [
+       "Energy",
+       "e.g. $K = \\tfrac{1}{2}mv^2$",
+       "$[ML^2T^{-2}]$",
+       "joule (J)"
+      ]
+     ],
+     "title": "Work and energy share dimensions and unit",
+     "caption": "The joule is named after James Prescott Joule (1811–1869).",
+     "quick": "Work and energy: $[ML^2T^{-2}]$, joule (J).",
+     "concepts": [
+      "work-units"
+     ]
+    },
+    {
+     "id": "wu-t2",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Unit",
+      "Value in joules"
+     ],
+     "rows": [
+      [
+       "erg",
+       "$10^{-7}$ J"
+      ],
+      [
+       "electron volt (eV)",
+       "$1.6\\times10^{-19}$ J"
+      ],
+      [
+       "calorie (cal)",
+       "4.186 J"
+      ],
+      [
+       "kilowatt hour (kWh)",
+       "$3.6\\times10^{6}$ J"
+      ]
+     ],
+     "title": "Table 5.1 Other units of work and energy",
+     "quick": "erg $= 10^{-7}$ J; eV $= 1.6\\times10^{-19}$ J; cal $= 4.186$ J; kWh $= 3.6\\times10^{6}$ J.",
+     "concepts": [
+      "work-units"
+     ]
+    },
+    {
+     "id": "wu-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The **kilowatt hour is a unit of energy**, not of power: $1\\,\\text{kWh} = 1000\\,\\text{W} \\times 3600\\,\\text{s} = 3.6\\times10^6$ J.",
+     "quick": "kWh = energy (3.6 MJ), not power.",
+     "concepts": [
+      "work-units"
+     ]
+    },
+    {
+     "id": "wu-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "wu-chk-q1",
+       "q": "The dimensional formula of work is:",
+       "options": [
+        "$[MLT^{-2}]$",
+        "$[ML^2T^{-2}]$",
+        "$[ML^2T^{-3}]$",
+        "$[MT^{-2}]$"
+       ],
+       "answer": 1,
+       "why": "Force $\\times$ distance: $[MLT^{-2}][L] = [ML^2T^{-2}]$."
+      },
+      {
+       "id": "wu-chk-q2",
+       "q": "1 kWh equals:",
+       "options": [
+        "$3.6\\times10^{6}$ J",
+        "3600 J",
+        "1000 J",
+        "$3.6\\times10^{3}$ J"
+       ],
+       "answer": 0,
+       "why": "$1000$ W $\\times$ $3600$ s $= 3.6\\times10^{6}$ J."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "action-reaction-work",
+   "id": "aa6d1aee-159c-45ec-a41a-59ad507c090c",
+   "name": "Work in action-reaction pairs",
+   "blocks": [
+    {
+     "id": "wp-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Newton's third law makes the **forces** of an action-reaction pair equal and opposite. Their **works need not be**, because the two bodies can have **different displacements**.",
+     "concepts": [
+      "pair-work"
+     ]
+    },
+    {
+     "id": "wp-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.3** A cyclist skids to a stop in 10 m. The road's force on the cycle is 200 N, directly opposite to the motion. (a) How much work does the road do on the cycle? (b) How much work does the cycle do on the road?",
+     "steps": [
+      "(a) The stopping force and the displacement are at $180^\\circ$: $W_r = Fd\\cos\\theta = 200\\times10\\times\\cos\\pi = -2000$ J.",
+      "This negative work removes the cycle's kinetic energy and brings it to rest (WE theorem).",
+      "(b) By Newton's third law the cycle pushes the road with 200 N, but the **road does not move**: $d = 0$, so the work is **zero**."
+     ],
+     "concepts": [
+      "pair-work"
+     ]
+    },
+    {
+     "id": "wp-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Forces: $\\mathbf{F}_{12} + \\mathbf{F}_{21} = 0$ **always** (third law).",
+      "Works: $W_{12} + W_{21} \\neq 0$ **in general**; it may be zero in particular cases.",
+      "Reason: work depends on each body's own displacement."
+     ],
+     "title": "Action-reaction: forces cancel, works need not",
+     "quick": "$\\mathbf{F}_{12} + \\mathbf{F}_{21} = 0$ always; $W_{12} + W_{21} \\neq 0$ in general.",
+     "concepts": [
+      "pair-work"
+     ]
+    },
+    {
+     "id": "wp-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "wp-chk-q1",
+       "q": "In Example 5.3, the work done by the cycle on the road is zero because:",
+       "options": [
+        "the forces are unequal",
+        "the cycle stops",
+        "friction does no work",
+        "the road has no displacement"
+       ],
+       "answer": 3,
+       "why": "$W = Fd\\cos\\theta$ with $d = 0$ for the road."
+      },
+      {
+       "id": "wp-chk-q2",
+       "q": "For an action-reaction pair of forces, which is always true?",
+       "options": [
+        "their works add to zero",
+        "their works are equal",
+        "the forces add to zero",
+        "both do positive work"
+       ],
+       "answer": 2,
+       "why": "Only the forces are always equal and opposite; the works depend on the displacements."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$W = (F\\cos\\theta)d = \\mathbf{F}\\cdot\\mathbf{d}$: only the force's component along the displacement does work.",
+  "Zero work: no displacement, no force, or force ⟂ displacement ($\\cos 90^\\circ = 0$).",
+  "Sign: $\\theta < 90^\\circ$ positive (helps), $90^\\circ$ zero, $\\theta > 90^\\circ$ negative (friction, $\\cos 180^\\circ = -1$).",
+  "Work and energy: $[ML^2T^{-2}]$, joule; 1 kWh $= 3.6\\times10^6$ J (energy, not power).",
+  "Action-reaction forces cancel, but their works need not: the road does $-2000$ J on the cycle, the cycle does 0 on the road.",
+  "Carrying a load across level ground does no work against gravity; lifting it through d does mgd."
+ ]
+}

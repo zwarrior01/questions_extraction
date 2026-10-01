@@ -55,7 +55,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         let params = labelled(f.tool) && state.mode !== 'text' ? Object.assign({}, f.params, { label_mode: state.mode }) : f.params;
         // phones: panels stack in one column so their labels stay readable
         if (f.tool === 'panels' && narrow() && suffix !== 'lg') params = Object.assign({}, params, { columns: 1 });
-        return F.renderSafe(f.tool, params, { id: safeId(`${f.id}-${suffix}`), label: f.title || f.caption || f.tool });
+        // figures with sliders (physics tools) are live in the bank too; f.controls narrows or retunes them
+        return (F.renderLive || F.renderSafe)(f.tool, params, { id: safeId(`${f.id}-${suffix}`), label: f.title || f.caption || f.tool, controls: f.controls });
     };
     const isWide = svgText => {
         const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svgText);
@@ -135,6 +136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             html += `<a href="#ch-${esc(c.chapter_id)}" data-ch="ch-${esc(c.chapter_id)}"><span>${esc(c.chapter_number)}. ${esc(c.chapter)}</span><span class="n">${c.shown.length}</span></a>`;
         });
         rail.innerHTML = html;
+        if (F.wireLive) F.wireLive(main);
         watchChapters();
     }
 
@@ -189,6 +191,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!f) return;
         $('#fg-dlg-title').textContent = `${f.book_ref || `Notes ${f.section}`} · ${f.title || ''}`;
         $('#fg-dlg-fig').innerHTML = draw(f, 'lg');
+        if (F.wireLive) F.wireLive($('#fg-dlg-fig'));
         $('#fg-dlg-cap').textContent = `${f.caption || ''}${c ? `  (${c.subject}, Chapter ${c.chapter_number})` : ''}`;
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     }

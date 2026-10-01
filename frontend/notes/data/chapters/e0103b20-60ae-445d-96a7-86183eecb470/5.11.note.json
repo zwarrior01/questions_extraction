@@ -1,0 +1,843 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.11",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.11",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "e4631825-e306-42b4-a874-6c3641db62a0",
+  "number": "5.11",
+  "name": "Collisions"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "collision-setup": {
+   "label": "The idealised collision",
+   "block": "ci-p1",
+   "tip": "m₁ at v₁ᵢ strikes m₂ at rest."
+  },
+  "collision-conserved": {
+   "label": "What is conserved",
+   "block": "ci-l1",
+   "tip": "Momentum always; kinetic energy only if elastic."
+  },
+  "momentum-conserved": {
+   "label": "Momentum in collisions",
+   "block": "ce-der",
+   "tip": "Δp₁ + Δp₂ = 0 by Newton's third law."
+  },
+  "collision-types": {
+   "label": "Types of collision",
+   "block": "ce-t1",
+   "tip": "Elastic, inelastic, completely inelastic."
+  },
+  "inelastic-1d": {
+   "label": "Completely inelastic (1D)",
+   "block": "c1-der1",
+   "tip": "v_f = m₁v₁ᵢ/(m₁ + m₂); kinetic energy lost."
+  },
+  "elastic-1d": {
+   "label": "Elastic (1D)",
+   "block": "c1-der2",
+   "tip": "v₁f = (m₁ − m₂)v₁ᵢ/(m₁ + m₂); v₂f = 2m₁v₁ᵢ/(m₁ + m₂)."
+  },
+  "elastic-cases": {
+   "label": "Special cases",
+   "block": "c1-t1",
+   "tip": "Equal masses exchange velocities; m₂ ≫ m₁: bounce back."
+  },
+  "moderator": {
+   "label": "Neutron moderator",
+   "block": "c1-ex1",
+   "tip": "Light nuclei take most of the neutron's energy."
+  },
+  "collision-2d": {
+   "label": "Two-dimensional collision",
+   "block": "c2-fx1",
+   "tip": "Momentum conserved along x and y."
+  },
+  "unknowns-2d": {
+   "label": "Unknowns in 2D",
+   "block": "c2-l1",
+   "tip": "Four unknowns, three equations: measure one angle."
+  },
+  "equal-masses-90": {
+   "label": "Equal masses at 90°",
+   "block": "c2-ex1",
+   "tip": "Elastic, equal masses, one at rest: θ₁ + θ₂ = 90°."
+  },
+  "contact-collision": {
+   "label": "Contact collisions",
+   "block": "cs-p1",
+   "tip": "Smooth spheres interact only on contact."
+  },
+  "scattering-def": {
+   "label": "Scattering",
+   "block": "cs-d1",
+   "tip": "Collision through action at a distance."
+  },
+  "scattering-depends": {
+   "label": "What scattering depends on",
+   "block": "cs-l1",
+   "tip": "Initial velocities, interaction, masses, shapes, sizes."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "collision-intro",
+   "id": "bdb66f89-f995-4a43-8ac3-1edf02b09fa0",
+   "name": "Introduction to collisions",
+   "blocks": [
+    {
+     "id": "ci-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Billiards, marbles and carrom are all about **collisions**. Physics looks for quantities that stay the same through such events. Here we apply the laws of **momentum** and **energy** to the idealised collision of two masses: $m_1$ moving with speed $v_{1i}$ (i for *initial*) strikes $m_2$ at rest. Taking $m_2$ at rest loses no generality.",
+     "concepts": [
+      "collision-setup"
+     ]
+    },
+    {
+     "id": "ci-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**Momentum**: the total linear momentum is conserved in **every** collision.",
+      "**Kinetic energy**: conserved only in **elastic** collisions.",
+      "**Total energy**: always conserved; kinetic energy lost goes into heat, sound and deformation."
+     ],
+     "title": "What is conserved in a collision",
+     "quick": "Momentum: always. Kinetic energy: only if elastic. Total energy: always.",
+     "concepts": [
+      "collision-conserved"
+     ]
+    },
+    {
+     "id": "ci-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ci-chk-q1",
+       "q": "In every collision of two bodies (no external force), which quantity is always conserved?",
+       "options": [
+        "kinetic energy",
+        "total linear momentum",
+        "the speed of each body",
+        "the momentum of each body"
+       ],
+       "answer": 1,
+       "why": "Internal forces are equal and opposite, so the total momentum cannot change."
+      },
+      {
+       "id": "ci-chk-q2",
+       "q": "A collision in which some kinetic energy turns into heat and sound is:",
+       "options": [
+        "inelastic",
+        "elastic",
+        "impossible",
+        "a one-dimensional collision"
+       ],
+       "answer": 0,
+       "why": "Kinetic energy is not conserved, so it is inelastic."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "elastic-inelastic",
+   "id": "99b4da6c-9c31-4da5-b4b6-ae5976580dcd",
+   "name": "Elastic and inelastic collisions",
+   "blocks": [
+    {
+     "id": "ce-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Why momentum is always conserved",
+     "given": "mutual forces $\\mathbf{F}_{12}$, $\\mathbf{F}_{21}$ during the collision time $\\Delta t$",
+     "steps": [
+      {
+       "latex": "\\Delta\\mathbf{p}_1 = \\mathbf{F}_{12}\\,\\Delta t,\\quad \\Delta\\mathbf{p}_2 = \\mathbf{F}_{21}\\,\\Delta t",
+       "why": "impulse on each body"
+      },
+      {
+       "latex": "\\mathbf{F}_{12} = -\\mathbf{F}_{21}",
+       "why": "Newton's third law, true at every instant"
+      }
+     ],
+     "result": "\\Delta\\mathbf{p}_1 + \\Delta\\mathbf{p}_2 = 0",
+     "quick": "$\\Delta\\mathbf{p}_1 + \\Delta\\mathbf{p}_2 = 0$, even though the forces vary during the collision.",
+     "concepts": [
+      "momentum-conserved"
+     ]
+    },
+    {
+     "id": "ce-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Type",
+      "Kinetic energy",
+      "After the collision",
+      "Picture: the 'spring' between them"
+     ],
+     "rows": [
+      [
+       "**Elastic**",
+       "conserved (initial = final)",
+       "bodies separate",
+       "regains its shape fully, no loss"
+      ],
+      [
+       "**Inelastic**",
+       "partly lost (heat, sound)",
+       "bodies separate",
+       "partly relieved; some energy lost"
+      ],
+      [
+       "**Completely inelastic**",
+       "maximum loss",
+       "bodies **move together**",
+       "deformation not relieved"
+      ]
+     ],
+     "title": "Elastic, inelastic and completely inelastic",
+     "quick": "Elastic: K conserved. Inelastic: K lost. Completely inelastic: stick together.",
+     "concepts": [
+      "collision-types"
+     ]
+    },
+    {
+     "id": "ce-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "In an elastic collision the kinetic energy is equal **before and after**, not **during**: while in contact the bodies are deformed and may even be momentarily at rest relative to each other. Momentum, though, is conserved at every instant.",
+     "quick": "Elastic: K equal before and after, not during the contact.",
+     "concepts": [
+      "collision-types"
+     ]
+    },
+    {
+     "id": "ce-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ce-chk-q1",
+       "q": "In a completely inelastic collision, the two bodies:",
+       "options": [
+        "bounce apart with the same speeds",
+        "move together after the collision",
+        "both stop",
+        "conserve kinetic energy"
+       ],
+       "answer": 1,
+       "why": "They stick and move with a common velocity."
+      },
+      {
+       "id": "ce-chk-q2",
+       "q": "During an elastic collision (while the bodies are in contact), the total kinetic energy:",
+       "options": [
+        "is conserved at every instant",
+        "is zero",
+        "is larger than its initial value",
+        "may be less than its initial value"
+       ],
+       "answer": 3,
+       "why": "Part is stored as deformation; it is returned by the end of the collision."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "collisions-1d",
+   "id": "c9a6d802-fe55-4e1a-bdb1-c5585a41df1a",
+   "name": "Collisions in one dimension",
+   "blocks": [
+    {
+     "id": "c1-der1",
+     "type": "derivation",
+     "level": "core",
+     "title": "Completely inelastic collision",
+     "given": "$m_1$ at $v_{1i}$ hits $m_2$ at rest; they move off together at $v_f$",
+     "steps": [
+      {
+       "latex": "m_1v_{1i} = (m_1 + m_2)\\,v_f",
+       "why": "momentum conservation"
+      },
+      {
+       "latex": "v_f = \\frac{m_1}{m_1 + m_2}\\,v_{1i}",
+       "why": "common velocity"
+      },
+      {
+       "latex": "\\Delta K = \\tfrac{1}{2}m_1v_{1i}^2 - \\tfrac{1}{2}(m_1 + m_2)v_f^2",
+       "why": "kinetic energy lost"
+      }
+     ],
+     "result": "\\Delta K = \\frac{1}{2}\\frac{m_1m_2}{m_1 + m_2}\\,v_{1i}^2",
+     "quick": "$v_f = \\dfrac{m_1v_{1i}}{m_1 + m_2}$; loss $\\tfrac{1}{2}\\dfrac{m_1m_2}{m_1 + m_2}v_{1i}^2 > 0$.",
+     "concepts": [
+      "inelastic-1d"
+     ]
+    },
+    {
+     "id": "blk-fig-1d-stick",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-1d-stick",
+     "tool": "collision_1d",
+     "params": {
+      "m1": 2,
+      "m2": 1,
+      "u1": 3,
+      "u2": 0,
+      "type": "perfectly_inelastic"
+     },
+     "caption": "A completely inelastic collision: they stick. Momentum is kept; kinetic energy is lost.",
+     "controls": [
+      "m1",
+      "m2",
+      "u1"
+     ],
+     "concepts": [
+      "inelastic-1d"
+     ]
+    },
+    {
+     "id": "c1-der2",
+     "type": "derivation",
+     "level": "core",
+     "title": "Elastic collision in one dimension",
+     "given": "$\\theta_1 = \\theta_2 = 0$; momentum and kinetic energy both conserved",
+     "steps": [
+      {
+       "latex": "m_1v_{1i} = m_1v_{1f} + m_2v_{2f}",
+       "why": "momentum (5.23)"
+      },
+      {
+       "latex": "m_1v_{1i}^2 = m_1v_{1f}^2 + m_2v_{2f}^2",
+       "why": "kinetic energy (5.24)"
+      },
+      {
+       "latex": "v_{2f}(v_{1i} - v_{1f}) = v_{1i}^2 - v_{1f}^2",
+       "why": "divide one by the other after regrouping"
+      },
+      {
+       "latex": "v_{2f} = v_{1i} + v_{1f}",
+       "why": "cancel (v₁ᵢ − v₁f) (5.25)"
+      }
+     ],
+     "result": "v_{1f} = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_{1i},\\qquad v_{2f} = \\frac{2m_1}{m_1 + m_2}\\,v_{1i}",
+     "quick": "$v_{1f} = \\dfrac{m_1 - m_2}{m_1 + m_2}v_{1i}$, $v_{2f} = \\dfrac{2m_1}{m_1 + m_2}v_{1i}$.",
+     "concepts": [
+      "elastic-1d"
+     ]
+    },
+    {
+     "id": "blk-fig-1d",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-1d",
+     "tool": "collision_1d",
+     "params": {
+      "m1": 2,
+      "m2": 1,
+      "u1": 3,
+      "u2": 0,
+      "type": "elastic"
+     },
+     "caption": "An elastic head-on collision with $m_2$ at rest. Set $m_1 = m_2$ and the first ball stops dead.",
+     "controls": [
+      "m1",
+      "m2",
+      "u1"
+     ],
+     "concepts": [
+      "elastic-1d"
+     ]
+    },
+    {
+     "id": "c1-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Case",
+      "Result",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Equal masses, $m_1 = m_2$",
+       "$v_{1f} = 0$, $v_{2f} = v_{1i}$",
+       "the first stops; the second moves off with its speed (they exchange velocities)"
+      ],
+      [
+       "$m_2 \\gg m_1$",
+       "$v_{1f} \\simeq -v_{1i}$, $v_{2f} \\simeq 0$",
+       "the heavy one barely moves; the light one bounces back"
+      ]
+     ],
+     "title": "Two special cases",
+     "quick": "Equal masses exchange velocities; a light ball bounces off a heavy one with reversed velocity.",
+     "concepts": [
+      "elastic-cases"
+     ]
+    },
+    {
+     "id": "c1-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.11** In a nuclear reactor, fast neutrons ($\\sim10^7$ m s$^{-1}$) must be slowed to $\\sim10^3$ m s$^{-1}$. Show that a neutron loses most of its kinetic energy in an elastic collision with a light nucleus such as deuterium or carbon.",
+     "steps": [
+      "Fraction the neutron keeps: $f_1 = \\dfrac{K_{1f}}{K_{1i}} = \\left(\\dfrac{m_1 - m_2}{m_1 + m_2}\\right)^2$.",
+      "Fraction passed on to the nucleus: $f_2 = 1 - f_1 = \\dfrac{4m_1m_2}{(m_1 + m_2)^2}$.",
+      "Deuterium ($m_2 = 2m_1$): $f_1 = 1/9$, $f_2 = 8/9$: almost 90% is transferred.",
+      "Carbon: $f_1 = 71.6\\%$, $f_2 = 28.4\\%$ (in practice less, since head-on collisions are rare).",
+      "A material of light nuclei that slows neutrons (heavy water, graphite) is called a **moderator**."
+     ],
+     "concepts": [
+      "moderator"
+     ]
+    },
+    {
+     "id": "blk-fig-rows",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-rows",
+     "tool": "ball_rows",
+     "params": {
+      "before": {
+       "groups": [
+        {
+         "balls": [
+          {
+           "label": "1",
+           "color": "v"
+          }
+         ],
+         "speed": "V",
+         "moving": true
+        },
+        {
+         "balls": [
+          {
+           "label": "2",
+           "color": "ink"
+          },
+          {
+           "label": "3",
+           "color": "sky"
+          }
+         ]
+        }
+       ]
+      },
+      "rows": [
+       {
+        "tag": "(i)",
+        "groups": [
+         {
+          "balls": [
+           {
+            "label": "1",
+            "color": "v"
+           }
+          ],
+          "speed": "V = 0"
+         },
+         {
+          "balls": [
+           {
+            "label": "2",
+            "color": "ink"
+           },
+           {
+            "label": "3",
+            "color": "sky"
+           }
+          ],
+          "speed": "V/2",
+          "moving": true
+         }
+        ]
+       },
+       {
+        "tag": "(ii)",
+        "groups": [
+         {
+          "balls": [
+           {
+            "label": "1",
+            "color": "v"
+           },
+           {
+            "label": "2",
+            "color": "ink"
+           }
+          ],
+          "speed": "V = 0"
+         },
+         {
+          "balls": [
+           {
+            "label": "3",
+            "color": "sky"
+           }
+          ],
+          "speed": "V",
+          "moving": true
+         }
+        ]
+       },
+       {
+        "tag": "(iii)",
+        "groups": [
+         {
+          "balls": [
+           {
+            "label": "1",
+            "color": "v"
+           },
+           {
+            "label": "2",
+            "color": "ink"
+           },
+           {
+            "label": "3",
+            "color": "sky"
+           }
+          ],
+          "speed": "V/3",
+          "moving": true
+         }
+        ]
+       }
+      ]
+     },
+     "caption": "Exercise 5.16: three identical ball bearings. Which result is possible if the collision is elastic?",
+     "concepts": [
+      "elastic-cases"
+     ]
+    },
+    {
+     "id": "c1-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Test each option with **both** conservation laws (each ball has mass $m$). All three keep the momentum $mV$. Kinetic energy {{fig-1d-stick.before|before}} is $\\tfrac{1}{2}mV^2$. In {{fig-rows.row-1|(i)}} it is $\\tfrac{1}{2}(2m)(V/2)^2 = \\tfrac{1}{4}mV^2$; in {{fig-rows.row-3|(iii)}} it is $\\tfrac{1}{2}(3m)(V/3)^2 = \\tfrac{1}{6}mV^2$. Only {{fig-rows.row-2|(ii)}} keeps $\\tfrac{1}{2}mV^2$: the velocity passes along the line, as equal masses exchange velocities.",
+     "concepts": [
+      "elastic-cases"
+     ]
+    },
+    {
+     "id": "blk-fig-pendulum",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-pendulum",
+     "tool": "pendulum",
+     "params": {
+      "L": 1.5,
+      "theta": 30,
+      "bob_b": true
+     },
+     "caption": "Exercise 5.17: bob A released from 30° hits an identical bob B at rest (elastic). Equal masses exchange velocities.",
+     "controls": [
+      "theta",
+      "L"
+     ],
+     "concepts": [
+      "elastic-cases"
+     ]
+    },
+    {
+     "id": "c1-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Conserving momentum alone is not enough to pick the outcome of an elastic collision: (i), (ii) and (iii) all conserve momentum. Check the kinetic energy too.",
+     "quick": "Elastic: check momentum and kinetic energy.",
+     "concepts": [
+      "elastic-cases"
+     ]
+    },
+    {
+     "id": "c1-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "c1-chk-q1",
+       "q": "A ball moving at 6 m/s hits an identical ball at rest, head-on and elastically. After the collision, the first ball:",
+       "options": [
+        "moves at 3 m/s",
+        "bounces back at 6 m/s",
+        "stops",
+        "moves at 6 m/s"
+       ],
+       "answer": 2,
+       "why": "Equal masses exchange velocities: $v_{1f} = 0$, $v_{2f} = 6$ m/s."
+      },
+      {
+       "id": "c1-chk-q2",
+       "q": "A 2 kg ball at 3 m/s sticks to a 1 kg ball at rest. Their common velocity is:",
+       "options": [
+        "1 m/s",
+        "2 m/s",
+        "1.5 m/s",
+        "3 m/s"
+       ],
+       "answer": 1,
+       "why": "$v = m_1v_{1i}/(m_1 + m_2) = 6/3 = 2$ m/s."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why a neutron loses more energy colliding with deuterium than with carbon.",
+      "key_points": [
+       "In an elastic head-on collision the neutron keeps $f_1 = \\left(\\dfrac{m_1 - m_2}{m_1 + m_2}\\right)^2$ of its energy",
+       "The closer the target mass is to the neutron's, the smaller $(m_1 - m_2)$ and so $f_1$",
+       "Deuterium ($2m_1$): $f_1 = 1/9$, so $8/9$ is transferred",
+       "Carbon (about $12m_1$): $f_1 = 71.6\\%$, only 28.4% transferred"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "collisions-2d",
+   "id": "072ac24f-50bd-4b47-8f74-c873b67bf2b1",
+   "name": "Collisions in two dimensions",
+   "blocks": [
+    {
+     "id": "c2-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Fig. 5.10 shows $m_1$ striking $m_2$ at rest, after which they fly off at angles $\\theta_1$ and $\\theta_2$. Momentum is a vector, so it is conserved along $x$, $y$ and $z$. The final velocities and the initial one lie in one plane; call it the $x$–$y$ plane (the $z$-components then give nothing new).",
+     "concepts": [
+      "collision-2d"
+     ]
+    },
+    {
+     "id": "blk-fig-2d",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-2d",
+     "tool": "collision_2d",
+     "params": {
+      "m1": 1,
+      "m2": 1,
+      "v1i": 4,
+      "theta1": 53
+     },
+     "caption": "An oblique elastic collision with $m_2$ at rest (Fig. 5.10). With equal masses, $\\theta_1 + \\theta_2$ stays $90^\\circ$ whatever $\\theta_1$.",
+     "concepts": [
+      "collision-2d"
+     ]
+    },
+    {
+     "id": "c2-fx1",
+     "type": "formula",
+     "level": "core",
+     "name": "Momentum along x and y",
+     "latex": "m_1v_{1i} = m_1v_{1f}\\cos\\theta_1 + m_2v_{2f}\\cos\\theta_2,\\qquad 0 = m_1v_{1f}\\sin\\theta_1 - m_2v_{2f}\\sin\\theta_2",
+     "note": "Before the collision there is no y-momentum, so the two y-components after must cancel.",
+     "quick": "$x$: $m_1v_{1i} = m_1v_{1f}\\cos\\theta_1 + m_2v_{2f}\\cos\\theta_2$; $y$: $0 = m_1v_{1f}\\sin\\theta_1 - m_2v_{2f}\\sin\\theta_2$.",
+     "concepts": [
+      "collision-2d"
+     ]
+    },
+    {
+     "id": "c2-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Read the figure: {{fig-2d.m1-after|$m_1$ goes up}} at {{fig-2d.angle-1|$\\theta_1$}} and {{fig-2d.m2-after|$m_2$ goes down}} at {{fig-2d.angle-2|$\\theta_2$}}, so their $y$-momenta cancel.",
+     "concepts": [
+      "collision-2d"
+     ]
+    },
+    {
+     "id": "c2-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Known usually: $m_1$, $m_2$, $v_{1i}$. Unknown: $v_{1f}$, $v_{2f}$, $\\theta_1$, $\\theta_2$ (**four**).",
+      "Momentum gives **two** equations; an elastic collision adds a **third** (kinetic energy).",
+      "Still one short: one quantity, say $\\theta_1$, must be **measured** (for example with a detector moved round from $x$ to $y$)."
+     ],
+     "title": "Counting unknowns",
+     "quick": "4 unknowns, 3 equations (elastic): measure one angle.",
+     "concepts": [
+      "unknowns-2d"
+     ]
+    },
+    {
+     "id": "c2-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.12** In billiards, the cue ball ($m_1$) strikes the target ball ($m_2 = m_1$) at rest. The player wants to sink the target in a pocket at $\\theta_2 = 37^\\circ$. Assuming an elastic collision (no friction or rotation), find $\\theta_1$.",
+     "steps": [
+      "Momentum with equal masses: $\\mathbf{v}_{1i} = \\mathbf{v}_{1f} + \\mathbf{v}_{2f}$.",
+      "Square both sides: $v_{1i}^2 = v_{1f}^2 + v_{2f}^2 + 2v_{1f}v_{2f}\\cos(\\theta_1 + 37^\\circ)$.",
+      "Kinetic energy with equal masses: $v_{1i}^2 = v_{1f}^2 + v_{2f}^2$.",
+      "Compare: $\\cos(\\theta_1 + 37^\\circ) = 0$, so $\\theta_1 + 37^\\circ = 90^\\circ$ and $\\theta_1 = 53^\\circ$.",
+      "**Result:** in a glancing elastic collision of equal masses, one at rest, they move off **at right angles** to each other."
+     ],
+     "concepts": [
+      "equal-masses-90"
+     ]
+    },
+    {
+     "id": "c2-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The $90^\\circ$ rule needs **all three**: equal masses, the target at rest, and an elastic collision. Change any one (try the masses in the figure) and the angle between them is no longer $90^\\circ$.",
+     "quick": "90° only for equal masses, one at rest, elastic.",
+     "concepts": [
+      "equal-masses-90"
+     ]
+    },
+    {
+     "id": "c2-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "c2-chk-q1",
+       "q": "Two equal masses collide elastically, one initially at rest, and fly off at angles. The angle between their final velocities is:",
+       "options": [
+        "90°",
+        "45°",
+        "0°",
+        "180°"
+       ],
+       "answer": 0,
+       "why": "Example 5.12: $\\cos(\\theta_1 + \\theta_2) = 0$, so $\\theta_1 + \\theta_2 = 90^\\circ$."
+      },
+      {
+       "id": "c2-chk-q2",
+       "q": "In a two-dimensional collision with $m_2$ at rest, the $y$-momentum after the collision:",
+       "options": [
+        "equals $m_1v_{1i}$",
+        "cannot be found",
+        "equals $m_2v_{2f}$",
+        "is zero in total"
+       ],
+       "answer": 3,
+       "why": "There was no $y$-momentum before, so the $y$-components after cancel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "scattering",
+   "id": "37b18b73-3f96-43dd-b517-dadee21adeb0",
+   "name": "Scattering",
+   "blocks": [
+    {
+     "id": "cs-p1",
+     "type": "para",
+     "level": "core",
+     "text": "In everyday collisions bodies **touch**. The matter is simplest for smooth spheres that interact only on contact, as in marbles, carrom and billiards.",
+     "concepts": [
+      "contact-collision"
+     ]
+    },
+    {
+     "id": "cs-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Scattering",
+     "text": "A 'collision' in which the bodies **never touch**: they interact through forces acting **at a distance**. A comet approaching the sun from far away, or an alpha particle approaching a nucleus and going off in another direction, are examples.",
+     "quick": "Scattering: collision through action at a distance (comet and sun, alpha particle and nucleus).",
+     "concepts": [
+      "scattering-def"
+     ]
+    },
+    {
+     "id": "cs-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "the initial velocities",
+      "the type of interaction between them",
+      "their masses",
+      "their shapes and sizes"
+     ],
+     "title": "The directions in which the particles go away depend on",
+     "quick": "Outcome depends on initial velocities, interaction, masses, shapes and sizes.",
+     "concepts": [
+      "scattering-depends"
+     ]
+    },
+    {
+     "id": "cs-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "A collision does not require contact: in scattering the momentum is still exchanged, through a force that acts across a distance.",
+     "quick": "No contact needed: scattering is a collision too.",
+     "concepts": [
+      "scattering-def"
+     ]
+    },
+    {
+     "id": "cs-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cs-chk-q1",
+       "q": "Which is an example of scattering?",
+       "options": [
+        "two billiard balls hitting",
+        "a car hitting a wall",
+        "an alpha particle deflected by a nucleus",
+        "marbles colliding"
+       ],
+       "answer": 2,
+       "why": "The alpha particle and nucleus interact at a distance without touching."
+      },
+      {
+       "id": "cs-chk-q2",
+       "q": "In scattering, the bodies interact:",
+       "options": [
+        "only on contact",
+        "through forces acting at a distance",
+        "only through friction",
+        "not at all"
+       ],
+       "answer": 1,
+       "why": "There is no contact; the force acts across the distance."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Momentum is conserved in every collision; kinetic energy only in elastic ones.",
+  "Elastic: K before = K after (not during); inelastic: K lost; completely inelastic: bodies stick.",
+  "Stick together: $v_f = m_1v_{1i}/(m_1 + m_2)$; loss $\\tfrac{1}{2}\\dfrac{m_1m_2}{m_1 + m_2}v_{1i}^2$.",
+  "Elastic 1D: $v_{1f} = \\dfrac{m_1 - m_2}{m_1 + m_2}v_{1i}$, $v_{2f} = \\dfrac{2m_1}{m_1 + m_2}v_{1i}$; equal masses exchange velocities.",
+  "Moderator: deuterium takes $8/9$ of a neutron's energy, carbon 28.4%.",
+  "2D: momentum along $x$ and $y$; equal masses, elastic, one at rest: $\\theta_1 + \\theta_2 = 90^\\circ$.",
+  "Scattering: collision through action at a distance (comet and sun, alpha particle and nucleus)."
+ ]
+}
