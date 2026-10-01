@@ -30,6 +30,9 @@ BIOLOGY_UNITS = {"Human Physiology", "Plant Physiology", "Diversity in the Livin
                  "Structural Organisation", "Cell: Structure and Functions", "Biology", "Botany", "Zoology"}
 
 
+BIO = {u.lower() for u in BIOLOGY_UNITS}
+
+
 def chapter_meta(chapter_id: str) -> dict:
     from dotenv import load_dotenv
     load_dotenv(os.path.join(ROOT, "backend", ".env"))
@@ -49,8 +52,8 @@ def chapter_meta(chapter_id: str) -> dict:
         name = " ".join(w.lower() if i and w.lower() in small else w for i, w in enumerate(name.split()))
     subject = sub.get("name") or ""
     return {"chapter": name, "chapter_number": num, "class": cls.get("name") or "",
-            "subject": "Biology" if subject in BIOLOGY_UNITS else subject,
-            "unit": subject if subject in BIOLOGY_UNITS and subject != "Biology" else None}
+            "subject": "Biology" if subject.lower() in BIO else subject,
+            "unit": subject.title() if subject.lower() in BIO and subject.lower() != "biology" else None}
 
 
 def notes_figures(chapter_id: str) -> list:

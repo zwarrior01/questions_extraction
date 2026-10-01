@@ -6,6 +6,7 @@ const path = require('path');
 const fs = require('fs');
 const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio.js'));   // biology tools register themselves
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-diversity.js'));   // + their base drawings, unit by unit
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {
@@ -37,7 +38,35 @@ if (cmd === 'catalog') {
         return { id: f.id, tool: f.tool, errors };
     });
     process.stdout.write(JSON.stringify(out));
+} else if (cmd === 'parts') {
+    // {block id: {figure id: {part id: [names a reader would use: the id in words, the drawn label]}}}; panels give
+    // one figure id per panel ("<fig>-a"). Used to link part names in the text to the figure (notes_core.autolink).
+    const note = JSON.parse(fs.readFileSync(arg === '-' ? 0 : arg, 'utf8'));
+    const blocks = [...(note.intro || []), ...(note.subtopics || []).flatMap(s => s.blocks || [])];
+    const out = {};
+    blocks.filter(b => b.type === 'figure' && b.tool).forEach(b => {
+        const id = b.fig_id || `fig-${b.id}`;
+        let svg;
+        try { svg = F.render(b.tool, b.params || {}, { id }); } catch (e) { return; }
+        const labels = {};
+        try {
+            (F.bio ? F.bio.answerKey(b.tool, b.params || {}, { id }) : []).forEach(k => {
+                const f = k.panel ? `${id}-${k.panel}` : id;
+                labels[f] = labels[f] || {};
+                (labels[f][k.part] = labels[f][k.part] || []).push(k.text);
+            });
+        } catch (e) { /* tools without labelled parts */ }
+        for (const m of svg.matchAll(/data-figpart="([\w-]+):([\w-]+)"/g)) {
+            const [, f, part] = m;
+            const names = new Set([part.replace(/[_-]+/g, ' ')]);
+            ((labels[f] || {})[part] || []).forEach(t => names.add(String(t).replace(/\s+/g, ' ').trim()));
+            out[b.id] = out[b.id] || {};
+            out[b.id][f] = out[b.id][f] || {};
+            out[b.id][f][part] = [...names];
+        }
+    });
+    process.stdout.write(JSON.stringify(out));
 } else {
-    console.error('usage: node figtools.js catalog [subject] | check <note.json> | checkbank <bank.json>');
+    console.error('usage: node figtools.js catalog [subject] | check <note.json> | checkbank <bank.json> | parts <note.json|->');
     process.exit(2);
 }

@@ -263,12 +263,12 @@
             <line class="axis" x1="${L - 6}" y1="${ax}" x2="${R + 16}" y2="${ax}" marker-end="url(#${id}-ink)"/></g>`;
         if (scaled) {
             // long titles shrink to fit their axis (handwriting glyphs ≈ 0.46 em wide)
-            const fit = (s, room) => num(Math.max(13, Math.min(20, room / (String(s).replace(/_/g, '').length * 0.46))), 1);
+            const fit = (s, room) => num(Math.max(13, Math.min(20, room / (visibleText(s).length * 0.46))), 1);
             body += `<text x="${(L + R) / 2}" y="${B + 54}" font-size="${fit(xr.label || 'x', R - L)}" text-anchor="middle">${richText(xr.label || 'x')}</text>
                 <text x="${L - 58}" y="${(T + B) / 2}" font-size="${fit(yr.label || 'y', B - T + 20)}" text-anchor="middle" transform="rotate(-90 ${L - 58} ${(T + B) / 2})">${richText(yr.label || 'y')}</text>`;
         } else {
-            body += `<text x="${R + 18}" y="${ax - 8}" font-size="22" text-anchor="end">${esc(xr.label || 'x')}</text>
-            <text x="${ay - 10}" y="${T + 4}" font-size="22" text-anchor="end">${esc(yr.label || 'y')}</text>`;
+            body += `<text x="${R + 18}" y="${ax - 8}" font-size="22" text-anchor="end">${richText(xr.label || 'x')}</text>
+            <text x="${ay - 10}" y="${T + 4}" font-size="22" text-anchor="end">${richText(yr.label || 'y')}</text>`;
             place.box(textBox(R + 18, ax - 8, 'end', xr.label || 'x', 22));
             place.box(textBox(ay - 10, T + 4, 'end', yr.label || 'y', 22));
         }
@@ -325,7 +325,7 @@
         const drawn = geo.map((g, i) => {
             if (!g) return '';
             const it = g.it, part = `data-figpart="${esc(id)}:${esc(it.id || '')}"`, lb = labels[i];
-            const text = lb ? `<text x="${num(lb.x, 1)}" y="${num(lb.y, 1)}" font-size="${lb.size}" text-anchor="${lb.anchor}" style="fill:${col(it.color)}">${esc(lb.s)}</text>` : '';
+            const text = lb ? `<text x="${num(lb.x, 1)}" y="${num(lb.y, 1)}" font-size="${lb.size}" text-anchor="${lb.anchor}" style="fill:${col(it.color)}">${richText(lb.s)}</text>` : '';
             if (it.type === 'area') {
                 return `<g ${part}><path d="${P([[g.pts[0][0], ax], ...g.pts, [g.pts[g.pts.length - 1][0], ax]])} Z" style="fill:${col(it.color || 'pos')};stroke:none"/></g>`;
             }
@@ -343,7 +343,7 @@
     /* Label placement: try positions around each anchor and keep the one that stays inside the figure and collides
        least with drawn lines, points and earlier labels. Widths are estimated for the handwriting font. */
     function textBox(x, y, anchor, s, size) {
-        const w = String(s).length * size * 0.46 + 4, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+        const w = visibleText(s).length * size * 0.46 + 4, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
         return [x0, y - size * 0.78, x0 + w, y + size * 0.22];
     }
     function labelPlacer(W, H) {
@@ -391,10 +391,114 @@
     const MK = { ink: 'ink', v: 'v', blue: 'v', a: 'a', red: 'a', amber: 'amber', green: 'green', pencil: 'pencil' };
     const deg = d => d * Math.PI / 180;
     const num = (v, p = 2) => (Math.round(v * 10 ** p) / 10 ** p).toString();
-    // "_x" in a label becomes a real subscript (handwriting fonts lack glyphs like ᵧ)
-    // explicit dy instead of baseline-shift: handwriting fonts drop a baseline-shifted subscript too far and leave a gap;
-    // the zero-width tspan after it brings the baseline back so any following text (or line) stays level
-    const richText = s => esc(s).replace(/_(\w+)/g, '<tspan dy="0.36em" font-size="72%">$1</tspan><tspan dy="-0.26em">\u200B</tspan>');
+    /* Labels. Plain text keeps the old "_x" → subscript shorthand; $...$ is LaTeX, drawn as SVG tspans in the same
+       handwriting font (KaTeX can't render inside an SVG <text>): sub/superscripts, \frac, \sqrt, \vec/\hat/\bar,
+       Greek letters, arrows and relations, \text/\mathrm/\mathbf. Explicit dy instead of baseline-shift: handwriting
+       fonts drop a baseline-shifted subscript too far; the zero-width tspan after it brings the baseline back. */
+    const ZW = '​';
+    const SUBSCRIPT = `<tspan dy="0.36em" font-size="72%">$1</tspan><tspan dy="-0.26em">${ZW}</tspan>`;
+    const TEX_SYM = {
+        alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'ϑ',
+        iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ',
+        phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π',
+        Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω', times: '×', cdot: '·', pm: '±', mp: '∓', div: '÷', to: '→', rightarrow: '→',
+        longrightarrow: '⟶', leftarrow: '←', Rightarrow: '⇒', implies: '⇒', Leftarrow: '⇐', leftrightarrow: '↔', rightleftharpoons: '⇌',
+        uparrow: '↑', downarrow: '↓', propto: '∝', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈',
+        sim: '∼', simeq: '≃', equiv: '≡', circ: '∘', degree: '°', partial: '∂', nabla: '∇', int: '∫', oint: '∮', sum: 'Σ', prod: 'Π',
+        ldots: '…', cdots: '⋯', dots: '…', angle: '∠', perp: '⊥', parallel: '∥', therefore: '∴', because: '∵', hbar: 'ħ', ell: 'ℓ',
+        prime: '′', lvert: '|', rvert: '|', vert: '|', lVert: '‖', rVert: '‖', langle: '⟨', rangle: '⟩', lbrace: '{', rbrace: '}',
+        quad: ' ', qquad: '  ', ',': ' ', ';': ' ', ':': ' ', ' ': ' ', '!': '', '%': '%', '{': '{',
+        '}': '}', '_': '_', '#': '#', '&': '&', '$': '$', '|': '‖', sin: 'sin', cos: 'cos', tan: 'tan', cot: 'cot', sec: 'sec',
+        csc: 'csc', log: 'log', ln: 'ln', exp: 'exp', lim: 'lim', max: 'max', min: 'min'
+    };
+    const TEX_DROP = new Set(['left', 'right', 'big', 'Big', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle', 'textstyle', 'limits', 'nolimits']);
+    const TEX_ACCENT = { vec: '⃗', overrightarrow: '⃗', hat: '̂', widehat: '̂', bar: '̄', overline: '̄', dot: '̇', ddot: '̈', tilde: '̃' };
+    const TEX_FONT = { text: 0, textrm: 0, mathrm: 0, mathit: 0, textit: 0, mathsf: 0, operatorname: 0, mathbf: 1, textbf: 1, boldsymbol: 1, bm: 1 };
+    const TEX_SPACED = new Set(['times', 'cdot', 'pm', 'mp', 'div', 'to', 'rightarrow', 'longrightarrow', 'leftarrow', 'Rightarrow', 'implies',
+        'Leftarrow', 'leftrightarrow', 'rightleftharpoons', 'propto', 'le', 'leq', 'ge', 'geq', 'ne', 'neq', 'approx', 'sim', 'simeq', 'equiv', 'quad', 'qquad']);
+    const TEX_VULGAR = { '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾' };
+
+    function texToSvg(src) {
+        let i = 0;
+        const lit = t => ({ svg: esc(t), text: t });
+        const cat = ps => ({ svg: ps.map(p => p.svg).join(''), text: ps.map(p => p.text).join('') });
+        const wrap = r => (r.text.length > 1 && /[+\-−\s/×·=]/.test(r.text)) ? { svg: `(${r.svg})`, text: `(${r.text})` } : r;
+        const shifted = (r, sup) => ({
+            svg: (sup ? '<tspan dy="-0.45em" font-size="70%">' : '<tspan dy="0.3em" font-size="70%">') + r.svg + '</tspan>'
+                + `<tspan dy="${sup ? '0.315' : '-0.21'}em">${ZW}</tspan>`,
+            text: r.text
+        });
+        const arg = () => {
+            while (src[i] === ' ') i++;
+            if (src[i] === '{') { i++; const r = seq('}'); i++; return r; }
+            return atom();
+        };
+        function seq(end) {
+            const ps = [];
+            while (i < src.length && src[i] !== end) ps.push(atom());
+            return cat(ps);
+        }
+        function atom() {
+            const c = src[i];
+            if (c === undefined) return lit('');   // "\frac" or "^" at the very end: nothing left to read
+            if (c === '{') { i++; const r = seq('}'); i++; return r; }
+            if (c === '}') { i++; return lit(''); }
+            if (c === '^' || c === '_') {
+                i++;
+                const degree = c === '^' && /^\s*(\\circ\b|\{\s*\\circ\s*\})/.exec(src.slice(i));
+                if (degree) { i += degree[0].length; return lit('°'); }
+                return shifted(arg(), c === '^');
+            }
+            if (c === '\\') {
+                const m = /^\\([A-Za-z]+|[\s\S])/.exec(src.slice(i)) || ['\\', ''];
+                i += m[0].length;
+                const name = m[1];
+                // like TeX, a space after a command word is not printed (\Delta x → Δx); operators keep the source spacing
+                if (/^[A-Za-z]+$/.test(name) && !TEX_SPACED.has(name)) while (src[i] === ' ') i++;
+                if (TEX_DROP.has(name)) return lit('');
+                if (Object.prototype.hasOwnProperty.call(TEX_SYM, name)) return lit(TEX_SYM[name]);
+                if (name === 'frac' || name === 'dfrac' || name === 'tfrac') {
+                    const a = arg(), b = arg(), v = TEX_VULGAR[`${a.text}/${b.text}`];
+                    if (v) return lit(v);
+                    const x = wrap(a), y = wrap(b);
+                    return { svg: `${x.svg}/${y.svg}`, text: `${x.text}/${y.text}` };
+                }
+                if (name === 'sqrt') {
+                    if (src[i] === '[') i = (src.indexOf(']', i) + 1) || src.length;
+                    const r = arg(), x = r.text.length > 1 ? { svg: `(${r.svg})`, text: `(${r.text})` } : r;
+                    return { svg: '√' + x.svg, text: '√' + x.text };
+                }
+                if (name in TEX_ACCENT) {
+                    const r = arg();
+                    return { svg: r.svg + TEX_ACCENT[name], text: r.text + TEX_ACCENT[name] };
+                }
+                if (name in TEX_FONT) {
+                    const r = arg();
+                    return TEX_FONT[name] ? { svg: `<tspan font-weight="700">${r.svg}</tspan>`, text: r.text } : r;
+                }
+                return lit(name);
+            }
+            i++;
+            if (c === '~') return lit(' ');
+            if (c === '-') return lit('−');
+            if (c === "'") return lit('′');
+            return lit(c);
+        }
+        return seq(undefined);
+    }
+    const MATH_SPLIT = /(\$\$[^$]+\$\$|\$[^$]+\$)/;
+    const unwrapMath = seg => seg.replace(/^\$\$?|\$\$?$/g, '');
+    function richText(s) {
+        return String(s == null ? '' : s).split(MATH_SPLIT)
+            .map((seg, k) => k % 2 ? texToSvg(unwrapMath(seg)).svg : esc(seg).replace(/_(\w+)/g, SUBSCRIPT)).join('');
+    }
+    // what a label shows: for width estimates and part ids
+    function visibleText(s) {
+        return String(s == null ? '' : s).split(MATH_SPLIT)
+            .map((seg, k) => k % 2 ? texToSvg(unwrapMath(seg)).text : seg.replace(/_(\w+)/g, '$1')).join('');
+    }
+    // a figure part id from a label: plain ids stay as they were, LaTeX labels use their visible letters
+    const partKey = s => /^[\w-]+$/.test(String(s)) ? String(s) : (visibleText(s).normalize('NFKD').replace(/[^\w-]+/g, '') || 'x');
     const T = (x, y, s, o = {}) => {
         let anchor = o.anchor;
         // keep labels inside the 560-wide viewBox: flip the anchor near the edges
@@ -503,12 +607,12 @@
                 const mx = (X(a[0]) + X(e[0])) / 2, my = (Y(a[1]) + Y(e[1])) / 2;
                 const nx = -(Y(e[1]) - Y(a[1])), ny = X(e[0]) - X(a[0]);          // normal (screen coords)
                 const side = (nx * (mx - X(R[0] / 2)) + ny * (my - Y(R[1] / 2))) >= 0 ? 1 : -1;
-                body += `<g data-figpart="${id}:v-${esc(v.label)}" filter="url(#nb-rough)">${arrow(id, X(a[0]), Y(a[1]), X(e[0]), Y(e[1]), col)}</g>
-                    <g data-figpart="${id}:v-${esc(v.label)}">${labelAt(mx, my, side * nx, side * ny, `${v.label}${p.unit || p.show_magnitudes ? ` = ${num(v.magnitude)}${unit}` : ''}`, col, 14)}</g>`;
+                body += `<g data-figpart="${id}:v-${esc(partKey(v.label))}" filter="url(#nb-rough)">${arrow(id, X(a[0]), Y(a[1]), X(e[0]), Y(e[1]), col)}</g>
+                    <g data-figpart="${id}:v-${esc(partKey(v.label))}">${labelAt(mx, my, side * nx, side * ny, `${v.label}${p.unit || p.show_magnitudes ? ` = ${num(v.magnitude)}${unit}` : ''}`, col, 14)}</g>`;
                 if (p.show_angles && a[0] === 0 && a[1] === 0 && Math.abs(v.angle % 360) > 0.5) {
                     const r = 30, end = deg(v.angle);
                     const large = Math.abs(v.angle) > 180 ? 1 : 0, sweep = v.angle > 0 ? 0 : 1;
-                    body += `<g data-figpart="${id}:v-${esc(v.label)}"><path d="M${num(X(0) + r, 1)},${num(Y(0), 1)} A${r},${r} 0 ${large} ${sweep} ${num(X(0) + r * Math.cos(end), 1)},${num(Y(0) - r * Math.sin(end), 1)}" style="stroke:${cvar(col)};fill:none" stroke-width="1.6"/>
+                    body += `<g data-figpart="${id}:v-${esc(partKey(v.label))}"><path d="M${num(X(0) + r, 1)},${num(Y(0), 1)} A${r},${r} 0 ${large} ${sweep} ${num(X(0) + r * Math.cos(end), 1)},${num(Y(0) - r * Math.sin(end), 1)}" style="stroke:${cvar(col)};fill:none" stroke-width="1.6"/>
                         ${T(X(0) + (r + 14) * Math.cos(end / 2), Y(0) - (r + 14) * Math.sin(end / 2) + 6, `${num(v.angle, 1)}°`, { color: col, size: 16, anchor: 'middle' })}</g>`;
                 }
             });
@@ -766,7 +870,7 @@
                 <line x1="${num(X(0), 1)}" y1="${ay - 8}" x2="${num(X(0), 1)}" y2="${ay + 8}" style="stroke:var(--ink)" stroke-width="2"/>
                 ${T(X(0), ay + 28, p.origin_label || 'O', { anchor: 'middle', size: 21 })}${T(X(0), ay + 46, `0${u}`, { anchor: 'middle', size: 15, color: 'pencil' })}`;
             (p.points || []).forEach(q => {
-                body += `<g data-figpart="${id}:p-${esc(q.label)}"><circle cx="${num(X(q.x), 1)}" cy="${ay}" r="5" style="fill:var(--ink)"/>
+                body += `<g data-figpart="${id}:p-${esc(partKey(q.label))}"><circle cx="${num(X(q.x), 1)}" cy="${ay}" r="5" style="fill:var(--ink)"/>
                     ${T(X(q.x), ay + 28, q.label, { anchor: 'middle', size: 21 })}${T(X(q.x), ay + 46, `${num(q.x)}${u}`, { anchor: 'middle', size: 15, color: 'pencil' })}
                     ${q.note ? T(X(q.x), ay + 64, q.note, { anchor: 'middle', size: 15, color: 'pencil' }) : ''}</g>`;
             });
@@ -831,7 +935,7 @@
         render(p, id, label) {
             const size = 18, lh = size * 1.18, padX = 12, padY = 8;
             const lines = c => String(c == null ? '' : c).split('\n');
-            const wid = s => s.replace(/_(\w+)/g, '$1').length * size * 0.47;
+            const wid = s => visibleText(s).length * size * 0.47;
             const cw = p.columns.map((c, j) => Math.max(...[c, ...p.rows.map(r => r[j])].flatMap(lines).map(wid), 24) + 2 * padX);
             const hh = Math.max(...p.columns.map(c => lines(c).length)) * lh + 2 * padY;
             const rh = p.rows.map(r => Math.max(...r.map(c => lines(c).length)) * lh + 2 * padY);
@@ -854,6 +958,64 @@
             grid += `<line x1="${left}" y1="${num(yy, 1)}" x2="${num(left + Wt, 1)}" y2="${num(yy, 1)}" style="stroke:var(--ink)" stroke-width="1.4"/>`;
             rh.slice(0, -1).forEach(h => { yy += h; grid += `<line x1="${left}" y1="${num(yy, 1)}" x2="${num(left + Wt, 1)}" y2="${num(yy, 1)}" style="stroke:var(--pencil)" stroke-width="1"/>`; });
             return svg(id, `0 0 ${num(Wt + 12, 0)} ${num(top + Ht + 8, 0)}`, body + grid, label);
+        }
+    };
+
+    /* ---- panels: several figures in one, lettered (a), (b), … — each panel is any other tool with its own values */
+    FAMILIES.panels = {
+        title: 'Several figures side by side, lettered (a), (b), (c)',
+        use_when: 'A textbook figure made of parts (a), (b), (c): four protists, three fungi, a virus and a phage. Each panel is any figure tool with its own values; numbered labels restart in each panel.',
+        subjects: ['Biology', 'Physics', 'Chemistry', 'Mathematics', 'Social Science'],
+        params: {
+            panels: { type: 'array', required: true, desc: '2–6 panels: {tool, params, caption} (caption: e.g. "*Euglena*"; *…* is italic)' },
+            columns: { type: 'number', min: 1, max: 4, desc: 'panels per row (default 2; a short last row is centred)' },
+            letters: { type: 'boolean', desc: 'prefix captions with (a), (b), … (default true)' },
+            label_mode: { type: 'string', enum: ['text', 'numbers', 'blank'], desc: 'passed to every labelled panel' }
+        },
+        parts: 'each panel\'s own parts',
+        example: { panels: [{ tool: 'triangle', params: { a: 5, b: 4, c: 3 }, caption: 'right-angled' }, { tool: 'triangle', params: { a: 6, b: 6, c: 6 }, caption: 'equilateral' }] },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            const ps = p.panels || [];
+            if (ps.length < 2 || ps.length > 6) errs.push('panels must have 2–6 panels');
+            ps.forEach((q, i) => {
+                if (!q || !q.tool) return errs.push(`panels[${i}] needs a tool`);
+                if (q.tool === 'panels') return errs.push(`panels[${i}]: panels cannot be nested`);
+                validate(q.tool, q.params || {}).forEach(e => errs.push(`panels[${i}] (${q.tool}): ${e}`));
+            });
+            return errs;
+        },
+        render(p, id, label) {
+            const ps = p.panels, cols = Math.min(ps.length, p.columns || 2);
+            const CW = 520, GAP = 26, CAP = 40;
+            const letter = i => String.fromCharCode(97 + i);
+            const kids = ps.map((q, i) => {
+                const fam = FAMILIES[q.tool];
+                const params = p.label_mode && fam.params.label_mode ? Object.assign({}, q.params, { label_mode: p.label_mode }) : q.params;
+                const s = render(q.tool, params || {}, { id: `${id}-${letter(i)}`, label: q.caption || fam.title });
+                const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(s);
+                const w = m ? +m[1] : 560, h = m ? +m[2] : 320, k = CW / w;
+                return { s, w: CW, h: h * k, bio: /class="fig-bio"/.test(s) };
+            });
+            const rows = [];
+            for (let i = 0; i < kids.length; i += cols) rows.push(kids.slice(i, i + cols));
+            let y = 0, body = '';
+            rows.forEach((row, r) => {
+                const rh = Math.max(...row.map(k => k.h));
+                const shift = (cols - row.length) * (CW + GAP) / 2;      // centre a short last row
+                row.forEach((k, c) => {
+                    const i = r * cols + c, x = shift + c * (CW + GAP), q = ps[i];
+                    // the panel keeps its own viewBox; placing it is only a nested <svg> with a position and size
+                    const placed = k.s.replace(/^<svg /, `<svg x="${num(x, 1)}" y="${num(y + (rh - k.h) / 2, 1)}" width="${num(k.w, 1)}" height="${num(k.h, 1)}" `)
+                        .replace(/<metadata data-answer-key="([^"]*)">/, `<metadata data-answer-key="$1" data-panel="${letter(i)}">`);
+                    const cap = `${p.letters === false ? '' : `(${letter(i)}) `}${q.caption || ''}`.trim();
+                    const capSvg = esc(cap).replace(/\*([^*]+)\*/g, '<tspan font-style="italic">$1</tspan>');
+                    body += placed + (cap ? `<text x="${num(x + CW / 2, 1)}" y="${num(y + rh + 28, 1)}" font-size="21" text-anchor="middle" style="fill:var(--ink)">${capSvg}</text>` : '');
+                });
+                y += rh + CAP + (r < rows.length - 1 ? GAP : 0);
+            });
+            const W = cols * CW + (cols - 1) * GAP;
+            return `<svg data-fig="${esc(id)}" class="fig-panels" viewBox="0 0 ${num(W, 0)} ${num(y, 0)}" role="img" aria-label="${esc(label)}" font-family="${kids.some(k => k.bio) ? 'Kalam, Caveat, cursive' : 'Caveat, Kalam, cursive'}">${body}</svg>`;
         }
     };
 
@@ -950,7 +1112,7 @@
         }
         FAMILIES[name] = Object.assign({ subjects: [], params: {}, parts: '', example: {} }, fam);
     }
-    const kit = { esc, num, deg, cvar, P, richText, checkParams, textBox, labelPlacer, compileFn, defs, svg };
+    const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg };
 
     const api = { catalog, validate, render, renderSafe, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
     root.QXFigures = api;

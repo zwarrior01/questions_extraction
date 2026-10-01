@@ -50,13 +50,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     // ---- rendering ----
     const labelled = tool => !!(F.families[tool] && F.families[tool].params && F.families[tool].params.label_mode);
     const safeId = s => String(s).replace(/[^\w-]/g, '-');
+    const narrow = () => window.innerWidth < 700;
     const draw = (f, suffix) => {
-        const params = labelled(f.tool) && state.mode !== 'text' ? Object.assign({}, f.params, { label_mode: state.mode }) : f.params;
+        let params = labelled(f.tool) && state.mode !== 'text' ? Object.assign({}, f.params, { label_mode: state.mode }) : f.params;
+        // phones: panels stack in one column so their labels stay readable
+        if (f.tool === 'panels' && narrow() && suffix !== 'lg') params = Object.assign({}, params, { columns: 1 });
         return F.renderSafe(f.tool, params, { id: safeId(`${f.id}-${suffix}`), label: f.title || f.caption || f.tool });
     };
     const isWide = svgText => {
         const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svgText);
-        return !!m && +m[1] > 820 && +m[1] / +m[2] > 1.55;
+        return !!m && +m[1] >= 680 && +m[1] / +m[2] > 1.55;
     };
     const matches = (c, f) => {
         if (state.origin && f.origin !== state.origin) return false;
@@ -71,7 +74,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // cards in book order on a 2-column grid: a card that would sit alone before a full-width figure takes the row too
     function grid(c, figs) {
-        const drawn = figs.map(f => { const svgText = draw(f, state.mode); return { f, svgText, wide: isWide(svgText) }; });
+        const drawn = figs.map(f => { const svgText = draw(f, state.mode); return { f, svgText, wide: isWide(svgText) || f.tool === 'panels' }; });
         let col = 0;
         drawn.forEach((d, i) => {
             if (d.wide) { col = 0; return; }
@@ -213,6 +216,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('#fg-jump').addEventListener('change', e => { const el = document.getElementById(e.target.value); if (el) el.scrollIntoView({ behavior: 'smooth' }); e.target.value = ''; });
 
     render();
+    let wasNarrow = narrow();
+    window.addEventListener('resize', () => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); render(); } });
     // deep link: gallery.html#<figure id> or #ch-<chapter id>
     const target = decodeURIComponent(location.hash.slice(1));
     if (target) {

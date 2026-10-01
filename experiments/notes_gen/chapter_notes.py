@@ -47,8 +47,14 @@ def chapter_meta(chapter_id: str) -> dict:
             cls = int(m.group(0)) if m else cls
     except Exception:
         pass
-    return {"id": chapter_id, "number": ch.get("sequence_order"), "name": (ch.get("name") or "").title(),
+    meta = {"id": chapter_id, "number": ch.get("sequence_order"), "name": re.sub(r"^\d+\s*:\s*", "", ch.get("name") or "").title(),
             "subject": subject.title() if subject.isupper() else subject, "class": cls}
+    # the DB "subject" row is sometimes a unit (e.g. Human Physiology); the figure bank records the real subject
+    bank = os.path.join(ROOT, "frontend", "notes", "data", "figures", f"{chapter_id}.json")
+    if os.path.exists(bank):
+        b = json.load(open(bank, encoding="utf-8"))
+        meta.update(subject=b.get("subject") or meta["subject"], unit=b.get("unit"))
+    return meta
 
 
 def order_subtopics(subs: list, source: str) -> list:
@@ -133,6 +139,7 @@ def topic_configs(chapter_id: str, only: set = None, propose: bool = True, force
                          ".json; --force to generate anyway)")
     tax = {t["id"]: t for t in get_chapter_taxonomy(chapter_id)}
     proposals, model = load_proposals(chapter_id), get_task_model("notes")
+    bank = core.bank_figures(chapter_id)   # textbook figures already drawn, placed by the model and linked from the text
     cfgs, skipped = [], []
     for row in report["rows"]:
         num = row["number"]
@@ -165,6 +172,7 @@ def topic_configs(chapter_id: str, only: set = None, propose: bool = True, force
         cfgs.append({"chapter": chapter, "topic": topic,
                      "source": f"NCERT {chapter['subject']} Class {chapter['class']}, Chapter {chapter['number']} ({chapter['name']}), Section {num}",
                      "source_text": source, "subtopics": subs, "concepts": known["concepts"] if known else None,
+                     "figures": [f for f in bank if f.get("section") == num],
                      "out_path": os.path.join(DATA, chapter_id, f"{num}.note.json")})
     cfgs.sort(key=lambda c: [int(x) for x in c["topic"]["number"].split(".")])
     return chapter, cfgs, skipped

@@ -1,5 +1,5 @@
 """
-Study-notes pipeline core, for any topic of any chapter (spec v1.1).
+Study-notes pipeline core, for any topic of any chapter (spec v1.2).
 
 A topic config (cfg) carries everything the model needs:
     {"chapter": {...}, "topic": {"id", "number", "name"}, "source": "NCERT ... Section 2.4",
@@ -34,6 +34,9 @@ SETTINGS = {"meta": {"reasoning_effort": "low", "temperature": 0.4},
 BATCH_POLL_SECONDS = 20
 BATCH_MAX_WAIT = int(os.getenv("NOTES_BATCH_MAX_WAIT", str(90 * 60)))
 JEV_GAP_CONFIDENCE = 0.5
+SPEC = "v2"   # note_spec_v2.md (professional voice); v1.2 is the earlier conversational spec
+# A finished note in the target style, shown to the model as an example (Claude-written, Biology Ch 2, Kingdom Fungi)
+EXEMPLAR = os.path.join(ROOT, "frontend", "notes", "data", "chapters", "1d2be7d4-68f4-4734-9583-f72f2d553df1", "2.3.note.json")
 
 
 def slug(s: str) -> str:
@@ -48,24 +51,49 @@ def figure_tools() -> str:
 
 
 def spec_text() -> str:
-    return open(os.path.join(HERE, "note_spec_v1_1.md"), encoding="utf-8").read().replace("{{FIGURE_TOOLS}}", figure_tools())
+    return open(os.path.join(HERE, f"note_spec_{SPEC.replace('.', '_')}.md"), encoding="utf-8").read().replace("{{FIGURE_TOOLS}}", figure_tools())
+
+
+def bank_figures(chapter_id: str) -> list:
+    """The chapter's figure bank (frontend/notes/data/figures/<id>.json) with each figure's part ids; [] if none."""
+    if not os.path.exists(os.path.join(ROOT, "frontend", "notes", "data", "figures", f"{chapter_id}.json")):
+        return []
+    out = subprocess.run(["node", os.path.join(HERE, "bankparts.js"), ROOT, chapter_id], capture_output=True, text=True,
+                         encoding="utf-8", check=True).stdout
+    return json.loads(out)
+
+
+def exemplar() -> str:
+    if not os.path.exists(EXEMPLAR):
+        return ""
+    n = json.load(open(EXEMPLAR, encoding="utf-8"))
+    return json.dumps({k: n[k] for k in ("concepts", "intro", "subtopics", "recap")}, ensure_ascii=False, separators=(",", ":"))
+
+
+def figures_section(cfg: dict) -> str:
+    figs = cfg.get("figures") or []
+    if figs:
+        return ("## Figures for this section (textbook figures, already drawn: copy fig_id, tool and params exactly)\n" +
+                "\n".join(json.dumps({k: f[k] for k in ("fig_id", "book_ref", "title", "caption", "tool", "params", "parts")},
+                                     ensure_ascii=False) for f in figs))
+    return ("## Figures for this section\nNo textbook figures are drawn for this section yet. Where a figure genuinely helps, "
+            "add at most one per subtopic with a tool from this library: {\"type\": \"figure\", \"fig_id\": \"fig-...\", "
+            "\"tool\": ..., \"params\": {...}, \"caption\": ...}. Code checks the values. Link the text to its parts.\n" + figure_tools())
 
 
 def build_prompt(cfg: dict) -> str:
     c, t = cfg["chapter"], cfg["topic"]
     subs = "\n".join(f'- key "{s["key"]}", id "{s["id"]}", name "{s["name"]}"' for s in cfg["subtopics"])
-    if cfg.get("concepts"):
-        cons = ("## Concepts (every key must appear in `concepts`)\n" +
-                "\n".join(f'- "{k}": "{label}" (belongs in subtopic "{sub}")' for k, label, sub in cfg["concepts"]))
-    else:
-        cons = ("## Concepts\nDefine 2–4 concepts per subtopic: the ideas exam questions test and students get wrong. "
-                "Use kebab-case keys that start with the subtopic key (e.g. \"" + cfg["subtopics"][0]["key"] + "-...\"), "
-                "each with `label`, `block` (the id of the block that teaches it) and `tip` (a one-line fix).")
-    return (f"{spec_text()}\n\n# Your task\n\nWrite the note for {c['subject']} Class {c['class']}, Chapter {c['number']} "
-            f"{c['name']}, topic {t['number']} {t['name']}.\n\n## Subtopics (use every one exactly once, with these keys/ids/names; "
-            f"order them the way the textbook teaches them)\n{subs}\n\n"
-            f"{cons}\n\n## Source section (text extracted from the PDF; formulas are garbled, so rebuild them correctly)\n"
-            f"<<<\n{cfg['source_text']}\n>>>\n")
+    cons = ("## Concepts (every key must appear in `concepts`)\n" +
+            "\n".join(f'- "{k}": "{label}" (belongs in subtopic "{sub}")' for k, label, sub in cfg["concepts"]) + "\n\n"
+            ) if cfg.get("concepts") else ""
+    ex = exemplar()
+    example = (f"# Style example\n\nA note written to this spec for a DIFFERENT chapter (Biology Class 11, Ch 2, Kingdom Fungi). "
+               f"Match its voice, structure and density. Do not copy its content.\n<<<\n{ex}\n>>>\n\n") if ex else ""
+    return (f"{spec_text()}\n\n{example}# Your task\n\nWrite the note for {c['subject']} Class {c['class']}, Chapter {c['number']} "
+            f"{c['name']}, topic {t['number']} {t['name']}.\n\n## Subtopics (use every one exactly once, with these keys/ids/names, "
+            f"in the order the textbook teaches them)\n{subs}\n\n{cons}{figures_section(cfg)}\n\n"
+            f"## Source section (text extracted from the PDF; rebuild any garbled formulas)\n<<<\n{cfg['source_text']}\n>>>\n")
 
 
 def repair_prompt(body: dict, problems: list) -> str:
@@ -85,8 +113,9 @@ def structural_problems(note: dict, cfg: dict) -> list:
         ids.add(b.get("id"))
         if b.get("level") not in ("core", "more"):
             problems.append(f"{b.get('id')}: level {b.get('level')!r}")
-        if b.get("type") in ("definition", "formula", "trap") and not b.get("quick"):
+        if b.get("type") in ("definition", "formula", "derivation", "trap") and not b.get("quick"):
             problems.append(f"{b.get('id')}: {b.get('type')} without quick")
+        problems += shape_problems(b)
     got = [s.get("key") for s in note.get("subtopics") or []]
     want = [s["key"] for s in cfg["subtopics"]]
     if sorted(got) != sorted(want) or len(set(got)) != len(got):
@@ -100,10 +129,40 @@ def structural_problems(note: dict, cfg: dict) -> list:
             problems.append(f"concept {k} missing")
     if not concepts:
         problems.append("concepts is empty")
+    recap = note.get("recap") or []
+    if not 5 <= len(recap) <= 8:
+        problems.append(f"recap must have 5-8 one-line points (has {len(recap)})")
     for k, c in concepts.items():
         if not isinstance(c, dict) or c.get("block") not in ids:
             problems.append(f"concept {k} -> unknown block {c.get('block') if isinstance(c, dict) else c}")
     return problems
+
+
+def shape_problems(b: dict) -> list:
+    """Fields the renderer needs for list, table and derivation blocks."""
+    t, i = b.get("type"), b.get("id")
+    if t == "list":
+        items = b.get("items") or []
+        if len(items) < 2:
+            return [f"{i}: a list needs at least 2 items"]
+        if b.get("style", "bullet") not in ("bullet", "number", "check"):
+            return [f"{i}: list style must be bullet, number or check"]
+        if any(not (x.get("text") if isinstance(x, dict) else str(x).strip()) for x in items):
+            return [f"{i}: empty list item"]
+    elif t == "table":
+        cols, rows = b.get("columns") or [], b.get("rows") or []
+        if len(cols) < 2 or not rows:
+            return [f"{i}: a table needs at least 2 columns and 1 row"]
+        bad = [n for n, r in enumerate(rows, 1) if not isinstance(r, list) or len(r) != len(cols)]
+        if bad:
+            return [f"{i}: table rows {bad} must have exactly {len(cols)} cells (one per column)"]
+    elif t == "derivation":
+        steps = b.get("steps") or []
+        if len(steps) < 2 or not b.get("result"):
+            return [f"{i}: a derivation needs at least 2 steps and a result"]
+        if any(not isinstance(s, dict) or not s.get("latex") or not s.get("why") for s in steps):
+            return [f"{i}: every derivation step needs latex and why"]
+    return []
 
 
 def figure_problems(note_path: str) -> list:
@@ -135,6 +194,54 @@ def style_problems(note: dict) -> list:
         if core and not any(re.search(r"\b(you|your|See,|Think|Imagine|Now here|no\?|right\?)\b", b.get("text", "")) for b in core):
             probs.append(f"style: subtopic {name}: core paragraphs read like a textbook; talk to the student as in the voice examples")
     return probs
+
+
+# Maths typed as plain text ("v0²/2|a|", "F = G m1 m2 / r squared") shows raw on the page and in figures; it must be
+# $...$ LaTeX in every field. Checked outside $...$ only; `latex` fields and figure function expressions are skipped.
+PLAIN_MATH = re.compile(r"[²³¹⁰⁻½¼¾√∫∝≠≤≥θ]|Δ\s?[A-Za-z]|\b[A-Za-z]\d{1,2}\b|[A-Za-z0-9)]\^|\b[A-Za-z]_[A-Za-z0-9{]|\\[A-Za-z]{2,}")
+_SKIP_KEYS = {"id", "type", "level", "fig_id", "tool", "key", "block", "concepts", "latex", "result", "style", "answer",
+              "fn", "expr", "color", "base", "template", "label_mode", "kind", "anchor", "part", "parts"}
+_MATH_SPAN = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+?\$")
+
+
+def text_fields(x, path=()):
+    """(path, string) for every student-visible string in a note body (concepts, intro, subtopics, recap)."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k in _SKIP_KEYS or (k == "steps" and isinstance(v, list) and v and isinstance(v[0], dict)):
+                if k == "steps":   # derivation steps: only the reason is text
+                    for i, s in enumerate(v):
+                        if isinstance(s.get("why"), str):
+                            yield path + (k, i, "why"), s["why"]
+                continue
+            yield from text_fields(v, path + (k,))
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from text_fields(v, path + (i,))
+    elif isinstance(x, str):
+        yield path, x
+
+
+def plain_math_fields(note: dict) -> list:
+    body = {k: note.get(k) for k in ("concepts", "intro", "subtopics", "recap")}
+    # figure-link ids ({{mom-vec.p1|words}}) are not maths
+    out = []
+    for p, s in text_fields(body):
+        t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
+        if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
+            t = re.sub(r"[A-Za-z]_\{?\w+\}?", " ", t)
+        if PLAIN_MATH.search(t):
+            out.append((p, s))
+    return out
+
+
+def math_problems(note: dict) -> list:
+    out = []
+    for p, s in plain_math_fields(note):
+        where = ".".join(str(x) for x in p)
+        out.append(f"style: maths outside $...$ in {where}: \"{s[:90]}\" (write every symbol, subscript, power and fraction "
+                   f"as LaTeX inside $...$, also in quick lines, options, why, steps, captions, names, hooks and figure labels)")
+    return out
 
 
 import threading  # noqa: E402
@@ -176,12 +283,213 @@ def coverage_problems(note: dict, cfg: dict) -> list:
             for k, a in ans.items() if a.choice != "covered" and a.confidence >= JEV_GAP_CONFIDENCE]
 
 
+CHATTY = re.compile(r"^\s*(See|Now|Let's|Let us|Imagine|Think|So,|You know|Okay|Well)\b", re.I)
+
+
+def _blocks(note):
+    for b in note.get("intro") or []:
+        yield "intro", b
+    for s in note.get("subtopics") or []:
+        for b in s.get("blocks") or []:
+            yield s.get("key"), b
+
+
+def _plain_label(x):
+    """Figure params with label markup removed: the spec asks for $O_2$ where the bank wrote O_2; both draw the same."""
+    if isinstance(x, dict):
+        return {k: _plain_label(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_plain_label(v) for v in x]
+    if isinstance(x, str):
+        s = re.sub(r"\\text\{([^}]*)\}", r"\1", x).replace("$", "").replace("\\%", "%").replace("\\", "")
+        return re.sub(r"\s+", " ", s).strip()
+    return x
+
+
+def v2_problems(note: dict, figs: list) -> list:
+    """Spec v2: structure per subtopic, no conversational openers, textbook figures placed as given and referred to."""
+    probs, by_id, answers = [], {f["fig_id"]: f for f in figs or []}, []
+    for s in note.get("subtopics") or []:
+        blocks = s.get("blocks") or []
+        if not any(b.get("type") in ("list", "table") for b in blocks):
+            probs.append(f"style: subtopic {s.get('key')}: add at least one list or table")
+        for b in blocks:
+            if b.get("type") == "para" and CHATTY.search(b.get("text", "")):
+                probs.append(f"style: block {b.get('id')}: remove the conversational opener; state the fact directly")
+            if b.get("type") == "check":
+                answers += [q.get("answer") for q in b.get("questions") or []]
+    placed = {b.get("fig_id"): b for _, b in _blocks(note) if b.get("type") == "figure"}
+    for fid, b in placed.items():
+        if fid in by_id and (b.get("tool") != by_id[fid]["tool"] or _plain_label(b.get("params")) != _plain_label(by_id[fid]["params"])):
+            probs.append(f"figures: {fid}: copy tool and params exactly as given")
+    for fid in by_id:
+        if fid not in placed:
+            probs.append(f"figures: {fid}: place this textbook figure in the subtopic it illustrates")
+    text = json.dumps({k: note.get(k) for k in ("intro", "subtopics")}, ensure_ascii=False)
+    linked = {f for f, _ in re.findall(r"\{\{([\w-]+)\.([\w-]+)\|", text)}
+    for fid, b in placed.items():
+        if b.get("tool") == "table":   # a table of values has rows, not parts a sentence would name
+            continue
+        if not any(f == fid or f.startswith(fid + "-") for f in linked):
+            probs.append(f"figures: {fid}: no text refers to this figure; link the words that name its parts "
+                         f"with {{{{{fid}.<part>|words}}}}")
+    return probs
+
+
 def check(note: dict, path: str, cfg: dict) -> list:
-    return structural_problems(note, cfg) + figure_problems(path) + style_problems(note) + coverage_problems(note, cfg)
+    return (structural_problems(note, cfg) + figure_problems(path) + math_problems(note)
+            + v2_problems(note, cfg.get("figures") or []) + coverage_problems(note, cfg))
 
 
 def is_structural(p: str) -> bool:
-    return not p.startswith(("style:", "coverage:")) and "without quick" not in p and ": level" not in p
+    return (not p.startswith(("style:", "coverage:", "recap ", "figures:")) and "without quick" not in p and ": level" not in p)
+
+
+# ---------------------------------------------------------------------------- code fixes after every model write
+# Things a model gets wrong often and code can fix exactly, for free, instead of spending a repair round.
+_POST_SKIP = {"id", "type", "level", "fig_id", "tool", "key", "block", "concepts", "latex", "result", "style", "answer", "params"}
+CHEM = [("pCO2", "pCO_2"), ("pO2", "pO_2"), ("H2CO3", "H_2CO_3"), ("HCO3-", "HCO_3^-"), ("HCO3−", "HCO_3^-"), ("HCO3", "HCO_3^-"),
+        ("H2O", "H_2O"), ("CO2", "CO_2"), ("O2", "O_2"), ("N2", "N_2"), ("NH3", "NH_3"), ("CH4", "CH_4"), ("SO2", "SO_2"),
+        ("H+", "H^+")]
+_CHEM_RE = re.compile(r"(?<![\w$\\{|.-])(" + "|".join(re.escape(a) for a, _ in CHEM) + r")(?![\w])")
+_PROTECT = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+?\$|\{\{[\w-]+\.[\w-]+\|")
+
+
+def map_strings(x, fn, skip=_POST_SKIP):
+    if isinstance(x, dict):
+        return {k: (v if k in skip else map_strings(v, fn, skip)) for k, v in x.items()}
+    if isinstance(x, list):
+        return [map_strings(v, fn, skip) for v in x]
+    return fn(x) if isinstance(x, str) else x
+
+
+def _outside(s: str, fn) -> str:
+    """Apply fn to the parts of s outside $...$ maths and figure-link heads."""
+    out, last = [], 0
+    for m in _PROTECT.finditer(s):
+        out.append(fn(s[last:m.start()]))
+        out.append(m.group(0))
+        last = m.end()
+    out.append(fn(s[last:]))
+    return "".join(out)
+
+
+def wrap_chem(note: dict) -> dict:
+    """CO2, O2, H+, HCO3- ... typed as text → $CO_2$, $O_2$, $H^+$, $HCO_3^-$ (the commonest leftover in Muse drafts)."""
+    rep = dict(CHEM)
+
+    def fix(s: str) -> str:
+        s = close_dollars(s)
+        return _outside(s, lambda t: _CHEM_RE.sub(lambda m: f"${rep[m.group(1)]}$", t))
+    skip = _POST_SKIP - {"concepts"}   # concept labels and tips are shown to students too
+    return {**note, **{k: map_strings(note.get(k), fix, skip) for k in ("concepts", "intro", "subtopics", "recap") if k in note}}
+
+
+def close_dollars(s: str) -> str:
+    """'**$O_2**' (bold closed before the maths) → '**$O_2$**'; only when the string has an unmatched $."""
+    if s.count("$") % 2 == 0:
+        return s
+    return re.sub(r"(?<!\$)\$([^$\s*]{1,30})\*\*(?!\$)", r"$\1$**", s, count=1)
+
+
+_SELF_REF = re.compile(r"\b(all|none|both)\b.*\b(above|these|of them)\b|\bboth\b|\b[a-d]\s+and\s+[a-d]\b|\boption\s*\(?[a-d]\)?", re.I)
+
+
+def balance_answers(note: dict) -> dict:
+    """Spread correct options over positions a-d (models favour b and c). Skips questions whose options refer to each other."""
+    i = 0
+    for _, b in _blocks(note):
+        if b.get("type") != "check":
+            continue
+        for q in b.get("questions") or []:
+            opts, ans = q.get("options") or [], q.get("answer")
+            if len(opts) != 4 or not isinstance(ans, int) or not 0 <= ans < 4 or any(_SELF_REF.search(str(o)) for o in opts) \
+                    or _SELF_REF.search(str(q.get("why", ""))):
+                continue
+            target = (i * 3 + len(note.get("id", ""))) % 4      # deterministic, cycles through all four positions
+            i += 1
+            if target != ans:
+                opts[target], opts[ans] = opts[ans], opts[target]
+                q["answer"] = target
+    return note
+
+
+_LINK_PROTECT = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+?\$|\{\{.+?\}\}|(?<!\*)\*(?!\*)[^*]+?(?<!\*)\*(?!\*)")
+GENERIC_PARTS = {"cell", "cells", "air", "head", "curve", "opening", "vessel", "cavity", "row", "rows", "group", "line", "point"}
+
+
+def figure_parts(note: dict) -> dict:
+    out = subprocess.run(["node", os.path.join(HERE, "figtools.js"), "parts", "-"], input=json.dumps(note, ensure_ascii=False),
+                         capture_output=True, text=True, encoding="utf-8")
+    try:
+        return json.loads(out.stdout or "{}")
+    except ValueError:
+        return {}
+
+
+def autolink(note: dict, parts: dict = None, per_block: int = 3) -> dict:
+    """Link the first mention of each figure part in each block to the figure: {{fig.part|words}}.
+    Only figures placed in the same subtopic: a common word in another subtopic ("RNA" in viroids) is not that figure's part.
+    Never inside $maths$, existing links or *italic* scientific names (*Plasmodium* is not a slime mould's plasmodium)."""
+    parts = figure_parts(note) if parts is None else parts
+    if not parts:
+        return note
+    fig_sub = {}   # figure id -> subtopic key it sits in
+    for key, b in _blocks(note):
+        for f in (parts.get(b.get("id")) or {}):
+            fig_sub[f] = key
+    names = []     # (name, figure, part), longest names first
+    for figs in parts.values():
+        for f, ps in figs.items():
+            for part, ns in ps.items():
+                for n in ns:
+                    n = n.strip()
+                    if 3 <= len(n) <= 40 and len(n.split()) <= 4 and n.lower() not in GENERIC_PARTS and not n.isdigit():
+                        names.append((n, f, part))
+    names.sort(key=lambda x: -len(x[0]))
+    pats = [(re.compile(r"(?<![\w-])(" + re.escape(n) + r")(s|es)?(?![\w-])", re.I), f, part) for n, f, part in names]
+    used_in_sub = set()
+
+    def link_text(s: str, key: str, done: set, budget: list) -> str:
+        for rx, f, part in pats:
+            if budget[0] <= 0:
+                break
+            if (f, part) in done or fig_sub.get(f) != key:
+                continue
+            prot = [(m.start(), m.end()) for m in _LINK_PROTECT.finditer(s)]
+            for m in rx.finditer(s):
+                if any(a <= m.start() < b for a, b in prot):
+                    continue
+                s = s[:m.start()] + "{{" + f + "." + part + "|" + m.group(0) + "}}" + s[m.end():]
+                done.add((f, part))
+                used_in_sub.add((key, f, part))
+                budget[0] -= 1
+                break
+        return s
+
+    for key, b in _blocks(note):
+        if b.get("type") not in ("para", "definition", "list", "table", "trap", "tip", "hook"):
+            continue
+        blob = json.dumps(b, ensure_ascii=False)
+        done = {(f, p) for f, p in re.findall(r"\{\{([\w-]+)\.([\w-]+)\|", blob)}
+        budget = [per_block]
+        if b["type"] == "list":
+            for i, it in enumerate(b.get("items") or []):
+                if isinstance(it, dict):
+                    it["text"] = link_text(it.get("text", ""), key, done, budget)
+                else:
+                    b["items"][i] = link_text(it, key, done, budget)
+        elif b["type"] == "table":
+            b["rows"] = [[link_text(c, key, done, budget) if isinstance(c, str) and j else c for j, c in enumerate(r)] for r in b.get("rows") or []]
+        else:
+            b["text"] = link_text(b.get("text", ""), key, done, budget)
+    return note
+
+
+def postprocess(note: dict) -> dict:
+    """Code fixes applied to every note a model writes: chemical formulas in LaTeX, MCQ answer positions spread,
+    figure part names linked to their figures."""
+    return autolink(balance_answers(wrap_chem(note)))
 
 
 # ---------------------------------------------------------------------------- model calls
@@ -232,12 +540,29 @@ def batch(model: str, prompt: str, resume: str = None, label: str = "notes"):
 
 
 # ---------------------------------------------------------------------------- one topic
+# LaTeX written into JSON without doubling the backslash parses as a control character: "\frac" -> form feed + "rac",
+# "\theta"/"\times" -> tab, "\beta" -> backspace, "\rightarrow" -> carriage return. None of these belong in a note.
+_LATEX_CTRL = {"\f": "f", "\b": "b", "\t": "t", "\r": "r", "\v": "v", "\a": "a"}
+
+
+def repair_latex_escapes(x):
+    if isinstance(x, str):
+        return re.sub(r"[\f\b\t\r\v\a](?=[A-Za-z])", lambda m: "\\" + _LATEX_CTRL[m.group(0)], x)
+    if isinstance(x, list):
+        return [repair_latex_escapes(i) for i in x]
+    if isinstance(x, dict):
+        return {k: repair_latex_escapes(v) for k, v in x.items()}
+    return x
+
+
 def finish(body: dict, cfg: dict, author: dict) -> dict:
-    return {"schema": "qx-notes/v1", "id": f"{cfg['chapter']['id'][:8]}-{cfg['topic']['number']}", "status": "draft",
-            "generated_on": time.strftime("%Y-%m-%d"), "reading_level": "class10-75", "language": "en",
-            "source": cfg["source"], "chapter": cfg["chapter"], "topic": cfg["topic"], "author": author,
+    body = repair_latex_escapes(body)
+    note = {"schema": "qx-notes/v1", "id": f"{cfg['chapter']['id'][:8]}-{cfg['topic']['number']}", "status": "draft",
+            "generated_on": time.strftime("%Y-%m-%d"), "reading_level": "class10-75" if SPEC.startswith("v1") else "class11-neet",
+            "language": "en", "source": cfg["source"], "chapter": cfg["chapter"], "topic": cfg["topic"], "author": author,
             "concepts": body.get("concepts") or {}, "intro": body.get("intro") or [],
             "subtopics": body.get("subtopics") or [], "recap": body.get("recap") or []}
+    return postprocess(note)
 
 
 def attempt(model: str, mode: str, cfg: dict, steps: list) -> tuple:
@@ -248,7 +573,7 @@ def attempt(model: str, mode: str, cfg: dict, steps: list) -> tuple:
     body = g.parse_json(raw) if raw.strip() else {}
     if not isinstance(body, dict) or not body.get("subtopics"):
         raise ValueError("model returned no usable note JSON")
-    author = {"kind": "llm", "model": model, "mode": mode, "spec": "v1.1", "settings": SETTINGS[provider_for_model(model)]}
+    author = {"kind": "llm", "model": model, "mode": mode, "spec": SPEC, "settings": SETTINGS[provider_for_model(model)]}
 
     def save(b):
         note = finish(b, cfg, author)
