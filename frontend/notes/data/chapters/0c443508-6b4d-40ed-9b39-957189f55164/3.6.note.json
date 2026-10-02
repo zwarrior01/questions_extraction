@@ -1,0 +1,732 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "0c443508-3.6",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section 3.6",
+ "chapter": {
+  "id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "number": 3,
+  "name": "Motion in a Plane",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "a12e3f89-8d8a-45c5-bc95-0c1f4e8b9583",
+  "number": "3.6",
+  "name": "Vector addition — analytical method"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "add-components": {
+   "label": "Adding by components",
+   "block": "an-der",
+   "tip": "Rx = Ax + Bx, Ry = Ay + By; then R and θ."
+  },
+  "law-of-cosines": {
+   "label": "Law of cosines",
+   "block": "lc-der",
+   "tip": "R² = A² + B² + 2AB cos θ, θ tail to tail."
+  },
+  "law-of-sines": {
+   "label": "Law of sines",
+   "block": "lc-fx2",
+   "tip": "R/sin θ = A/sin β = B/sin α."
+  },
+  "resultant-range": {
+   "label": "Range of the resultant",
+   "block": "lc-fx3",
+   "tip": "|A − B| ≤ R ≤ A + B."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "components-addition",
+   "id": "992cd118-8686-4fdf-9730-8d5f303dc82f",
+   "name": "Adding vectors by their components",
+   "blocks": [
+    {
+     "id": "an-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Drawing is good for seeing a sum, but slow and only as accurate as your ruler. With components, adding vectors is just **adding numbers, axis by axis**.",
+     "concepts": [
+      "add-components"
+     ]
+    },
+    {
+     "id": "an-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Adding two vectors by components",
+     "given": "$\\mathbf{A} = A_x\\hat{i} + A_y\\hat{j}$ and $\\mathbf{B} = B_x\\hat{i} + B_y\\hat{j}$",
+     "steps": [
+      {
+       "latex": "\\mathbf{R} = \\mathbf{A} + \\mathbf{B} = (A_x\\hat{i} + A_y\\hat{j}) + (B_x\\hat{i} + B_y\\hat{j})",
+       "why": "write both in components"
+      },
+      {
+       "latex": "\\mathbf{R} = (A_x + B_x)\\hat{i} + (A_y + B_y)\\hat{j}",
+       "why": "regroup: vector addition is commutative and associative"
+      },
+      {
+       "latex": "\\mathbf{R} = R_x\\hat{i} + R_y\\hat{j}",
+       "why": "compare with the general form of R"
+      }
+     ],
+     "result": "R_x = A_x + B_x,\\qquad R_y = A_y + B_y",
+     "quick": "$R_x = A_x + B_x$, $R_y = A_y + B_y$ (and $R_z = A_z + B_z$ in 3D).",
+     "concepts": [
+      "add-components"
+     ]
+    },
+    {
+     "id": "an-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "Resolve every vector into $x$- and $y$- (and $z$-) components, with signs.",
+      "Add (or subtract) the components axis by axis. For $\\mathbf{T} = \\mathbf{a} + \\mathbf{b} - \\mathbf{c}$: $T_x = a_x + b_x - c_x$, and so on.",
+      "In three dimensions add the third axis too: $R_x = A_x + B_x$, $R_y = A_y + B_y$, $R_z = A_z + B_z$ (Eq. 3.22).",
+      "Magnitude: $R = \\sqrt{R_x^2 + R_y^2}$.",
+      "Direction: $\\tan\\theta = R_y/R_x$, with the quadrant from the signs."
+     ],
+     "title": "Any number of vectors, step by step",
+     "concepts": [
+      "add-components"
+     ]
+    },
+    {
+     "id": "an-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "Find $\\mathbf{A} + \\mathbf{B}$ and $\\mathbf{A} - \\mathbf{B}$ for $\\mathbf{A} = 2\\hat{i} + 3\\hat{j}$ and $\\mathbf{B} = \\hat{i} - 4\\hat{j}$.",
+     "steps": [
+      "$\\mathbf{A} + \\mathbf{B} = (2 + 1)\\hat{i} + (3 - 4)\\hat{j} = 3\\hat{i} - \\hat{j}$; magnitude $\\sqrt{9 + 1} = \\sqrt{10} \\approx 3.16$.",
+      "$\\mathbf{A} - \\mathbf{B} = (2 - 1)\\hat{i} + (3 + 4)\\hat{j} = \\hat{i} + 7\\hat{j}$; magnitude $\\sqrt{1 + 49} = \\sqrt{50} \\approx 7.07$."
+     ],
+     "concepts": [
+      "add-components"
+     ]
+    },
+    {
+     "id": "an-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Before adding, sketch the vectors roughly. A sketch tells you the expected quadrant of the answer, which catches sign mistakes in the components."
+    },
+    {
+     "id": "an-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "an-chk-q1",
+       "q": "$\\mathbf{a} = \\hat{i} + 2\\hat{j}$, $\\mathbf{b} = 3\\hat{i} - \\hat{j}$, $\\mathbf{c} = 2\\hat{i} + \\hat{j}$. The x-component of $\\mathbf{a} + \\mathbf{b} - \\mathbf{c}$ is:",
+       "options": [
+        "2",
+        "6",
+        "0",
+        "−2"
+       ],
+       "answer": 0,
+       "why": "$1 + 3 - 2 = 2$."
+      },
+      {
+       "id": "an-chk-q2",
+       "q": "The magnitude of $(\\hat{i} + \\hat{j}) + (\\hat{i} - \\hat{j})$ is:",
+       "options": [
+        "0",
+        "$\\sqrt{2}$",
+        "4",
+        "2"
+       ],
+       "answer": 3,
+       "why": "The sum is $2\\hat{i}$, of magnitude 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cosine-sine-laws",
+   "id": "dad6a773-12ba-4515-beee-1d87b8223098",
+   "name": "Law of cosines and law of sines for the resultant",
+   "blocks": [
+    {
+     "id": "lc-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Often you know two vectors only by their **magnitudes and the angle $\\theta$ between them** (tails together), not by their components. Geometry then gives the resultant directly.",
+     "concepts": [
+      "law-of-cosines"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-10",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-10",
+     "tool": "vector_diagram",
+     "params": {
+      "points": [
+       {
+        "id": "O",
+        "at": [
+         0,
+         0
+        ],
+        "label": "O",
+        "pos": "sw"
+       },
+       {
+        "id": "P",
+        "at": [
+         2.4,
+         0
+        ],
+        "label": "P",
+        "pos": "s"
+       },
+       {
+        "id": "N",
+        "at": [
+         3.1,
+         0
+        ],
+        "label": "N",
+        "pos": "se"
+       },
+       {
+        "id": "Q",
+        "at": [
+         0.7,
+         1.7
+        ],
+        "label": "Q",
+        "pos": "n"
+       },
+       {
+        "id": "S",
+        "at": [
+         3.1,
+         1.7
+        ],
+        "label": "S",
+        "pos": "ne"
+       },
+       {
+        "id": "M",
+        "at": [
+         1.845,
+         1.012
+        ],
+        "label": "M",
+        "pos": "nw"
+       }
+      ],
+      "vectors": [
+       {
+        "from": "O",
+        "to": "P",
+        "label": "A",
+        "side": "r",
+        "step": 1
+       },
+       {
+        "from": "O",
+        "to": "Q",
+        "label": "B",
+        "side": "l",
+        "step": 2
+       },
+       {
+        "from": "O",
+        "to": "S",
+        "label": "R",
+        "side": "l",
+        "color": "v",
+        "at": 0.7,
+        "step": 4
+       }
+      ],
+      "lines": [
+       {
+        "from": "Q",
+        "to": "S",
+        "step": 3
+       },
+       {
+        "from": "P",
+        "to": "S",
+        "step": 3
+       },
+       {
+        "from": "P",
+        "to": "N",
+        "step": 5
+       },
+       {
+        "from": "S",
+        "to": "N",
+        "step": 5
+       },
+       {
+        "from": "P",
+        "to": "M",
+        "step": 6
+       }
+      ],
+      "arcs": [
+       {
+        "at": "O",
+        "from": 0,
+        "to": 67.6,
+        "r": 40,
+        "label": "θ",
+        "step": 2
+       },
+       {
+        "at": "O",
+        "from": 0,
+        "to": 28.7,
+        "r": 60,
+        "label": "α",
+        "step": 4
+       },
+       {
+        "at": "P",
+        "from": 0,
+        "to": 67.6,
+        "r": 26,
+        "label": "θ",
+        "step": 5
+       },
+       {
+        "at": "S",
+        "from": 208.7,
+        "to": 247.6,
+        "r": 30,
+        "label": "β",
+        "step": 6
+       }
+      ],
+      "right": [
+       {
+        "at": "N",
+        "a": 180,
+        "b": 90,
+        "step": 5
+       },
+       {
+        "at": "M",
+        "a": 28.7,
+        "b": -61.3,
+        "step": 6
+       }
+      ],
+      "steps": [
+       "A = OP",
+       "B = OQ, at angle θ to A",
+       "Complete the parallelogram OPSQ",
+       "R = OS = A + B, at angle α to A",
+       "Extend OP to N with SN ⟂ ON: PN = B cos θ, SN = B sin θ, so R² = A² + B² + 2AB cos θ",
+       "Drop PM ⟂ OS: PM = A sin α = B sin β, which gives the law of sines"
+      ]
+     },
+     "caption": "$\\mathbf{OP} = \\mathbf{A}$ and $\\mathbf{OQ} = \\mathbf{B}$ at angle $\\theta$; $\\mathbf{OS} = \\mathbf{R}$. SN ⟂ ON and PM ⟂ OS give the law of cosines and the law of sines.",
+     "concepts": [
+      "law-of-cosines"
+     ]
+    },
+    {
+     "id": "lc-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Law of cosines (Example 3.2)",
+     "given": "magnitudes $A$, $B$ and the angle $\\theta$ between $\\mathbf{A}$ and $\\mathbf{B}$",
+     "steps": [
+      {
+       "latex": "OS^2 = ON^2 + SN^2",
+       "why": "right-angled triangle OSN (Pythagoras)"
+      },
+      {
+       "latex": "ON = OP + PN = A + B\\cos\\theta",
+       "why": "PS is parallel and equal to B; PN is its projection"
+      },
+      {
+       "latex": "SN = B\\sin\\theta",
+       "why": "the height of S above the line OP"
+      },
+      {
+       "latex": "R^2 = (A + B\\cos\\theta)^2 + (B\\sin\\theta)^2",
+       "why": "substitute"
+      },
+      {
+       "latex": "R^2 = A^2 + B^2(\\cos^2\\theta + \\sin^2\\theta) + 2AB\\cos\\theta",
+       "why": "expand"
+      },
+      {
+       "latex": "R^2 = A^2 + B^2 + 2AB\\cos\\theta",
+       "why": "$\\cos^2\\theta + \\sin^2\\theta = 1$"
+      }
+     ],
+     "result": "R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}",
+     "quick": "$R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$ ($\\theta$ = angle between the vectors, tails together).",
+     "concepts": [
+      "law-of-cosines"
+     ]
+    },
+    {
+     "id": "lc-fx1",
+     "type": "formula",
+     "level": "core",
+     "name": "Direction of the resultant",
+     "latex": "\\tan\\alpha = \\frac{B\\sin\\theta}{A + B\\cos\\theta}",
+     "where": [
+      [
+       "\\alpha",
+       "angle between $\\mathbf{R}$ and $\\mathbf{A}$"
+      ],
+      [
+       "B\\sin\\theta",
+       "SN, the height"
+      ],
+      [
+       "A + B\\cos\\theta",
+       "ON, the base"
+      ]
+     ],
+     "note": "Also $\\sin\\alpha = \\dfrac{B}{R}\\sin\\theta$ (Eq. 3.24e).",
+     "quick": "$\\tan\\alpha = \\dfrac{B\\sin\\theta}{A + B\\cos\\theta}$, $\\alpha$ = angle of $\\mathbf{R}$ with $\\mathbf{A}$.",
+     "concepts": [
+      "law-of-cosines"
+     ]
+    },
+    {
+     "id": "lc-fx2",
+     "type": "formula",
+     "level": "core",
+     "name": "Law of sines",
+     "latex": "\\frac{R}{\\sin\\theta} = \\frac{A}{\\sin\\beta} = \\frac{B}{\\sin\\alpha}",
+     "where": [
+      [
+       "\\alpha",
+       "angle between $\\mathbf{R}$ and $\\mathbf{A}$"
+      ],
+      [
+       "\\beta",
+       "angle between $\\mathbf{R}$ and $\\mathbf{B}$"
+      ]
+     ],
+     "note": "Each side of the triangle divided by the sine of the angle opposite it gives the same number (Eq. 3.24d).",
+     "quick": "$\\dfrac{R}{\\sin\\theta} = \\dfrac{A}{\\sin\\beta} = \\dfrac{B}{\\sin\\alpha}$.",
+     "concepts": [
+      "law-of-sines"
+     ]
+    },
+    {
+     "id": "lc-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Angle $\\theta$",
+      "$\\cos\\theta$",
+      "Resultant $R$",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "$0^\\circ$ (same direction)",
+       "1",
+       "$A + B$",
+       "**largest** possible"
+      ],
+      [
+       "$90^\\circ$ (perpendicular)",
+       "0",
+       "$\\sqrt{A^2 + B^2}$",
+       "Pythagoras"
+      ],
+      [
+       "$120^\\circ$, with $A = B$",
+       "$-\\tfrac{1}{2}$",
+       "$A$",
+       "two equal vectors at 120° give a resultant of the same size"
+      ],
+      [
+       "$180^\\circ$ (opposite)",
+       "−1",
+       "$|A - B|$",
+       "**smallest** possible"
+      ]
+     ],
+     "title": "Special cases worth knowing",
+     "quick": "$|A - B| \\le R \\le A + B$; $\\theta = 90^\\circ$: $R = \\sqrt{A^2 + B^2}$.",
+     "concepts": [
+      "resultant-range"
+     ]
+    },
+    {
+     "id": "lc-fx3",
+     "type": "formula",
+     "level": "core",
+     "name": "Range of the resultant",
+     "latex": "|A - B| \\le |\\mathbf{A} + \\mathbf{B}| \\le A + B",
+     "note": "Since $\\cos\\theta$ runs from $-1$ to $+1$, $R$ runs from $|A - B|$ (opposite) to $A + B$ (together). Two forces of 10 N and 6 N can give 4 N to 16 N, never 3 N or 17 N.",
+     "quick": "The resultant of $A$ and $B$ lies between $|A - B|$ and $A + B$.",
+     "concepts": [
+      "resultant-range"
+     ]
+    },
+    {
+     "id": "lc-p2",
+     "type": "para",
+     "level": "core",
+     "text": "For the **difference** $\\mathbf{A} - \\mathbf{B}$, replace $\\mathbf{B}$ by $-\\mathbf{B}$: the angle becomes $180^\\circ - \\theta$ and $\\cos$ changes sign, so $|\\mathbf{A} - \\mathbf{B}| = \\sqrt{A^2 + B^2 - 2AB\\cos\\theta}$. Comparing the two: $|\\mathbf{A} + \\mathbf{B}| = |\\mathbf{A} - \\mathbf{B}|$ exactly when $\\cos\\theta = 0$, i.e. ==the vectors are perpendicular==.",
+     "concepts": [
+      "law-of-cosines"
+     ]
+    },
+    {
+     "id": "lc-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.3** A motorboat heads north at 25 km/h; the water current is 10 km/h towards $60^\\circ$ east of south. Find the resultant velocity of the boat.",
+     "steps": [
+      "Angle between the boat's velocity (north) and the current (60° east of south) is $180^\\circ - 60^\\circ = 120^\\circ$.",
+      "Law of cosines: $R = \\sqrt{25^2 + 10^2 + 2(25)(10)\\cos 120^\\circ} = \\sqrt{625 + 100 - 250} = \\sqrt{475} \\approx 21.8$ km/h.",
+      "Law of sines for the direction: $\\sin\\phi = \\dfrac{v_c}{R}\\sin 120^\\circ = \\dfrac{10 \\times 0.866}{21.8} \\approx 0.397$, so $\\phi \\approx 23.4^\\circ$.",
+      "The boat moves at about **22 km/h, 23.4° east of north**. Check by components: north $25 - 10\\cos 60^\\circ = 20$, east $10\\sin 60^\\circ = 8.66$, $\\tan\\phi = 8.66/20$ gives the same angle."
+     ],
+     "concepts": [
+      "law-of-sines"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-11",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-11",
+     "tool": "vector_diagram",
+     "params": {
+      "points": [
+       {
+        "id": "o",
+        "at": [
+         0,
+         0
+        ],
+        "label": "",
+        "pos": "ne"
+       }
+      ],
+      "compass": {
+       "at": [
+        0,
+        0
+       ],
+       "len": 3.4
+      },
+      "vectors": [
+       {
+        "from": "o",
+        "to": [
+         0,
+         2.5
+        ],
+        "label": "v_b",
+        "side": "l",
+        "step": 1
+       },
+       {
+        "from": "o",
+        "to": [
+         0.866,
+         -0.5
+        ],
+        "label": "v_c",
+        "side": "r",
+        "at": 0.8,
+        "step": 2
+       },
+       {
+        "from": "o",
+        "to": [
+         0.866,
+         2.0
+        ],
+        "label": "R",
+        "side": "r",
+        "color": "v",
+        "at": 0.85,
+        "step": 4
+       }
+      ],
+      "lines": [
+       {
+        "from": [
+         0,
+         2.5
+        ],
+        "to": [
+         0.866,
+         2.0
+        ],
+        "step": 3
+       },
+       {
+        "from": [
+         0.866,
+         -0.5
+        ],
+        "to": [
+         0.866,
+         2.0
+        ],
+        "step": 3
+       }
+      ],
+      "arcs": [
+       {
+        "at": "o",
+        "from": 66.6,
+        "to": 90,
+        "r": 34,
+        "label": "φ",
+        "step": 4
+       },
+       {
+        "at": "o",
+        "from": -30,
+        "to": 90,
+        "r": 22,
+        "label": "",
+        "step": 2
+       },
+       {
+        "at": "o",
+        "from": -90,
+        "to": -30,
+        "r": 30,
+        "label": "60°",
+        "step": 2
+       }
+      ],
+      "texts": [
+       {
+        "at": [
+         0.35,
+         0.25
+        ],
+        "text": "θ",
+        "step": 2
+       }
+      ],
+      "steps": [
+       "The boat heads north: v_b = 25 km/h",
+       "The current: 10 km/h, 60° east of south (θ = 120° from v_b)",
+       "Complete the parallelogram",
+       "R ≈ 22 km/h, at φ ≈ 23.4° east of north"
+      ]
+     },
+     "caption": "The boat's velocity $\\mathbf{v_b}$ (north) and the current $\\mathbf{v_c}$ (60° east of south) add to $\\mathbf{R}$, about 21.8 km/h at 23.4° east of north.",
+     "concepts": [
+      "law-of-sines"
+     ]
+    },
+    {
+     "id": "lc-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "In $R^2 = A^2 + B^2 + 2AB\\cos\\theta$, $\\theta$ is the angle between the vectors **with their tails together**. In the motorboat problem it is $120^\\circ$, not $60^\\circ$; using $60^\\circ$ gives 31.2 km/h, which is wrong.",
+     "quick": "Use the tail-to-tail angle in the law of cosines.",
+     "concepts": [
+      "law-of-cosines"
+     ]
+    },
+    {
+     "id": "lc-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Two vectors of equal magnitude $A$ have a resultant of magnitude $A$. Find the angle between them.",
+     "average": "Using the formula, $\\theta = 120^\\circ$.",
+     "topper": "$A^2 = A^2 + A^2 + 2A^2\\cos\\theta$ gives $\\cos\\theta = -\\tfrac{1}{2}$, so $\\theta = 120^\\circ$. Check: for equal vectors $R = 2A\\cos(\\theta/2) = 2A\\cos 60^\\circ = A$.",
+     "why": "The topper shows the substitution and checks with the equal-vector shortcut $R = 2A\\cos(\\theta/2)$.",
+     "concepts": [
+      "resultant-range"
+     ]
+    },
+    {
+     "id": "lc-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "lc-chk-q1",
+       "q": "Forces of 8 N and 15 N give a resultant of 17 N. The angle between them is:",
+       "options": [
+        "0°",
+        "60°",
+        "90°",
+        "120°"
+       ],
+       "answer": 2,
+       "why": "$17^2 = 289 = 64 + 225$: Pythagoras holds, so $\\cos\\theta = 0$."
+      },
+      {
+       "id": "lc-chk-q2",
+       "q": "Two forces of 10 N and 6 N act on a body in unknown directions. The resultant could be:",
+       "options": [
+        "3 N",
+        "15 N",
+        "17 N",
+        "2 N"
+       ],
+       "answer": 1,
+       "why": "Only values from 4 N to 16 N are possible."
+      },
+      {
+       "id": "lc-chk-q3",
+       "q": "If $|\\mathbf{A} + \\mathbf{B}| = |\\mathbf{A} - \\mathbf{B}|$, the angle between $\\mathbf{A}$ and $\\mathbf{B}$ is:",
+       "options": [
+        "90°",
+        "45°",
+        "0°",
+        "180°"
+       ],
+       "answer": 0,
+       "why": "Equal squares need $2AB\\cos\\theta = -2AB\\cos\\theta$, so $\\cos\\theta = 0$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the resultant of two vectors can never exceed the sum of their magnitudes.",
+      "key_points": [
+       "$R^2 = A^2 + B^2 + 2AB\\cos\\theta$ and $\\cos\\theta \\le 1$",
+       "So $R^2 \\le A^2 + B^2 + 2AB = (A + B)^2$, i.e. $R \\le A + B$",
+       "Equality holds only when $\\theta = 0$, the vectors pointing the same way",
+       "Geometrically: one side of a triangle is shorter than the other two together"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Add vectors axis by axis: $R_x = A_x + B_x$, $R_y = A_y + B_y$ ($R_z$ in 3D).",
+  "Then $R = \\sqrt{R_x^2 + R_y^2}$ and $\\tan\\theta = R_y/R_x$.",
+  "Law of cosines: $R^2 = A^2 + B^2 + 2AB\\cos\\theta$ ($\\theta$ tail to tail).",
+  "Direction: $\\tan\\alpha = B\\sin\\theta/(A + B\\cos\\theta)$; law of sines $R/\\sin\\theta = A/\\sin\\beta = B/\\sin\\alpha$.",
+  "$|A - B| \\le R \\le A + B$; perpendicular: $R = \\sqrt{A^2 + B^2}$.",
+  "$|\\mathbf{A} + \\mathbf{B}| = |\\mathbf{A} - \\mathbf{B}|$ only when the vectors are perpendicular."
+ ]
+}

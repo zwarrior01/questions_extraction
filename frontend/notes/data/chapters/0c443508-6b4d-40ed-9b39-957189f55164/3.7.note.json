@@ -1,0 +1,720 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "0c443508-3.7",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section 3.7",
+ "chapter": {
+  "id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "number": 3,
+  "name": "Motion in a Plane",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "e4d825f7-920b-4654-8cae-a6190f8be6f4",
+  "number": "3.7",
+  "name": "Motion in a plane"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "position": {
+   "label": "Position vector",
+   "block": "mp-fx1",
+   "tip": "r = x î + y ĵ."
+  },
+  "displacement-2d": {
+   "label": "Displacement in a plane",
+   "block": "mp-d1",
+   "tip": "Δr = r′ − r = Δx î + Δy ĵ."
+  },
+  "average-velocity": {
+   "label": "Average velocity",
+   "block": "ve-d1",
+   "tip": "Δr/Δt, along Δr; average speed ≥ |average velocity|."
+  },
+  "velocity-tangent": {
+   "label": "Velocity",
+   "block": "ve-d2",
+   "tip": "dr/dt, tangent to the path."
+  },
+  "velocity-components": {
+   "label": "Velocity components",
+   "block": "ve-der",
+   "tip": "vx = dx/dt, vy = dy/dt; v = √(vx² + vy²)."
+  },
+  "velocity-addition": {
+   "label": "Adding velocities",
+   "block": "ve-p2",
+   "tip": "Resultant v1 + v2; relative velocity v12 = v1 − v2."
+  },
+  "average-acceleration": {
+   "label": "Average acceleration",
+   "block": "ac-d1",
+   "tip": "Δv/Δt, along Δv."
+  },
+  "acceleration": {
+   "label": "Acceleration",
+   "block": "ac-d2",
+   "tip": "dv/dt; any angle with v in a plane."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "position-displacement",
+   "id": "16d649ab-22cf-4b95-a13f-d31e5140bbd1",
+   "name": "Position vector and displacement",
+   "blocks": [
+    {
+     "id": "mp-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Now the vector tools describe motion. Fix an origin O and $x$-, $y$-axes. A particle at the point $(x, y)$ has the **position vector**",
+     "concepts": [
+      "position"
+     ]
+    },
+    {
+     "id": "mp-fx1",
+     "type": "formula",
+     "level": "core",
+     "name": "Position vector in a plane",
+     "latex": "\\mathbf{r} = x\\hat{i} + y\\hat{j}",
+     "where": [
+      [
+       "x, y",
+       "the coordinates of the particle = the components of r"
+      ]
+     ],
+     "quick": "$\\mathbf{r} = x\\hat{i} + y\\hat{j}$: the components of $\\mathbf{r}$ are the coordinates.",
+     "concepts": [
+      "position"
+     ]
+    },
+    {
+     "id": "mp-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Displacement in a plane",
+     "text": "If the particle moves from P (position $\\mathbf{r}$, time $t$) to P′ (position $\\mathbf{r'}$, time $t'$), its displacement is $\\Delta\\mathbf{r} = \\mathbf{r'} - \\mathbf{r}$, directed **from P to P′**. In components each coordinate simply changes: $\\Delta\\mathbf{r} = \\Delta x\\,\\hat{i} + \\Delta y\\,\\hat{j}$ with $\\Delta x = x' - x$, $\\Delta y = y' - y$.",
+     "latex": "\\Delta\\mathbf{r} = \\mathbf{r'} - \\mathbf{r} = \\Delta x\\,\\hat{i} + \\Delta y\\,\\hat{j}",
+     "quick": "$\\Delta\\mathbf{r} = \\mathbf{r'} - \\mathbf{r} = \\Delta x\\,\\hat{i} + \\Delta y\\,\\hat{j}$ (Eqs. 3.25, 3.26).",
+     "concepts": [
+      "displacement-2d"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-12",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-12",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "axes": {
+          "at": [
+           0,
+           0
+          ],
+          "x": 3.4,
+          "y": 3.8,
+          "origin": "O"
+         },
+         "points": [
+          {
+           "id": "P",
+           "at": [
+            2,
+            3
+           ],
+           "label": "P",
+           "pos": "ne"
+          }
+         ],
+         "vectors": [
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": "P",
+           "label": "r",
+           "side": "r",
+           "color": "v",
+           "step": 1
+          }
+         ],
+         "lines": [
+          {
+           "from": "P",
+           "to": [
+            2,
+            0
+           ],
+           "step": 2
+          },
+          {
+           "from": "P",
+           "to": [
+            0,
+            3
+           ],
+           "step": 2
+          }
+         ],
+         "texts": [
+          {
+           "at": [
+            1.0,
+            -0.35
+           ],
+           "text": "x î",
+           "anchor": "middle",
+           "step": 2
+          },
+          {
+           "at": [
+            -0.15,
+            1.6
+           ],
+           "text": "y ĵ",
+           "anchor": "end",
+           "step": 2
+          }
+         ],
+         "steps": [
+          "Position vector r = OP",
+          "Its components along the axes: r = x î + y ĵ"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "displacement",
+         "dt": 0.32
+        }
+       }
+      ]
+     },
+     "caption": "(a) The position vector $\\mathbf{r} = x\\hat{i} + y\\hat{j}$. (b) The displacement $\\Delta\\mathbf{r}$ from P to P′ along the chord, and the average velocity, which points the same way.",
+     "concepts": [
+      "displacement-2d"
+     ]
+    },
+    {
+     "id": "mp-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "A particle is at $(2\\text{ m}, 3\\text{ m})$ at $t = 0$ and at $(13\\text{ m}, 14\\text{ m})$ at $t = 5$ s. Find its displacement and average velocity over these 5 s.",
+     "steps": [
+      "$\\Delta\\mathbf{r} = (13 - 2)\\hat{i} + (14 - 3)\\hat{j} = 11\\hat{i} + 11\\hat{j}$ m.",
+      "$\\bar{\\mathbf{v}} = \\dfrac{\\Delta\\mathbf{r}}{\\Delta t} = \\dfrac{11\\hat{i} + 11\\hat{j}}{5} = 2.2\\hat{i} + 2.2\\hat{j}$ m/s, at $45^\\circ$ to the $x$-axis.",
+      "Only the end positions matter: where the particle was at $t = 2$ s does not change the answer."
+     ],
+     "concepts": [
+      "displacement-2d"
+     ]
+    },
+    {
+     "id": "mp-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "mp-chk-q1",
+       "q": "A particle moves from $(1, 2)$ m to $(4, 6)$ m. The magnitude of its displacement is:",
+       "options": [
+        "5 m",
+        "7 m",
+        "3 m",
+        "13 m"
+       ],
+       "answer": 0,
+       "why": "$\\Delta\\mathbf{r} = 3\\hat{i} + 4\\hat{j}$, magnitude $\\sqrt{9 + 16} = 5$ m."
+      },
+      {
+       "id": "mp-chk-q2",
+       "q": "Starting at the origin, a particle moves in a straight line to $(\\sqrt{3}, 3)$. The angle its path makes with the x-axis is:",
+       "options": [
+        "30°",
+        "45°",
+        "90°",
+        "60°"
+       ],
+       "answer": 3,
+       "why": "$\\tan\\theta = 3/\\sqrt{3} = \\sqrt{3}$, so $\\theta = 60^\\circ$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "velocity",
+   "id": "9b7f5de4-5a23-4fec-b677-4cfb6cdfb603",
+   "name": "Velocity",
+   "blocks": [
+    {
+     "id": "ve-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Average velocity",
+     "text": "The displacement divided by the time taken: $\\bar{\\mathbf{v}} = \\dfrac{\\Delta\\mathbf{r}}{\\Delta t} = \\dfrac{\\Delta x}{\\Delta t}\\hat{i} + \\dfrac{\\Delta y}{\\Delta t}\\hat{j}$. It is a vector **in the {{phy11-03-fig-3-13-a.direction|direction}} of** $\\Delta\\mathbf{r}$.",
+     "latex": "\\bar{\\mathbf{v}} = \\frac{\\Delta\\mathbf{r}}{\\Delta t}",
+     "quick": "$\\bar{\\mathbf{v}} = \\Delta\\mathbf{r}/\\Delta t$, along $\\Delta\\mathbf{r}$.",
+     "concepts": [
+      "average-velocity"
+     ]
+    },
+    {
+     "id": "ve-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Velocity (instantaneous)",
+     "text": "The limit of the average velocity as the time interval shrinks to zero: $\\mathbf{v} = \\lim_{\\Delta t \\to 0}\\dfrac{\\Delta\\mathbf{r}}{\\Delta t} = \\dfrac{d\\mathbf{r}}{dt}$.",
+     "latex": "\\mathbf{v} = \\lim_{\\Delta t \\to 0}\\frac{\\Delta\\mathbf{r}}{\\Delta t} = \\frac{d\\mathbf{r}}{dt}",
+     "quick": "$\\mathbf{v} = d\\mathbf{r}/dt$; it is **tangent to the path**, in the direction of motion.",
+     "concepts": [
+      "velocity-tangent"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-13",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-13",
+     "tool": "panels",
+     "params": {
+      "columns": 4,
+      "panels": [
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "velocity",
+         "dt": 0.48,
+         "index": 1
+        }
+       },
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "velocity",
+         "dt": 0.3,
+         "index": 2
+        }
+       },
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "velocity",
+         "dt": 0.14,
+         "index": 3
+        }
+       },
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "velocity",
+         "dt": 0
+        }
+       }
+      ]
+     },
+     "caption": "As $\\Delta t$ shrinks from (a) to (c), $\\Delta\\mathbf{r}$ shrinks and turns; in the limit (d) it lies along the tangent. Press Play to watch P′ slide towards P.",
+     "concepts": [
+      "velocity-tangent"
+     ]
+    },
+    {
+     "id": "ve-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Why the tangent? $\\Delta\\mathbf{r}$ is a **chord** of the {{phy11-03-fig-3-13-a.path|path}} from P to P′. As P′ moves closer to P the chord turns, and in the limit it lines up with the **tangent at P**. The velocity therefore always points ==along the tangent to the {{phy11-03-fig-3-13-b.path|path}}, in the {{phy11-03-fig-3-13-a.direction|direction}} of motion==.",
+     "concepts": [
+      "velocity-tangent"
+     ]
+    },
+    {
+     "id": "ve-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Velocity in components",
+     "given": "$\\mathbf{r} = x\\hat{i} + y\\hat{j}$ with $x(t)$ and $y(t)$ known",
+     "steps": [
+      {
+       "latex": "\\mathbf{v} = \\lim_{\\Delta t \\to 0}\\left(\\frac{\\Delta x}{\\Delta t}\\hat{i} + \\frac{\\Delta y}{\\Delta t}\\hat{j}\\right)",
+       "why": "average velocity in components, then the limit"
+      },
+      {
+       "latex": "\\mathbf{v} = \\hat{i}\\frac{dx}{dt} + \\hat{j}\\frac{dy}{dt}",
+       "why": "$\\hat{i}$ and $\\hat{j}$ are constant, so the limit acts on each component"
+      }
+     ],
+     "result": "\\mathbf{v} = v_x\\hat{i} + v_y\\hat{j},\\quad v_x = \\frac{dx}{dt},\\; v_y = \\frac{dy}{dt}",
+     "quick": "$v_x = dx/dt$, $v_y = dy/dt$; $v = \\sqrt{v_x^2 + v_y^2}$, $\\tan\\theta = v_y/v_x$.",
+     "concepts": [
+      "velocity-components"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-14",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-14",
+     "tool": "path_limit",
+     "params": {
+      "mode": "components"
+     },
+     "caption": "The velocity $\\mathbf{v}$ at a point and its components: $v_x = v\\cos\\theta$, $v_y = v\\sin\\theta$.",
+     "concepts": [
+      "velocity-components"
+     ]
+    },
+    {
+     "id": "ve-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Speed and direction of motion",
+     "latex": "v = \\sqrt{v_x^2 + v_y^2},\\qquad \\tan\\theta = \\frac{v_y}{v_x}",
+     "where": [
+      [
+       "v",
+       "speed, the magnitude of the velocity"
+      ],
+      [
+       "\\theta",
+       "direction of motion, measured from the x-axis"
+      ]
+     ],
+     "quick": "$v = \\sqrt{v_x^2 + v_y^2}$; $\\theta = \\tan^{-1}(v_y/v_x)$ with the $x$-axis.",
+     "concepts": [
+      "velocity-components"
+     ]
+    },
+    {
+     "id": "ve-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "",
+      "Average speed",
+      "Magnitude of average velocity"
+     ],
+     "rows": [
+      [
+       "Definition",
+       "total {{phy11-03-fig-3-13-a.path|path}} length ÷ time",
+       "|displacement| ÷ time"
+      ],
+      [
+       "Depends on",
+       "the whole {{phy11-03-fig-3-13-b.path|path}}",
+       "only the end points"
+      ],
+      [
+       "After one full lap",
+       "not zero",
+       "zero"
+      ],
+      [
+       "Relation",
+       "always $\\ge$ the other",
+       "always $\\le$ the other"
+      ]
+     ],
+     "title": "Average speed is not the size of average velocity",
+     "quick": "Average speed $\\ge |\\bar{\\mathbf{v}}|$; equal only for straight-line motion without reversal.",
+     "concepts": [
+      "average-velocity"
+     ]
+    },
+    {
+     "id": "ve-p2",
+     "type": "para",
+     "level": "core",
+     "text": "**Velocities add as vectors.** A body given two velocities at once, $\\mathbf{v_1}$ and $\\mathbf{v_2}$ (rain falling while the wind blows), moves with $\\mathbf{v} = \\mathbf{v_1} + \\mathbf{v_2}$. Do not confuse this with the **velocity of object 1 relative to object 2**, $\\mathbf{v_{12}} = \\mathbf{v_1} - \\mathbf{v_2}$: how object 1 appears to move as seen from object 2 (both velocities measured in the same frame).",
+     "concepts": [
+      "velocity-addition"
+     ]
+    },
+    {
+     "id": "ve-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "A car makes one lap of a circular track of radius 100 m in 62.8 s at constant speed. Find the average speed and the average velocity for the lap.",
+     "steps": [
+      "Path length $= 2\\pi R = 2 \\times 3.14 \\times 100 = 628$ m, so average speed $= 628/62.8 = 10$ m/s.",
+      "After one lap the car is back at the start: displacement zero, so the **average velocity is zero**."
+     ],
+     "concepts": [
+      "average-velocity"
+     ]
+    },
+    {
+     "id": "ve-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Speeds are often given in km/h. Convert before mixing with metres and seconds: 1 km/h $= \\tfrac{1000}{3600}$ m/s $= \\tfrac{5}{18}$ m/s, so 36 km/h = 10 m/s and 54 km/h = 15 m/s (multiply by $\\tfrac{5}{18}$; the other way, by $\\tfrac{18}{5}$)."
+    },
+    {
+     "id": "ve-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Constant speed does **not** mean constant velocity. On a curved {{phy11-03-fig-3-13-a.path|path}} the {{phy11-03-fig-3-13-a.direction|direction}} of $\\mathbf{v}$ changes, so the velocity changes even if its magnitude does not.",
+     "quick": "Curved path at constant speed: velocity still changes.",
+     "concepts": [
+      "velocity-tangent"
+     ]
+    },
+    {
+     "id": "ve-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ve-chk-q1",
+       "q": "The velocity of a particle at any point of its path is:",
+       "options": [
+        "along the radius of curvature",
+        "perpendicular to the path",
+        "along the tangent to the path, in the direction of motion",
+        "along the displacement from the start"
+       ],
+       "answer": 2,
+       "why": "$\\Delta\\mathbf{r}$ turns into the tangent as $\\Delta t \\to 0$."
+      },
+      {
+       "id": "ve-chk-q2",
+       "q": "$x = 3t$ and $y = 4t$ (metres, seconds). The speed of the particle is:",
+       "options": [
+        "3 m/s",
+        "5 m/s",
+        "4 m/s",
+        "7 m/s"
+       ],
+       "answer": 1,
+       "why": "$v_x = 3$, $v_y = 4$, so $v = \\sqrt{9 + 16} = 5$ m/s."
+      },
+      {
+       "id": "ve-chk-q3",
+       "q": "For one complete lap of a circular track, which is zero?",
+       "options": [
+        "average speed",
+        "average velocity",
+        "distance travelled",
+        "both average speed and average velocity"
+       ],
+       "answer": 1,
+       "why": "The displacement over a full lap is zero; the distance is not."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the velocity at a point is along the tangent to the path.",
+      "key_points": [
+       "Average velocity is along the displacement $\\Delta\\mathbf{r}$, a chord of the path from P to P′",
+       "As $\\Delta t \\to 0$, P′ approaches P and the chord turns",
+       "In the limit the chord lies along the tangent at P",
+       "So the instantaneous velocity is tangent to the path, in the direction of motion"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "acceleration",
+   "id": "a52c38fb-f6f7-4148-af7b-fc133bf8e27c",
+   "name": "Acceleration",
+   "blocks": [
+    {
+     "id": "ac-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Average acceleration",
+     "text": "The change in velocity divided by the time taken: $\\bar{\\mathbf{a}} = \\dfrac{\\Delta\\mathbf{v}}{\\Delta t}$, in the {{phy11-03-fig-3-15-a.direction|direction}} of $\\Delta\\mathbf{v} = \\mathbf{v'} - \\mathbf{v}$ (found by the {{phy11-03-fig-3-15-a.triangle|triangle}} law). In components: $\\bar{\\mathbf{a}} = \\dfrac{\\Delta v_x}{\\Delta t}\\hat{i} + \\dfrac{\\Delta v_y}{\\Delta t}\\hat{j}$.",
+     "latex": "\\bar{\\mathbf{a}} = \\frac{\\Delta\\mathbf{v}}{\\Delta t}",
+     "quick": "$\\bar{\\mathbf{a}} = \\Delta\\mathbf{v}/\\Delta t$, along $\\Delta\\mathbf{v}$.",
+     "concepts": [
+      "average-acceleration"
+     ]
+    },
+    {
+     "id": "ac-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Acceleration (instantaneous)",
+     "text": "$\\mathbf{a} = \\lim_{\\Delta t \\to 0}\\dfrac{\\Delta\\mathbf{v}}{\\Delta t} = \\dfrac{d\\mathbf{v}}{dt} = a_x\\hat{i} + a_y\\hat{j}$ with $a_x = \\dfrac{dv_x}{dt}$, $a_y = \\dfrac{dv_y}{dt}$.",
+     "latex": "\\mathbf{a} = \\frac{d\\mathbf{v}}{dt},\\quad a_x = \\frac{dv_x}{dt},\\; a_y = \\frac{dv_y}{dt}",
+     "quick": "$\\mathbf{a} = d\\mathbf{v}/dt$; $a_x = dv_x/dt$, $a_y = dv_y/dt$.",
+     "concepts": [
+      "acceleration"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-15",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-15",
+     "tool": "panels",
+     "params": {
+      "columns": 4,
+      "panels": [
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "acceleration",
+         "dt": 0.42,
+         "index": 1
+        }
+       },
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "acceleration",
+         "dt": 0.28,
+         "index": 2
+        }
+       },
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "acceleration",
+         "dt": 0.14,
+         "index": 3
+        }
+       },
+       {
+        "tool": "path_limit",
+        "params": {
+         "mode": "acceleration",
+         "dt": 0
+        }
+       }
+      ]
+     },
+     "caption": "Average acceleration lies along $\\Delta\\mathbf{v} = \\mathbf{v'} - \\mathbf{v}$; as $\\Delta t$ shrinks, $\\Delta\\mathbf{v}$ turns, and in the limit (d) it gives the direction of the acceleration.",
+     "concepts": [
+      "acceleration"
+     ]
+    },
+    {
+     "id": "ac-p1",
+     "type": "para",
+     "level": "core",
+     "text": "**A key difference from one dimension.** Along a line, velocity and acceleration are always on the same line (same or opposite {{phy11-03-fig-3-15-a.direction|direction}}). In a plane, $\\mathbf{v}$ and $\\mathbf{a}$ can make **any angle from $0^\\circ$ to $180^\\circ$**: in a projectile the angle changes continuously; in uniform circular motion it is always $90^\\circ$.",
+     "concepts": [
+      "acceleration"
+     ]
+    },
+    {
+     "id": "ac-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**Speed changes, {{phy11-03-fig-3-15-a.direction|direction}} fixed** (car speeding up on a straight road): **a** along or against **v**.",
+      "**{{phy11-03-fig-3-15-b.direction|Direction}} changes, speed fixed** (uniform circular motion): **a** perpendicular to **v**.",
+      "**Both change** (a thrown ball): **a** at some other angle to **v**."
+     ],
+     "title": "Three ways a velocity can change, and all three are acceleration",
+     "quick": "Change in speed OR direction OR both = acceleration.",
+     "concepts": [
+      "acceleration"
+     ]
+    },
+    {
+     "id": "ac-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.4** $\\mathbf{r} = 3.0t\\,\\hat{i} + 2.0t^2\\,\\hat{j} + 5.0\\,\\hat{k}$ m ($t$ in s). (a) Find $\\mathbf{v}(t)$ and $\\mathbf{a}(t)$. (b) Find the magnitude and direction of $\\mathbf{v}$ at $t = 1.0$ s.",
+     "steps": [
+      "$\\mathbf{v} = \\dfrac{d\\mathbf{r}}{dt} = 3.0\\,\\hat{i} + 4.0t\\,\\hat{j}$ m/s (the constant $5.0\\hat{k}$ has zero derivative).",
+      "$\\mathbf{a} = \\dfrac{d\\mathbf{v}}{dt} = 4.0\\,\\hat{j}$ m/s$^2$: magnitude 4.0 m/s$^2$ along $+y$, constant.",
+      "At $t = 1.0$ s: $\\mathbf{v} = 3.0\\,\\hat{i} + 4.0\\,\\hat{j}$, so $v = \\sqrt{3^2 + 4^2} = 5.0$ m/s.",
+      "Direction: $\\theta = \\tan^{-1}(4/3) \\approx 53^\\circ$ with the $x$-axis."
+     ],
+     "concepts": [
+      "acceleration"
+     ]
+    },
+    {
+     "id": "ac-ex2",
+     "type": "example",
+     "level": "core",
+     "problem": "A body moving east at 30 m/s is moving north at 40 m/s after 10 s. Find its average acceleration.",
+     "steps": [
+      "Take east as $\\hat{i}$, north as $\\hat{j}$: $\\mathbf{v} = 30\\hat{i}$, $\\mathbf{v'} = 40\\hat{j}$.",
+      "$\\Delta\\mathbf{v} = \\mathbf{v'} - \\mathbf{v} = -30\\hat{i} + 40\\hat{j}$, magnitude $\\sqrt{900 + 1600} = 50$ m/s.",
+      "$|\\bar{\\mathbf{a}}| = 50/10 = 5$ m/s$^2$, pointing north-west (between west and north). Note: subtracting the **speeds** (40 − 30) would wrongly give 1 m/s$^2$."
+     ],
+     "concepts": [
+      "average-acceleration"
+     ]
+    },
+    {
+     "id": "ac-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "At the top of a thrown ball's {{phy11-03-fig-3-15-a.path|path}} its velocity is horizontal (or zero, if thrown straight up), but its acceleration is still $g$ downward. Zero velocity does not mean zero acceleration.",
+     "quick": "v = 0 at an instant does not mean a = 0.",
+     "concepts": [
+      "acceleration"
+     ]
+    },
+    {
+     "id": "ac-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ac-chk-q1",
+       "q": "$x = 5t - 2t^2$, $y = 10t$ (m, s). The acceleration at $t = 2$ s is:",
+       "options": [
+        "$-4$ m/s$^2$ along x",
+        "0",
+        "$5$ m/s$^2$",
+        "$-8$ m/s$^2$ along x"
+       ],
+       "answer": 0,
+       "why": "$a_x = d^2x/dt^2 = -4$; $a_y = 0$. The acceleration is constant."
+      },
+      {
+       "id": "ac-chk-q2",
+       "q": "In motion in a plane, the angle between velocity and acceleration:",
+       "options": [
+        "is always 0°",
+        "is always 90°",
+        "is always 180°",
+        "can be anything from 0° to 180°"
+       ],
+       "answer": 3,
+       "why": "Unlike one dimension, v and a need not lie on one line."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$\\mathbf{r} = x\\hat{i} + y\\hat{j}$; $\\Delta\\mathbf{r} = \\mathbf{r'} - \\mathbf{r} = \\Delta x\\,\\hat{i} + \\Delta y\\,\\hat{j}$.",
+  "Average velocity $\\Delta\\mathbf{r}/\\Delta t$ is along $\\Delta\\mathbf{r}$; average speed $\\ge$ its magnitude.",
+  "Velocity $\\mathbf{v} = d\\mathbf{r}/dt$ is tangent to the path; $v_x = dx/dt$, $v_y = dy/dt$.",
+  "$v = \\sqrt{v_x^2 + v_y^2}$, $\\tan\\theta = v_y/v_x$.",
+  "Acceleration $\\mathbf{a} = d\\mathbf{v}/dt$; average acceleration is along $\\Delta\\mathbf{v}$ (subtract vectors, not speeds).",
+  "In a plane, $\\mathbf{v}$ and $\\mathbf{a}$ can be at any angle from $0^\\circ$ to $180^\\circ$.",
+  "Relative velocity of 1 with respect to 2: $\\mathbf{v_{12}} = \\mathbf{v_1} - \\mathbf{v_2}$."
+ ]
+}
