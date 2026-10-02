@@ -1301,6 +1301,42 @@
     }
     const LABEL_AT = { n: [0, -12, 'middle'], ne: [8, -8, 'start'], e: [10, 7, 'start'], se: [8, 22, 'start'], s: [0, 26, 'middle'], sw: [-8, 22, 'end'], w: [-10, 7, 'end'], nw: [-8, -8, 'end'] };
     const AREA_FILL = c => (!c || c === 'gray' ? 'var(--fig-cliff, rgba(150,150,160,.35))' : cvar(c));
+    /* ---- scenes: the situation behind a motion graph (a car on a road, a falling ball, people walking) ---- */
+    // position of a scene object at time t: a formula in t, or points [[t, x], …] joined by straight lines (held at the ends)
+    function scenePos(o) {
+        if (Array.isArray(o.points) && o.points.length) {
+            const pts = o.points;
+            return t => {
+                if (t <= pts[0][0]) return pts[0][1];
+                for (let i = 0; i < pts.length - 1; i++) if (t <= pts[i + 1][0]) return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * (t - pts[i][0]) / ((pts[i + 1][0] - pts[i][0]) || 1);
+                return pts[pts.length - 1][1];
+            };
+        }
+        const f = compileFn(String(o.x != null ? o.x : 0));
+        return t => f(t);
+    }
+    // a small car (facing dir: +1 right, −1 left), ball or person standing at (x, y)
+    function glyph(kind, x, y, dir, col, op) {
+        const f = cvar(col || 'v'), o = op != null ? ` opacity="${op}"` : '', X = v => num(v, 1);
+        if (kind === 'ball') return `<circle cx="${X(x)}" cy="${X(y)}" r="7" style="fill:${f};stroke:var(--ink)" stroke-width="1.2"${o}/>`;
+        if (kind === 'person') return `<g${o} style="stroke:${f}" stroke-width="2.2" stroke-linecap="round"><circle cx="${X(x)}" cy="${X(y - 25)}" r="4.5" style="fill:${f}"/>`
+            + `<line x1="${X(x)}" y1="${X(y - 20)}" x2="${X(x)}" y2="${X(y - 9)}"/><line x1="${X(x)}" y1="${X(y - 9)}" x2="${X(x - 5)}" y2="${X(y)}"/><line x1="${X(x)}" y1="${X(y - 9)}" x2="${X(x + 5)}" y2="${X(y)}"/>`
+            + `<line x1="${X(x - 6)}" y1="${X(y - 16)}" x2="${X(x + 6)}" y2="${X(y - 14)}"/></g>`;
+        const d = dir < 0 ? -1 : 1;
+        return `<g${o}><rect x="${X(x - 14)}" y="${X(y - 13)}" width="28" height="9" rx="3" style="fill:${f};stroke:var(--ink)" stroke-width="1.1"/>`
+            + `<rect x="${X(d > 0 ? x - 9 : x - 3)}" y="${X(y - 19)}" width="12" height="7" rx="2" style="fill:${f};stroke:var(--ink)" stroke-width="1.1"/>`
+            + `<circle cx="${X(x - 8)}" cy="${X(y - 3)}" r="3.2" style="fill:var(--ink)"/><circle cx="${X(x + 8)}" cy="${X(y - 3)}" r="3.2" style="fill:var(--ink)"/></g>`;
+    }
+    // ghosts every `step` up to the time shown, then the object itself; returns svg
+    function sceneObject(o, pos, at, tShow, t0, step) {
+        let h = '';
+        for (let t = t0; t < tShow - 1e-6; t += step) { const [x, y, d] = at(t); h += glyph(o.kind, x, y, d, o.color, 0.25); }
+        const [x, y, d] = at(tShow);
+        return h + glyph(o.kind, x, y, d, o.color);
+    }
+    const SCENE = { type: 'object', desc: 'the situation behind the graph: {objects: [{kind car|ball|person, x (formula in t) | points [[t, x], …], label, color}], min, max (track range), '
+        + 'marks [{at, label}], vertical (a column beside the y axis, using the graph’s scale — for y–t), step (ghost every step of t, default 1), from, to (times)}' };
+
     reg('motion_plot', {
         title: 'Motion graph: x–t, v–t, a–t or speed–time, sketched or to scale',
         use_when: 'Any graph of motion along a line: position, velocity, speed or acceleration against time; slopes, areas under v–t, equal intervals to compare, graphs that cannot happen. Curves from a formula in t, through points (smoothed) or parametric.',
@@ -1317,6 +1353,8 @@
             title: { type: 'string', desc: 'heading above the graph, e.g. "Positive a"' },
             compact: { type: 'boolean', desc: 'a smaller drawing (300 wide) so its labels stay readable side by side in panels' },
             play_to: { type: 'number', min: 0, desc: 'makes the graph playable: Play draws the curves in time up to this t (the x axis is time)' },
+            scene: SCENE,
+            hints: { type: 'boolean', desc: 'false: leave the scene out (for questions — a moving car can give the answer away)' },
             at: { type: 'number', desc: 'time when played (set by Play): curves stop at t = at, with a dot and a time line' }
         },
         parts: 'the id of each curve, area and point',
@@ -1337,7 +1375,9 @@
             return e;
         },
         render(p, id, label) {
-            const c = !!p.compact, W = c ? 300 : 560, H = c ? 260 : 330, T = p.title ? 64 : 40, L = c ? 52 : 80, Rr = c ? 256 : 486;
+            const sc = p.hints !== false && p.scene && (p.scene.objects || []).length ? p.scene : null, lanes = sc && !sc.vertical ? sc.objects.length : 0, top0 = p.title ? 44 : 8;
+            const gapL = sc && sc.objects.some(o => o.kind === 'person') ? 40 : 30, stripH = lanes ? 34 + gapL * lanes : 0;
+            const c = !!p.compact, W = (c ? 300 : 560) + (sc && sc.vertical ? 48 : 0), H = (c ? 260 : 330) + stripH, T = (p.title ? 64 : 40) + stripH, L = c ? 52 : 80, Rr = c ? 256 : 486;
             const fr = frame({ id, L, R: Rr, T, B: H - 42, x0: p.x.min, x1: p.x.max, y0: p.y.min, y1: p.y.max,
                 xLabel: p.x.label || 't', yLabel: ' ', xTicks: p.x.ticks || [], yTicks: p.y.ticks || [] });
             const { X, Y } = fr, S = q => [X(q[0]), Y(q[1])], yl = p.y.label || 'x';
@@ -1400,6 +1440,28 @@
             if (p.at != null && p.at >= p.x.min && p.at <= p.x.max) mid += ln(X(p.at), Y(p.y.min), X(p.at), Y(p.y.max), 'amber', 1.2, '3 4');
             front += tx(ylLeft ? fr.ay - 10 : fr.ay + 10, T - 4, yl, { anchor: ylLeft ? 'end' : 'start', size: 21 });
             if (p.title) front += tx((L + Rr) / 2, 30, p.title, { anchor: 'middle', size: 23 });
+            if (sc) {
+                // the situation: ghosts every `step` show where the object was (closer together = slower)
+                const t0 = sc.from != null ? sc.from : p.x.min, t1 = sc.to != null ? sc.to : (p.play_to || p.x.max), tShow = p.at != null ? clamp(p.at, t0, t1) : t1, step = sc.step || 1;
+                let sh = '';
+                if (sc.vertical) {
+                    const cx = Rr + 44;
+                    sh += ln(cx, Y(p.y.max), cx, Y(p.y.min), 'pencil', 1, '2 4');
+                    sc.objects.forEach(o => { const f = scenePos(o); sh += sceneObject(o, f, t => [cx, Y(f(t)), 1], tShow, t0, step); });
+                } else {
+                    const mn = sc.min != null ? sc.min : 0, mx = sc.max != null ? sc.max : 1, PX = x => L + (x - mn) / ((mx - mn) || 1) * (Rr - L);
+                    sc.objects.forEach((o, i) => {
+                        const f = scenePos(o), ry = top0 + 34 + gapL * i;
+                        sh += `<rect x="${L - 10}" y="${ry}" width="${Rr - L + 20}" height="5" rx="2" style="fill:var(--fig-cliff, rgba(150,150,160,.45))"/>`;
+                        if (o.label) sh += tx(L - 14, ry + 2, o.label, { anchor: 'end', size: 15, color: o.color || 'v' });
+                        sh += sceneObject(o, f, t => { const x = f(t), v = f(t + 0.02) - f(t - 0.02); return [PX(x), ry, v < 0 ? -1 : 1]; }, tShow, t0, step);
+                    });
+                    const rb = top0 + 34 + gapL * (lanes - 1) + 5;
+                    (sc.marks || []).forEach(m => { sh += ln(PX(m.at), rb, PX(m.at), rb + 6, 'ink', 1.2) + tx(PX(m.at), rb + 20, m.label, { anchor: 'middle', size: 14 }); });
+                    sh += arr(id, Rr + 14, rb - 2, Rr + 38, rb - 2, 'pencil', 1.2) + tx(Rr + 26, rb + 12, '+x', { anchor: 'middle', size: 13, color: 'pencil' });
+                }
+                front += part(id, 'scene', sh);
+            }
             return figure(id, W, H, back + fr.body + mid + front, label, key(keyList));
         }
     });
@@ -1471,10 +1533,13 @@
             v_label: { type: 'string', desc: 'symbol for v₀ on the axis (default "v_0"; the book uses "u" in Fig 2.4)' },
             t_label: { type: 'string', desc: 'symbol for the end time (default "t"; "T" in Fig 2.4)' },
             letters: { type: 'boolean', desc: 'corner letters O, A, B, C, D (default true when a ≠ 0)' },
-            values: { type: 'boolean', desc: 'true: numbers on the axes instead of symbols' }
+            values: { type: 'boolean', desc: 'true: numbers on the axes instead of symbols' },
+            road: { type: 'boolean', desc: 'a car on a road above the graph; Play drives it while the area under the line fills in (area = distance)' },
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play)' }
         },
-        parts: 'rectangle, triangle, line, rise',
+        parts: 'rectangle, triangle, line, rise, road',
         example: { v0: 2, a: 1.2, t: 4 },
+        animate: { param: 'at', end: p => (p.road ? p.t : 0), label: 't' },
         // the ranges depend on each other so that v = v₀ + at never goes below zero (the graph stays above the time axis)
         controls(p) {
             const a = p.a || 0, t = p.t || 1;
@@ -1487,18 +1552,30 @@
             const rows = [['v = v₀ + at', fmt(v, 'm/s')], [a ? 'rectangle OACD = v₀t' : 'rectangle = height × base', fmt(p.v0 * p.t, 'm')]];
             if (a) rows.push([a > 0 ? 'plus triangle ABC = ½at²' : 'minus triangle ABC = ½|a|t²', fmt(tri, 'm')]);
             rows.push(['displacement x = v₀t + ½at²', fmt(p.v0 * p.t + (a > 0 ? tri : -tri), 'm'), 'good']);
+            if (p.at != null) { const tt = Math.min(p.at, p.t); rows.unshift(['now: area so far = distance driven', fmt(p.v0 * tt + a * tt * tt / 2, 'm'), 'note']); }
             return rows;
         },
         validate(p) { const e = checkParams(this.params, p); if (p.v0 + (p.a || 0) * p.t < -1e-9) e.push('v = v₀ + at must stay ≥ 0 up to t'); return e; },
         render(p, id, label) {
             const a = p.a || 0, v = p.v0 + a * p.t, vs = Math.max(0, v), top = Math.max(p.v0, vs, 1e-6);
             const letters = p.letters != null ? p.letters : a !== 0, vl = p.v_label || 'v_0', tl = p.t_label || 't';
-            const fr = frame({ id, L: 84, R: 470, T: 40, B: 286, x0: 0, x1: p.t * 1.32, y0: 0, y1: top * 1.28, xLabel: 't →', yLabel: 'v',
+            const rd = p.road ? 84 : 0;
+            const fr = frame({ id, L: 84, R: 470, T: 40 + rd, B: 286 + rd, x0: 0, x1: p.t * 1.32, y0: 0, y1: top * 1.28, xLabel: 't →', yLabel: 'v',
                 xTicks: [{ at: p.t, label: p.values ? fmt(p.t, 's') : tl }], yTicks: [{ at: p.v0, label: p.values ? fmt(p.v0, 'm/s') : vl }].concat(a ? [{ at: vs, label: p.values ? fmt(vs, 'm/s') : 'v' }] : []) });
             const { X, Y } = fr, O = [X(0), Y(0)], A = [X(0), Y(p.v0)], B = [X(p.t), Y(vs)], C = [X(p.t), Y(p.v0)], D = [X(p.t), Y(0)];
             // a > 0: area = rectangle OACD + triangle ABC; a < 0: rectangle OACD − triangle ABC (shaded red, taken away)
-            let body = part(id, 'rectangle', shade([O, A, C, D], AREA_FILL('gray')));
-            if (a) body += part(id, 'triangle', shade([A, B, C], a > 0 ? 'var(--fig-v)' : 'var(--fig-a)', a > 0 ? 0.55 : 0.3));
+            const playing = p.road && p.at != null, tt = playing ? clamp(p.at, 0, p.t) : p.t;
+            let body = part(id, 'rectangle', shade([O, A, C, D], AREA_FILL('gray'), playing ? 0.35 : 1));
+            if (a) body += part(id, 'triangle', shade([A, B, C], a > 0 ? 'var(--fig-v)' : 'var(--fig-a)', (a > 0 ? 0.55 : 0.3) * (playing ? 0.4 : 1)));
+            // played: the area up to now fills in green while the car drives the same distance
+            if (playing && tt > 0) body += shade([O, A, [X(tt), Y(p.v0 + a * tt)], [X(tt), Y(0)]], 'var(--green)', 0.45) + ln(X(tt), Y(0), X(tt), Y(p.v0 + a * tt), 'green', 1.6);
+            if (p.road) {
+                const xT = p.v0 * p.t + a * p.t * p.t / 2 || 1, PX = x => 84 + x / xT * (470 - 84), ry = 62, xs = t => p.v0 * t + a * t * t / 2;
+                let r = `<rect x="74" y="${ry}" width="406" height="5" rx="2" style="fill:var(--fig-cliff, rgba(150,150,160,.45))"/>`;
+                r += sceneObject({ kind: 'car', color: 'v' }, null, t => [PX(xs(t)), ry, 1], tt, 0, p.t / 8);
+                if (tt > 0) r += dim(id, PX(0), ry + 18, PX(xs(tt)), ry + 18, 'green') + tx((PX(0) + PX(xs(tt))) / 2, ry + 36, playing ? `distance so far = shaded area` : 'distance = area under the line', { anchor: 'middle', size: 15, color: 'green' });
+                body += part(id, 'road', r);
+            }
             body += fr.body;
             if (a < 0) body += ln(A[0], A[1], C[0], C[1], 'ink', 1.2, '5 4');
             if (a) body += ln(B[0], B[1], X(0), B[1], 'ink', 1.2, '5 4') + ln(C[0], C[1], X(p.t), Y(0), 'ink', 1.2, '5 4');
@@ -1512,7 +1589,7 @@
                 const L = (q, s, dx, dy, anchor) => tx(q[0] + dx, q[1] + dy, s, { size: 21, weight: 700, anchor });
                 body += L(O, 'O', -8, 24, 'end') + L(A, 'A', 6, -8) + L(B, 'B', 8, 4) + L(C, 'C', 8, a > 0 ? 18 : -6) + L(D, 'D', 8, -8);
             } else body += tx(fr.ay - 10, fr.ax + 24, '0', { anchor: 'end', size: 18 });
-            return figure(id, 560, 330, body, label, key([['rectangle', a ? 'rectangle OACD' : 'rectangle: area uT'], ['triangle', a < 0 ? 'triangle ABC, taken away' : 'triangle ABC'], ['line', a ? 'v = v₀ + at' : 'v = u (constant)'], ['rise', 'v − v₀ = at']]));
+            return figure(id, 560, 330 + rd, body, label, key([['road', 'the car: distance driven'], ['rectangle', a ? 'rectangle OACD' : 'rectangle: area uT'], ['triangle', a < 0 ? 'triangle ABC, taken away' : 'triangle ABC'], ['line', a ? 'v = v₀ + at' : 'v = u (constant)'], ['rise', 'v − v₀ = at']]));
         }
     });
 
@@ -2056,7 +2133,8 @@
     /* Vernier callipers (beyond the book's figures; Exercise 1.? mentions 20 divisions): full view + magnified scales */
     function vernierState(p) {
         const n = p.n || 10, lc = 1 / n, target = (p.reading != null ? p.reading : 0) * 10 + (p.zero_error || 0) * lc;   // mm on the main scale
-        const zeroPos = (p.zero_error || 0) * lc, P0 = p.at != null ? zeroPos + (target - zeroPos) * Math.min(1, p.at / 3) : target;
+        // played: the jaw slides from closed to the length; with no object (a zero-error check) it closes from 1.5 cm open
+        const zeroPos = (p.zero_error || 0) * lc, start = (p.reading || 0) > 0 ? zeroPos : zeroPos + 15, P0 = p.at != null ? start + (target - start) * Math.min(1, p.at / 3) : target;
         const P = Math.round(P0 * n) / n, msr = Math.floor(P + 1e-9), k = Math.round((P - msr) * n);
         // J: how far the jaws are open; the vernier scale sits at P = J + zero error (a zero error is an offset scale, the jaws still touch)
         return { n, lc, P, J: Math.max(0, P - zeroPos), msr: k === n ? msr + 1 : msr, vsc: k % n, target };
@@ -2133,7 +2211,8 @@
     function screwState(p) {
         const pitch = p.pitch || 1, n = p.n || 100, lc = pitch / n, zeroPos = (p.zero_error || 0) * lc;
         const target = (p.reading != null ? p.reading : 0) + zeroPos, end = screwEnd(p);
-        const P0 = p.at != null ? zeroPos + (target - zeroPos) * Math.min(1, p.at / end) : target;
+        // played: the thimble turns from closed to the reading; with no wire (a zero-error check) it closes from 2 mm open
+        const start = (p.reading || 0) > 0 ? zeroPos : zeroPos + 2, P0 = p.at != null ? start + (target - start) * Math.min(1, p.at / end) : target;
         const P = p.at != null ? P0 : Math.round(P0 / lc) * lc, turns = P / pitch, psr = Math.floor(turns + 1e-9) * pitch, c = (turns - Math.floor(turns + 1e-9)) * n;
         return { pitch, n, lc, P, gap: Math.max(0, P - zeroPos), psr, c, csr: Math.round(c) % n };
     }

@@ -230,6 +230,9 @@ def plain_math_fields(note: dict) -> list:
         # a formula's symbol list is drawn as maths by the page ($sym$), and slider names are never shown as text
         if "controls" in p or (len(p) >= 3 and p[-3] == "where" and p[-1] == 0):
             continue
+        # figure code, not text: a scene object's position formula x(t), a parametric curve's [x(s), y(s)]
+        if ("scene" in p and p[-1] == "x") or (len(p) >= 2 and p[-2] == "xy"):
+            continue
         t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
         if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
             t = re.sub(r"[A-Za-z]_\{?\w+\}?", " ", t)

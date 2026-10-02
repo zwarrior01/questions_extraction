@@ -70,44 +70,44 @@ FIGURES = [
                            ["0.1", "3.95", "4.05", "4.93039", "5.31441", "0.38402", "3.8402"],
                            ["0.01", "3.995", "4.005", "5.100824", "5.139224", "0.0384", "3.8400"]]}),
     fig("2.2", "2.3", "Position-time graphs for positive, negative and zero acceleration",
-        "Position-time graph for motion with (a) positive acceleration; (b) negative acceleration, and (c) zero acceleration.",
+        "Position-time graph for motion with (a) positive acceleration; (b) negative acceleration, and (c) zero acceleration. The car above each graph is the motion it shows; faint copies every 0.5 s are closer together where it is slower. Press Play.",
         "panels", {"columns": 3, "panels": [
-            panel(mp(("t →", 0, 4), ("x", 0, 4), curves=[{"id": "curve", "fn": "1.1+0.45*(t-2)^2", "from": 0.8, "to": 3.3}], origin="0", title="Positive a")),
-            panel(mp(("t →", 0, 4), ("x", 0, 4), curves=[{"id": "curve", "fn": "2.6-0.45*(t-2)^2", "from": 0.8, "to": 3.3}], origin="0", title="Negative a")),
-            panel(mp(("t →", 0, 4), ("x", 0, 4), curves=[{"id": "curve", "fn": "0.5+0.9*t", "from": 0.6, "to": 3.5}], origin="0", title="a = 0"))]}),
+            panel(mp(("t →", 0, 4), ("x", 0, 4), curves=[{"id": "curve", "fn": "1.1+0.45*(t-2)^2", "from": 0.8, "to": 3.3}], origin="0", title="Positive a", scene={"objects": [{"kind": "car", "x": "1.1+0.45*(t-2)^2"}], "min": 1.0, "max": 1.9, "from": 0.8, "to": 3.3, "step": 0.5}, play_to=3.3)),
+            panel(mp(("t →", 0, 4), ("x", 0, 4), curves=[{"id": "curve", "fn": "2.6-0.45*(t-2)^2", "from": 0.8, "to": 3.3}], origin="0", title="Negative a", scene={"objects": [{"kind": "car", "x": "2.6-0.45*(t-2)^2"}], "min": 1.8, "max": 2.7, "from": 0.8, "to": 3.3, "step": 0.5}, play_to=3.3)),
+            panel(mp(("t →", 0, 4), ("x", 0, 4), curves=[{"id": "curve", "fn": "0.5+0.9*t", "from": 0.6, "to": 3.5}], origin="0", title="a = 0", scene={"objects": [{"kind": "car", "x": "0.5+0.9*t"}], "min": 1.0, "max": 3.7, "from": 0.6, "to": 3.5, "step": 0.5}, play_to=3.5))]}),
     fig("2.3", "2.3", "Velocity-time graphs for motion with constant acceleration",
         "(a) Motion in positive direction with positive acceleration, (b) motion in positive direction with negative acceleration, "
         "(c) motion in negative direction with negative acceleration, (d) motion of an object with negative acceleration that changes "
-        "direction at time t₁. Between 0 and t₁ it moves in the positive x-direction; between t₁ and t₂ it moves in the opposite direction.",
+        "direction at time t₁. Between 0 and t₁ it moves in the positive x-direction; between t₁ and t₂ it moves in the opposite direction. The car above each graph drives that journey.",
         "panels", {"columns": 2, "panels": [
             panel(mp((" ", 0, 4.8, [tk(4, "t")]), (" ", 0, 4.6, [tk(1.2, "v_0"), tk(3.9, "v")]),
-                     curves=[line("line", [0, 1.2], [4, 3.9])], guides=guides(([0, 3.9], [4, 3.9]), ([4, 3.9], [4, 0])), origin="0")),
+                     curves=[line("line", [0, 1.2], [4, 3.9])], guides=guides(([0, 3.9], [4, 3.9]), ([4, 3.9], [4, 0])), origin="0", scene={"objects": [{"kind": "car", "x": "1.2*t+0.3375*t^2"}], "min": 0, "max": 10.6, "from": 0, "to": 4, "step": 0.5}, play_to=4)),
             panel(mp((" ", 0, 4.8, [tk(4, "t")]), (" ", 0, 4.6, [tk(3.9, "v_0"), tk(1.3, "v")]),
-                     curves=[line("line", [0, 3.9], [4, 1.3])], guides=guides(([0, 1.3], [4, 1.3]), ([4, 1.3], [4, 0])), origin="0")),
+                     curves=[line("line", [0, 3.9], [4, 1.3])], guides=guides(([0, 1.3], [4, 1.3]), ([4, 1.3], [4, 0])), origin="0", scene={"objects": [{"kind": "car", "x": "3.9*t-0.325*t^2"}], "min": 0, "max": 10.8, "from": 0, "to": 4, "step": 0.5}, play_to=4)),
             panel(mp((" ", 0, 4.8, [tk(4, "t", True)]), (" ", -4.6, 0.6, [tk(-1.2, "−v_0"), tk(-3.9, "−v")]),
-                     curves=[line("line", [0, -1.2], [4, -3.9])], guides=guides(([0, -3.9], [4, -3.9]), ([4, -3.9], [4, 0])), origin="0")),
+                     curves=[line("line", [0, -1.2], [4, -3.9])], guides=guides(([0, -3.9], [4, -3.9]), ([4, -3.9], [4, 0])), origin="0", scene={"objects": [{"kind": "car", "x": "-1.2*t-0.3375*t^2"}], "min": -10.6, "max": 0, "from": 0, "to": 4, "step": 0.5}, play_to=4)),
             panel(mp((" ", 0, 4.8, [tk(2.766, "t_1"), tk(4.2, "t_2", True)]), (" ", -2.4, 3.2, [tk(2.7, "v_0"), tk(-1.4, "−v")]),
-                     curves=[line("line", [0, 2.7], [4.2, -1.4])], guides=guides(([0, -1.4], [4.2, -1.4]), ([4.2, -1.4], [4.2, 0])), origin="0"))]}),
+                     curves=[line("line", [0, 2.7], [4.2, -1.4])], guides=guides(([0, -1.4], [4.2, -1.4]), ([4.2, -1.4], [4.2, 0])), origin="0", scene={"objects": [{"kind": "car", "x": "2.7*t-0.488*t^2"}], "min": 0, "max": 4, "from": 0, "to": 4.2, "step": 0.5}, play_to=4.2))]}),
     fig("2.4", "2.3", "Area under the v-t curve equals displacement",
-        "Area under v–t curve equals displacement of the object over a given time interval. For constant velocity u it is the rectangle uT.",
-        "vt_area", {"v0": 3, "a": 0, "t": 4, "v_label": "u", "t_label": "T", "letters": False}),
+        "Area under v–t curve equals displacement of the object over a given time interval. For constant velocity u it is the rectangle uT. Play drives the car while the area fills in.",
+        "vt_area", {"v0": 3, "a": 0, "t": 4, "v_label": "u", "t_label": "T", "letters": False, "road": True}),
     fig("2.5", "2.4", "Area under the v-t curve for uniform acceleration",
-        "Area under v–t curve for an object with uniform acceleration: triangle ABC + rectangle OACD = ½(v − v₀)t + v₀t.",
-        "vt_area", {"v0": 3, "a": 0.5, "t": 4}),
+        "Area under v–t curve for an object with uniform acceleration: triangle ABC + rectangle OACD = ½(v − v₀)t + v₀t. Play drives the car: the distance it covers is the area filled in.",
+        "vt_area", {"v0": 3, "a": 0.5, "t": 4, "road": True}),
     fig("2.6", "2.4", "Ball thrown vertically upwards from the top of a building (Example 2.3)",
         "A ball is thrown up at 20 m s⁻¹ from A, the top of a 25 m high building. It rises to B, where it stops for an instant, "
         "and falls to C on the ground. y is measured upward from the ground (origin 0), so a = −g = −10 m s⁻².",
         "vertical_throw", {"h0": 25, "v0": 20, "g": 10}),
     fig("2.7", "2.4", "Motion of an object under free fall (Example 2.4)",
         "(a) Variation of acceleration with time. (b) Variation of velocity with time. (c) Variation of distance with time. "
-        "Upward is positive, so a = −9.8 m s⁻², v = −9.8t and y = −4.9t².",
+        "Upward is positive, so a = −9.8 m s⁻², v = −9.8t and y = −4.9t². The ball beside (c) falls on the same scale.",
         "panels", {"columns": 3, "panels": [
             panel(mp(("t (s)", 0, 3.1, [1, 2]), ("$a\\ (\\mathrm{m/s^2})$", -12, 0.3, [-5, -10]),
                      curves=[{"id": "a", "fn": "-9.8", "from": 0, "to": 2.7, "label": "$-9.8\\ \\mathrm{m/s^2}$", "label_at": [1.0, -11.3]}], origin="0", play_to=5), "acceleration"),
             panel(mp(("t (s)", 0, 6.2, [1, 2, 3, 4, 5]), ("v (m/s)", -52, 1, [-10, -20, -30, -40, -50]),
                      curves=[{"id": "v", "fn": "-9.8*t", "from": 0, "to": 5}], origin="0", play_to=5), "velocity"),
             panel(mp(("t (s)", 0, 5.0, [1, 2, 3, 4]), ("y (m)", -92, 2, [-20, -40, -60, -80]),
-                     curves=[{"id": "y", "fn": "-4.9*t^2", "from": 0, "to": 4.2}], origin="0", play_to=5), "distance")]}),
+                     curves=[{"id": "y", "fn": "-4.9*t^2", "from": 0, "to": 4.2}], origin="0", play_to=5, scene={"vertical": True, "objects": [{"kind": "ball", "x": "-4.9*t^2"}], "to": 4.2, "step": 0.5}), "distance")]}),
     fig("Table 2.2", "2.4", "Galileo's law of odd numbers (Example 2.5)",
         "Positions of a body falling from rest after equal intervals τ, in units of y₀ = −½gτ²: the distances in successive intervals "
         "are in the ratio 1 : 3 : 5 : 7 : 9 : 11.",
@@ -163,10 +163,25 @@ FIGURES = [
 ]
 
 
+# beyond the book: the walk behind Exercise 2.2 (kept apart from Fig 2.9, which questions use)
+EXTRAS = [
+    {"id": "phy11-02-extra-walk-home", "book_ref": None, "origin": "extra", "section": "Exercises", "topic_id": None, "subtopic_id": None,
+     "title": "The walk behind Fig 2.9: children A and B going home",
+     "caption": "The x–t graphs of Fig 2.9 as a walk: A leaves school O at once and walks slowly to P; B leaves later, walks faster, overtakes A once and reaches Q. "
+                "Press Play (use it after trying Exercise 2.2).",
+     "tool": "motion_plot",
+     "params": mp(("t", 0, 10, []), ("x", 0, 8.2, [tk(5.5, "P"), tk(7, "Q")]),
+                  curves=[line("child-a", [0, 0], [8.65, 5.5], label="A", label_at=[2.9, 2.5]), line("child-b", [3.65, 0], [6.35, 7], color="ink", label="B", label_at=[5.0, 1.9])],
+                  origin="0", play_to=10,
+                  scene={"objects": [{"kind": "person", "label": "A", "color": "v", "points": [[0, 0], [8.65, 5.5]]},
+                                     {"kind": "person", "label": "B", "color": "ink", "points": [[0, 0], [3.65, 0], [6.35, 7]]}],
+                         "min": 0, "max": 7.4, "to": 10, "step": 1, "marks": [{"at": 0, "label": "O"}, {"at": 5.5, "label": "P"}, {"at": 7, "label": "Q"}]})},
+]
+
 def main():
     bank = json.load(open(PATH, encoding="utf-8")) if os.path.exists(PATH) else {"schema": "qx-figure-bank/1", "chapter_id": CHAPTER, "figures": []}
     bank.setdefault("book", "NCERT Physics, Class 11 (Part I)")
-    bank["figures"] = FIGURES + [f for f in bank.get("figures") or [] if f.get("origin") != "textbook"]
+    bank["figures"] = FIGURES + EXTRAS + [f for f in bank.get("figures") or [] if f.get("origin") not in ("textbook", "extra")]
     os.makedirs(os.path.dirname(PATH), exist_ok=True)
     json.dump(bank, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"{len(FIGURES)} textbook figures written to {os.path.relpath(PATH, ROOT)}")

@@ -346,12 +346,13 @@
      "type": "figure",
      "level": "core",
      "fig_id": "fig-vt-graph",
-     "caption": "Fig. 2.5: area under the v–t line = rectangle OACD ($v_0t$) + triangle ABC ($\\frac{1}{2}at^2$). Change $v_0$, $a$ and $t$.",
+     "caption": "Fig. 2.5: area under the v–t line = rectangle OACD ($v_0t$) + triangle ABC ($\\frac{1}{2}at^2$). Change $v_0$, $a$ and $t$. Press Play: the car drives while the area fills in.",
      "tool": "vt_area",
      "params": {
       "v0": 3,
       "a": 0.5,
-      "t": 4
+      "t": 4,
+      "road": true
      }
     },
     {
@@ -730,8 +731,8 @@
           }
          ],
          "origin": "0",
-         "compact": true,
-         "play_to": 5
+         "play_to": 5,
+         "compact": true
         },
         "caption": "acceleration"
        },
@@ -771,8 +772,8 @@
           }
          ],
          "origin": "0",
-         "compact": true,
-         "play_to": 5
+         "play_to": 5,
+         "compact": true
         },
         "caption": "velocity"
        },
@@ -810,8 +811,19 @@
           }
          ],
          "origin": "0",
-         "compact": true,
-         "play_to": 5
+         "play_to": 5,
+         "scene": {
+          "vertical": true,
+          "objects": [
+           {
+            "kind": "ball",
+            "x": "-4.9*t^2"
+           }
+          ],
+          "to": 4.2,
+          "step": 0.5
+         },
+         "compact": true
         },
         "caption": "distance"
        }
@@ -1358,6 +1370,11 @@
    "by": "claude",
    "date": "2026-10-02",
    "what": "Fig 2.7 plays: the a–t, v–t and y–t graphs draw themselves in step"
+  },
+  {
+   "by": "claude",
+   "date": "2026-10-02",
+   "what": "figures show their situation: a car above the x–t / v–t graphs, the car driving while the area fills, the falling ball beside y–t (fig-free-fall, fig-vt-graph)"
   }
  ]
 }
