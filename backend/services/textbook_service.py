@@ -696,6 +696,13 @@ def chunk_textbook_for_chapter(chapter_id: str, pdf_bytes: bytes, verify: bool =
     taxonomy = get_chapter_taxonomy(chapter_id)
     rows = reconcile(outline, taxonomy)["rows"]
     chunks = outline_chunks(pages, outline, rows)
+    if verify and chunks:
+        # the same passages with bold (vector) letters marked as **r**, so the check writes vector formulas
+        from backend.services.pdf_text import marked_slices
+        marked, _ = extract_pages(pdf_bytes, mark_vectors=True)
+        for c, m in zip(chunks, marked_slices([c["chunk_text"] for c in chunks], marked)):
+            if m:
+                c["marked_text"] = m
     by_id = {t["id"]: t for t in taxonomy}
     subtopics_by_section = {r["number"]: by_id[r["db_topic"]["id"]].get("subtopics") or []
                             for r in rows if r["status"] == "matched" and r["db_topic"]["id"] in by_id}

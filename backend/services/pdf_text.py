@@ -7,6 +7,11 @@ symbol codes (U+F020–U+F0FF, i.e. ASCII + 0xF000). pypdf returns them as-is, s
 
 Every pipeline that reads a textbook PDF should call ``repair_pdf_text`` on each page and refuse to store
 chunks when ``text_quality`` says the result is still not readable.
+
+Vectors: NCERT prints vectors in bold (r, F, τ), which plain text loses. ``extract_pages(..., mark_vectors=True)``
+returns the same text with each vector letter written as **r** (see ``_vector_chars``), for the formula check.
+Measured on 10 physics pages (Ch 3-7, 2026-10-02): ~529 vectors found, 6 wrongly marked, ~5 missed (bold zero
+vectors, which are digits). Maths drawn as shapes (no text at all) cannot be marked.
 """
 
 import re
@@ -63,15 +68,80 @@ def text_quality(pages: List[str]) -> Dict:
             "empty_pages": empty_pages, "problems": problems}
 
 
-def _page_chars(page) -> Tuple[list, int]:
-    """([(ch, x0, top, x1, bottom, size, space_before)], symbol-font chars repaired) for the visible characters of
-    a pdfium page, top-down coordinates. space_before: the PDF (or pdfium) put a space right before this character.
-    Symbol-font codes are repaired here, before the space test, because their space is U+F020, not " "."""
+def _font_name(obj) -> str:
+    import ctypes
+    import pypdfium2.raw as pdfium_c
+    buf = ctypes.create_string_buffer(128)
+    pdfium_c.FPDFFont_GetBaseFontName(pdfium_c.FPDFTextObj_GetFont(obj), buf, 128)
+    return buf.value.decode(errors="ignore")
+
+
+def _vector_chars(page, tp) -> set:
+    """Indices (in the text page) of letters printed bold as vectors.
+    Latin bold: the font name says Bold or Demi. Greek bold (Symbol font) is faked: the glyph is outline-stroked
+    (render mode 1/2), or printed 2+ times at the same spot (the text page keeps one copy, so page objects are
+    counted). In each word, the bold letters are marked (so Fi, dL, τext mark only F, L, τ), unless the word is a
+    real bold word of 3+ letters, or its nearest lettered neighbour is one in the same font (a heading or a bold
+    phrase: "momentum of a particle", "Answer F·d" stays marked because "Answer" is in another font)."""
+    import ctypes
+    import pypdfium2.raw as pdfium_c
+    objs = []
+    for ob in page.get_objects():
+        if ob.type == pdfium_c.FPDF_PAGEOBJ_TEXT and "Symbol" in _font_name(ob.raw):
+            objs.append((ob.get_pos(), pdfium_c.FPDFTextObj_GetTextRenderMode(ob.raw)))
+    boldbox = [(l, b, r, t) for i, ((l, b, r, t), mode) in enumerate(objs)
+               if mode in (1, 2) or any(j != i and abs(l - q[0]) < 0.7 and abs(b - q[1]) < 0.7 and abs((r - l) - (q[2] - q[0])) < 0.7
+                                        for j, (q, _) in enumerate(objs))]
+    buf, flags = ctypes.create_string_buffer(256), ctypes.c_int()
+    words, cur = [], []
+    for k in range(tp.count_chars()):
+        code = pdfium_c.FPDFText_GetUnicode(tp.raw, k)
+        ch = _unshift(code - 0xF000) if 0xF020 <= code <= 0xF0FF else chr(code)
+        if not ch.strip():
+            if cur:
+                words.append(cur)
+                cur = []
+            continue
+        bold = False
+        if ch.isalpha():
+            pdfium_c.FPDFText_GetFontInfo(tp.raw, k, buf, 256, ctypes.byref(flags))
+            fn = buf.value.decode(errors="ignore")
+            if "Symbol" in fn:
+                x0, y0, x1, y1 = tp.get_charbox(k)
+                cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+                bold = "Bold" in fn or any(l - .5 <= cx <= r + .5 and b - .5 <= cy <= t + .5 for (l, b, r, t) in boldbox)
+            else:
+                bold = "Bold" in fn or "Demi" in fn
+            cur.append((k, ch, bold, fn))
+        else:
+            cur.append((k, ch, False, None))
+    if cur:
+        words.append(cur)
+    real_bold = lambda w: sum(1 for _, c, b, _ in w if c.isalpha() and b) >= 3      # noqa: E731
+    font_of = lambda w: next((f for _, c, b, f in w if c.isalpha() and b), None)    # noqa: E731
+    lettered = [w for w in words if any(c.isalpha() for _, c, _, _ in w)]
+    out = set()
+    for j, w in enumerate(lettered):
+        if real_bold(w):
+            continue
+        f = font_of(w)
+        if f is None or any(real_bold(v) and font_of(v) == f for v in lettered[max(0, j - 1):j] + lettered[j + 1:j + 2]):
+            continue
+        out.update(k for k, c, b, _ in w if b and c.isalpha())
+    return out
+
+
+def _page_chars(page, mark_vectors: bool = False) -> Tuple[list, int]:
+    """([(ch, x0, top, x1, bottom, size, space_before, is_vector)], symbol-font chars repaired) for the visible
+    characters of a pdfium page, top-down coordinates. space_before: the PDF (or pdfium) put a space right before
+    this character. Symbol-font codes are repaired here, before the space test, because their space is U+F020, not
+    " ". is_vector is only worked out when mark_vectors is set."""
     import pypdfium2.raw as pdfium_c
     height = page.get_height()
     tp = page.get_textpage()
     out, space, repaired = [], False, 0
     try:
+        vectors = _vector_chars(page, tp) if mark_vectors else set()
         for k in range(tp.count_chars()):
             code = pdfium_c.FPDFText_GetUnicode(tp.raw, k)
             if 0xF000 <= code < 0xF020 or 0xF8E5 <= code <= 0xF8FE:   # pieces of tall brackets/braces, not text
@@ -89,7 +159,7 @@ def _page_chars(page) -> Tuple[list, int]:
             size = pdfium_c.FPDFText_GetFontSize(tp.raw, k)
             if not size or size < 4:   # some PDFs set size 1 and scale the text matrix (Gravitation)
                 size = y1 - y0
-            out.append((ch, x0, height - y1, x1, height - y0, size, space))
+            out.append((ch, x0, height - y1, x1, height - y0, size, space, k in vectors))
             space = False
     finally:
         tp.close()
@@ -142,14 +212,15 @@ def _gutter(lines, width: float):
 
 
 def _text(cs) -> str:
-    """Characters of one line, left to right, with the PDF's spaces (plus a space for a clear gap)."""
+    """Characters of one line, left to right, with the PDF's spaces (plus a space for a clear gap). Vector letters
+    (only flagged when asked for) come out as **r**."""
     out, prev = [], None
     for c in cs:
         if prev is not None and (c[6] or c[1] - prev[3] > 0.33 * (c[5] or 10)):
             out.append(" ")
-        out.append(c[0])
+        out.append(f"**{c[0]}**" if len(c) > 7 and c[7] else c[0])
         prev = c
-    return "".join(out)
+    return "".join(out).replace("****", "")
 
 
 def _lines(chars):
@@ -225,15 +296,16 @@ def _page_text(page, fallback_gutter: float = None) -> str:
     return _layout_text(chars, page.get_width(), fallback_gutter)
 
 
-def extract_pages(pdf_bytes: bytes) -> Tuple[List[str], int]:
+def extract_pages(pdf_bytes: bytes, mark_vectors: bool = False) -> Tuple[List[str], int]:
     """Column-aware, repaired text per page. Returns (pages, symbol-font characters repaired).
     pypdf reads some two-column pages right column first (Work, Energy and Power: '5.3 WORK' before
-    '5.2 NOTIONS OF WORK…'), which files text under the wrong topic."""
+    '5.2 NOTIONS OF WORK…'), which files text under the wrong topic.
+    mark_vectors: write bold vector letters as **r** (``strip_marks`` gives back exactly the unmarked text)."""
     import statistics
     import pypdfium2
     doc = pypdfium2.PdfDocument(pdf_bytes)
     try:
-        pages = [(_page_chars(doc[i]), doc[i].get_width()) for i in range(len(doc))]
+        pages = [(_page_chars(doc[i], mark_vectors), doc[i].get_width()) for i in range(len(doc))]
     finally:
         doc.close()
     found = [g for g in (_gutter(_lines(cs), w) for (cs, _), w in pages) if g]
@@ -249,3 +321,64 @@ class PdfTextQualityError(RuntimeError):
     def __init__(self, quality: Dict, source: str = ""):
         self.quality = quality
         super().__init__(f"Textbook text is not readable{f' ({source})' if source else ''}: " + "; ".join(quality["problems"]))
+
+
+VECTOR_MARK = re.compile(r"\*\*([^\W\d_]+)\*\*")
+
+
+def strip_marks(text: str) -> str:
+    """Undo mark_vectors (the book's own asterisks, e.g. a "**" footnote mark, are left alone)."""
+    return VECTOR_MARK.sub(r"\1", text or "")
+
+
+def _letters(text: str) -> Tuple[str, List[int]]:
+    """Lower-case letters and digits of a text, with the position of each in the text (for fuzzy alignment)."""
+    keep = [(i, ch.lower()) for i, ch in enumerate(text) if ch.isalnum()]
+    return "".join(c for _, c in keep), [i for i, _ in keep]
+
+
+def marked_slices(chunk_texts: List[str], marked_pages: List[str], anchor: int = 40) -> List[str]:
+    """For each stored chunk, the same passage from the vector-marked pages (or None when it cannot be found).
+    Chunks may differ from the page text in spacing, running headers and repairs (lines put back in order), so a
+    chunk is found by a run of ~40 letters and digits near each end (a few positions tried from each end)."""
+    full = "\n\n".join(marked_pages)
+    letters, where = _letters(full)
+    out, pos = [], 0
+    for t in chunk_texts:
+        mine, _ = _letters(t or "")
+        a = min(anchor, len(mine) // 3)
+        if a < 15:
+            out.append(None)
+            continue
+        offsets = [o for o in (0, a, 2 * a, 3 * a) if o + a <= len(mine) // 2] or [0]
+        start = end = -1
+        for o in offsets:
+            for lo in (pos, 0):
+                k = letters.find(mine[o:o + a], lo)
+                if k >= 0:
+                    start = max(0, k - o)
+                    break
+            if start >= 0:
+                break
+        if start >= 0:
+            for o in offsets:
+                seg = mine[len(mine) - o - a:len(mine) - o]
+                k = letters.find(seg, start)
+                if k >= 0:
+                    end = min(len(letters) - 1, k + a - 1 + o)
+                    break
+        if start < 0 or end < 0 or end - start > 3 * len(mine):
+            out.append(None)
+            continue
+        import difflib
+        if difflib.SequenceMatcher(None, mine, letters[start:end + 1], autojunk=False).ratio() < 0.85:
+            out.append(None)          # found the ends, but not the same passage in between
+            continue
+        lo, hi = where[start], where[end] + 1
+        while lo > 0 and full[lo - 1] == "*":
+            lo -= 1
+        while hi < len(full) and full[hi] == "*":
+            hi += 1
+        out.append(full[lo:hi])
+        pos = end
+    return out
