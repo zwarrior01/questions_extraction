@@ -19,6 +19,10 @@
        xt_tangent (Fig 2.1), motion_plot (2.2, 2.3, 2.7, 2.9–2.15),
        vt_area (2.4, 2.5), vertical_throw (2.6), ruler_drop (2.8)
 
+     Class 11, Units and Measurement:
+       angle_measure (Fig 1.1); beyond the book: vernier_caliper, screw_gauge, parallax_reading,
+       wound_thread, target_shots
+
      Class 11, Gravitation:
        kepler_orbit (Figs 7.1 a, 7.2), ellipse_draw (7.1 b), position_vectors_3d (7.3),
        point_masses (7.4, 7.5, 7.9), cavendish (7.6), earth_g (7.7, 7.8), two_spheres (7.10),
@@ -1987,6 +1991,340 @@
                 body += part(id, 'point-arrows', `${ball(P[0], P[1], 3.5, 'var(--ink)')}${tx(P[0] - 8, P[1] - 8, 'P', { anchor: 'end', size: 18, weight: 700 })}${A(P[0], P[1], -20, 20, 'd')}${A(P[0], P[1], 0, 26, 'e')}${A(P[0], P[1], 28, 4, 'f')}${A(P[0], P[1], 24, -20, 'g')}`);
             }
             return figure(id, 560, 320, body, label, key([['shell', 'hemispherical shell'], ['rim', 'flat face'], ['centre-arrows', 'arrows a, b, c at the centre C'], ['point-arrows', 'arrows d, e, f, g at P']]));
+        }
+    });
+
+    /* ======================================================================
+       Class 11, Units and Measurement (Ch 1)
+       ====================================================================== */
+    const HINTS = { type: 'boolean', desc: 'false: no highlighted division, no part names (for questions: the student reads the scale)' };
+    const leader = (x1, y1, x2, y2, s, anchor = 'start') => `${ln(x1, y1, x2, y2, 'pencil', 1)}${tx(x2 + (anchor === 'end' ? -4 : anchor === 'middle' ? 0 : 4), y2 + (y2 < y1 ? -2 : 12), s, { anchor, size: 15, color: 'pencil' })}`;
+
+    /* Fig 1.1  plane angle dθ = ds/r and solid angle dΩ = dA/r² */
+    reg('angle_measure', {
+        title: 'Plane angle (radian) and solid angle (steradian)',
+        use_when: 'Definitions of the radian, dθ = ds/r, and the steradian, dΩ = dA/r²; both dimensionless.',
+        params: {
+            mode: { type: 'string', required: true, enum: ['plane', 'solid'], desc: 'plane angle (Fig 1.1 a) or solid angle (Fig 1.1 b)' },
+            r: { type: 'number', min: 0.01, desc: 'radius, m (with values: true)' },
+            s: { type: 'number', min: 0, desc: 'arc length, m (plane)' },
+            A: { type: 'number', min: 0, desc: 'area on the sphere, m² (solid)' },
+            values: { type: 'boolean', desc: 'true: numbers instead of the symbols r, ds, dA' }
+        },
+        parts: 'radius, arc, angle, cone, patch',
+        example: { mode: 'plane' },
+        controls(p) {
+            return p.mode === 'solid' ? [{ param: 'r', label: 'r', min: 1, max: 10, step: 0.5, unit: 'm' }, { param: 'A', label: 'A', min: 1, max: 60, step: 1, unit: 'm²' }]
+                : [{ param: 'r', label: 'r', min: 1, max: 10, step: 0.5, unit: 'm' }, { param: 's', label: 's', min: 0.5, max: 12, step: 0.5, unit: 'm' }];
+        },
+        readout(p) {
+            if (p.mode === 'solid') {
+                if (!(p.r && p.A != null)) return [];
+                const w = p.A / (p.r * p.r);
+                return [['Ω = A / r²', fmt(w, 'sr'), 'good'], ['fraction of the whole sphere (4π sr)', fmt(w / (4 * Math.PI))]];
+            }
+            if (!(p.r && p.s != null)) return [];
+            const th = p.s / p.r;
+            return [['θ = s / r', fmt(th, 'rad'), 'good'], ['in degrees (× 180/π)', `${fmt(th * 180 / Math.PI)}°`]];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const vals = p.values && p.r;
+            if (p.mode !== 'solid') {
+                const th = vals && p.s != null ? clamp(p.s / p.r, 0.05, 2.6) : 0.5, O = [90, 210], R = 300;
+                const E = a => [O[0] + R * Math.cos(a), O[1] - R * Math.sin(a)], A1 = E(0.04), A2 = E(0.04 + th);
+                let body = part(id, 'radius', `${ln(O[0], O[1], A1[0], A1[1], 'ink', 2)}${ln(O[0], O[1], A2[0], A2[1], 'ink', 2)}${tx((O[0] + A2[0]) / 2 - 6, (O[1] + A2[1]) / 2 - 10, vals ? `r = ${fmt(p.r, 'm')}` : 'r', { anchor: 'end', size: 21 })}`);
+                body += part(id, 'arc', `${arc(O[0], O[1], R, 0.04 * 180 / Math.PI, (0.04 + th) * 180 / Math.PI, 'v', 2.4)}${tx(O[0] + (R + 14) * Math.cos(0.04 + th / 2), O[1] - (R + 14) * Math.sin(0.04 + th / 2) + 6, vals ? `s = ${fmt(p.s, 'm')}` : 'ds', { size: 21, color: 'v' })}`);
+                body += part(id, 'angle', `${arc(O[0], O[1], 42, 0.04 * 180 / Math.PI, (0.04 + th) * 180 / Math.PI, 'a', 1.8)}${tx(O[0] + 50 * Math.cos(0.04 + th / 2) + 4, O[1] - 50 * Math.sin(0.04 + th / 2) + 6, vals ? 'θ' : 'dθ', { size: 20, color: 'a' })}`);
+                body += tx(O[0] - 12, O[1] + 6, 'O', { anchor: 'end', size: 20 }) + tx(280, 252, vals ? 'θ = s/r radian' : 'dθ = ds/r radian', { anchor: 'middle', size: 20 });
+                return figure(id, 560, 270, body, label, key([['radius', 'radius r'], ['arc', 'arc ds'], ['angle', 'angle dθ']]));
+            }
+            // solid angle: a cone from O to a small patch of a sphere of radius r centred at O
+            const O = [80, 150], cx = 400, h = 92, w = 30, bulge = 18;
+            const TL = [cx - w, O[1] - h], BL = [cx - w, O[1] + h], TR = [cx + w, O[1] - h + 22], BR = [cx + w, O[1] + h - 22];
+            const patch = `M${TL[0]},${TL[1]} Q${TL[0] + bulge * 2},${O[1]} ${BL[0]},${BL[1]} Q${cx},${BL[1] + 6} ${BR[0]},${BR[1]} Q${BR[0] + bulge * 2},${O[1]} ${TR[0]},${TR[1]} Q${cx},${TL[1] - 2} ${TL[0]},${TL[1]} Z`;
+            let body = part(id, 'patch', `<path d="${patch}" style="fill:rgba(110,180,230,.25);stroke:var(--ink)" stroke-width="1.8"/>${tx(cx + 2, O[1] - h + 54, vals ? `A = ${fmt(p.A, 'm²')}` : 'dA', { anchor: 'middle', size: 20 })}`);
+            body += part(id, 'cone', [TL, BL, TR, BR].map(q => ln(O[0], O[1], q[0], q[1], 'ink', 1.6)).join('') + ln(O[0], O[1], cx + w + 24, O[1], 'pencil', 1.3, '6 5')
+                + tx((O[0] + TL[0]) / 2, (O[1] + TL[1]) / 2 - 10, vals ? `r = ${fmt(p.r, 'm')}` : 'r', { anchor: 'middle', size: 21 }));
+            const k = 0.3, q = (P) => [O[0] + (P[0] - O[0]) * k, O[1] + (P[1] - O[1]) * k];
+            body += part(id, 'angle', `<path d="M${q(TL).join(',')} L${q(TR).join(',')} L${q(BR).join(',')} L${q(BL).join(',')} Z" style="fill:rgba(220,90,70,.18);stroke:var(--fig-a)" stroke-width="1.6"/>${tx(q(TL)[0] + 22, q(TL)[1] + 30, vals ? 'Ω' : 'dΩ', { size: 20, color: 'a' })}`);
+            body += tx(O[0] - 12, O[1] + 6, 'O', { anchor: 'end', size: 20 }) + tx(280, 284, vals ? 'Ω = A/r² steradian' : 'dΩ = dA/r² steradian', { anchor: 'middle', size: 20 });
+            return figure(id, 560, 300, body, label, key([['cone', 'cone from O, slant r'], ['patch', 'area dA on the sphere'], ['angle', 'solid angle dΩ']]));
+        }
+    });
+
+    /* Vernier callipers (beyond the book's figures; Exercise 1.? mentions 20 divisions): full view + magnified scales */
+    function vernierState(p) {
+        const n = p.n || 10, lc = 1 / n, target = (p.reading != null ? p.reading : 0) * 10 + (p.zero_error || 0) * lc;   // mm on the main scale
+        const zeroPos = (p.zero_error || 0) * lc, P0 = p.at != null ? zeroPos + (target - zeroPos) * Math.min(1, p.at / 3) : target;
+        const P = Math.round(P0 * n) / n, msr = Math.floor(P + 1e-9), k = Math.round((P - msr) * n);
+        // J: how far the jaws are open; the vernier scale sits at P = J + zero error (a zero error is an offset scale, the jaws still touch)
+        return { n, lc, P, J: Math.max(0, P - zeroPos), msr: k === n ? msr + 1 : msr, vsc: k % n, target };
+    }
+    reg('vernier_caliper', {
+        title: 'Vernier callipers: main scale, vernier scale, least count and zero error',
+        use_when: 'Reading vernier callipers: least count = 1 MSD − 1 VSD; reading = MSR + VSC × LC; positive and negative zero error and the corrected reading.',
+        params: {
+            reading: { type: 'number', required: true, min: 0, max: 4, desc: 'true length of the object, cm (0 with no object: jaws closed, to show the zero error)' },
+            n: { type: 'number', min: 5, max: 50, desc: 'vernier divisions (n VSD = n − 1 MSD; default 10, so LC = 0.1 mm)' },
+            zero_error: { type: 'number', desc: 'zero error in vernier divisions: + when the vernier 0 is right of the main 0 with the jaws closed' },
+            object: { type: 'boolean', desc: 'draw the cylinder between the jaws (default: when reading > 0)' },
+            hints: HINTS,
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): the jaw slides open over 3 s' }
+        },
+        parts: 'main-scale, vernier, fixed-jaw, moving-jaw, object, zoom, match',
+        example: { reading: 2.34, n: 10 },
+        controls: [{ param: 'reading', label: 'length', min: 0, max: 4, step: 0.01, unit: 'cm' }, { param: 'zero_error', label: 'zero error', min: -5, max: 5, step: 1, unit: 'div' },
+            { param: 'n', label: 'vernier divisions', min: 10, max: 20, step: 10 }],
+        animate: { param: 'at', end: () => 3, label: 't' },
+        readout(p) {
+            const s = vernierState(p), obs = s.msr + s.vsc * s.lc, ze = (p.zero_error || 0) * s.lc;
+            return [['least count = 1 MSD − 1 VSD = 1 mm / n', fmt(s.lc, 'mm')], ['main scale reading (MSR)', fmt(s.msr, 'mm')], ['vernier division that lines up (VSC)', String(s.vsc)],
+                ['observed = MSR + VSC × LC', `${fmt(obs, 'mm')}`], ['zero error', `${ze > 0 ? '+' : ''}${fmt(ze, 'mm')}`],
+                ['corrected = observed − zero error', `${fmt(obs - ze, 'mm')} = ${fmt((obs - ze) / 10, 'cm')}`, 'good']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = vernierState(p), n = s.n, hints = p.hints !== false, W = 600;
+            // overview: 7 px per mm
+            const k = 7, x0 = 90, X = mm => x0 + mm * k, xs = X(s.P), xj = X(s.J), yb = 70, ys = 92;
+            let body = part(id, 'main-scale', `<rect x="${x0 - 40}" y="${yb - 26}" width="${46 * k + 60}" height="26" rx="3" style="fill:var(--fig-ruler, #EDEFF2);stroke:var(--ink)" stroke-width="1.6"/>`
+                + Array.from({ length: 46 }, (_, i) => ln(X(i), yb, X(i), yb - (i % 10 ? (i % 5 ? 5 : 8) : 12), 'ink', 1)).join('')
+                + Array.from({ length: 5 }, (_, c) => tx(X(c * 10), yb - 14, String(c), { anchor: 'middle', size: 12 })).join(''));
+            body += part(id, 'fixed-jaw', `<path d="M${x0 - 40},${yb} L${x0},${yb} L${x0},${yb + 100} L${x0 - 14},${yb + 100} L${x0 - 40},${yb + 30} Z" style="fill:var(--fig-cliff, rgba(150,150,160,.45));stroke:var(--ink)" stroke-width="1.6"/>`);
+            const span = (n - 1) * k, plate = `<rect x="${num(xs - 10, 1)}" y="${yb}" width="${num(span + 30, 1)}" height="${ys - yb + 4}" style="fill:rgba(150,190,230,.45);stroke:var(--ink)" stroke-width="1.4"/>`;
+            const vt = Array.from({ length: n + 1 }, (_, i) => ln(xs + i * span / n, yb, xs + i * span / n, yb + (i % 5 ? 5 : 8), 'ink', 1)).join('');
+            body += part(id, 'moving-jaw', `${plate}<path d="M${num(xj, 1)},${ys + 4} L${num(xj + 34, 1)},${ys + 4} L${num(xj + 14, 1)},${yb + 100} L${num(xj, 1)},${yb + 100} Z" style="fill:rgba(150,190,230,.45);stroke:var(--ink)" stroke-width="1.6"/>`);
+            body += part(id, 'vernier', vt);
+            const obj = p.object != null ? p.object : (p.reading || 0) > 0.05;
+            if (obj && xj - x0 > 3) body += part(id, 'object', `<rect x="${x0}" y="${yb + 52}" width="${num(xj - x0, 1)}" height="36" rx="10" style="fill:rgba(240,190,90,.55);stroke:var(--ink)" stroke-width="1.4"/>`);
+            if (hints) body += leader(x0 - 30, yb - 20, x0 - 30, 22, 'main scale (mm, cm)', 'start') + leader(xs + span / 2, ys, xs + span / 2 + 30, ys + 26, 'vernier scale') + leader(x0 - 20, yb + 70, x0 - 70, yb + 110, 'fixed jaw', 'start')
+                + leader(xj + 12, yb + 90, xj + 60, yb + 112, 'movable jaw');
+            // magnified view of the scales
+            const z = n <= 10 ? 30 : 21, top = 210, bh = 116, zx0 = 34, m0 = ((s.msr % 10) + 10) % 10 <= 3 ? Math.floor(s.msr / 10) * 10 - 1 : s.msr - 2,   // the whole vernier, and the cm mark when it is near
+                ZX = mm => zx0 + (mm - m0) * z, zP = ZX(s.P), line = top + 56;
+            let zb = `<defs><clipPath id="${id}-zc"><rect x="20" y="${top}" width="${W - 40}" height="${bh}"/></clipPath></defs>`;
+            zb += `<rect x="20" y="${top}" width="${W - 40}" height="${bh}" rx="8" style="fill:var(--paper, #fff);stroke:var(--pencil)" stroke-width="1.2"/>`;
+            let zc = `<rect x="20" y="${top + 8}" width="${W - 40}" height="${line - top - 8}" style="fill:var(--fig-ruler, #EDEFF2)"/><rect x="${num(zP - 14, 1)}" y="${line}" width="${num((n - 1) * z + 28, 1)}" height="44" style="fill:rgba(150,190,230,.35)"/>`;
+            for (let mm = m0 - 1; mm <= m0 + n + 3; mm++) {
+                const x = ZX(mm), big = mm % 10 === 0, mid = mm % 5 === 0;
+                zc += ln(x, line, x, line - (big ? 26 : mid ? 18 : 12), 'ink', big ? 1.8 : 1.2);
+                if (big) zc += tx(x, line - 32, String(mm / 10), { anchor: 'middle', size: 18, weight: 700 });
+                else zc += tx(x, line - 15, String(((mm % 10) + 10) % 10), { anchor: 'middle', size: 10, color: 'pencil' });
+            }
+            const step = n <= 10 ? 1 : 5;
+            for (let i = 0; i <= n; i++) {
+                const x = zP + i * (n - 1) * z / n, lit = hints && i === s.vsc;
+                zc += ln(x, line, x, line + (i % 5 ? 12 : 18), lit ? 'amber' : 'ink', lit ? 3 : 1.2);
+                if (i % step === 0) zc += tx(x, line + 34, String(i), { anchor: 'middle', size: 16, color: lit ? 'amber' : undefined, weight: lit ? 700 : undefined });
+            }
+            zb += `<g clip-path="url(#${id}-zc)">${zc}</g>${ln(20, line, W - 20, line, 'ink', 1.4)}`;
+            if (hints) {
+                const xm = zP + s.vsc * (n - 1) * z / n;
+                zb += part(id, 'match', `${ln(xm, top + 10, xm, top + bh - 4, 'amber', 1.2, '3 3')}${tx(Math.min(W - 30, xm + 6), top + bh - 8, 'lines up', { size: 15, color: 'amber' })}`);
+                zb += tx(30, top + 20, 'main scale (magnified)', { size: 14, color: 'pencil' }) + tx(30, top + bh - 8, 'vernier', { size: 14, color: 'pencil' });
+            }
+            body += part(id, 'zoom', zb);
+            return figure(id, W, top + bh + 10, body, label, key([['main-scale', 'main scale'], ['vernier', 'vernier scale'], ['fixed-jaw', 'fixed jaw'], ['moving-jaw', 'movable jaw'], ['object', 'object being measured'], ['zoom', 'scales magnified'], ['match', 'the division that lines up']]));
+        }
+    });
+
+    /* Screw gauge: pitch, circular scale, least count and zero error; Play turns the thimble */
+    function screwState(p) {
+        const pitch = p.pitch || 1, n = p.n || 100, lc = pitch / n, zeroPos = (p.zero_error || 0) * lc;
+        const target = (p.reading != null ? p.reading : 0) + zeroPos, end = screwEnd(p);
+        const P0 = p.at != null ? zeroPos + (target - zeroPos) * Math.min(1, p.at / end) : target;
+        const P = p.at != null ? P0 : Math.round(P0 / lc) * lc, turns = P / pitch, psr = Math.floor(turns + 1e-9) * pitch, c = (turns - Math.floor(turns + 1e-9)) * n;
+        return { pitch, n, lc, P, gap: Math.max(0, P - zeroPos), psr, c, csr: Math.round(c) % n };
+    }
+    function screwEnd(p) { return clamp(Math.abs((p.reading || 0) / (p.pitch || 1)) * 0.6, 2, 8); }
+    reg('screw_gauge', {
+        title: 'Screw gauge: pitch, circular scale, least count and zero error',
+        use_when: 'Reading a screw gauge: least count = pitch / number of circular divisions; reading = linear scale + CSR × LC; zero error and backlash.',
+        params: {
+            reading: { type: 'number', required: true, min: 0, max: 6, desc: 'true diameter of the wire, mm (0 with no wire: anvil and spindle touching, to show the zero error)' },
+            pitch: { type: 'number', min: 0.1, desc: 'pitch, mm (default 1)' },
+            n: { type: 'number', min: 10, desc: 'divisions on the circular scale (default 100)' },
+            zero_error: { type: 'number', desc: 'zero error in circular divisions: + when the circular 0 is past the reference line with the faces touching' },
+            object: { type: 'boolean', desc: 'draw the wire between anvil and spindle (default: when reading > 0)' },
+            hints: HINTS,
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): the thimble turns from closed to the reading' }
+        },
+        parts: 'frame, anvil, spindle, sleeve, thimble, ratchet, object, line, zoom',
+        example: { reading: 2.37, pitch: 1, n: 100 },
+        controls: [{ param: 'reading', label: 'diameter', min: 0, max: 6, step: 0.01, unit: 'mm' }, { param: 'zero_error', label: 'zero error', min: -5, max: 5, step: 1, unit: 'div' },
+            { param: 'pitch', label: 'pitch', min: 0.5, max: 1, step: 0.5, unit: 'mm' }],
+        animate: { param: 'at', end: p => screwEnd(p), label: 't' },
+        readout(p) {
+            const s = screwState(p), obs = s.psr + s.csr * s.lc, ze = (p.zero_error || 0) * s.lc;
+            return [['least count = pitch / n', fmt(s.lc, 'mm')], ['linear (main) scale reading', fmt(s.psr, 'mm')], ['circular division on the line (CSR)', String(s.csr)],
+                ['observed = linear + CSR × LC', fmt(obs, 'mm')], ['zero error', `${ze > 0 ? '+' : ''}${fmt(ze, 'mm')}`], ['corrected = observed − zero error', fmt(obs - ze, 'mm'), 'good']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = screwState(p), hints = p.hints !== false, k = 20, ax = 140, af = 175, sl0 = 335, xf = af + s.gap * k, xth = sl0 + s.P * k;
+            const band = (d, w) => `<path d="${d}" style="fill:none;stroke:var(--ink)" stroke-width="${w + 3}" stroke-linejoin="round"/><path d="${d}" style="fill:none;stroke:var(--fig-frame, #B9C2CC)" stroke-width="${w}" stroke-linejoin="round"/>`;
+            let body = part(id, 'frame', band(`M150,140 L150,255 Q150,280 175,280 L300,280 Q325,280 325,255 L325,140`, 22));
+            body += part(id, 'anvil', `<rect x="${ax - 10}" y="129" width="${af - ax + 10}" height="22" style="fill:var(--fig-metal, #C9CED6);stroke:var(--ink)" stroke-width="1.5"/>`);
+            body += part(id, 'spindle', `<rect x="${num(xf, 1)}" y="131" width="${num(Math.max(0, 300 - xf), 1)}" height="18" style="fill:var(--fig-metal, #C9CED6);stroke:var(--ink)" stroke-width="1.5"/>`);
+            const obj = p.object != null ? p.object : (p.reading || 0) > 0.05, gap = xf - af;
+            if (obj && gap > 2) body += part(id, 'object', `<circle cx="${num(af + gap / 2, 1)}" cy="140" r="${num(gap / 2, 1)}" style="fill:rgba(205,125,60,.65);stroke:var(--ink)" stroke-width="1.3"/>`);
+            // sleeve with the linear scale (mm above the line, half mm below when the pitch is 0.5 mm)
+            const send = sl0 + 6.5 * k;
+            let sv = `<rect x="300" y="124" width="${send - 300}" height="32" style="fill:var(--fig-ruler, #EDEFF2);stroke:var(--ink)" stroke-width="1.5"/>${ln(sl0 - 4, 140, send, 140, 'ink', 1.4)}`;
+            for (let mm = 0; mm <= 6; mm++) {
+                const x = sl0 + mm * k;
+                if (x > xth + 0.5) break;
+                sv += ln(x, 140, x, mm % 5 ? 131 : 127, 'ink', 1.3);
+                sv += tx(x, 122, String(mm), { anchor: 'middle', size: 12 });
+                if (s.pitch < 1 && x + k / 2 <= xth) sv += ln(x + k / 2, 140, x + k / 2, 149, 'ink', 1.2);
+            }
+            body += part(id, 'sleeve', sv);
+            // thimble: the circular scale on its bevelled edge; division d sits at 140 + (d − c) × 7
+            let th = `<path d="M${num(xth, 1)},118 L${num(xth + 12, 1)},106 L${num(xth + 84, 1)},106 L${num(xth + 84, 1)},174 L${num(xth + 12, 1)},174 L${num(xth, 1)},162 Z" style="fill:rgba(150,190,230,.55);stroke:var(--ink)" stroke-width="1.6"/>`;
+            const lab = s.n >= 100 ? 10 : 5;
+            for (let d = Math.floor(s.c) - 4; d <= Math.ceil(s.c) + 4; d++) {
+                const y = 140 + (d - s.c) * 8;
+                if (y < 120 || y > 160) continue;
+                const dd = ((d % s.n) + s.n) % s.n, lit = hints && dd === s.csr;
+                th += ln(xth, y, xth + (dd % 5 ? 8 : 14), y, lit ? 'amber' : 'ink', lit ? 2.4 : 1.2);
+                if (dd % lab === 0) th += tx(xth + 18, y + 5, String(dd), { size: 13, color: lit ? 'amber' : undefined, weight: lit ? 700 : undefined });
+            }
+            for (let i = 0; i < 9; i++) th += ln(xth + 40 + i * 5, 108, xth + 40 + i * 5, 172, 'pencil', 0.8);
+            body += part(id, 'thimble', th);
+            body += part(id, 'ratchet', `<rect x="${num(xth + 84, 1)}" y="122" width="34" height="36" rx="4" style="fill:var(--fig-cliff, rgba(150,150,160,.6));stroke:var(--ink)" stroke-width="1.4"/>` + Array.from({ length: 5 }, (_, i) => ln(xth + 90 + i * 6, 124, xth + 90 + i * 6, 156, 'pencil', 0.9)).join(''));
+            body += part(id, 'line', ln(sl0 - 4, 140, xth, 140, 'a', 1.2));
+            if (hints) body += leader(ax, 129, ax - 20, 96, 'anvil', 'middle') + leader(300 - 30, 131, 270, 96, 'spindle', 'middle') + leader(sl0 + 8, 156, sl0 - 50, 206, 'sleeve: linear scale', 'end')
+                + leader(xth + 30, 106, xth + 10, 64, 'thimble: circular scale', 'middle') + leader(xth + 100, 122, xth + 118, 92, 'ratchet', 'middle') + leader(160, 268, 110, 300, 'frame', 'start')
+                + leader(sl0 + 4, 140, sl0 + 4, 92, 'reference line', 'middle');
+            // magnified: the end of the linear scale and the circular scale at the reference line
+            const zx = 350, zy = 222, zw = 240, zh = 100, ly = zy + zh / 2, ex = zx + 150, zk = 44, zs = 13;
+            let zm = `<defs><clipPath id="${id}-zc"><rect x="${zx}" y="${zy}" width="${zw}" height="${zh}" rx="8"/></clipPath></defs>`;
+            let zc = `<rect x="${zx}" y="${zy}" width="${zw}" height="${zh}" style="fill:var(--fig-ruler, #EDEFF2)"/>${ln(zx, ly, ex, ly, 'a', 1.4)}`;
+            for (let h = Math.floor((s.P - 4) / 0.5) * 0.5; h <= s.P + 1e-9; h += 0.5) {
+                const x = ex - (s.P - h) * zk, whole = Math.abs(h - Math.round(h)) < 1e-6;
+                if (h < -1e-9 || x < zx) continue;
+                if (whole) zc += ln(x, ly, x, ly - 16, 'ink', 1.6) + tx(x, ly - 22, String(Math.round(h)), { anchor: 'middle', size: 15, weight: 700 });
+                else if (s.pitch < 1) zc += ln(x, ly, x, ly + 12, 'ink', 1.4);
+            }
+            zc += `<rect x="${ex}" y="${zy}" width="${zx + zw - ex}" height="${zh}" style="fill:rgba(150,190,230,.75)"/>${ln(ex, zy, ex, zy + zh, 'ink', 1.6)}`;
+            for (let d = Math.floor(s.c) - 5; d <= Math.ceil(s.c) + 5; d++) {
+                const y = ly + (d - s.c) * zs, dd = ((d % s.n) + s.n) % s.n, lit = hints && dd === s.csr;
+                zc += ln(ex, y, ex + (dd % 5 ? 12 : 22), y, lit ? 'amber' : 'ink', lit ? 2.6 : 1.3);
+                if (dd % 5 === 0) zc += tx(ex + 28, y + 5, String(dd), { size: 15, color: lit ? 'amber' : undefined, weight: lit ? 700 : undefined });
+            }
+            zm += `<g clip-path="url(#${id}-zc)">${zc}</g><rect x="${zx}" y="${zy}" width="${zw}" height="${zh}" rx="8" style="fill:none;stroke:var(--pencil)" stroke-width="1.2"/>`;
+            if (hints) zm += tx(zx + 6, zy + zh - 6, 'magnified', { size: 13, color: 'pencil' });
+            body += part(id, 'zoom', zm);
+            return figure(id, 600, 332, body, label, key([['frame', 'U-shaped frame'], ['anvil', 'fixed anvil'], ['spindle', 'spindle (moves as the thimble turns)'], ['object', 'the wire'],
+                ['sleeve', 'sleeve with the linear scale'], ['thimble', 'thimble with the circular scale'], ['ratchet', 'ratchet (stops over-tightening)'], ['line', 'reference line'], ['zoom', 'scales magnified']]));
+        }
+    });
+
+    /* Parallax error: reading a scale from the wrong angle */
+    reg('parallax_reading', {
+        title: 'Parallax error: reading a scale with the eye not straight above the mark',
+        use_when: 'Personal error from parallax: the eye must be directly in line with the mark; looking from the side gives a reading too large or too small.',
+        params: {
+            value: { type: 'number', required: true, min: 1, desc: 'true position of the edge, cm' },
+            gap: { type: 'number', min: 0.5, desc: 'height of the edge above the scale marks, mm (default 2)' },
+            eye: { type: 'number', desc: 'one eye, shifted this many cm sideways (leave out for three eyes A, B, C)' },
+            hints: HINTS,
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): the eye moves from left to right' }
+        },
+        parts: 'scale, object, eyes, sight',
+        example: { value: 4.3 },
+        controls: p => (p.eye != null ? [{ param: 'eye', label: 'eye shift', min: -4, max: 4, step: 0.5, unit: 'cm' }] : []),
+        animate: { param: 'at', end: p => (p.eye != null ? 4 : 0), label: 't' },
+        readout(p) {
+            // the same geometry as the drawing: eye 180 px above the marks, the edge lifted by the gap (drawn 2.2× larger)
+            const gp = (p.gap || 2) / 10 * 60 * 2.2, kk = gp / (230 - gp - 50), at = off => p.value - off * kk;
+            const eyes = p.eye != null ? [['eye', p.at != null ? -4 + 2 * p.at : p.eye]] : [['A (left)', -3], ['B (straight above)', 0], ['C (right)', 3]];
+            return eyes.map(([n, off]) => [`${n} reads`, fmt(at(off), 'cm'), off === 0 ? 'good' : 'bad']).concat([['true value', fmt(p.value, 'cm')]]);
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const pc = 60, c0 = Math.floor(p.value) - 3, X = cm => 70 + (cm - c0) * pc, ys = 230, gp = (p.gap || 2) / 10 * pc * 2.2, ye = 50, hints = p.hints !== false;
+            let sc = `<rect x="40" y="${ys}" width="480" height="18" style="fill:var(--fig-ruler, #F7E7B4);stroke:var(--ink)" stroke-width="1.5"/>`;
+            for (let mm = c0 * 10 - 3; mm <= (c0 + 7.6) * 10; mm++) { const x = X(mm / 10); if (x < 42 || x > 518) continue; sc += ln(x, ys, x, ys + (mm % 10 ? (mm % 5 ? 5 : 8) : 13), 'ink', 1); if (mm % 10 === 0) sc += tx(x, ys + 34, String(mm / 10), { anchor: 'middle', size: 15 }); }
+            let body = part(id, 'scale', sc);
+            const xt = X(p.value), yc = ys - gp;
+            body += part(id, 'object', `<rect x="${num(xt - 170, 1)}" y="${num(yc - 34, 1)}" width="170" height="34" style="fill:rgba(150,190,230,.5);stroke:var(--ink)" stroke-width="1.5"/>`);
+            const eyes = p.eye != null ? [['', p.at != null ? -4 + 2 * p.at : p.eye, 'v']] : [['A', -3, 'a'], ['B', 0, 'green'], ['C', 3, 'amber']];
+            let ey = '', sl = '';
+            eyes.forEach(([n, off, col]) => {
+                const xe = xt + off * pc, t = (ys - ye) / (yc - ye), xh = xe + (xt - xe) * t;
+                ey += `<path d="M${num(xe - 16, 1)},${ye} Q${num(xe, 1)},${ye - 12} ${num(xe + 16, 1)},${ye} Q${num(xe, 1)},${ye + 12} ${num(xe - 16, 1)},${ye} Z" style="fill:#fff;stroke:var(--ink)" stroke-width="1.4"/><circle cx="${num(xe, 1)}" cy="${ye}" r="5" style="fill:var(--ink)"/>` + (n ? tx(xe, ye - 16, n, { anchor: 'middle', size: 18, weight: 700 }) : '');
+                sl += ln(xe, ye + 6, xh, ys, col, 1.4, '6 4') + (hints ? `<circle cx="${num(xh, 1)}" cy="${ys}" r="3.5" style="fill:${cvar(col)}"/>` : '');
+            });
+            body += part(id, 'sight', sl) + part(id, 'eyes', ey);
+            if (hints) body += tx(530, ys - 8, 'scale marks', { anchor: 'end', size: 14, color: 'pencil' }) + tx(xt - 160, yc - 42, 'object edge above the scale', { size: 14, color: 'pencil' });
+            return figure(id, 560, 290, body, label, key([['scale', 'scale'], ['object', 'object, its edge a little above the marks'], ['eyes', 'eye positions'], ['sight', 'lines of sight to the scale']]));
+        }
+    });
+
+    /* Thread wound on a rod: diameter = length of the windings / number of turns */
+    reg('wound_thread', {
+        title: 'Measuring the diameter of a thin thread by winding it on a rod',
+        use_when: 'Measuring something smaller than the least count of a metre scale: wind n close turns, measure their length L, diameter = L/n.',
+        params: {
+            n: { type: 'number', required: true, min: 2, max: 60, desc: 'number of close turns' },
+            L: { type: 'number', required: true, min: 0.2, desc: 'length of the windings along the rod, cm' },
+            hints: HINTS
+        },
+        parts: 'rod, thread, scale, length',
+        example: { n: 20, L: 2.4 },
+        controls: [{ param: 'n', label: 'turns', min: 5, max: 50, step: 1 }, { param: 'L', label: 'length', min: 0.5, max: 6, step: 0.1, unit: 'cm' }],
+        readout(p) { return [['diameter = L / n', `${fmt(p.L / p.n, 'cm')} = ${fmt(10 * p.L / p.n, 'mm')}`, 'good'], ['metre-scale least count', '1 mm']]; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const xs = 160, Lp = 300, n = Math.round(p.n), w = Lp / n, pc = Lp / p.L;
+            let body = part(id, 'rod', `<rect x="50" y="70" width="460" height="48" rx="6" style="fill:var(--fig-cliff, rgba(150,150,160,.45));stroke:var(--ink)" stroke-width="1.6"/>`);
+            let th = '';
+            for (let i = 0; i < n; i++) th += `<path d="M${num(xs + i * w + w * 0.15, 1)},68 L${num(xs + i * w + w * 0.85, 1)},120" style="stroke:var(--amber)" stroke-width="${num(Math.max(1.2, w * 0.7), 1)}" stroke-linecap="round"/>`;
+            body += part(id, 'thread', th);
+            let sc = `<rect x="${xs - 40}" y="160" width="${Lp + 80}" height="28" style="fill:var(--fig-ruler, #F7E7B4);stroke:var(--ink)" stroke-width="1.4"/>`;
+            for (let mm = -Math.floor(40 / pc * 10); mm <= Math.ceil((Lp + 40) / pc * 10); mm++) {
+                const x = xs + mm / 10 * pc;
+                if (x < xs - 38 || x > xs + Lp + 38) continue;
+                if (pc >= 40 || mm % 10 === 0) sc += ln(x, 160, x, 160 + (mm % 10 ? (mm % 5 ? 6 : 9) : 14), 'ink', 1);
+                if (mm % 10 === 0) sc += tx(x, 202, String(mm / 10), { anchor: 'middle', size: 14 });
+            }
+            body += part(id, 'scale', sc);
+            body += part(id, 'length', `${ln(xs, 124, xs, 156, 'pencil', 1, '3 3')}${ln(xs + Lp, 124, xs + Lp, 156, 'pencil', 1, '3 3')}${dim(id, xs, 140, xs + Lp, 140)}${tx(xs + Lp / 2, 136, p.hints === false ? 'L' : `L = ${fmt(p.L, 'cm')}`, { anchor: 'middle', size: 18 })}`);
+            body += tx(xs + Lp / 2, 56, `${n} turns`, { anchor: 'middle', size: 18 });
+            return figure(id, 560, 220, body, label, key([['rod', 'rod'], ['thread', 'thread wound in close turns'], ['scale', 'metre scale'], ['length', 'length of the windings']]));
+        }
+    });
+
+    /* Accuracy and precision: shots on a target */
+    reg('target_shots', {
+        title: 'Accuracy and precision shown as shots on a target',
+        use_when: 'Accuracy (close to the true value) versus precision (close to each other, small random error); systematic error shifts every reading the same way.',
+        params: {
+            kind: { type: 'string', required: true, enum: ['accurate_precise', 'precise', 'accurate', 'neither'], desc: 'precise only: tight but off-centre (systematic error); accurate only: spread around the centre' },
+            shots: { type: 'number', min: 3, max: 20, desc: 'number of shots (default 8)' },
+            seed: { type: 'number', desc: 'changes the pattern' },
+            name: { type: 'boolean', desc: 'write the kind under the target (default true; off inside captioned panels)' }
+        },
+        parts: 'target, shots',
+        example: { kind: 'precise' },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const cx = 150, cy = 140, R = 110, n = p.shots || 8, sd = p.seed || 1;
+            const rnd = i => { const x = Math.sin((i + 1) * 12.9898 * sd + 78.233) * 43758.5453; return x - Math.floor(x); };
+            const tight = p.kind === 'accurate_precise' || p.kind === 'precise', centred = p.kind === 'accurate_precise' || p.kind === 'accurate';
+            const spread = tight ? 0.09 : 0.42, off = centred ? [0, 0] : [0.42, -0.34];
+            let tg = '';
+            for (let r = 5; r >= 1; r--) tg += `<circle cx="${cx}" cy="${cy}" r="${num(R * r / 5, 1)}" style="fill:${r === 1 ? 'rgba(220,90,70,.35)' : r % 2 ? 'rgba(150,190,230,.18)' : 'var(--paper, #fff)'};stroke:var(--ink)" stroke-width="1.2"/>`;
+            let sh = '';
+            for (let i = 0; i < n; i++) {
+                const a = rnd(i) * 2 * Math.PI, d = Math.sqrt(rnd(i + 50)) * spread;
+                sh += ball(cx + R * (off[0] + d * Math.cos(a)), cy + R * (off[1] + d * Math.sin(a)), 5, 'var(--ink)');
+            }
+            const names = { accurate_precise: 'accurate and precise', precise: 'precise, not accurate', accurate: 'accurate, not precise', neither: 'neither' };
+            return figure(id, 300, 290, part(id, 'target', tg) + part(id, 'shots', sh) + (p.name === false ? '' : tx(cx, 278, names[p.kind] || '', { anchor: 'middle', size: 20 })), label,
+                key([['target', 'target: the centre is the true value'], ['shots', 'readings']]));
         }
     });
 

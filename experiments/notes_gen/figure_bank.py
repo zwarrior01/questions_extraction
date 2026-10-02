@@ -3,6 +3,7 @@
 A chapter's bank holds
   * textbook figures (origin "textbook"): every figure and table of the NCERT chapter, rebuilt with a figure tool
     (written by hand or by a model, then checked here), and
+  * figures beyond the book (origin "extra"): instruments and ideas the chapter needs but does not draw, and
   * figures used in that chapter's notes (origin "notes"), collected from frontend/notes/data/chapters/<id>/*.note.json.
 
 Every figure is {id, book_ref, title, caption, section, topic_id, subtopic_id, tool, params, status}. Notes and
@@ -114,7 +115,8 @@ def write_index(banks: list) -> str:
         rows.append({"chapter_id": b["chapter_id"], "chapter": b.get("chapter"), "chapter_number": b.get("chapter_number"),
                      "class": b.get("class"), "subject": b.get("subject"), "unit": b.get("unit"), "book": b.get("book"),
                      "file": f"{b['chapter_id']}.json", "textbook": sum(f.get("origin") == "textbook" for f in figs),
-                     "notes": sum(f.get("origin") == "notes" for f in figs), "errors": sum(f.get("status") == "error" for f in figs)})
+                     "notes": sum(f.get("origin") == "notes" for f in figs),
+                     "extra": sum(f.get("origin") == "extra" for f in figs), "errors": sum(f.get("status") == "error" for f in figs)})
     rows.sort(key=lambda r: (r["class"] or "", r["subject"] or "", r["chapter_number"] or 0))
     path = os.path.join(BANK, "index.json")
     json.dump({"schema": SCHEMA, "chapters": rows}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -133,5 +135,6 @@ if __name__ == "__main__":
         figs = b["figures"]
         bad = [f["id"] for f in figs if f.get("status") == "error"]
         print(f"  {b.get('class')} · {b.get('subject')} · ch {b.get('chapter_number')} {b.get('chapter')}: "
-              f"{sum(f['origin'] == 'textbook' for f in figs)} textbook, {sum(f['origin'] == 'notes' for f in figs)} from notes"
+              f"{sum(f['origin'] == 'textbook' for f in figs)} textbook, {sum(f['origin'] == 'extra' for f in figs)} beyond the book, "
+              f"{sum(f['origin'] == 'notes' for f in figs)} from notes"
               + (f", ERRORS: {bad}" if bad else ", all checked"))
