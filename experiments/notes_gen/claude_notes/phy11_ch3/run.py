@@ -37,6 +37,11 @@ def walk_strings(x):
 
 
 total = 0
+# every part each bank figure (and each of its panels) really draws: links must point at one of them
+_bp = json.loads(core.subprocess.run(["node", os.path.join("experiments", "notes_gen", "bankparts.js"), os.getcwd(), build.CH],
+                                     capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+DRAWN = {f["fig_id"]: set(f["parts"]) for f in _bp}
+DRAWN.update({f"{f['fig_id']}-{k}": set(v) for f in _bp for k, v in (f.get("panels") or {}).items()})
 notes = [core.autolink(core.balance_answers(n)) for n in notes]   # spread answer positions, link part names to figures (as the pipeline does)
 for n in notes:
     path = os.path.join(build.OUT, f"{n['topic']['number']}.note.json")
@@ -56,12 +61,15 @@ for n in notes:
         for fig, part in re.findall(r"\{\{([\w-]+)\.([\w-]+)\|", s):
             if fig not in figs and not any(fig.startswith(f + "-") for f in figs):   # panels: <fig>-a, -b
                 probs.append(f"link to missing figure {fig}.{part}")
+            elif fig in DRAWN and part not in DRAWN[fig]:
+                probs.append(f"link to a part the figure does not draw: {fig}.{part}")
         if "***" in s:
             probs.append(f"bold-italic markup: {s[:60]}")
     answers = [q["answer"] for b in blocks if b["type"] == "check" for q in b["questions"]]
     words = sum(len(re.sub(r"[$*_=]", "", s).split()) for s in walk_strings({"i": n["intro"], "s": n["subtopics"]}))
     total += words
-    print(f"{n['topic']['number']} {n['topic']['name']}: {len(n['subtopics'])} subtopics, {len(blocks)} blocks, "
+    links = sum(len(re.findall(r"\{\{[\w-]+\.[\w-]+\|", s)) for s in walk_strings(n))
+    print(f"{n['topic']['number']} {n['topic']['name']}: {len(n['subtopics'])} subtopics, {len(blocks)} blocks, {links} figure links, "
           f"{len(figs)} figures, {len(answers)} MCQs (answer positions {sorted(set(answers))}), ~{words} words, "
           f"problems: {probs or 'none'}")
 

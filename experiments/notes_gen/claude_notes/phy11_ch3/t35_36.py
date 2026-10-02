@@ -5,13 +5,15 @@ resolve = [
     P("rs-p1", r"Adding vectors combines them into one. **Resolving** does the reverse: it splits one vector into two (or three) "
                r"vectors along chosen directions that **add back to it**. These pieces are its **components**, and they turn "
                r"vector problems into ordinary arithmetic.", c=["resolution"]),
-    D("rs-d1", "Resolution along two given vectors", r"If $\mathbf{a}$ and $\mathbf{b}$ are any two non-zero vectors in a plane with "
-      r"different directions, every vector $\mathbf{A}$ in that plane can be written as $\mathbf{A} = \lambda\mathbf{a} + \mu\mathbf{b}$, "
-      r"with $\lambda$ and $\mu$ real numbers. $\lambda\mathbf{a}$ and $\mu\mathbf{b}$ are the **component vectors** of $\mathbf{A}$ "
+    D("rs-d1", "Resolution along two given vectors", r"If {{@fig-3-8/a:a|$\mathbf{a}$}} and {{@fig-3-8/a:b|$\mathbf{b}$}} are any two non-zero vectors in a plane with "
+      r"different directions, every vector {{@fig-3-8/b:A|$\mathbf{A}$}} in that plane can be written as $\mathbf{A} = \lambda\mathbf{a} + \mu\mathbf{b}$, "
+      r"with $\lambda$ and $\mu$ real numbers. {{@fig-3-8/b:λa|$\lambda\mathbf{a}$}} and {{@fig-3-8/b:μb|$\mu\mathbf{b}$}} are the "
+      r"**component vectors** of $\mathbf{A}$ "
       r"along $\mathbf{a}$ and $\mathbf{b}$.", r"\mathbf{A} = \lambda\mathbf{a} + \mu\mathbf{b}",
       quick=r"$\mathbf{A} = \lambda\mathbf{a} + \mu\mathbf{b}$ for any two non-collinear $\mathbf{a}$, $\mathbf{b}$ in the plane.", c=["resolution"]),
-    BF("phy11-03-fig-3-8", r"(a) Two non-collinear vectors $\mathbf{a}$ and $\mathbf{b}$. (b) Through O draw a line parallel to $\mathbf{a}$, "
-       r"through P a line parallel to $\mathbf{b}$; they meet at Q. Then $\mathbf{A} = \mathbf{OQ} + \mathbf{QP} = \lambda\mathbf{a} + \mu\mathbf{b}$.",
+    BF("phy11-03-fig-3-8", r"(a) Two non-collinear vectors {{@fig-3-8/a:a|$\mathbf{a}$}} and {{@fig-3-8/a:b|$\mathbf{b}$}}. (b) Through O draw a "
+       r"line parallel to $\mathbf{a}$, through P a line parallel to $\mathbf{b}$; they meet at Q. Then {{@fig-3-8/b:A|$\mathbf{A}$}} $= "
+       r"\mathbf{OQ} + \mathbf{QP} =$ {{@fig-3-8/b:λa|$\lambda\mathbf{a}$}} + {{@fig-3-8/b:μb|$\mu\mathbf{b}$}}.",
        c=["resolution"]),
     P("rs-p2", r"Any two directions work, but the most convenient pair is **two perpendicular axes**, $x$ and $y$. To describe "
                r"directions along the axes we use unit vectors.", c=["unit-vector"]),
@@ -23,27 +25,31 @@ unit = [
       r"\"how much\" times \"which way\".", r"\hat{n} = \frac{\mathbf{A}}{|\mathbf{A}|}, \qquad \mathbf{A} = |\mathbf{A}|\,\hat{n}",
       quick=r"Unit vector: magnitude 1, no unit, direction only; $\hat{n} = \mathbf{A}/A$.", c=["unit-vector"]),
     L("uv-l1", [
-        r"$\hat{i}$, $\hat{j}$, $\hat{k}$: unit vectors along the $x$-, $y$- and $z$-axes (printed bold with a cap).",
+        r"{{@fig-3-9/a:î|$\hat{i}$}}, {{@fig-3-9/a:ĵ|$\hat{j}$}}, {{@fig-3-9/a:k̂|$\hat{k}$}}: unit vectors along the $x$-, $y$- and "
+        r"$z$-axes (printed bold with a cap).",
         r"Each has magnitude 1: $|\hat{i}| = |\hat{j}| = |\hat{k}| = 1$ (Eq. 3.9).",
         "They are mutually perpendicular, and form a right-handed set.",
         r"Multiplying a unit vector by a number gives a vector of that size in that direction: $5\hat{i}$ is 5 units along $+x$.",
         r"For motion in a plane (this chapter) only two of them, $\hat{i}$ and $\hat{j}$, are needed.",
     ], title=r"The axis unit vectors $\hat{i}$, $\hat{j}$, $\hat{k}$", quick=r"$\hat{i}$, $\hat{j}$, $\hat{k}$: magnitude 1, along x, y, z, mutually perpendicular.",
        c=["unit-vector"]),
-    BF("phy11-03-fig-3-9", r"(a) Unit vectors $\hat{i}$, $\hat{j}$, $\hat{k}$ along the axes. (b) $\mathbf{A}$ resolved into $\mathbf{A_1}$ "
-       r"along $x$ and $\mathbf{A_2}$ along $y$. (c) $\mathbf{A_1} = A_x\hat{i}$ and $\mathbf{A_2} = A_y\hat{j}$.", c=["components"]),
+    BF("phy11-03-fig-3-9", r"(a) Unit vectors {{@fig-3-9/a:î|$\hat{i}$}}, {{@fig-3-9/a:ĵ|$\hat{j}$}}, {{@fig-3-9/a:k̂|$\hat{k}$}} along the axes. "
+       r"(b) {{@fig-3-9/b:A|$\mathbf{A}$}} resolved into {{@fig-3-9/b:A_1|$\mathbf{A_1}$}} along $x$ and {{@fig-3-9/b:A_2|$\mathbf{A_2}$}} along $y$. "
+       r"(c) {{@fig-3-9/c:A_x î|$\mathbf{A_1} = A_x\hat{i}$}} and {{@fig-3-9/c:A_y ĵ|$\mathbf{A_2} = A_y\hat{j}$}}.", c=["components"]),
     TRAP("uv-tr1", r"A unit vector has **no unit** (it is a pure direction). \"Unit vector has dimension\" is false: dividing $\mathbf{A}$ "
                    r"by its own magnitude cancels the unit.", quick="Unit vector: magnitude 1, dimensionless, no unit.", c=["unit-vector"]),
 ]
 
 rect = [
-    D("rc-d1", "Rectangular components", r"Drop perpendiculars from the head of $\mathbf{A}$ to the axes. Then "
-      r"$\mathbf{A} = A_x\hat{i} + A_y\hat{j}$, where the numbers $A_x$ and $A_y$ are the **x- and y-components**. If $\mathbf{A}$ "
+    D("rc-d1", "Rectangular components", r"Drop {{@extra-resolve:construction|perpendiculars}} from the head of {{@extra-resolve:A|$\mathbf{A}$}} to the axes. Then "
+      r"$\mathbf{A} = A_x\hat{i} + A_y\hat{j}$ ({{@fig-3-9/c:A_x î|$A_x\hat{i}$}} along $x$, {{@fig-3-9/c:A_y ĵ|$A_y\hat{j}$}} along $y$), "
+      r"where the numbers $A_x$ and $A_y$ are the {{@extra-resolve:components|**x- and y-components**}}. If $\mathbf{A}$ "
       r"makes angle $\theta$ with the $x$-axis: $A_x = A\cos\theta$, $A_y = A\sin\theta$.",
       r"\mathbf{A} = A_x\hat{i} + A_y\hat{j},\quad A_x = A\cos\theta,\quad A_y = A\sin\theta",
       quick=r"$A_x = A\cos\theta$, $A_y = A\sin\theta$ ($\theta$ from the $x$-axis).", c=["components"]),
-    BF("phy11-03-extra-resolve", r"$A_x = A\cos\theta$ and $A_y = A\sin\theta$. Turn $\theta$ past $90^\circ$ and watch $A_x$ become "
-       r"negative. Play drops the perpendiculars from the head of $\mathbf{A}$ onto the axes.", c=["components"]),
+    BF("phy11-03-extra-resolve", r"{{@extra-resolve:components|$A_x = A\cos\theta$ and $A_y = A\sin\theta$}}. Turn $\theta$ past $90^\circ$ "
+       r"and watch $A_x$ become negative. Play drops {{@extra-resolve:construction|the perpendiculars}} from the head of "
+       r"{{@extra-resolve:A|$\mathbf{A}$}} onto the axes.", c=["components"]),
     FX("rc-fx", "Magnitude and direction from components", r"A = \sqrt{A_x^2 + A_y^2}, \qquad \tan\theta = \frac{A_y}{A_x}",
        quick=r"$A = \sqrt{A_x^2 + A_y^2}$, $\tan\theta = A_y/A_x$.",
        where=[["A", "magnitude of the vector"], ["A_x, A_y", "its x- and y-components (numbers, may be negative)"], [r"\theta", "angle of the vector with the +x axis"]],
@@ -145,11 +151,12 @@ analytic = [
 cosines = [
     P("lc-p1", r"Often you know two vectors only by their **magnitudes and the angle $\theta$ between them** (tails together), not by "
                r"their components. Geometry then gives the resultant directly.", c=["law-of-cosines"]),
-    BF("phy11-03-fig-3-10", r"$\mathbf{OP} = \mathbf{A}$ and $\mathbf{OQ} = \mathbf{B}$ at angle $\theta$; $\mathbf{OS} = \mathbf{R}$. "
+    BF("phy11-03-fig-3-10", r"{{@fig-3-10:A|$\mathbf{OP} = \mathbf{A}$}} and {{@fig-3-10:B|$\mathbf{OQ} = \mathbf{B}$}} at angle $\theta$; "
+       r"{{@fig-3-10:R|$\mathbf{OS} = \mathbf{R}$}}. "
        r"SN ⟂ ON and PM ⟂ OS give the law of cosines and the law of sines.", c=["law-of-cosines"]),
     DER("lc-der", "Law of cosines (Example 3.2)", r"magnitudes $A$, $B$ and the angle $\theta$ between $\mathbf{A}$ and $\mathbf{B}$",
-        [(r"OS^2 = ON^2 + SN^2", "right-angled triangle OSN (Pythagoras)"),
-         (r"ON = OP + PN = A + B\cos\theta", "PS is parallel and equal to B; PN is its projection"),
+        [(r"OS^2 = ON^2 + SN^2", r"right-angled triangle OSN (Pythagoras); OS is {{@fig-3-10:R|the resultant $\mathbf{R}$}}"),
+         (r"ON = OP + PN = A + B\cos\theta", r"OP is {{@fig-3-10:A|$\mathbf{A}$}}; PS is parallel and equal to {{@fig-3-10:B|$\mathbf{B}$}}, and PN is its projection"),
          (r"SN = B\sin\theta", "the height of S above the line OP"),
          (r"R^2 = (A + B\cos\theta)^2 + (B\sin\theta)^2", "substitute"),
          (r"R^2 = A^2 + B^2(\cos^2\theta + \sin^2\theta) + 2AB\cos\theta", "expand"),
@@ -158,7 +165,7 @@ cosines = [
         c=["law-of-cosines"]),
     FX("lc-fx1", "Direction of the resultant", r"\tan\alpha = \frac{B\sin\theta}{A + B\cos\theta}",
        quick=r"$\tan\alpha = \dfrac{B\sin\theta}{A + B\cos\theta}$, $\alpha$ = angle of $\mathbf{R}$ with $\mathbf{A}$.",
-       where=[[r"\alpha", r"angle between $\mathbf{R}$ and $\mathbf{A}$"], [r"B\sin\theta", "SN, the height"], [r"A + B\cos\theta", "ON, the base"]],
+       where=[[r"\alpha", r"angle between {{@fig-3-10:R|$\mathbf{R}$}} and {{@fig-3-10:A|$\mathbf{A}$}}"], [r"B\sin\theta", "SN, the height"], [r"A + B\cos\theta", "ON, the base"]],
        note=r"Also $\sin\alpha = \dfrac{B}{R}\sin\theta$ (Eq. 3.24e).", c=["law-of-cosines"]),
     FX("lc-fx2", "Law of sines", r"\frac{R}{\sin\theta} = \frac{A}{\sin\beta} = \frac{B}{\sin\alpha}",
        quick=r"$\dfrac{R}{\sin\theta} = \dfrac{A}{\sin\beta} = \dfrac{B}{\sin\alpha}$.",
@@ -181,13 +188,15 @@ cosines = [
       c=["law-of-cosines"]),
     EX("lc-ex1", r"**Example 3.3** A motorboat heads north at 25 km/h; the water current is 10 km/h towards $60^\circ$ east of south. "
                  r"Find the resultant velocity of the boat.", [
-        r"Angle between the boat's velocity (north) and the current (60° east of south) is $180^\circ - 60^\circ = 120^\circ$.",
+        r"Angle between {{@fig-3-11:v_b|the boat's velocity $\mathbf{v_b}$}} (north) and {{@fig-3-11:v_c|the current $\mathbf{v_c}$}} "
+        r"(60° east of south) is $180^\circ - 60^\circ = 120^\circ$.",
         r"Law of cosines: $R = \sqrt{25^2 + 10^2 + 2(25)(10)\cos 120^\circ} = \sqrt{625 + 100 - 250} = \sqrt{475} \approx 21.8$ km/h.",
         r"Law of sines for the direction: $\sin\phi = \dfrac{v_c}{R}\sin 120^\circ = \dfrac{10 \times 0.866}{21.8} \approx 0.397$, so $\phi \approx 23.4^\circ$.",
-        r"The boat moves at about **22 km/h, 23.4° east of north**. Check by components: north $25 - 10\cos 60^\circ = 20$, east $10\sin 60^\circ = 8.66$, "
+        r"{{@fig-3-11:R|The boat moves}} at about **22 km/h, 23.4° east of north**. Check by components: north $25 - 10\cos 60^\circ = 20$, east $10\sin 60^\circ = 8.66$, "
         r"$\tan\phi = 8.66/20$ gives the same angle.",
     ], c=["law-of-sines"]),
-    BF("phy11-03-fig-3-11", r"The boat's velocity $\mathbf{v_b}$ (north) and the current $\mathbf{v_c}$ (60° east of south) add to $\mathbf{R}$, "
+    BF("phy11-03-fig-3-11", r"The boat's velocity {{@fig-3-11:v_b|$\mathbf{v_b}$}} (north) and the current {{@fig-3-11:v_c|$\mathbf{v_c}$}} "
+       r"(60° east of south) add to {{@fig-3-11:R|$\mathbf{R}$}}, "
        r"about 21.8 km/h at 23.4° east of north.", c=["law-of-sines"]),
     TRAP("lc-tr1", r"In $R^2 = A^2 + B^2 + 2AB\cos\theta$, $\theta$ is the angle between the vectors **with their tails together**. In the "
                    r"motorboat problem it is $120^\circ$, not $60^\circ$; using $60^\circ$ gives 31.2 km/h, which is wrong.",

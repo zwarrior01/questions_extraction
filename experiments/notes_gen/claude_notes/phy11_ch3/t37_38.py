@@ -7,13 +7,13 @@ position = [
     FX("mp-fx1", "Position vector in a plane", r"\mathbf{r} = x\hat{i} + y\hat{j}",
        quick=r"$\mathbf{r} = x\hat{i} + y\hat{j}$: the components of $\mathbf{r}$ are the coordinates.",
        where=[["x, y", "the coordinates of the particle = the components of r"]], c=["position"]),
-    D("mp-d1", "Displacement in a plane", r"If the particle moves from P (position $\mathbf{r}$, time $t$) to P′ (position $\mathbf{r'}$, "
-      r"time $t'$), its displacement is $\Delta\mathbf{r} = \mathbf{r'} - \mathbf{r}$, directed **from P to P′**. In components each "
+    D("mp-d1", "Displacement in a plane", r"If the particle moves from P ({{@fig-3-12/b:r|position $\mathbf{r}$}}, time $t$) to P′ ({{@fig-3-12/b:r2|position $\mathbf{r'}$}}, "
+      r"time $t'$), its displacement is {{@fig-3-12/b:dr|$\Delta\mathbf{r} = \mathbf{r'} - \mathbf{r}$}}, directed **from P to P′**. In components each "
       r"coordinate simply changes: $\Delta\mathbf{r} = \Delta x\,\hat{i} + \Delta y\,\hat{j}$ with $\Delta x = x' - x$, $\Delta y = y' - y$.",
       r"\Delta\mathbf{r} = \mathbf{r'} - \mathbf{r} = \Delta x\,\hat{i} + \Delta y\,\hat{j}",
       quick=r"$\Delta\mathbf{r} = \mathbf{r'} - \mathbf{r} = \Delta x\,\hat{i} + \Delta y\,\hat{j}$ (Eqs. 3.25, 3.26).", c=["displacement-2d"]),
-    BF("phy11-03-fig-3-12", r"(a) The position vector $\mathbf{r} = x\hat{i} + y\hat{j}$. (b) The displacement $\Delta\mathbf{r}$ from P to P′ "
-       r"along the chord, and the average velocity, which points the same way.", c=["displacement-2d"]),
+    BF("phy11-03-fig-3-12", r"(a) {{@fig-3-12/a:r|The position vector $\mathbf{r} = x\hat{i} + y\hat{j}$}}. (b) {{@fig-3-12/b:dr|The "
+       r"displacement $\Delta\mathbf{r}$}} from P to P′ along the chord, and {{@fig-3-12/b:direction|the average velocity, which points the same way}}.", c=["displacement-2d"]),
     EX("mp-ex1", r"A particle is at $(2\text{ m}, 3\text{ m})$ at $t = 0$ and at $(13\text{ m}, 14\text{ m})$ at $t = 5$ s. Find its displacement "
                  r"and average velocity over these 5 s.", [
         r"$\Delta\mathbf{r} = (13 - 2)\hat{i} + (14 - 3)\hat{j} = 11\hat{i} + 11\hat{j}$ m.",
@@ -30,28 +30,31 @@ position = [
 
 velocity = [
     D("ve-d1", "Average velocity", r"The displacement divided by the time taken: $\bar{\mathbf{v}} = \dfrac{\Delta\mathbf{r}}{\Delta t} = "
-      r"\dfrac{\Delta x}{\Delta t}\hat{i} + \dfrac{\Delta y}{\Delta t}\hat{j}$. It is a vector **in the direction of** $\Delta\mathbf{r}$.",
+      r"\dfrac{\Delta x}{\Delta t}\hat{i} + \dfrac{\Delta y}{\Delta t}\hat{j}$. It is a vector {{@fig-3-12/b:direction|**in the direction of** $\Delta\mathbf{r}$}}.",
       r"\bar{\mathbf{v}} = \frac{\Delta\mathbf{r}}{\Delta t}", quick=r"$\bar{\mathbf{v}} = \Delta\mathbf{r}/\Delta t$, along $\Delta\mathbf{r}$.",
       c=["average-velocity"]),
     D("ve-d2", "Velocity (instantaneous)", r"The limit of the average velocity as the time interval shrinks to zero: "
       r"$\mathbf{v} = \lim_{\Delta t \to 0}\dfrac{\Delta\mathbf{r}}{\Delta t} = \dfrac{d\mathbf{r}}{dt}$.",
       r"\mathbf{v} = \lim_{\Delta t \to 0}\frac{\Delta\mathbf{r}}{\Delta t} = \frac{d\mathbf{r}}{dt}",
       quick=r"$\mathbf{v} = d\mathbf{r}/dt$; it is **tangent to the path**, in the direction of motion.", c=["velocity-tangent"]),
-    BF("phy11-03-fig-3-13", r"As $\Delta t$ shrinks from (a) to (c), $\Delta\mathbf{r}$ shrinks and turns; in the limit (d) it lies along the "
-       r"tangent. Press Play to watch P′ slide towards P.", c=["velocity-tangent"]),
-    P("ve-p1", r"Why the tangent? $\Delta\mathbf{r}$ is a **chord** of the path from P to P′. As P′ moves closer to P the chord turns, and "
-               r"in the limit it lines up with the **tangent at P**. The velocity therefore always points ==along the tangent to the "
+    BF("phy11-03-fig-3-13", r"As $\Delta t$ shrinks from (a) to (c), {{@fig-3-13/a:dr|$\Delta\mathbf{r}$}} shrinks and turns; in the limit (d) "
+       r"{{@fig-3-13/d:direction|it lies along the tangent}}. Press Play to watch P′ slide towards P.", c=["velocity-tangent"]),
+    P("ve-p1", r"Why the tangent? {{@fig-3-13/a:dr|$\Delta\mathbf{r}$ is a **chord**}} of {{@fig-3-13/a:path|the path}} from P to P′. "
+               r"As P′ moves closer to P the chord turns ({{@fig-3-13/b:dr|b}}, {{@fig-3-13/c:dr|c}}), and in the limit it lines up with "
+               r"{{@fig-3-13/d:direction|the **tangent at P**}}. The velocity therefore always points ==along the tangent to the "
                r"path, in the direction of motion==.", c=["velocity-tangent"]),
     DER("ve-der", "Velocity in components", r"$\mathbf{r} = x\hat{i} + y\hat{j}$ with $x(t)$ and $y(t)$ known",
         [(r"\mathbf{v} = \lim_{\Delta t \to 0}\left(\frac{\Delta x}{\Delta t}\hat{i} + \frac{\Delta y}{\Delta t}\hat{j}\right)", "average velocity in components, then the limit"),
          (r"\mathbf{v} = \hat{i}\frac{dx}{dt} + \hat{j}\frac{dy}{dt}", r"$\hat{i}$ and $\hat{j}$ are constant, so the limit acts on each component")],
         r"\mathbf{v} = v_x\hat{i} + v_y\hat{j},\quad v_x = \frac{dx}{dt},\; v_y = \frac{dy}{dt}",
         quick=r"$v_x = dx/dt$, $v_y = dy/dt$; $v = \sqrt{v_x^2 + v_y^2}$, $\tan\theta = v_y/v_x$.", c=["velocity-components"]),
-    BF("phy11-03-fig-3-14", r"The velocity $\mathbf{v}$ at a point and its components: $v_x = v\cos\theta$, $v_y = v\sin\theta$.",
+    BF("phy11-03-fig-3-14", r"{{@fig-3-14:v|The velocity $\mathbf{v}$}} at a point and {{@fig-3-14:components|its components: "
+       r"$v_x = v\cos\theta$, $v_y = v\sin\theta$}}.",
        c=["velocity-components"]),
     FX("ve-fx", "Speed and direction of motion", r"v = \sqrt{v_x^2 + v_y^2},\qquad \tan\theta = \frac{v_y}{v_x}",
        quick=r"$v = \sqrt{v_x^2 + v_y^2}$; $\theta = \tan^{-1}(v_y/v_x)$ with the $x$-axis.",
-       where=[["v", "speed, the magnitude of the velocity"], [r"\theta", "direction of motion, measured from the x-axis"]], c=["velocity-components"]),
+       where=[["v", r"speed, the magnitude of {{@fig-3-14:v|the velocity}}"], [r"\theta", "direction of motion, measured from the x-axis"],
+              ["v_x, v_y", r"{{@fig-3-14:components|the components}} along the axes"]], c=["velocity-components"]),
     T("ve-t1", ["", "Average speed", "Magnitude of average velocity"], [
         ["Definition", "total path length ÷ time", "|displacement| ÷ time"],
         ["Depends on", "the whole path", "only the end points"],
@@ -89,7 +92,7 @@ velocity = [
 
 accel = [
     D("ac-d1", "Average acceleration", r"The change in velocity divided by the time taken: $\bar{\mathbf{a}} = \dfrac{\Delta\mathbf{v}}{\Delta t}$, "
-      r"in the direction of $\Delta\mathbf{v} = \mathbf{v'} - \mathbf{v}$ (found by the triangle law). In components: "
+      r"in the direction of {{@fig-3-15/a:triangle|$\Delta\mathbf{v} = \mathbf{v'} - \mathbf{v}$}} (found by the triangle law). In components: "
       r"$\bar{\mathbf{a}} = \dfrac{\Delta v_x}{\Delta t}\hat{i} + \dfrac{\Delta v_y}{\Delta t}\hat{j}$.",
       r"\bar{\mathbf{a}} = \frac{\Delta\mathbf{v}}{\Delta t}", quick=r"$\bar{\mathbf{a}} = \Delta\mathbf{v}/\Delta t$, along $\Delta\mathbf{v}$.",
       c=["average-acceleration"]),
@@ -97,8 +100,9 @@ accel = [
       r"a_x\hat{i} + a_y\hat{j}$ with $a_x = \dfrac{dv_x}{dt}$, $a_y = \dfrac{dv_y}{dt}$.",
       r"\mathbf{a} = \frac{d\mathbf{v}}{dt},\quad a_x = \frac{dv_x}{dt},\; a_y = \frac{dv_y}{dt}",
       quick=r"$\mathbf{a} = d\mathbf{v}/dt$; $a_x = dv_x/dt$, $a_y = dv_y/dt$.", c=["acceleration"]),
-    BF("phy11-03-fig-3-15", r"Average acceleration lies along $\Delta\mathbf{v} = \mathbf{v'} - \mathbf{v}$; as $\Delta t$ shrinks, $\Delta\mathbf{v}$ "
-       r"turns, and in the limit (d) it gives the direction of the acceleration.", c=["acceleration"]),
+    BF("phy11-03-fig-3-15", r"Average acceleration lies along {{@fig-3-15/a:triangle|$\Delta\mathbf{v} = \mathbf{v'} - \mathbf{v}$}}, made from "
+       r"{{@fig-3-15/a:v|$\mathbf{v}$}} and {{@fig-3-15/a:v2|$\mathbf{v'}$}}; as $\Delta t$ shrinks, $\Delta\mathbf{v}$ turns, and in the limit (d) "
+       r"{{@fig-3-15/d:direction|it gives the direction of the acceleration}}.", c=["acceleration"]),
     P("ac-p1", r"**A key difference from one dimension.** Along a line, velocity and acceleration are always on the same line (same or "
                r"opposite direction). In a plane, $\mathbf{v}$ and $\mathbf{a}$ can make **any angle from $0^\circ$ to $180^\circ$**: in a "
                r"projectile the angle changes continuously; in uniform circular motion it is always $90^\circ$.", c=["acceleration"]),

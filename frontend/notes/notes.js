@@ -816,6 +816,15 @@
         const svg = $(`#nb-page svg[data-fig="${(window.CSS && CSS.escape) ? CSS.escape(figId) : figId}"]`);
         return svg ? svg.closest('figure.figure') : null;
     }
+    // a figure's caption as one line of plain text: KaTeX keeps a hidden MathML copy with the LaTeX source,
+    // so plain textContent would read "B\mathbf{B}B"
+    function captionText(fig) {
+        const cap = fig.querySelector('figcaption');
+        if (!cap) return 'Figure';
+        const c = cap.cloneNode(true);
+        c.querySelectorAll('.katex-mathml, annotation').forEach(n => n.remove());
+        return c.textContent.replace(/\s+/g, ' ').trim();
+    }
     function figuresLinkedFrom(el) {
         const out = [];
         $$('.fig-link', el).forEach(l => {
@@ -947,8 +956,7 @@
             const body = el.querySelector('.fp-body');
             body.innerHTML = '';
             body.appendChild(cloneFigure(fig, 'peek'));
-            const cap = fig.querySelector('figcaption');
-            el.querySelector('.fp-title').textContent = (cap ? cap.textContent : 'Figure').replace(/\s+/g, ' ').trim();
+            el.querySelector('.fp-title').textContent = captionText(fig);
             peek.fig = fig;
         }
         peek.link = link;
@@ -1050,8 +1058,7 @@
             body.innerHTML = '';
             body.appendChild(cloneFigure(fig));
             if (QF.wireLive) QF.wireLive(body);
-            const cap = fig.querySelector('figcaption');
-            el.querySelector('.fd-title').textContent = (cap ? cap.textContent : 'Figure').replace(/\s+/g, ' ').trim();
+            el.querySelector('.fd-title').textContent = captionText(fig);
             dock.fig = fig;
         }
         // Shown while scrolling: only the small tab / pill, so the page never re-flows on its own. Once the reader has

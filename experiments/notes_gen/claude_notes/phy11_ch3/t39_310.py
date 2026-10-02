@@ -12,21 +12,21 @@ pintro = [
                r"only the other changes.", c=["projectile"]),
     T("pj-t1", ["", "Horizontal ($x$)", "Vertical ($y$, up positive)"], [
         ["Acceleration", r"$a_x = 0$", r"$a_y = -g$"],
-        ["Initial velocity", r"$v_{0x} = v_0\cos\theta_0$", r"$v_{0y} = v_0\sin\theta_0$"],
-        ["Velocity at time $t$", r"$v_x = v_0\cos\theta_0$ (**never changes**)", r"$v_y = v_0\sin\theta_0 - gt$"],
+        [r"{{@fig-3-16:launch|Initial velocity}}", r"{{@fig-3-16:components|$v_{0x} = v_0\cos\theta_0$}}", r"{{@fig-3-16:components|$v_{0y} = v_0\sin\theta_0$}}"],
+        [r"{{@fig-3-17:velocities|Velocity at time $t$}}", r"$v_x = v_0\cos\theta_0$ (**never changes**)", r"$v_y = v_0\sin\theta_0 - gt$"],
         ["Position at time $t$", r"$x = (v_0\cos\theta_0)\,t$", r"$y = (v_0\sin\theta_0)\,t - \tfrac{1}{2}gt^2$"],
         ["Like", "uniform motion along a line", "a ball thrown straight up (Chapter 2)"],
     ], title=r"A projectile = uniform motion across + free fall up and down (launched from the origin at angle $\theta_0$)",
        quick=r"$x = (v_0\cos\theta_0)t$, $y = (v_0\sin\theta_0)t - \tfrac{1}{2}gt^2$; $v_x$ constant, $v_y = v_0\sin\theta_0 - gt$.",
        c=["projectile-equations"]),
-    BF("phy11-03-fig-3-16", r"The launch velocity $\mathbf{v_0}$ at angle $\theta_0$ splits into $v_0\cos\theta_0$ (horizontal, unchanged for the "
-       r"whole flight) and $v_0\sin\theta_0$ (vertical, reduced by gravity).", c=["projectile-equations"]),
-    BF("phy11-03-fig-3-17", r"The velocity and its components at several points: $v_x$ is the same everywhere; $v_y$ shrinks to zero at the top, "
+    BF("phy11-03-fig-3-16", r"{{@fig-3-16:launch|The launch velocity $\mathbf{v_0}$}} at angle $\theta_0$ splits into "
+       r"{{@fig-3-16:components|$v_0\cos\theta_0$ (horizontal, unchanged for the whole flight) and $v_0\sin\theta_0$ (vertical, reduced by gravity)}}.", c=["projectile-equations"]),
+    BF("phy11-03-fig-3-17", r"{{@fig-3-17:velocities|The velocity and its components}} at several points of {{@fig-3-17:path|the path}}: $v_x$ is the same everywhere; $v_y$ shrinks to zero at the top, "
        r"then grows downward. Press Play to fly it.", c=["projectile-equations"]),
     L("pj-l1", [
-        r"**At the highest point** $v_y = 0$: the velocity is horizontal, equal to $v_0\cos\theta_0$. This is the **minimum speed** (not zero, unless thrown straight up).",
+        r"**At the highest point** $v_y = 0$: {{@fig-3-17:velocities|the velocity is horizontal}}, equal to $v_0\cos\theta_0$. This is the **minimum speed** (not zero, unless thrown straight up).",
         r"**The acceleration is $g$ downward at every point**, including the top. At the top, $\mathbf{v}$ and $\mathbf{a}$ are perpendicular.",
-        r"**Symmetry:** at equal heights on the way up and down the speed is the same; $v_x$ is unchanged and $v_y$ just reverses sign.",
+        r"**Symmetry:** at equal heights on the way up and down {{@fig-3-17:path|the path}} the speed is the same; $v_x$ is unchanged and $v_y$ just reverses sign.",
         r"**Landing at the launch level** the velocity is $v_0\cos\theta_0\,\hat{i} - v_0\sin\theta_0\,\hat{j}$: same speed, angle $\theta_0$ below the horizontal.",
     ], title="What the components tell you", quick=r"Top: $v = v_0\cos\theta_0$ (minimum), $a = g$ down; symmetric up and down.", c=["projectile-features"]),
     TIP("pj-tip", r"The vertical motion is exactly Chapter 2's free fall, so its third equation works too: at height $y$, "
@@ -56,7 +56,7 @@ ppath = [
         r"y = (\tan\theta_0)\,x - \frac{g}{2(v_0\cos\theta_0)^2}\,x^2",
         quick=r"$y = x\tan\theta_0 - \dfrac{g\,x^2}{2v_0^2\cos^2\theta_0}$: a parabola.", c=["path-equation"]),
     P("pt-p1", r"With $g$, $v_0$ and $\theta_0$ fixed, this has the form $y = ax - bx^2$ ($a$, $b$ constants): the equation of a "
-               r"**parabola**. So ==the path of a projectile is a parabola==, opening downward.", c=["path-equation"]),
+               r"**parabola**. So ==the path of a projectile is a parabola==, opening downward ({{@fig-3-17:path|see Fig. 3.17}}).", c=["path-equation"]),
     TIP("pt-tip", r"For a path $y = ax - bx^2$, the projectile is back at $y = 0$ when $x(a - bx) = 0$, i.e. at $x = a/b$: that is the range. "
                   r"And $a = \tan\theta_0$ gives the launch angle."),
     CHK("pt-chk", [
@@ -96,9 +96,9 @@ ptf = [
         r"Origin at the cliff edge, $x$ along the throw, $y$ up. Then $v_{0x} = 15$ m/s, $v_{0y} = 0$, $a_y = -9.8$ m/s$^2$.",
         r"Vertical motion only (it starts with zero vertical velocity): $-490 = -\tfrac{1}{2}(9.8)t^2$ gives $t = 10$ s.",
         r"At impact: $v_x = 15$ m/s (unchanged), $v_y = 0 - 9.8 \times 10 = -98$ m/s.",
-        r"Speed $= \sqrt{15^2 + 98^2} \approx 99$ m/s. It lands $15 \times 10 = 150$ m from the foot of the cliff.",
+        r"Speed $= \sqrt{15^2 + 98^2} \approx 99$ m/s. It lands $15 \times 10 = 150$ m from the foot of the cliff ({{@extra-cliff-throw:path|its path}}).",
     ], c=["horizontal-throw"]),
-    BF("phy11-03-extra-cliff-throw", r"Thrown horizontally at 15 m/s from 490 m: it falls for 10 s and lands 150 m out. Play it: $v_x$ never changes "
+    BF("phy11-03-extra-cliff-throw", r"Thrown horizontally at 15 m/s from 490 m: {{@extra-cliff-throw:path|it falls for 10 s and lands 150 m out}}. Play it: $v_x$ never changes "
        r"while $v_y$ grows.", c=["horizontal-throw"]),
     TRAP("tf-tr1", r"For a body thrown **horizontally**, the time of fall depends **only on the height**, $t = \sqrt{2h/g}$, not on the "
                    r"horizontal speed. A bullet fired horizontally and one dropped at the same moment from the same height land together.",
@@ -123,9 +123,10 @@ phm = [
                  r"(b) the time to return to the same level, (c) the horizontal distance to that point.", [
         r"(a) $h_m = \dfrac{(28\sin 30^\circ)^2}{2 \times 9.8} = \dfrac{14 \times 14}{19.6} = 10.0$ m.",
         r"(b) $T_f = \dfrac{2 \times 28 \times \sin 30^\circ}{9.8} = \dfrac{28}{9.8} \approx 2.9$ s.",
-        r"(c) $R = \dfrac{28^2\sin 60^\circ}{9.8} = \dfrac{784 \times 0.866}{9.8} \approx 69$ m.",
+        r"(c) $R = \dfrac{28^2\sin 60^\circ}{9.8} = \dfrac{784 \times 0.866}{9.8} \approx 69$ m ({{@extra-cricket-ball:path|the whole flight}}).",
     ], c=["max-height", "range"]),
-    BF("phy11-03-extra-cricket-ball", r"Greatest height 10 m, back to the same level after 2.9 s, 69 m away. Change the speed and the angle "
+    BF("phy11-03-extra-cricket-ball", r"{{@extra-cricket-ball:path|Greatest height 10 m, back to the same level after 2.9 s, 69 m away}}; "
+       r"{{@extra-cricket-ball:velocities|the velocity arrows}} show $v_x$ unchanged. Change the speed and the angle "
        r"and watch all three change.", c=["max-height", "range"]),
     CHK("hm-chk", [
         (r"A projectile is launched at 20 m/s at $30^\circ$ ($g = 10$ m/s$^2$). Its maximum height is:", ["20 m", "10 m", "5 m", "2.5 m"], 2,
@@ -149,10 +150,11 @@ prange = [
                  r"are equal\". Prove it.", [
         r"For $\theta_0 = 45^\circ + \alpha$ and $45^\circ - \alpha$, $2\theta_0 = 90^\circ + 2\alpha$ and $90^\circ - 2\alpha$.",
         r"$\sin(90^\circ + 2\alpha) = \sin(90^\circ - 2\alpha) = \cos 2\alpha$.",
-        r"So $R = v_0^2\sin 2\theta_0/g$ is the same for both angles.",
+        r"So $R = v_0^2\sin 2\theta_0/g$ is the same for both angles: {{@extra-complementary-angles:others|the $30^\circ$ and $60^\circ$ paths}} "
+        r"land together, while {{@extra-complementary-angles:path|$45^\circ$}} goes farthest.",
     ], c=["complementary"]),
-    BF("phy11-03-extra-complementary-angles", r"Same speed, three angles: $30^\circ$ and $60^\circ$ ($45^\circ \mp 15^\circ$) land at the same point; "
-       r"$45^\circ$ goes farthest.", c=["complementary"]),
+    BF("phy11-03-extra-complementary-angles", r"Same speed, three angles: {{@extra-complementary-angles:others|$30^\circ$ and $60^\circ$}} "
+       r"($45^\circ \mp 15^\circ$) land at the same point; {{@extra-complementary-angles:path|$45^\circ$ goes farthest}}.", c=["complementary"]),
     T("rg-t1", ["", r"Lower angle ($45^\circ - \alpha$)", r"Higher angle ($45^\circ + \alpha$)"], [
         ["Range", "same", "same"],
         ["Maximum height", "lower", "higher"],
@@ -217,27 +219,29 @@ ucm = [
       quick="Uniform circular motion: constant speed, continuously changing direction.", c=["ucm"]),
     P("uc-p1", r"A changing velocity means an **acceleration**, even at constant speed. Two questions: which way does it point, and how "
                r"big is it?", c=["ucm"]),
-    BF("phy11-03-fig-3-18", r"$\mathbf{v}$ at P and $\mathbf{v'}$ at P′ are tangents; $\Delta\mathbf{v}$ (triangle law) points into the circle. "
-       r"As $\Delta t$ shrinks from (a) to (c), $\Delta\mathbf{v}$, and so the acceleration, points at the centre.", c=["centripetal-direction"]),
+    BF("phy11-03-fig-3-18", r"{{@fig-3-18/a:v|$\mathbf{v}$ at P and $\mathbf{v'}$ at P′}} are tangents; {{@fig-3-18/a:triangle|$\Delta\mathbf{v}$ "
+       r"(triangle law)}} points into the circle. As $\Delta t$ shrinks from (a) to (c), $\Delta\mathbf{v}$, and so "
+       r"{{@fig-3-18/c:a|the acceleration, points at the centre}}.", c=["centripetal-direction"]),
     L("uc-l1", [
-        r"$\mathbf{v}$ is perpendicular to the radius $\mathbf{r}$ at P, and $\mathbf{v'}$ to $\mathbf{r'}$ at P′.",
-        r"So $\Delta\mathbf{v}$ is perpendicular to $\Delta\mathbf{r}$ (the chord PP′), and placed on the bisector of the angle between "
-        r"$\mathbf{r}$ and $\mathbf{r'}$ it **points towards the centre**.",
-        r"As $\Delta t \to 0$, P′ merges with P and the acceleration at P points **exactly at the centre**, at every point of the circle.",
+        r"{{@fig-3-18/a:v|$\mathbf{v}$}} is perpendicular to {{@fig-3-18/a:r|the radius $\mathbf{r}$}} at P, and $\mathbf{v'}$ to $\mathbf{r'}$ at P′.",
+        r"So {{@fig-3-18/a:triangle|$\Delta\mathbf{v}$}} is perpendicular to {{@fig-3-18/a:dr|$\Delta\mathbf{r}$ (the chord PP′)}}, and placed on "
+        r"the bisector of the angle between $\mathbf{r}$ and $\mathbf{r'}$ it **points towards the centre**.",
+        r"As $\Delta t \to 0$, P′ merges with P and {{@fig-3-18/c:a|the acceleration at P points **exactly at the centre**}}, at every point of the circle.",
     ], style="number", title="Why the acceleration points at the centre", quick=r"$\Delta\mathbf{v}$ points inward; in the limit $\mathbf{a}$ is along the radius, towards the centre.",
        c=["centripetal-direction"]),
     DER("uc-der", "Magnitude of the centripetal acceleration", r"radius $R$, speed $v$; angle $\Delta\theta$ between $\mathbf{r}$ and $\mathbf{r'}$",
-        [(r"\frac{|\Delta\mathbf{v}|}{v} = \frac{|\Delta\mathbf{r}|}{R}", r"triangle CPP′ ($\mathbf{r}$, $\mathbf{r'}$, $\Delta\mathbf{r}$) and triangle of $\mathbf{v}$, $\mathbf{v'}$, $\Delta\mathbf{v}$ are similar: both isosceles with the same angle $\Delta\theta$"),
+        [(r"\frac{|\Delta\mathbf{v}|}{v} = \frac{|\Delta\mathbf{r}|}{R}", r"{{@fig-3-18/a:dr|triangle CPP′ ($\mathbf{r}$, $\mathbf{r'}$, $\Delta\mathbf{r}$)}} and {{@fig-3-18/a:triangle|the triangle of $\mathbf{v}$, "
+         r"$\mathbf{v'}$, $\Delta\mathbf{v}$}} are similar: both isosceles with the same angle $\Delta\theta$"),
          (r"a = \lim_{\Delta t\to 0}\frac{|\Delta\mathbf{v}|}{\Delta t} = \frac{v}{R}\lim_{\Delta t\to 0}\frac{|\Delta\mathbf{r}|}{\Delta t}", r"$|\Delta\mathbf{v}| = (v/R)|\Delta\mathbf{r}|$"),
          (r"\lim_{\Delta t\to 0}\frac{|\Delta\mathbf{r}|}{\Delta t} = v", r"for small $\Delta t$ the chord equals the arc, $|\Delta\mathbf{r}| \approx v\Delta t$")],
         r"a_c = \frac{v^2}{R}", quick=r"$a_c = v^2/R$, directed towards the centre.", c=["centripetal-magnitude"]),
     P("uc-p2", r"This is the **centripetal** (\"centre-seeking\", a word coined by Newton) acceleration. The Dutch scientist "
                r"Christiaan Huygens published the first thorough analysis of it in 1673, though Newton probably knew it some years earlier. Its **magnitude** $v^2/R$ is "
-               r"constant, but its **direction** keeps turning to face the centre, so ==centripetal acceleration is not a constant vector==. "
+               r"constant, but {{@extra-circular-play:a|its **direction** keeps turning to face the centre}}, so ==centripetal acceleration is not a constant vector==. "
                r"That is why the constant-acceleration equations of Section 3.8 cannot be used here.", c=["centripetal-magnitude"]),
-    BF("phy11-03-extra-circular-play", r"Press Play: the speed stays the same but the velocity keeps turning, so there is an acceleration, "
-       r"always towards the centre.", c=["centripetal-direction"]),
-    D("uc-d2", "Angular speed", r"As the object goes from P to P′ the radius turns through the **angular distance** $\Delta\theta$. The "
+    BF("phy11-03-extra-circular-play", r"Press Play: the speed stays the same but {{@extra-circular-play:v|the velocity}} keeps turning, so "
+       r"there is {{@extra-circular-play:a|an acceleration, always towards the centre}}.", c=["centripetal-direction"]),
+    D("uc-d2", "Angular speed", r"As the object goes from P to P′ {{@extra-circular-play:r|the radius}} turns through the **angular distance** $\Delta\theta$. The "
       r"angular speed is the rate of turning, $\omega = \dfrac{\Delta\theta}{\Delta t}$ (in rad/s). Since the arc $\Delta s = R\,\Delta\theta$, "
       r"the linear speed is $v = R\omega$.", r"\omega = \frac{\Delta\theta}{\Delta t},\qquad v = R\omega",
       quick=r"$\omega = \Delta\theta/\Delta t$ (rad/s); $v = R\omega$.", c=["angular-speed"]),

@@ -97,18 +97,19 @@ sv = [
 posdisp = [
     P("pd-p1", r"To describe where an object is in a plane, first fix a reference point, the **origin O**. Then every position "
                r"is an arrow from O.", c=["position-vector"]),
-    D("pd-d1", "Position vector", r"The vector from the origin O to the object's position P: $\mathbf{r} = \mathbf{OP}$. Its length is "
+    D("pd-d1", "Position vector", r"The vector from the origin O to the object's position P: {{@fig-3-1/a:r|$\mathbf{r} = \mathbf{OP}$}}. Its length is "
       r"the distance of P from O; its direction is the direction in which P lies as seen from O.", r"\mathbf{r} = \mathbf{OP}",
       quick=r"Position vector $\mathbf{r} = \mathbf{OP}$: from the origin to the object.", c=["position-vector"]),
-    D("pd-d2", "Displacement vector", r"If the object moves from P (at time $t$) to P′ (at time $t'$), the vector $\mathbf{PP'}$, with its "
+    D("pd-d2", "Displacement vector", r"If the object moves from P (at time $t$) to P′ (at time $t'$), the vector {{@fig-3-1/a:vector-3|$\mathbf{PP'}$}}, with its "
       r"tail at P and its tip at P′, is the displacement. It is the **straight line from the initial to the final position**.",
       r"\mathbf{PP'} = \mathbf{r'} - \mathbf{r}",
       quick=r"Displacement = straight arrow from start to finish, $\mathbf{r'} - \mathbf{r}$.", c=["displacement"]),
-    BF("phy11-03-fig-3-1", r"(a) Position vectors $\mathbf{r}$ and $\mathbf{r'}$ and the displacement from P to P′. (b) Three different "
-       r"journeys from P to Q (PABCQ, PDQ, PBEFQ), one displacement $\mathbf{PQ}$. Press Play to draw it step by step.",
+    BF("phy11-03-fig-3-1", r"(a) Position vectors {{@fig-3-1/a:r|$\mathbf{r}$}} and {{@fig-3-1/a:r′|$\mathbf{r'}$}} and "
+       r"{{@fig-3-1/a:vector-3|the displacement from P to P′}}. (b) {{@fig-3-1/b:curve-1|Three different journeys}} from P to Q "
+       r"(PABCQ, PDQ, PBEFQ), {{@fig-3-1/b:vector-1|one displacement $\mathbf{PQ}$}}. Press Play to draw it step by step.",
        c=["displacement"]),
-    P("pd-p2", r"The displacement **depends only on the end points**, not on the route. In Fig. 3.1(b), the three journeys have "
-               r"different lengths but the same displacement $\mathbf{PQ}$. Because a straight line is the shortest route between "
+    P("pd-p2", r"The displacement **depends only on the end points**, not on the route. In Fig. 3.1(b), {{@fig-3-1/b:curve-2|the three journeys}} have "
+               r"different lengths but {{@fig-3-1/b:vector-1|the same displacement $\mathbf{PQ}$}}. Because a straight line is the shortest route between "
                r"two points, ==the magnitude of displacement is never more than the path length==.", c=["displacement"]),
     FX("pd-fx", "Displacement and path length", r"|\text{displacement}| \le \text{path length}",
        quick=r"$|\text{displacement}| \le$ path length; equal only for straight-line motion without turning back.",
@@ -116,7 +117,8 @@ posdisp = [
     EX("pd-ex1", r"A cyclist goes from the centre O of a circular park (radius 1 km) to the edge at P, rides a quarter of the "
                  r"circumference to Q, and returns to O. Find the displacement and the path length. (Exercise 3.9, Fig. 3.20)", [
         r"He ends where he started (O), so the **displacement is zero**.",
-        r"Path length $= OP + \text{arc } PQ + QO = 1 + \tfrac{1}{4}(2\pi \times 1) + 1 = 2 + \tfrac{\pi}{2} \approx 3.57$ km.",
+        r"Path length = {{@fig-3-20:curve-1|OP}} + {{@fig-3-20:curve-2|arc PQ}} + {{@fig-3-20:curve-3|QO}} "
+        r"$= 1 + \tfrac{1}{4}(2\pi \times 1) + 1 = 2 + \tfrac{\pi}{2} \approx 3.57$ km.",
         r"Zero displacement with a non-zero path length is common: it happens on **every** round trip.",
     ], c=["displacement"]),
     BF("phy11-03-fig-3-20", r"The cyclist's round trip O → P → Q → O: the path length is 3.57 km but the displacement is zero.", c=["displacement"]),
@@ -136,11 +138,11 @@ posdisp = [
 ]
 
 equal = [
-    D("eq-d1", "Equal vectors", r"Two vectors $\mathbf{A}$ and $\mathbf{B}$ are equal, $\mathbf{A} = \mathbf{B}$, **if and only if** they "
+    D("eq-d1", "Equal vectors", r"Two vectors {{@fig-3-2/a:A|$\mathbf{A}$}} and {{@fig-3-2/a:B|$\mathbf{B}$}} are equal, $\mathbf{A} = \mathbf{B}$, **if and only if** they "
       r"have the **same magnitude and the same direction**.", quick=r"$\mathbf{A} = \mathbf{B}$: same magnitude **and** same direction.",
       c=["equality"]),
-    BF("phy11-03-fig-3-2", r"(a) $\mathbf{A}$ and $\mathbf{B}$: slide $\mathbf{B}$ parallel to itself onto $\mathbf{A}$ and the two coincide, so "
-       r"they are equal. (b) $\mathbf{A'}$ and $\mathbf{B'}$ have the same length but different directions: not equal.", c=["equality"]),
+    BF("phy11-03-fig-3-2", r"(a) {{@fig-3-2/a:A|$\mathbf{A}$}} and {{@fig-3-2/a:B|$\mathbf{B}$}}: slide $\mathbf{B}$ parallel to itself onto "
+       r"$\mathbf{A}$ and the two coincide, so they are equal. (b) {{@fig-3-2/b:A′|$\mathbf{A'}$}} and {{@fig-3-2/b:B′|$\mathbf{B'}$}} have the same length but different directions: not equal.", c=["equality"]),
     L("eq-l1", [
         r"**The test:** slide one vector parallel to itself until the two tails meet. If the tips also meet, the vectors are equal.",
         r"**Free vectors:** in this chapter a vector has no fixed place; moving it parallel to itself does not change it. That is "
@@ -148,7 +150,8 @@ equal = [
         r"**Localised vectors:** some vectors do depend on where they act (a force on a door: pushing at the hinge or at the edge "
         r"is not the same). These appear later, in rotation (Chapter 6).",
     ], title="Testing equality", quick="Slide parallel, tails together: equal if the tips meet too.", c=["equality"]),
-    TRAP("eq-tr1", "Same length is **not** enough: two vectors of equal magnitude pointing in different directions are **unequal**.",
+    TRAP("eq-tr1", r"Same length is **not** enough: two vectors of equal magnitude pointing in different directions, like "
+                   r"{{@fig-3-2/b:A′|$\mathbf{A'}$}} and {{@fig-3-2/b:B′|$\mathbf{B'}$}}, are **unequal**.",
          quick="Equal magnitudes alone do not make equal vectors.", c=["equality"]),
     CHK("eq-chk", [
         (r"$\mathbf{P} = a\hat{i} + 5\hat{j}$ and $\mathbf{Q} = b\hat{i} + 5\hat{j}$ are equal vectors. Then:", [r"$a = b$", r"$a = 5b$", r"$b = 5a$", "cannot be decided"], 0,
@@ -186,13 +189,14 @@ mult = [
     P("mu-p1", r"Multiplying a vector by an ordinary number (a **scalar** $\lambda$) stretches or shrinks it, and a negative number "
                r"also **reverses** it. The result is always a vector **along the same line** as the original.", c=["scalar-multiple"]),
     T("mu-t1", [r"The number $\lambda$", r"Magnitude of $\lambda\mathbf{A}$", r"Direction of $\lambda\mathbf{A}$"], [
-        [r"$\lambda > 0$ (e.g. 2)", r"$\lambda A$ (twice as long)", r"same as $\mathbf{A}$"],
-        [r"$\lambda < 0$ (e.g. −1.5)", r"$|\lambda| A$ (1.5 times as long)", r"**opposite** to $\mathbf{A}$"],
-        [r"$\lambda = -1$", r"$A$", r"opposite: this is $-\mathbf{A}$"],
+        [r"$\lambda > 0$ (e.g. 2)", r"$\lambda A$ ({{@fig-3-3/a:2A|$2\mathbf{A}$ is twice as long}})", r"same as {{@fig-3-3/a:A|$\mathbf{A}$}}"],
+        [r"$\lambda < 0$ (e.g. −1.5)", r"$|\lambda| A$ ({{@fig-3-3/b:−1.5A|$-1.5\mathbf{A}$ is 1.5 times as long}})", r"**opposite** to {{@fig-3-3/b:A|$\mathbf{A}$}}"],
+        [r"$\lambda = -1$", r"$A$", r"opposite: this is {{@fig-3-3/b:−A|$-\mathbf{A}$}}"],
         [r"$\lambda = 0$", "0", r"none: the null vector $\mathbf{0}$"],
     ], title=r"What multiplying by $\lambda$ does", quick=r"$|\lambda\mathbf{A}| = |\lambda| A$; direction kept if $\lambda > 0$, reversed if $\lambda < 0$.",
        c=["scalar-multiple"]),
-    BF("phy11-03-fig-3-3", r"(a) $\mathbf{A}$ and $2\mathbf{A}$: same direction, twice as long. (b) $-\mathbf{A}$ and $-1.5\mathbf{A}$: "
+    BF("phy11-03-fig-3-3", r"(a) {{@fig-3-3/a:A|$\mathbf{A}$}} and {{@fig-3-3/a:2A|$2\mathbf{A}$}}: same direction, twice as long. "
+       r"(b) {{@fig-3-3/b:−A|$-\mathbf{A}$}} and {{@fig-3-3/b:−1.5A|$-1.5\mathbf{A}$}}: "
        r"multiplying by a negative number reverses the direction.", c=["scalar-multiple"]),
     P("mu-p2", r"The number can carry its own **unit**. Then the product has a new physical meaning, with dimensions multiplied: "
                r"a constant velocity vector times a time gives a **displacement** vector, $\mathbf{d} = \mathbf{v}\,t$. Mass times "
@@ -228,49 +232,56 @@ NOTE_33 = note("3.3", "d8c2275f-2c35-4dbb-ae98-75e1cdb8214f", "Multiplication of
 graph = [
     P("ga-p1", r"Vectors are drawn as arrows whose **lengths are proportional to their magnitudes** (a chosen scale) and whose "
                r"directions are their directions. Adding them is then a matter of geometry.", c=["triangle-law"]),
-    D("ga-d1", "Triangle (head-to-tail) law", r"To add $\mathbf{B}$ to $\mathbf{A}$, place the **tail of $\mathbf{B}$ at the head of "
-      r"$\mathbf{A}$**. The sum $\mathbf{R} = \mathbf{A} + \mathbf{B}$ is the arrow from the **tail of $\mathbf{A}$ to the head of "
-      r"$\mathbf{B}$**. The three arrows form a triangle.", quick=r"Head to tail; $\mathbf{R}$ = from the first tail to the last head.",
+    D("ga-d1", "Triangle (head-to-tail) law", r"To add {{@extra-triangle-law:B|$\mathbf{B}$}} to {{@extra-triangle-law:A|$\mathbf{A}$}}, place the "
+      r"**tail of $\mathbf{B}$ at the head of $\mathbf{A}$**. The sum {{@extra-triangle-law:R|$\mathbf{R} = \mathbf{A} + \mathbf{B}$}} is the "
+      r"arrow from the **tail of $\mathbf{A}$ to the head of $\mathbf{B}$**. The three arrows form a triangle.", quick=r"Head to tail; $\mathbf{R}$ = from the first tail to the last head.",
       c=["triangle-law"]),
-    BF("phy11-03-extra-triangle-law", r"Press Play: $\mathbf{B}$ slides, without turning, until its tail sits on the head of $\mathbf{A}$; "
-       r"then $\mathbf{R}$ closes the triangle.", c=["triangle-law"]),
-    BF("phy11-03-fig-3-4", r"(a) $\mathbf{A}$ and $\mathbf{B}$. (b) $\mathbf{A} + \mathbf{B}$ head to tail. (c) $\mathbf{B} + \mathbf{A}$ gives "
-       r"the same $\mathbf{R}$. (d) Adding three vectors in either grouping gives the same result.", c=["laws"]),
-    D("ga-d2", "Parallelogram law", r"Place $\mathbf{A}$ and $\mathbf{B}$ **tail to tail** at O and complete the parallelogram. The sum "
-      r"$\mathbf{R}$ is the **diagonal from O**. It gives exactly the same $\mathbf{R}$ as the triangle law: the two laws are "
+    BF("phy11-03-extra-triangle-law", r"Press Play: {{@extra-triangle-law:B|$\mathbf{B}$}} slides, without turning, until its tail sits on "
+       r"the head of {{@extra-triangle-law:A|$\mathbf{A}$}}; then {{@extra-triangle-law:R|$\mathbf{R}$}} closes the triangle.", c=["triangle-law"]),
+    BF("phy11-03-fig-3-4", r"(a) {{@fig-3-4/a:A|$\mathbf{A}$}} and {{@fig-3-4/a:B|$\mathbf{B}$}}. (b) {{@fig-3-4/b:R = A + B|$\mathbf{A} + \mathbf{B}$}} "
+       r"head to tail. (c) {{@fig-3-4/c:R = B + A|$\mathbf{B} + \mathbf{A}$}} gives the same $\mathbf{R}$. (d) Adding three vectors in either "
+       r"grouping gives {{@fig-3-4/d:(A + B) + C|the same result}}.", c=["laws"]),
+    D("ga-d2", "Parallelogram law", r"Place {{@extra-parallelogram-law:A|$\mathbf{A}$}} and {{@extra-parallelogram-law:B|$\mathbf{B}$}} **tail to tail** at O "
+      r"and {{@extra-parallelogram-law:construction|complete the parallelogram}}. The sum {{@extra-parallelogram-law:R|$\mathbf{R}$}} "
+      r"is the **diagonal from O**. It gives exactly the same $\mathbf{R}$ as the triangle law: the two laws are "
       r"equivalent.", quick=r"Tails together; $\mathbf{R}$ = diagonal of the parallelogram from the common tail.", c=["parallelogram-law"]),
-    BF("phy11-03-extra-parallelogram-law", r"Tails together at O: $\mathbf{R}$ is the diagonal of the parallelogram, the same vector the "
+    BF("phy11-03-extra-parallelogram-law", r"Tails together at O: {{@extra-parallelogram-law:R|$\mathbf{R}$}} is the diagonal of "
+       r"{{@extra-parallelogram-law:construction|the parallelogram}}, the same vector the "
        r"triangle law gives (the upper half of the parallelogram *is* the triangle).", c=["parallelogram-law"]),
-    BF("phy11-03-fig-3-6", r"(a) Tails brought to a common origin O. (b) The parallelogram OQSP and its diagonal $\mathbf{R}$. (c) The "
-       r"triangle law gives the same $\mathbf{R}$.", c=["parallelogram-law"]),
+    BF("phy11-03-fig-3-6", r"(a) Tails brought to a common origin O. (b) The parallelogram OQSP and its diagonal "
+       r"{{@fig-3-6/b:R|$\mathbf{R}$}}. (c) The triangle law gives {{@fig-3-6/c:R|the same $\mathbf{R}$}}.", c=["parallelogram-law"]),
     T("ga-t1", ["Law", "Statement", "Meaning"], [
-        ["Commutative", r"$\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}$", "the order of adding does not matter"],
-        ["Associative", r"$(\mathbf{A} + \mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B} + \mathbf{C})$", "the grouping does not matter"],
+        ["Commutative", r"$\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}$", r"the order of adding does not matter: "
+         r"{{@fig-3-4/b:R = A + B|Fig. 3.4(b)}} and {{@fig-3-4/c:R = B + A|(c)}} give the same $\mathbf{R}$"],
+        ["Associative", r"$(\mathbf{A} + \mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B} + \mathbf{C})$", r"the grouping does not "
+         r"matter: {{@fig-3-4/d:(A + B) + C|Fig. 3.4(d)}}"],
     ], title="Two laws of vector addition (Eqs. 3.1, 3.2)", quick=r"$\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}$; $(\mathbf{A}+\mathbf{B})+\mathbf{C} = \mathbf{A}+(\mathbf{B}+\mathbf{C})$.",
        c=["laws"]),
     D("ga-d3", "Subtraction", r"Subtracting $\mathbf{B}$ means **adding its negative**: $\mathbf{A} - \mathbf{B} = \mathbf{A} + (-\mathbf{B})$. "
-      r"Reverse $\mathbf{B}$, then add it head to tail.", r"\mathbf{A} - \mathbf{B} = \mathbf{A} + (-\mathbf{B})",
+      r"Reverse {{@extra-subtraction:B|$\mathbf{B}$}}, then add it head to tail to {{@extra-subtraction:A|$\mathbf{A}$}}; "
+      r"{{@extra-subtraction:R|the arrow that closes the triangle}} is $\mathbf{A} - \mathbf{B}$.", r"\mathbf{A} - \mathbf{B} = \mathbf{A} + (-\mathbf{B})",
       quick=r"$\mathbf{A} - \mathbf{B} = \mathbf{A} + (-\mathbf{B})$: reverse $\mathbf{B}$, then add.", c=["subtraction"]),
-    BF("phy11-03-extra-subtraction", r"Press Play: $\mathbf{B}$ turns right round into $-\mathbf{B}$, slides to the head of $\mathbf{A}$, and "
-       r"$\mathbf{R} = \mathbf{A} - \mathbf{B}$ closes the triangle.", c=["subtraction"]),
-    BF("phy11-03-fig-3-5", r"(a) $\mathbf{A}$, $\mathbf{B}$ and $-\mathbf{B}$. (b) $\mathbf{R_2} = \mathbf{A} - \mathbf{B}$, with "
-       r"$\mathbf{R_1} = \mathbf{A} + \mathbf{B}$ shown for comparison: in a parallelogram the two diagonals are the sum and the difference.",
+    BF("phy11-03-extra-subtraction", r"Press Play: {{@extra-subtraction:B|$\mathbf{B}$}} turns right round into $-\mathbf{B}$, slides to the "
+       r"head of {{@extra-subtraction:A|$\mathbf{A}$}}, and {{@extra-subtraction:R|$\mathbf{R} = \mathbf{A} - \mathbf{B}$}} closes the triangle.", c=["subtraction"]),
+    BF("phy11-03-fig-3-5", r"(a) {{@fig-3-5/a:A|$\mathbf{A}$}}, {{@fig-3-5/a:B|$\mathbf{B}$}} and {{@fig-3-5/a:−B|$-\mathbf{B}$}}. "
+       r"(b) {{@fig-3-5/b:R_2 = A − B|$\mathbf{R_2} = \mathbf{A} - \mathbf{B}$}}, with "
+       r"{{@fig-3-5/b:R_1 = A + B|$\mathbf{R_1} = \mathbf{A} + \mathbf{B}$}} shown for comparison: in a parallelogram the two diagonals are the sum and the difference.",
        c=["subtraction"]),
-    TIP("ga-tip1", r"In the parallelogram of $\mathbf{A}$ and $\mathbf{B}$, **one diagonal is** $\mathbf{A} + \mathbf{B}$ **and the other is** "
-                   r"$\mathbf{A} - \mathbf{B}$ (from the head of $\mathbf{B}$ to the head of $\mathbf{A}$)."),
+    TIP("ga-tip1", r"In the parallelogram of $\mathbf{A}$ and $\mathbf{B}$, **one diagonal is** {{@fig-3-5/b:R_1 = A + B|$\mathbf{A} + \mathbf{B}$}} "
+                   r"**and the other is** {{@fig-3-5/b:R_2 = A − B|$\mathbf{A} - \mathbf{B}$}} (from the head of $\mathbf{B}$ to the head of $\mathbf{A}$)."),
     TRAP("ga-tr1", r"The angle between two vectors is measured with them **tail to tail**. If they are drawn head to tail, first slide one "
                    r"so the tails meet; otherwise you get $180^\circ - \theta$ instead of $\theta$.",
          quick="Measure the angle between vectors with the tails together.", c=["triangle-law"]),
     EX("ga-ex1", r"**Example 3.1** Rain falls vertically at 35 m s$^{-1}$. A wind starts blowing from east to west at 12 m s$^{-1}$. In which "
                  r"direction should a boy at a bus stop hold his umbrella?", [
-        r"The drops now have two velocities at once: $\mathbf{v_r}$ (down, 35 m/s) and $\mathbf{v_w}$ (westward, 12 m/s). Their "
-        r"resultant is $\mathbf{R} = \mathbf{v_r} + \mathbf{v_w}$.",
+        r"The drops now have two velocities at once: {{@fig-3-7:v_r|$\mathbf{v_r}$}} (down, 35 m/s) and {{@fig-3-7:v_w|$\mathbf{v_w}$}} "
+        r"(westward, 12 m/s). Their resultant is {{@fig-3-7:R|$\mathbf{R} = \mathbf{v_r} + \mathbf{v_w}$}}.",
         r"They are perpendicular, so $R = \sqrt{35^2 + 12^2} = 37$ m s$^{-1}$.",
         r"Angle with the vertical: $\tan\theta = \dfrac{v_w}{v_r} = \dfrac{12}{35} = 0.343$, so $\theta \approx 19^\circ$.",
         r"The rain arrives slanting towards the west, so the umbrella should be tilted about $19^\circ$ from the vertical "
         r"**towards the east** (into the oncoming rain).",
     ], c=["triangle-law"]),
-    BF("phy11-03-fig-3-7", r"Rain ($\mathbf{v_r}$) and wind ($\mathbf{v_w}$) add to $\mathbf{R}$, at $\theta \approx 19^\circ$ to the vertical.",
+    BF("phy11-03-fig-3-7", r"Rain ({{@fig-3-7:v_r|$\mathbf{v_r}$}}) and wind ({{@fig-3-7:v_w|$\mathbf{v_w}$}}) add to {{@fig-3-7:R|$\mathbf{R}$}}, at $\theta \approx 19^\circ$ to the vertical.",
        c=["triangle-law"]),
     CHK("ga-chk", [
         ("In the head-to-tail method, the resultant goes from:",

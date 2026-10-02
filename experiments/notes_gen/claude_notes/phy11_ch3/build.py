@@ -4,6 +4,7 @@ Builds frontend/notes/data/chapters/<chapter>/<n>.note.json for 3.1-3.10. Run fr
 Figures come from the chapter's figure bank (BF), so the notes and the bank never drift apart."""
 import json
 import os
+import re
 import sys
 
 CH = "0c443508-6b4d-40ed-9b39-957189f55164"
@@ -50,16 +51,21 @@ def F(fig_id, tool, params, caption, c=None, controls=None):
 
 
 _BANK = None
+PREFIX = "phy11-03-"
+
+
+def bank():
+    global _BANK
+    if _BANK is None:
+        path = os.path.join("frontend", "notes", "data", "figures", f"{CH}.json")
+        _BANK = {f["id"]: f for f in json.load(open(path, encoding="utf-8"))["figures"]}
+    return _BANK
 
 
 def BF(bank_id, caption, c=None, controls=None, **override):
     """A figure taken from the chapter's figure bank (same fig_id, tool and params), with the note's own caption.
     override: extra or changed params for an upgrade in the notes (the bank keeps the book version)."""
-    global _BANK
-    if _BANK is None:
-        path = os.path.join("frontend", "notes", "data", "figures", f"{CH}.json")
-        _BANK = {f["id"]: f for f in json.load(open(path, encoding="utf-8"))["figures"]}
-    f = _BANK[bank_id]
+    f = bank()[bank_id]
     params = json.loads(json.dumps(f["params"]))
     params.update(override)
     return F(bank_id, f["tool"], params, caption, c=c, controls=controls)
@@ -121,7 +127,43 @@ def _opt(b, quick, c):
     return b
 
 
+LINK = re.compile(r"\{\{@([\w-]+)(?:/([a-f]))?:([^|{}]+)\|(.+?)\}\}")
+
+
+def _target(fig, panel, ref):
+    """{{@fig-3-1/a:r′|…}} → ("phy11-03-fig-3-1-a", "vector-2"). ref is a vector's label (or name) in a vector_diagram,
+    else the part id itself (path, v, components, A, R …); run.py checks that the part is really drawn."""
+    f = bank()[PREFIX + fig]
+    tool, params, target = f["tool"], f["params"], PREFIX + fig
+    if panel:
+        q = params["panels"][ord(panel) - 97]
+        tool, params, target = q["tool"], q.get("params") or {}, f"{target}-{panel}"
+    if tool == "vector_diagram":
+        for i, v in enumerate(params.get("vectors") or []):
+            if ref in (v.get("label"), v.get("name")):
+                return target, f"vector-{i + 1}"
+        if ref.startswith("vector-") or ref in ("points", "axes", "compass") or ref.startswith("curve-"):
+            return target, ref
+        raise KeyError(f"no vector labelled {ref!r} in {target}")
+    return target, ref
+
+
+def resolve_links(x):
+    """Turn the short link form {{@fig/panel:label|text}} into {{figure.part|text}} everywhere in a note."""
+    if isinstance(x, dict):
+        return {k: resolve_links(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [resolve_links(v) for v in x]
+    if isinstance(x, str) and "{{@" in x:
+        def sub_(m):
+            t, part = _target(m.group(1), m.group(2), m.group(3).strip())
+            return "{{" + t + "." + part + "|" + m.group(4) + "}}"
+        return LINK.sub(sub_, x)
+    return x
+
+
 def note(number, topic_id, name, subtopics, concepts, recap, intro=None, intro_title=None):
+    subtopics, intro = resolve_links(subtopics), resolve_links(intro)
     n = {"schema": "qx-notes/v1", "id": f"{CH[:8]}-{number}", "status": "draft", "generated_on": "2026-10-02",
          "reading_level": "class11-neet", "language": "en",
          "source": f"NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section {number}",
