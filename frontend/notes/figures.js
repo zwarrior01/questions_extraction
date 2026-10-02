@@ -961,6 +961,8 @@
         }
     };
 
+    // how long each panel plays (0 for a still one)
+    const panelEnds = p => (p.panels || []).map(q => { const a = (FAMILIES[q.tool] || {}).animate; try { return a ? +a.end(q.params || {}) || 0 : 0; } catch (e) { return 0; } });
     /* ---- panels: several figures in one, lettered (a), (b), … — each panel is any other tool with its own values */
     FAMILIES.panels = {
         title: 'Several figures side by side, lettered (a), (b), (c)',
@@ -971,12 +973,13 @@
             columns: { type: 'number', min: 1, max: 4, desc: 'panels per row (default 2; a short last row is centred)' },
             letters: { type: 'boolean', desc: 'prefix captions with (a), (b), … (default true)' },
             label_mode: { type: 'string', enum: ['text', 'numbers', 'blank'], desc: 'passed to every labelled panel' },
+            sequence: { type: 'boolean', desc: 'when played, the panels play one after another, (a) then (b) … (default: all together)' },
             at: { type: 'number', min: 0, desc: 'time when played, s: passed to every panel that can play (set by Play)' }
         },
-        // panels play together when any of them can: one clock, as long as the longest
+        // panels play together when any of them can (one clock, as long as the longest), or one after another
         animate: {
             param: 'at',
-            end: p => Math.max(0, ...(p.panels || []).map(q => { const a = (FAMILIES[q.tool] || {}).animate; try { return a ? +a.end(q.params || {}) || 0 : 0; } catch (e) { return 0; } }))
+            end: p => { const e = panelEnds(p); return p.sequence ? e.reduce((a, b) => a + b, 0) : Math.max(0, ...e); }
         },
         parts: 'each panel\'s own parts',
         example: { panels: [{ tool: 'triangle', params: { a: 5, b: 4, c: 3 }, caption: 'right-angled' }, { tool: 'triangle', params: { a: 6, b: 6, c: 6 }, caption: 'equilateral' }] },
@@ -995,10 +998,11 @@
             const ps = p.panels, cols = Math.min(ps.length, p.columns || 2);
             const CW = 520, GAP = 26, CAP = 40;
             const letter = i => String.fromCharCode(97 + i);
+            const starts = panelEnds(p).reduce((o, e) => (o.push(o[o.length - 1] + e), o), [0]);
             const kids = ps.map((q, i) => {
                 const fam = FAMILIES[q.tool];
                 let params = p.label_mode && fam.params.label_mode ? Object.assign({}, q.params, { label_mode: p.label_mode }) : q.params;
-                if (p.at != null && fam.animate) params = Object.assign({}, params, { [fam.animate.param || 'at']: p.at });
+                if (p.at != null && fam.animate) params = Object.assign({}, params, { [fam.animate.param || 'at']: p.sequence ? Math.max(0, p.at - starts[i]) : p.at });
                 const s = render(q.tool, params || {}, { id: `${id}-${letter(i)}`, label: q.caption || fam.title });
                 const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(s);
                 const w = m ? +m[1] : 560, h = m ? +m[2] : 320, k = CW / w;

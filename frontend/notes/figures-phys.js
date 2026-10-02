@@ -2425,41 +2425,100 @@
     }
     const unitTo = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L, L]; };
 
+    /* Building a diagram step by step (Play): a part with step n is drawn in [(n − 1)·STEP, (n − 1)·STEP + MOVE] s.
+       Arrows grow from their tail, or — given a start pose — appear there and slide (or turn round) into place. */
+    const STEP = 1.7, MOVE = 1.2;
+    // words broken into lines of at most n characters
+    const wrapWords = (s, n) => String(s).split(' ').reduce((o, w) => { const l = o[o.length - 1]; if (l && (l + ' ' + w).length <= n) o[o.length - 1] = l + ' ' + w; else o.push(w); return o; }, []);
+    const easeIO = f => (f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f));
+    // 0 → 1 through a part's step; 1 for the still figure (no time) or a part without a step
+    const stepRaw = (at, n) => (at == null || !n ? 1 : clamp((at - (n - 1) * STEP) / MOVE, 0, 1));
+    const stepsEnd = n => (n ? (n - 1) * STEP + MOVE + 0.8 : 0);
+    // a screen polyline cut at fraction e of its length
+    function cutPoly(pts, e) {
+        if (e >= 1) return pts;
+        const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
+        let want = e * seg.reduce((a, b) => a + b, 0);
+        const out = [pts[0]];
+        for (let i = 0; i < seg.length; i++) {
+            if (want <= seg[i]) { const r = want / (seg[i] || 1); out.push([pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r]); return out; }
+            want -= seg[i];
+            out.push(pts[i + 1]);
+        }
+        return out;
+    }
+    // an arrow part-way from pose s [tail, head] to pose f: slid in a straight line, or turned round its tail or middle
+    function poseAt(s, f, e, turn) {
+        if (!turn) return [0, 1].map(j => [s[j][0] + (f[j][0] - s[j][0]) * e, s[j][1] + (f[j][1] - s[j][1]) * e]);
+        const piv = q => (turn === 'tail' ? q[0] : [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2]);
+        const a0 = Math.atan2(s[1][1] - s[0][1], s[1][0] - s[0][0]), a1 = Math.atan2(f[1][1] - f[0][1], f[1][0] - f[0][0]);
+        let d = a1 - a0;
+        while (d > Math.PI + 1e-6) d -= 2 * Math.PI;
+        while (d < -Math.PI + 1e-6) d += 2 * Math.PI;
+        const L0 = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]), L = L0 + (Math.hypot(f[1][0] - f[0][0], f[1][1] - f[0][1]) - L0) * e;
+        const p0 = piv(s), p1 = piv(f), c = [p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e], a = a0 + d * e, u = [Math.cos(a), Math.sin(a)];
+        return turn === 'tail' ? [c, [c[0] + u[0] * L, c[1] + u[1] * L]] : [[c[0] - u[0] * L / 2, c[1] - u[1] * L / 2], [c[0] + u[0] * L / 2, c[1] + u[1] * L / 2]];
+    }
+
     /* Vector diagrams: points, arrows, dashed lines, paths, angle marks, axes (Figs 3.1–3.12, 3.19, 3.20) */
+    const vdParts = p => [].concat(p.vectors || [], p.lines || [], p.curves || [], p.arcs || [], p.right || [], p.circles || [], p.texts || [], p.points || [], p.axes ? [p.axes] : [], p.compass ? [p.compass] : []);
     reg('vector_diagram', {
         title: 'Vector diagram: arrows, points, paths, angles and axes',
         use_when: 'Any drawing of vectors in a plane: equal vectors, multiplying by a number, triangle and parallelogram laws, subtraction, resolution into components, position and displacement vectors, paths.',
         params: {
             points: { type: 'array', desc: '{id, at [x, y] (y up), label, pos (n|ne|e|se|s|sw|w|nw), dot}' },
-            vectors: { type: 'array', desc: '{from, to (a point id or [x, y]), label, side (l|r of the arrow, default l), at (0–1 along it, default 0.5), color (ink|v|a|amber|green), dashed, width}' },
-            lines: { type: 'array', desc: '{from, to, dashed (default true), color}' },
-            curves: { type: 'array', desc: '{points [[x, y], …], smooth (default true), color (default v), arrows [fractions], label, label_at [x, y]}' },
-            arcs: { type: 'array', desc: 'angle marks {at, from, to (degrees anticlockwise from +x), r (px), label}' },
-            right: { type: 'array', desc: 'right-angle marks {at, a, b (two directions in degrees)}' },
-            circles: { type: 'array', desc: '{at, r (data units), dashed}' },
-            axes: { type: 'object', desc: '{at [x, y], x, y (lengths), xl, yl (names, default x, y), z (an oblique axis length), zl, origin (label)}' },
-            compass: { type: 'object', desc: '{at [x, y], len}: N, S, E, W arrows' },
-            texts: { type: 'array', desc: '{at [x, y], text, anchor, color, size}' },
-            compact: { type: 'boolean', desc: 'a smaller drawing (380 wide) so labels stay readable side by side in panels' }
+            vectors: { type: 'array', desc: '{from, to (a point id or [x, y]), label, side (l|r of the arrow, default l), at (0–1 along it, default 0.5), color (ink|v|a|amber|green), dashed, width; '
+                + 'when played: step, start {from, to} (the pose it appears in, then moves from), turn (tail|mid: turn round instead of sliding), ghost (leave a dashed copy where it started)}' },
+            lines: { type: 'array', desc: '{from, to, dashed (default true), color, step}' },
+            curves: { type: 'array', desc: '{points [[x, y], …], smooth (default true), color (default v), arrows [fractions], label, label_at [x, y], step (drawn along with a moving dot)}' },
+            arcs: { type: 'array', desc: 'angle marks {at, from, to (degrees anticlockwise from +x), r (px), label, step}' },
+            right: { type: 'array', desc: 'right-angle marks {at, a, b (two directions in degrees), step}' },
+            circles: { type: 'array', desc: '{at, r (data units), dashed, step}' },
+            axes: { type: 'object', desc: '{at [x, y], x, y (lengths), xl, yl (names, default x, y), z (an oblique axis length), zl, origin (label), step}' },
+            compass: { type: 'object', desc: '{at [x, y], len, step}: N, S, E, W arrows' },
+            texts: { type: 'array', desc: '{at [x, y], text, anchor, color, size, step}' },
+            compact: { type: 'boolean', desc: 'a smaller drawing (380 wide) so labels stay readable side by side in panels' },
+            steps: { type: 'array', desc: 'what each step does, shown under the drawing while it plays ("Put the tail of B on the head of A")' },
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): the parts with a step are drawn in order' }
         },
         parts: 'vector-<n>, points, curves, axes',
         example: { points: [{ id: 'O', at: [0, 0], label: 'O', pos: 'sw' }, { id: 'P', at: [4, 0], label: 'P', pos: 'e' }, { id: 'Q', at: [1.5, 2.5], label: 'Q', pos: 'n' }],
-            vectors: [{ from: 'O', to: 'P', label: 'A', side: 'r' }, { from: 'O', to: 'Q', label: 'B' }] },
+            vectors: [{ from: 'O', to: 'P', label: 'A', side: 'r', step: 1 }, { from: 'O', to: 'Q', label: 'B', step: 2 }], steps: ['Draw A', 'Draw B from the same point'] },
+        animate: { param: 'at', end: p => stepsEnd(Math.max(0, ...vdParts(p).map(q => +q.step || 0))), label: 't' },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
             const pt = ref => Array.isArray(ref) ? ref : ((p.points || []).find(q => q.id === ref) || { at: [0, 0] }).at;
+            const T = p.at, play = T != null, raw = q => stepRaw(T, q && q.step), shown = q => raw(q) > 0;
             const all = [];
             (p.points || []).forEach(q => all.push(q.at));
-            (p.vectors || []).concat(p.lines || []).forEach(v => { all.push(pt(v.from), pt(v.to)); });
+            (p.vectors || []).concat(p.lines || []).forEach(v => { all.push(pt(v.from), pt(v.to)); if (v.start) all.push(pt(v.start.from), pt(v.start.to)); });
             (p.curves || []).forEach(c => c.points.forEach(q => all.push(q)));
             (p.texts || []).forEach(t => all.push(t.at));
             (p.circles || []).forEach(c => { const a = pt(c.at); all.push([a[0] - c.r, a[1] - c.r], [a[0] + c.r, a[1] + c.r]); });
             if (p.axes) { const a = p.axes.at || [0, 0]; all.push(a, [a[0] + (p.axes.x || 0), a[1]], [a[0], a[1] + (p.axes.y || 0)]); if (p.axes.z) all.push([a[0] - p.axes.z * 0.7, a[1] - p.axes.z * 0.7]); }
             if (p.compass) { const a = p.compass.at, L = p.compass.len || 1; all.push([a[0] - L, a[1] - L], [a[0] + L, a[1] + L]); }
-            const W = p.compact ? 380 : 560, fb = fitBox(all.length ? all : [[0, 0], [1, 1]], 40, 30, W - 80, p.compact ? 230 : 280), S = fb.S, k = fb.k, H = fb.bottom + 46;
+            const W = p.compact ? 380 : 560, box = all.length ? all : [[0, 0], [1, 1]];
+            let fb = fitBox(box, 40, 30, W - 80, p.compact ? 230 : 280);
+            // free texts written to the left or right of their point must stay inside: narrow the drawing if one would stick out
+            let over = [0, 0];
+            (p.texts || []).forEach(t => { const x = fb.S(t.at)[0], w = String(t.text).length * (t.size || 18) * 0.42, a = t.anchor || 'start';
+                const x0 = a === 'end' ? x - w : a === 'middle' ? x - w / 2 : x; over = [Math.max(over[0], 10 - x0), Math.max(over[1], x0 + w - (W - 10))]; });
+            if (over[0] > 0 || over[1] > 0) fb = fitBox(box, 40 + over[0], 30, W - 80 - over[0] - over[1], p.compact ? 230 : 280);
+            const S = fb.S, k = fb.k;
+            // the step being drawn is written under the drawing (not before the first one starts, e.g. a panel waiting its turn)
+            const nSteps = Math.max(0, ...vdParts(p).map(q => +q.step || 0)), caption = play && p.steps && p.steps.length;
+            const cs = p.compact ? 18 : 19, capLines = caption ? p.steps.map((t, i) => wrapWords(`${i + 1}. ${t}`, Math.floor((W - 16) / (cs * 0.42)))) : [];
+            const H = fb.bottom + 46 + (caption ? 12 + 22 * Math.max(...capLines.map(l => l.length)) : 0);
             let body = '';
-            (p.circles || []).forEach(c => { const a = S(pt(c.at)); body += `<circle cx="${num(a[0], 1)}" cy="${num(a[1], 1)}" r="${num(c.r * k, 1)}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"${c.dashed ? ' stroke-dasharray="6 5"' : ''}/>`; });
-            if (p.axes) {
+            (p.circles || []).forEach(c => {
+                if (!shown(c)) return;
+                const a = S(pt(c.at)), r = c.r * k, e = easeIO(raw(c));
+                if (e >= 1) { body += `<circle cx="${num(a[0], 1)}" cy="${num(a[1], 1)}" r="${num(r, 1)}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"${c.dashed ? ' stroke-dasharray="6 5"' : ''}/>`; return; }
+                const ring = [];
+                for (let i = 0; i <= 72; i++) ring.push([a[0] + r * Math.cos(i * Math.PI / 36), a[1] - r * Math.sin(i * Math.PI / 36)]);
+                body += poly(cutPoly(ring, e), 'ink', 1.6, c.dashed ? '6 5' : undefined);
+            });
+            if (p.axes && shown(p.axes)) {
                 const a = S(p.axes.at || [0, 0]), X = (p.axes.x || 0) * k, Y = (p.axes.y || 0) * k, Z = (p.axes.z || 0) * k * 0.7;
                 let ax = '';
                 if (X) ax += arr(id, a[0], a[1], a[0] + X, a[1], 'ink', 1.6) + tx(a[0] + X - 2, a[1] + 22, p.axes.xl || 'x', { anchor: 'end', size: 19 });
@@ -2468,37 +2527,77 @@
                 if (p.axes.origin) ax += tx(a[0] - 8, a[1] + 20, p.axes.origin, { anchor: 'end', size: 19 });
                 body += part(id, 'axes', ax);
             }
-            if (p.compass) {
+            if (p.compass && shown(p.compass)) {
                 const a = S(p.compass.at), L = (p.compass.len || 1) * k;
                 body += part(id, 'compass', arr(id, a[0], a[1], a[0], a[1] - L, 'ink', 1.4) + arr(id, a[0], a[1], a[0], a[1] + L, 'ink', 1.4) + arr(id, a[0], a[1], a[0] + L, a[1], 'ink', 1.4) + arr(id, a[0], a[1], a[0] - L, a[1], 'ink', 1.4)
                     + tx(a[0], a[1] - L - 6, 'N', { anchor: 'middle', size: 18 }) + tx(a[0], a[1] + L + 18, 'S', { anchor: 'middle', size: 18 }) + tx(a[0] + L + 6, a[1] + 6, 'E', { size: 18 }) + tx(a[0] - L - 6, a[1] + 6, 'W', { anchor: 'end', size: 18 }));
             }
-            (p.lines || []).forEach(l => { const a = S(pt(l.from)), b = S(pt(l.to)); body += ln(a[0], a[1], b[0], b[1], l.color || 'ink', 1.3, l.dashed === false ? undefined : '5 4'); });
+            (p.lines || []).forEach(l => {
+                if (!shown(l)) return;
+                const a = S(pt(l.from)), b0 = S(pt(l.to)), e = easeIO(raw(l)), b = [a[0] + (b0[0] - a[0]) * e, a[1] + (b0[1] - a[1]) * e];
+                body += ln(a[0], a[1], b[0], b[1], l.color || 'ink', 1.3, l.dashed === false ? undefined : '5 4');
+            });
             (p.curves || []).forEach((c, i) => {
-                const pts = (c.smooth === false ? c.points : smoothPts(c.points)).map(S);
+                if (!shown(c)) return;
+                const full = (c.smooth === false ? c.points : smoothPts(c.points)).map(S), e = raw(c), pts = cutPoly(full, e);
                 let h = poly(pts, c.color || 'v', 2.2);
-                (c.arrows || []).forEach(f => { h += arrowOn(pts, f, c.color || 'v'); });
-                if (c.label) { const at = c.label_at ? S(c.label_at) : pts[pts.length - 1]; h += tx(at[0], at[1], c.label, { size: 18, color: c.color || 'v' }); }
+                (c.arrows || []).forEach(f => { if (f <= e) h += arrowOn(full, f, c.color || 'v'); });
+                if (e < 1) { const q = pts[pts.length - 1]; h += ball(q[0], q[1], 6, cvar(c.color || 'v')); }
+                if (c.label && e >= 1) { const at = c.label_at ? S(c.label_at) : full[full.length - 1]; h += tx(at[0], at[1], c.label, { size: 18, color: c.color || 'v' }); }
                 body += part(id, `curve-${i + 1}`, h);
             });
             (p.arcs || []).forEach(c => {
-                const a = S(pt(c.at)), r = c.r || 26, mid = (c.from + c.to) / 2 * Math.PI / 180;
-                body += arc(a[0], a[1], r, c.from, c.to, 'ink', 1.3) + (c.label ? tx(a[0] + (r + 12) * Math.cos(mid), a[1] - (r + 12) * Math.sin(mid) + 6, c.label, { anchor: 'middle', size: 17 }) : '');
+                if (!shown(c)) return;
+                const a = S(pt(c.at)), r = c.r || 26, e = easeIO(raw(c)), to = c.from + (c.to - c.from) * e, mid = (c.from + c.to) / 2 * Math.PI / 180;
+                body += arc(a[0], a[1], r, c.from, to, 'ink', 1.3) + (c.label && e >= 1 ? tx(a[0] + (r + 12) * Math.cos(mid), a[1] - (r + 12) * Math.sin(mid) + 6, c.label, { anchor: 'middle', size: 17 }) : '');
             });
-            (p.right || []).forEach(c => { const a = S(pt(c.at)), u = [Math.cos(c.a * Math.PI / 180), -Math.sin(c.a * Math.PI / 180)], v = [Math.cos(c.b * Math.PI / 180), -Math.sin(c.b * Math.PI / 180)]; body += rightMark(a[0], a[1], u, v, 9, 'ink'); });
+            (p.right || []).forEach(c => {
+                if (raw(c) < 1) return;
+                const a = S(pt(c.at)), u = [Math.cos(c.a * Math.PI / 180), -Math.sin(c.a * Math.PI / 180)], v = [Math.cos(c.b * Math.PI / 180), -Math.sin(c.b * Math.PI / 180)];
+                body += rightMark(a[0], a[1], u, v, 9, 'ink');
+            });
             (p.vectors || []).forEach((v, i) => {
-                const a = S(pt(v.from)), b = S(pt(v.to)), [ux, uy] = unitTo(a, b), f = v.at != null ? v.at : 0.5, sg = v.side === 'r' ? -1 : 1;
+                const r = raw(v);
+                if (r <= 0) return;
+                const fin = [S(pt(v.from)), S(pt(v.to))], st = v.start ? [S(pt(v.start.from)), S(pt(v.start.to))] : null;
+                let a, b, labelled = true;
+                if (r >= 1) [a, b] = fin;
+                else if (st) {
+                    // appear where it starts (grow there), then move into place
+                    const g = clamp(r / 0.3, 0, 1), m = easeIO(clamp((r - 0.3) / 0.7, 0, 1));
+                    [a, b] = g < 1 ? [st[0], [st[0][0] + (st[1][0] - st[0][0]) * easeIO(g), st[0][1] + (st[1][1] - st[0][1]) * easeIO(g)]] : poseAt(st, fin, m, v.turn);
+                    labelled = false;    // named once it is in place
+                } else {
+                    const e = easeIO(r);
+                    [a, b] = [fin[0], [fin[0][0] + (fin[1][0] - fin[0][0]) * e, fin[0][1] + (fin[1][1] - fin[0][1]) * e]];
+                    labelled = e > 0.6;
+                }
+                let h = '';
+                if (play && st && v.ghost && r > 0.3) h += arr(id, st[0][0], st[0][1], st[1][0], st[1][1], 'pencil', 1.4, true);
+                const [ux, uy] = unitTo(a, b), f = v.at != null ? v.at : 0.5, sg = v.side === 'r' ? -1 : 1;
                 // the label sits to the left of the arrow (looking along it), or to the right with side: 'r'
                 const m = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], n = [uy * sg, -ux * sg];
-                let h = arr(id, a[0], a[1], b[0], b[1], v.color || 'ink', v.width || 2, v.dashed);
-                if (v.label) h += tx(m[0] + n[0] * 14, m[1] + n[1] * 14 + 6, v.label, { anchor: Math.abs(n[0]) < 0.35 ? 'middle' : (n[0] > 0 ? 'start' : 'end'), size: 19, weight: 700, color: v.color });
+                h += arr(id, a[0], a[1], b[0], b[1], v.color || 'ink', v.width || 2, v.dashed);
+                if (v.label && labelled) h += tx(m[0] + n[0] * 14, m[1] + n[1] * 14 + 6, v.label, { anchor: Math.abs(n[0]) < 0.35 ? 'middle' : (n[0] > 0 ? 'start' : 'end'), size: 19, weight: 700, color: v.color });
                 body += part(id, `vector-${i + 1}`, h);
             });
-            body += part(id, 'points', (p.points || []).map(q => {
+            // a point's name appears with the first arrow, line or path that starts there (or once one arrives there)
+            const users = (p.vectors || []).concat(p.lines || []);
+            const pointShown = q => {
+                if (!play || q.step === 0) return true;
+                if (q.step) return raw(q) > 0;
+                const refs = users.filter(u => u.from === q.id || u.to === q.id);
+                return !refs.length || refs.some(u => !u.step || (u.from === q.id && !u.start ? raw(u) > 0 : raw(u) >= 1));
+            };
+            body += part(id, 'points', (p.points || []).filter(pointShown).map(q => {
                 const [x, y] = S(q.at), o = LABEL_AT[q.pos || 'ne'] || LABEL_AT.ne;
                 return (q.dot ? ball(x, y, 3.5, 'var(--ink)') : '') + (q.label ? tx(x + o[0], y + o[1], q.label, { anchor: o[2], size: 19 }) : '');
             }).join(''));
-            (p.texts || []).forEach(t => { const [x, y] = S(t.at); body += tx(x, y, t.text, { anchor: t.anchor, size: t.size || 18, color: t.color }); });
+            (p.texts || []).forEach(t => { if (raw(t) < 1) return; const [x, y] = S(t.at); body += tx(x, y, t.text, { anchor: t.anchor, size: t.size || 18, color: t.color }); });
+            if (caption && T > 0) {
+                const n = clamp(Math.floor(T / STEP) + 1, 1, nSteps), lines = capLines[n - 1] || [];
+                lines.forEach((l, i) => { body += tx(W / 2, fb.bottom + 46 + 16 + 22 * i, l, { anchor: 'middle', size: cs, color: 'v' }); });
+            }
             return figure(id, W, H, body, label, key((p.vectors || []).map((v, i) => [`vector-${i + 1}`, v.label || `vector ${i + 1}`])));
         }
     });
@@ -2517,7 +2616,7 @@
             B: { type: 'number', min: 0, desc: 'magnitude of B' }, beta: { type: 'number', desc: 'direction of B, degrees from +x' },
             mode: { type: 'string', enum: ['triangle', 'parallelogram', 'subtract', 'resolve'], desc: 'default triangle' },
             hints: { type: 'boolean', desc: 'false: no resultant drawn (for questions)' },
-            at: { type: 'number', min: 0, desc: 'time when played (set by Play): B slides to the head of A' }
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): the sum is built step by step (B appears, turns round for −B, slides to the head of A, then R)' }
         },
         parts: 'A, B, R, construction, components',
         example: { A: 4, alpha: 0, B: 3, beta: 60, mode: 'triangle' },
@@ -2525,7 +2624,7 @@
             return p.mode === 'resolve' ? [{ param: 'A', label: 'A', min: 1, max: 10, step: 0.5 }, { param: 'alpha', label: 'θ', min: 0, max: 360, step: 5, unit: '°' }]
                 : [{ param: 'A', label: 'A', min: 1, max: 10, step: 0.5 }, { param: 'B', label: 'B', min: 0, max: 10, step: 0.5 }, { param: 'beta', label: 'angle of B', min: 0, max: 360, step: 5, unit: '°' }];
         },
-        animate: { param: 'at', end: p => (p.mode === 'triangle' || p.mode === 'subtract' ? 3 : 0), label: 't' },
+        animate: { param: 'at', end: p => ({ triangle: 4, subtract: 5.3, parallelogram: 3.8, resolve: 2.7 }[p.mode || 'triangle']), label: 't' },
         readout(p) {
             const s = vecSum(p);
             if (p.mode === 'resolve') return [['A_x = A cos θ', fmt(s.A[0])], ['A_y = A sin θ', fmt(s.A[1])], ['check √(A_x² + A_y²)', fmt(Math.hypot(...s.A)), 'good']];
@@ -2536,32 +2635,39 @@
         },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
-            const s = vecSum(p), mode = p.mode || 'triangle', hints = p.hints !== false, O = [0, 0];
+            const s = vecSum(p), mode = p.mode || 'triangle', hints = p.hints !== false, O = [0, 0], T = p.at, play = T != null;
+            // how far a stage that runs from t0 to t1 has got (1 for the still figure)
+            const ph = (t0, t1) => (play ? easeIO(clamp((T - t0) / (t1 - t0), 0, 1)) : 1);
             const Bv = mode === 'subtract' ? [-s.B[0], -s.B[1]] : s.B;
-            const slide = (mode === 'triangle' || mode === 'subtract') ? (p.at != null ? Math.min(1, p.at / 2) : 1) : 0;
-            const Bt = [s.A[0] * slide, s.A[1] * slide], Bh = [Bt[0] + Bv[0], Bt[1] + Bv[1]];
-            const pts = [O, s.A, s.B, Bh, s.R, Bv, [s.A[0] + Bv[0], s.A[1] + Bv[1]]];
+            const sub = mode === 'subtract', grow = ph(0, 0.6), turn = sub ? ph(0.8, 2) : 1, slide = mode === 'parallelogram' || mode === 'resolve' ? 0 : sub ? ph(2.3, 3.5) : ph(0.8, 2.2);
+            const rGrow = { triangle: ph(2.5, 3.5), subtract: ph(3.8, 4.8), parallelogram: ph(2.3, 3.3) }[mode];
+            // B while it is being turned round into −B (about its tail at O), then slid onto the head of A
+            const dirB = sub ? (() => { const a = Math.atan2(s.B[1], s.B[0]) + Math.PI * turn, L = Math.hypot(...s.B); return [L * Math.cos(a), L * Math.sin(a)]; })() : Bv;
+            const Bt = [s.A[0] * slide, s.A[1] * slide], Bh = [Bt[0] + dirB[0] * grow, Bt[1] + dirB[1] * grow];
+            const pts = [O, s.A, s.B, s.R, Bv, [s.A[0] + Bv[0], s.A[1] + Bv[1]]];
             const fb = fitBox(pts, 70, 40, 420, 240, 46), S = fb.S, o = S(O);
             const vec = (a, b, c, lab, w = 2.6, dash) => { const A1 = S(a), B1 = S(b); return arr(id, A1[0], A1[1], B1[0], B1[1], c, w, dash) + (lab ? tx((A1[0] + B1[0]) / 2 + 8, (A1[1] + B1[1]) / 2 - 8, lab, { size: 21, weight: 700, color: c }) : ''); };
+            const part1 = (a, b, e) => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
             let body = `<circle cx="${num(o[0], 1)}" cy="${num(o[1], 1)}" r="3.5" style="fill:var(--ink)"/>${tx(o[0] - 8, o[1] + 20, 'O', { anchor: 'end', size: 19 })}`;
             if (mode === 'resolve') {
-                const a = S(s.A), x = S([s.A[0], 0]), y = S([0, s.A[1]]);
-                body += part(id, 'construction', ln(a[0], a[1], x[0], x[1], 'pencil', 1.3, '5 4') + ln(a[0], a[1], y[0], y[1], 'pencil', 1.3, '5 4'));
-                body += part(id, 'components', vec(O, [s.A[0], 0], 'a', '', 2.4) + vec(O, [0, s.A[1]], 'green', '', 2.4) + tx(x[0], x[1] + 22, 'A_x', { anchor: 'middle', size: 19, color: 'a' }) + tx(y[0] - 10, y[1] + 6, 'A_y', { anchor: 'end', size: 19, color: 'green' }));
+                const a = S(s.A), x = S([s.A[0], 0]), y = S([0, s.A[1]]), e1 = ph(0, 1), e2 = ph(1.2, 2.2), x1 = part1(a, x, e1), y1 = part1(a, y, e1);
+                body += part(id, 'construction', ln(a[0], a[1], x1[0], x1[1], 'pencil', 1.3, '5 4') + ln(a[0], a[1], y1[0], y1[1], 'pencil', 1.3, '5 4'));
+                if (e2 > 0) body += part(id, 'components', vec(O, [s.A[0] * e2, 0], 'a', '', 2.4) + vec(O, [0, s.A[1] * e2], 'green', '', 2.4)
+                    + (e2 >= 1 ? tx(x[0], x[1] + 22, 'A_x', { anchor: 'middle', size: 19, color: 'a' }) + tx(y[0] - 10, y[1] + 6, 'A_y', { anchor: 'end', size: 19, color: 'green' }) : ''));
                 body += part(id, 'A', vec(O, s.A, 'v', 'A')) + arc(o[0], o[1], 30, 0, p.alpha || 0, 'ink', 1.3) + tx(o[0] + 40, o[1] - 8, 'θ', { size: 18 });
                 return figure(id, 560, fb.bottom + 50, body, label, key([['A', 'vector A'], ['components', 'components A_x and A_y'], ['construction', 'perpendiculars to the axes']]));
             }
             body += part(id, 'A', vec(O, s.A, 'ink', 'A'));
             if (mode === 'parallelogram') {
-                const P = S(s.A), Q = S(s.B), Sx = S(s.R);
-                body += part(id, 'construction', ln(P[0], P[1], Sx[0], Sx[1], 'pencil', 1.3, '5 4') + ln(Q[0], Q[1], Sx[0], Sx[1], 'pencil', 1.3, '5 4'));
+                const P = S(s.A), Q = S(s.B), Sx = S(s.R), q1 = part1(Q, Sx, ph(0, 1)), p1 = part1(P, Sx, ph(1, 2));
+                body += part(id, 'construction', ln(Q[0], Q[1], q1[0], q1[1], 'pencil', 1.3, '5 4') + ln(P[0], P[1], p1[0], p1[1], 'pencil', 1.3, '5 4'));
                 body += part(id, 'B', vec(O, s.B, 'ink', 'B'));
             } else {
-                if (slide < 1) body += vec(O, Bv, 'pencil', '', 1.4, true);
-                body += part(id, 'B', vec(Bt, Bh, 'ink', mode === 'subtract' ? '−B' : 'B'));
+                if (play && slide > 0) body += vec(O, dirB, 'pencil', '', 1.4, true);    // where B was
+                body += part(id, 'B', vec(Bt, Bh, 'ink', grow < 1 ? '' : sub && turn >= 1 ? '−B' : turn > 0.1 && turn < 1 ? '' : 'B'));
             }
-            if (hints && (mode === 'parallelogram' || slide >= 1)) body += part(id, 'R', vec(O, s.R, 'v', mode === 'subtract' ? 'A − B' : 'R'));
-            return figure(id, 560, fb.bottom + 50, body, label, key([['A', 'vector A'], ['B', mode === 'subtract' ? '−B, head of A to …' : 'vector B'], ['R', 'resultant'], ['construction', 'sides of the parallelogram']]));
+            if (hints && rGrow > 0) body += part(id, 'R', vec(O, part1(O, s.R, rGrow), 'v', rGrow >= 1 ? (sub ? 'A − B' : 'R') : ''));
+            return figure(id, 560, fb.bottom + 50, body, label, key([['A', 'vector A'], ['B', sub ? '−B, head of A to …' : 'vector B'], ['R', 'resultant'], ['construction', 'sides of the parallelogram']]));
         }
     });
 
@@ -2581,12 +2687,12 @@
             point: { type: 'number', min: 0, max: 1, desc: 'where P is on the path (fraction)' },
             index: { type: 'number', desc: 'subscript for P′, r′, Δr (1, 2, 3 as in the book; default ′)' },
             path: { type: 'array', desc: 'points [[x, y], …] in 0–1 the path passes through (smoothed)' },
-            at: { type: 'number', min: 0, desc: 'time when played (set by Play): Δt shrinks to 0' }
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): Δt shrinks to 0 (velocity, acceleration); P′ moves away from P (displacement); v, then its components (components)' }
         },
         parts: 'path, r, r2, dr, direction, v, v2, triangle, components',
         example: { mode: 'velocity', dt: 0.4 },
         controls: p => (p.mode === 'velocity' || p.mode === 'acceleration' ? [{ param: 'dt', label: 'Δt', min: 0, max: 0.6, step: 0.02 }] : []),
-        animate: { param: 'at', end: p => (p.mode === 'velocity' || p.mode === 'acceleration' ? 4 : 0), label: 't' },
+        animate: { param: 'at', end: p => ({ velocity: 4, acceleration: 4, displacement: 3, components: 3 }[p.mode] || 0), label: 't' },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
             const mode = p.mode, acc = mode === 'acceleration', W = 560, H = acc ? 420 : 330, x0 = 70, y0 = 290;
@@ -2595,7 +2701,9 @@
             const at = f => { let want = clamp(f, 0, 1) * tot, i = 0; while (i < seg.length - 1 && want > seg[i]) { want -= seg[i]; i++; } const a = pts[i], b = pts[i + 1], r = want / (seg[i] || 1); return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]; };
             const tan = f => unitTo(at(f - 0.004), at(f + 0.004));
             const f0 = p.point != null ? p.point : { velocity: 0.16, displacement: 0.3, acceleration: 0.14, components: 0.62 }[mode];
-            const dt0 = p.dt != null ? p.dt : 0.4, dt = p.at != null ? Math.max(0, dt0 * (1 - p.at / 4)) : dt0, sub = p.index ? `_${p.index}` : '′';
+            const dt0 = p.dt != null ? p.dt : 0.4, sub = p.index ? `_${p.index}` : '′';
+            // played: Δt shrinks to the limit, or (displacement) P′ moves off along the path from P
+            const dt = p.at == null ? dt0 : mode === 'displacement' ? dt0 * easeIO(clamp(p.at / 2.4, 0, 1)) : Math.max(0, dt0 * (1 - p.at / 4));
             const P = at(f0), Q = at(f0 + dt), O = [x0, y0];
             let body = `${arr(id, x0 - 6, y0, x0 + 450, y0, 'ink', 1.6)}${arr(id, x0, y0 + 6, x0, 26, 'ink', 1.6)}${tx(x0 + 446, y0 + 22, 'x', { anchor: 'end', size: 19 })}${tx(x0 - 10, 34, 'y', { anchor: 'end', size: 19 })}${tx(x0 - 10, y0 + 20, 'O', { anchor: 'end', size: 19 })}`;
             body += part(id, 'path', poly(pts, 'v', 2.4) + arrowOn(pts, 0.03, 'v') + arrowOn(pts, 0.985, 'v'));
@@ -2615,7 +2723,7 @@
                         body += ln(P[0], P[1], P[0], y0, 'ink', 1.2, '5 4') + ln(Q[0], Q[1], Q[0], y0, 'ink', 1.2, '5 4') + ln(P[0], P[1], x0, P[1], 'ink', 1.2, '5 4') + ln(Q[0], Q[1], x0, Q[1], 'ink', 1.2, '5 4')
                             + dim(id, P[0], y0 + 16, Q[0], y0 + 16) + tx((P[0] + Q[0]) / 2, y0 + 34, 'Δx', { anchor: 'middle', size: 18 }) + dim(id, x0 - 18, P[1], x0 - 18, Q[1]) + tx(x0 - 24, (P[1] + Q[1]) / 2 + 6, 'Δy', { anchor: 'end', size: 18 });
                     }
-                } else body += dirArrow(tan(f0), 'Direction of v');
+                } else if (mode === 'velocity') body += dirArrow(tan(f0), 'Direction of v');
                 body += ball(P[0], P[1], 3.5, 'var(--ink)') + lab(P, 'P', -6, -10, 'end') + (dt > 0.003 ? ball(Q[0], Q[1], 3.5, 'var(--ink)') + lab(Q, `P${sub}`, 6, -8) : '');
             } else if (acc) {
                 const L = 62, u = tan(f0), w = tan(f0 + dt), Vtip = [P[0] + u[0] * L, P[1] + u[1] * L];
@@ -2636,10 +2744,13 @@
                 }
                 body += ball(P[0], P[1], 3.5, 'var(--ink)') + lab(P, 'P', 4, 20);
             } else {
-                const u = tan(f0), L = 110, V = [P[0] + u[0] * L, P[1] + u[1] * L];
-                body += part(id, 'v', arr(id, P[0], P[1], V[0], V[1], 'ink', 2.2) + lab([(P[0] + V[0]) / 2, (P[1] + V[1]) / 2], 'v', -8, -10, 'end'));
-                body += part(id, 'components', arr(id, P[0], P[1], V[0], P[1], 'ink', 1.6) + ln(V[0], V[1], V[0], P[1], 'ink', 1.2, '4 3') + arr(id, V[0], P[1], V[0], V[1], 'ink', 1.6)
-                    + tx((P[0] + V[0]) / 2, P[1] + 20, 'v_x î', { anchor: 'middle', size: 18 }) + tx(V[0] + 8, (P[1] + V[1]) / 2 + 6, 'v_y ĵ', { size: 18 }) + arc(P[0], P[1], 26, 0, Math.atan2(-u[1], u[0]) * 180 / Math.PI, 'ink', 1.2) + tx(P[0] + 32, P[1] - 6, 'θ', { size: 17 }));
+                // played: v grows along the tangent, then its components
+                const g1 = p.at == null ? 1 : easeIO(clamp(p.at / 1.2, 0, 1)), g2 = p.at == null ? 1 : easeIO(clamp((p.at - 1.5) / 1.2, 0, 1));
+                const u = tan(f0), L = 110, V = [P[0] + u[0] * L, P[1] + u[1] * L], Vg = [P[0] + u[0] * L * g1, P[1] + u[1] * L * g1];
+                body += part(id, 'v', arr(id, P[0], P[1], Vg[0], Vg[1], 'ink', 2.2) + (g1 >= 1 ? lab([(P[0] + V[0]) / 2, (P[1] + V[1]) / 2], 'v', -8, -10, 'end') : ''));
+                if (g2 > 0) body += part(id, 'components', arr(id, P[0], P[1], P[0] + (V[0] - P[0]) * g2, P[1], 'ink', 1.6) + ln(V[0], V[1], V[0], V[1] + (P[1] - V[1]) * g2, 'ink', 1.2, '4 3')
+                    + arr(id, V[0], P[1], V[0], P[1] + (V[1] - P[1]) * g2, 'ink', 1.6) + arc(P[0], P[1], 26, 0, Math.atan2(-u[1], u[0]) * 180 / Math.PI * g2, 'ink', 1.2)
+                    + (g2 >= 1 ? tx((P[0] + V[0]) / 2, P[1] + 20, 'v_x î', { anchor: 'middle', size: 18 }) + tx(V[0] + 8, (P[1] + V[1]) / 2 + 6, 'v_y ĵ', { size: 18 }) + tx(P[0] + 32, P[1] - 6, 'θ', { size: 17 }) : ''));
                 body += ball(P[0], P[1], 3.5, 'var(--ink)') + lab(P, 'P', -6, -6, 'end');
             }
             return figure(id, W, H, body, label, key([['path', 'path of the object'], ['r', 'position vector r'], ['dr', 'displacement Δr'], ['direction', 'direction of average velocity / acceleration'],
@@ -2653,6 +2764,7 @@
         const T = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h0)) / g, H = h0 + vy0 * vy0 / (2 * g);
         return { g, th, vx, vy0, h0, T, H, R: vx * T, pos: t => [vx * t, h0 + vy0 * t - g * t * t / 2], vel: t => [vx, vy0 - g * t] };
     }
+    const LAUNCH_INTRO = 3.2;   // s of drawing v₀ and its components before a launch-mode ball flies
     reg('projectile', {
         title: 'Projectile: launch velocity components, the parabolic path, velocity along the way',
         use_when: 'Projectile motion: v₀ cos θ₀ and v₀ sin θ₀; v_x constant, v_y = v₀ sin θ₀ − gt; time of flight, maximum height, range; equal ranges for θ and 90° − θ; thrown horizontally from a height.',
@@ -2670,16 +2782,20 @@
         parts: 'path, launch, components, velocities, ball, others',
         example: { v0: 20, theta: 50, mode: 'path' },
         controls: [{ param: 'v0', label: 'v₀', min: 5, max: 40, step: 1, unit: 'm/s' }, { param: 'theta', label: 'θ₀', min: 0, max: 90, step: 1, unit: '°' }],
-        animate: { param: 'at', end: p => projState(p).T, label: 't' },
+        animate: { param: 'at', end: p => projState(p).T + (p.mode === 'launch' ? LAUNCH_INTRO : 0), label: 't' },
         readout(p) {
             const s = projState(p), rows = [];
-            if (p.at != null) { const t = Math.min(p.at, s.T), [x, y] = s.pos(t), [vx, vy] = s.vel(t); rows.push(['now: x, y', `${fmt(x, 'm')}, ${fmt(y, 'm')}`, 'note'], ['now: v_x (stays), v_y', `${fmt(vx, 'm/s')}, ${fmt(vy, 'm/s')}`, 'note']); }
+            const at = p.at == null ? null : p.at - (p.mode === 'launch' ? LAUNCH_INTRO : 0);
+            if (at != null && at >= 0) { const t = Math.min(at, s.T), [x, y] = s.pos(t), [vx, vy] = s.vel(t); rows.push(['now: x, y', `${fmt(x, 'm')}, ${fmt(y, 'm')}`, 'note'], ['now: v_x (stays), v_y', `${fmt(vx, 'm/s')}, ${fmt(vy, 'm/s')}`, 'note']); }
             rows.push(['time of flight', fmt(s.T, 's')], ['greatest height', fmt(s.H, 'm')], ['range', fmt(s.R, 'm'), 'good']);
             if (!s.h0) rows.push(['R = v₀² sin 2θ₀ / g', fmt(p.v0 * p.v0 * Math.sin(2 * s.th) / s.g, 'm')]);
             return rows;
         },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
+            // launch mode, played: first v₀ is drawn and split into its components, then the ball flies
+            const intro = p.mode === 'launch' && p.at != null && p.at < LAUNCH_INTRO, at = p.at == null || intro ? null : p.at - (p.mode === 'launch' ? LAUNCH_INTRO : 0);
+            const g1 = intro ? easeIO(clamp(p.at / 1.2, 0, 1)) : 1, g2 = intro ? easeIO(clamp((p.at - 1.5) / 1.2, 0, 1)) : 1;
             const s = projState(p), mode = p.mode || 'path', hints = p.hints !== false, others = (p.compare || []).map(a => projState(Object.assign({}, p, { theta: a })));
             const Rmax = Math.max(s.R, ...others.map(o => o.R), 1e-6), Hmax = Math.max(s.H, ...others.map(o => o.H), 1e-6);
             const k = Math.min(420 / Rmax, 230 / Hmax), W = 560, gy = 40 + Hmax * k, H = gy + 60, X = x => 80 + x * k, Y = y => gy - y * k;
@@ -2687,9 +2803,9 @@
             let body = `${arr(id, X(0) - 6, gy, X(Rmax) + 40, gy, 'ink', 1.6)}${arr(id, X(0), gy + 6, X(0), Math.max(14, Y(Hmax) - 30), 'ink', 1.6)}${tx(X(Rmax) + 36, gy + 22, 'x', { anchor: 'end', size: 19 })}${tx(X(0) - 8, Math.max(26, Y(Hmax) - 22), 'y', { anchor: 'end', size: 19 })}${tx(X(0) - 8, gy + 20, 'O', { anchor: 'end', size: 19 })}`;
             if (s.h0) body += `<rect x="${X(0) - 50}" y="${num(Y(s.h0), 1)}" width="50" height="${num(s.h0 * k, 1)}" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="1.4"/>`;
             others.forEach((o, i) => { const pts = pathPts(o, o.T), m = pts[Math.round(pts.length * 0.5)]; body += part(id, 'others', poly(pts, ['amber', 'green', 'a'][i % 3], 2) + tx(m[0], m[1] - 10, `${p.compare[i]}°`, { anchor: 'middle', size: 17, color: ['amber', 'green', 'a'][i % 3] })); });
-            const tShow = p.at != null ? clamp(p.at, 0, s.T) : s.T, full = pathPts(s, s.T);
-            if (p.at != null) body += poly(full, 'pencil', 1, '3 5');
-            body += part(id, 'path', poly(mode === 'launch' && p.at == null ? pathPts(s, s.T * 0.62) : pathPts(s, tShow), 'v', 2.4) + (p.at == null ? arrowOn(mode === 'launch' ? pathPts(s, s.T * 0.62) : full, mode === 'launch' ? 0.98 : 0.5, 'v') : ''));
+            const tShow = at != null ? clamp(at, 0, s.T) : s.T, full = pathPts(s, s.T);
+            if (at != null) body += poly(full, 'pencil', 1, '3 5');
+            if (!intro) body += part(id, 'path', poly(mode === 'launch' && at == null ? pathPts(s, s.T * 0.62) : pathPts(s, tShow), 'v', 2.4) + (at == null ? arrowOn(mode === 'launch' ? pathPts(s, s.T * 0.62) : full, mode === 'launch' ? 0.98 : 0.5, 'v') : ''));
             if (p.compare && p.compare.length) body += tx(X(s.R / 2), Y(s.H) - 10, `${p.theta}°`, { anchor: 'middle', size: 17, color: 'v' });
             const kv = 70 / Math.sqrt(p.v0 * p.v0 + 2 * s.g * s.h0), O = [X(0), Y(s.h0)];   // arrows scaled to the fastest speed, at landing
             const vbox = (t, labels) => {
@@ -2699,23 +2815,26 @@
                 if (labels) h += tx(V[0] + 6, V[1] + (vy > 0 ? -2 : 14), 'v', { size: 18, weight: 700 }) + tx(V[0] + 4, P[1] + 16, 'v_x', { size: 15 }) + (Math.abs(vy) > 0.05 * p.v0 ? tx(P[0] - 6, (P[1] + V[1]) / 2 + 5, 'v_y', { anchor: 'end', size: 15, color: 'a' }) : tx(P[0], P[1] - 14, 'v_y = 0', { anchor: 'middle', size: 15, color: 'a' }));
                 return h;
             };
-            if (mode === 'launch' && p.at == null) {
+            if (mode === 'launch' && at == null) {
                 const kl = Math.min(3, (Y(0) - Y(s.H)) * 0.9 / Math.max(1e-6, s.vy0 * kv)), V = [O[0] + s.vx * kv * kl, O[1] - s.vy0 * kv * kl];   // as tall as the rise
-                body += part(id, 'launch', arr(id, O[0], O[1], V[0], V[1], 'ink', 2.4) + tx((O[0] + V[0]) / 2 - 10, (O[1] + V[1]) / 2, p.values ? `v_0 = ${fmt(p.v0, 'm/s')}` : 'v_0', { anchor: 'end', size: 19, weight: 700 })
-                    + arc(O[0], O[1], 30, 0, p.theta, 'ink', 1.3) + tx(O[0] + 36, O[1] - 6, p.values ? `${fmt(p.theta)}°` : 'θ_0', { size: 18 }));
-                body += part(id, 'components', ln(V[0], V[1], V[0], gy, 'ink', 1.2, '5 4') + ln(V[0], V[1], O[0], V[1], 'ink', 1.2, '5 4') + dim(id, O[0], gy + 18, V[0], gy + 18) + tx((O[0] + V[0]) / 2, gy + 38, 'v_0 cos θ_0', { anchor: 'middle', size: 17 })
-                    + dim(id, O[0] - 18, O[1], O[0] - 18, V[1]) + tx(O[0] - 26, (O[1] + V[1]) / 2, 'v_0 sin θ_0', { anchor: 'middle', size: 17, rotate: -90 }));
-                body += arr(id, X(s.R * 0.85), Y(s.H * 0.9), X(s.R * 0.85), Y(s.H * 0.9) + 50, 'a', 2) + tx(X(s.R * 0.85) + 10, Y(s.H * 0.9) + 30, 'a = −g ĵ', { size: 18, color: 'a' });
-            } else if (mode === 'path' && p.at == null && hints) {
+                const Vg = [O[0] + (V[0] - O[0]) * g1, O[1] + (V[1] - O[1]) * g1], cx = O[0] + (V[0] - O[0]) * g2, cy = O[1] + (V[1] - O[1]) * g2;
+                body += part(id, 'launch', arr(id, O[0], O[1], Vg[0], Vg[1], 'ink', 2.4) + (g1 >= 1 ? tx((O[0] + V[0]) / 2 - 10, (O[1] + V[1]) / 2, p.values ? `v_0 = ${fmt(p.v0, 'm/s')}` : 'v_0', { anchor: 'end', size: 19, weight: 700 }) : '')
+                    + arc(O[0], O[1], 30, 0, p.theta * g1, 'ink', 1.3) + (g1 >= 1 ? tx(O[0] + 36, O[1] - 6, p.values ? `${fmt(p.theta)}°` : 'θ_0', { size: 18 }) : ''));
+                // played: dashed drops from the head of v₀ to the axes, and the two components open out
+                if (g2 > 0) body += part(id, 'components', ln(V[0], V[1], V[0], V[1] + (gy - V[1]) * g2, 'ink', 1.2, '5 4') + ln(V[0], V[1], V[0] + (O[0] - V[0]) * g2, V[1], 'ink', 1.2, '5 4')
+                    + dim(id, O[0], gy + 18, cx, gy + 18) + dim(id, O[0] - 18, O[1], O[0] - 18, cy)
+                    + (g2 >= 1 ? tx((O[0] + V[0]) / 2, gy + 38, 'v_0 cos θ_0', { anchor: 'middle', size: 17 }) + tx(O[0] - 26, (O[1] + V[1]) / 2, 'v_0 sin θ_0', { anchor: 'middle', size: 17, rotate: -90 }) : ''));
+                if (g2 >= 1) body += arr(id, X(s.R * 0.85), Y(s.H * 0.9), X(s.R * 0.85), Y(s.H * 0.9) + 50, 'a', 2) + tx(X(s.R * 0.85) + 10, Y(s.H * 0.9) + 30, 'a = −g ĵ', { size: 18, color: 'a' });
+            } else if (mode === 'path' && at == null && hints) {
                 body += part(id, 'velocities', [0, 0.27, 0.5, 0.8, 1].map(f => vbox(s.T * f, true)).join(''));
             }
-            if (p.at != null) {
+            if (at != null) {
                 let gh = '';
                 for (let t = 0; t < tShow - 1e-6; t += s.T / 10) { const [x, y] = s.pos(t); gh += `<circle cx="${num(X(x), 1)}" cy="${num(Y(y), 1)}" r="5" style="fill:var(--fig-v);opacity:.25"/>`; }
                 const [x, y] = s.pos(tShow);
                 body += part(id, 'ball', gh + vbox(tShow, true) + ball(X(x), Y(y), 7));
             }
-            if (p.values && p.at == null) body += tx(X(s.R), gy + 22, `R = ${fmt(s.R, 'm')}`, { anchor: 'middle', size: 16, color: 'pencil' });
+            if (p.values && at == null) body += tx(X(s.R), gy + 22, `R = ${fmt(s.R, 'm')}`, { anchor: 'middle', size: 16, color: 'pencil' });
             return figure(id, W, H, body, label, key([['path', 'parabolic path'], ['launch', 'launch velocity v₀'], ['components', 'v₀ cos θ₀ and v₀ sin θ₀'], ['velocities', 'velocity and its components along the path'], ['ball', 'the ball now'], ['others', 'other launch angles']]));
         }
     });
@@ -2729,12 +2848,12 @@
             triangle: { type: 'boolean', desc: 'draw the triangle v, v′, Δv beside the circle (default true when Δθ > 0)' },
             R: { type: 'number', min: 0.01, desc: 'radius, m (for the numbers)' }, v: { type: 'number', min: 0, desc: 'speed, m/s (for the numbers)' },
             full: { type: 'boolean', desc: 'draw the whole circle (default: the arc the book shows)' },
-            at: { type: 'number', min: 0, desc: 'time when played (set by Play): the object goes round; one turn takes 4 s' }
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): with full, the object goes round (one turn takes 4 s); otherwise v and v′ are drawn, carried to G and Δv joins their heads' }
         },
         parts: 'circle, r, v, dr, triangle, a',
         example: { dtheta: 90 },
         controls: p => (p.R != null ? [{ param: 'v', label: 'v', min: 1, max: 30, step: 1, unit: 'm/s' }, { param: 'R', label: 'R', min: 1, max: 50, step: 1, unit: 'm' }] : [{ param: 'dtheta', label: 'Δθ', min: 0, max: 140, step: 5, unit: '°' }]),
-        animate: { param: 'at', end: p => (p.full ? 8 : 0), label: 't' },
+        animate: { param: 'at', end: p => (p.full ? 8 : p.dtheta ? 6.6 : 3.3), label: 't' },
         readout(p) {
             const rows = [];
             if (p.dtheta) rows.push(['|Δv| / v = |Δr| / R = 2 sin(Δθ/2)', fmt(2 * Math.sin((p.dtheta || 0) * Math.PI / 360))]);
@@ -2743,7 +2862,9 @@
         },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
-            const C = [170, 175], R = 130, d = (p.dtheta || 0) * Math.PI / 180, W = 560, H = 350, play = p.at != null;
+            const C = [170, 175], R = 130, d = (p.dtheta || 0) * Math.PI / 180, W = 560, H = 350, play = p.at != null && p.full;
+            // played without full: the book's figure drawn in stages (how far a stage from t0 to t1 has got)
+            const ph = (t0, t1) => (p.at == null || p.full ? 1 : easeIO(clamp((p.at - t0) / (t1 - t0), 0, 1)));
             const pos = a => [C[0] + R * Math.cos(a), C[1] - R * Math.sin(a)], tng = a => [-Math.sin(a), -Math.cos(a)];   // screen tangent, anticlockwise
             let body = '';
             if (p.full || play) body += part(id, 'circle', `<circle cx="${C[0]}" cy="${C[1]}" r="${R}" style="fill:none;stroke:var(--fig-v)" stroke-width="2"/>`);
@@ -2762,10 +2883,10 @@
                 return figure(id, W, H, body, label, key([['circle', 'circular path'], ['v', 'velocity (tangent)'], ['a', 'centripetal acceleration']]));
             }
             if (d < 1e-6) {
-                const a = -0.7, P = pos(a), t = tng(a), u = unitTo(P, C);
+                const a = -0.7, P = pos(a), t = tng(a), u = unitTo(P, C), g1 = ph(0, 1.2), g2 = ph(1.5, 2.7);
                 body += part(id, 'r', ln(C[0], C[1], P[0], P[1], 'ink', 1.8) + tx((C[0] + P[0]) / 2 + 8, (C[1] + P[1]) / 2 - 6, 'r', { size: 19 }));
-                body += part(id, 'v', arr(id, P[0], P[1], P[0] + t[0] * vL, P[1] + t[1] * vL, 'ink', 2.2) + tx(P[0] + t[0] * vL + 8, P[1] + t[1] * vL + 4, 'v', { size: 19 }));
-                body += part(id, 'a', arr(id, P[0] + u[0] * 4, P[1] + u[1] * 4, P[0] + u[0] * 70, P[1] + u[1] * 70, 'a', 2.4) + tx(P[0] + u[0] * 80, P[1] + u[1] * 80, 'a', { anchor: 'middle', size: 19, color: 'a' }));
+                body += part(id, 'v', arr(id, P[0], P[1], P[0] + t[0] * vL * g1, P[1] + t[1] * vL * g1, 'ink', 2.2) + (g1 >= 1 ? tx(P[0] + t[0] * vL + 8, P[1] + t[1] * vL + 4, 'v', { size: 19 }) : ''));
+                if (g2 > 0) body += part(id, 'a', arr(id, P[0] + u[0] * 4, P[1] + u[1] * 4, P[0] + u[0] * (4 + 66 * g2), P[1] + u[1] * (4 + 66 * g2), 'a', 2.4) + (g2 >= 1 ? tx(P[0] + u[0] * 80, P[1] + u[1] * 80, 'a', { anchor: 'middle', size: 19, color: 'a' }) : ''));
                 body += ball(P[0], P[1], 3.5, 'var(--ink)') + tx(P[0] + 8, P[1] + 20, 'P', { size: 19 });
                 return figure(id, W, H, body, label, key([['circle', 'circular path'], ['r', 'r'], ['v', 'velocity v'], ['a', 'acceleration towards the centre']]));
             }
@@ -2773,14 +2894,19 @@
             body += part(id, 'r', ln(C[0], C[1], P[0], P[1], 'ink', 1.8) + ln(C[0], C[1], Q[0], Q[1], 'ink', 1.8) + tx((C[0] + P[0]) / 2 + 2, (C[1] + P[1]) / 2 + 20, 'r', { size: 19 }) + tx((C[0] + Q[0]) / 2 + 2, (C[1] + Q[1]) / 2 - 10, 'r′', { size: 19 })
                 + arc(C[0], C[1], 26, -d / 2 * 180 / Math.PI, d / 2 * 180 / Math.PI, 'ink', 1.3) + tx(C[0] + 32, C[1] + 6, 'Δθ', { size: 17 }) + ln(C[0], C[1], 360, C[1], 'ink', 1.1, '5 4'));
             body += part(id, 'dr', arr(id, P[0], P[1], Q[0], Q[1], 'ink', 1.8) + tx(P[0] - 6, C[1] - 6, 'Δr', { anchor: 'end', size: 18 }));
-            body += part(id, 'v', arr(id, P[0], P[1], P[0] + tP[0] * vL, P[1] + tP[1] * vL, 'ink', 2.2) + tx(P[0] + tP[0] * vL + 6, P[1] + tP[1] * vL + 6, 'v', { size: 19 })
-                + arr(id, Q[0], Q[1], Q[0] + tQ[0] * vL, Q[1] + tQ[1] * vL, 'ink', 2.2) + tx(Q[0] + tQ[0] * vL + 4, Q[1] + tQ[1] * vL - 2, 'v′', { size: 19 }));
+            const g1 = ph(0, 1.2), g2 = ph(1.5, 2.7), g3 = ph(3, 4.4), g4 = ph(4.7, 5.9);
+            body += part(id, 'v', arr(id, P[0], P[1], P[0] + tP[0] * vL * g1, P[1] + tP[1] * vL * g1, 'ink', 2.2) + (g1 >= 1 ? tx(P[0] + tP[0] * vL + 6, P[1] + tP[1] * vL + 6, 'v', { size: 19 }) : '')
+                + arr(id, Q[0], Q[1], Q[0] + tQ[0] * vL * g2, Q[1] + tQ[1] * vL * g2, 'ink', 2.2) + (g2 >= 1 ? tx(Q[0] + tQ[0] * vL + 4, Q[1] + tQ[1] * vL - 2, 'v′', { size: 19 }) : ''));
             body += ball(P[0], P[1], 3, 'var(--ink)') + tx(P[0] + 4, P[1] + 22, 'P', { size: 19 }) + ball(Q[0], Q[1], 3, 'var(--ink)') + tx(Q[0] + 6, Q[1] - 8, 'P′', { size: 19 });
-            if (p.triangle !== false) {
-                const G0 = [440, C[1] + 60], Vt = [G0[0] + tP[0] * vL, G0[1] + tP[1] * vL], Wt = [G0[0] + tQ[0] * vL, G0[1] + tQ[1] * vL];
-                body += part(id, 'triangle', arr(id, G0[0], G0[1], Vt[0], Vt[1], 'ink', 2) + arr(id, G0[0], G0[1], Wt[0], Wt[1], 'ink', 2) + arr(id, Vt[0], Vt[1], Wt[0], Wt[1], 'v', 2.4)
-                    + tx(Vt[0] + 6, Vt[1] + 8, 'v', { size: 18 }) + tx(Wt[0] - 6, Wt[1] + 8, 'v′', { anchor: 'end', size: 18 }) + tx((Vt[0] + Wt[0]) / 2, Vt[1] - 10, 'Δv', { anchor: 'middle', size: 18, color: 'v' })
-                    + arc(G0[0], G0[1], 20, 90 - d / 2 * 180 / Math.PI, 90 + d / 2 * 180 / Math.PI, 'ink', 1.2) + tx(G0[0], G0[1] - 26, 'Δθ', { anchor: 'middle', size: 15 }) + tx(G0[0], G0[1] + 22, 'G', { anchor: 'middle', size: 18 }));
+            if (p.triangle !== false && g3 > 0) {
+                // copies of v and v′ carried (without turning) from P and P′ to one point G; Δv joins their heads
+                const G0 = [440, C[1] + 60], gv = [P[0] + (G0[0] - P[0]) * g3, P[1] + (G0[1] - P[1]) * g3], gw = [Q[0] + (G0[0] - Q[0]) * g3, Q[1] + (G0[1] - Q[1]) * g3];
+                const Vt = [G0[0] + tP[0] * vL, G0[1] + tP[1] * vL], Wt = [G0[0] + tQ[0] * vL, G0[1] + tQ[1] * vL], Dt = [Vt[0] + (Wt[0] - Vt[0]) * g4, Vt[1] + (Wt[1] - Vt[1]) * g4];
+                let tri = arr(id, gv[0], gv[1], gv[0] + tP[0] * vL, gv[1] + tP[1] * vL, 'ink', 2) + arr(id, gw[0], gw[1], gw[0] + tQ[0] * vL, gw[1] + tQ[1] * vL, 'ink', 2);
+                if (g3 >= 1) tri += tx(Vt[0] + 6, Vt[1] + 8, 'v', { size: 18 }) + tx(Wt[0] - 6, Wt[1] + 8, 'v′', { anchor: 'end', size: 18 }) + tx(G0[0], G0[1] + 22, 'G', { anchor: 'middle', size: 18 })
+                    + arc(G0[0], G0[1], 20, 90 - d / 2 * 180 / Math.PI, 90 + d / 2 * 180 / Math.PI, 'ink', 1.2) + tx(G0[0], G0[1] - 26, 'Δθ', { anchor: 'middle', size: 15 });
+                if (g4 > 0) tri += arr(id, Vt[0], Vt[1], Dt[0], Dt[1], 'v', 2.4) + (g4 >= 1 ? tx((Vt[0] + Wt[0]) / 2, Vt[1] - 10, 'Δv', { anchor: 'middle', size: 18, color: 'v' }) : '');
+                body += part(id, 'triangle', tri);
             }
             return figure(id, W, H, body, label, key([['circle', 'circular path'], ['r', 'r and r′'], ['dr', 'Δr'], ['v', 'velocities v, v′'], ['triangle', 'Δv = v′ − v, pointing to the centre']]));
         }
