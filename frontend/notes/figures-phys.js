@@ -2460,6 +2460,111 @@
         return turn === 'tail' ? [c, [c[0] + u[0] * L, c[1] + u[1] * L]] : [[c[0] - u[0] * L / 2, c[1] - u[1] * L / 2], [c[0] + u[0] * L / 2, c[1] + u[1] * L / 2]];
     }
 
+    /* Vectors given by size and direction, chained head to tail, and sums worked out by the tool: everything becomes
+       plain from/to coordinates before drawing, and compute() reports the same numbers. */
+    const plainLen0 = t => String(t).replace(/[_^{}]/g, '').length;
+    const degOf = (x, y) => { const a = Math.atan2(y, x) * 180 / Math.PI; return Math.abs(a) < 1e-9 ? 0 : a; };
+    const r4 = v => Math.round(v * 1e4) / 1e4;
+    function vdResolve(p) {
+        const pts = {};
+        (p.points || []).forEach(q => { pts[q.id] = q.at; });
+        const named = {}, table = [], extraLines = [], extraVecs = [], extraArcs = [];
+        const keyOf = v => v.name || v.label;
+        // a place: [x, y], a point id, or "head:A" / "tail:A" of an earlier vector
+        const place = (ref, where) => {
+            if (ref == null) return [0, 0];
+            if (Array.isArray(ref)) return ref;
+            const m = /^(head|tail):(.+)$/.exec(String(ref));
+            if (m) { const w = named[m[2].trim()]; if (!w) throw new Error(`${where}: no earlier vector named "${m[2]}"`); return m[1] === 'head' ? w.to : w.from; }
+            if (pts[ref]) return pts[ref];
+            throw new Error(`${where}: "${ref}" is not a point id, [x, y], head:<vector> or tail:<vector>`);
+        };
+        let step = 0;
+        const build = p.build === true, hints = p.hints !== false;
+        const vectors = [];
+        (p.vectors || []).forEach((v0, i) => {
+            const where = `vectors[${i}]`, v = Object.assign({}, v0);
+            let comp, from;
+            if (v.sum) {
+                if (!Array.isArray(v.sum) || !v.sum.length) throw new Error(`${where}: sum must list earlier vector names, e.g. ["A", "B"] or ["A", "-B"]`);
+                const terms = v.sum.map(t => { const s = String(t).trim(), neg = /^[−-]/.test(s), n = s.replace(/^[−-]\s*/, ''), w = named[n];
+                    if (!w) throw new Error(`${where}: sum names "${n}", which is not an earlier vector`); return { neg, w, n }; });
+                comp = terms.reduce((a, t) => [a[0] + (t.neg ? -1 : 1) * t.w.d[0], a[1] + (t.neg ? -1 : 1) * t.w.d[1]], [0, 0]);
+                from = v.from != null ? place(v.from, where) : terms[0].w.from;
+                v._hide = !hints;    // the resultant is the answer: questions leave it out
+                if (hints && v.construct === 'parallelogram') {
+                    const to = [from[0] + comp[0], from[1] + comp[1]];
+                    terms.forEach(t => { const h = [from[0] + (t.neg ? -1 : 1) * t.w.d[0], from[1] + (t.neg ? -1 : 1) * t.w.d[1]];
+                        if (t.neg) extraVecs.push({ from, to: h, label: `−${t.w.label || t.n}`, color: 'pencil', dashed: true, width: 1.6, _step: build ? step + 1 : undefined });
+                        extraLines.push({ from: h, to, _step: build ? step + 1 : undefined }); });
+                    if (build) step++;
+                }
+                v._terms = v.sum.map(String);
+            } else if (v.mag != null) {
+                if (typeof v.mag !== 'number' || !(v.mag >= 0)) throw new Error(`${where}: mag must be a number ≥ 0`);
+                const a = (v.angle || 0) * Math.PI / 180;
+                comp = [v.mag * Math.cos(a), v.mag * Math.sin(a)];
+                from = place(v.from, where);
+            }
+            if (comp) {
+                v.from = from;
+                v.to = [from[0] + comp[0], from[1] + comp[1]];
+            }
+            const f = place(v.from, where), t = place(v.to, where), d = [t[0] - f[0], t[1] - f[1]];
+            const rec = { name: keyOf(v), label: v.label, from: f, to: t, d };
+            if (keyOf(v)) named[keyOf(v)] = rec;
+            if (build && v.step == null) {
+                // a vector chained onto another's head can slide there from its own tail-at-origin pose
+                if (v.slide && /^head:/.test(String(v0.from || ''))) { const base = named[String(v0.from).slice(5).trim()]; const o = base ? base.from : [0, 0]; v.start = { from: o, to: [o[0] + d[0], o[1] + d[1]] }; v.ghost = true; }
+                v.step = ++step;
+            }
+            const mag = Math.hypot(...d), ang = degOf(d[0], d[1]);
+            table.push({ name: rec.name || `vector ${i + 1}`, ...(v.sum ? { sum: v._terms } : {}), x: r4(d[0]), y: r4(d[1]), mag: r4(mag), angle_deg: r4(ang),
+                from: f.map(r4), to: t.map(r4) });
+            if (v.value || p.values) {
+                const u = v.unit || p.unit;
+                v.label = `${v.label || rec.name || ''} = ${fmt(mag, u)}`;
+            }
+            if (v.components && !v._hide) {
+                // components are named after a short symbol: the label (A, F) or else the name (a long label like "5 N south-west" is not used)
+                const lab0 = v.label ? String(v.label).split(' =')[0] : '', base = plainLen0(lab0) <= 4 || !v.name ? lab0 : v.name;
+                const s = build ? ++step : v.step, u = v.unit || p.unit, val = v.value || p.values;
+                extraLines.push({ from: t, to: [t[0], f[1]], _step: s, _cap: 'comp' }, { from: t, to: [f[0], t[1]], _step: s, _cap: 'comp' });
+                extraVecs.push({ from: f, to: [t[0], f[1]], label: `${base}_x${val ? ` = ${fmt(d[0], u)}` : ''}`, side: d[1] >= 0 ? 'r' : 'l', color: 'a', width: 1.8, _step: s, _cap: 'comp' },
+                    { from: f, to: [f[0], t[1]], label: `${base}_y${val ? ` = ${fmt(d[1], u)}` : ''}`, side: d[0] >= 0 ? 'l' : 'r', color: 'green', width: 1.8, _step: s, _cap: 'comp' });
+            }
+            if (!v._hide) vectors.push(v);
+        });
+        // angle marks named by vectors: {between: [A, B]} at their common tail, or {of: A} from the +x direction
+        const arcs = (p.arcs || []).map((c, i) => {
+            if (!c.between && !c.of) return Object.assign({}, c, { at: place(c.at, `arcs[${i}]`) });
+            const get = n => { const w = named[n]; if (!w) throw new Error(`arcs[${i}]: no vector named "${n}"`); return w; };
+            let at, a0, a1;
+            if (c.of) { const w = get(c.of); at = w.from; a0 = 0; a1 = degOf(...w.d); }
+            else { const [u, w] = c.between.map(get); at = u.from; a0 = degOf(...u.d); a1 = degOf(...w.d); if (a1 - a0 > 180) a1 -= 360; if (a0 - a1 > 180) a1 += 360; }
+            const lab = c.label === 'auto' ? `${fmt(Math.abs(a1 - a0))}°` : c.label;
+            return Object.assign({ r: 36 }, c, { at, from: Math.min(a0, a1), to: Math.max(a0, a1), label: lab, ...(build && c.step == null ? { step: Math.max(1, step) } : {}) });
+        });
+        const lines = (p.lines || []).map((l, i) => Object.assign({}, l, { from: place(l.from, `lines[${i}]`), to: place(l.to, `lines[${i}]`) }))
+            .concat(extraLines.map(l => ({ from: l.from, to: l.to, ...(l._step != null ? { step: l._step } : {}) })));
+        const allVecs = vectors.concat(extraVecs.map(v => { const o = Object.assign({}, v); if (o._step != null) o.step = o._step; delete o._step; delete o._cap; return o; }));
+        // captions for an automatic build: what each vector is
+        let steps = p.steps;
+        if (build && !steps) {
+            steps = [];
+            vectors.forEach(v => {
+                if (v.step == null) return;
+                const nm = v.label || v.name || 'vector', v0 = (p.vectors || []).find(q => (q.name || q.label) === (v.name || v.label)) || {};
+                const fromTxt = /^head:/.test(String(v0.from || '')) ? ` from the head of ${String(v0.from).slice(5)}` : '';
+                steps[v.step - 1] = v._terms ? `${nm}: ${v._terms.join(' + ').replace(/\+ [−-]/g, '− ')}, from the tail of the first to the head of the last`
+                    : v0.mag != null ? `${nm}${v0.value || p.values ? '' : `: ${fmt(v0.mag, v0.unit || p.unit)}`} at ${fmt(v0.angle || 0)}°${fromTxt}` : `${nm}${fromTxt}`;
+            });
+            extraLines.concat(extraVecs).forEach(l => { if (l._step != null && !steps[l._step - 1]) steps[l._step - 1] = l._cap === 'comp' ? 'Drop perpendiculars: its components along x and y' : 'Complete the parallelogram'; });
+            for (let k = 0; k < steps.length; k++) if (!steps[k]) steps[k] = '';
+        }
+        return { params: Object.assign({}, p, { vectors: allVecs, lines, arcs, ...(steps ? { steps } : {}) }), table };
+    }
+
     /* Vector diagrams: points, arrows, dashed lines, paths, angle marks, axes (Figs 3.1–3.12, 3.19, 3.20) */
     const vdParts = p => [].concat(p.vectors || [], p.lines || [], p.curves || [], p.arcs || [], p.right || [], p.circles || [], p.texts || [], p.points || [], p.axes ? [p.axes] : [], p.compass ? [p.compass] : []);
     reg('vector_diagram', {
@@ -2467,11 +2572,15 @@
         use_when: 'Any drawing of vectors in a plane: equal vectors, multiplying by a number, triangle and parallelogram laws, subtraction, resolution into components, position and displacement vectors, paths.',
         params: {
             points: { type: 'array', desc: '{id, at [x, y] (y up), label, pos (n|ne|e|se|s|sw|w|nw), dot}' },
-            vectors: { type: 'array', desc: '{from, to (a point id or [x, y]), label, side (l|r of the arrow, default l), at (0–1 along it, default 0.5), color (ink|v|a|amber|green), dashed, width; '
-                + 'when played: step, start {from, to} (the pose it appears in, then moves from), turn (tail|mid: turn round instead of sliding), ghost (leave a dashed copy where it started)}' },
+            vectors: { type: 'array', desc: 'each {label, name (to refer to it; default the label), and ONE of: mag + angle (size, and degrees anticlockwise from +x) with from (default [0, 0]); '
+                + 'sum ["A", "B"] or ["A", "-B"] (the tool adds earlier vectors itself, drawn from the tail of the first or from `from`; construct: "parallelogram" draws the dashed sides); '
+                + 'or to (a point id or [x, y]). from/to may be [x, y], a point id, "head:A" or "tail:A". '
+                + 'Also: value (write "= size" on the label), unit, components (draw its x and y parts), slide (with build and from "head:X": slides there from the tail of X), '
+                + 'side (l|r of the arrow), at (0–1 along it), color (ink|v|a|amber|green), dashed, width; '
+                + 'when played: step, start {from, to} (the pose it appears in, then moves from), turn (tail|mid: turn round instead of sliding), ghost (dashed copy where it started)}' },
             lines: { type: 'array', desc: '{from, to, dashed (default true), color, step}' },
             curves: { type: 'array', desc: '{points [[x, y], …], smooth (default true), color (default v), arrows [fractions], label, label_at [x, y], step (drawn along with a moving dot)}' },
-            arcs: { type: 'array', desc: 'angle marks {at, from, to (degrees anticlockwise from +x), r (px), label, step}' },
+            arcs: { type: 'array', desc: 'angle marks: {between: ["A", "B"]} at their common tail, {of: "A"} from +x, or {at, from, to (degrees anticlockwise from +x)}; r (px), label ("auto" writes the degrees), step' },
             right: { type: 'array', desc: 'right-angle marks {at, a, b (two directions in degrees), step}' },
             circles: { type: 'array', desc: '{at, r (data units), dashed, step}' },
             axes: { type: 'object', desc: '{at [x, y], x, y (lengths), xl, yl (names, default x, y), z (an oblique axis length), zl, origin (label), step}' },
@@ -2479,14 +2588,25 @@
             texts: { type: 'array', desc: '{at [x, y], text, anchor, color, size, step}' },
             compact: { type: 'boolean', desc: 'a smaller drawing (380 wide) so labels stay readable side by side in panels' },
             steps: { type: 'array', desc: 'what each step does, shown under the drawing while it plays ("Put the tail of B on the head of A")' },
+            build: { type: 'boolean', desc: 'Play draws the vectors one at a time in the order listed (steps and captions made automatically)' },
+            values: { type: 'boolean', desc: 'write the size of each vector on its label ("R = 6.08 N")' }, unit: { type: 'string', desc: 'unit for the sizes, e.g. "N", "m/s"' },
+            hints: { type: 'boolean', desc: 'false: leave out every sum vector (the answer), for questions' },
             at: { type: 'number', min: 0, desc: 'time when played (set by Play): the parts with a step are drawn in order' }
         },
         parts: 'vector-<n>, points, curves, axes',
-        example: { points: [{ id: 'O', at: [0, 0], label: 'O', pos: 'sw' }, { id: 'P', at: [4, 0], label: 'P', pos: 'e' }, { id: 'Q', at: [1.5, 2.5], label: 'Q', pos: 'n' }],
-            vectors: [{ from: 'O', to: 'P', label: 'A', side: 'r', step: 1 }, { from: 'O', to: 'Q', label: 'B', step: 2 }], steps: ['Draw A', 'Draw B from the same point'] },
-        animate: { param: 'at', end: p => stepsEnd(Math.max(0, ...vdParts(p).map(q => +q.step || 0))), label: 't' },
-        validate(p) { return checkParams(this.params, p); },
-        render(p, id, label) {
+        example: { vectors: [{ label: 'A', mag: 4, angle: 0, side: 'r' }, { label: 'B', mag: 3, angle: 60, from: 'head:A', slide: true }, { label: 'R', sum: ['A', 'B'], color: 'v', value: true }],
+            arcs: [{ between: ['A', 'R'], label: 'auto' }], build: true, unit: 'N' },
+        animate: { param: 'at', end: p => { try { return stepsEnd(Math.max(0, ...vdParts(vdResolve(p).params).map(q => +q.step || 0))); } catch (e) { return 0; } }, label: 't' },
+        validate(p) { const e = checkParams(this.params, p); if (!e.length) { try { vdResolve(p); } catch (x) { e.push(x.message); } } return e; },
+        // every vector as numbers: components, size, direction (degrees from +x), tail and head
+        compute(p) { return { vectors: vdResolve(p).table }; },
+        readout(p) {
+            let t = [];
+            try { t = vdResolve(p).table; } catch (e) { return []; }
+            return t.filter(v => v.sum && p.hints !== false).map(v => [`${v.name} = ${v.sum.join(' + ').replace(/\+ [−-]/g, '− ')}`, `${fmt(v.mag, p.unit)} at ${fmt(v.angle_deg)}° from +x`, 'good']);
+        },
+        render(p0, id, label) {
+            const p = vdResolve(p0).params;
             const pt = ref => Array.isArray(ref) ? ref : ((p.points || []).find(q => q.id === ref) || { at: [0, 0] }).at;
             const T = p.at, play = T != null, raw = q => stepRaw(T, q && q.step), shown = q => raw(q) > 0;
             const all = [];
@@ -2509,6 +2629,61 @@
             const nSteps = Math.max(0, ...vdParts(p).map(q => +q.step || 0)), caption = play && p.steps && p.steps.length;
             const cs = p.compact ? 18 : 19, capLines = caption ? p.steps.map((t, i) => wrapWords(`${i + 1}. ${t}`, Math.floor((W - 16) / (cs * 0.42)))) : [];
             const H = fb.bottom + 46 + (caption ? 12 + 22 * Math.max(...capLines.map(l => l.length)) : 0);
+
+            // ---- label layout: each arrow's name (and each angle's) tries a few places and takes the clearest one
+            const plainLen = t => String(t).replace(/[_^{}]/g, '').length;
+            const boxAt = (x, y, t, size, anchor) => { const w = plainLen(t) * size * 0.45 + 4, x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x; return [x0, y - size * 0.8, x0 + w, y + size * 0.2]; };
+            const taken = [], segs = [];
+            const segDist = (c, q, r) => { const d = [r[0] - q[0], r[1] - q[1]], L2 = d[0] * d[0] + d[1] * d[1] || 1, t = clamp(((c[0] - q[0]) * d[0] + (c[1] - q[1]) * d[1]) / L2, 0, 1); return Math.hypot(c[0] - q[0] - t * d[0], c[1] - q[1] - t * d[1]); };
+            const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+            // does segment pq pass through box b (Liang–Barsky clipping)?
+            const hits = (q, r, b) => { let t0 = 0, t1 = 1; const d = [r[0] - q[0], r[1] - q[1]];
+                for (const [pp, qq] of [[-d[0], q[0] - b[0]], [d[0], b[2] - q[0]], [-d[1], q[1] - b[1]], [d[1], b[3] - q[1]]]) {
+                    if (Math.abs(pp) < 1e-9) { if (qq < 0) return false; } else { const t = qq / pp; if (pp < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t); if (t0 > t1) return false; } }
+                return true; };
+            const cost = (bx, own) => taken.reduce((c, t) => c + (overlap(bx, t) > 0 ? 1000 + overlap(bx, t) : 0), 0) + segs.reduce((c, sg, j) => c + (j !== own && hits(sg[0], sg[1], bx) ? 60 : 0), 0)
+                + (bx[0] < 2 || bx[2] > W - 2 || bx[1] < 2 ? 500 : 0);
+            (p.points || []).forEach(q => { if (!q.label) return; const [x, y] = S(q.at), o = LABEL_AT[q.pos || 'ne'] || LABEL_AT.ne; taken.push(boxAt(x + o[0], y + o[1], q.label, 19, o[2])); });
+            (p.texts || []).forEach(t => { const [x, y] = S(t.at); taken.push(boxAt(x, y, t.text, t.size || 18, t.anchor)); });
+            const vSeg = (p.vectors || []).map(v => [S(pt(v.from)), S(pt(v.to))]);
+            vSeg.forEach(q => segs.push(q));
+            (p.lines || []).forEach(l => segs.push([S(pt(l.from)), S(pt(l.to))]));
+            if (p.axes) { const a = S(p.axes.at || [0, 0]); segs.push([a, [a[0] + (p.axes.x || 0) * k, a[1]]], [a, [a[0], a[1] - (p.axes.y || 0) * k]]); }
+            const arcLab = (p.arcs || []).map(c => {
+                if (!c.label) return null;
+                const a = S(pt(c.at)), r = c.r || 26, mid = (c.from + c.to) / 2 * Math.PI / 180, half = Math.abs(c.to - c.from) / 2 * Math.PI / 180;
+                // far enough out along the bisector that the text fits between the arms, then the clearest of a few distances
+                const need = (plainLen(c.label) * 17 * 0.45 + 6) / 2 / Math.max(0.05, Math.sin(Math.min(half, Math.PI / 2)));
+                let best = null;
+                const tryAt = (ang, d, extra) => {
+                    const x = a[0] + d * Math.cos(ang), y = a[1] - d * Math.sin(ang) + 6, bx = boxAt(x, y, c.label, 17, 'middle'), sc = cost(bx, -1) + d * 0.2 + extra;
+                    if (!best || sc < best.sc) best = { x, y, bx, sc };
+                };
+                // inside the angle: on the bisector, or off it when another line runs through the middle (as R does in a parallelogram)
+                const a0 = Math.min(c.from, c.to) * Math.PI / 180, sw = Math.abs(c.to - c.from) * Math.PI / 180;
+                [0.5, 0.3, 0.7, 0.2, 0.8].forEach((fr, j) => [r + 12, r + 22, need, need * 1.25, r + 36].filter(d => d >= r + 10 && d <= Math.max(r + 40, 150))
+                    .forEach(d => { if (j === 0 || plainLen(c.label) * 17 * 0.45 / 2 < d * Math.sin(Math.min(fr, 1 - fr) * sw)) tryAt(a0 + fr * sw, d, j ? 6 : 0); }));
+                // too narrow to fit inside: just outside one arm, beside the arc
+                const w2 = (plainLen(c.label) * 17 * 0.45 + 6) / 2, d2 = r + 10, out = Math.asin(Math.min(1, w2 / d2)) + 0.12;
+                [mid + half + out, mid - half - out].forEach(ang => tryAt(ang, d2, 90));
+                taken.push(best.bx);
+                return best;
+            });
+            const vLab = (p.vectors || []).map((v, i) => {
+                if (!v.label) return null;
+                const [a, b] = vSeg[i], [ux, uy] = unitTo(a, b), f0 = v.at != null ? v.at : 0.5, s0 = v.side === 'r' ? -1 : 1;
+                let best = null;
+                [f0, f0 - 0.18, f0 + 0.18, f0 - 0.32, f0 + 0.32].map(f => clamp(f, 0.12, 0.88)).forEach(f => [s0, -s0].forEach(sg => [14, 26].forEach(off => {
+                    const n = [uy * sg, -ux * sg], m = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], anchor = Math.abs(n[0]) < 0.35 ? 'middle' : (n[0] > 0 ? 'start' : 'end');
+                    const bx = boxAt(m[0] + n[0] * off, m[1] + n[1] * off + 6, v.label, 19, anchor);
+                    // a name nearer to another arrow than to its own would read as that arrow's
+                    const c = [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2], dOwn = segDist(c, a, b), dOther = Math.min(Infinity, ...vSeg.filter((q, j) => j !== i).map(q => segDist(c, q[0], q[1])));
+                    const sc = cost(bx, i) + Math.abs(f - f0) * 20 + (sg !== s0 ? 8 : 0) + (off - 14) * 0.4 + (dOther < dOwn ? 70 : 0);
+                    if (!best || sc < best.sc) best = { f, sg, off, bx, sc };
+                })));
+                taken.push(best.bx);
+                return best;
+            });
             let body = '';
             (p.circles || []).forEach(c => {
                 if (!shown(c)) return;
@@ -2546,10 +2721,10 @@
                 if (c.label && e >= 1) { const at = c.label_at ? S(c.label_at) : full[full.length - 1]; h += tx(at[0], at[1], c.label, { size: 18, color: c.color || 'v' }); }
                 body += part(id, `curve-${i + 1}`, h);
             });
-            (p.arcs || []).forEach(c => {
+            (p.arcs || []).forEach((c, i) => {
                 if (!shown(c)) return;
-                const a = S(pt(c.at)), r = c.r || 26, e = easeIO(raw(c)), to = c.from + (c.to - c.from) * e, mid = (c.from + c.to) / 2 * Math.PI / 180;
-                body += arc(a[0], a[1], r, c.from, to, 'ink', 1.3) + (c.label && e >= 1 ? tx(a[0] + (r + 12) * Math.cos(mid), a[1] - (r + 12) * Math.sin(mid) + 6, c.label, { anchor: 'middle', size: 17 }) : '');
+                const a = S(pt(c.at)), r = c.r || 26, e = easeIO(raw(c)), to = c.from + (c.to - c.from) * e, L = arcLab[i];
+                body += arc(a[0], a[1], r, c.from, to, 'ink', 1.3) + (L && e >= 1 ? tx(L.x, L.y, c.label, { anchor: 'middle', size: 17 }) : '');
             });
             (p.right || []).forEach(c => {
                 if (raw(c) < 1) return;
@@ -2574,11 +2749,11 @@
                 }
                 let h = '';
                 if (play && st && v.ghost && r > 0.3) h += arr(id, st[0][0], st[0][1], st[1][0], st[1][1], 'pencil', 1.4, true);
-                const [ux, uy] = unitTo(a, b), f = v.at != null ? v.at : 0.5, sg = v.side === 'r' ? -1 : 1;
-                // the label sits to the left of the arrow (looking along it), or to the right with side: 'r'
+                // the label: left of the arrow looking along it (side: 'r' for the right), moved along or across if that place is crowded
+                const Lb = vLab[i] || { f: 0.5, sg: 1, off: 14 }, [ux, uy] = unitTo(a, b), f = Lb.f, sg = Lb.sg;
                 const m = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], n = [uy * sg, -ux * sg];
                 h += arr(id, a[0], a[1], b[0], b[1], v.color || 'ink', v.width || 2, v.dashed);
-                if (v.label && labelled) h += tx(m[0] + n[0] * 14, m[1] + n[1] * 14 + 6, v.label, { anchor: Math.abs(n[0]) < 0.35 ? 'middle' : (n[0] > 0 ? 'start' : 'end'), size: 19, weight: 700, color: v.color });
+                if (v.label && labelled) h += tx(m[0] + n[0] * Lb.off, m[1] + n[1] * Lb.off + 6, v.label, { anchor: Math.abs(n[0]) < 0.35 ? 'middle' : (n[0] > 0 ? 'start' : 'end'), size: 19, weight: 700, color: v.color });
                 body += part(id, `vector-${i + 1}`, h);
             });
             // a point's name appears with the first arrow, line or path that starts there (or once one arrives there)
@@ -2646,7 +2821,14 @@
             const Bt = [s.A[0] * slide, s.A[1] * slide], Bh = [Bt[0] + dirB[0] * grow, Bt[1] + dirB[1] * grow];
             const pts = [O, s.A, s.B, s.R, Bv, [s.A[0] + Bv[0], s.A[1] + Bv[1]]];
             const fb = fitBox(pts, 70, 40, 420, 240, 46), S = fb.S, o = S(O);
-            const vec = (a, b, c, lab, w = 2.6, dash) => { const A1 = S(a), B1 = S(b); return arr(id, A1[0], A1[1], B1[0], B1[1], c, w, dash) + (lab ? tx((A1[0] + B1[0]) / 2 + 8, (A1[1] + B1[1]) / 2 - 8, lab, { size: 21, weight: 700, color: c }) : ''); };
+            // a name beside the middle of its arrow, on the side away from the middle of the whole drawing
+            const mid0 = S([(2 * s.A[0] + s.R[0] + Bv[0]) / 3, (2 * s.A[1] + s.R[1] + Bv[1]) / 3]);
+            const vec = (a, b, c, lab, w = 2.6, dash) => {
+                const A1 = S(a), B1 = S(b), [ux, uy] = unitTo(A1, B1), m = [(A1[0] + B1[0]) / 2, (A1[1] + B1[1]) / 2];
+                let n = [uy, -ux];
+                if ((m[0] + n[0] - mid0[0]) ** 2 + (m[1] + n[1] - mid0[1]) ** 2 < (m[0] - n[0] - mid0[0]) ** 2 + (m[1] - n[1] - mid0[1]) ** 2) n = [-n[0], -n[1]];
+                return arr(id, A1[0], A1[1], B1[0], B1[1], c, w, dash) + (lab ? tx(m[0] + n[0] * 16, m[1] + n[1] * 16 + 7, lab, { size: 21, weight: 700, color: c, anchor: Math.abs(n[0]) < 0.35 ? 'middle' : n[0] > 0 ? 'start' : 'end' }) : '');
+            };
             const part1 = (a, b, e) => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
             let body = `<circle cx="${num(o[0], 1)}" cy="${num(o[1], 1)}" r="3.5" style="fill:var(--ink)"/>${tx(o[0] - 8, o[1] + 20, 'O', { anchor: 'end', size: 19 })}`;
             if (mode === 'resolve') {

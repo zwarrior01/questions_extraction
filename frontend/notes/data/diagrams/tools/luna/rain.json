@@ -1,0 +1,57 @@
+{
+ "tool": "vector_diagram",
+ "params": {
+  "title": "Rain’s motion relative to the boy",
+  "vectors": [
+   {
+    "label": "Rain",
+    "name": "rain",
+    "mag": 35,
+    "angle": 270,
+    "side": "l",
+    "unit": "m/s"
+   },
+   {
+    "label": "Wind",
+    "name": "wind",
+    "mag": 12,
+    "angle": 180,
+    "from": "head:rain",
+    "slide": true,
+    "side": "s",
+    "unit": "m/s"
+   },
+   {
+    "label": "Rain relative to boy",
+    "name": "resultant",
+    "sum": [
+     "rain",
+     "wind"
+    ],
+    "color": "v",
+    "side": "r",
+    "unit": "m/s"
+   }
+  ],
+  "axes": {
+   "at": [
+    0,
+    0
+   ],
+   "x": 5,
+   "y": 5,
+   "xl": "East",
+   "yl": "North"
+  },
+  "arcs": [
+   {
+    "between": [
+     "rain",
+     "resultant"
+    ],
+    "label": "auto"
+   }
+  ],
+  "build": true
+ }
+}

@@ -1227,6 +1227,7 @@
                 tool: name, title: f.title, use_when: f.use_when, subjects: f.subjects, parts: f.parts,
                 params: Object.fromEntries(Object.entries(f.params).map(([k, s]) => [k, `${s.type}${s.required ? ', required' : ''}${s.min != null ? `, ≥ ${s.min}` : ''}${s.max != null ? `, ≤ ${s.max}` : ''}${s.enum ? `, one of ${s.enum.join('|')}` : ''}${s.desc ? `: ${s.desc}` : ''}`])),
                 example: f.example,
+                ...(f.compute || f.readout ? { computes: 'compute(tool, params) returns the numbers it works out' } : {}),
                 ...(f.controls ? { sliders: (typeof f.controls === 'function' ? f.controls(f.example || {}) : f.controls).map(c => c.param) } : {})
             }));
     }
@@ -1278,7 +1279,17 @@
     }
     const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg, T, arrow, labelAt, axes, MK, COLORS };
 
-    const api = { catalog, validate, render, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
+    /* What a figure works out, as data (for an LLM writing the explanation, and for checks): a family's own
+       compute(params), else its readout rows as {label: value}. The figure and the text then use the same numbers. */
+    function compute(tool, params) {
+        const fam = FAMILIES[tool];
+        if (!fam) throw new Error(`unknown figure tool "${tool}"`);
+        const errs = validate(tool, params);
+        if (errs.length) throw new Error(errs.join('; '));
+        if (typeof fam.compute === 'function') return fam.compute(params || {});
+        return Object.fromEntries(readoutRows(tool, params).map(([k, v]) => [k, v]));
+    }
+    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

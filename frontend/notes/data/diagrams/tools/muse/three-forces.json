@@ -1,0 +1,73 @@
+{
+ "tool": "vector_diagram",
+ "params": {
+  "points": [
+   {
+    "id": "O",
+    "at": [
+     0,
+     0
+    ],
+    "label": "particle",
+    "pos": "sw",
+    "dot": true
+   }
+  ],
+  "vectors": [
+   {
+    "label": "10 N east",
+    "name": "E",
+    "mag": 10,
+    "angle": 0,
+    "from": "O"
+   },
+   {
+    "label": "10 N north",
+    "name": "N",
+    "mag": 10,
+    "angle": 90,
+    "from": "O"
+   },
+   {
+    "label": "5 N south-west",
+    "name": "SW",
+    "mag": 5,
+    "angle": 225,
+    "from": "O",
+    "components": true
+   },
+   {
+    "label": "R",
+    "name": "R",
+    "sum": [
+     "E",
+     "N",
+     "SW"
+    ],
+    "color": "v",
+    "value": true
+   }
+  ],
+  "axes": {
+   "at": [
+    0,
+    0
+   ],
+   "x": 12,
+   "y": 12,
+   "xl": "E",
+   "yl": "N"
+  },
+  "arcs": [
+   {
+    "between": [
+     "E",
+     "R"
+    ],
+    "label": "auto"
+   }
+  ],
+  "unit": "N",
+  "build": true
+ }
+}
