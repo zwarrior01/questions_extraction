@@ -185,6 +185,12 @@
     };
     const listText = it => (it && typeof it === 'object' ? it.text : it) || '';
     /* the first few words of a block, for chips and flashcards; a $math$ span counts as one word and is kept whole */
+    // a caption as plain words for a figure's accessible label: no {{links}}, markup or LaTeX
+    const GREEK = { theta: 'θ', alpha: 'α', beta: 'β', mu: 'μ', omega: 'ω', Delta: 'Δ', delta: 'δ', lambda: 'λ', tau: 'τ', phi: 'φ', pi: 'π', circ: '°' };
+    function plainLabel(text) {
+        return String(text || '').replace(/\{\{[\w-]+\.[\w-]+\|(.+?)\}\}/g, '$1').replace(/==|__|\*\*|\*/g, '')
+            .replace(/\\([A-Za-z]+)/g, (m, w) => GREEK[w] || '').replace(/[${}^_]/g, '').replace(/\s+/g, ' ').trim();
+    }
     function plainStart(text, words) {
         const t = String(text || '').replace(/\{\{[\w-]+\.[\w-]+\|(.+?)\}\}/g, '$1').replace(/==|__|\*\*/g, '').trim();
         const w = t.match(/\$[^$]+\$\S*|\S+/g) || [];
@@ -248,7 +254,7 @@
                 // v1.1: {tool, params, fig_id} from the figure library; older notes: template / spec
                 const tpl = b.template || b.figure;
                 // tools with sliders come with them in the notes (renderLive); a block can narrow them (controls) or turn them off (interactive: false)
-                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: b.caption || '', controls: b.controls, interactive: b.interactive, animate: b.animate })
+                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: plainLabel(b.caption), controls: b.controls, interactive: b.interactive, animate: b.animate })
                     : b.spec ? plotSpec(b.spec, b.caption || '') : FIG[tpl] ? FIG[tpl](b.caption || '')
                     : `<p class="fig-missing">Figure "${esc(tpl)}" isn't in the template library.</p>`;
                 main = `<figure class="figure">${art}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;

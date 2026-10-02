@@ -57,9 +57,14 @@ def chapter_meta(chapter_id: str) -> dict:
             "unit": subject.title() if subject.lower() in BIO and subject.lower() != "biology" else None}
 
 
-def notes_figures(chapter_id: str) -> list:
-    """Figure blocks inside the chapter's notes, one bank entry per distinct figure (same tool + values = same figure)."""
+def notes_figures(chapter_id: str, bank_figures: list = ()) -> list:
+    """Figure blocks inside the chapter's notes, one bank entry per distinct figure (same tool + values = same figure).
+    A note figure that is a bank figure used as it is (same id, tool and values) is not added again; one with changed
+    values (an upgrade in the notes) is."""
     out, seen = [], {}
+    for f in bank_figures:
+        if f.get("origin") != "notes":
+            seen[json.dumps([f["tool"], f.get("params") or {}], sort_keys=True)] = {"used_in": []}
     for path in sorted(glob.glob(os.path.join(NOTES, chapter_id, "*.note.json"))):
         topic = os.path.basename(path).split(".note.json")[0]
         note = json.load(open(path, encoding="utf-8"))
@@ -92,7 +97,8 @@ def build(chapter_id: str) -> dict:
     meta = chapter_meta(chapter_id)
     for k, v in meta.items():   # an authored value (e.g. subject/unit) wins over the database's
         bank.setdefault(k, v)
-    bank["figures"] = [f for f in bank.get("figures") or [] if f.get("origin") != "notes"] + notes_figures(chapter_id)
+    kept = [f for f in bank.get("figures") or [] if f.get("origin") != "notes"]
+    bank["figures"] = kept + notes_figures(chapter_id, kept)
     os.makedirs(BANK, exist_ok=True)
     tmp = path + ".tmp"
     json.dump(bank, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

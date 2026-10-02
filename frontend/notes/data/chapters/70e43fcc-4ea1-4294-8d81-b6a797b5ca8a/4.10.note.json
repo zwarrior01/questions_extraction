@@ -1,0 +1,455 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "70e43fcc-4.10",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 4 (Laws of Motion), Section 4.10",
+ "chapter": {
+  "id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
+  "number": 4,
+  "name": "Laws of Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "8a8aa9d4-5c93-4745-85a0-a0b7a06ca19e",
+  "number": "4.10",
+  "name": "Circular motion"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "centripetal-force": {
+   "label": "Centripetal force",
+   "block": "cp-fx",
+   "tip": "mv²/R towards the centre."
+  },
+  "centripetal-role": {
+   "label": "A role, not a force",
+   "block": "cp-t1",
+   "tip": "Supplied by tension, gravity, friction or N."
+  },
+  "level-road": {
+   "label": "Level road",
+   "block": "lv-der",
+   "tip": "v_max = √(μs R g)."
+  },
+  "banked-road": {
+   "label": "Banked road",
+   "block": "bk-der",
+   "tip": "v_max = √(Rg(μs + tan θ)/(1 − μs tan θ))."
+  },
+  "optimum-speed": {
+   "label": "Optimum speed",
+   "block": "bk-fx",
+   "tip": "v_o = √(Rg tan θ), no friction needed."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "centripetal",
+   "id": "a11e6c1c-4b4f-477d-8e7a-64eaddb3a456",
+   "name": "Centripetal force",
+   "blocks": [
+    {
+     "id": "cp-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Chapter 3 showed that a body moving in a {{phy11-04-fig-4-4.circle|circle}} of radius $R$ at constant speed $v$ has an acceleration $v^2/R$ towards the centre. By the second law, a **net force towards the centre** must produce it.",
+     "concepts": [
+      "centripetal-force"
+     ]
+    },
+    {
+     "id": "cp-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Centripetal force",
+     "latex": "f_c = \\frac{mv^2}{R}",
+     "where": [
+      [
+       "m",
+       "mass of the body"
+      ],
+      [
+       "v",
+       "its speed"
+      ],
+      [
+       "R",
+       "radius of the circle"
+      ]
+     ],
+     "note": "In terms of angular speed, $f_c = m\\omega^2 R$.",
+     "quick": "$f_c = mv^2/R$, towards the centre (Eq. 4.16).",
+     "concepts": [
+      "centripetal-force"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-4",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-4",
+     "tool": "circular_motion",
+     "params": {
+      "full": true,
+      "string": true,
+      "m": 0.2,
+      "R": 1,
+      "v": 4
+     },
+     "caption": "A stone whirled in a horizontal circle: {{phy11-04-fig-4-4.v|its velocity}} keeps turning, and {{phy11-04-fig-4-4.a|the tension in the string, towards the centre,}} supplies the centripetal force.",
+     "concepts": [
+      "centripetal-force"
+     ]
+    },
+    {
+     "id": "cp-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Circular motion",
+      "What provides the centripetal force"
+     ],
+     "rows": [
+      [
+       "{{phy11-04-fig-4-4.circle|A stone whirled on a string}}",
+       "{{phy11-04-fig-4-4.a|tension}} in the string"
+      ],
+      [
+       "A planet around the Sun",
+       "the Sun's gravitational pull"
+      ],
+      [
+       "A car turning on a level road",
+       "**friction** between the tyres and the road"
+      ],
+      [
+       "A car on a banked road",
+       "the horizontal parts of the **normal force** (and friction)"
+      ]
+     ],
+     "title": "Centripetal force is a role, not a new kind of force",
+     "quick": "Centripetal force is supplied by tension, gravity, friction or the normal force.",
+     "concepts": [
+      "centripetal-role"
+     ]
+    },
+    {
+     "id": "cp-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Never add \\\"the centripetal force\\\" as an extra force in a free-body diagram. It is just the name for the **net** force towards the centre, and some real force (tension, friction, gravity, normal force) must supply it.",
+     "quick": "Centripetal force = the net inward force from real forces; never an extra force.",
+     "concepts": [
+      "centripetal-role"
+     ]
+    },
+    {
+     "id": "cp-tr2",
+     "type": "trap",
+     "level": "more",
+     "text": "On a merry-go-round you **feel** pushed outward, but every part of your body is acted on by an **inward** force. The outward \\\"feeling\\\" is the direction of impending motion, not a force.",
+     "quick": "The outward 'feeling' in circular motion is not a force.",
+     "concepts": [
+      "centripetal-role"
+     ]
+    },
+    {
+     "id": "cp-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cp-chk-q1",
+       "q": "A 0.5 kg stone moves in a horizontal circle of radius 1 m at 4 m/s. The tension in the string is:",
+       "options": [
+        "2 N",
+        "8 N",
+        "16 N",
+        "4 N"
+       ],
+       "answer": 1,
+       "why": "$T = mv^2/R = 0.5 \\times 16/1 = 8$ N."
+      },
+      {
+       "id": "cp-chk-q2",
+       "q": "For a planet orbiting the Sun, the centripetal force is provided by:",
+       "options": [
+        "the Sun's gravity",
+        "friction",
+        "a tension",
+        "the planet's inertia"
+       ],
+       "answer": 0,
+       "why": "Gravity is the real force pointing to the centre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "level-road",
+   "id": "84b7ebb4-5c42-4821-aa2b-111dffcee02d",
+   "name": "A car on a level road",
+   "blocks": [
+    {
+     "id": "blk-phy11-04-fig-4-14",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-14",
+     "tool": "panels",
+     "params": {
+      "columns": 1,
+      "panels": [
+       {
+        "tool": "banked_road",
+        "params": {
+         "mode": "level",
+         "mu_s": 0.6,
+         "R": 3
+        }
+       },
+       {
+        "tool": "banked_road",
+        "params": {
+         "mode": "banked",
+         "theta": 15,
+         "mu_s": 0.2,
+         "R": 300
+        }
+       }
+      ]
+     },
+     "caption": "(a) A car on a level turn: {{phy11-04-fig-4-14-a-fbd.force-f|friction $f$}} points to the centre; {{phy11-04-fig-4-14-a-fbd.force-n|$N$}} balances {{phy11-04-fig-4-14-a-fbd.force-mg|$mg$}}. (b) On a banked road {{phy11-04-fig-4-14-b-fbd.components|the horizontal parts of $N$ and $f$}} provide the centripetal force.",
+     "concepts": [
+      "level-road"
+     ]
+    },
+    {
+     "id": "lv-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "{{phy11-04-fig-4-14-a-fbd.force-mg|Weight $mg$}}, down.",
+      "{{phy11-04-fig-4-14-a-fbd.force-n|Normal reaction $N$}}, up. No vertical {{phy11-04-fig-4-14-b-car.acceleration|acceleration}}, so $N = mg$ (Eq. 4.17).",
+      "{{phy11-04-fig-4-14-a-fbd.force-f|Friction $f$}}, along the {{phy11-04-fig-4-14-a.road|road}} {{phy11-04-fig-4-14-a-fbd.surface|surface}} towards the centre: it is the **only** horizontal force, so it must supply $mv^2/R$. It is **static** friction, opposing the car's impending slide outward."
+     ],
+     "title": "Forces on a car turning on a level road",
+     "quick": "Level road: $N = mg$; static friction supplies $mv^2/R$.",
+     "concepts": [
+      "level-road"
+     ]
+    },
+    {
+     "id": "lv-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Maximum safe speed on a level road",
+     "given": "$f = \\dfrac{mv^2}{R}$ and $f \\le \\mu_s N$ with $N = mg$",
+     "steps": [
+      {
+       "latex": "\\frac{mv^2}{R} \\le \\mu_s mg",
+       "why": "friction can supply at most its limiting value"
+      },
+      {
+       "latex": "v^2 \\le \\mu_s R g",
+       "why": "cancel m: the result does not depend on the mass of the car"
+      }
+     ],
+     "result": "v_{\\max} = \\sqrt{\\mu_s R g}",
+     "quick": "Level road: $v_{\\max} = \\sqrt{\\mu_s R g}$ (Eq. 4.18), independent of mass.",
+     "concepts": [
+      "level-road"
+     ]
+    },
+    {
+     "id": "lv-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.10** A cyclist at 18 km/h on a level road takes a sharp circular turn of radius 3 m without slowing down. $\\mu_s = 0.1$. Will the cyclist slip?",
+     "steps": [
+      "Friction alone provides the centripetal force; no slipping needs $v^2 \\le \\mu_s R g$.",
+      "$\\mu_s R g = 0.1 \\times 3 \\times 9.8 = 2.94$ m$^2$ s$^{-2}$; $v = 18$ km/h $= 5$ m s$^{-1}$, so $v^2 = 25$ m$^2$ s$^{-2}$.",
+      "$25 > 2.94$: the condition fails, and **the cyclist slips**. The turn is too sharp for that speed."
+     ],
+     "concepts": [
+      "level-road"
+     ]
+    },
+    {
+     "id": "lv-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "lv-chk-q1",
+       "q": "A car of mass 800 kg turns on a level road of radius 40 m with $\\mu_s = 0.3$ ($g = 10$). Its maximum safe speed is:",
+       "options": [
+        "12 m/s",
+        "20 m/s",
+        "6 m/s",
+        "11 m/s"
+       ],
+       "answer": 3,
+       "why": "$v_{\\max} = \\sqrt{0.3 \\times 40 \\times 10} = \\sqrt{120} \\approx 11$ m/s; the mass does not matter."
+      },
+      {
+       "id": "lv-chk-q2",
+       "q": "On a level road, the centripetal force on a turning car is provided by:",
+       "options": [
+        "the normal force",
+        "the weight",
+        "static friction",
+        "the engine"
+       ],
+       "answer": 2,
+       "why": "Friction is the only horizontal force."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "banked-road",
+   "id": "79387d7d-fe94-4e13-a626-094b33517ee2",
+   "name": "A car on a banked road",
+   "blocks": [
+    {
+     "id": "bk-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Tilting the road towards the centre (**banking**) lets {{phy11-04-fig-4-14-b-fbd.force-n|the normal force}} help: its horizontal part points to the centre. Then less, or no, friction is needed.",
+     "concepts": [
+      "banked-road"
+     ]
+    },
+    {
+     "id": "bk-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Maximum speed on a banked road",
+     "given": "bank angle $\\theta$; at the maximum speed friction acts down the slope with $f = \\mu_s N$",
+     "steps": [
+      {
+       "latex": "N\\cos\\theta = mg + f\\sin\\theta",
+       "why": "vertical: no vertical acceleration (Eq. 4.19a)"
+      },
+      {
+       "latex": "N\\sin\\theta + f\\cos\\theta = \\frac{mv^2}{R}",
+       "why": "horizontal: the parts of N and f towards the centre (Eq. 4.19b)"
+      },
+      {
+       "latex": "N = \\frac{mg}{\\cos\\theta - \\mu_s\\sin\\theta}",
+       "why": "put $f = \\mu_s N$ in the vertical equation"
+      },
+      {
+       "latex": "\\frac{mg(\\sin\\theta + \\mu_s\\cos\\theta)}{\\cos\\theta - \\mu_s\\sin\\theta} = \\frac{mv_{\\max}^2}{R}",
+       "why": "substitute into the horizontal equation"
+      }
+     ],
+     "result": "v_{\\max} = \\sqrt{Rg\\,\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}",
+     "quick": "Banked: $v_{\\max} = \\sqrt{Rg(\\mu_s + \\tan\\theta)/(1 - \\mu_s\\tan\\theta)}$ (Eq. 4.21), larger than on a level road.",
+     "concepts": [
+      "banked-road"
+     ]
+    },
+    {
+     "id": "bk-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Optimum speed (no friction needed)",
+     "latex": "v_o = \\sqrt{Rg\\tan\\theta}",
+     "note": "Put $\\mu_s = 0$ in Eq. 4.21. Driving at $v_o$ causes little wear of the tyres. Below $v_o$ friction acts **up** the slope; a car can be parked on the bank only if $\\tan\\theta \\le \\mu_s$.",
+     "quick": "$v_o = \\sqrt{Rg\\tan\\theta}$: the normal force alone supplies $mv^2/R$ (Eq. 4.22).",
+     "concepts": [
+      "optimum-speed"
+     ]
+    },
+    {
+     "id": "bk-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.11** A circular racetrack of radius 300 m is banked at $15^\\circ$; $\\mu_s = 0.2$. Find (a) the optimum speed to avoid wear of the tyres, (b) the maximum permissible speed.",
+     "steps": [
+      "(a) At the optimum speed {{phy11-04-fig-4-14-b-fbd.force-n|the normal force}} alone provides the centripetal force: $v_o = \\sqrt{Rg\\tan\\theta} = \\sqrt{300 \\times 9.8 \\times 0.268} \\approx 28.1$ m s$^{-1}$.",
+      "(b) $v_{\\max} = \\sqrt{Rg\\,\\dfrac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}} = \\sqrt{2940 \\times \\dfrac{0.2 + 0.268}{1 - 0.054}} = \\sqrt{2940 \\times 0.494} \\approx 38.1$ m s$^{-1}$.",
+      "Banking raises the safe speed well above the level-road value $\\sqrt{\\mu_s R g} \\approx 24$ m s$^{-1}$."
+     ],
+     "concepts": [
+      "banked-road"
+     ]
+    },
+    {
+     "id": "bk-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Why are roads banked at curves?",
+     "average": "To make the car go faster.",
+     "topper": "On a level road only friction can supply the centripetal force, so the safe speed is limited to $\\sqrt{\\mu_s R g}$ and the tyres wear. Banking makes the horizontal part of the **normal force** point to the centre. At the optimum speed $\\sqrt{Rg\\tan\\theta}$ no friction is needed at all, and the maximum safe speed rises.",
+     "why": "The topper names the force that changes role and gives both speeds.",
+     "concepts": [
+      "banked-road"
+     ]
+    },
+    {
+     "id": "bk-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "bk-chk-q1",
+       "q": "A frictionless banked road of radius 90 m is designed for 30 m/s (g = 10). The banking angle is:",
+       "options": [
+        "30°",
+        "45°",
+        "37°",
+        "60°"
+       ],
+       "answer": 1,
+       "why": "$\\tan\\theta = v^2/Rg = 900/900 = 1$."
+      },
+      {
+       "id": "bk-chk-q2",
+       "q": "Below the optimum speed on a banked road, friction on the car acts:",
+       "options": [
+        "up the slope",
+        "down the slope",
+        "along the road",
+        "not at all"
+       ],
+       "answer": 0,
+       "why": "The car tends to slide down the bank, so friction opposes that."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how banking a road reduces the need for friction when a car turns.",
+      "key_points": [
+       "Turning needs a net force $mv^2/R$ towards the centre",
+       "On a level road only friction can provide it",
+       "On a banked road the normal force is tilted, so its horizontal part points to the centre",
+       "At $v = \\sqrt{Rg\\tan\\theta}$ this alone is enough and no friction is needed"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Circular motion needs a net inward force $mv^2/R$: the centripetal force.",
+  "It is supplied by a real force: tension, gravity, friction or the normal force.",
+  "Level road: static friction supplies it; $v_{\\max} = \\sqrt{\\mu_s R g}$, independent of mass.",
+  "Banked road: $v_{\\max} = \\sqrt{Rg(\\mu_s + \\tan\\theta)/(1 - \\mu_s\\tan\\theta)}$, higher than on a level road.",
+  "Optimum speed $v_o = \\sqrt{Rg\\tan\\theta}$: no friction needed, least tyre wear.",
+  "Example 4.11: $v_o \\approx 28.1$ m/s, $v_{\\max} \\approx 38.1$ m/s."
+ ]
+}

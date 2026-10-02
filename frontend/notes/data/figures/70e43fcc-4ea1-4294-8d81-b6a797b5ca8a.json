@@ -1039,82 +1039,57 @@
       "status": "checked"
     },
     {
-      "id": "notes-70e43fcc-mom-vec",
+      "id": "notes-70e43fcc-phy11-04-extra-push-block",
       "origin": "notes",
-      "title": "Fig",
-      "caption": "Fig. 4.4: a stone whirled on a string at constant speed. Its momentum (along v) keeps turning, so a force is needed: the tension T towards the hand. Press Play.",
-      "section": "4.5",
-      "tool": "circular_motion",
+      "title": "The toy car moving uniformly: {{phy11-04-extra-push-block.force-f|the child's pull $F$}} i",
+      "caption": "The toy car moving uniformly: {{phy11-04-extra-push-block.force-f|the child's pull $F$}} is exactly balanced by {{phy11-04-extra-push-block.force-f-k|friction $f_k$ from the floor}}, so {{phy11-04-extra-push-block.net|the net force is zero}} and the car keeps a constant velocity. Remove friction and no pull at all would be needed.",
+      "section": "4.2",
+      "tool": "free_body",
       "params": {
-        "full": true,
-        "string": true,
-        "m": 0.2,
-        "R": 1,
-        "v": 4
+        "body": "car",
+        "body_label": "",
+        "surface": {
+          "angle": 0
+        },
+        "mass": 0.5,
+        "move": true,
+        "values": true,
+        "net": true,
+        "build": true,
+        "forces": [
+          {
+            "label": "F",
+            "mag": 2,
+            "dir": "right"
+          },
+          {
+            "label": "f_k",
+            "mag": 2,
+            "dir": "left"
+          },
+          {
+            "label": "mg",
+            "mag": 4.9,
+            "dir": "down"
+          },
+          {
+            "label": "N",
+            "mag": 4.9,
+            "dir": "up"
+          }
+        ],
+        "v0": 1
       },
       "used_in": [
-        "4.5"
+        "4.2"
       ],
       "status": "checked"
     },
     {
-      "id": "notes-70e43fcc-fig-catch",
+      "id": "notes-70e43fcc-fig-impulse-area",
       "origin": "notes",
-      "title": "Fig",
-      "caption": "Fig. 4.3: the same change in momentum $mu$; drawing the hands back makes $\\Delta t$ longer, so $F = mu/\\Delta t$ is smaller. Press Play.",
-      "section": "4.5",
-      "tool": "impulse_catch",
-      "params": {
-        "m": 0.15,
-        "u": 20,
-        "t1": 0.01,
-        "t2": 0.1
-      },
-      "used_in": [
-        "4.5"
-      ],
-      "status": "checked"
-    },
-    {
-      "id": "notes-70e43fcc-proj-vec",
-      "origin": "notes",
-      "title": "A projectile (Fig",
-      "caption": "A projectile (Fig. 3.17): gravity acts only downwards, so $v_x$ never changes while $v_y$ shrinks to zero and grows downwards. Press Play.",
-      "section": "4.5",
-      "tool": "projectile",
-      "params": {
-        "v0": 20,
-        "theta": 60,
-        "mode": "path"
-      },
-      "used_in": [
-        "4.5"
-      ],
-      "status": "checked"
-    },
-    {
-      "id": "notes-70e43fcc-fig-train",
-      "origin": "notes",
-      "title": "Fig",
-      "caption": "Fig. 4.5 and how it comes about. Above, from the ground: after release the stone keeps the speed $v_0$ it had, while the accelerating train pulls ahead (red ticks: where the door is); the gap $\tfrac{1}{2}at^2$ grows. Below, from the train (the book's figure): that gap is the stone falling back behind the door. Press Play.",
-      "section": "4.5",
-      "tool": "train_drop",
-      "params": {
-        "a": 4,
-        "v0": 3,
-        "h": 2.5,
-        "frame": "both"
-      },
-      "used_in": [
-        "4.5"
-      ],
-      "status": "checked"
-    },
-    {
-      "id": "notes-70e43fcc-imp-graph",
-      "origin": "notes",
-      "title": "Impulse = area under F–t curve = change in momentum.",
-      "caption": "Impulse = area under F–t curve = change in momentum.",
+      "title": "A real impulsive force rises and falls quickly ({{fig-impulse-area.curve|the curve}})",
+      "caption": "A real impulsive force rises and falls quickly ({{fig-impulse-area.curve|the curve}}). {{fig-impulse-area.area|The area under it}} is the impulse, the change in momentum, even when the force itself is not constant.",
       "section": "4.5",
       "tool": "graph",
       "params": {
@@ -1134,7 +1109,7 @@
             "type": "curve",
             "fn": "5*exp(-(x-2)*(x-2))",
             "color": "v",
-            "label": "Impulsive F"
+            "label": "impulsive F"
           },
           {
             "id": "area",
