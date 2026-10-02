@@ -754,7 +754,7 @@
                     hx += w.hw + gapW + 8;
                 });
                 body += tx(16, hb - 12, 'Handwritten', { size: 15, color: X.leader }) + tx(16, hb + 6, '(underline each\nword separately)', { size: 13, color: X.leader });
-                s += g(id, 'handwritten', body, glow(hl.has('handwritten')));
+                s += g(id, 'handwritten', `<g font-family="${F.bio.kit.HAND_FONT}">${body}</g>`, glow(hl.has('handwritten')));
                 y = hb + 30;
             }
             // wrong forms, crossed out, with the reason
