@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <h2><span class="num">Chapter ${esc(c.chapter_number)} ·</span> ${esc(c.chapter)}</h2>
                     <div class="meta">${c.textbook ? `<span class="fg-pill"><i class="fa-solid fa-book" aria-hidden="true"></i> ${c.textbook} from the textbook</span>` : ''}${c.extra ? `<span class="fg-pill"><i class="fa-solid fa-flask" aria-hidden="true"></i> ${c.extra} beyond the book</span>` : ''}${c.notes ? `<span class="fg-pill"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> ${c.notes} in notes</span>` : ''}${errs ? `<span class="fg-pill bad">${errs} need a fix</span>` : ''}</div></div>
                 ${tb.length ? `<h3 class="fg-group-title">From the textbook${c.book ? ` · ${esc(c.book)}` : ''}</h3>${grid(c, tb)}` : ''}
-                ${ex.length ? `<h3 class="fg-group-title">Beyond the book · instruments and sources of error</h3>${grid(c, ex)}` : ''}
+                ${ex.length ? `<h3 class="fg-group-title">Beyond the book${c.extra_title ? ` · ${esc(c.extra_title)}` : ''}</h3>${grid(c, ex)}` : ''}
                 ${nt.length ? `<h3 class="fg-group-title">Used in notes</h3>${grid(c, nt)}` : ''}
             </section>`;
         }).join('');

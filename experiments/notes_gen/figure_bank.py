@@ -17,6 +17,7 @@ Chapter names, class and subject come from the database (read only). Nothing is 
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -46,6 +47,7 @@ def chapter_meta(chapter_id: str) -> dict:
     num = ch.get("sequence_order")
     # "14: Breathing and …" → "Breathing and …"; "MOTION IN A STRAIGHT LINE" → "Motion in a Straight Line"
     name = name.split(":", 1)[1].strip() if ":" in name and name.split(":", 1)[0].strip().isdigit() else name
+    name = re.sub(r"^\s*\d+\.\s+", "", name)   # "1. The Living World" → "The Living World"
     small = {"a", "an", "and", "in", "of", "the", "on", "to", "for"}
     if name.isupper():
         name = " ".join(w.lower() if i and w.lower() in small else w.capitalize() for i, w in enumerate(name.split()))

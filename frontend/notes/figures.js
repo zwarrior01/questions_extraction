@@ -914,7 +914,7 @@
     /* ---- table: a data table drawn as a figure (so questions and notes can show the book's tables too) */
     FAMILIES.table = {
         title: 'Data table',
-        use_when: 'A table of values from the book or a question: readings, comparisons, partial pressures, observations. "\\n" in a cell breaks the line, "_" makes a subscript (O_2).',
+        use_when: 'A table of values from the book or a question: readings, comparisons, partial pressures, observations. "\\n" in a cell breaks the line, "_" makes a subscript (O_2), *Homo sapiens* is italic.',
         subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Social Science'],
         params: {
             columns: { type: 'array', required: true, desc: 'header cells, left to right' },
@@ -935,7 +935,9 @@
         render(p, id, label) {
             const size = 18, lh = size * 1.18, padX = 12, padY = 8;
             const lines = c => String(c == null ? '' : c).split('\n');
-            const wid = s => visibleText(s).length * size * 0.47;
+            const wid = s => visibleText(String(s).replace(/\*([^*]+)\*/g, '$1')).length * size * 0.47;
+            // *Homo sapiens* → italic (scientific names)
+            const rich = l => String(l).split(/\*([^*]+)\*/).map((t, k) => k % 2 ? `<tspan font-style="italic">${richText(t)}</tspan>` : richText(t)).join('');
             const cw = p.columns.map((c, j) => Math.max(...[c, ...p.rows.map(r => r[j])].flatMap(lines).map(wid), 24) + 2 * padX);
             const hh = Math.max(...p.columns.map(c => lines(c).length)) * lh + 2 * padY;
             const rh = p.rows.map(r => Math.max(...r.map(c => lines(c).length)) * lh + 2 * padY);
@@ -943,7 +945,7 @@
             const xs = cw.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [left]);
             const cell = (c, x, y, w, h, o = {}) => {
                 const ls = lines(c), y0 = y + (h - ls.length * lh) / 2 + size * 0.86;
-                return `<text x="${num(x + w / 2, 1)}" y="${num(y0, 1)}" font-size="${size}" text-anchor="middle"${o.bold ? ' font-weight="700"' : ''} style="fill:var(--ink)">${ls.map((l, i) => `<tspan x="${num(x + w / 2, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${richText(l)}</tspan>`).join('')}</text>`;
+                return `<text x="${num(x + w / 2, 1)}" y="${num(y0, 1)}" font-size="${size}" text-anchor="middle"${o.bold ? ' font-weight="700"' : ''} style="fill:var(--ink)">${ls.map((l, i) => `<tspan x="${num(x + w / 2, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${rich(l)}</tspan>`).join('')}</text>`;
             };
             let body = p.title ? `<text x="${num(left + Wt / 2, 1)}" y="24" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${richText(p.title)}</text>` : '';
             body += `<g data-figpart="${id}:head"><rect x="${left}" y="${top}" width="${num(Wt, 1)}" height="${num(hh, 1)}" style="fill:var(--sticky-amber, #FCEBCB)"/>${p.columns.map((c, j) => cell(c, xs[j], top, cw[j], hh, { bold: true })).join('')}</g>`;
