@@ -23,6 +23,10 @@
        angle_measure (Fig 1.1); beyond the book: vernier_caliper, screw_gauge, parallax_reading,
        wound_thread, target_shots
 
+     Class 11, Motion in a Plane:
+       vector_diagram (Figs 3.1–3.12, 3.19, 3.20), path_limit (3.12 b–3.15), projectile (3.16, 3.17),
+       circular_motion (3.18); beyond the book: vector_add
+
      Class 11, Gravitation:
        kepler_orbit (Figs 7.1 a, 7.2), ellipse_draw (7.1 b), position_vectors_3d (7.3),
        point_masses (7.4, 7.5, 7.9), cavendish (7.6), earth_g (7.7, 7.8), two_spheres (7.10),
@@ -2404,6 +2408,381 @@
             const names = { accurate_precise: 'accurate and precise', precise: 'precise, not accurate', accurate: 'accurate, not precise', neither: 'neither' };
             return figure(id, 300, 290, part(id, 'target', tg) + part(id, 'shots', sh) + (p.name === false ? '' : tx(cx, 278, names[p.kind] || '', { anchor: 'middle', size: 20 })), label,
                 key([['target', 'target: the centre is the true value'], ['shots', 'readings']]));
+        }
+    });
+
+    /* ======================================================================
+       Class 11, Motion in a Plane (Ch 3)
+       ====================================================================== */
+    // fit data points (y up) into a box; returns S([x, y]) → screen and the scale
+    function fitBox(pts, x0, y0, w, h, maxK) {
+        const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+        const a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+        const k = Math.min(w / ((b - a) || 1), h / ((d - c) || 1), maxK || 1e9);
+        // centred across, top-aligned: bottom is where the drawing ends, so the figure height can follow it
+        const ox = x0 + (w - (b - a) * k) / 2, oy = y0;
+        return { k, S: q => [ox + (q[0] - a) * k, oy + (d - q[1]) * k], H: (d - c) * k, bottom: oy + (d - c) * k };
+    }
+    const unitTo = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L, L]; };
+
+    /* Vector diagrams: points, arrows, dashed lines, paths, angle marks, axes (Figs 3.1–3.12, 3.19, 3.20) */
+    reg('vector_diagram', {
+        title: 'Vector diagram: arrows, points, paths, angles and axes',
+        use_when: 'Any drawing of vectors in a plane: equal vectors, multiplying by a number, triangle and parallelogram laws, subtraction, resolution into components, position and displacement vectors, paths.',
+        params: {
+            points: { type: 'array', desc: '{id, at [x, y] (y up), label, pos (n|ne|e|se|s|sw|w|nw), dot}' },
+            vectors: { type: 'array', desc: '{from, to (a point id or [x, y]), label, side (l|r of the arrow, default l), at (0–1 along it, default 0.5), color (ink|v|a|amber|green), dashed, width}' },
+            lines: { type: 'array', desc: '{from, to, dashed (default true), color}' },
+            curves: { type: 'array', desc: '{points [[x, y], …], smooth (default true), color (default v), arrows [fractions], label, label_at [x, y]}' },
+            arcs: { type: 'array', desc: 'angle marks {at, from, to (degrees anticlockwise from +x), r (px), label}' },
+            right: { type: 'array', desc: 'right-angle marks {at, a, b (two directions in degrees)}' },
+            circles: { type: 'array', desc: '{at, r (data units), dashed}' },
+            axes: { type: 'object', desc: '{at [x, y], x, y (lengths), xl, yl (names, default x, y), z (an oblique axis length), zl, origin (label)}' },
+            compass: { type: 'object', desc: '{at [x, y], len}: N, S, E, W arrows' },
+            texts: { type: 'array', desc: '{at [x, y], text, anchor, color, size}' },
+            compact: { type: 'boolean', desc: 'a smaller drawing (380 wide) so labels stay readable side by side in panels' }
+        },
+        parts: 'vector-<n>, points, curves, axes',
+        example: { points: [{ id: 'O', at: [0, 0], label: 'O', pos: 'sw' }, { id: 'P', at: [4, 0], label: 'P', pos: 'e' }, { id: 'Q', at: [1.5, 2.5], label: 'Q', pos: 'n' }],
+            vectors: [{ from: 'O', to: 'P', label: 'A', side: 'r' }, { from: 'O', to: 'Q', label: 'B' }] },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const pt = ref => Array.isArray(ref) ? ref : ((p.points || []).find(q => q.id === ref) || { at: [0, 0] }).at;
+            const all = [];
+            (p.points || []).forEach(q => all.push(q.at));
+            (p.vectors || []).concat(p.lines || []).forEach(v => { all.push(pt(v.from), pt(v.to)); });
+            (p.curves || []).forEach(c => c.points.forEach(q => all.push(q)));
+            (p.texts || []).forEach(t => all.push(t.at));
+            (p.circles || []).forEach(c => { const a = pt(c.at); all.push([a[0] - c.r, a[1] - c.r], [a[0] + c.r, a[1] + c.r]); });
+            if (p.axes) { const a = p.axes.at || [0, 0]; all.push(a, [a[0] + (p.axes.x || 0), a[1]], [a[0], a[1] + (p.axes.y || 0)]); if (p.axes.z) all.push([a[0] - p.axes.z * 0.7, a[1] - p.axes.z * 0.7]); }
+            if (p.compass) { const a = p.compass.at, L = p.compass.len || 1; all.push([a[0] - L, a[1] - L], [a[0] + L, a[1] + L]); }
+            const W = p.compact ? 380 : 560, fb = fitBox(all.length ? all : [[0, 0], [1, 1]], 40, 30, W - 80, p.compact ? 230 : 280), S = fb.S, k = fb.k, H = fb.bottom + 46;
+            let body = '';
+            (p.circles || []).forEach(c => { const a = S(pt(c.at)); body += `<circle cx="${num(a[0], 1)}" cy="${num(a[1], 1)}" r="${num(c.r * k, 1)}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"${c.dashed ? ' stroke-dasharray="6 5"' : ''}/>`; });
+            if (p.axes) {
+                const a = S(p.axes.at || [0, 0]), X = (p.axes.x || 0) * k, Y = (p.axes.y || 0) * k, Z = (p.axes.z || 0) * k * 0.7;
+                let ax = '';
+                if (X) ax += arr(id, a[0], a[1], a[0] + X, a[1], 'ink', 1.6) + tx(a[0] + X - 2, a[1] + 22, p.axes.xl || 'x', { anchor: 'end', size: 19 });
+                if (Y) ax += arr(id, a[0], a[1], a[0], a[1] - Y, 'ink', 1.6) + tx(a[0] - 8, a[1] - Y + 6, p.axes.yl || 'y', { anchor: 'end', size: 19 });
+                if (Z) ax += arr(id, a[0], a[1], a[0] - Z, a[1] + Z, 'ink', 1.6) + tx(a[0] - Z - 4, a[1] + Z + 16, p.axes.zl || 'z', { anchor: 'end', size: 19 });
+                if (p.axes.origin) ax += tx(a[0] - 8, a[1] + 20, p.axes.origin, { anchor: 'end', size: 19 });
+                body += part(id, 'axes', ax);
+            }
+            if (p.compass) {
+                const a = S(p.compass.at), L = (p.compass.len || 1) * k;
+                body += part(id, 'compass', arr(id, a[0], a[1], a[0], a[1] - L, 'ink', 1.4) + arr(id, a[0], a[1], a[0], a[1] + L, 'ink', 1.4) + arr(id, a[0], a[1], a[0] + L, a[1], 'ink', 1.4) + arr(id, a[0], a[1], a[0] - L, a[1], 'ink', 1.4)
+                    + tx(a[0], a[1] - L - 6, 'N', { anchor: 'middle', size: 18 }) + tx(a[0], a[1] + L + 18, 'S', { anchor: 'middle', size: 18 }) + tx(a[0] + L + 6, a[1] + 6, 'E', { size: 18 }) + tx(a[0] - L - 6, a[1] + 6, 'W', { anchor: 'end', size: 18 }));
+            }
+            (p.lines || []).forEach(l => { const a = S(pt(l.from)), b = S(pt(l.to)); body += ln(a[0], a[1], b[0], b[1], l.color || 'ink', 1.3, l.dashed === false ? undefined : '5 4'); });
+            (p.curves || []).forEach((c, i) => {
+                const pts = (c.smooth === false ? c.points : smoothPts(c.points)).map(S);
+                let h = poly(pts, c.color || 'v', 2.2);
+                (c.arrows || []).forEach(f => { h += arrowOn(pts, f, c.color || 'v'); });
+                if (c.label) { const at = c.label_at ? S(c.label_at) : pts[pts.length - 1]; h += tx(at[0], at[1], c.label, { size: 18, color: c.color || 'v' }); }
+                body += part(id, `curve-${i + 1}`, h);
+            });
+            (p.arcs || []).forEach(c => {
+                const a = S(pt(c.at)), r = c.r || 26, mid = (c.from + c.to) / 2 * Math.PI / 180;
+                body += arc(a[0], a[1], r, c.from, c.to, 'ink', 1.3) + (c.label ? tx(a[0] + (r + 12) * Math.cos(mid), a[1] - (r + 12) * Math.sin(mid) + 6, c.label, { anchor: 'middle', size: 17 }) : '');
+            });
+            (p.right || []).forEach(c => { const a = S(pt(c.at)), u = [Math.cos(c.a * Math.PI / 180), -Math.sin(c.a * Math.PI / 180)], v = [Math.cos(c.b * Math.PI / 180), -Math.sin(c.b * Math.PI / 180)]; body += rightMark(a[0], a[1], u, v, 9, 'ink'); });
+            (p.vectors || []).forEach((v, i) => {
+                const a = S(pt(v.from)), b = S(pt(v.to)), [ux, uy] = unitTo(a, b), f = v.at != null ? v.at : 0.5, sg = v.side === 'r' ? -1 : 1;
+                // the label sits to the left of the arrow (looking along it), or to the right with side: 'r'
+                const m = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], n = [uy * sg, -ux * sg];
+                let h = arr(id, a[0], a[1], b[0], b[1], v.color || 'ink', v.width || 2, v.dashed);
+                if (v.label) h += tx(m[0] + n[0] * 14, m[1] + n[1] * 14 + 6, v.label, { anchor: Math.abs(n[0]) < 0.35 ? 'middle' : (n[0] > 0 ? 'start' : 'end'), size: 19, weight: 700, color: v.color });
+                body += part(id, `vector-${i + 1}`, h);
+            });
+            body += part(id, 'points', (p.points || []).map(q => {
+                const [x, y] = S(q.at), o = LABEL_AT[q.pos || 'ne'] || LABEL_AT.ne;
+                return (q.dot ? ball(x, y, 3.5, 'var(--ink)') : '') + (q.label ? tx(x + o[0], y + o[1], q.label, { anchor: o[2], size: 19 }) : '');
+            }).join(''));
+            (p.texts || []).forEach(t => { const [x, y] = S(t.at); body += tx(x, y, t.text, { anchor: t.anchor, size: t.size || 18, color: t.color }); });
+            return figure(id, W, H, body, label, key((p.vectors || []).map((v, i) => [`vector-${i + 1}`, v.label || `vector ${i + 1}`])));
+        }
+    });
+
+    /* Beyond the book: two vectors added (triangle or parallelogram), subtracted, or one resolved — with sliders */
+    function vecSum(p) {
+        const r = d => d * Math.PI / 180, A = [p.A * Math.cos(r(p.alpha || 0)), p.A * Math.sin(r(p.alpha || 0))], B = [(p.B || 0) * Math.cos(r(p.beta || 0)), (p.B || 0) * Math.sin(r(p.beta || 0))];
+        const sg = p.mode === 'subtract' ? -1 : 1, R = [A[0] + sg * B[0], A[1] + sg * B[1]];
+        return { A, B, R, Rm: Math.hypot(...R), Rang: Math.atan2(R[1], R[0]) * 180 / Math.PI };
+    }
+    reg('vector_add', {
+        title: 'Adding, subtracting and resolving vectors (live)',
+        use_when: 'Triangle and parallelogram laws, R = √(A² + B² + 2AB cos θ), subtraction A − B = A + (−B), components A cos θ and A sin θ.',
+        params: {
+            A: { type: 'number', required: true, min: 0, desc: 'magnitude of A' }, alpha: { type: 'number', desc: 'direction of A, degrees from +x (default 0)' },
+            B: { type: 'number', min: 0, desc: 'magnitude of B' }, beta: { type: 'number', desc: 'direction of B, degrees from +x' },
+            mode: { type: 'string', enum: ['triangle', 'parallelogram', 'subtract', 'resolve'], desc: 'default triangle' },
+            hints: { type: 'boolean', desc: 'false: no resultant drawn (for questions)' },
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): B slides to the head of A' }
+        },
+        parts: 'A, B, R, construction, components',
+        example: { A: 4, alpha: 0, B: 3, beta: 60, mode: 'triangle' },
+        controls(p) {
+            return p.mode === 'resolve' ? [{ param: 'A', label: 'A', min: 1, max: 10, step: 0.5 }, { param: 'alpha', label: 'θ', min: 0, max: 360, step: 5, unit: '°' }]
+                : [{ param: 'A', label: 'A', min: 1, max: 10, step: 0.5 }, { param: 'B', label: 'B', min: 0, max: 10, step: 0.5 }, { param: 'beta', label: 'angle of B', min: 0, max: 360, step: 5, unit: '°' }];
+        },
+        animate: { param: 'at', end: p => (p.mode === 'triangle' || p.mode === 'subtract' ? 3 : 0), label: 't' },
+        readout(p) {
+            const s = vecSum(p);
+            if (p.mode === 'resolve') return [['A_x = A cos θ', fmt(s.A[0])], ['A_y = A sin θ', fmt(s.A[1])], ['check √(A_x² + A_y²)', fmt(Math.hypot(...s.A)), 'good']];
+            const th = ((p.mode === 'subtract' ? (p.beta || 0) + 180 : (p.beta || 0)) - (p.alpha || 0));
+            const t360 = ((th % 360) + 360) % 360;
+            return [[`angle between A and ${p.mode === 'subtract' ? '−B' : 'B'}`, `${fmt(Math.min(t360, 360 - t360))}°`], [p.mode === 'subtract' ? '|A − B|' : 'R = √(A² + B² + 2AB cos θ)', fmt(s.Rm), 'good'],
+                ['direction of R (from +x)', `${fmt(s.Rang)}°`]];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = vecSum(p), mode = p.mode || 'triangle', hints = p.hints !== false, O = [0, 0];
+            const Bv = mode === 'subtract' ? [-s.B[0], -s.B[1]] : s.B;
+            const slide = (mode === 'triangle' || mode === 'subtract') ? (p.at != null ? Math.min(1, p.at / 2) : 1) : 0;
+            const Bt = [s.A[0] * slide, s.A[1] * slide], Bh = [Bt[0] + Bv[0], Bt[1] + Bv[1]];
+            const pts = [O, s.A, s.B, Bh, s.R, Bv, [s.A[0] + Bv[0], s.A[1] + Bv[1]]];
+            const fb = fitBox(pts, 70, 40, 420, 240, 46), S = fb.S, o = S(O);
+            const vec = (a, b, c, lab, w = 2.6, dash) => { const A1 = S(a), B1 = S(b); return arr(id, A1[0], A1[1], B1[0], B1[1], c, w, dash) + (lab ? tx((A1[0] + B1[0]) / 2 + 8, (A1[1] + B1[1]) / 2 - 8, lab, { size: 21, weight: 700, color: c }) : ''); };
+            let body = `<circle cx="${num(o[0], 1)}" cy="${num(o[1], 1)}" r="3.5" style="fill:var(--ink)"/>${tx(o[0] - 8, o[1] + 20, 'O', { anchor: 'end', size: 19 })}`;
+            if (mode === 'resolve') {
+                const a = S(s.A), x = S([s.A[0], 0]), y = S([0, s.A[1]]);
+                body += part(id, 'construction', ln(a[0], a[1], x[0], x[1], 'pencil', 1.3, '5 4') + ln(a[0], a[1], y[0], y[1], 'pencil', 1.3, '5 4'));
+                body += part(id, 'components', vec(O, [s.A[0], 0], 'a', '', 2.4) + vec(O, [0, s.A[1]], 'green', '', 2.4) + tx(x[0], x[1] + 22, 'A_x', { anchor: 'middle', size: 19, color: 'a' }) + tx(y[0] - 10, y[1] + 6, 'A_y', { anchor: 'end', size: 19, color: 'green' }));
+                body += part(id, 'A', vec(O, s.A, 'v', 'A')) + arc(o[0], o[1], 30, 0, p.alpha || 0, 'ink', 1.3) + tx(o[0] + 40, o[1] - 8, 'θ', { size: 18 });
+                return figure(id, 560, fb.bottom + 50, body, label, key([['A', 'vector A'], ['components', 'components A_x and A_y'], ['construction', 'perpendiculars to the axes']]));
+            }
+            body += part(id, 'A', vec(O, s.A, 'ink', 'A'));
+            if (mode === 'parallelogram') {
+                const P = S(s.A), Q = S(s.B), Sx = S(s.R);
+                body += part(id, 'construction', ln(P[0], P[1], Sx[0], Sx[1], 'pencil', 1.3, '5 4') + ln(Q[0], Q[1], Sx[0], Sx[1], 'pencil', 1.3, '5 4'));
+                body += part(id, 'B', vec(O, s.B, 'ink', 'B'));
+            } else {
+                if (slide < 1) body += vec(O, Bv, 'pencil', '', 1.4, true);
+                body += part(id, 'B', vec(Bt, Bh, 'ink', mode === 'subtract' ? '−B' : 'B'));
+            }
+            if (hints && (mode === 'parallelogram' || slide >= 1)) body += part(id, 'R', vec(O, s.R, 'v', mode === 'subtract' ? 'A − B' : 'R'));
+            return figure(id, 560, fb.bottom + 50, body, label, key([['A', 'vector A'], ['B', mode === 'subtract' ? '−B, head of A to …' : 'vector B'], ['R', 'resultant'], ['construction', 'sides of the parallelogram']]));
+        }
+    });
+
+    /* Figs 3.12 (b)–3.15  average velocity / acceleration over Δt, and the limit Δt → 0 */
+    const PATHS = {
+        velocity: [[0.08, 0.48], [0.22, 0.62], [0.42, 0.74], [0.65, 0.8], [0.92, 0.82]],
+        displacement: [[0.08, 0.48], [0.22, 0.62], [0.42, 0.74], [0.65, 0.8], [0.92, 0.82]],
+        acceleration: [[0.1, 0.1], [0.3, 0.13], [0.45, 0.3], [0.55, 0.62], [0.68, 0.86], [0.92, 0.92]],
+        components: [[0.1, 0.08], [0.3, 0.12], [0.42, 0.4], [0.52, 0.72], [0.66, 0.86], [0.9, 0.9]]
+    };
+    reg('path_limit', {
+        title: 'Average velocity and acceleration over Δt, and the limit Δt → 0, on a curved path',
+        use_when: 'Position and displacement vectors in a plane; average velocity along Δr; instantaneous velocity along the tangent; average acceleration along Δv; components v_x = v cos θ, v_y = v sin θ.',
+        params: {
+            mode: { type: 'string', required: true, enum: ['velocity', 'acceleration', 'displacement', 'components'], desc: 'velocity: r, r′, Δr (Fig 3.13); acceleration: v, v′, Δv (Fig 3.15); displacement: Δr with Δx, Δy (Fig 3.12 b); components: v_x, v_y, θ (Fig 3.14)' },
+            dt: { type: 'number', min: 0, max: 0.8, desc: 'how far along the path P′ is after P (fraction of the path); 0 = the limit' },
+            point: { type: 'number', min: 0, max: 1, desc: 'where P is on the path (fraction)' },
+            index: { type: 'number', desc: 'subscript for P′, r′, Δr (1, 2, 3 as in the book; default ′)' },
+            path: { type: 'array', desc: 'points [[x, y], …] in 0–1 the path passes through (smoothed)' },
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): Δt shrinks to 0' }
+        },
+        parts: 'path, r, r2, dr, direction, v, v2, triangle, components',
+        example: { mode: 'velocity', dt: 0.4 },
+        controls: p => (p.mode === 'velocity' || p.mode === 'acceleration' ? [{ param: 'dt', label: 'Δt', min: 0, max: 0.6, step: 0.02 }] : []),
+        animate: { param: 'at', end: p => (p.mode === 'velocity' || p.mode === 'acceleration' ? 4 : 0), label: 't' },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const mode = p.mode, acc = mode === 'acceleration', W = 560, H = acc ? 420 : 330, x0 = 70, y0 = 290;
+            const Sx = q => [x0 + q[0] * 430, y0 - q[1] * 250];
+            const pts = smoothPts(p.path || PATHS[mode], 30).map(Sx), seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), tot = seg.reduce((a, b) => a + b, 0);
+            const at = f => { let want = clamp(f, 0, 1) * tot, i = 0; while (i < seg.length - 1 && want > seg[i]) { want -= seg[i]; i++; } const a = pts[i], b = pts[i + 1], r = want / (seg[i] || 1); return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]; };
+            const tan = f => unitTo(at(f - 0.004), at(f + 0.004));
+            const f0 = p.point != null ? p.point : { velocity: 0.16, displacement: 0.3, acceleration: 0.14, components: 0.62 }[mode];
+            const dt0 = p.dt != null ? p.dt : 0.4, dt = p.at != null ? Math.max(0, dt0 * (1 - p.at / 4)) : dt0, sub = p.index ? `_${p.index}` : '′';
+            const P = at(f0), Q = at(f0 + dt), O = [x0, y0];
+            let body = `${arr(id, x0 - 6, y0, x0 + 450, y0, 'ink', 1.6)}${arr(id, x0, y0 + 6, x0, 26, 'ink', 1.6)}${tx(x0 + 446, y0 + 22, 'x', { anchor: 'end', size: 19 })}${tx(x0 - 10, 34, 'y', { anchor: 'end', size: 19 })}${tx(x0 - 10, y0 + 20, 'O', { anchor: 'end', size: 19 })}`;
+            body += part(id, 'path', poly(pts, 'v', 2.4) + arrowOn(pts, 0.03, 'v') + arrowOn(pts, 0.985, 'v'));
+            // an arrow along u with its name written along it, set off to the upper-left of `base`
+            const along = (base, u, txt, off, col) => { const b = [base[0] + u[1] * off, base[1] - u[0] * off], e = [b[0] + u[0] * 80, b[1] + u[1] * 80], ang = Math.atan2(-u[1], u[0]) * 180 / Math.PI, t = [b[0] + u[1] * 12, b[1] - u[0] * 12];
+                const up = ang > 90 ? ang - 180 : ang < -90 ? ang + 180 : ang;   // keep the words upright
+                return arr(id, b[0], b[1], e[0], e[1], col || 'ink', 1.8) + tx(up === ang ? t[0] : t[0] + u[0] * 80, up === ang ? t[1] : t[1] + u[1] * 80, txt, { size: 17, rotate: -up, color: col }); };
+            const dirArrow = (u, txt) => part(id, 'direction', along([P[0] + u[0] * 20, P[1] + u[1] * 20], u, txt, 52));
+            const lab = (q, s, dx, dy, anchor) => tx(q[0] + dx, q[1] + dy, s, { size: 19, anchor });
+            if (mode === 'velocity' || mode === 'displacement') {
+                body += part(id, 'r', ln(O[0], O[1], P[0], P[1], 'ink', 1.8) + arr(id, O[0], O[1], P[0], P[1], 'ink', 1.8) + lab([(O[0] + P[0]) / 2, (O[1] + P[1]) / 2], 'r', -14, 0, 'end'));
+                if (dt > 0.003) {
+                    body += part(id, 'r2', arr(id, O[0], O[1], Q[0], Q[1], 'ink', 1.8) + lab([(O[0] + Q[0]) / 2, (O[1] + Q[1]) / 2], `r${sub}`, 10, 16));
+                    body += part(id, 'dr', arr(id, P[0], P[1], Q[0], Q[1], 'ink', 2.2) + lab([(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], `Δr${sub === '′' ? '' : sub}`, 4, 22));
+                    body += dirArrow(unitTo(P, Q), 'Direction of v̄');
+                    if (mode === 'displacement') {
+                        body += ln(P[0], P[1], P[0], y0, 'ink', 1.2, '5 4') + ln(Q[0], Q[1], Q[0], y0, 'ink', 1.2, '5 4') + ln(P[0], P[1], x0, P[1], 'ink', 1.2, '5 4') + ln(Q[0], Q[1], x0, Q[1], 'ink', 1.2, '5 4')
+                            + dim(id, P[0], y0 + 16, Q[0], y0 + 16) + tx((P[0] + Q[0]) / 2, y0 + 34, 'Δx', { anchor: 'middle', size: 18 }) + dim(id, x0 - 18, P[1], x0 - 18, Q[1]) + tx(x0 - 24, (P[1] + Q[1]) / 2 + 6, 'Δy', { anchor: 'end', size: 18 });
+                    }
+                } else body += dirArrow(tan(f0), 'Direction of v');
+                body += ball(P[0], P[1], 3.5, 'var(--ink)') + lab(P, 'P', -6, -10, 'end') + (dt > 0.003 ? ball(Q[0], Q[1], 3.5, 'var(--ink)') + lab(Q, `P${sub}`, 6, -8) : '');
+            } else if (acc) {
+                const L = 62, u = tan(f0), w = tan(f0 + dt), Vtip = [P[0] + u[0] * L, P[1] + u[1] * L];
+                body += part(id, 'v', arr(id, P[0], P[1], Vtip[0], Vtip[1], 'ink', 2.2) + lab(Vtip, 'v', 6, 14));
+                // triangle below the axes: v and v′ from one tail, Δv from the tip of v to the tip of v′
+                const T0 = [250, 395], a1 = [T0[0] + u[0] * L, T0[1] + u[1] * L], a2 = [T0[0] + w[0] * L, T0[1] + w[1] * L], dv = unitTo(a1, a2);
+                if (dt > 0.003) {
+                    body += part(id, 'v2', arr(id, Q[0], Q[1], Q[0] + w[0] * L, Q[1] + w[1] * L, 'ink', 2.2) + lab([Q[0] + w[0] * L, Q[1] + w[1] * L], `v${sub === '′' ? '′' : '′'}`, 6, 4))
+                        + ball(Q[0], Q[1], 3.5, 'var(--ink)') + lab(Q, `P${sub}`, 8, 18);
+                    body += part(id, 'triangle', arr(id, T0[0], T0[1], a1[0], a1[1], 'ink', 2) + arr(id, T0[0], T0[1], a2[0], a2[1], 'ink', 2) + arr(id, a1[0], a1[1], a2[0], a2[1], 'v', 2.2)
+                        + lab(a1, 'v', 6, 10) + lab(a2, 'v′', -6, -2, 'end') + tx((a1[0] + a2[0]) / 2 + 6, (a1[1] + a2[1]) / 2 - 8, 'Δv', { size: 18, color: 'v' }));
+                    body += part(id, 'direction', along([x0 + 70 - dv[0] * 40, 150 - dv[1] * 40], dv, 'Direction of ā', 0, 'v'));
+                } else {
+                    // the limit: a along the change of the tangent
+                    const u2 = tan(f0 + 0.03), d = unitTo([u[0], u[1]], [u2[0], u2[1]]);
+                    body += part(id, 'direction', arr(id, P[0], P[1], P[0] + d[0] * 50, P[1] + d[1] * 50, 'v', 2.2) + lab([P[0] + d[0] * 50, P[1] + d[1] * 50], 'a', -6, -4, 'end'));
+                    body += part(id, 'triangle', arr(id, T0[0], T0[1], a1[0], a1[1], 'ink', 2) + lab(a1, 'v', 6, 10) + arr(id, T0[0], T0[1], T0[0] + d[0] * 40, T0[1] + d[1] * 40, 'v', 2) + lab([T0[0] + d[0] * 40, T0[1] + d[1] * 40], 'a', -6, -2, 'end'));
+                }
+                body += ball(P[0], P[1], 3.5, 'var(--ink)') + lab(P, 'P', 4, 20);
+            } else {
+                const u = tan(f0), L = 110, V = [P[0] + u[0] * L, P[1] + u[1] * L];
+                body += part(id, 'v', arr(id, P[0], P[1], V[0], V[1], 'ink', 2.2) + lab([(P[0] + V[0]) / 2, (P[1] + V[1]) / 2], 'v', -8, -10, 'end'));
+                body += part(id, 'components', arr(id, P[0], P[1], V[0], P[1], 'ink', 1.6) + ln(V[0], V[1], V[0], P[1], 'ink', 1.2, '4 3') + arr(id, V[0], P[1], V[0], V[1], 'ink', 1.6)
+                    + tx((P[0] + V[0]) / 2, P[1] + 20, 'v_x î', { anchor: 'middle', size: 18 }) + tx(V[0] + 8, (P[1] + V[1]) / 2 + 6, 'v_y ĵ', { size: 18 }) + arc(P[0], P[1], 26, 0, Math.atan2(-u[1], u[0]) * 180 / Math.PI, 'ink', 1.2) + tx(P[0] + 32, P[1] - 6, 'θ', { size: 17 }));
+                body += ball(P[0], P[1], 3.5, 'var(--ink)') + lab(P, 'P', -6, -6, 'end');
+            }
+            return figure(id, W, H, body, label, key([['path', 'path of the object'], ['r', 'position vector r'], ['dr', 'displacement Δr'], ['direction', 'direction of average velocity / acceleration'],
+                ['v', 'velocity at P'], ['v2', 'velocity at P′'], ['triangle', 'Δv from v and v′'], ['components', 'v_x and v_y']]));
+        }
+    });
+
+    /* Figs 3.16, 3.17  projectile: launch components, the parabola with velocity components; Play flies the ball */
+    function projState(p) {
+        const g = p.g || G, th = (p.theta || 0) * Math.PI / 180, vx = p.v0 * Math.cos(th), vy0 = p.v0 * Math.sin(th), h0 = p.h0 || 0;
+        const T = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h0)) / g, H = h0 + vy0 * vy0 / (2 * g);
+        return { g, th, vx, vy0, h0, T, H, R: vx * T, pos: t => [vx * t, h0 + vy0 * t - g * t * t / 2], vel: t => [vx, vy0 - g * t] };
+    }
+    reg('projectile', {
+        title: 'Projectile: launch velocity components, the parabolic path, velocity along the way',
+        use_when: 'Projectile motion: v₀ cos θ₀ and v₀ sin θ₀; v_x constant, v_y = v₀ sin θ₀ − gt; time of flight, maximum height, range; equal ranges for θ and 90° − θ; thrown horizontally from a height.',
+        params: {
+            v0: { type: 'number', required: true, min: 0.1, desc: 'launch speed, m/s' },
+            theta: { type: 'number', required: true, min: -89, max: 90, desc: 'launch angle above the horizontal, degrees' },
+            h0: { type: 'number', min: 0, desc: 'launch height above the ground, m (default 0)' },
+            g: { type: 'number', min: 0.1, desc: 'default 9.8' },
+            mode: { type: 'string', enum: ['launch', 'path', 'plain'], desc: 'launch: v₀ and its components (Fig 3.16); path: velocity components at several points (Fig 3.17); plain: just the path' },
+            compare: { type: 'array', desc: 'other launch angles to draw with the same speed, e.g. [30, 60]' },
+            values: { type: 'boolean', desc: 'true: numbers (range, height) on the figure' },
+            hints: HINTS,
+            at: { type: 'number', min: 0, desc: 'time when played, s (set by Play)' }
+        },
+        parts: 'path, launch, components, velocities, ball, others',
+        example: { v0: 20, theta: 50, mode: 'path' },
+        controls: [{ param: 'v0', label: 'v₀', min: 5, max: 40, step: 1, unit: 'm/s' }, { param: 'theta', label: 'θ₀', min: 0, max: 90, step: 1, unit: '°' }],
+        animate: { param: 'at', end: p => projState(p).T, label: 't' },
+        readout(p) {
+            const s = projState(p), rows = [];
+            if (p.at != null) { const t = Math.min(p.at, s.T), [x, y] = s.pos(t), [vx, vy] = s.vel(t); rows.push(['now: x, y', `${fmt(x, 'm')}, ${fmt(y, 'm')}`, 'note'], ['now: v_x (stays), v_y', `${fmt(vx, 'm/s')}, ${fmt(vy, 'm/s')}`, 'note']); }
+            rows.push(['time of flight', fmt(s.T, 's')], ['greatest height', fmt(s.H, 'm')], ['range', fmt(s.R, 'm'), 'good']);
+            if (!s.h0) rows.push(['R = v₀² sin 2θ₀ / g', fmt(p.v0 * p.v0 * Math.sin(2 * s.th) / s.g, 'm')]);
+            return rows;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = projState(p), mode = p.mode || 'path', hints = p.hints !== false, others = (p.compare || []).map(a => projState(Object.assign({}, p, { theta: a })));
+            const Rmax = Math.max(s.R, ...others.map(o => o.R), 1e-6), Hmax = Math.max(s.H, ...others.map(o => o.H), 1e-6);
+            const k = Math.min(420 / Rmax, 230 / Hmax), W = 560, gy = 40 + Hmax * k, H = gy + 60, X = x => 80 + x * k, Y = y => gy - y * k;
+            const pathPts = (st, t1) => { const o = []; for (let i = 0; i <= 80; i++) { const t = t1 * i / 80, [x, y] = st.pos(t); o.push([X(x), Y(y)]); } return o; };
+            let body = `${arr(id, X(0) - 6, gy, X(Rmax) + 40, gy, 'ink', 1.6)}${arr(id, X(0), gy + 6, X(0), Math.max(14, Y(Hmax) - 30), 'ink', 1.6)}${tx(X(Rmax) + 36, gy + 22, 'x', { anchor: 'end', size: 19 })}${tx(X(0) - 8, Math.max(26, Y(Hmax) - 22), 'y', { anchor: 'end', size: 19 })}${tx(X(0) - 8, gy + 20, 'O', { anchor: 'end', size: 19 })}`;
+            if (s.h0) body += `<rect x="${X(0) - 50}" y="${num(Y(s.h0), 1)}" width="50" height="${num(s.h0 * k, 1)}" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="1.4"/>`;
+            others.forEach((o, i) => { const pts = pathPts(o, o.T), m = pts[Math.round(pts.length * 0.5)]; body += part(id, 'others', poly(pts, ['amber', 'green', 'a'][i % 3], 2) + tx(m[0], m[1] - 10, `${p.compare[i]}°`, { anchor: 'middle', size: 17, color: ['amber', 'green', 'a'][i % 3] })); });
+            const tShow = p.at != null ? clamp(p.at, 0, s.T) : s.T, full = pathPts(s, s.T);
+            if (p.at != null) body += poly(full, 'pencil', 1, '3 5');
+            body += part(id, 'path', poly(mode === 'launch' && p.at == null ? pathPts(s, s.T * 0.62) : pathPts(s, tShow), 'v', 2.4) + (p.at == null ? arrowOn(mode === 'launch' ? pathPts(s, s.T * 0.62) : full, mode === 'launch' ? 0.98 : 0.5, 'v') : ''));
+            if (p.compare && p.compare.length) body += tx(X(s.R / 2), Y(s.H) - 10, `${p.theta}°`, { anchor: 'middle', size: 17, color: 'v' });
+            const kv = 70 / Math.sqrt(p.v0 * p.v0 + 2 * s.g * s.h0), O = [X(0), Y(s.h0)];   // arrows scaled to the fastest speed, at landing
+            const vbox = (t, labels) => {
+                const [x, y] = s.pos(t), [vx, vy] = s.vel(t), P = [X(x), Y(y)], V = [P[0] + vx * kv, P[1] - vy * kv];
+                let h = arr(id, P[0], P[1], V[0], V[1], 'ink', 2) + arr(id, P[0], P[1], V[0], P[1], 'ink', 1.5) + (Math.abs(vy) > 0.05 * p.v0 ? arr(id, P[0], P[1], P[0], V[1], 'a', 1.5) : '')
+                    + ln(V[0], V[1], V[0], P[1], 'pencil', 1, '4 3') + ln(V[0], V[1], P[0], V[1], 'pencil', 1, '4 3');
+                if (labels) h += tx(V[0] + 6, V[1] + (vy > 0 ? -2 : 14), 'v', { size: 18, weight: 700 }) + tx(V[0] + 4, P[1] + 16, 'v_x', { size: 15 }) + (Math.abs(vy) > 0.05 * p.v0 ? tx(P[0] - 6, (P[1] + V[1]) / 2 + 5, 'v_y', { anchor: 'end', size: 15, color: 'a' }) : tx(P[0], P[1] - 14, 'v_y = 0', { anchor: 'middle', size: 15, color: 'a' }));
+                return h;
+            };
+            if (mode === 'launch' && p.at == null) {
+                const kl = Math.min(3, (Y(0) - Y(s.H)) * 0.9 / Math.max(1e-6, s.vy0 * kv)), V = [O[0] + s.vx * kv * kl, O[1] - s.vy0 * kv * kl];   // as tall as the rise
+                body += part(id, 'launch', arr(id, O[0], O[1], V[0], V[1], 'ink', 2.4) + tx((O[0] + V[0]) / 2 - 10, (O[1] + V[1]) / 2, p.values ? `v_0 = ${fmt(p.v0, 'm/s')}` : 'v_0', { anchor: 'end', size: 19, weight: 700 })
+                    + arc(O[0], O[1], 30, 0, p.theta, 'ink', 1.3) + tx(O[0] + 36, O[1] - 6, p.values ? `${fmt(p.theta)}°` : 'θ_0', { size: 18 }));
+                body += part(id, 'components', ln(V[0], V[1], V[0], gy, 'ink', 1.2, '5 4') + ln(V[0], V[1], O[0], V[1], 'ink', 1.2, '5 4') + dim(id, O[0], gy + 18, V[0], gy + 18) + tx((O[0] + V[0]) / 2, gy + 38, 'v_0 cos θ_0', { anchor: 'middle', size: 17 })
+                    + dim(id, O[0] - 18, O[1], O[0] - 18, V[1]) + tx(O[0] - 26, (O[1] + V[1]) / 2, 'v_0 sin θ_0', { anchor: 'middle', size: 17, rotate: -90 }));
+                body += arr(id, X(s.R * 0.85), Y(s.H * 0.9), X(s.R * 0.85), Y(s.H * 0.9) + 50, 'a', 2) + tx(X(s.R * 0.85) + 10, Y(s.H * 0.9) + 30, 'a = −g ĵ', { size: 18, color: 'a' });
+            } else if (mode === 'path' && p.at == null && hints) {
+                body += part(id, 'velocities', [0, 0.27, 0.5, 0.8, 1].map(f => vbox(s.T * f, true)).join(''));
+            }
+            if (p.at != null) {
+                let gh = '';
+                for (let t = 0; t < tShow - 1e-6; t += s.T / 10) { const [x, y] = s.pos(t); gh += `<circle cx="${num(X(x), 1)}" cy="${num(Y(y), 1)}" r="5" style="fill:var(--fig-v);opacity:.25"/>`; }
+                const [x, y] = s.pos(tShow);
+                body += part(id, 'ball', gh + vbox(tShow, true) + ball(X(x), Y(y), 7));
+            }
+            if (p.values && p.at == null) body += tx(X(s.R), gy + 22, `R = ${fmt(s.R, 'm')}`, { anchor: 'middle', size: 16, color: 'pencil' });
+            return figure(id, W, H, body, label, key([['path', 'parabolic path'], ['launch', 'launch velocity v₀'], ['components', 'v₀ cos θ₀ and v₀ sin θ₀'], ['velocities', 'velocity and its components along the path'], ['ball', 'the ball now'], ['others', 'other launch angles']]));
+        }
+    });
+
+    /* Fig 3.18  uniform circular motion: v, v′ and Δv; the limit Δt → 0; Play goes round */
+    reg('circular_motion', {
+        title: 'Uniform circular motion: velocity, change of velocity and centripetal acceleration',
+        use_when: 'Uniform circular motion: v tangent, Δv points to the centre, a_c = v²/R towards the centre; similar triangles |Δv|/v = |Δr|/R.',
+        params: {
+            dtheta: { type: 'number', min: 0, max: 150, desc: 'angle Δθ between P and P′, degrees (0 = the limit: a at P, Fig 3.18 c)' },
+            triangle: { type: 'boolean', desc: 'draw the triangle v, v′, Δv beside the circle (default true when Δθ > 0)' },
+            R: { type: 'number', min: 0.01, desc: 'radius, m (for the numbers)' }, v: { type: 'number', min: 0, desc: 'speed, m/s (for the numbers)' },
+            full: { type: 'boolean', desc: 'draw the whole circle (default: the arc the book shows)' },
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play): the object goes round; one turn takes 4 s' }
+        },
+        parts: 'circle, r, v, dr, triangle, a',
+        example: { dtheta: 90 },
+        controls: p => (p.R != null ? [{ param: 'v', label: 'v', min: 1, max: 30, step: 1, unit: 'm/s' }, { param: 'R', label: 'R', min: 1, max: 50, step: 1, unit: 'm' }] : [{ param: 'dtheta', label: 'Δθ', min: 0, max: 140, step: 5, unit: '°' }]),
+        animate: { param: 'at', end: p => (p.full ? 8 : 0), label: 't' },
+        readout(p) {
+            const rows = [];
+            if (p.dtheta) rows.push(['|Δv| / v = |Δr| / R = 2 sin(Δθ/2)', fmt(2 * Math.sin((p.dtheta || 0) * Math.PI / 360))]);
+            if (p.R && p.v != null) rows.push(['a_c = v² / R (towards the centre)', fmt(p.v * p.v / p.R, 'm/s²'), 'good'], ['ω = v / R', fmt(p.v / p.R, 'rad/s')], ['period T = 2πR / v', fmt(2 * Math.PI * p.R / (p.v || 1e-9), 's')]);
+            return rows;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const C = [170, 175], R = 130, d = (p.dtheta || 0) * Math.PI / 180, W = 560, H = 350, play = p.at != null;
+            const pos = a => [C[0] + R * Math.cos(a), C[1] - R * Math.sin(a)], tng = a => [-Math.sin(a), -Math.cos(a)];   // screen tangent, anticlockwise
+            let body = '';
+            if (p.full || play) body += part(id, 'circle', `<circle cx="${C[0]}" cy="${C[1]}" r="${R}" style="fill:none;stroke:var(--fig-v)" stroke-width="2"/>`);
+            else { const pts = []; for (let i = 0; i <= 60; i++) { const a = -1.25 + 2.6 * i / 60; pts.push(pos(a)); } body += part(id, 'circle', poly(pts, 'v', 2) + arrowOn(pts, 0.12, 'v') + arrowOn(pts, 0.9, 'v')); }
+            body += ball(C[0], C[1], 3, 'var(--ink)') + tx(C[0] - 10, C[1] + 6, 'C', { anchor: 'end', size: 19 });
+            const vL = 62;
+            if (play) {
+                const a = -Math.PI / 4 + 2 * Math.PI * p.at / 4, P = pos(a), t = tng(a);
+                let gh = '';
+                for (let k = 1; k <= 7; k++) { const q = pos(a - k * Math.PI / 6); gh += `<circle cx="${num(q[0], 1)}" cy="${num(q[1], 1)}" r="5" style="fill:var(--fig-v);opacity:${num(0.3 - k * 0.035, 2)}"/>`; }
+                body += part(id, 'r', gh + ln(C[0], C[1], P[0], P[1], 'ink', 1.4));
+                body += part(id, 'v', arr(id, P[0], P[1], P[0] + t[0] * vL, P[1] + t[1] * vL, 'ink', 2.4) + tx(P[0] + t[0] * vL + 6, P[1] + t[1] * vL, 'v', { size: 19, weight: 700 }));
+                const u = unitTo(P, C);
+                body += part(id, 'a', arr(id, P[0], P[1], P[0] + u[0] * 52, P[1] + u[1] * 52, 'a', 2.4) + tx(P[0] + u[0] * 60, P[1] + u[1] * 60 + 5, 'a', { anchor: 'middle', size: 19, weight: 700, color: 'a' }));
+                body += ball(P[0], P[1], 7) + tx(380, 120, 'speed stays the same,', { size: 18 }) + tx(380, 144, 'direction keeps turning:', { size: 18 }) + tx(380, 168, 'a points to the centre', { size: 18, color: 'a' });
+                return figure(id, W, H, body, label, key([['circle', 'circular path'], ['v', 'velocity (tangent)'], ['a', 'centripetal acceleration']]));
+            }
+            if (d < 1e-6) {
+                const a = -0.7, P = pos(a), t = tng(a), u = unitTo(P, C);
+                body += part(id, 'r', ln(C[0], C[1], P[0], P[1], 'ink', 1.8) + tx((C[0] + P[0]) / 2 + 8, (C[1] + P[1]) / 2 - 6, 'r', { size: 19 }));
+                body += part(id, 'v', arr(id, P[0], P[1], P[0] + t[0] * vL, P[1] + t[1] * vL, 'ink', 2.2) + tx(P[0] + t[0] * vL + 8, P[1] + t[1] * vL + 4, 'v', { size: 19 }));
+                body += part(id, 'a', arr(id, P[0] + u[0] * 4, P[1] + u[1] * 4, P[0] + u[0] * 70, P[1] + u[1] * 70, 'a', 2.4) + tx(P[0] + u[0] * 80, P[1] + u[1] * 80, 'a', { anchor: 'middle', size: 19, color: 'a' }));
+                body += ball(P[0], P[1], 3.5, 'var(--ink)') + tx(P[0] + 8, P[1] + 20, 'P', { size: 19 });
+                return figure(id, W, H, body, label, key([['circle', 'circular path'], ['r', 'r'], ['v', 'velocity v'], ['a', 'acceleration towards the centre']]));
+            }
+            const aP = -d / 2, aQ = d / 2, P = pos(aP), Q = pos(aQ), tP = tng(aP), tQ = tng(aQ);
+            body += part(id, 'r', ln(C[0], C[1], P[0], P[1], 'ink', 1.8) + ln(C[0], C[1], Q[0], Q[1], 'ink', 1.8) + tx((C[0] + P[0]) / 2 + 2, (C[1] + P[1]) / 2 + 20, 'r', { size: 19 }) + tx((C[0] + Q[0]) / 2 + 2, (C[1] + Q[1]) / 2 - 10, 'r′', { size: 19 })
+                + arc(C[0], C[1], 26, -d / 2 * 180 / Math.PI, d / 2 * 180 / Math.PI, 'ink', 1.3) + tx(C[0] + 32, C[1] + 6, 'Δθ', { size: 17 }) + ln(C[0], C[1], 360, C[1], 'ink', 1.1, '5 4'));
+            body += part(id, 'dr', arr(id, P[0], P[1], Q[0], Q[1], 'ink', 1.8) + tx(P[0] - 6, C[1] - 6, 'Δr', { anchor: 'end', size: 18 }));
+            body += part(id, 'v', arr(id, P[0], P[1], P[0] + tP[0] * vL, P[1] + tP[1] * vL, 'ink', 2.2) + tx(P[0] + tP[0] * vL + 6, P[1] + tP[1] * vL + 6, 'v', { size: 19 })
+                + arr(id, Q[0], Q[1], Q[0] + tQ[0] * vL, Q[1] + tQ[1] * vL, 'ink', 2.2) + tx(Q[0] + tQ[0] * vL + 4, Q[1] + tQ[1] * vL - 2, 'v′', { size: 19 }));
+            body += ball(P[0], P[1], 3, 'var(--ink)') + tx(P[0] + 4, P[1] + 22, 'P', { size: 19 }) + ball(Q[0], Q[1], 3, 'var(--ink)') + tx(Q[0] + 6, Q[1] - 8, 'P′', { size: 19 });
+            if (p.triangle !== false) {
+                const G0 = [440, C[1] + 60], Vt = [G0[0] + tP[0] * vL, G0[1] + tP[1] * vL], Wt = [G0[0] + tQ[0] * vL, G0[1] + tQ[1] * vL];
+                body += part(id, 'triangle', arr(id, G0[0], G0[1], Vt[0], Vt[1], 'ink', 2) + arr(id, G0[0], G0[1], Wt[0], Wt[1], 'ink', 2) + arr(id, Vt[0], Vt[1], Wt[0], Wt[1], 'v', 2.4)
+                    + tx(Vt[0] + 6, Vt[1] + 8, 'v', { size: 18 }) + tx(Wt[0] - 6, Wt[1] + 8, 'v′', { anchor: 'end', size: 18 }) + tx((Vt[0] + Wt[0]) / 2, Vt[1] - 10, 'Δv', { anchor: 'middle', size: 18, color: 'v' })
+                    + arc(G0[0], G0[1], 20, 90 - d / 2 * 180 / Math.PI, 90 + d / 2 * 180 / Math.PI, 'ink', 1.2) + tx(G0[0], G0[1] - 26, 'Δθ', { anchor: 'middle', size: 15 }) + tx(G0[0], G0[1] + 22, 'G', { anchor: 'middle', size: 18 }));
+            }
+            return figure(id, W, H, body, label, key([['circle', 'circular path'], ['r', 'r and r′'], ['dr', 'Δr'], ['v', 'velocities v, v′'], ['triangle', 'Δv = v′ − v, pointing to the centre']]));
         }
     });
 
