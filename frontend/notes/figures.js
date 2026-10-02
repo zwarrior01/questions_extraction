@@ -1067,6 +1067,11 @@
        wireLive(root) makes every live figure inside root respond. A question draws the same tool and values with
        render(): its own fixed numbers, no sliders and no readout, so the figure never gives the answer away.
        A figure in a note or the bank can narrow or retune its sliders: controls: ['theta', {param: 'd', max: 20}].
+       A family may also declare
+         animate: {param, end(params) → seconds, label}   the figure plays in time: Play / Pause, a time scrubber and a
+                   speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
+                   played in real time at 1×). Without that param the tool draws its still, textbook figure, so a
+                   question (render, no param) never moves. A note block can switch it off: animate: false.
        ========================================================================== */
     const getPath = (o, path) => String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o);
     function setPath(o, path, v) {
@@ -1096,21 +1101,35 @@
     const readoutHtml = rows => rows.map(([k, v, tone]) =>
         `<div class="fl-row${tone ? ` fl-${esc(tone)}` : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     const ctlValue = (c, v) => `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`;
+    function liveAnim(tool, params) {
+        const a = (FAMILIES[tool] || {}).animate;
+        if (!a) return null;
+        let end = 0;
+        try { end = +a.end(params || {}) || 0; } catch (e) { end = 0; }
+        return end > 0 ? { param: a.param || 'at', end, label: a.label || 't' } : null;
+    }
+    const timeText = (an, t) => `${an.label} = ${(Math.round(t * 100) / 100).toFixed(2)} s`;
     function renderLive(tool, params, opts = {}) {
         const art = renderSafe(tool, params, opts);
         const ctl = opts.interactive === false ? [] : liveControls(tool, params, opts.controls);
-        if (!ctl.length) return art;
+        const an = opts.interactive === false || opts.animate === false ? null : liveAnim(tool, params);
+        if (!ctl.length && !an) return art;
         const sliders = ctl.map(c => {
             const v = getPath(params, c.param);
             return `<label class="fl-ctl"><span class="fl-name">${esc(c.label || c.param)}</span>
                 <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${v}" data-param="${esc(c.param)}"${c.paths ? ` data-paths="${esc(c.paths.join(' '))}"` : ''} aria-label="${esc(c.label || c.param)}">
                 <output>${esc(ctlValue(c, v))}</output></label>`;
         }).join('');
-        const state = { tool, params, opts: { id: opts.id, label: opts.label }, controls: ctl };
+        const state = { tool, params, opts: { id: opts.id, label: opts.label }, controls: ctl, anim: an };
+        const play = an ? `<div class="fl-play"><button type="button" class="fl-go" aria-label="Play"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Play</span></button>
+                <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
+                <output class="fl-tout">${esc(timeText(an, 0))}</output>
+                <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>` : '';
+        const head = ctl.length ? 'Try it: change the numbers' + (an ? ', then play' : '') : 'Watch it move';
         return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
-            <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-sliders" aria-hidden="true"></i> Try it: change the numbers</span>
+            <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
                 <button type="button" class="fl-reset">Reset</button></div>
-                <div class="fl-ctls">${sliders}</div><dl class="fl-out">${readoutHtml(readoutRows(tool, params))}</dl></div></div>`;
+                ${play}<div class="fl-ctls">${sliders}</div><dl class="fl-out">${readoutHtml(readoutRows(tool, params))}</dl></div></div>`;
     }
     function wireLive(root) {
         if (!root || !root.querySelectorAll) return;
@@ -1121,13 +1140,52 @@
             try { st = JSON.parse(box.dataset.live); } catch (e) { return; }
             const base = st.params;
             let params = base, frame = 0;
-            const draw = () => {
-                cancelAnimationFrame(frame);
-                frame = requestAnimationFrame(() => {
-                    box.querySelector('.fl-art').innerHTML = renderSafe(st.tool, params, st.opts);
-                    box.querySelector('.fl-out').innerHTML = readoutHtml(readoutRows(st.tool, params));
-                });
+            const paint = () => {
+                box.querySelector('.fl-art').innerHTML = renderSafe(st.tool, params, st.opts);
+                box.querySelector('.fl-out').innerHTML = readoutHtml(readoutRows(st.tool, params));
             };
+            const draw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(paint); };
+            // animation: params[an.param] is the time shown; playing advances it in real time × speed
+            const an = st.anim, go = box.querySelector('.fl-go'), bar = box.querySelector('.fl-time'), tout = box.querySelector('.fl-tout');
+            let t = null, end = an ? an.end : 0, playing = false, last = 0, loop = 0;
+            const setTime = v => {
+                t = v;
+                if (v == null) { params = Object.assign({}, params); delete params[an.param]; } else params = setPath(params, an.param, v);
+                bar.value = v || 0;
+                tout.textContent = timeText(an, v || 0);
+            };
+            const setPlaying = on => {
+                playing = on;
+                go.innerHTML = `<i class="fa-solid fa-${on ? 'pause' : 'play'}" aria-hidden="true"></i><span>${on ? 'Pause' : t != null && t >= end ? 'Replay' : 'Play'}</span>`;
+                go.setAttribute('aria-label', on ? 'Pause' : 'Play');
+                box.classList.toggle('fl-playing', on);
+            };
+            const stop = () => { setPlaying(false); cancelAnimationFrame(loop); };
+            const tick = now => {
+                if (!playing) return;
+                const speed = +box.querySelector('.fl-speed').value || 1;
+                setTime(Math.min(end, (t || 0) + Math.min(0.1, (now - last) / 1000) * speed));
+                last = now;
+                paint();
+                if (t >= end) { setPlaying(false); return; }
+                loop = requestAnimationFrame(tick);
+            };
+            const newEnd = () => {
+                const a = liveAnim(st.tool, params);
+                end = a ? a.end : 0;
+                bar.max = num(end, 3);
+                if (t != null && t > end) setTime(end);
+            };
+            if (an) {
+                go.addEventListener('click', () => {
+                    if (playing) return stop();
+                    if (t == null || t >= end) setTime(0);
+                    setPlaying(true);
+                    last = performance.now();
+                    loop = requestAnimationFrame(tick);
+                });
+                bar.addEventListener('input', () => { setTime(+bar.value); stop(); draw(); });
+            }
             box.addEventListener('input', e => {
                 const r = e.target.closest('input[data-param]');
                 if (!r) return;
@@ -1135,9 +1193,11 @@
                 paths.forEach(pth => { params = setPath(params, pth, v); });
                 const c = st.controls.find(x => x.param === r.dataset.param) || {};
                 r.nextElementSibling.textContent = ctlValue(c, v);
+                if (an) newEnd();
                 draw();
             });
             box.querySelector('.fl-reset').addEventListener('click', () => {
+                if (an) { stop(); t = null; end = an.end; bar.max = num(end, 3); bar.value = 0; tout.textContent = timeText(an, 0); setPlaying(false); }
                 params = base;
                 box.querySelectorAll('input[data-param]').forEach(r => {
                     const c = st.controls.find(x => x.param === r.dataset.param) || {}, v = getPath(base, r.dataset.param);

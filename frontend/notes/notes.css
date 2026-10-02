@@ -344,6 +344,16 @@ body.rn-on .mk-ul { text-decoration: none; }
 .fig-live .fl-good dd { color: var(--green); }
 .fig-live .fl-bad dd { color: var(--red); }
 .fig-live .fl-note dd { color: var(--amber); }
+/* animated figures: Play / Pause, time scrubber, speed (figures.js animate) */
+.fig-live .fl-play { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; margin: 2px 0 8px; }
+.fig-live .fl-go { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer;
+    background: var(--fig-v); color: #fff; font: inherit; font-weight: 600; font-size: 13px; min-width: 92px; justify-content: center; }
+.fig-live .fl-go:hover { filter: brightness(1.08); }
+.fig-live .fl-go:focus-visible { outline: 2px solid var(--fig-v); outline-offset: 2px; }
+.fig-live .fl-tout { min-width: 76px; }
+.fig-live .fl-speed { border: 1px solid var(--rule-strong, rgba(66, 120, 190, .28)); border-radius: 8px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 12.5px; padding: 3px 4px; }
+@media (max-width: 420px) { .fig-live .fl-play { grid-template-columns: auto 1fr auto; } .fig-live .fl-speed { grid-column: 1 / -1; justify-self: end; } }
 .figure figcaption { font-family: var(--f-note); font-size: 21px; line-height: 1.3; color: var(--pencil); margin-top: 4px; max-width: 640px; }
 .figure svg text { font-family: var(--f-note); fill: var(--ink); }
 .figure svg .axis { stroke: var(--ink); stroke-width: 2; fill: none; }

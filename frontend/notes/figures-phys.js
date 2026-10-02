@@ -1165,13 +1165,20 @@
             g: { type: 'number', min: 0.1, desc: 'default 9.8 (the book uses 10 in Example 2.3)' },
             show_v0: { type: 'boolean', desc: 'draw the launch velocity arrow at A (default false: the textbook figure gives v₀ in the text)' },
             hints: { type: 'boolean', desc: 'false: the top point B is not drawn to scale, so the figure does not show how high the ball rises (for questions)' },
+            at: { type: 'number', min: 0, desc: 'time since the throw, s: draws the ball at that instant (set by Play in the notes; leave out for the textbook figure)' },
             values: VALUES
         },
-        parts: 'building, height, point-a, point-b, point-c, path-up, path-down, rise, y-axis, accel, v0',
+        parts: 'building, height, point-a, point-b, point-c, path-up, path-down, rise, y-axis, accel, v0, ball, ghosts, velocity',
+        // Play: the ball flies A → B → C in real time; faint copies every half second show it slowing near B and speeding up after
+        animate: { param: 'at', end: p => throwMotion(p).tAll, label: 't' },
         example: { h0: 25, v0: 20, g: 10 },
         controls: [{ param: 'v0', label: 'v₀ (up +)', min: -20, max: 40, step: 1, unit: 'm/s' }, { param: 'h0', label: 'building', min: 0, max: 100, step: 5, unit: 'm' }],
         readout(p) {
             const s = throwMotion(p), rows = [];
+            if (p.at != null) {
+                const t = Math.min(p.at, s.tAll);
+                rows.push(['now: y = y₀ + v₀t − ½gt²', fmt(Math.max(0, p.h0 + p.v0 * t - s.g * t * t / 2), 'm'), 'note'], ['now: v = v₀ − gt (+ up)', fmt(p.v0 - s.g * t, 'm/s'), 'note']);
+            }
             if (p.v0 > 0) rows.push(['rise above A: y − y₀ = v₀²/2g', fmt(s.rise, 'm')], ['highest point B above the ground', fmt(s.top, 'm')], ['time A → B: t₁ = v₀/g', fmt(s.tUp, 's')]);
             if (p.h0 > 0 || p.v0 > 0) rows.push([p.v0 > 0 ? 'time B → C: t₂ = √(2 × height of B / g)' : 'time A → C', fmt(s.tDown, 's')],
                 ['total time (0 = y₀ + v₀t − ½gt²)', fmt(s.tAll, 's'), 'good'], ['speed at the ground √(v₀² + 2gy₀)', fmt(s.vGround, 'm/s')]);
@@ -1205,6 +1212,23 @@
             body += part(id, 'y-axis', `${dim(id, x2, yTop, x2, gy)}${tick(x2, yTop)}${tx(x2 - 10, (yTop + gy) / 2 + 7, 'y', { anchor: 'end', size: 22, weight: 700 })}${tx(x2, gy + 32, '0', { anchor: 'middle', color: 'pencil' })}`);
             const ay = topY + (gy - topY) * 0.42;
             body += part(id, 'accel', `${arr(id, x3, ay, x3, ay + 80, 'a', 2.4)}${tx(x3 + 10, ay + 22, p.values === false ? 'a = −g' : `a = −${fmt(g)} m/s²`, { color: 'a' })}`);
+            if (p.at != null) {
+                // the ball at time t: on the left line while rising, on the right line while falling; ghosts every 0.5 s (1 s for long flights)
+                const T = clamp(p.at, 0, s.tAll), yOf = q => Math.max(0, h0 + p.v0 * q - g * q * q / 2), vOf = q => p.v0 - g * q;
+                const at = q => [vOf(q) > 0 ? ux : dx, Math.min(Y(yOf(q)), gy - 9)];
+                const step = s.tAll > 8 ? 1 : 0.5;
+                let ghosts = '';
+                for (let q = 0; q < T - 1e-6; q += step) { const [x, y] = at(q); ghosts += `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="7" style="fill:var(--fig-v);opacity:.22"/>`; }
+                body += part(id, 'ghosts', ghosts);
+                const [bxx, byy] = at(T), v = vOf(T), len = 78 * Math.abs(v) / (s.vGround || 1);
+                body += part(id, 'ball', ball(bxx, byy, 9.5));
+                if (len > 6) {
+                    const dir = v > 0 ? -1 : 1;
+                    body += part(id, 'velocity', `${arr(id, bxx + 16, byy + dir * 4, bxx + 16, byy + dir * (4 + len), 'v', 2.6)}${tx(bxx + 24, byy + dir * (4 + len / 2) + 6, `v = ${fmt(Math.abs(v))} m/s`, { color: 'v', size: 18 })}`);
+                } else body += tx(bxx + 18, byy + 6, 'v = 0', { color: 'v', size: 18 });
+                body += tx(426, 268, `t = ${(Math.round(T * 100) / 100).toFixed(2)} s`, { size: 20, weight: 700 })
+                    + tx(426, 292, `y = ${fmt(yOf(T))} m`, { size: 19 }) + tx(426, 316, `v = ${v > 1e-9 ? '+' : ''}${fmt(v)} m/s`, { size: 19, color: 'v' });
+            }
             if (p.show_v0 && p.v0) {
                 // thrown up: arrow left of the upward path; thrown down: right of the downward path, clear of the building
                 const upw = p.v0 > 0, vx = upw ? ux - 26 : dx + 18, len = clamp(Math.abs(p.v0) * 2.4, 40, 70), sgn = upw ? -1 : 1;
@@ -1212,7 +1236,8 @@
             }
             return figure(id, 560, 380, body, label, key([['building', 'building'], ['height', 'height of the launch point'], ['point-a', 'A: launch point'], ['point-b', 'B: highest point, v = 0'],
                 ['point-c', 'C: ball reaches the ground'], ['path-up', 'upward motion A → B'], ['path-down', 'downward motion B → C'], ['rise', 'rise above A, (y − y₀)'],
-                ['y-axis', 'y measured up from the ground (origin 0)'], ['accel', 'acceleration a = −g'], ['v0', 'launch velocity v₀']]));
+                ['y-axis', 'y measured up from the ground (origin 0)'], ['accel', 'acceleration a = −g'], ['v0', 'launch velocity v₀'],
+                ['ball', 'the ball now'], ['ghosts', 'where it was every half second'], ['velocity', 'its velocity now']]));
         }
     });
 

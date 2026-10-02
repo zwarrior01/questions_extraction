@@ -248,7 +248,7 @@
                 // v1.1: {tool, params, fig_id} from the figure library; older notes: template / spec
                 const tpl = b.template || b.figure;
                 // tools with sliders come with them in the notes (renderLive); a block can narrow them (controls) or turn them off (interactive: false)
-                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: b.caption || '', controls: b.controls, interactive: b.interactive })
+                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: b.caption || '', controls: b.controls, interactive: b.interactive, animate: b.animate })
                     : b.spec ? plotSpec(b.spec, b.caption || '') : FIG[tpl] ? FIG[tpl](b.caption || '')
                     : `<p class="fig-missing">Figure "${esc(tpl)}" isn't in the template library.</p>`;
                 main = `<figure class="figure">${art}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
