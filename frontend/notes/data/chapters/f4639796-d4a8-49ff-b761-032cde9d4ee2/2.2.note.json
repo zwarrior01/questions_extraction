@@ -139,58 +139,29 @@
      "type": "figure",
      "level": "core",
      "fig_id": "fig-iv-tangent",
-     "tool": "graph",
+     "caption": "Fig. 2.1: on $x = 0.08t^3$ the chords $P_1P_2$ (3 s to 5 s) and $Q_1Q_2$ (3.5 s to 4.5 s) tilt into the tangent $T_1T_2$ at P. Slide $\\Delta t$ and watch the average velocity reach 3.84 m/s.",
+     "tool": "xt_tangent",
      "params": {
-      "x": {
-       "label": "t (s)",
-       "min": 0,
-       "max": 6
-      },
-      "y": {
-       "label": "x (m)",
-       "min": 0,
-       "max": 16
-      },
-      "items": [
-       {
-        "id": "xt",
-        "type": "curve",
-        "fn": "0.08*x^3",
-        "color": "v",
-        "label": "$x = 0.08 t^3$"
-       },
-       {
-        "id": "tan",
-        "type": "line",
-        "from": [
-         2.7,
-         0.13
-        ],
-        "to": [
-         5.3,
-         10.11
-        ],
-        "color": "a",
-        "label": "tangent at P"
-       },
-       {
-        "id": "P",
-        "type": "point",
-        "at": [
-         4,
-         5.12
-        ],
-        "label": "P t = 4 s"
-       }
-      ]
+      "k": 0.08,
+      "n": 3,
+      "t0": 4,
+      "dts": [
+       2,
+       1
+      ],
+      "t_min": 2,
+      "t_max": 6,
+      "x_max": 20
      },
-     "caption": "x–t curve for the car with tangent at t = 4 s; its slope is the instantaneous velocity."
+     "controls": [
+      "dts.1"
+     ]
     },
     {
      "id": "def-inst-vel-para3",
      "type": "para",
      "level": "core",
-     "text": "Look at the {{fig-iv-tangent.xt|x–t curve}} and the {{fig-iv-tangent.tan|tangent at P}}. A secant over 3 s to 5 s gives average velocity, but as you shrink $\\Delta t$ around 4 s, that line tilts into the tangent. So the ==slope of the tangent is the velocity at that instant==. Is it not just average becoming instantaneous?"
+     "text": "Look at the {{fig-iv-tangent.curve|x–t curve}} and the {{fig-iv-tangent.tangent|tangent at P}}. A secant over 3 s to 5 s gives average velocity, but as you shrink $\\Delta t$ around 4 s, that line tilts into the tangent. So the ==slope of the tangent is the velocity at that instant==. Is it not just average becoming instantaneous?"
     },
     {
      "id": "def-inst-vel-uniform-tip",
@@ -454,15 +425,97 @@
      "type": "figure",
      "level": "core",
      "fig_id": "fig-xt-curves",
-     "tool": "fig-xt-curves",
-     "params": {},
-     "caption": "x–t shapes: curving up (speeding), straight (uniform), curving down (slowing)."
+     "caption": "Fig. 2.2: x–t graphs for (a) positive, (b) negative and (c) zero acceleration.",
+     "tool": "panels",
+     "params": {
+      "columns": 3,
+      "panels": [
+       {
+        "tool": "motion_plot",
+        "params": {
+         "x": {
+          "label": "t →",
+          "min": 0,
+          "max": 4
+         },
+         "y": {
+          "label": "x",
+          "min": 0,
+          "max": 4
+         },
+         "curves": [
+          {
+           "id": "curve",
+           "fn": "1.1+0.45*(t-2)^2",
+           "from": 0.8,
+           "to": 3.3
+          }
+         ],
+         "origin": "0",
+         "title": "Positive a",
+         "compact": true
+        }
+       },
+       {
+        "tool": "motion_plot",
+        "params": {
+         "x": {
+          "label": "t →",
+          "min": 0,
+          "max": 4
+         },
+         "y": {
+          "label": "x",
+          "min": 0,
+          "max": 4
+         },
+         "curves": [
+          {
+           "id": "curve",
+           "fn": "2.6-0.45*(t-2)^2",
+           "from": 0.8,
+           "to": 3.3
+          }
+         ],
+         "origin": "0",
+         "title": "Negative a",
+         "compact": true
+        }
+       },
+       {
+        "tool": "motion_plot",
+        "params": {
+         "x": {
+          "label": "t →",
+          "min": 0,
+          "max": 4
+         },
+         "y": {
+          "label": "x",
+          "min": 0,
+          "max": 4
+         },
+         "curves": [
+          {
+           "id": "curve",
+           "fn": "0.5+0.9*t",
+           "from": 0.6,
+           "to": 3.5
+          }
+         ],
+         "origin": "0",
+         "title": "a = 0",
+         "compact": true
+        }
+       }
+      ]
+     }
     },
     {
      "id": "graph-det-para2",
      "type": "para",
      "level": "core",
-     "text": "Now look at the {{fig-xt-curves.up|curving-up graph}} versus the {{fig-xt-curves.straight|straight line}}. Steeper **tangent** means larger **velocity**, flat means slow. So __the shape tells the motion at a glance__. But is freehand tangent drawing accurate enough for marks? Not always — that is why the calculus or numerical method is easier."
+     "text": "Now look at the {{fig-xt-curves-a.curve|curving-up graph}} versus the {{fig-xt-curves-c.curve|straight line}}. Steeper **tangent** means larger **velocity**, flat means slow. So __the shape tells the motion at a glance__. But is freehand tangent drawing accurate enough for marks? Not always — that is why the calculus or numerical method is easier."
     },
     {
      "id": "graph-det-trap",
@@ -540,6 +593,11 @@
    "model": "muse-spark-1.3-contributor",
    "date": "2026-10-01",
    "what": "maths in 2 fields moved into LaTeX, words unchanged"
+  },
+  {
+   "by": "claude",
+   "date": "2026-10-02",
+   "what": "figures now the textbook's: Fig 2.1 (chords and tangent, Δt slider) and Fig 2.2 (x–t for a > 0, a < 0, a = 0)"
   }
  ]
 }

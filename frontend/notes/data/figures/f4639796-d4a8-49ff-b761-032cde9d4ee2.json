@@ -3,6 +3,1563 @@
   "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
   "figures": [
     {
+      "id": "phy11-02-fig-2-1",
+      "book_ref": "Fig. 2.1",
+      "origin": "textbook",
+      "title": "Determining velocity from the position-time graph",
+      "caption": "Velocity at t = 4 s is the slope of the tangent to the graph at that instant. For x = 0.08 t³ the chords P₁P₂ (Δt = 2 s) and Q₁Q₂ (Δt = 1 s) give average velocities that approach the slope of the tangent T₁T₂ at P as Δt → 0.",
+      "section": "2.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "xt_tangent",
+      "params": {
+        "k": 0.08,
+        "n": 3,
+        "t0": 4,
+        "dts": [
+          2,
+          1
+        ],
+        "t_min": 2,
+        "t_max": 6,
+        "x_max": 20
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-table-2-1",
+      "book_ref": "Table 2.1",
+      "origin": "textbook",
+      "title": "Limiting value of Δx/Δt at t = 4 s",
+      "caption": "Average velocity Δx/Δt for x = 0.08 t³ over shrinking intervals centred at t = 4 s; it approaches 3.84 m s⁻¹.",
+      "section": "2.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "table",
+      "params": {
+        "columns": [
+          "Δt\n(s)",
+          "t_1\n(s)",
+          "t_2\n(s)",
+          "x(t_1)\n(m)",
+          "x(t_2)\n(m)",
+          "Δx\n(m)",
+          "Δx/Δt\n(m s⁻¹)"
+        ],
+        "rows": [
+          [
+            "2.0",
+            "3.0",
+            "5.0",
+            "2.16",
+            "10.0",
+            "7.84",
+            "3.92"
+          ],
+          [
+            "1.0",
+            "3.5",
+            "4.5",
+            "3.43",
+            "7.29",
+            "3.86",
+            "3.86"
+          ],
+          [
+            "0.5",
+            "3.75",
+            "4.25",
+            "4.21875",
+            "6.14125",
+            "1.9225",
+            "3.845"
+          ],
+          [
+            "0.1",
+            "3.95",
+            "4.05",
+            "4.93039",
+            "5.31441",
+            "0.38402",
+            "3.8402"
+          ],
+          [
+            "0.01",
+            "3.995",
+            "4.005",
+            "5.100824",
+            "5.139224",
+            "0.0384",
+            "3.8400"
+          ]
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-2",
+      "book_ref": "Fig. 2.2",
+      "origin": "textbook",
+      "title": "Position-time graphs for positive, negative and zero acceleration",
+      "caption": "Position-time graph for motion with (a) positive acceleration; (b) negative acceleration, and (c) zero acceleration.",
+      "section": "2.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "panels": [
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t →",
+                "min": 0,
+                "max": 4
+              },
+              "y": {
+                "label": "x",
+                "min": 0,
+                "max": 4
+              },
+              "curves": [
+                {
+                  "id": "curve",
+                  "fn": "1.1+0.45*(t-2)^2",
+                  "from": 0.8,
+                  "to": 3.3
+                }
+              ],
+              "origin": "0",
+              "title": "Positive a",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t →",
+                "min": 0,
+                "max": 4
+              },
+              "y": {
+                "label": "x",
+                "min": 0,
+                "max": 4
+              },
+              "curves": [
+                {
+                  "id": "curve",
+                  "fn": "2.6-0.45*(t-2)^2",
+                  "from": 0.8,
+                  "to": 3.3
+                }
+              ],
+              "origin": "0",
+              "title": "Negative a",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t →",
+                "min": 0,
+                "max": 4
+              },
+              "y": {
+                "label": "x",
+                "min": 0,
+                "max": 4
+              },
+              "curves": [
+                {
+                  "id": "curve",
+                  "fn": "0.5+0.9*t",
+                  "from": 0.6,
+                  "to": 3.5
+                }
+              ],
+              "origin": "0",
+              "title": "a = 0",
+              "compact": true
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-3",
+      "book_ref": "Fig. 2.3",
+      "origin": "textbook",
+      "title": "Velocity-time graphs for motion with constant acceleration",
+      "caption": "(a) Motion in positive direction with positive acceleration, (b) motion in positive direction with negative acceleration, (c) motion in negative direction with negative acceleration, (d) motion of an object with negative acceleration that changes direction at time t₁. Between 0 and t₁ it moves in the positive x-direction; between t₁ and t₂ it moves in the opposite direction.",
+      "section": "2.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "panels": [
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 4,
+                    "label": "t"
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": 0,
+                "max": 4.6,
+                "ticks": [
+                  {
+                    "at": 1.2,
+                    "label": "v_0"
+                  },
+                  {
+                    "at": 3.9,
+                    "label": "v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      1.2
+                    ],
+                    [
+                      4,
+                      3.9
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    3.9
+                  ],
+                  "to": [
+                    4,
+                    3.9
+                  ]
+                },
+                {
+                  "from": [
+                    4,
+                    3.9
+                  ],
+                  "to": [
+                    4,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 4,
+                    "label": "t"
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": 0,
+                "max": 4.6,
+                "ticks": [
+                  {
+                    "at": 3.9,
+                    "label": "v_0"
+                  },
+                  {
+                    "at": 1.3,
+                    "label": "v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      3.9
+                    ],
+                    [
+                      4,
+                      1.3
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    1.3
+                  ],
+                  "to": [
+                    4,
+                    1.3
+                  ]
+                },
+                {
+                  "from": [
+                    4,
+                    1.3
+                  ],
+                  "to": [
+                    4,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 4,
+                    "label": "t",
+                    "above": true
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": -4.6,
+                "max": 0.6,
+                "ticks": [
+                  {
+                    "at": -1.2,
+                    "label": "−v_0"
+                  },
+                  {
+                    "at": -3.9,
+                    "label": "−v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      -1.2
+                    ],
+                    [
+                      4,
+                      -3.9
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    -3.9
+                  ],
+                  "to": [
+                    4,
+                    -3.9
+                  ]
+                },
+                {
+                  "from": [
+                    4,
+                    -3.9
+                  ],
+                  "to": [
+                    4,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 2.766,
+                    "label": "t_1"
+                  },
+                  {
+                    "at": 4.2,
+                    "label": "t_2",
+                    "above": true
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": -2.4,
+                "max": 3.2,
+                "ticks": [
+                  {
+                    "at": 2.7,
+                    "label": "v_0"
+                  },
+                  {
+                    "at": -1.4,
+                    "label": "−v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      2.7
+                    ],
+                    [
+                      4.2,
+                      -1.4
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    -1.4
+                  ],
+                  "to": [
+                    4.2,
+                    -1.4
+                  ]
+                },
+                {
+                  "from": [
+                    4.2,
+                    -1.4
+                  ],
+                  "to": [
+                    4.2,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-4",
+      "book_ref": "Fig. 2.4",
+      "origin": "textbook",
+      "title": "Area under the v-t curve equals displacement",
+      "caption": "Area under v–t curve equals displacement of the object over a given time interval. For constant velocity u it is the rectangle uT.",
+      "section": "2.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "vt_area",
+      "params": {
+        "v0": 3,
+        "a": 0,
+        "t": 4,
+        "v_label": "u",
+        "t_label": "T",
+        "letters": false
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-5",
+      "book_ref": "Fig. 2.5",
+      "origin": "textbook",
+      "title": "Area under the v-t curve for uniform acceleration",
+      "caption": "Area under v–t curve for an object with uniform acceleration: triangle ABC + rectangle OACD = ½(v − v₀)t + v₀t.",
+      "section": "2.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "vt_area",
+      "params": {
+        "v0": 3,
+        "a": 0.5,
+        "t": 4
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-6",
+      "book_ref": "Fig. 2.6",
+      "origin": "textbook",
+      "title": "Ball thrown vertically upwards from the top of a building (Example 2.3)",
+      "caption": "A ball is thrown up at 20 m s⁻¹ from A, the top of a 25 m high building. It rises to B, where it stops for an instant, and falls to C on the ground. y is measured upward from the ground (origin 0), so a = −g = −10 m s⁻².",
+      "section": "2.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "vertical_throw",
+      "params": {
+        "h0": 25,
+        "v0": 20,
+        "g": 10
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-7",
+      "book_ref": "Fig. 2.7",
+      "origin": "textbook",
+      "title": "Motion of an object under free fall (Example 2.4)",
+      "caption": "(a) Variation of acceleration with time. (b) Variation of velocity with time. (c) Variation of distance with time. Upward is positive, so a = −9.8 m s⁻², v = −9.8t and y = −4.9t².",
+      "section": "2.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "panels": [
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t (s)",
+                "min": 0,
+                "max": 3.1,
+                "ticks": [
+                  1,
+                  2
+                ]
+              },
+              "y": {
+                "label": "$a\\ (\\mathrm{m/s^2})$",
+                "min": -12,
+                "max": 0.3,
+                "ticks": [
+                  -5,
+                  -10
+                ]
+              },
+              "curves": [
+                {
+                  "id": "a",
+                  "fn": "-9.8",
+                  "from": 0,
+                  "to": 2.7,
+                  "label": "$-9.8\\ \\mathrm{m/s^2}$",
+                  "label_at": [
+                    1.0,
+                    -11.3
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            },
+            "caption": "acceleration"
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t (s)",
+                "min": 0,
+                "max": 6.2,
+                "ticks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              "y": {
+                "label": "v (m/s)",
+                "min": -52,
+                "max": 1,
+                "ticks": [
+                  -10,
+                  -20,
+                  -30,
+                  -40,
+                  -50
+                ]
+              },
+              "curves": [
+                {
+                  "id": "v",
+                  "fn": "-9.8*t",
+                  "from": 0,
+                  "to": 5
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            },
+            "caption": "velocity"
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t (s)",
+                "min": 0,
+                "max": 5.0,
+                "ticks": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "y": {
+                "label": "y (m)",
+                "min": -92,
+                "max": 2,
+                "ticks": [
+                  -20,
+                  -40,
+                  -60,
+                  -80
+                ]
+              },
+              "curves": [
+                {
+                  "id": "y",
+                  "fn": "-4.9*t^2",
+                  "from": 0,
+                  "to": 4.2
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            },
+            "caption": "distance"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-table-2-2",
+      "book_ref": "Table 2.2",
+      "origin": "textbook",
+      "title": "Galileo's law of odd numbers (Example 2.5)",
+      "caption": "Positions of a body falling from rest after equal intervals τ, in units of y₀ = −½gτ²: the distances in successive intervals are in the ratio 1 : 3 : 5 : 7 : 9 : 11.",
+      "section": "2.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "table",
+      "params": {
+        "columns": [
+          "t",
+          "y",
+          "y in terms of $y_0$\n$[= -(1/2) g\\tau^2]$",
+          "Distance traversed in\nsuccessive intervals",
+          "Ratio of\ndistances traversed"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "$\\tau$",
+            "$-(1/2) g\\tau^2$",
+            "$y_0$",
+            "$y_0$",
+            "1"
+          ],
+          [
+            "$2\\tau$",
+            "$-4(1/2) g\\tau^2$",
+            "$4 y_0$",
+            "$3 y_0$",
+            "3"
+          ],
+          [
+            "$3\\tau$",
+            "$-9(1/2) g\\tau^2$",
+            "$9 y_0$",
+            "$5 y_0$",
+            "5"
+          ],
+          [
+            "$4\\tau$",
+            "$-16(1/2) g\\tau^2$",
+            "$16 y_0$",
+            "$7 y_0$",
+            "7"
+          ],
+          [
+            "$5\\tau$",
+            "$-25(1/2) g\\tau^2$",
+            "$25 y_0$",
+            "$9 y_0$",
+            "9"
+          ],
+          [
+            "$6\\tau$",
+            "$-36(1/2) g\\tau^2$",
+            "$36 y_0$",
+            "$11 y_0$",
+            "11"
+          ]
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-8",
+      "book_ref": "Fig. 2.8",
+      "origin": "textbook",
+      "title": "Measuring the reaction time (Example 2.7)",
+      "caption": "A friend drops a ruler through the gap between your thumb and forefinger; it falls a distance d before you catch it. (The book shows a photograph; this is the same set-up as a diagram.)",
+      "section": "2.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "ruler_drop",
+      "params": {
+        "d": 21
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-9",
+      "book_ref": "Fig. 2.9",
+      "origin": "textbook",
+      "title": "Position-time graphs of two children A and B (Exercise 2.2)",
+      "caption": "x–t graphs of two children A and B returning from their school O to their homes P and Q.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "motion_plot",
+      "params": {
+        "x": {
+          "label": "t",
+          "min": 0,
+          "max": 10,
+          "ticks": []
+        },
+        "y": {
+          "label": "x",
+          "min": 0,
+          "max": 8.2,
+          "ticks": [
+            {
+              "at": 5.5,
+              "label": "P"
+            },
+            {
+              "at": 7,
+              "label": "Q"
+            }
+          ]
+        },
+        "curves": [
+          {
+            "id": "child-a",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                8.65,
+                5.5
+              ]
+            ],
+            "smooth": false,
+            "label": "A",
+            "label_at": [
+              2.9,
+              2.5
+            ]
+          },
+          {
+            "id": "child-b",
+            "points": [
+              [
+                3.65,
+                0
+              ],
+              [
+                6.35,
+                7
+              ]
+            ],
+            "smooth": false,
+            "color": "ink",
+            "label": "B",
+            "label_at": [
+              5.0,
+              1.9
+            ]
+          }
+        ],
+        "origin": "0"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-10",
+      "book_ref": "Fig. 2.10",
+      "origin": "textbook",
+      "title": "Which of these graphs cannot represent one-dimensional motion? (Exercise 2.12)",
+      "caption": "Four graphs (a) to (d): position, velocity, speed and total path length against time.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "panels": [
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t",
+                "min": -1.5,
+                "max": 1.5
+              },
+              "y": {
+                "label": "x",
+                "min": -1.5,
+                "max": 1.5
+              },
+              "curves": [
+                {
+                  "id": "x",
+                  "xy": [
+                    "1.35*(0.5736*cos(t)-0.8192*sin(t)*cos(t))/(1+sin(t)^2)",
+                    "1.35*(0.8192*cos(t)+0.5736*sin(t)*cos(t))/(1+sin(t)^2)"
+                  ],
+                  "arrows": [
+                    0.1,
+                    0.6
+                  ]
+                }
+              ],
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t",
+                "min": -1.5,
+                "max": 1.5
+              },
+              "y": {
+                "label": "v",
+                "min": -1.5,
+                "max": 1.5
+              },
+              "curves": [
+                {
+                  "id": "v",
+                  "xy": [
+                    "0.9*sin(t)",
+                    "0.9*cos(t)"
+                  ],
+                  "arrows": [
+                    0.1
+                  ]
+                }
+              ],
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t",
+                "min": -1.8,
+                "max": 2.0
+              },
+              "y": {
+                "label": "Speed",
+                "min": -1.2,
+                "max": 1.3
+              },
+              "curves": [
+                {
+                  "id": "speed",
+                  "fn": "0.72*sin(2.856*(t-0.25))",
+                  "from": -1.55,
+                  "to": 1.62
+                }
+              ],
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t",
+                "min": 0,
+                "max": 3.6
+              },
+              "y": {
+                "label": " ",
+                "min": 0,
+                "max": 1.45
+              },
+              "curves": [
+                {
+                  "id": "path",
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3.1,
+                      1.05
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "texts": [
+                {
+                  "at": [
+                    0.12,
+                    1.33
+                  ],
+                  "text": "Total path length"
+                }
+              ],
+              "compact": true
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-11",
+      "book_ref": "Fig. 2.11",
+      "origin": "textbook",
+      "title": "x-t plot of a particle (Exercise 2.13)",
+      "caption": "x–t plot of one-dimensional motion of a particle: x stays 0 for t < 0, then a curve rising like a parabola for t > 0.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "motion_plot",
+      "params": {
+        "x": {
+          "label": "t",
+          "min": -2,
+          "max": 2.8
+        },
+        "y": {
+          "label": "x",
+          "min": 0,
+          "max": 6.6
+        },
+        "curves": [
+          {
+            "id": "rest",
+            "fn": "0",
+            "from": -2,
+            "to": 0
+          },
+          {
+            "id": "moving",
+            "fn": "t^2",
+            "from": 0,
+            "to": 2.55
+          }
+        ],
+        "origin": "0"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-12",
+      "book_ref": "Fig. 2.12",
+      "origin": "textbook",
+      "title": "Suggest a physical situation for each graph (Exercise 2.15)",
+      "caption": "(a) An x–t graph rising to A and falling back past B, (b) a v–t graph of parallel falling lines that get shorter, (c) an a–t graph with a short, sharp pulse.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "panels": [
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t",
+                "min": -4.1,
+                "max": 4.7
+              },
+              "y": {
+                "label": "x",
+                "min": -2.2,
+                "max": 2.6
+              },
+              "curves": [
+                {
+                  "id": "x",
+                  "points": [
+                    [
+                      -3.9,
+                      0
+                    ],
+                    [
+                      -1,
+                      0
+                    ],
+                    [
+                      0,
+                      0.75
+                    ],
+                    [
+                      1.85,
+                      -0.37
+                    ],
+                    [
+                      4.2,
+                      -0.37
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "points": [
+                {
+                  "id": "a",
+                  "at": [
+                    0,
+                    0.75
+                  ],
+                  "label": "A",
+                  "dot": false,
+                  "pos": "nw"
+                }
+              ],
+              "texts": [
+                {
+                  "at": [
+                    0.25,
+                    -0.8
+                  ],
+                  "text": "B"
+                }
+              ],
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t",
+                "min": -1.2,
+                "max": 4.4
+              },
+              "y": {
+                "label": "v",
+                "min": -2.6,
+                "max": 2.3
+              },
+              "curves": [
+                {
+                  "id": "flight-1",
+                  "points": [
+                    [
+                      -0.85,
+                      1.95
+                    ],
+                    [
+                      0.998,
+                      -2.3
+                    ]
+                  ],
+                  "smooth": false
+                },
+                {
+                  "id": "flight-2",
+                  "points": [
+                    [
+                      1.048,
+                      1.564
+                    ],
+                    [
+                      2.408,
+                      -1.564
+                    ]
+                  ],
+                  "smooth": false
+                },
+                {
+                  "id": "flight-3",
+                  "points": [
+                    [
+                      2.458,
+                      1.064
+                    ],
+                    [
+                      3.383,
+                      -1.064
+                    ]
+                  ],
+                  "smooth": false
+                },
+                {
+                  "id": "flight-4",
+                  "points": [
+                    [
+                      3.433,
+                      0.723
+                    ],
+                    [
+                      4.061,
+                      -0.723
+                    ]
+                  ],
+                  "smooth": false
+                },
+                {
+                  "id": "flight-5",
+                  "points": [
+                    [
+                      4.111,
+                      0.492
+                    ],
+                    [
+                      4.2,
+                      0.288
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t",
+                "min": -0.75,
+                "max": 3.1
+              },
+              "y": {
+                "label": "a",
+                "min": -1.45,
+                "max": 1.75
+              },
+              "curves": [
+                {
+                  "id": "a",
+                  "fn": "1.6*exp(-((t-1.26)/0.12)^2)",
+                  "from": -0.75,
+                  "to": 2.8
+                }
+              ],
+              "compact": true
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-13",
+      "book_ref": "Fig. 2.13",
+      "origin": "textbook",
+      "title": "x-t plot of a particle in simple harmonic motion (Exercise 2.16)",
+      "caption": "x–t plot of a particle executing one-dimensional simple harmonic motion.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "motion_plot",
+      "params": {
+        "x": {
+          "label": "t",
+          "min": -2.5,
+          "max": 4.4,
+          "ticks": [
+            -2,
+            -1,
+            1,
+            2,
+            3
+          ]
+        },
+        "y": {
+          "label": "x",
+          "min": -1.6,
+          "max": 1.6
+        },
+        "curves": [
+          {
+            "id": "x",
+            "fn": "-sin(pi*t)",
+            "from": -2.25,
+            "to": 4
+          }
+        ],
+        "origin": "0"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-14",
+      "book_ref": "Fig. 2.14",
+      "origin": "textbook",
+      "title": "x-t plot with three equal intervals (Exercise 2.17)",
+      "caption": "x–t plot of a particle in one-dimensional motion; three equal intervals of time, 1, 2 and 3, are shaded.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "motion_plot",
+      "params": {
+        "x": {
+          "label": "t",
+          "min": 0,
+          "max": 4.4
+        },
+        "y": {
+          "label": "x",
+          "min": -2.8,
+          "max": 2.7
+        },
+        "curves": [
+          {
+            "id": "x",
+            "points": [
+              [
+                0,
+                0.88
+              ],
+              [
+                0.5,
+                1.15
+              ],
+              [
+                1,
+                1.5
+              ],
+              [
+                1.5,
+                1.85
+              ],
+              [
+                1.95,
+                2.22
+              ],
+              [
+                2.12,
+                1.95
+              ],
+              [
+                2.3,
+                1.0
+              ],
+              [
+                2.47,
+                0
+              ],
+              [
+                2.7,
+                -1.3
+              ],
+              [
+                2.95,
+                -2.1
+              ],
+              [
+                3.15,
+                -2.3
+              ],
+              [
+                3.4,
+                -2.0
+              ],
+              [
+                3.9,
+                -1.0
+              ]
+            ]
+          }
+        ],
+        "areas": [
+          {
+            "id": "interval-1",
+            "curve": "x",
+            "from": 0.85,
+            "to": 1.12,
+            "edges": true
+          },
+          {
+            "id": "interval-2",
+            "curve": "x",
+            "from": 1.88,
+            "to": 2.15,
+            "edges": true
+          },
+          {
+            "id": "interval-3",
+            "curve": "x",
+            "from": 2.85,
+            "to": 3.12,
+            "edges": true
+          }
+        ],
+        "texts": [
+          {
+            "at": [
+              0.98,
+              -0.5
+            ],
+            "text": "1",
+            "anchor": "middle"
+          },
+          {
+            "at": [
+              2.0,
+              -0.5
+            ],
+            "text": "2",
+            "anchor": "middle"
+          },
+          {
+            "at": [
+              2.98,
+              0.22
+            ],
+            "text": "3",
+            "anchor": "middle"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-02-fig-2-15",
+      "book_ref": "Fig. 2.15",
+      "origin": "textbook",
+      "title": "Speed-time graph with three equal intervals (Exercise 2.18)",
+      "caption": "Speed-time graph of a particle moving in a constant direction; three equal intervals of time are shaded and points A, B, C and D are marked.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "motion_plot",
+      "params": {
+        "x": {
+          "label": "t",
+          "min": 0,
+          "max": 3.6,
+          "ticks": [
+            1,
+            2,
+            3
+          ]
+        },
+        "y": {
+          "label": "Speed",
+          "min": 0,
+          "max": 2.3
+        },
+        "curves": [
+          {
+            "id": "speed",
+            "points": [
+              [
+                0,
+                0.5
+              ],
+              [
+                0.5,
+                0.53
+              ],
+              [
+                1,
+                0.68
+              ],
+              [
+                1.35,
+                0.95
+              ],
+              [
+                1.55,
+                1.45
+              ],
+              [
+                1.72,
+                1.65
+              ],
+              [
+                1.9,
+                1.45
+              ],
+              [
+                2.1,
+                0.95
+              ],
+              [
+                2.35,
+                0.68
+              ],
+              [
+                2.55,
+                0.85
+              ],
+              [
+                2.8,
+                1.55
+              ],
+              [
+                3.0,
+                1.98
+              ],
+              [
+                3.15,
+                1.85
+              ],
+              [
+                3.25,
+                1.55
+              ]
+            ]
+          }
+        ],
+        "areas": [
+          {
+            "id": "interval-1",
+            "curve": "speed",
+            "from": 0.94,
+            "to": 1.06,
+            "edges": true
+          },
+          {
+            "id": "interval-2",
+            "curve": "speed",
+            "from": 1.94,
+            "to": 2.06,
+            "edges": true
+          },
+          {
+            "id": "interval-3",
+            "curve": "speed",
+            "from": 2.94,
+            "to": 3.06,
+            "edges": true
+          }
+        ],
+        "points": [
+          {
+            "id": "a",
+            "at": [
+              0,
+              0.5
+            ],
+            "label": "A",
+            "dot": false,
+            "pos": "ne"
+          },
+          {
+            "id": "b",
+            "at": [
+              1.72,
+              1.65
+            ],
+            "label": "B",
+            "dot": false,
+            "pos": "n"
+          },
+          {
+            "id": "c",
+            "at": [
+              2.35,
+              0.68
+            ],
+            "label": "C",
+            "dot": false,
+            "pos": "se"
+          },
+          {
+            "id": "d",
+            "at": [
+              3.0,
+              1.98
+            ],
+            "label": "D",
+            "dot": false,
+            "pos": "n"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
       "id": "notes-f4639796-fig-def-motion-1",
       "origin": "notes",
       "title": "Motion: position changes from A to B with time on a straight path.",
@@ -115,61 +1672,28 @@
       "tool": "fig-vt-shapes",
       "params": {},
       "used_in": [
-        "2.1",
-        "2.3"
+        "2.1"
       ],
       "status": "checked"
     },
     {
       "id": "notes-f4639796-fig-iv-tangent",
       "origin": "notes",
-      "title": "x–t curve for the car with tangent at t = 4 s; its slope is the instantaneous velocity.",
-      "caption": "x–t curve for the car with tangent at t = 4 s; its slope is the instantaneous velocity.",
+      "title": "Fig",
+      "caption": "Fig. 2.1: on $x = 0.08t^3$ the chords $P_1P_2$ (3 s to 5 s) and $Q_1Q_2$ (3.5 s to 4.5 s) tilt into the tangent $T_1T_2$ at P. Slide $\\Delta t$ and watch the average velocity reach 3.84 m/s.",
       "section": "2.2",
-      "tool": "graph",
+      "tool": "xt_tangent",
       "params": {
-        "x": {
-          "label": "t (s)",
-          "min": 0,
-          "max": 6
-        },
-        "y": {
-          "label": "x (m)",
-          "min": 0,
-          "max": 16
-        },
-        "items": [
-          {
-            "id": "xt",
-            "type": "curve",
-            "fn": "0.08*x^3",
-            "color": "v",
-            "label": "$x = 0.08 t^3$"
-          },
-          {
-            "id": "tan",
-            "type": "line",
-            "from": [
-              2.7,
-              0.13
-            ],
-            "to": [
-              5.3,
-              10.11
-            ],
-            "color": "a",
-            "label": "tangent at P"
-          },
-          {
-            "id": "P",
-            "type": "point",
-            "at": [
-              4,
-              5.12
-            ],
-            "label": "P t = 4 s"
-          }
-        ]
+        "k": 0.08,
+        "n": 3,
+        "t0": 4,
+        "dts": [
+          2,
+          1
+        ],
+        "t_min": 2,
+        "t_max": 6,
+        "x_max": 20
       },
       "used_in": [
         "2.2"
@@ -179,15 +1703,96 @@
     {
       "id": "notes-f4639796-fig-xt-curves",
       "origin": "notes",
-      "title": "x–t shapes: curving up (speeding), straight (uniform), curving down (slowing).",
-      "caption": "x–t shapes: curving up (speeding), straight (uniform), curving down (slowing).",
+      "title": "Fig",
+      "caption": "Fig. 2.2: x–t graphs for (a) positive, (b) negative and (c) zero acceleration.",
       "section": "2.2",
-      "tool": "fig-xt-curves",
-      "params": {},
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "panels": [
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t →",
+                "min": 0,
+                "max": 4
+              },
+              "y": {
+                "label": "x",
+                "min": 0,
+                "max": 4
+              },
+              "curves": [
+                {
+                  "id": "curve",
+                  "fn": "1.1+0.45*(t-2)^2",
+                  "from": 0.8,
+                  "to": 3.3
+                }
+              ],
+              "origin": "0",
+              "title": "Positive a",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t →",
+                "min": 0,
+                "max": 4
+              },
+              "y": {
+                "label": "x",
+                "min": 0,
+                "max": 4
+              },
+              "curves": [
+                {
+                  "id": "curve",
+                  "fn": "2.6-0.45*(t-2)^2",
+                  "from": 0.8,
+                  "to": 3.3
+                }
+              ],
+              "origin": "0",
+              "title": "Negative a",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t →",
+                "min": 0,
+                "max": 4
+              },
+              "y": {
+                "label": "x",
+                "min": 0,
+                "max": 4
+              },
+              "curves": [
+                {
+                  "id": "curve",
+                  "fn": "0.5+0.9*t",
+                  "from": 0.6,
+                  "to": 3.5
+                }
+              ],
+              "origin": "0",
+              "title": "a = 0",
+              "compact": true
+            }
+          }
+        ]
+      },
       "used_in": [
         "2.2",
-        "2.3",
-        "2.4"
+        "2.3"
       ],
       "status": "checked"
     },
@@ -218,6 +1823,333 @@
       "status": "checked"
     },
     {
+      "id": "notes-f4639796-fig-vt-shapes",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 2.3: with constant acceleration every v–t graph is a straight line. (a) moving forward, speeding up; (b) moving forward, slowing down; (c) moving backward, speeding up; (d) slowing down, turning back at $t_1$.",
+      "section": "2.3",
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "panels": [
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 4,
+                    "label": "t"
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": 0,
+                "max": 4.6,
+                "ticks": [
+                  {
+                    "at": 1.2,
+                    "label": "v_0"
+                  },
+                  {
+                    "at": 3.9,
+                    "label": "v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      1.2
+                    ],
+                    [
+                      4,
+                      3.9
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    3.9
+                  ],
+                  "to": [
+                    4,
+                    3.9
+                  ]
+                },
+                {
+                  "from": [
+                    4,
+                    3.9
+                  ],
+                  "to": [
+                    4,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 4,
+                    "label": "t"
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": 0,
+                "max": 4.6,
+                "ticks": [
+                  {
+                    "at": 3.9,
+                    "label": "v_0"
+                  },
+                  {
+                    "at": 1.3,
+                    "label": "v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      3.9
+                    ],
+                    [
+                      4,
+                      1.3
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    1.3
+                  ],
+                  "to": [
+                    4,
+                    1.3
+                  ]
+                },
+                {
+                  "from": [
+                    4,
+                    1.3
+                  ],
+                  "to": [
+                    4,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 4,
+                    "label": "t",
+                    "above": true
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": -4.6,
+                "max": 0.6,
+                "ticks": [
+                  {
+                    "at": -1.2,
+                    "label": "−v_0"
+                  },
+                  {
+                    "at": -3.9,
+                    "label": "−v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      -1.2
+                    ],
+                    [
+                      4,
+                      -3.9
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    -3.9
+                  ],
+                  "to": [
+                    4,
+                    -3.9
+                  ]
+                },
+                {
+                  "from": [
+                    4,
+                    -3.9
+                  ],
+                  "to": [
+                    4,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": " ",
+                "min": 0,
+                "max": 4.8,
+                "ticks": [
+                  {
+                    "at": 2.766,
+                    "label": "t_1"
+                  },
+                  {
+                    "at": 4.2,
+                    "label": "t_2",
+                    "above": true
+                  }
+                ]
+              },
+              "y": {
+                "label": " ",
+                "min": -2.4,
+                "max": 3.2,
+                "ticks": [
+                  {
+                    "at": 2.7,
+                    "label": "v_0"
+                  },
+                  {
+                    "at": -1.4,
+                    "label": "−v"
+                  }
+                ]
+              },
+              "curves": [
+                {
+                  "id": "line",
+                  "points": [
+                    [
+                      0,
+                      2.7
+                    ],
+                    [
+                      4.2,
+                      -1.4
+                    ]
+                  ],
+                  "smooth": false
+                }
+              ],
+              "guides": [
+                {
+                  "from": [
+                    0,
+                    -1.4
+                  ],
+                  "to": [
+                    4.2,
+                    -1.4
+                  ]
+                },
+                {
+                  "from": [
+                    4.2,
+                    -1.4
+                  ],
+                  "to": [
+                    4.2,
+                    0
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            }
+          }
+        ]
+      },
+      "used_in": [
+        "2.3"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "notes-f4639796-fig-area-ut",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 2.4: for constant velocity $u$ the area under the v–t line is the rectangle $uT$, which is the displacement in time $T$.",
+      "section": "2.3",
+      "tool": "vt_area",
+      "params": {
+        "v0": 3,
+        "a": 0,
+        "t": 4,
+        "v_label": "u",
+        "t_label": "T",
+        "letters": false
+      },
+      "used_in": [
+        "2.3"
+      ],
+      "status": "checked"
+    },
+    {
       "id": "notes-f4639796-fig-area",
       "origin": "notes",
       "title": "v = 6 − 2t: green area above axis positive, red below negative.",
@@ -226,52 +2158,243 @@
       "tool": "fig-area",
       "params": {},
       "used_in": [
-        "2.3",
-        "2.4"
+        "2.3"
       ],
       "status": "checked"
     },
     {
       "id": "notes-f4639796-fig-vt-graph",
       "origin": "notes",
-      "title": "Area under $v$–$t$ line: rectangle $v_0t$ plus triangle $\\frac{1}{2}at^2$",
-      "caption": "Area under $v$–$t$ line: rectangle $v_0t$ plus triangle $\\frac{1}{2}at^2$",
+      "title": "Fig",
+      "caption": "Fig. 2.5: area under the v–t line = rectangle OACD ($v_0t$) + triangle ABC ($\\frac{1}{2}at^2$). Change $v_0$, $a$ and $t$.",
       "section": "2.4",
-      "tool": "graph",
+      "tool": "vt_area",
       "params": {
-        "x": {
-          "label": "t",
-          "min": 0,
-          "max": 5
-        },
-        "y": {
-          "label": "v",
-          "min": 0,
-          "max": 12
-        },
-        "items": [
+        "v0": 3,
+        "a": 0.5,
+        "t": 4
+      },
+      "used_in": [
+        "2.4"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "notes-f4639796-fig-free-fall",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 2.7: free fall from rest, upward positive: (a) $a = -9.8\\ \\mathrm{m/s^2}$ stays flat, (b) $v = -9.8t$ is a straight line, (c) $y = -4.9t^2$ is a parabola curving down.",
+      "section": "2.4",
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "panels": [
           {
-            "id": "line",
-            "type": "line",
-            "from": [
-              0,
-              4
-            ],
-            "to": [
-              4,
-              10
-            ],
-            "color": "v",
-            "label": "$v = v_0 + at$"
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t (s)",
+                "min": 0,
+                "max": 3.1,
+                "ticks": [
+                  1,
+                  2
+                ]
+              },
+              "y": {
+                "label": "$a\\ (\\mathrm{m/s^2})$",
+                "min": -12,
+                "max": 0.3,
+                "ticks": [
+                  -5,
+                  -10
+                ]
+              },
+              "curves": [
+                {
+                  "id": "a",
+                  "fn": "-9.8",
+                  "from": 0,
+                  "to": 2.7,
+                  "label": "$-9.8\\ \\mathrm{m/s^2}$",
+                  "label_at": [
+                    1.0,
+                    -11.3
+                  ]
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            },
+            "caption": "acceleration"
           },
           {
-            "id": "rect",
-            "type": "area",
-            "fn": "4",
-            "from": 0,
-            "to": 4,
-            "color": "pos"
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t (s)",
+                "min": 0,
+                "max": 6.2,
+                "ticks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              "y": {
+                "label": "v (m/s)",
+                "min": -52,
+                "max": 1,
+                "ticks": [
+                  -10,
+                  -20,
+                  -30,
+                  -40,
+                  -50
+                ]
+              },
+              "curves": [
+                {
+                  "id": "v",
+                  "fn": "-9.8*t",
+                  "from": 0,
+                  "to": 5
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            },
+            "caption": "velocity"
+          },
+          {
+            "tool": "motion_plot",
+            "params": {
+              "x": {
+                "label": "t (s)",
+                "min": 0,
+                "max": 5.0,
+                "ticks": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "y": {
+                "label": "y (m)",
+                "min": -92,
+                "max": 2,
+                "ticks": [
+                  -20,
+                  -40,
+                  -60,
+                  -80
+                ]
+              },
+              "curves": [
+                {
+                  "id": "y",
+                  "fn": "-4.9*t^2",
+                  "from": 0,
+                  "to": 4.2
+                }
+              ],
+              "origin": "0",
+              "compact": true
+            },
+            "caption": "distance"
           }
+        ]
+      },
+      "used_in": [
+        "2.4"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "notes-f4639796-fig-throw",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 2.6: thrown up at 20 m/s from A, the top of a 25 m building, the ball rises to B and falls to C. y is measured up from the ground, so $a = -10\\ \\mathrm{m/s^2}$. Try other speeds and heights.",
+      "section": "2.4",
+      "tool": "vertical_throw",
+      "params": {
+        "h0": 25,
+        "v0": 20,
+        "g": 10
+      },
+      "used_in": [
+        "2.4"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "notes-f4639796-fig-galileo",
+      "origin": "notes",
+      "title": "Table 2.2: positions after $\\tau, 2\\tau, 3\\tau, \\ldots$ go as 1, 4, 9, … times $y_0$; the ",
+      "caption": "Table 2.2: positions after $\\tau, 2\\tau, 3\\tau, \\ldots$ go as 1, 4, 9, … times $y_0$; the distances in successive intervals go as 1 : 3 : 5 : 7 : 9 : 11.",
+      "section": "2.4",
+      "tool": "table",
+      "params": {
+        "columns": [
+          "t",
+          "y",
+          "y in terms of $y_0$\n$[= -(1/2) g\\tau^2]$",
+          "Distance traversed in\nsuccessive intervals",
+          "Ratio of\ndistances traversed"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "$\\tau$",
+            "$-(1/2) g\\tau^2$",
+            "$y_0$",
+            "$y_0$",
+            "1"
+          ],
+          [
+            "$2\\tau$",
+            "$-4(1/2) g\\tau^2$",
+            "$4 y_0$",
+            "$3 y_0$",
+            "3"
+          ],
+          [
+            "$3\\tau$",
+            "$-9(1/2) g\\tau^2$",
+            "$9 y_0$",
+            "$5 y_0$",
+            "5"
+          ],
+          [
+            "$4\\tau$",
+            "$-16(1/2) g\\tau^2$",
+            "$16 y_0$",
+            "$7 y_0$",
+            "7"
+          ],
+          [
+            "$5\\tau$",
+            "$-25(1/2) g\\tau^2$",
+            "$25 y_0$",
+            "$9 y_0$",
+            "9"
+          ],
+          [
+            "$6\\tau$",
+            "$-36(1/2) g\\tau^2$",
+            "$36 y_0$",
+            "$11 y_0$",
+            "11"
+          ]
         ]
       },
       "used_in": [
@@ -317,32 +2440,12 @@
     {
       "id": "notes-f4639796-fig-ruler-drop",
       "origin": "notes",
-      "title": "Ruler drop distance measures reaction time",
-      "caption": "Ruler drop distance measures reaction time",
+      "title": "Fig",
+      "caption": "Fig. 2.8: the ruler falls a distance $d$ from rest before you catch it, so $d = \\frac{1}{2}gt_r^2$. Slide $d$ to see the reaction time.",
       "section": "2.4",
-      "tool": "line_motion",
+      "tool": "ruler_drop",
       "params": {
-        "points": [
-          {
-            "label": "T",
-            "x": 21,
-            "note": "caught"
-          },
-          {
-            "label": "B",
-            "x": 0,
-            "note": "released"
-          }
-        ],
-        "moves": [
-          {
-            "from": 21,
-            "to": 0,
-            "label": "d = 21 cm fall",
-            "color": "v"
-          }
-        ],
-        "unit": "cm"
+        "d": 21
       },
       "used_in": [
         "2.4"
@@ -354,5 +2457,6 @@
   "chapter_number": 2,
   "class": "Class 11",
   "subject": "Physics",
-  "unit": null
+  "unit": null,
+  "book": "NCERT Physics, Class 11 (Part I)"
 }

@@ -14,6 +14,10 @@
        spring_energy (5.8), collision_2d (5.10), potential_curve (5.11, 5.12),
        carry_vs_pull (5.13), ball_rows (5.14), pendulum (5.15),
        collision_1d, energy_bars, incline_energy, lift_power
+
+     Class 11, Motion in a Straight Line:
+       xt_tangent (Fig 2.1), motion_plot (2.2, 2.3, 2.7, 2.9–2.15),
+       vt_area (2.4, 2.5), vertical_throw (2.6), ruler_drop (2.8)
    ========================================================================== */
 (function (root) {
     'use strict';
@@ -104,13 +108,15 @@
         let body = `<g style="stroke:var(--ink)" stroke-width="2"><line x1="${num(ay, 1)}" y1="${B + 6}" x2="${num(ay, 1)}" y2="${T - 14}" marker-end="url(#${o.id}-ink)"/>
             <line x1="${L - 6}" y1="${num(ax, 1)}" x2="${Rr + 18}" y2="${num(ax, 1)}" marker-end="url(#${o.id}-ink)"/></g>`;
         body += tx(Rr + 18, ax + 26, o.xLabel || 'x', { anchor: 'end', size: 21 }) + tx(ay - 10, T - 2, o.yLabel || 'y', { anchor: 'end', size: 21 });
+        // numbers are grey; a symbol ({at, label}) is ink and a little larger; {above: true} puts a time label above the axis
+        const look = t => (typeof t === 'object' && !/^[−\d.\s-]+$/.test(String(t.label)) ? { size: 20 } : { size: 18, color: 'pencil' });
         (o.xTicks || []).forEach(t => {
-            const v = typeof t === 'object' ? t.at : t, s = typeof t === 'object' ? t.label : fmt(t);
-            body += ln(X(v), ax, X(v), ax + 6, 'ink', 1.4) + tx(X(v), ax + 24, s, { anchor: 'middle', size: 18, color: 'pencil' });
+            const v = typeof t === 'object' ? t.at : t, s = typeof t === 'object' ? t.label : fmt(t), up = typeof t === 'object' && t.above;
+            body += ln(X(v), ax, X(v), ax + 6, 'ink', 1.4) + tx(X(v), up ? ax - 10 : ax + 24, s, Object.assign({ anchor: 'middle' }, look(t)));
         });
         (o.yTicks || []).forEach(t => {
             const v = typeof t === 'object' ? t.at : t, s = typeof t === 'object' ? t.label : fmt(t);
-            body += ln(ay - 6, Y(v), ay, Y(v), 'ink', 1.4) + tx(ay - 10, Y(v) + 6, s, { anchor: 'end', size: 18, color: 'pencil' });
+            body += ln(ay - 6, Y(v), ay, Y(v), 'ink', 1.4) + tx(ay - 10, Y(v) + 6, s, Object.assign({ anchor: 'end' }, look(t)));
         });
         return { X, Y, ax, ay, body };
     }
@@ -1138,6 +1144,378 @@
             body += part(id, 'weight', `${arr(id, 260, 230, 260, 284, 'ink', 2.4)}${tx(252, 278, 'mg', { anchor: 'end' })}`);
             if (p.f) body += part(id, 'friction', `${arr(id, 305, 230, 305, 270, 'amber', 2.2)}${tx(313, 266, given(p, 'f', p.f, 'N'), { color: 'amber', size: 18 })}`);
             return figure(id, 560, 300, body, label, key([['motor', 'motor'], ['cable', 'cable pulling up with force F'], ['cabin', 'lift with its load'], ['weight', 'weight mg'], ['friction', 'friction f'], ['velocity', 'velocity v (constant)']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 2.6  ball thrown vertically up from the top of a building (Example 2.3)
+       ====================================================================== */
+    function throwMotion(p) {
+        const g = p.g || G, h0 = p.h0, v0 = p.v0;
+        const rise = v0 > 0 ? v0 * v0 / (2 * g) : 0;
+        const tUp = v0 > 0 ? v0 / g : 0, tAll = (v0 + Math.sqrt(v0 * v0 + 2 * g * h0)) / g;
+        return { g, rise, top: h0 + rise, tUp, tDown: tAll - tUp, tAll, vGround: Math.sqrt(v0 * v0 + 2 * g * h0) };
+    }
+    reg('vertical_throw', {
+        title: 'Ball thrown vertically up (or down) from the top of a building',
+        use_when: 'Motion under gravity along a vertical line: how high the ball rises, time to the top, time to reach the ground, speed at the ground; choosing the y-axis (origin at the ground, up positive, a = −g).',
+        params: {
+            h0: { type: 'number', required: true, min: 0, desc: 'height of the launch point A above the ground, m (0 = thrown from the ground)' },
+            v0: { type: 'number', required: true, desc: 'launch velocity, m/s (+ up, − thrown down, 0 dropped)' },
+            g: { type: 'number', min: 0.1, desc: 'default 9.8 (the book uses 10 in Example 2.3)' },
+            show_v0: { type: 'boolean', desc: 'draw the launch velocity arrow at A (default false: the textbook figure gives v₀ in the text)' },
+            hints: { type: 'boolean', desc: 'false: the top point B is not drawn to scale, so the figure does not show how high the ball rises (for questions)' },
+            values: VALUES
+        },
+        parts: 'building, height, point-a, point-b, point-c, path-up, path-down, rise, y-axis, accel, v0',
+        example: { h0: 25, v0: 20, g: 10 },
+        controls: [{ param: 'v0', label: 'v₀ (up +)', min: -20, max: 40, step: 1, unit: 'm/s' }, { param: 'h0', label: 'building', min: 0, max: 100, step: 5, unit: 'm' }],
+        readout(p) {
+            const s = throwMotion(p), rows = [];
+            if (p.v0 > 0) rows.push(['rise above A: y − y₀ = v₀²/2g', fmt(s.rise, 'm')], ['highest point B above the ground', fmt(s.top, 'm')], ['time A → B: t₁ = v₀/g', fmt(s.tUp, 's')]);
+            if (p.h0 > 0 || p.v0 > 0) rows.push([p.v0 > 0 ? 'time B → C: t₂ = √(2 × height of B / g)' : 'time A → C', fmt(s.tDown, 's')],
+                ['total time (0 = y₀ + v₀t − ½gt²)', fmt(s.tAll, 's'), 'good'], ['speed at the ground √(v₀² + 2gy₀)', fmt(s.vGround, 'm/s')]);
+            return rows;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = throwMotion(p), g = s.g, h0 = p.h0, up = p.v0 > 0;
+            // without hints B sits at a fixed height above A, so its position gives nothing away
+            const riseV = !up ? 0 : p.hints === false ? Math.max(h0, 1) * 0.65 : s.rise;
+            const gy = 330, topY = 46, scale = (gy - topY) / Math.max(h0 + riseV, 1e-6);
+            const Y = y => gy - y * scale, yA = Y(h0), yB = Y(h0 + riseV);
+            const bx = 120, bw = 40, ux = bx + bw + 6, dx = ux + 26, mx = (ux + dx) / 2, x1 = dx + 105, x2 = dx + 175, x3 = x2 + 42;
+            const dot = (x, y) => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="4" style="fill:var(--ink)"/>`;
+            const tick = (x, y, w = 14) => ln(x - w, y, x + w, y, 'ink', 1.3);
+            let body = ground(40, x2 + 30, gy);
+            if (h0 > 0) {
+                body += part(id, 'building', box(bx, yA, bw, gy - yA));
+                body += part(id, 'height', `${dim(id, 96, yA, 96, gy)}${tick(96, yA)}${tx(88, (yA + gy) / 2 + 7, p.values === false ? 'y_0' : fmt(h0, 'm'), { anchor: 'end' })}`);
+            }
+            body += part(id, 'point-a', `${dot(ux, yA)}${dot(dx, yA)}${tx(mx, yA + 7, 'A', { anchor: 'middle', size: 21, weight: 700 })}`);
+            if (up) {
+                body += part(id, 'point-b', `${dot(ux, yB)}${dot(dx, yB)}${tx(mx, yB + 7, 'B', { anchor: 'middle', size: 21, weight: 700 })}`);
+                const ym = yA - Math.min(48, (yA - yB) / 2);
+                body += part(id, 'path-up', `${ln(ux, yA - 6, ux, yB + 6, 'ink', 1.6, '6 5')}${arr(id, ux, ym + 9, ux, ym - 9, 'ink', 1.8)}`);
+                body += part(id, 'rise', `${dim(id, x1, yB, x1, yA)}${tick(x1, yB)}${tick(x1, yA)}${tx(x1 - 8, (yA + yB) / 2 + 7, '(y − y_0)', { anchor: 'end' })}`);
+            }
+            const yTop = up ? yB : yA, down = [yTop + Math.min(60, (gy - yTop) * 0.2), yTop + (gy - yTop) * 0.62];
+            body += part(id, 'path-down', `${ln(dx, yTop + 6, dx, gy, 'ink', 1.6, '6 5')}${down.map(y => arr(id, dx, y - 9, dx, y + 9, 'ink', 1.8)).join('')}`);
+            body += part(id, 'point-c', tx(mx, gy + 32, 'C', { anchor: 'middle', size: 21, weight: 700 }));
+            body += part(id, 'y-axis', `${dim(id, x2, yTop, x2, gy)}${tick(x2, yTop)}${tx(x2 - 10, (yTop + gy) / 2 + 7, 'y', { anchor: 'end', size: 22, weight: 700 })}${tx(x2, gy + 32, '0', { anchor: 'middle', color: 'pencil' })}`);
+            const ay = topY + (gy - topY) * 0.42;
+            body += part(id, 'accel', `${arr(id, x3, ay, x3, ay + 80, 'a', 2.4)}${tx(x3 + 10, ay + 22, p.values === false ? 'a = −g' : `a = −${fmt(g)} m/s²`, { color: 'a' })}`);
+            if (p.show_v0 && p.v0) {
+                // thrown up: arrow left of the upward path; thrown down: right of the downward path, clear of the building
+                const upw = p.v0 > 0, vx = upw ? ux - 26 : dx + 18, len = clamp(Math.abs(p.v0) * 2.4, 40, 70), sgn = upw ? -1 : 1;
+                body += part(id, 'v0', `${arr(id, vx, yA + sgn * 8, vx, yA + sgn * (8 + len), 'v', 2.4)}${tx(upw ? vx - 8 : vx + 8, yA + sgn * (8 + len / 2) + 6, given(p, 'v_0', Math.abs(p.v0), 'm/s'), { anchor: upw ? 'end' : 'start', color: 'v', size: 19 })}`);
+            }
+            return figure(id, 560, 380, body, label, key([['building', 'building'], ['height', 'height of the launch point'], ['point-a', 'A: launch point'], ['point-b', 'B: highest point, v = 0'],
+                ['point-c', 'C: ball reaches the ground'], ['path-up', 'upward motion A → B'], ['path-down', 'downward motion B → C'], ['rise', 'rise above A, (y − y₀)'],
+                ['y-axis', 'y measured up from the ground (origin 0)'], ['accel', 'acceleration a = −g'], ['v0', 'launch velocity v₀']]));
+        }
+    });
+
+    /* ======================================================================
+       Motion graphs (Figs 2.2, 2.3, 2.7, 2.9–2.15): x–t, v–t, a–t, speed–t
+       ====================================================================== */
+    // a smooth curve through points (uniform Catmull–Rom), sampled densely
+    function smoothPts(pts, n = 12) {
+        if (pts.length < 3) return pts.slice();
+        const out = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+            for (let k = 0; k < n; k++) {
+                const t = k / n, t2 = t * t, t3 = t2 * t;
+                out.push([0, 1].map(j => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t3)));
+            }
+        }
+        out.push(pts[pts.length - 1]);
+        return out;
+    }
+    // data-space samples of a curve: fn of t, xy [x(s), y(s)] for s in [from, to], or points (smoothed unless smooth: false)
+    function curveSamples(c, xr) {
+        if (c.fn != null) {
+            const f = compileFn(String(c.fn)), a = c.from != null ? c.from : xr[0], b = c.to != null ? c.to : xr[1], out = [];
+            for (let k = 0; k <= 240; k++) { const x = a + (b - a) * k / 240; out.push([x, f(x)]); }
+            return out;
+        }
+        if (c.xy) {
+            const fx = compileFn(String(c.xy[0])), fy = compileFn(String(c.xy[1])), a = c.from != null ? c.from : 0, b = c.to != null ? c.to : 2 * Math.PI, out = [];
+            for (let k = 0; k <= 360; k++) { const s = a + (b - a) * k / 360; out.push([fx(s), fy(s)]); }
+            return out;
+        }
+        const pts = (c.points || []).map(q => [+q[0], +q[1]]);
+        return c.smooth === false ? pts : smoothPts(pts);
+    }
+    // y on a sampled curve at t (the first crossing, reading left to right)
+    function yAt(s, x) {
+        for (let i = 0; i < s.length - 1; i++) {
+            const [x0, y0] = s[i], [x1, y1] = s[i + 1];
+            if ((x - x0) * (x - x1) <= 0 && x1 !== x0) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+        }
+        return null;
+    }
+    // a small arrowhead on a screen polyline at a fraction of its length, pointing along it
+    function arrowOn(pts, f, c) {
+        const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), total = seg.reduce((a, b) => a + b, 0);
+        let want = clamp(f, 0, 1) * total, i = 0;
+        while (i < seg.length - 1 && want > seg[i]) { want -= seg[i]; i++; }
+        const a = pts[i], b = pts[i + 1], L = seg[i] || 1, ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, r = want / L;
+        const x = a[0] + (b[0] - a[0]) * r, y = a[1] + (b[1] - a[1]) * r;
+        return `<path d="M${num(x + ux * 6, 1)},${num(y + uy * 6, 1)} L${num(x - ux * 5 - uy * 5, 1)},${num(y - uy * 5 + ux * 5, 1)} L${num(x - ux * 5 + uy * 5, 1)},${num(y - uy * 5 - ux * 5, 1)} Z" style="fill:${cvar(c)}"/>`;
+    }
+    const LABEL_AT = { n: [0, -12, 'middle'], ne: [8, -8, 'start'], e: [10, 7, 'start'], se: [8, 22, 'start'], s: [0, 26, 'middle'], sw: [-8, 22, 'end'], w: [-10, 7, 'end'], nw: [-8, -8, 'end'] };
+    const AREA_FILL = c => (!c || c === 'gray' ? 'var(--fig-cliff, rgba(150,150,160,.35))' : cvar(c));
+    reg('motion_plot', {
+        title: 'Motion graph: x–t, v–t, a–t or speed–time, sketched or to scale',
+        use_when: 'Any graph of motion along a line: position, velocity, speed or acceleration against time; slopes, areas under v–t, equal intervals to compare, graphs that cannot happen. Curves from a formula in t, through points (smoothed) or parametric.',
+        params: {
+            x: { type: 'object', required: true, desc: '{label, min, max, ticks: [number | {at, label}]} (the time axis)' },
+            y: { type: 'object', required: true, desc: '{label, min, max, ticks}' },
+            curves: { type: 'array', desc: '{id, fn (formula in t) | points [[t, y], …] | xy [x(s), y(s)] (parametric, s from…to), from, to, smooth (default true), color (v|a|ink|amber|green), dashed, width, arrows [fractions of its length], label, label_at [t, y]}' },
+            areas: { type: 'array', desc: 'shaded down to the time axis: {id, curve (an id) | fn, from, to, color (gray|v|a|amber|green), edges (dashed sides)}, or a polygon {id, poly [[t, y], …], color}' },
+            guides: { type: 'array', desc: 'dashed lines {from [t, y], to [t, y]}' },
+            points: { type: 'array', desc: '{id, at [t, y], label, dot (default true), pos n|ne|e|se|s|sw|w|nw}' },
+            dims: { type: 'array', desc: 'double-headed arrows {from [t, y], to [t, y], label}' },
+            texts: { type: 'array', desc: '{at [t, y], text, anchor, color}' },
+            origin: { type: 'string', desc: 'label where the axes cross, e.g. "0" or "O"' },
+            title: { type: 'string', desc: 'heading above the graph, e.g. "Positive a"' },
+            compact: { type: 'boolean', desc: 'a smaller drawing (300 wide) so its labels stay readable side by side in panels' }
+        },
+        parts: 'the id of each curve, area and point',
+        example: { x: { label: 't', min: 0, max: 5, ticks: [{ at: 4, label: 't' }] }, y: { label: 'v', min: 0, max: 5, ticks: [{ at: 1.2, label: 'v_0' }, { at: 4, label: 'v' }] },
+            curves: [{ id: 'line', points: [[0, 1.2], [4, 4]], smooth: false }], guides: [{ from: [0, 4], to: [4, 4] }, { from: [4, 4], to: [4, 0] }], origin: '0' },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            ['x', 'y'].forEach(k => { const r = p[k] || {}; if (!(typeof r.min === 'number' && typeof r.max === 'number' && r.max > r.min)) e.push(`${k} needs numeric min < max`); });
+            (p.curves || []).forEach((c, i) => {
+                if (c.fn == null && !c.xy && !Array.isArray(c.points)) e.push(`curves[${i}] needs fn, points or xy`);
+                try { if (c.fn != null) compileFn(String(c.fn)); if (c.xy) c.xy.forEach(s => compileFn(String(s))); } catch (err) { e.push(`curves[${i}]: ${err.message}`); }
+            });
+            (p.areas || []).forEach((a, i) => {
+                if (!a.poly && !(typeof a.from === 'number' && typeof a.to === 'number')) e.push(`areas[${i}] needs from/to or poly`);
+                if (a.curve && !(p.curves || []).some(c => c.id === a.curve)) e.push(`areas[${i}]: no curve "${a.curve}"`);
+            });
+            return e;
+        },
+        render(p, id, label) {
+            const c = !!p.compact, W = c ? 300 : 560, H = c ? 260 : 330, T = p.title ? 64 : 40, L = c ? 52 : 80, Rr = c ? 256 : 486;
+            const fr = frame({ id, L, R: Rr, T, B: H - 42, x0: p.x.min, x1: p.x.max, y0: p.y.min, y1: p.y.max,
+                xLabel: p.x.label || 't', yLabel: ' ', xTicks: p.x.ticks || [], yTicks: p.y.ticks || [] });
+            const { X, Y } = fr, S = q => [X(q[0]), Y(q[1])], yl = p.y.label || 'x';
+            // the y title sits left of the axis top, or right of it when it would run off the left edge
+            const ylLeft = String(yl).length * 9.5 < fr.ay - 6;
+            const dy = 0.03 * (p.y.max - p.y.min), dx = 0.01 * (p.x.max - p.x.min);
+            const inside = q => isFinite(q[1]) && q[1] >= p.y.min - dy && q[1] <= p.y.max + dy && q[0] >= p.x.min - dx && q[0] <= p.x.max + dx;
+            const samples = {}, keyList = [];
+            (p.curves || []).forEach((c, i) => { try { samples[c.id || `curve-${i + 1}`] = curveSamples(c, [p.x.min, p.x.max]); } catch (err) { /* checked by validate */ } });
+            let back = '', mid = '', front = '';
+            (p.areas || []).forEach((a, i) => {
+                const aid = a.id || `area-${i + 1}`;
+                let pts, sides = '';
+                if (a.poly) pts = a.poly.map(S);
+                else {
+                    const s = a.curve ? samples[a.curve] : curveSamples({ fn: a.fn, from: a.from, to: a.to }, [a.from, a.to]);
+                    if (!s) return;
+                    const top = [];
+                    for (let k = 0; k <= 60; k++) { const x = a.from + (a.to - a.from) * k / 60, y = yAt(s, x); if (y != null) top.push([x, clamp(y, p.y.min, p.y.max)]); }
+                    if (top.length < 2) return;
+                    pts = [[top[0][0], 0], ...top, [top[top.length - 1][0], 0]].map(S);
+                    if (a.edges) sides = [top[0], top[top.length - 1]].map(q => ln(X(q[0]), Y(0), X(q[0]), Y(q[1]), 'ink', 1.2, '4 3')).join('');
+                }
+                back += part(id, aid, shade(pts, AREA_FILL(a.color), !a.color || a.color === 'gray' ? 1 : 0.5) + sides);
+            });
+            (p.guides || []).forEach(g => { mid += ln(X(g.from[0]), Y(g.from[1]), X(g.to[0]), Y(g.to[1]), g.color || 'ink', 1.2, '5 4'); });
+            (p.curves || []).forEach((c, i) => {
+                const cid = c.id || `curve-${i + 1}`, s = samples[cid], col = c.color || 'v';
+                if (!s || s.length < 2) return;
+                const runs = [];
+                let run = [];
+                s.forEach(q => { if (inside(q)) run.push(S(q)); else { if (run.length > 1) runs.push(run); run = []; } });
+                if (run.length > 1) runs.push(run);
+                if (!runs.length) return;
+                let h = runs.map(r => poly(r, col, c.width || 2.6, c.dashed)).join('');
+                (c.arrows || []).forEach(f => { h += arrowOn([].concat(...runs), f, col); });
+                if (c.label) {
+                    const end = runs[runs.length - 1][runs[runs.length - 1].length - 1], at = c.label_at ? S(c.label_at) : [end[0] + 8, end[1] - 8];
+                    h += tx(at[0], at[1], c.label, { color: col, size: 20, anchor: c.label_anchor });
+                    keyList.push([cid, c.label]);
+                }
+                front += part(id, cid, h);
+            });
+            (p.dims || []).forEach(d => {
+                const a = S(d.from), b = S(d.to);
+                front += dim(id, a[0], a[1], b[0], b[1]) + (d.label ? tx((a[0] + b[0]) / 2 + 10, (a[1] + b[1]) / 2 + 7, d.label, { size: 20 }) : '');
+            });
+            (p.points || []).forEach((q, i) => {
+                const [x, y] = S(q.at), o = LABEL_AT[q.pos || 'ne'] || LABEL_AT.ne, pid = q.id || `point-${i + 1}`;
+                front += part(id, pid, (q.dot === false ? '' : `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="3.6" style="fill:var(--ink)"/>`)
+                    + (q.label ? tx(x + o[0], y + o[1], q.label, { anchor: o[2], size: 21, color: q.color }) : ''));
+                if (q.label) keyList.push([pid, q.label]);
+            });
+            (p.texts || []).forEach(t => { const [x, y] = S(t.at); front += tx(x, y, t.text, { anchor: t.anchor, color: t.color, size: t.size || 20 }); });
+            if (p.origin) front += tx(fr.ay - 8, fr.ax + 22, p.origin, { anchor: 'end', size: 20 });
+            front += tx(ylLeft ? fr.ay - 10 : fr.ay + 10, T - 4, yl, { anchor: ylLeft ? 'end' : 'start', size: 21 });
+            if (p.title) front += tx((L + Rr) / 2, 30, p.title, { anchor: 'middle', size: 23 });
+            return figure(id, W, H, back + fr.body + mid + front, label, key(keyList));
+        }
+    });
+
+    /* ======================================================================
+       Fig 2.1  velocity at an instant: chords on x = k tⁿ shrinking to the tangent
+       ====================================================================== */
+    reg('xt_tangent', {
+        title: 'Instantaneous velocity: chords of an x–t curve shrinking to the tangent',
+        use_when: 'Average velocity over Δt as the slope of a chord, instantaneous velocity as the slope of the tangent (Δt → 0), for x = k tⁿ (the book: x = 0.08 t³ at t = 4 s).',
+        params: {
+            k: { type: 'number', required: true, min: 0, desc: 'x = k tⁿ, m' }, n: { type: 'number', min: 1, max: 4, desc: 'power (default 3)' },
+            t0: { type: 'number', required: true, min: 0, desc: 'the instant P, s' },
+            dts: { type: 'array', desc: 'chord widths Δt centred at t0, s (default [2, 1]); chords are labelled P₁P₂, Q₁Q₂' },
+            tangent: { type: 'boolean', desc: 'draw the tangent T₁T₂ at P (default true)' },
+            t_min: { type: 'number', desc: 'left end of the time axis (default t0 − 2)' }, t_max: { type: 'number', desc: 'right end (default t0 + 2)' },
+            x_max: { type: 'number', desc: 'top of the x axis (default from the curve)' }
+        },
+        parts: 'curve, chord-1, chord-2, tangent, point-p',
+        example: { k: 0.08, n: 3, t0: 4, dts: [2, 1], t_min: 2, t_max: 6, x_max: 20 },
+        controls: [{ param: 'dts.1', label: 'Δt (Q₁Q₂)', min: 0.05, max: 2, step: 0.05, unit: 's' }, { param: 't0', label: 't at P', min: 1, max: 5, step: 0.5, unit: 's' }],
+        readout(p) {
+            const n = p.n || 3, x = t => p.k * t ** n, rows = [['x at P', fmt(x(p.t0), 'm')]];
+            (p.dts || [2, 1]).forEach((d, i) => rows.push([`Δx/Δt over ${fmt(d)} s (${i ? 'Q₁Q₂' : 'P₁P₂'})`, fmt((x(p.t0 + d / 2) - x(p.t0 - d / 2)) / d, 'm/s')]));
+            rows.push(['slope of the tangent = n k t₀ⁿ⁻¹', fmt(n * p.k * p.t0 ** (n - 1), 'm/s'), 'good']);
+            return rows;
+        },
+        validate(p) { const e = checkParams(this.params, p); if ((p.dts || []).length > 2) e.push('at most two chords'); return e; },
+        render(p, id, label) {
+            const n = p.n || 3, x = t => p.k * t ** n, dts = p.dts || [2, 1];
+            const t1 = p.t_min != null ? p.t_min : Math.max(0, p.t0 - 2), t2 = p.t_max != null ? p.t_max : p.t0 + 2;
+            const xm = p.x_max || x(t2) * 1.05, xs = niceTicks(0, xm, 10), ts = niceTicks(t1, t2, 8);
+            const fr = frame({ id, L: 84, R: 486, T: 34, B: 286, x0: t1, x1: t2, y0: 0, y1: xm * 1.07, xLabel: 't (s)', yLabel: 'x (m)', xTicks: ts, yTicks: xs.filter(v => v > 0) });
+            const { X, Y } = fr, pts = [];
+            for (let k = 0; k <= 160; k++) { const t = t1 + (t2 - t1) * k / 160; if (x(t) <= xm) pts.push([X(t), Y(x(t))]); }
+            let body = fr.body + tx(fr.ay - 10, fr.ax + 6, '0', { anchor: 'end', size: 18, color: 'pencil' }) + part(id, 'curve', poly(pts, 'v', 2.6));
+            const names = [['P_1', 'P_2'], ['Q_1', 'Q_2']];
+            dts.forEach((d, i) => {
+                const a = p.t0 - d / 2, b = p.t0 + d / 2, A = [X(a), Y(x(a))], B = [X(b), Y(x(b))];
+                body += part(id, `chord-${i + 1}`, `${ln(A[0], A[1], B[0], B[1], 'ink', 1.6)}${ball(A[0], A[1], 3.4, 'var(--ink)')}${ball(B[0], B[1], 3.4, 'var(--ink)')}`
+                    + tx(A[0] + (i ? -8 : 4), A[1] + (i ? -6 : 24), names[i][0], { anchor: i ? 'end' : 'start', size: 19, weight: 700 })
+                    + tx(B[0] + (i ? 10 : 8), B[1] + (i ? 20 : 4), names[i][1], { size: 19, weight: 700 }));
+            });
+            const P = [X(p.t0), Y(x(p.t0))], m = n * p.k * p.t0 ** (n - 1), h = 0.32 * (t2 - t1) / 4;
+            if (p.tangent !== false) {
+                const A = [X(p.t0 - h), Y(x(p.t0) - m * h)], B = [X(p.t0 + h), Y(x(p.t0) + m * h)];
+                body += part(id, 'tangent', `${ln(A[0], A[1], B[0], B[1], 'a', 2)}${tx(A[0] + 6, A[1] + 22, 'T_1', { color: 'a', size: 18, weight: 700 })}${tx(B[0] - 8, B[1] - 8, 'T_2', { anchor: 'end', color: 'a', size: 18, weight: 700 })}`);
+            }
+            body += part(id, 'point-p', `${ball(P[0], P[1], 4, 'var(--ink)')}${tx(P[0] + 10, P[1] + 4, 'P', { size: 20, weight: 700 })}`);
+            return figure(id, 560, 330, body, label, key([['curve', `x = ${fmt(p.k)} t^${n}`], ['chord-1', 'chord P₁P₂'], ['chord-2', 'chord Q₁Q₂'], ['tangent', 'tangent at P'], ['point-p', 'P']]));
+        }
+    });
+
+    /* ======================================================================
+       Figs 2.4, 2.5  area under a v–t graph = displacement
+       ====================================================================== */
+    reg('vt_area', {
+        title: 'Area under a velocity–time graph equals the displacement',
+        use_when: 'Displacement as the area under v–t: a rectangle uT for constant velocity (Fig 2.4); rectangle OACD + triangle ABC = v₀t + ½at² for constant acceleration (Fig 2.5).',
+        params: {
+            v0: { type: 'number', required: true, min: 0, desc: 'velocity at t = 0, m/s' },
+            a: { type: 'number', desc: 'acceleration, m/s² (default 0); v must stay ≥ 0 up to t' },
+            t: { type: 'number', required: true, min: 0.01, desc: 'end of the interval, s' },
+            v_label: { type: 'string', desc: 'symbol for v₀ on the axis (default "v_0"; the book uses "u" in Fig 2.4)' },
+            t_label: { type: 'string', desc: 'symbol for the end time (default "t"; "T" in Fig 2.4)' },
+            letters: { type: 'boolean', desc: 'corner letters O, A, B, C, D (default true when a ≠ 0)' },
+            values: { type: 'boolean', desc: 'true: numbers on the axes instead of symbols' }
+        },
+        parts: 'rectangle, triangle, line, rise',
+        example: { v0: 2, a: 1.2, t: 4 },
+        // the ranges depend on each other so that v = v₀ + at never goes below zero (the graph stays above the time axis)
+        controls(p) {
+            const a = p.a || 0, t = p.t || 1;
+            return [{ param: 'v0', label: 'v₀', min: a < 0 ? +Math.min(20, -a * t).toFixed(1) : 0, max: 20, step: 0.5, unit: 'm/s' },
+                { param: 'a', label: 'a', min: -Math.min(5, Math.floor(p.v0 / t * 10) / 10), max: 5, step: 0.1, unit: 'm/s²' },
+                { param: 't', label: 't', min: 0.5, max: a < 0 ? Math.max(0.5, Math.min(10, Math.floor(p.v0 / -a * 2) / 2)) : 10, step: 0.5, unit: 's' }];
+        },
+        readout(p) {
+            const a = p.a || 0, v = Math.max(0, p.v0 + a * p.t), tri = Math.abs(v - p.v0) * p.t / 2;
+            const rows = [['v = v₀ + at', fmt(v, 'm/s')], [a ? 'rectangle OACD = v₀t' : 'rectangle = height × base', fmt(p.v0 * p.t, 'm')]];
+            if (a) rows.push([a > 0 ? 'plus triangle ABC = ½at²' : 'minus triangle ABC = ½|a|t²', fmt(tri, 'm')]);
+            rows.push(['displacement x = v₀t + ½at²', fmt(p.v0 * p.t + (a > 0 ? tri : -tri), 'm'), 'good']);
+            return rows;
+        },
+        validate(p) { const e = checkParams(this.params, p); if (p.v0 + (p.a || 0) * p.t < -1e-9) e.push('v = v₀ + at must stay ≥ 0 up to t'); return e; },
+        render(p, id, label) {
+            const a = p.a || 0, v = p.v0 + a * p.t, vs = Math.max(0, v), top = Math.max(p.v0, vs, 1e-6);
+            const letters = p.letters != null ? p.letters : a !== 0, vl = p.v_label || 'v_0', tl = p.t_label || 't';
+            const fr = frame({ id, L: 84, R: 470, T: 40, B: 286, x0: 0, x1: p.t * 1.32, y0: 0, y1: top * 1.28, xLabel: 't →', yLabel: 'v',
+                xTicks: [{ at: p.t, label: p.values ? fmt(p.t, 's') : tl }], yTicks: [{ at: p.v0, label: p.values ? fmt(p.v0, 'm/s') : vl }].concat(a ? [{ at: vs, label: p.values ? fmt(vs, 'm/s') : 'v' }] : []) });
+            const { X, Y } = fr, O = [X(0), Y(0)], A = [X(0), Y(p.v0)], B = [X(p.t), Y(vs)], C = [X(p.t), Y(p.v0)], D = [X(p.t), Y(0)];
+            // a > 0: area = rectangle OACD + triangle ABC; a < 0: rectangle OACD − triangle ABC (shaded red, taken away)
+            let body = part(id, 'rectangle', shade([O, A, C, D], AREA_FILL('gray')));
+            if (a) body += part(id, 'triangle', shade([A, B, C], a > 0 ? 'var(--fig-v)' : 'var(--fig-a)', a > 0 ? 0.55 : 0.3));
+            body += fr.body;
+            if (a < 0) body += ln(A[0], A[1], C[0], C[1], 'ink', 1.2, '5 4');
+            if (a) body += ln(B[0], B[1], X(0), B[1], 'ink', 1.2, '5 4') + ln(C[0], C[1], X(p.t), Y(0), 'ink', 1.2, '5 4');
+            body += ln(B[0], Math.min(B[1], C[1]), D[0], D[1], 'ink', 1.2, '5 4');
+            body += part(id, 'line', poly([A, B], 'v', 2.8));
+            if (a && Math.abs(B[1] - C[1]) > 20) {
+                const xr = B[0] + 34;
+                body += part(id, 'rise', `${dim(id, xr, B[1], xr, C[1])}${ln(B[0] + 4, B[1], xr + 10, B[1], 'ink', 1.1)}${ln(C[0] + 4, C[1], xr + 10, C[1], 'ink', 1.1)}${tx(xr + 10, (B[1] + C[1]) / 2 + 7, a > 0 ? '(v − v_0)' : '(v_0 − v)', { size: 20 })}`);
+            }
+            if (letters) {
+                const L = (q, s, dx, dy, anchor) => tx(q[0] + dx, q[1] + dy, s, { size: 21, weight: 700, anchor });
+                body += L(O, 'O', -8, 24, 'end') + L(A, 'A', 6, -8) + L(B, 'B', 8, 4) + L(C, 'C', 8, a > 0 ? 18 : -6) + L(D, 'D', 8, -8);
+            } else body += tx(fr.ay - 10, fr.ax + 24, '0', { anchor: 'end', size: 18 });
+            return figure(id, 560, 330, body, label, key([['rectangle', a ? 'rectangle OACD' : 'rectangle: area uT'], ['triangle', a < 0 ? 'triangle ABC, taken away' : 'triangle ABC'], ['line', a ? 'v = v₀ + at' : 'v = u (constant)'], ['rise', 'v − v₀ = at']]));
+        }
+    });
+
+    /* ======================================================================
+       Fig 2.8  measuring reaction time with a falling ruler
+       ====================================================================== */
+    reg('ruler_drop', {
+        title: 'Measuring reaction time: catching a dropped ruler',
+        use_when: 'Reaction time from the distance a ruler falls before it is caught: d = ½ g t_r², t_r = √(2d/g).',
+        params: {
+            d: { type: 'number', required: true, min: 1, max: 40, desc: 'distance the ruler falls before it is caught, cm' },
+            g: { type: 'number', min: 0.1, desc: 'default 9.8' },
+            values: VALUES
+        },
+        parts: 'ruler, friends-hand, your-hand, fall',
+        example: { d: 21 },
+        controls: [{ param: 'd', label: 'd', min: 2, max: 30, step: 1, unit: 'cm' }],
+        readout(p) {
+            const g = p.g || G, t = Math.sqrt(2 * p.d / 100 / g);
+            return [['reaction time t_r = √(2d/g)', fmt(t, 's'), 'good'], ['speed of the ruler when caught', fmt(g * t, 'm/s')]];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const cm = 6.2, rl = 30 * cm, skin = 'var(--fig-skin, #F1C9A5)';
+            // a ruler with its zero at the bottom; centimetre ticks, every fifth numbered
+            const ruler = (x, yTop, ghost) => {
+                let h = `<rect x="${x - 14}" y="${num(yTop, 1)}" width="28" height="${rl}" rx="2" style="fill:${ghost ? 'none' : 'var(--fig-ruler, #F7E7B4)'};stroke:var(--${ghost ? 'pencil' : 'ink'})" stroke-width="1.6"${ghost ? ' stroke-dasharray="6 4"' : ''}/>`;
+                if (!ghost) for (let k = 0; k <= 30; k++) {
+                    const y = yTop + rl - k * cm;
+                    h += ln(x - 14, y, x - 14 + (k % 5 ? 6 : 11), y, 'ink', 1);
+                    if (k % 5 === 0 && k) h += tx(x + 1, y + 5, String(k), { size: 13, anchor: 'start' });
+                }
+                return h;
+            };
+            const hand = (x, y, open) => {
+                // thumb left of the ruler, forefinger right of it, the palm and wrist off to the right
+                const gap = open ? 22 : 15;
+                return `<path d="M${x + gap},${y - 12} q30,-8 62,-4 l44,0 l0,30 l-44,0 q-32,6 -62,-8 z" style="fill:${skin};stroke:var(--ink)" stroke-width="1.5"/>`
+                    + `<ellipse cx="${x - gap}" cy="${y}" rx="9" ry="13" style="fill:${skin};stroke:var(--ink)" stroke-width="1.5"/>`
+                    + `<ellipse cx="${x + gap}" cy="${y}" rx="9" ry="13" style="fill:${skin};stroke:var(--ink)" stroke-width="1.5"/>`;
+            };
+            const xa = 150, xb = 400, y0 = 64, catchY = y0 + rl + 4, d = clamp(p.d, 1, 30) * cm;
+            let body = tx(xa, 28, 'friend lets go', { anchor: 'middle', size: 20, color: 'pencil' }) + tx(xb, 28, 'you catch it', { anchor: 'middle', size: 20, color: 'pencil' });
+            body += part(id, 'ruler', ruler(xa, y0) + ruler(xb, y0 + d));
+            body += part(id, 'friends-hand', `${hand(xa, y0 + 16, false)}${tx(xa + 40, y0 - 8, "friend's hand", { size: 17 })}`);
+            body += part(id, 'your-hand', `${hand(xa, catchY, true)}${hand(xb, catchY, false)}${tx(xa + 30, catchY + 40, 'your hand', { size: 17 })}`);
+            body += ruler(xb, y0, true);
+            const xd = xb - 44;
+            body += part(id, 'fall', `${dim(id, xd, y0, xd, y0 + d)}${ln(xd - 6, y0, xb - 14, y0, 'pencil', 1, '3 3')}${tx(xd - 8, y0 + d / 2 + 7, given(p, 'd', p.d, 'cm'), { anchor: 'end', size: 20, color: 'a' })}`);
+            return figure(id, 560, Math.max(catchY + 56, y0 + d + rl + 16), body, label, key([['ruler', 'ruler'], ['friends-hand', "friend's hand"], ['your-hand', 'your thumb and forefinger'], ['fall', 'distance fallen d']]));
         }
     });
 

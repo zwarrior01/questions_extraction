@@ -230,7 +230,7 @@
      "concepts": [
       "selection-of-kinematic-equations-choice"
      ],
-     "text": "Now here's the catch: which formula to use in a numerical? Think of what is missing. No displacement $x$ given? Use {{fig-vt-shapes.vt|$v = v_0 + at$}}. No time $t$? Use $v^2 = v_0^2 + 2ax$. No final $v$? Use $x = v_0t + \\frac{1}{2}at^2$. See, __pick by the missing quantity__ and you save two minutes.",
+     "text": "Now here's the catch: which formula to use in a numerical? Think of what is missing. No displacement $x$ given? Use $v = v_0 + at$. No time $t$? Use $v^2 = v_0^2 + 2ax$. No final $v$? Use $x = v_0t + \\frac{1}{2}at^2$. See, __pick by the missing quantity__ and you save two minutes.",
      "quick": "Missing x, t, or v decides which equation to pick."
     },
     {
@@ -346,44 +346,13 @@
      "type": "figure",
      "level": "core",
      "fig_id": "fig-vt-graph",
-     "tool": "graph",
+     "caption": "Fig. 2.5: area under the v–t line = rectangle OACD ($v_0t$) + triangle ABC ($\\frac{1}{2}at^2$). Change $v_0$, $a$ and $t$.",
+     "tool": "vt_area",
      "params": {
-      "x": {
-       "label": "t",
-       "min": 0,
-       "max": 5
-      },
-      "y": {
-       "label": "v",
-       "min": 0,
-       "max": 12
-      },
-      "items": [
-       {
-        "id": "line",
-        "type": "line",
-        "from": [
-         0,
-         4
-        ],
-        "to": [
-         4,
-         10
-        ],
-        "color": "v",
-        "label": "$v = v_0 + at$"
-       },
-       {
-        "id": "rect",
-        "type": "area",
-        "fn": "4",
-        "from": 0,
-        "to": 4,
-        "color": "pos"
-       }
-      ]
-     },
-     "caption": "Area under $v$–$t$ line: rectangle $v_0t$ plus triangle $\\frac{1}{2}at^2$"
+      "v0": 3,
+      "a": 0.5,
+      "t": 4
+     }
     },
     {
      "id": "graph-form-1",
@@ -720,10 +689,131 @@
      "id": "free-fig-1",
      "type": "figure",
      "level": "core",
-     "fig_id": "fig-area",
-     "tool": "fig-area",
-     "params": {},
-     "caption": "Free-fall velocity v = −gt; area below axis gives negative displacement"
+     "fig_id": "fig-free-fall",
+     "caption": "Fig. 2.7: free fall from rest, upward positive: (a) $a = -9.8\\ \\mathrm{m/s^2}$ stays flat, (b) $v = -9.8t$ is a straight line, (c) $y = -4.9t^2$ is a parabola curving down.",
+     "tool": "panels",
+     "params": {
+      "columns": 3,
+      "panels": [
+       {
+        "tool": "motion_plot",
+        "params": {
+         "x": {
+          "label": "t (s)",
+          "min": 0,
+          "max": 3.1,
+          "ticks": [
+           1,
+           2
+          ]
+         },
+         "y": {
+          "label": "$a\\ (\\mathrm{m/s^2})$",
+          "min": -12,
+          "max": 0.3,
+          "ticks": [
+           -5,
+           -10
+          ]
+         },
+         "curves": [
+          {
+           "id": "a",
+           "fn": "-9.8",
+           "from": 0,
+           "to": 2.7,
+           "label": "$-9.8\\ \\mathrm{m/s^2}$",
+           "label_at": [
+            1.0,
+            -11.3
+           ]
+          }
+         ],
+         "origin": "0",
+         "compact": true
+        },
+        "caption": "acceleration"
+       },
+       {
+        "tool": "motion_plot",
+        "params": {
+         "x": {
+          "label": "t (s)",
+          "min": 0,
+          "max": 6.2,
+          "ticks": [
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         },
+         "y": {
+          "label": "v (m/s)",
+          "min": -52,
+          "max": 1,
+          "ticks": [
+           -10,
+           -20,
+           -30,
+           -40,
+           -50
+          ]
+         },
+         "curves": [
+          {
+           "id": "v",
+           "fn": "-9.8*t",
+           "from": 0,
+           "to": 5
+          }
+         ],
+         "origin": "0",
+         "compact": true
+        },
+        "caption": "velocity"
+       },
+       {
+        "tool": "motion_plot",
+        "params": {
+         "x": {
+          "label": "t (s)",
+          "min": 0,
+          "max": 5.0,
+          "ticks": [
+           1,
+           2,
+           3,
+           4
+          ]
+         },
+         "y": {
+          "label": "y (m)",
+          "min": -92,
+          "max": 2,
+          "ticks": [
+           -20,
+           -40,
+           -60,
+           -80
+          ]
+         },
+         "curves": [
+          {
+           "id": "y",
+           "fn": "-4.9*t^2",
+           "from": 0,
+           "to": 4.2
+          }
+         ],
+         "origin": "0",
+         "compact": true
+        },
+        "caption": "distance"
+       }
+      ]
+     }
     },
     {
      "id": "free-para-2",
@@ -732,7 +822,7 @@
      "concepts": [
       "free-fall-graphs"
      ],
-     "text": "Now look at the {{fig-area.pos|graphs}} for a drop from rest. $a$-$t$ is flat at $-g$, $v$-$t$ is a straight line going down, $y$-$t$ is a parabola curving down. See, steeper $v$-$t$ means bigger $g$. Can you sketch all three without seeing? That is a favourite 3-marker.",
+     "text": "Now look at the {{fig-free-fall-b.v|graphs}} for a drop from rest. $a$-$t$ is flat at $-g$, $v$-$t$ is a straight line going down, $y$-$t$ is a parabola curving down. See, steeper $v$-$t$ means bigger $g$. Can you sketch all three without seeing? That is a favourite 3-marker.",
      "quick": "a flat, v straight, y parabola for free fall."
     },
     {
@@ -746,6 +836,19 @@
       "Fall from $45$ m: $0=45-5t_2^2$ $\\rightarrow$ $t_2=3$ s; total $5$ s; direct: $0=25+20t-5t^2$ $\\rightarrow$ $t=5$ s"
      ],
      "answer": "Rises 20 m; hits ground after 5 s"
+    },
+    {
+     "id": "free-ex-fig",
+     "type": "figure",
+     "level": "more",
+     "fig_id": "fig-throw",
+     "tool": "vertical_throw",
+     "params": {
+      "h0": 25,
+      "v0": 20,
+      "g": 10
+     },
+     "caption": "Fig. 2.6: thrown up at 20 m/s from A, the top of a 25 m building, the ball rises to B and falls to C. y is measured up from the ground, so $a = -10\\ \\mathrm{m/s^2}$. Try other speeds and heights."
     },
     {
      "id": "free-trap-1",
@@ -839,17 +942,76 @@
      "concepts": [
       "galileo-s-law-of-odd-numbers-condition"
      ],
-     "text": "Why odd numbers? Position after $\\tau, 2\\tau, 3\\tau$ goes as $1, 4, 9$ times $\\frac{1}{2}g\\tau^2$ because of $t^2$. Subtract neighbours: $4-1=3$, $9-4=5$. That is the {{fig-xt-curves.down|curving $y$-$t$}} idea. So __total goes as squares, gaps go as odds__.",
+     "text": "Why odd numbers? Position after $\\tau, 2\\tau, 3\\tau$ goes as $1, 4, 9$ times $\\frac{1}{2}g\\tau^2$ because of $t^2$. Subtract neighbours: $4-1=3$, $9-4=5$. That is the last column of {{fig-galileo.head|Table 2.2}}. So __total goes as squares, gaps go as odds__.",
      "quick": "Totals 1,4,9… so gaps 1,3,5…"
     },
     {
      "id": "gal-fig-1",
      "type": "figure",
      "level": "core",
-     "fig_id": "fig-xt-curves",
-     "tool": "fig-xt-curves",
-     "params": {},
-     "caption": "Free-fall y–t curves down; slope grows showing odd-number gaps"
+     "fig_id": "fig-galileo",
+     "caption": "Table 2.2: positions after $\\tau, 2\\tau, 3\\tau, \\ldots$ go as 1, 4, 9, … times $y_0$; the distances in successive intervals go as 1 : 3 : 5 : 7 : 9 : 11.",
+     "tool": "table",
+     "params": {
+      "columns": [
+       "t",
+       "y",
+       "y in terms of $y_0$\n$[= -(1/2) g\\tau^2]$",
+       "Distance traversed in\nsuccessive intervals",
+       "Ratio of\ndistances traversed"
+      ],
+      "rows": [
+       [
+        "0",
+        "0",
+        "0",
+        "",
+        ""
+       ],
+       [
+        "$\\tau$",
+        "$-(1/2) g\\tau^2$",
+        "$y_0$",
+        "$y_0$",
+        "1"
+       ],
+       [
+        "$2\\tau$",
+        "$-4(1/2) g\\tau^2$",
+        "$4 y_0$",
+        "$3 y_0$",
+        "3"
+       ],
+       [
+        "$3\\tau$",
+        "$-9(1/2) g\\tau^2$",
+        "$9 y_0$",
+        "$5 y_0$",
+        "5"
+       ],
+       [
+        "$4\\tau$",
+        "$-16(1/2) g\\tau^2$",
+        "$16 y_0$",
+        "$7 y_0$",
+        "7"
+       ],
+       [
+        "$5\\tau$",
+        "$-25(1/2) g\\tau^2$",
+        "$25 y_0$",
+        "$9 y_0$",
+        "9"
+       ],
+       [
+        "$6\\tau$",
+        "$-36(1/2) g\\tau^2$",
+        "$36 y_0$",
+        "$11 y_0$",
+        "11"
+       ]
+      ]
+     }
     },
     {
      "id": "gal-trap-1",
@@ -1077,7 +1239,7 @@
      "concepts": [
       "reaction-time-ruler"
      ],
-     "text": "How to measure it? Ask a friend to drop a ruler through your fingers and catch it. The {{fig-ruler-drop.m-1|fall distance $d$}} starts from rest, so $d = \\frac{1}{2}gt_r^2$. For $d = 21$ cm, $t_r$ is about 0.2 s. Try it — is your $t_r$ smaller after practice? And __do not use driving speed here__ since the ruler starts from rest.",
+     "text": "How to measure it? Ask a friend to drop a ruler through your fingers and catch it. The {{fig-ruler-drop.fall|fall distance $d$}} starts from rest, so $d = \\frac{1}{2}gt_r^2$. For $d = 21$ cm, $t_r$ is about 0.2 s. Try it — is your $t_r$ smaller after practice? And __do not use driving speed here__ since the ruler starts from rest.",
      "quick": "Catch falling ruler: bigger d means bigger tr."
     },
     {
@@ -1085,31 +1247,14 @@
      "type": "figure",
      "level": "core",
      "fig_id": "fig-ruler-drop",
-     "tool": "line_motion",
+     "caption": "Fig. 2.8: the ruler falls a distance $d$ from rest before you catch it, so $d = \\frac{1}{2}gt_r^2$. Slide $d$ to see the reaction time.",
+     "tool": "ruler_drop",
      "params": {
-      "points": [
-       {
-        "label": "T",
-        "x": 21,
-        "note": "caught"
-       },
-       {
-        "label": "B",
-        "x": 0,
-        "note": "released"
-       }
-      ],
-      "moves": [
-       {
-        "from": 21,
-        "to": 0,
-        "label": "d = 21 cm fall",
-        "color": "v"
-       }
-      ],
-      "unit": "cm"
+      "d": 21
      },
-     "caption": "Ruler drop distance measures reaction time"
+     "controls": [
+      "d"
+     ]
     },
     {
      "id": "react-trap-1",
@@ -1200,6 +1345,11 @@
    "model": "muse-spark-1.3-contributor",
    "date": "2026-10-01",
    "what": "maths in 2 fields moved into LaTeX, words unchanged"
+  },
+  {
+   "by": "claude",
+   "date": "2026-10-02",
+   "what": "figures now the textbook's: Fig 2.5 (area under v–t, sliders), Fig 2.6 added beside Example 2.3, Fig 2.7 for free fall (was an unrelated v = 6 − 2t area figure), Table 2.2 for Galileo's law, Fig 2.8 ruler drop; removed a link to a figure not on this page"
   }
  ]
 }
