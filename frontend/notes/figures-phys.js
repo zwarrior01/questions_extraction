@@ -3539,7 +3539,7 @@
         params: {
             a: { type: 'number', min: 0, desc: 'acceleration of the train, m/s² (default 2)' }, v0: { type: 'number', min: 0, desc: 'speed of the train at release, m/s (default 10)' },
             h: { type: 'number', min: 0.2, desc: 'height of release above the ground, m (default 2.5)' }, g: { type: 'number', min: 0.1 },
-            frame: { type: 'string', enum: ['train', 'ground'], desc: 'the path as seen from the train (the book’s figure, default) or from the ground' },
+            frame: { type: 'string', enum: ['train', 'ground', 'both'], desc: 'the path as seen from the train (the book’s figure, default), from the ground, or both one above the other on one clock (how the book’s path comes about)' },
             at: { type: 'number', min: 0, desc: 'time when played (slowed down: the fall takes 3 s)' }
         },
         parts: 'train, stone, path',
@@ -3550,7 +3550,14 @@
         compute(p) { const s = trainDrop(p); return { fall_time: r4(s.tf), stone_horizontal_distance: r4(s.stone_x), train_distance: r4(s.train_x), lands_behind_by: r4(s.behind) }; },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
-            const s = trainDrop(p), W = 560, H = 340, gy = 290, T = p.at, ground0 = p.frame === 'ground';
+            if (p.frame === 'both') {
+                // the ground view (where the gap opens up) above the train view (the book's path), on one clock
+                const g = embed(this.render(Object.assign({}, p, { frame: 'ground' }), `${id}-g`, 'seen from the ground'), 0, 0, 560);
+                const tr = embed(this.render(Object.assign({}, p, { frame: 'train' }), `${id}-t`, 'seen from the train'), 0, g.h + 10, 560);
+                return figure(id, 560, g.h + tr.h + 10, part(id, 'ground-view', g.svg) + `<line x1="20" y1="${num(g.h + 5, 1)}" x2="540" y2="${num(g.h + 5, 1)}" style="stroke:var(--pencil)" stroke-width="1" stroke-dasharray="4 4"/>` + part(id, 'train-view', tr.svg),
+                    label, key([['ground-view', 'seen from the ground: the stone keeps v₀, the train pulls ahead'], ['train-view', 'seen from the train: the stone falls back by ½at²']]));
+            }
+            const s = trainDrop(p), W = 560, H = 350, gy = 300, T = p.at, ground0 = p.frame === 'ground';
             const t = T == null ? s.tf : clamp(T / 3, 0, 1) * s.tf;
             // metres to px: the release height fills 150 px; horizontal uses the same scale, squeezed if it would not fit
             const k = Math.min(150 / s.h, ground0 ? 380 / Math.max(s.train_x, 1e-6) : 1e9), kx = ground0 ? k : Math.min(k, 150 / Math.max(s.behind, 1e-6));
@@ -3562,7 +3569,7 @@
             body += part(id, 'train', `<rect x="${num(cx, 1)}" y="${gy - 200}" width="250" height="168" rx="4" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2"/>`
                 + `<rect x="${num(doorX - 14, 1)}" y="${gy - 180}" width="44" height="120" style="fill:none;stroke:var(--ink)" stroke-width="1.8"/>`
                 + [cx + 40, cx + 200].map(x => `<circle cx="${num(x, 1)}" cy="${gy - 20}" r="18" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.2"/><circle cx="${num(x, 1)}" cy="${gy - 20}" r="4" style="fill:var(--ink)"/>`).join('')
-                + arr(id, cx + 260, gy - 120, cx + 320, gy - 120, 'a', 2.4) + tx(cx + 290, gy - 130, 'a (train)', { anchor: 'middle', size: 16, color: 'a' }));
+                + arr(id, cx + 95, gy - 212, cx + 155, gy - 212, 'a', 2.4) + tx(cx + 165, gy - 207, 'a (train)', { size: 16, color: 'a' }));
             // the stone: from the train it falls back by ½ a t²; from the ground it keeps the speed it had
             const sx = tt => ground0 ? doorX0 - 46 + s.v0 * tt * kx : doorX - 46 - s.a * tt * tt / 2 * kx, sy = tt => relY(s.h - s.g * tt * tt / 2);
             let path = '';
@@ -3572,8 +3579,14 @@
                 if (tt > t + 1e-9) break;
                 const x = sx(tt), y = sy(tt);
                 path += `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="5" style="fill:var(--fig-v);opacity:${i === n || tt + s.tf / n > t ? 1 : 0.45}"/>` + (i < n && i % 2 ? arr(id, x, y + 6, x, y + 34, 'ink', 1.4) + tx(x - 6, y + 30, 'a', { anchor: 'end', size: 15 }) : '');
+                if (ground0 && i > 0) {
+                    // where the door was at that moment: the gap to it is ½ a t², the distance the stone falls behind
+                    const dx = doorX0 - 46 + (s.v0 * tt + s.a * tt * tt / 2) * kx;
+                    path += ln(x + 6, y, dx, y, 'a', 1.2, '3 3') + ln(dx, y - 7, dx, y + 7, 'a', 1.6);
+                    if ((i === n || tt + s.tf / n > t) && dx - x > 40) path += tx((x + dx) / 2, y - 12, `gap ½at² = ${fmt(s.a * tt * tt / 2, 'm')}`, { anchor: 'middle', size: 15, color: 'a' });
+                }
             }
-            body += part(id, 'path', path) + tx(20, 30, ground0 ? 'seen from the ground: the stone keeps its speed v₀' : 'seen from the train: it falls back behind the door', { size: 17 });
+            body += part(id, 'path', path) + tx(20, 30, ground0 ? 'seen from the ground: the stone keeps its speed v₀, the door (red ticks) pulls ahead' : 'seen from the train: it falls back behind the door', { size: 17 });
             body += tx(20, 52, 'after release: a = g, straight down (no horizontal force)', { size: 16, color: 'pencil' });
             return figure(id, W, H, body, label, key([['train', 'accelerating train'], ['path', 'the stone’s positions, with its acceleration']]));
         }

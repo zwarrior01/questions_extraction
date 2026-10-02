@@ -158,6 +158,10 @@ FIGURES = [
                         "origin": "0"}),
 
     # ---- beyond the book
+    extra("train-drop-two-views", "4.5", "How the path of Fig 4.5 comes about: the ground view and the train view",
+          "Above, from the ground: once let go, the stone keeps the speed v₀ it had, while the accelerating train pulls ahead — the red ticks show where the door "
+          "is at each moment, and the gap ½at² grows. Below, from the train: that growing gap is the stone falling back behind the door (the book's Fig 4.5). Press Play.",
+          "train_drop", {"a": 4, "v0": 3, "h": 2.5, "frame": "both"}),
     extra("friction-graph", "4.9", "Friction as you push harder",
           "Static friction matches the push, up to (f_s)max = μ_s N; then the block slips and kinetic friction μ_k N — smaller — takes over, so the block "
           "speeds up. Press Play to push harder and harder.",
