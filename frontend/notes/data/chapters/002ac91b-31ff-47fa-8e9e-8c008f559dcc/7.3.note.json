@@ -167,28 +167,11 @@
      "type": "figure",
      "level": "core",
      "fig_id": "fig-gr-vector",
-     "tool": "vectors",
+     "caption": "Fig. 7.3: $\\mathbf{r} = \\mathbf{r}_2 - \\mathbf{r}_1$ points from $m_1$ to $m_2$; the gravitational force $\\mathbf{F}$ on $m_2$ is opposite to $\\mathbf{r}$, towards $m_1$.",
+     "tool": "position_vectors_3d",
      "params": {
-      "vectors": [
-       {
-        "label": "r",
-        "magnitude": 5,
-        "angle": 20,
-        "color": "ink",
-        "from": "origin"
-       },
-       {
-        "label": "F",
-        "magnitude": 3,
-        "angle": 200,
-        "color": "a",
-        "from": "origin"
-       }
-      ],
-      "show_angles": true,
-      "unit": "m"
-     },
-     "caption": "Vector $r$ from $m_1$ to $m_2$; gravitational force on $m_2$ is opposite to $r$."
+      "force": true
+     }
     },
     {
      "id": "gr-action-para",
@@ -300,36 +283,89 @@
      "type": "figure",
      "level": "core",
      "fig_id": "fig-gr-super",
-     "tool": "vectors",
+     "caption": "Fig. 7.4: the force on $m_1$ is the vector sum of the forces due to $m_2$, $m_3$ and $m_4$, each along the line joining the pair.",
+     "tool": "point_masses",
      "params": {
-      "vectors": [
+      "masses": [
        {
-        "label": "$F_{12}$",
-        "magnitude": 3,
-        "angle": 0,
-        "color": "v",
-        "from": "origin"
+        "id": "one",
+        "at": [
+         0,
+         0
+        ],
+        "label": "m_1",
+        "pos": "e"
        },
        {
-        "label": "$F_{13}$",
-        "magnitude": 3,
-        "angle": 120,
-        "color": "a",
-        "from": "origin"
+        "id": "two",
+        "at": [
+         0.45,
+         1.75
+        ],
+        "label": "m_2",
+        "pos": "ne"
        },
        {
-        "label": "$F_{14}$",
-        "magnitude": 2.5,
-        "angle": 240,
-        "color": "amber",
-        "from": "origin"
+        "id": "three",
+        "at": [
+         -2.45,
+         0.2
+        ],
+        "label": "m_3",
+        "pos": "nw"
+       },
+       {
+        "id": "four",
+        "at": [
+         -0.65,
+         -1.35
+        ],
+        "label": "m_4",
+        "pos": "sw"
        }
       ],
-      "show_resultant": true,
-      "resultant_label": "$F_1$",
-      "unit": "N"
-     },
-     "caption": "Force on $m_1$ is the vector sum of forces due to $m_2$, $m_3$ and $m_4$."
+      "arrows": [
+       {
+        "from": "one",
+        "to": "two",
+        "label": "F_12",
+        "label_pos": "w"
+       },
+       {
+        "from": "one",
+        "to": "two",
+        "frac": 0.55,
+        "label": "$\\hat{r}_{12} = (-\\hat{r}_{21})$",
+        "label_pos": "e"
+       },
+       {
+        "from": "one",
+        "to": "three",
+        "label": "F_13",
+        "label_pos": "s"
+       },
+       {
+        "from": "one",
+        "to": "three",
+        "frac": 0.45,
+        "label": "$\\hat{r}_{13} = (-\\hat{r}_{31})$",
+        "label_pos": "n"
+       },
+       {
+        "from": "one",
+        "to": "four",
+        "label": "F_14",
+        "label_pos": "w"
+       },
+       {
+        "from": "one",
+        "to": "four",
+        "frac": 0.45,
+        "label": "$\\hat{r}_{14} = (-\\hat{r}_{41})$",
+        "label_pos": "e"
+       }
+      ]
+     }
     },
     {
      "id": "gr-shell-para",
@@ -370,6 +406,149 @@
       "Net = extra $2Gm^2$ towards A (along GA). Away from BC, towards vertex A."
      ],
      "answer": "(a) $0$; (b) $2Gm^2$ towards A."
+    },
+    {
+     "id": "gr-triangle-fig",
+     "type": "figure",
+     "level": "more",
+     "fig_id": "fig-gr-triangle",
+     "tool": "point_masses",
+     "params": {
+      "masses": [
+       {
+        "id": "A",
+        "at": [
+         0,
+         1
+        ],
+        "label": "A",
+        "m": 1,
+        "pos": "nw",
+        "color": "v"
+       },
+       {
+        "id": "B",
+        "at": [
+         -0.8660254,
+         -0.5
+        ],
+        "label": "B",
+        "m": 1,
+        "pos": "nw",
+        "color": "v"
+       },
+       {
+        "id": "C",
+        "at": [
+         0.8660254,
+         -0.5
+        ],
+        "label": "C",
+        "m": 1,
+        "pos": "ne",
+        "color": "v"
+       },
+       {
+        "id": "G",
+        "at": [
+         0,
+         0
+        ],
+        "label": "G",
+        "m": 2,
+        "pos": "w",
+        "color": "pencil"
+       }
+      ],
+      "edges": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "C"
+       ],
+       [
+        "C",
+        "A"
+       ]
+      ],
+      "axes": {
+       "at": "G",
+       "len": 1.15,
+       "x": "x",
+       "y": "y"
+      },
+      "arrows": [
+       {
+        "from": "G",
+        "to": "A",
+        "frac": 0.6,
+        "color": "v",
+        "dashed": true
+       },
+       {
+        "from": "G",
+        "to": "B",
+        "frac": 0.6,
+        "color": "v",
+        "dashed": true
+       },
+       {
+        "from": "G",
+        "to": "C",
+        "frac": 0.6,
+        "color": "v",
+        "dashed": true
+       }
+      ],
+      "arcs": [
+       {
+        "at": "G",
+        "from": -30,
+        "to": 0,
+        "r": 34,
+        "label": "30°"
+       }
+      ],
+      "texts": [
+       {
+        "at": [
+         0.09,
+         1.0
+        ],
+        "text": "m"
+       },
+       {
+        "at": [
+         -0.97,
+         -0.62
+        ],
+        "text": "m",
+        "anchor": "end"
+       },
+       {
+        "at": [
+         0.97,
+         -0.62
+        ],
+        "text": "m"
+       },
+       {
+        "at": [
+         0.07,
+         0.07
+        ],
+        "text": "2m"
+       }
+      ],
+      "resultant": "G"
+     },
+     "controls": [
+      "masses.0.m"
+     ],
+     "caption": "Fig. 7.5: equal masses $m$ at A, B and C pull $2m$ at the centroid G equally hard at 120° to each other, so the net force is zero. Double the mass at A (Example 7.2 b): the net force becomes $2Gm^2$ along $+y$."
     },
     {
      "id": "gr-super-trap",
@@ -450,6 +629,11 @@
    "model": "muse-spark-1.3-contributor",
    "date": "2026-10-01",
    "what": "maths in 18 fields moved into LaTeX, words unchanged"
+  },
+  {
+   "by": "claude",
+   "date": "2026-10-02",
+   "what": "figures now the textbook's: Fig 7.3 (r = r₂ − r₁, with F on m₂), Fig 7.4 (superposition); added Fig 7.5 beside Example 7.2 with a slider for the mass at A"
   }
  ]
 }

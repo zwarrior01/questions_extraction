@@ -3,31 +3,579 @@
   "chapter_id": "002ac91b-31ff-47fa-8e9e-8c008f559dcc",
   "figures": [
     {
-      "id": "notes-002ac91b-fig-gr-vector",
-      "origin": "notes",
-      "title": "Vector $r$ from $m_1$ to $m_2$; gravitational force on $m_2$ is opposite to $r$.",
-      "caption": "Vector $r$ from $m_1$ to $m_2$; gravitational force on $m_2$ is opposite to $r$.",
-      "section": "7.3",
-      "tool": "vectors",
+      "id": "phy11-07-fig-7-1a",
+      "book_ref": "Fig. 7.1 (a)",
+      "origin": "textbook",
+      "title": "An ellipse traced out by a planet around the Sun",
+      "caption": "The closest point is P and the farthest point is A; P is called the perihelion and A the aphelion. The semi-major axis is half the distance AP.",
+      "section": "7.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "kepler_orbit",
       "params": {
-        "vectors": [
+        "e": 0.5,
+        "mode": "axes"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-1b",
+      "book_ref": "Fig. 7.1 (b)",
+      "origin": "textbook",
+      "title": "Drawing an ellipse",
+      "caption": "A string has its ends fixed at F₁ and F₂. The tip of a pencil holds the string taut and is moved around; F₁T + TF₂ stays the same.",
+      "section": "7.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "ellipse_draw",
+      "params": {
+        "e": 0.7,
+        "phi": 70
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-2",
+      "book_ref": "Fig. 7.2",
+      "origin": "textbook",
+      "title": "Law of areas: equal areas in equal times",
+      "caption": "The planet P moves around the Sun in an elliptical orbit. The shaded area is the area ΔA swept out in a small interval of time Δt; in the same Δt near the Sun the radius sweeps an equal but shorter, wider area. Play it to see the planet speed up near the Sun.",
+      "section": "7.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "kepler_orbit",
+      "params": {
+        "e": 0.6,
+        "mode": "areas"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-table-7-1",
+      "book_ref": "Table 7.1",
+      "origin": "textbook",
+      "title": "Data from measurement of planetary motions confirm Kepler’s law of periods",
+      "caption": "a = semi-major axis in units of 10¹⁰ m; T = time period of revolution in years; Q = T²/a³ in units of 10⁻³⁴ y² m⁻³ — nearly the same for every planet.",
+      "section": "7.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "table",
+      "params": {
+        "columns": [
+          "Planet",
+          "a",
+          "T",
+          "Q"
+        ],
+        "first_column_bold": true,
+        "rows": [
+          [
+            "Mercury",
+            "5.79",
+            "0.24",
+            "2.95"
+          ],
+          [
+            "Venus",
+            "10.8",
+            "0.615",
+            "3.00"
+          ],
+          [
+            "Earth",
+            "15.0",
+            "1",
+            "2.96"
+          ],
+          [
+            "Mars",
+            "22.8",
+            "1.88",
+            "2.98"
+          ],
+          [
+            "Jupiter",
+            "77.8",
+            "11.9",
+            "3.01"
+          ],
+          [
+            "Saturn",
+            "143",
+            "29.5",
+            "2.98"
+          ],
+          [
+            "Uranus",
+            "287",
+            "84",
+            "2.98"
+          ],
+          [
+            "Neptune",
+            "450",
+            "165",
+            "2.99"
+          ]
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-3",
+      "book_ref": "Fig. 7.3",
+      "origin": "textbook",
+      "title": "Gravitational force on m₁ due to m₂ is along r",
+      "caption": "Gravitational force on m₁ due to m₂ is along r, where the vector r is (r₂ − r₁).",
+      "section": "7.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "position_vectors_3d",
+      "params": {},
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-4",
+      "book_ref": "Fig. 7.4",
+      "origin": "textbook",
+      "title": "Superposition of gravitational forces",
+      "caption": "Gravitational force on point mass m₁ is the vector sum of the gravitational forces exerted by m₂, m₃ and m₄.",
+      "section": "7.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "point_masses",
+      "params": {
+        "masses": [
           {
-            "label": "r",
-            "magnitude": 5,
-            "angle": 20,
-            "color": "ink",
-            "from": "origin"
+            "id": "one",
+            "at": [
+              0,
+              0
+            ],
+            "label": "m_1",
+            "pos": "e"
           },
           {
-            "label": "F",
-            "magnitude": 3,
-            "angle": 200,
-            "color": "a",
-            "from": "origin"
+            "id": "two",
+            "at": [
+              0.45,
+              1.75
+            ],
+            "label": "m_2",
+            "pos": "ne"
+          },
+          {
+            "id": "three",
+            "at": [
+              -2.45,
+              0.2
+            ],
+            "label": "m_3",
+            "pos": "nw"
+          },
+          {
+            "id": "four",
+            "at": [
+              -0.65,
+              -1.35
+            ],
+            "label": "m_4",
+            "pos": "sw"
           }
         ],
-        "show_angles": true,
-        "unit": "m"
+        "arrows": [
+          {
+            "from": "one",
+            "to": "two",
+            "label": "F_12",
+            "label_pos": "w"
+          },
+          {
+            "from": "one",
+            "to": "two",
+            "frac": 0.55,
+            "label": "$\\hat{r}_{12} = (-\\hat{r}_{21})$",
+            "label_pos": "e"
+          },
+          {
+            "from": "one",
+            "to": "three",
+            "label": "F_13",
+            "label_pos": "s"
+          },
+          {
+            "from": "one",
+            "to": "three",
+            "frac": 0.45,
+            "label": "$\\hat{r}_{13} = (-\\hat{r}_{31})$",
+            "label_pos": "n"
+          },
+          {
+            "from": "one",
+            "to": "four",
+            "label": "F_14",
+            "label_pos": "w"
+          },
+          {
+            "from": "one",
+            "to": "four",
+            "frac": 0.45,
+            "label": "$\\hat{r}_{14} = (-\\hat{r}_{41})$",
+            "label_pos": "e"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-5",
+      "book_ref": "Fig. 7.5",
+      "origin": "textbook",
+      "title": "Three equal masses at the vertices of a triangle, 2m at the centroid (Example 7.2)",
+      "caption": "Three equal masses are placed at the three vertices of the △ABC. A mass 2m is placed at the centroid G; the net force on it is zero. Double the mass at A to see Example 7.2 (b).",
+      "section": "7.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "point_masses",
+      "params": {
+        "masses": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              1
+            ],
+            "label": "A",
+            "m": 1,
+            "pos": "nw",
+            "color": "v"
+          },
+          {
+            "id": "B",
+            "at": [
+              -0.8660254,
+              -0.5
+            ],
+            "label": "B",
+            "m": 1,
+            "pos": "nw",
+            "color": "v"
+          },
+          {
+            "id": "C",
+            "at": [
+              0.8660254,
+              -0.5
+            ],
+            "label": "C",
+            "m": 1,
+            "pos": "ne",
+            "color": "v"
+          },
+          {
+            "id": "G",
+            "at": [
+              0,
+              0
+            ],
+            "label": "G",
+            "m": 2,
+            "pos": "w",
+            "color": "pencil"
+          }
+        ],
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "A"
+          ]
+        ],
+        "axes": {
+          "at": "G",
+          "len": 1.15,
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [
+          {
+            "from": "G",
+            "to": "A",
+            "frac": 0.6,
+            "color": "v",
+            "dashed": true
+          },
+          {
+            "from": "G",
+            "to": "B",
+            "frac": 0.6,
+            "color": "v",
+            "dashed": true
+          },
+          {
+            "from": "G",
+            "to": "C",
+            "frac": 0.6,
+            "color": "v",
+            "dashed": true
+          }
+        ],
+        "arcs": [
+          {
+            "at": "G",
+            "from": -30,
+            "to": 0,
+            "r": 34,
+            "label": "30°"
+          }
+        ],
+        "texts": [
+          {
+            "at": [
+              0.09,
+              1.0
+            ],
+            "text": "m"
+          },
+          {
+            "at": [
+              -0.97,
+              -0.62
+            ],
+            "text": "m",
+            "anchor": "end"
+          },
+          {
+            "at": [
+              0.97,
+              -0.62
+            ],
+            "text": "m"
+          },
+          {
+            "at": [
+              0.07,
+              0.07
+            ],
+            "text": "2m"
+          }
+        ],
+        "resultant": "G"
+      },
+      "controls": [
+        "masses.0.m"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-6",
+      "book_ref": "Fig. 7.6",
+      "origin": "textbook",
+      "title": "Schematic drawing of Cavendish’s experiment",
+      "caption": "S₁ and S₂ are large spheres kept on either side (shown shaded) of the masses at A and B. When the big spheres are taken to the other side of the masses (shown by dotted circles), the bar AB rotates a little since the torque reverses direction.",
+      "section": "7.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "cavendish",
+      "params": {},
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-7",
+      "book_ref": "Fig. 7.7",
+      "origin": "textbook",
+      "title": "A mass in a mine at a depth d",
+      "caption": "The mass m is in a mine located at a depth d below the surface of the Earth of mass M_E and radius R_E. We treat the Earth to be spherically symmetric.",
+      "section": "7.5",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "earth_g",
+      "params": {
+        "mode": "depth",
+        "d": 2400,
+        "style": "mine"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-8a",
+      "book_ref": "Fig. 7.8 (a)",
+      "origin": "textbook",
+      "title": "g at a height h above the surface of the Earth",
+      "caption": "g at a height h above the surface of the Earth: g(h) = GM_E/(R_E + h)², which is about g(1 − 2h/R_E) when h ≪ R_E.",
+      "section": "7.6",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "earth_g",
+      "params": {
+        "mode": "height",
+        "h": 5500
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-8b",
+      "book_ref": "Fig. 7.8 (b)",
+      "origin": "textbook",
+      "title": "g at a depth d",
+      "caption": "g at a depth d. In this case only the smaller sphere of radius (R_E − d) contributes to g: g(d) = g(1 − d/R_E).",
+      "section": "7.6",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "earth_g",
+      "params": {
+        "mode": "depth",
+        "d": 2400,
+        "style": "shell"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-9",
+      "book_ref": "Fig. 7.9",
+      "origin": "textbook",
+      "title": "Four masses at the corners of a square (Example 7.3)",
+      "caption": "Four masses m at the corners of a square of side l: four pairs at distance l and two diagonal pairs at distance √2 l; r = √2 l/2 to the centre.",
+      "section": "7.7",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "point_masses",
+      "params": {
+        "masses": [
+          {
+            "id": "a",
+            "at": [
+              0,
+              1
+            ],
+            "label": "m",
+            "pos": "nw"
+          },
+          {
+            "id": "b",
+            "at": [
+              1,
+              1
+            ],
+            "label": "m",
+            "pos": "ne"
+          },
+          {
+            "id": "c",
+            "at": [
+              1,
+              0
+            ],
+            "label": "m",
+            "pos": "se"
+          },
+          {
+            "id": "d",
+            "at": [
+              0,
+              0
+            ],
+            "label": "m",
+            "pos": "sw"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "a"
+          ]
+        ],
+        "dotted": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        "arrows": [
+          {
+            "from": "a",
+            "to": [
+              0.5,
+              0.5
+            ],
+            "label": "r",
+            "label_frac": 0.4
+          }
+        ],
+        "texts": [
+          {
+            "at": [
+              0.5,
+              1.07
+            ],
+            "text": "l",
+            "anchor": "middle"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-10",
+      "book_ref": "Fig. 7.10",
+      "origin": "textbook",
+      "title": "Two spheres M and 4M and the neutral point N (Example 7.4)",
+      "caption": "Two uniform solid spheres of equal radii R, masses M and 4M, centres 6R apart. A projectile of mass m leaves the surface of M towards 4M; N is the neutral point where the two pulls cancel.",
+      "section": "7.8",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "two_spheres",
+      "params": {
+        "M2": 4,
+        "sep": 6
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-07-fig-7-11",
+      "book_ref": "Fig. 7.11",
+      "origin": "textbook",
+      "title": "A hemispherical shell (Exercises 7.10, 7.11)",
+      "caption": "A hemispherical shell of uniform mass density, with arrows a, b, c at the centre C and d, e, f, g at a point P on its flat face.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "hemisphere_shell",
+      "params": {},
+      "status": "checked"
+    },
+    {
+      "id": "notes-002ac91b-fig-gr-vector",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 7.3: $\\mathbf{r} = \\mathbf{r}_2 - \\mathbf{r}_1$ points from $m_1$ to $m_2$; the gravitational force $\\mathbf{F}$ on $m_2$ is opposite to $\\mathbf{r}$, towards $m_1$.",
+      "section": "7.3",
+      "tool": "position_vectors_3d",
+      "params": {
+        "force": true
       },
       "used_in": [
         "7.3"
@@ -37,37 +585,234 @@
     {
       "id": "notes-002ac91b-fig-gr-super",
       "origin": "notes",
-      "title": "Force on $m_1$ is the vector sum of forces due to $m_2$, $m_3$ and $m_4$.",
-      "caption": "Force on $m_1$ is the vector sum of forces due to $m_2$, $m_3$ and $m_4$.",
+      "title": "Fig",
+      "caption": "Fig. 7.4: the force on $m_1$ is the vector sum of the forces due to $m_2$, $m_3$ and $m_4$, each along the line joining the pair.",
       "section": "7.3",
-      "tool": "vectors",
+      "tool": "point_masses",
       "params": {
-        "vectors": [
+        "masses": [
           {
-            "label": "$F_{12}$",
-            "magnitude": 3,
-            "angle": 0,
-            "color": "v",
-            "from": "origin"
+            "id": "one",
+            "at": [
+              0,
+              0
+            ],
+            "label": "m_1",
+            "pos": "e"
           },
           {
-            "label": "$F_{13}$",
-            "magnitude": 3,
-            "angle": 120,
-            "color": "a",
-            "from": "origin"
+            "id": "two",
+            "at": [
+              0.45,
+              1.75
+            ],
+            "label": "m_2",
+            "pos": "ne"
           },
           {
-            "label": "$F_{14}$",
-            "magnitude": 2.5,
-            "angle": 240,
-            "color": "amber",
-            "from": "origin"
+            "id": "three",
+            "at": [
+              -2.45,
+              0.2
+            ],
+            "label": "m_3",
+            "pos": "nw"
+          },
+          {
+            "id": "four",
+            "at": [
+              -0.65,
+              -1.35
+            ],
+            "label": "m_4",
+            "pos": "sw"
           }
         ],
-        "show_resultant": true,
-        "resultant_label": "$F_1$",
-        "unit": "N"
+        "arrows": [
+          {
+            "from": "one",
+            "to": "two",
+            "label": "F_12",
+            "label_pos": "w"
+          },
+          {
+            "from": "one",
+            "to": "two",
+            "frac": 0.55,
+            "label": "$\\hat{r}_{12} = (-\\hat{r}_{21})$",
+            "label_pos": "e"
+          },
+          {
+            "from": "one",
+            "to": "three",
+            "label": "F_13",
+            "label_pos": "s"
+          },
+          {
+            "from": "one",
+            "to": "three",
+            "frac": 0.45,
+            "label": "$\\hat{r}_{13} = (-\\hat{r}_{31})$",
+            "label_pos": "n"
+          },
+          {
+            "from": "one",
+            "to": "four",
+            "label": "F_14",
+            "label_pos": "w"
+          },
+          {
+            "from": "one",
+            "to": "four",
+            "frac": 0.45,
+            "label": "$\\hat{r}_{14} = (-\\hat{r}_{41})$",
+            "label_pos": "e"
+          }
+        ]
+      },
+      "used_in": [
+        "7.3"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "notes-002ac91b-fig-gr-triangle",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 7.5: equal masses $m$ at A, B and C pull $2m$ at the centroid G equally hard at 120° to each other, so the net force is zero. Double the mass at A (Example 7.2 b): the net force becomes $2Gm^2$ along $+y$.",
+      "section": "7.3",
+      "tool": "point_masses",
+      "params": {
+        "masses": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              1
+            ],
+            "label": "A",
+            "m": 1,
+            "pos": "nw",
+            "color": "v"
+          },
+          {
+            "id": "B",
+            "at": [
+              -0.8660254,
+              -0.5
+            ],
+            "label": "B",
+            "m": 1,
+            "pos": "nw",
+            "color": "v"
+          },
+          {
+            "id": "C",
+            "at": [
+              0.8660254,
+              -0.5
+            ],
+            "label": "C",
+            "m": 1,
+            "pos": "ne",
+            "color": "v"
+          },
+          {
+            "id": "G",
+            "at": [
+              0,
+              0
+            ],
+            "label": "G",
+            "m": 2,
+            "pos": "w",
+            "color": "pencil"
+          }
+        ],
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "A"
+          ]
+        ],
+        "axes": {
+          "at": "G",
+          "len": 1.15,
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [
+          {
+            "from": "G",
+            "to": "A",
+            "frac": 0.6,
+            "color": "v",
+            "dashed": true
+          },
+          {
+            "from": "G",
+            "to": "B",
+            "frac": 0.6,
+            "color": "v",
+            "dashed": true
+          },
+          {
+            "from": "G",
+            "to": "C",
+            "frac": 0.6,
+            "color": "v",
+            "dashed": true
+          }
+        ],
+        "arcs": [
+          {
+            "at": "G",
+            "from": -30,
+            "to": 0,
+            "r": 34,
+            "label": "30°"
+          }
+        ],
+        "texts": [
+          {
+            "at": [
+              0.09,
+              1.0
+            ],
+            "text": "m"
+          },
+          {
+            "at": [
+              -0.97,
+              -0.62
+            ],
+            "text": "m",
+            "anchor": "end"
+          },
+          {
+            "at": [
+              0.97,
+              -0.62
+            ],
+            "text": "m"
+          },
+          {
+            "at": [
+              0.07,
+              0.07
+            ],
+            "text": "2m"
+          }
+        ],
+        "resultant": "G"
       },
       "used_in": [
         "7.3"
@@ -79,5 +824,6 @@
   "chapter_number": 7,
   "class": "Class 11",
   "subject": "Physics",
-  "unit": null
+  "unit": null,
+  "book": "NCERT Physics, Class 11 (Part I)"
 }

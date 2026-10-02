@@ -18,6 +18,11 @@
      Class 11, Motion in a Straight Line:
        xt_tangent (Fig 2.1), motion_plot (2.2, 2.3, 2.7, 2.9–2.15),
        vt_area (2.4, 2.5), vertical_throw (2.6), ruler_drop (2.8)
+
+     Class 11, Gravitation:
+       kepler_orbit (Figs 7.1 a, 7.2), ellipse_draw (7.1 b), position_vectors_3d (7.3),
+       point_masses (7.4, 7.5, 7.9), cavendish (7.6), earth_g (7.7, 7.8), two_spheres (7.10),
+       hemisphere_shell (7.11)
    ========================================================================== */
 (function (root) {
     'use strict';
@@ -1541,6 +1546,419 @@
             const xd = xb - 44;
             body += part(id, 'fall', `${dim(id, xd, y0, xd, y0 + d)}${ln(xd - 6, y0, xb - 14, y0, 'pencil', 1, '3 3')}${tx(xd - 8, y0 + d / 2 + 7, given(p, 'd', p.d, 'cm'), { anchor: 'end', size: 20, color: 'a' })}`);
             return figure(id, 560, Math.max(catchY + 56, y0 + d + rl + 16), body, label, key([['ruler', 'ruler'], ['friends-hand', "friend's hand"], ['your-hand', 'your thumb and forefinger'], ['fall', 'distance fallen d']]));
+        }
+    });
+
+    /* ======================================================================
+       Class 11, Gravitation (Ch 7)
+       ====================================================================== */
+    // the Sun: a disc with short rays
+    function sunGlyph(x, y, r = 10) {
+        let rays = '';
+        for (let k = 0; k < 12; k++) {
+            const a = k * Math.PI / 6;
+            rays += `<line x1="${num(x + (r + 2) * Math.cos(a), 1)}" y1="${num(y + (r + 2) * Math.sin(a), 1)}" x2="${num(x + (r + 7) * Math.cos(a), 1)}" y2="${num(y + (r + 7) * Math.sin(a), 1)}"/>`;
+        }
+        return `<g style="stroke:var(--amber)" stroke-width="1.6">${rays}</g><circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${r}" style="fill:var(--fig-sun, #F6C343);stroke:var(--ink)" stroke-width="1.4"/>`;
+    }
+    // eccentric anomaly E from the mean anomaly M (Kepler's equation E − e sin E = M)
+    function keplerE(M, e) {
+        let E = e > 0.8 ? Math.PI : M;
+        for (let i = 0; i < 40; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+        return E;
+    }
+
+    /* Figs 7.1 (a), 7.2  a planet on an ellipse with the Sun at one focus; Play: equal areas in equal times */
+    reg('kepler_orbit', {
+        title: 'Planet on an elliptical orbit around the Sun (Kepler’s laws)',
+        use_when: 'Kepler’s first law (Sun at a focus; perihelion P, aphelion A, semi-major axis a) and second law (equal areas in equal times; the planet is fastest at P and slowest at A).',
+        params: {
+            e: { type: 'number', required: true, min: 0, max: 0.9, desc: 'eccentricity of the orbit' },
+            mode: { type: 'string', enum: ['axes', 'areas'], desc: 'axes: P, A, B, C, foci, 2a and 2b (Fig 7.1 a); areas: the area ΔA swept in Δt, r, F and v (Fig 7.2, default)' },
+            period: { type: 'number', min: 1, desc: 'seconds one orbit takes when played (default 8)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s (set by Play; leave out for the still figure)' }
+        },
+        parts: 'orbit, sun, planet, sector, sector-p, r, force, velocity, axes, foci, sweeps',
+        example: { e: 0.6, mode: 'areas' },
+        controls: [{ param: 'e', label: 'e', min: 0, max: 0.85, step: 0.05 }],
+        animate: { param: 'at', end: p => (p.mode === 'axes' ? 0 : 2 * (p.period || 8)), label: 't' },   // the axes view (Fig 7.1 a) stays still
+        readout(p) {
+            const e = p.e, rows = [['r_A / r_P = (1 + e)/(1 − e)', fmt((1 + e) / (1 - e))], ['v_P / v_A (angular momentum: r_P v_P = r_A v_A)', fmt((1 + e) / (1 - e)), 'good']];
+            if (p.at != null) {
+                const M = 2 * Math.PI * p.at / (p.period || 8), E = keplerE(((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), e), r = 1 - e * Math.cos(E);
+                rows.unshift(['now: distance from the Sun / a', fmt(r), 'note'], ['now: speed / speed at A', fmt(Math.sqrt((2 / r - 1) / ((1 - e) / (1 + e)))), 'note']);
+            }
+            return rows;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const e = clamp(p.e, 0, 0.9), axes = p.mode === 'axes', A = axes ? 170 : 185, B = A * Math.sqrt(1 - e * e), C = A * e;
+            const cx = axes ? 260 : 240, cy = B + (axes ? 36 : 30), W = 560, H = 2 * B + (axes ? 120 : 60);
+            const pos = E => [cx - A * Math.cos(E), cy + B * Math.sin(E)], S = [cx - C, cy];
+            const atM = M => pos(keplerE(((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), e));
+            const arcPts = (m0, m1, n = 40) => { const o = []; for (let k = 0; k <= n; k++) o.push(atM(m0 + (m1 - m0) * k / n)); return o; };
+            const tangent = M => { const E = keplerE(((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), e), dx = A * Math.sin(E), dy = B * Math.cos(E), L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
+            const speed = M => { const E = keplerE(((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), e), r = 1 - e * Math.cos(E); return Math.sqrt(2 / r - 1); };
+            const vP = Math.sqrt((1 + e) / (1 - e));
+            let body = part(id, 'orbit', `<ellipse cx="${cx}" cy="${num(cy, 1)}" rx="${A}" ry="${num(B, 1)}" style="fill:none;stroke:var(--fig-v)" stroke-width="2.4"/>`);
+            if (axes) {
+                body += part(id, 'axes', `${ln(cx - A - 34, cy, cx + A + 30, cy, 'ink', 1.3)}${ln(cx, cy - B - 18, cx, cy + B + 18, 'ink', 1.3)}`
+                    + tx(cx - A - 10, cy + 22, 'P', { anchor: 'end', size: 21 }) + tx(cx + A + 8, cy + 22, 'A', { size: 21 })
+                    + tx(cx + 8, cy - B - 4, 'B', { size: 21 }) + tx(cx + 8, cy + B + 20, 'C', { size: 21 }));
+                body += part(id, 'foci', `${ln(S[0], S[1], cx, cy - B, 'pencil', 1.2, '4 4')}${ln(S[0], S[1], cx, cy + B, 'pencil', 1.2, '4 4')}${ln(cx + C, cy - 7, cx + C, cy + 7, 'ink', 1.4)}`
+                    + tx(cx + C, cy + 24, 'S′', { anchor: 'middle', size: 20 }) + tx(S[0] - 4, cy + 28, 'S', { anchor: 'end', size: 20 }));
+                body += dim(id, cx - A, cy + B + 44, cx + A, cy + B + 44) + tx(cx, cy + B + 70, '2a', { anchor: 'middle', size: 21 })
+                    + dim(id, cx + A + 56, cy - B, cx + A + 56, cy + B) + tx(cx + A + 64, cy + 6, '2b', { size: 21 });
+                body += part(id, 'sun', sunGlyph(S[0], S[1], 9));
+                return figure(id, W, H, body, label, key([['orbit', 'elliptical orbit'], ['sun', 'Sun at the focus S'], ['foci', 'foci S and S′'], ['axes', 'major axis PA and minor axis BC']]));
+            }
+            body += part(id, 'sun', `${sunGlyph(S[0], S[1], 10)}${tx(S[0] + 4, S[1] - 22, 'S', { anchor: 'middle', size: 20 })}${tx(S[0] + 8, S[1] + 42, 'Sun', { anchor: 'middle', size: 21 })}`);
+            if (p.at == null) {
+                // the textbook moment: P just past aphelion, P′ a little later; the same Δt at perihelion sweeps an equal, fatter area
+                const dM = 0.5, mP = Math.PI + 0.3, P = atM(mP), P2 = atM(mP + dM);
+                const sec = (m0, m1) => shade([S, ...arcPts(m0, m1)], 'var(--fig-cliff, rgba(150,150,160,.45))') + poly([S, ...arcPts(m0, m1), S], 'ink', 1.4);
+                body += part(id, 'sector', sec(mP, mP + dM) + tx((S[0] + P[0] + P2[0]) / 3 + 10, (S[1] + P[1] + P2[1]) / 3 - 14, 'ΔA', { size: 22 }));
+                body += part(id, 'sector-p', sec(-dM / 2, dM / 2));
+                const u = [S[0] - P[0], S[1] - P[1]], L = Math.hypot(...u), n = [u[0] / L, u[1] / L];
+                body += part(id, 'r', tx((S[0] + P[0]) / 2 + 6, (S[1] + P[1]) / 2 + 26, 'r', { size: 22, weight: 700 }));
+                const fm = [(S[0] + P[0]) / 2 + 60, (S[1] + P[1]) / 2 + 30];
+                body += part(id, 'force', `${arr(id, fm[0] + n[0] * -22, fm[1] + n[1] * -22, fm[0] + n[0] * 22, fm[1] + n[1] * 22, 'a', 2.2)}${tx(fm[0] + 8, fm[1] + 30, 'F', { color: 'a', size: 22 })}`);
+                // velocity arrows along the orbit, labels pushed outward (away from the centre) so they clear the curve
+                const out = Q => { const dx = Q[0] - cx, dy = Q[1] - cy, L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
+                const vArrow = (Q, t, len) => { const o = out(Q), tip = [Q[0] + t[0] * len, Q[1] + t[1] * len];
+                    return `${arr(id, Q[0], Q[1], tip[0], tip[1], 'v', 2.4)}${tx(tip[0] + o[0] * 16, tip[1] + o[1] * 16 + 6, 'v', { anchor: 'middle', color: 'v', size: 21, weight: 700 })}`; };
+                body += part(id, 'velocity', vArrow(P, tangent(mP), 40) + vArrow(P2, tangent(mP + dM), 58));
+                const o2 = out(P2);
+                body += part(id, 'planet', `${ball(P2[0], P2[1], 6)}${tx(P2[0] - o2[1] * 0 + o2[0] * 16 - 10, P2[1] + o2[1] * 16, 'P′', { anchor: 'end', size: 20 })}${ball(P[0], P[1], 7)}${tx(P[0] + 12, P[1] + 8, 'P (Planet)', { size: 21 })}`);
+                return figure(id, W, H, body, label, key([['orbit', 'orbit'], ['sun', 'Sun at a focus'], ['planet', 'planet at P, then P′'], ['sector', 'area ΔA swept in Δt'],
+                    ['sector-p', 'area swept in the same Δt near the Sun'], ['r', 'r from the Sun'], ['force', 'force F towards the Sun'], ['velocity', 'velocity v']]));
+            }
+            // played: twelve equal times per orbit; each slice the radius sweeps is shaded, alternate colours
+            const T = p.period || 8, M = 2 * Math.PI * p.at / T, slice = 2 * Math.PI / 12, done = Math.floor(M / slice);
+            let sw = '';
+            for (let k = Math.max(0, done - 11); k <= done; k++) {
+                const m0 = k * slice, m1 = Math.min(M, (k + 1) * slice);
+                if (m1 <= m0) continue;
+                sw += shade([S, ...arcPts(m0, m1, 24)], k % 2 ? 'var(--amber)' : 'var(--fig-v)', k === done ? 0.16 : 0.26);
+            }
+            body = part(id, 'sweeps', sw) + body;
+            const Pn = atM(M), tn = tangent(M), len = 26 + 60 * speed(M) / vP;
+            body += part(id, 'r', ln(S[0], S[1], Pn[0], Pn[1], 'ink', 1.4));
+            body += part(id, 'velocity', `${arr(id, Pn[0], Pn[1], Pn[0] + tn[0] * len, Pn[1] + tn[1] * len, 'v', 2.4)}`);
+            body += part(id, 'planet', ball(Pn[0], Pn[1], 8));
+            body += tx(14, 24, `time = ${(p.at / T).toFixed(2)} T`, { size: 19, weight: 700 }) + tx(14, 46, 'each slice: T/12', { size: 17, color: 'pencil' });
+            return figure(id, W, H, body, label, key([['orbit', 'orbit'], ['sun', 'Sun'], ['planet', 'planet now'], ['velocity', 'velocity (longer = faster)'], ['sweeps', 'areas swept in equal times']]));
+        }
+    });
+
+    /* Fig 7.1 (b)  drawing an ellipse with a string pinned at the foci; Play: the pencil goes round */
+    reg('ellipse_draw', {
+        title: 'Drawing an ellipse with a string pinned at the two foci',
+        use_when: 'What an ellipse is: for every point T on it, F₁T + TF₂ is the same (the length of the string, 2a); foci F₁, F₂, centre O, P and A.',
+        params: {
+            e: { type: 'number', required: true, min: 0, max: 0.9, desc: 'eccentricity' },
+            a: { type: 'number', min: 0.1, desc: 'semi-major axis, cm (default 5; for the numbers)' },
+            phi: { type: 'number', desc: 'where the pencil is, degrees round from A (default 70)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s (set by Play)' }
+        },
+        parts: 'axes, ellipse, string, pencil, foci',
+        example: { e: 0.75 },
+        controls: [{ param: 'e', label: 'e', min: 0, max: 0.9, step: 0.05 }],
+        animate: { param: 'at', end: () => 6, label: 't' },
+        readout(p) {
+            const a = p.a || 5, b = a * Math.sqrt(1 - p.e * p.e), c = a * p.e, f = ((p.phi != null ? p.phi : 70) + (p.at || 0) * 60) * Math.PI / 180;
+            const T = [a * Math.cos(f), b * Math.sin(f)], d1 = Math.hypot(T[0] + c, T[1]), d2 = Math.hypot(T[0] - c, T[1]);
+            return [['F₁T', fmt(d1, 'cm')], ['TF₂', fmt(d2, 'cm')], ['F₁T + TF₂ (the string)', fmt(d1 + d2, 'cm'), 'good'], ['2a', fmt(2 * a, 'cm')]];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const cx = 280, A = 170, B = A * Math.sqrt(1 - p.e * p.e), C = A * p.e, cy = B + 70, W = 560, H = 2 * B + 120;
+            const f0 = (p.phi != null ? p.phi : 70) * Math.PI / 180, f = f0 + (p.at || 0) * Math.PI / 3;
+            const at = q => [cx + A * Math.cos(q), cy - B * Math.sin(q)], T = at(f), F1 = [cx - C, cy], F2 = [cx + C, cy];
+            let body = part(id, 'axes', `${ln(cx - A - 70, cy, cx + A + 70, cy, 'ink', 1.4)}${ln(cx, cy - B - 60, cx, cy + B + 40, 'ink', 1.4)}`
+                + tx(cx - A - 6, cy + 20, 'P', { anchor: 'end', size: 20 }) + tx(cx + A + 6, cy + 20, 'A', { size: 20 }) + tx(cx + 6, cy + 20, 'O', { size: 20 }));
+            if (p.at == null) body += part(id, 'ellipse', `<ellipse cx="${cx}" cy="${num(cy, 1)}" rx="${A}" ry="${num(B, 1)}" style="fill:none;stroke:var(--ink)" stroke-width="2.2"/>`);
+            else {
+                const done = [], rest = [];
+                for (let k = 0; k <= 120; k++) { done.push(at(f0 + (f - f0) * k / 120)); rest.push(at(f + (2 * Math.PI - (f - f0)) * k / 120)); }
+                body += part(id, 'ellipse', `${f - f0 < 2 * Math.PI - 0.01 ? poly(rest, 'pencil', 1, '3 5') : ''}${poly(done, 'ink', 2.2)}`);
+            }
+            body += part(id, 'foci', `${ball(F1[0], F1[1], 3.5, 'var(--ink)')}${ball(F2[0], F2[1], 3.5, 'var(--ink)')}${tx(F1[0] + 6, cy + 20, 'F_1', { size: 19 })}${tx(F2[0] + 6, cy + 20, 'F_2', { size: 19 })}`);
+            body += part(id, 'string', `${ln(F1[0], F1[1], T[0], T[1], 'v', 2)}${ln(T[0], T[1], F2[0], F2[1], 'v', 2)}`);
+            // pencil: tip at T, leaning out from the centre
+            const ux = (T[0] - cx) / (Math.hypot(T[0] - cx, T[1] - cy) || 1), uy = (T[1] - cy) / (Math.hypot(T[0] - cx, T[1] - cy) || 1);
+            const d = [0.35 * ux, -1 + 0.35 * uy], dl = Math.hypot(...d), q = [d[0] / dl, d[1] / dl], nn = [-q[1] * 5, q[0] * 5];
+            const tip = T, base = [T[0] + q[0] * 12, T[1] + q[1] * 12], top = [T[0] + q[0] * 50, T[1] + q[1] * 50];
+            body += part(id, 'pencil', `<path d="M${num(tip[0], 1)},${num(tip[1], 1)} L${num(base[0] + nn[0], 1)},${num(base[1] + nn[1], 1)} L${num(top[0] + nn[0], 1)},${num(top[1] + nn[1], 1)} L${num(top[0] - nn[0], 1)},${num(top[1] - nn[1], 1)} L${num(base[0] - nn[0], 1)},${num(base[1] - nn[1], 1)} Z" style="fill:var(--fig-ruler, #F7E7B4);stroke:var(--ink)" stroke-width="1.4"/>`
+                + tx(T[0] + (ux >= 0 ? 8 : -8), T[1] + (uy > 0 ? 22 : 18), 'T', { anchor: ux >= 0 ? 'start' : 'end', size: 20 }));
+            return figure(id, W, H, body, label, key([['ellipse', 'ellipse'], ['foci', 'pins at the foci F₁ and F₂'], ['string', 'string F₁T + TF₂'], ['pencil', 'pencil at T'], ['axes', 'axes through the centre O']]));
+        }
+    });
+
+    /* Fig 7.3  position vectors r₁, r₂ and r = r₂ − r₁ in three dimensions */
+    reg('position_vectors_3d', {
+        title: 'Two point masses: position vectors r₁, r₂ and r = r₂ − r₁',
+        use_when: 'Vector form of Newton’s law of gravitation: r̂ points from m₁ to m₂, r = r₂ − r₁.',
+        params: {
+            p1: { type: 'array', desc: '[x, y, z] of m₁ (default [0.62, 0, 0.97])' },
+            p2: { type: 'array', desc: '[x, y, z] of m₂ (default [1.55, 0, 0.84])' },
+            force: { type: 'boolean', desc: 'also draw the force F on m₂, towards m₁ (opposite to r; not in the book’s figure)' }
+        },
+        parts: 'axes, r1, r2, r, masses, F',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const O = [170, 250], k = 130, P = v => [O[0] + k * (v[0] - 0.62 * v[1]), O[1] - k * (v[2] - 0.62 * v[1])];
+            const m1 = P(p.p1 || [0.62, 0, 0.97]), m2 = P(p.p2 || [1.55, 0, 0.84]);
+            let body = part(id, 'axes', `${arr(id, O[0], O[1], O[0] + 330, O[1], 'ink', 1.6)}${arr(id, O[0], O[1], O[0], O[1] - 205, 'ink', 1.6)}${arr(id, O[0], O[1], O[0] - 130, O[1] + 130, 'ink', 1.6)}`
+                + tx(O[0] + 334, O[1] + 22, 'X', { size: 19 }) + tx(O[0] - 8, O[1] - 196, 'Z', { anchor: 'end', size: 19 }) + tx(O[0] - 140, O[1] + 130, 'Y', { anchor: 'end', size: 19 })
+                + tx(O[0] + 4, O[1] + 26, 'O', { size: 22 }));
+            body += part(id, 'r1', `${arr(id, O[0], O[1], m1[0], m1[1], 'v', 2.2)}${tx((O[0] + m1[0]) / 2 - 10, (O[1] + m1[1]) / 2, 'r_1', { anchor: 'end', size: 20, weight: 700, color: 'v' })}`);
+            body += part(id, 'r2', `${arr(id, O[0], O[1], m2[0], m2[1], 'v', 2.2)}${tx((O[0] + m2[0]) / 2 + 8, (O[1] + m2[1]) / 2 + 22, 'r_2', { size: 20, weight: 700, color: 'v' })}`);
+            const u = [m2[0] - m1[0], m2[1] - m1[1]], L = Math.hypot(...u);
+            body += part(id, 'r', `${ln(m1[0], m1[1], m2[0], m2[1], 'ink', 1.6)}${arr(id, m1[0] + u[0] / L * 6, m1[1] + u[1] / L * 6, m1[0] + u[0] / L * 46, m1[1] + u[1] / L * 46, 'a', 2.4)}${tx(m1[0] + u[0] / L * 30, m1[1] + u[1] / L * 30 - 10, 'r', { anchor: 'middle', size: 21, weight: 700, color: 'a' })}`);
+            if (p.force) body += part(id, 'F', `${arr(id, m2[0] - u[0] / L * 6, m2[1] - u[1] / L * 6, m2[0] - u[0] / L * 48, m2[1] - u[1] / L * 48 + 0.01, 'a', 2.4)}${tx(m2[0] - u[0] / L * 30, m2[1] - u[1] / L * 30 + 24, 'F', { anchor: 'middle', size: 21, weight: 700, color: 'a' })}`);
+            body += part(id, 'masses', `${ball(m1[0], m1[1], 5, 'var(--ink)')}${ball(m2[0], m2[1], 5, 'var(--ink)')}${tx(m1[0] - 4, m1[1] - 12, 'm_1', { anchor: 'end', size: 20 })}${tx(m2[0] + 10, m2[1] + 2, 'm_2', { size: 20 })}`);
+            return figure(id, 560, 410, body, label, key([['axes', 'axes'], ['masses', 'point masses m₁, m₂'], ['r1', 'position vector r₁'], ['r2', 'position vector r₂'], ['r', 'r = r₂ − r₁, from m₁ to m₂'], ['F', 'force F on m₂, towards m₁']]));
+        }
+    });
+
+    /* Figs 7.4, 7.5, 7.9  point masses: forces on one of them, the resultant, sides and diagonals */
+    function massPoint(p, ref) {
+        if (Array.isArray(ref)) return ref;
+        const m = (p.masses || []).find(q => q.id === ref);
+        return m ? m.at : [0, 0];
+    }
+    function netForce(p, on) {
+        const t = (p.masses || []).find(q => q.id === on);
+        if (!t) return null;
+        let fx = 0, fy = 0, sum = 0;
+        (p.masses || []).forEach(q => {
+            if (q === t) return;
+            const dx = q.at[0] - t.at[0], dy = q.at[1] - t.at[1], r = Math.hypot(dx, dy);
+            if (r < 1e-9) return;
+            const f = (q.m != null ? q.m : 1) * (t.m != null ? t.m : 1) / (r * r);
+            fx += f * dx / r; fy += f * dy / r; sum += f;
+        });
+        // a resultant below 0.1 % of the forces is zero (coordinates such as √3/2 are rounded)
+        return Math.hypot(fx, fy) < 1e-3 * sum ? [0, 0] : [fx, fy];
+    }
+    reg('point_masses', {
+        title: 'Point masses: gravitational forces on one of them, and their resultant',
+        use_when: 'Superposition of gravitational forces: forces on a mass from several others, the resultant (zero at the centroid of equal masses), potential energy of a system of masses.',
+        params: {
+            masses: { type: 'array', required: true, desc: '{id, at [x, y] (y up), label, m (number, in units of m; default 1), pos (label place n|ne|e|se|s|sw|w|nw), color}' },
+            edges: { type: 'array', desc: 'solid sides [[id, id], …]' },
+            dotted: { type: 'array', desc: 'dotted lines [[id, id], …]' },
+            arrows: { type: 'array', desc: '{from, to (an id or [x, y]), frac (0–1 of the way, default 1), label, label_frac, label_pos (n|ne|e|se|s|sw|w|nw), color, dashed}' },
+            axes: { type: 'object', desc: '{at (an id or [x, y]), len, x, y}: dashed axes' },
+            arcs: { type: 'array', desc: '{at, from, to (degrees, anticlockwise from +x), r, label}' },
+            resultant: { type: 'string', desc: 'id of a mass: draw the net gravitational force on it (G = 1)' },
+            texts: { type: 'array', desc: '{at [x, y], text, anchor, color}' }
+        },
+        parts: 'masses, edges, arrows, resultant, axes',
+        example: { masses: [{ id: 'A', at: [0, 1], label: 'A' }, { id: 'B', at: [-0.866, -0.5], label: 'B' }, { id: 'C', at: [0.866, -0.5], label: 'C' }, { id: 'G', at: [0, 0], label: 'G', m: 2 }],
+            edges: [['A', 'B'], ['B', 'C'], ['C', 'A']], resultant: 'G' },
+        controls(p) {
+            // the masses of named bodies can be changed (Example 7.2 (b): double the mass at A)
+            return (p.masses || []).map((m, i) => ({ param: `masses.${i}.m`, label: `mass at ${m.label || m.id}`, min: 0.5, max: 4, step: 0.5, unit: '× m' }))
+                .filter((c, i) => (p.masses[i] || {}).m != null);
+        },
+        readout(p) {
+            if (!p.resultant) return [];
+            const F = netForce(p, p.resultant);
+            if (!F) return [];
+            const mag = Math.hypot(F[0], F[1]), t = (p.masses || []).find(q => q.id === p.resultant);
+            const rows = [[`net force on ${t.label || t.id} (× Gm²/unit²)`, fmt(mag), mag < 1e-6 ? 'good' : '']];
+            if (mag > 1e-6) rows.push(['its direction (anticlockwise from +x)', `${fmt(Math.atan2(F[1], F[0]) * 180 / Math.PI)}°`]);
+            return rows;
+        },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            (p.masses || []).forEach((m, i) => { if (!Array.isArray(m.at) || m.at.length !== 2) e.push(`masses[${i}] needs at [x, y]`); });
+            return e;
+        },
+        render(p, id, label) {
+            const pts = (p.masses || []).map(m => m.at).concat((p.texts || []).map(t => t.at));
+            const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), axl = p.axes ? (p.axes.len || 0) : 0;
+            if (p.axes) { const a = massPoint(p, p.axes.at); xs.push(a[0] + axl); ys.push(a[1] + axl); }
+            const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+            const W = 560, k = Math.min(400 / ((x1 - x0) || 1), 300 / ((y1 - y0) || 1)), H = (y1 - y0) * k + 100;
+            const S = q => [W / 2 + (q[0] - (x0 + x1) / 2) * k, 50 + (y1 - q[1]) * k], at = ref => S(massPoint(p, ref));
+            let body = '';
+            if (p.axes) {
+                const a = at(p.axes.at), L = axl * k;
+                body += part(id, 'axes', `${arr(id, a[0], a[1], a[0] + L, a[1], 'v', 1.4, true)}${arr(id, a[0], a[1], a[0], a[1] - L, 'v', 1.4, true)}${tx(a[0] + L + 8, a[1] + 6, p.axes.x || 'x', { size: 20 })}${tx(a[0] + 8, a[1] - L + 4, p.axes.y || 'y', { size: 20 })}`);
+            }
+            body += part(id, 'edges', (p.edges || []).map(([a, b]) => { const A = at(a), B = at(b); return ln(A[0], A[1], B[0], B[1], 'ink', 1.8); }).join('')
+                + (p.dotted || []).map(([a, b]) => { const A = at(a), B = at(b); return ln(A[0], A[1], B[0], B[1], 'pencil', 1.4, '2 4'); }).join(''));
+            (p.arcs || []).forEach(c => {
+                const A = at(c.at), r = c.r || 28, mid = (c.from + c.to) / 2 * Math.PI / 180;
+                body += arc(A[0], A[1], r, c.from, c.to, 'ink', 1.4) + (c.label ? tx(A[0] + (r + 14) * Math.cos(mid), A[1] - (r + 14) * Math.sin(mid) + 6, c.label, { anchor: 'middle', size: 18 }) : '');
+            });
+            let ar = '';
+            (p.arrows || []).forEach(a => {
+                const A = at(a.from), B = at(a.to), f = a.frac != null ? a.frac : 1, u = [B[0] - A[0], B[1] - A[1]], L = Math.hypot(...u) || 1;
+                const end = [A[0] + u[0] * f - (f >= 1 ? u[0] / L * 8 : 0), A[1] + u[1] * f - (f >= 1 ? u[1] / L * 8 : 0)];
+                ar += arr(id, A[0] + u[0] / L * 6, A[1] + u[1] / L * 6, end[0], end[1], a.color || 'ink', 1.8, a.dashed);
+                if (a.label) {
+                    const lf = a.label_frac != null ? a.label_frac : f, q = [A[0] + u[0] * lf, A[1] + u[1] * lf], side = u[0] >= 0 ? 1 : -1;
+                    const o = a.label_pos ? LABEL_AT[a.label_pos] : [side * 10, -8, side > 0 ? 'start' : 'end'];
+                    ar += tx(q[0] + o[0], q[1] + o[1], a.label, { anchor: o[2], size: 17, color: a.color });
+                }
+            });
+            body += part(id, 'arrows', ar);
+            if (p.resultant) {
+                const F = netForce(p, p.resultant), A = at(p.resultant), mag = F ? Math.hypot(F[0], F[1]) : 0;
+                if (mag > 1e-6) {
+                    const L = clamp(40 + 30 * Math.log2(1 + mag), 40, 130);
+                    body += part(id, 'resultant', `${arr(id, A[0], A[1], A[0] + F[0] / mag * L, A[1] - F[1] / mag * L, 'green', 3)}${tx(A[0] + F[0] / mag * L + 8, A[1] - F[1] / mag * L, 'F_R', { color: 'green', size: 20, weight: 700 })}`);
+                } else body += part(id, 'resultant', tx(A[0], A[1] + 52, 'F_R = 0', { anchor: 'middle', color: 'green', size: 19 }));
+            }
+            body += part(id, 'masses', (p.masses || []).map(m => {
+                const [x, y] = S(m.at), o = LABEL_AT[m.pos || 'ne'] || LABEL_AT.ne;
+                return `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${m.r || 6}" style="fill:${m.color ? cvar(m.color) : 'var(--ink)'}"/>` + (m.label ? tx(x + o[0], y + o[1], m.label, { anchor: o[2], size: 20 }) : '');
+            }).join(''));
+            (p.texts || []).forEach(t => { const [x, y] = S(t.at); body += tx(x, y, t.text, { anchor: t.anchor, size: t.size || 19, color: t.color }); });
+            return figure(id, W, H, body, label, key([['masses', 'point masses'], ['arrows', 'forces / directions'], ['resultant', 'resultant force'], ['edges', 'sides'], ['axes', 'axes']]));
+        }
+    });
+
+    /* Fig 7.6  Cavendish's experiment, schematic */
+    reg('cavendish', {
+        title: 'Cavendish’s experiment (schematic)',
+        use_when: 'Measuring G: a light bar AB with small spheres hangs from a fine wire; large spheres S₁, S₂ beside them twist the wire; moved to S₁′, S₂′ the torque reverses.',
+        params: { labels: { type: 'boolean', desc: 'letters A, B, S₁, S₂, S₁′, S₂′ (default true)' } },
+        parts: 'support, wire, bar, big-spheres, other-side, path',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const cx = 280, cy = 220, Lb = 190, lab = p.labels !== false;
+            const hatch = `<defs><pattern id="${id}-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink)" stroke-width="1.4"/></pattern></defs>`;
+            let body = hatch + part(id, 'support', ceiling(cx - 30, cx + 30, 26));
+            body += part(id, 'wire', `${ln(cx, 26, cx, cy, 'ink', 1.6)}<path d="M${cx - 10},92 a10,6 0 1,0 20,0" style="fill:none;stroke:var(--ink)" stroke-width="1.5"/>${arr(id, cx + 10, 92, cx + 11, 87, 'ink', 1.5)}`);
+            body += part(id, 'path', `<ellipse cx="${cx}" cy="${cy}" rx="${Lb}" ry="46" style="fill:none;stroke:var(--pencil)" stroke-width="1.4" stroke-dasharray="2 5"/>`);
+            body += part(id, 'bar', `${ln(cx - Lb, cy, cx + Lb, cy, 'ink', 2.2)}${ball(cx - Lb, cy, 5, 'var(--ink)')}${ball(cx + Lb, cy, 5, 'var(--ink)')}`
+                + (lab ? tx(cx - Lb - 10, cy + 6, 'A', { anchor: 'end', size: 20, weight: 700 }) + tx(cx + Lb + 10, cy + 6, 'B', { size: 20, weight: 700 }) : ''));
+            const big = (x, y) => `<circle cx="${x}" cy="${y}" r="19" style="fill:url(#${id}-hatch);stroke:var(--ink)" stroke-width="1.6"/>`;
+            const ghost = (x, y) => `<circle cx="${x}" cy="${y}" r="19" style="fill:none;stroke:var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+            body += part(id, 'big-spheres', big(cx - Lb + 4, cy + 56) + big(cx + Lb - 4, cy - 56) + (lab ? tx(cx - Lb - 20, cy + 50, 'S_1', { anchor: 'end', size: 19 }) + tx(cx + Lb + 20, cy - 60, 'S_2', { size: 19 }) : ''));
+            body += part(id, 'other-side', ghost(cx - Lb + 4, cy - 56) + ghost(cx + Lb - 4, cy + 56) + (lab ? tx(cx - Lb - 20, cy - 60, 'S_1′', { anchor: 'end', size: 19 }) + tx(cx + Lb + 20, cy + 50, 'S_2′', { size: 19 }) : ''));
+            return figure(id, 560, 320, body, label, key([['support', 'rigid support'], ['wire', 'fine wire (twists)'], ['bar', 'bar AB with small spheres'], ['big-spheres', 'large spheres S₁, S₂'],
+                ['other-side', 'large spheres moved to S₁′, S₂′'], ['path', 'path the small spheres turn along']]));
+        }
+    });
+
+    /* Figs 7.7, 7.8  g at a height h above, or a depth d below, the Earth's surface */
+    reg('earth_g', {
+        title: 'Acceleration due to gravity above and below the Earth’s surface',
+        use_when: 'g at a height h: g(h) = GM_E/(R_E + h)² ≈ g(1 − 2h/R_E); g at a depth d: only the sphere of radius R_E − d pulls, g(d) = g(1 − d/R_E); g is largest at the surface.',
+        params: {
+            mode: { type: 'string', required: true, enum: ['height', 'depth'], desc: 'a point above the surface or inside the Earth' },
+            h: { type: 'number', min: 0, desc: 'height above the surface, km (mode height)' },
+            d: { type: 'number', min: 0, desc: 'depth below the surface, km (mode depth)' },
+            style: { type: 'string', enum: ['mine', 'shell'], desc: 'depth only — mine: mass m at P on the inner sphere, r and R_E (Fig 7.7); shell: d at the top, M_s and M_E (Fig 7.8 b)' },
+            R: { type: 'number', min: 1, desc: 'radius of the Earth, km (default 6400)' },
+            g: { type: 'number', min: 0.1, desc: 'g at the surface (default 9.8)' }
+        },
+        parts: 'earth, inner, point, radius, height, depth, surface',
+        example: { mode: 'depth', d: 1700, style: 'mine' },
+        controls(p) {
+            const R = p.R || 6400;
+            return p.mode === 'height' ? [{ param: 'h', label: 'h', min: 0, max: 2 * R, step: 100, unit: 'km' }] : [{ param: 'd', label: 'd', min: 0, max: R, step: 100, unit: 'km' }];
+        },
+        readout(p) {
+            const R = p.R || 6400, g = p.g || G;
+            if (p.mode === 'height') {
+                const h = p.h || 0, x = (R / (R + h)) ** 2;
+                return [['g(h) / g = R_E² / (R_E + h)²', fmt(x)], ['g(h)', fmt(g * x, 'm/s²'), 'good'], ['small-h formula g(1 − 2h/R_E)', fmt(g * (1 - 2 * h / R), 'm/s²'), h / R > 0.1 ? 'bad' : 'note']];
+            }
+            const d = Math.min(p.d || 0, R);
+            return [['g(d) / g = 1 − d/R_E', fmt(1 - d / R)], ['g(d)', fmt(g * (1 - d / R), 'm/s²'), 'good']];
+        },
+        validate(p) { const e = checkParams(this.params, p); if (p.mode === 'depth' && (p.d || 0) > (p.R || 6400)) e.push('d must be ≤ R'); return e; },
+        render(p, id, label) {
+            const R = p.R || 6400, up = p.mode === 'height';
+            const Rp = up ? 115 : 135, cx = up ? 230 : 250, cy = up ? 230 : 175, W = 560, H = up ? 370 : 340;
+            const earth = `<circle cx="${cx}" cy="${cy}" r="${Rp}" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="2"/>`;
+            const surf = (ang, lx, ly) => { const a = ang * Math.PI / 180, sx = cx + Rp * Math.cos(a), sy = cy - Rp * Math.sin(a); return part(id, 'surface', `${arr(id, lx - 4, ly + 6, sx + 3, sy - 3, 'ink', 1.4)}${tx(lx, ly, 'Earth’s surface', { size: 19 })}`); };
+            let body = part(id, 'earth', earth);
+            if (up) {
+                const hp = Math.min(150, (p.h || 0) / R * Rp), top = cy - Rp - hp;
+                body += part(id, 'radius', `${ball(cx, cy, 3, 'var(--ink)')}${ln(cx, cy, cx + Rp * 0.71, cy + Rp * 0.71, 'ink', 1.8)}${tx(cx + Rp * 0.36 + 10, cy + Rp * 0.36 + 2, 'R_E', { size: 19, weight: 700 })}`);
+                body += part(id, 'height', `${ln(cx, cy - Rp, cx, top, 'ink', 1.8)}${ball(cx, top, 4, 'var(--ink)')}${tx(cx + 8, (cy - Rp + top) / 2 + 7, 'h', { size: 20, weight: 700 })}`);
+                body += surf(55, cx + 90, cy - Rp - 20);
+                return figure(id, W, H, body, label, key([['earth', 'Earth'], ['radius', 'radius R_E'], ['height', 'height h above the surface'], ['surface', 'Earth’s surface']]));
+            }
+            const d = Math.min(p.d || 0, R), rp = Rp * (1 - d / R);
+            body += part(id, 'inner', `<circle cx="${cx}" cy="${cy}" r="${num(Math.max(rp, 0.5), 1)}" style="fill:rgba(120,120,130,.22);stroke:var(--ink)" stroke-width="1.6" stroke-dasharray="6 5"/>`);
+            if (p.style === 'shell') {
+                body += part(id, 'depth', `${ln(cx, cy - Rp, cx, cy - rp, 'ink', 2.2)}${tx(cx + 8, cy - (Rp + rp) / 2 + 7, 'd', { size: 20, weight: 700 })}`);
+                body += part(id, 'radius', `${ln(cx, cy, cx + Rp * 0.71, cy + Rp * 0.71, 'ink', 1.8)}${tx(cx + Rp * 0.36 + 8, cy + Rp * 0.36 - 2, 'R_E', { size: 19, weight: 700 })}`);
+                body += tx(cx - rp + 8, cy + 6, 'M_s', { size: 19 }) + tx(cx + Rp + 6, cy + 6, 'M_E', { size: 19 });
+                body += surf(60, cx + 70, cy - Rp - 14);
+                return figure(id, W, H, body, label, key([['earth', 'Earth, mass M_E'], ['inner', 'smaller sphere of radius R_E − d, mass M_s'], ['depth', 'depth d'], ['radius', 'radius R_E'], ['surface', 'Earth’s surface']]));
+            }
+            const a = 62 * Math.PI / 180, P = [cx + rp * Math.cos(a), cy - rp * Math.sin(a)], b = 18 * Math.PI / 180;
+            body += part(id, 'point', `${ln(cx, cy, P[0], P[1], 'ink', 1.3, '2 3')}${ball(P[0], P[1], 7)}${tx(P[0] - 2, P[1] - 14, 'P', { anchor: 'middle', size: 20 })}${tx(P[0] + 12, P[1] + 2, 'm', { size: 20 })}`
+                + tx(cx + rp * 0.5 * Math.cos(a) - 14, cy - rp * 0.5 * Math.sin(a), 'r', { anchor: 'end', size: 19 }));
+            body += part(id, 'radius', `${ball(cx, cy, 3, 'var(--fig-v)')}${arr(id, cx, cy, cx + Rp * Math.cos(b), cy - Rp * Math.sin(b), 'v', 2)}${tx(cx + Rp * 0.55 * Math.cos(b), cy - Rp * 0.55 * Math.sin(b) - 10, 'R_E', { size: 19, weight: 700 })}${tx(cx - 8, cy + 26, 'O', { size: 20 })}`);
+            if (rp < Rp - 8) body += part(id, 'depth', `${dim(id, cx + rp, cy + 12, cx + Rp, cy + 12)}${tx((cx + rp + cx + Rp) / 2, cy + 38, 'd', { anchor: 'middle', size: 21 })}`);
+            body += tx(cx + rp * 0.25, cy + rp * 0.78, 'M_r', { size: 19 });
+            body += surf(45, cx + Rp * 0.71 + 30, cy - Rp * 0.71 - 26);
+            return figure(id, W, H, body, label, key([['earth', 'Earth'], ['inner', 'sphere of radius r = R_E − d'], ['point', 'mass m at P, at depth d'], ['radius', 'radius R_E'], ['depth', 'depth d'], ['surface', 'Earth’s surface']]));
+        }
+    });
+
+    /* Fig 7.10  two fixed spheres M and 4M; the neutral point N */
+    reg('two_spheres', {
+        title: 'Two fixed spheres, a projectile between them and the neutral point N',
+        use_when: 'Neutral point where two gravitational pulls cancel; least speed to cross it (energy conservation), Example 7.4.',
+        params: {
+            M2: { type: 'number', min: 0.1, desc: 'mass of the second sphere in units of M (default 4)' },
+            sep: { type: 'number', min: 2.5, desc: 'centre-to-centre distance in units of R (default 6)' }
+        },
+        parts: 'sphere-1, sphere-2, projectile, neutral, dims',
+        example: { M2: 4, sep: 6 },
+        controls: [{ param: 'M2', label: 'second mass', min: 1, max: 9, step: 0.5, unit: '× M' }, { param: 'sep', label: 'separation', min: 3, max: 10, step: 0.5, unit: '× R' }],
+        readout(p) {
+            const m2 = p.M2 || 4, s = p.sep || 6, rN = s / (1 + Math.sqrt(m2)), v2 = 2 * (1 + m2 / (s - 1) - 1 / rN - m2 / (s - rN));
+            return [['neutral point ON = r', fmt(rN) + ' R'], ['least speed v = √(…) in √(GM/R)', v2 > 0 ? fmt(Math.sqrt(v2)) : '0', 'good']];
+        },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const m2 = p.M2 || 4, s = p.sep || 6, k = 440 / (s + 2), R = k, O = [60 + R, 110], Cc = [60 + R + s * k, 110], rN = s / (1 + Math.sqrt(m2)), N = [O[0] + rN * k, 110];
+            const sphere = (c, fill, name, letter) => `<circle cx="${num(c[0], 1)}" cy="${c[1]}" r="${num(R, 1)}" style="fill:${fill};stroke:var(--ink)" stroke-width="1.6"/>`
+                + `${ln(c[0], c[1], c[0] + R * 0.5, c[1] - R * 0.87, 'ink', 1.4)}${tx(c[0] - R * 0.35, c[1] - 6, name, { anchor: 'middle', size: 18 })}${tx(c[0] + R * 0.36, c[1] - R * 0.5, 'R', { size: 17 })}${tx(c[0] + 2, c[1] + 22, letter, { size: 17 })}${ball(c[0], c[1], 2.5, 'var(--ink)')}`;
+            let body = part(id, 'sphere-1', sphere(O, 'rgba(110,180,230,.35)', 'M', 'O')) + part(id, 'sphere-2', sphere(Cc, 'var(--fig-cliff, rgba(150,150,160,.35))', `${fmt(m2)}M`, 'C'));
+            body += ln(O[0] + R, 110, Cc[0] - R, 110, 'ink', 1.2, '5 4');
+            const mx = O[0] + R + 12;
+            body += part(id, 'projectile', `${ball(mx, 104, 4, 'var(--ink)')}${tx(mx, 92, 'm', { anchor: 'middle', size: 17 })}${arr(id, mx + 8, 104, mx + 40, 104, 'ink', 1.6)}${tx(mx + 24, 96, 'v', { anchor: 'middle', size: 17 })}`);
+            body += part(id, 'neutral', `${ball(N[0], 110, 4, 'var(--ink)')}${tx(N[0] + 4, 100, 'N', { size: 18 })}`);
+            body += part(id, 'dims', `${dim(id, O[0], 190, N[0], 190)}${tx((O[0] + N[0]) / 2, 182, 'r', { anchor: 'middle', size: 18 })}${dim(id, O[0], 230, Cc[0], 230)}${tx((O[0] + Cc[0]) / 2, 222, `${fmt(s)}R`, { anchor: 'middle', size: 18 })}`);
+            return figure(id, 560, 260, body, label, key([['sphere-1', 'sphere of mass M'], ['sphere-2', 'sphere of mass 4M'], ['projectile', 'projectile m with speed v'], ['neutral', 'neutral point N'], ['dims', 'distances']]));
+        }
+    });
+
+    /* Fig 7.11  a hemispherical shell; arrows at its centre C and at a point P (Exercises 7.10, 7.11) */
+    reg('hemisphere_shell', {
+        title: 'Hemispherical shell with direction arrows at the centre C and at a point P',
+        use_when: 'Direction of the gravitational intensity of a hemispherical shell at its centre and on its flat face (Exercises 7.10, 7.11) — the figure only offers the choices.',
+        params: { point: { type: 'boolean', desc: 'draw P and its arrows d, e, f, g (default true)' } },
+        parts: 'shell, rim, centre-arrows, point-arrows',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const cx = 280, cy = 110, rx = 170, ry = 36;
+            let body = part(id, 'shell', `<path d="M${cx - rx},${cy} C${cx - rx + 20},${cy + 150} ${cx - 70},${cy + 190} ${cx},${cy + 190} C${cx + 70},${cy + 190} ${cx + rx - 20},${cy + 150} ${cx + rx},${cy} Z" style="fill:rgba(110,190,235,.6);stroke:var(--ink)" stroke-width="1.6"/>`);
+            body += part(id, 'rim', `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" style="fill:rgba(200,200,205,.9);stroke:var(--ink)" stroke-width="1.6"/>`);
+            const C = [cx, cy], A = (x, y, dx, dy, s) => `${arr(id, x, y, x + dx, y + dy, 'ink', 1.8)}${tx(x + dx * 1.25 + (dx > 0 ? 4 : dx < 0 ? -4 : 6), y + dy * 1.25 + (dy > 0 ? 10 : dy < 0 ? -2 : 6), s, { anchor: dx < 0 ? 'end' : 'start', size: 18, weight: 700 })}`;
+            body += part(id, 'centre-arrows', `${ball(C[0], C[1], 3.5, 'var(--ink)')}${tx(C[0] - 10, C[1] + 6, 'C', { anchor: 'end', size: 18, weight: 700 })}${A(C[0], C[1], 30, 0, 'a')}${A(C[0], C[1], 0, -26, 'b')}${A(C[0], C[1], 0, 26, 'c')}`);
+            if (p.point !== false) {
+                const P = [cx - 80, cy - 4];
+                body += part(id, 'point-arrows', `${ball(P[0], P[1], 3.5, 'var(--ink)')}${tx(P[0] - 8, P[1] - 8, 'P', { anchor: 'end', size: 18, weight: 700 })}${A(P[0], P[1], -20, 20, 'd')}${A(P[0], P[1], 0, 26, 'e')}${A(P[0], P[1], 28, 4, 'f')}${A(P[0], P[1], 24, -20, 'g')}`);
+            }
+            return figure(id, 560, 320, body, label, key([['shell', 'hemispherical shell'], ['rim', 'flat face'], ['centre-arrows', 'arrows a, b, c at the centre C'], ['point-arrows', 'arrows d, e, f, g at P']]));
         }
     });
 
