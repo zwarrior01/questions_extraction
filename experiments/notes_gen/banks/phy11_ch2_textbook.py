@@ -103,11 +103,11 @@ FIGURES = [
         "Upward is positive, so a = −9.8 m s⁻², v = −9.8t and y = −4.9t².",
         "panels", {"columns": 3, "panels": [
             panel(mp(("t (s)", 0, 3.1, [1, 2]), ("$a\\ (\\mathrm{m/s^2})$", -12, 0.3, [-5, -10]),
-                     curves=[{"id": "a", "fn": "-9.8", "from": 0, "to": 2.7, "label": "$-9.8\\ \\mathrm{m/s^2}$", "label_at": [1.0, -11.3]}], origin="0"), "acceleration"),
+                     curves=[{"id": "a", "fn": "-9.8", "from": 0, "to": 2.7, "label": "$-9.8\\ \\mathrm{m/s^2}$", "label_at": [1.0, -11.3]}], origin="0", play_to=5), "acceleration"),
             panel(mp(("t (s)", 0, 6.2, [1, 2, 3, 4, 5]), ("v (m/s)", -52, 1, [-10, -20, -30, -40, -50]),
-                     curves=[{"id": "v", "fn": "-9.8*t", "from": 0, "to": 5}], origin="0"), "velocity"),
+                     curves=[{"id": "v", "fn": "-9.8*t", "from": 0, "to": 5}], origin="0", play_to=5), "velocity"),
             panel(mp(("t (s)", 0, 5.0, [1, 2, 3, 4]), ("y (m)", -92, 2, [-20, -40, -60, -80]),
-                     curves=[{"id": "y", "fn": "-4.9*t^2", "from": 0, "to": 4.2}], origin="0"), "distance")]}),
+                     curves=[{"id": "y", "fn": "-4.9*t^2", "from": 0, "to": 4.2}], origin="0", play_to=5), "distance")]}),
     fig("Table 2.2", "2.4", "Galileo's law of odd numbers (Example 2.5)",
         "Positions of a body falling from rest after equal intervals τ, in units of y₀ = −½gτ²: the distances in successive intervals "
         "are in the ratio 1 : 3 : 5 : 7 : 9 : 11.",

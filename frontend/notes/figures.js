@@ -970,7 +970,13 @@
             panels: { type: 'array', required: true, desc: '2–6 panels: {tool, params, caption} (caption: e.g. "*Euglena*"; *…* is italic)' },
             columns: { type: 'number', min: 1, max: 4, desc: 'panels per row (default 2; a short last row is centred)' },
             letters: { type: 'boolean', desc: 'prefix captions with (a), (b), … (default true)' },
-            label_mode: { type: 'string', enum: ['text', 'numbers', 'blank'], desc: 'passed to every labelled panel' }
+            label_mode: { type: 'string', enum: ['text', 'numbers', 'blank'], desc: 'passed to every labelled panel' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: passed to every panel that can play (set by Play)' }
+        },
+        // panels play together when any of them can: one clock, as long as the longest
+        animate: {
+            param: 'at',
+            end: p => Math.max(0, ...(p.panels || []).map(q => { const a = (FAMILIES[q.tool] || {}).animate; try { return a ? +a.end(q.params || {}) || 0 : 0; } catch (e) { return 0; } }))
         },
         parts: 'each panel\'s own parts',
         example: { panels: [{ tool: 'triangle', params: { a: 5, b: 4, c: 3 }, caption: 'right-angled' }, { tool: 'triangle', params: { a: 6, b: 6, c: 6 }, caption: 'equilateral' }] },
@@ -991,7 +997,8 @@
             const letter = i => String.fromCharCode(97 + i);
             const kids = ps.map((q, i) => {
                 const fam = FAMILIES[q.tool];
-                const params = p.label_mode && fam.params.label_mode ? Object.assign({}, q.params, { label_mode: p.label_mode }) : q.params;
+                let params = p.label_mode && fam.params.label_mode ? Object.assign({}, q.params, { label_mode: p.label_mode }) : q.params;
+                if (p.at != null && fam.animate) params = Object.assign({}, params, { [fam.animate.param || 'at']: p.at });
                 const s = render(q.tool, params || {}, { id: `${id}-${letter(i)}`, label: q.caption || fam.title });
                 const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(s);
                 const w = m ? +m[1] : 560, h = m ? +m[2] : 320, k = CW / w;

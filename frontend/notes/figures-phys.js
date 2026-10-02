@@ -1311,9 +1311,12 @@
             texts: { type: 'array', desc: '{at [t, y], text, anchor, color}' },
             origin: { type: 'string', desc: 'label where the axes cross, e.g. "0" or "O"' },
             title: { type: 'string', desc: 'heading above the graph, e.g. "Positive a"' },
-            compact: { type: 'boolean', desc: 'a smaller drawing (300 wide) so its labels stay readable side by side in panels' }
+            compact: { type: 'boolean', desc: 'a smaller drawing (300 wide) so its labels stay readable side by side in panels' },
+            play_to: { type: 'number', min: 0, desc: 'makes the graph playable: Play draws the curves in time up to this t (the x axis is time)' },
+            at: { type: 'number', desc: 'time when played (set by Play): curves stop at t = at, with a dot and a time line' }
         },
         parts: 'the id of each curve, area and point',
+        animate: { param: 'at', end: p => p.play_to || 0, label: 't' },
         example: { x: { label: 't', min: 0, max: 5, ticks: [{ at: 4, label: 't' }] }, y: { label: 'v', min: 0, max: 5, ticks: [{ at: 1.2, label: 'v_0' }, { at: 4, label: 'v' }] },
             curves: [{ id: 'line', points: [[0, 1.2], [4, 4]], smooth: false }], guides: [{ from: [0, 4], to: [4, 4] }, { from: [4, 4], to: [4, 0] }], origin: '0' },
         validate(p) {
@@ -1362,10 +1365,14 @@
                 if (!s || s.length < 2) return;
                 const runs = [];
                 let run = [];
-                s.forEach(q => { if (inside(q)) run.push(S(q)); else { if (run.length > 1) runs.push(run); run = []; } });
+                // played: a curve of time stops at t = at (parametric curves are not functions of time)
+                const live = p.at != null && !c.xy, shown = live ? s.filter(q => q[0] <= p.at + 1e-9) : s;
+                if (live && shown.length && shown[shown.length - 1][0] < p.at && s.some(q => q[0] > p.at)) { const y = yAt(s, p.at); if (y != null) shown.push([p.at, y]); }
+                shown.forEach(q => { if (inside(q)) run.push(S(q)); else { if (run.length > 1) runs.push(run); run = []; } });
                 if (run.length > 1) runs.push(run);
                 if (!runs.length) return;
                 let h = runs.map(r => poly(r, col, c.width || 2.6, c.dashed)).join('');
+                if (live) { const e = runs[runs.length - 1][runs[runs.length - 1].length - 1]; h += `<circle cx="${num(e[0], 1)}" cy="${num(e[1], 1)}" r="5.5" style="fill:${cvar(col)};stroke:var(--paper, #fff)" stroke-width="1.5"/>`; }
                 (c.arrows || []).forEach(f => { h += arrowOn([].concat(...runs), f, col); });
                 if (c.label) {
                     const end = runs[runs.length - 1][runs[runs.length - 1].length - 1], at = c.label_at ? S(c.label_at) : [end[0] + 8, end[1] - 8];
@@ -1386,6 +1393,7 @@
             });
             (p.texts || []).forEach(t => { const [x, y] = S(t.at); front += tx(x, y, t.text, { anchor: t.anchor, color: t.color, size: t.size || 20 }); });
             if (p.origin) front += tx(fr.ay - 8, fr.ax + 22, p.origin, { anchor: 'end', size: 20 });
+            if (p.at != null && p.at >= p.x.min && p.at <= p.x.max) mid += ln(X(p.at), Y(p.y.min), X(p.at), Y(p.y.max), 'amber', 1.2, '3 4');
             front += tx(ylLeft ? fr.ay - 10 : fr.ay + 10, T - 4, yl, { anchor: ylLeft ? 'end' : 'start', size: 21 });
             if (p.title) front += tx((L + Rr) / 2, 30, p.title, { anchor: 'middle', size: 23 });
             return figure(id, W, H, back + fr.body + mid + front, label, key(keyList));
@@ -1395,6 +1403,8 @@
     /* ======================================================================
        Fig 2.1  velocity at an instant: chords on x = k tⁿ shrinking to the tangent
        ====================================================================== */
+    // chord widths; while played the second chord shrinks with time
+    const tangentDts = p => { const d = (p.dts || [2, 1]).slice(); if (p.at != null) d[d.length > 1 ? 1 : 0] = Math.max(0.02, 2 - 0.4 * p.at); return d; };
     reg('xt_tangent', {
         title: 'Instantaneous velocity: chords of an x–t curve shrinking to the tangent',
         use_when: 'Average velocity over Δt as the slope of a chord, instantaneous velocity as the slope of the tangent (Δt → 0), for x = k tⁿ (the book: x = 0.08 t³ at t = 4 s).',
@@ -1403,21 +1413,24 @@
             t0: { type: 'number', required: true, min: 0, desc: 'the instant P, s' },
             dts: { type: 'array', desc: 'chord widths Δt centred at t0, s (default [2, 1]); chords are labelled P₁P₂, Q₁Q₂' },
             tangent: { type: 'boolean', desc: 'draw the tangent T₁T₂ at P (default true)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s (set by Play): Q₁Q₂ shrinks from 2 s to 0.02 s over 5 s' },
             t_min: { type: 'number', desc: 'left end of the time axis (default t0 − 2)' }, t_max: { type: 'number', desc: 'right end (default t0 + 2)' },
             x_max: { type: 'number', desc: 'top of the x axis (default from the curve)' }
         },
         parts: 'curve, chord-1, chord-2, tangent, point-p',
         example: { k: 0.08, n: 3, t0: 4, dts: [2, 1], t_min: 2, t_max: 6, x_max: 20 },
         controls: [{ param: 'dts.1', label: 'Δt (Q₁Q₂)', min: 0.05, max: 2, step: 0.05, unit: 's' }, { param: 't0', label: 't at P', min: 1, max: 5, step: 0.5, unit: 's' }],
+        // Play: the chord Q₁Q₂ shrinks from Δt = 2 s to 0.02 s in 5 s and lies down on the tangent
+        animate: { param: 'at', end: () => 5, label: 'play' },
         readout(p) {
             const n = p.n || 3, x = t => p.k * t ** n, rows = [['x at P', fmt(x(p.t0), 'm')]];
-            (p.dts || [2, 1]).forEach((d, i) => rows.push([`Δx/Δt over ${fmt(d)} s (${i ? 'Q₁Q₂' : 'P₁P₂'})`, fmt((x(p.t0 + d / 2) - x(p.t0 - d / 2)) / d, 'm/s')]));
+            tangentDts(p).forEach((d, i) => rows.push([`Δx/Δt over ${fmt(d)} s (${i ? 'Q₁Q₂' : 'P₁P₂'})`, fmt((x(p.t0 + d / 2) - x(p.t0 - d / 2)) / d, 'm/s')]));
             rows.push(['slope of the tangent = n k t₀ⁿ⁻¹', fmt(n * p.k * p.t0 ** (n - 1), 'm/s'), 'good']);
             return rows;
         },
         validate(p) { const e = checkParams(this.params, p); if ((p.dts || []).length > 2) e.push('at most two chords'); return e; },
         render(p, id, label) {
-            const n = p.n || 3, x = t => p.k * t ** n, dts = p.dts || [2, 1];
+            const n = p.n || 3, x = t => p.k * t ** n, dts = tangentDts(p);
             const t1 = p.t_min != null ? p.t_min : Math.max(0, p.t0 - 2), t2 = p.t_max != null ? p.t_max : p.t0 + 2;
             const xm = p.x_max || x(t2) * 1.05, xs = niceTicks(0, xm, 10), ts = niceTicks(t1, t2, 8);
             const fr = frame({ id, L: 84, R: 486, T: 34, B: 286, x0: t1, x1: t2, y0: 0, y1: xm * 1.07, xLabel: 't (s)', yLabel: 'x (m)', xTicks: ts, yTicks: xs.filter(v => v > 0) });
@@ -1508,10 +1521,13 @@
         params: {
             d: { type: 'number', required: true, min: 1, max: 40, desc: 'distance the ruler falls before it is caught, cm' },
             g: { type: 'number', min: 0.1, desc: 'default 9.8' },
+            at: { type: 'number', min: 0, desc: 'time when played, s of slow motion (10× slower; set by Play)' },
             values: VALUES
         },
         parts: 'ruler, friends-hand, your-hand, fall',
         example: { d: 21 },
+        // Play: ten times slower than real life, so 0.2 s of falling takes 2 s
+        animate: { param: 'at', end: p => 10 * Math.sqrt(2 * p.d / 100 / (p.g || G)) + 1, label: 'play' },
         controls: [{ param: 'd', label: 'd', min: 2, max: 30, step: 1, unit: 'cm' }],
         readout(p) {
             const g = p.g || G, t = Math.sqrt(2 * p.d / 100 / g);
@@ -1538,6 +1554,18 @@
                     + `<ellipse cx="${x + gap}" cy="${y}" rx="9" ry="13" style="fill:${skin};stroke:var(--ink)" stroke-width="1.5"/>`;
             };
             const xa = 150, xb = 400, y0 = 64, catchY = y0 + rl + 4, d = clamp(p.d, 1, 30) * cm;
+            if (p.at != null) {
+                // slow motion on the left: the ruler falls ½gt² until the reaction time, then your fingers close on it
+                const g = p.g || G, tr = Math.sqrt(2 * p.d / 100 / g), t = Math.min(p.at / 10, tr), fall = Math.min(d, 0.5 * g * t * t * 100 * cm), caught = p.at / 10 >= tr;
+                let body = tx(xa, 28, caught ? 'caught!' : 'falling…', { anchor: 'middle', size: 20, color: caught ? 'green' : 'pencil' });
+                body += part(id, 'ruler', ruler(xa, y0 + fall) + ruler(xa, y0, true));
+                body += part(id, 'friends-hand', `${hand(xa, y0 + 16, true)}${tx(xa + 40, y0 - 8, "friend's hand", { size: 17 })}`);
+                body += part(id, 'your-hand', `${hand(xa, catchY, !caught)}${tx(xa + 30, catchY + 40, 'your hand', { size: 17 })}`);
+                body += part(id, 'fall', `${dim(id, xa - 44, y0, xa - 44, y0 + Math.max(fall, 7))}${tx(xa - 52, y0 + fall / 2 + 7, `${fmt(fall / cm)} cm`, { anchor: 'end', size: 19, color: 'a' })}`);
+                body += tx(330, 120, `t = ${(Math.round(t * 1000) / 1000).toFixed(3)} s`, { size: 22, weight: 700 }) + tx(330, 148, 'slow motion, 10×', { size: 17, color: 'pencil' })
+                    + tx(330, 184, `fallen ½gt² = ${fmt(fall / cm)} cm`, { size: 19 }) + (caught ? tx(330, 214, `reaction time ${fmt(tr, 's')}`, { size: 19, color: 'green' }) : '');
+                return figure(id, 560, Math.max(catchY + 56, y0 + d + rl + 16), body, label, key([['ruler', 'ruler'], ['friends-hand', "friend's hand"], ['your-hand', 'your thumb and forefinger'], ['fall', 'distance fallen so far']]));
+            }
             let body = tx(xa, 28, 'friend lets go', { anchor: 'middle', size: 20, color: 'pencil' }) + tx(xb, 28, 'you catch it', { anchor: 'middle', size: 20, color: 'pencil' });
             body += part(id, 'ruler', ruler(xa, y0) + ruler(xb, y0 + d));
             body += part(id, 'friends-hand', `${hand(xa, y0 + 16, false)}${tx(xa + 40, y0 - 8, "friend's hand", { size: 17 })}`);
