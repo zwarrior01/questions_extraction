@@ -3,6 +3,7 @@ Can a cheap model solve vector problems with our figure tools, and what does reu
 
     python experiments/notes_gen/figure_tool_llm_test.py              # both models, both ways, every problem
     python experiments/notes_gen/figure_tool_llm_test.py luna         # one model
+    python experiments/notes_gen/figure_tool_llm_test.py --only incline,equilibrium
 
 Each problem is solved two ways by each model:
   tool   the model writes {tool, params} for a figure tool (vector_diagram, vector_add, projectile) plus the worked
@@ -32,7 +33,7 @@ from diagram_experiment import MODELS, STYLE, call, sanitize_svg  # noqa: E402
 FIGTOOLS = os.path.join(HERE, "figtools.js")
 RUNS = os.path.join(HERE, "figure_tool_runs.json")
 OUT = os.path.join(ROOT, "frontend", "notes", "data", "diagrams", "tools")
-TOOLS = ["vector_diagram", "vector_add", "projectile"]
+TOOLS = ["vector_diagram", "vector_add", "projectile", "free_body"]
 
 # answer: {key: (value, tolerance)}; angles in degrees
 PROBLEMS = [
@@ -56,6 +57,14 @@ PROBLEMS = [
     {"id": "components", "source": "made up",
      "text": "A force of 20 N acts at 30° above the horizontal. Find its horizontal and vertical components.",
      "answer": {"horizontal": (17.32, 0.05), "vertical": (10.0, 0.05)}},
+    {"id": "incline", "source": "made up (Ch 4)",
+     "text": "A 5 kg block is pulled up a smooth (frictionless) incline of angle 30° by a force of 40 N parallel to the incline. Take g = 9.8 m/s². "
+             "Draw the free-body diagram and find the normal reaction and the acceleration of the block up the incline.",
+     "answer": {"normal_reaction": (42.4, 0.3), "acceleration": (3.1, 0.05)}},
+    {"id": "equilibrium", "source": "NCERT Example 4.6",
+     "text": "A mass of 6 kg is suspended by a rope of length 2 m from the ceiling. A force of 50 N in the horizontal direction is applied at the mid-point P of the rope. "
+             "What is the angle the rope makes with the vertical in equilibrium, and the tension in the upper half of the rope? Take g = 10 m/s². Neglect the mass of the rope.",
+     "answer": {"angle_with_vertical_deg": (39.8, 0.4), "upper_tension": (78.1, 0.3)}},
     {"id": "cricket", "source": "NCERT Example 3.8",
      "text": "A cricket ball is thrown at a speed of 28 m/s in a direction 30° above the horizontal. Calculate (a) the maximum height, (b) the time taken by the ball "
              "to return to the same level, and (c) the distance from the thrower to the point where the ball returns to the same level. Take g = 9.8 m/s².",
@@ -124,8 +133,14 @@ def figure_numbers(fig):
         return None, res.get("error") or "compute failed"
     nums = []
     r = res["result"]
-    for v in r.get("vectors", []) if isinstance(r, dict) else []:
+    for v in (r.get("vectors", []) + r.get("forces", [])) if isinstance(r, dict) else []:
+        if v.get("mag") is None:
+            continue
         nums += [v["mag"], abs(v["x"]), abs(v["y"]), abs(v["angle_deg"]), 90 - abs(v["angle_deg"]), abs(180 - abs(v["angle_deg"]))]
+    if isinstance(r, dict) and isinstance(r.get("acceleration"), dict):
+        nums += [abs(x) for x in r["acceleration"].values() if isinstance(x, (int, float))]
+    if isinstance(r, dict) and r.get("net_along_surface") is not None:
+        nums += [abs(r["net_along_surface"])]
     for k, v in (r.items() if isinstance(r, dict) else []):
         if isinstance(v, str):
             nums += [float(x.replace("−", "-")) for x in re.findall(r"[−-]?\d+(?:\.\d+)?", v)]
@@ -133,6 +148,7 @@ def figure_numbers(fig):
 
 
 def run(tag, pr, mode):
+    """one model, one problem, one way"""
     if mode == "tool":
         prompt = TOOL_PROMPT.format(tools="\n".join("- " + json.dumps(t, ensure_ascii=False) for t in catalog()), problem=pr["text"], answer=answer_keys(pr))
     else:
@@ -166,8 +182,10 @@ def run(tag, pr, mode):
 
 
 if __name__ == "__main__":
-    tags = sys.argv[1:] or list(MODELS)
-    jobs = [(t, pr, m) for t in tags for pr in PROBLEMS for m in ("tool", "svg")]
+    args = sys.argv[1:]
+    only = set(args[args.index("--only") + 1].split(",")) if "--only" in args else None
+    tags = [a for a in args if a in MODELS] or list(MODELS)
+    jobs = [(t, pr, m) for t in tags for pr in PROBLEMS if not only or pr["id"] in only for m in ("tool", "svg")]
 
     def go(job):
         t, pr, m = job
@@ -187,5 +205,7 @@ if __name__ == "__main__":
         r["date"] = str(date.today())
     old = json.load(open(RUNS, encoding="utf-8")) if os.path.exists(RUNS) else []
     json.dump(old + results, open(RUNS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump({"problems": PROBLEMS, "results": results}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # the gallery index keeps the latest result per (model, problem, way)
+    latest = {(r["model_tag"], r["problem"], r["mode"]): r for r in old + results}
+    json.dump({"problems": PROBLEMS, "results": list(latest.values())}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"done in {time.time() - t0:.0f}s")

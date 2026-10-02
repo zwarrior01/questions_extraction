@@ -27,6 +27,12 @@
        vector_diagram (Figs 3.1–3.12, 3.19, 3.20), path_limit (3.12 b–3.15), projectile (3.16, 3.17),
        circular_motion (3.18); beyond the book: vector_add
 
+     Class 11, Laws of Motion:
+       galileo_planes (Fig 4.1), free_body (4.2, 4.8 b c, 4.10–4.12, 4.15; any free-body diagram — adds forces with
+       vector_diagram's sum), impulse_catch (4.3), circular_motion string (4.4), train_drop (4.5), wall_bounce (4.6),
+       vector_diagram (4.7), rope_pull (4.8 a), contact_forces (4.9), pulley_blocks (4.12 a), friction_reducers (4.13),
+       banked_road (4.14); beyond the book: friction_ramp, incline_tilt, lift_scale, recoil
+
      Class 11, Gravitation:
        kepler_orbit (Figs 7.1 a, 7.2), ellipse_draw (7.1 b), position_vectors_3d (7.3),
        point_masses (7.4, 7.5, 7.9), cavendish (7.6), earth_g (7.7, 7.8), two_spheres (7.10),
@@ -965,7 +971,8 @@
         const hip = [x, gy - 62], neck = [x, gy - 112], head = [x, gy - 126];
         const f = facing;
         let arms;
-        if (pose === 'carry') arms = `M${neck[0]},${neck[1] + 8} L${x + f * 18},${gy - 92} L${x + f * 34},${gy - 98} M${neck[0]},${neck[1] + 8} L${x + f * 10},${gy - 86} L${x + f * 30},${gy - 92}`;
+        if (pose === 'stand') arms = `M${neck[0]},${neck[1] + 8} L${x - 12},${gy - 70} M${neck[0]},${neck[1] + 8} L${x + 12},${gy - 70}`;
+        else if (pose === 'carry') arms = `M${neck[0]},${neck[1] + 8} L${x + f * 18},${gy - 92} L${x + f * 34},${gy - 98} M${neck[0]},${neck[1] + 8} L${x + f * 10},${gy - 86} L${x + f * 30},${gy - 92}`;
         else arms = `M${neck[0]},${neck[1] + 8} L${x - f * 20},${gy - 106} L${x - f * 40},${gy - 112} M${neck[0]},${neck[1] + 8} L${x - f * 14},${gy - 98} L${x - f * 38},${gy - 106}`;
         const lean = pose === 'pull' ? f * -8 : 0;
         return `<g style="fill:none;stroke:var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(${lean} ${hip[0]} ${hip[1]})">
@@ -3030,6 +3037,8 @@
             triangle: { type: 'boolean', desc: 'draw the triangle v, v′, Δv beside the circle (default true when Δθ > 0)' },
             R: { type: 'number', min: 0.01, desc: 'radius, m (for the numbers)' }, v: { type: 'number', min: 0, desc: 'speed, m/s (for the numbers)' },
             full: { type: 'boolean', desc: 'draw the whole circle (default: the arc the book shows)' },
+            string: { type: 'boolean', desc: 'with full: a stone whirled on a string — the force towards the centre is the tension T = mv²/R (needs m for the number)' },
+            m: { type: 'number', min: 0, desc: 'mass, kg (with string)' },
             at: { type: 'number', min: 0, desc: 'time when played (set by Play): with full, the object goes round (one turn takes 4 s); otherwise v and v′ are drawn, carried to G and Δv joins their heads' }
         },
         parts: 'circle, r, v, dr, triangle, a',
@@ -3039,29 +3048,32 @@
         readout(p) {
             const rows = [];
             if (p.dtheta) rows.push(['|Δv| / v = |Δr| / R = 2 sin(Δθ/2)', fmt(2 * Math.sin((p.dtheta || 0) * Math.PI / 360))]);
+            if (p.string && p.m && p.R && p.v != null) rows.push(['tension T = m v² / R', fmt(p.m * p.v * p.v / p.R, 'N'), 'good']);
             if (p.R && p.v != null) rows.push(['a_c = v² / R (towards the centre)', fmt(p.v * p.v / p.R, 'm/s²'), 'good'], ['ω = v / R', fmt(p.v / p.R, 'rad/s')], ['period T = 2πR / v', fmt(2 * Math.PI * p.R / (p.v || 1e-9), 's')]);
             return rows;
         },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
-            const C = [170, 175], R = 130, d = (p.dtheta || 0) * Math.PI / 180, W = 560, H = 350, play = p.at != null && p.full;
+            const C = [170, 175], R = 130, d = (p.dtheta || 0) * Math.PI / 180, W = 560, H = 350, play = !!p.full;    // full: still figure = the moment t = 0.5 s
             // played without full: the book's figure drawn in stages (how far a stage from t0 to t1 has got)
             const ph = (t0, t1) => (p.at == null || p.full ? 1 : easeIO(clamp((p.at - t0) / (t1 - t0), 0, 1)));
             const pos = a => [C[0] + R * Math.cos(a), C[1] - R * Math.sin(a)], tng = a => [-Math.sin(a), -Math.cos(a)];   // screen tangent, anticlockwise
             let body = '';
             if (p.full || play) body += part(id, 'circle', `<circle cx="${C[0]}" cy="${C[1]}" r="${R}" style="fill:none;stroke:var(--fig-v)" stroke-width="2"/>`);
             else { const pts = []; for (let i = 0; i <= 60; i++) { const a = -1.25 + 2.6 * i / 60; pts.push(pos(a)); } body += part(id, 'circle', poly(pts, 'v', 2) + arrowOn(pts, 0.12, 'v') + arrowOn(pts, 0.9, 'v')); }
-            body += ball(C[0], C[1], 3, 'var(--ink)') + tx(C[0] - 10, C[1] + 6, 'C', { anchor: 'end', size: 19 });
+            if (!(p.full && p.string)) body += ball(C[0], C[1], 3, 'var(--ink)') + tx(C[0] - 10, C[1] + 6, 'C', { anchor: 'end', size: 19 });
             const vL = 62;
             if (play) {
-                const a = -Math.PI / 4 + 2 * Math.PI * p.at / 4, P = pos(a), t = tng(a);
+                const a = -Math.PI / 4 + 2 * Math.PI * (p.at != null ? p.at : 0.5) / 4, P = pos(a), t = tng(a);
                 let gh = '';
                 for (let k = 1; k <= 7; k++) { const q = pos(a - k * Math.PI / 6); gh += `<circle cx="${num(q[0], 1)}" cy="${num(q[1], 1)}" r="5" style="fill:var(--fig-v);opacity:${num(0.3 - k * 0.035, 2)}"/>`; }
-                body += part(id, 'r', gh + ln(C[0], C[1], P[0], P[1], 'ink', 1.4));
+                body += part(id, 'r', (p.at != null ? gh : '') + ln(C[0], C[1], P[0], P[1], 'ink', p.string ? 2.6 : 1.4) + (p.string ? `<circle cx="${C[0]}" cy="${C[1]}" r="9" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2"/>` + tx(C[0] - 14, C[1] + 26, 'hand', { anchor: 'end', size: 15 }) : ''));
                 body += part(id, 'v', arr(id, P[0], P[1], P[0] + t[0] * vL, P[1] + t[1] * vL, 'ink', 2.4) + tx(P[0] + t[0] * vL + 6, P[1] + t[1] * vL, 'v', { size: 19, weight: 700 }));
                 const u = unitTo(P, C);
-                body += part(id, 'a', arr(id, P[0], P[1], P[0] + u[0] * 52, P[1] + u[1] * 52, 'a', 2.4) + tx(P[0] + u[0] * 60, P[1] + u[1] * 60 + 5, 'a', { anchor: 'middle', size: 19, weight: 700, color: 'a' }));
-                body += ball(P[0], P[1], 7) + tx(380, 120, 'speed stays the same,', { size: 18 }) + tx(380, 144, 'direction keeps turning:', { size: 18 }) + tx(380, 168, 'a points to the centre', { size: 18, color: 'a' });
+                const fn = p.string ? 'T' : 'a';
+                body += part(id, 'a', arr(id, P[0], P[1], P[0] + u[0] * 52, P[1] + u[1] * 52, 'a', 2.4) + tx(P[0] + u[0] * 60 + u[1] * 14, P[1] + u[1] * 60 + 5 - u[0] * 14, fn, { anchor: 'middle', size: 19, weight: 700, color: 'a' }));
+                body += ball(P[0], P[1], 7) + tx(380, 120, p.string ? 'the string pulls' : 'speed stays the same,', { size: 18 }) + tx(380, 144, p.string ? 'the stone inwards:' : 'direction keeps turning:', { size: 18 })
+                    + tx(380, 168, p.string ? 'T turns its momentum' : 'a points to the centre', { size: 18, color: 'a' });
                 return figure(id, W, H, body, label, key([['circle', 'circular path'], ['v', 'velocity (tangent)'], ['a', 'centripetal acceleration']]));
             }
             if (d < 1e-6) {
@@ -3091,6 +3103,862 @@
                 body += part(id, 'triangle', tri);
             }
             return figure(id, W, H, body, label, key([['circle', 'circular path'], ['r', 'r and r′'], ['dr', 'Δr'], ['v', 'velocities v, v′'], ['triangle', 'Δv = v′ − v, pointing to the centre']]));
+        }
+    });
+
+    /* ======================================================================
+       Class 11, Laws of Motion (Ch 4)
+       ====================================================================== */
+    // a force's direction: degrees anticlockwise from +x, or a word; slope words are relative to a surface rising to the right by s°
+    const DIRS = { right: 0, up: 90, left: 180, down: 270 };
+    const DIR_WORDS = { right: 'to the right', left: 'to the left', up: 'straight up', down: 'straight down', up_slope: 'up the slope', down_slope: 'down the slope',
+        normal: 'perpendicular to the surface, out of it', into: 'perpendicular to the surface, into it' };
+    function dirDeg(f, s, where) {
+        if (typeof f.angle === 'number') return f.angle;
+        const d = f.dir != null ? f.dir : f.angle;
+        if (d in DIRS) return DIRS[d];
+        if (d === 'up_slope') return s;
+        if (d === 'down_slope') return s + 180;
+        if (d === 'normal') return s + 90;
+        if (d === 'into') return s - 90;
+        throw new Error(`${where}: give angle (degrees from +x) or dir (right|left|up|down|up_slope|down_slope|normal|into)`);
+    }
+    const ang360 = a => ((a % 360) + 360) % 360;
+    // forces as numbers: each force's components, the net force, and its parts along and across the surface
+    function fbdSolve(p) {
+        const s = (p.surface && p.surface.angle) || 0, rad = d => d * Math.PI / 180;
+        const forces = (p.forces || []).map((f, i) => {
+            const a = dirDeg(f, s, `forces[${i}]`), m = typeof f.mag === 'number' ? f.mag : null;
+            if (m != null && m < 0) throw new Error(`forces[${i}]: mag must be ≥ 0 (point it the other way instead)`);
+            return { name: f.name || f.label || `F${i + 1}`, label: f.label || f.name || `F${i + 1}`, mag: m, angle_deg: r4(ang360(a)), x: m == null ? null : r4(m * Math.cos(rad(a))), y: m == null ? null : r4(m * Math.sin(rad(a))) };
+        });
+        // the net force is the vector sum, worked out by the same code as vector_diagram's sum (one place for vector maths)
+        const known = forces.filter(f => f.mag != null), keys = known.map((f, i) => `f${i}`);
+        const vt = known.length ? vdResolve({ vectors: known.map((f, i) => ({ name: keys[i], mag: f.mag, angle: f.angle_deg })).concat([{ name: 'net', sum: keys }]) }).table : [];
+        const netRow = vt.find(v => v.name === 'net') || { x: 0, y: 0 }, nx = netRow.x, ny = netRow.y, nm = Math.hypot(nx, ny);
+        const big = Math.max(1e-9, ...known.map(f => f.mag)), zero = nm < 1e-3 * big;   // given sizes are rounded: within 0.1% counts as balanced
+        const along = nx * Math.cos(rad(s)) + ny * Math.sin(rad(s)), across = -nx * Math.sin(rad(s)) + ny * Math.cos(rad(s));
+        const out = { forces, net: { x: r4(zero ? 0 : nx), y: r4(zero ? 0 : ny), mag: r4(zero ? 0 : nm), angle_deg: zero ? null : r4(ang360(degOf(nx, ny))) }, equilibrium: zero };
+        if (p.surface) Object.assign(out, { net_along_surface: r4(zero ? 0 : along), net_perpendicular_to_surface: r4(zero ? 0 : across) });
+        if (forces.some(f => f.mag == null)) out.note = 'forces without mag are drawn but left out of the sums';
+        if (p.mass) {
+            out.acceleration = { x: r4(out.net.x / p.mass), y: r4(out.net.y / p.mass), mag: r4(out.net.mag / p.mass) };
+            if (p.surface) out.acceleration.along_surface = r4(out.net_along_surface / p.mass);
+        }
+        return out;
+    }
+    const FBD_STEP = 1.5;
+    reg('free_body', {
+        title: 'Free-body diagram: a body with the forces on it, the net force and the motion it causes',
+        use_when: 'Any free-body diagram: forces on a block, ball, car or point (weight, normal reaction, friction, tension, applied, spring, buoyancy), on level ground, on an incline or hanging; '
+            + 'components along and across a slope; equilibrium (net force zero); F = ma. The tool adds the forces itself; Play can draw them one by one and move the body under the net force.',
+        params: {
+            forces: { type: 'array', required: true, desc: 'each {label (e.g. "mg", "N", "T_1"), name (to refer to it), mag (size; arrows are drawn to scale), angle (degrees anticlockwise from +x) OR dir (right|left|up|down|up_slope|down_slope|normal|into), '
+                + 'value (write "= size unit" on the label), unknown (true: never write its size), color (ink|v|a|amber|green), dashed, note (caption for its step when played)}' },
+            body: { type: 'string', enum: ['box', 'dot', 'ball', 'car', 'block_cylinder', 'trolley'], desc: 'what the forces act on (default box; dot for a particle or a point of a rope)' },
+            body_label: { type: 'string', desc: 'written on the body, e.g. "m", "20 kg", "W"' },
+            surface: { type: 'object', desc: '{angle (degrees; > 0 rises to the right), label (angle name, default θ), kind (ground default | none)} — the body rests on it and slope words follow it' },
+            components: { type: 'array', desc: 'resolve a force along and across the surface (or an axis): {of (force name), axis ("surface" or degrees), labels [along, across] e.g. ["mg sin θ", "mg cos θ"], chain ("along" | "across": drawn head to tail ending at the force tip, that part first, instead of both from the body)}' },
+            net: { type: 'boolean', desc: 'draw the net force (the tool adds the forces); "net force = 0" is written when they cancel' },
+            acceleration: { type: 'object', desc: 'an acceleration arrow beside the body: {label (default a), angle or dir, value text e.g. "0.1 m s⁻²"}' },
+            mass: { type: 'number', min: 0, desc: 'kg: compute() gives a = F_net / m, and Play moves the body' },
+            move: { type: 'boolean', desc: 'Play moves the body along the surface (or along x) under the net force, a = F_net / m (needs mass)' },
+            v0: { type: 'number', desc: 'speed along the surface at the start, m/s (+ = up the slope / to the right), when it moves' },
+            values: { type: 'boolean', desc: 'write every known size on its label' }, unit: { type: 'string', desc: 'force unit (default N)' },
+            build: { type: 'boolean', desc: 'Play draws the forces one at a time in the order listed (then components, then the net force), before any motion' },
+            hints: { type: 'boolean', desc: 'false: no net force, no sizes of unknown forces (for questions)' },
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play)' }
+        },
+        parts: 'body, surface, force-<name>, components, net, acceleration',
+        example: { body: 'box', body_label: 'm', surface: { angle: 15 }, mass: 4, values: true,
+            forces: [{ label: 'mg', mag: 39.2, dir: 'down' }, { label: 'N', mag: 37.86, dir: 'normal' }, { label: 'f_s', mag: 10.15, dir: 'up_slope' }],
+            components: [{ of: 'mg', axis: 'surface', labels: ['mg sin θ', 'mg cos θ'] }], net: true, build: true },
+        compute(p) { return fbdSolve(p); },
+        readout(p) {
+            let s;
+            try { s = fbdSolve(p); } catch (e) { return []; }
+            if (p.hints === false) return [];
+            const u = p.unit || 'N', rows = [['net force', s.equilibrium ? '0 (equilibrium)' : `${fmt(s.net.mag, u)} at ${fmt(s.net.angle_deg)}° from +x`, 'good']];
+            if (p.surface && !s.equilibrium) rows.push(['along the surface / across it', `${fmt(s.net_along_surface, u)} / ${fmt(s.net_perpendicular_to_surface, u)}`]);
+            if (s.acceleration) rows.push(['a = F_net / m', fmt(p.surface ? s.acceleration.along_surface : s.acceleration.mag, 'm/s²'), 'good']);
+            return rows;
+        },
+        animate: { param: 'at', end: p => { try { return fbdTimes(p).end; } catch (e) { return 0; } }, label: 't' },
+        validate(p) { const e = checkParams(this.params, p); if (!e.length) { try { fbdSolve(p); (p.components || []).forEach((c, i) => { if (!(p.forces || []).some(f => (f.name || f.label) === c.of)) e.push(`components[${i}]: no force named "${c.of}"`); }); } catch (x) { e.push(x.message); } } return e; },
+        render(p, id, label) { return fbdRender(p, id, label); }
+    });
+    // when each part is drawn while playing, and how the body moves after that
+    function fbdTimes(p) {
+        const nF = (p.forces || []).length, build = p.build === true;
+        const steps = build ? nF + ((p.components || []).length ? 1 : 0) + (p.net && p.hints !== false ? 1 : 0) + (p.acceleration ? 1 : 0) : 0;
+        const buildEnd = steps ? steps * FBD_STEP + 0.3 : 0;
+        let move = null;
+        if (p.move && p.mass) {
+            const s = fbdSolve(p), a = (p.surface ? s.net_along_surface : s.net.x) / p.mass, v0 = p.v0 || 0;
+            if (Math.abs(a) > 1e-9 || Math.abs(v0) > 1e-9) {
+                // stops when it comes to rest (friction does not push it back); otherwise 3 s of motion
+                const tStop = a * v0 < 0 ? -v0 / a : Infinity, T = Math.min(3, tStop);
+                move = { a, v0, T };
+            }
+        }
+        return { steps, buildEnd, move, end: buildEnd + (move ? move.T + 0.4 : 0) };
+    }
+    function fbdRender(p, id, label) {
+        const sol = fbdSolve(p), sA = (p.surface && p.surface.angle) || 0, rad = d => d * Math.PI / 180, hints = p.hints !== false, unit = p.unit || 'N';
+        const times = fbdTimes(p), T = p.at, play = T != null;
+        const stepE = n => (!play || !times.steps ? 1 : easeIO(clamp((T - (n - 1) * FBD_STEP) / 1.1, 0, 1)));
+        // motion: distance along the surface so far (m) → px
+        let shift = 0, vNow = null;
+        if (play && times.move && T > times.buildEnd) {
+            const { a, v0, T: Tm } = times.move, t = Math.min(T - times.buildEnd, Tm), smax = Math.max(Math.abs(v0 * Tm + a * Tm * Tm / 2), 0.2);
+            const kpx = 150 / smax;
+            shift = (v0 * t + a * t * t / 2) * kpx;
+            vNow = v0 + a * t;
+        }
+        let W = 560;
+        const bodyKind = p.body || 'box', u = [Math.cos(rad(sA)), -Math.sin(rad(sA))], nrm = [-Math.sin(rad(sA)), -Math.cos(rad(sA))];
+        const half = { box: [30, 22], dot: [4, 4], ball: [20, 20], car: [50, 32], block_cylinder: [30, 22], trolley: [34, 20] }[bodyKind];
+        // arrows to scale: the largest is 110 px, none shorter than reaches past the body
+        const known = sol.forces.filter(f => f.mag != null), big = Math.max(1e-9, ...known.map(f => f.mag));
+        const minL = Math.max(34, Math.max(...half) + 22);
+        const len = f => (f.mag == null ? 80 : Math.max(minL, 110 * f.mag / big));
+        // lay the drawing out around the body centre C, then fit the height
+        const tips = sol.forces.map(f => [Math.cos(rad(f.angle_deg)) * len(f), -Math.sin(rad(f.angle_deg)) * len(f)]);
+        const ys = tips.map(q => q[1]).concat([-half[1] - (bodyKind === 'block_cylinder' ? 56 : 10), half[1] + (p.surface ? (Math.abs(sA) >= 0.5 ? 70 : 24) : 10)]), top = -Math.min(...ys) + 40, bottom = Math.max(...ys) + 44;
+        // as wide as the arrows and their names need (narrower figures stay readable side by side); a slope or motion needs the full width
+        if (!(p.surface && Math.abs(sA) >= 0.5) && !(p.move && p.mass) && !p.acceleration) W = clamp(2 * Math.max(half[0] + 30, ...tips.map(q => Math.abs(q[0]))) + 150, 300, 560);
+        const C0 = [W / 2 - (p.surface && sA ? 20 : 0), top], C = [C0[0] + u[0] * shift, C0[1] + u[1] * shift];
+        const H = top + bottom + (p.acceleration ? 10 : 0);
+        let body = '';
+        // the surface under the body
+        if (p.surface && p.surface.kind !== 'none') {
+            const contact0 = [C0[0] - nrm[0] * half[1], C0[1] - nrm[1] * half[1]];
+            if (Math.abs(sA) < 0.5) body += part(id, 'surface', ground(30, W - 30, contact0[1]));
+            else {
+                const drop = Math.min(70, 200 * Math.abs(Math.sin(rad(sA)))), sg = sA > 0 ? 1 : -1;
+                const foot = [contact0[0] - u[0] * drop / Math.abs(Math.sin(rad(sA))), contact0[1] - u[1] * drop / Math.abs(Math.sin(rad(sA)))];
+                const crest = [contact0[0] + u[0] * 190, contact0[1] + u[1] * 190], baseY = foot[1];
+                body += part(id, 'surface', shade([foot, crest, [crest[0], baseY]], 'var(--fig-cliff, rgba(150,150,160,.25))')
+                    + poly([foot, crest], 'ink', 2.2) + ln(Math.min(foot[0], crest[0]) - 10, baseY, Math.max(foot[0], crest[0]) + 10, baseY, 'ink', 2) + ln(crest[0], crest[1], crest[0], baseY, 'ink', 1.2, '5 4')
+                    + arc(foot[0], foot[1], 34, sg > 0 ? 0 : 180 - Math.abs(sA), sg > 0 ? Math.abs(sA) : 180, 'ink', 1.3)
+                    + tx(foot[0] + sg * 46, foot[1] - 6, p.surface.label || (p.values ? `${fmt(Math.abs(sA))}°` : 'θ'), { anchor: 'middle', size: 18 }));
+            }
+        }
+        // ghosts of the body where it was, every 0.5 s of the motion
+        if (play && times.move && T > times.buildEnd) {
+            const { a, v0 } = times.move, Tm = times.move.T, smax = Math.max(Math.abs(v0 * Tm + a * Tm * Tm / 2), 0.2), kpx = 150 / smax;
+            for (let t = 0; t < Math.min(T - times.buildEnd, Tm) - 1e-6; t += 0.5) {
+                const sh = (v0 * t + a * t * t / 2) * kpx, g = [C0[0] + u[0] * sh, C0[1] + u[1] * sh];
+                body += `<g opacity="0.22">${fbdBody(bodyKind, g, half, sA, '')}</g>`;
+            }
+        }
+        fbdBody.angles = sol.forces.map(f => f.angle_deg);
+        body += part(id, 'body', fbdBody(bodyKind, C, half, sA, p.body_label));
+        // label boxes already used, to keep names apart
+        const taken = [[C[0] - half[0] - 4, C[1] - half[1] - 4, C[0] + half[0] + 4, C[1] + half[1] + 4]];
+        const ov = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+        const placeLabel = (tip, dirv, text, size) => {
+            // beyond the arrow head, or beside it if that is crowded
+            const w = plainLen0(text) * size * 0.45 + 4, cands = [[dirv[0] * 14, dirv[1] * 14 + 6], [-dirv[1] * 16 + dirv[0] * 4, dirv[0] * 16 + 6], [dirv[1] * 16 + dirv[0] * 4, -dirv[0] * 16 + 6], [dirv[0] * 30, dirv[1] * 30 + 6]];
+            let best = null;
+            cands.forEach((o, i) => {
+                const x = tip[0] + o[0], y = tip[1] + o[1], anchor = Math.abs(o[0]) < 6 ? 'middle' : o[0] > 0 ? 'start' : 'end';
+                const x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, bx = [x0, y - size * 0.8, x0 + w, y + size * 0.2];
+                const sc = taken.reduce((c, t) => c + ov(bx, t), 0) * 10 + i * 30 + (bx[0] < 2 || bx[2] > W - 2 ? 2000 : 0);
+                if (!best || sc < best.sc) best = { x, y, anchor, bx, sc };
+            });
+            taken.push(best.bx);
+            return best;
+        };
+        const nameOf = (f, sf) => ((p.values || f.value) && sf.mag != null && !f.unknown ? `${sf.label} = ${fmt(sf.mag, unit)}` : sf.label);
+        let n = 0;
+        (p.forces || []).forEach((f, i) => {
+            const sf = sol.forces[i], e = stepE(++n);
+            if (e <= 0) return;
+            const L = len(sf) * e, d = [Math.cos(rad(sf.angle_deg)), -Math.sin(rad(sf.angle_deg))], tip = [C[0] + d[0] * L, C[1] + d[1] * L];
+            let h = arr(id, C[0], C[1], tip[0], tip[1], f.color || 'ink', 2.4, f.dashed);
+            if (e >= 1) { const lb = placeLabel(tip, d, nameOf(f, sf), 19); h += tx(lb.x, lb.y, nameOf(f, sf), { anchor: lb.anchor, size: 19, weight: 700, color: f.color }); }
+            body += part(id, `force-${slugify(sf.name)}`, h);
+        });
+        if ((p.components || []).length) {
+            const e = stepE(++n);
+            if (e > 0) {
+                let h = '';
+                (p.components || []).forEach(c => {
+                    const sf = sol.forces.find(f => f.name === c.of || f.label === c.of);
+                    if (!sf) return;
+                    const ax = c.axis == null || c.axis === 'surface' ? sA : +c.axis, L = len(sf), d = rad(sf.angle_deg - ax), pa = L * Math.cos(d), pp = L * Math.sin(d);
+                    const ua = [Math.cos(rad(ax)), -Math.sin(rad(ax))], un = [-Math.sin(rad(ax)), -Math.cos(rad(ax))];
+                    const A = [C[0] + ua[0] * pa * e, C[1] + ua[1] * pa * e], B = [C[0] + un[0] * pp * e, C[1] + un[1] * pp * e];
+                    const full = [C[0] + Math.cos(rad(sf.angle_deg)) * L, C[1] - Math.sin(rad(sf.angle_deg)) * L];
+                    if (c.chain) {
+                        // head to tail, ending at the force's tip (a right triangle): first one part from the body, then the other from its end
+                        const across1 = c.chain === 'across', P1 = across1 ? B : A, d1 = across1 ? un : ua, d2 = across1 ? ua : un, s1 = across1 ? pp : pa, s2 = across1 ? pa : pp;
+                        const Q = [C[0] + d1[0] * s1, C[1] + d1[1] * s1], Q2 = [Q[0] + d2[0] * s2 * e, Q[1] + d2[1] * s2 * e];
+                        h += arr(id, C[0], C[1], P1[0], P1[1], 'pencil', 1.8, true) + (e > 0.3 ? arr(id, Q[0], Q[1], Q2[0], Q2[1], 'pencil', 1.8, true) : '');
+                        if (e >= 1) {
+                            const labs = c.labels || [`${sf.label}∥`, `${sf.label}⊥`], lab1 = across1 ? labs[1] : labs[0], lab2 = across1 ? labs[0] : labs[1];
+                            const m1 = [(C[0] + Q[0]) / 2, (C[1] + Q[1]) / 2], m2 = [(Q[0] + full[0]) / 2, (Q[1] + full[1]) / 2];
+                            // each name beside the middle of its part, on the side away from the force arrow
+                            [[m1, s1 < 0 ? [-d1[0], -d1[1]] : d1, lab1, m2], [m2, s2 < 0 ? [-d2[0], -d2[1]] : d2, lab2, m1]].forEach(([m, dv, t, other]) => {
+                                let nn = [-dv[1], dv[0]];
+                                if ((m[0] + nn[0] - other[0]) ** 2 + (m[1] + nn[1] - other[1]) ** 2 < (m[0] - nn[0] - other[0]) ** 2 + (m[1] - nn[1] - other[1]) ** 2) nn = [-nn[0], -nn[1]];
+                                const lb = placeLabel([m[0] + nn[0] * 4 - dv[0] * 0, m[1] + nn[1] * 4], nn, t, 17);
+                                h += tx(lb.x, lb.y, t, { anchor: lb.anchor, size: 17, color: 'pencil' });
+                            });
+                        }
+                        return;
+                    }
+                    h += arr(id, C[0], C[1], A[0], A[1], 'pencil', 1.8, true) + arr(id, C[0], C[1], B[0], B[1], 'pencil', 1.8, true);
+                    if (e >= 1) {
+                        h += ln(full[0], full[1], A[0], A[1], 'pencil', 1, '3 4') + ln(full[0], full[1], B[0], B[1], 'pencil', 1, '3 4');
+                        const labs = c.labels || [`${sf.label}∥`, `${sf.label}⊥`], vals = [sf.mag != null ? sf.mag * Math.cos(d) : null, sf.mag != null ? sf.mag * Math.sin(d) : null];
+                        [[A, ua, pa], [B, un, pp]].forEach(([q, uu, s0], j) => {
+                            const dv = s0 < 0 ? [-uu[0], -uu[1]] : uu, t = p.values && vals[j] != null ? `${labs[j]} = ${fmt(Math.abs(vals[j]), unit)}` : labs[j];
+                            const lb = placeLabel(q, dv, t, 17);
+                            h += tx(lb.x, lb.y, t, { anchor: lb.anchor, size: 17, color: 'pencil' });
+                        });
+                    }
+                });
+                body += part(id, 'components', h);
+            }
+        }
+        if (p.net && hints) {
+            const e = stepE(++n);
+            if (e > 0) {
+                if (sol.equilibrium) { if (e >= 1) body += part(id, 'net', tx(W / 2, H + 14, 'net force = 0', { anchor: 'middle', size: 19, color: 'v' })); }
+                else {
+                    // along a force already drawn, the net force runs beside it, not on top of it
+                    const L = Math.max(minL, 110 * sol.net.mag / big) * e, d = [Math.cos(rad(sol.net.angle_deg)), -Math.sin(rad(sol.net.angle_deg))];
+                    const along = sol.forces.some(f => Math.abs(((f.angle_deg - sol.net.angle_deg + 540) % 360) - 180) < 8), sep = bodyKind === 'dot' ? 14 : Math.max(...half) + 16, off = along ? [d[1] * sep, -d[0] * sep] : [0, 0];
+                    const c0 = [C[0] + off[0], C[1] + off[1]], tip = [c0[0] + d[0] * L, c0[1] + d[1] * L];
+                    let h = arr(id, c0[0], c0[1], tip[0], tip[1], 'v', 3);
+                    if (e >= 1) { const t = p.values ? `F_net = ${fmt(sol.net.mag, unit)}` : 'F_net', lb = placeLabel(tip, d, t, 19); h += tx(lb.x, lb.y, t, { anchor: lb.anchor, size: 19, weight: 700, color: 'v' }); }
+                    body += part(id, 'net', h);
+                }
+            }
+        }
+        if (p.acceleration) {
+            const e = stepE(++n);
+            if (e > 0) {
+                const a = p.acceleration, ad = dirDeg(a, sA, 'acceleration'), d = [Math.cos(rad(ad)), -Math.sin(rad(ad))];
+                // beside the body, on whichever side is clearer of the force arrows
+                const off = Math.max(...half) + 70, sides = Array.from({ length: 8 }, (_, i) => [Math.cos((i - 1) * Math.PI / 4), Math.sin((i - 1) * Math.PI / 4)])
+                    .map(sd => [sd, Math.min(...tips.flatMap(t => [0.5, 1].map(f => Math.hypot(sd[0] * off - t[0] * f, sd[1] * off - t[1] * f))), 1e9) - (Math.abs(sd[1]) > 0.9 ? 0 : 0)]);
+                const side = sides.sort((x, y) => y[1] - x[1])[0][0], o = [C[0] + side[0] * off, C[1] + side[1] * off];
+                const b0 = [o[0] - d[0] * 30, o[1] - d[1] * 30], b1 = [o[0] + d[0] * 30 * (2 * e - 1), o[1] + d[1] * 30 * (2 * e - 1)];
+                body += part(id, 'acceleration', arr(id, b0[0], b0[1], b1[0], b1[1], 'a', 2.2) + (e >= 1 ? tx(o[0] + side[0] * 14 + 6, o[1] + side[1] * 14 + 6, a.value ? `${a.label || 'a'} = ${a.value}` : (a.label || 'a'), { size: 18, color: 'a' }) : ''));
+            }
+        }
+        if (vNow != null) {
+            const vd = vNow >= 0 ? u : [-u[0], -u[1]], L = Math.min(90, 14 + Math.abs(vNow) * 12), o = [C[0] + nrm[0] * (half[1] + 30), C[1] + nrm[1] * (half[1] + 30)];
+            if (Math.abs(vNow) > 1e-3) body += arr(id, o[0], o[1], o[0] + vd[0] * L, o[1] + vd[1] * L, 'green', 2) + tx(o[0] + vd[0] * L + 6, o[1] + vd[1] * L - 4, `v = ${fmt(Math.abs(vNow), 'm/s')}`, { size: 16, color: 'green' });
+        }
+        // the step being drawn, under the drawing
+        if (play && times.steps && T > 0 && T < times.buildEnd + 0.01) {
+            const k = clamp(Math.floor(T / FBD_STEP) + 1, 1, times.steps), nf = (p.forces || []).length;
+            let cap = '';
+            if (k <= nf) { const f = p.forces[k - 1], sf = sol.forces[k - 1]; cap = f.note || `${sf.label}${(p.values || f.value) && sf.mag != null && !f.unknown ? ` = ${fmt(sf.mag, unit)}` : ''}: ${DIR_WORDS[f.dir] || `at ${fmt(sf.angle_deg)}° from +x`}`; }
+            else {
+                const rest = [(p.components || []).length ? 'Resolve into parts along and across the surface' : null, p.net && hints ? (sol.equilibrium ? 'The forces cancel: net force = 0' : 'Add them: the net force') : null, p.acceleration ? 'The acceleration is along the net force' : null].filter(Boolean);
+                cap = rest[k - nf - 1] || '';
+            }
+            if (cap) body += tx(W / 2, H + (p.net && hints && sol.equilibrium ? 24 : 0) + 12, `${k}. ${cap}`, { anchor: 'middle', size: 18, color: 'v' });
+        }
+        return figure(id, W, H + (play && times.steps ? 22 : 0) + (p.net && hints && sol.equilibrium ? 24 : 0), body, label,
+            key([['body', 'the body'], ...sol.forces.map(f => [`force-${slugify(f.name)}`, f.label]), ['components', 'components'], ['net', 'net force']]));
+    }
+    const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'f';
+    // the body itself, centred at c and turned to the surface
+    function fbdBody(kind, c, half, sA, lab) {
+        const rot = ` transform="rotate(${num(-sA, 2)} ${num(c[0], 1)} ${num(c[1], 1)})"`, [hw, hh] = half;
+        let g = '';
+        if (kind === 'dot') {
+            // the point's name goes in the corner farthest from every force
+            const dirs = (fbdBody.angles || []), pick = [45, 135, 225, 315].map(a => [a, Math.min(360, ...dirs.map(d => Math.abs(((a - d + 540) % 360) - 180)))]).sort((x, y) => y[1] - x[1])[0][0];
+            const o = [Math.cos(pick * Math.PI / 180) * 14, -Math.sin(pick * Math.PI / 180) * 14 + 6];
+            return `<circle cx="${num(c[0], 1)}" cy="${num(c[1], 1)}" r="4" style="fill:var(--ink)"/>` + (lab ? tx(c[0] + o[0], c[1] + o[1], lab, { anchor: o[0] < 0 ? 'end' : 'start', size: 18 }) : '');
+        }
+        if (kind === 'ball') return ball(c[0], c[1], hw) + (lab ? tx(c[0], c[1] + 6, lab, { anchor: 'middle', size: 18 }) : '');
+        if (kind === 'car') {
+            const yb = c[1] - 4, bh = hh - 6, wy = c[1] + hh - 8;
+            g = `<path d="M${num(c[0] - hw + 16, 1)},${num(yb, 1)} L${num(c[0] - hw + 30, 1)},${num(c[1] - hh, 1)} L${num(c[0] + hw - 26, 1)},${num(c[1] - hh, 1)} L${num(c[0] + hw - 10, 1)},${num(yb, 1)} Z" style="fill:var(--fig-v);stroke:var(--ink)" stroke-width="1.8"/>`
+                + `<rect x="${num(c[0] - hw, 1)}" y="${num(yb, 1)}" width="${2 * hw}" height="${bh}" rx="7" style="fill:var(--fig-v);stroke:var(--ink)" stroke-width="1.8"/>`
+                + `<circle cx="${num(c[0] - hw + 16, 1)}" cy="${num(wy, 1)}" r="8" style="fill:var(--ink)"/><circle cx="${num(c[0] + hw - 16, 1)}" cy="${num(wy, 1)}" r="8" style="fill:var(--ink)"/>`;
+        } else if (kind === 'trolley') {
+            g = box(c[0] - hw, c[1] - hh, 2 * hw, 2 * hh - 8, 'var(--fig-box, #9CCBEA)') + `<circle cx="${num(c[0] - hw + 10, 1)}" cy="${num(c[1] + hh - 4, 1)}" r="5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.6"/><circle cx="${num(c[0] + hw - 10, 1)}" cy="${num(c[1] + hh - 4, 1)}" r="5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.6"/>`;
+        } else {
+            g = box(c[0] - hw, c[1] - hh, 2 * hw, 2 * hh);
+            if (kind === 'block_cylinder') g += `<rect x="${num(c[0] - 15, 1)}" y="${num(c[1] - hh - 46, 1)}" width="30" height="46" style="fill:var(--fig-cliff, rgba(150,150,160,.45));stroke:var(--ink)" stroke-width="1.8"/>`;
+        }
+        // the name sits in the top corner, clear of arrows drawn from the centre
+        return `<g${rot}>${g}</g>` + (lab ? tx(c[0] - hw + 5, c[1] - hh + 16, lab, { size: 15, weight: 700 }) : '');
+    }
+
+    // another figure placed inside this one (its own viewBox kept), w px wide at (x, y)
+    function embed(svgText, x, y, w) {
+        const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svgText), vw = m ? +m[1] : 560, vh = m ? +m[2] : 320;
+        return { svg: svgText.replace(/^<svg /, `<svg x="${num(x, 1)}" y="${num(y, 1)}" width="${num(w, 1)}" height="${num(w * vh / vw, 1)}" `), h: w * vh / vw };
+    }
+    const playE = (T, t0, t1) => (T == null ? 1 : easeIO(clamp((T - t0) / (t1 - t0), 0, 1)));
+
+    /* Fig 4.1  Galileo: a ball on one inclined plane (down speeds up, up slows down, level keeps going) and on a double incline */
+    function galileoMotion(p) {
+        const g = p.g || G, h = p.h || 1, a1 = (p.angle1 || 30) * Math.PI / 180, a2 = (p.angle2 != null ? p.angle2 : 30) * Math.PI / 180;
+        const s1 = h / Math.sin(a1), acc1 = g * Math.sin(a1), t1 = Math.sqrt(2 * s1 / acc1), v = Math.sqrt(2 * g * h);
+        const flat = a2 < 1e-6, acc2 = flat ? 0 : g * Math.sin(a2), t2 = flat ? Infinity : v / acc2, s2 = flat ? Infinity : h / Math.sin(a2);
+        return { g, h, a1, a2, s1, acc1, t1, v, flat, acc2, t2, s2 };
+    }
+    reg('galileo_planes', {
+        title: 'Galileo’s inclined planes: a ball rolling down, up, along the level, and on a double incline',
+        use_when: 'The law of inertia (first law): down a slope a ball speeds up, up a slope it slows down, on a level frictionless plane its speed stays the same; on a double incline it rises to the same height, and travels for ever if the second plane is level.',
+        params: {
+            mode: { type: 'string', enum: ['single', 'double'], desc: 'single: one plane (kind); double: down one plane and up another (Fig 4.1 b)' },
+            kind: { type: 'string', enum: ['down', 'up', 'level'], desc: 'single: which way the ball moves' },
+            angle1: { type: 'number', min: 5, max: 70, desc: 'slope of the first plane, degrees (default 30)' },
+            angle2: { type: 'number', min: 0, max: 70, desc: 'double: slope of the second plane, degrees; 0 = level (default 30)' },
+            h: { type: 'number', min: 0.1, desc: 'starting height, m (default 1)' }, g: { type: 'number', min: 0.1 },
+            at: { type: 'number', min: 0, desc: 'time when played (set by Play), slowed down so the run takes about 4 s' }
+        },
+        parts: 'plane, ball, path, same-height',
+        example: { mode: 'double', angle1: 30, angle2: 15 },
+        controls: p => (p.mode === 'double' ? [{ param: 'angle2', label: 'second slope', min: 0, max: 60, step: 5, unit: '°' }] : []),
+        animate: { param: 'at', end: () => 4.4, label: 't' },
+        readout(p) {
+            if (p.mode !== 'double') return [];
+            const s = galileoMotion(p);
+            return [['speed at the bottom √(2gh)', fmt(s.v, 'm/s')], ['distance up the second plane', s.flat ? 'never stops (no friction)' : fmt(s.s2, 'm'), 'good'], ['height reached', s.flat ? '—' : `${fmt(s.h, 'm')} (the same)`]];
+        },
+        compute(p) { const s = galileoMotion(p); return { speed_at_bottom: r4(s.v), distance_up_second_plane: s.flat ? null : r4(s.s2), height_reached: s.flat ? null : s.h, time_down: r4(s.t1), time_up: s.flat ? null : r4(s.t2) }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 560, T = p.at;
+            if (p.mode !== 'double') {
+                // one A-frame plane (or the level floor), the ball and its arrow
+                const kind = p.kind || 'down', H = 230, gy = 190, a = (p.angle1 || 30) * Math.PI / 180;
+                let body = ground(40, W - 40, gy);
+                const f = playE(T, 0.2, 3.8);
+                if (kind === 'level') {
+                    const x = 120 + 300 * (T == null ? 0 : f);
+                    body += part(id, 'plane', `<rect x="90" y="${gy - 12}" width="380" height="12" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="1.6"/>`);
+                    body += part(id, 'path', arr(id, 150, gy - 24, 420, gy - 24, 'ink', 2) + `<circle cx="430" cy="${gy - 24}" r="12" style="fill:none;stroke:var(--fig-v)" stroke-dasharray="4 3" stroke-width="1.6"/>`);
+                    body += part(id, 'ball', ball(x, gy - 24, 12)) + tx(W / 2, 36, 'level: the speed stays the same', { anchor: 'middle', size: 19 });
+                    return figure(id, W, H, body, label, key([['plane', 'level plane'], ['ball', 'ball'], ['path', 'its motion']]));
+                }
+                const L = 260, top = [140 + L * Math.cos(a) * 0, gy - L * Math.sin(a)], foot = [140 + L * Math.cos(a), gy];
+                body += part(id, 'plane', `<path d="M${num(top[0], 1)},${num(top[1], 1)} L${num(foot[0], 1)},${num(foot[1], 1)} L${num(top[0], 1)},${num(gy, 1)} Z" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="1.8"/>`);
+                const along = q => [top[0] + (foot[0] - top[0]) * q, top[1] + (foot[1] - top[1]) * q], nrm = [-Math.sin(a), -Math.cos(a)], off = q => { const b = along(q); return [b[0] + nrm[0] * 13, b[1] + nrm[1] * 13]; };
+                // down: speeds up (distance ∝ t²); up: slows down to rest at the top
+                const q = kind === 'down' ? 0.08 + 0.84 * (T == null ? 0 : f * f) : 0.92 - 0.84 * (T == null ? 0 : 1 - (1 - f) * (1 - f));
+                const s0 = kind === 'down' ? [0.2, 0.75] : [0.8, 0.25], A = off(s0[0]), B = off(s0[1]), end = off(kind === 'down' ? 0.92 : 0.08);
+                body += part(id, 'path', arr(id, A[0] + nrm[0] * 12, A[1] + nrm[1] * 12, B[0] + nrm[0] * 12, B[1] + nrm[1] * 12, 'ink', 2) + `<circle cx="${num(end[0], 1)}" cy="${num(end[1], 1)}" r="12" style="fill:none;stroke:var(--fig-v)" stroke-dasharray="4 3" stroke-width="1.6"/>`);
+                const bq = off(q);
+                body += part(id, 'ball', ball(bq[0], bq[1], 12)) + tx(W / 2 + 60, 40, kind === 'down' ? 'moving down: it speeds up' : 'moving up: it slows down', { anchor: 'middle', size: 19 });
+                return figure(id, W, H, body, label, key([['plane', 'inclined plane'], ['ball', 'ball'], ['path', 'its motion']]));
+            }
+            // double incline: down at angle1, up at angle2 (level: on for ever); no friction
+            const s = galileoMotion(p), gy = 230, H = 270;
+            const ext2 = s.flat ? Infinity : s.h / Math.tan(s.a2), ext1 = s.h / Math.tan(s.a1);
+            const k = Math.min(150, 200 / ext1, s.flat ? 1e9 : 320 / ext2), bx = 60 + ext1 * k, hpx = s.h * k;
+            const X = x => bx + x * k, Y = y => gy - y * k;
+            const left = [[X(-ext1), Y(s.h)], [X(0), Y(0)]], right = s.flat ? [[X(0), Y(0)], [W - 20, Y(0)]] : [[X(0), Y(0)], [X(ext2 * 1.08), Y(s.h * 1.08)]];
+            let body = `<line x1="20" y1="${gy + 8}" x2="${W - 20}" y2="${gy + 8}" style="stroke:var(--ink)" stroke-width="1.4"/>`;
+            for (let x = 26; x < W - 20; x += 14) body += ln(x, gy + 8, x - 8, gy + 16, 'ink', 1);
+            body += part(id, 'plane', poly([...left, ...right.slice(1)], 'ink', 3) + (s.flat ? ln(W - 140, Y(0), W - 20, Y(0), 'ink', 3) + tx(W - 30, Y(0) - 14, '→ on for ever', { anchor: 'end', size: 17 }) : ''));
+            body += part(id, 'same-height', ln(X(-ext1) - 10, Y(s.h), s.flat ? W - 20 : X(ext2) + 30, Y(s.h), 'pencil', 1.2, '6 5') + tx(X(-ext1) - 6, Y(s.h) - 8, 'starting height', { size: 15, color: 'pencil' }));
+            // the ball: Play runs the physics slowed so it all takes about 4 s
+            const total = s.flat ? s.t1 + (W - 60 - X(0)) / k / s.v : s.t1 + s.t2, f = total / 4, t = T == null ? null : Math.min(Math.max(0, T - 0.2) * f, total);
+            const pos = tt => {
+                if (tt <= s.t1) { const d = s.s1 - s.acc1 * tt * tt / 2; return [X(-d * Math.cos(s.a1)), Y(d * Math.sin(s.a1))]; }
+                const t2 = tt - s.t1, d = s.v * t2 - s.acc2 * t2 * t2 / 2;
+                return [X(d * Math.cos(s.a2)), Y(d * Math.sin(s.a2))];
+            };
+            const r = 11, lift = q => { const n = q[0] < X(0) ? [-Math.sin(s.a1), -Math.cos(s.a1)] : [Math.sin(s.a2), -Math.cos(s.a2)]; return [q[0] + n[0] * r, q[1] + n[1] * r]; };
+            const n1 = [-Math.sin(s.a1), -Math.cos(s.a1)].map(v => v * -1);
+            void n1; void hpx;
+            let gh = '';
+            if (t != null) for (let tt = 0; tt < t - 1e-9; tt += total / 12) { const q = lift(pos(tt)); gh += `<circle cx="${num(q[0], 1)}" cy="${num(q[1], 1)}" r="${r}" style="fill:var(--fig-v);opacity:.2"/>`; }
+            else body += part(id, 'path', (s.flat ? '' : `<circle cx="${num(lift(pos(total))[0], 1)}" cy="${num(lift(pos(total))[1], 1)}" r="${r}" style="fill:none;stroke:var(--fig-v)" stroke-dasharray="4 3" stroke-width="1.6"/>`)
+                + arrowOn([lift(pos(0)), lift(pos(s.t1 * 0.7))], 0.9, 'v'));
+            const q = lift(pos(t == null ? 0 : t));
+            body += part(id, 'ball', gh + ball(q[0], q[1], r));
+            return figure(id, W, H, body, label, key([['plane', 'the two planes'], ['ball', 'ball'], ['same-height', 'the height it started from']]));
+        }
+    });
+
+    /* Fig 4.3  catching a ball: the same change of momentum over a longer time needs a smaller force */
+    reg('impulse_catch', {
+        title: 'Catching a ball: hands held still versus drawn back (impulse = F Δt)',
+        use_when: 'Force depends on how fast momentum changes: a fielder draws the hands back to stop the ball over a longer time, so the force is smaller; impulse F Δt = Δp = mu is the same; F–t areas equal.',
+        params: {
+            m: { type: 'number', required: true, min: 0.001, desc: 'mass of the ball, kg' }, u: { type: 'number', required: true, min: 0.1, desc: 'speed of the ball, m/s' },
+            t1: { type: 'number', required: true, min: 0.001, desc: 'stopping time with the hands held still, s' },
+            t2: { type: 'number', required: true, min: 0.001, desc: 'stopping time with the hands drawn back, s' },
+            hints: { type: 'boolean', desc: 'false: no forces written (for questions)' },
+            at: { type: 'number', min: 0, desc: 'time when played: the ball comes in, then each catch in slow motion' }
+        },
+        parts: 'still, drawn-back, graph',
+        example: { m: 0.15, u: 20, t1: 0.01, t2: 0.1 },
+        controls: [{ param: 't2', label: 'Δt (drawn back)', min: 0.02, max: 0.3, step: 0.01, unit: 's' }],
+        animate: { param: 'at', end: () => 4, label: 't' },
+        readout(p) { const dp = p.m * p.u; return [['change of momentum mu', fmt(dp, 'kg m/s')], ['force, hands still: mu/Δt₁', fmt(dp / p.t1, 'N')], ['force, hands drawn back: mu/Δt₂', fmt(dp / p.t2, 'N'), 'good']]; },
+        compute(p) { const dp = p.m * p.u; return { impulse: r4(dp), force_still: r4(dp / p.t1), force_drawn_back: r4(dp / p.t2), ratio: r4(p.t2 / p.t1) }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 560, H = 330, T = p.at, hints = p.hints !== false, dp = p.m * p.u;
+            // each catch: ball arrives (0–1 s), then stops over its own time, played so the longer one takes 2 s
+            const k = 2 / Math.max(p.t1, p.t2), lanes = [{ y: 90, dt: p.t1, name: 'hands held still', back: 0 }, { y: 210, dt: p.t2, name: 'hands drawn back', back: 45 }];
+            let body = '';
+            lanes.forEach((ln0, i) => {
+                const tIn = T == null ? 1 : clamp(T / 1, 0, 1), tStop = T == null ? 1 : clamp((T - 1.2) / (ln0.dt * k), 0, 1);
+                const handX = 250 + ln0.back * (1 - (1 - tStop) * (1 - tStop)) * (T == null ? 0 : 1), bxs = T == null ? 242 : (tIn < 1 ? 40 + 202 * tIn : handX - 8);
+                const hand = `<path d="M${num(handX, 1)},${ln0.y - 26} q20,26 0,52" style="fill:none;stroke:var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M${num(handX + 4, 1)},${ln0.y - 18} l26,-6 M${num(handX + 4, 1)},${ln0.y + 18} l26,6" style="stroke:var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+                body += part(id, i ? 'drawn-back' : 'still', hand + ball(bxs, ln0.y, 11, 'var(--red, #d33)') + (T == null || tIn < 1 ? arr(id, bxs - 60, ln0.y, bxs - 18, ln0.y, 'v', 2) + tx(bxs - 40, ln0.y - 14, 'u', { anchor: 'middle', size: 18, color: 'v' }) : '')
+                    + (ln0.back && T == null ? arr(id, 250, ln0.y + 40, 300, ln0.y + 40, 'ink', 1.6) + tx(275, ln0.y + 58, 'hands move back', { anchor: 'middle', size: 15 }) : '')
+                    + tx(20, ln0.y - 40, `${ln0.name}: stops in Δt${i ? '₂' : '₁'} = ${fmt(ln0.dt, 's')}`, { size: 17 }));
+            });
+            // F–t graph: two rectangles of equal area mu
+            const gx = 360, gw = 130, gyb = 290, gh = 230, Fmax = dp / Math.min(p.t1, p.t2), tmax = Math.max(p.t1, p.t2) * 1.15;
+            const X = t => gx + t / tmax * gw, Y = F => gyb - F / Fmax * gh * 0.92;
+            let gr = arr(id, gx, gyb, gx + gw + 12, gyb, 'ink', 1.6) + arr(id, gx, gyb, gx, gyb - gh - 6, 'ink', 1.6) + tx(gx + gw + 10, gyb + 20, 't', { anchor: 'end', size: 18 }) + tx(gx - 6, gyb - gh, 'F', { anchor: 'end', size: 18 });
+            [[p.t1, 'a', '₁'], [p.t2, 'v', '₂']].forEach(([dt, c, sub]) => { gr += `<rect x="${gx}" y="${num(Y(dp / dt), 1)}" width="${num(X(dt) - gx, 1)}" height="${num(gyb - Y(dp / dt), 1)}" style="fill:${cvar(c)};fill-opacity:.25;stroke:${cvar(c)}" stroke-width="1.6"/>`
+                + tx(dt === Math.max(p.t1, p.t2) ? X(dt) - 4 : X(dt) + 4, Y(dp / dt) - 6, hints ? `F${sub} = ${fmt(dp / dt, 'N')}` : `F${sub}`, { size: 15, color: c, anchor: dt === Math.max(p.t1, p.t2) ? 'end' : 'start' }); });
+            body += part(id, 'graph', gr + tx(gx + gw / 2, gyb + 34, 'equal areas: F Δt = mu', { anchor: 'middle', size: 15, color: 'pencil' }));
+            return figure(id, W, H + 20, body, label, key([['still', 'hands held still'], ['drawn-back', 'hands drawn back'], ['graph', 'force against time']]));
+        }
+    });
+
+    /* Fig 4.5  a stone dropped from an accelerating train: after release only gravity acts */
+    function trainDrop(p) {
+        const g = p.g || G, h = p.h || 2.5, a = p.a != null ? p.a : 2, v0 = p.v0 != null ? p.v0 : 10, tf = Math.sqrt(2 * h / g);
+        return { g, h, a, v0, tf, stone_x: v0 * tf, train_x: v0 * tf + a * tf * tf / 2, behind: a * tf * tf / 2 };
+    }
+    reg('train_drop', {
+        title: 'A stone dropped from an accelerating train: no horizontal force once it is let go',
+        use_when: 'The second law is local in time: acceleration depends on the force now, not on the motion before. Once released, the stone has only g (no horizontal acceleration); seen from the train it falls back behind the window.',
+        params: {
+            a: { type: 'number', min: 0, desc: 'acceleration of the train, m/s² (default 2)' }, v0: { type: 'number', min: 0, desc: 'speed of the train at release, m/s (default 10)' },
+            h: { type: 'number', min: 0.2, desc: 'height of release above the ground, m (default 2.5)' }, g: { type: 'number', min: 0.1 },
+            frame: { type: 'string', enum: ['train', 'ground'], desc: 'the path as seen from the train (the book’s figure, default) or from the ground' },
+            at: { type: 'number', min: 0, desc: 'time when played (slowed down: the fall takes 3 s)' }
+        },
+        parts: 'train, stone, path',
+        example: { a: 2, v0: 10, h: 2.5 },
+        controls: [{ param: 'a', label: 'a of train', min: 0, max: 5, step: 0.5, unit: 'm/s²' }],
+        animate: { param: 'at', end: () => 3.4, label: 't' },
+        readout(p) { const s = trainDrop(p); return [['time to fall √(2h/g)', fmt(s.tf, 's')], ['horizontal acceleration of the stone', '0', 'note'], ['stone lands behind the release point (seen from the train): ½ a t²', fmt(s.behind, 'm'), 'good']]; },
+        compute(p) { const s = trainDrop(p); return { fall_time: r4(s.tf), stone_horizontal_distance: r4(s.stone_x), train_distance: r4(s.train_x), lands_behind_by: r4(s.behind) }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = trainDrop(p), W = 560, H = 340, gy = 290, T = p.at, ground0 = p.frame === 'ground';
+            const t = T == null ? s.tf : clamp(T / 3, 0, 1) * s.tf;
+            // metres to px: the release height fills 150 px; horizontal uses the same scale, squeezed if it would not fit
+            const k = Math.min(150 / s.h, ground0 ? 380 / Math.max(s.train_x, 1e-6) : 1e9), kx = ground0 ? k : Math.min(k, 150 / Math.max(s.behind, 1e-6));
+            const doorX0 = ground0 ? 90 : 260, trainShift = ground0 ? (s.v0 * t + s.a * t * t / 2) * kx : 0;
+            const doorX = doorX0 + trainShift, relY = y => gy - 18 - y * k;
+            let body = `<line x1="10" y1="${gy}" x2="${W - 10}" y2="${gy}" style="stroke:var(--ink)" stroke-width="2"/>`;
+            // the carriage, its door at the back (left) end; the stone is let go just outside it
+            const cx = doorX - 34;
+            body += part(id, 'train', `<rect x="${num(cx, 1)}" y="${gy - 200}" width="250" height="168" rx="4" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2"/>`
+                + `<rect x="${num(doorX - 14, 1)}" y="${gy - 180}" width="44" height="120" style="fill:none;stroke:var(--ink)" stroke-width="1.8"/>`
+                + [cx + 40, cx + 200].map(x => `<circle cx="${num(x, 1)}" cy="${gy - 20}" r="18" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.2"/><circle cx="${num(x, 1)}" cy="${gy - 20}" r="4" style="fill:var(--ink)"/>`).join('')
+                + arr(id, cx + 260, gy - 120, cx + 320, gy - 120, 'a', 2.4) + tx(cx + 290, gy - 130, 'a (train)', { anchor: 'middle', size: 16, color: 'a' }));
+            // the stone: from the train it falls back by ½ a t²; from the ground it keeps the speed it had
+            const sx = tt => ground0 ? doorX0 - 46 + s.v0 * tt * kx : doorX - 46 - s.a * tt * tt / 2 * kx, sy = tt => relY(s.h - s.g * tt * tt / 2);
+            let path = '';
+            const n = 6;
+            for (let i = 0; i <= n; i++) {
+                const tt = s.tf * i / n;
+                if (tt > t + 1e-9) break;
+                const x = sx(tt), y = sy(tt);
+                path += `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="5" style="fill:var(--fig-v);opacity:${i === n || tt + s.tf / n > t ? 1 : 0.45}"/>` + (i < n && i % 2 ? arr(id, x, y + 6, x, y + 34, 'ink', 1.4) + tx(x - 6, y + 30, 'a', { anchor: 'end', size: 15 }) : '');
+            }
+            body += part(id, 'path', path) + tx(20, 30, ground0 ? 'seen from the ground: the stone keeps its speed v₀' : 'seen from the train: it falls back behind the door', { size: 17 });
+            body += tx(20, 52, 'after release: a = g, straight down (no horizontal force)', { size: 16, color: 'pencil' });
+            return figure(id, W, H, body, label, key([['train', 'accelerating train'], ['path', 'the stone’s positions, with its acceleration']]));
+        }
+    });
+
+    /* Fig 4.6  balls bouncing off a wall: the impulse is normal to the wall */
+    reg('wall_bounce', {
+        title: 'A ball rebounding from a rigid wall at the same speed: the impulse (and force) is normal to the wall',
+        use_when: 'Impulse = change of momentum; a ball striking a wall head-on or obliquely at the same speed; the y-component of momentum is unchanged, the x-component reverses: impulse 2mu cos θ along the normal.',
+        params: {
+            angle: { type: 'number', required: true, min: 0, max: 80, desc: 'angle with the normal to the wall, degrees (0 = head-on)' },
+            u: { type: 'number', min: 0, desc: 'speed before and after, m/s (for the numbers)' }, m: { type: 'number', min: 0, desc: 'mass, kg (for the numbers)' },
+            impulse: { type: 'boolean', desc: 'draw the impulse on the ball (normal to the wall, away from it)' },
+            at: { type: 'number', min: 0, desc: 'time when played: the ball comes in and goes out' }
+        },
+        parts: 'wall, in, out, normal, impulse, axes',
+        example: { angle: 30, u: 5, m: 0.2 },
+        animate: { param: 'at', end: () => 3, label: 't' },
+        readout(p) { const m = p.m || 1, u = p.u || 1, th = p.angle * Math.PI / 180; return [['impulse along x (normal)', `−2mu cos θ = ${fmt(-2 * m * u * Math.cos(th), 'N s')}`, 'good'], ['impulse along y', '0']]; },
+        compute(p) { const th = p.angle * Math.PI / 180, m = p.m || 1, u = p.u || 1; return { impulse_x: r4(-2 * m * u * Math.cos(th)), impulse_y: 0, impulse_mag: r4(2 * m * u * Math.cos(th)), direction: 'normal to the wall, away from it (on the ball)' }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 560, H = 300, wx = 420, cy = 150, th = p.angle * Math.PI / 180, L = 200, T = p.at;
+            let body = part(id, 'wall', ln(wx, 30, wx, 270, 'ink', 2.6) + Array.from({ length: 17 }, (_, i) => ln(wx, 36 + i * 14, wx + 10, 28 + i * 14, 'ink', 1.2)).join(''));
+            body += part(id, 'axes', arr(id, 60, 270, 60, 230, 'ink', 1.4) + arr(id, 60, 270, 100, 270, 'ink', 1.4) + tx(56, 232, 'y', { anchor: 'end', size: 17 }) + tx(100, 288, 'x', { size: 17 }));
+            const hit = [wx - 4, cy], din = [Math.cos(th), Math.sin(th)];   // coming in: rightwards and down
+            const A = [hit[0] - din[0] * L, hit[1] - din[1] * L], B = [hit[0] - din[0] * L, hit[1] + din[1] * L];
+            if (p.angle < 0.5) {
+                body += part(id, 'in', arr(id, 120, cy - 8, 300, cy - 8, 'v', 2.2) + tx(210, cy - 18, 'u', { anchor: 'middle', size: 19 }));
+                body += part(id, 'out', arr(id, 400, cy + 8, 220, cy + 8, 'v', 2.2) + tx(310, cy + 30, 'u', { anchor: 'middle', size: 19 }));
+            } else {
+                body += part(id, 'normal', ln(hit[0] - 190, cy, hit[0], cy, 'ink', 1.2, '6 5'));
+                body += part(id, 'in', arr(id, A[0], A[1], hit[0] - din[0] * 18, hit[1] - din[1] * 18, 'v', 2.2) + tx((A[0] + hit[0]) / 2 + 6, (A[1] + hit[1]) / 2 - 10, 'u', { size: 19 }));
+                body += part(id, 'out', arr(id, hit[0] - din[0] * 18, hit[1] + din[1] * 18, B[0], B[1], 'v', 2.2) + tx((B[0] + hit[0]) / 2 + 6, (B[1] + hit[1]) / 2 + 22, 'u', { size: 19 }));
+                const deg = Math.round(p.angle);
+                body += arc(hit[0], hit[1], 36, 180, 180 + deg, 'ink', 1.2) + arc(hit[0], hit[1], 36, 180 - deg, 180, 'ink', 1.2)
+                    + tx(hit[0] - 42, cy - 22, `${deg}°`, { anchor: 'end', size: 15 }) + tx(hit[0] - 42, cy + 34, `${deg}°`, { anchor: 'end', size: 15 });
+            }
+            if (p.impulse) body += part(id, 'impulse', arr(id, hit[0] - 14, cy, hit[0] - 90, cy, 'a', 3) + tx(hit[0] - 90, cy - 12, 'impulse', { size: 16, color: 'a' }));
+            // the ball: in along the first path, out along the second
+            const f = T == null ? null : clamp(T / 2.6, 0, 1);
+            if (f == null) body += ball(p.angle < 0.5 ? 110 : A[0], p.angle < 0.5 ? cy : A[1], 9);
+            else {
+                const ins = p.angle < 0.5 ? [[110, cy], [wx - 12, cy]] : [A, [hit[0] - din[0] * 10, hit[1] - din[1] * 10]], outs = p.angle < 0.5 ? [[wx - 12, cy], [110, cy]] : [[hit[0] - din[0] * 10, hit[1] + din[1] * 10], B];
+                const seg = f < 0.5 ? ins : outs, q = (f < 0.5 ? f : f - 0.5) * 2;
+                body += ball(seg[0][0] + (seg[1][0] - seg[0][0]) * q, seg[0][1] + (seg[1][1] - seg[0][1]) * q, 9);
+            }
+            return figure(id, W, H, body, label, key([['wall', 'rigid wall'], ['in', 'velocity before'], ['out', 'velocity after'], ['impulse', 'impulse on the ball']]));
+        }
+    });
+
+    /* Fig 4.8 (a)  a mass hung by a rope, pulled sideways at the middle: equilibrium of the point P */
+    function ropePull(p) {
+        const W = p.W != null ? p.W : (p.m || 6) * (p.g || 10), F = p.F, th = Math.atan2(F, W);
+        return { W, F, theta_deg: th * 180 / Math.PI, T1: Math.hypot(F, W), T2: W };
+    }
+    reg('rope_pull', {
+        title: 'A weight hung by a rope, pulled sideways at a point P: equilibrium of three forces',
+        use_when: 'Equilibrium of concurrent forces: tensions T₁ (upper rope), T₂ (lower rope, = W) and a horizontal pull F at P; T₁ cos θ = W, T₁ sin θ = F, tan θ = F/W.',
+        params: {
+            W: { type: 'number', min: 0, desc: 'weight hung, N (or give m and g)' }, m: { type: 'number', min: 0, desc: 'mass hung, kg' }, g: { type: 'number', min: 0.1, desc: 'default 10' },
+            F: { type: 'number', required: true, min: 0, desc: 'horizontal pull at P, N' },
+            L1: { type: 'number', min: 0, desc: 'rope above P, m (label only, default 1)' }, L2: { type: 'number', min: 0, desc: 'rope below P, m (label only, default 1)' },
+            values: VALUES, hints: { type: 'boolean', desc: 'false: θ is not worked out on the figure (it is drawn to scale but named θ)' }
+        },
+        parts: 'ceiling, rope, pull, weight, angle',
+        example: { m: 6, g: 10, F: 50 },
+        controls: [{ param: 'F', label: 'F', min: 0, max: 150, step: 5, unit: 'N' }],
+        readout(p) { const s = ropePull(p); return [['tan θ = F / W', fmt(s.F / s.W)], ['θ', `${fmt(s.theta_deg)}°`, 'good'], ['T₁ = √(F² + W²)', fmt(s.T1, 'N')], ['T₂ = W', fmt(s.T2, 'N')]]; },
+        compute(p) { const s = ropePull(p); return { theta_deg: r4(s.theta_deg), T1: r4(s.T1), T2: r4(s.T2) }; },
+        validate(p) { const e = checkParams(this.params, p); if (p.W == null && p.m == null) e.push('give W, or m (and g)'); return e; },
+        render(p, id, label) {
+            const s = ropePull(p), W = 380, H = 380, top = [140, 40], L = 140, th = s.theta_deg * Math.PI / 180, v = p.values !== false;
+            const P = [top[0] + L * Math.sin(th), top[1] + L * Math.cos(th)], M = [P[0], P[1] + 110];
+            let body = part(id, 'ceiling', ceiling(60, 240, top[1]));
+            body += part(id, 'rope', ln(top[0], top[1], P[0], P[1], 'ink', 2.2) + ln(P[0], P[1], M[0], M[1] - 14, 'ink', 2.2) + ball(P[0], P[1], 4, 'var(--ink)')
+                + tx(P[0] - 10, P[1] + 6, 'P', { anchor: 'end', size: 18 }) + tx((top[0] + P[0]) / 2 - 12 * Math.cos(th), (top[1] + P[1]) / 2 + 12 * Math.sin(th) + 14, `${fmt(p.L1 || 1)} m`, { anchor: 'end', size: 16 })
+                + tx(P[0] - 10, (P[1] + M[1]) / 2, `${fmt(p.L2 || 1)} m`, { anchor: 'end', size: 16 }) + tx((top[0] + P[0]) / 2 + 12, (top[1] + P[1]) / 2 - 6, 'T₁', { size: 17 }) + tx(P[0] + 8, P[1] + 40, 'T₂', { size: 17 }));
+            body += part(id, 'angle', ln(top[0], top[1], top[0], top[1] + 90, 'pencil', 1.2, '5 4') + arc(top[0], top[1], 40, -90, -90 + s.theta_deg, 'ink', 1.3)
+                + tx(top[0] + 54 * Math.sin(th / 2), top[1] + 54 * Math.cos(th / 2) + 6, p.hints === false ? 'θ' : `θ = ${fmt(s.theta_deg)}°`, { anchor: 'middle', size: 16 }));
+            body += part(id, 'pull', arr(id, P[0] + 4, P[1], P[0] + 90, P[1], 'a', 2.4) + tx(P[0] + 96, P[1] + 6, v ? `${fmt(s.F)} N` : 'F', { size: 18, color: 'a' }));
+            body += part(id, 'weight', box(M[0] - 16, M[1] - 14, 32, 26) + tx(M[0] - 22, M[1] + 6, 'W', { anchor: 'end', size: 17 }) + arr(id, M[0], M[1] + 12, M[0], M[1] + 60, 'ink', 2) + tx(M[0] + 8, M[1] + 56, v ? `${fmt(s.W)} N` : 'W', { size: 17 }));
+            return figure(id, W, H, body, label, key([['rope', 'rope'], ['pull', 'horizontal pull'], ['weight', 'weight'], ['angle', 'angle with the vertical']]));
+        }
+    });
+
+    /* Fig 4.9  contact forces: tension (crane), spring force, viscous drag, buoyancy */
+    reg('contact_forces', {
+        title: 'Examples of contact forces: tension in a crane rope, a spring force, viscous drag, buoyancy',
+        use_when: 'Contact forces in mechanics: tension T in a rope, spring force kx, viscous drag in a liquid, upthrust (buoyant force) on a body in a fluid — each with the weight mg.',
+        params: { kind: { type: 'string', required: true, enum: ['crane', 'spring', 'stir', 'immersed'], desc: 'which example' } },
+        parts: 'object, force',
+        example: { kind: 'spring' },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 300, H = 320;
+            let body = '';
+            if (p.kind === 'crane') {
+                body += part(id, 'object', `<path d="M210,300 L230,60 L250,300 Z M220,180 L240,180 M215,240 L245,240 M225,120 L235,120" style="fill:none;stroke:var(--ink)" stroke-width="1.8"/>`
+                    + ln(230, 60, 70, 60, 'ink', 2.4) + ln(250, 300, 290, 300, 'ink', 2) + ln(80, 62, 80, 150, 'ink', 1.6) + box(64, 150, 32, 26, 'var(--fig-v)'));
+                body += part(id, 'force', arr(id, 80, 150, 80, 108, 'ink', 2) + tx(72, 114, 'T', { anchor: 'end', size: 18 }) + arr(id, 80, 176, 80, 220, 'ink', 2) + tx(72, 222, 'mg', { anchor: 'end', size: 18 })
+                    + arr(id, 150, 60, 190, 60, 'ink', 1.8) + tx(170, 50, 'T', { anchor: 'middle', size: 18 }));
+            } else if (p.kind === 'spring') {
+                body += ceiling(100, 200, 30) + `<g transform="rotate(90 150 40)">${coil(150, 290, 40, 12, 14)}</g>` + part(id, 'object', `<rect x="128" y="190" width="44" height="50" rx="3" style="fill:var(--fig-cliff, rgba(150,150,160,.5));stroke:var(--ink)" stroke-width="2"/>`);
+                body += part(id, 'force', arr(id, 186, 196, 186, 156, 'ink', 2) + tx(194, 170, 'kx', { size: 18 }) + arr(id, 150, 240, 150, 290, 'ink', 2) + tx(158, 290, 'mg', { size: 18 }));
+            } else if (p.kind === 'stir') {
+                body += part(id, 'object', `<rect x="40" y="150" width="220" height="120" style="fill:var(--fig-v);fill-opacity:.35;stroke:var(--ink)" stroke-width="1.6"/>` + Array.from({ length: 6 }, (_, i) => `<path d="M50,${170 + i * 17} q20,-6 40,0 t40,0 t40,0 t40,0 t40,0" style="fill:none;stroke:var(--ink)" stroke-width="1" opacity=".6"/>`).join('')
+                    + ln(110, 250, 200, 40, 'ink', 4));
+                body += part(id, 'force', arr(id, 150, 120, 200, 120, 'v', 2) + tx(175, 110, 'rod moves', { anchor: 'middle', size: 15, color: 'v' }) + arr(id, 150, 210, 100, 210, 'a', 2.4) + tx(96, 200, 'viscous drag', { anchor: 'end', size: 15, color: 'a' }));
+            } else {
+                body += part(id, 'object', `<path d="M70,80 L90,290 L210,290 L230,80" style="fill:none;stroke:var(--ink)" stroke-width="2.2"/><path d="M77,130 L223,130 L210,290 L90,290 Z" style="fill:var(--fig-v);fill-opacity:.3;stroke:none"/>`
+                    + `<rect x="130" y="190" width="40" height="34" style="fill:var(--fig-cliff, rgba(150,150,160,.6));stroke:var(--ink)" stroke-width="1.8"/>`);
+                body += part(id, 'force', arr(id, 150, 190, 150, 150, 'v', 2.2) + tx(158, 160, 'upthrust', { size: 15, color: 'v' }) + arr(id, 150, 224, 150, 266, 'ink', 2.2) + tx(158, 262, 'mg', { size: 16 }));
+            }
+            return figure(id, W, H, body, label, key([['object', 'the body'], ['force', 'contact force and weight']]));
+        }
+    });
+
+    /* Fig 4.12  a block on a table pulled by a hanging block over a pulley (or two blocks over a pulley) */
+    function pulleySolve(p) {
+        const g = p.g || G, m1 = p.m1, m2 = p.m2, mu = p.mu_k || 0;
+        if (p.mode === 'atwood') { const a = (m2 - m1) * g / (m1 + m2); return { a, T: m1 * (g + a), moves: Math.abs(a) > 1e-9 }; }
+        const pull = m2 * g, fr = mu * m1 * g;
+        if (pull <= fr) return { a: 0, T: pull, friction: pull, moves: false };
+        const a = (pull - fr) / (m1 + m2);
+        return { a, T: m1 * a + fr, friction: fr, moves: true };
+    }
+    reg('pulley_blocks', {
+        title: 'Blocks joined by a string over a pulley: a trolley on a table pulled by a hanging block (or two hanging blocks)',
+        use_when: 'Connected bodies and tension: m₂g − T = m₂a, T − μ_k m₁g = m₁a; the Atwood machine a = (m₂ − m₁)g/(m₁ + m₂). Play moves them.',
+        params: {
+            m1: { type: 'number', required: true, min: 0.01, desc: 'kg: the body on the table (Atwood: the left block)' }, m2: { type: 'number', required: true, min: 0.01, desc: 'kg: the hanging block (Atwood: the right block)' },
+            mu_k: { type: 'number', min: 0, desc: 'coefficient of kinetic friction on the table (default 0)' }, g: { type: 'number', min: 0.1 },
+            mode: { type: 'string', enum: ['table', 'atwood'], desc: 'default table' }, values: VALUES,
+            hints: { type: 'boolean', desc: 'false: no tension or acceleration worked out (for questions)' },
+            at: { type: 'number', min: 0, desc: 'time when played: the blocks move' }
+        },
+        parts: 'table, trolley, string, pulley, hanging, forces',
+        example: { m1: 20, m2: 3, mu_k: 0.04, g: 10 },
+        controls: [{ param: 'm2', label: 'm₂', min: 0.5, max: 20, step: 0.5, unit: 'kg' }, { param: 'mu_k', label: 'μ_k', min: 0, max: 0.5, step: 0.01 }],
+        animate: { param: 'at', end: p => (pulleySolve(p).moves ? 2.5 : 0), label: 't' },
+        readout(p) { const s = pulleySolve(p); return p.hints === false ? [] : [['acceleration a', fmt(s.a, 'm/s²'), 'good'], ['tension T', fmt(s.T, 'N'), 'good']]; },
+        compute(p) { const s = pulleySolve(p); return { acceleration: r4(s.a), tension: r4(s.T), moves: s.moves, ...(s.friction != null ? { friction: r4(s.friction) } : {}) }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const s = pulleySolve(p), g = p.g || G, W = 560, T = p.at, v = p.values !== false;
+            const d = T == null || !s.moves ? 0 : Math.min(120, 0.5 * Math.abs(s.a) * T * T * 40) * Math.sign(s.a);   // px moved (scaled)
+            if (p.mode === 'atwood') {
+                const H = 400, pc = [280, 70], r = 34, dd = clamp(d, -90, 90), yL = 200 - dd, yR = 200 + dd;    // a > 0: m₂ (right) goes down
+                let body = ceiling(220, 340, 20) + ln(pc[0], 20, pc[0], pc[1], 'ink', 2) + part(id, 'pulley', `<circle cx="${pc[0]}" cy="${pc[1]}" r="${r}" style="fill:none;stroke:var(--ink)" stroke-width="2.4"/>`);
+                body += part(id, 'string', ln(pc[0] - r, pc[1], pc[0] - r, yL, 'ink', 1.8) + ln(pc[0] + r, pc[1], pc[0] + r, yR, 'ink', 1.8));
+                body += part(id, 'trolley', box(pc[0] - r - 22, yL, 44, 40) + tx(pc[0] - r, yL + 26, v ? `${fmt(p.m1)} kg` : 'm₁', { anchor: 'middle', size: 15 }));
+                body += part(id, 'hanging', box(pc[0] + r - 22, yR, 44, 40) + tx(pc[0] + r, yR + 26, v ? `${fmt(p.m2)} kg` : 'm₂', { anchor: 'middle', size: 15 }));
+                body += part(id, 'forces', arr(id, pc[0] - r - 40, yL + 4, pc[0] - r - 40, yL - 36, 'ink', 1.8) + tx(pc[0] - r - 46, yL - 26, 'T', { anchor: 'end', size: 17 })
+                    + arr(id, pc[0] - r - 40, yL + 40, pc[0] - r - 40, yL + 84, 'ink', 1.8) + tx(pc[0] - r - 46, yL + 82, 'm₁g', { anchor: 'end', size: 17 })
+                    + arr(id, pc[0] + r + 40, yR + 4, pc[0] + r + 40, yR - 36, 'ink', 1.8) + tx(pc[0] + r + 46, yR - 26, 'T', { size: 17 })
+                    + arr(id, pc[0] + r + 40, yR + 40, pc[0] + r + 40, yR + 84, 'ink', 1.8) + tx(pc[0] + r + 46, yR + 82, 'm₂g', { size: 17 }));
+                return figure(id, W, H, body, label, key([['pulley', 'pulley'], ['string', 'string'], ['forces', 'tensions and weights']]));
+            }
+            const H = 330, ty = 120, edge = 380, pc = [edge + 22, ty - 22], r = 20, bx = 110 + d, hy = 200 + d;
+            let body = part(id, 'table', `<line x1="40" y1="${ty}" x2="${edge}" y2="${ty}" style="stroke:var(--ink)" stroke-width="2.4"/>` + Array.from({ length: 24 }, (_, i) => ln(48 + i * 14.4, ty, 40 + i * 14.4, ty + 9, 'ink', 1.1)).join(''));
+            body += part(id, 'pulley', `<circle cx="${pc[0]}" cy="${pc[1]}" r="${r}" style="fill:none;stroke:var(--ink)" stroke-width="2.2"/>` + ln(edge, ty, pc[0], pc[1], 'ink', 1.6));
+            body += part(id, 'trolley', box(bx, ty - 56, 90, 44) + `<circle cx="${bx + 16}" cy="${ty - 7}" r="6" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.6"/><circle cx="${bx + 74}" cy="${ty - 7}" r="6" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.6"/>`
+                + tx(bx + 45, ty - 26, 'W', { anchor: 'middle', size: 19, weight: 700 }) + tx(bx + 45, ty - 66, v ? `${fmt(p.m1)} kg` : 'm₁', { anchor: 'middle', size: 17 }));
+            body += part(id, 'string', ln(bx + 90, pc[1] - r, pc[0], pc[1] - r, 'ink', 1.6) + ln(pc[0] + r, pc[1], pc[0] + r, hy, 'ink', 1.6));
+            body += part(id, 'hanging', box(pc[0] + r - 14, hy, 28, 22) + tx(pc[0] + r - 20, hy + 16, v ? `${fmt(p.m2)} kg` : 'm₂', { anchor: 'end', size: 16 }) + tx(pc[0] + r + 22, hy + 16, 'w', { size: 16 }));
+            body += part(id, 'forces', arr(id, bx + 100, ty - 52, bx + 140, ty - 52, 'ink', 1.8) + tx(bx + 140, ty - 60, 'T', { size: 17 })
+                + (p.mu_k ? arr(id, bx - 4, ty - 4, bx - 44, ty - 4, 'ink', 1.8) + tx(bx - 46, ty - 10, 'f_k', { anchor: 'end', size: 17 }) : '')
+                + arr(id, pc[0] + r, hy - 4, pc[0] + r, hy - 40, 'ink', 1.6) + tx(pc[0] + r + 6, hy - 28, 'T', { size: 17 })
+                + arr(id, pc[0] + r, hy + 22, pc[0] + r, hy + 66, 'ink', 1.6) + tx(pc[0] + r + 6, hy + 66, v ? `${fmt(p.m2 * g)} N` : 'm₂g', { size: 16 }));
+            return figure(id, 490, H, body, label, key([['trolley', 'trolley on the table'], ['hanging', 'hanging block'], ['string', 'string'], ['forces', 'tension, friction, weight']]));
+        }
+    });
+
+    /* Fig 4.13  ways of reducing friction: ball bearings, an air cushion */
+    reg('friction_reducers', {
+        title: 'Reducing friction: ball bearings between moving parts, a cushion of air',
+        use_when: 'Rolling friction is much smaller than sliding friction (ball bearings); a thin cushion of air between surfaces (air-cushion puck, hovercraft) reduces friction further.',
+        params: { kind: { type: 'string', required: true, enum: ['bearings', 'air_cushion'] }, at: { type: 'number', min: 0, desc: 'time when played: the shaft turns and the balls roll; air flows out' } },
+        parts: 'outer, balls, shaft, balloon, disc, air',
+        example: { kind: 'bearings' },
+        animate: { param: 'at', end: () => 4, label: 't' },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 300, H = 300, T = p.at || 0;
+            let body = '';
+            if (p.kind === 'bearings') {
+                const c = [150, 150], R1 = 110, R2 = 58, rb = (R1 - R2) / 2 - 3, rm = (R1 + R2) / 2, turn = T * 60;   // shaft turns; balls roll at half the angle
+                body += part(id, 'outer', `<circle cx="${c[0]}" cy="${c[1]}" r="${R1 + 14}" style="fill:var(--fig-cliff, rgba(150,150,160,.35));stroke:var(--ink)" stroke-width="2"/><circle cx="${c[0]}" cy="${c[1]}" r="${R1}" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2"/>`);
+                let balls = '';
+                for (let i = 0; i < 8; i++) { const a = (i * 45 + turn / 2) * Math.PI / 180, q = [c[0] + rm * Math.cos(a), c[1] + rm * Math.sin(a)]; balls += `<circle cx="${num(q[0], 1)}" cy="${num(q[1], 1)}" r="${num(rb, 1)}" style="fill:var(--fig-v);stroke:var(--ink)" stroke-width="1.6"/>` + ln(q[0], q[1], q[0] + rb * Math.cos(a * 3), q[1] + rb * Math.sin(a * 3), 'ink', 1); }
+                body += part(id, 'balls', balls) + part(id, 'shaft', `<circle cx="${c[0]}" cy="${c[1]}" r="${R2}" style="fill:var(--fig-cliff, rgba(150,150,160,.6));stroke:var(--ink)" stroke-width="2"/>` + ln(c[0], c[1], c[0] + R2 * Math.cos(turn * Math.PI / 180), c[1] + R2 * Math.sin(turn * Math.PI / 180), 'ink', 2));
+                body += tx(c[0], 292, 'balls roll between the parts', { anchor: 'middle', size: 16 });
+            } else {
+                const cy = 230;
+                body += part(id, 'disc', `<ellipse cx="150" cy="${cy}" rx="110" ry="24" style="fill:var(--fig-cliff, rgba(150,150,160,.3));stroke:var(--ink)" stroke-width="2"/>`);
+                body += part(id, 'balloon', `<path d="M150,${cy - 26} L150,${cy - 60}" style="stroke:var(--ink)" stroke-width="6"/><ellipse cx="150" cy="${cy - 130}" rx="60" ry="72" style="fill:var(--fig-v);stroke:var(--ink)" stroke-width="2"/>`
+                    + tx(220, cy - 160, 'balloon', { size: 15 }));
+                let air = '';
+                for (let i = 0; i < 4; i++) { const o = ((T * 40 + i * 20) % 80); air += ln(150 - 40 - o, cy + 30, 150 - 70 - o, cy + 30, 'v', 1.4) + ln(150 + 40 + o, cy + 30, 150 + 70 + o, cy + 30, 'v', 1.4); }
+                body += part(id, 'air', air + tx(150, cy + 56, 'cushion of air under the disc', { anchor: 'middle', size: 15, color: 'v' }));
+            }
+            return figure(id, W, H, body, label, key(p.kind === 'bearings' ? [['outer', 'outer ring'], ['balls', 'ball bearings'], ['shaft', 'shaft']] : [['balloon', 'inflated balloon'], ['disc', 'plastic disc with hole'], ['air', 'air cushion']]));
+        }
+    });
+
+    /* Fig 4.14  a car on a level road and on a banked road: what provides the centripetal force */
+    function bankSolve(p) {
+        const g = p.g || G, th = (p.theta || 0) * Math.PI / 180, mu = p.mu_s || 0, R = p.R || 1, t = Math.tan(th);
+        const den = 1 - mu * t;
+        return { g, th, mu, R, vmax: den > 0 ? Math.sqrt(R * g * (mu + t) / den) : Infinity, vo: Math.sqrt(R * g * t), vlevel: Math.sqrt(mu * R * g) };
+    }
+    reg('banked_road', {
+        title: 'Car turning on a level road (friction provides the centripetal force) and on a banked road (N sin θ + f cos θ)',
+        use_when: 'Circular motion of a car: on a level road f = mv²/R ≤ μ_s mg so v_max = √(μ_s R g); on a banked road N cos θ = mg + f sin θ, N sin θ + f cos θ = mv²/R, v_max = √(Rg(μ_s + tan θ)/(1 − μ_s tan θ)), no friction needed at v_o = √(Rg tan θ).',
+        params: {
+            mode: { type: 'string', required: true, enum: ['level', 'banked'] },
+            theta: { type: 'number', min: 0, max: 60, desc: 'banking angle, degrees (banked)' }, mu_s: { type: 'number', min: 0, desc: 'coefficient of static friction' },
+            R: { type: 'number', min: 0.1, desc: 'radius of the turn, m (for the numbers)' }, g: { type: 'number', min: 0.1 },
+            hints: { type: 'boolean', desc: 'false: no speeds worked out (for questions)' }
+        },
+        parts: 'road, car, forces, components',
+        example: { mode: 'banked', theta: 15, mu_s: 0.2, R: 300 },
+        controls: p => (p.mode === 'banked' ? [{ param: 'theta', label: 'θ', min: 0, max: 45, step: 1, unit: '°' }, { param: 'mu_s', label: 'μ_s', min: 0, max: 1, step: 0.05 }] : [{ param: 'mu_s', label: 'μ_s', min: 0, max: 1, step: 0.05 }]),
+        readout(p) {
+            if (p.hints === false) return [];
+            const s = bankSolve(p);
+            return p.mode === 'level' ? [['v_max = √(μ_s R g)', fmt(s.vlevel, 'm/s'), 'good']] : [['v_max = √(Rg(μ_s + tan θ)/(1 − μ_s tan θ))', isFinite(s.vmax) ? fmt(s.vmax, 'm/s') : 'no limit', 'good'], ['no friction needed at v_o = √(Rg tan θ)', fmt(s.vo, 'm/s')]];
+        },
+        compute(p) { const s = bankSolve(p); return p.mode === 'level' ? { v_max: r4(s.vlevel) } : { v_max: isFinite(s.vmax) ? r4(s.vmax) : null, v_optimum: r4(s.vo) }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 760, s = bankSolve(p), th = p.theta || 0;
+            let body = '', H;
+            if (p.mode === 'level') {
+                // top view: the turn, its centre O and radius R, the car with a = v²/R towards O
+                H = 330;
+                const O = [70, 170];
+                body += part(id, 'road', [150, 190].map(r => `<path d="M${O[0] + r * Math.cos(-0.9)},${O[1] + r * Math.sin(-0.9)} A${r},${r} 0 0 1 ${num(O[0] + r * Math.cos(0.9), 1)},${num(O[1] + r * Math.sin(0.9), 1)}" style="fill:none;stroke:var(--ink)" stroke-width="2"/>`).join('')
+                    + ball(O[0], O[1], 3.5, 'var(--ink)') + tx(O[0] - 8, O[1] + 6, 'O', { anchor: 'end', size: 18 }) + ln(O[0], O[1], O[0] + 170 * Math.cos(-0.5), O[1] + 170 * Math.sin(-0.5), 'ink', 1.2, '4 4') + tx(O[0] + 70, O[1] - 60, 'R', { size: 18 }));
+                body += part(id, 'car', box(O[0] + 162, O[1] - 16, 16, 32, 'var(--fig-v)') + tx(O[0] + 200, O[1] + 6, 'speed = v', { size: 18 }));
+                body += part(id, 'forces', arr(id, O[0] + 156, O[1], O[0] + 80, O[1], 'a', 2.2) + tx(O[0] + 110, O[1] + 24, 'a = v²/R', { anchor: 'middle', size: 16, color: 'a' }));
+                const fb = embed(fbdRender({ body: 'car', surface: { angle: 0 }, forces: [{ label: 'N', mag: 10, dir: 'up' }, { label: 'mg', mag: 10, dir: 'down' }, { label: 'f', mag: 5, dir: 'left' }] }, `${id}-fbd`, 'forces on the car'), 400, 0, 340);
+                H = Math.max(H, fb.h + 30);
+                body += fb.svg + tx(570, fb.h + 18, 'front view: friction f towards the centre', { anchor: 'middle', size: 15, color: 'pencil' });
+            } else {
+                // the car on the banked road with a = v²/R towards the centre (left), and its free-body diagram resolved
+                const left = embed(fbdRender({ body: 'car', surface: { angle: th, label: 'θ' }, forces: [{ label: 'N', mag: 10, dir: 'normal' }, { label: 'mg', mag: 8.1, dir: 'down' }, { label: 'f', mag: 6, dir: 'down_slope' }],
+                    acceleration: { label: 'a = v²/R', dir: 'left' } }, `${id}-car`, 'car on a banked road'), 0, 0, 420);
+                // (forces consistent with the turn: N cos θ = mg + f sin θ, and N sin θ + f cos θ to the left)
+                const right = embed(fbdRender({ body: 'dot', forces: [{ label: 'N', mag: 10, angle: 90 + th }, { label: 'mg', mag: 8.1, dir: 'down' }, { label: 'f', mag: 6, angle: 180 + th }],
+                    components: [{ of: 'N', axis: 0, labels: ['N sin θ', 'N cos θ'], chain: 'across' }, { of: 'f', axis: 0, labels: ['f cos θ', 'f sin θ'], chain: 'along' }] }, `${id}-fbd`, 'components'), 420, 0, 340);
+                H = Math.max(left.h, right.h) + 10;
+                body += part(id, 'car', left.svg) + part(id, 'components', right.svg);
+            }
+            return figure(id, W, H, body, label, key([['road', 'the turn'], ['car', 'car'], ['forces', 'forces'], ['components', 'components of N and f']]));
+        }
+    });
+
+    /* Beyond the book: pushing harder and harder — static friction matches the push up to μ_s N, then the block slides with μ_k N */
+    function frictionAt(p, F) {
+        const g = p.g || G, N = p.m * g, fsMax = p.mu_s * N, fk = p.mu_k * N;
+        return F <= fsMax ? { f: F, sliding: false, N, fsMax, fk } : { f: fk, sliding: true, N, fsMax, fk, a: (F - fk) / p.m };
+    }
+    reg('friction_ramp', {
+        title: 'Static and kinetic friction as the applied force grows (friction against applied force)',
+        use_when: 'Static friction is self-adjusting: it equals the applied force up to (f_s)max = μ_s N; once the block slides, kinetic friction μ_k N (smaller) acts and the block accelerates.',
+        params: {
+            m: { type: 'number', required: true, min: 0.01, desc: 'mass of the block, kg' }, mu_s: { type: 'number', required: true, min: 0, desc: 'coefficient of static friction' },
+            mu_k: { type: 'number', required: true, min: 0, desc: 'coefficient of kinetic friction (≤ μ_s)' }, g: { type: 'number', min: 0.1 },
+            F: { type: 'number', min: 0, desc: 'applied force shown on the still figure, N (default 0.7 of the limit)' },
+            at: { type: 'number', min: 0, desc: 'time when played: the push grows steadily to 1.5 × the limit over 5 s' }
+        },
+        parts: 'block, graph',
+        example: { m: 2, mu_s: 0.5, mu_k: 0.3 },
+        controls: [{ param: 'mu_s', label: 'μ_s', min: 0.1, max: 1, step: 0.05 }, { param: 'mu_k', label: 'μ_k', min: 0.05, max: 1, step: 0.05 }],
+        animate: { param: 'at', end: () => 5, label: 't' },
+        readout(p) { const s = frictionAt(p, 0); return [['normal reaction N = mg', fmt(s.N, 'N')], ['(f_s)max = μ_s N', fmt(s.fsMax, 'N'), 'good'], ['kinetic friction f_k = μ_k N', fmt(s.fk, 'N')]]; },
+        compute(p) { const s = frictionAt(p, 0); return { normal: r4(s.N), static_max: r4(s.fsMax), kinetic: r4(s.fk) }; },
+        validate(p) { const e = checkParams(this.params, p); if (p.mu_k > p.mu_s) e.push('mu_k should not be more than mu_s'); return e; },
+        render(p, id, label) {
+            const s0 = frictionAt(p, 0), Fmax = 1.5 * s0.fsMax, F = p.at != null ? Fmax * clamp(p.at / 5, 0, 1) : (p.F != null ? p.F : 0.7 * s0.fsMax), s = frictionAt(p, F);
+            // the block's forces come from free_body (the same drawing as every free-body diagram)
+            const fb = embed(fbdRender({ body: 'box', body_label: `${fmt(p.m)} kg`, surface: { angle: 0 }, values: true,
+                forces: [{ label: 'F', mag: Math.max(F, 1e-6), dir: 'right' }, { label: s.sliding ? 'f_k' : 'f_s', mag: Math.max(s.f, 1e-6), dir: 'left' }] }, `${id}-fb`, 'block'), 0, 20, 330);
+            // the f–F graph: up the 45° line to μ_s N, then down to μ_k N
+            const gx = 370, gy = 260, gw = 170, gh = 190, X = v => gx + v / Fmax * gw, Y = v => gy - v / (s0.fsMax * 1.15) * gh;
+            let gr = arr(id, gx, gy, gx + gw + 14, gy, 'ink', 1.6) + arr(id, gx, gy, gx, gy - gh - 10, 'ink', 1.6) + tx(gx + gw + 10, gy + 20, 'F', { anchor: 'end', size: 18 }) + tx(gx - 6, gy - gh, 'f', { anchor: 'end', size: 18 });
+            gr += poly([[X(0), Y(0)], [X(s0.fsMax), Y(s0.fsMax)]], 'v', 2.4) + poly([[X(s0.fsMax), Y(s0.fk)], [X(Fmax), Y(s0.fk)]], 'a', 2.4) + ln(X(s0.fsMax), Y(s0.fsMax), X(s0.fsMax), Y(s0.fk), 'pencil', 1.2, '4 3')
+                + tx(X(s0.fsMax) - 6, Y(s0.fsMax) - 8, '(f_s)max = μ_s N', { anchor: 'end', size: 14, color: 'v' }) + tx(X(Fmax), Y(s0.fk) - 8, 'μ_k N', { anchor: 'end', size: 14, color: 'a' })
+                + tx(gx + 30, gy - 14, 'static', { size: 13, color: 'v' }) + `<circle cx="${num(X(F), 1)}" cy="${num(Y(s.f), 1)}" r="5" style="fill:var(--ink)"/>`;
+            const body = part(id, 'block', fb.svg) + part(id, 'graph', gr) + tx(20, 300, s.sliding ? `sliding: a = (F − f_k)/m = ${fmt(s.a, 'm/s²')}` : 'at rest: static friction equals the push', { size: 17, color: s.sliding ? 'a' : 'v' });
+            return figure(id, 560, 316, body, label, key([['block', 'block, push and friction'], ['graph', 'friction against push']]));
+        }
+    });
+
+    /* Beyond the book: tilting the plane until the block slips — tan θ_max = μ_s (Example 4.8) */
+    reg('incline_tilt', {
+        title: 'Tilting a plane until the block just slips: tan θ_max = μ_s',
+        use_when: 'Angle of repose: on an incline mg sin θ is balanced by static friction up to μ_s mg cos θ, so the block slips when tan θ > μ_s, whatever its mass.',
+        params: {
+            mu_s: { type: 'number', required: true, min: 0.01, max: 1.5, desc: 'coefficient of static friction' }, m: { type: 'number', min: 0.01, desc: 'mass, kg (default 4)' }, g: { type: 'number', min: 0.1 },
+            theta: { type: 'number', min: 0, max: 80, desc: 'angle shown on the still figure, degrees (default just below the limit)' },
+            hints: { type: 'boolean', desc: 'false: θ_max not written (for questions)' },
+            at: { type: 'number', min: 0, desc: 'time when played: the plane tilts slowly from 0' }
+        },
+        parts: 'body, surface, components',
+        example: { mu_s: 0.27, m: 4 },
+        controls: [{ param: 'mu_s', label: 'μ_s', min: 0.05, max: 1, step: 0.01 }],
+        animate: { param: 'at', end: p => Math.atan(p.mu_s) * 180 / Math.PI / 6 + 2.5, label: 't' },
+        readout(p) { return p.hints === false ? [] : [['θ_max = tan⁻¹ μ_s', `${fmt(Math.atan(p.mu_s) * 180 / Math.PI)}°`, 'good']]; },
+        compute(p) { return { theta_max_deg: r4(Math.atan(p.mu_s) * 180 / Math.PI) }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const g = p.g || G, m = p.m || 4, tmax = Math.atan(p.mu_s) * 180 / Math.PI, T = p.at;
+            // played: tilts at 6°/s up to just past θ_max, then slides
+            const th = T == null ? (p.theta != null ? p.theta : Math.max(1, tmax - 3)) : Math.max(0.5, Math.min(T * 6, tmax + 1)), slip = T != null && T * 6 > tmax + 1;
+            const r = th * Math.PI / 180, mg = m * g, N = mg * Math.cos(r), f = slip ? 0.8 * p.mu_s * N : Math.min(mg * Math.sin(r), p.mu_s * N);
+            const fp = { body: 'box', body_label: 'm', surface: { angle: th, label: `${fmt(th)}°` },
+                forces: [{ label: 'mg', mag: mg, dir: 'down' }, { label: 'N', mag: N, dir: 'normal' }, { label: slip ? 'f_k' : 'f_s', mag: Math.max(f, 1e-6), dir: 'up_slope' }],
+                components: [{ of: 'mg', axis: 'surface', labels: ['mg sin θ', 'mg cos θ'] }], mass: m, move: slip, ...(slip ? { at: T - (tmax + 1) / 6 } : {}) };
+            const fb = embed(fbdRender(fp, `${id}-fb`, 'block on the plane'), 0, 0, 560);
+            const note = slip ? 'past θ_max: mg sin θ beats the friction, the block slides' : `θ = ${fmt(th)}°: mg sin θ = ${fmt(mg * Math.sin(r), 'N')} ≤ μ_s N = ${fmt(p.mu_s * N, 'N')}`;
+            return figure(id, 560, fb.h + 40, fb.svg + tx(20, fb.h + 24, note, { size: 17, color: slip ? 'a' : 'v' }), label, key([['body', 'block'], ['components', 'parts of the weight']]));
+        }
+    });
+
+    /* Beyond the book: a person on a weighing scale in a lift (Exercise 4.13): the reading is N = m(g + a) */
+    reg('lift_scale', {
+        title: 'A person on a weighing scale in a lift: apparent weight N = m(g + a)',
+        use_when: 'Apparent weight in a lift: the scale reads the normal force N = m(g + a) (a up positive): more when accelerating up, less when accelerating down, the true weight at rest or uniform speed, zero in free fall.',
+        params: {
+            m: { type: 'number', required: true, min: 1, desc: 'mass of the person, kg' }, a: { type: 'number', required: true, desc: 'acceleration of the lift, m/s² (+ up, − down; −g = free fall)' },
+            v: { type: 'number', desc: 'velocity of the lift, m/s (+ up), for Play (default 0)' }, g: { type: 'number', min: 0.1, desc: 'default 10' },
+            hints: { type: 'boolean', desc: 'false: no reading on the scale (for questions)' },
+            at: { type: 'number', min: 0, desc: 'time when played: the lift moves' }
+        },
+        parts: 'lift, person, scale, forces',
+        example: { m: 70, a: 5, g: 10 },
+        controls: [{ param: 'a', label: 'a (up +)', min: -10, max: 10, step: 1, unit: 'm/s²' }],
+        animate: { param: 'at', end: () => 3, label: 't' },
+        readout(p) { const g = p.g || 10, N = Math.max(0, p.m * (g + p.a)); return p.hints === false ? [] : [['scale reading N = m(g + a)', `${fmt(N, 'N')} (${fmt(N / g)} kg)`, 'good'], ['true weight mg', fmt(p.m * g, 'N')]]; },
+        compute(p) { const g = p.g || 10, N = Math.max(0, p.m * (g + p.a)); return { reading_N: r4(N), reading_kg: r4(N / g), weight: r4(p.m * g) }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const g = p.g || 10, N = Math.max(0, p.m * (g + p.a)), T = p.at, W = 560, H = 380;
+            // the cabin moves a little (scaled) when played
+            const t = T == null ? 0 : T, y = clamp(-((p.v || 0) * t + p.a * t * t / 2) * 6, -60, 60), cy = 110 + y;
+            let body = part(id, 'lift', ln(60, 20, 60, 370, 'pencil', 1.4) + ln(260, 20, 260, 370, 'pencil', 1.4) + ln(160, 20, 160, cy, 'ink', 1.6)
+                + `<rect x="80" y="${num(cy, 1)}" width="160" height="200" style="fill:none;stroke:var(--ink)" stroke-width="2.4"/>`);
+            body += part(id, 'scale', `<rect x="130" y="${num(cy + 182, 1)}" width="60" height="14" style="fill:var(--fig-cliff, rgba(150,150,160,.5));stroke:var(--ink)" stroke-width="1.6"/>`
+                + tx(160, cy + 222, p.hints === false ? 'reading ?' : `reads ${fmt(N / g)} kg`, { anchor: 'middle', size: 15 }));
+            body += part(id, 'person', person(160, cy + 182, -1, 'stand'));
+            if (Math.abs(p.a) > 1e-9) body += arr(id, 280, cy + 100, 280, cy + 100 - Math.sign(p.a) * 50, 'a', 2.4) + tx(290, cy + 80, `a = ${fmt(Math.abs(p.a), 'm/s²')} ${p.a > 0 ? 'up' : 'down'}`, { size: 15, color: 'a' });
+            const fb = embed(fbdRender({ body: 'dot', body_label: 'person', forces: [{ label: 'N', mag: Math.max(N, 1e-6), dir: 'up' }, { label: 'mg', mag: p.m * g, dir: 'down' }], values: p.hints !== false }, `${id}-fb`, 'forces on the person'), 330, 40, 220);
+            body += part(id, 'forces', fb.svg);
+            return figure(id, W, H, body, label, key([['lift', 'lift'], ['scale', 'weighing scale'], ['forces', 'forces on the person']]));
+        }
+    });
+
+    /* Beyond the book: a gun recoils — the total momentum stays zero (conservation of momentum, third law) */
+    reg('recoil', {
+        title: 'Recoil of a gun: equal and opposite momenta, total momentum zero',
+        use_when: 'Conservation of momentum: before firing the total momentum is zero, after it the bullet and gun have equal and opposite momenta, so the recoil speed V = m v / M.',
+        params: {
+            M: { type: 'number', required: true, min: 0.01, desc: 'mass of the gun, kg' }, m: { type: 'number', required: true, min: 0.0001, desc: 'mass of the bullet, kg' },
+            v: { type: 'number', required: true, min: 0, desc: 'speed of the bullet, m/s' }, hints: { type: 'boolean', desc: 'false: recoil speed not written' },
+            at: { type: 'number', min: 0, desc: 'time when played: fired at 0.5 s' }
+        },
+        parts: 'gun, bullet, momenta',
+        example: { M: 4, m: 0.05, v: 300 },
+        animate: { param: 'at', end: () => 3, label: 't' },
+        readout(p) { const V = p.m * p.v / p.M; return [['momentum of the bullet m v', fmt(p.m * p.v, 'kg m/s')], ['recoil speed V = m v / M', fmt(V, 'm/s'), 'good'], ['total momentum after', '0']]; },
+        compute(p) { return { bullet_momentum: r4(p.m * p.v), recoil_speed: r4(p.m * p.v / p.M), total_momentum: 0 }; },
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 560, H = 240, T = p.at, t = T == null ? 1 : Math.max(0, T - 0.5), V = p.m * p.v / p.M;
+            const bx = 330 + Math.min(110, t * 220), gx = -Math.min(60, t * 220 * V / p.v * 12);   // bullet, and the recoil drawn 12× larger
+            let body = `<line x1="10" y1="200" x2="${W - 10}" y2="200" style="stroke:var(--pencil)" stroke-width="1.2"/>`;
+            body += part(id, 'gun', `<g transform="translate(${num(gx, 1)} 0)"><path d="M90,120 L320,120 L320,136 L170,136 L150,180 L110,180 L128,136 L90,136 Z" style="fill:var(--fig-cliff, rgba(150,150,160,.6));stroke:var(--ink)" stroke-width="2"/></g>`);
+            body += part(id, 'bullet', `<rect x="${num(bx, 1)}" y="123" width="16" height="10" rx="4" style="fill:var(--amber, #c80);stroke:var(--ink)" stroke-width="1.4"/>`);
+            if (T == null || t > 0) body += part(id, 'momenta', arr(id, bx + 20, 100, bx + 100, 100, 'v', 2.4) + tx(bx + 60, 90, 'p = m v', { anchor: 'middle', size: 16, color: 'v' })
+                + arr(id, 200 + gx, 100, 120 + gx, 100, 'a', 2.4) + tx(160 + gx, 90, p.hints === false ? '−p' : `−p (V = ${fmt(V, 'm/s')})`, { anchor: 'middle', size: 16, color: 'a' }));
+            body += tx(W / 2, 228, 'total momentum: 0 before, 0 after', { anchor: 'middle', size: 16, color: 'pencil' });
+            return figure(id, W, H, body, label, key([['gun', 'gun'], ['bullet', 'bullet'], ['momenta', 'equal and opposite momenta']]));
         }
     });
 

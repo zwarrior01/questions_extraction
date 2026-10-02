@@ -3,31 +3,1054 @@
   "chapter_id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
   "figures": [
     {
-      "id": "notes-70e43fcc-mom-vec",
-      "origin": "notes",
-      "title": "Same magnitude of momentum $p = mv$, different directions $p_1$ and $p_2$",
-      "caption": "Same magnitude of momentum $p = mv$, different directions $p_1$ and $p_2$. Turning needs a force.",
-      "section": "4.5",
-      "tool": "vectors",
+      "id": "phy11-04-fig-4-1a",
+      "book_ref": "Fig. 4.1(a)",
+      "origin": "textbook",
+      "title": "Galileo: a ball on an inclined plane",
+      "caption": "(i) Moving down an inclined plane, the ball speeds up; (ii) moving up, it slows down; (iii) on a level plane its speed stays the same. On a frictionless level plane an object needs no force to keep moving. Press Play.",
+      "section": "4.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
       "params": {
-        "vectors": [
+        "columns": 3,
+        "sequence": true,
+        "panels": [
           {
-            "label": "$p_1$",
-            "magnitude": 4,
-            "angle": 20,
-            "color": "v",
-            "from": "origin"
+            "tool": "galileo_planes",
+            "params": {
+              "mode": "single",
+              "kind": "down"
+            },
+            "caption": "(i)"
           },
           {
-            "label": "$p_2$",
-            "magnitude": 4,
-            "angle": 80,
-            "color": "a",
-            "from": "origin"
+            "tool": "galileo_planes",
+            "params": {
+              "mode": "single",
+              "kind": "up"
+            },
+            "caption": "(ii)"
+          },
+          {
+            "tool": "galileo_planes",
+            "params": {
+              "mode": "single",
+              "kind": "level"
+            },
+            "caption": "(iii)"
           }
         ],
-        "show_angles": true,
-        "unit": "kg m/s"
+        "letters": false
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-1b",
+      "book_ref": "Fig. 4.1(b)",
+      "origin": "textbook",
+      "title": "The law of inertia from a double inclined plane",
+      "caption": "A ball released from rest on one plane rolls down and climbs the other to the same height (no friction). The gentler the second slope, the farther it goes; when it is level, the ball never stops. Press Play.",
+      "section": "4.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 1,
+        "sequence": true,
+        "panels": [
+          {
+            "tool": "galileo_planes",
+            "params": {
+              "mode": "double",
+              "angle1": 30,
+              "angle2": 40
+            }
+          },
+          {
+            "tool": "galileo_planes",
+            "params": {
+              "mode": "double",
+              "angle1": 30,
+              "angle2": 15
+            }
+          },
+          {
+            "tool": "galileo_planes",
+            "params": {
+              "mode": "double",
+              "angle1": 30,
+              "angle2": 0
+            }
+          }
+        ],
+        "letters": false
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-2",
+      "book_ref": "Fig. 4.2",
+      "origin": "textbook",
+      "title": "Net force zero: a book at rest, a car at constant velocity",
+      "caption": "(a) A book at rest on the table: its weight W and the normal force R cancel. (b) A car moving with constant velocity: the net force on it is zero. Play drives the car.",
+      "section": "4.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "sequence": true,
+        "panels": [
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "box",
+              "body_label": "book",
+              "surface": {
+                "angle": 0
+              },
+              "forces": [
+                {
+                  "label": "R",
+                  "mag": 1,
+                  "dir": "up"
+                },
+                {
+                  "label": "W",
+                  "mag": 1,
+                  "dir": "down"
+                }
+              ],
+              "net": true,
+              "build": true
+            }
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "car",
+              "surface": {
+                "angle": 0
+              },
+              "forces": [
+                {
+                  "label": "N",
+                  "mag": 1,
+                  "dir": "up"
+                },
+                {
+                  "label": "W",
+                  "mag": 1,
+                  "dir": "down"
+                }
+              ],
+              "net": true,
+              "mass": 1000,
+              "move": true,
+              "v0": 10
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-3",
+      "book_ref": "Fig. 4.3",
+      "origin": "textbook",
+      "title": "Catching a cricket ball",
+      "caption": "Force depends not only on the change in momentum but also on how fast it happens. A seasoned cricketer draws in his hands during a catch, allowing a longer time to stop the ball, and so needs a smaller force. The same impulse mu (equal areas on the F–t graph). Press Play.",
+      "section": "4.5",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "impulse_catch",
+      "params": {
+        "m": 0.15,
+        "u": 20,
+        "t1": 0.01,
+        "t2": 0.1
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-4",
+      "book_ref": "Fig. 4.4",
+      "origin": "textbook",
+      "title": "A stone whirled on a string",
+      "caption": "Force is needed to change the direction of momentum even if its size stays the same: we feel it while whirling a stone in a horizontal circle with uniform speed on a string. The tension T pulls the stone towards the hand. Press Play.",
+      "section": "4.5",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "circular_motion",
+      "params": {
+        "full": true,
+        "string": true,
+        "m": 0.2,
+        "R": 1,
+        "v": 4
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-5",
+      "book_ref": "Fig. 4.5",
+      "origin": "textbook",
+      "title": "A stone dropped from an accelerating train",
+      "caption": "Acceleration at an instant is set by the force at that instant. The moment after a stone is dropped out of an accelerated train it has no horizontal acceleration or force (air resistance neglected): it keeps no memory of the train's acceleration. Press Play.",
+      "section": "4.5",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "train_drop",
+      "params": {
+        "a": 4,
+        "v0": 10,
+        "h": 2.5
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-6",
+      "book_ref": "Fig. 4.6",
+      "origin": "textbook",
+      "title": "Billiard balls rebounding from a wall (Example 4.5)",
+      "caption": "Two identical balls strike a rigid wall with the same speed u and rebound with it: (a) head-on, (b) at 30° to the normal. In both the impulse, and so the force on the wall, is normal to the wall; the ratio of their sizes is 2mu / (2mu cos 30°) = 2/√3 ≈ 1.2. Press Play.",
+      "section": "4.6",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "sequence": true,
+        "panels": [
+          {
+            "tool": "wall_bounce",
+            "params": {
+              "angle": 0,
+              "u": 1,
+              "m": 1
+            }
+          },
+          {
+            "tool": "wall_bounce",
+            "params": {
+              "angle": 30,
+              "u": 1,
+              "m": 1
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-7",
+      "book_ref": "Fig. 4.7",
+      "origin": "textbook",
+      "title": "Equilibrium under concurrent forces",
+      "caption": "Two forces in equilibrium are equal and opposite. With three, F₃ is equal and opposite to the resultant of F₁ and F₂ (parallelogram), so the three forces form a closed triangle taken in the same sense. Press Play to build each one.",
+      "section": "4.8",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "sequence": true,
+        "panels": [
+          {
+            "tool": "vector_diagram",
+            "params": {
+              "vectors": [
+                {
+                  "label": "F_1",
+                  "mag": 2,
+                  "angle": 0,
+                  "from": [
+                    -2.1,
+                    0
+                  ]
+                },
+                {
+                  "label": "F_2",
+                  "mag": 2,
+                  "angle": 180,
+                  "from": [
+                    2.1,
+                    0
+                  ]
+                }
+              ],
+              "points": [
+                {
+                  "id": "O",
+                  "at": [
+                    0,
+                    0
+                  ],
+                  "label": "",
+                  "dot": true
+                }
+              ],
+              "build": true,
+              "compact": true
+            }
+          },
+          {
+            "tool": "vector_diagram",
+            "params": {
+              "vectors": [
+                {
+                  "label": "F_1",
+                  "mag": 2,
+                  "angle": 70
+                },
+                {
+                  "label": "F_2",
+                  "mag": 2.4,
+                  "angle": 12,
+                  "side": "r"
+                },
+                {
+                  "label": "",
+                  "name": "R",
+                  "sum": [
+                    "F_1",
+                    "F_2"
+                  ],
+                  "construct": "parallelogram",
+                  "dashed": true,
+                  "color": "pencil",
+                  "width": 1.4
+                },
+                {
+                  "label": "F_3",
+                  "sum": [
+                    "-F_1",
+                    "-F_2"
+                  ],
+                  "side": "r"
+                }
+              ],
+              "build": true,
+              "compact": true
+            }
+          },
+          {
+            "tool": "vector_diagram",
+            "params": {
+              "vectors": [
+                {
+                  "label": "F_3",
+                  "name": "F3",
+                  "mag": 3.8532,
+                  "angle": 218.115,
+                  "side": "r"
+                },
+                {
+                  "label": "F_1",
+                  "mag": 2,
+                  "angle": 70,
+                  "from": "head:F3"
+                },
+                {
+                  "label": "F_2",
+                  "mag": 2.4,
+                  "angle": 12,
+                  "from": "head:F_1",
+                  "side": "r"
+                }
+              ],
+              "build": true,
+              "compact": true
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-8",
+      "book_ref": "Fig. 4.8",
+      "origin": "textbook",
+      "title": "A mass hung by a rope, pulled sideways (Example 4.6)",
+      "caption": "(a) A 6 kg mass hangs from a 2 m rope; a horizontal 50 N force acts at the mid-point P (g = 10 m s⁻²). (b) Free-body diagram of W: T₂ = 60 N. (c) Free-body diagram of P: T₁ cos θ = T₂ = 60 N and T₁ sin θ = 50 N, so tan θ = 5/6 and θ = 40°.",
+      "section": "4.8",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "sequence": true,
+        "panels": [
+          {
+            "tool": "rope_pull",
+            "params": {
+              "m": 6,
+              "g": 10,
+              "F": 50,
+              "hints": false
+            }
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "dot",
+              "body_label": "W",
+              "forces": [
+                {
+                  "label": "T_2",
+                  "mag": 60,
+                  "dir": "up"
+                },
+                {
+                  "label": "60 N",
+                  "mag": 60,
+                  "dir": "down"
+                }
+              ],
+              "net": true,
+              "build": true
+            }
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "dot",
+              "body_label": "P",
+              "forces": [
+                {
+                  "label": "T_1",
+                  "mag": 78.1,
+                  "angle": 129.81
+                },
+                {
+                  "label": "T_2",
+                  "mag": 60,
+                  "dir": "down"
+                },
+                {
+                  "label": "50 N",
+                  "mag": 50,
+                  "dir": "right"
+                }
+              ],
+              "net": true,
+              "build": true
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-9",
+      "book_ref": "Fig. 4.9",
+      "origin": "textbook",
+      "title": "Some examples of contact forces in mechanics",
+      "caption": "Tension T in the rope of a crane, the spring force kx, the viscous drag on a rod stirred in a liquid, and the upthrust on a body in a liquid — each with the weight mg.",
+      "section": "4.9",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 4,
+        "panels": [
+          {
+            "tool": "contact_forces",
+            "params": {
+              "kind": "crane"
+            },
+            "caption": "tension"
+          },
+          {
+            "tool": "contact_forces",
+            "params": {
+              "kind": "spring"
+            },
+            "caption": "spring force"
+          },
+          {
+            "tool": "contact_forces",
+            "params": {
+              "kind": "stir"
+            },
+            "caption": "viscous drag"
+          },
+          {
+            "tool": "contact_forces",
+            "params": {
+              "kind": "immersed"
+            },
+            "caption": "upthrust"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-10",
+      "book_ref": "Fig. 4.10",
+      "origin": "textbook",
+      "title": "Static and sliding friction",
+      "caption": "(a) Impending motion of the body is opposed by static friction: f_s equals F. When F exceeds the maximum static friction the body begins to move. (b) Once in motion it is subject to kinetic friction f_k, which opposes relative motion and is usually less than the maximum static friction. Press Play.",
+      "section": "4.9",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "sequence": true,
+        "panels": [
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "box",
+              "surface": {
+                "angle": 0
+              },
+              "forces": [
+                {
+                  "label": "F",
+                  "mag": 1,
+                  "dir": "right"
+                },
+                {
+                  "label": "f_s",
+                  "mag": 1,
+                  "dir": "left"
+                }
+              ],
+              "net": true,
+              "build": true
+            }
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "box",
+              "surface": {
+                "angle": 0
+              },
+              "forces": [
+                {
+                  "label": "F",
+                  "mag": 1,
+                  "dir": "right"
+                },
+                {
+                  "label": "f_k",
+                  "mag": 0.6,
+                  "dir": "left"
+                }
+              ],
+              "mass": 1,
+              "move": true,
+              "v0": 0.5
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-11",
+      "book_ref": "Fig. 4.11",
+      "origin": "textbook",
+      "title": "A block about to slip on an inclined plane (Example 4.8)",
+      "caption": "A 4 kg block on a plane tilted to θ = 15°, just about to slide: mg sin θ = f_s and mg cos θ = N. At the limit f_s = μ_s N, so μ_s = tan θ_max = tan 15° = 0.27. Press Play to build the free-body diagram.",
+      "section": "4.9",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "free_body",
+      "params": {
+        "body": "box",
+        "body_label": "m",
+        "surface": {
+          "angle": 15
+        },
+        "mass": 4,
+        "forces": [
+          {
+            "label": "mg",
+            "mag": 39.2,
+            "dir": "down"
+          },
+          {
+            "label": "N",
+            "mag": 37.864,
+            "dir": "normal"
+          },
+          {
+            "label": "f_s",
+            "mag": 10.146,
+            "dir": "up_slope"
+          }
+        ],
+        "components": [
+          {
+            "of": "mg",
+            "axis": "surface",
+            "labels": [
+              "mg sin θ",
+              "mg cos θ"
+            ]
+          }
+        ],
+        "net": true,
+        "build": true
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-12",
+      "book_ref": "Fig. 4.12",
+      "origin": "textbook",
+      "title": "A trolley pulled by a hanging block (Example 4.9)",
+      "caption": "(a) A 20 kg trolley on a table (μ_k = 0.04) pulled by a 3 kg block over a pulley (g = 10 m s⁻²). (b) Free-body diagram of the block: 30 − T = 3a. (c) Free-body diagram of the trolley (horizontal forces): T − f_k = 20a. So a = 22/23 ≈ 0.96 m s⁻² and T = 27.1 N. Press Play.",
+      "section": "4.9",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "sequence": true,
+        "panels": [
+          {
+            "tool": "pulley_blocks",
+            "params": {
+              "m1": 20,
+              "m2": 3,
+              "mu_k": 0.04,
+              "g": 10,
+              "hints": false
+            }
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "dot",
+              "body_label": "w",
+              "forces": [
+                {
+                  "label": "T",
+                  "mag": 27.13,
+                  "dir": "up"
+                },
+                {
+                  "label": "30 N",
+                  "mag": 30,
+                  "dir": "down"
+                }
+              ],
+              "build": true
+            }
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "dot",
+              "body_label": "W",
+              "forces": [
+                {
+                  "label": "T",
+                  "mag": 27.13,
+                  "dir": "right"
+                },
+                {
+                  "label": "f_k",
+                  "mag": 8,
+                  "dir": "left"
+                }
+              ],
+              "build": true
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-13",
+      "book_ref": "Fig. 4.13",
+      "origin": "textbook",
+      "title": "Some ways of reducing friction",
+      "caption": "(a) Ball bearings placed between moving parts of a machine: rolling friction is much smaller than sliding friction. (b) A compressed cushion of air between surfaces in relative motion. Press Play.",
+      "section": "4.9",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "panels": [
+          {
+            "tool": "friction_reducers",
+            "params": {
+              "kind": "bearings"
+            }
+          },
+          {
+            "tool": "friction_reducers",
+            "params": {
+              "kind": "air_cushion"
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-14",
+      "book_ref": "Fig. 4.14",
+      "origin": "textbook",
+      "title": "Circular motion of a car on a level road and on a banked road",
+      "caption": "(a) On a level road the friction f on the tyres provides the centripetal force mv²/R towards the centre O. (b) On a banked road the horizontal parts of N and f, N sin θ + f cos θ, provide it, while N cos θ = mg + f sin θ. Change θ and μ_s to see the greatest safe speed.",
+      "section": "4.10",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 1,
+        "panels": [
+          {
+            "tool": "banked_road",
+            "params": {
+              "mode": "level",
+              "mu_s": 0.6,
+              "R": 3
+            }
+          },
+          {
+            "tool": "banked_road",
+            "params": {
+              "mode": "banked",
+              "theta": 15,
+              "mu_s": 0.2,
+              "R": 300
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-15",
+      "book_ref": "Fig. 4.15",
+      "origin": "textbook",
+      "title": "Free-body diagrams: a block, then a block with a cylinder on it (Example 4.12)",
+      "caption": "A 2 kg block on a soft floor: R = 20 N. With a 25 kg cylinder on top the floor yields and both go down at 0.1 m s⁻²: 270 − R′ = 27 × 0.1, so R′ = 267.3 N (g = 10 m s⁻²). The free-body diagram of the system shows no internal forces between block and cylinder.",
+      "section": "4.11",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "panels": [
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "box",
+              "surface": {
+                "angle": 0
+              },
+              "forces": []
+            },
+            "caption": "block on the floor"
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "box",
+              "forces": [
+                {
+                  "label": "R",
+                  "mag": 20,
+                  "dir": "up"
+                },
+                {
+                  "label": "20 N",
+                  "mag": 20,
+                  "dir": "down"
+                }
+              ],
+              "net": true,
+              "build": true
+            },
+            "caption": "free-body diagram of the block"
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "block_cylinder",
+              "surface": {
+                "angle": 0
+              },
+              "forces": [],
+              "acceleration": {
+                "dir": "down",
+                "label": "0.1 m s⁻²"
+              }
+            },
+            "caption": "block + cylinder"
+          },
+          {
+            "tool": "free_body",
+            "params": {
+              "body": "block_cylinder",
+              "forces": [
+                {
+                  "label": "R′",
+                  "mag": 267.3,
+                  "dir": "up"
+                },
+                {
+                  "label": "270 N",
+                  "mag": 270,
+                  "dir": "down"
+                }
+              ],
+              "build": true
+            },
+            "caption": "free-body diagram of the system"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-fig-4-16",
+      "book_ref": "Fig. 4.16",
+      "origin": "textbook",
+      "title": "Position–time graph of a particle of mass 4 kg (Exercise 4.14)",
+      "caption": "x = 0 for t < 0; x rises uniformly to 3 m at t = 4 s (point A) and stays there after that.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "motion_plot",
+      "params": {
+        "x": {
+          "label": "t (s)",
+          "min": -2.5,
+          "max": 7,
+          "ticks": [
+            {
+              "at": 4,
+              "label": "4"
+            }
+          ]
+        },
+        "y": {
+          "label": "x (m)",
+          "min": 0,
+          "max": 4.2,
+          "ticks": [
+            {
+              "at": 3,
+              "label": "3"
+            }
+          ]
+        },
+        "curves": [
+          {
+            "id": "graph",
+            "points": [
+              [
+                -2.5,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                7,
+                3
+              ]
+            ],
+            "smooth": false
+          }
+        ],
+        "points": [
+          {
+            "id": "A",
+            "at": [
+              4,
+              3
+            ],
+            "label": "A",
+            "dot": false,
+            "pos": "s"
+          }
+        ],
+        "origin": "0"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-extra-friction-graph",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Friction as you push harder",
+      "caption": "Static friction matches the push, up to (f_s)max = μ_s N; then the block slips and kinetic friction μ_k N — smaller — takes over, so the block speeds up. Press Play to push harder and harder.",
+      "section": "4.9",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "friction_ramp",
+      "params": {
+        "m": 2,
+        "mu_s": 0.5,
+        "mu_k": 0.3
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-extra-incline-tilt",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Tilt the plane until the block slips (Example 4.8)",
+      "caption": "Play tilts the plane slowly: the block stays while mg sin θ ≤ μ_s mg cos θ and slips once tan θ > μ_s — whatever its mass.",
+      "section": "4.9",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "incline_tilt",
+      "params": {
+        "mu_s": 0.27,
+        "m": 4
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-extra-lift-scale",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Your weight in a lift (Exercise 4.13)",
+      "caption": "A weighing scale reads the normal force N = m(g + a): more while the lift accelerates upward, less downward, your true weight at rest or steady speed, zero in free fall. Change a.",
+      "section": "4.11",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "lift_scale",
+      "params": {
+        "m": 70,
+        "a": 5,
+        "g": 10
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-extra-recoil",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Recoil of a gun: momentum is conserved",
+      "caption": "Before firing, the total momentum is zero; after, the bullet and the gun carry equal and opposite momenta, so the gun recoils with V = mv/M.",
+      "section": "4.7",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "recoil",
+      "params": {
+        "M": 4,
+        "m": 0.05,
+        "v": 300
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-extra-atwood",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Two blocks over a pulley (Atwood machine)",
+      "caption": "The heavier block goes down, the lighter up, both with a = (m₂ − m₁)g/(m₁ + m₂); the string tension is the same on both sides. Press Play.",
+      "section": "4.11",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "pulley_blocks",
+      "params": {
+        "m1": 3,
+        "m2": 5,
+        "mode": "atwood",
+        "g": 10
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-04-extra-push-block",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "F = ma: a push and friction move a block",
+      "caption": "A 2 kg block pushed with 10 N against 4 N of kinetic friction: the net force is 6 N, so a = 3 m s⁻². Press Play to draw the forces, then watch it speed up.",
+      "section": "4.5",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "free_body",
+      "params": {
+        "body": "box",
+        "body_label": "2 kg",
+        "surface": {
+          "angle": 0
+        },
+        "mass": 2,
+        "move": true,
+        "values": true,
+        "net": true,
+        "build": true,
+        "forces": [
+          {
+            "label": "F",
+            "mag": 10,
+            "dir": "right"
+          },
+          {
+            "label": "f_k",
+            "mag": 4,
+            "dir": "left"
+          },
+          {
+            "label": "mg",
+            "mag": 19.6,
+            "dir": "down"
+          },
+          {
+            "label": "N",
+            "mag": 19.6,
+            "dir": "up"
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "notes-70e43fcc-mom-vec",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 4.4: a stone whirled on a string at constant speed. Its momentum (along v) keeps turning, so a force is needed: the tension T towards the hand. Press Play.",
+      "section": "4.5",
+      "tool": "circular_motion",
+      "params": {
+        "full": true,
+        "string": true,
+        "m": 0.2,
+        "R": 1,
+        "v": 4
+      },
+      "used_in": [
+        "4.5"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "notes-70e43fcc-fig-catch",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 4.3: the same change in momentum $mu$; drawing the hands back makes $\\Delta t$ longer, so $F = mu/\\Delta t$ is smaller. Press Play.",
+      "section": "4.5",
+      "tool": "impulse_catch",
+      "params": {
+        "m": 0.15,
+        "u": 20,
+        "t1": 0.01,
+        "t2": 0.1
       },
       "used_in": [
         "4.5"
@@ -37,30 +1060,31 @@
     {
       "id": "notes-70e43fcc-proj-vec",
       "origin": "notes",
-      "title": "Projectile: horizontal velocity vx unchanged; vertical force changes only vertical motion.",
-      "caption": "Projectile: horizontal velocity vx unchanged; vertical force changes only vertical motion.",
+      "title": "A projectile (Fig",
+      "caption": "A projectile (Fig. 3.17): gravity acts only downwards, so $v_x$ never changes while $v_y$ shrinks to zero and grows downwards. Press Play.",
       "section": "4.5",
-      "tool": "vectors",
+      "tool": "projectile",
       "params": {
-        "vectors": [
-          {
-            "label": "vx",
-            "magnitude": 4,
-            "angle": 0,
-            "color": "v",
-            "from": "origin"
-          },
-          {
-            "label": "F",
-            "magnitude": 3,
-            "angle": 270,
-            "color": "a",
-            "from": "origin"
-          }
-        ],
-        "show_components": false,
-        "show_angles": false,
-        "unit": ""
+        "v0": 20,
+        "theta": 60,
+        "mode": "path"
+      },
+      "used_in": [
+        "4.5"
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "notes-70e43fcc-fig-train",
+      "origin": "notes",
+      "title": "Fig",
+      "caption": "Fig. 4.5: after release only gravity acts on the stone; seen from the accelerating train it falls back behind the door. Press Play.",
+      "section": "4.5",
+      "tool": "train_drop",
+      "params": {
+        "a": 4,
+        "v0": 10,
+        "h": 2.5
       },
       "used_in": [
         "4.5"
@@ -113,5 +1137,6 @@
   "chapter_number": 4,
   "class": "Class 11",
   "subject": "Physics",
-  "unit": null
+  "unit": null,
+  "book": "NCERT Physics, Class 11 (Part I)"
 }

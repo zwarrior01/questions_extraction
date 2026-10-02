@@ -1,0 +1,54 @@
+{
+ "tool": "free_body",
+ "params": {
+  "body": "block_cylinder",
+  "body_label": "5 kg",
+  "surface": {
+   "angle": 30,
+   "label": "30°"
+  },
+  "forces": [
+   {
+    "label": "F",
+    "mag": 40,
+    "angle": 30,
+    "value": "= 40 N",
+    "note": "Pull parallel to the incline"
+   },
+   {
+    "label": "mg",
+    "mag": 49,
+    "dir": "down",
+    "value": "= 49 N",
+    "note": "Weight"
+   },
+   {
+    "label": "N",
+    "mag": 42.435,
+    "angle": 120,
+    "value": "= 42.4 N",
+    "note": "Normal reaction; no friction"
+   }
+  ],
+  "components": [
+   {
+    "of": "mg",
+    "axis": "surface",
+    "labels": [
+     "mg sin 30°",
+     "mg cos 30°"
+    ]
+   }
+  ],
+  "net": true,
+  "acceleration": {
+   "label": "a",
+   "dir": "up_slope",
+   "value": "3.1 m s⁻²"
+  },
+  "mass": 5,
+  "values": true,
+  "unit": "N",
+  "build": true
+ }
+}

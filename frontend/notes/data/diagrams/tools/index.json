@@ -91,6 +91,36 @@
    }
   },
   {
+   "id": "incline",
+   "source": "made up (Ch 4)",
+   "text": "A 5 kg block is pulled up a smooth (frictionless) incline of angle 30° by a force of 40 N parallel to the incline. Take g = 9.8 m/s². Draw the free-body diagram and find the normal reaction and the acceleration of the block up the incline.",
+   "answer": {
+    "normal_reaction": [
+     42.4,
+     0.3
+    ],
+    "acceleration": [
+     3.1,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "equilibrium",
+   "source": "NCERT Example 4.6",
+   "text": "A mass of 6 kg is suspended by a rope of length 2 m from the ceiling. A force of 50 N in the horizontal direction is applied at the mid-point P of the rope. What is the angle the rope makes with the vertical in equilibrium, and the tension in the upper half of the rope? Take g = 10 m/s². Neglect the mass of the rope.",
+   "answer": {
+    "angle_with_vertical_deg": [
+     39.8,
+     0.4
+    ],
+    "upper_tension": [
+     78.1,
+     0.3
+    ]
+   }
+  },
+  {
    "id": "cricket",
    "source": "NCERT Example 3.8",
    "text": "A cricket ball is thrown at a speed of 28 m/s in a direction 30° above the horizontal. Calculate (a) the maximum height, (b) the time taken by the ball to return to the same level, and (c) the distance from the thrower to the point where the ball returns to the same level. Take g = 9.8 m/s².",
@@ -1450,6 +1480,404 @@
     "max_height_m": 10,
     "time_s": 2.86,
     "range_m": 69.3
+   },
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "muse",
+   "model": "muse-spark-1.3-contributor",
+   "problem": "incline",
+   "mode": "tool",
+   "input_tokens": 2742,
+   "output_tokens": 2468,
+   "reasoning_tokens": 2079,
+   "usd": 0.000768,
+   "seconds": 33.0,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "normal_reaction": true,
+    "acceleration": true
+   },
+   "answer_all_ok": true,
+   "figure": {
+    "tool": "free_body",
+    "params": {
+     "body": "box",
+     "body_label": "5 kg",
+     "surface": {
+      "angle": 30
+     },
+     "mass": 5,
+     "values": true,
+     "unit": "N",
+     "forces": [
+      {
+       "label": "mg",
+       "name": "mg",
+       "mag": 49,
+       "dir": "down"
+      },
+      {
+       "label": "N",
+       "name": "N",
+       "mag": 42.44,
+       "dir": "normal"
+      },
+      {
+       "label": "F",
+       "name": "F",
+       "mag": 40,
+       "dir": "up_slope"
+      }
+     ],
+     "components": [
+      {
+       "of": "mg",
+       "axis": "surface",
+       "labels": [
+        "mg sin θ",
+        "mg cos θ"
+       ]
+      }
+     ],
+     "net": true,
+     "acceleration": {
+      "label": "a",
+      "dir": "up_slope",
+      "value": "3.1 m/s²"
+     },
+     "build": true,
+     "move": true
+    }
+   },
+   "figure_error": null,
+   "figure_matches": true,
+   "steps": [
+    "Weight mg = 5 x 9.8 = 49 N vertically down.",
+    "Resolve mg: mg sin 30° down the slope, mg cos 30° into the slope.",
+    "Across slope: N = mg cos 30° = 49 x 0.866 = 42.44 N.",
+    "Along slope: F_net up = F - mg sin 30° = 40 - 24.5 = 15.5 N.",
+    "a = F_net / m = 15.5 / 5 = 3.1 m/s² up the incline."
+   ],
+   "answer": {
+    "normal_reaction": 42.44,
+    "acceleration": 3.1
+   },
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "muse",
+   "model": "muse-spark-1.3-contributor",
+   "problem": "incline",
+   "mode": "svg",
+   "input_tokens": 499,
+   "output_tokens": 12942,
+   "reasoning_tokens": 11659,
+   "usd": 0.002638,
+   "seconds": 129.5,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "normal_reaction": true,
+    "acceleration": true
+   },
+   "answer_all_ok": true,
+   "svg_bytes": 3004,
+   "figure_error": null,
+   "steps": [
+    "mg = 5x9.8 = 49 N vertically down, N perpendicular to incline, F = 40 N up parallel.",
+    "Perpendicular to incline: N = mg cos30 = 49 x 0.866 = 42.44 N.",
+    "Parallel up incline: F_net = F - mg sin30 = 40 - 49 x 0.5 = 40 - 24.5 = 15.5 N.",
+    "a = F_net/m = 15.5/5 = 3.1 m/s2 up the incline."
+   ],
+   "answer": {
+    "normal_reaction": 42.44,
+    "acceleration": 3.1
+   },
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "muse",
+   "model": "muse-spark-1.3-contributor",
+   "problem": "equilibrium",
+   "mode": "tool",
+   "input_tokens": 2762,
+   "output_tokens": 2797,
+   "reasoning_tokens": 2508,
+   "usd": 0.000836,
+   "seconds": 37.8,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "angle_with_vertical_deg": true,
+    "upper_tension": true
+   },
+   "answer_all_ok": true,
+   "figure": {
+    "tool": "free_body",
+    "params": {
+     "body": "dot",
+     "body_label": "P",
+     "forces": [
+      {
+       "label": "T_1",
+       "mag": 60,
+       "dir": "down"
+      },
+      {
+       "label": "F",
+       "mag": 50,
+       "dir": "right"
+      },
+      {
+       "label": "T_2",
+       "mag": 78.1,
+       "angle": 129.8
+      }
+     ],
+     "net": true,
+     "values": true,
+     "unit": "N",
+     "build": true
+    }
+   },
+   "figure_error": null,
+   "figure_matches": true,
+   "steps": [
+    "Lower mass in equilibrium: T_1 = mg = 6*10 = 60 N, lower rope vertical.",
+    "Point P is massless: sum F = 0.",
+    "Horizontal: T_2 sinθ = F = 50 N.",
+    "Vertical: T_2 cosθ = T_1 = 60 N.",
+    "tanθ = 50/60 = 5/6, so θ ≈ 39.8 deg.",
+    "T_2 = sqrt(50^2+60^2) = sqrt(6100) ≈ 78.1 N."
+   ],
+   "answer": {
+    "angle_with_vertical_deg": 39.8,
+    "upper_tension": 78.1
+   },
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "muse",
+   "model": "muse-spark-1.3-contributor",
+   "problem": "equilibrium",
+   "mode": "svg",
+   "input_tokens": 519,
+   "output_tokens": 9080,
+   "reasoning_tokens": 7543,
+   "usd": 0.001868,
+   "seconds": 94.6,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "angle_with_vertical_deg": false,
+    "upper_tension": false
+   },
+   "answer_all_ok": false,
+   "svg_bytes": 0,
+   "figure_error": "no svg",
+   "steps": null,
+   "answer": null,
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "luna",
+   "model": "gpt-6-luna",
+   "problem": "incline",
+   "mode": "tool",
+   "input_tokens": 2774,
+   "output_tokens": 600,
+   "reasoning_tokens": 271,
+   "usd": 0.000577,
+   "seconds": 16.8,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "normal_reaction": true,
+    "acceleration": true
+   },
+   "answer_all_ok": true,
+   "figure": {
+    "tool": "free_body",
+    "params": {
+     "body": "block_cylinder",
+     "body_label": "5 kg",
+     "surface": {
+      "angle": 30,
+      "label": "30°"
+     },
+     "forces": [
+      {
+       "label": "F",
+       "mag": 40,
+       "angle": 30,
+       "value": "= 40 N",
+       "note": "Pull parallel to the incline"
+      },
+      {
+       "label": "mg",
+       "mag": 49,
+       "dir": "down",
+       "value": "= 49 N",
+       "note": "Weight"
+      },
+      {
+       "label": "N",
+       "mag": 42.435,
+       "angle": 120,
+       "value": "= 42.4 N",
+       "note": "Normal reaction; no friction"
+      }
+     ],
+     "components": [
+      {
+       "of": "mg",
+       "axis": "surface",
+       "labels": [
+        "mg sin 30°",
+        "mg cos 30°"
+       ]
+      }
+     ],
+     "net": true,
+     "acceleration": {
+      "label": "a",
+      "dir": "up_slope",
+      "value": "3.1 m s⁻²"
+     },
+     "mass": 5,
+     "values": true,
+     "unit": "N",
+     "build": true
+    }
+   },
+   "figure_error": null,
+   "figure_matches": true,
+   "steps": [
+    "Resolve the weight: down the slope, mg sin 30° = 24.5 N; perpendicular to the slope, mg cos 30°.",
+    "Perpendicular to the slope there is no acceleration, so N = mg cos 30° = 42.4 N.",
+    "Along the slope, F_net = 40 − 24.5 = 15.5 N up the slope.",
+    "Using F_net = ma, a = 15.5/5 = 3.1 m s⁻² up the incline."
+   ],
+   "answer": {
+    "normal_reaction": 42.4,
+    "acceleration": 3.1
+   },
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "luna",
+   "model": "gpt-6-luna",
+   "problem": "incline",
+   "mode": "svg",
+   "input_tokens": 502,
+   "output_tokens": 2823,
+   "reasoning_tokens": 1888,
+   "usd": 0.001462,
+   "seconds": 38.1,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "normal_reaction": true,
+    "acceleration": true
+   },
+   "answer_all_ok": true,
+   "svg_bytes": 2005,
+   "figure_error": null,
+   "steps": [
+    "Forces on the block: applied force 40 N up the incline, weight mg vertically downward, and normal reaction N perpendicular to the smooth incline.",
+    "Perpendicular to incline: N = mg cos 30° = 5 × 9.8 × cos 30° ≈ 42.4 N.",
+    "Along incline: net force = 40 − mg sin 30° = 40 − 24.5 = 15.5 N up the incline.",
+    "Acceleration: a = 15.5 / 5 = 3.1 m/s² up the incline."
+   ],
+   "answer": {
+    "normal_reaction": 42.4,
+    "acceleration": 3.1
+   },
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "luna",
+   "model": "gpt-6-luna",
+   "problem": "equilibrium",
+   "mode": "tool",
+   "input_tokens": 2794,
+   "output_tokens": 830,
+   "reasoning_tokens": 588,
+   "usd": 0.000694,
+   "seconds": 20.4,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "angle_with_vertical_deg": true,
+    "upper_tension": true
+   },
+   "answer_all_ok": true,
+   "figure": {
+    "tool": "free_body",
+    "params": {
+     "body": "dot",
+     "body_label": "P",
+     "forces": [
+      {
+       "label": "T_upper",
+       "name": "upper",
+       "mag": 78.1,
+       "angle": 129.8
+      },
+      {
+       "label": "T_lower",
+       "name": "lower",
+       "mag": 60,
+       "dir": "down"
+      },
+      {
+       "label": "F",
+       "name": "applied",
+       "mag": 50,
+       "dir": "right"
+      }
+     ],
+     "net": true,
+     "values": false,
+     "build": true
+    }
+   },
+   "figure_error": null,
+   "figure_matches": true,
+   "steps": [
+    "The lower rope supports the 6 kg mass, so its tension is T_lower = mg = 6 × 10 = 60 N.",
+    "At P, equilibrium gives T_upper sin θ = 50 N horizontally and T_upper cos θ = 60 N vertically, where θ is measured from the vertical.",
+    "Thus tan θ = 50/60, so θ ≈ 39.8°.",
+    "The upper tension is T_upper = √(50² + 60²) ≈ 78.1 N. The rope length does not affect the equilibrium."
+   ],
+   "answer": {
+    "angle_with_vertical_deg": 39.8,
+    "upper_tension": 78.1
+   },
+   "date": "2026-10-02"
+  },
+  {
+   "model_tag": "luna",
+   "model": "gpt-6-luna",
+   "problem": "equilibrium",
+   "mode": "svg",
+   "input_tokens": 522,
+   "output_tokens": 2219,
+   "reasoning_tokens": 1157,
+   "usd": 0.001162,
+   "seconds": 33.1,
+   "finish_reason": "stop",
+   "answer_ok": {
+    "angle_with_vertical_deg": true,
+    "upper_tension": true
+   },
+   "answer_all_ok": true,
+   "svg_bytes": 2432,
+   "figure_error": null,
+   "steps": [
+    "The lower half supports the mass, so its tension is T₂ = mg = 6 × 10 = 60 N.",
+    "At P, the upper-rope tension balances the 50 N horizontal force and the 60 N downward pull from the lower half.",
+    "Thus tan θ = 50/60, giving θ ≈ 39.8° from the vertical.",
+    "The upper tension is T₁ = √(50² + 60²) ≈ 78.1 N."
+   ],
+   "answer": {
+    "angle_with_vertical_deg": 39.8,
+    "upper_tension": 78.1
    },
    "date": "2026-10-02"
   }
