@@ -1,0 +1,30 @@
+<!doctype html><html><body><div id="h" style="width:2000px"></div><textarea id="out"></textarea><script>
+// ?f=file.svg : every drawable at top level with its full transform as matrix(), inherited paint/opacity made explicit,
+// numbered data-i in document order; text dropped. Result (an svg string) in #out, for headless --dump-dom.
+const q=new URLSearchParams(location.search);
+fetch(q.get('f')).then(r=>r.text()).then(t=>{
+  const h=document.getElementById('h'); h.innerHTML=t.replace(/<\?xml[^>]*>/,'').replace(/<!DOCTYPE[^>]*>/i,'');
+  const sv=h.querySelector('svg'); const root=sv.getScreenCTM().inverse();
+  const vb=sv.viewBox.baseVal && sv.viewBox.baseVal.width ? [sv.viewBox.baseVal.x,sv.viewBox.baseVal.y,sv.viewBox.baseVal.width,sv.viewBox.baseVal.height] : [0,0,sv.width.baseVal.value,sv.height.baseVal.value];
+  const defs=[...sv.querySelectorAll('defs, linearGradient, radialGradient, pattern, clipPath, mask, filter, symbol, marker')].filter(d=>!d.parentElement.closest('defs, linearGradient, radialGradient, pattern, clipPath, mask, filter, symbol, marker')).map(d=>d.tagName==='defs'?d.innerHTML:d.outerHTML).join('');
+  let i=0, out='';
+  const skip=e=>e.closest('defs, clipPath, mask, pattern, marker, symbol, text, metadata, title');
+  sv.querySelectorAll('path, circle, ellipse, rect, polygon, polyline, line, image').forEach(e=>{
+    if(skip(e)) return;
+    const st=getComputedStyle(e); if(st.display==='none'||st.visibility==='hidden') return;
+    const m=root.multiply(e.getScreenCTM()); let op=1; for(let a=e; a&&a!==sv; a=a.parentElement){const o=parseFloat(getComputedStyle(a).opacity); if(!isNaN(o)) op*=o;}
+    const c=e.cloneNode(false); ['transform','style','class','id','opacity','clip-path','mask','filter'].forEach(k=>c.removeAttribute(k));
+    [...c.attributes].forEach(a=>{ if(/^(inkscape|sodipodi):/.test(a.name)) c.removeAttribute(a.name); });
+    c.setAttribute('fill', st.fill); c.setAttribute('stroke', st.stroke); if(st.stroke!=='none') { c.setAttribute('stroke-width', st.strokeWidth); c.setAttribute('stroke-linejoin', st.strokeLinejoin); c.setAttribute('stroke-linecap', st.strokeLinecap); if(st.strokeDasharray!=='none') c.setAttribute('stroke-dasharray', st.strokeDasharray); }
+    if(st.fillRule==='evenodd') c.setAttribute('fill-rule','evenodd');
+    if(parseFloat(st.fillOpacity)<1) c.setAttribute('fill-opacity', st.fillOpacity); if(parseFloat(st.strokeOpacity)<1) c.setAttribute('stroke-opacity', st.strokeOpacity);
+    if(op<1) c.setAttribute('opacity', op.toFixed(3));
+    const cp=e.closest('[clip-path]'); if(cp && cp!==e) c.setAttribute('data-clipped','1');
+    c.setAttribute('transform', `matrix(${[m.a,m.b,m.c,m.d,m.e,m.f].map(v=>+v.toFixed(4)).join(' ')})`);
+    c.setAttribute('data-i', ++i);
+    out+=c.outerHTML.replace(/ xmlns="[^"]*"/,'');
+  });
+  document.getElementById('out').textContent=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}"><defs>${defs}</defs>${out}</svg>`;
+  document.title='done '+i;
+});
+</script></body></html>

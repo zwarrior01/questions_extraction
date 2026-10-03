@@ -598,22 +598,39 @@
        "section" detail, so the close-up and the organelle in the whole cell match.
        ========================================================================== */
     const one = (W, H, cols, title, parts, labels, draw, more = {}) => Object.assign({ title, W, H, cols, parts, default_labels: labels, draw }, more);
+    /* Third-party art (figures-bio-art.js, loaded first): draw ART[key] at [x, y] scaled to width w, clipped to its
+       box, ids and parts given this figure's prefix; anchors come back in figure units. The credit line (CC BY art)
+       is written at the figure's bottom right. */
+    function art(id, key, x, y, w, W, H, picked) {
+        const a = F.bio.art && F.bio.art[key];
+        if (!a) return { svg: `<text x="${x}" y="${y + 20}" style="fill:#B00">art "${key}" not loaded (figures-bio-art.js)</text>`, anchors: {} };
+        const [vx, vy, vw, vh] = a.vb, k = w / vw, T = ([px, py]) => [x + (px - vx) * k, y + (py - vy) * k];
+        let svg = `<defs><clipPath id="${id}-artbox"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}"/></clipPath></defs>`
+            + `<g transform="translate(${num(x, 2)},${num(y, 2)}) scale(${num(k, 5)}) translate(${-vx},${-vy})"><g clip-path="url(#${id}-artbox)">`
+            + a.art.replace(/@@/g, `${id}-`).replace(/%%/g, `${id}:`) + '</g></g>';
+        if (a.credit) svg += `<text x="${W - 8}" y="${H - 6}" text-anchor="end" style="font:9px sans-serif;fill:#8A8A8A">${a.credit}</text>`;
+        const anchors = {};
+        Object.entries(a.anchors || {}).forEach(([k2, v]) => { anchors[k2] = v.map(T); });
+        return { svg, anchors };
+    }
 
     // Fig 8.7 Mitochondrion (longitudinal section)
-    add('mitochondrion', one(760, 340, { left: 120, right: 640, top: 10, bottom: 330, topY: 30, bottomY: 322 },
-        'Structure of mitochondrion (longitudinal section, Fig 8.7)',
-        { mitochondrion_outer_membrane: ['Outer membrane', 'top'], mitochondrion_inner_membrane: ['Inner membrane', 'top'],
-            mitochondrion_intermembrane_space: ['Inter-membrane\nspace', 'top'], mitochondrion_matrix: ['Matrix', 'bottom'], mitochondrion_crista: ['Crista', 'bottom'] },
+    // Fig 8.7 Mitochondrion (longitudinal section): Mariana Ruiz's cut-away (public domain, Wikimedia Commons),
+    // recoloured to the book's (red-orange outside, pale matrix, olive inner membrane and cristae)
+    add('mitochondrion', one(820, 380, { left: 172, right: 668, top: 12, bottom: 372 }, 'Structure of mitochondrion (longitudinal section, Fig 8.7)',
+        { mitochondrion_outer_membrane: ['Outer membrane', 'left'], mitochondrion_inner_membrane: ['Inner membrane', 'right'],
+            mitochondrion_intermembrane_space: ['Inter-membrane\nspace', 'left'], mitochondrion_matrix: ['Matrix', 'right'], mitochondrion_crista: ['Crista', 'left'],
+            mitochondrion_dna: ['DNA (circular)', 'right'], mitochondrion_ribosome: ['Ribosomes (70S)', 'right'], mitochondrion_atp_synthase: ['ATP synthase\nparticles', 'right'] },
         ['mitochondrion_outer_membrane', 'mitochondrion_inner_membrane', 'mitochondrion_intermembrane_space', 'mitochondrion_matrix', 'mitochondrion_crista'],
-        id => { const m = CELL.mitochondrion(id, { c: [380, 176], s: 560, detail: 'section' }); return { svg: cellDefs(id) + m.svg, anchors: m.at }; },
-        { label_x: { mitochondrion_outer_membrane: 170, mitochondrion_inner_membrane: 330, mitochondrion_intermembrane_space: 520, mitochondrion_matrix: 470, mitochondrion_crista: 250 } }));
+        id => art(id, 'mitochondrion', 180, 16, 480, 820, 380)));
 
-    // Fig 8.8 Chloroplast (sectional view)
-    add('chloroplast', one(760, 380, { left: 150, right: 610, top: 10, bottom: 370 }, 'Sectional view of chloroplast (Fig 8.8)',
-        { chloroplast_outer_membrane: ['Outer membrane', 'right'], chloroplast_inner_membrane: ['Inner membrane', 'right'], chloroplast_granum: ['Granum', 'right'],
-            chloroplast_thylakoid: ['Thylakoid', 'right'], chloroplast_stroma_lamella: ['Stroma lamella', 'right'], chloroplast_stroma: ['Stroma', 'left'] },
+    // Fig 8.8 Chloroplast (sectional view): Kelvinsong's cut-away (CC0, Wikimedia Commons) in the book's tones
+    add('chloroplast', one(820, 360, { left: 172, right: 668, top: 12, bottom: 350 }, 'Sectional view of chloroplast (Fig 8.8)',
+        { chloroplast_outer_membrane: ['Outer membrane', 'left'], chloroplast_inner_membrane: ['Inner membrane', 'left'], chloroplast_granum: ['Granum', 'right'],
+            chloroplast_thylakoid: ['Thylakoid', 'right'], chloroplast_stroma_lamella: ['Stroma lamella', 'right'], chloroplast_stroma: ['Stroma', 'left'],
+            chloroplast_starch: ['Starch grain', 'right'], chloroplast_lipid: ['Lipid droplet', 'right'], chloroplast_dna: ['DNA', 'right'] },
         ['chloroplast_outer_membrane', 'chloroplast_inner_membrane', 'chloroplast_granum', 'chloroplast_thylakoid', 'chloroplast_stroma_lamella', 'chloroplast_stroma'],
-        id => { const c = CELL.chloroplast(id, { c: [376, 190], s: 430, detail: 'section' }); return { svg: cellDefs(id) + c.svg, anchors: c.at }; }));
+        id => art(id, 'chloroplast', 180, 22, 480, 820, 360)));
 
     // Fig 8.11 Structure of nucleus (drawn as a diagram; the book shows an electron micrograph)
     add('nucleus', one(720, 420, { left: 170, right: 560, top: 10, bottom: 410 }, 'Structure of nucleus (Fig 8.11)',
@@ -723,64 +740,14 @@
        cholesterol among the tails; integral proteins buried partly or wholly in it,
        peripheral proteins on its surface; sugar chains on the outer face.
        ========================================================================== */
-    add('plasma_membrane', {
-        title: 'Fluid mosaic model of plasma membrane (Fig 8.4)',
-        W: 900, H: 430, cols: { left: 0, right: 900, top: 6, bottom: 424, topY: 26, bottomY: 418 },
-        parts: { sugar: ['Sugar', 'top'], peripheral_protein: ['Peripheral protein', 'top'], bilayer: ['Phospholipid bilayer', 'top'],
+    // Fig 8.4 fluid mosaic model: Mariana Ruiz's membrane (public domain, Wikimedia Commons). Integral proteins span or
+    // sit in the bilayer, peripheral ones lie on a face; sugar chains on the outer face; cholesterol among the tails.
+    add('plasma_membrane', one(900, 420, { left: 0, right: 900, top: 6, bottom: 414, topY: 24, bottomY: 408 }, 'Fluid mosaic model of plasma membrane (Fig 8.4)',
+        { sugar: ['Sugar', 'top'], peripheral_protein: ['Peripheral protein', 'top'], bilayer: ['Phospholipid bilayer', 'top'],
             integral_protein: ['Integral protein', 'bottom'], cholesterol: ['Cholesterol', 'bottom'] },
-        default_labels: ['sugar', 'peripheral_protein', 'bilayer', 'integral_protein', 'cholesterol'],
-        label_x: { sugar: 150, peripheral_protein: 330, bilayer: 720, integral_protein: 470, cholesterol: 150 },
-        draw(id) {
-            let s = moreDefs(id);
-            const Y = x => 236 + 12 * Math.sin(x / 130), A = {};
-            const prot = [[300, 50, 80], [520, 58, 90], [700, 36, 66]];           // integral proteins: x, half-width, half-height
-            const inProt = x => prot.some(([px, hw]) => Math.abs(x - px) < hw - 6);
-            let lip = '', heads = '';
-            for (let x = 52; x <= 852; x += 13) {
-                if (inProt(x)) continue;
-                const y = Y(x);
-                [-1, 1].forEach(sd => {
-                    const hy = y + sd * 44;
-                    lip += `<path d="M${R1(x - 3)},${R1(hy - sd * 5)} q-2,${sd * -14} 1,${sd * -36} M${R1(x + 3)},${R1(hy - sd * 5)} q2,${sd * -14} -1,${sd * -36}" style="fill:none;stroke:${PX.tail}" stroke-width="1.7" stroke-linecap="round"/>`;
-                    heads += circ([x, hy], 6.2, `url(#${id}-head)`, '#1E4F7E', 0.9);
-                });
-            }
-            s += g(id, 'bilayer', lip + heads);
-            A.bilayer = [[760, Y(760) - 44], [770, Y(770) - 20], [784, Y(784) + 44]];
-            // cholesterol among the tails
-            let ch = '';
-            [96, 200, 412, 610, 812].forEach((x, k) => { const y = Y(x) + (k % 2 ? 18 : -18); ch += `<rect x="${x - 3}" y="${R1(y - 12)}" width="6" height="24" rx="3" style="fill:${PX.chol};stroke:#9A7A10" stroke-width="0.8"/>`; });
-            s += g(id, 'cholesterol', ch);
-            A.cholesterol = [[96, Y(96) - 18 + 12]];
-            // integral proteins: span the bilayer (largest two) or sit half-buried (smallest)
-            let ip = '';
-            prot.forEach(([x, hw, hh], k) => {
-                const y = Y(x) + (k === 2 ? -26 : 0);
-                const b = blob([[x - hw, y - hh * 0.4], [x - hw * 0.6, y - hh], [x + hw * 0.2, y - hh * 0.92], [x + hw, y - hh * 0.3], [x + hw * 0.9, y + hh * 0.5], [x + hw * 0.3, y + hh], [x - hw * 0.5, y + hh * 0.86]], 8);
-                ip += fill(path(b), `url(#${id}-protein)`, '#7A1408', 1.4);
-            });
-            s += g(id, 'integral_protein', ip);
-            A.integral_protein = [[520, Y(520) + 90]];
-            // peripheral protein on the inner face
-            const pp = blob([[384, Y(384) - 54], [420, Y(420) - 50], [450, Y(450) - 58], [440, Y(440) - 82], [398, Y(398) - 86], [376, Y(376) - 70]], 8);
-            s += g(id, 'peripheral_protein', fill(path(pp), `url(#${id}-protein)`, '#7A1408', 1.4));
-            A.peripheral_protein = [[414, Y(414) - 84]];
-            // sugar chains (glycoproteins and glycolipids) on the outer face
-            let sg = '';
-            const chain = (x0, y0, steps, col) => {
-                let x = x0, y = y0, out = '';
-                steps.forEach(([dx, dy]) => { const nx = x + dx, ny = y + dy; out += `<line x1="${x}" y1="${R1(y)}" x2="${nx}" y2="${R1(ny)}" style="stroke:#9A6A10" stroke-width="1"/>` + circ([nx, ny], 3.6, col, '#9A6A10', 0.7); x = nx; y = ny; });
-                return out;
-            };
-            [[150, 'sugar'], [300, 'sugar2'], [520, 'sugar'], [640, 'sugar2'], [790, 'sugar']].forEach(([x, c], k) => {
-                const base = k % 2 ? Y(x) - 86 : Y(x) - 52 - (inProt(x) ? 44 : 0);
-                sg += chain(x, base, [[0, -9], [-6, -8], [-6, -7]], PX[c]) + chain(x, base - 9, [[7, -8], [6, -8]], PX[c]);
-            });
-            s += g(id, 'sugar', sg);
-            A.sugar = [[150, Y(150) - 52 - 24]];
-            return { svg: s, anchors: A };
-        }
-    });
+        ['sugar', 'peripheral_protein', 'bilayer', 'integral_protein', 'cholesterol'],
+        id => art(id, 'membrane', 40, 62, 820, 900, 420),
+        { label_x: { sugar: 150, peripheral_protein: 330, bilayer: 720, integral_protein: 470, cholesterol: 150 } }));
 
     // Fig 8.9 Ribosome: the large and small subunits apart and joined
     add('ribosome', {
