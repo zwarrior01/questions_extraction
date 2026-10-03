@@ -459,73 +459,23 @@
        vacuole, nucleus, chloroplasts, mitochondria, Golgi, ER, ribosomes, a
        lysosome, peroxisomes and microtubules.
        ========================================================================== */
+    // Fig 8.3 (a) plant cell: Mariana Ruiz's 3D plant cell (public domain, Wikimedia Commons). Every label of the book's
+    // figure is a part: its grey bodies are the lysosomes, the wall's outline against the neighbouring cells the middle
+    // lamella, its filaments the microtubules
     add('plant_cell', {
         title: 'Plant cell (Fig 8.3 a)',
-        W: 900, H: 640, cols: { left: 196, right: 704, top: 10, bottom: 628 },
+        W: 900, H: 600, cols: { left: 196, right: 728, top: 10, bottom: 590 },
         parts: {
-            rough_er: ['Rough endoplasmic\nreticulum', 'right'], lysosome: ['Lysosome', 'left'], smooth_er: ['Smooth\nendoplasmic\nreticulum', 'left'],
+            rough_er: ['Rough endoplasmic\nreticulum', 'right'], lysosome: ['Lysosome', 'left'], smooth_er: ['Smooth\nendoplasmic\nreticulum', 'right'],
             plasmodesmata: ['Plasmodesmata', 'left'], microtubule: ['Microtubule', 'left'], nucleus: ['Nucleus', 'right'],
-            nucleus_nucleolus: ['Nucleolus', 'right'], golgi: ['Golgi\napparatus', 'right'], nucleus_envelope: ['Nuclear\nenvelope', 'right'],
-            plasma_membrane: ['Plasma\nmembrane', 'right'], vacuole: ['Vacuole', 'right'], middle_lamella: ['Middle lamella', 'right'],
+            nucleus_nucleolus: ['Nucleolus', 'right'], golgi: ['Golgi\napparatus', 'left'], nucleus_envelope: ['Nuclear\nenvelope', 'right'],
+            plasma_membrane: ['Plasma\nmembrane', 'right'], vacuole: ['Vacuole', 'left'], middle_lamella: ['Middle lamella', 'right'],
             cell_wall: ['Cell wall', 'right'], mitochondrion: ['Mitochondrion', 'right'], ribosomes: ['Ribosomes', 'right'],
             chloroplast: ['Chloroplast', 'left'], cytoplasm: ['Cytoplasm', 'left'], peroxisome: ['Peroxisome', 'left']
         },
         default_labels: ['lysosome', 'smooth_er', 'plasmodesmata', 'microtubule', 'peroxisome', 'cytoplasm', 'chloroplast',
             'rough_er', 'nucleus', 'nucleus_nucleolus', 'golgi', 'nucleus_envelope', 'plasma_membrane', 'vacuole', 'middle_lamella', 'cell_wall', 'mitochondrion', 'ribosomes'],
-        draw(id) {
-            const A = {};
-            // the wall's outer outline (middle lamella) and its inner face; the plasma membrane just inside
-            const outer = [[318, 92], [560, 84], [662, 212], [672, 430], [560, 560], [322, 566], [226, 410], [236, 214]];
-            const wallIn = inset(outer, 18), pm = inset(outer, 22), cyto = inset(outer, 25);
-            let s = cellDefs(id);
-            // neighbouring cells' walls: short stubs out from each corner
-            const stubs = outer.map((p, i) => {
-                const c = [450, 326], v = [p[0] - c[0], p[1] - c[1]], m = Math.hypot(...v), u = [v[0] / m, v[1] / m];
-                const e = [p[0] + u[0] * 32, p[1] + u[1] * 32], nx = -u[1] * 17, ny = u[0] * 17, b = [p[0] - u[0] * 10, p[1] - u[1] * 10];
-                return fill(path([[b[0] + nx, b[1] + ny], [e[0] + nx * 0.8, e[1] + ny * 0.8], [e[0] - nx * 0.8, e[1] - ny * 0.8], [b[0] - nx, b[1] - ny]]), `url(#${id}-wall)`, '#7A4630', 1)
-                    + line(path([p, e], false), P.lamellaMid, 2.2);
-            }).join('');
-            s += g(id, 'cell_wall', stubs + fill(path(outer), `url(#${id}-wall)`, 'none', 0));
-            s += g(id, 'middle_lamella', line(path(outer), P.lamellaMid, 2.6));
-            A.cell_wall = [mid(outer[2], outer[3], 0.75)]; A.middle_lamella = [mid(outer[2], outer[3], 0.42)];
-            // plasmodesmata: fine cytoplasmic channels through the wall
-            let pd = '';
-            [[0, 0.3], [0, 0.65], [6, 0.45], [3, 0.55]].forEach(([i, t]) => {
-                const a = mid(outer[i], outer[(i + 1) % 8], t), b = mid(wallIn[i], wallIn[(i + 1) % 8], t);
-                pd += line(path([a, b], false), '#3D2010', 5) + line(path([a, b], false), '#D6EBB8', 2.6);
-            });
-            s += g(id, 'plasmodesmata', pd);
-            A.plasmodesmata = [mid(mid(outer[6], outer[7], 0.45), mid(wallIn[6], wallIn[7], 0.45))];
-            s += fill(path(wallIn), P.pm, 'none', 0);
-            s += g(id, 'plasma_membrane', line(path(pm), '#8FA82E', 3));
-            s += g(id, 'cytoplasm', fill(path(cyto), P.cytoPlant, 'none', 0));
-            A.plasma_membrane = [mid(pm[2], pm[3], 0.3)];
-            // central vacuole
-            const vac = blob([[300, 300], [350, 238], [440, 228], [520, 262], [560, 340], [540, 440], [462, 480], [372, 470], [312, 410]], 10);
-            s += g(id, 'vacuole', fill(path(vac), `url(#${id}-vac)`, P.tonoplast, 2.2));
-            A.vacuole = [[500, 400]];
-            A.cytoplasm = [[302, 476]];
-            // nucleus (upper right, pressed against the membrane by the vacuole)
-            const nu = CELL.nucleus(id, { c: [548, 182], s: 118, a: 0, detail: 'icon', seed: 4 });
-            s += nu.svg; merge(A, nu.at);
-            // organelles in the cytoplasm around the vacuole
-            const chl = [[262, 360, 95], [300, 500, 20], [420, 522, 0], [610, 300, 85], [604, 412, 100]];
-            chl.forEach(([x, y, a], k) => { const r = CELL.chloroplast(id, { c: [x, y], s: 62, a, detail: 'icon', part: k === 0 ? 'chloroplast' : '' }); s += r.svg; if (k === 0) merge(A, { chloroplast: r.at.chloroplast }); });
-            const mit = [[330, 200, 35], [542, 486, -35], [470, 128, 0], [640, 360, 90]];
-            mit.forEach(([x, y, a], k) => { const r = CELL.mitochondrion(id, { c: [x, y], s: 52, a, detail: 'icon', part: k === 1 ? 'mitochondrion' : '' }); s += r.svg; if (k === 1) merge(A, { mitochondrion: r.at.mitochondrion }); });
-            const go = CELL.golgi(id, { c: [622, 238], s: 58, a: -60 }); s += go.svg; merge(A, { golgi: go.at.golgi });
-            const rer = CELL.er(id, { c: [460, 182], s: 80, a: 10, kind: 'rough', seed: 2 }); s += rer.svg; merge(A, { rough_er: rer.at.rough_er });
-            const ser = CELL.er(id, { c: [348, 148], s: 70, a: -5, kind: 'smooth' }); s += ser.svg; merge(A, { smooth_er: ser.at.smooth_er });
-            const ly = CELL.lysosome(id, { c: [420, 120], s: 16 }); s += ly.svg; merge(A, ly.at);
-            const px = CELL.peroxisome(id, { c: [276, 438], s: 15, part: 'peroxisome' }); s += px.svg; merge(A, px.at);
-            s += CELL.peroxisome(id, { c: [512, 520], s: 12, part: '' }).svg;
-            // microtubules: fine straight protein tubes in the cytoplasm
-            s += g(id, 'microtubule', line('M258,292 L290,232', P.micro, 1.6) + line('M264,296 L296,236', P.micro, 1.2));
-            A.microtubule = [[274, 262]];
-            const rb = CELL.ribosomes(id, { n: 34, box: [250, 110, 420, 440], inside: q => inPoly(q, cyto) && !inPoly(q, vac), avoid: [[[548, 182], 64], [[622, 238], 30]], seed: 12 });
-            s += rb.svg; A.ribosomes = [[452, 504], [470, 500]];
-            return { svg: s, anchors: A };
-        }
+        draw: id => art(id, 'plant_cell', 200, 80, 520, 900, 600)
     });
 
     /* ==========================================================================
@@ -632,12 +582,14 @@
         ['chloroplast_outer_membrane', 'chloroplast_inner_membrane', 'chloroplast_granum', 'chloroplast_thylakoid', 'chloroplast_stroma_lamella', 'chloroplast_stroma'],
         id => art(id, 'chloroplast', 180, 22, 480, 820, 360)));
 
-    // Fig 8.11 Structure of nucleus (drawn as a diagram; the book shows an electron micrograph)
-    add('nucleus', one(720, 420, { left: 170, right: 560, top: 10, bottom: 410 }, 'Structure of nucleus (Fig 8.11)',
-        { nucleus_nucleoplasm: ['Nucleoplasm', 'right'], nucleus_nucleolus: ['Nucleolus', 'right'], nucleus_pore: ['Nuclear pore', 'right'],
-            nucleus_envelope: ['Nuclear membrane', 'right'], nucleus_chromatin: ['Chromatin', 'left'] },
+    // Fig 8.11 Structure of nucleus: the book shows an electron micrograph; this is Mariana Ruiz's cut-away sphere
+    // (public domain, Wikimedia Commons) with the same parts: envelope (two membranes) with pores, nucleoplasm,
+    // nucleolus, chromatin
+    add('nucleus', one(760, 420, { left: 170, right: 590, top: 10, bottom: 410 }, 'Structure of nucleus (Fig 8.11)',
+        { nucleus_nucleoplasm: ['Nucleoplasm', 'right'], nucleus_nucleolus: ['Nucleolus', 'left'], nucleus_pore: ['Nuclear pore', 'right'],
+            nucleus_envelope: ['Nuclear membrane', 'right'], nucleus_chromatin: ['Chromatin', 'right'] },
         ['nucleus_nucleoplasm', 'nucleus_nucleolus', 'nucleus_pore', 'nucleus_envelope'],
-        id => { const n = CELL.nucleus(id, { c: [350, 210], s: 360, detail: 'section', seed: 5 }); return { svg: cellDefs(id) + n.svg, anchors: n.at }; }));
+        id => art(id, 'nucleus', 205, 20, 384, 760, 420)));
 
     // Fig 8.6 Golgi apparatus, drawn as the book draws it: five curved cisternae cut open, receding in depth.
     // The book labels only the cisternae; cis/trans faces, the budding vesicle and the pore are there to label.

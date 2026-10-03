@@ -6,6 +6,8 @@
 | Fig 8.4 Fluid mosaic membrane (`plasma_membrane`) | [Cell membrane detailed diagram en.svg](https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_en.svg), Mariana Ruiz (`src/c_membrane.svg`) | Public domain | none needed |
 | Fig 8.7 Mitochondrion (`mitochondrion`) | [Animal mitochondrion diagram en.svg](https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg), Mariana Ruiz (`src/c_mito.svg`) | Public domain | none needed |
 | Fig 8.8 Chloroplast (`chloroplast`) | [Chloroplast (standalone version)-en.svg](https://commons.wikimedia.org/wiki/File:Chloroplast_(standalone_version)-en.svg), Kelvinsong (`src/c_chl_kelvin.svg`) | CC0 | none needed |
+| Fig 8.3 (a) Plant cell (`plant_cell`) | [Plant cell structure-en.svg](https://commons.wikimedia.org/wiki/File:Plant_cell_structure-en.svg), Mariana Ruiz (`src/c_plant.svg`) | Public domain | none needed |
+| Fig 8.11 Nucleus (`nucleus`) | [Diagram human cell nucleus.svg](https://commons.wikimedia.org/wiki/File:Diagram_human_cell_nucleus.svg), Mariana Ruiz (`src/c_nucleus.svg`), recoloured purple | Public domain | none needed |
 | Fig 8.5 Endoplasmic reticulum (`endoplasmic_reticulum` base) | [Nucleus ER golgi.svg](https://commons.wikimedia.org/wiki/File:Nucleus_ER_golgi.svg), Magnus Manske; derivative by Pbrks | CC BY 3.0 / GFDL 1.2+ | "Adapted from M. Manske / Pbrks, Wikimedia Commons, CC BY 3.0" |
 
 Rebuild Fig 8.5: `python er_restyle.py` (keeps the nucleus and ER, drops the Golgi, vesicles and numbers, recolours to

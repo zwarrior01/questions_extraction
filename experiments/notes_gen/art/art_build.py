@@ -86,6 +86,53 @@ def _mem():
 CONFIGS['mem'] = _mem()
 
 
+def _shapes(src):
+    s = open(S + src, encoding='utf-8').read()
+    el = {int(m.group(2)): m.group(0) for m in re.finditer(r'<(\w+)\b[^>]*?data-i="(\d+)"[^>]*?(?:/>|>\s*</\1>)', s)}
+    f = lambda i: (re.search(r' fill="([^"]*)"', el[i]) or [None, ''])[1]
+    st = lambda i: (re.search(r' stroke="([^"]*)"', el[i]) or [None, ''])[1]
+    return el, f, st
+
+
+# ---- Fig 8.3 (a) plant cell (Mariana Ruiz, public domain): every book label is a part. The grey bodies are tagged
+#      lysosome, the outline of the wall where it meets the neighbouring cells middle lamella; the source's labels,
+#      leaders and label boxes are dropped
+def _plant():
+    el, f, st = _shapes('refs/f_plant.svg')
+    text = [i for i in el if f(i) in ('rgb(0, 0, 0)', 'rgb(57, 140, 41)', 'rgb(41, 130, 36)') and i > 246]
+    leaders = ids(261, 262, 486, 487, 499, 500, 501, 502, (516, 519), (547, 553), 561, (570, 573))
+    dots = [i for i in el if f(i) == 'rgb(35, 31, 32)']
+    return dict(src='refs/f_plant.svg', vb=[105, 62, 470, 368], drop=set(text) | set(leaders),
+        parts={'cell_wall': ids(3, (6, 39), 188, (25, 30)), 'plasma_membrane': ids(189), 'cytoplasm': ids(4), 'microtubule': ids(5, 74, 75, 76),
+               'plasmodesmata': ids(40, (41, 46)), 'chloroplast': ids(49, 50, 221, 222), 'peroxisome': ids(51, 53, 54, 55, 56, 216, 217),
+               'lysosome': ids((64, 68)), 'vacuole': ids(69, 70), 'mitochondrion': ids(47, (71, 73), (218, 220)),
+               'smooth_er': ids(158, 159, 184, 77, 78, 186, 187), 'rough_er': ids(160, 178, (179, 183)), 'ribosomes': dots,
+               'nucleus': ids(161, 163, 164, (166, 168)), 'nucleus_envelope': ids(162, 185, (57, 61), (169, 177)), 'nucleus_nucleolus': ids(165),
+               'golgi': ids((228, 246))},
+        copies={3: [('middle_lamella', None, 'stroke')]},
+        anchors={'middle_lamella': [[486, 126]], 'cell_wall': [[551, 139]], 'plasmodesmata': [[248, 333]], 'plasma_membrane': [[451, 243]], 'cytoplasm': [[289, 295]], 'mitochondrion': [[372, 157]], 'vacuole': [[275, 236]], 'microtubule': [[234, 208]], 'lysosome': [[254, 239]], 'chloroplast': [[251, 191]], 'peroxisome': [[241, 250]], 'rough_er': [[434, 257]], 'smooth_er': [[434, 239]], 'ribosomes': [[438, 243]], 'nucleus_envelope': [[410, 274]], 'nucleus': [[396, 253]], 'nucleus_nucleolus': [[386, 260]], 'golgi': [[310, 295]]})
+
+
+CONFIGS['plant'] = _plant()
+
+# ---- Fig 8.11 nucleus (Mariana Ruiz, public domain): a sphere with a wedge cut out. The book shows an electron
+#      micrograph; this is the labelled 3D diagram of the same parts
+CONFIGS['nuc'] = dict(
+    src='refs/f_nucleus.svg', vb=[125, 42, 312, 300],
+    drop=ids(1, (69, 76)),
+    parts={'nucleus_envelope': ids(2, 3), 'nucleus_nucleoplasm': ids(4), 'nucleus_chromatin': ids(31, 32, (35, 68)), 'nucleus_pore': ids((5, 30)),
+           'nucleus_nucleolus': ids(33, 34)},
+    split={4: 'fill'},
+    copies={4: [('nucleus_envelope', None, 'stroke')]},
+    anchors={'nucleus_nucleoplasm': [[262, 192]], 'nucleus_nucleolus': [[228, 146]], 'nucleus_pore': [[395, 132]],
+             'nucleus_envelope': [[402, 266]], 'nucleus_chromatin': [[315, 160]]},
+    # the purples of our cell figures (the book's nucleus in Fig 8.3)
+    fills={2: ['#D9C6F0', '#B596DE', '#7F5DB4'], 3: '#9A78CC', 4: ['#F6EFFC', '#E4D5F5'], 33: ['#8A64C0', '#55308E'], 34: ['#C7AEEA', '#8A64C0'], 31: '#A68BD4', 32: '#B49BDC'},
+    strokes={3: '#4E2E86', 4: '#5E3A96'},
+    recolour_all={'#8cc63f': '#6E4E9A', '#f7931d': '#5E3A96', '#fff200': '#EDE3FA', '#ffc20e': '#C5AEE6', '#967348': '#B9A0E0'},
+)
+
+
 def compact(out):
     """smaller markup, same picture: drop identity transforms and default attributes, hex colours, 1-decimal path
     numbers, and one <g data-figpart> per run of shapes of the same part instead of an attribute on each"""
@@ -165,6 +212,9 @@ def build(name):
         used |= set(re.findall(r'href="#(@@[^"]+)"', defs))
         defs = re.sub(r'<(linearGradient|radialGradient|clipPath|pattern|filter)\b[^>]*\bid="(@@[^"]+)"[^>]*?(?:/>|>.*?</\1>)',
                       lambda m: m.group(0) if m.group(2) in used else '', defs, flags=re.S)
+    for a_, b_ in C.get('recolour_all', {}).items():
+        out = re.sub(re.escape(a_), b_, out, flags=re.I)
+        h = a_.lstrip('#'); out = out.replace('rgb(%d, %d, %d)' % tuple(int(h[k:k + 2], 16) for k in (0, 2, 4)), b_)
     out = compact(out)
     art = f'<defs>{defs}{"".join(regions.values())}{clipdefs}</defs>{out}'
     art = re.sub(r'(\d+\.\d{2})\d+', r'\1', art)          # 2 decimals everywhere (source units are px-like)
