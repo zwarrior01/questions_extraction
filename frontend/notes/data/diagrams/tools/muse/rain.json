@@ -1,0 +1,41 @@
+{
+ "tool": "vector_diagram",
+ "params": {
+  "vectors": [
+   {
+    "label": "v_rain",
+    "name": "vr",
+    "mag": 35,
+    "angle": 270
+   },
+   {
+    "label": "v_wind",
+    "name": "vw",
+    "mag": 12,
+    "angle": 180
+   },
+   {
+    "label": "v_R",
+    "name": "vR",
+    "sum": [
+     "vr",
+     "vw"
+    ],
+    "color": "v",
+    "construct": "parallelogram"
+   }
+  ],
+  "arcs": [
+   {
+    "between": [
+     "vr",
+     "vR"
+    ],
+    "label": "auto"
+   }
+  ],
+  "build": true,
+  "values": true,
+  "unit": "m/s"
+ }
+}

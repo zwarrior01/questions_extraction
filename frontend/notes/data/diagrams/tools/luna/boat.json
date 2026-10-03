@@ -1,0 +1,57 @@
+{
+ "tool": "vector_diagram",
+ "params": {
+  "vectors": [
+   {
+    "label": "v_b",
+    "name": "boat",
+    "mag": 25,
+    "angle": 90,
+    "side": "l"
+   },
+   {
+    "label": "v_c",
+    "name": "current",
+    "mag": 10,
+    "angle": 300,
+    "from": "head:boat",
+    "slide": true,
+    "side": "r"
+   },
+   {
+    "label": "v_R",
+    "name": "resultant",
+    "sum": [
+     "boat",
+     "current"
+    ],
+    "color": "v",
+    "value": true,
+    "side": "r"
+   }
+  ],
+  "axes": {
+   "at": [
+    0,
+    0
+   ],
+   "x": 13,
+   "y": 28,
+   "xl": "East",
+   "yl": "North",
+   "origin": "O"
+  },
+  "arcs": [
+   {
+    "between": [
+     "boat",
+     "resultant"
+    ],
+    "label": "auto"
+   }
+  ],
+  "build": true,
+  "unit": "km/h",
+  "values": true
+ }
+}

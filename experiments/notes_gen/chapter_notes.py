@@ -65,7 +65,14 @@ def order_subtopics(subs: list, source: str) -> list:
         words = [w for w in re.findall(r"[a-z]{5,}", name.lower()) if w not in ("motion", "velocity", "acceleration")]
         hits = [low.find(w) for w in words if low.find(w) >= 0]
         return min(hits) if hits else len(low)
-    return sorted(subs, key=lambda s: pos(s["name"]))
+
+    # a subtopic named with its book number ("1.2.1 Species") goes by that number: an opening sentence that lists every
+    # rank ("kingdom, phylum, class, order...") would otherwise scramble them; un-numbered ones (the section's opening
+    # text) come first, in order of appearance
+    def key(s):
+        m = re.match(r"\s*(\d+(?:\.\d+)+)\s", s["name"])
+        return (1, [int(x) for x in m.group(1).split(".")], 0) if m else (0, [], pos(s["name"]))
+    return sorted(subs, key=key)
 
 
 def _find_anchor(text: str, anchor: str) -> int:
@@ -172,7 +179,7 @@ def topic_configs(chapter_id: str, only: set = None, propose: bool = True, force
         cfgs.append({"chapter": chapter, "topic": topic,
                      "source": f"NCERT {chapter['subject']} Class {chapter['class']}, Chapter {chapter['number']} ({chapter['name']}), Section {num}",
                      "source_text": source, "subtopics": subs, "concepts": known["concepts"] if known else None,
-                     "figures": [f for f in bank if f.get("section") == num],
+                     "figures": core.section_figures(bank, num),
                      "out_path": os.path.join(DATA, chapter_id, f"{num}.note.json")})
     cfgs.sort(key=lambda c: [int(x) for x in c["topic"]["number"].split(".")])
     return chapter, cfgs, skipped
@@ -227,8 +234,9 @@ def write_manifest(chapter: dict, cfgs: list, skipped: list, runs: dict):
     return path
 
 
-def store_in_db(chapter_id: str, numbers: set = None, source_hashes: dict = None) -> None:
-    """Publish the chapter's ready notes (files written by this script) to the chapter_notes table.
+def store_in_db(chapter_id: str, numbers: set = None, source_hashes: dict = None, publish: bool = True) -> None:
+    """Store the chapter's ready notes (files written by this script) in the chapter_notes table. Freshly generated notes
+    go in as drafts (publish=False) until a person has reviewed them; `--store-only` publishes the reviewed files.
     Skips a topic whose published note is already identical. Needs SUPABASE_SERVICE_ROLE_KEY in backend/.env."""
     from backend.services import notes_store
     from backend.services.supabase_service import get_supabase_client
@@ -250,11 +258,11 @@ def store_in_db(chapter_id: str, numbers: set = None, source_hashes: dict = None
         try:
             row = notes_store.save_note(chapter_id, num, t["name"], content, topic_id=db_topics.get(num) or t.get("id"),
                                         subtopics=t.get("subtopics"), verification=verification, model=t.get("model"),
-                                        cost_usd=t.get("usd"), source_hash=(source_hashes or {}).get(num))
+                                        cost_usd=t.get("usd"), source_hash=(source_hashes or {}).get(num), publish=publish)
         except notes_store.NotesStoreUnavailable as e:
             print(f"   db: {e}", flush=True)
             return
-        print(f"   db {num}: published version {row['version']}", flush=True)
+        print(f"   db {num}: {'published' if publish else 'saved as draft'} version {row['version']}", flush=True)
 
 
 def main():
@@ -313,7 +321,8 @@ def main():
         print(f"   {num}: jev={r.get('jev')} usd={r.get('total', {}).get('usd')}")
     if runs:   # the database is the source of truth; files stay as the local copy
         import hashlib
-        store_in_db(chapter_id, set(runs), {c["topic"]["number"]: hashlib.md5(c["source_text"].encode("utf-8")).hexdigest() for c in cfgs})
+        store_in_db(chapter_id, set(runs), {c["topic"]["number"]: hashlib.md5(c["source_text"].encode("utf-8")).hexdigest() for c in cfgs},
+                    publish=False)   # drafts: unreviewed notes never go live; publish with --store-only after review
 
 
 if __name__ == "__main__":

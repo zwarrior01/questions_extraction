@@ -69,9 +69,12 @@
     const tube = (d, core, w = 12, extra = '') =>
         `<path d="${d}" style="fill:none;stroke:${C.line}" stroke-width="${w + 3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" style="fill:none;stroke:${core}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
 
+    // label font of every biology figure: one switch (a textbook sans would be "Inter, 'Segoe UI', system-ui, sans-serif")
+    const LABEL_FONT = 'Kalam, Caveat, cursive';
+    const HAND_FONT = 'Kalam, Caveat, cursive';   // for parts meant to look handwritten
     function figure(id, W, H, body, label, key) {
         // own gentle wobble filter per figure (sized to this viewBox), plus the shared arrow markers
-        return `<svg data-fig="${esc(id)}" class="fig-bio" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="Kalam, Caveat, cursive">${defs(id)}`
+        return `<svg data-fig="${esc(id)}" class="fig-bio" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="${LABEL_FONT}">${defs(id)}`
             + `<defs><filter id="${id}-wob" filterUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter></defs>`
             + (key && key.length ? `<metadata data-answer-key="${esc(JSON.stringify(key))}"></metadata>` : '')
             + body + '</svg>';
@@ -706,7 +709,7 @@
         p.desc = baseDesc();
     }
     // drawing helpers for base packs in other files (figures-bio-diversity.js, …)
-    const kit = { C, COL, tx, arrow, carrow, tube, leaders, figure, bez, bezTan, qbez, qtan, unit, ang, nearest, spline, normals, offset, lengths, rad, pt, poly };
+    const kit = { HAND_FONT, C, COL, tx, arrow, carrow, tube, leaders, figure, bez, bezTan, qbez, qtan, unit, ang, nearest, spline, normals, offset, lengths, rad, pt, poly };
     F.bio = { bases: BASES, addBase, leaders, answerKey, kit, LABEL_MODES };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

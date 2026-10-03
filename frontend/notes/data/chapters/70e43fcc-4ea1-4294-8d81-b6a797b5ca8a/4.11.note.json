@@ -1,0 +1,404 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "70e43fcc-4.11",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 4 (Laws of Motion), Section 4.11",
+ "chapter": {
+  "id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
+  "number": 4,
+  "name": "Laws of Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "3d53a5a3-71d8-442b-ad6c-b27b03a33226",
+  "number": "4.11",
+  "name": "Solving problems in mechanics"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "system": {
+   "label": "System and environment",
+   "block": "sm-d1",
+   "tip": "Apply the laws to any chosen part, with all forces on it."
+  },
+  "method": {
+   "label": "Method",
+   "block": "sm-l1",
+   "tip": "Diagram, system, free-body diagram, unknowns, third law."
+  },
+  "normal-not-weight": {
+   "label": "Normal force ≠ weight",
+   "block": "sm-tr1",
+   "tip": "mg = R only in equilibrium."
+  },
+  "pairs-411": {
+   "label": "Action–reaction pairs",
+   "block": "ap-t1",
+   "tip": "On two different bodies; never two forces on one body."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "system-fbd",
+   "id": "955f5c39-9aba-4b5c-8423-92d08775aba4",
+   "name": "System, environment and free-body diagrams",
+   "blocks": [
+    {
+     "id": "sm-p0",
+     "type": "para",
+     "level": "core",
+     "text": "The three laws are the foundation of mechanics, and with them a large variety of problems can be handled. A typical problem involves an assembly of bodies pushing and pulling on each other, each also feeling the force of gravity.",
+     "concepts": [
+      "system"
+     ]
+    },
+    {
+     "id": "sm-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "System and environment",
+     "text": "In an assembly of bodies, the **system** is the part you choose to study; everything else (and any other agency of force) is the **environment**. The laws of motion apply to any chosen part, **provided** you include all the {{phy11-04-extra-lift-scale.forces|forces}} on it from the rest.",
+     "quick": "System = the chosen part; environment = the rest; include every force on the system.",
+     "concepts": [
+      "system"
+     ]
+    },
+    {
+     "id": "sm-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "Draw a diagram of the whole assembly: bodies, links, supports.",
+      "Choose a convenient part as the system.",
+      "Draw its **free-body diagram**: the system alone with **all {{phy11-04-extra-lift-scale.forces|forces}} on it** by the environment. Do **not** include {{phy11-04-extra-atwood.forces|forces}} the system exerts on the environment. (A free-body diagram does not mean the {{phy11-04-fig-4-15-b.net|net force}} is zero.)",
+      "Mark the forces you know (size or direction, e.g. tension along a string); treat the rest as unknowns.",
+      "If needed, repeat for another part, using the third law: if the force on A by B is $\\mathbf{F}$, the force on B by A is $-\\mathbf{F}$."
+     ],
+     "title": "A systematic method",
+     "quick": "Diagram → choose system → free-body diagram (forces ON it) → knowns/unknowns → repeat with third law.",
+     "concepts": [
+      "method"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-15",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-15",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "panels": [
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "box",
+         "surface": {
+          "angle": 0
+         },
+         "forces": []
+        },
+        "caption": "block on the floor"
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "box",
+         "forces": [
+          {
+           "label": "R",
+           "mag": 20,
+           "dir": "up"
+          },
+          {
+           "label": "20 N",
+           "mag": 20,
+           "dir": "down"
+          }
+         ],
+         "net": true,
+         "build": true
+        },
+        "caption": "free-body diagram of the block"
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "block_cylinder",
+         "surface": {
+          "angle": 0
+         },
+         "forces": [],
+         "acceleration": {
+          "dir": "down",
+          "label": "0.1 m s⁻²"
+         }
+        },
+        "caption": "block + cylinder"
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "block_cylinder",
+         "forces": [
+          {
+           "label": "R′",
+           "mag": 267.3,
+           "dir": "up"
+          },
+          {
+           "label": "270 N",
+           "mag": 270,
+           "dir": "down"
+          }
+         ],
+         "build": true
+        },
+        "caption": "free-body diagram of the system"
+       }
+      ]
+     },
+     "caption": "(a) {{phy11-04-fig-4-15-a.body|A 2 kg block}} on a soft floor; (b) its free-body diagram: {{phy11-04-fig-4-15-b.force-r|$R$}} up, {{phy11-04-fig-4-15-b.force-20-n|20 N}} down. (c) With a 25 kg cylinder on top, {{phy11-04-fig-4-15-c.acceleration|the floor yields}}; (d) the system's free-body diagram: {{phy11-04-fig-4-15-d.force-r|$R'$}} up, {{phy11-04-fig-4-15-d.force-270-n|270 N}} down.",
+     "concepts": [
+      "method"
+     ]
+    },
+    {
+     "id": "sm-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.12** A 2 kg wooden block rests on a soft floor. A 25 kg iron cylinder is placed on it; the floor yields steadily and both go down with acceleration 0.1 m s$^{-2}$. Find the action of the block on the floor (a) before and (b) after the floor yields ($g = 10$ m s$^{-2}$).",
+     "steps": [
+      "(a) Block at rest ({{phy11-04-fig-4-15-b.body|diagram b}}): {{phy11-04-fig-4-15-b.force-20-n|weight 20 N}} down, {{phy11-04-fig-4-15-b.force-r|normal force $R$}} up. First law: $R = 20$ N. By the third law the block pushes the floor down with **20 N**.",
+      "(b) System (block + cylinder) ({{phy11-04-fig-4-15-d.body|diagram d}}): {{phy11-04-fig-4-15-d.force-270-n|weight 270 N}} down, {{phy11-04-fig-4-15-d.force-r|$R'$}} up; the forces between block and cylinder are internal and left out. Second law: $270 - R' = 27 \\times 0.1$, so $R' = 267.3$ N.",
+      "By the third law the system pushes the floor down with **267.3 N**, less than its weight, because it is accelerating downward."
+     ],
+     "concepts": [
+      "method"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-extra-lift-scale",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-extra-lift-scale",
+     "tool": "lift_scale",
+     "params": {
+      "m": 70,
+      "a": 5,
+      "g": 10
+     },
+     "caption": "The same idea in a lift: {{phy11-04-extra-lift-scale.scale|the scale}} reads {{phy11-04-extra-lift-scale-fb.force-n|the normal force $N$}}, not {{phy11-04-extra-lift-scale-fb.force-mg|the weight}}. $N = m(g + a)$: more while accelerating up, less while accelerating down.",
+     "concepts": [
+      "normal-not-weight"
+     ]
+    },
+    {
+     "id": "sm-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "$mg = R$ for a {{phy11-04-fig-4-15-b.body|body}} on a floor holds **only in equilibrium**. When {{phy11-04-fig-4-15-a.body|the body}} accelerates (a {{phy11-04-extra-lift-scale.lift|lift}}, the yielding floor above) they differ. And their equality, when it holds, has nothing to do with the third law.",
+     "quick": "mg = R only in equilibrium; not a third-law statement.",
+     "concepts": [
+      "normal-not-weight"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-extra-atwood",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-extra-atwood",
+     "tool": "pulley_blocks",
+     "params": {
+      "m1": 3,
+      "m2": 5,
+      "mode": "atwood",
+      "g": 10
+     },
+     "caption": "Applying the method to two connected blocks: {{phy11-04-extra-atwood.forces|tension and weight on each block}}, {{phy11-04-extra-atwood.string|one string}} so the same $T$ and the same size of acceleration $a = (m_2 - m_1)g/(m_1 + m_2)$.",
+     "concepts": [
+      "method"
+     ]
+    },
+    {
+     "id": "sm-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sm-chk-q1",
+       "q": "A free-body diagram of a chosen system should show:",
+       "options": [
+        "all forces in the assembly",
+        "only forces on the system by the environment",
+        "forces the system exerts on others",
+        "internal forces of the system"
+       ],
+       "answer": 1,
+       "why": "Only external forces acting on the system."
+      },
+      {
+       "id": "sm-chk-q2",
+       "q": "In Example 4.12(b), the normal force from the floor is:",
+       "options": [
+        "267.3 N",
+        "270 N",
+        "272.7 N",
+        "20 N"
+       ],
+       "answer": 0,
+       "why": "$R' = 270 - 2.7 = 267.3$ N."
+      },
+      {
+       "id": "sm-chk-q3",
+       "q": "A 60 kg person stands on a scale in a lift accelerating upward at $2$ m/s$^2$ ($g = 10$). The scale reads:",
+       "options": [
+        "480 N",
+        "600 N",
+        "120 N",
+        "720 N"
+       ],
+       "answer": 3,
+       "why": "$N = m(g + a) = 60 \\times 12 = 720$ N."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "action-reaction",
+   "id": "6a4e3f02-8848-42c4-b226-3d55ed4f0b8f",
+   "name": "Identifying action–reaction pairs",
+   "blocks": [
+    {
+     "id": "ap-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Example 4.12 is a good place to sort out action–reaction pairs, because two forces on the same body that look equal and opposite are **not** a pair.",
+     "concepts": [
+      "pairs-411"
+     ]
+    },
+    {
+     "id": "ap-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Case",
+      "Action",
+      "Reaction (equal and opposite, on the other body)"
+     ],
+     "rows": [
+      [
+       "(a)",
+       "gravity on the block by the Earth ({{phy11-04-fig-4-15-b.force-20-n|20 N}} down)",
+       "gravity on the Earth by the block, 20 N up"
+      ],
+      [
+       "(a)",
+       "force on the floor by the block",
+       "force on the block by the floor ({{phy11-04-fig-4-15-b.force-r|$R$}})"
+      ],
+      [
+       "(b)",
+       "gravity on the system by the Earth ({{phy11-04-fig-4-15-d.force-270-n|270 N}})",
+       "gravity on the Earth by the system, 270 N up"
+      ],
+      [
+       "(b)",
+       "force on the floor by the system",
+       "force on the system by the floor ({{phy11-04-fig-4-15-d.force-r|$R'$}})"
+      ],
+      [
+       "(b)",
+       "force on the block by the cylinder",
+       "force on the cylinder by the block"
+      ]
+     ],
+     "title": "The action–reaction pairs in Example 4.12",
+     "quick": "Each pair: two bodies, equal and opposite. Weight and R on the block are not a pair.",
+     "concepts": [
+      "pairs-411"
+     ]
+    },
+    {
+     "id": "ap-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The block's weight and the floor's normal force on it are equal and opposite in (a) only because the block is at rest; in (b) they are not even equal (270 N and 267.3 N). They act on the same body, so they are **never** an action–reaction pair.",
+     "quick": "Same body ⇒ never an action–reaction pair.",
+     "concepts": [
+      "pairs-411"
+     ]
+    },
+    {
+     "id": "ap-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Every force is an interaction between **two** bodies: describe it as \"force on A by B\".",
+      "Its reaction is \"force on B by A\": same size, opposite direction, same kind of force, at the same instant.",
+      "Names like friction, normal reaction, tension, drag, thrust, buoyancy, weight and centripetal force are all just **forces** in particular contexts.",
+      "Living things obey the same laws: you need an external force (friction) to accelerate yourself."
+     ],
+     "title": "Good habits with forces",
+     "quick": "Say 'force on A by B'; the reaction is 'force on B by A'.",
+     "concepts": [
+      "pairs-411"
+     ]
+    },
+    {
+     "id": "ap-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ap-chk-q1",
+       "q": "Which pair is an action–reaction pair for a book resting on a table?",
+       "options": [
+        "weight of the book and normal force on the book",
+        "weight of the book and weight of the table",
+        "force on the table by the book and force on the book by the table",
+        "normal force on the book and friction on the book"
+       ],
+       "answer": 2,
+       "why": "The two forces act on different bodies and describe one interaction."
+      },
+      {
+       "id": "ap-chk-q2",
+       "q": "Action and reaction forces are always:",
+       "options": [
+        "on the same body",
+        "equal, opposite and on different bodies",
+        "of different kinds",
+        "one after the other"
+       ],
+       "answer": 1,
+       "why": "That is the third law."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Choose a system; everything else is the environment.",
+  "Draw its free-body diagram: all forces on it, none that it exerts.",
+  "Use the third law to link the free-body diagrams of different parts.",
+  "Example 4.12: R = 20 N at rest; R′ = 267.3 N while accelerating down.",
+  "mg = R only in equilibrium (not a third-law result); a lift scale reads N = m(g + a).",
+  "Two forces on the same body are never an action–reaction pair."
+ ]
+}

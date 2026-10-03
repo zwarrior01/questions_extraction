@@ -3,6 +3,7 @@
 A chapter's bank holds
   * textbook figures (origin "textbook"): every figure and table of the NCERT chapter, rebuilt with a figure tool
     (written by hand or by a model, then checked here), and
+  * figures beyond the book (origin "extra"): instruments and ideas the chapter needs but does not draw, and
   * figures used in that chapter's notes (origin "notes"), collected from frontend/notes/data/chapters/<id>/*.note.json.
 
 Every figure is {id, book_ref, title, caption, section, topic_id, subtopic_id, tool, params, status}. Notes and
@@ -16,6 +17,7 @@ Chapter names, class and subject come from the database (read only). Nothing is 
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -45,6 +47,7 @@ def chapter_meta(chapter_id: str) -> dict:
     num = ch.get("sequence_order")
     # "14: Breathing and …" → "Breathing and …"; "MOTION IN A STRAIGHT LINE" → "Motion in a Straight Line"
     name = name.split(":", 1)[1].strip() if ":" in name and name.split(":", 1)[0].strip().isdigit() else name
+    name = re.sub(r"^\s*\d+\.\s+", "", name)   # "1. The Living World" → "The Living World"
     small = {"a", "an", "and", "in", "of", "the", "on", "to", "for"}
     if name.isupper():
         name = " ".join(w.lower() if i and w.lower() in small else w.capitalize() for i, w in enumerate(name.split()))
@@ -56,9 +59,14 @@ def chapter_meta(chapter_id: str) -> dict:
             "unit": subject.title() if subject.lower() in BIO and subject.lower() != "biology" else None}
 
 
-def notes_figures(chapter_id: str) -> list:
-    """Figure blocks inside the chapter's notes, one bank entry per distinct figure (same tool + values = same figure)."""
+def notes_figures(chapter_id: str, bank_figures: list = ()) -> list:
+    """Figure blocks inside the chapter's notes, one bank entry per distinct figure (same tool + values = same figure).
+    A note figure that is a bank figure used as it is (same id, tool and values) is not added again; one with changed
+    values (an upgrade in the notes) is."""
     out, seen = [], {}
+    for f in bank_figures:
+        if f.get("origin") != "notes":
+            seen[json.dumps([f["tool"], f.get("params") or {}], sort_keys=True)] = {"used_in": []}
     for path in sorted(glob.glob(os.path.join(NOTES, chapter_id, "*.note.json"))):
         topic = os.path.basename(path).split(".note.json")[0]
         note = json.load(open(path, encoding="utf-8"))
@@ -91,7 +99,8 @@ def build(chapter_id: str) -> dict:
     meta = chapter_meta(chapter_id)
     for k, v in meta.items():   # an authored value (e.g. subject/unit) wins over the database's
         bank.setdefault(k, v)
-    bank["figures"] = [f for f in bank.get("figures") or [] if f.get("origin") != "notes"] + notes_figures(chapter_id)
+    kept = [f for f in bank.get("figures") or [] if f.get("origin") != "notes"]
+    bank["figures"] = kept + notes_figures(chapter_id, kept)
     os.makedirs(BANK, exist_ok=True)
     tmp = path + ".tmp"
     json.dump(bank, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -114,7 +123,8 @@ def write_index(banks: list) -> str:
         rows.append({"chapter_id": b["chapter_id"], "chapter": b.get("chapter"), "chapter_number": b.get("chapter_number"),
                      "class": b.get("class"), "subject": b.get("subject"), "unit": b.get("unit"), "book": b.get("book"),
                      "file": f"{b['chapter_id']}.json", "textbook": sum(f.get("origin") == "textbook" for f in figs),
-                     "notes": sum(f.get("origin") == "notes" for f in figs), "errors": sum(f.get("status") == "error" for f in figs)})
+                     "notes": sum(f.get("origin") == "notes" for f in figs),
+                     "extra": sum(f.get("origin") == "extra" for f in figs), "errors": sum(f.get("status") == "error" for f in figs)})
     rows.sort(key=lambda r: (r["class"] or "", r["subject"] or "", r["chapter_number"] or 0))
     path = os.path.join(BANK, "index.json")
     json.dump({"schema": SCHEMA, "chapters": rows}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -133,5 +143,6 @@ if __name__ == "__main__":
         figs = b["figures"]
         bad = [f["id"] for f in figs if f.get("status") == "error"]
         print(f"  {b.get('class')} · {b.get('subject')} · ch {b.get('chapter_number')} {b.get('chapter')}: "
-              f"{sum(f['origin'] == 'textbook' for f in figs)} textbook, {sum(f['origin'] == 'notes' for f in figs)} from notes"
+              f"{sum(f['origin'] == 'textbook' for f in figs)} textbook, {sum(f['origin'] == 'extra' for f in figs)} beyond the book, "
+              f"{sum(f['origin'] == 'notes' for f in figs)} from notes"
               + (f", ERRORS: {bad}" if bad else ", all checked"))

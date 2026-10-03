@@ -7,6 +7,11 @@
    organism's structure (drawn from biology, not traced); labels use the terms
    the chapter's text uses, so they work for "label the diagram" questions.
 
+     Chapter 1, The Living World (tools, not bases):
+       taxonomic_hierarchy (Fig 1.1 ladder; organisms at each rank; shared-character wedges; plays upward),
+       taxa_nesting (taxa inside taxa: Panthera in Felidae in Carnivora …; plays outward),
+       binomial_name (genus, specific epithet, author; printed and handwritten forms; common mistakes)
+
      Chapter 2, Biological Classification:
        bacteria_shapes, nostoc, dividing_bacterium,
        dinoflagellate, euglena, slime_mould, paramoecium,
@@ -462,6 +467,307 @@
             out += g(id, 'tail_fibres', legs.map(([a, b, c]) => tube(`M${pt(a)} L${pt(b)} L${pt(c)}`, X.phage, 4)).join(''));
             out += g(id, 'base_plate', `<path d="M226,318 L290,318 L298,332 L218,332 Z" style="fill:${X.phage};stroke:${X.line}" stroke-width="1.4"/>` + [232, 248, 268, 284].map(x => `<line x1="${x}" y1="332" x2="${x}" y2="342" style="stroke:${X.line}" stroke-width="2"/>`).join(''));
             return { svg: out, anchors: { head: [[296, 96]], collar: [[272, 210]], sheath: [[248, 262]], base_plate: [[294, 326]], tail_fibres: [[394, 342]] } };
+        }
+    });
+
+    /* ==========================================================================
+       Chapter 1 · The Living World: tools for classification and naming
+       ========================================================================== */
+    const { checkParams } = F.kit;
+    const { tx, figure, arrow: barrow, COL } = F.bio.kit;
+    // "Phylum or Division" → "phylum"; "*Panthera*" → "panthera"
+    const slug = s => String(s).replace(/\*/g, '').toLowerCase().replace(/\s+or\s+.*$/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'x';
+    const plainLen = s => String(s).replace(/\*/g, '').replace(/_(\w)/g, '$1').length;
+    const textW = (s, size) => Math.max(...String(s).split('\n').map(plainLen)) * size * 0.5;   // Kalam, roughly
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const glow = on => on ? ` style="filter:drop-shadow(0 0 3px ${X.hl})"` : '';
+    const BOOK_RANKS = ['Species', 'Genus', 'Family', 'Order', 'Class', 'Phylum or Division', 'Kingdom'];
+    const STEP = 1.1;   // seconds per rank (or per nesting level) when a figure plays
+
+    F.register('taxonomic_hierarchy', {
+        title: 'Taxonomic hierarchy, species up to kingdom (Fig 1.1)',
+        use_when: 'The ranks of classification in ascending order (species, genus, family, order, class, phylum/division, kingdom); optionally an organism placed at every rank, and wedges showing that shared characters fall and the organisms included grow going up. Plays rank by rank, from species upwards.',
+        subjects: ['Biology'],
+        params: {
+            ranks: { type: 'array', desc: 'rank names from the lowest up; default the book\'s seven: Species, Genus, Family, Order, Class, Phylum or Division, Kingdom' },
+            examples: { type: 'array', desc: 'up to 2 organisms: {name: column heading, taxa: [its taxon at each rank, lowest first, one per rank]}; *italic* for genus and species names' },
+            trend: { type: 'boolean', desc: 'wedges beside the ladder: characters the members share (most at species) and organisms included (most at kingdom)' },
+            blank: { type: 'array', desc: 'rank ids (species, genus, family, order, class, phylum, kingdom) drawn as empty boxes, for fill-in questions' },
+            highlight: { type: 'array', desc: 'rank ids to emphasise' }
+        },
+        parts: 'each rank id (species, genus, family, order, class, phylum, kingdom); <example>-<rank> cells (e.g. lion-family); shared, included',
+        example: { examples: [{ name: 'Lion', taxa: ['*Panthera leo*', '*Panthera*', 'Felidae', 'Carnivora', 'Mammalia', 'Chordata', 'Animalia'] }], trend: true },
+        animate: { param: 'at', end: p => ((p.ranks || BOOK_RANKS).length - 1) * STEP + 0.8, label: 'climb' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            const ranks = p.ranks || BOOK_RANKS, ids = ranks.map(slug);
+            if (ranks.length < 2 || ranks.length > 10) errs.push('ranks must have 2–10 names');
+            if (new Set(ids).size !== ids.length) errs.push('rank names must be different');
+            if ((p.examples || []).length > 2) errs.push('at most 2 examples');
+            (p.examples || []).forEach((e, i) => {
+                if (!e || !e.name || !Array.isArray(e.taxa)) errs.push(`examples[${i}] needs name and taxa`);
+                else if (e.taxa.length !== ranks.length) errs.push(`examples[${i}].taxa needs ${ranks.length} entries, one per rank, lowest first`);
+            });
+            [...(p.blank || []), ...(p.highlight || [])].forEach(r => { if (!ids.includes(r)) errs.push(`unknown rank id "${r}" (use ${ids.join(', ')})`); });
+            return errs;
+        },
+        render(p, id, label) {
+            const ranks = p.ranks || BOOK_RANKS, n = ranks.length, ids = ranks.map(slug), exs = p.examples || [];
+            const hl = new Set(p.highlight || []), blank = new Set(p.blank || []);
+            const rowH = 62, top = 16 + (exs.length || p.trend ? 46 : 0);
+            const trendW = p.trend ? 150 : 0, ladW = 230;
+            const exW = exs.length ? Math.max(170, ...exs.flatMap(e => [e.name, ...e.taxa]).map(t => textW(t, 17) + 30)) : 0;
+            const x0 = 16 + trendW, W = Math.max(360, x0 + ladW + exs.length * (exW + 18) + 16), H = top + n * rowH + 12;
+            const yOf = i => top + (n - 1 - i) * rowH + rowH / 2;            // rank i (0 = lowest), centre line
+            const playing = p.at != null, lv = playing ? p.at / STEP : n;     // how far the climb has got, in ranks
+            const shown = i => !playing || i <= lv + 1e-9;
+            const cur = playing ? clamp(Math.floor(lv + 1e-9), 0, n - 1) : -1;
+            const cx = x0 + ladW / 2;
+            let s = `<rect x="${x0}" y="${top}" width="${ladW}" height="${n * rowH}" rx="4" style="fill:${X.basement}"/>`;   // the book's pale panel
+            // wedges: shared characters narrow upwards, organisms included widen upwards (they grow as the figure climbs)
+            if (p.trend) {
+                const yb = top + n * rowH - 6, yt = top + 6, ycut = playing ? Math.max(yt, yOf(Math.min(lv, n - 1)) - rowH / 2) : yt;
+                const wedge = (wx, widen, part, fill, head) => {
+                    const hw = y => { const f = (yb - y) / (yb - yt); return 3 + 26 * (widen ? f : 1 - f); };
+                    const ys = Array.from({ length: 21 }, (_, k) => yb - (yb - ycut) * k / 20);
+                    const pts = ys.map(y => [wx - hw(y), y]).concat(ys.slice().reverse().map(y => [wx + hw(y), y]));
+                    return g(id, part, `<path d="${poly(pts)} Z" style="fill:${fill};stroke:${X.line}" stroke-width="1.1" opacity="0.85"/>`
+                        + tx(wx, top - 28, head, { size: 14, anchor: 'middle', color: X.label }), glow(hl.has(part)));
+                };
+                s += wedge(16 + 40, false, 'shared', 'var(--bio-cyto, #CFE6B8)', 'Characters\nshared');
+                s += wedge(16 + 112, true, 'included', 'var(--sticky-amber, #FCEBCB)', 'Organisms\nincluded');
+            }
+            // dotted guides from each rank to its example cells
+            if (exs.length) for (let i = 0; i < n; i++) if (shown(i)) s += `<line x1="${x0 + ladW}" y1="${num(yOf(i), 1)}" x2="${W - 16}" y2="${num(yOf(i), 1)}" style="stroke:${X.leader}" stroke-width="1" stroke-dasharray="3 5" opacity="0.6"/>`;
+            // arrows between ranks: each grows upward in turn while the figure plays
+            for (let i = 1; i < n; i++) {
+                const f = playing ? clamp(lv - (i - 1), 0, 1) : 1;
+                if (f <= 0.05) continue;
+                const y1 = yOf(i - 1) - 14, y2 = yOf(i) + 17;
+                s += barrow(id, [cx, y1], [cx, y1 + (y2 - y1) * f], 'ink', 2);
+            }
+            ranks.forEach((r, i) => {
+                if (!shown(i)) return;
+                const on = hl.has(ids[i]) || i === cur, y = yOf(i);
+                const body = blank.has(ids[i])
+                    ? `<rect x="${cx - 72}" y="${y - 16}" width="144" height="32" rx="4" style="fill:${X.paper};stroke:${X.label}" stroke-width="1.3" stroke-dasharray="5 4"/>`
+                    : tx(cx, y, r, { size: 20, anchor: 'middle', middle: true, color: on ? X.hl : X.label, weight: on ? 700 : null });
+                s += g(id, ids[i], `<rect class="hit" x="${x0 + 6}" y="${y - 22}" width="${ladW - 12}" height="44" rx="6" style="fill:transparent"/>` + body);
+            });
+            exs.forEach((e, k) => {
+                const ex = x0 + ladW + 18 + k * (exW + 18), es = slug(e.name);
+                s += tx(ex + exW / 2, top - 16, e.name, { size: 18, anchor: 'middle', weight: 700 });
+                e.taxa.forEach((t, i) => {
+                    if (!shown(i)) return;
+                    const y = yOf(i), on = hl.has(ids[i]) || i === cur;
+                    s += g(id, `${es}-${ids[i]}`, `<rect x="${ex}" y="${num(y - 19, 1)}" width="${num(exW, 1)}" height="38" rx="9" style="fill:${k ? X.fluid : X.cyto};stroke:${on ? X.hl : X.line}" stroke-width="${on ? 2.2 : 1.1}"/>`
+                        + (blank.has(ids[i]) ? '' : tx(ex + exW / 2, y, t, { size: 17, anchor: 'middle', middle: true })));
+                });
+            });
+            return figure(id, W, H, s, label);
+        }
+    });
+
+    /* Taxa inside taxa: each group is a box around its members, labelled with its rank and name. Members flow in
+       rows and wrap, so a deep tree still fits. Playing it closes the boxes around their members one level at a time
+       (genus first, kingdom last): the hierarchy built from the bottom up. */
+    const TINTS = ['var(--sticky-gray, #EEF0F3)', 'var(--bio-fluid, #DCEFFA)', 'var(--bio-cyto, #CFE6B8)', 'var(--sticky-amber, #FCEBCB)',
+        'var(--bio-tissue-2, #FAD9E0)', 'var(--bio-basement, #FBF6DE)', 'var(--bio-sheath, #CFE9F7)'];
+    const NPAD = 10, NGAP = 10, NHEAD = 28;
+    function nestMeasure(n, maxW) {
+        if (!(n.children || []).length) {
+            n.w = Math.max(textW(n.name, 15), n.sub ? textW(n.sub, 13) : 0) + 24;
+            n.h = n.sub ? 48 : 32;
+            n.level = 0;
+            return n;
+        }
+        n.children.forEach(c => nestMeasure(c, maxW - 2 * NPAD));
+        const rows = [];
+        let row = [], rw = 0;
+        n.children.forEach(c => {
+            if (row.length && rw + NGAP + c.w > maxW - 2 * NPAD) { rows.push(row); row = []; rw = 0; }
+            rw += (row.length ? NGAP : 0) + c.w;
+            row.push(c);
+        });
+        rows.push(row);
+        n.rows = rows;
+        n.inner = Math.max(...rows.map(r => r.reduce((a, c) => a + c.w, 0) + NGAP * (r.length - 1)));
+        n.w = Math.max(n.inner, (n.rank ? textW(n.rank, 13) + 8 : 0) + textW(n.name, 16) + 6) + 2 * NPAD;
+        n.h = NHEAD + rows.reduce((a, r) => a + Math.max(...r.map(c => c.h)), 0) + NGAP * (rows.length - 1) + NPAD;
+        n.level = 1 + Math.max(...n.children.map(c => c.level));
+        return n;
+    }
+    function nestDraw(n, x, y, depth, ctx) {
+        const part = slug(n.name), on = ctx.hl.has(part);
+        if (!(n.children || []).length) {
+            const body = `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(n.w, 1)}" height="${n.h}" rx="16" style="fill:${X.paper};stroke:${on ? X.hl : X.line}" stroke-width="${on ? 2.4 : 1.2}"/>`
+                + tx(x + n.w / 2, y + 21, n.name, { size: 15, anchor: 'middle', color: on ? X.hl : X.label, weight: on ? 700 : null })
+                + (n.sub ? tx(x + n.w / 2, y + 39, n.sub, { size: 13, anchor: 'middle', color: X.leader }) : '');
+            return g(id_(ctx), part, body, glow(on));
+        }
+        // boxes at the same depth are the same rank, so they close together: deepest (genus) first, outermost last
+        const op = clamp(ctx.lv - (ctx.maxD - depth + 1) + 1, 0, 1);
+        let s = '';
+        if (op > 0) {
+            const nameX = x + NPAD + (n.rank ? textW(n.rank, 13) + 8 : 0);
+            s += g(id_(ctx), part, `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(n.w, 1)}" height="${num(n.h, 1)}" rx="11" style="fill:${TINTS[depth % TINTS.length]};stroke:${on ? X.hl : X.line}" stroke-width="${on ? 2.6 : 1.3}"/>`
+                + (n.rank ? tx(x + NPAD, y + 20, n.rank, { size: 13, color: X.leader }) : '')
+                + tx(nameX, y + 20, n.name, { size: 16, weight: 700, color: on ? X.hl : X.label }),
+                ` opacity="${num(op, 2)}"${on ? ` style="filter:drop-shadow(0 0 3px ${X.hl})"` : ''}`);
+        }
+        let yy = y + NHEAD;
+        n.rows.forEach(r => {
+            const rw = r.reduce((a, c) => a + c.w, 0) + NGAP * (r.length - 1);
+            let xx = x + NPAD + (n.w - 2 * NPAD - rw) / 2;
+            r.forEach(c => { s += nestDraw(c, xx, yy, depth + 1, ctx); xx += c.w + NGAP; });
+            yy += Math.max(...r.map(c => c.h)) + NGAP;
+        });
+        return s;
+    }
+    const id_ = ctx => ctx.id;
+    const nestNodes = (n, out = []) => { out.push(n); (n.children || []).forEach(c => nestNodes(c, out)); return out; };
+    // depth of the deepest group (a taxon with members) below the root; the root is depth 0
+    const groupDepth = (n, d = 0) => Math.max(d, ...(n.children || []).filter(c => (c.children || []).length).map(c => groupDepth(c, d + 1)));
+
+    F.register('taxa_nesting', {
+        title: 'Taxa nested inside taxa (species in a genus, genera in a family …)',
+        use_when: 'How taxonomic categories contain one another, with real organisms: lion, tiger, leopard in Panthera; Panthera and Felis in Felidae; Felidae and Canidae in Carnivora; Carnivora and Primata in Mammalia … or a plant family such as Solanaceae. Plays from the innermost group outwards.',
+        subjects: ['Biology'],
+        params: {
+            tree: { type: 'object', required: true, desc: 'the outermost taxon: {name, rank, children: [taxa or organisms]}; an organism (or any taxon drawn as a single tag) has no children and may have sub, e.g. {name: "Lion", sub: "*Panthera leo*"}; *italic* for genus and species names' },
+            width: { type: 'number', desc: 'widest the figure may grow before members wrap to a new row (default 700)' },
+            highlight: { type: 'array', desc: 'ids (the names in lower case, e.g. "felidae", "lion") to emphasise' }
+        },
+        parts: 'every taxon or organism, by its name in lower case with _ for spaces (felidae, panthera, lion)',
+        example: { tree: { rank: 'Family', name: 'Felidae', children: [{ rank: 'Genus', name: '*Panthera*', children: [{ name: 'Lion', sub: '*P. leo*' }, { name: 'Tiger', sub: '*P. tigris*' }] }, { rank: 'Genus', name: '*Felis*', children: [{ name: 'Cat' }] }] } },
+        animate: { param: 'at', end: p => { try { return (groupDepth(p.tree) + 1) * STEP + 0.6; } catch (e) { return 0; } }, label: 'build' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (!p.tree || !p.tree.name) return errs.concat('tree needs a name');
+            const all = nestNodes(p.tree);
+            if (all.length > 60) errs.push('at most 60 taxa and organisms');
+            all.forEach(n => { if (!n || !n.name) errs.push('every taxon needs a name'); });
+            const ids = all.map(n => slug(n.name));
+            const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+            if (dup.length) errs.push(`names must be different (they are the part ids): ${[...new Set(dup)].join(', ')}`);
+            (p.highlight || []).forEach(h => { if (!ids.includes(h)) errs.push(`unknown highlight "${h}"`); });
+            if (p.width != null && !(p.width >= 300 && p.width <= 1000)) errs.push('width must be 300–1000');
+            return errs;
+        },
+        render(p, id, label) {
+            const root = nestMeasure(JSON.parse(JSON.stringify(p.tree)), p.width || 700);
+            const ctx = { id, hl: new Set(p.highlight || []), lv: p.at != null ? p.at / STEP : Infinity, maxD: groupDepth(p.tree) };
+            return figure(id, root.w + 20, root.h + 20, nestDraw(root, 10, 10, 0, ctx), label);
+        }
+    });
+
+    /* A scientific name taken apart: genus + specific epithet (+ author), the printed and handwritten forms, how
+       local names converge on one scientific name, and wrong ways of writing it. */
+    F.register('binomial_name', {
+        title: 'Binomial name and its parts (Mangifera indica Linn.)',
+        use_when: 'Binomial nomenclature: which word is the genus and which the specific epithet, capital vs small first letter, italics in print, each word underlined separately in handwriting, the author abbreviation at the end; why one scientific name replaces many local names; spotting a wrongly written name.',
+        subjects: ['Biology'],
+        params: {
+            genus: { type: 'string', required: true, desc: 'e.g. "Mangifera"' },
+            epithet: { type: 'string', required: true, desc: 'the specific epithet, e.g. "indica"' },
+            author: { type: 'string', desc: 'abbreviated author after the epithet, e.g. "Linn."' },
+            author_note: { type: 'string', desc: 'what the author part tells, e.g. "first described by Linnaeus"' },
+            common: { type: 'string', desc: 'the common English name, e.g. "Mango"' },
+            local_names: { type: 'array', desc: '[{name, lang}]: local names that all mean this one organism' },
+            rules: { type: 'boolean', desc: 'label each part with its rule (default true); false for "name the parts" questions' },
+            handwritten: { type: 'boolean', desc: 'also show the handwritten form, each word underlined separately' },
+            wrong: { type: 'array', desc: '[{text, why}]: incorrectly written forms, crossed out with the reason; *italic* as printed' },
+            highlight: { type: 'array', desc: 'genus, epithet, author, local, handwritten' }
+        },
+        parts: 'genus, epithet, author, local, common, handwritten, wrong-<n> (from 1)',
+        example: { genus: 'Mangifera', epithet: 'indica', author: 'Linn.', author_note: 'first described by Linnaeus', common: 'Mango', handwritten: true, wrong: [{ text: '*Mangifera Indica*', why: 'the specific epithet starts with a small letter' }] },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.genus && !/^[A-Z][a-z]+$/.test(p.genus)) errs.push('genus must be one word starting with a capital letter (put mistakes in "wrong")');
+            if (p.epithet && !/^[a-z][a-z-]*$/.test(p.epithet)) errs.push('epithet must be one word in small letters (put mistakes in "wrong")');
+            (p.local_names || []).forEach((l, i) => { if (!l || !l.name) errs.push(`local_names[${i}] needs name`); });
+            if ((p.local_names || []).length > 5) errs.push('at most 5 local names');
+            (p.wrong || []).forEach((w, i) => { if (!w || !w.text) errs.push(`wrong[${i}] needs text`); });
+            if ((p.wrong || []).length > 3) errs.push('at most 3 wrong forms');
+            (p.highlight || []).forEach(h => { if (!['genus', 'epithet', 'author', 'local', 'common', 'handwritten'].includes(h) && !/^wrong-\d+$/.test(h)) errs.push(`unknown highlight "${h}"`); });
+            return errs;
+        },
+        render(p, id, label) {
+            const W = 720, hl = new Set(p.highlight || []), rules = p.rules !== false, col = part => hl.has(part) ? X.hl : X.label;
+            let s = '', y = 14;
+            const SERIF = `font-family="Georgia, 'Times New Roman', serif"`;   // print looks typeset, handwriting looks written
+            // many local names (the common English one too) → one scientific name
+            const locs = (p.local_names || []).length ? [...(p.common ? [{ name: p.common, lang: 'English' }] : []), ...p.local_names] : [];
+            if (locs.length) {
+                const bw = locs.map(l => Math.max(textW(l.name, 17), l.lang ? textW(l.lang, 12) : 0) + 26), gap = 16;
+                let bx = (W - bw.reduce((a, b) => a + b, 0) - gap * (locs.length - 1)) / 2, body = '';
+                const meet = [W / 2, y + 124];
+                locs.forEach((l, i) => {
+                    const c = [bx + bw[i] / 2, y + 22];
+                    body += `<rect x="${num(bx, 1)}" y="${y}" width="${num(bw[i], 1)}" height="44" rx="14" style="fill:${X.cyto};stroke:${X.line}" stroke-width="1.1"/>`
+                        + tx(c[0], y + 20, l.name, { size: 17, anchor: 'middle' }) + (l.lang ? tx(c[0], y + 37, l.lang, { size: 12, anchor: 'middle', color: X.leader }) : '')
+                        + `<line x1="${num(c[0], 1)}" y1="${y + 46}" x2="${num(meet[0] + (c[0] - meet[0]) * 0.12, 1)}" y2="${meet[1] - 6}" style="stroke:${X.leader}" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+                    bx += bw[i] + gap;
+                });
+                body += tx(W - 16, y + 84, 'many local names,\none scientific name', { size: 13, anchor: 'end', color: X.leader });
+                s += g(id, 'local', body, glow(hl.has('local')));
+                y += 116;
+            } else if (p.common) { s += g(id, 'common', tx(W / 2, y + 10, p.common, { size: 16, anchor: 'middle', color: col('common') })); y += 18; }
+            // the printed name, word by word
+            const NS = 42, AS = 30, gapW = 20;
+            const words = [{ part: 'genus', text: p.genus, size: NS, italic: true }, { part: 'epithet', text: p.epithet, size: NS, italic: true }]
+                .concat(p.author ? [{ part: 'author', text: p.author, size: AS, italic: false }] : []);
+            words.forEach(w => { w.w = plainLen(w.text) * w.size * (w.italic ? 0.56 : 0.5); w.hw = plainLen(w.text) * w.size * 0.5; });   // serif italic is wider than Kalam
+            const total = words.reduce((a, w) => a + w.w, 0) + gapW * (words.length - 1);
+            let wx = Math.max(140, (W - total) / 2);
+            const base = y + 46;
+            words.forEach(w => {
+                w.x = wx; w.cx = wx + w.w / 2;
+                s += g(id, w.part, tx(wx, base, w.italic ? `*${w.text}*` : w.text, { size: w.size, color: col(w.part), weight: hl.has(w.part) ? 700 : null }), ` ${SERIF}`);
+                wx += w.w + gapW;
+            });
+            s += tx(16, base - 12, 'Printed', { size: 15, color: X.leader }) + tx(16, base + 6, '(italics)', { size: 13, color: X.leader });
+            y = base + 10;
+            if (rules) {
+                const notes = { genus: 'Genus (generic name)\nCapital first letter', epithet: 'Specific epithet\nsmall first letter', author: `Author, abbreviated\n${p.author_note || 'who first described it'}` };
+                const lw = words.map(w => textW(notes[w.part], 14) + 10);
+                // label centres under their words, pushed apart where they would overlap
+                const cs = words.map(w => w.cx);
+                for (let k = 1; k < cs.length; k++) cs[k] = Math.max(cs[k], cs[k - 1] + (lw[k - 1] + lw[k]) / 2);
+                const over = cs[cs.length - 1] + lw[lw.length - 1] / 2 - (W - 8);
+                if (over > 0) for (let k = 0; k < cs.length; k++) cs[k] -= over;
+                words.forEach((w, k) => {
+                    const by = y + 4, bx0 = w.x + 2, bx1 = w.x + w.w - 2, m = (bx0 + bx1) / 2;
+                    const brace = `M${num(bx0, 1)},${by} Q${num(bx0, 1)},${by + 9} ${num(bx0 + 10, 1)},${by + 9} L${num(m - 6, 1)},${by + 9} Q${num(m, 1)},${by + 9} ${num(m, 1)},${by + 16} Q${num(m, 1)},${by + 9} ${num(m + 6, 1)},${by + 9} L${num(bx1 - 10, 1)},${by + 9} Q${num(bx1, 1)},${by + 9} ${num(bx1, 1)},${by}`;
+                    s += g(id, w.part, `<path d="${brace}" style="fill:none;stroke:${col(w.part)}" stroke-width="1.5"/>`
+                        + `<line x1="${num(m, 1)}" y1="${by + 16}" x2="${num(cs[k], 1)}" y2="${by + 28}" style="stroke:${X.leader}" stroke-width="1"/>`
+                        + tx(cs[k], by + 44, notes[w.part], { size: 14, anchor: 'middle', color: col(w.part) }));
+                });
+                y += 84;
+            }
+            // handwritten: the same words, upright, each underlined on its own
+            if (p.handwritten) {
+                const hb = y + 44;
+                let hx = Math.max(140, (W - total) / 2), body = '';
+                words.forEach(w => {
+                    body += tx(hx, hb, w.text, { size: w.size }) + (w.part !== 'author' ? `<line x1="${num(hx, 1)}" y1="${hb + 8}" x2="${num(hx + w.hw, 1)}" y2="${hb + 8}" style="stroke:${X.label}" stroke-width="2" stroke-linecap="round"/>` : '');
+                    hx += w.hw + gapW + 8;
+                });
+                body += tx(16, hb - 12, 'Handwritten', { size: 15, color: X.leader }) + tx(16, hb + 6, '(underline each\nword separately)', { size: 13, color: X.leader });
+                s += g(id, 'handwritten', `<g font-family="${F.bio.kit.HAND_FONT}">${body}</g>`, glow(hl.has('handwritten')));
+                y = hb + 30;
+            }
+            // wrong forms, crossed out, with the reason
+            (p.wrong || []).forEach((w, i) => {
+                const wy = y + 34, tw = textW(w.text, 30) * 0.94;
+                const body = `<path d="M18,${wy - 22} L40,${wy} M40,${wy - 22} L18,${wy}" style="stroke:${COL.a}" stroke-width="3" stroke-linecap="round"/>`
+                    + `<g ${SERIF}>${tx(56, wy, w.text, { size: 30 })}</g>`
+                    + `<line x1="52" y1="${wy - 10}" x2="${num(60 + tw, 1)}" y2="${wy - 10}" style="stroke:${COL.a}" stroke-width="2" opacity="0.8"/>`
+                    + (w.why ? tx(56, wy + 22, w.why, { size: 14, color: X.leader }) : '');
+                s += g(id, `wrong-${i + 1}`, body, glow(hl.has(`wrong-${i + 1}`)));
+                y = wy + (w.why ? 30 : 12);
+            });
+            return figure(id, W, y + 14, s, label);
         }
     });
 

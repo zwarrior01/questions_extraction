@@ -29,6 +29,8 @@ import threading
 import time
 from typing import Any, Dict, List, Tuple
 
+from backend.services.pdf_text import strip_marks
+
 PLACEMENT_CONFIDENCE = 0.6
 REPAIR_MIN_SIMILARITY = 0.95
 JEV_CHUNKS_PER_REQUEST = 12
@@ -238,14 +240,23 @@ def same_words_reordered(original: str, repaired: str) -> bool:
 def section_prompt(chapter_name: str, section: str, subtopics: List[str], chunks: List[Dict[str, Any]],
                    flags: Dict[int, List[str]]) -> str:
     listed = "\n".join(f"- {s}" for s in subtopics) if subtopics else "(none yet)"
+    # chunk["marked_text"]: the same text with bold (vector) letters as **r** (pdf_text mark_vectors). Without marks
+    # the prompt is exactly as before, so cached answers stay valid.
+    marks = any("**" in (c.get("marked_text") or "") for _, _, c in chunks)
     body = "\n\n".join(
-        f"[{cid}]" + (f" (code noticed: {'; '.join(flags[i])})" if flags.get(i) else "") + f"\n<<<\n{c['chunk_text']}\n>>>"
+        f"[{cid}]" + (f" (code noticed: {'; '.join(flags[i])})" if flags.get(i) else "")
+        + f"\n<<<\n{(c.get('marked_text') if marks else None) or c['chunk_text']}\n>>>"
         for cid, i, c in chunks)
+    vectors = ("In the text, **x** marks a letter printed in BOLD in the book: a vector (the same letter not bold is its "
+               "magnitude). In formulas write vectors as \\vec{x} (unit vectors \\hat{i}) and scalars plain; keep vector "
+               "sums consistent, and laws between magnitudes (such as f = μN) scalar. A repaired text is returned without "
+               "the ** marks.\n\n") if marks else ""
     return (
         f"You prepare text from the NCERT chapter \"{chapter_name}\", section \"{section}\", for a search index and a "
         "question bank. The text was extracted from a PDF, so it can be damaged: symbol codes instead of letters, "
         "words broken into single letters or run together, lines of two columns mixed up, page furniture (contents "
         "box, running headers, page numbers). Equations always come out rough.\n\n"
+        f"{vectors}"
         f"Current subtopics of this section:\n{listed}\n\n"
         "For EVERY chunk give:\n"
         "- action: \"ok\" (readable), \"repair\" (damaged: return the text with ONLY the damage fixed: spacing, split or "
@@ -398,7 +409,7 @@ def verify_chapter_chunks(chapter_name: str, outline: Dict[str, Any], chunks: Li
                 report["flagged"].append(entry)
                 continue
             elif action == "repair":
-                fixed = (a.get("text") or "").strip()
+                fixed = strip_marks((a.get("text") or "").strip())
                 sim = repair_similarity(c["chunk_text"], fixed)
                 reordered = sim < REPAIR_MIN_SIMILARITY and same_words_reordered(c["chunk_text"], fixed)
                 entry.update(similarity=sim, original=c["chunk_text"])

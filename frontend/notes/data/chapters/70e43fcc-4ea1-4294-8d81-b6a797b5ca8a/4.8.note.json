@@ -1,0 +1,450 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "70e43fcc-4.8",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 4 (Laws of Motion), Section 4.8",
+ "chapter": {
+  "id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
+  "number": 4,
+  "name": "Laws of Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "84be4e2c-b6fb-41ae-82f2-31ac3164b531",
+  "number": "4.8",
+  "name": "Equilibrium of a particle"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "equilibrium": {
+   "label": "Equilibrium of a particle",
+   "block": "eq-d1",
+   "tip": "Net force zero."
+  },
+  "three-forces": {
+   "label": "Concurrent forces",
+   "block": "eq-t1",
+   "tip": "Head to tail they close a polygon."
+  },
+  "components": {
+   "label": "In components",
+   "block": "eq-fx",
+   "tip": "ΣFx = ΣFy = ΣFz = 0."
+  },
+  "free-body": {
+   "label": "Free-body diagram",
+   "block": "fb-d1",
+   "tip": "One body, all forces on it."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "condition",
+   "id": "b194e929-95f1-4ab2-a5ea-22f078ef36a2",
+   "name": "Condition for equilibrium of a particle",
+   "blocks": [
+    {
+     "id": "eq-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Equilibrium of a particle",
+     "text": "The state in which the **net external force on the particle is zero**. By the first law the particle is then at rest or in uniform motion.",
+     "latex": "\\sum \\mathbf{F} = \\mathbf{0}",
+     "quick": "Equilibrium: $\\sum\\mathbf{F} = \\mathbf{0}$ (rest or uniform motion).",
+     "concepts": [
+      "equilibrium"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-7",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-7",
+     "tool": "panels",
+     "params": {
+      "columns": 3,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "vectors": [
+          {
+           "label": "F_1",
+           "mag": 2,
+           "angle": 0,
+           "from": [
+            -2.1,
+            0
+           ]
+          },
+          {
+           "label": "F_2",
+           "mag": 2,
+           "angle": 180,
+           "from": [
+            2.1,
+            0
+           ]
+          }
+         ],
+         "points": [
+          {
+           "id": "O",
+           "at": [
+            0,
+            0
+           ],
+           "label": "",
+           "dot": true
+          }
+         ],
+         "build": true,
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "vectors": [
+          {
+           "label": "F_1",
+           "mag": 2,
+           "angle": 70
+          },
+          {
+           "label": "F_2",
+           "mag": 2.4,
+           "angle": 12,
+           "side": "r"
+          },
+          {
+           "label": "",
+           "name": "R",
+           "sum": [
+            "F_1",
+            "F_2"
+           ],
+           "construct": "parallelogram",
+           "dashed": true,
+           "color": "pencil",
+           "width": 1.4
+          },
+          {
+           "label": "F_3",
+           "sum": [
+            "-F_1",
+            "-F_2"
+           ],
+           "side": "r"
+          }
+         ],
+         "build": true,
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "vectors": [
+          {
+           "label": "F_3",
+           "name": "F3",
+           "mag": 3.8532,
+           "angle": 218.115,
+           "side": "r"
+          },
+          {
+           "label": "F_1",
+           "mag": 2,
+           "angle": 70,
+           "from": "head:F3"
+          },
+          {
+           "label": "F_2",
+           "mag": 2.4,
+           "angle": 12,
+           "from": "head:F_1",
+           "side": "r"
+          }
+         ],
+         "build": true,
+         "compact": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) Two forces in equilibrium: {{phy11-04-fig-4-7-a.vector-1|$\\mathbf{F_1}$}} and {{phy11-04-fig-4-7-a.vector-2|$\\mathbf{F_2}$}} are equal and opposite. (b) With three forces, {{phy11-04-fig-4-7-b.vector-4|$\\mathbf{F_3}$}} is equal and opposite to {{phy11-04-fig-4-7-b.vector-3|the resultant of $\\mathbf{F_1}$ and $\\mathbf{F_2}$}}. (c) {{phy11-04-fig-4-7-c.vector-1|The three forces}} placed head to tail close a triangle.",
+     "concepts": [
+      "three-forces"
+     ]
+    },
+    {
+     "id": "eq-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Number of forces",
+      "Condition for equilibrium",
+      "Picture"
+     ],
+     "rows": [
+      [
+       "two",
+       "$\\mathbf{F_1} = -\\mathbf{F_2}$ (Eq. 4.10)",
+       "{{phy11-04-fig-4-7-a.vector-2|equal and opposite}}"
+      ],
+      [
+       "three (concurrent)",
+       "$\\mathbf{F_1} + \\mathbf{F_2} + \\mathbf{F_3} = \\mathbf{0}$ (Eq. 4.11)",
+       "any one is {{phy11-04-fig-4-7-b.vector-3|equal and opposite to the resultant of the other two}}; head to tail they {{phy11-04-fig-4-7-c.vector-2|close a triangle}}"
+      ],
+      [
+       "$n$ forces",
+       "$\\mathbf{F_1} + \\mathbf{F_2} + \\dots + \\mathbf{F_n} = \\mathbf{0}$",
+       "head to tail they close an $n$-sided polygon"
+      ]
+     ],
+     "title": "Equilibrium under concurrent forces",
+     "quick": "Forces in equilibrium, drawn head to tail, form a closed polygon.",
+     "concepts": [
+      "three-forces"
+     ]
+    },
+    {
+     "id": "eq-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Equilibrium in components",
+     "latex": "\\sum F_x = 0,\\qquad \\sum F_y = 0,\\qquad \\sum F_z = 0",
+     "note": "The vector condition is three ordinary equations, one per axis: this is how it is used in calculations.",
+     "quick": "Equilibrium: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum F_z = 0$ (Eq. 4.12).",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "eq-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "For an extended **body**, zero net force is not enough: there must also be zero net **torque** (rotational equilibrium), as you will see in Chapter 6. For a particle, zero net force is all.",
+     "quick": "Body: zero force and zero torque; particle: zero force.",
+     "concepts": [
+      "equilibrium"
+     ]
+    },
+    {
+     "id": "eq-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "eq-chk-q1",
+       "q": "A particle is in equilibrium under forces of 6 N and 8 N at right angles and a third force F. F is:",
+       "options": [
+        "10 N",
+        "2 N",
+        "14 N",
+        "zero"
+       ],
+       "answer": 0,
+       "why": "F balances the resultant $\\sqrt{36 + 64} = 10$ N."
+      },
+      {
+       "id": "eq-chk-q2",
+       "q": "Three forces acting on a particle in equilibrium, drawn head to tail, form:",
+       "options": [
+        "a straight line",
+        "a circle",
+        "an open triangle",
+        "a closed triangle"
+       ],
+       "answer": 3,
+       "why": "Their vector sum is zero."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "free-body-example",
+   "id": "b0020022-1d36-42cc-932a-64b2bfaf5b41",
+   "name": "Free-body diagrams and an equilibrium example",
+   "blocks": [
+    {
+     "id": "fb-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Free-body diagram",
+     "text": "A diagram of **one chosen {{phy11-04-fig-4-8-b.body|body}}** (or point) on its own, showing **every force on it** from other bodies, and no forces that it exerts on others.",
+     "quick": "Free-body diagram: one body, all the forces on it, nothing else.",
+     "concepts": [
+      "free-body"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-8",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-8",
+     "tool": "panels",
+     "params": {
+      "columns": 3,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "rope_pull",
+        "params": {
+         "m": 6,
+         "g": 10,
+         "F": 50,
+         "hints": false
+        }
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "dot",
+         "body_label": "W",
+         "forces": [
+          {
+           "label": "T_2",
+           "mag": 60,
+           "dir": "up"
+          },
+          {
+           "label": "60 N",
+           "mag": 60,
+           "dir": "down"
+          }
+         ],
+         "net": true,
+         "build": true
+        }
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "dot",
+         "body_label": "P",
+         "forces": [
+          {
+           "label": "T_1",
+           "mag": 78.1,
+           "angle": 129.81
+          },
+          {
+           "label": "T_2",
+           "mag": 60,
+           "dir": "down"
+          },
+          {
+           "label": "50 N",
+           "mag": 50,
+           "dir": "right"
+          }
+         ],
+         "net": true,
+         "build": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) A 6 kg mass on a 2 m rope with {{phy11-04-fig-4-8-a.pull|a 50 N horizontal pull}} at the mid-point P. (b) Free-body diagram of the mass: {{phy11-04-fig-4-8-b.force-t-2|$T_2$}} up, {{phy11-04-fig-4-8-b.force-60-n|60 N}} down. (c) Free-body diagram of P: {{phy11-04-fig-4-8-c.force-t-1|$T_1$}}, {{phy11-04-fig-4-8-c.force-t-2|$T_2$}} and {{phy11-04-fig-4-8-c.force-50-n|50 N}}.",
+     "concepts": [
+      "free-body"
+     ]
+    },
+    {
+     "id": "fb-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.6** A 6 kg mass hangs from the ceiling by a 2 m rope. A horizontal force of 50 N is applied at the mid-point P of the rope. Find the angle the upper rope makes with the vertical in equilibrium ($g = 10$ m s$^{-2}$; rope massless).",
+     "steps": [
+      "**The mass** ({{phy11-04-fig-4-8-b.body|free-body diagram (b)}}): {{phy11-04-fig-4-8-b.force-t-2|$T_2$}} balances {{phy11-04-fig-4-8-b.force-60-n|its weight}}, so $T_2 = 6 \\times 10 = 60$ N.",
+      "**The point P** ({{phy11-04-fig-4-8-c.body|diagram (c)}}): three forces, {{phy11-04-fig-4-8-c.force-t-1|$T_1$}} at angle $\\theta$ to the vertical, {{phy11-04-fig-4-8-c.force-t-2|$T_2 = 60$ N}} down and {{phy11-04-fig-4-8-c.force-50-n|50 N}} sideways. Horizontal and vertical parts must each vanish:",
+      "$T_1\\cos\\theta = T_2 = 60$ N and $T_1\\sin\\theta = 50$ N.",
+      "Divide: $\\tan\\theta = \\dfrac{5}{6}$, so $\\theta = \\tan^{-1}\\dfrac{5}{6} \\approx 40^\\circ$.",
+      "The answer depends neither on the rope's length nor on where along it the horizontal force acts."
+     ],
+     "concepts": [
+      "free-body"
+     ]
+    },
+    {
+     "id": "fb-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "Choose {{phy11-04-fig-4-8-b.body|the body}} (or point) whose equilibrium you want.",
+      "Draw it alone and mark every force on it: {{phy11-04-fig-4-8-a.weight|weight}}, tensions, normal forces, applied forces.",
+      "Choose perpendicular axes and resolve each force into components.",
+      "Set $\\sum F_x = 0$ and $\\sum F_y = 0$ and solve.",
+      "If one {{phy11-04-fig-4-8-c.body|body}} is not enough (more unknowns than equations), draw another body's free-body diagram."
+     ],
+     "title": "Solving an equilibrium problem",
+     "quick": "Pick body → all forces on it → components → ΣFx = 0, ΣFy = 0.",
+     "concepts": [
+      "free-body"
+     ]
+    },
+    {
+     "id": "fb-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "A massless string has the **same tension along its length**, and {{phy11-04-fig-4-8-a.pull|pulls}} along itself, away from {{phy11-04-fig-4-8-b.body|the body}} it is tied to. So {{phy11-04-fig-4-8-b.force-t-2|$T_2$}} on the mass and {{phy11-04-fig-4-8-c.force-t-2|$T_2$}} on P are the same {{phy11-04-fig-4-8-b.force-60-n|60 N}}."
+    },
+    {
+     "id": "fb-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "fb-chk-q1",
+       "q": "A free-body diagram of a body shows:",
+       "options": [
+        "all forces it exerts on other bodies",
+        "all forces in the system",
+        "all forces acting on it, only",
+        "only the external forces it exerts"
+       ],
+       "answer": 2,
+       "why": "Only the forces on the chosen body."
+      },
+      {
+       "id": "fb-chk-q2",
+       "q": "In Example 4.6 the tension in the lower part of the rope is:",
+       "options": [
+        "50 N",
+        "60 N",
+        "78 N",
+        "10 N"
+       ],
+       "answer": 1,
+       "why": "It supports the 6 kg mass: 60 N."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "A particle is in equilibrium when $\\sum\\mathbf{F} = \\mathbf{0}$: at rest or in uniform motion.",
+  "Two forces: equal and opposite. Three: each balances the resultant of the other two.",
+  "Forces in equilibrium, drawn head to tail, close a polygon.",
+  "In components: $\\sum F_x = \\sum F_y = \\sum F_z = 0$.",
+  "Free-body diagram: one body, every force on it.",
+  "Example 4.6: $T_2 = 60$ N, $\\tan\\theta = 5/6$, $\\theta \\approx 40^\\circ$."
+ ]
+}

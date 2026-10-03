@@ -1,0 +1,71 @@
+{
+ "tool": "vector_diagram",
+ "params": {
+  "points": [
+   {
+    "id": "O",
+    "at": [
+     0,
+     0
+    ],
+    "label": "O",
+    "pos": "sw",
+    "dot": true
+   }
+  ],
+  "vectors": [
+   {
+    "label": "v_b",
+    "name": "vb",
+    "mag": 25,
+    "angle": 90,
+    "from": "O",
+    "side": "l"
+   },
+   {
+    "label": "v_w",
+    "name": "vw",
+    "mag": 10,
+    "angle": 330,
+    "from": "head:vb",
+    "slide": true,
+    "side": "r"
+   },
+   {
+    "label": "R",
+    "name": "R",
+    "sum": [
+     "vb",
+     "vw"
+    ],
+    "color": "v",
+    "value": true
+   }
+  ],
+  "arcs": [
+   {
+    "at": "head:vb",
+    "from": 270,
+    "to": 330,
+    "label": "60°"
+   },
+   {
+    "between": [
+     "vb",
+     "R"
+    ],
+    "label": "auto"
+   }
+  ],
+  "compass": {
+   "at": [
+    -10,
+    0
+   ],
+   "len": 4
+  },
+  "unit": "km/h",
+  "values": true,
+  "build": true
+ }
+}

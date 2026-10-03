@@ -1,0 +1,356 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "0c443508-3.10",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section 3.10",
+ "chapter": {
+  "id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "number": 3,
+  "name": "Motion in a Plane",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "b3815c1e-9275-470f-b258-052beec02e5b",
+  "number": "3.10",
+  "name": "Uniform circular motion"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "ucm": {
+   "label": "Uniform circular motion",
+   "block": "uc-d1",
+   "tip": "Constant speed, changing direction: accelerated."
+  },
+  "centripetal-direction": {
+   "label": "Direction of acceleration",
+   "block": "uc-l1",
+   "tip": "Towards the centre (constant speed only)."
+  },
+  "centripetal-magnitude": {
+   "label": "Centripetal acceleration",
+   "block": "uc-der",
+   "tip": "a = v²/R; constant size, not a constant vector."
+  },
+  "angular-speed": {
+   "label": "Angular speed",
+   "block": "uc-d2",
+   "tip": "ω = Δθ/Δt; v = Rω."
+  },
+  "circular-formulas": {
+   "label": "All the formulas",
+   "block": "uc-t1",
+   "tip": "v = Rω = 2πRν; a = v²/R = ω²R = 4π²ν²R."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "uniform-circular",
+   "id": "b5a034ec-f236-4767-a25f-2c9e4bfdcc10",
+   "name": "Uniform circular motion and centripetal acceleration",
+   "blocks": [
+    {
+     "id": "uc-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Uniform circular motion",
+     "text": "Motion along a {{phy11-03-fig-3-18-a.circle|circle}} at **constant speed**. \\\"Uniform\\\" refers to the **speed**; the **velocity** is not constant, because its direction (along the tangent) turns all the time.",
+     "quick": "Uniform circular motion: constant speed, continuously changing direction.",
+     "concepts": [
+      "ucm"
+     ]
+    },
+    {
+     "id": "uc-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A changing velocity means an **acceleration**, even at constant speed. Two questions: which way does it point, and how big is it?",
+     "concepts": [
+      "ucm"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-18",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-18",
+     "tool": "panels",
+     "params": {
+      "columns": 3,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "circular_motion",
+        "params": {
+         "dtheta": 100
+        }
+       },
+       {
+        "tool": "circular_motion",
+        "params": {
+         "dtheta": 55
+        }
+       },
+       {
+        "tool": "circular_motion",
+        "params": {
+         "dtheta": 0
+        }
+       }
+      ]
+     },
+     "caption": "{{phy11-03-fig-3-18-a.v|$\\mathbf{v}$ at P and $\\mathbf{v'}$ at P′}} are tangents; {{phy11-03-fig-3-18-a.triangle|$\\Delta\\mathbf{v}$ (triangle law)}} points into the circle. As $\\Delta t$ shrinks from (a) to (c), $\\Delta\\mathbf{v}$, and so {{phy11-03-fig-3-18-c.a|the acceleration, points at the centre}}.",
+     "concepts": [
+      "centripetal-direction"
+     ]
+    },
+    {
+     "id": "uc-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "{{phy11-03-fig-3-18-a.v|$\\mathbf{v}$}} is perpendicular to {{phy11-03-fig-3-18-a.r|the radius $\\mathbf{r}$}} at P, and $\\mathbf{v'}$ to $\\mathbf{r'}$ at P′.",
+      "So {{phy11-03-fig-3-18-a.triangle|$\\Delta\\mathbf{v}$}} is perpendicular to {{phy11-03-fig-3-18-a.dr|$\\Delta\\mathbf{r}$ (the chord PP′)}}, and placed on the bisector of the angle between $\\mathbf{r}$ and $\\mathbf{r'}$ it **points towards the centre**.",
+      "As $\\Delta t \\to 0$, P′ merges with P and {{phy11-03-fig-3-18-c.a|the acceleration at P points **exactly at the centre**}}, at every point of the {{phy11-03-fig-3-18-a.circle|circle}}."
+     ],
+     "title": "Why the acceleration points at the centre",
+     "quick": "$\\Delta\\mathbf{v}$ points inward; in the limit $\\mathbf{a}$ is along the radius, towards the centre.",
+     "concepts": [
+      "centripetal-direction"
+     ]
+    },
+    {
+     "id": "uc-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Magnitude of the centripetal acceleration",
+     "given": "radius $R$, speed $v$; angle $\\Delta\\theta$ between $\\mathbf{r}$ and $\\mathbf{r'}$",
+     "steps": [
+      {
+       "latex": "\\frac{|\\Delta\\mathbf{v}|}{v} = \\frac{|\\Delta\\mathbf{r}|}{R}",
+       "why": "{{phy11-03-fig-3-18-a.dr|triangle CPP′ ($\\mathbf{r}$, $\\mathbf{r'}$, $\\Delta\\mathbf{r}$)}} and {{phy11-03-fig-3-18-a.triangle|the triangle of $\\mathbf{v}$, $\\mathbf{v'}$, $\\Delta\\mathbf{v}$}} are similar: both isosceles with the same angle $\\Delta\\theta$"
+      },
+      {
+       "latex": "a = \\lim_{\\Delta t\\to 0}\\frac{|\\Delta\\mathbf{v}|}{\\Delta t} = \\frac{v}{R}\\lim_{\\Delta t\\to 0}\\frac{|\\Delta\\mathbf{r}|}{\\Delta t}",
+       "why": "$|\\Delta\\mathbf{v}| = (v/R)|\\Delta\\mathbf{r}|$"
+      },
+      {
+       "latex": "\\lim_{\\Delta t\\to 0}\\frac{|\\Delta\\mathbf{r}|}{\\Delta t} = v",
+       "why": "for small $\\Delta t$ the chord equals the arc, $|\\Delta\\mathbf{r}| \\approx v\\Delta t$"
+      }
+     ],
+     "result": "a_c = \\frac{v^2}{R}",
+     "quick": "$a_c = v^2/R$, directed towards the centre.",
+     "concepts": [
+      "centripetal-magnitude"
+     ]
+    },
+    {
+     "id": "uc-p2",
+     "type": "para",
+     "level": "core",
+     "text": "This is the **centripetal** (\\\"centre-seeking\\\", a word coined by Newton) acceleration. The Dutch scientist Christiaan Huygens published the first thorough analysis of it in 1673, though Newton probably knew it some years earlier. Its **magnitude** $v^2/R$ is constant, but {{phy11-03-extra-circular-play.a|its **direction** keeps turning to face the centre}}, so ==centripetal acceleration is not a constant vector==. That is why the constant-acceleration equations of Section 3.8 cannot be used here.",
+     "concepts": [
+      "centripetal-magnitude"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-circular-play",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-circular-play",
+     "tool": "circular_motion",
+     "params": {
+      "full": true,
+      "R": 5,
+      "v": 10
+     },
+     "caption": "Press Play: the speed stays the same but {{phy11-03-extra-circular-play.v|the velocity}} keeps turning, so there is {{phy11-03-extra-circular-play.a|an acceleration, always towards the centre}}.",
+     "concepts": [
+      "centripetal-direction"
+     ]
+    },
+    {
+     "id": "uc-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Angular speed",
+     "text": "As the object goes from P to P′ {{phy11-03-extra-circular-play.r|the radius}} turns through the **angular distance** $\\Delta\\theta$. The angular speed is the rate of turning, $\\omega = \\dfrac{\\Delta\\theta}{\\Delta t}$ (in rad/s). Since the arc $\\Delta s = R\\,\\Delta\\theta$, the linear speed is $v = R\\omega$.",
+     "latex": "\\omega = \\frac{\\Delta\\theta}{\\Delta t},\\qquad v = R\\omega",
+     "quick": "$\\omega = \\Delta\\theta/\\Delta t$ (rad/s); $v = R\\omega$.",
+     "concepts": [
+      "angular-speed"
+     ]
+    },
+    {
+     "id": "uc-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Quantity",
+      "In terms of $v$",
+      "In terms of $\\omega$",
+      "In terms of $T$ or $\\nu$"
+     ],
+     "rows": [
+      [
+       "Speed $v$",
+       "$v$",
+       "$R\\omega$",
+       "$2\\pi R/T = 2\\pi R\\nu$"
+      ],
+      [
+       "Angular speed $\\omega$",
+       "$v/R$",
+       "$\\omega$",
+       "$2\\pi/T = 2\\pi\\nu$"
+      ],
+      [
+       "Centripetal acceleration $a_c$",
+       "$v^2/R$",
+       "$\\omega^2 R$",
+       "$4\\pi^2\\nu^2 R = 4\\pi^2R/T^2$"
+      ]
+     ],
+     "title": "One table for every circular-motion formula ($T$ = period, time for one revolution; $\\nu = 1/T$ = frequency)",
+     "quick": "$v = R\\omega = 2\\pi R\\nu$; $\\omega = 2\\pi\\nu = 2\\pi/T$; $a_c = v^2/R = \\omega^2 R = 4\\pi^2\\nu^2R$.",
+     "concepts": [
+      "circular-formulas"
+     ]
+    },
+    {
+     "id": "uc-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.9** An insect in a circular groove of radius 12 cm completes 7 revolutions in 100 s at steady speed. (a) Find its angular and linear speeds. (b) Is its acceleration a constant vector? Find its magnitude.",
+     "steps": [
+      "Period $T = 100/7$ s, so $\\omega = 2\\pi/T = 2\\pi \\times 7/100 \\approx 0.44$ rad/s.",
+      "$v = \\omega R = 0.44 \\times 12 \\approx 5.3$ cm/s, along the tangent at each point.",
+      "(b) The acceleration always points to the centre, so its **direction changes**: it is **not** a constant vector.",
+      "Its magnitude is constant: $a = \\omega^2R = (0.44)^2 \\times 12 \\approx 2.3$ cm/s$^2$."
+     ],
+     "concepts": [
+      "circular-formulas"
+     ]
+    },
+    {
+     "id": "uc-ex2",
+     "type": "example",
+     "level": "core",
+     "problem": "A stone on an 80 cm string is whirled in a horizontal circle at constant speed, making 14 revolutions in 25 s. Find the magnitude and direction of its acceleration. (Exercise 3.14)",
+     "steps": [
+      "$\\nu = 14/25 = 0.56$ rev/s, so $\\omega = 2\\pi\\nu \\approx 3.52$ rad/s.",
+      "$a_c = \\omega^2R = (3.52)^2 \\times 0.80 \\approx 9.9$ m/s$^2$, along the string towards the centre of the circle."
+     ],
+     "concepts": [
+      "circular-formulas"
+     ]
+    },
+    {
+     "id": "uc-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The acceleration points to the centre **only when the speed is constant**. If the speed is changing, there is also an acceleration along the tangent, and the total acceleration is no longer aimed at the centre.",
+     "quick": "Towards the centre only for constant speed.",
+     "concepts": [
+      "centripetal-direction"
+     ]
+    },
+    {
+     "id": "uc-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Is the average acceleration of a body in uniform circular motion, over one full revolution, zero?",
+     "average": "No, it always has centripetal acceleration.",
+     "topper": "Yes. Average acceleration $= \\Delta\\mathbf{v}/\\Delta t$, and after one full revolution the velocity is back to the same value, so $\\Delta\\mathbf{v} = \\mathbf{0}$ and the average acceleration is the null vector, even though the instantaneous acceleration $v^2/R$ never vanishes.",
+     "why": "The topper separates average from instantaneous acceleration.",
+     "concepts": [
+      "centripetal-magnitude"
+     ]
+    },
+    {
+     "id": "uc-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "uc-chk-q1",
+       "q": "In uniform circular motion, which of these stays constant?",
+       "options": [
+        "velocity",
+        "speed",
+        "acceleration (as a vector)",
+        "momentum"
+       ],
+       "answer": 1,
+       "why": "Only the magnitude of the velocity is constant; v, a and momentum change direction."
+      },
+      {
+       "id": "uc-chk-q2",
+       "q": "A particle moves in a circle of radius 5 cm at constant speed with period 0.2π s. Its acceleration is:",
+       "options": [
+        "5 m/s$^2$",
+        "15 m/s$^2$",
+        "25 m/s$^2$",
+        "36 m/s$^2$"
+       ],
+       "answer": 0,
+       "why": "$\\omega = 2\\pi/T = 10$ rad/s; $a = \\omega^2R = 100 \\times 0.05 = 5$ m/s$^2$."
+      },
+      {
+       "id": "uc-chk-q3",
+       "q": "Two particles move in circles of radii r₁ and r₂ with the same angular speed. The ratio of their centripetal accelerations is:",
+       "options": [
+        "$1:1$",
+        "$r_1^2:r_2^2$",
+        "$r_2:r_1$",
+        "$r_1:r_2$"
+       ],
+       "answer": 3,
+       "why": "$a = \\omega^2r \\propto r$ for the same $\\omega$."
+      },
+      {
+       "id": "uc-chk-q4",
+       "q": "The speed of a body in a circle is doubled and its angular speed halved. Its centripetal acceleration:",
+       "options": [
+        "doubles",
+        "halves",
+        "stays the same",
+        "becomes four times"
+       ],
+       "answer": 2,
+       "why": "$a_c = v\\omega$; doubling $v$ and halving $\\omega$ leaves it unchanged."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why a body moving in a circle at constant speed is accelerated, and say where the acceleration points.",
+      "key_points": [
+       "Velocity is a vector: its direction is along the tangent, which turns as the body goes round",
+       "A change in direction is a change in velocity, so there is an acceleration",
+       "The change in velocity $\\Delta\\mathbf{v}$ points into the circle; in the limit it points at the centre",
+       "Its magnitude is $v^2/R = \\omega^2 R$, constant, but its direction keeps changing"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Uniform circular motion: constant speed, but the velocity's direction turns, so the body accelerates.",
+  "The acceleration points towards the centre: centripetal, $a_c = v^2/R$.",
+  "Its magnitude is constant; its direction is not: it is not a constant vector.",
+  "$\\omega = \\Delta\\theta/\\Delta t$, $v = R\\omega$, $a_c = \\omega^2R$.",
+  "$T$ = time per revolution, $\\nu = 1/T$: $\\omega = 2\\pi\\nu$, $v = 2\\pi R\\nu$, $a_c = 4\\pi^2\\nu^2R$.",
+  "The acceleration is aimed at the centre only when the speed is constant."
+ ]
+}

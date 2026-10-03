@@ -914,7 +914,7 @@
     /* ---- table: a data table drawn as a figure (so questions and notes can show the book's tables too) */
     FAMILIES.table = {
         title: 'Data table',
-        use_when: 'A table of values from the book or a question: readings, comparisons, partial pressures, observations. "\\n" in a cell breaks the line, "_" makes a subscript (O_2).',
+        use_when: 'A table of values from the book or a question: readings, comparisons, partial pressures, observations. "\\n" in a cell breaks the line, "_" makes a subscript (O_2), *Homo sapiens* is italic.',
         subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Social Science'],
         params: {
             columns: { type: 'array', required: true, desc: 'header cells, left to right' },
@@ -935,7 +935,9 @@
         render(p, id, label) {
             const size = 18, lh = size * 1.18, padX = 12, padY = 8;
             const lines = c => String(c == null ? '' : c).split('\n');
-            const wid = s => visibleText(s).length * size * 0.47;
+            const wid = s => visibleText(String(s).replace(/\*([^*]+)\*/g, '$1')).length * size * 0.47;
+            // *Homo sapiens* → italic (scientific names)
+            const rich = l => String(l).split(/\*([^*]+)\*/).map((t, k) => k % 2 ? `<tspan font-style="italic">${richText(t)}</tspan>` : richText(t)).join('');
             const cw = p.columns.map((c, j) => Math.max(...[c, ...p.rows.map(r => r[j])].flatMap(lines).map(wid), 24) + 2 * padX);
             const hh = Math.max(...p.columns.map(c => lines(c).length)) * lh + 2 * padY;
             const rh = p.rows.map(r => Math.max(...r.map(c => lines(c).length)) * lh + 2 * padY);
@@ -943,7 +945,7 @@
             const xs = cw.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [left]);
             const cell = (c, x, y, w, h, o = {}) => {
                 const ls = lines(c), y0 = y + (h - ls.length * lh) / 2 + size * 0.86;
-                return `<text x="${num(x + w / 2, 1)}" y="${num(y0, 1)}" font-size="${size}" text-anchor="middle"${o.bold ? ' font-weight="700"' : ''} style="fill:var(--ink)">${ls.map((l, i) => `<tspan x="${num(x + w / 2, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${richText(l)}</tspan>`).join('')}</text>`;
+                return `<text x="${num(x + w / 2, 1)}" y="${num(y0, 1)}" font-size="${size}" text-anchor="middle"${o.bold ? ' font-weight="700"' : ''} style="fill:var(--ink)">${ls.map((l, i) => `<tspan x="${num(x + w / 2, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${rich(l)}</tspan>`).join('')}</text>`;
             };
             let body = p.title ? `<text x="${num(left + Wt / 2, 1)}" y="24" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${richText(p.title)}</text>` : '';
             body += `<g data-figpart="${id}:head"><rect x="${left}" y="${top}" width="${num(Wt, 1)}" height="${num(hh, 1)}" style="fill:var(--sticky-amber, #FCEBCB)"/>${p.columns.map((c, j) => cell(c, xs[j], top, cw[j], hh, { bold: true })).join('')}</g>`;
@@ -961,6 +963,8 @@
         }
     };
 
+    // how long each panel plays (0 for a still one)
+    const panelEnds = p => (p.panels || []).map(q => { const a = (FAMILIES[q.tool] || {}).animate; try { return a ? +a.end(q.params || {}) || 0 : 0; } catch (e) { return 0; } });
     /* ---- panels: several figures in one, lettered (a), (b), … — each panel is any other tool with its own values */
     FAMILIES.panels = {
         title: 'Several figures side by side, lettered (a), (b), (c)',
@@ -970,7 +974,14 @@
             panels: { type: 'array', required: true, desc: '2–6 panels: {tool, params, caption} (caption: e.g. "*Euglena*"; *…* is italic)' },
             columns: { type: 'number', min: 1, max: 4, desc: 'panels per row (default 2; a short last row is centred)' },
             letters: { type: 'boolean', desc: 'prefix captions with (a), (b), … (default true)' },
-            label_mode: { type: 'string', enum: ['text', 'numbers', 'blank'], desc: 'passed to every labelled panel' }
+            label_mode: { type: 'string', enum: ['text', 'numbers', 'blank'], desc: 'passed to every labelled panel' },
+            sequence: { type: 'boolean', desc: 'when played, the panels play one after another, (a) then (b) … (default: all together)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: passed to every panel that can play (set by Play)' }
+        },
+        // panels play together when any of them can (one clock, as long as the longest), or one after another
+        animate: {
+            param: 'at',
+            end: p => { const e = panelEnds(p); return p.sequence ? e.reduce((a, b) => a + b, 0) : Math.max(0, ...e); }
         },
         parts: 'each panel\'s own parts',
         example: { panels: [{ tool: 'triangle', params: { a: 5, b: 4, c: 3 }, caption: 'right-angled' }, { tool: 'triangle', params: { a: 6, b: 6, c: 6 }, caption: 'equilateral' }] },
@@ -989,9 +1000,11 @@
             const ps = p.panels, cols = Math.min(ps.length, p.columns || 2);
             const CW = 520, GAP = 26, CAP = 40;
             const letter = i => String.fromCharCode(97 + i);
+            const starts = panelEnds(p).reduce((o, e) => (o.push(o[o.length - 1] + e), o), [0]);
             const kids = ps.map((q, i) => {
                 const fam = FAMILIES[q.tool];
-                const params = p.label_mode && fam.params.label_mode ? Object.assign({}, q.params, { label_mode: p.label_mode }) : q.params;
+                let params = p.label_mode && fam.params.label_mode ? Object.assign({}, q.params, { label_mode: p.label_mode }) : q.params;
+                if (p.at != null && fam.animate) params = Object.assign({}, params, { [fam.animate.param || 'at']: p.sequence ? Math.max(0, p.at - starts[i]) : p.at });
                 const s = render(q.tool, params || {}, { id: `${id}-${letter(i)}`, label: q.caption || fam.title });
                 const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(s);
                 const w = m ? +m[1] : 560, h = m ? +m[2] : 320, k = CW / w;
@@ -1057,13 +1070,167 @@
         catch (e) { return `<p class="fig-missing">Figure "${esc(tool)}" could not be drawn: ${esc(e.message)}</p>`; }
     }
     // what an LLM sees: one entry per tool, like function definitions
+    /* ==========================================================================
+       Live figures. A family may declare
+         controls: [{param, label, min, max, step, unit}]   sliders shown in the notes; param is a path into the
+                   values ('theta', 'forces.0.points.1.1'); paths: [...] moves several values together;
+                   controls(params) may also be a function of the values (a slider's range can depend on them)
+         readout(params) → [[label, value, tone?], ...]      numbers worked out from the current values
+       renderLive() returns the figure with its sliders as HTML (a figure without controls is returned as it is);
+       wireLive(root) makes every live figure inside root respond. A question draws the same tool and values with
+       render(): its own fixed numbers, no sliders and no readout, so the figure never gives the answer away.
+       A figure in a note or the bank can narrow or retune its sliders: controls: ['theta', {param: 'd', max: 20}].
+       A family may also declare
+         animate: {param, end(params) → seconds, label}   the figure plays in time: Play / Pause, a time scrubber and a
+                   speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
+                   played in real time at 1×). Without that param the tool draws its still, textbook figure, so a
+                   question (render, no param) never moves. A note block can switch it off: animate: false.
+       ========================================================================== */
+    const getPath = (o, path) => String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+    function setPath(o, path, v) {
+        const out = JSON.parse(JSON.stringify(o)), keys = String(path).split('.');
+        let a = out;
+        for (const k of keys.slice(0, -1)) { if (a[k] == null) return out; a = a[k]; }
+        a[keys[keys.length - 1]] = v;
+        return out;
+    }
+    const stepDigits = s => { const t = String(s || 1); return t.includes('.') ? t.split('.')[1].length : 0; };
+    function liveControls(tool, params, only) {
+        const fam = FAMILIES[tool];
+        if (!fam || !fam.controls) return [];
+        const all = typeof fam.controls === 'function' ? fam.controls(params || {}) : fam.controls;
+        let list = all;
+        if (Array.isArray(only)) {
+            list = only.map(c => typeof c === 'string' ? all.find(x => x.param === c)
+                : Object.assign({}, all.find(x => x.param === c.param) || {}, c)).filter(Boolean);
+        }
+        return list.filter(c => c && c.param != null && c.min != null && c.max != null && typeof getPath(params || {}, c.param) === 'number');
+    }
+    function readoutRows(tool, params) {
+        const fam = FAMILIES[tool];
+        if (!fam || typeof fam.readout !== 'function') return [];
+        try { return fam.readout(params || {}) || []; } catch (e) { return []; }
+    }
+    const readoutHtml = rows => rows.map(([k, v, tone]) =>
+        `<div class="fl-row${tone ? ` fl-${esc(tone)}` : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const ctlValue = (c, v) => `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`;
+    function liveAnim(tool, params) {
+        const a = (FAMILIES[tool] || {}).animate;
+        if (!a) return null;
+        let end = 0;
+        try { end = +a.end(params || {}) || 0; } catch (e) { end = 0; }
+        return end > 0 ? { param: a.param || 'at', end, label: a.label || 't' } : null;
+    }
+    const timeText = (an, t) => `${an.label} = ${(Math.round(t * 100) / 100).toFixed(2)} s`;
+    function renderLive(tool, params, opts = {}) {
+        const art = renderSafe(tool, params, opts);
+        const ctl = opts.interactive === false ? [] : liveControls(tool, params, opts.controls);
+        const an = opts.interactive === false || opts.animate === false ? null : liveAnim(tool, params);
+        if (!ctl.length && !an) return art;
+        const sliders = ctl.map(c => {
+            const v = getPath(params, c.param);
+            return `<label class="fl-ctl"><span class="fl-name">${esc(c.label || c.param)}</span>
+                <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${v}" data-param="${esc(c.param)}"${c.paths ? ` data-paths="${esc(c.paths.join(' '))}"` : ''} aria-label="${esc(c.label || c.param)}">
+                <output>${esc(ctlValue(c, v))}</output></label>`;
+        }).join('');
+        const state = { tool, params, opts: { id: opts.id, label: opts.label }, controls: ctl, anim: an };
+        const play = an ? `<div class="fl-play"><button type="button" class="fl-go" aria-label="Play"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Play</span></button>
+                <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
+                <output class="fl-tout">${esc(timeText(an, 0))}</output>
+                <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>` : '';
+        const head = ctl.length ? 'Try it: change the numbers' + (an ? ', then play' : '') : 'Watch it move';
+        return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
+            <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
+                <button type="button" class="fl-reset">Reset</button></div>
+                ${play}<div class="fl-ctls">${sliders}</div><dl class="fl-out">${readoutHtml(readoutRows(tool, params))}</dl></div></div>`;
+    }
+    function wireLive(root) {
+        if (!root || !root.querySelectorAll) return;
+        root.querySelectorAll('.fig-live').forEach(box => {
+            if (box.dataset.wired === '1') return;
+            box.dataset.wired = '1';
+            let st;
+            try { st = JSON.parse(box.dataset.live); } catch (e) { return; }
+            const base = st.params;
+            let params = base, frame = 0;
+            const paint = () => {
+                box.querySelector('.fl-art').innerHTML = renderSafe(st.tool, params, st.opts);
+                box.querySelector('.fl-out').innerHTML = readoutHtml(readoutRows(st.tool, params));
+            };
+            const draw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(paint); };
+            // animation: params[an.param] is the time shown; playing advances it in real time × speed
+            const an = st.anim, go = box.querySelector('.fl-go'), bar = box.querySelector('.fl-time'), tout = box.querySelector('.fl-tout');
+            let t = null, end = an ? an.end : 0, playing = false, last = 0, loop = 0;
+            const setTime = v => {
+                t = v;
+                if (v == null) { params = Object.assign({}, params); delete params[an.param]; } else params = setPath(params, an.param, v);
+                bar.value = v || 0;
+                tout.textContent = timeText(an, v || 0);
+            };
+            const setPlaying = on => {
+                playing = on;
+                go.innerHTML = `<i class="fa-solid fa-${on ? 'pause' : 'play'}" aria-hidden="true"></i><span>${on ? 'Pause' : t != null && t >= end ? 'Replay' : 'Play'}</span>`;
+                go.setAttribute('aria-label', on ? 'Pause' : 'Play');
+                box.classList.toggle('fl-playing', on);
+            };
+            const stop = () => { setPlaying(false); cancelAnimationFrame(loop); };
+            const tick = now => {
+                if (!playing) return;
+                const speed = +box.querySelector('.fl-speed').value || 1;
+                setTime(Math.min(end, (t || 0) + Math.min(0.1, (now - last) / 1000) * speed));
+                last = now;
+                paint();
+                if (t >= end) { setPlaying(false); return; }
+                loop = requestAnimationFrame(tick);
+            };
+            const newEnd = () => {
+                const a = liveAnim(st.tool, params);
+                end = a ? a.end : 0;
+                bar.max = num(end, 3);
+                if (t != null && t > end) setTime(end);
+            };
+            if (an) {
+                go.addEventListener('click', () => {
+                    if (playing) return stop();
+                    if (t == null || t >= end) setTime(0);
+                    setPlaying(true);
+                    last = performance.now();
+                    loop = requestAnimationFrame(tick);
+                });
+                bar.addEventListener('input', () => { setTime(+bar.value); stop(); draw(); });
+            }
+            box.addEventListener('input', e => {
+                const r = e.target.closest('input[data-param]');
+                if (!r) return;
+                const v = +r.value, paths = r.dataset.paths ? r.dataset.paths.split(' ') : [r.dataset.param];
+                paths.forEach(pth => { params = setPath(params, pth, v); });
+                const c = st.controls.find(x => x.param === r.dataset.param) || {};
+                r.nextElementSibling.textContent = ctlValue(c, v);
+                if (an) newEnd();
+                draw();
+            });
+            box.querySelector('.fl-reset').addEventListener('click', () => {
+                if (an) { stop(); t = null; end = an.end; bar.max = num(end, 3); bar.value = 0; tout.textContent = timeText(an, 0); setPlaying(false); }
+                params = base;
+                box.querySelectorAll('input[data-param]').forEach(r => {
+                    const c = st.controls.find(x => x.param === r.dataset.param) || {}, v = getPath(base, r.dataset.param);
+                    r.value = v;
+                    r.nextElementSibling.textContent = ctlValue(c, v);
+                });
+                draw();
+            });
+        });
+    }
+
     function catalog(filter = {}) {
         return Object.entries(FAMILIES)
             .filter(([, f]) => !filter.subject || f.subjects.includes(filter.subject))
             .map(([name, f]) => ({
                 tool: name, title: f.title, use_when: f.use_when, subjects: f.subjects, parts: f.parts,
                 params: Object.fromEntries(Object.entries(f.params).map(([k, s]) => [k, `${s.type}${s.required ? ', required' : ''}${s.min != null ? `, ≥ ${s.min}` : ''}${s.max != null ? `, ≤ ${s.max}` : ''}${s.enum ? `, one of ${s.enum.join('|')}` : ''}${s.desc ? `: ${s.desc}` : ''}`])),
-                example: f.example
+                example: f.example,
+                ...(f.compute || f.readout ? { computes: 'compute(tool, params) returns the numbers it works out' } : {}),
+                ...(f.controls ? { sliders: (typeof f.controls === 'function' ? f.controls(f.example || {}) : f.controls).map(c => c.param) } : {})
             }));
     }
 
@@ -1112,9 +1279,19 @@
         }
         FAMILIES[name] = Object.assign({ subjects: [], params: {}, parts: '', example: {} }, fam);
     }
-    const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg };
+    const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg, T, arrow, labelAt, axes, MK, COLORS };
 
-    const api = { catalog, validate, render, renderSafe, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
+    /* What a figure works out, as data (for an LLM writing the explanation, and for checks): a family's own
+       compute(params), else its readout rows as {label: value}. The figure and the text then use the same numbers. */
+    function compute(tool, params) {
+        const fam = FAMILIES[tool];
+        if (!fam) throw new Error(`unknown figure tool "${tool}"`);
+        const errs = validate(tool, params);
+        if (errs.length) throw new Error(errs.join('; '));
+        if (typeof fam.compute === 'function') return fam.compute(params || {});
+        return Object.fromEntries(readoutRows(tool, params).map(([k, v]) => [k, v]));
+    }
+    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

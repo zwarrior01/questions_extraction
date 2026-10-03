@@ -56,7 +56,9 @@
         open: new Set(),                          // expanded "more" blocks
         pinned: null,
         annotations: [],
-        questions: {}
+        questions: {},
+        items: {},
+        live: { records: {}, results: {}, busy: {}, chats: {}, recording: null }
     };
 
     const $ = (sel, root = document) => root.querySelector(sel);
@@ -175,6 +177,7 @@
         tip: ['fa-star', () => 'Exam tip'],
         topper: ['fa-arrow-trend-up', () => 'How a topper writes it'],
         check: ['fa-circle-question', b => `Check yourself (${(b.questions || []).length}${b.explain ? ' + explain' : ''})`],
+        practice: ['fa-book-open', b => `${b.source || 'Practice'} (${(b.questions || []).length + (b.written || []).length})`],
         formula: ['fa-square-root-variable', b => b.name || 'Formula'],
         definition: ['fa-book', b => b.term || 'Definition'],
         figure: ['fa-chart-line', b => 'Figure: ' + plainStart(b.caption, 4)],
@@ -185,6 +188,12 @@
     };
     const listText = it => (it && typeof it === 'object' ? it.text : it) || '';
     /* the first few words of a block, for chips and flashcards; a $math$ span counts as one word and is kept whole */
+    // a caption as plain words for a figure's accessible label: no {{links}}, markup or LaTeX
+    const GREEK = { theta: 'θ', alpha: 'α', beta: 'β', mu: 'μ', omega: 'ω', Delta: 'Δ', delta: 'δ', lambda: 'λ', tau: 'τ', phi: 'φ', pi: 'π', circ: '°' };
+    function plainLabel(text) {
+        return String(text || '').replace(/\{\{[\w-]+\.[\w-]+\|(.+?)\}\}/g, '$1').replace(/==|__|\*\*|\*/g, '')
+            .replace(/\\([A-Za-z]+)/g, (m, w) => GREEK[w] || '').replace(/[${}^_]/g, '').replace(/\s+/g, ' ').trim();
+    }
     function plainStart(text, words) {
         const t = String(text || '').replace(/\{\{[\w-]+\.[\w-]+\|(.+?)\}\}/g, '$1').replace(/==|__|\*\*/g, '').trim();
         const w = t.match(/\$[^$]+\$\S*|\S+/g) || [];
@@ -212,7 +221,7 @@
             group = [];
         };
         blocks.forEach(b => {
-            if (b.level === 'more' || b.type === 'check') group.push(b);
+            if (b.level === 'more' || b.type === 'check' || b.type === 'practice') group.push(b);
             else { flush(); html += renderBlock(b, ctx); }
         });
         flush();
@@ -247,7 +256,8 @@
             case 'figure': {
                 // v1.1: {tool, params, fig_id} from the figure library; older notes: template / spec
                 const tpl = b.template || b.figure;
-                const art = b.tool ? QF.renderSafe(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: b.caption || '' })
+                // tools with sliders come with them in the notes (renderLive); a block can narrow them (controls) or turn them off (interactive: false)
+                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: plainLabel(b.caption), controls: b.controls, interactive: b.interactive, animate: b.animate })
                     : b.spec ? plotSpec(b.spec, b.caption || '') : FIG[tpl] ? FIG[tpl](b.caption || '')
                     : `<p class="fig-missing">Figure "${esc(tpl)}" isn't in the template library.</p>`;
                 main = `<figure class="figure">${art}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
@@ -265,6 +275,8 @@
                 main = renderTopper(b, ctx); break;
             case 'check':
                 main = renderCheck(b); break;
+            case 'practice':
+                main = renderPractice(b); break;
             default:
                 main = `<p>${inline(b.text || '')}</p>`;
         }
@@ -357,7 +369,28 @@
         const fb = !done ? '' : pick === q.answer
             ? `<div class="fb good">✓ Right! ${inline(q.why)}</div>`
             : `<div class="fb bad">✗ Not quite. ${inline(q.why)} <button type="button" class="btn ghost retry" data-retry="${q.id}">Try again</button></div>`;
-        return `<div class="cq" id="cq-${q.id}"><p class="qtext">${inline(q.q)}</p><div class="opts">${opts}</div>${fb}</div>`;
+        return `<div class="cq" id="cq-${q.id}"><p class="qtext">${srcTag(q)}${inline(q.q)}</p><div class="opts">${opts}</div>${fb}${liveExtras(q.id)}</div>`;
+    }
+
+    /* practice: questions from the question bank (e.g. NCERT Exemplar) on this subtopic. Options are answered like the
+       check; written questions are drafted in the browser and compared with the model answer. */
+    const srcTag = q => q.src ? `<span class="src-tag">${esc(q.src)}</span>` : '';
+    function renderPractice(b) {
+        const qs = (b.questions || []).map(renderQuestion).join('');
+        const ws = (b.written || []).map(renderWritten).join('');
+        return `<div class="check practice">${label('fa-book-open', b.source || 'Practice')}${qs}${ws}</div>`;
+    }
+    function renderWritten(w) {
+        const draft = store.get(`explain.${who()}.${w.id}`, '');
+        const shown = store.get(`ansShown.${who()}.${w.id}`, false);
+        // signed in: the answer is graded and kept; otherwise it stays in this browser and the student compares it
+        const graded = live() && state.live.results[w.id] && !state.live.results[w.id].error;
+        const actions = live()
+            ? `<div class="ex-actions"><button type="button" class="btn" data-grade="${w.id}">Check my answer</button>${micBtn(w.id)}</div>`
+            : shown ? '' : `<div class="ex-actions"><button type="button" class="btn" data-show-ans="${w.id}">Show model answer</button></div>`;
+        return `<div class="cq wq" id="wq-${w.id}"><p class="qtext">${srcTag(w)}${inline(w.q)}</p>
+            <textarea data-draft="${w.id}" placeholder="${live() ? 'Write or say your answer…' : 'Write your answer…'}" aria-label="Your answer">${esc(draft)}</textarea>
+            ${actions}${shown || graded ? `<div class="fb good model"><b>Model answer:</b> ${inline(w.answer)}</div>` : ''}${liveExtras(w.id)}</div>`;
     }
 
     function renderExplain(b) {
@@ -370,12 +403,187 @@
             <p class="qtext"><b>Explain it:</b> ${inline(ex.prompt)}</p>
             <textarea data-draft="${b.id}" placeholder="Write it the way you would in an exam…" aria-label="Your explanation">${esc(draft)}</textarea>
             <div class="ex-actions">
-                ${shown ? '' : `<button type="button" class="btn" data-reveal="${b.id}">Compare with key points</button>`}
-                <span>Saved in this browser only.</span>
+                ${live() ? `<button type="button" class="btn" data-grade="${b.id}">Check my answer</button>${micBtn(b.id)}` : ''}
+                ${shown ? '' : `<button type="button" class="btn ${live() ? 'ghost' : ''}" data-reveal="${b.id}">Compare with key points</button>`}
+                ${live() ? '' : '<span>Saved in this browser only.</span>'}
             </div>
             ${shown ? `<ul class="kp">${ex.key_points.map((k, i) => `<li><input type="checkbox" id="kp-${b.id}-${i}" data-tick="${b.id}" data-k="${i}" ${ticks[i] ? 'checked' : ''}><label for="kp-${b.id}-${i}">${inline(k)}</label></li>`).join('')}</ul>
                 <div class="score" data-score="${b.id}">${n} of ${ex.key_points.length} key points covered${n === ex.key_points.length ? '. Topper level!' : ''}</div>` : ''}
+            ${liveExtras(b.id)}
         </div>`;
+    }
+
+    /* ==========================================================================
+       Answers that count (a signed-in student in the app). Every notes question (practice, check, explain) is graded
+       by the main server and remembered: the first answer for good; after a wrong start, the latest answer until a
+       correct one. The record shows under the question; a weak written answer opens a short chat with a tutor.
+       ========================================================================== */
+    const live = () => !!(state.session && state.session.apiBase && state.chapterId);
+    const plain = t => String(t || '').replace(/\{\{[\w-]+\.[\w-]+\|(.+?)\}\}/g, '$1').replace(/\*\*|==|__/g, '').replace(/\*([^*]+)\*/g, '$1').trim();
+    const VERDICT = { correct: ['good', '✓ Correct'], partially_correct: ['almost', '◐ Partly right'], incorrect: ['bad', '✗ Not yet'] };
+    const day = iso => iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
+
+    // every answerable item of this topic's note: DOM id -> what the server needs
+    function buildItems() {
+        state.items = {};
+        if (!state.chapterId) return;
+        const key = id => `${state.chapterId}:${state.version}:${id}`;
+        const concepts = Object.values(state.note.concepts || {});
+        const tipFor = (s, b) => {
+            const c = concepts.find(x => x.block === b.id) || concepts.find(x => s.blocks.some(y => y.id === x.block));
+            return c ? plain(c.tip) : '';
+        };
+        state.note.subtopics.forEach(s => (s.blocks || []).forEach(b => {
+            const base = { subtopic_id: s.id, tip: tipFor(s, b), sub: s };
+            if (b.type === 'check') {
+                (b.questions || []).forEach(q => { state.items[q.id] = { ...base, item_key: key(q.id), kind: 'mcq', question: plain(q.q),
+                    options: q.options.map(plain), correct_index: q.answer, why: plain(q.why) }; });
+                if (b.explain) state.items[b.id] = { ...base, item_key: key(b.id), kind: 'explain', question: plain(b.explain.prompt),
+                    key_points: b.explain.key_points.map(plain) };
+            }
+            if (b.type === 'practice') {
+                (b.questions || []).forEach(q => { state.items[q.id] = { ...base, item_key: q.qid || key(q.id), question_id: q.qid,
+                    kind: q.options.length === 2 && q.options[0] === 'True' ? 'tof' : 'mcq', question: plain(q.q),
+                    options: q.options.map(plain), correct_index: q.answer, why: plain(q.why) }; });
+                (b.written || []).forEach(w => { state.items[w.id] = { ...base, item_key: w.qid || key(w.id), question_id: w.qid,
+                    kind: 'written', question: plain(w.q), reference_answer: plain(w.answer) }; });
+            }
+        }));
+    }
+    const itemRecord = id => state.items[id] ? state.live.records[state.items[id].item_key] : null;
+
+    async function api(path, body) {
+        const s = state.session;
+        const r = await fetch(s.apiBase.replace(/\/$/, '') + path, {
+            method: body ? 'POST' : 'GET',
+            headers: { Authorization: `Bearer ${s.accessToken}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+            body: body ? JSON.stringify(body) : undefined
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : `Request failed (${r.status})`);
+        return data;
+    }
+    async function loadRecords() {
+        if (!live()) return;
+        try {
+            const { records } = await api(`/api/v1/notes/records?chapter_id=${encodeURIComponent(state.chapterId)}`);
+            state.live.records = Object.fromEntries(records.map(r => [r.item_key, r]));
+            render();
+        } catch (e) { console.warn('[notes] could not load your answers', e); }
+    }
+    // grade the answer just given; the server updates the record under the rules
+    async function submitAnswer(id, answer) {
+        const it = state.items[id];
+        if (!it || !live()) return;
+        state.live.busy[id] = true;
+        redrawItem(id);
+        try {
+            const { sub, ...item } = it;
+            const out = await api('/api/v1/notes/attempt', { ...item, ...answer, chapter_id: state.chapterId, topic: state.version });
+            state.live.results[id] = out.result;
+            state.live.records[it.item_key] = out.record;
+        } catch (e) {
+            state.live.results[id] = { error: e.message };
+        }
+        delete state.live.busy[id];
+        redrawItem(id);
+    }
+    function liveExtras(id) {
+        if (!live() || !state.items[id]) return '';
+        const res = state.live.results[id];
+        const it = state.items[id];
+        const busy = state.live.busy[id] ? '<div class="lv-busy">Checking your answer…</div>' : '';
+        const written = it.kind === 'written' || it.kind === 'explain';
+        let now = '';
+        if (res && res.error) now = `<div class="fb bad">${esc(res.error)}</div>`;
+        else if (res && written) {
+            const [cls, word] = VERDICT[res.verdict] || VERDICT.incorrect;
+            const f = res.feedback || {};
+            now = `<div class="fb ${cls} lv-now"><b>${word}${res.score != null ? ` · ${Math.round(res.score)}%` : ''}</b> ${esc(f.feedback || '')}
+                ${f.tip ? `<div class="lv-tip"><b>Tip:</b> ${esc(f.tip)}</div>` : ''}
+                ${res.verdict !== 'correct' && !state.live.chats[id] ? `<div class="ex-actions"><button type="button" class="btn ghost" data-chat="${id}">Talk it through</button></div>` : ''}</div>`;
+        }
+        return busy + now + renderRecord(id) + renderChat(id);
+    }
+    // the student's own record: the first answer, and after a wrong start the latest one
+    function renderRecord(id) {
+        const r = itemRecord(id);
+        if (!r) return '';
+        const it = state.items[id];
+        const txt = a => a && a.answer ? esc(a.answer.text || '') : '';
+        const tip = a => a && a.feedback && a.feedback.tip ? `<div class="lv-tip"><b>Tip:</b> ${esc(a.feedback.tip)}</div>` : '';
+        const fbk = a => a && a.feedback && a.feedback.feedback && (it.kind === 'written' || it.kind === 'explain')
+            ? `<div class="lv-fb">${esc(a.feedback.feedback)}</div>` : '';
+        const first = r.first.verdict === 'correct'
+            ? `<div class="lv-rec good"><span class="lv-h">✓ Your answer · ${day(r.first.at)}</span><div class="lv-ans">${txt(r.first)}</div>${fbk(r.first)}</div>`
+            : `<div class="lv-rec bad"><span class="lv-h">✗ Your first answer · ${day(r.first.at)}</span><div class="lv-ans">${txt(r.first)}</div>${fbk(r.first)}${tip(r.first)}</div>`;
+        const latest = !r.latest ? '' : `<div class="lv-rec ${r.latest.verdict === 'correct' ? 'good' : 'bad'}"><span class="lv-h">${r.latest.verdict === 'correct'
+            ? `✓ Got it right · ${day(r.latest.at)}` : `Latest answer · ${day(r.latest.at)}`}</span><div class="lv-ans">${txt(r.latest)}</div>${fbk(r.latest)}${r.latest.verdict === 'correct' ? '' : tip(r.latest)}</div>`;
+        return `<div class="lv-record"><span class="box-label">Your record${r.attempts > 1 ? ` · ${r.attempts} tries` : ''}</span>${first}${latest}</div>`;
+    }
+    function renderChat(id) {
+        const c = state.live.chats[id];
+        if (!c) return '';
+        const msgs = (c.messages || []).map(m => `<div class="lv-msg ${m.role === 'student' ? 'student' : 'tutor'}">${inline(m.text)}</div>`).join('');
+        const end = c.status === 'understood' ? '<div class="lv-end">Now answer the question again above.</div>'
+            : c.status === 'limit' ? `<div class="lv-end">${esc(c.reply || 'That is enough chat for now.')}</div>` : '';
+        const input = c.status !== 'open' || !c.messages.length ? '' : `<div class="lv-input"><textarea data-chatbox="${id}" rows="2" placeholder="Reply, or ask your doubt…">${esc(store.get(`chat.${who()}.${id}`, ''))}</textarea>
+            <div class="ex-actions"><button type="button" class="btn" data-send="${id}" ${c.busy ? 'disabled' : ''}>${c.busy ? 'Thinking…' : 'Send'}</button>${micBtn('chat:' + id)}
+            <span>${c.turns_left} ${c.turns_left === 1 ? 'reply' : 'replies'} left</span></div></div>`;
+        return `<div class="lv-chat" id="chat-${id}"><span class="box-label">Talk it through</span>${msgs}${c.busy && !c.messages.length ? '<div class="lv-busy">Thinking…</div>' : ''}${end}${input}</div>`;
+    }
+    function subtopicText(sub) {
+        const keep = b => ['para', 'definition', 'list', 'table', 'trap'].includes(b.type);
+        return (sub.blocks || []).filter(keep).map(b => plain([b.term, b.text, (b.items || []).map(listText).join('; '),
+            (b.rows || []).map(r => r.join(', ')).join('; ')].filter(Boolean).join(' '))).join('\n').slice(0, 6000);
+    }
+    async function chat(id, message) {
+        const it = state.items[id];
+        const c = state.live.chats[id] = state.live.chats[id] || { messages: [], status: 'open', turns_left: 0 };
+        c.busy = true;
+        if (message) c.messages.push({ role: 'student', text: message });
+        redrawItem(id);
+        try {
+            const out = await api('/api/v1/notes/tutor', { item_key: it.item_key, message: message || null, new: !message,
+                question: it.question, reference_answer: it.reference_answer, key_points: it.key_points, context: subtopicText(it.sub) });
+            Object.assign(c, out);
+            store.del(`chat.${who()}.${id}`);
+        } catch (e) {
+            c.messages.push({ role: 'tutor', text: e.message });
+        }
+        c.busy = false;
+        redrawItem(id);
+    }
+    function redrawItem(id) {
+        const q = state.questions[id], w = state.written && state.written[id];
+        const sel = q ? `#cq-${id}` : w ? `#wq-${id}` : `#ex-${id}`;
+        const el = $(sel);
+        if (!el) return;
+        el.outerHTML = q ? renderQuestion(q) : w ? renderWritten(w) : renderExplain(findBlock(id));
+        renderMath($(sel));
+    }
+
+    /* voice: the app records and transcribes (its speech-to-text) and posts the text back to the page */
+    const micBtn = target => state.session && (state.session.capabilities || []).includes('dictate')
+        ? `<button type="button" class="btn ghost mic ${state.live.recording === target ? 'on' : ''}" data-mic="${target}" aria-label="Answer by voice"><i class="fa-solid fa-microphone" aria-hidden="true"></i>${state.live.recording === target ? ' Stop' : ''}</button>` : '';
+    function onDictation(d) {
+        const target = String(d.target || '');
+        if (d.state === 'recording') state.live.recording = target;
+        else if (state.live.recording === target) state.live.recording = null;
+        if (d.text) {
+            const chatBox = target.startsWith('chat:');
+            const ta = $(chatBox ? `[data-chatbox="${target.slice(5)}"]` : `[data-draft="${target}"]`);
+            if (ta) {
+                ta.value = (ta.value ? ta.value.trimEnd() + ' ' : '') + d.text;
+                store.set(chatBox ? `chat.${who()}.${target.slice(5)}` : `explain.${who()}.${target}`, ta.value);
+            }
+        }
+        if (d.state === 'error' && d.message) console.warn('[notes] voice', d.message);
+        $$('[data-mic]').forEach(b => {
+            const on = state.live.recording === b.dataset.mic;
+            b.classList.toggle('on', on);
+            b.innerHTML = '<i class="fa-solid fa-microphone" aria-hidden="true"></i>' + (on ? ' Stop' : '');
+        });
     }
 
     /* margin notes for the concepts this block teaches */
@@ -673,6 +881,7 @@
         renderMath(page);
         renderMath($('#nb-toc'));
         wireAreaFigure(page);
+        if (QF.wireLive) QF.wireLive(page);
         watchSections(page);
         initDock(page);
         const annotate = () => {
@@ -788,7 +997,7 @@
             if (p.classList.contains('fig-link')) {
                 const fig = figureOf(fp.split(':')[0]);
                 hidePeek(true);   // the click pins the figure beside the text (split view / sheet)
-                if (fig && !dock.visible.has(fig)) {
+                if (fig && !partInView(fig, fp)) {
                     dock.anchor = p;  // the clicked word keeps its place on screen while the column narrows
                     dockShow(fig, { expand: true, user: true });
                 }
@@ -813,6 +1022,15 @@
     function figureOf(figId) {
         const svg = $(`#nb-page svg[data-fig="${(window.CSS && CSS.escape) ? CSS.escape(figId) : figId}"]`);
         return svg ? svg.closest('figure.figure') : null;
+    }
+    // a figure's caption as one line of plain text: KaTeX keeps a hidden MathML copy with the LaTeX source,
+    // so plain textContent would read "B\mathbf{B}B"
+    function captionText(fig) {
+        const cap = fig.querySelector('figcaption');
+        if (!cap) return 'Figure';
+        const c = cap.cloneNode(true);
+        c.querySelectorAll('.katex-mathml, annotation').forEach(n => n.remove());
+        return c.textContent.replace(/\s+/g, ' ').trim();
     }
     function figuresLinkedFrom(el) {
         const out = [];
@@ -936,17 +1154,25 @@
         peek.el = el;
         return el;
     }
+    // is the part a word names actually readable on screen? (a figure only partly in view, with the part cut off,
+    // still needs the preview). Falls back to the whole figure when the part is not found.
+    function partInView(fig, fp) {
+        const parts = [...fig.querySelectorAll(`[data-figpart="${CSS.escape(fp)}"]`)].filter(n => !n.closest('.fig-label'));
+        if (!parts.length) return dock.visible.has(fig);
+        const vh = window.innerHeight, sheet = document.body.classList.contains('dock-sheet') && dock.el && !dock.el.hidden ? dock.el.getBoundingClientRect().height : 0;
+        const top = 56, bottom = vh - sheet - 8;
+        return parts.some(n => { const r = n.getBoundingClientRect(); return r.height > 0 && r.top >= top && r.bottom <= bottom; });
+    }
     function showPeek(link) {
         const fig = figureOf(link.dataset.figpart.split(':')[0]);
-        // nothing to preview when the figure is on screen, or already open beside the text
-        if (!fig || dock.visible.has(fig) || (dock.fig === fig && dock.el && !dock.el.hidden && !dock.el.classList.contains('collapsed'))) return;
+        // nothing to preview when the named part is on screen, or the figure is already open beside the text
+        if (!fig || partInView(fig, link.dataset.figpart) || (dock.fig === fig && dock.el && !dock.el.hidden && !dock.el.classList.contains('collapsed'))) return;
         const el = ensurePeek();
         if (peek.fig !== fig) {
             const body = el.querySelector('.fp-body');
             body.innerHTML = '';
             body.appendChild(cloneFigure(fig, 'peek'));
-            const cap = fig.querySelector('figcaption');
-            el.querySelector('.fp-title').textContent = (cap ? cap.textContent : 'Figure').replace(/\s+/g, ' ').trim();
+            el.querySelector('.fp-title').textContent = captionText(fig);
             peek.fig = fig;
         }
         peek.link = link;
@@ -1029,6 +1255,8 @@
         const c = fig.cloneNode(true);
         c.querySelectorAll('.lit, .lit-path, .has-lit').forEach(n => n.classList.remove('lit', 'lit-path', 'has-lit'));
         c.querySelectorAll('.fig-area-ctl, .fig-controls').forEach(n => n.remove());
+        // live figures: the hover peek shows the drawing only; the dock keeps the sliders (wired again after it is placed)
+        c.querySelectorAll('.fig-live').forEach(n => { n.removeAttribute('data-wired'); if (suffix === 'peek') n.querySelector('.fl-panel')?.remove(); });
         const ids = {};
         c.querySelectorAll('[id]').forEach(n => { ids[n.id] = `${n.id}--${suffix}`; n.id = ids[n.id]; });
         c.querySelectorAll('*').forEach(n => Array.from(n.attributes).forEach(a => {
@@ -1045,8 +1273,8 @@
             const body = el.querySelector('.fd-body');
             body.innerHTML = '';
             body.appendChild(cloneFigure(fig));
-            const cap = fig.querySelector('figcaption');
-            el.querySelector('.fd-title').textContent = (cap ? cap.textContent : 'Figure').replace(/\s+/g, ' ').trim();
+            if (QF.wireLive) QF.wireLive(body);
+            el.querySelector('.fd-title').textContent = captionText(fig);
             dock.fig = fig;
         }
         // Shown while scrolling: only the small tab / pill, so the page never re-flows on its own. Once the reader has
@@ -1093,9 +1321,14 @@
         const figs = $$('figure.figure', page);
         if (!figs.length) return;
         const figIo = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.intersectionRatio >= 0.35) dock.visible.add(e.target); else dock.visible.delete(e.target); });
+            // "seen" = most of it on screen (70% of the figure, or 80% of the window for a figure taller than that),
+            // not a strip at the edge
+            entries.forEach(e => {
+                const seen = e.intersectionRect.height >= Math.min(e.boundingClientRect.height * 0.7, window.innerHeight * 0.8);
+                if (seen) dock.visible.add(e.target); else dock.visible.delete(e.target);
+            });
             updateDock();
-        }, { threshold: [0, 0.35, 0.7] });
+        }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
         figs.forEach(f => figIo.observe(f));
         // the reading band: the upper-middle of the screen, where the eye is while reading (above a phone's bottom sheet)
         const bandIo = new IntersectionObserver(entries => {
@@ -1139,10 +1372,37 @@
             const opt = e.target.closest('.opt');
             if (opt && !opt.disabled) {
                 store.set(`check.${who()}.${opt.dataset.q}`, +opt.dataset.i);
+                const it = state.items[opt.dataset.q];
+                if (live() && it) submitAnswer(opt.dataset.q, { selected_index: +opt.dataset.i, answer_text: it.options[+opt.dataset.i] });
                 return redrawQuestion(opt.dataset.q);
             }
             const retry = e.target.closest('[data-retry]');
             if (retry) { store.del(`check.${who()}.${retry.dataset.retry}`); return redrawQuestion(retry.dataset.retry); }
+            const g = e.target.closest('[data-grade]');
+            if (g) {
+                const ta = $(`[data-draft="${g.dataset.grade}"]`);
+                if (ta && ta.value.trim()) submitAnswer(g.dataset.grade, { answer_text: ta.value.trim() });
+                else if (ta) ta.focus();
+                return;
+            }
+            const ch = e.target.closest('[data-chat]');
+            if (ch) return chat(ch.dataset.chat, null);
+            const send = e.target.closest('[data-send]');
+            if (send) {
+                const ta = $(`[data-chatbox="${send.dataset.send}"]`);
+                if (ta && ta.value.trim()) chat(send.dataset.send, ta.value.trim());
+                return;
+            }
+            const mic = e.target.closest('[data-mic]');
+            if (mic) return tellHost({ type: 'qx-notes:dictate', target: mic.dataset.mic, action: state.live.recording === mic.dataset.mic ? 'stop' : 'start' });
+            const ans = e.target.closest('[data-show-ans]');
+            if (ans) {
+                const id = ans.dataset.showAns;
+                store.set(`ansShown.${who()}.${id}`, true);
+                const el = $(`#wq-${id}`);
+                if (el) { el.outerHTML = renderWritten(state.written[id]); renderMath($(`#wq-${id}`)); }
+                return;
+            }
             const reveal = e.target.closest('[data-reveal]');
             if (reveal) { store.set(`explainShown.${who()}.${reveal.dataset.reveal}`, true); return redrawExplain(reveal.dataset.reveal); }
             const conf = e.target.closest('[data-conf]');
@@ -1158,6 +1418,8 @@
         page.addEventListener('input', e => {
             const ta = e.target.closest('[data-draft]');
             if (ta) store.set(`explain.${who()}.${ta.dataset.draft}`, ta.value);
+            const cb = e.target.closest('[data-chatbox]');
+            if (cb) store.set(`chat.${who()}.${cb.dataset.chatbox}`, cb.value);
         });
         page.addEventListener('change', e => {
             const cb = e.target.closest('[data-tick]');
@@ -1306,6 +1568,9 @@
         state.questions = {};
         const all = [...(state.note.intro || []), ...state.note.subtopics.flatMap(s => s.blocks || [])];
         all.forEach(b => (b.questions || []).forEach(q => { state.questions[q.id] = q; }));
+        state.written = {};
+        all.forEach(b => (b.written || []).forEach(w => { state.written[w.id] = w; }));
+        buildItems();
         state.note.concepts = state.note.concepts || {};
         state.note.recap = state.note.recap || [];
         // Real answers only know their subtopic. Each subtopic is also an "idea" (sub:<id>) whose margin
@@ -1444,10 +1709,12 @@
         let d = e.data;
         if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
         if (d && d.type === 'qx-notes:session') onSession(d);
+        if (d && d.type === 'qx-notes:dictation') onDictation(d);
     }
     async function onSession(sess) {
         if (!sess || !sess.supabaseUrl || !sess.anonKey || !sess.studentId) return;
         state.session = sess;
+        loadRecords();
         try {
             state.students.live = await fetchLive(sess);
             state.studentKey = 'live';

@@ -1,0 +1,58 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="force-components-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="force-components-axis-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8" style="fill:var(--ink);stroke:none"/>
+    </marker>
+    <marker id="force-components-force-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8" style="fill:var(--fig-v);stroke:none"/>
+    </marker>
+    <marker id="force-components-horizontal-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8" style="fill:var(--green);stroke:none"/>
+    </marker>
+    <marker id="force-components-vertical-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8" style="fill:var(--fig-a);stroke:none"/>
+    </marker>
+  </defs>
+
+  <g data-figpart="force-components:x-axis">
+    <g filter="url(#force-components-rough)" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M76 250 L490 250" marker-end="url(#force-components-axis-arrow)"/>
+    </g>
+    <text x="501" y="257" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">x</text>
+  </g>
+  <g data-figpart="force-components:y-axis">
+    <g filter="url(#force-components-rough)" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M120 279 L120 59" marker-end="url(#force-components-axis-arrow)"/>
+    </g>
+    <text x="105" y="53" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">y</text>
+  </g>
+
+  <g data-figpart="force-components:horizontal-component">
+    <g filter="url(#force-components-rough)" style="fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M120 250 L319 250" marker-end="url(#force-components-horizontal-arrow)"/>
+    </g>
+    <text x="188" y="286" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">Fₓ</text>
+  </g>
+  <g data-figpart="force-components:vertical-component">
+    <g filter="url(#force-components-rough)" style="fill:none;stroke:var(--fig-a);stroke-width:3;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M319 250 L319 136" marker-end="url(#force-components-vertical-arrow)"/>
+    </g>
+    <text x="339" y="196" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">Fᵧ</text>
+  </g>
+  <g data-figpart="force-components:force-vector">
+    <g filter="url(#force-components-rough)" style="fill:none;stroke:var(--fig-v);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M120 250 L319 135" marker-end="url(#force-components-force-arrow)"/>
+    </g>
+    <text x="207" y="126" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">F = 20 N</text>
+  </g>
+  <g data-figpart="force-components:angle">
+    <g filter="url(#force-components-rough)" style="fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M162 250 A42 42 0 0 0 156.4 229"/>
+    </g>
+    <text x="173" y="239" font-family="Caveat, cursive" font-size="20" style="fill:var(--ink)">30°</text>
+  </g>
+</svg>

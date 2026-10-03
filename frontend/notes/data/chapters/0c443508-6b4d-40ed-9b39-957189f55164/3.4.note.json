@@ -1,0 +1,1199 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "0c443508-3.4",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section 3.4",
+ "chapter": {
+  "id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "number": 3,
+  "name": "Motion in a Plane",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "0df0f8e9-5561-460d-8ea8-3a870d04c514",
+  "number": "3.4",
+  "name": "Addition and subtraction of vectors — graphical method"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "triangle-law": {
+   "label": "Triangle law",
+   "block": "ga-d1",
+   "tip": "Head to tail; R joins the first tail to the last head."
+  },
+  "parallelogram-law": {
+   "label": "Parallelogram law",
+   "block": "ga-d2",
+   "tip": "Tails together; R is the diagonal; same as the triangle law."
+  },
+  "laws": {
+   "label": "Commutative and associative",
+   "block": "ga-t1",
+   "tip": "Order and grouping do not change a vector sum."
+  },
+  "subtraction": {
+   "label": "Subtraction",
+   "block": "ga-d3",
+   "tip": "A − B = A + (−B)."
+  },
+  "null-vector": {
+   "label": "Null vector",
+   "block": "zv-d1",
+   "tip": "Zero magnitude, no direction; A − A = 0."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "graphical-addition",
+   "id": "d28a1be5-a6a1-432d-944a-ebc19df3e4dc",
+   "name": "Adding and subtracting vectors by drawing",
+   "blocks": [
+    {
+     "id": "ga-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Vectors are drawn as arrows whose **lengths are proportional to their magnitudes** (a chosen scale) and whose directions are their directions. Adding them is then a matter of geometry.",
+     "concepts": [
+      "triangle-law"
+     ]
+    },
+    {
+     "id": "ga-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Triangle (head-to-tail) law",
+     "text": "To add {{phy11-03-extra-triangle-law.B|$\\mathbf{B}$}} to {{phy11-03-extra-triangle-law.A|$\\mathbf{A}$}}, place the **tail of $\\mathbf{B}$ at the head of $\\mathbf{A}$**. The sum {{phy11-03-extra-triangle-law.R|$\\mathbf{R} = \\mathbf{A} + \\mathbf{B}$}} is the arrow from the **tail of $\\mathbf{A}$ to the head of $\\mathbf{B}$**. The three arrows form a triangle.",
+     "quick": "Head to tail; $\\mathbf{R}$ = from the first tail to the last head.",
+     "concepts": [
+      "triangle-law"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-triangle-law",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-triangle-law",
+     "tool": "vector_add",
+     "params": {
+      "A": 4,
+      "alpha": 10,
+      "B": 3,
+      "beta": 70,
+      "mode": "triangle"
+     },
+     "caption": "Press Play: {{phy11-03-extra-triangle-law.B|$\\mathbf{B}$}} slides, without turning, until its tail sits on the head of {{phy11-03-extra-triangle-law.A|$\\mathbf{A}$}}; then {{phy11-03-extra-triangle-law.R|$\\mathbf{R}$}} closes the triangle.",
+     "concepts": [
+      "triangle-law"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-4",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-4",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "vectors": [
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            3,
+            0.6
+           ],
+           "label": "A",
+           "side": "l",
+           "step": 1
+          },
+          {
+           "from": [
+            -0.3,
+            1.5
+           ],
+           "to": [
+            -1.3,
+            -1.4
+           ],
+           "label": "B",
+           "side": "l",
+           "step": 2
+          }
+         ],
+         "steps": [
+          "Vector A",
+          "Vector B"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "O",
+           "at": [
+            0,
+            0
+           ],
+           "label": "O",
+           "pos": "w"
+          },
+          {
+           "id": "P",
+           "at": [
+            3,
+            0.6
+           ],
+           "label": "P",
+           "pos": "e"
+          },
+          {
+           "id": "Q",
+           "at": [
+            2.0,
+            -2.3
+           ],
+           "label": "Q",
+           "pos": "s"
+          }
+         ],
+         "vectors": [
+          {
+           "from": "O",
+           "to": "P",
+           "label": "A",
+           "side": "l",
+           "step": 1
+          },
+          {
+           "from": "P",
+           "to": "Q",
+           "label": "B",
+           "side": "r",
+           "step": 2,
+           "start": {
+            "from": [
+             0,
+             0
+            ],
+            "to": [
+             -1.0,
+             -2.9
+            ]
+           },
+           "ghost": true
+          },
+          {
+           "from": "O",
+           "to": "Q",
+           "label": "R = A + B",
+           "side": "r",
+           "color": "v",
+           "step": 3
+          }
+         ],
+         "steps": [
+          "Draw A from O to P",
+          "Slide B, without turning, until its tail is on the head of A",
+          "R = A + B: from the tail of A to the head of B"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "Q",
+           "at": [
+            0,
+            0
+           ],
+           "label": "Q",
+           "pos": "n"
+          },
+          {
+           "id": "S",
+           "at": [
+            -1.0,
+            -2.9
+           ],
+           "label": "S",
+           "pos": "sw"
+          },
+          {
+           "id": "P",
+           "at": [
+            2.0,
+            -2.3
+           ],
+           "label": "P",
+           "pos": "e"
+          }
+         ],
+         "vectors": [
+          {
+           "from": "Q",
+           "to": "S",
+           "label": "B",
+           "side": "r",
+           "step": 1
+          },
+          {
+           "from": "S",
+           "to": "P",
+           "label": "A",
+           "side": "r",
+           "step": 2,
+           "start": {
+            "from": [
+             0,
+             0
+            ],
+            "to": [
+             3.0,
+             0.6
+            ]
+           },
+           "ghost": true
+          },
+          {
+           "from": "Q",
+           "to": "P",
+           "label": "R = B + A",
+           "side": "l",
+           "color": "v",
+           "step": 3
+          }
+         ],
+         "steps": [
+          "Now start with B",
+          "Slide A until its tail is on the head of B",
+          "The same R: A + B = B + A"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "o",
+           "at": [
+            0,
+            0
+           ],
+           "label": "",
+           "pos": "ne"
+          },
+          {
+           "id": "p1",
+           "at": [
+            3.06,
+            0.64
+           ],
+           "label": "",
+           "pos": "ne"
+          },
+          {
+           "id": "p2",
+           "at": [
+            1.86,
+            -2.3
+           ],
+           "label": "",
+           "pos": "ne"
+          },
+          {
+           "id": "p3",
+           "at": [
+            0.40000000000000013,
+            -2.5599999999999996
+           ],
+           "label": "",
+           "pos": "ne"
+          }
+         ],
+         "vectors": [
+          {
+           "from": "o",
+           "to": "p1",
+           "label": "A",
+           "side": "l",
+           "step": 1
+          },
+          {
+           "from": "p1",
+           "to": "p2",
+           "label": "B",
+           "side": "r",
+           "step": 2
+          },
+          {
+           "from": "p2",
+           "to": "p3",
+           "label": "C",
+           "side": "r",
+           "step": 3
+          },
+          {
+           "from": "o",
+           "to": "p2",
+           "label": "A + B",
+           "side": "l",
+           "color": "v",
+           "at": 0.4,
+           "step": 4
+          },
+          {
+           "from": "p1",
+           "to": "p3",
+           "label": "B + C",
+           "side": "r",
+           "color": "v",
+           "at": 0.35,
+           "step": 6
+          },
+          {
+           "from": "o",
+           "to": "p3",
+           "label": "(A + B) + C",
+           "side": "r",
+           "color": "v",
+           "at": 0.6,
+           "step": 5
+          }
+         ],
+         "texts": [
+          {
+           "at": [
+            -0.55,
+            -1.2
+           ],
+           "text": "A + (B + C)",
+           "anchor": "end",
+           "color": "v",
+           "step": 7
+          }
+         ],
+         "steps": [
+          "A",
+          "B, head to tail",
+          "C, head to tail",
+          "A + B",
+          "(A + B) + C, from the tail of A to the head of C",
+          "B + C",
+          "A + (B + C) ends at the same point: the order of adding does not matter"
+         ],
+         "compact": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) {{phy11-03-fig-3-4-a.vector-1|$\\mathbf{A}$}} and {{phy11-03-fig-3-4-a.vector-2|$\\mathbf{B}$}}. (b) {{phy11-03-fig-3-4-b.vector-3|$\\mathbf{A} + \\mathbf{B}$}} head to tail. (c) {{phy11-03-fig-3-4-c.vector-3|$\\mathbf{B} + \\mathbf{A}$}} gives the same $\\mathbf{R}$. (d) Adding three vectors in either grouping gives {{phy11-03-fig-3-4-d.vector-6|the same result}}.",
+     "concepts": [
+      "laws"
+     ]
+    },
+    {
+     "id": "ga-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Parallelogram law",
+     "text": "Place {{phy11-03-extra-parallelogram-law.A|$\\mathbf{A}$}} and {{phy11-03-extra-parallelogram-law.B|$\\mathbf{B}$}} **tail to tail** at O and {{phy11-03-extra-parallelogram-law.construction|complete the parallelogram}}. The sum {{phy11-03-extra-parallelogram-law.R|$\\mathbf{R}$}} is the **diagonal from O**. It gives exactly the same $\\mathbf{R}$ as the triangle law: the two laws are equivalent.",
+     "quick": "Tails together; $\\mathbf{R}$ = diagonal of the parallelogram from the common tail.",
+     "concepts": [
+      "parallelogram-law"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-parallelogram-law",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-parallelogram-law",
+     "tool": "vector_add",
+     "params": {
+      "A": 4,
+      "alpha": 0,
+      "B": 3,
+      "beta": 60,
+      "mode": "parallelogram"
+     },
+     "caption": "Tails together at O: {{phy11-03-extra-parallelogram-law.R|$\\mathbf{R}$}} is the diagonal of {{phy11-03-extra-parallelogram-law.construction|the parallelogram}}, the same vector the triangle law gives (the upper half of the parallelogram *is* the triangle).",
+     "concepts": [
+      "parallelogram-law"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-6",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-6",
+     "tool": "panels",
+     "params": {
+      "columns": 3,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "O",
+           "at": [
+            0,
+            0
+           ],
+           "label": "O",
+           "pos": "w"
+          },
+          {
+           "id": "P",
+           "at": [
+            3.2,
+            0
+           ],
+           "label": "P",
+           "pos": "e"
+          },
+          {
+           "id": "Q",
+           "at": [
+            1.6,
+            2.2
+           ],
+           "label": "Q",
+           "pos": "n"
+          }
+         ],
+         "vectors": [
+          {
+           "from": "O",
+           "to": "P",
+           "label": "A",
+           "side": "r",
+           "step": 1
+          },
+          {
+           "from": "O",
+           "to": "Q",
+           "label": "B",
+           "side": "l",
+           "step": 2
+          }
+         ],
+         "steps": [
+          "A from O",
+          "B from the same point O"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "O",
+           "at": [
+            0,
+            0
+           ],
+           "label": "O",
+           "pos": "w"
+          },
+          {
+           "id": "P",
+           "at": [
+            3.2,
+            0
+           ],
+           "label": "P",
+           "pos": "e"
+          },
+          {
+           "id": "Q",
+           "at": [
+            1.6,
+            2.2
+           ],
+           "label": "Q",
+           "pos": "n"
+          },
+          {
+           "id": "S",
+           "at": [
+            4.8,
+            2.2
+           ],
+           "label": "S",
+           "pos": "e",
+           "step": 3
+          }
+         ],
+         "vectors": [
+          {
+           "from": "O",
+           "to": "P",
+           "label": "A",
+           "side": "r",
+           "step": 1
+          },
+          {
+           "from": "O",
+           "to": "Q",
+           "label": "B",
+           "side": "l",
+           "step": 2
+          },
+          {
+           "from": "O",
+           "to": "S",
+           "label": "R",
+           "side": "l",
+           "color": "v",
+           "step": 4
+          }
+         ],
+         "lines": [
+          {
+           "from": "Q",
+           "to": "S",
+           "step": 3
+          },
+          {
+           "from": "P",
+           "to": "S",
+           "step": 3
+          }
+         ],
+         "steps": [
+          "A from O",
+          "B from O",
+          "Complete the parallelogram: QS parallel to A, PS parallel to B",
+          "R = A + B is the diagonal from O"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "O",
+           "at": [
+            0,
+            0
+           ],
+           "label": "O",
+           "pos": "w"
+          },
+          {
+           "id": "P",
+           "at": [
+            3.2,
+            0
+           ],
+           "label": "P",
+           "pos": "e"
+          },
+          {
+           "id": "Q",
+           "at": [
+            1.6,
+            2.2
+           ],
+           "label": "Q",
+           "pos": "n",
+           "step": 1
+          },
+          {
+           "id": "S",
+           "at": [
+            4.8,
+            2.2
+           ],
+           "label": "S",
+           "pos": "e"
+          }
+         ],
+         "vectors": [
+          {
+           "from": "O",
+           "to": "P",
+           "label": "A",
+           "side": "r",
+           "step": 1
+          },
+          {
+           "from": "P",
+           "to": "S",
+           "label": "B",
+           "side": "r",
+           "step": 2,
+           "start": {
+            "from": "O",
+            "to": "Q"
+           }
+          },
+          {
+           "from": "O",
+           "to": "S",
+           "label": "R",
+           "side": "l",
+           "color": "v",
+           "step": 3
+          }
+         ],
+         "lines": [
+          {
+           "from": "O",
+           "to": "Q",
+           "step": 1
+          },
+          {
+           "from": "Q",
+           "to": "S",
+           "step": 1
+          }
+         ],
+         "steps": [
+          "The parallelogram of (b)",
+          "B slides from OQ to PS: it is the same vector",
+          "R closes the triangle OPS: the triangle law gives the same R"
+         ],
+         "compact": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) Tails brought to a common origin O. (b) The parallelogram OQSP and its diagonal {{phy11-03-fig-3-6-b.vector-3|$\\mathbf{R}$}}. (c) The triangle law gives {{phy11-03-fig-3-6-c.vector-3|the same $\\mathbf{R}$}}.",
+     "concepts": [
+      "parallelogram-law"
+     ]
+    },
+    {
+     "id": "ga-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Law",
+      "Statement",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Commutative",
+       "$\\mathbf{A} + \\mathbf{B} = \\mathbf{B} + \\mathbf{A}$",
+       "the order of adding does not matter: {{phy11-03-fig-3-4-b.vector-3|Fig. 3.4(b)}} and {{phy11-03-fig-3-4-c.vector-3|(c)}} give the same $\\mathbf{R}$"
+      ],
+      [
+       "Associative",
+       "$(\\mathbf{A} + \\mathbf{B}) + \\mathbf{C} = \\mathbf{A} + (\\mathbf{B} + \\mathbf{C})$",
+       "the grouping does not matter: {{phy11-03-fig-3-4-d.vector-6|Fig. 3.4(d)}}"
+      ]
+     ],
+     "title": "Two laws of vector addition (Eqs. 3.1, 3.2)",
+     "quick": "$\\mathbf{A} + \\mathbf{B} = \\mathbf{B} + \\mathbf{A}$; $(\\mathbf{A}+\\mathbf{B})+\\mathbf{C} = \\mathbf{A}+(\\mathbf{B}+\\mathbf{C})$.",
+     "concepts": [
+      "laws"
+     ]
+    },
+    {
+     "id": "ga-d3",
+     "type": "definition",
+     "level": "core",
+     "term": "Subtraction",
+     "text": "Subtracting $\\mathbf{B}$ means **adding its negative**: $\\mathbf{A} - \\mathbf{B} = \\mathbf{A} + (-\\mathbf{B})$. Reverse {{phy11-03-extra-subtraction.B|$\\mathbf{B}$}}, then add it head to tail to {{phy11-03-extra-subtraction.A|$\\mathbf{A}$}}; {{phy11-03-extra-subtraction.R|the arrow that closes the triangle}} is $\\mathbf{A} - \\mathbf{B}$.",
+     "latex": "\\mathbf{A} - \\mathbf{B} = \\mathbf{A} + (-\\mathbf{B})",
+     "quick": "$\\mathbf{A} - \\mathbf{B} = \\mathbf{A} + (-\\mathbf{B})$: reverse $\\mathbf{B}$, then add.",
+     "concepts": [
+      "subtraction"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-subtraction",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-subtraction",
+     "tool": "vector_add",
+     "params": {
+      "A": 4,
+      "alpha": 0,
+      "B": 3,
+      "beta": 60,
+      "mode": "subtract"
+     },
+     "caption": "Press Play: {{phy11-03-extra-subtraction.B|$\\mathbf{B}$}} turns right round into $-\\mathbf{B}$, slides to the head of {{phy11-03-extra-subtraction.A|$\\mathbf{A}$}}, and {{phy11-03-extra-subtraction.R|$\\mathbf{R} = \\mathbf{A} - \\mathbf{B}$}} closes the triangle.",
+     "concepts": [
+      "subtraction"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-5",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-5",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "vectors": [
+          {
+           "from": [
+            -1,
+            -0.6
+           ],
+           "to": [
+            3,
+            0.3
+           ],
+           "label": "A",
+           "side": "l",
+           "step": 1
+          },
+          {
+           "from": [
+            7.0,
+            3.4
+           ],
+           "to": [
+            4.2,
+            0.2
+           ],
+           "label": "B",
+           "side": "r",
+           "step": 2
+          },
+          {
+           "from": [
+            5.4,
+            0
+           ],
+           "to": [
+            8.2,
+            3.2
+           ],
+           "label": "−B",
+           "side": "r",
+           "step": 3,
+           "start": {
+            "from": [
+             7.0,
+             3.4
+            ],
+            "to": [
+             4.2,
+             0.2
+            ]
+           },
+           "turn": "mid"
+          }
+         ],
+         "steps": [
+          "Vector A",
+          "Vector B",
+          "Turn B right round: same length, opposite direction, −B"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "o",
+           "at": [
+            0,
+            0
+           ],
+           "label": "",
+           "pos": "ne"
+          },
+          {
+           "id": "p",
+           "at": [
+            4,
+            0.9
+           ],
+           "label": "",
+           "pos": "ne"
+          },
+          {
+           "id": "t1",
+           "at": [
+            6.8,
+            4.1
+           ],
+           "label": "",
+           "pos": "ne"
+          },
+          {
+           "id": "t2",
+           "at": [
+            1.2,
+            -2.3
+           ],
+           "label": "",
+           "pos": "ne"
+          }
+         ],
+         "vectors": [
+          {
+           "from": "o",
+           "to": "p",
+           "label": "A",
+           "side": "l",
+           "step": 1
+          },
+          {
+           "from": "p",
+           "to": "t2",
+           "label": "B",
+           "side": "l",
+           "step": 2
+          },
+          {
+           "from": "p",
+           "to": "t1",
+           "label": "−B",
+           "side": "r",
+           "step": 3,
+           "start": {
+            "from": "p",
+            "to": "t2"
+           },
+           "turn": "tail"
+          },
+          {
+           "from": "o",
+           "to": "t1",
+           "label": "R_2 = A − B",
+           "side": "l",
+           "color": "v",
+           "step": 4
+          },
+          {
+           "from": "o",
+           "to": "t2",
+           "label": "R_1 = A + B",
+           "side": "r",
+           "color": "v",
+           "step": 5
+          }
+         ],
+         "steps": [
+          "Vector A",
+          "B with its tail on the head of A",
+          "Turn it round its tail: −B",
+          "R₂ = A + (−B) = A − B",
+          "For comparison, R₁ = A + B"
+         ],
+         "compact": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) {{phy11-03-fig-3-5-a.vector-1|$\\mathbf{A}$}}, {{phy11-03-fig-3-5-a.vector-2|$\\mathbf{B}$}} and {{phy11-03-fig-3-5-a.vector-3|$-\\mathbf{B}$}}. (b) {{phy11-03-fig-3-5-b.vector-4|$\\mathbf{R_2} = \\mathbf{A} - \\mathbf{B}$}}, with {{phy11-03-fig-3-5-b.vector-5|$\\mathbf{R_1} = \\mathbf{A} + \\mathbf{B}$}} shown for comparison: in a parallelogram the two diagonals are the sum and the difference.",
+     "concepts": [
+      "subtraction"
+     ]
+    },
+    {
+     "id": "ga-tip1",
+     "type": "tip",
+     "level": "more",
+     "text": "In the parallelogram of $\\mathbf{A}$ and $\\mathbf{B}$, **one diagonal is** {{phy11-03-fig-3-5-b.vector-5|$\\mathbf{A} + \\mathbf{B}$}} **and the other is** {{phy11-03-fig-3-5-b.vector-4|$\\mathbf{A} - \\mathbf{B}$}} (from the head of $\\mathbf{B}$ to the head of $\\mathbf{A}$)."
+    },
+    {
+     "id": "ga-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The angle between two vectors is measured with them **tail to tail**. If they are drawn head to tail, first slide one so the tails meet; otherwise you get $180^\\circ - \\theta$ instead of $\\theta$.",
+     "quick": "Measure the angle between vectors with the tails together.",
+     "concepts": [
+      "triangle-law"
+     ]
+    },
+    {
+     "id": "ga-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.1** Rain falls vertically at 35 m s$^{-1}$. A wind starts blowing from east to west at 12 m s$^{-1}$. In which direction should a boy at a bus stop hold his umbrella?",
+     "steps": [
+      "The drops now have two velocities at once: {{phy11-03-fig-3-7.vector-2|$\\mathbf{v_r}$}} (down, 35 m/s) and {{phy11-03-fig-3-7.vector-1|$\\mathbf{v_w}$}} (westward, 12 m/s). Their resultant is {{phy11-03-fig-3-7.vector-3|$\\mathbf{R} = \\mathbf{v_r} + \\mathbf{v_w}$}}.",
+      "They are perpendicular, so $R = \\sqrt{35^2 + 12^2} = 37$ m s$^{-1}$.",
+      "Angle with the vertical: $\\tan\\theta = \\dfrac{v_w}{v_r} = \\dfrac{12}{35} = 0.343$, so $\\theta \\approx 19^\\circ$.",
+      "The rain arrives slanting towards the west, so the umbrella should be tilted about $19^\\circ$ from the vertical **towards the east** (into the oncoming rain)."
+     ],
+     "concepts": [
+      "triangle-law"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-7",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-7",
+     "tool": "vector_diagram",
+     "params": {
+      "points": [
+       {
+        "id": "o",
+        "at": [
+         0,
+         0
+        ],
+        "label": "",
+        "pos": "ne"
+       }
+      ],
+      "vectors": [
+       {
+        "from": "o",
+        "to": [
+         -1.2,
+         0
+        ],
+        "label": "v_w",
+        "side": "r",
+        "step": 2
+       },
+       {
+        "from": "o",
+        "to": [
+         0,
+         -3.5
+        ],
+        "label": "v_r",
+        "side": "l",
+        "step": 1
+       },
+       {
+        "from": "o",
+        "to": [
+         -1.2,
+         -3.5
+        ],
+        "label": "R",
+        "side": "r",
+        "color": "v",
+        "step": 3
+       }
+      ],
+      "arcs": [
+       {
+        "at": "o",
+        "from": -109,
+        "to": -90,
+        "r": 30,
+        "label": "θ",
+        "step": 3
+       }
+      ],
+      "compass": {
+       "at": [
+        2.6,
+        -1.4
+       ],
+       "len": 0.8
+      },
+      "steps": [
+       "Rain falls straight down: v_r = 35 m/s",
+       "Wind blows from east to west: v_w = 12 m/s",
+       "Resultant R, θ = tan⁻¹(12/35) ≈ 19° from the vertical"
+      ]
+     },
+     "caption": "Rain ({{phy11-03-fig-3-7.vector-2|$\\mathbf{v_r}$}}) and wind ({{phy11-03-fig-3-7.vector-1|$\\mathbf{v_w}$}}) add to {{phy11-03-fig-3-7.vector-3|$\\mathbf{R}$}}, at $\\theta \\approx 19^\\circ$ to the vertical.",
+     "concepts": [
+      "triangle-law"
+     ]
+    },
+    {
+     "id": "ga-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ga-chk-q1",
+       "q": "In the head-to-tail method, the resultant goes from:",
+       "options": [
+        "the tail of the first vector to the head of the last",
+        "the head of the first vector to the tail of the last",
+        "the head of the last vector to the tail of the first",
+        "the midpoint of the first to the midpoint of the last"
+       ],
+       "answer": 0,
+       "why": "Place the vectors head to tail; R joins the first tail to the last head."
+      },
+      {
+       "id": "ga-chk-q2",
+       "q": "In the parallelogram formed by $\\mathbf{A}$ and $\\mathbf{B}$ drawn from a common point, the two diagonals represent:",
+       "options": [
+        "$\\mathbf{A} + \\mathbf{B}$ only",
+        "$\\mathbf{A}$ and $\\mathbf{B}$",
+        "$2\\mathbf{A}$ and $2\\mathbf{B}$",
+        "$\\mathbf{A} + \\mathbf{B}$ and $\\mathbf{A} - \\mathbf{B}$"
+       ],
+       "answer": 3,
+       "why": "One diagonal is the sum, the other the difference."
+      },
+      {
+       "id": "ga-chk-q3",
+       "q": "$\\mathbf{A} - \\mathbf{B}$ is the same as:",
+       "options": [
+        "$\\mathbf{B} - \\mathbf{A}$",
+        "$-\\mathbf{A} + \\mathbf{B}$",
+        "$\\mathbf{A} + (-\\mathbf{B})$",
+        "$-(\\mathbf{A} + \\mathbf{B})$"
+       ],
+       "answer": 2,
+       "why": "Subtracting a vector means adding its negative."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain, with a sketch in words, why the triangle law and the parallelogram law give the same resultant.",
+      "key_points": [
+       "In the parallelogram, the side opposite to B is parallel and equal to B",
+       "So it is the same free vector as B, placed with its tail at the head of A",
+       "The diagonal from O therefore joins the tail of A to the head of that copy of B",
+       "That is exactly the triangle-law resultant: the two laws are equivalent"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "null-vector",
+   "id": "cf7c8195-1430-4c3c-8420-498fc0a0ed85",
+   "name": "The null (zero) vector",
+   "blocks": [
+    {
+     "id": "zv-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Null (zero) vector",
+     "text": "A vector of **zero magnitude**, written $\\mathbf{0}$. Since its magnitude is zero, **no direction** can be given to it. It appears when equal and opposite vectors are added: $\\mathbf{A} + (-\\mathbf{A}) = \\mathbf{0}$.",
+     "latex": "\\mathbf{A} - \\mathbf{A} = \\mathbf{0},\\quad |\\mathbf{0}| = 0",
+     "quick": "$\\mathbf{0}$: zero magnitude, no definite direction; $\\mathbf{A} - \\mathbf{A} = \\mathbf{0}$.",
+     "concepts": [
+      "null-vector"
+     ]
+    },
+    {
+     "id": "zv-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Property",
+      "In words"
+     ],
+     "rows": [
+      [
+       "$\\mathbf{A} + \\mathbf{0} = \\mathbf{A}$",
+       "adding the null vector changes nothing"
+      ],
+      [
+       "$\\lambda\\,\\mathbf{0} = \\mathbf{0}$",
+       "any multiple of the null vector is still null"
+      ],
+      [
+       "$0\\,\\mathbf{A} = \\mathbf{0}$",
+       "any vector times the number zero is the null vector"
+      ]
+     ],
+     "title": "Properties of the null vector (Eq. 3.4)",
+     "quick": "$\\mathbf{A} + \\mathbf{0} = \\mathbf{A}$, $\\lambda\\mathbf{0} = \\mathbf{0}$, $0\\mathbf{A} = \\mathbf{0}$.",
+     "concepts": [
+      "null-vector"
+     ]
+    },
+    {
+     "id": "zv-p1",
+     "type": "para",
+     "level": "core",
+     "text": "**Physical meaning.** An object goes from P to P′ and comes back to P. Its start and end coincide, so its **displacement is the null vector**, even though it travelled a distance. In the same way, forces that balance each other add up to $\\mathbf{0}$.",
+     "concepts": [
+      "null-vector"
+     ]
+    },
+    {
+     "id": "zv-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Write the null vector in bold, $\\mathbf{0}$, in vector equations: $\\mathbf{A} + (-\\mathbf{A}) = \\mathbf{0}$, not the number 0. A vector can never equal a scalar.",
+     "quick": "A vector sum is $\\mathbf{0}$ (the null vector), not the number 0.",
+     "concepts": [
+      "null-vector"
+     ]
+    },
+    {
+     "id": "zv-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "zv-chk-q1",
+       "q": "The resultant of two vectors of equal magnitude pointing in opposite directions is:",
+       "options": [
+        "twice either vector",
+        "the null vector",
+        "perpendicular to both",
+        "undefined"
+       ],
+       "answer": 1,
+       "why": "Equal and opposite vectors cancel: A + (−A) = 0."
+      },
+      {
+       "id": "zv-chk-q2",
+       "q": "A person walks 3 km east, then 3 km west. The displacement is:",
+       "options": [
+        "6 km east",
+        "zero (the null vector)",
+        "6 km",
+        "3 km west"
+       ],
+       "answer": 1,
+       "why": "Back at the start: the displacement is the null vector."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Triangle law: head to tail; the resultant joins the first tail to the last head.",
+  "Parallelogram law: tails together; the resultant is the diagonal. Both laws agree.",
+  "Addition is commutative and associative.",
+  "$\\mathbf{A} - \\mathbf{B} = \\mathbf{A} + (-\\mathbf{B})$; the parallelogram's other diagonal.",
+  "Null vector: zero magnitude, no direction; $\\mathbf{A} + \\mathbf{0} = \\mathbf{A}$.",
+  "Measure the angle between two vectors with their tails together."
+ ]
+}

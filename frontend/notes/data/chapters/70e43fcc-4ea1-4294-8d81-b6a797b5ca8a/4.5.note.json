@@ -2,560 +2,533 @@
  "schema": "qx-notes/v1",
  "id": "70e43fcc-4.5",
  "status": "draft",
- "generated_on": "2026-09-29",
- "reading_level": "class10-75",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
  "language": "en",
- "source": "NCERT Physics Class 11, Chapter 4 (Laws Of Motion), Section 4.5",
+ "source": "NCERT Physics Class 11, Chapter 4 (Laws of Motion), Section 4.5",
  "chapter": {
   "id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
   "number": 4,
-  "name": "Laws Of Motion",
+  "name": "Laws of Motion",
   "subject": "Physics",
   "class": 11
  },
  "topic": {
-  "id": null,
+  "id": "08a5f9cc-9b38-47c9-afe7-a6b0d01fe7b1",
   "number": "4.5",
-  "name": "Newton’s second law of motion",
-  "unmapped": true
+  "name": "Newton’s second law of motion"
  },
  "author": {
   "kind": "llm",
-  "model": "muse-spark-1.3-contributor",
-  "mode": "realtime",
-  "spec": "v1.1",
-  "settings": {
-   "reasoning_effort": "low",
-   "temperature": 0.4
-  }
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
  },
  "concepts": {
-  "momentum-meaning": {
-   "label": "Momentum as product of mass and velocity",
-   "block": "momentum-def",
-   "tip": "If force effect is asked, write p = mv, not just m or v."
+  "momentum": {
+   "label": "Momentum",
+   "block": "mo-d1",
+   "tip": "p = m v, a vector along v."
   },
-  "momentum-vector-direction": {
-   "label": "Momentum is a vector; direction change needs force",
-   "block": "momentum-para-2",
-   "tip": "Even at constant speed, turning means momentum changes."
+  "momentum-evidence": {
+   "label": "Why momentum",
+   "block": "mo-t1",
+   "tip": "Mass, speed and time of change all matter."
   },
-  "momentum-depends-mass-speed": {
-   "label": "Greater m or v needs greater force to stop in same time",
-   "block": "momentum-para-1",
-   "tip": "Truck vs car at same speed: truck has larger p, harder to stop."
+  "momentum-direction": {
+   "label": "Direction counts",
+   "block": "mo-tr1",
+   "tip": "A change in direction is a change in momentum."
   },
-  "newton-s-second-law-of-motion-statement": {
-   "label": "Rate of change of momentum ∝ applied force",
-   "block": "n2-def",
-   "tip": "Write full statement: rate ∝ F and along direction of F."
+  "second-law": {
+   "label": "Second law",
+   "block": "sl-der",
+   "tip": "F = dp/dt = m a (fixed mass)."
   },
-  "newton-s-second-law-of-motion-formula": {
-   "label": "F = dp/dt = ma for constant mass",
-   "block": "n2-formula",
-   "tip": "For fixed m, replace dp/dt by m*a; don't use F=ma if m varies."
+  "newton": {
+   "label": "Newton",
+   "block": "sl-d2",
+   "tip": "1 N = 1 kg m s⁻²."
   },
-  "newton-s-second-law-of-motion-unit": {
-   "label": "SI unit newton defined from F = ma",
-   "block": "n2-unit-para",
-   "tip": "1 N = 1 kg·m/s² — the force for 1 kg to get 1 m/s²."
+  "second-law-points": {
+   "label": "Points about the second law",
+   "block": "sl-l1",
+   "tip": "Vector; external force; local."
   },
-  "features-of-newton-s-second-law-vector": {
-   "label": "Second law is a vector law with 3 component equations",
-   "block": "feat-para-1",
-   "tip": "Force changes only velocity component along itself."
+  "net-force": {
+   "label": "Net force",
+   "block": "sl-tr1",
+   "tip": "F is the net external force; ma is not a force."
   },
-  "features-of-newton-s-second-law-local": {
-   "label": "Force here-and-now gives acceleration here-and-now",
-   "block": "feat-para-2",
-   "tip": "Body has no memory of past force; check present F only."
+  "impulse": {
+   "label": "Impulse",
+   "block": "im-d1",
+   "tip": "F Δt = Δp; unit N s."
   },
-  "features-of-newton-s-second-law-system": {
-   "label": "F is net external force; internal forces excluded",
-   "block": "feat-def-system",
-   "tip": "In F = ma, use net external F and a of centre of mass."
-  },
-  "impulse-meaning": {
-   "label": "Impulse = Force × time = change in momentum",
-   "block": "imp-def",
-   "tip": "When F and t are unknown separately, find F×t = Δp."
-  },
-  "impulse-large-short-force": {
-   "label": "Impulsive force is large force for short time",
-   "block": "imp-para-1",
-   "tip": "Hit, bounce, bat-ball: same physics, just short Δt."
-  },
-  "impulse-direction": {
-   "label": "Impulse direction follows change in momentum vector",
-   "block": "imp-example-bat",
-   "tip": "Take one direction positive; opposite velocity is negative."
+  "impulse-area": {
+   "label": "Impulse as area",
+   "block": "im-p2",
+   "tip": "Area under the F–t graph."
   }
  },
- "intro": [
-  {
-   "id": "intro-hook",
-   "type": "para",
-   "level": "core",
-   "text": "See, Class 9 taught you that a push or pull changes motion. But how much force gives how much change? Think of an auto-rickshaw at a signal picking up speed, and a loaded truck doing the same. Same speed in same time needs very different effort, no? This topic gives you the exact rule — ==rate of change of momentum equals applied force==."
-  }
- ],
+ "intro": [],
  "subtopics": [
   {
    "key": "momentum",
-   "id": "new:4.5:momentum",
+   "id": "1aa939e0-c33f-46bc-b756-740baa655c6f",
    "name": "Momentum",
    "blocks": [
     {
-     "id": "momentum-para-1",
+     "id": "mo-p1",
      "type": "para",
      "level": "core",
+     "text": "The first law covers the case of **zero** net force. The second law handles the general case: how a net force changes motion. The key quantity turns out to be **momentum**.",
      "concepts": [
-      "momentum-depends-mass-speed"
-     ],
-     "quick": "More mass or more speed means more momentum, more force to stop.",
-     "text": "See, **momentum** is just a smart way to club mass and speed together. Push a small car and a loaded truck to the same speed in the same time — which needs more force? The truck, of course. Now here's the catch: even for the same mass, a fast cricket ball hurts far more than a slow throw. So what really matters? __Both mass and velocity together__."
+      "momentum"
+     ]
     },
     {
-     "id": "momentum-def",
+     "id": "mo-d1",
      "type": "definition",
      "level": "core",
-     "concepts": [
-      "momentum-meaning"
-     ],
-     "quick": "Momentum p = mv, vector in direction of velocity.",
      "term": "Momentum",
-     "text": "The **momentum** of a body is defined as the product of its mass $m$ and velocity $\\mathbf{v}$.",
+     "text": "The product of a body's mass and velocity: $\\mathbf{p} = m\\mathbf{v}$. It is a **vector**, in the direction of the velocity; SI unit kg m s$^{-1}$ (= N s).",
      "latex": "\\mathbf{p} = m\\mathbf{v}",
-     "own_words": "See, p tells you how much motion is packed in — heavy and fast means big p."
-    },
-    {
-     "id": "momentum-para-2",
-     "type": "para",
-     "level": "core",
+     "quick": "$\\mathbf{p} = m\\mathbf{v}$; vector along $\\mathbf{v}$; unit kg m s$^{-1}$.",
      "concepts": [
-      "momentum-vector-direction"
-     ],
-     "quick": "Change in direction alone is change in momentum.",
-     "text": "Think of a stone tied to a string and whirled in a horizontal circle at uniform speed. Speed is constant, so is momentum constant? No! The {{mom-vec.p1|arrow of momentum}} keeps turning, and the {{mom-vec.p2|changed arrow after a turn}} points elsewhere. So ==even direction change is momentum change==, and __your hand must pull continuously through the string to cause it__. Faster spin or smaller circle? You feel more pull."
-    },
-    {
-     "id": "mom-vec",
-     "type": "figure",
-     "level": "core",
-     "tool": "vectors",
-     "fig_id": "mom-vec",
-     "params": {
-      "vectors": [
-       {
-        "label": "$p_1$",
-        "magnitude": 4,
-        "angle": 20,
-        "color": "v",
-        "from": "origin"
-       },
-       {
-        "label": "$p_2$",
-        "magnitude": 4,
-        "angle": 80,
-        "color": "a",
-        "from": "origin"
-       }
-      ],
-      "show_angles": true,
-      "unit": "kg m/s"
-     },
-     "caption": "Same magnitude of momentum $p = mv$, different directions $p_1$ and $p_2$. Turning needs a force."
-    },
-    {
-     "id": "momentum-trap-1",
-     "type": "trap",
-     "level": "more",
-     "concepts": [
-      "momentum-vector-direction"
-     ],
-     "quick": "Speed same but direction changed? Momentum changed.",
-     "text": "Many students write momentum as $p = mv$ with only speed. In uniform circular motion speed is constant but velocity direction changes, so momentum vector changes. Always put arrow and direction; zero change in magnitude $\\neq$ zero change in momentum."
-    },
-    {
-     "id": "momentum-hook-1",
-     "type": "hook",
-     "level": "more",
-     "text": "Remember MV — Mota-Veg: Mota (mass) times Veg (velocity) = momentum. Heavy truck + fast bullet both mean big MV, big trouble to stop."
-    },
-    {
-     "id": "momentum-topper-1",
-     "type": "topper",
-     "level": "more",
-     "prompt": "Why is momentum, and not mass or velocity alone, the relevant variable of motion?",
-     "average": "Because momentum is mass times velocity and heavier things are harder to move.",
-     "topper": "Because the effect of force on motion depends jointly on mass and velocity. A heavy truck needs greater force than a light car to reach the same speed in the same time, and for the same mass a greater speed needs greater opposing force to stop in the same time. Hence the product $\\mathbf{p} = m\\mathbf{v}$ determines the force needed for a given change in motion in a given time.",
-     "why": "Gives both textbook observations (mass effect + speed effect) and links to force and time, with exact formula."
-    },
-    {
-     "id": "momentum-check",
-     "type": "check",
-     "level": "more",
-     "concepts": [
-      "momentum-meaning",
-      "momentum-vector-direction"
-     ],
-     "questions": [
-      {
-       "id": "mom-q1",
-       "q": "A light car and a loaded truck move with the same velocity. Which has greater momentum?",
-       "options": [
-        "Car, because it is lighter",
-        "Truck, because $p = mv$ and m is larger",
-        "Both equal, velocity is same",
-        "Depends on driver"
-       ],
-       "answer": 1,
-       "why": "p = mv; same v, larger m gives larger p, so larger force needed to stop."
-      },
-      {
-       "id": "mom-q2",
-       "q": "A stone whirled in a horizontal circle at uniform speed has constant:",
-       "options": [
-        "Velocity and momentum both",
-        "Speed but not velocity or momentum",
-        "Momentum but not velocity",
-        "Neither speed nor momentum"
-       ],
-       "answer": 1,
-       "why": "Speed (magnitude) is fixed, but direction changes, so velocity and momentum vectors change."
-      }
+      "momentum"
      ]
-    }
-   ]
-  },
-  {
-   "key": "newton-s-second-law-of-motion",
-   "id": "new:4.5:newton-s-second-law-of-motion",
-   "name": "Newton's second law of motion",
-   "blocks": [
-    {
-     "id": "n2-para-1",
-     "type": "para",
-     "level": "core",
-     "concepts": [
-      "newton-s-second-law-of-motion-statement"
-     ],
-     "quick": "Bigger momentum change in same time needs bigger force.",
-     "text": "See, the first law told you what happens when net force is zero. But what if you actually press the accelerator on the Metro? **Velocity changes**, and momentum $\\mathbf{p} = m\\mathbf{v}$ changes. Newton said: look at ==how fast momentum changes==. __Bigger change in same time means bigger force__. And in which direction does momentum change? In the direction of the force itself."
     },
     {
-     "id": "n2-def",
-     "type": "definition",
+     "id": "mo-t1",
+     "type": "table",
      "level": "core",
-     "concepts": [
-      "newton-s-second-law-of-motion-statement"
+     "columns": [
+      "Everyday observation",
+      "What it shows"
      ],
-     "quick": "Rate of change of momentum $\\propto$ force, along force.",
-     "term": "Newton's second law of motion",
-     "text": "The **rate of change of momentum** of a body is directly proportional to the applied **net external force** and takes place in the direction in which the force acts.",
-     "latex": "\\mathbf{F} \\propto \\dfrac{d\\mathbf{p}}{dt}",
-     "own_words": "See, force decides how quickly the momentum arrow grows or turns."
-    },
-    {
-     "id": "n2-para-2",
-     "type": "para",
-     "level": "core",
-     "concepts": [
-      "newton-s-second-law-of-motion-formula"
-     ],
-     "text": "Now here's the neat part. Write change as $\\Delta \\mathbf{p}$ in time $\\Delta t$. Average rate is $\\Delta \\mathbf{p}/\\Delta t$. Bring $\\Delta t$ closer and closer to zero — what do you get? The instantaneous **rate of change**, written gently as $d\\mathbf{p}/dt$. Don't worry, you will not need calculus sums; just remember it means ==change per second at that instant==. For fixed mass, $\\mathbf{p} = m\\mathbf{v}$, so this becomes __mass times acceleration__."
-    },
-    {
-     "id": "n2-formula",
-     "type": "formula",
-     "level": "core",
-     "concepts": [
-      "newton-s-second-law-of-motion-formula"
-     ],
-     "quick": "$F = dp/dt = ma$ for constant mass; $1 N = 1 kg \\text{m/s}^2$.",
-     "name": "Second law for constant mass",
-     "latex": "\\mathbf{F} = \\dfrac{d\\mathbf{p}}{dt} = m\\mathbf{a}",
-     "where": [
+     "rows": [
       [
-       "$\\mathbf{F}$",
-       "net external force (N)"
+       "Pushing a loaded truck to a given speed needs far more force than pushing a small car to it in the same time",
+       "**mass** matters"
       ],
       [
-       "$m$",
-       "mass (kg)"
+       "A heavy falling stone is harder to catch than a light one",
+       "**mass** matters"
       ],
       [
-       "$\\mathbf{a}$",
-       "acceleration ($\\text{m/s}^2$)"
+       "A fast bullet pierces tissue; the same bullet slowly does little harm",
+       "**speed** matters"
+      ],
+      [
+       "A cricketer draws his hands back while catching",
+       "the **time** over which momentum changes matters"
+      ],
+      [
+       "The same force for the same time gives a heavy and a light body the **same momentum** (the light one goes faster)",
+       "force × time fixes the change in **momentum**"
+      ],
+      [
+       "Whirling a stone on a string at constant speed still needs a force",
+       "changing the **direction** of momentum needs force too"
       ]
      ],
-     "note": "Constant k is chosen as 1 to define the unit of force. In SI, $1\\,\\text{N} = 1\\,\\text{kg m s}^{-2}$."
-    },
-    {
-     "id": "n2-unit-para",
-     "type": "para",
-     "level": "core",
+     "title": "Why momentum is the right quantity (the book's observations)",
+     "quick": "Mass, speed and the time of change all matter: the effect of a force is a rate of change of momentum.",
      "concepts": [
-      "newton-s-second-law-of-motion-unit"
-     ],
-     "text": "See, till now we never defined what 1 newton is. We use $\\mathbf{F} = m\\mathbf{a}$ itself to define it. One **newton** is that force which gives a 1 kg mass an acceleration of $1\\,\\text{m s}^{-2}$. Simple, no? So $1\\,\\text{N} = 1\\,\\text{kg m s}^{-2}$."
-    },
-    {
-     "id": "n2-example-bullet",
-     "type": "example",
-     "level": "more",
-     "concepts": [
-      "newton-s-second-law-of-motion-formula"
-     ],
-     "problem": "A bullet of mass $0.04\\,\\text{kg}$ moving at $90\\,\\text{m s}^{-1}$ enters a wooden block and stops after $0.60\\,\\text{m}$. Find average resistive force.",
-     "steps": [
-      "See, use $v^2 - u^2 = 2as$ with $v=0$, $u=90\\,\\text{m s}^{-1}$, $s=0.6\\,\\text{m}$.",
-      "Retardation $a = (0 - 90^2)/(2 \\times 0.6) = -6750\\,\\text{m s}^{-2}$; magnitude $6750\\,\\text{m s}^{-2}$.",
-      "By second law, $F = ma = 0.04 \\times 6750 = 270\\,\\text{N}$ opposite to motion.",
-      "Actual force may vary inside wood; this is average resistive force."
-     ],
-     "answer": "$270\\,\\text{N}$ opposite to bullet motion"
-    },
-    {
-     "id": "n2-trap-1",
-     "type": "trap",
-     "level": "more",
-     "concepts": [
-      "newton-s-second-law-of-motion-formula"
-     ],
-     "quick": "F = ma needs constant mass; use F = dp/dt otherwise.",
-     "text": "Students apply $F = ma$ even when mass changes, like a rocket losing fuel. The true law is $F = d\\mathbf{p}/dt$. Use $F = ma$ only for fixed mass. Also, F means net external force, not any single push."
-    },
-    {
-     "id": "n2-topper-1",
-     "type": "topper",
-     "level": "more",
-     "prompt": "State Newton's second law and write its mathematical form for constant mass.",
-     "average": "Force equals mass times acceleration, F = ma.",
-     "topper": "The rate of change of momentum of a body is directly proportional to the applied net external force and takes place in the direction of the force. For a body of fixed mass $m$, $\\mathbf{F} = d\\mathbf{p}/dt = m\\mathbf{a}$, with $k=1$ defining $1\\,\\text{N} = 1\\,\\text{kg m s}^{-2}$.",
-     "why": "Full NCERT statement plus proportionality, direction, constant-mass condition and unit definition."
-    },
-    {
-     "id": "n2-check",
-     "type": "check",
-     "level": "more",
-     "concepts": [
-      "newton-s-second-law-of-motion-statement",
-      "newton-s-second-law-of-motion-formula"
-     ],
-     "questions": [
-      {
-       "id": "n2-q1",
-       "q": "For fixed mass, second law gives:",
-       "options": [
-        "$F = m/a$",
-        "$F = ma$ in direction of a",
-        "$F = ma$ opposite to a",
-        "$F = 0$ always"
-       ],
-       "answer": 1,
-       "why": "With k=1, F = dp/dt = m dv/dt = ma, and change is along F."
-      },
-      {
-       "id": "n2-q2",
-       "q": "1 N is defined as:",
-       "options": [
-        "Force giving 1 g an acceleration 1 $\\text{m/s}^2$",
-        "Force giving 1 kg an acceleration 1 $\\text{m/s}^2$",
-        "Force giving 1 kg a velocity 1 m/s",
-        "Force giving 1 kg a momentum 1 unit"
-       ],
-       "answer": 1,
-       "why": "SI definition from $F = ma$: $1 N = 1 kg \\text{m s}^{-2}$."
-      }
+      "momentum-evidence"
      ]
-    }
-   ]
-  },
-  {
-   "key": "features-of-newton-s-second-law",
-   "id": "new:4.5:features-of-newton-s-second-law",
-   "name": "Features of Newton's second law",
-   "blocks": [
-    {
-     "id": "feat-para-1",
-     "type": "para",
-     "level": "core",
-     "concepts": [
-      "features-of-newton-s-second-law-vector"
-     ],
-     "quick": "Force changes only velocity component along itself.",
-     "text": "See, force is a vector, so the law is really three laws in one — for $x$, $y$, $z$. If a bike on a flyover feels only vertical gravity, what changes? Only vertical velocity. The {{proj-vec.vx|horizontal part}} stays untouched. That's why a projectile keeps its horizontal speed while falling down. So ==force changes only the component along itself==."
     },
     {
-     "id": "proj-vec",
+     "id": "blk-phy11-04-fig-4-3",
      "type": "figure",
      "level": "core",
-     "tool": "vectors",
-     "fig_id": "proj-vec",
+     "fig_id": "phy11-04-fig-4-3",
+     "tool": "impulse_catch",
      "params": {
-      "vectors": [
-       {
-        "label": "vx",
-        "magnitude": 4,
-        "angle": 0,
-        "color": "v",
-        "from": "origin"
-       },
-       {
-        "label": "F",
-        "magnitude": 3,
-        "angle": 270,
-        "color": "a",
-        "from": "origin"
-       }
-      ],
-      "show_components": false,
-      "show_angles": false,
-      "unit": ""
+      "m": 0.15,
+      "u": 20,
+      "t1": 0.01,
+      "t2": 0.1
      },
-     "caption": "Projectile: horizontal velocity vx unchanged; vertical force changes only vertical motion."
-    },
-    {
-     "id": "feat-def-system",
-     "type": "definition",
-     "level": "core",
+     "caption": "The same change of momentum $mu$ for the ball. {{phy11-04-fig-4-3.still|Hands held still}}: it stops in a very short time, so the force is large. {{phy11-04-fig-4-3.drawn-back|Hands drawn back}}: the stopping time is longer and the force smaller, as {{phy11-04-fig-4-3.graph|the force–time graph}} shows.",
      "concepts": [
-      "features-of-newton-s-second-law-system"
-     ],
-     "quick": "F is net external force; a is of centre of mass.",
-     "term": "Net external force",
-     "text": "**Force** $\\mathbf{F}$ in $\\mathbf{F} = m\\mathbf{a}$ denotes the vector sum of all **external forces** on the particle or system. Internal forces between parts of the system are not included; $\\mathbf{a}$ is the acceleration of the particle or of the centre of mass of the system.",
-     "own_words": "See, add only outside pushes; inside fights cancel out."
-    },
-    {
-     "id": "feat-para-2",
-     "type": "para",
-     "level": "core",
-     "concepts": [
-      "features-of-newton-s-second-law-local"
-     ],
-     "text": "Think of a stone just dropped from an accelerated train. The moment it leaves your hand, horizontal push is gone. Does it remember the train's acceleration? Not at all! __Acceleration here-and-now depends only on force here-and-now__. That is why the stone keeps old horizontal velocity but has ==zero horizontal acceleration after release== (if air is ignored)."
-    },
-    {
-     "id": "feat-formula-comp",
-     "type": "formula",
-     "level": "core",
-     "concepts": [
-      "features-of-newton-s-second-law-vector"
-     ],
-     "quick": "Fx=max, Fy=may, Fz=maz — three scalar equations.",
-     "name": "Component form of second law",
-     "latex": "F_x = \\dfrac{dp_x}{dt} = ma_x,\\quad F_y = \\dfrac{dp_y}{dt} = ma_y,\\quad F_z = \\dfrac{dp_z}{dt} = ma_z",
-     "where": [
-      [
-       "$F_x, F_y, F_z$",
-       "components of net external force"
-      ],
-      [
-       "$a_x, a_y, a_z$",
-       "components of acceleration"
-      ]
+      "momentum-evidence"
      ]
     },
     {
-     "id": "feat-example-gravity",
-     "type": "example",
-     "level": "more",
+     "id": "blk-phy11-04-fig-4-4",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-4",
+     "tool": "circular_motion",
+     "params": {
+      "full": true,
+      "string": true,
+      "m": 0.2,
+      "R": 1,
+      "v": 4
+     },
+     "caption": "A stone whirled at constant speed: {{phy11-04-fig-4-4.v|its velocity, and so its momentum,}} keeps turning, so a force is needed: {{phy11-04-fig-4-4.a|the pull of the string towards the centre}}. A faster stone or a smaller circle needs a bigger pull.",
      "concepts": [
-      "features-of-newton-s-second-law-vector"
-     ],
-     "problem": "Motion of a particle of mass $m$ is $y = ut + \\dfrac{1}{2}gt^2$. Find force on it.",
-     "steps": [
-      "See, velocity is rate of change of position: $v = dy/dt = u + gt$.",
-      "Acceleration $a = dv/dt = g$ — constant, in +y direction.",
-      "So $F = ma = mg$ in +y direction; it is motion under gravity with y along g."
-     ],
-     "answer": "$F = mg$ along y"
+      "momentum-direction"
+     ]
     },
     {
-     "id": "feat-trap-1",
+     "id": "mo-tr1",
      "type": "trap",
      "level": "more",
+     "text": "Momentum changes when **either** its size **or** its direction changes. A stone moving in a {{phy11-04-fig-4-4.circle|circle}} at constant speed has constant $|\\mathbf{p}|$ but a changing $\\mathbf{p}$, so a force acts on it.",
+     "quick": "Changing direction = changing momentum = force needed.",
      "concepts": [
-      "features-of-newton-s-second-law-local"
-     ],
-     "quick": "After release, old force is gone; draw fresh FBD.",
-     "text": "After a stone is dropped from a moving train, students still draw a forward force. Wrong! Once contact is lost, that force is zero. Acceleration is decided by present forces only — here just gravity down. Always redraw FBD at that instant."
+      "momentum-direction"
+     ]
     },
     {
-     "id": "feat-tip-1",
-     "type": "tip",
-     "level": "more",
-     "text": "In exams, to show consistency with first law write: if $F=0$ then $a=0$, so velocity stays constant. One line earns the mark."
-    },
-    {
-     "id": "feat-topper-1",
-     "type": "topper",
-     "level": "more",
-     "prompt": "A projectile moves under gravity. Why does its horizontal velocity remain unchanged?",
-     "average": "Because there is no force in horizontal direction so it keeps moving.",
-     "topper": "The second law is a vector law: $F_x = dp_x/dt = ma_x$. The external force is vertical gravity only, so $F_x = 0$, hence $a_x = 0$ and the horizontal component of velocity remains unchanged, while the vertical component changes due to $F_y = mg$.",
-     "why": "Uses component equation, states Fx=0 → ax=0, separates horizontal and vertical clearly."
-    },
-    {
-     "id": "feat-check",
+     "id": "mo-chk",
      "type": "check",
      "level": "more",
-     "concepts": [
-      "features-of-newton-s-second-law-vector",
-      "features-of-newton-s-second-law-local"
-     ],
      "questions": [
       {
-       "id": "feat-q1",
-       "q": "Force F makes an angle with velocity v. It changes:",
+       "id": "mo-chk-q1",
+       "q": "A 0.5 kg particle moves with velocity $(6\\hat{i} + 8\\hat{j})$ m/s. The magnitude of its momentum is:",
        "options": [
-        "Only component of v along F",
-        "Only component of v normal to F",
-        "Both equally",
-        "Neither component"
+        "5 kg m/s",
+        "7 kg m/s",
+        "10 kg m/s",
+        "14 kg m/s"
        ],
        "answer": 0,
-       "why": "Vector law: each component equation is independent; normal component has zero force."
+       "why": "$v = \\sqrt{36 + 64} = 10$ m/s, so $p = 0.5 \\times 10 = 5$ kg m/s."
       },
       {
-       "id": "feat-q2",
-       "q": "Stone dropped from accelerated train (no air). Just after release, horizontal acceleration is:",
+       "id": "mo-chk-q2",
+       "q": "A constant force acts for the same time on two bodies at rest, of masses m and 4m. After that time:",
        "options": [
-        "Equal to train's acceleration",
-        "Equal to g",
-        "Zero",
-        "Equal to train's velocity"
+        "the lighter body has more momentum",
+        "both have the same momentum",
+        "the heavier body has more momentum",
+        "both have the same speed"
        ],
-       "answer": 2,
-       "why": "Local relation: no horizontal force now, so ax = 0; motion has no memory."
+       "answer": 1,
+       "why": "Same force for the same time gives the same change in momentum."
       }
      ]
+    }
+   ]
+  },
+  {
+   "key": "second-law",
+   "id": "5faee84d-7c08-4ac4-b0ab-fe04a4f8ee88",
+   "name": "The second law and F = ma",
+   "blocks": [
+    {
+     "id": "sl-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Newton's second law of motion",
+     "text": "*The rate of change of momentum of a body is directly proportional to the applied force and takes place in the direction in which the force acts.*",
+     "quick": "$\\mathbf{F} \\propto d\\mathbf{p}/dt$, in the direction of the force.",
+     "concepts": [
+      "second-law"
+     ]
+    },
+    {
+     "id": "sl-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "From the statement to $\\mathbf{F} = m\\mathbf{a}$",
+     "given": "a force $\\mathbf{F}$ acts for $\\Delta t$; momentum changes by $\\Delta\\mathbf{p} = m\\,\\Delta\\mathbf{v}$",
+     "steps": [
+      {
+       "latex": "\\mathbf{F} \\propto \\frac{\\Delta\\mathbf{p}}{\\Delta t} \\;\\Rightarrow\\; \\mathbf{F} = k\\,\\frac{\\Delta\\mathbf{p}}{\\Delta t}",
+       "why": "the law as a proportion, k a constant"
+      },
+      {
+       "latex": "\\mathbf{F} = k\\,\\frac{d\\mathbf{p}}{dt}",
+       "why": "take the limit $\\Delta t \\to 0$ (Eq. 4.2)"
+      },
+      {
+       "latex": "\\frac{d\\mathbf{p}}{dt} = \\frac{d}{dt}(m\\mathbf{v}) = m\\frac{d\\mathbf{v}}{dt} = m\\mathbf{a}",
+       "why": "for a body of fixed mass (Eq. 4.3)"
+      },
+      {
+       "latex": "\\mathbf{F} = k\\,m\\mathbf{a}",
+       "why": "Eq. 4.4"
+      },
+      {
+       "latex": "k = 1",
+       "why": "the unit of force is chosen so that k is 1"
+      }
+     ],
+     "result": "\\mathbf{F} = \\frac{d\\mathbf{p}}{dt} = m\\mathbf{a}",
+     "quick": "$\\mathbf{F} = d\\mathbf{p}/dt = m\\mathbf{a}$ (fixed mass).",
+     "concepts": [
+      "second-law"
+     ]
+    },
+    {
+     "id": "sl-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Newton (unit of force)",
+     "text": "The force that gives a mass of 1 kg an acceleration of 1 m s$^{-2}$: 1 N = 1 kg m s$^{-2}$. (Dimensions: [M L T$^{-2}$].)",
+     "latex": "1\\ \\text{N} = 1\\ \\text{kg m s}^{-2}",
+     "quick": "1 N = 1 kg m s$^{-2}$.",
+     "concepts": [
+      "newton"
+     ]
+    },
+    {
+     "id": "sl-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "**Consistent with the first law:** $\\mathbf{F} = \\mathbf{0}$ gives $\\mathbf{a} = \\mathbf{0}$.",
+      "**A vector law:** it is three equations, $F_x = dp_x/dt = ma_x$, $F_y = ma_y$, $F_z = ma_z$ (Eq. 4.6). A force changes only the velocity component **along** itself; the component perpendicular to it is unchanged (a projectile's horizontal velocity).",
+      "**For a system too:** for a rigid {{phy11-04-extra-push-block.body|body}} or a system of particles, $\\mathbf{F}$ is the **total external** force and $\\mathbf{a}$ the acceleration of its centre of mass (Chapter 6). Internal forces are not included.",
+      "**A local law:** the force **here and now** sets the acceleration **here and now**; a body carries no memory of earlier forces."
+     ],
+     "title": "Four points about the second law",
+     "quick": "Agrees with law 1; vector (3 component equations); external force only; local in time and place.",
+     "concepts": [
+      "second-law-points"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-extra-train-drop-two-views",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-extra-train-drop-two-views",
+     "tool": "train_drop",
+     "params": {
+      "a": 4,
+      "v0": 3,
+      "h": 2.5,
+      "frame": "both"
+     },
+     "caption": "A stone dropped from an accelerating train, on one clock. {{phy11-04-extra-train-drop-two-views.ground-view|From the ground}}: once let go it keeps the horizontal speed it had and only falls. {{phy11-04-extra-train-drop-two-views.train-view|From the train}}: it seems to drift back, because the train speeds up under it. The stone has no horizontal force, so no horizontal acceleration.",
+     "concepts": [
+      "second-law-points"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-5",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-5",
+     "tool": "train_drop",
+     "params": {
+      "a": 4,
+      "v0": 10,
+      "h": 2.5
+     },
+     "caption": "Fig. 4.5: the moment after release, {{phy11-04-fig-4-5.path|the stone}} has no horizontal force or acceleration (air resistance neglected). It carries no memory of {{phy11-04-fig-4-5.train|the train's}} acceleration.",
+     "concepts": [
+      "second-law-points"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-extra-push-block",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-extra-push-block",
+     "tool": "free_body",
+     "params": {
+      "body": "box",
+      "body_label": "2 kg",
+      "surface": {
+       "angle": 0
+      },
+      "mass": 2,
+      "move": true,
+      "values": true,
+      "net": true,
+      "build": true,
+      "forces": [
+       {
+        "label": "F",
+        "mag": 10,
+        "dir": "right"
+       },
+       {
+        "label": "f_k",
+        "mag": 4,
+        "dir": "left"
+       },
+       {
+        "label": "mg",
+        "mag": 19.6,
+        "dir": "down"
+       },
+       {
+        "label": "N",
+        "mag": 19.6,
+        "dir": "up"
+       }
+      ]
+     },
+     "caption": "Net force, not any single force, gives the acceleration: {{phy11-04-extra-push-block.force-f|10 N push}} minus {{phy11-04-extra-push-block.force-f-k|4 N friction}} leaves {{phy11-04-extra-push-block.net|6 N net}}, so $a = 6/2 = 3$ m s$^{-2}$.",
+     "concepts": [
+      "net-force"
+     ]
+    },
+    {
+     "id": "sl-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "In $\\mathbf{F} = m\\mathbf{a}$, $\\mathbf{F}$ is the **{{phy11-04-extra-push-block.net|net}} external force**. $m\\mathbf{a}$ is the **effect** of the force, not another force to be added to the others.",
+     "quick": "$m\\mathbf{a}$ is not a force; $\\mathbf{F}$ is the net external force.",
+     "concepts": [
+      "net-force"
+     ]
+    },
+    {
+     "id": "sl-l2",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**Force need not be along the velocity.** It can be along $\\mathbf{v}$, against it, perpendicular to it or at any angle; it is **always along the acceleration**.",
+      "**Zero velocity does not mean zero force.** At the top of a vertical throw $\\mathbf{v} = \\mathbf{0}$, yet the force is still $mg$ and the acceleration $g$."
+     ],
+     "title": "Two common misconceptions",
+     "quick": "F ∥ a always, not necessarily ∥ v; v = 0 does not imply F = 0.",
+     "concepts": [
+      "net-force"
+     ]
+    },
+    {
+     "id": "sl-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.2** A bullet of mass 0.04 kg moving at 90 m s$^{-1}$ enters a heavy wooden block and stops after 60 cm. What is the average resistive force on it?",
+     "steps": [
+      "Treat the retardation as constant: $v^2 = u^2 + 2as$ with $v = 0$ gives $a = -\\dfrac{u^2}{2s} = -\\dfrac{90 \\times 90}{2 \\times 0.6} = -6750$ m s$^{-2}$.",
+      "Second law: $F = ma = 0.04 \\times 6750 = 270$ N, opposing the motion.",
+      "The real force need not be constant, so this is the **average** resistive force."
+     ],
+     "concepts": [
+      "second-law"
+     ]
+    },
+    {
+     "id": "sl-ex2",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.3** A particle of mass $m$ moves as $y = ut + \\tfrac{1}{2}gt^2$. Find the force on it.",
+     "steps": [
+      "$v = \\dfrac{dy}{dt} = u + gt$, and $a = \\dfrac{dv}{dt} = g$.",
+      "$F = ma = mg$: the particle is moving under gravity, with $y$ measured along $\\mathbf{g}$."
+     ],
+     "concepts": [
+      "second-law"
+     ]
+    },
+    {
+     "id": "sl-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "When momentum is given as a function of time, differentiate it: $\\mathbf{F} = d\\mathbf{p}/dt$. When position is given, differentiate twice to get $\\mathbf{a}$, then multiply by $m$."
+    },
+    {
+     "id": "sl-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sl-chk-q1",
+       "q": "A 2 kg body has acceleration 3 m s$^{-2}$ under a net force of:",
+       "options": [
+        "1.5 N",
+        "5 N",
+        "9 N",
+        "6 N"
+       ],
+       "answer": 3,
+       "why": "$F = ma = 2 \\times 3 = 6$ N."
+      },
+      {
+       "id": "sl-chk-q2",
+       "q": "The moment after a stone is dropped from a train accelerating at 1 m/s$^2$, its horizontal acceleration (no air resistance) is:",
+       "options": [
+        "1 m/s$^2$ forward",
+        "1 m/s$^2$ backward",
+        "zero",
+        "$g$"
+       ],
+       "answer": 2,
+       "why": "No horizontal force acts once it is released: the second law is local."
+      },
+      {
+       "id": "sl-chk-q3",
+       "q": "At the highest point of a ball thrown straight up, the net force on the ball is:",
+       "options": [
+        "zero",
+        "its weight mg, downward",
+        "upward",
+        "mg/2"
+       ],
+       "answer": 1,
+       "why": "v = 0 for an instant, but gravity still acts: a = g."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the force on a stone just released from an accelerating train has no horizontal part.",
+      "key_points": [
+       "The second law is local: the force at an instant fixes the acceleration at that instant",
+       "Once released, the stone is not in contact with the train; only gravity acts on it (air neglected)",
+       "Gravity is vertical, so there is no horizontal force and no horizontal acceleration",
+       "The stone keeps the horizontal velocity it had at release; it does not remember the train's acceleration"
+      ]
+     }
     }
    ]
   },
   {
    "key": "impulse",
-   "id": "new:4.5:impulse",
+   "id": "9dbe6853-9d72-414a-8d80-c7b22babbf21",
    "name": "Impulse",
    "blocks": [
     {
-     "id": "imp-para-1",
-     "type": "para",
+     "id": "im-d1",
+     "type": "definition",
      "level": "core",
+     "term": "Impulse",
+     "text": "The product of a force and the time for which it acts, equal to the **change in momentum** it produces: impulse $= \\mathbf{F}\\,\\Delta t = \\Delta\\mathbf{p}$. A vector, along the force; unit N s (= kg m s$^{-1}$).",
+     "latex": "\\text{Impulse} = \\mathbf{F}\\,\\Delta t = \\Delta\\mathbf{p} = \\mathbf{p}_f - \\mathbf{p}_i",
+     "quick": "Impulse $= \\mathbf{F}\\Delta t = \\Delta\\mathbf{p}$; unit N s.",
      "concepts": [
-      "impulse-large-short-force"
-     ],
-     "quick": "Big force, tiny time can still give finite momentum change.",
-     "text": "See, what happens when a ball hits a wall and bounces back in a blink? Or a batsman smacks a fast ball? Force is huge but contact lasts a fraction of a second. Can you measure that force and time separately? Very hard. But the {{imp-graph.area|total effect — area under the curve}} is easy: it is just ==change in momentum==. __That product of force and time is called impulse__."
+      "impulse"
+     ]
     },
     {
-     "id": "imp-graph",
+     "id": "im-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Impulsive force",
+     "text": "A **large** force acting for a **very short** time to produce a finite change in momentum: a bat hitting a ball, a ball bouncing off a wall. Historically such forces were put in a separate category; in Newtonian mechanics it is an ordinary force, just large and brief.",
+     "quick": "Impulsive force: large, brief, but an ordinary force.",
+     "concepts": [
+      "impulse"
+     ]
+    },
+    {
+     "id": "im-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Why the idea is useful: in a collision the force and the contact time are each hard to measure, but their product, the change in momentum, is easy to find from the velocities before and after.",
+     "concepts": [
+      "impulse"
+     ]
+    },
+    {
+     "id": "blk-fig-impulse-area",
      "type": "figure",
      "level": "core",
+     "fig_id": "fig-impulse-area",
      "tool": "graph",
-     "fig_id": "imp-graph",
      "params": {
       "x": {
        "label": "t",
@@ -573,7 +546,7 @@
         "type": "curve",
         "fn": "5*exp(-(x-2)*(x-2))",
         "color": "v",
-        "label": "Impulsive F"
+        "label": "impulsive F"
        },
        {
         "id": "area",
@@ -585,117 +558,106 @@
        }
       ]
      },
-     "caption": "Impulse = area under F–t curve = change in momentum."
-    },
-    {
-     "id": "imp-def",
-     "type": "definition",
-     "level": "core",
+     "caption": "A real impulsive force rises and falls quickly ({{fig-impulse-area.curve|the curve}}). {{fig-impulse-area.area|The area under it}} is the impulse, the change in momentum, even when the force itself is not constant.",
      "concepts": [
-      "impulse-meaning"
-     ],
-     "quick": "Impulse = F × t = change in momentum.",
-     "term": "Impulse",
-     "text": "**Impulse** is the product of force and the short time duration for which it acts, equal to the **change in momentum** of the body.",
-     "latex": "\\mathbf{J} = \\mathbf{F}\\,\\Delta t = \\Delta \\mathbf{p}",
-     "own_words": "See, short hard hit = big momentum flip."
+      "impulse-area"
+     ]
     },
     {
-     "id": "imp-para-2",
+     "id": "im-p2",
      "type": "para",
      "level": "core",
+     "text": "For a force that varies, impulse is {{fig-impulse-area.area|the area under the force–time graph}}; for a constant force this is just $F\\,\\Delta t$. The same impulse can be a big force for a short time or a small force for a long time: this is why {{phy11-04-fig-4-3.drawn-back|drawing the hands back}} makes a catch painless.",
      "concepts": [
-      "impulse-meaning"
-     ],
-     "text": "Now here's the catch: Newtonian mechanics has no separate magic called impulsive force. It is like any other force — just large and short-lived. Braking hard before a speed breaker or catching a ball by pulling hands back — are you changing impulse or force? Think: same $\\Delta p$, longer $\\Delta t$ means smaller $F$. Clever, no?"
+      "impulse-area"
+     ]
     },
     {
-     "id": "imp-example-bat",
+     "id": "im-ex1",
      "type": "example",
-     "level": "more",
-     "concepts": [
-      "impulse-direction"
-     ],
-     "problem": "Batsman hits back a ball straight to bowler without changing speed $12\\,\\text{m s}^{-1}$. Mass $0.15\\,\\text{kg}$. Find impulse.",
+     "level": "core",
+     "problem": "**Example 4.4** A batsman hits a 0.15 kg ball straight back to the bowler without changing its speed of 12 m s$^{-1}$. Find the impulse on the ball.",
      "steps": [
-      "See, take bowler-to-batsman as negative, batsman-to-bowler as positive. Initial $p_i = -0.15 \\times 12$.",
-      "Final $p_f = +0.15 \\times 12$. Change $\\Delta p = p_f - p_i = 0.15\\times 12 - (-0.15\\times 12)$.",
-      "So $\\Delta p = 3.6\\,\\text{N s}$ towards bowler. Impulse $J = \\Delta p = 3.6\\,\\text{N s}$.",
-      "We never needed F and contact time separately — that is the power of impulse."
+      "Take the direction from the batsman towards the bowler as positive. Before: $p_i = -0.15 \\times 12 = -1.8$ kg m s$^{-1}$. After: $p_f = +1.8$ kg m s$^{-1}$.",
+      "Impulse $= p_f - p_i = 1.8 - (-1.8) = 3.6$ N s, from the batsman towards the bowler.",
+      "The bat's force and the contact time are unknown, yet the impulse is easy to find."
      ],
-     "answer": "$3.6\\,\\text{N s}$ from batsman to bowler"
+     "concepts": [
+      "impulse"
+     ]
     },
     {
-     "id": "imp-trap-1",
+     "id": "im-tr1",
      "type": "trap",
      "level": "more",
+     "text": "When a ball reverses direction, the change in momentum is $mu - (-mu) = 2mu$, **not** zero. Subtract the vectors, with signs.",
+     "quick": "Rebound: $\\Delta p = 2mu$, not 0.",
      "concepts": [
-      "impulse-direction"
-     ],
-     "quick": "Bouncing back? Subtract with sign: $\\Delta p = p_f - p_i$.",
-     "text": "In bat-ball sums students add speeds instead of subtracting with sign and get zero. See, if ball reverses, final velocity is negative of initial. Always fix $+$ direction, then $\\Delta p = m(v_f - v_i)$. For 12 m/s reversal, change is $24m$, not zero!"
+      "impulse"
+     ]
     },
     {
-     "id": "imp-topper-1",
-     "type": "topper",
-     "level": "more",
-     "prompt": "Define impulse and give its value for a ball rebounding with same speed.",
-     "average": "Impulse is force into time and for rebound it is double.",
-     "topper": "Impulse is the product of force and time duration, equal to change in momentum: $\\mathbf{J} = \\mathbf{F}\\Delta t = \\Delta \\mathbf{p}$. If mass $m$ rebounds with same speed $v$, $J = mv - (-mv) = 2mv$ in the direction of rebound.",
-     "why": "Exact definition with formula, plus vector subtraction showing factor 2 and direction."
-    },
-    {
-     "id": "imp-check",
+     "id": "im-chk",
      "type": "check",
      "level": "more",
-     "concepts": [
-      "impulse-meaning",
-      "impulse-direction"
-     ],
      "questions": [
       {
-       "id": "imp-q1",
-       "q": "Impulse equals:",
+       "id": "im-chk-q1",
+       "q": "A 0.60 kg block at rest is pushed by a constant 12 N force for 0.25 s on a smooth floor. The impulse is:",
        "options": [
-        "Force / time",
-        "Force × time = change in momentum",
-        "Mass × acceleration²",
-        "Momentum / mass"
-       ],
-       "answer": 1,
-       "why": "By definition $J = F\\Delta t = \\Delta p$, measurable even when $F$ and $\\Delta t$ are unknown separately."
-      },
-      {
-       "id": "imp-q2",
-       "q": "0.15 kg ball at 12 m/s rebounds at same speed. Impulse magnitude is:",
-       "options": [
-        "0 N s",
-        "1.8 N s",
-        "3.6 N s",
+        "3 N s",
+        "0.25 N s",
+        "48 N s",
         "7.2 N s"
        ],
+       "answer": 0,
+       "why": "Impulse $= F\\Delta t = 12 \\times 0.25 = 3$ N s."
+      },
+      {
+       "id": "im-chk-q2",
+       "q": "A 0.2 kg ball moving at 10 m/s along $+x$ rebounds from a wall at 8 m/s along $-x$. The magnitude of the impulse on it is:",
+       "options": [
+        "0.4 N s",
+        "2 N s",
+        "1.6 N s",
+        "3.6 N s"
+       ],
+       "answer": 3,
+       "why": "$\\Delta p = 0.2(-8) - 0.2(10) = -3.6$ N s."
+      },
+      {
+       "id": "im-chk-q3",
+       "q": "A fielder draws his hands back while catching a fast ball because this:",
+       "options": [
+        "reduces the change in momentum",
+        "increases the impulse",
+        "increases the time of stopping, reducing the force",
+        "reduces the ball's mass"
+       ],
        "answer": 2,
-       "why": "$\\Delta p = 0.15\\times 12 - (-0.15\\times 12) = 3.6 N s$."
+       "why": "The impulse (change in momentum) is fixed; a longer time means a smaller force."
       }
-     ]
+     ],
+     "explain": {
+      "prompt": "Using impulse, explain why a fielder lowers his hands while catching a cricket ball.",
+      "key_points": [
+       "The ball must be brought from speed u to rest, so its change in momentum mu is fixed",
+       "Impulse = force × time = change in momentum",
+       "Moving the hands back increases the time over which the ball stops",
+       "So the same impulse is delivered by a smaller force, which does not hurt"
+      ]
+     }
     }
    ]
   }
  ],
  "recap": [
-  "Momentum $\\mathbf{p} = m\\mathbf{v}$ is a vector along $\\mathbf{v}$.",
-  "Second law: $\\mathbf{F} = d\\mathbf{p}/dt$, along $\\mathbf{F}$.",
-  "For fixed $m$: $\\mathbf{F} = m\\mathbf{a}$; $1\\,\\text{N}=1\\,\\text{kg m s}^{-2}$.",
-  "Vector law: $F_x=ma_x$, $F_y=ma_y$, $F_z=ma_z$.",
-  "$\\mathbf{F}$ is net external force; $\\mathbf{a}$ is here-and-now, no memory.",
-  "Impulse $\\mathbf{J}=\\mathbf{F}\\Delta t = \\Delta \\mathbf{p}$ for short large forces."
- ],
- "edits": [
-  {
-   "by": "latex_fix",
-   "model": "muse-spark-1.3-contributor",
-   "date": "2026-10-01",
-   "what": "maths in 14 fields moved into LaTeX, words unchanged"
-  }
+  "Momentum $\\mathbf{p} = m\\mathbf{v}$ is a vector; changing its size or direction needs a force.",
+  "Second law: $\\mathbf{F} = d\\mathbf{p}/dt = m\\mathbf{a}$ (fixed mass); 1 N = 1 kg m s$^{-2}$.",
+  "$\\mathbf{F}$ is the net external force; $m\\mathbf{a}$ is its effect, not a separate force.",
+  "It is a vector law: a force changes only the velocity component along itself.",
+  "It is local: the force here and now sets the acceleration here and now.",
+  "Impulse $= \\mathbf{F}\\Delta t = \\Delta\\mathbf{p}$ = area under the F–t graph; unit N s.",
+  "A longer stopping time means a smaller force for the same change in momentum."
  ]
 }

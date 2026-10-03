@@ -63,6 +63,23 @@ def bank_figures(chapter_id: str) -> list:
     return json.loads(out)
 
 
+def drawing(f: dict) -> tuple:
+    """Figures with the same drawing (an extra that re-labels a textbook figure) share this signature."""
+    p = f.get("params") or {}
+    if f.get("tool") == "anatomy":
+        return ("anatomy", p.get("base"))
+    looks = {k: v for k, v in p.items() if k not in ("labels", "highlight", "label_mode", "rename", "extras", "systole", "circuit", "insets", "flow")}
+    return (f.get("tool"), json.dumps(looks, sort_keys=True))
+
+
+def section_figures(bank: list, num: str) -> list:
+    """The bank figures a section's note may use: its textbook figures (required) and the extras that are not the same
+    drawing as one of them (a variant of the heart or the ECG is for other topics and questions, not a second copy)."""
+    figs = [f for f in bank if f.get("section") == num]
+    book = {drawing(f) for f in figs if f.get("book_ref")}
+    return [f for f in figs if f.get("book_ref") or drawing(f) not in book]
+
+
 def exemplar() -> str:
     if not os.path.exists(EXEMPLAR):
         return ""
@@ -227,6 +244,12 @@ def plain_math_fields(note: dict) -> list:
     # figure-link ids ({{mom-vec.p1|words}}) are not maths
     out = []
     for p, s in text_fields(body):
+        # a formula's symbol list is drawn as maths by the page ($sym$), and slider names are never shown as text
+        if "controls" in p or (len(p) >= 3 and p[-3] == "where" and p[-1] == 0):
+            continue
+        # figure code, not text: a scene object's position formula x(t), a parametric curve's [x(s), y(s)]
+        if ("scene" in p and p[-1] == "x") or (len(p) >= 2 and p[-2] == "xy"):
+            continue
         t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
         if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
             t = re.sub(r"[A-Za-z]_\{?\w+\}?", " ", t)
@@ -320,10 +343,11 @@ def v2_problems(note: dict, figs: list) -> list:
                 answers += [q.get("answer") for q in b.get("questions") or []]
     placed = {b.get("fig_id"): b for _, b in _blocks(note) if b.get("type") == "figure"}
     for fid, b in placed.items():
-        if fid in by_id and (b.get("tool") != by_id[fid]["tool"] or _plain_label(b.get("params")) != _plain_label(by_id[fid]["params"])):
+        # an upgrade in the note (extra labels, highlights, a drawn extra) is fine; a different drawing is not
+        if fid in by_id and (b.get("tool") != by_id[fid]["tool"] or drawing(b) != drawing(by_id[fid])):
             probs.append(f"figures: {fid}: copy tool and params exactly as given")
-    for fid in by_id:
-        if fid not in placed:
+    for fid, f in by_id.items():
+        if fid not in placed and f.get("book_ref"):
             probs.append(f"figures: {fid}: place this textbook figure in the subtopic it illustrates")
     text = json.dumps({k: note.get(k) for k in ("intro", "subtopics")}, ensure_ascii=False)
     linked = {f for f, _ in re.findall(r"\{\{([\w-]+)\.([\w-]+)\|", text)}
@@ -336,13 +360,75 @@ def v2_problems(note: dict, figs: list) -> list:
     return probs
 
 
+NARRATE = re.compile(r"\b(bar|box|row|column|panel)s? (is|are|lies|shows|lists|gives)\b|\bpoint lies\b|\bin the (\w+ )?(figure|diagram|graph|nesting|ladder|grid)\b|\b(nesting|table head|ladder|grid|figure|diagram) (shows|lists|holds)\b", re.I)
+
+
+def completeness_problems(note: dict, cfg: dict) -> list:
+    """The note must replace the textbook: one copy of each drawing, every labelled part explained and linked, no
+    sentences that describe the picture instead of teaching, every keyword the book prints in bold or italics."""
+    import keyword_check as kc
+    probs, seen = [], {}
+    for _, b in _blocks(note):
+        if b.get("type") == "figure":
+            d = drawing(b)
+            if d in seen:
+                probs.append(f"figures: {b.get('fig_id')} is the same drawing as {seen[d]}: keep one figure and link all the words to it")
+            seen.setdefault(d, b.get("fig_id"))
+        elif b.get("type") in ("para", "list", "definition", "trap", "tip"):
+            txt = json.dumps({k: b.get(k) for k in ("text", "items")}, ensure_ascii=False)
+            if NARRATE.search(re.sub(r"\{\{[^|}]*\|", "", txt)):
+                probs.append(f"style: block {b.get('id')}: it describes the picture; state the fact itself and link its words to the figure")
+    try:
+        for fig, part, label, linked, _ in kc.labelled_parts(note):
+            if not linked:
+                probs.append(f"figures: {fig}: the label '{label}' is never explained; name it in the text and link it as {{{{{fig}.{part}|...}}}}")
+    except Exception as e:   # node missing must not block notes
+        print(f"   label check skipped: {e}", flush=True)
+    try:
+        chapter_id = os.path.basename(os.path.dirname(cfg["out_path"]))
+        src, text = kc.norm(cfg.get("source_text", "")), kc.note_text(note)
+        title = set(kc.norm(cfg["chapter"].get("name", "")).split())
+        for term in kc.cached_terms(chapter_id):
+            if set(kc.norm(term).split()) <= title:   # the running page header, not a keyword
+                continue
+            if kc.norm(term) in src and not kc.phrase_in(term, text):
+                probs.append(f"coverage: the book prints '{term}' as a keyword in this section; use it and explain it")
+    except Exception as e:
+        print(f"   keyword check skipped: {e}", flush=True)
+    return probs
+
+
+def depth_problems(note: dict, cfg: dict) -> list:
+    """What code can enforce of a hand-written note's depth: an explain prompt to practise in words, and figures whose
+    parts the text actually walks through. (Length and counting 'because' do not measure depth: Claude's own Bio Ch 2
+    notes are short and precise, so those rules would only make the model pad.)"""
+    probs, parts = [], {f["fig_id"]: f.get("parts") or [] for f in cfg.get("figures") or []}
+    for s in note.get("subtopics") or []:
+        blocks, key = s.get("blocks") or [], s.get("key")
+        chk = next((b for b in blocks if b.get("type") == "check"), None)
+        if chk is not None and not (chk.get("explain") or {}).get("prompt"):
+            probs.append(f"depth: subtopic {key}: the check block needs an `explain` prompt with key_points (the student "
+                         f"answers in words)")
+        raw = json.dumps(blocks, ensure_ascii=False)
+        for b in blocks:
+            fid = b.get("fig_id") if b.get("type") == "figure" else None
+            ps = [p for p in parts.get(fid, []) if p not in ("head",)]
+            if fid and len(ps) >= 3:
+                linked = {m for m in re.findall(r"\{\{" + re.escape(fid) + r"(?:-[\w]+)?\.([\w-]+)\|", json.dumps(note, ensure_ascii=False))}
+                if len(linked) < min(4, len(ps)):
+                    probs.append(f"depth: {fid}: the text links only {len(linked)} of its parts; walk the student through "
+                                 f"the figure by linking each part where the text names it ({', '.join(ps[:12])})")
+    return probs
+
+
 def check(note: dict, path: str, cfg: dict) -> list:
     return (structural_problems(note, cfg) + figure_problems(path) + math_problems(note)
-            + v2_problems(note, cfg.get("figures") or []) + coverage_problems(note, cfg))
+            + v2_problems(note, cfg.get("figures") or []) + completeness_problems(note, cfg) + depth_problems(note, cfg)
+            + coverage_problems(note, cfg))
 
 
 def is_structural(p: str) -> bool:
-    return (not p.startswith(("style:", "coverage:", "recap ", "figures:")) and "without quick" not in p and ": level" not in p)
+    return (not p.startswith(("style:", "coverage:", "recap ", "figures:", "depth:")) and "without quick" not in p and ": level" not in p)
 
 
 # ---------------------------------------------------------------------------- code fixes after every model write
@@ -585,15 +671,22 @@ def attempt(model: str, mode: str, cfg: dict, steps: list) -> tuple:
     note = save(body)
     problems = check(note, cfg["out_path"], cfg)
     steps.append({"step": "check", "problems": problems})
-    if problems:
+    for _ in range(REPAIR_ROUNDS):
+        if not problems:
+            break
         raw2, info2 = call(model, repair_prompt(body, problems))
         steps.append({"step": "repair", "model": model, **info2})
         body2 = g.parse_json(raw2) if raw2.strip() else {}
-        if isinstance(body2, dict) and body2.get("subtopics"):
-            note = save(body2)
-            problems = check(note, cfg["out_path"], cfg)
-            steps.append({"step": "check after repair", "problems": problems})
+        if not (isinstance(body2, dict) and body2.get("subtopics")):
+            break
+        body = body2
+        note = save(body)
+        problems = check(note, cfg["out_path"], cfg)
+        steps.append({"step": "check after repair", "problems": problems})
     return note, problems
+
+
+REPAIR_ROUNDS = 2
 
 
 def run_topic(cfg: dict, primary: str, fallback: str, force_fallback: bool = False) -> dict:

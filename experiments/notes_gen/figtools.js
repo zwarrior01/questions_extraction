@@ -2,11 +2,14 @@
 //   node figtools.js catalog [subject]   → JSON tool definitions for the prompt
 //   node figtools.js check <note.json>   → JSON list of {block, tool, errors} for figure blocks with bad values
 //   node figtools.js checkbank <bank.json> → JSON list of {id, tool, errors} for a chapter's figure bank (data/figures)
+//   node figtools.js compute <figure.json|-> → JSON of what the figure works out ({tool, params} in; e.g. a resultant)
 const path = require('path');
 const fs = require('fs');
 const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio.js'));   // biology tools register themselves
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-diversity.js'));   // + their base drawings, unit by unit
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-physiology.js'));   // Human Physiology unit (Ch 15 on)
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js'));   // physics tools (with sliders for the notes)
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {
@@ -66,7 +69,11 @@ if (cmd === 'catalog') {
         }
     });
     process.stdout.write(JSON.stringify(out));
+} else if (cmd === 'compute') {
+    const fig = JSON.parse(fs.readFileSync(arg === '-' || !arg ? 0 : arg, 'utf8'));
+    try { process.stdout.write(JSON.stringify({ ok: true, result: F.compute(fig.tool, fig.params || {}) })); }
+    catch (e) { process.stdout.write(JSON.stringify({ ok: false, error: e.message })); }
 } else {
-    console.error('usage: node figtools.js catalog [subject] | check <note.json> | checkbank <bank.json> | parts <note.json|->');
+    console.error('usage: node figtools.js catalog [subject] | check <note.json> | checkbank <bank.json> | parts <note.json|-> | compute <figure.json|->');
     process.exit(2);
 }

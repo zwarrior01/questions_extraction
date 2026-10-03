@@ -1,0 +1,59 @@
+{
+ "tool": "vector_diagram",
+ "params": {
+  "vectors": [
+   {
+    "label": "v_A",
+    "name": "vA",
+    "mag": 54,
+    "angle": 90
+   },
+   {
+    "label": "v_B",
+    "name": "vB",
+    "mag": 36,
+    "angle": 0
+   },
+   {
+    "label": "-v_A",
+    "name": "negvA",
+    "mag": 54,
+    "angle": 270,
+    "from": "head:vB",
+    "slide": true,
+    "color": "amber"
+   },
+   {
+    "label": "v_B - v_A",
+    "name": "R",
+    "sum": [
+     "vB",
+     "negvA"
+    ],
+    "color": "v"
+   }
+  ],
+  "arcs": [
+   {
+    "between": [
+     "vB",
+     "R"
+    ],
+    "label": "auto"
+   }
+  ],
+  "axes": {
+   "at": [
+    0,
+    0
+   ],
+   "x": 40,
+   "y": 60,
+   "xl": "E",
+   "yl": "N"
+  },
+  "build": true,
+  "unit": "km/h",
+  "values": true
+ }
+}

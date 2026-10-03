@@ -1,0 +1,294 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "70e43fcc-4.4",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 4 (Laws of Motion), Section 4.4",
+ "chapter": {
+  "id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
+  "number": 4,
+  "name": "Laws of Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "e982676b-e2f5-418e-b3bf-c5161493578c",
+  "number": "4.4",
+  "name": "Newton’s first law of motion"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "first-law": {
+   "label": "First law",
+   "block": "fl-d1",
+   "tip": "Zero net force ⇔ zero acceleration."
+  },
+  "using-first-law": {
+   "label": "Using the first law",
+   "block": "fl-t1",
+   "tip": "Known force ⇒ motion; observed motion ⇒ net force."
+  },
+  "external-force": {
+   "label": "Only external forces accelerate",
+   "block": "fl-p2",
+   "tip": "A car is accelerated by road friction, not its engine directly."
+  },
+  "inertia-examples": {
+   "label": "Inertia in a bus",
+   "block": "fl-l1",
+   "tip": "Start: thrown back; stop: thrown forward."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "first-law",
+   "id": "cc6140ed-3644-483d-b2aa-45116d5c5155",
+   "name": "Newton's first law of motion",
+   "blocks": [
+    {
+     "id": "fl-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Newton's first law of motion",
+     "text": "*Every body continues to be in its state of rest or of uniform motion in a straight line unless compelled by some external force to act otherwise.* In short: ==if the {{phy11-04-fig-4-2-a.net|net}} external force on a {{phy11-04-fig-4-2-a.body|body}} is zero, its acceleration is zero==.",
+     "latex": "\\mathbf{F}_{\\text{net}} = \\mathbf{0} \\iff \\mathbf{a} = \\mathbf{0}",
+     "quick": "First law: $\\mathbf{F}_{\\text{net}} = \\mathbf{0} \\Leftrightarrow \\mathbf{a} = \\mathbf{0}$ (rest or uniform straight-line motion).",
+     "concepts": [
+      "first-law"
+     ]
+    },
+    {
+     "id": "fl-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "We know…",
+      "So the first law tells us…",
+      "Example"
+     ],
+     "rows": [
+      [
+       "the net force is zero",
+       "the acceleration is zero",
+       "a spaceship far from all stars with its rockets off moves with uniform velocity"
+      ],
+      [
+       "the body is not accelerating",
+       "the {{phy11-04-fig-4-2-a.net|net force}} must be zero",
+       "a book at rest on a table: its weight and the table's push cancel"
+      ]
+     ],
+     "title": "Two ways the first law is used",
+     "quick": "Zero net force ⇒ no acceleration; and no acceleration ⇒ zero net force.",
+     "concepts": [
+      "using-first-law"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-2",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-2",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "box",
+         "body_label": "book",
+         "surface": {
+          "angle": 0
+         },
+         "forces": [
+          {
+           "label": "R",
+           "mag": 1,
+           "dir": "up"
+          },
+          {
+           "label": "W",
+           "mag": 1,
+           "dir": "down"
+          }
+         ],
+         "net": true,
+         "build": true
+        }
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "car",
+         "surface": {
+          "angle": 0
+         },
+         "forces": [
+          {
+           "label": "N",
+           "mag": 1,
+           "dir": "up"
+          },
+          {
+           "label": "W",
+           "mag": 1,
+           "dir": "down"
+          }
+         ],
+         "net": true,
+         "mass": 1000,
+         "move": true,
+         "v0": 10
+        }
+       }
+      ]
+     },
+     "caption": "(a) A book at rest: its {{phy11-04-fig-4-2-a.force-w|weight $W$}} and {{phy11-04-fig-4-2-a.force-r|the table's normal force $R$}} cancel. (b) A car at constant velocity: again {{phy11-04-fig-4-2-b.net|the net force is zero}}.",
+     "concepts": [
+      "using-first-law"
+     ]
+    },
+    {
+     "id": "fl-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Look at the book carefully. On Earth nothing is free of force: the book has {{phy11-04-fig-4-2-a.force-w|its weight $W$}} downward and {{phy11-04-fig-4-2-a.force-r|the normal force $R$}} from the table upward. $R$ is a **self-adjusting** force; we do not know it beforehand. We **observe** that the book is at rest, so by the first law the {{phy11-04-fig-4-2-a.net|net force}} is zero, and therefore $R = W$.",
+     "concepts": [
+      "using-first-law"
+     ]
+    },
+    {
+     "id": "fl-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "\\\"Since $W = R$, the forces cancel and the book is at rest\\\" reverses the logic. The correct reasoning: **the book is observed to be at rest**, so by the first law the {{phy11-04-fig-4-2-a.net|net force}} is zero, which **implies** $R$ is equal and opposite to $W$.",
+     "quick": "Rest observed ⇒ net force zero ⇒ $R = W$, not the other way round.",
+     "concepts": [
+      "using-first-law"
+     ]
+    },
+    {
+     "id": "fl-p2",
+     "type": "para",
+     "level": "core",
+     "text": "**A car starting from rest** must accelerate, so a **{{phy11-04-fig-4-2-a.net|net}} external** force must act on it. No internal force (engine, pistons) can accelerate the car as a whole. The only external horizontal force is **friction** from the road on the tyres. Once {{phy11-04-fig-4-2-b.body|the car}} moves at constant velocity, the {{phy11-04-fig-4-2-b.net|net}} external force is again zero.",
+     "concepts": [
+      "external-force"
+     ]
+    },
+    {
+     "id": "fl-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**Bus starts suddenly:** with no friction at all you would stay put while the floor slipped forward under you. With moderate friction, it carries your feet forward with the bus, but the rest of your {{phy11-04-fig-4-2-b.body|body}} tends to stay where it was (inertia), so relative to the bus you are thrown **backward**. Then your muscles bring {{phy11-04-fig-4-2-a.body|the body}} along.",
+      "**Bus stops suddenly:** friction stops your feet with the bus; the upper body keeps moving forward (inertia): you are thrown **forward**.",
+      "In both cases the body is not rigid: different parts can move relative to each other for a moment."
+     ],
+     "title": "Inertia in a bus",
+     "quick": "Bus starts: thrown backward; bus stops: thrown forward (inertia of the upper body).",
+     "concepts": [
+      "inertia-examples"
+     ]
+    },
+    {
+     "id": "fl-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.1** An astronaut accidentally gets separated from his small spaceship, which is accelerating in interstellar space at 100 m s$^{-2}$. What is his acceleration the instant after he is outside? (No nearby stars.)",
+     "steps": [
+      "Once outside, nothing pushes him: no nearby stars, and the small spaceship's gravitational pull is negligible.",
+      "So the net force on him is zero, and by the first law **his acceleration is zero**.",
+      "He keeps the velocity he had at the moment of separation; the ship accelerates away from him."
+     ],
+     "concepts": [
+      "first-law"
+     ]
+    },
+    {
+     "id": "fl-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Why does a passenger in a bus that starts suddenly fall backward?",
+     "average": "Because the bus pushes him backward.",
+     "topper": "No force pushes him backward. Friction accelerates his feet with the bus, while his upper body, by inertia, stays in its state of rest. Relative to the bus he therefore tilts backward, until muscular forces bring the upper body along.",
+     "why": "The topper says there is **no** backward force and explains the motion as inertia, relative to the bus.",
+     "concepts": [
+      "inertia-examples"
+     ]
+    },
+    {
+     "id": "fl-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "fl-chk-q1",
+       "q": "A body moves with constant velocity. The net force on it is:",
+       "options": [
+        "zero",
+        "in the direction of motion",
+        "opposite to the motion",
+        "equal to its weight"
+       ],
+       "answer": 0,
+       "why": "Constant velocity means zero acceleration, so zero net force."
+      },
+      {
+       "id": "fl-chk-q2",
+       "q": "What accelerates a car starting from rest on a road?",
+       "options": [
+        "the engine's internal forces",
+        "air pressure",
+        "the car's inertia",
+        "friction from the road on the tyres"
+       ],
+       "answer": 3,
+       "why": "Only an external force can accelerate the car as a whole; along the road that is friction."
+      },
+      {
+       "id": "fl-chk-q3",
+       "q": "An astronaut leaves a spaceship accelerating at 100 m/s$^2$ in empty space. His acceleration just after is:",
+       "options": [
+        "100 m/s$^2$",
+        "9.8 m/s$^2$",
+        "zero",
+        "$-100$ m/s$^2$"
+       ],
+       "answer": 2,
+       "why": "No force acts on him, so by the first law his acceleration is zero."
+      }
+     ],
+     "explain": {
+      "prompt": "A book lies at rest on a table. State the correct reasoning that relates its weight W and the normal force R.",
+      "key_points": [
+       "We observe that the book is at rest, so its acceleration is zero",
+       "By the first law, the net external force on it must be zero",
+       "The only forces are W (down) and R (up)",
+       "So R must be equal and opposite to W; this follows from the observation, not the other way round"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "First law: a body stays at rest or in uniform straight-line motion unless an external force acts.",
+  "Equivalent form: net external force zero $\\Leftrightarrow$ acceleration zero.",
+  "Use it both ways: known zero force ⇒ no acceleration; observed no acceleration ⇒ zero net force.",
+  "Book on a table: observed rest ⇒ R = W (not the reverse).",
+  "Only an external force (road friction) can accelerate a car as a whole.",
+  "Bus starts: you are thrown backward; bus stops: forward. Both are inertia."
+ ]
+}

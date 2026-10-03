@@ -1,0 +1,427 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "e0103b20-5.2",
+ "status": "draft",
+ "generated_on": "2026-10-01",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 5 (Work, Energy and Power), Section 5.2",
+ "chapter": {
+  "id": "e0103b20-60ae-445d-96a7-86183eecb470",
+  "number": 5,
+  "name": "Work, Energy and Power",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "58c5cbeb-7362-4b84-98f8-5686bafc4e71",
+  "number": "5.2",
+  "name": "Notions of work and kinetic energy: the work-energy theorem"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "we-derivation": {
+   "label": "Where the theorem comes from",
+   "block": "we-der1",
+   "tip": "v² − u² = 2as × m/2 with F = ma."
+  },
+  "ke-def": {
+   "label": "Kinetic energy",
+   "block": "wd-d1",
+   "tip": "K = ½mv², scalar, never negative."
+  },
+  "work-def": {
+   "label": "Definition of work",
+   "block": "wd-d2",
+   "tip": "W = F·d: by a force, on a body, over a displacement."
+  },
+  "we-theorem": {
+   "label": "Work-energy theorem",
+   "block": "wt-fx",
+   "tip": "Kf − Ki = work by the net force."
+  },
+  "we-method": {
+   "label": "Using the WE theorem",
+   "block": "wt-l1",
+   "tip": "List all forces, add their works, equate to ΔK."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "we-derivation",
+   "id": "7f06e34d-04cf-4d09-b410-a72fa2195f3e",
+   "name": "Derivation of the work-energy relation",
+   "blocks": [
+    {
+     "id": "we-p0",
+     "type": "para",
+     "level": "core",
+     "text": "The work-energy theorem is not a new law: it comes straight out of a kinematic equation you already know. Follow how it appears.",
+     "concepts": [
+      "we-derivation"
+     ]
+    },
+    {
+     "id": "we-der1",
+     "type": "derivation",
+     "level": "core",
+     "title": "From kinematics to the work-energy relation (one dimension)",
+     "given": "constant acceleration $a$; initial speed $u$, final speed $v$, distance $s$",
+     "steps": [
+      {
+       "latex": "v^2 - u^2 = 2as",
+       "why": "third equation of motion (Chapter 2), constant acceleration"
+      },
+      {
+       "latex": "\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = mas",
+       "why": "multiply both sides by m/2"
+      },
+      {
+       "latex": "ma = F",
+       "why": "Newton's second law"
+      },
+      {
+       "latex": "\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = Fs",
+       "why": "so the right side is force × distance"
+      }
+     ],
+     "result": "\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = Fs",
+     "quick": "$v^2 - u^2 = 2as$, times $m/2$ and with $F = ma$: $\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = Fs$.",
+     "concepts": [
+      "we-derivation"
+     ]
+    },
+    {
+     "id": "we-der2",
+     "type": "derivation",
+     "level": "core",
+     "title": "The same in three dimensions (vectors)",
+     "given": "acceleration $\\mathbf{a}$ and displacement $\\mathbf{d}$ as vectors",
+     "steps": [
+      {
+       "latex": "v^2 - u^2 = 2\\,\\mathbf{a}\\cdot\\mathbf{d}",
+       "why": "the vector form of the same kinematic relation"
+      },
+      {
+       "latex": "\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = m\\,\\mathbf{a}\\cdot\\mathbf{d}",
+       "why": "multiply by m/2"
+      },
+      {
+       "latex": "m\\mathbf{a} = \\mathbf{F}",
+       "why": "Newton's second law"
+      }
+     ],
+     "result": "\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = \\mathbf{F}\\cdot\\mathbf{d}",
+     "quick": "In 3D: $\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = \\mathbf{F}\\cdot\\mathbf{d}$.",
+     "concepts": [
+      "we-derivation"
+     ]
+    },
+    {
+     "id": "we-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Look at the two sides. The left side is the change in **half the mass times the square of the speed**. The right side is the **displacement times the component of the force along it**. Each side deserves a name, which is exactly how *kinetic energy* and *work* are defined.",
+     "concepts": [
+      "we-derivation"
+     ]
+    },
+    {
+     "id": "we-chk1",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "we-chk1-q1",
+       "q": "The work-energy relation for constant force follows from:",
+       "options": [
+        "$v^2 - u^2 = 2as$ and Newton's second law",
+        "$v = u + at$ and Newton's third law",
+        "$s = ut + \\tfrac{1}{2}at^2$ alone",
+        "conservation of momentum"
+       ],
+       "answer": 0,
+       "why": "Multiply $v^2 - u^2 = 2as$ by $m/2$ and use $F = ma$."
+      },
+      {
+       "id": "we-chk1-q2",
+       "q": "In $\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = \\mathbf{F}\\cdot\\mathbf{d}$, the right side is:",
+       "options": [
+        "the change in kinetic energy",
+        "the force times the time",
+        "the power",
+        "the work done by the force"
+       ],
+       "answer": 3,
+       "why": "Displacement times the component of force along it is the work done."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "work-ke-definitions",
+   "id": "d758f7dc-98f1-408b-8d59-14232fcba146",
+   "name": "Definitions of work and kinetic energy",
+   "blocks": [
+    {
+     "id": "wd-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Kinetic energy (K)",
+     "text": "Half the mass times the square of the speed: $K = \\tfrac{1}{2}mv^2$. It is the energy a body has **because it moves**; a scalar, never negative.",
+     "latex": "K = \\tfrac{1}{2}mv^2",
+     "quick": "$K = \\tfrac{1}{2}mv^2$; scalar, $\\ge 0$.",
+     "concepts": [
+      "ke-def"
+     ]
+    },
+    {
+     "id": "wd-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Work (W)",
+     "text": "**Work is done by a force on a body over a certain displacement.** It equals the displacement times the component of the force along the displacement: $W = \\mathbf{F}\\cdot\\mathbf{d}$.",
+     "latex": "W = \\mathbf{F}\\cdot\\mathbf{d}",
+     "quick": "$W = \\mathbf{F}\\cdot\\mathbf{d}$: done *by a force*, *on a body*, *over a displacement*.",
+     "concepts": [
+      "work-def"
+     ]
+    },
+    {
+     "id": "wd-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**By which force?** Work always belongs to a particular force (gravity, friction, your push) or to the net force.",
+      "**On which body?** The same force can do work on one body and none on another.",
+      "**Over which displacement?** No displacement, no work."
+     ],
+     "title": "Three questions every work statement must answer",
+     "quick": "Work: by which force, on which body, over which displacement.",
+     "concepts": [
+      "work-def"
+     ]
+    },
+    {
+     "id": "wd-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "\\\"Calculate the work done\\\" is incomplete on its own. Always settle **which force** (or group of forces) does the work on **which body** over **which displacement**.",
+     "quick": "Always name the force, the body and the displacement.",
+     "concepts": [
+      "work-def"
+     ]
+    },
+    {
+     "id": "wd-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "wd-chk-q1",
+       "q": "Which statement about kinetic energy is correct?",
+       "options": [
+        "it can be negative when the body moves backwards",
+        "it is a vector along the velocity",
+        "it is a scalar that is never negative",
+        "it depends only on the mass"
+       ],
+       "answer": 2,
+       "why": "$K = \\tfrac{1}{2}mv^2 \\ge 0$ and has no direction."
+      },
+      {
+       "id": "wd-chk-q2",
+       "q": "A body's speed doubles. Its kinetic energy becomes:",
+       "options": [
+        "twice",
+        "four times",
+        "the same",
+        "half"
+       ],
+       "answer": 1,
+       "why": "$K \\propto v^2$, so $2^2 = 4$ times."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "we-theorem-constant",
+   "id": "b79154a5-2d71-462b-84c8-e2a750e96d1f",
+   "name": "Work-energy theorem for a constant force",
+   "blocks": [
+    {
+     "id": "wt-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Work-energy (WE) theorem",
+     "latex": "K_f - K_i = W",
+     "where": [
+      [
+       "K_f",
+       "final kinetic energy"
+      ],
+      [
+       "K_i",
+       "initial kinetic energy"
+      ],
+      [
+       "W",
+       "work done by the **net** force (all forces together)"
+      ]
+     ],
+     "note": "The change in kinetic energy of a particle is equal to the work done on it by the net force.",
+     "quick": "$K_f - K_i = W_{\\text{net}}$: change in kinetic energy = work by the net force.",
+     "concepts": [
+      "we-theorem"
+     ]
+    },
+    {
+     "id": "wt-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "Choose the body and its start and end points.",
+      "List **every** force on it (gravity, normal force, friction, air resistance, applied forces).",
+      "Find the work done by each force over the displacement (sign included).",
+      "Add them: $W_{\\text{net}} = W_1 + W_2 + \\dots$",
+      "Set $W_{\\text{net}} = K_f - K_i$ and solve for the unknown."
+     ],
+     "title": "Using the theorem, step by step",
+     "concepts": [
+      "we-method"
+     ]
+    },
+    {
+     "id": "wt-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The theorem is powerful because you can use it **without knowing the force in detail**. In the raindrop below, the air's resistive force is unknown at every instant, yet its total work follows from the change in {{fig-rain.kinetic|kinetic}} energy.",
+     "concepts": [
+      "we-method"
+     ]
+    },
+    {
+     "id": "wt-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 5.2** A raindrop of mass $1.00$ g falls from a height of $1.00$ km and hits the ground at $50.0$ m s$^{-1}$. (a) What is the work done by gravity? (b) What is the work done by the unknown resistive force? ($g = 10$ m s$^{-2}$)",
+     "steps": [
+      "Change in kinetic energy (starting from rest): $\\Delta K = \\tfrac{1}{2}mv^2 - 0 = \\tfrac{1}{2}\\times10^{-3}\\times50\\times50 = 1.25$ J.",
+      "(a) Work by gravity: $W_g = mgh = 10^{-3}\\times10\\times10^{3} = 10.0$ J.",
+      "(b) WE theorem: $\\Delta K = W_g + W_r$, so $W_r = \\Delta K - W_g = 1.25 - 10 = -8.75$ J.",
+      "$W_r$ is **negative**: the resistive force opposes the motion and takes most of the energy gravity supplies."
+     ],
+     "concepts": [
+      "we-theorem"
+     ]
+    },
+    {
+     "id": "blk-fig-rain",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fig-rain",
+     "tool": "energy_bars",
+     "params": {
+      "states": [
+       {
+        "label": "start (1 km up)",
+        "K": 0,
+        "U": 10
+       },
+       {
+        "label": "at the ground",
+        "K": 1.25,
+        "U": 0,
+        "Q": 8.75
+       }
+      ]
+     },
+     "caption": "Where the raindrop's 10 J goes: only 1.25 J becomes kinetic energy; 8.75 J is taken by air resistance.",
+     "concepts": [
+      "we-theorem"
+     ]
+    },
+    {
+     "id": "wt-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The $W$ in the theorem is the work by the **net** force. Using the work of just one force (say, only gravity) gives a wrong $\\Delta K$ whenever other forces also do work.",
+     "quick": "$\\Delta K$ = work by **all** forces together.",
+     "concepts": [
+      "we-theorem"
+     ]
+    },
+    {
+     "id": "wt-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "A body slows down on a rough floor. Use the WE theorem to say what the friction did.",
+     "average": "Friction did work, so energy changed.",
+     "topper": "The kinetic energy decreased, so $W_{\\text{net}} = K_f - K_i < 0$. Gravity and the normal force do no work on a horizontal floor, so the negative work is friction's: it acts opposite to the displacement ($\\theta = 180^\\circ$).",
+     "why": "The topper names the sign of $\\Delta K$, rules out the other forces, and gives friction's angle.",
+     "concepts": [
+      "we-theorem"
+     ]
+    },
+    {
+     "id": "wt-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "wt-chk-q1",
+       "q": "A 2 kg body speeds up from 2 m/s to 4 m/s. The work done by the net force is:",
+       "options": [
+        "12 J",
+        "4 J",
+        "8 J",
+        "16 J"
+       ],
+       "answer": 0,
+       "why": "$\\Delta K = \\tfrac{1}{2}\\times2\\times(16 - 4) = 12$ J."
+      },
+      {
+       "id": "wt-chk-q2",
+       "q": "In Example 5.2, the work done by the resistive force is negative because:",
+       "options": [
+        "gravity does negative work",
+        "the drop's kinetic energy decreases",
+        "the drop starts at rest",
+        "the force opposes the motion"
+       ],
+       "answer": 3,
+       "why": "A force opposite to the displacement does negative work ($\\theta = 180^\\circ$)."
+      }
+     ],
+     "explain": {
+      "prompt": "State the work-energy theorem and explain why it lets you find the work of an unknown force.",
+      "key_points": [
+       "$K_f - K_i = W$, where $W$ is the work done by the net force",
+       "W is the sum of the works of all the forces on the body",
+       "If the speeds are known, $\\Delta K$ is known",
+       "Subtract the works of the known forces to get the unknown one (e.g. air resistance)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "From $v^2 - u^2 = 2as$ and $F = ma$: $\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2 = Fs$; in 3D the right side is $\\mathbf{F}\\cdot\\mathbf{d}$.",
+  "Kinetic energy $K = \\tfrac{1}{2}mv^2$: a scalar, never negative.",
+  "Work $W = \\mathbf{F}\\cdot\\mathbf{d}$: done by a force, on a body, over a displacement.",
+  "WE theorem: $K_f - K_i = W$, with $W$ the work by the **net** force.",
+  "Use it to find the work of an unknown force: raindrop, $W_r = \\Delta K - W_g = -8.75$ J.",
+  "Doubling the speed makes the kinetic energy four times."
+ ]
+}

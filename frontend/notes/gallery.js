@@ -55,7 +55,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         let params = labelled(f.tool) && state.mode !== 'text' ? Object.assign({}, f.params, { label_mode: state.mode }) : f.params;
         // phones: panels stack in one column so their labels stay readable
         if (f.tool === 'panels' && narrow() && suffix !== 'lg') params = Object.assign({}, params, { columns: 1 });
-        return F.renderSafe(f.tool, params, { id: safeId(`${f.id}-${suffix}`), label: f.title || f.caption || f.tool });
+        // figures with sliders (physics tools) are live in the bank too; f.controls narrows or retunes them
+        return (F.renderLive || F.renderSafe)(f.tool, params, { id: safeId(`${f.id}-${suffix}`), label: f.title || f.caption || f.tool, controls: f.controls });
     };
     const isWide = svgText => {
         const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svgText);
@@ -87,7 +88,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function card(c, f, d) {
         const svgText = d.svgText;
-        const ref = f.book_ref || (f.origin === 'notes' ? `Notes ${f.section}` : f.id);
+        const ref = f.book_ref || (f.origin === 'notes' ? `Notes ${f.section}` : f.origin === 'extra' ? 'Beyond the book' : f.id);
         const key = state.mode === 'numbers' && labelled(f.tool) && F.bio ? (() => { try { return F.bio.answerKey(f.tool, f.params, { id: safeId(`${f.id}-key`) }); } catch (e) { return []; } })() : [];
         const status = f.status === 'error'
             ? `<span class="fg-pill bad" title="${esc((f.errors || []).join('; '))}"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> needs a fix</span>`
@@ -117,13 +118,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         $('#fg-count').textContent = total === all ? `${all} figures · ${chapters.length} chapters` : `${total} of ${all} figures`;
         if (!list.length) { main.innerHTML = '<p class="fg-empty">No figures match. Clear the search or filters.</p>'; rail.innerHTML = ''; return; }
         main.innerHTML = list.map(c => {
-            const tb = c.shown.filter(f => f.origin === 'textbook'), nt = c.shown.filter(f => f.origin !== 'textbook');
+            const tb = c.shown.filter(f => f.origin === 'textbook'), ex = c.shown.filter(f => f.origin === 'extra'), nt = c.shown.filter(f => f.origin !== 'textbook' && f.origin !== 'extra');
             const errs = (c.figures || []).filter(f => f.status === 'error').length;
             return `<section class="fg-chapter" id="ch-${esc(c.chapter_id)}">
                 <div class="fg-ch-head"><span class="eyebrow">${esc([c.class, c.subject, c.unit].filter(Boolean).join(' · '))}</span>
                     <h2><span class="num">Chapter ${esc(c.chapter_number)} ·</span> ${esc(c.chapter)}</h2>
-                    <div class="meta">${c.textbook ? `<span class="fg-pill"><i class="fa-solid fa-book" aria-hidden="true"></i> ${c.textbook} from the textbook</span>` : ''}${c.notes ? `<span class="fg-pill"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> ${c.notes} in notes</span>` : ''}${errs ? `<span class="fg-pill bad">${errs} need a fix</span>` : ''}</div></div>
+                    <div class="meta">${c.textbook ? `<span class="fg-pill"><i class="fa-solid fa-book" aria-hidden="true"></i> ${c.textbook} from the textbook</span>` : ''}${c.extra ? `<span class="fg-pill"><i class="fa-solid fa-flask" aria-hidden="true"></i> ${c.extra} beyond the book</span>` : ''}${c.notes ? `<span class="fg-pill"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> ${c.notes} in notes</span>` : ''}${errs ? `<span class="fg-pill bad">${errs} need a fix</span>` : ''}</div></div>
                 ${tb.length ? `<h3 class="fg-group-title">From the textbook${c.book ? ` · ${esc(c.book)}` : ''}</h3>${grid(c, tb)}` : ''}
+                ${ex.length ? `<h3 class="fg-group-title">Beyond the book${c.extra_title ? ` · ${esc(c.extra_title)}` : ''}</h3>${grid(c, ex)}` : ''}
                 ${nt.length ? `<h3 class="fg-group-title">Used in notes</h3>${grid(c, nt)}` : ''}
             </section>`;
         }).join('');
@@ -135,6 +137,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             html += `<a href="#ch-${esc(c.chapter_id)}" data-ch="ch-${esc(c.chapter_id)}"><span>${esc(c.chapter_number)}. ${esc(c.chapter)}</span><span class="n">${c.shown.length}</span></a>`;
         });
         rail.innerHTML = html;
+        if (F.wireLive) F.wireLive(main);
         watchChapters();
     }
 
@@ -189,6 +192,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!f) return;
         $('#fg-dlg-title').textContent = `${f.book_ref || `Notes ${f.section}`} · ${f.title || ''}`;
         $('#fg-dlg-fig').innerHTML = draw(f, 'lg');
+        if (F.wireLive) F.wireLive($('#fg-dlg-fig'));
         $('#fg-dlg-cap').textContent = `${f.caption || ''}${c ? `  (${c.subject}, Chapter ${c.chapter_number})` : ''}`;
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     }

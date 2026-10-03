@@ -94,6 +94,13 @@ paragraph links to, so a paragraph without links loses its figure.
 - Link the words the student reads naturally ("the {{fig-x.diaphragm|diaphragm}} contracts"), not a separate
   "see figure" sentence.
 - Place the figure right after the first paragraph or list that explains it.
+- **Each drawing appears once per topic.** Never place two figures that show the same drawing (for example the textbook
+  heart and a "valves" or "conduction" version of it): place the textbook figure once and link every word to it.
+- **Explain every labelled part.** For each label in a figure you place, the text must name that part, say what it is
+  or does, and link it (`{{fig.part|...}}`). A student who never opens the book must be able to read every label.
+- **Link a word only to the part that shows exactly that thing**, never to a whole panel or a different part.
+- **Teach, do not narrate the picture.** Never write sentences like "the bar is longest", "the box lists…", "the alveoli
+  point lies high" or "in the figure…". State the fact, and link its words to the figure.
 
 ## Output JSON shape
 
@@ -110,7 +117,28 @@ paragraph links to, so a paragraph without links loses its figure.
 
 ## Rules
 
-1. Cover EVERY fact of the source section, each in the subtopic it belongs to.
+1. Cover EVERY fact of the source section, each in the subtopic it belongs to. **The note replaces the textbook**: the
+   student reads only this note, never the book. So:
+   - every idea of every textbook sentence is present, and every term the book prints in **bold** or *italics* is used
+     and explained;
+   - explain, do not summarise: a book paragraph becomes full sentences that keep its reasoning (how and why), never a
+     list of fragments; lists and tables organise what the paragraphs have explained, and are added for revision;
+   - add the *why* the book leaves implicit (why the closed system can be regulated, why O is the universal donor), using
+     only the book's own facts, so the student understands faster than from the book itself;
+   - keep the book's order: subtopics, and the content inside each, follow the sequence of the source section;
+   - never mention "the textbook" or "the book" in the note.
+
+   **Depth means precision, not length** (the style example shows it). Keep sentences short and exact, and:
+   - open a subtopic with what the student must hold on to (a definition in exam wording, or the one idea everything
+     else hangs on), then the facts in the order they build on each other;
+   - where the source gives a fact without its reason, add the reason from the source's own facts in a clause
+     ("Archaebacteria survive harsh habitats **because of** a different cell wall structure");
+   - turn comparisons into a table (A vs B, rule vs exception), sequences into numbered steps, and give the figure a
+     paragraph that walks through its parts in order, each linked;
+   - a `trap` is the specific wrong answer students give (two things swapped, a misread rule), never a restatement;
+     a `hook` is a real memory aid (a name's meaning, a pattern), never filler;
+   - every `check` has 2 MCQs on what students get wrong and an `explain` prompt (with 3–4 key_points) that makes the
+     student say the idea in words.
 2. Define 2–4 concepts per subtopic: the ideas exam questions test and students get wrong. Keys are kebab-case and
    start with the subtopic key. Each concept's `block` must be an existing block id.
 3. Each subtopic has at least one core block, at least one `list` or `table`, and exactly one `check` block at the end.

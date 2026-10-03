@@ -1,0 +1,55 @@
+{
+ "tool": "vector_diagram",
+ "params": {
+  "title": "Adding the three forces head-to-tail",
+  "vectors": [
+   {
+    "label": "F₁ = 10 N east",
+    "name": "F1",
+    "mag": 10,
+    "angle": 0,
+    "color": "ink",
+    "side": "r"
+   },
+   {
+    "label": "F₂ = 10 N north",
+    "name": "F2",
+    "mag": 10,
+    "angle": 90,
+    "from": "head:F1",
+    "slide": true,
+    "color": "a"
+   },
+   {
+    "label": "F₃ = 5 N southwest",
+    "name": "F3",
+    "mag": 5,
+    "angle": 225,
+    "from": "head:F2",
+    "slide": true,
+    "color": "amber"
+   },
+   {
+    "label": "Fₙₑₜ",
+    "name": "Fnet",
+    "sum": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "color": "v",
+    "value": true,
+    "side": "r"
+   }
+  ],
+  "arcs": [
+   {
+    "of": "F1",
+    "label": "0°"
+   }
+  ],
+  "build": true,
+  "unit": "N",
+  "values": true
+ }
+}
