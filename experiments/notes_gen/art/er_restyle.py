@@ -23,6 +23,16 @@ ENVELOPE = {103}
 INNER = {197}
 PORES = {169, 170, 241, 242}
 
+# the figure's parts, so hovering a label lights its part (data-figpart="%%part"; %% becomes "<figure id>:")
+PART = {}
+for i in list(range(1, 5)) + list(range(172, 182)): PART[i] = 'smooth_er'
+for i in list(range(6, 30)) + list(range(91, 103)) + [104, 171]: PART[i] = 'rough_er'
+for i in range(129, 169): PART[i] = 'ribosome'
+for i in (103, 197, 198): PART[i] = 'nucleus'
+for i in (169, 170, 241, 242): PART[i] = 'nucleus_pore'
+for i, e in enumerate(shapes):
+    if i in PART and i not in DROP: e.set('data-figpart', '%%' + PART[i])
+
 for i in sorted(DROP, reverse=True):
     e = shapes[i]; parent[e].remove(e)
 
@@ -142,6 +152,7 @@ for i, e in enumerate(shapes):
             attrs = {k: v for k, v in e.attrib.items() if k not in ('d', 'transform', 'id')}
             u1 = ET.Element(q('use'), dict(attrs, **{'{%s}href' % NS['xlink']: '#' + sid}))
             u2 = ET.Element(q('use'), {'{%s}href' % NS['xlink']: '#' + sid, 'fill': 'url(#qx-hatch)', 'stroke': 'none'})
+            if e.get('data-figpart'): u2.set('data-figpart', e.get('data-figpart'))
             p = parent[e]; k = list(p).index(e); p.remove(e); p.insert(k, u1); p.insert(k + 1, u2)
 
 # the rough ER cut edges: bold cream band with ink on both sides
