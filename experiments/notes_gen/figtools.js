@@ -9,6 +9,7 @@ const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio.js'));   // biology tools register themselves
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-diversity.js'));   // + their base drawings, unit by unit
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-physiology.js'));   // Human Physiology unit (Ch 15 on)
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-cell.js'));   // Cell unit (Ch 8–10) + shared cell components
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js'));   // physics tools (with sliders for the notes)
 
 const [cmd, arg] = process.argv.slice(2);
