@@ -402,6 +402,7 @@ def main():
         copy = ''.join(re.sub(r' data-(i|figpart)="[^"]*"', '', m.group(0)) for m in re.finditer(r'<(\w+)[^>]*?data-i="(\d+)"[^>]*?(?:/>|>\s*</>)', M['flat']) if int(m.group(2)) in src_ids)
         if r.get('mode') == 'stroke': copy = re.sub(r' fill="[^"]*"', ' fill="none"', copy)
         body += f'<g clip-path="url(#{cid})"><g data-figpart="%%{part}">{copy}</g></g>'
+    body += cfg.get('extra', '')                      # shapes the source lacks, in source units, tagged data-figpart="%%part"
     defs = M['defs'] + clips
     for c0, c1 in (cfg.get('recolour') or {}).items():
         h = c0.lstrip('#'); rgbs = 'rgb(%d, %d, %d)' % tuple(int(h[k:k + 2], 16) for k in (0, 2, 4))
@@ -429,7 +430,7 @@ def main():
 
     credit = a.credit if a.credit is not None else cfg.get('credit', meta.get('credit', ''))
     cfg.update({'src': src, 'slide': slide, 'base': a.base, 'source': meta, 'credit': credit, 'group_count': len(groups), 'groups': mapping,
-                'regions': cfg.get('regions', {}), 'vb': cfg.get('vb'), 'shapes': cfg.get('shapes', {}), 'recolour': cfg.get('recolour', {}), 'anchors': cfg.get('anchors', {}),
+                'regions': cfg.get('regions', {}), 'extra': cfg.get('extra', ''), 'vb': cfg.get('vb'), 'shapes': cfg.get('shapes', {}), 'recolour': cfg.get('recolour', {}), 'anchors': cfg.get('anchors', {}),
                 'groups_info': [{k: g[k] for k in ('g', 'name', 'colour', 'kind', 'box')} | {'n': len(g['ids'])} for g in groups]})
     cfg_path.write_text(json.dumps(cfg, indent=1), encoding='utf-8')
     (W / 'art.json').write_text(json.dumps({'art': art, 'vb': vb, 'anchors': anchors, 'credit': credit}), encoding='utf-8')

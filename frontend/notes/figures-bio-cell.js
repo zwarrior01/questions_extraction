@@ -674,42 +674,15 @@
     });
 
     // Fig 8.10 (b) Cilium / flagellum in cross-section: the 9 + 2 axoneme
+    // Fig 8.10 (b) section of cilium / flagellum: the cross-section of Mariana Ruiz's cilium (public domain, Wikimedia
+    // Commons), its dynein arms kept, plus the central sheath round the central pair, which that drawing leaves out
     add('axoneme', {
         title: 'Section of cilium / flagellum: the 9 + 2 array (Fig 8.10 b)',
         W: 760, H: 470, cols: { left: 200, right: 560, top: 10, bottom: 460 },
         parts: { plasma_membrane: ['Plasma\nmembrane', 'right'], doublet: ['Peripheral\nmicrotubules\n(doublets)', 'right'], interdoublet_bridge: ['Interdoublet\nbridge', 'right'],
             central_microtubule: ['Central\nmicrotubule', 'right'], radial_spoke: ['Radial\nspoke', 'left'], central_sheath: ['Central\nsheath', 'left'] },
         default_labels: ['plasma_membrane', 'doublet', 'interdoublet_bridge', 'central_microtubule', 'radial_spoke', 'central_sheath'],
-        draw(id) {
-            const C0 = [380, 236], R0 = 196, Rd = 150, A = {};
-            let s = moreDefs(id) + g(id, 'plasma_membrane', circ(C0, R0, PX.axon, PX.mem, 9));
-            A.plasma_membrane = [[C0[0] + R0 * Math.cos(-1.1), C0[1] + R0 * Math.sin(-1.1)]];
-            const at = (r, t) => [C0[0] + r * Math.cos(t), C0[1] + r * Math.sin(t)];
-            let spokes = '', links = '', dbl = '';
-            for (let k = 0; k < 9; k++) {
-                const t = -Math.PI / 2 + 2 * Math.PI * k / 9, tn = t + 2 * Math.PI / 9;
-                const a = at(Rd, t - 0.07), b = at(Rd + 4, t + 0.1);
-                spokes += `<path d="M${R1(at(Rd - 22, t - 0.07)[0])},${R1(at(Rd - 22, t - 0.07)[1])} L${R1(at(70, t)[0])},${R1(at(70, t)[1])}" style="fill:none;stroke:${PX.tubule}" stroke-width="3"/>`
-                    + circ(at(66, t), 6, PX.tubule);
-                links += `<path d="M${R1(at(Rd + 4, t + 0.2)[0])},${R1(at(Rd + 4, t + 0.2)[1])} L${R1(at(Rd - 2, tn - 0.17)[0])},${R1(at(Rd - 2, tn - 0.17)[1])}" style="fill:none;stroke:#3E9A2A" stroke-width="2.4"/>`;
-                const bB = at(Rd + 3, t + 0.15);
-                dbl += circ(bB, 17, '#FFFFFF', PX.tubule, 3) + circ(a, 20, '#FFFFFF', PX.tubule, 3.2) + circ(a, 6, '#D8DEE6') + circ(bB, 5, '#D8DEE6');
-                // dynein arms on the A tubule, reaching towards the next doublet
-                dbl += `<path d="M${R1(at(Rd - 12, t - 0.2)[0])},${R1(at(Rd - 12, t - 0.2)[1])} l${R1(-7 * Math.sin(t))},${R1(7 * Math.cos(t))}" style="fill:none;stroke:${PX.tubule}" stroke-width="2.4"/>`;
-                if (k === 1) { A.doublet = [b]; A.radial_spoke = [at(110, t)]; }
-                if (k === 2) A.interdoublet_bridge = [at(Rd + 2, t + 0.36)];
-                void b;
-            }
-            s += g(id, 'radial_spoke', spokes) + g(id, 'interdoublet_bridge', links) + g(id, 'doublet', dbl);
-            // central sheath and the central pair joined by a bridge
-            s += g(id, 'central_sheath', `<path d="M${C0[0] - 40},${C0[1] - 58} A70,70 0 0,0 ${C0[0] - 40},${C0[1] + 58}" style="fill:none;stroke:${PX.sheath}" stroke-width="9" stroke-linecap="round"/>`
-                + `<path d="M${C0[0] + 40},${C0[1] - 58} A70,70 0 0,1 ${C0[0] + 40},${C0[1] + 58}" style="fill:none;stroke:${PX.sheath}" stroke-width="9" stroke-linecap="round"/>`);
-            A.central_sheath = [[C0[0] - 68, C0[1] - 6]];
-            s += g(id, 'central_microtubule', `<line x1="${C0[0] - 30}" y1="${C0[1]}" x2="${C0[0] + 30}" y2="${C0[1]}" style="stroke:#3E9A2A" stroke-width="5"/>`
-                + circ([C0[0] - 34, C0[1]], 18, '#FFFFFF', PX.tubule, 3.2) + circ([C0[0] + 34, C0[1]], 18, '#FFFFFF', PX.tubule, 3.2));
-            A.central_microtubule = [[C0[0] + 46, C0[1] + 10]];
-            return { svg: s, anchors: A };
-        }
+        draw: id => art(id, 'axoneme', 225, 45, 310, 760, 470)
     });
 
     // Fig 8.12 Chromosome with kinetochore
