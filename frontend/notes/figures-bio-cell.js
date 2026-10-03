@@ -230,6 +230,139 @@
         return { svg: g(id, pre, s), at: A };
     };
 
+    /* Golgi apparatus as the book draws it (Fig 8.6): a stack of five curved, disc-shaped cisternae cut open
+       through the middle. Each cut face shows the membrane (cream) round the dark lumen; behind it the half-disc
+       of the sac recedes to the right, so the stack reads in depth. The first (cis) sac bulges into a lobe, the
+       second is cut through a gap, the fourth sits a little deeper (its rim shows only at the tips), and the last
+       (trans) sac has a pore in its surface and a vesicle budding from its edge. Traced from the book's
+       proportions: local units are the book figure's pixels / 1276, centred on the stack. */
+    const GS = {
+        // centre line of each cut face (book px, top to bottom), half-width, depth of the half-disc, its profile
+        sacs: [
+            { pts: [[304, 402], [295, 450], [285, 500], [271, 550], [258, 600], [244, 650], [225, 710], [198, 790], [172, 850], [158, 900], [148, 950], [146, 990], [150, 1012]],
+                hw: 45, D: 150, p: 0.7,
+                lobe: [[236, 690], [196, 700], [168, 690], [140, 662], [96, 650], [50, 672], [26, 728], [38, 790], [88, 822], [142, 814], [176, 792], [228, 808]] },
+            { pts: [[400, 318], [407, 350], [415, 400], [406, 450], [387, 500], [367, 550], [348, 600], [328, 650], [312, 700], [296, 750], [280, 800], [272, 845],
+                [270, 900], [265, 950], [261, 1000], [260, 1050], [263, 1100], [265, 1116]], hw: 40, D: 150, p: 0.7, cut: [728, 850] },
+            { pts: [[531, 252], [545, 330], [551, 400], [546, 450], [534, 500], [509, 550], [476, 600], [443, 650], [414, 700], [391, 750], [377, 800], [367, 850],
+                [360, 900], [358, 1000], [362, 1050], [368, 1100], [372, 1138]], hw: 49, D: 160, p: 0.6 },
+            { pts: [[590, 68], [612, 150], [640, 250], [650, 330], [640, 420], [612, 520], [580, 610], [540, 710], [505, 800], [482, 900], [470, 1000], [472, 1100], [488, 1194]],
+                hw: 46, D: 175, p: 0.4, deep: true },
+            { pts: [[812, 356], [800, 400], [788, 450], [771, 500], [751, 550], [726, 600], [698, 650], [674, 700], [651, 750], [631, 800], [615, 850], [603, 900],
+                [598, 950], [599, 1000], [601, 1050], [608, 1090], [615, 1112]], hw: 47, D: 155, p: 0.75, pore: [0.6, 0.5],
+                bud: { y: 730, beads: [[-14, 10, 48], [26, -16, 30], [62, -40, 38], [100, -72, 22], [148, -110, 70]] } }
+        ],
+        dir: [1, -0.1], rim: 10
+    };
+    // an open Catmull-Rom curve through control points
+    function spline(ctrl, per = 12) {
+        const c = [ctrl[0], ...ctrl, ctrl[ctrl.length - 1]], out = [];
+        for (let i = 1; i < c.length - 2; i++) {
+            const p0 = c[i - 1], p1 = c[i], p2 = c[i + 1], p3 = c[i + 2];
+            for (let k = 0; k < per; k++) {
+                const t = k / per, t2 = t * t, t3 = t2 * t;
+                out.push([0, 1].map(j => 0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+            }
+        }
+        out.push(ctrl[ctrl.length - 1]);
+        return out;
+    }
+    function golgiDefs(id, a, b) {
+        const us = `gradientUnits="userSpaceOnUse" x1="${R1(a[0])}" y1="${R1(a[1])}" x2="${R1(b[0])}" y2="${R1(b[1])}"`;
+        return `<defs><linearGradient id="${id}-gsurf" x1="1" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#F0BC94"/><stop offset="0.45" stop-color="#D47F5C"/><stop offset="1" stop-color="#9C3424"/></linearGradient>`
+            + `<linearGradient id="${id}-gsurf2" x1="1" y1="0.2" x2="0" y2="0.9"><stop offset="0" stop-color="#EBB38A"/><stop offset="0.35" stop-color="#C55A3C"/><stop offset="1" stop-color="#8E2C1E"/></linearGradient>`
+            + `<linearGradient id="${id}-glum" ${us}><stop offset="0" stop-color="#76594A"/><stop offset="0.35" stop-color="#5C4337"/><stop offset="0.7" stop-color="#6A4E40"/><stop offset="1" stop-color="#7E5E4C"/></linearGradient>`
+            + `<linearGradient id="${id}-gdeep" ${us}><stop offset="0" stop-color="#5E4438"/><stop offset="1" stop-color="#3E2A22"/></linearGradient>`
+            + `<radialGradient id="${id}-gpore" cx="0.6" cy="0.35" r="0.8"><stop offset="0" stop-color="#F2F2F2"/><stop offset="0.6" stop-color="#9A9A9A"/><stop offset="1" stop-color="#4A4A4A"/></radialGradient>`
+            + `<linearGradient id="${id}-gbud" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CDA0"/><stop offset="0.55" stop-color="#E3A27A"/><stop offset="1" stop-color="#C8684A"/></linearGradient>`
+            + `<pattern id="${id}-ghatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#FFFFFF" stroke-width="1.1" opacity="0.16"/></pattern>`
+            + `<pattern id="${id}-glhatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#2A1A12" stroke-width="0.7" opacity="0.22"/></pattern></defs>`;
+    }
+    CELL.golgiStack = function (id, o) {
+        const T = frame(o), pre = o.part || 'golgi', u = o.s / 1276, A = {};
+        const L = (x, y) => T((x - 540) / 1276, (y - 640) / 1276);          // book px -> figure
+        const ink = '#24160F', cream = '#FFF7C4';
+        let s = '';
+        GS.sacs.forEach((sac, k) => {
+            const cl = spline(sac.pts, 10), n = cl.length - 1;
+            // right-hand normal (away from the viewer's left) at each point, in book px
+            const nor = cl.map((q, i) => { const a = cl[Math.max(0, i - 1)], b = cl[Math.min(n, i + 1)], tx = b[0] - a[0], ty = b[1] - a[1], m = Math.hypot(tx, ty) || 1; return [ty / m, -tx / m]; });
+            const R = cl.map((q, i) => [q[0] + nor[i][0] * sac.hw, q[1] + nor[i][1] * sac.hw]);
+            const w = i => Math.pow(Math.max(0, Math.sin(Math.PI * i / n)), sac.p);
+            const B = R.map((q, i) => [q[0] + GS.dir[0] * sac.D * w(i), q[1] + GS.dir[1] * sac.D * w(i)]);
+            // the half-disc behind the cut face: shaded, hatched, with a shadow along the cut edge
+            const surf = path(R.concat(B.slice().reverse()).map(q => L(...q)));
+            const fillId = k === 4 ? 'gsurf2' : 'gsurf';
+            let sv = '';
+            let bud = null, budNecks = null;
+            if (sac.bud) {
+                // where the stalk leaves the sac's edge: the back-edge point nearest the traced height
+                let bi = 0;
+                B.forEach((q, i) => { if (Math.abs(q[1] - sac.bud.y) < Math.abs(B[bi][1] - sac.bud.y)) bi = i; });
+                const b0 = B[bi];
+                bud = sac.bud.beads.map(([x, y, r]) => [L(b0[0] + x, b0[1] + y), r * u]);
+                const v = sac.bud.beads[sac.bud.beads.length - 1], a = L(b0[0], b0[1] + 20), b = L(b0[0] + v[0] + v[2], b0[1] + v[1] - v[2]);
+                sv += `<defs><linearGradient id="${id}-gbudu" gradientUnits="userSpaceOnUse" x1="${R1(a[0])}" y1="${R1(a[1])}" x2="${R1(b[0])}" y2="${R1(b[1])}">`
+                    + '<stop offset="0" stop-color="#C8684A"/><stop offset="0.45" stop-color="#E3A27A"/><stop offset="1" stop-color="#F4D2A6"/></linearGradient></defs>';
+                // its outline goes under the sac's surface, its fill over it, so the two read as one membrane
+                // necks between the beads, so the chain narrows and swells smoothly instead of in cusps
+                const necks = (col, grow) => bud.slice(1).map(([c, r], i) => `<path d="M${R1(bud[i][0][0])},${R1(bud[i][0][1])} L${R1(c[0])},${R1(c[1])}" style="fill:none;stroke:${col}" stroke-width="${R1(2 * Math.min(r, bud[i][1]) * 0.9 + grow)}" stroke-linecap="round"/>`).join('');
+                budNecks = necks;
+                sv += necks(ink, 3) + bud.map(([c, r]) => circ(c, r + 1.5, ink)).join('');
+                A[`${pre}_vesicles`] = [L(b0[0] + v[0] + 30, b0[1] + v[1] + 45)];
+            }
+            sv += fill(surf, `url(#${id}-${fillId})`, ink, 1.6) + fill(surf, `url(#${id}-ghatch)`, 'none', 0);
+            const cid = `${id}-gc${k}`;
+            sv += `<clipPath id="${cid}"><path d="${surf}"/></clipPath><g clip-path="url(#${cid})">`
+                + line(path(R.map(q => L(...q)), false), '#3A140C', 30 * u * 1276 / 600, ' opacity="0.28"')
+                + line(path(R.map(q => L(...q)), false), '#3A140C', 12 * u * 1276 / 600, ' opacity="0.3"') + '</g>';
+            // the bud's fill stays outside the sac's surface (masked), but covers the sac's outline where the stalk leaves it
+            if (bud) sv += `<mask id="${id}-gbm${k}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>`
+                + `<path d="${surf}" fill="#000" stroke="#fff" stroke-width="4"/></mask><g mask="url(#${id}-gbm${k})">`;
+            if (bud) sv += budNecks(`url(#${id}-gbudu)`, 0) + bud.map(([c, r]) => circ(c, r, `url(#${id}-gbudu)`)).join('') + budNecks(`url(#${id}-ghatch)`, 0) + bud.map(([c, r]) => circ(c, r, `url(#${id}-ghatch)`)).join('') + '</g>';
+            if (sac.pore) {
+                const i = Math.round(sac.pore[0] * n), c = [R[i][0] + (B[i][0] - R[i][0]) * sac.pore[1], R[i][1] + (B[i][1] - R[i][1]) * sac.pore[1]], q = L(...c);
+                sv += `<ellipse cx="${R1(q[0])}" cy="${R1(q[1])}" rx="${R1(19 * u)}" ry="${R1(24 * u)}" transform="rotate(20 ${R1(q[0])} ${R1(q[1])})" style="fill:url(#${id}-gpore);stroke:${ink}" stroke-width="1.3"/>`
+                    + `<path d="M${R1(q[0] - 18 * u)},${R1(q[1] + 20 * u)} q${R1(8 * u)},${R1(16 * u)} ${R1(28 * u)},${R1(8 * u)}" style="fill:none;stroke:#FFFFFF" stroke-width="${R1(Math.max(1.4, 5 * u))}" stroke-linecap="round"/>`;
+                A[`${pre}_pore`] = [q];
+            }
+            s += g(id, k === 4 ? `${pre}_trans` : k === 0 ? `${pre}_cis` : '', sv);
+            // the cut face: ink outline, cream membrane, dark lumen; the deep sac shows its rim only at the tips
+            const pieces = [];
+            if (sac.cut) {
+                const a = cl.findIndex(q => q[1] >= sac.cut[0]), b = cl.findIndex(q => q[1] >= sac.cut[1]);
+                pieces.push(cl.slice(0, a + 1), cl.slice(b));
+            } else pieces.push(cl);
+            const W = sac.hw * 2 * u, m = GS.rim * u;
+            const dd = pieces.map(pc => path(pc.map(q => L(...q)), false));
+            let cf = '';
+            const lobe = sac.lobe ? blob(sac.lobe, 8).map(q => L(...q)) : null;
+            // each pass paints the lobe (a closed outline, grown or shrunk to the pass's width) and then the sac's band
+            const pass = (wd, col, rad) => (lobe ? (rad > 0 ? fill(path(lobe), col, col, 2 * rad) : fill(path(rad < 0 ? inset(lobe, rad) : lobe), col, 'none', 0)) : '')
+                + dd.map(d => `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="${R1(wd)}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+            cf += pass(W + 3, ink, 1.5) + pass(W, cream, 0);
+            cf += pass(W - 2 * m, sac.deep ? `url(#${id}-gdeep)` : `url(#${id}-glum)`, -m);
+            if (sac.deep) {
+                // the middle of the deep sac: lumen right out to the outline, edged in ink
+                const off = (i, sd) => [cl[i][0] + sd * nor[i][0] * (sac.hw + 8), cl[i][1] + sd * nor[i][1] * (sac.hw + 8)];
+                const ix = t => Math.round(t * n), lt = [], rt = [];
+                for (let i = ix(0.2); i <= ix(0.92); i++) lt.push(off(i, -1));
+                for (let i = ix(0.86); i >= ix(0.05); i--) rt.push(off(i, 1));
+                const did = `${id}-gd${k}`;
+                cf += `<clipPath id="${did}"><path d="${path(lt.concat(rt).map(q => L(...q)))}"/></clipPath>`
+                    + `<path d="${path(cl.map(q => L(...q)), false)}" clip-path="url(#${did})" style="fill:none;stroke:url(#${id}-gdeep)" stroke-width="${R1(W)}" stroke-linecap="butt"/>`;
+            }
+            cf += pass(W - 2 * m, `url(#${id}-glhatch)`, -m);
+            s += g(id, `${pre}_cisterna${k + 1}`, cf);
+            const top = L(cl[0][0] - nor[0][0] * sac.hw * 0.9 - 6, cl[0][1] + 40);
+            if (k === 2 || k === 3) (A[`${pre}_cisternae`] = A[`${pre}_cisternae`] || []).push(k === 3 ? L(cl[2][0] - sac.hw - 4, cl[2][1]) : L(cl[1][0] - sac.hw + 4, cl[1][1] - 18));
+            if (k === 0) A[`${pre}_cis`] = [L(cl[Math.round(0.85 * n)][0] - sac.hw, cl[Math.round(0.85 * n)][1])];
+            if (k === 4) A[`${pre}_trans`] = [L(B[Math.round(0.8 * n)][0] - 4, B[Math.round(0.8 * n)][1])];
+        });
+        A[pre] = [L(560, 120)];
+        return { svg: golgiDefs(id, L(300, 0), L(800, 1276)) + g(id, pre, s), at: A };
+    };
+
     // endoplasmic reticulum: rough (flattened sacs studded with ribosomes) or smooth (branching tubules)
     CELL.er = function (id, o) {
         const T = frame(o), rough = o.kind !== 'smooth', pre = o.part || (rough ? 'rough_er' : 'smooth_er'), R = rng(o.seed || 3);
@@ -481,12 +614,14 @@
         ['nucleus_nucleoplasm', 'nucleus_nucleolus', 'nucleus_pore', 'nucleus_envelope'],
         id => { const n = CELL.nucleus(id, { c: [350, 210], s: 360, detail: 'section', seed: 5 }); return { svg: cellDefs(id) + n.svg, anchors: n.at }; }));
 
-    // Fig 8.6 Golgi apparatus: cisternae stacked parallel, convex cis (forming) face, concave trans (maturing) face
-    add('golgi_apparatus', one(700, 440, { left: 160, right: 540, top: 10, bottom: 430 }, 'Golgi apparatus (Fig 8.6)',
-        { golgi_cisternae: ['Cisternae', 'left'], golgi_vesicles: ['Vesicles', 'right'], golgi_cis: ['cis (forming) face', 'right'],
-            golgi_trans: ['trans (maturing) face', 'right'] },
+    // Fig 8.6 Golgi apparatus, drawn as the book draws it: five curved cisternae cut open, receding in depth.
+    // The book labels only the cisternae; cis/trans faces, the budding vesicle and the pore are there to label.
+    add('golgi_apparatus', one(880, 600, { left: 180, right: 700, top: 10, bottom: 590 }, 'Golgi apparatus (Fig 8.6)',
+        { golgi_cisternae: ['Cisternae', 'left'], golgi_cis: ['cis (forming) face', 'left'], golgi_trans: ['trans (maturing) face', 'right'],
+            golgi_vesicles: ['Vesicle budding off', 'right'], golgi_pore: ['Pore (fenestra)', 'right'] },
         ['golgi_cisternae'],
-        id => { const gg = CELL.golgi(id, { c: [350, 210], s: 330, detail: 'section' }); return { svg: cellDefs(id) + gg.svg, anchors: gg.at }; }));
+        id => { const gg = CELL.golgiStack(id, { c: [410, 300], s: 560 }); return { svg: gg.svg, anchors: gg.at }; },
+        { label_y: { golgi_cisternae: 60 } }));
 
     // Fig 8.5 Endoplasmic reticulum: rough ER (flattened sacs studded with ribosomes) continuous with the outer
     // nuclear membrane, wrapped round the nucleus; smooth ER (tubules, no ribosomes) continues beyond it
