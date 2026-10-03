@@ -175,6 +175,7 @@
         tip: ['fa-star', () => 'Exam tip'],
         topper: ['fa-arrow-trend-up', () => 'How a topper writes it'],
         check: ['fa-circle-question', b => `Check yourself (${(b.questions || []).length}${b.explain ? ' + explain' : ''})`],
+        practice: ['fa-book-open', b => `${b.source || 'Practice'} (${(b.questions || []).length + (b.written || []).length})`],
         formula: ['fa-square-root-variable', b => b.name || 'Formula'],
         definition: ['fa-book', b => b.term || 'Definition'],
         figure: ['fa-chart-line', b => 'Figure: ' + plainStart(b.caption, 4)],
@@ -218,7 +219,7 @@
             group = [];
         };
         blocks.forEach(b => {
-            if (b.level === 'more' || b.type === 'check') group.push(b);
+            if (b.level === 'more' || b.type === 'check' || b.type === 'practice') group.push(b);
             else { flush(); html += renderBlock(b, ctx); }
         });
         flush();
@@ -272,6 +273,8 @@
                 main = renderTopper(b, ctx); break;
             case 'check':
                 main = renderCheck(b); break;
+            case 'practice':
+                main = renderPractice(b); break;
             default:
                 main = `<p>${inline(b.text || '')}</p>`;
         }
@@ -364,7 +367,24 @@
         const fb = !done ? '' : pick === q.answer
             ? `<div class="fb good">✓ Right! ${inline(q.why)}</div>`
             : `<div class="fb bad">✗ Not quite. ${inline(q.why)} <button type="button" class="btn ghost retry" data-retry="${q.id}">Try again</button></div>`;
-        return `<div class="cq" id="cq-${q.id}"><p class="qtext">${inline(q.q)}</p><div class="opts">${opts}</div>${fb}</div>`;
+        return `<div class="cq" id="cq-${q.id}"><p class="qtext">${srcTag(q)}${inline(q.q)}</p><div class="opts">${opts}</div>${fb}</div>`;
+    }
+
+    /* practice: questions from the question bank (e.g. NCERT Exemplar) on this subtopic. Options are answered like the
+       check; written questions are drafted in the browser and compared with the model answer. */
+    const srcTag = q => q.src ? `<span class="src-tag">${esc(q.src)}</span>` : '';
+    function renderPractice(b) {
+        const qs = (b.questions || []).map(renderQuestion).join('');
+        const ws = (b.written || []).map(renderWritten).join('');
+        return `<div class="check practice">${label('fa-book-open', b.source || 'Practice')}${qs}${ws}</div>`;
+    }
+    function renderWritten(w) {
+        const draft = store.get(`explain.${who()}.${w.id}`, '');
+        const shown = store.get(`ansShown.${who()}.${w.id}`, false);
+        return `<div class="cq wq" id="wq-${w.id}"><p class="qtext">${srcTag(w)}${inline(w.q)}</p>
+            <textarea data-draft="${w.id}" placeholder="Write your answer…" aria-label="Your answer">${esc(draft)}</textarea>
+            ${shown ? `<div class="fb good"><b>Model answer:</b> ${inline(w.answer)}</div>`
+                : `<div class="ex-actions"><button type="button" class="btn" data-show-ans="${w.id}">Show model answer</button></div>`}</div>`;
     }
 
     function renderExplain(b) {
@@ -1175,6 +1195,14 @@
             }
             const retry = e.target.closest('[data-retry]');
             if (retry) { store.del(`check.${who()}.${retry.dataset.retry}`); return redrawQuestion(retry.dataset.retry); }
+            const ans = e.target.closest('[data-show-ans]');
+            if (ans) {
+                const id = ans.dataset.showAns;
+                store.set(`ansShown.${who()}.${id}`, true);
+                const el = $(`#wq-${id}`);
+                if (el) { el.outerHTML = renderWritten(state.written[id]); renderMath($(`#wq-${id}`)); }
+                return;
+            }
             const reveal = e.target.closest('[data-reveal]');
             if (reveal) { store.set(`explainShown.${who()}.${reveal.dataset.reveal}`, true); return redrawExplain(reveal.dataset.reveal); }
             const conf = e.target.closest('[data-conf]');
@@ -1338,6 +1366,8 @@
         state.questions = {};
         const all = [...(state.note.intro || []), ...state.note.subtopics.flatMap(s => s.blocks || [])];
         all.forEach(b => (b.questions || []).forEach(q => { state.questions[q.id] = q; }));
+        state.written = {};
+        all.forEach(b => (b.written || []).forEach(w => { state.written[w.id] = w; }));
         state.note.concepts = state.note.concepts || {};
         state.note.recap = state.note.recap || [];
         // Real answers only know their subtopic. Each subtopic is also an "idea" (sub:<id>) whose margin
