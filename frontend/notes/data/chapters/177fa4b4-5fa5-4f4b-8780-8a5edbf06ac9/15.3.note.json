@@ -32,8 +32,8 @@
  "concepts": {
   "human-circulatory-system-open-closed": {
    "label": "Open vs closed circulation",
-   "block": "hcs-l1",
-   "tip": "Open: arthropods, molluscs, sinuses. Closed: annelids, chordates, vessels."
+   "block": "cp-open",
+   "tip": "Open: vessels open into sinuses. Closed: always in vessels; flow regulated precisely."
   },
   "human-circulatory-system-vertebrate-heart": {
    "label": "Vertebrate hearts and double circulation",
@@ -52,7 +52,7 @@
   },
   "circulatory-pathways-double": {
    "label": "Double circulation in birds and mammals",
-   "block": "cp-p1",
+   "block": "cp-bird",
    "tip": "Two separate pathways with no mixing of oxygenated and deoxygenated blood."
   },
   "circulatory-pathways-single-incomplete": {
@@ -94,16 +94,64 @@
    "name": "Circulatory Pathways",
    "blocks": [
     {
-     "id": "hcs-l1",
-     "type": "list",
+     "id": "cp-open",
+     "type": "para",
      "level": "core",
-     "title": "Circulatory patterns",
-     "items": [
-      "**Open circulatory system** is present in **arthropods and molluscs**. Blood pumped by the heart passes through large vessels into {{bio11-15-extra-open-closed.open|open spaces}} or body cavities called {{bio11-15-extra-open-closed.sinus|sinuses}}.",
-      "**Closed circulatory system** is present in **annelids and chordates**. Blood pumped by the {{bio11-15-extra-open-closed.heart_closed|heart}} is always circulated through a closed network of {{bio11-15-extra-open-closed.closed|blood vessels}} and {{bio11-15-extra-open-closed.capillaries|capillaries}}.",
-      "The closed pattern is more advantageous. The flow of fluid can be more precisely regulated."
+     "text": "Blood has to be moved round the body, and animals do it in one of **two patterns: open or closed**. In the **open circulatory system**, present in **arthropods and molluscs**, the {{bio11-15-extra-open-closed.heart_open|heart}} pumps blood into {{bio11-15-extra-open-closed.vessels_open|large vessels}}, but these vessels do not run all the way to the organs: they **open into {{bio11-15-extra-open-closed.sinus|open spaces or body cavities called sinuses}}**. The blood leaves the vessels, fills these spaces and {{bio11-15-extra-open-closed.organs|bathes the organs directly}}, exchanging materials with them there, and then {{bio11-15-extra-open-closed.return|drains back to the heart}}.",
+     "concepts": [
+      "human-circulatory-system-open-closed"
+     ]
+    },
+    {
+     "id": "cp-closed",
+     "type": "para",
+     "level": "core",
+     "text": "In the **closed circulatory system**, present in **annelids and chordates**, the blood pumped by the {{bio11-15-extra-open-closed.heart_closed|heart}} is **always circulated through a closed network of blood vessels**: it leaves the heart in an {{bio11-15-extra-open-closed.arteries|artery}}, passes through {{bio11-15-extra-open-closed.capillaries|capillaries}} inside the organs and returns in a {{bio11-15-extra-open-closed.veins|vein}}, never leaving the vessels. Materials pass between blood and cells across the thin capillary walls, through the tissue fluid (15.2).",
+     "concepts": [
+      "human-circulatory-system-open-closed"
+     ]
+    },
+    {
+     "id": "cp-why",
+     "type": "para",
+     "level": "core",
+     "text": "The closed pattern is considered **more advantageous**, because **the flow of fluid can be more precisely regulated**. With the blood confined to vessels, how much of it flows, and to which part of the body, can be controlled; in an open system the blood simply spreads out through the sinuses.",
+     "concepts": [
+      "human-circulatory-system-open-closed"
+     ]
+    },
+    {
+     "id": "cp-t-oc",
+     "type": "table",
+     "level": "core",
+     "title": "Open and closed circulation compared",
+     "columns": [
+      "Feature",
+      "Open circulatory system",
+      "Closed circulatory system"
      ],
-     "quick": "Open: arthropods, molluscs, sinuses. Closed: annelids, chordates, vessels.",
+     "rows": [
+      [
+       "Present in",
+       "Arthropods and molluscs",
+       "Annelids and chordates"
+      ],
+      [
+       "Route of blood",
+       "Heart → large vessels → open spaces (sinuses) → back to the heart",
+       "Heart → arteries → capillaries → veins → heart"
+      ],
+      [
+       "Contact with organs",
+       "Blood bathes the organs directly",
+       "Blood stays in vessels; exchange across capillary walls"
+      ],
+      [
+       "Regulation of flow",
+       "Less precise",
+       "More precise (more advantageous)"
+      ]
+     ],
      "concepts": [
       "human-circulatory-system-open-closed"
      ]
@@ -121,10 +169,58 @@
      ]
     },
     {
+     "id": "cp-vert",
+     "type": "para",
+     "level": "core",
+     "text": "All **vertebrates possess a muscular chambered heart**, and all have closed circulation. What differs is the number of chambers, and with it the route the blood takes and whether oxygenated and deoxygenated blood are kept apart.",
+     "concepts": [
+      "circulatory-pathways-double"
+     ]
+    },
+    {
+     "id": "cp-fish",
+     "type": "para",
+     "level": "core",
+     "text": "{{bio11-15-extra-vertebrate-hearts.fish|**Fishes**}} have a **2-chambered heart**: one atrium and one ventricle. The heart pumps out **deoxygenated blood**, which is oxygenated by the gills and supplied to the body parts; from there the deoxygenated blood returns to the heart. On each round of the body the blood passes through the heart **only once**: this is **single circulation**.",
+     "concepts": [
+      "circulatory-pathways-single-incomplete"
+     ]
+    },
+    {
+     "id": "cp-amph",
+     "type": "para",
+     "level": "core",
+     "text": "{{bio11-15-extra-vertebrate-hearts.amphibian|**Amphibians and reptiles (except crocodiles)**}} have a **3-chambered heart**: two atria and a single ventricle. The **left atrium** receives oxygenated blood from the gills/lungs/skin and the **right atrium** receives deoxygenated blood from the other body parts, but both empty into the one ventricle, where they {{bio11-15-extra-vertebrate-hearts.mixing|get mixed up}}; the ventricle pumps out **mixed blood**. There are two circuits, but the two kinds of blood are not kept apart: **incomplete double circulation**.",
+     "concepts": [
+      "circulatory-pathways-single-incomplete"
+     ]
+    },
+    {
+     "id": "cp-bird",
+     "type": "para",
+     "level": "core",
+     "text": "{{bio11-15-extra-vertebrate-hearts.mammal|**Crocodiles, birds and mammals**}} have a **4-chambered heart**: two atria and two ventricles. Oxygenated blood received by the left atrium passes on to the left ventricle, and deoxygenated blood received by the right atrium to the right ventricle (the ventricles of the same sides). The ventricles pump it out **without any mixing**: two separate circulatory pathways are present, so these animals have **double circulation**. Humans belong here; the human circulatory system is studied next.",
+     "concepts": [
+      "circulatory-pathways-double"
+     ]
+    },
+    {
+     "id": "blk-fig-vertebrate-hearts",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "bio11-15-extra-vertebrate-hearts",
+     "tool": "heart_evolution",
+     "params": {},
+     "caption": "Hearts of vertebrates (Exercise 8)",
+     "concepts": [
+      "human-circulatory-system-vertebrate-heart"
+     ]
+    },
+    {
      "id": "hcs-t1",
      "type": "table",
      "level": "core",
-     "title": "Hearts of vertebrates",
+     "title": "Hearts of vertebrates at a glance",
      "columns": [
       "Group",
       "Chambers",
@@ -151,28 +247,6 @@
      "quick": "Fish 2, amphibians/reptiles 3, crocodiles/birds/mammals 4 chambers.",
      "concepts": [
       "human-circulatory-system-vertebrate-heart"
-     ]
-    },
-    {
-     "id": "blk-fig-vertebrate-hearts",
-     "type": "figure",
-     "level": "core",
-     "fig_id": "bio11-15-extra-vertebrate-hearts",
-     "tool": "heart_evolution",
-     "params": {},
-     "caption": "Hearts of vertebrates (Exercise 8)",
-     "concepts": [
-      "human-circulatory-system-vertebrate-heart"
-     ]
-    },
-    {
-     "id": "cp-p1",
-     "type": "para",
-     "level": "core",
-     "text": "In birds and mammals, oxygenated and deoxygenated blood received by the left and right atria respectively passes to the ventricles of the same sides. The ventricles pump it out ==without any mixing==. Two separate circulatory pathways are present. These animals have **double circulation**.",
-     "quick": "Birds, mammals: two separate pathways, no mixing, double circulation.",
-     "concepts": [
-      "circulatory-pathways-double"
      ]
     },
     {
@@ -283,7 +357,7 @@
        "Two relatively small upper chambers called **atria**; two larger lower chambers called **ventricles**"
       ],
       [
-       "{{bio11-15-fig-15-2.interventricular_septum|Inter-atrial septum}}",
+       "{{bio11-15-fig-15-2.interatrial_septum|Inter-atrial septum}}",
        "Thin muscular wall separating right and left atria"
       ],
       [
@@ -437,7 +511,7 @@
      "items": [
       "All four chambers are in relaxed state (**joint diastole**). {{bio11-15-extra-cardiac-cycle.tricuspid|Tricuspid}} and {{bio11-15-extra-cardiac-cycle.bicuspid|bicuspid}} valves are open. Blood from pulmonary veins and vena cava flows into left and right ventricles through left and right atria. {{bio11-15-extra-cardiac-cycle.pulmonary_valve|Semilunar valves}} are closed.",
       "**Atrial systole**: SAN generates action potential; both atria contract simultaneously. Flow of blood into ventricles increases by about **$30\\%$**.",
-      "Action potential is conducted to ventricular side by AVN and AV bundle; {{bio11-15-extra-cardiac-cycle.sa_node|bundle of His}} transmits it through entire ventricular musculature. **Ventricular systole** occurs; atria relax (**diastole**) coinciding with ventricular systole.",
+      "Action potential is conducted to ventricular side by AVN and AV bundle; bundle of His transmits it through entire ventricular musculature. **Ventricular systole** occurs; atria relax (**diastole**) coinciding with ventricular systole.",
       "Ventricular pressure rises; tricuspid and bicuspid valves close due to attempted backflow into atria. Further rise forces open semilunar valves guarding pulmonary artery and aorta; blood flows into circulatory pathways.",
       "**Ventricular diastole**: ventricles relax; ventricular pressure falls; semilunar valves close, preventing backflow into ventricles. Further fall in pressure opens tricuspid and bicuspid valves by atrial pressure from blood emptied by veins; blood moves freely to ventricles.",
       "Ventricles and atria are again in relaxed joint diastole. SAN generates a new action potential and the sequence repeats."

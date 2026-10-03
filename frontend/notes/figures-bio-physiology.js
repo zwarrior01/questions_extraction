@@ -177,6 +177,12 @@
             s += `<path d="${HEART.out}" style="fill:url(#${id}-hm);stroke:${K.muscleDk}" stroke-width="3" stroke-linejoin="round"/>`;
             // the wall's cut edge: a lighter rim inside the outline
             s += `<path d="${HEART.out}" transform="translate(4,3) scale(0.985)" style="fill:none;stroke:${K.muscleLt}" stroke-width="2" opacity="0.5"/>`;
+            // septa and apex as their own regions of wall (same shading, so they show only when lit or linked)
+            const wallPart = (part, d) => g(id, part, `<path d="${d}" style="fill:url(#${id}-hm);stroke:none"/>`);
+            s += wallPart('interventricular_septum', 'M262,470 L398,470 C396,540 404,600 418,660 C428,700 436,720 445,731 L392,716 C370,700 352,662 332,622 C302,562 262,520 216,500 Z')
+                + wallPart('interatrial_septum', 'M198,362 L224,356 L228,470 L204,478 Z')
+                + wallPart('av_septum', 'M86,486 C110,480 126,482 130,486 L122,500 C110,496 98,496 90,500 Z M206,484 L222,482 L398,470 L402,446 L466,436 L470,472 L404,474 L216,500 Z')
+                + wallPart('apex', 'M430,744 C452,744 476,740 496,728 C494,752 476,776 452,778 C440,770 434,758 430,744 Z');
             const cav = (d, part) => g(id, part, `<path d="${d}" style="fill:url(#${id}-hc);stroke:${K.muscleDk}" stroke-width="2.4" stroke-linejoin="round"/>`);
             s += cav(HEART.ra, 'right_atrium') + cav(HEART.la, 'left_atrium') + cav(HEART.vest, 'aortic_vestibule') + cav(HEART.rv, 'right_ventricle') + cav(HEART.lv, 'left_ventricle');
             // openings from atria into ventricles (through the AV septum)
@@ -855,33 +861,38 @@ ${show(gs[abCol])} column: ✓ everywhere → universal recipient`, { size: 14, 
         title: 'Open and closed circulatory systems',
         use_when: 'Open circulation (arthropods, molluscs: blood pumped through large vessels into open spaces, sinuses, bathing the organs) vs closed circulation (annelids, chordates: blood always inside a closed network of vessels, so flow can be regulated precisely).',
         subjects: ['Biology'],
-        params: { highlight: { type: 'array', desc: 'open, closed, sinus, capillaries' } },
-        parts: 'open, closed, sinus, capillaries, heart_open, heart_closed',
+        params: { highlight: { type: 'array', desc: 'any part id' } },
+        parts: 'open, closed, heart_open, vessels_open, sinus, organs, return, heart_closed, arteries, capillaries, veins, organ_closed, vessels_closed',
         example: {},
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
-            const W = 800, H = 380, hl = new Set(p.highlight || []);
+            const W = 800, H = 390, hl = new Set(p.highlight || []);
+            const note = (x, y, t, anchor = 'middle') => tx(x, y, t, { size: 13, anchor, color: X.label, weight: 700 });
             let s = '';
-            // open: tubular heart, short vessels opening into a body cavity (sinus) where blood bathes the organs
-            let o = box(10, 10, 380, 360, X.paper, X.leader, 14, 1.2) + tx(200, 40, 'Open circulatory system', { size: 18, anchor: 'middle', weight: 700 });
-            o += g(id, 'sinus', `<path d="M40,150 C40,100 360,100 360,150 L360,290 C360,330 40,330 40,290 Z" style="fill:#DCEAF7;stroke:#7FA7CC" stroke-width="2"/>` + tx(200, 312, 'blood fills open spaces (sinuses)', { size: 13, anchor: 'middle', color: X.leader }));
-            [[110, 220], [200, 250], [290, 214]].forEach(([x, y]) => { o += `<ellipse cx="${x}" cy="${y}" rx="40" ry="24" style="fill:#F2D3B8;stroke:#B98E74" stroke-width="1.4"/>`; });
-            o += tx(200, 254, 'organs', { size: 12, anchor: 'middle', color: X.leader });
-            o += g(id, 'heart_open', vessel('M70,86 L330,86', 18, '#C23A2B', '#E8664D', '#7E1A12', [0, -0.22]) + tx(200, 72, 'tubular heart', { size: 13, anchor: 'middle', color: X.leader }));
-            o += vessel('M110,92 L110,140', 10, HK.oxy, HK.oxyLt, HK.oxyDk) + vessel('M290,92 L290,140', 10, HK.oxy, HK.oxyLt, HK.oxyDk);
-            o += arrow(id, [110, 142], [104, 178], 'a', 1.8) + arrow(id, [290, 142], [298, 178], 'a', 1.8) + arrow(id, [200, 150], [200, 104], 'v', 1.8);
-            o += tx(200, 352, 'e.g. arthropods, molluscs', { size: 15, anchor: 'middle', weight: 700 });
+            // open: the heart pumps blood through large vessels that open into spaces (sinuses) around the organs;
+            // the blood bathes the organs directly and drains back to the heart
+            let o = box(10, 10, 380, 370, X.paper, X.leader, 14, 1.2) + tx(200, 38, 'Open circulatory system', { size: 18, anchor: 'middle', weight: 700 });
+            o += g(id, 'sinus', `<path d="M40,156 C40,108 360,108 360,156 L360,286 C360,326 40,326 40,286 Z" style="fill:#DCEAF7;stroke:#7FA7CC" stroke-width="2"/>`
+                + note(200, 314, 'sinuses: open spaces (body cavity) full of blood'));
+            o += g(id, 'organs', [[112, 214], [200, 252], [288, 212]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="40" ry="22" style="fill:#F2D3B8;stroke:#B98E74" stroke-width="1.4"/>`).join('')
+                + note(200, 286, 'organs bathed directly in blood'));
+            o += g(id, 'heart_open', vessel('M70,82 L330,82', 18, '#C23A2B', '#E8664D', '#7E1A12', [0, -0.22]) + note(200, 64, 'heart'));
+            o += g(id, 'vessels_open', vessel('M110,90 L110,140', 10, HK.oxy, HK.oxyLt, HK.oxyDk) + vessel('M290,90 L290,140', 10, HK.oxy, HK.oxyLt, HK.oxyDk)
+                + arrow(id, [110, 142], [104, 178], 'a', 1.8) + arrow(id, [290, 142], [298, 178], 'a', 1.8) + note(118, 124, 'large vessels', 'start'));
+            o += g(id, 'return', arrow(id, [200, 176], [200, 100], 'v', 2) + note(208, 160, 'blood returns\nto the heart', 'start'));
+            o += tx(200, 362, 'e.g. arthropods, molluscs', { size: 15, anchor: 'middle', weight: 700 });
             s += g(id, 'open', o, glow(hl.has('open')));
-            // closed: heart → arteries → capillaries in the organ → veins → heart
-            let c = box(410, 10, 380, 360, X.paper, X.leader, 14, 1.2) + tx(600, 40, 'Closed circulatory system', { size: 18, anchor: 'middle', weight: 700 });
-            c += g(id, 'heart_closed', `<path d="M580,90 C570,66 600,62 600,80 C600,62 630,66 620,90 C614,104 600,114 600,118 C600,114 586,104 580,90 Z" style="fill:#C23A2B;stroke:#7E1A12" stroke-width="2"/>`);
-            c += vessel('M622,96 C700,110 720,180 712,238', 12, HK.oxy, HK.oxyLt, HK.oxyDk) + vessel('M488,238 C480,180 500,110 578,96', 12, HK.deoxy, HK.deoxyLt, HK.deoxyDk);
-            c += `<ellipse cx="600" cy="262" rx="100" ry="40" style="fill:#F2D3B8;stroke:#B98E74" stroke-width="1.4"/>`;
+            // closed: heart → artery → capillaries in the organ → vein → heart; the blood never leaves the vessels
+            let c = box(410, 10, 380, 370, X.paper, X.leader, 14, 1.2) + tx(600, 38, 'Closed circulatory system', { size: 18, anchor: 'middle', weight: 700 });
+            c += g(id, 'heart_closed', `<path d="M580,90 C570,66 600,62 600,80 C600,62 630,66 620,90 C614,104 600,114 600,118 C600,114 586,104 580,90 Z" style="fill:#C23A2B;stroke:#7E1A12" stroke-width="2"/>` + note(600, 62, 'heart'));
+            c += g(id, 'arteries', vessel('M622,96 C700,110 720,180 712,238', 12, HK.oxy, HK.oxyLt, HK.oxyDk) + head([709, 176], [0.15, 1], '#fff', 12) + note(728, 160, 'artery', 'start'));
+            c += g(id, 'veins', vessel('M488,238 C480,180 500,110 578,96', 12, HK.deoxy, HK.deoxyLt, HK.deoxyDk) + head([491, 176], [0.1, -1], '#fff', 12) + note(472, 160, 'vein', 'end'));
+            c += g(id, 'organ_closed', `<ellipse cx="600" cy="262" rx="100" ry="40" style="fill:#F2D3B8;stroke:#B98E74" stroke-width="1.4"/>`);
             let caps = '';
             for (let k = 0; k < 5; k++) caps += `<path d="M708,${244 + k * 6} C660,${226 + k * 9} 540,${300 - k * 9} 492,${244 + k * 6}" style="fill:none;stroke:${k < 2 ? HK.oxy : k > 2 ? HK.deoxy : X.mixed}" stroke-width="2.2"/>`;
-            c += g(id, 'capillaries', caps) + tx(600, 318, 'capillaries in the organ', { size: 13, anchor: 'middle', color: X.leader });
-            c += head([709, 176], [0.15, 1], '#fff', 12) + head([491, 176], [0.1, -1], '#fff', 12) + tx(722, 150, 'artery', { size: 12, color: X.leader }) + tx(478, 150, 'vein', { size: 12, anchor: 'end', color: X.leader });
-            c += tx(600, 352, 'e.g. annelids, chordates', { size: 15, anchor: 'middle', weight: 700 });
+            c += g(id, 'capillaries', caps + note(600, 324, 'capillaries inside the organ'));
+            c += g(id, 'vessels_closed', note(600, 152, 'a closed network:\nblood always inside vessels'));
+            c += tx(600, 362, 'e.g. annelids, chordates', { size: 15, anchor: 'middle', weight: 700 });
             s += g(id, 'closed', c, glow(hl.has('closed')));
             return figure(id, W, H, s, label);
         }
