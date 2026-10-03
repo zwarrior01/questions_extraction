@@ -42,10 +42,19 @@ Muse 19/33, Luna 21/33 and 13/17 (both mix up ribosomes / ATP synthase / cristae
 Default is `--namer claude`: the tool writes work/<key>/to_name.txt and the group sheets, Claude names the groups in
 the session (two images, a few thousand tokens) and reruns. Use luna for unattended batches, then review review.png.
 
-## raster_figure.py: a picture plus invisible part outlines (Oct 2026)
+## raster_figure.py: pictures that behave like SVG figures (Oct 2026)
 
-For a painted/AI picture with no vector shapes (Fig 8.3 b animal cell: AI-generated for the project from the user's
-prompt, checked against the book's labels). `figs/<key>.raster.json` holds the image, a part -> outlines map (poly,
-circle, ellipse, ring) and label anchors in the image's px; `python raster_figure.py figs/<key>.raster.json --embed`
-makes the white page transparent, stores the image as WebP inside figures-bio-art.js, and writes a review sheet.
-The outlines are transparent; `.hot.lit` (figures.css, notes.css) shows the lit one.
+For a painted/AI picture with no vector shapes (Fig 8.3 b animal cell, AI-generated for the project and checked against
+the book's labels). Each part becomes an exact cut-out of the picture:
+1. `segment.py` runs Segment Anything (MobileSAM ONNX, Apache-2.0, from vietanhdev/segment-anything-onnx-models,
+   mobile_sam_20230629; kept outside the repo in %LOCALAPPDATA%/qx-models/mobile_sam, 37 MB) on the CPU: a few
+   clicks per part (pos / neg points, optional box) give its silhouette; encoding ~15 s, ~2 s per part.
+2. `derive` rules in the config make the rest: mask maths ("nucleus - _nucleoplasm - nucleus_nucleolus"),
+   band(m, px), close(m, px), fill(m), colour picks (ribosome dots), and split (two touching parts by area/colour).
+   Masks named with a leading _ are helpers. A mask entry can keep only its largest piece or drop specks.
+3. Each silhouette is traced to a vector outline (OpenCV) and used as a clip path: the picture is stored once (WebP,
+   transparent page) and each part is a <use> of it clipped to its outline. CSS (.cutbase / .cut in figures.css and
+   notes.css): lighting a part dims the picture and shows that cut-out with the usual glow.
+4. work/<key>/masks.png shows every silhouette; anchors from the config are snapped onto their part.
+
+    python experiments/notes_gen/art/raster_figure.py experiments/notes_gen/art/figs/animal_cell.raster.json --embed

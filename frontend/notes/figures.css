@@ -25,7 +25,8 @@ svg[data-fig] [data-figpart] { transition: opacity .15s ease; }
 svg[data-fig].has-lit [data-figpart]:not(.lit):not(.lit-path) { opacity: .28; }
 svg[data-fig] [data-figpart].lit { filter: drop-shadow(0 0 4px var(--marker-lit)); }
 
-/* picture figures: a part's invisible outline shows when its label is lit */
-svg [data-figpart].hot.lit { fill-opacity: .32; stroke-opacity: 1; }
-svg [data-figpart].hot.ring.lit { fill-opacity: 0; stroke-opacity: .7; }
-svg [data-figpart].hot { cursor: pointer; }
+/* picture figures (raster_figure.py): the picture once (.cutbase) and each part as an exact cut-out of it (.cut);
+   lighting a part dims the picture and shows that cut-out at full strength with the usual glow */
+svg.has-lit .cutbase { opacity: .28; transition: opacity .18s ease; }
+svg.has-lit .cut:not(.lit) { opacity: 0; }
+svg .cut { cursor: pointer; }
