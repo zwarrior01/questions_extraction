@@ -524,7 +524,7 @@
     function renderChat(id) {
         const c = state.live.chats[id];
         if (!c) return '';
-        const msgs = (c.messages || []).map(m => `<div class="lv-msg ${m.role === 'student' ? 'student' : 'tutor'}">${esc(m.text)}</div>`).join('');
+        const msgs = (c.messages || []).map(m => `<div class="lv-msg ${m.role === 'student' ? 'student' : 'tutor'}">${inline(m.text)}</div>`).join('');
         const end = c.status === 'understood' ? '<div class="lv-end">Now answer the question again above.</div>'
             : c.status === 'limit' ? `<div class="lv-end">${esc(c.reply || 'That is enough chat for now.')}</div>` : '';
         const input = c.status !== 'open' || !c.messages.length ? '' : `<div class="lv-input"><textarea data-chatbox="${id}" rows="2" placeholder="Reply, or ask your doubt…">${esc(store.get(`chat.${who()}.${id}`, ''))}</textarea>
