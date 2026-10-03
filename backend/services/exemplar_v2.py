@@ -18,8 +18,11 @@ For a chapter row (``chapters.exemplar_questions`` / ``chapters.exemplar_answers
 Questions on topics dropped from the current NCERT are kept (answered from standard NCERT biology) and marked
 ``out_of_current_ncert``; they stay out of the study notes.
 
-CLI:  python -m backend.services.exemplar_v2 <chapter_id> [--dry-run]
-      --dry-run writes backend/data/experiments/exemplar_v2/<chapter_id>.json and stages nothing.
+CLI:  python -m backend.services.exemplar_v2 read <chapter_id>     steps 1-4 -> backend/data/exemplar_review/<id>.json
+      (review: written answers without an NCERT model answer get `reviewed: true` only after a person checks them)
+      python -m backend.services.exemplar_v2 stage <chapter_id>    step 5 from the review file, no model calls
+      python -m backend.services.exemplar_v2 promote <chapter_id>  verified staged rows -> questions (batch 'exemplar')
+      --session <id> stages/promotes under another session (tests).
 """
 
 import base64
@@ -43,7 +46,7 @@ QUESTION_PAGES_PER_CALL = 5
 ANSWER_BATCH = 6
 WORKERS = 4
 CACHE_DIR = os.path.join(DATA_DIR, "exemplar_cache")
-OUT_DIR = os.path.join(DATA_DIR, "experiments", "exemplar_v2")
+REVIEW_DIR = os.path.join(DATA_DIR, "exemplar_review")   # one reviewable JSON per chapter
 PRICE = (0.10, 0.20)   # Muse, USD per M tokens in/out
 USAGE = {"in": 0, "out": 0, "calls": 0}
 
@@ -352,7 +355,12 @@ def clean_options(options: List[str]) -> List[str]:
 # Orchestration
 # ---------------------------------------------------------------------------
 
-def import_chapter(chapter_id: str, dry_run: bool = True) -> Dict[str, Any]:
+def review_path(chapter_id: str) -> str:
+    return os.path.join(REVIEW_DIR, f"{chapter_id}.json")
+
+
+def read_chapter(chapter_id: str) -> Dict[str, Any]:
+    """Steps 1-4: writes the review file (questions, answers, checks, notes). Stages nothing."""
     from backend.services.taxonomy_resolver import load_chapter_catalog
     chapter = get_chapter_record(chapter_id)
     q_url = (chapter.get("exemplar_questions") or "").strip()
@@ -388,17 +396,47 @@ def import_chapter(chapter_id: str, dry_run: bool = True) -> Dict[str, Any]:
               "in_current_ncert": sum(q["in_current_ncert"] for q in questions),
               "flagged": sum(bool(q["notes"]) for q in questions),
               "usage": {**USAGE, "usd": round(USAGE["in"] * PRICE[0] / 1e6 + USAGE["out"] * PRICE[1] / 1e6, 4)}}
-    if dry_run:
-        os.makedirs(OUT_DIR, exist_ok=True)
-        json.dump({"report": report, "questions": questions}, open(os.path.join(OUT_DIR, f"{chapter_id}.json"), "w",
-                                                                 encoding="utf-8"), ensure_ascii=False, indent=1)
-        return report
-    report.update(stage(chapter, questions, catalog, q_url, a_url))
+    for q in questions:
+        # a written answer with no NCERT model answer is the model's own: a person reviews it before it can pass
+        q["reviewed"] = not (q["kind"] == "subjective" and not q.get("model_answer"))
+    os.makedirs(REVIEW_DIR, exist_ok=True)
+    json.dump({"report": report, "questions": questions}, open(review_path(chapter_id), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    report["review_file"] = review_path(chapter_id)
+    report["to_review"] = sum(not q["reviewed"] for q in questions)
     return report
 
 
+def stage_chapter(chapter_id: str, session_id: Optional[str] = None) -> Dict[str, Any]:
+    """Step 5, from the (reviewed) review file: no model reads or answers again. A reviewer edits `answer` /
+    `explanation`, sets `reviewed: true`, clears `notes` it has resolved and adds `media_url` for figures."""
+    from backend.services.taxonomy_resolver import load_chapter_catalog
+    chapter = get_chapter_record(chapter_id)
+    data = json.load(open(review_path(chapter_id), encoding="utf-8"))
+    questions = data["questions"]
+    for q in questions:
+        if not q.get("reviewed"):
+            q["notes"] = q.get("notes", []) + ["Check: written answer not reviewed yet."]
+        if q.get("media_url"):
+            q["figure_url"] = q["media_url"]
+            q["notes"] = [n for n in q.get("notes", []) if not n.startswith("Figure required")]
+    return stage(chapter, questions, load_chapter_catalog(chapter_id),
+                 (chapter.get("exemplar_questions") or "").strip(), (chapter.get("exemplar_answers") or "").strip(),
+                 session_id=session_id)
+
+
+def promote_chapter(chapter_id: str, session_id: Optional[str] = None) -> Dict[str, Any]:
+    """Moves the session's verified staged rows into `questions` (batch 'exemplar') through the normal promotion."""
+    from backend.services.supabase_service import get_supabase_client
+    from backend.services.verification_batch_service import promote_verified_questions
+    sid = session_id or exemplar_session_id(chapter_id)
+    ids = [r["id"] for r in get_supabase_client().table("staged_questions").select("id").eq("session_id", sid)
+           .eq("verified", True).execute().data or []]
+    return promote_verified_questions(ids) if ids else {"status": "idle", "promoted_count": 0}
+
+
 def stage(chapter: Dict[str, Any], questions: List[Dict[str, Any]], catalog: List[Dict[str, Any]],
-          q_url: str, a_url: str) -> Dict[str, Any]:
+          q_url: str, a_url: str, session_id: Optional[str] = None) -> Dict[str, Any]:
     """Converts descriptive questions into app types (v1 conversion) and stages everything; skips numbers already
     staged or promoted for this chapter."""
     from backend.services.exemplar_conversion import convert_multi_correct, convert_subjective_questions
@@ -407,7 +445,7 @@ def stage(chapter: Dict[str, Any], questions: List[Dict[str, Any]], catalog: Lis
     from backend.services.supabase_service import get_supabase_client, save_staged_question
 
     sb = get_supabase_client()
-    session_id = exemplar_session_id(chapter["id"])
+    session_id = session_id or exemplar_session_id(chapter["id"])
     done = {r["question_number"] for r in sb.table("staged_questions").select("question_number")
             .eq("session_id", session_id).execute().data or []}
     for p in sb.table("questions").select("verification_data").eq("batch", "exemplar").execute().data or []:
@@ -443,8 +481,11 @@ def stage(chapter: Dict[str, Any], questions: List[Dict[str, Any]], catalog: Lis
     converted = convert_subjective_questions([staged_qs[i] for i in subj], catalog, chapter.get("name") or "") if subj else {}
     final = []
     for i, s in enumerate(staged_qs):
-        items = [{**c, "question_text": clean_text(c["question_text"]),
-                  "out_of_current_ncert": s["out_of_current_ncert"]} for c in converted.get(subj.index(i), [])] \
+        # converted items inherit the parent's open checks (unreviewed answer, figure) and where its answer came from
+        carry = [n for n in s["import_notes"] if n.startswith(("Check:", "Figure required"))]
+        items = [{**c, "question_text": clean_text(c["question_text"]), "out_of_current_ncert": s["out_of_current_ncert"],
+                  "answer_source": s["answer_source"], "textbook_evidence": s["textbook_evidence"],
+                  "import_notes": c.get("import_notes", []) + carry} for c in converted.get(subj.index(i), [])] \
             if i in subj and subj.index(i) in converted else [s]
         final.extend(items)
     final, _ = balance_answer_positions(final)
@@ -475,4 +516,8 @@ def stage(chapter: Dict[str, Any], questions: List[Dict[str, Any]], catalog: Lis
 if __name__ == "__main__":
     from dotenv import load_dotenv
     load_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
-    print(json.dumps(import_chapter(sys.argv[1], dry_run="--dry-run" in sys.argv), indent=1))
+    cmd, chapter_arg = sys.argv[1], sys.argv[2]
+    sess = sys.argv[sys.argv.index("--session") + 1] if "--session" in sys.argv else None
+    run = {"read": lambda: read_chapter(chapter_arg), "stage": lambda: stage_chapter(chapter_arg, sess),
+           "promote": lambda: promote_chapter(chapter_arg, sess)}[cmd]
+    print(json.dumps(run(), indent=1, default=str))
