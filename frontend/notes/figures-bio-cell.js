@@ -694,14 +694,14 @@
     // drawn from a picture made for this project (AI-generated, checked against the book); every part is an exact cut-out
     add('chromosome_types', {
         title: 'Types of chromosomes based on the position of centromere (Fig 8.13)',
-        W: 860, H: 560, cols: { left: 30, right: 840, top: 6, bottom: 550, topY: 22, bottomY: 540 },
-        parts: { satellite: ['Satellite', 'top'], secondary_constriction: ['Secondary\nconstriction', 'top'], centromere: ['Centromere', 'bottom'],
+        W: 900, H: 560, cols: { left: 112, right: 880, top: 6, bottom: 550, topY: 22, bottomY: 540 },
+        parts: { satellite: ['Satellite', 'top'], secondary_constriction: ['Secondary\nconstriction', 'top'], centromere: ['Centromere', 'left'],
             short_arm: ['Short arm', 'top'], long_arm: ['Long arm', 'bottom'] },
         default_labels: ['satellite', 'secondary_constriction', 'short_arm', 'centromere', 'long_arm'],
-        label_x: { satellite: 300, secondary_constriction: 120, short_arm: 620, centromere: 100, long_arm: 700 },
+        label_x: { satellite: 340, secondary_constriction: 180, short_arm: 660, long_arm: 760 },
         draw(id) {
-            const r = art(id, 'chromosome_types', 30, 60, 800, 860, 560);
-            const names = [[168, 'Metacentric'], [373, 'Sub-metacentric'], [573, 'Acrocentric'], [743, 'Telocentric']];
+            const r = art(id, 'chromosome_types', 120, 60, 760, 900, 560);
+            const names = [[251, 'Metacentric'], [446, 'Sub-metacentric'], [637, 'Acrocentric'], [797, 'Telocentric']];
             r.svg += names.map(([x, t]) => `<text x="${x}" y="482" font-size="15" text-anchor="middle" font-style="italic" style="fill:var(--pencil,#6B6F7A)">${t}</text>`).join('');
             return r;
         }

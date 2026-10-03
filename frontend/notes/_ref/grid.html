@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#fff"><div id="g"></div><script>
+// ?f=file.svg&vb=x,y,w,h&step=N   the svg cropped to vb with a labelled grid every `step` units (per-mille of the slide if pm=1)
+const q=new URLSearchParams(location.search);
+fetch(q.get('f')).then(r=>r.text()).then(t=>{
+  const g=document.getElementById('g'); g.innerHTML=t.replace(/<\?xml[^>]*>/,'');
+  const s=g.querySelector('svg'), V=s.viewBox.baseVal, vb=q.get('vb').split(',').map(Number), step=+q.get('step');
+  s.setAttribute('viewBox',vb.join(' ')); s.setAttribute('width', q.get('w')||'1400'); s.setAttribute('height', String(Math.round((q.get('w')||1400)*vb[3]/vb[2])));
+  const NS='http://www.w3.org/2000/svg', pmx=V.width/1000, pmy=V.height/1000;
+  for(let x=Math.ceil(vb[0]/pmx/step)*step; x*pmx<vb[0]+vb[2]; x+=step){const l=document.createElementNS(NS,'line'); l.setAttribute('x1',x*pmx); l.setAttribute('x2',x*pmx); l.setAttribute('y1',vb[1]); l.setAttribute('y2',vb[1]+vb[3]); l.setAttribute('stroke', x%(step*5)?'rgba(0,80,255,.25)':'rgba(0,80,255,.7)'); l.setAttribute('stroke-width', vb[2]/1400); s.appendChild(l); if(x%(step*2)==0){const tx=document.createElementNS(NS,'text'); tx.setAttribute('x',x*pmx); tx.setAttribute('y',vb[1]+vb[3]*0.02); tx.setAttribute('font-size',vb[2]/70); tx.setAttribute('fill','#0040d0'); tx.textContent=x; s.appendChild(tx);} }
+  for(let y=Math.ceil(vb[1]/pmy/step)*step; y*pmy<vb[1]+vb[3]; y+=step){const l=document.createElementNS(NS,'line'); l.setAttribute('y1',y*pmy); l.setAttribute('y2',y*pmy); l.setAttribute('x1',vb[0]); l.setAttribute('x2',vb[0]+vb[2]); l.setAttribute('stroke', y%(step*5)?'rgba(0,80,255,.25)':'rgba(0,80,255,.7)'); l.setAttribute('stroke-width', vb[2]/1400); s.appendChild(l); if(y%(step*2)==0){const tx=document.createElementNS(NS,'text'); tx.setAttribute('y',y*pmy); tx.setAttribute('x',vb[0]+vb[2]*0.003); tx.setAttribute('font-size',vb[2]/70); tx.setAttribute('fill','#0040d0'); tx.textContent=y; s.appendChild(tx);} }
+});
+</script></body></html>

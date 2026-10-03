@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#fff"><div id="g" style="display:flex;flex-wrap:wrap"></div><script>
+// ?f=heart_s7.svg&ids=1,2,3&vb=x,y,w,h   one small copy per id, that shape in full colour, the rest faded
+const q=new URLSearchParams(location.search);
+fetch(q.get('f')).then(r=>r.text()).then(t=>{
+  const ids=q.get('ids').split(';'), vb=q.get('vb');
+  const g=document.getElementById('g');
+  ids.forEach(id=>{
+    const d=document.createElement('div'); d.style.cssText='width:460px;border:1px solid #ccc;font:12px sans-serif';
+    d.innerHTML='<b>'+id.slice(0,30)+'</b>'+t.replace(/<\?xml[^>]*>/,'');
+    const s=d.querySelector('svg'); s.setAttribute('width','458'); s.setAttribute('height','300'); if(vb) s.setAttribute('viewBox',vb.replace(/,/g,' '));
+    const set=new Set(id.split(',')); s.querySelectorAll('[data-i]').forEach(p=>{ p.style.opacity = set.has(p.dataset.i) ? '1' : '0.1'; });
+    g.appendChild(d);
+  });
+});
+</script></body></html>

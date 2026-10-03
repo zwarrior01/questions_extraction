@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>base preview</title>
+<script>document.write(`<link rel="stylesheet" href="notes.css?t=${Date.now()}"><link rel="stylesheet" href="figures.css?t=${Date.now()}">`)</script>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script>['figures.js', 'figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js', 'figures-bio-cell.js'].forEach(f => document.write(`<script src="${f}?t=${Date.now()}"><\/script>`));</script>
+<style>body{background:var(--paper,#fcfaf4);margin:8px;font-family:Inter,sans-serif} .f{margin:0 0 18px;border:1px solid #ccc;padding:6px} .f svg{width:100%;height:auto} h4{margin:2px 0}</style>
+</head><body><div id="out"></div>
+<script>
+// ?bases=plant_cell,animal_cell  [&mode=numbers]  [&tool=x&params={...}]
+window.addEventListener('load', () => {
+  const q = new URLSearchParams(location.search);
+  const out = document.getElementById('out');
+  if (q.get('tool')) { out.innerHTML = QXFigures.render(q.get('tool'), JSON.parse(q.get('params') || '{}'), {id: 'pv'}); QXFigures.interact(out); return; }
+  out.innerHTML = (q.get('bases') || '').split(',').filter(Boolean).map(b => {
+    const p = {base: b}; if (q.get('mode')) p.label_mode = q.get('mode');
+    let svg; try { svg = QXFigures.render('anatomy', p, {id: 'pv-' + b}); } catch (e) { svg = `<pre>${e.stack}</pre>`; }
+    return `<div class="f"><h4>${b}</h4>${svg}</div>`;
+  }).join('');
+  QXFigures.interact(out);
+});
+</script></body></html>

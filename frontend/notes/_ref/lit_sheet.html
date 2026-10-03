@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../notes.css?t=1"><link rel="stylesheet" href="../figures.css?t=1">
+<style>body{margin:0;background:#fcfaf4}.t{display:inline-block;width:400px;margin:2px;vertical-align:top}.t svg{width:400px;height:auto}</style>
+<script>['figures.js','figures-bio.js','figures-bio-diversity.js','figures-bio-physiology.js','figures-bio-art.js','figures-bio-cell.js'].forEach(f=>document.write(`<script src="../${f}?t=${Date.now()}"><\/script>`));</script>
+</head><body><div id="g"></div><script>
+window.addEventListener('load',()=>{const base=new URLSearchParams(location.search).get('base');const g=document.getElementById('g');
+const B=QXFigures.bio.bases[base]; const parts=B.default_labels.length?B.default_labels:Object.keys(B.parts);
+parts.forEach((p,i)=>{const d=document.createElement('div');d.className='t';d.innerHTML=QXFigures.render('anatomy',{base,labels:parts},{id:'s'+i});g.appendChild(d);QXFigures.setLit(d.querySelector('svg[data-fig]'),'s'+i+':'+p);});});
+</script></body></html>
