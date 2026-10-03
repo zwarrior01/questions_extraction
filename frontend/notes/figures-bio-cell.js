@@ -107,9 +107,12 @@
         const folds = o.detail === 'section' ? 7 : 5;
         const cr = cristaeOutline(W - 0.07, folds, (W - 0.07) * 0.62, o.detail === 'section' ? 0.055 : 0.07).map(p => T(...p));
         const ow = o.detail === 'section' ? 2.4 : 1.1, iw = o.detail === 'section' ? 2.6 : 1.2;
-        let s = fill(path(outer), `url(#${id}-mito)`, P.line, ow)            // outer membrane
-            + fill(path(inner), P.mitoSpace, 'none', 0)                      // intermembrane space
-            + fill(path(cr), `url(#${id}-mitoMat)`, P.mitoIn, iw);           // inner membrane + matrix
+        const sp = k => o.detail === 'section' ? `${pre}_${k}` : '';
+        let s = g(id, sp('outer_membrane'), fill(path(outer), `url(#${id}-mito)`, P.line, ow))
+            + g(id, sp('intermembrane_space'), fill(path(inner), P.mitoSpace, 'none', 0))
+            + g(id, sp('matrix'), fill(path(cr), `url(#${id}-mitoMat)`, 'none', 0))
+            + g(id, sp('inner_membrane'), line(path(cr), P.mitoIn, iw))
+            + (o.detail === 'section' ? g(id, sp('crista'), line(path(cr), P.mitoIn, iw)) : '');
         const at = {};
         at[pre] = [T(0, -W / 2)];
         if (o.detail === 'section') {
@@ -128,8 +131,10 @@
         const H = sec ? 0.5 : 0.44;
         const outer = ellipse(0.5, H / 2, 48).map(p => T(...p));
         const inner = ellipse(0.5 - 0.022, H / 2 - 0.022, 48).map(p => T(...p));
-        let s = fill(path(outer), `url(#${id}-chl)`, sec ? P.line : '#2F6012', sec ? 2 : 1.1)
-            + fill(path(inner), sec ? `url(#${id}-stroma)` : '#B5DB72', sec ? '#3F7A18' : 'none', sec ? 1.4 : 0);
+        const sp = k => sec ? `${pre}_${k}` : '';
+        let s = g(id, sp('outer_membrane'), fill(path(outer), `url(#${id}-chl)`, sec ? P.line : '#2F6012', sec ? 2 : 1.1))
+            + g(id, sp('stroma'), fill(path(inner), sec ? `url(#${id}-stroma)` : '#B5DB72', 'none', 0))
+            + (sec ? g(id, sp('inner_membrane'), line(path(inner), '#3F7A18', 1.4)) : '');
         const grana = sec ? [[-0.33, 0.02, 5], [-0.17, -0.07, 6], [-0.17, 0.12, 4], [0, 0.0, 7], [0.17, -0.08, 5], [0.17, 0.11, 4], [0.33, 0.01, 5]]
             : [[-0.28, 0.0, 3], [-0.1, -0.04, 4], [0.1, 0.04, 4], [0.28, 0.0, 3]];
         const dw = sec ? 0.1 : 0.13, dh = sec ? 0.022 : 0.05;
@@ -146,7 +151,8 @@
             for (let j = 0; j < n; j++) {
                 const yy = y - (n - 1) * dh / 2 + j * dh;
                 const disc = capsule(sec ? 0.42 : 0.5).map(([px, py]) => T(x + px * dw, yy + py * dh * (sec ? 1.6 : 1.3)));
-                stack += fill(path(disc), sec ? `url(#${id}-granum)` : '#3E8A1C', '#1F4F0A', sec ? 0.8 : 0.6);
+                const d1 = fill(path(disc), sec ? `url(#${id}-granum)` : '#3E8A1C', '#1F4F0A', sec ? 0.8 : 0.6);
+                stack += sec && k === 4 && j === 0 ? g(id, `${pre}_thylakoid`, d1) : d1;      // one thylakoid of a granum
             }
             gr += sec && k === 3 ? g(id, `${pre}_granum`, stack) : stack;
         });
@@ -169,8 +175,8 @@
         const T = frame(o), pre = o.part || 'nucleus', R = rng(o.seed || 7), r = 0.5, sec = o.detail === 'section';
         const outerEnv = ellipse(r, r * 0.96, 60).map(p => T(...p));
         const innerEnv = ellipse(r - 0.045, r * 0.96 - 0.045, 60).map(p => T(...p));
-        let s = fill(path(outerEnv), '#CDB6E8', P.nucEnv, sec ? 2.2 : 1.3)
-            + fill(path(innerEnv), `url(#${id}-nuc)`, P.nucEnv, sec ? 1.6 : 1);
+        let s = g(id, `${pre}_envelope`, fill(path(outerEnv), '#CDB6E8', P.nucEnv, sec ? 2.2 : 1.3))
+            + g(id, `${pre}_nucleoplasm`, fill(path(innerEnv), `url(#${id}-nuc)`, P.nucEnv, sec ? 1.6 : 1));
         // chromatin: fine threads and granules in the nucleoplasm
         let ch = '';
         for (let k = 0; k < (sec ? 120 : 40); k++) {
@@ -679,9 +685,13 @@
         let s = '';
         [-1, 1].forEach(sd => {
             const x0 = sd * gapX;
-            if (cpos > 0.05) s += fill(path(arm(x0, yc, top + (o.satellite ? 0.07 : 0), sd)), fillC, line, 1.3);
-            s += fill(path(arm(x0, yc, bot, sd)), fillC, line, 1.3);
-            if (o.satellite) s += circ(T(x0 + sd * 0.035, top - 0.01), w * 0.45 * o.s, '#A33B2A', '#5E1A10', 1);
+            if (cpos > 0.05) s += g(id, `${pre}_short_arm`, fill(path(arm(x0, yc, top + (o.satellite ? 0.07 : 0), sd)), fillC, line, 1.3));
+            s += g(id, `${pre}_long_arm`, fill(path(arm(x0, yc, bot, sd)), fillC, line, 1.3));
+            if (o.satellite) {
+                const sc = T(x0 + sd * 0.035, top - 0.01), a0 = T(x0 + sd * 0.03, top + 0.07);
+                s += g(id, `${pre}_secondary_constriction`, `<path d="${path([sc, a0], false)}" style="fill:none;stroke:${line}" stroke-width="${R1(Math.max(1.6, w * 0.18 * o.s))}" stroke-linecap="round"/>`)
+                    + g(id, `${pre}_satellite`, circ(sc, w * 0.45 * o.s, '#A33B2A', '#5E1A10', 1));
+            }
         });
         // faint bands
         let bands = '';
@@ -847,7 +857,8 @@
             const names = { metacentric: 'Metacentric', submetacentric: 'Sub-metacentric', acrocentric: 'Acrocentric', telocentric: 'Telocentric' };
             kinds.forEach(([type, x, L, sat], k) => {
                 const c = CELL.chromosome(id, { c: [x, 250 + (330 - L) / 2], s: L, type, satellite: sat, part: type, w: 0.09 * 330 / L });
-                s += c.svg + `<text x="${x}" y="${530}" font-size="15" text-anchor="middle" font-style="italic" style="fill:var(--pencil,#6B6F7A)">${names[type]}</text>`;
+                const own = (k === 0 ? ['satellite', 'secondary_constriction'] : []).concat(k < 2 ? ['centromere'] : []).concat(k === 2 ? ['short_arm', 'long_arm'] : []);
+                s += own.reduce((v, part) => v.split(`"${id}:${type}_${part}"`).join(`"${id}:${part}"`), c.svg) + `<text x="${x}" y="${530}" font-size="15" text-anchor="middle" font-style="italic" style="fill:var(--pencil,#6B6F7A)">${names[type]}</text>`;
                 if (k === 0) { A.satellite = c.at[`${type}_satellite`]; A.secondary_constriction = c.at[`${type}_secondary_constriction`]; }
                 A.centromere = (A.centromere || []).concat(k < 2 ? c.at[`${type}_centromere`] : []);
                 if (k === 2) { A.short_arm = c.at[`${type}_short_arm`]; A.long_arm = c.at[`${type}_long_arm`]; }

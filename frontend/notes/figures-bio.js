@@ -384,7 +384,7 @@
             ribPts.push({ t, c: A(c), n });
             ribs += `<ellipse cx="${num(A(c)[0], 1)}" cy="${num(A(c)[1], 1)}" rx="8.6" ry="5.2" transform="rotate(${num(a, 1)} ${num(A(c)[0], 1)} ${num(A(c)[1], 1)})" style="fill:${C.membrane};stroke:${C.line}" stroke-width="1.1"/>`;
         }
-        s += `<g data-figpart="${id}:ribs">${ribs}</g>`;
+        s += `<g data-figpart="${id}:ribcage"><g data-figpart="${id}:ribs">${ribs}</g></g>`;
         // movement arrows
         let arr = '';
         const air = ins ? [A([159, -38]), A([159, -8])] : [A([159, -8]), A([159, -38])];
