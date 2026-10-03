@@ -661,16 +661,12 @@
         { label_x: { sugar: 150, peripheral_protein: 330, bilayer: 720, integral_protein: 470, cholesterol: 150 } }));
 
     // Fig 8.9 Ribosome: the large and small subunits apart and joined
+    // drawn from a picture made for this project (AI-generated, checked against the book); every part is an exact cut-out
     add('ribosome', {
-        title: 'Ribosome (Fig 8.9)', W: 620, H: 320, cols: { left: 120, right: 500, top: 10, bottom: 310 },
+        title: 'Ribosome (Fig 8.9)', W: 620, H: 360, cols: { left: 150, right: 470, top: 10, bottom: 350 },
         parts: { ribosome_large: ['Large\nsubunit', 'left'], ribosome_small: ['Small\nsubunit', 'left'] },
         default_labels: ['ribosome_large', 'ribosome_small'],
-        draw(id) {
-            const a = CELL.ribosome(id, { c: [250, 160], s: 150, apart: true });
-            const b = CELL.ribosome(id, { c: [430, 170], s: 170, part: 'ribosome_joined' });
-            const arrow = `<path d="M250,150 L250,190" style="fill:none;stroke:#6B6F7A" stroke-width="2"/><path d="M243,182 L250,194 L257,182" style="fill:none;stroke:#6B6F7A" stroke-width="2"/>`;
-            return { svg: moreDefs(id) + a.svg + arrow + b.svg, anchors: { ribosome_large: a.at.ribosome_large, ribosome_small: a.at.ribosome_small } };
-        }
+        draw: id => art(id, 'ribosome', 170, 10, 420, 620, 360)
     });
 
     // Fig 8.10 (b) Cilium / flagellum in cross-section: the 9 + 2 axoneme
@@ -686,35 +682,28 @@
     });
 
     // Fig 8.12 Chromosome with kinetochore
+    // drawn from a picture made for this project (AI-generated, checked against the book); every part is an exact cut-out
     add('chromosome', {
-        title: 'Chromosome with kinetochore (Fig 8.12)', W: 520, H: 460, cols: { left: 150, right: 360, top: 10, bottom: 450 },
+        title: 'Chromosome with kinetochore (Fig 8.12)', W: 620, H: 470, cols: { left: 190, right: 430, top: 10, bottom: 460 },
         parts: { chromosome_kinetochore: ['Kinetochore', 'right'], chromosome_centromere: ['Centromere', 'left'], chromosome_chromatid: ['Chromatid', 'left'] },
         default_labels: ['chromosome_kinetochore'],
-        draw(id) { const c = CELL.chromosome(id, { c: [250, 230], s: 380, type: 'submetacentric', kinetochore: true, color: 'blue', w: 0.11 }); return { svg: moreDefs(id) + c.svg, anchors: c.at }; }
+        draw: id => art(id, 'chromosome', 30, 8, 560, 620, 470)
     });
 
     // Fig 8.13 Types of chromosomes by the position of the centromere
+    // drawn from a picture made for this project (AI-generated, checked against the book); every part is an exact cut-out
     add('chromosome_types', {
         title: 'Types of chromosomes based on the position of centromere (Fig 8.13)',
-        W: 860, H: 540, cols: { left: 30, right: 840, top: 6, bottom: 470, topY: 24, bottomY: 478 },
+        W: 860, H: 560, cols: { left: 30, right: 840, top: 6, bottom: 550, topY: 22, bottomY: 540 },
         parts: { satellite: ['Satellite', 'top'], secondary_constriction: ['Secondary\nconstriction', 'top'], centromere: ['Centromere', 'bottom'],
             short_arm: ['Short arm', 'top'], long_arm: ['Long arm', 'bottom'] },
         default_labels: ['satellite', 'secondary_constriction', 'short_arm', 'centromere', 'long_arm'],
-        label_x: { satellite: 80, secondary_constriction: 270, short_arm: 560, centromere: 330, long_arm: 650 },
+        label_x: { satellite: 300, secondary_constriction: 120, short_arm: 620, centromere: 100, long_arm: 700 },
         draw(id) {
-            let s = moreDefs(id);
-            const A = {};
-            const kinds = [['metacentric', 180, 330, true], ['submetacentric', 380, 300, false], ['acrocentric', 580, 270, false], ['telocentric', 760, 220, false]];
-            const names = { metacentric: 'Metacentric', submetacentric: 'Sub-metacentric', acrocentric: 'Acrocentric', telocentric: 'Telocentric' };
-            kinds.forEach(([type, x, L, sat], k) => {
-                const c = CELL.chromosome(id, { c: [x, 250 + (330 - L) / 2], s: L, type, satellite: sat, part: type, w: 0.09 * 330 / L });
-                const own = (k === 0 ? ['satellite', 'secondary_constriction'] : []).concat(k < 2 ? ['centromere'] : []).concat(k === 2 ? ['short_arm', 'long_arm'] : []);
-                s += own.reduce((v, part) => v.split(`"${id}:${type}_${part}"`).join(`"${id}:${part}"`), c.svg) + `<text x="${x}" y="${530}" font-size="15" text-anchor="middle" font-style="italic" style="fill:var(--pencil,#6B6F7A)">${names[type]}</text>`;
-                if (k === 0) { A.satellite = c.at[`${type}_satellite`]; A.secondary_constriction = c.at[`${type}_secondary_constriction`]; }
-                A.centromere = (A.centromere || []).concat(k < 2 ? c.at[`${type}_centromere`] : []);
-                if (k === 2) { A.short_arm = c.at[`${type}_short_arm`]; A.long_arm = c.at[`${type}_long_arm`]; }
-            });
-            return { svg: s, anchors: A };
+            const r = art(id, 'chromosome_types', 30, 60, 800, 860, 560);
+            const names = [[168, 'Metacentric'], [373, 'Sub-metacentric'], [573, 'Acrocentric'], [743, 'Telocentric']];
+            r.svg += names.map(([x, t]) => `<text x="${x}" y="482" font-size="15" text-anchor="middle" font-style="italic" style="fill:var(--pencil,#6B6F7A)">${t}</text>`).join('');
+            return r;
         }
     });
 
@@ -751,63 +740,18 @@
        columnar epithelial cells, branched long nerve cells, an elongated tracheid,
        round and oval mesophyll cells.
        ========================================================================== */
+    // drawn from a picture made for this project (AI-generated, checked against the book); every part is an exact cut-out
     add('cell_shapes', {
-        title: 'Different shapes of cells (Fig 8.1)', W: 900, H: 600, cols: { left: 0, right: 900, top: 6, bottom: 594 },
+        title: 'Different shapes of cells (Fig 8.1)', W: 900, H: 380, cols: { left: 0, right: 900, top: 6, bottom: 374 },
         parts: { rbc: ['Red blood cells', 'bottom'], wbc: ['White blood cells', 'bottom'], columnar: ['Columnar epithelial cells', 'bottom'],
             neuron: ['Nerve cell', 'bottom'], tracheid: ['A tracheid', 'bottom'], mesophyll: ['Mesophyll cells', 'bottom'] },
         default_labels: [],
         draw(id) {
-            let s = cellDefs(id) + shapeDefs(id);
-            const A = {};
-            // red blood cells: face-on discs and one in side view (biconcave)
-            s += g(id, 'rbc', CELL.rbc(id, { c: [110, 90], s: 56, part: '' }) + CELL.rbc(id, { c: [178, 86], s: 56, part: '' }) + CELL.rbc(id, { c: [118, 160], s: 56, part: '' })
-                + `<path d="M162,150 C176,138 214,138 224,150 C230,158 222,166 210,160 C200,156 186,156 176,162 C164,168 156,158 162,150 Z" style="fill:url(#${id}-rbc);stroke:#8E1E46" stroke-width="1.2"/>`);
-            A.rbc = [[150, 120]];
-            s += cap(150, 220, 'Red blood cells', '(round and biconcave)');
-            // white blood cells: irregular (amoeboid) outlines with lobed nuclei
-            let w = '';
-            [[400, 82, 30, 0], [470, 70, 26, 1], [450, 140, 32, 2], [520, 130, 24, 3]].forEach(([x, y, r, k]) => {
-                const R = rng(30 + k), pts = Array.from({ length: 9 }, (_, j) => { const t = 2 * Math.PI * j / 9, rr = r * (0.75 + R() * 0.45); return [x + rr * Math.cos(t), y + rr * Math.sin(t)]; });
-                w += fill(path(blob(pts, 8)), `url(#${id}-wbc)`, '#7A5A8C', 1.2)
-                    + `<path d="M${x - r * 0.4},${y} C${x - r * 0.4},${y - r * 0.5} ${x},${y - r * 0.3} ${x + r * 0.1},${y} C${x + r * 0.2},${y + r * 0.3} ${x + r * 0.45},${y + r * 0.2} ${x + r * 0.45},${y - r * 0.1}" style="fill:none;stroke:#C2307E" stroke-width="${R1(r * 0.28)}" stroke-linecap="round"/>`;
-            });
-            s += g(id, 'wbc', w);
-            A.wbc = [[450, 110]];
-            s += cap(460, 220, 'White blood cells', '(amoeboid)');
-            // columnar epithelial cells: tall, narrow, side by side, nucleus near the base
-            let ep = '';
-            for (let k = 0; k < 6; k++) {
-                const x = 664 + k * 30;
-                ep += `<path d="M${x},40 C${x + 2},36 ${x + 26},36 ${x + 28},40 L${x + 29},178 C${x + 26},184 ${x + 2},184 ${x - 1},178 Z" style="fill:url(#${id}-epi);stroke:#4A4E5A" stroke-width="1.3"/>`
-                    + `<ellipse cx="${x + 14}" cy="140" rx="5" ry="10" style="fill:#C4C7D2;stroke:#4A4E5A" stroke-width="1"/><circle cx="${x + 14}" cy="140" r="1.6" style="fill:#4A4E5A"/>`;
-            }
-            s += g(id, 'columnar', ep);
-            A.columnar = [[750, 110]];
-            s += cap(752, 220, 'Columnar epithelial cells', '(long and narrow)');
-            // nerve cell: branched and long
-            s += CELL.neuron(id, { c: [210, 400], s: 420, part: 'neuron' });
-            A.neuron = [[210, 400]];
-            s += cap(300, 560, 'Nerve cell', '(branched and long)');
-            // a tracheid: elongated, tapering ends, pitted lignified wall
-            let tr = `<path d="M560,268 C576,300 584,380 580,440 C578,480 568,512 556,540 C548,512 540,470 542,420 C544,360 550,300 560,268 Z" style="fill:url(#${id}-trach);stroke:#6E1028" stroke-width="1.6"/>`
-                + `<path d="M560,290 C568,330 572,400 570,450 C568,490 562,512 556,526" style="fill:none;stroke:#F6C2CF" stroke-width="2" opacity="0.7"/>`;
-            for (let k = 0; k < 13; k++) { const y = 300 + k * 17, x = 561 + 8 * Math.sin(k); tr += `<ellipse cx="${R1(x)}" cy="${y}" rx="3.4" ry="4.2" style="fill:#F6D2DA;stroke:#7A1A34" stroke-width="0.9"/>`; }
-            s += g(id, 'tracheid', tr);
-            A.tracheid = [[562, 400]];
-            s += cap(560, 566, 'A tracheid', '(elongated)');
-            // mesophyll cells: round and oval, packed, full of chloroplasts
-            let ms = `<rect x="690" y="290" width="170" height="210" rx="4" style="fill:#C9E58E"/>`;
-            const cells = [[715, 312, 22, 20], [758, 308, 22, 18], [802, 314, 24, 20], [842, 316, 18, 22], [712, 360, 20, 24], [756, 356, 24, 26], [802, 362, 22, 24], [842, 366, 18, 24],
-                [714, 412, 22, 24], [758, 410, 22, 24], [802, 414, 24, 26], [842, 416, 18, 24], [716, 462, 22, 22], [760, 462, 24, 22], [806, 466, 22, 22], [844, 466, 16, 22]];
-            cells.forEach(([x, y, rx, ry], k) => {
-                ms += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" style="fill:#E3F2B4;stroke:#1E2A10" stroke-width="2.4"/>`;
-                const R = rng(70 + k);
-                for (let j = 0; j < 7; j++) { const t = 2 * Math.PI * j / 7 + R(), q = [x + (rx - 5) * Math.cos(t), y + (ry - 5) * Math.sin(t)]; ms += `<ellipse cx="${R1(q[0])}" cy="${R1(q[1])}" rx="2.6" ry="1.8" transform="rotate(${R1(t * 57.3)} ${R1(q[0])} ${R1(q[1])})" style="fill:#2E6E14"/>`; }
-            });
-            s += g(id, 'mesophyll', ms);
-            A.mesophyll = [[775, 400]];
-            s += cap(775, 528, 'Mesophyll cells', '(round and oval)');
-            return { svg: s, anchors: A };
+            const r = art(id, 'cell_shapes', 10, 10, 880, 900, 380);
+            const caps = [[83, 'Red blood cells', '(round and biconcave)'], [232, 'White blood cells', '(amoeboid)'], [380, 'Columnar epithelial', 'cells (long and narrow)'],
+                [560, 'Nerve cell', '(branched and long)'], [710, 'A tracheid', '(elongated)'], [815, 'Mesophyll cells', '(round and oval)']];
+            r.svg += caps.map(([x, a, b]) => cap(x, 325, a, b)).join('');
+            return r;
         }
     });
 

@@ -81,11 +81,18 @@ def build_masks(cfg, im):
             M[a_], M[b_] = u & hi, u & ~hi
             continue
         if isinstance(rule, dict):
-            c = [int(rule['colour'][i:i + 2], 16) for i in (1, 3, 5)]
-            m = np.sqrt(((rgb - c) ** 2).sum(axis=2)) < rule.get('tol', 60)
+            if 'colour' in rule:
+                c = [int(rule['colour'][i:i + 2], 16) for i in (1, 3, 5)]
+                m = np.sqrt(((rgb - c) ** 2).sum(axis=2)) < rule.get('tol', 60)
+            else:                                            # an area of an object: inside the polygon AND inside the masks
+                m = poly_mask(im.size, rule['within']) if rule.get('within') else np.ones((im.height, im.width), bool)
+                for name in rule.get('within_masks', []): m &= M[name]
+                for name in rule.get('minus', []): m &= ~M[name]
+                M[part] = m; continue
             region = poly_mask(im.size, rule['within']) if rule.get('within') else np.zeros_like(m)
             for name in rule.get('within_masks', []): region |= M[name]
             if rule.get('within') or rule.get('within_masks'): m &= region
+            for name in rule.get('minus', []): m &= ~M[name]
             if rule.get('grow'): m = cv2.dilate(m.astype(np.uint8), np.ones((2 * rule['grow'] + 1,) * 2, np.uint8)) > 0
             M[part] = m; continue
         m, op = None, '+'
