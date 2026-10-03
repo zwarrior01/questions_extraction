@@ -623,41 +623,280 @@
         id => { const gg = CELL.golgiStack(id, { c: [410, 300], s: 560 }); return { svg: gg.svg, anchors: gg.at }; },
         { label_y: { golgi_cisternae: 60 } }));
 
-    // Fig 8.5 Endoplasmic reticulum: rough ER (flattened sacs studded with ribosomes) continuous with the outer
-    // nuclear membrane, wrapped round the nucleus; smooth ER (tubules, no ribosomes) continues beyond it
-    add('endoplasmic_reticulum', one(760, 520, { left: 150, right: 600, top: 10, bottom: 510 }, 'Endoplasmic reticulum (Fig 8.5)',
+    // Fig 8.5 Endoplasmic reticulum: nucleus cut away at the left (envelope with pores), rough ER as a folded
+    // sheet studded with ribosomes, continuous with the outer nuclear membrane, smooth ER tubes below. Drawn by Muse
+    // (muse-spark-1.3-contributor) from the book figure on a coordinate grid, in the book's pixel space (1226 x 1893),
+    // reviewed against the book by Claude; chosen by the user over a reference-based redraw (2026-10-03).
+    const drawER = (function () {
+        const path = (pts, close = true) => 'M' + pts.map(p => `${R1(p[0])},${R1(p[1])}`).join(' L') + (close ? ' Z' : '');
+        const fill = (d, f, stroke = '#24160F', w = 1.2, extra = '') => `<path d="${d}" style="fill:${f};stroke:${stroke}" stroke-width="${w}" stroke-linejoin="round"${extra}/>`;
+        const line = (d, c, w = 1.2, extra = '') => `<path d="${d}" style="fill:none;stroke:${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
+        const circ = (c, r, f, stroke = 'none', w = 1) => `<circle cx="${R1(c[0])}" cy="${R1(c[1])}" r="${R1(r)}" style="fill:${f};stroke:${stroke}" stroke-width="${w}"/>`;
+        function drawER(id) {
+        const ink = '#24160F', cream = '#FFF7C4';
+        const C = [-32, 640], Rnuc = 472, Rcream = 490, Renv = 620;
+        function pip(pt, poly) {
+          let inside = false;
+          for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+            const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+            if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) inside = !inside;
+          }
+          return inside;
+        }
+        function tubeP(ctrl, rad) {
+          const sp = spline(ctrl, 12), n = sp.length;
+          const L = [], Rr = [];
+          for (let i = 0; i < n; i++) {
+            const a = sp[Math.max(0, i - 1)], b = sp[Math.min(n - 1, i + 1)];
+            let tx = b[0] - a[0], ty = b[1] - a[1];
+            const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+            L.push([sp[i][0] + ty * rad, sp[i][1] - tx * rad]);
+            Rr.push([sp[i][0] - ty * rad, sp[i][1] + tx * rad]);
+          }
+          return { sp, poly: L.concat(Rr.reverse()) };
+        }
+        const defs = `<defs>`
+        + `<linearGradient id="${id}-nenv" gradientUnits="userSpaceOnUse" x1="-20" y1="20" x2="450" y2="600"><stop offset="0" stop-color="#4A1410"/><stop offset="0.4" stop-color="#7A2118"/><stop offset="0.7" stop-color="#A83A28"/><stop offset="1" stop-color="#C8664A"/></linearGradient>`
+        + `<linearGradient id="${id}-rdark" gradientUnits="userSpaceOnUse" x1="450" y1="250" x2="1050" y2="1400"><stop offset="0" stop-color="#C8664A"/><stop offset="0.55" stop-color="#A83A28"/><stop offset="1" stop-color="#7A2118"/></linearGradient>`
+        + `<linearGradient id="${id}-rlight" gradientUnits="userSpaceOnUse" x1="450" y1="300" x2="950" y2="1300"><stop offset="0" stop-color="#F6D2B4"/><stop offset="0.6" stop-color="#EDAC86"/><stop offset="1" stop-color="#E8A07E"/></linearGradient>`
+        + `<radialGradient id="${id}-ribo" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#F3FBD0"/><stop offset="0.45" stop-color="#CDE88A"/><stop offset="0.75" stop-color="#9AC14E"/><stop offset="1" stop-color="#6E9A2A"/></radialGradient>`
+        + `<radialGradient id="${id}-pore" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#F2F2F2"/><stop offset="0.5" stop-color="#9A9A9A"/><stop offset="1" stop-color="#4A4A4A"/></radialGradient>`
+        + `<radialGradient id="${id}-lum" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#6A4E40"/><stop offset="0.5" stop-color="#3E2A22"/><stop offset="1" stop-color="#1A0F0C"/></radialGradient>`
+        + `<pattern id="${id}-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#FFFFFF" stroke-width="1.1" opacity="0.16"/></pattern>`
+        + `<pattern id="${id}-dhatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#2A1A12" stroke-width="0.7" opacity="0.22"/></pattern>`
+        + `<clipPath id="${id}-nclip"><rect x="12" y="0" width="1600" height="1893"/></clipPath>`
+        + `</defs>`;
+        // ---------- nucleus ----------
+        let nuc = '';
+        nuc += `<g clip-path="url(#${id}-nclip)">` + circ(C, Renv, `url(#${id}-nenv)`, ink, 2) + `</g>`;
+        nuc += `<g clip-path="url(#${id}-nclip)">` + fill(path(blob([[C[0]-Renv,C[1]],[C[0],C[1]-Renv],[C[0]+Renv,C[1]],[C[0],C[1]+Renv]],20),true), `url(#${id}-hatch)`, 'none', 0) + `</g>`;
+        nuc += circ(C, Rcream, cream, ink, 2);
+        nuc += circ(C, Rnuc, '#C9A47A', ink, 2);
+        (function(){
+          const rnd = rng(11);
+          const pal = ['#8A5A3A','#A67C52','#E8C99A','#B88A5A','#7A4A30','#5E3A26','#D8B088','#9A6A44'];
+          let s='';
+          for(let k=0;k<5200;k++){
+            const x = rnd()*480 - 10, y = 150 + rnd()*990;
+            const dx=x+32, dy=y-640;
+            if(dx*dx+dy*dy>Rnuc*Rnuc) continue;
+            if(x<12) continue;
+            const r=0.7+rnd()*1.6;
+            const c=pal[Math.floor(rnd()*pal.length)];
+            const o=(0.3+rnd()*0.45).toFixed(2);
+            s+=`<circle cx="${R1(x)}" cy="${R1(y)}" r="${R1(r)}" fill="${c}" opacity="${o}"/>`;
+          }
+          nuc+=s;
+        })();
+        // ---------- pores ----------
+        const poreList=[[120,85,32,19,-15],[300,175,28,18,-10],[418,315,19,27,20]];
+        let poreS='';
+        poreList.forEach(function(p){
+          const x=p[0],y=p[1],rx=p[2],ry=p[3],rot=p[4];
+          poreS+=`<ellipse cx="${R1(x)}" cy="${R1(y)}" rx="${R1(rx)}" ry="${R1(ry)}" transform="rotate(${rot} ${R1(x)} ${R1(y)})" fill="url(#${id}-pore)" stroke="${ink}" stroke-width="2"/>`;
+          poreS+=`<ellipse cx="${R1(x-rx*0.35)}" cy="${R1(y-ry*0.28)}" rx="${R1(rx*0.36)}" ry="${R1(ry*0.30)}" transform="rotate(${rot} ${R1(x-rx*0.35)} ${R1(y-ry*0.28)})" fill="#FFFFFF" opacity="0.88"/>`;
+        });
+        // ---------- RER silhouette ----------
+        const silCtrl=[[410,310],[470,220],[600,220],[750,270],[900,360],[1020,400],[1090,480],[1110,600],[1100,750],[1080,850],[1020,950],[950,1050],[900,1200],[850,1350],[750,1420],[620,1460],[550,1400],[450,1300],[400,1150],[400,900],[395,500],[400,350]];
+        const silSmooth=blob(silCtrl,10);
+        const silD=path(silSmooth,true);
+        // ---------- RER legs ----------
+        const legsA=[
+        {x:450,t:260,b:380},{x:495,t:228,b:600},{x:545,t:235,b:620},{x:595,t:232,b:600},{x:645,t:250,b:595},{x:695,t:262,b:590},{x:745,t:285,b:595},{x:795,t:295,b:620},{x:845,t:310,b:635},{x:895,t:375,b:700},{x:945,t:375,b:750},{x:995,t:400,b:800},{x:1045,t:420,b:850},{x:1085,t:500,b:900}
+        ];
+        const legsB=[
+        {x:900,t:470,b:850},{x:860,t:460,b:860},{x:810,t:480,b:860},{x:760,t:490,b:860},{x:710,t:510,b:860},{x:660,t:530,b:850},{x:610,t:550,b:840},{x:560,t:570,b:820}
+        ];
+        const lowerLegs=[
+        {ne:[600,920],sw:[280,1090]},{ne:[650,950],sw:[350,1120]},{ne:[750,980],sw:[450,1170]},{ne:[800,1020],sw:[600,1280]},{ne:[900,1000],sw:[750,1320]},{ne:[950,980],sw:[860,1320]}
+        ];
+        let edgeCtrl=[[412,330],[430,280],[450,260]];
+        edgeCtrl.push([legsA[0].x,legsA[0].t]);
+        for(let i=0;i<legsA.length-1;i++){
+          if(i%2===0){
+            const x0=legsA[i].x,t0=legsA[i].t,x1=legsA[i+1].x,t1=legsA[i+1].t;
+            edgeCtrl.push([(x0+x1)/2,Math.min(t0,t1)-14]);
+            edgeCtrl.push([x1,t1]);
+            edgeCtrl.push([x1,(t1+legsA[i+1].b)/2]);
+            edgeCtrl.push([x1,legsA[i+1].b]);
+          }else{
+            const x0=legsA[i].x,b0=legsA[i].b,x1=legsA[i+1].x,b1=legsA[i+1].b;
+            edgeCtrl.push([(x0+x1)/2,Math.max(b0,b1)+15]);
+            edgeCtrl.push([x1,b1]);
+            edgeCtrl.push([x1,(legsA[i+1].t+b1)/2]);
+            edgeCtrl.push([x1,legsA[i+1].t]);
+          }
+        }
+        edgeCtrl.push([1020,830],[960,845],[900,850]);
+        edgeCtrl.push([900,700],[900,600],[900,470]);
+        edgeCtrl.push([900,470]);
+        for(let i=0;i<legsB.length-1;i++){
+          if(i%2===0){
+            const x0=legsB[i].x,t0=legsB[i].t,x1=legsB[i+1].x,t1=legsB[i+1].t;
+            edgeCtrl.push([(x0+x1)/2,Math.min(t0,t1)-13]);
+            edgeCtrl.push([x1,t1]);
+            edgeCtrl.push([x1,(t1+legsB[i+1].b)/2]);
+            edgeCtrl.push([x1,legsB[i+1].b]);
+          }else{
+            const x0=legsB[i].x,b0=legsB[i].b,x1=legsB[i+1].x,b1=legsB[i+1].b;
+            edgeCtrl.push([(x0+x1)/2,Math.max(b0,b1)+14]);
+            edgeCtrl.push([x1,b1]);
+            edgeCtrl.push([x1,(legsB[i+1].t+b1)/2]);
+            edgeCtrl.push([x1,legsB[i+1].t]);
+          }
+        }
+        edgeCtrl.push([575,870],[590,895],[600,920]);
+        edgeCtrl.push([500,980],[380,1030],[280,1090]);
+        edgeCtrl.push([250,1105],[265,1120],[310,1140]);
+        for(let i=0;i<lowerLegs.length-1;i++){
+          const cur=lowerLegs[i], nxt=lowerLegs[i+1];
+          if(i%2===0){
+            const mx=(cur.sw[0]+nxt.sw[0])/2-10, my=(cur.sw[1]+nxt.sw[1])/2+14;
+            edgeCtrl.push([mx,my]);
+            edgeCtrl.push(nxt.sw);
+            edgeCtrl.push([(nxt.sw[0]+nxt.ne[0])/2,(nxt.sw[1]+nxt.ne[1])/2]);
+            edgeCtrl.push(nxt.ne);
+          }else{
+            const mx=(cur.ne[0]+nxt.ne[0])/2+10, my=(cur.ne[1]+nxt.ne[1])/2-14;
+            edgeCtrl.push([mx,my]);
+            edgeCtrl.push(nxt.ne);
+            edgeCtrl.push([(nxt.ne[0]+nxt.sw[0])/2,(nxt.ne[1]+nxt.sw[1])/2]);
+            edgeCtrl.push(nxt.sw);
+          }
+        }
+        edgeCtrl.push([750,1370],[680,1405],[620,1430]);
+        const edgeDense=spline(edgeCtrl,12);
+        const edgeD=path(edgeDense,false);
+        // light quads (even gaps)
+        let lightS='';
+        function quad(d){ return path(d,true); }
+        for(let i=0;i<legsA.length-1;i+=2){
+          const a=legsA[i], b=legsA[i+1];
+          const q=[[a.x,a.t],[b.x,b.t],[b.x,b.b],[a.x,a.b]];
+          lightS+=fill(quad(q),`url(#${id}-rlight)`,ink,1.5);
+        }
+        for(let i=0;i<legsB.length-1;i+=2){
+          const a=legsB[i], b=legsB[i+1];
+          const q=[[a.x,a.t],[b.x,b.t],[b.x,b.b],[a.x,a.b]];
+          lightS+=fill(quad(q),`url(#${id}-rlight)`,ink,1.5);
+        }
+        for(let i=0;i<lowerLegs.length-1;i+=2){
+          const a=lowerLegs[i], b=lowerLegs[i+1];
+          const q=[a.ne,b.ne,b.sw,a.sw];
+          lightS+=fill(quad(q),`url(#${id}-rlight)`,ink,1.5);
+        }
+        lightS+=fill(quad([lowerLegs[4].ne,lowerLegs[5].ne,lowerLegs[5].sw,lowerLegs[4].sw]),`url(#${id}-rlight)`,ink,1.5);
+        // ---------- smooth ER ----------
+        let smo='';
+        const tubeDefs=[
+        {ctrl:[[15,1120],[25,1250],[40,1350],[60,1398]],rad:36,end:[60,1400],rx:36,ry:21,rot:-18},
+        {ctrl:[[110,1110],[120,1260],[130,1420],[140,1498]],rad:38,end:[140,1500],rx:42,ry:25,rot:-28},
+        {ctrl:[[210,1110],[212,1280],[210,1440],[210,1558]],rad:36,end:[210,1560],rx:40,ry:24,rot:-30},
+        {ctrl:[[310,1120],[315,1290],[322,1420],[330,1518]],rad:42,end:[330,1520],rx:48,ry:29,rot:-32},
+        {ctrl:[[410,1140],[420,1300],[422,1450],[420,1598]],rad:46,end:[420,1600],rx:52,ry:31,rot:-34},
+        {ctrl:[[490,1140],[500,1300],[502,1450],[500,1578]],rad:46,end:[500,1580],rx:52,ry:31,rot:-34}
+        ];
+        tubeDefs.forEach(function(t){
+          const tp=tubeP(t.ctrl,t.rad);
+          const d=path(tp.poly,true);
+          smo+=fill(d,`url(#${id}-rlight)`,ink,2);
+          smo+=fill(d,`url(#${id}-hatch)`,'none',0);
+          smo+=line(path(tp.sp,false),'#7A2118',t.rad*0.7,' opacity="0.22"');
+          smo+=line(path(tp.sp,false),'#F6D2B4',t.rad*0.5,' opacity="0.35"');
+        });
+        [[295,1275,24,60,12],[385,1310,28,75,14]].forEach(function(s){
+          const x=s[0],y=s[1],rx=s[2],ry=s[3],rot=s[4];
+          smo+=`<ellipse cx="${R1(x)}" cy="${R1(y)}" rx="${R1(rx+7)}" ry="${R1(ry+8)}" transform="rotate(${rot} ${R1(x)} ${R1(y)})" fill="${cream}" stroke="${ink}" stroke-width="2"/>`;
+          smo+=`<ellipse cx="${R1(x)}" cy="${R1(y)}" rx="${R1(rx)}" ry="${R1(ry)}" transform="rotate(${rot} ${R1(x)} ${R1(y)})" fill="url(#${id}-lum)" stroke="${ink}" stroke-width="1.6"/>`;
+          smo+=`<ellipse cx="${R1(x)}" cy="${R1(y)}" rx="${R1(rx)}" ry="${R1(ry)}" transform="rotate(${rot} ${R1(x)} ${R1(y)})" fill="url(#${id}-dhatch)" stroke="none"/>`;
+        });
+        tubeDefs.forEach(function(t){
+          const e=t.end;
+          smo+=`<ellipse cx="${R1(e[0])}" cy="${R1(e[1])}" rx="${R1(t.rx+6)}" ry="${R1(t.ry+7)}" transform="rotate(${t.rot} ${R1(e[0])} ${R1(e[1])})" fill="${cream}" stroke="${ink}" stroke-width="2"/>`;
+          smo+=`<ellipse cx="${R1(e[0])}" cy="${R1(e[1])}" rx="${R1(t.rx)}" ry="${R1(t.ry)}" transform="rotate(${t.rot} ${R1(e[0])} ${R1(e[1])})" fill="url(#${id}-lum)" stroke="${ink}" stroke-width="1.8"/>`;
+        });
+        (function(){
+          const ctrl=[[225,1530],[235,1600],[250,1650],[268,1688]];
+          const tp=tubeP(ctrl,18);
+          smo+=fill(path(tp.poly,true),`url(#${id}-rlight)`,ink,2);
+          smo+=`<ellipse cx="270" cy="1690" rx="28" ry="19" transform="rotate(-22 270 1690)" fill="${cream}" stroke="${ink}" stroke-width="2"/>`;
+          smo+=`<ellipse cx="270" cy="1690" rx="19" ry="12" transform="rotate(-22 270 1690)" fill="url(#${id}-lum)" stroke="${ink}" stroke-width="1.6"/>`;
+        })();
+        // ---------- rough ER assembly ----------
+        let rer='';
+        rer+=fill(silD,`url(#${id}-rdark)`,ink,2);
+        rer+=fill(silD,`url(#${id}-hatch)`,'none',0);
+        rer+=lightS;
+        rer+=fill(silD,`url(#${id}-dhatch)`,'none',0,' opacity="0.35"');
+        rer+=`<clipPath id="${id}-rerClip"><path d="${silD}"/></clipPath><g clip-path="url(#${id}-rerClip)">`
+        + line(edgeD,'#3A140C',26,' opacity="0.25"')
+        + line(edgeD,'#3A140C',12,' opacity="0.28"')
+        + `</g>`;
+        rer+=line(edgeD,ink,18);
+        rer+=line(edgeD,cream,14);
+        // ---------- ribosomes ----------
+        let rib='';
+        function addRibo(x,y,r){
+          rib+=circ([x,y],r,`url(#${id}-ribo)`,ink,1.2);
+          rib+=circ([x-r*0.32,y-r*0.34],r*0.28,'#FFFFFF','none',0);
+        }
+        (function(){
+          let acc=0, prev=edgeDense[0];
+          const pts=[];
+          for(let i=1;i<edgeDense.length;i++){
+            const d=Math.hypot(edgeDense[i][0]-prev[0],edgeDense[i][1]-prev[1]);
+            acc+=d; prev=edgeDense[i];
+            if(acc>=42){ acc=0; pts.push(i); }
+          }
+          pts.forEach(function(idx){
+            const p=edgeDense[idx];
+            const a=edgeDense[Math.max(0,idx-2)], b=edgeDense[Math.min(edgeDense.length-1,idx+2)];
+            let tx=b[0]-a[0], ty=b[1]-a[1];
+            const m=Math.hypot(tx,ty)||1; tx/=m; ty/=m;
+            const nx=ty, ny=-tx;
+            const o1=[p[0]+nx*17,p[1]+ny*17], o2=[p[0]-nx*17,p[1]-ny*17];
+            const in1=pip(o1,silSmooth), in2=pip(o2,silSmooth);
+            const inNuc1=Math.hypot(o1[0]+32,o1[1]-640)<Renv, inNuc2=Math.hypot(o2[0]+32,o2[1]-640)<Renv;
+            if(!in1 && !inNuc1 && o1[0]>20 && o1[0]<1120 && o1[1]>200 && o1[1]<1460) addRibo(o1[0],o1[1],9.5);
+            else if(!in2 && !inNuc2 && o2[0]>20 && o2[0]<1120 && o2[1]>200 && o2[1]<1460) addRibo(o2[0],o2[1],9.5);
+          });
+          const rnd=rng(7);
+          for(let k=0;k<14;k++){
+            const x=520+rnd()*380, y=380+rnd()*450;
+            if(pip([x,y],silSmooth)) addRibo(x,y,8.5+rnd()*1.2);
+          }
+          addRibo(870,1240,9.5);
+          addRibo(600,1145,9.5);
+          addRibo(585,1175,9.5);
+        })();
+        const svg=defs
+        + `<g data-figpart="${id}:nucleus">${nuc}</g>`
+        + `<g data-figpart="${id}:nucleus_pore">${poreS}</g>`
+        + `<g data-figpart="${id}:smooth_er">${smo}</g>`
+        + `<g data-figpart="${id}:rough_er">${rer}</g>`
+        + `<g data-figpart="${id}:ribosome">${rib}</g>`;
+        const anchors={
+        nucleus:[[150,220]],
+        nucleus_pore:[[300,175]],
+        rough_er:[[930,370]],
+        ribosome:[[870,1240]],
+        smooth_er:[[240,1680]]
+        };
+        return {svg,anchors};
+        }
+        return drawER;
+    })();
+    const ERK = 0.4, ERX = 20, ERY = 6;     // book px -> figure
+    add('endoplasmic_reticulum', one(760, 800, { left: 150, right: 560, top: 10, bottom: 790, bottomY: 782 }, 'Endoplasmic reticulum (Fig 8.5)',
         { nucleus: ['Nucleus', 'right'], nucleus_pore: ['Nuclear pore', 'right'], rough_er: ['Rough endoplasmic\nreticulum', 'right'],
-            ribosome: ['Ribosome', 'right'], smooth_er: ['Smooth endoplasmic\nreticulum', 'left'] },
+            ribosome: ['Ribosome', 'right'], smooth_er: ['Smooth endoplasmic reticulum', 'bottom'] },
         ['nucleus', 'nucleus_pore', 'rough_er', 'ribosome', 'smooth_er'],
         id => {
-            const C0 = [190, 170], NR = 120;
-            let s = cellDefs(id);
-            const n = CELL.nucleus(id, { c: C0, s: 2 * NR, detail: 'section', seed: 2 });
-            const A = { nucleus: [[C0[0] + NR * 0.72, C0[1] - NR * 0.68]], nucleus_pore: n.at.nucleus_pore };
-            const pol = (r, t) => [C0[0] + r * Math.cos(t), C0[1] + r * Math.sin(t)];
-            let rer = '', dots = '';
-            const sacs = [[NR + 30, -0.85, 1.85], [NR + 62, -0.7, 1.72], [NR + 94, -0.55, 1.6], [NR + 126, -0.4, 1.5]];
-            sacs.forEach(([r, a0, a1], k) => {
-                const N = 60, wob = t => 7 * Math.sin(t * 7 + k * 1.3), hw = 8;
-                const mid = Array.from({ length: N + 1 }, (_, j) => a0 + (a1 - a0) * j / N);
-                const outer = mid.map(t => pol(r + wob(t) + hw, t)), inner = mid.map(t => pol(r + wob(t) - hw, t)).reverse();
-                rer += fill(path(outer.concat(inner)), `url(#${id}-er)`, P.erLine, 1.5);
-                outer.forEach((q, j) => { if (j % 3 === 1) { const v = [q[0] - C0[0], q[1] - C0[1]], m = Math.hypot(...v); dots += circ([q[0] + v[0] / m * 4.5, q[1] + v[1] / m * 4.5], 3.1, P.ribo, '#2A1550', 0.6); } });
-                inner.forEach((q, j) => { if (j % 3 === 1 && k > 0) { const v = [q[0] - C0[0], q[1] - C0[1]], m = Math.hypot(...v); dots += circ([q[0] - v[0] / m * 4.5, q[1] - v[1] / m * 4.5], 3.1, P.ribo, '#2A1550', 0.6); } });
-                if (k === 3) { A.rough_er = [pol(r + wob(0.25) + hw, 0.25)]; A.ribosome = [pol(r + wob(0.9) + hw + 4.5, 0.9)]; }
-            });
-            s += n.svg + g(id, 'rough_er', rer) + g(id, 'ribosome', dots);
-            // smooth ER: a network of tubules beyond the rough ER, lower left
-            let ser = '';
-            const tubes = [[[150, 400], [168, 440], [220, 456], [282, 488]], [[168, 440], [128, 472], [118, 500]], [[220, 456], [244, 420]], [[150, 400], [104, 398]]];
-            tubes.forEach(L => {
-                const d = path(F.bio.kit.spline(L, 10), false);
-                ser += `<path d="${d}" style="fill:none;stroke:${P.erLine}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" style="fill:none;stroke:url(#${id}-er)" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-            });
-            s += g(id, 'smooth_er', ser);
-            A.smooth_er = [[126, 474]];
-            return { svg: s, anchors: A };
-        }));
+            const r = drawER(id), A = {};
+            Object.entries(r.anchors || {}).forEach(([k, v]) => { A[k] = v.map(([x, y]) => [ERX + x * ERK, ERY + y * ERK]); });
+            A.nucleus = [[ERX + 120 * ERK, ERY + 470 * ERK]];      // into the nucleoplasm, below the pores so the leaders never cross
+            return { svg: `<g transform="translate(${ERX},${ERY}) scale(${ERK})">${r.svg}</g>`, anchors: A };
+        }, { label_y: { nucleus_pore: 56, nucleus: 100 } }));
 
     /* ---- more components: chromosome, ribosome, membrane bilayer, axoneme ----- */
     const PX = {
