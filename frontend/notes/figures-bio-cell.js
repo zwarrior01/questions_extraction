@@ -483,63 +483,22 @@
        No cell wall, no large vacuole, no chloroplasts; centrioles; microvilli on
        the free surface. Nucleus in the middle ringed by rough ER.
        ========================================================================== */
+    // Fig 8.3 (b) animal cell: a painted 3D cell (AI-generated for this project and checked against the book's figure:
+    // every book label is shown, microvilli as a brush border, a peroxisome with its crystalline core). It is a
+    // picture, so each part has an invisible outline (figures-bio-art.js) that its label lights.
     add('animal_cell', {
         title: 'Animal cell (Fig 8.3 b)',
-        W: 900, H: 620, cols: { left: 214, right: 690, top: 10, bottom: 610 },
+        W: 900, H: 560, cols: { left: 200, right: 700, top: 10, bottom: 550 },
         parts: {
-            golgi: ['Golgi\napparatus', 'left'], microvilli: ['Microvilli', 'right'], plasma_membrane: ['Plasma\nmembrane', 'right'],
-            centriole: ['Centriole', 'right'], peroxisome: ['Peroxisome', 'right'], lysosome: ['Lysosome', 'right'],
-            ribosomes: ['Ribosomes', 'right'], mitochondrion: ['Mitochondrion', 'right'], rough_er: ['Rough\nendoplasmic\nreticulum', 'right'],
-            cytoplasm: ['Cytoplasm', 'right'], smooth_er: ['Smooth\nendoplasmic\nreticulum', 'left'], nucleus_envelope: ['Nuclear\nenvelope', 'left'],
-            nucleus_nucleolus: ['Nucleolus', 'left'], nucleus: ['Nucleus', 'left']
+            golgi: ['Golgi\napparatus', 'right'], microvilli: ['Microvilli', 'right'], plasma_membrane: ['Plasma\nmembrane', 'right'],
+            centriole: ['Centriole', 'right'], peroxisome: ['Peroxisome', 'right'], lysosome: ['Lysosome', 'left'],
+            ribosomes: ['Ribosomes', 'left'], mitochondrion: ['Mitochondrion', 'left'], rough_er: ['Rough\nendoplasmic\nreticulum', 'left'],
+            cytoplasm: ['Cytoplasm', 'left'], smooth_er: ['Smooth\nendoplasmic\nreticulum', 'left'], nucleus_envelope: ['Nuclear\nenvelope', 'right'],
+            nucleus_nucleolus: ['Nucleolus', 'right'], nucleus: ['Nucleus', 'right']
         },
         default_labels: ['golgi', 'smooth_er', 'nucleus_envelope', 'nucleus_nucleolus', 'nucleus', 'microvilli', 'plasma_membrane', 'centriole',
             'peroxisome', 'lysosome', 'ribosomes', 'mitochondrion', 'rough_er', 'cytoplasm'],
-        draw(id) {
-            const A = {};
-            let s = cellDefs(id);
-            // the cell: rounded outline, flat free surface at the top carrying microvilli
-            const body = blob([[300, 130], [450, 112], [600, 130], [650, 260], [640, 420], [560, 540], [450, 568], [330, 536], [262, 420], [256, 250]], 12);
-            let mv = '';
-            for (let k = 0; k < 13; k++) {
-                const x = 318 + k * 22, top = body.filter(p => p[1] < 200).reduce((b, p) => (!b || Math.abs(p[0] - x) < Math.abs(b[0] - x) ? p : b), null)[1];
-                mv += fill(`M${x - 5},${top + 6} L${x - 5},${top - 30} Q${x},${top - 38} ${x + 5},${top - 30} L${x + 5},${top + 6} Z`, P.cytoAnimal, '#6F8F3A', 1.6);
-            }
-            s += g(id, 'microvilli', mv);
-            A.microvilli = [[340, 100], [384, 96]];
-            s += g(id, 'plasma_membrane', fill(path(body), P.cytoAnimal, '#6F8F3A', 3.2));
-            s += g(id, 'cytoplasm', '');
-            A.plasma_membrane = [body[Math.round(body.length * 0.22)]];
-            A.cytoplasm = [[540, 470]];
-            // nucleus ringed by rough ER
-            const rerRing = [[-0, 0]];
-            let rer = '';
-            const ring = (r, a0, a1) => Array.from({ length: 30 }, (_, j) => { const t = a0 + (a1 - a0) * j / 29; return [452 + r * Math.cos(t), 352 + r * 0.92 * Math.sin(t)]; });
-            [[96, 0.3, 2.5], [110, 3.2, 5.6], [112, 0.6, 1.9]].forEach(([r, a0, a1], k) => {
-                const L = ring(r, a0, a1), d = path(L, false);
-                rer += `<path d="${d}" style="fill:none;stroke:${P.erLine}" stroke-width="9" stroke-linecap="round"/><path d="${d}" style="fill:none;stroke:url(#${id}-er)" stroke-width="7" stroke-linecap="round"/>`;
-                L.forEach((p, j) => { if (j % 2) return; const v = [p[0] - 452, p[1] - 352], m = Math.hypot(...v); rer += circ([p[0] + v[0] / m * 6, p[1] + v[1] / m * 6], 1.6, P.ribo); });
-            });
-            s += g(id, 'rough_er', rer);
-            A.rough_er = [[452 + 112 * Math.cos(1.2), 352 + 112 * 0.92 * Math.sin(1.2)]];
-            void rerRing;
-            const nu = CELL.nucleus(id, { c: [452, 352], s: 150, detail: 'icon', seed: 11 });
-            s += nu.svg; merge(A, nu.at);
-            const go = CELL.golgi(id, { c: [372, 222], s: 70, a: 20 }); s += go.svg; merge(A, { golgi: go.at.golgi });
-            const ser = CELL.er(id, { c: [312, 318], s: 80, a: 80, kind: 'smooth' }); s += ser.svg; merge(A, { smooth_er: ser.at.smooth_er });
-            s += CELL.er(id, { c: [596, 520 - 140], s: 60, a: -70, kind: 'smooth', part: '' }).svg;
-            const ce = CELL.centriole(id, { c: [470, 214], s: 34, a: -10 }); s += ce.svg; merge(A, ce.at);
-            const mitos = [[580, 262, 60], [570, 450, -30], [372, 486, 20], [318, 420, 80], [520, 520, 10]];
-            mitos.forEach(([x, y, a], k) => { const r = CELL.mitochondrion(id, { c: [x, y], s: 58, a, detail: 'icon', part: k === 1 ? 'mitochondrion' : '' }); s += r.svg; if (k === 1) merge(A, { mitochondrion: r.at.mitochondrion }); });
-            const ly = CELL.lysosome(id, { c: [602, 352], s: 18 }); s += ly.svg; merge(A, ly.at);
-            s += CELL.lysosome(id, { c: [330, 170], s: 14, part: '', seed: 3 }).svg;
-            const px = CELL.peroxisome(id, { c: [548, 196], s: 14 }); s += px.svg; merge(A, px.at);
-            s += CELL.peroxisome(id, { c: [430, 520], s: 12, part: '' }).svg;
-            const rb = CELL.ribosomes(id, { n: 30, box: [280, 150, 360, 400], inside: q => inPoly(q, body), avoid: [[[452, 352], 125], [[372, 222], 40]], seed: 21 });
-            s += rb.svg; A.ribosomes = rb.at.ribosomes.slice(0, 1).concat([[612, 410]]);
-            s += circ([612, 410], 1.8, P.ribo);
-            return { svg: s, anchors: A };
-        }
+        draw: id => art(id, 'animal_cell', 208, 20, 484, 900, 470)
     });
 
 

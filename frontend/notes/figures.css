@@ -24,3 +24,8 @@ svg[data-fig] .curve { stroke: var(--ink); stroke-width: 2.6; fill: none; stroke
 svg[data-fig] [data-figpart] { transition: opacity .15s ease; }
 svg[data-fig].has-lit [data-figpart]:not(.lit):not(.lit-path) { opacity: .28; }
 svg[data-fig] [data-figpart].lit { filter: drop-shadow(0 0 4px var(--marker-lit)); }
+
+/* picture figures: a part's invisible outline shows when its label is lit */
+svg [data-figpart].hot.lit { fill-opacity: .32; stroke-opacity: 1; }
+svg [data-figpart].hot.ring.lit { fill-opacity: 0; stroke-opacity: .7; }
+svg [data-figpart].hot { cursor: pointer; }

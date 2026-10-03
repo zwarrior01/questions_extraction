@@ -41,3 +41,11 @@ Naming, measured on the mitochondrion (33 groups before motif grouping, 17 after
 Muse 19/33, Luna 21/33 and 13/17 (both mix up ribosomes / ATP synthase / cristae; ~3 min, ~5k in + 5-7k out).
 Default is `--namer claude`: the tool writes work/<key>/to_name.txt and the group sheets, Claude names the groups in
 the session (two images, a few thousand tokens) and reruns. Use luna for unattended batches, then review review.png.
+
+## raster_figure.py: a picture plus invisible part outlines (Oct 2026)
+
+For a painted/AI picture with no vector shapes (Fig 8.3 b animal cell: AI-generated for the project from the user's
+prompt, checked against the book's labels). `figs/<key>.raster.json` holds the image, a part -> outlines map (poly,
+circle, ellipse, ring) and label anchors in the image's px; `python raster_figure.py figs/<key>.raster.json --embed`
+makes the white page transparent, stores the image as WebP inside figures-bio-art.js, and writes a review sheet.
+The outlines are transparent; `.hot.lit` (figures.css, notes.css) shows the lit one.
