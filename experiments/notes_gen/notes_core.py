@@ -360,7 +360,7 @@ def v2_problems(note: dict, figs: list) -> list:
     return probs
 
 
-NARRATE = re.compile(r"\b(bar|box|row|column|panel)s? (is|are|lies|shows|lists|gives)\b|\bpoint lies\b|\bin the (figure|diagram|graph)\b", re.I)
+NARRATE = re.compile(r"\b(bar|box|row|column|panel)s? (is|are|lies|shows|lists|gives)\b|\bpoint lies\b|\bin the (\w+ )?(figure|diagram|graph|nesting|ladder|grid)\b|\b(nesting|table head|ladder|grid|figure|diagram) (shows|lists|holds)\b", re.I)
 
 
 def completeness_problems(note: dict, cfg: dict) -> list:
@@ -398,13 +398,37 @@ def completeness_problems(note: dict, cfg: dict) -> list:
     return probs
 
 
+def depth_problems(note: dict, cfg: dict) -> list:
+    """What code can enforce of a hand-written note's depth: an explain prompt to practise in words, and figures whose
+    parts the text actually walks through. (Length and counting 'because' do not measure depth: Claude's own Bio Ch 2
+    notes are short and precise, so those rules would only make the model pad.)"""
+    probs, parts = [], {f["fig_id"]: f.get("parts") or [] for f in cfg.get("figures") or []}
+    for s in note.get("subtopics") or []:
+        blocks, key = s.get("blocks") or [], s.get("key")
+        chk = next((b for b in blocks if b.get("type") == "check"), None)
+        if chk is not None and not (chk.get("explain") or {}).get("prompt"):
+            probs.append(f"depth: subtopic {key}: the check block needs an `explain` prompt with key_points (the student "
+                         f"answers in words)")
+        raw = json.dumps(blocks, ensure_ascii=False)
+        for b in blocks:
+            fid = b.get("fig_id") if b.get("type") == "figure" else None
+            ps = [p for p in parts.get(fid, []) if p not in ("head",)]
+            if fid and len(ps) >= 3:
+                linked = {m for m in re.findall(r"\{\{" + re.escape(fid) + r"(?:-[\w]+)?\.([\w-]+)\|", json.dumps(note, ensure_ascii=False))}
+                if len(linked) < min(4, len(ps)):
+                    probs.append(f"depth: {fid}: the text links only {len(linked)} of its parts; walk the student through "
+                                 f"the figure by linking each part where the text names it ({', '.join(ps[:12])})")
+    return probs
+
+
 def check(note: dict, path: str, cfg: dict) -> list:
     return (structural_problems(note, cfg) + figure_problems(path) + math_problems(note)
-            + v2_problems(note, cfg.get("figures") or []) + completeness_problems(note, cfg) + coverage_problems(note, cfg))
+            + v2_problems(note, cfg.get("figures") or []) + completeness_problems(note, cfg) + depth_problems(note, cfg)
+            + coverage_problems(note, cfg))
 
 
 def is_structural(p: str) -> bool:
-    return (not p.startswith(("style:", "coverage:", "recap ", "figures:")) and "without quick" not in p and ": level" not in p)
+    return (not p.startswith(("style:", "coverage:", "recap ", "figures:", "depth:")) and "without quick" not in p and ": level" not in p)
 
 
 # ---------------------------------------------------------------------------- code fixes after every model write
@@ -647,15 +671,22 @@ def attempt(model: str, mode: str, cfg: dict, steps: list) -> tuple:
     note = save(body)
     problems = check(note, cfg["out_path"], cfg)
     steps.append({"step": "check", "problems": problems})
-    if problems:
+    for _ in range(REPAIR_ROUNDS):
+        if not problems:
+            break
         raw2, info2 = call(model, repair_prompt(body, problems))
         steps.append({"step": "repair", "model": model, **info2})
         body2 = g.parse_json(raw2) if raw2.strip() else {}
-        if isinstance(body2, dict) and body2.get("subtopics"):
-            note = save(body2)
-            problems = check(note, cfg["out_path"], cfg)
-            steps.append({"step": "check after repair", "problems": problems})
+        if not (isinstance(body2, dict) and body2.get("subtopics")):
+            break
+        body = body2
+        note = save(body)
+        problems = check(note, cfg["out_path"], cfg)
+        steps.append({"step": "check after repair", "problems": problems})
     return note, problems
+
+
+REPAIR_ROUNDS = 2
 
 
 def run_topic(cfg: dict, primary: str, fallback: str, force_fallback: bool = False) -> dict:

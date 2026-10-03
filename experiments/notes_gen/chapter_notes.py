@@ -65,7 +65,14 @@ def order_subtopics(subs: list, source: str) -> list:
         words = [w for w in re.findall(r"[a-z]{5,}", name.lower()) if w not in ("motion", "velocity", "acceleration")]
         hits = [low.find(w) for w in words if low.find(w) >= 0]
         return min(hits) if hits else len(low)
-    return sorted(subs, key=lambda s: pos(s["name"]))
+
+    # a subtopic named with its book number ("1.2.1 Species") goes by that number: an opening sentence that lists every
+    # rank ("kingdom, phylum, class, order...") would otherwise scramble them; un-numbered ones (the section's opening
+    # text) come first, in order of appearance
+    def key(s):
+        m = re.match(r"\s*(\d+(?:\.\d+)+)\s", s["name"])
+        return (1, [int(x) for x in m.group(1).split(".")], 0) if m else (0, [], pos(s["name"]))
+    return sorted(subs, key=key)
 
 
 def _find_anchor(text: str, anchor: str) -> int:
