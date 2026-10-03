@@ -796,7 +796,7 @@
             if (p.classList.contains('fig-link')) {
                 const fig = figureOf(fp.split(':')[0]);
                 hidePeek(true);   // the click pins the figure beside the text (split view / sheet)
-                if (fig && !dock.visible.has(fig)) {
+                if (fig && !partInView(fig, fp)) {
                     dock.anchor = p;  // the clicked word keeps its place on screen while the column narrows
                     dockShow(fig, { expand: true, user: true });
                 }
@@ -953,10 +953,19 @@
         peek.el = el;
         return el;
     }
+    // is the part a word names actually readable on screen? (a figure only partly in view, with the part cut off,
+    // still needs the preview). Falls back to the whole figure when the part is not found.
+    function partInView(fig, fp) {
+        const parts = [...fig.querySelectorAll(`[data-figpart="${CSS.escape(fp)}"]`)].filter(n => !n.closest('.fig-label'));
+        if (!parts.length) return dock.visible.has(fig);
+        const vh = window.innerHeight, sheet = document.body.classList.contains('dock-sheet') && dock.el && !dock.el.hidden ? dock.el.getBoundingClientRect().height : 0;
+        const top = 56, bottom = vh - sheet - 8;
+        return parts.some(n => { const r = n.getBoundingClientRect(); return r.height > 0 && r.top >= top && r.bottom <= bottom; });
+    }
     function showPeek(link) {
         const fig = figureOf(link.dataset.figpart.split(':')[0]);
-        // nothing to preview when the figure is on screen, or already open beside the text
-        if (!fig || dock.visible.has(fig) || (dock.fig === fig && dock.el && !dock.el.hidden && !dock.el.classList.contains('collapsed'))) return;
+        // nothing to preview when the named part is on screen, or the figure is already open beside the text
+        if (!fig || partInView(fig, link.dataset.figpart) || (dock.fig === fig && dock.el && !dock.el.hidden && !dock.el.classList.contains('collapsed'))) return;
         const el = ensurePeek();
         if (peek.fig !== fig) {
             const body = el.querySelector('.fp-body');
@@ -1111,9 +1120,14 @@
         const figs = $$('figure.figure', page);
         if (!figs.length) return;
         const figIo = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.intersectionRatio >= 0.35) dock.visible.add(e.target); else dock.visible.delete(e.target); });
+            // "seen" = most of it on screen (70% of the figure, or 80% of the window for a figure taller than that),
+            // not a strip at the edge
+            entries.forEach(e => {
+                const seen = e.intersectionRect.height >= Math.min(e.boundingClientRect.height * 0.7, window.innerHeight * 0.8);
+                if (seen) dock.visible.add(e.target); else dock.visible.delete(e.target);
+            });
             updateDock();
-        }, { threshold: [0, 0.35, 0.7] });
+        }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
         figs.forEach(f => figIo.observe(f));
         // the reading band: the upper-middle of the screen, where the eye is while reading (above a phone's bottom sheet)
         const bandIo = new IntersectionObserver(entries => {
