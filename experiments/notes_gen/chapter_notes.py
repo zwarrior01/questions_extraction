@@ -172,7 +172,7 @@ def topic_configs(chapter_id: str, only: set = None, propose: bool = True, force
         cfgs.append({"chapter": chapter, "topic": topic,
                      "source": f"NCERT {chapter['subject']} Class {chapter['class']}, Chapter {chapter['number']} ({chapter['name']}), Section {num}",
                      "source_text": source, "subtopics": subs, "concepts": known["concepts"] if known else None,
-                     "figures": [f for f in bank if f.get("section") == num],
+                     "figures": core.section_figures(bank, num),
                      "out_path": os.path.join(DATA, chapter_id, f"{num}.note.json")})
     cfgs.sort(key=lambda c: [int(x) for x in c["topic"]["number"].split(".")])
     return chapter, cfgs, skipped

@@ -63,6 +63,23 @@ def bank_figures(chapter_id: str) -> list:
     return json.loads(out)
 
 
+def drawing(f: dict) -> tuple:
+    """Figures with the same drawing (an extra that re-labels a textbook figure) share this signature."""
+    p = f.get("params") or {}
+    if f.get("tool") == "anatomy":
+        return ("anatomy", p.get("base"))
+    looks = {k: v for k, v in p.items() if k not in ("labels", "highlight", "label_mode", "rename", "extras", "systole", "circuit", "insets", "flow")}
+    return (f.get("tool"), json.dumps(looks, sort_keys=True))
+
+
+def section_figures(bank: list, num: str) -> list:
+    """The bank figures a section's note may use: its textbook figures (required) and the extras that are not the same
+    drawing as one of them (a variant of the heart or the ECG is for other topics and questions, not a second copy)."""
+    figs = [f for f in bank if f.get("section") == num]
+    book = {drawing(f) for f in figs if f.get("book_ref")}
+    return [f for f in figs if f.get("book_ref") or drawing(f) not in book]
+
+
 def exemplar() -> str:
     if not os.path.exists(EXEMPLAR):
         return ""
@@ -326,10 +343,11 @@ def v2_problems(note: dict, figs: list) -> list:
                 answers += [q.get("answer") for q in b.get("questions") or []]
     placed = {b.get("fig_id"): b for _, b in _blocks(note) if b.get("type") == "figure"}
     for fid, b in placed.items():
-        if fid in by_id and (b.get("tool") != by_id[fid]["tool"] or _plain_label(b.get("params")) != _plain_label(by_id[fid]["params"])):
+        # an upgrade in the note (extra labels, highlights, a drawn extra) is fine; a different drawing is not
+        if fid in by_id and (b.get("tool") != by_id[fid]["tool"] or drawing(b) != drawing(by_id[fid])):
             probs.append(f"figures: {fid}: copy tool and params exactly as given")
-    for fid in by_id:
-        if fid not in placed:
+    for fid, f in by_id.items():
+        if fid not in placed and f.get("book_ref"):
             probs.append(f"figures: {fid}: place this textbook figure in the subtopic it illustrates")
     text = json.dumps({k: note.get(k) for k in ("intro", "subtopics")}, ensure_ascii=False)
     linked = {f for f, _ in re.findall(r"\{\{([\w-]+)\.([\w-]+)\|", text)}
@@ -342,9 +360,47 @@ def v2_problems(note: dict, figs: list) -> list:
     return probs
 
 
+NARRATE = re.compile(r"\b(bar|box|row|column|panel)s? (is|are|lies|shows|lists|gives)\b|\bpoint lies\b|\bin the (figure|diagram|graph)\b", re.I)
+
+
+def completeness_problems(note: dict, cfg: dict) -> list:
+    """The note must replace the textbook: one copy of each drawing, every labelled part explained and linked, no
+    sentences that describe the picture instead of teaching, every keyword the book prints in bold or italics."""
+    import keyword_check as kc
+    probs, seen = [], {}
+    for _, b in _blocks(note):
+        if b.get("type") == "figure":
+            d = drawing(b)
+            if d in seen:
+                probs.append(f"figures: {b.get('fig_id')} is the same drawing as {seen[d]}: keep one figure and link all the words to it")
+            seen.setdefault(d, b.get("fig_id"))
+        elif b.get("type") in ("para", "list", "definition", "trap", "tip"):
+            txt = json.dumps({k: b.get(k) for k in ("text", "items")}, ensure_ascii=False)
+            if NARRATE.search(re.sub(r"\{\{[^|}]*\|", "", txt)):
+                probs.append(f"style: block {b.get('id')}: it describes the picture; state the fact itself and link its words to the figure")
+    try:
+        for fig, part, label, linked, _ in kc.labelled_parts(note):
+            if not linked:
+                probs.append(f"figures: {fig}: the label '{label}' is never explained; name it in the text and link it as {{{{{fig}.{part}|...}}}}")
+    except Exception as e:   # node missing must not block notes
+        print(f"   label check skipped: {e}", flush=True)
+    try:
+        chapter_id = os.path.basename(os.path.dirname(cfg["out_path"]))
+        src, text = kc.norm(cfg.get("source_text", "")), kc.note_text(note)
+        title = set(kc.norm(cfg["chapter"].get("name", "")).split())
+        for term in kc.cached_terms(chapter_id):
+            if set(kc.norm(term).split()) <= title:   # the running page header, not a keyword
+                continue
+            if kc.norm(term) in src and not kc.phrase_in(term, text):
+                probs.append(f"coverage: the book prints '{term}' as a keyword in this section; use it and explain it")
+    except Exception as e:
+        print(f"   keyword check skipped: {e}", flush=True)
+    return probs
+
+
 def check(note: dict, path: str, cfg: dict) -> list:
     return (structural_problems(note, cfg) + figure_problems(path) + math_problems(note)
-            + v2_problems(note, cfg.get("figures") or []) + coverage_problems(note, cfg))
+            + v2_problems(note, cfg.get("figures") or []) + completeness_problems(note, cfg) + coverage_problems(note, cfg))
 
 
 def is_structural(p: str) -> bool:
