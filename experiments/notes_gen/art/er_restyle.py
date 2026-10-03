@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 S = sys.path[0] + '/'
 NS = {'svg': 'http://www.w3.org/2000/svg', 'xlink': 'http://www.w3.org/1999/xlink'}
 ET.register_namespace('', NS['svg']); ET.register_namespace('xlink', NS['xlink'])
-tree = ET.parse(S + 'wm_nucleus_er_golgi.svg')
+tree = ET.parse(S + 'src/wm_nucleus_er_golgi.svg')
 root = tree.getroot()
 q = lambda t: '{%s}%s' % (NS['svg'], t)
 SHAPES = {q(t) for t in ('path', 'circle', 'ellipse', 'rect', 'polygon', 'text')}
