@@ -1,0 +1,399 @@
+# elements.json: data report (2026-10-04)
+
+Built by `build_elements.py` → `frontend/notes/data/elements.json` (467 KB, 118 elements).
+
+**Checks: 294 of 309 pass, 15 explained, 0 unexplained.**
+
+## Checks that fail for a known, real reason
+
+- ◐ biggest IE jump after the valence electrons (Ga) (jump after electron 1, valence electrons 3): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×2.06) is smaller than an early valence ratio (×3.42); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Ge) (jump after electron 2, valence electrons 4): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.98) is smaller than an early valence ratio (×2.14); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Se) (jump after electron 1, valence electrons 6): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.90) is smaller than an early valence ratio (×2.17); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (In) (jump after electron 1, valence electrons 3): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.98) is smaller than an early valence ratio (×3.26); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Sn) (jump after electron 2, valence electrons 4): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.89) is smaller than an early valence ratio (×2.08); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Sb) (jump after electron 1, valence electrons 5): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.81) is smaller than an early valence ratio (×1.93); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Te) (jump after electron 1, valence electrons 6): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.80) is smaller than an early valence ratio (×2.06); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (I) (jump after electron 1, valence electrons 7): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.72) is smaller than an early valence ratio (×1.83); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Tl) (jump after electron 1, valence electrons 3): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.71) is smaller than an early valence ratio (×3.34); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Pb) (jump after electron 2, valence electrons 4): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.63) is smaller than an early valence ratio (×2.12); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Bi) (jump after electron 1, valence electrons 5): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.61) is smaller than an early valence ratio (×2.29); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ biggest IE jump after the valence electrons (Po) (jump after electron 1, valence electrons 6): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.56) is smaller than an early valence ratio (×2.29); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ NCERT ΔegH ≈ −(electron affinity) (Po) (-174 vs -183): polonium's electron affinity has never been measured; PubChem's 1.9 eV is a calculated estimate, so NCERT's −174 is kept
+- ◐ biggest IE jump after the valence electrons (At) (jump after electron 1, valence electrons 7): the first core electron comes from the filled (n−1)d¹⁰ subshell, held far less tightly than a noble-gas p⁶ core, so the core jump (×1.53) is smaller than an early valence ratio (×1.92); a true pattern of the data, not an error. The lab should show the big jump for periods 2–3, where it is clean
+- ◐ IUPAC naming rule reproduces Table 3.4 (110) (Ununnilium vs Ununnillium): NCERT prints "Ununnillium" with a double l; the IUPAC name is Ununnilium (un-un-nil-ium)
+
+## Known gaps (planned)
+
+- Ionic radii for 93 elements only (NCERT tables). The size lab (Phase 4) needs one full published set (Shannon 1976); until then size_compare and ion_pair refuse a species with no radius rather than guess.
+- Successive ionization enthalpies from NIST for 103 elements; the rest have IE₁ only.
+- Spectral lines (NIST ASD) and Class 11 Table 7.1 (redox E°) not added yet; E° comes from Class 12 Table 2.1 / 4.2.
+- elements.json is 467 KB; split it (core fields vs. isotopes and IE lists) before Phase 8.
+- Five photos with a named copyright holder (Ac, Th, Pa, Cm, Rf) are not used; they need permission or another source.
+
+## Things in the sources that needed a decision
+
+Each is also stored in `meta.flags`, so the card can show it under "Beyond".
+
+- **F** (9): NCERT disagrees with itself: Table 3.6 gives 64 pm, Fig. 3.4(b) gives 72 pm; used Table 3.6
+- **Na** (11): NCERT gives two radii for the Na+ ion: 95 pm (text, Pauling) and 102 pm (table p. 93, Shannon); both kept, the text value is the main one
+- **Ti** (22): NCERT disagrees with itself: ΔaH° is 473 (Table 4.2) and 469 (Table 4.4) kJ/mol; Table 4.2 used, the other kept as alt
+- **Ti** (22): Table 4.7 prints μ = 2.84 BM for Ti2+; √8 = 2.828, so 2.83 is used
+- **Cr** (24): NCERT disagrees with itself: ΔaH° is 397 (Table 4.2) and 398 (Table 4.4) kJ/mol; Table 4.2 used, the other kept as alt
+- **Mn** (25): NCERT disagrees with itself: ΔaH° is 281 (Table 4.2) and 279 (Table 4.4) kJ/mol; Table 4.2 used, the other kept as alt
+- **Fe** (26): NCERT disagrees with itself: ΔaH° is 416 (Table 4.2) and 418 (Table 4.4) kJ/mol; Table 4.2 used, the other kept as alt
+- **Co** (27): NCERT disagrees with itself: ΔaH° is 425 (Table 4.2) and 427 (Table 4.4) kJ/mol; Table 4.2 used, the other kept as alt
+- **Ni** (28): NCERT disagrees with itself: ΔaH° is 430 (Table 4.2) and 431 (Table 4.4) kJ/mol; Table 4.2 used, the other kept as alt
+- **Ni** (28): Table 4.7 prints μ = 2.84 BM for Ni2+; √8 = 2.828, so 2.83 is used
+- **Zn** (30): NCERT disagrees with itself: ΔaH° is 126 (Table 4.2) and 130 (Table 4.4) kJ/mol; Table 4.2 used, the other kept as alt
+- **Tc** (43): NCERT disagrees with itself: NCERT Chemistry Class 12 Part I, Table 4.1 (Outer configurations of the transition elements), pp. 90–91 gives [Kr] 4d6 5s1, NCERT Chemistry Class 11 Part I, Table 2.6 (Electronic configurations of the elements), pp. 66–67 gives [Kr] 4d5 5s2; used the one that matches NIST/PubChem
+- **Ce** (58): NCERT disagrees with itself: NCERT Chemistry Class 11 Part I, Table 2.6 (Electronic configurations of the elements), pp. 66–67 gives [Xe] 4f2 6s2, NCERT Chemistry Class 12 Part I, Table 4.9 (Lanthanum and lanthanoids), p. 110 gives [Xe] 4f1 5d1 6s2; used the one that matches NIST/PubChem
+- **Sm** (62): NCERT Appendix II molar mass 150.35 differs from IUPAC/PubChem 150.4 (older value)
+- **Po** (84): NCERT Appendix II molar mass 210.0 differs from IUPAC/PubChem 208.98243 (older value)
+- **Bk** (97): NCERT disagrees with itself: NCERT Chemistry Class 11 Part I, Table 2.6 (Electronic configurations of the elements), pp. 66–67 gives [Rn] 5f8 6d1 7s2, NCERT Chemistry Class 12 Part I, Table 4.10 (Actinium and actinoids), p. 111 gives [Rn] 5f9 7s2; used the one that matches NIST/PubChem
+- **Rf** (104): NCERT Chemistry Class 11 Part I, Table 2.6 (Electronic configurations of the elements), pp. 66–67 prints [Rn] 5f10 6d2 7s2, whose electrons add up to 100, not 104 (a misprint); not used
+- **Db** (105): NCERT Chemistry Class 11 Part I, Table 2.6 (Electronic configurations of the elements), pp. 66–67 prints [Rn] 5f11 6d3 7s2, whose electrons add up to 102, not 105 (a misprint); not used
+- **Sg** (106): NCERT Chemistry Class 11 Part I, Table 2.6 (Electronic configurations of the elements), pp. 66–67 prints [Rn] 5f12 6d4 7s2, whose electrons add up to 104, not 106 (a misprint); not used
+- **Bh** (107): NCERT Chemistry Class 11 Part I, Table 2.6 (Electronic configurations of the elements), pp. 66–67 prints [Rn] 5f13 6d5 7s2, whose electrons add up to 106, not 107 (a misprint); not used
+- **Rg** (111): used [Rn] 5f14 6d10 7s1 (NCERT Chemistry Class 12 Part I, Table 4.1 (Outer configurations of the transition elements), pp. 90–91); PubChem gives [Rn] 5f14 6d9 7s2
+
+## Photos
+
+- real sample photos: 82
+- external (other licence, see `licence`): 14
+- imitations (never shown as the real element): 8
+- none: 14
+
+  - Tc: external, public domain: “A piece of technetium, the image is public domain.”
+  - Pm: imitation, CC BY 3.0: “This is only an illustration, not promethium itself. An otherwise typical lanthanoid, which however due to its”
+  - Po: imitation, CC BY 3.0: “This is only an illustration, not polonium itself. A silvery, radioactive metal, producing so much heat that i”
+  - At: imitation, CC BY 3.0: “This is only an illustration, not astatine itself. Crystals similar to iodine , but darker in color than these”
+  - Rn: imitation, CC BY 3.0: “This is only an illustration, not radon itself. Radon is said to glow red in discharge tubes, although it prac”
+  - Fr: imitation, CC BY 3.0: “This is only an illustration, not francium itself. The melting point of francium is approximately at room temp”
+  - Ac: external, copyright holder named in the caption: permission not checked: “Actinium 225 with a half-life of 10 days. Due to extreme radioactivity, the sample glows blue (Cherenkov radia”
+  - Th: external, copyright holder named in the caption: permission not checked: “Thorium with dark oxide layer, photo © Theodore Gray, courtesy of periodictable.com .”
+  - Pa: external, copyright holder named in the caption: permission not checked: “A protactinium crystal. Photo: © European Union, The Actinide Group, Institute for Transuranium Elements (JRC-”
+  - U: external, public domain: “Depleted uranium (238), photo: public domain.”
+  - Np: external, public domain: “Photo: Los Alamos National Laboratory, 2002, released as public domain, 6 kg heavy neptunium 237 sphere.”
+  - Pu: external, public domain: “Photo: U.S. Department of Energy, 1945, released as public domain.”
+  - Am: external, CC BY 3.0: “A small disc of americium 241. Photo: Bionerd , released under CC BY 3.0 license.”
+  - Cm: external, copyright holder named in the caption: permission not checked: “A piece of curium, which emitts strong radiation that makes it glow. Photo: © European Union, The Actinide Gro”
+  - Bk: external, public domain: “13 milligrams of berkelium 249, this here was used for the first creation of tenessine . Photo: Oak Ridge Nati”
+  - Cf: external, public domain: “Californium disc, about 1 mm diameter. Photo: U.S. Department of Energy, released as public domain.”
+  - Es: external, public domain: “300 micrograms of Einsteinium 253, which has a half-life of 20 days. Photo: U.S. Department of Energy, release”
+  - Fm: external, public domain: “Photo: U.S. Department of Energy, 1952, released as public domain. The explosion of the hydrogen bomb Ivy Mike”
+  - Md: imitation, CC BY 3.0: “This is only an illustration, not mendelevium itself. Chemically similar to Thulium , the highly radioactive h”
+  - No: imitation, CC BY 3.0: “This is only an illustration, not nobelium itself. Nobelium can only be made in very small amounts and emits s”
+  - Lr: imitation, CC BY 3.0: “This is only an illustration, not lawrencium itself. Lawrencium can only be made in very small amounts and emi”
+  - Rf: external, copyright holder named in the caption: permission not checked: “Image © CERN. Decay traces in a spark chamber, not of rutherfordium, but of a pion . This is a completely diff”
+
+## All checks
+
+- ✓ isotope-weighted mass ≈ atomic mass (H): 1.0079 vs 1.008
+- ✓ NCERT ΔegH ≈ −(electron affinity) (H): -73 vs -73
+- ✓ isotope-weighted mass ≈ atomic mass (He): 4.0026 vs 4.0026
+- ✓ valence electrons = group rule (Li): 1 vs 1
+- ✓ isotope-weighted mass ≈ atomic mass (Li): 6.9400 vs 6.94
+- ✓ NCERT IE₁ within 1.5 % of NIST (Li): 520 vs 520
+- ✓ biggest IE jump after the valence electrons (Li): jump after electron 1, valence electrons 1
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Li): -60 vs -60
+- ✓ valence electrons = group rule (Be): 2 vs 2
+- ✓ isotope-weighted mass ≈ atomic mass (Be): 9.0122 vs 9.012183
+- ✓ NCERT IE₁ within 1.5 % of NIST (Be): 899 vs 900
+- ✓ biggest IE jump after the valence electrons (Be): jump after electron 2, valence electrons 2
+- ✓ valence electrons = group rule (B): 3 vs 3
+- ✓ isotope-weighted mass ≈ atomic mass (B): 10.8110 vs 10.81
+- ✓ NCERT IE₁ within 1.5 % of NIST (B): 801 vs 801
+- ✓ biggest IE jump after the valence electrons (B): jump after electron 3, valence electrons 3
+- ✓ valence electrons = group rule (C): 4 vs 4
+- ✓ isotope-weighted mass ≈ atomic mass (C): 12.0107 vs 12.011
+- ✓ NCERT IE₁ within 1.5 % of NIST (C): 1086 vs 1086
+- ✓ biggest IE jump after the valence electrons (C): jump after electron 4, valence electrons 4
+- ✓ valence electrons = group rule (N): 5 vs 5
+- ✓ isotope-weighted mass ≈ atomic mass (N): 14.0067 vs 14.007
+- ✓ NCERT IE₁ within 1.5 % of NIST (N): 1402 vs 1402
+- ✓ biggest IE jump after the valence electrons (N): jump after electron 5, valence electrons 5
+- ✓ valence electrons = group rule (O): 6 vs 6
+- ✓ isotope-weighted mass ≈ atomic mass (O): 15.9994 vs 15.999
+- ✓ NCERT IE₁ within 1.5 % of NIST (O): 1314 vs 1314
+- ✓ biggest IE jump after the valence electrons (O): jump after electron 6, valence electrons 6
+- ✓ NCERT ΔegH ≈ −(electron affinity) (O): -141 vs -141
+- ✓ valence electrons = group rule (F): 7 vs 7
+- ✓ isotope-weighted mass ≈ atomic mass (F): 18.9984 vs 18.99840316
+- ✓ NCERT IE₁ within 1.5 % of NIST (F): 1681 vs 1681
+- ✓ biggest IE jump after the valence electrons (F): jump after electron 7, valence electrons 7
+- ✓ NCERT ΔegH ≈ −(electron affinity) (F): -328 vs -322
+- ✓ valence electrons = group rule (Ne): 8 vs 8
+- ✓ isotope-weighted mass ≈ atomic mass (Ne): 20.1800 vs 20.18
+- ✓ NCERT IE₁ within 1.5 % of NIST (Ne): 2080 vs 2081
+- ✓ valence electrons = group rule (Na): 1 vs 1
+- ✓ isotope-weighted mass ≈ atomic mass (Na): 22.9898 vs 22.9897693
+- ✓ NCERT IE₁ within 1.5 % of NIST (Na): 496 vs 496
+- ✓ biggest IE jump after the valence electrons (Na): jump after electron 1, valence electrons 1
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Na): -53 vs -53
+- ✓ valence electrons = group rule (Mg): 2 vs 2
+- ✓ isotope-weighted mass ≈ atomic mass (Mg): 24.3051 vs 24.305
+- ✓ biggest IE jump after the valence electrons (Mg): jump after electron 2, valence electrons 2
+- ✓ valence electrons = group rule (Al): 3 vs 3
+- ✓ isotope-weighted mass ≈ atomic mass (Al): 26.9815 vs 26.981538
+- ✓ biggest IE jump after the valence electrons (Al): jump after electron 3, valence electrons 3
+- ✓ valence electrons = group rule (Si): 4 vs 4
+- ✓ isotope-weighted mass ≈ atomic mass (Si): 28.0855 vs 28.085
+- ✓ biggest IE jump after the valence electrons (Si): jump after electron 4, valence electrons 4
+- ✓ valence electrons = group rule (P): 5 vs 5
+- ✓ isotope-weighted mass ≈ atomic mass (P): 30.9738 vs 30.973762
+- ✓ biggest IE jump after the valence electrons (P): jump after electron 5, valence electrons 5
+- ✓ valence electrons = group rule (S): 6 vs 6
+- ✓ isotope-weighted mass ≈ atomic mass (S): 32.0648 vs 32.06
+- ✓ biggest IE jump after the valence electrons (S): jump after electron 6, valence electrons 6
+- ✓ NCERT ΔegH ≈ −(electron affinity) (S): -200 vs -200
+- ✓ valence electrons = group rule (Cl): 7 vs 7
+- ✓ isotope-weighted mass ≈ atomic mass (Cl): 35.4529 vs 35.45
+- ✓ biggest IE jump after the valence electrons (Cl): jump after electron 7, valence electrons 7
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Cl): -349 vs -349
+- ✓ valence electrons = group rule (Ar): 8 vs 8
+- ✓ isotope-weighted mass ≈ atomic mass (Ar): 39.9478 vs 39.95
+- ✓ valence electrons = group rule (K): 1 vs 1
+- ✓ isotope-weighted mass ≈ atomic mass (K): 39.0983 vs 39.0983
+- ✓ NCERT IE₁ within 1.5 % of NIST (K): 419 vs 419
+- ✓ biggest IE jump after the valence electrons (K): jump after electron 1, valence electrons 1
+- ✓ NCERT ΔegH ≈ −(electron affinity) (K): -48 vs -48
+- ✓ valence electrons = group rule (Ca): 2 vs 2
+- ✓ isotope-weighted mass ≈ atomic mass (Ca): 40.0780 vs 40.08
+- ✓ biggest IE jump after the valence electrons (Ca): jump after electron 2, valence electrons 2
+- ✓ isotope-weighted mass ≈ atomic mass (Sc): 44.9559 vs 44.95591
+- ✓ NCERT IE₁ within 1.5 % of NIST (Sc): 631 vs 633
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Sc): 631 vs 633
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Sc): 1235 vs 1235
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Sc): 2393 vs 2389
+- ✓ Sc3+: configuration from removing 4s first matches Table 4.7: 3d0 vs 3d0
+- ✓ Sc3+: unpaired electrons match Table 4.7: 0 vs 0
+- ✓ Sc3+: spin-only μ = √(n(n+2)) matches Table 4.7: 0 vs 0.0
+- ✓ isotope-weighted mass ≈ atomic mass (Ti): 47.8667 vs 47.867
+- ✓ NCERT IE₁ within 1.5 % of NIST (Ti): 656 vs 659
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Ti): 656 vs 659
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Ti): 1309 vs 1310
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Ti): 2657 vs 2653
+- ✓ Ti3+: configuration from removing 4s first matches Table 4.7: 3d1 vs 3d1
+- ✓ Ti3+: unpaired electrons match Table 4.7: 1 vs 1
+- ✓ Ti3+: spin-only μ = √(n(n+2)) matches Table 4.7: 1.73 vs 1.73
+- ✓ Ti2+: configuration from removing 4s first matches Table 4.7: 3d2 vs 3d2
+- ✓ Ti2+: unpaired electrons match Table 4.7: 2 vs 2
+- ✓ Ti2+: spin-only μ = √(n(n+2)) matches Table 4.7: 2.84 vs 2.83 (rounding slip in the book: √8 = 2.828)
+- ✓ isotope-weighted mass ≈ atomic mass (V): 50.9415 vs 50.9415
+- ✓ NCERT IE₁ within 1.5 % of NIST (V): 650 vs 651
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (V): 650 vs 651
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (V): 1414 vs 1412
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (V): 2833 vs 2828
+- ✓ V2+: configuration from removing 4s first matches Table 4.7: 3d3 vs 3d3
+- ✓ V2+: unpaired electrons match Table 4.7: 3 vs 3
+- ✓ V2+: spin-only μ = √(n(n+2)) matches Table 4.7: 3.87 vs 3.87
+- ✓ isotope-weighted mass ≈ atomic mass (Cr): 51.9961 vs 51.996
+- ✓ NCERT IE₁ within 1.5 % of NIST (Cr): 653 vs 653
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Cr): 653 vs 653
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Cr): 1592 vs 1591
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Cr): 2990 vs 2987
+- ✓ Cr2+: configuration from removing 4s first matches Table 4.7: 3d4 vs 3d4
+- ✓ Cr2+: unpaired electrons match Table 4.7: 4 vs 4
+- ✓ Cr2+: spin-only μ = √(n(n+2)) matches Table 4.7: 4.9 vs 4.9
+- ✓ isotope-weighted mass ≈ atomic mass (Mn): 54.9380 vs 54.93804
+- ✓ NCERT IE₁ within 1.5 % of NIST (Mn): 717 vs 717
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Mn): 717 vs 717
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Mn): 1509 vs 1509
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Mn): 3260 vs 3248
+- ✓ Mn2+: configuration from removing 4s first matches Table 4.7: 3d5 vs 3d5
+- ✓ Mn2+: unpaired electrons match Table 4.7: 5 vs 5
+- ✓ Mn2+: spin-only μ = √(n(n+2)) matches Table 4.7: 5.92 vs 5.92
+- ✓ isotope-weighted mass ≈ atomic mass (Fe): 55.8451 vs 55.84
+- ✓ NCERT IE₁ within 1.5 % of NIST (Fe): 762 vs 762
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Fe): 762 vs 762
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Fe): 1561 vs 1563
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Fe): 2962 vs 2957
+- ✓ E°(M²⁺/M) same in Tables 2.1 and 4.2 (Fe): -0.44 vs -0.44
+- ✓ Fe2+: configuration from removing 4s first matches Table 4.7: 3d6 vs 3d6
+- ✓ Fe2+: unpaired electrons match Table 4.7: 4 vs 4
+- ✓ Fe2+: spin-only μ = √(n(n+2)) matches Table 4.7: 4.9 vs 4.9
+- ✓ isotope-weighted mass ≈ atomic mass (Co): 58.9332 vs 58.93319
+- ✓ NCERT IE₁ within 1.5 % of NIST (Co): 758 vs 760
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Co): 758 vs 760
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Co): 1644 vs 1648
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Co): 3243 vs 3232
+- ✓ Co2+: configuration from removing 4s first matches Table 4.7: 3d7 vs 3d7
+- ✓ Co2+: unpaired electrons match Table 4.7: 3 vs 3
+- ✓ Co2+: spin-only μ = √(n(n+2)) matches Table 4.7: 3.87 vs 3.87
+- ✓ isotope-weighted mass ≈ atomic mass (Ni): 58.6933 vs 58.693
+- ✓ NCERT IE₁ within 1.5 % of NIST (Ni): 736 vs 737
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Ni): 736 vs 737
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Ni): 1752 vs 1753
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Ni): 3402 vs 3395
+- ✓ E°(M²⁺/M) same in Tables 2.1 and 4.2 (Ni): -0.25 vs -0.25
+- ✓ Ni2+: configuration from removing 4s first matches Table 4.7: 3d8 vs 3d8
+- ✓ Ni2+: unpaired electrons match Table 4.7: 2 vs 2
+- ✓ Ni2+: spin-only μ = √(n(n+2)) matches Table 4.7: 2.84 vs 2.83 (rounding slip in the book: √8 = 2.828)
+- ✓ isotope-weighted mass ≈ atomic mass (Cu): 63.5460 vs 63.55
+- ✓ NCERT IE₁ within 1.5 % of NIST (Cu): 745 vs 745
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Cu): 745 vs 745
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Cu): 1958 vs 1958
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Cu): 3556 vs 3555
+- ✓ E°(M²⁺/M) same in Tables 2.1 and 4.2 (Cu): 0.34 vs 0.34
+- ✓ Cu2+: configuration from removing 4s first matches Table 4.7: 3d9 vs 3d9
+- ✓ Cu2+: unpaired electrons match Table 4.7: 1 vs 1
+- ✓ Cu2+: spin-only μ = √(n(n+2)) matches Table 4.7: 1.73 vs 1.73
+- ✓ isotope-weighted mass ≈ atomic mass (Zn): 65.3778 vs 65.4
+- ✓ NCERT IE₁ within 1.5 % of NIST (Zn): 906 vs 906
+- ✓ NCERT Table 4.2 IE1 within 1.5 % of NIST (Zn): 906 vs 906
+- ✓ NCERT Table 4.2 IE2 within 1.5 % of NIST (Zn): 1734 vs 1733
+- ✓ NCERT Table 4.2 IE3 within 1.5 % of NIST (Zn): 3837 vs 3833
+- ✓ E°(M²⁺/M) same in Tables 2.1 and 4.2 (Zn): -0.76 vs -0.76
+- ✓ Zn2+: configuration from removing 4s first matches Table 4.7: 3d10 vs 3d10
+- ✓ Zn2+: unpaired electrons match Table 4.7: 0 vs 0
+- ✓ Zn2+: spin-only μ = √(n(n+2)) matches Table 4.7: 0 vs 0.0
+- ✓ valence electrons = group rule (Ga): 3 vs 3
+- ✓ isotope-weighted mass ≈ atomic mass (Ga): 69.7231 vs 69.723
+- ◐ biggest IE jump after the valence electrons (Ga): jump after electron 1, valence electrons 3
+- ✓ valence electrons = group rule (Ge): 4 vs 4
+- ✓ isotope-weighted mass ≈ atomic mass (Ge): 72.6276 vs 72.63
+- ◐ biggest IE jump after the valence electrons (Ge): jump after electron 2, valence electrons 4
+- ✓ valence electrons = group rule (As): 5 vs 5
+- ✓ isotope-weighted mass ≈ atomic mass (As): 74.9216 vs 74.92159
+- ✓ biggest IE jump after the valence electrons (As): jump after electron 5, valence electrons 5
+- ✓ valence electrons = group rule (Se): 6 vs 6
+- ✓ isotope-weighted mass ≈ atomic mass (Se): 78.9594 vs 78.97
+- ◐ biggest IE jump after the valence electrons (Se): jump after electron 1, valence electrons 6
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Se): -195 vs -195
+- ✓ valence electrons = group rule (Br): 7 vs 7
+- ✓ isotope-weighted mass ≈ atomic mass (Br): 79.9035 vs 79.904
+- ✓ biggest IE jump after the valence electrons (Br): jump after electron 7, valence electrons 7
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Br): -325 vs -325
+- ✓ valence electrons = group rule (Kr): 8 vs 8
+- ✓ isotope-weighted mass ≈ atomic mass (Kr): 83.7980 vs 83.8
+- ✓ valence electrons = group rule (Rb): 1 vs 1
+- ✓ isotope-weighted mass ≈ atomic mass (Rb): 85.4677 vs 85.468
+- ✓ NCERT IE₁ within 1.5 % of NIST (Rb): 403 vs 403
+- ✓ biggest IE jump after the valence electrons (Rb): jump after electron 1, valence electrons 1
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Rb): -47 vs -45
+- ✓ valence electrons = group rule (Sr): 2 vs 2
+- ✓ isotope-weighted mass ≈ atomic mass (Sr): 87.6166 vs 87.62
+- ✓ biggest IE jump after the valence electrons (Sr): jump after electron 2, valence electrons 2
+- ✓ isotope-weighted mass ≈ atomic mass (Y): 88.9058 vs 88.90584
+- ✓ isotope-weighted mass ≈ atomic mass (Zr): 91.2236 vs 91.22
+- ✓ isotope-weighted mass ≈ atomic mass (Nb): 92.9064 vs 92.90637
+- ✓ isotope-weighted mass ≈ atomic mass (Mo): 95.9598 vs 95.95
+- ✓ isotope-weighted mass ≈ atomic mass (Ru): 101.0649 vs 101.1
+- ✓ isotope-weighted mass ≈ atomic mass (Rh): 102.9055 vs 102.9055
+- ✓ isotope-weighted mass ≈ atomic mass (Pd): 106.4153 vs 106.42
+- ✓ isotope-weighted mass ≈ atomic mass (Ag): 107.8681 vs 107.868
+- ✓ isotope-weighted mass ≈ atomic mass (Cd): 112.4116 vs 112.41
+- ✓ valence electrons = group rule (In): 3 vs 3
+- ✓ isotope-weighted mass ≈ atomic mass (In): 114.8181 vs 114.818
+- ◐ biggest IE jump after the valence electrons (In): jump after electron 1, valence electrons 3
+- ✓ valence electrons = group rule (Sn): 4 vs 4
+- ✓ isotope-weighted mass ≈ atomic mass (Sn): 118.7101 vs 118.71
+- ◐ biggest IE jump after the valence electrons (Sn): jump after electron 2, valence electrons 4
+- ✓ valence electrons = group rule (Sb): 5 vs 5
+- ✓ isotope-weighted mass ≈ atomic mass (Sb): 121.7598 vs 121.76
+- ◐ biggest IE jump after the valence electrons (Sb): jump after electron 1, valence electrons 5
+- ✓ valence electrons = group rule (Te): 6 vs 6
+- ✓ isotope-weighted mass ≈ atomic mass (Te): 127.6031 vs 127.6
+- ◐ biggest IE jump after the valence electrons (Te): jump after electron 1, valence electrons 6
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Te): -190 vs -190
+- ✓ valence electrons = group rule (I): 7 vs 7
+- ✓ isotope-weighted mass ≈ atomic mass (I): 126.9045 vs 126.9045
+- ◐ biggest IE jump after the valence electrons (I): jump after electron 1, valence electrons 7
+- ✓ NCERT ΔegH ≈ −(electron affinity) (I): -295 vs -295
+- ✓ valence electrons = group rule (Xe): 8 vs 8
+- ✓ isotope-weighted mass ≈ atomic mass (Xe): 131.2928 vs 131.29
+- ✓ valence electrons = group rule (Cs): 1 vs 1
+- ✓ isotope-weighted mass ≈ atomic mass (Cs): 132.9055 vs 132.905452
+- ✓ NCERT IE₁ within 1.5 % of NIST (Cs): 374 vs 376
+- ✓ biggest IE jump after the valence electrons (Cs): jump after electron 1, valence electrons 1
+- ✓ NCERT ΔegH ≈ −(electron affinity) (Cs): -46 vs -46
+- ✓ valence electrons = group rule (Ba): 2 vs 2
+- ✓ isotope-weighted mass ≈ atomic mass (Ba): 137.3269 vs 137.33
+- ✓ biggest IE jump after the valence electrons (Ba): jump after electron 2, valence electrons 2
+- ✓ isotope-weighted mass ≈ atomic mass (La): 138.9055 vs 138.9055
+- ✓ isotope-weighted mass ≈ atomic mass (Ce): 140.1157 vs 140.116
+- ✓ isotope-weighted mass ≈ atomic mass (Pr): 140.9077 vs 140.90766
+- ✓ isotope-weighted mass ≈ atomic mass (Nd): 144.2416 vs 144.24
+- ✓ isotope-weighted mass ≈ atomic mass (Sm): 150.3664 vs 150.4
+- ✓ isotope-weighted mass ≈ atomic mass (Eu): 151.9644 vs 151.964
+- ✓ isotope-weighted mass ≈ atomic mass (Gd): 157.2521 vs 157.25
+- ✓ isotope-weighted mass ≈ atomic mass (Tb): 158.9254 vs 158.92535
+- ✓ isotope-weighted mass ≈ atomic mass (Dy): 162.4995 vs 162.5
+- ✓ isotope-weighted mass ≈ atomic mass (Ho): 164.9303 vs 164.93033
+- ✓ isotope-weighted mass ≈ atomic mass (Er): 167.2591 vs 167.26
+- ✓ isotope-weighted mass ≈ atomic mass (Tm): 168.9342 vs 168.93422
+- ✓ isotope-weighted mass ≈ atomic mass (Yb): 173.0542 vs 173.05
+- ✓ isotope-weighted mass ≈ atomic mass (Lu): 174.9668 vs 174.9667
+- ✓ isotope-weighted mass ≈ atomic mass (Hf): 178.4850 vs 178.49
+- ✓ isotope-weighted mass ≈ atomic mass (Ta): 180.9479 vs 180.9479
+- ✓ isotope-weighted mass ≈ atomic mass (W): 183.8418 vs 183.84
+- ✓ isotope-weighted mass ≈ atomic mass (Re): 186.2067 vs 186.207
+- ✓ isotope-weighted mass ≈ atomic mass (Os): 190.2249 vs 190.2
+- ✓ isotope-weighted mass ≈ atomic mass (Ir): 192.2161 vs 192.22
+- ✓ isotope-weighted mass ≈ atomic mass (Pt): 195.0845 vs 195.08
+- ✓ isotope-weighted mass ≈ atomic mass (Au): 196.9666 vs 196.96657
+- ✓ isotope-weighted mass ≈ atomic mass (Hg): 200.5992 vs 200.59
+- ✓ valence electrons = group rule (Tl): 3 vs 3
+- ✓ isotope-weighted mass ≈ atomic mass (Tl): 204.3834 vs 204.38
+- ◐ biggest IE jump after the valence electrons (Tl): jump after electron 1, valence electrons 3
+- ✓ valence electrons = group rule (Pb): 4 vs 4
+- ✓ isotope-weighted mass ≈ atomic mass (Pb): 207.2169 vs 207.2
+- ◐ biggest IE jump after the valence electrons (Pb): jump after electron 2, valence electrons 4
+- ✓ valence electrons = group rule (Bi): 5 vs 5
+- ✓ isotope-weighted mass ≈ atomic mass (Bi): 208.9804 vs 208.9804
+- ◐ biggest IE jump after the valence electrons (Bi): jump after electron 1, valence electrons 5
+- ✓ valence electrons = group rule (Po): 6 vs 6
+- ◐ biggest IE jump after the valence electrons (Po): jump after electron 1, valence electrons 6
+- ◐ NCERT ΔegH ≈ −(electron affinity) (Po): -174 vs -183
+- ✓ valence electrons = group rule (At): 7 vs 7
+- ◐ biggest IE jump after the valence electrons (At): jump after electron 1, valence electrons 7
+- ✓ NCERT ΔegH ≈ −(electron affinity) (At): -270 vs -270
+- ✓ valence electrons = group rule (Rn): 8 vs 8
+- ✓ valence electrons = group rule (Fr): 1 vs 1
+- ✓ biggest IE jump after the valence electrons (Fr): jump after electron 1, valence electrons 1
+- ✓ valence electrons = group rule (Ra): 2 vs 2
+- ✓ biggest IE jump after the valence electrons (Ra): jump after electron 2, valence electrons 2
+- ✓ isotope-weighted mass ≈ atomic mass (Th): 232.0381 vs 232.038
+- ✓ isotope-weighted mass ≈ atomic mass (Pa): 231.0359 vs 231.03588
+- ✓ isotope-weighted mass ≈ atomic mass (U): 238.0289 vs 238.0289
+- ✓ valence electrons = group rule (Nh): 3 vs 3
+- ✓ valence electrons = group rule (Fl): 4 vs 4
+- ✓ valence electrons = group rule (Mc): 5 vs 5
+- ✓ valence electrons = group rule (Lv): 6 vs 6
+- ✓ valence electrons = group rule (Ts): 7 vs 7
+- ✓ valence electrons = group rule (Og): 8 vs 8
+- ✓ IE₁: Be > B (2s² is harder to break than the lone 2p electron): 899 > 801
+- ✓ IE₁: N > O (half-filled 2p³): 1402 > 1314
+- ✓ IE₁: Mg > Al and P > S (same pattern in period 3): 738 > 578, 1012 > 1000
+- ✓ ΔegH: Cl more negative than F (NCERT §3.7.1(d)): -349 < -328
+- ✓ ΔegH: S more negative than O: -200 < -141
+- ✓ ΔegH of noble gases is positive
+- ✓ atomic radius grows down group 1: [152, 186, 231, 244, 262]
+- ✓ IE₁ falls down group 1: [520, 496, 419, 403, 374]
+- ✓ atomic radius grows down group 17: [64, 99, 114, 133]
+- ✓ IE₁ falls down group 17: [1681, 1251, 1140, 1008]
+- ✓ atomic radius shrinks across period 2: [152, 111, 88, 77, 74, 66, 64]
+- ✓ electronegativity rises across period 2: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
+- ✓ atomic radius shrinks across period 3: [186, 160, 143, 117, 110, 104, 99]
+- ✓ electronegativity rises across period 3: [0.9, 1.2, 1.5, 1.8, 2.1, 2.5, 3.0]
+- ✓ every element has a configuration whose electrons add up to Z
+- ✓ aufbau + the NCERT exception list reproduces every NCERT configuration: 20 exceptions: Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, La, Ce, Gd, Pt, Au, Ac, Th, Pa, U, Np, Cm, Rg
+- ✓ Table 2.6 misprint for Z = 104 caught and replaced by Class 12 Table 4.1
+- ✓ Table 2.6 misprint for Z = 105 caught and replaced by Class 12 Table 4.1
+- ✓ Table 2.6 misprint for Z = 106 caught and replaced by Class 12 Table 4.1
+- ✓ Table 2.6 misprint for Z = 107 caught and replaced by Class 12 Table 4.1
+- ✓ IUPAC naming rule reproduces Table 3.4 (101): Unnilunium vs Unnilunium
+- ✓ IUPAC naming rule reproduces Table 3.4 (102): Unnilbium vs Unnilbium
+- ✓ IUPAC naming rule reproduces Table 3.4 (103): Unniltrium vs Unniltrium
+- ✓ IUPAC naming rule reproduces Table 3.4 (104): Unnilquadium vs Unnilquadium
+- ✓ IUPAC naming rule reproduces Table 3.4 (105): Unnilpentium vs Unnilpentium
+- ✓ IUPAC naming rule reproduces Table 3.4 (106): Unnilhexium vs Unnilhexium
+- ✓ IUPAC naming rule reproduces Table 3.4 (107): Unnilseptium vs Unnilseptium
+- ✓ IUPAC naming rule reproduces Table 3.4 (108): Unniloctium vs Unniloctium
+- ✓ IUPAC naming rule reproduces Table 3.4 (109): Unnilennium vs Unnilennium
+- ◐ IUPAC naming rule reproduces Table 3.4 (110): Ununnilium vs Ununnillium
+- ✓ IUPAC naming rule gives Unbinilium, Ubn for Z = 120 (NCERT §3.4 example)
+- ✓ every value names a source that is in the source list: []
+- ✓ 118 elements
+- ✓ NaCl: NCERT ion-pair cost = IE₁(Na) + ΔegH(Cl) from the tables (§4.2 vs Fig. 3.6, Table 3.7): 495.8 + (-348.7) = 147.1; tables give 496 + (-349) = 147
+- ✓ block counts: s 14, p 36, d 40, f 28 (La, Ac in group 3): {'s': 14, 'p': 36, 'd': 40, 'f': 28}

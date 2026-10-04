@@ -12,6 +12,7 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-physi
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-art.js'));   // third-party art for the bases below
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-cell.js'));   // Cell unit (Ch 8–10) + shared cell components
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js'));   // physics tools (with sliders for the notes)
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-chem.js'));   // chemistry tools, drawn from data/elements.json
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {

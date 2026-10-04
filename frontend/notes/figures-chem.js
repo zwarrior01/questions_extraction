@@ -1,0 +1,1497 @@
+/* ==========================================================================
+   Chemistry figure tools (QXFigures pack). Load after figures.js.
+
+   ONE ATOM ENGINE FOR ALL 118 ELEMENTS (QXFigures.chem.atom). An atom is its nucleus and a list of electrons; each
+   electron has a subshell (n, l), an orbital (m) and a spin. The rules it is bound to:
+     aufbau   the neutral atom's subshells are the element's real ground state from data/elements.json (NCERT first,
+              then NIST): the (n + l) order, with the exceptions the data record (Cr, Cu, Pd, …)
+     Hund     inside a subshell each orbital takes one electron (spin up) before any orbital takes a second
+     Pauli    at most two electrons per orbital, with opposite spins
+     losing   a cation loses from the highest n first, then the highest l (4s before 3d), a paired electron first
+     gaining  an anion gains into the first subshell, in aufbau order, that has room (Hund again)
+   Everything else is read off the state, never set by hand: charge, symbol (Na or Na⁺), configuration, shells,
+   unpaired electrons, which noble gas it now matches, its size (the data's radius for exactly that atom or ion) and
+   what the next electron costs. Every figure draws atoms with the same drawAtom(), so an electron that leaves one
+   atom and lands in another changes both, and that change is what turns them into ions.
+
+     atom               one atom or ion: Bohr shells (electrons placed by orbital and spin), orbital boxes, true scale
+     ionization         successive ionization enthalpies; pull electrons off the atom one at a time
+     size_compare       atoms and ions drawn to one scale, each with its own shells
+     electron_transfer  metal + non-metal: the engine moves real electrons, one by one, until both match a noble gas
+
+   Pages load the data first:  QXFigures.chem.setData(await (await fetch('data/elements.json')).json())
+   In Node (figtools.js) the data file is read automatically. Species are written "Na", "Na+", "Mg2+", "Cl-", "O2-".
+   ========================================================================== */
+(function (root) {
+    'use strict';
+    const F = root.QXFigures || (typeof module !== 'undefined' && typeof require === 'function' ? require('./figures.js') : null);
+    if (!F || !F.register) throw new Error('figures-chem.js needs figures.js loaded first');
+    const { esc, num, checkParams } = F.kit;
+
+    /* ---------------------------------------------------------------- data */
+    let DATA = null;
+    const BY = {};
+    function setData(d) {
+        DATA = d;
+        Object.keys(BY).forEach(k => delete BY[k]);
+        (d.elements || []).forEach(e => { BY[e.symbol] = e; BY[e.z] = e; });
+    }
+    if (typeof module !== 'undefined' && typeof require === 'function' && typeof document === 'undefined') {
+        try {
+            const fs = require('fs'), path = require('path');
+            setData(JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'elements.json'), 'utf8')));
+        } catch (e) { /* no data file yet: tools report it when used */ }
+    }
+    const need = () => { if (!DATA) throw new Error('element data not loaded (QXFigures.chem.setData)'); };
+    const V = (e, k) => (e && e[k] && e[k].value !== undefined ? e[k].value : null);
+    const SUPD = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
+    const sup = s => String(s).split('').map(c => SUPD[c] || c).join('');
+    const SUBD = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉' };
+    const subs = s => String(s).replace(/(\d+)/g, m => m.split('').map(c => SUBD[c]).join(''));
+    const fmtInt = v => Math.round(v).toLocaleString('en-US').replace(/,/g, ' ');   // thin-space thousands
+    const minus = s => String(s).replace(/^-/, '−');
+    const en1 = v => (Math.round(v * 10) === v * 10 ? v.toFixed(1) : String(v));    // 3.0, as NCERT prints it
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+    const lerp = (a, b, u) => a + (b - a) * u;
+
+    function parseSpecies(s) {
+        const m = /^([A-Z][a-z]?)(\d*)([+-]?)$/.exec(String(s || '').trim());
+        if (!m) return null;
+        const q = m[3] ? (m[2] ? +m[2] : 1) * (m[3] === '-' ? -1 : 1) : 0;
+        return { sym: m[1], charge: q };
+    }
+    const speciesName = (sym, q) => sym + (q ? sup((Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '-')) : '');
+    const speciesCode = (sym, q) => sym + (q ? (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '-') : '');
+
+    function radiusOf(e, q) {
+        if (!q) {
+            const r = e.atomic_radius;
+            return r ? { pm: r.value, source: r.source, kind: 'atomic radius' } : null;
+        }
+        const r = (e.ionic_radii || {})[String(q)];
+        return r ? { pm: r.value, source: r.source, kind: 'ionic radius' } : null;
+    }
+    function massNumber(e) {
+        const iso = V(e, 'isotopes') || [];
+        if (iso.length) return iso[0].A;
+        const k = (e.isotopes && e.isotopes.known) || [];
+        return k.length ? k[k.length - 1] : Math.round(V(e, 'atomic_mass') || e.z * 2);
+    }
+
+    /* ================================================================ THE ATOM ENGINE */
+    const L = 'spdf';
+    const CAP = { s: 2, p: 6, d: 10, f: 14 };
+    const ORDER = [];                                   // aufbau: (n + l), then n
+    for (let n = 1; n <= 7; n++) for (let l = 0; l < Math.min(n, 4); l++) ORDER.push([n, l]);
+    ORDER.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
+    const subKey = (n, l) => `${n}${L[l]}`;
+    const byNL = (a, b) => (+a[0] - +b[0]) || (L.indexOf(a[1]) - L.indexOf(b[1]));
+    // Hund + Pauli: the k-th electron of a subshell (k from 0) goes to orbital m with spin s
+    const hundSlot = (l, k) => { const O = 2 * l + 1; return k < O ? { m: k, s: 1 } : { m: k - O, s: -1 }; };
+
+    function makeAtom(sym, opts = {}) {
+        need();
+        const e = BY[sym];
+        if (!e) throw new Error(`unknown element "${sym}"`);
+        const key = opts.key || sym, electrons = [];
+        let i = 0;
+        e.configuration.subshells.slice().sort((a, b) => byNL(a[0], b[0])).forEach(([k, cnt]) => {
+            const n = +k[0], l = L.indexOf(k[1]);
+            for (let j = 0; j < cnt; j++) electrons.push(Object.assign({ uid: `${key}.${i++}`, n, l }, hundSlot(l, j)));
+        });
+        let atom = { sym, Z: e.z, A: opts.mass_number || massNumber(e), key, electrons };
+        const q = opts.charge || 0;
+        for (let c = 0; c < q; c++) atom = removeElectron(atom).atom;
+        for (let c = 0; c < -q; c++) atom = addElectron(atom, { uid: `${key}.g${c}` }).atom;
+        return atom;
+    }
+    // subshells of the noble-gas core under an element (Pr: the [Xe] core, 1s … 5p)
+    function coreSubshells(Z) {
+        const ng = NOBLE.filter(([z]) => z < Z).pop();
+        const keys = new Set();
+        if (!ng) return keys;
+        let left = ng[0];
+        for (const [n, l] of ORDER) { if (left <= 0) break; keys.add(subKey(n, l)); left -= CAP[L[l]]; }
+        return keys;
+    }
+    // the electron that leaves: from the subshells outside the noble-gas core, highest n first, then highest l
+    // (so 4s before 3d, and 6s, then 5d, then 4f); only when those are empty does the core give one up.
+    // Within the subshell a paired (spin-down) electron goes first, so what stays still obeys Hund.
+    function removeElectron(atom) {
+        const all = atom.electrons;
+        if (!all.length) throw new Error(`${atom.sym} has no electrons left`);
+        const core = coreSubshells(atom.Z), valence = all.filter(x => !core.has(subKey(x.n, x.l)));
+        const top = (valence.length ? valence : all).reduce((b, x) => (x.n > b.n || (x.n === b.n && x.l > b.l) ? x : b));
+        const same = all.filter(x => x.n === top.n && x.l === top.l), downs = same.filter(x => x.s < 0);
+        const pick = (downs.length ? downs : same).reduce((b, x) => (x.m > b.m ? x : b));
+        const left = Object.assign({}, atom, { electrons: all.filter(x => x !== pick), settled: null });
+        return { atom: settle(left), electron: pick };
+    }
+    /* After an ionisation the electrons left behind can rearrange (Th³⁺ is 5f¹, not 6d¹; Ce²⁺ is 4f², not 4f¹5d¹).
+       A removal rule cannot know this, so where NCERT prints the ion (Class 12 Tables 4.2, 4.9, 4.10, in the data as
+       ion_configurations) the engine moves the electrons to match it, keeping each electron's identity, and records
+       the move in atom.settled so a figure can say so. */
+    function settle(atom) {
+        const e = BY[atom.sym], q = atom.Z - atom.electrons.length;
+        const t = e && e.ion_configurations && e.ion_configurations[String(q)];
+        if (!t) return atom;
+        const want = Object.fromEntries(t.subshells), have = occupancy(atom);
+        const keys = new Set([...Object.keys(want), ...Object.keys(have)]);
+        if ([...keys].every(k => (want[k] || 0) === (have[k] || 0))) return atom;
+        const spare = [], keep = [];
+        [...keys].sort(byNL).forEach(k => {
+            const here = atom.electrons.filter(x => subKey(x.n, x.l) === k).sort((a, b) => (b.s - a.s) || (a.m - b.m));
+            keep.push(...here.slice(0, want[k] || 0));
+            spare.push(...here.slice(want[k] || 0));
+        });
+        [...keys].sort(byNL).forEach(k => {
+            const short = (want[k] || 0) - keep.filter(x => subKey(x.n, x.l) === k).length;
+            for (let i = 0; i < short; i++) keep.push(Object.assign({}, spare.shift(), { n: +k[0], l: L.indexOf(k[1]) }));
+        });
+        // every subshell back in its Hund order (same electrons, canonical places)
+        const out = [];
+        [...keys].sort(byNL).forEach(k => {
+            keep.filter(x => subKey(x.n, x.l) === k).forEach((x, i) => out.push(Object.assign({}, x, hundSlot(x.l, i))));
+        });
+        return Object.assign({}, atom, { electrons: out, settled: { from: configText(have), to: configText(want), source: t.source } });
+    }
+    // where an extra electron goes: the first subshell in aufbau order with room, in its Hund slot
+    function nextSlot(atom) {
+        const count = (n, l) => atom.electrons.filter(x => x.n === n && x.l === l).length;
+        const [n, l] = ORDER.find(([n, l]) => count(n, l) < CAP[L[l]]);
+        return Object.assign({ n, l }, hundSlot(l, count(n, l)));
+    }
+    function addElectron(atom, electron = {}) {
+        const placed = Object.assign({}, electron, nextSlot(atom));
+        if (!placed.uid) placed.uid = `${atom.key}.g${atom.electrons.length}`;
+        return { atom: Object.assign({}, atom, { electrons: atom.electrons.concat([placed]) }), electron: placed };
+    }
+    function occupancy(atom) {
+        const o = {};
+        atom.electrons.forEach(x => { const k = subKey(x.n, x.l); o[k] = (o[k] || 0) + 1; });
+        return o;
+    }
+    const subsSorted = o => Object.keys(o).sort(byNL);
+    const configText = o => subsSorted(o).map(k => k + sup(o[k])).join(' ');
+    function shellsOf(o) {
+        const sh = [];
+        Object.entries(o).forEach(([k, v]) => { const n = +k[0]; sh[n - 1] = (sh[n - 1] || 0) + v; });
+        for (let i = 0; i < sh.length; i++) sh[i] = sh[i] || 0;
+        return sh;
+    }
+    const NOBLE = [[2, 'He'], [10, 'Ne'], [18, 'Ar'], [36, 'Kr'], [54, 'Xe'], [86, 'Rn'], [118, 'Og']];
+    function nobleLike(o) {
+        const n = Object.values(o).reduce((a, b) => a + b, 0);
+        const hit = NOBLE.find(([z]) => z === n);
+        if (!hit || !BY[hit[0]]) return null;
+        return configText(occupancy(makeAtom(hit[1]))) === configText(o) ? hit[1] : null;
+    }
+    // Slater's rules: effective nuclear charge felt by one electron in subshell `key` (an estimate, labelled as one)
+    function slaterZeff(z, o, key) {
+        const grp = k => (k[1] === 's' || k[1] === 'p') ? `${k[0]}sp` : k;
+        const order = ['1s', '2sp', '3sp', '3d', '4sp', '4d', '4f', '5sp', '5d', '5f', '6sp', '6d', '7sp'];
+        const g = grp(key), gi = order.indexOf(g), n = +key[0];
+        let S = 0;
+        Object.entries(o).forEach(([k, e]) => {
+            const kg = grp(k), ki = order.indexOf(kg);
+            const count = k === key ? e - 1 : e;
+            if (!count || ki > gi) return;
+            if (kg === g) S += count * (key === '1s' ? 0.30 : 0.35);
+            else if (key[1] === 'd' || key[1] === 'f') S += count * 1.0;
+            else if (+k[0] === n - 1) S += count * 0.85;
+            else S += count * 1.0;   // n − 2 and lower (and inner d, f groups) shield fully
+        });
+        return { S: Math.round(S * 100) / 100, Zeff: Math.round((z - S) * 100) / 100 };
+    }
+    // everything about the atom, read off its electrons and the element's data
+    function derive(atom) {
+        const e = BY[atom.sym], o = occupancy(atom), count = atom.electrons.length, q = atom.Z - count;
+        const sh = shellsOf(o), outer = sh.length;
+        const orbitals = {};
+        atom.electrons.forEach(x => { const k = `${x.n}.${x.l}.${x.m}`; orbitals[k] = (orbitals[k] || 0) + 1; });
+        const r = radiusOf(e, q);
+        const outerKey = subsSorted(o).filter(k => +k[0] === outer).pop();
+        const z = outerKey ? slaterZeff(atom.Z, o, outerKey) : null;
+        const ies = V(e, 'ionization_enthalpies') || [];
+        const ie = ies.slice();
+        if (e.ie1 && ie.length) ie[0] = V(e, 'ie1');                 // the book's IE₁ where NCERT gives it
+        const leaving = count ? removeElectron(atom).electron : null, arriving = nextSlot(atom);
+        const nucR = 1.2 * Math.cbrt(atom.A);                        // r ≈ 1.2 fm × A^(1/3), a textbook estimate
+        return {
+            symbol: atom.sym, name: V(e, 'name'), Z: atom.Z, protons: atom.Z, neutrons: atom.A - atom.Z, mass_number: atom.A,
+            electrons: count, charge: q, species: speciesName(atom.sym, q), code: speciesCode(atom.sym, q),
+            occupancy: o, configuration: configText(o), shells: sh, outer_shell: outer, outer_electrons: sh[outer - 1] || 0,
+            unpaired: Object.values(orbitals).filter(v => v === 1).length, noble_gas_like: nobleLike(o),
+            radius_pm: r ? r.pm : null, radius_kind: r ? r.kind : null, radius_source: r ? r.source : null,
+            zeff_outer: z ? Object.assign({ subshell: outerKey, rule: 'Slater\'s rules (estimate)' }, z) : null,
+            next_out: leaving ? subKey(leaving.n, leaving.l) : null,
+            next_out_cost: q >= 0 && ie[q] != null ? ie[q] : (q === -1 && e.electron_gain_enthalpy ? -V(e, 'electron_gain_enthalpy') : null),
+            next_in: subKey(arriving.n, arriving.l),
+            next_in_gain: q === 0 && e.electron_gain_enthalpy ? V(e, 'electron_gain_enthalpy') : null,
+            nucleus_radius_fm: Math.round(nucR * 100) / 100,
+            atom_to_nucleus: r ? Math.round(r.pm * 1000 / nucR) : null
+        };
+    }
+    // the rules, checked on any state: nothing the engine makes should ever break them
+    function rules(atom) {
+        const errs = [], orb = {}, sub = {};
+        atom.electrons.forEach(x => {
+            if (x.l >= x.n) errs.push(`${atom.sym}: there is no ${x.n}${L[x.l]} subshell`);
+            if (x.m < 0 || x.m > 2 * x.l) errs.push(`${atom.sym}: ${subKey(x.n, x.l)} has no orbital ${x.m}`);
+            const k = `${x.n}.${x.l}.${x.m}`;
+            (orb[k] = orb[k] || []).push(x.s);
+            sub[subKey(x.n, x.l)] = sub[subKey(x.n, x.l)] || {};
+            sub[subKey(x.n, x.l)][x.m] = (sub[subKey(x.n, x.l)][x.m] || 0) + 1;
+        });
+        Object.entries(orb).forEach(([k, spins]) => {
+            if (spins.length > 2) errs.push(`${atom.sym}: Pauli broken, ${spins.length} electrons in one orbital (${k})`);
+            if (spins.length === 2 && spins[0] === spins[1]) errs.push(`${atom.sym}: Pauli broken, two parallel spins in orbital ${k}`);
+        });
+        Object.entries(sub).forEach(([k, ms]) => {
+            const l = L.indexOf(k[1]), filled = Array.from({ length: 2 * l + 1 }, (_, m) => ms[m] || 0);
+            if (filled.includes(2) && filled.includes(0)) errs.push(`${atom.sym}: Hund broken in ${k} (a pair while an orbital is empty)`);
+        });
+        return errs;
+    }
+    // how many electrons an s/p atom must lose (or gain) to match a noble gas, found by doing it with the engine
+    function toNobleGas(sym, dir) {
+        let a = makeAtom(sym);
+        for (let k = 1; k <= 4; k++) {
+            a = dir > 0 ? removeElectron(a).atom : addElectron(a).atom;
+            if (nobleLike(occupancy(a))) return k;
+        }
+        return null;
+    }
+
+    /* ================================================================ ONE DRAWING FOR EVERY ATOM */
+    const C = {
+        ink: 'var(--ink, #22357A)', pencil: 'var(--pencil, #6B6F7A)', paper: 'var(--paper, #FCFAF4)',
+        e: 'var(--chem-e, var(--fig-v, #2B59C3))', val: 'var(--chem-val, var(--amber, #A86A12))',
+        p: 'var(--chem-p, #D9604C)', n: 'var(--chem-n, #A7ADB8)', nuc: 'var(--chem-nuc, rgba(217, 96, 76, 0.16))',
+        shell: 'var(--chem-shell, rgba(34, 53, 122, 0.28))', cloud: 'var(--chem-cloud, rgba(43, 89, 195, 0.07))',
+        plus: 'var(--chem-plus, #C0392B)', minusC: 'var(--chem-minus, #1F6FB2)', soft: 'var(--chem-soft, rgba(34, 53, 122, 0.08))',
+        plusFill: 'var(--chem-plus-fill, rgba(192, 57, 43, 0.09))', minusFill: 'var(--chem-minus-fill, rgba(31, 111, 178, 0.09))',
+        green: 'var(--green, #1E7B4E)'
+    };
+    /* The colour system (one meaning each, the same in every figure and, later, on the table):
+         electrons   coloured by the subshell they are in: s, p, d, f (the s/p/d/f blocks use the same colours)
+         shells      not coloured: labelled K, L, M … (n = 1, 2, 3 …); the outermost ring is drawn bold
+         charge      cation red, anion blue, neutral atom in ink; ions also carry a + / − badge (colour-blind safe) */
+    const ORB = ['var(--orb-s, #0E9AA7)', 'var(--orb-p, #E69F00)', 'var(--orb-d, #7E57C2)', 'var(--orb-f, #6B8E23)'];
+    const chargeColour = q => (q > 0 ? C.plus : q < 0 ? C.minusC : C.ink);
+    const SHELL = 'KLMNOPQ';
+    const shellName = n => `${SHELL[n - 1]} shell (n = ${n})`;
+    // a species label: big and bold, in its charge colour
+    const ionLabel = (x, y, sym, q, size = 24) => tx(x, y, speciesName(sym, q), { size, anchor: 'middle', weight: 700, color: chargeColour(q) });
+    // which subshell colours mean what, for the subshells in the picture
+    function orbitalLegend(x, y, ls) {
+        let s = tx(x, y, 'electrons in:', { size: 13, color: C.pencil }), xx = x + 84;
+        [...new Set(ls)].sort().forEach(l => { s += circle(xx, y - 4, 5, ORB[l], C.ink, 0.6) + tx(xx + 9, y, L[l], { size: 14, weight: 700, color: ORB[l] }); xx += 32; });
+        return s;
+    }
+    const FONT = 'Kalam, Caveat, cursive';
+    function svgWrap(id, W, H, body, label, extraStyle = '') {
+        const style = `<style>
+            @keyframes ${id}-spin { to { transform: rotate(360deg); } }
+            [data-fig="${id}"] .chem-orbit { transform-box: view-box; animation: ${id}-spin var(--d, 30s) linear infinite; }
+            @media (prefers-reduced-motion: reduce) { [data-fig="${id}"] .chem-orbit { animation: none; } }
+            ${extraStyle}</style>`;
+        return `<svg data-fig="${esc(id)}" class="fig-chem" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="${FONT}">${style}${body}</svg>`;
+    }
+    const tx = (x, y, s, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.ink}${o.opacity != null ? `;opacity:${num(o.opacity, 2)}` : ''}">${esc(s)}</text>`;
+    const circle = (x, y, r, fill, stroke, w = 1.5, extra = '') => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(Math.max(0, r), 2)}" style="fill:${fill || 'none'}${stroke ? `;stroke:${stroke}` : ''}" stroke-width="${w}"${extra}/>`;
+    const line = (x1, y1, x2, y2, c = C.ink, w = 1.6, dash) => `<line x1="${num(x1, 1)}" y1="${num(y1, 1)}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`;
+
+    // a proton/neutron pattern that keeps the right counts: protons spread evenly among the dots
+    function nucleusDots(cx, cy, Z, N, r) {
+        const total = Z + N;
+        let s = circle(cx, cy, r, C.nuc, C.p, 1.2);
+        if (total > 70 || r < 6) return s;
+        const dot = Math.max(1.4, r / Math.sqrt(total) * 0.8), golden = Math.PI * (3 - Math.sqrt(5));
+        let placedP = 0;
+        for (let i = 0; i < total; i++) {
+            const rr = (r - dot - 0.5) * Math.sqrt((i + 0.5) / total), a = i * golden;
+            const isP = Math.round((i + 1) * Z / total) > placedP;
+            if (isP) placedP++;
+            s += circle(cx + rr * Math.cos(a), cy + rr * Math.sin(a), dot, isP ? C.p : C.n, 'rgba(0,0,0,.18)', 0.4);
+        }
+        return s;
+    }
+
+    /* Geometry of an atom drawn with outer radius R (px): ring radius per shell and the nucleus radius. Shells are
+       spaced evenly inside R, so a shrinking ion pulls its rings in. */
+    function geometry(atom, R) {
+        const shells = [...new Set(atom.electrons.map(x => x.n))].sort((a, b) => a - b), nMax = shells.length ? shells[shells.length - 1] : 0;
+        const rn = Math.min(R * 0.3, 4 + 2.4 * Math.cbrt(atom.A));
+        const rings = {};
+        for (let n = 1; n <= nMax; n++) rings[n] = rn + (R - rn) * (n - 0.22) / nMax;
+        return { R, rn, rings, alpha: {} };
+    }
+    // halfway between two geometries (u = 0 … 1); a shell present in only one of them fades
+    function blendGeometry(g0, g1, u) {
+        const rings = {}, alpha = {};
+        new Set([...Object.keys(g0.rings), ...Object.keys(g1.rings)]).forEach(n => {
+            const a = g0.rings[n], b = g1.rings[n];
+            rings[n] = a != null && b != null ? lerp(a, b, u) : (a != null ? a : b);
+            alpha[n] = a != null && b != null ? 1 : (a != null ? 1 - u : u);
+        });
+        return { R: lerp(g0.R, g1.R, u), rn: lerp(g0.rn, g1.rn, u), rings, alpha };
+    }
+    // the orbitals a shell shows, in a fixed order around the ring: s, then p, d, f (every orbital of a subshell that
+    // has electrons, so an empty place in it is still a place)
+    function shellOrbitals(atom, n) {
+        const ls = [...new Set(atom.electrons.filter(x => x.n === n).map(x => x.l))].sort((a, b) => a - b);
+        return ls;
+    }
+    // angle of an electron (or an empty place) on its ring: one angle per orbital, the two spins just either side
+    function slotAngle(ls, l, m, s, r, dot) {
+        let j = 0;
+        for (const ll of ls) { if (ll === l) break; j += 2 * ll + 1; }
+        const O = ls.reduce((a, ll) => a + 2 * ll + 1, 0) || 1;
+        const d = Math.min(Math.PI / O * 0.42, dot * 1.3 / Math.max(r, 1));
+        return -Math.PI / 2 + 2 * Math.PI * (j + m) / O + (s > 0 ? -d : d);
+    }
+    const dotSize = (r, ls) => clamp(Math.PI * r / Math.max(2, ls.reduce((a, l) => a + 2 * (2 * l + 1), 0)) * 0.5, 1.6, 6);
+    // where an electron sits right now (rot: radians per shell, from the scene's clock)
+    function electronXY(atom, g, cx, cy, x, rot = 0) {
+        const r = g.rings[x.n], ls = shellOrbitals(atom, x.n), a = slotAngle(ls, x.l, x.m, x.s, r, dotSize(r, ls)) + rot;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+
+    /* drawAtom: the one picture of an atom. Electrons are coloured by subshell (s, p, d, f); the outermost ring is bold
+       and its electrons a little larger; an ion gets a thick outline in its charge colour and a + / − badge.
+       o.rot(n) gives each shell's turn (scene clock); o.spin uses CSS instead; o.holes marks the empty places in the
+       outer shell; an electron that came from another atom (x.from) is ringed; o.labels writes K, L, M on the rings. */
+    function drawAtom(id, atom, g, cx, cy, o = {}) {
+        const d = derive(atom), nMax = d.outer_shell, q = d.charge;
+        let s = circle(cx, cy, g.R, q > 0 ? C.plusFill : q < 0 ? C.minusFill : C.cloud, q ? chargeColour(q) : C.shell, q ? 3 : 1.2);
+        Object.entries(g.rings).forEach(([n, r]) => {
+            const a = g.alpha[n] != null ? g.alpha[n] : 1, outer = +n === nMax;
+            if (a > 0.02) s += circle(cx, cy, r, 'none', outer ? C.ink : C.shell, outer ? 1.6 : 1.1, `${outer ? ' opacity="0.55"' : ' stroke-dasharray="3 4"'}${a < 1 ? ` opacity="${num(a * (outer ? 0.55 : 1), 2)}"` : ''}`);
+            if (o.labels && a > 0.3 && r > 14) s += tx(cx + r * 0.71 + 3, cy + r * 0.71 + 12, SHELL[n - 1], { size: 12.5, color: C.pencil, opacity: a });
+        });
+        for (let n = 1; n <= nMax; n++) {
+            const r = g.rings[n], ls = shellOrbitals(atom, n), dot = dotSize(r, ls), rot = o.rot ? o.rot(n) : 0;
+            const outer = n === nMax && o.highlight !== 'none';
+            let dots = '';
+            atom.electrons.filter(x => x.n === n && !(o.skip && o.skip.has(x.uid))).forEach(x => {
+                const a = slotAngle(ls, x.l, x.m, x.s, r, dot) + rot;
+                dots += circle(cx + r * Math.cos(a), cy + r * Math.sin(a), x.from ? dot * 1.3 : outer ? dot * 1.15 : dot, ORB[x.l],
+                    x.from ? C.ink : (outer ? C.ink : 'none'), x.from ? 2 : (outer ? 0.9 : 0),
+                    ` data-figpart="${id}:${outer ? 'valence' : 'shell-' + n}"`);
+            });
+            if (o.holes && n === nMax) {         // empty places inside the outer shell's subshells
+                ls.forEach(l => {
+                    for (let m = 0; m <= 2 * l; m++) [1, -1].forEach(sp => {
+                        if (atom.electrons.some(x => x.n === n && x.l === l && x.m === m && x.s === sp)) return;
+                        const a = slotAngle(ls, l, m, sp, r, dot) + rot;
+                        dots += circle(cx + r * Math.cos(a), cy + r * Math.sin(a), dot * 1.1, 'none', ORB[l], 1.6, ' stroke-dasharray="2 2"');
+                    });
+                });
+            }
+            s += o.spin ? `<g class="chem-orbit" style="--d:${14 + 8 * n}s;transform-origin:${num(cx, 1)}px ${num(cy, 1)}px">${dots}</g>` : dots;
+        }
+        s += nucleusDots(cx, cy, atom.Z, atom.A - atom.Z, g.rn);
+        if (q && g.R > 12) {                   // the charge badge
+            const bx = cx + g.R * 0.72, by = cy - g.R * 0.72, br = clamp(g.R * 0.16, 8, 13);
+            s += circle(bx, by, br, chargeColour(q), C.paper, 1.5)
+                + tx(bx, by + br * 0.42, `${Math.abs(q) > 1 ? Math.abs(q) : ''}${q > 0 ? '+' : '−'}`, { size: br * 1.25, anchor: 'middle', weight: 700, color: 'var(--paper, #fff)' });
+        }
+        return s;
+    }
+    // each shell turns slowly; the scene uses this clock so a leaving electron starts exactly where it is drawn
+    const turn = t => n => 2 * Math.PI * t / (14 + 8 * n);
+
+    /* ================================================================ tool: atom */
+    function atomFor(p) {
+        const sym = p.element, q = p.charge || 0;
+        return makeAtom(sym, { charge: q, mass_number: p.mass_number });
+    }
+    function atomFacts(p) { need(); return derive(atomFor(p)); }
+
+    function drawBoxes(id, atom, x0, y0, W, p) {
+        const d = derive(atom), keys = subsSorted(d.occupancy);
+        const bw = 30, bh = 30, gap = 14;
+        let x = x0, s = '';
+        const rows = [];
+        let row = [];
+        keys.forEach(k => {
+            const w = (CAP[k[1]] / 2) * bw;
+            if (row.length && x + w > x0 + W) { rows.push(row); row = []; x = x0; }
+            row.push([k, x]); x += w + gap;
+        });
+        if (row.length) rows.push(row);
+        rows.forEach((r, ri) => {
+            const yy = y0 + ri * (bh + 34);
+            r.forEach(([k, xx]) => {
+                const n = +k[0], l = L.indexOf(k[1]), orb = 2 * l + 1;
+                const isVal = (p.highlight || 'valence') === 'valence' && n === d.outer_shell;
+                for (let m = 0; m < orb; m++) {
+                    const col = ORB[l];
+                    s += `<rect x="${xx + m * bw}" y="${yy}" width="${bw}" height="${bh}" style="fill:${isVal ? 'var(--amber-soft, rgba(183,121,31,.11))' : C.paper};stroke:${C.ink}" stroke-width="1.4"/>`;
+                    const here = atom.electrons.filter(e => e.n === n && e.l === l && e.m === m);
+                    const both = here.length === 2;
+                    here.forEach(e => { s += arrowGlyph(xx + m * bw + bw / 2 + (both ? (e.s > 0 ? -5 : 5) : 0), yy + bh / 2, e.s > 0, col, `${id}:${k}`); });
+                }
+                s += tx(xx + orb * bw / 2, yy + bh + 18, k, { size: 15, anchor: 'middle', color: ORB[l], weight: isVal ? 700 : 400 });
+            });
+        });
+        return { svg: s, height: rows.length * (bh + 34) };
+    }
+    function arrowGlyph(x, y, up, col, part) {
+        const h = 10, d = up ? -1 : 1;
+        return `<g data-figpart="${part}"><line x1="${x}" y1="${y - d * h}" x2="${x}" y2="${y + d * h}" style="stroke:${col}" stroke-width="2"/>`
+            + `<path d="M${x - 4},${y + d * h - d * 5} L${x},${y + d * h} L${x + 4},${y + d * h - d * 5}" style="fill:none;stroke:${col}" stroke-width="2"/></g>`;
+    }
+
+    F.register('atom', {
+        title: 'Atom or ion of any element (Bohr shells, orbital boxes, true scale)',
+        use_when: 'Show any element\'s atom or ion from its own data: shells (Class 9–10), orbital boxes with Hund\'s rule '
+            + '(Class 11), or how small the nucleus really is. Change the charge and the engine removes or adds real '
+            + 'electrons by the rules (4s before 3d, Hund, Pauli).',
+        subjects: ['Chemistry'],
+        params: {
+            element: { type: 'string', required: true, desc: 'element symbol, e.g. "Na"' },
+            charge: { type: 'number', min: -4, max: 8, desc: 'ion charge: +1 removes one electron, −1 adds one (default 0)' },
+            view: { type: 'string', enum: ['shells', 'boxes', 'scale'], desc: '"shells" Bohr model (default), "boxes" orbital boxes, "scale" true size of the nucleus' },
+            size: { type: 'string', enum: ['fit', 'scaled'], desc: '"scaled": the outer circle follows the real radius on one common scale' },
+            highlight: { type: 'string', enum: ['valence', 'none'], desc: 'colour the outer-shell electrons (default valence)' },
+            holes: { type: 'boolean', desc: 'mark the empty places in the outer shell (where an electron could go)' },
+            values: { type: 'boolean', desc: 'false hides counts and numbers (for a question)' },
+            spin: { type: 'boolean', desc: 'false stops the slow electron motion' },
+            mass_number: { type: 'number', min: 1, max: 300, desc: 'isotope to draw (default the most abundant)' }
+        },
+        parts: 'valence, shell-1 … shell-7 (electrons), 1s, 2s, 2p … (boxes view)',
+        example: { element: 'Na' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            const e = BY[p.element];
+            if (!e) return [`unknown element "${p.element}"`];
+            const q = p.charge || 0;
+            if (!Number.isInteger(q)) errs.push('charge must be a whole number');
+            if (q >= e.z) errs.push(`charge +${q} would leave no electrons on ${p.element}`);
+            if (p.mass_number && p.mass_number < e.z) errs.push('mass number must be at least Z');
+            return errs;
+        },
+        controls(p) {
+            const e = BY[p.element];
+            if (!e) return [];
+            const val = V(e, 'valence_electrons') || 2, blk = V(e, 'block');
+            const gain = blk === 'p' && V(e, 'group') !== 18 ? toNobleGas(e.symbol, -1) || 0 : 0;
+            return [{ param: 'charge', label: 'charge', min: -gain, max: Math.min(e.z - 1, blk === 'p' ? val : val + 2), step: 1 }];
+        },
+        readout(p) {
+            const f = atomFacts(p);
+            const rows = [['species', f.species], ['protons / electrons', `${f.protons} / ${f.electrons}`],
+                ['configuration', f.configuration], ['shells', f.shells.join(', ')]];
+            if (f.noble_gas_like) rows.push(['same arrangement as', f.noble_gas_like, 'good']);
+            rows.push(['unpaired electrons', String(f.unpaired)]);
+            if (f.radius_pm) rows.push([f.radius_kind, `${f.radius_pm} pm`]);
+            if (f.next_out) rows.push(['next electron out', `${f.next_out}${f.next_out_cost != null ? ` (${fmtInt(f.next_out_cost)} kJ/mol)` : ''}`]);
+            return rows;
+        },
+        compute(p) { const d = atomFacts(p); delete d.occupancy; return d; },
+        render(p, id, label) {
+            const atom = atomFor(p), f = derive(atom);
+            const view = p.view || 'shells';
+            if (view === 'boxes') {
+                const b = drawBoxes(id, atom, 20, 52, 520, p);
+                return svgWrap(id, 560, 52 + b.height + 14, tx(20, 30, `${f.species}: ${f.configuration}`, { size: 20, weight: 700, color: chargeColour(f.charge) })
+                    + tx(540, 30, 'orbital boxes: ↑↓ = two electrons, opposite spins', { size: 13, anchor: 'end', color: C.pencil }) + b.svg,
+                    label || `${f.species} orbital boxes`);
+            }
+            if (view === 'scale') return renderScale(id, f, label);
+            const W = 440, H = 440, cx = 200, cy = 226;
+            let R = 172;
+            if (p.size === 'scaled' && f.radius_pm) R = clamp(f.radius_pm * 0.75, 40, 190);
+            const g = geometry(atom, R);
+            let s = drawAtom(id, atom, g, cx, cy, { spin: p.spin !== false, holes: p.holes, highlight: p.highlight });
+            if (p.values !== false) {
+                Object.entries(g.rings).forEach(([n, r]) => {
+                    const cnt = f.shells[n - 1], isOuter = +n === f.outer_shell;
+                    s += tx(cx + r * 0.78 + 5, cy + r * 0.63 + 14, `${SHELL[n - 1]} ${cnt}`, { size: 15, color: isOuter ? C.ink : C.pencil, weight: isOuter ? 700 : 400 });
+                });
+                s += orbitalLegend(14, H - 34, atom.electrons.map(x => x.l));
+                s += tx(14, 48, `nucleus: ${f.protons} protons (red), ${f.neutrons} neutrons (grey)`, { size: 14, color: C.pencil });
+                s += tx(W - 12, 26, `${f.electrons} electrons: ${f.shells.join(', ')}`, { size: 15, anchor: 'end' });
+            }
+            s += tx(14, 28, f.species, { size: 30, weight: 700, color: chargeColour(f.charge) });
+            s += tx(W - 10, H - 10, 'Bohr model: shells, not real orbits', { size: 12, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${f.species} atom, Bohr model`);
+        }
+    });
+
+    function renderScale(id, f, label) {
+        const W = 560, H = 300;
+        const ratio = f.atom_to_nucleus;
+        const groundM = 150, seedMm = ratio ? groundM * 1000 / ratio : null;    // a sports ground 150 m across
+        let s = circle(160, 150, 120, C.cloud, C.shell, 1.4);
+        s += circle(160, 150, 1.2, C.p, 'none', 0);
+        s += line(161, 150, 330, 95, C.pencil, 1, '3 3') + line(161, 150, 330, 205, C.pencil, 1, '3 3');
+        s += circle(400, 150, 70, 'none', C.pencil, 1.2) + nucleusDots(400, 150, f.protons, f.neutrons, 30);
+        s += tx(400, 238, 'the nucleus, magnified', { size: 14, anchor: 'middle', color: C.pencil });
+        s += tx(160, 292, `the whole ${f.species} ${f.charge ? 'ion' : 'atom'}`, { size: 14, anchor: 'middle', color: C.pencil });
+        if (ratio) {
+            s += tx(20, 28, `atom ≈ ${fmtInt(ratio)} × wider than its nucleus`, { size: 19, weight: 700 });
+            s += tx(20, 50, `on this page the nucleus should be ${num(240 / ratio * 1000, 1)} thousandths of a pixel: too small to see`, { size: 13, color: C.pencil });
+            s += tx(540, 28, `ground ${groundM} m wide → nucleus ${num(seedMm, 1)} mm`, { size: 14, anchor: 'end', color: C.val });
+        }
+        return svgWrap(id, W, H, s, label || `${f.species}: true size of the nucleus`);
+    }
+
+    /* ================================================================ tool: ionization */
+    function ieFacts(p) {
+        need();
+        const e = BY[p.element];
+        const ies = (V(e, 'ionization_enthalpies') || []).slice();
+        const kinds = (e.ionization_enthalpies && e.ionization_enthalpies.kinds) || [];
+        if (e.ie1 && ies.length) ies[0] = V(e, 'ie1');      // the book's IE₁ where NCERT gives it
+        const val = V(e, 'valence_electrons');
+        const count = Math.min(p.count || Math.min(ies.length, (val || 2) + 3), ies.length);
+        let jumpAfter = null;
+        if (val && val < count) jumpAfter = val;
+        else {
+            let best = 0;
+            for (let k = 0; k < count - 1; k++) { const r = ies[k + 1] / ies[k]; if (r > best) { best = r; jumpAfter = k + 1; } }
+        }
+        const removed = Math.min(p.removed || 0, count);
+        // pull them off with the engine, so we know which subshell each one came from
+        let atom = makeAtom(e.symbol);
+        const gone = [];
+        for (let k = 0; k < removed; k++) { const r = removeElectron(atom); atom = r.atom; gone.push(subKey(r.electron.n, r.electron.l)); }
+        const d = derive(atom);
+        return {
+            symbol: e.symbol, ies: ies.slice(0, count), kinds: kinds.slice(0, count), count, valence_electrons: val,
+            jump_after: jumpAfter, jump_ratio: jumpAfter ? Math.round(ies[jumpAfter] / ies[jumpAfter - 1] * 10) / 10 : null,
+            removed, removed_from: gone, ion: d.species, ion_configuration: d.configuration, noble_gas_like: d.noble_gas_like,
+            next_from: d.next_out, energy_spent: Math.round(ies.slice(0, removed).reduce((a, b) => a + b, 0)),
+            next_cost: removed < ies.length ? ies[removed] : null, unit: 'kJ mol⁻¹',
+            source: e.ie1 && e.ie1.source !== 'nist-ie' ? `${e.ie1.source} (IE₁), nist-ie (the rest)` : 'nist-ie', _atom: atom
+        };
+    }
+    F.register('ionization', {
+        title: 'Successive ionization enthalpies (pull electrons off one at a time)',
+        use_when: 'Why an element forms the ion it does: bars for IE₁, IE₂, … from NIST data beside the atom itself; '
+            + 'slide "removed" and the engine takes real electrons off (outermost first). The big jump is where the '
+            + 'noble-gas core starts.',
+        subjects: ['Chemistry'],
+        params: {
+            element: { type: 'string', required: true, desc: 'element symbol' },
+            removed: { type: 'number', min: 0, max: 30, desc: 'electrons already removed (0 = neutral atom)' },
+            count: { type: 'number', min: 2, max: 30, desc: 'how many ionization steps to show (default valence + 3)' },
+            values: { type: 'boolean', desc: 'false hides the numbers on the bars' }
+        },
+        parts: 'bar-1 … bar-n, jump, valence',
+        example: { element: 'Na', removed: 1 },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            const e = BY[p.element];
+            if (!e) return [`unknown element "${p.element}"`];
+            if (!(V(e, 'ionization_enthalpies') || []).length) return [`no ionization data for ${p.element}`];
+            if (e.z < 2) errs.push('hydrogen has only one electron: nothing to compare');
+            return errs;
+        },
+        controls(p) { const f = ieFacts(p); return [{ param: 'removed', label: 'electrons pulled off', min: 0, max: f.count, step: 1 }]; },
+        readout(p) {
+            const f = ieFacts(p);
+            const rows = [['now', `${f.ion}  (${f.ion_configuration})`]];
+            if (f.noble_gas_like) rows.push(['arrangement', `same as ${f.noble_gas_like}`, 'good']);
+            rows.push(['next electron', f.next_cost != null ? `from ${f.next_from}: ${fmtInt(f.next_cost)} kJ/mol` : '—', f.removed === f.jump_after ? 'warn' : null]);
+            rows.push(['energy spent so far', `${fmtInt(f.energy_spent)} kJ/mol`]);
+            return rows;
+        },
+        compute(p) { const f = ieFacts(p); delete f._atom; return f; },
+        render(p, id, label) {
+            const f = ieFacts(p), e = BY[f.symbol];
+            const W = 600, H = 344, x0 = 74, y0 = 282, w = 300, h = 222;
+            const lo = 2, hi = Math.ceil(Math.log10(Math.max(...f.ies)) + 0.15);   // log axis 10² … 10^hi
+            const Y = v => y0 - (Math.log10(v) - lo) / (hi - lo) * h;
+            const slot = w / f.count, bw = Math.min(42, slot - 8);
+            let s = line(x0, y0, x0 + w, y0, C.ink, 1.6) + line(x0, y0, x0, y0 - h - 6, C.ink, 1.6);
+            for (let d = lo; d <= hi; d++) {
+                s += line(x0 - 4, Y(10 ** d), x0 + w, Y(10 ** d), C.soft, 1) + tx(x0 - 8, Y(10 ** d) + 5, fmtInt(10 ** d), { size: 14, anchor: 'end', color: C.pencil });
+            }
+            s += tx(16, 24, `${f.symbol}: energy to pull off each electron (kJ/mol, log scale)`, { size: 18, weight: 700 });
+            f.ies.forEach((v, k) => {
+                const x = x0 + 6 + k * slot, top = Y(v);
+                const gone = k < f.removed, next = k === f.removed, core = f.jump_after && k >= f.jump_after;
+                const fill = gone ? C.pencil : core ? 'rgba(192,57,43,.22)' : 'rgba(43,89,195,.22)';
+                s += `<rect data-figpart="${id}:bar-${k + 1}" x="${num(x, 1)}" y="${num(top, 1)}" width="${num(bw, 1)}" height="${num(y0 - top, 1)}" style="fill:${fill};stroke:${next ? C.val : core ? C.plus : C.e}" stroke-width="${next ? 3 : 1.4}"${f.kinds[k] && f.kinds[k] !== 'measured' ? ' stroke-dasharray="4 3"' : ''}/>`;
+                s += tx(x + bw / 2, y0 + 19, `${k + 1}`, { size: 15, anchor: 'middle', color: C.pencil });
+                if (p.values !== false) s += tx(x + bw / 2, top - 7, fmtInt(v), { size: 13, anchor: 'middle', color: gone ? C.pencil : C.ink });
+            });
+            s += tx(x0 + w / 2, y0 + 44, 'electron number; dashed: not measured directly', { size: 13.5, anchor: 'middle', color: C.pencil });
+            if (f.jump_after && f.jump_after < f.count) {
+                const xa = x0 + 6 + (f.jump_after - 0.5) * slot + bw / 2 + 2;
+                s += `<g data-figpart="${id}:jump">${line(xa, Y(f.ies[f.jump_after - 1]) - 10, xa, Y(f.ies[f.jump_after]) + 4, C.plus, 2.2, '5 4')}`
+                    + tx(xa + 5, Y(f.ies[f.jump_after]) + 38, `× ${f.jump_ratio}`, { size: 16, color: C.plus, weight: 700 }) + '</g>';
+            }
+            // the atom itself, from the same engine: what is left of it, drawn to scale with its neutral self where
+            // the data give the ion's radius; the electrons pulled off float outside
+            const atom = f._atom, d = derive(atom), r0 = radiusOf(e, 0);
+            const R0 = 74, R = r0 && d.radius_pm ? R0 * d.radius_pm / r0.pm : R0, cx = 488, cy = 178;
+            s += circle(cx, cy, R0, 'none', C.pencil, 1, ' stroke-dasharray="2 5"');
+            s += drawAtom(id, atom, geometry(atom, R), cx, cy, { spin: true });
+            s += ionLabel(cx, cy + R0 + 30, f.symbol, d.charge, 26);
+            s += tx(cx, cy + R0 + 46, r0 && d.radius_pm ? `${d.radius_pm} pm (dotted: the neutral atom)` : 'size of this ion not in data', { size: 12.5, anchor: 'middle', color: C.pencil });
+            f.removed_from.forEach((k, i) => {
+                const ex = cx + R0 + 22, ey = cy - R0 + 6 + i * 22;
+                s += circle(ex, ey, 5.5, ORB['spdf'.indexOf(k[1])], C.ink, 1.2) + tx(ex + 9, ey + 5, `e⁻ from ${k}`, { size: 13, color: C.ink });
+            });
+            return svgWrap(id, W, H, s, label || `${f.symbol} successive ionization enthalpies`);
+        }
+    });
+
+    /* ================================================================ tool: size_compare */
+    function sizeFacts(p) {
+        need();
+        const list = p.species.map(s => {
+            const sp = parseSpecies(s), e = BY[sp.sym], r = radiusOf(e, sp.charge);
+            return { species: speciesName(sp.sym, sp.charge), symbol: sp.sym, charge: sp.charge, Z: e.z,
+                     electrons: e.z - sp.charge, radius_pm: r.pm, kind: r.kind, source: r.source };
+        });
+        const iso = list.every(x => x.electrons === list[0].electrons);
+        return { items: list, isoelectronic: iso, electrons: iso ? list[0].electrons : null };
+    }
+    F.register('size_compare', {
+        title: 'Atoms and ions to one common scale',
+        use_when: 'Compare sizes: an atom and its ion (Na, Na⁺), down a group, across a period, or an isoelectronic line-up '
+            + '(O²⁻, F⁻, Na⁺, Mg²⁺). Radii come from the data, NCERT values first; each circle shows its own shells.',
+        subjects: ['Chemistry'],
+        params: {
+            species: { type: 'array', required: true, desc: 'symbols with charge, e.g. ["Na", "Na+", "Cl", "Cl-"]' },
+            values: { type: 'boolean', desc: 'false hides the radii in pm' }
+        },
+        parts: 'one part per species (its symbol, e.g. "Na+")',
+        example: { species: ['Na', 'Na+', 'Cl', 'Cl-'] },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (!p.species.length || p.species.length > 6) return ['give 1 to 6 species'];
+            p.species.forEach(s => {
+                const sp = parseSpecies(s);
+                if (!sp || !BY[sp.sym]) return errs.push(`"${s}" is not a species like Na, Na+, Cl-`);
+                if (!radiusOf(BY[sp.sym], sp.charge)) errs.push(`no radius for ${s} in the data`);
+            });
+            return errs;
+        },
+        compute(p) { return sizeFacts(p); },
+        readout(p) { const f = sizeFacts(p); return f.items.map(x => [x.species, `${x.radius_pm} pm (${x.kind})`]); },
+        render(p, id, label) {
+            const f = sizeFacts(p), maxR = Math.max(...f.items.map(x => x.radius_pm));
+            const W = 560, base = 228, sumR = f.items.reduce((a, x) => a + x.radius_pm, 0);
+            const k = Math.min(0.55, 130 / maxR, (W - 40 - 14 * (f.items.length - 1)) / (2 * sumR));   // fit the width too
+            const gap = Math.max(14, (W - 40 - 2 * sumR * k) / Math.max(1, f.items.length - 1));
+            let x = 20, s = '';
+            f.items.forEach(it => {
+                const r = it.radius_pm * k, cx = x + r, atom = makeAtom(it.symbol, { charge: it.charge });
+                s += `<g data-figpart="${id}:${esc(it.species)}">${drawAtom(id, atom, geometry(atom, r), cx, base - r, { highlight: 'none' })}`
+                    + ionLabel(cx, base + 26, it.symbol, it.charge, 22)
+                    + (p.values !== false ? tx(cx, base + 42, `${it.radius_pm} pm`, { size: 14, anchor: 'middle' }) : '')
+                    + tx(cx, base + 58, `${it.electrons} e⁻`, { size: 12.5, anchor: 'middle', color: C.pencil }) + '</g>';
+                x += 2 * r + gap;
+            });
+            s += line(14, base, W - 14, base, C.pencil, 1);
+            s += tx(14, 20, f.isoelectronic ? `same number of electrons (${f.electrons}): more protons pull them in tighter` : 'drawn to one scale (radius in picometres)', { size: 14, color: C.pencil });
+            return svgWrap(id, W, base + 68, s, label || `sizes of ${f.items.map(x => x.species).join(', ')}`);
+        }
+    });
+
+    /* ================================================================ tool: electron_transfer
+       The engine does the chemistry: the atom with the lower electronegativity gives, the other takes; each gives or
+       takes electrons until it matches a noble gas (found by doing it, not by a table); the smallest whole numbers of
+       atoms that balance the electrons give the formula. Then the scene moves each real electron, one at a time. */
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    function planTransfer(metal, nonmetal) {
+        need();
+        let m = BY[metal], x = BY[nonmetal];
+        const enM = V(m, 'electronegativity'), enX = V(x, 'electronegativity');
+        if (enM != null && enX != null && enM > enX) { const t = m; m = x; x = t; }      // the lower EN gives
+        const give = toNobleGas(m.symbol, +1), take = toNobleGas(x.symbol, -1);
+        const out = { metal: m.symbol, nonmetal: x.symbol, give, take };
+        const a = V(m, 'electronegativity'), b = V(x, 'electronegativity');
+        out.en_metal = a; out.en_nonmetal = b;
+        out.delta_en = a != null && b != null ? Math.round((b - a) * 100) / 100 : null;
+        out.bond = out.delta_en == null ? 'unknown' : out.delta_en >= 1.7 ? 'ionic' : out.delta_en >= 0.4 ? 'polar covalent' : 'covalent';
+        out.bond_rule = 'rule of thumb: ΔEN above about 1.7 → mostly ionic (Pauling)';
+        if (!give || !take) return out;
+        const lcm = give * take / gcd(give, take), nm = lcm / give, nx = lcm / take;
+        Object.assign(out, {
+            n_metal: nm, n_nonmetal: nx, electrons_moved: give, total_moved: lcm,
+            formula: `${m.symbol}${nm > 1 ? nm : ''}${x.symbol}${nx > 1 ? nx : ''}`,
+            cation: speciesName(m.symbol, give), anion: speciesName(x.symbol, -take),
+            cation_code: speciesCode(m.symbol, give), anion_code: speciesCode(x.symbol, -take),
+            cation_like: nobleLike(occupancy(makeAtom(m.symbol, { charge: give }))),
+            anion_like: nobleLike(occupancy(makeAtom(x.symbol, { charge: -take }))),
+            r_metal: radiusOf(m, 0), r_nonmetal: radiusOf(x, 0), r_cation: radiusOf(m, give), r_anion: radiusOf(x, -take)
+        });
+        out.formula_text = subs(out.formula);
+        const ie = V(m, 'ie1'), eg = V(x, 'electron_gain_enthalpy');
+        const comp = DATA.compounds && DATA.compounds[out.formula];
+        out.energy = give === 1 && take === 1 && ie != null && eg != null ? {
+            ionization: ie, electron_gain: eg, ion_pair_cost: ie + eg,
+            lattice_enthalpy: comp && comp.lattice_enthalpy ? comp.lattice_enthalpy.value : null, unit: 'kJ mol⁻¹'
+        } : null;
+        return out;
+    }
+    const pairFacts = p => planTransfer(p.metal, p.nonmetal);
+
+    const T0 = 0.9, FLY = 1.5, PAUSE = 0.35, RELAX = 0.7, PULL = 1.4, BOND = 2.6, ZOOM = 1.8, HOLD = 2.4;
+    // the whole story as data: who sits where, which electron goes where and when, and every state on the way
+    function transferScene(p) {
+        const plan = planTransfer(p.metal, p.nonmetal);
+        const M = plan.metal, X = plan.nonmetal, nm = plan.n_metal, nx = plan.n_nonmetal;
+        // a row with the two kinds alternating, the bigger group at the ends (Cl Mg Cl, O Al O Al O)
+        const seq = [];
+        const first = nm >= nx ? M : X, second = first === M ? X : M, nf = Math.max(nm, nx), ns = Math.min(nm, nx);
+        for (let i = 0; i < nf + ns; i++) seq.push(i % 2 === 0 && seq.filter(s => s === first).length < nf ? first : (seq.filter(s => s === second).length < ns ? second : first));
+        const atoms = seq.map((sym, i) => makeAtom(sym, { key: `${sym}${i}` }));
+        const need = seq.map(sym => (sym === M ? plan.give : plan.take));
+        const states = atoms.map(a => [{ t: -Infinity, atom: a }]);
+        const transfers = [];
+        let t = T0, cur = atoms.slice();
+        seq.forEach((sym, i) => {
+            if (sym !== M) return;
+            for (let k = 0; k < plan.give; k++) {
+                // the nearest atom that still has room takes it
+                const j = seq.map((s, jj) => jj).filter(jj => seq[jj] === X && need[jj] > 0).sort((a, b) => Math.abs(a - i) - Math.abs(b - i) || a - b)[0];
+                const donorBefore = cur[i], recipBefore = cur[j];
+                const out = removeElectron(donorBefore);
+                const into = addElectron(recipBefore, Object.assign({}, out.electron, { from: M }));
+                const qd = donorBefore.Z - donorBefore.electrons.length, qr = recipBefore.Z - recipBefore.electrons.length;
+                const dIE = (V(BY[M], 'ionization_enthalpies') || [])[qd], ie1 = V(BY[M], 'ie1');
+                transfers.push({
+                    from: i, to: j, t0: t, t1: t + FLY, uid: out.electron.uid,
+                    from_subshell: subKey(out.electron.n, out.electron.l), to_subshell: subKey(into.electron.n, into.electron.l),
+                    donor_before: donorBefore, recip_before: recipBefore, electron_before: out.electron, electron_after: into.electron,
+                    ie: qd === 0 && ie1 != null ? ie1 : dIE, egh: qr === 0 ? V(BY[X], 'electron_gain_enthalpy') : null,
+                    egh_note: qr === 0 ? null : 'the second electron gain enthalpy is not in the data (it is positive: energy needed)'
+                });
+                cur[i] = out.atom; cur[j] = into.atom; need[j]--;
+                states[i].push({ t, atom: out.atom });
+                states[j].push({ t: t + FLY, atom: into.atom });
+                t += FLY + PAUSE;
+            }
+        });
+        const tPull = (transfers.length ? transfers[transfers.length - 1].t1 : T0) + RELAX, tBond = tPull + PULL;
+        const comp = DATA.compounds && DATA.compounds[plan.formula];
+        const crystal = comp && comp.structure && comp.structure.value === 'rock salt' && seq.length === 2
+            ? { structure: comp.structure, coordination: comp.coordination } : null;
+        const tCrystal = crystal ? tBond + BOND : null;
+        return { plan, seq, atoms, states, transfers, tPull, tBond, tCrystal, crystal,
+                 tEnd: crystal ? tCrystal + ZOOM + HOLD : tBond + BOND, final: cur };
+    }
+    function stateAt(list, t) {           // the state now, the state before the last change, and how far the change has got
+        let k = 0;
+        for (let i = 0; i < list.length; i++) if (list[i].t <= t) k = i;
+        return { cur: list[k].atom, prev: (list[k - 1] || list[k]).atom, u: k ? ease((t - list[k].t) / RELAX) : 1 };
+    }
+    F.register('electron_transfer', {
+        title: 'Ionic bond: real electrons move from a metal to a non-metal (any pair)',
+        use_when: 'How an ionic compound forms, for any metal + non-metal pair (NaCl, MgCl₂, Al₂O₃, CaO, KF): the engine '
+            + 'decides who gives (lower electronegativity), how many electrons move (until both match a noble gas) and '
+            + 'the formula; each electron flies from the outer shell of one atom into the empty place in the other, '
+            + 'and that turns them into ions, which then attract. Play it with "at".',
+        subjects: ['Chemistry'],
+        params: {
+            metal: { type: 'string', required: true, desc: 'metal symbol, e.g. "Na"' },
+            nonmetal: { type: 'string', required: true, desc: 'non-metal symbol, e.g. "Cl"' },
+            at: { type: 'number', min: 0, max: 30, desc: 'time in the animation, s' },
+            stage: { type: 'string', enum: ['atoms', 'ions'], desc: 'still picture without "at": before or after (default ions)' },
+            values: { type: 'boolean', desc: 'false hides radii and energies' }
+        },
+        parts: 'atom-0, atom-1 … (left to right), electron, valence',
+        example: { metal: 'Na', nonmetal: 'Cl', stage: 'ions' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            const m = BY[p.metal], x = BY[p.nonmetal];
+            if (!m) return [`unknown element "${p.metal}"`];
+            if (!x) return [`unknown element "${p.nonmetal}"`];
+            if (!['s', 'p'].includes(V(m, 'block')) || !['s', 'p'].includes(V(x, 'block'))) errs.push('the transfer is drawn for s- and p-block elements (d-block ions do not reach a noble-gas arrangement)');
+            if (V(m, 'group') === 18 || V(x, 'group') === 18) errs.push('noble gases do not form ions this way');
+            if (errs.length) return errs;
+            const plan = planTransfer(p.metal, p.nonmetal);
+            if (plan.bond !== 'ionic') return [`ΔEN = ${plan.delta_en}: ${plan.metal} and ${plan.nonmetal} share electrons (${plan.bond} bond) rather than hand them over`];
+            if (!plan.give || !plan.take) return ['these atoms do not reach a noble-gas arrangement by moving up to four electrons'];
+            if (plan.n_metal + plan.n_nonmetal > 5) errs.push(`${plan.formula} needs ${plan.n_metal + plan.n_nonmetal} atoms; the drawing shows at most five`);
+            ['r_metal', 'r_nonmetal', 'r_cation', 'r_anion'].forEach(k => {
+                if (!plan[k]) errs.push(`no ${k === 'r_cation' ? plan.cation : k === 'r_anion' ? plan.anion : k.slice(2) + ' atom'} radius in the data, so its size cannot be drawn`);
+            });
+            return errs;
+        },
+        animate: { param: 'at', end: p => { try { return transferScene(p).tEnd; } catch (e) { return 0; } }, label: 't' },
+        compute(p) {
+            const sc = transferScene(p), pl = sc.plan;
+            return Object.assign({}, pl, {
+                row: sc.seq, steps: sc.transfers.map(s => ({
+                    from: `${sc.seq[s.from]} (atom ${s.from + 1})`, to: `${sc.seq[s.to]} (atom ${s.to + 1})`,
+                    leaves: s.from_subshell, lands_in: s.to_subshell,
+                    donor_becomes: derive(sc.states[s.from].find(x => x.t === s.t0).atom).species,
+                    recipient_becomes: derive(sc.states[s.to].find(x => x.t === s.t1).atom).species,
+                    ionization_enthalpy: s.ie, electron_gain_enthalpy: s.egh
+                })),
+                final: sc.final.map(a => derive(a).species), rules_broken: sc.final.flatMap(rules),
+                bond: {
+                    type: 'ionic', what: 'electrostatic attraction between oppositely charged ions; no electron is shared',
+                    distance_pm: pl.r_cation.pm + pl.r_anion.pm, from: `${pl.r_cation.pm} + ${pl.r_anion.pm} (ionic radii)`,
+                    stops_because: 'the pull of the opposite charges is balanced by the push of their full electron shells',
+                    structure: sc.crystal ? sc.crystal.structure.value : null, coordination: sc.crystal ? sc.crystal.coordination.value : null
+                }
+            });
+        },
+        readout(p) {
+            const sc = transferScene(p), pl = sc.plan;
+            const t = p.at == null ? sc.tEnd : p.at;
+            const now = sc.states.map(list => derive(stateAt(list, t).cur));
+            const done = sc.transfers.filter(s => s.t1 <= t), going = sc.transfers.find(s => s.t0 <= t && t < s.t1);
+            const spentIE = sc.transfers.filter(s => s.t0 <= t).reduce((a, s) => a + (s.ie || 0), 0);
+            const gained = done.reduce((a, s) => a + (s.egh || 0), 0);
+            const rows = [['now', now.map(d => d.species + (d.noble_gas_like ? ` (like ${d.noble_gas_like})` : '')).join(', ')],
+                ['electrons moved', `${done.length} of ${sc.transfers.length}${going ? ' (one in flight)' : ''}`],
+                ['ΔEN', `${en1(pl.en_nonmetal)} − ${en1(pl.en_metal)} = ${en1(pl.delta_en)}: ${pl.bond}`]];
+            if (spentIE) rows.push(['energy so far', `+${fmtInt(spentIE)}${gained ? ` ${minus(fmtInt(gained))}` : ''} = ${spentIE + gained > 0 ? '+' : ''}${minus(fmtInt(spentIE + gained))} kJ/mol${done.some(s => s.egh == null) ? ' (+ gains not in data)' : ''}`, 'warn']);
+            if (t >= sc.tBond) rows.push(['ionic bond', `${pl.cation}–${pl.anion}: ${fmtInt(pl.r_cation.pm + pl.r_anion.pm)} pm apart (${pl.r_cation.pm} + ${pl.r_anion.pm})`, 'good']);
+            if (sc.crystal && t >= sc.tCrystal) rows.push(['in the solid', `each ${pl.cation} touches ${sc.crystal.coordination.value} ${pl.anion} (${sc.crystal.structure.value})`, 'good']);
+            if (done.length === sc.transfers.length) {
+                rows.push(['formula', pl.formula_text, 'good']);
+                if (pl.energy && pl.energy.lattice_enthalpy) rows.push(['lattice gives back', `−${fmtInt(pl.energy.lattice_enthalpy)} kJ/mol`, 'good']);
+            }
+            return rows;
+        },
+        render(p, id, label) {
+            const sc = transferScene(p), pl = sc.plan, n = sc.seq.length;
+            const t = p.at == null ? ((p.stage || 'ions') === 'atoms' ? 0 : sc.tEnd) : clamp(p.at, 0, sc.tEnd);
+            const W = 600, H = 480, cy = 238;
+            // one scale for all: every atom's biggest size (atom or ion) must fit in a row
+            const big = sc.seq.map(sym => Math.max(radiusOf(BY[sym], 0).pm, sym === pl.metal ? pl.r_cation.pm : pl.r_anion.pm));
+            const k = Math.min(0.62, (W - 40 - 24 * (n - 1)) / (2 * big.reduce((a, b) => a + b, 0)), 150 / Math.max(...big));
+            // size from the data for exactly this atom or ion; an in-between ion (Mg⁺, O⁻) has no measured size, so it
+            // is drawn between its atom and its final ion, and its label says so instead of giving a number
+            const pmOf = atom => {
+                const q = atom.Z - atom.electrons.length, r = radiusOf(BY[atom.sym], q);
+                if (r) return { pm: r.pm, measured: true };
+                const qf = atom.sym === pl.metal ? pl.give : -pl.take, r0 = radiusOf(BY[atom.sym], 0).pm, rf = radiusOf(BY[atom.sym], qf).pm;
+                return { pm: lerp(r0, rf, q / qf), measured: false };
+            };
+            const R = atom => k * pmOf(atom).pm;
+            // where each atom sits: apart at the start; touching once they are ions (opposite charges attract)
+            const start = [], end = [];
+            let x = (W - (2 * big.reduce((a, b) => a + b, 0) * k + 24 * (n - 1))) / 2;
+            big.forEach(b => { start.push(x + b * k); x += 2 * b * k + 24; });
+            const finR = sc.final.map(a => R(a));
+            const finW = finR.reduce((a, r) => a + 2 * r, 0) + 2 * (n - 1);
+            x = (W - finW) / 2;
+            finR.forEach(r => { end.push(x + r); x += 2 * r + 2; });
+            const pull = ease((t - sc.tPull) / PULL);
+            const cx = start.map((s0, i) => lerp(s0, end[i], pull));
+            // the crystal: the pair steps back and its neighbours appear (only where the data know the structure)
+            const zoom = sc.crystal ? ease((t - sc.tCrystal) / ZOOM) : 0;
+            if (zoom > 0) return renderCrystal(id, sc, t, zoom, k, cx, cy, W, H, label, p);
+            const rot = turn(t);
+            let s = '', headline = `${pl.metal} and ${pl.nonmetal}: atoms`, subline = '', subline2 = '';
+            if (t < T0) {
+                const ne = derive(sc.atoms[sc.seq.indexOf(pl.metal)]).outer_electrons;
+                subline = `${pl.metal} has ${word(ne)} electron${ne > 1 ? 's' : ''} in its outermost shell; ${pl.nonmetal} has a dotted empty place in its outermost shell`;
+            }
+            const geoms = [];
+            sc.states.forEach((list, i) => {
+                const st = stateAt(list, t);
+                const g = blendGeometry(geometry(st.prev, R(st.prev)), geometry(st.cur, R(st.cur)), st.u);
+                geoms.push({ atom: st.cur, g });
+                const sending = sc.transfers.find(tr => tr.to === i && tr.t0 <= t && t < tr.t1);
+                s += `<g data-figpart="${id}:atom-${i}">${drawAtom(id, st.cur, g, cx[i], cy, { rot, labels: t < sc.tPull, holes: !!sending || (t < T0 && st.cur.sym === pl.nonmetal) })}</g>`;
+                const d = derive(st.cur), d0 = derive(list[0].atom);
+                s += ionLabel(cx[i], cy + g.R + 30, st.cur.sym, d.charge, 26);
+                if (p.values !== false) {
+                    const now = pmOf(st.cur).measured ? `${d.radius_pm} pm` : 'in between (size not measured)';
+                    s += tx(cx[i], cy + g.R + 48, d.charge && t < sc.tBond && n === 2 ? `${d0.radius_pm} → ${now}` : now, { size: 14, anchor: 'middle', color: C.pencil });
+                }
+            });
+            // the electron in flight: from exactly where it was in the giver to exactly the empty place in the taker
+            const fly = sc.transfers.find(tr => tr.t0 <= t && t < tr.t1);
+            if (fly) {
+                const gd = geometry(fly.donor_before, R(fly.donor_before)), gr = geometry(fly.recip_before, R(fly.recip_before));
+                const [x0, y0] = electronXY(fly.donor_before, gd, cx[fly.from], cy, fly.electron_before, turn(fly.t0)(fly.electron_before.n));
+                const after = sc.states[fly.to].find(z => z.t === fly.t1).atom;
+                const [x1, y1] = electronXY(after, gr, cx[fly.to], cy, fly.electron_after, turn(fly.t1)(fly.electron_after.n));
+                const u = ease((t - fly.t0) / FLY), lift = 60 + Math.abs(x1 - x0) * 0.25;
+                const qx = (x0 + x1) / 2, qy = Math.min(y0, y1) - lift;
+                const bx = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * qx + u * u * x1, by = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * qy + u * u * y1;
+                s += `<path d="M${num(x0, 1)},${num(y0, 1)} Q${num(qx, 1)},${num(qy, 1)} ${num(x1, 1)},${num(y1, 1)}" style="fill:none;stroke:${C.val}" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.7"/>`;
+                const col = ORB[fly.electron_before.l];
+                s += `<g data-figpart="${id}:electron">${circle(bx, by, 7.5, col, C.ink, 2)}${tx(bx + 11, by - 10, `e⁻ from ${fly.from_subshell}`, { size: 16, color: C.ink, weight: 700 })}</g>`;
+                const giver = derive(sc.states[fly.from].find(z => z.t === fly.t0).atom), before = derive(fly.donor_before);
+                headline = `a ${fly.from_subshell} electron leaves ${pl.metal}'s ${shellName(fly.electron_before.n)}`;
+                subline = giver.outer_shell < before.outer_shell
+                    ? `that shell is now empty, so ${pl.metal}'s outermost shell becomes ${shellName(giver.outer_shell)}: it is ${giver.species}, and smaller`
+                    : `${pl.metal} is now ${giver.species}; its outermost shell is still ${shellName(giver.outer_shell)}`;
+                subline2 = `it will land in ${pl.nonmetal}'s ${fly.to_subshell}, the dotted empty place in its ${shellName(fly.electron_after.n)}`;
+            } else {
+                const last = sc.transfers.filter(tr => tr.t1 <= t).pop();
+                if (last && t < sc.tPull) {
+                    const got = derive(sc.states[last.to].find(z => z.t === last.t1).atom), was = derive(last.recip_before);
+                    headline = `${pl.nonmetal} takes it into its ${last.to_subshell} (${shellName(last.electron_after.n)}): now ${got.species}`;
+                    subline = `same outermost shell, but now ${got.electrons} electrons on ${got.protons} protons: they push each other out, so it grows`;
+                    if (n === 2) {
+                        const dm = derive(sc.final[0]), dm0 = derive(sc.atoms[0]);
+                        subline2 = `${dm0.species}: ${dm0.radius_pm} → ${dm.radius_pm} pm (lost its ${SHELL[dm0.outer_shell - 1]} shell)   ${was.species}: ${was.radius_pm} → ${got.radius_pm} pm`;
+                    }
+                }
+            }
+            if (t >= sc.tPull) {
+                // Coulomb's law: the pull grows as q₊·q₋ / d²; drawn as arrows on both ions, pointing at each other
+                const qq = Math.abs(pl.give * pl.take), contact = (pl.r_cation.pm + pl.r_anion.pm) * k;
+                for (let i = 0; i < n - 1; i++) {
+                    const d = cx[i + 1] - cx[i], len = clamp(34 * qq * (contact / d) ** 2, 22, 90);
+                    if (t < sc.tBond) {
+                        const ea = cx[i] + geoms[i].g.R, eb = cx[i + 1] - geoms[i + 1].g.R, y = cy - Math.min(geoms[i].g.R, geoms[i + 1].g.R) - 16;
+                        s += arrowLine(ea - len, y, ea, y, C.green, 3.2) + arrowLine(eb + len, y, eb, y, C.green, 3.2)
+                            + tx((ea + eb) / 2, y - 10, 'pull', { size: 14, anchor: 'middle', color: C.green, weight: 700 });
+                    } else {
+                        s += bondDrawing(id, cx[i], cx[i + 1], cy, geoms[i].g.R, geoms[i + 1].g.R, i === 0 ? pl : null, ease((t - sc.tBond) / 0.8), p.values !== false);
+                    }
+                }
+                if (t < sc.tBond) {
+                    headline = `opposite charges attract: ${pl.cation} and ${pl.anion} pull together`;
+                    subline = 'the arrows grow as they get closer: the pull goes as charge × charge ÷ distance²';
+                } else {
+                    headline = `ionic bond: ${pl.formula_text}, held by the attraction of + and −`;
+                    subline = 'no electron is shared; they stop where the pull of the charges equals the push of their full shells';
+                }
+            }            s += tx(16, 28, headline, { size: 19, weight: 700 });
+            if (subline) s += tx(16, 50, subline, { size: 14, color: C.pencil });
+            if (subline2) s += tx(16, 68, subline2, { size: 14, color: C.pencil });
+            s += orbitalLegend(16, H - 30, [0, 1]);
+            s += tx(W - 12, H - 8, 'Bohr shells; sizes to one scale (atom: covalent/metallic radius, ion: ionic radius, as NCERT compares them)', { size: 12, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${pl.metal} and ${pl.nonmetal} form ${pl.formula}`);
+        }
+    });
+
+    /* ================================================================ tool: bond_energy
+       Why two ions stop at the bond length. A model with two parts, both labelled:
+         attraction  Coulomb's law, E = −k·|q₊q₋| / r, with k·N_A = 138 935 kJ mol⁻¹ pm
+         repulsion   the full shells resist overlapping, E = B / rⁿ (Born); n from the noble gas each ion matches
+                     (Pauling: He 5, Ne 7, Ar 9, Kr 10, Xe 12; the pair uses the average)
+       B is fixed so that the total is lowest at r₀ = r₊ + r₋ (the ionic radii in the data): the model is built
+       to stop where the data say the ions touch, and shows why there, and how deep the dip is. */
+    const KC = 138935.5;
+    const BORN = { He: 5, Ne: 7, Ar: 9, Kr: 10, Xe: 12 };
+    function bondEnergy(p) {
+        need();
+        const pl = planTransfer(p.metal, p.nonmetal);
+        const qq = pl.give * pl.take, r0 = pl.r_cation.pm + pl.r_anion.pm;
+        const nB = (BORN[pl.cation_like] + BORN[pl.anion_like]) / 2;
+        const B = KC * qq * r0 ** (nB - 1) / nB;
+        const att = r => -KC * qq / r, rep = r => B / r ** nB, tot = r => att(r) + rep(r);
+        const r = p.r || r0;
+        const force = -(KC * qq / r ** 2 - nB * B / r ** (nB + 1));      // −dE/dr: + pushes apart, − pulls together
+        return {
+            plan: pl, r0, born_n: nB, r, attraction: att(r), repulsion: rep(r), total: tot(r), well: tot(r0),
+            atoms_level: pl.energy ? -pl.energy.ion_pair_cost : null, att, rep, tot,
+            force: Math.abs(r - r0) < 2 ? 'balanced' : force > 0 ? 'push apart' : 'pull together',
+            model: 'Coulomb attraction + Born repulsion; r₀ from ionic radii (crystal values), Born exponents from Pauling'
+        };
+    }
+    F.register('bond_energy', {
+        title: 'Why ions stop at the bond length: energy against distance',
+        use_when: 'An ionic pair (NaCl, KF, MgO …): attraction (Coulomb), repulsion of the full shells, and their sum, '
+            + 'lowest at the bond length r₊ + r₋. Slide the distance and watch the ions and the energy.',
+        subjects: ['Chemistry'],
+        params: {
+            metal: { type: 'string', required: true, desc: 'metal symbol' },
+            nonmetal: { type: 'string', required: true, desc: 'non-metal symbol' },
+            r: { type: 'number', min: 150, max: 900, desc: 'distance between the nuclei, pm (default: the bond length)' },
+            values: { type: 'boolean', desc: 'false hides the numbers' }
+        },
+        parts: 'cation, anion, total, attraction, repulsion, minimum',
+        example: { metal: 'Na', nonmetal: 'Cl', r: 450 },
+        validate(p) {
+            const errs = F.validate('electron_transfer', { metal: p.metal, nonmetal: p.nonmetal });
+            if (errs.length) return errs;
+            const pl = planTransfer(p.metal, p.nonmetal);
+            if (pl.n_metal !== 1 || pl.n_nonmetal !== 1) return [`the curve is for one pair of ions; ${pl.formula} is not 1:1`];
+            if (!BORN[pl.cation_like] || !BORN[pl.anion_like]) return ['no Born exponent for these ions'];
+            return checkParams(this.params, p);
+        },
+        controls(p) {
+            const r0 = bondEnergy(p).r0;
+            return [{ param: 'r', label: 'distance', min: Math.round(r0 * 0.78), max: Math.round(r0 * 3), step: 2, unit: 'pm' }];
+        },
+        compute(p) { const f = bondEnergy(p); ['att', 'rep', 'tot', 'plan'].forEach(k => delete f[k]); return f; },
+        readout(p) {
+            const f = bondEnergy(p), e = v => `${v > 0 ? '+' : ''}${minus(fmtInt(v))} kJ/mol`;
+            return [['distance', `${fmtInt(f.r)} pm (bond length ${fmtInt(f.r0)} pm)`], ['attraction', e(f.attraction)],
+                ['repulsion', e(f.repulsion)], ['total', e(f.total), f.force === 'balanced' ? 'good' : null],
+                ['the ions', f.force === 'balanced' ? 'stay: pull and push balance' : f.force === 'push apart' ? 'are pushed apart: shells overlap' : 'are pulled together', f.force === 'push apart' ? 'warn' : null]];
+        },
+        render(p, id, label) {
+            const f = bondEnergy(p), pl = f.plan;
+            const W = 600, H = 530;
+            // the two ions at this distance, drawn by the engine, on one scale
+            const k = 0.34, ycat = 132, cat = makeAtom(pl.metal, { charge: pl.give }), an = makeAtom(pl.nonmetal, { charge: -pl.take });
+            const rc = pl.r_cation.pm * k, ra = pl.r_anion.pm * k, xm = W / 2, xc = xm - f.r * k / 2, xa = xm + f.r * k / 2;
+            let s = drawAtom(id, cat, geometry(cat, rc), xc, ycat, {}) + drawAtom(id, an, geometry(an, ra), xa, ycat, {});
+            s += ionLabel(xc - rc - 22, ycat + 8, pl.metal, pl.give, 22) + ionLabel(xa + ra + 24, ycat + 8, pl.nonmetal, -pl.take, 22);
+            if (f.force === 'push apart') s += tx(xm, ycat + Math.max(rc, ra) + 20, 'shells overlap: pushed apart', { size: 14, anchor: 'middle', color: C.plus, weight: 700 });
+            // the energy graph
+            const x0 = 70, x1 = W - 20, y0 = 250, y1 = H - 64, rMin = f.r0 * 0.78, rMax = f.r0 * 3;
+            const eMin = f.well * 1.25, eMax = -f.well * 0.9;
+            const X = r => x0 + (r - rMin) / (rMax - rMin) * (x1 - x0), Y = e => y0 + (eMax - clamp(e, eMin, eMax)) / (eMax - eMin) * (y1 - y0);
+            s += line(x0, y0, x0, y1, C.ink, 1.4) + line(x0, Y(0), x1, Y(0), C.ink, 1.2);
+            s += tx(x0 - 6, Y(0) + 4, '0', { size: 13, anchor: 'end', color: C.pencil }) + tx(x1, Y(0) - 6, 'ions far apart', { size: 13, anchor: 'end', color: C.pencil });
+            s += tx(x0 + 6, y0 + 12, 'energy, kJ/mol', { size: 13, color: C.pencil }) + tx(x1, y1 + 22, 'distance between the nuclei, pm →', { size: 13, anchor: 'end', color: C.pencil });
+            const path = (fn, n = 140) => { let d = ''; for (let i = 0; i <= n; i++) { const r = rMin + (rMax - rMin) * i / n; d += `${i ? 'L' : 'M'}${num(X(r), 1)},${num(Y(fn(r)), 1)}`; } return d; };
+            s += `<path data-figpart="${id}:attraction" d="${path(f.att)}" style="fill:none;stroke:${C.minusC}" stroke-width="2" stroke-dasharray="6 4"/>`;
+            s += `<path data-figpart="${id}:repulsion" d="${path(f.rep)}" style="fill:none;stroke:${C.plus}" stroke-width="2" stroke-dasharray="6 4"/>`;
+            s += `<path data-figpart="${id}:total" d="${path(f.tot)}" style="fill:none;stroke:${C.ink}" stroke-width="3"/>`;
+            s += tx(X(rMax * 0.92), Y(f.att(rMax * 0.92)) + 18, 'attraction (+ and −)', { size: 13.5, anchor: 'end', color: C.minusC, weight: 700 });
+            s += tx(X(f.r0 * 0.83) + 8, Y(f.rep(f.r0 * 0.83)) + 4, 'repulsion (full shells)', { size: 13.5, color: C.plus, weight: 700 });
+            s += tx(X(f.r0 * 1.6), Y(f.tot(f.r0 * 1.6)) + 22, 'total', { size: 15, color: C.ink, weight: 700 });
+            // the bottom of the dip: the bond length
+            s += `<g data-figpart="${id}:minimum">${line(X(f.r0), Y(f.well), X(f.r0), Y(0), C.green, 1.5, '4 4')}${circle(X(f.r0), Y(f.well), 6, C.green, C.ink, 1.2)}`
+                + tx(X(f.r0) + 10, Y(f.well) + 22, `lowest energy at ${fmtInt(f.r0)} pm = the bond length`, { size: 14, color: C.green, weight: 700 })
+                + (p.values !== false ? tx(X(f.r0) + 10, Y(f.well) + 40, `${minus(fmtInt(f.well))} kJ/mol below the free ions (model)`, { size: 13, color: C.green }) : '') + '</g>';
+            if (f.atoms_level != null) {
+                s += line(x0, Y(f.atoms_level), x1, Y(f.atoms_level), C.pencil, 1.2, '2 4')
+                    + tx(x1, Y(f.atoms_level) - 6, `${pl.metal} + ${pl.nonmetal} atoms (${minus(fmtInt(f.atoms_level))}: making the ions costs ${fmtInt(-f.atoms_level)})`, { size: 12.5, anchor: 'end', color: C.pencil });
+            }
+            // where the slider is
+            s += line(X(f.r), y0, X(f.r), y1, C.pencil, 1, '2 3') + circle(X(f.r), Y(f.total), 6.5, C.paper, C.ink, 2.4);
+            s += tx(16, 26, `${pl.cation} and ${pl.anion}: why they stop at ${fmtInt(f.r0)} pm`, { size: 19, weight: 700 });
+            s += tx(W - 12, H - 6, `model: Coulomb attraction + Born repulsion (n = ${f.born_n}, Pauling); r₀ = ${pl.r_cation.pm} + ${pl.r_anion.pm} pm from the data`, { size: 12, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${pl.formula}: energy against distance`);
+        }
+    });
+
+    const arrowLine = (x1, y1, x2, y2, c, w = 2.4) => {
+        const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
+        return line(x1, y1, x2, y2, c, w)
+            + `<path d="M${num(x2 - h * Math.cos(a - 0.45), 1)},${num(y2 - h * Math.sin(a - 0.45), 1)} L${num(x2, 1)},${num(y2, 1)} L${num(x2 - h * Math.cos(a + 0.45), 1)},${num(y2 - h * Math.sin(a + 0.45), 1)}" style="fill:none;stroke:${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    };
+    /* The bond between a cation (left) and an anion (right) that touch: field lines from + to − (the attraction
+       itself), the pull and the push balanced at the contact, and the bond length from the two ionic radii. */
+    function bondDrawing(id, xa, xb, cy, ra, rb, pl, u, values) {
+        let s = `<g data-figpart="${id}:bond" opacity="${num(u, 2)}">`;
+        // field lines leave the + ion and end on the − ion: the attraction itself, drawn over and under the pair
+        [-1, 1].forEach(side => [22, 46, 70].forEach((deg, i) => {
+            const a = deg * Math.PI / 180, b = Math.PI - a * 0.8;
+            const x0 = xa + ra * Math.cos(a), y0 = cy + side * ra * Math.sin(a);
+            const x1 = xb + rb * Math.cos(b), y1 = cy + side * rb * Math.sin(b);
+            const qx = (x0 + x1) / 2, qy = cy + side * (Math.max(ra, rb) * 0.55 + 20 + 22 * i);
+            const mx = 0.25 * x0 + 0.5 * qx + 0.25 * x1, my = 0.25 * y0 + 0.5 * qy + 0.25 * y1;
+            const tdx = x1 - x0, tdy = (y1 - y0) * 0.5, tl = Math.hypot(tdx, tdy) || 1, ux = tdx / tl, uy = tdy / tl;
+            s += `<path d="M${num(x0, 1)},${num(y0, 1)} Q${num(qx, 1)},${num(qy, 1)} ${num(x1, 1)},${num(y1, 1)}" style="fill:none;stroke:${C.green}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+            s += `<path d="M${num(mx - 7 * ux - 4 * uy, 1)},${num(my - 7 * uy + 4 * ux, 1)} L${num(mx, 1)},${num(my, 1)} L${num(mx - 7 * ux + 4 * uy, 1)},${num(my - 7 * uy - 4 * ux, 1)}" style="fill:none;stroke:${C.green}" stroke-width="2"/>`;
+        }));
+        if (pl) {
+            s += tx((xa + xb) / 2, cy - Math.max(ra, rb) * 0.55 - 74, 'attraction of + and − (field lines from + to −)', { size: 14.5, anchor: 'middle', color: C.green, weight: 700 });
+            if (values) {
+                const yd = cy + Math.max(ra, rb) + 66;
+                s += line(xa, yd, xb, yd, C.ink, 1.3) + line(xa, yd - 6, xa, yd + 6, C.ink, 1.3) + line(xb, yd - 6, xb, yd + 6, C.ink, 1.3);
+                s += tx((xa + xb) / 2, yd - 7, `bond length ${pl.r_cation.pm} + ${pl.r_anion.pm} = ${fmtInt(pl.r_cation.pm + pl.r_anion.pm)} pm`, { size: 14, anchor: 'middle' });
+            }
+        }
+        return s + '</g>';
+    }
+    /* The pair steps back into a slice of its crystal: in rock salt the ions alternate along every row and column, so
+       each ion touches four of the other kind in this slice, plus one above and one below it. */
+    function renderCrystal(id, sc, t, zoom, k, cx, cy, W, H, label, p) {
+        const pl = sc.plan, coord = sc.crystal.coordination.value;
+        const a = (pl.r_cation.pm + pl.r_anion.pm) * k;                 // centre to centre, touching
+        const zf = Math.min(0.5, (W - 40) / (6 * a + 2 * pl.r_anion.pm * k)), z = lerp(1, zf, zoom);
+        const mid = (cx[0] + cx[1]) / 2, ox = lerp(mid, W / 2, zoom), oy = cy + 10 * zoom;
+        const cat = sc.final[0], an = sc.final[1], rot = turn(t);
+        let s = '';
+        for (let j = -1; j <= 1; j++) for (let i = -3; i <= 4; i++) {
+            const isCat = ((i + j) % 2 + 2) % 2 === 0, atom = isCat ? cat : an;
+            const r = (isCat ? pl.r_cation.pm : pl.r_anion.pm) * k * z;
+            const x = ox + (i - 0.5) * a * z, y = oy + j * a * z;
+            if (x + r < 0 || x - r > W) continue;
+            const pair = j === 0 && (i === 0 || i === 1);
+            if (pair) {
+                s += `<g data-figpart="${id}:atom-${i}">${drawAtom(id, atom, geometry(atom, r), x, y, { rot })}</g>` + circle(x, y, r + 3, 'none', C.green, 2.6);
+            } else {
+                s += `<g opacity="${num(zoom, 2)}">${circle(x, y, r, isCat ? C.plusFill : C.minusFill, isCat ? C.plus : C.minusC, 1.6)}`
+                    + tx(x, y + 6, isCat ? pl.cation : pl.anion, { size: clamp(r * 0.62, 12, 22), anchor: 'middle', weight: 700, color: isCat ? C.plus : C.minusC }) + '</g>';
+            }
+        }
+        s += tx(16, 28, `solid ${pl.formula_text}: every ${pl.cation} is held by ${coord} ${pl.anion}`, { size: 19, weight: 700 });
+        s += tx(16, 50, `${coord - 2} around it in this slice, one above and one below; the bond pulls every way, not along one line`, { size: 14, color: C.pencil, opacity: zoom });
+        s += tx(W - 12, H - 8, `${sc.crystal.structure.value} structure (NCERT Class 11 §4.2); ringed: the pair we followed`, { size: 12.5, anchor: 'end', color: C.pencil });
+        return svgWrap(id, W, H, s, label || `${pl.formula} crystal`);
+    }
+
+    /* ================================================================ tool: electron_sharing (covalent bonds)
+       Atoms whose electronegativities are close (ΔEN below about 1.7) share instead of hand over. The engine decides:
+         how many bonds   each atom pairs up until it matches a noble gas: 8 electrons (H: 2), counting shared ones
+         which electrons  each atom's own unpaired electrons, one from each side, pair up between the nuclei
+                          (opposite spins); if an atom has fewer unpaired electrons than bonds it needs (C, Si) one
+                          s electron is first promoted into the empty p orbital (NCERT Class 11 §4.6)
+         where the pair sits  nearer the more electronegative atom (δ+ / δ−) when ΔEN ≥ 0.4
+       The picture is flat: partners sit where the central atom's unpaired electrons are; the real 3-D shape (H₂O bent,
+       CH₄ tetrahedral) is the shape lab's job, and the figure says so. */
+    const covR = e => (e.atomic_radius && /^k1/.test(e.atomic_radius.source) ? e.atomic_radius : e.covalent_radius || e.atomic_radius);
+    const valenceOf = e => V(e, 'valence_electrons');
+    const needOf = e => (e.z === 1 ? 2 : 8) - valenceOf(e);
+    function unpairedOuter(atom) {
+        const nMax = Math.max(...atom.electrons.map(x => x.n)), cnt = {};
+        atom.electrons.filter(x => x.n === nMax).forEach(x => { const k = `${x.l}.${x.m}`; cnt[k] = (cnt[k] || 0) + 1; });
+        return atom.electrons.filter(x => x.n === nMax && cnt[`${x.l}.${x.m}`] === 1).sort((a, b) => (a.l - b.l) || (a.m - b.m));
+    }
+    // excite one paired s electron into an empty p orbital of the same shell (2s² 2p² → 2s¹ 2p³)
+    function promote(atom) {
+        const nMax = Math.max(...atom.electrons.map(x => x.n));
+        const sDown = atom.electrons.find(x => x.n === nMax && x.l === 0 && x.s < 0);
+        const pm = [0, 1, 2].find(m => !atom.electrons.some(x => x.n === nMax && x.l === 1 && x.m === m));
+        if (!sDown || pm == null) return null;
+        const moved = Object.assign({}, sDown, { l: 1, m: pm, s: 1 });
+        return { atom: Object.assign({}, atom, { electrons: atom.electrons.map(x => (x === sDown ? moved : x)), excited: true }), from: sDown, to: moved };
+    }
+    function planShare(a, b) {
+        need();
+        const A = BY[a], B = BY[b];
+        const out = { a, b };
+        const ea = V(A, 'electronegativity'), eb = V(B, 'electronegativity');
+        out.delta_en = ea != null && eb != null ? Math.round(Math.abs(ea - eb) * 100) / 100 : null;
+        const na = needOf(A), nb = needOf(B);
+        let central, partner, nPartners, order;
+        if (a === b) { central = a; partner = b; nPartners = 1; order = na; }
+        else if (na === 1 && nb === 1) { central = ea <= eb ? a : b; partner = central === a ? b : a; nPartners = 1; order = 1; }
+        else if (na === 1 || nb === 1) { central = na === 1 ? b : a; partner = central === a ? b : a; nPartners = needOf(BY[central]); order = 1; }
+        else return Object.assign(out, { unsupported: `${a} and ${b} both need more than one electron (like CO₂): multiple bonds to several partners come later` });
+        const C0 = BY[central], P0 = BY[partner];
+        const hFirst = partner === 'H' && [16, 17].includes(V(C0, 'group'));
+        const formula = a === b ? `${a}2` : hFirst ? `H${nPartners > 1 ? nPartners : ''}${central}` : `${central}${partner}${nPartners > 1 ? nPartners : ''}`;
+        const cAtom = makeAtom(central), needPromote = unpairedOuter(cAtom).length < (a === b ? order : nPartners);
+        Object.assign(out, {
+            central, partner, partners: nPartners, bond_order: order, formula, formula_text: subs(formula),
+            kind: out.delta_en == null ? 'covalent' : out.delta_en >= 1.7 ? 'ionic' : out.delta_en >= 0.4 ? 'polar covalent' : 'non-polar covalent',
+            promotion: needPromote, more_en: ea === eb ? null : (ea > eb ? a : b),
+            r_central: covR(C0), r_partner: covR(P0)
+        });
+        out.bond_length = order === 1 && out.r_central && out.r_partner ? out.r_central.value + out.r_partner.value : null;
+        if (formula === 'O2') out.note = 'the Lewis picture pairs every electron, but O₂ is attracted by a magnet (two unpaired electrons): molecular orbital theory explains it (NCERT Class 11 §4.7)';
+        return out;
+    }
+    const S_SHOW = 0.8, S_PROMO = 1.2, S_APPROACH = 1.3, S_PAIR = 1.0, S_GAP = 0.25, S_HOLD = 2.4;
+    // the whole story as data: atoms, where they end up, which electrons pair, and when
+    function shareScene(p) {
+        const pl = planShare(p.a, p.b);
+        let central = makeAtom(pl.central, { key: `${pl.central}c` });
+        let promo = null;
+        if (pl.promotion) { promo = promote(central); central = promo.atom; }
+        const partners = Array.from({ length: pl.partners }, (_, i) => makeAtom(pl.partner, { key: `${pl.partner}${i}` }));
+        const cU = unpairedOuter(central);
+        const angleOf = (atom, x) => { const ls = shellOrbitals(atom, x.n), O = ls.reduce((s, l) => s + 2 * l + 1, 0); let j = 0; for (const l of ls) { if (l === x.l) break; j += 2 * l + 1; } return -Math.PI / 2 + 2 * Math.PI * (j + x.m) / O; };
+        const pairs = [];
+        const tStart = S_SHOW + (promo ? S_PROMO : 0) + S_APPROACH;
+        if (pl.a === pl.b) {                 // X₂: k pairs between the same two atoms
+            const pU = unpairedOuter(partners[0]);
+            for (let i = 0; i < pl.bond_order; i++) pairs.push({ partner: 0, ec: cU[i], ep: pU[i], t0: tStart + i * (S_PAIR + S_GAP) });
+        } else {
+            for (let i = 0; i < pl.partners; i++) pairs.push({ partner: i, ec: cU[i], ep: unpairedOuter(partners[i])[0], t0: tStart + i * (S_PAIR + S_GAP) });
+        }
+        // directions: X₂ and 1:1 along the line; otherwise towards the central atom's unpaired orbitals
+        const dirs = pl.partners === 1 ? [0] : pairs.map(q => angleOf(central, q.ec));
+        const tEnd = (pairs.length ? pairs[pairs.length - 1].t0 + S_PAIR : tStart) + S_HOLD;
+        return { plan: pl, central, partners, promo, pairs, dirs, angleOf, tStart, tEnd };
+    }
+    F.register('electron_sharing', {
+        title: 'Covalent bond: atoms share electron pairs (any two non-metals)',
+        use_when: 'How a covalent bond forms (H₂, Cl₂, O₂, N₂, HCl, H₂O, NH₃, CH₄, PCl₃, CCl₄ …): each atom\'s own unpaired '
+            + 'electrons pair up between the nuclei until every atom matches a noble gas; promotion for C; δ+/δ− for polar '
+            + 'bonds. Play it with "at".',
+        subjects: ['Chemistry'],
+        params: {
+            a: { type: 'string', required: true, desc: 'first element, e.g. "H"' },
+            b: { type: 'string', required: true, desc: 'second element, e.g. "Cl" (same as a for Cl₂, O₂, N₂)' },
+            at: { type: 'number', min: 0, max: 30, desc: 'time in the animation, s' },
+            stage: { type: 'string', enum: ['atoms', 'molecule'], desc: 'still picture without "at" (default molecule)' },
+            values: { type: 'boolean', desc: 'false hides counts and lengths' }
+        },
+        parts: 'central, partner-0 … , pair-0 …',
+        example: { a: 'H', b: 'Cl', stage: 'molecule' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            const A = BY[p.a], B = BY[p.b];
+            if (!A || !B) return [`unknown element "${!A ? p.a : p.b}"`];
+            for (const e of [A, B]) {
+                if (e.z !== 1 && V(e, 'metal_type') === 'metal') return [`${e.symbol} is a metal: metals give electrons away (electron_transfer)`];
+                if (V(e, 'group') === 18) return [`${e.symbol} is a noble gas: it already matches itself`];
+                if (e.z !== 1 && (valenceOf(e) < 4 || !['p'].includes(V(e, 'block')))) return [`${e.symbol} has too few outer electrons for an octet by sharing (octet exceptions come later)`];
+            }
+            const pl = planShare(p.a, p.b);
+            if (pl.unsupported) return [pl.unsupported];
+            if (pl.kind === 'ionic') return [`ΔEN = ${pl.delta_en}: ${p.a} and ${p.b} transfer electrons instead (electron_transfer)`];
+            if (pl.partners > 4 || pl.bond_order > 3) return ['more than four bonds is not drawn'];
+            if (!pl.r_central || !pl.r_partner) return ['no covalent radius in the data'];
+            return errs;
+        },
+        animate: { param: 'at', end: p => { try { return shareScene(p).tEnd; } catch (e) { return 0; } }, label: 't' },
+        compute(p) {
+            const sc = shareScene(p), pl = Object.assign({}, sc.plan);
+            pl.r_central = pl.r_central.value; pl.r_partner = pl.r_partner.value;
+            const cUsed = sc.pairs.length;
+            return Object.assign(pl, {
+                pairs: sc.pairs.map(q => ({ central_electron: subKey(q.ec.n, q.ec.l), partner_electron: subKey(q.ep.n, q.ep.l) })),
+                lone_pairs_central: (derive(sc.central).outer_electrons - cUsed) / 2,
+                lone_pairs_partner: (derive(sc.partners[0]).outer_electrons - (pl.a === pl.b ? cUsed : 1)) / 2,
+                promoted: sc.promo ? `${subKey(sc.promo.from.n, sc.promo.from.l)} → ${subKey(sc.promo.to.n, sc.promo.to.l)}` : null
+            });
+        },
+        readout(p) {
+            const sc = shareScene(p), pl = sc.plan, t = p.at == null ? sc.tEnd : p.at;
+            const formed = sc.pairs.filter(q => q.t0 + S_PAIR <= t).length;
+            const rows = [['ΔEN', `${pl.delta_en}: ${pl.kind}`, pl.kind === 'non-polar covalent' ? 'good' : null],
+                ['shared pairs', `${formed} of ${sc.pairs.length}${pl.bond_order > 1 ? ` (${['', 'single', 'double', 'triple'][pl.bond_order]} bond)` : ''}`]];
+            if (formed === sc.pairs.length) rows.push(['molecule', pl.formula_text, 'good']);
+            if (pl.bond_length && formed) rows.push(['bond length', `≈ ${pl.r_central.value} + ${pl.r_partner.value} = ${pl.bond_length} pm (covalent radii)`]);
+            if (pl.note && formed === sc.pairs.length) rows.push(['beyond', pl.note, 'warn']);
+            return rows;
+        },
+        render(p, id, label) {
+            const sc = shareScene(p), pl = sc.plan, cE = BY[pl.central], pE = BY[pl.partner];
+            const t = p.at == null ? ((p.stage || 'molecule') === 'atoms' ? 0 : sc.tEnd) : clamp(p.at, 0, sc.tEnd);
+            const W = 600, H = 540, cx0 = W / 2, cy0 = 300;
+            const doneAll = sc.pairs.every(q => t >= q.t0 + S_PAIR), polar = doneAll && pl.delta_en >= 0.4;
+            const deltaOf = sym => (!polar ? '' : sym === pl.more_en ? 'δ−' : 'δ+');
+            const atomLabel = (x, y, sym) => tx(x, y, sym, { size: 22, anchor: 'middle', weight: 700 })
+                + (deltaOf(sym) ? tx(x + 16, y - 12, deltaOf(sym), { size: 16, weight: 700, color: deltaOf(sym) === 'δ−' ? C.minusC : C.plus }) : '');
+            const rc = pl.r_central.value, rp = pl.r_partner.value, d = rc + rp, GROW = 1.32;     // shells drawn a little wider so they overlap where shared
+            const span = pl.partners === 1 ? (d + GROW * (rc + rp)) : 2 * (d + GROW * rp);
+            const k = Math.min(1.5, (W - 60) / span, (H - 170) / (pl.partners === 1 ? 2 * GROW * Math.max(rc, rp) : 2 * (d + GROW * rp)));
+            const app = ease((t - S_SHOW - (sc.promo ? S_PROMO : 0)) / S_APPROACH), gap = 80;
+            // final positions
+            const sep = d * k + gap * (1 - app);
+            const cPos = pl.partners === 1 ? [cx0 - sep / 2, cy0] : [cx0, cy0];
+            const pPos = sc.dirs.map(a => {
+                const ux = Math.cos(a), uy = Math.sin(a), dd = d * k + gap * (1 - app);
+                return pl.partners === 1 ? [cPos[0] + dd, cy0] : [cPos[0] + ux * dd, cPos[1] + uy * dd];
+            });
+            const toward = (from, to) => Math.atan2(to[1] - from[1], to[0] - from[0]);
+            const shared = new Set(), skip = new Set();
+            sc.pairs.forEach(q => { if (t >= q.t0) { skip.add(q.ec.uid); skip.add(q.ep.uid); } });
+            let s = '';
+            // the central atom (promotion animates its moving electron)
+            const cAtom = sc.central, gC = geometry(cAtom, rc * k * GROW);
+            const cRot = pl.partners === 1 ? (() => { const a0 = sc.angleOf(cAtom, sc.pairs[0].ec); return () => -a0; })() : () => 0;
+            const promoing = sc.promo && t >= S_SHOW && t < S_SHOW + S_PROMO;
+            const beforePromo = sc.promo && t < S_SHOW;
+            const showC = beforePromo ? makeAtom(pl.central, { key: `${pl.central}c` }) : cAtom;
+            if (promoing) skip.add(sc.promo.to.uid);
+            s += `<g data-figpart="${id}:central">${drawAtom(id, showC, gC, cPos[0], cPos[1], { rot: cRot, skip, holes: t < sc.tStart && !promoing })}</g>`;
+            if (promoing) {
+                const u = ease((t - S_SHOW) / S_PROMO), gc0 = geometry(makeAtom(pl.central), rc * k * GROW);
+                const [x0, y0] = electronXY(makeAtom(pl.central, { key: `${pl.central}c` }), gc0, cPos[0], cPos[1], sc.promo.from, cRot(sc.promo.from.n));
+                const [x1, y1] = electronXY(cAtom, gC, cPos[0], cPos[1], sc.promo.to, cRot(sc.promo.to.n));
+                s += circle(lerp(x0, x1, u), lerp(y0, y1, u) - Math.sin(Math.PI * u) * 22, dotSize(gC.rings[2] || 20, [0, 1]) * 1.4, ORB[u < 0.5 ? 0 : 1], C.ink, 2);
+            }
+            // partners, turned so their unpaired electron faces the central atom
+            sc.partners.forEach((pa, i) => {
+                const q = sc.pairs.find(z => z.partner === i), a0 = sc.angleOf(pa, q.ep), face = toward(pPos[i], cPos);
+                const g = geometry(pa, rp * k * GROW);
+                s += `<g data-figpart="${id}:partner-${i}">${drawAtom(id, pa, g, pPos[i][0], pPos[i][1], { rot: () => face - a0, skip, holes: t < sc.tStart })}</g>`;
+                s += atomLabel(pPos[i][0] + Math.cos(face + Math.PI) * (g.R + 20), pPos[i][1] + Math.sin(face + Math.PI) * (g.R + 20) + 7, pl.partner);
+            });
+            // the central label sits where no partner is: on the diagonal between two bond directions
+            s += pl.partners === 1 ? atomLabel(cPos[0] - gC.R - 20, cPos[1] + 7, pl.central)
+                : atomLabel(cPos[0] - gC.R * 0.78 - 14, cPos[1] - gC.R * 0.78 - 8, pl.central);
+            // the shared pairs: each electron travels from its own slot to the place between the nuclei
+            const enC = V(cE, 'electronegativity'), enP = V(pE, 'electronegativity');
+            sc.pairs.forEach((q, i) => {
+                if (t < q.t0) return;
+                const u = ease((t - q.t0) / S_PAIR), P = pPos[q.partner];
+                const pa = sc.partners[q.partner], a0 = sc.angleOf(pa, q.ep), face = toward(P, cPos);
+                const [xc, yc] = electronXY(cAtom, gC, cPos[0], cPos[1], q.ec, cRot(q.ec.n));
+                const [xp, yp] = electronXY(pa, geometry(pa, rp * k * GROW), P[0], P[1], q.ep, face - a0);
+                // where the pair sits: at the touching point of the two covalent radii, moved toward the more electronegative atom
+                let f = rc / d;
+                if (pl.delta_en >= 0.4 && enC !== enP) f += (enP > enC ? 1 : -1) * Math.min(0.22, 0.11 * pl.delta_en);
+                const mx = lerp(cPos[0], P[0], f), my = lerp(cPos[1], P[1], f);
+                const ang = toward(cPos, P), nx = -Math.sin(ang), ny = Math.cos(ang);
+                // one pair: its two electrons side by side across the bond; several pairs (double, triple bond): each
+                // pair lies along the bond and the pairs stack across it
+                const multi = pl.a === pl.b && sc.pairs.length > 1, stack = multi ? (i - (sc.pairs.length - 1) / 2) * 14 : 0;
+                const ax = multi ? Math.cos(ang) : nx, ay = multi ? Math.sin(ang) : ny;
+                const tx1 = mx + nx * stack - ax * 5.5, ty1 = my + ny * stack - ay * 5.5, tx2 = mx + nx * stack + ax * 5.5, ty2 = my + ny * stack + ay * 5.5;
+                const dot = 5.2;
+                s += `<g data-figpart="${id}:pair-${i}">${circle(lerp(xc, tx1, u), lerp(yc, ty1, u), dot, ORB[q.ec.l], C.ink, 1.6)}${circle(lerp(xp, tx2, u), lerp(yp, ty2, u), dot, ORB[q.ep.l], C.ink, 1.6)}</g>`;
+                if (u >= 1 && i === 0) s += tx(mx + nx * (40 + (pl.a === pl.b ? 14 * (sc.pairs.length - 1) : 0)), my + ny * (40 + (pl.a === pl.b ? 14 * (sc.pairs.length - 1) : 0)) + 4, sc.pairs.length > 1 && pl.a === pl.b ? `${sc.pairs.length} shared pairs` : 'shared pair', { size: 13, anchor: 'middle', color: C.green, weight: 700 });
+            });
+            // polarity
+            const done = sc.pairs.every(q => t >= q.t0 + S_PAIR);
+
+            // headline: what is happening now
+            let head = `${pl.a === pl.b ? `two ${pl.a} atoms` : `${pl.central} and ${pl.partners > 1 ? `${pl.partners} ${pl.partner} atoms` : pl.partner}`}: unpaired electrons, each with a dotted empty place beside it`, sub = '';
+            if (promoing) { head = `promotion: one ${subKey(sc.promo.from.n, sc.promo.from.l)} electron moves up to the empty ${subKey(sc.promo.to.n, sc.promo.to.l)} orbital`; sub = `now ${pl.central} has ${unpairedOuter(cAtom).length} unpaired electrons, one for each bond (NCERT Class 11 §4.6)`; }
+            const now = sc.pairs.filter(q => t >= q.t0).pop();
+            if (now && !done) { head = `one unpaired electron from each atom: they pair up between the nuclei (opposite spins)`; sub = `${pl.central}'s ${subKey(now.ec.n, now.ec.l)} + ${pl.partner}'s ${subKey(now.ep.n, now.ep.l)}: the pair belongs to both atoms`; }
+            if (done) {
+                const own = derive(cAtom).outer_electrons, sh = sc.pairs.length;
+                head = `covalent bond${sc.pairs.length > 1 ? 's' : ''}: ${pl.formula_text}${pl.bond_order > 1 ? ` (${['', '', 'double', 'triple'][pl.bond_order]} bond)` : ''}`;
+                const target = cE.z === 1 ? 2 : 8;
+                sub = `${pl.central}: ${own} of its own + ${sh} from partners = ${own + sh} (like ${nobleLike(occupancy(makeAtom(pl.central, { charge: -sh })))}), ` +
+                    (pl.a === pl.b ? 'the same for the other atom' : `each ${pl.partner}: ${derive(sc.partners[0]).outer_electrons} + 1 = ${derive(sc.partners[0]).outer_electrons + 1} (like ${nobleLike(occupancy(makeAtom(pl.partner, { charge: -1 })))})`);
+                if (own + sh !== target) sub += ' (check!)';
+            }
+            s += tx(16, 28, head, { size: 17, weight: 700 }) + (sub ? tx(16, 50, sub, { size: 14, color: C.pencil }) : '');
+            if (done && pl.partners > 1) s += tx(16, 70, 'drawn flat, where the unpaired electrons sit; the real shape comes from the shape lab', { size: 13, color: C.pencil });
+            if (done && pl.delta_en >= 0.4) s += tx(16, pl.partners > 1 ? 88 : 70, `the pair sits nearer ${pl.more_en} (higher electronegativity, ΔEN = ${pl.delta_en}): ${pl.more_en} end δ−`, { size: 13, color: C.pencil });
+            s += orbitalLegend(16, H - 30, [...cAtom.electrons, ...sc.partners[0].electrons].map(x => x.l));
+            s += tx(W - 12, H - 8, 'Bohr shells drawn overlapping where electrons are shared; nuclei apart by the covalent radii', { size: 12, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${pl.formula}: covalent bond`);
+        }
+    });
+
+    /* ---------------------------------------------------------------- facts for text placeholders
+       Element text never contains digits: it says {{ie1}}, and the number (with its unit) comes from here, so text and
+       figures always agree. Each fact carries its source key for the hover. */
+    const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    const word = n => (n >= 0 && n <= 10 ? WORDS[n] : String(n));
+    function colourOf(nm) {
+        return nm < 380 ? 'ultraviolet' : nm < 450 ? 'violet' : nm < 495 ? 'blue' : nm < 570 ? 'green'
+            : nm < 590 ? 'yellow' : nm < 620 ? 'orange' : nm < 750 ? 'red' : 'infrared';
+    }
+    function facts(sym, partnerSym) {
+        need();
+        const e = BY[sym], a = atomFacts({ element: sym }), out = {};
+        const put = (k, text, src, raw) => { out[k] = { text: String(text), source: src || null, value: raw !== undefined ? raw : text }; };
+        const unit = (f, u, fmt = v => v) => (e[f] ? [fmt(e[f].value) + (u ? ` ${u}` : ''), e[f].source, e[f].value] : null);
+        const set = (k, arr) => { if (arr) put(k, arr[0], arr[1], arr[2]); };
+        put('name', V(e, 'name'), e.name.source); put('symbol', e.symbol, null); put('Z', e.z, 'computed');
+        put('group', V(e, 'group'), 'computed'); put('period', V(e, 'period'), 'computed'); put('block', V(e, 'block'), 'computed');
+        put('family', String(V(e, 'family')).toLowerCase(), e.family.source);
+        put('shells', a.shells.join(', '), 'computed', a.shells); put('config', V(e, 'configuration').replace(/(\d)([spdf])(\d+)/g, (m, n, l, k) => n + l + sup(k)), e.configuration.source);
+        put('valence_e', word(V(e, 'valence_electrons')), 'computed', V(e, 'valence_electrons'));
+        put('neutrons', a.neutrons, 'nist-iso'); put('mass_number', a.mass_number, 'nist-iso');
+        set('mass', unit('atomic_mass', 'g/mol'));
+        set('radius', unit('atomic_radius', 'pm'));
+        // the ion it forms: the engine's own answer for s/p elements, else the smallest charge with a radius
+        const ions = e.ionic_radii || {};
+        let mainQ = null;
+        if (['s', 'p'].includes(V(e, 'block')) && V(e, 'group') !== 18) {
+            const lose = toNobleGas(sym, +1), gain = V(e, 'metal_type') === 'metal' ? null : toNobleGas(sym, -1);
+            mainQ = gain && ions[String(-gain)] ? -gain : lose && ions[String(lose)] ? lose : null;
+        }
+        if (mainQ == null) mainQ = Object.keys(ions).map(Number).sort((x, y) => Math.abs(x) - Math.abs(y))[0];
+        if (mainQ != null) {
+            const r = ions[String(mainQ)];
+            put('ion', speciesName(sym, mainQ), 'computed'); put('ion_radius', `${r.value} pm`, r.source, r.value);
+            if (r.alt) put('ion_radius_alt', `${r.alt.value} pm`, r.alt.source, r.alt.value);
+            put('ion_like', nobleLike(occupancy(makeAtom(sym, { charge: mainQ }))) || '—', 'computed');
+        }
+        const ie = ieFacts({ element: sym });
+        set('ie1', unit('ie1', 'kJ/mol', fmtInt));
+        if (ie.ies[1]) put('ie2', `${fmtInt(ie.ies[1])} kJ/mol`, 'nist-ie', ie.ies[1]);
+        if (ie.jump_ratio) put('jump_ratio', String(ie.jump_ratio), 'computed', ie.jump_ratio);
+        set('egh', unit('electron_gain_enthalpy', 'kJ/mol', v => minus(fmtInt(v))));
+        set('en', unit('electronegativity', '', en1));
+        const eo = (V(e, 'electrode_potentials') || []).find(c => new RegExp(`^${sym}\\d*\\+ \\+ \\d*e- -> ${sym}\\(s\\)`).test(c.couple));
+        if (eo) put('e0', `${minus(eo.E.toFixed(2))} V`, eo.source, eo.E);
+        if (e.work_function) {
+            const nm = Math.round(1239.84 / e.work_function.value);
+            set('work_function', unit('work_function', 'eV'));
+            put('threshold_nm', `${nm} nm`, 'computed', nm); put('threshold_colour', colourOf(nm), 'computed');
+        }
+        if (e.melting_point) put('mp', `${Math.round(e.melting_point.value - 273.15)} °C`, e.melting_point.source, e.melting_point.value - 273.15);
+        if (e.boiling_point) put('bp', `${Math.round(e.boiling_point.value - 273.15)} °C`, e.boiling_point.source, e.boiling_point.value - 273.15);
+        if (e.density) {
+            set('density', unit('density', 'g/cm³'));
+            put('floats', e.density.value < 1 ? 'floats on water' : 'sinks in water', 'computed');
+        }
+        put('discovered', V(e, 'discovered'), e.discovered.source);
+        if (a.zeff_outer) { put('zeff', String(a.zeff_outer.Zeff), 'computed', a.zeff_outer.Zeff); put('shielding', String(a.zeff_outer.S), 'computed', a.zeff_outer.S); }
+        if (mainQ > 0) {
+            const fi = atomFacts({ element: sym, charge: mainQ });
+            if (fi.zeff_outer) put('zeff_ion', String(fi.zeff_outer.Zeff), 'computed', fi.zeff_outer.Zeff);
+            if (fi.zeff_outer && a.zeff_outer) put('zeff_factor', word(Math.round(fi.zeff_outer.Zeff / a.zeff_outer.Zeff)), 'computed');
+        }
+        put('core_e', word(e.z - a.outer_electrons), 'computed', e.z - a.outer_electrons);
+        if (a.atom_to_nucleus) {
+            put('nucleus_ratio', fmtInt(Math.round(a.atom_to_nucleus / 500) * 500), 'computed', a.atom_to_nucleus);
+            put('ground_mm', `${num(150000 / a.atom_to_nucleus, 1)} mm`, 'computed', 150000 / a.atom_to_nucleus);
+        }
+        const iso = V(e, 'isotopes') || [];
+        put('stable_isotopes', word(iso.length), 'nist-iso', iso.length);
+        if (iso[0]) put('main_isotope', `${String(V(e, 'name')).toLowerCase()}-${iso[0].A}`, 'nist-iso');
+        if (partnerSym) {
+            const pf = planTransfer(sym, partnerSym), x = BY[partnerSym];
+            put('p_name', V(x, 'name'), x.name.source); put('p_symbol', partnerSym, null);
+            if (pf.anion) { put('p_ion', pf.anion, 'computed'); put('p_like', pf.anion_like, 'computed'); }
+            put('p_en', en1(pf.en_nonmetal), x.electronegativity.source, pf.en_nonmetal);
+            put('delta_en', String(pf.delta_en), 'computed', pf.delta_en); put('bond', pf.bond, 'computed');
+            if (pf.formula) put('formula', pf.formula_text, 'computed');
+            set('p_egh', [minus(fmtInt(V(x, 'electron_gain_enthalpy'))) + ' kJ/mol', x.electron_gain_enthalpy.source, V(x, 'electron_gain_enthalpy')]);
+            if (pf.r_nonmetal) set('p_radius', [`${pf.r_nonmetal.pm} pm`, pf.r_nonmetal.source, pf.r_nonmetal.pm]);
+            if (pf.r_anion) set('p_ion_radius', [`${pf.r_anion.pm} pm`, pf.r_anion.source, pf.r_anion.pm]);
+            if (pf.r_cation && pf.r_anion) put('bond_length', `${fmtInt(pf.r_cation.pm + pf.r_anion.pm)} pm`, 'computed', pf.r_cation.pm + pf.r_anion.pm);
+            const cc = pf.formula && DATA.compounds && DATA.compounds[pf.formula];
+            if (cc && cc.coordination) put('coordination', word(cc.coordination.value), cc.coordination.source, cc.coordination.value);
+            if (pf.energy) {
+                put('pair_cost', `+${fmtInt(pf.energy.ion_pair_cost)} kJ/mol`, 'computed', pf.energy.ion_pair_cost);
+                const c = DATA.compounds && DATA.compounds[pf.formula];
+                if (c && c.lattice_enthalpy) put('lattice', `${fmtInt(c.lattice_enthalpy.value)} kJ/mol`, c.lattice_enthalpy.source, c.lattice_enthalpy.value);
+            }
+        }
+        return out;
+    }
+    // fill {{key}} placeholders; unknown keys stay visible as ⟦key⟧ so a check (and a reader) can see them
+    const fill = (text, f, wrap) => String(text).replace(/\{\{(\w+)\}\}/g, (m, k) => (f[k] ? (wrap ? wrap(k, f[k]) : f[k].text) : `⟦${k}⟧`));
+
+    /* ---------------------------------------------------------------- equations: balanced or rejected */
+    function countAtoms(formula) {
+        const t = formula.replace(/[₀-₉]/g, c => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c))).replace(/\((?:s|l|g|aq)\)/g, '');
+        const m = /^(\d*)(.*)$/.exec(t.trim()), k = m[1] ? +m[1] : 1;
+        const out = {};
+        const walk = (s, mult) => {
+            const re = /([A-Z][a-z]?)(\d*)|\(([^()]*)\)(\d*)/g;
+            let r;
+            while ((r = re.exec(s))) {
+                if (r[1]) out[r[1]] = (out[r[1]] || 0) + (r[2] ? +r[2] : 1) * mult;
+                else walk(r[3], (r[4] ? +r[4] : 1) * mult);
+            }
+        };
+        walk(m[2].replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹+-]+$/, ''), k);
+        return out;
+    }
+    function balanced(eq) {
+        const [lhs, rhs] = eq.split(/→|->/).map(side => side.split(/\s\+\s/).map(s => s.trim()).filter(Boolean));
+        if (!lhs || !rhs) return { ok: false, why: 'needs an arrow' };
+        const sum = side => side.reduce((acc, f) => { Object.entries(countAtoms(f)).forEach(([k, v]) => { acc[k] = (acc[k] || 0) + v; }); return acc; }, {});
+        const a = sum(lhs), b = sum(rhs), keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+        const bad = [...keys].filter(k => a[k] !== b[k]);
+        // charge: superscript charges on ions, e⁻ for an electron, each times its coefficient
+        const SUPN = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+        const chargeOf = f => {
+            const t = f.replace(/\((?:s|l|g|aq)\)/g, '').trim(), co = /^(\d*)/.exec(t)[1], k = co ? +co : 1;
+            const m = /([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])$/.exec(t);
+            if (!m) return 0;
+            const n = m[1] ? +m[1].split('').map(c => SUPN.indexOf(c)).join('') : 1;
+            return k * n * (m[2] === '⁺' ? 1 : -1);
+        };
+        const qa = lhs.reduce((s, f) => s + chargeOf(f), 0), qb = rhs.reduce((s, f) => s + chargeOf(f), 0);
+        if (qa !== qb) bad.push(`charge ${qa} → ${qb}`);
+        return { ok: !bad.length, left: a, right: b, why: bad.length ? `unbalanced: ${bad.join(', ')}` : '' };
+    }
+
+    /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
+    F.chem = {
+        atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
+                geometry, blendGeometry, draw: drawAtom, electronXY },
+        facts, fill, balanced, countAtoms, planTransfer, transferScene, planShare, shareScene,
+        setData, element: s => BY[s] || null, data: () => DATA, parseSpecies, speciesName, configText,
+        slaterZeff: (s, q, key) => { const a = makeAtom(s, { charge: q || 0 }); return slaterZeff(a.Z, occupancy(a), key); },
+        atomFacts, ieFacts, pairFacts, sup, subs, fmtInt
+    };
+    if (typeof module !== 'undefined' && module.exports) module.exports = F;
+})(typeof window !== 'undefined' ? window : globalThis);

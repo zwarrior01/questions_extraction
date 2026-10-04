@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Element card (element.html). Built on notes.css: same paper, ink and fonts.
+   Chemistry colours are tokens here, with dark values, so the figures follow the theme.
+   ========================================================================== */
+:root {
+    --chem-e: #2B59C3;            /* electrons */
+    --chem-val: #B5650D;          /* valence electrons, the ones that react */
+    --chem-p: #D9604C;            /* protons */
+    --chem-n: #A7ADB8;            /* neutrons */
+    --chem-nuc: rgba(217, 96, 76, 0.16);
+    --chem-shell: rgba(34, 53, 122, 0.30);
+    --chem-cloud: rgba(43, 89, 195, 0.06);
+    --chem-plus: #C0392B;         /* cations: red */
+    --chem-minus: #1565C0;        /* anions: a brighter blue than the ink, so Cl and Cl⁻ never look alike */
+    --orb-s: #0E9AA7; --orb-p: #E69F00; --orb-d: #7E57C2; --orb-f: #6B8E23;   /* electrons by subshell (and blocks) */
+    --chem-soft: rgba(34, 53, 122, 0.09);
+    --chem-plus-fill: rgba(192, 57, 43, 0.09);
+    --chem-minus-fill: rgba(31, 111, 178, 0.09);
+    /* family colours (tile, table later); chosen to stay distinct for common colour-blindness */
+    --fam-alkali: #F2B544; --fam-alkaline: #F4D58D; --fam-transition: #9CC5E8; --fam-post: #B8D8C2;
+    --fam-metalloid: #C9C27A; --fam-nonmetal: #8FD0A8; --fam-halogen: #7FD1D6; --fam-noble: #C7B5E6;
+    --fam-lanthanoid: #F0A8C0; --fam-actinoid: #E89A9A; --fam-unknown: #D5D5D5;
+    --tile-ink: #1E2433;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --chem-e: #8FB0FF; --chem-val: #F2B45E; --chem-p: #FF8E7A; --chem-n: #8D94A3; --chem-nuc: rgba(255, 142, 122, 0.18);
+        --chem-shell: rgba(160, 185, 255, 0.32); --chem-cloud: rgba(143, 176, 255, 0.07); --chem-plus: #FF8A7A; --chem-minus: #7DB8F2;
+        --orb-s: #4FD1DB; --orb-p: #F5B54A; --orb-d: #B39DDB; --orb-f: #A5C95A;
+        --chem-soft: rgba(160, 185, 255, 0.10);
+    }
+}
+:root[data-theme="dark"] {
+    --chem-e: #8FB0FF; --chem-val: #F2B45E; --chem-p: #FF8E7A; --chem-n: #8D94A3; --chem-nuc: rgba(255, 142, 122, 0.18);
+    --chem-shell: rgba(160, 185, 255, 0.32); --chem-cloud: rgba(143, 176, 255, 0.07); --chem-plus: #FF8A7A; --chem-minus: #7DB8F2;
+        --orb-s: #4FD1DB; --orb-p: #F5B54A; --orb-d: #B39DDB; --orb-f: #A5C95A;
+    --chem-soft: rgba(160, 185, 255, 0.10);
+}
+
+body { background: var(--desk); }
+.el-bar { justify-content: space-between; }
+.el-level { display: inline-flex; border: 1px solid var(--bar-border); border-radius: 999px; overflow: hidden; background: var(--paper); }
+.el-level button { border: 0; background: transparent; padding: 7px 12px; cursor: pointer; font-size: 12.5px; color: var(--pencil); white-space: nowrap; }
+.el-level button.on { background: var(--ink); color: var(--paper); }
+.el-tools { display: flex; gap: 6px; }
+.nb-back[aria-disabled="true"] { opacity: .55; cursor: default; }
+
+.el-page { max-width: 880px; margin: 18px auto 60px; padding: 26px 34px 40px; background: var(--paper); border-radius: 14px; box-shadow: var(--shadow-paper); }
+.el-loading { color: var(--pencil); }
+.el-page h2 { font-family: var(--f-note); font-size: 30px; line-height: 1.1; margin: 34px 0 6px; color: var(--ink); }
+.el-page h2 .sub { font-family: var(--f-clean); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--pencil); margin-left: 8px; vertical-align: middle; }
+.el-page p { margin: 6px 0 10px; line-height: 1.6; }
+body.font-clean .el-page p { line-height: 1.65; }
+
+/* hero: tile + photo */
+.el-hero { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: stretch; }
+.el-tile { border-radius: 14px; padding: 14px 16px; color: var(--tile-ink); background: var(--fam, var(--fam-unknown)); display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; font-family: var(--f-clean); }
+.el-tile .z { font-size: 22px; font-weight: 700; }
+.el-tile .sym { font-size: 84px; font-weight: 700; line-height: .95; letter-spacing: -.02em; }
+.el-tile .nm { font-size: 19px; font-weight: 600; }
+.el-tile .ms { font-size: 13.5px; opacity: .8; }
+.el-photo { margin: 0; position: relative; border-radius: 14px; overflow: hidden; background: #fff; min-height: 200px; display: flex; }
+.el-photo img { width: 100%; height: 100%; max-height: 300px; object-fit: contain; display: block; background: #fff; }
+.el-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; font-family: var(--f-clean); font-size: 12px; line-height: 1.4; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+.el-photo figcaption a { color: #fff; }
+.el-photo .ribbon { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 6px; font-family: var(--f-clean); font-size: 12px; font-weight: 600; background: var(--amber); color: var(--paper); }
+.el-oneline { font-family: var(--f-note); font-size: 27px; line-height: 1.25; margin: 20px 0 8px; color: var(--ink); }
+.el-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font-family: var(--f-clean); font-size: 12.5px; }
+.el-chips li { border: 1px solid var(--rule-strong, rgba(66,120,190,.28)); border-radius: 999px; padding: 3px 10px; color: var(--ink-soft); }
+
+/* level-tagged paragraphs */
+.lv { position: relative; }
+.lv-tag { display: inline-block; font-family: var(--f-clean); font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--pencil); border: 1px solid var(--rule-strong, rgba(66,120,190,.28)); border-radius: 5px; padding: 0 5px; margin-right: 6px; vertical-align: 2px; }
+.lv-tag.beyond { color: var(--amber); border-color: var(--amber); }
+
+/* facts: a number from the data; hover, focus or tap shows its source */
+.fact { font-family: var(--f-clean); font-weight: 600; font-size: .9em; color: var(--ink); background: var(--chem-soft); border-radius: 5px; padding: 0 4px; cursor: help; white-space: nowrap; border-bottom: 1px dotted var(--pencil); }
+.fact.word { font-family: inherit; font-weight: inherit; font-size: 1em; background: none; padding: 0; border-bottom: 1px dotted var(--pencil); }
+.el-dl .fact { background: none; padding: 0; font-size: 1em; }
+.el-lab { max-width: 720px; }
+.fact:focus-visible { outline: 2px solid var(--fig-v); }
+.eq { font-family: var(--f-clean); font-weight: 600; white-space: nowrap; display: inline-block; padding: 1px 8px; border-radius: 6px; background: var(--chem-soft); }
+.missing { color: var(--fig-a); }
+.el-tip { position: fixed; z-index: 50; max-width: 320px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--paper); font-family: var(--f-clean); font-size: 12.5px; line-height: 1.45; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
+/* figures */
+.el-fig { margin: 12px 0 6px; }
+.el-fig svg.fig-chem { width: 100%; height: auto; display: block; }
+.el-fig .fig-live { max-width: none; }
+.el-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.el-views { display: inline-flex; border: 1px solid var(--rule-strong, rgba(66,120,190,.28)); border-radius: 999px; overflow: hidden; font-family: var(--f-clean); font-size: 12.5px; margin-top: 4px; }
+.el-views button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--pencil); }
+.el-views button.on { background: var(--chem-soft); color: var(--ink); font-weight: 600; }
+.el-pick { border: 0; overflow: visible; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 0; }
+.el-pick button { border: 1px solid var(--rule-strong, rgba(66,120,190,.28)); border-radius: 999px; padding: 4px 12px; font-weight: 600; color: var(--ink-soft); }
+.el-note { font-family: var(--f-clean); font-size: 12.5px; color: var(--pencil); }
+
+/* property tiles */
+.el-props { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 10px; }
+.prop { border: 1px solid var(--rule-strong, rgba(66,120,190,.28)); border-radius: 12px; padding: 12px 14px 10px; background: var(--paper); }
+.prop h3 { margin: 0; font-family: var(--f-clean); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--pencil); font-weight: 600; }
+.prop .big { font-family: var(--f-clean); font-size: 26px; font-weight: 700; margin: 2px 0 4px; color: var(--ink); }
+.prop .big .fact { font-size: 1em; background: none; padding: 0; border-bottom: 0; }
+.prop p { font-size: .95em; margin: 4px 0; }
+.meter { margin: 6px 0 8px; }
+.meter .bar { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--chem-soft), var(--chem-shell)); }
+.meter .mk { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--chem-val); }
+.meter .ends { display: flex; justify-content: space-between; font-family: var(--f-clean); font-size: 11px; color: var(--pencil); margin-top: 3px; }
+
+/* substance */
+.el-uses { margin: 4px 0 10px; padding-left: 20px; }
+.el-uses li { margin: 4px 0; line-height: 1.5; }
+.el-safety { border-left: 4px solid var(--fig-a); background: var(--fig-neg); border-radius: 0 10px 10px 0; padding: 8px 14px; margin: 10px 0; }
+.el-safety strong { font-family: var(--f-clean); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--fig-a); }
+.el-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-family: var(--f-clean); font-size: 14px; margin: 8px 0; }
+.el-dl dt { color: var(--pencil); }
+.el-dl dd { margin: 0; }
+
+/* sources */
+.el-sources { font-family: var(--f-clean); font-size: 12.5px; color: var(--ink-soft); }
+.el-sources li { margin: 3px 0; }
+.el-sources code { font-size: 11.5px; }
+.el-flags li { margin: 4px 0; }
+.el-draft { font-family: var(--f-clean); font-size: 12.5px; color: var(--amber); border: 1px dashed var(--amber); border-radius: 8px; padding: 6px 10px; margin: 0 0 14px; }
+
+@media (max-width: 720px) {
+    .el-page { margin: 0; border-radius: 0; padding: 18px 16px 40px; }
+    .el-hero { grid-template-columns: 1fr; }
+    .el-tile { min-height: 0; flex-direction: row; align-items: flex-end; gap: 14px; }
+    .el-tile .sym { font-size: 64px; }
+    .el-split { grid-template-columns: 1fr; }
+    .el-bar { padding: 8px 10px; gap: 8px; }
+    .el-level { order: 3; width: 100%; overflow-x: auto; }
+    .el-level button { flex: 1; padding: 7px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

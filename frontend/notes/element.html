@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Element card · Q-Extract AI</title>
+    <meta name="description" content="One element, explained in layers: a real photo, a live atom drawn from its own data, and labs.">
+    <script>/* same theme key as the main app, applied before first paint */
+    (function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notes.css?v=19">
+    <link rel="stylesheet" href="element.css?v=3">
+    <script defer src="figures.js?v=14"></script>
+    <script defer src="figures-chem.js?v=9"></script>
+    <script defer src="element.js?v=4"></script>
+</head>
+<body>
+    <header class="nb-bar el-bar">
+        <a class="nb-back" href="#" aria-disabled="true" title="The periodic table page comes in Phase 2"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> Periodic table</a>
+        <div class="el-level" role="radiogroup" aria-label="How deep">
+            <button type="button" data-level="anyone" role="radio">Anyone</button>
+            <button type="button" data-level="class10" role="radio">Class 10</button>
+            <button type="button" data-level="class11" role="radio">Class 11</button>
+            <button type="button" data-level="class12" role="radio">Class 12</button>
+            <button type="button" data-level="beyond" role="radio">Beyond</button>
+        </div>
+        <div class="el-tools">
+            <button type="button" class="nb-icon-btn" id="fontBtn" title="Handwriting or clean font" aria-label="Switch font">Aa</button>
+            <button type="button" class="nb-icon-btn" id="themeBtn" title="Light or dark" aria-label="Switch light or dark"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <main class="el-page" id="card" aria-live="polite">
+        <p class="el-loading">Loading the element…</p>
+    </main>
+    <div class="el-tip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>
