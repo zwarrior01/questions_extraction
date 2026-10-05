@@ -45,6 +45,13 @@ ok('origin: the front has not passed x = ct at t = 0.5 s', /front: x = ct/.test(
   ok('peak moves to shorter λ as T rises (T₂ > T₁)', (c => c[1].peak_nm < c[0].peak_nm)(F.compute('blackbody', {}).curves));
   ok('glow: 1000 K is red, 10000 K is bluish', (r => r[0] > r[2])(S.blackbodyRGB(1000)) && (b => b[2] >= b[0])(S.blackbodyRGB(10000)));
   for (const p of [{}, { T: [5000], classical: true }, { T: [1500, 2500, 4000] }, { mode: 'cavity' }, { mode: 'cavity', at: 2 }, { values: false }]) { let d = true; try { F.render('blackbody', p, { id: 'chk' }); } catch (x) { d = false; } ok(`blackbody ${JSON.stringify(p)} draws`, d); } }
+// discharge_tube (Figs 2.1 a, b): the stages, e/m from CODATA, every view draws
+ok('no discharge at ordinary pressure', !F.compute('discharge_tube', { pressure_mmHg: 760 }).discharge);
+ok('gas glows at 5 mmHg', (c => c.discharge && !c.cathode_rays_reach_end)(F.compute('discharge_tube', { pressure_mmHg: 5 })));
+ok('cathode rays at 0.01 mmHg', F.compute('discharge_tube', { pressure_mmHg: 0.01 }).cathode_rays_reach_end);
+ok('no discharge below 1 kV', !F.compute('discharge_tube', { voltage_kV: 0.5 }).discharge);
+near('e/m = 1.7588 × 10¹¹ C/kg (NCERT eq 2.1)', F.compute('discharge_tube', {}).e_over_m / 1e11, 1.758820, 0.00001);
+for (const p of [{}, { anode: 'perforated', at: 2 }, { pressure_mmHg: 5, gas: 'neon' }, { pressure_mmHg: 760 }]) { let d = true; try { F.render('discharge_tube', p, { id: 'chk' }); } catch (x) { d = false; } ok(`discharge_tube ${JSON.stringify(p)} draws`, d); }
 console.log(`physics tools (Chem 11 Ch 2): ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);

@@ -5871,6 +5871,102 @@
         }
     });
 
+    /* ================================================================ APPARATUS PARTS (shared by the Ch 2 apparatus tools)
+       Shaded glass, electrodes, a high-voltage supply, a battery, an ammeter, plates and screens, drawn the same way in
+       every figure so a student recognises them from one figure to the next. */
+    const APP = {
+        defs: id => `<defs><linearGradient id="${id}-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3FA"/><stop offset="0.35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCEA"/></linearGradient>`
+            + `<linearGradient id="${id}-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8D939C"/><stop offset="0.5" stop-color="#D7DBE0"/><stop offset="1" stop-color="#7C828B"/></linearGradient>`
+            + `<radialGradient id="${id}-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E9FFC8"/><stop offset="0.55" stop-color="#9BE36A" stop-opacity=".8"/><stop offset="1" stop-color="#5CC23E" stop-opacity="0"/></radialGradient></defs>`,
+        // a tube with rounded ends (x0..x1, centre y, half-height r) and an optional stem going up at sx
+        tube(id, x0, x1, y, r, sx) {
+            let d = `M${x0 + r},${y - r} L${x1 - r},${y - r} A${r},${r} 0 0 1 ${x1 - r},${y + r} L${x0 + r},${y + r} A${r},${r} 0 0 1 ${x0 + r},${y - r} Z`;
+            let s = `<path d="${d}" style="fill:url(#${id}-glass);stroke:var(--ink)" stroke-width="1.8"/>`;
+            if (sx != null) s += `<path d="M${sx - 6},${y - r} V${y - r - 34} M${sx + 6},${y - r} V${y - r - 34}" style="fill:none;stroke:var(--ink)" stroke-width="1.8"/>`
+                + `<rect x="${sx - 5}" y="${y - r - 2}" width="10" height="5" style="fill:#F2F7FB"/>`;
+            return s;
+        },
+        sign: (x, y, plus) => `<circle cx="${x}" cy="${y}" r="9" style="fill:var(--paper, #fff);stroke:var(--ink)" stroke-width="1.6"/>${ln(x - 5, y, x + 5, y, 'ink', 1.8)}${plus ? ln(x, y - 5, x, y + 5, 'ink', 1.8) : ''}`,
+        // a high-voltage supply (cells) drawn at (x, y), terminals to the left (−) and right (+)
+        cells(x, y, n = 3) { let s = ''; for (let i = 0; i < n; i++) s += ln(x + i * 9, y - 9, x + i * 9, y + 9, 'ink', 1.6) + ln(x + i * 9 + 4, y - 5, x + i * 9 + 4, y + 5, 'ink', 3); return s; },
+        ammeter: (x, y) => `<circle cx="${x}" cy="${y}" r="16" style="fill:#F4F6F8;stroke:var(--ink)" stroke-width="1.6"/>${ln(x, y + 6, x + 8, y - 9, 'ink', 1.6)}<text x="${x}" y="${y + 13}" font-size="9" text-anchor="middle" style="fill:var(--ink)">A</text>`
+    };
+
+    /* ================================================================ CATHODE RAY DISCHARGE TUBE (NCERT Chem 11 Figs 2.1 a, b)
+       Electrons leave the cathode (−) and move to the anode (+); they are invisible and are seen only where they make a
+       coating glow. A discharge needs a low pressure and a high voltage. The stages as air is pumped out are the usual
+       ones (about): ordinary pressure — nothing; ~1–10 mmHg — the gas glows; ~0.01 mmHg — the tube goes dark and the
+       cathode rays reach the far end, where the glass or coating glows. e/m of the particles is the same for every gas
+       and electrode (they are electrons). */
+    const DT_STAGES = [[760, 'ordinary pressure: no current, no glow'], [10, 'the gas glows: a discharge'], [0.01, 'tube dark: cathode rays reach the end']];
+    function dtStage(p) {
+        const mm = p.pressure_mmHg != null ? p.pressure_mmHg : 0.01, kv = p.voltage_kV != null ? p.voltage_kV : 10;
+        if (kv < 1) return { k: 0, why: 'voltage too low: no discharge', mm, kv };
+        return mm > 50 ? { k: 0, why: DT_STAGES[0][1], mm, kv } : mm > 0.1 ? { k: 1, why: DT_STAGES[1][1], mm, kv } : { k: 2, why: DT_STAGES[2][1], mm, kv };
+    }
+    F.register('discharge_tube', {
+        title: 'Cathode ray discharge tube (with a perforated anode and fluorescent coating)',
+        use_when: 'NCERT Chem 11 Figs 2.1 a, b: cathode rays go from cathode (−) to anode (+), in straight lines, seen only where they '
+            + 'make a fluorescent coating glow; discharge needs low pressure and high voltage; the same rays for any gas (electrons). '
+            + 'To understand it: pump the air out and raise the voltage (sliders), Play to see electrons stream out.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            anode: { type: 'string', enum: ['plate', 'perforated'], desc: '"plate" Fig 2.1 a (default); "perforated" Fig 2.1 b with the fluorescent coating' },
+            pressure_mmHg: { type: 'number', min: 0.001, max: 760, desc: 'gas pressure in the tube, mmHg (a slider; default 0.01)' },
+            voltage_kV: { type: 'number', min: 0, max: 30, desc: 'voltage across the electrodes, kV (a slider; default 10)' },
+            gas: { type: 'string', enum: ['air', 'hydrogen', 'neon'], desc: 'gas left in the tube (the rays do not depend on it)' },
+            electrons: { type: 'boolean', desc: 'show the electrons as − dots (default on when played)' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: electrons stream from the cathode' }
+        },
+        parts: 'cathode, anode, tube, pump, supply, coating, rays',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.pressure_mmHg != null ? [{ param: 'pressure_mmHg', label: 'pressure (mmHg)', min: 0.01, max: 760, step: 0.01 }] : [])
+            .concat(p.voltage_kV != null ? [{ param: 'voltage_kV', label: 'voltage', min: 0, max: 20, step: 0.5, unit: 'kV' }] : []),
+        animate: { param: 'at', end: () => 6, label: 't' },
+        compute(p) { const st = dtStage(p); return { stage: st.why, discharge: st.k > 0, cathode_rays_reach_end: st.k === 2, e_over_m: SCI.K.e / SCI.K.me, gas: p.gas || 'air' }; },
+        readout(p) {
+            const c = this.compute(p);
+            return [['in the tube', c.stage, c.discharge ? 'good' : 'bad'], ['gas', c.gas], ['e/m of the rays', `${sci3(c.e_over_m, 'C/kg')}, the same for every gas`]];
+        },
+        render(p, id, label) {
+            const W = 640, H = 320, perf = p.anode === 'perforated', st = dtStage(p);
+            const y = 110, x0 = 90, x1 = perf ? 560 : 520, r = 24, xc = 125, xa = perf ? 470 : 480, sx = 330;
+            let s = APP.defs(id);
+            // the glowing gas at middling pressure, a pale column between the electrodes
+            const body = APP.tube(id, x0, x1, y, r, sx);
+            s += part(id, 'tube', body);
+            if (st.k === 1) s += `<rect x="${xc + 6}" y="${y - r + 5}" width="${xa - xc - 10}" height="${2 * r - 10}" rx="8" style="fill:${p.gas === 'neon' ? '#FF8A50' : p.gas === 'hydrogen' ? '#D88BD8' : '#B9A7F5'};opacity:.55"/>`;
+            s += part(id, 'pump', tx(sx, y - r - 52, 'To vacuum pump', { size: 15, anchor: 'middle' }) + arr(id, sx, y - r - 30, sx, y - r - 44, 'ink', 1.4));
+            // electrodes
+            s += part(id, 'cathode', `<rect x="${xc - 2}" y="${y - 15}" width="5" height="30" style="fill:#2B7BC9"/>` + ln(x0 + 2, y, xc - 2, y, 'ink', 1.6) + APP.sign(x0 - 4, y - 22, false) + tx(x0 - 18, y - 18, 'cathode', { size: 15, anchor: 'end' }));
+            if (perf) {
+                s += part(id, 'anode', `<path d="M${xa},${y - 18} V${y - 3} M${xa},${y + 3} V${y + 18}" style="stroke:#D7263D" stroke-width="4" stroke-dasharray="4 2"/>`);
+                s += part(id, 'coating', `<path d="M${x1 - r},${y - r + 2} A${r - 2},${r - 2} 0 0 1 ${x1 - r},${y + r - 2}" style="fill:none;stroke:#F2B51B" stroke-width="5"/>`
+                    + tx(x1 - 30, y - r - 30, 'Fluorescent', { size: 14, anchor: 'end' }) + tx(x1 - 30, y - r - 15, 'coating', { size: 14, anchor: 'end' }) + ln(x1 - 26, y - r - 12, x1 - 6, y - 10, 'ink', 1.2));
+            } else s += part(id, 'anode', `<rect x="${xa - 2}" y="${y - 15}" width="5" height="30" style="fill:#D7263D"/>`);
+            s += part(id, 'anode', ln(x1 - 2, y, x1 + 28, y, 'ink', 1.6) + APP.sign(x1 + 6, y + (perf ? 28 : -22), true) + tx(x1 + 20, y + (perf ? 33 : -18), 'anode', { size: 15 }));
+            // the circuit and the supply
+            const by = 250, bx = 315;
+            s += part(id, 'supply', `<path d="M${x0 + 2},${y} H${x0 - 34} V${by} H${bx} M${bx + 30},${by} H${x1 + 28} V${y}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"/>` + APP.cells(bx + 2, by) + tx(bx + 14, by + 30, 'High voltage', { size: 15, anchor: 'middle' }));
+            // the rays: invisible in the gas, seen only where they hit the end (or the coating)
+            if (st.k === 2) {
+                const end = perf ? x1 - r + 2 : x1 - 4;
+                if (perf) s += part(id, 'rays', `<ellipse cx="${end}" cy="${y}" rx="10" ry="9" style="fill:url(#${id}-glow)"/>`);   // through the hole: a bright spot on the coating
+                const t = p.at, show = p.electrons || (p.electrons !== false && t != null);
+                if (show) {
+                    let dots = '';
+                    for (let i = 0; i < 9; i++) { const ph = ((t || 0) * 0.9 + i / 9) % 1, x = xc + 6 + ph * (end - xc - 10), yy = y + ((i * 37) % 9 - 4) * (x > xa && perf ? 0.3 : 1.6);
+                        if (!perf && x > xa - 4) continue; dots += `<circle cx="${num(x, 1)}" cy="${num(yy, 1)}" r="4" style="fill:#2B7BC9"/><text x="${num(x, 1)}" y="${num(yy + 3, 1)}" font-size="8" text-anchor="middle" style="fill:#fff">−</text>`; }
+                    s += part(id, 'electrons', dots);
+                }
+            }
+            if (p.values !== false && (p.pressure_mmHg != null || p.voltage_kV != null)) s += tx(W - 10, H - 12, `${st.mm} mmHg, ${st.kv} kV: ${st.why}`, { size: 14, anchor: 'end', color: st.k ? 'ink' : 'red' });
+            return figure(id, W, H, s, label || (perf ? 'A cathode ray discharge tube with perforated anode' : 'A cathode ray discharge tube'));
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };
