@@ -6057,6 +6057,87 @@
         }
     });
 
+    /* ================================================================ MILLIKAN'S OIL DROP (NCERT Chem 11 Fig 2.3)
+       Forces on a drop of radius r and charge q = ne between plates d apart at voltage V (top plate +): weight mg down,
+       electric force qE up (a negative drop is pulled to the + plate), viscous drag 6πηrv against the motion. It reaches
+       the terminal speed v = (mg − qE)/(6πηr) at once; at V = mgd/(ne) it hangs still. Oil 886 kg/m³ (buoyancy of air
+       ignored, as in the book's three forces), air η = 1.81 × 10⁻⁵ Pa s, d = 1.5 cm. */
+    const MIL = { rho: 886, eta: 1.81e-5, d: 0.015, g: 9.81 };
+    function millikan(p) {
+        const r = (p.radius_um || 1) * 1e-6, n = p.n != null ? p.n : 3, V = p.voltage != null ? p.voltage : null, K = SCI.K;
+        const m = 4 / 3 * Math.PI * r ** 3 * MIL.rho, W = m * MIL.g, q = n * K.e;
+        const Vbal = W * MIL.d / q, Vuse = V == null ? Vbal : V, Fe = q * Vuse / MIL.d;
+        const v = (W - Fe) / (6 * Math.PI * MIL.eta * r);           // + = falling
+        return { r, n, q, m, weight: W, V: Vuse, V_balance: Vbal, electric: Fe, v, drag: Math.abs(v) * 6 * Math.PI * MIL.eta * r, v_free: W / (6 * Math.PI * MIL.eta * r) };
+    }
+    F.register('millikan', {
+        title: 'Millikan\'s oil drop apparatus: a charged drop between two plates, seen through a telescope',
+        use_when: 'NCERT Chem 11 Fig 2.3: atomiser, charged plates, X-rays ionising the air, telescope; the forces on a drop '
+            + '(gravity, electric, viscous drag); q = ne. To understand it: change the drop size, its charge n and the plate '
+            + 'voltage; Play shows it fall, rise or hang still; the readout gives the balancing voltage V = mgd/(ne).',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            radius_um: { type: 'number', min: 0.3, max: 3, desc: 'drop radius, μm (a slider; default 1)' },
+            n: { type: 'number', min: 0, max: 10, desc: 'charges on the drop, q = ne (a slider; default 3)' },
+            voltage: { type: 'number', min: 0, max: 2000, desc: 'plate voltage, V (a slider; default: the voltage that holds the drop still)' },
+            why: { type: 'boolean', desc: 'arrows for the three forces on the observed drop' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: the drop moves (speed shown ×2000 so it can be seen)' }
+        },
+        parts: 'chamber, top_plate, bottom_plate, atomizer, telescope, xray, drop, forces',
+        example: {},
+        validate(p) { const e = checkParams(this.params, p); if (p.n != null && !Number.isInteger(p.n)) e.push('n must be a whole number'); return e; },
+        controls: p => [p.radius_um != null && { param: 'radius_um', label: 'drop radius', min: 0.4, max: 2.5, step: 0.05, unit: 'μm' }, p.n != null && { param: 'n', label: 'charges n (q = ne)', min: 0, max: 8, step: 1 },
+            p.voltage != null && { param: 'voltage', label: 'plate voltage', min: 0, max: 1500, step: 5, unit: 'V' }].filter(Boolean),
+        animate: { param: 'at', end: () => 6, label: 't' },
+        compute: millikan,
+        readout(p) {
+            const c = millikan(p), still = Math.abs(c.v) < 1e-8;
+            return [['charge q = ne', `${c.n} × 1.602 × 10⁻¹⁹ = ${sci3(c.q, 'C')}`], ['weight mg', sci3(c.weight, 'N')], ['electric force qE', sci3(c.electric, 'N')],
+                ['drop', still ? 'hangs still: qE = mg' : `${c.v > 0 ? 'falls' : 'rises'} at ${sci3(Math.abs(c.v) * 1e6, 'μm/s')} (drag 6πηrv balances the rest)`, still ? 'good' : undefined],
+                ['voltage that holds it', `${num(c.V_balance, 1)} V = mgd/(ne)`], ['falling with no field', sci3(c.v_free * 1e6, 'μm/s')]];
+        },
+        render(p, id, label) {
+            const c = millikan(p), W = 680, H = 470, cx = 330, top = 120, bot = 330;
+            let s = APP.defs(id) + `<defs><linearGradient id="${id}-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9B9D9"/><stop offset="0.45" stop-color="#FBE9F3"/><stop offset="1" stop-color="#D79AC4"/></linearGradient>`
+                + `<radialGradient id="${id}-pt" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#BEE6FB"/><stop offset="1" stop-color="#4EA8DE"/></radialGradient>`
+                + `<radialGradient id="${id}-pb" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FDE0C4"/><stop offset="1" stop-color="#F0A35E"/></radialGradient></defs>`;
+            // the chamber: a cylinder
+            s += part(id, 'chamber', `<path d="M${cx - 150},${top - 30} V${bot + 50} A150,32 0 0 0 ${cx + 150},${bot + 50} V${top - 30}" style="fill:url(#${id}-cyl);stroke:var(--ink)" stroke-width="1.4"/>`
+                + `<ellipse cx="${cx}" cy="${top - 30}" rx="150" ry="32" style="fill:#F4D6E8;stroke:var(--ink)" stroke-width="1.4"/>`);
+            // the plates: top + (blue, with the small hole), bottom − (orange)
+            s += part(id, 'top_plate', `<ellipse cx="${cx}" cy="${top}" rx="132" ry="26" style="fill:url(#${id}-pt);stroke:var(--ink)" stroke-width="1"/><ellipse cx="${cx}" cy="${top}" rx="5" ry="2" style="fill:#1D3A5C"/>`
+                + tx(cx + 60, top - 70, 'Charged plate (+)', { size: 14 }) + ln(cx + 70, top - 64, cx + 40, top - 6, 'ink', 1.1) + tx(W - 10, top + 4, 'Small hole', { size: 14, anchor: 'end' }) + ln(W - 84, top, cx + 8, top, 'ink', 1));
+            s += part(id, 'bottom_plate', `<ellipse cx="${cx}" cy="${bot}" rx="132" ry="26" style="fill:url(#${id}-pb);stroke:var(--ink)" stroke-width="1"/>`
+                + tx(cx - 70, bot + 110, 'Charged plate (−)', { size: 14, anchor: 'middle' }) + ln(cx - 70, bot + 96, cx - 50, bot + 14, 'ink', 1.1));
+            // the atomiser spraying droplets above the top plate
+            let mist = '';
+            for (let i = 0; i < 40; i++) { const x = cx - 50 + ((i * 53) % 120), y = top - 52 + ((i * 29) % 20); mist += `<circle cx="${x}" cy="${y}" r="1.7" style="fill:#E8C30F"/>`; }
+            s += part(id, 'atomizer', `<path d="M${cx - 260},${top - 50} q-26,-4 -26,14 q0,18 26,14 l50,-6 v-16 Z" style="fill:#9A9EA6;stroke:var(--ink)" stroke-width="1"/>` + ln(cx - 210, top - 44, cx - 150, top - 44, 'ink', 2)
+                + `<rect x="${cx - 230}" y="${top - 38}" width="26" height="28" rx="3" style="fill:#F6F0C8;stroke:var(--ink)" stroke-width="1"/>` + mist
+                + tx(cx - 262, top - 60, 'Atomizer', { size: 14 }) + tx(cx - 120, top - 76, 'Oil droplets', { size: 14 }) + ln(cx - 80, top - 70, cx - 40, top - 28, 'ink', 1));
+            // telescope and X-rays
+            s += part(id, 'telescope', `<path d="M${cx - 290},${(top + bot) / 2 - 8} h120 v16 h-120 Z" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/><rect x="${cx - 300}" y="${(top + bot) / 2 - 11}" width="14" height="22" style="fill:#555"/>`
+                + tx(cx - 290, (top + bot) / 2 + 34, 'Telescope', { size: 14 }));
+            s += part(id, 'xray', arr(id, W - 40, (top + bot) / 2 - 10, cx + 160, (top + bot) / 2 - 10, 'red', 2) + tx(W - 12, (top + bot) / 2 + 14, 'X-ray from', { size: 14, anchor: 'end' }) + tx(W - 12, (top + bot) / 2 + 30, 'the source', { size: 14, anchor: 'end' }));
+            // the observed drop: its height follows its real speed (shown ×2000), bouncing back to the middle at the plates
+            const span = bot - top - 50, mid = (top + bot) / 2;
+            let dy = 0;
+            if (p.at != null) { const travel = c.v * 2000 * p.at * 1e3; dy = ((travel % (2 * span)) + 2 * span) % (2 * span); dy = (dy > span ? 2 * span - dy : dy) - span / 2; }
+            const yd = mid + dy;
+            s += part(id, 'drop', `<circle cx="${cx}" cy="${num(yd, 1)}" r="6" style="fill:#E8B90F;stroke:#8A6A00" stroke-width="1"/>` + tx(cx + 30, bot + 96, 'Oil droplet', { size: 14 }) + tx(cx + 30, bot + 112, 'under observation', { size: 14 }) + ln(cx + 40, bot + 84, cx + 4, yd + 8, 'ink', 1));
+            if (p.why) {
+                const k = 46 / Math.max(c.weight, c.electric, c.drag, 1e-30);
+                let f = arr(id, cx, yd + 8, cx, yd + 8 + c.weight * k, 'red', 2.6) + tx(cx + 8, yd + 14 + c.weight * k, 'mg', { size: 15, color: 'red' });
+                if (c.electric) f += arr(id, cx, yd - 8, cx, yd - 8 - c.electric * k, 'v', 2.6) + tx(cx + 8, yd - 4 - c.electric * k, 'qE', { size: 15, color: 'v' });
+                if (c.drag > 1e-25) { const dir = c.v > 0 ? -1 : 1; f += arr(id, cx - 14, yd, cx - 14, yd + dir * c.drag * k, 'green', 2.4) + tx(cx - 20, yd + dir * c.drag * k, 'drag', { size: 14, anchor: 'end', color: 'green' }); }
+                s += part(id, 'forces', f);
+            }
+            if (p.values !== false && (p.voltage != null || p.n != null || p.radius_um != null)) s += tx(W - 10, 26, Math.abs(c.v) < 1e-8 ? 'drop hangs still: qE = mg' : `drop ${c.v > 0 ? 'falls' : 'rises'} at ${num(Math.abs(c.v) * 1e6, 1)} μm/s`, { size: 16, anchor: 'end', color: Math.abs(c.v) < 1e-8 ? 'green' : 'ink' });
+            return figure(id, W, H, s, label || 'The Millikan oil drop apparatus for measuring charge e');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };

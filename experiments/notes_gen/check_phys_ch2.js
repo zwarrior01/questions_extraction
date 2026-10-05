@@ -61,6 +61,15 @@ for (const p of [{}, { anode: 'perforated', at: 2 }, { pressure_mmHg: 5, gas: 'n
   near('e/m from the measurement = 1.75882 × 10¹¹', T({ V_plates: 150, V_accel: 3000 }).e_over_m / 1e11, 1.758820, 0.00002);
   ok('doubling the plate voltage doubles the E-only shift', Math.abs(T({ field: 'electric', V_plates: 200 }).y_cm / T({ field: 'electric', V_plates: 100 }).y_cm - 2) < 1e-9);
   for (const p of [{}, { field: 'electric', why: true }, { field: 'magnetic', B_mT: 0.8 }, { field: 'none' }]) { let d = true; try { F.render('thomson_em', p, { id: 'chk' }); } catch (x) { d = false; } ok(`thomson_em ${JSON.stringify(p)} draws`, d); } }
+// millikan (Fig 2.3): balance V = mgd/(ne), Stokes' terminal speed, q = ne
+{ const M = p => F.compute('millikan', p);
+  ok('at the default voltage the drop hangs still', Math.abs(M({}).v) < 1e-9);
+  near('balance: qE = mg', M({}).electric / M({}).weight, 1, 1e-12);
+  ok('more charge, lower balancing voltage (V ∝ 1/n)', Math.abs(M({ n: 6 }).V_balance * 2 - M({ n: 3 }).V_balance) < 1e-9);
+  near('Stokes: free fall of a 1 μm drop ≈ 107 μm/s', M({}).v_free * 1e6, 2 * 1e-12 * 886 * 9.81 / (9 * 1.81e-5) * 1e6, 1e-6);
+  ok('above the balance voltage the drop rises', M({ voltage: 2000 }).v < 0);
+  ok('q is a whole number of e', Math.abs(M({ n: 4 }).q / 1.602176634e-19 - 4) < 1e-12);
+  for (const p of [{}, { voltage: 300, why: true }, { n: 0, at: 2 }, { radius_um: 2.2, voltage: 1500, at: 4 }]) { let d = true; try { F.render('millikan', p, { id: 'chk' }); } catch (x) { d = false; } ok(`millikan ${JSON.stringify(p)} draws`, d); } }
 console.log(`physics tools (Chem 11 Ch 2): ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);
