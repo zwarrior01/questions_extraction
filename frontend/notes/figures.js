@@ -1453,8 +1453,19 @@
                 energy_J: K.h * K.c * wn, energy_eV: K.h * K.c * wn / K.e };
         }
         const SERIES = { 1: 'Lyman', 2: 'Balmer', 3: 'Paschen', 4: 'Brackett', 5: 'Pfund', 6: 'Humphreys' };
+        /* ---- Planck's law and the colour of a hot body */
+        const planck = (lambda_m, T) => 2 * K.h * K.c * K.c / Math.pow(lambda_m, 5) / (Math.exp(K.h * K.c / (lambda_m * K.kB * T)) - 1);   // W sr⁻¹ m⁻³
+        const rayleighJeans = (lambda_m, T) => 2 * K.c * K.kB * T / Math.pow(lambda_m, 4);
+        // the glow as the eye sees it: Planck's spectrum weighted by the CIE functions, to sRGB, brightest channel = 1
+        function blackbodyRGB(T) {
+            let X = 0, Y = 0, Z = 0;
+            for (let nm = 380; nm <= 780; nm += 5) { const b = planck(nm * 1e-9, T), [x, y, z] = cie(nm); X += b * x; Y += b * y; Z += b * z; }
+            let rgb = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.2040 * Y + 1.0570 * Z].map(v => Math.max(0, v));
+            const mx = Math.max(...rgb) || 1;
+            return rgb.map(v => gammaEnc(v / mx));
+        }
         return {
-            K, wavelengthRGB, wavelengthColour, airWavelength,
+            K, wavelengthRGB, wavelengthColour, airWavelength, planck, rayleighJeans, blackbodyRGB, hex,
             H: { R, Y, psi, parseOrbital, radialNodes, energy, transition, laguerre, SERIES, shapes: Object.keys(YLM) }
         };
     })();

@@ -5542,6 +5542,7 @@
         [100, 'shortwave radio'], [1000, 'AM broadcasting, e.g. 1368 kHz Vividh Bharati (NCERT Problem 2.3)'], [Infinity, 'long-wave radio']];
     const supNum = n => String(n).split('').map(c => SUP[c] || c).join('');
     const lerp = (a, b, u) => a + (b - a) * u;
+    const SUB = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
     // 3 significant figures at any size (fmt rounds tiny values to 0): 6.63 × 10⁻¹⁹ J
     const sci3 = (v, unit) => {
         if (!v || !isFinite(v)) return '—';
@@ -5762,6 +5763,111 @@
             s += part(id, 'propagation', tx(...P(Lx + 92, 0, 6), 'Direction of', { size: 15 }) + tx(...P(Lx + 92, 0, -14), 'propagation', { size: 15 }));
             if (p.values !== false) s += tx(W - 10, H - 10, `λ = ${num(w.wavelength_nm, 0)} nm, 1.2 μm of space shown; E ⊥ B ⊥ direction of travel`, { size: 14, anchor: 'end', color: 'pencil' });
             return figure(id, W, H, s, label || 'The electric and magnetic field components of an electromagnetic wave');
+        }
+    });
+
+    /* ================================================================ BLACK-BODY RADIATION (NCERT Chem 11 Figs 2.8, 2.8 a)
+       Planck's law B(λ, T) = 2hc²/λ⁵ / (e^(hc/λkT) − 1), drawn with real numbers (kW m⁻² sr⁻¹ nm⁻¹). The book's picture
+       implies about 1900 K and 3600 K, where the cooler curve would be 20 times lower and hardly visible; 3000 K and 4000 K
+       keep both readable with the peaks in the book's place. "classical" adds Rayleigh–Jeans (2ckT/λ⁴): right at long
+       wavelengths, unbounded in the ultraviolet — the failure that needed Planck's quantum E = hν.
+       mode "cavity" (Fig 2.8 a): a ray entering a small hole bounces inside, a part absorbed at each wall. */
+    const BB_ABSORB = 0.3;                                 // fraction a wall absorbs per bounce (illustrative)
+    function bbFacts(T) {
+        const K = SCI.K, lmax = K.bWien / T;
+        return { T, peak_nm: lmax * 1e9, peak_radiance: SCI.planck(lmax, T) * 1e-12, total_W_m2: K.sigma * Math.pow(T, 4), glow: SCI.hex(SCI.blackbodyRGB(T)) };
+    }
+    function renderCavity(p, id, label) {
+        const W = 560, H = 420, cx = 250, cy = 210, R = 160, t = p.at, steps = 11, shown = t == null ? steps : Math.min(steps, Math.floor(t / 0.6) + 1);
+        const pt = a => [cx + R * Math.cos(a), cy - R * Math.sin(a)];
+        let s = `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:#F7F5F1;stroke:var(--ink)" stroke-width="2.4"/>`;
+        s += `<line x1="${cx + R - 3}" y1="${cy - 9}" x2="${cx + R - 3}" y2="${cy + 9}" style="stroke:#F7F5F1" stroke-width="8"/>` + tx(cx + R + 10, cy - 18, 'small hole', { size: 15 });
+        // the ray: in through the hole, then chords turning by a fixed angle (each reflection keeps the angle with the wall)
+        let a = 0.03, power = 1, path = '';
+        path += arr(id, cx + R + 120, cy - 4, cx + R, cy - 4, 'red', 2.4);
+        const turn = 2.42;                                   // radians between successive wall points
+        for (let i = 0; i < shown; i++) {
+            const A = pt(a + (i ? 0 : Math.PI) * 0), B = pt(a + turn), op = Math.max(0.08, power);
+            path += `<line x1="${num(i ? A[0] : cx + R, 1)}" y1="${num(i ? A[1] : cy - 4, 1)}" x2="${num(B[0], 1)}" y2="${num(B[1], 1)}" style="stroke:var(--red);opacity:${num(op, 2)}" stroke-width="${num(1 + 1.6 * op, 2)}" marker-end="url(#${id}-a)"/>`;
+            power *= 1 - BB_ABSORB; a += turn;
+        }
+        s += part(id, 'ray', path) + part(id, 'cavity', '');
+        s += tx(W / 2, H - 34, `each bounce the wall absorbs ${Math.round(BB_ABSORB * 100)}%: after ${shown} bounce${shown > 1 ? 's' : ''} ${(Math.pow(1 - BB_ABSORB, shown) * 100).toFixed(1)}% is left`, { size: 15, anchor: 'middle' });
+        s += tx(W / 2, H - 12, 'almost nothing comes back out: the hole absorbs like a perfect black body', { size: 14, anchor: 'middle', color: 'pencil' });
+        return figure(id, W, H, s, label || 'Black body: a cavity with a small hole');
+    }
+    F.register('blackbody', {
+        title: 'Black-body radiation: Planck\'s intensity–wavelength curves (and the cavity black body)',
+        use_when: 'NCERT Chem 11 Figs 2.8 and 2.8 a; Physics 11 thermal radiation: the curves rise, peak and fall; the peak moves to '
+            + 'shorter λ as T rises (Wien, λmax T = 2.898 mm K); total power σT⁴; the glow colour; why classical physics failed '
+            + '(Rayleigh–Jeans, the ultraviolet catastrophe) and Planck\'s E = hν fixed it; a cavity with a small hole as a black body.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mode: { type: 'string', enum: ['curves', 'cavity'], desc: '"curves" Fig 2.8 (default); "cavity" Fig 2.8 a' },
+            T: { type: 'array', desc: 'temperatures, K (1–3 of them, 300–12000); default [3000, 4000] (T₁ < T₂, as in the book)' },
+            classical: { type: 'boolean', desc: 'add the classical Rayleigh–Jeans prediction for the hottest curve (the "why")' },
+            lambda_max_nm: { type: 'number', min: 500, max: 10000, desc: 'right end of the wavelength axis (default 3000 nm, as in the book)' },
+            visible: { type: 'boolean', desc: 'shade the visible band (default true)' },
+            values: { type: 'boolean', desc: 'false hides the axis numbers and readings (for a question)' },
+            at: { type: 'number', min: 0, desc: 'cavity mode, time when played: the ray bounces' }
+        },
+        parts: 'curve-1, curve-2 …, peaks, classical, visible_band, axes; ray, cavity (cavity mode)',
+        example: {},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            (p.T || []).forEach(T => { if (typeof T !== 'number' || T < 300 || T > 12000) e.push('each T must be 300–12000 K'); });
+            if (p.T && (p.T.length < 1 || p.T.length > 3)) e.push('give 1–3 temperatures');
+            return e;
+        },
+        controls: p => (p.mode === 'cavity' ? [] : (p.T || [3000, 4000]).map((T, i) => ({ param: `T.${i}`, label: `T${(p.T || [1, 2]).length > 1 ? SUB[i + 1] || i + 1 : ''}`, min: 500, max: 8000, step: 50, unit: 'K' }))),
+        animate: { param: 'at', end: p => (p.mode === 'cavity' ? 7 : 0), label: 't' },
+        compute(p) { return p.mode === 'cavity' ? { absorbed_per_bounce: BB_ABSORB } : { curves: (p.T || [3000, 4000]).map(bbFacts), wien_mK: SCI.K.bWien * 1e3 }; },
+        readout(p) {
+            if (p.mode === 'cavity') return [['after 10 bounces', `${(Math.pow(1 - BB_ABSORB, 10) * 100).toFixed(1)}% of the ray is left`]];
+            const c = this.compute(p);
+            const glowName = T => (T < 800 ? 'no visible glow (infrared)' : T < 1100 ? 'dull red' : T < 1800 ? 'red' : T < 3000 ? 'orange' : T < 4500 ? 'yellow-white' : T < 7000 ? 'white' : 'blue-white');
+            return c.curves.flatMap((f, i) => [[`T = ${f.T} K: peak (Wien)`, `${Math.round(f.peak_nm)} nm`], [`total σT⁴`, sci3(f.total_W_m2, 'W/m²')], ['glows', glowName(f.T)]])
+                .concat([['λmax × T', `${num(c.wien_mK, 3)} mm K, the same for every T`, 'good']]);
+        },
+        render(p, id, label) {
+            if (p.mode === 'cavity') return renderCavity(p, id, label);
+            const Ts = (p.T || [3000, 4000]).slice().sort((a, b) => a - b), lmaxAx = p.lambda_max_nm || 3000;
+            const W = 640, H = 470, x0 = 90, x1 = 590, y0 = 400, y1 = 60;
+            const peakAll = Math.max(...Ts.map(T => SCI.planck(SCI.K.bWien / T, T))) * 1e-12;   // kW m⁻² sr⁻¹ nm⁻¹
+            const tk = niceTicks(0, peakAll * 1.12, 5), stp = tk.length > 1 ? tk[1] - tk[0] : peakAll / 4, ymax = Math.ceil(peakAll * 1.12 / stp) * stp;
+            const X = nm => x0 + nm / lmaxAx * (x1 - x0), Y = v => y0 - v / ymax * (y0 - y1);
+            let s = `<rect x="${x0}" y="${y1 - 10}" width="${x1 - x0}" height="${y0 - y1 + 10}" style="fill:#FDF6D8"/>`;
+            if (p.visible !== false) for (let nm = 400; nm < Math.min(750, lmaxAx); nm += 5) s += `<rect x="${num(X(nm), 1)}" y="${y1 - 10}" width="${num(X(nm + 5) - X(nm) + 0.3, 2)}" height="${y0 - y1 + 10}" style="fill:${SCI.wavelengthColour(nm)};opacity:.13"/>`;
+            // axes and ticks (numbers from Planck's law)
+            let ax = ln(x0, y0, x1 + 10, y0, 'ink', 1.6) + ln(x0, y0, x0, y1 - 14, 'ink', 1.6);
+            const xt = niceTicks(0, lmaxAx, 4);
+            xt.forEach(v => { if (v > 0) ax += ln(X(v), y0, X(v), y0 + 6, 'ink', 1) + (p.values !== false ? tx(X(v), y0 + 24, String(v), { size: 16, anchor: 'middle' }) : ''); });
+            niceTicks(0, ymax, 5).forEach(v => { if (v > 0) ax += ln(x0 - 6, Y(v), x0, Y(v), 'ink', 1) + (p.values !== false ? tx(x0 - 10, Y(v) + 5, num(v, 2), { size: 15, anchor: 'end' }) : ''); });
+            ax += tx((x0 + x1) / 2, y0 + 50, 'Wavelength λ (nm)  →', { size: 17, anchor: 'middle' });
+            ax += `<text transform="translate(26 ${(y0 + y1) / 2}) rotate(-90)" font-size="16" text-anchor="middle" style="fill:var(--ink)">Intensity${p.values !== false ? ' (kW m⁻² sr⁻¹ nm⁻¹)' : ''}  →</text>`;
+            s += part(id, 'axes', ax);
+            const cols = ['#1F78C8', '#C8102E', '#B7791F'];
+            // the classical prediction (Rayleigh–Jeans) for the hottest curve
+            if (p.classical) {
+                const T = Ts[Ts.length - 1]; let d = '', started = false;
+                for (let nm = lmaxAx; nm >= 20; nm -= lmaxAx / 300) { const v = SCI.rayleighJeans(nm * 1e-9, T) * 1e-12; if (v > ymax * 1.05) { d += `L${num(X(nm), 1)},${y1 - 10}`; break; } d += `${started ? 'L' : 'M'}${num(X(nm), 1)},${num(Y(v), 1)} `; started = true; }
+                s += part(id, 'classical', `<path d="${d}" style="fill:none;stroke:var(--pencil)" stroke-width="2" stroke-dasharray="7 5"/>`
+                    + tx(x1 - 8, y1 + 64, 'classical (Rayleigh–Jeans): no peak,', { size: 14, anchor: 'end', color: 'pencil' }) + tx(x1 - 8, y1 + 82, 'rises without limit towards the UV', { size: 14, anchor: 'end', color: 'pencil' }));
+            }
+            Ts.forEach((T, i) => {
+                let d = '';
+                for (let k = 1; k <= 400; k++) { const nm = lmaxAx * k / 400, v = SCI.planck(nm * 1e-9, T) * 1e-12; d += `${k > 1 ? 'L' : 'M'}${num(X(nm), 1)},${num(Y(Math.min(v, ymax * 1.02)), 1)} `; }
+                const f = bbFacts(T), col = Ts.length === 2 ? cols[i] : cols[i % 3];
+                let g = `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="2.6"/>`;
+                if (f.peak_nm < lmaxAx) g += `<circle cx="${num(X(f.peak_nm), 1)}" cy="${num(Y(f.peak_radiance), 1)}" r="4" style="fill:${col}"/>` + ln(X(f.peak_nm), Y(f.peak_radiance), X(f.peak_nm), y0, 'pencil', 1, '3 3');
+                const name = Ts.length === 2 ? `T${SUB[i + 1]}` : '';
+                const lx = Math.min(x1 - 70, X(f.peak_nm) + 6), ly = Y(f.peak_radiance) - 12;
+                g += tx(lx, ly, p.values !== false ? `${name}${name ? ' = ' : ''}${T} K` : name, { size: 17 })
+                    + `<circle cx="${num(lx - 14, 1)}" cy="${num(ly - 5, 1)}" r="7" style="fill:${f.glow};stroke:var(--pencil)" stroke-width="0.8"/>`;
+                s += part(id, `curve-${i + 1}`, g);
+            });
+            if (Ts.length === 2) s += tx(x1 - 10, y1 + 36, 'T₂ > T₁', { size: 18, anchor: 'end' });
+            return figure(id, W, H, s, label || 'Wavelength–intensity relationship');
         }
     });
 

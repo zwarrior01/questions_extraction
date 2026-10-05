@@ -34,6 +34,17 @@ ok('400 nm fits 3 waves in 1.2 μm, 1200 nm fits 1', EW({ wavelength_nm: 400 }).
 for (const p of [{}, { vectors: true, wavelength_nm: 300 }, { at: 1.7, E0: 500 }, { values: false }]) { let d = true; try { F.render('em_wave', p, { id: 'chk' }); } catch (x) { d = false; } ok(`em_wave ${JSON.stringify(p)} draws`, d); }
 for (const t of [0, 0.5, 2.4, 6, 12]) { let d = true; try { F.render('em_wave', { mode: 'origin', at: t }, { id: 'chk' }); } catch (x) { d = false; } ok(`em_wave origin t=${t} draws`, d); }
 ok('origin: the front has not passed x = ct at t = 0.5 s', /front: x = ct/.test(F.render('em_wave', { mode: 'origin', at: 0.5 }, { id: 'chk' })));
+// blackbody (Figs 2.8, 2.8 a): Planck's law, Wien's displacement, Stefan–Boltzmann, Rayleigh–Jeans at long λ
+{ const S = F.sci, K = S.K;
+  near('Wien: 5778 K (Sun) peaks near 501.5 nm', F.compute('blackbody', { T: [5778] }).curves[0].peak_nm, 501.5, 0.5);
+  near('Stefan: σT⁴ at 5778 K = 6.32 × 10⁷ W/m²', F.compute('blackbody', { T: [5778] }).curves[0].total_W_m2 / 1e7, 6.32, 0.01);
+  // ∫B dλ over all λ (×π) equals σT⁴: Planck's law is right
+  { const T = 3000; let s = 0; for (let nm = 50; nm < 200000; nm += 5) s += S.planck(nm * 1e-9, T) * 5e-9; near('∫ πB dλ = σT⁴ (3000 K)', Math.PI * s / (K.sigma * T ** 4), 1, 0.003); }
+  near('Planck → Rayleigh–Jeans at long λ (100 μm, 3000 K)', S.planck(1e-4, 3000) / S.rayleighJeans(1e-4, 3000), 1, 0.03);
+  ok('Rayleigh–Jeans overshoots in the UV (300 nm, 3000 K) by over 1000×', S.rayleighJeans(3e-7, 3000) / S.planck(3e-7, 3000) > 1000);
+  ok('peak moves to shorter λ as T rises (T₂ > T₁)', (c => c[1].peak_nm < c[0].peak_nm)(F.compute('blackbody', {}).curves));
+  ok('glow: 1000 K is red, 10000 K is bluish', (r => r[0] > r[2])(S.blackbodyRGB(1000)) && (b => b[2] >= b[0])(S.blackbodyRGB(10000)));
+  for (const p of [{}, { T: [5000], classical: true }, { T: [1500, 2500, 4000] }, { mode: 'cavity' }, { mode: 'cavity', at: 2 }, { values: false }]) { let d = true; try { F.render('blackbody', p, { id: 'chk' }); } catch (x) { d = false; } ok(`blackbody ${JSON.stringify(p)} draws`, d); } }
 console.log(`physics tools (Chem 11 Ch 2): ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);
