@@ -61,7 +61,10 @@ const lines = [[3, 2, 656.279], [4, 2, 486.135], [5, 2, 434.047], [6, 2, 410.175
 lines.forEach(([a, b, nm]) => near(`H ${a}→${b} air λ (nm)`, H.transition(a, b).wavelength_air_nm, nm, 0.02));
 near('Lyman α vacuum λ (nm)', H.transition(2, 1).wavelength_nm, 121.567, 0.002);
 near('Lyman limit (nm)', 1e9 / K.RH, 91.176, 0.002);
-near('He⁺ 3→2 = ¼ of H Hα (Z² scaling)', H.transition(3, 2, 2).wavelength_nm / H.transition(3, 2).wavelength_nm, 0.25, 1e-9);
+near('He⁺ 3→2 ≈ ¼ of H Hα (Z², and a heavier nucleus)', H.transition(3, 2, 2).wavelength_nm / H.transition(3, 2).wavelength_nm, 0.25 * (1 + K.me / K.nucleus[2]) / (1 + K.me / K.mp), 1e-12);
+near('He II 4→3 (NIST 468.57 nm, air)', H.transition(4, 3, 2).wavelength_air_nm, 468.57, 0.02);
+near('He II Pickering 7→4 (NIST 541.15 nm, air)', H.transition(7, 4, 2).wavelength_air_nm, 541.15, 0.02);
+near('He II 2→1 (NIST 30.378 nm)', H.transition(2, 1, 2).wavelength_nm, 30.378, 0.003);
 near('Hα frequency (Hz) = c / 656.469 nm (NIST vacuum)', H.transition(3, 2).frequency_hz, 299792458 / 656.469e-9, 0.0002e14);
 near('air correction at 656 nm', H.transition(3, 2).wavelength_nm - airWavelength(H.transition(3, 2).wavelength_nm), 0.181, 0.003);
 

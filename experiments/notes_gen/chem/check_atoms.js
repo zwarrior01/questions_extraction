@@ -203,6 +203,13 @@ for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a !== b) for (cons
 ok('Fig 2.11 and Fig 2.16 draw', /<svg/.test(F.render('energy_levels', {}, { id: 'chk' })) && /<svg/.test(F.render('energy_levels', { mode: 'subshells' }, { id: 'chk' })) && /<svg/.test(F.render('energy_levels', { mode: 'subshells', split: 0.4 }, { id: 'chk' })));
 ok('Fig 2.11 Balmer arrows labelled 656, 486, 434, 410 nm', ['656 nm', '486 nm', '434 nm', '410 nm'].every(t => F.render('energy_levels', {}, { id: 'chk' }).includes(`>${t}</text>`)));
 ok('energy_levels refuses n_i = n_f', F.validate('energy_levels', { n_i: 2, n_f: 2 }).length > 0);
+// line_spectrum: hydrogen's visible lines are NIST's (air), violet bends more than red, every view draws
+{ const L = F.compute('line_spectrum', {}).lines.map(l => l.nm);
+  [656.3, 486.1, 434.1, 410.2, 397.0, 388.9].forEach(nm => ok(`H line ${nm} nm present`, L.some(x => Math.abs(x - nm) < 0.15), L.join(' ')));
+  ok('prism: 410 nm bends more than 656 nm (BK7 ≈ 39.8° vs 38.4°)', (c => c.deviation_410nm_deg > c.deviation_656nm_deg && Math.abs(c.deviation_656nm_deg - 38.4) < 0.2)(F.compute('line_spectrum', {}).prism)); }
+ok('He⁺ shows its 468.6 nm line', F.compute('line_spectrum', { species: 'He+' }).lines.some(l => Math.abs(l.nm - 468.6) < 0.1));
+ok('tap a line: selected toggles', (() => { const A = F.families.line_spectrum.act; const a = A({}, 'line:5'), b = A(a, 'line:5'); return a.selected === 5 && b.selected === null; })());
+for (const sp of ['H', 'He+', 'Li2+']) for (const p of [{}, { absorb: 1, selected: 0 }, { absorb: 0, at: 1.5 }]) { let okd = true; try { F.render('line_spectrum', Object.assign({ species: sp }, p), { id: 'chk' }); } catch (x) { okd = false; } ok(`line_spectrum ${sp} ${JSON.stringify(p)} draws`, okd); }
 ok('blank s, p, d draws', !F.validate('orbital_boxes', { blank: ['s', 'p', 'd'] }).length && /<rect/.test(F.render('orbital_boxes', { blank: ['s', 'p', 'd'] }, { id: 'chk' })));
 
 console.log(`atom engine: ${pass} checks pass, ${fails.length} fail`);

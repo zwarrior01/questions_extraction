@@ -2595,6 +2595,151 @@
         render(p, id, label) { return p.mode === 'subshells' ? renderSubshells(p, id, label) : renderTransitions(p, id, label); }
     });
 
+    /* ================================================================ LINE SPECTRA (NCERT Fig 2.10)
+       Emission: excited atoms → slit → prism → film: bright lines on dark. Absorption: white light through the cold
+       gas → slit → prism → film: the same wavelengths missing from a bright band. The lines are computed (Rydberg,
+       QXFigures.sci) for hydrogen-like species; other elements wait for line data with sources (NIST ASD).
+       The prism bends each wavelength by the real amount for BK7 glass (Sellmeier; 60° prism at minimum deviation);
+       the spread is only about a degree, so the drawing widens the fan and says so. */
+    const LINE_SPECIES = { H: 1, 'He+': 2, 'Li2+': 3 };
+    const SPECIES_NAME = { H: 'hydrogen', 'He+': 'He⁺', 'Li2+': 'Li²⁺' };
+    function linesOf(species, lo = 380, hi = 750) {
+        const Z = LINE_SPECIES[species], out = [];
+        for (let nl = 1; nl <= 11; nl++) for (let nh = nl + 1; nh <= 12; nh++) {
+            const t = HY.transition(nh, nl, Z), nm = t.wavelength_air_nm;
+            if (nm >= lo && nm <= hi) out.push({ nm, n_upper: nh, n_lower: nl, series: HY.SERIES[nl] || `n = ${nl}`, colour: SCI.wavelengthColour(nm) });
+        }
+        // brighter for the strong low-n jumps (a guide to the eye, not measured intensities)
+        out.forEach(l => { l.strength = Math.max(0.25, 1 / Math.pow(l.n_upper - l.n_lower, 0.9)); });
+        return out.sort((a, b) => a.nm - b.nm);
+    }
+    function bk7(nm) {                                   // refractive index of BK7 (Schott Sellmeier)
+        const L2 = Math.pow(nm / 1000, 2);
+        return Math.sqrt(1 + 1.03961212 * L2 / (L2 - 0.00600069867) + 0.231792344 * L2 / (L2 - 0.0200179144) + 1.01046945 * L2 / (L2 - 103.560653));
+    }
+    const deviation = nm => 2 * Math.asin(bk7(nm) * Math.sin(Math.PI / 6)) * 180 / Math.PI - 60;   // 60° prism, minimum deviation
+    const LS_PLAY = 3.2;
+    function renderLineSpectrum(p, id, label) {
+        const sp = p.species || 'H', lines = linesOf(sp), setup = p.absorb != null ? (p.absorb ? 'absorption' : 'emission') : p.setup || 'both', t = p.at, u = t == null ? 1 : clamp(t / LS_PLAY, 0, 1);
+        const sel = p.selected != null ? lines[p.selected] : null;
+        const W = 940, rowH = 200, rows = setup === 'both' ? ['emission', 'absorption'] : [setup];
+        const H = 30 + rows.length * rowH + (sel ? 150 : 10);
+        const ink = 'var(--ink, #22357A)', slitFill = '#9AA0AA';
+        let s = `<defs><linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FC"/><stop offset="0.6" stop-color="#D5E2EE"/><stop offset="1" stop-color="#AFC3D6"/></linearGradient>`
+            + `<radialGradient id="${id}-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9F5"/><stop offset="0.5" stop-color="#F3A6D3"/><stop offset="1" stop-color="#C0579A"/></radialGradient>`
+            + `<linearGradient id="${id}-white" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF0"/><stop offset="1" stop-color="#FFF3B8"/></linearGradient></defs>`;
+        const xs = 520, sw = 400, sh = 46, nm0 = 380, nm1 = 750, X = nm => xs + (nm - nm0) / (nm1 - nm0) * sw;
+        const phase = (a, b) => clamp((u - a) / (b - a), 0, 1);
+        rows.forEach((kind, ri) => {
+            const y0 = 30 + ri * rowH, cy = y0 + 70, em = kind === 'emission';
+            let g = tx(14, y0 + 20, em ? '(a) emission' : '(b) absorption', { size: 16, weight: 700 });
+            // source
+            if (em) {
+                g += `<g data-figpart="${id}:excited_sample"><circle cx="70" cy="${cy}" r="30" style="fill:url(#${id}-glow);stroke:#8E3C72" stroke-width="1.5"/>${line(70, cy - 40, 70, cy + 40, ink, 1.2)}${tx(70, cy + 54, `excited ${SPECIES_NAME[sp]}`, { size: 13, anchor: 'middle' })}</g>`;
+            } else {
+                g += `<g data-figpart="${id}:white_light"><rect x="34" y="${cy - 20}" width="40" height="40" rx="3" style="fill:#E6E8EC;stroke:${ink}" stroke-width="1.3"/><circle cx="78" cy="${cy}" r="6" style="fill:url(#${id}-white);stroke:${ink}" stroke-width="1"/>${tx(50, cy + 40, 'white light', { size: 13, anchor: 'middle' })}</g>`;
+                g += `<g data-figpart="${id}:absorbing_sample"><circle cx="150" cy="${cy}" r="18" style="fill:rgba(243,166,211,.25);stroke:${ink}" stroke-width="1.2"/>${tx(150, cy - 26, `cold ${SPECIES_NAME[sp]}`, { size: 13, anchor: 'middle' })}</g>`;
+            }
+            // slit and prism
+            g += `<g data-figpart="${id}:slit"><rect x="198" y="${cy - 34}" width="10" height="28" style="fill:${slitFill}"/><rect x="198" y="${cy + 6}" width="10" height="28" style="fill:${slitFill}"/>${tx(203, cy + 52, 'slit', { size: 13, anchor: 'middle' })}</g>`;
+            const P = [[280, cy - 50], [250, cy + 30], [310, cy + 30]];
+            g += `<g data-figpart="${id}:prism"><path d="M${P.map(q => q.join(',')).join(' L')} Z" style="fill:url(#${id}-glass);stroke:${ink}" stroke-width="1.4"/>${tx(280, cy + 50, 'prism', { size: 13, anchor: 'middle' })}</g>`;
+            // film, tilted like the book's
+            const fx = 430, fy = cy - 30;
+            g += `<g data-figpart="${id}:film"><path d="M${fx},${fy - 30} l26,-12 v80 l-26,12 z" style="fill:#F4F2EE;stroke:${ink}" stroke-width="1.3"/>${tx(fx + 14, fy - 50, 'film', { size: 13, anchor: 'middle' })}</g>`;
+            // light in: source → slit → prism
+            const inEnd = lerp(90, 270, phase(0, 0.3));
+            g += `<line x1="${em ? 100 : 84}" y1="${cy}" x2="${num(inEnd, 1)}" y2="${cy}" style="stroke:#F2C230" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+            // rays out of the prism to the film, fanned by the (exaggerated) deviation
+            // more deviation = bent further towards the prism's base (down): red lands highest on the film, violet lowest
+            const f = phase(0.3, 0.65), dRed = deviation(750), dVio = deviation(380);
+            const rayTo = nm => { const yEnd = fy - 22 + (deviation(nm) - dRed) / (dVio - dRed) * 62; return [lerp(296, fx + 8, f), lerp(cy + 2, yEnd, f)]; };
+            const raySet = em ? lines.map(l => [l.nm, l.colour, l.strength]) : Array.from({ length: 38 }, (_, i) => { const nm = 380 + i * 10; return [nm, SCI.wavelengthColour(nm), 1]; });
+            if (f > 0) raySet.forEach(([nm, col, st]) => { const [x2, y2] = rayTo(nm); g += `<line x1="296" y1="${cy + 2}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${col}" stroke-width="${em ? 2.4 : 2}" opacity="${num(em ? 0.4 + 0.6 * st : 0.5, 2)}"/>`; });
+            // the strip
+            const sy = cy - 20, shown = phase(0.65, 0.95);
+            g += tx(xs + sw / 2, sy - 26, 'increasing wavelength →', { size: 13, anchor: 'middle', color: C.pencil });
+            let strip = `<rect x="${xs}" y="${sy}" width="${sw}" height="${sh}" style="fill:#0E0E12"/>`;
+            if (!em) for (let nm = nm0; nm < nm1; nm += 2) strip += `<rect x="${num(X(nm), 1)}" y="${sy}" width="${num(X(nm + 2) - X(nm) + 0.5, 2)}" height="${sh}" style="fill:${SCI.wavelengthColour(nm)};opacity:${num(shown, 2)}"/>`;
+            lines.forEach((l, i) => {
+                const x = X(l.nm), isSel = p.selected === i;
+                const mark = em ? `<rect x="${num(x - 1.6, 1)}" y="${sy}" width="3.2" height="${sh}" style="fill:${l.colour};opacity:${num(shown * (0.35 + 0.65 * l.strength), 2)}"/>`
+                    : `<rect x="${num(x - 1.4, 1)}" y="${sy}" width="2.8" height="${sh}" style="fill:#0E0E12;opacity:${num(shown, 2)}"/>`;
+                const act = ` data-act="line:${i}" tabindex="0" role="button" aria-label="line at ${Math.round(l.nm)} nm" style="cursor:pointer"`;
+                strip += `<g${act}><rect x="${num(x - 7, 1)}" y="${sy - 4}" width="14" height="${sh + 8}" style="fill:transparent"/>${mark}${isSel ? `<rect x="${num(x - 5, 1)}" y="${sy - 4}" width="10" height="${sh + 8}" style="fill:none;stroke:${C.val}" stroke-width="2"/>` : ''}</g>`;
+            });
+            strip += `<rect x="${xs}" y="${sy}" width="${sw}" height="${sh}" style="fill:none;stroke:${ink}" stroke-width="1"/>`;
+            [400, 500, 600, 700].forEach(nm => { strip += line(X(nm), sy + sh, X(nm), sy + sh + 5, C.pencil, 1) + tx(X(nm), sy + sh + 18, String(nm), { size: 11, anchor: 'middle', color: C.pencil }); });
+            if (p.values !== false && shown > 0.5) lines.filter(l => l.strength > 0.3).forEach(l => { strip += tx(X(l.nm), sy - 6, String(Math.round(l.nm)), { size: 10, anchor: 'middle', color: C.ink }); });
+            g += `<g data-figpart="${id}:${kind}_spectrum">${strip}</g>` + tx(xs + sw / 2, sy + sh + 36, em ? 'Emission spectrum (nm)' : 'Absorption spectrum (nm)', { size: 14, anchor: 'middle' });
+            s += g;
+        });
+        s += tx(W - 10, H - 6, 'prism fan widened ×8 for clarity (real spread about 1.4°)', { size: 11, anchor: 'end', color: C.pencil });
+        if (sel) {
+            // which jump made the tapped line: a small level ladder
+            const y0 = 30 + rows.length * rowH, Z = LINE_SPECIES[sp], top = y0 + 6, bot = y0 + 120, xL = 520, xR = 700;
+            const yy = n => top + (HY.energy(n, Z).eV / HY.energy(1, Z).eV) * (bot - top) * 2.6 - 0;
+            const lvl = n => Math.min(bot, yy(n));
+            let g = '';
+            for (let n = 2; n <= Math.max(7, sel.n_upper); n++) g += line(xL, lvl(n), xR, lvl(n), C.pencil, n === sel.n_upper || n === sel.n_lower ? 1.6 : 0.8) + (n <= 4 || n === sel.n_upper ? tx(xR + 6, lvl(n) + 4, `n = ${n}`, { size: 11, color: C.pencil }) : '');
+            const up = setup === 'absorption', ya = lvl(up ? sel.n_lower : sel.n_upper), yb = lvl(up ? sel.n_upper : sel.n_lower), dir = up ? -1 : 1;
+            g += `<line x1="610" y1="${num(ya, 1)}" x2="610" y2="${num(yb - dir * 3, 1)}" style="stroke:${sel.colour}" stroke-width="3"/>`;
+            g += `<path d="M604,${num(yb - dir * 9, 1)} L610,${num(yb - dir, 1)} L616,${num(yb - dir * 9, 1)}" style="fill:${sel.colour}"/>`;
+            g += tx(30, y0 + 40, `${Math.round(sel.nm * 10) / 10} nm: the jump n = ${setup === 'absorption' ? `${sel.n_lower} → ${sel.n_upper}` : `${sel.n_upper} → ${sel.n_lower}`} (${sel.series} series)`, { size: 16, weight: 700 });
+            g += tx(30, y0 + 64, setup === 'absorption' ? 'In absorption the same jump runs upwards: the atom takes this photon out of the white light.' : 'Every atom making this jump gives out a photon of exactly this wavelength.', { size: 14 });
+            s += `<g data-figpart="${id}:jump">${g}</g>`;
+        }
+        return svgWrap(id, W, H, s, label || `Atomic ${setup === 'both' ? 'emission and absorption' : setup} spectra of ${SPECIES_NAME[sp]}`);
+    }
+    F.register('line_spectrum', {
+        title: 'Line spectra: emission and absorption through a slit and prism (NCERT Fig 2.10)',
+        use_when: 'Emission spectrum (excited atoms give bright lines), absorption spectrum (white light through a gas: dark lines at '
+            + 'the same wavelengths, the "photographic negative"), how a prism spreads light (shorter wavelengths bend more), '
+            + 'line spectra as fingerprints. Lines computed for hydrogen and hydrogen-like ions; tap a line to see the jump that '
+            + 'made it; Play sends the light through.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            setup: { type: 'string', enum: ['both', 'emission', 'absorption'], desc: '"both" as in the book (default)' },
+            species: { type: 'string', enum: Object.keys(LINE_SPECIES), desc: 'whose lines: H (default), He+, Li2+' },
+            absorb: { type: 'number', min: 0, max: 1, desc: 'one setup with a switch: 0 emission, 1 absorption (a slider; overrides setup)' },
+            selected: { type: 'number', min: 0, desc: 'index of the tapped line (set by a tap): shows the jump that made it' },
+            values: { type: 'boolean', desc: 'false hides the wavelength numbers (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the light goes through the slit and prism and the lines appear' }
+        },
+        parts: 'excited_sample, white_light, absorbing_sample, slit, prism, film, emission_spectrum, absorption_spectrum, jump',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (p.selected != null && (!Number.isInteger(p.selected) || p.selected >= linesOf(p.species || 'H').length)) errs.push('selected must be the index of a visible line');
+            return errs;
+        },
+        controls(p) { return p.absorb != null ? [{ param: 'absorb', label: 'spectrum', min: 0, max: 1, step: 1, names: ['emission', 'absorption'] }] : []; },
+        animate: { param: 'at', end: () => LS_PLAY, label: 't' },
+        act(p, action) {
+            const m = /^line:(\d+)$/.exec(action || '');
+            if (!m) return null;
+            const i = +m[1];
+            return Object.assign({}, p, { selected: p.selected === i ? null : i });
+        },
+        compute(p) {
+            const sp = p.species || 'H', lines = linesOf(sp);
+            return { species: sp, lines: lines.map(l => ({ nm: Math.round(l.nm * 10) / 10, jump: `${l.n_upper} → ${l.n_lower}`, series: l.series, colour: colourName(l.nm) })),
+                prism: { glass: 'BK7, 60°, minimum deviation', deviation_656nm_deg: Math.round(deviation(656.3) * 100) / 100, deviation_410nm_deg: Math.round(deviation(410.2) * 100) / 100 },
+                selected: p.selected != null && lines[p.selected] ? { nm: lines[p.selected].nm, jump: (p.absorb === 1 || (p.absorb == null && p.setup === 'absorption'))
+                    ? `${lines[p.selected].n_lower} → ${lines[p.selected].n_upper} (absorbed)` : `${lines[p.selected].n_upper} → ${lines[p.selected].n_lower}` } : null };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            const rows = [['visible lines', c.lines.slice().reverse().slice(0, 5).map(l => `${Math.round(l.nm)}`).join(', ') + ' nm …'],
+                ['prism bends', `656 nm by ${c.prism.deviation_656nm_deg}°, 410 nm by ${c.prism.deviation_410nm_deg}°: violet most`]];
+            if (c.selected) rows.push(['tapped line', `${Math.round(c.selected.nm)} nm from the jump ${c.selected.jump}`, 'good']);
+            else rows.push(['try', 'tap a line in a spectrum']);
+            return rows;
+        },
+        render: renderLineSpectrum
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,

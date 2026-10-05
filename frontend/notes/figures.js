@@ -1337,6 +1337,10 @@
             bWien: 2.897771955e-3       // Wien displacement, m K
         };
         K.RH = K.Rinf / (1 + K.me / K.mp);              // hydrogen (reduced mass): 1.09678 × 10⁷ m⁻¹
+        K.u = 1.66053906660e-27;                          // atomic mass unit, kg
+        // nucleus masses of the hydrogen-like species (atomic mass − Z electrons; binding energy negligible here)
+        K.nucleus = { 1: K.mp, 2: 4.001506179127 * K.u, 3: 7.0160034366 * K.u - 3 * K.me, 4: 9.0121831 * K.u - 4 * K.me, 5: 11.0093054 * K.u - 5 * K.me };
+        K.RZ = Z => K.Rinf / (1 + K.me / (K.nucleus[Z] || K.mp));   // Rydberg constant with that nucleus' reduced mass
         K.a0_nm = K.a0 * 1e9;
         K.eV = K.e;                                       // J per eV
         K.RH_J = K.h * K.c * K.RH;                        // 2.17869 × 10⁻¹⁸ J (NCERT prints 2.18 × 10⁻¹⁸ J)
@@ -1345,7 +1349,8 @@
         /* ---- colour of light of one wavelength (nm), as a screen can show it.
            Hue from the CIE 1931 2° colour-matching functions (Wyman, Sloan & Shirley 2013 multi-lobe fit) → linear
            sRGB; out-of-gamut negatives clipped, the brightest channel scaled to 1, then dimmed towards the ends of
-           vision (380–420 nm and 645–780 nm) the way the eye's response falls off. null outside 380–780 nm. */
+           vision (380–420 nm and 645–780 nm) the way the eye's response falls off. Beyond 650 nm the hue of 650 nm is
+           kept (the fit's tail turns green there; real deep red stays red). null outside 380–780 nm. */
         const g = (x, mu, s1, s2) => { const t = (x - mu) / (x < mu ? s1 : s2); return Math.exp(-0.5 * t * t); };
         function cie(nm) {
             return [1.056 * g(nm, 599.8, 37.9, 31.0) + 0.362 * g(nm, 442.0, 16.0, 26.7) - 0.065 * g(nm, 501.1, 20.4, 26.2),
@@ -1355,7 +1360,8 @@
         const gammaEnc = u => (u <= 0.0031308 ? 12.92 * u : 1.055 * Math.pow(u, 1 / 2.4) - 0.055);
         function wavelengthRGB(nm) {
             if (!(nm >= 380 && nm <= 780)) return null;
-            const [X, Y, Z] = cie(nm);
+            // the fit's red tail runs too green past ~650 nm (its ȳ lobe is too wide there); deep red keeps 650 nm's hue
+            const [X, Y, Z] = cie(Math.min(nm, 650));
             let rgb = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.2040 * Y + 1.0570 * Z]
                 .map(v => Math.max(0, v));
             const mx = Math.max(...rgb) || 1;
@@ -1438,10 +1444,10 @@
             return out;
         }
         // energy of level n, J and eV (hydrogen reduced-mass Rydberg; scales as Z²)
-        const energy = (n, Z = 1) => ({ J: -K.RH_J * Z * Z / (n * n), eV: -K.RH_eV * Z * Z / (n * n) });
+        const energy = (n, Z = 1) => { const J = -K.h * K.c * K.RZ(Z) * Z * Z / (n * n); return { J, eV: J / K.e }; };
         // a jump between two levels: photon wavelength (vacuum and air, nm), frequency, wavenumber and energy
         function transition(nHigh, nLow, Z = 1) {
-            const wn = K.RH * Z * Z * (1 / (nLow * nLow) - 1 / (nHigh * nHigh));   // 1/m
+            const wn = K.RZ(Z) * Z * Z * (1 / (nLow * nLow) - 1 / (nHigh * nHigh));   // 1/m, with the nucleus' reduced mass
             const nm = 1e9 / wn;
             return { wavenumber_per_m: wn, wavelength_nm: nm, wavelength_air_nm: airWavelength(nm), frequency_hz: K.c * wn,
                 energy_J: K.h * K.c * wn, energy_eV: K.h * K.c * wn / K.e };
