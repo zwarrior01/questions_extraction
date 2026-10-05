@@ -1470,6 +1470,41 @@
         };
     })();
 
+    /* ==========================================================================
+       Portraits of scientists: public-domain photographs only, each with its source and licence (checked on Wikimedia
+       Commons; record in experiments/notes_gen/chem/sources/portraits_ch2.json). Files: data/portraits/<key>.jpg.
+       ========================================================================== */
+    const PORTRAITS = {
+        planck: { name: 'Max Planck', years: '1858–1947', w: 500, h: 621, file: 'Max Planck 1933.jpg', licence: 'Public domain (PD-anon-70-EU)', by: 'unknown photographer, 1933' },
+        einstein: { name: 'Albert Einstein', years: '1879–1955', w: 500, h: 657, file: 'Einstein 1921 by F Schmutzer - restoration.jpg', licence: 'Public domain (PD-old-95)', by: 'Ferdinand Schmutzer, 1921 (restored by Adam Cuerden)' },
+        bohr: { name: 'Niels Bohr', years: '1885–1962', w: 500, h: 703, file: 'Niels Bohr.jpg', licence: 'Public domain (PD Sweden, PD US expired)', by: 'AB Lagrelius & Westphal, c. 1922' },
+        debroglie: { name: 'Louis de Broglie', years: '1892–1987', w: 300, h: 381, file: 'Broglie Big.jpg', licence: 'Public domain (PD old)', by: 'unknown photographer, 1929' },
+        heisenberg: { name: 'Werner Heisenberg', years: '1901–1976', w: 500, h: 738, file: 'Heisenberg 10.jpg', licence: 'Public domain (PD old)', by: 'unknown photographer, c. 1927' },
+        schrodinger: { name: 'Erwin Schrödinger', years: '1887–1961', w: 280, h: 396, file: 'Erwin Schrödinger (1933).jpg', licence: 'Public domain (PD Sweden)', by: 'Nobel Foundation, 1933' }
+    };
+    FAMILIES.portrait = {
+        title: 'Portrait of a scientist (public-domain photograph with its credit)',
+        use_when: 'The side boxes about scientists (NCERT Chem 11 Ch 2: Planck, Einstein, Bohr, de Broglie, Heisenberg, Schrödinger).',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            person: { type: 'string', required: true, enum: Object.keys(PORTRAITS), desc: 'who' },
+            credit: { type: 'boolean', desc: 'false hides the source line under the picture (keep it on in the notes)' }
+        },
+        parts: 'photo',
+        example: { person: 'bohr' },
+        validate(p) { return checkParams(this.params, p); },
+        compute(p) { const r = PORTRAITS[p.person]; return Object.assign({ src: `data/portraits/${p.person}.jpg`, source: `https://commons.wikimedia.org/wiki/File:${r.file.replace(/ /g, '_')}` }, r); },
+        render(p, id, label) {
+            const r = PORTRAITS[p.person], W = 300, ih = Math.round(W * r.h / r.w), H = ih + (p.credit === false ? 40 : 74);
+            return `<svg data-fig="${esc(id)}" class="fig-portrait" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label || `${r.name} (${r.years})`)}" font-family="Caveat, Kalam, cursive">`
+                + `<g data-figpart="${esc(id)}:photo"><image href="data/portraits/${esc(p.person)}.jpg" x="0" y="0" width="${W}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>`
+                + `<rect x="0.5" y="0.5" width="${W - 1}" height="${ih - 1}" style="fill:none;stroke:var(--ink)" stroke-width="1"/></g>`
+                + `<text x="${W / 2}" y="${ih + 28}" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${esc(r.name)} (${esc(r.years)})</text>`
+                + (p.credit === false ? '' : `<text x="${W / 2}" y="${ih + 50}" font-size="12" text-anchor="middle" style="fill:var(--pencil)">${esc(r.by)}</text><text x="${W / 2}" y="${ih + 65}" font-size="12" text-anchor="middle" style="fill:var(--pencil)">${esc(r.licence)}, Wikimedia Commons</text>`)
+                + '</svg>';
+        }
+    };
+
     const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact, sci };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
