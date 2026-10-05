@@ -189,6 +189,20 @@ ok('Thomson Al: 1 + 12 (centre + icosahedron)', TH('Al').shell_text === '1 + 12'
 ok('Thomson Na: neutral; Na+ carries +1', TH('Na').net_charge === 0 && TH('Na', 1).net_charge === 1 && TH('Na', 1).electrons === 10);
 for (let z = 1; z <= 30; z++) { const el = D.elements.find(e => e.z === z).symbol; let okz = true; try { F.render('atom', { element: el, view: 'thomson' }, { id: 'chk' }); F.render('atom', { element: el, view: 'thomson', at: 1.3, turn: 90 }, { id: 'chk' }); } catch (x) { okz = false; } ok(`Thomson ${el} draws (still and playing)`, okz); }
 ok('Thomson draws 60 electrons (Nd) and refuses 61 (Pm)', !F.validate('atom', { element: 'Nd', view: 'thomson' }).length && F.validate('atom', { element: 'Pm', view: 'thomson' }).length > 0);
+// energy_levels: Bohr's numbers (NCERT Problems 2.10, 2.11 and eq 2.13, 2.15) and every view draws
+const EL = p => F.compute('energy_levels', p);
+{ const j = EL({ n_i: 5, n_f: 2 }).jump;
+  ok('5 → 2: emission, Balmer, ΔE ≈ −4.58 × 10⁻¹⁹ J', j.kind === 'emission' && j.series === 'Balmer' && Math.abs(j.dE_J + 4.58e-19) < 0.01e-19, String(j.dE_J));
+  ok('5 → 2: λ ≈ 434 nm, ν ≈ 6.9 × 10¹⁴ Hz', Math.round(j.wavelength_air_nm) === 434 && Math.abs(j.frequency_hz - 6.905e14) < 0.01e14, `${j.wavelength_air_nm} ${j.frequency_hz}`); }
+ok('He⁺ n = 1: E = −8.72 × 10⁻¹⁸ J (Problem 2.11)', Math.abs(EL({ Z: 2 }).levels[0].E_J + 8.72e-18) < 0.01e-18);
+ok('He⁺ n = 1 radius 26.5 pm (Problem 2.11: 0.02645 nm)', Math.abs(EL({ Z: 2 }).levels[0].r_pm - 26.5) < 0.1);
+ok('H n = 2: E = −0.545 × 10⁻¹⁸ J', Math.abs(EL({}).levels[1].E_J + 0.545e-18) < 0.002e-18);
+ok('Lyman is ultraviolet, Paschen infrared', EL({ n_i: 2, n_f: 1 }).jump.region === 'ultraviolet' && EL({ n_i: 4, n_f: 3 }).jump.region === 'infrared');
+ok('1 → 3 is absorption with ΔE > 0', (j => j.kind === 'absorption' && j.dE_J > 0)(EL({ n_i: 1, n_f: 3 }).jump));
+for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a !== b) for (const Z of [1, 2, 3]) { let okj = true; try { F.render('energy_levels', { n_i: a, n_f: b, Z, at: 1.1 }, { id: 'chk' }); } catch (x) { okj = false; } ok(`energy_levels ${a} → ${b} Z=${Z} draws`, okj); }
+ok('Fig 2.11 and Fig 2.16 draw', /<svg/.test(F.render('energy_levels', {}, { id: 'chk' })) && /<svg/.test(F.render('energy_levels', { mode: 'subshells' }, { id: 'chk' })) && /<svg/.test(F.render('energy_levels', { mode: 'subshells', split: 0.4 }, { id: 'chk' })));
+ok('Fig 2.11 Balmer arrows labelled 656, 486, 434, 410 nm', ['656 nm', '486 nm', '434 nm', '410 nm'].every(t => F.render('energy_levels', {}, { id: 'chk' }).includes(`>${t}</text>`)));
+ok('energy_levels refuses n_i = n_f', F.validate('energy_levels', { n_i: 2, n_f: 2 }).length > 0);
 ok('blank s, p, d draws', !F.validate('orbital_boxes', { blank: ['s', 'p', 'd'] }).length && /<rect/.test(F.render('orbital_boxes', { blank: ['s', 'p', 'd'] }, { id: 'chk' })));
 
 console.log(`atom engine: ${pass} checks pass, ${fails.length} fail`);

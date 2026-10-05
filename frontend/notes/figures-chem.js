@@ -2397,6 +2397,204 @@
         }
     });
 
+    /* ================================================================ ENERGY LEVELS (NCERT Figs 2.11 and 2.16)
+       transitions  Bohr's levels of a hydrogen-like atom, Eₙ = −R_H Z²/n², drawn to scale (n = ∞ at 0), and the jumps
+                    between them; every number from QXFigures.sci (R_H, h, c), so 5 → 2 gives the book's 434 nm.
+       subshells    Fig 2.16: hydrogen (energy set by n alone: 2s = 2p) beside a many-electron atom (s < p < d, 4s below
+                    3d). The book's diagram is schematic and so is this one; a slider turns the electron–electron
+                    repulsion on, moving (a) into (b). */
+    const SCI = F.sci, HY = SCI.H;
+    const SERIES_REGION = { 1: 'ultraviolet', 2: 'visible', 3: 'infrared', 4: 'infrared', 5: 'infrared', 6: 'infrared' };
+    function colourName(nm) {                            // the usual bands; outside 380–750 nm, the region
+        if (nm < 380) return 'ultraviolet';
+        if (nm > 750) return 'infrared';
+        return nm < 450 ? 'violet' : nm < 495 ? 'blue' : nm < 570 ? 'green' : nm < 590 ? 'yellow' : nm < 620 ? 'orange' : 'red';
+    }
+    const BOOK_BALMER = { 3: 'Red', 4: 'Green', 5: 'Blue', 6: 'Violet' };   // the names NCERT prints under its Balmer arrows
+    function jump(ni, nf, Z) {
+        const hi = Math.max(ni, nf), lo = Math.min(ni, nf), t = HY.transition(hi, lo, Z), nm = t.wavelength_nm;
+        return { n_i: ni, n_f: nf, kind: ni > nf ? 'emission' : 'absorption', series: HY.SERIES[lo] || `n = ${lo}`,
+            region: nm < 380 ? 'ultraviolet' : nm > 750 ? 'infrared' : 'visible', dE_J: (ni > nf ? -1 : 1) * t.energy_J, dE_eV: (ni > nf ? -1 : 1) * t.energy_eV,
+            frequency_hz: t.frequency_hz, wavelength_nm: nm, wavelength_air_nm: t.wavelength_air_nm, wavenumber_per_cm: t.wavenumber_per_m / 100,
+            colour: SCI.wavelengthColour(nm), colour_name: colourName(nm) };
+    }
+    const sciText = (v, d = 3) => {                      // 4.58 × 10⁻¹⁹
+        if (!v) return '0';
+        const e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e);
+        return `${minus(m.toFixed(d - 1))} × 10${sup(String(e)).replace('-', '⁻')}`;
+    };
+    const ION_NAME = { 1: 'H', 2: 'He⁺', 3: 'Li²⁺', 4: 'Be³⁺', 5: 'B⁴⁺' };
+    const EL_STEP = 2.6;                                 // seconds a jump takes when played
+    // Fig 2.16 positions (fraction of the height above 1s): (a) by n alone, (b) the book's many-electron order
+    const LEV_A = { 1: 0, 2: 0.45, 3: 0.78, 4: 0.95 };
+    const LEV_B = { '1s': 0, '2s': 0.23, '2p': 0.33, '3s': 0.43, '3p': 0.53, '4s': 0.65, '3d': 0.71, '4p': 0.82 };
+    function renderSubshells(p, id, label) {
+        const split = p.split, two = split == null, W = two ? 560 : 380, H = 470, base = 420, top = 70, h = base - top;
+        const keysA = ['1s', '2s', '2p', '3s', '3p', '3d'], keysB = ['1s', '2s', '2p', '3s', '3p', '4s', '3d'];
+        const red = 'var(--red, #C0392B)';
+        const panel = (x0, keys, u, tag, fadeIn) => {
+            let s = line(x0 + 10, base + 14, x0 + 10, top - 18, C.ink, 1.6) + `<path d="M${x0 + 4},${top - 12} L${x0 + 10},${top - 24} L${x0 + 16},${top - 12}" style="fill:${C.ink}"/>`;
+            keys.forEach(k => {
+                const n = +k[0], l = L.indexOf(k[1]), f = lerp(LEV_A[n], LEV_B[k] != null ? LEV_B[k] : LEV_A[n], u), y = base - f * h;
+                const x = x0 + 30 + l * 70 + (u > 0.5 && k === '3d' ? 30 : 0), orb = 2 * l + 1, dw = 11;
+                let g = line(x0 + 10, y, x0 + 16, y, red, 1.6);
+                for (let m = 0; m < orb; m++) g += line(x + m * (dw + 3), y, x + m * (dw + 3) + dw, y, ORB[l], 2.6);
+                g += subLabel(x + (orb * (dw + 3)) / 2, y + 20, k, { size: 16, color: ORB[l] });
+                s += `<g data-figpart="${id}:${k}"${fadeIn && fadeIn[k] != null ? ` style="opacity:${num(fadeIn[k], 2)}"` : ''}>${g}</g>`;
+            });
+            if (tag) s += tx(x0 + 10, base + 40, tag, { size: 16 });
+            return s;
+        };
+        let s;
+        if (two) s = panel(20, keysA, 0, '(a) hydrogen') + panel(300, keysB, 1, '(b) many electrons');
+        else s = panel(30, keysB, split, split < 0.02 ? 'hydrogen: energy set by n alone' : split > 0.98 ? 'many electrons: s < p < d' : 'repulsion switching on …', { '4s': clamp(split * 1.6, 0, 1) });
+        s += tx(W - 10, 18, 'schematic: the order is real, the spacing is not to scale', { size: 12, anchor: 'end', color: C.pencil });
+        s += tx(two ? 30 : 40, top - 34, 'energy', { size: 14, color: C.pencil });
+        return svgWrap(id, W, H, s, label || 'Energy level diagrams: hydrogen and a many-electron atom');
+    }
+    function renderTransitions(p, id, label) {
+        const Z = p.Z || 1, nmax = p.n_max || 6, E1 = HY.energy(1, Z).eV;
+        const book = p.n_i == null, W = 640, H = book ? 560 : 640, top = 54, bot = 500, xL = 80, xR = 540;
+        const y = n => top + (HY.energy(n, Z).eV / E1) * (bot - top);       // E = 0 at the top, E₁ at the bottom
+        const ink = 'var(--ink, #22357A)', arrowCol = '#2E3A9A';
+        // one arrowhead per colour (context-stroke is not drawn everywhere)
+        const heads = new Map(), mk = col => { if (!heads.has(col)) heads.set(col, `${id}-a${heads.size}`); return `marker-end="url(#${heads.get(col)})"`; };
+        const withHeads = body => `<defs>${[...heads].map(([col, mid]) => `<marker id="${mid}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:${col}"/></marker>`).join('')}</defs>${body}`;
+        let s = '';
+        s += `<rect x="${xL}" y="${top - 18}" width="${xR - xL}" height="${bot - top + 34}" style="fill:#FBE3CF;opacity:.8"/>`;
+        // the levels
+        // labels never closer than 14 px: from n = 1 upwards each is pushed up if needed (the book staggers them too)
+        const labY = {}, gap = 14;
+        let last = Infinity;
+        for (let n = 1; n <= nmax; n++) { labY[n] = Math.min(y(n) + 5, last - gap); last = labY[n]; }
+        labY.inf = Math.min(top + 5, last - gap);
+        s += `<g data-figpart="${id}:levels">` + `<line x1="${xL}" y1="${top}" x2="${xR}" y2="${top}" style="stroke:${ink}" stroke-width="1.3" stroke-dasharray="7 5"/>` + tx(xR + 8, labY.inf, 'n = ∞', { size: 14 }) + tx(xL - 10, top + 5, '0', { size: 15, anchor: 'end' });
+        for (let n = 1; n <= nmax; n++) {
+            s += line(xL, y(n), xR, y(n), ink, n <= 3 ? 1.6 : 1.2) + tx(xR + 8, labY[n], `n = ${n}`, { size: n > 3 ? 13 : 15 });
+            if (!book && p.values !== false && n <= 4) s += tx(xL - 8, y(n) + 4, `${minus(HY.energy(n, Z).eV.toFixed(2))} eV`, { size: 11, anchor: 'end', color: C.pencil });
+        }
+        s += '</g>';
+        s += `<text transform="translate(26 ${num((top + bot) / 2 + 100, 1)}) rotate(-90)" font-size="15" style="fill:${ink}">Energy</text>`
+            + `<line x1="22" y1="${(top + bot) / 2 + 30}" x2="22" y2="${(top + bot) / 2 - 20}" style="stroke:${ink}" stroke-width="1.4" ${mk(ink)}/>`;
+        // the series (book: Lyman at the left, Balmer in the middle, Paschen at the right)
+        const series = p.series || [1, 2, 3], band = { 1: [104, 30], 2: [250, 28], 3: [384, 22], 4: [452, 14], 5: [486, 10] };
+        const fade = !book ? 0.28 : 1;
+        series.forEach(lo => {
+            const [x0, dx] = band[lo] || [400, 12];
+            let g = '';
+            for (let hi = lo + 1; hi <= nmax; hi++) {
+                const j = jump(hi, lo, Z), x = x0 + (hi - lo - 1) * dx, col = j.region === 'visible' ? j.colour : arrowCol;
+                g += `<line x1="${x}" y1="${num(y(hi), 1)}" x2="${x}" y2="${num(y(lo) - 2, 1)}" style="stroke:${col}" stroke-width="2.2" ${mk(col)}/>`;
+                if (lo === 2 && Z === 1 && hi <= 6 && book) {
+                    const mode = p.colour_names || 'nm';
+                    const nm = mode === 'nm' ? `${Math.round(j.wavelength_air_nm)} nm` : mode === 'bands' ? colourName(j.wavelength_air_nm) : BOOK_BALMER[hi];
+                    g += `<text transform="translate(${x + 4} ${num(y(lo) + 8, 1)}) rotate(90)" font-size="13" style="fill:${ink}">${esc(nm[0].toUpperCase() + nm.slice(1))}</text>`;
+                }
+            }
+            const name = `${HY.SERIES[lo]} series (${SERIES_REGION[lo]})`;
+            const ly = lo === 1 ? (y(1) + y(2)) / 2 + 40 : lo === 2 ? (y(2) + y(3)) / 2 + 12 : y(lo) + 18 + (lo - 3) * 16;
+            const lx = lo === 1 ? x0 + 6 * dx + 10 : lo === 2 ? x0 + 4 * dx + 16 : xR - 6;
+            g += tx(lx, ly, name, { size: 14, anchor: lo >= 3 ? 'end' : 'start' });
+            s += `<g data-figpart="${id}:${HY.SERIES[lo].toLowerCase()}" style="opacity:${fade}">${g}</g>`;
+        });
+        if (book) return svgWrap(id, W, H, withHeads(s), label || 'Transitions of the electron in the hydrogen atom');
+        // one jump, drawn bold, with its photon
+        const j = jump(p.n_i, p.n_f, Z), x = xR - 84, yi = y(p.n_i), yf = y(p.n_f), col = j.region === 'visible' ? j.colour : arrowCol;
+        const t = p.at, u = t == null ? 1 : clamp(t / EL_STEP, 0, 1);
+        const em = j.kind === 'emission';
+        // emission: the electron falls (first half), then the photon leaves; absorption: the photon arrives, then it rises
+        const uMove = em ? clamp(u / 0.5, 0, 1) : clamp((u - 0.5) / 0.5, 0, 1), uPh = em ? clamp((u - 0.5) / 0.5, 0, 1) : clamp(u / 0.5, 0, 1);
+        const ye = lerp(yi, yf, ease(uMove));
+        s += `<g data-figpart="${id}:jump"><line x1="${x}" y1="${num(yi, 1)}" x2="${x}" y2="${num(yf + (em ? -3 : 3), 1)}" style="stroke:${col}" stroke-width="3.4" ${mk(col)}/>`;
+        s += circle(x, ye, 7, C.e, '#173A80', 1) + `<text x="${x}" y="${num(ye + 4, 1)}" font-size="11" text-anchor="middle" style="fill:#fff">−</text>`;
+        // the photon: a short wave packet moving out (emission) or in (absorption), its wavelength drawn to taste
+        const yP = (yi + yf) / 2, along = em ? lerp(x + 40, x + 66, uPh) : lerp(x + 66, x + 40, uPh);
+        if ((em && u > 0.5) || (!em && u < 0.999) || t == null) {
+            let d = '';
+            for (let k = 0; k <= 40; k++) { const xx = along + k * 1.0 - 20, env = Math.sin(Math.PI * k / 40); d += `${k ? 'L' : 'M'}${num(xx, 1)},${num(yP + 9 * env * Math.sin(k * 0.9), 1)} `; }
+            s += `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="2"/>`;
+            s += `<line x1="${num(along + (em ? 22 : -22), 1)}" y1="${yP}" x2="${num(along + (em ? 32 : -32), 1)}" y2="${yP}" style="stroke:${col}" stroke-width="2" ${mk(col)}/>`;
+        }
+        const lowest = Math.min(p.n_i, p.n_f), labelY = lowest === 1 ? (y(1) + y(2)) / 2 : Math.max(yi, yf) + 24;
+        s += `<text x="${x - 12}" y="${num(labelY, 1)}" font-size="15" font-weight="700" text-anchor="end" style="fill:${ink};stroke:#FBE3CF;stroke-width:4;paint-order:stroke">${p.n_i} → ${p.n_f}: ${j.kind}</text></g>`;
+        // where the photon lands: a strip from 50 nm (UV) to 5000 nm (IR), log scale, with the visible band in colour
+        const sx0 = 80, sx1 = 600, sy = 580, lmin = Math.log10(10), lmax = Math.log10(5000), X = nm => sx0 + (Math.log10(nm) - lmin) / (lmax - lmin) * (sx1 - sx0);
+        let strip = `<rect x="${sx0}" y="${sy}" width="${num(X(380) - sx0, 1)}" height="18" style="fill:#5B4B8A;opacity:.25"/><rect x="${num(X(750), 1)}" y="${sy}" width="${num(sx1 - X(750), 1)}" height="18" style="fill:#8A3B2B;opacity:.25"/>`;
+        for (let nm = 380; nm < 750; nm += 4) strip += `<rect x="${num(X(nm), 1)}" y="${sy}" width="${num(X(nm + 4) - X(nm) + 0.6, 2)}" height="18" style="fill:${SCI.wavelengthColour(nm)}"/>`;
+        strip += tx((sx0 + X(380)) / 2, sy + 34, 'ultraviolet', { size: 12, anchor: 'middle', color: C.pencil }) + tx((X(380) + X(750)) / 2, sy + 34, 'visible', { size: 12, anchor: 'middle', color: C.pencil })
+            + tx((X(750) + sx1) / 2, sy + 34, 'infrared', { size: 12, anchor: 'middle', color: C.pencil });
+        [10, 100, 1000].forEach(nm => { strip += line(X(nm), sy + 18, X(nm), sy + 23, C.pencil, 1) + tx(X(nm), sy - 4, `${nm} nm`, { size: 11, anchor: 'middle', color: C.pencil }); });
+        series.forEach(lo => { for (let hi = lo + 1; hi <= nmax; hi++) { const nm = HY.transition(hi, lo, Z).wavelength_nm; if (nm > 10 && nm < 5000) strip += line(X(nm), sy - 2, X(nm), sy + 20, C.ink, 0.8); } });
+        const jx = X(clamp(j.wavelength_nm, 10, 5000)), off = j.wavelength_nm < 10 || j.wavelength_nm > 5000;
+        strip += `<path d="M${num(jx, 1)},${sy - 3} l-6,-10 h12 z" style="fill:${C.ink}"/>` + tx(jx, sy - 16, `${off ? (j.wavelength_nm < 10 ? '← ' : '') : ''}${j.wavelength_nm < 100 ? j.wavelength_nm.toFixed(1) : Math.round(j.wavelength_nm)} nm${off && j.wavelength_nm > 5000 ? ' →' : ''}`, { size: 13, anchor: 'middle', weight: 700 });
+        s += `<g data-figpart="${id}:spectrum">${strip}</g>`;
+        s += tx(W - 10, 24, `${ION_NAME[Z]}${Z > 1 ? ` (Z = ${Z})` : ''}: Eₙ = −${Math.abs(HY.energy(1, Z).eV).toFixed(1)} eV × 1/n²`, { size: 15, anchor: 'end' });
+        return svgWrap(id, W, H, withHeads(s), label || `${ION_NAME[Z]}: ${p.n_i} → ${p.n_f}`);
+    }
+    F.register('energy_levels', {
+        title: 'Energy levels: Bohr\'s hydrogen levels with spectral transitions; orbital energies in H and many-electron atoms',
+        use_when: 'NCERT Fig 2.11 (Lyman, Balmer, Paschen transitions; Eₙ = −2.18 × 10⁻¹⁸ J Z²/n², to scale) and Fig 2.16 '
+            + '(hydrogen: 2s = 2p; many electrons: s < p < d, 4s < 3d). To understand them: pick n_i and n_f (and Z for He⁺, '
+            + 'Li²⁺): the figure gives ΔE, ν, λ, the wavenumber, emission or absorption, the series and where the photon '
+            + 'falls in the spectrum, and Play shows the jump; in Fig 2.16 a slider switches on electron–electron repulsion.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mode: { type: 'string', enum: ['transitions', 'subshells'], desc: '"transitions" Fig 2.11 (default); "subshells" Fig 2.16' },
+            Z: { type: 'number', min: 1, max: 5, desc: 'hydrogen-like species: 1 H, 2 He⁺, 3 Li²⁺, 4 Be³⁺ (a slider)' },
+            n_max: { type: 'number', min: 3, max: 8, desc: 'highest level drawn (default 6)' },
+            series: { type: 'array', desc: 'lower levels of the series to draw: [1, 2, 3] = Lyman, Balmer, Paschen (default); 4 Brackett, 5 Pfund' },
+            n_i: { type: 'number', min: 1, max: 8, desc: 'one jump: the starting level (a slider); with n_f' },
+            n_f: { type: 'number', min: 1, max: 8, desc: 'one jump: the final level (a slider)' },
+            colour_names: { type: 'string', enum: ['nm', 'book', 'bands'], desc: 'Balmer labels: "nm" the wavelengths 656, 486, 434, 410 nm (default); "book" Red, Green, Blue, Violet as printed; "bands" the colour name of the real wavelength' },
+            split: { type: 'number', min: 0, max: 1, desc: 'subshells: one panel, electron–electron repulsion from 0 (hydrogen) to 1 (many electrons) (a slider); without it both panels' },
+            values: { type: 'boolean', desc: 'false hides energies and the numbers of the jump (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the electron jumps and the photon leaves or arrives' }
+        },
+        parts: 'levels, lyman, balmer, paschen (series arrows), jump, spectrum; 1s, 2s, 2p … (subshells mode)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            ['Z', 'n_max', 'n_i', 'n_f'].forEach(k => { if (p[k] != null && !Number.isInteger(p[k])) errs.push(`${k} must be a whole number`); });
+            const nmax = p.n_max || 6;
+            if ((p.n_i == null) !== (p.n_f == null)) errs.push('give both n_i and n_f');
+            if (p.n_i != null && (p.n_i > nmax || p.n_f > nmax)) errs.push(`n_i and n_f must be at most n_max (${nmax})`);
+            if (p.n_i != null && p.n_i === p.n_f) errs.push('n_i and n_f must differ');
+            (p.series || []).forEach(v => { if (!Number.isInteger(v) || v < 1 || v >= nmax) errs.push(`series ${v}: a lower level from 1 to ${nmax - 1}`); });
+            if (p.mode === 'subshells' && (p.n_i != null || p.Z > 1)) errs.push('subshells mode has no jump or Z');
+            return errs;
+        },
+        controls(p) {
+            if (p.mode === 'subshells') return p.split != null ? [{ param: 'split', label: 'electron–electron repulsion', min: 0, max: 1, step: 0.05 }] : [];
+            const nmax = p.n_max || 6, c = [];
+            if (p.n_i != null) c.push({ param: 'n_i', label: 'from level n', min: 1, max: nmax, step: 1 }, { param: 'n_f', label: 'to level n', min: 1, max: nmax, step: 1 });
+            if (p.Z != null) c.push({ param: 'Z', label: 'Z (H, He⁺, Li²⁺ …)', min: 1, max: 4, step: 1 });
+            return c;
+        },
+        animate: { param: 'at', end: p => (p.mode !== 'subshells' && p.n_i != null && p.n_i !== p.n_f ? EL_STEP : 0), label: 't' },
+        compute(p) {
+            const Z = p.Z || 1;
+            if (p.mode === 'subshells') return { hydrogen: '1s < 2s = 2p < 3s = 3p = 3d < 4s = 4p = 4d = 4f', many_electron: 's < p < d within a shell; 4s < 3d (the (n + l) rule)', split: p.split == null ? null : p.split };
+            const levels = [];
+            for (let n = 1; n <= (p.n_max || 6); n++) { const e = HY.energy(n, Z); levels.push({ n, E_J: e.J, E_eV: e.eV, r_pm: Math.round(SCI.K.a0 * 1e12 * n * n / Z * 10) / 10 }); }
+            const out = { species: ION_NAME[Z], Z, levels };
+            if (p.n_i != null && p.n_i !== p.n_f) out.jump = jump(p.n_i, p.n_f, Z);
+            return out;
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.mode === 'subshells') return [['hydrogen', c.hydrogen], ['many electrons', c.many_electron]];
+            if (!c.jump) return [['E₁', `${minus(c.levels[0].E_eV.toFixed(2))} eV = ${sciText(c.levels[0].E_J)} J`]];
+            const j = c.jump, ion = -c.levels[Math.min(p.n_i, p.n_f) - 1].E_eV;
+            return [['jump', `${p.n_i} → ${p.n_f}: ${j.kind}${j.series ? `, ${j.series} series` : ''}`],
+                ['ΔE', `${sciText(j.dE_J)} J (${minus(j.dE_eV.toFixed(2))} eV)`], ['frequency ν = |ΔE|/h', `${sciText(j.frequency_hz)} Hz`],
+                ['wavelength λ = c/ν', `${j.wavelength_nm < 1000 ? j.wavelength_nm.toFixed(1) : Math.round(j.wavelength_nm)} nm (${j.region}${j.region === 'visible' ? `, ${j.colour_name}` : ''})`],
+                ['wavenumber', `${Math.round(j.wavenumber_per_cm).toLocaleString('en-US').replace(/,/g, ' ')} cm⁻¹`],
+                [`radius of orbit n = ${p.n_f}`, `${c.levels[p.n_f - 1].r_pm} pm`], [`to ionise from n = ${Math.min(p.n_i, p.n_f)}`, `${ion.toFixed(2)} eV`]];
+        },
+        render(p, id, label) { return p.mode === 'subshells' ? renderSubshells(p, id, label) : renderTransitions(p, id, label); }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
