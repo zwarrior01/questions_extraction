@@ -179,3 +179,11 @@ def test_align_maps_unnumbered_topics_and_new_markers(tmp_path, monkeypatch):
     # M2 named the other copy's subtopic: it lands on the kept copy's same-named subtopic
     assert "@@T 1.3@@" in recs[0]["text"] and "@@S 1.3-S1@@" in recs[0]["text"] and "Mass per cent@@" not in recs[0]["text"]
     assert [sec for sec, _, _ in tax] == ["1.3"] and tax[0][2][0][1]["id"] == "s-mass2"
+
+
+def test_figure_finds_the_section_of_its_caption():
+    recs = [{"page": 3, "figures": [], "text": "## 2.1 DISCOVERY\n\n[Figure Fig.2.2: e/m apparatus]\n\n## 2.2 ATOMIC MODELS\n\n"
+                                               "[Figure 2.3: Millikan]"}]
+    at = tt.sections_by_page(recs)
+    assert at[(3, tt.fig_key("Fig.2.2"))] == "2.1" and at[(3, tt.fig_key("Fig. 2.3"))] == "2.2"
+    assert tt.fig_key("Figure 2.1 (a)") == tt.fig_key("Fig. 2.1(a)")

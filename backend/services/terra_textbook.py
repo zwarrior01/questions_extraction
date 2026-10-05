@@ -158,6 +158,11 @@ def label_key(label) -> str:
     return f"Fig. {m.group(1)}" + (f" {m.group(2).lower()}" if m.group(2) else "") if m else str(label or "").strip()
 
 
+def fig_key(label) -> str:
+    """One key for a figure label wherever it is written: 'Fig. 2.9', 'Fig.2.9', 'Figure 2.9 (a)' -> 'fig.2.9(a)'."""
+    return re.sub(r"\s", "", label_key(label)).lower()
+
+
 def body(lines: List[str]) -> str:
     return "\n".join(l for l in lines if not PAGE_LINE.match(l.strip()))
 
@@ -879,11 +884,21 @@ def sections_by_page(recs) -> Dict[Tuple[int, str], Optional[str]]:
                 current = h.group(1)
             elif END_HEAD.match(line):
                 current, ended = None, True
-            f = re.match(r"\[Figure\s+([^\]:]+)", line)
+            f = re.match(r"\[Figure\s+(?:Fig(?:ure)?\.?\s*)?([^\]:]+)", line)   # "[Figure 2.6: ..." / "[Figure Fig.2.9: ..."
             if f:
-                at_fig[(r["page"], re.sub(r"\s", "", label_key("Fig. " + f.group(1))).lower())] = current
+                at_fig[(r["page"], fig_key("Fig. " + f.group(1)))] = current
+            elif current and not ended:   # first mention in the text ("as shown in Fig. 2.3"): ("ref", key)
+                for a, b in FIGREF.findall(line):
+                    at_fig.setdefault(("ref", fig_key(f"Fig. {a}{(' ' + b) if b else ''}")), current)
         r["_section_end"] = current
     return at_fig
+
+
+def figure_section(at_fig, page: int, label: str, page_end: Optional[str]) -> Optional[str]:
+    """Where the text first refers to the figure, else where its caption is printed (on two-column pages Terra may
+    write a caption after the next heading), else the section the page ends in (portraits, unnumbered drawings)."""
+    key = fig_key(label)
+    return at_fig.get(("ref", key)) or at_fig.get((page, key)) or page_end
 
 
 def widen(img, px, step=0.01, most=0.08, ink=200, share=0.01):
@@ -922,11 +937,11 @@ def crop_figures(recs, images: Dict[int, Any], out_dir: str) -> List[Dict[str, A
         W, H = img.size
         for k, f in enumerate(r["figures"], 1):
             label = label_key(f.get("label"))
-            key = re.sub(r"\s", "", label).lower().replace("fig.", "")
-            section = at_fig.get((r["page"], key))
-            if not label:   # a drawing with no "Fig." number (e.g. inside an activity box)
+            # the section where its caption is printed; a figure with no "Fig." number (portrait, activity box) or
+            # no caption line takes the section the page ends in
+            section = figure_section(at_fig, r["page"], label, r["_section_end"])
+            if not label:
                 label = f"Unnumbered figure p{r['page']}" + (f" ({k})" if len(r["figures"]) > 1 else "")
-                section = r["_section_end"]
             if label in seen:
                 continue   # the same figure listed twice (e.g. on two pages): keep the first
             try:
@@ -967,6 +982,101 @@ def store_figures(sb, chapter_id: str, model: str, figures, out_dir: str, topic_
     json.dump({"chapter_id": chapter_id, "figures": manifest}, open(os.path.join(folder, f"{chapter_id}.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     return len(manifest)
+
+
+PLACE_PROMPT = """Each figure below is printed on a page of the NCERT chapter "{chapter}" where more than one section
+appears, and the text never names it, so its place is unclear. From its caption and the words inside it, decide which
+of its candidate sections it illustrates - by meaning, not by where it is printed: a side box, an apparatus or a
+scientist's portrait belongs to the section (see its subtopics) that teaches that experiment or that person's work,
+even when the box was printed next to another section's text.
+
+{figures}
+
+Return only JSON: {{"figures": [{{"id": "F1", "section": "2.1"}}]}}"""
+
+
+def page_sections(recs) -> Dict[int, List[Tuple[Optional[str], str]]]:
+    """page -> [(section, its text on that page)], the first being the section carried over from the page before."""
+    out, current, ended = {}, None, False
+    for r in sorted(recs, key=lambda r: r["page"]):
+        parts = [[current, []]]
+        for line in strip_marks(r["text"]).splitlines():
+            h = SECTION_HEAD.match(line)
+            if END_HEAD.match(line):
+                current, ended = None, True
+                parts.append([None, []])
+            elif h and not ended:
+                current = h.group(1)
+                parts.append([current, []])
+            parts[-1][1].append(line)
+        out[r["page"]] = [(s, "\n".join(ls)) for s, ls in parts if s and "\n".join(ls).strip()]
+    return out
+
+
+def relink_figures(chapter_id: str, model: Optional[str] = None) -> Dict[str, Any]:
+    """Sets each stored figure's section/topic from the latest Terra page copies and rewrites the manifest: the
+    section whose text first names the figure, else - when its page holds more than one section - Terra picks one
+    from the caption and inner labels (one text-only call; code keeps only a candidate), else the caption's place.
+    Runs at the end of run_chapter; also repairs figures stored before the label-key fix (Oct 5)."""
+    sb = _sb()
+    run = latest_run(chapter_id)
+    if not run:
+        return {"chapter_id": chapter_id, "updated": 0, "note": "no Terra run"}
+    recs = sb.table("textbook_pages").select("page,text").eq("chapter_id", chapter_id).eq("run_id", run).order("page").execute().data or []
+    at_fig = sections_by_page(recs)
+    end_of = {r["page"]: r["_section_end"] for r in recs}
+    by_page = page_sections(recs)
+    tax = taxonomy(sb, chapter_id)
+    topic_ids = {sec: t["id"] for sec, t, _ in tax}
+    titles = {sec: t["name"] + " (subtopics: " + "; ".join(x["name"] for _, x in subs) + ")" for sec, t, subs in tax}
+    rows = sb.table("textbook_figures").select("id,label,caption,inner_labels,page,section_number,topic_id,image_url") \
+        .eq("chapter_id", chapter_id).order("page").execute().data or []
+    picked, unclear = {}, []
+    for row in rows:
+        cands = list(dict.fromkeys(s for s, _ in by_page.get(row["page"], [])))
+        if not at_fig.get(("ref", fig_key(row["label"]))) and len(cands) > 1:
+            unclear.append((row, cands))
+    usage = None
+    if unclear:
+        name = (sb.table("chapters").select("name").eq("id", chapter_id).execute().data or [{}])[0].get("name") or ""
+        blocks = []
+        for k, (row, cands) in enumerate(unclear, 1):
+            texts = dict(by_page[row["page"]])
+            blocks.append(f"F{k}: {row['label']} - caption: \"{row.get('caption') or ''}\"; words inside: {row.get('inner_labels') or []}\n" +
+                          "\n".join(f"  candidate {s} {titles.get(s, '')}: \"{' '.join(texts.get(s, '').split())[:500]}\"" for s in cands))
+        prompt = PLACE_PROMPT.format(chapter=name, figures="\n\n".join(blocks))
+        cache_path = os.path.join(DATA_DIR, chapter_id, "figure_place.json")
+        cache = json.load(open(cache_path, encoding="utf-8")) if os.path.exists(cache_path) else {}
+        if cache.get("prompt") == prompt:
+            ans = cache["body"]
+        else:
+            from backend.services.llm_providers import get_chat_client
+            resp = get_chat_client("openai").chat.completions.create(
+                model=model or _models()[0], reasoning_effort="low", max_completion_tokens=4000,
+                messages=[{"role": "user", "content": prompt}])
+            ans, usage = _json(resp.choices[0].message.content), {"prompt": resp.usage.prompt_tokens, "completion": resp.usage.completion_tokens}
+            os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+            json.dump({"prompt": prompt, "body": ans, "usage": usage}, open(cache_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        for a in ans.get("figures") or []:
+            m = re.match(r"F(\d+)$", str(a.get("id") or ""))
+            if m and 1 <= int(m.group(1)) <= len(unclear):
+                row, cands = unclear[int(m.group(1)) - 1]
+                if str(a.get("section")) in cands:
+                    picked[row["id"]] = str(a.get("section"))
+    updated = 0
+    for row in rows:
+        sec = picked.get(row["id"]) or figure_section(at_fig, row["page"], row["label"], end_of.get(row["page"]))
+        if sec != row["section_number"] or topic_ids.get(sec) != row["topic_id"]:
+            sb.table("textbook_figures").update({"section_number": sec, "topic_id": topic_ids.get(sec)}).eq("id", row["id"]).execute()
+            row.update(section_number=sec, topic_id=topic_ids.get(sec))
+            updated += 1
+    folder = os.path.join(os.path.dirname(DATA_DIR), "textbook_figures")
+    os.makedirs(folder, exist_ok=True)
+    manifest = [{k: r[k] for k in ("label", "caption", "inner_labels", "page", "section_number", "topic_id", "image_url")} for r in rows]
+    json.dump({"chapter_id": chapter_id, "figures": manifest}, open(os.path.join(folder, f"{chapter_id}.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    return {"chapter_id": chapter_id, "figures": len(rows), "updated": updated, "placed_by_terra": len(picked),
+            "unclear": len(unclear), "usage": usage, "without_section": [r["label"] for r in rows if not r["section_number"]]}
 
 
 # ======================================================================================================== 7. embeddings
@@ -1354,6 +1464,12 @@ def run_chapter(chapter_id: str, textbook_url: Optional[str] = None, figures: bo
         say("replacing", 97, "Replacing the chapter's chunks in textbook_chunks (old chunks and embeddings are deleted)...")
         replaced = replace_classic_chunks(sb, chapter_id, run_id, name, model, rows, flagged)
     older = delete_older_runs(sb, chapter_id, run_id)
+    fig_link = None
+    if figures:
+        try:   # each figure's section/topic (needs this run's chunks stored: relink reads the latest run)
+            fig_link = relink_figures(chapter_id, model)
+        except Exception as e:
+            fig_link = {"error": str(e)[:200]}
 
     subs_all = {s["id"]: s["name"] for _, _, subs in tax for _, s in subs}
     covered = {c["subtopic_id"] for c in chunks}
@@ -1370,6 +1486,7 @@ def run_chapter(chapter_id: str, textbook_url: Optional[str] = None, figures: bo
               "replaced_classic": replaced, "older_runs_deleted": older,
               "chunks_without_subtopic": sum(1 for c in chunks if not c["subtopic_id"] and c["section_number"]),
               "subtopics_without_text": [n for i, n in subs_all.items() if i not in covered], "figures": n_figs,
+              "figure_links": fig_link,
               "seconds": round(time.perf_counter() - t0, 1)}
     json.dump(report, open(os.path.join(work, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     say("completed", 100, f"{len(chunks)} chunks{' embedded and' if embed else ''} stored, {n_figs} figures (run {run_id})",
