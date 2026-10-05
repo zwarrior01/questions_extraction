@@ -15,6 +15,12 @@
    atom and lands in another changes both, and that change is what turns them into ions.
 
      atom               one atom or ion: Bohr shells (electrons placed by orbital and spin), orbital boxes, true scale
+     filling_order      the (n + l) diagonal diagram (Fig 2.17) with step, element and quiz modes
+     energy_levels      Bohr levels and transitions (Fig 2.11), orbital energies in H and many-electron atoms (2.16)
+     line_spectrum      emission and absorption spectra through a prism (Fig 2.10)
+     radial_plot        ψ, ψ² and radial probability of hydrogen orbitals (Fig 2.12)
+     orbital_3d         90% boundary surfaces and dot plots from the real ψ (Figs 2.13–2.15)
+     atom view thomson  the plum-pudding atom with the computed electron arrangement (Fig 2.4)
      orbital_boxes      orbital diagrams (NCERT p 35, Fig 2.18); to understand them: an energy-ladder builder that says why
                         each electron goes where it does, a tap-the-boxes puzzle that marks Pauli / Hund / aufbau
                         mistakes, and exchanges against electrons (why d⁵ and d¹⁰ are stable)

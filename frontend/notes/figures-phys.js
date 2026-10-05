@@ -45,6 +45,10 @@
        kepler_orbit (Figs 7.1 a, 7.2), ellipse_draw (7.1 b), position_vectors_3d (7.3),
        point_masses (7.4, 7.5, 7.9), cavendish (7.6), earth_g (7.7, 7.8), two_spheres (7.10),
        hemisphere_shell (7.11)
+
+     Class 11 Chemistry, Structure of Atom (physics of the chapter; atoms and orbitals are in figures-chem.js):
+       discharge_tube (Figs 2.1 a, b), thomson_em (2.2), millikan (2.3), rutherford (2.5), em_wave (2.6),
+       em_spectrum (2.7), blackbody (2.8, 2.8 a), photoelectric (2.9); shared apparatus parts (APP)
    ========================================================================== */
 (function (root) {
     'use strict';

@@ -1496,11 +1496,11 @@
         compute(p) { const r = PORTRAITS[p.person]; return Object.assign({ src: `data/portraits/${p.person}.jpg`, source: `https://commons.wikimedia.org/wiki/File:${r.file.replace(/ /g, '_')}` }, r); },
         render(p, id, label) {
             const r = PORTRAITS[p.person], W = 300, ih = Math.round(W * r.h / r.w), H = ih + (p.credit === false ? 40 : 74);
-            return `<svg data-fig="${esc(id)}" class="fig-portrait" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label || `${r.name} (${r.years})`)}" font-family="Caveat, Kalam, cursive">`
+            return `<svg data-fig="${esc(id)}" class="fig-portrait" viewBox="0 0 ${W} ${H}" style="max-width:300px;margin:0 auto;display:block" role="img" aria-label="${esc(label || `${r.name} (${r.years})`)}" font-family="Caveat, Kalam, cursive">`
                 + `<g data-figpart="${esc(id)}:photo"><image href="data/portraits/${esc(p.person)}.jpg" x="0" y="0" width="${W}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>`
                 + `<rect x="0.5" y="0.5" width="${W - 1}" height="${ih - 1}" style="fill:none;stroke:var(--ink)" stroke-width="1"/></g>`
                 + `<text x="${W / 2}" y="${ih + 28}" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${esc(r.name)} (${esc(r.years)})</text>`
-                + (p.credit === false ? '' : `<text x="${W / 2}" y="${ih + 50}" font-size="12" text-anchor="middle" style="fill:var(--pencil)">${esc(r.by)}</text><text x="${W / 2}" y="${ih + 65}" font-size="12" text-anchor="middle" style="fill:var(--pencil)">${esc(r.licence)}, Wikimedia Commons</text>`)
+                + (p.credit === false ? '' : `<text x="${W / 2}" y="${ih + 50}" font-size="11" text-anchor="middle" style="fill:var(--pencil)">${esc(r.by)}</text><text x="${W / 2}" y="${ih + 64}" font-size="11" text-anchor="middle" style="fill:var(--pencil)">${esc(r.licence.replace(/ \(.*\)$/, ''))}, via Wikimedia Commons</text>`)
                 + '</svg>';
         }
     };

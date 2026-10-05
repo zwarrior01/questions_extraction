@@ -30,6 +30,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         } finally { clearTimeout(timer); }
     };
     try {
+        // chemistry figures draw atoms from the element data
+        if (F.chem && !F.chem.data()) { try { F.chem.setData(await getJSON('data/elements.json')); } catch (e) { /* chemistry figures show their own error */ } }
         const index = await getJSON('data/figures/index.json');
         chapters = await Promise.all((index.chapters || []).map(async c => {
             const bank = await getJSON(`data/figures/${encodeURIComponent(c.file)}`);

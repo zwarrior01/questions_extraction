@@ -1602,6 +1602,10 @@
 
     async function boot() {
         applyFont();
+        // chemistry figures draw atoms from the element data
+        if (window.QXFigures && QXFigures.chem && !QXFigures.chem.data()) {
+            try { QXFigures.chem.setData(await (await fetch('data/elements.json', { cache: 'no-cache' })).json()); } catch (e) { /* chemistry figures show their own error */ }
+        }
         // shareable links: ?version=muse&mode=revise&review=1
         const qp = new URLSearchParams(location.search);
         if (qp.get('version')) state.version = qp.get('version');
