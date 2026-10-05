@@ -455,9 +455,10 @@
        positions below minimise it (gradient descent from a fixed scatter), so the "most stable electrostatic
        arrangement" of the book is computed, not drawn by hand. Frames of the descent let Play show it settle. */
     const THOMSON = {};
+    // mulberry32: a small, well-mixed generator that stays exact in JavaScript numbers
+    const prng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
     function thomsonDescend(N, Z, seed0, iters) {
-        let seed = seed0;
-        const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+        const rnd = prng(seed0);
         let x = [];
         for (let i = 0; i < N; i++) {                    // a fixed scatter inside the sphere (r ≤ 0.9)
             let v;
@@ -2837,6 +2838,166 @@
                 if (j === 0 && (orbs.length > 1 || i === 0)) s += tx(x + pw - 4, y - 4, o, { size: 16, anchor: 'end', weight: 700 });
             });
             return svgWrap(id, W, H, s, label || `ψ and ψ² for ${orbs.join(' and ')}`);
+        }
+    });
+
+    /* ================================================================ 3D ORBITALS (NCERT Figs 2.13, 2.14, 2.15)
+       The boundary surface is the level of |ψ| that holds 90% of the probability, found from the real hydrogen ψ on a
+       grid; marching tetrahedra turn it into triangles, each shaded from the field's gradient (so the surface looks smooth
+       on a coarse grid) and drawn back to front. Plain SVG, so it renders anywhere, also in Node. "phase" colours each
+       lobe by the sign of ψ (the nodal planes appear between colours); "dots" is the book's density plot: a slice through
+       the nucleus with dots placed in proportion to ψ² (fixed seed). */
+    const ORB_CACHE = {};
+    function orbitalMesh(name, N = 30) {
+        const key = `${name}/${N}`;
+        if (ORB_CACHE[key]) return ORB_CACHE[key];
+        const o = HY.parseOrbital(name), Lh = 1.5 * o.n * o.n + 2 * o.n + 3;       // half the box, in a0
+        const f = (x, y, z) => HY.psi(o, x, y, z), h = 2 * Lh / N, at = i => -Lh + i * h;
+        const V = new Float64Array((N + 1) ** 3), idx = (i, j, k) => (i * (N + 1) + j) * (N + 1) + k;
+        for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) for (let k = 0; k <= N; k++) V[idx(i, j, k)] = Math.abs(f(at(i), at(j), at(k)));
+        // the 90% level: densities at cell centres, largest first, until 90% of the total is inside
+        const dens = [];
+        let total = 0;
+        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) { const v = f(at(i) + h / 2, at(j) + h / 2, at(k) + h / 2), d = v * v; dens.push(d); total += d; }
+        dens.sort((a, b) => b - a);
+        let acc = 0, iso2 = dens[0];
+        for (const d of dens) { acc += d; if (acc >= 0.9 * total) { iso2 = d; break; } }
+        const iso = Math.sqrt(iso2);
+        // marching tetrahedra (6 per cube, sharing the 0–6 diagonal)
+        const C = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
+        const TETS = [[0, 5, 1, 6], [0, 1, 2, 6], [0, 2, 3, 6], [0, 3, 7, 6], [0, 7, 4, 6], [0, 4, 5, 6]];
+        const tris = [];
+        const lerpP = (p, q, vp, vq) => { const t = (iso - vp) / (vq - vp); return [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]), p[2] + t * (q[2] - p[2])]; };
+        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) {
+            const P = C.map(c => [at(i + c[0]), at(j + c[1]), at(k + c[2])]), v = C.map(c => V[idx(i + c[0], j + c[1], k + c[2])]);
+            if (v.every(x => x < iso) || v.every(x => x >= iso)) continue;
+            TETS.forEach(t => {
+                const ins = t.filter(a => v[a] >= iso), out = t.filter(a => v[a] < iso);
+                if (!ins.length || !out.length) return;
+                const e = (a, b) => lerpP(P[a], P[b], v[a], v[b]);
+                if (ins.length === 1) tris.push([e(ins[0], out[0]), e(ins[0], out[1]), e(ins[0], out[2])]);
+                else if (ins.length === 3) tris.push([e(out[0], ins[0]), e(out[0], ins[1]), e(out[0], ins[2])]);
+                else { const a = e(ins[0], out[0]), b = e(ins[0], out[1]), c = e(ins[1], out[1]), d = e(ins[1], out[0]); tris.push([a, b, c], [a, c, d]); }
+            });
+        }
+        // outward normal from the gradient of |ψ| at the centroid, and the sign of ψ there
+        const g = 1e-3 * Lh;
+        const mesh = tris.map(t => {
+            const c = [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3, (t[0][2] + t[1][2] + t[2][2]) / 3];
+            const a = (x, y, z) => Math.abs(f(x, y, z));
+            let n = [a(c[0] + g, c[1], c[2]) - a(c[0] - g, c[1], c[2]), a(c[0], c[1] + g, c[2]) - a(c[0], c[1] - g, c[2]), a(c[0], c[1], c[2] + g) - a(c[0], c[1], c[2] - g)].map(x => -x);
+            const m = Math.hypot(...n) || 1;
+            return { p: t, c, n: n.map(x => x / m), sign: f(...c) >= 0 ? 1 : -1 };
+        });
+        const extent = Math.max(...tris.flat().map(q => Math.hypot(...q)), 1);
+        // shells inside the outermost radial node are enclosed by the outer surface: never seen, so not kept
+        const nodes = HY.radialNodes(o.n, o.l), inner = nodes.length ? nodes[nodes.length - 1] : 0;
+        const kept = mesh.filter(t => Math.hypot(...t.c) > inner);
+        return (ORB_CACHE[key] = { orbital: name, o, iso, mesh: kept, Lh, extent_a0: extent });
+    }
+    const ORB_COL = { pink: [236, 120, 178], grey: [150, 150, 150], plus: [222, 86, 96], minus: [70, 132, 220] };
+    function renderOrbital(p, id, label, size = 360) {
+        const M = orbitalMesh(p.orbital, p.grid || 30), view = p.view || 'surface';
+        const yaw = ((p.turn != null ? p.turn : -35) + (p.at != null ? p.at * 45 : 0)) * Math.PI / 180, pitch = (p.tilt != null ? p.tilt : 18) * Math.PI / 180;
+        const span = p.extent_pm ? p.extent_pm / 1000 / SCI.K.a0_nm : M.extent_a0;   // a shared scale makes sizes comparable (1s vs 2s)
+        const S = size / 2 / (span * 1.25), cx = size / 2, cy = size / 2 + 6;
+        const rot = q => { const x1 = q[0] * Math.cos(yaw) - q[1] * Math.sin(yaw), y1 = q[0] * Math.sin(yaw) + q[1] * Math.cos(yaw);
+            const y2 = y1 * Math.cos(pitch) - q[2] * Math.sin(pitch), z2 = y1 * Math.sin(pitch) + q[2] * Math.cos(pitch); return [x1, y2, z2]; };   // y2 = depth (away)
+        const scr = q => { const r = rot(q); return [cx + r[0] * S, cy - r[2] * S, r[1]]; };
+        const items = [];
+        // the axes, cut into short pieces so the surface can hide the parts behind it
+        const AX = M.extent_a0 * 1.15, axes = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+        Object.entries(axes).forEach(([nm, d]) => {
+            for (let k = -10; k < 10; k++) {
+                const a = d.map(v => v * AX * k / 10), b = d.map(v => v * AX * (k + 1) / 10), A = scr(a), B = scr(b);
+                items.push({ z: (A[2] + B[2]) / 2, svg: line(A[0], A[1], B[0], B[1], C.ink, 1.2) });
+            }
+            const E = scr(d.map(v => v * AX * 1.05));
+            items.push({ z: E[2] - 1e3, svg: tx(E[0] + 4, E[1] + 4, nm, { size: 15 }) });
+        });
+        if (view === 'surface') {
+            const L = (() => { const v = [-0.45, -0.7, 0.55], m = Math.hypot(...v); return v.map(x => x / m); })();   // light from upper-left, front
+            const colour = p.colour || 'pink';
+            M.mesh.forEach(t => {
+                const P3 = t.p.map(scr), nr = rot(t.n);
+                const ndl = Math.max(0, nr[0] * L[0] + nr[1] * L[1] + nr[2] * L[2]);   // L points to the light: left, towards the viewer, up
+                if (nr[1] > 0.05) return;                                         // facing away: hidden by the front of the surface
+                const base = ORB_COL[colour === 'phase' ? (t.sign > 0 ? 'plus' : 'minus') : colour];
+                const k = 0.5 + 0.62 * ndl, spec = Math.pow(ndl, 12) * 110;
+                const col = '#' + base.map(c => Math.min(255, Math.round(c * k + spec)).toString(16).padStart(2, '0')).join('');
+                const d = 'M' + P3.map(q => `${Math.round(q[0])} ${Math.round(q[1])}`).join('L');
+                items.push({ z: (P3[0][2] + P3[1][2] + P3[2][2]) / 3, svg: `<path d="${d}" fill="${col}" stroke="${col}"/>` });   // same-colour stroke closes the seams
+            });
+        }
+        items.sort((a, b) => b.z - a.z);                                          // far first
+        let s = `<g stroke-width="0.9" stroke-linejoin="round">${items.map(i => i.svg).join('')}</g>`;
+        if (view === 'dots') s = renderDots(M, size, p) ;
+        const sub = (p.orbital.slice(2) || '').replace('x2-y2', 'x²−y²').replace(/z2$/, 'z²').replace('z3', 'z³');
+        const title = p.title !== false ? `<text x="14" y="24" font-size="19" font-weight="700" style="fill:var(--red, #C0392B)">${esc(p.orbital.slice(0, 2))}${sub ? `<tspan dy="5" font-size="14">${esc(sub)}</tspan>` : ''}</text>` : '';
+        return `<g data-figpart="${id}:${p.orbital}">${s}${title}</g>`;
+    }
+    // Fig 2.13 a: a slice through the nucleus, dots in proportion to ψ² there, and the 90% boundary for s orbitals
+    function renderDots(M, size, p) {
+        const o = M.o, Lv = (p.extent_pm ? p.extent_pm / 1000 / SCI.K.a0_nm : M.extent_a0) * 1.25, S = size / 2 / Lv, cx = size / 2, cy = size / 2 + 6;
+        const rnd = prng(12345 + o.n * 97 + o.l * 7);
+        let pmax = 0;
+        for (let i = 0; i < 4000; i++) { const x = (rnd() * 2 - 1) * Lv, z = (rnd() * 2 - 1) * Lv, v = HY.psi(o, x, 0, z) ** 2; if (v > pmax) pmax = v; }
+        pmax = Math.max(pmax, HY.psi(o, 0, 0, 1e-6) ** 2);
+        let s = '', n = 0, tries = 0;
+        const want = p.dots || 2600;
+        while (n < want && tries < want * 400) {
+            tries++;
+            const x = (rnd() * 2 - 1) * Lv, z = (rnd() * 2 - 1) * Lv, v = HY.psi(o, x, 0, z) ** 2;
+            if (rnd() * pmax < v) { s += `<circle cx="${num(cx + x * S, 1)}" cy="${num(cy - z * S, 1)}" r="0.9" style="fill:#555"/>`; n++; }
+        }
+        if (o.l === 0) {          // the boundary circle: where |ψ| equals the 90% level, outermost crossing
+            let r = M.extent_a0;
+            for (let rr = M.extent_a0 * 1.2; rr > 0; rr -= 0.01) { if (Math.abs(HY.psi(o, rr, 0, 0)) >= M.iso) { r = rr; break; } }
+            s += circle(cx, cy, r * S, 'none', C.ink, 1.6);
+        }
+        return s;
+    }
+    F.register('orbital_3d', {
+        title: '3D orbital: the 90% boundary surface of a hydrogen orbital (or its dot-density slice)',
+        use_when: 'NCERT Figs 2.13 (1s, 2s dot density and boundary surfaces), 2.14 (2pₓ, 2pᵧ, 2p_z), 2.15 (the five 3d): shapes '
+            + 'computed from the real wave functions. Use panels for several orbitals. To understand them: turn and tilt '
+            + '(sliders) or Play to spin; "phase" colours lobes by the sign of ψ so the nodal planes show; the readout counts '
+            + 'radial and angular nodes and the size.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            orbital: { type: 'string', required: true, desc: 'e.g. "1s", "2s", "2px", "2pz", "3dxy", "3dz2", "3dx2-y2", "4fxyz"' },
+            view: { type: 'string', enum: ['surface', 'dots'], desc: '"surface" the 90% boundary surface (default); "dots" a density slice (Fig 2.13 a)' },
+            colour: { type: 'string', enum: ['pink', 'grey', 'phase'], desc: '"pink" as Figs 2.14–2.15 (default), "grey" as Fig 2.13 b, "phase": + and − lobes in two colours' },
+            turn: { type: 'number', min: -360, max: 360, desc: 'turn about z, degrees (a slider; default −35)' },
+            tilt: { type: 'number', min: -90, max: 90, desc: 'tilt towards the viewer, degrees (a slider; default 18)' },
+            grid: { type: 'number', min: 16, max: 64, desc: 'grid cells per side (default 30): finer is smoother and slower' },
+            extent_pm: { type: 'number', min: 50, max: 5000, desc: 'half-width of the view, pm: give panels the same value to compare sizes (1s vs 2s)' },
+            title: { type: 'boolean', desc: 'false hides the orbital name' },
+            at: { type: 'number', min: 0, desc: 'time when played: the orbital spins' }
+        },
+        parts: '<orbital> (the surface)',
+        example: { orbital: '2pz' },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            try { HY.parseOrbital(p.orbital); } catch (x) { e.push(x.message); }
+            return e;
+        },
+        controls: p => (p.turn != null || p.tilt != null ? [{ param: 'turn', label: 'turn', min: -180, max: 180, step: 5, unit: '°' }, { param: 'tilt', label: 'tilt', min: -80, max: 80, step: 5, unit: '°' }] : []),
+        animate: { param: 'at', end: () => 8, label: 't' },
+        compute(p) {
+            const M = orbitalMesh(p.orbital, p.grid || 30), o = M.o;
+            const planes = { px: 'yz', py: 'xz', pz: 'xy', dxy: 'xz and yz', dxz: 'xy and yz', dyz: 'xy and xz', 'dx2-y2': 'the planes x = ±y', dz2: 'two cones (54.7° from z)' };
+            return { orbital: p.orbital, n: o.n, l: o.l, radial_nodes: o.n - o.l - 1, angular_nodes: o.l, nodal_planes: planes[o.shape] || (o.l ? `${o.l} angular nodes` : 'none'),
+                boundary_90_pm: Math.round(M.extent_a0 * SCI.K.a0_nm * 1000), triangles: M.mesh.length };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            return [['n, l', `${c.n}, ${c.l}`], ['nodes', `${c.radial_nodes} radial + ${c.angular_nodes} angular = ${c.n - 1}`], ['angular nodes lie in', c.nodal_planes],
+                ['90% surface reaches', `${c.boundary_90_pm} pm from the nucleus`]];
+        },
+        render(p, id, label) {
+            const size = 380;
+            return svgWrap(id, size, size + 12, renderOrbital(p, id, label, size), label || `${p.orbital} orbital, boundary surface`);
         }
     });
 

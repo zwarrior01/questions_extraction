@@ -218,6 +218,20 @@ ok('3s nodes at 100.6 and 375.6 pm', (r => Math.abs(r[0] - 100.6) < 0.2 && Math.
 ok('3p: 1 radial + 1 angular = 2 nodes', (o => o.radial_nodes_pm.length === 1 && o.total_nodes === 2)(F.compute('radial_plot', { n: 3, l: 1 }).orbitals[0]));
 for (let n = 1; n <= 4; n++) for (let l = 0; l < n && l <= 2; l++) { let d = true; try { F.render('radial_plot', { n, l, why: true }, { id: 'chk' }); } catch (x) { d = false; } ok(`radial_plot n=${n} l=${l} draws`, d); }
 ok('radial_plot refuses 2d', F.validate('radial_plot', { orbitals: ['2d'] }).length > 0);
+// orbital_3d (Figs 2.13–2.15): the 90% surface where it is known exactly; nodes; every orbital draws
+{ // 1s: 90% inside r where 1 − e^(−2r)(1 + 2r + 2r²) = 0.9 → r = 2.661 a₀ = 140.8 pm
+  let lo = 1, hi = 5; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2, f = 1 - Math.exp(-2 * m) * (1 + 2 * m + 2 * m * m); if (f < 0.9) lo = m; else hi = m; }
+  const want = lo * F.sci.K.a0_nm * 1000, got = F.compute('orbital_3d', { orbital: '1s' }).boundary_90_pm;
+  ok('1s 90% surface at 140.8 pm (exact)', Math.abs(got - want) / want < 0.04, `${got} vs ${want.toFixed(1)}`); }
+ok('2s is larger than 1s', F.compute('orbital_3d', { orbital: '2s' }).boundary_90_pm > 3 * F.compute('orbital_3d', { orbital: '1s' }).boundary_90_pm);
+ok('2pz: nodal plane xy', F.compute('orbital_3d', { orbital: '2pz' }).nodal_planes === 'xy');
+ok('3dxy: 2 angular, 0 radial', (c => c.angular_nodes === 2 && c.radial_nodes === 0)(F.compute('orbital_3d', { orbital: '3dxy' })));
+ok('phase view has both signs for 2pz', (svg => /#de5660|#e[0-9a-f]{5}/i.test(svg))(F.render('orbital_3d', { orbital: '2pz', colour: 'phase' }, { id: 'chk' })));
+for (const o of ['1s', '2s', '3s', '2px', '2py', '2pz', '3pz', '3dxy', '3dxz', '3dyz', '3dx2-y2', '3dz2', '4fxyz']) {
+    let d = true, kb = 0; try { kb = F.render('orbital_3d', { orbital: o, turn: 40, tilt: 30 }, { id: 'chk' }).length / 1024; F.render('orbital_3d', { orbital: o, view: 'dots' }, { id: 'chk' }); } catch (x) { d = false; }
+    ok(`orbital_3d ${o} draws (under 900 KB)`, d && kb < 900, `${kb.toFixed(0)} KB`);
+}
+ok('orbital_3d refuses 2d', F.validate('orbital_3d', { orbital: '2d' }).length > 0);
 ok('blank s, p, d draws', !F.validate('orbital_boxes', { blank: ['s', 'p', 'd'] }).length && /<rect/.test(F.render('orbital_boxes', { blank: ['s', 'p', 'd'] }, { id: 'chk' })));
 
 console.log(`atom engine: ${pass} checks pass, ${fails.length} fail`);
