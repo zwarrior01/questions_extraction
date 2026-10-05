@@ -2740,6 +2740,106 @@
         render: renderLineSpectrum
     });
 
+    /* ================================================================ RADIAL PLOTS (NCERT Fig 2.12)
+       ψ(r), ψ²(r) and the radial probability 4πr²ψ² of a hydrogen orbital, from the real wave function (QXFigures.sci.H),
+       in nm units: ψ₁ₛ(0) = 1/√(π a₀³) = 46.4 nm⁻³ᐟ², ψ₁ₛ²(0) = 2150 nm⁻³. For l > 0, ψ is taken along the lobe's axis.
+       The "why" marks: where ψ changes sign, ψ² is zero — a radial node, n − l − 1 of them. */
+    const A0 = SCI.K.a0_nm;
+    const RP_NAMES = { psi: 'ψ(r)', psi2: 'ψ²(r)', radial: '4πr²ψ²(r)' };
+    const RP_UNITS = { psi: 'nm⁻³ᐟ²', psi2: 'nm⁻³', radial: 'nm⁻¹' };
+    const AXIS_OF = { s: [0, 0, 1], pz: [0, 0, 1], px: [1, 0, 0], py: [0, 1, 0], dz2: [0, 0, 1] };
+    function rpValue(orb, q, r_nm) {
+        const o = HY.parseOrbital(orb), ax = AXIS_OF[o.shape] || [0, 0, 1], ra = r_nm / A0;
+        // ψ along the axis (for s, any direction); for d orbitals other than dz2 along the first lobe direction
+        const dir = o.shape === 'dxy' ? [Math.SQRT1_2, Math.SQRT1_2, 0] : o.shape === 'dxz' ? [Math.SQRT1_2, 0, Math.SQRT1_2] : o.shape === 'dyz' ? [0, Math.SQRT1_2, Math.SQRT1_2]
+            : o.shape === 'dx2-y2' ? [1, 0, 0] : ax;
+        const psi = HY.psi(o, dir[0] * ra, dir[1] * ra, dir[2] * ra) * Math.pow(A0, -1.5);
+        if (q === 'psi') return psi;
+        if (q === 'psi2') return psi * psi;
+        const R = HY.R(o.n, o.l, ra) * Math.pow(A0, -1.5);                          // radial probability uses R only
+        return r_nm * r_nm * R * R;                                                 // P(r) = r²R² (= 4πr²ψ² for s), ∫P dr = 1
+    }
+    const niceStep = span => { const raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw); };
+    function rpPanel(id, orb, q, x0, y0, w, h, o = {}) {
+        const rmax = o.rmax || 1, N = 400, vals = [];
+        for (let i = 0; i <= N; i++) { const r = rmax * i / N; vals.push([r, rpValue(orb, q, Math.max(r, 1e-6))]); }
+        let lo = Math.min(0, ...vals.map(v => v[1])), hi = Math.max(...vals.map(v => v[1]));
+        const step = niceStep(hi - lo);
+        lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+        const X = r => x0 + r / rmax * w, Y = v => y0 + h - (v - lo) / (hi - lo) * h;
+        let s = line(x0, y0 + h, x0, y0, C.ink, 1.4) + line(x0, Y(0), x0 + w, Y(0), C.ink, 1.4);
+        for (let v = lo; v <= hi + 1e-9; v += step) s += line(x0 - 5, Y(v), x0, Y(v), C.ink, 1) + tx(x0 - 8, Y(v) + 4, minus(String(+v.toFixed(6))), { size: 12, anchor: 'end' });
+        const rs = niceStep(rmax);
+        for (let r = 0; r <= rmax + 1e-9; r += rs) s += line(X(r), Y(0), X(r), Y(0) + 5, C.ink, 1) + tx(X(r), Math.max(Y(0), y0 + h) + 18, String(+r.toFixed(3)), { size: 12, anchor: 'middle' });
+        s += tx(x0 + w / 2, y0 + h + 38, 'r (nm)', { size: 14, anchor: 'middle' });
+        s += `<text transform="translate(${x0 - 46} ${y0 + h / 2}) rotate(-90)" font-size="14" text-anchor="middle" style="fill:${C.ink}">${esc(RP_NAMES[q])}${o.units ? ` (${RP_UNITS[q]})` : ''}</text>`;
+        const d = vals.map(([r, v], i) => `${i ? 'L' : 'M'}${num(X(r), 1)},${num(Y(Math.max(lo, Math.min(hi, v))), 1)}`).join(' ');
+        s += `<path d="${d}" style="fill:none;stroke:var(--red, #D7263D)" stroke-width="2.8"/>`;
+        // the "why": nodes (ψ changes sign, ψ² touches zero); the most probable radius for 4πr²ψ²
+        if (o.why) {
+            const o2 = HY.parseOrbital(orb);
+            HY.radialNodes(o2.n, o2.l).map(a => a * A0).filter(r => r < rmax).forEach((r, k) => {
+                s += line(X(r), y0, X(r), y0 + h, C.pencil, 1, '4 3') + circle(X(r), Y(0), 4, C.paper, C.ink, 1.5) + tx(X(r) + 4, y0 + 12 + k * 15, `node ${Math.round(r * 1000)} pm`, { size: 11, color: C.pencil });
+            });
+            if (q === 'radial') { const pk = vals.reduce((a, b) => (b[1] > a[1] ? b : a)); s += circle(X(pk[0]), Y(pk[1]), 4, C.val) + tx(X(pk[0]) + 6, Y(pk[1]) - 6, `most likely r = ${Math.round(pk[0] * 1000)} pm`, { size: 12, color: C.val }); }
+        }
+        return `<g data-figpart="${id}:${orb}-${q}">${s}</g>`;
+    }
+    F.register('radial_plot', {
+        title: 'Hydrogen orbital: ψ(r), ψ²(r) and radial probability against distance r',
+        use_when: 'NCERT Fig 2.12 (ψ and ψ² for 1s and 2s): the wave function and probability density against r, from the real '
+            + 'hydrogen functions (nm units). To understand them: pick n and l (sliders), switch to the radial probability '
+            + '4πr²ψ² (1s peaks at a₀ = 52.9 pm), mark the nodes — ψ changes sign, ψ² is zero, n − l − 1 of them.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            orbitals: { type: 'array', desc: 'orbitals as columns, e.g. ["1s","2s"] (default, as in the book); "2pz", "3dz2" …' },
+            quantities: { type: 'array', items: { enum: ['psi', 'psi2', 'radial'] }, desc: 'rows: "psi", "psi2", "radial" (default ["psi","psi2"])' },
+            n: { type: 'number', min: 1, max: 5, desc: 'one orbital by sliders: n (with l)' },
+            l: { type: 'number', min: 0, max: 3, desc: 'one orbital by sliders: l (s, p, d, f along the lobe axis)' },
+            rmax_nm: { type: 'number', min: 0.1, max: 4, desc: 'right end of the r axis, nm (default 1, as in the book)' },
+            why: { type: 'boolean', desc: 'mark the nodes (and the most likely r on 4πr²ψ²)' },
+            units: { type: 'boolean', desc: 'write the units on the ψ axes (default true)' }
+        },
+        parts: '<orbital>-<quantity> for each panel, e.g. 1s-psi, 2s-psi2',
+        example: {},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            (p.orbitals || []).forEach(o => { try { HY.parseOrbital(o); } catch (x) { e.push(x.message); } });
+            if (p.n != null && (p.l == null || !Number.isInteger(p.n) || !Number.isInteger(p.l))) e.push('n and l are whole numbers, given together');
+            if (p.n != null && p.l != null && p.l >= p.n) e.push('l must be less than n');
+            return e;
+        },
+        controls: p => (p.n != null ? [{ param: 'n', label: 'n', min: 1, max: 5, step: 1 }, { param: 'l', label: 'l (0 s, 1 p, 2 d)', min: 0, max: 2, step: 1 }] : []),
+        compute(p) {
+            const orbs = p.n != null ? [`${p.n}${'spdf'[Math.min(p.l, p.n - 1)]}${p.l === 1 ? 'z' : p.l === 2 ? 'z2' : p.l === 3 ? 'z3' : ''}`] : (p.orbitals || ['1s', '2s']);
+            return { orbitals: orbs.map(o => { const q = HY.parseOrbital(o); return { orbital: o, psi0_nm: q.l ? 0 : rpValue(o, 'psi', 1e-9), radial_nodes_pm: HY.radialNodes(q.n, q.l).map(a => Math.round(a * A0 * 1000 * 10) / 10), angular_nodes: q.l, total_nodes: q.n - 1 }; }) };
+        },
+        readout(p) {
+            return this.compute(p).orbitals.flatMap(o => [[`${o.orbital}: radial nodes`, o.radial_nodes_pm.length ? o.radial_nodes_pm.map(r => `${r} pm`).join(', ') : 'none'],
+                [`${o.orbital}: nodes`, `${o.radial_nodes_pm.length} radial + ${o.angular_nodes} angular = n − 1 = ${o.total_nodes}`]]);
+        },
+        render(p, id, label) {
+            const valid = p.n != null && p.l != null && p.l < p.n;
+            const orbs = valid ? this.compute(p).orbitals.map(o => o.orbital) : (p.orbitals || ['1s', '2s']), qs = p.quantities || (valid ? ['psi', 'psi2', 'radial'] : ['psi', 'psi2']);
+            const rmax = p.rmax_nm || (valid ? Math.max(1, 0.12 * p.n * p.n + 0.2) : 1);
+            const pw = 250, ph = 150, gx = 110, gy = 80;
+            // the book: orbitals across, quantities down; one orbital: its quantities side by side
+            const cells = [];
+            if (orbs.length === 1) qs.forEach((q, i) => cells.push([orbs[0], q, i, 0, `(${'abc'[i]})`]));
+            else qs.forEach((q, j) => orbs.forEach((o, i) => cells.push([o, q, i, j, i === 0 ? `(${'abc'[j]})` : null])));
+            const cols = Math.max(...cells.map(c => c[2])) + 1, rows = Math.max(...cells.map(c => c[3])) + 1;
+            const W = 70 + cols * (pw + gx), H = 30 + rows * (ph + gy);
+            let s = '';
+            cells.forEach(([o, q, i, j, tag]) => {
+                const x = 90 + i * (pw + gx), y = 30 + j * (ph + gy);
+                s += rpPanel(id, o, q, x, y, pw, ph, { rmax, why: p.why, units: p.units !== false });
+                if (tag) s += tx(x - 76, y + 10, tag, { size: 16 });
+                if (j === 0 && (orbs.length > 1 || i === 0)) s += tx(x + pw - 4, y - 4, o, { size: 16, anchor: 'end', weight: 700 });
+            });
+            return svgWrap(id, W, H, s, label || `ψ and ψ² for ${orbs.join(' and ')}`);
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,

@@ -210,6 +210,14 @@ ok('energy_levels refuses n_i = n_f', F.validate('energy_levels', { n_i: 2, n_f:
 ok('He⁺ shows its 468.6 nm line', F.compute('line_spectrum', { species: 'He+' }).lines.some(l => Math.abs(l.nm - 468.6) < 0.1));
 ok('tap a line: selected toggles', (() => { const A = F.families.line_spectrum.act; const a = A({}, 'line:5'), b = A(a, 'line:5'); return a.selected === 5 && b.selected === null; })());
 for (const sp of ['H', 'He+', 'Li2+']) for (const p of [{}, { absorb: 1, selected: 0 }, { absorb: 0, at: 1.5 }]) { let okd = true; try { F.render('line_spectrum', Object.assign({ species: sp }, p), { id: 'chk' }); } catch (x) { okd = false; } ok(`line_spectrum ${sp} ${JSON.stringify(p)} draws`, okd); }
+// radial_plot (Fig 2.12): real ψ values in nm units, nodes, the most likely radius, every orbital draws
+{ const c = F.compute('radial_plot', {}).orbitals;
+  ok('ψ1s(0) = 46.3 nm⁻³ᐟ², ψ2s(0) = 16.4', Math.abs(c[0].psi0_nm - 46.35) < 0.05 && Math.abs(c[1].psi0_nm - 16.39) < 0.05);
+  ok('2s node at 2a₀ = 105.8 pm', Math.abs(c[1].radial_nodes_pm[0] - 105.8) < 0.1); }
+ok('3s nodes at 100.6 and 375.6 pm', (r => Math.abs(r[0] - 100.6) < 0.2 && Math.abs(r[1] - 375.6) < 0.2)(F.compute('radial_plot', { n: 3, l: 0 }).orbitals[0].radial_nodes_pm));
+ok('3p: 1 radial + 1 angular = 2 nodes', (o => o.radial_nodes_pm.length === 1 && o.total_nodes === 2)(F.compute('radial_plot', { n: 3, l: 1 }).orbitals[0]));
+for (let n = 1; n <= 4; n++) for (let l = 0; l < n && l <= 2; l++) { let d = true; try { F.render('radial_plot', { n, l, why: true }, { id: 'chk' }); } catch (x) { d = false; } ok(`radial_plot n=${n} l=${l} draws`, d); }
+ok('radial_plot refuses 2d', F.validate('radial_plot', { orbitals: ['2d'] }).length > 0);
 ok('blank s, p, d draws', !F.validate('orbital_boxes', { blank: ['s', 'p', 'd'] }).length && /<rect/.test(F.render('orbital_boxes', { blank: ['s', 'p', 'd'] }, { id: 'chk' })));
 
 console.log(`atom engine: ${pass} checks pass, ${fails.length} fail`);
