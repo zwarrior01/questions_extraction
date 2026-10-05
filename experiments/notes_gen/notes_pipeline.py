@@ -250,8 +250,11 @@ def main():
             steps.append({"step": "primary failed → fallback", "error": f"{type(e).__name__}: {e}"})
             print(f"primary {primary} failed: {e}", flush=True)
     if used is None:
-        note, problems, path = attempt(fallback, "batch", "luna-batch-v11", steps, resume)
-        used = ("luna-batch-v11", fallback, "batch", problems, path)
+        from backend.services.model_registry import get_fallback_mode
+        mode = "batch" if resume else get_fallback_mode()   # resuming always means an earlier batch
+        tag = "luna-batch-v11" if mode == "batch" else "luna-v11"
+        note, problems, path = attempt(fallback, mode, tag, steps, resume)
+        used = (tag, fallback, mode, problems, path)
     tag, model, mode, problems, path = used
     total = {k: sum(s.get(k) or 0 for s in steps) for k in ("input_tokens", "output_tokens", "usd", "seconds")}
     result = {"date": str(date.today()), "tag": tag, "model": model, "mode": mode, "file": os.path.relpath(path, ROOT),

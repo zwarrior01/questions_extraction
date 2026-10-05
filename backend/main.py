@@ -208,7 +208,7 @@ class ManualCropRequest(BaseModel):
     box: List[float]
 
 @app.post("/api/test-key")
-async def test_api_key(api_key: Optional[str] = Form(None), model_name: str = Form("gemini-3.5-flash-lite")):
+def test_api_key(api_key: Optional[str] = Form(None), model_name: str = Form("gemini-3.5-flash-lite")):
     if not api_key:
         if model_name.startswith("deepseek"):
             api_key = os.getenv("DEEPSEEK_API_KEY")
@@ -239,7 +239,7 @@ async def test_api_key(api_key: Optional[str] = Form(None), model_name: str = Fo
         raise HTTPException(status_code=400, detail=f"API key verification failed: {str(e)}")
 
 @app.get("/api/token-log/csv")
-async def download_token_log_csv():
+def download_token_log_csv():
     csv_path = get_token_log_csv_path()
     if os.path.exists(csv_path):
         return FileResponse(
@@ -250,7 +250,7 @@ async def download_token_log_csv():
     raise HTTPException(status_code=404, detail="Token log file not found.")
 
 @app.get("/api/token-log/json")
-async def get_token_log_json():
+def get_token_log_json():
     """Returns token usage log as JSON for the analytics dashboard."""
     from backend.database import get_all_token_usage_from_db
     try:
@@ -285,7 +285,7 @@ async def get_token_log_json():
     }
 
 @app.post("/api/extract")
-async def extract_questions(
+def extract_questions(
     api_key: Optional[str] = Form(None),
     model_name: str = Form("gemini-2.0-flash-lite"),
     paper_title: str = Form("Exam Paper"),
@@ -378,7 +378,7 @@ async def extract_questions(
 # ============================================================
 
 @app.post("/api/hitl/extract-key")
-async def hitl_extract_key(
+def hitl_extract_key(
     api_key: Optional[str] = Form(None),
     model_name: str = Form("gemini-2.0-flash-lite"),
     section_config: str = Form("[]"),          # JSON string of [{name, question_count}]
@@ -429,7 +429,7 @@ async def hitl_extract_key(
 
 
 @app.post("/api/hitl/extract-page")
-async def hitl_extract_page(
+def hitl_extract_page(
     api_key: Optional[str] = Form(None),
     model_name: str = Form("gemini-3.5-flash-lite"),
     paper_title: str = Form("Exam Paper"),
@@ -555,7 +555,7 @@ class GenerateExplanationRequest(BaseModel):
     api_key: Optional[str] = None
 
 @app.post("/api/hitl/generate-explanation")
-async def hitl_generate_explanation(payload: GenerateExplanationRequest):
+def hitl_generate_explanation(payload: GenerateExplanationRequest):
     """Endpoint to generate detailed explanation on demand for a single question."""
     api_key = payload.api_key
     model_name = payload.model_name
@@ -590,7 +590,7 @@ async def hitl_generate_explanation(payload: GenerateExplanationRequest):
 
 
 @app.post("/api/hitl/fix-latex")
-async def hitl_fix_latex(payload: FixLatexRequest):
+def hitl_fix_latex(payload: FixLatexRequest):
     """Endpoint to fix LaTeX formatting for a single question using the specified LLM."""
     api_key = payload.api_key
     model_name = payload.model_name
@@ -621,7 +621,7 @@ async def hitl_fix_latex(payload: FixLatexRequest):
         raise HTTPException(status_code=500, detail=f"LaTeX fix failed: {str(e)}")
 
 @app.post("/api/hitl/manual-crop")
-async def hitl_manual_crop(payload: ManualCropRequest):
+def hitl_manual_crop(payload: ManualCropRequest):
     import traceback
     from urllib.parse import urlparse
     try:
@@ -652,7 +652,7 @@ async def hitl_manual_crop(payload: ManualCropRequest):
 
 
 @app.post("/api/save-questions")
-async def save_questions(payload: SaveQuestionsRequest):
+def save_questions(payload: SaveQuestionsRequest):
     saved_ids = []
     from backend.database import update_question_in_db
     for q in payload.questions:
@@ -676,7 +676,7 @@ async def save_questions(payload: SaveQuestionsRequest):
     }
 
 @app.get("/api/questions")
-async def get_questions():
+def get_questions():
     questions = get_all_questions()
     return {
         "status": "success",
@@ -685,14 +685,14 @@ async def get_questions():
     }
 
 @app.delete("/api/questions/{question_id}")
-async def delete_question(question_id: int):
+def delete_question(question_id: int):
     success = delete_question_from_db(question_id)
     if not success:
         raise HTTPException(status_code=404, detail="Question not found.")
     return {"status": "success", "message": f"Question {question_id} deleted."}
 
 @app.delete("/api/questions")
-async def clear_database():
+def clear_database():
     clear_all_questions_db()
     return {"status": "success", "message": "Database cleared successfully."}
 
@@ -712,49 +712,49 @@ class ExportToSupabaseRequest(BaseModel):
     auto_link_subtopics: bool = True
 
 @app.get("/api/supabase/boards")
-async def api_get_boards():
+def api_get_boards():
     try:
         return {"status": "success", "data": get_boards()}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/supabase/classes")
-async def api_get_classes():
+def api_get_classes():
     try:
         return {"status": "success", "data": get_classes()}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/supabase/subjects")
-async def api_get_subjects(board_id: Optional[str] = None, class_id: Optional[str] = None):
+def api_get_subjects(board_id: Optional[str] = None, class_id: Optional[str] = None):
     try:
         return {"status": "success", "data": get_subjects(board_id, class_id)}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/supabase/chapters")
-async def api_get_chapters(subject_id: str):
+def api_get_chapters(subject_id: str):
     try:
         return {"status": "success", "data": get_chapters(subject_id)}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/supabase/topics")
-async def api_get_topics(chapter_id: str):
+def api_get_topics(chapter_id: str):
     try:
         return {"status": "success", "data": get_topics(chapter_id)}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/supabase/subtopics")
-async def api_get_subtopics(topic_id: str):
+def api_get_subtopics(topic_id: str):
     try:
         return {"status": "success", "data": get_subtopics(topic_id)}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/supabase/export")
-async def api_export_to_supabase(payload: ExportToSupabaseRequest):
+def api_export_to_supabase(payload: ExportToSupabaseRequest):
     from backend.database import update_question_export_status
     from backend.services.taxonomy_resolver import load_chapter_catalog, classify_questions, is_uuid
     success_count = 0
@@ -837,7 +837,7 @@ async def api_export_to_supabase(payload: ExportToSupabaseRequest):
     }
 
 @app.get("/api/supabase/batches")
-async def api_get_batches():
+def api_get_batches():
     try:
         from backend.services.supabase_service import get_supabase_client
         client = get_supabase_client()
@@ -848,7 +848,7 @@ async def api_get_batches():
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/supabase/batch-questions")
-async def api_get_batch_questions(batch: str):
+def api_get_batch_questions(batch: str):
     try:
         import re
         from backend.services.supabase_service import get_supabase_client
@@ -874,7 +874,7 @@ async def api_get_batch_questions(batch: str):
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/supabase/update-explanation")
-async def api_update_explanation(payload: UpdateExplanationRequest):
+def api_update_explanation(payload: UpdateExplanationRequest):
     try:
         from backend.services.supabase_service import get_supabase_client
         client = get_supabase_client()
@@ -993,7 +993,7 @@ async def run_background_extraction_task(
         print(f"[BG Worker {session_id}] Failed: {e}")
 
 @app.post("/api/hitl/session/start-background")
-async def api_start_background_extraction(
+def api_start_background_extraction(
     background_tasks: BackgroundTasks,
     session_id: str = Form(...),
     api_key: Optional[str] = Form(None),
@@ -1111,7 +1111,7 @@ async def api_start_background_extraction(
     }
 
 @app.get("/api/hitl/session/{session_id}/status")
-async def api_get_background_status(session_id: str):
+def api_get_background_status(session_id: str):
     """Retrieve the real-time background processing status of a session."""
     from backend.database import get_extraction_session
     
@@ -1148,7 +1148,7 @@ async def api_get_background_status(session_id: str):
     }
 
 @app.post("/api/hitl/session/{session_id}/resume-background")
-async def api_resume_background_extraction(
+def api_resume_background_extraction(
     session_id: str,
     background_tasks: BackgroundTasks,
     api_key: Optional[str] = Form(None)
@@ -1222,7 +1222,7 @@ async def api_resume_background_extraction(
     }
 
 @app.post("/api/hitl/session")
-async def api_save_session(payload: SessionDataRequest):
+def api_save_session(payload: SessionDataRequest):
     from backend.database import save_extraction_session
     try:
         save_extraction_session(payload.dict())
@@ -1231,7 +1231,7 @@ async def api_save_session(payload: SessionDataRequest):
         raise HTTPException(status_code=500, detail=f"Failed to save session: {e}")
 
 @app.get("/api/hitl/sessions")
-async def api_get_sessions():
+def api_get_sessions():
     from backend.database import get_all_extraction_sessions
     try:
         return {"status": "success", "data": get_all_extraction_sessions()}
@@ -1239,7 +1239,7 @@ async def api_get_sessions():
         raise HTTPException(status_code=500, detail=f"Failed to fetch sessions: {e}")
 
 @app.get("/api/hitl/session/{session_id}")
-async def api_get_session(session_id: str):
+def api_get_session(session_id: str):
     from backend.database import get_extraction_session
     sess = get_extraction_session(session_id)
     if not sess:
@@ -1247,7 +1247,7 @@ async def api_get_session(session_id: str):
     return {"status": "success", "data": sess}
 
 @app.get("/api/hitl/session/{session_id}/questions")
-async def api_get_session_questions(session_id: str):
+def api_get_session_questions(session_id: str):
     from backend.database import get_questions_by_session
     try:
         questions = get_questions_by_session(session_id)
@@ -1256,7 +1256,7 @@ async def api_get_session_questions(session_id: str):
         raise HTTPException(status_code=500, detail=f"Failed to fetch session questions: {e}")
 
 @app.delete("/api/hitl/session/{session_id}")
-async def api_delete_session(session_id: str):
+def api_delete_session(session_id: str):
     from backend.database import delete_extraction_session
     try:
         success = delete_extraction_session(session_id)
@@ -1267,7 +1267,7 @@ async def api_delete_session(session_id: str):
         raise HTTPException(status_code=500, detail=f"Failed to delete session: {e}")
 
 @app.put("/api/questions/{question_id}")
-async def api_update_question(question_id: int, payload: EditQuestionRequest):
+def api_update_question(question_id: int, payload: EditQuestionRequest):
     from backend.database import update_question_in_db
     try:
         success = update_question_in_db(question_id, payload.dict())
@@ -1283,7 +1283,7 @@ async def api_update_question(question_id: int, payload: EditQuestionRequest):
 # ships (Supabase URL + public anon key); the notes page then reads that student's answers read-only.
 # Localhost only: in the app, Flutter posts the student's own session to the page instead.
 @app.get("/api/notes/dev-session")
-async def notes_dev_session(request: Request, student: str):
+def notes_dev_session(request: Request, student: str):
     if (request.client.host if request.client else "") not in ("127.0.0.1", "::1", "localhost"):
         raise HTTPException(status_code=403, detail="Local preview only")
     return {"type": "qx-notes:session", "supabaseUrl": os.getenv("SUPABASE_URL", ""),
@@ -1292,7 +1292,7 @@ async def notes_dev_session(request: Request, student: str):
 
 # Serve Frontend SPA
 @app.get("/")
-async def serve_index():
+def serve_index():
     index_path = os.path.join(FRONTEND_DIR, "index.html")
     if os.path.exists(index_path):
         return FileResponse(index_path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
@@ -1300,7 +1300,7 @@ async def serve_index():
 
 # Serve Frontend static assets
 @app.get("/{file_name:path}")
-async def serve_frontend_assets(file_name: str):
+def serve_frontend_assets(file_name: str):
     file_path = os.path.join(FRONTEND_DIR, file_name)
     if os.path.exists(file_path) and os.path.isfile(file_path):
         return FileResponse(file_path, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})

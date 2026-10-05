@@ -50,7 +50,11 @@ def chapter_number(text: str, hint=None) -> int:
 def contents_list(text: str, chap: int) -> tuple:
     """The chapter's own contents box: the longest run of x.y lines that follow each other closely.
     Returns ([{number, title}], start, end) or ([], -1, -1)."""
-    cands = [m for m in NUMBERED.finditer(text) if int(m.group(1)) == chap and not m.group(3)]
+    # the contents box comes before the chapter's SUMMARY / EXERCISES: numbered exercises after them are a longer
+    # run of x.y lines and must not be taken for it (clean transcriptions put each exercise on one line)
+    end_mark = END_MARK.search(text)
+    cands = [m for m in NUMBERED.finditer(text, 0, end_mark.start() if end_mark else len(text))
+             if int(m.group(1)) == chap and not m.group(3)]
     best, run = [], []
     for m in cands:
         if run and (m.start() - run[-1].end() > 90 or _key(_num(m)) <= _key(_num(run[-1]))):

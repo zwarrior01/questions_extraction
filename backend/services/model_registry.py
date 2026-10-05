@@ -41,7 +41,8 @@ CATALOG: Dict[str, List[Dict[str, str]]] = {
     "openai": [
         {"id": "gpt-5-mini", "label": "GPT-5 mini", "note": "Batch API (50% off)"},
         {"id": "gpt-5-nano", "label": "GPT-5 nano", "note": "Cheapest OpenAI, Batch API"},
-        {"id": "gpt-6-luna", "label": "GPT-6 Luna", "note": "$0.10/$0.50 per M (half via Batch API); study-notes fallback"},
+        {"id": "gpt-5.6-terra", "label": "GPT-5.6 Terra", "note": "Textbook pages (PDF + image), exact text; free offer"},
+        {"id": "gpt-6-luna", "label": "GPT-6 Luna", "note": "$0.10/$0.50 per M (half via Batch API when fallback mode = batch); study-notes fallback"},
     ],
 }
 
@@ -82,14 +83,24 @@ TASKS: Dict[str, Dict[str, Any]] = {
     "notes": {"label": "Study notes", "group": "Create", "provider": "meta",
               "providers": ["meta", "openai"],
               "default": "muse-spark-1.3-contributor", "fallback": "gpt-6-luna",
-              "help": "Writes a topic's study notes from the NCERT section. The fallback runs through the OpenAI "
-                      "Batch API (half price, results within the batch window) when Muse fails or is unavailable."},
+              "help": "Writes a topic's study notes from the NCERT section. The fallback runs when Muse fails or is "
+                      "unavailable: in real time by default, or through the OpenAI Batch API (half price, slower) "
+                      "when the fallback mode is set to batch."},
     "textbook_check": {"label": "Textbook chunk review", "group": "Sources", "provider": "meta",
                        "providers": ["meta", "openai"],
                        "default": "muse-spark-1.3-contributor", "fallback": "gpt-6-luna",
                        "help": "Reviews textbook chunks that the code or Jev flagged (unreadable, or filed under the "
                                "wrong section) and reviews each chapter's outline once. May only repair damage, never "
-                               "reword; the fallback runs through the OpenAI Batch API."},
+                               "reword; the fallback runs in real time, or through the OpenAI Batch API when the fallback "
+                               "mode is set to batch."},
+    "textbook_terra": {"label": "Textbook pages (Terra path)", "group": "Sources", "provider": "openai",
+                       "default": "gpt-5.6-terra", "fallback": "",
+                       "help": "Copies each textbook page exactly (PDF page + image), marks where topics and subtopics "
+                               "start, finds missed subtopic starts and lists the figures (backend/services/terra_textbook.py)."},
+    "taxonomy_review": {"label": "New topic/subtopic review", "group": "Sources", "provider": "meta",
+                        "providers": ["meta", "openai"], "default": "muse-spark-1.3-contributor", "fallback": "",
+                        "help": "Decides whether a topic or subtopic the book needs is really new, a duplicate of an "
+                                "existing one, or too small; code checks every decision before anything is created."},
     "video": {"label": "Video topic detection", "group": "Sources", "provider": "meta",
               "default": "muse-spark-1.3-contributor", "fallback": "",
               "help": "Finds topic boundaries in lecture transcripts."},
@@ -126,6 +137,30 @@ def get_task_fallback(task: str) -> str:
     return TASKS.get(task, {}).get("fallback", "")
 
 
+FALLBACK_MODES = ("realtime", "batch")
+
+
+def get_fallback_mode() -> str:
+    """How OpenAI fallback models run: "realtime" (default, answers right away) or "batch" (Batch API, half price,
+    but results can take up to the batch window). Saved setting -> OPENAI_FALLBACK_MODE env -> "realtime"."""
+    mode = (_read().get("fallback_mode") or os.getenv("OPENAI_FALLBACK_MODE") or "realtime").strip().lower()
+    return mode if mode in FALLBACK_MODES else "realtime"
+
+
+def set_fallback_mode(mode: str) -> Dict[str, Any]:
+    mode = str(mode or "").strip().lower()
+    if mode not in FALLBACK_MODES:
+        raise ValueError(f"fallback_mode must be one of {FALLBACK_MODES}")
+    with _lock:
+        data = _read()
+        data["fallback_mode"] = mode
+        tmp = SETTINGS_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2)
+        os.replace(tmp, SETTINGS_PATH)
+    return get_settings()
+
+
 def get_settings() -> Dict[str, Any]:
     """Everything the Settings page needs: catalog, tasks with their effective models."""
     tasks = []
@@ -139,7 +174,7 @@ def get_settings() -> Dict[str, Any]:
             "help": spec["help"], "default": spec["default"],
             "model": model, "fallback": get_task_fallback(key),
         })
-    return {"catalog": CATALOG, "tasks": tasks}
+    return {"catalog": CATALOG, "tasks": tasks, "fallback_mode": get_fallback_mode()}
 
 
 def update_settings(changes: Dict[str, Dict[str, str]]) -> Dict[str, Any]:

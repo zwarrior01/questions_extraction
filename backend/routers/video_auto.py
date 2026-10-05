@@ -26,7 +26,7 @@ class EnqueueRequest(BaseModel):
 
 
 @router.post("/jobs")
-async def enqueue(payload: EnqueueRequest):
+def enqueue(payload: EnqueueRequest):
     urls = [u for u in payload.urls if u and u.strip()]
     if not payload.chapter_id or not urls:
         raise HTTPException(status_code=400, detail="chapter_id and at least one YouTube URL are required.")
@@ -36,7 +36,7 @@ async def enqueue(payload: EnqueueRequest):
 
 
 @router.get("/jobs")
-async def list_jobs(chapter_id: Optional[str] = Query(None)):
+def list_jobs(chapter_id: Optional[str] = Query(None)):
     listed = jobs.list_jobs(chapter_id)
     for j in listed:
         if j.get("status") == "done":  # staged earlier: show what the reviewer has done with it since
@@ -48,7 +48,7 @@ async def list_jobs(chapter_id: Optional[str] = Query(None)):
 
 
 @router.post("/jobs/{job_id}/retry")
-async def retry(job_id: str):
+def retry(job_id: str):
     try:
         return {"status": "success", "job": jobs.retry(job_id)}
     except KeyError:
@@ -56,12 +56,12 @@ async def retry(job_id: str):
 
 
 @router.post("/jobs/clear")
-async def clear():
+def clear():
     return {"status": "success", "removed": jobs.clear_finished()}
 
 
 @router.get("/check")
-async def check(url: str = Query(...), chapter_id: str = Query(...)):
+def check(url: str = Query(...), chapter_id: str = Query(...)):
     try:
         return {"status": "success", "counts": jobs.existing_state(url, chapter_id)}
     except Exception as e:

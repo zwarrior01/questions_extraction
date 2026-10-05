@@ -76,7 +76,7 @@ def _run_import(job_id: str, payload: ExemplarImportRequest) -> None:
 
 
 @router.get("/api/chapters/{chapter_id}/sources")
-async def api_chapter_sources(chapter_id: str):
+def api_chapter_sources(chapter_id: str):
     try:
         return {"status": "success", **chapter_sources_status(chapter_id)}
     except ValueError as e:
@@ -86,7 +86,7 @@ async def api_chapter_sources(chapter_id: str):
 
 
 @router.put("/api/chapters/{chapter_id}/exemplar-answers")
-async def api_set_exemplar_answers(chapter_id: str, payload: ExemplarAnswersRequest):
+def api_set_exemplar_answers(chapter_id: str, payload: ExemplarAnswersRequest):
     try:
         return {"status": "success", **set_exemplar_answers(chapter_id, payload.url, payload.same_as_questions)}
     except ValueError as e:
@@ -96,7 +96,7 @@ async def api_set_exemplar_answers(chapter_id: str, payload: ExemplarAnswersRequ
 
 
 @router.post("/api/exemplar/import")
-async def api_start_exemplar_import(payload: ExemplarImportRequest, background_tasks: BackgroundTasks):
+def api_start_exemplar_import(payload: ExemplarImportRequest, background_tasks: BackgroundTasks):
     if payload.chapter_id in _running_chapters:
         raise HTTPException(status_code=409, detail="An exemplar import for this chapter is already running.")
     job_id = f"exm_{uuid.uuid4().hex[:10]}"
@@ -112,7 +112,7 @@ async def api_start_exemplar_import(payload: ExemplarImportRequest, background_t
 
 
 @router.get("/api/exemplar/status/{job_id}")
-async def api_exemplar_status(job_id: str):
+def api_exemplar_status(job_id: str):
     with _jobs_lock:
         job = _jobs.get(job_id)
         if not job:
