@@ -6138,6 +6138,156 @@
         }
     });
 
+    /* ================================================================ RUTHERFORD SCATTERING (NCERT Chem 11 Fig 2.5)
+       An α particle (charge 2e, energy K) aimed with impact parameter b at a nucleus of charge Ze: the closest a head-on
+       one gets is d₀ = 2Z·ke²/K (ke² = 1.44 MeV fm), and it turns through θ = 2 arctan(d₀ / 2b). Paths are integrated from
+       Coulomb's law. Fraction turned back (θ > 90°) by a foil of thickness t: n t π (d₀/2)² (single scattering). In a
+       Thomson atom the same charge is spread over the whole atom (R ≈ 0.14 nm for gold) and the largest deflection is only
+       about d₀/R radians — a few hundredths of a degree. */
+    const KE2 = 1.43996;                                   // ke², MeV fm
+    const RU_TARGET = { Au: { Z: 79, n: 5.90e28, R: 0.144e-9 }, Ag: { Z: 47, n: 5.86e28, R: 0.144e-9 }, Al: { Z: 13, n: 6.03e28, R: 0.143e-9 } };
+    function ruFacts(p) {
+        const K = p.energy_MeV || 5, T = RU_TARGET[p.target || 'Au'], d0 = 2 * T.Z * KE2 / K;            // fm
+        const b = p.b_fm != null ? p.b_fm : 40, theta = 2 * Math.atan(d0 / (2 * b)) * 180 / Math.PI;
+        const rmin = d0 / 2 * (1 + Math.sqrt(1 + (2 * b / d0) ** 2));                                    // closest approach at impact parameter b
+        const t = (p.foil_nm || 100) * 1e-9, back = T.n * t * Math.PI * (d0 * 1e-15 / 2) ** 2;
+        return { d0_fm: d0, b_fm: b, theta_deg: theta, closest_fm: rmin, back_fraction: back, one_in: Math.round(1 / back), thomson_max_deg: (d0 * 1e-15 / T.R) * 180 / Math.PI, Z: T.Z, K };
+    }
+    // a path in units of d₀: start far left at height b, integrate a repulsive 1/r² force (head-on turning point at 1)
+    function ruPath(bd, steps = 900) {
+        let x = -14, y = bd, vx = 1, vy = 0;
+        const pts = [[x, y]], dt = 0.04, k = 0.5;                                         // ½ m v² = k / d₀ with m = v = d₀ = 1
+        for (let i = 0; i < steps; i++) {
+            const acc = (px, py) => { const r = Math.hypot(px, py), f = k / (r * r * r); return [f * px, f * py]; };
+            const [ax, ay] = acc(x, y), [ax2, ay2] = acc(x + vx * dt / 2, y + vy * dt / 2);
+            vx += ax2 * dt; vy += ay2 * dt; x += vx * dt; y += vy * dt;
+            if (i % 3 === 0) pts.push([x, y]);
+            if (Math.hypot(x, y) > 16) break;
+        }
+        return pts;
+    }
+    // a whole path across a window: straight in from xmin, the Coulomb turn near the nucleus (nx, ny), straight out
+    function ruScreenPath(bd, nx, ny, S, xmin, xmax, ymin, ymax) {
+        const core = ruPath(bd, 1400).map(([x, y]) => [nx + x * S, ny - y * S]);
+        const pts = [[xmin, core[0][1]], ...core];
+        const a = core[core.length - 2], b = core[core.length - 1], dx = b[0] - a[0], dy = b[1] - a[1];
+        let t = 1e9;
+        if (dx > 1e-9) t = Math.min(t, (xmax - b[0]) / dx); if (dx < -1e-9) t = Math.min(t, (xmin - b[0]) / dx);
+        if (dy > 1e-9) t = Math.min(t, (ymax - b[1]) / dy); if (dy < -1e-9) t = Math.min(t, (ymin - b[1]) / dy);
+        if (t > 0 && t < 1e9) pts.push([b[0] + dx * t, b[1] + dy * t]);
+        return pts;
+    }
+    const ptsD = pts => pts.map(([x, y], j) => `${j ? 'L' : 'M'}${num(x, 1)},${num(y, 1)}`).join(' ');
+    F.register('rutherford', {
+        title: 'Rutherford\'s α-particle scattering: the apparatus, a schematic gold foil, and one path near a nucleus',
+        use_when: 'NCERT Chem 11 Fig 2.5 (A apparatus, B schematic view of the foil); Physics 12 Atoms. Most α particles pass '
+            + 'straight through, a few are deflected, about 1 in 10⁴–10⁵ bounces back. To understand it: aim one α particle '
+            + '(impact parameter, energy, target) — θ = 2 arctan(d₀/2b); the "why" mode compares a Thomson atom (≈ 0.02° at most) '
+            + 'with a nucleus.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mode: { type: 'string', enum: ['book', 'apparatus', 'foil', 'single', 'why'], desc: '"book": A above B (default); "single": one α near one nucleus (sliders); "why": Thomson atom against a nucleus' },
+            b_fm: { type: 'number', min: 1, max: 300, desc: 'single: impact parameter, fm (a slider; default 40)' },
+            energy_MeV: { type: 'number', min: 1, max: 10, desc: 'α energy, MeV (default 5)' },
+            target: { type: 'string', enum: ['Au', 'Ag', 'Al'], desc: 'foil element (default gold)' },
+            foil_nm: { type: 'number', min: 10, max: 1000, desc: 'foil thickness, nm (default 100, as in the book)' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: α particles fly' }
+        },
+        parts: 'source, lead_plate, foil, screen, flashes, nuclei, paths, nucleus, path',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.mode === 'single' ? [{ param: 'b_fm', label: 'aim (impact parameter b)', min: 2, max: 250, step: 1, unit: 'fm' }].concat(p.energy_MeV != null ? [{ param: 'energy_MeV', label: 'α energy', min: 1, max: 10, step: 0.5, unit: 'MeV' }] : []) : []),
+        animate: { param: 'at', end: p => (p.mode === 'single' || p.mode === 'why' ? 4 : p.mode === 'foil' ? 0 : 6), label: 't' },
+        compute: ruFacts,
+        readout(p) {
+            const f = ruFacts(p);
+            return [['closest approach head-on d₀', `${num(f.d0_fm, 1)} fm (nucleus of gold ≈ 7 fm, atom ≈ 144 000 fm)`],
+                ...(p.mode === 'single' ? [['deflection θ = 2 arctan(d₀/2b)', `${num(f.theta_deg, 1)}°`], ['closest it comes', `${num(f.closest_fm, 1)} fm`]] : []),
+                ['turned back by the foil (θ > 90°)', `about 1 in ${f.one_in.toLocaleString('en-US')} (NCERT: ~1 in 20 000)`],
+                ['largest turn by a Thomson atom', `≈ ${num(f.thomson_max_deg, 3)}°`]];
+        },
+        render(p, id, label) {
+            const mode = p.mode || 'book', f = ruFacts(p);
+            if (mode === 'single' || mode === 'why') {
+                const W = 760, H = 380;
+                let s = '';
+                const drawPanel = (x0, w, kind, title) => {
+                    const cid = `${id}-clip-${kind}`;
+                    let g = `<defs><clipPath id="${cid}"><rect x="${x0}" y="40" width="${w}" height="300" rx="8"/></clipPath></defs><rect x="${x0}" y="40" width="${w}" height="300" rx="8" style="fill:#F7F8FB;stroke:var(--pencil)" stroke-width="1"/>` + tx(x0 + w / 2, 30, title, { size: 16, anchor: 'middle', weight: 700 });
+                    const cx = x0 + w * 0.55, cy = 190, S = kind === 'single' ? 60 : 22;
+                    if (kind === 'thomson') {
+                        g += `<circle cx="${cx}" cy="${cy}" r="110" style="fill:#F6C7A0;opacity:.6"/>` + tx(cx, cy + 128, 'positive charge spread through the atom', { size: 13, anchor: 'middle', color: 'pencil' });
+                        for (let i = -3; i <= 3; i++) g += ln(x0 + 10, cy + i * 24, x0 + w - 10, cy + i * 24 + i * 0.05, 'red', 1.8);
+                        g += tx(x0 + w / 2, 330, `every path bends by less than ${num(f.thomson_max_deg, 2)}°`, { size: 14, anchor: 'middle' });
+                    } else {
+                        g += `<circle cx="${cx}" cy="${cy}" r="5" style="fill:#C8102E"/>` + tx(cx + 8, cy + 18, kind === 'single' ? `nucleus (Z = ${f.Z})` : 'nucleus', { size: 13 });
+                        const bs = kind === 'single' ? [f.b_fm / f.d0_fm] : [-3, -1.6, -0.9, -0.45, -0.15, 0.15, 0.45, 0.9, 1.6, 3];
+                        let pd = '';
+                        bs.forEach(bd => {
+                            const pts = ruScreenPath(bd, cx, cy, S, x0, x0 + w, 40, 340), tt = p.at == null ? 1 : clamp(p.at / 3.5, 0, 1), m = Math.max(2, Math.round(pts.length * tt));
+                            pd += `<path d="${ptsD(pts.slice(0, m))}" style="fill:none;stroke:${kind === 'single' ? '#E8262E' : 'var(--fig-v)'}" stroke-width="${kind === 'single' ? 2.6 : 1.6}"/>`;
+                        });
+                        g += `<g clip-path="url(#${cid})">${pd}</g>`;
+                        if (kind === 'single') g += dim(id, x0 + 40, cy, x0 + 40, cy - f.b_fm / f.d0_fm * S, 'pencil') + tx(x0 + 48, cy - f.b_fm / f.d0_fm * S / 2 + 5, 'b', { size: 15, color: 'pencil' }) + ln(x0 + 30, cy, cx, cy, 'pencil', 0.8, '3 3')
+                            + tx(x0 + w - 10, 330, `θ = ${num(f.theta_deg, 1)}°, closest ${num(f.closest_fm, 0)} fm`, { size: 15, anchor: 'end', weight: 700 });
+                        else g += tx(x0 + w / 2, 330, 'close passes are turned through large angles', { size: 14, anchor: 'middle' });
+                    }
+                    return g;
+                };
+                if (mode === 'single') s += part(id, 'path', drawPanel(20, W - 40, 'single', `one α particle (${f.K} MeV) aimed at ${p.target || 'Au'}: lengths in units of d₀ = ${num(f.d0_fm, 1)} fm`));
+                else s += part(id, 'paths', drawPanel(20, 350, 'thomson', 'Thomson atom') + drawPanel(390, 350, 'nuclear', 'nuclear atom (zoomed in)'));
+                return figure(id, W, H, s, label || 'α particle near a nucleus');
+            }
+            // the book: A (apparatus) above B (schematic foil)
+            const showA = mode !== 'foil', showB = mode !== 'apparatus', W = 760, H = (showA ? 270 : 0) + (showB ? 330 : 0);
+            let s = APP.defs(id), y0 = 0;
+            if (showA) {
+                const cy = 120, fx = 520;
+                s += part(id, 'source', `<path d="M40,${cy - 36} h62 l14,-12 v62 l-14,12 h-62 Z" style="fill:#9EA3AB;stroke:var(--ink)" stroke-width="1"/><path d="M102,${cy - 36} l14,-12 h-62 l-14,12 Z" style="fill:#C3C7CD;stroke:var(--ink)" stroke-width="1"/>`
+                    + tx(76, cy + 66, 'Source of', { size: 14, anchor: 'middle' }) + tx(76, cy + 82, 'alpha particles', { size: 14, anchor: 'middle' }) + ln(76, cy + 52, 80, cy, 'ink', 1));
+                s += part(id, 'lead_plate', `<path d="M210,${cy - 50} l12,-10 v90 l-12,10 Z" style="fill:#6E747C"/><rect x="198" y="${cy - 50}" width="12" height="100" style="fill:#9EA3AB;stroke:var(--ink)" stroke-width="1"/>` + tx(204, cy + 70, 'Lead plate', { size: 14, anchor: 'middle' }));
+                // the circular screen: a cylinder band around the foil
+                s += part(id, 'screen', `<path d="M380,${cy - 70} A150,40 0 0 1 680,${cy - 70} V${cy + 40} A150,40 0 0 1 380,${cy + 40} Z" style="fill:#C9CDD3;stroke:var(--ink)" stroke-width="1.2"/>`
+                    + `<ellipse cx="530" cy="${cy - 70}" rx="150" ry="40" style="fill:#F2F3F5;stroke:var(--ink)" stroke-width="1.2"/>` + tx(500, cy + 106, 'Photographic plate', { size: 14, anchor: 'middle' }) + ln(500, cy + 92, 470, cy + 66, 'ink', 1));
+                s += part(id, 'foil', `<path d="M${fx - 10},${cy - 22} l22,-10 v40 l-22,10 Z" style="fill:#F2C21B;stroke:#8A6A00" stroke-width="1"/>` + tx(fx + 40, cy - 90, 'Gold foil', { size: 14 }) + ln(fx + 38, cy - 86, fx + 4, cy - 12, 'ink', 1));
+                s += ln(90, cy - 4, fx, cy - 4, '#E8862E', 2);
+                // deflected paths and flashes on the screen (directions real-looking; large angles made common so they show)
+                let fl = '';
+                [-160, -120, -70, -35, -15, 10, 25, 55, 100, 150, 175].forEach((a, i) => {
+                    const r = 150, ex = 530 + r * Math.cos(a * Math.PI / 180), ey = cy - 15 + 40 * Math.sin(a * Math.PI / 180) * 0.6 + (i % 3) * 6;
+                    fl += `<line x1="${fx}" y1="${cy - 6}" x2="${num(ex, 1)}" y2="${num(ey, 1)}" style="stroke:var(--ink)" stroke-width="0.9" stroke-dasharray="3 3"/>` + tx(ex, ey + 5, '✶', { size: 15, anchor: 'middle' });
+                });
+                s += part(id, 'flashes', fl) + tx(W / 2, 258, 'A. Rutherford’s scattering experiment', { size: 16, anchor: 'middle', weight: 700 });
+                y0 = 270;
+            }
+            if (showB) {
+                // a few gold nuclei (enlarged, not to scale) and computed paths
+                const cx0 = 260, cy0 = y0 + 150, sp = 70, S = 4;
+                let g = '';
+                const nuc = [];
+                for (let i = 0; i < 3; i++) for (let j = -2; j <= 2; j++) if ((i + j) % 2 === 0 || i === 1) nuc.push([cx0 + i * sp, cy0 + j * 40 + (i % 2) * 20]);
+                nuc.forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="11" style="fill:#7EC8F2;stroke:#2E86C1" stroke-width="1"/><circle cx="${x}" cy="${y}" r="4" style="fill:#1B4F8A"/>`; });
+                s += part(id, 'nuclei', g);
+                // the nuclei are drawn hugely enlarged; the paths use their true size: 1 px ≈ 2 d₀ here, so lines between the
+                // rows bend by only a few degrees, and only a few aimed almost at a nucleus are turned far (as in the book)
+                let paths = '';
+                const Sd = 0.5, lines = [];
+                for (let k = -6; k <= 5; k++) lines.push({ y: cy0 + k * 20 + 10 });
+                lines.push({ y: nuc[4][1], nucleus: nuc[4], bd: 1.2 }, { y: nuc[7][1], nucleus: nuc[7], bd: -0.35 }, { y: nuc[2][1], nucleus: nuc[2], bd: 0.12 });
+                lines.forEach(L => {
+                    let best = L.nucleus ? { bd: L.bd, nx: L.nucleus[0], ny: L.nucleus[1] } : null;
+                    if (!best) nuc.forEach(([nx, ny]) => { const bd = (ny - L.y) / Sd; if (!best || Math.abs(bd) < Math.abs(best.bd)) best = { bd, nx, ny }; });
+                    const pts = ruScreenPath(best.bd, best.nx, best.ny, Sd, 60, 640, y0 + 40, y0 + 290);
+                    paths += `<path d="${ptsD(pts)}" style="fill:none;stroke:var(--ink)" stroke-width="1.1" marker-end="url(#${id}-ink)"/>`;
+                });
+                s += part(id, 'paths', paths) + tx(70, y0 + 34, 'Beam of α particles', { size: 14 }) + tx(cx0 + sp, y0 + 34, 'Thin gold foil', { size: 14, anchor: 'middle' })
+                    + tx(W / 2, y0 + 316, 'B. Schematic molecular view of the gold foil (nuclei hugely enlarged)', { size: 16, anchor: 'middle', weight: 700 });
+            }
+            return figure(id, W, H, s, label || 'Schematic view of Rutherford’s scattering experiment');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };

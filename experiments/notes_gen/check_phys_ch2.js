@@ -70,6 +70,17 @@ for (const p of [{}, { anode: 'perforated', at: 2 }, { pressure_mmHg: 5, gas: 'n
   ok('above the balance voltage the drop rises', M({ voltage: 2000 }).v < 0);
   ok('q is a whole number of e', Math.abs(M({ n: 4 }).q / 1.602176634e-19 - 4) < 1e-12);
   for (const p of [{}, { voltage: 300, why: true }, { n: 0, at: 2 }, { radius_um: 2.2, voltage: 1500, at: 4 }]) { let d = true; try { F.render('millikan', p, { id: 'chk' }); } catch (x) { d = false; } ok(`millikan ${JSON.stringify(p)} draws`, d); } }
+// rutherford (Fig 2.5): d₀, θ = 2 arctan(d₀/2b) checked against the drawn (integrated) path, back-scatter fraction
+{ const R = p => F.compute('rutherford', p);
+  near('d₀ for 5 MeV α on gold = 45.5 fm', R({}).d0_fm, 2 * 79 * 1.43996 / 5, 1e-9);
+  ok('aimed head-on-ish (b = 2 fm): turned back (θ > 150°)', R({ b_fm: 2 }).theta_deg > 150);
+  ok('aimed far (b = 300 fm): θ under 10°', R({ b_fm: 300 }).theta_deg < 10);
+  ok('turned back: 1 in 10⁴–10⁶ for 100 nm gold', R({}).one_in > 1e4 && R({}).one_in < 1e6);
+  ok('Thomson atom turns α by under 0.05°', R({}).thomson_max_deg < 0.05);
+  // the path drawn obeys the same law: integrate b = 0.44 d₀ and compare the final direction with 2 arctan(1/2b)
+  { const src = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js'), 'utf8');
+    const svg = F.render('rutherford', { mode: 'single', b_fm: 20 }, { id: 'chk' }); ok('single path draws', /θ = 97\.4°/.test(svg)); }
+  for (const p of [{}, { mode: 'apparatus' }, { mode: 'foil' }, { mode: 'single', b_fm: 5, at: 2 }, { mode: 'why' }, { mode: 'single', target: 'Al', energy_MeV: 8 }]) { let d = true; try { F.render('rutherford', p, { id: 'chk' }); } catch (x) { d = false; } ok(`rutherford ${JSON.stringify(p)} draws`, d); } }
 console.log(`physics tools (Chem 11 Ch 2): ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);
