@@ -25,6 +25,15 @@ for (const p of [{}, { visible: false }, { wavelength_nm: 500 }, { log_lambda: 3
 }
 ok('em_spectrum refuses two markers', F.validate('em_spectrum', { wavelength_nm: 500, frequency_hz: 1e6 }).length > 0);
 
+// em_wave (Fig 2.6): B₀ = E₀/c, c = νλ, the window holds 1.2 μm of space
+const EW = p => F.compute('em_wave', p);
+near('B₀ = E₀/c: 100 V/m → 3.34 × 10⁻⁷ T', EW({ E0: 100 }).B0, 100 / 299792458, 1e-15);
+near('600 nm → 5.00 × 10¹⁴ Hz', EW({ wavelength_nm: 600 }).frequency_hz / 1e14, 4.9965, 0.001);
+ok('400 nm fits 3 waves in 1.2 μm, 1200 nm fits 1', EW({ wavelength_nm: 400 }).cycles === 3 && EW({ wavelength_nm: 1200 }).cycles === 1);
+{ const svg = F.render('em_wave', { at: 0.3 }, { id: 'chk' }); ok('em_wave draws E, B and the labels', /electric_field/.test(svg) && /magnetic_field/.test(svg) && /Direction of/.test(svg)); }
+for (const p of [{}, { vectors: true, wavelength_nm: 300 }, { at: 1.7, E0: 500 }, { values: false }]) { let d = true; try { F.render('em_wave', p, { id: 'chk' }); } catch (x) { d = false; } ok(`em_wave ${JSON.stringify(p)} draws`, d); }
+for (const t of [0, 0.5, 2.4, 6, 12]) { let d = true; try { F.render('em_wave', { mode: 'origin', at: t }, { id: 'chk' }); } catch (x) { d = false; } ok(`em_wave origin t=${t} draws`, d); }
+ok('origin: the front has not passed x = ct at t = 0.5 s', /front: x = ct/.test(F.render('em_wave', { mode: 'origin', at: 0.5 }, { id: 'chk' })));
 console.log(`physics tools (Chem 11 Ch 2): ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);

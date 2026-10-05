@@ -5656,6 +5656,115 @@
         }
     });
 
+    /* ================================================================ ELECTROMAGNETIC WAVE (NCERT Chem 11 Fig 2.6)
+       E along z in the vertical plane, B along y in the horizontal plane, travelling along +x. In phase, perpendicular,
+       and E × B points along the travel, so with E = E₀ sin(kx − ωt) ẑ the field is B = −(E₀/c) sin(kx − ωt) ŷ.
+       The window is a fixed 1.2 μm of space, so a shorter wavelength fits more waves into it. */
+    const EMW_WIN = 1200;                                // nm of space drawn
+    function emWave(p) {
+        const lam = p.wavelength_nm || 600, E0 = p.E0 || 100, nu = SCI.K.c / (lam * 1e-9);
+        return { wavelength_nm: lam, frequency_hz: nu, period_s: 1 / nu, speed: SCI.K.c, E0, B0: E0 / SCI.K.c, photon_eV: SCI.K.h * nu / SCI.K.e, cycles: EMW_WIN / lam };
+    }
+    /* Where the wave comes from (the book: "when an electrically charged particle moves under acceleration, alternating
+       electrical and magnetic fields are produced and transmitted"). A charge oscillates on an antenna, z = z₀ sin ωt, so
+       its acceleration is −ω²z. The radiated field at distance x is set by the acceleration at the earlier time t − x/c,
+       opposite to it, and weakens as 1/r: E ∝ sin ω(t − x/c) / r. The front moves one wavelength per oscillation: c = λ/T.
+       Played from the switch-on the wave grows outward; without a time the antenna has been running for a while. */
+    function emOrigin(p, id, label) {
+        const w = emWave(p), W = 820, H = 470, O = [150, 215], Lx = 560, A = 120;
+        const P = (x, y, z) => [O[0] + x * 0.95 - y * 0.62, O[1] + x * 0.26 - z + y * 0.42];
+        const pt = q => `${num(q[0], 1)},${num(q[1], 1)}`;
+        const lamPx = Lx / w.cycles, T = 2, t = p.at != null ? p.at : 1e6;      // one oscillation shown in 2 s
+        const front = Math.min(Lx, (t / T) * lamPx), om = 2 * Math.PI / T;
+        const x0 = 90, fall = x => x0 / (x0 + x);                                // the 1/r weakening, softened at the antenna
+        const Ez = x => (x > front ? 0 : A * 0.75 * fall(x) * Math.sin(om * t - 2 * Math.PI * x / lamPx));
+        let s = '';
+        s += `<path d="M${pt(P(0, 0, A + 10))} L${pt(P(Lx + 20, 0, A + 10))} L${pt(P(Lx + 20, 0, -A - 10))} L${pt(P(0, 0, -A - 10))} Z" style="fill:#9EA3AB;opacity:.25"/>`;
+        s += part(id, 'axes', arr(id, ...P(-10, 0, 0), ...P(Lx + 60, 0, 0), 'ink', 1.6) + tx(...P(Lx + 70, 0, -6), 'x', { size: 20 }));
+        // the antenna: two rods and the charge moving on them
+        const zc = 34 * Math.sin(om * t), acc = -zc;
+        s += part(id, 'antenna', ln(...P(0, 0, 8), ...P(0, 0, 70), 'ink', 4) + ln(...P(0, 0, -8), ...P(0, 0, -70), 'ink', 4)
+            + `<circle cx="${num(P(0, 0, zc)[0], 1)}" cy="${num(P(0, 0, zc)[1], 1)}" r="9" style="fill:var(--red)"/>` + `<text x="${num(P(0, 0, zc)[0], 1)}" y="${num(P(0, 0, zc)[1] + 5, 1)}" font-size="15" text-anchor="middle" style="fill:#fff">+</text>`
+            + (Math.abs(acc) > 3 ? arr(id, P(0, 0, zc)[0] - 22, P(0, 0, zc)[1], P(0, 0, zc)[0] - 22, P(0, 0, zc)[1] - acc * 0.9, 'amber', 2.2) : '')
+            + tx(P(0, 0, -96)[0], P(0, 0, -96)[1], 'charge oscillating on an antenna', { size: 14, anchor: 'middle' })
+            + tx(P(0, 0, zc)[0] - 32, P(0, 0, zc)[1] - acc * 0.45, 'a', { size: 15, anchor: 'end', color: 'amber' }));
+        // the field it has sent out: E arrows (and the curve) up to the front; B at right angles in the horizontal plane
+        let d = '', ve = '', vb = '';
+        for (let i = 0; i <= 280; i++) { const x = Lx * i / 280; if (x > front) break; d += `${i ? 'L' : 'M'}${pt(P(x, 0, Ez(x)))} `; }
+        for (let i = 1; i <= 28; i++) { const x = Lx * i / 28; if (x > front) break; ve += ln(...P(x, 0, 0), ...P(x, 0, Ez(x)), 'red', 1.3); vb += ln(...P(x, 0, 0), ...P(x, -Ez(x) * 0.8, 0), 'v', 1.1); }
+        s += part(id, 'magnetic_field', vb) + part(id, 'electric_field', `<path d="${d}" style="fill:none;stroke:#D7263D" stroke-width="2.4"/>${ve}`);
+        if (front < Lx) s += part(id, 'front', ln(...P(front, 0, -A), ...P(front, 0, A), 'pencil', 1.4, '5 4') + tx(...P(front, 0, A + 14), 'front: x = ct', { size: 14, anchor: 'middle', color: 'pencil' }));
+        // the λ the antenna makes: one oscillation sends the front one wavelength
+        if (front >= lamPx * 1.6) { const xa = lamPx * 0.25, xb = xa + lamPx; s += dim(id, ...P(xa, 0, -A - 18), ...P(xb, 0, -A - 18), 'ink') + tx((P(xa, 0, -A - 30)[0] + P(xb, 0, -A - 30)[0]) / 2, (P(xa, 0, -A - 30)[1] + P(xb, 0, -A - 30)[1]) / 2 + 20, 'λ: one oscillation of the charge', { size: 14, anchor: 'middle' }); }
+        s += tx(W - 10, 26, 'the field is set by the charge’s acceleration a moment earlier (t − x/c)', { size: 15, anchor: 'end' })
+            + tx(W - 10, 46, 'E (red) and B (blue) travel out at c and weaken as 1/r', { size: 15, anchor: 'end', color: 'pencil' });
+        return figure(id, W, H, s, label || 'An accelerating charge sends out an electromagnetic wave');
+    }
+    F.register('em_wave', {
+        title: 'Electromagnetic wave: electric and magnetic fields at right angles, travelling together',
+        use_when: 'NCERT Chem 11 Fig 2.6 and Physics 12 EM waves: E and B oscillate in phase, perpendicular to each other and to the '
+            + 'direction of travel, B₀ = E₀/c, c = νλ. To understand it: change λ (more waves fit in the same space), Play to see '
+            + 'the wave travel and the fields swing at one point, show the field vectors.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            wavelength_nm: { type: 'number', min: 200, max: 1200, desc: 'wavelength, nm (default 600); the drawing shows 1.2 μm of space' },
+            E0: { type: 'number', min: 1, max: 1000, desc: 'electric amplitude, V/m (default 100): B₀ = E₀/c' },
+            mode: { type: 'string', enum: ['wave', 'origin'], desc: '"wave" Fig 2.6 (default); "origin": where the wave comes from, a charge oscillating on an antenna sends out the fields at speed c (Play)' },
+            vectors: { type: 'boolean', desc: 'draw field arrows along both curves' },
+            probe: { type: 'boolean', desc: 'mark one point and its two field arrows (default on when played)' },
+            values: { type: 'boolean', desc: 'false hides the numbers' },
+            at: { type: 'number', min: 0, desc: 'time when played (one wave period is stretched to 2 s so it can be seen)' }
+        },
+        parts: 'electric_field, magnetic_field, propagation, axes, probe',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.wavelength_nm != null ? [{ param: 'wavelength_nm', label: 'wavelength λ', min: 300, max: 1200, step: 10, unit: 'nm' }] : [])
+            .concat(p.E0 != null ? [{ param: 'E0', label: 'amplitude E₀', min: 10, max: 1000, step: 10, unit: 'V/m' }] : []),
+        animate: { param: 'at', end: p => (p.mode === 'origin' ? 12 : 8), label: 't' },
+        compute: emWave,
+        readout(p) {
+            const w = emWave(p);
+            return [['wavelength λ', `${num(w.wavelength_nm, 0)} nm`], ['frequency ν = c/λ', sci3(w.frequency_hz, 'Hz')], ['one oscillation takes', sci3(w.period_s, 's')],
+                ['speed', '3.00 × 10⁸ m/s (no medium needed)'], ['E₀ and B₀ = E₀/c', `${num(w.E0, 0)} V/m and ${sci3(w.B0, 'T')}`], ['photon energy hν', `${sci3(w.photon_eV, 'eV')}`]];
+        },
+        render(p, id, label) {
+            if (p.mode === 'origin') return emOrigin(p, id, label);
+            const w = emWave(p), W = 820, H = 500, O = [170, 200], Lx = 500, A = 105;
+            const ph = p.at != null ? (p.at / 2) * 2 * Math.PI : 0;                 // ωt, one period per 2 s
+            const P = (x, y, z) => [O[0] + x * 0.95 - y * 0.62, O[1] + x * 0.26 - z + y * 0.42];   // oblique like the book: x down-right, z up, y down-left
+            const pt = q => `${num(q[0], 1)},${num(q[1], 1)}`;
+            const k = 2 * Math.PI * w.cycles / Lx;
+            let s = '';
+            // the two planes, as in the book: vertical grey (x–z), horizontal blue (x–y)
+            s += `<path d="M${pt(P(0, 0, A + 20))} L${pt(P(Lx + 30, 0, A + 20))} L${pt(P(Lx + 30, 0, -A - 20))} L${pt(P(0, 0, -A - 20))} Z" style="fill:#9EA3AB;opacity:.35"/>`;
+            s += `<path d="M${pt(P(0, -A - 20, 0))} L${pt(P(Lx + 30, -A - 20, 0))} L${pt(P(Lx + 30, A + 20, 0))} L${pt(P(0, A + 20, 0))} Z" style="fill:#7CC3EA;opacity:.35"/>`;
+            // axes
+            s += part(id, 'axes', arr(id, ...P(-20, 0, 0), ...P(Lx + 70, 0, 0), 'ink', 1.6) + arr(id, ...P(0, 0, -10), ...P(0, 0, A + 50), 'ink', 1.6) + arr(id, ...P(0, -10, 0), ...P(0, A + 70, 0), 'ink', 1.6)
+                + tx(...P(Lx + 80, 0, -6), 'x', { size: 20 }) + tx(...P(-6, 0, A + 60), 'z', { size: 20 }) + tx(...P(-12, A + 84, 0), 'y', { size: 20 }));
+            // the curves (E red, B blue), sampled; B = −E/c along y
+            const Ez = x => A * Math.sin(k * x - ph), By = x => -A * Math.sin(k * x - ph);
+            let dE = '', dB = '';
+            for (let i = 0; i <= 240; i++) { const x = Lx * i / 240; dE += `${i ? 'L' : 'M'}${pt(P(x, 0, Ez(x)))} `; dB += `${i ? 'L' : 'M'}${pt(P(x, By(x), 0))} `; }
+            let ve = '', vb = '';
+            if (p.vectors) for (let i = 1; i < 24; i++) { const x = Lx * i / 24; ve += ln(...P(x, 0, 0), ...P(x, 0, Ez(x)), 'red', 1.2); vb += ln(...P(x, 0, 0), ...P(x, By(x), 0), 'v', 1.2); }
+            s += part(id, 'magnetic_field', `<path d="${dB}" style="fill:none;stroke:#1F78C8" stroke-width="2.4"/>${vb}`);
+            s += part(id, 'electric_field', `<path d="${dE}" style="fill:none;stroke:#D7263D" stroke-width="2.4"/>${ve}`);
+            // a probe point: the fields there swing up and down in time, the wave itself moves on
+            if (p.probe || (p.probe !== false && p.at != null)) {
+                const xp = Lx * 0.18, e = Ez(xp), b = By(xp);
+                const pp = P(xp, 0, 0);
+                s += part(id, 'probe', `<circle cx="${num(pp[0], 1)}" cy="${num(pp[1], 1)}" r="4" style="fill:var(--ink)"/>` + arr(id, ...P(xp, 0, 0), ...P(xp, 0, e), 'red', 2.6) + arr(id, ...P(xp, 0, 0), ...P(xp, b, 0), 'v', 2.6)
+                    + tx(...P(xp - 8, 0, -A - 40), 'one point: E and B swing in step', { size: 14, anchor: 'middle', color: 'pencil' }));
+            }
+            // the book's labels
+            s += part(id, 'electric_field', tx(...P(Lx * 0.58, 0, A + 60), 'Electric field component', { size: 16, anchor: 'middle', color: 'red' }));
+            s += part(id, 'magnetic_field', tx(...P(70, A + 60, -40), 'Magnetic field component', { size: 16, color: 'v' }));
+            s += part(id, 'propagation', tx(...P(Lx + 92, 0, 6), 'Direction of', { size: 15 }) + tx(...P(Lx + 92, 0, -14), 'propagation', { size: 15 }));
+            if (p.values !== false) s += tx(W - 10, H - 10, `λ = ${num(w.wavelength_nm, 0)} nm, 1.2 μm of space shown; E ⊥ B ⊥ direction of travel`, { size: 14, anchor: 'end', color: 'pencil' });
+            return figure(id, W, H, s, label || 'The electric and magnetic field components of an electromagnetic wave');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };
