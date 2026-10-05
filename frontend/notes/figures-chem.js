@@ -2070,6 +2070,202 @@
         }
     });
 
+    /* ================================================================ FILLING ORDER (NCERT Fig 2.17)
+       Subshells in a grid (row n, column l). Every diagonal running from top right to bottom left holds the
+       subshells with one value of n + l, top first (lower n); the dashed loops lead on to the next diagonal. The
+       order is the engine's own ORDER, so the figure and the atoms it builds can never disagree. */
+    const FILL_KEYS = ORDER_KEYS.filter(k => L.indexOf(k[1]) <= 3 && nPlusL(k) <= 8);     // 1s … 7p, as in the book
+    const capOf = k => CAP[k[1]];
+    function fillPlan(p) {
+        const last = FILL_KEYS.indexOf(p.upto || '7p'), keys = FILL_KEYS.slice(0, last + 1);
+        let cum = 0;
+        const steps = keys.map((k, i) => { cum += capOf(k); return { key: k, i: i + 1, n: +k[0], l: L.indexOf(k[1]), nl: nPlusL(k), total: cum }; });
+        return { keys, steps };
+    }
+    // why subshell `k` comes where it does, in the book's words (Table 2.5)
+    function fillWhy(k) {
+        const i = FILL_KEYS.indexOf(k), prev = FILL_KEYS[i - 1], next = FILL_KEYS[i + 1], v = nPlusL(k);
+        if (!prev) return '1s: n + l = 1, the lowest of all.';
+        const tiePrev = nPlusL(prev) === v, tieNext = next && nPlusL(next) === v;
+        let s = `${k}: n + l = ${+k[0]} + ${L.indexOf(k[1])} = ${v}.`;
+        if (tiePrev) s += ` ${prev} has n + l = ${v} too, but a lower n (${prev[0]}), so ${prev} came first.`;
+        else s += ` Every subshell with n + l below ${v} is already filled.`;
+        if (tieNext) s += ` Next comes ${next}, also n + l = ${v}, with a higher n.`;
+        return s;
+    }
+    function quizHint(tapped, expected, picked) {
+        if (picked.includes(tapped)) return `${tapped} is already filled.`;
+        const a = nPlusL(tapped), b = nPlusL(expected);
+        if (a > b) return `Not yet: ${tapped} has n + l = ${a}, but ${expected} has n + l = ${b}, lower, so it fills first.`;
+        return `Not yet: ${tapped} and ${expected} both have n + l = ${a}; the one with lower n (${expected}) fills first.`;
+    }
+    const FILL_STEP = 0.6;
+    F.register('filling_order', {
+        title: 'Order of filling of orbitals: the diagonal (n + l) diagram',
+        use_when: 'The aufbau order 1s 2s 2p 3s 3p 4s 3d 4p 5s … and the (n + l) rule (lower n + l first; equal n + l, lower n '
+            + 'first): NCERT Fig 2.17. To understand it: step through the order with the reason for each subshell and the '
+            + 'running electron count (which element ends there); fill the path with any element\'s electrons (exceptions '
+            + 'such as Cr and Cu marked); or a tap quiz where the student picks the order and gets an n + l hint when wrong.',
+        subjects: ['Chemistry'],
+        params: {
+            upto: { type: 'string', enum: FILL_KEYS, desc: 'last subshell drawn (default "7p", as in the book)' },
+            step: { type: 'number', min: 0, max: FILL_KEYS.length, desc: 'number the first `step` subshells and explain the last one (a slider)' },
+            electrons: { type: 'number', min: 1, max: 118, desc: 'fill the path with this many electrons (the neutral atom of that Z, real configuration; a slider)' },
+            quiz: { type: 'boolean', desc: 'the student taps the subshells in filling order (picked, wrong hold the progress)' },
+            picked: { type: 'array', desc: 'quiz: the subshells tapped correctly so far, in order' },
+            wrong: { type: 'string', desc: 'quiz: the last wrong tap (gets a hint)' },
+            show_nl: { type: 'boolean', desc: 'write n + l beside every subshell' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the arrows are traced one subshell at a time (set by Play)' }
+        },
+        parts: 'diagonal-<n + l> (each arrow), <subshell> (each circle), order (the written order)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if ([p.step, p.electrons, p.quiz ? 1 : null].filter(v => v != null).length > 1) return ['give only one of step, electrons or quiz'];
+            if (p.step != null && !Number.isInteger(p.step)) errs.push('step must be a whole number');
+            if (p.electrons != null) {
+                if (!Number.isInteger(p.electrons)) errs.push('electrons must be a whole number');
+                else if (!DATA) errs.push('element data not loaded');
+                else if (fillPlan(p).steps.slice(-1)[0].total < p.electrons) errs.push(`up to ${p.upto} there is room for only ${fillPlan(p).steps.slice(-1)[0].total} electrons`);
+            }
+            if (p.step != null && p.step > fillPlan(p).keys.length) errs.push(`only ${fillPlan(p).keys.length} subshells up to ${p.upto}`);
+            (p.picked || []).forEach((k, i) => { if (k !== FILL_KEYS[i]) errs.push(`picked: "${k}" is not subshell ${i + 1} in the order`); });
+            if (p.wrong != null && !FILL_KEYS.includes(p.wrong)) errs.push(`wrong: "${p.wrong}" is not in the diagram`);
+            return errs;
+        },
+        controls(p) {
+            if (p.electrons != null) return [{ param: 'electrons', label: 'electrons (= Z)', min: 1, max: fillPlan(p).steps.slice(-1)[0].total, step: 1 }];
+            if (p.step != null) return [{ param: 'step', label: 'subshells filled', min: 0, max: fillPlan(p).keys.length, step: 1 }];
+            return [];
+        },
+        animate: { param: 'at', end: p => (p.quiz || p.electrons != null ? 0 : fillPlan(p).keys.length * FILL_STEP + 0.6), label: 't' },
+        act(p, action) {
+            const m = /^pick:([1-7][spdf])$/.exec(action || '');
+            if (!m || !p.quiz) return null;
+            const picked = (p.picked || []).slice(), expected = FILL_KEYS[picked.length];
+            if (m[1] === expected) { picked.push(expected); return Object.assign({}, p, { picked, wrong: null }); }
+            return Object.assign({}, p, { wrong: m[1] });
+        },
+        compute(p) {
+            const pl = fillPlan(p), out = { order: pl.keys.join(' '), steps: pl.steps.map(s => ({ subshell: s.key, n_plus_l: s.nl, electrons_so_far: s.total })) };
+            if (p.step) {
+                const s = pl.steps[p.step - 1], el = s.total <= 118 && DATA ? BY[s.total] : null;
+                Object.assign(out, { current: s.key, why: fillWhy(s.key), electrons_so_far: s.total, element_ending_here: el ? el.symbol : null });
+            }
+            if (p.electrons != null) {
+                const a = makeAtom(BY[p.electrons].symbol), real = occupancy(a), guess = occupancy(aufbauAtom(BY[p.electrons].symbol));
+                const differ = [...new Set([...Object.keys(real), ...Object.keys(guess)])].filter(k => (real[k] || 0) !== (guess[k] || 0)).sort(byNL);
+                Object.assign(out, { element: BY[p.electrons].symbol, configuration_by_order: configText(guess), real_configuration: configText(real), exception: differ.length ? differ : null });
+            }
+            if (p.quiz) {
+                const picked = p.picked || [];
+                Object.assign(out, { picked: picked.length, of: pl.keys.length, next: pl.keys[picked.length] || null, done: picked.length >= pl.keys.length,
+                    hint: p.wrong ? quizHint(p.wrong, pl.keys[picked.length], picked) : null });
+            }
+            return out;
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.quiz) return [['in order so far', `${c.picked} of ${c.of}`, c.done ? 'good' : undefined]].concat(c.hint ? [['hint', c.hint, 'bad']] : []);
+            if (p.electrons != null) {
+                const r = [['element', `${c.element}, Z = ${p.electrons}`], ['by the order', c.configuration_by_order]];
+                if (c.exception) r.push(['real atom (exception)', c.real_configuration, 'good']);
+                return r;
+            }
+            if (p.step) return [['subshell', `${c.current} (number ${p.step})`], ['electrons so far', `${c.electrons_so_far}${c.element_ending_here ? ` (${c.element_ending_here})` : ''}`]];
+            return [['order', c.order]];
+        },
+        render(p, id, label) {
+            const pl = fillPlan(p), r = 18, dx = 78, dy = 88, x0 = 60, y0 = 110;
+            const pos = k => [x0 + L.indexOf(k[1]) * dx, y0 + (+k[0] - 1) * dy];
+            const len = Math.hypot(dx, dy), u = [-dx / len, dy / len];
+            const red = 'var(--red, #C0392B)', interactive = p.step != null || p.electrons != null || p.quiz || p.at != null;
+            // how far the figure has got: subshells numbered, or the trace when played
+            const tShown = p.at != null ? Math.min(pl.keys.length, Math.floor(p.at / FILL_STEP) + 1) : null;
+            const upto = p.quiz ? (p.picked || []).length : p.step != null ? p.step : tShown;
+            const lit = upto == null ? pl.keys.length : upto;            // arrows drawn up to here
+            let real = null, guess = null, differ = [];
+            if (p.electrons != null) {
+                real = occupancy(makeAtom(BY[p.electrons].symbol)); guess = occupancy(aufbauAtom(BY[p.electrons].symbol));
+                differ = [...new Set([...Object.keys(real), ...Object.keys(guess)])].filter(k => (real[k] || 0) !== (guess[k] || 0));
+            }
+            const lastFilled = guess ? pl.keys.filter(k => guess[k]).length : lit;
+            // the diagonals: one solid arrow per n + l, dashed loops on to the next
+            const diags = {};
+            pl.keys.forEach(k => { (diags[nPlusL(k)] = diags[nPlusL(k)] || []).push(k); });
+            let s = `<defs><marker id="${id}-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:${C.ink}"/></marker></defs>`;
+            const vs = Object.keys(diags).map(Number).sort((a, b) => a - b);
+            const ends = {};
+            vs.forEach(v => {
+                const ks = diags[v], first = pos(ks[0]), last = pos(ks[ks.length - 1]);
+                ends[v] = { S: [first[0] - u[0] * len * 0.82, first[1] - u[1] * len * 0.82], E: [last[0] + u[0] * (v === Math.max(...Object.keys(diags).map(Number)) ? len * 0.95 : r + 26), last[1] + u[1] * (v === Math.max(...Object.keys(diags).map(Number)) ? len * 0.95 : r + 26)] };
+            });
+            vs.forEach((v, j) => {
+                const ks = diags[v], firstIdx = pl.keys.indexOf(ks[0]) + 1, lastIdx = pl.keys.indexOf(ks[ks.length - 1]) + 1;
+                const filledTo = guess ? lastFilled : lit;
+                if (firstIdx > filledTo && interactive) return;
+                const { S, E } = ends[v];
+                // a partly traced diagonal stops at its last lit circle
+                let Ee = E;
+                if (filledTo < lastIdx) { const q = pos(pl.keys[filledTo - 1]); Ee = [q[0] + u[0] * (r + 4), q[1] + u[1] * (r + 4)]; }
+                s += `<g data-figpart="${id}:diagonal-${v}"><line x1="${num(S[0], 1)}" y1="${num(S[1], 1)}" x2="${num(Ee[0], 1)}" y2="${num(Ee[1], 1)}" style="stroke:${C.ink}" stroke-width="1.6"${filledTo >= lastIdx ? ` marker-end="url(#${id}-ah)"` : ''}/></g>`;
+                const nx = vs[j + 1];
+                if (nx && filledTo >= lastIdx && (!interactive || pl.keys.indexOf(diags[nx][0]) + 1 <= filledTo)) {
+                    const A = E, B = ends[nx].S, h = [dx / 2, 0];
+                    const M1 = [A[0] + h[0] - u[0] * 6, A[1] + h[1] - u[1] * 6], M2 = [B[0] - h[0] + u[0] * 6, B[1] - h[1] + u[1] * 6];
+                    const c1 = [(A[0] + M1[0]) / 2 + u[0] * 30, (A[1] + M1[1]) / 2 + u[1] * 30], c2 = [(M2[0] + B[0]) / 2 - u[0] * 30, (M2[1] + B[1]) / 2 - u[1] * 30];
+                    s += `<path d="M${num(A[0], 1)},${num(A[1], 1)} Q${num(c1[0], 1)},${num(c1[1], 1)} ${num(M1[0], 1)},${num(M1[1], 1)} L${num(M2[0], 1)},${num(M2[1], 1)} Q${num(c2[0], 1)},${num(c2[1], 1)} ${num(B[0], 1)},${num(B[1], 1)}" style="fill:none;stroke:${C.ink}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+                }
+            });
+            // the circles
+            pl.keys.forEach((k, i) => {
+                const [x, y] = pos(k), l = L.indexOf(k[1]), idx = i + 1;
+                const done = guess ? !!guess[k] : interactive ? idx <= lit : true, cur = !p.quiz && !guess && interactive && idx === lit;
+                const act = p.quiz ? ` data-act="pick:${k}" tabindex="0" role="button" aria-label="${k}" style="cursor:pointer"` : '';
+                const isWrong = p.quiz && p.wrong === k, isDiff = differ.includes(k);
+                let g = `<g data-figpart="${id}:${k}"${act}>`;
+                if (cur) g += circle(x, y, r + 6, 'none', C.val, 2.4);
+                g += circle(x, y, r, C.paper, null);
+                if (done) g += `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${ORB[l]};fill-opacity:.22"/>`;
+                g += circle(x, y, r, 'none', isWrong || isDiff ? red : done ? ORB[l] : C.pencil, isWrong || isDiff ? 2.6 : 1.5);
+                const cnt = real ? real[k] || 0 : null;
+                const txt = cnt ? `${k}${sup(cnt)}` : k;
+                g += tx(x, y + 5, txt, { size: cnt && cnt > 9 ? 12 : 14, anchor: 'middle', color: done || !interactive ? C.ink : C.pencil, weight: cur ? 700 : 400 });
+                if (interactive && !guess && idx <= lit) g += `<text x="${x - r - 2}" y="${y - r + 4}" font-size="12" text-anchor="end" font-weight="700" style="fill:${C.val};stroke:${C.paper};stroke-width:3.5;paint-order:stroke">${idx}</text>`;
+                if (p.show_nl) g += tx(x, y + r + 13, `n + l = ${nPlusL(k)}`, { size: 10, anchor: 'middle', color: C.pencil });
+                s += g + '</g>';
+            });
+            const gridW = x0 + 3 * dx + len * 0.6 + 30, gridH = y0 + 6 * dy + r + (p.upto && p.upto !== '7p' ? 50 : 50 + len * 0.6);
+            if (!interactive) return svgWrap(id, gridW, gridH, s, label || 'Order of filling of orbitals');
+            // the side panel: what this state means
+            const X = gridW + 6, W = X + 330;
+            let side = '';
+            const put = (txt, y, o = {}) => { const ls = wrap(txt, o.w || 40); ls.forEach((ln, i) => { side += tx(X, y + i * 19, ln, Object.assign({ size: 15 }, o)); }); return y + ls.length * 19 + 8; };
+            let y = 40;
+            if (p.quiz) {
+                const picked = p.picked || [], done = picked.length >= pl.keys.length;
+                y = put('Tap the subshells in the order they fill', y, { size: 17, weight: 700 });
+                y = put(picked.length ? picked.join('  ') : '(start with the lowest energy)', y + 4, { color: C.pencil, w: 36 });
+                if (p.wrong) y = put(quizHint(p.wrong, pl.keys[picked.length], picked), y + 6, { color: red });
+                if (done) y = put('✓ All in order: the arrows of Fig 2.17.', y + 6, { color: C.green, weight: 700 });
+            } else if (guess) {
+                const el = BY[p.electrons];
+                y = put(`${el.symbol} (${V(el, 'name')}): ${p.electrons} electrons`, y, { size: 18, weight: 700 });
+                y = put(`Following the arrows: ${configText(guess)}`, y + 4, { w: 38 });
+                if (differ.length) y = put(`The real ${el.symbol} is ${configText(real)}: an exception (red). The order is a rough guide; ${differ.sort(byNL).join(' and ')} are close in energy.`, y + 6, { color: red, w: 38 });
+                else y = put('The real atom matches the order.', y + 6, { color: C.green });
+            } else if (lit) {
+                const st = pl.steps[lit - 1], el = st.total <= 118 && DATA ? BY[st.total] : null;
+                y = put(`${lit}. ${st.key}`, y, { size: 22, weight: 700 });
+                y = put(fillWhy(st.key), y + 4, { w: 38 });
+                y = put(`Room so far: ${st.total} electrons${el ? ` (${el.symbol}, ${V(el, 'name')}, when every subshell up to ${st.key} is full)` : ''}.`, y + 6, { color: C.pencil, w: 38 });
+                y = put(pl.keys.slice(0, lit).join(' '), y + 8, { color: C.ink, w: 36, size: 14 });
+            } else y = put('Move the slider to fill the subshells in order.', y, { color: C.pencil });
+            return svgWrap(id, W, Math.max(gridH, y + 10), s + side, label || 'Order of filling of orbitals');
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,

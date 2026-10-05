@@ -164,6 +164,22 @@ ok('puzzle refuses a 2p with 2 orbitals', F.validate('orbital_boxes', { place: {
 ok('chart draws for 3d with 0 … 10 electrons', [...Array(11).keys()].every(k => !F.validate('orbital_boxes', { rows: [{ subshell: '3d', electrons: k }], chart: true, exchange: 'all' }).length));
 ok('3d⁶ has 10 exchanges, 3d⁷ 11', F.compute('orbital_boxes', { rows: [{ subshell: '3d', electrons: 6 }, { subshell: '3d', electrons: 7 }] }).rows.map(r => r.exchange_pairs).join() === '10,11');
 ok('aufbau guess row for Cr is 3d⁴4s²', /3d⁴ 4s²/.test(F.compute('orbital_boxes', { rows: [{ element: 'Cr', aufbau: 1 }], subshells: ['3d', '4s'] }).rows[0].configuration));
+// filling_order: the diagram's order is the book's list (NCERT p 34) and every mode draws
+const BOOK_ORDER = '1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p';
+ok('filling order = NCERT list', F.compute('filling_order', {}).order === BOOK_ORDER, F.compute('filling_order', {}).order);
+for (let k = 0; k <= 19; k++) ok(`filling_order step ${k} draws`, !F.validate('filling_order', { step: k }).length && /<svg/.test(F.render('filling_order', { step: k }, { id: 'chk' })));
+for (let z = 1; z <= 118; z++) { let okz = true; try { F.render('filling_order', { electrons: z }, { id: 'chk' }); } catch (x) { okz = false; } ok(`filling_order electrons ${z} draws`, okz); }
+ok('step 6 is 4s with 20 electrons (Ca)', (c => c.current === '4s' && c.electrons_so_far === 20 && c.element_ending_here === 'Ca')(F.compute('filling_order', { step: 6 })));
+ok('Cr marked as an exception in the order', JSON.stringify(F.compute('filling_order', { electrons: 24 }).exception) === '["3d","4s"]');
+ok('Fe follows the order', F.compute('filling_order', { electrons: 26 }).exception === null);
+ok('quiz: right tap advances, wrong tap gives an n + l hint', (() => {
+    const A = F.families.filling_order.act;
+    let p = { quiz: true, picked: ['1s', '2s', '2p', '3s', '3p'] };
+    const w = A(p, 'pick:3d'), r = A(p, 'pick:4s');
+    return w.wrong === '3d' && /n \+ l = 4/.test(F.compute('filling_order', w).hint) && r.picked.slice(-1)[0] === '4s' && r.wrong === null;
+})());
+ok('quiz: a tie says lower n first', /lower n \(3d\)/.test(F.compute('filling_order', { quiz: true, picked: '1s 2s 2p 3s 3p 4s'.split(' '), wrong: '4p' }).hint));
+ok('quiz refuses picks out of order', F.validate('filling_order', { quiz: true, picked: ['1s', '2p'] }).length > 0);
 ok('blank s, p, d draws', !F.validate('orbital_boxes', { blank: ['s', 'p', 'd'] }).length && /<rect/.test(F.render('orbital_boxes', { blank: ['s', 'p', 'd'] }, { id: 'chk' })));
 
 console.log(`atom engine: ${pass} checks pass, ${fails.length} fail`);

@@ -1218,20 +1218,20 @@
             // a figure may act on a tap: parts drawn with data-act="<action>" call the family's act(params, action) → params
             const fam = FAMILIES[st.tool];
             if (fam && typeof fam.act === 'function') {
-                const doAct = el => {
+                const doAct = (el, fromKey) => {
                     let next;
                     try { next = fam.act(params, el.getAttribute('data-act')); } catch (e) { return; }
                     if (!next || validate(st.tool, next).length) return;
                     params = next;
                     if (an) newEnd();
                     paint();
-                    const again = box.querySelector(`.fl-art [data-act="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(el.getAttribute('data-act')) : el.getAttribute('data-act')}"]`);
+                    const again = fromKey && box.querySelector(`.fl-art [data-act="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(el.getAttribute('data-act')) : el.getAttribute('data-act')}"]`);
                     if (again && again.focus) again.focus();
                 };
                 box.querySelector('.fl-art').addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el) { e.stopPropagation(); doAct(el); } });
                 box.querySelector('.fl-art').addEventListener('keydown', e => {
                     const el = e.target.closest && e.target.closest('[data-act]');
-                    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); doAct(el); }
+                    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); doAct(el, true); }
                 });
             }
             box.querySelector('.fl-reset').addEventListener('click', () => {
