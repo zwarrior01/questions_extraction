@@ -5528,6 +5528,134 @@
         }
     });
 
+    /* ================================================================ ELECTROMAGNETIC SPECTRUM (NCERT Chem 11 Fig 2.7)
+       One bar from γ rays to long radio waves, frequency on top, wavelength below. Both axes come from c = νλ with the
+       exact c, so 10²⁴ Hz sits above 3 × 10⁻¹⁶ m (the book's two scales are offset by about half a decade). Region
+       edges are the usual conventions (the regions overlap in reality; the readout says so). */
+    const SCI = F.sci;
+    const EMR = [   // [name, short, λ from, λ to (m)] in order of decreasing frequency
+        ['γ rays', 'γ rays', 0, 1e-11], ['X rays', 'X rays', 1e-11, 1e-8], ['ultraviolet', 'UV', 1e-8, 4e-7], ['visible', '', 4e-7, 7.5e-7 + 1e-15],
+        ['infrared', 'IR', 7.5e-7, 1e-3], ['microwave', 'Microwave', 1e-3, 1], ['FM radio', 'FM', 1, 10], ['radio', '', 10, 100], ['AM radio (medium wave)', 'AM', 100, 1000],
+        ['long radio waves', 'Long radio waves', 1000, Infinity]];
+    const EM_USES = [[1e-11, 'from nuclei; radiotherapy'], [1e-8, 'medical X-ray pictures (about 0.1 nm, NCERT)'], [4e-7, 'part of sunlight; causes sunburn'],
+        [7.5e-7, 'what our eyes detect'], [1e-3, 'felt as heat; TV remotes (about 940 nm)'], [1, 'radar; microwave ovens (2.45 GHz)'], [10, 'FM broadcasting (88–108 MHz)'],
+        [100, 'shortwave radio'], [1000, 'AM broadcasting, e.g. 1368 kHz Vividh Bharati (NCERT Problem 2.3)'], [Infinity, 'long-wave radio']];
+    const supNum = n => String(n).split('').map(c => SUP[c] || c).join('');
+    const lerp = (a, b, u) => a + (b - a) * u;
+    // 3 significant figures at any size (fmt rounds tiny values to 0): 6.63 × 10⁻¹⁹ J
+    const sci3 = (v, unit) => {
+        if (!v || !isFinite(v)) return '—';
+        const a = Math.abs(v);
+        if (a >= 0.01 && a < 1e5) return `${a >= 100 ? num(v, 0) : a >= 10 ? num(v, 1) : num(v, 2)}${unit ? ` ${unit}` : ''}`;
+        const e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e);
+        return `${m.toFixed(2)} × 10${supNum(e)}${unit ? ` ${unit}` : ''}`;
+    };
+    const p10 = e => `10${supNum(e)}`;
+    function emAt(lambda) {
+        const nu = SCI.K.c / lambda, E = SCI.K.h * nu, reg = EMR.find(r => lambda >= r[2] && lambda < r[3]) || EMR[EMR.length - 1];
+        return { lambda_m: lambda, frequency_hz: nu, wavenumber_per_cm: 1 / (lambda * 100), photon_J: E, photon_eV: E / SCI.K.e, region: reg[0],
+            use: EM_USES[EMR.indexOf(reg)][1], colour: SCI.wavelengthColour(lambda * 1e9), c_check: nu * lambda };
+    }
+    const EM_PLAY = 8;
+    const lamText = l => (l >= 1 ? sci3(l, 'm') : l >= 1e-3 ? sci3(l * 1e3, 'mm') : l >= 1e-6 ? sci3(l * 1e6, 'μm') : l >= 1e-9 ? sci3(l * 1e9, 'nm') : sci3(l * 1e12, 'pm'));
+    function emLambda(p) {
+        if (p.at != null) return Math.pow(10, lerp(4, -13, clamp(p.at / EM_PLAY, 0, 1)));   // radio → γ
+        if (p.log_lambda != null) return Math.pow(10, p.log_lambda);
+        if (p.frequency_hz) return SCI.K.c / p.frequency_hz;
+        if (p.wavelength_nm) return p.wavelength_nm * 1e-9;
+        return null;
+    }
+    F.register('em_spectrum', {
+        title: 'Electromagnetic spectrum: regions by frequency and wavelength, and the visible part',
+        use_when: 'The electromagnetic spectrum (NCERT Chem 11 Fig 2.7; Physics 12 EM waves): γ, X, UV, visible, IR, microwave, '
+            + 'radio; c = νλ links the two scales; the visible band 400–750 nm. To understand it: slide a marker (or Play from radio '
+            + 'to γ) and read ν, λ, wavenumber and photon energy E = hν, which region and what it is used for; ν × λ stays c.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            log_lambda: { type: 'number', min: -14, max: 5, desc: 'a marker at λ = 10^log_lambda m (a slider)' },
+            wavelength_nm: { type: 'number', min: 0.00001, desc: 'a marker at this wavelength, nm (e.g. 580)' },
+            frequency_hz: { type: 'number', min: 1, desc: 'a marker at this frequency, Hz (e.g. 1368000)' },
+            visible: { type: 'boolean', desc: 'false hides the (b) visible strip (default shown, as in the book)' },
+            values: { type: 'boolean', desc: 'false hides the marker\'s numbers (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the marker sweeps from radio waves to γ rays' }
+        },
+        parts: 'gamma, xray, uv, visible, ir, microwave, radio (regions), frequency_axis, wavelength_axis, visible_spectrum, marker',
+        example: {},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if ([p.log_lambda, p.wavelength_nm, p.frequency_hz].filter(v => v != null).length > 1) e.push('give one of log_lambda, wavelength_nm, frequency_hz');
+            return e;
+        },
+        controls: p => (p.log_lambda != null ? [{ param: 'log_lambda', label: 'wavelength λ = 10^x m', min: -14, max: 5, step: 0.05 }] : []),
+        animate: { param: 'at', end: () => EM_PLAY, label: 't' },
+        compute(p) {
+            const l = emLambda(p);
+            return Object.assign({ visible_range: { from_nm: 400, to_nm: 750, from_hz: SCI.K.c / 750e-9, to_hz: SCI.K.c / 400e-9 } }, l ? { marker: emAt(l) } : {});
+        },
+        readout(p) {
+            const l = emLambda(p);
+            if (!l) return [['visible light', `400–750 nm = ${sci3(SCI.K.c / 750e-9, 'Hz')} to ${sci3(SCI.K.c / 400e-9, 'Hz')}`]];
+            const m = emAt(l);
+            const lam = lamText(l);
+            return [['region', m.region], ['wavelength λ', lam], ['frequency ν = c/λ', sci3(m.frequency_hz, 'Hz')], ['wavenumber 1/λ', sci3(m.wavenumber_per_cm, 'cm⁻¹')],
+                ['photon energy E = hν', `${sci3(m.photon_J, 'J')} (${sci3(m.photon_eV, 'eV')})`], ['ν × λ', `${sci3(m.c_check, 'm/s')}, the same for every wave`, 'good'], ['used for', m.use]];
+        },
+        render(p, id, label) {
+            const W = 940, x0 = 60, x1 = 840, top = 70, bh = 64;
+            const lmin = -16.5, lmax = 9;                       // log10 λ across the bar (λ grows to the right, ν falls)
+            const X = lam => x0 + (Math.log10(lam) - lmin) / (lmax - lmin) * (x1 - x0);
+            const XN = nu => X(SCI.K.c / nu);
+            const showVis = p.visible !== false, H = showVis ? 400 : 230;
+            let s = '';
+            // regions
+            let g = '';
+            EMR.forEach(([name, short, a, b]) => {
+                const xa = a ? Math.max(x0, X(a)) : x0, xb = isFinite(b) ? Math.min(x1, X(b)) : x1;
+                if (name === 'visible') {
+                    for (let nm = 400; nm < 750; nm += 10) g += `<rect x="${num(X(nm * 1e-9), 2)}" y="${top}" width="${num(X((nm + 10) * 1e-9) - X(nm * 1e-9) + 0.3, 2)}" height="${bh}" style="fill:${SCI.wavelengthColour(nm)}"/>`;
+                    return;
+                }
+                g += `<rect x="${num(xa, 1)}" y="${top}" width="${num(xb - xa, 1)}" height="${bh}" style="fill:#E4E6EA;stroke:var(--ink)" stroke-width="1"/>`;
+                if (short) g += tx((xa + xb) / 2, top + bh / 2 + 6, short, { size: short.length > 10 ? 16 : 18, anchor: 'middle' });
+            });
+            // the radio bracket under FM, AM and the gaps between them
+            g += ln(X(1), top + bh - 16, X(1000), top + bh - 16, 'pencil', 1) + tx((X(1) + X(1000)) / 2, top + bh - 4, 'Radio waves', { size: 13, anchor: 'middle', color: 'pencil' });
+            s += `<g data-figpart="${id}:regions">${g}</g>`;
+            // frequency axis on top (10²⁴ … 10⁰ Hz) and wavelength axis below (10⁻¹⁶ … 10⁸ m), both from c = νλ
+            let ax = '';
+            for (let e = 24; e >= 0; e -= 2) { const x = XN(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top - 6, x, top, 'ink', 1) + tx(x, top - 12, p10(e), { size: 15, anchor: 'middle' }); }
+            ax += tx(x1 + 14, top + 4, 'ν (Hz)', { size: 16 });
+            for (let e = -16; e <= 8; e += 2) { const x = X(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top + bh, x, top + bh + 6, 'ink', 1) + tx(x, top + bh + 24, p10(e), { size: 15, anchor: 'middle' }); }
+            ax += tx(x1 + 14, top + bh + 6, 'λ (m)', { size: 16, weight: 700 });
+            s += `<g data-figpart="${id}:axes">${ax}</g>` + tx(18, top + bh / 2 + 6, '(a)', { size: 18 });
+            // (b) the visible part, opened out
+            if (showVis) {
+                const vy = 250, vx0 = 160, vx1 = 760, VX = nm => vx0 + (nm - 400) / 350 * (vx1 - vx0);
+                let v = ln(X(400e-9), top + bh + 30, vx0, vy - 24, 'pencil', 1, '2 3') + ln(X(750e-9), top + bh + 30, vx1, vy - 24, 'pencil', 1, '2 3');
+                v += tx(vx0, vy - 8, 'Visible spectrum', { size: 17 });
+                for (let nm = 400; nm < 750; nm += 2) v += `<rect x="${num(VX(nm), 2)}" y="${vy}" width="${num(VX(nm + 2) - VX(nm) + 0.4, 2)}" height="70" style="fill:${SCI.wavelengthColour(nm)}"/>`;
+                [400, 450, 500, 550, 600, 650, 700, 750].forEach(nm => { v += ln(VX(nm), vy + 70, VX(nm), vy + 78, 'ink', 1) + (nm % 100 === 0 || nm === 750 ? tx(VX(nm), vy + 96, String(nm), { size: 15, anchor: 'middle' }) : ''); });
+                v += tx((vx0 + vx1) / 2, vy + 120, 'Wavelength λ (nanometres)', { size: 15, anchor: 'middle' }) + tx(18, vy + 40, '(b)', { size: 18 });
+                s += `<g data-figpart="${id}:visible_spectrum">${v}</g>`;
+            }
+            // the marker
+            const l = emLambda(p);
+            if (l) {
+                const m = emAt(l), x = clamp(X(l), x0, x1);
+                let mk = `<path d="M${num(x, 1)},${top - 30} l-7,-12 h14 z" style="fill:var(--amber)"/>` + ln(x, top - 28, x, top + bh + 30, 'amber', 2.2);
+                if (p.values !== false) {
+                    const nuTxt = sci3(m.frequency_hz, 'Hz'), lTxt = lamText(l);
+                    const side = x > (x0 + x1) / 2 ? 'end' : 'start', dx = side === 'end' ? -10 : 10;
+                    const halo = (xx, yy, t) => `<text x="${num(xx, 1)}" y="${num(yy, 1)}" font-size="15" font-weight="700" text-anchor="${side}" style="fill:var(--amber);stroke:var(--paper, #fff);stroke-width:4;paint-order:stroke">${esc(t)}</text>`;
+                    mk += halo(x + dx, top - 46, `ν = ${nuTxt}`) + halo(x + dx, top + bh + 46, `λ = ${lTxt}: ${m.region}`);
+                }
+                if (showVis && l >= 400e-9 && l <= 750e-9) { const vx = 160 + (l * 1e9 - 400) / 350 * 600; mk += ln(vx, 244, vx, 326, 'ink', 2.4) + `<path d="M${num(vx, 1)},242 l-6,-10 h12 z" style="fill:var(--ink)"/>`; }
+                s += `<g data-figpart="${id}:marker">${mk}</g>`;
+            }
+            return figure(id, W, H, s, label || 'The electromagnetic spectrum');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };
