@@ -5967,6 +5967,96 @@
         }
     });
 
+    /* ================================================================ THOMSON'S e/m APPARATUS (NCERT Chem 11 Fig 2.2)
+       Electrons accelerated through V_a: v = √(2eV_a/m). Plates of length L, gap d, voltage V_p give E = V_p/d and a
+       spot shift y_E = (e/m) E L (L/2 + D)/v² towards the + plate (A); the magnet alone gives y_B = −(e/m) B L (L/2 + D)/v
+       (C); when eE = evB the forces cancel and the beam goes straight (B). Thomson's working: v = E/B at balance, then
+       e/m = y_E E / (B² L (L/2 + D)). Default sizes: L = 5 cm, d = 1 cm, D = 15 cm (screen distance from the plates). */
+    const TH_L = 0.05, TH_d = 0.01, TH_D = 0.15;
+    function thomsonEM(p) {
+        const em = SCI.K.e / SCI.K.me, Va = p.V_accel || 2000, Vp = p.V_plates != null ? p.V_plates : 100;
+        const B = p.B_mT != null ? p.B_mT * 1e-3 : (Vp / TH_d) / Math.sqrt(2 * em * Va);      // default: exactly the balancing field
+        const field = p.field || 'both', useE = field === 'electric' || field === 'both', useB = field === 'magnetic' || field === 'both';
+        const v = Math.sqrt(2 * em * Va), E = Vp / TH_d, arm = TH_L * (TH_L / 2 + TH_D);
+        const yE = useE ? em * E * arm / (v * v) : 0, yB = useB ? -em * B * arm / v : 0, y = yE + yB;   // small-angle deflections
+        const Bbal = E / v, yEonly = em * E * arm / (v * v), emFound = Bbal > 0 ? yEonly * E / (Bbal * Bbal * arm) : null;
+        return { v, E, B, Va, Vp, field, y_cm: y * 100, yE_cm: yE * 100, yB_cm: yB * 100, B_balance_mT: Bbal * 1e3, balanced: useE && useB && Math.abs(y) < 0.0005,
+            forces: { electric_N: useE ? SCI.K.e * E : 0, magnetic_N: useB ? SCI.K.e * v * B : 0 }, e_over_m: emFound, e_over_m_true: em };
+    }
+    F.register('thomson_em', {
+        title: 'Thomson\'s apparatus for e/m: a cathode-ray beam between charged plates and a magnet',
+        use_when: 'NCERT Chem 11 Fig 2.2 (spot at A with the electric field only, C with the magnetic only, B when balanced); '
+            + 'Physics 12 moving charges. To understand it: change the plate voltage, B and the accelerating voltage; the spot '
+            + 'moves by the real amount; at balance v = E/B and e/m comes out as 1.76 × 10¹¹ C/kg; "why" shows the two forces.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            field: { type: 'string', enum: ['both', 'electric', 'magnetic', 'none'], desc: 'which fields are on (default both, balanced: spot at B)' },
+            V_plates: { type: 'number', min: 0, max: 500, desc: 'voltage across the plates, V (a slider; default 100)' },
+            B_mT: { type: 'number', min: 0, max: 2, desc: 'magnetic field, mT (a slider; default: the field that balances E)' },
+            V_accel: { type: 'number', min: 200, max: 10000, desc: 'accelerating voltage, V (default 2000)' },
+            why: { type: 'boolean', desc: 'show one electron between the plates with its two forces' },
+            points: { type: 'boolean', desc: 'mark A, B and C on the screen (default true, as in the book)' },
+            values: { type: 'boolean', desc: 'false hides the readings' }
+        },
+        parts: 'cathode, anode, plates, magnet, beam, screen, forces',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => [p.V_plates != null && { param: 'V_plates', label: 'plate voltage', min: 0, max: 300, step: 5, unit: 'V' }, p.B_mT != null && { param: 'B_mT', label: 'magnetic field B', min: 0, max: 1.2, step: 0.01, unit: 'mT' },
+            p.V_accel != null && { param: 'V_accel', label: 'accelerating voltage', min: 500, max: 5000, step: 100, unit: 'V' }].filter(Boolean),
+        compute: thomsonEM,
+        readout(p) {
+            const c = thomsonEM(p);
+            return [['electron speed v = √(2eV/m)', sci3(c.v, 'm/s')], ['spot shift', `${num(c.y_cm, 2)} cm${c.balanced ? ' (balanced: at B)' : c.y_cm > 0.05 ? ' up (towards A)' : c.y_cm < -0.05 ? ' down (towards C)' : ''}`, c.balanced ? 'good' : undefined],
+                ['forces eE and evB', `${sci3(c.forces.electric_N, 'N')} and ${sci3(c.forces.magnetic_N, 'N')}`], ['B that balances E', `${num(c.B_balance_mT, 3)} mT (then v = E/B)`],
+                ['e/m from the measurement', `${sci3(c.e_over_m, 'C/kg')} (NCERT 1.758820 × 10¹¹)`, 'good']];
+        },
+        render(p, id, label) {
+            const c = thomsonEM(p), W = 860, H = 470, yb = 250;
+            let s = APP.defs(id) + `<defs><linearGradient id="${id}-scr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FCE6B8"/><stop offset="1" stop-color="#F6C97E"/></linearGradient>`
+                + `<linearGradient id="${id}-mag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3A8AF"/><stop offset="1" stop-color="#6E747C"/></linearGradient></defs>`;
+            // the tube: a neck from the cathode, widening into a cone to the screen
+            s += part(id, 'tube', `<path d="M70,${yb - 46} L270,${yb - 46} L640,${yb - 170} M70,${yb + 46} L270,${yb + 46} L640,${yb + 170} M70,${yb - 46} A40,46 0 0 0 70,${yb + 46}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"/>`);
+            // screen: an ellipse seen at an angle, ±6 cm drawn as ±150 px
+            const scx = 660, kpx = 150 / 6;
+            s += part(id, 'screen', `<ellipse cx="${scx + 10}" cy="${yb}" rx="58" ry="174" style="fill:#F2B06A"/><ellipse cx="${scx}" cy="${yb}" rx="56" ry="170" style="fill:url(#${id}-scr);stroke:var(--ink)" stroke-width="1.4"/>`
+                + tx(scx + 30, yb + 205, 'Fluorescent screen', { size: 16, anchor: 'middle' }) + ln(scx + 6, yb + 186, scx - 6, yb + 140, 'ink', 1.2));
+            // cathode and anode discs with the battery between them
+            s += part(id, 'cathode', `<ellipse cx="100" cy="${yb}" rx="8" ry="20" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/>` + tx(84, yb - 64, 'Cathode', { size: 16, anchor: 'middle' }) + ln(88, yb - 58, 98, yb - 22, 'ink', 1.1));
+            s += part(id, 'anode', `<ellipse cx="190" cy="${yb}" rx="10" ry="32" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/><ellipse cx="190" cy="${yb}" rx="3" ry="5" style="fill:#555"/>` + tx(200, yb - 64, 'Anode', { size: 16, anchor: 'middle' }) + ln(196, yb - 58, 192, yb - 34, 'ink', 1.1));
+            s += part(id, 'supply', `<path d="M100,${yb + 20} V${yb + 100} H130 M160,${yb + 100} H190 V${yb + 32}" style="fill:none;stroke:var(--ink)" stroke-width="1.4"/>` + APP.cells(134, yb + 100, 3));
+            // plates (+ top, blue; − bottom, orange) and the magnet behind them
+            const px0 = 330, px1 = 450;
+            s += part(id, 'magnet', `<path d="M${px0 - 10},${yb - 70} h40 v-30 h70 v240 h-70 v-30 h-40 Z" style="fill:url(#${id}-mag);stroke:var(--ink)" stroke-width="1"/>`
+                + `<text x="${px0 + 8}" y="${yb - 48}" font-size="19" font-weight="700" style="fill:#fff">N</text><text x="${px0 + 8}" y="${yb + 64}" font-size="19" font-weight="700" style="fill:#fff">S</text>`
+                + tx(px0 + 70, yb + 200, 'Magnet', { size: 16, anchor: 'middle' }));
+            s += part(id, 'plates', `<path d="M${px0},${yb - 42} L${px1},${yb - 42} L${px1 + 30},${yb - 60} L${px0 + 30},${yb - 60} Z" style="fill:#62C2F0;stroke:var(--ink)" stroke-width="1"/>`
+                + `<path d="M${px0},${yb + 42} L${px1},${yb + 42} L${px1 + 30},${yb + 24} L${px0 + 30},${yb + 24} Z" style="fill:#F2B31B;stroke:var(--ink)" stroke-width="1"/>`
+                + ln(px0 + 60, yb - 60, px0 + 60, yb - 120, '#2B9BE0', 3) + tx(px0 + 50, yb - 112, '+', { size: 20, anchor: 'end' })
+                + ln(px0 + 60, yb + 42, px0 + 60, yb + 110, 'red', 3) + tx(px0 + 50, yb + 108, '−', { size: 20, anchor: 'end' }));
+            // the beam: straight, bent between the plates, straight to the screen; screen y from the real deflection
+            const yScr = yb - clamp(c.y_cm, -6.5, 6.5) * kpx, yExit = yb - (yScr - yb) * -1 * (TH_L / 2) / (TH_L / 2 + TH_D);
+            const yOut = yb + (yScr - yb) * (TH_L / 2) / (TH_L / 2 + TH_D);
+            let beam = `<path d="M108,${yb} L${px0},${yb} Q${(px0 + px1) / 2},${yb} ${px1},${num(yOut, 1)} L${scx - 4},${num(yScr, 1)}" style="fill:none;stroke:#E8262E" stroke-width="5" stroke-linecap="round"/>`;
+            beam += `<circle cx="${scx - 2}" cy="${num(yScr, 1)}" r="6" style="fill:#E8262E"/>`;
+            s += part(id, 'beam', beam);
+            // the book's points: A (electric only), B (balanced / none), C (magnetic only)
+            if (p.points !== false) {
+                const P = (yy, l) => `<circle cx="${scx + 6}" cy="${num(yy, 1)}" r="4" style="fill:#C8102E"/>` + tx(scx + 18, yy + 6, l, { size: 17 });
+                const cE = thomsonEM(Object.assign({}, p, { field: 'electric' })), cB = thomsonEM(Object.assign({}, p, { field: 'magnetic' }));
+                s += part(id, 'points', P(yb - clamp(cE.y_cm, -6.5, 6.5) * kpx, 'A') + P(yb, 'B') + P(yb - clamp(cB.y_cm, -6.5, 6.5) * kpx, 'C'));
+            }
+            // the why: one electron between the plates and its two forces (electric up to +, magnetic down)
+            if (p.why) {
+                const ex = (px0 + px1) / 2, ey = yb + (yOut - yb) * 0.25, kf = 34 / Math.max(c.forces.electric_N, c.forces.magnetic_N, 1e-30);
+                s += part(id, 'forces', `<circle cx="${ex}" cy="${num(ey, 1)}" r="7" style="fill:#2B7BC9"/><text x="${ex}" y="${num(ey + 4, 1)}" font-size="11" text-anchor="middle" style="fill:#fff">−</text>`
+                    + (c.forces.electric_N ? arr(id, ex, ey - 8, ex, ey - 8 - c.forces.electric_N * kf, 'v', 2.6) + tx(ex + 8, ey - 20 - c.forces.electric_N * kf * 0.5, 'eE', { size: 16, color: 'v' }) : '')
+                    + (c.forces.magnetic_N ? arr(id, ex, ey + 8, ex, ey + 8 + c.forces.magnetic_N * kf, 'red', 2.6) + tx(ex + 8, ey + 22 + c.forces.magnetic_N * kf * 0.5, 'evB', { size: 16, color: 'red' }) : ''));
+            }
+            if (p.values !== false && (p.V_plates != null || p.B_mT != null || p.field)) s += tx(W - 10, 26, `spot ${c.balanced ? 'at B: eE = evB' : `${num(c.y_cm, 2)} cm from B`}`, { size: 16, anchor: 'end', color: c.balanced ? 'green' : 'ink' });
+            return figure(id, W, H, s, label || 'The apparatus to determine the charge to the mass ratio of electron');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };

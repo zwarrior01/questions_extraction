@@ -52,6 +52,15 @@ ok('cathode rays at 0.01 mmHg', F.compute('discharge_tube', { pressure_mmHg: 0.0
 ok('no discharge below 1 kV', !F.compute('discharge_tube', { voltage_kV: 0.5 }).discharge);
 near('e/m = 1.7588 × 10¹¹ C/kg (NCERT eq 2.1)', F.compute('discharge_tube', {}).e_over_m / 1e11, 1.758820, 0.00001);
 for (const p of [{}, { anode: 'perforated', at: 2 }, { pressure_mmHg: 5, gas: 'neon' }, { pressure_mmHg: 760 }]) { let d = true; try { F.render('discharge_tube', p, { id: 'chk' }); } catch (x) { d = false; } ok(`discharge_tube ${JSON.stringify(p)} draws`, d); }
+// thomson_em (Fig 2.2): spot at A (E only, up), C (B only, down), B (balanced); e/m recovered
+{ const T = p => F.compute('thomson_em', p);
+  ok('E only: spot up (A)', T({ field: 'electric' }).y_cm > 1);
+  ok('B only: spot down (C)', T({ field: 'magnetic' }).y_cm < -1);
+  ok('default fields balance: spot at B', T({}).balanced);
+  near('v = √(2eV/m) at 2000 V = 2.652 × 10⁷ m/s', T({}).v / 1e7, 2.6524, 0.001);
+  near('e/m from the measurement = 1.75882 × 10¹¹', T({ V_plates: 150, V_accel: 3000 }).e_over_m / 1e11, 1.758820, 0.00002);
+  ok('doubling the plate voltage doubles the E-only shift', Math.abs(T({ field: 'electric', V_plates: 200 }).y_cm / T({ field: 'electric', V_plates: 100 }).y_cm - 2) < 1e-9);
+  for (const p of [{}, { field: 'electric', why: true }, { field: 'magnetic', B_mT: 0.8 }, { field: 'none' }]) { let d = true; try { F.render('thomson_em', p, { id: 'chk' }); } catch (x) { d = false; } ok(`thomson_em ${JSON.stringify(p)} draws`, d); } }
 console.log(`physics tools (Chem 11 Ch 2): ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);
