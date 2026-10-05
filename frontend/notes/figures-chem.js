@@ -448,16 +448,137 @@
             + `<path d="M${x - 4},${y + d * h - d * 5} L${x},${y + d * h} L${x + 4},${y + d * h - d * 5}" style="fill:none;stroke:${col}" stroke-width="2"/></g>`;
     }
 
+    /* ================================================================ THOMSON MODEL (NCERT Fig 2.4)
+       Positive charge +Ze spread evenly through a sphere of radius R; N electrons sit where the energy is lowest.
+       Inside a uniform sphere an electron is pulled to the centre with a force growing as r (F = kZe²r/R³), and the
+       electrons repel each other (ke²/d²). In units ke² = 1, R = 1 the energy is  E = Σ Z rᵢ²/2 + Σ 1/dᵢⱼ ; the
+       positions below minimise it (gradient descent from a fixed scatter), so the "most stable electrostatic
+       arrangement" of the book is computed, not drawn by hand. Frames of the descent let Play show it settle. */
+    const THOMSON = {};
+    function thomsonDescend(N, Z, seed0, iters) {
+        let seed = seed0;
+        const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+        let x = [];
+        for (let i = 0; i < N; i++) {                    // a fixed scatter inside the sphere (r ≤ 0.9)
+            let v;
+            do { v = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]; } while (Math.hypot(...v) > 1);
+            x.push(v.map(c => c * 0.9));
+        }
+        const energy = pts => {
+            let e = 0;
+            pts.forEach((a, i) => { e += Z * (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) / 2; for (let j = i + 1; j < pts.length; j++) e += 1 / Math.max(1e-6, Math.hypot(a[0] - pts[j][0], a[1] - pts[j][1], a[2] - pts[j][2])); });
+            return e;
+        };
+        const frames = [x.map(v => v.slice())];
+        let step = 0.02, e0 = energy(x);
+        for (let it = 1; it <= iters; it++) {
+            const g = x.map(a => [Z * a[0], Z * a[1], Z * a[2]]);
+            for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+                const d = [x[i][0] - x[j][0], x[i][1] - x[j][1], x[i][2] - x[j][2]], r = Math.max(1e-3, Math.hypot(...d)), f = 1 / (r * r * r);
+                for (let c = 0; c < 3; c++) { g[i][c] -= d[c] * f; g[j][c] += d[c] * f; }
+            }
+            const gmax = Math.max(...g.map(v => Math.hypot(...v))) || 1;
+            const trial = x.map((a, i) => a.map((c, k) => c - step * g[i][k] / gmax)), e1 = energy(trial);
+            if (e1 < e0) { x = trial; e0 = e1; step = Math.min(0.05, step * 1.1); } else step *= 0.5;
+            if (step < 1e-9) step = 1e-4;
+            if (it % 10 === 0) frames.push(x.map(v => v.slice()));
+        }
+        // how far the electrons have moved by each frame, so Play runs at an even pace
+        const travel = [0];
+        for (let k = 1; k < frames.length; k++) travel.push(travel[k - 1] + frames[k].reduce((a, v, i) => a + Math.hypot(v[0] - frames[k - 1][i][0], v[1] - frames[k - 1][i][1], v[2] - frames[k - 1][i][2]), 0));
+        return { x, frames, travel, energy: e0 };
+    }
+    // several fixed starting scatters; the lowest energy wins (one start can stall in a local minimum)
+    function thomsonRelax(N, Z) {
+        const key = `${N}/${Z}`;
+        if (THOMSON[key]) return THOMSON[key];
+        let best = null;
+        const starts = N <= 3 ? 1 : N <= 30 ? 10 : 6, iters = N <= 30 ? 1500 : 900;
+        for (let k = 0; k < starts; k++) {
+            const r = thomsonDescend(N, Z, 7 + N * 31 + k * 977, iters);
+            if (!best || r.energy < best.energy - 1e-9) best = r;
+        }
+        const x = best.x;
+        // shells: electrons at nearly the same distance from the centre
+        const radii = x.map(v => Math.hypot(...v)).sort((a, b) => a - b), shells = [];
+        radii.forEach(r => { const last = shells[shells.length - 1]; if (last && r - last.r < 0.08) { last.n++; last.r = (last.r * (last.n - 1) + r) / last.n; } else shells.push({ r, n: 1 }); });
+        return (THOMSON[key] = { frames: best.frames, travel: best.travel, final: x, energy: best.energy, shells: shells.map(sh => ({ count: sh.n, radius: Math.round(sh.r * 1000) / 1000 })) });
+    }
+    const THOMSON_PLAY = 5;                              // seconds the settling takes when played
+    function thomsonFacts(p) {
+        const atom = atomFor(p), f = derive(atom), N = atom.electrons.length, Z = atom.Z, rl = thomsonRelax(N, Z);
+        return { protons: Z, positive_charge: `+${Z}e spread evenly through the sphere`, electrons: N, net_charge: Z - N,
+            shells: rl.shells, shell_text: rl.shells.map(sh => sh.count).join(' + '), radius_m: '≈ 10⁻¹⁰', radius_pm: f.radius_pm,
+            mass: 'spread evenly over the whole atom (the model\'s assumption)' };
+    }
+    function renderThomson(id, p, label) {
+        const atom = atomFor(p), f = derive(atom), N = atom.electrons.length, Z = atom.Z, rl = thomsonRelax(N, Z);
+        // which frame: settled unless played; between kept frames the positions are blended
+        let pts = rl.final;
+        if (p.at != null) {
+            const tr = rl.travel, want = tr[tr.length - 1] * clamp(p.at / THOMSON_PLAY, 0, 1);
+            let i = 0;
+            while (i < tr.length - 2 && tr[i + 1] < want) i++;
+            const w = tr[i + 1] > tr[i] ? clamp((want - tr[i]) / (tr[i + 1] - tr[i]), 0, 1) : 1;
+            const a = rl.frames[i], b = rl.frames[Math.min(i + 1, rl.frames.length - 1)];
+            pts = a.map((v, k) => v.map((c, j) => lerp(c, b[k][j], w)));
+        }
+        const W = 470, H = 450, cx = 215, cy = 240, R = 160, turn = ((p.turn || 0) + 23) * Math.PI / 180, tilt = 0.62;
+        const proj = v => {
+            const x1 = v[0] * Math.cos(turn) + v[2] * Math.sin(turn), z1 = -v[0] * Math.sin(turn) + v[2] * Math.cos(turn);
+            const y2 = v[1] * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = v[1] * Math.sin(tilt) + z1 * Math.cos(tilt);
+            return [cx + x1 * R, cy - y2 * R, z2];
+        };
+        const g = `${id}-sph`, ge = `${id}-el`;
+        let s = `<defs><marker id="${id}-la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:${C.ink}"/></marker><radialGradient id="${g}" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFF4E2"/><stop offset="0.55" stop-color="#F5B26B"/><stop offset="1" stop-color="#D9783A"/></radialGradient>`
+            + `<radialGradient id="${ge}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#DCE8FF"/><stop offset="0.6" stop-color="#4C7BD9"/><stop offset="1" stop-color="#1F4AA0"/></radialGradient></defs>`;
+        s += `<g data-figpart="${id}:positive_sphere"><circle cx="${cx}" cy="${cy}" r="${R}" style="fill:url(#${g});stroke:#C2662E" stroke-width="1.5"/>`;
+        // a few + signs, evenly spread, so "positive charge spread evenly" is visible
+        for (let i = 0; i < 26; i++) {
+            const a = i * 2.39996, rr = R * 0.86 * Math.sqrt((i + 0.5) / 26), x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a) * 0.98;
+            s += `<text x="${num(x, 1)}" y="${num(y + 5, 1)}" font-size="15" text-anchor="middle" style="fill:#A8481A;opacity:.45">+</text>`;
+        }
+        s += '</g>';
+        const order = pts.map((v, i) => [proj(v), i]).sort((a, b) => a[0][2] - b[0][2]);   // far ones first
+        let labelled = null;
+        s += `<g data-figpart="${id}:electron">`;
+        order.forEach(([[x, y, z]], k) => {
+            const r = 9 * (1 + 0.22 * z), op = 0.65 + 0.35 * (z + 1) / 2;
+            s += `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(r, 2)}" style="fill:url(#${ge});opacity:${num(op, 2)};stroke:#173A80" stroke-width="0.8"/>`
+                + `<text x="${num(x, 1)}" y="${num(y + 3.5, 1)}" font-size="${num(r * 1.1, 1)}" text-anchor="middle" style="fill:#fff;opacity:${num(op, 2)}">−</text>`;
+            if (z > 0 && (!labelled || x > labelled[0])) labelled = [x, y, r];
+        });
+        s += '</g>';
+        // the book's two labels with leaders
+        const ax = cx - R * 0.72, ay = cy - R * 0.72;
+        s += `<g data-figpart="${id}:positive_sphere">${tx(18, 36, 'Positive sphere', { size: 18 })}<line x1="104" y1="44" x2="${num(ax + 4, 1)}" y2="${num(ay + 4, 1)}" style="stroke:${C.ink}" stroke-width="1.3" marker-end="url(#${id}-la)"/></g>`;
+        if (labelled) {
+            const [ex, ey, er] = labelled;
+            s += `<g data-figpart="${id}:electron">${tx(W - 12, cy + R * 0.55 + 40, 'Electron', { size: 18, anchor: 'end' })}<line x1="${W - 60}" y1="${num(cy + R * 0.55 + 22, 1)}" x2="${num(ex + er + 3, 1)}" y2="${num(ey + 2, 1)}" style="stroke:${C.ink}" stroke-width="1.3" marker-end="url(#${id}-la)"/></g>`;
+        }
+        if (p.values !== false) {
+            const q = Z - N;
+            s += tx(W - 10, 28, `${f.species}: +${Z} spread out, ${N} electron${N > 1 ? 's' : ''}`, { size: 15, anchor: 'end', color: chargeColour(q) });
+            s += tx(W - 10, 48, q ? `net charge ${q > 0 ? '+' : '−'}${Math.abs(q)}: an ion` : 'net charge 0: neutral', { size: 15, anchor: 'end', color: q ? chargeColour(q) : C.green, weight: 700 });
+            if (p.at == null || p.at >= THOMSON_PLAY) s += tx(W - 10, H - 12, `settled: ${rl.shells.map(sh => sh.count).join(' + ')} (inner to outer)`, { size: 13, anchor: 'end', color: C.pencil });
+            else s += tx(W - 10, H - 12, 'settling to the lowest energy …', { size: 13, anchor: 'end', color: C.pencil });
+        }
+        return svgWrap(id, W, H, s, label || 'Thomson model of atom');
+    }
+
     F.register('atom', {
         title: 'Atom or ion of any element (Bohr shells, orbital boxes, true scale)',
         use_when: 'Show any element\'s atom or ion from its own data: shells (Class 9–10), orbital boxes with Hund\'s rule '
             + '(Class 11), or how small the nucleus really is. Change the charge and the engine removes or adds real '
-            + 'electrons by the rules (4s before 3d, Hund, Pauli).',
+            + 'electrons by the rules (4s before 3d, Hund, Pauli). The Thomson (plum-pudding) model: the electrons settle '
+            + 'into their lowest-energy arrangement inside the positive sphere (Play), and charge shows neutrality.',
         subjects: ['Chemistry'],
         params: {
             element: { type: 'string', required: true, desc: 'element symbol, e.g. "Na"' },
             charge: { type: 'number', min: -4, max: 8, desc: 'ion charge: +1 removes one electron, −1 adds one (default 0)' },
-            view: { type: 'string', enum: ['shells', 'boxes', 'scale'], desc: '"shells" Bohr model (default), "boxes" orbital boxes, "scale" true size of the nucleus' },
+            view: { type: 'string', enum: ['shells', 'boxes', 'scale', 'thomson'], desc: '"shells" Bohr model (default), "boxes" orbital boxes, "scale" true size of the nucleus, "thomson" plum-pudding model (Fig 2.4): electrons in a sphere of spread-out positive charge, placed at the lowest energy' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'thomson view: turn the sphere, degrees (a slider), to see the electrons in 3D' },
+            at: { type: 'number', min: 0, desc: 'thomson view, time when played, s: the electrons settle from a scatter into the lowest-energy arrangement' },
             size: { type: 'string', enum: ['fit', 'scaled'], desc: '"scaled": the outer circle follows the real radius on one common scale' },
             highlight: { type: 'string', enum: ['valence', 'none'], desc: 'colour the outer-shell electrons (default valence)' },
             holes: { type: 'boolean', desc: 'mark the empty places in the outer shell (where an electron could go)' },
@@ -465,7 +586,7 @@
             spin: { type: 'boolean', desc: 'false stops the slow electron motion' },
             mass_number: { type: 'number', min: 1, max: 300, desc: 'isotope to draw (default the most abundant)' }
         },
-        parts: 'valence, shell-1 … shell-7 (electrons), 1s, 2s, 2p … (boxes view)',
+        parts: 'valence, shell-1 … shell-7 (electrons), 1s, 2s, 2p … (boxes view), positive_sphere, electron (thomson view)',
         example: { element: 'Na' },
         validate(p) {
             const errs = checkParams(this.params, p);
@@ -477,16 +598,25 @@
             if (!Number.isInteger(q)) errs.push('charge must be a whole number');
             if (q >= e.z) errs.push(`charge +${q} would leave no electrons on ${p.element}`);
             if (p.mass_number && p.mass_number < e.z) errs.push('mass number must be at least Z');
+            if (p.view === 'thomson' && e.z - q > 60) errs.push('the Thomson view draws at most 60 electrons');
             return errs;
         },
+        animate: { param: 'at', end: p => (p.view === 'thomson' ? THOMSON_PLAY : 0), label: 't' },
         controls(p) {
             const e = BY[p.element];
             if (!e) return [];
+            if (p.view === 'thomson') return [{ param: 'charge', label: 'charge (remove or add electrons)', min: -2, max: Math.min(e.z - 1, 3), step: 1 }, { param: 'turn', label: 'turn the sphere', min: 0, max: 360, step: 5, unit: '°' }];
             const val = V(e, 'valence_electrons') || 2, blk = V(e, 'block');
             const gain = blk === 'p' && V(e, 'group') !== 18 ? toNobleGas(e.symbol, -1) || 0 : 0;
             return [{ param: 'charge', label: 'charge', min: -gain, max: Math.min(e.z - 1, blk === 'p' ? val : val + 2), step: 1 }];
         },
         readout(p) {
+            if (p.view === 'thomson') {
+                const t = thomsonFacts(p);
+                return [['positive charge', `+${t.protons}e, spread evenly`], ['electrons', String(t.electrons)],
+                    ['net charge', t.net_charge ? `${t.net_charge > 0 ? '+' : '−'}${Math.abs(t.net_charge)}` : '0 (neutral)', t.net_charge ? undefined : 'good'],
+                    ['lowest-energy arrangement', `${t.shell_text} (inner to outer)`], ['radius', `≈ 10⁻¹⁰ m${t.radius_pm ? ` (${t.radius_pm} pm from data)` : ''}`]];
+            }
             const f = atomFacts(p);
             const rows = [['species', f.species], ['protons / electrons', `${f.protons} / ${f.electrons}`],
                 ['configuration', f.configuration], ['shells', f.shells.join(', ')]];
@@ -496,7 +626,7 @@
             if (f.next_out) rows.push(['next electron out', `${f.next_out}${f.next_out_cost != null ? ` (${fmtInt(f.next_out_cost)} kJ/mol)` : ''}`]);
             return rows;
         },
-        compute(p) { const d = atomFacts(p); delete d.occupancy; return d; },
+        compute(p) { const d = atomFacts(p); delete d.occupancy; if (p.view === 'thomson') d.thomson = thomsonFacts(p); return d; },
         render(p, id, label) {
             const atom = atomFor(p), f = derive(atom);
             const view = p.view || 'shells';
@@ -507,6 +637,7 @@
                     label || `${f.species} orbital boxes`);
             }
             if (view === 'scale') return renderScale(id, f, label);
+            if (view === 'thomson') return renderThomson(id, p, label);
             const W = 440, H = 440, cx = 200, cy = 226;
             let R = 172;
             if (p.size === 'scaled' && f.radius_pm) R = clamp(f.radius_pm * 0.75, 40, 190);

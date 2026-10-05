@@ -180,6 +180,15 @@ ok('quiz: right tap advances, wrong tap gives an n + l hint', (() => {
 })());
 ok('quiz: a tie says lower n first', /lower n \(3d\)/.test(F.compute('filling_order', { quiz: true, picked: '1s 2s 2p 3s 3p 4s'.split(' '), wrong: '4p' }).hint));
 ok('quiz refuses picks out of order', F.validate('filling_order', { quiz: true, picked: ['1s', '2p'] }).length > 0);
+// Thomson view: the arrangement is the true energy minimum where it can be checked exactly
+const TH = (el, q) => F.compute('atom', { element: el, view: 'thomson', charge: q || 0 }).thomson;
+ok('Thomson H: the electron sits at the centre', TH('H').shells[0].radius === 0);
+ok('Thomson He: two electrons at R/2 (Z r = 1/(2r)²)', Math.abs(TH('He').shells[0].radius - 0.5) < 0.002);
+ok('Thomson Li: a triangle at r = (1/(3√3))^(1/3) R', Math.abs(TH('Li').shells[0].radius - Math.cbrt(1 / (3 * Math.sqrt(3)))) < 0.002);
+ok('Thomson Al: 1 + 12 (centre + icosahedron)', TH('Al').shell_text === '1 + 12');
+ok('Thomson Na: neutral; Na+ carries +1', TH('Na').net_charge === 0 && TH('Na', 1).net_charge === 1 && TH('Na', 1).electrons === 10);
+for (let z = 1; z <= 30; z++) { const el = D.elements.find(e => e.z === z).symbol; let okz = true; try { F.render('atom', { element: el, view: 'thomson' }, { id: 'chk' }); F.render('atom', { element: el, view: 'thomson', at: 1.3, turn: 90 }, { id: 'chk' }); } catch (x) { okz = false; } ok(`Thomson ${el} draws (still and playing)`, okz); }
+ok('Thomson draws 60 electrons (Nd) and refuses 61 (Pm)', !F.validate('atom', { element: 'Nd', view: 'thomson' }).length && F.validate('atom', { element: 'Pm', view: 'thomson' }).length > 0);
 ok('blank s, p, d draws', !F.validate('orbital_boxes', { blank: ['s', 'p', 'd'] }).length && /<rect/.test(F.render('orbital_boxes', { blank: ['s', 'p', 'd'] }, { id: 'chk' })));
 
 console.log(`atom engine: ${pass} checks pass, ${fails.length} fail`);
