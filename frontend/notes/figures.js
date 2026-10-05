@@ -1080,6 +1080,10 @@
        wireLive(root) makes every live figure inside root respond. A question draws the same tool and values with
        render(): its own fixed numbers, no sliders and no readout, so the figure never gives the answer away.
        A figure in a note or the bank can narrow or retune its sliders: controls: ['theta', {param: 'd', max: 20}].
+       A slider may name its values (names: ['real', 'aufbau guess'], from min upwards) to choose between modes.
+       A family may also declare
+         act(params, action) → params   parts drawn with data-act="<action>" (and tabindex="0") respond to a tap, a
+                   click or Enter: the figure is redrawn with the returned values (e.g. place an electron in a box).
        A family may also declare
          animate: {param, end(params) → seconds, label}   the figure plays in time: Play / Pause, a time scrubber and a
                    speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
@@ -1113,7 +1117,8 @@
     }
     const readoutHtml = rows => rows.map(([k, v, tone]) =>
         `<div class="fl-row${tone ? ` fl-${esc(tone)}` : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    const ctlValue = (c, v) => `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`;
+    const ctlValue = (c, v) => (c.names && c.names[Math.round(v - (c.min || 0))] != null ? c.names[Math.round(v - (c.min || 0))]
+        : `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`);
     function liveAnim(tool, params) {
         const a = (FAMILIES[tool] || {}).animate;
         if (!a) return null;
@@ -1126,7 +1131,8 @@
         const art = renderSafe(tool, params, opts);
         const ctl = opts.interactive === false ? [] : liveControls(tool, params, opts.controls);
         const an = opts.interactive === false || opts.animate === false ? null : liveAnim(tool, params);
-        if (!ctl.length && !an) return art;
+        const acts = opts.interactive !== false && typeof (FAMILIES[tool] || {}).act === 'function';
+        if (!ctl.length && !an && !acts) return art;
         const sliders = ctl.map(c => {
             const v = getPath(params, c.param);
             return `<label class="fl-ctl"><span class="fl-name">${esc(c.label || c.param)}</span>
@@ -1138,7 +1144,7 @@
                 <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
                 <output class="fl-tout">${esc(timeText(an, 0))}</output>
                 <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>` : '';
-        const head = ctl.length ? 'Try it: change the numbers' + (an ? ', then play' : '') : 'Watch it move';
+        const head = acts && !ctl.length ? 'Try it: tap the figure' : ctl.length ? 'Try it: change the numbers' + (an ? ', then play' : '') : 'Watch it move';
         return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
             <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
                 <button type="button" class="fl-reset">Reset</button></div>
@@ -1209,6 +1215,25 @@
                 if (an) newEnd();
                 draw();
             });
+            // a figure may act on a tap: parts drawn with data-act="<action>" call the family's act(params, action) → params
+            const fam = FAMILIES[st.tool];
+            if (fam && typeof fam.act === 'function') {
+                const doAct = el => {
+                    let next;
+                    try { next = fam.act(params, el.getAttribute('data-act')); } catch (e) { return; }
+                    if (!next || validate(st.tool, next).length) return;
+                    params = next;
+                    if (an) newEnd();
+                    paint();
+                    const again = box.querySelector(`.fl-art [data-act="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(el.getAttribute('data-act')) : el.getAttribute('data-act')}"]`);
+                    if (again && again.focus) again.focus();
+                };
+                box.querySelector('.fl-art').addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el) { e.stopPropagation(); doAct(el); } });
+                box.querySelector('.fl-art').addEventListener('keydown', e => {
+                    const el = e.target.closest && e.target.closest('[data-act]');
+                    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); doAct(el); }
+                });
+            }
             box.querySelector('.fl-reset').addEventListener('click', () => {
                 if (an) { stop(); t = null; end = an.end; bar.max = num(end, 3); bar.value = 0; tout.textContent = timeText(an, 0); setPlaying(false); }
                 params = base;
@@ -1291,7 +1316,144 @@
         if (typeof fam.compute === 'function') return fam.compute(params || {});
         return Object.fromEntries(readoutRows(tool, params).map(([k, v]) => [k, v]));
     }
-    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
+    /* ==========================================================================
+       Science shared by the physics and chemistry packs (QXFigures.sci): constants, the colour of a wavelength and
+       the hydrogen-like wave functions. Figures compute from these, never from numbers read off a book's drawing.
+       ========================================================================== */
+    const sci = (function () {
+        // CODATA 2018 (SI exact where marked); lengths in m unless named
+        const K = {
+            h: 6.62607015e-34,          // J s (exact)
+            c: 299792458,               // m/s (exact)
+            e: 1.602176634e-19,         // C (exact)
+            kB: 1.380649e-23,           // J/K (exact)
+            NA: 6.02214076e23,          // 1/mol (exact)
+            me: 9.1093837015e-31,       // kg
+            mp: 1.67262192369e-27,      // kg
+            eps0: 8.8541878128e-12,     // F/m
+            a0: 5.29177210903e-11,      // Bohr radius, m
+            Rinf: 10973731.568160,      // Rydberg constant, 1/m
+            sigma: 5.670374419e-8,      // Stefan–Boltzmann, W m⁻² K⁻⁴
+            bWien: 2.897771955e-3       // Wien displacement, m K
+        };
+        K.RH = K.Rinf / (1 + K.me / K.mp);              // hydrogen (reduced mass): 1.09678 × 10⁷ m⁻¹
+        K.a0_nm = K.a0 * 1e9;
+        K.eV = K.e;                                       // J per eV
+        K.RH_J = K.h * K.c * K.RH;                        // 2.17869 × 10⁻¹⁸ J (NCERT prints 2.18 × 10⁻¹⁸ J)
+        K.RH_eV = K.RH_J / K.e;                           // 13.598 eV
+
+        /* ---- colour of light of one wavelength (nm), as a screen can show it.
+           Hue from the CIE 1931 2° colour-matching functions (Wyman, Sloan & Shirley 2013 multi-lobe fit) → linear
+           sRGB; out-of-gamut negatives clipped, the brightest channel scaled to 1, then dimmed towards the ends of
+           vision (380–420 nm and 645–780 nm) the way the eye's response falls off. null outside 380–780 nm. */
+        const g = (x, mu, s1, s2) => { const t = (x - mu) / (x < mu ? s1 : s2); return Math.exp(-0.5 * t * t); };
+        function cie(nm) {
+            return [1.056 * g(nm, 599.8, 37.9, 31.0) + 0.362 * g(nm, 442.0, 16.0, 26.7) - 0.065 * g(nm, 501.1, 20.4, 26.2),
+                0.821 * g(nm, 568.8, 46.9, 40.5) + 0.286 * g(nm, 530.9, 16.3, 31.1),
+                1.217 * g(nm, 437.0, 11.8, 36.0) + 0.681 * g(nm, 459.0, 26.0, 13.8)];
+        }
+        const gammaEnc = u => (u <= 0.0031308 ? 12.92 * u : 1.055 * Math.pow(u, 1 / 2.4) - 0.055);
+        function wavelengthRGB(nm) {
+            if (!(nm >= 380 && nm <= 780)) return null;
+            const [X, Y, Z] = cie(nm);
+            let rgb = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.2040 * Y + 1.0570 * Z]
+                .map(v => Math.max(0, v));
+            const mx = Math.max(...rgb) || 1;
+            const fade = nm < 420 ? 0.3 + 0.7 * (nm - 380) / 40 : nm > 645 ? 0.3 + 0.7 * (780 - nm) / 135 : 1;
+            rgb = rgb.map(v => gammaEnc(v / mx * fade));
+            return rgb;
+        }
+        const hex = rgb => '#' + rgb.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
+        const wavelengthColour = (nm, outside = null) => { const c = wavelengthRGB(nm); return c ? hex(c) : outside; };
+        // refractive index of standard air (IAU / Morton 2000), to turn vacuum wavelengths into the air values books print
+        function airWavelength(nmVac) {
+            if (nmVac < 200) return nmVac;
+            const s2 = Math.pow(1000 / nmVac, 2);
+            return nmVac / (1 + 8.34254e-5 + 2.406147e-2 / (130 - s2) + 1.5998e-4 / (38.9 - s2));
+        }
+
+        /* ---- hydrogen-like atom (nucleus charge Z, one electron). Lengths in Bohr radii a0 unless named.
+           ψ(n, l, m) = R_nl(r) · Y(θ, φ) with REAL spherical harmonics, named as chemists do (px, dxy, dz2 …). */
+        const fact = n => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; };
+        function laguerre(k, a, x) {                       // generalised Laguerre L_k^a(x)
+            if (k === 0) return 1;
+            let L0 = 1, L1 = 1 + a - x;
+            for (let i = 1; i < k; i++) { const L2 = ((2 * i + 1 + a - x) * L1 - (i + a) * L0) / (i + 1); L0 = L1; L1 = L2; }
+            return L1;
+        }
+        function R(n, l, r, Z = 1) {                       // radial function, a0^(-3/2)
+            const rho = 2 * Z * r / n;
+            const norm = Math.sqrt(Math.pow(2 * Z / n, 3) * fact(n - l - 1) / (2 * n * fact(n + l)));
+            return norm * Math.exp(-rho / 2) * Math.pow(rho, l) * laguerre(n - l - 1, 2 * l + 1, rho);
+        }
+        const PI = Math.PI, sq = Math.sqrt;
+        // real spherical harmonics as functions of the unit vector (x, y, z); the name sets l
+        const YLM = {
+            s: [0, () => 1 / (2 * sq(PI))],
+            px: [1, (x) => sq(3 / (4 * PI)) * x], py: [1, (x, y) => sq(3 / (4 * PI)) * y], pz: [1, (x, y, z) => sq(3 / (4 * PI)) * z],
+            dxy: [2, (x, y) => 0.5 * sq(15 / PI) * x * y], dyz: [2, (x, y, z) => 0.5 * sq(15 / PI) * y * z],
+            dxz: [2, (x, y, z) => 0.5 * sq(15 / PI) * x * z], 'dx2-y2': [2, (x, y) => 0.25 * sq(15 / PI) * (x * x - y * y)],
+            dz2: [2, (x, y, z) => 0.25 * sq(5 / PI) * (3 * z * z - 1)],
+            fz3: [3, (x, y, z) => 0.25 * sq(7 / PI) * z * (5 * z * z - 3)],
+            fxz2: [3, (x, y, z) => 0.25 * sq(21 / (2 * PI)) * x * (5 * z * z - 1)],
+            fyz2: [3, (x, y, z) => 0.25 * sq(21 / (2 * PI)) * y * (5 * z * z - 1)],
+            fxyz: [3, (x, y, z) => 0.5 * sq(105 / PI) * x * y * z],
+            'fz(x2-y2)': [3, (x, y, z) => 0.25 * sq(105 / PI) * z * (x * x - y * y)],
+            'fx(x2-3y2)': [3, (x, y) => 0.25 * sq(35 / (2 * PI)) * x * (x * x - 3 * y * y)],
+            'fy(3x2-y2)': [3, (x, y) => 0.25 * sq(35 / (2 * PI)) * y * (3 * x * x - y * y)]
+        };
+        const L_OF = { s: 0, p: 1, d: 2, f: 3 };
+        // "2px", "3dz2", "1s" → {n, l, shape}; throws on an orbital that does not exist (2d, 1p …)
+        function parseOrbital(name) {
+            const m = /^([1-7])(s|p[xyz]|d(?:xy|yz|xz|x2-y2|z2)|f(?:z3|xz2|yz2|xyz|z\(x2-y2\)|x\(x2-3y2\)|y\(3x2-y2\)))$/.exec(String(name || '').replace(/[²]/g, '2').replace(/\s/g, ''));
+            if (!m) throw new Error(`unknown orbital "${name}"`);
+            const n = +m[1], shape = m[2], l = L_OF[shape[0]];
+            if (l >= n) throw new Error(`there is no ${n}${shape[0]} orbital (l must be less than n)`);
+            return { n, l, shape };
+        }
+        function Y(shape, x, y, z) {                        // (x, y, z) need not be unit length
+            const r = Math.hypot(x, y, z);
+            if (!r) return shape === 's' ? YLM.s[1]() : 0;
+            return YLM[shape][1](x / r, y / r, z / r);
+        }
+        function psi(orb, x, y, z, Z = 1) {                 // a0^(-3/2) at a point (x, y, z) in a0
+            const o = typeof orb === 'string' ? parseOrbital(orb) : orb;
+            return R(o.n, o.l, Math.hypot(x, y, z), Z) * Y(o.shape, x, y, z);
+        }
+        // radii (a0) where R_nl changes sign: the radial nodes, n − l − 1 of them
+        function radialNodes(n, l, Z = 1) {
+            const k = n - l - 1, out = [];
+            if (!k) return out;
+            const f = rho => laguerre(k, 2 * l + 1, rho), step = 0.01, top = 4 * n * n;
+            let a = step, fa = f(a);
+            for (let b = 2 * step; b < top && out.length < k; b += step) {
+                const fb = f(b);
+                if (fa * fb < 0) {
+                    let lo = b - step, hi = b;
+                    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid; }
+                    out.push((lo + hi) / 2 * n / (2 * Z));
+                }
+                a = b; fa = fb;
+            }
+            return out;
+        }
+        // energy of level n, J and eV (hydrogen reduced-mass Rydberg; scales as Z²)
+        const energy = (n, Z = 1) => ({ J: -K.RH_J * Z * Z / (n * n), eV: -K.RH_eV * Z * Z / (n * n) });
+        // a jump between two levels: photon wavelength (vacuum and air, nm), frequency, wavenumber and energy
+        function transition(nHigh, nLow, Z = 1) {
+            const wn = K.RH * Z * Z * (1 / (nLow * nLow) - 1 / (nHigh * nHigh));   // 1/m
+            const nm = 1e9 / wn;
+            return { wavenumber_per_m: wn, wavelength_nm: nm, wavelength_air_nm: airWavelength(nm), frequency_hz: K.c * wn,
+                energy_J: K.h * K.c * wn, energy_eV: K.h * K.c * wn / K.e };
+        }
+        const SERIES = { 1: 'Lyman', 2: 'Balmer', 3: 'Paschen', 4: 'Brackett', 5: 'Pfund', 6: 'Humphreys' };
+        return {
+            K, wavelengthRGB, wavelengthColour, airWavelength,
+            H: { R, Y, psi, parseOrbital, radialNodes, energy, transition, laguerre, SERIES, shapes: Object.keys(YLM) }
+        };
+    })();
+
+    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact, sci };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

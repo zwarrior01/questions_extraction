@@ -15,6 +15,9 @@
    atom and lands in another changes both, and that change is what turns them into ions.
 
      atom               one atom or ion: Bohr shells (electrons placed by orbital and spin), orbital boxes, true scale
+     orbital_boxes      orbital diagrams (NCERT p 35, Fig 2.18); to understand them: an energy-ladder builder that says why
+                        each electron goes where it does, a tap-the-boxes puzzle that marks Pauli / Hund / aufbau
+                        mistakes, and exchanges against electrons (why d⁵ and d¹⁰ are stable)
      ionization         successive ionization enthalpies; pull electrons off the atom one at a time
      size_compare       atoms and ions drawn to one scale, each with its own shells
      electron_transfer  metal + non-metal: the engine moves real electrons, one by one, until both match a noble gas
@@ -1483,6 +1486,589 @@
         if (qa !== qb) bad.push(`charge ${qa} → ${qb}`);
         return { ok: !bad.length, left: a, right: b, why: bad.length ? `unbalanced: ${bad.join(', ')}` : '' };
     }
+
+    /* ================================================================ ORBITAL BOXES (Class 11, Structure of Atom)
+       One box per orbital, one arrow per electron (↑ and ↓ = opposite spins). Rows are atoms or ions from the engine
+       (so Cr and Cu come out as the data says) or a configuration written out ("3d4 4s2"), filled by Hund's rule.
+       Columns line up across rows like the book's Li … Ne table; "inline" puts the atoms side by side (H, He).
+       Exchange: every pair of same-spin electrons in one subshell can swap places; the arcs count those pairs. */
+    function parseConfig(text) {
+        const SUPN = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+        const toks = String(text || '').replace(/[⁰-⁹]/g, c => String(SUPN.indexOf(c))).trim().split(/[\s.]+/).filter(Boolean);
+        if (!toks.length) throw new Error('empty configuration');
+        const o = {};
+        toks.forEach(t => {
+            const m = /^([1-7])([spdf])(\d{1,2})$/.exec(t);
+            if (!m) throw new Error(`"${t}" is not a subshell with a count, like 2p3`);
+            const n = +m[1], l = L.indexOf(m[2]), k = +m[3];
+            if (l >= n) throw new Error(`there is no ${n}${m[2]} subshell`);
+            if (k > CAP[m[2]]) throw new Error(`${n}${m[2]} holds at most ${CAP[m[2]]} electrons`);
+            if (o[`${n}${m[2]}`] != null) throw new Error(`${n}${m[2]} is written twice`);
+            o[`${n}${m[2]}`] = k;
+        });
+        return o;
+    }
+    // a row of the figure: its label, its electrons (n, l, m, s) in filling order, and its subshell counts
+    function boxRow(r, i) {
+        if (r.element) {
+            const guess = r.aufbau === 1 || r.aufbau === true;
+            const a = guess ? aufbauAtom(r.element, r.charge || 0, `r${i}`) : makeAtom(r.element, { charge: r.charge || 0, key: `r${i}` }), d = derive(a);
+            return { key: speciesCode(r.element, r.charge || 0), label: r.label != null ? r.label : d.species + (guess ? ' (aufbau guess)' : ''), labelColour: chargeColour(d.charge),
+                electrons: a.electrons, occ: d.occupancy, config: d.configuration, species: d.species, guess };
+        }
+        if (r.subshell) {
+            const n = +r.subshell[0], l = L.indexOf(r.subshell[1]), k = r.electrons || 0, electrons = [];
+            for (let j = 0; j < k; j++) electrons.push(Object.assign({ n, l }, hundSlot(l, j)));
+            const occ = k ? { [r.subshell]: k } : {};
+            return { key: `row${i + 1}`, label: r.label != null ? r.label : `${r.subshell[1]}${sup(k)}`, labelColour: C.ink, electrons, occ, config: k ? configText(occ) : `${r.subshell}⁰`, species: null };
+        }
+        const occ = parseConfig(r.config), electrons = [];
+        subsSorted(occ).forEach(k => { const n = +k[0], l = L.indexOf(k[1]); for (let j = 0; j < occ[k]; j++) electrons.push(Object.assign({ n, l }, hundSlot(l, j))); });
+        return { key: `row${i + 1}`, label: r.label != null ? r.label : '', labelColour: C.ink, electrons, occ, config: configText(occ), species: null };
+    }
+    // same-spin pairs inside each subshell: the exchanges that steady half-filled and filled subshells
+    function exchangeCount(row, only) {             // only: the subshells drawn (core electrons are not shown, so not counted)
+        const by = {};
+        row.electrons.forEach(e => {
+            if (only && !only.includes(subKey(e.n, e.l))) return;
+            const k = `${subKey(e.n, e.l)}${e.s > 0 ? '+' : '-'}`; by[k] = (by[k] || 0) + 1;
+        });
+        const per = {};
+        Object.entries(by).forEach(([k, c]) => { const sub = k.slice(0, -1); per[sub] = (per[sub] || 0) + c * (c - 1) / 2; });
+        return { per_subshell: per, total: Object.values(per).reduce((a, b) => a + b, 0) };
+    }
+    // the atom aufbau alone would give: Z − q electrons put in, one by one, in (n + l) order with Hund's rule
+    function aufbauAtom(sym, q = 0, key = sym) {
+        need();
+        const e = BY[sym];
+        let a = { sym, Z: e.z, A: massNumber(e), key, electrons: [] };
+        for (let i = 0; i < e.z - q; i++) a = addElectron(a, { uid: `${key}.${i}` }).atom;
+        return a;
+    }
+    const pairsOf = (k, orb) => { const up = Math.min(k, orb), dn = Math.max(0, k - orb); return up * (up - 1) / 2 + dn * (dn - 1) / 2; };
+    const mlOf = e => e.m - e.l;                          // the engine numbers orbitals 0 … 2l; the book's mₗ is −l … +l
+    const half = '½';
+    const signed = v => (v > 0 ? `+${v}` : minus(String(v)));
+    // [Ne] 3s¹: the largest noble-gas core inside the configuration, then what is outside it
+    function shorthand(o) {
+        const n = Object.values(o).reduce((a, b) => a + b, 0);
+        const core = NOBLE.filter(([z]) => z < n).pop();
+        if (!core || !BY[core[1]]) return null;
+        const co = occupancy(makeAtom(core[1]));
+        if (Object.keys(co).some(k => (o[k] || 0) < co[k])) return null;
+        const rest = subsSorted(o).filter(k => o[k] !== co[k]);
+        return { core: core[1], valence: rest, text: `[${core[1]}] ${rest.map(k => k + sup(o[k])).join(' ')}`.trim() };
+    }
+    const ORDER_KEYS = ORDER.map(([n, l]) => subKey(n, l));
+    const nPlusL = k => +k[0] + L.indexOf(k[1]);
+    /* Why the last electron of element Z sits where it does. The book's building-up: aufbau puts electron Z in the
+       next free place in (n + l) order (Hund, Pauli); when the real atom differs from that (Cr, Cu …) it says how. */
+    function explainLast(Z) {
+        const cur = makeAtom(BY[Z].symbol), oc = occupancy(cur);
+        const guess = occupancy(aufbauAtom(BY[Z].symbol)), gp = Z > 1 ? occupancy(aufbauAtom(BY[Z - 1].symbol)) : {};
+        const keys = [...new Set([...Object.keys(oc), ...Object.keys(guess)])];
+        const same = keys.every(k => (oc[k] || 0) === (guess[k] || 0));
+        const up = Object.keys(guess).filter(k => (guess[k] || 0) > (gp[k] || 0));
+        if (same && up.length === 1) {
+            const X = up[0], l = L.indexOf(X[1]), orb = 2 * l + 1, k = oc[X];
+            const slot = hundSlot(l, k - 1), e = cur.electrons.find(x => subKey(x.n, x.l) === X && x.m === slot.m && x.s === slot.s);
+            let why, rule;
+            if (k === 1) {
+                const i = ORDER_KEYS.indexOf(X), before = i > 0 ? ORDER_KEYS[i - 1] : null, after = ORDER_KEYS[i + 1];
+                rule = 'aufbau';
+                why = !before ? `Electron 1 goes into 1s, the orbital of lowest energy.`
+                    : `${before} is full, so electron ${Z} starts ${X}, the next subshell up: n + l = ${nPlusL(X)}`
+                      + (after ? (nPlusL(after) === nPlusL(X) ? ` (${after} has n + l = ${nPlusL(after)} too, but a larger n, so it comes later).` : ` (${after} comes later: n + l = ${nPlusL(after)}).`) : '.');
+            } else if (k <= orb) {
+                rule = 'hund';
+                why = `Hund's rule: ${X} still has an empty orbital, so electron ${Z} goes in alone, with the same spin as the others.`;
+            } else {
+                rule = 'pauli';
+                why = orb === 1 ? `The ${X} orbital has room for one more: electron ${Z} pairs up with the opposite spin (Pauli).`
+                    : `Every ${X} orbital already has one electron, so electron ${Z} must pair up: same orbital, opposite spin (Pauli).`;
+            }
+            if (k === 2 * orb) why += ` ${X} is now full.`;
+            else if (k === orb && orb > 1) why += ` ${X} is now half-filled.`;
+            return { rule, subshell: X, electron: e, text: why };
+        }
+        // an exception: the real atom is not what aufbau gives (Cr, Cu, Nb, Pd …)
+        const diff = keys.filter(k => (guess[k] || 0) !== (oc[k] || 0)).sort(byNL);
+        const gText = diff.map(k => k + sup(guess[k] || 0)).join(' '), rText = diff.map(k => k + sup(oc[k] || 0)).join(' ');
+        const gain = diff.filter(k => (oc[k] || 0) > (guess[k] || 0)), lose = diff.filter(k => (oc[k] || 0) < (guess[k] || 0));
+        const to = gain[0], orbTo = to ? 2 * L.indexOf(to[1]) + 1 : 0;
+        const xG = diff.reduce((s, k) => s + pairsOf(guess[k] || 0, 2 * L.indexOf(k[1]) + 1), 0), xR = diff.reduce((s, k) => s + pairsOf(oc[k] || 0, 2 * L.indexOf(k[1]) + 1), 0);
+        const shape = to && oc[to] === 2 * orbTo ? 'completely filled' : to && oc[to] === orbTo ? 'half-filled' : null;
+        const moved = gain.reduce((s, k) => s + (oc[k] || 0) - (guess[k] || 0), 0);
+        const lTo = to ? L.indexOf(to[1]) : 0, slot = to ? hundSlot(lTo, oc[to] - 1) : null;
+        const eMoved = to ? cur.electrons.find(x => subKey(x.n, x.l) === to && x.m === slot.m && x.s === slot.s) : null;
+        const text = `Aufbau alone gives ${gText}, but the real ${BY[Z].symbol} is ${rText}: ${lose.join(', ')} gives up ${moved > 1 ? `${moved} electrons` : 'an electron'} to ${gain.join(', ')}`
+            + (shape ? `, so ${to} is ${shape}. Same-spin exchanges go from ${xG} to ${xR}: extra stability.` : `. ${diff.join(' and ')} are so close in energy that the real atom differs (marked * in Table 2.6).`);
+        return { rule: 'exception', subshell: to || null, electron: eMoved || null, text, guess: gText, real: rText, exchanges: { guess: xG, real: xR } };
+    }
+    /* Orbital states for the puzzle: one token per orbital, "" empty, "u" ↑, "d" ↓, "ud" ↑↓, "uu" ↑↑ (breaks Pauli). */
+    const STATES = ['', 'u', 'ud', 'd', 'uu'];
+    function placeOf(p) {
+        const out = {};
+        Object.entries(p.place || {}).forEach(([k, v]) => { out[k] = (Array.isArray(v) ? v : [v]).map(s => String(s || '')); });
+        return out;
+    }
+    function checkPlace(place, target) {
+        const occ = {}, pauli = [], hund = [], aufbau = [];
+        let count = 0;
+        Object.entries(place).forEach(([k, orbs]) => {
+            orbs.forEach((s, m) => { count += s.length; if (s === 'uu' || s === 'dd') pauli.push(`${k}:${m}`); });
+            const c = orbs.reduce((a, s) => a + s.length, 0);
+            if (c) occ[k] = c;
+            const singles = orbs.filter(s => s.length === 1), empty = orbs.filter(s => !s).length, pairs = orbs.filter(s => s.length === 2).length;
+            if (pairs && empty) hund.push({ subshell: k, why: `${k}: a pair while an orbital is still empty` });
+            else if (singles.length > 1 && new Set(singles).size > 1) hund.push({ subshell: k, why: `${k}: single electrons with opposite spins (they should be parallel)` });
+        });
+        Object.keys(occ).forEach(k => {
+            const lower = ORDER_KEYS.slice(0, ORDER_KEYS.indexOf(k)).find(j => (occ[j] || 0) < CAP[j[1]]);
+            if (lower) aufbau.push({ subshell: k, lower, why: `${k} is used while ${lower} has room` });
+        });
+        const el = count >= 1 && count <= 118 ? BY[count] : null;
+        let ground = false;
+        if (el && !pauli.length && !hund.length) {
+            const want = occupancy(makeAtom(el.symbol));
+            ground = Object.keys(want).length === Object.keys(occ).length && Object.keys(want).every(k => want[k] === occ[k]);
+        }
+        const t = target ? BY[target] : null;
+        return { count, occupancy: occ, element: el ? el.symbol : null, pauli, hund, aufbau, ground,
+            target: t ? t.symbol : null, target_electrons: t ? t.z : null, done: !!t && ground && el && el.symbol === t.symbol };
+    }
+    /* The energy ladder: subshells stacked in (n + l) order from the bottom, s, p, d in their own columns, so the
+       eye sees electrons filling from the lowest step up. orbs: {subshell: [token per orbital]} as in the puzzle. */
+    function drawLadder(id, levels, orbs, o = {}) {
+        const bw = 40, bh = 30, rowH = 44, colX = [96, 196, 376, 600], top = o.top || 0, N = levels.length;
+        const red = 'var(--red, #C0392B)', amberSoft = 'var(--amber-soft, rgba(183,121,31,.13))';
+        const yOf = i => top + (N - 1 - i) * rowH;
+        let s = '';
+        // the energy arrow
+        s += line(40, yOf(0) + bh, 40, yOf(N - 1) - 12, C.pencil, 1.6) + `<path d="M34,${yOf(N - 1) - 6} L40,${yOf(N - 1) - 18} L46,${yOf(N - 1) - 6}" style="fill:${C.pencil}"/>`;
+        s += `<text transform="translate(28 ${num((yOf(0) + yOf(N - 1)) / 2 + bh / 2, 1)}) rotate(-90)" font-size="15" text-anchor="middle" style="fill:${C.pencil}">energy</text>`;
+        levels.forEach((k, i) => {
+            const l = L.indexOf(k[1]), orb = 2 * l + 1, x0 = colX[l], y = yOf(i), st = orbs[k] || [];
+            const bad = (o.badSub || {})[k], val = (o.valence || []).includes(k);
+            let g = '';
+            for (let m = 0; m < orb; m++) {
+                const tok = st[m] || '', key = `${k}:${m}`, isBad = (o.badBox || []).includes(key);
+                const act = o.acts ? ` data-act="cycle:${k}:${m}" tabindex="0" role="button" aria-label="${k} orbital ${m + 1}: ${tok ? tok.split('').map(c => (c === 'u' ? 'up' : 'down')).join(' and ') : 'empty'}" style="cursor:pointer"` : '';
+                g += `<g${act}><rect x="${x0 + m * bw}" y="${y}" width="${bw}" height="${bh}" style="fill:${val ? amberSoft : C.paper};stroke:${isBad ? red : C.ink}" stroke-width="${isBad ? 2.6 : 1.4}"/>`;
+                tok.split('').forEach((c, j) => {
+                    const hasGhost = o.ghost && o.ghost.key === key;
+                    const off = tok.length === 2 ? (j ? 6 : -6) : hasGhost ? -6 : 0, cx = x0 + m * bw + bw / 2 + off;
+                    const isNew = o.newest && o.newest.key === key && o.newest.s === (c === 'u' ? 1 : -1);
+                    if (isNew) g += circle(cx, y + bh / 2, 12, 'none', C.val, 2);
+                    g += arrowGlyph(cx, y + bh / 2 + (isNew && o.drop ? o.drop : 0), c === 'u', ORB[l], `${id}:${k}`);
+                });
+                if (o.ghost && o.ghost.key === key) {
+                    const cx = x0 + m * bw + bw / 2 + (tok.length ? 6 : 0), up = o.ghost.s > 0, d = up ? -1 : 1;
+                    g += `<g style="opacity:.45"><line x1="${cx}" y1="${y + bh / 2 - d * 10}" x2="${cx}" y2="${y + bh / 2 + d * 10}" style="stroke:${ORB[l]}" stroke-width="2" stroke-dasharray="3 2"/>`
+                        + `<path d="M${cx - 4},${y + bh / 2 + d * 5} L${cx},${y + bh / 2 + d * 10} L${cx + 4},${y + bh / 2 + d * 5}" style="fill:none;stroke:${ORB[l]}" stroke-width="2"/></g>`;
+                }
+                g += '</g>';
+            }
+            if (bad) g += `<rect x="${x0 - 5}" y="${y - 5}" width="${orb * bw + 10}" height="${bh + 10}" rx="6" style="fill:none;stroke:${red}" stroke-width="2" stroke-dasharray="6 4"/>`;
+            g += subLabel(x0 - 24, y + bh / 2 + 7, k, { size: 17, color: ORB[l] });
+            if (o.nl) g += tx(x0 + orb * bw + 10, y + bh / 2 + 5, `n + l = ${nPlusL(k)}`, { size: 12, color: C.pencil });
+            s += `<g data-figpart="${id}:${k}">${g}</g>`;
+        });
+        return { svg: s, height: N * rowH, width: Math.max(...levels.map(k => colX[L.indexOf(k[1])] + (2 * L.indexOf(k[1]) + 1) * bw)) + (o.nl ? 80 : 20) };
+    }
+    // engine electrons → orbital tokens ("u", "ud" …), and where each electron sits
+    function tokensOf(electrons) {
+        const t = {};
+        electrons.slice().sort((a, b) => b.s - a.s).forEach(e => {
+            const k = subKey(e.n, e.l);
+            t[k] = t[k] || Array.from({ length: 2 * e.l + 1 }, () => '');
+            t[k][e.m] += e.s > 0 ? 'u' : 'd';
+        });
+        return t;
+    }
+    // the steps to show: every subshell up to the highest one used (and one more for the next electron)
+    function ladderLevels(occ, extra = 1, atLeast = '2p') {
+        const used = Object.keys(occ).map(k => ORDER_KEYS.indexOf(k));
+        const hi = Math.max(ORDER_KEYS.indexOf(atLeast), ...used) + extra;
+        return ORDER_KEYS.slice(0, Math.min(hi, ORDER_KEYS.length - 1) + 1).filter(k => L.indexOf(k[1]) < 3);
+    }
+    // wrap a sentence into lines of about `w` characters
+    function wrap(text, w) {
+        const out = [];
+        let cur = '';
+        String(text).split(' ').forEach(word => { if ((cur + ' ' + word).trim().length > w && cur) { out.push(cur); cur = word; } else cur = (cur + ' ' + word).trim(); });
+        if (cur) out.push(cur);
+        return out;
+    }
+    const BUILD_STEP = 0.7;                              // seconds per electron when the builder plays from H
+    const RULE = { aufbau: ['Aufbau', 'var(--fig-v, #2B59C3)'], hund: ['Hund\'s rule', 'var(--orb-p, #E69F00)'], pauli: ['Pauli', 'var(--orb-s, #0E9AA7)'],
+        exception: ['Exception', 'var(--red, #C0392B)'] };
+    /* Builder: the atom with Z electrons on the energy ladder. Played, it builds up from H (each step is the next
+       element, so Cr and Cu visibly rearrange); the newest electron is ringed and the next one's place is dashed. */
+    function renderBuilder(p, id, label) {
+        const Zmax = p.electrons, t = p.at;
+        const Z = t == null ? Zmax : clamp(Math.floor(t / BUILD_STEP) + 1, 1, Zmax);
+        const u = t == null ? 1 : clamp((t - (Z - 1) * BUILD_STEP) / (BUILD_STEP * 0.7), 0, 1);
+        const e = BY[Z], a = makeAtom(e.symbol), d = derive(a), ex = explainLast(Z), sh = shorthand(d.occupancy);
+        const ns = p.next !== false && Z < 54 ? nextSlot(a) : null;    // where aufbau puts one more electron in this atom
+        const nx = ns ? { subshell: subKey(ns.n, ns.l), electron: ns } : null;
+        const lines = wrap(ex.text.replace(/^Hund's rule: /, ''), 66), headH = 92 + lines.length * 21;
+        const lad = drawLadder(id, ladderLevels(nx ? Object.assign({ [nx.subshell]: 1 }, d.occupancy) : d.occupancy, nx ? 0 : 1), tokensOf(a.electrons), {
+            top: headH + 14, nl: true, valence: sh ? sh.valence : Object.keys(d.occupancy),
+            newest: ex.electron ? { key: `${ex.subshell}:${ex.electron.m}`, s: ex.electron.s } : null, drop: -(1 - ease(u)) * 26,
+            ghost: nx && nx.electron ? { key: `${nx.subshell}:${nx.electron.m}`, s: nx.electron.s } : null });
+        const W = Math.max(600, lad.width), [rule, rc] = RULE[ex.rule];
+        let s = tx(16, 40, e.symbol, { size: 38, weight: 700 }) + tx(16 + e.symbol.length * 24 + 10, 40, `${V(e, 'name')}: ${Z} electron${Z > 1 ? 's' : ''}`, { size: 19 });
+        s += tx(16, 66, sh ? `${d.configuration}   =   ${sh.text}` : d.configuration, { size: 17, color: C.pencil });
+        s += `<rect x="16" y="${78}" width="${rule.length * 9 + 18}" height="22" rx="11" style="fill:${rc};opacity:.16"/>` + tx(25, 94, rule, { size: 14, weight: 700, color: rc });
+        lines.forEach((ln, i) => { s += tx(16 + (i ? 0 : rule.length * 9 + 26), 94 + i * 21, ln, { size: 15 }); });
+        s += lad.svg;
+        const yL = headH + 14 + lad.height + 18;
+        s += circle(22, yL - 5, 8, 'none', C.val, 2) + tx(36, yL, `electron ${Z}`, { size: 13, color: C.pencil });
+        if (nx && nx.electron) s += line(130, yL - 13, 130, yL + 3, C.pencil, 2, '3 2') + tx(140, yL, `electron ${Z + 1} by aufbau`, { size: 13, color: C.pencil });
+        if (sh) s += `<rect x="330" y="${yL - 14}" width="16" height="14" style="fill:var(--amber-soft, rgba(183,121,31,.13));stroke:${C.ink}" stroke-width="1"/>` + tx(352, yL, `valence (outside the [${sh.core}] core)`, { size: 13, color: C.pencil });
+        return svgWrap(id, W, yL + 12, s, label || `${e.symbol} built up on the energy ladder: ${d.configuration}`);
+    }
+    /* Puzzle: the student taps boxes; each mistake is marked where it is and named. */
+    function renderPuzzle(p, id, label) {
+        const place = placeOf(p), c = checkPlace(place, p.target), marks = p.check !== false;
+        const tgt = c.target ? occupancy(makeAtom(c.target)) : {};
+        const levels = ladderLevels(Object.assign({}, tgt, c.occupancy), c.target ? 0 : 1);
+        const badSub = {};
+        if (marks) { c.hund.forEach(h => { badSub[h.subshell] = 1; }); if (!c.ground) c.aufbau.forEach(a => { badSub[a.subshell] = 1; }); }
+        const msgs = [];
+        if (marks) {
+            msgs.push(c.pauli.length ? ['✗', `Pauli: two electrons with the same spin in one ${c.pauli[0].split(':')[0]} orbital`, 'bad'] : ['✓', 'Pauli: at most two electrons per orbital, opposite spins', 'good']);
+            msgs.push(c.hund.length ? ['✗', `Hund: ${c.hund[0].why}`, 'bad'] : ['✓', 'Hund: no pairing while an orbital of the subshell is empty', 'good']);
+            msgs.push(c.aufbau.length && !c.ground ? ['✗', `Aufbau: ${c.aufbau[0].why} (fill lower energy first)`, 'bad']
+                : c.aufbau.length ? ['✓', `Aufbau: ${c.element} is an exception (${c.aufbau[0].subshell} before ${c.aufbau[0].lower} is full)`, 'good'] : ['✓', 'Aufbau: lower steps filled first', 'good']);
+        }
+        const goal = c.target ? `Build ${c.target} (${V(BY[c.target], 'name')}): ${c.target_electrons} electrons` : 'Place electrons in the boxes';
+        const status = !marks ? '' : c.done ? `✓ This is the ground state of ${c.target}.`
+            : c.target && c.count < c.target_electrons ? `${c.count} of ${c.target_electrons} electrons placed`
+            : c.target && c.count > c.target_electrons ? `${c.count} electrons: ${c.count - c.target_electrons} too many for ${c.target}`
+            : c.ground ? `✓ The ground state of ${c.element}.` : c.count ? `${c.count} electrons, not yet the ground state` : '';
+        const headH = 64 + (marks ? 3 * 22 + 18 : 0);
+        const lad = drawLadder(id, levels, place, { top: headH + 12, acts: true, badBox: marks ? c.pauli : [], badSub });
+        const W = Math.max(600, lad.width);
+        let s = tx(16, 30, goal, { size: 20, weight: 700 }) + tx(16, 54, 'tap a box: empty → ↑ → ↑↓ → ↓ → ↑↑ → empty', { size: 14, color: C.pencil });
+        msgs.forEach(([mk, m, tone], i) => { const col = tone === 'good' ? C.green : 'var(--red, #C0392B)'; s += tx(16, 82 + i * 22, mk, { size: 17, weight: 700, color: col }) + tx(36, 82 + i * 22, m, { size: 15, color: tone === 'good' ? C.ink : col }); });
+        s += lad.svg;
+        const yS = headH + 12 + lad.height + 22;
+        if (status) s += tx(16, yS, status, { size: 18, weight: 700, color: c.done || (c.ground && !c.target) ? C.green : C.ink });
+        return svgWrap(id, W, yS + 14, s, label || goal);
+    }
+    // exchanges against electrons in one subshell: the bars climb by 0, 1, 2 … and the first paired electron adds none
+    function exchangeChart(k, sub, x0, y0, W) {
+        const l = L.indexOf(sub[1]), orb = 2 * l + 1, cap = 2 * orb, max = pairsOf(cap, orb), red = 'var(--red, #C0392B)';
+        const bw = Math.min(40, (W - 60) / cap - 6), h = 120, base = y0 + h + 24;
+        let s = tx(x0, y0 - 8, `same-spin exchanges in ${sub} against the number of electrons`, { size: 14, color: C.pencil });
+        s += line(x0 + 30, base, x0 + 30 + cap * (bw + 6) + 6, base, C.pencil, 1.2);
+        for (let j = 1; j <= cap; j++) {
+            const v = pairsOf(j, orb), g = v - pairsOf(j - 1, orb), x = x0 + 36 + (j - 1) * (bw + 6), bh = max ? v / max * h : 0;
+            const cur = j === k, mark = j === orb || j === cap;
+            s += `<rect x="${num(x, 1)}" y="${num(base - bh, 1)}" width="${num(bw, 1)}" height="${num(bh, 1)}" style="fill:${cur ? C.val : j <= k ? 'var(--orb-d, #7E57C2)' : C.soft};opacity:${j <= k ? 0.85 : 1};stroke:${mark ? C.ink : 'none'}" stroke-width="${mark ? 1.4 : 0}"/>`;
+            s += tx(x + bw / 2, base - bh - 6, String(v), { size: 13, anchor: 'middle', color: cur ? C.ink : C.pencil, weight: cur ? 700 : 400 });
+            s += tx(x + bw / 2, base + 17, String(j), { size: 13, anchor: 'middle', color: C.ink });
+            s += tx(x + bw / 2, base + 34, `+${g}`, { size: 12, anchor: 'middle', color: g === 0 && j > 1 ? red : C.pencil, weight: g === 0 && j > 1 ? 700 : 400 });
+        }
+        s += tx(x0, base + 17, 'e⁻', { size: 13, color: C.pencil }) + tx(x0, base + 34, 'adds', { size: 12, color: C.pencil });
+        const xh = x0 + 36 + (orb - 1) * (bw + 6) + bw / 2, xf = x0 + 36 + (cap - 1) * (bw + 6) + bw / 2;
+        s += tx(xh, base + 52, 'half-filled', { size: 12, anchor: 'middle', color: C.ink }) + tx(xf, base + 52, 'filled', { size: 12, anchor: 'middle', color: C.ink });
+        const why = !k ? `Move the slider to add electrons to ${sub}.`
+            : k === 1 ? `One electron: nothing to exchange with.`
+            : k <= orb ? `Electron ${k} enters an empty orbital with the same spin, so it can swap with all ${k - 1} before it: +${k - 1}.`
+            : k === orb + 1 ? `Electron ${k} must pair (opposite spin), and an electron swaps only with same-spin ones: +0. That is why ${sub}${sup(orb)} is so stable.`
+            : `Electron ${k} has the opposite spin; it swaps only with the ${k - orb - 1} other opposite-spin electron${k - orb - 1 > 1 ? 's' : ''}: +${k - orb - 1}.`;
+        wrap(why, 70).forEach((ln, i) => { s += tx(x0, base + 80 + i * 20, ln, { size: 15 }); });
+        return { svg: s, height: h + 24 + 80 + wrap(why, 70).length * 20 };
+    }
+    function boxPlan(p) {
+        if (p.blank) return { blank: p.blank };
+        const rows = p.rows.map(boxRow);
+        let cols = p.subshells && p.subshells.length ? p.subshells.slice()
+            : [...new Set(rows.flatMap(r => Object.keys(r.occ)))].sort(byNL);
+        return { rows, cols };
+    }
+    const BOX_STEP = 0.55;                               // seconds per electron when the figure plays
+    const subLabel = (x, y, k, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}" text-anchor="middle" style="fill:${o.color || C.ink}">${esc(k.slice(0, -1))}<tspan font-style="italic">${esc(k.slice(-1))}</tspan></text>`;
+    function exchangeArc(id, x1, x2, yTop, rise, col) {
+        const h = rise, d = `M${num(x1, 1)},${num(yTop, 1)} C${num(x1 + (x2 - x1) * 0.15, 1)},${num(yTop - h, 1)} ${num(x2 - (x2 - x1) * 0.15, 1)},${num(yTop - h, 1)} ${num(x2, 1)},${num(yTop, 1)}`;
+        return `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="1.7" marker-start="url(#${id}-xh)" marker-end="url(#${id}-xh)"/>`;
+    }
+
+    F.register('orbital_boxes', {
+        title: 'Orbital boxes (orbital diagram): one box per orbital, ↑↓ for electrons, with exchange arcs',
+        use_when: 'Orbital diagrams of atoms and ions (Hund\'s rule, Pauli principle, aufbau) in a table with the '
+            + 'subshells lined up (Li … Ne), atoms side by side (H, He), the empty s, p, d boxes, any written '
+            + 'configuration ("3d4 4s2"), and exchange energy: arcs between same-spin electrons (d⁵ has 10 exchanges, '
+            + 'why Cr is 3d⁵4s¹). Play adds the electrons one at a time. For understanding: "electrons" builds any '
+            + 'atom on an energy ladder and says why the last electron went where it did (aufbau, Hund, Pauli, '
+            + 'exceptions); "place" is a puzzle (tap boxes; it marks Pauli, Hund and aufbau mistakes, or shows a '
+            + 'wrong diagram for a question); a {subshell, electrons} row with chart shows exchanges against electrons.',
+        subjects: ['Chemistry'],
+        params: {
+            rows: { type: 'array', desc: '1–12 rows, each {element: "C", charge?: 0, aufbau?: 0|1, label?} (the real configuration from the data, ions by the engine; aufbau: 1 = what the (n + l) order alone would give, a slider between them) or {config: "3d5", label?} or {subshell: "3d", electrons: 5} (a slider; filled by Hund\'s rule)' },
+            electrons: { type: 'number', min: 1, max: 54, desc: 'builder: the neutral atom with this many electrons on an energy ladder (a slider), with why its last electron went there and its four quantum numbers' },
+            place: { type: 'object', desc: 'puzzle: {subshell: [one token per orbital]}, tokens "" (empty), "u" ↑, "d" ↓, "ud" ↑↓, "uu" ↑↑; tapping a box cycles it. Marks Pauli, Hund and aufbau mistakes' },
+            target: { type: 'string', desc: 'puzzle: the element to build, e.g. "N"' },
+            check: { type: 'boolean', desc: 'puzzle: false hides the rule marks (a question: "which rule is broken?")' },
+            next: { type: 'boolean', desc: 'builder: false hides where the next electron would go (default shown)' },
+            chart: { type: 'boolean', desc: 'with one {subshell, electrons} row: a bar chart of same-spin exchanges against the number of electrons' },
+            blank: { type: 'array', items: { enum: ['s', 'p', 'd', 'f'] }, desc: 'instead of rows: empty box groups, e.g. ["s","p","d"] (how s, p, d subshells are drawn)' },
+            subshells: { type: 'array', desc: 'columns, e.g. ["1s","2s","2p"]; default every subshell any row uses. A row without electrons there gets empty boxes' },
+            layout: { type: 'string', enum: ['table', 'inline'], desc: '"table": rows under each other, subshell names once at the bottom (default); "inline": rows side by side, each with its own names' },
+            exchange: { type: 'string', enum: ['none', 'all', 'stacked'], desc: '"all": arcs for every same-spin pair in each row, with the count; "stacked": one row with one subshell drawn once per electron, its arcs to the electrons after it (NCERT Fig 2.18)' },
+            show_config: { type: 'boolean', desc: 'write each row\'s configuration at its right (default false)' },
+            values: { type: 'boolean', desc: 'false hides the exchange counts (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: electrons arrive one by one (set by Play)' }
+        },
+        parts: '<row species or row1…> for each row, <subshell> (1s, 2p …) for every box group of that subshell, exchange (arcs)',
+        example: { rows: [{ element: 'Li' }, { element: 'Be' }, { element: 'B' }, { element: 'C' }, { element: 'N' }, { element: 'O' }, { element: 'F' }, { element: 'Ne' }], subshells: ['1s', '2s', '2p'] },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if ([p.rows, p.blank, p.electrons, p.place].filter(v => v != null).length !== 1) return ['give one of rows, blank, electrons or place'];
+            if (p.blank) return p.blank.length && p.blank.length <= 4 ? [] : ['blank needs 1–4 of s, p, d, f'];
+            if (p.electrons != null) return Number.isInteger(p.electrons) ? [] : ['electrons must be a whole number'];
+            if (p.place) {
+                if (typeof p.place !== 'object' || Array.isArray(p.place)) return ['place must be {subshell: [tokens]}'];
+                Object.entries(p.place).forEach(([k, v]) => {
+                    const i = ORDER_KEYS.indexOf(k);
+                    if (i < 0 || i > ORDER_KEYS.indexOf('5p') || k[1] === 'f') return errs.push(`place: "${k}" is not a subshell from 1s to 5p`);
+                    const toks = Array.isArray(v) ? v : [v];
+                    if (toks.length !== 2 * L.indexOf(k[1]) + 1) errs.push(`place: ${k} has ${2 * L.indexOf(k[1]) + 1} orbitals`);
+                    toks.forEach(t => { if (![...STATES, 'dd'].includes(String(t || ''))) errs.push(`place: "${t}" is not one of "", u, d, ud, uu`); });
+                });
+                if (p.target != null && (!BY[p.target] || BY[p.target].z > 54)) errs.push(`target "${p.target}" must be an element up to Xe`);
+                return errs;
+            }
+            if (!p.rows.length || p.rows.length > 12) return ['rows needs 1–12 rows'];
+            p.rows.forEach((r, i) => {
+                if (!r || typeof r !== 'object') return errs.push(`row ${i + 1} must be {element}, {config} or {subshell, electrons}`);
+                if ([r.element, r.config, r.subshell].filter(Boolean).length !== 1) return errs.push(`row ${i + 1}: give element, config or subshell`);
+                if (r.subshell) {
+                    if (!/^[1-7][spdf]$/.test(r.subshell) || L.indexOf(r.subshell[1]) >= +r.subshell[0]) return errs.push(`row ${i + 1}: "${r.subshell}" is not a subshell`);
+                    if (!Number.isInteger(r.electrons) || r.electrons < 0 || r.electrons > CAP[r.subshell[1]]) errs.push(`row ${i + 1}: ${r.subshell} holds 0 to ${CAP[r.subshell[1]]} electrons`);
+                    return;
+                }
+                if (r.aufbau != null && ![0, 1, true, false].includes(r.aufbau)) errs.push(`row ${i + 1}: aufbau is 0 (real) or 1 (aufbau guess)`);
+                if (r.element) {
+                    const e = BY[r.element];
+                    if (!e) return errs.push(`row ${i + 1}: unknown element "${r.element}"`);
+                    const q = r.charge || 0;
+                    if (!Number.isInteger(q) || q < -4 || q >= e.z || q > 8) errs.push(`row ${i + 1}: charge must be a whole number from −4 to ${Math.min(8, e.z - 1)}`);
+                    if (e.z - q > 36 && !(p.subshells && p.subshells.length)) errs.push(`row ${i + 1}: more than 36 electrons, give the subshells to show`);
+                } else { try { parseConfig(r.config); } catch (e) { errs.push(`row ${i + 1}: ${e.message}`); } }
+            });
+            (p.subshells || []).forEach(k => { if (!/^[1-7][spdf]$/.test(k) || L.indexOf(k[1]) >= +k[0]) errs.push(`"${k}" is not a subshell`); });
+            if (errs.length) return errs;
+            const pl = boxPlan(p);
+            if (pl.cols.length > 8) errs.push('at most 8 subshell columns: give subshells');
+            if (p.chart && (pl.rows.length !== 1 || !p.rows[0].subshell)) errs.push('chart needs one {subshell, electrons} row');
+            if (p.exchange === 'stacked') {
+                if (pl.rows.length !== 1 || pl.cols.length !== 1) errs.push('exchange "stacked" needs one row and one subshell');
+                else if (exchangeCount(pl.rows[0]).total < 1) errs.push('exchange "stacked" needs at least two same-spin electrons');
+            }
+            return errs;
+        },
+        animate: { param: 'at', end: p => {
+            try {
+                if (p.electrons != null) return p.electrons * BUILD_STEP + 0.8;
+                if (p.place) return 0;
+                const pl = boxPlan(p); return pl.blank ? 0 : Math.max(1, ...pl.rows.map(r => r.electrons.length)) * BOX_STEP + 0.6;
+            } catch (e) { return 0; }
+        }, label: 't' },
+        controls(p) {
+            if (p.electrons != null) return [{ param: 'electrons', label: 'electrons (= atomic number Z)', min: 1, max: 54, step: 1 }];
+            return (p.rows || []).flatMap((r, i) => r && r.subshell ? [{ param: `rows.${i}.electrons`, label: `electrons in ${r.subshell}`, min: 0, max: CAP[r.subshell[1]], step: 1 }]
+                : r && r.element && typeof r.aufbau === 'number' ? [{ param: `rows.${i}.aufbau`, label: r.element, min: 0, max: 1, step: 1, names: ['real atom', 'aufbau guess'] }] : []);
+        },
+        // puzzle: a tap on a box moves it to its next state: empty → ↑ → ↑↓ → ↓ → ↑↑ → empty
+        act(p, action) {
+            const m = /^cycle:([1-7][spd]):(\d)$/.exec(action || '');
+            if (!m || !p.place) return null;
+            const k = m[1], i = +m[2], orb = 2 * L.indexOf(k[1]) + 1;
+            const place = placeOf(p), cur = (place[k] || Array.from({ length: orb }, () => ''));
+            const next = cur.slice();
+            next[i] = STATES[(STATES.indexOf(cur[i] || '') + 1) % STATES.length];
+            place[k] = next;
+            return Object.assign({}, p, { place });
+        },
+        compute(p) {
+            if (p.electrons != null) {
+                const Z = p.electrons, a = makeAtom(BY[Z].symbol), d = derive(a), ex = explainLast(Z), sh = shorthand(d.occupancy);
+                return { element: BY[Z].symbol, name: V(BY[Z], 'name'), Z, configuration: d.configuration, shorthand: sh ? sh.text : d.configuration,
+                    core: sh ? sh.core : null, unpaired: d.unpaired, rule: ex.rule, why: ex.text,
+                    last_electron: ex.electron ? { subshell: ex.subshell, n: ex.electron.n, l: ex.electron.l, ml: mlOf(ex.electron), ms: ex.electron.s > 0 ? '+1/2' : '-1/2' } : null,
+                    exception: ex.rule === 'exception' ? { aufbau_guess: ex.guess, real: ex.real, exchanges: ex.exchanges } : null };
+            }
+            if (p.place) {
+                const c = checkPlace(placeOf(p), p.target);
+                return Object.assign(c, { pauli_ok: !c.pauli.length, hund_ok: !c.hund.length, aufbau_ok: !c.aufbau.length || c.ground });
+            }
+            const pl = boxPlan(p);
+            if (pl.blank) return { groups: pl.blank.map(k => ({ subshell: k, orbitals: CAP[k] / 2, holds: CAP[k] })) };
+            return {
+                columns: pl.cols,
+                rows: pl.rows.map(r => {
+                    const orb = {};
+                    r.electrons.forEach(e => { const k = `${e.n}.${e.l}.${e.m}`; orb[k] = (orb[k] || 0) + 1; });
+                    const x = exchangeCount(r, pl.cols);
+                    return { row: r.label || r.key, configuration: r.config, electrons: r.electrons.length,
+                        unpaired: Object.values(orb).filter(v => v === 1).length, exchange_pairs: x.total, exchange_by_subshell: x.per_subshell,
+                        exchange_pairs_all_subshells: exchangeCount(r).total };
+                })
+            };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.electrons != null) {
+                const rows = [['atom', `${c.element} (${c.name}), Z = ${c.Z}`], ['configuration', c.configuration]];
+                if (c.core) rows.push(['with a noble-gas core', c.shorthand]);
+                if (c.last_electron) rows.push([c.exception ? 'the electron that moved' : `electron ${c.Z}`, `${c.last_electron.subshell}: n = ${c.last_electron.n}, l = ${c.last_electron.l}, mₗ = ${signed(c.last_electron.ml)}, mₛ = ${c.last_electron.ms.replace('1/2', half).replace('-', '−')}`]);
+                if (c.exception) rows.push(['exception', `aufbau guess ${c.exception.aufbau_guess}, real ${c.exception.real}`, 'good']);
+                rows.push(['unpaired electrons', String(c.unpaired)]);
+                return rows;
+            }
+            if (p.place) {
+                const rows = [['electrons placed', `${c.count}${c.element ? ` (as many as ${c.element})` : ''}`]];
+                rows.push(['Pauli', c.pauli_ok ? 'kept' : 'broken', c.pauli_ok ? 'good' : 'bad']);
+                rows.push(['Hund', c.hund_ok ? 'kept' : 'broken', c.hund_ok ? 'good' : 'bad']);
+                rows.push(['aufbau', c.aufbau_ok ? 'kept' : 'not the lowest energy', c.aufbau_ok ? 'good' : 'bad']);
+                if (c.ground) rows.push(['ground state', c.element, 'good']);
+                return rows;
+            }
+            if (c.groups) return c.groups.map(g => [`${g.subshell} subshell`, `${g.orbitals} orbital${g.orbitals > 1 ? 's' : ''}, ${g.holds} electrons`]);
+            return c.rows.map(r => [r.row, `${r.configuration}; ${r.unpaired} unpaired${p.exchange && p.exchange !== 'none' ? `; ${r.exchange_pairs} exchanges` : ''}`]);
+        },
+        render(p, id, label) {
+            if (p.electrons != null) return renderBuilder(p, id, label);
+            if (p.place) return renderPuzzle(p, id, label);
+            const pl = boxPlan(p);
+            const bw = 58, bh = 30, gap = 26, red = 'var(--red, #C0392B)';
+            const arcDefs = `<defs><marker id="${id}-xh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:${red}"/></marker></defs>`;
+            const boxGroup = (x, y, l, part, fill = C.paper) => {
+                let s = '';
+                for (let m = 0; m <= 2 * l; m++) s += `<rect x="${x + m * bw}" y="${y}" width="${bw}" height="${bh}" style="fill:${fill};stroke:${C.ink}" stroke-width="1.4"/>`;
+                return part ? `<g data-figpart="${id}:${part}">${s}</g>` : s;
+            };
+            if (pl.blank) {
+                // the book: s, p and d groups on one line, the letter under each
+                let x = 20, s = '';
+                pl.blank.forEach(k => {
+                    const l = L.indexOf(k), w = (2 * l + 1) * bw;
+                    s += `<g data-figpart="${id}:${k}">${boxGroup(x, 20, l)}${subLabel(x + w / 2, 20 + bh + 26, ` ${k}`, { size: 20 })}</g>`;
+                    x += w + 70;
+                });
+                return svgWrap(id, x - 70 + 20, 20 + bh + 40, s, label || `empty orbital boxes: ${pl.blank.join(', ')}`);
+            }
+            const t = p.at, showAll = t == null;
+            // electron i of a row: hidden before i × step, dropping in during its step, then still
+            const state = i => {
+                if (showAll) return { show: true, dy: 0, op: 1 };
+                const t0 = i * BOX_STEP;
+                if (t < t0) return { show: false };
+                const u = clamp((t - t0) / (BOX_STEP * 0.8), 0, 1);
+                return { show: true, dy: -(1 - ease(u)) * 22, op: 0.25 + 0.75 * ease(u) };
+            };
+            const drawElectrons = (row, x0OfCol, y) => {
+                let s = '';
+                row.electrons.forEach((e, i) => {
+                    const k = subKey(e.n, e.l), x0 = x0OfCol(k);
+                    if (x0 == null) return;
+                    const st = state(i);
+                    if (!st.show) return;
+                    const pairHere = row.electrons.filter((f, j) => f.n === e.n && f.l === e.l && f.m === e.m && (showAll || j * BOX_STEP <= t)).length === 2;
+                    const cx = x0 + e.m * bw + bw / 2 + (pairHere ? (e.s > 0 ? -6 : 6) : 0);
+                    s += `<g style="opacity:${num(st.op, 2)}">${arrowGlyph(cx, y + bh / 2 + st.dy, e.s > 0, ORB[e.l], `${id}:${k}`)}</g>`;
+                });
+                return s;
+            };
+            const arcsFor = (row, x0OfCol, y, onlyFrom) => {
+                let s = '';
+                const groups = {};
+                row.electrons.forEach(e => { const g = `${subKey(e.n, e.l)}${e.s}`; (groups[g] = groups[g] || []).push(e); });
+                Object.values(groups).forEach(list => {
+                    const x0 = x0OfCol(subKey(list[0].n, list[0].l));
+                    if (x0 == null) return;
+                    list.sort((a, b) => a.m - b.m);
+                    list.forEach((a, i) => list.slice(i + 1).forEach(b => {
+                        if (onlyFrom != null && i !== onlyFrom) return;
+                        const xa = x0 + a.m * bw + bw / 2 - (onlyFrom != null ? 8 : 0), xb = x0 + b.m * bw + bw / 2;
+                        s += exchangeArc(id, xa, xb, y - 2, 16 + 13 * (b.m - a.m), red);
+                    }));
+                });
+                return `<g data-figpart="${id}:exchange">${s}</g>`;
+            };
+            const values = p.values !== false;
+            if (p.exchange === 'stacked') {
+                // NCERT Fig 2.18: the subshell once per electron; electron k's arcs go to every same-spin electron after it
+                const row = pl.rows[0], k = pl.cols[0], l = L.indexOf(k[1]);
+                const ups = row.electrons.filter(e => subKey(e.n, e.l) === k && e.s > 0).length;
+                const panels = ups - 1, W = 2 * 40 + (2 * l + 1) * bw, ph = bh + 110;
+                let s = arcDefs;
+                for (let j = 0; j < panels; j++) {
+                    const y = 20 + j * ph + 74, x0 = 40;
+                    const shownArcs = showAll || t >= j * 1.2;
+                    s += boxGroup(x0, y, l, k);
+                    s += drawElectrons({ electrons: row.electrons.filter(e => subKey(e.n, e.l) === k) }, () => x0, y);
+                    if (shownArcs) {
+                        s += arcsFor({ electrons: row.electrons.filter(e => subKey(e.n, e.l) === k && e.s > 0) }, () => x0, y, j);
+                        s += tx(x0 + j * bw + 6, y - 6, String(j + 1), { size: 13 });
+                    }
+                    if (values) s += tx(W / 2, y + bh + 26, `${panels - j} exchange${panels - j > 1 ? 's' : ''} by electron ${j + 1}`, { size: 17, anchor: 'middle' });
+                }
+                if (values) s += tx(W / 2, 20 + panels * ph + 40, `total: ${ups * (ups - 1) / 2} exchanges`, { size: 17, anchor: 'middle', weight: 700 });
+                return svgWrap(id, W, 20 + panels * ph + (values ? 52 : 10), s, label || `possible exchanges for a ${k}${sup(row.occ[k])} configuration`);
+            }
+            const all = p.exchange === 'all', maxL = Math.max(0, ...pl.cols.map(k => L.indexOf(k[1]))), rise = all ? 26 + 13 * 2 * maxL : 0;
+            if (p.layout === 'inline') {
+                // H [↑]  He [↑↓]: each row with its own subshell names under its boxes
+                let x = 14, s = arcDefs;
+                pl.rows.forEach(row => {
+                    const cols = p.subshells && p.subshells.length ? pl.cols : Object.keys(row.occ).sort(byNL);
+                    const lw = Math.max(26, String(row.label).length * 11 + 10);
+                    s += `<g data-figpart="${id}:${row.key}">` + tx(x, 18 + rise + bh / 2 + 7, row.label, { size: 20, color: row.labelColour });
+                    x += lw;
+                    const at = {};
+                    cols.forEach(k => { const l = L.indexOf(k[1]); at[k] = x; s += boxGroup(x, 18 + rise, l, k); s += subLabel(x + (2 * l + 1) * bw / 2, 18 + rise + bh + 22, k, { size: 17 }); x += (2 * l + 1) * bw + 12; });
+                    s += drawElectrons(row, k => at[k], 18 + rise);
+                    if (all) s += arcsFor(row, k => at[k], 18 + rise);
+                    s += '</g>';
+                    x += 34;
+                });
+                return svgWrap(id, x - 20, 18 + rise + bh + 32, s, label || `orbital diagrams: ${pl.rows.map(r => r.label).join(', ')}`);
+            }
+            // table: rows under each other, columns lined up, subshell names once at the bottom (NCERT p 35)
+            const lw = Math.max(34, ...pl.rows.map(r => String(r.label).length * 11 + 12));
+            const colX = {};
+            let x = 14 + lw;
+            pl.cols.forEach(k => { colX[k] = x; x += (2 * L.indexOf(k[1]) + 1) * bw + gap; });
+            const W0 = x - gap + 14, rowH = bh + 10 + rise;
+            const cfgW = p.show_config ? 14 + Math.max(...pl.rows.map(r => r.config.length)) * 9 : 0;
+            const xcW = all && values ? 110 : 0;
+            let s = arcDefs;
+            pl.rows.forEach((row, i) => {
+                const y = 14 + rise + i * rowH;
+                s += `<g data-figpart="${id}:${row.key}">` + tx(14, y + bh / 2 + 7, row.label, { size: 19, color: row.labelColour });
+                pl.cols.forEach(k => { s += boxGroup(colX[k], y, L.indexOf(k[1]), k); });
+                s += drawElectrons(row, k => colX[k], y);
+                if (all) s += arcsFor(row, k => colX[k], y);
+                if (p.show_config) s += tx(W0 + 4, y + bh / 2 + 6, row.config, { size: 15, color: C.pencil });
+                if (all && values) s += tx(W0 + cfgW + 6, y + bh / 2 + 6, `${exchangeCount(row, pl.cols).total} exchanges`, { size: 15, color: red });
+                s += '</g>';
+            });
+            const yLab = 14 + rise + (pl.rows.length - 1) * rowH + bh + 24;
+            pl.cols.forEach(k => { s += `<g data-figpart="${id}:${k}">${subLabel(colX[k] + (2 * L.indexOf(k[1]) + 1) * bw / 2, yLab, k)}</g>`; });
+            if (p.chart) {
+                const Wc = Math.max(W0 + cfgW + xcW, 600), ch = exchangeChart(p.rows[0].electrons, p.rows[0].subshell, 16, yLab + 30, Wc);
+                return svgWrap(id, Wc, yLab + 30 + ch.height, s + `<g data-figpart="${id}:chart">${ch.svg}</g>`, label || `exchanges in ${p.rows[0].subshell}`);
+            }
+            return svgWrap(id, W0 + cfgW + xcW, yLab + 12, s, label || `orbital diagrams: ${pl.rows.map(r => r.label || r.config).join(', ')}`);
+        }
+    });
 
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {

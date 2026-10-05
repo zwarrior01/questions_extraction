@@ -116,6 +116,56 @@ for (const [a, b, f, order, lpc, lpp] of SHARE) {
 ok('CH4 needs promotion 2s → 2p', F.compute('electron_sharing', { a: 'C', b: 'H' }).promoted === '2s → 2p');
 ok('Na + Cl is refused for sharing (ionic)', F.validate('electron_sharing', { a: 'Na', b: 'Cl' }).length > 0);
 
+// orbital_boxes: every element up to Kr draws; the boxes hold what the engine says; exchange counts are n(n−1)/2 per spin
+const OB = p => F.compute('orbital_boxes', p);
+for (const e of D.elements.filter(x => x.z <= 36)) {
+    const p = { rows: [{ element: e.symbol }] }, errs = F.validate('orbital_boxes', p);
+    let drew = !errs.length;
+    if (drew) { try { F.render('orbital_boxes', p, { id: 'chk' }); } catch (x) { drew = false; } }
+    ok(`orbital_boxes draws ${e.symbol}`, drew, errs.join('; '));
+    if (drew) ok(`orbital_boxes ${e.symbol} unpaired = engine`, OB(p).rows[0].unpaired === A.derive(A.make(e.symbol)).unpaired);
+}
+const book35 = ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'], unpaired35 = [1, 0, 1, 2, 3, 2, 1, 0];   // NCERT p 35 table
+OB({ rows: book35.map(s => ({ element: s })), subshells: ['1s', '2s', '2p'] }).rows.forEach((r, i) => ok(`p35 ${book35[i]} has ${unpaired35[i]} unpaired`, r.unpaired === unpaired35[i]));
+ok('d⁵ has 10 exchanges (Fig 2.18: 4 + 3 + 2 + 1)', OB({ rows: [{ config: '3d5' }], exchange: 'stacked' }).rows[0].exchange_pairs === 10);
+ok('Cr 3d⁵4s¹ (10) beats 3d⁴4s² (6)', (([a, b]) => a.exchange_pairs === 10 && b.exchange_pairs === 6)(OB({ rows: [{ element: 'Cr' }, { config: '3d4 4s2' }], subshells: ['3d', '4s'], exchange: 'all' }).rows));
+ok('Cu 3d¹⁰: 20 exchanges (10 per spin)', OB({ rows: [{ element: 'Cu' }], subshells: ['3d'] }).rows[0].exchange_pairs === 20);
+ok('Fe³⁺ is 3d⁵ (5 unpaired)', OB({ rows: [{ element: 'Fe', charge: 3 }], subshells: ['3d'] }).rows[0].unpaired === 5);
+['2d1', '1s3', '2p7', '3d', 'xyz', '2p3 2p1'].forEach(c => ok(`orbital_boxes refuses config "${c}"`, F.validate('orbital_boxes', { rows: [{ config: c }] }).length > 0));
+ok('orbital_boxes refuses rows + blank together', F.validate('orbital_boxes', { rows: [{ element: 'H' }], blank: ['s'] }).length > 0);
+ok('stacked exchange needs two same-spin electrons', F.validate('orbital_boxes', { rows: [{ config: '2s2' }], exchange: 'stacked' }).length > 0);
+// builder: every Z from 1 to 54 draws and explains itself; the rules named are the book's
+const why = Z => F.compute('orbital_boxes', { electrons: Z });
+for (let Z = 1; Z <= 54; Z++) {
+    let c = null;
+    try { F.render('orbital_boxes', { electrons: Z }, { id: 'chk' }); c = why(Z); } catch (x) { ok(`builder Z=${Z} draws`, false, x.message); continue; }
+    ok(`builder Z=${Z} explains its last electron`, !!c.why && !/undefined|NaN|⟦/.test(c.why), c.why);
+}
+[[1, 'aufbau'], [2, 'pauli'], [3, 'aufbau'], [6, 'hund'], [7, 'hund'], [8, 'pauli'], [19, 'aufbau'], [21, 'aufbau'], [24, 'exception'], [25, 'hund'], [26, 'pauli'], [29, 'exception'], [31, 'aufbau']]
+    .forEach(([Z, r]) => ok(`builder Z=${Z} rule is ${r}`, why(Z).rule === r, why(Z).rule));
+ok('Cr exception: exchanges 6 → 10', JSON.stringify(why(24).exception.exchanges) === '{"guess":6,"real":10}');
+ok('K: 4s before 3d (n + l)', /4s/.test(why(19).why) && /3d comes later/.test(why(19).why));
+ok('N electron 7: n=2, l=1, ml=+1, ms=+1/2', JSON.stringify(why(7).last_electron) === '{"subshell":"2p","n":2,"l":1,"ml":1,"ms":"+1/2"}');
+// puzzle: each mistake is found, the right answer is recognised, exceptions are accepted
+const pz = place => F.compute('orbital_boxes', { target: 'N', place });
+ok('puzzle: N solved', pz({ '1s': ['ud'], '2s': ['ud'], '2p': ['u', 'u', 'u'] }).done);
+ok('puzzle: pair while an orbital is empty breaks Hund', !pz({ '1s': ['ud'], '2s': ['ud'], '2p': ['ud', 'u', ''] }).hund_ok);
+ok('puzzle: opposite single spins break Hund', !pz({ '1s': ['ud'], '2s': ['ud'], '2p': ['u', 'd', 'u'] }).hund_ok);
+ok('puzzle: ↑↑ in one orbital breaks Pauli', !pz({ '1s': ['uu'], '2s': ['ud'], '2p': ['u', 'u', ''] }).pauli_ok);
+ok('puzzle: 2p before 2s is full breaks aufbau', !pz({ '1s': ['ud'], '2s': ['u'], '2p': ['u', 'u', 'u'] }).aufbau_ok);
+ok('puzzle: real Cr is accepted though 4s has room', F.compute('orbital_boxes', { target: 'Cr', place: { '1s': ['ud'], '2s': ['ud'], '2p': ['ud', 'ud', 'ud'], '3s': ['ud'], '3p': ['ud', 'ud', 'ud'], '4s': ['u'], '3d': ['u', 'u', 'u', 'u', 'u'] } }).done);
+ok('puzzle: a tap cycles empty → ↑ → ↑↓ → ↓ → ↑↑ → empty', (() => {
+    let p = { place: { '2p': ['', '', ''] } }; const seen = [];
+    for (let i = 0; i < 5; i++) { p = F.families.orbital_boxes.act(p, 'cycle:2p:0'); seen.push(p.place['2p'][0]); }
+    return seen.join(',') === 'u,ud,d,uu,';
+})());
+ok('puzzle refuses a 2p with 2 orbitals', F.validate('orbital_boxes', { place: { '2p': ['u', 'u'] } }).length > 0);
+// exchange explorer: the chart's numbers are n(n−1)/2 per spin
+ok('chart draws for 3d with 0 … 10 electrons', [...Array(11).keys()].every(k => !F.validate('orbital_boxes', { rows: [{ subshell: '3d', electrons: k }], chart: true, exchange: 'all' }).length));
+ok('3d⁶ has 10 exchanges, 3d⁷ 11', F.compute('orbital_boxes', { rows: [{ subshell: '3d', electrons: 6 }, { subshell: '3d', electrons: 7 }] }).rows.map(r => r.exchange_pairs).join() === '10,11');
+ok('aufbau guess row for Cr is 3d⁴4s²', /3d⁴ 4s²/.test(F.compute('orbital_boxes', { rows: [{ element: 'Cr', aufbau: 1 }], subshells: ['3d', '4s'] }).rows[0].configuration));
+ok('blank s, p, d draws', !F.validate('orbital_boxes', { blank: ['s', 'p', 'd'] }).length && /<rect/.test(F.render('orbital_boxes', { blank: ['s', 'p', 'd'] }, { id: 'chk' })));
+
 console.log(`atom engine: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);
