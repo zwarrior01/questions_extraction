@@ -81,6 +81,15 @@ for (const p of [{}, { anode: 'perforated', at: 2 }, { pressure_mmHg: 5, gas: 'n
   { const src = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js'), 'utf8');
     const svg = F.render('rutherford', { mode: 'single', b_fm: 20 }, { id: 'chk' }); ok('single path draws', /θ = 97\.4°/.test(svg)); }
   for (const p of [{}, { mode: 'apparatus' }, { mode: 'foil' }, { mode: 'single', b_fm: 5, at: 2 }, { mode: 'why' }, { mode: 'single', target: 'Al', energy_MeV: 8 }]) { let d = true; try { F.render('rutherford', p, { id: 'chk' }); } catch (x) { d = false; } ok(`rutherford ${JSON.stringify(p)} draws`, d); } }
+// photoelectric (Fig 2.9, Table 2.2): Einstein's equation; brightness changes the number, not the energy
+{ const P = p => F.compute('photoelectric', p);
+  near('300 nm photon = 4.13 eV (NCERT Problem 2.8: 6.626 × 10⁻¹⁹ J)', P({ wavelength_nm: 300 }).photon_eV * 1.602176634e-19 / 6.62e-19, 1, 0.003);
+  near('K = hν − W₀ for Na at 300 nm = 1.83 eV', P({ wavelength_nm: 300, metal: 'Na' }).KE_eV, 4.1328 - 2.3, 0.001);
+  ok('red light (650 nm) on K ejects nothing, however bright', !P({ wavelength_nm: 650, metal: 'K', intensity: 3 }).ejected);
+  ok('brightness triples the current, not the energy', (a => a[1].current_rel === 3 * a[0].current_rel && a[1].KE_eV === a[0].KE_eV)([P({ intensity: 1 }), P({ intensity: 3 })]));
+  near('threshold for K (W₀ 2.25 eV) = 551 nm', P({ metal: 'K' }).threshold_nm, 551, 1);
+  ok('Cu (4.8 eV) needs UV: 300 nm no, 250 nm yes', !P({ metal: 'Cu', wavelength_nm: 300 }).ejected && P({ metal: 'Cu', wavelength_nm: 250 }).ejected);
+  for (const p of [{}, { wavelength_nm: 650, intensity: 3 }, { mode: 'energy' }, { mode: 'why' }, { at: 2, intensity: 2 }]) { let d = true; try { F.render('photoelectric', p, { id: 'chk' }); } catch (x) { d = false; } ok(`photoelectric ${JSON.stringify(p)} draws`, d); } }
 console.log(`physics tools (Chem 11 Ch 2): ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  ✗', f));
 process.exit(fails.length ? 1 : 0);

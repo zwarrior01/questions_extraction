@@ -6288,6 +6288,93 @@
         }
     });
 
+    /* ================================================================ PHOTOELECTRIC EFFECT (NCERT Chem 11 Fig 2.9)
+       Einstein: hν = W₀ + ½mv². Below ν₀ = W₀/h nothing comes out however bright the light; above it each photon frees
+       one electron at once, with K = hν − W₀ whatever the brightness; brightness sets how many (the current). W₀ from the
+       book's Table 2.2 (eV). The "why" mode sets the classical expectation beside what is seen. */
+    const WORK = { Li: 2.42, Na: 2.3, K: 2.25, Mg: 3.7, Cu: 4.8, Ag: 4.3 };
+    function photo(p) {
+        const K = SCI.K, W0 = WORK[p.metal || 'K'], lam = p.wavelength_nm || 400, I = p.intensity != null ? p.intensity : 1;
+        const Eph = K.h * K.c / (lam * 1e-9) / K.e, KE = Eph - W0, on = KE > 0;
+        return { metal: p.metal || 'K', W0_eV: W0, threshold_hz: W0 * K.e / K.h, threshold_nm: K.h * K.c / (W0 * K.e) * 1e9, photon_eV: Eph, frequency_hz: K.c / (lam * 1e-9),
+            ejected: on, KE_eV: on ? KE : 0, KE_J: on ? KE * K.e : 0, speed: on ? Math.sqrt(2 * KE * K.e / K.me) : 0, intensity: I, current_rel: on ? I : 0, stopping_V: on ? KE : 0 };
+    }
+    F.register('photoelectric', {
+        title: 'Photoelectric effect: light on a clean metal in a vacuum ejects electrons (and when it does not)',
+        use_when: 'NCERT Chem 11 Fig 2.9 and Table 2.2; Physics 12 dual nature: threshold frequency, no time lag, number of electrons ∝ '
+            + 'brightness, kinetic energy ½mv² = h(ν − ν₀) independent of brightness. To understand it: change the wavelength, '
+            + 'the brightness and the metal; bars compare hν with W₀; the "why" mode shows what classical physics predicted.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            wavelength_nm: { type: 'number', min: 200, max: 800, desc: 'light wavelength, nm (a slider; default 400)' },
+            intensity: { type: 'number', min: 0, max: 3, desc: 'brightness, relative (a slider; default 1)' },
+            metal: { type: 'string', enum: Object.keys(WORK), desc: 'metal surface (Table 2.2; default K)' },
+            mode: { type: 'string', enum: ['apparatus', 'energy', 'why'], desc: '"apparatus" Fig 2.9 (default); "energy": hν against W₀ bars; "why": classical vs observed' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: photons arrive, electrons fly to the detector' }
+        },
+        parts: 'light, metal, electrons, detector, chamber, ammeter, battery, bars',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => [p.wavelength_nm != null && { param: 'wavelength_nm', label: 'wavelength', min: 250, max: 750, step: 5, unit: 'nm' }, p.intensity != null && { param: 'intensity', label: 'brightness', min: 0, max: 3, step: 0.1 }].filter(Boolean),
+        animate: { param: 'at', end: p => (p.mode === 'why' ? 0 : 6), label: 't' },
+        compute: photo,
+        readout(p) {
+            const c = photo(p);
+            return [['photon energy hν', `${num(c.photon_eV, 2)} eV (λ = ${p.wavelength_nm || 400} nm)`], [`work function W₀ of ${c.metal}`, `${c.W0_eV} eV (NCERT Table 2.2)`],
+                ['threshold', `ν₀ = ${sci3(c.threshold_hz, 'Hz')}, λ₀ = ${Math.round(c.threshold_nm)} nm`],
+                ['electrons', c.ejected ? `ejected at once: ½mv² = hν − W₀ = ${num(c.KE_eV, 2)} eV, v = ${sci3(c.speed, 'm/s')}` : 'none, however bright the light', c.ejected ? 'good' : 'bad'],
+                ['current', c.ejected ? `∝ brightness: ${num(c.current_rel, 1)} (relative)` : '0']];
+        },
+        render(p, id, label) {
+            const c = photo(p), mode = p.mode || 'apparatus', W = 700, H = 440, lam = p.wavelength_nm || 400;
+            const col = SCI.wavelengthColour(lam) || (lam < 380 ? '#7A3CC8' : '#8A1F1F');
+            if (mode === 'energy' || mode === 'why') {
+                let s = '';
+                const base = 360, k = 52, bx = 120;
+                const bar = (x, v, colr, lab, top) => `<rect x="${x}" y="${num(base - v * k, 1)}" width="80" height="${num(v * k, 1)}" style="fill:${colr}"/>` + tx(x + 40, base + 22, lab, { size: 15, anchor: 'middle' }) + tx(x + 40, base - v * k - 8, top, { size: 15, anchor: 'middle', weight: 700 });
+                s += ln(60, base, 480, base, 'ink', 1.4);
+                s += part(id, 'bars', bar(bx, c.photon_eV, col, 'photon hν', `${num(c.photon_eV, 2)} eV`) + bar(bx + 130, c.W0_eV, '#9EA3AB', `W₀ (${c.metal})`, `${c.W0_eV} eV`)
+                    + (c.ejected ? bar(bx + 260, c.KE_eV, '#2B7BC9', 'electron ½mv²', `${num(c.KE_eV, 2)} eV`) : tx(bx + 300, base - 30, 'no electron:', { size: 15, anchor: 'middle', color: 'red' }) + tx(bx + 300, base - 12, 'hν < W₀', { size: 15, anchor: 'middle', color: 'red' })));
+                s += tx(270, 40, c.ejected ? 'one photon gives all its energy to one electron: hν = W₀ + ½mv²' : 'one photon has too little energy, and photons do not add up', { size: 16, anchor: 'middle' });
+                if (mode === 'why') {
+                    const rows = [['brighter light', 'more energy per electron, faster electrons', 'more electrons, same speed'], ['dim light', 'a delay while energy builds up', 'no delay at all'],
+                        ['red light on K', 'works if bright enough', 'never: ν < ν₀']];
+                    let t = tx(520, 90, 'classical waves predicted', { size: 14, weight: 700 }) + tx(520, 230, 'what is seen (photons)', { size: 14, weight: 700, color: 'green' });
+                    rows.forEach(([a, b, cc], i) => { t += tx(520, 112 + i * 34, `${a}: ${b}`, { size: 13 }) + tx(520, 252 + i * 34, `${a}: ${cc}`, { size: 13, color: 'green' }); });
+                    s += part(id, 'why', t);
+                    return figure(id, 960, H, s, label || 'Photoelectric effect: classical prediction and observation');
+                }
+                return figure(id, 520, H, s, label || 'Photoelectric effect: photon energy and work function');
+            }
+            let s = APP.defs(id);
+            const cx = 330, cy = 200;
+            s += part(id, 'chamber', `<rect x="${cx - 190}" y="${cy - 150}" width="380" height="270" rx="16" style="fill:url(#${id}-glass);stroke:var(--ink)" stroke-width="1.6"/>` + tx(cx + 170, cy + 140, 'Vacuum chamber', { size: 15, anchor: 'end' }));
+            s += part(id, 'metal', `<path d="M${cx - 150},${cy + 70} l200,0 l40,-30 l-200,0 Z" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/>` + tx(cx - 140, cy + 96, 'Metal surface', { size: 15 }));
+            s += part(id, 'detector', `<rect x="${cx + 70}" y="${cy - 120}" width="90" height="46" rx="6" style="fill:#5D6D7E;stroke:var(--ink)" stroke-width="1"/>` + `<text x="${cx + 115}" y="${cy - 92}" font-size="14" text-anchor="middle" style="fill:#fff">Detector</text>`);
+            // light rays (brightness = how many) coming in from upper left
+            const nr = Math.max(0, Math.round(c.intensity * 4));
+            let rays = '';
+            for (let i = 0; i < nr; i++) { const x0 = 40 + i * 18, y0 = 20 + i * 4, x1 = cx - 90 + i * 20, y1 = cy + 52; rays += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:${col}" stroke-width="3" opacity=".85"/>`; }
+            s += part(id, 'light', rays + tx(30, 16, `Light (${lam} nm)`, { size: 15 }));
+            // electrons flying from the surface to the detector, faster when K is larger
+            if (c.ejected) {
+                let e = '';
+                const t = p.at, n = Math.max(1, Math.round(c.intensity * 5)), spd = 0.25 + Math.min(1.5, Math.sqrt(c.KE_eV)) * 0.5;
+                for (let i = 0; i < n; i++) {
+                    const ph = t == null ? 0.25 + i * 0.13 : ((t * spd + i / n) % 1), x = cx - 70 + i * 22 + ph * (130 - i * 10), y = cy + 46 - ph * 190;
+                    e += `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="6" style="fill:#2B7BC9"/><text x="${num(x, 1)}" y="${num(y + 3, 1)}" font-size="9" text-anchor="middle" style="fill:#fff">−</text>`;
+                }
+                s += part(id, 'electrons', e + tx(cx - 20, cy - 10, 'Electrons', { size: 15 }));
+            } else s += tx(cx - 60, cy, 'no electrons (hν < W₀)', { size: 15, color: 'red' });
+            // circuit: ammeter and battery
+            s += part(id, 'ammeter', `<path d="M${cx + 160},${cy - 98} H${cx + 250} V${cy + 160} H${cx + 60} M${cx},${cy + 160} H${cx - 230} V${cy + 55} H${cx - 150}" style="fill:none;stroke:var(--ink)" stroke-width="1.4"/>` + APP.ammeter(cx + 250, cy + 40) + tx(cx + 274, cy + 46, 'Ammeter', { size: 14 }));
+            s += part(id, 'battery', APP.cells(cx + 4, cy + 160, 4) + tx(cx + 20, cy + 190, 'Battery', { size: 14, anchor: 'middle' }) + tx(cx - 10, cy + 150, '−', { size: 16 }) + tx(cx + 46, cy + 150, '+', { size: 16 }));
+            if (p.values !== false) s += tx(W - 10, H - 6, c.ejected ? `K = ${num(c.KE_eV, 2)} eV per electron; current ∝ brightness` : `below threshold (λ₀ = ${Math.round(c.threshold_nm)} nm for ${c.metal})`, { size: 14, anchor: 'end', color: c.ejected ? 'ink' : 'red' });
+            return figure(id, W, H, s, label || 'Equipment for studying the photoelectric effect');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };
