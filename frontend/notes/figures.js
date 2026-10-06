@@ -1032,6 +1032,266 @@
         }
     };
 
+    /* ---- concept_tree: a classification chart (boxes joined by elbow lines, as books draw them). To understand it:
+       tap a box for what puts a thing there (its test, from the chapter) and the chapter's examples; or a sorting quiz
+       where the student taps the box a substance belongs in and, when wrong, gets the question to ask at the branch
+       where the choice went astray. Presets carry the chapter's own tree, tests and examples. */
+    const TREE_PRESETS = {
+        // NCERT Chemistry 11, Ch 1, §1.2.2 and Fig 1.2; every test and example is from the text of §1.2
+        matter: {
+            root: {
+                id: 'matter', label: 'Matter', test: 'Anything which has mass and occupies space.',
+                question: 'Are all its particles the same in chemical nature?',
+                examples: ['book', 'pen', 'water', 'air', 'living beings'],
+                children: [
+                    { id: 'mixtures', label: 'Mixtures', test: 'Particles of two or more pure substances, present in any ratio, so the composition is variable. The components can be separated by physical methods (hand-picking, filtration, crystallisation, distillation).',
+                      question: 'Is its composition uniform throughout?', examples: ['sugar solution', 'air', 'tea'],
+                      children: [
+                          { id: 'homogeneous', label: 'Homogeneous Mixtures', test: 'The components mix completely: their particles are spread evenly, so the composition is the same throughout.', examples: ['sugar solution', 'air'] },
+                          { id: 'heterogeneous', label: 'Heterogeneous Mixtures', test: 'The composition is not uniform throughout, and sometimes the different components can be seen.', examples: ['salt and sugar', 'grains and pulses with stones'] }
+                      ] },
+                    { id: 'pure', label: 'Pure Substances', test: 'All the particles are the same in chemical nature, so the composition is fixed.',
+                      question: 'Are its particles made of only one type of atom?', examples: ['copper', 'silver', 'gold', 'water', 'glucose'],
+                      children: [
+                          { id: 'elements', label: 'Elements', test: 'Particles of only one type of atom: single atoms (sodium, copper) or molecules of two or more like atoms (H₂, N₂, O₂).', examples: ['sodium', 'copper', 'silver', 'hydrogen', 'oxygen'] },
+                          { id: 'compounds', label: 'Compounds', test: 'Atoms of different elements joined in a fixed, definite ratio. Only chemical methods can separate them, and the compound\'s properties differ from its elements\'.', examples: ['water', 'ammonia', 'carbon dioxide', 'sugar'] }
+                      ] }
+                ]
+            },
+            quiz: [
+                { name: 'sugar solution', answer: 'homogeneous', why: 'the sugar spreads evenly through the water: every drop is the same' },
+                { name: 'salt and sugar', answer: 'heterogeneous', why: 'two kinds of crystals lie side by side; the mix is not the same everywhere' },
+                { name: 'copper', answer: 'elements', why: 'its particles are copper atoms, one type of atom only' },
+                { name: 'water', answer: 'compounds', why: 'every molecule is H₂O: hydrogen and oxygen in a fixed 2 : 1 ratio, split only by chemical methods' },
+                { name: 'air', answer: 'homogeneous', why: 'its gases mix completely, so its composition is uniform throughout' },
+                { name: 'oxygen gas', answer: 'elements', why: 'O₂ molecules have two atoms, but both are oxygen: one type of atom' },
+                { name: 'glucose', answer: 'compounds', why: 'carbon, hydrogen and oxygen in a fixed ratio; physical methods cannot separate them' },
+                { name: 'grains and pulses with stones', answer: 'heterogeneous', why: 'the parts can be seen and picked out by hand' },
+                { name: 'carbon dioxide', answer: 'compounds', why: 'one carbon atom and two oxygen atoms in every molecule' },
+                { name: 'sodium', answer: 'elements', why: 'its particles are sodium atoms' },
+                { name: 'ammonia', answer: 'compounds', why: 'nitrogen and hydrogen combined in a fixed ratio (NH₃)' }
+            ]
+        }
+    };
+    function wrapWords(s, max) {
+        const out = [];
+        String(s || '').split('\n').forEach(par => {
+            let cur = '';
+            par.split(/\s+/).filter(Boolean).forEach(w => { if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+            out.push(cur);
+        });
+        return out;
+    }
+    // the tree with every node's place: leaves side by side (a wider gap between families), parents over their children
+    function treeOf(p) {
+        const pre = p.preset ? TREE_PRESETS[p.preset] : null;
+        const root = p.root || (pre && pre.root), quiz = p.items || (pre && pre.quiz) || [];
+        const nodes = [], byId = {};
+        const FS = 17, LH = 20;
+        const walk = (n, depth, parent) => {
+            const id = String(n.id || partKey(n.label));
+            const lines = String(n.label).includes('\n') ? String(n.label).split('\n') : wrapWords(n.label, 16);
+            const w = Math.max(84, Math.max(...lines.map(l => visibleText(l).length)) * FS * 0.54 + 26), h = lines.length * LH + 18;
+            const m = { n, id, depth, parent, lines, w, h, kids: [] };
+            nodes.push(m);
+            if (byId[id]) m.dup = true;
+            byId[id] = m;
+            (n.children || []).forEach(c => m.kids.push(walk(c, depth + 1, m)));
+            return m;
+        };
+        const top = walk(root, 0, null);
+        const leaves = nodes.filter(m => !m.kids.length);
+        let cursor = 0;
+        leaves.forEach((m, i) => {
+            const gap = i ? (leaves[i - 1].parent === m.parent ? 18 : 46) : 0;
+            m.x = cursor + gap + m.w / 2; cursor = m.x + m.w / 2;
+        });
+        const centre = m => { if (m.kids.length) { m.kids.forEach(centre); m.x = (m.kids[0].x + m.kids[m.kids.length - 1].x) / 2; } };
+        centre(top);
+        // a wide parent can overlap its neighbour on the same row: push everything to its right along
+        const depthMax = Math.max(...nodes.map(m => m.depth));
+        const subtree = m => [m, ...m.kids.flatMap(subtree)];
+        for (let pass = 0; pass < 20; pass++) {
+            let moved = false;
+            for (let d = 0; d <= depthMax; d++) {
+                const row = nodes.filter(m => m.depth === d).sort((a, b) => a.x - b.x);
+                row.slice(1).forEach((m, i) => {
+                    const need = row[i].x + row[i].w / 2 + 24 - (m.x - m.w / 2);
+                    if (need > 0.5) {
+                        const first = leaves.indexOf(subtree(m).filter(k => !k.kids.length)[0]);
+                        leaves.slice(first).forEach(k => { k.x += need; });
+                        centre(top);
+                        moved = true;
+                    }
+                });
+            }
+            if (!moved) break;
+        }
+        const minX = Math.min(...nodes.map(m => m.x - m.w / 2)), maxX = Math.max(...nodes.map(m => m.x + m.w / 2));
+        const rowH = Math.max(...nodes.map(m => m.h)) + 56, W = Math.max(560, maxX - minX + 40), off = (W - (maxX - minX)) / 2 - minX;
+        nodes.forEach(m => { m.x += off; m.y = 20 + m.depth * rowH; });
+        const pathTo = id => { const out = []; for (let m = byId[id]; m; m = m.parent) out.unshift(m); return out; };
+        return { top, nodes, byId, leaves, quiz, W, H: 20 + depthMax * rowH + Math.max(...nodes.map(m => m.h)) + 16, pathTo, FS, LH };
+    }
+    // the hint after a wrong tap: the question to ask where the right and the tapped boxes part ways
+    function treeHint(t, item, tapped) {
+        const a = t.pathTo(item.answer), b = t.pathTo(tapped), mine = t.byId[tapped];
+        if (a.includes(mine)) return `Yes, ${item.name} is in ${visibleText(mine.n.label).toLowerCase()}. Go one box further down: ${mine.n.question || 'which of these fits?'}`;
+        let i = 0;
+        while (i < a.length && i < b.length && a[i] === b[i]) i++;
+        const fork = a[i - 1];
+        return `Not ${visibleText(mine.n.label).toLowerCase()}: ${mine.n.test || ''} Ask at "${visibleText(fork.n.label)}": ${fork.n.question || 'which branch fits?'}`;
+    }
+    FAMILIES.concept_tree = {
+        title: 'Classification chart (concept tree): tap a box, or sort substances into it',
+        use_when: 'Any textbook classification chart drawn as boxes joined by lines: matter into mixtures and pure substances '
+            + '(NCERT Chem 11 Fig 1.2, preset "matter"), kinds of numbers, forces, tissues. To understand it: tap a box for '
+            + 'its test and the chapter\'s examples (explore), or a quiz where the student taps the box a substance belongs '
+            + 'in and gets the question to ask at the branch where they went wrong.',
+        subjects: ['Chemistry', 'Physics', 'Biology', 'Mathematics', 'Social Science'],
+        params: {
+            preset: { type: 'string', enum: Object.keys(TREE_PRESETS), desc: 'a chapter\'s own tree with its tests, examples and quiz' },
+            root: { type: 'object', desc: 'or your own tree: {id, label, test, question, examples: [...], children: [...]}; label may contain \\n' },
+            items: { type: 'array', desc: 'quiz items {name, answer: <node id>, why} (default: the preset\'s)' },
+            selected: { type: 'string', desc: 'explore: the box whose test and examples are shown (a tap)' },
+            quiz: { type: 'boolean', desc: 'the sorting quiz: tap the box where the substance belongs' },
+            quiz_at: { type: 'number', min: 0, desc: 'quiz: which item (0 = first)' },
+            picked: { type: 'string', desc: 'quiz: the right box, once found' },
+            wrong: { type: 'array', desc: 'quiz: wrong taps on this item' },
+            score: { type: 'number', min: 0, desc: 'quiz: items right at the first tap' },
+            tried: { type: 'number', min: 0, desc: 'quiz: items finished' }
+        },
+        parts: 'node-<id> for each box (with its line to the parent)',
+        example: { preset: 'matter' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.root != null && (typeof p.root !== 'object' || Array.isArray(p.root))) errs.push('root must be an object');
+            if (errs.length) return errs;
+            if (!p.root && !p.preset) return ['give a preset or a root'];
+            const bad = [];
+            const check = (n, d) => {
+                if (!n || typeof n !== 'object' || !n.label) return bad.push('every node needs a label');
+                if (d > 4) return bad.push('at most 5 levels');
+                if (n.children != null && !Array.isArray(n.children)) return bad.push(`${n.label}: children must be a list`);
+                (n.children || []).forEach(c => check(c, d + 1));
+            };
+            check(p.root || TREE_PRESETS[p.preset].root, 0);
+            if (bad.length) return bad;
+            const t = treeOf(p);
+            if (t.nodes.some(m => m.dup)) errs.push('node ids must be unique');
+            if (t.leaves.length > 9) errs.push('at most 9 boxes in the bottom row');
+            if (p.selected != null && !t.byId[p.selected]) errs.push(`selected: no box "${p.selected}"`);
+            t.quiz.forEach((q, i) => { if (!q || !q.name || !t.byId[q.answer]) errs.push(`items[${i}] needs a name and an answer that is a box id`); });
+            if (p.quiz && !t.quiz.length) errs.push('the quiz needs items');
+            if (p.quiz_at != null && (!Number.isInteger(p.quiz_at) || p.quiz_at >= t.quiz.length)) errs.push(`quiz_at must be a whole number below ${t.quiz.length}`);
+            if (p.picked != null && !t.byId[p.picked]) errs.push(`picked: no box "${p.picked}"`);
+            (p.wrong || []).forEach(w => { if (!t.byId[w]) errs.push(`wrong: no box "${w}"`); });
+            return errs;
+        },
+        act(p, action) {
+            const t = treeOf(p);
+            if (action === 'next' && p.quiz) return Object.assign({}, p, { quiz_at: ((p.quiz_at || 0) + 1) % t.quiz.length, picked: null, wrong: [] });
+            const m = /^node:(.+)$/.exec(action || '');
+            if (!m || !t.byId[m[1]]) return null;
+            if (!p.quiz) return Object.assign({}, p, { selected: p.selected === m[1] ? null : m[1] });
+            if (p.picked) return null;
+            const item = t.quiz[p.quiz_at || 0], wrong = p.wrong || [];
+            if (m[1] === item.answer) return Object.assign({}, p, { picked: m[1], score: (p.score || 0) + (wrong.length ? 0 : 1), tried: (p.tried || 0) + 1 });
+            return Object.assign({}, p, { wrong: wrong.includes(m[1]) ? wrong : wrong.concat([m[1]]) });
+        },
+        compute(p) {
+            const t = treeOf(p);
+            const out = { boxes: t.nodes.map(m => ({ id: m.id, label: visibleText(m.n.label).replace(/\n/g, ' '), level: m.depth, parent: m.parent ? m.parent.id : null })) };
+            if (p.selected) { const s = t.byId[p.selected]; Object.assign(out, { selected: s.id, path: t.pathTo(s.id).map(m => m.id), test: s.n.test || null, examples: s.n.examples || [] }); }
+            if (p.quiz) {
+                const item = t.quiz[p.quiz_at || 0], wrong = p.wrong || [];
+                Object.assign(out, { item: item.name, answer: item.answer, picked: p.picked || null, right: p.picked === item.answer,
+                    hint: !p.picked && wrong.length ? treeHint(t, item, wrong[wrong.length - 1]) : null, why: p.picked ? item.why : null,
+                    score: p.score || 0, tried: p.tried || 0, of: t.quiz.length });
+            }
+            return out;
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.quiz) return [['sort', c.item], ['score', `${c.score} right first time, of ${c.tried}`], ['now', c.right ? 'right: tap Next' : c.hint ? 'try again (hint below the chart)' : 'tap a box', c.right ? 'good' : c.hint ? 'bad' : undefined]];
+            if (c.selected) return [['box', c.path.map(id => visibleText(treeOf(p).byId[id].n.label).replace(/\n/g, ' ')).join(' → ')]];
+            return [['tap', 'a box to see what puts a thing there']];
+        },
+        render(p, id, label) {
+            const t = treeOf(p), FS = t.FS, LH = t.LH;
+            const item = p.quiz ? t.quiz[p.quiz_at || 0] : null, wrong = p.wrong || [];
+            const lit = new Set(p.selected ? t.pathTo(p.selected).map(m => m.id) : p.picked ? t.pathTo(p.picked).map(m => m.id) : []);
+            const GOOD = 'var(--green, #1E7B4E)', BAD = 'var(--red, #C0392B)', LIT = 'var(--amber, #A86A12)';
+            let s = `<defs><linearGradient id="${id}-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3F8"/><stop offset="0.55" stop-color="#FAD3E4"/><stop offset="1" stop-color="#F0B1CC"/></linearGradient>`
+                + `<linearGradient id="${id}-good" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1FBF5"/><stop offset="1" stop-color="#BFE6CF"/></linearGradient>`
+                + `<linearGradient id="${id}-bad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4F2"/><stop offset="1" stop-color="#F3C1BA"/></linearGradient></defs>`;
+            // elbow lines: down from the parent, along, down into each child
+            t.nodes.filter(m => m.kids.length).forEach(m => {
+                const yb = m.y + m.h, yc = m.kids[0].y, ym = (yb + yc) / 2, xs = m.kids.map(k => k.x);
+                s += `<g style="stroke:var(--ink, #22357A);fill:none" stroke-width="1.5"><path d="M${num(m.x, 1)},${num(yb, 1)} V${num(ym, 1)} M${num(Math.min(...xs), 1)},${num(ym, 1)} H${num(Math.max(...xs), 1)}"/></g>`;
+                m.kids.forEach(k => {
+                    const on = lit.has(k.id) && lit.has(m.id);
+                    s += `<g data-figpart="${esc(id)}:node-${esc(k.id)}"><path d="M${num(k.x, 1)},${num(ym, 1)} V${num(k.y, 1)}${on ? ` M${num(m.x, 1)},${num(ym, 1)} H${num(k.x, 1)}` : ''}" style="stroke:${on ? LIT : 'var(--ink, #22357A)'};fill:none" stroke-width="${on ? 3 : 1.5}"/></g>`;
+                });
+                if (lit.has(m.id) && m.kids.some(k => lit.has(k.id))) s += `<path d="M${num(m.x, 1)},${num(yb, 1)} V${num(ym, 1)}" style="stroke:${LIT};fill:none" stroke-width="3"/>`;
+            });
+            t.nodes.forEach(m => {
+                const x0 = m.x - m.w / 2, isLit = lit.has(m.id), isSel = p.selected === m.id;
+                const right = p.quiz && p.picked === m.id, isWrong = p.quiz && !p.picked && wrong.includes(m.id);
+                const fill = right ? `url(#${id}-good)` : isWrong ? `url(#${id}-bad)` : `url(#${id}-box)`;
+                const stroke = right ? GOOD : isWrong ? BAD : isSel ? LIT : '#7A2550';
+                const act = ` data-act="node:${esc(m.id)}" tabindex="0" role="button" aria-label="${esc(visibleText(m.n.label).replace(/\n/g, ' '))}" style="cursor:pointer"`;
+                s += `<g data-figpart="${esc(id)}:node-${esc(m.id)}"${act}>`
+                    + `<rect x="${num(x0 + 3, 1)}" y="${num(m.y + 4, 1)}" width="${num(m.w, 1)}" height="${m.h}" rx="3" style="fill:rgba(60,20,40,.16)"/>`
+                    + `<rect x="${num(x0, 1)}" y="${m.y}" width="${num(m.w, 1)}" height="${m.h}" rx="3" style="fill:${fill};stroke:${stroke}" stroke-width="${isSel || right || isWrong ? 3 : isLit ? 2.2 : 1.4}"/>`
+                    + `<text x="${num(m.x, 1)}" y="${num(m.y + 9 + FS * 0.92, 1)}" font-size="${FS}" font-weight="700" text-anchor="middle" style="fill:#2A1420">`
+                    + m.lines.map((l, i) => `<tspan x="${num(m.x, 1)}"${i ? ` dy="${LH}"` : ''}>${richText(l)}</tspan>`).join('') + '</text></g>';
+            });
+            // below the chart: the tapped box explained, or the quiz card
+            let y = t.H + 6, panel = '';
+            const W = t.W, put = (txt, o = {}) => {
+                wrapWords(txt, o.chars || Math.floor((W - 48) / ((o.size || 16) * 0.5))).forEach(ln => {
+                    panel += `<text x="${o.x || 24}" y="${num(y + (o.size || 16), 1)}" font-size="${o.size || 16}"${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || 'var(--ink, #22357A)'}">${richText(ln)}</text>`;
+                    y += (o.size || 16) * 1.3;
+                });
+                y += 4;
+            };
+            const chips = (list, col) => {
+                let x = 24, cy = y + 4;
+                list.forEach(e => {
+                    const w = visibleText(e).length * 15 * 0.5 + 22;
+                    if (x + w > W - 20) { x = 24; cy += 32; }
+                    panel += `<rect x="${num(x, 1)}" y="${num(cy, 1)}" width="${num(w, 1)}" height="25" rx="12.5" style="fill:#FFF7FB;stroke:${col}" stroke-width="1.3"/><text x="${num(x + w / 2, 1)}" y="${num(cy + 17.5, 1)}" font-size="15" text-anchor="middle" style="fill:var(--ink, #22357A)">${richText(e)}</text>`;
+                    x += w + 8;
+                });
+                y = cy + 36;
+            };
+            if (p.quiz) {
+                const c = this.compute(p);
+                panel += `<rect x="12" y="${num(y, 1)}" width="${num(W - 24, 1)}" height="__H__" rx="10" style="fill:var(--sticky, #FFF8DC);stroke:var(--pencil, #6B6F7A)" stroke-width="1"/>`;
+                const top = y; y += 8;
+                put(`Sort this (${(p.quiz_at || 0) + 1} of ${c.of}): ${item.name}`, { size: 19, weight: 700 });
+                if (c.right) put(`✓ ${visibleText(t.byId[c.answer].n.label).replace(/\n/g, ' ')}: ${item.why}.`, { color: GOOD, weight: 700 });
+                else if (c.hint) put(c.hint, { color: BAD });
+                else put('Tap the box where it belongs.', { color: 'var(--pencil, #6B6F7A)' });
+                put(`Right first time: ${c.score} of ${c.tried}`, { size: 14, color: 'var(--pencil, #6B6F7A)' });
+                if (c.right) {
+                    panel += `<g data-act="next" tabindex="0" role="button" aria-label="next substance" style="cursor:pointer"><rect x="${num(W - 130, 1)}" y="${num(y - 30, 1)}" width="100" height="30" rx="15" style="fill:${GOOD}"/><text x="${num(W - 80, 1)}" y="${num(y - 9, 1)}" font-size="16" font-weight="700" text-anchor="middle" style="fill:#fff">Next ▸</text></g>`;
+                }
+                y += 6;
+                panel = panel.replace('__H__', num(y - top, 1));
+                y += 8;
+            } else if (p.selected) {
+                const sel = t.byId[p.selected];
+                put(t.pathTo(sel.id).map(m => visibleText(m.n.label).replace(/\n/g, ' ')).join('  →  '), { size: 18, weight: 700, color: LIT });
+                if (sel.n.test) put(sel.n.test);
+                if (sel.n.question && sel.kids.length) put(`To go further down, ask: ${sel.n.question}`, { color: 'var(--pencil, #6B6F7A)' });
+                if ((sel.n.examples || []).length) { put('Examples in the chapter:', { size: 14, color: 'var(--pencil, #6B6F7A)' }); y -= 6; chips(sel.n.examples, '#7A2550'); }
+            }
+            return `<svg data-fig="${esc(id)}" class="fig-tree" viewBox="0 0 ${num(W, 0)} ${num(Math.max(t.H, y + 4), 0)}" role="img" aria-label="${esc(label)}" font-family="Kalam, Caveat, cursive">${s}${panel}</svg>`;
+        }
+    };
+
     /* the hand-tuned templates from the first notes, as zero-parameter tools */
     const TEMPLATE_INFO = {
         'fig-vt-slope': ['v–t curve with chord (average a) and tangent (instantaneous a)', 'chord, tangent'],
