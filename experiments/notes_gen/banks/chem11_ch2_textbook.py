@@ -119,18 +119,24 @@ EXPLORE = {
                   "Choose n and l. ψ can be positive or negative, but ψ², the probability density, never is. Where ψ crosses "
                   "zero, ψ² is zero too: a node. The 2s orbital has one, at 106 pm; an ns orbital has n − 1. The third plot, "
                   "4πr²ψ², shows how likely the electron is to be found at each distance from the nucleus."),
-    "Fig. 2.13": ({"orbital": "2s", "view": "dots", **ORB},
-                  "Turn and tilt the 2s cloud. Denser dots mean the electron is more likely to be there. The empty shell "
-                  "inside is the node, where ψ = 0. The 90% boundary surface reaches about 490 pm; a 100% surface cannot be "
-                  "drawn, because the density never quite falls to zero.", "orbital_3d"),
-    "Fig. 2.14": ({"orbital": "2pz", "colour": "phase", **ORB},
-                  "Turn and tilt 2p_z. Its two lobes have opposite signs of ψ (the two colours), and the xy plane between them "
-                  "is a node, where the electron is never found. 2p_x and 2p_y are the same shape, pointing along x and y; the "
-                  "three are at right angles because l = 1 allows three values of mₗ.", "orbital_3d"),
-    "Fig. 2.15": ({"orbital": "3dz2", "colour": "phase", **ORB},
-                  "Turn and tilt 3d_z². Every 3d orbital has two angular nodes; for the other four they are planes, but here "
-                  "they are two cones, 54.7° from the z axis. That is why d_z² looks different, even though all five 3d "
-                  "orbitals have the same energy.", "orbital_3d"),
+    "Fig. 2.13": ({"mode": "boundary", "n": 2, "enclose": 90},
+                  "Parts (a) and (b) of the book are one idea. Each dot is a place the electron was found; the boundary surface "
+                  "is simply the sphere that holds 90% of those dots, which is also 90% of the area under the 4πr²ψ² curve. "
+                  "Slide 'enclose' towards 100%: the sphere keeps growing and never closes, because ψ² never reaches zero, "
+                  "so 90% is drawn instead. Change n: ns has n − 1 nodes (empty shells, where the curve touches zero), and "
+                  "1s < 2s < 3s in size.", "orbital_lab"),
+    "Fig. 2.14": ({"mode": "p", "orbital": "pz", "theta": 30, **ORB},
+                  "A p orbital is two lobes with a nodal plane between them, through the nucleus, where ψ = 0 and the electron "
+                  "is never found. Move the probe: ψ ∝ cos θ, so it is + in one lobe, − in the other (same density, ψ² ∝ cos²θ) "
+                  "and zero at 90°. Tap 2pₓ, 2p_y, 2p_z: three values of mₗ give three orbitals of the same shape and energy at "
+                  "right angles. Tap 'all three': their densities add up to a sphere, which is why a full p subshell is round.",
+                  "orbital_lab"),
+    "Fig. 2.15": ({"mode": "d", "orbital": "dxy", **ORB},
+                  "Every d orbital (l = 2) has two angular nodes. Tap through the five: d_xy, d_yz and d_xz have their lobes "
+                  "between the axes and two nodal planes; d_x²−y² is the same shape turned 45°, with its lobes on the x and y "
+                  "axes; d_z² has its lobes on z and a ring of opposite sign, because its nodes are two cones at 54.7° instead "
+                  "of planes. The slice shows the four alternating + and − lobes. All five have the same energy in a free atom.",
+                  "orbital_lab"),
     "Fig. 2.16": ({"mode": "subshells", "split": 0.5},
                   "Slide the repulsion between electrons from 0 (hydrogen) to 1 (many electrons). In hydrogen the energy "
                   "depends only on n, so 2s = 2p and 3s = 3p = 3d. As repulsion grows the subshells of a shell split, s < p < d, "
@@ -158,7 +164,9 @@ EXPLORE = {
                   "pair, adds none. Only d¹⁰ has more (20). This exchange energy is why half-filled and full subshells are extra "
                   "stable."),
 }
-WIDE = {"Fig. 2.12"}   # its explore view puts ψ, ψ² and 4πr²ψ² side by side (1150 × 260): the card takes the full row
+# explore views that need the full row: 2.12 puts ψ, ψ² and 4πr²ψ² side by side (1150 × 260); 2.13–2.15 are the
+# orbital_lab pages (760 wide, text inside)
+WIDE = {"Fig. 2.12", "Fig. 2.13", "Fig. 2.14", "Fig. 2.15"}
 
 
 def build():

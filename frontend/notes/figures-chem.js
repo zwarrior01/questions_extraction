@@ -3014,6 +3014,369 @@
         }
     });
 
+    /* ================================================================ tool: orbital_lab (NCERT Figs 2.13–2.15, explained)
+       The book draws the shapes; this tool shows WHY they look like that, from the same hydrogen ψ:
+         boundary  (Fig 2.13) one s orbital three ways, linked by one "enclose" slider: the dot picture (3-D samples of
+                   ψ², a thin slice through the nucleus), the radial probability 4πr²ψ² with the area under it up to r
+                   shaded, and the boundary sphere of that radius cut open. At 90 % the circle on the dots is the book's
+                   boundary surface; towards 100 % the radius runs away (ψ² never reaches zero). n = 1–3 shows the
+                   n − 1 radial nodes (empty rings in the dots, zeros of the curve) and the growth 1s < 2s < 3s.
+         p         (Fig 2.14) a 2p orbital with its nodal plane drawn between the lobes (the far lobe, the plane, then
+                   the near lobe), a slice coloured by the sign of ψ with the 90 % outline and the node line, and a
+                   probe at an angle θ from the lobe axis: ψ ∝ cos θ, ψ² ∝ cos²θ. "all": the three densities add up to
+                   the same value in every direction (Unsöld), so a full p subshell is spherical.
+         d         (Fig 2.15) a 3d orbital with its two nodal planes (or, for d_z², the two cones at 54.7°), its slice
+                   in the plane of its lobes, and the two families: lobes between the axes (xy, yz, xz) or on them
+                   (x² − y², z²).
+       The s spheres here enclose the stated share of the probability (cumulative ∫₀ʳ R²r² dr); orbital_3d's surfaces
+       are surfaces of constant |ψ| holding 90 % (the same sphere for 1s). */
+    const LAB_PROB = {};
+    function sProb(n) {                                             // cumulative radial probability of ns, r in a0
+        if (LAB_PROB[n]) return LAB_PROB[n];
+        const top = 6 * n * n + 14, h = 0.004 * n, rs = [0], P = [0];
+        let acc = 0, prev = 0;
+        for (let r = h; r <= top; r += h) { const f = HY.R(n, 0, r) ** 2 * r * r; acc += (prev + f) / 2 * h; prev = f; rs.push(r); P.push(acc); }
+        return (LAB_PROB[n] = { rs, P, total: acc });
+    }
+    function sRadius(n, frac) {                                     // radius (a0) holding this share of the probability
+        const t = sProb(n), want = frac * t.total;
+        for (let i = 1; i < t.P.length; i++) if (t.P[i] >= want) { const k = (want - t.P[i - 1]) / (t.P[i] - t.P[i - 1]); return t.rs[i - 1] + k * (t.rs[i] - t.rs[i - 1]); }
+        return t.rs[t.rs.length - 1];
+    }
+    const LAB_RGB = { base: [252, 250, 244], plus: [214, 69, 69], minus: [52, 114, 201], sum: [46, 140, 96] };
+    const rgbHex = c => '#' + c.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+    const mixRGB = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    // an orbital name with its subscript: 2p + z, 3d + x²−y²
+    function orbText(x, y, name, o = {}) {
+        const m = /^(\d?[spdf])(.*)$/.exec(name), sub = (m[2] || '').replace('x2-y2', 'x²−y²').replace(/z2$/, 'z²');
+        const size = o.size || 16;
+        return `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${size}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.ink}">${esc(m[1])}${sub ? `<tspan dy="${num(size * 0.28, 1)}" font-size="${num(size * 0.72, 1)}">${esc(sub)}</tspan>` : ''}</text>`;
+    }
+    function labView(turn, tilt, S, cx, cy) {                     // the same projection as renderOrbital
+        const yaw = turn * Math.PI / 180, pitch = tilt * Math.PI / 180;
+        const rot = q => { const x1 = q[0] * Math.cos(yaw) - q[1] * Math.sin(yaw), y1 = q[0] * Math.sin(yaw) + q[1] * Math.cos(yaw);
+            return [x1, y1 * Math.cos(pitch) - q[2] * Math.sin(pitch), y1 * Math.sin(pitch) + q[2] * Math.cos(pitch)]; };   // [1] = depth (away)
+        return { rot, scr: q => { const r = rot(q); return [cx + r[0] * S, cy - r[2] * S, r[1]]; } };
+    }
+    // shaded triangles of a boundary surface, each {z, c (centre), svg}; colourOf(t) → [r, g, b]
+    function labMesh(M, V, colourOf) {
+        const L = (() => { const v = [-0.45, -0.7, 0.55], m = Math.hypot(...v); return v.map(x => x / m); })();
+        const out = [];
+        M.mesh.forEach(t => {
+            const P3 = t.p.map(V.scr), nr = V.rot(t.n);
+            if (nr[1] > 0.05) return;
+            const ndl = Math.max(0, nr[0] * L[0] + nr[1] * L[1] + nr[2] * L[2]), k = 0.5 + 0.62 * ndl, spec = Math.pow(ndl, 12) * 110;
+            const col = rgbHex(colourOf(t).map(c => Math.min(255, c * k + spec)));
+            out.push({ z: (P3[0][2] + P3[1][2] + P3[2][2]) / 3, c: t.c, svg: `<path d="M${P3.map(q => `${Math.round(q[0])} ${Math.round(q[1])}`).join('L')}" fill="${col}" stroke="${col}"/>` });
+        });
+        return out;
+    }
+    function labAxes(V, AX) {
+        const out = [];
+        [['x', [1, 0, 0]], ['y', [0, 1, 0]], ['z', [0, 0, 1]]].forEach(([nm, d]) => {
+            for (let k = -10; k < 10; k++) {
+                const a = d.map(v => v * AX * k / 10), b = d.map(v => v * AX * (k + 1) / 10), A = V.scr(a), B = V.scr(b);
+                out.push({ z: (A[2] + B[2]) / 2, c: a.map((v, i) => (v + b[i]) / 2), svg: line(A[0], A[1], B[0], B[1], C.ink, 1.2) });
+            }
+            const E = V.scr(d.map(v => v * AX * 1.06));
+            out.push({ z: -1e9, c: [0, 0, 0], svg: tx(E[0] + 4, E[1] + 4, nm, { size: 15, weight: 700 }) });
+        });
+        return out;
+    }
+    function labPlane(V, nrm, half, label) {                        // a see-through square through the nucleus
+        const n = (() => { const m = Math.hypot(...nrm); return nrm.map(v => v / m); })();
+        const u0 = Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+        let u = [u0[1] * n[2] - u0[2] * n[1], u0[2] * n[0] - u0[0] * n[2], u0[0] * n[1] - u0[1] * n[0]];
+        const um = Math.hypot(...u); u = u.map(v => v / um);
+        const v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+        const P = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => V.scr(u.map((x, i) => (a * x + b * v[i]) * half)));
+        const top = P.reduce((a, b) => (b[1] < a[1] ? b : a));
+        return `<path d="M${P.map(q => `${num(q[0], 1)} ${num(q[1], 1)}`).join('L')}Z" style="fill:rgba(120,128,148,0.2);stroke:${C.pencil}" stroke-width="1.3" stroke-dasharray="6 4"/>`
+            + (label ? tx(top[0] + 6, top[1] - 6, label, { size: 13, color: C.pencil }) : '');
+    }
+    // a slice through the nucleus coloured by ψ (or by a density), its |ψ| = boundary outline and node lines
+    function labSlice(x0, y0, size, L, f, o = {}) {
+        const N = 64, h = 2 * L / N, cell = size / N, vals = [];
+        let vmax = 0;
+        for (let i = 0; i <= N; i++) { vals.push([]); for (let j = 0; j <= N; j++) { const v = f(-L + i * h, L - j * h); vals[i].push(v); vmax = Math.max(vmax, Math.abs(v)); } }
+        let s = `<rect x="${x0}" y="${y0}" width="${size}" height="${size}" style="fill:${rgbHex(LAB_RGB.base)};stroke:${C.ink}" stroke-width="1.2"/>`;
+        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+            const v = (vals[i][j] + vals[i + 1][j] + vals[i][j + 1] + vals[i + 1][j + 1]) / 4, t = Math.pow(Math.abs(v) / vmax, 0.55);
+            if (t < 0.02) continue;
+            const col = rgbHex(mixRGB(LAB_RGB.base, o.density ? LAB_RGB.sum : v >= 0 ? LAB_RGB.plus : LAB_RGB.minus, t));
+            s += `<rect x="${num(x0 + i * cell, 2)}" y="${num(y0 + j * cell, 2)}" width="${num(cell + 0.4, 2)}" height="${num(cell + 0.4, 2)}" fill="${col}"/>`;
+        }
+        if (o.iso) {   // marching squares on |ψ| = the 90 % level: the boundary surface cut through the nucleus
+            const g = (i, j) => Math.abs(vals[i][j]) - o.iso, P = (i, j) => [x0 + i * cell, y0 + j * cell];
+            let d = '';
+            for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+                const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], v = c.map(([a, b]) => g(a, b)), pts = [];
+                for (let k = 0; k < 4; k++) { const a = k, b = (k + 1) % 4; if ((v[a] >= 0) !== (v[b] >= 0)) { const t = v[a] / (v[a] - v[b]), A = P(...c[a]), B = P(...c[b]); pts.push([A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]); } }
+                for (let k = 0; k + 1 < pts.length; k += 2) d += `M${num(pts[k][0], 1)} ${num(pts[k][1], 1)}L${num(pts[k + 1][0], 1)} ${num(pts[k + 1][1], 1)}`;
+            }
+            s += `<path d="${d}" style="fill:none;stroke:${C.ink}" stroke-width="1.6"/>`;
+        }
+        const cx = x0 + size / 2, cy = y0 + size / 2;
+        (o.nodes || []).forEach(([a, b]) => { const m = Math.hypot(a, b), k = size / 2 / m; s += line(cx - a * k, cy + b * k, cx + a * k, cy - b * k, C.ink, 1.6, '7 5'); });
+        s += line(x0, cy, x0 + size, cy, C.pencil, 0.8) + line(cx, y0, cx, y0 + size, C.pencil, 0.8) + circle(cx, cy, 3, C.ink);
+        if (o.axes) s += tx(x0 + size - 4, cy - 6, o.axes[0], { size: 14, weight: 700, anchor: 'end' }) + tx(cx + 6, y0 + 15, o.axes[1], { size: 14, weight: 700 });
+        return s;
+    }
+    function labChips(x, y, items, on) {                           // tap targets: [[action, name, text?], ...]
+        let s = '', xx = x;
+        items.forEach(([act, name, text]) => {
+            const w = text ? 12 + text.length * 7.6 : 26 + name.replace('x2-y2', 'xxy').length * 8, sel = on === act;
+            s += `<g data-act="${esc(act)}" tabindex="0" role="button" aria-pressed="${sel}" style="cursor:pointer"><rect x="${num(xx, 1)}" y="${y}" width="${num(w, 1)}" height="26" rx="13" style="fill:${sel ? 'var(--chem-chip-on, #2B59C3)' : C.paper};stroke:${C.ink}" stroke-width="1.2"/>`
+                + (text ? tx(xx + w / 2, y + 18, text, { size: 14, anchor: 'middle', weight: 700, color: sel ? '#fff' : C.ink }) : orbText(xx + w / 2, y + 17, name, { size: 15, anchor: 'middle', weight: 700, color: sel ? '#fff' : C.ink })) + '</g>';
+            xx += w + 8;
+        });
+        return s;
+    }
+    const P_INFO = { px: { axis: 'x', plane: 'yz', normal: [1, 0, 0], slice: 'xz' }, py: { axis: 'y', plane: 'xz', normal: [0, 1, 0], slice: 'yz' }, pz: { axis: 'z', plane: 'xy', normal: [0, 0, 1], slice: 'xz' } };
+    const CONE = Math.atan(Math.SQRT2);                              // 54.74°: where 3cos²θ = 1
+    const D_INFO = {
+        dxy: { family: 'between', lobes: 'between the x and y axes', nodes: 'the xz and yz planes', planes: [[0, 1, 0], [1, 0, 0]], slice: 'xy', lines: [[1, 0], [0, 1]] },
+        dyz: { family: 'between', lobes: 'between the y and z axes', nodes: 'the xy and xz planes', planes: [[0, 0, 1], [0, 1, 0]], slice: 'yz', lines: [[1, 0], [0, 1]] },
+        dxz: { family: 'between', lobes: 'between the x and z axes', nodes: 'the xy and yz planes', planes: [[0, 0, 1], [1, 0, 0]], slice: 'xz', lines: [[1, 0], [0, 1]] },
+        'dx2-y2': { family: 'on', lobes: 'along the x and y axes', nodes: 'the planes x = y and x = −y', planes: [[1, -1, 0], [1, 1, 0]], slice: 'xy', lines: [[1, 1], [1, -1]], note: 'the same shape as d_xy, turned 45°' },
+        dz2: { family: 'on', lobes: 'two big lobes along z (+) and a ring round its middle (−)', nodes: 'two cones, 54.7° from the z axis', cones: true, slice: 'xz', lines: [[Math.sin(CONE), Math.cos(CONE)], [-Math.sin(CONE), Math.cos(CONE)]], note: 'ψ ∝ 3z² − r²: + where z is large, − near the xy plane' }
+    };
+    const SLICE_AXES = { xy: [[1, 0, 0], [0, 1, 0]], xz: [[1, 0, 0], [0, 0, 1]], yz: [[0, 1, 0], [0, 0, 1]] };
+    function labBoundaryFacts(p) {
+        const n = p.n || 2, enc = p.enclose != null ? p.enclose : 90, pm = a => Math.round(a * A0 * 1000);
+        const t = sProb(n);
+        let rpk = 0, fpk = 0;
+        t.rs.forEach(r => { const f = HY.R(n, 0, r) ** 2 * r * r; if (f > fpk) { fpk = f; rpk = r; } });
+        return { orbital: `${n}s`, n, enclose: enc, r_a0: sRadius(n, enc / 100), r_pm: pm(sRadius(n, enc / 100)), r90_pm: pm(sRadius(n, 0.9)), r99_pm: pm(sRadius(n, 0.99)),
+            r999_pm: pm(sRadius(n, 0.999)), nodes_pm: HY.radialNodes(n, 0).map(pm), most_likely_pm: pm(rpk) };
+    }
+    function renderLabBoundary(p, id) {
+        const f = labBoundaryFacts(p), n = f.n, L = sRadius(n, 0.999) * 1.06, R0 = 150, S = R0 / L, nodes = HY.radialNodes(n, 0);
+        const T = sProb(n), rnd = prng(4242 + n);
+        let s = tx(20, 30, `From dots to a boundary surface: the ${n}s orbital`, { size: 24, weight: 700 })
+            + tx(20, 56, `one slider, three pictures: the sphere that holds ${f.enclose.toFixed(1)}% of the electron's probability`, { size: 16, color: C.pencil });
+        // (a) dots: 3-D positions sampled from ψ², those in a thin slab through the nucleus, dark inside the sphere
+        const A = { cx: 190, cy: 262 }, slab = 0.08 * L, rA = f.r_a0 * S;
+        let dots = '', got = 0, tries = 0;
+        const draw = (r) => { let lo = 0, hi = T.P.length - 1; const w = r * T.total; while (lo < hi) { const m = (lo + hi) >> 1; if (T.P[m] < w) lo = m + 1; else hi = m; } return T.rs[lo]; };
+        while (got < 2200 && tries < 90000) {
+            tries++;
+            const r = draw(rnd()), z = 2 * rnd() - 1, ph = 2 * Math.PI * rnd(), q = Math.sqrt(1 - z * z), y = r * q * Math.sin(ph);
+            if (Math.abs(y) > slab) continue;
+            const x = r * q * Math.cos(ph), zz = r * z;
+            if (Math.abs(x) > L || Math.abs(zz) > L) continue;
+            dots += `<circle cx="${num(A.cx + x * S, 1)}" cy="${num(A.cy - zz * S, 1)}" r="1.2" style="fill:${r <= f.r_a0 ? '#343A52' : '#C4C7D0'}"/>`;
+            got++;
+        }
+        s += `<g data-figpart="${id}:dots">${dots}</g>`;
+        nodes.forEach((r, k) => { s += circle(A.cx, A.cy, r * S, 'none', C.green, 1.6, ' stroke-dasharray="5 3"'); if (!k) s += line(A.cx + r * S * 0.71, A.cy + r * S * 0.71, A.cx + 120, A.cy + 128, C.green, 1) + tx(A.cx + 122, A.cy + 140, 'node: no dots', { size: 14, color: C.green }); });
+        s += circle(A.cx, A.cy, rA, 'none', C.val, 3) + tx(A.cx, 452, '(a) dots: where the electron was found', { size: 16, anchor: 'middle' })
+            + tx(A.cx, 96, `${f.enclose.toFixed(1)}% of the dots are inside the circle`, { size: 15, anchor: 'middle', color: C.val, weight: 700 });
+        // (b) radial probability, area shaded up to r
+        const B = { x0: 96, y0: 500, w: 620, h: 165 }, rX = r => B.x0 + r / L * B.w;
+        const pts = [];
+        let fmax = 0;
+        for (let i = 0; i <= 240; i++) { const r = L * i / 240, v = HY.R(n, 0, r) ** 2 * r * r; pts.push([r, v]); fmax = Math.max(fmax, v); }
+        const Yv = v => B.y0 + B.h - v / fmax * (B.h - 14);
+        const area = pts.filter(([r]) => r <= f.r_a0);
+        s += `<path d="M${num(rX(0), 1)} ${num(Yv(0), 1)}${area.map(([r, v]) => `L${num(rX(r), 1)} ${num(Yv(v), 1)}`).join('')}L${num(rX(f.r_a0), 1)} ${num(Yv(0), 1)}Z" style="fill:rgba(168,106,18,0.28)"/>`
+            + `<path d="M${pts.map(([r, v]) => `${num(rX(r), 1)} ${num(Yv(v), 1)}`).join('L')}" style="fill:none;stroke:var(--red, #D7263D)" stroke-width="2.6"/>`
+            + line(B.x0, B.y0 + B.h, B.x0 + B.w, B.y0 + B.h, C.ink, 1.4) + line(B.x0, B.y0, B.x0, B.y0 + B.h, C.ink, 1.4)
+            + line(rX(f.r_a0), B.y0, rX(f.r_a0), B.y0 + B.h, C.val, 2, '5 4');
+        const step = niceStep(L * A0 * 1000);
+        for (let r = 0; r <= L * A0 * 1000 + 1e-6; r += step) s += line(rX(r / 1000 / A0), B.y0 + B.h, rX(r / 1000 / A0), B.y0 + B.h + 5, C.ink, 1) + tx(rX(r / 1000 / A0), B.y0 + B.h + 21, String(Math.round(r)), { size: 14, anchor: 'middle' });
+        const rLab = rX(f.r_a0) > B.x0 + B.w - 150;
+        s += tx(B.x0 + B.w, B.y0 + B.h + 40, 'r (pm) →', { size: 15, anchor: 'end' })
+            + `<text transform="translate(${B.x0 - 16} ${B.y0 + B.h / 2}) rotate(-90)" font-size="14" text-anchor="middle" style="fill:${C.ink}">4πr²ψ²</text>`
+            + tx(rX(f.r_a0) + (rLab ? -6 : 6), B.y0 + 16, `r = ${f.r_pm} pm`, { size: 16, color: C.val, weight: 700, anchor: rLab ? 'end' : 'start' })
+            + tx(rX(f.r_a0) + (rLab ? -6 : 6), B.y0 + 36, `shaded area = ${f.enclose.toFixed(1)}% of the total`, { size: 15, color: C.val, anchor: rLab ? 'end' : 'start' });
+        nodes.forEach(r => { s += circle(rX(r), Yv(0), 4.5, C.paper, C.green, 2); });
+        if (nodes.length) s += tx(rX(nodes[0]) + 8, Yv(0) - 8, nodes.length > 1 ? 'nodes: curve touches 0' : 'node: curve touches 0', { size: 14, color: C.green });
+        s += tx(B.x0 - 6, B.y0 - 14, '(b) how likely the electron is at each distance r: the shaded area is the same share', { size: 16 });
+        // (c) the boundary sphere of that radius, a quarter cut away to show inside
+        const Cc = { cx: 570, cy: 262 }, rC = rA, gid = `${id}-sph`;
+        s += `<defs><radialGradient id="${gid}" cx="0.38" cy="0.34" r="0.75"><stop offset="0" stop-color="#E9EDF5"/><stop offset="0.65" stop-color="#9DA6BB"/><stop offset="1" stop-color="#5E6782"/></radialGradient></defs>`;
+        s += `<path d="M${Cc.cx} ${Cc.cy}L${Cc.cx} ${num(Cc.cy - rC, 1)}A${num(rC, 1)} ${num(rC, 1)} 0 1 0 ${num(Cc.cx + rC, 1)} ${Cc.cy}Z" fill="url(#${gid})" style="stroke:${C.ink}" stroke-width="1.2"/>`;
+        const bands = 36;
+        let psiMax = 0;
+        for (let k = 0; k < bands; k++) psiMax = Math.max(psiMax, HY.R(n, 0, (k + 0.5) / bands * f.r_a0) ** 2);
+        for (let k = 0; k < bands; k++) {
+            const r1 = k / bands * rC, r2 = (k + 1) / bands * rC, t = Math.pow(HY.R(n, 0, (k + 0.5) / bands * f.r_a0) ** 2 / psiMax, 0.22);
+            s += `<path d="M${num(Cc.cx, 1)} ${num(Cc.cy - r2, 1)}A${num(r2, 1)} ${num(r2, 1)} 0 0 1 ${num(Cc.cx + r2, 1)} ${Cc.cy}L${num(Cc.cx + r1, 1)} ${Cc.cy}A${num(r1, 1)} ${num(r1, 1)} 0 0 0 ${num(Cc.cx, 1)} ${num(Cc.cy - r1, 1)}Z" fill="${rgbHex(mixRGB([250, 247, 238], [58, 63, 82], t))}"/>`;
+        }
+        nodes.filter(r => r < f.r_a0).forEach((r, k) => {
+            s += `<path d="M${Cc.cx} ${num(Cc.cy - r * S, 1)}A${num(r * S, 1)} ${num(r * S, 1)} 0 0 1 ${num(Cc.cx + r * S, 1)} ${Cc.cy}" style="fill:none;stroke:${C.green}" stroke-width="2.4" stroke-dasharray="5 3"/>`;
+            if (!k) s += line(Cc.cx + r * S * 0.71, Cc.cy - r * S * 0.71, 700, Cc.cy - 140, C.green, 1) + tx(748, Cc.cy - 146, 'node: an empty shell inside', { size: 14, color: C.green, anchor: 'end' });
+        });
+        s += circle(Cc.cx, Cc.cy, rC, 'none', C.val, 3) + tx(Cc.cx, 452, '(c) the boundary surface, cut open', { size: 16, anchor: 'middle' });
+        s += tx(Cc.cx, 96, f.enclose >= 89.95 && f.enclose <= 90.05 ? 'at 90%: the book\'s boundary surface' : f.enclose > 99 ? 'towards 100% the sphere keeps growing' : `the sphere for ${f.enclose.toFixed(1)}%`, { size: 15, anchor: 'middle', color: C.val, weight: 700 });
+        // the three s orbitals' 90 % spheres to one scale
+        const r90 = [1, 2, 3].map(k => sRadius(k, 0.9)), k90 = 26 / r90[2];
+        s += tx(96, 728, '90% spheres to one scale:', { size: 15, color: C.pencil });
+        let xs = 290;
+        [1, 2, 3].forEach((k, i) => {
+            const r = r90[i] * k90, x = xs + r;
+            s += circle(x, 722, r, k === n ? 'rgba(168,106,18,0.25)' : 'none', k === n ? C.val : C.pencil, k === n ? 2 : 1.2) + tx(x + r + 5, 727, `${k}s`, { size: 15, weight: k === n ? 700 : 400 });
+            xs = x + r + 34;
+        });
+        s += tx(xs + 6, 728, f.nodes_pm.length ? `${f.nodes_pm.length} node${f.nodes_pm.length > 1 ? 's' : ''} (n − 1)` : 'no node (n − 1 = 0)', { size: 15, color: C.pencil });
+        return svgWrap(id, 760, 760, s, `${n}s orbital: dots, radial probability and the boundary sphere holding ${f.enclose}%`);
+    }
+    function renderLabP(p, id) {
+        const orb = p.orbital || 'pz', all = orb === 'all', info = P_INFO[all ? 'pz' : orb], turn = p.turn != null ? p.turn : -35, tilt = p.tilt != null ? p.tilt : 18;
+        const meshes = (all ? ['px', 'py', 'pz'] : [orb]).map(k => orbitalMesh(`2${k}`, 30));
+        const ext = meshes[0].extent_a0, S = 165 / (ext * 1.25), V = labView(turn, tilt, S, 190, 300);
+        let s = tx(20, 30, all ? 'All three 2p orbitals together' : 'Where is a 2p electron never found?', { size: 24, weight: 700 })
+            + tx(20, 56, all ? 'their densities add up to the same value in every direction' : 'on the nodal plane between the two lobes, where ψ changes sign', { size: 16, color: C.pencil });
+        s += tx(20, 90, 'tap:', { size: 15, color: C.pencil }) + labChips(58, 72, [['orb:px', '2px'], ['orb:py', '2py'], ['orb:pz', '2pz'], ['orb:all', null, 'all three']], `orb:${orb}`);
+        // (a) 3-D: far lobe, the nodal plane, near lobe (the plane really lies between them)
+        const COLS = { px: [230, 150, 40], py: [46, 150, 100], pz: [126, 87, 194] };
+        let items = [], axes = labAxes(V, ext * 1.15);
+        if (all) {
+            meshes.forEach((M, i) => { items.push(...labMesh(M, V, () => COLS[['px', 'py', 'pz'][i]])); });
+            items.push(...axes);
+            items.sort((a, b) => b.z - a.z);
+            s += `<g stroke-width="0.9" stroke-linejoin="round">${items.map(i => i.svg).join('')}</g>`;
+        } else {
+            const n = info.normal, farSide = V.rot(n)[1] > 0 ? 1 : -1;   // the +normal side is away from the viewer when its depth is positive
+            items = labMesh(meshes[0], V, t => (t.sign > 0 ? LAB_RGB.plus : LAB_RGB.minus)).concat(axes);
+            const side = it => Math.sign(it.c[0] * n[0] + it.c[1] * n[1] + it.c[2] * n[2]) || farSide;
+            const far = items.filter(it => side(it) === farSide).sort((a, b) => b.z - a.z), near = items.filter(it => side(it) !== farSide).sort((a, b) => b.z - a.z);
+            s += `<g stroke-width="0.9" stroke-linejoin="round">${far.map(i => i.svg).join('')}</g>` + labPlane(V, n, ext * 0.95, '') + tx(24, 128, `grey sheet: the nodal plane (${info.plane}), ψ = 0`, { size: 15, color: C.pencil })
+                + `<g stroke-width="0.9" stroke-linejoin="round">${near.map(i => i.svg).join('')}</g>`;
+            s += tx(24, 478, '+', { size: 20, weight: 700, color: rgbHex(LAB_RGB.plus) }) + tx(40, 478, 'ψ > 0', { size: 15 }) + tx(100, 478, '−', { size: 20, weight: 700, color: rgbHex(LAB_RGB.minus) }) + tx(116, 478, 'ψ < 0: same density, opposite sign', { size: 15 });
+        }
+        s += tx(190, 506, '(a) the 90% boundary surface', { size: 16, anchor: 'middle' });
+        // (b) the slice through the nucleus, with the probe
+        const B = { x0: 400, y0: 132, size: 340 }, L = ext * 1.25, [U, W] = SLICE_AXES[info.slice];
+        const at = (a, b) => [a * U[0] + b * W[0], a * U[1] + b * W[1], a * U[2] + b * W[2]];
+        if (all) s += labSlice(B.x0, B.y0, B.size, L, (a, b) => meshes.reduce((acc, M) => acc + HY.psi(M.o, ...at(a, b)) ** 2, 0), { density: true, axes: info.slice.split('') });
+        else s += labSlice(B.x0, B.y0, B.size, L, (a, b) => HY.psi(meshes[0].o, ...at(a, b)), { iso: meshes[0].iso, nodes: [info.slice.indexOf(info.axis) === 0 ? [0, 1] : [1, 0]], axes: info.slice.split('') });
+        const th = (p.theta != null ? p.theta : 30) * Math.PI / 180, axU = info.slice.indexOf(info.axis) === 0;
+        const rp = 4, cx = B.x0 + B.size / 2, cy = B.y0 + B.size / 2, k = B.size / 2 / L;
+        const da = axU ? [Math.cos(th), Math.sin(th)] : [Math.sin(th), Math.cos(th)];
+        const px = cx + da[0] * rp * k, py = cy - da[1] * rp * k;
+        if (!all) {
+            const a0 = axU ? 0 : -Math.PI / 2, a1 = axU ? -th : -Math.PI / 2 + th;
+            s += line(cx, cy, px, py, C.ink, 1.6) + `<path d="M${num(cx + 26 * Math.cos(a0), 1)} ${num(cy + 26 * Math.sin(a0), 1)}A26 26 0 0 ${a1 > a0 ? 1 : 0} ${num(cx + 26 * Math.cos(a1), 1)} ${num(cy + 26 * Math.sin(a1), 1)}" style="fill:none;stroke:${C.ink}" stroke-width="1.2"/>`
+                + circle(px, py, 6, C.val, C.ink, 1.5) + tx(cx + 30 * Math.cos((a0 + a1) / 2) + 2, cy + 30 * Math.sin((a0 + a1) / 2) + 4, 'θ', { size: 14, weight: 700 });
+        }
+        s += tx(B.x0 + B.size / 2, B.y0 - 10, all ? 'density px² + py² + pz² (xz plane)' : `slice through the nucleus (${info.slice} plane)`, { size: 15, anchor: 'middle' })
+            + tx(B.x0 + B.size / 2, 506, all ? '(b) the sum: one round cloud' : '(b) colour = sign of ψ; dashed = node', { size: 16, anchor: 'middle' });
+        // (c) what it means: the m_l fact on the left, the probe (or the sum) on the right
+        const cosT = Math.cos(th);
+        s += line(20, 528, 740, 528, C.soft, 1.2);
+        ['Three values of mₗ (−1, 0, +1)', 'give three 2p orbitals: the same', 'shape and energy, along x, y, z.', all ? '' : `This one: lobes along ${info.axis},`, all ? '' : `node in the ${info.plane} plane.`]
+            .forEach((t, i) => { s += tx(24, 556 + i * 24, t, { size: 16, weight: i ? 400 : 700 }); });
+        const right = all ? ['Add the three densities:', 'px² + py² + pz² ∝ R(r)²', 'the same in every direction.', 'So a full 2p⁶ (or half-full 2p³)', 'subshell is spherical.']
+            : [`Probe at θ = ${Math.round(th * 180 / Math.PI)}° from the ${info.axis} axis:`, `ψ ∝ cos θ = ${minus(cosT.toFixed(2))}`, `density ψ² ∝ cos²θ = ${(cosT * cosT).toFixed(2)}`,
+                Math.abs(cosT) < 0.02 ? 'on the nodal plane: never found here' : cosT > 0 ? 'in the + lobe' : 'in the − lobe: same density as +'];
+        right.forEach((t, i) => { s += tx(400, 556 + i * 24, t, { size: 16, weight: i ? (i === 3 ? 700 : 400) : 700, color: i && !all ? C.val : C.ink }); });
+        if (!all) {   // a bar for the density at the probe
+            const bw = 300;
+            s += `<rect x="400" y="${556 + 4 * 24 - 8}" width="${bw}" height="14" rx="7" style="fill:${C.soft};stroke:${C.ink}" stroke-width="0.8"/><rect x="400" y="${556 + 4 * 24 - 8}" width="${num(Math.max(0.01, bw * cosT * cosT), 1)}" height="14" rx="7" style="fill:${C.val}"/>`
+                + tx(400, 556 + 5 * 24 + 4, 'density at the probe (1 = on the axis)', { size: 14, color: C.pencil });
+        }
+        return svgWrap(id, 760, 690, s, all ? 'the three 2p orbitals together' : `2${orb} orbital with its nodal plane`);
+    }
+    function renderLabD(p, id) {
+        const orb = p.orbital || 'dxy', info = D_INFO[orb], turn = p.turn != null ? p.turn : -35, tilt = p.tilt != null ? p.tilt : 18;
+        const M = orbitalMesh(`3${orb}`, 30), ext = M.extent_a0, S = 165 / (ext * 1.25), V = labView(turn, tilt, S, 190, 300);
+        let s = tx(20, 30, 'The five 3d orbitals: two angular nodes each', { size: 24, weight: 700 })
+            + tx(20, 56, 'l = 2, so mₗ = −2 … +2: five orbitals, the same energy in a free atom', { size: 16, color: C.pencil });
+        s += tx(20, 90, 'tap:', { size: 15, color: C.pencil }) + labChips(58, 72, ['dxy', 'dyz', 'dxz', 'dx2-y2', 'dz2'].map(k => [`orb:${k}`, `3${k}`]), `orb:${orb}`);
+        const items = labMesh(M, V, t => (t.sign > 0 ? LAB_RGB.plus : LAB_RGB.minus)).concat(labAxes(V, ext * 1.15)).sort((a, b) => b.z - a.z);
+        s += `<g stroke-width="0.9" stroke-linejoin="round">${items.map(i => i.svg).join('')}</g>`;
+        if (info.cones) {   // the two nodal cones, as dashed rims and edges
+            [1, -1].forEach(sg => {
+                const h = ext * 0.7 * sg, rr = Math.abs(h) * Math.tan(CONE), ring = [];
+                for (let k = 0; k <= 48; k++) { const a = k / 48 * 2 * Math.PI; ring.push(V.scr([rr * Math.cos(a), rr * Math.sin(a), h])); }
+                s += `<path d="M${ring.map(q => `${num(q[0], 1)} ${num(q[1], 1)}`).join('L')}" style="fill:rgba(120,128,148,0.14);stroke:${C.pencil}" stroke-width="1.3" stroke-dasharray="6 4"/>`;
+                const O = V.scr([0, 0, 0]);
+                [0, Math.PI].forEach(a => { const E = V.scr([rr * Math.cos(a + turn * Math.PI / 180), rr * Math.sin(a + turn * Math.PI / 180), h]); s += line(O[0], O[1], E[0], E[1], C.pencil, 1.2, '6 4'); });
+            });
+            s += tx(24, 478, 'dashed: the two nodal cones, 54.7° from z', { size: 15, color: C.pencil });
+        } else { info.planes.forEach(n => { s += labPlane(V, n, ext * 0.95, ''); }); s += tx(24, 478, 'grey sheets: the two nodal planes, ψ = 0', { size: 15, color: C.pencil }); }
+        s += tx(190, 506, '(a) the 90% surface and its two nodes', { size: 16, anchor: 'middle' });
+        // (b) slice in the plane of the lobes
+        const B = { x0: 400, y0: 132, size: 340 }, L = ext * 1.25, [U, W] = SLICE_AXES[info.slice];
+        s += labSlice(B.x0, B.y0, B.size, L, (a, b) => HY.psi(M.o, a * U[0] + b * W[0], a * U[1] + b * W[1], a * U[2] + b * W[2]), { iso: M.iso, nodes: info.lines, axes: info.slice.split('') });
+        s += tx(B.x0 + B.size / 2, B.y0 - 10, `slice through the nucleus (${info.slice} plane)`, { size: 15, anchor: 'middle' })
+            + tx(B.x0 + B.size / 2, 506, '(b) colour = sign of ψ; dashed = nodes', { size: 16, anchor: 'middle' });
+        // (c) the two families, and this orbital
+        s += line(20, 528, 740, 528, C.soft, 1.2);
+        const box = (x, title, keys, on) => {
+            let t = `<rect x="${x}" y="542" width="232" height="72" rx="10" style="fill:${on ? 'rgba(168,106,18,0.12)' : C.paper};stroke:${on ? C.val : C.ink}" stroke-width="${on ? 2.2 : 1}"/>` + tx(x + 12, 564, title, { size: 15, weight: 700 });
+            keys.forEach((k, i) => { t += orbText(x + 16 + i * 70, 598, `3${k}`, { size: 18, weight: k === orb ? 700 : 400, color: k === orb ? C.val : C.ink }); });
+            return t;
+        };
+        s += box(20, 'lobes BETWEEN the axes', ['dxy', 'dyz', 'dxz'], info.family === 'between') + box(266, 'lobes ON the axes', ['dx2-y2', 'dz2'], info.family === 'on');
+        const wrap = (t, w) => { const out = []; let cur = ''; t.split(' ').forEach(word => { if ((cur + ' ' + word).trim().length > w) { out.push(cur); cur = word; } else cur = (cur + ' ' + word).trim(); }); if (cur) out.push(cur); return out; };
+        const lines = [...wrap(`Lobes: ${info.lobes}.`, 24), ...wrap(`Nodes: ${info.nodes}.`, 24), ...(info.note ? wrap(`${info.note[0].toUpperCase()}${info.note.slice(1)}.`, 24) : [])];
+        lines.forEach((t, i) => { s += tx(514, 556 + i * 21, t, { size: 15, color: C.val }); });
+        return svgWrap(id, 760, Math.max(640, 570 + lines.length * 21), s, `3${orb} orbital with its nodes`);
+    }
+    F.register('orbital_lab', {
+        title: 'Orbital lab: why s, p and d orbitals look as they do (dots → boundary surface, nodal planes, the d families)',
+        use_when: 'Explaining NCERT Figs 2.13–2.15 instead of only showing them. "boundary": one s orbital as dots, radial '
+            + 'probability and boundary sphere, linked by an "enclose %" slider (90 % = the book\'s surface; 100 % has no finite '
+            + 'radius); n = 1–3 for the nodes and sizes. "p": a 2p orbital with its nodal plane between the lobes, a slice coloured '
+            + 'by the sign of ψ and a probe at angle θ (ψ ∝ cos θ); "all" adds the three into a sphere. "d": a 3d orbital with its '
+            + 'two nodal planes (cones for d_z²), its slice and the two families (lobes between / on the axes). Taps choose the orbital.',
+        subjects: ['Chemistry'],
+        params: {
+            mode: { type: 'string', required: true, enum: ['boundary', 'p', 'd'], desc: '"boundary" (Fig 2.13), "p" (Fig 2.14), "d" (Fig 2.15)' },
+            n: { type: 'number', min: 1, max: 3, desc: 'boundary: the s orbital, 1s–3s (a slider; default 2)' },
+            enclose: { type: 'number', min: 50, max: 99.9, desc: 'boundary: share of the probability inside the sphere, % (a slider; default 90)' },
+            orbital: { type: 'string', enum: ['px', 'py', 'pz', 'all', 'dxy', 'dyz', 'dxz', 'dx2-y2', 'dz2'], desc: 'p: px, py, pz or "all"; d: dxy, dyz, dxz, dx2-y2, dz2 (a tap)' },
+            theta: { type: 'number', min: 0, max: 180, desc: 'p: the probe angle from the lobe axis, degrees (a slider)' },
+            turn: { type: 'number', min: -180, max: 180, desc: 'p, d: turn about z, degrees (a slider)' },
+            tilt: { type: 'number', min: -80, max: 80, desc: 'p, d: tilt towards the viewer, degrees (a slider)' }
+        },
+        parts: 'dots (boundary)',
+        example: { mode: 'boundary', n: 2, enclose: 90 },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if (p.n != null && !Number.isInteger(p.n)) e.push('n is a whole number');
+            if (p.mode === 'p' && p.orbital && !P_INFO[p.orbital] && p.orbital !== 'all') e.push('p mode: orbital is px, py, pz or all');
+            if (p.mode === 'd' && p.orbital && !D_INFO[p.orbital]) e.push('d mode: orbital is dxy, dyz, dxz, dx2-y2 or dz2');
+            return e;
+        },
+        controls: p => (p.mode === 'boundary' ? [{ param: 'enclose', label: 'enclose', min: 50, max: 99.9, step: 0.1, unit: '%' }, { param: 'n', label: 'n (1s, 2s, 3s)', min: 1, max: 3, step: 1 }]
+            : [...(p.mode === 'p' ? [{ param: 'theta', label: 'probe angle θ', min: 0, max: 180, step: 5, unit: '°' }] : []),
+                { param: 'turn', label: 'turn', min: -180, max: 180, step: 5, unit: '°' }, { param: 'tilt', label: 'tilt', min: -80, max: 80, step: 5, unit: '°' }]),
+        act(p, action) {
+            const m = /^orb:(.+)$/.exec(action || '');
+            if (!m) return null;
+            if (p.mode === 'p' && (P_INFO[m[1]] || m[1] === 'all')) return Object.assign({}, p, { orbital: m[1] });
+            if (p.mode === 'd' && D_INFO[m[1]]) return Object.assign({}, p, { orbital: m[1] });
+            return null;
+        },
+        compute(p) {
+            if (p.mode === 'boundary') return labBoundaryFacts(p);
+            if (p.mode === 'p') {
+                const orb = p.orbital || 'pz', th = p.theta != null ? p.theta : 30, c = Math.cos(th * Math.PI / 180);
+                if (orb === 'all') return { orbital: 'all', sum: 'px² + py² + pz² is the same in every direction (spherical)' };
+                return { orbital: `2${orb}`, nodal_plane: P_INFO[orb].plane, theta: th, psi_rel: Math.round(c * 1000) / 1000, density_rel: Math.round(c * c * 1000) / 1000 };
+            }
+            const orb = p.orbital || 'dxy', i = D_INFO[orb];
+            return { orbital: `3${orb}`, family: i.family === 'on' ? 'lobes on the axes' : 'lobes between the axes', lobes: i.lobes, nodes: i.nodes, angular_nodes: 2 };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.mode === 'boundary') return [['sphere', `holds ${c.enclose.toFixed(1)}% of ${c.orbital}: r = ${c.r_pm} pm`], ['90% (the book)', `${c.r90_pm} pm`], ['99% / 99.9%', `${c.r99_pm} pm / ${c.r999_pm} pm`],
+                ['100%', 'no finite radius: ψ² never reaches zero'], ['radial nodes', c.nodes_pm.length ? `${c.nodes_pm.length} (n − 1) at ${c.nodes_pm.join(', ')} pm` : 'none (n − 1 = 0)'], ['most likely distance', `${c.most_likely_pm} pm`]];
+            if (p.mode === 'p') return c.orbital === 'all' ? [['three 2p together', c.sum], ['so', 'a full 2p⁶ or half-full 2p³ subshell is spherical']]
+                : [['nodal plane', `${c.nodal_plane}: ψ = 0, never found there`], ['probe', `θ = ${c.theta}°: ψ ∝ cos θ = ${minus(c.psi_rel.toFixed(2))}`], ['density', `ψ² ∝ cos²θ = ${c.density_rel.toFixed(2)} of the value on the axis`], ['energy', 'the same for all three 2p (degenerate)']];
+            return [['family', c.family], ['lobes', c.lobes], ['angular nodes', `2 (= l): ${c.nodes}`], ['energy', 'all five 3d the same in a free atom']];
+        },
+        render(p, id) {
+            if (p.mode === 'boundary') return renderLabBoundary(p, id);
+            if (p.mode === 'p') return renderLabP(p, id);
+            return renderLabD(p, id);
+        }
+    });
+
     /* ================================================================ tool: particles (NCERT Chem 11 Fig 1.1)
        Solid, liquid and gas as particles. The book view is the book's three containers. The understanding view is ONE
        substance in one closed jar with a temperature slider, so the same particles are seen to vibrate, then slide past
