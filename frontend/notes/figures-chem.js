@@ -3251,6 +3251,250 @@
         }
     });
 
+    /* ================================================================ tool: molecule (NCERT Chem 11 Figs 1.3, 1.4)
+       Space-filling atoms and molecules. Every ball's size is the element's van der Waals radius (data/elements.json:
+       how close another atom can come), its colour the element's CPK colour, and in a molecule the centres sit at the
+       measured bond lengths and angles (gas phase; CRC Handbook / NIST CCCBDB), so the balls overlap by exactly as much
+       as real bonded atoms do. Water is bent at 104.5° and carbon dioxide straight (180°) because that is where the
+       measured atoms are, not because the drawing says so. A 3-D molecule (NH₃, CH₄) turns with a slider. */
+    const MOLS = {
+        H2: { name: 'hydrogen', bonds: [['H', 'H', 74.14]], shape: 'diatomic' },
+        O2: { name: 'oxygen', bonds: [['O', 'O', 120.75]], shape: 'diatomic' },
+        N2: { name: 'nitrogen', bonds: [['N', 'N', 109.77]], shape: 'diatomic' },
+        Cl2: { name: 'chlorine', bonds: [['Cl', 'Cl', 198.8]], shape: 'diatomic' },
+        HCl: { name: 'hydrogen chloride', bonds: [['Cl', 'H', 127.46]], shape: 'diatomic' },
+        H2O: { name: 'water', centre: 'O', arm: ['H', 95.84], n: 2, angle: 104.45, shape: 'bent' },
+        CO2: { name: 'carbon dioxide', centre: 'C', arm: ['O', 116.0], n: 2, angle: 180, shape: 'linear' },
+        NH3: { name: 'ammonia', centre: 'N', arm: ['H', 101.2], n: 3, angle: 106.7, shape: 'pyramidal' },
+        CH4: { name: 'methane', centre: 'C', arm: ['H', 108.7], n: 4, angle: 109.47, shape: 'tetrahedral' }
+    };
+    // atoms of a molecule with 3-D centres in pm (x right, y up, z towards the viewer); the central atom first
+    function moleculeAtoms(key) {
+        const m = MOLS[key];
+        if (!m) throw new Error(`no molecule "${key}" (known: ${Object.keys(MOLS).join(', ')})`);
+        if (m.bonds) { const [a, b, d] = m.bonds[0]; return [{ el: a, p: [-d / 2, 0, 0] }, { el: b, p: [d / 2, 0, 0] }]; }
+        const [el, d] = m.arm, th = m.angle * Math.PI / 180, out = [{ el: m.centre, p: [0, 0, 0] }];
+        if (m.n === 2) [-1, 1].forEach(sg => out.push({ el, p: [sg * d * Math.sin(th / 2), -d * Math.cos(th / 2), 0] }));
+        if (m.n === 3) {                                  // cos θ = cos²α − ½ sin²α for three arms at 120° round the axis
+            const ca = Math.sqrt((Math.cos(th) + 0.5) / 1.5), sa = Math.sqrt(1 - ca * ca);
+            [0, 1, 2].forEach(k => { const f = 2 * Math.PI * k / 3 + Math.PI / 2; out.push({ el, p: [d * sa * Math.cos(f), -d * ca, d * sa * Math.sin(f)] }); });
+        }
+        if (m.n === 4) [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].forEach(v => out.push({ el, p: v.map(c => c * d / Math.sqrt(3)) }));
+        return out;
+    }
+    const vdw = sym => { const e = BY[sym], r = e && V(e, 'vdw_radius'); if (!r) throw new Error(`no van der Waals radius for ${sym}`); return r; };
+    function moleculeFacts(key) {
+        need();
+        const m = MOLS[key], atoms = moleculeAtoms(key);
+        const count = {};
+        atoms.forEach(a => { count[a.el] = (count[a.el] || 0) + 1; });
+        const order = key.match(/[A-Z][a-z]?/g);           // as the formula is written: H₂O, CO₂, NH₃
+        const mass = order.map(s => count[s] * V(BY[s], 'atomic_mass')), M = mass.reduce((a, b) => a + b, 0);
+        const d = (i, j) => Math.hypot(...[0, 1, 2].map(k => atoms[i].p[k] - atoms[j].p[k]));
+        const angleAt = (c, i, j) => { const u = [0, 1, 2].map(k => atoms[i].p[k] - atoms[c].p[k]), v = [0, 1, 2].map(k => atoms[j].p[k] - atoms[c].p[k]); return Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(...u) * Math.hypot(...v))))) * 180 / Math.PI; };
+        const formula = order.map(s => s + (count[s] > 1 ? subs(count[s]) : '')).join('');
+        const small = Math.min(...mass);
+        return {
+            key, name: m.name, formula, shape: m.shape, atoms: atoms.length, count, M: Math.round(M * 1000) / 1000,
+            atom_ratio: order.map(s => `${count[s]} ${s}`).join(' : '),
+            mass_ratio: order.map((s, i) => `${s} ${num(mass[i], 3)}`).join(' : '), mass_ratio_simple: order.map((s, i) => num(mass[i] / small, 2)).join(' : '),
+            bond_pm: atoms.length > 1 ? Math.round((m.bonds ? m.bonds[0][2] : m.arm[1]) * 100) / 100 : null,
+            bond_angle: m.n ? Math.round(angleAt(0, 1, 2) * 100) / 100 : null,
+            radii_pm: Object.fromEntries(order.map(s => [s, vdw(s)])), elements: order
+        };
+    }
+    // the screen picture of a set of atoms: rotate (turn about the vertical axis, then a tilt), project, far ones first
+    function placeAtoms(atoms, k, cx, cy, turn = 0, tilt = 0) {
+        const a = turn * Math.PI / 180, b = tilt * Math.PI / 180;
+        return atoms.map((at, i) => {
+            const [x, y, z] = at.p, x1 = x * Math.cos(a) + z * Math.sin(a), z1 = -x * Math.sin(a) + z * Math.cos(a);
+            const y2 = y * Math.cos(b) - z1 * Math.sin(b), z2 = y * Math.sin(b) * -1 + z1 * Math.cos(b);
+            return { el: at.el, x: cx + x1 * k, y: cy - y2 * k, z: z2 + (i === 0 ? 1e-6 : 0), r: vdw(at.el) * k };
+        }).sort((u, v) => u.z - v.z);
+    }
+    function ballGrads(id, els) {
+        const P = F.paint;
+        return [...new Set(els)].map(s => P.ballDef(`${id}-el-${s}`, V(BY[s], 'cpk_colour') || '#909090')).join('');
+    }
+    /* Overlapping spheres: what shows of each is the part on its own side of the plane where the two spheres' surfaces
+       meet (the radical plane, at x = (d² + rA² − rB²) / 2d from A's centre). For centres at about the same depth that
+       plane is seen edge-on, so each ball is clipped to its side of a straight line: exact for flat molecules seen face
+       on. Balls at clearly different depths are simply drawn far ones first. */
+    function drawBalls(id, placed, o = {}) {
+        const P = F.paint, tag = `${id}-c${placed.length ? `${Math.round(placed[0].x)}-${Math.round(placed[0].y)}` : ''}`;
+        let defs = '';
+        const out = placed.map((b, i) => {
+            const col = V(BY[b.el], 'cpk_colour') || '#909090', dark = P.lum(col) < 0.45;
+            let ballSvg = P.ball(`${id}-el-${b.el}`, b.x, b.y, b.r, { stroke: 'rgba(0,0,0,.22)', sw: 0.8 });
+            let lx = 0, ly = 0;                            // the symbol moves into the part of the ball that shows
+            placed.forEach((q, j) => {
+                if (j === i) return;
+                const dx = q.x - b.x, dy = q.y - b.y, d = Math.hypot(dx, dy);
+                if (!(d > 0.5) || d >= b.r + q.r || Math.abs((b.z - q.z) * (b.r / (vdw(b.el) || 1))) > 0.35 * Math.min(b.r, q.r)) return;
+                const ux = dx / d, uy = dy / d, x = (d * d + b.r * b.r - q.r * q.r) / (2 * d), Lx = b.x + ux * x, Ly = b.y + uy * x, B = 4 * (b.r + q.r);
+                const cut = Math.max(0, 1 - x / b.r);
+                lx -= ux * cut; ly -= uy * cut;
+                const pts = [[Lx - uy * B, Ly + ux * B], [Lx - uy * B - ux * B, Ly + ux * B - uy * B], [Lx + uy * B - ux * B, Ly - ux * B - uy * B], [Lx + uy * B, Ly - ux * B]];
+                const cid = `${tag}-${i}-${j}`;
+                defs += `<clipPath id="${cid}"><polygon points="${pts.map(pt => `${num(pt[0], 1)},${num(pt[1], 1)}`).join(' ')}"/></clipPath>`;
+                ballSvg = `<g clip-path="url(#${cid})">${ballSvg}</g>`;
+            });
+            const ll = Math.hypot(lx, ly), sx = b.x + (ll > 0.01 ? lx / ll * Math.min(0.45, ll) * b.r : 0), sy = b.y + (ll > 0.01 ? ly / ll * Math.min(0.45, ll) * b.r : 0);
+            return ballSvg + (o.symbols === false ? '' : `<text x="${num(sx, 1)}" y="${num(sy + b.r * 0.22, 1)}" font-size="${num(Math.max(11, Math.min(22, b.r * 0.62)), 1)}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" style="fill:${dark ? '#FFFFFF' : '#1B1F2A'}">${esc(b.el)}</text>`);
+        }).join('');
+        return (defs ? `<defs>${defs}</defs>` : '') + out;
+    }
+    const atomName = s => V(BY[s], 'name').toLowerCase();
+    function renderMoleculeRows(p, id, label) {
+        const k = p.scale || 0.2, rows = p.rows, W = p.width || 620;
+        const els = new Set();
+        rows.forEach(r => { (r.atoms || []).forEach(s => els.add(s)); [r.join, ...(r.molecules || [])].filter(Boolean).forEach(f => moleculeAtoms(f).forEach(a => els.add(a.el))); });
+        let s = `<defs>${ballGrads(id, [...els])}</defs>`, y = 14;
+        const caption = (x, yy, lines, size = 16) => lines.map((ln, i) => tx(x, yy + i * 19, ln, { size, anchor: 'middle' })).join('');
+        rows.forEach((r, ri) => {
+            if (r.atoms) {
+                const rs = r.atoms.map(sym => vdw(sym) * k), gap = 28, tot = rs.reduce((a, b) => a + 2 * b, 0) + gap * (rs.length - 1);
+                let x = (W - tot) / 2, h = 2 * Math.max(...rs), cy = y + h / 2;
+                r.atoms.forEach((sym, i) => { x += rs[i]; s += `<g data-figpart="${esc(id)}:atom-${esc(sym)}">${drawBalls(id, [{ el: sym, x, y: cy, r: rs[i], z: 0 }])}</g>`; x += rs[i] + gap; });
+                y += h + 8;
+                if (r.caption !== '') { s += caption(W / 2, y + 14, [r.caption || 'Atoms of different elements']); y += 30; }
+            } else if (r.join) {
+                const f = moleculeFacts(r.join), at = moleculeAtoms(r.join), mol = placeAtoms(at, k, 0, 0, 0, 12);
+                const molW = Math.max(...mol.map(b => b.x + b.r)) - Math.min(...mol.map(b => b.x - b.r)), molH = Math.max(...mol.map(b => b.y + b.r)) - Math.min(...mol.map(b => b.y - b.r));
+                // each atom gets a slot wide enough for its two-line caption
+                const parts = at.map(a => vdw(a.el) * k), half = parts.map(r => Math.max(r, 54)), plus = 22, arrowW = 96;
+                const tot = half.reduce((a, b) => a + 2 * b, 0) + plus * (parts.length - 1) + arrowW + Math.max(molW, 108);
+                const h = Math.max(molH, 2 * Math.max(...parts)), cy = y + h / 2;
+                let x = Math.max(10, (W - tot) / 2);
+                const seen = {};
+                at.forEach((a, i) => {
+                    x += half[i];
+                    s += `<g data-figpart="${esc(id)}:atom-${i}">${drawBalls(id, [{ el: a.el, x, y: cy, r: parts[i], z: 0 }])}</g>`;
+                    s += caption(x, cy + h / 2 + 22, [seen[a.el] ? 'Another atom' : 'An atom of', seen[a.el] ? `of ${atomName(a.el)} (${a.el})` : `${atomName(a.el)} (${a.el})`]);
+                    seen[a.el] = 1;
+                    x += half[i];
+                    if (i < at.length - 1) { s += tx(x + plus / 2, cy + 7, '+', { size: 24, anchor: 'middle' }); x += plus; }
+                });
+                x += Math.max(0, (108 - molW) / 2);
+                s += `<line x1="${num(x + 16, 1)}" y1="${num(cy, 1)}" x2="${num(x + arrowW - 16, 1)}" y2="${num(cy, 1)}" style="stroke:${C.ink}" stroke-width="1.6"/><path d="M${num(x + arrowW - 16, 1)},${num(cy, 1)} l-10,-5 v10 z" style="fill:${C.ink}"/>`;
+                x += arrowW;
+                const mcx = x + molW / 2;
+                s += `<g data-figpart="${esc(id)}:molecule">${drawBalls(id, placeAtoms(at, k, mcx, cy, 0, 12))}</g>`;
+                s += caption(mcx, cy + h / 2 + 22, ['A molecule of', `${f.name} (${f.formula})`]);
+                y += h + 62;
+            } else if (r.molecules) {
+                const ms = r.molecules.map(fk => ({ fk, f: moleculeFacts(fk), pl: placeAtoms(moleculeAtoms(fk), k, 0, 0, 0, 12) }));
+                ms.forEach(m => { m.w = Math.max(...m.pl.map(b => b.x + b.r)) - Math.min(...m.pl.map(b => b.x - b.r)); m.h = Math.max(...m.pl.map(b => b.y + b.r)) - Math.min(...m.pl.map(b => b.y - b.r)); m.ox = -Math.min(...m.pl.map(b => b.x - b.r)); m.oy = -Math.min(...m.pl.map(b => b.y - b.r)); });
+                const gap = 90, tot = ms.reduce((a, m) => a + m.w, 0) + gap * (ms.length - 1), h = Math.max(...ms.map(m => m.h));
+                let x = (W - tot) / 2;
+                ms.forEach((m, i) => {
+                    const top = y + (h - m.h) / 2;
+                    s += `<g data-figpart="${esc(id)}:mol-${esc(m.fk)}">${drawBalls(id, m.pl.map(b => Object.assign({}, b, { x: b.x + x + m.ox, y: b.y + top + m.oy })))}</g>`;
+                    const nm = m.f.name.charAt(0).toUpperCase() + m.f.name.slice(1);
+                    s += caption(x + m.w / 2, y + h + 26, (r.captions && r.captions[i]) ? [r.captions[i]] : [`${nm} molecule`, `(${m.f.formula})`], 18);
+                    x += m.w + gap;
+                });
+                y += h + 70;
+            }
+            if (ri < rows.length - 1) y += 10;
+        });
+        s += tx(W - 8, y + 6, 'sizes: van der Waals radii; centres at measured bond lengths', { size: 11.5, anchor: 'end', color: C.pencil });
+        return svgWrap(id, W, y + 14, s, label || 'Atoms and molecules');
+    }
+    const JOIN_END = 3.2;
+    const tiltOf = key => (MOLS[key].n >= 3 ? 28 : 14);          // a 3-D molecule is seen more from above
+    F.register('molecule', {
+        title: 'Atoms and molecules as space-filling balls (real sizes, bond lengths and angles)',
+        use_when: 'Atoms of elements and molecules of elements and compounds (NCERT Chem 11 Figs 1.3, 1.4; Ch 4 bonding): '
+            + 'H₂, O₂, N₂, Cl₂, HCl, H₂O, CO₂, NH₃, CH₄. Ball size = van der Waals radius, colour = CPK, centres at the measured '
+            + 'bond lengths and angles (water bent 104.5°, CO₂ straight). rows draws a book layout (a row of atoms, '
+            + '"atom + atom → molecule", molecules side by side); formula draws one molecule: Play joins its atoms, a slider '
+            + 'turns it to show its 3-D shape; the readout gives the fixed ratio of atoms and of masses.',
+        subjects: ['Chemistry'],
+        params: {
+            formula: { type: 'string', enum: Object.keys(MOLS), desc: 'one molecule, large (the understanding view)' },
+            rows: { type: 'array', desc: 'book layout: rows of {atoms: ["H","O",…], caption} | {join: "H2"} | {molecules: ["H2O","CO2"], captions?}' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'formula: turn about the vertical axis, degrees (a slider)' },
+            angles: { type: 'boolean', desc: 'formula: mark the bond angle and length (default true)' },
+            scale: { type: 'number', min: 0.05, max: 0.6, desc: 'rows: px per pm (default 0.2)' },
+            at: { type: 'number', min: 0, desc: 'formula: time when played, s: the atoms come together' }
+        },
+        parts: 'atom-<symbol> or atom-<i>, molecule, mol-<formula> (rows); atom-<i>, angle, bond (formula)',
+        example: { formula: 'H2O' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (!!p.formula === !!p.rows) return ['give formula or rows'];
+            (p.rows || []).forEach((r, i) => {
+                if (!r || typeof r !== 'object') return errs.push(`rows[${i}] must be an object`);
+                (r.atoms || []).forEach(s => { if (!BY[s] || !V(BY[s], 'vdw_radius')) errs.push(`rows[${i}]: no van der Waals radius for "${s}"`); });
+                [r.join, ...(r.molecules || [])].filter(Boolean).forEach(f => { if (!MOLS[f]) errs.push(`rows[${i}]: no molecule "${f}"`); });
+                if (!r.atoms && !r.join && !r.molecules) errs.push(`rows[${i}] needs atoms, join or molecules`);
+            });
+            return errs;
+        },
+        controls: p => (p.formula && MOLS[p.formula].n >= 2 && p.turn != null ? [{ param: 'turn', label: 'turn it', min: 0, max: 360, step: 2, unit: '°' }] : []),
+        animate: { param: 'at', end: p => (p.formula ? JOIN_END : 0), label: 't' },
+        compute(p) {
+            if (p.rows) return { rows: p.rows.map(r => r.atoms ? { atoms: r.atoms, radii_pm: r.atoms.map(vdw) } : r.join ? moleculeFacts(r.join) : { molecules: r.molecules.map(moleculeFacts) }) };
+            return moleculeFacts(p.formula);
+        },
+        readout(p) {
+            if (!p.formula) return [];
+            const f = moleculeFacts(p.formula), joined = p.at == null || p.at >= JOIN_END - 0.6;
+            const rows = [['molecule', `${f.formula}, ${f.name}: ${f.atoms} atoms (${f.atom_ratio})`]];
+            if (!joined) return rows.concat([['now', 'separate atoms coming together']]);
+            rows.push(['by mass', `${f.mass_ratio} = ${f.mass_ratio_simple} (always: a fixed ratio)`, 'good']);
+            rows.push(['bond', `${f.bond_pm} pm between centres; the balls overlap`]);
+            if (f.bond_angle != null) rows.push(['angle', `${num(f.bond_angle, 1)}°: ${f.shape}`]);
+            rows.push(['molar mass', `${num(f.M, 3)} g/mol`]);
+            return rows;
+        },
+        render(p, id, label) {
+            if (p.rows) return renderMoleculeRows(p, id, label);
+            const f = moleculeFacts(p.formula), at = moleculeAtoms(p.formula);
+            const W = 600, H = 420, k = Math.min(0.62, 300 / (2 * Math.max(...at.map(a => Math.hypot(...a.p) + vdw(a.el))))), cx = W / 2, cy = 214;
+            const t = p.at == null ? JOIN_END : clamp(p.at, 0, JOIN_END), u = ease((t - 0.3) / 2.2);
+            // apart at the start (each atom on its own, as in "atom + atom"), then each moves straight to its place
+            const moving = at.map((a, i) => {
+                if (at.length === 2 && MOLS[p.formula].bonds) { const dir = Math.sign(a.p[0]); return { el: a.el, p: [a.p[0] + dir * (1 - u) * 1.3 * vdw(a.el), 0, 0] }; }
+                if (i === 0) return a;
+                const L = Math.hypot(...a.p), extra = (1 - u) * 1.6 * vdw(a.el);
+                return { el: a.el, p: a.p.map(c => c * (L + extra) / L) };
+            });
+            const pl = placeAtoms(moving, k, cx, cy, p.turn || 0, tiltOf(p.formula));
+            let s = `<defs>${ballGrads(id, at.map(a => a.el))}</defs>`;
+            const nm = f.name.charAt(0).toUpperCase() + f.name.slice(1);
+            s += tx(20, 30, `${nm} (${f.formula})`, { size: 22, weight: 700 }) + tx(20, 52, u < 1 ? `${f.atom_ratio.replace(/ : /g, ' + ')}: atoms coming together` : `${f.atom_ratio.replace(/ : /g, ' and ')} atoms, joined in a fixed ratio`, { size: 15, color: C.pencil });
+            s += `<g data-figpart="${esc(id)}:atoms">${drawBalls(id, pl)}</g>`;
+            if (u >= 1 && p.angles !== false && at.length > 1) {
+                // the centres and bonds as a thin skeleton on top, with the measured angle and length
+                const ctr = placeAtoms([at[0]], k, cx, cy, p.turn || 0, tiltOf(p.formula))[0], arms = placeAtoms(at.slice(1), k, cx, cy, p.turn || 0, tiltOf(p.formula));
+                let sk = '';
+                if (MOLS[p.formula].bonds) { const [A, B] = placeAtoms(at, k, cx, cy, p.turn || 0, tiltOf(p.formula)); sk += line(A.x, A.y, B.x, B.y, C.ink, 1.6, '4 3') + circle(A.x, A.y, 3, C.ink) + circle(B.x, B.y, 3, C.ink); }
+                else arms.forEach(b => { sk += line(ctr.x, ctr.y, b.x, b.y, C.ink, 1.6, '4 3') + circle(b.x, b.y, 3, C.ink); });
+                sk += circle(ctr.x, ctr.y, 3, C.ink);
+                s += `<g data-figpart="${esc(id)}:bond" opacity=".9">${sk}</g>`;
+                if (MOLS[p.formula].n && !(p.turn % 180) && MOLS[p.formula].n === 2) {
+                    const [b1, b2] = arms, a1 = Math.atan2(b1.y - ctr.y, b1.x - ctr.x), a2 = Math.atan2(b2.y - ctr.y, b2.x - ctr.x), R = 34;
+                    const big = f.bond_angle > 179;
+                    const arc = big ? `M${num(ctr.x + R * Math.cos(a1), 1)},${num(ctr.y + R * Math.sin(a1), 1)} A${R},${R} 0 0 1 ${num(ctr.x + R * Math.cos(a2), 1)},${num(ctr.y + R * Math.sin(a2), 1)}`
+                        : `M${num(ctr.x + R * Math.cos(a1), 1)},${num(ctr.y + R * Math.sin(a1), 1)} A${R},${R} 0 0 0 ${num(ctr.x + R * Math.cos(a2), 1)},${num(ctr.y + R * Math.sin(a2), 1)}`;
+                    s += `<g data-figpart="${esc(id)}:angle"><path d="${arc}" style="fill:none;stroke:${C.val}" stroke-width="2.4"/>`
+                        + `<text x="${num(ctr.x, 1)}" y="${num(big ? ctr.y - R - 10 : ctr.y + R + 50, 1)}" font-size="20" font-weight="700" text-anchor="middle" style="fill:${C.val};stroke:#fff;stroke-width:4;paint-order:stroke">${num(f.bond_angle, 1)}°</text></g>`;
+                }
+            }
+            const yb = H - 70;
+            if (u >= 1) {
+                s += tx(20, yb, `bond length ${f.bond_pm} pm (centre to centre)${f.bond_angle != null ? `; angle ${num(f.bond_angle, 1)}°, ${f.shape}` : ''}`, { size: 15 });
+                s += tx(20, yb + 22, `by mass ${f.mass_ratio} = ${f.mass_ratio_simple}: every ${f.name} molecule, so every sample`, { size: 15, color: C.green });
+            }
+            s += tx(W - 10, H - 8, 'balls: van der Waals radii (data); centres: measured gas-phase bond lengths and angles', { size: 11.5, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${f.name} molecule`);
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -3259,7 +3503,8 @@
         setData, element: s => BY[s] || null, data: () => DATA, parseSpecies, speciesName, configText,
         slaterZeff: (s, q, key) => { const a = makeAtom(s, { charge: q || 0 }); return slaterZeff(a.Z, occupancy(a), key); },
         atomFacts, ieFacts, pairFacts, sup, subs, fmtInt,
-        particles: { facts: particleFacts, positions: particlePositions, substance: substanceOf, WATER }
+        particles: { facts: particleFacts, positions: particlePositions, substance: substanceOf, WATER },
+        molecule: { atoms: moleculeAtoms, facts: moleculeFacts, place: placeAtoms, balls: drawBalls, grads: ballGrads, vdw, MOLS }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -132,6 +132,61 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses a substance without T', F.validate('particles', { substance: 'Hg' }).length > 0);
 }
 
+/* ---- 3. molecule (Figs 1.3, 1.4) */
+{
+    const MF = k => F.compute('molecule', { formula: k }), MA = F.chem.molecule.atoms;
+    near('water: H–O–H angle 104.45° (NCERT 104.5°)', MF('H2O').bond_angle, 104.45, 0.01);
+    near('carbon dioxide is straight: 180°', MF('CO2').bond_angle, 180, 0.01);
+    near('ammonia: 106.7°', MF('NH3').bond_angle, 106.7, 0.01);
+    near('methane: tetrahedral 109.47°', MF('CH4').bond_angle, 109.47, 0.01);
+    const dist = (a, b) => Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]);
+    for (const [k, d] of [['H2', 74.14], ['O2', 120.75], ['N2', 109.77], ['HCl', 127.46], ['H2O', 95.84], ['CO2', 116.0], ['NH3', 101.2], ['CH4', 108.7]]) {
+        const at = MA(k); near(`${k}: every bond ${d} pm`, Math.max(...at.slice(1).map(a => dist(at[0], a))), d, 0.001);
+        ok(`${k}: bonded balls overlap (bond < sum of van der Waals radii)`, d < F.chem.molecule.vdw(at[0].el) + F.chem.molecule.vdw(at[1].el));
+    }
+    ok('H₂O formula, atoms 2 H : 1 O', MF('H2O').formula === 'H₂O' && MF('H2O').atom_ratio === '2 H : 1 O');
+    ok('CO₂ formula written C first', MF('CO2').formula === 'CO₂');
+    ok('CH₄ formula written C first', MF('CH4').formula === 'CH₄');
+    ok('water by mass H : O = 1 : 7.94 (the law of definite proportions: about 1 : 8)', MF('H2O').mass_ratio_simple === '1 : 7.94', MF('H2O').mass_ratio_simple);
+    ok('CO₂ by mass C : O = 1 : 2.66 (3 : 8)', MF('CO2').mass_ratio_simple === '1 : 2.66', MF('CO2').mass_ratio_simple);
+    near('M(H₂O) = 18.016', MF('H2O').M, 18.016, 0.001);
+    near('M(CO₂) = 44.01', MF('CO2').M, 44.01, 0.01);
+    ok('sizes from the data: O 152 pm, H 120 pm', MF('H2O').radii_pm.O === 152 && MF('H2O').radii_pm.H === 120);
+    // the book layouts
+    const B13 = { rows: [{ atoms: ['H', 'O', 'N', 'Cu', 'Na'], caption: 'Atoms of different elements' }, { join: 'H2' }, { join: 'O2' }] };
+    const B14 = { rows: [{ molecules: ['H2O', 'CO2'] }] };
+    const s13 = F.render('molecule', B13, { id: 'chk' }), s14 = F.render('molecule', B14, { id: 'chk' });
+    ['Atoms of different elements', 'An atom of', 'Another atom', 'of hydrogen (H)', 'A molecule of', 'hydrogen (H₂)', 'oxygen (O₂)'].forEach(t => ok(`Fig 1.3 says "${t}"`, s13.includes(t)));
+    ['Water molecule', '(H₂O)', 'Carbon dioxide molecule', '(CO₂)'].forEach(t => ok(`Fig 1.4 says "${t}"`, s14.includes(t)));
+    const radii = [...s13.matchAll(/<circle cx="[\d.]+" cy="[\d.]+" r="([\d.]+)" style="fill:url\(#chk-el-(\w+)\)/g)].slice(0, 5).map(m => [m[2], +m[1]]);
+    ok('Fig 1.3 atoms in the book\'s order H O N Cu Na', radii.map(r => r[0]).join() === 'H,O,N,Cu,Na', radii.map(r => r[0]).join());
+    ok('sodium the largest, hydrogen the smallest', radii[4][1] === Math.max(...radii.map(r => r[1])) && radii[0][1] === Math.min(...radii.map(r => r[1])));
+    // overlapping balls show only their own side of the plane where the spheres meet. In water every pair overlaps:
+    // O–H 95.84 pm < 272, and H…H 2·95.84·sin 52.2° = 151.5 pm < 240; in CO₂ also O…O 232 pm < 304
+    const group = (svg, part) => { const i = svg.indexOf(`data-figpart="chk:${part}"`), j = svg.indexOf('data-figpart=', i + 10); return svg.slice(i, j < 0 ? undefined : j); };
+    near('water: H…H 151.5 pm apart (they overlap too)', 2 * 95.84 * Math.sin(104.45 / 2 * Math.PI / 180), 151.5, 0.1);
+    ok('water: six clipped edges (each of 3 balls by the other 2)', (group(s14, 'mol-H2O').match(/<clipPath /g) || []).length === 6);
+    ok('CO₂: six clipped edges', (group(s14, 'mol-CO2').match(/<clipPath /g) || []).length === 6);
+    { const d = 95.84, x = (d * d + 152 * 152 - 120 * 120) / (2 * d); near('water: O–H seam 93.33 pm from O\'s centre, 2.5 pm short of H\'s', x, 93.33, 0.01);
+      const s = group(s14, 'mol-H2O'), O = /cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" style="fill:url\(#chk-el-O\)/.exec(s), H = /cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" style="fill:url\(#chk-el-H\)/.exec(s);
+      ok('drawn O and H radii in the ratio 152 : 120', Math.abs(O[3] / H[3] - 152 / 120) < 0.01); }
+    ok('NH₃ seen at a slant: drawn far ones first, no seams where depths differ a lot', draws('molecule', { formula: 'NH3', turn: 30 }) === true);
+    // play: apart at the start, joined at the end
+    const balls = svg => [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" style="fill:url\(#chk-el-/g)].map(m => m.slice(1).map(Number));
+    const overl = b => b.some((a, i) => b.slice(i + 1).some(c => Math.hypot(a[0] - c[0], a[1] - c[1]) < a[2] + c[2] - 0.5));
+    for (const k of ['H2', 'O2', 'H2O', 'CO2', 'NH3']) {
+        // flat molecules: apart on the page too (NH₃'s atoms are apart in 3-D but one comes towards us, in front of N)
+        if (k !== 'NH3') ok(`${k}: separate atoms at t = 0`, !overl(balls(F.render('molecule', { formula: k, at: 0 }, { id: 'chk' }))));
+        ok(`${k}: joined (overlapping) when played to the end`, overl(balls(F.render('molecule', { formula: k, at: 3.2 }, { id: 'chk' }))));
+    }
+    ok('angle 104.5° marked on water', /104\.5°/.test(F.render('molecule', { formula: 'H2O' }, { id: 'chk' })));
+    ok('angle 180° marked on CO₂', /180°/.test(F.render('molecule', { formula: 'CO2' }, { id: 'chk' })));
+    for (const p of [{ formula: 'NH3', turn: 40 }, { formula: 'CH4', turn: 200 }, { formula: 'H2O', turn: 90 }, { formula: 'Cl2', at: 1 }, B13, B14, { rows: [{ join: 'H2O' }] }]) ok(`molecule ${JSON.stringify(p).slice(0, 60)} draws`, draws('molecule', p) === true, draws('molecule', p));
+    ok('turn slider for NH₃', F.liveControls('molecule', { formula: 'NH3', turn: 0 }).length === 1);
+    ok('refuses both formula and rows', F.validate('molecule', { formula: 'H2O', rows: [] }).length > 0);
+    ok('refuses an unknown molecule', F.validate('molecule', { formula: 'XY' }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);
