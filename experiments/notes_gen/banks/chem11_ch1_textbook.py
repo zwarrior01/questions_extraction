@@ -42,6 +42,56 @@ FIGS = [
      "mass and density, every one holding 6.022 × 10²³ particles."),
 ]
 
+# book label → the figure's explore version: the same tool with its understanding values (sliders, Play, taps) and why
+# it looks as it does, written from the chunk that cites the figure (textbook_chunks_terra.figures) and the numbers the
+# tool computes. The book entry keeps the printed figure (questions draw that; it never gives the answer away).
+EXPLORE = {
+    "Fig. 1.1": ({"T": 298},
+                 "Slide the temperature: the particles stay the same, only their motion changes. Below 273 K water molecules only "
+                 "shake in place (solid); between 273 K and 373 K they slide past each other (liquid); above 373 K they fly apart "
+                 "(gas). Their average speed is √(3RT/M), about 640 m/s at room temperature. Press Play to watch them. This is why "
+                 "heating and cooling turn one state into another."),
+    "Fig. 1.2": ({"preset": "matter", "quiz": True},
+                 "Sort each substance by asking the question at every split. One kind of particle only? Then it is a pure "
+                 "substance, otherwise a mixture. A mixture that is the same all through is homogeneous. A pure substance that "
+                 "chemical methods can break into simpler ones is a compound; one that cannot be broken down is an element."),
+    "Fig. 1.3": ({"formula": "H2", "turn": 20},
+                 "Press Play: two hydrogen atoms come together into one H₂ molecule. Their centres end up 74 pm apart, closer than "
+                 "two atom widths, so the atoms overlap where they share electrons. Hydrogen, nitrogen and oxygen gases are made "
+                 "of two-atom molecules like this; sodium and copper are made of single atoms."),
+    "Fig. 1.4": ({"formula": "H2O", "turn": 0},
+                 "Turn the water molecule. Its two O–H bonds meet at 104.5°, so it is bent; carbon dioxide is straight (180°). "
+                 "The atoms are always in the same ratio, 2 H to 1 O, which is 1 : 7.94 by mass. That fixed ratio is what makes "
+                 "water a compound and not a mixture of hydrogen and oxygen."),
+    "Fig. 1.5": ({"mass_g": 12.3456, "weights": [], "rider_mg": 0},
+                 "Weigh a 12.3456 g sample yourself. Tap weights onto the right pan, largest first, until the pointer comes back "
+                 "to the middle, then slide the rider for the last milligrams. The balance compares the sample with known masses, "
+                 "so it measures mass, not weight: it would give the same reading on the Moon."),
+    "Fig. 1.6": ({"filled": 0},
+                 "Fill the big cube with 1 cm³ cubes (slide or press Play). Each row holds 10, each layer 100, and 10 layers make "
+                 "1000. A cube 10 cm on each side is 1 dm³, so 1 L = 1 dm³ = 1000 cm³ = 1000 mL, and 1 mL is the same as 1 cm³."),
+    "Fig. 1.7": ({"device": "cylinder", "volume_mL": 62, "eye_mm": 20},
+                 "Move your eye up and down. The marks are on the front of the glass and the liquid surface is behind them, so "
+                 "looking from above or below shifts the reading: from 20 mm above, a true 62.0 mL reads 62.6 mL. Bring your eye "
+                 "level with the bottom of the meniscus (0 mm) and the error goes. Read a burette, pipette or flask the same way."),
+    "Fig. 1.8": ({"T_C": 25},
+                 "Slide the temperature and all three thermometers follow: K = °C + 273.15 and °F = 9/5 × °C + 32. Between "
+                 "freezing and boiling water there are 100 Celsius degrees but 180 Fahrenheit degrees, so 1 °C is 1.8 °F. Slide to "
+                 "the bottom: the Kelvin scale stops at 0 K (−273.15 °C), which is why kelvin temperatures are never negative."),
+    "Fig. 1.9": ({"counts": True, "volume_mL": 100},
+                 "Press Play: the hydrogen and oxygen molecules break apart and their atoms rebuild into water molecules, none made "
+                 "or lost. Avogadro's idea: equal volumes of gases hold equal numbers of molecules. With two-atom H₂ and O₂, "
+                 "2 volumes + 1 volume give exactly 2 volumes of steam. Slide the volume to see how many molecules one holds."),
+    "Fig. 1.10": ({"highlight": True, "turn": 35, "spread": 1.6},
+                  "Turn the crystal and spread the ions to see inside. The lit Na⁺ touches six Cl⁻ (above, below, left, right, "
+                  "front, back); tap to put a Cl⁻ in the centre and it touches six Na⁺. There is no separate NaCl molecule, so we "
+                  "use its formula mass, 58.5 u. The ion sizes give a cube edge of 566 pm and a density of 2.14 g/cm³ (measured 2.165)."),
+    "Fig. 1.11": ({"moles": 1, "chips": True},
+                  "Every sample holds the same number of particles, 6.022 × 10²³, yet their masses and sizes differ: 18 g of water, "
+                  "58.4 g of salt, 342 g of sugar. One mole weighs its molar mass in grams. Tap a chip to add or remove a substance "
+                  "(up to six), and slide the amount to compare."),
+}
+
 
 def build():
     src = {f["label"]: f for f in json.load(open(SOURCE, encoding="utf-8"))["figures"]}
@@ -50,13 +100,18 @@ def build():
         raise SystemExit(f"labels not in {os.path.relpath(SOURCE, ROOT)}: {missing}")
     if len(FIGS) != len(src):
         raise SystemExit(f"{len(src)} figures in the source, {len(FIGS)} here")
+    if set(EXPLORE) - set(src):
+        raise SystemExit(f"explore for labels not in the source: {sorted(set(EXPLORE) - set(src))}")
     out = []
     for label, suffix, title, tool, params, *caption in FIGS:
         s = src[label]
-        out.append({"id": f"chem11-01-{suffix}", "book_ref": label, "origin": "textbook", "title": title,
-                    "caption": caption[0] if caption else (s.get("caption") or title), "section": s.get("section_number"),
-                    "topic_id": s.get("topic_id"), "subtopic_id": None, "page": s.get("page"), "tool": tool, "params": params,
-                    "status": "checked"})
+        fig = {"id": f"chem11-01-{suffix}", "book_ref": label, "origin": "textbook", "title": title,
+               "caption": caption[0] if caption else (s.get("caption") or title), "section": s.get("section_number"),
+               "topic_id": s.get("topic_id"), "subtopic_id": None, "page": s.get("page"), "tool": tool, "params": params,
+               "status": "checked"}
+        if label in EXPLORE:
+            fig["explore"] = {"params": EXPLORE[label][0], "why": EXPLORE[label][1]}
+        out.append(fig)
     return out
 
 

@@ -41,6 +41,20 @@ if (cmd === 'catalog') {
         if (!errors.length) {
             try { F.render(f.tool, f.params || {}, { id: f.id }); } catch (e) { errors.push(`could not draw: ${e.message}`); }
         }
+        // the explore version ({params, why, tool?}): valid, drawn, and live (sliders, Play or taps), or it is only a second book figure
+        if (f.explore) {
+            const tool = f.explore.tool || f.tool, ep = f.explore.params || {};
+            const ee = F.validate(tool, ep).map(e => `explore: ${e}`);
+            if (!ee.length) {
+                try {
+                    F.render(tool, ep, { id: `${f.id}-explore` });
+                    const live = F.renderLive(tool, ep, { id: `${f.id}-explore`, controls: f.explore.controls });
+                    if (!/class="fig-live"/.test(live)) ee.push('explore: nothing to try (no sliders, Play or taps)');
+                } catch (e) { ee.push(`explore: could not draw: ${e.message}`); }
+            }
+            if (!f.explore.why) ee.push('explore: needs a "why"');
+            errors.push(...ee);
+        }
         return { id: f.id, tool: f.tool, errors };
     });
     process.stdout.write(JSON.stringify(out));
