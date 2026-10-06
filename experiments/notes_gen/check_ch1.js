@@ -360,6 +360,33 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses seven', F.validate('mole_samples', { substances: ['H2O', 'NaCl', 'C12H22O11', 'CuSO4·5H2O', 'Fe', 'S', 'Cu'] }).length > 0);
 }
 
+/* ---- 10. crystal (Fig 1.10) */
+{
+    const X = p => F.compute('crystal', p);
+    const c = X({});
+    ok('Na⁺ 102 pm (6-coordinate) and Cl⁻ 181 pm from the data', c.r_cation_pm === 102 && c.r_anion_pm === 181);
+    ok('touching: centres 283 pm apart', c.distance_pm === 283);
+    ok('cube edge 566 pm (measured 564 pm: within 0.4%)', c.lattice_pm === 566 && Math.abs(566 / 564 - 1) < 0.004);
+    near('density from the packing: 2.14 g/cm³ (measured 2.165, within 1.2%)', c.density_g_cm3, 4 * c.molar_mass / (6.02214076e23 * Math.pow(566e-10, 3)), 1e-9);
+    ok('… which is within 1.2% of the measured 2.165', Math.abs(c.density_g_cm3 / 2.165 - 1) < 0.012);
+    ok('book view: 4 × 4 × 4 = 64 ions, 32 of each', c.size === 4 && c.cations === 32 && c.anions === 32);
+    const h = X({ highlight: true });
+    ok('highlight: a Na⁺ at the centre with 6 nearest neighbours', h.neighbour_count === 6 && h.neighbours_opposite);
+    ok('… as many as the data say (coordination 6)', h.neighbour_count === h.coordination_data);
+    const ha = X({ highlight: true, centre: 'anion' });
+    ok('and vice versa: a Cl⁻ at the centre has 6 Na⁺', ha.neighbour_count === 6 && ha.neighbours_opposite && ha.anions === 13 && ha.cations === 14);
+    ok('tap swaps the centre ion', F.families.crystal.act({ highlight: true }, 'swap').centre === 'anion');
+    // every pair of next-door ions (one spacing apart) is opposite in charge, in every size
+    for (const p of [{ size: 2 }, { size: 3 }, { size: 4 }, { size: 5 }, { size: 3, centre: 'anion' }]) {
+        const ions = F.chem.crystal.facts(p).ions;
+        const bad = ions.filter(a => ions.some(b => Math.abs(a.i - b.i) + Math.abs(a.j - b.j) + Math.abs(a.k - b.k) === 1 && a.cation === b.cation)).length;
+        ok(`size ${p.size}${p.centre ? ' (anion centre)' : ''}: every next-door pair is Na⁺–Cl⁻`, bad === 0, `${bad} ions with a like neighbour`);
+    }
+    { const svg = F.render('crystal', { highlight: true }, { id: 'chk' }); ok('highlight view: centre, 6 neighbours, the rest faded', /chk:centre/.test(svg) && (svg.match(/chk:neighbours/g) || []).length === 6 && (svg.match(/opacity="0\.13"/g) || []).length === 20); }
+    for (const p of [{}, { turn: 0 }, { turn: 120, spread: 2 }, { highlight: true, size: 5 }, { size: 6, values: false }]) ok(`crystal ${JSON.stringify(p)} draws`, draws('crystal', p) === true, draws('crystal', p));
+    ok('refuses highlight in an even cube', F.validate('crystal', { highlight: true, size: 4 }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);

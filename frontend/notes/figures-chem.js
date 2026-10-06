@@ -3833,6 +3833,112 @@
         }
     });
 
+    /* ================================================================ tool: crystal (NCERT Chem 11 Fig 1.10; Ch 4; Class 12 Solid State)
+       The rock-salt packing of an ionic solid in 3-D, from the same data as electron_transfer: the ions' sizes are their
+       ionic radii (Na⁺ 102 pm, the 6-coordinate value; Cl⁻ 181 pm), next-door ions of opposite charge touch, so the
+       centres are r₊ + r₋ apart and the cube's edge (lattice constant) is 2(r₊ + r₋). Colours follow the chemistry
+       pack (cation red, anion blue). To understand it: turn it (a slider), spread the ions apart to see inside, and
+       light one ion with its nearest neighbours: six of the other kind, counted from the positions, not stated. The
+       density follows from it too: 4 formula units per cube of edge a. */
+    const CRYSTALS = { NaCl: { metal: 'Na', nonmetal: 'Cl', cation_r: 'alt' } };
+    function crystalFacts(p) {
+        need();
+        const key = p.compound || 'NaCl', cr = CRYSTALS[key], cd = (DATA.compounds || {})[key] || {};
+        const rc = BY[cr.metal].ionic_radii['1'], ra = BY[cr.nonmetal].ionic_radii['-1'];
+        const rp = cr.cation_r === 'alt' && rc.alt ? rc.alt.value : rc.value, rm = ra.value, d = rp + rm, a = 2 * d;
+        const M = V(BY[cr.metal], 'atomic_mass') + V(BY[cr.nonmetal], 'atomic_mass');
+        const density = 4 * M / (SCI.K.NA * Math.pow(a * 1e-10, 3));          // g/cm³ (a in pm → cm)
+        const n = p.size || (p.highlight ? 3 : 4);
+        const ions = [];
+        // ions alternate along every row: odd cubes put the cation (or, with centre "anion", the anion) at the centre;
+        // even cubes start from an anion at the corner
+        const c = (n - 1) / 2;
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+            const even = n % 2 ? Math.abs(i + j + k - 3 * c) % 2 === 0 : (i + j + k) % 2 === 1;
+            ions.push({ i, j, k, cation: n % 2 && p.centre === 'anion' ? !even : even });
+        }
+        const centre = n % 2 ? ions.find(o => o.i === (n - 1) / 2 && o.j === (n - 1) / 2 && o.k === (n - 1) / 2) : null;
+        const neighbours = centre ? ions.filter(o => o !== centre && Math.abs(Math.hypot(o.i - centre.i, o.j - centre.j, o.k - centre.k) - 1) < 1e-9) : [];
+        return { compound: key, cation: `${cr.metal}⁺`, anion: `${cr.nonmetal}⁻`, r_cation_pm: rp, r_anion_pm: rm, distance_pm: d, lattice_pm: a, structure: cd.structure ? cd.structure.value : 'rock salt',
+            coordination_data: cd.coordination ? cd.coordination.value : 6, density_g_cm3: density, molar_mass: M, size: n, ions, centre, neighbours,
+            neighbour_count: neighbours.length, neighbours_opposite: neighbours.every(o => o.cation !== (centre || {}).cation),
+            cations: ions.filter(o => o.cation).length, anions: ions.filter(o => !o.cation).length };
+    }
+    F.register('crystal', {
+        title: 'Ionic crystal (rock salt, NaCl) in 3-D: packing, nearest neighbours, turn and spread',
+        use_when: 'Packing of Na⁺ and Cl⁻ ions in sodium chloride (NCERT Chem 11 Fig 1.10, formula mass §1.7.4; Ch 4; Class 12 '
+            + 'Solid State): sizes from ionic radii, ions touching at r₊ + r₋, each ion with six nearest neighbours of the '
+            + 'other kind. Sliders turn the cube and spread the ions; highlight lights one ion and its six neighbours.',
+        subjects: ['Chemistry'],
+        params: {
+            compound: { type: 'string', enum: Object.keys(CRYSTALS), desc: 'default "NaCl"' },
+            size: { type: 'number', min: 2, max: 6, desc: 'ions along each edge (default 4; 3 with highlight)' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'turn about the vertical axis, degrees (a slider)' },
+            spread: { type: 'number', min: 1, max: 2.5, desc: 'centres drawn this many times farther apart, to see inside (a slider)' },
+            highlight: { type: 'boolean', desc: 'light the centre ion and its nearest neighbours (odd sizes); tap to switch Na⁺ / Cl⁻' },
+            centre: { type: 'string', enum: ['cation', 'anion'], desc: 'which ion sits at the centre (highlight)' },
+            values: { type: 'boolean', desc: 'false hides the numbers' }
+        },
+        parts: 'cations, anions, centre, neighbours',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (p.size != null && !Number.isInteger(p.size)) errs.push('size must be a whole number');
+            if (p.highlight && (p.size || 3) % 2 === 0) errs.push('highlight needs an odd size, so one ion sits at the centre');
+            return errs;
+        },
+        controls: p => [p.turn != null ? { param: 'turn', label: 'turn it', min: 0, max: 360, step: 2, unit: '°' } : null, p.spread != null ? { param: 'spread', label: 'spread apart', min: 1, max: 2.5, step: 0.05, unit: '×' } : null].filter(Boolean),
+        act(p, action) { return action === 'swap' && p.highlight ? Object.assign({}, p, { centre: p.centre === 'anion' ? 'cation' : 'anion' }) : null; },
+        compute(p) { const f = crystalFacts(p); ['ions', 'centre', 'neighbours'].forEach(k => delete f[k]); return f; },
+        readout(p) {
+            const f = crystalFacts(p), c = f.centre;
+            const rows = [['touching', `${f.cation} ${f.r_cation_pm} pm + ${f.anion} ${f.r_anion_pm} pm = ${f.distance_pm} pm between centres`],
+                ['cube edge', `a = 2 × ${f.distance_pm} = ${f.lattice_pm} pm (measured 564 pm)`],
+                ['density', `4 × ${num(f.molar_mass, 2)} g ÷ (N_A × a³) = ${num(f.density_g_cm3, 3)} g/cm³ (measured 2.165)`]];
+            if (c) rows.unshift(['neighbours', `this ${c.cation ? f.cation : f.anion} touches ${f.neighbour_count} ${c.cation ? f.anion : f.cation}${f.neighbours_opposite ? '' : ' (mixed!)'}: above, below, left, right, front, back`, 'good']);
+            return rows;
+        },
+        render(p, id, label) {
+            const f = crystalFacts(p), n = f.size, P = F.paint, sp = p.spread || 1;
+            const W = 560, H = p.highlight || p.turn != null || p.spread != null ? 560 : 480, top = H === 560 ? 80 : 20;
+            const ext = (n - 1) * f.distance_pm * sp + 2 * f.r_anion_pm, k = Math.min(1.1, 300 / (ext * 1.25));
+            const yaw = (p.turn != null ? p.turn : 35) * Math.PI / 180, tilt = 22 * Math.PI / 180, cx = W / 2, cy = top + (H - top - 60) / 2;
+            const c0 = (n - 1) / 2;
+            const placed = f.ions.map(o => {
+                const x = (o.i - c0) * f.distance_pm * sp, y = (o.k - c0) * f.distance_pm * sp, z = (o.j - c0) * f.distance_pm * sp;
+                const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+                const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt);
+                return { o, x: cx + x1 * k, y: cy - y2 * k, z: -z2, r: (o.cation ? f.r_cation_pm : f.r_anion_pm) * k };
+            }).sort((a, b) => a.z - b.z);
+            const lit = new Set(p.highlight && f.centre ? [f.centre, ...f.neighbours] : []);
+            let s = `<defs>${P.ballDef(`${id}-cat`, '#D9604C')}${P.ballDef(`${id}-an`, '#4C8FD6')}</defs>`;
+            placed.forEach(b => {
+                const faded = lit.size && !lit.has(b.o), ball = P.ball(b.o.cation ? `${id}-cat` : `${id}-an`, b.x, b.y, b.r, { stroke: 'rgba(0,0,0,.18)', sw: 0.6, extra: faded ? ' opacity="0.13"' : '' });
+                const part = b.o === f.centre && lit.size ? 'centre' : lit.has(b.o) ? 'neighbours' : b.o.cation ? 'cations' : 'anions';
+                s += `<g data-figpart="${esc(id)}:${part}">${ball}</g>`;
+            });
+            if (lit.size) {
+                const ctr = placed.find(b => b.o === f.centre);
+                placed.filter(b => f.neighbours.includes(b.o)).forEach(b => { s += line(ctr.x, ctr.y, b.x, b.y, C.green, 2, '5 4'); });
+                s += `<g data-act="swap" tabindex="0" role="button" aria-label="swap the centre ion" style="cursor:pointer"><rect x="${W - 190}" y="${top - 20}" width="174" height="28" rx="14" style="fill:var(--paper, #fff);stroke:${C.ink}" stroke-width="1.2"/>`
+                    + tx(W - 103, top - 1, `centre: ${f.centre.cation ? f.cation : f.anion} (tap to swap)`, { size: 13.5, anchor: 'middle' }) + '</g>';
+            }
+            if (H === 560) {
+                const c = f.centre;
+                s += tx(16, 28, c && lit.size ? `each ${c.cation ? f.cation : f.anion} touches ${f.neighbour_count} ${c.cation ? f.anion : f.cation}, and each ${c.cation ? f.anion : f.cation} ${f.neighbour_count} ${c.cation ? f.cation : f.anion}` : `${f.compound}: ${f.cation} and ${f.anion} packed in a cube`, { size: 19, weight: 700 })
+                    + tx(16, 50, 'no NaCl molecules: each ion is held by all its neighbours (hence formula mass)', { size: 13.5, color: C.pencil });
+            }
+            // a key: the two ions at their true sizes
+            const ky = H - 32;
+            s += P.ball(`${id}-cat`, 30, ky, f.r_cation_pm * k * 0.5) + tx(30 + f.r_cation_pm * k * 0.5 + 6, ky + 5, `${f.cation} (${f.r_cation_pm} pm)`, { size: 14 })
+                + P.ball(`${id}-an`, 170, ky, f.r_anion_pm * k * 0.5) + tx(170 + f.r_anion_pm * k * 0.5 + 6, ky + 5, `${f.anion} (${f.r_anion_pm} pm)`, { size: 14 });
+            if (p.values !== false) s += tx(W - 12, ky + 5, `centres ${f.distance_pm} pm apart${sp > 1.001 ? ` (drawn ${num(sp, 2)}× apart)` : ''}`, { size: 13, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || 'Packing of Na⁺ and Cl⁻ ions in sodium chloride');
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -3844,7 +3950,8 @@
         particles: { facts: particleFacts, positions: particlePositions, substance: substanceOf, WATER },
         molecule: { atoms: moleculeAtoms, facts: moleculeFacts, place: placeAtoms, balls: drawBalls, grads: ballGrads, vdw, MOLS },
         gas: { scene: gasScene, REACTIONS },
-        mole: { sample: moleSample, heapR, COMPOUNDS, DEFAULT: MOLE_DEFAULT }
+        mole: { sample: moleSample, heapR, COMPOUNDS, DEFAULT: MOLE_DEFAULT },
+        crystal: { facts: crystalFacts }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);
