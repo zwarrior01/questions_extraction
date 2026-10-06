@@ -670,6 +670,36 @@
             </div></div>`;
     }
 
+    /* how this subtopic connects to the rest of the chapter: subtopic.links = [{dir: 'builds_on'|'leads_to', topic: '1.5',
+       sub: '<subtopic key>', text: 'the one-line connection'}]; a tap opens that topic at that subtopic */
+    const LINK_HEAD = { builds_on: ['Builds on', 'fa-arrow-turn-up'], leads_to: ['Leads to', 'fa-arrow-turn-down'] };
+    function renderLinks(s, dir) {
+        const links = (s.links || []).filter(l => l.dir === dir && l.topic && l.text);
+        if (!links.length) return '';
+        const [head, icon] = LINK_HEAD[dir];
+        const ready = state.manifest ? new Set(state.manifest.topics.filter(t => t.status === 'ready').map(t => t.number)) : null;
+        const name = l => {
+            const t = state.manifest && state.manifest.topics.find(x => x.number === l.topic);
+            const sub = t && (t.subtopics || []).find(x => x.key === l.sub);
+            return `${l.topic} ${sub ? sub.name : t ? t.name : ''}`.trim();
+        };
+        return `<div class="row"><div class="main"><div class="xlinks x-${dir}"><span class="xl-head"><i class="fa-solid ${icon}"></i> ${head}</span>
+            ${links.map(l => {
+                const can = l.topic === state.version || (ready && ready.has(l.topic));
+                return `<div class="xl">${can ? `<button type="button" class="xl-go" data-xlink="${esc(l.topic)}|${esc(l.sub || '')}">${esc(name(l))}</button>`
+                    : `<b>${esc(name(l))}</b>`} <span class="xl-why">${inline(l.text)}</span></div>`;
+            }).join('')}</div></div><div class="side"></div></div>`;
+    }
+    async function followLink(topic, sub) {
+        const other = topic !== state.version;
+        if (other) {
+            await switchTopic(topic);
+            await new Promise(r => setTimeout(r, 350));   // figures and maths settle the new page's layout first
+        }
+        const el = sub && document.getElementById(`sec-${sub}`);
+        if (el) el.scrollIntoView({ behavior: other ? 'auto' : 'smooth', block: 'start' });
+    }
+
     function renderSectionEnd(s) {
         const conf = store.get(`conf.${who()}.${s.key}`, null);
         return `<div class="row"><div class="main"><div class="sec-end" data-sec-end="${s.key}">How do you feel about this part?
@@ -837,7 +867,9 @@
             return `<section class="sec" id="sec-${s.key}" data-sec="${s.key}">
                 <div class="sec-head"><span class="num">${i + 1}</span><h2 class="sec-title">${esc(s.name)}</h2>${st ? `<span class="pill s-${st}">${STATUS_TEXT[st]}</span>` : ''}
                     ${nMore ? `<button type="button" class="linkish" data-open-sec="${s.key}">open all ${nMore} details</button>` : ''}</div>
+                ${renderLinks(s, 'builds_on')}
                 ${renderBlocks(s.blocks, sctx)}
+                ${renderLinks(s, 'leads_to')}
                 ${renderSectionEnd(s)}
             </section>`;
         }).join('');
@@ -1537,6 +1569,8 @@
         document.addEventListener('click', e => {
             const t = e.target.closest('[data-topic]');
             if (t) switchTopic(t.dataset.topic);
+            const x = e.target.closest('[data-xlink]');
+            if (x) { const [topic, sub] = x.dataset.xlink.split('|'); followLink(topic, sub); }
         });
         const dlg = $('#nb-dialog');
         dlg.addEventListener('click', e => {
