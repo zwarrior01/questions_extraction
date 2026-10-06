@@ -602,8 +602,69 @@ def depth_problems(note: dict, cfg: dict) -> list:
     return probs
 
 
+SEE_TYPES = {"word_roots", "timeline", "part_whole", "sort"}
+_NUM = re.compile(r"\d+(?:\.\d+)?")
+
+
+def see_problems(note: dict, source_text: str = "") -> list:
+    """The "See it" explainers (frontend/notes/explainers.js) carry data a model may write; code checks what it can:
+    the word's pieces spell the word, years are in order and printed in the source, per cent bars add to 100, every
+    sort item names a real group. Facts code cannot check (a root's meaning) are for the reviewer or Jev."""
+    probs, src = [], (source_text or "").replace(",", "")
+    src_years = set(int(x) for x in re.findall(r"\b\d{3,4}\b", src))
+    for _, b in _blocks(note):
+        for k, v in enumerate(b.get("see") or []):
+            where, t, d = f"see {b.get('id')}[{k}]", (v or {}).get("type"), (v or {}).get("data") or {}
+            if t not in SEE_TYPES:
+                probs.append(f"{where}: type must be one of {sorted(SEE_TYPES)}")
+                continue
+            if t == "word_roots":
+                parts = d.get("parts") or []
+                if len(parts) < 2 or any(not p.get("piece") or not p.get("meaning") for p in parts):
+                    probs.append(f"{where}: word_roots needs 2+ parts, each with piece and meaning")
+                elif "".join(p["piece"] for p in parts).lower().replace("-", "") != str(d.get("word", "")).lower().replace("-", ""):
+                    probs.append(f"{where}: the pieces {[p['piece'] for p in parts]} must spell '{d.get('word')}' exactly")
+            elif t == "timeline":
+                ev = d.get("events") or []
+                years = [e.get("year") for e in ev]
+                if len(ev) < 3 or any(not isinstance(y, int) for y in years):
+                    probs.append(f"{where}: a timeline needs 3+ events with integer years (negative = BCE)")
+                elif years != sorted(years):
+                    probs.append(f"{where}: events must be in time order")
+                elif src:
+                    # BCE dates and centuries ("approx": "sixth century CE") are not plain years in the text; a year the
+                    # reviewer added on purpose carries "outside_source"; one from another section names it ("from": "1.5")
+                    missing = [e["year"] for e in ev if abs(e["year"]) not in src_years and e["year"] >= 0
+                               and not e.get("approx") and not e.get("outside_source") and not e.get("from")]
+                    if missing:
+                        probs.append(f"{where}: years {missing} are not printed in the source")
+            elif t == "part_whole":
+                bars = d.get("bars") or []
+                if not bars or any(len(bar.get("parts") or []) < 1 for bar in bars):
+                    probs.append(f"{where}: part_whole needs bars with parts")
+                    continue
+                for bar in bars:
+                    vals = [p.get("value") for p in bar["parts"]]
+                    if any(not isinstance(x, (int, float)) or x < 0 for x in vals):
+                        probs.append(f"{where}: bar '{bar.get('label')}': values must be non-negative numbers")
+                    elif d.get("unit") == "%" and abs(sum(vals) - 100) > 0.5:
+                        probs.append(f"{where}: bar '{bar.get('label')}' adds to {round(sum(vals), 3)}%, not 100%")
+                if d.get("compare") and not all(any(p.get("label") == d["compare"] for p in bar["parts"]) for bar in bars):
+                    probs.append(f"{where}: compare '{d['compare']}' must be a part of every bar")
+            elif t == "sort":
+                bins = {x.get("id") for x in d.get("bins") or []}
+                items = d.get("items") or []
+                if len(bins) < 2 or len(items) < 4:
+                    probs.append(f"{where}: sort needs 2+ bins and 4+ items")
+                elif any(it.get("bin") not in bins for it in items):
+                    probs.append(f"{where}: every item's bin must be one of {sorted(bins)}")
+                elif len({it.get("bin") for it in items}) < 2:
+                    probs.append(f"{where}: items must use at least 2 bins")
+    return probs
+
+
 def check(note: dict, path: str, cfg: dict) -> list:
-    return (structural_problems(note, cfg) + figure_problems(path) + math_problems(note)
+    return (structural_problems(note, cfg) + figure_problems(path) + math_problems(note) + see_problems(note, cfg.get("source_text", ""))
             + v2_problems(note, cfg.get("figures") or []) + completeness_problems(note, cfg) + depth_problems(note, cfg)
             + coverage_problems(note, cfg))
 

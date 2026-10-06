@@ -165,7 +165,36 @@
     const label = (icon, text) => `<span class="box-label"><i class="fa-solid ${icon}" aria-hidden="true"></i> ${text}</span>`;
 
     function renderBlock(b, ctx) {
-        return `<div class="row" id="blk-${b.id}"><div class="main">${blockMain(b, ctx)}${reviewChip(b)}</div><div class="side">${ctx.sig ? sideNotes(b, ctx) : ''}</div></div>`;
+        return `<div class="row" id="blk-${b.id}"><div class="main">${blockMain(b, ctx)}${seeStrip(b)}${reviewChip(b)}</div><div class="side">${ctx.sig ? sideNotes(b, ctx) : ''}</div></div>`;
+    }
+
+    /* "See it": optional visual explainers (explainers.js) under the block they explain, closed until tapped.
+       b.see = [{type: 'word_roots'|'timeline'|'part_whole'|'sort', data: {...}, label?}]. The text never depends on them. */
+    function seeStrip(b) {
+        if (!b.see || !b.see.length || !window.QXExplain) return '';
+        const chips = b.see.map((v, i) => {
+            const k = QXExplain.kinds[v.type] || { icon: 'fa-eye', label: 'See it' };
+            return `<button type="button" class="see-chip" data-see="${b.id}:${i}" aria-expanded="false"><i class="fa-solid ${k.icon}" aria-hidden="true"></i>${esc(v.label || k.label)}</button>`;
+        }).join('');
+        const panels = b.see.map((v, i) => `<div class="see-panel" data-see-panel="${b.id}:${i}" hidden></div>`).join('');
+        return `<div class="see-strip">${chips}</div>${panels}`;
+    }
+    function toggleSee(btn) {
+        const [bid, i] = btn.dataset.see.split(':');
+        const panel = btn.closest('.main').querySelector(`[data-see-panel="${CSS.escape(btn.dataset.see)}"]`);
+        const blk = [state.note.intro || [], ...state.note.subtopics.map(s => s.blocks)].flat().find(x => x.id === bid);
+        if (!panel || !blk) return;
+        const open = panel.hidden;
+        if (open && !panel.dataset.drawn) {
+            const v = blk.see[+i];
+            panel.innerHTML = QXExplain.render(v.type, v.data, { inline });
+            renderMath(panel);
+            QXExplain.wire(panel);
+            panel.dataset.drawn = '1';
+        }
+        panel.hidden = !open;
+        btn.classList.toggle('on', open);
+        btn.setAttribute('aria-expanded', String(open));
     }
 
     /* "more" blocks (examples, traps, hooks, topper, check…) collapse into a strip of chips.
@@ -215,7 +244,7 @@
                 return `<button type="button" class="chip ${b.type === 'check' ? 'chip-check' : ''} ${slip ? 'chip-slip' : ''} ${open ? 'on' : ''}" data-more="${b.id}" aria-expanded="${open}">
                     <i class="fa-solid ${icon}" aria-hidden="true"></i><span>${inline(name(b))}</span>${slip ? '<span class="chip-flag">you slipped here</span>' : ''}</button>`;
             }).join('');
-            const bodies = group.map(b => `<div class="more-body" id="blk-${b.id}" ${state.open.has(b.id) ? '' : 'hidden'}>${blockMain(b, ctx)}${reviewChip(b)}</div>`).join('');
+            const bodies = group.map(b => `<div class="more-body" id="blk-${b.id}" ${state.open.has(b.id) ? '' : 'hidden'}>${blockMain(b, ctx)}${seeStrip(b)}${reviewChip(b)}</div>`).join('');
             const side = ctx.sig ? group.map(b => sideNotes(b, ctx)).join('') : '';
             html += `<div class="row more-row"><div class="main"><div class="more-strip">${chips}</div>${bodies}</div><div class="side">${side}</div></div>`;
             group = [];
@@ -1383,6 +1412,8 @@
     function wirePractice() {
         const page = $('#nb-page');
         page.addEventListener('click', e => {
+            const see = e.target.closest('[data-see]');
+            if (see) return toggleSee(see);
             const chip = e.target.closest('[data-more]');
             if (chip) return setOpen([chip.dataset.more], !state.open.has(chip.dataset.more));
             const secBtn = e.target.closest('[data-open-sec]');
