@@ -1,4 +1,5 @@
 import os
+import threading
 from supabase import create_client, Client
 from typing import List, Dict, Any, Optional
 import uuid
@@ -8,14 +9,29 @@ from dotenv import load_dotenv
 env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 load_dotenv(env_path)
 
-def get_supabase_client() -> Client:
+_clients: Dict[tuple, Client] = {}
+_clients_lock = threading.Lock()
+
+
+def get_supabase_client(fresh: bool = False) -> Client:
+    """The shared Supabase client. Creating one costs seconds (connection set-up: 3-7 s plus ~3.5 s for its first
+    query, measured 2026-10-05) while queries on a live client take ~0.07 s, so every caller reuses one client per
+    URL/key. fresh=True returns a new, unshared client (for code that must change auth or headers on it)."""
     url: str = os.getenv("SUPABASE_URL", "")
     key: str = os.getenv("SUPABASE_ANON_KEY", "")
-    
+
     if not url or not key or url == "YOUR_SUPABASE_URL_HERE":
         raise Exception("Supabase credentials not configured in .env")
-        
-    return create_client(url, key)
+
+    if fresh:
+        return create_client(url, key)
+    client = _clients.get((url, key))
+    if client is None:
+        with _clients_lock:   # one creation even when several requests arrive at once
+            client = _clients.get((url, key))
+            if client is None:
+                client = _clients[(url, key)] = create_client(url, key)
+    return client
 
 def get_boards() -> List[Dict[str, Any]]:
     client = get_supabase_client()

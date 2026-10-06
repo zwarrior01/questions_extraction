@@ -166,7 +166,7 @@ def _chapter_available_subtopics(chapter_id: Optional[str]) -> Optional[List[Dic
 # ==============================================================================
 
 @router.post("/generate")
-async def api_generate_questions(payload: GenerateQuestionsRequest):
+def api_generate_questions(payload: GenerateQuestionsRequest):
     """
     Triggers question generation using Meta's Model API with 3-Tier Source caching,
     strict question type blueprints, dynamic subtopic mapping, diagnostic keywords, and automatic staging in Supabase.
@@ -217,7 +217,7 @@ async def api_generate_questions(payload: GenerateQuestionsRequest):
 
 
 @router.post("/plan")
-async def api_generate_curriculum_plan(payload: PlanGenerationRequest):
+def api_generate_curriculum_plan(payload: PlanGenerationRequest):
     """
     Generates a balanced curriculum blueprint matrix distributing total_questions across subtopics,
     question types, sections, and difficulties using Meta's Model API.
@@ -304,7 +304,7 @@ async def api_generate_curriculum_plan(payload: PlanGenerationRequest):
 
 
 @router.post("/execute-plan")
-async def api_execute_curriculum_plan(payload: ExecutePlanRequest, background_tasks: BackgroundTasks):
+def api_execute_curriculum_plan(payload: ExecutePlanRequest, background_tasks: BackgroundTasks):
     """
     Executes a human-approved curriculum blueprint matrix asynchronously using BackgroundTasks.
     Returns immediately with status='processing' and session_id to prevent gateway timeouts (502).
@@ -344,7 +344,7 @@ async def api_execute_curriculum_plan(payload: ExecutePlanRequest, background_ta
 
 
 @router.get("/session/{session_id}")
-async def api_get_session_questions(session_id: str):
+def api_get_session_questions(session_id: str):
     """
     Fetches staged questions generated for a specific blueprint execution session.
     """
@@ -374,7 +374,7 @@ async def api_get_session_questions(session_id: str):
 
 
 @router.post("/check-taxonomy")
-async def api_check_chapter_taxonomy(payload: CheckTaxonomyRequest):
+def api_check_chapter_taxonomy(payload: CheckTaxonomyRequest):
     """
     Checks if a chapter already has topics and subtopics stored in Supabase.
     """
@@ -399,7 +399,7 @@ async def api_check_chapter_taxonomy(payload: CheckTaxonomyRequest):
 
 
 @router.post("/extract-taxonomy")
-async def api_extract_chapter_taxonomy(payload: ExtractTaxonomyRequest):
+def api_extract_chapter_taxonomy(payload: ExtractTaxonomyRequest):
     """
     Extracts a canonical hierarchical list of Topics & Subtopics from the provided Textbook Source
     using Meta AI (Senior NCERT Taxonomist).
@@ -434,7 +434,7 @@ async def api_extract_chapter_taxonomy(payload: ExtractTaxonomyRequest):
 
 
 @router.post("/save-taxonomy")
-async def api_save_chapter_taxonomy(payload: SaveTaxonomyRequest):
+def api_save_chapter_taxonomy(payload: SaveTaxonomyRequest):
     """
     Saves approved Topics and Subtopics into Supabase tables `topics` and `subtopics`.
     """
@@ -468,7 +468,7 @@ async def api_save_chapter_taxonomy(payload: SaveTaxonomyRequest):
 # ==============================================================================
 
 @router.post("/submit-batch")
-async def api_submit_verification_batch(payload: Optional[SubmitBatchRequest] = None):
+def api_submit_verification_batch(payload: Optional[SubmitBatchRequest] = None):
     """
     Submits pending, unverified staged questions to the verification model chosen in Settings
     (Gemini/OpenAI Batch API, or grouped direct calls for Muse/DeepSeek). Sets
@@ -498,7 +498,7 @@ async def api_submit_verification_batch(payload: Optional[SubmitBatchRequest] = 
         raise HTTPException(status_code=500, detail=f"Failed to submit verification batch: {str(e)}")
 
 @router.get("/poll-batches")
-async def api_poll_verification_batches(api_key: Optional[str] = Query(None)):
+def api_poll_verification_batches(api_key: Optional[str] = Query(None)):
     """
     Polls active verification batches from Google GenAI Batch API.
     Parses completed results, applies the verification verdict, updates question history,
@@ -517,7 +517,7 @@ async def api_poll_verification_batches(api_key: Optional[str] = Query(None)):
         raise HTTPException(status_code=500, detail=f"Failed to poll verification batches: {str(e)}")
 
 @router.post("/process-corrections")
-async def api_process_corrections(payload: Optional[ProcessCorrectionsRequest] = None):
+def api_process_corrections(payload: Optional[ProcessCorrectionsRequest] = None):
     """
     Finds failed questions (verified=False and needs_human_review=False), injects the verifier's
     critique as strict correction constraints, and triggers Meta's Model API to re-generate fixed versions.
@@ -540,7 +540,7 @@ async def api_process_corrections(payload: Optional[ProcessCorrectionsRequest] =
 
 
 @router.post("/human-correct")
-async def api_human_correct_questions(payload: HumanCorrectRequest):
+def api_human_correct_questions(payload: HumanCorrectRequest):
     """
     Human-initiated question correction and resend with optional fix prompt.
     Reuses the Meta LLM correction pipeline from process_corrections, respecting attempt cap rules.
@@ -563,7 +563,7 @@ async def api_human_correct_questions(payload: HumanCorrectRequest):
 
 
 @router.post("/auto-fix-bulk")
-async def api_auto_fix_bulk(payload: AutoFixBulkRequest):
+def api_auto_fix_bulk(payload: AutoFixBulkRequest):
     """
     Auto-fixes a list of failed staged questions using Meta AI based on Gemini QA verifier remarks.
     """
@@ -590,7 +590,7 @@ async def api_auto_fix_bulk(payload: AutoFixBulkRequest):
 
 
 @router.post("/promote-to-production")
-async def api_promote_to_production(payload: Optional[PromoteQuestionsRequest] = None):
+def api_promote_to_production(payload: Optional[PromoteQuestionsRequest] = None):
     """
     Promotes verified and approved AI-generated staged questions into the production `questions` table
     after applying Unicode->LaTeX normalization and delimiter escaping.
@@ -609,7 +609,7 @@ async def api_promote_to_production(payload: Optional[PromoteQuestionsRequest] =
 # ==============================================================================
 
 @router.get("/manual-review")
-async def api_get_manual_review_queue():
+def api_get_manual_review_queue():
     """
     Retrieves all questions from Supabase staged_questions that have failed automated verification
     multiple times (needs_human_review = True), returning the full verification history and remarks
@@ -665,7 +665,7 @@ def _parse_session_id(session_id: Optional[str]):
 
 
 @router.get("/staged-questions")
-async def api_get_staged_questions(
+def api_get_staged_questions(
     status: Optional[str] = Query("all", description="Filter by status: 'all', 'verified', 'failed', 'unverified'")
 ):
     """
@@ -795,7 +795,7 @@ async def api_get_staged_questions(
 
 
 @router.delete("/staged-questions")
-async def api_delete_staged_questions(payload: DeleteStagedQuestionsRequest):
+def api_delete_staged_questions(payload: DeleteStagedQuestionsRequest):
     """
     Permanently deletes the given staged questions from Supabase staged_questions.
     Irreversible. Rows already promoted to production are unaffected (their data
@@ -830,7 +830,7 @@ async def api_delete_staged_questions(payload: DeleteStagedQuestionsRequest):
 
 
 @router.put("/staged-questions/{staged_id}")
-async def api_update_staged_question(staged_id: str, payload: UpdateStagedQuestionRequest):
+def api_update_staged_question(staged_id: str, payload: UpdateStagedQuestionRequest):
     """
     Updates a question in Supabase staged_questions. If approve is True, marks verified = True,
     sets needs_human_review = False, and logs human review resolution in history.
@@ -920,7 +920,7 @@ async def api_update_staged_question(staged_id: str, payload: UpdateStagedQuesti
 
 
 @router.post("/relink-subtopics")
-async def api_relink_subtopics(payload: RelinkSubtopicsRequest):
+def api_relink_subtopics(payload: RelinkSubtopicsRequest):
     """
     (Re)links staged questions to subtopics of their chapter using the shared resolver
     (compact LLM classification with short keys, lexical fallback). Fixes questions that
@@ -989,7 +989,7 @@ async def api_relink_subtopics(payload: RelinkSubtopicsRequest):
 
 
 @router.post("/requeue-latex-failures")
-async def api_requeue_latex_failures():
+def api_requeue_latex_failures():
     """
     LaTeX/formatting is no longer a verification failure (the app normalises it).
     Questions previously failed ONLY for formatting are reset to unverified (their attempt is
@@ -1019,7 +1019,7 @@ async def api_requeue_latex_failures():
 
 
 @router.get("/coverage/{chapter_id}")
-async def api_chapter_coverage(chapter_id: str):
+def api_chapter_coverage(chapter_id: str):
     """Existing questions per subtopic/type (incl. exemplar) and what still needs generating."""
     from backend.services.coverage_service import get_chapter_coverage
     try:

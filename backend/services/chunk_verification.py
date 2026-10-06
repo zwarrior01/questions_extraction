@@ -201,15 +201,27 @@ def ask_models(prompts: Dict[str, str], label: str) -> Tuple[Dict[str, Dict[str,
                 results[k] = {**body, "_model": primary}
                 cost["usd"] += usd
     if failed and fallback:
-        try:
-            texts, usd, batch_id = _batch(fallback, failed, label)
-            cost.update(usd=cost["usd"] + usd, fallback_used=len(texts), batch_id=batch_id)
-            for k, raw in texts.items():
-                body = _parse_json(raw)
-                if body:
-                    results[k] = {**body, "_model": f"{fallback} (batch)"}
-        except Exception as e:
-            cost["errors"].append(f"fallback batch: {type(e).__name__}: {str(e)[:160]}")
+        from backend.services.model_registry import get_fallback_mode
+        if get_fallback_mode() == "batch":   # opt-in: half price, but can take up to the batch window
+            try:
+                texts, usd, batch_id = _batch(fallback, failed, label)
+                cost.update(usd=cost["usd"] + usd, fallback_used=len(texts), batch_id=batch_id)
+                for k, raw in texts.items():
+                    body = _parse_json(raw)
+                    if body:
+                        results[k] = {**body, "_model": f"{fallback} (batch)"}
+            except Exception as e:
+                cost["errors"].append(f"fallback batch: {type(e).__name__}: {str(e)[:160]}")
+        else:
+            for k, p in failed.items():
+                try:
+                    raw, usd = _realtime(fallback, p)
+                    body = _parse_json(raw)
+                    if body:
+                        results[k] = {**body, "_model": fallback}
+                        cost.update(usd=cost["usd"] + usd, fallback_used=cost["fallback_used"] + 1)
+                except Exception as e:
+                    cost["errors"].append(f"fallback {k}: {type(e).__name__}: {str(e)[:160]}")
     cost["usd"] = round(cost["usd"], 6)
     return results, cost
 

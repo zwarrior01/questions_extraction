@@ -189,7 +189,7 @@ class ReviewQueueDecisionRequest(BaseModel):
 # =========================================================================
 
 @router.post("/transcript", response_model=YouTubeTranscriptResponse)
-async def api_fetch_youtube_transcript(payload: YouTubeTranscriptRequest):
+def api_fetch_youtube_transcript(payload: YouTubeTranscriptRequest):
     """
     Fetch timestamped transcript for a YouTube video URL or ID (Stage 0).
     """
@@ -211,7 +211,7 @@ async def api_fetch_youtube_transcript(payload: YouTubeTranscriptRequest):
 
 
 @router.post("/localize-topics", response_model=YouTubeLocalizeTopicsResponse)
-async def api_localize_topics_layer1(payload: YouTubeLocalizeTopicsRequest):
+def api_localize_topics_layer1(payload: YouTubeLocalizeTopicsRequest):
     """
     Executes Layer 1 embedding-based topic localization against chapter taxonomy
     using argmax topic assignment, confidence-aware smoothing, oscillation detection,
@@ -270,7 +270,7 @@ async def api_localize_topics_layer1(payload: YouTubeLocalizeTopicsRequest):
 
 
 @router.post("/localize-subtopics")
-async def api_localize_subtopics_layer2(payload: YouTubeLocalizeSubtopicsRequest):
+def api_localize_subtopics_layer2(payload: YouTubeLocalizeSubtopicsRequest):
     """
     Executes Layer 2 embedding-based subtopic localization, scoped inside each
     already-detected Layer 1 topic window (or a single target_topic_id).
@@ -313,7 +313,7 @@ async def api_localize_subtopics_layer2(payload: YouTubeLocalizeSubtopicsRequest
 
 
 @router.get("/review-queue")
-async def api_list_review_queue(
+def api_list_review_queue(
     video_id: Optional[str] = Query(None, description="YouTube video ID (11-char), filters to that video"),
     chapter_id: Optional[str] = Query(None, description="Chapter UUID, filters to that chapter"),
     status: Optional[str] = Query("pending", description="pending | approved | rejected | merged"),
@@ -336,7 +336,7 @@ async def api_list_review_queue(
 
 
 @router.post("/review-queue/{item_id}/decision")
-async def api_apply_review_decision(item_id: str, payload: ReviewQueueDecisionRequest):
+def api_apply_review_decision(item_id: str, payload: ReviewQueueDecisionRequest):
     """
     Applies a human reviewer's decision to a single review queue item.
     Only on 'approve' does anything write to topics/subtopics or video_subtopic_segments —
@@ -364,7 +364,7 @@ async def api_apply_review_decision(item_id: str, payload: ReviewQueueDecisionRe
 
 
 @router.post("/review-queue/bulk-decide")
-async def api_bulk_apply_review_decision(payload: BulkReviewDecisionRequest):
+def api_bulk_apply_review_decision(payload: BulkReviewDecisionRequest):
     """
     Applies a review decision (approve or reject) across multiple review queue IDs in one call.
     """
@@ -383,7 +383,7 @@ async def api_bulk_apply_review_decision(payload: BulkReviewDecisionRequest):
 
 
 @router.post("/review-queue/generate-questions")
-async def api_generate_questions_from_review_item(payload: GenerateQuestionsFromReviewItemRequest):
+def api_generate_questions_from_review_item(payload: GenerateQuestionsFromReviewItemRequest):
     """
     Approves a video topic segment (if still pending) and immediately triggers question generation
     using the existing llm_generation_service.py pipeline.
@@ -525,7 +525,7 @@ async def api_generate_questions_from_review_item(payload: GenerateQuestionsFrom
 
 
 @router.post("/review-queue/batch-generate-questions")
-async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQuestionsRequest):
+def api_batch_generate_questions_from_review_items(payload: BatchGenerateQuestionsRequest):
     """
     Batch question generation across multiple approved topics from the YouTube Agent Ingest flow.
 
@@ -913,7 +913,7 @@ async def api_batch_generate_questions_from_review_items(payload: BatchGenerateQ
 
 
 @router.get("/parse-id")
-async def api_parse_video_id(url_or_id: str = Query(..., description="YouTube URL or video ID")):
+def api_parse_video_id(url_or_id: str = Query(..., description="YouTube URL or video ID")):
     """
     Helper endpoint to extract and validate an 11-char video ID from any URL.
     """
@@ -925,7 +925,7 @@ async def api_parse_video_id(url_or_id: str = Query(..., description="YouTube UR
 
 
 @router.get("/diagnostics")
-async def api_layer1_diagnostics(
+def api_layer1_diagnostics(
     video_id: str = Query("mE8w2uxm6XY", description="YouTube video ID"),
     chapter_id: str = Query("70e43fcc-4ea1-4294-8d81-b6a797b5ca8a", description="Chapter ID"),
     chunk_duration_sec: int = Query(DEFAULT_CHUNK_DURATION_SECONDS, description="Chunk duration in seconds"),
@@ -1128,7 +1128,7 @@ async def api_layer1_diagnostics(
 
 
 @router.post("/promote-cache-to-supabase")
-async def api_promote_cache_to_supabase():
+def api_promote_cache_to_supabase():
     """
     On-demand administrative promotion: Copies local SQLite video_transcripts
     and video_chunk_embeddings cache rows into Supabase (with pgvector embeddings).
@@ -1143,7 +1143,7 @@ async def api_promote_cache_to_supabase():
 
 
 @router.delete("/cache")
-async def api_clear_chunk_cache(video_id: Optional[str] = Query(None, description="Optional video ID to clear")):
+def api_clear_chunk_cache(video_id: Optional[str] = Query(None, description="Optional video ID to clear")):
     """
     Clears local SQLite chunk embeddings cache for a specific video or all videos.
     """

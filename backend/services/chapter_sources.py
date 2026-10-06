@@ -109,10 +109,20 @@ def _textbook_text_from_chunks(chapter_id: str) -> str:
 
 
 def get_chapter_textbook_text(chapter_id: str, chapter: Optional[Dict[str, Any]] = None) -> Tuple[str, Dict[str, Any]]:
-    """Returns (full_text, info). Tries the PDF first, then embedded textbook_chunks."""
+    """Returns (full_text, info). Tries the chapter's Terra transcription first (exact text and LaTeX formulas,
+    see terra_textbook.py), then the PDF text layer, then embedded textbook_chunks."""
     chapter = chapter or get_chapter_record(chapter_id) or {}
     url = (chapter.get("textbook_url") or "").strip()
     info: Dict[str, Any] = {"url": url, "origin": None, "error": None}
+    if os.getenv("TEXTBOOK_TEXT_SOURCE", "terra") != "pdf":   # set TEXTBOOK_TEXT_SOURCE=pdf to force the classic text
+        try:
+            from backend.services.terra_textbook import chapter_pages_text
+            pages = chapter_pages_text(chapter_id)
+            if pages and len("".join(pages).strip()) >= 200:
+                info.update(origin="terra", quality=text_quality(pages), repaired_chars=0, pages=len(pages))
+                return "\n\n".join(pages), info
+        except Exception as e:
+            info["terra_error"] = str(e)[:200]
     if url:
         try:
             text = load_document_text(url)

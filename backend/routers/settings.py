@@ -2,11 +2,12 @@
 Model settings: which model runs each task.
 
 - GET  /api/settings/models         -> catalog + effective model per task
-- PUT  /api/settings/models         -> {"tasks": {"generation": {"model": "...", "fallback": "..."}}}
+- PUT  /api/settings/models         -> {"tasks": {"generation": {"model": "...", "fallback": "..."}},
+                                        "fallback_mode": "realtime" | "batch"}
 - POST /api/settings/models/reset   -> back to built-in defaults
 """
 
-from typing import Dict
+from typing import Dict, Optional
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -18,23 +19,26 @@ router = APIRouter(prefix="/api/settings", tags=["Settings"])
 
 class ModelSettingsUpdate(BaseModel):
     tasks: Dict[str, Dict[str, str]] = Field(default_factory=dict)
+    fallback_mode: Optional[str] = None   # "realtime" (default) | "batch" (OpenAI Batch API, half price, slow)
 
 
 @router.get("/models")
-async def get_model_settings():
+def get_model_settings():
     return model_registry.get_settings()
 
 
 @router.put("/models")
-async def put_model_settings(payload: ModelSettingsUpdate):
+def put_model_settings(payload: ModelSettingsUpdate):
     try:
+        if payload.fallback_mode:
+            model_registry.set_fallback_mode(payload.fallback_mode)
         return model_registry.update_settings(payload.tasks)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 
 @router.post("/models/reset")
-async def reset_model_settings():
+def reset_model_settings():
     return model_registry.reset_settings()
 
 
@@ -51,7 +55,7 @@ def _count(query) -> int:
 
 
 @overview_router.get("/overview")
-async def get_overview():
+def get_overview():
     from datetime import datetime, timedelta
 
     pipeline = {"staged": None, "pending": None, "failed": None, "needs_review": None,

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Q-Extract AI Ã‚Â· Question Bank Studio</title>
+    <title>Q-Extract AI · Question Bank Studio</title>
     <meta name="description" content="Create, extract, verify and publish exam-grade NEET/JEE questions.">
     <script>/* apply the saved theme before first paint (no flash) */
     (function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
@@ -2082,6 +2082,82 @@
                                 <i class="fa-solid fa-play"></i>
                                 <span id="emb-start-btn-text">Embed Textbook</span>
                             </button>
+                        </div>
+                    </div>
+
+                    <!-- Terra textbook path (main path while GPT Terra tokens are free) -->
+                    <div id="terra-card" class="card glass-card" style="border: 1px solid rgba(10, 143, 204, 0.35);">
+                        <div class="card-header" style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+                            <div style="min-width: 0;">
+                                <h3 style="display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                                    <i class="fa-solid fa-wand-magic-sparkles" style="color: #0A8FCC;"></i>
+                                    Terra textbook path
+                                </h3>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0; max-width: 75ch;">
+                                    Terra copies every page exactly, splits it by topic and subtopic, crops the figures and embeds the chunks.
+                                    The chapter's chunks in <code>textbook_chunks</code> are replaced; its old chunks and embeddings are deleted.
+                                </p>
+                            </div>
+                            <div class="terra-modes" role="tablist" style="display: flex; gap: 6px;">
+                                <button type="button" class="btn btn-outline btn-xs terra-mode active" data-mode="existing" role="tab" aria-selected="true">Selected chapter</button>
+                                <button type="button" class="btn btn-outline btn-xs terra-mode" data-mode="new" role="tab" aria-selected="false">New chapters from URLs</button>
+                            </div>
+                        </div>
+
+                        <!-- A. the chapter selected above -->
+                        <div id="terra-existing-panel">
+                            <div id="terra-chapter-status" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px;">
+                                <div class="terra-stat"><span>Latest run</span><b id="terra-stat-run">–</b></div>
+                                <div class="terra-stat"><span>Chunks</span><b id="terra-stat-chunks">–</b></div>
+                                <div class="terra-stat"><span>Not embedded</span><b id="terra-stat-noemb">–</b></div>
+                                <div class="terra-stat"><span>Pages to review</span><b id="terra-stat-review">–</b></div>
+                                <div class="terra-stat"><span>Figures</span><b id="terra-stat-figs">–</b></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                                <span id="terra-existing-hint" style="font-size: 12px; color: var(--text-muted);">Select a chapter above.</span>
+                                <button class="btn btn-primary" id="terra-run-btn" disabled style="min-width: 220px; font-weight: 600; background: linear-gradient(135deg, #0A8FCC, #06B6D4); border-color: #0A8FCC;">
+                                    <i class="fa-solid fa-play"></i> <span>Run Terra path for this chapter</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- B. new chapters, one per URL, in the subject selected above -->
+                        <div id="terra-new-panel" hidden>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label for="terra-urls"><i class="fa-solid fa-link"></i> Chapter PDF links <span style="font-weight: normal; color: var(--text-muted); font-size: 11px;">(one chapter per link, one link per line; uses the Board, Class and Subject selected above)</span></label>
+                                <textarea id="terra-urls" rows="4" placeholder="https://drive.google.com/file/d/.../view&#10;https://ncert.nic.in/textbook/pdf/kebo114.pdf" style="width: 100%; font-size: 13px; font-family: var(--font-mono, monospace);"></textarea>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+                                <span id="terra-new-hint" style="font-size: 12px; color: var(--text-muted);">Terra reads the first pages of each PDF to find its chapter number and title. Nothing is saved until you confirm.</span>
+                                <button class="btn btn-outline" id="terra-detect-btn" disabled><i class="fa-solid fa-magnifying-glass"></i> Detect chapters</button>
+                            </div>
+                            <div id="terra-detect-wrap" hidden>
+                                <div style="overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                                    <table id="terra-detect-table" class="terra-table">
+                                        <thead><tr><th>No.</th><th>Chapter name</th><th>Pages</th><th>Terra tokens</th><th>What to do</th><th>Notes</th></tr></thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px;">
+                                    <span id="terra-total" style="font-size: 12px; color: var(--text-muted);"></span>
+                                    <button class="btn btn-primary" id="terra-create-btn" style="min-width: 220px; font-weight: 600; background: linear-gradient(135deg, #0A8FCC, #06B6D4); border-color: #0A8FCC;">
+                                        <i class="fa-solid fa-play"></i> <span>Create chapters and run</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- progress of a running job -->
+                        <div id="terra-progress" hidden style="margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 14px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 600; gap: 10px;">
+                                <span id="terra-progress-label" style="color: var(--text-muted); min-width: 0; overflow-wrap: anywhere;">Starting...</span>
+                                <span id="terra-progress-pct" style="color: #0A8FCC;">0%</span>
+                            </div>
+                            <div style="width: 100%; height: 10px; background: rgba(0, 0, 0, 0.3); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color); margin-bottom: 10px;">
+                                <div id="terra-progress-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #0A8FCC, #06B6D4); transition: width 0.3s ease;"></div>
+                            </div>
+                            <ul id="terra-chapter-list" style="list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; font-size: 12px;"></ul>
+                            <div id="terra-log" style="background: rgba(10, 15, 29, 0.85); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px; font-family: 'Consolas', 'Fira Code', monospace; font-size: 12px; color: #CBD5E1; max-height: 200px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;"></div>
                         </div>
                     </div>
 

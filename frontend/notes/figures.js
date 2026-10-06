@@ -1032,6 +1032,266 @@
         }
     };
 
+    /* ---- concept_tree: a classification chart (boxes joined by elbow lines, as books draw them). To understand it:
+       tap a box for what puts a thing there (its test, from the chapter) and the chapter's examples; or a sorting quiz
+       where the student taps the box a substance belongs in and, when wrong, gets the question to ask at the branch
+       where the choice went astray. Presets carry the chapter's own tree, tests and examples. */
+    const TREE_PRESETS = {
+        // NCERT Chemistry 11, Ch 1, §1.2.2 and Fig 1.2; every test and example is from the text of §1.2
+        matter: {
+            root: {
+                id: 'matter', label: 'Matter', test: 'Anything which has mass and occupies space.',
+                question: 'Are all its particles the same in chemical nature?',
+                examples: ['book', 'pen', 'water', 'air', 'living beings'],
+                children: [
+                    { id: 'mixtures', label: 'Mixtures', test: 'Particles of two or more pure substances, present in any ratio, so the composition is variable. The components can be separated by physical methods (hand-picking, filtration, crystallisation, distillation).',
+                      question: 'Is its composition uniform throughout?', examples: ['sugar solution', 'air', 'tea'],
+                      children: [
+                          { id: 'homogeneous', label: 'Homogeneous Mixtures', test: 'The components mix completely: their particles are spread evenly, so the composition is the same throughout.', examples: ['sugar solution', 'air'] },
+                          { id: 'heterogeneous', label: 'Heterogeneous Mixtures', test: 'The composition is not uniform throughout, and sometimes the different components can be seen.', examples: ['salt and sugar', 'grains and pulses with stones'] }
+                      ] },
+                    { id: 'pure', label: 'Pure Substances', test: 'All the particles are the same in chemical nature, so the composition is fixed.',
+                      question: 'Are its particles made of only one type of atom?', examples: ['copper', 'silver', 'gold', 'water', 'glucose'],
+                      children: [
+                          { id: 'elements', label: 'Elements', test: 'Particles of only one type of atom: single atoms (sodium, copper) or molecules of two or more like atoms (H₂, N₂, O₂).', examples: ['sodium', 'copper', 'silver', 'hydrogen', 'oxygen'] },
+                          { id: 'compounds', label: 'Compounds', test: 'Atoms of different elements joined in a fixed, definite ratio. Only chemical methods can separate them, and the compound\'s properties differ from its elements\'.', examples: ['water', 'ammonia', 'carbon dioxide', 'sugar'] }
+                      ] }
+                ]
+            },
+            quiz: [
+                { name: 'sugar solution', answer: 'homogeneous', why: 'the sugar spreads evenly through the water: every drop is the same' },
+                { name: 'salt and sugar', answer: 'heterogeneous', why: 'two kinds of crystals lie side by side; the mix is not the same everywhere' },
+                { name: 'copper', answer: 'elements', why: 'its particles are copper atoms, one type of atom only' },
+                { name: 'water', answer: 'compounds', why: 'every molecule is H₂O: hydrogen and oxygen in a fixed 2 : 1 ratio, split only by chemical methods' },
+                { name: 'air', answer: 'homogeneous', why: 'its gases mix completely, so its composition is uniform throughout' },
+                { name: 'oxygen gas', answer: 'elements', why: 'O₂ molecules have two atoms, but both are oxygen: one type of atom' },
+                { name: 'glucose', answer: 'compounds', why: 'carbon, hydrogen and oxygen in a fixed ratio; physical methods cannot separate them' },
+                { name: 'grains and pulses with stones', answer: 'heterogeneous', why: 'the parts can be seen and picked out by hand' },
+                { name: 'carbon dioxide', answer: 'compounds', why: 'one carbon atom and two oxygen atoms in every molecule' },
+                { name: 'sodium', answer: 'elements', why: 'its particles are sodium atoms' },
+                { name: 'ammonia', answer: 'compounds', why: 'nitrogen and hydrogen combined in a fixed ratio (NH₃)' }
+            ]
+        }
+    };
+    function wrapWords(s, max) {
+        const out = [];
+        String(s || '').split('\n').forEach(par => {
+            let cur = '';
+            par.split(/\s+/).filter(Boolean).forEach(w => { if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+            out.push(cur);
+        });
+        return out;
+    }
+    // the tree with every node's place: leaves side by side (a wider gap between families), parents over their children
+    function treeOf(p) {
+        const pre = p.preset ? TREE_PRESETS[p.preset] : null;
+        const root = p.root || (pre && pre.root), quiz = p.items || (pre && pre.quiz) || [];
+        const nodes = [], byId = {};
+        const FS = 17, LH = 20;
+        const walk = (n, depth, parent) => {
+            const id = String(n.id || partKey(n.label));
+            const lines = String(n.label).includes('\n') ? String(n.label).split('\n') : wrapWords(n.label, 16);
+            const w = Math.max(84, Math.max(...lines.map(l => visibleText(l).length)) * FS * 0.54 + 26), h = lines.length * LH + 18;
+            const m = { n, id, depth, parent, lines, w, h, kids: [] };
+            nodes.push(m);
+            if (byId[id]) m.dup = true;
+            byId[id] = m;
+            (n.children || []).forEach(c => m.kids.push(walk(c, depth + 1, m)));
+            return m;
+        };
+        const top = walk(root, 0, null);
+        const leaves = nodes.filter(m => !m.kids.length);
+        let cursor = 0;
+        leaves.forEach((m, i) => {
+            const gap = i ? (leaves[i - 1].parent === m.parent ? 18 : 46) : 0;
+            m.x = cursor + gap + m.w / 2; cursor = m.x + m.w / 2;
+        });
+        const centre = m => { if (m.kids.length) { m.kids.forEach(centre); m.x = (m.kids[0].x + m.kids[m.kids.length - 1].x) / 2; } };
+        centre(top);
+        // a wide parent can overlap its neighbour on the same row: push everything to its right along
+        const depthMax = Math.max(...nodes.map(m => m.depth));
+        const subtree = m => [m, ...m.kids.flatMap(subtree)];
+        for (let pass = 0; pass < 20; pass++) {
+            let moved = false;
+            for (let d = 0; d <= depthMax; d++) {
+                const row = nodes.filter(m => m.depth === d).sort((a, b) => a.x - b.x);
+                row.slice(1).forEach((m, i) => {
+                    const need = row[i].x + row[i].w / 2 + 24 - (m.x - m.w / 2);
+                    if (need > 0.5) {
+                        const first = leaves.indexOf(subtree(m).filter(k => !k.kids.length)[0]);
+                        leaves.slice(first).forEach(k => { k.x += need; });
+                        centre(top);
+                        moved = true;
+                    }
+                });
+            }
+            if (!moved) break;
+        }
+        const minX = Math.min(...nodes.map(m => m.x - m.w / 2)), maxX = Math.max(...nodes.map(m => m.x + m.w / 2));
+        const rowH = Math.max(...nodes.map(m => m.h)) + 56, W = Math.max(560, maxX - minX + 40), off = (W - (maxX - minX)) / 2 - minX;
+        nodes.forEach(m => { m.x += off; m.y = 20 + m.depth * rowH; });
+        const pathTo = id => { const out = []; for (let m = byId[id]; m; m = m.parent) out.unshift(m); return out; };
+        return { top, nodes, byId, leaves, quiz, W, H: 20 + depthMax * rowH + Math.max(...nodes.map(m => m.h)) + 16, pathTo, FS, LH };
+    }
+    // the hint after a wrong tap: the question to ask where the right and the tapped boxes part ways
+    function treeHint(t, item, tapped) {
+        const a = t.pathTo(item.answer), b = t.pathTo(tapped), mine = t.byId[tapped];
+        if (a.includes(mine)) return `Yes, ${item.name} is in ${visibleText(mine.n.label).toLowerCase()}. Go one box further down: ${mine.n.question || 'which of these fits?'}`;
+        let i = 0;
+        while (i < a.length && i < b.length && a[i] === b[i]) i++;
+        const fork = a[i - 1];
+        return `Not ${visibleText(mine.n.label).toLowerCase()}: ${mine.n.test || ''} Ask at "${visibleText(fork.n.label)}": ${fork.n.question || 'which branch fits?'}`;
+    }
+    FAMILIES.concept_tree = {
+        title: 'Classification chart (concept tree): tap a box, or sort substances into it',
+        use_when: 'Any textbook classification chart drawn as boxes joined by lines: matter into mixtures and pure substances '
+            + '(NCERT Chem 11 Fig 1.2, preset "matter"), kinds of numbers, forces, tissues. To understand it: tap a box for '
+            + 'its test and the chapter\'s examples (explore), or a quiz where the student taps the box a substance belongs '
+            + 'in and gets the question to ask at the branch where they went wrong.',
+        subjects: ['Chemistry', 'Physics', 'Biology', 'Mathematics', 'Social Science'],
+        params: {
+            preset: { type: 'string', enum: Object.keys(TREE_PRESETS), desc: 'a chapter\'s own tree with its tests, examples and quiz' },
+            root: { type: 'object', desc: 'or your own tree: {id, label, test, question, examples: [...], children: [...]}; label may contain \\n' },
+            items: { type: 'array', desc: 'quiz items {name, answer: <node id>, why} (default: the preset\'s)' },
+            selected: { type: 'string', desc: 'explore: the box whose test and examples are shown (a tap)' },
+            quiz: { type: 'boolean', desc: 'the sorting quiz: tap the box where the substance belongs' },
+            quiz_at: { type: 'number', min: 0, desc: 'quiz: which item (0 = first)' },
+            picked: { type: 'string', desc: 'quiz: the right box, once found' },
+            wrong: { type: 'array', desc: 'quiz: wrong taps on this item' },
+            score: { type: 'number', min: 0, desc: 'quiz: items right at the first tap' },
+            tried: { type: 'number', min: 0, desc: 'quiz: items finished' }
+        },
+        parts: 'node-<id> for each box (with its line to the parent)',
+        example: { preset: 'matter' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.root != null && (typeof p.root !== 'object' || Array.isArray(p.root))) errs.push('root must be an object');
+            if (errs.length) return errs;
+            if (!p.root && !p.preset) return ['give a preset or a root'];
+            const bad = [];
+            const check = (n, d) => {
+                if (!n || typeof n !== 'object' || !n.label) return bad.push('every node needs a label');
+                if (d > 4) return bad.push('at most 5 levels');
+                if (n.children != null && !Array.isArray(n.children)) return bad.push(`${n.label}: children must be a list`);
+                (n.children || []).forEach(c => check(c, d + 1));
+            };
+            check(p.root || TREE_PRESETS[p.preset].root, 0);
+            if (bad.length) return bad;
+            const t = treeOf(p);
+            if (t.nodes.some(m => m.dup)) errs.push('node ids must be unique');
+            if (t.leaves.length > 9) errs.push('at most 9 boxes in the bottom row');
+            if (p.selected != null && !t.byId[p.selected]) errs.push(`selected: no box "${p.selected}"`);
+            t.quiz.forEach((q, i) => { if (!q || !q.name || !t.byId[q.answer]) errs.push(`items[${i}] needs a name and an answer that is a box id`); });
+            if (p.quiz && !t.quiz.length) errs.push('the quiz needs items');
+            if (p.quiz_at != null && (!Number.isInteger(p.quiz_at) || p.quiz_at >= t.quiz.length)) errs.push(`quiz_at must be a whole number below ${t.quiz.length}`);
+            if (p.picked != null && !t.byId[p.picked]) errs.push(`picked: no box "${p.picked}"`);
+            (p.wrong || []).forEach(w => { if (!t.byId[w]) errs.push(`wrong: no box "${w}"`); });
+            return errs;
+        },
+        act(p, action) {
+            const t = treeOf(p);
+            if (action === 'next' && p.quiz) return Object.assign({}, p, { quiz_at: ((p.quiz_at || 0) + 1) % t.quiz.length, picked: null, wrong: [] });
+            const m = /^node:(.+)$/.exec(action || '');
+            if (!m || !t.byId[m[1]]) return null;
+            if (!p.quiz) return Object.assign({}, p, { selected: p.selected === m[1] ? null : m[1] });
+            if (p.picked) return null;
+            const item = t.quiz[p.quiz_at || 0], wrong = p.wrong || [];
+            if (m[1] === item.answer) return Object.assign({}, p, { picked: m[1], score: (p.score || 0) + (wrong.length ? 0 : 1), tried: (p.tried || 0) + 1 });
+            return Object.assign({}, p, { wrong: wrong.includes(m[1]) ? wrong : wrong.concat([m[1]]) });
+        },
+        compute(p) {
+            const t = treeOf(p);
+            const out = { boxes: t.nodes.map(m => ({ id: m.id, label: visibleText(m.n.label).replace(/\n/g, ' '), level: m.depth, parent: m.parent ? m.parent.id : null })) };
+            if (p.selected) { const s = t.byId[p.selected]; Object.assign(out, { selected: s.id, path: t.pathTo(s.id).map(m => m.id), test: s.n.test || null, examples: s.n.examples || [] }); }
+            if (p.quiz) {
+                const item = t.quiz[p.quiz_at || 0], wrong = p.wrong || [];
+                Object.assign(out, { item: item.name, answer: item.answer, picked: p.picked || null, right: p.picked === item.answer,
+                    hint: !p.picked && wrong.length ? treeHint(t, item, wrong[wrong.length - 1]) : null, why: p.picked ? item.why : null,
+                    score: p.score || 0, tried: p.tried || 0, of: t.quiz.length });
+            }
+            return out;
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.quiz) return [['sort', c.item], ['score', `${c.score} right first time, of ${c.tried}`], ['now', c.right ? 'right: tap Next' : c.hint ? 'try again (hint below the chart)' : 'tap a box', c.right ? 'good' : c.hint ? 'bad' : undefined]];
+            if (c.selected) return [['box', c.path.map(id => visibleText(treeOf(p).byId[id].n.label).replace(/\n/g, ' ')).join(' → ')]];
+            return [['tap', 'a box to see what puts a thing there']];
+        },
+        render(p, id, label) {
+            const t = treeOf(p), FS = t.FS, LH = t.LH;
+            const item = p.quiz ? t.quiz[p.quiz_at || 0] : null, wrong = p.wrong || [];
+            const lit = new Set(p.selected ? t.pathTo(p.selected).map(m => m.id) : p.picked ? t.pathTo(p.picked).map(m => m.id) : []);
+            const GOOD = 'var(--green, #1E7B4E)', BAD = 'var(--red, #C0392B)', LIT = 'var(--amber, #A86A12)';
+            let s = `<defs><linearGradient id="${id}-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3F8"/><stop offset="0.55" stop-color="#FAD3E4"/><stop offset="1" stop-color="#F0B1CC"/></linearGradient>`
+                + `<linearGradient id="${id}-good" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1FBF5"/><stop offset="1" stop-color="#BFE6CF"/></linearGradient>`
+                + `<linearGradient id="${id}-bad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4F2"/><stop offset="1" stop-color="#F3C1BA"/></linearGradient></defs>`;
+            // elbow lines: down from the parent, along, down into each child
+            t.nodes.filter(m => m.kids.length).forEach(m => {
+                const yb = m.y + m.h, yc = m.kids[0].y, ym = (yb + yc) / 2, xs = m.kids.map(k => k.x);
+                s += `<g style="stroke:var(--ink, #22357A);fill:none" stroke-width="1.5"><path d="M${num(m.x, 1)},${num(yb, 1)} V${num(ym, 1)} M${num(Math.min(...xs), 1)},${num(ym, 1)} H${num(Math.max(...xs), 1)}"/></g>`;
+                m.kids.forEach(k => {
+                    const on = lit.has(k.id) && lit.has(m.id);
+                    s += `<g data-figpart="${esc(id)}:node-${esc(k.id)}"><path d="M${num(k.x, 1)},${num(ym, 1)} V${num(k.y, 1)}${on ? ` M${num(m.x, 1)},${num(ym, 1)} H${num(k.x, 1)}` : ''}" style="stroke:${on ? LIT : 'var(--ink, #22357A)'};fill:none" stroke-width="${on ? 3 : 1.5}"/></g>`;
+                });
+                if (lit.has(m.id) && m.kids.some(k => lit.has(k.id))) s += `<path d="M${num(m.x, 1)},${num(yb, 1)} V${num(ym, 1)}" style="stroke:${LIT};fill:none" stroke-width="3"/>`;
+            });
+            t.nodes.forEach(m => {
+                const x0 = m.x - m.w / 2, isLit = lit.has(m.id), isSel = p.selected === m.id;
+                const right = p.quiz && p.picked === m.id, isWrong = p.quiz && !p.picked && wrong.includes(m.id);
+                const fill = right ? `url(#${id}-good)` : isWrong ? `url(#${id}-bad)` : `url(#${id}-box)`;
+                const stroke = right ? GOOD : isWrong ? BAD : isSel ? LIT : '#7A2550';
+                const act = ` data-act="node:${esc(m.id)}" tabindex="0" role="button" aria-label="${esc(visibleText(m.n.label).replace(/\n/g, ' '))}" style="cursor:pointer"`;
+                s += `<g data-figpart="${esc(id)}:node-${esc(m.id)}"${act}>`
+                    + `<rect x="${num(x0 + 3, 1)}" y="${num(m.y + 4, 1)}" width="${num(m.w, 1)}" height="${m.h}" rx="3" style="fill:rgba(60,20,40,.16)"/>`
+                    + `<rect x="${num(x0, 1)}" y="${m.y}" width="${num(m.w, 1)}" height="${m.h}" rx="3" style="fill:${fill};stroke:${stroke}" stroke-width="${isSel || right || isWrong ? 3 : isLit ? 2.2 : 1.4}"/>`
+                    + `<text x="${num(m.x, 1)}" y="${num(m.y + 9 + FS * 0.92, 1)}" font-size="${FS}" font-weight="700" text-anchor="middle" style="fill:#2A1420">`
+                    + m.lines.map((l, i) => `<tspan x="${num(m.x, 1)}"${i ? ` dy="${LH}"` : ''}>${richText(l)}</tspan>`).join('') + '</text></g>';
+            });
+            // below the chart: the tapped box explained, or the quiz card
+            let y = t.H + 6, panel = '';
+            const W = t.W, put = (txt, o = {}) => {
+                wrapWords(txt, o.chars || Math.floor((W - 48) / ((o.size || 16) * 0.5))).forEach(ln => {
+                    panel += `<text x="${o.x || 24}" y="${num(y + (o.size || 16), 1)}" font-size="${o.size || 16}"${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || 'var(--ink, #22357A)'}">${richText(ln)}</text>`;
+                    y += (o.size || 16) * 1.3;
+                });
+                y += 4;
+            };
+            const chips = (list, col) => {
+                let x = 24, cy = y + 4;
+                list.forEach(e => {
+                    const w = visibleText(e).length * 15 * 0.5 + 22;
+                    if (x + w > W - 20) { x = 24; cy += 32; }
+                    panel += `<rect x="${num(x, 1)}" y="${num(cy, 1)}" width="${num(w, 1)}" height="25" rx="12.5" style="fill:#FFF7FB;stroke:${col}" stroke-width="1.3"/><text x="${num(x + w / 2, 1)}" y="${num(cy + 17.5, 1)}" font-size="15" text-anchor="middle" style="fill:var(--ink, #22357A)">${richText(e)}</text>`;
+                    x += w + 8;
+                });
+                y = cy + 36;
+            };
+            if (p.quiz) {
+                const c = this.compute(p);
+                panel += `<rect x="12" y="${num(y, 1)}" width="${num(W - 24, 1)}" height="__H__" rx="10" style="fill:var(--sticky, #FFF8DC);stroke:var(--pencil, #6B6F7A)" stroke-width="1"/>`;
+                const top = y; y += 8;
+                put(`Sort this (${(p.quiz_at || 0) + 1} of ${c.of}): ${item.name}`, { size: 19, weight: 700 });
+                if (c.right) put(`✓ ${visibleText(t.byId[c.answer].n.label).replace(/\n/g, ' ')}: ${item.why}.`, { color: GOOD, weight: 700 });
+                else if (c.hint) put(c.hint, { color: BAD });
+                else put('Tap the box where it belongs.', { color: 'var(--pencil, #6B6F7A)' });
+                put(`Right first time: ${c.score} of ${c.tried}`, { size: 14, color: 'var(--pencil, #6B6F7A)' });
+                if (c.right) {
+                    panel += `<g data-act="next" tabindex="0" role="button" aria-label="next substance" style="cursor:pointer"><rect x="${num(W - 130, 1)}" y="${num(y - 30, 1)}" width="100" height="30" rx="15" style="fill:${GOOD}"/><text x="${num(W - 80, 1)}" y="${num(y - 9, 1)}" font-size="16" font-weight="700" text-anchor="middle" style="fill:#fff">Next ▸</text></g>`;
+                }
+                y += 6;
+                panel = panel.replace('__H__', num(y - top, 1));
+                y += 8;
+            } else if (p.selected) {
+                const sel = t.byId[p.selected];
+                put(t.pathTo(sel.id).map(m => visibleText(m.n.label).replace(/\n/g, ' ')).join('  →  '), { size: 18, weight: 700, color: LIT });
+                if (sel.n.test) put(sel.n.test);
+                if (sel.n.question && sel.kids.length) put(`To go further down, ask: ${sel.n.question}`, { color: 'var(--pencil, #6B6F7A)' });
+                if ((sel.n.examples || []).length) { put('Examples in the chapter:', { size: 14, color: 'var(--pencil, #6B6F7A)' }); y -= 6; chips(sel.n.examples, '#7A2550'); }
+            }
+            return `<svg data-fig="${esc(id)}" class="fig-tree" viewBox="0 0 ${num(W, 0)} ${num(Math.max(t.H, y + 4), 0)}" role="img" aria-label="${esc(label)}" font-family="Kalam, Caveat, cursive">${s}${panel}</svg>`;
+        }
+    };
+
     /* the hand-tuned templates from the first notes, as zero-parameter tools */
     const TEMPLATE_INFO = {
         'fig-vt-slope': ['v–t curve with chord (average a) and tangent (instantaneous a)', 'chord, tangent'],
@@ -1080,6 +1340,10 @@
        wireLive(root) makes every live figure inside root respond. A question draws the same tool and values with
        render(): its own fixed numbers, no sliders and no readout, so the figure never gives the answer away.
        A figure in a note or the bank can narrow or retune its sliders: controls: ['theta', {param: 'd', max: 20}].
+       A slider may name its values (names: ['real', 'aufbau guess'], from min upwards) to choose between modes.
+       A family may also declare
+         act(params, action) → params   parts drawn with data-act="<action>" (and tabindex="0") respond to a tap, a
+                   click or Enter: the figure is redrawn with the returned values (e.g. place an electron in a box).
        A family may also declare
          animate: {param, end(params) → seconds, label}   the figure plays in time: Play / Pause, a time scrubber and a
                    speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
@@ -1113,7 +1377,8 @@
     }
     const readoutHtml = rows => rows.map(([k, v, tone]) =>
         `<div class="fl-row${tone ? ` fl-${esc(tone)}` : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    const ctlValue = (c, v) => `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`;
+    const ctlValue = (c, v) => (c.names && c.names[Math.round(v - (c.min || 0))] != null ? c.names[Math.round(v - (c.min || 0))]
+        : `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`);
     function liveAnim(tool, params) {
         const a = (FAMILIES[tool] || {}).animate;
         if (!a) return null;
@@ -1126,7 +1391,8 @@
         const art = renderSafe(tool, params, opts);
         const ctl = opts.interactive === false ? [] : liveControls(tool, params, opts.controls);
         const an = opts.interactive === false || opts.animate === false ? null : liveAnim(tool, params);
-        if (!ctl.length && !an) return art;
+        const acts = opts.interactive !== false && typeof (FAMILIES[tool] || {}).act === 'function';
+        if (!ctl.length && !an && !acts) return art;
         const sliders = ctl.map(c => {
             const v = getPath(params, c.param);
             return `<label class="fl-ctl"><span class="fl-name">${esc(c.label || c.param)}</span>
@@ -1138,7 +1404,7 @@
                 <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
                 <output class="fl-tout">${esc(timeText(an, 0))}</output>
                 <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>` : '';
-        const head = ctl.length ? 'Try it: change the numbers' + (an ? ', then play' : '') : 'Watch it move';
+        const head = acts && !ctl.length ? 'Try it: tap the figure' : ctl.length ? 'Try it: change the numbers' + (an ? ', then play' : '') : 'Watch it move';
         return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
             <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
                 <button type="button" class="fl-reset">Reset</button></div>
@@ -1209,6 +1475,30 @@
                 if (an) newEnd();
                 draw();
             });
+            // a figure may act on a tap: parts drawn with data-act="<action>" call the family's act(params, action) → params
+            const fam = FAMILIES[st.tool];
+            if (fam && typeof fam.act === 'function') {
+                const doAct = (el, fromKey) => {
+                    let next;
+                    try { next = fam.act(params, el.getAttribute('data-act')); } catch (e) { return; }
+                    if (!next || validate(st.tool, next).length) return;
+                    params = next;
+                    if (an) newEnd();
+                    // a tap may change a value that also has a slider: move the slider to it
+                    box.querySelectorAll('input[data-param]').forEach(r => {
+                        const v = getPath(params, r.dataset.param);
+                        if (typeof v === 'number' && +r.value !== v) { r.value = v; r.nextElementSibling.textContent = ctlValue(st.controls.find(x => x.param === r.dataset.param) || {}, v); }
+                    });
+                    paint();
+                    const again = fromKey && box.querySelector(`.fl-art [data-act="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(el.getAttribute('data-act')) : el.getAttribute('data-act')}"]`);
+                    if (again && again.focus) again.focus();
+                };
+                box.querySelector('.fl-art').addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el) { e.stopPropagation(); doAct(el); } });
+                box.querySelector('.fl-art').addEventListener('keydown', e => {
+                    const el = e.target.closest && e.target.closest('[data-act]');
+                    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); doAct(el, true); }
+                });
+            }
             box.querySelector('.fl-reset').addEventListener('click', () => {
                 if (an) { stop(); t = null; end = an.end; bar.max = num(end, 3); bar.value = 0; tout.textContent = timeText(an, 0); setPlaying(false); }
                 params = base;
@@ -1291,7 +1581,263 @@
         if (typeof fam.compute === 'function') return fam.compute(params || {});
         return Object.fromEntries(readoutRows(tool, params).map(([k, v]) => [k, v]));
     }
-    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact };
+    /* ==========================================================================
+       Science shared by the physics and chemistry packs (QXFigures.sci): constants, the colour of a wavelength and
+       the hydrogen-like wave functions. Figures compute from these, never from numbers read off a book's drawing.
+       ========================================================================== */
+    const sci = (function () {
+        // CODATA 2018 (SI exact where marked); lengths in m unless named
+        const K = {
+            h: 6.62607015e-34,          // J s (exact)
+            c: 299792458,               // m/s (exact)
+            e: 1.602176634e-19,         // C (exact)
+            kB: 1.380649e-23,           // J/K (exact)
+            NA: 6.02214076e23,          // 1/mol (exact)
+            me: 9.1093837015e-31,       // kg
+            mp: 1.67262192369e-27,      // kg
+            eps0: 8.8541878128e-12,     // F/m
+            a0: 5.29177210903e-11,      // Bohr radius, m
+            Rinf: 10973731.568160,      // Rydberg constant, 1/m
+            sigma: 5.670374419e-8,      // Stefan–Boltzmann, W m⁻² K⁻⁴
+            bWien: 2.897771955e-3       // Wien displacement, m K
+        };
+        K.RH = K.Rinf / (1 + K.me / K.mp);              // hydrogen (reduced mass): 1.09678 × 10⁷ m⁻¹
+        K.u = 1.66053906660e-27;                          // atomic mass unit, kg
+        // nucleus masses of the hydrogen-like species (atomic mass − Z electrons; binding energy negligible here)
+        K.nucleus = { 1: K.mp, 2: 4.001506179127 * K.u, 3: 7.0160034366 * K.u - 3 * K.me, 4: 9.0121831 * K.u - 4 * K.me, 5: 11.0093054 * K.u - 5 * K.me };
+        K.RZ = Z => K.Rinf / (1 + K.me / (K.nucleus[Z] || K.mp));   // Rydberg constant with that nucleus' reduced mass
+        K.a0_nm = K.a0 * 1e9;
+        K.eV = K.e;                                       // J per eV
+        K.RH_J = K.h * K.c * K.RH;                        // 2.17869 × 10⁻¹⁸ J (NCERT prints 2.18 × 10⁻¹⁸ J)
+        K.RH_eV = K.RH_J / K.e;                           // 13.598 eV
+
+        /* ---- colour of light of one wavelength (nm), as a screen can show it.
+           Hue from the CIE 1931 2° colour-matching functions (Wyman, Sloan & Shirley 2013 multi-lobe fit) → linear
+           sRGB; out-of-gamut negatives clipped, the brightest channel scaled to 1, then dimmed towards the ends of
+           vision (380–420 nm and 645–780 nm) the way the eye's response falls off. Beyond 650 nm the hue of 650 nm is
+           kept (the fit's tail turns green there; real deep red stays red). null outside 380–780 nm. */
+        const g = (x, mu, s1, s2) => { const t = (x - mu) / (x < mu ? s1 : s2); return Math.exp(-0.5 * t * t); };
+        function cie(nm) {
+            return [1.056 * g(nm, 599.8, 37.9, 31.0) + 0.362 * g(nm, 442.0, 16.0, 26.7) - 0.065 * g(nm, 501.1, 20.4, 26.2),
+                0.821 * g(nm, 568.8, 46.9, 40.5) + 0.286 * g(nm, 530.9, 16.3, 31.1),
+                1.217 * g(nm, 437.0, 11.8, 36.0) + 0.681 * g(nm, 459.0, 26.0, 13.8)];
+        }
+        const gammaEnc = u => (u <= 0.0031308 ? 12.92 * u : 1.055 * Math.pow(u, 1 / 2.4) - 0.055);
+        function wavelengthRGB(nm) {
+            if (!(nm >= 380 && nm <= 780)) return null;
+            // the fit's red tail runs too green past ~650 nm (its ȳ lobe is too wide there); deep red keeps 650 nm's hue
+            const [X, Y, Z] = cie(Math.min(nm, 650));
+            let rgb = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.2040 * Y + 1.0570 * Z]
+                .map(v => Math.max(0, v));
+            const mx = Math.max(...rgb) || 1;
+            const fade = nm < 420 ? 0.3 + 0.7 * (nm - 380) / 40 : nm > 645 ? 0.3 + 0.7 * (780 - nm) / 135 : 1;
+            rgb = rgb.map(v => gammaEnc(v / mx * fade));
+            return rgb;
+        }
+        const hex = rgb => '#' + rgb.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
+        const wavelengthColour = (nm, outside = null) => { const c = wavelengthRGB(nm); return c ? hex(c) : outside; };
+        // refractive index of standard air (IAU / Morton 2000), to turn vacuum wavelengths into the air values books print
+        function airWavelength(nmVac) {
+            if (nmVac < 200) return nmVac;
+            const s2 = Math.pow(1000 / nmVac, 2);
+            return nmVac / (1 + 8.34254e-5 + 2.406147e-2 / (130 - s2) + 1.5998e-4 / (38.9 - s2));
+        }
+
+        /* ---- hydrogen-like atom (nucleus charge Z, one electron). Lengths in Bohr radii a0 unless named.
+           ψ(n, l, m) = R_nl(r) · Y(θ, φ) with REAL spherical harmonics, named as chemists do (px, dxy, dz2 …). */
+        const fact = n => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; };
+        function laguerre(k, a, x) {                       // generalised Laguerre L_k^a(x)
+            if (k === 0) return 1;
+            let L0 = 1, L1 = 1 + a - x;
+            for (let i = 1; i < k; i++) { const L2 = ((2 * i + 1 + a - x) * L1 - (i + a) * L0) / (i + 1); L0 = L1; L1 = L2; }
+            return L1;
+        }
+        function R(n, l, r, Z = 1) {                       // radial function, a0^(-3/2)
+            const rho = 2 * Z * r / n;
+            const norm = Math.sqrt(Math.pow(2 * Z / n, 3) * fact(n - l - 1) / (2 * n * fact(n + l)));
+            return norm * Math.exp(-rho / 2) * Math.pow(rho, l) * laguerre(n - l - 1, 2 * l + 1, rho);
+        }
+        const PI = Math.PI, sq = Math.sqrt;
+        // real spherical harmonics as functions of the unit vector (x, y, z); the name sets l
+        const YLM = {
+            s: [0, () => 1 / (2 * sq(PI))],
+            px: [1, (x) => sq(3 / (4 * PI)) * x], py: [1, (x, y) => sq(3 / (4 * PI)) * y], pz: [1, (x, y, z) => sq(3 / (4 * PI)) * z],
+            dxy: [2, (x, y) => 0.5 * sq(15 / PI) * x * y], dyz: [2, (x, y, z) => 0.5 * sq(15 / PI) * y * z],
+            dxz: [2, (x, y, z) => 0.5 * sq(15 / PI) * x * z], 'dx2-y2': [2, (x, y) => 0.25 * sq(15 / PI) * (x * x - y * y)],
+            dz2: [2, (x, y, z) => 0.25 * sq(5 / PI) * (3 * z * z - 1)],
+            fz3: [3, (x, y, z) => 0.25 * sq(7 / PI) * z * (5 * z * z - 3)],
+            fxz2: [3, (x, y, z) => 0.25 * sq(21 / (2 * PI)) * x * (5 * z * z - 1)],
+            fyz2: [3, (x, y, z) => 0.25 * sq(21 / (2 * PI)) * y * (5 * z * z - 1)],
+            fxyz: [3, (x, y, z) => 0.5 * sq(105 / PI) * x * y * z],
+            'fz(x2-y2)': [3, (x, y, z) => 0.25 * sq(105 / PI) * z * (x * x - y * y)],
+            'fx(x2-3y2)': [3, (x, y) => 0.25 * sq(35 / (2 * PI)) * x * (x * x - 3 * y * y)],
+            'fy(3x2-y2)': [3, (x, y) => 0.25 * sq(35 / (2 * PI)) * y * (3 * x * x - y * y)]
+        };
+        const L_OF = { s: 0, p: 1, d: 2, f: 3 };
+        // "2px", "3dz2", "1s" → {n, l, shape}; throws on an orbital that does not exist (2d, 1p …)
+        function parseOrbital(name) {
+            const m = /^([1-7])(s|p[xyz]|d(?:xy|yz|xz|x2-y2|z2)|f(?:z3|xz2|yz2|xyz|z\(x2-y2\)|x\(x2-3y2\)|y\(3x2-y2\)))$/.exec(String(name || '').replace(/[²]/g, '2').replace(/\s/g, ''));
+            if (!m) throw new Error(`unknown orbital "${name}"`);
+            const n = +m[1], shape = m[2], l = L_OF[shape[0]];
+            if (l >= n) throw new Error(`there is no ${n}${shape[0]} orbital (l must be less than n)`);
+            return { n, l, shape };
+        }
+        function Y(shape, x, y, z) {                        // (x, y, z) need not be unit length
+            const r = Math.hypot(x, y, z);
+            if (!r) return shape === 's' ? YLM.s[1]() : 0;
+            return YLM[shape][1](x / r, y / r, z / r);
+        }
+        function psi(orb, x, y, z, Z = 1) {                 // a0^(-3/2) at a point (x, y, z) in a0
+            const o = typeof orb === 'string' ? parseOrbital(orb) : orb;
+            return R(o.n, o.l, Math.hypot(x, y, z), Z) * Y(o.shape, x, y, z);
+        }
+        // radii (a0) where R_nl changes sign: the radial nodes, n − l − 1 of them
+        function radialNodes(n, l, Z = 1) {
+            const k = n - l - 1, out = [];
+            if (!k) return out;
+            const f = rho => laguerre(k, 2 * l + 1, rho), step = 0.01, top = 4 * n * n;
+            let a = step, fa = f(a);
+            for (let b = 2 * step; b < top && out.length < k; b += step) {
+                const fb = f(b);
+                if (fa * fb < 0) {
+                    let lo = b - step, hi = b;
+                    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid; }
+                    out.push((lo + hi) / 2 * n / (2 * Z));
+                }
+                a = b; fa = fb;
+            }
+            return out;
+        }
+        // energy of level n, J and eV (hydrogen reduced-mass Rydberg; scales as Z²)
+        const energy = (n, Z = 1) => { const J = -K.h * K.c * K.RZ(Z) * Z * Z / (n * n); return { J, eV: J / K.e }; };
+        // a jump between two levels: photon wavelength (vacuum and air, nm), frequency, wavenumber and energy
+        function transition(nHigh, nLow, Z = 1) {
+            const wn = K.RZ(Z) * Z * Z * (1 / (nLow * nLow) - 1 / (nHigh * nHigh));   // 1/m, with the nucleus' reduced mass
+            const nm = 1e9 / wn;
+            return { wavenumber_per_m: wn, wavelength_nm: nm, wavelength_air_nm: airWavelength(nm), frequency_hz: K.c * wn,
+                energy_J: K.h * K.c * wn, energy_eV: K.h * K.c * wn / K.e };
+        }
+        const SERIES = { 1: 'Lyman', 2: 'Balmer', 3: 'Paschen', 4: 'Brackett', 5: 'Pfund', 6: 'Humphreys' };
+        /* ---- Planck's law and the colour of a hot body */
+        const planck = (lambda_m, T) => 2 * K.h * K.c * K.c / Math.pow(lambda_m, 5) / (Math.exp(K.h * K.c / (lambda_m * K.kB * T)) - 1);   // W sr⁻¹ m⁻³
+        const rayleighJeans = (lambda_m, T) => 2 * K.c * K.kB * T / Math.pow(lambda_m, 4);
+        // the glow as the eye sees it: Planck's spectrum weighted by the CIE functions, to sRGB, brightest channel = 1
+        function blackbodyRGB(T) {
+            let X = 0, Y = 0, Z = 0;
+            for (let nm = 380; nm <= 780; nm += 5) { const b = planck(nm * 1e-9, T), [x, y, z] = cie(nm); X += b * x; Y += b * y; Z += b * z; }
+            let rgb = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.2040 * Y + 1.0570 * Z].map(v => Math.max(0, v));
+            const mx = Math.max(...rgb) || 1;
+            return rgb.map(v => gammaEnc(v / mx));
+        }
+        return {
+            K, wavelengthRGB, wavelengthColour, airWavelength, planck, rayleighJeans, blackbodyRGB, hex,
+            H: { R, Y, psi, parseOrbital, radialNodes, energy, transition, laguerre, SERIES, shapes: Object.keys(YLM) }
+        };
+    })();
+
+    /* ==========================================================================
+       Portraits of scientists: public-domain photographs only, each with its source and licence (checked on Wikimedia
+       Commons; record in experiments/notes_gen/chem/sources/portraits_ch2.json). Files: data/portraits/<key>.jpg.
+       ========================================================================== */
+    const PORTRAITS = {
+        planck: { name: 'Max Planck', years: '1858–1947', w: 500, h: 621, file: 'Max Planck 1933.jpg', licence: 'Public domain (PD-anon-70-EU)', by: 'unknown photographer, 1933' },
+        einstein: { name: 'Albert Einstein', years: '1879–1955', w: 500, h: 657, file: 'Einstein 1921 by F Schmutzer - restoration.jpg', licence: 'Public domain (PD-old-95)', by: 'Ferdinand Schmutzer, 1921 (restored by Adam Cuerden)' },
+        bohr: { name: 'Niels Bohr', years: '1885–1962', w: 500, h: 703, file: 'Niels Bohr.jpg', licence: 'Public domain (PD Sweden, PD US expired)', by: 'AB Lagrelius & Westphal, c. 1922' },
+        debroglie: { name: 'Louis de Broglie', years: '1892–1987', w: 300, h: 381, file: 'Broglie Big.jpg', licence: 'Public domain (PD old)', by: 'unknown photographer, 1929' },
+        heisenberg: { name: 'Werner Heisenberg', years: '1901–1976', w: 500, h: 738, file: 'Heisenberg 10.jpg', licence: 'Public domain (PD old)', by: 'unknown photographer, c. 1927' },
+        schrodinger: { name: 'Erwin Schrödinger', years: '1887–1961', w: 280, h: 396, file: 'Erwin Schrödinger (1933).jpg', licence: 'Public domain (PD Sweden)', by: 'Nobel Foundation, 1933' },
+        // NCERT Chem 11 Ch 1 (record: experiments/notes_gen/chem/sources/portraits_ch1.json)
+        lavoisier: { name: 'Antoine Lavoisier', years: '1743–1794', w: 500, h: 577, file: 'David - Portrait of Monsieur Lavoisier (cropped).jpg', licence: 'Public domain (PD-old-100)', by: 'Jacques-Louis David, 1788 (detail)' },
+        proust: { name: 'Joseph Proust', years: '1754–1826', w: 264, h: 308, file: 'Portret van Louis Joseph Proust, RP-P-1910-6627.jpg', licence: 'CC0 (Rijksmuseum)', by: 'engraving, Rijksmuseum RP-P-1910-6627 (cropped)' },
+        gaylussac: { name: 'Joseph Louis Gay-Lussac', years: '1778–1850', w: 500, h: 652, file: 'Joseph Louis Gay-Lussac.jpg', licence: 'Public domain (PD old)', by: 'unknown artist, 1848' },
+        avogadro: { name: 'Amedeo Avogadro', years: '1776–1856', w: 500, h: 604, file: 'Amadeo Avogadro.png', licence: 'Public domain (PD old)', by: 'unknown artist, before 1856' },
+        dalton: { name: 'John Dalton', years: '1766–1844', w: 500, h: 617, file: 'John Dalton by Charles Turner.jpg', licence: 'Public domain (PD-old-100)', by: 'Charles Turner after James Lonsdale, 1834' }
+    };
+    FAMILIES.portrait = {
+        title: 'Portrait of a scientist (public-domain photograph with its credit)',
+        use_when: 'The side boxes about scientists (NCERT Chem 11 Ch 1: Lavoisier, Proust, Gay-Lussac, Avogadro, Dalton; Ch 2: Planck, Einstein, Bohr, de Broglie, Heisenberg, Schrödinger).',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            person: { type: 'string', required: true, enum: Object.keys(PORTRAITS), desc: 'who' },
+            credit: { type: 'boolean', desc: 'false hides the source line under the picture (keep it on in the notes)' }
+        },
+        parts: 'photo',
+        example: { person: 'bohr' },
+        validate(p) { return checkParams(this.params, p); },
+        compute(p) { const r = PORTRAITS[p.person]; return Object.assign({ src: `data/portraits/${p.person}.jpg`, source: `https://commons.wikimedia.org/wiki/File:${r.file.replace(/ /g, '_')}` }, r); },
+        render(p, id, label) {
+            const r = PORTRAITS[p.person], W = 300, ih = Math.round(W * r.h / r.w), H = ih + (p.credit === false ? 40 : 74);
+            return `<svg data-fig="${esc(id)}" class="fig-portrait" viewBox="0 0 ${W} ${H}" style="max-width:300px;margin:0 auto;display:block" role="img" aria-label="${esc(label || `${r.name} (${r.years})`)}" font-family="Caveat, Kalam, cursive">`
+                + `<g data-figpart="${esc(id)}:photo"><image href="data/portraits/${esc(p.person)}.jpg" x="0" y="0" width="${W}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>`
+                + `<rect x="0.5" y="0.5" width="${W - 1}" height="${ih - 1}" style="fill:none;stroke:var(--ink)" stroke-width="1"/></g>`
+                // a long name shrinks to fit the picture's width (bold handwriting ≈ 0.58 em a letter)
+                + `<text x="${W / 2}" y="${ih + 28}" font-size="${num(Math.min(22, (W - 8) / ((r.name.length + r.years.length + 3) * 0.58)), 1)}" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${esc(r.name)} (${esc(r.years)})</text>`
+                + (p.credit === false ? '' : `<text x="${W / 2}" y="${ih + 50}" font-size="11" text-anchor="middle" style="fill:var(--pencil)">${esc(r.by)}</text><text x="${W / 2}" y="${ih + 64}" font-size="11" text-anchor="middle" style="fill:var(--pencil)">${esc(r.licence.replace(/ \(.*\)$/, ''))}, via Wikimedia Commons</text>`)
+                + '</svg>';
+        }
+    };
+
+    /* ==========================================================================
+       Shaded drawing shared by the packs (QXFigures.paint): balls lit from the upper left (atoms, particles), and
+       glassware drawn in three layers (back glass, then whatever is inside, then the front glass with its shine), so
+       contents sit inside the glass. Every gradient id starts with the figure id, so two figures never clash.
+       ========================================================================== */
+    const paint = (function () {
+        const rgb = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h); return m ? [1, 2, 3].map(i => parseInt(m[i], 16)) : [128, 128, 128]; };
+        const hexOf = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+        const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hexOf(x.map((v, i) => v + (y[i] - v) * t)); };
+        const lum = h => { const [r, g, b] = rgb(h); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+        // a ball's gradient: a soft highlight, the colour, a darker rim (very light colours get a grey rim so they show)
+        const ballDef = (gid, hex) => {
+            const rim = lum(hex) > 0.85 ? '#9AA0A8' : mix(hex, '#000000', 0.45);
+            return `<radialGradient id="${gid}" cx="36%" cy="32%" r="68%"><stop offset="0" stop-color="${mix(hex, '#FFFFFF', 0.75)}"/><stop offset="0.45" stop-color="${hex}"/><stop offset="1" stop-color="${rim}"/></radialGradient>`;
+        };
+        const ball = (gid, x, y, r, o = {}) => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(r, 2)}" style="fill:url(#${gid})${o.stroke ? `;stroke:${o.stroke}` : ''}"${o.stroke ? ` stroke-width="${o.sw || 0.8}"` : ''}${o.extra || ''}/>`;
+        const glassDefs = id => `<linearGradient id="${id}-gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9FC3DD" stop-opacity=".55"/><stop offset="0.16" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="0.3" stop-color="#DDEEF8" stop-opacity=".12"/><stop offset="0.8" stop-color="#CFE3F1" stop-opacity=".22"/><stop offset="1" stop-color="#8FB6D3" stop-opacity=".6"/></linearGradient>`
+            + `<linearGradient id="${id}-glback" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4F0F8"/><stop offset="1" stop-color="#F4F9FC"/></linearGradient>`;
+        const EDGE = '#5F86A3';
+        /* a cylindrical beaker seen slightly from above: rim ellipse at top (x, y), width w, height h, with a spout on the
+           left. back/front wrap the contents; inner gives the inside for filling: {x0, x1, top, bottom, ry} */
+        function beaker(id, x, y, w, h, o = {}) {
+            const ry = w * 0.1, x1 = x + w, yb = y + h;
+            const side = `M${num(x, 1)},${num(y, 1)} V${num(yb, 1)} A${num(w / 2, 1)},${num(ry, 1)} 0 0 0 ${num(x1, 1)},${num(yb, 1)} V${num(y, 1)}`;
+            const back = `<path d="${side} A${num(w / 2, 1)},${num(ry, 1)} 0 0 0 ${num(x, 1)},${num(y, 1)} Z" style="fill:url(#${id}-glback)"/>`
+                + `<path d="M${num(x, 1)},${num(y, 1)} A${num(w / 2, 1)},${num(ry, 1)} 0 0 1 ${num(x1, 1)},${num(y, 1)}" style="fill:none;stroke:${EDGE}" stroke-width="1.3" opacity=".7"/>`;
+            let front = `<path d="${side} A${num(w / 2, 1)},${num(ry, 1)} 0 0 1 ${num(x, 1)},${num(y, 1)} Z" style="fill:url(#${id}-gl);stroke:${EDGE}" stroke-width="1.7"/>`
+                + `<path d="M${num(x + w * 0.1, 1)},${num(y + h * 0.12, 1)} V${num(yb - h * 0.08, 1)}" style="stroke:#FFFFFF;stroke-linecap:round" stroke-width="${num(w * 0.05, 1)}" opacity=".7"/>`
+                + `<path d="M${num(x - 2, 1)},${num(y - 1, 1)} q-8,-3 -9,-9" style="fill:none;stroke:${EDGE};stroke-linecap:round" stroke-width="1.8"/>`;
+            if (o.marks) for (let k = 1; k <= o.marks; k++) { const yy = yb - k * h / (o.marks + 1); front += `<path d="M${num(x1 - w * 0.22, 1)},${num(yy, 1)} H${num(x1 - w * 0.06, 1)}" style="stroke:${EDGE}" stroke-width="1.2"/>`; }
+            return { back, front, inner: { x0: x + 3, x1: x1 - 3, top: y + ry, bottom: yb + ry * 0.6, ry } };
+        }
+        // a liquid inside a beaker up to height `level` (px above the inside bottom): side, the bottom curve and a surface ellipse
+        function beakerLiquid(b, x, w, h, level, fill, surf) {
+            const ry = b.inner.ry, yb = b.inner.bottom - ry * 0.6, ys = yb - level, xa = x + 2.5, xb = x + w - 2.5;
+            return `<path d="M${num(xa, 1)},${num(ys, 1)} V${num(yb, 1)} A${num((xb - xa) / 2, 1)},${num(ry, 1)} 0 0 0 ${num(xb, 1)},${num(yb, 1)} V${num(ys, 1)} Z" style="fill:${fill}"/>`
+                + `<ellipse cx="${num((xa + xb) / 2, 1)}" cy="${num(ys, 1)}" rx="${num((xb - xa) / 2, 1)}" ry="${num(ry, 1)}" style="fill:${surf || fill};stroke:rgba(40,90,140,.35)" stroke-width="1"/>`;
+        }
+        /* a round-bottom flask: neck from the top (cx, y) of width nw and length nl, bulb of radius R; inside(x, y) tells
+           whether a point lies in the bulb or neck; o.stopper puts a rubber stopper in the neck */
+        function flask(id, cx, y, R, nw, nl, o = {}) {
+            const cy = y + nl + R * 0.92, hw = nw / 2, a = Math.asin(Math.min(0.99, hw / R)), yj = cy - R * Math.cos(a);
+            const d = `M${num(cx - hw, 1)},${num(y, 1)} V${num(yj, 1)} A${num(R, 1)},${num(R, 1)} 0 1 0 ${num(cx + hw, 1)},${num(yj, 1)} V${num(y, 1)}`;
+            const back = `<path d="${d} Z" style="fill:url(#${id}-glback)"/>`;
+            let front = `<path d="${d}" style="fill:url(#${id}-gl);stroke:${EDGE}" stroke-width="1.7"/>`
+                + `<path d="M${num(cx - R * 0.62, 1)},${num(cy - R * 0.25, 1)} A${num(R * 0.7, 1)},${num(R * 0.7, 1)} 0 0 1 ${num(cx - R * 0.2, 1)},${num(cy - R * 0.68, 1)}" style="fill:none;stroke:#FFFFFF;stroke-linecap:round" stroke-width="${num(R * 0.08, 1)}" opacity=".75"/>`
+                + `<ellipse cx="${num(cx, 1)}" cy="${num(y, 1)}" rx="${num(hw + 2, 1)}" ry="2.6" style="fill:none;stroke:${EDGE}" stroke-width="1.6"/>`;
+            if (o.stopper) {
+                const sh = Math.min(26, nl * 0.4);
+                front += `<path d="M${num(cx - hw - 3, 1)},${num(y - sh * 0.45, 1)} L${num(cx + hw + 3, 1)},${num(y - sh * 0.45, 1)} L${num(cx + hw - 1, 1)},${num(y + sh * 0.55, 1)} L${num(cx - hw + 1, 1)},${num(y + sh * 0.55, 1)} Z" style="fill:#3B3F46;stroke:#1E2024" stroke-width="1"/>`
+                    + `<ellipse cx="${num(cx, 1)}" cy="${num(y - sh * 0.45, 1)}" rx="${num(hw + 3, 1)}" ry="3" style="fill:#5A5F68"/>`;
+            }
+            const inside = (px, py, m = 0) => (Math.hypot(px - cx, py - cy) < R - m) || (py > y + (o.stopper ? 16 : 4) && py < yj + 4 && Math.abs(px - cx) < hw - m);
+            return { back, front, inside, cx, cy, R, top: y };
+        }
+        // small seeded random numbers, so a drawing is the same every time it is drawn
+        const rand = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+        return { rgb, hexOf, mix, lum, ballDef, ball, glassDefs, beaker, beakerLiquid, flask, rand, EDGE };
+    })();
+
+    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact, sci, paint };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

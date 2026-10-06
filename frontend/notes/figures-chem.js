@@ -15,6 +15,15 @@
    atom and lands in another changes both, and that change is what turns them into ions.
 
      atom               one atom or ion: Bohr shells (electrons placed by orbital and spin), orbital boxes, true scale
+     filling_order      the (n + l) diagonal diagram (Fig 2.17) with step, element and quiz modes
+     energy_levels      Bohr levels and transitions (Fig 2.11), orbital energies in H and many-electron atoms (2.16)
+     line_spectrum      emission and absorption spectra through a prism (Fig 2.10)
+     radial_plot        ψ, ψ² and radial probability of hydrogen orbitals (Fig 2.12)
+     orbital_3d         90% boundary surfaces and dot plots from the real ψ (Figs 2.13–2.15)
+     atom view thomson  the plum-pudding atom with the computed electron arrangement (Fig 2.4)
+     orbital_boxes      orbital diagrams (NCERT p 35, Fig 2.18); to understand them: an energy-ladder builder that says why
+                        each electron goes where it does, a tap-the-boxes puzzle that marks Pauli / Hund / aufbau
+                        mistakes, and exchanges against electrons (why d⁵ and d¹⁰ are stable)
      ionization         successive ionization enthalpies; pull electrons off the atom one at a time
      size_compare       atoms and ions drawn to one scale, each with its own shells
      electron_transfer  metal + non-metal: the engine moves real electrons, one by one, until both match a noble gas
@@ -445,16 +454,138 @@
             + `<path d="M${x - 4},${y + d * h - d * 5} L${x},${y + d * h} L${x + 4},${y + d * h - d * 5}" style="fill:none;stroke:${col}" stroke-width="2"/></g>`;
     }
 
+    /* ================================================================ THOMSON MODEL (NCERT Fig 2.4)
+       Positive charge +Ze spread evenly through a sphere of radius R; N electrons sit where the energy is lowest.
+       Inside a uniform sphere an electron is pulled to the centre with a force growing as r (F = kZe²r/R³), and the
+       electrons repel each other (ke²/d²). In units ke² = 1, R = 1 the energy is  E = Σ Z rᵢ²/2 + Σ 1/dᵢⱼ ; the
+       positions below minimise it (gradient descent from a fixed scatter), so the "most stable electrostatic
+       arrangement" of the book is computed, not drawn by hand. Frames of the descent let Play show it settle. */
+    const THOMSON = {};
+    // mulberry32: a small, well-mixed generator that stays exact in JavaScript numbers
+    const prng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+    function thomsonDescend(N, Z, seed0, iters) {
+        const rnd = prng(seed0);
+        let x = [];
+        for (let i = 0; i < N; i++) {                    // a fixed scatter inside the sphere (r ≤ 0.9)
+            let v;
+            do { v = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]; } while (Math.hypot(...v) > 1);
+            x.push(v.map(c => c * 0.9));
+        }
+        const energy = pts => {
+            let e = 0;
+            pts.forEach((a, i) => { e += Z * (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) / 2; for (let j = i + 1; j < pts.length; j++) e += 1 / Math.max(1e-6, Math.hypot(a[0] - pts[j][0], a[1] - pts[j][1], a[2] - pts[j][2])); });
+            return e;
+        };
+        const frames = [x.map(v => v.slice())];
+        let step = 0.02, e0 = energy(x);
+        for (let it = 1; it <= iters; it++) {
+            const g = x.map(a => [Z * a[0], Z * a[1], Z * a[2]]);
+            for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+                const d = [x[i][0] - x[j][0], x[i][1] - x[j][1], x[i][2] - x[j][2]], r = Math.max(1e-3, Math.hypot(...d)), f = 1 / (r * r * r);
+                for (let c = 0; c < 3; c++) { g[i][c] -= d[c] * f; g[j][c] += d[c] * f; }
+            }
+            const gmax = Math.max(...g.map(v => Math.hypot(...v))) || 1;
+            const trial = x.map((a, i) => a.map((c, k) => c - step * g[i][k] / gmax)), e1 = energy(trial);
+            if (e1 < e0) { x = trial; e0 = e1; step = Math.min(0.05, step * 1.1); } else step *= 0.5;
+            if (step < 1e-9) step = 1e-4;
+            if (it % 10 === 0) frames.push(x.map(v => v.slice()));
+        }
+        // how far the electrons have moved by each frame, so Play runs at an even pace
+        const travel = [0];
+        for (let k = 1; k < frames.length; k++) travel.push(travel[k - 1] + frames[k].reduce((a, v, i) => a + Math.hypot(v[0] - frames[k - 1][i][0], v[1] - frames[k - 1][i][1], v[2] - frames[k - 1][i][2]), 0));
+        return { x, frames, travel, energy: e0 };
+    }
+    // several fixed starting scatters; the lowest energy wins (one start can stall in a local minimum)
+    function thomsonRelax(N, Z) {
+        const key = `${N}/${Z}`;
+        if (THOMSON[key]) return THOMSON[key];
+        let best = null;
+        const starts = N <= 3 ? 1 : N <= 30 ? 10 : 6, iters = N <= 30 ? 1500 : 900;
+        for (let k = 0; k < starts; k++) {
+            const r = thomsonDescend(N, Z, 7 + N * 31 + k * 977, iters);
+            if (!best || r.energy < best.energy - 1e-9) best = r;
+        }
+        const x = best.x;
+        // shells: electrons at nearly the same distance from the centre
+        const radii = x.map(v => Math.hypot(...v)).sort((a, b) => a - b), shells = [];
+        radii.forEach(r => { const last = shells[shells.length - 1]; if (last && r - last.r < 0.08) { last.n++; last.r = (last.r * (last.n - 1) + r) / last.n; } else shells.push({ r, n: 1 }); });
+        return (THOMSON[key] = { frames: best.frames, travel: best.travel, final: x, energy: best.energy, shells: shells.map(sh => ({ count: sh.n, radius: Math.round(sh.r * 1000) / 1000 })) });
+    }
+    const THOMSON_PLAY = 5;                              // seconds the settling takes when played
+    function thomsonFacts(p) {
+        const atom = atomFor(p), f = derive(atom), N = atom.electrons.length, Z = atom.Z, rl = thomsonRelax(N, Z);
+        return { protons: Z, positive_charge: `+${Z}e spread evenly through the sphere`, electrons: N, net_charge: Z - N,
+            shells: rl.shells, shell_text: rl.shells.map(sh => sh.count).join(' + '), radius_m: '≈ 10⁻¹⁰', radius_pm: f.radius_pm,
+            mass: 'spread evenly over the whole atom (the model\'s assumption)' };
+    }
+    function renderThomson(id, p, label) {
+        const atom = atomFor(p), f = derive(atom), N = atom.electrons.length, Z = atom.Z, rl = thomsonRelax(N, Z);
+        // which frame: settled unless played; between kept frames the positions are blended
+        let pts = rl.final;
+        if (p.at != null) {
+            const tr = rl.travel, want = tr[tr.length - 1] * clamp(p.at / THOMSON_PLAY, 0, 1);
+            let i = 0;
+            while (i < tr.length - 2 && tr[i + 1] < want) i++;
+            const w = tr[i + 1] > tr[i] ? clamp((want - tr[i]) / (tr[i + 1] - tr[i]), 0, 1) : 1;
+            const a = rl.frames[i], b = rl.frames[Math.min(i + 1, rl.frames.length - 1)];
+            pts = a.map((v, k) => v.map((c, j) => lerp(c, b[k][j], w)));
+        }
+        const W = 470, H = 450, cx = 215, cy = 240, R = 160, turn = ((p.turn || 0) + 23) * Math.PI / 180, tilt = 0.62;
+        const proj = v => {
+            const x1 = v[0] * Math.cos(turn) + v[2] * Math.sin(turn), z1 = -v[0] * Math.sin(turn) + v[2] * Math.cos(turn);
+            const y2 = v[1] * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = v[1] * Math.sin(tilt) + z1 * Math.cos(tilt);
+            return [cx + x1 * R, cy - y2 * R, z2];
+        };
+        const g = `${id}-sph`, ge = `${id}-el`;
+        let s = `<defs><marker id="${id}-la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:${C.ink}"/></marker><radialGradient id="${g}" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFF4E2"/><stop offset="0.55" stop-color="#F5B26B"/><stop offset="1" stop-color="#D9783A"/></radialGradient>`
+            + `<radialGradient id="${ge}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#DCE8FF"/><stop offset="0.6" stop-color="#4C7BD9"/><stop offset="1" stop-color="#1F4AA0"/></radialGradient></defs>`;
+        s += `<g data-figpart="${id}:positive_sphere"><circle cx="${cx}" cy="${cy}" r="${R}" style="fill:url(#${g});stroke:#C2662E" stroke-width="1.5"/>`;
+        // a few + signs, evenly spread, so "positive charge spread evenly" is visible
+        for (let i = 0; i < 26; i++) {
+            const a = i * 2.39996, rr = R * 0.86 * Math.sqrt((i + 0.5) / 26), x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a) * 0.98;
+            s += `<text x="${num(x, 1)}" y="${num(y + 5, 1)}" font-size="15" text-anchor="middle" style="fill:#A8481A;opacity:.45">+</text>`;
+        }
+        s += '</g>';
+        const order = pts.map((v, i) => [proj(v), i]).sort((a, b) => a[0][2] - b[0][2]);   // far ones first
+        let labelled = null;
+        s += `<g data-figpart="${id}:electron">`;
+        order.forEach(([[x, y, z]], k) => {
+            const r = 9 * (1 + 0.22 * z), op = 0.65 + 0.35 * (z + 1) / 2;
+            s += `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(r, 2)}" style="fill:url(#${ge});opacity:${num(op, 2)};stroke:#173A80" stroke-width="0.8"/>`
+                + `<text x="${num(x, 1)}" y="${num(y + 3.5, 1)}" font-size="${num(r * 1.1, 1)}" text-anchor="middle" style="fill:#fff;opacity:${num(op, 2)}">−</text>`;
+            if (z > 0 && (!labelled || x > labelled[0])) labelled = [x, y, r];
+        });
+        s += '</g>';
+        // the book's two labels with leaders
+        const ax = cx - R * 0.72, ay = cy - R * 0.72;
+        s += `<g data-figpart="${id}:positive_sphere">${tx(18, 36, 'Positive sphere', { size: 18 })}<line x1="104" y1="44" x2="${num(ax + 4, 1)}" y2="${num(ay + 4, 1)}" style="stroke:${C.ink}" stroke-width="1.3" marker-end="url(#${id}-la)"/></g>`;
+        if (labelled) {
+            const [ex, ey, er] = labelled;
+            s += `<g data-figpart="${id}:electron">${tx(W - 12, cy + R * 0.55 + 40, 'Electron', { size: 18, anchor: 'end' })}<line x1="${W - 60}" y1="${num(cy + R * 0.55 + 22, 1)}" x2="${num(ex + er + 3, 1)}" y2="${num(ey + 2, 1)}" style="stroke:${C.ink}" stroke-width="1.3" marker-end="url(#${id}-la)"/></g>`;
+        }
+        if (p.values !== false) {
+            const q = Z - N;
+            s += tx(W - 10, 28, `${f.species}: +${Z} spread out, ${N} electron${N > 1 ? 's' : ''}`, { size: 15, anchor: 'end', color: chargeColour(q) });
+            s += tx(W - 10, 48, q ? `net charge ${q > 0 ? '+' : '−'}${Math.abs(q)}: an ion` : 'net charge 0: neutral', { size: 15, anchor: 'end', color: q ? chargeColour(q) : C.green, weight: 700 });
+            if (p.at == null || p.at >= THOMSON_PLAY) s += tx(W - 10, H - 12, `settled: ${rl.shells.map(sh => sh.count).join(' + ')} (inner to outer)`, { size: 13, anchor: 'end', color: C.pencil });
+            else s += tx(W - 10, H - 12, 'settling to the lowest energy …', { size: 13, anchor: 'end', color: C.pencil });
+        }
+        return svgWrap(id, W, H, s, label || 'Thomson model of atom');
+    }
+
     F.register('atom', {
         title: 'Atom or ion of any element (Bohr shells, orbital boxes, true scale)',
         use_when: 'Show any element\'s atom or ion from its own data: shells (Class 9–10), orbital boxes with Hund\'s rule '
             + '(Class 11), or how small the nucleus really is. Change the charge and the engine removes or adds real '
-            + 'electrons by the rules (4s before 3d, Hund, Pauli).',
+            + 'electrons by the rules (4s before 3d, Hund, Pauli). The Thomson (plum-pudding) model: the electrons settle '
+            + 'into their lowest-energy arrangement inside the positive sphere (Play), and charge shows neutrality.',
         subjects: ['Chemistry'],
         params: {
             element: { type: 'string', required: true, desc: 'element symbol, e.g. "Na"' },
             charge: { type: 'number', min: -4, max: 8, desc: 'ion charge: +1 removes one electron, −1 adds one (default 0)' },
-            view: { type: 'string', enum: ['shells', 'boxes', 'scale'], desc: '"shells" Bohr model (default), "boxes" orbital boxes, "scale" true size of the nucleus' },
+            view: { type: 'string', enum: ['shells', 'boxes', 'scale', 'thomson'], desc: '"shells" Bohr model (default), "boxes" orbital boxes, "scale" true size of the nucleus, "thomson" plum-pudding model (Fig 2.4): electrons in a sphere of spread-out positive charge, placed at the lowest energy' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'thomson view: turn the sphere, degrees (a slider), to see the electrons in 3D' },
+            at: { type: 'number', min: 0, desc: 'thomson view, time when played, s: the electrons settle from a scatter into the lowest-energy arrangement' },
             size: { type: 'string', enum: ['fit', 'scaled'], desc: '"scaled": the outer circle follows the real radius on one common scale' },
             highlight: { type: 'string', enum: ['valence', 'none'], desc: 'colour the outer-shell electrons (default valence)' },
             holes: { type: 'boolean', desc: 'mark the empty places in the outer shell (where an electron could go)' },
@@ -462,7 +593,7 @@
             spin: { type: 'boolean', desc: 'false stops the slow electron motion' },
             mass_number: { type: 'number', min: 1, max: 300, desc: 'isotope to draw (default the most abundant)' }
         },
-        parts: 'valence, shell-1 … shell-7 (electrons), 1s, 2s, 2p … (boxes view)',
+        parts: 'valence, shell-1 … shell-7 (electrons), 1s, 2s, 2p … (boxes view), positive_sphere, electron (thomson view)',
         example: { element: 'Na' },
         validate(p) {
             const errs = checkParams(this.params, p);
@@ -474,16 +605,25 @@
             if (!Number.isInteger(q)) errs.push('charge must be a whole number');
             if (q >= e.z) errs.push(`charge +${q} would leave no electrons on ${p.element}`);
             if (p.mass_number && p.mass_number < e.z) errs.push('mass number must be at least Z');
+            if (p.view === 'thomson' && e.z - q > 60) errs.push('the Thomson view draws at most 60 electrons');
             return errs;
         },
+        animate: { param: 'at', end: p => (p.view === 'thomson' ? THOMSON_PLAY : 0), label: 't' },
         controls(p) {
             const e = BY[p.element];
             if (!e) return [];
+            if (p.view === 'thomson') return [{ param: 'charge', label: 'charge (remove or add electrons)', min: -2, max: Math.min(e.z - 1, 3), step: 1 }, { param: 'turn', label: 'turn the sphere', min: 0, max: 360, step: 5, unit: '°' }];
             const val = V(e, 'valence_electrons') || 2, blk = V(e, 'block');
             const gain = blk === 'p' && V(e, 'group') !== 18 ? toNobleGas(e.symbol, -1) || 0 : 0;
             return [{ param: 'charge', label: 'charge', min: -gain, max: Math.min(e.z - 1, blk === 'p' ? val : val + 2), step: 1 }];
         },
         readout(p) {
+            if (p.view === 'thomson') {
+                const t = thomsonFacts(p);
+                return [['positive charge', `+${t.protons}e, spread evenly`], ['electrons', String(t.electrons)],
+                    ['net charge', t.net_charge ? `${t.net_charge > 0 ? '+' : '−'}${Math.abs(t.net_charge)}` : '0 (neutral)', t.net_charge ? undefined : 'good'],
+                    ['lowest-energy arrangement', `${t.shell_text} (inner to outer)`], ['radius', `≈ 10⁻¹⁰ m${t.radius_pm ? ` (${t.radius_pm} pm from data)` : ''}`]];
+            }
             const f = atomFacts(p);
             const rows = [['species', f.species], ['protons / electrons', `${f.protons} / ${f.electrons}`],
                 ['configuration', f.configuration], ['shells', f.shells.join(', ')]];
@@ -493,7 +633,7 @@
             if (f.next_out) rows.push(['next electron out', `${f.next_out}${f.next_out_cost != null ? ` (${fmtInt(f.next_out_cost)} kJ/mol)` : ''}`]);
             return rows;
         },
-        compute(p) { const d = atomFacts(p); delete d.occupancy; return d; },
+        compute(p) { const d = atomFacts(p); delete d.occupancy; if (p.view === 'thomson') d.thomson = thomsonFacts(p); return d; },
         render(p, id, label) {
             const atom = atomFor(p), f = derive(atom);
             const view = p.view || 'shells';
@@ -504,6 +644,7 @@
                     label || `${f.species} orbital boxes`);
             }
             if (view === 'scale') return renderScale(id, f, label);
+            if (view === 'thomson') return renderThomson(id, p, label);
             const W = 440, H = 440, cx = 200, cy = 226;
             let R = 172;
             if (p.size === 'scaled' && f.radius_pm) R = clamp(f.radius_pm * 0.75, 40, 190);
@@ -1484,6 +1625,2320 @@
         return { ok: !bad.length, left: a, right: b, why: bad.length ? `unbalanced: ${bad.join(', ')}` : '' };
     }
 
+    /* ================================================================ ORBITAL BOXES (Class 11, Structure of Atom)
+       One box per orbital, one arrow per electron (↑ and ↓ = opposite spins). Rows are atoms or ions from the engine
+       (so Cr and Cu come out as the data says) or a configuration written out ("3d4 4s2"), filled by Hund's rule.
+       Columns line up across rows like the book's Li … Ne table; "inline" puts the atoms side by side (H, He).
+       Exchange: every pair of same-spin electrons in one subshell can swap places; the arcs count those pairs. */
+    function parseConfig(text) {
+        const SUPN = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+        const toks = String(text || '').replace(/[⁰-⁹]/g, c => String(SUPN.indexOf(c))).trim().split(/[\s.]+/).filter(Boolean);
+        if (!toks.length) throw new Error('empty configuration');
+        const o = {};
+        toks.forEach(t => {
+            const m = /^([1-7])([spdf])(\d{1,2})$/.exec(t);
+            if (!m) throw new Error(`"${t}" is not a subshell with a count, like 2p3`);
+            const n = +m[1], l = L.indexOf(m[2]), k = +m[3];
+            if (l >= n) throw new Error(`there is no ${n}${m[2]} subshell`);
+            if (k > CAP[m[2]]) throw new Error(`${n}${m[2]} holds at most ${CAP[m[2]]} electrons`);
+            if (o[`${n}${m[2]}`] != null) throw new Error(`${n}${m[2]} is written twice`);
+            o[`${n}${m[2]}`] = k;
+        });
+        return o;
+    }
+    // a row of the figure: its label, its electrons (n, l, m, s) in filling order, and its subshell counts
+    function boxRow(r, i) {
+        if (r.element) {
+            const guess = r.aufbau === 1 || r.aufbau === true;
+            const a = guess ? aufbauAtom(r.element, r.charge || 0, `r${i}`) : makeAtom(r.element, { charge: r.charge || 0, key: `r${i}` }), d = derive(a);
+            return { key: speciesCode(r.element, r.charge || 0), label: r.label != null ? r.label : d.species + (guess ? ' (aufbau guess)' : ''), labelColour: chargeColour(d.charge),
+                electrons: a.electrons, occ: d.occupancy, config: d.configuration, species: d.species, guess };
+        }
+        if (r.subshell) {
+            const n = +r.subshell[0], l = L.indexOf(r.subshell[1]), k = r.electrons || 0, electrons = [];
+            for (let j = 0; j < k; j++) electrons.push(Object.assign({ n, l }, hundSlot(l, j)));
+            const occ = k ? { [r.subshell]: k } : {};
+            return { key: `row${i + 1}`, label: r.label != null ? r.label : `${r.subshell[1]}${sup(k)}`, labelColour: C.ink, electrons, occ, config: k ? configText(occ) : `${r.subshell}⁰`, species: null };
+        }
+        const occ = parseConfig(r.config), electrons = [];
+        subsSorted(occ).forEach(k => { const n = +k[0], l = L.indexOf(k[1]); for (let j = 0; j < occ[k]; j++) electrons.push(Object.assign({ n, l }, hundSlot(l, j))); });
+        return { key: `row${i + 1}`, label: r.label != null ? r.label : '', labelColour: C.ink, electrons, occ, config: configText(occ), species: null };
+    }
+    // same-spin pairs inside each subshell: the exchanges that steady half-filled and filled subshells
+    function exchangeCount(row, only) {             // only: the subshells drawn (core electrons are not shown, so not counted)
+        const by = {};
+        row.electrons.forEach(e => {
+            if (only && !only.includes(subKey(e.n, e.l))) return;
+            const k = `${subKey(e.n, e.l)}${e.s > 0 ? '+' : '-'}`; by[k] = (by[k] || 0) + 1;
+        });
+        const per = {};
+        Object.entries(by).forEach(([k, c]) => { const sub = k.slice(0, -1); per[sub] = (per[sub] || 0) + c * (c - 1) / 2; });
+        return { per_subshell: per, total: Object.values(per).reduce((a, b) => a + b, 0) };
+    }
+    // the atom aufbau alone would give: Z − q electrons put in, one by one, in (n + l) order with Hund's rule
+    function aufbauAtom(sym, q = 0, key = sym) {
+        need();
+        const e = BY[sym];
+        let a = { sym, Z: e.z, A: massNumber(e), key, electrons: [] };
+        for (let i = 0; i < e.z - q; i++) a = addElectron(a, { uid: `${key}.${i}` }).atom;
+        return a;
+    }
+    const pairsOf = (k, orb) => { const up = Math.min(k, orb), dn = Math.max(0, k - orb); return up * (up - 1) / 2 + dn * (dn - 1) / 2; };
+    const mlOf = e => e.m - e.l;                          // the engine numbers orbitals 0 … 2l; the book's mₗ is −l … +l
+    const half = '½';
+    const signed = v => (v > 0 ? `+${v}` : minus(String(v)));
+    // [Ne] 3s¹: the largest noble-gas core inside the configuration, then what is outside it
+    function shorthand(o) {
+        const n = Object.values(o).reduce((a, b) => a + b, 0);
+        const core = NOBLE.filter(([z]) => z < n).pop();
+        if (!core || !BY[core[1]]) return null;
+        const co = occupancy(makeAtom(core[1]));
+        if (Object.keys(co).some(k => (o[k] || 0) < co[k])) return null;
+        const rest = subsSorted(o).filter(k => o[k] !== co[k]);
+        return { core: core[1], valence: rest, text: `[${core[1]}] ${rest.map(k => k + sup(o[k])).join(' ')}`.trim() };
+    }
+    const ORDER_KEYS = ORDER.map(([n, l]) => subKey(n, l));
+    const nPlusL = k => +k[0] + L.indexOf(k[1]);
+    /* Why the last electron of element Z sits where it does. The book's building-up: aufbau puts electron Z in the
+       next free place in (n + l) order (Hund, Pauli); when the real atom differs from that (Cr, Cu …) it says how. */
+    function explainLast(Z) {
+        const cur = makeAtom(BY[Z].symbol), oc = occupancy(cur);
+        const guess = occupancy(aufbauAtom(BY[Z].symbol)), gp = Z > 1 ? occupancy(aufbauAtom(BY[Z - 1].symbol)) : {};
+        const keys = [...new Set([...Object.keys(oc), ...Object.keys(guess)])];
+        const same = keys.every(k => (oc[k] || 0) === (guess[k] || 0));
+        const up = Object.keys(guess).filter(k => (guess[k] || 0) > (gp[k] || 0));
+        if (same && up.length === 1) {
+            const X = up[0], l = L.indexOf(X[1]), orb = 2 * l + 1, k = oc[X];
+            const slot = hundSlot(l, k - 1), e = cur.electrons.find(x => subKey(x.n, x.l) === X && x.m === slot.m && x.s === slot.s);
+            let why, rule;
+            if (k === 1) {
+                const i = ORDER_KEYS.indexOf(X), before = i > 0 ? ORDER_KEYS[i - 1] : null, after = ORDER_KEYS[i + 1];
+                rule = 'aufbau';
+                why = !before ? `Electron 1 goes into 1s, the orbital of lowest energy.`
+                    : `${before} is full, so electron ${Z} starts ${X}, the next subshell up: n + l = ${nPlusL(X)}`
+                      + (after ? (nPlusL(after) === nPlusL(X) ? ` (${after} has n + l = ${nPlusL(after)} too, but a larger n, so it comes later).` : ` (${after} comes later: n + l = ${nPlusL(after)}).`) : '.');
+            } else if (k <= orb) {
+                rule = 'hund';
+                why = `Hund's rule: ${X} still has an empty orbital, so electron ${Z} goes in alone, with the same spin as the others.`;
+            } else {
+                rule = 'pauli';
+                why = orb === 1 ? `The ${X} orbital has room for one more: electron ${Z} pairs up with the opposite spin (Pauli).`
+                    : `Every ${X} orbital already has one electron, so electron ${Z} must pair up: same orbital, opposite spin (Pauli).`;
+            }
+            if (k === 2 * orb) why += ` ${X} is now full.`;
+            else if (k === orb && orb > 1) why += ` ${X} is now half-filled.`;
+            return { rule, subshell: X, electron: e, text: why };
+        }
+        // an exception: the real atom is not what aufbau gives (Cr, Cu, Nb, Pd …)
+        const diff = keys.filter(k => (guess[k] || 0) !== (oc[k] || 0)).sort(byNL);
+        const gText = diff.map(k => k + sup(guess[k] || 0)).join(' '), rText = diff.map(k => k + sup(oc[k] || 0)).join(' ');
+        const gain = diff.filter(k => (oc[k] || 0) > (guess[k] || 0)), lose = diff.filter(k => (oc[k] || 0) < (guess[k] || 0));
+        const to = gain[0], orbTo = to ? 2 * L.indexOf(to[1]) + 1 : 0;
+        const xG = diff.reduce((s, k) => s + pairsOf(guess[k] || 0, 2 * L.indexOf(k[1]) + 1), 0), xR = diff.reduce((s, k) => s + pairsOf(oc[k] || 0, 2 * L.indexOf(k[1]) + 1), 0);
+        const shape = to && oc[to] === 2 * orbTo ? 'completely filled' : to && oc[to] === orbTo ? 'half-filled' : null;
+        const moved = gain.reduce((s, k) => s + (oc[k] || 0) - (guess[k] || 0), 0);
+        const lTo = to ? L.indexOf(to[1]) : 0, slot = to ? hundSlot(lTo, oc[to] - 1) : null;
+        const eMoved = to ? cur.electrons.find(x => subKey(x.n, x.l) === to && x.m === slot.m && x.s === slot.s) : null;
+        const text = `Aufbau alone gives ${gText}, but the real ${BY[Z].symbol} is ${rText}: ${lose.join(', ')} gives up ${moved > 1 ? `${moved} electrons` : 'an electron'} to ${gain.join(', ')}`
+            + (shape ? `, so ${to} is ${shape}. Same-spin exchanges go from ${xG} to ${xR}: extra stability.` : `. ${diff.join(' and ')} are so close in energy that the real atom differs (marked * in Table 2.6).`);
+        return { rule: 'exception', subshell: to || null, electron: eMoved || null, text, guess: gText, real: rText, exchanges: { guess: xG, real: xR } };
+    }
+    /* Orbital states for the puzzle: one token per orbital, "" empty, "u" ↑, "d" ↓, "ud" ↑↓, "uu" ↑↑ (breaks Pauli). */
+    const STATES = ['', 'u', 'ud', 'd', 'uu'];
+    function placeOf(p) {
+        const out = {};
+        Object.entries(p.place || {}).forEach(([k, v]) => { out[k] = (Array.isArray(v) ? v : [v]).map(s => String(s || '')); });
+        return out;
+    }
+    function checkPlace(place, target) {
+        const occ = {}, pauli = [], hund = [], aufbau = [];
+        let count = 0;
+        Object.entries(place).forEach(([k, orbs]) => {
+            orbs.forEach((s, m) => { count += s.length; if (s === 'uu' || s === 'dd') pauli.push(`${k}:${m}`); });
+            const c = orbs.reduce((a, s) => a + s.length, 0);
+            if (c) occ[k] = c;
+            const singles = orbs.filter(s => s.length === 1), empty = orbs.filter(s => !s).length, pairs = orbs.filter(s => s.length === 2).length;
+            if (pairs && empty) hund.push({ subshell: k, why: `${k}: a pair while an orbital is still empty` });
+            else if (singles.length > 1 && new Set(singles).size > 1) hund.push({ subshell: k, why: `${k}: single electrons with opposite spins (they should be parallel)` });
+        });
+        Object.keys(occ).forEach(k => {
+            const lower = ORDER_KEYS.slice(0, ORDER_KEYS.indexOf(k)).find(j => (occ[j] || 0) < CAP[j[1]]);
+            if (lower) aufbau.push({ subshell: k, lower, why: `${k} is used while ${lower} has room` });
+        });
+        const el = count >= 1 && count <= 118 ? BY[count] : null;
+        let ground = false;
+        if (el && !pauli.length && !hund.length) {
+            const want = occupancy(makeAtom(el.symbol));
+            ground = Object.keys(want).length === Object.keys(occ).length && Object.keys(want).every(k => want[k] === occ[k]);
+        }
+        const t = target ? BY[target] : null;
+        return { count, occupancy: occ, element: el ? el.symbol : null, pauli, hund, aufbau, ground,
+            target: t ? t.symbol : null, target_electrons: t ? t.z : null, done: !!t && ground && el && el.symbol === t.symbol };
+    }
+    /* The energy ladder: subshells stacked in (n + l) order from the bottom, s, p, d in their own columns, so the
+       eye sees electrons filling from the lowest step up. orbs: {subshell: [token per orbital]} as in the puzzle. */
+    function drawLadder(id, levels, orbs, o = {}) {
+        const bw = 40, bh = 30, rowH = 44, colX = [96, 196, 376, 600], top = o.top || 0, N = levels.length;
+        const red = 'var(--red, #C0392B)', amberSoft = 'var(--amber-soft, rgba(183,121,31,.13))';
+        const yOf = i => top + (N - 1 - i) * rowH;
+        let s = '';
+        // the energy arrow
+        s += line(40, yOf(0) + bh, 40, yOf(N - 1) - 12, C.pencil, 1.6) + `<path d="M34,${yOf(N - 1) - 6} L40,${yOf(N - 1) - 18} L46,${yOf(N - 1) - 6}" style="fill:${C.pencil}"/>`;
+        s += `<text transform="translate(28 ${num((yOf(0) + yOf(N - 1)) / 2 + bh / 2, 1)}) rotate(-90)" font-size="15" text-anchor="middle" style="fill:${C.pencil}">energy</text>`;
+        levels.forEach((k, i) => {
+            const l = L.indexOf(k[1]), orb = 2 * l + 1, x0 = colX[l], y = yOf(i), st = orbs[k] || [];
+            const bad = (o.badSub || {})[k], val = (o.valence || []).includes(k);
+            let g = '';
+            for (let m = 0; m < orb; m++) {
+                const tok = st[m] || '', key = `${k}:${m}`, isBad = (o.badBox || []).includes(key);
+                const act = o.acts ? ` data-act="cycle:${k}:${m}" tabindex="0" role="button" aria-label="${k} orbital ${m + 1}: ${tok ? tok.split('').map(c => (c === 'u' ? 'up' : 'down')).join(' and ') : 'empty'}" style="cursor:pointer"` : '';
+                g += `<g${act}><rect x="${x0 + m * bw}" y="${y}" width="${bw}" height="${bh}" style="fill:${val ? amberSoft : C.paper};stroke:${isBad ? red : C.ink}" stroke-width="${isBad ? 2.6 : 1.4}"/>`;
+                tok.split('').forEach((c, j) => {
+                    const hasGhost = o.ghost && o.ghost.key === key;
+                    const off = tok.length === 2 ? (j ? 6 : -6) : hasGhost ? -6 : 0, cx = x0 + m * bw + bw / 2 + off;
+                    const isNew = o.newest && o.newest.key === key && o.newest.s === (c === 'u' ? 1 : -1);
+                    if (isNew) g += circle(cx, y + bh / 2, 12, 'none', C.val, 2);
+                    g += arrowGlyph(cx, y + bh / 2 + (isNew && o.drop ? o.drop : 0), c === 'u', ORB[l], `${id}:${k}`);
+                });
+                if (o.ghost && o.ghost.key === key) {
+                    const cx = x0 + m * bw + bw / 2 + (tok.length ? 6 : 0), up = o.ghost.s > 0, d = up ? -1 : 1;
+                    g += `<g style="opacity:.45"><line x1="${cx}" y1="${y + bh / 2 - d * 10}" x2="${cx}" y2="${y + bh / 2 + d * 10}" style="stroke:${ORB[l]}" stroke-width="2" stroke-dasharray="3 2"/>`
+                        + `<path d="M${cx - 4},${y + bh / 2 + d * 5} L${cx},${y + bh / 2 + d * 10} L${cx + 4},${y + bh / 2 + d * 5}" style="fill:none;stroke:${ORB[l]}" stroke-width="2"/></g>`;
+                }
+                g += '</g>';
+            }
+            if (bad) g += `<rect x="${x0 - 5}" y="${y - 5}" width="${orb * bw + 10}" height="${bh + 10}" rx="6" style="fill:none;stroke:${red}" stroke-width="2" stroke-dasharray="6 4"/>`;
+            g += subLabel(x0 - 24, y + bh / 2 + 7, k, { size: 17, color: ORB[l] });
+            if (o.nl) g += tx(x0 + orb * bw + 10, y + bh / 2 + 5, `n + l = ${nPlusL(k)}`, { size: 12, color: C.pencil });
+            s += `<g data-figpart="${id}:${k}">${g}</g>`;
+        });
+        return { svg: s, height: N * rowH, width: Math.max(...levels.map(k => colX[L.indexOf(k[1])] + (2 * L.indexOf(k[1]) + 1) * bw)) + (o.nl ? 80 : 20) };
+    }
+    // engine electrons → orbital tokens ("u", "ud" …), and where each electron sits
+    function tokensOf(electrons) {
+        const t = {};
+        electrons.slice().sort((a, b) => b.s - a.s).forEach(e => {
+            const k = subKey(e.n, e.l);
+            t[k] = t[k] || Array.from({ length: 2 * e.l + 1 }, () => '');
+            t[k][e.m] += e.s > 0 ? 'u' : 'd';
+        });
+        return t;
+    }
+    // the steps to show: every subshell up to the highest one used (and one more for the next electron)
+    function ladderLevels(occ, extra = 1, atLeast = '2p') {
+        const used = Object.keys(occ).map(k => ORDER_KEYS.indexOf(k));
+        const hi = Math.max(ORDER_KEYS.indexOf(atLeast), ...used) + extra;
+        return ORDER_KEYS.slice(0, Math.min(hi, ORDER_KEYS.length - 1) + 1).filter(k => L.indexOf(k[1]) < 3);
+    }
+    // wrap a sentence into lines of about `w` characters
+    function wrap(text, w) {
+        const out = [];
+        let cur = '';
+        String(text).split(' ').forEach(word => { if ((cur + ' ' + word).trim().length > w && cur) { out.push(cur); cur = word; } else cur = (cur + ' ' + word).trim(); });
+        if (cur) out.push(cur);
+        return out;
+    }
+    const BUILD_STEP = 0.7;                              // seconds per electron when the builder plays from H
+    const RULE = { aufbau: ['Aufbau', 'var(--fig-v, #2B59C3)'], hund: ['Hund\'s rule', 'var(--orb-p, #E69F00)'], pauli: ['Pauli', 'var(--orb-s, #0E9AA7)'],
+        exception: ['Exception', 'var(--red, #C0392B)'] };
+    /* Builder: the atom with Z electrons on the energy ladder. Played, it builds up from H (each step is the next
+       element, so Cr and Cu visibly rearrange); the newest electron is ringed and the next one's place is dashed. */
+    function renderBuilder(p, id, label) {
+        const Zmax = p.electrons, t = p.at;
+        const Z = t == null ? Zmax : clamp(Math.floor(t / BUILD_STEP) + 1, 1, Zmax);
+        const u = t == null ? 1 : clamp((t - (Z - 1) * BUILD_STEP) / (BUILD_STEP * 0.7), 0, 1);
+        const e = BY[Z], a = makeAtom(e.symbol), d = derive(a), ex = explainLast(Z), sh = shorthand(d.occupancy);
+        const ns = p.next !== false && Z < 54 ? nextSlot(a) : null;    // where aufbau puts one more electron in this atom
+        const nx = ns ? { subshell: subKey(ns.n, ns.l), electron: ns } : null;
+        const lines = wrap(ex.text.replace(/^Hund's rule: /, ''), 66), headH = 92 + lines.length * 21;
+        const lad = drawLadder(id, ladderLevels(nx ? Object.assign({ [nx.subshell]: 1 }, d.occupancy) : d.occupancy, nx ? 0 : 1), tokensOf(a.electrons), {
+            top: headH + 14, nl: true, valence: sh ? sh.valence : Object.keys(d.occupancy),
+            newest: ex.electron ? { key: `${ex.subshell}:${ex.electron.m}`, s: ex.electron.s } : null, drop: -(1 - ease(u)) * 26,
+            ghost: nx && nx.electron ? { key: `${nx.subshell}:${nx.electron.m}`, s: nx.electron.s } : null });
+        const W = Math.max(600, lad.width), [rule, rc] = RULE[ex.rule];
+        let s = tx(16, 40, e.symbol, { size: 38, weight: 700 }) + tx(16 + e.symbol.length * 24 + 10, 40, `${V(e, 'name')}: ${Z} electron${Z > 1 ? 's' : ''}`, { size: 19 });
+        s += tx(16, 66, sh ? `${d.configuration}   =   ${sh.text}` : d.configuration, { size: 17, color: C.pencil });
+        s += `<rect x="16" y="${78}" width="${rule.length * 9 + 18}" height="22" rx="11" style="fill:${rc};opacity:.16"/>` + tx(25, 94, rule, { size: 14, weight: 700, color: rc });
+        lines.forEach((ln, i) => { s += tx(16 + (i ? 0 : rule.length * 9 + 26), 94 + i * 21, ln, { size: 15 }); });
+        s += lad.svg;
+        const yL = headH + 14 + lad.height + 18;
+        s += circle(22, yL - 5, 8, 'none', C.val, 2) + tx(36, yL, `electron ${Z}`, { size: 13, color: C.pencil });
+        if (nx && nx.electron) s += line(130, yL - 13, 130, yL + 3, C.pencil, 2, '3 2') + tx(140, yL, `electron ${Z + 1} by aufbau`, { size: 13, color: C.pencil });
+        if (sh) s += `<rect x="330" y="${yL - 14}" width="16" height="14" style="fill:var(--amber-soft, rgba(183,121,31,.13));stroke:${C.ink}" stroke-width="1"/>` + tx(352, yL, `valence (outside the [${sh.core}] core)`, { size: 13, color: C.pencil });
+        return svgWrap(id, W, yL + 12, s, label || `${e.symbol} built up on the energy ladder: ${d.configuration}`);
+    }
+    /* Puzzle: the student taps boxes; each mistake is marked where it is and named. */
+    function renderPuzzle(p, id, label) {
+        const place = placeOf(p), c = checkPlace(place, p.target), marks = p.check !== false;
+        const tgt = c.target ? occupancy(makeAtom(c.target)) : {};
+        const levels = ladderLevels(Object.assign({}, tgt, c.occupancy), c.target ? 0 : 1);
+        const badSub = {};
+        if (marks) { c.hund.forEach(h => { badSub[h.subshell] = 1; }); if (!c.ground) c.aufbau.forEach(a => { badSub[a.subshell] = 1; }); }
+        const msgs = [];
+        if (marks) {
+            msgs.push(c.pauli.length ? ['✗', `Pauli: two electrons with the same spin in one ${c.pauli[0].split(':')[0]} orbital`, 'bad'] : ['✓', 'Pauli: at most two electrons per orbital, opposite spins', 'good']);
+            msgs.push(c.hund.length ? ['✗', `Hund: ${c.hund[0].why}`, 'bad'] : ['✓', 'Hund: no pairing while an orbital of the subshell is empty', 'good']);
+            msgs.push(c.aufbau.length && !c.ground ? ['✗', `Aufbau: ${c.aufbau[0].why} (fill lower energy first)`, 'bad']
+                : c.aufbau.length ? ['✓', `Aufbau: ${c.element} is an exception (${c.aufbau[0].subshell} before ${c.aufbau[0].lower} is full)`, 'good'] : ['✓', 'Aufbau: lower steps filled first', 'good']);
+        }
+        const goal = c.target ? `Build ${c.target} (${V(BY[c.target], 'name')}): ${c.target_electrons} electrons` : 'Place electrons in the boxes';
+        const status = !marks ? '' : c.done ? `✓ This is the ground state of ${c.target}.`
+            : c.target && c.count < c.target_electrons ? `${c.count} of ${c.target_electrons} electrons placed`
+            : c.target && c.count > c.target_electrons ? `${c.count} electrons: ${c.count - c.target_electrons} too many for ${c.target}`
+            : c.ground ? `✓ The ground state of ${c.element}.` : c.count ? `${c.count} electrons, not yet the ground state` : '';
+        const headH = 64 + (marks ? 3 * 22 + 18 : 0);
+        const lad = drawLadder(id, levels, place, { top: headH + 12, acts: true, badBox: marks ? c.pauli : [], badSub });
+        const W = Math.max(600, lad.width);
+        let s = tx(16, 30, goal, { size: 20, weight: 700 }) + tx(16, 54, 'tap a box: empty → ↑ → ↑↓ → ↓ → ↑↑ → empty', { size: 14, color: C.pencil });
+        msgs.forEach(([mk, m, tone], i) => { const col = tone === 'good' ? C.green : 'var(--red, #C0392B)'; s += tx(16, 82 + i * 22, mk, { size: 17, weight: 700, color: col }) + tx(36, 82 + i * 22, m, { size: 15, color: tone === 'good' ? C.ink : col }); });
+        s += lad.svg;
+        const yS = headH + 12 + lad.height + 22;
+        if (status) s += tx(16, yS, status, { size: 18, weight: 700, color: c.done || (c.ground && !c.target) ? C.green : C.ink });
+        return svgWrap(id, W, yS + 14, s, label || goal);
+    }
+    // exchanges against electrons in one subshell: the bars climb by 0, 1, 2 … and the first paired electron adds none
+    function exchangeChart(k, sub, x0, y0, W) {
+        const l = L.indexOf(sub[1]), orb = 2 * l + 1, cap = 2 * orb, max = pairsOf(cap, orb), red = 'var(--red, #C0392B)';
+        const bw = Math.min(40, (W - 60) / cap - 6), h = 120, base = y0 + h + 24;
+        let s = tx(x0, y0 - 8, `same-spin exchanges in ${sub} against the number of electrons`, { size: 14, color: C.pencil });
+        s += line(x0 + 30, base, x0 + 30 + cap * (bw + 6) + 6, base, C.pencil, 1.2);
+        for (let j = 1; j <= cap; j++) {
+            const v = pairsOf(j, orb), g = v - pairsOf(j - 1, orb), x = x0 + 36 + (j - 1) * (bw + 6), bh = max ? v / max * h : 0;
+            const cur = j === k, mark = j === orb || j === cap;
+            s += `<rect x="${num(x, 1)}" y="${num(base - bh, 1)}" width="${num(bw, 1)}" height="${num(bh, 1)}" style="fill:${cur ? C.val : j <= k ? 'var(--orb-d, #7E57C2)' : C.soft};opacity:${j <= k ? 0.85 : 1};stroke:${mark ? C.ink : 'none'}" stroke-width="${mark ? 1.4 : 0}"/>`;
+            s += tx(x + bw / 2, base - bh - 6, String(v), { size: 13, anchor: 'middle', color: cur ? C.ink : C.pencil, weight: cur ? 700 : 400 });
+            s += tx(x + bw / 2, base + 17, String(j), { size: 13, anchor: 'middle', color: C.ink });
+            s += tx(x + bw / 2, base + 34, `+${g}`, { size: 12, anchor: 'middle', color: g === 0 && j > 1 ? red : C.pencil, weight: g === 0 && j > 1 ? 700 : 400 });
+        }
+        s += tx(x0, base + 17, 'e⁻', { size: 13, color: C.pencil }) + tx(x0, base + 34, 'adds', { size: 12, color: C.pencil });
+        const xh = x0 + 36 + (orb - 1) * (bw + 6) + bw / 2, xf = x0 + 36 + (cap - 1) * (bw + 6) + bw / 2;
+        s += tx(xh, base + 52, 'half-filled', { size: 12, anchor: 'middle', color: C.ink }) + tx(xf, base + 52, 'filled', { size: 12, anchor: 'middle', color: C.ink });
+        const why = !k ? `Move the slider to add electrons to ${sub}.`
+            : k === 1 ? `One electron: nothing to exchange with.`
+            : k <= orb ? `Electron ${k} enters an empty orbital with the same spin, so it can swap with all ${k - 1} before it: +${k - 1}.`
+            : k === orb + 1 ? `Electron ${k} must pair (opposite spin), and an electron swaps only with same-spin ones: +0. That is why ${sub}${sup(orb)} is so stable.`
+            : `Electron ${k} has the opposite spin; it swaps only with the ${k - orb - 1} other opposite-spin electron${k - orb - 1 > 1 ? 's' : ''}: +${k - orb - 1}.`;
+        wrap(why, 70).forEach((ln, i) => { s += tx(x0, base + 80 + i * 20, ln, { size: 15 }); });
+        return { svg: s, height: h + 24 + 80 + wrap(why, 70).length * 20 };
+    }
+    function boxPlan(p) {
+        if (p.blank) return { blank: p.blank };
+        const rows = p.rows.map(boxRow);
+        let cols = p.subshells && p.subshells.length ? p.subshells.slice()
+            : [...new Set(rows.flatMap(r => Object.keys(r.occ)))].sort(byNL);
+        return { rows, cols };
+    }
+    const BOX_STEP = 0.55;                               // seconds per electron when the figure plays
+    const subLabel = (x, y, k, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}" text-anchor="middle" style="fill:${o.color || C.ink}">${esc(k.slice(0, -1))}<tspan font-style="italic">${esc(k.slice(-1))}</tspan></text>`;
+    function exchangeArc(id, x1, x2, yTop, rise, col) {
+        const h = rise, d = `M${num(x1, 1)},${num(yTop, 1)} C${num(x1 + (x2 - x1) * 0.15, 1)},${num(yTop - h, 1)} ${num(x2 - (x2 - x1) * 0.15, 1)},${num(yTop - h, 1)} ${num(x2, 1)},${num(yTop, 1)}`;
+        return `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="1.7" marker-start="url(#${id}-xh)" marker-end="url(#${id}-xh)"/>`;
+    }
+
+    F.register('orbital_boxes', {
+        title: 'Orbital boxes (orbital diagram): one box per orbital, ↑↓ for electrons, with exchange arcs',
+        use_when: 'Orbital diagrams of atoms and ions (Hund\'s rule, Pauli principle, aufbau) in a table with the '
+            + 'subshells lined up (Li … Ne), atoms side by side (H, He), the empty s, p, d boxes, any written '
+            + 'configuration ("3d4 4s2"), and exchange energy: arcs between same-spin electrons (d⁵ has 10 exchanges, '
+            + 'why Cr is 3d⁵4s¹). Play adds the electrons one at a time. For understanding: "electrons" builds any '
+            + 'atom on an energy ladder and says why the last electron went where it did (aufbau, Hund, Pauli, '
+            + 'exceptions); "place" is a puzzle (tap boxes; it marks Pauli, Hund and aufbau mistakes, or shows a '
+            + 'wrong diagram for a question); a {subshell, electrons} row with chart shows exchanges against electrons.',
+        subjects: ['Chemistry'],
+        params: {
+            rows: { type: 'array', desc: '1–12 rows, each {element: "C", charge?: 0, aufbau?: 0|1, label?} (the real configuration from the data, ions by the engine; aufbau: 1 = what the (n + l) order alone would give, a slider between them) or {config: "3d5", label?} or {subshell: "3d", electrons: 5} (a slider; filled by Hund\'s rule)' },
+            electrons: { type: 'number', min: 1, max: 54, desc: 'builder: the neutral atom with this many electrons on an energy ladder (a slider), with why its last electron went there and its four quantum numbers' },
+            place: { type: 'object', desc: 'puzzle: {subshell: [one token per orbital]}, tokens "" (empty), "u" ↑, "d" ↓, "ud" ↑↓, "uu" ↑↑; tapping a box cycles it. Marks Pauli, Hund and aufbau mistakes' },
+            target: { type: 'string', desc: 'puzzle: the element to build, e.g. "N"' },
+            check: { type: 'boolean', desc: 'puzzle: false hides the rule marks (a question: "which rule is broken?")' },
+            next: { type: 'boolean', desc: 'builder: false hides where the next electron would go (default shown)' },
+            chart: { type: 'boolean', desc: 'with one {subshell, electrons} row: a bar chart of same-spin exchanges against the number of electrons' },
+            blank: { type: 'array', items: { enum: ['s', 'p', 'd', 'f'] }, desc: 'instead of rows: empty box groups, e.g. ["s","p","d"] (how s, p, d subshells are drawn)' },
+            subshells: { type: 'array', desc: 'columns, e.g. ["1s","2s","2p"]; default every subshell any row uses. A row without electrons there gets empty boxes' },
+            layout: { type: 'string', enum: ['table', 'inline'], desc: '"table": rows under each other, subshell names once at the bottom (default); "inline": rows side by side, each with its own names' },
+            exchange: { type: 'string', enum: ['none', 'all', 'stacked'], desc: '"all": arcs for every same-spin pair in each row, with the count; "stacked": one row with one subshell drawn once per electron, its arcs to the electrons after it (NCERT Fig 2.18)' },
+            show_config: { type: 'boolean', desc: 'write each row\'s configuration at its right (default false)' },
+            values: { type: 'boolean', desc: 'false hides the exchange counts (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: electrons arrive one by one (set by Play)' }
+        },
+        parts: '<row species or row1…> for each row, <subshell> (1s, 2p …) for every box group of that subshell, exchange (arcs)',
+        example: { rows: [{ element: 'Li' }, { element: 'Be' }, { element: 'B' }, { element: 'C' }, { element: 'N' }, { element: 'O' }, { element: 'F' }, { element: 'Ne' }], subshells: ['1s', '2s', '2p'] },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if ([p.rows, p.blank, p.electrons, p.place].filter(v => v != null).length !== 1) return ['give one of rows, blank, electrons or place'];
+            if (p.blank) return p.blank.length && p.blank.length <= 4 ? [] : ['blank needs 1–4 of s, p, d, f'];
+            if (p.electrons != null) return Number.isInteger(p.electrons) ? [] : ['electrons must be a whole number'];
+            if (p.place) {
+                if (typeof p.place !== 'object' || Array.isArray(p.place)) return ['place must be {subshell: [tokens]}'];
+                Object.entries(p.place).forEach(([k, v]) => {
+                    const i = ORDER_KEYS.indexOf(k);
+                    if (i < 0 || i > ORDER_KEYS.indexOf('5p') || k[1] === 'f') return errs.push(`place: "${k}" is not a subshell from 1s to 5p`);
+                    const toks = Array.isArray(v) ? v : [v];
+                    if (toks.length !== 2 * L.indexOf(k[1]) + 1) errs.push(`place: ${k} has ${2 * L.indexOf(k[1]) + 1} orbitals`);
+                    toks.forEach(t => { if (![...STATES, 'dd'].includes(String(t || ''))) errs.push(`place: "${t}" is not one of "", u, d, ud, uu`); });
+                });
+                if (p.target != null && (!BY[p.target] || BY[p.target].z > 54)) errs.push(`target "${p.target}" must be an element up to Xe`);
+                return errs;
+            }
+            if (!p.rows.length || p.rows.length > 12) return ['rows needs 1–12 rows'];
+            p.rows.forEach((r, i) => {
+                if (!r || typeof r !== 'object') return errs.push(`row ${i + 1} must be {element}, {config} or {subshell, electrons}`);
+                if ([r.element, r.config, r.subshell].filter(Boolean).length !== 1) return errs.push(`row ${i + 1}: give element, config or subshell`);
+                if (r.subshell) {
+                    if (!/^[1-7][spdf]$/.test(r.subshell) || L.indexOf(r.subshell[1]) >= +r.subshell[0]) return errs.push(`row ${i + 1}: "${r.subshell}" is not a subshell`);
+                    if (!Number.isInteger(r.electrons) || r.electrons < 0 || r.electrons > CAP[r.subshell[1]]) errs.push(`row ${i + 1}: ${r.subshell} holds 0 to ${CAP[r.subshell[1]]} electrons`);
+                    return;
+                }
+                if (r.aufbau != null && ![0, 1, true, false].includes(r.aufbau)) errs.push(`row ${i + 1}: aufbau is 0 (real) or 1 (aufbau guess)`);
+                if (r.element) {
+                    const e = BY[r.element];
+                    if (!e) return errs.push(`row ${i + 1}: unknown element "${r.element}"`);
+                    const q = r.charge || 0;
+                    if (!Number.isInteger(q) || q < -4 || q >= e.z || q > 8) errs.push(`row ${i + 1}: charge must be a whole number from −4 to ${Math.min(8, e.z - 1)}`);
+                    if (e.z - q > 36 && !(p.subshells && p.subshells.length)) errs.push(`row ${i + 1}: more than 36 electrons, give the subshells to show`);
+                } else { try { parseConfig(r.config); } catch (e) { errs.push(`row ${i + 1}: ${e.message}`); } }
+            });
+            (p.subshells || []).forEach(k => { if (!/^[1-7][spdf]$/.test(k) || L.indexOf(k[1]) >= +k[0]) errs.push(`"${k}" is not a subshell`); });
+            if (errs.length) return errs;
+            const pl = boxPlan(p);
+            if (pl.cols.length > 8) errs.push('at most 8 subshell columns: give subshells');
+            if (p.chart && (pl.rows.length !== 1 || !p.rows[0].subshell)) errs.push('chart needs one {subshell, electrons} row');
+            if (p.exchange === 'stacked') {
+                if (pl.rows.length !== 1 || pl.cols.length !== 1) errs.push('exchange "stacked" needs one row and one subshell');
+                else if (exchangeCount(pl.rows[0]).total < 1) errs.push('exchange "stacked" needs at least two same-spin electrons');
+            }
+            return errs;
+        },
+        animate: { param: 'at', end: p => {
+            try {
+                if (p.electrons != null) return p.electrons * BUILD_STEP + 0.8;
+                if (p.place) return 0;
+                const pl = boxPlan(p); return pl.blank ? 0 : Math.max(1, ...pl.rows.map(r => r.electrons.length)) * BOX_STEP + 0.6;
+            } catch (e) { return 0; }
+        }, label: 't' },
+        controls(p) {
+            if (p.electrons != null) return [{ param: 'electrons', label: 'electrons (= atomic number Z)', min: 1, max: 54, step: 1 }];
+            return (p.rows || []).flatMap((r, i) => r && r.subshell ? [{ param: `rows.${i}.electrons`, label: `electrons in ${r.subshell}`, min: 0, max: CAP[r.subshell[1]], step: 1 }]
+                : r && r.element && typeof r.aufbau === 'number' ? [{ param: `rows.${i}.aufbau`, label: r.element, min: 0, max: 1, step: 1, names: ['real atom', 'aufbau guess'] }] : []);
+        },
+        // puzzle: a tap on a box moves it to its next state: empty → ↑ → ↑↓ → ↓ → ↑↑ → empty
+        act(p, action) {
+            const m = /^cycle:([1-7][spd]):(\d)$/.exec(action || '');
+            if (!m || !p.place) return null;
+            const k = m[1], i = +m[2], orb = 2 * L.indexOf(k[1]) + 1;
+            const place = placeOf(p), cur = (place[k] || Array.from({ length: orb }, () => ''));
+            const next = cur.slice();
+            next[i] = STATES[(STATES.indexOf(cur[i] || '') + 1) % STATES.length];
+            place[k] = next;
+            return Object.assign({}, p, { place });
+        },
+        compute(p) {
+            if (p.electrons != null) {
+                const Z = p.electrons, a = makeAtom(BY[Z].symbol), d = derive(a), ex = explainLast(Z), sh = shorthand(d.occupancy);
+                return { element: BY[Z].symbol, name: V(BY[Z], 'name'), Z, configuration: d.configuration, shorthand: sh ? sh.text : d.configuration,
+                    core: sh ? sh.core : null, unpaired: d.unpaired, rule: ex.rule, why: ex.text,
+                    last_electron: ex.electron ? { subshell: ex.subshell, n: ex.electron.n, l: ex.electron.l, ml: mlOf(ex.electron), ms: ex.electron.s > 0 ? '+1/2' : '-1/2' } : null,
+                    exception: ex.rule === 'exception' ? { aufbau_guess: ex.guess, real: ex.real, exchanges: ex.exchanges } : null };
+            }
+            if (p.place) {
+                const c = checkPlace(placeOf(p), p.target);
+                return Object.assign(c, { pauli_ok: !c.pauli.length, hund_ok: !c.hund.length, aufbau_ok: !c.aufbau.length || c.ground });
+            }
+            const pl = boxPlan(p);
+            if (pl.blank) return { groups: pl.blank.map(k => ({ subshell: k, orbitals: CAP[k] / 2, holds: CAP[k] })) };
+            return {
+                columns: pl.cols,
+                rows: pl.rows.map(r => {
+                    const orb = {};
+                    r.electrons.forEach(e => { const k = `${e.n}.${e.l}.${e.m}`; orb[k] = (orb[k] || 0) + 1; });
+                    const x = exchangeCount(r, pl.cols);
+                    return { row: r.label || r.key, configuration: r.config, electrons: r.electrons.length,
+                        unpaired: Object.values(orb).filter(v => v === 1).length, exchange_pairs: x.total, exchange_by_subshell: x.per_subshell,
+                        exchange_pairs_all_subshells: exchangeCount(r).total };
+                })
+            };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.electrons != null) {
+                const rows = [['atom', `${c.element} (${c.name}), Z = ${c.Z}`], ['configuration', c.configuration]];
+                if (c.core) rows.push(['with a noble-gas core', c.shorthand]);
+                if (c.last_electron) rows.push([c.exception ? 'the electron that moved' : `electron ${c.Z}`, `${c.last_electron.subshell}: n = ${c.last_electron.n}, l = ${c.last_electron.l}, mₗ = ${signed(c.last_electron.ml)}, mₛ = ${c.last_electron.ms.replace('1/2', half).replace('-', '−')}`]);
+                if (c.exception) rows.push(['exception', `aufbau guess ${c.exception.aufbau_guess}, real ${c.exception.real}`, 'good']);
+                rows.push(['unpaired electrons', String(c.unpaired)]);
+                return rows;
+            }
+            if (p.place) {
+                const rows = [['electrons placed', `${c.count}${c.element ? ` (as many as ${c.element})` : ''}`]];
+                rows.push(['Pauli', c.pauli_ok ? 'kept' : 'broken', c.pauli_ok ? 'good' : 'bad']);
+                rows.push(['Hund', c.hund_ok ? 'kept' : 'broken', c.hund_ok ? 'good' : 'bad']);
+                rows.push(['aufbau', c.aufbau_ok ? 'kept' : 'not the lowest energy', c.aufbau_ok ? 'good' : 'bad']);
+                if (c.ground) rows.push(['ground state', c.element, 'good']);
+                return rows;
+            }
+            if (c.groups) return c.groups.map(g => [`${g.subshell} subshell`, `${g.orbitals} orbital${g.orbitals > 1 ? 's' : ''}, ${g.holds} electrons`]);
+            return c.rows.map(r => [r.row, `${r.configuration}; ${r.unpaired} unpaired${p.exchange && p.exchange !== 'none' ? `; ${r.exchange_pairs} exchanges` : ''}`]);
+        },
+        render(p, id, label) {
+            if (p.electrons != null) return renderBuilder(p, id, label);
+            if (p.place) return renderPuzzle(p, id, label);
+            const pl = boxPlan(p);
+            const bw = 58, bh = 30, gap = 26, red = 'var(--red, #C0392B)';
+            const arcDefs = `<defs><marker id="${id}-xh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:${red}"/></marker></defs>`;
+            const boxGroup = (x, y, l, part, fill = C.paper) => {
+                let s = '';
+                for (let m = 0; m <= 2 * l; m++) s += `<rect x="${x + m * bw}" y="${y}" width="${bw}" height="${bh}" style="fill:${fill};stroke:${C.ink}" stroke-width="1.4"/>`;
+                return part ? `<g data-figpart="${id}:${part}">${s}</g>` : s;
+            };
+            if (pl.blank) {
+                // the book: s, p and d groups on one line, the letter under each
+                let x = 20, s = '';
+                pl.blank.forEach(k => {
+                    const l = L.indexOf(k), w = (2 * l + 1) * bw;
+                    s += `<g data-figpart="${id}:${k}">${boxGroup(x, 20, l)}${subLabel(x + w / 2, 20 + bh + 26, ` ${k}`, { size: 20 })}</g>`;
+                    x += w + 70;
+                });
+                return svgWrap(id, x - 70 + 20, 20 + bh + 40, s, label || `empty orbital boxes: ${pl.blank.join(', ')}`);
+            }
+            const t = p.at, showAll = t == null;
+            // electron i of a row: hidden before i × step, dropping in during its step, then still
+            const state = i => {
+                if (showAll) return { show: true, dy: 0, op: 1 };
+                const t0 = i * BOX_STEP;
+                if (t < t0) return { show: false };
+                const u = clamp((t - t0) / (BOX_STEP * 0.8), 0, 1);
+                return { show: true, dy: -(1 - ease(u)) * 22, op: 0.25 + 0.75 * ease(u) };
+            };
+            const drawElectrons = (row, x0OfCol, y) => {
+                let s = '';
+                row.electrons.forEach((e, i) => {
+                    const k = subKey(e.n, e.l), x0 = x0OfCol(k);
+                    if (x0 == null) return;
+                    const st = state(i);
+                    if (!st.show) return;
+                    const pairHere = row.electrons.filter((f, j) => f.n === e.n && f.l === e.l && f.m === e.m && (showAll || j * BOX_STEP <= t)).length === 2;
+                    const cx = x0 + e.m * bw + bw / 2 + (pairHere ? (e.s > 0 ? -6 : 6) : 0);
+                    s += `<g style="opacity:${num(st.op, 2)}">${arrowGlyph(cx, y + bh / 2 + st.dy, e.s > 0, ORB[e.l], `${id}:${k}`)}</g>`;
+                });
+                return s;
+            };
+            const arcsFor = (row, x0OfCol, y, onlyFrom) => {
+                let s = '';
+                const groups = {};
+                row.electrons.forEach(e => { const g = `${subKey(e.n, e.l)}${e.s}`; (groups[g] = groups[g] || []).push(e); });
+                Object.values(groups).forEach(list => {
+                    const x0 = x0OfCol(subKey(list[0].n, list[0].l));
+                    if (x0 == null) return;
+                    list.sort((a, b) => a.m - b.m);
+                    list.forEach((a, i) => list.slice(i + 1).forEach(b => {
+                        if (onlyFrom != null && i !== onlyFrom) return;
+                        const xa = x0 + a.m * bw + bw / 2 - (onlyFrom != null ? 8 : 0), xb = x0 + b.m * bw + bw / 2;
+                        s += exchangeArc(id, xa, xb, y - 2, 16 + 13 * (b.m - a.m), red);
+                    }));
+                });
+                return `<g data-figpart="${id}:exchange">${s}</g>`;
+            };
+            const values = p.values !== false;
+            if (p.exchange === 'stacked') {
+                // NCERT Fig 2.18: the subshell once per electron; electron k's arcs go to every same-spin electron after it
+                const row = pl.rows[0], k = pl.cols[0], l = L.indexOf(k[1]);
+                const ups = row.electrons.filter(e => subKey(e.n, e.l) === k && e.s > 0).length;
+                const panels = ups - 1, W = 2 * 40 + (2 * l + 1) * bw, ph = bh + 110;
+                let s = arcDefs;
+                for (let j = 0; j < panels; j++) {
+                    const y = 20 + j * ph + 74, x0 = 40;
+                    const shownArcs = showAll || t >= j * 1.2;
+                    s += boxGroup(x0, y, l, k);
+                    s += drawElectrons({ electrons: row.electrons.filter(e => subKey(e.n, e.l) === k) }, () => x0, y);
+                    if (shownArcs) {
+                        s += arcsFor({ electrons: row.electrons.filter(e => subKey(e.n, e.l) === k && e.s > 0) }, () => x0, y, j);
+                        s += tx(x0 + j * bw + 6, y - 6, String(j + 1), { size: 13 });
+                    }
+                    if (values) s += tx(W / 2, y + bh + 26, `${panels - j} exchange${panels - j > 1 ? 's' : ''} by electron ${j + 1}`, { size: 17, anchor: 'middle' });
+                }
+                if (values) s += tx(W / 2, 20 + panels * ph + 40, `total: ${ups * (ups - 1) / 2} exchanges`, { size: 17, anchor: 'middle', weight: 700 });
+                return svgWrap(id, W, 20 + panels * ph + (values ? 52 : 10), s, label || `possible exchanges for a ${k}${sup(row.occ[k])} configuration`);
+            }
+            const all = p.exchange === 'all', maxL = Math.max(0, ...pl.cols.map(k => L.indexOf(k[1]))), rise = all ? 26 + 13 * 2 * maxL : 0;
+            if (p.layout === 'inline') {
+                // H [↑]  He [↑↓]: each row with its own subshell names under its boxes
+                let x = 14, s = arcDefs;
+                pl.rows.forEach(row => {
+                    const cols = p.subshells && p.subshells.length ? pl.cols : Object.keys(row.occ).sort(byNL);
+                    const lw = Math.max(26, String(row.label).length * 11 + 10);
+                    s += `<g data-figpart="${id}:${row.key}">` + tx(x, 18 + rise + bh / 2 + 7, row.label, { size: 20, color: row.labelColour });
+                    x += lw;
+                    const at = {};
+                    cols.forEach(k => { const l = L.indexOf(k[1]); at[k] = x; s += boxGroup(x, 18 + rise, l, k); s += subLabel(x + (2 * l + 1) * bw / 2, 18 + rise + bh + 22, k, { size: 17 }); x += (2 * l + 1) * bw + 12; });
+                    s += drawElectrons(row, k => at[k], 18 + rise);
+                    if (all) s += arcsFor(row, k => at[k], 18 + rise);
+                    s += '</g>';
+                    x += 34;
+                });
+                return svgWrap(id, x - 20, 18 + rise + bh + 32, s, label || `orbital diagrams: ${pl.rows.map(r => r.label).join(', ')}`);
+            }
+            // table: rows under each other, columns lined up, subshell names once at the bottom (NCERT p 35)
+            const lw = Math.max(34, ...pl.rows.map(r => String(r.label).length * 11 + 12));
+            const colX = {};
+            let x = 14 + lw;
+            pl.cols.forEach(k => { colX[k] = x; x += (2 * L.indexOf(k[1]) + 1) * bw + gap; });
+            const W0 = x - gap + 14, rowH = bh + 10 + rise;
+            const cfgW = p.show_config ? 14 + Math.max(...pl.rows.map(r => r.config.length)) * 9 : 0;
+            const xcW = all && values ? 110 : 0;
+            let s = arcDefs;
+            pl.rows.forEach((row, i) => {
+                const y = 14 + rise + i * rowH;
+                s += `<g data-figpart="${id}:${row.key}">` + tx(14, y + bh / 2 + 7, row.label, { size: 19, color: row.labelColour });
+                pl.cols.forEach(k => { s += boxGroup(colX[k], y, L.indexOf(k[1]), k); });
+                s += drawElectrons(row, k => colX[k], y);
+                if (all) s += arcsFor(row, k => colX[k], y);
+                if (p.show_config) s += tx(W0 + 4, y + bh / 2 + 6, row.config, { size: 15, color: C.pencil });
+                if (all && values) s += tx(W0 + cfgW + 6, y + bh / 2 + 6, `${exchangeCount(row, pl.cols).total} exchanges`, { size: 15, color: red });
+                s += '</g>';
+            });
+            const yLab = 14 + rise + (pl.rows.length - 1) * rowH + bh + 24;
+            pl.cols.forEach(k => { s += `<g data-figpart="${id}:${k}">${subLabel(colX[k] + (2 * L.indexOf(k[1]) + 1) * bw / 2, yLab, k)}</g>`; });
+            if (p.chart) {
+                const Wc = Math.max(W0 + cfgW + xcW, 600), ch = exchangeChart(p.rows[0].electrons, p.rows[0].subshell, 16, yLab + 30, Wc);
+                return svgWrap(id, Wc, yLab + 30 + ch.height, s + `<g data-figpart="${id}:chart">${ch.svg}</g>`, label || `exchanges in ${p.rows[0].subshell}`);
+            }
+            return svgWrap(id, W0 + cfgW + xcW, yLab + 12, s, label || `orbital diagrams: ${pl.rows.map(r => r.label || r.config).join(', ')}`);
+        }
+    });
+
+    /* ================================================================ FILLING ORDER (NCERT Fig 2.17)
+       Subshells in a grid (row n, column l). Every diagonal running from top right to bottom left holds the
+       subshells with one value of n + l, top first (lower n); the dashed loops lead on to the next diagonal. The
+       order is the engine's own ORDER, so the figure and the atoms it builds can never disagree. */
+    const FILL_KEYS = ORDER_KEYS.filter(k => L.indexOf(k[1]) <= 3 && nPlusL(k) <= 8);     // 1s … 7p, as in the book
+    const capOf = k => CAP[k[1]];
+    function fillPlan(p) {
+        const last = FILL_KEYS.indexOf(p.upto || '7p'), keys = FILL_KEYS.slice(0, last + 1);
+        let cum = 0;
+        const steps = keys.map((k, i) => { cum += capOf(k); return { key: k, i: i + 1, n: +k[0], l: L.indexOf(k[1]), nl: nPlusL(k), total: cum }; });
+        return { keys, steps };
+    }
+    // why subshell `k` comes where it does, in the book's words (Table 2.5)
+    function fillWhy(k) {
+        const i = FILL_KEYS.indexOf(k), prev = FILL_KEYS[i - 1], next = FILL_KEYS[i + 1], v = nPlusL(k);
+        if (!prev) return '1s: n + l = 1, the lowest of all.';
+        const tiePrev = nPlusL(prev) === v, tieNext = next && nPlusL(next) === v;
+        let s = `${k}: n + l = ${+k[0]} + ${L.indexOf(k[1])} = ${v}.`;
+        if (tiePrev) s += ` ${prev} has n + l = ${v} too, but a lower n (${prev[0]}), so ${prev} came first.`;
+        else s += ` Every subshell with n + l below ${v} is already filled.`;
+        if (tieNext) s += ` Next comes ${next}, also n + l = ${v}, with a higher n.`;
+        return s;
+    }
+    function quizHint(tapped, expected, picked) {
+        if (picked.includes(tapped)) return `${tapped} is already filled.`;
+        const a = nPlusL(tapped), b = nPlusL(expected);
+        if (a > b) return `Not yet: ${tapped} has n + l = ${a}, but ${expected} has n + l = ${b}, lower, so it fills first.`;
+        return `Not yet: ${tapped} and ${expected} both have n + l = ${a}; the one with lower n (${expected}) fills first.`;
+    }
+    const FILL_STEP = 0.6;
+    F.register('filling_order', {
+        title: 'Order of filling of orbitals: the diagonal (n + l) diagram',
+        use_when: 'The aufbau order 1s 2s 2p 3s 3p 4s 3d 4p 5s … and the (n + l) rule (lower n + l first; equal n + l, lower n '
+            + 'first): NCERT Fig 2.17. To understand it: step through the order with the reason for each subshell and the '
+            + 'running electron count (which element ends there); fill the path with any element\'s electrons (exceptions '
+            + 'such as Cr and Cu marked); or a tap quiz where the student picks the order and gets an n + l hint when wrong.',
+        subjects: ['Chemistry'],
+        params: {
+            upto: { type: 'string', enum: FILL_KEYS, desc: 'last subshell drawn (default "7p", as in the book)' },
+            step: { type: 'number', min: 0, max: FILL_KEYS.length, desc: 'number the first `step` subshells and explain the last one (a slider)' },
+            electrons: { type: 'number', min: 1, max: 118, desc: 'fill the path with this many electrons (the neutral atom of that Z, real configuration; a slider)' },
+            quiz: { type: 'boolean', desc: 'the student taps the subshells in filling order (picked, wrong hold the progress)' },
+            picked: { type: 'array', desc: 'quiz: the subshells tapped correctly so far, in order' },
+            wrong: { type: 'string', desc: 'quiz: the last wrong tap (gets a hint)' },
+            show_nl: { type: 'boolean', desc: 'write n + l beside every subshell' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the arrows are traced one subshell at a time (set by Play)' }
+        },
+        parts: 'diagonal-<n + l> (each arrow), <subshell> (each circle), order (the written order)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if ([p.step, p.electrons, p.quiz ? 1 : null].filter(v => v != null).length > 1) return ['give only one of step, electrons or quiz'];
+            if (p.step != null && !Number.isInteger(p.step)) errs.push('step must be a whole number');
+            if (p.electrons != null) {
+                if (!Number.isInteger(p.electrons)) errs.push('electrons must be a whole number');
+                else if (!DATA) errs.push('element data not loaded');
+                else if (fillPlan(p).steps.slice(-1)[0].total < p.electrons) errs.push(`up to ${p.upto} there is room for only ${fillPlan(p).steps.slice(-1)[0].total} electrons`);
+            }
+            if (p.step != null && p.step > fillPlan(p).keys.length) errs.push(`only ${fillPlan(p).keys.length} subshells up to ${p.upto}`);
+            (p.picked || []).forEach((k, i) => { if (k !== FILL_KEYS[i]) errs.push(`picked: "${k}" is not subshell ${i + 1} in the order`); });
+            if (p.wrong != null && !FILL_KEYS.includes(p.wrong)) errs.push(`wrong: "${p.wrong}" is not in the diagram`);
+            return errs;
+        },
+        controls(p) {
+            if (p.electrons != null) return [{ param: 'electrons', label: 'electrons (= Z)', min: 1, max: fillPlan(p).steps.slice(-1)[0].total, step: 1 }];
+            if (p.step != null) return [{ param: 'step', label: 'subshells filled', min: 0, max: fillPlan(p).keys.length, step: 1 }];
+            return [];
+        },
+        animate: { param: 'at', end: p => (p.quiz || p.electrons != null ? 0 : fillPlan(p).keys.length * FILL_STEP + 0.6), label: 't' },
+        act(p, action) {
+            const m = /^pick:([1-7][spdf])$/.exec(action || '');
+            if (!m || !p.quiz) return null;
+            const picked = (p.picked || []).slice(), expected = FILL_KEYS[picked.length];
+            if (m[1] === expected) { picked.push(expected); return Object.assign({}, p, { picked, wrong: null }); }
+            return Object.assign({}, p, { wrong: m[1] });
+        },
+        compute(p) {
+            const pl = fillPlan(p), out = { order: pl.keys.join(' '), steps: pl.steps.map(s => ({ subshell: s.key, n_plus_l: s.nl, electrons_so_far: s.total })) };
+            if (p.step) {
+                const s = pl.steps[p.step - 1], el = s.total <= 118 && DATA ? BY[s.total] : null;
+                Object.assign(out, { current: s.key, why: fillWhy(s.key), electrons_so_far: s.total, element_ending_here: el ? el.symbol : null });
+            }
+            if (p.electrons != null) {
+                const a = makeAtom(BY[p.electrons].symbol), real = occupancy(a), guess = occupancy(aufbauAtom(BY[p.electrons].symbol));
+                const differ = [...new Set([...Object.keys(real), ...Object.keys(guess)])].filter(k => (real[k] || 0) !== (guess[k] || 0)).sort(byNL);
+                Object.assign(out, { element: BY[p.electrons].symbol, configuration_by_order: configText(guess), real_configuration: configText(real), exception: differ.length ? differ : null });
+            }
+            if (p.quiz) {
+                const picked = p.picked || [];
+                Object.assign(out, { picked: picked.length, of: pl.keys.length, next: pl.keys[picked.length] || null, done: picked.length >= pl.keys.length,
+                    hint: p.wrong ? quizHint(p.wrong, pl.keys[picked.length], picked) : null });
+            }
+            return out;
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.quiz) return [['in order so far', `${c.picked} of ${c.of}`, c.done ? 'good' : undefined]].concat(c.hint ? [['hint', c.hint, 'bad']] : []);
+            if (p.electrons != null) {
+                const r = [['element', `${c.element}, Z = ${p.electrons}`], ['by the order', c.configuration_by_order]];
+                if (c.exception) r.push(['real atom (exception)', c.real_configuration, 'good']);
+                return r;
+            }
+            if (p.step) return [['subshell', `${c.current} (number ${p.step})`], ['electrons so far', `${c.electrons_so_far}${c.element_ending_here ? ` (${c.element_ending_here})` : ''}`]];
+            return [['order', c.order]];
+        },
+        render(p, id, label) {
+            const pl = fillPlan(p), r = 18, dx = 78, dy = 88, x0 = 60, y0 = 110;
+            const pos = k => [x0 + L.indexOf(k[1]) * dx, y0 + (+k[0] - 1) * dy];
+            const len = Math.hypot(dx, dy), u = [-dx / len, dy / len];
+            const red = 'var(--red, #C0392B)', interactive = p.step != null || p.electrons != null || p.quiz || p.at != null;
+            // how far the figure has got: subshells numbered, or the trace when played
+            const tShown = p.at != null ? Math.min(pl.keys.length, Math.floor(p.at / FILL_STEP) + 1) : null;
+            const upto = p.quiz ? (p.picked || []).length : p.step != null ? p.step : tShown;
+            const lit = upto == null ? pl.keys.length : upto;            // arrows drawn up to here
+            let real = null, guess = null, differ = [];
+            if (p.electrons != null) {
+                real = occupancy(makeAtom(BY[p.electrons].symbol)); guess = occupancy(aufbauAtom(BY[p.electrons].symbol));
+                differ = [...new Set([...Object.keys(real), ...Object.keys(guess)])].filter(k => (real[k] || 0) !== (guess[k] || 0));
+            }
+            const lastFilled = guess ? pl.keys.filter(k => guess[k]).length : lit;
+            // the diagonals: one solid arrow per n + l, dashed loops on to the next
+            const diags = {};
+            pl.keys.forEach(k => { (diags[nPlusL(k)] = diags[nPlusL(k)] || []).push(k); });
+            let s = `<defs><marker id="${id}-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:${C.ink}"/></marker></defs>`;
+            const vs = Object.keys(diags).map(Number).sort((a, b) => a - b);
+            const ends = {};
+            vs.forEach(v => {
+                const ks = diags[v], first = pos(ks[0]), last = pos(ks[ks.length - 1]);
+                ends[v] = { S: [first[0] - u[0] * len * 0.82, first[1] - u[1] * len * 0.82], E: [last[0] + u[0] * (v === Math.max(...Object.keys(diags).map(Number)) ? len * 0.95 : r + 26), last[1] + u[1] * (v === Math.max(...Object.keys(diags).map(Number)) ? len * 0.95 : r + 26)] };
+            });
+            vs.forEach((v, j) => {
+                const ks = diags[v], firstIdx = pl.keys.indexOf(ks[0]) + 1, lastIdx = pl.keys.indexOf(ks[ks.length - 1]) + 1;
+                const filledTo = guess ? lastFilled : lit;
+                if (firstIdx > filledTo && interactive) return;
+                const { S, E } = ends[v];
+                // a partly traced diagonal stops at its last lit circle
+                let Ee = E;
+                if (filledTo < lastIdx) { const q = pos(pl.keys[filledTo - 1]); Ee = [q[0] + u[0] * (r + 4), q[1] + u[1] * (r + 4)]; }
+                s += `<g data-figpart="${id}:diagonal-${v}"><line x1="${num(S[0], 1)}" y1="${num(S[1], 1)}" x2="${num(Ee[0], 1)}" y2="${num(Ee[1], 1)}" style="stroke:${C.ink}" stroke-width="1.6"${filledTo >= lastIdx ? ` marker-end="url(#${id}-ah)"` : ''}/></g>`;
+                const nx = vs[j + 1];
+                if (nx && filledTo >= lastIdx && (!interactive || pl.keys.indexOf(diags[nx][0]) + 1 <= filledTo)) {
+                    const A = E, B = ends[nx].S, h = [dx / 2, 0];
+                    const M1 = [A[0] + h[0] - u[0] * 6, A[1] + h[1] - u[1] * 6], M2 = [B[0] - h[0] + u[0] * 6, B[1] - h[1] + u[1] * 6];
+                    const c1 = [(A[0] + M1[0]) / 2 + u[0] * 30, (A[1] + M1[1]) / 2 + u[1] * 30], c2 = [(M2[0] + B[0]) / 2 - u[0] * 30, (M2[1] + B[1]) / 2 - u[1] * 30];
+                    s += `<path d="M${num(A[0], 1)},${num(A[1], 1)} Q${num(c1[0], 1)},${num(c1[1], 1)} ${num(M1[0], 1)},${num(M1[1], 1)} L${num(M2[0], 1)},${num(M2[1], 1)} Q${num(c2[0], 1)},${num(c2[1], 1)} ${num(B[0], 1)},${num(B[1], 1)}" style="fill:none;stroke:${C.ink}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+                }
+            });
+            // the circles
+            pl.keys.forEach((k, i) => {
+                const [x, y] = pos(k), l = L.indexOf(k[1]), idx = i + 1;
+                const done = guess ? !!guess[k] : interactive ? idx <= lit : true, cur = !p.quiz && !guess && interactive && idx === lit;
+                const act = p.quiz ? ` data-act="pick:${k}" tabindex="0" role="button" aria-label="${k}" style="cursor:pointer"` : '';
+                const isWrong = p.quiz && p.wrong === k, isDiff = differ.includes(k);
+                let g = `<g data-figpart="${id}:${k}"${act}>`;
+                if (cur) g += circle(x, y, r + 6, 'none', C.val, 2.4);
+                g += circle(x, y, r, C.paper, null);
+                if (done) g += `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${ORB[l]};fill-opacity:.22"/>`;
+                g += circle(x, y, r, 'none', isWrong || isDiff ? red : done ? ORB[l] : C.pencil, isWrong || isDiff ? 2.6 : 1.5);
+                const cnt = real ? real[k] || 0 : null;
+                const txt = cnt ? `${k}${sup(cnt)}` : k;
+                g += tx(x, y + 5, txt, { size: cnt && cnt > 9 ? 12 : 14, anchor: 'middle', color: done || !interactive ? C.ink : C.pencil, weight: cur ? 700 : 400 });
+                if (interactive && !guess && idx <= lit) g += `<text x="${x - r - 2}" y="${y - r + 4}" font-size="12" text-anchor="end" font-weight="700" style="fill:${C.val};stroke:${C.paper};stroke-width:3.5;paint-order:stroke">${idx}</text>`;
+                if (p.show_nl) g += tx(x, y + r + 13, `n + l = ${nPlusL(k)}`, { size: 10, anchor: 'middle', color: C.pencil });
+                s += g + '</g>';
+            });
+            const gridW = x0 + 3 * dx + len * 0.6 + 30, gridH = y0 + 6 * dy + r + (p.upto && p.upto !== '7p' ? 50 : 50 + len * 0.6);
+            if (!interactive) return svgWrap(id, gridW, gridH, s, label || 'Order of filling of orbitals');
+            // the side panel: what this state means
+            const X = gridW + 6, W = X + 330;
+            let side = '';
+            const put = (txt, y, o = {}) => { const ls = wrap(txt, o.w || 40); ls.forEach((ln, i) => { side += tx(X, y + i * 19, ln, Object.assign({ size: 15 }, o)); }); return y + ls.length * 19 + 8; };
+            let y = 40;
+            if (p.quiz) {
+                const picked = p.picked || [], done = picked.length >= pl.keys.length;
+                y = put('Tap the subshells in the order they fill', y, { size: 17, weight: 700 });
+                y = put(picked.length ? picked.join('  ') : '(start with the lowest energy)', y + 4, { color: C.pencil, w: 36 });
+                if (p.wrong) y = put(quizHint(p.wrong, pl.keys[picked.length], picked), y + 6, { color: red });
+                if (done) y = put('✓ All in order: the arrows of Fig 2.17.', y + 6, { color: C.green, weight: 700 });
+            } else if (guess) {
+                const el = BY[p.electrons];
+                y = put(`${el.symbol} (${V(el, 'name')}): ${p.electrons} electrons`, y, { size: 18, weight: 700 });
+                y = put(`Following the arrows: ${configText(guess)}`, y + 4, { w: 38 });
+                if (differ.length) y = put(`The real ${el.symbol} is ${configText(real)}: an exception (red). The order is a rough guide; ${differ.sort(byNL).join(' and ')} are close in energy.`, y + 6, { color: red, w: 38 });
+                else y = put('The real atom matches the order.', y + 6, { color: C.green });
+            } else if (lit) {
+                const st = pl.steps[lit - 1], el = st.total <= 118 && DATA ? BY[st.total] : null;
+                y = put(`${lit}. ${st.key}`, y, { size: 22, weight: 700 });
+                y = put(fillWhy(st.key), y + 4, { w: 38 });
+                y = put(`Room so far: ${st.total} electrons${el ? ` (${el.symbol}, ${V(el, 'name')}, when every subshell up to ${st.key} is full)` : ''}.`, y + 6, { color: C.pencil, w: 38 });
+                y = put(pl.keys.slice(0, lit).join(' '), y + 8, { color: C.ink, w: 36, size: 14 });
+            } else y = put('Move the slider to fill the subshells in order.', y, { color: C.pencil });
+            return svgWrap(id, W, Math.max(gridH, y + 10), s + side, label || 'Order of filling of orbitals');
+        }
+    });
+
+    /* ================================================================ ENERGY LEVELS (NCERT Figs 2.11 and 2.16)
+       transitions  Bohr's levels of a hydrogen-like atom, Eₙ = −R_H Z²/n², drawn to scale (n = ∞ at 0), and the jumps
+                    between them; every number from QXFigures.sci (R_H, h, c), so 5 → 2 gives the book's 434 nm.
+       subshells    Fig 2.16: hydrogen (energy set by n alone: 2s = 2p) beside a many-electron atom (s < p < d, 4s below
+                    3d). The book's diagram is schematic and so is this one; a slider turns the electron–electron
+                    repulsion on, moving (a) into (b). */
+    const SCI = F.sci, HY = SCI.H;
+    const SERIES_REGION = { 1: 'ultraviolet', 2: 'visible', 3: 'infrared', 4: 'infrared', 5: 'infrared', 6: 'infrared' };
+    function colourName(nm) {                            // the usual bands; outside 380–750 nm, the region
+        if (nm < 380) return 'ultraviolet';
+        if (nm > 750) return 'infrared';
+        return nm < 450 ? 'violet' : nm < 495 ? 'blue' : nm < 570 ? 'green' : nm < 590 ? 'yellow' : nm < 620 ? 'orange' : 'red';
+    }
+    const BOOK_BALMER = { 3: 'Red', 4: 'Green', 5: 'Blue', 6: 'Violet' };   // the names NCERT prints under its Balmer arrows
+    function jump(ni, nf, Z) {
+        const hi = Math.max(ni, nf), lo = Math.min(ni, nf), t = HY.transition(hi, lo, Z), nm = t.wavelength_nm;
+        return { n_i: ni, n_f: nf, kind: ni > nf ? 'emission' : 'absorption', series: HY.SERIES[lo] || `n = ${lo}`,
+            region: nm < 380 ? 'ultraviolet' : nm > 750 ? 'infrared' : 'visible', dE_J: (ni > nf ? -1 : 1) * t.energy_J, dE_eV: (ni > nf ? -1 : 1) * t.energy_eV,
+            frequency_hz: t.frequency_hz, wavelength_nm: nm, wavelength_air_nm: t.wavelength_air_nm, wavenumber_per_cm: t.wavenumber_per_m / 100,
+            colour: SCI.wavelengthColour(nm), colour_name: colourName(nm) };
+    }
+    const sciText = (v, d = 3) => {                      // 4.58 × 10⁻¹⁹
+        if (!v) return '0';
+        const e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e);
+        return `${minus(m.toFixed(d - 1))} × 10${sup(String(e)).replace('-', '⁻')}`;
+    };
+    const ION_NAME = { 1: 'H', 2: 'He⁺', 3: 'Li²⁺', 4: 'Be³⁺', 5: 'B⁴⁺' };
+    const EL_STEP = 2.6;                                 // seconds a jump takes when played
+    // Fig 2.16 positions (fraction of the height above 1s): (a) by n alone, (b) the book's many-electron order
+    const LEV_A = { 1: 0, 2: 0.45, 3: 0.78, 4: 0.95 };
+    const LEV_B = { '1s': 0, '2s': 0.23, '2p': 0.33, '3s': 0.43, '3p': 0.53, '4s': 0.65, '3d': 0.71, '4p': 0.82 };
+    function renderSubshells(p, id, label) {
+        const split = p.split, two = split == null, W = two ? 560 : 380, H = 470, base = 420, top = 70, h = base - top;
+        const keysA = ['1s', '2s', '2p', '3s', '3p', '3d'], keysB = ['1s', '2s', '2p', '3s', '3p', '4s', '3d'];
+        const red = 'var(--red, #C0392B)';
+        const panel = (x0, keys, u, tag, fadeIn) => {
+            let s = line(x0 + 10, base + 14, x0 + 10, top - 18, C.ink, 1.6) + `<path d="M${x0 + 4},${top - 12} L${x0 + 10},${top - 24} L${x0 + 16},${top - 12}" style="fill:${C.ink}"/>`;
+            keys.forEach(k => {
+                const n = +k[0], l = L.indexOf(k[1]), f = lerp(LEV_A[n], LEV_B[k] != null ? LEV_B[k] : LEV_A[n], u), y = base - f * h;
+                const x = x0 + 30 + l * 70 + (u > 0.5 && k === '3d' ? 30 : 0), orb = 2 * l + 1, dw = 11;
+                let g = line(x0 + 10, y, x0 + 16, y, red, 1.6);
+                for (let m = 0; m < orb; m++) g += line(x + m * (dw + 3), y, x + m * (dw + 3) + dw, y, ORB[l], 2.6);
+                g += subLabel(x + (orb * (dw + 3)) / 2, y + 20, k, { size: 16, color: ORB[l] });
+                s += `<g data-figpart="${id}:${k}"${fadeIn && fadeIn[k] != null ? ` style="opacity:${num(fadeIn[k], 2)}"` : ''}>${g}</g>`;
+            });
+            if (tag) s += tx(x0 + 10, base + 40, tag, { size: 16 });
+            return s;
+        };
+        let s;
+        if (two) s = panel(20, keysA, 0, '(a) hydrogen') + panel(300, keysB, 1, '(b) many electrons');
+        else s = panel(30, keysB, split, split < 0.02 ? 'hydrogen: energy set by n alone' : split > 0.98 ? 'many electrons: s < p < d' : 'repulsion switching on …', { '4s': clamp(split * 1.6, 0, 1) });
+        s += tx(W - 10, 18, 'schematic: the order is real, the spacing is not to scale', { size: 12, anchor: 'end', color: C.pencil });
+        s += tx(two ? 30 : 40, top - 34, 'energy', { size: 14, color: C.pencil });
+        return svgWrap(id, W, H, s, label || 'Energy level diagrams: hydrogen and a many-electron atom');
+    }
+    function renderTransitions(p, id, label) {
+        const Z = p.Z || 1, nmax = p.n_max || 6, E1 = HY.energy(1, Z).eV;
+        const book = p.n_i == null, W = 640, H = book ? 560 : 640, top = 54, bot = 500, xL = 80, xR = 540;
+        const y = n => top + (HY.energy(n, Z).eV / E1) * (bot - top);       // E = 0 at the top, E₁ at the bottom
+        const ink = 'var(--ink, #22357A)', arrowCol = '#2E3A9A';
+        // one arrowhead per colour (context-stroke is not drawn everywhere)
+        const heads = new Map(), mk = col => { if (!heads.has(col)) heads.set(col, `${id}-a${heads.size}`); return `marker-end="url(#${heads.get(col)})"`; };
+        const withHeads = body => `<defs>${[...heads].map(([col, mid]) => `<marker id="${mid}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:${col}"/></marker>`).join('')}</defs>${body}`;
+        let s = '';
+        s += `<rect x="${xL}" y="${top - 18}" width="${xR - xL}" height="${bot - top + 34}" style="fill:#FBE3CF;opacity:.8"/>`;
+        // the levels
+        // labels never closer than 14 px: from n = 1 upwards each is pushed up if needed (the book staggers them too)
+        const labY = {}, gap = 14;
+        let last = Infinity;
+        for (let n = 1; n <= nmax; n++) { labY[n] = Math.min(y(n) + 5, last - gap); last = labY[n]; }
+        labY.inf = Math.min(top + 5, last - gap);
+        s += `<g data-figpart="${id}:levels">` + `<line x1="${xL}" y1="${top}" x2="${xR}" y2="${top}" style="stroke:${ink}" stroke-width="1.3" stroke-dasharray="7 5"/>` + tx(xR + 8, labY.inf, 'n = ∞', { size: 14 }) + tx(xL - 10, top + 5, '0', { size: 15, anchor: 'end' });
+        for (let n = 1; n <= nmax; n++) {
+            s += line(xL, y(n), xR, y(n), ink, n <= 3 ? 1.6 : 1.2) + tx(xR + 8, labY[n], `n = ${n}`, { size: n > 3 ? 13 : 15 });
+            if (!book && p.values !== false && n <= 4) s += tx(xL - 8, y(n) + 4, `${minus(HY.energy(n, Z).eV.toFixed(2))} eV`, { size: 11, anchor: 'end', color: C.pencil });
+        }
+        s += '</g>';
+        s += `<text transform="translate(26 ${num((top + bot) / 2 + 100, 1)}) rotate(-90)" font-size="15" style="fill:${ink}">Energy</text>`
+            + `<line x1="22" y1="${(top + bot) / 2 + 30}" x2="22" y2="${(top + bot) / 2 - 20}" style="stroke:${ink}" stroke-width="1.4" ${mk(ink)}/>`;
+        // the series (book: Lyman at the left, Balmer in the middle, Paschen at the right)
+        const series = p.series || [1, 2, 3], band = { 1: [104, 30], 2: [250, 28], 3: [384, 22], 4: [452, 14], 5: [486, 10] };
+        const fade = !book ? 0.28 : 1;
+        series.forEach(lo => {
+            const [x0, dx] = band[lo] || [400, 12];
+            let g = '';
+            for (let hi = lo + 1; hi <= nmax; hi++) {
+                const j = jump(hi, lo, Z), x = x0 + (hi - lo - 1) * dx, col = j.region === 'visible' ? j.colour : arrowCol;
+                g += `<line x1="${x}" y1="${num(y(hi), 1)}" x2="${x}" y2="${num(y(lo) - 2, 1)}" style="stroke:${col}" stroke-width="2.2" ${mk(col)}/>`;
+                if (lo === 2 && Z === 1 && hi <= 6 && book) {
+                    const mode = p.colour_names || 'nm';
+                    const nm = mode === 'nm' ? `${Math.round(j.wavelength_air_nm)} nm` : mode === 'bands' ? colourName(j.wavelength_air_nm) : BOOK_BALMER[hi];
+                    g += `<text transform="translate(${x + 4} ${num(y(lo) + 8, 1)}) rotate(90)" font-size="13" style="fill:${ink}">${esc(nm[0].toUpperCase() + nm.slice(1))}</text>`;
+                }
+            }
+            const name = `${HY.SERIES[lo]} series (${SERIES_REGION[lo]})`;
+            const ly = lo === 1 ? (y(1) + y(2)) / 2 + 40 : lo === 2 ? (y(2) + y(3)) / 2 + 12 : y(lo) + 18 + (lo - 3) * 16;
+            const lx = lo === 1 ? x0 + 6 * dx + 10 : lo === 2 ? x0 + 4 * dx + 16 : xR - 6;
+            g += tx(lx, ly, name, { size: 14, anchor: lo >= 3 ? 'end' : 'start' });
+            s += `<g data-figpart="${id}:${HY.SERIES[lo].toLowerCase()}" style="opacity:${fade}">${g}</g>`;
+        });
+        if (book) return svgWrap(id, W, H, withHeads(s), label || 'Transitions of the electron in the hydrogen atom');
+        // one jump, drawn bold, with its photon
+        const j = jump(p.n_i, p.n_f, Z), x = xR - 84, yi = y(p.n_i), yf = y(p.n_f), col = j.region === 'visible' ? j.colour : arrowCol;
+        const t = p.at, u = t == null ? 1 : clamp(t / EL_STEP, 0, 1);
+        const em = j.kind === 'emission';
+        // emission: the electron falls (first half), then the photon leaves; absorption: the photon arrives, then it rises
+        const uMove = em ? clamp(u / 0.5, 0, 1) : clamp((u - 0.5) / 0.5, 0, 1), uPh = em ? clamp((u - 0.5) / 0.5, 0, 1) : clamp(u / 0.5, 0, 1);
+        const ye = lerp(yi, yf, ease(uMove));
+        s += `<g data-figpart="${id}:jump"><line x1="${x}" y1="${num(yi, 1)}" x2="${x}" y2="${num(yf + (em ? -3 : 3), 1)}" style="stroke:${col}" stroke-width="3.4" ${mk(col)}/>`;
+        s += circle(x, ye, 7, C.e, '#173A80', 1) + `<text x="${x}" y="${num(ye + 4, 1)}" font-size="11" text-anchor="middle" style="fill:#fff">−</text>`;
+        // the photon: a short wave packet moving out (emission) or in (absorption), its wavelength drawn to taste
+        const yP = (yi + yf) / 2, along = em ? lerp(x + 40, x + 66, uPh) : lerp(x + 66, x + 40, uPh);
+        if ((em && u > 0.5) || (!em && u < 0.999) || t == null) {
+            let d = '';
+            for (let k = 0; k <= 40; k++) { const xx = along + k * 1.0 - 20, env = Math.sin(Math.PI * k / 40); d += `${k ? 'L' : 'M'}${num(xx, 1)},${num(yP + 9 * env * Math.sin(k * 0.9), 1)} `; }
+            s += `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="2"/>`;
+            s += `<line x1="${num(along + (em ? 22 : -22), 1)}" y1="${yP}" x2="${num(along + (em ? 32 : -32), 1)}" y2="${yP}" style="stroke:${col}" stroke-width="2" ${mk(col)}/>`;
+        }
+        const lowest = Math.min(p.n_i, p.n_f), labelY = lowest === 1 ? (y(1) + y(2)) / 2 : Math.max(yi, yf) + 24;
+        s += `<text x="${x - 12}" y="${num(labelY, 1)}" font-size="15" font-weight="700" text-anchor="end" style="fill:${ink};stroke:#FBE3CF;stroke-width:4;paint-order:stroke">${p.n_i} → ${p.n_f}: ${j.kind}</text></g>`;
+        // where the photon lands: a strip from 50 nm (UV) to 5000 nm (IR), log scale, with the visible band in colour
+        const sx0 = 80, sx1 = 600, sy = 580, lmin = Math.log10(10), lmax = Math.log10(5000), X = nm => sx0 + (Math.log10(nm) - lmin) / (lmax - lmin) * (sx1 - sx0);
+        let strip = `<rect x="${sx0}" y="${sy}" width="${num(X(380) - sx0, 1)}" height="18" style="fill:#5B4B8A;opacity:.25"/><rect x="${num(X(750), 1)}" y="${sy}" width="${num(sx1 - X(750), 1)}" height="18" style="fill:#8A3B2B;opacity:.25"/>`;
+        for (let nm = 380; nm < 750; nm += 4) strip += `<rect x="${num(X(nm), 1)}" y="${sy}" width="${num(X(nm + 4) - X(nm) + 0.6, 2)}" height="18" style="fill:${SCI.wavelengthColour(nm)}"/>`;
+        strip += tx((sx0 + X(380)) / 2, sy + 34, 'ultraviolet', { size: 12, anchor: 'middle', color: C.pencil }) + tx((X(380) + X(750)) / 2, sy + 34, 'visible', { size: 12, anchor: 'middle', color: C.pencil })
+            + tx((X(750) + sx1) / 2, sy + 34, 'infrared', { size: 12, anchor: 'middle', color: C.pencil });
+        [10, 100, 1000].forEach(nm => { strip += line(X(nm), sy + 18, X(nm), sy + 23, C.pencil, 1) + tx(X(nm), sy - 4, `${nm} nm`, { size: 11, anchor: 'middle', color: C.pencil }); });
+        series.forEach(lo => { for (let hi = lo + 1; hi <= nmax; hi++) { const nm = HY.transition(hi, lo, Z).wavelength_nm; if (nm > 10 && nm < 5000) strip += line(X(nm), sy - 2, X(nm), sy + 20, C.ink, 0.8); } });
+        const jx = X(clamp(j.wavelength_nm, 10, 5000)), off = j.wavelength_nm < 10 || j.wavelength_nm > 5000;
+        strip += `<path d="M${num(jx, 1)},${sy - 3} l-6,-10 h12 z" style="fill:${C.ink}"/>` + tx(jx, sy - 16, `${off ? (j.wavelength_nm < 10 ? '← ' : '') : ''}${j.wavelength_nm < 100 ? j.wavelength_nm.toFixed(1) : Math.round(j.wavelength_nm)} nm${off && j.wavelength_nm > 5000 ? ' →' : ''}`, { size: 13, anchor: 'middle', weight: 700 });
+        s += `<g data-figpart="${id}:spectrum">${strip}</g>`;
+        s += tx(W - 10, 24, `${ION_NAME[Z]}${Z > 1 ? ` (Z = ${Z})` : ''}: Eₙ = −${Math.abs(HY.energy(1, Z).eV).toFixed(1)} eV × 1/n²`, { size: 15, anchor: 'end' });
+        return svgWrap(id, W, H, withHeads(s), label || `${ION_NAME[Z]}: ${p.n_i} → ${p.n_f}`);
+    }
+    F.register('energy_levels', {
+        title: 'Energy levels: Bohr\'s hydrogen levels with spectral transitions; orbital energies in H and many-electron atoms',
+        use_when: 'NCERT Fig 2.11 (Lyman, Balmer, Paschen transitions; Eₙ = −2.18 × 10⁻¹⁸ J Z²/n², to scale) and Fig 2.16 '
+            + '(hydrogen: 2s = 2p; many electrons: s < p < d, 4s < 3d). To understand them: pick n_i and n_f (and Z for He⁺, '
+            + 'Li²⁺): the figure gives ΔE, ν, λ, the wavenumber, emission or absorption, the series and where the photon '
+            + 'falls in the spectrum, and Play shows the jump; in Fig 2.16 a slider switches on electron–electron repulsion.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mode: { type: 'string', enum: ['transitions', 'subshells'], desc: '"transitions" Fig 2.11 (default); "subshells" Fig 2.16' },
+            Z: { type: 'number', min: 1, max: 5, desc: 'hydrogen-like species: 1 H, 2 He⁺, 3 Li²⁺, 4 Be³⁺ (a slider)' },
+            n_max: { type: 'number', min: 3, max: 8, desc: 'highest level drawn (default 6)' },
+            series: { type: 'array', desc: 'lower levels of the series to draw: [1, 2, 3] = Lyman, Balmer, Paschen (default); 4 Brackett, 5 Pfund' },
+            n_i: { type: 'number', min: 1, max: 8, desc: 'one jump: the starting level (a slider); with n_f' },
+            n_f: { type: 'number', min: 1, max: 8, desc: 'one jump: the final level (a slider)' },
+            colour_names: { type: 'string', enum: ['nm', 'book', 'bands'], desc: 'Balmer labels: "nm" the wavelengths 656, 486, 434, 410 nm (default); "book" Red, Green, Blue, Violet as printed; "bands" the colour name of the real wavelength' },
+            split: { type: 'number', min: 0, max: 1, desc: 'subshells: one panel, electron–electron repulsion from 0 (hydrogen) to 1 (many electrons) (a slider); without it both panels' },
+            values: { type: 'boolean', desc: 'false hides energies and the numbers of the jump (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the electron jumps and the photon leaves or arrives' }
+        },
+        parts: 'levels, lyman, balmer, paschen (series arrows), jump, spectrum; 1s, 2s, 2p … (subshells mode)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            ['Z', 'n_max', 'n_i', 'n_f'].forEach(k => { if (p[k] != null && !Number.isInteger(p[k])) errs.push(`${k} must be a whole number`); });
+            const nmax = p.n_max || 6;
+            if ((p.n_i == null) !== (p.n_f == null)) errs.push('give both n_i and n_f');
+            if (p.n_i != null && (p.n_i > nmax || p.n_f > nmax)) errs.push(`n_i and n_f must be at most n_max (${nmax})`);
+            if (p.n_i != null && p.n_i === p.n_f) errs.push('n_i and n_f must differ');
+            (p.series || []).forEach(v => { if (!Number.isInteger(v) || v < 1 || v >= nmax) errs.push(`series ${v}: a lower level from 1 to ${nmax - 1}`); });
+            if (p.mode === 'subshells' && (p.n_i != null || p.Z > 1)) errs.push('subshells mode has no jump or Z');
+            return errs;
+        },
+        controls(p) {
+            if (p.mode === 'subshells') return p.split != null ? [{ param: 'split', label: 'electron–electron repulsion', min: 0, max: 1, step: 0.05 }] : [];
+            const nmax = p.n_max || 6, c = [];
+            if (p.n_i != null) c.push({ param: 'n_i', label: 'from level n', min: 1, max: nmax, step: 1 }, { param: 'n_f', label: 'to level n', min: 1, max: nmax, step: 1 });
+            if (p.Z != null) c.push({ param: 'Z', label: 'Z (H, He⁺, Li²⁺ …)', min: 1, max: 4, step: 1 });
+            return c;
+        },
+        animate: { param: 'at', end: p => (p.mode !== 'subshells' && p.n_i != null && p.n_i !== p.n_f ? EL_STEP : 0), label: 't' },
+        compute(p) {
+            const Z = p.Z || 1;
+            if (p.mode === 'subshells') return { hydrogen: '1s < 2s = 2p < 3s = 3p = 3d < 4s = 4p = 4d = 4f', many_electron: 's < p < d within a shell; 4s < 3d (the (n + l) rule)', split: p.split == null ? null : p.split };
+            const levels = [];
+            for (let n = 1; n <= (p.n_max || 6); n++) { const e = HY.energy(n, Z); levels.push({ n, E_J: e.J, E_eV: e.eV, r_pm: Math.round(SCI.K.a0 * 1e12 * n * n / Z * 10) / 10 }); }
+            const out = { species: ION_NAME[Z], Z, levels };
+            if (p.n_i != null && p.n_i !== p.n_f) out.jump = jump(p.n_i, p.n_f, Z);
+            return out;
+        },
+        readout(p) {
+            const c = this.compute(p);
+            if (p.mode === 'subshells') return [['hydrogen', c.hydrogen], ['many electrons', c.many_electron]];
+            if (!c.jump) return [['E₁', `${minus(c.levels[0].E_eV.toFixed(2))} eV = ${sciText(c.levels[0].E_J)} J`]];
+            const j = c.jump, ion = -c.levels[Math.min(p.n_i, p.n_f) - 1].E_eV;
+            return [['jump', `${p.n_i} → ${p.n_f}: ${j.kind}${j.series ? `, ${j.series} series` : ''}`],
+                ['ΔE', `${sciText(j.dE_J)} J (${minus(j.dE_eV.toFixed(2))} eV)`], ['frequency ν = |ΔE|/h', `${sciText(j.frequency_hz)} Hz`],
+                ['wavelength λ = c/ν', `${j.wavelength_nm < 1000 ? j.wavelength_nm.toFixed(1) : Math.round(j.wavelength_nm)} nm (${j.region}${j.region === 'visible' ? `, ${j.colour_name}` : ''})`],
+                ['wavenumber', `${Math.round(j.wavenumber_per_cm).toLocaleString('en-US').replace(/,/g, ' ')} cm⁻¹`],
+                [`radius of orbit n = ${p.n_f}`, `${c.levels[p.n_f - 1].r_pm} pm`], [`to ionise from n = ${Math.min(p.n_i, p.n_f)}`, `${ion.toFixed(2)} eV`]];
+        },
+        render(p, id, label) { return p.mode === 'subshells' ? renderSubshells(p, id, label) : renderTransitions(p, id, label); }
+    });
+
+    /* ================================================================ LINE SPECTRA (NCERT Fig 2.10)
+       Emission: excited atoms → slit → prism → film: bright lines on dark. Absorption: white light through the cold
+       gas → slit → prism → film: the same wavelengths missing from a bright band. The lines are computed (Rydberg,
+       QXFigures.sci) for hydrogen-like species; other elements wait for line data with sources (NIST ASD).
+       The prism bends each wavelength by the real amount for BK7 glass (Sellmeier; 60° prism at minimum deviation);
+       the spread is only about a degree, so the drawing widens the fan and says so. */
+    const LINE_SPECIES = { H: 1, 'He+': 2, 'Li2+': 3 };
+    const SPECIES_NAME = { H: 'hydrogen', 'He+': 'He⁺', 'Li2+': 'Li²⁺' };
+    function linesOf(species, lo = 380, hi = 750) {
+        const Z = LINE_SPECIES[species], out = [];
+        for (let nl = 1; nl <= 11; nl++) for (let nh = nl + 1; nh <= 12; nh++) {
+            const t = HY.transition(nh, nl, Z), nm = t.wavelength_air_nm;
+            if (nm >= lo && nm <= hi) out.push({ nm, n_upper: nh, n_lower: nl, series: HY.SERIES[nl] || `n = ${nl}`, colour: SCI.wavelengthColour(nm) });
+        }
+        // brighter for the strong low-n jumps (a guide to the eye, not measured intensities)
+        out.forEach(l => { l.strength = Math.max(0.25, 1 / Math.pow(l.n_upper - l.n_lower, 0.9)); });
+        return out.sort((a, b) => a.nm - b.nm);
+    }
+    function bk7(nm) {                                   // refractive index of BK7 (Schott Sellmeier)
+        const L2 = Math.pow(nm / 1000, 2);
+        return Math.sqrt(1 + 1.03961212 * L2 / (L2 - 0.00600069867) + 0.231792344 * L2 / (L2 - 0.0200179144) + 1.01046945 * L2 / (L2 - 103.560653));
+    }
+    const deviation = nm => 2 * Math.asin(bk7(nm) * Math.sin(Math.PI / 6)) * 180 / Math.PI - 60;   // 60° prism, minimum deviation
+    const LS_PLAY = 3.2;
+    function renderLineSpectrum(p, id, label) {
+        const sp = p.species || 'H', lines = linesOf(sp), setup = p.absorb != null ? (p.absorb ? 'absorption' : 'emission') : p.setup || 'both', t = p.at, u = t == null ? 1 : clamp(t / LS_PLAY, 0, 1);
+        const sel = p.selected != null ? lines[p.selected] : null;
+        const W = 940, rowH = 200, rows = setup === 'both' ? ['emission', 'absorption'] : [setup];
+        const H = 30 + rows.length * rowH + (sel ? 150 : 10);
+        const ink = 'var(--ink, #22357A)', slitFill = '#9AA0AA';
+        let s = `<defs><linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FC"/><stop offset="0.6" stop-color="#D5E2EE"/><stop offset="1" stop-color="#AFC3D6"/></linearGradient>`
+            + `<radialGradient id="${id}-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9F5"/><stop offset="0.5" stop-color="#F3A6D3"/><stop offset="1" stop-color="#C0579A"/></radialGradient>`
+            + `<linearGradient id="${id}-white" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF0"/><stop offset="1" stop-color="#FFF3B8"/></linearGradient></defs>`;
+        const xs = 520, sw = 400, sh = 46, nm0 = 380, nm1 = 750, X = nm => xs + (nm - nm0) / (nm1 - nm0) * sw;
+        const phase = (a, b) => clamp((u - a) / (b - a), 0, 1);
+        rows.forEach((kind, ri) => {
+            const y0 = 30 + ri * rowH, cy = y0 + 70, em = kind === 'emission';
+            let g = tx(14, y0 + 20, em ? '(a) emission' : '(b) absorption', { size: 16, weight: 700 });
+            // source
+            if (em) {
+                g += `<g data-figpart="${id}:excited_sample"><circle cx="70" cy="${cy}" r="30" style="fill:url(#${id}-glow);stroke:#8E3C72" stroke-width="1.5"/>${line(70, cy - 40, 70, cy + 40, ink, 1.2)}${tx(70, cy + 54, `excited ${SPECIES_NAME[sp]}`, { size: 13, anchor: 'middle' })}</g>`;
+            } else {
+                g += `<g data-figpart="${id}:white_light"><rect x="34" y="${cy - 20}" width="40" height="40" rx="3" style="fill:#E6E8EC;stroke:${ink}" stroke-width="1.3"/><circle cx="78" cy="${cy}" r="6" style="fill:url(#${id}-white);stroke:${ink}" stroke-width="1"/>${tx(50, cy + 40, 'white light', { size: 13, anchor: 'middle' })}</g>`;
+                g += `<g data-figpart="${id}:absorbing_sample"><circle cx="150" cy="${cy}" r="18" style="fill:rgba(243,166,211,.25);stroke:${ink}" stroke-width="1.2"/>${tx(150, cy - 26, `cold ${SPECIES_NAME[sp]}`, { size: 13, anchor: 'middle' })}</g>`;
+            }
+            // slit and prism
+            g += `<g data-figpart="${id}:slit"><rect x="198" y="${cy - 34}" width="10" height="28" style="fill:${slitFill}"/><rect x="198" y="${cy + 6}" width="10" height="28" style="fill:${slitFill}"/>${tx(203, cy + 52, 'slit', { size: 13, anchor: 'middle' })}</g>`;
+            const P = [[280, cy - 50], [250, cy + 30], [310, cy + 30]];
+            g += `<g data-figpart="${id}:prism"><path d="M${P.map(q => q.join(',')).join(' L')} Z" style="fill:url(#${id}-glass);stroke:${ink}" stroke-width="1.4"/>${tx(280, cy + 50, 'prism', { size: 13, anchor: 'middle' })}</g>`;
+            // film, tilted like the book's
+            const fx = 430, fy = cy - 30;
+            g += `<g data-figpart="${id}:film"><path d="M${fx},${fy - 30} l26,-12 v80 l-26,12 z" style="fill:#F4F2EE;stroke:${ink}" stroke-width="1.3"/>${tx(fx + 14, fy - 50, 'film', { size: 13, anchor: 'middle' })}</g>`;
+            // light in: source → slit → prism
+            const inEnd = lerp(90, 270, phase(0, 0.3));
+            g += `<line x1="${em ? 100 : 84}" y1="${cy}" x2="${num(inEnd, 1)}" y2="${cy}" style="stroke:#F2C230" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+            // rays out of the prism to the film, fanned by the (exaggerated) deviation
+            // more deviation = bent further towards the prism's base (down): red lands highest on the film, violet lowest
+            const f = phase(0.3, 0.65), dRed = deviation(750), dVio = deviation(380);
+            const rayTo = nm => { const yEnd = fy - 22 + (deviation(nm) - dRed) / (dVio - dRed) * 62; return [lerp(296, fx + 8, f), lerp(cy + 2, yEnd, f)]; };
+            const raySet = em ? lines.map(l => [l.nm, l.colour, l.strength]) : Array.from({ length: 38 }, (_, i) => { const nm = 380 + i * 10; return [nm, SCI.wavelengthColour(nm), 1]; });
+            if (f > 0) raySet.forEach(([nm, col, st]) => { const [x2, y2] = rayTo(nm); g += `<line x1="296" y1="${cy + 2}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${col}" stroke-width="${em ? 2.4 : 2}" opacity="${num(em ? 0.4 + 0.6 * st : 0.5, 2)}"/>`; });
+            // the strip
+            const sy = cy - 20, shown = phase(0.65, 0.95);
+            g += tx(xs + sw / 2, sy - 26, 'increasing wavelength →', { size: 13, anchor: 'middle', color: C.pencil });
+            let strip = `<rect x="${xs}" y="${sy}" width="${sw}" height="${sh}" style="fill:#0E0E12"/>`;
+            if (!em) for (let nm = nm0; nm < nm1; nm += 2) strip += `<rect x="${num(X(nm), 1)}" y="${sy}" width="${num(X(nm + 2) - X(nm) + 0.5, 2)}" height="${sh}" style="fill:${SCI.wavelengthColour(nm)};opacity:${num(shown, 2)}"/>`;
+            lines.forEach((l, i) => {
+                const x = X(l.nm), isSel = p.selected === i;
+                const mark = em ? `<rect x="${num(x - 1.6, 1)}" y="${sy}" width="3.2" height="${sh}" style="fill:${l.colour};opacity:${num(shown * (0.35 + 0.65 * l.strength), 2)}"/>`
+                    : `<rect x="${num(x - 1.4, 1)}" y="${sy}" width="2.8" height="${sh}" style="fill:#0E0E12;opacity:${num(shown, 2)}"/>`;
+                const act = ` data-act="line:${i}" tabindex="0" role="button" aria-label="line at ${Math.round(l.nm)} nm" style="cursor:pointer"`;
+                strip += `<g${act}><rect x="${num(x - 7, 1)}" y="${sy - 4}" width="14" height="${sh + 8}" style="fill:transparent"/>${mark}${isSel ? `<rect x="${num(x - 5, 1)}" y="${sy - 4}" width="10" height="${sh + 8}" style="fill:none;stroke:${C.val}" stroke-width="2"/>` : ''}</g>`;
+            });
+            strip += `<rect x="${xs}" y="${sy}" width="${sw}" height="${sh}" style="fill:none;stroke:${ink}" stroke-width="1"/>`;
+            [400, 500, 600, 700].forEach(nm => { strip += line(X(nm), sy + sh, X(nm), sy + sh + 5, C.pencil, 1) + tx(X(nm), sy + sh + 18, String(nm), { size: 11, anchor: 'middle', color: C.pencil }); });
+            if (p.values !== false && shown > 0.5) lines.filter(l => l.strength > 0.3).forEach(l => { strip += tx(X(l.nm), sy - 6, String(Math.round(l.nm)), { size: 10, anchor: 'middle', color: C.ink }); });
+            g += `<g data-figpart="${id}:${kind}_spectrum">${strip}</g>` + tx(xs + sw / 2, sy + sh + 36, em ? 'Emission spectrum (nm)' : 'Absorption spectrum (nm)', { size: 14, anchor: 'middle' });
+            s += g;
+        });
+        s += tx(W - 10, H - 6, 'prism fan widened ×8 for clarity (real spread about 1.4°)', { size: 11, anchor: 'end', color: C.pencil });
+        if (sel) {
+            // which jump made the tapped line: a small level ladder
+            const y0 = 30 + rows.length * rowH, Z = LINE_SPECIES[sp], top = y0 + 6, bot = y0 + 120, xL = 520, xR = 700;
+            const yy = n => top + (HY.energy(n, Z).eV / HY.energy(1, Z).eV) * (bot - top) * 2.6 - 0;
+            const lvl = n => Math.min(bot, yy(n));
+            let g = '';
+            for (let n = 2; n <= Math.max(7, sel.n_upper); n++) g += line(xL, lvl(n), xR, lvl(n), C.pencil, n === sel.n_upper || n === sel.n_lower ? 1.6 : 0.8) + (n <= 4 || n === sel.n_upper ? tx(xR + 6, lvl(n) + 4, `n = ${n}`, { size: 11, color: C.pencil }) : '');
+            const up = setup === 'absorption', ya = lvl(up ? sel.n_lower : sel.n_upper), yb = lvl(up ? sel.n_upper : sel.n_lower), dir = up ? -1 : 1;
+            g += `<line x1="610" y1="${num(ya, 1)}" x2="610" y2="${num(yb - dir * 3, 1)}" style="stroke:${sel.colour}" stroke-width="3"/>`;
+            g += `<path d="M604,${num(yb - dir * 9, 1)} L610,${num(yb - dir, 1)} L616,${num(yb - dir * 9, 1)}" style="fill:${sel.colour}"/>`;
+            g += tx(30, y0 + 40, `${Math.round(sel.nm * 10) / 10} nm: the jump n = ${setup === 'absorption' ? `${sel.n_lower} → ${sel.n_upper}` : `${sel.n_upper} → ${sel.n_lower}`} (${sel.series} series)`, { size: 16, weight: 700 });
+            g += tx(30, y0 + 64, setup === 'absorption' ? 'In absorption the same jump runs upwards: the atom takes this photon out of the white light.' : 'Every atom making this jump gives out a photon of exactly this wavelength.', { size: 14 });
+            s += `<g data-figpart="${id}:jump">${g}</g>`;
+        }
+        return svgWrap(id, W, H, s, label || `Atomic ${setup === 'both' ? 'emission and absorption' : setup} spectra of ${SPECIES_NAME[sp]}`);
+    }
+    F.register('line_spectrum', {
+        title: 'Line spectra: emission and absorption through a slit and prism (NCERT Fig 2.10)',
+        use_when: 'Emission spectrum (excited atoms give bright lines), absorption spectrum (white light through a gas: dark lines at '
+            + 'the same wavelengths, the "photographic negative"), how a prism spreads light (shorter wavelengths bend more), '
+            + 'line spectra as fingerprints. Lines computed for hydrogen and hydrogen-like ions; tap a line to see the jump that '
+            + 'made it; Play sends the light through.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            setup: { type: 'string', enum: ['both', 'emission', 'absorption'], desc: '"both" as in the book (default)' },
+            species: { type: 'string', enum: Object.keys(LINE_SPECIES), desc: 'whose lines: H (default), He+, Li2+' },
+            absorb: { type: 'number', min: 0, max: 1, desc: 'one setup with a switch: 0 emission, 1 absorption (a slider; overrides setup)' },
+            selected: { type: 'number', min: 0, desc: 'index of the tapped line (set by a tap): shows the jump that made it' },
+            values: { type: 'boolean', desc: 'false hides the wavelength numbers (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the light goes through the slit and prism and the lines appear' }
+        },
+        parts: 'excited_sample, white_light, absorbing_sample, slit, prism, film, emission_spectrum, absorption_spectrum, jump',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (p.selected != null && (!Number.isInteger(p.selected) || p.selected >= linesOf(p.species || 'H').length)) errs.push('selected must be the index of a visible line');
+            return errs;
+        },
+        controls(p) { return p.absorb != null ? [{ param: 'absorb', label: 'spectrum', min: 0, max: 1, step: 1, names: ['emission', 'absorption'] }] : []; },
+        animate: { param: 'at', end: () => LS_PLAY, label: 't' },
+        act(p, action) {
+            const m = /^line:(\d+)$/.exec(action || '');
+            if (!m) return null;
+            const i = +m[1];
+            return Object.assign({}, p, { selected: p.selected === i ? null : i });
+        },
+        compute(p) {
+            const sp = p.species || 'H', lines = linesOf(sp);
+            return { species: sp, lines: lines.map(l => ({ nm: Math.round(l.nm * 10) / 10, jump: `${l.n_upper} → ${l.n_lower}`, series: l.series, colour: colourName(l.nm) })),
+                prism: { glass: 'BK7, 60°, minimum deviation', deviation_656nm_deg: Math.round(deviation(656.3) * 100) / 100, deviation_410nm_deg: Math.round(deviation(410.2) * 100) / 100 },
+                selected: p.selected != null && lines[p.selected] ? { nm: lines[p.selected].nm, jump: (p.absorb === 1 || (p.absorb == null && p.setup === 'absorption'))
+                    ? `${lines[p.selected].n_lower} → ${lines[p.selected].n_upper} (absorbed)` : `${lines[p.selected].n_upper} → ${lines[p.selected].n_lower}` } : null };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            const rows = [['visible lines', c.lines.slice().reverse().slice(0, 5).map(l => `${Math.round(l.nm)}`).join(', ') + ' nm …'],
+                ['prism bends', `656 nm by ${c.prism.deviation_656nm_deg}°, 410 nm by ${c.prism.deviation_410nm_deg}°: violet most`]];
+            if (c.selected) rows.push(['tapped line', `${Math.round(c.selected.nm)} nm from the jump ${c.selected.jump}`, 'good']);
+            else rows.push(['try', 'tap a line in a spectrum']);
+            return rows;
+        },
+        render: renderLineSpectrum
+    });
+
+    /* ================================================================ RADIAL PLOTS (NCERT Fig 2.12)
+       ψ(r), ψ²(r) and the radial probability 4πr²ψ² of a hydrogen orbital, from the real wave function (QXFigures.sci.H),
+       in nm units: ψ₁ₛ(0) = 1/√(π a₀³) = 46.4 nm⁻³ᐟ², ψ₁ₛ²(0) = 2150 nm⁻³. For l > 0, ψ is taken along the lobe's axis.
+       The "why" marks: where ψ changes sign, ψ² is zero — a radial node, n − l − 1 of them. */
+    const A0 = SCI.K.a0_nm;
+    const RP_NAMES = { psi: 'ψ(r)', psi2: 'ψ²(r)', radial: '4πr²ψ²(r)' };
+    const RP_UNITS = { psi: 'nm⁻³ᐟ²', psi2: 'nm⁻³', radial: 'nm⁻¹' };
+    const AXIS_OF = { s: [0, 0, 1], pz: [0, 0, 1], px: [1, 0, 0], py: [0, 1, 0], dz2: [0, 0, 1] };
+    function rpValue(orb, q, r_nm) {
+        const o = HY.parseOrbital(orb), ax = AXIS_OF[o.shape] || [0, 0, 1], ra = r_nm / A0;
+        // ψ along the axis (for s, any direction); for d orbitals other than dz2 along the first lobe direction
+        const dir = o.shape === 'dxy' ? [Math.SQRT1_2, Math.SQRT1_2, 0] : o.shape === 'dxz' ? [Math.SQRT1_2, 0, Math.SQRT1_2] : o.shape === 'dyz' ? [0, Math.SQRT1_2, Math.SQRT1_2]
+            : o.shape === 'dx2-y2' ? [1, 0, 0] : ax;
+        const psi = HY.psi(o, dir[0] * ra, dir[1] * ra, dir[2] * ra) * Math.pow(A0, -1.5);
+        if (q === 'psi') return psi;
+        if (q === 'psi2') return psi * psi;
+        const R = HY.R(o.n, o.l, ra) * Math.pow(A0, -1.5);                          // radial probability uses R only
+        return r_nm * r_nm * R * R;                                                 // P(r) = r²R² (= 4πr²ψ² for s), ∫P dr = 1
+    }
+    const niceStep = span => { const raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw); };
+    function rpPanel(id, orb, q, x0, y0, w, h, o = {}) {
+        const rmax = o.rmax || 1, N = 400, vals = [];
+        for (let i = 0; i <= N; i++) { const r = rmax * i / N; vals.push([r, rpValue(orb, q, Math.max(r, 1e-6))]); }
+        let lo = Math.min(0, ...vals.map(v => v[1])), hi = Math.max(...vals.map(v => v[1]));
+        const top = hi, cut = o.cap != null && o.cap < hi;                       // zoom: the axis stops at cap, the curve runs off the top
+        if (cut) hi = o.cap;
+        const step = niceStep(hi - lo);
+        lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+        const X = r => x0 + r / rmax * w, Y = v => y0 + h - (v - lo) / (hi - lo) * h;
+        let s = line(x0, y0 + h, x0, y0, C.ink, 1.4) + line(x0, Y(0), x0 + w, Y(0), C.ink, 1.4);
+        for (let v = lo; v <= hi + 1e-9; v += step) s += line(x0 - 5, Y(v), x0, Y(v), C.ink, 1) + tx(x0 - 8, Y(v) + 4, minus(String(+v.toFixed(6))), { size: 12, anchor: 'end' });
+        const rs = niceStep(rmax);
+        for (let r = 0; r <= rmax + 1e-9; r += rs) s += line(X(r), Y(0), X(r), Y(0) + 5, C.ink, 1) + tx(X(r), Math.max(Y(0), y0 + h) + 18, String(+r.toFixed(3)), { size: 12, anchor: 'middle' });
+        s += tx(x0 + w / 2, y0 + h + 38, 'r (nm)', { size: 14, anchor: 'middle' });
+        s += `<text transform="translate(${x0 - 46} ${y0 + h / 2}) rotate(-90)" font-size="14" text-anchor="middle" style="fill:${C.ink}">${esc(RP_NAMES[q])}${o.units ? ` (${RP_UNITS[q]})` : ''}</text>`;
+        const d = vals.map(([r, v], i) => `${i ? 'L' : 'M'}${num(X(r), 1)},${num(Y(Math.max(lo, Math.min(hi, v))), 1)}`).join(' ');
+        s += `<path d="${d}" style="fill:none;stroke:var(--red, #D7263D)" stroke-width="2.8"/>`;
+        if (cut) {   // a break mark on the axis and the true value at r = 0, so the zoom is never mistaken for the real height
+            s += `<path d="M${x0 - 7},${y0 + 10} l14,-5 M${x0 - 7},${y0 + 16} l14,-5" style="stroke:${C.ink}" stroke-width="1.4"/>`
+                + tx(x0 + 10, y0 + 4, `↑ goes up to ${Math.round(top)} at r = 0 (zoomed ×${Math.round(top / hi)})`, { size: 12, color: C.pencil });
+        }
+        // the "why": nodes (ψ changes sign, ψ² touches zero); the most probable radius for 4πr²ψ²
+        if (o.why) {
+            const o2 = HY.parseOrbital(orb);
+            HY.radialNodes(o2.n, o2.l).map(a => a * A0).filter(r => r < rmax).forEach((r, k) => {
+                s += line(X(r), y0, X(r), y0 + h, C.pencil, 1, '4 3') + circle(X(r), Y(0), 4, C.paper, C.ink, 1.5) + tx(X(r) + 4, y0 + 12 + k * 15, `node ${Math.round(r * 1000)} pm`, { size: 11, color: C.pencil });
+            });
+            if (q === 'radial') { const pk = vals.reduce((a, b) => (b[1] > a[1] ? b : a)); s += circle(X(pk[0]), Y(pk[1]), 4, C.val) + tx(X(pk[0]) + 6, Y(pk[1]) - 6, `most likely r = ${Math.round(pk[0] * 1000)} pm`, { size: 12, color: C.val }); }
+        }
+        return `<g data-figpart="${id}:${orb}-${q}">${s}</g>`;
+    }
+    F.register('radial_plot', {
+        title: 'Hydrogen orbital: ψ(r), ψ²(r) and radial probability against distance r',
+        use_when: 'NCERT Fig 2.12 (ψ and ψ² for 1s and 2s): the wave function and probability density against r, from the real '
+            + 'hydrogen functions (nm units). To understand them: pick n and l (sliders), switch to the radial probability '
+            + '4πr²ψ² (1s peaks at a₀ = 52.9 pm), mark the nodes — ψ changes sign, ψ² is zero, n − l − 1 of them.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            orbitals: { type: 'array', desc: 'orbitals as columns, e.g. ["1s","2s"] (default, as in the book); "2pz", "3dz2" …' },
+            quantities: { type: 'array', items: { enum: ['psi', 'psi2', 'radial'] }, desc: 'rows: "psi", "psi2", "radial" (default ["psi","psi2"])' },
+            n: { type: 'number', min: 1, max: 5, desc: 'one orbital by sliders: n (with l)' },
+            l: { type: 'number', min: 0, max: 3, desc: 'one orbital by sliders: l (s, p, d, f along the lobe axis)' },
+            rmax_nm: { type: 'number', min: 0.1, max: 4, desc: 'right end of the r axis, nm (default 1, as in the book)' },
+            why: { type: 'boolean', desc: 'mark the nodes (and the most likely r on 4πr²ψ²)' },
+            units: { type: 'boolean', desc: 'write the units on the ψ axes (default true)' },
+            zoom: { type: 'object', desc: 'cut a panel\'s y axis to show small features, e.g. {"2s-psi2": 30} (the curve runs off the top, marked with its true value)' }
+        },
+        parts: '<orbital>-<quantity> for each panel, e.g. 1s-psi, 2s-psi2',
+        example: {},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            (p.orbitals || []).forEach(o => { try { HY.parseOrbital(o); } catch (x) { e.push(x.message); } });
+            if (p.n != null && (p.l == null || !Number.isInteger(p.n) || !Number.isInteger(p.l))) e.push('n and l are whole numbers, given together');
+            if (p.n != null && p.l != null && p.l >= p.n) e.push('l must be less than n');
+            return e;
+        },
+        controls: p => (p.n != null ? [{ param: 'n', label: 'n', min: 1, max: 5, step: 1 }, { param: 'l', label: 'l (0 s, 1 p, 2 d)', min: 0, max: 2, step: 1 }] : []),
+        compute(p) {
+            const orbs = p.n != null ? [`${p.n}${'spdf'[Math.min(p.l, p.n - 1)]}${p.l === 1 ? 'z' : p.l === 2 ? 'z2' : p.l === 3 ? 'z3' : ''}`] : (p.orbitals || ['1s', '2s']);
+            return { orbitals: orbs.map(o => { const q = HY.parseOrbital(o); return { orbital: o, psi0_nm: q.l ? 0 : rpValue(o, 'psi', 1e-9), radial_nodes_pm: HY.radialNodes(q.n, q.l).map(a => Math.round(a * A0 * 1000 * 10) / 10), angular_nodes: q.l, total_nodes: q.n - 1 }; }) };
+        },
+        readout(p) {
+            return this.compute(p).orbitals.flatMap(o => [[`${o.orbital}: radial nodes`, o.radial_nodes_pm.length ? o.radial_nodes_pm.map(r => `${r} pm`).join(', ') : 'none'],
+                [`${o.orbital}: nodes`, `${o.radial_nodes_pm.length} radial + ${o.angular_nodes} angular = n − 1 = ${o.total_nodes}`]]);
+        },
+        render(p, id, label) {
+            const valid = p.n != null && p.l != null && p.l < p.n;
+            const orbs = valid ? this.compute(p).orbitals.map(o => o.orbital) : (p.orbitals || ['1s', '2s']), qs = p.quantities || (valid ? ['psi', 'psi2', 'radial'] : ['psi', 'psi2']);
+            const rmax = p.rmax_nm || (valid ? Math.max(1, 0.12 * p.n * p.n + 0.2) : 1);
+            const pw = 250, ph = 150, gx = 110, gy = 80;
+            // the book: orbitals across, quantities down; one orbital: its quantities side by side
+            const cells = [];
+            if (orbs.length === 1) qs.forEach((q, i) => cells.push([orbs[0], q, i, 0, `(${'abc'[i]})`]));
+            else qs.forEach((q, j) => orbs.forEach((o, i) => cells.push([o, q, i, j, i === 0 ? `(${'abc'[j]})` : null])));
+            const cols = Math.max(...cells.map(c => c[2])) + 1, rows = Math.max(...cells.map(c => c[3])) + 1;
+            const W = 70 + cols * (pw + gx), H = 30 + rows * (ph + gy);
+            let s = '';
+            cells.forEach(([o, q, i, j, tag]) => {
+                const x = 90 + i * (pw + gx), y = 30 + j * (ph + gy);
+                s += rpPanel(id, o, q, x, y, pw, ph, { rmax, why: p.why, units: p.units !== false, cap: (p.zoom || {})[`${o}-${q}`] });
+                if (tag) s += tx(x - 76, y + 10, tag, { size: 16 });
+                if (j === 0 && (orbs.length > 1 || i === 0)) s += tx(x + pw - 4, y - 4, o, { size: 16, anchor: 'end', weight: 700 });
+            });
+            return svgWrap(id, W, H, s, label || `ψ and ψ² for ${orbs.join(' and ')}`);
+        }
+    });
+
+    /* ================================================================ 3D ORBITALS (NCERT Figs 2.13, 2.14, 2.15)
+       The boundary surface is the level of |ψ| that holds 90% of the probability, found from the real hydrogen ψ on a
+       grid; marching tetrahedra turn it into triangles, each shaded from the field's gradient (so the surface looks smooth
+       on a coarse grid) and drawn back to front. Plain SVG, so it renders anywhere, also in Node. "phase" colours each
+       lobe by the sign of ψ (the nodal planes appear between colours); "dots" is the book's density plot: a slice through
+       the nucleus with dots placed in proportion to ψ² (fixed seed). */
+    const ORB_CACHE = {};
+    function orbitalMesh(name, N = 30) {
+        const key = `${name}/${N}`;
+        if (ORB_CACHE[key]) return ORB_CACHE[key];
+        const o = HY.parseOrbital(name), Lh = 1.5 * o.n * o.n + 2 * o.n + 3;       // half the box, in a0
+        const f = (x, y, z) => HY.psi(o, x, y, z), h = 2 * Lh / N, at = i => -Lh + i * h;
+        const V = new Float64Array((N + 1) ** 3), idx = (i, j, k) => (i * (N + 1) + j) * (N + 1) + k;
+        for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) for (let k = 0; k <= N; k++) V[idx(i, j, k)] = Math.abs(f(at(i), at(j), at(k)));
+        // the 90% level: densities at cell centres, largest first, until 90% of the total is inside
+        const dens = [];
+        let total = 0;
+        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) { const v = f(at(i) + h / 2, at(j) + h / 2, at(k) + h / 2), d = v * v; dens.push(d); total += d; }
+        dens.sort((a, b) => b - a);
+        let acc = 0, iso2 = dens[0];
+        for (const d of dens) { acc += d; if (acc >= 0.9 * total) { iso2 = d; break; } }
+        const iso = Math.sqrt(iso2);
+        // marching tetrahedra (6 per cube, sharing the 0–6 diagonal)
+        const C = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
+        const TETS = [[0, 5, 1, 6], [0, 1, 2, 6], [0, 2, 3, 6], [0, 3, 7, 6], [0, 7, 4, 6], [0, 4, 5, 6]];
+        const tris = [];
+        const lerpP = (p, q, vp, vq) => { const t = (iso - vp) / (vq - vp); return [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]), p[2] + t * (q[2] - p[2])]; };
+        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) {
+            const P = C.map(c => [at(i + c[0]), at(j + c[1]), at(k + c[2])]), v = C.map(c => V[idx(i + c[0], j + c[1], k + c[2])]);
+            if (v.every(x => x < iso) || v.every(x => x >= iso)) continue;
+            TETS.forEach(t => {
+                const ins = t.filter(a => v[a] >= iso), out = t.filter(a => v[a] < iso);
+                if (!ins.length || !out.length) return;
+                const e = (a, b) => lerpP(P[a], P[b], v[a], v[b]);
+                if (ins.length === 1) tris.push([e(ins[0], out[0]), e(ins[0], out[1]), e(ins[0], out[2])]);
+                else if (ins.length === 3) tris.push([e(out[0], ins[0]), e(out[0], ins[1]), e(out[0], ins[2])]);
+                else { const a = e(ins[0], out[0]), b = e(ins[0], out[1]), c = e(ins[1], out[1]), d = e(ins[1], out[0]); tris.push([a, b, c], [a, c, d]); }
+            });
+        }
+        // outward normal from the gradient of |ψ| at the centroid, and the sign of ψ there
+        const g = 1e-3 * Lh;
+        const mesh = tris.map(t => {
+            const c = [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3, (t[0][2] + t[1][2] + t[2][2]) / 3];
+            const a = (x, y, z) => Math.abs(f(x, y, z));
+            let n = [a(c[0] + g, c[1], c[2]) - a(c[0] - g, c[1], c[2]), a(c[0], c[1] + g, c[2]) - a(c[0], c[1] - g, c[2]), a(c[0], c[1], c[2] + g) - a(c[0], c[1], c[2] - g)].map(x => -x);
+            const m = Math.hypot(...n) || 1;
+            return { p: t, c, n: n.map(x => x / m), sign: f(...c) >= 0 ? 1 : -1 };
+        });
+        const extent = Math.max(...tris.flat().map(q => Math.hypot(...q)), 1);
+        // shells inside the outermost radial node are enclosed by the outer surface: never seen, so not kept
+        const nodes = HY.radialNodes(o.n, o.l), inner = nodes.length ? nodes[nodes.length - 1] : 0;
+        const kept = mesh.filter(t => Math.hypot(...t.c) > inner);
+        return (ORB_CACHE[key] = { orbital: name, o, iso, mesh: kept, Lh, extent_a0: extent });
+    }
+    const ORB_COL = { pink: [236, 120, 178], grey: [150, 150, 150], plus: [222, 86, 96], minus: [70, 132, 220] };
+    function renderOrbital(p, id, label, size = 360) {
+        const M = orbitalMesh(p.orbital, p.grid || 30), view = p.view || 'surface';
+        const yaw = ((p.turn != null ? p.turn : -35) + (p.at != null ? p.at * 45 : 0)) * Math.PI / 180, pitch = (p.tilt != null ? p.tilt : 18) * Math.PI / 180;
+        const span = p.extent_pm ? p.extent_pm / 1000 / SCI.K.a0_nm : M.extent_a0;   // a shared scale makes sizes comparable (1s vs 2s)
+        const S = size / 2 / (span * 1.25), cx = size / 2, cy = size / 2 + 6;
+        const rot = q => { const x1 = q[0] * Math.cos(yaw) - q[1] * Math.sin(yaw), y1 = q[0] * Math.sin(yaw) + q[1] * Math.cos(yaw);
+            const y2 = y1 * Math.cos(pitch) - q[2] * Math.sin(pitch), z2 = y1 * Math.sin(pitch) + q[2] * Math.cos(pitch); return [x1, y2, z2]; };   // y2 = depth (away)
+        const scr = q => { const r = rot(q); return [cx + r[0] * S, cy - r[2] * S, r[1]]; };
+        const items = [];
+        // the axes, cut into short pieces so the surface can hide the parts behind it
+        const AX = M.extent_a0 * 1.15, axes = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+        Object.entries(axes).forEach(([nm, d]) => {
+            for (let k = -10; k < 10; k++) {
+                const a = d.map(v => v * AX * k / 10), b = d.map(v => v * AX * (k + 1) / 10), A = scr(a), B = scr(b);
+                items.push({ z: (A[2] + B[2]) / 2, svg: line(A[0], A[1], B[0], B[1], C.ink, 1.2) });
+            }
+            const E = scr(d.map(v => v * AX * 1.05));
+            items.push({ z: E[2] - 1e3, svg: tx(E[0] + 4, E[1] + 4, nm, { size: 15 }) });
+        });
+        if (view === 'surface') {
+            const L = (() => { const v = [-0.45, -0.7, 0.55], m = Math.hypot(...v); return v.map(x => x / m); })();   // light from upper-left, front
+            const colour = p.colour || 'pink';
+            M.mesh.forEach(t => {
+                const P3 = t.p.map(scr), nr = rot(t.n);
+                const ndl = Math.max(0, nr[0] * L[0] + nr[1] * L[1] + nr[2] * L[2]);   // L points to the light: left, towards the viewer, up
+                if (nr[1] > 0.05) return;                                         // facing away: hidden by the front of the surface
+                const base = ORB_COL[colour === 'phase' ? (t.sign > 0 ? 'plus' : 'minus') : colour];
+                const k = 0.5 + 0.62 * ndl, spec = Math.pow(ndl, 12) * 110;
+                const col = '#' + base.map(c => Math.min(255, Math.round(c * k + spec)).toString(16).padStart(2, '0')).join('');
+                const d = 'M' + P3.map(q => `${Math.round(q[0])} ${Math.round(q[1])}`).join('L');
+                items.push({ z: (P3[0][2] + P3[1][2] + P3[2][2]) / 3, svg: `<path d="${d}" fill="${col}" stroke="${col}"/>` });   // same-colour stroke closes the seams
+            });
+        }
+        items.sort((a, b) => b.z - a.z);                                          // far first
+        let s = `<g stroke-width="0.9" stroke-linejoin="round">${items.map(i => i.svg).join('')}</g>`;
+        if (view === 'dots') s = renderDots(M, size, p) ;
+        const sub = (p.orbital.slice(2) || '').replace('x2-y2', 'x²−y²').replace(/z2$/, 'z²').replace('z3', 'z³');
+        const title = p.title !== false ? `<text x="14" y="24" font-size="19" font-weight="700" style="fill:var(--red, #C0392B)">${esc(p.orbital.slice(0, 2))}${sub ? `<tspan dy="5" font-size="14">${esc(sub)}</tspan>` : ''}</text>` : '';
+        return `<g data-figpart="${id}:${p.orbital}">${s}${title}</g>`;
+    }
+    // Fig 2.13 a: a slice through the nucleus, dots in proportion to ψ² there, and the 90% boundary for s orbitals
+    function renderDots(M, size, p) {
+        const o = M.o, Lv = (p.extent_pm ? p.extent_pm / 1000 / SCI.K.a0_nm : M.extent_a0) * 1.25, S = size / 2 / Lv, cx = size / 2, cy = size / 2 + 6;
+        const rnd = prng(12345 + o.n * 97 + o.l * 7);
+        let pmax = 0;
+        for (let i = 0; i < 4000; i++) { const x = (rnd() * 2 - 1) * Lv, z = (rnd() * 2 - 1) * Lv, v = HY.psi(o, x, 0, z) ** 2; if (v > pmax) pmax = v; }
+        pmax = Math.max(pmax, HY.psi(o, 0, 0, 1e-6) ** 2);
+        let s = '', n = 0, tries = 0;
+        const want = p.dots || 2600;
+        while (n < want && tries < want * 400) {
+            tries++;
+            const x = (rnd() * 2 - 1) * Lv, z = (rnd() * 2 - 1) * Lv, v = HY.psi(o, x, 0, z) ** 2;
+            if (rnd() * pmax < v) { s += `<circle cx="${num(cx + x * S, 1)}" cy="${num(cy - z * S, 1)}" r="0.9" style="fill:#555"/>`; n++; }
+        }
+        if (o.l === 0) {          // the boundary circle: where |ψ| equals the 90% level, outermost crossing
+            let r = M.extent_a0;
+            for (let rr = M.extent_a0 * 1.2; rr > 0; rr -= 0.01) { if (Math.abs(HY.psi(o, rr, 0, 0)) >= M.iso) { r = rr; break; } }
+            s += circle(cx, cy, r * S, 'none', C.ink, 1.6);
+        }
+        return s;
+    }
+    F.register('orbital_3d', {
+        title: '3D orbital: the 90% boundary surface of a hydrogen orbital (or its dot-density slice)',
+        use_when: 'NCERT Figs 2.13 (1s, 2s dot density and boundary surfaces), 2.14 (2pₓ, 2pᵧ, 2p_z), 2.15 (the five 3d): shapes '
+            + 'computed from the real wave functions. Use panels for several orbitals. To understand them: turn and tilt '
+            + '(sliders) or Play to spin; "phase" colours lobes by the sign of ψ so the nodal planes show; the readout counts '
+            + 'radial and angular nodes and the size.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            orbital: { type: 'string', required: true, desc: 'e.g. "1s", "2s", "2px", "2pz", "3dxy", "3dz2", "3dx2-y2", "4fxyz"' },
+            view: { type: 'string', enum: ['surface', 'dots'], desc: '"surface" the 90% boundary surface (default); "dots" a density slice (Fig 2.13 a)' },
+            colour: { type: 'string', enum: ['pink', 'grey', 'phase'], desc: '"pink" as Figs 2.14–2.15 (default), "grey" as Fig 2.13 b, "phase": + and − lobes in two colours' },
+            turn: { type: 'number', min: -360, max: 360, desc: 'turn about z, degrees (a slider; default −35)' },
+            tilt: { type: 'number', min: -90, max: 90, desc: 'tilt towards the viewer, degrees (a slider; default 18)' },
+            grid: { type: 'number', min: 16, max: 64, desc: 'grid cells per side (default 30): finer is smoother and slower' },
+            extent_pm: { type: 'number', min: 50, max: 5000, desc: 'half-width of the view, pm: give panels the same value to compare sizes (1s vs 2s)' },
+            title: { type: 'boolean', desc: 'false hides the orbital name' },
+            at: { type: 'number', min: 0, desc: 'time when played: the orbital spins' }
+        },
+        parts: '<orbital> (the surface)',
+        example: { orbital: '2pz' },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            try { HY.parseOrbital(p.orbital); } catch (x) { e.push(x.message); }
+            return e;
+        },
+        controls: p => (p.turn != null || p.tilt != null ? [{ param: 'turn', label: 'turn', min: -180, max: 180, step: 5, unit: '°' }, { param: 'tilt', label: 'tilt', min: -80, max: 80, step: 5, unit: '°' }] : []),
+        animate: { param: 'at', end: () => 8, label: 't' },
+        compute(p) {
+            const M = orbitalMesh(p.orbital, p.grid || 30), o = M.o;
+            const planes = { px: 'yz', py: 'xz', pz: 'xy', dxy: 'xz and yz', dxz: 'xy and yz', dyz: 'xy and xz', 'dx2-y2': 'the planes x = ±y', dz2: 'two cones (54.7° from z)' };
+            return { orbital: p.orbital, n: o.n, l: o.l, radial_nodes: o.n - o.l - 1, angular_nodes: o.l, nodal_planes: planes[o.shape] || (o.l ? `${o.l} angular nodes` : 'none'),
+                boundary_90_pm: Math.round(M.extent_a0 * SCI.K.a0_nm * 1000), triangles: M.mesh.length };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            return [['n, l', `${c.n}, ${c.l}`], ['nodes', `${c.radial_nodes} radial + ${c.angular_nodes} angular = ${c.n - 1}`], ['angular nodes lie in', c.nodal_planes],
+                ['90% surface reaches', `${c.boundary_90_pm} pm from the nucleus`]];
+        },
+        render(p, id, label) {
+            const size = 380;
+            return svgWrap(id, size, size + 12, renderOrbital(p, id, label, size), label || `${p.orbital} orbital, boundary surface`);
+        }
+    });
+
+    /* ================================================================ tool: particles (NCERT Chem 11 Fig 1.1)
+       Solid, liquid and gas as particles. The book view is the book's three containers. The understanding view is ONE
+       substance in one closed jar with a temperature slider, so the same particles are seen to vibrate, then slide past
+       each other, then fly apart, and the jar shows the chapter's three characteristics: a solid keeps its shape, a
+       liquid takes the jar's shape but keeps its volume, a gas fills the jar. The numbers are real:
+         state        from the substance's melting and boiling points (1 atm): elements from data/elements.json; water
+                      from WATER below
+         speed        the average (root-mean-square) speed of the particles, v = √(3RT/M), the same formula in every
+                      state; the drawing moves ~10⁻¹¹ times slower (real vibrations take ~10⁻¹³ s)
+         vibration    the solid's particles shake by up to 0.15 of their spacing at the melting point (Lindemann's rule:
+                      a solid melts when the shaking reaches about a tenth of the spacing), growing as √T
+         spacing      gas spacing ÷ liquid spacing = (ρ liquid ÷ ρ gas)^⅓, the gas density from pV = nRT (1 atm); the jar
+                      cannot show ~12×, so the readout says it
+       The liquid's particles are carried by a slow, swirling, incompressible flow (they stay close but move around); the
+       gas's fly straight and bounce off the walls with speeds spread as in a real gas (Maxwell's 2-D distribution). */
+    const RGAS = 8.314462618;
+    // CRC Handbook of Chemistry and Physics: ice 0.9167 g/cm³ (0 °C); water 0.9584 g/cm³ (100 °C); steam 0.598 g/L
+    // (100 °C, 1 atm). NCERT gives the melting and boiling points as 273.15 K and 373 K (Fig 1.8): 373.15 K used here.
+    const WATER = { key: 'water', name: 'water', formula: 'H₂O', mp: 273.15, bp: 373.15, rho_s: 0.9167, rho_l: 0.9584, rho_g_bp: 0.000598, colour: '#3D7DD8',
+        solid_name: 'ice', gas_name: 'water vapour (steam)', source: 'CRC Handbook (densities); NCERT Fig 1.8 (melting and boiling points)' };
+    const ATOMICITY = { H: 2, N: 2, O: 2, F: 2, Cl: 2, Br: 2, I: 2, P: 4, S: 8 };
+    function substanceOf(p) {
+        need();
+        if (!p.substance || p.substance === 'water') {
+            const M = 2 * V(BY.H, 'atomic_mass') + V(BY.O, 'atomic_mass');
+            return Object.assign({}, WATER, { M });
+        }
+        const e = BY[p.substance];
+        if (!e) throw new Error(`unknown substance "${p.substance}"`);
+        const mp = V(e, 'melting_point'), bp = V(e, 'boiling_point');
+        if (mp == null || bp == null) throw new Error(`${p.substance}: no melting or boiling point in the data`);
+        const n = ATOMICITY[e.symbol] || 1, st = V(e, 'state'), rho = V(e, 'density');
+        const cond = st && st !== 'gas' && rho ? rho : null;
+        let colour = V(e, 'cpk_colour') || '#8C8C8C';
+        if (paintKit().lum(colour) > 0.8) colour = paintKit().mix(colour, '#7C8794', 0.45);
+        return { key: e.symbol, name: V(e, 'name').toLowerCase(), formula: n > 1 ? e.symbol + subs(n) : e.symbol, mp, bp, M: n * V(e, 'atomic_mass'),
+            rho_s: cond, rho_l: cond, liquid_density_note: cond ? 'no liquid density in the data: taken as the 298 K density' : null, colour,
+            solid_name: `solid ${V(e, 'name').toLowerCase()}`, gas_name: `${V(e, 'name').toLowerCase()} gas`, source: 'data/elements.json (PubChem)' };
+    }
+    const paintKit = () => F.paint;
+    function particleFacts(p) {
+        const s = substanceOf(p), T = p.T;
+        const state = T < s.mp ? 'solid' : T < s.bp ? 'liquid' : 'gas';
+        const v = Math.sqrt(3 * RGAS * T / (s.M / 1000));
+        const rhoGas = 101325 * s.M / (RGAS * T) / 1e6;              // g/cm³ at 1 atm, ideal gas
+        const ratio = s.rho_l ? Math.cbrt(s.rho_l / rhoGas) : null;
+        return { substance: s.name, formula: s.formula, T, celsius: Math.round((T - 273.15) * 100) / 100, state, M: Math.round(s.M * 1000) / 1000,
+            melting_point: s.mp, boiling_point: s.bp, v_rms: v, vibration: state === 'solid' ? 0.15 * Math.sqrt(T / s.mp) : null,
+            gas_density: rhoGas, gas_spacing_vs_liquid: ratio, liquid_vs_solid_spacing: s.rho_s && s.rho_l ? Math.cbrt(s.rho_s / s.rho_l) : 1,
+            s };
+    }
+    const STATE_TEXT = {
+        solid: ['Solid: definite volume and definite shape', 'particles held very close to each other in an orderly fashion; not much freedom of movement: they only vibrate about fixed places'],
+        liquid: ['Liquid: definite volume, but takes the shape of its container', 'particles close to each other, but they can move around and slide past one another'],
+        gas: ['Gas: neither definite volume nor definite shape', 'particles far apart; their movement is easy and fast, and they fill the whole container']
+    };
+    // where each particle is at time t in a jar (x0..x1, top..bottom), for the substance's state at this temperature
+    function particlePositions(f, jar, N, r, t) {
+        const rnd = paintKit().rand(7), s0 = 2 * r * 1.04;
+        const out = [];
+        if (f.state === 'solid') {
+            const cols = 6, A = f.vibration * s0, homes = [];
+            const w = cols * s0 + s0 / 2, xa = (jar.x0 + jar.x1) / 2 - w / 2 + s0 / 2;
+            for (let i = 0; i < N; i++) {
+                const row = Math.floor(i / cols), c = i % cols;
+                const w1 = 2 * Math.PI * (1.1 + 0.7 * rnd()), w2 = 2 * Math.PI * (1.1 + 0.7 * rnd()), p1 = 6.283 * rnd(), p2 = 6.283 * rnd();
+                // the block rests on the floor with room for its largest shake (0.15 spacing, at the melting point)
+                const hx = xa + c * s0 + (row % 2) * s0 / 2, hy = jar.bottom - r - 0.15 * s0 - row * s0 * 0.866;
+                homes.push([hx, hy]);
+                out.push([hx + A * Math.sin(w1 * t + p1), hy + A * Math.sin(w2 * t + p2)]);
+            }
+            return { pts: out, homes };
+        }
+        if (f.state === 'gas') {
+            const vpx = Math.min(420, 0.25 * f.v_rms), W = jar.x1 - jar.x0 - 2 * r, H = jar.bottom - jar.top - 2 * r;
+            const refl = (u, L) => { const m = ((u % (2 * L)) + 2 * L) % (2 * L); return m > L ? 2 * L - m : m; };
+            for (let i = 0; i < N; i++) {
+                const x0 = rnd() * W, y0 = rnd() * H, sp = vpx / Math.SQRT2 * Math.sqrt(-2 * Math.log(1 - rnd() * 0.999)), a = 6.283 * rnd();
+                out.push([jar.x0 + r + refl(x0 + sp * Math.cos(a) * t, W), jar.top + r + refl(y0 + sp * Math.sin(a) * t, H)]);
+            }
+            return { pts: out };
+        }
+        // liquid: rows from the bottom, the jar's full width, then carried by a swirling incompressible flow
+        const sL = s0 * f.liquid_vs_solid_spacing, w = jar.x1 - jar.x0, cols = Math.max(1, Math.floor((w - sL * 0.5) / sL));
+        const rows = Math.ceil(N / cols), h = rows * sL * 0.866 + sL * 0.15, top = jar.bottom - h;
+        for (let i = 0; i < N; i++) {
+            const row = Math.floor(i / cols), c = i % cols;
+            out.push([jar.x0 + sL / 2 + c * sL + (row % 2) * sL / 2 + (rnd() - 0.5) * 2, jar.bottom - sL / 2 - row * 0.866 * sL + (rnd() - 0.5) * 2]);
+        }
+        const U = 16 * Math.sqrt(f.T / f.melting_point);
+        const modes = [[1, 1], [2, 1], [1, 2], [3, 1]].map(([m, n]) => ({ m, n, w: 0.5 + rnd(), ph: 6.283 * rnd(), a: U / (Math.PI * Math.hypot(m / w, n / h)) * (0.5 + 0.5 * rnd()) }));
+        const dt = 1 / 30, steps = Math.round(t / dt), lo = [jar.x0 + r, top + r], hi = [jar.x1 - r, jar.bottom - r];
+        out.forEach(q => { q[0] = clamp(q[0], lo[0], hi[0]); q[1] = clamp(q[1], lo[1], hi[1]); });
+        for (let k = 0; k < steps; k++) {
+            const tt = k * dt;
+            out.forEach(q => {
+                const X = (q[0] - jar.x0) / w, Y = (q[1] - top) / h;
+                let u = 0, v = 0;
+                modes.forEach(M => {
+                    const c = Math.cos(M.w * tt + M.ph);
+                    u += M.a * Math.sin(M.m * Math.PI * X) * (M.n * Math.PI / h) * Math.cos(M.n * Math.PI * Y) * c;
+                    v -= M.a * (M.m * Math.PI / w) * Math.cos(M.m * Math.PI * X) * Math.sin(M.n * Math.PI * Y) * c;
+                });
+                q[0] += (u + (rnd() - 0.5) * U * 1.2) * dt;
+                q[1] += (v + (rnd() - 0.5) * U * 1.2) * dt;
+            });
+            for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+                const a = out[i], b = out[j], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 0.01, need = sL * 0.93;
+                if (d < need) { const push = (need - d) / 2, ux = dx / d, uy = dy / d; a[0] -= ux * push; a[1] -= uy * push; b[0] += ux * push; b[1] += uy * push; }
+            }
+            out.forEach(q => { q[0] = clamp(q[0], lo[0], hi[0]); q[1] = clamp(q[1], lo[1], hi[1]); });
+        }
+        return { pts: out, top };
+    }
+    function renderParticleBook(id, label) {
+        const P = paintKit();
+        let s = `<defs>${P.glassDefs(id)}${P.ballDef(`${id}-sol`, '#E8603C')}${P.ballDef(`${id}-liq`, '#6553C8')}${P.ballDef(`${id}-liqb`, '#4C3FA0')}${P.ballDef(`${id}-gas`, '#F39A4C')}</defs>`;
+        // solid: a cube of touching spheres, drawn back to front
+        // seen as the book sees it: the front face, the top and a little of the right side (depth j runs up and right)
+        const n = 5, sp = 25, r = 12.8, cx = 112, base = 252, x0 = cx - (n - 1) * sp * 0.5 - (n - 1) * sp * 0.24;
+        const cube = [];
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+            if (j && i < n - 1 && k < n - 1) continue;    // hidden behind the front, top and right faces
+            cube.push({ x: x0 + i * sp + j * sp * 0.48, y: base - k * sp - j * sp * 0.36, d: -j * 100 + k + i * 0.01 });
+        }
+        cube.sort((a, b) => a.d - b.d);
+        s += `<g data-figpart="${esc(id)}:solid">${cube.map(b => P.ball(`${id}-sol`, b.x, b.y, r)).join('')}</g>`;
+        // liquid: a beaker three-quarters full of close particles
+        const bx = 252, bw = 132, by = 78, bh = 168, bk = P.beaker(id, bx, by, bw, bh);
+        let liq = P.beakerLiquid(bk, bx, bw, bh, bh * 0.74, 'rgba(160,190,235,.35)', 'rgba(185,210,245,.55)');
+        const rnd = P.rand(11), sL = 16.5, rr = 8.2, surface = by + bh + bk.inner.ry * 0.6 - bk.inner.ry * 0.6 - bh * 0.74;
+        [0, 1].forEach(layer => {
+            for (let row = 0; row < 12; row++) for (let c = 0; c < 8; c++) {
+                const x = bx + 15 + c * sL + (row % 2) * sL / 2 + layer * sL / 4 + (rnd() - 0.5) * 3, y = by + bh + bk.inner.ry * 0.3 - 9 - row * sL * 0.86 - layer * 4 + (rnd() - 0.5) * 3;
+                if (x > bx + bw - 12 || y < surface + rr * 0.6) continue;
+                liq += P.ball(layer ? `${id}-liq` : `${id}-liqb`, x, y, layer ? rr : rr * 0.92);
+            }
+        });
+        s += `<g data-figpart="${esc(id)}:liquid">${bk.back}${liq}${bk.front}</g>`;
+        // gas: a stoppered flask with a few particles far apart
+        const fk = P.flask(id, 548, 48, 78, 34, 74, { stopper: true }), pts = [], rg = P.rand(5);
+        for (let tries = 0; tries < 4000 && pts.length < 26; tries++) {
+            const x = 548 + (rg() - 0.5) * 160, y = 60 + rg() * 240;
+            if (fk.inside(x, y, 9) && pts.every(q => Math.hypot(q[0] - x, q[1] - y) > 24)) pts.push([x, y]);
+        }
+        s += `<g data-figpart="${esc(id)}:gas">${fk.back}${pts.map(q => P.ball(`${id}-gas`, q[0], q[1], 6)).join('')}${fk.front}</g>`;
+        [['Solid', cx, 'solid'], ['Liquid', bx + bw / 2, 'liquid'], ['Gas', 548, 'gas']].forEach(([t, x, part]) => {
+            s += `<g data-figpart="${esc(id)}:${part}">${tx(x, 296, t, { size: 21, anchor: 'middle', weight: 700 })}</g>`;
+        });
+        return svgWrap(id, 660, 310, s, label || 'Arrangement of particles in solid, liquid and gaseous state');
+    }
+    F.register('particles', {
+        title: 'Particles in a solid, a liquid and a gas (with a temperature slider)',
+        use_when: 'States of matter (NCERT Chem 11 Fig 1.1, Ch 5 States of Matter): how the particles are arranged and move in '
+            + 'each state. Without T: the book\'s three containers. With T (a slider): one substance (water or any element) in a '
+            + 'closed jar, its state from the real melting and boiling points; particles vibrate, then slide, then fly apart; '
+            + 'the readout gives the real average speed √(3RT/M) and spacing. Play to watch them move.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            T: { type: 'number', min: 1, max: 6000, desc: 'temperature, K: switches to the one-jar view (a slider)' },
+            substance: { type: 'string', desc: '"water" (default) or an element symbol with melting and boiling points in the data' },
+            at: { type: 'number', min: 0, desc: 'time when played, s (one-jar view)' },
+            values: { type: 'boolean', desc: 'false hides the numbers in the one-jar view' }
+        },
+        parts: 'solid, liquid, gas (book view); jar, particles, scale (one-jar view)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (p.T == null) return p.substance ? ['substance needs T (the one-jar view)'] : [];
+            try { substanceOf(p); } catch (e) { return [e.message]; }
+            return [];
+        },
+        controls(p) {
+            if (p.T == null) return [];
+            const s = substanceOf(p);
+            return [{ param: 'T', label: 'temperature', min: Math.max(1, Math.round(s.mp * 0.5)), max: Math.round(s.bp * 1.35), step: 1, unit: 'K' }];
+        },
+        animate: { param: 'at', end: p => (p.T == null ? 0 : 10), label: 't' },
+        compute(p) {
+            if (p.T == null) return { view: 'book', states: ['solid', 'liquid', 'gas'] };
+            const f = particleFacts(p); delete f.s;
+            return Object.assign(f, { shape: STATE_TEXT[f.state][0], arrangement: STATE_TEXT[f.state][1] });
+        },
+        readout(p) {
+            if (p.T == null) return [];
+            const f = particleFacts(p), s = f.s, c = x => `${num(x - 273.15, 2)} °C`;
+            const name = f.state === 'solid' ? s.solid_name : f.state === 'gas' ? s.gas_name : `liquid ${s.name}`;
+            const rows = [['temperature', `${num(f.T, 1)} K = ${c(f.T)}`], ['state', `${name} (melts at ${num(s.mp, 2)} K, boils at ${num(s.bp, 2)} K)`, 'good'],
+                ['average speed', `√(3RT/M) = ${fmtInt(f.v_rms)} m/s (M = ${num(f.M, 3)} g/mol)`]];
+            if (f.state === 'solid') rows.push(['shaking', `up to ${num(f.vibration * 100, 0)}% of the spacing (15% at the melting point)`]);
+            if (f.state === 'gas' && f.gas_spacing_vs_liquid) rows.push(['spacing', `about ${num(f.gas_spacing_vs_liquid, 1)}× the liquid's (ρ ${num(s.rho_l, 3)} g/cm³ ÷ ${num(f.gas_density * 1000, 3)} g/L, cube root)`]);
+            if (f.state === 'liquid' && s.key === 'water') rows.push(['note', 'liquid water is denser than ice (0.958 vs 0.917 g/cm³): ice floats']);
+            return rows;
+        },
+        render(p, id, label) {
+            if (p.T == null) return renderParticleBook(id, label);
+            const P = paintKit(), f = particleFacts(p), s = f.s, t = p.at || 0;
+            const W = 640, H = 460, jar = { x0: 72, x1: 272, top: 92, bottom: 350 }, N = 36, r = 11;
+            const pos = particlePositions(f, jar, N, r, t);
+            let b = `<defs>${P.glassDefs(id)}${P.ballDef(`${id}-pt`, s.colour)}</defs>`;
+            const [head, desc] = STATE_TEXT[f.state];
+            b += tx(20, 30, head, { size: 21, weight: 700 }) + tx(20, 52, `${f.state === 'solid' ? s.solid_name : f.state === 'gas' ? s.gas_name : 'liquid ' + s.name} at ${num(f.T, 0)} K (${num(f.T - 273.15, 0)} °C)`, { size: 15, color: C.pencil });
+            // the jar: glass walls and a lid, so the gas has somewhere to stop
+            const gx = jar.x0 - 6, gw = jar.x1 - jar.x0 + 12, gy = jar.top - 8, gh = jar.bottom - jar.top + 14;
+            b += `<g data-figpart="${esc(id)}:jar"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="10" style="fill:url(#${id}-glback)"/></g>`;
+            if (f.state === 'liquid') b += `<rect x="${jar.x0 - 1}" y="${num(pos.top - 2, 1)}" width="${jar.x1 - jar.x0 + 2}" height="${num(jar.bottom - pos.top + 5, 1)}" rx="4" style="fill:rgba(120,165,230,.18)"/>`
+                + `<line x1="${jar.x0}" y1="${num(pos.top - 2, 1)}" x2="${jar.x1}" y2="${num(pos.top - 2, 1)}" style="stroke:rgba(40,90,160,.45)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+            b += `<g data-figpart="${esc(id)}:particles">${pos.pts.map(q => P.ball(`${id}-pt`, q[0], q[1], r)).join('')}</g>`;
+            // a solid's particles shake about fixed places: the places, as dots on top
+            if (pos.homes) b += `<g data-figpart="${esc(id)}:places">${pos.homes.map(q => circle(q[0], q[1], 2.2, C.ink, 'var(--paper, #fff)', 0.8)).join('')}</g>`;
+            b += `<g data-figpart="${esc(id)}:jar"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="10" style="fill:url(#${id}-gl);stroke:${P.EDGE}" stroke-width="2"/>`
+                + `<rect x="${gx - 8}" y="${gy - 12}" width="${gw + 16}" height="14" rx="4" style="fill:#4A505A;stroke:#2A2D33" stroke-width="1"/>`
+                + `<path d="M${gx + 12},${gy + 18} V${gy + gh - 18}" style="stroke:#fff;stroke-linecap:round" stroke-width="7" opacity=".55"/></g>`;
+            b += tx((jar.x0 + jar.x1) / 2, jar.bottom + 24, f.state === 'solid' ? 'a closed jar (dots: each particle\'s fixed place)' : 'a closed jar', { size: 13, anchor: 'middle', color: C.pencil });
+            // the temperature scale: the substance's own melting and boiling points split it into the three states
+            const sx = 360, sy0 = 96, sy1 = 350, Tmin = Math.max(1, s.mp * 0.5), Tmax = s.bp * 1.35;
+            const Y = T => sy1 - (clamp(T, Tmin, Tmax) - Tmin) / (Tmax - Tmin) * (sy1 - sy0);
+            b += `<g data-figpart="${esc(id)}:scale"><rect x="${sx}" y="${num(Y(s.mp), 1)}" width="22" height="${num(sy1 - Y(s.mp), 1)}" style="fill:#C9D8EA"/>`
+                + `<rect x="${sx}" y="${num(Y(s.bp), 1)}" width="22" height="${num(Y(s.mp) - Y(s.bp), 1)}" style="fill:#7FAAE0"/>`
+                + `<rect x="${sx}" y="${sy0}" width="22" height="${num(Y(s.bp) - sy0, 1)}" style="fill:#F4E3C8"/>`
+                + `<rect x="${sx}" y="${sy0}" width="22" height="${sy1 - sy0}" style="fill:none;stroke:${C.ink}" stroke-width="1.3"/>`
+                + [['solid', (Y(s.mp) + sy1) / 2], ['liquid', (Y(s.bp) + Y(s.mp)) / 2], ['gas', (sy0 + Y(s.bp)) / 2]].map(([k, y]) => tx(sx + 11, y + 4, k[0].toUpperCase(), { size: 13, anchor: 'middle', weight: 700, color: f.state === k ? C.ink : C.pencil })).join('')
+                + line(sx + 22, Y(s.mp), sx + 34, Y(s.mp), C.ink, 1.3) + tx(sx + 38, Y(s.mp) + 5, `melts ${num(s.mp, 2)} K`, { size: 14 })
+                + line(sx + 22, Y(s.bp), sx + 34, Y(s.bp), C.ink, 1.3) + tx(sx + 38, Y(s.bp) + 5, `boils ${num(s.bp, 2)} K`, { size: 14 })
+                + `<path d="M${sx - 4},${num(Y(f.T), 1)} l-12,-7 v14 z" style="fill:${C.plus}"/>` + line(sx - 4, Y(f.T), sx + 26, Y(f.T), C.plus, 2.2)
+                + tx(sx - 18, Y(f.T) + 5, `${num(f.T, 0)} K`, { size: 14, anchor: 'end', color: C.plus, weight: 700 }) + '</g>';
+            if (p.values !== false) {
+                b += tx(sx + 38, sy0 + 2, 'average speed', { size: 13, color: C.pencil }) + tx(sx + 38, sy0 + 20, `${fmtInt(f.v_rms)} m/s`, { size: 17, weight: 700 });
+                if (f.state === 'gas' && f.gas_spacing_vs_liquid) b += tx(sx + 38, sy0 + 42, `~${num(f.gas_spacing_vs_liquid, 0)}× farther apart`, { size: 14, color: C.pencil }) + tx(sx + 38, sy0 + 58, 'than in the liquid', { size: 14, color: C.pencil });
+            }
+            wrap(desc, 78).forEach((ln, i) => { b += tx(20, 404 + i * 20, ln, { size: 15.5 }); });
+            b += tx(W - 12, H - 8, f.state === 'liquid' && s.liquid_density_note ? s.liquid_density_note : 'particles drawn far slower than real: a real vibration takes about 10⁻¹³ s', { size: 12, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, b, label || `${s.name} at ${num(f.T, 0)} K: ${f.state}`);
+        }
+    });
+
+    /* ================================================================ tool: molecule (NCERT Chem 11 Figs 1.3, 1.4)
+       Space-filling atoms and molecules. Every ball's size is the element's van der Waals radius (data/elements.json:
+       how close another atom can come), its colour the element's CPK colour, and in a molecule the centres sit at the
+       measured bond lengths and angles (gas phase; CRC Handbook / NIST CCCBDB), so the balls overlap by exactly as much
+       as real bonded atoms do. Water is bent at 104.5° and carbon dioxide straight (180°) because that is where the
+       measured atoms are, not because the drawing says so. A 3-D molecule (NH₃, CH₄) turns with a slider. */
+    const MOLS = {
+        H2: { name: 'hydrogen', bonds: [['H', 'H', 74.14]], shape: 'diatomic' },
+        O2: { name: 'oxygen', bonds: [['O', 'O', 120.75]], shape: 'diatomic' },
+        N2: { name: 'nitrogen', bonds: [['N', 'N', 109.77]], shape: 'diatomic' },
+        Cl2: { name: 'chlorine', bonds: [['Cl', 'Cl', 198.8]], shape: 'diatomic' },
+        HCl: { name: 'hydrogen chloride', bonds: [['Cl', 'H', 127.46]], shape: 'diatomic' },
+        H2O: { name: 'water', centre: 'O', arm: ['H', 95.84], n: 2, angle: 104.45, shape: 'bent' },
+        CO2: { name: 'carbon dioxide', centre: 'C', arm: ['O', 116.0], n: 2, angle: 180, shape: 'linear' },
+        NH3: { name: 'ammonia', centre: 'N', arm: ['H', 101.2], n: 3, angle: 106.7, shape: 'pyramidal' },
+        CH4: { name: 'methane', centre: 'C', arm: ['H', 108.7], n: 4, angle: 109.47, shape: 'tetrahedral' }
+    };
+    // atoms of a molecule with 3-D centres in pm (x right, y up, z towards the viewer); the central atom first
+    function moleculeAtoms(key) {
+        const m = MOLS[key];
+        if (!m) throw new Error(`no molecule "${key}" (known: ${Object.keys(MOLS).join(', ')})`);
+        if (m.bonds) { const [a, b, d] = m.bonds[0]; return [{ el: a, p: [-d / 2, 0, 0] }, { el: b, p: [d / 2, 0, 0] }]; }
+        const [el, d] = m.arm, th = m.angle * Math.PI / 180, out = [{ el: m.centre, p: [0, 0, 0] }];
+        if (m.n === 2) [-1, 1].forEach(sg => out.push({ el, p: [sg * d * Math.sin(th / 2), -d * Math.cos(th / 2), 0] }));
+        if (m.n === 3) {                                  // cos θ = cos²α − ½ sin²α for three arms at 120° round the axis
+            const ca = Math.sqrt((Math.cos(th) + 0.5) / 1.5), sa = Math.sqrt(1 - ca * ca);
+            // one arm points away from the viewer, two towards the viewer on either side, so N is never hidden
+            [0, 1, 2].forEach(k => { const f = 2 * Math.PI * k / 3 - Math.PI / 2; out.push({ el, p: [d * sa * Math.cos(f), -d * ca, d * sa * Math.sin(f)] }); });
+        }
+        if (m.n === 4) [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].forEach(v => out.push({ el, p: v.map(c => c * d / Math.sqrt(3)) }));
+        return out;
+    }
+    const vdw = sym => { const e = BY[sym], r = e && V(e, 'vdw_radius'); if (!r) throw new Error(`no van der Waals radius for ${sym}`); return r; };
+    function moleculeFacts(key) {
+        need();
+        const m = MOLS[key], atoms = moleculeAtoms(key);
+        const count = {};
+        atoms.forEach(a => { count[a.el] = (count[a.el] || 0) + 1; });
+        const order = key.match(/[A-Z][a-z]?/g);           // as the formula is written: H₂O, CO₂, NH₃
+        const mass = order.map(s => count[s] * V(BY[s], 'atomic_mass')), M = mass.reduce((a, b) => a + b, 0);
+        const d = (i, j) => Math.hypot(...[0, 1, 2].map(k => atoms[i].p[k] - atoms[j].p[k]));
+        const angleAt = (c, i, j) => { const u = [0, 1, 2].map(k => atoms[i].p[k] - atoms[c].p[k]), v = [0, 1, 2].map(k => atoms[j].p[k] - atoms[c].p[k]); return Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(...u) * Math.hypot(...v))))) * 180 / Math.PI; };
+        const formula = order.map(s => s + (count[s] > 1 ? subs(count[s]) : '')).join('');
+        const small = Math.min(...mass);
+        return {
+            key, name: m.name, formula, shape: m.shape, atoms: atoms.length, count, M: Math.round(M * 1000) / 1000,
+            atom_ratio: order.map(s => `${count[s]} ${s}`).join(' : '),
+            mass_ratio: order.map((s, i) => `${s} ${num(mass[i], 3)}`).join(' : '), mass_ratio_simple: order.map((s, i) => num(mass[i] / small, 2)).join(' : '),
+            bond_pm: atoms.length > 1 ? Math.round((m.bonds ? m.bonds[0][2] : m.arm[1]) * 100) / 100 : null,
+            bond_angle: m.n ? Math.round(angleAt(0, 1, 2) * 100) / 100 : null,
+            radii_pm: Object.fromEntries(order.map(s => [s, vdw(s)])), elements: order
+        };
+    }
+    // the screen picture of a set of atoms: rotate (turn about the vertical axis, then a tilt), project, far ones first
+    function placeAtoms(atoms, k, cx, cy, turn = 0, tilt = 0) {
+        const a = turn * Math.PI / 180, b = tilt * Math.PI / 180;
+        return atoms.map((at, i) => {
+            const [x, y, z] = at.p, x1 = x * Math.cos(a) + z * Math.sin(a), z1 = -x * Math.sin(a) + z * Math.cos(a);
+            const y2 = y * Math.cos(b) - z1 * Math.sin(b), z2 = y * Math.sin(b) * -1 + z1 * Math.cos(b);
+            return { el: at.el, x: cx + x1 * k, y: cy - y2 * k, z: z2 + (i === 0 ? 1e-6 : 0), r: vdw(at.el) * k };
+        }).sort((u, v) => u.z - v.z);
+    }
+    function ballGrads(id, els) {
+        const P = F.paint;
+        return [...new Set(els)].map(s => P.ballDef(`${id}-el-${s}`, V(BY[s], 'cpk_colour') || '#909090')).join('');
+    }
+    /* Overlapping spheres: what shows of each is the part on its own side of the plane where the two spheres' surfaces
+       meet (the radical plane, at x = (d² + rA² − rB²) / 2d from A's centre). For centres at about the same depth that
+       plane is seen edge-on, so each ball is clipped to its side of a straight line: exact for flat molecules seen face
+       on. Balls at clearly different depths are simply drawn far ones first. */
+    function drawBalls(id, placed, o = {}) {
+        const P = F.paint, tag = `${id}-c${placed.length ? `${Math.round(placed[0].x)}-${Math.round(placed[0].y)}` : ''}`;
+        let defs = '';
+        const out = placed.map((b, i) => {
+            const col = V(BY[b.el], 'cpk_colour') || '#909090', dark = P.lum(col) < 0.45;
+            let ballSvg = P.ball(`${id}-el-${b.el}`, b.x, b.y, b.r, { stroke: 'rgba(0,0,0,.22)', sw: 0.8 });
+            let lx = 0, ly = 0;                            // the symbol moves into the part of the ball that shows
+            placed.forEach((q, j) => {
+                if (j === i) return;
+                const dx = q.x - b.x, dy = q.y - b.y, d = Math.hypot(dx, dy);
+                if (!(d > 0.5) || d >= b.r + q.r || Math.abs((b.z - q.z) * (b.r / (vdw(b.el) || 1))) > 0.35 * Math.min(b.r, q.r)) return;
+                const ux = dx / d, uy = dy / d, x = (d * d + b.r * b.r - q.r * q.r) / (2 * d), Lx = b.x + ux * x, Ly = b.y + uy * x, B = 4 * (b.r + q.r);
+                const cut = Math.max(0, 1 - x / b.r);
+                lx -= ux * cut; ly -= uy * cut;
+                const pts = [[Lx - uy * B, Ly + ux * B], [Lx - uy * B - ux * B, Ly + ux * B - uy * B], [Lx + uy * B - ux * B, Ly - ux * B - uy * B], [Lx + uy * B, Ly - ux * B]];
+                const cid = `${tag}-${i}-${j}`;
+                defs += `<clipPath id="${cid}"><polygon points="${pts.map(pt => `${num(pt[0], 1)},${num(pt[1], 1)}`).join(' ')}"/></clipPath>`;
+                ballSvg = `<g clip-path="url(#${cid})">${ballSvg}</g>`;
+            });
+            const ll = Math.hypot(lx, ly), sx = b.x + (ll > 0.01 ? lx / ll * Math.min(0.45, ll) * b.r : 0), sy = b.y + (ll > 0.01 ? ly / ll * Math.min(0.45, ll) * b.r : 0);
+            return ballSvg + (o.symbols === false ? '' : `<text x="${num(sx, 1)}" y="${num(sy + b.r * 0.22, 1)}" font-size="${num(Math.max(11, Math.min(22, b.r * 0.62)), 1)}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" style="fill:${dark ? '#FFFFFF' : '#1B1F2A'}">${esc(b.el)}</text>`);
+        }).join('');
+        return (defs ? `<defs>${defs}</defs>` : '') + out;
+    }
+    const atomName = s => V(BY[s], 'name').toLowerCase();
+    function renderMoleculeRows(p, id, label) {
+        const k = p.scale || 0.2, rows = p.rows, W = p.width || 620;
+        const els = new Set();
+        rows.forEach(r => { (r.atoms || []).forEach(s => els.add(s)); [r.join, ...(r.molecules || [])].filter(Boolean).forEach(f => moleculeAtoms(f).forEach(a => els.add(a.el))); });
+        let s = `<defs>${ballGrads(id, [...els])}</defs>`, y = 14;
+        const caption = (x, yy, lines, size = 16) => lines.map((ln, i) => tx(x, yy + i * 19, ln, { size, anchor: 'middle' })).join('');
+        rows.forEach((r, ri) => {
+            if (r.atoms) {
+                const rs = r.atoms.map(sym => vdw(sym) * k), gap = 28, tot = rs.reduce((a, b) => a + 2 * b, 0) + gap * (rs.length - 1);
+                let x = (W - tot) / 2, h = 2 * Math.max(...rs), cy = y + h / 2;
+                r.atoms.forEach((sym, i) => { x += rs[i]; s += `<g data-figpart="${esc(id)}:atom-${esc(sym)}">${drawBalls(id, [{ el: sym, x, y: cy, r: rs[i], z: 0 }])}</g>`; x += rs[i] + gap; });
+                y += h + 8;
+                if (r.caption !== '') { s += caption(W / 2, y + 14, [r.caption || 'Atoms of different elements']); y += 30; }
+            } else if (r.join) {
+                const f = moleculeFacts(r.join), at = moleculeAtoms(r.join), mol = placeAtoms(at, k, 0, 0, 0, 12);
+                const molW = Math.max(...mol.map(b => b.x + b.r)) - Math.min(...mol.map(b => b.x - b.r)), molH = Math.max(...mol.map(b => b.y + b.r)) - Math.min(...mol.map(b => b.y - b.r));
+                // each atom gets a slot wide enough for its two-line caption
+                const parts = at.map(a => vdw(a.el) * k), half = parts.map(r => Math.max(r, 54)), plus = 22, arrowW = 96;
+                const tot = half.reduce((a, b) => a + 2 * b, 0) + plus * (parts.length - 1) + arrowW + Math.max(molW, 108);
+                const h = Math.max(molH, 2 * Math.max(...parts)), cy = y + h / 2;
+                let x = Math.max(10, (W - tot) / 2);
+                const seen = {};
+                at.forEach((a, i) => {
+                    x += half[i];
+                    s += `<g data-figpart="${esc(id)}:atom-${i}">${drawBalls(id, [{ el: a.el, x, y: cy, r: parts[i], z: 0 }])}</g>`;
+                    s += caption(x, cy + h / 2 + 22, [seen[a.el] ? 'Another atom' : 'An atom of', seen[a.el] ? `of ${atomName(a.el)} (${a.el})` : `${atomName(a.el)} (${a.el})`]);
+                    seen[a.el] = 1;
+                    x += half[i];
+                    if (i < at.length - 1) { s += tx(x + plus / 2, cy + 7, '+', { size: 24, anchor: 'middle' }); x += plus; }
+                });
+                x += Math.max(0, (108 - molW) / 2);
+                s += `<line x1="${num(x + 16, 1)}" y1="${num(cy, 1)}" x2="${num(x + arrowW - 16, 1)}" y2="${num(cy, 1)}" style="stroke:${C.ink}" stroke-width="1.6"/><path d="M${num(x + arrowW - 16, 1)},${num(cy, 1)} l-10,-5 v10 z" style="fill:${C.ink}"/>`;
+                x += arrowW;
+                const mcx = x + molW / 2;
+                s += `<g data-figpart="${esc(id)}:molecule">${drawBalls(id, placeAtoms(at, k, mcx, cy, 0, 12))}</g>`;
+                s += caption(mcx, cy + h / 2 + 22, ['A molecule of', `${f.name} (${f.formula})`]);
+                y += h + 62;
+            } else if (r.molecules) {
+                const ms = r.molecules.map(fk => ({ fk, f: moleculeFacts(fk), pl: placeAtoms(moleculeAtoms(fk), k, 0, 0, 0, 12) }));
+                ms.forEach(m => { m.w = Math.max(...m.pl.map(b => b.x + b.r)) - Math.min(...m.pl.map(b => b.x - b.r)); m.h = Math.max(...m.pl.map(b => b.y + b.r)) - Math.min(...m.pl.map(b => b.y - b.r)); m.ox = -Math.min(...m.pl.map(b => b.x - b.r)); m.oy = -Math.min(...m.pl.map(b => b.y - b.r)); });
+                const gap = 90, tot = ms.reduce((a, m) => a + m.w, 0) + gap * (ms.length - 1), h = Math.max(...ms.map(m => m.h));
+                let x = (W - tot) / 2;
+                ms.forEach((m, i) => {
+                    const top = y + (h - m.h) / 2;
+                    s += `<g data-figpart="${esc(id)}:mol-${esc(m.fk)}">${drawBalls(id, m.pl.map(b => Object.assign({}, b, { x: b.x + x + m.ox, y: b.y + top + m.oy })))}</g>`;
+                    const nm = m.f.name.charAt(0).toUpperCase() + m.f.name.slice(1);
+                    s += caption(x + m.w / 2, y + h + 26, (r.captions && r.captions[i]) ? [r.captions[i]] : [`${nm} molecule`, `(${m.f.formula})`], 18);
+                    x += m.w + gap;
+                });
+                y += h + 70;
+            }
+            if (ri < rows.length - 1) y += 10;
+        });
+        s += tx(W - 8, y + 6, 'sizes: van der Waals radii; centres at measured bond lengths', { size: 11.5, anchor: 'end', color: C.pencil });
+        return svgWrap(id, W, y + 14, s, label || 'Atoms and molecules');
+    }
+    const JOIN_END = 3.2;
+    const tiltOf = key => (MOLS[key].n >= 3 ? 28 : 14);          // a 3-D molecule is seen more from above
+    F.register('molecule', {
+        title: 'Atoms and molecules as space-filling balls (real sizes, bond lengths and angles)',
+        use_when: 'Atoms of elements and molecules of elements and compounds (NCERT Chem 11 Figs 1.3, 1.4; Ch 4 bonding): '
+            + 'H₂, O₂, N₂, Cl₂, HCl, H₂O, CO₂, NH₃, CH₄. Ball size = van der Waals radius, colour = CPK, centres at the measured '
+            + 'bond lengths and angles (water bent 104.5°, CO₂ straight). rows draws a book layout (a row of atoms, '
+            + '"atom + atom → molecule", molecules side by side); formula draws one molecule: Play joins its atoms, a slider '
+            + 'turns it to show its 3-D shape; the readout gives the fixed ratio of atoms and of masses.',
+        subjects: ['Chemistry'],
+        params: {
+            formula: { type: 'string', enum: Object.keys(MOLS), desc: 'one molecule, large (the understanding view)' },
+            rows: { type: 'array', desc: 'book layout: rows of {atoms: ["H","O",…], caption} | {join: "H2"} | {molecules: ["H2O","CO2"], captions?}' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'formula: turn about the vertical axis, degrees (a slider)' },
+            angles: { type: 'boolean', desc: 'formula: mark the bond angle and length (default true)' },
+            scale: { type: 'number', min: 0.05, max: 0.6, desc: 'rows: px per pm (default 0.2)' },
+            at: { type: 'number', min: 0, desc: 'formula: time when played, s: the atoms come together' }
+        },
+        parts: 'atom-<symbol> or atom-<i>, molecule, mol-<formula> (rows); atom-<i>, angle, bond (formula)',
+        example: { formula: 'H2O' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (!!p.formula === !!p.rows) return ['give formula or rows'];
+            (p.rows || []).forEach((r, i) => {
+                if (!r || typeof r !== 'object') return errs.push(`rows[${i}] must be an object`);
+                (r.atoms || []).forEach(s => { if (!BY[s] || !V(BY[s], 'vdw_radius')) errs.push(`rows[${i}]: no van der Waals radius for "${s}"`); });
+                [r.join, ...(r.molecules || [])].filter(Boolean).forEach(f => { if (!MOLS[f]) errs.push(`rows[${i}]: no molecule "${f}"`); });
+                if (!r.atoms && !r.join && !r.molecules) errs.push(`rows[${i}] needs atoms, join or molecules`);
+            });
+            return errs;
+        },
+        controls: p => (p.formula && MOLS[p.formula].n >= 2 && p.turn != null ? [{ param: 'turn', label: 'turn it', min: 0, max: 360, step: 2, unit: '°' }] : []),
+        animate: { param: 'at', end: p => (p.formula ? JOIN_END : 0), label: 't' },
+        compute(p) {
+            if (p.rows) return { rows: p.rows.map(r => r.atoms ? { atoms: r.atoms, radii_pm: r.atoms.map(vdw) } : r.join ? moleculeFacts(r.join) : { molecules: r.molecules.map(moleculeFacts) }) };
+            return moleculeFacts(p.formula);
+        },
+        readout(p) {
+            if (!p.formula) return [];
+            const f = moleculeFacts(p.formula), joined = p.at == null || p.at >= JOIN_END - 0.6;
+            const rows = [['molecule', `${f.formula}, ${f.name}: ${f.atoms} atoms (${f.atom_ratio})`]];
+            if (!joined) return rows.concat([['now', 'separate atoms coming together']]);
+            rows.push(['by mass', `${f.mass_ratio} = ${f.mass_ratio_simple} (always: a fixed ratio)`, 'good']);
+            rows.push(['bond', `${f.bond_pm} pm between centres; the balls overlap`]);
+            if (f.bond_angle != null) rows.push(['angle', `${num(f.bond_angle, 1)}°: ${f.shape}`]);
+            rows.push(['molar mass', `${num(f.M, 3)} g/mol`]);
+            return rows;
+        },
+        render(p, id, label) {
+            if (p.rows) return renderMoleculeRows(p, id, label);
+            const f = moleculeFacts(p.formula), at = moleculeAtoms(p.formula);
+            const W = 600, H = 420, k = Math.min(0.62, 300 / (2 * Math.max(...at.map(a => Math.hypot(...a.p) + vdw(a.el))))), cx = W / 2, cy = 214;
+            const t = p.at == null ? JOIN_END : clamp(p.at, 0, JOIN_END), u = ease((t - 0.3) / 2.2);
+            // apart at the start (each atom on its own, as in "atom + atom"), then each moves straight to its place
+            const moving = at.map((a, i) => {
+                if (at.length === 2 && MOLS[p.formula].bonds) { const dir = Math.sign(a.p[0]); return { el: a.el, p: [a.p[0] + dir * (1 - u) * 1.3 * vdw(a.el), 0, 0] }; }
+                if (i === 0) return a;
+                const L = Math.hypot(...a.p), extra = (1 - u) * 1.6 * vdw(a.el);
+                return { el: a.el, p: a.p.map(c => c * (L + extra) / L) };
+            });
+            const pl = placeAtoms(moving, k, cx, cy, p.turn || 0, tiltOf(p.formula));
+            let s = `<defs>${ballGrads(id, at.map(a => a.el))}</defs>`;
+            const nm = f.name.charAt(0).toUpperCase() + f.name.slice(1);
+            s += tx(20, 30, `${nm} (${f.formula})`, { size: 22, weight: 700 }) + tx(20, 52, u < 1 ? `${f.atom_ratio.replace(/ : /g, ' + ')}: atoms coming together` : `${f.atom_ratio.replace(/ : /g, ' and ')} atoms, joined in a fixed ratio`, { size: 15, color: C.pencil });
+            s += `<g data-figpart="${esc(id)}:atoms">${drawBalls(id, pl)}</g>`;
+            if (u >= 1 && p.angles !== false && at.length > 1) {
+                // the centres and bonds as a thin skeleton on top, with the measured angle and length
+                const ctr = placeAtoms([at[0]], k, cx, cy, p.turn || 0, tiltOf(p.formula))[0], arms = placeAtoms(at.slice(1), k, cx, cy, p.turn || 0, tiltOf(p.formula));
+                let sk = '';
+                if (MOLS[p.formula].bonds) { const [A, B] = placeAtoms(at, k, cx, cy, p.turn || 0, tiltOf(p.formula)); sk += line(A.x, A.y, B.x, B.y, C.ink, 1.6, '4 3') + circle(A.x, A.y, 3, C.ink) + circle(B.x, B.y, 3, C.ink); }
+                else arms.forEach(b => { sk += line(ctr.x, ctr.y, b.x, b.y, C.ink, 1.6, '4 3') + circle(b.x, b.y, 3, C.ink); });
+                sk += circle(ctr.x, ctr.y, 3, C.ink);
+                s += `<g data-figpart="${esc(id)}:bond" opacity=".9">${sk}</g>`;
+                if (MOLS[p.formula].n && !(p.turn % 180) && MOLS[p.formula].n === 2) {
+                    const [b1, b2] = arms, a1 = Math.atan2(b1.y - ctr.y, b1.x - ctr.x), a2 = Math.atan2(b2.y - ctr.y, b2.x - ctr.x), R = 34;
+                    const big = f.bond_angle > 179;
+                    const arc = big ? `M${num(ctr.x + R * Math.cos(a1), 1)},${num(ctr.y + R * Math.sin(a1), 1)} A${R},${R} 0 0 1 ${num(ctr.x + R * Math.cos(a2), 1)},${num(ctr.y + R * Math.sin(a2), 1)}`
+                        : `M${num(ctr.x + R * Math.cos(a1), 1)},${num(ctr.y + R * Math.sin(a1), 1)} A${R},${R} 0 0 0 ${num(ctr.x + R * Math.cos(a2), 1)},${num(ctr.y + R * Math.sin(a2), 1)}`;
+                    s += `<g data-figpart="${esc(id)}:angle"><path d="${arc}" style="fill:none;stroke:${C.val}" stroke-width="2.4"/>`
+                        + `<text x="${num(ctr.x, 1)}" y="${num(big ? ctr.y - R - 10 : ctr.y + R + 50, 1)}" font-size="20" font-weight="700" text-anchor="middle" style="fill:${C.val};stroke:#fff;stroke-width:4;paint-order:stroke">${num(f.bond_angle, 1)}°</text></g>`;
+                }
+            }
+            const yb = H - 70;
+            if (u >= 1) {
+                s += tx(20, yb, `bond length ${f.bond_pm} pm (centre to centre)${f.bond_angle != null ? `; angle ${num(f.bond_angle, 1)}°, ${f.shape}` : ''}`, { size: 15 });
+                s += tx(20, yb + 22, `by mass ${f.mass_ratio} = ${f.mass_ratio_simple}: every ${f.name} molecule, so every sample`, { size: 15, color: C.green });
+            }
+            s += tx(W - 10, H - 8, 'balls: van der Waals radii (data); centres: measured gas-phase bond lengths and angles', { size: 11.5, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${f.name} molecule`);
+        }
+    });
+
+    /* ================================================================ tool: gas_volumes (NCERT Chem 11 Fig 1.9)
+       Gay-Lussac's law of gaseous volumes explained by Avogadro: every box of one volume holds the same number of
+       molecules (same temperature and pressure), so a balanced equation's coefficients ARE the volume ratio: 2 H₂ + O₂ →
+       2 H₂O is 2 volumes + 1 volume → 2 volumes. Play breaks each molecule into its atoms and builds the products from
+       exactly those atoms (none made, none lost). The Dalton model (gases as single atoms, as Dalton believed) shows why
+       he could not explain it: 2 volumes of H and 1 of O atoms can make only 1 volume of H₂O, but experiment gives 2.
+       The number in each box is real: N = pV/(k_B T) at the chosen volume, 373.15 K (water is a vapour) and 1 atm. */
+    const REACTIONS = {
+        water: { name: 'hydrogen + oxygen → water vapour', reactants: [['H2', 2], ['O2', 1]], products: [['H2O', 2]], dalton: { H2: 'H', O2: 'O' } },
+        hcl: { name: 'hydrogen + chlorine → hydrogen chloride', reactants: [['H2', 1], ['Cl2', 1]], products: [['HCl', 2]], dalton: { H2: 'H', Cl2: 'Cl' } },
+        ammonia: { name: 'nitrogen + hydrogen → ammonia', reactants: [['N2', 1], ['H2', 3]], products: [['NH3', 2]], dalton: { N2: 'N', H2: 'H' } }
+    };
+    const GAS_T = 373.15, ATM = 101325;
+    const gasName = key => (MOLS[key] ? MOLS[key].name : atomName(key)) + (key === 'H2O' ? ' vapour' : '');
+    // one scene: boxes, each molecule's atoms before (in the reactant boxes) and after (in the product box)
+    function gasScene(p) {
+        need();
+        const R = REACTIONS[p.reaction || 'water'], n = p.per_volume || 6, dalton = p.model === 'dalton';
+        const BW = 150, BH = 150;
+        // one scale for the whole figure: the largest molecule must fit a grid cell in every box (see fill below)
+        const keys = R.reactants.map(([q]) => q).concat(R.products.map(([q]) => q));
+        const extMax = Math.max(...keys.map(q => Math.max(...moleculeAtoms(q).map(a => Math.hypot(...a.p) + vdw(a.el)))));
+        const cellOf = (count, w, h) => { const cols = Math.max(1, Math.round(Math.sqrt(count * w / h) + 0.49)), rows = Math.ceil(count / cols); return { cols, rows, cw: (w - 8) / cols, ch: (h - 8) / rows }; };
+        const prodN = n * R.products[0][1], cells = [cellOf(n, BW, BH), cellOf(prodN, BW * R.products[0][1], BH), cellOf(n, BW, BH)];
+        const k = Math.min(0.1, Math.min(...cells.map(c => Math.min(c.cw, c.ch))) / 2 / (extMax + 25));
+        const DX = 26, DY = 20, PLUS = 44, ARROW = 70, top = dalton ? 104 : (p.at != null || p.counts) ? 84 : 30;
+        const rnd = F.paint.rand(29);
+        const boxes = [];
+        let x = 16;
+        R.reactants.forEach(([key, vols]) => {
+            for (let v = 0; v < vols; v++) {
+                boxes.push({ x, y: top + DY, w: BW, h: BH, key: dalton ? R.dalton[key] : key, vols: 1, side: 'in', caption: ['1 volume of', gasName(key)] });
+                x += BW + DX + PLUS;
+            }
+        });
+        x += ARROW - PLUS;
+        // products: Avogadro gives the coefficients as volumes; Dalton's single atoms give what the atoms can make
+        const prodKey = R.products[0][0];
+        const atomsIn = {};
+        R.reactants.forEach(([key, vols]) => moleculeAtoms(key).forEach(a => { atomsIn[a.el] = (atomsIn[a.el] || 0) + vols * n * (dalton ? 1 / moleculeAtoms(key).length : 1); }));
+        const need1 = {};
+        moleculeAtoms(prodKey).forEach(a => { need1[a.el] = (need1[a.el] || 0) + 1; });
+        const nProd = Math.floor(Math.min(...Object.keys(need1).map(el => atomsIn[el] / need1[el])) + 1e-9);
+        const prodVols = nProd / n;
+        boxes.push({ x, y: top + DY, w: BW * Math.max(1, prodVols), h: BH, key: prodKey, vols: prodVols, side: 'out', caption: [`${prodVols === 1 ? '1 volume' : `${num(prodVols, 2)} volumes`} of`, gasName(prodKey)] });
+        const W = x + BW * Math.max(1, prodVols) + DX + 16, H = top + DY + BH + 66;
+        // place molecules in a box: a grid of cells (enough for the count), a random choice of cells, a random shift and
+        // turn inside each cell, so they look scattered but never touch
+        const fill = (b, key, count) => {
+            const at = MOLS[key] ? moleculeAtoms(key) : [{ el: key, p: [0, 0, 0] }];
+            const ext = Math.max(...at.map(a => Math.hypot(...a.p) + vdw(a.el))) * k;
+            const { cols, rows, cw, ch } = cellOf(count, b.w, b.h);
+            const cells = [];
+            for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push([c, r]);
+            for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+            return cells.slice(0, count).map(([c, r]) => {
+                const sx = Math.max(0, cw / 2 - ext - 2), sy = Math.max(0, ch / 2 - ext - 2);
+                return { cx: b.x + 4 + (c + 0.5) * cw + (rnd() - 0.5) * 2 * sx, cy: b.y + 4 + (r + 0.5) * ch + (rnd() - 0.5) * 2 * sy, ext, th: rnd() * 2 * Math.PI, key, at };
+            });
+        };
+        const before = [], after = [];
+        boxes.filter(b => b.side === 'in').forEach(b => fill(b, b.key, n).forEach(m => before.push(m)));
+        fill(boxes[boxes.length - 1], prodKey, nProd).forEach(m => after.push(m));
+        // where each atom is drawn: rotate the molecule's atoms in the page, scaled
+        const atomXY = m => m.at.map(a => ({ el: a.el, x: m.cx + (a.p[0] * Math.cos(m.th) - a.p[1] * Math.sin(m.th)) * k, y: m.cy - (a.p[0] * Math.sin(m.th) + a.p[1] * Math.cos(m.th)) * k, z: a.p[2], r: vdw(a.el) * k }));
+        const src = [];
+        before.forEach((m, mi) => atomXY(m).forEach(a => src.push(Object.assign(a, { mol: mi }))));
+        // each product atom takes the next unused reactant atom of its element, so whole molecules stay together where they can
+        const used = new Set(), moves = [];
+        after.forEach((m, mi) => atomXY(m).forEach(a => {
+            const j = src.findIndex((s, i) => !used.has(i) && s.el === a.el);
+            if (j >= 0) { used.add(j); moves.push({ from: src[j], to: a, mol: mi }); }
+        }));
+        const left = src.filter((s, i) => !used.has(i));
+        const vol_L = (p.volume_mL || 100) / 1000;
+        return { R, n, dalton, k, boxes, before, after, src, moves, left, nProd, prodVols, W, H, top, DX, DY, atomXY,
+            molecules_per_volume: ATM * vol_L / 1000 / (SCI.K.kB * GAS_T) };
+    }
+    function drawGasBox(id, b, DX, DY, inner) {
+        const { x, y, w, h } = b;
+        const gid = `${id}-box`;
+        let s = `<path d="M${x + DX},${y - DY} H${num(x + w + DX, 1)} V${num(y + h - DY, 1)} H${x + DX} Z" style="fill:url(#${gid})"/>`
+            + `<path d="M${x},${y} L${x + DX},${y - DY} M${x},${y + h} L${x + DX},${y + h - DY} V${y - DY}" style="fill:none;stroke:#8A929C" stroke-width="1.1"/>`
+            + `<path d="M${x},${y + h} H${num(x + w, 1)} L${num(x + w + DX, 1)},${num(y + h - DY, 1)} H${x + DX} Z" style="fill:#C9CED5;opacity:.55"/>`;
+        s += inner;
+        s += `<path d="M${num(x + w, 1)},${y} L${num(x + w + DX, 1)},${y - DY} V${num(y + h - DY, 1)} L${num(x + w, 1)},${y + h} Z" style="fill:#AEB5BE;opacity:.55;stroke:#4A525C" stroke-width="1.4"/>`
+            + `<path d="M${x},${y} L${x + DX},${y - DY} H${num(x + w + DX, 1)} L${num(x + w, 1)},${y} Z" style="fill:#E4E7EB;opacity:.6;stroke:#4A525C" stroke-width="1.4"/>`
+            + `<rect x="${x}" y="${y}" width="${num(w, 1)}" height="${h}" style="fill:rgba(255,255,255,.08);stroke:#3A4250" stroke-width="1.8"/>`;
+        return s;
+    }
+    const GAS_SPLIT = 1, GAS_FLY = 2.6, GAS_END = GAS_SPLIT + GAS_FLY + 0.8;
+    F.register('gas_volumes', {
+        title: 'Gay-Lussac and Avogadro: molecules in equal volumes of gas',
+        use_when: 'Law of gaseous volumes and Avogadro\'s law (NCERT Chem 11 Fig 1.9; Ch 5): two volumes of hydrogen + one '
+            + 'of oxygen give two volumes of water vapour because every volume holds the same number of molecules. Play: the '
+            + 'molecules break into atoms and the atoms rebuild the products (counted). model "dalton" (gases as single '
+            + 'atoms) shows why Dalton could not explain it. Also H₂ + Cl₂ → 2 HCl and N₂ + 3 H₂ → 2 NH₃.',
+        subjects: ['Chemistry'],
+        params: {
+            reaction: { type: 'string', enum: Object.keys(REACTIONS), desc: 'default "water"' },
+            model: { type: 'string', enum: ['avogadro', 'dalton'], desc: '"dalton": gases as single atoms (what Dalton believed)' },
+            per_volume: { type: 'number', min: 2, max: 8, desc: 'molecules drawn in each volume (default 6, as the book)' },
+            counts: { type: 'boolean', desc: 'write the number of molecules on each box and a headline' },
+            volume_mL: { type: 'number', min: 1, max: 1000, desc: 'what one volume is, mL (a slider; default 100, as the book\'s 100 mL)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the molecules break up and rebuild' }
+        },
+        parts: 'box-<i> (left to right), molecules, atoms',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (p.per_volume != null && !Number.isInteger(p.per_volume)) return ['per_volume must be a whole number'];
+            return [];
+        },
+        controls: p => (p.volume_mL != null ? [{ param: 'volume_mL', label: 'one volume', min: 10, max: 1000, step: 10, unit: 'mL' }] : []),
+        animate: { param: 'at', end: () => GAS_END, label: 't' },
+        compute(p) {
+            const sc = gasScene(p), count = list => { const c = {}; list.forEach(a => { c[a.el] = (c[a.el] || 0) + 1; }); return c; };
+            const vols = sc.R.reactants.map(([, v]) => v).concat([sc.prodVols]);
+            return {
+                reaction: sc.R.name, model: sc.dalton ? 'dalton' : 'avogadro', volumes: vols, volume_ratio: vols.map(v => num(v, 2)).join(' : '),
+                molecules_drawn: sc.boxes.map(b => (b.side === 'in' ? sc.n : sc.nProd)), atoms_before: count(sc.src), atoms_after: count(sc.moves.map(m => m.to)),
+                atoms_left_over: sc.left.length, experiment_volumes: sc.R.products[0][1], explains_experiment: Math.abs(sc.prodVols - sc.R.products[0][1]) < 1e-9 && !sc.left.length,
+                one_volume_mL: p.volume_mL || 100, molecules_per_volume: sc.molecules_per_volume, temperature_K: GAS_T, pressure_Pa: ATM
+            };
+        },
+        readout(p) {
+            const c = this.compute(p), sci = v => { const e = Math.floor(Math.log10(v)); return `${num(v / 10 ** e, 2)} × 10${sup(e)}`; };
+            const rows = [['volumes', `${c.volume_ratio} (experiment: ${c.volumes.slice(0, -1).join(' : ')} : ${c.experiment_volumes})`, c.explains_experiment ? 'good' : 'bad'],
+                ['atoms', Object.keys(c.atoms_before).map(el => `${el} ${c.atoms_before[el]} → ${c.atoms_after[el] || 0}`).join(', ') + (c.atoms_left_over ? ` (${c.atoms_left_over} would have to split)` : ': none made, none lost')]];
+            rows.push(['in each volume', `${c.one_volume_mL} mL holds ${sci(c.molecules_per_volume)} molecules (pV = Nk_BT at 373 K, 1 atm)`]);
+            return rows;
+        },
+        render(p, id, label) {
+            const sc = gasScene(p), t = p.at == null ? null : clamp(p.at, 0, GAS_END), P = F.paint;
+            const els = new Set(sc.src.map(a => a.el));
+            let s = `<defs><linearGradient id="${id}-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA1AB"/><stop offset="0.55" stop-color="#D5D9DE"/><stop offset="1" stop-color="#F4F5F7"/></linearGradient>${ballGrads(id, [...els])}</defs>`;
+            const u = t == null ? 0 : ease((t - GAS_SPLIT) / GAS_FLY), split = t != null && t >= GAS_SPLIT, done = t != null && t >= GAS_SPLIT + GAS_FLY;
+            const inside = {};
+            sc.boxes.forEach((b, i) => { inside[i] = ''; });
+            const boxOf = (x, y) => sc.boxes.findIndex(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+            let flying = '';
+            const last = sc.boxes.length - 1, mol = m => drawBalls(id, placeAtomsFlat(sc.atomXY(m)));
+            // the book shows both sides; played: reactants first, then atoms in flight, then the products
+            if (t == null || !split) sc.before.forEach(m => { inside[boxOf(m.cx, m.cy)] += mol(m); });
+            if (t == null || done) sc.after.forEach(m => { inside[last] += mol(m); });
+            if (split && !done) {
+                // each atom travels from its place in a reactant molecule to its place in a product molecule
+                sc.moves.forEach((mv, i) => {
+                    const lift = 40 + 30 * Math.sin(i * 1.7);
+                    const x = lerp(mv.from.x, mv.to.x, u), y = lerp(mv.from.y, mv.to.y, u) - Math.sin(Math.PI * u) * lift;
+                    flying += drawBalls(id, [{ el: mv.from.el, x, y, r: mv.from.r, z: 0 }], { symbols: false });
+                });
+            }
+            // atoms no product could use (never for these reactions, by the atom count) stay, ringed
+            if (split) sc.left.forEach(a => { flying += drawBalls(id, [Object.assign({}, a, { z: 0 })], { symbols: false }) + circle(a.x, a.y, a.r + 3, 'none', C.plus, 2); });
+            sc.boxes.forEach((b, i) => {
+                s += `<g data-figpart="${esc(id)}:box-${i}">${drawGasBox(id, b, sc.DX, sc.DY, inside[i])}`;
+                s += b.caption.map((ln, j) => tx(b.x + b.w / 2 + sc.DX / 2, b.y + b.h + 26 + j * 19, ln, { size: 17, anchor: 'middle' })).join('');
+                if (p.counts || p.at != null || sc.dalton) {
+                    const nIn = b.side === 'in' ? sc.n : sc.nProd;
+                    s += tx(b.x + b.w / 2 + sc.DX / 2, b.y - sc.DY - 8, `${nIn} ${sc.dalton && b.side === 'in' ? 'atoms' : 'molecules'}`, { size: 14, anchor: 'middle', weight: 700, color: C.ink });
+                }
+                s += '</g>';
+                const nb = sc.boxes[i + 1];
+                if (nb) {
+                    const gx = (b.x + b.w + sc.DX + nb.x) / 2, gy = b.y + b.h / 2;
+                    s += nb.side === 'out' ? `<path d="M${num(gx - 18, 1)},${gy} H${num(gx + 12, 1)}" style="stroke:${C.ink}" stroke-width="2.4"/><path d="M${num(gx + 20, 1)},${gy} l-12,-7 v14 z" style="fill:${C.ink}"/>` : tx(gx, gy + 10, '+', { size: 30, anchor: 'middle' });
+                }
+            });
+            s += `<g data-figpart="${esc(id)}:atoms">${flying}</g>`;
+            if (p.counts || p.at != null || sc.dalton) {
+                const c = this.compute(p);
+                const head = sc.dalton ? 'Dalton: gases made of single atoms' : 'Avogadro: equal volumes hold equal numbers of molecules';
+                const sub = sc.dalton
+                    ? (c.explains_experiment ? '' : `the atoms can make only ${num(sc.prodVols, 2)} volume of ${gasName(sc.R.products[0][0])}; experiment gives ${c.experiment_volumes}. To get ${c.experiment_volumes}, each atom would have to split in two: but atoms are indivisible`)
+                    : `${sc.R.reactants.map(([k, v]) => `${v > 1 ? v + ' ' : ''}${moleculeFacts(k).formula}`).join(' + ')} → ${sc.R.products.map(([k, v]) => `${v > 1 ? v + ' ' : ''}${moleculeFacts(k).formula}`).join(' + ')}: the coefficients are the volumes, ${c.volume_ratio}`;
+                s += tx(16, 26, head, { size: 20, weight: 700, color: sc.dalton && !c.explains_experiment ? C.plus : C.ink });
+                wrap(sub, 110).slice(0, 2).forEach((ln, i) => { s += tx(16, 46 + i * 17, ln, { size: 14.5, color: sc.dalton ? C.plus : C.pencil }); });
+            }
+            return svgWrap(id, sc.W, sc.H, s, label || 'Two volumes of hydrogen react with one volume of oxygen to give two volumes of water vapour');
+        }
+    });
+    // atoms already laid out flat on the page: far ones first (for 3-D molecules), as drawBalls expects
+    const placeAtomsFlat = list => list.slice().sort((a, b) => a.z - b.z);
+
+    /* ================================================================ tool: mole_samples (NCERT Chem 11 Fig 1.11, Option A)
+       One mole of several substances side by side, drawn to ONE scale: the same number of particles, 6.022 × 10²³, in
+       very different masses and volumes. Mass = n × molar mass, the molar mass added up from data/elements.json (the
+       book's atomic masses); volume = mass ÷ density (elements: the data's density; compounds: COMPOUNDS below, CRC
+       Handbook, 25 °C unless noted). A solid is drawn as its own volume (crystal density; a loose powder takes more
+       room), as a heap with a 31° slope (a typical angle of repose); a metal as a cube; a liquid in a 100 mL beaker. */
+    const COMPOUNDS = {
+        H2O: { name: 'water', density: 0.9970, look: 'liquid', colour: '#BFE0F7', entity: 'molecules', note: '25 °C' },
+        NaCl: { name: 'sodium chloride', density: 2.165, look: 'crystals', colour: '#F4F4F2', entity: 'formula units (Na⁺Cl⁻)' },
+        C12H22O11: { name: 'sucrose (sugar)', density: 1.587, look: 'crystals', colour: '#FBFAF5', entity: 'molecules' },
+        'CuSO4·5H2O': { name: 'copper sulfate (blue vitriol)', density: 2.286, look: 'crystals', colour: '#2F7FD6', entity: 'formula units' },
+        C6H12O6: { name: 'glucose', density: 1.562, look: 'powder', colour: '#FAF8F0', entity: 'molecules', note: 'α-D-glucose' },
+        C2H5OH: { name: 'ethanol', density: 0.7893, look: 'liquid', colour: '#EAF4FB', entity: 'molecules', note: '20 °C' }
+    };
+    const MOLE_DEFAULT = ['H2O', 'NaCl', 'C12H22O11', 'CuSO4·5H2O', 'Fe', 'S'];
+    // CuSO4·5H2O → CuSO₄·5H₂O: a number at the start of a part counts the part, every other number is a subscript
+    const fmtFormula = f => f.split('·').map(pt => { const m = /^(\d*)(.*)$/.exec(pt); return m[1] + subs(m[2]); }).join('·');
+    function moleSample(key, n) {
+        need();
+        let name, rho, look, colour, entity, M, src;
+        if (COMPOUNDS[key]) {
+            const c = COMPOUNDS[key];
+            const counts = {};
+            key.split('·').forEach(part => Object.entries(countAtoms(part)).forEach(([el, k]) => { counts[el] = (counts[el] || 0) + k; }));
+            M = Object.entries(counts).reduce((a, [el, k]) => { if (!BY[el]) throw new Error(`unknown element ${el}`); return a + k * V(BY[el], 'atomic_mass'); }, 0);
+            ({ name, look, colour, entity } = c); rho = c.density; src = `CRC Handbook${c.note ? ` (${c.note})` : ''}`;
+        } else {
+            const e = BY[key];
+            if (!e) throw new Error(`unknown substance "${key}"`);
+            const st = V(e, 'state');
+            if (st === 'gas' || !V(e, 'density')) throw new Error(`${key} is a gas at room temperature: one mole fills about 24.8 L (see gas_volumes)`);
+            name = V(e, 'name').toLowerCase(); rho = V(e, 'density'); M = V(e, 'atomic_mass'); entity = 'atoms'; src = 'data/elements.json';
+            look = st === 'liquid' ? 'liquid' : V(e, 'metal_type') === 'metal' ? 'metal' : 'powder';
+            colour = V(e, 'cpk_colour') || '#9AA0A8';
+        }
+        const mass = n * M, vol = mass / rho;
+        return { key, formula: COMPOUNDS[key] ? fmtFormula(key) : key, name, molar_mass: Math.round(M * 1000) / 1000, moles: n, mass_g: mass, volume_cm3: vol, density: rho,
+            particles: n * SCI.K.NA, entity, look, colour, source: src };
+    }
+    // size on the page at 1 px per cm: a heap (radius r, height 0.6 r), a cube (side a) or a beaker (fixed, 5 cm across)
+    const heapR = v => Math.cbrt(3 * v / (Math.PI * 0.6));
+    const footprint = s => (s.look === 'liquid' ? 6 : s.look === 'metal' ? 1.5 * Math.cbrt(s.volume_cm3) + 1.5 : 2 * heapR(s.volume_cm3) + 1.6);
+    F.register('mole_samples', {
+        title: 'One mole of various substances, drawn to scale (same number of particles, different mass and volume)',
+        use_when: 'The mole and molar mass (NCERT Chem 11 Fig 1.11, §1.8; Ch 1 problems): one mole of water, salt, sugar, '
+            + 'copper sulfate, iron, sulfur … each 6.022 × 10²³ particles, mass = molar mass (from the data), volume = mass ÷ '
+            + 'density, all drawn to one scale. A slider changes the number of moles; tap the chips to choose substances.',
+        subjects: ['Chemistry'],
+        params: {
+            substances: { type: 'array', desc: `up to 6: compounds ${Object.keys(COMPOUNDS).join(', ')} or any solid or liquid element symbol (default ${MOLE_DEFAULT.join(', ')})` },
+            moles: { type: 'number', min: 0.1, max: 3, desc: 'amount of each, mol (a slider; default 1)' },
+            chips: { type: 'boolean', desc: 'show the substance chips to tap (the understanding view)' },
+            values: { type: 'boolean', desc: 'false hides the masses and volumes' }
+        },
+        parts: 'sample-<key> for each sample, scale',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            const list = p.substances || MOLE_DEFAULT;
+            if (!list.length || list.length > 6) return ['substances: 1 to 6'];
+            if (new Set(list).size !== list.length) return ['substances: each once'];
+            list.forEach(k => { try { moleSample(k, 1); } catch (e) { errs.push(e.message); } });
+            return errs;
+        },
+        controls: p => (p.moles != null ? [{ param: 'moles', label: 'amount', min: 0.1, max: 3, step: 0.1, unit: 'mol' }] : []),
+        act(p, action) {
+            const m = /^sub:(.+)$/.exec(action || '');
+            if (!m || !p.chips) return null;
+            const list = (p.substances || MOLE_DEFAULT).slice(), i = list.indexOf(m[1]);
+            if (i >= 0) { if (list.length > 1) list.splice(i, 1); else return null; } else if (list.length < 6) list.push(m[1]); else return null;
+            return Object.assign({}, p, { substances: list });
+        },
+        compute(p) {
+            const n = p.moles || 1, list = (p.substances || MOLE_DEFAULT).map(k => moleSample(k, n));
+            return { moles: n, avogadro: SCI.K.NA, samples: list.map(s => Object.assign({}, s, { mass_g: Math.round(s.mass_g * 1000) / 1000, volume_cm3: Math.round(s.volume_cm3 * 100) / 100 })) };
+        },
+        readout(p) {
+            const c = this.compute(p), sci = v => { const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(3)} × 10${sup(e)}`; };
+            return [['each', `${num(c.moles, 1)} mol = ${sci(c.moles * c.avogadro)} particles`]].concat(c.samples.map(s => [s.formula, `${num(s.mass_g, 2)} g, ${num(s.volume_cm3, 1)} cm³`]));
+        },
+        render(p, id, label) {
+            const n = p.moles || 1, list = (p.substances || MOLE_DEFAULT).map(k => moleSample(k, n)), P = F.paint;
+            const cols = 3, cw = 220, chH = p.chips ? 56 : 0, top = (p.moles != null || p.chips ? 62 : 14) + chH, rows = Math.ceil(list.length / cols), chh = 222;
+            const W = cols * cw + 20, H = top + rows * chh + 34;
+            const k = Math.min(14, 172 / Math.max(...list.map(footprint)));            // px per cm, the same for every sample
+            let s = `<defs>${P.glassDefs(id)}</defs>`;
+            const sci = v => { const e = Math.floor(Math.log10(v)); return `${num(v / 10 ** e, 3)} × 10${sup(e)}`; };
+            list.forEach((smp, i) => {
+                const cx = 10 + (i % cols) * cw + cw / 2, base = top + Math.floor(i / cols) * chh + 128;
+                const gid = `${id}-s${i}`;
+                let g = '';
+                if (smp.look === 'liquid') {
+                    // a 100 mL beaker drawn to scale: 5 cm across inside, 7 cm tall
+                    const bw = 5 * k, bh = 7 * k, bx = cx - bw / 2, by = base - bh, bk = P.beaker(gid, bx, by, bw, bh, { marks: 4 });
+                    const level = smp.volume_cm3 / (Math.PI * 2.5 * 2.5) * k;
+                    g += `<defs>${P.glassDefs(gid)}</defs>${bk.back}${P.beakerLiquid(bk, bx, bw, bh, Math.min(level, bh - 2), ...(COMPOUNDS[smp.key] ? [P.mix(smp.colour, '#4C93D6', 0.55) + 'D8', P.mix(smp.colour, '#9CC8EE', 0.4)] : [P.mix(smp.colour, '#6E7480', 0.45), P.mix(smp.colour, '#FFFFFF', 0.3)]))}${bk.front}`;
+                    if (level > bh) g += tx(cx, by - 8, 'more than the beaker holds', { size: 12, anchor: 'middle', color: C.plus });
+                } else if (smp.look === 'metal') {
+                    const a = Math.cbrt(smp.volume_cm3) * k, d = a * 0.45, x0 = cx - (a + d) / 2, y0 = base - 6;
+                    const col = smp.colour;
+                    g += `<ellipse cx="${num(cx, 1)}" cy="${num(base - 2, 1)}" rx="${num(Math.max(a, 20) * 0.9 + 12, 1)}" ry="7" style="fill:url(#${id}-gl);stroke:${P.EDGE}" stroke-width="1"/>`;
+                    g += `<path d="M${num(x0, 1)},${num(y0, 1)} h${num(a, 1)} v${num(-a, 1)} h${num(-a, 1)} Z" style="fill:${P.mix(col, '#9AA0A8', 0.35)};stroke:${P.mix(col, '#000000', 0.5)}" stroke-width="1"/>`
+                        + `<path d="M${num(x0, 1)},${num(y0 - a, 1)} l${num(d, 1)},${num(-d * 0.6, 1)} h${num(a, 1)} l${num(-d, 1)},${num(d * 0.6, 1)} Z" style="fill:${P.mix(col, '#FFFFFF', 0.35)};stroke:${P.mix(col, '#000000', 0.5)}" stroke-width="1"/>`
+                        + `<path d="M${num(x0 + a, 1)},${num(y0, 1)} l${num(d, 1)},${num(-d * 0.6, 1)} v${num(-a, 1)} l${num(-d, 1)},${num(d * 0.6, 1)} Z" style="fill:${P.mix(col, '#000000', 0.3)};stroke:${P.mix(col, '#000000', 0.5)}" stroke-width="1"/>`;
+                } else {
+                    // a heap on a watch glass, its volume the sample's: r³ = 3V / (0.6 π)
+                    const r = heapR(smp.volume_cm3) * k, h = 0.6 * r, ry = Math.max(4, r * 0.22), col = smp.colour, rnd = P.rand(17 + i);
+                    g += `<defs><radialGradient id="${gid}-h" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="${P.mix(col, '#FFFFFF', 0.55)}"/><stop offset="0.6" stop-color="${col}"/><stop offset="1" stop-color="${P.mix(col, '#000000', P.lum(col) > 0.85 ? 0.22 : 0.35)}"/></radialGradient></defs>`;
+                    g += `<ellipse cx="${num(cx, 1)}" cy="${num(base, 1)}" rx="${num(r + 0.8 * k + 6, 1)}" ry="${num(ry + 4, 1)}" style="fill:url(#${id}-gl);stroke:${P.EDGE}" stroke-width="1.1"/>`;
+                    g += `<path d="M${num(cx - r, 1)},${num(base - 2, 1)} C${num(cx - r * 0.55, 1)},${num(base - h * 0.75, 1)} ${num(cx - r * 0.18, 1)},${num(base - h, 1)} ${num(cx, 1)},${num(base - h, 1)} C${num(cx + r * 0.18, 1)},${num(base - h, 1)} ${num(cx + r * 0.55, 1)},${num(base - h * 0.75, 1)} ${num(cx + r, 1)},${num(base - 2, 1)} A${num(r, 1)},${num(ry, 1)} 0 0 1 ${num(cx - r, 1)},${num(base - 2, 1)} Z" style="fill:url(#${gid}-h);stroke:${P.mix(col, '#000000', 0.3)}" stroke-width=".8"/>`;
+                    // grains or crystals on the surface
+                    const nG = Math.round(40 * r / 60) + 8;
+                    for (let j = 0; j < nG; j++) {
+                        const u = rnd() * 2 - 1, v = rnd(), x = cx + u * r * 0.9 * (1 - v * 0.6), y = base - 4 - v * h * 0.9 * (1 - Math.abs(u) * 0.5);
+                        const z = smp.look === 'crystals' ? 1.6 + rnd() * 2.2 : 1 + rnd();
+                        g += smp.look === 'crystals' ? `<path d="M${num(x, 1)},${num(y - z, 1)} l${num(z, 1)},${num(z, 1)} l${num(-z, 1)},${num(z, 1)} l${num(-z, 1)},${num(-z, 1)} Z" style="fill:${P.mix(col, rnd() > 0.5 ? '#FFFFFF' : '#000000', 0.25)};opacity:.8"/>`
+                            : `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(z, 1)}" style="fill:${P.mix(col, rnd() > 0.5 ? '#FFFFFF' : '#000000', 0.2)};opacity:.7"/>`;
+                    }
+                }
+                const ty = base + 38;
+                g += tx(cx, ty, smp.name.charAt(0).toUpperCase() + smp.name.slice(1), { size: 15.5, anchor: 'middle', weight: 700 }) + tx(cx, ty + 18, smp.formula, { size: 15, anchor: 'middle' });
+                if (p.values !== false) g += tx(cx, ty + 36, `${num(smp.mass_g, 2)} g · ${num(smp.volume_cm3, 1)} cm³`, { size: 13.5, anchor: 'middle', color: C.ink })
+                    + tx(cx, ty + 52, `${sci(smp.particles)} ${smp.entity.replace(/ \(.*\)$/, '')}`, { size: 12.5, anchor: 'middle', color: C.pencil });
+                s += `<g data-figpart="${esc(id)}:sample-${esc(smp.key)}">${g}</g>`;
+            });
+            // the scale: every sample is drawn at k px per cm
+            const sy = H - 14;
+            s += `<g data-figpart="${esc(id)}:scale">${line(W - 30 - 2 * k, sy, W - 30, sy, C.ink, 2)}${line(W - 30 - 2 * k, sy - 5, W - 30 - 2 * k, sy + 5, C.ink, 1.4)}${line(W - 30, sy - 5, W - 30, sy + 5, C.ink, 1.4)}`
+                + tx(W - 36 - 2 * k, sy + 4, 'all to one scale: 2 cm', { size: 12.5, anchor: 'end', color: C.pencil }) + '</g>';
+            if (p.moles != null || p.chips) {
+                s += tx(16, 28, `${num(n, 1)} mol of each: the same number of particles, ${sci(n * SCI.K.NA)}`, { size: 19, weight: 700 })
+                    + tx(16, 49, 'mass = moles × molar mass; volume = mass ÷ density', { size: 14, color: C.pencil });
+            }
+            if (p.chips) {
+                const pool = Object.keys(COMPOUNDS).concat(['Fe', 'Cu', 'Al', 'S', 'C', 'Hg', 'Au', 'Pb']), chosen = new Set(list.map(x => x.key));
+                let x = 16, y = 62;
+                pool.forEach(key => {
+                    const lbl = COMPOUNDS[key] ? fmtFormula(key) : key, w = lbl.length * 8 + 22, on = chosen.has(key);
+                    if (x + w > W - 10) { x = 16; y += 28; }
+                    s += `<g data-act="sub:${esc(key)}" tabindex="0" role="button" aria-label="${esc(lbl)}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="22" rx="11" style="fill:${on ? C.ink : 'var(--paper, #fff)'};stroke:${C.ink}" stroke-width="1"/>`
+                        + tx(x + w / 2, y + 16, lbl, { size: 13, anchor: 'middle', color: on ? 'var(--paper, #fff)' : C.ink }) + '</g>';
+                    x += w + 6;
+                });
+            }
+            return svgWrap(id, W, H, s, label || 'One mole of various substances');
+        }
+    });
+
+    /* ================================================================ tool: crystal (NCERT Chem 11 Fig 1.10; Ch 4; Class 12 Solid State)
+       The rock-salt packing of an ionic solid in 3-D, from the same data as electron_transfer: the ions' sizes are their
+       ionic radii (Na⁺ 102 pm, the 6-coordinate value; Cl⁻ 181 pm), next-door ions of opposite charge touch, so the
+       centres are r₊ + r₋ apart and the cube's edge (lattice constant) is 2(r₊ + r₋). Colours follow the chemistry
+       pack (cation red, anion blue). To understand it: turn it (a slider), spread the ions apart to see inside, and
+       light one ion with its nearest neighbours: six of the other kind, counted from the positions, not stated. The
+       density follows from it too: 4 formula units per cube of edge a. */
+    const CRYSTALS = { NaCl: { metal: 'Na', nonmetal: 'Cl', cation_r: 'alt' } };
+    function crystalFacts(p) {
+        need();
+        const key = p.compound || 'NaCl', cr = CRYSTALS[key], cd = (DATA.compounds || {})[key] || {};
+        const rc = BY[cr.metal].ionic_radii['1'], ra = BY[cr.nonmetal].ionic_radii['-1'];
+        const rp = cr.cation_r === 'alt' && rc.alt ? rc.alt.value : rc.value, rm = ra.value, d = rp + rm, a = 2 * d;
+        const M = V(BY[cr.metal], 'atomic_mass') + V(BY[cr.nonmetal], 'atomic_mass');
+        const density = 4 * M / (SCI.K.NA * Math.pow(a * 1e-10, 3));          // g/cm³ (a in pm → cm)
+        const n = p.size || (p.highlight ? 3 : 4);
+        const ions = [];
+        // ions alternate along every row: odd cubes put the cation (or, with centre "anion", the anion) at the centre;
+        // even cubes start from an anion at the corner
+        const c = (n - 1) / 2;
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+            const even = n % 2 ? Math.abs(i + j + k - 3 * c) % 2 === 0 : (i + j + k) % 2 === 1;
+            ions.push({ i, j, k, cation: n % 2 && p.centre === 'anion' ? !even : even });
+        }
+        const centre = n % 2 ? ions.find(o => o.i === (n - 1) / 2 && o.j === (n - 1) / 2 && o.k === (n - 1) / 2) : null;
+        const neighbours = centre ? ions.filter(o => o !== centre && Math.abs(Math.hypot(o.i - centre.i, o.j - centre.j, o.k - centre.k) - 1) < 1e-9) : [];
+        return { compound: key, cation: `${cr.metal}⁺`, anion: `${cr.nonmetal}⁻`, r_cation_pm: rp, r_anion_pm: rm, distance_pm: d, lattice_pm: a, structure: cd.structure ? cd.structure.value : 'rock salt',
+            coordination_data: cd.coordination ? cd.coordination.value : 6, density_g_cm3: density, molar_mass: M, size: n, ions, centre, neighbours,
+            neighbour_count: neighbours.length, neighbours_opposite: neighbours.every(o => o.cation !== (centre || {}).cation),
+            cations: ions.filter(o => o.cation).length, anions: ions.filter(o => !o.cation).length };
+    }
+    F.register('crystal', {
+        title: 'Ionic crystal (rock salt, NaCl) in 3-D: packing, nearest neighbours, turn and spread',
+        use_when: 'Packing of Na⁺ and Cl⁻ ions in sodium chloride (NCERT Chem 11 Fig 1.10, formula mass §1.7.4; Ch 4; Class 12 '
+            + 'Solid State): sizes from ionic radii, ions touching at r₊ + r₋, each ion with six nearest neighbours of the '
+            + 'other kind. Sliders turn the cube and spread the ions; highlight lights one ion and its six neighbours.',
+        subjects: ['Chemistry'],
+        params: {
+            compound: { type: 'string', enum: Object.keys(CRYSTALS), desc: 'default "NaCl"' },
+            size: { type: 'number', min: 2, max: 6, desc: 'ions along each edge (default 4; 3 with highlight)' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'turn about the vertical axis, degrees (a slider)' },
+            spread: { type: 'number', min: 1, max: 2.5, desc: 'centres drawn this many times farther apart, to see inside (a slider)' },
+            highlight: { type: 'boolean', desc: 'light the centre ion and its nearest neighbours (odd sizes); tap to switch Na⁺ / Cl⁻' },
+            centre: { type: 'string', enum: ['cation', 'anion'], desc: 'which ion sits at the centre (highlight)' },
+            values: { type: 'boolean', desc: 'false hides the numbers' }
+        },
+        parts: 'cations, anions, centre, neighbours',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (p.size != null && !Number.isInteger(p.size)) errs.push('size must be a whole number');
+            if (p.highlight && (p.size || 3) % 2 === 0) errs.push('highlight needs an odd size, so one ion sits at the centre');
+            return errs;
+        },
+        controls: p => [p.turn != null ? { param: 'turn', label: 'turn it', min: 0, max: 360, step: 2, unit: '°' } : null, p.spread != null ? { param: 'spread', label: 'spread apart', min: 1, max: 2.5, step: 0.05, unit: '×' } : null].filter(Boolean),
+        act(p, action) { return action === 'swap' && p.highlight ? Object.assign({}, p, { centre: p.centre === 'anion' ? 'cation' : 'anion' }) : null; },
+        compute(p) { const f = crystalFacts(p); ['ions', 'centre', 'neighbours'].forEach(k => delete f[k]); return f; },
+        readout(p) {
+            const f = crystalFacts(p), c = f.centre;
+            const rows = [['touching', `${f.cation} ${f.r_cation_pm} pm + ${f.anion} ${f.r_anion_pm} pm = ${f.distance_pm} pm between centres`],
+                ['cube edge', `a = 2 × ${f.distance_pm} = ${f.lattice_pm} pm (measured 564 pm)`],
+                ['density', `4 × ${num(f.molar_mass, 2)} g ÷ (N_A × a³) = ${num(f.density_g_cm3, 3)} g/cm³ (measured 2.165)`]];
+            if (c) rows.unshift(['neighbours', `this ${c.cation ? f.cation : f.anion} touches ${f.neighbour_count} ${c.cation ? f.anion : f.cation}${f.neighbours_opposite ? '' : ' (mixed!)'}: above, below, left, right, front, back`, 'good']);
+            return rows;
+        },
+        render(p, id, label) {
+            const f = crystalFacts(p), n = f.size, P = F.paint, sp = p.spread || 1;
+            const W = 560, H = p.highlight || p.turn != null || p.spread != null ? 560 : 480, top = H === 560 ? 80 : 20;
+            const ext = (n - 1) * f.distance_pm * sp + 2 * f.r_anion_pm, k = Math.min(1.1, 300 / (ext * 1.25));
+            const yaw = (p.turn != null ? p.turn : 35) * Math.PI / 180, tilt = 22 * Math.PI / 180, cx = W / 2, cy = top + (H - top - 60) / 2;
+            const c0 = (n - 1) / 2;
+            const placed = f.ions.map(o => {
+                const x = (o.i - c0) * f.distance_pm * sp, y = (o.k - c0) * f.distance_pm * sp, z = (o.j - c0) * f.distance_pm * sp;
+                const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+                const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt);
+                return { o, x: cx + x1 * k, y: cy - y2 * k, z: -z2, r: (o.cation ? f.r_cation_pm : f.r_anion_pm) * k };
+            }).sort((a, b) => a.z - b.z);
+            const lit = new Set(p.highlight && f.centre ? [f.centre, ...f.neighbours] : []);
+            let s = `<defs>${P.ballDef(`${id}-cat`, '#D9604C')}${P.ballDef(`${id}-an`, '#4C8FD6')}</defs>`;
+            placed.forEach(b => {
+                const faded = lit.size && !lit.has(b.o), ball = P.ball(b.o.cation ? `${id}-cat` : `${id}-an`, b.x, b.y, b.r, { stroke: 'rgba(0,0,0,.18)', sw: 0.6, extra: faded ? ' opacity="0.13"' : '' });
+                const part = b.o === f.centre && lit.size ? 'centre' : lit.has(b.o) ? 'neighbours' : b.o.cation ? 'cations' : 'anions';
+                s += `<g data-figpart="${esc(id)}:${part}">${ball}</g>`;
+            });
+            if (lit.size) {
+                const ctr = placed.find(b => b.o === f.centre);
+                placed.filter(b => f.neighbours.includes(b.o)).forEach(b => { s += line(ctr.x, ctr.y, b.x, b.y, C.green, 2, '5 4'); });
+                s += `<g data-act="swap" tabindex="0" role="button" aria-label="swap the centre ion" style="cursor:pointer"><rect x="${W - 190}" y="${top - 20}" width="174" height="28" rx="14" style="fill:var(--paper, #fff);stroke:${C.ink}" stroke-width="1.2"/>`
+                    + tx(W - 103, top - 1, `centre: ${f.centre.cation ? f.cation : f.anion} (tap to swap)`, { size: 13.5, anchor: 'middle' }) + '</g>';
+            }
+            if (H === 560) {
+                const c = f.centre;
+                s += tx(16, 28, c && lit.size ? `each ${c.cation ? f.cation : f.anion} touches ${f.neighbour_count} ${c.cation ? f.anion : f.cation}, and each ${c.cation ? f.anion : f.cation} ${f.neighbour_count} ${c.cation ? f.cation : f.anion}` : `${f.compound}: ${f.cation} and ${f.anion} packed in a cube`, { size: 19, weight: 700 })
+                    + tx(16, 50, 'no NaCl molecules: each ion is held by all its neighbours (hence formula mass)', { size: 13.5, color: C.pencil });
+            }
+            // a key: the two ions at their true sizes
+            const ky = H - 32;
+            s += P.ball(`${id}-cat`, 30, ky, f.r_cation_pm * k * 0.5) + tx(30 + f.r_cation_pm * k * 0.5 + 6, ky + 5, `${f.cation} (${f.r_cation_pm} pm)`, { size: 14 })
+                + P.ball(`${id}-an`, 170, ky, f.r_anion_pm * k * 0.5) + tx(170 + f.r_anion_pm * k * 0.5 + 6, ky + 5, `${f.anion} (${f.r_anion_pm} pm)`, { size: 14 });
+            if (p.values !== false) s += tx(W - 12, ky + 5, `centres ${f.distance_pm} pm apart${sp > 1.001 ? ` (drawn ${num(sp, 2)}× apart)` : ''}`, { size: 13, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || 'Packing of Na⁺ and Cl⁻ ions in sodium chloride');
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -1491,7 +3946,12 @@
         facts, fill, balanced, countAtoms, planTransfer, transferScene, planShare, shareScene,
         setData, element: s => BY[s] || null, data: () => DATA, parseSpecies, speciesName, configText,
         slaterZeff: (s, q, key) => { const a = makeAtom(s, { charge: q || 0 }); return slaterZeff(a.Z, occupancy(a), key); },
-        atomFacts, ieFacts, pairFacts, sup, subs, fmtInt
+        atomFacts, ieFacts, pairFacts, sup, subs, fmtInt,
+        particles: { facts: particleFacts, positions: particlePositions, substance: substanceOf, WATER },
+        molecule: { atoms: moleculeAtoms, facts: moleculeFacts, place: placeAtoms, balls: drawBalls, grads: ballGrads, vdw, MOLS },
+        gas: { scene: gasScene, REACTIONS },
+        mole: { sample: moleSample, heapR, COMPOUNDS, DEFAULT: MOLE_DEFAULT },
+        crystal: { facts: crystalFacts }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

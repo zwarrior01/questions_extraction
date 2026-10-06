@@ -690,7 +690,8 @@ REPAIR_ROUNDS = 2
 
 
 def run_topic(cfg: dict, primary: str, fallback: str, force_fallback: bool = False) -> dict:
-    """Primary model in real time; on failure or structural problems, fallback model through the Batch API."""
+    """Primary model in real time; on failure or structural problems, the fallback model in real time (or through the
+    Batch API when the fallback mode setting is "batch")."""
     steps, used = [], None
     if not force_fallback:
         try:
@@ -702,8 +703,10 @@ def run_topic(cfg: dict, primary: str, fallback: str, force_fallback: bool = Fal
             steps.append({"step": "primary failed → fallback", "error": f"{type(e).__name__}: {e}"})
             print(f"   [{cfg['topic']['number']}] primary failed: {e}", flush=True)
     if used is None:
-        note, problems = attempt(fallback, "batch", cfg, steps)
-        used = (fallback, "batch", problems)
+        from backend.services.model_registry import get_fallback_mode
+        mode = get_fallback_mode()
+        note, problems = attempt(fallback, mode, cfg, steps)
+        used = (fallback, mode, problems)
     total = {k: round(sum(s.get(k) or 0 for s in steps), 6) for k in ("input_tokens", "output_tokens", "usd", "seconds")}
     return {"topic": cfg["topic"]["number"], "model": used[0], "mode": used[1], "remaining_problems": used[2],
             "total": total, "steps": steps}

@@ -8625,6 +8625,7 @@ let embeddingStudioInitialized = false;
 function initEmbeddingStudio() {
     if (embeddingStudioInitialized) return;
     embeddingStudioInitialized = true;
+    initTerraPanel();
 
     const boardSel = document.getElementById('emb-board-sel');
     const classSel = document.getElementById('emb-class-sel');
@@ -9289,3 +9290,241 @@ function initEmbeddingStudio() {
 
 
 
+
+// ================================================
+// TERRA TEXTBOOK PATH (Embeddings tab): run a chapter, or create chapters from PDF links and run them.
+// Backend: backend/services/terra_textbook.py, routes /api/embedding/textbook/terra/*
+// ================================================
+function initTerraPanel() {
+    const $ = (id) => document.getElementById(id);
+    const boardSel = $('emb-board-sel'), classSel = $('emb-class-sel'), subjectSel = $('emb-subject-sel'), chapterSel = $('emb-chapter-sel');
+    if (!$('terra-card') || !chapterSel) return;
+    const runBtn = $('terra-run-btn'), detectBtn = $('terra-detect-btn'), createBtn = $('terra-create-btn');
+    const urlsBox = $('terra-urls'), tableBody = document.querySelector('#terra-detect-table tbody');
+    const DAILY_FREE = 2500000;   // GPT Terra free tokens per day
+    const fmt = (n) => Number(n || 0).toLocaleString('en-IN');
+    let detected = [];
+    let polling = null;
+
+    // ---- mode switch
+    document.querySelectorAll('.terra-mode').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('.terra-mode').forEach((x) => {
+            const on = x === b;
+            x.classList.toggle('active', on);
+            x.setAttribute('aria-selected', String(on));
+        });
+        $('terra-existing-panel').hidden = b.dataset.mode !== 'existing';
+        $('terra-new-panel').hidden = b.dataset.mode !== 'new';
+    }));
+
+    // ---- A. selected chapter
+    async function refreshChapterStatus() {
+        const id = chapterSel.value;
+        ['run', 'chunks', 'noemb', 'review', 'figs'].forEach((k) => { $('terra-stat-' + k).textContent = '–'; });
+        runBtn.disabled = !id || !!polling;
+        if (!id) { $('terra-existing-hint').textContent = 'Select a chapter above.'; return; }
+        $('terra-existing-hint').textContent = 'Checking this chapter...';
+        try {
+            const s = await (await fetch(`${API_BASE_URL}/api/embedding/textbook/terra/chapter/${id}`)).json();
+            $('terra-stat-run').textContent = s.run_id ? s.run_id.replace('terra-', '') : 'never run';
+            $('terra-stat-chunks').textContent = s.run_id ? fmt(s.chunk_count) : '–';
+            $('terra-stat-noemb').textContent = s.run_id ? fmt(s.chunks_without_embedding) : '–';
+            $('terra-stat-review').textContent = s.run_id ? fmt(s.pages_needing_review) : '–';
+            $('terra-stat-figs').textContent = fmt(s.figures);
+            $('terra-existing-hint').textContent = s.run_id
+                ? 'Running again makes a new run and replaces this one.'
+                : 'Not processed by Terra yet: the chapter still uses the old chunks.';
+        } catch (e) {
+            $('terra-existing-hint').textContent = 'Could not read the chapter status: ' + e.message;
+        }
+    }
+    chapterSel.addEventListener('change', refreshChapterStatus);
+
+    runBtn.addEventListener('click', async () => {
+        const id = chapterSel.value;
+        if (!id) return;
+        const name = chapterSel.options[chapterSel.selectedIndex].textContent;
+        // the link in the Textbook PDF URL box above (auto-filled from the chapter, or typed); saved on the chapter
+        const url = ($('emb-textbook-url')?.value || '').trim();
+        const ok = await terraConfirm(`Run the Terra path for "${name}"? Its chunks in textbook_chunks are replaced and the old chunks and embeddings are deleted.`);
+        if (!ok) return;
+        const res = await fetch(`${API_BASE_URL}/api/embedding/textbook/terra/start`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chapter_id: id, textbook_url: url || null }),
+        });
+        const j = await res.json();
+        if (!res.ok) return showTerraError(j.detail || 'Could not start the run.');
+        startPolling(j.job_id, [{ chapter_id: id, name, status: 'queued' }]);
+    });
+
+    // ---- B. new chapters from links
+    const updateDetectBtn = () => { detectBtn.disabled = !subjectSel.value || !urlsBox.value.trim() || !!polling; };
+    urlsBox.addEventListener('input', updateDetectBtn);
+    [boardSel, classSel, subjectSel].forEach((s) => s && s.addEventListener('change', () => {
+        updateDetectBtn();
+        $('terra-detect-wrap').hidden = true;
+        detected = [];
+    }));
+
+    detectBtn.addEventListener('click', async () => {
+        const urls = urlsBox.value.split(/\s+/).map((u) => u.trim()).filter(Boolean);
+        if (!subjectSel.value || !urls.length) return;
+        detectBtn.disabled = true;
+        $('terra-new-hint').textContent = `Reading the first pages of ${urls.length} PDF${urls.length > 1 ? 's' : ''}...`;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/embedding/textbook/terra/detect`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ subject_id: subjectSel.value, urls }),
+            });
+            const j = await res.json();
+            if (!res.ok) throw new Error(j.detail || 'Detection failed');
+            detected = j.chapters;
+            renderDetected();
+            $('terra-new-hint').textContent = 'Check the names and numbers, choose what to do with each, then run.';
+        } catch (e) {
+            showTerraError(e.message);
+            $('terra-new-hint').textContent = 'Detection failed.';
+        } finally {
+            updateDetectBtn();
+        }
+    });
+
+    function renderDetected() {
+        tableBody.innerHTML = detected.map((d, i) => {
+            if (!d.ok) {
+                return `<tr><td colspan="6"><span class="err">${escapeHtml(d.url)}: ${escapeHtml(d.error)}</span></td></tr>`;
+            }
+            const ex = d.existing;
+            const choice = ex
+                ? `<select data-i="${i}" data-f="action" aria-label="What to do">
+                       <option value="">Choose…</option>
+                       <option value="use_existing">Use existing “${escapeHtml(ex.name)}”</option>
+                       <option value="skip">Skip this link</option>
+                   </select>`
+                : `<select data-i="${i}" data-f="action" aria-label="What to do">
+                       <option value="create" selected>Create new chapter</option>
+                       <option value="skip">Skip this link</option>
+                   </select>`;
+            const differentLink = ex && ex.textbook_url && ex.textbook_url !== d.url ? ': it has a different textbook link, which will be replaced' : '';
+            const notes = (ex ? [`Already in this subject as “${ex.name}” (No. ${ex.sequence_order ?? '–'})${differentLink}`] : [])
+                .concat(d.warnings || []);
+            d.action = ex ? '' : 'create';
+            const fromPage = d.start_page > 1 ? `<br><span style="font-size:11px;color:var(--text-muted)">from p${d.start_page}</span>` : '';
+            return `<tr class="${ex ? 'needs-choice' : ''}">
+                <td><input class="num" type="number" min="1" data-i="${i}" data-f="sequence_order" value="${d.sequence_order ?? ''}" aria-label="Chapter number"></td>
+                <td><input type="text" data-i="${i}" data-f="name" value="${escapeHtml(d.name)}" aria-label="Chapter name">
+                    <span style="font-size:11px;color:var(--text-muted);overflow-wrap:anywhere;">${escapeHtml(d.url)}</span></td>
+                <td class="r">${d.pages}${fromPage}</td>
+                <td class="r">${fmt(d.estimated_tokens)}</td>
+                <td>${choice}</td>
+                <td>${notes.map((n) => `<span class="warn">${escapeHtml(n)}</span>`).join('') || '<span style="color:var(--text-muted)">–</span>'}</td>
+            </tr>`;
+        }).join('');
+        tableBody.querySelectorAll('[data-i]').forEach((el) => el.addEventListener('input', () => {
+            const d = detected[+el.dataset.i];
+            d[el.dataset.f] = el.dataset.f === 'sequence_order' ? (el.value ? parseInt(el.value, 10) : null) : el.value;
+            updateTotal();
+        }));
+        $('terra-detect-wrap').hidden = false;
+        updateTotal();
+    }
+
+    function updateTotal() {
+        const todo = detected.filter((d) => d.ok && (d.action === 'create' || d.action === 'use_existing'));
+        const undecided = detected.filter((d) => d.ok && !d.action).length;
+        const missing = todo.filter((d) => d.action === 'create' && (!String(d.name || '').trim() || !d.sequence_order)).length;
+        const tokens = todo.reduce((a, d) => a + d.estimated_tokens, 0);
+        let html = `${todo.length} chapter${todo.length === 1 ? '' : 's'} to run · about <b>${fmt(tokens)}</b> Terra tokens`
+            + ` (${Math.round(100 * tokens / DAILY_FREE)}% of the free 2.5M a day)`;
+        if (undecided) html += ` · <span style="color:#F59E0B">${undecided} link${undecided > 1 ? 's need' : ' needs'} a choice</span>`;
+        if (missing) html += ` · <span style="color:#EF4444">${missing} new chapter${missing > 1 ? 's need' : ' needs'} a name and number</span>`;
+        $('terra-total').innerHTML = html;
+        createBtn.disabled = !todo.length || !!undecided || !!missing || !!polling;
+    }
+
+    createBtn.addEventListener('click', async () => {
+        const items = detected.filter((d) => d.ok).map((d) => ({
+            url: d.url, name: String(d.name || '').trim(), sequence_order: d.sequence_order, action: d.action || 'skip',
+            existing_id: d.existing ? d.existing.id : null,
+        }));
+        const n = items.filter((x) => x.action !== 'skip').length;
+        const subjectName = subjectSel.options[subjectSel.selectedIndex].textContent;
+        const ok = await terraConfirm(`Create or link ${n} chapter${n > 1 ? 's' : ''} in "${subjectName}" and run the Terra path for each, one after another?`);
+        if (!ok) return;
+        createBtn.disabled = true;
+        const res = await fetch(`${API_BASE_URL}/api/embedding/textbook/terra/create-and-run`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject_id: subjectSel.value, items }),
+        });
+        const j = await res.json();
+        if (!res.ok) { updateTotal(); return showTerraError(j.detail || 'Could not create the chapters.'); }
+        if (j.status === 'nothing_to_run') { updateTotal(); return showTerraError('Every link was skipped: nothing to run.'); }
+        $('terra-detect-wrap').hidden = true;
+        urlsBox.value = '';
+        startPolling(j.job_id, j.chapters);
+    });
+
+    // ---- progress of a running job (one or several chapters)
+    function startPolling(jobId, chapters) {
+        $('terra-progress').hidden = false;
+        $('terra-log').textContent = '';
+        renderChapters(chapters);
+        runBtn.disabled = detectBtn.disabled = createBtn.disabled = true;
+        const tick = async () => {
+            try {
+                const j = await (await fetch(`${API_BASE_URL}/api/embedding/textbook/status/${jobId}`)).json();
+                const pct = j.progress ?? 0;
+                $('terra-progress-fill').style.width = pct + '%';
+                $('terra-progress-pct').textContent = pct + '%';
+                $('terra-progress-label').textContent = j.message || j.status_message || j.status;
+                $('terra-log').textContent = (j.logs || []).slice(-80).join('\n');
+                $('terra-log').scrollTop = $('terra-log').scrollHeight;
+                renderChapters(j.chapters || chapters.map((c) => ({ ...c, status: j.status === 'in_progress' ? 'running' : j.status })));
+                if (j.status && j.status !== 'in_progress') {
+                    clearInterval(polling);
+                    polling = null;
+                    refreshChapterStatus();
+                    updateDetectBtn();
+                    if (j.status === 'failed') showTerraError(j.error || j.message || 'The run failed.');
+                }
+            } catch (e) { /* keep polling: the server may be busy */ }
+        };
+        polling = setInterval(tick, 3000);
+        tick();
+    }
+
+    function renderChapters(chs) {
+        $('terra-chapter-list').innerHTML = (chs || []).map((c) => {
+            const done = c.status === 'completed' && c.chunks != null
+                ? `<span style="color:var(--text-muted)">${c.chunks} chunks · ${c.figures} figures${(c.subtopics_without_text || []).length ? ' · ' + c.subtopics_without_text.length + ' subtopics without text' : ''}</span>`
+                : '';
+            const err = c.error ? `<span style="color:#EF4444">${escapeHtml(c.error)}</span>` : '';
+            return `<li class="terra-ch"><span class="st ${escapeHtml(c.status)}">${escapeHtml(c.status)}</span><span>${escapeHtml(c.name)}</span>${done}${err}</li>`;
+        }).join('');
+    }
+
+    function showTerraError(msg) {
+        const box = $('terra-log');
+        $('terra-progress').hidden = false;
+        box.textContent = (box.textContent ? box.textContent + '\n' : '') + 'ERROR: ' + msg;
+    }
+
+    // in-page confirmation bar (the app avoids window.confirm)
+    function terraConfirm(text) {
+        return new Promise((resolve) => {
+            const bar = document.createElement('div');
+            bar.style.cssText = 'margin-top:12px;padding:12px 14px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.08);border-radius:var(--radius-sm);display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+            bar.innerHTML = `<span style="flex:1 1 260px;font-size:13px;">${escapeHtml(text)}</span>
+                <button type="button" class="btn btn-outline btn-xs" data-a="no">Cancel</button>
+                <button type="button" class="btn btn-primary btn-xs" data-a="yes">Yes, run it</button>`;
+            $('terra-card').appendChild(bar);
+            bar.querySelector('[data-a="yes"]').focus();
+            bar.addEventListener('click', (ev) => {
+                const a = ev.target.closest('[data-a]');
+                if (!a) return;
+                bar.remove();
+                resolve(a.dataset.a === 'yes');
+            });
+        });
+    }
+}

@@ -4,7 +4,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const $ = s => document.querySelector(s);
     const main = $('#fg-main'), rail = $('#fg-rail');
     const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
-    const state = { mode: store.get('qx_fig_label_mode') || 'text', q: '', cls: '', subj: '', origin: '' };
+    // view: "book" draws each figure as printed; "explore" draws its understanding version (f.explore) where it has one.
+    // views: the cards switched on their own, by id
+    const state = { mode: store.get('qx_fig_label_mode') || 'text', view: store.get('qx_fig_view') === 'explore' ? 'explore' : 'book', views: {}, q: '', cls: '', subj: '', origin: '' };
     let chapters = [];
 
     // sticky toolbar sits under the header, whatever height the header wraps to
@@ -30,6 +32,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         } finally { clearTimeout(timer); }
     };
     try {
+        // chemistry figures draw atoms from the element data
+        if (F.chem && !F.chem.data()) { try { F.chem.setData(await getJSON('data/elements.json')); } catch (e) { /* chemistry figures show their own error */ } }
         const index = await getJSON('data/figures/index.json');
         chapters = await Promise.all((index.chapters || []).map(async c => {
             const bank = await getJSON(`data/figures/${encodeURIComponent(c.file)}`);
@@ -58,12 +62,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         // figures with sliders (physics tools) are live in the bank too; f.controls narrows or retunes them
         return (F.renderLive || F.renderSafe)(f.tool, params, { id: safeId(`${f.id}-${suffix}`), label: f.title || f.caption || f.tool, controls: f.controls });
     };
+    // the figure as the card shows it now: the book's values, or its explore version (own values, maybe its own tool)
+    const exploring = f => !!f.explore && (state.views[f.id] || state.view) === 'explore';
+    const shown = f => exploring(f) ? Object.assign({}, f, { tool: f.explore.tool || f.tool, params: f.explore.params, controls: f.explore.controls }) : f;
     const isWide = svgText => {
         const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svgText);
         return !!m && +m[1] >= 680 && +m[1] / +m[2] > 1.55;
     };
     const matches = (c, f) => {
-        if (state.origin && f.origin !== state.origin) return false;
+        if (state.origin === 'explore' ? !f.explore : state.origin && f.origin !== state.origin) return false;
         if (!state.q) return true;
         const hay = [f.book_ref, f.title, f.caption, f.tool, f.section, c.chapter, c.subject, c.unit].join(' ').toLowerCase();
         return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
@@ -73,9 +80,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         .map(c => Object.assign({}, c, { shown: (c.figures || []).filter(f => matches(c, f)) }))
         .filter(c => c.shown.length);
 
+    // book figures drawn once per label mode (some 3-D ones take seconds); re-renders (filters, Book/Explore) reuse them
+    const drawnBook = new Map();
     // cards in book order on a 2-column grid: a card that would sit alone before a full-width figure takes the row too
     function grid(c, figs) {
-        const drawn = figs.map(f => { const svgText = draw(f, state.mode); return { f, svgText, wide: isWide(svgText) || f.tool === 'panels' }; });
+        // the layout follows the book figure (or explore.wide, for an explore view that needs the full row), so switching a
+        // card to Explore never reflows the grid
+        const drawn = figs.map(f => {
+            const key = `${f.id}|${state.mode}|${narrow()}`;
+            const book = drawnBook.get(key) || drawnBook.set(key, draw(f, state.mode)).get(key);
+            const svgText = exploring(f) ? draw(shown(f), state.mode) : book;
+            return { f, svgText, wide: isWide(book) || f.tool === 'panels' || !!(f.explore && f.explore.wide) };
+        });
         let col = 0;
         drawn.forEach((d, i) => {
             if (d.wide) { col = 0; return; }
@@ -87,24 +103,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function card(c, f, d) {
-        const svgText = d.svgText;
-        const ref = f.book_ref || (f.origin === 'notes' ? `Notes ${f.section}` : f.origin === 'extra' ? 'Beyond the book' : f.id);
-        const key = state.mode === 'numbers' && labelled(f.tool) && F.bio ? (() => { try { return F.bio.answerKey(f.tool, f.params, { id: safeId(`${f.id}-key`) }); } catch (e) { return []; } })() : [];
+        const svgText = d.svgText, ex = exploring(f);
+        const seg = f.explore ? `<span class="fg-seg" role="group" aria-label="Book figure or explore it">${['book', 'explore'].map(v =>
+            `<button type="button" data-act="view" data-view="${v}" data-id="${esc(f.id)}" class="${(ex ? 'explore' : 'book') === v ? 'on' : ''}" aria-pressed="${(ex ? 'explore' : 'book') === v}">${v === 'book'
+                ? '<i class="fa-solid fa-book-open" aria-hidden="true"></i> Book' : '<i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Explore'}</button>`).join('')}</span>` : '';
+        const ref =f.book_ref || (f.origin === 'notes' ? `Notes ${f.section}` : f.origin === 'extra' ? 'Beyond the book' : f.id);
+        const key = !ex && state.mode === 'numbers' && labelled(f.tool) && F.bio ? (() => { try { return F.bio.answerKey(f.tool, f.params, { id: safeId(`${f.id}-key`) }); } catch (e) { return []; } })() : [];
         const status = f.status === 'error'
             ? `<span class="fg-pill bad" title="${esc((f.errors || []).join('; '))}"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> needs a fix</span>`
             : `<span class="fg-pill ok" title="Values checked by code; drawing reviewed"><i class="fa-solid fa-check" aria-hidden="true"></i> checked</span>`;
         return `<article class="fg-card${d.wide ? ' wide' : d.solo ? ' solo' : ''}" id="${esc(f.id)}" data-id="${esc(f.id)}">
             <div class="fg-card-top"><span class="fg-ref">${esc(ref)}</span>${f.section ? `<span class="fg-pill" title="Textbook section">§ ${esc(f.section)}</span>` : ''}
-                ${f.origin === 'notes' && (f.used_in || []).length > 1 ? `<span class="fg-pill" title="Also used in">also ${esc(f.used_in.slice(1).join(', '))}</span>` : ''}<span class="spacer"></span>${status}
+                ${f.origin === 'notes' && (f.used_in || []).length > 1 ? `<span class="fg-pill" title="Also used in">also ${esc(f.used_in.slice(1).join(', '))}</span>` : ''}<span class="spacer"></span>${seg}${status}
                 <button type="button" class="fg-btn fg-icon" data-act="open" data-id="${esc(f.id)}" title="Enlarge" aria-label="Enlarge"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button></div>
             <figure class="figure fg-figure">${svgText}</figure>
             <div class="fg-body">
                 <h3>${esc(f.title || '')}</h3>
                 ${f.caption && f.caption !== f.title ? `<p class="fg-cap">${esc(f.caption)}</p>` : ''}
+                ${ex && f.explore.why ? `<p class="fg-why"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> ${esc(f.explore.why)}</p>` : ''}
                 ${svgText.includes('fig-label') && state.mode === 'text' ? '<p class="fg-hint"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i> Tap or hover a label to highlight that part.</p>' : ''}
                 ${f.status === 'error' ? `<p class="fg-err">${esc((f.errors || []).join('; '))}</p>` : ''}
                 ${key.length ? `<details class="fg-key"><summary>Answer key</summary><ol>${key.map(k => `<li>${esc(k.text)}</li>`).join('')}</ol></details>` : ''}
-                <div class="fg-foot"><code title="Figure tool">${esc(f.tool)}</code><span class="spacer"></span>
+                <div class="fg-foot"><code title="Figure tool">${esc(shown(f).tool)}</code><span class="spacer"></span>
                     <button type="button" class="fg-btn" data-act="svg" data-id="${esc(f.id)}" title="Download as an SVG file"><i class="fa-solid fa-download" aria-hidden="true"></i> SVG</button>
                     <button type="button" class="fg-btn" data-act="spec" data-id="${esc(f.id)}" title="Copy the tool and values (to reuse in a note or question)"><i class="fa-regular fa-copy" aria-hidden="true"></i> Values</button>
                     <button type="button" class="fg-btn" data-act="id" data-id="${esc(f.id)}" title="Copy the figure id"><i class="fa-solid fa-hashtag" aria-hidden="true"></i> Id</button>
@@ -123,7 +143,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return `<section class="fg-chapter" id="ch-${esc(c.chapter_id)}">
                 <div class="fg-ch-head"><span class="eyebrow">${esc([c.class, c.subject, c.unit].filter(Boolean).join(' · '))}</span>
                     <h2><span class="num">Chapter ${esc(c.chapter_number)} ·</span> ${esc(c.chapter)}</h2>
-                    <div class="meta">${c.textbook ? `<span class="fg-pill"><i class="fa-solid fa-book" aria-hidden="true"></i> ${c.textbook} from the textbook</span>` : ''}${c.extra ? `<span class="fg-pill"><i class="fa-solid fa-flask" aria-hidden="true"></i> ${c.extra} beyond the book</span>` : ''}${c.notes ? `<span class="fg-pill"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> ${c.notes} in notes</span>` : ''}${errs ? `<span class="fg-pill bad">${errs} need a fix</span>` : ''}</div></div>
+                    <div class="meta">${c.textbook ? `<span class="fg-pill"><i class="fa-solid fa-book" aria-hidden="true"></i> ${c.textbook} from the textbook</span>` : ''}${c.extra ? `<span class="fg-pill"><i class="fa-solid fa-flask" aria-hidden="true"></i> ${c.extra} beyond the book</span>` : ''}${c.notes ? `<span class="fg-pill"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> ${c.notes} in notes</span>` : ''}${(c.figures || []).some(f => f.explore) ? `<span class="fg-pill" title="Figures with an Explore version: sliders, Play or taps, and why"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> ${(c.figures || []).filter(f => f.explore).length} to explore</span>` : ''}${errs ? `<span class="fg-pill bad">${errs} need a fix</span>` : ''}</div></div>
                 ${tb.length ? `<h3 class="fg-group-title">From the textbook${c.book ? ` · ${esc(c.book)}` : ''}</h3>${grid(c, tb)}` : ''}
                 ${ex.length ? `<h3 class="fg-group-title">Beyond the book${c.extra_title ? ` · ${esc(c.extra_title)}` : ''}</h3>${grid(c, ex)}` : ''}
                 ${nt.length ? `<h3 class="fg-group-title">Used in notes</h3>${grid(c, nt)}` : ''}
@@ -173,11 +193,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (btn) {
             const [, f] = find(btn.dataset.id);
             if (!f) return;
-            if (btn.dataset.act === 'open') openDialog(f.id);
-            else if (btn.dataset.act === 'spec') copy(JSON.stringify({ figure_id: f.id, tool: f.tool, params: f.params }, null, 2), btn, 'Copied');
+            const s = shown(f);
+            if (btn.dataset.act === 'view') switchCard(f, btn.dataset.view);
+            else if (btn.dataset.act === 'open') openDialog(f.id);
+            else if (btn.dataset.act === 'spec') copy(JSON.stringify({ figure_id: f.id, tool: s.tool, params: s.params, ...(exploring(f) ? { view: 'explore' } : {}) }, null, 2), btn, 'Copied');
             else if (btn.dataset.act === 'id') copy(f.id, btn, 'Copied');
             else if (btn.dataset.act === 'svg') {
-                const blob = new Blob([standalone(draw(f, 'dl'))], { type: 'image/svg+xml' });
+                // the still figure (a live one would come wrapped in its sliders)
+                const p = labelled(s.tool) && state.mode !== 'text' ? Object.assign({}, s.params, { label_mode: state.mode }) : s.params;
+                const blob = new Blob([standalone(F.renderSafe(s.tool, p, { id: safeId(`${f.id}-dl`) }))], { type: 'image/svg+xml' });
                 const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${f.id}${state.mode !== 'text' && labelled(f.tool) ? `-${state.mode}` : ''}.svg` });
                 document.body.appendChild(a); a.click(); a.remove();
                 setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -186,14 +210,28 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
     });
+    // one card between Book and Explore: redrawn in place (same grid slot), the rest of the page untouched
+    function switchCard(f, view) {
+        state.views[f.id] = view;
+        const el = document.getElementById(f.id);
+        if (!el) return;
+        const c = chapters.find(x => (x.figures || []).includes(f));
+        const key = `${f.id}|${state.mode}|${narrow()}`;
+        const svgText = exploring(f) ? draw(shown(f), state.mode) : drawnBook.get(key) || draw(f, state.mode);
+        el.outerHTML = card(c, f, { svgText, wide: el.classList.contains('wide'), solo: el.classList.contains('solo') });
+        const now = document.getElementById(f.id);
+        if (F.wireLive) F.wireLive(now);
+        const b = now.querySelector(`[data-act="view"][data-view="${view}"]`);
+        if (b) b.focus();
+    }
     const dlg = $('#fg-dialog');
     function openDialog(id) {
         const [c, f] = find(id);
         if (!f) return;
-        $('#fg-dlg-title').textContent = `${f.book_ref || `Notes ${f.section}`} · ${f.title || ''}`;
-        $('#fg-dlg-fig').innerHTML = draw(f, 'lg');
+        $('#fg-dlg-title').textContent = `${f.book_ref || `Notes ${f.section}`} · ${f.title || ''}${exploring(f) ? ' · Explore' : ''}`;
+        $('#fg-dlg-fig').innerHTML = draw(shown(f), 'lg');
         if (F.wireLive) F.wireLive($('#fg-dlg-fig'));
-        $('#fg-dlg-cap').textContent = `${f.caption || ''}${c ? `  (${c.subject}, Chapter ${c.chapter_number})` : ''}`;
+        $('#fg-dlg-cap').textContent = `${exploring(f) && f.explore.why ? `${f.explore.why}  ` : `${f.caption || ''}`}${c ? `  (${c.subject}, Chapter ${c.chapter_number})` : ''}`;
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     }
     $('#fg-dlg-close').addEventListener('click', () => dlg.close());
@@ -209,6 +247,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             state.mode = b.dataset.mode;
             store.set('qx_fig_label_mode', state.mode);
             document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+            render();
+        });
+    });
+    // every figure with an Explore version at once (a card's own switch overrides it until the next change here)
+    document.querySelectorAll('[data-view-all]').forEach(b => {
+        b.classList.toggle('on', b.dataset.viewAll === state.view);
+        b.addEventListener('click', () => {
+            state.view = b.dataset.viewAll;
+            state.views = {};
+            store.set('qx_fig_view', state.view);
+            document.querySelectorAll('[data-view-all]').forEach(x => x.classList.toggle('on', x === b));
             render();
         });
     });

@@ -45,6 +45,10 @@
        kepler_orbit (Figs 7.1 a, 7.2), ellipse_draw (7.1 b), position_vectors_3d (7.3),
        point_masses (7.4, 7.5, 7.9), cavendish (7.6), earth_g (7.7, 7.8), two_spheres (7.10),
        hemisphere_shell (7.11)
+
+     Class 11 Chemistry, Structure of Atom (physics of the chapter; atoms and orbitals are in figures-chem.js):
+       discharge_tube (Figs 2.1 a, b), thomson_em (2.2), millikan (2.3), rutherford (2.5), em_wave (2.6),
+       em_spectrum (2.7), blackbody (2.8, 2.8 a), photoelectric (2.9); shared apparatus parts (APP)
    ========================================================================== */
 (function (root) {
     'use strict';
@@ -5525,6 +5529,1435 @@
             const t = T == null ? 0 : T;
             body += tx(W / 2, H - 4, T == null ? (p.arms === 'in' ? 'arms in: smaller I, larger ω' : 'arms out: larger I, smaller ω') : `I = ${fmt(s.Iat(t), 'kg m²')},  ω = ${fmt(s.wAt(t), 'rad/s')},  L = Iω = ${fmt(s.L, 'kg m²/s')}`, { anchor: 'middle', size: 16, color: 'v' });
             return figure(id, W, H + 6, body, label, key([['axis', 'axis of the swivel chair'], ['chair', 'swivel chair'], ['person', 'the person, arms out or in']]));
+        }
+    });
+
+    /* ================================================================ ELECTROMAGNETIC SPECTRUM (NCERT Chem 11 Fig 2.7)
+       One bar from γ rays to long radio waves, frequency on top, wavelength below. Both axes come from c = νλ with the
+       exact c, so 10²⁴ Hz sits above 3 × 10⁻¹⁶ m (the book's two scales are offset by about half a decade). Region
+       edges are the usual conventions (the regions overlap in reality; the readout says so). */
+    const SCI = F.sci;
+    const EMR = [   // [name, short, λ from, λ to (m)] in order of decreasing frequency
+        ['γ rays', 'γ rays', 0, 1e-11], ['X rays', 'X rays', 1e-11, 1e-8], ['ultraviolet', 'UV', 1e-8, 4e-7], ['visible', '', 4e-7, 7.5e-7 + 1e-15],
+        ['infrared', 'IR', 7.5e-7, 1e-3], ['microwave', 'Microwave', 1e-3, 1], ['FM radio', 'FM', 1, 10], ['radio', '', 10, 100], ['AM radio (medium wave)', 'AM', 100, 1000],
+        ['long radio waves', 'Long radio waves', 1000, Infinity]];
+    const EM_USES = [[1e-11, 'from nuclei; radiotherapy'], [1e-8, 'medical X-ray pictures (about 0.1 nm, NCERT)'], [4e-7, 'part of sunlight; causes sunburn'],
+        [7.5e-7, 'what our eyes detect'], [1e-3, 'felt as heat; TV remotes (about 940 nm)'], [1, 'radar; microwave ovens (2.45 GHz)'], [10, 'FM broadcasting (88–108 MHz)'],
+        [100, 'shortwave radio'], [1000, 'AM broadcasting, e.g. 1368 kHz Vividh Bharati (NCERT Problem 2.3)'], [Infinity, 'long-wave radio']];
+    const supNum = n => String(n).split('').map(c => SUP[c] || c).join('');
+    const lerp = (a, b, u) => a + (b - a) * u;
+    const SUB = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
+    // 3 significant figures at any size (fmt rounds tiny values to 0): 6.63 × 10⁻¹⁹ J
+    const sci3 = (v, unit) => {
+        if (!v || !isFinite(v)) return '—';
+        const a = Math.abs(v);
+        if (a >= 0.01 && a < 1e5) return `${a >= 100 ? num(v, 0) : a >= 10 ? num(v, 1) : num(v, 2)}${unit ? ` ${unit}` : ''}`;
+        const e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e);
+        return `${m.toFixed(2)} × 10${supNum(e)}${unit ? ` ${unit}` : ''}`;
+    };
+    const p10 = e => `10${supNum(e)}`;
+    function emAt(lambda) {
+        const nu = SCI.K.c / lambda, E = SCI.K.h * nu, reg = EMR.find(r => lambda >= r[2] && lambda < r[3]) || EMR[EMR.length - 1];
+        return { lambda_m: lambda, frequency_hz: nu, wavenumber_per_cm: 1 / (lambda * 100), photon_J: E, photon_eV: E / SCI.K.e, region: reg[0],
+            use: EM_USES[EMR.indexOf(reg)][1], colour: SCI.wavelengthColour(lambda * 1e9), c_check: nu * lambda };
+    }
+    const EM_PLAY = 8;
+    const lamText = l => (l >= 1 ? sci3(l, 'm') : l >= 1e-3 ? sci3(l * 1e3, 'mm') : l >= 1e-6 ? sci3(l * 1e6, 'μm') : l >= 1e-9 ? sci3(l * 1e9, 'nm') : sci3(l * 1e12, 'pm'));
+    function emLambda(p) {
+        if (p.at != null) return Math.pow(10, lerp(4, -13, clamp(p.at / EM_PLAY, 0, 1)));   // radio → γ
+        if (p.log_lambda != null) return Math.pow(10, p.log_lambda);
+        if (p.frequency_hz) return SCI.K.c / p.frequency_hz;
+        if (p.wavelength_nm) return p.wavelength_nm * 1e-9;
+        return null;
+    }
+    F.register('em_spectrum', {
+        title: 'Electromagnetic spectrum: regions by frequency and wavelength, and the visible part',
+        use_when: 'The electromagnetic spectrum (NCERT Chem 11 Fig 2.7; Physics 12 EM waves): γ, X, UV, visible, IR, microwave, '
+            + 'radio; c = νλ links the two scales; the visible band 400–750 nm. To understand it: slide a marker (or Play from radio '
+            + 'to γ) and read ν, λ, wavenumber and photon energy E = hν, which region and what it is used for; ν × λ stays c.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            log_lambda: { type: 'number', min: -14, max: 5, desc: 'a marker at λ = 10^log_lambda m (a slider)' },
+            wavelength_nm: { type: 'number', min: 0.00001, desc: 'a marker at this wavelength, nm (e.g. 580)' },
+            frequency_hz: { type: 'number', min: 1, desc: 'a marker at this frequency, Hz (e.g. 1368000)' },
+            visible: { type: 'boolean', desc: 'false hides the (b) visible strip (default shown, as in the book)' },
+            values: { type: 'boolean', desc: 'false hides the marker\'s numbers (for a question)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the marker sweeps from radio waves to γ rays' }
+        },
+        parts: 'gamma, xray, uv, visible, ir, microwave, radio (regions), frequency_axis, wavelength_axis, visible_spectrum, marker',
+        example: {},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if ([p.log_lambda, p.wavelength_nm, p.frequency_hz].filter(v => v != null).length > 1) e.push('give one of log_lambda, wavelength_nm, frequency_hz');
+            return e;
+        },
+        controls: p => (p.log_lambda != null ? [{ param: 'log_lambda', label: 'wavelength λ = 10^x m', min: -14, max: 5, step: 0.05 }] : []),
+        animate: { param: 'at', end: () => EM_PLAY, label: 't' },
+        compute(p) {
+            const l = emLambda(p);
+            return Object.assign({ visible_range: { from_nm: 400, to_nm: 750, from_hz: SCI.K.c / 750e-9, to_hz: SCI.K.c / 400e-9 } }, l ? { marker: emAt(l) } : {});
+        },
+        readout(p) {
+            const l = emLambda(p);
+            if (!l) return [['visible light', `400–750 nm = ${sci3(SCI.K.c / 750e-9, 'Hz')} to ${sci3(SCI.K.c / 400e-9, 'Hz')}`]];
+            const m = emAt(l);
+            const lam = lamText(l);
+            return [['region', m.region], ['wavelength λ', lam], ['frequency ν = c/λ', sci3(m.frequency_hz, 'Hz')], ['wavenumber 1/λ', sci3(m.wavenumber_per_cm, 'cm⁻¹')],
+                ['photon energy E = hν', `${sci3(m.photon_J, 'J')} (${sci3(m.photon_eV, 'eV')})`], ['ν × λ', `${sci3(m.c_check, 'm/s')}, the same for every wave`, 'good'], ['used for', m.use]];
+        },
+        render(p, id, label) {
+            const W = 940, x0 = 60, x1 = 840, top = 70, bh = 64;
+            const lmin = -16.5, lmax = 9;                       // log10 λ across the bar (λ grows to the right, ν falls)
+            const X = lam => x0 + (Math.log10(lam) - lmin) / (lmax - lmin) * (x1 - x0);
+            const XN = nu => X(SCI.K.c / nu);
+            const showVis = p.visible !== false, H = showVis ? 400 : 230;
+            let s = '';
+            // regions
+            let g = '';
+            EMR.forEach(([name, short, a, b]) => {
+                const xa = a ? Math.max(x0, X(a)) : x0, xb = isFinite(b) ? Math.min(x1, X(b)) : x1;
+                if (name === 'visible') {
+                    for (let nm = 400; nm < 750; nm += 10) g += `<rect x="${num(X(nm * 1e-9), 2)}" y="${top}" width="${num(X((nm + 10) * 1e-9) - X(nm * 1e-9) + 0.3, 2)}" height="${bh}" style="fill:${SCI.wavelengthColour(nm)}"/>`;
+                    return;
+                }
+                g += `<rect x="${num(xa, 1)}" y="${top}" width="${num(xb - xa, 1)}" height="${bh}" style="fill:#E4E6EA;stroke:var(--ink)" stroke-width="1"/>`;
+                if (short) g += tx((xa + xb) / 2, top + bh / 2 + 6, short, { size: short.length > 10 ? 16 : 18, anchor: 'middle' });
+            });
+            // the radio bracket under FM, AM and the gaps between them
+            g += ln(X(1), top + bh - 16, X(1000), top + bh - 16, 'pencil', 1) + tx((X(1) + X(1000)) / 2, top + bh - 4, 'Radio waves', { size: 13, anchor: 'middle', color: 'pencil' });
+            s += `<g data-figpart="${id}:regions">${g}</g>`;
+            // frequency axis on top (10²⁴ … 10⁰ Hz) and wavelength axis below (10⁻¹⁶ … 10⁸ m), both from c = νλ
+            let ax = '';
+            for (let e = 24; e >= 0; e -= 2) { const x = XN(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top - 6, x, top, 'ink', 1) + tx(x, top - 12, p10(e), { size: 15, anchor: 'middle' }); }
+            ax += tx(x1 + 14, top + 4, 'ν (Hz)', { size: 16 });
+            for (let e = -16; e <= 8; e += 2) { const x = X(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top + bh, x, top + bh + 6, 'ink', 1) + tx(x, top + bh + 24, p10(e), { size: 15, anchor: 'middle' }); }
+            ax += tx(x1 + 14, top + bh + 6, 'λ (m)', { size: 16, weight: 700 });
+            s += `<g data-figpart="${id}:axes">${ax}</g>` + tx(18, top + bh / 2 + 6, '(a)', { size: 18 });
+            // (b) the visible part, opened out
+            if (showVis) {
+                const vy = 250, vx0 = 160, vx1 = 760, VX = nm => vx0 + (nm - 400) / 350 * (vx1 - vx0);
+                let v = ln(X(400e-9), top + bh + 30, vx0, vy - 24, 'pencil', 1, '2 3') + ln(X(750e-9), top + bh + 30, vx1, vy - 24, 'pencil', 1, '2 3');
+                v += tx(vx0, vy - 8, 'Visible spectrum', { size: 17 });
+                for (let nm = 400; nm < 750; nm += 2) v += `<rect x="${num(VX(nm), 2)}" y="${vy}" width="${num(VX(nm + 2) - VX(nm) + 0.4, 2)}" height="70" style="fill:${SCI.wavelengthColour(nm)}"/>`;
+                [400, 450, 500, 550, 600, 650, 700, 750].forEach(nm => { v += ln(VX(nm), vy + 70, VX(nm), vy + 78, 'ink', 1) + (nm % 100 === 0 || nm === 750 ? tx(VX(nm), vy + 96, String(nm), { size: 15, anchor: 'middle' }) : ''); });
+                v += tx((vx0 + vx1) / 2, vy + 120, 'Wavelength λ (nanometres)', { size: 15, anchor: 'middle' }) + tx(18, vy + 40, '(b)', { size: 18 });
+                s += `<g data-figpart="${id}:visible_spectrum">${v}</g>`;
+            }
+            // the marker
+            const l = emLambda(p);
+            if (l) {
+                const m = emAt(l), x = clamp(X(l), x0, x1);
+                let mk = `<path d="M${num(x, 1)},${top - 30} l-7,-12 h14 z" style="fill:var(--amber)"/>` + ln(x, top - 28, x, top + bh + 30, 'amber', 2.2);
+                if (p.values !== false) {
+                    const nuTxt = sci3(m.frequency_hz, 'Hz'), lTxt = lamText(l);
+                    const side = x > (x0 + x1) / 2 ? 'end' : 'start', dx = side === 'end' ? -10 : 10;
+                    const halo = (xx, yy, t) => `<text x="${num(xx, 1)}" y="${num(yy, 1)}" font-size="15" font-weight="700" text-anchor="${side}" style="fill:var(--amber);stroke:var(--paper, #fff);stroke-width:4;paint-order:stroke">${esc(t)}</text>`;
+                    mk += halo(x + dx, top - 46, `ν = ${nuTxt}`) + halo(x + dx, top + bh + 46, `λ = ${lTxt}: ${m.region}`);
+                }
+                if (showVis && l >= 400e-9 && l <= 750e-9) { const vx = 160 + (l * 1e9 - 400) / 350 * 600; mk += ln(vx, 244, vx, 326, 'ink', 2.4) + `<path d="M${num(vx, 1)},242 l-6,-10 h12 z" style="fill:var(--ink)"/>`; }
+                s += `<g data-figpart="${id}:marker">${mk}</g>`;
+            }
+            return figure(id, W, H, s, label || 'The electromagnetic spectrum');
+        }
+    });
+
+    /* ================================================================ ELECTROMAGNETIC WAVE (NCERT Chem 11 Fig 2.6)
+       E along z in the vertical plane, B along y in the horizontal plane, travelling along +x. In phase, perpendicular,
+       and E × B points along the travel, so with E = E₀ sin(kx − ωt) ẑ the field is B = −(E₀/c) sin(kx − ωt) ŷ.
+       The window is a fixed 1.2 μm of space, so a shorter wavelength fits more waves into it. */
+    const EMW_WIN = 1200;                                // nm of space drawn
+    function emWave(p) {
+        const lam = p.wavelength_nm || 600, E0 = p.E0 || 100, nu = SCI.K.c / (lam * 1e-9);
+        return { wavelength_nm: lam, frequency_hz: nu, period_s: 1 / nu, speed: SCI.K.c, E0, B0: E0 / SCI.K.c, photon_eV: SCI.K.h * nu / SCI.K.e, cycles: EMW_WIN / lam };
+    }
+    /* Where the wave comes from (the book: "when an electrically charged particle moves under acceleration, alternating
+       electrical and magnetic fields are produced and transmitted"). A charge oscillates on an antenna, z = z₀ sin ωt, so
+       its acceleration is −ω²z. The radiated field at distance x is set by the acceleration at the earlier time t − x/c,
+       opposite to it, and weakens as 1/r: E ∝ sin ω(t − x/c) / r. The front moves one wavelength per oscillation: c = λ/T.
+       Played from the switch-on the wave grows outward; without a time the antenna has been running for a while. */
+    function emOrigin(p, id, label) {
+        const w = emWave(p), W = 820, H = 470, O = [150, 215], Lx = 560, A = 120;
+        const P = (x, y, z) => [O[0] + x * 0.95 - y * 0.62, O[1] + x * 0.26 - z + y * 0.42];
+        const pt = q => `${num(q[0], 1)},${num(q[1], 1)}`;
+        const lamPx = Lx / w.cycles, T = 2, t = p.at != null ? p.at : 1e6;      // one oscillation shown in 2 s
+        const front = Math.min(Lx, (t / T) * lamPx), om = 2 * Math.PI / T;
+        const x0 = 90, fall = x => x0 / (x0 + x);                                // the 1/r weakening, softened at the antenna
+        const Ez = x => (x > front ? 0 : A * 0.75 * fall(x) * Math.sin(om * t - 2 * Math.PI * x / lamPx));
+        let s = '';
+        s += `<path d="M${pt(P(0, 0, A + 10))} L${pt(P(Lx + 20, 0, A + 10))} L${pt(P(Lx + 20, 0, -A - 10))} L${pt(P(0, 0, -A - 10))} Z" style="fill:#9EA3AB;opacity:.25"/>`;
+        s += part(id, 'axes', arr(id, ...P(-10, 0, 0), ...P(Lx + 60, 0, 0), 'ink', 1.6) + tx(...P(Lx + 70, 0, -6), 'x', { size: 20 }));
+        // the antenna: two rods and the charge moving on them
+        const zc = 34 * Math.sin(om * t), acc = -zc;
+        s += part(id, 'antenna', ln(...P(0, 0, 8), ...P(0, 0, 70), 'ink', 4) + ln(...P(0, 0, -8), ...P(0, 0, -70), 'ink', 4)
+            + `<circle cx="${num(P(0, 0, zc)[0], 1)}" cy="${num(P(0, 0, zc)[1], 1)}" r="9" style="fill:var(--red)"/>` + `<text x="${num(P(0, 0, zc)[0], 1)}" y="${num(P(0, 0, zc)[1] + 5, 1)}" font-size="15" text-anchor="middle" style="fill:#fff">+</text>`
+            + (Math.abs(acc) > 3 ? arr(id, P(0, 0, zc)[0] - 22, P(0, 0, zc)[1], P(0, 0, zc)[0] - 22, P(0, 0, zc)[1] - acc * 0.9, 'amber', 2.2) : '')
+            + tx(P(0, 0, -96)[0], P(0, 0, -96)[1], 'charge oscillating on an antenna', { size: 14, anchor: 'middle' })
+            + tx(P(0, 0, zc)[0] - 32, P(0, 0, zc)[1] - acc * 0.45, 'a', { size: 15, anchor: 'end', color: 'amber' }));
+        // the field it has sent out: E arrows (and the curve) up to the front; B at right angles in the horizontal plane
+        let d = '', ve = '', vb = '';
+        for (let i = 0; i <= 280; i++) { const x = Lx * i / 280; if (x > front) break; d += `${i ? 'L' : 'M'}${pt(P(x, 0, Ez(x)))} `; }
+        for (let i = 1; i <= 28; i++) { const x = Lx * i / 28; if (x > front) break; ve += ln(...P(x, 0, 0), ...P(x, 0, Ez(x)), 'red', 1.3); vb += ln(...P(x, 0, 0), ...P(x, -Ez(x) * 0.8, 0), 'v', 1.1); }
+        s += part(id, 'magnetic_field', vb) + part(id, 'electric_field', `<path d="${d}" style="fill:none;stroke:#D7263D" stroke-width="2.4"/>${ve}`);
+        if (front < Lx) s += part(id, 'front', ln(...P(front, 0, -A), ...P(front, 0, A), 'pencil', 1.4, '5 4') + tx(...P(front, 0, A + 14), 'front: x = ct', { size: 14, anchor: 'middle', color: 'pencil' }));
+        // the λ the antenna makes: one oscillation sends the front one wavelength
+        if (front >= lamPx * 1.6) { const xa = lamPx * 0.25, xb = xa + lamPx; s += dim(id, ...P(xa, 0, -A - 18), ...P(xb, 0, -A - 18), 'ink') + tx((P(xa, 0, -A - 30)[0] + P(xb, 0, -A - 30)[0]) / 2, (P(xa, 0, -A - 30)[1] + P(xb, 0, -A - 30)[1]) / 2 + 20, 'λ: one oscillation of the charge', { size: 14, anchor: 'middle' }); }
+        s += tx(W - 10, 26, 'the field is set by the charge’s acceleration a moment earlier (t − x/c)', { size: 15, anchor: 'end' })
+            + tx(W - 10, 46, 'E (red) and B (blue) travel out at c and weaken as 1/r', { size: 15, anchor: 'end', color: 'pencil' });
+        return figure(id, W, H, s, label || 'An accelerating charge sends out an electromagnetic wave');
+    }
+    F.register('em_wave', {
+        title: 'Electromagnetic wave: electric and magnetic fields at right angles, travelling together',
+        use_when: 'NCERT Chem 11 Fig 2.6 and Physics 12 EM waves: E and B oscillate in phase, perpendicular to each other and to the '
+            + 'direction of travel, B₀ = E₀/c, c = νλ. To understand it: change λ (more waves fit in the same space), Play to see '
+            + 'the wave travel and the fields swing at one point, show the field vectors.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            wavelength_nm: { type: 'number', min: 200, max: 1200, desc: 'wavelength, nm (default 600); the drawing shows 1.2 μm of space' },
+            E0: { type: 'number', min: 1, max: 1000, desc: 'electric amplitude, V/m (default 100): B₀ = E₀/c' },
+            mode: { type: 'string', enum: ['wave', 'origin'], desc: '"wave" Fig 2.6 (default); "origin": where the wave comes from, a charge oscillating on an antenna sends out the fields at speed c (Play)' },
+            vectors: { type: 'boolean', desc: 'draw field arrows along both curves' },
+            probe: { type: 'boolean', desc: 'mark one point and its two field arrows (default on when played)' },
+            values: { type: 'boolean', desc: 'false hides the numbers' },
+            at: { type: 'number', min: 0, desc: 'time when played (one wave period is stretched to 2 s so it can be seen)' }
+        },
+        parts: 'electric_field, magnetic_field, propagation, axes, probe',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.wavelength_nm != null ? [{ param: 'wavelength_nm', label: 'wavelength λ', min: 300, max: 1200, step: 10, unit: 'nm' }] : [])
+            .concat(p.E0 != null ? [{ param: 'E0', label: 'amplitude E₀', min: 10, max: 1000, step: 10, unit: 'V/m' }] : []),
+        animate: { param: 'at', end: p => (p.mode === 'origin' ? 12 : 8), label: 't' },
+        compute: emWave,
+        readout(p) {
+            const w = emWave(p);
+            return [['wavelength λ', `${num(w.wavelength_nm, 0)} nm`], ['frequency ν = c/λ', sci3(w.frequency_hz, 'Hz')], ['one oscillation takes', sci3(w.period_s, 's')],
+                ['speed', '3.00 × 10⁸ m/s (no medium needed)'], ['E₀ and B₀ = E₀/c', `${num(w.E0, 0)} V/m and ${sci3(w.B0, 'T')}`], ['photon energy hν', `${sci3(w.photon_eV, 'eV')}`]];
+        },
+        render(p, id, label) {
+            if (p.mode === 'origin') return emOrigin(p, id, label);
+            const w = emWave(p), W = 820, H = 500, O = [170, 200], Lx = 500, A = 105;
+            const ph = p.at != null ? (p.at / 2) * 2 * Math.PI : 0;                 // ωt, one period per 2 s
+            const P = (x, y, z) => [O[0] + x * 0.95 - y * 0.62, O[1] + x * 0.26 - z + y * 0.42];   // oblique like the book: x down-right, z up, y down-left
+            const pt = q => `${num(q[0], 1)},${num(q[1], 1)}`;
+            const k = 2 * Math.PI * w.cycles / Lx;
+            let s = '';
+            // the two planes, as in the book: vertical grey (x–z), horizontal blue (x–y)
+            s += `<path d="M${pt(P(0, 0, A + 20))} L${pt(P(Lx + 30, 0, A + 20))} L${pt(P(Lx + 30, 0, -A - 20))} L${pt(P(0, 0, -A - 20))} Z" style="fill:#9EA3AB;opacity:.35"/>`;
+            s += `<path d="M${pt(P(0, -A - 20, 0))} L${pt(P(Lx + 30, -A - 20, 0))} L${pt(P(Lx + 30, A + 20, 0))} L${pt(P(0, A + 20, 0))} Z" style="fill:#7CC3EA;opacity:.35"/>`;
+            // axes
+            s += part(id, 'axes', arr(id, ...P(-20, 0, 0), ...P(Lx + 70, 0, 0), 'ink', 1.6) + arr(id, ...P(0, 0, -10), ...P(0, 0, A + 50), 'ink', 1.6) + arr(id, ...P(0, -10, 0), ...P(0, A + 70, 0), 'ink', 1.6)
+                + tx(...P(Lx + 80, 0, -6), 'x', { size: 20 }) + tx(...P(-6, 0, A + 60), 'z', { size: 20 }) + tx(...P(-12, A + 84, 0), 'y', { size: 20 }));
+            // the curves (E red, B blue), sampled; B = −E/c along y
+            const Ez = x => A * Math.sin(k * x - ph), By = x => -A * Math.sin(k * x - ph);
+            let dE = '', dB = '';
+            for (let i = 0; i <= 240; i++) { const x = Lx * i / 240; dE += `${i ? 'L' : 'M'}${pt(P(x, 0, Ez(x)))} `; dB += `${i ? 'L' : 'M'}${pt(P(x, By(x), 0))} `; }
+            let ve = '', vb = '';
+            if (p.vectors) for (let i = 1; i < 24; i++) { const x = Lx * i / 24; ve += ln(...P(x, 0, 0), ...P(x, 0, Ez(x)), 'red', 1.2); vb += ln(...P(x, 0, 0), ...P(x, By(x), 0), 'v', 1.2); }
+            s += part(id, 'magnetic_field', `<path d="${dB}" style="fill:none;stroke:#1F78C8" stroke-width="2.4"/>${vb}`);
+            s += part(id, 'electric_field', `<path d="${dE}" style="fill:none;stroke:#D7263D" stroke-width="2.4"/>${ve}`);
+            // a probe point: the fields there swing up and down in time, the wave itself moves on
+            if (p.probe || (p.probe !== false && p.at != null)) {
+                const xp = Lx * 0.18, e = Ez(xp), b = By(xp);
+                const pp = P(xp, 0, 0);
+                s += part(id, 'probe', `<circle cx="${num(pp[0], 1)}" cy="${num(pp[1], 1)}" r="4" style="fill:var(--ink)"/>` + arr(id, ...P(xp, 0, 0), ...P(xp, 0, e), 'red', 2.6) + arr(id, ...P(xp, 0, 0), ...P(xp, b, 0), 'v', 2.6)
+                    + tx(...P(xp - 8, 0, -A - 40), 'one point: E and B swing in step', { size: 14, anchor: 'middle', color: 'pencil' }));
+            }
+            // the book's labels
+            s += part(id, 'electric_field', tx(...P(Lx * 0.58, 0, A + 60), 'Electric field component', { size: 16, anchor: 'middle', color: 'red' }));
+            s += part(id, 'magnetic_field', tx(...P(70, A + 60, -40), 'Magnetic field component', { size: 16, color: 'v' }));
+            s += part(id, 'propagation', tx(...P(Lx + 92, 0, 6), 'Direction of', { size: 15 }) + tx(...P(Lx + 92, 0, -14), 'propagation', { size: 15 }));
+            if (p.values !== false) s += tx(W - 10, H - 10, `λ = ${num(w.wavelength_nm, 0)} nm, 1.2 μm of space shown; E ⊥ B ⊥ direction of travel`, { size: 14, anchor: 'end', color: 'pencil' });
+            return figure(id, W, H, s, label || 'The electric and magnetic field components of an electromagnetic wave');
+        }
+    });
+
+    /* ================================================================ BLACK-BODY RADIATION (NCERT Chem 11 Figs 2.8, 2.8 a)
+       Planck's law B(λ, T) = 2hc²/λ⁵ / (e^(hc/λkT) − 1), drawn with real numbers (kW m⁻² sr⁻¹ nm⁻¹). The book's picture
+       implies about 1900 K and 3600 K, where the cooler curve would be 20 times lower and hardly visible; 3000 K and 4000 K
+       keep both readable with the peaks in the book's place. "classical" adds Rayleigh–Jeans (2ckT/λ⁴): right at long
+       wavelengths, unbounded in the ultraviolet — the failure that needed Planck's quantum E = hν.
+       mode "cavity" (Fig 2.8 a): a ray entering a small hole bounces inside, a part absorbed at each wall. */
+    const BB_ABSORB = 0.3;                                 // fraction a wall absorbs per bounce (illustrative)
+    function bbFacts(T) {
+        const K = SCI.K, lmax = K.bWien / T;
+        return { T, peak_nm: lmax * 1e9, peak_radiance: SCI.planck(lmax, T) * 1e-12, total_W_m2: K.sigma * Math.pow(T, 4), glow: SCI.hex(SCI.blackbodyRGB(T)) };
+    }
+    function renderCavity(p, id, label) {
+        const W = 560, H = 420, cx = 250, cy = 210, R = 160, t = p.at, steps = 11, shown = t == null ? steps : Math.min(steps, Math.floor(t / 0.6) + 1);
+        const pt = a => [cx + R * Math.cos(a), cy - R * Math.sin(a)];
+        let s = `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:#F7F5F1;stroke:var(--ink)" stroke-width="2.4"/>`;
+        s += `<line x1="${cx + R - 3}" y1="${cy - 9}" x2="${cx + R - 3}" y2="${cy + 9}" style="stroke:#F7F5F1" stroke-width="8"/>` + tx(cx + R + 10, cy - 18, 'small hole', { size: 15 });
+        // the ray: in through the hole, then chords turning by a fixed angle (each reflection keeps the angle with the wall)
+        let a = 0.03, power = 1, path = '';
+        path += arr(id, cx + R + 120, cy - 4, cx + R, cy - 4, 'red', 2.4);
+        const turn = 2.42;                                   // radians between successive wall points
+        for (let i = 0; i < shown; i++) {
+            const A = pt(a + (i ? 0 : Math.PI) * 0), B = pt(a + turn), op = Math.max(0.08, power);
+            path += `<line x1="${num(i ? A[0] : cx + R, 1)}" y1="${num(i ? A[1] : cy - 4, 1)}" x2="${num(B[0], 1)}" y2="${num(B[1], 1)}" style="stroke:var(--red);opacity:${num(op, 2)}" stroke-width="${num(1 + 1.6 * op, 2)}" marker-end="url(#${id}-a)"/>`;
+            power *= 1 - BB_ABSORB; a += turn;
+        }
+        s += part(id, 'ray', path) + part(id, 'cavity', '');
+        s += tx(W / 2, H - 34, `each bounce the wall absorbs ${Math.round(BB_ABSORB * 100)}%: after ${shown} bounce${shown > 1 ? 's' : ''} ${(Math.pow(1 - BB_ABSORB, shown) * 100).toFixed(1)}% is left`, { size: 15, anchor: 'middle' });
+        s += tx(W / 2, H - 12, 'almost nothing comes back out: the hole absorbs like a perfect black body', { size: 14, anchor: 'middle', color: 'pencil' });
+        return figure(id, W, H, s, label || 'Black body: a cavity with a small hole');
+    }
+    F.register('blackbody', {
+        title: 'Black-body radiation: Planck\'s intensity–wavelength curves (and the cavity black body)',
+        use_when: 'NCERT Chem 11 Figs 2.8 and 2.8 a; Physics 11 thermal radiation: the curves rise, peak and fall; the peak moves to '
+            + 'shorter λ as T rises (Wien, λmax T = 2.898 mm K); total power σT⁴; the glow colour; why classical physics failed '
+            + '(Rayleigh–Jeans, the ultraviolet catastrophe) and Planck\'s E = hν fixed it; a cavity with a small hole as a black body.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mode: { type: 'string', enum: ['curves', 'cavity'], desc: '"curves" Fig 2.8 (default); "cavity" Fig 2.8 a' },
+            T: { type: 'array', desc: 'temperatures, K (1–3 of them, 300–12000); default [3000, 4000] (T₁ < T₂, as in the book)' },
+            classical: { type: 'boolean', desc: 'add the classical Rayleigh–Jeans prediction for the hottest curve (the "why")' },
+            lambda_max_nm: { type: 'number', min: 500, max: 10000, desc: 'right end of the wavelength axis (default 3000 nm, as in the book)' },
+            visible: { type: 'boolean', desc: 'shade the visible band (default true)' },
+            values: { type: 'boolean', desc: 'false hides the axis numbers and readings (for a question)' },
+            at: { type: 'number', min: 0, desc: 'cavity mode, time when played: the ray bounces' }
+        },
+        parts: 'curve-1, curve-2 …, peaks, classical, visible_band, axes; ray, cavity (cavity mode)',
+        example: {},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            (p.T || []).forEach(T => { if (typeof T !== 'number' || T < 300 || T > 12000) e.push('each T must be 300–12000 K'); });
+            if (p.T && (p.T.length < 1 || p.T.length > 3)) e.push('give 1–3 temperatures');
+            return e;
+        },
+        controls: p => (p.mode === 'cavity' ? [] : (p.T || [3000, 4000]).map((T, i) => ({ param: `T.${i}`, label: `T${(p.T || [1, 2]).length > 1 ? SUB[i + 1] || i + 1 : ''}`, min: 500, max: 8000, step: 50, unit: 'K' }))),
+        animate: { param: 'at', end: p => (p.mode === 'cavity' ? 7 : 0), label: 't' },
+        compute(p) { return p.mode === 'cavity' ? { absorbed_per_bounce: BB_ABSORB } : { curves: (p.T || [3000, 4000]).map(bbFacts), wien_mK: SCI.K.bWien * 1e3 }; },
+        readout(p) {
+            if (p.mode === 'cavity') return [['after 10 bounces', `${(Math.pow(1 - BB_ABSORB, 10) * 100).toFixed(1)}% of the ray is left`]];
+            const c = this.compute(p);
+            const glowName = T => (T < 800 ? 'no visible glow (infrared)' : T < 1100 ? 'dull red' : T < 1800 ? 'red' : T < 3000 ? 'orange' : T < 4500 ? 'yellow-white' : T < 7000 ? 'white' : 'blue-white');
+            return c.curves.flatMap((f, i) => [[`T = ${f.T} K: peak (Wien)`, `${Math.round(f.peak_nm)} nm`], [`total σT⁴`, sci3(f.total_W_m2, 'W/m²')], ['glows', glowName(f.T)]])
+                .concat([['λmax × T', `${num(c.wien_mK, 3)} mm K, the same for every T`, 'good']]);
+        },
+        render(p, id, label) {
+            if (p.mode === 'cavity') return renderCavity(p, id, label);
+            const Ts = (p.T || [3000, 4000]).slice().sort((a, b) => a - b), lmaxAx = p.lambda_max_nm || 3000;
+            const W = 640, H = 470, x0 = 90, x1 = 590, y0 = 400, y1 = 60;
+            const peakAll = Math.max(...Ts.map(T => SCI.planck(SCI.K.bWien / T, T))) * 1e-12;   // kW m⁻² sr⁻¹ nm⁻¹
+            const tk = niceTicks(0, peakAll * 1.12, 5), stp = tk.length > 1 ? tk[1] - tk[0] : peakAll / 4, ymax = Math.ceil(peakAll * 1.12 / stp) * stp;
+            const X = nm => x0 + nm / lmaxAx * (x1 - x0), Y = v => y0 - v / ymax * (y0 - y1);
+            let s = `<rect x="${x0}" y="${y1 - 10}" width="${x1 - x0}" height="${y0 - y1 + 10}" style="fill:#FDF6D8"/>`;
+            if (p.visible !== false) for (let nm = 400; nm < Math.min(750, lmaxAx); nm += 5) s += `<rect x="${num(X(nm), 1)}" y="${y1 - 10}" width="${num(X(nm + 5) - X(nm) + 0.3, 2)}" height="${y0 - y1 + 10}" style="fill:${SCI.wavelengthColour(nm)};opacity:.13"/>`;
+            // axes and ticks (numbers from Planck's law)
+            let ax = ln(x0, y0, x1 + 10, y0, 'ink', 1.6) + ln(x0, y0, x0, y1 - 14, 'ink', 1.6);
+            const xt = niceTicks(0, lmaxAx, 4);
+            xt.forEach(v => { if (v > 0) ax += ln(X(v), y0, X(v), y0 + 6, 'ink', 1) + (p.values !== false ? tx(X(v), y0 + 24, String(v), { size: 16, anchor: 'middle' }) : ''); });
+            niceTicks(0, ymax, 5).forEach(v => { if (v > 0) ax += ln(x0 - 6, Y(v), x0, Y(v), 'ink', 1) + (p.values !== false ? tx(x0 - 10, Y(v) + 5, num(v, 2), { size: 15, anchor: 'end' }) : ''); });
+            ax += tx((x0 + x1) / 2, y0 + 50, 'Wavelength λ (nm)  →', { size: 17, anchor: 'middle' });
+            ax += `<text transform="translate(26 ${(y0 + y1) / 2}) rotate(-90)" font-size="16" text-anchor="middle" style="fill:var(--ink)">Intensity${p.values !== false ? ' (kW m⁻² sr⁻¹ nm⁻¹)' : ''}  →</text>`;
+            s += part(id, 'axes', ax);
+            const cols = ['#1F78C8', '#C8102E', '#B7791F'];
+            // the classical prediction (Rayleigh–Jeans) for the hottest curve
+            if (p.classical) {
+                const T = Ts[Ts.length - 1]; let d = '', started = false;
+                for (let nm = lmaxAx; nm >= 20; nm -= lmaxAx / 300) { const v = SCI.rayleighJeans(nm * 1e-9, T) * 1e-12; if (v > ymax * 1.05) { d += `L${num(X(nm), 1)},${y1 - 10}`; break; } d += `${started ? 'L' : 'M'}${num(X(nm), 1)},${num(Y(v), 1)} `; started = true; }
+                s += part(id, 'classical', `<path d="${d}" style="fill:none;stroke:var(--pencil)" stroke-width="2" stroke-dasharray="7 5"/>`
+                    + tx(x1 - 8, y1 + 64, 'classical (Rayleigh–Jeans): no peak,', { size: 14, anchor: 'end', color: 'pencil' }) + tx(x1 - 8, y1 + 82, 'rises without limit towards the UV', { size: 14, anchor: 'end', color: 'pencil' }));
+            }
+            Ts.forEach((T, i) => {
+                let d = '';
+                for (let k = 1; k <= 400; k++) { const nm = lmaxAx * k / 400, v = SCI.planck(nm * 1e-9, T) * 1e-12; d += `${k > 1 ? 'L' : 'M'}${num(X(nm), 1)},${num(Y(Math.min(v, ymax * 1.02)), 1)} `; }
+                const f = bbFacts(T), col = Ts.length === 2 ? cols[i] : cols[i % 3];
+                let g = `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="2.6"/>`;
+                if (f.peak_nm < lmaxAx) g += `<circle cx="${num(X(f.peak_nm), 1)}" cy="${num(Y(f.peak_radiance), 1)}" r="4" style="fill:${col}"/>` + ln(X(f.peak_nm), Y(f.peak_radiance), X(f.peak_nm), y0, 'pencil', 1, '3 3');
+                const name = Ts.length === 2 ? `T${SUB[i + 1]}` : '';
+                const lx = Math.min(x1 - 70, X(f.peak_nm) + 6), ly = Y(f.peak_radiance) - 12;
+                g += tx(lx, ly, p.values !== false ? `${name}${name ? ' = ' : ''}${T} K` : name, { size: 17 })
+                    + `<circle cx="${num(lx - 14, 1)}" cy="${num(ly - 5, 1)}" r="7" style="fill:${f.glow};stroke:var(--pencil)" stroke-width="0.8"/>`;
+                s += part(id, `curve-${i + 1}`, g);
+            });
+            if (Ts.length === 2) s += tx(x1 - 10, y1 + 36, 'T₂ > T₁', { size: 18, anchor: 'end' });
+            return figure(id, W, H, s, label || 'Wavelength–intensity relationship');
+        }
+    });
+
+    /* ================================================================ APPARATUS PARTS (shared by the Ch 2 apparatus tools)
+       Shaded glass, electrodes, a high-voltage supply, a battery, an ammeter, plates and screens, drawn the same way in
+       every figure so a student recognises them from one figure to the next. */
+    const APP = {
+        defs: id => `<defs><linearGradient id="${id}-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3FA"/><stop offset="0.35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCEA"/></linearGradient>`
+            + `<linearGradient id="${id}-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8D939C"/><stop offset="0.5" stop-color="#D7DBE0"/><stop offset="1" stop-color="#7C828B"/></linearGradient>`
+            + `<radialGradient id="${id}-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E9FFC8"/><stop offset="0.55" stop-color="#9BE36A" stop-opacity=".8"/><stop offset="1" stop-color="#5CC23E" stop-opacity="0"/></radialGradient></defs>`,
+        // a tube with rounded ends (x0..x1, centre y, half-height r) and an optional stem going up at sx
+        tube(id, x0, x1, y, r, sx) {
+            let d = `M${x0 + r},${y - r} L${x1 - r},${y - r} A${r},${r} 0 0 1 ${x1 - r},${y + r} L${x0 + r},${y + r} A${r},${r} 0 0 1 ${x0 + r},${y - r} Z`;
+            let s = `<path d="${d}" style="fill:url(#${id}-glass);stroke:var(--ink)" stroke-width="1.8"/>`;
+            if (sx != null) s += `<path d="M${sx - 6},${y - r} V${y - r - 34} M${sx + 6},${y - r} V${y - r - 34}" style="fill:none;stroke:var(--ink)" stroke-width="1.8"/>`
+                + `<rect x="${sx - 5}" y="${y - r - 2}" width="10" height="5" style="fill:#F2F7FB"/>`;
+            return s;
+        },
+        sign: (x, y, plus) => `<circle cx="${x}" cy="${y}" r="9" style="fill:var(--paper, #fff);stroke:var(--ink)" stroke-width="1.6"/>${ln(x - 5, y, x + 5, y, 'ink', 1.8)}${plus ? ln(x, y - 5, x, y + 5, 'ink', 1.8) : ''}`,
+        // a high-voltage supply (cells) drawn at (x, y), terminals to the left (−) and right (+)
+        cells(x, y, n = 3) { let s = ''; for (let i = 0; i < n; i++) s += ln(x + i * 9, y - 9, x + i * 9, y + 9, 'ink', 1.6) + ln(x + i * 9 + 4, y - 5, x + i * 9 + 4, y + 5, 'ink', 3); return s; },
+        ammeter: (x, y) => `<circle cx="${x}" cy="${y}" r="16" style="fill:#F4F6F8;stroke:var(--ink)" stroke-width="1.6"/>${ln(x, y + 6, x + 8, y - 9, 'ink', 1.6)}<text x="${x}" y="${y + 13}" font-size="9" text-anchor="middle" style="fill:var(--ink)">A</text>`
+    };
+
+    /* ================================================================ CATHODE RAY DISCHARGE TUBE (NCERT Chem 11 Figs 2.1 a, b)
+       Electrons leave the cathode (−) and move to the anode (+); they are invisible and are seen only where they make a
+       coating glow. A discharge needs a low pressure and a high voltage. The stages as air is pumped out are the usual
+       ones (about): ordinary pressure — nothing; ~1–10 mmHg — the gas glows; ~0.01 mmHg — the tube goes dark and the
+       cathode rays reach the far end, where the glass or coating glows. e/m of the particles is the same for every gas
+       and electrode (they are electrons). */
+    const DT_STAGES = [[760, 'ordinary pressure: no current, no glow'], [10, 'the gas glows: a discharge'], [0.01, 'tube dark: cathode rays reach the end']];
+    function dtStage(p) {
+        const mm = p.pressure_mmHg != null ? p.pressure_mmHg : 0.01, kv = p.voltage_kV != null ? p.voltage_kV : 10;
+        if (kv < 1) return { k: 0, why: 'voltage too low: no discharge', mm, kv };
+        return mm > 50 ? { k: 0, why: DT_STAGES[0][1], mm, kv } : mm > 0.1 ? { k: 1, why: DT_STAGES[1][1], mm, kv } : { k: 2, why: DT_STAGES[2][1], mm, kv };
+    }
+    F.register('discharge_tube', {
+        title: 'Cathode ray discharge tube (with a perforated anode and fluorescent coating)',
+        use_when: 'NCERT Chem 11 Figs 2.1 a, b: cathode rays go from cathode (−) to anode (+), in straight lines, seen only where they '
+            + 'make a fluorescent coating glow; discharge needs low pressure and high voltage; the same rays for any gas (electrons). '
+            + 'To understand it: pump the air out and raise the voltage (sliders), Play to see electrons stream out.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            anode: { type: 'string', enum: ['plate', 'perforated'], desc: '"plate" Fig 2.1 a (default); "perforated" Fig 2.1 b with the fluorescent coating' },
+            pressure_mmHg: { type: 'number', min: 0.001, max: 760, desc: 'gas pressure in the tube, mmHg (a slider; default 0.01)' },
+            voltage_kV: { type: 'number', min: 0, max: 30, desc: 'voltage across the electrodes, kV (a slider; default 10)' },
+            gas: { type: 'string', enum: ['air', 'hydrogen', 'neon'], desc: 'gas left in the tube (the rays do not depend on it)' },
+            electrons: { type: 'boolean', desc: 'show the electrons as − dots (default on when played)' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: electrons stream from the cathode' }
+        },
+        parts: 'cathode, anode, tube, pump, supply, coating, rays',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.pressure_mmHg != null ? [{ param: 'pressure_mmHg', label: 'pressure (mmHg)', min: 0.01, max: 760, step: 0.01 }] : [])
+            .concat(p.voltage_kV != null ? [{ param: 'voltage_kV', label: 'voltage', min: 0, max: 20, step: 0.5, unit: 'kV' }] : []),
+        animate: { param: 'at', end: () => 6, label: 't' },
+        compute(p) { const st = dtStage(p); return { stage: st.why, discharge: st.k > 0, cathode_rays_reach_end: st.k === 2, e_over_m: SCI.K.e / SCI.K.me, gas: p.gas || 'air' }; },
+        readout(p) {
+            const c = this.compute(p);
+            return [['in the tube', c.stage, c.discharge ? 'good' : 'bad'], ['gas', c.gas], ['e/m of the rays', `${sci3(c.e_over_m, 'C/kg')}, the same for every gas`]];
+        },
+        render(p, id, label) {
+            const W = 640, H = 320, perf = p.anode === 'perforated', st = dtStage(p);
+            const y = 110, x0 = 90, x1 = perf ? 560 : 520, r = 24, xc = 125, xa = perf ? 470 : 480, sx = 330;
+            let s = APP.defs(id);
+            // the glowing gas at middling pressure, a pale column between the electrodes
+            const body = APP.tube(id, x0, x1, y, r, sx);
+            s += part(id, 'tube', body);
+            if (st.k === 1) s += `<rect x="${xc + 6}" y="${y - r + 5}" width="${xa - xc - 10}" height="${2 * r - 10}" rx="8" style="fill:${p.gas === 'neon' ? '#FF8A50' : p.gas === 'hydrogen' ? '#D88BD8' : '#B9A7F5'};opacity:.55"/>`;
+            s += part(id, 'pump', tx(sx, y - r - 52, 'To vacuum pump', { size: 15, anchor: 'middle' }) + arr(id, sx, y - r - 30, sx, y - r - 44, 'ink', 1.4));
+            // electrodes
+            s += part(id, 'cathode', `<rect x="${xc - 2}" y="${y - 15}" width="5" height="30" style="fill:#2B7BC9"/>` + ln(x0 + 2, y, xc - 2, y, 'ink', 1.6) + APP.sign(x0 - 4, y - 22, false) + tx(x0 - 18, y - 18, 'cathode', { size: 15, anchor: 'end' }));
+            if (perf) {
+                s += part(id, 'anode', `<path d="M${xa},${y - 18} V${y - 3} M${xa},${y + 3} V${y + 18}" style="stroke:#D7263D" stroke-width="4" stroke-dasharray="4 2"/>`);
+                s += part(id, 'coating', `<path d="M${x1 - r},${y - r + 2} A${r - 2},${r - 2} 0 0 1 ${x1 - r},${y + r - 2}" style="fill:none;stroke:#F2B51B" stroke-width="5"/>`
+                    + tx(x1 - 30, y - r - 30, 'Fluorescent', { size: 14, anchor: 'end' }) + tx(x1 - 30, y - r - 15, 'coating', { size: 14, anchor: 'end' }) + ln(x1 - 26, y - r - 12, x1 - 6, y - 10, 'ink', 1.2));
+            } else s += part(id, 'anode', `<rect x="${xa - 2}" y="${y - 15}" width="5" height="30" style="fill:#D7263D"/>`);
+            s += part(id, 'anode', ln(x1 - 2, y, x1 + 28, y, 'ink', 1.6) + APP.sign(x1 + 6, y + (perf ? 28 : -22), true) + tx(x1 + 20, y + (perf ? 33 : -18), 'anode', { size: 15 }));
+            // the circuit and the supply
+            const by = 250, bx = 315;
+            s += part(id, 'supply', `<path d="M${x0 + 2},${y} H${x0 - 34} V${by} H${bx} M${bx + 30},${by} H${x1 + 28} V${y}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"/>` + APP.cells(bx + 2, by) + tx(bx + 14, by + 30, 'High voltage', { size: 15, anchor: 'middle' }));
+            // the rays: invisible in the gas, seen only where they hit the end (or the coating)
+            if (st.k === 2) {
+                const end = perf ? x1 - r + 2 : x1 - 4;
+                if (perf) s += part(id, 'rays', `<ellipse cx="${end}" cy="${y}" rx="10" ry="9" style="fill:url(#${id}-glow)"/>`);   // through the hole: a bright spot on the coating
+                const t = p.at, show = p.electrons || (p.electrons !== false && t != null);
+                if (show) {
+                    let dots = '';
+                    for (let i = 0; i < 9; i++) { const ph = ((t || 0) * 0.9 + i / 9) % 1, x = xc + 6 + ph * (end - xc - 10), yy = y + ((i * 37) % 9 - 4) * (x > xa && perf ? 0.3 : 1.6);
+                        if (!perf && x > xa - 4) continue; dots += `<circle cx="${num(x, 1)}" cy="${num(yy, 1)}" r="4" style="fill:#2B7BC9"/><text x="${num(x, 1)}" y="${num(yy + 3, 1)}" font-size="8" text-anchor="middle" style="fill:#fff">−</text>`; }
+                    s += part(id, 'electrons', dots);
+                }
+            }
+            if (p.values !== false && (p.pressure_mmHg != null || p.voltage_kV != null)) s += tx(W - 10, H - 12, `${st.mm} mmHg, ${st.kv} kV: ${st.why}`, { size: 14, anchor: 'end', color: st.k ? 'ink' : 'red' });
+            return figure(id, W, H, s, label || (perf ? 'A cathode ray discharge tube with perforated anode' : 'A cathode ray discharge tube'));
+        }
+    });
+
+    /* ================================================================ THOMSON'S e/m APPARATUS (NCERT Chem 11 Fig 2.2)
+       Electrons accelerated through V_a: v = √(2eV_a/m). Plates of length L, gap d, voltage V_p give E = V_p/d and a
+       spot shift y_E = (e/m) E L (L/2 + D)/v² towards the + plate (A); the magnet alone gives y_B = −(e/m) B L (L/2 + D)/v
+       (C); when eE = evB the forces cancel and the beam goes straight (B). Thomson's working: v = E/B at balance, then
+       e/m = y_E E / (B² L (L/2 + D)). Default sizes: L = 5 cm, d = 1 cm, D = 15 cm (screen distance from the plates). */
+    const TH_L = 0.05, TH_d = 0.01, TH_D = 0.15;
+    function thomsonEM(p) {
+        const em = SCI.K.e / SCI.K.me, Va = p.V_accel || 2000, Vp = p.V_plates != null ? p.V_plates : 100;
+        const B = p.B_mT != null ? p.B_mT * 1e-3 : (Vp / TH_d) / Math.sqrt(2 * em * Va);      // default: exactly the balancing field
+        const field = p.field || 'both', useE = field === 'electric' || field === 'both', useB = field === 'magnetic' || field === 'both';
+        const v = Math.sqrt(2 * em * Va), E = Vp / TH_d, arm = TH_L * (TH_L / 2 + TH_D);
+        const yE = useE ? em * E * arm / (v * v) : 0, yB = useB ? -em * B * arm / v : 0, y = yE + yB;   // small-angle deflections
+        const Bbal = E / v, yEonly = em * E * arm / (v * v), emFound = Bbal > 0 ? yEonly * E / (Bbal * Bbal * arm) : null;
+        return { v, E, B, Va, Vp, field, y_cm: y * 100, yE_cm: yE * 100, yB_cm: yB * 100, B_balance_mT: Bbal * 1e3, balanced: useE && useB && Math.abs(y) < 0.0005,
+            forces: { electric_N: useE ? SCI.K.e * E : 0, magnetic_N: useB ? SCI.K.e * v * B : 0 }, e_over_m: emFound, e_over_m_true: em };
+    }
+    F.register('thomson_em', {
+        title: 'Thomson\'s apparatus for e/m: a cathode-ray beam between charged plates and a magnet',
+        use_when: 'NCERT Chem 11 Fig 2.2 (spot at A with the electric field only, C with the magnetic only, B when balanced); '
+            + 'Physics 12 moving charges. To understand it: change the plate voltage, B and the accelerating voltage; the spot '
+            + 'moves by the real amount; at balance v = E/B and e/m comes out as 1.76 × 10¹¹ C/kg; "why" shows the two forces.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            field: { type: 'string', enum: ['both', 'electric', 'magnetic', 'none'], desc: 'which fields are on (default both, balanced: spot at B)' },
+            V_plates: { type: 'number', min: 0, max: 500, desc: 'voltage across the plates, V (a slider; default 100)' },
+            B_mT: { type: 'number', min: 0, max: 2, desc: 'magnetic field, mT (a slider; default: the field that balances E)' },
+            V_accel: { type: 'number', min: 200, max: 10000, desc: 'accelerating voltage, V (default 2000)' },
+            why: { type: 'boolean', desc: 'show one electron between the plates with its two forces' },
+            points: { type: 'boolean', desc: 'mark A, B and C on the screen (default true, as in the book)' },
+            values: { type: 'boolean', desc: 'false hides the readings' }
+        },
+        parts: 'cathode, anode, plates, magnet, beam, screen, forces',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => [p.V_plates != null && { param: 'V_plates', label: 'plate voltage', min: 0, max: 300, step: 5, unit: 'V' }, p.B_mT != null && { param: 'B_mT', label: 'magnetic field B', min: 0, max: 1.2, step: 0.01, unit: 'mT' },
+            p.V_accel != null && { param: 'V_accel', label: 'accelerating voltage', min: 500, max: 5000, step: 100, unit: 'V' }].filter(Boolean),
+        compute: thomsonEM,
+        readout(p) {
+            const c = thomsonEM(p);
+            return [['electron speed v = √(2eV/m)', sci3(c.v, 'm/s')], ['spot shift', `${num(c.y_cm, 2)} cm${c.balanced ? ' (balanced: at B)' : c.y_cm > 0.05 ? ' up (towards A)' : c.y_cm < -0.05 ? ' down (towards C)' : ''}`, c.balanced ? 'good' : undefined],
+                ['forces eE and evB', `${sci3(c.forces.electric_N, 'N')} and ${sci3(c.forces.magnetic_N, 'N')}`], ['B that balances E', `${num(c.B_balance_mT, 3)} mT (then v = E/B)`],
+                ['e/m from the measurement', `${sci3(c.e_over_m, 'C/kg')} (NCERT 1.758820 × 10¹¹)`, 'good']];
+        },
+        render(p, id, label) {
+            const c = thomsonEM(p), W = 860, H = 470, yb = 250;
+            let s = APP.defs(id) + `<defs><linearGradient id="${id}-scr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FCE6B8"/><stop offset="1" stop-color="#F6C97E"/></linearGradient>`
+                + `<linearGradient id="${id}-mag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3A8AF"/><stop offset="1" stop-color="#6E747C"/></linearGradient></defs>`;
+            // the tube: a neck from the cathode, widening into a cone to the screen
+            s += part(id, 'tube', `<path d="M70,${yb - 46} L270,${yb - 46} L640,${yb - 170} M70,${yb + 46} L270,${yb + 46} L640,${yb + 170} M70,${yb - 46} A40,46 0 0 0 70,${yb + 46}" style="fill:none;stroke:var(--ink)" stroke-width="1.6"/>`);
+            // screen: an ellipse seen at an angle, ±6 cm drawn as ±150 px
+            const scx = 660, kpx = 150 / 6;
+            s += part(id, 'screen', `<ellipse cx="${scx + 10}" cy="${yb}" rx="58" ry="174" style="fill:#F2B06A"/><ellipse cx="${scx}" cy="${yb}" rx="56" ry="170" style="fill:url(#${id}-scr);stroke:var(--ink)" stroke-width="1.4"/>`
+                + tx(scx + 30, yb + 205, 'Fluorescent screen', { size: 16, anchor: 'middle' }) + ln(scx + 6, yb + 186, scx - 6, yb + 140, 'ink', 1.2));
+            // cathode and anode discs with the battery between them
+            s += part(id, 'cathode', `<ellipse cx="100" cy="${yb}" rx="8" ry="20" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/>` + tx(84, yb - 64, 'Cathode', { size: 16, anchor: 'middle' }) + ln(88, yb - 58, 98, yb - 22, 'ink', 1.1));
+            s += part(id, 'anode', `<ellipse cx="190" cy="${yb}" rx="10" ry="32" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/><ellipse cx="190" cy="${yb}" rx="3" ry="5" style="fill:#555"/>` + tx(200, yb - 64, 'Anode', { size: 16, anchor: 'middle' }) + ln(196, yb - 58, 192, yb - 34, 'ink', 1.1));
+            s += part(id, 'supply', `<path d="M100,${yb + 20} V${yb + 100} H130 M160,${yb + 100} H190 V${yb + 32}" style="fill:none;stroke:var(--ink)" stroke-width="1.4"/>` + APP.cells(134, yb + 100, 3));
+            // plates (+ top, blue; − bottom, orange) and the magnet behind them
+            const px0 = 330, px1 = 450;
+            s += part(id, 'magnet', `<path d="M${px0 - 10},${yb - 70} h40 v-30 h70 v240 h-70 v-30 h-40 Z" style="fill:url(#${id}-mag);stroke:var(--ink)" stroke-width="1"/>`
+                + `<text x="${px0 + 8}" y="${yb - 48}" font-size="19" font-weight="700" style="fill:#fff">N</text><text x="${px0 + 8}" y="${yb + 64}" font-size="19" font-weight="700" style="fill:#fff">S</text>`
+                + tx(px0 + 70, yb + 200, 'Magnet', { size: 16, anchor: 'middle' }));
+            s += part(id, 'plates', `<path d="M${px0},${yb - 42} L${px1},${yb - 42} L${px1 + 30},${yb - 60} L${px0 + 30},${yb - 60} Z" style="fill:#62C2F0;stroke:var(--ink)" stroke-width="1"/>`
+                + `<path d="M${px0},${yb + 42} L${px1},${yb + 42} L${px1 + 30},${yb + 24} L${px0 + 30},${yb + 24} Z" style="fill:#F2B31B;stroke:var(--ink)" stroke-width="1"/>`
+                + ln(px0 + 60, yb - 60, px0 + 60, yb - 120, '#2B9BE0', 3) + tx(px0 + 50, yb - 112, '+', { size: 20, anchor: 'end' })
+                + ln(px0 + 60, yb + 42, px0 + 60, yb + 110, 'red', 3) + tx(px0 + 50, yb + 108, '−', { size: 20, anchor: 'end' }));
+            // the beam: straight, bent between the plates, straight to the screen; screen y from the real deflection
+            const yScr = yb - clamp(c.y_cm, -6.5, 6.5) * kpx, yExit = yb - (yScr - yb) * -1 * (TH_L / 2) / (TH_L / 2 + TH_D);
+            const yOut = yb + (yScr - yb) * (TH_L / 2) / (TH_L / 2 + TH_D);
+            let beam = `<path d="M108,${yb} L${px0},${yb} Q${(px0 + px1) / 2},${yb} ${px1},${num(yOut, 1)} L${scx - 4},${num(yScr, 1)}" style="fill:none;stroke:#E8262E" stroke-width="5" stroke-linecap="round"/>`;
+            beam += `<circle cx="${scx - 2}" cy="${num(yScr, 1)}" r="6" style="fill:#E8262E"/>`;
+            s += part(id, 'beam', beam);
+            // the book's points: A (electric only), B (balanced / none), C (magnetic only)
+            if (p.points !== false) {
+                const P = (yy, l) => `<circle cx="${scx + 6}" cy="${num(yy, 1)}" r="4" style="fill:#C8102E"/>` + tx(scx + 18, yy + 6, l, { size: 17 });
+                const cE = thomsonEM(Object.assign({}, p, { field: 'electric' })), cB = thomsonEM(Object.assign({}, p, { field: 'magnetic' }));
+                s += part(id, 'points', P(yb - clamp(cE.y_cm, -6.5, 6.5) * kpx, 'A') + P(yb, 'B') + P(yb - clamp(cB.y_cm, -6.5, 6.5) * kpx, 'C'));
+            }
+            // the why: one electron between the plates and its two forces (electric up to +, magnetic down)
+            if (p.why) {
+                const ex = (px0 + px1) / 2, ey = yb + (yOut - yb) * 0.25, kf = 34 / Math.max(c.forces.electric_N, c.forces.magnetic_N, 1e-30);
+                s += part(id, 'forces', `<circle cx="${ex}" cy="${num(ey, 1)}" r="7" style="fill:#2B7BC9"/><text x="${ex}" y="${num(ey + 4, 1)}" font-size="11" text-anchor="middle" style="fill:#fff">−</text>`
+                    + (c.forces.electric_N ? arr(id, ex, ey - 8, ex, ey - 8 - c.forces.electric_N * kf, 'v', 2.6) + tx(ex + 8, ey - 20 - c.forces.electric_N * kf * 0.5, 'eE', { size: 16, color: 'v' }) : '')
+                    + (c.forces.magnetic_N ? arr(id, ex, ey + 8, ex, ey + 8 + c.forces.magnetic_N * kf, 'red', 2.6) + tx(ex + 8, ey + 22 + c.forces.magnetic_N * kf * 0.5, 'evB', { size: 16, color: 'red' }) : ''));
+            }
+            if (p.values !== false && (p.V_plates != null || p.B_mT != null || p.field)) s += tx(W - 10, 26, `spot ${c.balanced ? 'at B: eE = evB' : `${num(c.y_cm, 2)} cm from B`}`, { size: 16, anchor: 'end', color: c.balanced ? 'green' : 'ink' });
+            return figure(id, W, H, s, label || 'The apparatus to determine the charge to the mass ratio of electron');
+        }
+    });
+
+    /* ================================================================ MILLIKAN'S OIL DROP (NCERT Chem 11 Fig 2.3)
+       Forces on a drop of radius r and charge q = ne between plates d apart at voltage V (top plate +): weight mg down,
+       electric force qE up (a negative drop is pulled to the + plate), viscous drag 6πηrv against the motion. It reaches
+       the terminal speed v = (mg − qE)/(6πηr) at once; at V = mgd/(ne) it hangs still. Oil 886 kg/m³ (buoyancy of air
+       ignored, as in the book's three forces), air η = 1.81 × 10⁻⁵ Pa s, d = 1.5 cm. */
+    const MIL = { rho: 886, eta: 1.81e-5, d: 0.015, g: 9.81 };
+    function millikan(p) {
+        const r = (p.radius_um || 1) * 1e-6, n = p.n != null ? p.n : 3, V = p.voltage != null ? p.voltage : null, K = SCI.K;
+        const m = 4 / 3 * Math.PI * r ** 3 * MIL.rho, W = m * MIL.g, q = n * K.e;
+        const Vbal = W * MIL.d / q, Vuse = V == null ? Vbal : V, Fe = q * Vuse / MIL.d;
+        const v = (W - Fe) / (6 * Math.PI * MIL.eta * r);           // + = falling
+        return { r, n, q, m, weight: W, V: Vuse, V_balance: Vbal, electric: Fe, v, drag: Math.abs(v) * 6 * Math.PI * MIL.eta * r, v_free: W / (6 * Math.PI * MIL.eta * r) };
+    }
+    F.register('millikan', {
+        title: 'Millikan\'s oil drop apparatus: a charged drop between two plates, seen through a telescope',
+        use_when: 'NCERT Chem 11 Fig 2.3: atomiser, charged plates, X-rays ionising the air, telescope; the forces on a drop '
+            + '(gravity, electric, viscous drag); q = ne. To understand it: change the drop size, its charge n and the plate '
+            + 'voltage; Play shows it fall, rise or hang still; the readout gives the balancing voltage V = mgd/(ne).',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            radius_um: { type: 'number', min: 0.3, max: 3, desc: 'drop radius, μm (a slider; default 1)' },
+            n: { type: 'number', min: 0, max: 10, desc: 'charges on the drop, q = ne (a slider; default 3)' },
+            voltage: { type: 'number', min: 0, max: 2000, desc: 'plate voltage, V (a slider; default: the voltage that holds the drop still)' },
+            why: { type: 'boolean', desc: 'arrows for the three forces on the observed drop' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: the drop moves (speed shown ×2000 so it can be seen)' }
+        },
+        parts: 'chamber, top_plate, bottom_plate, atomizer, telescope, xray, drop, forces',
+        example: {},
+        validate(p) { const e = checkParams(this.params, p); if (p.n != null && !Number.isInteger(p.n)) e.push('n must be a whole number'); return e; },
+        controls: p => [p.radius_um != null && { param: 'radius_um', label: 'drop radius', min: 0.4, max: 2.5, step: 0.05, unit: 'μm' }, p.n != null && { param: 'n', label: 'charges n (q = ne)', min: 0, max: 8, step: 1 },
+            p.voltage != null && { param: 'voltage', label: 'plate voltage', min: 0, max: 1500, step: 5, unit: 'V' }].filter(Boolean),
+        animate: { param: 'at', end: () => 6, label: 't' },
+        compute: millikan,
+        readout(p) {
+            const c = millikan(p), still = Math.abs(c.v) < 1e-8;
+            return [['charge q = ne', `${c.n} × 1.602 × 10⁻¹⁹ = ${sci3(c.q, 'C')}`], ['weight mg', sci3(c.weight, 'N')], ['electric force qE', sci3(c.electric, 'N')],
+                ['drop', still ? 'hangs still: qE = mg' : `${c.v > 0 ? 'falls' : 'rises'} at ${sci3(Math.abs(c.v) * 1e6, 'μm/s')} (drag 6πηrv balances the rest)`, still ? 'good' : undefined],
+                ['voltage that holds it', `${num(c.V_balance, 1)} V = mgd/(ne)`], ['falling with no field', sci3(c.v_free * 1e6, 'μm/s')]];
+        },
+        render(p, id, label) {
+            const c = millikan(p), W = 680, H = 470, cx = 330, top = 120, bot = 330;
+            let s = APP.defs(id) + `<defs><linearGradient id="${id}-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9B9D9"/><stop offset="0.45" stop-color="#FBE9F3"/><stop offset="1" stop-color="#D79AC4"/></linearGradient>`
+                + `<radialGradient id="${id}-pt" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#BEE6FB"/><stop offset="1" stop-color="#4EA8DE"/></radialGradient>`
+                + `<radialGradient id="${id}-pb" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FDE0C4"/><stop offset="1" stop-color="#F0A35E"/></radialGradient></defs>`;
+            // the chamber: a cylinder
+            s += part(id, 'chamber', `<path d="M${cx - 150},${top - 30} V${bot + 50} A150,32 0 0 0 ${cx + 150},${bot + 50} V${top - 30}" style="fill:url(#${id}-cyl);stroke:var(--ink)" stroke-width="1.4"/>`
+                + `<ellipse cx="${cx}" cy="${top - 30}" rx="150" ry="32" style="fill:#F4D6E8;stroke:var(--ink)" stroke-width="1.4"/>`);
+            // the plates: top + (blue, with the small hole), bottom − (orange)
+            s += part(id, 'top_plate', `<ellipse cx="${cx}" cy="${top}" rx="132" ry="26" style="fill:url(#${id}-pt);stroke:var(--ink)" stroke-width="1"/><ellipse cx="${cx}" cy="${top}" rx="5" ry="2" style="fill:#1D3A5C"/>`
+                + tx(cx + 60, top - 70, 'Charged plate (+)', { size: 14 }) + ln(cx + 70, top - 64, cx + 40, top - 6, 'ink', 1.1) + tx(W - 10, top + 4, 'Small hole', { size: 14, anchor: 'end' }) + ln(W - 84, top, cx + 8, top, 'ink', 1));
+            s += part(id, 'bottom_plate', `<ellipse cx="${cx}" cy="${bot}" rx="132" ry="26" style="fill:url(#${id}-pb);stroke:var(--ink)" stroke-width="1"/>`
+                + tx(cx - 70, bot + 110, 'Charged plate (−)', { size: 14, anchor: 'middle' }) + ln(cx - 70, bot + 96, cx - 50, bot + 14, 'ink', 1.1));
+            // the atomiser spraying droplets above the top plate
+            let mist = '';
+            for (let i = 0; i < 40; i++) { const x = cx - 50 + ((i * 53) % 120), y = top - 52 + ((i * 29) % 20); mist += `<circle cx="${x}" cy="${y}" r="1.7" style="fill:#E8C30F"/>`; }
+            s += part(id, 'atomizer', `<path d="M${cx - 260},${top - 50} q-26,-4 -26,14 q0,18 26,14 l50,-6 v-16 Z" style="fill:#9A9EA6;stroke:var(--ink)" stroke-width="1"/>` + ln(cx - 210, top - 44, cx - 150, top - 44, 'ink', 2)
+                + `<rect x="${cx - 230}" y="${top - 38}" width="26" height="28" rx="3" style="fill:#F6F0C8;stroke:var(--ink)" stroke-width="1"/>` + mist
+                + tx(cx - 262, top - 60, 'Atomizer', { size: 14 }) + tx(cx - 120, top - 76, 'Oil droplets', { size: 14 }) + ln(cx - 80, top - 70, cx - 40, top - 28, 'ink', 1));
+            // telescope and X-rays
+            s += part(id, 'telescope', `<path d="M${cx - 290},${(top + bot) / 2 - 8} h120 v16 h-120 Z" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/><rect x="${cx - 300}" y="${(top + bot) / 2 - 11}" width="14" height="22" style="fill:#555"/>`
+                + tx(cx - 290, (top + bot) / 2 + 34, 'Telescope', { size: 14 }));
+            s += part(id, 'xray', arr(id, W - 40, (top + bot) / 2 - 10, cx + 160, (top + bot) / 2 - 10, 'red', 2) + tx(W - 12, (top + bot) / 2 + 14, 'X-ray from', { size: 14, anchor: 'end' }) + tx(W - 12, (top + bot) / 2 + 30, 'the source', { size: 14, anchor: 'end' }));
+            // the observed drop: its height follows its real speed (shown ×2000), bouncing back to the middle at the plates
+            const span = bot - top - 50, mid = (top + bot) / 2;
+            let dy = 0;
+            if (p.at != null) { const travel = c.v * 2000 * p.at * 1e3; dy = ((travel % (2 * span)) + 2 * span) % (2 * span); dy = (dy > span ? 2 * span - dy : dy) - span / 2; }
+            const yd = mid + dy;
+            s += part(id, 'drop', `<circle cx="${cx}" cy="${num(yd, 1)}" r="6" style="fill:#E8B90F;stroke:#8A6A00" stroke-width="1"/>` + tx(cx + 30, bot + 96, 'Oil droplet', { size: 14 }) + tx(cx + 30, bot + 112, 'under observation', { size: 14 }) + ln(cx + 40, bot + 84, cx + 4, yd + 8, 'ink', 1));
+            if (p.why) {
+                const k = 46 / Math.max(c.weight, c.electric, c.drag, 1e-30);
+                let f = arr(id, cx, yd + 8, cx, yd + 8 + c.weight * k, 'red', 2.6) + tx(cx + 8, yd + 14 + c.weight * k, 'mg', { size: 15, color: 'red' });
+                if (c.electric) f += arr(id, cx, yd - 8, cx, yd - 8 - c.electric * k, 'v', 2.6) + tx(cx + 8, yd - 4 - c.electric * k, 'qE', { size: 15, color: 'v' });
+                if (c.drag > 1e-25) { const dir = c.v > 0 ? -1 : 1; f += arr(id, cx - 14, yd, cx - 14, yd + dir * c.drag * k, 'green', 2.4) + tx(cx - 20, yd + dir * c.drag * k, 'drag', { size: 14, anchor: 'end', color: 'green' }); }
+                s += part(id, 'forces', f);
+            }
+            if (p.values !== false && (p.voltage != null || p.n != null || p.radius_um != null)) s += tx(W - 10, 26, Math.abs(c.v) < 1e-8 ? 'drop hangs still: qE = mg' : `drop ${c.v > 0 ? 'falls' : 'rises'} at ${num(Math.abs(c.v) * 1e6, 1)} μm/s`, { size: 16, anchor: 'end', color: Math.abs(c.v) < 1e-8 ? 'green' : 'ink' });
+            return figure(id, W, H, s, label || 'The Millikan oil drop apparatus for measuring charge e');
+        }
+    });
+
+    /* ================================================================ RUTHERFORD SCATTERING (NCERT Chem 11 Fig 2.5)
+       An α particle (charge 2e, energy K) aimed with impact parameter b at a nucleus of charge Ze: the closest a head-on
+       one gets is d₀ = 2Z·ke²/K (ke² = 1.44 MeV fm), and it turns through θ = 2 arctan(d₀ / 2b). Paths are integrated from
+       Coulomb's law. Fraction turned back (θ > 90°) by a foil of thickness t: n t π (d₀/2)² (single scattering). In a
+       Thomson atom the same charge is spread over the whole atom (R ≈ 0.14 nm for gold) and the largest deflection is only
+       about d₀/R radians — a few hundredths of a degree. */
+    const KE2 = 1.43996;                                   // ke², MeV fm
+    const RU_TARGET = { Au: { Z: 79, n: 5.90e28, R: 0.144e-9 }, Ag: { Z: 47, n: 5.86e28, R: 0.144e-9 }, Al: { Z: 13, n: 6.03e28, R: 0.143e-9 } };
+    function ruFacts(p) {
+        const K = p.energy_MeV || 5, T = RU_TARGET[p.target || 'Au'], d0 = 2 * T.Z * KE2 / K;            // fm
+        const b = p.b_fm != null ? p.b_fm : 40, theta = 2 * Math.atan(d0 / (2 * b)) * 180 / Math.PI;
+        const rmin = d0 / 2 * (1 + Math.sqrt(1 + (2 * b / d0) ** 2));                                    // closest approach at impact parameter b
+        const t = (p.foil_nm || 100) * 1e-9, back = T.n * t * Math.PI * (d0 * 1e-15 / 2) ** 2;
+        return { d0_fm: d0, b_fm: b, theta_deg: theta, closest_fm: rmin, back_fraction: back, one_in: Math.round(1 / back), thomson_max_deg: (d0 * 1e-15 / T.R) * 180 / Math.PI, Z: T.Z, K };
+    }
+    // a path in units of d₀: start far left at height b, integrate a repulsive 1/r² force (head-on turning point at 1)
+    function ruPath(bd, steps = 900) {
+        let x = -14, y = bd, vx = 1, vy = 0;
+        const pts = [[x, y]], dt = 0.04, k = 0.5;                                         // ½ m v² = k / d₀ with m = v = d₀ = 1
+        for (let i = 0; i < steps; i++) {
+            const acc = (px, py) => { const r = Math.hypot(px, py), f = k / (r * r * r); return [f * px, f * py]; };
+            const [ax, ay] = acc(x, y), [ax2, ay2] = acc(x + vx * dt / 2, y + vy * dt / 2);
+            vx += ax2 * dt; vy += ay2 * dt; x += vx * dt; y += vy * dt;
+            if (i % 3 === 0) pts.push([x, y]);
+            if (Math.hypot(x, y) > 16) break;
+        }
+        return pts;
+    }
+    // a whole path across a window: straight in from xmin, the Coulomb turn near the nucleus (nx, ny), straight out
+    function ruScreenPath(bd, nx, ny, S, xmin, xmax, ymin, ymax) {
+        const core = ruPath(bd, 1400).map(([x, y]) => [nx + x * S, ny - y * S]);
+        const pts = [[xmin, core[0][1]], ...core];
+        const a = core[core.length - 2], b = core[core.length - 1], dx = b[0] - a[0], dy = b[1] - a[1];
+        let t = 1e9;
+        if (dx > 1e-9) t = Math.min(t, (xmax - b[0]) / dx); if (dx < -1e-9) t = Math.min(t, (xmin - b[0]) / dx);
+        if (dy > 1e-9) t = Math.min(t, (ymax - b[1]) / dy); if (dy < -1e-9) t = Math.min(t, (ymin - b[1]) / dy);
+        if (t > 0 && t < 1e9) pts.push([b[0] + dx * t, b[1] + dy * t]);
+        return pts;
+    }
+    const ptsD = pts => pts.map(([x, y], j) => `${j ? 'L' : 'M'}${num(x, 1)},${num(y, 1)}`).join(' ');
+    F.register('rutherford', {
+        title: 'Rutherford\'s α-particle scattering: the apparatus, a schematic gold foil, and one path near a nucleus',
+        use_when: 'NCERT Chem 11 Fig 2.5 (A apparatus, B schematic view of the foil); Physics 12 Atoms. Most α particles pass '
+            + 'straight through, a few are deflected, about 1 in 10⁴–10⁵ bounces back. To understand it: aim one α particle '
+            + '(impact parameter, energy, target) — θ = 2 arctan(d₀/2b); the "why" mode compares a Thomson atom (≈ 0.02° at most) '
+            + 'with a nucleus.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mode: { type: 'string', enum: ['book', 'apparatus', 'foil', 'single', 'why'], desc: '"book": A above B (default); "single": one α near one nucleus (sliders); "why": Thomson atom against a nucleus' },
+            b_fm: { type: 'number', min: 1, max: 300, desc: 'single: impact parameter, fm (a slider; default 40)' },
+            energy_MeV: { type: 'number', min: 1, max: 10, desc: 'α energy, MeV (default 5)' },
+            target: { type: 'string', enum: ['Au', 'Ag', 'Al'], desc: 'foil element (default gold)' },
+            foil_nm: { type: 'number', min: 10, max: 1000, desc: 'foil thickness, nm (default 100, as in the book)' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: α particles fly' }
+        },
+        parts: 'source, lead_plate, foil, screen, flashes, nuclei, paths, nucleus, path',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.mode === 'single' ? [{ param: 'b_fm', label: 'aim (impact parameter b)', min: 2, max: 250, step: 1, unit: 'fm' }].concat(p.energy_MeV != null ? [{ param: 'energy_MeV', label: 'α energy', min: 1, max: 10, step: 0.5, unit: 'MeV' }] : []) : []),
+        animate: { param: 'at', end: p => (p.mode === 'single' || p.mode === 'why' ? 4 : p.mode === 'foil' ? 0 : 6), label: 't' },
+        compute: ruFacts,
+        readout(p) {
+            const f = ruFacts(p);
+            return [['closest approach head-on d₀', `${num(f.d0_fm, 1)} fm (nucleus of gold ≈ 7 fm, atom ≈ 144 000 fm)`],
+                ...(p.mode === 'single' ? [['deflection θ = 2 arctan(d₀/2b)', `${num(f.theta_deg, 1)}°`], ['closest it comes', `${num(f.closest_fm, 1)} fm`]] : []),
+                ['turned back by the foil (θ > 90°)', `about 1 in ${f.one_in.toLocaleString('en-US')} (NCERT: ~1 in 20 000)`],
+                ['largest turn by a Thomson atom', `≈ ${num(f.thomson_max_deg, 3)}°`]];
+        },
+        render(p, id, label) {
+            const mode = p.mode || 'book', f = ruFacts(p);
+            if (mode === 'single' || mode === 'why') {
+                const W = 760, H = 380;
+                let s = '';
+                const drawPanel = (x0, w, kind, title) => {
+                    const cid = `${id}-clip-${kind}`;
+                    let g = `<defs><clipPath id="${cid}"><rect x="${x0}" y="40" width="${w}" height="300" rx="8"/></clipPath></defs><rect x="${x0}" y="40" width="${w}" height="300" rx="8" style="fill:#F7F8FB;stroke:var(--pencil)" stroke-width="1"/>` + tx(x0 + w / 2, 30, title, { size: 16, anchor: 'middle', weight: 700 });
+                    const cx = x0 + w * 0.55, cy = 190, S = kind === 'single' ? 60 : 22;
+                    if (kind === 'thomson') {
+                        g += `<circle cx="${cx}" cy="${cy}" r="110" style="fill:#F6C7A0;opacity:.6"/>` + tx(cx, cy + 128, 'positive charge spread through the atom', { size: 13, anchor: 'middle', color: 'pencil' });
+                        for (let i = -3; i <= 3; i++) g += ln(x0 + 10, cy + i * 24, x0 + w - 10, cy + i * 24 + i * 0.05, 'red', 1.8);
+                        g += tx(x0 + w / 2, 330, `every path bends by less than ${num(f.thomson_max_deg, 2)}°`, { size: 14, anchor: 'middle' });
+                    } else {
+                        g += `<circle cx="${cx}" cy="${cy}" r="5" style="fill:#C8102E"/>` + tx(cx + 8, cy + 18, kind === 'single' ? `nucleus (Z = ${f.Z})` : 'nucleus', { size: 13 });
+                        const bs = kind === 'single' ? [f.b_fm / f.d0_fm] : [-3, -1.6, -0.9, -0.45, -0.15, 0.15, 0.45, 0.9, 1.6, 3];
+                        let pd = '';
+                        bs.forEach(bd => {
+                            const pts = ruScreenPath(bd, cx, cy, S, x0, x0 + w, 40, 340), tt = p.at == null ? 1 : clamp(p.at / 3.5, 0, 1), m = Math.max(2, Math.round(pts.length * tt));
+                            pd += `<path d="${ptsD(pts.slice(0, m))}" style="fill:none;stroke:${kind === 'single' ? '#E8262E' : 'var(--fig-v)'}" stroke-width="${kind === 'single' ? 2.6 : 1.6}"/>`;
+                        });
+                        g += `<g clip-path="url(#${cid})">${pd}</g>`;
+                        if (kind === 'single') g += dim(id, x0 + 40, cy, x0 + 40, cy - f.b_fm / f.d0_fm * S, 'pencil') + tx(x0 + 48, cy - f.b_fm / f.d0_fm * S / 2 + 5, 'b', { size: 15, color: 'pencil' }) + ln(x0 + 30, cy, cx, cy, 'pencil', 0.8, '3 3')
+                            + tx(x0 + w - 10, 330, `θ = ${num(f.theta_deg, 1)}°, closest ${num(f.closest_fm, 0)} fm`, { size: 15, anchor: 'end', weight: 700 });
+                        else g += tx(x0 + w / 2, 330, 'close passes are turned through large angles', { size: 14, anchor: 'middle' });
+                    }
+                    return g;
+                };
+                if (mode === 'single') s += part(id, 'path', drawPanel(20, W - 40, 'single', `one α particle (${f.K} MeV) aimed at ${p.target || 'Au'}: lengths in units of d₀ = ${num(f.d0_fm, 1)} fm`));
+                else s += part(id, 'paths', drawPanel(20, 350, 'thomson', 'Thomson atom') + drawPanel(390, 350, 'nuclear', 'nuclear atom (zoomed in)'));
+                return figure(id, W, H, s, label || 'α particle near a nucleus');
+            }
+            // the book: A (apparatus) above B (schematic foil)
+            const showA = mode !== 'foil', showB = mode !== 'apparatus', W = 760, H = (showA ? 270 : 0) + (showB ? 330 : 0);
+            let s = APP.defs(id), y0 = 0;
+            if (showA) {
+                const cy = 120, fx = 520;
+                s += part(id, 'source', `<path d="M40,${cy - 36} h62 l14,-12 v62 l-14,12 h-62 Z" style="fill:#9EA3AB;stroke:var(--ink)" stroke-width="1"/><path d="M102,${cy - 36} l14,-12 h-62 l-14,12 Z" style="fill:#C3C7CD;stroke:var(--ink)" stroke-width="1"/>`
+                    + tx(76, cy + 66, 'Source of', { size: 14, anchor: 'middle' }) + tx(76, cy + 82, 'alpha particles', { size: 14, anchor: 'middle' }) + ln(76, cy + 52, 80, cy, 'ink', 1));
+                s += part(id, 'lead_plate', `<path d="M210,${cy - 50} l12,-10 v90 l-12,10 Z" style="fill:#6E747C"/><rect x="198" y="${cy - 50}" width="12" height="100" style="fill:#9EA3AB;stroke:var(--ink)" stroke-width="1"/>` + tx(204, cy + 70, 'Lead plate', { size: 14, anchor: 'middle' }));
+                // the circular screen: a cylinder band around the foil
+                s += part(id, 'screen', `<path d="M380,${cy - 70} A150,40 0 0 1 680,${cy - 70} V${cy + 40} A150,40 0 0 1 380,${cy + 40} Z" style="fill:#C9CDD3;stroke:var(--ink)" stroke-width="1.2"/>`
+                    + `<ellipse cx="530" cy="${cy - 70}" rx="150" ry="40" style="fill:#F2F3F5;stroke:var(--ink)" stroke-width="1.2"/>` + tx(500, cy + 106, 'Photographic plate', { size: 14, anchor: 'middle' }) + ln(500, cy + 92, 470, cy + 66, 'ink', 1));
+                s += part(id, 'foil', `<path d="M${fx - 10},${cy - 22} l22,-10 v40 l-22,10 Z" style="fill:#F2C21B;stroke:#8A6A00" stroke-width="1"/>` + tx(fx + 40, cy - 90, 'Gold foil', { size: 14 }) + ln(fx + 38, cy - 86, fx + 4, cy - 12, 'ink', 1));
+                s += ln(90, cy - 4, fx, cy - 4, '#E8862E', 2);
+                // deflected paths and flashes on the screen (directions real-looking; large angles made common so they show)
+                let fl = '';
+                [-160, -120, -70, -35, -15, 10, 25, 55, 100, 150, 175].forEach((a, i) => {
+                    const r = 150, ex = 530 + r * Math.cos(a * Math.PI / 180), ey = cy - 15 + 40 * Math.sin(a * Math.PI / 180) * 0.6 + (i % 3) * 6;
+                    fl += `<line x1="${fx}" y1="${cy - 6}" x2="${num(ex, 1)}" y2="${num(ey, 1)}" style="stroke:var(--ink)" stroke-width="0.9" stroke-dasharray="3 3"/>` + tx(ex, ey + 5, '✶', { size: 15, anchor: 'middle' });
+                });
+                s += part(id, 'flashes', fl) + tx(W / 2, 258, 'A. Rutherford’s scattering experiment', { size: 16, anchor: 'middle', weight: 700 });
+                y0 = 270;
+            }
+            if (showB) {
+                // a few gold nuclei (enlarged, not to scale) and computed paths
+                const cx0 = 260, cy0 = y0 + 150, sp = 70, S = 4;
+                let g = '';
+                const nuc = [];
+                for (let i = 0; i < 3; i++) for (let j = -2; j <= 2; j++) if ((i + j) % 2 === 0 || i === 1) nuc.push([cx0 + i * sp, cy0 + j * 40 + (i % 2) * 20]);
+                nuc.forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="11" style="fill:#7EC8F2;stroke:#2E86C1" stroke-width="1"/><circle cx="${x}" cy="${y}" r="4" style="fill:#1B4F8A"/>`; });
+                s += part(id, 'nuclei', g);
+                // the nuclei are drawn hugely enlarged; the paths use their true size: 1 px ≈ 2 d₀ here, so lines between the
+                // rows bend by only a few degrees, and only a few aimed almost at a nucleus are turned far (as in the book)
+                let paths = '';
+                const Sd = 0.5, lines = [];
+                for (let k = -6; k <= 5; k++) lines.push({ y: cy0 + k * 20 + 10 });
+                lines.push({ y: nuc[4][1], nucleus: nuc[4], bd: 1.2 }, { y: nuc[7][1], nucleus: nuc[7], bd: -0.35 }, { y: nuc[2][1], nucleus: nuc[2], bd: 0.12 });
+                lines.forEach(L => {
+                    let best = L.nucleus ? { bd: L.bd, nx: L.nucleus[0], ny: L.nucleus[1] } : null;
+                    if (!best) nuc.forEach(([nx, ny]) => { const bd = (ny - L.y) / Sd; if (!best || Math.abs(bd) < Math.abs(best.bd)) best = { bd, nx, ny }; });
+                    const pts = ruScreenPath(best.bd, best.nx, best.ny, Sd, 60, 640, y0 + 40, y0 + 290);
+                    paths += `<path d="${ptsD(pts)}" style="fill:none;stroke:var(--ink)" stroke-width="1.1" marker-end="url(#${id}-ink)"/>`;
+                });
+                s += part(id, 'paths', paths) + tx(70, y0 + 34, 'Beam of α particles', { size: 14 }) + tx(cx0 + sp, y0 + 34, 'Thin gold foil', { size: 14, anchor: 'middle' })
+                    + tx(W / 2, y0 + 316, 'B. Schematic molecular view of the gold foil (nuclei hugely enlarged)', { size: 16, anchor: 'middle', weight: 700 });
+            }
+            return figure(id, W, H, s, label || 'Schematic view of Rutherford’s scattering experiment');
+        }
+    });
+
+    /* ================================================================ PHOTOELECTRIC EFFECT (NCERT Chem 11 Fig 2.9)
+       Einstein: hν = W₀ + ½mv². Below ν₀ = W₀/h nothing comes out however bright the light; above it each photon frees
+       one electron at once, with K = hν − W₀ whatever the brightness; brightness sets how many (the current). W₀ from the
+       book's Table 2.2 (eV). The "why" mode sets the classical expectation beside what is seen. */
+    const WORK = { Li: 2.42, Na: 2.3, K: 2.25, Mg: 3.7, Cu: 4.8, Ag: 4.3 };
+    function photo(p) {
+        const K = SCI.K, W0 = WORK[p.metal || 'K'], lam = p.wavelength_nm || 400, I = p.intensity != null ? p.intensity : 1;
+        const Eph = K.h * K.c / (lam * 1e-9) / K.e, KE = Eph - W0, on = KE > 0;
+        return { metal: p.metal || 'K', W0_eV: W0, threshold_hz: W0 * K.e / K.h, threshold_nm: K.h * K.c / (W0 * K.e) * 1e9, photon_eV: Eph, frequency_hz: K.c / (lam * 1e-9),
+            ejected: on, KE_eV: on ? KE : 0, KE_J: on ? KE * K.e : 0, speed: on ? Math.sqrt(2 * KE * K.e / K.me) : 0, intensity: I, current_rel: on ? I : 0, stopping_V: on ? KE : 0 };
+    }
+    F.register('photoelectric', {
+        title: 'Photoelectric effect: light on a clean metal in a vacuum ejects electrons (and when it does not)',
+        use_when: 'NCERT Chem 11 Fig 2.9 and Table 2.2; Physics 12 dual nature: threshold frequency, no time lag, number of electrons ∝ '
+            + 'brightness, kinetic energy ½mv² = h(ν − ν₀) independent of brightness. To understand it: change the wavelength, '
+            + 'the brightness and the metal; bars compare hν with W₀; the "why" mode shows what classical physics predicted.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            wavelength_nm: { type: 'number', min: 200, max: 800, desc: 'light wavelength, nm (a slider; default 400)' },
+            intensity: { type: 'number', min: 0, max: 3, desc: 'brightness, relative (a slider; default 1)' },
+            metal: { type: 'string', enum: Object.keys(WORK), desc: 'metal surface (Table 2.2; default K)' },
+            mode: { type: 'string', enum: ['apparatus', 'energy', 'why'], desc: '"apparatus" Fig 2.9 (default); "energy": hν against W₀ bars; "why": classical vs observed' },
+            values: { type: 'boolean', desc: 'false hides the readings' },
+            at: { type: 'number', min: 0, desc: 'time when played: photons arrive, electrons fly to the detector' }
+        },
+        parts: 'light, metal, electrons, detector, chamber, ammeter, battery, bars',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => [p.wavelength_nm != null && { param: 'wavelength_nm', label: 'wavelength', min: 250, max: 750, step: 5, unit: 'nm' }, p.intensity != null && { param: 'intensity', label: 'brightness', min: 0, max: 3, step: 0.1 }].filter(Boolean),
+        animate: { param: 'at', end: p => (p.mode === 'why' ? 0 : 6), label: 't' },
+        compute: photo,
+        readout(p) {
+            const c = photo(p);
+            return [['photon energy hν', `${num(c.photon_eV, 2)} eV (λ = ${p.wavelength_nm || 400} nm)`], [`work function W₀ of ${c.metal}`, `${c.W0_eV} eV (NCERT Table 2.2)`],
+                ['threshold', `ν₀ = ${sci3(c.threshold_hz, 'Hz')}, λ₀ = ${Math.round(c.threshold_nm)} nm`],
+                ['electrons', c.ejected ? `ejected at once: ½mv² = hν − W₀ = ${num(c.KE_eV, 2)} eV, v = ${sci3(c.speed, 'm/s')}` : 'none, however bright the light', c.ejected ? 'good' : 'bad'],
+                ['current', c.ejected ? `∝ brightness: ${num(c.current_rel, 1)} (relative)` : '0']];
+        },
+        render(p, id, label) {
+            const c = photo(p), mode = p.mode || 'apparatus', W = 700, H = 440, lam = p.wavelength_nm || 400;
+            const col = SCI.wavelengthColour(lam) || (lam < 380 ? '#7A3CC8' : '#8A1F1F');
+            if (mode === 'energy' || mode === 'why') {
+                let s = '';
+                const base = 360, k = 52, bx = 120;
+                const bar = (x, v, colr, lab, top) => `<rect x="${x}" y="${num(base - v * k, 1)}" width="80" height="${num(v * k, 1)}" style="fill:${colr}"/>` + tx(x + 40, base + 22, lab, { size: 15, anchor: 'middle' }) + tx(x + 40, base - v * k - 8, top, { size: 15, anchor: 'middle', weight: 700 });
+                s += ln(60, base, 480, base, 'ink', 1.4);
+                s += part(id, 'bars', bar(bx, c.photon_eV, col, 'photon hν', `${num(c.photon_eV, 2)} eV`) + bar(bx + 130, c.W0_eV, '#9EA3AB', `W₀ (${c.metal})`, `${c.W0_eV} eV`)
+                    + (c.ejected ? bar(bx + 260, c.KE_eV, '#2B7BC9', 'electron ½mv²', `${num(c.KE_eV, 2)} eV`) : tx(bx + 300, base - 30, 'no electron:', { size: 15, anchor: 'middle', color: 'red' }) + tx(bx + 300, base - 12, 'hν < W₀', { size: 15, anchor: 'middle', color: 'red' })));
+                s += tx(270, 40, c.ejected ? 'one photon gives all its energy to one electron: hν = W₀ + ½mv²' : 'one photon has too little energy, and photons do not add up', { size: 16, anchor: 'middle' });
+                if (mode === 'why') {
+                    const rows = [['brighter light', 'more energy per electron, faster electrons', 'more electrons, same speed'], ['dim light', 'a delay while energy builds up', 'no delay at all'],
+                        ['red light on K', 'works if bright enough', 'never: ν < ν₀']];
+                    let t = tx(520, 90, 'classical waves predicted', { size: 14, weight: 700 }) + tx(520, 230, 'what is seen (photons)', { size: 14, weight: 700, color: 'green' });
+                    rows.forEach(([a, b, cc], i) => { t += tx(520, 112 + i * 34, `${a}: ${b}`, { size: 13 }) + tx(520, 252 + i * 34, `${a}: ${cc}`, { size: 13, color: 'green' }); });
+                    s += part(id, 'why', t);
+                    return figure(id, 960, H, s, label || 'Photoelectric effect: classical prediction and observation');
+                }
+                return figure(id, 520, H, s, label || 'Photoelectric effect: photon energy and work function');
+            }
+            let s = APP.defs(id);
+            const cx = 330, cy = 200;
+            s += part(id, 'chamber', `<rect x="${cx - 190}" y="${cy - 150}" width="380" height="270" rx="16" style="fill:url(#${id}-glass);stroke:var(--ink)" stroke-width="1.6"/>` + tx(cx + 170, cy + 140, 'Vacuum chamber', { size: 15, anchor: 'end' }));
+            s += part(id, 'metal', `<path d="M${cx - 150},${cy + 70} l200,0 l40,-30 l-200,0 Z" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/>` + tx(cx - 140, cy + 96, 'Metal surface', { size: 15 }));
+            s += part(id, 'detector', `<rect x="${cx + 70}" y="${cy - 120}" width="90" height="46" rx="6" style="fill:#5D6D7E;stroke:var(--ink)" stroke-width="1"/>` + `<text x="${cx + 115}" y="${cy - 92}" font-size="14" text-anchor="middle" style="fill:#fff">Detector</text>`);
+            // light rays (brightness = how many) coming in from upper left
+            const nr = Math.max(0, Math.round(c.intensity * 4));
+            let rays = '';
+            for (let i = 0; i < nr; i++) { const x0 = 40 + i * 18, y0 = 20 + i * 4, x1 = cx - 90 + i * 20, y1 = cy + 52; rays += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:${col}" stroke-width="3" opacity=".85"/>`; }
+            s += part(id, 'light', rays + tx(30, 16, `Light (${lam} nm)`, { size: 15 }));
+            // electrons flying from the surface to the detector, faster when K is larger
+            if (c.ejected) {
+                let e = '';
+                const t = p.at, n = Math.max(1, Math.round(c.intensity * 5)), spd = 0.25 + Math.min(1.5, Math.sqrt(c.KE_eV)) * 0.5;
+                for (let i = 0; i < n; i++) {
+                    const ph = t == null ? 0.25 + i * 0.13 : ((t * spd + i / n) % 1), x = cx - 70 + i * 22 + ph * (130 - i * 10), y = cy + 46 - ph * 190;
+                    e += `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="6" style="fill:#2B7BC9"/><text x="${num(x, 1)}" y="${num(y + 3, 1)}" font-size="9" text-anchor="middle" style="fill:#fff">−</text>`;
+                }
+                s += part(id, 'electrons', e + tx(cx - 20, cy - 10, 'Electrons', { size: 15 }));
+            } else s += tx(cx - 60, cy, 'no electrons (hν < W₀)', { size: 15, color: 'red' });
+            // circuit: ammeter and battery
+            s += part(id, 'ammeter', `<path d="M${cx + 160},${cy - 98} H${cx + 250} V${cy + 160} H${cx + 60} M${cx},${cy + 160} H${cx - 230} V${cy + 55} H${cx - 150}" style="fill:none;stroke:var(--ink)" stroke-width="1.4"/>` + APP.ammeter(cx + 250, cy + 40) + tx(cx + 274, cy + 46, 'Ammeter', { size: 14 }));
+            s += part(id, 'battery', APP.cells(cx + 4, cy + 160, 4) + tx(cx + 20, cy + 190, 'Battery', { size: 14, anchor: 'middle' }) + tx(cx - 10, cy + 150, '−', { size: 16 }) + tx(cx + 46, cy + 150, '+', { size: 16 }));
+            if (p.values !== false) s += tx(W - 10, H - 6, c.ejected ? `K = ${num(c.KE_eV, 2)} eV per electron; current ∝ brightness` : `below threshold (λ₀ = ${Math.round(c.threshold_nm)} nm for ${c.metal})`, { size: 14, anchor: 'end', color: c.ejected ? 'ink' : 'red' });
+            return figure(id, W, H, s, label || 'Equipment for studying the photoelectric effect');
+        }
+    });
+
+    /* ================================================================ THERMOMETERS (NCERT Chem 11 Fig 1.8; Physics, thermal properties)
+       Kelvin, Celsius and Fahrenheit side by side, every mark from the book's equations: K = °C + 273.15 and
+       °F = 9/5 °C + 32, on linear scales (the book's drawing spaces its marks unevenly: 0→25 °C is longer than 37→100 °C).
+       The book prints 373 K, 310 K and 298 K; the equation gives 373.15 K, 310.15 K and 298.15 K, and the figure says so.
+       To understand it: one temperature moves all three columns together, the graduations show why a Fahrenheit degree
+       is smaller (180 of them between freezing and boiling, against 100), the named points can be tapped, and going
+       down far enough shows absolute zero, below which the Kelvin scale has no numbers. */
+    const THERMO_POINTS = [[100, 'Boiling point', 'of water'], [37, 'Human body', 'temperature'], [25, 'Room', 'temperature'], [0, 'Freezing point', 'of water']];
+    const toK = c => c + 273.15, toF = c => 9 / 5 * c + 32;
+    const tnum = (v, d = 2) => num(v, d).replace(/^-/, '−');
+    reg('thermometers', {
+        title: 'Thermometers: Kelvin, Celsius and Fahrenheit scales together',
+        use_when: 'Temperature scales (NCERT Chem 11 Fig 1.8; Physics, thermal properties of matter): K = °C + 273.15, '
+            + '°F = 9/5 °C + 32; boiling and freezing points of water, body and room temperature. With T_C (a slider) all three '
+            + 'columns move together, the graduations show 100 Celsius degrees = 180 Fahrenheit degrees, the named points can '
+            + 'be tapped, and absolute zero (0 K = −273.15 °C) appears when it is cold enough.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            T_C: { type: 'number', min: -273.15, max: 400, desc: 'temperature, °C: the understanding view (a slider); without it, the book figure' },
+            values: VALUES
+        },
+        parts: 'kelvin, celsius, fahrenheit, point-<°C> (each named point), absolute-zero',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.T_C != null ? [{ param: 'T_C', label: 'temperature', min: -273.15, max: 150, step: 0.05, unit: '°C', digits: 2 }] : []),
+        act(p, action) {
+            const m = /^go:(-?[\d.]+)$/.exec(action || '');
+            return m && p.T_C != null ? Object.assign({}, p, { T_C: +m[1] }) : null;
+        },
+        compute(p) {
+            const c = p.T_C != null ? p.T_C : 25;
+            const near = THERMO_POINTS.find(([pc]) => Math.abs(pc - c) < 0.01);
+            return { celsius: c, kelvin: toK(c), fahrenheit: toF(c), point: near ? `${near[1]} ${near[2]}` : null,
+                points: THERMO_POINTS.map(([pc, a, b]) => ({ name: `${a} ${b}`, celsius: pc, kelvin: toK(pc), fahrenheit: toF(pc) })),
+                below_absolute_zero: c < -273.15, fahrenheit_degree_in_celsius: 5 / 9 };
+        },
+        readout(p) {
+            if (p.T_C == null) return [];
+            const c = this.compute(p), C0 = tnum(c.celsius);
+            const rows = [['Celsius', `${C0} °C${c.point ? ` (${c.point.toLowerCase()})` : ''}`],
+                ['Kelvin', `K = °C + 273.15 = ${C0} + 273.15 = ${tnum(c.kelvin)} K`],
+                ['Fahrenheit', `°F = 9/5 × ${C0} + 32 = ${tnum(c.fahrenheit)} °F`]];
+            if (Math.abs(c.celsius + 40) < 0.01) rows.push(['note', '−40 °C = −40 °F: the two scales cross here', 'good']);
+            else if (c.kelvin < 0.01) rows.push(['note', 'absolute zero: nothing can be colder, so the Kelvin scale has no negative numbers', 'good']);
+            else rows.push(['steps', '1 °C step = 1 K step = 1.8 °F steps (100 °C ↔ 180 °F between freezing and boiling)']);
+            return rows;
+        },
+        render(p, id, label) {
+            const live = p.T_C != null, T = live ? p.T_C : 25;
+            // the live scale reaches below absolute zero (to −300 °C) once it gets that cold, so 0 K has room for its label
+            const lo = live ? (T - 15 < -273.15 ? -300 : Math.min(-20, Math.floor((T - 15) / 10) * 10)) : -12, hi = live ? Math.max(110, Math.ceil((T + 15) / 10) * 10) : 110;
+            const W = 600, top = live ? 70 : 20, y0 = top + 26, y1 = top + 386, H = top + 466 + (live ? 30 : 18);
+            const Y = c => y1 - (c - lo) / (hi - lo) * (y1 - y0);
+            const xs = { kelvin: 150, celsius: 280, fahrenheit: 460 };
+            let s = `<defs><linearGradient id="${id}-tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6E4EF"/><stop offset="0.35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9CCDB"/></linearGradient>`
+                + `<linearGradient id="${id}-liq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B3261E"/><stop offset="0.4" stop-color="#E8574B"/><stop offset="1" stop-color="#9C1F18"/></linearGradient>`
+                + `<radialGradient id="${id}-bulb" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#F7A39B"/><stop offset="0.5" stop-color="#D9392D"/><stop offset="1" stop-color="#8E1A13"/></radialGradient></defs>`;
+            if (!live) s += `<rect x="40" y="${top - 6}" width="${W - 80}" height="${H - top - 2}" style="fill:#FFF6C9;opacity:.55"/>`;
+            const yl = Math.max(y0, Math.min(y1 + 30, Y(Math.max(T, lo))));
+            const tube = (key, name) => {
+                const x = xs[key];
+                let g = `<rect x="${x - 7}" y="${y0 - 16}" width="14" height="${y1 + 30 - y0 + 16}" rx="7" style="fill:url(#${id}-tube);stroke:#6E8598" stroke-width="1.4"/>`
+                    + `<rect x="${x - 3}" y="${num(yl, 1)}" width="6" height="${num(y1 + 34 - yl, 1)}" style="fill:url(#${id}-liq)"/>`
+                    + `<circle cx="${x}" cy="${y1 + 42}" r="12" style="fill:url(#${id}-bulb);stroke:#6E8598" stroke-width="1.4"/>`
+                    + `<path d="M${x - 4},${y0 - 6} V${y1 + 20}" style="stroke:#fff;stroke-linecap:round" stroke-width="2" opacity=".8"/>`;
+                g += tx(x, y1 + 66, name, { size: 21, anchor: 'middle', weight: 700 });
+                return part(id, key, g);
+            };
+            s += tube('kelvin', 'Kelvin') + tube('celsius', 'Celsius') + tube('fahrenheit', 'Fahrenheit');
+            // graduations (the live view): a Fahrenheit degree is 5/9 of a Celsius degree, so its marks sit closer
+            if (live) {
+                const span = hi - lo, stepC = span > 200 ? 50 : 10, stepF = span > 200 ? 100 : 20;
+                const grad = (x, side, from, to, step, conv, unit, minor) => {
+                    let g = '';
+                    for (let v = Math.ceil(from / minor) * minor; v <= to + 1e-9; v += minor) {
+                        const c = conv(v), y = Y(c), major = Math.abs(v / step - Math.round(v / step)) < 1e-9;
+                        if (y < y0 - 1 || y > y1 + 1) continue;
+                        g += ln(x + side * 8, y, x + side * (major ? 18 : 13), y, 'ink', major ? 1.4 : 0.8);
+                        if (major) g += tx(x + side * 22, y + 5, `${tnum(v, 0)}${unit}`, { size: 14, anchor: side < 0 ? 'end' : 'start', color: 'pencil' });
+                    }
+                    return g;
+                };
+                s += grad(xs.kelvin, -1, Math.max(0, toK(lo)), toK(hi), stepC, k => k - 273.15, ' K', stepC / 5);
+                s += grad(xs.celsius, -1, lo, hi, stepC, c => c, '°', stepC / 5);
+                s += grad(xs.fahrenheit, 1, toF(lo), toF(hi), stepF, f => (f - 32) * 5 / 9, '°', stepF / 5);
+                if (lo <= -273.15) {
+                    const ya = Y(-273.15), mid = (xs.celsius + xs.fahrenheit) / 2;
+                    s += part(id, 'absolute-zero', ln(70, ya, W - 40, ya, 'a', 1.6, '6 4') + tx(mid, ya + 17, 'absolute zero', { size: 14, anchor: 'middle', color: 'a', weight: 700 })
+                        + tx(mid, ya + 32, '0 K = −273.15 °C', { size: 13, anchor: 'middle', color: 'a' }) + tx(mid, ya + 46, '= −459.67 °F', { size: 13, anchor: 'middle', color: 'a' }));
+                }
+                // where the columns stand now: a line across, and the three readings under the thermometers' names
+                const c = this.compute(p);
+                s += ln(xs.kelvin - 30, yl, xs.fahrenheit + 30, yl, 'amber', 1.4, '3 4');
+                s += tx(xs.kelvin, y1 + 94, `${tnum(c.kelvin)} K`, { size: 18, weight: 700, color: 'amber', anchor: 'middle' })
+                    + tx(xs.celsius, y1 + 94, `${tnum(c.celsius)} °C`, { size: 18, weight: 700, color: 'amber', anchor: 'middle' })
+                    + tx(xs.fahrenheit, y1 + 94, `${tnum(c.fahrenheit)} °F`, { size: 18, weight: 700, color: 'amber', anchor: 'middle' });
+                s += tx(20, 30, 'One temperature, three scales', { size: 21, weight: 700 })
+                    + tx(20, 52, 'K = °C + 273.15     °F = 9/5 °C + 32     (tap a named point)', { size: 15, color: 'pencil' });
+            }
+            // the named points, as the book labels them, with arrows from the Celsius to the Fahrenheit thermometer
+            // two points close together (37 and 25 °C): the upper one's words go above its line, the lower one's below,
+            // as the book sets them; when the scale is squeezed (very cold), only boiling and freezing keep their words
+            const yOf = THERMO_POINTS.map(([pc]) => Y(pc));
+            THERMO_POINTS.forEach(([pc, a, b], i) => {
+                const y = Y(pc);
+                if (y < y0 - 2 || y > y1 + 2) return;
+                const gapUp = i ? y - yOf[i - 1] : 1e9, gapDown = i < THERMO_POINTS.length - 1 ? yOf[i + 1] - y : 1e9;
+                const squeezed = Math.min(gapUp, gapDown) < 24 && pc !== 0 && pc !== 100;
+                const place = gapDown < 40 ? 'above' : gapUp < 40 ? 'below' : 'split';
+                const mid = (xs.celsius + xs.fahrenheit) / 2, act = live ? ` data-act="go:${pc}" tabindex="0" role="button" style="cursor:pointer"` : '';
+                let g = (live ? `<rect x="${xs.celsius + 8}" y="${num(y - 18, 1)}" width="${xs.fahrenheit - xs.celsius - 16}" height="36" style="fill:transparent"/>` : '')
+                    + ln(xs.kelvin - 7, y, xs.kelvin + 7, y, 'ink', 1.4) + ln(xs.celsius - 7, y, xs.celsius + 7, y, 'ink', 1.4) + ln(xs.fahrenheit - 7, y, xs.fahrenheit + 7, y, 'ink', 1.4);
+                if (!live) g += tx(xs.kelvin - 12, y + 6, `${tnum(toK(pc))} K`, { size: 17, anchor: 'end' }) + tx(xs.celsius - 12, y + 6, `${tnum(pc, 0)}°C`, { size: 17, anchor: 'end' })
+                    + tx(xs.fahrenheit + 12, y + 6, `${tnum(toF(pc), 1)}°F`, { size: 17 });
+                if (!squeezed) {
+                    const ya = place === 'above' ? y - 21 : place === 'below' ? y + 13 : y - 4, yb = place === 'above' ? y - 5 : place === 'below' ? y + 29 : y + 13;
+                    g += arr(id, mid - 10, y, xs.celsius + 12, y, 'ink', 1.2) + arr(id, mid + 10, y, xs.fahrenheit - 12, y, 'ink', 1.2)
+                        + tx(mid, ya, a, { size: 15, anchor: 'middle' }) + tx(mid, yb, b, { size: 15, anchor: 'middle' });
+                }
+                s += part(id, `point-${pc}`, g, act);
+            });
+            if (p.values !== false && !live) s += tx(W / 2, H - 6, 'the book prints 373 K, 310 K and 298 K; K = °C + 273.15 gives 373.15, 310.15 and 298.15', { size: 12, anchor: 'middle', color: 'pencil' });
+            return figure(id, W, H, s, label || 'Thermometers using different temperature scales');
+        }
+    });
+
+    /* ================================================================ VOLUME UNITS (NCERT Chem 11 Fig 1.6; Physics Ch 1)
+       A cube 10 cm on each side, built of 1000 cubes 1 cm on each side: 1 cm³ = 1 mL, 1000 cm³ = (10 cm)³ = 1 dm³ = 1 L,
+       and 1 L = 10⁻³ m³. To understand it: a slider (or Play) fills the big cube one 1 mL cube at a time, a row of 10, a
+       layer of 100, then layer on layer; the readout counts it in every unit. Only the faces that show are drawn. */
+    const VU_PLAY = 10;
+    function volumeCount(p) { return p.at != null ? Math.min(1000, Math.round(p.at / VU_PLAY * 1000)) : p.filled; }
+    reg('volume_units', {
+        title: 'Volume units: a 10 cm cube of 1000 one-centimetre cubes (1 cm³ = 1 mL, 1 dm³ = 1 L)',
+        use_when: 'Units of volume (NCERT Chem 11 Fig 1.6; Physics Ch 1 Units and Measurement): 1 L = 1000 mL, '
+            + '1000 cm³ = 1 dm³, 1 cm³ = 1 mL, 1 L = 10⁻³ m³. With filled (a slider, or Play) the big cube fills one millilitre '
+            + 'cube at a time so a student sees why 1000 cm³ make one litre.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            filled: { type: 'number', min: 0, max: 1000, desc: 'how many 1 cm³ cubes are in, 0–1000 (a slider); without it, the book figure (all 1000)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: fills 1000 cubes in 10 s' },
+            values: VALUES
+        },
+        parts: 'litre (the big cube), cube (the 1 cm³ cube), edge, unit-edge',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.filled != null && !Number.isInteger(p.filled)) errs.push('filled must be a whole number');
+            return errs;
+        },
+        controls: p => (p.filled != null ? [{ param: 'filled', label: '1 mL cubes in', min: 0, max: 1000, step: 1 }] : []),
+        animate: { param: 'at', end: p => (p.filled != null ? VU_PLAY : 0), label: 't' },
+        compute(p) {
+            const n = volumeCount(p) == null ? 1000 : volumeCount(p);
+            return { cubes: n, cm3: n, mL: n, dm3: n / 1000, L: n / 1000, m3: n * 1e-6, full_rows: Math.floor(n / 10), full_layers: Math.floor(n / 100),
+                edge_cm: 10, big_cube_cm3: 1000, litre_in_m3: 1e-3 };
+        },
+        readout(p) {
+            if (p.filled == null) return [];
+            const c = this.compute(p);
+            return [['in the cube', `${c.cubes} cubes of 1 cm³ = ${c.cm3} cm³ = ${c.mL} mL`],
+                ['in litres', `${c.cm3} ÷ 1000 = ${num(c.L, 3)} L = ${num(c.dm3, 3)} dm³${c.cubes === 1000 ? ' (full!)' : ''}`, c.cubes === 1000 ? 'good' : null],
+                ['so far', `${c.full_layers} full layer${c.full_layers === 1 ? '' : 's'} of 100, ${c.full_rows % 10} more row${c.full_rows % 10 === 1 ? '' : 's'} of 10, ${c.cubes % 10} more`],
+                ['why 1000', '1 dm³ = (10 cm)³ = 10 × 10 × 10 cm³; and 1 L = 1 dm³ = 10⁻³ m³']];
+        },
+        render(p, id, label) {
+            const live = p.filled != null, n = live ? volumeCount(p) : 1000;
+            const W = 640, H = live ? 500 : 440, s = live ? 23 : 25, dx = 0.36 * s, dy = -0.27 * s, x0 = 70, yb = live ? 410 : 350;
+            // a point of the cube grid: x right, y up, z back (drawn up and to the right)
+            const P = (x, y, z) => [x0 + x * s + z * dx, yb - y * s + z * dy];
+            const filled = new Set();
+            for (let i = 0; i < n; i++) filled.add(`${i % 10},${Math.floor(i / 100)},${Math.floor(i / 10) % 10}`);
+            const has = (x, y, z) => filled.has(`${x},${y},${z}`);
+            const col = live ? { front: '#CFE3F7', top: '#EEF6FF', right: '#9DC0E6', edge: '#4F79A8' } : { front: '#ECEFF2', top: '#FFFFFF', right: '#C4CBD3', edge: '#6F7A86' };
+            const poly = (pts, fill) => `<path d="M${pts.map(q => `${num(q[0], 1)},${num(q[1], 1)}`).join(' L')} Z" style="fill:${fill};stroke:${col.edge}" stroke-width="0.7"/>`;
+            let cubes = '';
+            for (let z = 9; z >= 0; z--) for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) {
+                if (!has(x, y, z)) continue;
+                if (!has(x, y, z - 1)) cubes += poly([P(x, y, z), P(x + 1, y, z), P(x + 1, y + 1, z), P(x, y + 1, z)], col.front);
+                if (!has(x, y + 1, z)) cubes += poly([P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], col.top);
+                if (!has(x + 1, y, z)) cubes += poly([P(x + 1, y, z), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z)], col.right);
+            }
+            // the whole litre as a wire frame, so the empty part shows what is still to fill
+            const c = [P(0, 0, 0), P(10, 0, 0), P(10, 10, 0), P(0, 10, 0), P(0, 0, 10), P(10, 0, 10), P(10, 10, 10), P(0, 10, 10)];
+            const e = (a, b, dash) => ln(c[a][0], c[a][1], c[b][0], c[b][1], 'ink', 1.2, dash);
+            const back = live ? e(4, 5, '4 4') + e(4, 7, '4 4') + e(0, 4, '4 4') : '';
+            const frame = live ? e(0, 1) + e(1, 2) + e(2, 3) + e(3, 0) + e(1, 5) + e(2, 6) + e(3, 7) + e(5, 6) + e(6, 7) : '';
+            let s2 = part(id, 'litre', back + cubes + frame);
+            // dimensions under the front edge, as in the book: the whole edge (10 cm = 1 dm) and one cube (1 cm)
+            const yd = yb + 44;
+            s2 += part(id, 'edge', ln(x0, yb + 4, x0, yd + 8, 'ink', 1) + ln(x0 + 10 * s, yb + 4, x0 + 10 * s, yd + 8, 'ink', 1) + dim(id, x0, yd, x0 + 10 * s, yd) + `<rect x="${x0 + 5 * s - 54}" y="${yd - 11}" width="108" height="20" style="fill:var(--paper, #FFFBEA)"/>` + tx(x0 + 5 * s, yd + 6, '10 cm = 1 dm', { size: 17, anchor: 'middle', weight: 700 }));
+            s2 += part(id, 'unit-edge', ln(x0 + s, yb + 4, x0 + s, yb + 20, 'ink', 1) + arr(id, x0 + s + 34, yb + 14, x0 + s + 2, yb + 14, 'ink', 1.2) + tx(x0 + s + 38, yb + 19, '1 cm', { size: 15, weight: 700 }));
+            // the single 1 cm³ cube at the side
+            const ux = x0 + 10 * s + 0.36 * s * 10 + 90, uy = yb;
+            const U = (x, y, z) => [ux + x * s + z * dx, uy - y * s + z * dy];
+            s2 += part(id, 'cube', poly([U(0, 0, 0), U(1, 0, 0), U(1, 1, 0), U(0, 1, 0)], col.front) + poly([U(0, 1, 0), U(1, 1, 0), U(1, 1, 1), U(0, 1, 1)], col.top) + poly([U(1, 0, 0), U(1, 0, 1), U(1, 1, 1), U(1, 1, 0)], col.right)
+                + arr(id, ux - 26, uy + 14, ux - 2, uy + 14, 'ink', 1.2) + arr(id, ux + s + 26, uy + 14, ux + s + 2, uy + 14, 'ink', 1.2) + tx(ux + s + 30, uy + 19, '1 cm', { size: 15, weight: 700 })
+                + tx(ux - 20, uy - 66, 'Volume: 1 cm³', { size: 16, weight: 700 }) + tx(ux + 6, uy - 46, '= 1 mL', { size: 16, weight: 700 }));
+            const tl = W - 30;
+            if (!live) s2 += [['Volume: 1000 cm³;', 0], ['1000 mL;', 1], ['1 dm³;', 2], ['1 L.', 3]].map(([t, i]) => tx(tl, 40 + i * 22, t, { size: 17, anchor: 'end', weight: 700 })).join('');
+            else {
+                const k = this.compute(p);
+                s2 += tx(20, 30, 'Filling one litre, one millilitre at a time', { size: 21, weight: 700 })
+                    + tx(20, 54, `${k.cubes} cubes of 1 cm³ = ${k.cm3} cm³ = ${k.mL} mL = ${num(k.L, 3)} L`, { size: 17, color: k.cubes === 1000 ? 'green' : 'ink', weight: 700 })
+                    + tx(20, 76, k.cubes === 1000 ? 'full: (10 cm)³ = 1000 cm³ = 1 dm³ = 1 L' : 'a row is 10 mL, a layer 100 mL; 10 layers make the litre', { size: 15, color: 'pencil' });
+            }
+            if (!live) s2 = `<rect x="0" y="0" width="${W}" height="${H}" style="fill:#FFF6C9;opacity:.45"/>` + s2;
+            return figure(id, W, H, s2, label || 'Different units used to express volume');
+        }
+    });
+
+    /* ================================================================ GLASSWARE (NCERT Chem 11 Fig 1.7; titration)
+       Burette, pipette, graduated cylinder and volumetric flask in shaded glass, as the book shows them. To understand
+       them: read the meniscus. A water surface in glass curves up at the wall (the capillary length of water is 2.7 mm),
+       so the reading is taken at the bottom of the curve, with the eye level with it. The marks are on the front of the
+       glass and the bottom of the meniscus is on the tube's axis, a radius R behind them, so an eye h above the level and
+       D = 25 cm away sees the bottom of the meniscus against a mark h·R/(D + R) higher (the parallax of parallax_reading).
+       A cylinder's numbers grow upwards, so it reads high; a burette's grow downwards, so it reads low. Tube sizes are
+       typical ones (100 mL cylinder: inner radius 13.5 mm; 50 mL burette 5.5 mm; 25 mL pipette stem 2 mm; 1 L flask neck
+       9 mm), and the error follows from them. */
+    const GLASS = {
+        burette: { name: 'Burette', R: 5.5, dir: -1, minor: 0.1, major: 1, label: 1, cap: 50, unit: 'mL' },
+        cylinder: { name: 'Graduated cylinder', R: 13.5, dir: 1, minor: 1, major: 10, label: 10, cap: 100, unit: 'mL' },
+        pipette: { name: 'Pipette', R: 2, dir: 1, mark: 25, cap: 25, unit: 'mL' },
+        flask: { name: 'Volumetric flask', R: 9, dir: 1, mark: 1000, cap: 1000, unit: 'mL' }
+    };
+    const gdot = (x, y, r, fill) => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${r}" style="fill:${fill}"/>`;
+    const CAP_LEN = 2.7, EYE_D = 250;                         // capillary length of water, mm; reading distance, mm
+    const mlPerMm = d => Math.PI * GLASS[d].R * GLASS[d].R / 1000;
+    function glassFacts(p) {
+        const d = GLASS[p.device], v = p.volume_mL != null ? p.volume_mL : (d.mark || (d.dir > 0 ? 60 : 12.3)), h = p.eye_mm || 0;
+        const shift_mm = h * d.R / (EYE_D + d.R);             // where the sight line meets the front of the glass, above the level
+        const reading = d.mark ? null : v + d.dir * shift_mm * mlPerMm(p.device);
+        const offMark_mm = d.mark ? (v - d.mark) / mlPerMm(p.device) : null;   // meniscus bottom above (+) or below the mark
+        return { device: p.device, name: d.name, true_reading: v, eye_mm: h, eye_distance_mm: EYE_D, radius_mm: d.R, shift_mm, mL_per_mm: mlPerMm(p.device),
+            read: reading, error_mL: reading == null ? null : reading - v, mark: d.mark || null, meniscus_vs_mark_mm: offMark_mm,
+            looks_on_mark: d.mark ? Math.abs(offMark_mm + shift_mm) < 0.25 : null, wall_rise_mm: Math.min(Math.SQRT2 * CAP_LEN, d.R) };
+    }
+    // the drawings of the book's four devices (px); each returns {svg, levelY(reading), ...} with the liquid at `level`
+    function drawBurette(id, cx, y0, y1, level) {
+        const hw = 8, yz = y0 + 26, y50 = y1 - 34, Y = r => yz + r / 50 * (y50 - yz), yl = Y(level);
+        let s = `<path d="M${cx - hw},${y0} V${y1 - 14} H${cx + hw} V${y0} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<rect x="${cx - hw + 2}" y="${num(yl, 1)}" width="${2 * hw - 4}" height="${num(y1 - 14 - yl, 1)}" style="fill:url(#${id}-liq)"/>`;
+        s += `<path d="M${cx - 3},${y1 + 4} L${cx - 1},${y1 + 34} H${cx + 1} L${cx + 3},${y1 + 4} Z" style="fill:url(#${id}-liq);stroke:#5F86A3" stroke-width="1"/>`;
+        s += `<path d="M${cx - hw},${y0} V${y1 - 14} H${cx + hw} V${y0}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.5"/>`;
+        // stopcock: barrel and handle
+        s += `<rect x="${cx - 5}" y="${y1 - 14}" width="10" height="18" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.2"/><circle cx="${cx}" cy="${y1 - 4}" r="7" style="fill:#E8EEF3;stroke:#5F86A3" stroke-width="1.3"/>`
+            + `<rect x="${cx + 6}" y="${y1 - 7}" width="16" height="6" rx="2" style="fill:#C9D3DC;stroke:#5F86A3" stroke-width="1"/>`;
+        for (let r = 0; r <= 50; r++) {
+            const y = Y(r), big = r % 10 === 0, mid = r % 5 === 0;
+            s += ln(cx - hw, y, cx - hw + (big ? 9 : mid ? 7 : 4), y, 'ink', big ? 1.2 : 0.7);
+            if (big) s += tx(cx - hw - 4, y + 5, String(r), { size: 13, anchor: 'end' });
+        }
+        s += tx(cx - hw - 4, y0 + 10, 'mL', { size: 13, anchor: 'end' });
+        return { svg: s, Y, level: yl };
+    }
+    function drawPipette(id, cx, y0, y1, level) {
+        const ym = y0 + 64, bt = y0 + 120, bb = y0 + 230, hw = 3, bw = 12, tip = y1;
+        const out = `M${cx - hw},${y0} V${bt} C${cx - hw},${bt + 10} ${cx - bw},${bt + 14} ${cx - bw},${bt + 30} V${bb - 30} C${cx - bw},${bb - 14} ${cx - hw},${bb - 10} ${cx - hw},${bb} L${cx - 1},${tip} H${cx + 1} L${cx + hw},${bb} C${cx + hw},${bb - 10} ${cx + bw},${bb - 14} ${cx + bw},${bb - 30} V${bt + 30} C${cx + bw},${bt + 14} ${cx + hw},${bt + 10} ${cx + hw},${bt} V${y0}`;
+        const yl = ym - (level - 25) / mlPerMm('pipette') * 2;     // 2 px per mm near the mark
+        let s = `<path d="${out} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<clipPath id="${id}-pipc"><path d="${out} Z"/></clipPath><rect x="${cx - bw}" y="${num(yl, 1)}" width="${2 * bw}" height="${num(tip - yl, 1)}" clip-path="url(#${id}-pipc)" style="fill:url(#${id}-liq)"/>`;
+        s += `<path d="${out}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.4"/>`;
+        s += ln(cx - hw - 3, ym, cx + hw + 3, ym, 'ink', 1.4);
+        s += `<text x="${cx + 5}" y="${(bt + bb) / 2}" font-size="13" text-anchor="middle" transform="rotate(-90 ${cx + 5} ${(bt + bb) / 2})" style="fill:var(--ink)">25 mL</text>`;
+        return { svg: s, mark: ym, level: yl };
+    }
+    function drawCylinder(id, cx, y0, y1, level) {
+        const hw = 22, yb = y1 - 12, y100 = y0 + 26, Y = r => yb - r / 100 * (yb - y100), yl = Y(level);
+        let s = `<path d="M${cx - hw},${y0} V${yb} H${cx + hw} V${y0} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<rect x="${cx - hw + 2}" y="${num(yl, 1)}" width="${2 * hw - 4}" height="${num(yb - yl, 1)}" style="fill:url(#${id}-liq)"/>`
+            + `<path d="M${cx - hw + 2},${num(yl - 4, 1)} Q${cx},${num(yl + 3, 1)} ${cx + hw - 2},${num(yl - 4, 1)}" style="fill:none;stroke:rgba(40,90,140,.6)" stroke-width="1.2"/>`;
+        s += `<path d="M${cx - hw},${y0} V${yb} H${cx + hw} V${y0}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.6"/>`
+            + `<path d="M${cx + hw},${y0} q6,-2 8,-9" style="fill:none;stroke:#5F86A3" stroke-width="1.6"/>`
+            + `<path d="M${cx - hw - 4},${yb} L${cx - 44},${y1} H${cx + 44} L${cx + hw + 4},${yb} Z" style="fill:#4C5562;stroke:#2E343C" stroke-width="1"/>`;
+        for (let r = 0; r <= 100; r += 2) {
+            const y = Y(r), big = r % 10 === 0;
+            if (r === 0) continue;
+            s += ln(cx - hw, y, cx - hw + (big ? 14 : 7), y, 'ink', big ? 1.2 : 0.7);
+            if (big) s += tx(cx - hw - 4, y + 5, String(r), { size: 13, anchor: 'end' });
+        }
+        s += tx(cx - hw - 4, y0 + 10, 'mL', { size: 13, anchor: 'end' });
+        return { svg: s, Y, level: yl };
+    }
+    function drawFlask(id, cx, y0, y1, level) {
+        const nw = 7, nb = y0 + 96, ym = y0 + 46, bw = 66;
+        const out = `M${cx - nw},${y0} V${nb} C${cx - nw},${nb + 50} ${cx - bw},${y1 - 105} ${cx - bw},${y1 - 38} Q${cx - bw},${y1} ${cx - bw + 26},${y1} H${cx + bw - 26} Q${cx + bw},${y1} ${cx + bw},${y1 - 38} C${cx + bw},${y1 - 105} ${cx + nw},${nb + 50} ${cx + nw},${nb} V${y0}`;
+        const yl = ym - (level - 1000) / mlPerMm('flask') * 2;
+        let s = `<path d="${out} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<clipPath id="${id}-flc"><path d="${out} Z"/></clipPath><rect x="${cx - bw}" y="${num(yl, 1)}" width="${2 * bw}" height="${num(y1 - yl, 1)}" clip-path="url(#${id}-flc)" style="fill:url(#${id}-liq)"/>`;
+        s += `<path d="${out}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.6"/>`
+            + `<path d="M${cx - bw + 14},${y1 - 40} C${cx - bw + 12},${y1 - 80} ${cx - 30},${nb + 40} ${cx - 14},${nb + 20}" style="fill:none;stroke:#fff;stroke-linecap:round" stroke-width="5" opacity=".6"/>`;
+        s += ln(cx - nw - 4, ym, cx + nw + 4, ym, 'ink', 1.5);
+        s += `<path d="M${cx - nw - 3},${y0 - 6} H${cx + nw + 3} L${cx + nw},${y0 + 10} H${cx - nw} Z" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.2"/><circle cx="${cx}" cy="${y0 - 14}" r="9" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.2"/>`;
+        s += tx(cx, y1 - 40, '1 litre', { size: 16, anchor: 'middle', weight: 700 });
+        return { svg: s, mark: ym, level: yl };
+    }
+    const glassDefsAll = id => `<defs>${F.paint.glassDefs(id)}<linearGradient id="${id}-liq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FC3EA" stop-opacity=".75"/><stop offset="0.4" stop-color="#C9E5F8" stop-opacity=".65"/><stop offset="1" stop-color="#7AB4E0" stop-opacity=".8"/></linearGradient></defs>`;
+    reg('glassware', {
+        title: 'Volume measuring glassware: burette, pipette, graduated cylinder, volumetric flask; reading the meniscus',
+        use_when: 'Measuring volumes of liquids (NCERT Chem 11 Fig 1.7; titration practicals). Without device: the book\'s four '
+            + 'devices. With device and eye_mm (sliders): the meniscus magnified, the line of sight from the eye, and the '
+            + 'reading the eye gets: correct only at eye level (the error is computed from the tube\'s radius).',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            device: { type: 'string', enum: Object.keys(GLASS), desc: 'one device, magnified at the meniscus (the understanding view)' },
+            volume_mL: { type: 'number', min: 0, max: 1100, desc: 'true reading at the bottom of the meniscus (a slider)' },
+            eye_mm: { type: 'number', min: -60, max: 60, desc: 'eye height above (+) or below (−) the bottom of the meniscus, mm (a slider)' },
+            values: VALUES
+        },
+        parts: 'burette, pipette, cylinder, flask (book view); device, meniscus, scale, sight, eye (one device)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length || !p.device) return errs.concat(p.device == null && (p.volume_mL != null || p.eye_mm != null) ? ['volume_mL and eye_mm need a device'] : []);
+            const d = GLASS[p.device], v = p.volume_mL;
+            if (v != null && d.mark && Math.abs(v - d.mark) / mlPerMm(p.device) > 12) errs.push(`volume_mL: keep within 12 mm of the ${d.mark} mL mark (${num(d.mark - 12 * mlPerMm(p.device), 2)}–${num(d.mark + 12 * mlPerMm(p.device), 2)} mL)`);
+            if (v != null && !d.mark && (v < 1 || v > d.cap - 1)) errs.push(`volume_mL must be between 1 and ${d.cap - 1} mL on this scale`);
+            return errs;
+        },
+        controls(p) {
+            if (!p.device) return [];
+            const d = GLASS[p.device], k = mlPerMm(p.device);
+            return [d.mark ? { param: 'volume_mL', label: 'liquid', min: +num(d.mark - 8 * k, 2), max: +num(d.mark + 8 * k, 2), step: +num(k / 10, 3) || 0.001, unit: 'mL', digits: 3 }
+                : { param: 'volume_mL', label: 'true reading', min: 1, max: d.cap - 1, step: d.minor, unit: 'mL' },
+            { param: 'eye_mm', label: 'eye height', min: -60, max: 60, step: 1, unit: 'mm' }].filter(c => p[c.param] != null);
+        },
+        compute(p) {
+            if (!p.device) return { devices: Object.values(GLASS).map(d => d.name) };
+            return glassFacts(p);
+        },
+        readout(p) {
+            if (!p.device) return [];
+            const f = glassFacts(p), d = GLASS[p.device], dig = d.minor ? (d.minor < 1 ? 2 : 1) : 3;
+            const where = f.eye_mm === 0 ? 'level with the meniscus' : `${Math.abs(f.eye_mm)} mm ${f.eye_mm > 0 ? 'above' : 'below'} it, 25 cm away`;
+            const rows = [['eye', where, f.eye_mm === 0 ? 'good' : null]];
+            if (d.mark) {
+                rows.push(['meniscus', `bottom ${num(Math.abs(f.meniscus_vs_mark_mm), 2)} mm ${f.meniscus_vs_mark_mm >= 0 ? 'above' : 'below'} the ${d.mark} mL mark (${num(f.true_reading, 3)} mL)`, Math.abs(f.meniscus_vs_mark_mm) < 0.25 ? 'good' : null]);
+                rows.push(['it looks', f.looks_on_mark ? 'on the mark' : `${f.meniscus_vs_mark_mm + f.shift_mm > 0 ? 'above' : 'below'} the mark`, f.looks_on_mark === (Math.abs(f.meniscus_vs_mark_mm) < 0.25) ? 'good' : 'bad']);
+            } else {
+                rows.push(['true reading', `${f.true_reading.toFixed(dig)} mL (bottom of the meniscus)`]);
+                rows.push(['you read', `${f.read.toFixed(dig)} mL`, Math.abs(f.error_mL) < d.minor / 2 ? 'good' : 'bad']);
+            }
+            rows.push(['why', `the marks are on the front of the glass, the meniscus ${d.R} mm behind: shift = h·R/(D + R) = ${num(f.shift_mm, 2)} mm${d.mark ? '' : ` = ${num(Math.abs(f.error_mL), 3)} mL`}`]);
+            return rows;
+        },
+        render(p, id, label) {
+            if (!p.device) {
+                const W = 640, H = 430;
+                let s = glassDefsAll(id) + `<rect x="0" y="0" width="${W}" height="${H}" style="fill:#FFF6C9;opacity:.45"/>`;
+                s += part(id, 'burette', drawBurette(id, 70, 36, 334, 0.3).svg);
+                s += part(id, 'pipette', drawPipette(id, 170, 30, 368, 25).svg);
+                s += part(id, 'cylinder', drawCylinder(id, 300, 84, 368, 60).svg);
+                s += part(id, 'flask', drawFlask(id, 500, 120, 368, 1000).svg);
+                [['Burette', 70], ['Pipette', 170], ['Graduated cylinder', 300], ['Volumetric flask', 500]].forEach(([t, x]) => { s += tx(x, 404, t, { size: 17, anchor: 'middle' }); });
+                return figure(id, W, H, s, label || 'Some volume measuring devices');
+            }
+            const f = glassFacts(p), d = GLASS[p.device], W = 660, H = 470;
+            let s = glassDefsAll(id);
+            // the whole device on the left, with a box where the zoom is
+            const small = { burette: () => drawBurette(id, 80, 60, 420, f.true_reading), cylinder: () => drawCylinder(id, 90, 110, 430, f.true_reading),
+                pipette: () => drawPipette(id, 80, 50, 420, f.true_reading), flask: () => drawFlask(id, 110, 150, 430, f.true_reading) }[p.device]();
+            s += part(id, 'device', small.svg);
+            const zy = small.level, zx = p.device === 'flask' ? 110 : p.device === 'cylinder' ? 90 : 80;
+            s += `<rect x="${zx - 28}" y="${num(zy - 18, 1)}" width="56" height="36" rx="4" style="fill:none;stroke:var(--amber)" stroke-width="2"/>`
+                + ln(zx + 28, zy - 18, 250, 90, 'amber', 1, '4 3') + ln(zx + 28, zy + 18, 250, 400, 'amber', 1, '4 3');
+            // the magnified cross-section: front wall (with the marks) on the left, the axis, the back wall
+            const wx0 = 250, wy0 = 90, ww = 390, wh = 310, k = Math.min(10, 230 / (2 * d.R + 6)), Rpx = d.R * k, xf = wx0 + 120, xa = xf + Rpx, xb = xf + 2 * Rpx, yc = wy0 + wh / 2;
+            const Ymm = mm => yc - mm * k;                    // height above the bottom of the meniscus, mm → px
+            let z = `<rect x="${wx0}" y="${wy0}" width="${ww}" height="${wh}" rx="10" style="fill:var(--paper, #fff);stroke:var(--amber)" stroke-width="2"/>`;
+            z += `<clipPath id="${id}-zc"><rect x="${wx0}" y="${wy0}" width="${ww}" height="${wh}" rx="10"/></clipPath><g clip-path="url(#${id}-zc)">`;
+            // liquid with its meniscus: y(x) rises towards each wall over the capillary length
+            const rise = x => f.wall_rise_mm * (Math.exp(-(d.R - Math.abs(x)) / CAP_LEN) - Math.exp(-d.R / CAP_LEN)) / (1 - Math.exp(-d.R / CAP_LEN));
+            let men = '';
+            for (let i = 0; i <= 60; i++) { const x = -d.R + 2 * d.R * i / 60; men += `${i ? 'L' : 'M'}${num(xa + x * k, 1)},${num(Ymm(rise(x)), 1)}`; }
+            z += `<path d="${men} L${num(xb, 1)},${wy0 + wh} L${num(xf, 1)},${wy0 + wh} Z" style="fill:url(#${id}-liq)"/>`;
+            z += part(id, 'meniscus', `<path d="${men}" style="fill:none;stroke:#2E6FA8" stroke-width="2"/>` + gdot(xa, Ymm(0), 3.5, '#2E6FA8'));
+            z += `<rect x="${num(xf - 5, 1)}" y="${wy0}" width="5" height="${wh}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1"/><rect x="${num(xb, 1)}" y="${wy0}" width="5" height="${wh}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1"/>`;
+            z += ln(xa, wy0, xa, wy0 + wh, 'pencil', 0.8, '2 4');
+            // the scale on the front of the glass: the true value sits at the bottom of the meniscus
+            let sc = '';
+            const span = wh / 2 / k;
+            if (d.mark) {
+                const ym = Ymm(-f.meniscus_vs_mark_mm);
+                // the mark is etched all round the neck: on the front and the back of the glass
+                sc += ln(xf - 5, ym, xf - 22, ym, 'ink', 1.8) + ln(xb + 5, ym, xb + 18, ym, 'ink', 1.8) + tx(xb + 22, ym - 2, `${d.mark} mL`, { size: 14, weight: 700 }) + tx(xb + 22, ym + 14, 'mark', { size: 14, weight: 700 });
+            } else {
+                const step = d.minor, per = step / mlPerMm(p.device);
+                for (let r = Math.ceil((f.true_reading - span * mlPerMm(p.device)) / step) * step; r <= f.true_reading + span * mlPerMm(p.device); r += step) {
+                    const rr = Math.round(r / step) * step, y = Ymm(d.dir * (rr - f.true_reading) / mlPerMm(p.device));
+                    const big = Math.abs(rr / d.major - Math.round(rr / d.major)) < 1e-6, half = Math.abs(rr / (d.major / 2) - Math.round(rr / (d.major / 2))) < 1e-6;
+                    if (per * k < 3 && !half) continue;
+                    sc += ln(xf - 5, y, xf - 5 - (big ? 22 : half ? 15 : 9), y, 'ink', big ? 1.4 : 0.9);
+                    if (big || (per * k > 9 && half)) sc += tx(xf - 32, y + 5, num(rr, 1), { size: 14, anchor: 'end' });
+                }
+            }
+            z += part(id, 'scale', sc);
+            // the line of sight: from the eye (D = 25 cm to the left, h up) to the bottom of the meniscus
+            const h = f.eye_mm, slope = h / (EYE_D + d.R), yAt = xpx => Ymm(slope * (xa - xpx) / k);
+            const xs = xf - 5, ysh = yAt(xs);
+            z += part(id, 'sight', `<line x1="${wx0}" y1="${num(yAt(wx0), 1)}" x2="${num(xa, 1)}" y2="${num(Ymm(0), 1)}" style="stroke:${h === 0 ? 'var(--green)' : 'var(--red, #C0392B)'}" stroke-width="1.8" stroke-dasharray="7 4"/>`
+                + gdot(xs, ysh, 4, h === 0 ? 'var(--green)' : 'var(--red, #C0392B)'));
+            z += '</g>';
+            // the eye, off to the left of the window, at its real height (drawn closer than 25 cm)
+            const eyY = clamp(yAt(wx0) - 0, wy0 + 14, wy0 + wh - 14);
+            z += part(id, 'eye', `<path d="M${wx0 - 34},${num(eyY, 1)} Q${wx0 - 20},${num(eyY - 11, 1)} ${wx0 - 6},${num(eyY, 1)} Q${wx0 - 20},${num(eyY + 11, 1)} ${wx0 - 34},${num(eyY, 1)} Z" style="fill:#fff;stroke:var(--ink)" stroke-width="1.4"/>` + gdot(wx0 - 14, eyY, 4, 'var(--ink)'));
+            s += z;
+            const col = f.eye_mm === 0 ? 'green' : 'a';
+            s += tx(20, 30, `${d.name}: read the bottom of the meniscus at eye level`, { size: 18, weight: 700 });
+            if (d.mark) s += tx(20, 52, f.looks_on_mark ? 'it looks on the mark' + (Math.abs(f.meniscus_vs_mark_mm) < 0.25 ? '' : ' (but it is not: the eye is not level)') : `it looks ${f.meniscus_vs_mark_mm + f.shift_mm > 0 ? 'above' : 'below'} the mark`, { size: 16, weight: 700, color: col });
+            else s += tx(20, 52, `true ${f.true_reading.toFixed(d.minor < 1 ? 2 : 1)} mL; the eye reads ${f.read.toFixed(d.minor < 1 ? 2 : 1)} mL`, { size: 16, weight: 700, color: col });
+            s += tx(wx0 + 4, wy0 + wh + 20, `magnified ${num(k, 1)}×: the marks are on the front of the glass,`, { size: 12.5, color: 'pencil' })
+                + tx(wx0 + 4, wy0 + wh + 36, `the meniscus ${d.R} mm behind them (typical inner radius);`, { size: 12.5, color: 'pencil' })
+                + tx(wx0 + 4, wy0 + wh + 52, 'the eye is 25 cm away (drawn closer)', { size: 12.5, color: 'pencil' });
+            return figure(id, W, H, s, label || `${d.name}: reading the meniscus`);
+        }
+    });
+
+    /* ================================================================ ANALYTICAL BALANCE (NCERT Chem 11 Fig 1.5; practicals)
+       An equal-arm beam balance in its glass case, with the book's eight labels. Weighing to 0.0001 g, as a chemist does:
+       weights from the box go on the right pan (grams down to 10 mg), the 10 mg rider is slid along the graduated right
+       arm (at division n it balances n mg, because torque = mass × distance and the arm is ten divisions long), and the
+       last fraction of a milligram is read from the pointer: the balance is set so that 1 division of the pointer scale
+       is 0.1 mg (its sensitivity). Equal arms mean equal masses balance; the beam tilts towards the heavier pan, up to
+       its stops. */
+    const WEIGHTS = [['10g', 10], ['5g', 5], ['2g', 2], ['2g*', 2], ['1g', 1], ['500mg', 0.5], ['200mg', 0.2], ['200mg*', 0.2], ['100mg', 0.1], ['50mg', 0.05], ['20mg', 0.02], ['20mg*', 0.02], ['10mg', 0.01]];
+    const WMAP = Object.fromEntries(WEIGHTS);
+    const wLabel = k => k.replace('*', '');
+    const DIV_MG = 0.1, STOP_DIV = 10, TILT_PER_DIV = 0.6;   // pointer: 0.1 mg per division; stops at ±10 divisions; 0.6° per division
+    function balanceFacts(p) {
+        const ws = p.weights || [], wsum = ws.reduce((a, k) => a + WMAP[k], 0), rider = (p.rider_mg || 0) / 1000;
+        const m = p.mass_g != null ? p.mass_g : 0, diff_mg = (m - wsum - rider) * 1000;    // + : the sample side is heavier
+        const div = diff_mg / DIV_MG, off = Math.abs(div) > STOP_DIV;
+        const shown = Math.max(-STOP_DIV, Math.min(STOP_DIV, div));
+        return { sample_g: m, weights: ws.map(wLabel), weights_g: Math.round(wsum * 1e6) / 1e6, rider_mg: p.rider_mg || 0, difference_mg: diff_mg,
+            pointer_div: Math.round(shown * 10) / 10, off_scale: off, heavier: Math.abs(diff_mg) < 1e-9 ? 'balanced' : diff_mg > 0 ? 'sample' : 'weights',
+            reading_g: off ? null : Math.round((wsum + rider + Math.round(shown * 10) / 10 * DIV_MG / 1000) * 1e5) / 1e5, tilt_deg: shown * TILT_PER_DIV,
+            least_count_g: DIV_MG / 1000 };
+    }
+    reg('balance', {
+        title: 'Analytical balance: weights, rider and pointer, reading to 0.0001 g',
+        use_when: 'Measuring mass in the laboratory (NCERT Chem 11 Fig 1.5; practicals): the parts of an analytical balance. '
+            + 'With mass_g: weigh a sample by tapping weights from the box onto the pan, sliding the 10 mg rider along the '
+            + 'beam and reading the pointer (1 division = 0.1 mg), so the mass is known to 0.0001 g.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mass_g: { type: 'number', min: 0, max: 30, desc: 'the sample\'s true mass, g: the weighing view' },
+            weights: { type: 'array', items: { enum: WEIGHTS.map(w => w[0]) }, desc: 'weights on the right pan (tap the box to add or remove)' },
+            rider_mg: { type: 'number', min: 0, max: 10, desc: 'rider position on the beam, mg (a slider)' },
+            values: VALUES
+        },
+        parts: 'rider-carrier, beam, rider-knob, pan, levelling-screw, pan-release, beam-release, pointer, weights, sample, box',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.weights && new Set(p.weights).size !== p.weights.length) errs.push('each weight can be used once');
+            if (p.mass_g == null && (p.weights || p.rider_mg != null)) errs.push('weights and rider_mg need mass_g (the weighing view)');
+            return errs;
+        },
+        controls: p => (p.rider_mg != null ? [{ param: 'rider_mg', label: 'rider', min: 0, max: 10, step: 0.1, unit: 'mg' }] : []),
+        act(p, action) {
+            const m = /^w:(.+)$/.exec(action || '');
+            if (!m || p.mass_g == null || !(m[1] in WMAP)) return null;
+            const ws = p.weights || [];
+            return Object.assign({}, p, { weights: ws.includes(m[1]) ? ws.filter(k => k !== m[1]) : ws.concat([m[1]]) });
+        },
+        compute(p) { return p.mass_g == null ? { parts: ['Rider carrier', 'Beam', 'Rider carrier knob', 'Pan', 'Levelling screw', 'Pan release', 'Beam release', 'Pointer and scale'] } : balanceFacts(p); },
+        readout(p) {
+            if (p.mass_g == null) return [];
+            const f = balanceFacts(p);
+            const rows = [['weights', `${f.weights.length ? f.weights.join(' + ') : 'none'} = ${f.weights_g.toFixed(2)} g`], ['rider', `${num(f.rider_mg, 1)} mg = ${(f.rider_mg / 1000).toFixed(4)} g`]];
+            if (f.off_scale) rows.push(['pointer', `at the stop: the ${f.heavier === 'sample' ? 'sample is heavier: add weights' : 'weights are heavier: take some off'}`, 'bad']);
+            else {
+                rows.push(['pointer', `${f.pointer_div >= 0 ? '+' : '−'}${Math.abs(f.pointer_div).toFixed(1)} divisions × 0.1 mg = ${f.pointer_div >= 0 ? '+' : '−'}${(Math.abs(f.pointer_div) * DIV_MG / 1000).toFixed(5)} g`]);
+                rows.push(['mass', `${f.reading_g.toFixed(4)} g (to 0.0001 g)`, 'good']);
+            }
+            return rows;
+        },
+        render(p, id, label) {
+            const live = p.mass_g != null, f = live ? balanceFacts(p) : { tilt_deg: 0, weights: [], pointer_div: 0, rider_mg: 0 };
+            const W = 680, H = live ? 680 : 520, top = live ? 92 : 30, PL = 196;
+            const cx = 340, py = top + 120, L = 140, th = -f.tilt_deg * Math.PI / 180;   // beam pivot; heavier sample (left) tilts it down on the left
+            const rot = (x, y) => [cx + (x - cx) * Math.cos(th) - (y - py) * Math.sin(th), py + (x - cx) * Math.sin(th) + (y - py) * Math.cos(th)];
+            let s = `<defs><linearGradient id="${id}-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4B2A"/><stop offset="0.5" stop-color="#5B3519"/><stop offset="1" stop-color="#3E230F"/></linearGradient>`
+                + `<linearGradient id="${id}-pillar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E230F"/><stop offset="0.4" stop-color="#7A4B2A"/><stop offset="1" stop-color="#3A210E"/></linearGradient>`
+                + `<linearGradient id="${id}-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C828B"/><stop offset="0.5" stop-color="#E1E4E8"/><stop offset="1" stop-color="#6E747D"/></linearGradient>`
+                + `<linearGradient id="${id}-brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A6E1C"/><stop offset="0.45" stop-color="#F4D483"/><stop offset="1" stop-color="#8A5F14"/></linearGradient>`
+                + `<linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF4FA" stop-opacity=".55"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity=".15"/><stop offset="1" stop-color="#D4E6F2" stop-opacity=".45"/></linearGradient></defs>`;
+            const yb = top + 340;                                   // top of the base
+            // case: back glass, pillars, top frame
+            s += `<rect x="128" y="${top + 34}" width="424" height="${yb - top - 34}" style="fill:url(#${id}-glass);stroke:#8FA6B8" stroke-width="1.2"/>`;
+            // central column and the beam (it turns about the knife edge at the top of the column)
+            s += `<rect x="${cx - 6}" y="${py + 6}" width="12" height="${yb - py - 6}" style="fill:url(#${id}-metal);stroke:#4E545C" stroke-width="1"/>`;
+            const e1 = rot(cx - L, py), e2 = rot(cx + L, py);
+            let beam = `<path d="M${num(rot(cx - L - 8, py - 4)[0], 1)},${num(rot(cx - L - 8, py - 4)[1], 1)} L${num(rot(cx + L + 8, py - 4)[0], 1)},${num(rot(cx + L + 8, py - 4)[1], 1)} L${num(rot(cx + L + 8, py + 4)[0], 1)},${num(rot(cx + L + 8, py + 4)[1], 1)} L${num(rot(cx - L - 8, py + 4)[0], 1)},${num(rot(cx - L - 8, py + 4)[1], 1)} Z" style="fill:url(#${id}-metal);stroke:#3F444B" stroke-width="1.1"/>`;
+            for (let i = -10; i <= 10; i++) { if (!i) continue; const a = rot(cx + i * L / 10, py - 4), b = rot(cx + i * L / 10, py - (i % 5 ? 8 : 11)); beam += `<line x1="${num(a[0], 1)}" y1="${num(a[1], 1)}" x2="${num(b[0], 1)}" y2="${num(b[1], 1)}" style="stroke:#2B2F35" stroke-width="1"/>`; }
+            beam += `<path d="M${cx - 7},${py + 6} L${cx},${py - 2} L${cx + 7},${py + 6} Z" style="fill:#2B2F35"/>`;
+            // the pointer hangs from the beam and swings with it
+            const pt = rot(cx, py + PL);
+            beam += `<line x1="${cx}" y1="${py}" x2="${num(pt[0], 1)}" y2="${num(pt[1], 1)}" style="stroke:#1F2328" stroke-width="2"/>`;
+            // the rider, a small wire hook on the right arm at rider_mg divisions
+            const rd = rot(cx + (f.rider_mg || 0) * L / 10, py - 4);
+            const rider = `<path d="M${num(rd[0] - 4, 1)},${num(rd[1], 1)} L${num(rd[0], 1)},${num(rd[1] - 10, 1)} L${num(rd[0] + 4, 1)},${num(rd[1], 1)}" style="fill:none;stroke:#B07A10" stroke-width="2.2"/>`;
+            s += part(id, 'beam', beam) + part(id, 'rider-carrier', `<rect x="140" y="${top + 82}" width="410" height="5" rx="2" style="fill:url(#${id}-metal);stroke:#4E545C" stroke-width=".8"/>` + rider);
+            // pans on stirrups at each end of the beam
+            const pan = (e, side) => {
+                const [x, y] = e, yp = y + 186;
+                let g = `<path d="M${num(x, 1)},${num(y + 4, 1)} V${num(y + 22, 1)}" style="stroke:#3F444B" stroke-width="1.6"/>`
+                    + `<path d="M${num(x - 44, 1)},${num(yp, 1)} C${num(x - 46, 1)},${num(y + 70, 1)} ${num(x - 10, 1)},${num(y + 24, 1)} ${num(x, 1)},${num(y + 22, 1)} C${num(x + 10, 1)},${num(y + 24, 1)} ${num(x + 46, 1)},${num(y + 70, 1)} ${num(x + 44, 1)},${num(yp, 1)}" style="fill:none;stroke:#3F444B" stroke-width="1.6"/>`
+                    + `<ellipse cx="${num(x, 1)}" cy="${num(yp + 2, 1)}" rx="48" ry="7" style="fill:url(#${id}-metal);stroke:#3F444B" stroke-width="1.1"/>`;
+                return { svg: g, x, y: yp };
+            };
+            const lp = pan(e1, -1), rp = pan(e2, 1);
+            s += part(id, 'pan', lp.svg + rp.svg);
+            // what is on the pans: the sample (left) and the weights (right), standing on the pans
+            if (live) {
+                s += part(id, 'sample', `<path d="M${num(lp.x - 24, 1)},${num(lp.y - 3, 1)} Q${num(lp.x, 1)},${num(lp.y - 30, 1)} ${num(lp.x + 24, 1)},${num(lp.y - 3, 1)} Z" style="fill:#F4F1E8;stroke:#9A9585" stroke-width="1"/>`
+                    + `<ellipse cx="${num(lp.x, 1)}" cy="${num(lp.y - 1, 1)}" rx="30" ry="5" style="fill:url(#${id}-glass);stroke:#8FA6B8" stroke-width="1"/>`);
+                let wx = rp.x - 40, wg = '';
+                (p.weights || []).slice().sort((a, b) => WMAP[b] - WMAP[a]).forEach(k => {
+                    const g = WMAP[k] >= 1, w = g ? 6 + 4 * Math.cbrt(WMAP[k]) : 7, h = g ? 8 + 6 * Math.cbrt(WMAP[k]) : 3;
+                    if (g) wg += `<rect x="${num(wx, 1)}" y="${num(rp.y - h, 1)}" width="${num(w, 1)}" height="${num(h, 1)}" rx="1.5" style="fill:url(#${id}-brass);stroke:#6E4C0E" stroke-width=".8"/><rect x="${num(wx + w / 2 - 2, 1)}" y="${num(rp.y - h - 4, 1)}" width="4" height="4" style="fill:url(#${id}-brass)"/>`;
+                    else wg += `<rect x="${num(wx, 1)}" y="${num(rp.y - h, 1)}" width="${num(w, 1)}" height="${h}" style="fill:#D6D9DE;stroke:#6E747D" stroke-width=".6"/>`;
+                    wx += w + 2;
+                });
+                s += part(id, 'weights', wg);
+            }
+            // pillars, top frame, base and its knobs (drawn over the glass)
+            s += `<rect x="96" y="${top + 26}" width="34" height="${yb - top - 26}" style="fill:url(#${id}-pillar)"/><rect x="550" y="${top + 26}" width="34" height="${yb - top - 26}" style="fill:url(#${id}-pillar)"/>`
+                + `<rect x="116" y="${top + 26}" width="450" height="10" style="fill:url(#${id}-wood)"/>`;
+            s += part(id, 'rider-knob', `<rect x="584" y="${top + 78}" width="10" height="12" style="fill:url(#${id}-metal)"/><circle cx="600" cy="${top + 84}" r="7" style="fill:#2B2F35"/>`);
+            s += `<rect x="86" y="${yb}" width="508" height="40" rx="3" style="fill:url(#${id}-wood);stroke:#2E1A0B" stroke-width="1"/><rect x="96" y="${yb + 6}" width="488" height="4" style="fill:#8A5A35;opacity:.6"/>`;
+            s += part(id, 'levelling-screw', [116, 564].map(x => `<rect x="${x - 3}" y="${yb + 40}" width="6" height="10" style="fill:#3F444B"/><ellipse cx="${x}" cy="${yb + 52}" rx="12" ry="5" style="fill:#2B2F35"/>`).join(''));
+            s += part(id, 'pan-release', `<circle cx="${cx - 34}" cy="${yb + 22}" r="8" style="fill:url(#${id}-metal);stroke:#2B2F35" stroke-width="1"/>`);
+            s += part(id, 'beam-release', `<circle cx="${cx + 20}" cy="${yb + 22}" r="13" style="fill:url(#${id}-metal);stroke:#2B2F35" stroke-width="1.2"/><circle cx="${cx + 20}" cy="${yb + 22}" r="6" style="fill:#2B2F35"/>`);
+            // the pointer scale at the foot of the column: ±10 divisions, 0.1 mg each
+            const sy = py + PL + 4;
+            let scl = `<rect x="${cx - 34}" y="${sy}" width="68" height="12" style="fill:#F7F3E3;stroke:#3F444B" stroke-width="1"/>`;
+            // tick i sits where the pointer's tip is when it reads i divisions (the tip moves PL·sin(tilt) sideways)
+            for (let i = -10; i <= 10; i++) { const x = cx + PL * Math.sin(i * TILT_PER_DIV * Math.PI / 180); scl += `<line x1="${num(x, 1)}" y1="${sy}" x2="${num(x, 1)}" y2="${sy + (i % 5 ? 4 : 7)}" style="stroke:#1F2328" stroke-width="${i % 5 ? 0.6 : 1}"/>`; }
+            s += part(id, 'pointer', scl + `<line x1="${num(pt[0], 1)}" y1="${num(pt[1] - 6, 1)}" x2="${num(pt[0], 1)}" y2="${num(sy + 9, 1)}" style="stroke:#C0392B" stroke-width="2"/>`);
+            // front glass over everything
+            s += `<path d="M140,${top + 40} L200,${top + 40} L150,${yb - 10} Z" style="fill:#fff;opacity:.18"/>`;
+            // the book's labels with leader lines
+            // a label at (tx0, ty0) with a leader to (x1, y1); centred labels stack away from the part (above or below it)
+            const lab = (t, tx0, ty0, x1, y1, anchor) => {
+                const lines = t.split('\n'), below = ty0 > y1;
+                return ln(tx0, ty0, x1, y1, 'ink', 0.9) + lines.map((ln2, i) => tx(anchor === 'end' ? tx0 - 4 : anchor === 'start' ? tx0 + 4 : tx0,
+                    anchor !== 'middle' ? ty0 + 5 + i * 19 : below ? ty0 + 17 + i * 19 : ty0 - 6 - (lines.length - 1 - i) * 19, ln2, { size: 16, anchor })).join('');
+            };
+            if (!live || p.values !== false) {
+                s += lab('Rider\ncarrier', 410, top + 6, 450, top + 82, 'middle');
+                s += lab('Beam', 84, top + 92, cx - 60, py - 2, 'end');
+                s += lab('Rider\ncarrier\nknob', 622, top + 128, 600, top + 92, 'start');
+                s += lab('Pan', 84, py + 140, lp.x - 20, lp.y - 2, 'end');
+                s += lab('Levelling\nscrew', 112, yb + 78, 116, yb + 56, 'middle');
+                s += lab('Pan\nrelease', 272, yb + 86, cx - 36, yb + 30, 'middle');
+                s += lab('Beam\nrelease', 368, yb + 106, cx + 20, yb + 36, 'middle');
+                s += lab('Pointer\nand scale', 530, yb + 86, cx + 30, sy + 10, 'middle');
+            }
+            if (live) {
+                // the weight box: tap a weight to put it on the pan or take it off
+                const by = H - 52;
+                let box = `<rect x="20" y="${by - 26}" width="${W - 40}" height="56" rx="8" style="fill:#5B3519;stroke:#2E1A0B" stroke-width="1"/>`;
+                const n = WEIGHTS.length, cw = (W - 60) / n;
+                WEIGHTS.forEach(([k, g], i) => {
+                    const x = 30 + i * cw + cw / 2, on = (p.weights || []).includes(k);
+                    box += `<g data-act="w:${k}" tabindex="0" role="button" aria-label="${wLabel(k)} weight" style="cursor:pointer"><rect x="${num(x - cw / 2 + 2, 1)}" y="${by - 22}" width="${num(cw - 4, 1)}" height="48" rx="5" style="fill:${on ? '#3A2210' : '#E9DCC5'};stroke:#2E1A0B" stroke-width=".8"/>`
+                        + (on ? '' : g >= 1 ? `<rect x="${num(x - 5, 1)}" y="${by - 16}" width="10" height="${num(8 + 6 * Math.cbrt(g), 1)}" rx="1.5" style="fill:url(#${id}-brass)"/>` : `<rect x="${num(x - 6, 1)}" y="${by - 10}" width="12" height="4" style="fill:#C9CDD3"/>`)
+                        + tx(x, by + 20, wLabel(k), { size: 12.5, anchor: 'middle', color: on ? 'pencil' : 'ink' }) + '</g>';
+                });
+                s += part(id, 'box', box);
+                const c = this.compute(p);
+                s += tx(20, 30, 'Weighing to 0.0001 g', { size: 21, weight: 700 })
+                    + tx(20, 52, c.off_scale ? `pointer at the stop: the ${c.heavier === 'sample' ? 'sample is heavier, add weights' : 'weights are heavier, take some off'}` : `${c.weights_g.toFixed(2)} g + ${num(c.rider_mg, 1)} mg (rider) ${c.pointer_div >= 0 ? '+' : '−'} ${Math.abs(c.pointer_div).toFixed(1)} × 0.1 mg (pointer) = ${c.reading_g.toFixed(4)} g`,
+                        { size: 15, color: c.off_scale ? 'a' : 'green', weight: 700 });
+                s += tx(W - 20, H - 88, 'tap a weight to put it on the pan or take it off; slide the rider', { size: 12.5, anchor: 'end', color: 'pencil' });
+            }
+            return figure(id, W, H, s, label || 'Analytical balance');
         }
     });
 
