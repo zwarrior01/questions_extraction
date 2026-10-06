@@ -387,6 +387,24 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses highlight in an even cube', F.validate('crystal', { highlight: true, size: 4 }).length > 0);
 }
 
+/* ---- 11. portraits (pp 14–16) */
+{
+    const fs = require('fs');
+    const rec = JSON.parse(fs.readFileSync(path.join(__dirname, 'chem', 'sources', 'portraits_ch1.json'), 'utf8'));
+    for (const k of ['lavoisier', 'proust', 'gaylussac', 'avogadro', 'dalton']) {
+        const c = F.compute('portrait', { person: k }), r = rec.portraits.find(x => x.key === k);
+        ok(`${k}: in PORTRAITS and in the licence record`, !!c && !!r);
+        ok(`${k}: public domain or CC0 only`, /^(Public domain|CC0)/.test(c.licence) && /^(Public domain|CC0)/.test(r.licence));
+        ok(`${k}: record names the same Commons file`, r.file === `File:${c.file}`);
+        const img = N(path.join('data', 'portraits', `${k}.jpg`));
+        ok(`${k}: image file present`, fs.existsSync(img));
+        if (fs.existsSync(img)) { const b = fs.readFileSync(img); ok(`${k}: a JPEG`, b[0] === 0xFF && b[1] === 0xD8); }
+        ok(`${k}: draws with its credit`, /via Wikimedia Commons/.test(F.render('portrait', { person: k }, { id: 'chk' })));
+    }
+    ok('Dalton shown with his real dates, 1766–1844 (the book prints 1776–1884)', F.compute('portrait', { person: 'dalton' }).years === '1766–1844');
+    ok('Avogadro 1776–1856 and Lavoisier 1743–1794 as the book', F.compute('portrait', { person: 'avogadro' }).years === '1776–1856' && F.compute('portrait', { person: 'lavoisier' }).years === '1743–1794');
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);

@@ -34,7 +34,9 @@ const scripts = () => ['figures.js', 'figures-phys.js', 'figures-chem.js'].map(f
         let ours;
         if (f.live) ours = `<div class="col"><h3>${f.title || 'Live'}</h3><div id="live" style="width:${f.width || 560}px"></div></div>`;
         else ours = (f.frames || [null]).map(t => `<div class="col"><h3>${t == null ? (f.title || `Ours (${f.tool})`) : `t = ${t} s`}</h3><div style="width:${f.width || 520}px">${F.render(f.tool, t == null ? f.params : Object.assign({}, f.params, { at: t }), { id: `fig-${f.name}-${t}` })}</div></div>`).join('');
-        await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><base href="file://${N('')}/"><style>${css()}
+        // a page made with setContent may not read file:// pictures, so pictures the figures link (portraits) go in inline
+        ours = ours.replace(/href="(data\/[^"]+\.(jpe?g|png|webp))"/g, (m, rel, ext) => { const fp = N(rel); return fs.existsSync(fp) ? `href="data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${fs.readFileSync(fp).toString('base64')}"` : m; });
+        await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><base href="${require('url').pathToFileURL(N('')).href.replace(/\/?$/, '/')}"><style>${css()}
             body{background:#fff;margin:0;padding:16px;font-family:sans-serif}.row{display:flex;gap:28px;align-items:flex-start}
             h3{font:600 14px sans-serif;color:#555;margin:0 0 8px}.col > div > svg{width:100%;height:auto;display:block}</style>
             ${f.live ? scripts() : ''}</head><body data-theme="light"><div class="row">${book}${ours}</div>

@@ -1745,11 +1745,17 @@
         bohr: { name: 'Niels Bohr', years: '1885–1962', w: 500, h: 703, file: 'Niels Bohr.jpg', licence: 'Public domain (PD Sweden, PD US expired)', by: 'AB Lagrelius & Westphal, c. 1922' },
         debroglie: { name: 'Louis de Broglie', years: '1892–1987', w: 300, h: 381, file: 'Broglie Big.jpg', licence: 'Public domain (PD old)', by: 'unknown photographer, 1929' },
         heisenberg: { name: 'Werner Heisenberg', years: '1901–1976', w: 500, h: 738, file: 'Heisenberg 10.jpg', licence: 'Public domain (PD old)', by: 'unknown photographer, c. 1927' },
-        schrodinger: { name: 'Erwin Schrödinger', years: '1887–1961', w: 280, h: 396, file: 'Erwin Schrödinger (1933).jpg', licence: 'Public domain (PD Sweden)', by: 'Nobel Foundation, 1933' }
+        schrodinger: { name: 'Erwin Schrödinger', years: '1887–1961', w: 280, h: 396, file: 'Erwin Schrödinger (1933).jpg', licence: 'Public domain (PD Sweden)', by: 'Nobel Foundation, 1933' },
+        // NCERT Chem 11 Ch 1 (record: experiments/notes_gen/chem/sources/portraits_ch1.json)
+        lavoisier: { name: 'Antoine Lavoisier', years: '1743–1794', w: 500, h: 577, file: 'David - Portrait of Monsieur Lavoisier (cropped).jpg', licence: 'Public domain (PD-old-100)', by: 'Jacques-Louis David, 1788 (detail)' },
+        proust: { name: 'Joseph Proust', years: '1754–1826', w: 264, h: 308, file: 'Portret van Louis Joseph Proust, RP-P-1910-6627.jpg', licence: 'CC0 (Rijksmuseum)', by: 'engraving, Rijksmuseum RP-P-1910-6627 (cropped)' },
+        gaylussac: { name: 'Joseph Louis Gay-Lussac', years: '1778–1850', w: 500, h: 652, file: 'Joseph Louis Gay-Lussac.jpg', licence: 'Public domain (PD old)', by: 'unknown artist, 1848' },
+        avogadro: { name: 'Amedeo Avogadro', years: '1776–1856', w: 500, h: 604, file: 'Amadeo Avogadro.png', licence: 'Public domain (PD old)', by: 'unknown artist, before 1856' },
+        dalton: { name: 'John Dalton', years: '1766–1844', w: 500, h: 617, file: 'John Dalton by Charles Turner.jpg', licence: 'Public domain (PD-old-100)', by: 'Charles Turner after James Lonsdale, 1834' }
     };
     FAMILIES.portrait = {
         title: 'Portrait of a scientist (public-domain photograph with its credit)',
-        use_when: 'The side boxes about scientists (NCERT Chem 11 Ch 2: Planck, Einstein, Bohr, de Broglie, Heisenberg, Schrödinger).',
+        use_when: 'The side boxes about scientists (NCERT Chem 11 Ch 1: Lavoisier, Proust, Gay-Lussac, Avogadro, Dalton; Ch 2: Planck, Einstein, Bohr, de Broglie, Heisenberg, Schrödinger).',
         subjects: ['Chemistry', 'Physics'],
         params: {
             person: { type: 'string', required: true, enum: Object.keys(PORTRAITS), desc: 'who' },
@@ -1764,7 +1770,8 @@
             return `<svg data-fig="${esc(id)}" class="fig-portrait" viewBox="0 0 ${W} ${H}" style="max-width:300px;margin:0 auto;display:block" role="img" aria-label="${esc(label || `${r.name} (${r.years})`)}" font-family="Caveat, Kalam, cursive">`
                 + `<g data-figpart="${esc(id)}:photo"><image href="data/portraits/${esc(p.person)}.jpg" x="0" y="0" width="${W}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>`
                 + `<rect x="0.5" y="0.5" width="${W - 1}" height="${ih - 1}" style="fill:none;stroke:var(--ink)" stroke-width="1"/></g>`
-                + `<text x="${W / 2}" y="${ih + 28}" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${esc(r.name)} (${esc(r.years)})</text>`
+                // a long name shrinks to fit the picture's width (bold handwriting ≈ 0.58 em a letter)
+                + `<text x="${W / 2}" y="${ih + 28}" font-size="${num(Math.min(22, (W - 8) / ((r.name.length + r.years.length + 3) * 0.58)), 1)}" font-weight="700" text-anchor="middle" style="fill:var(--ink)">${esc(r.name)} (${esc(r.years)})</text>`
                 + (p.credit === false ? '' : `<text x="${W / 2}" y="${ih + 50}" font-size="11" text-anchor="middle" style="fill:var(--pencil)">${esc(r.by)}</text><text x="${W / 2}" y="${ih + 64}" font-size="11" text-anchor="middle" style="fill:var(--pencil)">${esc(r.licence.replace(/ \(.*\)$/, ''))}, via Wikimedia Commons</text>`)
                 + '</svg>';
         }
