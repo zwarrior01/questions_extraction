@@ -248,6 +248,27 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses below absolute zero', F.validate('thermometers', { T_C: -300 }).length > 0);
 }
 
+/* ---- 6. volume_units (Fig 1.6) */
+{
+    const V = p => F.compute('volume_units', p);
+    ok('book: 1000 cm³ = 1000 mL = 1 dm³ = 1 L', (c => c.cm3 === 1000 && c.mL === 1000 && c.dm3 === 1 && c.L === 1)(V({})));
+    near('1 L = 10⁻³ m³', V({}).m3, 1e-3, 1e-15);
+    ok('250 cubes = 250 mL = 0.25 L', (c => c.mL === 250 && c.L === 0.25)(V({ filled: 250 })));
+    ok('Play: 5 s of 10 fills 500 mL', V({ filled: 0, at: 5 }).mL === 500);
+    ok('Play: the end is full', V({ filled: 0, at: 10 }).mL === 1000);
+    const faces = p => { const s = F.render('volume_units', p, { id: 'chk' }), i = s.indexOf('data-figpart="chk:litre"'), j = s.indexOf('data-figpart=', i + 10); return (s.slice(i, j).match(/stroke-width="0\.7"/g) || []).length; };
+    ok('full cube: only the 300 outside faces drawn (front, top, right)', faces({}) === 300, faces({}));
+    ok('one cube: 3 faces', faces({ filled: 1 }) === 3);
+    ok('a row of 10: 10 fronts, 10 tops, 1 right side', faces({ filled: 10 }) === 21, faces({ filled: 10 }));
+    ok('a layer of 100: 10 fronts, 100 tops, 10 right sides', faces({ filled: 100 }) === 120, faces({ filled: 100 }));
+    ok('two layers: 20 fronts, 100 tops, 20 right sides', faces({ filled: 200 }) === 140, faces({ filled: 200 }));
+    const sb = F.render('volume_units', {}, { id: 'chk' });
+    ['Volume: 1000 cm³;', '1000 mL;', '1 dm³;', '1 L.', '10 cm = 1 dm', '1 cm', 'Volume: 1 cm³', '= 1 mL'].forEach(t => ok(`Fig 1.6 says "${t}"`, sb.includes(`>${t}<`)));
+    ok('live readout counts rows and layers', F.readout('volume_units', { filled: 234 }).some(r => r[1] === '2 full layers of 100, 3 more rows of 10, 4 more'));
+    for (const p of [{}, { filled: 0 }, { filled: 999 }, { filled: 1000 }, { filled: 0, at: 3.3 }]) ok(`volume_units ${JSON.stringify(p)} draws`, draws('volume_units', p) === true);
+    ok('refuses a fraction of a cube', F.validate('volume_units', { filled: 2.5 }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);

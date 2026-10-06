@@ -6505,6 +6505,91 @@
         }
     });
 
+    /* ================================================================ VOLUME UNITS (NCERT Chem 11 Fig 1.6; Physics Ch 1)
+       A cube 10 cm on each side, built of 1000 cubes 1 cm on each side: 1 cm³ = 1 mL, 1000 cm³ = (10 cm)³ = 1 dm³ = 1 L,
+       and 1 L = 10⁻³ m³. To understand it: a slider (or Play) fills the big cube one 1 mL cube at a time, a row of 10, a
+       layer of 100, then layer on layer; the readout counts it in every unit. Only the faces that show are drawn. */
+    const VU_PLAY = 10;
+    function volumeCount(p) { return p.at != null ? Math.min(1000, Math.round(p.at / VU_PLAY * 1000)) : p.filled; }
+    reg('volume_units', {
+        title: 'Volume units: a 10 cm cube of 1000 one-centimetre cubes (1 cm³ = 1 mL, 1 dm³ = 1 L)',
+        use_when: 'Units of volume (NCERT Chem 11 Fig 1.6; Physics Ch 1 Units and Measurement): 1 L = 1000 mL, '
+            + '1000 cm³ = 1 dm³, 1 cm³ = 1 mL, 1 L = 10⁻³ m³. With filled (a slider, or Play) the big cube fills one millilitre '
+            + 'cube at a time so a student sees why 1000 cm³ make one litre.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            filled: { type: 'number', min: 0, max: 1000, desc: 'how many 1 cm³ cubes are in, 0–1000 (a slider); without it, the book figure (all 1000)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: fills 1000 cubes in 10 s' },
+            values: VALUES
+        },
+        parts: 'litre (the big cube), cube (the 1 cm³ cube), edge, unit-edge',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.filled != null && !Number.isInteger(p.filled)) errs.push('filled must be a whole number');
+            return errs;
+        },
+        controls: p => (p.filled != null ? [{ param: 'filled', label: '1 mL cubes in', min: 0, max: 1000, step: 1 }] : []),
+        animate: { param: 'at', end: p => (p.filled != null ? VU_PLAY : 0), label: 't' },
+        compute(p) {
+            const n = volumeCount(p) == null ? 1000 : volumeCount(p);
+            return { cubes: n, cm3: n, mL: n, dm3: n / 1000, L: n / 1000, m3: n * 1e-6, full_rows: Math.floor(n / 10), full_layers: Math.floor(n / 100),
+                edge_cm: 10, big_cube_cm3: 1000, litre_in_m3: 1e-3 };
+        },
+        readout(p) {
+            if (p.filled == null) return [];
+            const c = this.compute(p);
+            return [['in the cube', `${c.cubes} cubes of 1 cm³ = ${c.cm3} cm³ = ${c.mL} mL`],
+                ['in litres', `${c.cm3} ÷ 1000 = ${num(c.L, 3)} L = ${num(c.dm3, 3)} dm³${c.cubes === 1000 ? ' (full!)' : ''}`, c.cubes === 1000 ? 'good' : null],
+                ['so far', `${c.full_layers} full layer${c.full_layers === 1 ? '' : 's'} of 100, ${c.full_rows % 10} more row${c.full_rows % 10 === 1 ? '' : 's'} of 10, ${c.cubes % 10} more`],
+                ['why 1000', '1 dm³ = (10 cm)³ = 10 × 10 × 10 cm³; and 1 L = 1 dm³ = 10⁻³ m³']];
+        },
+        render(p, id, label) {
+            const live = p.filled != null, n = live ? volumeCount(p) : 1000;
+            const W = 640, H = live ? 500 : 440, s = live ? 23 : 25, dx = 0.36 * s, dy = -0.27 * s, x0 = 70, yb = live ? 410 : 350;
+            // a point of the cube grid: x right, y up, z back (drawn up and to the right)
+            const P = (x, y, z) => [x0 + x * s + z * dx, yb - y * s + z * dy];
+            const filled = new Set();
+            for (let i = 0; i < n; i++) filled.add(`${i % 10},${Math.floor(i / 100)},${Math.floor(i / 10) % 10}`);
+            const has = (x, y, z) => filled.has(`${x},${y},${z}`);
+            const col = live ? { front: '#CFE3F7', top: '#EEF6FF', right: '#9DC0E6', edge: '#4F79A8' } : { front: '#ECEFF2', top: '#FFFFFF', right: '#C4CBD3', edge: '#6F7A86' };
+            const poly = (pts, fill) => `<path d="M${pts.map(q => `${num(q[0], 1)},${num(q[1], 1)}`).join(' L')} Z" style="fill:${fill};stroke:${col.edge}" stroke-width="0.7"/>`;
+            let cubes = '';
+            for (let z = 9; z >= 0; z--) for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) {
+                if (!has(x, y, z)) continue;
+                if (!has(x, y, z - 1)) cubes += poly([P(x, y, z), P(x + 1, y, z), P(x + 1, y + 1, z), P(x, y + 1, z)], col.front);
+                if (!has(x, y + 1, z)) cubes += poly([P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], col.top);
+                if (!has(x + 1, y, z)) cubes += poly([P(x + 1, y, z), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z)], col.right);
+            }
+            // the whole litre as a wire frame, so the empty part shows what is still to fill
+            const c = [P(0, 0, 0), P(10, 0, 0), P(10, 10, 0), P(0, 10, 0), P(0, 0, 10), P(10, 0, 10), P(10, 10, 10), P(0, 10, 10)];
+            const e = (a, b, dash) => ln(c[a][0], c[a][1], c[b][0], c[b][1], 'ink', 1.2, dash);
+            const back = live ? e(4, 5, '4 4') + e(4, 7, '4 4') + e(0, 4, '4 4') : '';
+            const frame = live ? e(0, 1) + e(1, 2) + e(2, 3) + e(3, 0) + e(1, 5) + e(2, 6) + e(3, 7) + e(5, 6) + e(6, 7) : '';
+            let s2 = part(id, 'litre', back + cubes + frame);
+            // dimensions under the front edge, as in the book: the whole edge (10 cm = 1 dm) and one cube (1 cm)
+            const yd = yb + 44;
+            s2 += part(id, 'edge', ln(x0, yb + 4, x0, yd + 8, 'ink', 1) + ln(x0 + 10 * s, yb + 4, x0 + 10 * s, yd + 8, 'ink', 1) + dim(id, x0, yd, x0 + 10 * s, yd) + `<rect x="${x0 + 5 * s - 54}" y="${yd - 11}" width="108" height="20" style="fill:var(--paper, #FFFBEA)"/>` + tx(x0 + 5 * s, yd + 6, '10 cm = 1 dm', { size: 17, anchor: 'middle', weight: 700 }));
+            s2 += part(id, 'unit-edge', ln(x0 + s, yb + 4, x0 + s, yb + 20, 'ink', 1) + arr(id, x0 + s + 34, yb + 14, x0 + s + 2, yb + 14, 'ink', 1.2) + tx(x0 + s + 38, yb + 19, '1 cm', { size: 15, weight: 700 }));
+            // the single 1 cm³ cube at the side
+            const ux = x0 + 10 * s + 0.36 * s * 10 + 90, uy = yb;
+            const U = (x, y, z) => [ux + x * s + z * dx, uy - y * s + z * dy];
+            s2 += part(id, 'cube', poly([U(0, 0, 0), U(1, 0, 0), U(1, 1, 0), U(0, 1, 0)], col.front) + poly([U(0, 1, 0), U(1, 1, 0), U(1, 1, 1), U(0, 1, 1)], col.top) + poly([U(1, 0, 0), U(1, 0, 1), U(1, 1, 1), U(1, 1, 0)], col.right)
+                + arr(id, ux - 26, uy + 14, ux - 2, uy + 14, 'ink', 1.2) + arr(id, ux + s + 26, uy + 14, ux + s + 2, uy + 14, 'ink', 1.2) + tx(ux + s + 30, uy + 19, '1 cm', { size: 15, weight: 700 })
+                + tx(ux - 20, uy - 66, 'Volume: 1 cm³', { size: 16, weight: 700 }) + tx(ux + 6, uy - 46, '= 1 mL', { size: 16, weight: 700 }));
+            const tl = W - 30;
+            if (!live) s2 += [['Volume: 1000 cm³;', 0], ['1000 mL;', 1], ['1 dm³;', 2], ['1 L.', 3]].map(([t, i]) => tx(tl, 40 + i * 22, t, { size: 17, anchor: 'end', weight: 700 })).join('');
+            else {
+                const k = this.compute(p);
+                s2 += tx(20, 30, 'Filling one litre, one millilitre at a time', { size: 21, weight: 700 })
+                    + tx(20, 54, `${k.cubes} cubes of 1 cm³ = ${k.cm3} cm³ = ${k.mL} mL = ${num(k.L, 3)} L`, { size: 17, color: k.cubes === 1000 ? 'green' : 'ink', weight: 700 })
+                    + tx(20, 76, k.cubes === 1000 ? 'full: (10 cm)³ = 1000 cm³ = 1 dm³ = 1 L' : 'a row is 10 mL, a layer 100 mL; 10 layers make the litre', { size: 15, color: 'pencil' });
+            }
+            if (!live) s2 = `<rect x="0" y="0" width="${W}" height="${H}" style="fill:#FFF6C9;opacity:.45"/>` + s2;
+            return figure(id, W, H, s2, label || 'Different units used to express volume');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };
