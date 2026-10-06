@@ -89,6 +89,47 @@
      "quick": "Diagram → choose system → free-body diagram (forces ON it) → knowns/unknowns → repeat with third law.",
      "concepts": [
       "method"
+     ],
+     "see": [
+      {
+       "type": "sort",
+       "label": "Try sorting: free-body diagram",
+       "data": {
+        "prompt": "For the system “block + cylinder”, sort the forces into a free-body diagram.",
+        "bins": [
+         {
+          "id": "include",
+          "label": "Include on the system"
+         },
+         {
+          "id": "exclude",
+          "label": "Do not include"
+         }
+        ],
+        "items": [
+         {
+          "text": "Force of gravity on the system by the Earth",
+          "bin": "include",
+          "why": "Gravity is a force on the chosen system by an external body, the Earth."
+         },
+         {
+          "text": "Normal force on the system by the floor",
+          "bin": "include",
+          "why": "The floor is outside the system and exerts this force on it."
+         },
+         {
+          "text": "Force on the floor by the system",
+          "bin": "exclude",
+          "why": "This force acts on the environment, not on the chosen system."
+         },
+         {
+          "text": "Force on the block by the cylinder",
+          "bin": "exclude",
+          "why": "Both the block and cylinder are inside this system, so this is an internal force."
+         }
+        ]
+       }
+      }
      ]
     },
     {
@@ -357,6 +398,47 @@
      "quick": "Say 'force on A by B'; the reaction is 'force on B by A'.",
      "concepts": [
       "pairs-411"
+     ],
+     "see": [
+      {
+       "type": "sort",
+       "label": "Try sorting: action–reaction pairs",
+       "data": {
+        "prompt": "Which force pairs are action–reaction pairs?",
+        "bins": [
+         {
+          "id": "pair",
+          "label": "Action–reaction pair"
+         },
+         {
+          "id": "not-pair",
+          "label": "Not an action–reaction pair"
+         }
+        ],
+        "items": [
+         {
+          "text": "Force of gravity on the block by the Earth; force of gravity on the Earth by the block",
+          "bin": "pair",
+          "why": "These are mutual gravitational forces between the Earth and the block, acting on different bodies."
+         },
+         {
+          "text": "Force on the floor by the block; force on the block by the floor",
+          "bin": "pair",
+          "why": "These are mutual contact forces between the block and floor, acting on different bodies."
+         },
+         {
+          "text": "Weight of the block; normal force on the block by the floor",
+          "bin": "not-pair",
+          "why": "Both forces act on the block, whereas an action–reaction pair acts on two different bodies."
+         },
+         {
+          "text": "Weight of the system; normal force on the system by the floor",
+          "bin": "not-pair",
+          "why": "Both forces act on the system and, when it accelerates, they are not equal in magnitude."
+         }
+        ]
+       }
+      }
      ]
     },
     {
