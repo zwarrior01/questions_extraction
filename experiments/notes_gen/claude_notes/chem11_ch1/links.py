@@ -95,6 +95,11 @@ EDGES = [
 
 
 def main():
+    apply_edges(D, EDGES)
+
+
+def apply_edges(D: str, EDGES: list):
+    """Write the edges into the chapter's note files in folder D (also used by other chapters' links.py)."""
     sys.stdout.reconfigure(encoding="utf-8")
     notes = {}
     for (ft, fs), (tt, ts), fwd, back in EDGES:
