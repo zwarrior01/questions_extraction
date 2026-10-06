@@ -6797,6 +6797,170 @@
         }
     });
 
+    /* ================================================================ ANALYTICAL BALANCE (NCERT Chem 11 Fig 1.5; practicals)
+       An equal-arm beam balance in its glass case, with the book's eight labels. Weighing to 0.0001 g, as a chemist does:
+       weights from the box go on the right pan (grams down to 10 mg), the 10 mg rider is slid along the graduated right
+       arm (at division n it balances n mg, because torque = mass × distance and the arm is ten divisions long), and the
+       last fraction of a milligram is read from the pointer: the balance is set so that 1 division of the pointer scale
+       is 0.1 mg (its sensitivity). Equal arms mean equal masses balance; the beam tilts towards the heavier pan, up to
+       its stops. */
+    const WEIGHTS = [['10g', 10], ['5g', 5], ['2g', 2], ['2g*', 2], ['1g', 1], ['500mg', 0.5], ['200mg', 0.2], ['200mg*', 0.2], ['100mg', 0.1], ['50mg', 0.05], ['20mg', 0.02], ['20mg*', 0.02], ['10mg', 0.01]];
+    const WMAP = Object.fromEntries(WEIGHTS);
+    const wLabel = k => k.replace('*', '');
+    const DIV_MG = 0.1, STOP_DIV = 10, TILT_PER_DIV = 0.6;   // pointer: 0.1 mg per division; stops at ±10 divisions; 0.6° per division
+    function balanceFacts(p) {
+        const ws = p.weights || [], wsum = ws.reduce((a, k) => a + WMAP[k], 0), rider = (p.rider_mg || 0) / 1000;
+        const m = p.mass_g != null ? p.mass_g : 0, diff_mg = (m - wsum - rider) * 1000;    // + : the sample side is heavier
+        const div = diff_mg / DIV_MG, off = Math.abs(div) > STOP_DIV;
+        const shown = Math.max(-STOP_DIV, Math.min(STOP_DIV, div));
+        return { sample_g: m, weights: ws.map(wLabel), weights_g: Math.round(wsum * 1e6) / 1e6, rider_mg: p.rider_mg || 0, difference_mg: diff_mg,
+            pointer_div: Math.round(shown * 10) / 10, off_scale: off, heavier: Math.abs(diff_mg) < 1e-9 ? 'balanced' : diff_mg > 0 ? 'sample' : 'weights',
+            reading_g: off ? null : Math.round((wsum + rider + Math.round(shown * 10) / 10 * DIV_MG / 1000) * 1e5) / 1e5, tilt_deg: shown * TILT_PER_DIV,
+            least_count_g: DIV_MG / 1000 };
+    }
+    reg('balance', {
+        title: 'Analytical balance: weights, rider and pointer, reading to 0.0001 g',
+        use_when: 'Measuring mass in the laboratory (NCERT Chem 11 Fig 1.5; practicals): the parts of an analytical balance. '
+            + 'With mass_g: weigh a sample by tapping weights from the box onto the pan, sliding the 10 mg rider along the '
+            + 'beam and reading the pointer (1 division = 0.1 mg), so the mass is known to 0.0001 g.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mass_g: { type: 'number', min: 0, max: 30, desc: 'the sample\'s true mass, g: the weighing view' },
+            weights: { type: 'array', items: { enum: WEIGHTS.map(w => w[0]) }, desc: 'weights on the right pan (tap the box to add or remove)' },
+            rider_mg: { type: 'number', min: 0, max: 10, desc: 'rider position on the beam, mg (a slider)' },
+            values: VALUES
+        },
+        parts: 'rider-carrier, beam, rider-knob, pan, levelling-screw, pan-release, beam-release, pointer, weights, sample, box',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.weights && new Set(p.weights).size !== p.weights.length) errs.push('each weight can be used once');
+            if (p.mass_g == null && (p.weights || p.rider_mg != null)) errs.push('weights and rider_mg need mass_g (the weighing view)');
+            return errs;
+        },
+        controls: p => (p.rider_mg != null ? [{ param: 'rider_mg', label: 'rider', min: 0, max: 10, step: 0.1, unit: 'mg' }] : []),
+        act(p, action) {
+            const m = /^w:(.+)$/.exec(action || '');
+            if (!m || p.mass_g == null || !(m[1] in WMAP)) return null;
+            const ws = p.weights || [];
+            return Object.assign({}, p, { weights: ws.includes(m[1]) ? ws.filter(k => k !== m[1]) : ws.concat([m[1]]) });
+        },
+        compute(p) { return p.mass_g == null ? { parts: ['Rider carrier', 'Beam', 'Rider carrier knob', 'Pan', 'Levelling screw', 'Pan release', 'Beam release', 'Pointer and scale'] } : balanceFacts(p); },
+        readout(p) {
+            if (p.mass_g == null) return [];
+            const f = balanceFacts(p);
+            const rows = [['weights', `${f.weights.length ? f.weights.join(' + ') : 'none'} = ${f.weights_g.toFixed(2)} g`], ['rider', `${num(f.rider_mg, 1)} mg = ${(f.rider_mg / 1000).toFixed(4)} g`]];
+            if (f.off_scale) rows.push(['pointer', `at the stop: the ${f.heavier === 'sample' ? 'sample is heavier: add weights' : 'weights are heavier: take some off'}`, 'bad']);
+            else {
+                rows.push(['pointer', `${f.pointer_div >= 0 ? '+' : '−'}${Math.abs(f.pointer_div).toFixed(1)} divisions × 0.1 mg = ${f.pointer_div >= 0 ? '+' : '−'}${(Math.abs(f.pointer_div) * DIV_MG / 1000).toFixed(5)} g`]);
+                rows.push(['mass', `${f.reading_g.toFixed(4)} g (to 0.0001 g)`, 'good']);
+            }
+            return rows;
+        },
+        render(p, id, label) {
+            const live = p.mass_g != null, f = live ? balanceFacts(p) : { tilt_deg: 0, weights: [], pointer_div: 0, rider_mg: 0 };
+            const W = 680, H = live ? 680 : 520, top = live ? 92 : 30, PL = 196;
+            const cx = 340, py = top + 120, L = 140, th = -f.tilt_deg * Math.PI / 180;   // beam pivot; heavier sample (left) tilts it down on the left
+            const rot = (x, y) => [cx + (x - cx) * Math.cos(th) - (y - py) * Math.sin(th), py + (x - cx) * Math.sin(th) + (y - py) * Math.cos(th)];
+            let s = `<defs><linearGradient id="${id}-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4B2A"/><stop offset="0.5" stop-color="#5B3519"/><stop offset="1" stop-color="#3E230F"/></linearGradient>`
+                + `<linearGradient id="${id}-pillar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E230F"/><stop offset="0.4" stop-color="#7A4B2A"/><stop offset="1" stop-color="#3A210E"/></linearGradient>`
+                + `<linearGradient id="${id}-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C828B"/><stop offset="0.5" stop-color="#E1E4E8"/><stop offset="1" stop-color="#6E747D"/></linearGradient>`
+                + `<linearGradient id="${id}-brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A6E1C"/><stop offset="0.45" stop-color="#F4D483"/><stop offset="1" stop-color="#8A5F14"/></linearGradient>`
+                + `<linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF4FA" stop-opacity=".55"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity=".15"/><stop offset="1" stop-color="#D4E6F2" stop-opacity=".45"/></linearGradient></defs>`;
+            const yb = top + 340;                                   // top of the base
+            // case: back glass, pillars, top frame
+            s += `<rect x="128" y="${top + 34}" width="424" height="${yb - top - 34}" style="fill:url(#${id}-glass);stroke:#8FA6B8" stroke-width="1.2"/>`;
+            // central column and the beam (it turns about the knife edge at the top of the column)
+            s += `<rect x="${cx - 6}" y="${py + 6}" width="12" height="${yb - py - 6}" style="fill:url(#${id}-metal);stroke:#4E545C" stroke-width="1"/>`;
+            const e1 = rot(cx - L, py), e2 = rot(cx + L, py);
+            let beam = `<path d="M${num(rot(cx - L - 8, py - 4)[0], 1)},${num(rot(cx - L - 8, py - 4)[1], 1)} L${num(rot(cx + L + 8, py - 4)[0], 1)},${num(rot(cx + L + 8, py - 4)[1], 1)} L${num(rot(cx + L + 8, py + 4)[0], 1)},${num(rot(cx + L + 8, py + 4)[1], 1)} L${num(rot(cx - L - 8, py + 4)[0], 1)},${num(rot(cx - L - 8, py + 4)[1], 1)} Z" style="fill:url(#${id}-metal);stroke:#3F444B" stroke-width="1.1"/>`;
+            for (let i = -10; i <= 10; i++) { if (!i) continue; const a = rot(cx + i * L / 10, py - 4), b = rot(cx + i * L / 10, py - (i % 5 ? 8 : 11)); beam += `<line x1="${num(a[0], 1)}" y1="${num(a[1], 1)}" x2="${num(b[0], 1)}" y2="${num(b[1], 1)}" style="stroke:#2B2F35" stroke-width="1"/>`; }
+            beam += `<path d="M${cx - 7},${py + 6} L${cx},${py - 2} L${cx + 7},${py + 6} Z" style="fill:#2B2F35"/>`;
+            // the pointer hangs from the beam and swings with it
+            const pt = rot(cx, py + PL);
+            beam += `<line x1="${cx}" y1="${py}" x2="${num(pt[0], 1)}" y2="${num(pt[1], 1)}" style="stroke:#1F2328" stroke-width="2"/>`;
+            // the rider, a small wire hook on the right arm at rider_mg divisions
+            const rd = rot(cx + (f.rider_mg || 0) * L / 10, py - 4);
+            const rider = `<path d="M${num(rd[0] - 4, 1)},${num(rd[1], 1)} L${num(rd[0], 1)},${num(rd[1] - 10, 1)} L${num(rd[0] + 4, 1)},${num(rd[1], 1)}" style="fill:none;stroke:#B07A10" stroke-width="2.2"/>`;
+            s += part(id, 'beam', beam) + part(id, 'rider-carrier', `<rect x="140" y="${top + 82}" width="410" height="5" rx="2" style="fill:url(#${id}-metal);stroke:#4E545C" stroke-width=".8"/>` + rider);
+            // pans on stirrups at each end of the beam
+            const pan = (e, side) => {
+                const [x, y] = e, yp = y + 186;
+                let g = `<path d="M${num(x, 1)},${num(y + 4, 1)} V${num(y + 22, 1)}" style="stroke:#3F444B" stroke-width="1.6"/>`
+                    + `<path d="M${num(x - 44, 1)},${num(yp, 1)} C${num(x - 46, 1)},${num(y + 70, 1)} ${num(x - 10, 1)},${num(y + 24, 1)} ${num(x, 1)},${num(y + 22, 1)} C${num(x + 10, 1)},${num(y + 24, 1)} ${num(x + 46, 1)},${num(y + 70, 1)} ${num(x + 44, 1)},${num(yp, 1)}" style="fill:none;stroke:#3F444B" stroke-width="1.6"/>`
+                    + `<ellipse cx="${num(x, 1)}" cy="${num(yp + 2, 1)}" rx="48" ry="7" style="fill:url(#${id}-metal);stroke:#3F444B" stroke-width="1.1"/>`;
+                return { svg: g, x, y: yp };
+            };
+            const lp = pan(e1, -1), rp = pan(e2, 1);
+            s += part(id, 'pan', lp.svg + rp.svg);
+            // what is on the pans: the sample (left) and the weights (right), standing on the pans
+            if (live) {
+                s += part(id, 'sample', `<path d="M${num(lp.x - 24, 1)},${num(lp.y - 3, 1)} Q${num(lp.x, 1)},${num(lp.y - 30, 1)} ${num(lp.x + 24, 1)},${num(lp.y - 3, 1)} Z" style="fill:#F4F1E8;stroke:#9A9585" stroke-width="1"/>`
+                    + `<ellipse cx="${num(lp.x, 1)}" cy="${num(lp.y - 1, 1)}" rx="30" ry="5" style="fill:url(#${id}-glass);stroke:#8FA6B8" stroke-width="1"/>`);
+                let wx = rp.x - 40, wg = '';
+                (p.weights || []).slice().sort((a, b) => WMAP[b] - WMAP[a]).forEach(k => {
+                    const g = WMAP[k] >= 1, w = g ? 6 + 4 * Math.cbrt(WMAP[k]) : 7, h = g ? 8 + 6 * Math.cbrt(WMAP[k]) : 3;
+                    if (g) wg += `<rect x="${num(wx, 1)}" y="${num(rp.y - h, 1)}" width="${num(w, 1)}" height="${num(h, 1)}" rx="1.5" style="fill:url(#${id}-brass);stroke:#6E4C0E" stroke-width=".8"/><rect x="${num(wx + w / 2 - 2, 1)}" y="${num(rp.y - h - 4, 1)}" width="4" height="4" style="fill:url(#${id}-brass)"/>`;
+                    else wg += `<rect x="${num(wx, 1)}" y="${num(rp.y - h, 1)}" width="${num(w, 1)}" height="${h}" style="fill:#D6D9DE;stroke:#6E747D" stroke-width=".6"/>`;
+                    wx += w + 2;
+                });
+                s += part(id, 'weights', wg);
+            }
+            // pillars, top frame, base and its knobs (drawn over the glass)
+            s += `<rect x="96" y="${top + 26}" width="34" height="${yb - top - 26}" style="fill:url(#${id}-pillar)"/><rect x="550" y="${top + 26}" width="34" height="${yb - top - 26}" style="fill:url(#${id}-pillar)"/>`
+                + `<rect x="116" y="${top + 26}" width="450" height="10" style="fill:url(#${id}-wood)"/>`;
+            s += part(id, 'rider-knob', `<rect x="584" y="${top + 78}" width="10" height="12" style="fill:url(#${id}-metal)"/><circle cx="600" cy="${top + 84}" r="7" style="fill:#2B2F35"/>`);
+            s += `<rect x="86" y="${yb}" width="508" height="40" rx="3" style="fill:url(#${id}-wood);stroke:#2E1A0B" stroke-width="1"/><rect x="96" y="${yb + 6}" width="488" height="4" style="fill:#8A5A35;opacity:.6"/>`;
+            s += part(id, 'levelling-screw', [116, 564].map(x => `<rect x="${x - 3}" y="${yb + 40}" width="6" height="10" style="fill:#3F444B"/><ellipse cx="${x}" cy="${yb + 52}" rx="12" ry="5" style="fill:#2B2F35"/>`).join(''));
+            s += part(id, 'pan-release', `<circle cx="${cx - 34}" cy="${yb + 22}" r="8" style="fill:url(#${id}-metal);stroke:#2B2F35" stroke-width="1"/>`);
+            s += part(id, 'beam-release', `<circle cx="${cx + 20}" cy="${yb + 22}" r="13" style="fill:url(#${id}-metal);stroke:#2B2F35" stroke-width="1.2"/><circle cx="${cx + 20}" cy="${yb + 22}" r="6" style="fill:#2B2F35"/>`);
+            // the pointer scale at the foot of the column: ±10 divisions, 0.1 mg each
+            const sy = py + PL + 4;
+            let scl = `<rect x="${cx - 34}" y="${sy}" width="68" height="12" style="fill:#F7F3E3;stroke:#3F444B" stroke-width="1"/>`;
+            // tick i sits where the pointer's tip is when it reads i divisions (the tip moves PL·sin(tilt) sideways)
+            for (let i = -10; i <= 10; i++) { const x = cx + PL * Math.sin(i * TILT_PER_DIV * Math.PI / 180); scl += `<line x1="${num(x, 1)}" y1="${sy}" x2="${num(x, 1)}" y2="${sy + (i % 5 ? 4 : 7)}" style="stroke:#1F2328" stroke-width="${i % 5 ? 0.6 : 1}"/>`; }
+            s += part(id, 'pointer', scl + `<line x1="${num(pt[0], 1)}" y1="${num(pt[1] - 6, 1)}" x2="${num(pt[0], 1)}" y2="${num(sy + 9, 1)}" style="stroke:#C0392B" stroke-width="2"/>`);
+            // front glass over everything
+            s += `<path d="M140,${top + 40} L200,${top + 40} L150,${yb - 10} Z" style="fill:#fff;opacity:.18"/>`;
+            // the book's labels with leader lines
+            // a label at (tx0, ty0) with a leader to (x1, y1); centred labels stack away from the part (above or below it)
+            const lab = (t, tx0, ty0, x1, y1, anchor) => {
+                const lines = t.split('\n'), below = ty0 > y1;
+                return ln(tx0, ty0, x1, y1, 'ink', 0.9) + lines.map((ln2, i) => tx(anchor === 'end' ? tx0 - 4 : anchor === 'start' ? tx0 + 4 : tx0,
+                    anchor !== 'middle' ? ty0 + 5 + i * 19 : below ? ty0 + 17 + i * 19 : ty0 - 6 - (lines.length - 1 - i) * 19, ln2, { size: 16, anchor })).join('');
+            };
+            if (!live || p.values !== false) {
+                s += lab('Rider\ncarrier', 410, top + 6, 450, top + 82, 'middle');
+                s += lab('Beam', 84, top + 92, cx - 60, py - 2, 'end');
+                s += lab('Rider\ncarrier\nknob', 622, top + 128, 600, top + 92, 'start');
+                s += lab('Pan', 84, py + 140, lp.x - 20, lp.y - 2, 'end');
+                s += lab('Levelling\nscrew', 112, yb + 78, 116, yb + 56, 'middle');
+                s += lab('Pan\nrelease', 272, yb + 86, cx - 36, yb + 30, 'middle');
+                s += lab('Beam\nrelease', 368, yb + 106, cx + 20, yb + 36, 'middle');
+                s += lab('Pointer\nand scale', 530, yb + 86, cx + 30, sy + 10, 'middle');
+            }
+            if (live) {
+                // the weight box: tap a weight to put it on the pan or take it off
+                const by = H - 52;
+                let box = `<rect x="20" y="${by - 26}" width="${W - 40}" height="56" rx="8" style="fill:#5B3519;stroke:#2E1A0B" stroke-width="1"/>`;
+                const n = WEIGHTS.length, cw = (W - 60) / n;
+                WEIGHTS.forEach(([k, g], i) => {
+                    const x = 30 + i * cw + cw / 2, on = (p.weights || []).includes(k);
+                    box += `<g data-act="w:${k}" tabindex="0" role="button" aria-label="${wLabel(k)} weight" style="cursor:pointer"><rect x="${num(x - cw / 2 + 2, 1)}" y="${by - 22}" width="${num(cw - 4, 1)}" height="48" rx="5" style="fill:${on ? '#3A2210' : '#E9DCC5'};stroke:#2E1A0B" stroke-width=".8"/>`
+                        + (on ? '' : g >= 1 ? `<rect x="${num(x - 5, 1)}" y="${by - 16}" width="10" height="${num(8 + 6 * Math.cbrt(g), 1)}" rx="1.5" style="fill:url(#${id}-brass)"/>` : `<rect x="${num(x - 6, 1)}" y="${by - 10}" width="12" height="4" style="fill:#C9CDD3"/>`)
+                        + tx(x, by + 20, wLabel(k), { size: 12.5, anchor: 'middle', color: on ? 'pencil' : 'ink' }) + '</g>';
+                });
+                s += part(id, 'box', box);
+                const c = this.compute(p);
+                s += tx(20, 30, 'Weighing to 0.0001 g', { size: 21, weight: 700 })
+                    + tx(20, 52, c.off_scale ? `pointer at the stop: the ${c.heavier === 'sample' ? 'sample is heavier, add weights' : 'weights are heavier, take some off'}` : `${c.weights_g.toFixed(2)} g + ${num(c.rider_mg, 1)} mg (rider) ${c.pointer_div >= 0 ? '+' : '−'} ${Math.abs(c.pointer_div).toFixed(1)} × 0.1 mg (pointer) = ${c.reading_g.toFixed(4)} g`,
+                        { size: 15, color: c.off_scale ? 'a' : 'green', weight: 700 });
+                s += tx(W - 20, H - 88, 'tap a weight to put it on the pan or take it off; slide the rider', { size: 12.5, anchor: 'end', color: 'pencil' });
+            }
+            return figure(id, W, H, s, label || 'Analytical balance');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };

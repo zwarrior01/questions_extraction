@@ -295,6 +295,36 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses eye_mm without a device', F.validate('glassware', { eye_mm: 10 }).length > 0);
 }
 
+/* ---- 8. balance (Fig 1.5) */
+{
+    const B = p => F.compute('balance', p), M = 12.3456;
+    const ws = ['10g', '2g', '200mg', '100mg', '20mg', '20mg*'];
+    const b = B({ mass_g: M, weights: ws, rider_mg: 5 });
+    near('weights 10 + 2 + 0.2 + 0.1 + 0.02 + 0.02 = 12.34 g', b.weights_g, 12.34, 1e-9);
+    near('0.6 mg left over: pointer +6 divisions (0.1 mg each)', b.pointer_div, 6, 1e-9);
+    near('reads 12.3456 g, to 0.0001 g', b.reading_g, 12.3456, 1e-9);
+    ok('least count 0.0001 g', b.least_count_g === 0.0001);
+    ok('no weights: pointer at the stop, sample heavier', (c => c.off_scale && c.heavier === 'sample' && c.reading_g === null)(B({ mass_g: M })));
+    ok('too many weights: weights heavier', B({ mass_g: M, weights: ['10g', '5g'] }).heavier === 'weights');
+    ok('balanced exactly with the rider at 5.6 mg: pointer 0', B({ mass_g: M, weights: ws, rider_mg: 5.6 }).pointer_div === 0);
+    near('rider at 7.3 divisions balances 7.3 mg', B({ mass_g: 1.0073, weights: ['1g'], rider_mg: 7.3 }).difference_mg, 0, 1e-6);
+    ok('pointer reads the other way when the weights are heavier', B({ mass_g: M, weights: ws, rider_mg: 6.1 }).pointer_div === -5);
+    const t = F.families.balance;
+    ok('tap a weight: on the pan', t.act({ mass_g: M, weights: [] }, 'w:5g').weights.join() === '5g');
+    ok('tap it again: off', t.act({ mass_g: M, weights: ['5g'] }, 'w:5g').weights.length === 0);
+    ok('book view ignores taps', t.act({}, 'w:5g') === null);
+    // the beam tilts towards the heavier side: the sample (left) pan lower when the sample is heavier
+    const pans = s => [...s.matchAll(/<ellipse cx="([\d.]+)" cy="([\d.]+)" rx="48"/g)].map(m => +m[2]);
+    { const [l, r] = pans(F.render('balance', { mass_g: M }, { id: 'chk' })); ok('sample heavier: its pan hangs lower', l > r + 5); }
+    { const [l, r] = pans(F.render('balance', { mass_g: M, weights: ['10g', '5g'] }, { id: 'chk' })); ok('weights heavier: their pan hangs lower', r > l + 5); }
+    { const [l, r] = pans(F.render('balance', { mass_g: M, weights: ws, rider_mg: 5.6 }, { id: 'chk' })); ok('balanced: pans level', Math.abs(l - r) < 0.01); }
+    const sb = F.render('balance', {}, { id: 'chk' });
+    ['Rider', 'carrier', 'Beam', 'knob', 'Pan', 'Levelling', 'screw', 'release', 'Pointer', 'and scale'].forEach(w => ok(`Fig 1.5 says "${w}"`, sb.includes(`>${w}<`)));
+    for (const p of [{}, { mass_g: M }, { mass_g: M, weights: ws, rider_mg: 5 }, { mass_g: 0.5, weights: ['500mg'], rider_mg: 0, values: false }]) ok(`balance ${JSON.stringify(p).slice(0, 50)} draws`, draws('balance', p) === true, draws('balance', p));
+    ok('refuses a weight twice', F.validate('balance', { mass_g: 1, weights: ['1g', '1g'] }).length > 0);
+    ok('refuses an unknown weight', F.validate('balance', { mass_g: 1, weights: ['3g'] }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);
