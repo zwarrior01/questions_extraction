@@ -83,6 +83,55 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses an unknown selected box', F.validate('concept_tree', { preset: 'matter', selected: 'gas' }).length > 0);
 }
 
+/* ---- 2. particles (Fig 1.1) */
+{
+    const PT = F.chem.particles;
+    const st = (T, sub) => F.compute('particles', { T, substance: sub }).state;
+    ok('water 250 K is solid', st(250) === 'solid');
+    ok('water 273.15 K melts: liquid', st(273.15) === 'liquid');
+    ok('water 300 K is liquid', st(300) === 'liquid');
+    ok('water 373.15 K boils: gas', st(373.15) === 'gas');
+    ok('water 400 K is gas', st(400) === 'gas');
+    const w = F.compute('particles', { T: 373.15 });
+    near('M(H₂O) from the data = 18.016 g/mol', w.M, 18.016, 0.002);
+    near('v_rms of water vapour at 373.15 K = √(3RT/M) = 718.8 m/s', w.v_rms, Math.sqrt(3 * 8.314462618 * 373.15 / 0.018016), 0.01);
+    near('… which is 718.8 m/s', w.v_rms, 718.8, 0.5);
+    near('ideal-gas density of steam at 373.15 K, 1 atm = 0.588 g/L (CRC measures 0.598)', w.gas_density * 1000, 0.5884, 0.001);
+    near('gas spacing ≈ 11.8× the liquid\'s', w.gas_spacing_vs_liquid, 11.77, 0.05);
+    near('Lindemann: shaking 0.15 of the spacing at the melting point', F.compute('particles', { T: 273.1 }).vibration, 0.15, 0.0002);
+    near('shaking grows as √T: half the melting point gives 0.106', F.compute('particles', { T: 273.15 / 2 }).vibration, 0.15 / Math.SQRT2, 0.0005);
+    ok('ice is less dense: liquid water particles drawn closer (0.985×)', Math.abs(w.liquid_vs_solid_spacing - Math.cbrt(0.9167 / 0.9584)) < 1e-9 && w.liquid_vs_solid_spacing < 1);
+    ok('speed grows as √T: 4× T → 2× speed', Math.abs(F.compute('particles', { T: 1200 }).v_rms / F.compute('particles', { T: 300 }).v_rms - 2) < 1e-9);
+    // elements from the data
+    ok('mercury at 300 K is liquid', st(300, 'Hg') === 'liquid');
+    ok('iron at 300 K is solid', st(300, 'Fe') === 'solid');
+    ok('bromine at 300 K is liquid (melts 265.95 K, boils 331.95 K)', st(300, 'Br') === 'liquid');
+    ok('oxygen at 300 K is gas', st(300, 'O') === 'gas');
+    near('O₂ at 300 K: v_rms = 483.6 m/s (M = 32.00)', F.compute('particles', { T: 300, substance: 'O' }).v_rms, Math.sqrt(3 * 8.314462618 * 300 / (2 * F.chem.element('O').atomic_mass.value / 1000)), 0.01);
+    ok('O₂ is diatomic in the gas', F.compute('particles', { T: 300, substance: 'O' }).formula === 'O₂');
+    // positions: always inside the jar; the solid keeps its block, the liquid stays at the bottom, the gas spreads out
+    const jar = { x0: 72, x1: 272, top: 92, bottom: 350 }, r = 11;
+    const inJar = pts => pts.every(([x, y]) => x >= jar.x0 + r - 0.01 && x <= jar.x1 - r + 0.01 && y >= jar.top + r - 0.01 && y <= jar.bottom - r + 0.01);
+    for (const T of [200, 300, 380, 500]) for (const t of [0, 2.7, 9.9]) {
+        const f = PT.facts({ T }), pos = PT.positions(f, jar, 36, r, t);
+        ok(`T ${T} K, t ${t} s: 36 particles in the jar`, pos.pts.length === 36 && inJar(pos.pts));
+    }
+    { const f = PT.facts({ T: 300 }), pos = PT.positions(f, jar, 36, r, 6), sL = 2 * r * 1.04 * f.liquid_vs_solid_spacing;
+      ok('liquid stays below its surface', pos.pts.every(q => q[1] >= pos.top + r - 0.01));
+      let dmin = 1e9; pos.pts.forEach((a, i) => pos.pts.slice(i + 1).forEach(b => { dmin = Math.min(dmin, Math.hypot(a[0] - b[0], a[1] - b[1])); }));
+      ok('liquid particles stay close but do not pile into one another', dmin > 0.8 * sL, `${dmin} vs ${sL}`);
+      const p0 = PT.positions(f, jar, 36, r, 0).pts; ok('liquid particles move about', pos.pts.some((q, i) => Math.hypot(q[0] - p0[i][0], q[1] - p0[i][1]) > 2 * r)); }
+    { const f = PT.facts({ T: 250 }), a = PT.positions(f, jar, 36, r, 0).pts, b = PT.positions(f, jar, 36, r, 3.3).pts;
+      ok('solid particles only vibrate (never more than 0.15 spacing from home)', a.every((q, i) => Math.hypot(q[0] - b[i][0], q[1] - b[i][1]) <= 2 * 0.15 * Math.SQRT2 * 2 * r * 1.04 + 1e-6)); }
+    { const f = PT.facts({ T: 400 }), pts = PT.positions(f, jar, 36, r, 1).pts;
+      ok('the gas fills the jar: particles in its top quarter too', pts.some(q => q[1] < jar.top + (jar.bottom - jar.top) / 4)); }
+    { const svg = F.render('particles', {}, { id: 'chk' }); ok('book view: solid, liquid, gas parts and labels', ['solid', 'liquid', 'gas'].every(k => svg.includes(`chk:${k}`)) && />Solid</.test(svg) && />Liquid</.test(svg) && />Gas</.test(svg)); }
+    for (const p of [{}, { T: 250 }, { T: 300, at: 4 }, { T: 450, at: 7 }, { T: 300, substance: 'Hg' }, { T: 2000, substance: 'Fe', values: false }, { T: 100, substance: 'N' }]) ok(`particles ${JSON.stringify(p)} draws`, draws('particles', p) === true, draws('particles', p));
+    ok('slider range for water 137–504 K', (c => c.min === 137 && c.max === 504)(F.liveControls('particles', { T: 300 })[0]));
+    ok('refuses an unknown substance', F.validate('particles', { T: 300, substance: 'Xx' }).length > 0);
+    ok('refuses a substance without T', F.validate('particles', { substance: 'Hg' }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);

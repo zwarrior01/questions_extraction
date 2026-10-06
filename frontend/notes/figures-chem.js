@@ -3014,6 +3014,243 @@
         }
     });
 
+    /* ================================================================ tool: particles (NCERT Chem 11 Fig 1.1)
+       Solid, liquid and gas as particles. The book view is the book's three containers. The understanding view is ONE
+       substance in one closed jar with a temperature slider, so the same particles are seen to vibrate, then slide past
+       each other, then fly apart, and the jar shows the chapter's three characteristics: a solid keeps its shape, a
+       liquid takes the jar's shape but keeps its volume, a gas fills the jar. The numbers are real:
+         state        from the substance's melting and boiling points (1 atm): elements from data/elements.json; water
+                      from WATER below
+         speed        the average (root-mean-square) speed of the particles, v = √(3RT/M), the same formula in every
+                      state; the drawing moves ~10⁻¹¹ times slower (real vibrations take ~10⁻¹³ s)
+         vibration    the solid's particles shake by up to 0.15 of their spacing at the melting point (Lindemann's rule:
+                      a solid melts when the shaking reaches about a tenth of the spacing), growing as √T
+         spacing      gas spacing ÷ liquid spacing = (ρ liquid ÷ ρ gas)^⅓, the gas density from pV = nRT (1 atm); the jar
+                      cannot show ~12×, so the readout says it
+       The liquid's particles are carried by a slow, swirling, incompressible flow (they stay close but move around); the
+       gas's fly straight and bounce off the walls with speeds spread as in a real gas (Maxwell's 2-D distribution). */
+    const RGAS = 8.314462618;
+    // CRC Handbook of Chemistry and Physics: ice 0.9167 g/cm³ (0 °C); water 0.9584 g/cm³ (100 °C); steam 0.598 g/L
+    // (100 °C, 1 atm). NCERT gives the melting and boiling points as 273.15 K and 373 K (Fig 1.8): 373.15 K used here.
+    const WATER = { key: 'water', name: 'water', formula: 'H₂O', mp: 273.15, bp: 373.15, rho_s: 0.9167, rho_l: 0.9584, rho_g_bp: 0.000598, colour: '#3D7DD8',
+        solid_name: 'ice', gas_name: 'water vapour (steam)', source: 'CRC Handbook (densities); NCERT Fig 1.8 (melting and boiling points)' };
+    const ATOMICITY = { H: 2, N: 2, O: 2, F: 2, Cl: 2, Br: 2, I: 2, P: 4, S: 8 };
+    function substanceOf(p) {
+        need();
+        if (!p.substance || p.substance === 'water') {
+            const M = 2 * V(BY.H, 'atomic_mass') + V(BY.O, 'atomic_mass');
+            return Object.assign({}, WATER, { M });
+        }
+        const e = BY[p.substance];
+        if (!e) throw new Error(`unknown substance "${p.substance}"`);
+        const mp = V(e, 'melting_point'), bp = V(e, 'boiling_point');
+        if (mp == null || bp == null) throw new Error(`${p.substance}: no melting or boiling point in the data`);
+        const n = ATOMICITY[e.symbol] || 1, st = V(e, 'state'), rho = V(e, 'density');
+        const cond = st && st !== 'gas' && rho ? rho : null;
+        let colour = V(e, 'cpk_colour') || '#8C8C8C';
+        if (paintKit().lum(colour) > 0.8) colour = paintKit().mix(colour, '#7C8794', 0.45);
+        return { key: e.symbol, name: V(e, 'name').toLowerCase(), formula: n > 1 ? e.symbol + subs(n) : e.symbol, mp, bp, M: n * V(e, 'atomic_mass'),
+            rho_s: cond, rho_l: cond, liquid_density_note: cond ? 'no liquid density in the data: taken as the 298 K density' : null, colour,
+            solid_name: `solid ${V(e, 'name').toLowerCase()}`, gas_name: `${V(e, 'name').toLowerCase()} gas`, source: 'data/elements.json (PubChem)' };
+    }
+    const paintKit = () => F.paint;
+    function particleFacts(p) {
+        const s = substanceOf(p), T = p.T;
+        const state = T < s.mp ? 'solid' : T < s.bp ? 'liquid' : 'gas';
+        const v = Math.sqrt(3 * RGAS * T / (s.M / 1000));
+        const rhoGas = 101325 * s.M / (RGAS * T) / 1e6;              // g/cm³ at 1 atm, ideal gas
+        const ratio = s.rho_l ? Math.cbrt(s.rho_l / rhoGas) : null;
+        return { substance: s.name, formula: s.formula, T, celsius: Math.round((T - 273.15) * 100) / 100, state, M: Math.round(s.M * 1000) / 1000,
+            melting_point: s.mp, boiling_point: s.bp, v_rms: v, vibration: state === 'solid' ? 0.15 * Math.sqrt(T / s.mp) : null,
+            gas_density: rhoGas, gas_spacing_vs_liquid: ratio, liquid_vs_solid_spacing: s.rho_s && s.rho_l ? Math.cbrt(s.rho_s / s.rho_l) : 1,
+            s };
+    }
+    const STATE_TEXT = {
+        solid: ['Solid: definite volume and definite shape', 'particles held very close to each other in an orderly fashion; not much freedom of movement: they only vibrate about fixed places'],
+        liquid: ['Liquid: definite volume, but takes the shape of its container', 'particles close to each other, but they can move around and slide past one another'],
+        gas: ['Gas: neither definite volume nor definite shape', 'particles far apart; their movement is easy and fast, and they fill the whole container']
+    };
+    // where each particle is at time t in a jar (x0..x1, top..bottom), for the substance's state at this temperature
+    function particlePositions(f, jar, N, r, t) {
+        const rnd = paintKit().rand(7), s0 = 2 * r * 1.04;
+        const out = [];
+        if (f.state === 'solid') {
+            const cols = 6, A = f.vibration * s0, homes = [];
+            const w = cols * s0 + s0 / 2, xa = (jar.x0 + jar.x1) / 2 - w / 2 + s0 / 2;
+            for (let i = 0; i < N; i++) {
+                const row = Math.floor(i / cols), c = i % cols;
+                const w1 = 2 * Math.PI * (1.1 + 0.7 * rnd()), w2 = 2 * Math.PI * (1.1 + 0.7 * rnd()), p1 = 6.283 * rnd(), p2 = 6.283 * rnd();
+                // the block rests on the floor with room for its largest shake (0.15 spacing, at the melting point)
+                const hx = xa + c * s0 + (row % 2) * s0 / 2, hy = jar.bottom - r - 0.15 * s0 - row * s0 * 0.866;
+                homes.push([hx, hy]);
+                out.push([hx + A * Math.sin(w1 * t + p1), hy + A * Math.sin(w2 * t + p2)]);
+            }
+            return { pts: out, homes };
+        }
+        if (f.state === 'gas') {
+            const vpx = Math.min(420, 0.25 * f.v_rms), W = jar.x1 - jar.x0 - 2 * r, H = jar.bottom - jar.top - 2 * r;
+            const refl = (u, L) => { const m = ((u % (2 * L)) + 2 * L) % (2 * L); return m > L ? 2 * L - m : m; };
+            for (let i = 0; i < N; i++) {
+                const x0 = rnd() * W, y0 = rnd() * H, sp = vpx / Math.SQRT2 * Math.sqrt(-2 * Math.log(1 - rnd() * 0.999)), a = 6.283 * rnd();
+                out.push([jar.x0 + r + refl(x0 + sp * Math.cos(a) * t, W), jar.top + r + refl(y0 + sp * Math.sin(a) * t, H)]);
+            }
+            return { pts: out };
+        }
+        // liquid: rows from the bottom, the jar's full width, then carried by a swirling incompressible flow
+        const sL = s0 * f.liquid_vs_solid_spacing, w = jar.x1 - jar.x0, cols = Math.max(1, Math.floor((w - sL * 0.5) / sL));
+        const rows = Math.ceil(N / cols), h = rows * sL * 0.866 + sL * 0.15, top = jar.bottom - h;
+        for (let i = 0; i < N; i++) {
+            const row = Math.floor(i / cols), c = i % cols;
+            out.push([jar.x0 + sL / 2 + c * sL + (row % 2) * sL / 2 + (rnd() - 0.5) * 2, jar.bottom - sL / 2 - row * 0.866 * sL + (rnd() - 0.5) * 2]);
+        }
+        const U = 16 * Math.sqrt(f.T / f.melting_point);
+        const modes = [[1, 1], [2, 1], [1, 2], [3, 1]].map(([m, n]) => ({ m, n, w: 0.5 + rnd(), ph: 6.283 * rnd(), a: U / (Math.PI * Math.hypot(m / w, n / h)) * (0.5 + 0.5 * rnd()) }));
+        const dt = 1 / 30, steps = Math.round(t / dt), lo = [jar.x0 + r, top + r], hi = [jar.x1 - r, jar.bottom - r];
+        out.forEach(q => { q[0] = clamp(q[0], lo[0], hi[0]); q[1] = clamp(q[1], lo[1], hi[1]); });
+        for (let k = 0; k < steps; k++) {
+            const tt = k * dt;
+            out.forEach(q => {
+                const X = (q[0] - jar.x0) / w, Y = (q[1] - top) / h;
+                let u = 0, v = 0;
+                modes.forEach(M => {
+                    const c = Math.cos(M.w * tt + M.ph);
+                    u += M.a * Math.sin(M.m * Math.PI * X) * (M.n * Math.PI / h) * Math.cos(M.n * Math.PI * Y) * c;
+                    v -= M.a * (M.m * Math.PI / w) * Math.cos(M.m * Math.PI * X) * Math.sin(M.n * Math.PI * Y) * c;
+                });
+                q[0] += (u + (rnd() - 0.5) * U * 1.2) * dt;
+                q[1] += (v + (rnd() - 0.5) * U * 1.2) * dt;
+            });
+            for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+                const a = out[i], b = out[j], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 0.01, need = sL * 0.93;
+                if (d < need) { const push = (need - d) / 2, ux = dx / d, uy = dy / d; a[0] -= ux * push; a[1] -= uy * push; b[0] += ux * push; b[1] += uy * push; }
+            }
+            out.forEach(q => { q[0] = clamp(q[0], lo[0], hi[0]); q[1] = clamp(q[1], lo[1], hi[1]); });
+        }
+        return { pts: out, top };
+    }
+    function renderParticleBook(id, label) {
+        const P = paintKit();
+        let s = `<defs>${P.glassDefs(id)}${P.ballDef(`${id}-sol`, '#E8603C')}${P.ballDef(`${id}-liq`, '#6553C8')}${P.ballDef(`${id}-liqb`, '#4C3FA0')}${P.ballDef(`${id}-gas`, '#F39A4C')}</defs>`;
+        // solid: a cube of touching spheres, drawn back to front
+        // seen as the book sees it: the front face, the top and a little of the right side (depth j runs up and right)
+        const n = 5, sp = 25, r = 12.8, cx = 112, base = 252, x0 = cx - (n - 1) * sp * 0.5 - (n - 1) * sp * 0.24;
+        const cube = [];
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+            if (j && i < n - 1 && k < n - 1) continue;    // hidden behind the front, top and right faces
+            cube.push({ x: x0 + i * sp + j * sp * 0.48, y: base - k * sp - j * sp * 0.36, d: -j * 100 + k + i * 0.01 });
+        }
+        cube.sort((a, b) => a.d - b.d);
+        s += `<g data-figpart="${esc(id)}:solid">${cube.map(b => P.ball(`${id}-sol`, b.x, b.y, r)).join('')}</g>`;
+        // liquid: a beaker three-quarters full of close particles
+        const bx = 252, bw = 132, by = 78, bh = 168, bk = P.beaker(id, bx, by, bw, bh);
+        let liq = P.beakerLiquid(bk, bx, bw, bh, bh * 0.74, 'rgba(160,190,235,.35)', 'rgba(185,210,245,.55)');
+        const rnd = P.rand(11), sL = 16.5, rr = 8.2, surface = by + bh + bk.inner.ry * 0.6 - bk.inner.ry * 0.6 - bh * 0.74;
+        [0, 1].forEach(layer => {
+            for (let row = 0; row < 12; row++) for (let c = 0; c < 8; c++) {
+                const x = bx + 15 + c * sL + (row % 2) * sL / 2 + layer * sL / 4 + (rnd() - 0.5) * 3, y = by + bh + bk.inner.ry * 0.3 - 9 - row * sL * 0.86 - layer * 4 + (rnd() - 0.5) * 3;
+                if (x > bx + bw - 12 || y < surface + rr * 0.6) continue;
+                liq += P.ball(layer ? `${id}-liq` : `${id}-liqb`, x, y, layer ? rr : rr * 0.92);
+            }
+        });
+        s += `<g data-figpart="${esc(id)}:liquid">${bk.back}${liq}${bk.front}</g>`;
+        // gas: a stoppered flask with a few particles far apart
+        const fk = P.flask(id, 548, 48, 78, 34, 74, { stopper: true }), pts = [], rg = P.rand(5);
+        for (let tries = 0; tries < 4000 && pts.length < 26; tries++) {
+            const x = 548 + (rg() - 0.5) * 160, y = 60 + rg() * 240;
+            if (fk.inside(x, y, 9) && pts.every(q => Math.hypot(q[0] - x, q[1] - y) > 24)) pts.push([x, y]);
+        }
+        s += `<g data-figpart="${esc(id)}:gas">${fk.back}${pts.map(q => P.ball(`${id}-gas`, q[0], q[1], 6)).join('')}${fk.front}</g>`;
+        [['Solid', cx, 'solid'], ['Liquid', bx + bw / 2, 'liquid'], ['Gas', 548, 'gas']].forEach(([t, x, part]) => {
+            s += `<g data-figpart="${esc(id)}:${part}">${tx(x, 296, t, { size: 21, anchor: 'middle', weight: 700 })}</g>`;
+        });
+        return svgWrap(id, 660, 310, s, label || 'Arrangement of particles in solid, liquid and gaseous state');
+    }
+    F.register('particles', {
+        title: 'Particles in a solid, a liquid and a gas (with a temperature slider)',
+        use_when: 'States of matter (NCERT Chem 11 Fig 1.1, Ch 5 States of Matter): how the particles are arranged and move in '
+            + 'each state. Without T: the book\'s three containers. With T (a slider): one substance (water or any element) in a '
+            + 'closed jar, its state from the real melting and boiling points; particles vibrate, then slide, then fly apart; '
+            + 'the readout gives the real average speed √(3RT/M) and spacing. Play to watch them move.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            T: { type: 'number', min: 1, max: 6000, desc: 'temperature, K: switches to the one-jar view (a slider)' },
+            substance: { type: 'string', desc: '"water" (default) or an element symbol with melting and boiling points in the data' },
+            at: { type: 'number', min: 0, desc: 'time when played, s (one-jar view)' },
+            values: { type: 'boolean', desc: 'false hides the numbers in the one-jar view' }
+        },
+        parts: 'solid, liquid, gas (book view); jar, particles, scale (one-jar view)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (p.T == null) return p.substance ? ['substance needs T (the one-jar view)'] : [];
+            try { substanceOf(p); } catch (e) { return [e.message]; }
+            return [];
+        },
+        controls(p) {
+            if (p.T == null) return [];
+            const s = substanceOf(p);
+            return [{ param: 'T', label: 'temperature', min: Math.max(1, Math.round(s.mp * 0.5)), max: Math.round(s.bp * 1.35), step: 1, unit: 'K' }];
+        },
+        animate: { param: 'at', end: p => (p.T == null ? 0 : 10), label: 't' },
+        compute(p) {
+            if (p.T == null) return { view: 'book', states: ['solid', 'liquid', 'gas'] };
+            const f = particleFacts(p); delete f.s;
+            return Object.assign(f, { shape: STATE_TEXT[f.state][0], arrangement: STATE_TEXT[f.state][1] });
+        },
+        readout(p) {
+            if (p.T == null) return [];
+            const f = particleFacts(p), s = f.s, c = x => `${num(x - 273.15, 2)} °C`;
+            const name = f.state === 'solid' ? s.solid_name : f.state === 'gas' ? s.gas_name : `liquid ${s.name}`;
+            const rows = [['temperature', `${num(f.T, 1)} K = ${c(f.T)}`], ['state', `${name} (melts at ${num(s.mp, 2)} K, boils at ${num(s.bp, 2)} K)`, 'good'],
+                ['average speed', `√(3RT/M) = ${fmtInt(f.v_rms)} m/s (M = ${num(f.M, 3)} g/mol)`]];
+            if (f.state === 'solid') rows.push(['shaking', `up to ${num(f.vibration * 100, 0)}% of the spacing (15% at the melting point)`]);
+            if (f.state === 'gas' && f.gas_spacing_vs_liquid) rows.push(['spacing', `about ${num(f.gas_spacing_vs_liquid, 1)}× the liquid's (ρ ${num(s.rho_l, 3)} g/cm³ ÷ ${num(f.gas_density * 1000, 3)} g/L, cube root)`]);
+            if (f.state === 'liquid' && s.key === 'water') rows.push(['note', 'liquid water is denser than ice (0.958 vs 0.917 g/cm³): ice floats']);
+            return rows;
+        },
+        render(p, id, label) {
+            if (p.T == null) return renderParticleBook(id, label);
+            const P = paintKit(), f = particleFacts(p), s = f.s, t = p.at || 0;
+            const W = 640, H = 460, jar = { x0: 72, x1: 272, top: 92, bottom: 350 }, N = 36, r = 11;
+            const pos = particlePositions(f, jar, N, r, t);
+            let b = `<defs>${P.glassDefs(id)}${P.ballDef(`${id}-pt`, s.colour)}</defs>`;
+            const [head, desc] = STATE_TEXT[f.state];
+            b += tx(20, 30, head, { size: 21, weight: 700 }) + tx(20, 52, `${f.state === 'solid' ? s.solid_name : f.state === 'gas' ? s.gas_name : 'liquid ' + s.name} at ${num(f.T, 0)} K (${num(f.T - 273.15, 0)} °C)`, { size: 15, color: C.pencil });
+            // the jar: glass walls and a lid, so the gas has somewhere to stop
+            const gx = jar.x0 - 6, gw = jar.x1 - jar.x0 + 12, gy = jar.top - 8, gh = jar.bottom - jar.top + 14;
+            b += `<g data-figpart="${esc(id)}:jar"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="10" style="fill:url(#${id}-glback)"/></g>`;
+            if (f.state === 'liquid') b += `<rect x="${jar.x0 - 1}" y="${num(pos.top - 2, 1)}" width="${jar.x1 - jar.x0 + 2}" height="${num(jar.bottom - pos.top + 5, 1)}" rx="4" style="fill:rgba(120,165,230,.18)"/>`
+                + `<line x1="${jar.x0}" y1="${num(pos.top - 2, 1)}" x2="${jar.x1}" y2="${num(pos.top - 2, 1)}" style="stroke:rgba(40,90,160,.45)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+            b += `<g data-figpart="${esc(id)}:particles">${pos.pts.map(q => P.ball(`${id}-pt`, q[0], q[1], r)).join('')}</g>`;
+            // a solid's particles shake about fixed places: the places, as dots on top
+            if (pos.homes) b += `<g data-figpart="${esc(id)}:places">${pos.homes.map(q => circle(q[0], q[1], 2.2, C.ink, 'var(--paper, #fff)', 0.8)).join('')}</g>`;
+            b += `<g data-figpart="${esc(id)}:jar"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="10" style="fill:url(#${id}-gl);stroke:${P.EDGE}" stroke-width="2"/>`
+                + `<rect x="${gx - 8}" y="${gy - 12}" width="${gw + 16}" height="14" rx="4" style="fill:#4A505A;stroke:#2A2D33" stroke-width="1"/>`
+                + `<path d="M${gx + 12},${gy + 18} V${gy + gh - 18}" style="stroke:#fff;stroke-linecap:round" stroke-width="7" opacity=".55"/></g>`;
+            b += tx((jar.x0 + jar.x1) / 2, jar.bottom + 24, f.state === 'solid' ? 'a closed jar (dots: each particle\'s fixed place)' : 'a closed jar', { size: 13, anchor: 'middle', color: C.pencil });
+            // the temperature scale: the substance's own melting and boiling points split it into the three states
+            const sx = 360, sy0 = 96, sy1 = 350, Tmin = Math.max(1, s.mp * 0.5), Tmax = s.bp * 1.35;
+            const Y = T => sy1 - (clamp(T, Tmin, Tmax) - Tmin) / (Tmax - Tmin) * (sy1 - sy0);
+            b += `<g data-figpart="${esc(id)}:scale"><rect x="${sx}" y="${num(Y(s.mp), 1)}" width="22" height="${num(sy1 - Y(s.mp), 1)}" style="fill:#C9D8EA"/>`
+                + `<rect x="${sx}" y="${num(Y(s.bp), 1)}" width="22" height="${num(Y(s.mp) - Y(s.bp), 1)}" style="fill:#7FAAE0"/>`
+                + `<rect x="${sx}" y="${sy0}" width="22" height="${num(Y(s.bp) - sy0, 1)}" style="fill:#F4E3C8"/>`
+                + `<rect x="${sx}" y="${sy0}" width="22" height="${sy1 - sy0}" style="fill:none;stroke:${C.ink}" stroke-width="1.3"/>`
+                + [['solid', (Y(s.mp) + sy1) / 2], ['liquid', (Y(s.bp) + Y(s.mp)) / 2], ['gas', (sy0 + Y(s.bp)) / 2]].map(([k, y]) => tx(sx + 11, y + 4, k[0].toUpperCase(), { size: 13, anchor: 'middle', weight: 700, color: f.state === k ? C.ink : C.pencil })).join('')
+                + line(sx + 22, Y(s.mp), sx + 34, Y(s.mp), C.ink, 1.3) + tx(sx + 38, Y(s.mp) + 5, `melts ${num(s.mp, 2)} K`, { size: 14 })
+                + line(sx + 22, Y(s.bp), sx + 34, Y(s.bp), C.ink, 1.3) + tx(sx + 38, Y(s.bp) + 5, `boils ${num(s.bp, 2)} K`, { size: 14 })
+                + `<path d="M${sx - 4},${num(Y(f.T), 1)} l-12,-7 v14 z" style="fill:${C.plus}"/>` + line(sx - 4, Y(f.T), sx + 26, Y(f.T), C.plus, 2.2)
+                + tx(sx - 18, Y(f.T) + 5, `${num(f.T, 0)} K`, { size: 14, anchor: 'end', color: C.plus, weight: 700 }) + '</g>';
+            if (p.values !== false) {
+                b += tx(sx + 38, sy0 + 2, 'average speed', { size: 13, color: C.pencil }) + tx(sx + 38, sy0 + 20, `${fmtInt(f.v_rms)} m/s`, { size: 17, weight: 700 });
+                if (f.state === 'gas' && f.gas_spacing_vs_liquid) b += tx(sx + 38, sy0 + 42, `~${num(f.gas_spacing_vs_liquid, 0)}× farther apart`, { size: 14, color: C.pencil }) + tx(sx + 38, sy0 + 58, 'than in the liquid', { size: 14, color: C.pencil });
+            }
+            wrap(desc, 78).forEach((ln, i) => { b += tx(20, 404 + i * 20, ln, { size: 15.5 }); });
+            b += tx(W - 12, H - 8, f.state === 'liquid' && s.liquid_density_note ? s.liquid_density_note : 'particles drawn far slower than real: a real vibration takes about 10⁻¹³ s', { size: 12, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, b, label || `${s.name} at ${num(f.T, 0)} K: ${f.state}`);
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -3021,7 +3258,8 @@
         facts, fill, balanced, countAtoms, planTransfer, transferScene, planShare, shareScene,
         setData, element: s => BY[s] || null, data: () => DATA, parseSpecies, speciesName, configText,
         slaterZeff: (s, q, key) => { const a = makeAtom(s, { charge: q || 0 }); return slaterZeff(a.Z, occupancy(a), key); },
-        atomFacts, ieFacts, pairFacts, sup, subs, fmtInt
+        atomFacts, ieFacts, pairFacts, sup, subs, fmtInt,
+        particles: { facts: particleFacts, positions: particlePositions, substance: substanceOf, WATER }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

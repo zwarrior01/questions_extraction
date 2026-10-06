@@ -1765,7 +1765,67 @@
         }
     };
 
-    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact, sci };
+    /* ==========================================================================
+       Shaded drawing shared by the packs (QXFigures.paint): balls lit from the upper left (atoms, particles), and
+       glassware drawn in three layers (back glass, then whatever is inside, then the front glass with its shine), so
+       contents sit inside the glass. Every gradient id starts with the figure id, so two figures never clash.
+       ========================================================================== */
+    const paint = (function () {
+        const rgb = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h); return m ? [1, 2, 3].map(i => parseInt(m[i], 16)) : [128, 128, 128]; };
+        const hexOf = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+        const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hexOf(x.map((v, i) => v + (y[i] - v) * t)); };
+        const lum = h => { const [r, g, b] = rgb(h); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+        // a ball's gradient: a soft highlight, the colour, a darker rim (very light colours get a grey rim so they show)
+        const ballDef = (gid, hex) => {
+            const rim = lum(hex) > 0.85 ? '#9AA0A8' : mix(hex, '#000000', 0.45);
+            return `<radialGradient id="${gid}" cx="36%" cy="32%" r="68%"><stop offset="0" stop-color="${mix(hex, '#FFFFFF', 0.75)}"/><stop offset="0.45" stop-color="${hex}"/><stop offset="1" stop-color="${rim}"/></radialGradient>`;
+        };
+        const ball = (gid, x, y, r, o = {}) => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(r, 2)}" style="fill:url(#${gid})${o.stroke ? `;stroke:${o.stroke}` : ''}"${o.stroke ? ` stroke-width="${o.sw || 0.8}"` : ''}${o.extra || ''}/>`;
+        const glassDefs = id => `<linearGradient id="${id}-gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9FC3DD" stop-opacity=".55"/><stop offset="0.16" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="0.3" stop-color="#DDEEF8" stop-opacity=".12"/><stop offset="0.8" stop-color="#CFE3F1" stop-opacity=".22"/><stop offset="1" stop-color="#8FB6D3" stop-opacity=".6"/></linearGradient>`
+            + `<linearGradient id="${id}-glback" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4F0F8"/><stop offset="1" stop-color="#F4F9FC"/></linearGradient>`;
+        const EDGE = '#5F86A3';
+        /* a cylindrical beaker seen slightly from above: rim ellipse at top (x, y), width w, height h, with a spout on the
+           left. back/front wrap the contents; inner gives the inside for filling: {x0, x1, top, bottom, ry} */
+        function beaker(id, x, y, w, h, o = {}) {
+            const ry = w * 0.1, x1 = x + w, yb = y + h;
+            const side = `M${num(x, 1)},${num(y, 1)} V${num(yb, 1)} A${num(w / 2, 1)},${num(ry, 1)} 0 0 0 ${num(x1, 1)},${num(yb, 1)} V${num(y, 1)}`;
+            const back = `<path d="${side} A${num(w / 2, 1)},${num(ry, 1)} 0 0 0 ${num(x, 1)},${num(y, 1)} Z" style="fill:url(#${id}-glback)"/>`
+                + `<path d="M${num(x, 1)},${num(y, 1)} A${num(w / 2, 1)},${num(ry, 1)} 0 0 1 ${num(x1, 1)},${num(y, 1)}" style="fill:none;stroke:${EDGE}" stroke-width="1.3" opacity=".7"/>`;
+            let front = `<path d="${side} A${num(w / 2, 1)},${num(ry, 1)} 0 0 1 ${num(x, 1)},${num(y, 1)} Z" style="fill:url(#${id}-gl);stroke:${EDGE}" stroke-width="1.7"/>`
+                + `<path d="M${num(x + w * 0.1, 1)},${num(y + h * 0.12, 1)} V${num(yb - h * 0.08, 1)}" style="stroke:#FFFFFF;stroke-linecap:round" stroke-width="${num(w * 0.05, 1)}" opacity=".7"/>`
+                + `<path d="M${num(x - 2, 1)},${num(y - 1, 1)} q-8,-3 -9,-9" style="fill:none;stroke:${EDGE};stroke-linecap:round" stroke-width="1.8"/>`;
+            if (o.marks) for (let k = 1; k <= o.marks; k++) { const yy = yb - k * h / (o.marks + 1); front += `<path d="M${num(x1 - w * 0.22, 1)},${num(yy, 1)} H${num(x1 - w * 0.06, 1)}" style="stroke:${EDGE}" stroke-width="1.2"/>`; }
+            return { back, front, inner: { x0: x + 3, x1: x1 - 3, top: y + ry, bottom: yb + ry * 0.6, ry } };
+        }
+        // a liquid inside a beaker up to height `level` (px above the inside bottom): side, the bottom curve and a surface ellipse
+        function beakerLiquid(b, x, w, h, level, fill, surf) {
+            const ry = b.inner.ry, yb = b.inner.bottom - ry * 0.6, ys = yb - level, xa = x + 2.5, xb = x + w - 2.5;
+            return `<path d="M${num(xa, 1)},${num(ys, 1)} V${num(yb, 1)} A${num((xb - xa) / 2, 1)},${num(ry, 1)} 0 0 0 ${num(xb, 1)},${num(yb, 1)} V${num(ys, 1)} Z" style="fill:${fill}"/>`
+                + `<ellipse cx="${num((xa + xb) / 2, 1)}" cy="${num(ys, 1)}" rx="${num((xb - xa) / 2, 1)}" ry="${num(ry, 1)}" style="fill:${surf || fill};stroke:rgba(40,90,140,.35)" stroke-width="1"/>`;
+        }
+        /* a round-bottom flask: neck from the top (cx, y) of width nw and length nl, bulb of radius R; inside(x, y) tells
+           whether a point lies in the bulb or neck; o.stopper puts a rubber stopper in the neck */
+        function flask(id, cx, y, R, nw, nl, o = {}) {
+            const cy = y + nl + R * 0.92, hw = nw / 2, a = Math.asin(Math.min(0.99, hw / R)), yj = cy - R * Math.cos(a);
+            const d = `M${num(cx - hw, 1)},${num(y, 1)} V${num(yj, 1)} A${num(R, 1)},${num(R, 1)} 0 1 0 ${num(cx + hw, 1)},${num(yj, 1)} V${num(y, 1)}`;
+            const back = `<path d="${d} Z" style="fill:url(#${id}-glback)"/>`;
+            let front = `<path d="${d}" style="fill:url(#${id}-gl);stroke:${EDGE}" stroke-width="1.7"/>`
+                + `<path d="M${num(cx - R * 0.62, 1)},${num(cy - R * 0.25, 1)} A${num(R * 0.7, 1)},${num(R * 0.7, 1)} 0 0 1 ${num(cx - R * 0.2, 1)},${num(cy - R * 0.68, 1)}" style="fill:none;stroke:#FFFFFF;stroke-linecap:round" stroke-width="${num(R * 0.08, 1)}" opacity=".75"/>`
+                + `<ellipse cx="${num(cx, 1)}" cy="${num(y, 1)}" rx="${num(hw + 2, 1)}" ry="2.6" style="fill:none;stroke:${EDGE}" stroke-width="1.6"/>`;
+            if (o.stopper) {
+                const sh = Math.min(26, nl * 0.4);
+                front += `<path d="M${num(cx - hw - 3, 1)},${num(y - sh * 0.45, 1)} L${num(cx + hw + 3, 1)},${num(y - sh * 0.45, 1)} L${num(cx + hw - 1, 1)},${num(y + sh * 0.55, 1)} L${num(cx - hw + 1, 1)},${num(y + sh * 0.55, 1)} Z" style="fill:#3B3F46;stroke:#1E2024" stroke-width="1"/>`
+                    + `<ellipse cx="${num(cx, 1)}" cy="${num(y - sh * 0.45, 1)}" rx="${num(hw + 3, 1)}" ry="3" style="fill:#5A5F68"/>`;
+            }
+            const inside = (px, py, m = 0) => (Math.hypot(px - cx, py - cy) < R - m) || (py > y + (o.stopper ? 16 : 4) && py < yj + 4 && Math.abs(px - cx) < hw - m);
+            return { back, front, inside, cx, cy, R, top: y };
+        }
+        // small seeded random numbers, so a drawing is the same every time it is drawn
+        const rand = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+        return { rgb, hexOf, mix, lum, ballDef, ball, glassDefs, beaker, beakerLiquid, flask, rand, EDGE };
+    })();
+
+    const api = { catalog, validate, render, compute, renderSafe, renderLive, wireLive, liveControls, readout: readoutRows, plotSpec, compileFn, templates: FIG, families: FAMILIES, wire: wireAreaFigure, esc, register, kit, setLit, interact, sci, paint };
     root.QXFigures = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
