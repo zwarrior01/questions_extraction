@@ -105,6 +105,8 @@ def s1_1(n):
          text="Paper was known in India in the seventh century CE, as the account of the Chinese traveller I-tsing describes. "
               "Excavations at Taxila indicate that ink was used in India from the fourth century; ink colours were made from "
               "chalk, red lead and minium.")
+    swap(n, "indian-chemists-and-techniques", "completeness check: the book calls the Brihat Samhita an encyclopaedia",
+         ("Varāhmihir's sixth-century CE *Brihat Samhita* describes", "Varāhmihir's *Brihat Samhita*, a sort of encyclopaedia composed in the sixth century CE, describes"))
     edit(n, "environment-trap", "trap replaced: the real exam slip is matching the drugs to their use",
          text="Match the drugs correctly: **cisplatin** and **taxol** are used in cancer therapy, while **AZT** "
               "(azidothymidine) helps AIDS patients. Match-the-column questions swap these.",
@@ -208,6 +210,10 @@ def s1_8(n):
 
 
 def s1_10(n):
+    swap(n, "moles-and-molecules-methane", "completeness check: the book defines stoichiometric coefficients",
+         ("The coefficients show that",
+          "The numbers placed before the formulas are the **stoichiometric coefficients**: 2 for $O_2$ and for $H_2O$, and 1 "
+          "(not written) for $CH_4$ and $CO_2$. The coefficients show that"))
     edit(n, "molality-def", "unclosed LaTeX brace", latex="m=\\frac{\\text{No. of moles of solute}}{\\text{Mass of solvent in kg}}")
     edit(n, "stoichiometry-word-origin", "over-bolding from the patch removed",
          text="The word **stoichiometry** is derived from two Greek words: *stoicheion*, meaning element, and *metron*, "
