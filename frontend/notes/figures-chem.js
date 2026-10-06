@@ -3277,7 +3277,8 @@
         if (m.n === 2) [-1, 1].forEach(sg => out.push({ el, p: [sg * d * Math.sin(th / 2), -d * Math.cos(th / 2), 0] }));
         if (m.n === 3) {                                  // cos θ = cos²α − ½ sin²α for three arms at 120° round the axis
             const ca = Math.sqrt((Math.cos(th) + 0.5) / 1.5), sa = Math.sqrt(1 - ca * ca);
-            [0, 1, 2].forEach(k => { const f = 2 * Math.PI * k / 3 + Math.PI / 2; out.push({ el, p: [d * sa * Math.cos(f), -d * ca, d * sa * Math.sin(f)] }); });
+            // one arm points away from the viewer, two towards the viewer on either side, so N is never hidden
+            [0, 1, 2].forEach(k => { const f = 2 * Math.PI * k / 3 - Math.PI / 2; out.push({ el, p: [d * sa * Math.cos(f), -d * ca, d * sa * Math.sin(f)] }); });
         }
         if (m.n === 4) [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].forEach(v => out.push({ el, p: v.map(c => c * d / Math.sqrt(3)) }));
         return out;
@@ -3495,6 +3496,193 @@
         }
     });
 
+    /* ================================================================ tool: gas_volumes (NCERT Chem 11 Fig 1.9)
+       Gay-Lussac's law of gaseous volumes explained by Avogadro: every box of one volume holds the same number of
+       molecules (same temperature and pressure), so a balanced equation's coefficients ARE the volume ratio: 2 H₂ + O₂ →
+       2 H₂O is 2 volumes + 1 volume → 2 volumes. Play breaks each molecule into its atoms and builds the products from
+       exactly those atoms (none made, none lost). The Dalton model (gases as single atoms, as Dalton believed) shows why
+       he could not explain it: 2 volumes of H and 1 of O atoms can make only 1 volume of H₂O, but experiment gives 2.
+       The number in each box is real: N = pV/(k_B T) at the chosen volume, 373.15 K (water is a vapour) and 1 atm. */
+    const REACTIONS = {
+        water: { name: 'hydrogen + oxygen → water vapour', reactants: [['H2', 2], ['O2', 1]], products: [['H2O', 2]], dalton: { H2: 'H', O2: 'O' } },
+        hcl: { name: 'hydrogen + chlorine → hydrogen chloride', reactants: [['H2', 1], ['Cl2', 1]], products: [['HCl', 2]], dalton: { H2: 'H', Cl2: 'Cl' } },
+        ammonia: { name: 'nitrogen + hydrogen → ammonia', reactants: [['N2', 1], ['H2', 3]], products: [['NH3', 2]], dalton: { N2: 'N', H2: 'H' } }
+    };
+    const GAS_T = 373.15, ATM = 101325;
+    const gasName = key => (MOLS[key] ? MOLS[key].name : atomName(key)) + (key === 'H2O' ? ' vapour' : '');
+    // one scene: boxes, each molecule's atoms before (in the reactant boxes) and after (in the product box)
+    function gasScene(p) {
+        need();
+        const R = REACTIONS[p.reaction || 'water'], n = p.per_volume || 6, dalton = p.model === 'dalton';
+        const BW = 150, BH = 150;
+        // one scale for the whole figure: the largest molecule must fit a grid cell in every box (see fill below)
+        const keys = R.reactants.map(([q]) => q).concat(R.products.map(([q]) => q));
+        const extMax = Math.max(...keys.map(q => Math.max(...moleculeAtoms(q).map(a => Math.hypot(...a.p) + vdw(a.el)))));
+        const cellOf = (count, w, h) => { const cols = Math.max(1, Math.round(Math.sqrt(count * w / h) + 0.49)), rows = Math.ceil(count / cols); return { cols, rows, cw: (w - 8) / cols, ch: (h - 8) / rows }; };
+        const prodN = n * R.products[0][1], cells = [cellOf(n, BW, BH), cellOf(prodN, BW * R.products[0][1], BH), cellOf(n, BW, BH)];
+        const k = Math.min(0.1, Math.min(...cells.map(c => Math.min(c.cw, c.ch))) / 2 / (extMax + 25));
+        const DX = 26, DY = 20, PLUS = 44, ARROW = 70, top = dalton ? 104 : (p.at != null || p.counts) ? 84 : 30;
+        const rnd = F.paint.rand(29);
+        const boxes = [];
+        let x = 16;
+        R.reactants.forEach(([key, vols]) => {
+            for (let v = 0; v < vols; v++) {
+                boxes.push({ x, y: top + DY, w: BW, h: BH, key: dalton ? R.dalton[key] : key, vols: 1, side: 'in', caption: ['1 volume of', gasName(key)] });
+                x += BW + DX + PLUS;
+            }
+        });
+        x += ARROW - PLUS;
+        // products: Avogadro gives the coefficients as volumes; Dalton's single atoms give what the atoms can make
+        const prodKey = R.products[0][0];
+        const atomsIn = {};
+        R.reactants.forEach(([key, vols]) => moleculeAtoms(key).forEach(a => { atomsIn[a.el] = (atomsIn[a.el] || 0) + vols * n * (dalton ? 1 / moleculeAtoms(key).length : 1); }));
+        const need1 = {};
+        moleculeAtoms(prodKey).forEach(a => { need1[a.el] = (need1[a.el] || 0) + 1; });
+        const nProd = Math.floor(Math.min(...Object.keys(need1).map(el => atomsIn[el] / need1[el])) + 1e-9);
+        const prodVols = nProd / n;
+        boxes.push({ x, y: top + DY, w: BW * Math.max(1, prodVols), h: BH, key: prodKey, vols: prodVols, side: 'out', caption: [`${prodVols === 1 ? '1 volume' : `${num(prodVols, 2)} volumes`} of`, gasName(prodKey)] });
+        const W = x + BW * Math.max(1, prodVols) + DX + 16, H = top + DY + BH + 66;
+        // place molecules in a box: a grid of cells (enough for the count), a random choice of cells, a random shift and
+        // turn inside each cell, so they look scattered but never touch
+        const fill = (b, key, count) => {
+            const at = MOLS[key] ? moleculeAtoms(key) : [{ el: key, p: [0, 0, 0] }];
+            const ext = Math.max(...at.map(a => Math.hypot(...a.p) + vdw(a.el))) * k;
+            const { cols, rows, cw, ch } = cellOf(count, b.w, b.h);
+            const cells = [];
+            for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push([c, r]);
+            for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+            return cells.slice(0, count).map(([c, r]) => {
+                const sx = Math.max(0, cw / 2 - ext - 2), sy = Math.max(0, ch / 2 - ext - 2);
+                return { cx: b.x + 4 + (c + 0.5) * cw + (rnd() - 0.5) * 2 * sx, cy: b.y + 4 + (r + 0.5) * ch + (rnd() - 0.5) * 2 * sy, ext, th: rnd() * 2 * Math.PI, key, at };
+            });
+        };
+        const before = [], after = [];
+        boxes.filter(b => b.side === 'in').forEach(b => fill(b, b.key, n).forEach(m => before.push(m)));
+        fill(boxes[boxes.length - 1], prodKey, nProd).forEach(m => after.push(m));
+        // where each atom is drawn: rotate the molecule's atoms in the page, scaled
+        const atomXY = m => m.at.map(a => ({ el: a.el, x: m.cx + (a.p[0] * Math.cos(m.th) - a.p[1] * Math.sin(m.th)) * k, y: m.cy - (a.p[0] * Math.sin(m.th) + a.p[1] * Math.cos(m.th)) * k, z: a.p[2], r: vdw(a.el) * k }));
+        const src = [];
+        before.forEach((m, mi) => atomXY(m).forEach(a => src.push(Object.assign(a, { mol: mi }))));
+        // each product atom takes the next unused reactant atom of its element, so whole molecules stay together where they can
+        const used = new Set(), moves = [];
+        after.forEach((m, mi) => atomXY(m).forEach(a => {
+            const j = src.findIndex((s, i) => !used.has(i) && s.el === a.el);
+            if (j >= 0) { used.add(j); moves.push({ from: src[j], to: a, mol: mi }); }
+        }));
+        const left = src.filter((s, i) => !used.has(i));
+        const vol_L = (p.volume_mL || 100) / 1000;
+        return { R, n, dalton, k, boxes, before, after, src, moves, left, nProd, prodVols, W, H, top, DX, DY, atomXY,
+            molecules_per_volume: ATM * vol_L / 1000 / (SCI.K.kB * GAS_T) };
+    }
+    function drawGasBox(id, b, DX, DY, inner) {
+        const { x, y, w, h } = b;
+        const gid = `${id}-box`;
+        let s = `<path d="M${x + DX},${y - DY} H${num(x + w + DX, 1)} V${num(y + h - DY, 1)} H${x + DX} Z" style="fill:url(#${gid})"/>`
+            + `<path d="M${x},${y} L${x + DX},${y - DY} M${x},${y + h} L${x + DX},${y + h - DY} V${y - DY}" style="fill:none;stroke:#8A929C" stroke-width="1.1"/>`
+            + `<path d="M${x},${y + h} H${num(x + w, 1)} L${num(x + w + DX, 1)},${num(y + h - DY, 1)} H${x + DX} Z" style="fill:#C9CED5;opacity:.55"/>`;
+        s += inner;
+        s += `<path d="M${num(x + w, 1)},${y} L${num(x + w + DX, 1)},${y - DY} V${num(y + h - DY, 1)} L${num(x + w, 1)},${y + h} Z" style="fill:#AEB5BE;opacity:.55;stroke:#4A525C" stroke-width="1.4"/>`
+            + `<path d="M${x},${y} L${x + DX},${y - DY} H${num(x + w + DX, 1)} L${num(x + w, 1)},${y} Z" style="fill:#E4E7EB;opacity:.6;stroke:#4A525C" stroke-width="1.4"/>`
+            + `<rect x="${x}" y="${y}" width="${num(w, 1)}" height="${h}" style="fill:rgba(255,255,255,.08);stroke:#3A4250" stroke-width="1.8"/>`;
+        return s;
+    }
+    const GAS_SPLIT = 1, GAS_FLY = 2.6, GAS_END = GAS_SPLIT + GAS_FLY + 0.8;
+    F.register('gas_volumes', {
+        title: 'Gay-Lussac and Avogadro: molecules in equal volumes of gas',
+        use_when: 'Law of gaseous volumes and Avogadro\'s law (NCERT Chem 11 Fig 1.9; Ch 5): two volumes of hydrogen + one '
+            + 'of oxygen give two volumes of water vapour because every volume holds the same number of molecules. Play: the '
+            + 'molecules break into atoms and the atoms rebuild the products (counted). model "dalton" (gases as single '
+            + 'atoms) shows why Dalton could not explain it. Also H₂ + Cl₂ → 2 HCl and N₂ + 3 H₂ → 2 NH₃.',
+        subjects: ['Chemistry'],
+        params: {
+            reaction: { type: 'string', enum: Object.keys(REACTIONS), desc: 'default "water"' },
+            model: { type: 'string', enum: ['avogadro', 'dalton'], desc: '"dalton": gases as single atoms (what Dalton believed)' },
+            per_volume: { type: 'number', min: 2, max: 8, desc: 'molecules drawn in each volume (default 6, as the book)' },
+            counts: { type: 'boolean', desc: 'write the number of molecules on each box and a headline' },
+            volume_mL: { type: 'number', min: 1, max: 1000, desc: 'what one volume is, mL (a slider; default 100, as the book\'s 100 mL)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the molecules break up and rebuild' }
+        },
+        parts: 'box-<i> (left to right), molecules, atoms',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (p.per_volume != null && !Number.isInteger(p.per_volume)) return ['per_volume must be a whole number'];
+            return [];
+        },
+        controls: p => (p.volume_mL != null ? [{ param: 'volume_mL', label: 'one volume', min: 10, max: 1000, step: 10, unit: 'mL' }] : []),
+        animate: { param: 'at', end: () => GAS_END, label: 't' },
+        compute(p) {
+            const sc = gasScene(p), count = list => { const c = {}; list.forEach(a => { c[a.el] = (c[a.el] || 0) + 1; }); return c; };
+            const vols = sc.R.reactants.map(([, v]) => v).concat([sc.prodVols]);
+            return {
+                reaction: sc.R.name, model: sc.dalton ? 'dalton' : 'avogadro', volumes: vols, volume_ratio: vols.map(v => num(v, 2)).join(' : '),
+                molecules_drawn: sc.boxes.map(b => (b.side === 'in' ? sc.n : sc.nProd)), atoms_before: count(sc.src), atoms_after: count(sc.moves.map(m => m.to)),
+                atoms_left_over: sc.left.length, experiment_volumes: sc.R.products[0][1], explains_experiment: Math.abs(sc.prodVols - sc.R.products[0][1]) < 1e-9 && !sc.left.length,
+                one_volume_mL: p.volume_mL || 100, molecules_per_volume: sc.molecules_per_volume, temperature_K: GAS_T, pressure_Pa: ATM
+            };
+        },
+        readout(p) {
+            const c = this.compute(p), sci = v => { const e = Math.floor(Math.log10(v)); return `${num(v / 10 ** e, 2)} × 10${sup(e)}`; };
+            const rows = [['volumes', `${c.volume_ratio} (experiment: ${c.volumes.slice(0, -1).join(' : ')} : ${c.experiment_volumes})`, c.explains_experiment ? 'good' : 'bad'],
+                ['atoms', Object.keys(c.atoms_before).map(el => `${el} ${c.atoms_before[el]} → ${c.atoms_after[el] || 0}`).join(', ') + (c.atoms_left_over ? ` (${c.atoms_left_over} would have to split)` : ': none made, none lost')]];
+            rows.push(['in each volume', `${c.one_volume_mL} mL holds ${sci(c.molecules_per_volume)} molecules (pV = Nk_BT at 373 K, 1 atm)`]);
+            return rows;
+        },
+        render(p, id, label) {
+            const sc = gasScene(p), t = p.at == null ? null : clamp(p.at, 0, GAS_END), P = F.paint;
+            const els = new Set(sc.src.map(a => a.el));
+            let s = `<defs><linearGradient id="${id}-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA1AB"/><stop offset="0.55" stop-color="#D5D9DE"/><stop offset="1" stop-color="#F4F5F7"/></linearGradient>${ballGrads(id, [...els])}</defs>`;
+            const u = t == null ? 0 : ease((t - GAS_SPLIT) / GAS_FLY), split = t != null && t >= GAS_SPLIT, done = t != null && t >= GAS_SPLIT + GAS_FLY;
+            const inside = {};
+            sc.boxes.forEach((b, i) => { inside[i] = ''; });
+            const boxOf = (x, y) => sc.boxes.findIndex(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+            let flying = '';
+            const last = sc.boxes.length - 1, mol = m => drawBalls(id, placeAtomsFlat(sc.atomXY(m)));
+            // the book shows both sides; played: reactants first, then atoms in flight, then the products
+            if (t == null || !split) sc.before.forEach(m => { inside[boxOf(m.cx, m.cy)] += mol(m); });
+            if (t == null || done) sc.after.forEach(m => { inside[last] += mol(m); });
+            if (split && !done) {
+                // each atom travels from its place in a reactant molecule to its place in a product molecule
+                sc.moves.forEach((mv, i) => {
+                    const lift = 40 + 30 * Math.sin(i * 1.7);
+                    const x = lerp(mv.from.x, mv.to.x, u), y = lerp(mv.from.y, mv.to.y, u) - Math.sin(Math.PI * u) * lift;
+                    flying += drawBalls(id, [{ el: mv.from.el, x, y, r: mv.from.r, z: 0 }], { symbols: false });
+                });
+            }
+            // atoms no product could use (never for these reactions, by the atom count) stay, ringed
+            if (split) sc.left.forEach(a => { flying += drawBalls(id, [Object.assign({}, a, { z: 0 })], { symbols: false }) + circle(a.x, a.y, a.r + 3, 'none', C.plus, 2); });
+            sc.boxes.forEach((b, i) => {
+                s += `<g data-figpart="${esc(id)}:box-${i}">${drawGasBox(id, b, sc.DX, sc.DY, inside[i])}`;
+                s += b.caption.map((ln, j) => tx(b.x + b.w / 2 + sc.DX / 2, b.y + b.h + 26 + j * 19, ln, { size: 17, anchor: 'middle' })).join('');
+                if (p.counts || p.at != null || sc.dalton) {
+                    const nIn = b.side === 'in' ? sc.n : sc.nProd;
+                    s += tx(b.x + b.w / 2 + sc.DX / 2, b.y - sc.DY - 8, `${nIn} ${sc.dalton && b.side === 'in' ? 'atoms' : 'molecules'}`, { size: 14, anchor: 'middle', weight: 700, color: C.ink });
+                }
+                s += '</g>';
+                const nb = sc.boxes[i + 1];
+                if (nb) {
+                    const gx = (b.x + b.w + sc.DX + nb.x) / 2, gy = b.y + b.h / 2;
+                    s += nb.side === 'out' ? `<path d="M${num(gx - 18, 1)},${gy} H${num(gx + 12, 1)}" style="stroke:${C.ink}" stroke-width="2.4"/><path d="M${num(gx + 20, 1)},${gy} l-12,-7 v14 z" style="fill:${C.ink}"/>` : tx(gx, gy + 10, '+', { size: 30, anchor: 'middle' });
+                }
+            });
+            s += `<g data-figpart="${esc(id)}:atoms">${flying}</g>`;
+            if (p.counts || p.at != null || sc.dalton) {
+                const c = this.compute(p);
+                const head = sc.dalton ? 'Dalton: gases made of single atoms' : 'Avogadro: equal volumes hold equal numbers of molecules';
+                const sub = sc.dalton
+                    ? (c.explains_experiment ? '' : `the atoms can make only ${num(sc.prodVols, 2)} volume of ${gasName(sc.R.products[0][0])}; experiment gives ${c.experiment_volumes}. To get ${c.experiment_volumes}, each atom would have to split in two: but atoms are indivisible`)
+                    : `${sc.R.reactants.map(([k, v]) => `${v > 1 ? v + ' ' : ''}${moleculeFacts(k).formula}`).join(' + ')} → ${sc.R.products.map(([k, v]) => `${v > 1 ? v + ' ' : ''}${moleculeFacts(k).formula}`).join(' + ')}: the coefficients are the volumes, ${c.volume_ratio}`;
+                s += tx(16, 26, head, { size: 20, weight: 700, color: sc.dalton && !c.explains_experiment ? C.plus : C.ink });
+                wrap(sub, 110).slice(0, 2).forEach((ln, i) => { s += tx(16, 46 + i * 17, ln, { size: 14.5, color: sc.dalton ? C.plus : C.pencil }); });
+            }
+            return svgWrap(id, sc.W, sc.H, s, label || 'Two volumes of hydrogen react with one volume of oxygen to give two volumes of water vapour');
+        }
+    });
+    // atoms already laid out flat on the page: far ones first (for 3-D molecules), as drawBalls expects
+    const placeAtomsFlat = list => list.slice().sort((a, b) => a.z - b.z);
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -3504,7 +3692,8 @@
         slaterZeff: (s, q, key) => { const a = makeAtom(s, { charge: q || 0 }); return slaterZeff(a.Z, occupancy(a), key); },
         atomFacts, ieFacts, pairFacts, sup, subs, fmtInt,
         particles: { facts: particleFacts, positions: particlePositions, substance: substanceOf, WATER },
-        molecule: { atoms: moleculeAtoms, facts: moleculeFacts, place: placeAtoms, balls: drawBalls, grads: ballGrads, vdw, MOLS }
+        molecule: { atoms: moleculeAtoms, facts: moleculeFacts, place: placeAtoms, balls: drawBalls, grads: ballGrads, vdw, MOLS },
+        gas: { scene: gasScene, REACTIONS }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

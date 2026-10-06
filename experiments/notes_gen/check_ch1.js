@@ -187,6 +187,40 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses an unknown molecule', F.validate('molecule', { formula: 'XY' }).length > 0);
 }
 
+/* ---- 4. gas_volumes (Fig 1.9) */
+{
+    const G = p => F.compute('gas_volumes', p);
+    const w = G({});
+    ok('water: 2 volumes + 1 volume → 2 volumes', w.volume_ratio === '2 : 1 : 2' && w.explains_experiment, w.volume_ratio);
+    ok('each box of one volume holds the same number of molecules (6, as the book)', w.molecules_drawn.join() === '6,6,6,12', w.molecules_drawn.join());
+    ok('atoms conserved: H 24 → 24, O 12 → 12', w.atoms_before.H === 24 && w.atoms_after.H === 24 && w.atoms_before.O === 12 && w.atoms_after.O === 12 && w.atoms_left_over === 0);
+    const d = G({ model: 'dalton' });
+    ok('Dalton (single atoms): only 1 volume of water vapour', d.volumes[2] === 1 && !d.explains_experiment);
+    ok('Dalton: 12 H + 6 O atoms make 6 H₂O', d.atoms_after.H === 12 && d.atoms_after.O === 6);
+    ok('H₂ + Cl₂ → 2 HCl: 1 : 1 : 2', G({ reaction: 'hcl' }).volume_ratio === '1 : 1 : 2' && G({ reaction: 'hcl' }).explains_experiment);
+    ok('Dalton cannot explain HCl either (1 volume, not 2)', G({ reaction: 'hcl', model: 'dalton' }).volumes[2] === 1);
+    ok('N₂ + 3 H₂ → 2 NH₃: 1 : 3 : 2', G({ reaction: 'ammonia' }).volume_ratio === '1 : 3 : 2' && G({ reaction: 'ammonia' }).explains_experiment);
+    ok('ammonia atoms conserved', (c => c.atoms_before.N === c.atoms_after.N && c.atoms_before.H === c.atoms_after.H)(G({ reaction: 'ammonia' })));
+    ok('4 per volume: 4, 4, 4, 8', G({ per_volume: 4 }).molecules_drawn.join() === '4,4,4,8');
+    near('100 mL at 373.15 K, 1 atm holds pV/k_BT = 1.967 × 10²¹ molecules', w.molecules_per_volume / 1e21, 101325 * 1e-4 / (1.380649e-23 * 373.15) / 1e21, 1e-9);
+    near('… = 1.967', w.molecules_per_volume / 1e21, 1.967, 0.001);
+    ok('50 mL holds half as many', Math.abs(G({ volume_mL: 50 }).molecules_per_volume * 2 - w.molecules_per_volume) < 1);
+    // every molecule inside its box; no two molecules touching
+    for (const p of [{}, { model: 'dalton' }, { reaction: 'ammonia' }, { reaction: 'hcl', per_volume: 8 }]) {
+        const sc = F.chem.gas.scene(p);
+        const inBox = m => sc.boxes.some(b => m.cx - m.ext >= b.x && m.cx + m.ext <= b.x + b.w && m.cy - m.ext >= b.y && m.cy + m.ext <= b.y + b.h);
+        ok(`${JSON.stringify(p)}: every molecule inside a box`, sc.before.every(inBox) && sc.after.every(inBox));
+        const all = sc.before.concat(sc.after);
+        ok(`${JSON.stringify(p)}: molecules do not touch`, all.every((a, i) => all.slice(i + 1).every(b => Math.hypot(a.cx - b.cx, a.cy - b.cy) > a.ext + b.ext)));
+    }
+    const sb = F.render('gas_volumes', {}, { id: 'chk' });
+    ['1 volume of', 'hydrogen', 'oxygen', '2 volumes of', 'water vapour'].forEach(t => ok(`Fig 1.9 says "${t}"`, sb.includes(`>${t}<`)));
+    ok('book view: no headline', !/hold equal numbers/.test(sb) && /hold equal numbers/.test(F.render('gas_volumes', { counts: true }, { id: 'chk' })));
+    for (const t of [0, 1.5, 2.6, 3.9, 4.4]) for (const m of ['avogadro', 'dalton']) ok(`gas_volumes ${m} t=${t} draws`, draws('gas_volumes', { model: m, at: t }) === true);
+    ok('Dalton headline says it fails', /indivisible/.test(F.render('gas_volumes', { model: 'dalton', counts: true }, { id: 'chk' })));
+    ok('refuses a fractional count', F.validate('gas_volumes', { per_volume: 4.5 }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);
