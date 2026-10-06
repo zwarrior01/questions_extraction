@@ -269,6 +269,32 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses a fraction of a cube', F.validate('volume_units', { filled: 2.5 }).length > 0);
 }
 
+/* ---- 7. glassware (Fig 1.7) */
+{
+    const GW = p => F.compute('glassware', p);
+    near('cylinder: 0.5726 mL per mm (inner radius 13.5 mm)', GW({ device: 'cylinder', volume_mL: 60, eye_mm: 0 }).mL_per_mm, Math.PI * 13.5 * 13.5 / 1000, 1e-12);
+    ok('eye level: reads true', GW({ device: 'cylinder', volume_mL: 60, eye_mm: 0 }).error_mL === 0);
+    { const c = GW({ device: 'cylinder', volume_mL: 60, eye_mm: 30 });
+      near('cylinder, eye 30 mm above: sight crosses the scale 30·13.5/263.5 = 1.537 mm high', c.shift_mm, 30 * 13.5 / 263.5, 1e-12);
+      near('… so it reads 0.880 mL too high', c.error_mL, 0.880, 0.001); }
+    ok('cylinder, eye below: reads low', GW({ device: 'cylinder', volume_mL: 60, eye_mm: -30 }).error_mL < 0);
+    { const b = GW({ device: 'burette', volume_mL: 12.3, eye_mm: 30 });
+      near('burette, eye 30 mm above: reads 0.061 mL LOW (its numbers grow downwards)', b.error_mL, -30 * 5.5 / 255.5 * Math.PI * 5.5 * 5.5 / 1000, 1e-12);
+      ok('… more than half a 0.1 mL division? no: 0.061 > 0.05, yes', Math.abs(b.error_mL) > 0.05); }
+    ok('pipette at its mark, eye level: looks on the mark', GW({ device: 'pipette', volume_mL: 25, eye_mm: 0 }).looks_on_mark === true);
+    ok('pipette, eye 60 mm high: the right volume looks off the mark', GW({ device: 'pipette', volume_mL: 25, eye_mm: 60 }).looks_on_mark === false);
+    near('flask: 0.5 mL over the mark is 1.96 mm above it (neck radius 9 mm)', GW({ device: 'flask', volume_mL: 1000.5, eye_mm: 0 }).meniscus_vs_mark_mm, 0.5 / (Math.PI * 81 / 1000), 1e-9);
+    near('water rises 3.82 mm at a wide wall (√2 × capillary length 2.7 mm)', GW({ device: 'cylinder', volume_mL: 60, eye_mm: 0 }).wall_rise_mm, Math.SQRT2 * 2.7, 1e-12);
+    const sb = F.render('glassware', {}, { id: 'chk' });
+    ['Burette', 'Pipette', 'Graduated cylinder', 'Volumetric flask', 'mL', '25 mL', '1 litre'].forEach(t => ok(`Fig 1.7 says "${t}"`, sb.includes(`>${t}<`)));
+    ['burette', 'pipette', 'cylinder', 'flask'].forEach(k => ok(`book view has the ${k}`, sb.includes(`chk:${k}`)));
+    for (const p of [{ device: 'cylinder', volume_mL: 60, eye_mm: 25 }, { device: 'burette', volume_mL: 12.3, eye_mm: -20 }, { device: 'pipette', volume_mL: 25, eye_mm: 0 }, { device: 'flask', volume_mL: 999.7, eye_mm: 40 }, { device: 'cylinder' }])
+        ok(`glassware ${JSON.stringify(p)} draws`, draws('glassware', p) === true, draws('glassware', p));
+    ok('readout at eye level is good', F.readout('glassware', { device: 'cylinder', volume_mL: 60, eye_mm: 0 })[0][2] === 'good');
+    ok('refuses a flask far from its mark', F.validate('glassware', { device: 'flask', volume_mL: 900 }).length > 0);
+    ok('refuses eye_mm without a device', F.validate('glassware', { eye_mm: 10 }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);

@@ -6590,6 +6590,213 @@
         }
     });
 
+    /* ================================================================ GLASSWARE (NCERT Chem 11 Fig 1.7; titration)
+       Burette, pipette, graduated cylinder and volumetric flask in shaded glass, as the book shows them. To understand
+       them: read the meniscus. A water surface in glass curves up at the wall (the capillary length of water is 2.7 mm),
+       so the reading is taken at the bottom of the curve, with the eye level with it. The marks are on the front of the
+       glass and the bottom of the meniscus is on the tube's axis, a radius R behind them, so an eye h above the level and
+       D = 25 cm away sees the bottom of the meniscus against a mark h·R/(D + R) higher (the parallax of parallax_reading).
+       A cylinder's numbers grow upwards, so it reads high; a burette's grow downwards, so it reads low. Tube sizes are
+       typical ones (100 mL cylinder: inner radius 13.5 mm; 50 mL burette 5.5 mm; 25 mL pipette stem 2 mm; 1 L flask neck
+       9 mm), and the error follows from them. */
+    const GLASS = {
+        burette: { name: 'Burette', R: 5.5, dir: -1, minor: 0.1, major: 1, label: 1, cap: 50, unit: 'mL' },
+        cylinder: { name: 'Graduated cylinder', R: 13.5, dir: 1, minor: 1, major: 10, label: 10, cap: 100, unit: 'mL' },
+        pipette: { name: 'Pipette', R: 2, dir: 1, mark: 25, cap: 25, unit: 'mL' },
+        flask: { name: 'Volumetric flask', R: 9, dir: 1, mark: 1000, cap: 1000, unit: 'mL' }
+    };
+    const gdot = (x, y, r, fill) => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${r}" style="fill:${fill}"/>`;
+    const CAP_LEN = 2.7, EYE_D = 250;                         // capillary length of water, mm; reading distance, mm
+    const mlPerMm = d => Math.PI * GLASS[d].R * GLASS[d].R / 1000;
+    function glassFacts(p) {
+        const d = GLASS[p.device], v = p.volume_mL != null ? p.volume_mL : (d.mark || (d.dir > 0 ? 60 : 12.3)), h = p.eye_mm || 0;
+        const shift_mm = h * d.R / (EYE_D + d.R);             // where the sight line meets the front of the glass, above the level
+        const reading = d.mark ? null : v + d.dir * shift_mm * mlPerMm(p.device);
+        const offMark_mm = d.mark ? (v - d.mark) / mlPerMm(p.device) : null;   // meniscus bottom above (+) or below the mark
+        return { device: p.device, name: d.name, true_reading: v, eye_mm: h, eye_distance_mm: EYE_D, radius_mm: d.R, shift_mm, mL_per_mm: mlPerMm(p.device),
+            read: reading, error_mL: reading == null ? null : reading - v, mark: d.mark || null, meniscus_vs_mark_mm: offMark_mm,
+            looks_on_mark: d.mark ? Math.abs(offMark_mm + shift_mm) < 0.25 : null, wall_rise_mm: Math.min(Math.SQRT2 * CAP_LEN, d.R) };
+    }
+    // the drawings of the book's four devices (px); each returns {svg, levelY(reading), ...} with the liquid at `level`
+    function drawBurette(id, cx, y0, y1, level) {
+        const hw = 8, yz = y0 + 26, y50 = y1 - 34, Y = r => yz + r / 50 * (y50 - yz), yl = Y(level);
+        let s = `<path d="M${cx - hw},${y0} V${y1 - 14} H${cx + hw} V${y0} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<rect x="${cx - hw + 2}" y="${num(yl, 1)}" width="${2 * hw - 4}" height="${num(y1 - 14 - yl, 1)}" style="fill:url(#${id}-liq)"/>`;
+        s += `<path d="M${cx - 3},${y1 + 4} L${cx - 1},${y1 + 34} H${cx + 1} L${cx + 3},${y1 + 4} Z" style="fill:url(#${id}-liq);stroke:#5F86A3" stroke-width="1"/>`;
+        s += `<path d="M${cx - hw},${y0} V${y1 - 14} H${cx + hw} V${y0}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.5"/>`;
+        // stopcock: barrel and handle
+        s += `<rect x="${cx - 5}" y="${y1 - 14}" width="10" height="18" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.2"/><circle cx="${cx}" cy="${y1 - 4}" r="7" style="fill:#E8EEF3;stroke:#5F86A3" stroke-width="1.3"/>`
+            + `<rect x="${cx + 6}" y="${y1 - 7}" width="16" height="6" rx="2" style="fill:#C9D3DC;stroke:#5F86A3" stroke-width="1"/>`;
+        for (let r = 0; r <= 50; r++) {
+            const y = Y(r), big = r % 10 === 0, mid = r % 5 === 0;
+            s += ln(cx - hw, y, cx - hw + (big ? 9 : mid ? 7 : 4), y, 'ink', big ? 1.2 : 0.7);
+            if (big) s += tx(cx - hw - 4, y + 5, String(r), { size: 13, anchor: 'end' });
+        }
+        s += tx(cx - hw - 4, y0 + 10, 'mL', { size: 13, anchor: 'end' });
+        return { svg: s, Y, level: yl };
+    }
+    function drawPipette(id, cx, y0, y1, level) {
+        const ym = y0 + 64, bt = y0 + 120, bb = y0 + 230, hw = 3, bw = 12, tip = y1;
+        const out = `M${cx - hw},${y0} V${bt} C${cx - hw},${bt + 10} ${cx - bw},${bt + 14} ${cx - bw},${bt + 30} V${bb - 30} C${cx - bw},${bb - 14} ${cx - hw},${bb - 10} ${cx - hw},${bb} L${cx - 1},${tip} H${cx + 1} L${cx + hw},${bb} C${cx + hw},${bb - 10} ${cx + bw},${bb - 14} ${cx + bw},${bb - 30} V${bt + 30} C${cx + bw},${bt + 14} ${cx + hw},${bt + 10} ${cx + hw},${bt} V${y0}`;
+        const yl = ym - (level - 25) / mlPerMm('pipette') * 2;     // 2 px per mm near the mark
+        let s = `<path d="${out} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<clipPath id="${id}-pipc"><path d="${out} Z"/></clipPath><rect x="${cx - bw}" y="${num(yl, 1)}" width="${2 * bw}" height="${num(tip - yl, 1)}" clip-path="url(#${id}-pipc)" style="fill:url(#${id}-liq)"/>`;
+        s += `<path d="${out}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.4"/>`;
+        s += ln(cx - hw - 3, ym, cx + hw + 3, ym, 'ink', 1.4);
+        s += `<text x="${cx + 5}" y="${(bt + bb) / 2}" font-size="13" text-anchor="middle" transform="rotate(-90 ${cx + 5} ${(bt + bb) / 2})" style="fill:var(--ink)">25 mL</text>`;
+        return { svg: s, mark: ym, level: yl };
+    }
+    function drawCylinder(id, cx, y0, y1, level) {
+        const hw = 22, yb = y1 - 12, y100 = y0 + 26, Y = r => yb - r / 100 * (yb - y100), yl = Y(level);
+        let s = `<path d="M${cx - hw},${y0} V${yb} H${cx + hw} V${y0} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<rect x="${cx - hw + 2}" y="${num(yl, 1)}" width="${2 * hw - 4}" height="${num(yb - yl, 1)}" style="fill:url(#${id}-liq)"/>`
+            + `<path d="M${cx - hw + 2},${num(yl - 4, 1)} Q${cx},${num(yl + 3, 1)} ${cx + hw - 2},${num(yl - 4, 1)}" style="fill:none;stroke:rgba(40,90,140,.6)" stroke-width="1.2"/>`;
+        s += `<path d="M${cx - hw},${y0} V${yb} H${cx + hw} V${y0}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.6"/>`
+            + `<path d="M${cx + hw},${y0} q6,-2 8,-9" style="fill:none;stroke:#5F86A3" stroke-width="1.6"/>`
+            + `<path d="M${cx - hw - 4},${yb} L${cx - 44},${y1} H${cx + 44} L${cx + hw + 4},${yb} Z" style="fill:#4C5562;stroke:#2E343C" stroke-width="1"/>`;
+        for (let r = 0; r <= 100; r += 2) {
+            const y = Y(r), big = r % 10 === 0;
+            if (r === 0) continue;
+            s += ln(cx - hw, y, cx - hw + (big ? 14 : 7), y, 'ink', big ? 1.2 : 0.7);
+            if (big) s += tx(cx - hw - 4, y + 5, String(r), { size: 13, anchor: 'end' });
+        }
+        s += tx(cx - hw - 4, y0 + 10, 'mL', { size: 13, anchor: 'end' });
+        return { svg: s, Y, level: yl };
+    }
+    function drawFlask(id, cx, y0, y1, level) {
+        const nw = 7, nb = y0 + 96, ym = y0 + 46, bw = 66;
+        const out = `M${cx - nw},${y0} V${nb} C${cx - nw},${nb + 50} ${cx - bw},${y1 - 105} ${cx - bw},${y1 - 38} Q${cx - bw},${y1} ${cx - bw + 26},${y1} H${cx + bw - 26} Q${cx + bw},${y1} ${cx + bw},${y1 - 38} C${cx + bw},${y1 - 105} ${cx + nw},${nb + 50} ${cx + nw},${nb} V${y0}`;
+        const yl = ym - (level - 1000) / mlPerMm('flask') * 2;
+        let s = `<path d="${out} Z" style="fill:url(#${id}-glback)"/>`;
+        s += `<clipPath id="${id}-flc"><path d="${out} Z"/></clipPath><rect x="${cx - bw}" y="${num(yl, 1)}" width="${2 * bw}" height="${num(y1 - yl, 1)}" clip-path="url(#${id}-flc)" style="fill:url(#${id}-liq)"/>`;
+        s += `<path d="${out}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.6"/>`
+            + `<path d="M${cx - bw + 14},${y1 - 40} C${cx - bw + 12},${y1 - 80} ${cx - 30},${nb + 40} ${cx - 14},${nb + 20}" style="fill:none;stroke:#fff;stroke-linecap:round" stroke-width="5" opacity=".6"/>`;
+        s += ln(cx - nw - 4, ym, cx + nw + 4, ym, 'ink', 1.5);
+        s += `<path d="M${cx - nw - 3},${y0 - 6} H${cx + nw + 3} L${cx + nw},${y0 + 10} H${cx - nw} Z" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.2"/><circle cx="${cx}" cy="${y0 - 14}" r="9" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1.2"/>`;
+        s += tx(cx, y1 - 40, '1 litre', { size: 16, anchor: 'middle', weight: 700 });
+        return { svg: s, mark: ym, level: yl };
+    }
+    const glassDefsAll = id => `<defs>${F.paint.glassDefs(id)}<linearGradient id="${id}-liq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FC3EA" stop-opacity=".75"/><stop offset="0.4" stop-color="#C9E5F8" stop-opacity=".65"/><stop offset="1" stop-color="#7AB4E0" stop-opacity=".8"/></linearGradient></defs>`;
+    reg('glassware', {
+        title: 'Volume measuring glassware: burette, pipette, graduated cylinder, volumetric flask; reading the meniscus',
+        use_when: 'Measuring volumes of liquids (NCERT Chem 11 Fig 1.7; titration practicals). Without device: the book\'s four '
+            + 'devices. With device and eye_mm (sliders): the meniscus magnified, the line of sight from the eye, and the '
+            + 'reading the eye gets: correct only at eye level (the error is computed from the tube\'s radius).',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            device: { type: 'string', enum: Object.keys(GLASS), desc: 'one device, magnified at the meniscus (the understanding view)' },
+            volume_mL: { type: 'number', min: 0, max: 1100, desc: 'true reading at the bottom of the meniscus (a slider)' },
+            eye_mm: { type: 'number', min: -60, max: 60, desc: 'eye height above (+) or below (−) the bottom of the meniscus, mm (a slider)' },
+            values: VALUES
+        },
+        parts: 'burette, pipette, cylinder, flask (book view); device, meniscus, scale, sight, eye (one device)',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length || !p.device) return errs.concat(p.device == null && (p.volume_mL != null || p.eye_mm != null) ? ['volume_mL and eye_mm need a device'] : []);
+            const d = GLASS[p.device], v = p.volume_mL;
+            if (v != null && d.mark && Math.abs(v - d.mark) / mlPerMm(p.device) > 12) errs.push(`volume_mL: keep within 12 mm of the ${d.mark} mL mark (${num(d.mark - 12 * mlPerMm(p.device), 2)}–${num(d.mark + 12 * mlPerMm(p.device), 2)} mL)`);
+            if (v != null && !d.mark && (v < 1 || v > d.cap - 1)) errs.push(`volume_mL must be between 1 and ${d.cap - 1} mL on this scale`);
+            return errs;
+        },
+        controls(p) {
+            if (!p.device) return [];
+            const d = GLASS[p.device], k = mlPerMm(p.device);
+            return [d.mark ? { param: 'volume_mL', label: 'liquid', min: +num(d.mark - 8 * k, 2), max: +num(d.mark + 8 * k, 2), step: +num(k / 10, 3) || 0.001, unit: 'mL', digits: 3 }
+                : { param: 'volume_mL', label: 'true reading', min: 1, max: d.cap - 1, step: d.minor, unit: 'mL' },
+            { param: 'eye_mm', label: 'eye height', min: -60, max: 60, step: 1, unit: 'mm' }].filter(c => p[c.param] != null);
+        },
+        compute(p) {
+            if (!p.device) return { devices: Object.values(GLASS).map(d => d.name) };
+            return glassFacts(p);
+        },
+        readout(p) {
+            if (!p.device) return [];
+            const f = glassFacts(p), d = GLASS[p.device], dig = d.minor ? (d.minor < 1 ? 2 : 1) : 3;
+            const where = f.eye_mm === 0 ? 'level with the meniscus' : `${Math.abs(f.eye_mm)} mm ${f.eye_mm > 0 ? 'above' : 'below'} it, 25 cm away`;
+            const rows = [['eye', where, f.eye_mm === 0 ? 'good' : null]];
+            if (d.mark) {
+                rows.push(['meniscus', `bottom ${num(Math.abs(f.meniscus_vs_mark_mm), 2)} mm ${f.meniscus_vs_mark_mm >= 0 ? 'above' : 'below'} the ${d.mark} mL mark (${num(f.true_reading, 3)} mL)`, Math.abs(f.meniscus_vs_mark_mm) < 0.25 ? 'good' : null]);
+                rows.push(['it looks', f.looks_on_mark ? 'on the mark' : `${f.meniscus_vs_mark_mm + f.shift_mm > 0 ? 'above' : 'below'} the mark`, f.looks_on_mark === (Math.abs(f.meniscus_vs_mark_mm) < 0.25) ? 'good' : 'bad']);
+            } else {
+                rows.push(['true reading', `${f.true_reading.toFixed(dig)} mL (bottom of the meniscus)`]);
+                rows.push(['you read', `${f.read.toFixed(dig)} mL`, Math.abs(f.error_mL) < d.minor / 2 ? 'good' : 'bad']);
+            }
+            rows.push(['why', `the marks are on the front of the glass, the meniscus ${d.R} mm behind: shift = h·R/(D + R) = ${num(f.shift_mm, 2)} mm${d.mark ? '' : ` = ${num(Math.abs(f.error_mL), 3)} mL`}`]);
+            return rows;
+        },
+        render(p, id, label) {
+            if (!p.device) {
+                const W = 640, H = 430;
+                let s = glassDefsAll(id) + `<rect x="0" y="0" width="${W}" height="${H}" style="fill:#FFF6C9;opacity:.45"/>`;
+                s += part(id, 'burette', drawBurette(id, 70, 36, 334, 0.3).svg);
+                s += part(id, 'pipette', drawPipette(id, 170, 30, 368, 25).svg);
+                s += part(id, 'cylinder', drawCylinder(id, 300, 84, 368, 60).svg);
+                s += part(id, 'flask', drawFlask(id, 500, 120, 368, 1000).svg);
+                [['Burette', 70], ['Pipette', 170], ['Graduated cylinder', 300], ['Volumetric flask', 500]].forEach(([t, x]) => { s += tx(x, 404, t, { size: 17, anchor: 'middle' }); });
+                return figure(id, W, H, s, label || 'Some volume measuring devices');
+            }
+            const f = glassFacts(p), d = GLASS[p.device], W = 660, H = 470;
+            let s = glassDefsAll(id);
+            // the whole device on the left, with a box where the zoom is
+            const small = { burette: () => drawBurette(id, 80, 60, 420, f.true_reading), cylinder: () => drawCylinder(id, 90, 110, 430, f.true_reading),
+                pipette: () => drawPipette(id, 80, 50, 420, f.true_reading), flask: () => drawFlask(id, 110, 150, 430, f.true_reading) }[p.device]();
+            s += part(id, 'device', small.svg);
+            const zy = small.level, zx = p.device === 'flask' ? 110 : p.device === 'cylinder' ? 90 : 80;
+            s += `<rect x="${zx - 28}" y="${num(zy - 18, 1)}" width="56" height="36" rx="4" style="fill:none;stroke:var(--amber)" stroke-width="2"/>`
+                + ln(zx + 28, zy - 18, 250, 90, 'amber', 1, '4 3') + ln(zx + 28, zy + 18, 250, 400, 'amber', 1, '4 3');
+            // the magnified cross-section: front wall (with the marks) on the left, the axis, the back wall
+            const wx0 = 250, wy0 = 90, ww = 390, wh = 310, k = Math.min(10, 230 / (2 * d.R + 6)), Rpx = d.R * k, xf = wx0 + 120, xa = xf + Rpx, xb = xf + 2 * Rpx, yc = wy0 + wh / 2;
+            const Ymm = mm => yc - mm * k;                    // height above the bottom of the meniscus, mm → px
+            let z = `<rect x="${wx0}" y="${wy0}" width="${ww}" height="${wh}" rx="10" style="fill:var(--paper, #fff);stroke:var(--amber)" stroke-width="2"/>`;
+            z += `<clipPath id="${id}-zc"><rect x="${wx0}" y="${wy0}" width="${ww}" height="${wh}" rx="10"/></clipPath><g clip-path="url(#${id}-zc)">`;
+            // liquid with its meniscus: y(x) rises towards each wall over the capillary length
+            const rise = x => f.wall_rise_mm * (Math.exp(-(d.R - Math.abs(x)) / CAP_LEN) - Math.exp(-d.R / CAP_LEN)) / (1 - Math.exp(-d.R / CAP_LEN));
+            let men = '';
+            for (let i = 0; i <= 60; i++) { const x = -d.R + 2 * d.R * i / 60; men += `${i ? 'L' : 'M'}${num(xa + x * k, 1)},${num(Ymm(rise(x)), 1)}`; }
+            z += `<path d="${men} L${num(xb, 1)},${wy0 + wh} L${num(xf, 1)},${wy0 + wh} Z" style="fill:url(#${id}-liq)"/>`;
+            z += part(id, 'meniscus', `<path d="${men}" style="fill:none;stroke:#2E6FA8" stroke-width="2"/>` + gdot(xa, Ymm(0), 3.5, '#2E6FA8'));
+            z += `<rect x="${num(xf - 5, 1)}" y="${wy0}" width="5" height="${wh}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1"/><rect x="${num(xb, 1)}" y="${wy0}" width="5" height="${wh}" style="fill:url(#${id}-gl);stroke:#5F86A3" stroke-width="1"/>`;
+            z += ln(xa, wy0, xa, wy0 + wh, 'pencil', 0.8, '2 4');
+            // the scale on the front of the glass: the true value sits at the bottom of the meniscus
+            let sc = '';
+            const span = wh / 2 / k;
+            if (d.mark) {
+                const ym = Ymm(-f.meniscus_vs_mark_mm);
+                // the mark is etched all round the neck: on the front and the back of the glass
+                sc += ln(xf - 5, ym, xf - 22, ym, 'ink', 1.8) + ln(xb + 5, ym, xb + 18, ym, 'ink', 1.8) + tx(xb + 22, ym - 2, `${d.mark} mL`, { size: 14, weight: 700 }) + tx(xb + 22, ym + 14, 'mark', { size: 14, weight: 700 });
+            } else {
+                const step = d.minor, per = step / mlPerMm(p.device);
+                for (let r = Math.ceil((f.true_reading - span * mlPerMm(p.device)) / step) * step; r <= f.true_reading + span * mlPerMm(p.device); r += step) {
+                    const rr = Math.round(r / step) * step, y = Ymm(d.dir * (rr - f.true_reading) / mlPerMm(p.device));
+                    const big = Math.abs(rr / d.major - Math.round(rr / d.major)) < 1e-6, half = Math.abs(rr / (d.major / 2) - Math.round(rr / (d.major / 2))) < 1e-6;
+                    if (per * k < 3 && !half) continue;
+                    sc += ln(xf - 5, y, xf - 5 - (big ? 22 : half ? 15 : 9), y, 'ink', big ? 1.4 : 0.9);
+                    if (big || (per * k > 9 && half)) sc += tx(xf - 32, y + 5, num(rr, 1), { size: 14, anchor: 'end' });
+                }
+            }
+            z += part(id, 'scale', sc);
+            // the line of sight: from the eye (D = 25 cm to the left, h up) to the bottom of the meniscus
+            const h = f.eye_mm, slope = h / (EYE_D + d.R), yAt = xpx => Ymm(slope * (xa - xpx) / k);
+            const xs = xf - 5, ysh = yAt(xs);
+            z += part(id, 'sight', `<line x1="${wx0}" y1="${num(yAt(wx0), 1)}" x2="${num(xa, 1)}" y2="${num(Ymm(0), 1)}" style="stroke:${h === 0 ? 'var(--green)' : 'var(--red, #C0392B)'}" stroke-width="1.8" stroke-dasharray="7 4"/>`
+                + gdot(xs, ysh, 4, h === 0 ? 'var(--green)' : 'var(--red, #C0392B)'));
+            z += '</g>';
+            // the eye, off to the left of the window, at its real height (drawn closer than 25 cm)
+            const eyY = clamp(yAt(wx0) - 0, wy0 + 14, wy0 + wh - 14);
+            z += part(id, 'eye', `<path d="M${wx0 - 34},${num(eyY, 1)} Q${wx0 - 20},${num(eyY - 11, 1)} ${wx0 - 6},${num(eyY, 1)} Q${wx0 - 20},${num(eyY + 11, 1)} ${wx0 - 34},${num(eyY, 1)} Z" style="fill:#fff;stroke:var(--ink)" stroke-width="1.4"/>` + gdot(wx0 - 14, eyY, 4, 'var(--ink)'));
+            s += z;
+            const col = f.eye_mm === 0 ? 'green' : 'a';
+            s += tx(20, 30, `${d.name}: read the bottom of the meniscus at eye level`, { size: 18, weight: 700 });
+            if (d.mark) s += tx(20, 52, f.looks_on_mark ? 'it looks on the mark' + (Math.abs(f.meniscus_vs_mark_mm) < 0.25 ? '' : ' (but it is not: the eye is not level)') : `it looks ${f.meniscus_vs_mark_mm + f.shift_mm > 0 ? 'above' : 'below'} the mark`, { size: 16, weight: 700, color: col });
+            else s += tx(20, 52, `true ${f.true_reading.toFixed(d.minor < 1 ? 2 : 1)} mL; the eye reads ${f.read.toFixed(d.minor < 1 ? 2 : 1)} mL`, { size: 16, weight: 700, color: col });
+            s += tx(wx0 + 4, wy0 + wh + 20, `magnified ${num(k, 1)}×: the marks are on the front of the glass,`, { size: 12.5, color: 'pencil' })
+                + tx(wx0 + 4, wy0 + wh + 36, `the meniscus ${d.R} mm behind them (typical inner radius);`, { size: 12.5, color: 'pencil' })
+                + tx(wx0 + 4, wy0 + wh + 52, 'the eye is 25 cm away (drawn closer)', { size: 12.5, color: 'pencil' });
+            return figure(id, W, H, s, label || `${d.name}: reading the meniscus`);
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };
