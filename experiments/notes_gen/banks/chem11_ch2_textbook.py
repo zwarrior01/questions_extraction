@@ -117,7 +117,7 @@ EXPLORE = {
                   "Li²⁺: every level is Z² times deeper."),
     "Fig. 2.12": ({"n": 2, "l": 0, "why": True, "quantities": ["psi", "psi2", "radial"]},
                   "Choose n and l. ψ can be positive or negative, but ψ², the probability density, never is. Where ψ crosses "
-                  "zero, ψ² is zero too: a node. The 2s orbital has one, at 106 pm; an ns orbital has n − 1. The bottom row, "
+                  "zero, ψ² is zero too: a node. The 2s orbital has one, at 106 pm; an ns orbital has n − 1. The third plot, "
                   "4πr²ψ², shows how likely the electron is to be found at each distance from the nucleus."),
     "Fig. 2.13": ({"orbital": "2s", "view": "dots", **ORB},
                   "Turn and tilt the 2s cloud. Denser dots mean the electron is more likely to be there. The empty shell "
