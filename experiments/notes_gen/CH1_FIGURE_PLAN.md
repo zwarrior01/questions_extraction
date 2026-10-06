@@ -35,7 +35,8 @@ Start a new session with:
 - Checks: `node experiments/notes_gen/chem/check_atoms.js`, `node experiments/notes_gen/chem/check_sci.js`,
   `node experiments/notes_gen/check_phys_ch2.js` (add a `check_phys_ch1.js` or extend), and every bank:
   `node experiments/notes_gen/figtools.js checkbank frontend/notes/data/figures/<file>.json` (all must be `errors: []`).
-- Visual check: `node experiments/notes_gen/fig_compare.js spec.json outDir` draws a tool beside the book crop,
+- Visual check (needs `npm i -D playwright`; on Windows set `QX_BROWSER=msedge` to use the installed Edge):
+  `node experiments/notes_gen/fig_compare.js spec.json outDir` draws a tool beside the book crop,
   Play frames (`frames`), or a live figure with slider/tap steps (`live`) and prints the readout. Look at every PNG.
 
 ## The tools to build, in order

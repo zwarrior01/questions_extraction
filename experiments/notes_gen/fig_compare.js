@@ -7,6 +7,7 @@
 // Writes <outDir>/<name>.png (default ./fig_out). Book crops: download image_url from
 // backend/data/textbook_figures/<chapter>.json first. Kalam / Google Fonts may be blocked in the sandbox (a fallback
 // font is used; the site loads Kalam).
+// Needs Playwright: `npm i -D playwright` (no browser download needed with QX_BROWSER=msedge on Windows).
 const path = require('path'), fs = require('fs');
 const REPO = path.join(__dirname, '..', '..');
 const N = f => path.join(REPO, 'frontend', 'notes', f);
@@ -21,7 +22,8 @@ const scripts = () => ['figures.js', 'figures-phys.js', 'figures-chem.js'].map(f
     const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
     const out = process.argv[3] || 'fig_out';
     fs.mkdirSync(out, { recursive: true });
-    const browser = await chromium.launch();
+    // QX_BROWSER=msedge (or chrome) uses an installed browser instead of Playwright's own Chromium
+    const browser = await chromium.launch(process.env.QX_BROWSER ? { channel: process.env.QX_BROWSER } : {});
     for (const f of spec) {
         const errs = F.validate(f.tool, f.params || {});
         if (errs.length) { console.log(f.name, 'INVALID', errs); continue; }
