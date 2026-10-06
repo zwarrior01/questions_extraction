@@ -28,9 +28,14 @@ STOP = {"the", "a", "an", "of", "and", "in", "to", "is", "are", "or", "by", "for
         "i.e", "etc", "summary", "exercises", "chapter", "biology", "reprint"}
 
 
+GREEK = {"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "λ": "lambda", "μ": "mu", "ν": "nu", "π": "pi",
+         "ψ": "psi", "ω": "omega", "θ": "theta", "σ": "sigma"}
+
+
 def norm(s: str) -> str:
-    s = unicodedata.normalize("NFKD", str(s)).lower()
-    s = re.sub(r"\$[^$]*\$", lambda m: re.sub(r"[_^{}\\]", "", m.group(0)), s)
+    # the book prints "α-particle", a note writes "$\alpha$-particle": both become "alpha-particle"
+    s = "".join(GREEK.get(ch, ch) for ch in unicodedata.normalize("NFKD", str(s)).lower())
+    s = re.sub(r"\$[^$]*\$", lambda m: re.sub(r"[_^{}\\$]", "", m.group(0)), s)
     s = re.sub(r"\{\{[^|}]*\|", "", s).replace("}}", "")
     s = re.sub(r"(?<=[a-z])-(?=[a-z])", "", s)   # inter-atrial = interatrial
     s = re.sub(r"[^a-z0-9+\- ]+", " ", s)

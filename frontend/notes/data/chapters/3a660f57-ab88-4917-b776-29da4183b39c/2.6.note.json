@@ -1,0 +1,1472 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "3a660f57-2.6",
+ "status": "draft",
+ "generated_on": "2026-10-06",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Chemistry 1 Class 11, Chapter 2 (Structure Of Atom), Section 2.6",
+ "chapter": {
+  "id": "3a660f57-ab88-4917-b776-29da4183b39c",
+  "number": 2,
+  "name": "Structure Of Atom",
+  "subject": "Chemistry 1",
+  "class": 11,
+  "unit": null
+ },
+ "topic": {
+  "id": "a26c4897-4b89-4927-a068-07de47721598",
+  "number": "2.6",
+  "name": "Quantum Mechanical Model of Atom"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-5.6-terra",
+  "mode": "realtime",
+  "spec": "v2",
+  "settings": {
+   "reasoning_effort": "low",
+   "max_completion_tokens": 32000
+  }
+ },
+ "concepts": {
+  "hydrogen-atom-and-schrodinger-equation-wave-function": {
+   "label": "Wave function and probability density",
+   "block": "wave-function-def",
+   "tip": "$\\psi$ itself has no physical meaning; $|\\psi|^2$ gives probability density."
+  },
+  "hydrogen-atom-and-schrodinger-equation-atomic-orbital": {
+   "label": "Atomic orbital",
+   "block": "atomic-orbital-def",
+   "tip": "An orbital is a wave function, not a fixed circular path."
+  },
+  "orbitals-and-quantum-numbers-principal": {
+   "label": "Principal quantum number",
+   "block": "principal-quantum-number",
+   "tip": "$n$ identifies the shell; a shell contains $n^2$ orbitals."
+  },
+  "orbitals-and-quantum-numbers-azimuthal": {
+   "label": "Azimuthal quantum number",
+   "block": "azimuthal-quantum-number",
+   "tip": "For a shell $n$, use $l=0$ to $n-1$; $0,1,2,3$ mean $s,p,d,f$."
+  },
+  "orbitals-and-quantum-numbers-magnetic-spin": {
+   "label": "Magnetic and spin quantum numbers",
+   "block": "magnetic-and-spin",
+   "tip": "$m_l$ gives orientation; $m_s=+\\frac{1}{2}$ or $-\\frac{1}{2}$ gives spin."
+  },
+  "shapes-of-atomic-orbitals-nodes": {
+   "label": "Radial and angular nodes",
+   "block": "nodes-def",
+   "tip": "Total nodes $=n-1$; angular nodes $=l$; radial nodes $=n-l-1$."
+  },
+  "shapes-of-atomic-orbitals-boundary": {
+   "label": "Boundary surface diagram",
+   "block": "boundary-surface-def",
+   "tip": "A boundary surface encloses about 90% probability, never 100%."
+  },
+  "energies-of-orbitals-degenerate": {
+   "label": "Degenerate orbitals",
+   "block": "degenerate-def",
+   "tip": "In hydrogen, orbitals with the same $n$ are degenerate."
+  },
+  "energies-of-orbitals-n-plus-l": {
+   "label": "$(n+l)$ rule",
+   "block": "n-plus-l-rule",
+   "tip": "Lower $n+l$ means lower energy; if equal, lower $n$ fills first."
+  },
+  "filling-of-orbitals-in-atom-filling-rules": {
+   "label": "Rules for filling orbitals",
+   "block": "filling-overview",
+   "tip": "Use energy order, Pauli exclusion principle and Hund's rule together."
+  },
+  "aufbau-principle-ground-state": {
+   "label": "Aufbau principle",
+   "block": "aufbau-def",
+   "tip": "In ground state, occupy the lowest-energy orbital available first."
+  },
+  "pauli-exclusion-principle-capacity": {
+   "label": "Pauli exclusion principle",
+   "block": "pauli-def",
+   "tip": "One orbital holds at most two electrons, and they have opposite spins."
+  },
+  "hund-s-rule-of-maximum-multiplicity-singly": {
+   "label": "Hund's rule",
+   "block": "hund-def",
+   "tip": "Place one electron in every degenerate orbital before pairing starts."
+  },
+  "electronic-configuration-of-atoms-notation": {
+   "label": "Electronic configuration",
+   "block": "electronic-configuration-def",
+   "tip": "Write subshells with superscripts, or use boxes and spin arrows."
+  },
+  "electronic-configuration-of-atoms-core-valence": {
+   "label": "Core and valence electrons",
+   "block": "core-valence-def",
+   "tip": "Core electrons occupy filled inner shells; valence electrons have the highest $n$."
+  },
+  "stability-of-completely-filled-and-half-filled-subshells-exchange": {
+   "label": "Exchange energy",
+   "block": "exchange-energy-def",
+   "tip": "More possible exchanges between parallel-spin electrons give greater stability."
+  },
+  "stability-of-completely-filled-and-half-filled-subshells-exceptions": {
+   "label": "Exceptional configurations",
+   "block": "cr-cu-configurations",
+   "tip": "Cr is $3d^5 4s^1$ and Cu is $3d^{10}4s^1$ because half-filled or filled $d$ is stable."
+  },
+  "orbitals-and-quantum-numbers-subshells": {
+   "label": "Sub-shells or sub-levels",
+   "block": "subshells-or-sublevels",
+   "tip": "Group orbitals in a shell by their common $l$ value."
+  }
+ },
+ "intro": [
+  {
+   "id": "quantum-mechanics-def",
+   "type": "definition",
+   "level": "core",
+   "term": "Quantum mechanics",
+   "text": "Quantum mechanics is a theoretical science that deals with the study of the motions of microscopic objects that have both observable wave like and particle like properties.",
+   "quick": "Quantum mechanics describes microscopic objects with wave-particle duality."
+  },
+  {
+   "id": "quantum-model-overview",
+   "type": "para",
+   "level": "core",
+   "text": "Classical mechanics describes macroscopic objects with essentially particle-like behaviour, but fails for electrons, atoms and molecules because it ignores wave-particle duality and the uncertainty principle. Quantum mechanics gives the same result as classical mechanics for macroscopic objects because their wave-like properties are insignificant. ==The quantum mechanical model describes electrons by wave functions and probabilities, not fixed paths==."
+  },
+  {
+   "id": "classical-and-quantum-laws",
+   "type": "para",
+   "level": "core",
+   "text": "Classical mechanics specifies the laws of motion that macroscopic objects obey. Quantum mechanics specifies the laws of motion that microscopic objects obey."
+  },
+  {
+   "id": "quantum-features",
+   "type": "list",
+   "level": "core",
+   "style": "bullet",
+   "title": "Important features of the quantum mechanical model",
+   "items": [
+    "Electron energies in atoms are quantized and can have only certain specific values.",
+    "Quantized electronic energy levels arise from the wave-like properties of electrons and are allowed solutions of the Schrödinger wave equation.",
+    "The exact position and exact velocity of an electron cannot be determined simultaneously. Therefore, its path in an atom cannot be known accurately.",
+    "An orbital has a definite energy and can contain no more than two electrons. In a multi-electron atom, electrons fill orbitals in increasing energy order.",
+    "Probability density predicts the region around the nucleus where an electron is most probably found."
+   ]
+  }
+ ],
+ "subtopics": [
+  {
+   "key": "hydrogen-atom-and-schrodinger-equation",
+   "id": "72221ffb-696a-450e-b29b-d00c9e83ac6f",
+   "name": "Hydrogen Atom And Schrodinger Equation",
+   "blocks": [
+    {
+     "id": "schrodinger-equation-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Schrödinger equation",
+     "text": "For a system whose energy does not change with time, the Schrödinger equation is $\\hat{H}\\Psi=E\\Psi$, where $\\hat{H}$ is the mathematical operator called Hamiltonian.",
+     "latex": "\\hat{H}\\Psi=E\\Psi",
+     "quick": "Schrödinger equation: $\\hat{H}\\Psi=E\\Psi$."
+    },
+    {
+     "id": "schrodinger-equation-meaning",
+     "type": "para",
+     "level": "core",
+     "text": "Quantum mechanics was developed independently in 1926 by Werner Heisenberg and {{chem11-02-portrait-schrodinger.photo|Erwin Schrödinger}}. Schrödinger's equation incorporates the wave-particle duality proposed by de Broglie. The Hamiltonian is constructed from total energy: kinetic energies of electrons and nuclei, attractive electron-nucleus potential, and repulsive interactions among electrons and nuclei. Its solution gives $E$ and $\\psi$."
+    },
+    {
+     "id": "schrodinger-equation-complexity",
+     "type": "para",
+     "level": "core",
+     "text": "The equation is quite complex, and solving it needs higher mathematics, so its solutions are not derived at this level. It is the fundamental equation of quantum mechanics and won Schrödinger the Nobel Prize in Physics in 1933."
+    },
+    {
+     "id": "schrodinger-portrait",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-portrait-schrodinger",
+     "tool": "portrait",
+     "params": {
+      "person": "schrodinger"
+     },
+     "caption": "Erwin Schrödinger (1887–1961)."
+    },
+    {
+     "id": "schrodinger-note",
+     "type": "para",
+     "level": "more",
+     "text": "Erwin Schrödinger (1887–1961), an Austrian physicist, received his Ph.D. in theoretical physics from the University of Vienna in 1910. In 1927 he succeeded Max Planck at the University of Berlin. He left Berlin in 1933 because he opposed Hitler and Nazi policies, returned to Austria in 1936, and after Germany invaded Austria was removed from his professorship. He then lived in Dublin, Ireland for seventeen years and shared the 1933 Nobel Prize in Physics with P. A. M. Dirac."
+    },
+    {
+     "id": "wave-function-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Wave function",
+     "text": "The wave function is a mathematical function whose value depends upon the coordinates of the electron in the atom and does not carry any physical meaning.",
+     "quick": "$\\psi$ depends on electron coordinates but has no physical meaning.",
+     "concepts": [
+      "hydrogen-atom-and-schrodinger-equation-wave-function"
+     ]
+    },
+    {
+     "id": "atomic-orbital-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Atomic orbital",
+     "text": "An atomic orbital is the wave function $\\psi$ for an electron in an atom.",
+     "quick": "Atomic orbital = one-electron wave function $\\psi$.",
+     "concepts": [
+      "hydrogen-atom-and-schrodinger-equation-atomic-orbital"
+     ]
+    },
+    {
+     "id": "hydrogen-solution",
+     "type": "para",
+     "level": "core",
+     "text": "For hydrogen, solution of the Schrödinger equation gives possible quantized energy levels and the corresponding wave function(s) of the electron. These states are characterized by $n$, $l$ and $m_l$. A wave function contains all information about an electron in that energy state. The probability of finding an electron at a point is proportional to $|\\psi|^2$, which is always positive and is called probability density."
+    },
+    {
+     "id": "one-and-many-electron-systems",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Hydrogen and multi-electron atoms",
+     "items": [
+      "Hydrogen and hydrogen-like one-electron species have wave functions called atomic orbitals.",
+      "Quantum-mechanical results explain all aspects of the hydrogen spectrum, including phenomena not explained by the Bohr model.",
+      "The Schrödinger equation cannot be solved exactly for multi-electron atoms; approximate computer calculations are used.",
+      "Orbitals in multi-electron atoms are similar to hydrogen orbitals but are contracted because of increased nuclear charge.",
+      "For hydrogen-like species, orbital energy depends only on $n$; in multi-electron atoms it depends on both $n$ and $l$."
+     ]
+    },
+    {
+     "id": "check-hydrogen-schrodinger",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-hs-1",
+       "q": "The probability of finding an electron at a point is proportional to",
+       "options": [
+        "$|\\psi|^2$",
+        "$\\psi$",
+        "$E\\psi$",
+        "$\\hat{H}$"
+       ],
+       "answer": 0,
+       "why": "$\\psi$ has no physical meaning. Its square, $|\\psi|^2$, is the probability density."
+      },
+      {
+       "id": "q-hs-2",
+       "q": "For a hydrogen atom, the solution of the Schrödinger equation gives",
+       "options": [
+        "A fixed electron path",
+        "Only electron velocity",
+        "Only the nuclear charge",
+        "Possible energy levels and corresponding wave functions"
+       ],
+       "answer": 3,
+       "why": "The allowed energy states and their wave functions arise naturally from the solution."
+      }
+     ],
+     "explain": {
+      "prompt": "State the quantum-mechanical meaning of an atomic orbital.",
+      "key_points": [
+       "An orbital is a one-electron wave function $\\psi$",
+       "$\\psi$ depends on electron coordinates",
+       "$\\psi$ itself has no physical meaning",
+       "$|\\psi|^2$ gives probability density"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "orbitals-and-quantum-numbers",
+   "id": "47d9036c-d102-4fc9-b68a-6b4532b21b77",
+   "name": "Orbitals and Quantum Numbers",
+   "blocks": [
+    {
+     "id": "quantum-numbers-overview",
+     "type": "para",
+     "level": "core",
+     "text": "Orbitals differ in size, shape and orientation. A smaller orbital means a greater chance of finding the electron near the nucleus. Every orbital is precisely designated by three quantum numbers, $n$, $l$ and $m_l$; the fourth quantum number, $m_s$, specifies electron spin."
+    },
+    {
+     "id": "principal-quantum-number",
+     "type": "definition",
+     "level": "core",
+     "term": "Principal quantum number, $n$",
+     "text": "The principal quantum number is a positive integer, $n=1,2,3,\\ldots$, which determines the size and to a large extent the energy of the orbital.",
+     "quick": "$n$ gives shell, orbital size and largely orbital energy.",
+     "concepts": [
+      "orbitals-and-quantum-numbers-principal"
+     ]
+    },
+    {
+     "id": "principal-shells",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Shells from $n$",
+     "items": [
+      "All orbitals with one value of $n$ form a shell.",
+      "A shell contains $n^2$ orbitals.",
+      "Shell notation: $n=1,2,3,4$ corresponds to K, L, M, N.",
+      "Orbital size increases with $n$, so the electron is farther from the nucleus and orbital energy increases.",
+      "For hydrogen and hydrogen-like species, both size and energy depend only on $n$."
+     ]
+    },
+    {
+     "id": "azimuthal-quantum-number",
+     "type": "definition",
+     "level": "core",
+     "term": "Azimuthal quantum number, $l$",
+     "text": "Azimuthal quantum number, also called orbital angular momentum or subsidiary quantum number, defines the three-dimensional shape of the orbital.",
+     "quick": "$l$ defines subshell and orbital shape.",
+     "concepts": [
+      "orbitals-and-quantum-numbers-azimuthal"
+     ]
+    },
+    {
+     "id": "subshells-or-sublevels",
+     "type": "definition",
+     "level": "core",
+     "term": "Sub-shells or sub-levels",
+     "text": "The orbitals of a shell having the same value of azimuthal quantum number are called sub-shells or sub-levels.",
+     "quick": "Sub-shells or sub-levels are orbitals in one shell with the same $l$ value.",
+     "concepts": [
+      "orbitals-and-quantum-numbers-subshells"
+     ]
+    },
+    {
+     "id": "subshells-table",
+     "type": "table",
+     "level": "core",
+     "title": "Subshells and allowed values",
+     "columns": [
+      "$l$",
+      "Subshell",
+      "Number of orbitals"
+     ],
+     "rows": [
+      [
+       "0",
+       "$s$",
+       "1"
+      ],
+      [
+       "1",
+       "$p$",
+       "3"
+      ],
+      [
+       "2",
+       "$d$",
+       "5"
+      ],
+      [
+       "3",
+       "$f$",
+       "7"
+      ],
+      [
+       "4",
+       "$g$",
+       "9"
+      ],
+      [
+       "5",
+       "$h$",
+       "11"
+      ]
+     ],
+     "caption": "For a given $n$, $l=0$ to $n-1$; the number of subshells equals $n$."
+    },
+    {
+     "id": "subshell-examples",
+     "type": "list",
+     "level": "core",
+     "style": "check",
+     "title": "Subshell notation",
+     "items": [
+      "$n=1$: $l=0$, so $1s$.",
+      "$n=2$: $l=0,1$, so $2s,2p$.",
+      "$n=3$: $l=0,1,2$, so $3s,3p,3d$.",
+      "$n=4$: $4s,4p,4d,4f$."
+     ]
+    },
+    {
+     "id": "magnetic-and-spin",
+     "type": "para",
+     "level": "core",
+     "text": "The **magnetic orbital quantum number $m_l$** gives the spatial orientation of an orbital with respect to coordinate axes. For a subshell of quantum number $l$, $m_l=-l$ to $+l$, giving $2l+1$ orbitals. The **electron spin quantum number $m_s$** has values $+\\frac{1}{2}$ and $-\\frac{1}{2}$, represented by $\\uparrow$ and $\\downarrow$; electrons with these different values have opposite spins.",
+     "concepts": [
+      "orbitals-and-quantum-numbers-magnetic-spin"
+     ]
+    },
+    {
+     "id": "spin-quantum-number-origin",
+     "type": "para",
+     "level": "core",
+     "text": "The first three quantum numbers are not enough to explain the line spectra observed in multi-electron atoms: some spectral lines occur in doublets, two closely spaced lines, triplets, three closely spaced lines, and so on. In 1925, George Uhlenbeck and Samuel Goudsmit proposed the fourth quantum number, known as the **electron spin quantum number ($m_s$)**. An electron spins around its own axis, much in a similar way as Earth spins around its own axis while revolving around the Sun."
+    },
+    {
+     "id": "quantum-number-summary",
+     "type": "table",
+     "level": "core",
+     "title": "Information carried by quantum numbers",
+     "columns": [
+      "Quantum number",
+      "Information"
+     ],
+     "rows": [
+      [
+       "$n$",
+       "Shell; size; largely energy; $n$ subshells and $n^2$ orbitals"
+      ],
+      [
+       "$l$",
+       "Subshell and shape; partly energy in multi-electron atoms"
+      ],
+      [
+       "$m_l$",
+       "Orientation; $2l+1$ values and orbitals"
+      ],
+      [
+       "$m_s$",
+       "Orientation of electron spin; $+\\frac{1}{2}$ or $-\\frac{1}{2}$"
+      ]
+     ]
+    },
+    {
+     "id": "orbit-vs-orbital-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "An orbit is Bohr's circular path and has no experimentally demonstrable meaning because exact position and velocity cannot both be known. An orbital is a quantum-mechanical wave function $\\psi$, characterized by $n$, $l$ and $m_l$.",
+     "quick": "Orbit = Bohr path; orbital = wave function $\\psi$."
+    },
+    {
+     "id": "check-orbitals-quantum",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-oq-1",
+       "q": "How many orbitals are associated with $n=3$?",
+       "options": [
+        "3",
+        "5",
+        "9",
+        "18"
+       ],
+       "answer": 2,
+       "why": "The number of orbitals in shell $n$ is $n^2=3^2=9$."
+      },
+      {
+       "id": "q-oq-2",
+       "q": "The orbital described by $n=5$ and $l=3$ is",
+       "options": [
+        "$5p$",
+        "$5f$",
+        "$5d$",
+        "$3f$"
+       ],
+       "answer": 1,
+       "why": "$l=3$ denotes the $f$ subshell, and $n=5$ gives $5f$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how the four quantum numbers describe an electron in an atom.",
+      "key_points": [
+       "$n$ gives shell, size and much of energy",
+       "$l$ gives subshell and shape",
+       "$m_l$ gives orientation and number of orbitals",
+       "$m_s$ gives spin orientation"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "shapes-of-atomic-orbitals",
+   "id": "b6e3f421-a39c-4ec8-b3ab-d88e0dbf88c5",
+   "name": "Shapes of Atomic Orbitals",
+   "blocks": [
+    {
+     "id": "shape-probability",
+     "type": "para",
+     "level": "core",
+     "text": "The orbital wave function $\\psi$ has no physical meaning, but its variation with distance $r$ differs for different orbitals. Max Born stated that probability density $|\\psi|^2$ is the probability per unit volume. The product of $|\\psi|^2$ and a small volume, called a volume element, yields the probability of finding the electron in that volume; a small element is specified because $|\\psi|^2$ varies from one region of space to another but can be assumed constant within a small volume element. The total probability of finding the electron in a given volume is the sum of all products of $|\\psi|^2$ and the corresponding volume elements. The {{chem11-02-fig-2-12.2s-psi|$2s$ wave function $\\psi(r)$}} can be positive or negative, whereas its {{chem11-02-fig-2-12.2s-psi2|probability density $\\psi^2(r)$}} is never negative; where $\\psi$ becomes zero, probability density is also zero. The {{chem11-02-fig-2-12.2s-radial|radial probability distribution $4\\pi r^2\\psi^2$}} gives the likelihood of finding the electron at each distance from the nucleus. For $1s$, probability density is maximum at the nucleus and decreases sharply with distance. For $2s$, it decreases to zero, rises to a small maximum, then decreases towards zero again."
+    },
+    {
+     "id": "radial-wave-plot",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-fig-2-12",
+     "tool": "radial_plot",
+     "params": {
+      "n": 2,
+      "l": 0,
+      "why": true,
+      "quantities": [
+       "psi",
+       "psi2",
+       "radial"
+      ]
+     },
+     "caption": "The orbital wave function $\\psi(r)$ and probability density $\\psi^2(r)$ for $1s$ and $2s$ orbitals."
+    },
+    {
+     "id": "nodes-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Node",
+     "text": "The region where the probability density function reduces to zero is called a nodal surface or simply a node.",
+     "quick": "Node: a region where probability density is zero.",
+     "concepts": [
+      "shapes-of-atomic-orbitals-nodes"
+     ]
+    },
+    {
+     "id": "s-orbitals-nodes",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "$s$ orbitals and radial nodes",
+     "items": [
+      "An $ns$ orbital has $(n-1)$ nodes.",
+      "Thus $1s$ has no node, $2s$ has one node and $3s$ has two nodes.",
+      "The density of {{chem11-02-fig-2-13.dots|dots}} represents electron probability density in a region.",
+      "All $s$ orbitals are spherically symmetric: at a fixed distance, probability is equal in every direction.",
+      "Size increases as $4s>3s>2s>1s$."
+     ]
+    },
+    {
+     "id": "boundary-surface-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Boundary surface diagram",
+     "text": "A boundary surface diagram is a constant-probability-density surface enclosing a region in which the probability of finding the electron is very high, about 90%.",
+     "quick": "Boundary surface encloses about 90% electron probability.",
+     "concepts": [
+      "shapes-of-atomic-orbitals-boundary"
+     ]
+    },
+    {
+     "id": "s-boundary-figure",
+     "type": "para",
+     "level": "core",
+     "text": "A boundary surface cannot enclose 100% probability because $|\\psi|^2$ has a non-zero value, however small, at every finite distance from the nucleus. The boundary surface for an $s$ orbital is a sphere centred on the nucleus. The {{chem11-02-fig-2-13.dots|probability-density dots}} and the boundary surface represent the same probability distribution."
+    },
+    {
+     "id": "sphere-in-two-dimensions",
+     "type": "para",
+     "level": "core",
+     "text": "A boundary surface for an $s$ orbital is a sphere because probability density is the same in every direction at a fixed distance from the nucleus. In two dimensions, this sphere looks like a circle. If probability density $|\\psi|^2$ is constant on a given surface, $|\\psi|$ is also constant over the surface."
+    },
+    {
+     "id": "s-boundary-figure-drawing",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-fig-2-13",
+     "tool": "orbital_lab",
+     "params": {
+      "mode": "boundary",
+      "n": 2,
+      "enclose": 90
+     },
+     "caption": "Probability-density plots and boundary surfaces for $1s$ and $2s$ orbitals."
+    },
+    {
+     "id": "p-orbitals",
+     "type": "para",
+     "level": "core",
+     "text": "Each $p$ orbital has {{chem11-02-fig-2-14.lobes|two lobes}} on opposite sides of a {{chem11-02-fig-2-14.nodal-plane|plane through the nucleus}}. Probability density is zero on this nodal plane. The three $2p$ orbitals have identical size, shape and energy, but their axes are mutually perpendicular: {{chem11-02-fig-2-14.2px|$2p_x$}}, {{chem11-02-fig-2-14.2py|$2p_y$}} and {{chem11-02-fig-2-14.2pz|$2p_z$}}. There is no simple relation between the values $m_l=-1,0,+1$ and the $x$, $y$, $z$ directions."
+    },
+    {
+     "id": "p-orbitals-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-fig-2-14",
+     "tool": "orbital_lab",
+     "params": {
+      "mode": "p",
+      "orbital": "pz",
+      "theta": 30,
+      "turn": -35,
+      "tilt": 18
+     },
+     "caption": "Boundary surface diagrams of the three $2p$ orbitals."
+    },
+    {
+     "id": "p-d-nodes",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "$p$ and $d$ orbitals",
+     "items": [
+      "$p$ orbitals increase in size and energy as $4p>3p>2p$. Their radial nodes are $n-2$: $3p$ has one and $4p$ has two.",
+      "For $l=2$, the minimum $n$ is 3. The five $3d$ orbitals are {{chem11-02-fig-2-15.dxy|$d_{xy}$}}, {{chem11-02-fig-2-15.dyz|$d_{yz}$}}, {{chem11-02-fig-2-15.dxz|$d_{xz}$}}, {{chem11-02-fig-2-15.dx2-y2|$d_{x^2-y^2}$}} and {{chem11-02-fig-2-15.dz2|$d_{z^2}$}}.",
+      "The first four $3d$ orbitals have similar shapes; {{chem11-02-fig-2-15.dz2|$d_{z^2}$}} has a different shape. All five $3d$ orbitals have equal energy.",
+      "An $np$ orbital has one angular node and an $nd$ orbital has two angular nodes. Total nodes $=(n-1)=l+(n-l-1)$."
+     ]
+    },
+    {
+     "id": "d-orbitals-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-fig-2-15",
+     "tool": "orbital_lab",
+     "params": {
+      "mode": "d",
+      "orbital": "dxy",
+      "turn": -35,
+      "tilt": 18
+     },
+     "caption": "Boundary surface diagrams of the five $3d$ orbitals."
+    },
+    {
+     "id": "check-shapes",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-sh-1",
+       "q": "The number of radial nodes in a $4p$ orbital is",
+       "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+       ],
+       "answer": 0,
+       "why": "Radial nodes for a $p$ orbital are $n-2=4-2=2$."
+      },
+      {
+       "id": "q-sh-2",
+       "q": "Which statement about a boundary surface is correct?",
+       "options": [
+        "It encloses exactly 100% probability",
+        "It is always a cube",
+        "It shows an electron path",
+        "It usually encloses about 90% probability"
+       ],
+       "answer": 3,
+       "why": "A 100% boundary cannot be drawn because probability density remains non-zero at every finite distance."
+      }
+     ],
+     "explain": {
+      "prompt": "Differentiate radial and angular nodes.",
+      "key_points": [
+       "A node is where probability density is zero",
+       "Radial nodes occur with changing distance from nucleus",
+       "Angular nodes are planes or surfaces through the nucleus",
+       "Angular nodes equal $l$; radial nodes equal $n-l-1$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "energies-of-orbitals",
+   "id": "792f8b50-3180-4965-b1a9-3d1bfa6693a9",
+   "name": "Energies of Orbitals",
+   "blocks": [
+    {
+     "id": "degenerate-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Degenerate orbitals",
+     "text": "Orbitals having the same energy are called degenerate orbitals.",
+     "quick": "Degenerate orbitals have equal energy.",
+     "concepts": [
+      "energies-of-orbitals-degenerate"
+     ]
+    },
+    {
+     "id": "hydrogen-energy",
+     "type": "para",
+     "level": "core",
+     "text": "In hydrogen, electron energy depends solely on $n$. Therefore {{chem11-02-fig-2-16.1s|$1s$}} $<$ {{chem11-02-fig-2-16.2s|$2s$}} $=$ {{chem11-02-fig-2-16.2p|$2p$}} $<$ {{chem11-02-fig-2-16.3s|$3s$}} $=$ {{chem11-02-fig-2-16.3p|$3p$}} $=$ {{chem11-02-fig-2-16.3d|$3d$}} $<$ {{chem11-02-fig-2-16.4s|$4s$}}. The $1s$ orbital is the most stable condition, called the **ground state**. An electron in $2s$, $2p$ or any higher orbital is in an **excited state**."
+    },
+    {
+     "id": "energy-levels-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-fig-2-16",
+     "tool": "energy_levels",
+     "params": {
+      "mode": "subshells",
+      "split": 0.5
+     },
+     "caption": "Energy levels of hydrogen and multi-electron atoms."
+    },
+    {
+     "id": "multi-electron-energy",
+     "type": "para",
+     "level": "core",
+     "text": "In a multi-electron atom, energy depends on both $n$ and $l$. Within the same shell, energy increases as $s<p<d<f$; thus {{chem11-02-fig-2-16.2s|$2s$}} is lower than {{chem11-02-fig-2-16.2p|$2p$}}, and {{chem11-02-fig-2-16.3s|$3s$}} is lower than {{chem11-02-fig-2-16.3p|$3p$}} and {{chem11-02-fig-2-16.3d|$3d$}}. Electron-electron repulsion and shielding split the subshell energies; consequently, staggering can occur, such as {{chem11-02-fig-2-16.4s|$4s$}} $<$ {{chem11-02-fig-2-16.3d|$3d$}}, $6s<5d$ and $4f<6p$."
+    },
+    {
+     "id": "shielding-effective-charge",
+     "type": "para",
+     "level": "core",
+     "text": "Inner-shell electrons partially screen the positive nuclear charge from outer electrons. This is **shielding**, and the net positive charge experienced by an outer electron is the **effective nuclear charge**, $Z_{\\mathrm{eff}}e$. An $s$ electron spends more time near the nucleus than a $p$ electron, which spends more time near it than a $d$ electron. Hence, within one shell, $Z_{\\mathrm{eff}}$ decreases as $l$ increases and $s$ electrons are most tightly bound."
+    },
+    {
+     "id": "n-plus-l-rule",
+     "type": "definition",
+     "level": "core",
+     "term": "$(n+l)$ rule",
+     "text": "The lower the value of $(n+l)$ for an orbital, the lower is its energy. If two orbitals have the same value of $(n+l)$, the orbital with lower value of $n$ has lower energy.",
+     "quick": "Lower $n+l$ first; if tied, lower $n$ first.",
+     "concepts": [
+      "energies-of-orbitals-n-plus-l"
+     ]
+    },
+    {
+     "id": "n-plus-l-examples",
+     "type": "table",
+     "level": "core",
+     "title": "Applying the $(n+l)$ rule",
+     "columns": [
+      "Orbitals compared",
+      "Reason",
+      "Lower energy"
+     ],
+     "rows": [
+      [
+       "$2p$ and $3s$",
+       "Both have $n+l=3$; $2p$ has lower $n$",
+       "$2p$"
+      ],
+      [
+       "$3p$ and $4s$",
+       "Both have $n+l=4$; $3p$ has lower $n$",
+       "$3p$"
+      ],
+      [
+       "$3d$ and $4p$",
+       "Both have $n+l=5$; $3d$ has lower $n$",
+       "$3d$"
+      ],
+      [
+       "$4s$ and $3d$",
+       "$4s$: 4; $3d$: 5",
+       "$4s$"
+      ]
+     ]
+    },
+    {
+     "id": "z-effect",
+     "type": "para",
+     "level": "core",
+     "text": "Despite shielding, attraction between the outer electron and nucleus increases as nuclear charge increases. Orbital energy therefore becomes more negative with increasing atomic number. For the same subshell, $E_{2s}(\\mathrm{H})>E_{2s}(\\mathrm{Li})>E_{2s}(\\mathrm{Na})>E_{2s}(\\mathrm{K})$."
+    },
+    {
+     "id": "check-energies",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-en-1",
+       "q": "In a hydrogen atom, which pair is degenerate?",
+       "options": [
+        "$1s$ and $2s$",
+        "$2s$ and $2p$",
+        "$2p$ and $3s$",
+        "$3p$ and $4s$"
+       ],
+       "answer": 1,
+       "why": "For hydrogen, energy depends only on $n$; both $2s$ and $2p$ have $n=2$."
+      },
+      {
+       "id": "q-en-2",
+       "q": "Which orbital has lower energy according to the $(n+l)$ rule?",
+       "options": [
+        "$3d$",
+        "$4s$",
+        "Both always have equal energy",
+        "It cannot be predicted"
+       ],
+       "answer": 1,
+       "why": "For $4s$, $n+l=4$; for $3d$, $n+l=5$."
+      }
+     ],
+     "explain": {
+      "prompt": "Why are subshell energies different in multi-electron atoms but equal within a shell in hydrogen?",
+      "key_points": [
+       "Hydrogen has only electron-nucleus attraction",
+       "Hydrogen energy depends only on $n$",
+       "Multi-electron atoms also have electron-electron repulsions",
+       "Shielding and penetration differ for $s$, $p$, $d$, $f$ orbitals"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "filling-of-orbitals-in-atom",
+   "id": "94c25f46-8809-43c2-8495-2c81d8db02c9",
+   "name": "Filling of Orbitals in Atom",
+   "blocks": [
+    {
+     "id": "filling-overview",
+     "type": "para",
+     "level": "core",
+     "text": "Electrons fill atomic orbitals according to relative orbital energies, the *aufbau* principle, Pauli exclusion principle and Hund's rule of maximum multiplicity. These rules together give the ground-state electronic structure of an atom.",
+     "concepts": [
+      "filling-of-orbitals-in-atom-filling-rules"
+     ]
+    },
+    {
+     "id": "filling-rules-list",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "title": "Use these rules in this order",
+     "items": [
+      "Arrange available subshells in increasing energy order: {{chem11-02-p35-1.1s|$1s$}}, {{chem11-02-p35-1.2s|$2s$}}, {{chem11-02-p35-1.2p|$2p$}}, {{chem11-02-p35-1.3s|$3s$}}, {{chem11-02-p35-1.3p|$3p$}}, {{chem11-02-p35-1.4s|$4s$}}, then {{chem11-02-p35-1.3d|$3d$}}.",
+      "Fill the lower-energy orbital before a higher-energy orbital.",
+      "Place no more than two electrons in one orbital, with opposite spins.",
+      "For degenerate orbitals, place one electron in each orbital before pairing."
+     ]
+    },
+    {
+     "id": "orbital-boxes-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-p35-1",
+     "tool": "orbital_boxes",
+     "params": {
+      "electrons": 21
+     },
+     "caption": "Orbital boxes for $s$, $p$ and $d$ subshells."
+    },
+    {
+     "id": "subshell-capacity",
+     "type": "table",
+     "level": "core",
+     "title": "Orbitals and capacities",
+     "columns": [
+      "Subshell",
+      "Number of orbitals",
+      "Maximum electrons"
+     ],
+     "rows": [
+      [
+       "$s$",
+       "1",
+       "2"
+      ],
+      [
+       "$p$",
+       "3",
+       "6"
+      ],
+      [
+       "$d$",
+       "5",
+       "10"
+      ],
+      [
+       "$f$",
+       "7",
+       "14"
+      ]
+     ],
+     "caption": "Each orbital holds a maximum of two electrons."
+    },
+    {
+     "id": "check-filling-overview",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-fo-1",
+       "q": "Which set of rules governs filling of orbitals?",
+       "options": [
+        "Bohr rule only",
+        "Uncertainty principle only",
+        "Aufbau, Pauli and Hund rules",
+        "Octet rule only"
+       ],
+       "answer": 2,
+       "why": "Orbital filling uses relative energy along with aufbau, Pauli exclusion and Hund's rule."
+      },
+      {
+       "id": "q-fo-2",
+       "q": "The maximum number of electrons in a $d$ subshell is",
+       "options": [
+        "2",
+        "10",
+        "6",
+        "5"
+       ],
+       "answer": 1,
+       "why": "A $d$ subshell has five orbitals, each holding two electrons."
+      }
+     ],
+     "explain": {
+      "prompt": "State the sequence of decisions used to fill electrons into orbitals.",
+      "key_points": [
+       "Choose lowest available orbital energy",
+       "Apply maximum two electrons per orbital",
+       "Paired electrons must have opposite spins",
+       "Apply Hund's rule within equal-energy orbitals"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "aufbau-principle",
+   "id": "19305e7d-ae13-479d-8e27-2b1e7fe2b46c",
+   "name": "Aufbau Principle",
+   "blocks": [
+    {
+     "id": "aufbau-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Aufbau principle",
+     "text": "In the ground state of the atoms, the orbitals are filled in order of their increasing energies.",
+     "quick": "Ground state: electrons fill increasing orbital energy.",
+     "concepts": [
+      "aufbau-principle-ground-state"
+     ]
+    },
+    {
+     "id": "aufbau-explanation",
+     "type": "para",
+     "level": "core",
+     "text": "The German word *aufbau* means building up. Electrons occupy the lowest-energy orbital available and enter higher-energy orbitals only after lower-energy orbitals are filled. Orbital energy depends on effective nuclear charge, so no one energy order is universally exact for every atom; the usual order is a useful guide and exceptions may occur."
+    },
+    {
+     "id": "filling-order-list",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "title": "Useful order of filling",
+     "items": [
+      "Follow {{chem11-02-fig-2-17.diagonal-1|the first diagonal}}: {{chem11-02-fig-2-17.1s|$1s$}}, {{chem11-02-fig-2-17.2s|$2s$}}, {{chem11-02-fig-2-17.2p|$2p$}}, {{chem11-02-fig-2-17.3s|$3s$}}, {{chem11-02-fig-2-17.3p|$3p$}}, {{chem11-02-fig-2-17.4s|$4s$}}, {{chem11-02-fig-2-17.3d|$3d$}}, {{chem11-02-fig-2-17.4p|$4p$}}, $5s$.",
+      "{{chem11-02-fig-2-17.diagonal-2|The next diagonal}} gives $4d$, $5p$, $6s$, $4f$, $5d$, $6p$, $7s$.",
+      "{{chem11-02-fig-2-17.diagonal-3|The following diagonal}} continues with $5f$, $6d$, $7p$ as required.",
+      "{{chem11-02-fig-2-17.diagonal-4|Each successive diagonal}} follows the same rule: lower $(n+l)$ fills first, and lower $n$ fills first when $(n+l)$ is equal."
+     ]
+    },
+    {
+     "id": "filling-order-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-fig-2-17",
+     "tool": "filling_order",
+     "params": {
+      "step": 6
+     },
+     "caption": "Order of filling of orbitals."
+    },
+    {
+     "id": "aufbau-example",
+     "type": "para",
+     "level": "core",
+     "text": "In many cases, the orbitals are similar in energy and small changes in atomic structure may bring about a change in the order of filling. For potassium, the nineteenth electron chooses between $3d$ and $4s$. Since $4s$ is lower in energy, it enters $4s$."
+    },
+    {
+     "id": "check-aufbau",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-au-1",
+       "q": "Which subshell fills before $3d$ in the usual order?",
+       "options": [
+        "$4s$",
+        "$3p$ only",
+        "$4p$",
+        "$5s$"
+       ],
+       "answer": 0,
+       "why": "The usual sequence is $\\ldots 3p,4s,3d,4p \\ldots$."
+      },
+      {
+       "id": "q-au-2",
+       "q": "The nineteenth electron of potassium enters",
+       "options": [
+        "$3d$",
+        "$3p$",
+        "$4p$",
+        "$4s$"
+       ],
+       "answer": 3,
+       "why": "After the argon core, $4s$ is lower in energy than $3d$."
+      }
+     ],
+     "explain": {
+      "prompt": "State the aufbau principle and one limitation of the usual filling order.",
+      "key_points": [
+       "Aufbau means building up",
+       "Ground-state orbitals fill in increasing energy",
+       "Electrons use the lowest available orbital first",
+       "Similar orbital energies can give exceptions"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "pauli-exclusion-principle",
+   "id": "f148368a-e999-46c8-a013-6992a6c8eed6",
+   "name": "Pauli Exclusion Principle",
+   "blocks": [
+    {
+     "id": "pauli-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Pauli exclusion principle",
+     "text": "No two electrons in an atom can have the same set of four quantum numbers.",
+     "quick": "No two electrons in one atom have identical four quantum numbers.",
+     "concepts": [
+      "pauli-exclusion-principle-capacity"
+     ]
+    },
+    {
+     "id": "pauli-orbital",
+     "type": "para",
+     "level": "core",
+     "text": "The principle can also be stated as: only two electrons may exist in the same orbital and these electrons must have opposite spin. Hydrogen has one electron in {{chem11-02-p35-2.1s|$1s$}}; helium has two opposite-spin electrons in $1s$. The higher {{chem11-02-p35-2.2s|$2s$}} and {{chem11-02-p35-2.2p|$2p$}} orbitals remain unoccupied for hydrogen and helium. Two electrons in one orbital have the same $n$, $l$ and $m_l$, but their $m_s$ values are opposite, $+\\frac{1}{2}$ and $-\\frac{1}{2}$."
+    },
+    {
+     "id": "h-he-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-p35-2",
+     "tool": "orbital_boxes",
+     "params": {
+      "electrons": 2
+     },
+     "caption": "Orbital diagrams of hydrogen and helium."
+    },
+    {
+     "id": "pauli-capacity",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Capacities from Pauli exclusion",
+     "items": [
+      "One $s$ orbital holds 2 electrons, so an $s$ subshell holds 2.",
+      "Three $p$ orbitals hold 6 electrons.",
+      "Five $d$ orbitals hold 10 electrons.",
+      "The maximum number of electrons in shell $n$ is $2n^2$."
+     ]
+    },
+    {
+     "id": "check-pauli",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-pa-1",
+       "q": "Two electrons in the same orbital must differ in",
+       "options": [
+        "$n$",
+        "$l$",
+        "$m_s$",
+        "$m_l$"
+       ],
+       "answer": 2,
+       "why": "They share $n$, $l$ and $m_l$, but must have opposite spin quantum numbers."
+      },
+      {
+       "id": "q-pa-2",
+       "q": "The maximum number of electrons in the shell $n=3$ is",
+       "options": [
+        "6",
+        "18",
+        "8",
+        "32"
+       ],
+       "answer": 1,
+       "why": "Maximum shell capacity is $2n^2=2\\times 3^2=18$."
+      }
+     ],
+     "explain": {
+      "prompt": "Use Pauli exclusion principle to explain why an orbital holds only two electrons.",
+      "key_points": [
+       "No two electrons have the same four quantum numbers",
+       "Electrons in one orbital have same $n$, $l$, $m_l$",
+       "They must differ in $m_s$",
+       "Only opposite spins, $\\uparrow\\downarrow$, are possible"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "hund-s-rule-of-maximum-multiplicity",
+   "id": "764bfa3b-8742-4094-b114-edbbe96c64d9",
+   "name": "Hund's Rule Of Maximum Multiplicity",
+   "blocks": [
+    {
+     "id": "hund-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Hund's rule of maximum multiplicity",
+     "text": "Pairing of electrons in the orbitals belonging to the same subshell does not take place until each orbital belonging to that subshell has got one electron each, that is, it is singly occupied.",
+     "quick": "Fill degenerate orbitals singly before pairing.",
+     "concepts": [
+      "hund-s-rule-of-maximum-multiplicity-singly"
+     ]
+    },
+    {
+     "id": "hund-explanation",
+     "type": "para",
+     "level": "core",
+     "text": "Hund's rule applies to degenerate orbitals of the same subshell, such as $p$, $d$ and $f$. In nitrogen, {{chem11-02-p35-3.1s|$1s$}} and {{chem11-02-p35-3.2s|$2s$}} are filled before the three {{chem11-02-p35-3.2p|$2p$}} orbitals receive one electron each. The singly occupied orbitals have parallel spins as far as possible. Pairing begins with the fourth electron in $p$, the sixth electron in $d$ and the eighth electron in $f$."
+    },
+    {
+     "id": "nitrogen-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-p35-3",
+     "tool": "orbital_boxes",
+     "params": {
+      "target": "N",
+      "place": {
+       "1s": [
+        "ud"
+       ],
+       "2s": [
+        "ud"
+       ],
+       "2p": [
+        "",
+        "",
+        ""
+       ]
+      }
+     },
+     "caption": "Orbital diagrams from lithium to neon, showing the singly occupied $2p$ orbitals of nitrogen."
+    },
+    {
+     "id": "hund-patterns",
+     "type": "table",
+     "level": "core",
+     "title": "First filling of degenerate subshells",
+     "columns": [
+      "Subshell",
+      "Number of orbitals",
+      "Electrons before pairing begins"
+     ],
+     "rows": [
+      [
+       "$p$",
+       "3",
+       "4th electron"
+      ],
+      [
+       "$d$",
+       "5",
+       "6th electron"
+      ],
+      [
+       "$f$",
+       "7",
+       "8th electron"
+      ]
+     ],
+     "caption": "Every orbital is singly occupied before any electron pairs."
+    },
+    {
+     "id": "check-hund",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-hu-1",
+       "q": "How are the three $2p$ electrons arranged in nitrogen?",
+       "options": [
+        "One electron in each $p$ orbital with parallel spins",
+        "Two paired and one unpaired",
+        "All paired in one orbital",
+        "One electron in $2s$ and two in $2p$"
+       ],
+       "answer": 0,
+       "why": "Hund's rule gives single occupation of all three degenerate $2p$ orbitals before pairing."
+      },
+      {
+       "id": "q-hu-2",
+       "q": "Pairing starts with which electron in a $d$ subshell?",
+       "options": [
+        "2nd",
+        "4th",
+        "5th",
+        "6th"
+       ],
+       "answer": 3,
+       "why": "Five $d$ orbitals are singly occupied by the first five electrons; the sixth begins pairing."
+      }
+     ],
+     "explain": {
+      "prompt": "State Hund's rule and apply it to a $p^3$ configuration.",
+      "key_points": [
+       "Rule applies to degenerate orbitals",
+       "Pairing does not begin until each orbital is singly occupied",
+       "A $p$ subshell has three orbitals",
+       "$p^3$ has one parallel-spin electron in each orbital"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "electronic-configuration-of-atoms",
+   "id": "81c7e2c9-631d-4bfa-a78b-3db4c8e71887",
+   "name": "Electronic Configuration of Atoms",
+   "blocks": [
+    {
+     "id": "electronic-configuration-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Electronic configuration",
+     "text": "The distribution of electrons into orbitals of an atom is called its electronic configuration.",
+     "quick": "Electronic configuration = distribution of electrons into orbitals.",
+     "concepts": [
+      "electronic-configuration-of-atoms-notation"
+     ]
+    },
+    {
+     "id": "configuration-notation",
+     "type": "para",
+     "level": "core",
+     "text": "Electronic configuration is written as $s^a p^b d^c\\ldots$, where the superscript gives the number of electrons in a subshell. It can also be shown by an orbital diagram: each orbital is a box and electrons are arrows, $\\uparrow$ or $\\downarrow$. Orbital diagrams show all four quantum numbers."
+    },
+    {
+     "id": "first-elements",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Configurations from hydrogen to neon",
+     "items": [
+      "H: $1s^1$; He: $1s^2$.",
+      "Li: $1s^2 2s^1$; Be: $1s^2 2s^2$.",
+      "B: $1s^2 2s^2 2p^1$; C: $1s^2 2s^2 2p^2$; N: $1s^2 2s^2 2p^3$.",
+      "O: $1s^2 2s^2 2p^4$; F: $1s^2 2s^2 2p^5$; Ne: $1s^2 2s^2 2p^6$."
+     ]
+    },
+    {
+     "id": "spectroscopic-configurations",
+     "type": "para",
+     "level": "core",
+     "text": "Spectroscopic methods determine the actual electronic configurations of the elements. The order of filling predicts them correctly for most atoms; the exceptions, such as chromium and copper, are explained at the end of this section."
+    },
+    {
+     "id": "core-valence-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Core electrons and valence electrons",
+     "text": "Electrons in completely filled shells are core electrons, and electrons added to the shell with the highest principal quantum number are valence electrons.",
+     "quick": "Filled inner-shell electrons are core; highest-$n$ electrons are valence.",
+     "concepts": [
+      "electronic-configuration-of-atoms-core-valence"
+     ]
+    },
+    {
+     "id": "configuration-patterns",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Patterns beyond neon",
+     "items": [
+      "Na to Ar fill $3s$ and $3p$: Na is $[\\mathrm{Ne}]3s^1$ and Ar is $[\\mathrm{Ne}]3s^2 3p^6$.",
+      "K and Ca fill $4s$ before $3d$: K is $[\\mathrm{Ar}]4s^1$ and Ca is $[\\mathrm{Ar}]4s^2$.",
+      "Sc to Zn progressively occupy $3d$, before $4p$ begins filling at Ga and is complete at Kr.",
+      "Rb to Xe follow the analogous sequence $5s$, $4d$, $5p$. Then $6s$ fills: caesium (Cs) has one and barium (Ba) two electrons in it. After this come $4f$ and $5d$, then $6p$, $7s$, $5f$ and $6d$.",
+      "Elements after uranium are short-lived and are produced artificially."
+     ]
+    },
+    {
+     "id": "configuration-utility",
+     "type": "para",
+     "level": "core",
+     "text": "Electronic distribution is central to understanding chemical behaviour. It explains why atoms combine, why some elements are metals and others non-metals, and why helium and argon are unreactive whereas halogens are reactive. Such explanations are not provided by Dalton's atomic model."
+    },
+    {
+     "id": "check-electronic-config",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-ec-1",
+       "q": "The electronic configuration of calcium is",
+       "options": [
+        "$[\\mathrm{Ar}]3d^2$",
+        "$[\\mathrm{Ne}]3s^2 3p^4$",
+        "$[\\mathrm{Ar}]4s^2$",
+        "$[\\mathrm{Ar}]3d^1 4s^1$"
+       ],
+       "answer": 2,
+       "why": "After argon, the lower-energy $4s$ orbital fills before $3d$."
+      },
+      {
+       "id": "q-ec-2",
+       "q": "In sodium, $[\\mathrm{Ne}]3s^1$, the electrons represented by $[\\mathrm{Ne}]$ are",
+       "options": [
+        "Valence electrons",
+        "Core electrons",
+        "Unpaired electrons only",
+        "$3s$ electrons"
+       ],
+       "answer": 1,
+       "why": "The filled inner shells represented by neon are core electrons."
+      }
+     ],
+     "explain": {
+      "prompt": "Write the two methods used to represent electronic configuration.",
+      "key_points": [
+       "Subshell notation uses superscripts",
+       "Principal quantum number precedes subshell letter",
+       "Orbital diagrams use boxes for orbitals",
+       "Arrows show electrons and their spins"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "stability-of-completely-filled-and-half-",
+   "id": "e9e8f142-b3dc-4c48-8df0-57161b3c9597",
+   "name": "Stability of Completely Filled and Half Filled Subshells",
+   "blocks": [
+    {
+     "id": "cr-cu-configurations",
+     "type": "para",
+     "level": "core",
+     "text": "The ground state has the lowest total electronic energy. When $4s$ and $3d$ differ only slightly in energy, an electron may shift from $4s$ to $3d$ if this makes the higher subshell half-filled or fully filled. Therefore chromium is $3d^5 4s^1$, not $3d^4 4s^2$, and copper is $3d^{10}4s^1$, not $3d^9 4s^2$.",
+     "concepts": [
+      "stability-of-completely-filled-and-half-filled-subshells-exceptions"
+     ]
+    },
+    {
+     "id": "stable-configurations",
+     "type": "list",
+     "level": "core",
+     "style": "check",
+     "title": "Extra-stable subshell patterns",
+     "items": [
+      "Half-filled: $p^3$, $d^5$, $f^7$.",
+      "Completely filled: $p^6$, $d^{10}$, $f^{14}$.",
+      "These arrangements have lower energy than nearby alternatives."
+     ]
+    },
+    {
+     "id": "symmetry-stability",
+     "type": "para",
+     "level": "core",
+     "text": "Completely filled and half-filled subshells have symmetrical distribution of electrons, and symmetry leads to stability. Electrons in the same subshell have equal energy but different spatial distributions. Their mutual shielding is relatively small, so they are more strongly attracted by the nucleus."
+    },
+    {
+     "id": "exchange-energy-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Exchange energy",
+     "text": "The energy released when electrons with the same spin in degenerate orbitals exchange their positions is called exchange energy.",
+     "quick": "Exchange energy is released when parallel-spin electrons exchange positions.",
+     "concepts": [
+      "stability-of-completely-filled-and-half-filled-subshells-exchange"
+     ]
+    },
+    {
+     "id": "exchange-energy-explanation",
+     "type": "para",
+     "level": "core",
+     "text": "Exchange energy is present when two or more same-spin electrons occupy degenerate orbitals. In a {{chem11-02-fig-2-18.row1|row of orbital boxes}}, the {{chem11-02-fig-2-18.3d|$3d$ subshell}} with a $d^5$ configuration has five parallel-spin electrons. The {{chem11-02-fig-2-18.chart|exchange chart}} shows that the number of possible exchanges is maximum for half-filled and completely filled subshells, so their exchange energy and stability are maximum. It supports Hund's rule: electrons enter equal-energy orbitals with parallel spins as far as possible."
+    },
+    {
+     "id": "exchange-figure",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem11-02-fig-2-18",
+     "tool": "orbital_boxes",
+     "params": {
+      "rows": [
+       {
+        "subshell": "3d",
+        "electrons": 5
+       }
+      ],
+      "chart": true
+     },
+     "caption": "Possible exchanges for a $d^5$ configuration."
+    },
+    {
+     "id": "stability-causes",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Reasons for extra stability",
+     "items": [
+      "Symmetrical distribution of electrons.",
+      "Relatively small shielding among electrons in the same subshell.",
+      "Smaller coulombic repulsion energy.",
+      "Larger exchange energy."
+     ]
+    },
+    {
+     "id": "check-stability",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-st-1",
+       "q": "Which is the correct valence configuration of chromium?",
+       "options": [
+        "$3d^5 4s^1$",
+        "$3d^4 4s^2$",
+        "$3d^6 4s^0$",
+        "$3d^3 4s^3$"
+       ],
+       "answer": 0,
+       "why": "A half-filled $3d^5$ subshell has extra stability."
+      },
+      {
+       "id": "q-st-2",
+       "q": "Exchange energy is greatest when a subshell is",
+       "options": [
+        "Empty only",
+        "Partly paired only",
+        "Containing one electron only",
+        "Half-filled or completely filled"
+       ],
+       "answer": 3,
+       "why": "The number of exchanges among parallel-spin electrons is maximum in half-filled and completely filled subshells."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the extra stability of half-filled and completely filled subshells.",
+      "key_points": [
+       "They have symmetrical electron distribution",
+       "Shielding is relatively small",
+       "Coulombic repulsion energy is smaller",
+       "Exchange energy is larger and maximum for these arrangements"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Quantum mechanics describes microscopic particles using wave-particle duality and probability.",
+  "$\\hat{H}\\Psi=E\\Psi$; $\\psi$ is a wave function and $|\\psi|^2$ is probability density.",
+  "Filling: aufbau (lowest energy first), Pauli (two electrons, opposite spins), Hund (singly before pairing); Cr is $3d^5 4s^1$, Cu is $3d^{10} 4s^1$.",
+  "$n$ gives shell; $l$ gives subshell shape; $m_l$ gives orientation; $m_s$ gives spin.",
+  "A shell contains $n^2$ orbitals and holds at most $2n^2$ electrons.",
+  "Total nodes $=n-1$; angular nodes $=l$; radial nodes $=n-l-1$.",
+  "Hydrogen energy depends only on $n$; multi-electron orbital energy depends on $n$ and $l$.",
+  "Use lower $n+l$ first; if equal, use lower $n$."
+ ]
+}

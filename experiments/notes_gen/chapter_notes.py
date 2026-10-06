@@ -15,6 +15,7 @@ and appends run costs to experiments/notes_gen/chapter_runs.json. Models: regist
 import json
 import os
 import re
+import unicodedata
 import shutil
 import sys
 import time
@@ -74,9 +75,42 @@ def order_subtopics(subs: list, source: str) -> list:
     # a subtopic with its book number (the subtopics.section_number column, or a name like "1.2.1 Species") goes by that
     # number: an opening sentence that lists every rank ("kingdom, phylum, class, order...") or an Objectives box would
     # otherwise scramble them; un-numbered ones (the section's opening text) come first, in order of appearance
-    def key(s):
+    def number(s):
         m = re.match(r"\s*(\d+(?:\.\d+)+)\.?\s", s["section_number"] + " " if s.get("section_number") else s["name"])
-        return (1, [int(x) for x in m.group(1).split(".")], 0) if m else (0, [], pos(s["name"]))
+        return m.group(1) if m else None
+
+    def key(s):
+        n = number(s)
+        return (1, [int(x) for x in n.split(".")], 0) if n else (0, [], pos(s["name"]))
+
+    # Better, when the text shows it: every subtopic at the place its heading stands in the book. A numbered one at its
+    # "2.6.4 ..." line, an un-numbered one at a heading line with the same words ("**Photoelectric Effect**"): Ch 2's
+    # Aufbau, Pauli and Hund sit inside 2.6.4 and must not jump ahead of 2.6.1.
+    def tokens(t):
+        t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+        return {w[:-1] if w.endswith("s") and len(w) > 4 else w for w in re.findall(r"[a-z]{3,}", t)} - {"the", "and", "for"}
+
+    lines, at = [], 0
+    for ln in source.split("\n"):
+        lines.append((at, ln))
+        at += len(ln) + 1
+
+    def heading_pos(s):
+        n = number(s)
+        if n:
+            hit = next((p for p, ln in lines if re.match(r"\W*" + re.escape(n) + r"\.?\s", ln)), None)
+            if hit is not None:
+                return hit
+        want = tokens(re.sub(r"^\s*\d+(?:\.\d+)+\.?\s*", "", s["name"]))
+        for p, ln in lines:
+            got = tokens(ln)
+            if want and len(ln) < 120 and want <= got and len(got) <= len(want) + 3:
+                return p
+        return None
+
+    found = [heading_pos(s) for s in subs]
+    if all(p is not None for p in found) and len(set(found)) == len(found):
+        return [s for _, s in sorted(zip(found, subs), key=lambda x: x[0])]
     return sorted(subs, key=key)
 
 
