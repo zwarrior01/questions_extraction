@@ -6379,6 +6379,132 @@
         }
     });
 
+    /* ================================================================ THERMOMETERS (NCERT Chem 11 Fig 1.8; Physics, thermal properties)
+       Kelvin, Celsius and Fahrenheit side by side, every mark from the book's equations: K = °C + 273.15 and
+       °F = 9/5 °C + 32, on linear scales (the book's drawing spaces its marks unevenly: 0→25 °C is longer than 37→100 °C).
+       The book prints 373 K, 310 K and 298 K; the equation gives 373.15 K, 310.15 K and 298.15 K, and the figure says so.
+       To understand it: one temperature moves all three columns together, the graduations show why a Fahrenheit degree
+       is smaller (180 of them between freezing and boiling, against 100), the named points can be tapped, and going
+       down far enough shows absolute zero, below which the Kelvin scale has no numbers. */
+    const THERMO_POINTS = [[100, 'Boiling point', 'of water'], [37, 'Human body', 'temperature'], [25, 'Room', 'temperature'], [0, 'Freezing point', 'of water']];
+    const toK = c => c + 273.15, toF = c => 9 / 5 * c + 32;
+    const tnum = (v, d = 2) => num(v, d).replace(/^-/, '−');
+    reg('thermometers', {
+        title: 'Thermometers: Kelvin, Celsius and Fahrenheit scales together',
+        use_when: 'Temperature scales (NCERT Chem 11 Fig 1.8; Physics, thermal properties of matter): K = °C + 273.15, '
+            + '°F = 9/5 °C + 32; boiling and freezing points of water, body and room temperature. With T_C (a slider) all three '
+            + 'columns move together, the graduations show 100 Celsius degrees = 180 Fahrenheit degrees, the named points can '
+            + 'be tapped, and absolute zero (0 K = −273.15 °C) appears when it is cold enough.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            T_C: { type: 'number', min: -273.15, max: 400, desc: 'temperature, °C: the understanding view (a slider); without it, the book figure' },
+            values: VALUES
+        },
+        parts: 'kelvin, celsius, fahrenheit, point-<°C> (each named point), absolute-zero',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls: p => (p.T_C != null ? [{ param: 'T_C', label: 'temperature', min: -273.15, max: 150, step: 0.05, unit: '°C', digits: 2 }] : []),
+        act(p, action) {
+            const m = /^go:(-?[\d.]+)$/.exec(action || '');
+            return m && p.T_C != null ? Object.assign({}, p, { T_C: +m[1] }) : null;
+        },
+        compute(p) {
+            const c = p.T_C != null ? p.T_C : 25;
+            const near = THERMO_POINTS.find(([pc]) => Math.abs(pc - c) < 0.01);
+            return { celsius: c, kelvin: toK(c), fahrenheit: toF(c), point: near ? `${near[1]} ${near[2]}` : null,
+                points: THERMO_POINTS.map(([pc, a, b]) => ({ name: `${a} ${b}`, celsius: pc, kelvin: toK(pc), fahrenheit: toF(pc) })),
+                below_absolute_zero: c < -273.15, fahrenheit_degree_in_celsius: 5 / 9 };
+        },
+        readout(p) {
+            if (p.T_C == null) return [];
+            const c = this.compute(p), C0 = tnum(c.celsius);
+            const rows = [['Celsius', `${C0} °C${c.point ? ` (${c.point.toLowerCase()})` : ''}`],
+                ['Kelvin', `K = °C + 273.15 = ${C0} + 273.15 = ${tnum(c.kelvin)} K`],
+                ['Fahrenheit', `°F = 9/5 × ${C0} + 32 = ${tnum(c.fahrenheit)} °F`]];
+            if (Math.abs(c.celsius + 40) < 0.01) rows.push(['note', '−40 °C = −40 °F: the two scales cross here', 'good']);
+            else if (c.kelvin < 0.01) rows.push(['note', 'absolute zero: nothing can be colder, so the Kelvin scale has no negative numbers', 'good']);
+            else rows.push(['steps', '1 °C step = 1 K step = 1.8 °F steps (100 °C ↔ 180 °F between freezing and boiling)']);
+            return rows;
+        },
+        render(p, id, label) {
+            const live = p.T_C != null, T = live ? p.T_C : 25;
+            // the live scale reaches below absolute zero (to −300 °C) once it gets that cold, so 0 K has room for its label
+            const lo = live ? (T - 15 < -273.15 ? -300 : Math.min(-20, Math.floor((T - 15) / 10) * 10)) : -12, hi = live ? Math.max(110, Math.ceil((T + 15) / 10) * 10) : 110;
+            const W = 600, top = live ? 70 : 20, y0 = top + 26, y1 = top + 386, H = top + 466 + (live ? 30 : 18);
+            const Y = c => y1 - (c - lo) / (hi - lo) * (y1 - y0);
+            const xs = { kelvin: 150, celsius: 280, fahrenheit: 460 };
+            let s = `<defs><linearGradient id="${id}-tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6E4EF"/><stop offset="0.35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9CCDB"/></linearGradient>`
+                + `<linearGradient id="${id}-liq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B3261E"/><stop offset="0.4" stop-color="#E8574B"/><stop offset="1" stop-color="#9C1F18"/></linearGradient>`
+                + `<radialGradient id="${id}-bulb" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#F7A39B"/><stop offset="0.5" stop-color="#D9392D"/><stop offset="1" stop-color="#8E1A13"/></radialGradient></defs>`;
+            if (!live) s += `<rect x="40" y="${top - 6}" width="${W - 80}" height="${H - top - 2}" style="fill:#FFF6C9;opacity:.55"/>`;
+            const yl = Math.max(y0, Math.min(y1 + 30, Y(Math.max(T, lo))));
+            const tube = (key, name) => {
+                const x = xs[key];
+                let g = `<rect x="${x - 7}" y="${y0 - 16}" width="14" height="${y1 + 30 - y0 + 16}" rx="7" style="fill:url(#${id}-tube);stroke:#6E8598" stroke-width="1.4"/>`
+                    + `<rect x="${x - 3}" y="${num(yl, 1)}" width="6" height="${num(y1 + 34 - yl, 1)}" style="fill:url(#${id}-liq)"/>`
+                    + `<circle cx="${x}" cy="${y1 + 42}" r="12" style="fill:url(#${id}-bulb);stroke:#6E8598" stroke-width="1.4"/>`
+                    + `<path d="M${x - 4},${y0 - 6} V${y1 + 20}" style="stroke:#fff;stroke-linecap:round" stroke-width="2" opacity=".8"/>`;
+                g += tx(x, y1 + 66, name, { size: 21, anchor: 'middle', weight: 700 });
+                return part(id, key, g);
+            };
+            s += tube('kelvin', 'Kelvin') + tube('celsius', 'Celsius') + tube('fahrenheit', 'Fahrenheit');
+            // graduations (the live view): a Fahrenheit degree is 5/9 of a Celsius degree, so its marks sit closer
+            if (live) {
+                const span = hi - lo, stepC = span > 200 ? 50 : 10, stepF = span > 200 ? 100 : 20;
+                const grad = (x, side, from, to, step, conv, unit, minor) => {
+                    let g = '';
+                    for (let v = Math.ceil(from / minor) * minor; v <= to + 1e-9; v += minor) {
+                        const c = conv(v), y = Y(c), major = Math.abs(v / step - Math.round(v / step)) < 1e-9;
+                        if (y < y0 - 1 || y > y1 + 1) continue;
+                        g += ln(x + side * 8, y, x + side * (major ? 18 : 13), y, 'ink', major ? 1.4 : 0.8);
+                        if (major) g += tx(x + side * 22, y + 5, `${tnum(v, 0)}${unit}`, { size: 14, anchor: side < 0 ? 'end' : 'start', color: 'pencil' });
+                    }
+                    return g;
+                };
+                s += grad(xs.kelvin, -1, Math.max(0, toK(lo)), toK(hi), stepC, k => k - 273.15, ' K', stepC / 5);
+                s += grad(xs.celsius, -1, lo, hi, stepC, c => c, '°', stepC / 5);
+                s += grad(xs.fahrenheit, 1, toF(lo), toF(hi), stepF, f => (f - 32) * 5 / 9, '°', stepF / 5);
+                if (lo <= -273.15) {
+                    const ya = Y(-273.15), mid = (xs.celsius + xs.fahrenheit) / 2;
+                    s += part(id, 'absolute-zero', ln(70, ya, W - 40, ya, 'a', 1.6, '6 4') + tx(mid, ya + 17, 'absolute zero', { size: 14, anchor: 'middle', color: 'a', weight: 700 })
+                        + tx(mid, ya + 32, '0 K = −273.15 °C', { size: 13, anchor: 'middle', color: 'a' }) + tx(mid, ya + 46, '= −459.67 °F', { size: 13, anchor: 'middle', color: 'a' }));
+                }
+                // where the columns stand now: a line across, and the three readings under the thermometers' names
+                const c = this.compute(p);
+                s += ln(xs.kelvin - 30, yl, xs.fahrenheit + 30, yl, 'amber', 1.4, '3 4');
+                s += tx(xs.kelvin, y1 + 94, `${tnum(c.kelvin)} K`, { size: 18, weight: 700, color: 'amber', anchor: 'middle' })
+                    + tx(xs.celsius, y1 + 94, `${tnum(c.celsius)} °C`, { size: 18, weight: 700, color: 'amber', anchor: 'middle' })
+                    + tx(xs.fahrenheit, y1 + 94, `${tnum(c.fahrenheit)} °F`, { size: 18, weight: 700, color: 'amber', anchor: 'middle' });
+                s += tx(20, 30, 'One temperature, three scales', { size: 21, weight: 700 })
+                    + tx(20, 52, 'K = °C + 273.15     °F = 9/5 °C + 32     (tap a named point)', { size: 15, color: 'pencil' });
+            }
+            // the named points, as the book labels them, with arrows from the Celsius to the Fahrenheit thermometer
+            // two points close together (37 and 25 °C): the upper one's words go above its line, the lower one's below,
+            // as the book sets them; when the scale is squeezed (very cold), only boiling and freezing keep their words
+            const yOf = THERMO_POINTS.map(([pc]) => Y(pc));
+            THERMO_POINTS.forEach(([pc, a, b], i) => {
+                const y = Y(pc);
+                if (y < y0 - 2 || y > y1 + 2) return;
+                const gapUp = i ? y - yOf[i - 1] : 1e9, gapDown = i < THERMO_POINTS.length - 1 ? yOf[i + 1] - y : 1e9;
+                const squeezed = Math.min(gapUp, gapDown) < 24 && pc !== 0 && pc !== 100;
+                const place = gapDown < 40 ? 'above' : gapUp < 40 ? 'below' : 'split';
+                const mid = (xs.celsius + xs.fahrenheit) / 2, act = live ? ` data-act="go:${pc}" tabindex="0" role="button" style="cursor:pointer"` : '';
+                let g = (live ? `<rect x="${xs.celsius + 8}" y="${num(y - 18, 1)}" width="${xs.fahrenheit - xs.celsius - 16}" height="36" style="fill:transparent"/>` : '')
+                    + ln(xs.kelvin - 7, y, xs.kelvin + 7, y, 'ink', 1.4) + ln(xs.celsius - 7, y, xs.celsius + 7, y, 'ink', 1.4) + ln(xs.fahrenheit - 7, y, xs.fahrenheit + 7, y, 'ink', 1.4);
+                if (!live) g += tx(xs.kelvin - 12, y + 6, `${tnum(toK(pc))} K`, { size: 17, anchor: 'end' }) + tx(xs.celsius - 12, y + 6, `${tnum(pc, 0)}°C`, { size: 17, anchor: 'end' })
+                    + tx(xs.fahrenheit + 12, y + 6, `${tnum(toF(pc), 1)}°F`, { size: 17 });
+                if (!squeezed) {
+                    const ya = place === 'above' ? y - 21 : place === 'below' ? y + 13 : y - 4, yb = place === 'above' ? y - 5 : place === 'below' ? y + 29 : y + 13;
+                    g += arr(id, mid - 10, y, xs.celsius + 12, y, 'ink', 1.2) + arr(id, mid + 10, y, xs.fahrenheit - 12, y, 'ink', 1.2)
+                        + tx(mid, ya, a, { size: 15, anchor: 'middle' }) + tx(mid, yb, b, { size: 15, anchor: 'middle' });
+                }
+                s += part(id, `point-${pc}`, g, act);
+            });
+            if (p.values !== false && !live) s += tx(W / 2, H - 6, 'the book prints 373 K, 310 K and 298 K; K = °C + 273.15 gives 373.15, 310.15 and 298.15', { size: 12, anchor: 'middle', color: 'pencil' });
+            return figure(id, W, H, s, label || 'Thermometers using different temperature scales');
+        }
+    });
+
     /* @@MORE@@ */
 
     F.phys = { fmt };

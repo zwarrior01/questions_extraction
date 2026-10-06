@@ -1484,6 +1484,11 @@
                     if (!next || validate(st.tool, next).length) return;
                     params = next;
                     if (an) newEnd();
+                    // a tap may change a value that also has a slider: move the slider to it
+                    box.querySelectorAll('input[data-param]').forEach(r => {
+                        const v = getPath(params, r.dataset.param);
+                        if (typeof v === 'number' && +r.value !== v) { r.value = v; r.nextElementSibling.textContent = ctlValue(st.controls.find(x => x.param === r.dataset.param) || {}, v); }
+                    });
                     paint();
                     const again = fromKey && box.querySelector(`.fl-art [data-act="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(el.getAttribute('data-act')) : el.getAttribute('data-act')}"]`);
                     if (again && again.focus) again.focus();

@@ -221,6 +221,33 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses a fractional count', F.validate('gas_volumes', { per_volume: 4.5 }).length > 0);
 }
 
+/* ---- 5. thermometers (Fig 1.8) */
+{
+    const TH = c => F.compute('thermometers', { T_C: c });
+    for (const [c, k, f] of [[100, 373.15, 212], [37, 310.15, 98.6], [25, 298.15, 77], [0, 273.15, 32], [-40, 233.15, -40], [-273.15, 0, -459.67]]) {
+        near(`${c} °C = ${k} K`, TH(c).kelvin, k, 1e-9);
+        near(`${c} °C = ${f} °F`, TH(c).fahrenheit, f, 1e-9);
+    }
+    near('one Fahrenheit degree is 5/9 of a Celsius degree', TH(0).fahrenheit_degree_in_celsius, 5 / 9, 1e-12);
+    ok('body temperature named at 37 °C', TH(37).point === 'Human body temperature');
+    const sb = F.render('thermometers', {}, { id: 'chk' });
+    ['373.15 K', '310.15 K', '298.15 K', '273.15 K', '100°C', '37°C', '25°C', '0°C', '212°F', '98.6°F', '77°F', '32°F', 'Boiling point', 'of water', 'Human body', 'Room', 'Freezing point', 'Kelvin', 'Celsius', 'Fahrenheit']
+        .forEach(t => ok(`Fig 1.8 says "${t}"`, sb.includes(`>${t}<`)));
+    ok('says where the book rounds', /the book prints 373 K/.test(sb));
+    // linear: the named points sit where the equation puts them (the book's drawing does not)
+    const ys = {};
+    for (const m of sb.matchAll(/data-figpart="chk:point-(-?\d+)"><line x1="[\d.]+" y1="([\d.]+)"/g)) ys[m[1]] = +m[2];
+    near('linear scale: (y₀ − y₂₅)/(y₀ − y₁₀₀) = 0.25', (ys[0] - ys[25]) / (ys[0] - ys[100]), 0.25, 0.002);
+    near('linear scale: (y₀ − y₃₇)/(y₀ − y₁₀₀) = 0.37', (ys[0] - ys[37]) / (ys[0] - ys[100]), 0.37, 0.002);
+    ok('a tap on a named point moves the temperature there', F.families.thermometers.act({ T_C: 12 }, 'go:37').T_C === 37);
+    ok('book view does not respond to taps', F.families.thermometers.act({}, 'go:37') === null);
+    ok('absolute zero shown when cold enough', /absolute zero/.test(F.render('thermometers', { T_C: -260 }, { id: 'chk' })) && !/absolute zero/.test(F.render('thermometers', { T_C: 20 }, { id: 'chk' })));
+    ok('−40 crossing noted', F.readout('thermometers', { T_C: -40 }).some(r => /cross/.test(r[1])));
+    ok('readout shows the working', F.readout('thermometers', { T_C: 25 }).some(r => r[1] === '°F = 9/5 × 25 + 32 = 77 °F') && F.readout('thermometers', { T_C: 25 }).some(r => r[1] === 'K = °C + 273.15 = 25 + 273.15 = 298.15 K'));
+    for (const p of [{}, { T_C: 25 }, { T_C: -273.15 }, { T_C: 150 }, { T_C: 400 }, { values: false }]) ok(`thermometers ${JSON.stringify(p)} draws`, draws('thermometers', p) === true);
+    ok('refuses below absolute zero', F.validate('thermometers', { T_C: -300 }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);
