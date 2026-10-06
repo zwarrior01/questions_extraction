@@ -217,6 +217,7 @@ for (const sp of ['H', 'He+', 'Li2+']) for (const p of [{}, { absorb: 1, selecte
 ok('3s nodes at 100.6 and 375.6 pm', (r => Math.abs(r[0] - 100.6) < 0.2 && Math.abs(r[1] - 375.6) < 0.2)(F.compute('radial_plot', { n: 3, l: 0 }).orbitals[0].radial_nodes_pm));
 ok('3p: 1 radial + 1 angular = 2 nodes', (o => o.radial_nodes_pm.length === 1 && o.total_nodes === 2)(F.compute('radial_plot', { n: 3, l: 1 }).orbitals[0]));
 for (let n = 1; n <= 4; n++) for (let l = 0; l < n && l <= 2; l++) { let d = true; try { F.render('radial_plot', { n, l, why: true }, { id: 'chk' }); } catch (x) { d = false; } ok(`radial_plot n=${n} l=${l} draws`, d); }
+ok('radial_plot zoom marks the true height', /goes up to 26[89] at r = 0/.test(F.render('radial_plot', { zoom: { '2s-psi2': 12 } }, { id: 'chk' })));
 ok('radial_plot refuses 2d', F.validate('radial_plot', { orbitals: ['2d'] }).length > 0);
 // orbital_3d (Figs 2.13–2.15): the 90% surface where it is known exactly; nodes; every orbital draws
 { // 1s: 90% inside r where 1 − e^(−2r)(1 + 2r + 2r²) = 0.9 → r = 2.661 a₀ = 140.8 pm

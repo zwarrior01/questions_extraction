@@ -39,7 +39,7 @@ FIGS = [
     ("Louis de Broglie", "portrait-debroglie", "Louis de Broglie", "portrait", {"person": "debroglie"}),
     ("Werner Heisenberg photograph", "portrait-heisenberg", "Werner Heisenberg", "portrait", {"person": "heisenberg"}),
     ("Erwin Schrödinger", "portrait-schrodinger", "Erwin Schrödinger", "portrait", {"person": "schrodinger"}),
-    ("Fig. 2.12", "fig-2-12", "ψ(r) and ψ²(r) for the 1s and 2s orbitals", "radial_plot", {}),
+    ("Fig. 2.12", "fig-2-12", "ψ(r) and ψ²(r) for the 1s and 2s orbitals", "radial_plot", {"zoom": {"2s-psi2": 12}}),   # the book enlarges 2s's second hump too
     ("Fig. 2.13", "fig-2-13", "1s and 2s: probability density and boundary surfaces", "panels",
      {"columns": 2, "letters": False, "panels": [{"tool": "orbital_3d", "params": {"orbital": o, "view": v, "colour": "grey", "extent_pm": 500}, "caption": c}
                                                   for o, v, c in [("1s", "dots", "(a) 1s"), ("2s", "dots", "(a) 2s"), ("1s", "surface", "(b) 1s"), ("2s", "surface", "(b) 2s")]]}),

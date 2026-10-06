@@ -2771,6 +2771,8 @@
         const rmax = o.rmax || 1, N = 400, vals = [];
         for (let i = 0; i <= N; i++) { const r = rmax * i / N; vals.push([r, rpValue(orb, q, Math.max(r, 1e-6))]); }
         let lo = Math.min(0, ...vals.map(v => v[1])), hi = Math.max(...vals.map(v => v[1]));
+        const top = hi, cut = o.cap != null && o.cap < hi;                       // zoom: the axis stops at cap, the curve runs off the top
+        if (cut) hi = o.cap;
         const step = niceStep(hi - lo);
         lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
         const X = r => x0 + r / rmax * w, Y = v => y0 + h - (v - lo) / (hi - lo) * h;
@@ -2782,6 +2784,10 @@
         s += `<text transform="translate(${x0 - 46} ${y0 + h / 2}) rotate(-90)" font-size="14" text-anchor="middle" style="fill:${C.ink}">${esc(RP_NAMES[q])}${o.units ? ` (${RP_UNITS[q]})` : ''}</text>`;
         const d = vals.map(([r, v], i) => `${i ? 'L' : 'M'}${num(X(r), 1)},${num(Y(Math.max(lo, Math.min(hi, v))), 1)}`).join(' ');
         s += `<path d="${d}" style="fill:none;stroke:var(--red, #D7263D)" stroke-width="2.8"/>`;
+        if (cut) {   // a break mark on the axis and the true value at r = 0, so the zoom is never mistaken for the real height
+            s += `<path d="M${x0 - 7},${y0 + 10} l14,-5 M${x0 - 7},${y0 + 16} l14,-5" style="stroke:${C.ink}" stroke-width="1.4"/>`
+                + tx(x0 + 10, y0 + 4, `↑ goes up to ${Math.round(top)} at r = 0 (zoomed ×${Math.round(top / hi)})`, { size: 12, color: C.pencil });
+        }
         // the "why": nodes (ψ changes sign, ψ² touches zero); the most probable radius for 4πr²ψ²
         if (o.why) {
             const o2 = HY.parseOrbital(orb);
@@ -2805,7 +2811,8 @@
             l: { type: 'number', min: 0, max: 3, desc: 'one orbital by sliders: l (s, p, d, f along the lobe axis)' },
             rmax_nm: { type: 'number', min: 0.1, max: 4, desc: 'right end of the r axis, nm (default 1, as in the book)' },
             why: { type: 'boolean', desc: 'mark the nodes (and the most likely r on 4πr²ψ²)' },
-            units: { type: 'boolean', desc: 'write the units on the ψ axes (default true)' }
+            units: { type: 'boolean', desc: 'write the units on the ψ axes (default true)' },
+            zoom: { type: 'object', desc: 'cut a panel\'s y axis to show small features, e.g. {"2s-psi2": 30} (the curve runs off the top, marked with its true value)' }
         },
         parts: '<orbital>-<quantity> for each panel, e.g. 1s-psi, 2s-psi2',
         example: {},
@@ -2839,7 +2846,7 @@
             let s = '';
             cells.forEach(([o, q, i, j, tag]) => {
                 const x = 90 + i * (pw + gx), y = 30 + j * (ph + gy);
-                s += rpPanel(id, o, q, x, y, pw, ph, { rmax, why: p.why, units: p.units !== false });
+                s += rpPanel(id, o, q, x, y, pw, ph, { rmax, why: p.why, units: p.units !== false, cap: (p.zoom || {})[`${o}-${q}`] });
                 if (tag) s += tx(x - 76, y + 10, tag, { size: 16 });
                 if (j === 0 && (orbs.length > 1 || i === 0)) s += tx(x + pw - 4, y - 4, o, { size: 16, anchor: 'end', weight: 700 });
             });
