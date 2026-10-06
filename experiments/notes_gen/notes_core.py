@@ -44,8 +44,10 @@ def slug(s: str) -> str:
 
 
 # ---------------------------------------------------------------------------- prompt
-def figure_tools() -> str:
-    out = subprocess.run(["node", os.path.join(HERE, "figtools.js"), "catalog"], capture_output=True, text=True,
+def figure_tools(subject: str = None) -> str:
+    """The figure-tool catalog, only the tools for this subject when given ("Chemistry 1" → Chemistry)."""
+    subj = (subject or "").split()[0] if subject else None
+    out = subprocess.run(["node", os.path.join(HERE, "figtools.js"), "catalog"] + ([subj] if subj else []), capture_output=True, text=True,
                          encoding="utf-8", check=True).stdout
     return "\n".join("- " + json.dumps(t, ensure_ascii=False) for t in json.loads(out))
 
@@ -80,11 +82,30 @@ def section_figures(bank: list, num: str) -> list:
     return [f for f in figs if f.get("book_ref") or drawing(f) not in book]
 
 
+# Per subject, a Claude-written reference note in the subject's own style (worked problems, formulas): (path, what it is).
+# Subjects without one use EXEMPLAR. A topic never gets its own reference as the example.
+SUBJECT_EXEMPLARS = {
+    "Chemistry": (os.path.join(ROOT, "frontend", "notes", "data", "chapters", "63b0bfb0-3056-4f6a-99e3-8899694055ee", "1.9.note.json"),
+                  "Chemistry Class 11, Ch 1, Section 1.9 Percentage Composition"),
+}
+
+
+def exemplar_for(cfg: dict = None) -> tuple:
+    """(example JSON, description) for this topic's subject, or ("", "")."""
+    subject = ((cfg or {}).get("chapter") or {}).get("subject") or ""
+    path, what = EXEMPLAR, "Biology Class 11, Ch 2, Kingdom Fungi"
+    for name, (p, w) in SUBJECT_EXEMPLARS.items():
+        if subject.startswith(name) and os.path.exists(p) and not (cfg.get("out_path") and os.path.basename(cfg["out_path"]) == os.path.basename(p)
+                                                                   and cfg["chapter"]["id"] in p):
+            path, what = p, w
+    if not os.path.exists(path):
+        return "", ""
+    n = json.load(open(path, encoding="utf-8"))
+    return json.dumps({k: n[k] for k in ("concepts", "intro", "subtopics", "recap")}, ensure_ascii=False, separators=(",", ":")), what
+
+
 def exemplar() -> str:
-    if not os.path.exists(EXEMPLAR):
-        return ""
-    n = json.load(open(EXEMPLAR, encoding="utf-8"))
-    return json.dumps({k: n[k] for k in ("concepts", "intro", "subtopics", "recap")}, ensure_ascii=False, separators=(",", ":"))
+    return exemplar_for(None)[0]
 
 
 def figures_section(cfg: dict) -> str:
@@ -95,7 +116,8 @@ def figures_section(cfg: dict) -> str:
                                      ensure_ascii=False) for f in figs))
     return ("## Figures for this section\nNo textbook figures are drawn for this section yet. Where a figure genuinely helps, "
             "add at most one per subtopic with a tool from this library: {\"type\": \"figure\", \"fig_id\": \"fig-...\", "
-            "\"tool\": ..., \"params\": {...}, \"caption\": ...}. Code checks the values. Link the text to its parts.\n" + figure_tools())
+            "\"tool\": ..., \"params\": {...}, \"caption\": ...}. Code checks the values. Link the text to its parts.\n"
+            + figure_tools(((cfg.get("chapter") or {}).get("subject")) or None))
 
 
 def build_prompt(cfg: dict) -> str:
@@ -104,8 +126,8 @@ def build_prompt(cfg: dict) -> str:
     cons = ("## Concepts (every key must appear in `concepts`)\n" +
             "\n".join(f'- "{k}": "{label}" (belongs in subtopic "{sub}")' for k, label, sub in cfg["concepts"]) + "\n\n"
             ) if cfg.get("concepts") else ""
-    ex = exemplar()
-    example = (f"# Style example\n\nA note written to this spec for a DIFFERENT chapter (Biology Class 11, Ch 2, Kingdom Fungi). "
+    ex, what = exemplar_for(cfg)
+    example = (f"# Style example\n\nA note written to this spec for a DIFFERENT section ({what}). "
                f"Match its voice, structure and density. Do not copy its content.\n<<<\n{ex}\n>>>\n\n") if ex else ""
     return (f"{spec_text()}\n\n{example}# Your task\n\nWrite the note for {c['subject']} Class {c['class']}, Chapter {c['number']} "
             f"{c['name']}, topic {t['number']} {t['name']}.\n\n## Subtopics (use every one exactly once, with these keys/ids/names, "
@@ -641,8 +663,18 @@ def repair_latex_escapes(x):
     return x
 
 
+def restore_bank_figures(body: dict, figs: list) -> dict:
+    """A figure block that places a bank figure gets the bank's tool and params back: models obey the "every formula in
+    $...$" rule inside params too ("formula": "$H_2O$"), and the copy must be exact anyway."""
+    by_id = {f["fig_id"]: f for f in figs or []}
+    for _, b in _blocks(body):
+        if b.get("type") == "figure" and b.get("fig_id") in by_id:
+            b["tool"], b["params"] = by_id[b["fig_id"]]["tool"], json.loads(json.dumps(by_id[b["fig_id"]]["params"]))
+    return body
+
+
 def finish(body: dict, cfg: dict, author: dict) -> dict:
-    body = repair_latex_escapes(body)
+    body = restore_bank_figures(repair_latex_escapes(body), cfg.get("figures"))
     note = {"schema": "qx-notes/v1", "id": f"{cfg['chapter']['id'][:8]}-{cfg['topic']['number']}", "status": "draft",
             "generated_on": time.strftime("%Y-%m-%d"), "reading_level": "class10-75" if SPEC.startswith("v1") else "class11-neet",
             "language": "en", "source": cfg["source"], "chapter": cfg["chapter"], "topic": cfg["topic"], "author": author,

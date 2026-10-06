@@ -1,0 +1,653 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "63b0bfb0-1.4",
+ "status": "draft",
+ "generated_on": "2026-10-06",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Chemistry 1 Class 11, Chapter 1 (Some Basic Concepts Of Chemistry), Section 1.4",
+ "chapter": {
+  "id": "cmp-63b0bfb0-muse",
+  "number": 1,
+  "name": "Some Basic Concepts Of Chemistry",
+  "subject": "Chemistry 1",
+  "class": 11,
+  "unit": null
+ },
+ "topic": {
+  "id": "6c8f9db5-8664-4e3a-93a9-fb47f9c968bc",
+  "number": "1.4",
+  "name": "Uncertainty in Measurement"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "muse-spark-1.3-contributor",
+  "mode": "realtime",
+  "spec": "v2",
+  "settings": {
+   "reasoning_effort": "low",
+   "temperature": 0.4
+  }
+ },
+ "concepts": {
+  "scientific-notation-form": {
+   "label": "Scientific notation form N × 10ⁿ",
+   "block": "sci-def",
+   "tip": "Shift decimal so N is 1.000… to 9.999…; left shift = +n, right shift = −n."
+  },
+  "scientific-notation-mult-div": {
+   "label": "Multiplication and division in scientific notation",
+   "block": "sci-mult-div",
+   "tip": "Multiply/divide digit terms, add/subtract exponents, then reset N to 1–10."
+  },
+  "scientific-notation-add-sub": {
+   "label": "Addition and subtraction need same exponent",
+   "block": "sci-add-sub",
+   "tip": "Make exponents equal first, then add/subtract only the digit terms."
+  },
+  "significant-figures-counting-rules": {
+   "label": "Rules for counting significant figures",
+   "block": "sig-rules",
+   "tip": "Leading zeros never count; captive zeros count; trailing zeros count only with decimal point."
+  },
+  "significant-figures-precision-accuracy": {
+   "label": "Precision vs accuracy",
+   "block": "prec-acc-def",
+   "tip": "Precision = closeness among repeats; accuracy = closeness to true value."
+  },
+  "significant-figures-arithmetic-rounding": {
+   "label": "Significant figures in results and rounding",
+   "block": "sig-arith",
+   "tip": "Add/sub: fewest decimal places; multiply/divide: fewest sig figs; then round."
+  },
+  "dimensional-analysis-unit-factor": {
+   "label": "Unit factor method",
+   "block": "dim-def",
+   "tip": "Multiply by =1 factor arranged so unwanted unit cancels and wanted unit remains."
+  },
+  "dimensional-analysis-cubed-squared": {
+   "label": "Cubing unit factors and series multiplication",
+   "block": "dim-litre",
+   "tip": "For m³ cube the whole factor: (1 m/100 cm)³ = 1 m³/10⁶ cm³."
+  },
+  "dimensional-analysis-units-algebra": {
+   "label": "Units cancel like numbers",
+   "block": "dim-inch",
+   "tip": "Treat units as algebraic quantities: cancel, multiply, divide, square, cube."
+  }
+ },
+ "intro": [
+  {
+   "id": "uncertainty-need",
+   "type": "para",
+   "level": "core",
+   "text": "Chemistry uses experimental data and theoretical calculations. Numbers must be handled conveniently and presented realistically with certainty to the extent possible. ==Uncertainty in measurement limits how many digits of a result are meaningful==."
+  },
+  {
+   "id": "reference-standard",
+   "type": "para",
+   "level": "core",
+   "text": "After a unit such as kilogram or metre is defined, scientists agree on **reference standards** against which all measuring devices are calibrated. **Reference standards** make it possible to calibrate devices. *Metre sticks* and *analytical balances* are calibrated by manufacturers against such references to give correct readings."
+  },
+  {
+   "id": "mass-standard",
+   "type": "para",
+   "level": "core",
+   "text": "The mass standard is the **kilogram since 1889**. It is the mass of a platinum-iridium ($Pt$-$Ir$) cylinder stored in an airtight jar at the International Bureau of Weights and Measures in Sevres, France. $Pt$-$Ir$ was chosen because it is highly resistant to chemical attack and its mass will not change for an extremely long time."
+  },
+  {
+   "id": "new-mass-standard",
+   "type": "para",
+   "level": "core",
+   "text": "Scientists are searching for a new mass standard through accurate determination of **Avogadro constant**. The work focuses on measuring accurately the number of atoms in a well-defined mass of sample. One method uses X-rays to determine the atomic density of a crystal of ultrapure silicon with accuracy of about 1 part in $10^{6}$, but it has not yet been adopted as a standard. Other methods exist, but none is presently adequate to replace the $Pt$-$Ir$ cylinder. No doubt, changes are expected within this decade."
+  },
+  {
+   "id": "metre-standard",
+   "type": "para",
+   "level": "core",
+   "text": "The **metre** was originally the length between two marks on a $Pt$-$Ir$ bar at $0^{\\circ}C$ ($273.15\\ K$). In 1960 it was defined as $1.65076373 \\times 10^{6}$ times the wavelength of light emitted by a krypton laser. Although this was a cumbersome number, it preserved the length of the metre at its agreed value. In 1983 the CGPM redefined it as the __length of path travelled by light in vacuum during $1/299792458$ of a second__. Similar reference standards exist for other physical quantities."
+  }
+ ],
+ "subtopics": [
+  {
+   "key": "scientific-notation",
+   "id": "de99cdfa-83cd-4ab1-b5eb-a52179b007b8",
+   "name": "Scientific Notation",
+   "blocks": [
+    {
+     "id": "sci-why",
+     "type": "para",
+     "level": "core",
+     "text": "Chemistry studies atoms and molecules with extremely low masses present in extremely large numbers. A chemist deals with numbers as large as 602200000000000000000000 for molecules of $2\\ g$ of hydrogen gas and as small as $0.00000000000000000000000166\\ g$ for the mass of a H atom. **Planck's constant**, **speed of light** and charges on particles involve similar magnitudes. Addition, subtraction, multiplication or division with so many zeros is difficult."
+    },
+    {
+     "id": "sci-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Scientific notation",
+     "text": "Any number can be represented in the form $N \\times 10^{n}$, where n is an exponent having positive or negative values and N is a number (called digit term) which varies between 1.000... and 9.999....",
+     "quick": "Number = $N \\times 10^{n}$; $N$ is 1.000... to 9.999....",
+     "concepts": [
+      "scientific-notation-form"
+     ]
+    },
+    {
+     "id": "sci-convert",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Writing in scientific notation",
+     "items": [
+      "$232.508 = 2.32508 \\times 10^{2}$: decimal moved two places left, so exponent is $2$.",
+      "$0.00016 = 1.6 \\times 10^{-4}$: decimal moved four places right, so exponent is $-4$.",
+      "Moving decimal left gives positive exponent; moving decimal right gives negative exponent."
+     ],
+     "quick": "Left shift = $+n$; right shift = $-n$; $232.508=2.32508\\times10^{2}$."
+    },
+    {
+     "id": "sci-mult-div",
+     "type": "derivation",
+     "level": "core",
+     "title": "Multiplication and division",
+     "given": "Follow exponential rules: multiply/divide digit terms, add/subtract exponents.",
+     "steps": [
+      {
+       "latex": "(5.6\\times 10^{5})\\times (6.9\\times 10^{8})=(5.6\\times 6.9)\\times 10^{13}=38.64\\times 10^{13}=3.864\\times 10^{14}",
+       "why": "Exponents add: $5+8=13$; then $38.64$ reset to $3.864\\times 10^{14}$ so N is 1–10."
+      },
+      {
+       "latex": "(9.8\\times 10^{-2})\\times (2.5\\times 10^{-6})=(9.8\\times 2.5)\\times 10^{-8}=24.50\\times 10^{-8}=2.450\\times 10^{-7}",
+       "why": "Exponents add: $-2+(-6)=-8$; then reset $24.50$ to $2.450\\times 10^{-7}$."
+      },
+      {
+       "latex": "\\dfrac{2.7\\times 10^{-3}}{5.5\\times 10^{4}}=(2.7\\div 5.5)\\times 10^{-3-4}=0.4909\\times 10^{-7}=4.909\\times 10^{-8}",
+       "why": "Exponents subtract: $-3-4=-7$; then reset $0.4909$ to $4.909\\times 10^{-8}$."
+      }
+     ],
+     "result": "3.864\\times 10^{14};\\ 2.450\\times 10^{-7};\\ 4.909\\times 10^{-8}",
+     "quick": "Times: add powers; divide: subtract powers; keep $N$ 1 to 10.",
+     "concepts": [
+      "scientific-notation-mult-div"
+     ]
+    },
+    {
+     "id": "sci-add-sub",
+     "type": "derivation",
+     "level": "core",
+     "title": "Addition and subtraction",
+     "given": "First write numbers with the same exponent, then add or subtract digit terms.",
+     "steps": [
+      {
+       "latex": "(6.65\\times 10^{4})+(0.895\\times 10^{4})=(6.65+0.895)\\times 10^{4}=7.545\\times 10^{4}",
+       "why": "$8.95\\times 10^{3}$ rewritten as $0.895\\times 10^{4}$ to match exponents."
+      },
+      {
+       "latex": "(2.5\\times 10^{-2})-(0.48\\times 10^{-2})=(2.5-0.48)\\times 10^{-2}=2.02\\times 10^{-2}",
+       "why": "$4.8\\times 10^{-3}$ rewritten as $0.48\\times 10^{-2}$ to match exponents."
+      }
+     ],
+     "result": "7.545\\times 10^{4};\\ 2.02\\times 10^{-2}",
+     "quick": "Equalise exponent first, then add or subtract $N$.",
+     "concepts": [
+      "scientific-notation-add-sub"
+     ]
+    },
+    {
+     "id": "sci-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Adding $6.65 \\times 10^{4} + 8.95 \\times 10^{3}$ directly as $15.60 \\times 10^{4}$ is wrong. Exponents must be made equal before adding digit terms.",
+     "quick": "Never add $N$ until exponents are equal.",
+     "concepts": [
+      "scientific-notation-add-sub"
+     ]
+    },
+    {
+     "id": "sci-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Numerical questions ask to multiply, divide, add or subtract data in scientific notation. Final answer must be reset so $N$ lies between 1 and 10."
+    },
+    {
+     "id": "check-sci",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-sci-1",
+       "q": "Which is correct scientific notation for 0.00016?",
+       "options": [
+        "$1.6 \\times 10^{-4}$",
+        "$16 \\times 10^{-5}$",
+        "$0.16 \\times 10^{-3}$",
+        "$16.0 \\times 10^{-5}$"
+       ],
+       "answer": 0,
+       "why": "Digit term must be 1.000… to 9.999…; decimal moves 4 places right, so $1.6 \\times 10^{-4}$."
+      },
+      {
+       "id": "q-sci-2",
+       "q": "$(6.65 \\times 10^{4}) + (8.95 \\times 10^{3})$ equals",
+       "options": [
+        "$15.60 \\times 10^{7}$",
+        "$15.60 \\times 10^{4}$",
+        "$6.7395 \\times 10^{4}$",
+        "$7.545 \\times 10^{4}$"
+       ],
+       "answer": 3,
+       "why": "$8.95 \\times 10^{3}=0.895 \\times 10^{4}$; $(6.65+0.895)\\times 10^{4}=7.545 \\times 10^{4}$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how multiplication/division differ from addition/subtraction in scientific notation, with one example of each.",
+      "key_points": [
+       "Multiplication/division: operate on N, add/subtract exponents",
+       "Example: $(5.6×10⁵)×(6.9×10⁸)=3.864×10¹⁴$",
+       "Addition/subtraction: first make exponents same",
+       "Example: $(6.65×10⁴)+(0.895×10⁴)=7.545×10⁴$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "significant-figures",
+   "id": "ea8eb3cb-c477-4b77-a567-463283f5fb47",
+   "name": "Significant Figures",
+   "blocks": [
+    {
+     "id": "uncertain-digit",
+     "type": "para",
+     "level": "core",
+     "text": "Every experimental measurement has uncertainty from the limitation of the measuring instrument and the skill of the person. Mass of an object on a platform balance is $9.4\\ g$, but on an analytical balance it is $9.4213\\ g$. The mass obtained by an analytical balance is slightly higher than the mass obtained by using a platform balance. The digit $4$ after the decimal in the platform-balance reading is **uncertain**. The analytical balance gives more certain digits."
+    },
+    {
+     "id": "sig-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Significant figures",
+     "text": "Significant figures are meaningful digits which are known with certainty plus one which is estimated or uncertain.",
+     "quick": "Sig figs = certain digits + one uncertain digit.",
+     "concepts": [
+      "significant-figures-counting-rules"
+     ]
+    },
+    {
+     "id": "uncertainty-last-digit",
+     "type": "para",
+     "level": "core",
+     "text": "Uncertainty is indicated by writing certain digits and the last uncertain digit. If a result is written as $11.2\\ mL$, $11$ is certain and $2$ is uncertain. Unless otherwise stated, an uncertainty of $\\pm 1$ in the last digit is always understood."
+    },
+    {
+     "id": "sig-rules",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "title": "Rules for significant figures",
+     "items": [
+      {
+       "text": "All non-zero digits are significant. $285\\ cm$ has three; $0.25\\ mL$ has two.",
+       "sub": []
+      },
+      {
+       "text": "Zeros preceding the first non-zero digit are not significant; they only locate the decimal point. $0.03$ has one; $0.0052$ has two."
+      },
+      {
+       "text": "Zeros between two non-zero digits are significant. $2.005$ has four."
+      },
+      {
+       "text": "Zeros at the end on the right side of the decimal point are significant. $0.200\\ g$ has three. Terminal zeros without a decimal point are not significant: $100$ has one, $100.$ has three, $100.0$ has four.",
+       "sub": [
+        "Better in scientific notation: $1 \\times 10^{2}$ for one, $1.0 \\times 10^{2}$ for two, $1.00 \\times 10^{2}$ for three significant figures."
+       ]
+      },
+      {
+       "text": "Counting numbers of objects are exact and have infinite significant figures. $2$ balls $= 2.000000...$; $20$ eggs $= 20.000000...$."
+      },
+      {
+       "text": "In scientific notation all digits are significant. $4.01 \\times 10^{2}$ has three; $8.256 \\times 10^{-3}$ has four."
+      }
+     ],
+     "quick": "Leading 0 no; captive 0 yes; trailing 0 only with decimal.",
+     "concepts": [
+      "significant-figures-counting-rules"
+     ]
+    },
+    {
+     "id": "prec-acc-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Precision and accuracy",
+     "text": "Precision refers to the closeness of various measurements for the same quantity. Accuracy is the agreement of a particular value to the true value of the result.",
+     "quick": "Precision = repeats close; accuracy = close to true.",
+     "concepts": [
+      "significant-figures-precision-accuracy"
+     ]
+    },
+    {
+     "id": "prec-acc-para",
+     "type": "para",
+     "level": "core",
+     "text": "If true value is $2.00\\ g$, student A reporting $1.95\\ g$ and $1.93\\ g$ is **precise but not accurate** because values are close to each other but far from true value. Student B reporting $1.94\\ g$ and $2.05\\ g$ is **neither precise nor accurate**. Student C reporting $2.01\\ g$ and $1.99\\ g$ is **both precise and accurate**."
+    },
+    {
+     "id": "prec-acc-table",
+     "type": "table",
+     "level": "core",
+     "title": "Data to illustrate precision and accuracy (true value 2.00 g)",
+     "columns": [
+      "",
+      "Measurement 1",
+      "Measurement 2",
+      "Average (g)"
+     ],
+     "rows": [
+      [
+       "Student A",
+       "$1.95$",
+       "$1.93$",
+       "$1.940$"
+      ],
+      [
+       "Student B",
+       "$1.94$",
+       "$2.05$",
+       "$1.995$"
+      ],
+      [
+       "Student C",
+       "$2.01$",
+       "$1.99$",
+       "$2.000$"
+      ]
+     ],
+     "caption": "A is precise only; B is neither; C is both precise and accurate.",
+     "quick": "A 1.95,1.93 precise; C 2.01,1.99 precise and accurate.",
+     "concepts": [
+      "significant-figures-precision-accuracy"
+     ]
+    },
+    {
+     "id": "sig-arith",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "title": "Significant figures in calculations",
+     "items": [
+      "**Addition and subtraction:** result cannot have more digits to the right of decimal point than any original number. $12.11 + 18.0 + 1.012 = 31.122$, reported as $31.1$ because $18.0$ has only one digit after decimal.",
+      "**Multiplication and division:** result must have no more significant figures than the measurement with the fewest significant figures. $2.5 \\times 1.25 = 3.125$, reported as $3.1$ because $2.5$ has two significant figures."
+     ],
+     "quick": "Add: fewest decimals; multiply: fewest sig figs.",
+     "concepts": [
+      "significant-figures-arithmetic-rounding"
+     ]
+    },
+    {
+     "id": "rounding",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "title": "Rounding off",
+     "items": [
+      "If digit to be removed is more than $5$, preceding number increases by one. $1.386$ rounded to remove $6$ becomes $1.39$.",
+      "If digit to be removed is less than $5$, preceding number is unchanged. $4.334$ rounded to remove $4$ becomes $4.33$.",
+      "If digit to be removed is $5$, preceding number is unchanged if even, increased by one if odd. $6.35$ becomes $6.4$; $6.25$ becomes $6.2$."
+     ],
+     "quick": "Over 5 up; under 5 same; 5: even stays, odd up.",
+     "concepts": [
+      "significant-figures-arithmetic-rounding"
+     ]
+    },
+    {
+     "id": "sig-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "$100$ has only one significant figure, not three. Trailing zeros without a decimal point do not count. Write $1.00 \\times 10^{2}$ for three significant figures.",
+     "quick": "$100$ = 1 sig fig; $1.00\\times10^{2}$ = 3 sig figs.",
+     "concepts": [
+      "significant-figures-counting-rules"
+     ]
+    },
+    {
+     "id": "sig-hook",
+     "type": "hook",
+     "level": "more",
+     "text": "Remember zeros as: leading never, captive always, trailing only with a point."
+    },
+    {
+     "id": "sig-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "NEET asks counting of significant figures ($0.0052$, $0.200$, $100.$) and limiting addition ($31.1$) versus multiplication ($3.1$) results."
+    },
+    {
+     "id": "topper-prec",
+     "type": "topper",
+     "level": "more",
+     "prompt": "Distinguish precision from accuracy with the 2.00 g example.",
+     "average": "Precision is correct measurement and accuracy is also correct measurement.",
+     "topper": "Precision is closeness of various measurements for the same quantity; accuracy is agreement with the true value. For true value 2.00 g: A (1.95 g, 1.93 g) is precise but not accurate; B (1.94 g, 2.05 g) is neither precise nor accurate; C (2.01 g, 1.99 g) is both precise and accurate.",
+     "why": "Both definitions in textbook wording plus all three cases with values and correct verdicts."
+    },
+    {
+     "id": "check-sig",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-sig-1",
+       "q": "Which has four significant figures?",
+       "options": [
+        "$0.0052$",
+        "$0.25\\ mL$",
+        "$2.005$",
+        "$100$"
+       ],
+       "answer": 2,
+       "why": "$2.005$ has captive zeros which are significant; $0.0052$ has two, $100$ without point has one."
+      },
+      {
+       "id": "q-sig-2",
+       "q": "$12.11 + 18.0 + 1.012$ should be reported as",
+       "options": [
+        "$31.122$",
+        "$31.1$",
+        "$31.12$",
+        "$31$"
+       ],
+       "answer": 1,
+       "why": "Addition is limited by fewest decimal places; 18.0 has one place, so 31.122 → 31.1."
+      }
+     ],
+     "explain": {
+      "prompt": "State the rules for significant figures in addition/subtraction versus multiplication/division, with rounding.",
+      "key_points": [
+       "Add/subtract: no more decimal places than fewest-place term (31.1)",
+       "Multiply/divide: no more sig figs than fewest-sig-fig term (3.1)",
+       "Rounding: >5 up, <5 same, 5 to even (6.35→6.4, 6.25→6.2)",
+       "Exact counting numbers have infinite sig figs"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "dimensional-analysis",
+   "id": "5b6c8dfb-b0b9-4a94-b15d-5fb9dbafcbba",
+   "name": "Dimensional analysis",
+   "blocks": [
+    {
+     "id": "dim-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Dimensional analysis",
+     "text": "Dimensional analysis, also called factor label method or unit factor method, converts units from one system to the other by multiplying with unit factors.",
+     "quick": "Dimensional analysis = convert units via unit factors.",
+     "concepts": [
+      "dimensional-analysis-unit-factor"
+     ]
+    },
+    {
+     "id": "unit-factor-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Unit factor",
+     "text": "From an equivalence such as $1\\ in = 2.54\\ cm$, $\\frac{1\\ in}{2.54\\ cm} = 1 = \\frac{2.54\\ cm}{1\\ in}$. Each ratio equals 1 and is called a unit factor. Multiplying a number by it does not change the value, only the units.",
+     "quick": "Unit factor = ratio of equivalent units = $1$.",
+     "concepts": [
+      "dimensional-analysis-unit-factor"
+     ]
+    },
+    {
+     "id": "dim-rule",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "title": "Using unit factors",
+     "items": [
+      "Choose the unit factor whose numerator has the desired units.",
+      "Multiply so unwanted units cancel like numbers.",
+      "Units can be cancelled, divided, multiplied, squared and cubed."
+     ],
+     "quick": "Wanted unit on top; cancel the rest like numbers."
+    },
+    {
+     "id": "dim-inch",
+     "type": "derivation",
+     "level": "core",
+     "title": "3 inch to cm",
+     "given": "$1\\ in = 2.54\\ cm$",
+     "steps": [
+      {
+       "latex": "3\\ in = 3\\ in\\times \\dfrac{2.54\\ cm}{1\\ in}",
+       "why": "Select factor with $cm$ in numerator and $in$ in denominator."
+      },
+      {
+       "latex": "=3\\times 2.54\\ cm=7.62\\ cm",
+       "why": "$in$ cancels; only $cm$ remains."
+      }
+     ],
+     "result": "7.62\\ cm",
+     "quick": "$3\\ in = 3\\times2.54\\ cm = 7.62\\ cm$.",
+     "concepts": [
+      "dimensional-analysis-units-algebra"
+     ]
+    },
+    {
+     "id": "dim-litre",
+     "type": "derivation",
+     "level": "core",
+     "title": "2 L milk to $m^{3}$",
+     "given": "$1\\ L = 1000\\ cm^{3}$; $1\\ m = 100\\ cm$",
+     "steps": [
+      {
+       "latex": "\\left(\\dfrac{1\\ m}{100\\ cm}\\right)^{3}=\\dfrac{1\\ m^{3}}{10^{6}\\ cm^{3}}=1",
+       "why": "Cube the length factor to get a volume factor for $m^{3}$."
+      },
+      {
+       "latex": "2\\ L=2\\times 1000\\ cm^{3}",
+       "why": "Convert litres to $cm^{3}$ first."
+      },
+      {
+       "latex": "2\\times 1000\\ cm^{3}\\times \\dfrac{1\\ m^{3}}{10^{6}\\ cm^{3}}=\\dfrac{2\\ m^{3}}{10^{3}}=2\\times 10^{-3}\\ m^{3}",
+       "why": "$cm^{3}$ cancels, leaving $m^{3}$."
+      }
+     ],
+     "result": "2\\times 10^{-3}\\ m^{3}",
+     "quick": "$2\\ L = 2\\times10^{-3}\\ m^{3}$; cube the length factor.",
+     "concepts": [
+      "dimensional-analysis-cubed-squared"
+     ]
+    },
+    {
+     "id": "dim-days",
+     "type": "derivation",
+     "level": "core",
+     "title": "2 days to seconds",
+     "given": "$1\\ day = 24\\ h$; $1\\ h = 60\\ min$; $1\\ min = 60\\ s$",
+     "steps": [
+      {
+       "latex": "2\\ day\\times \\dfrac{24\\ h}{1\\ day}\\times \\dfrac{60\\ min}{1\\ h}\\times \\dfrac{60\\ s}{1\\ min}",
+       "why": "Multiply unit factors in series so day, h and min cancel in one step."
+      },
+      {
+       "latex": "=2\\times 24\\times 60\\times 60\\ s=172800\\ s",
+       "why": "Only seconds remain."
+      }
+     ],
+     "result": "172800\\ s",
+     "quick": "2 days = $172800\\ s$ via series factors.",
+     "concepts": [
+      "dimensional-analysis-cubed-squared"
+     ]
+    },
+    {
+     "id": "dim-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Multiplying $3\\ in$ by $1\\ in/2.54\\ cm$ leaves $in^{2}/cm$ and is wrong. Use $2.54\\ cm/1\\ in$ so $in$ cancels and $cm$ remains.",
+     "quick": "Flip factor so unwanted unit cancels.",
+     "concepts": [
+      "dimensional-analysis-unit-factor"
+     ]
+    },
+    {
+     "id": "dim-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Conversion questions are solved in one line by chaining factors; check that every unit except the final one cancels."
+    },
+    {
+     "id": "check-dim",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "q-dim-1",
+       "q": "Which unit factor converts 3 in to cm?",
+       "options": [
+        "$\\frac{2.54\\ cm}{1\\ in}$",
+        "$\\frac{1\\ in}{2.54\\ cm}$",
+        "$\\frac{100\\ cm}{1\\ m}$",
+        "$\\frac{1\\ m}{100\\ cm}$"
+       ],
+       "answer": 0,
+       "why": "Numerator must carry the desired unit cm so in cancels: $3\\ in × 2.54\\ cm/1\\ in = 7.62\\ cm$."
+      },
+      {
+       "id": "q-dim-2",
+       "q": "2 L of milk equals",
+       "options": [
+        "$2\\ m^{3}$",
+        "$2 \\times 10^{3}\\ m^{3}$",
+        "$2 \\times 10^{6}\\ m^{3}$",
+        "$2 \\times 10^{-3}\\ m^{3}$"
+       ],
+       "answer": 3,
+       "why": "$2×1000\\ cm³ × 1\\ m³/10⁶\\ cm³ = 2/10³\\ m³ = 2×10⁻³\\ m³$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the unit factor method using the 3 inch to cm example.",
+      "key_points": [
+       "Equivalence 1 in = 2.54 cm gives two factors equal to 1",
+       "Choose 2.54 cm/1 in so in cancels",
+       "Multiply: 3×2.54 cm = 7.62 cm",
+       "Units cancel, multiply, square like numbers"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Scientific notation: $N \\times 10^{n}$, $N$ = 1.000… to 9.999….",
+  "Multiply/divide: operate on N, add/subtract exponents; reset N to 1–10.",
+  "Add/subtract: equalise exponents first, then add/subtract N.",
+  "Significant figures = certain digits + one uncertain digit; ±1 in last digit understood.",
+  "Zeros: leading no, captive yes, trailing only with decimal; $100$=1, $100.$=3, $100.0$=4.",
+  "Precision = closeness of repeats; accuracy = agreement with true value.",
+  "Add/sub: fewest decimal places (31.1); multiply/divide: fewest sig figs (3.1); round >5 up, <5 same, 5 to even.",
+  "Dimensional analysis multiplies by unit factors =1; 3 in =7.62 cm; 2 L =$2\\times10^{-3}\\ m^{3}$; 2 days =172800 s."
+ ]
+}

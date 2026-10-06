@@ -93,8 +93,22 @@ def cached_terms(chapter_id: str) -> list:
                 heads |= {stem(w) for w in norm(t).split()}
         # the unit opener and the chapter's first page (title and contents list) hold no teaching keywords
         start = min([pg for pg, t, st in raw if st == "bold" and "HAPTER" in t] or [0])
+        # figure captions (from the Terra figure manifest) are printed bold but are labels, not keywords
+        caps = []
+        man = os.path.join(ROOT, "backend", "data", "textbook_figures", f"{chapter_id}.json")
+        if os.path.exists(man):
+            caps = [norm(f.get("caption") or "") for f in json.load(open(man, encoding="utf-8")).get("figures") or []]
+        # worked-problem scaffolding ("Problem 1.2", "Solution", "Step 3. Divide each of the mole values …", printed bold
+        # over several lines) is structure too: the step heading and its lower-case continuation lines are skipped
+        scaffold, prev_scaffold = re.compile(r"^(Solution|Problem|Step\s*\d|Answer|Example)\b", re.I), None
         for pg, t, st in raw:
             if pg <= start:
+                continue
+            if scaffold.match(t) or (prev_scaffold == pg and st == "bold" and t[:1].islower()):
+                prev_scaffold = pg
+                continue
+            prev_scaffold = None
+            if any(norm(t) and norm(t) in c for c in caps):
                 continue
             if t.strip().endswith("?") or {stem(w) for w in norm(t).split() if w not in STOP} <= heads:
                 continue

@@ -28,7 +28,7 @@ import chapter_notes as cn  # noqa: E402
 DATA = os.path.join(ROOT, "frontend", "notes", "data", "chapters")
 RUNS = os.path.join(HERE, "compare_runs.json")
 SUMMARY = os.path.join(ROOT, "frontend", "notes", "data", "compare_summary.json")
-TAGS = {"muse-spark-1.3-contributor": "muse", "gpt-6-luna": "luna"}
+TAGS = {"muse-spark-1.3-contributor": "muse", "gpt-6-luna": "luna", "gpt-5.6-terra": "terra"}
 
 
 def run_one(model: str, cfg: dict, folder: str) -> dict:
