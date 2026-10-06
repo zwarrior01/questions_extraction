@@ -3683,6 +3683,156 @@
     // atoms already laid out flat on the page: far ones first (for 3-D molecules), as drawBalls expects
     const placeAtomsFlat = list => list.slice().sort((a, b) => a.z - b.z);
 
+    /* ================================================================ tool: mole_samples (NCERT Chem 11 Fig 1.11, Option A)
+       One mole of several substances side by side, drawn to ONE scale: the same number of particles, 6.022 × 10²³, in
+       very different masses and volumes. Mass = n × molar mass, the molar mass added up from data/elements.json (the
+       book's atomic masses); volume = mass ÷ density (elements: the data's density; compounds: COMPOUNDS below, CRC
+       Handbook, 25 °C unless noted). A solid is drawn as its own volume (crystal density; a loose powder takes more
+       room), as a heap with a 31° slope (a typical angle of repose); a metal as a cube; a liquid in a 100 mL beaker. */
+    const COMPOUNDS = {
+        H2O: { name: 'water', density: 0.9970, look: 'liquid', colour: '#BFE0F7', entity: 'molecules', note: '25 °C' },
+        NaCl: { name: 'sodium chloride', density: 2.165, look: 'crystals', colour: '#F4F4F2', entity: 'formula units (Na⁺Cl⁻)' },
+        C12H22O11: { name: 'sucrose (sugar)', density: 1.587, look: 'crystals', colour: '#FBFAF5', entity: 'molecules' },
+        'CuSO4·5H2O': { name: 'copper sulfate (blue vitriol)', density: 2.286, look: 'crystals', colour: '#2F7FD6', entity: 'formula units' },
+        C6H12O6: { name: 'glucose', density: 1.562, look: 'powder', colour: '#FAF8F0', entity: 'molecules', note: 'α-D-glucose' },
+        C2H5OH: { name: 'ethanol', density: 0.7893, look: 'liquid', colour: '#EAF4FB', entity: 'molecules', note: '20 °C' }
+    };
+    const MOLE_DEFAULT = ['H2O', 'NaCl', 'C12H22O11', 'CuSO4·5H2O', 'Fe', 'S'];
+    // CuSO4·5H2O → CuSO₄·5H₂O: a number at the start of a part counts the part, every other number is a subscript
+    const fmtFormula = f => f.split('·').map(pt => { const m = /^(\d*)(.*)$/.exec(pt); return m[1] + subs(m[2]); }).join('·');
+    function moleSample(key, n) {
+        need();
+        let name, rho, look, colour, entity, M, src;
+        if (COMPOUNDS[key]) {
+            const c = COMPOUNDS[key];
+            const counts = {};
+            key.split('·').forEach(part => Object.entries(countAtoms(part)).forEach(([el, k]) => { counts[el] = (counts[el] || 0) + k; }));
+            M = Object.entries(counts).reduce((a, [el, k]) => { if (!BY[el]) throw new Error(`unknown element ${el}`); return a + k * V(BY[el], 'atomic_mass'); }, 0);
+            ({ name, look, colour, entity } = c); rho = c.density; src = `CRC Handbook${c.note ? ` (${c.note})` : ''}`;
+        } else {
+            const e = BY[key];
+            if (!e) throw new Error(`unknown substance "${key}"`);
+            const st = V(e, 'state');
+            if (st === 'gas' || !V(e, 'density')) throw new Error(`${key} is a gas at room temperature: one mole fills about 24.8 L (see gas_volumes)`);
+            name = V(e, 'name').toLowerCase(); rho = V(e, 'density'); M = V(e, 'atomic_mass'); entity = 'atoms'; src = 'data/elements.json';
+            look = st === 'liquid' ? 'liquid' : V(e, 'metal_type') === 'metal' ? 'metal' : 'powder';
+            colour = V(e, 'cpk_colour') || '#9AA0A8';
+        }
+        const mass = n * M, vol = mass / rho;
+        return { key, formula: COMPOUNDS[key] ? fmtFormula(key) : key, name, molar_mass: Math.round(M * 1000) / 1000, moles: n, mass_g: mass, volume_cm3: vol, density: rho,
+            particles: n * SCI.K.NA, entity, look, colour, source: src };
+    }
+    // size on the page at 1 px per cm: a heap (radius r, height 0.6 r), a cube (side a) or a beaker (fixed, 5 cm across)
+    const heapR = v => Math.cbrt(3 * v / (Math.PI * 0.6));
+    const footprint = s => (s.look === 'liquid' ? 6 : s.look === 'metal' ? 1.5 * Math.cbrt(s.volume_cm3) + 1.5 : 2 * heapR(s.volume_cm3) + 1.6);
+    F.register('mole_samples', {
+        title: 'One mole of various substances, drawn to scale (same number of particles, different mass and volume)',
+        use_when: 'The mole and molar mass (NCERT Chem 11 Fig 1.11, §1.8; Ch 1 problems): one mole of water, salt, sugar, '
+            + 'copper sulfate, iron, sulfur … each 6.022 × 10²³ particles, mass = molar mass (from the data), volume = mass ÷ '
+            + 'density, all drawn to one scale. A slider changes the number of moles; tap the chips to choose substances.',
+        subjects: ['Chemistry'],
+        params: {
+            substances: { type: 'array', desc: `up to 6: compounds ${Object.keys(COMPOUNDS).join(', ')} or any solid or liquid element symbol (default ${MOLE_DEFAULT.join(', ')})` },
+            moles: { type: 'number', min: 0.1, max: 3, desc: 'amount of each, mol (a slider; default 1)' },
+            chips: { type: 'boolean', desc: 'show the substance chips to tap (the understanding view)' },
+            values: { type: 'boolean', desc: 'false hides the masses and volumes' }
+        },
+        parts: 'sample-<key> for each sample, scale',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            const list = p.substances || MOLE_DEFAULT;
+            if (!list.length || list.length > 6) return ['substances: 1 to 6'];
+            if (new Set(list).size !== list.length) return ['substances: each once'];
+            list.forEach(k => { try { moleSample(k, 1); } catch (e) { errs.push(e.message); } });
+            return errs;
+        },
+        controls: p => (p.moles != null ? [{ param: 'moles', label: 'amount', min: 0.1, max: 3, step: 0.1, unit: 'mol' }] : []),
+        act(p, action) {
+            const m = /^sub:(.+)$/.exec(action || '');
+            if (!m || !p.chips) return null;
+            const list = (p.substances || MOLE_DEFAULT).slice(), i = list.indexOf(m[1]);
+            if (i >= 0) { if (list.length > 1) list.splice(i, 1); else return null; } else if (list.length < 6) list.push(m[1]); else return null;
+            return Object.assign({}, p, { substances: list });
+        },
+        compute(p) {
+            const n = p.moles || 1, list = (p.substances || MOLE_DEFAULT).map(k => moleSample(k, n));
+            return { moles: n, avogadro: SCI.K.NA, samples: list.map(s => Object.assign({}, s, { mass_g: Math.round(s.mass_g * 1000) / 1000, volume_cm3: Math.round(s.volume_cm3 * 100) / 100 })) };
+        },
+        readout(p) {
+            const c = this.compute(p), sci = v => { const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(3)} × 10${sup(e)}`; };
+            return [['each', `${num(c.moles, 1)} mol = ${sci(c.moles * c.avogadro)} particles`]].concat(c.samples.map(s => [s.formula, `${num(s.mass_g, 2)} g, ${num(s.volume_cm3, 1)} cm³`]));
+        },
+        render(p, id, label) {
+            const n = p.moles || 1, list = (p.substances || MOLE_DEFAULT).map(k => moleSample(k, n)), P = F.paint;
+            const cols = 3, cw = 220, chH = p.chips ? 56 : 0, top = (p.moles != null || p.chips ? 62 : 14) + chH, rows = Math.ceil(list.length / cols), chh = 222;
+            const W = cols * cw + 20, H = top + rows * chh + 34;
+            const k = Math.min(14, 172 / Math.max(...list.map(footprint)));            // px per cm, the same for every sample
+            let s = `<defs>${P.glassDefs(id)}</defs>`;
+            const sci = v => { const e = Math.floor(Math.log10(v)); return `${num(v / 10 ** e, 3)} × 10${sup(e)}`; };
+            list.forEach((smp, i) => {
+                const cx = 10 + (i % cols) * cw + cw / 2, base = top + Math.floor(i / cols) * chh + 128;
+                const gid = `${id}-s${i}`;
+                let g = '';
+                if (smp.look === 'liquid') {
+                    // a 100 mL beaker drawn to scale: 5 cm across inside, 7 cm tall
+                    const bw = 5 * k, bh = 7 * k, bx = cx - bw / 2, by = base - bh, bk = P.beaker(gid, bx, by, bw, bh, { marks: 4 });
+                    const level = smp.volume_cm3 / (Math.PI * 2.5 * 2.5) * k;
+                    g += `<defs>${P.glassDefs(gid)}</defs>${bk.back}${P.beakerLiquid(bk, bx, bw, bh, Math.min(level, bh - 2), ...(COMPOUNDS[smp.key] ? [P.mix(smp.colour, '#4C93D6', 0.55) + 'D8', P.mix(smp.colour, '#9CC8EE', 0.4)] : [P.mix(smp.colour, '#6E7480', 0.45), P.mix(smp.colour, '#FFFFFF', 0.3)]))}${bk.front}`;
+                    if (level > bh) g += tx(cx, by - 8, 'more than the beaker holds', { size: 12, anchor: 'middle', color: C.plus });
+                } else if (smp.look === 'metal') {
+                    const a = Math.cbrt(smp.volume_cm3) * k, d = a * 0.45, x0 = cx - (a + d) / 2, y0 = base - 6;
+                    const col = smp.colour;
+                    g += `<ellipse cx="${num(cx, 1)}" cy="${num(base - 2, 1)}" rx="${num(Math.max(a, 20) * 0.9 + 12, 1)}" ry="7" style="fill:url(#${id}-gl);stroke:${P.EDGE}" stroke-width="1"/>`;
+                    g += `<path d="M${num(x0, 1)},${num(y0, 1)} h${num(a, 1)} v${num(-a, 1)} h${num(-a, 1)} Z" style="fill:${P.mix(col, '#9AA0A8', 0.35)};stroke:${P.mix(col, '#000000', 0.5)}" stroke-width="1"/>`
+                        + `<path d="M${num(x0, 1)},${num(y0 - a, 1)} l${num(d, 1)},${num(-d * 0.6, 1)} h${num(a, 1)} l${num(-d, 1)},${num(d * 0.6, 1)} Z" style="fill:${P.mix(col, '#FFFFFF', 0.35)};stroke:${P.mix(col, '#000000', 0.5)}" stroke-width="1"/>`
+                        + `<path d="M${num(x0 + a, 1)},${num(y0, 1)} l${num(d, 1)},${num(-d * 0.6, 1)} v${num(-a, 1)} l${num(-d, 1)},${num(d * 0.6, 1)} Z" style="fill:${P.mix(col, '#000000', 0.3)};stroke:${P.mix(col, '#000000', 0.5)}" stroke-width="1"/>`;
+                } else {
+                    // a heap on a watch glass, its volume the sample's: r³ = 3V / (0.6 π)
+                    const r = heapR(smp.volume_cm3) * k, h = 0.6 * r, ry = Math.max(4, r * 0.22), col = smp.colour, rnd = P.rand(17 + i);
+                    g += `<defs><radialGradient id="${gid}-h" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="${P.mix(col, '#FFFFFF', 0.55)}"/><stop offset="0.6" stop-color="${col}"/><stop offset="1" stop-color="${P.mix(col, '#000000', P.lum(col) > 0.85 ? 0.22 : 0.35)}"/></radialGradient></defs>`;
+                    g += `<ellipse cx="${num(cx, 1)}" cy="${num(base, 1)}" rx="${num(r + 0.8 * k + 6, 1)}" ry="${num(ry + 4, 1)}" style="fill:url(#${id}-gl);stroke:${P.EDGE}" stroke-width="1.1"/>`;
+                    g += `<path d="M${num(cx - r, 1)},${num(base - 2, 1)} C${num(cx - r * 0.55, 1)},${num(base - h * 0.75, 1)} ${num(cx - r * 0.18, 1)},${num(base - h, 1)} ${num(cx, 1)},${num(base - h, 1)} C${num(cx + r * 0.18, 1)},${num(base - h, 1)} ${num(cx + r * 0.55, 1)},${num(base - h * 0.75, 1)} ${num(cx + r, 1)},${num(base - 2, 1)} A${num(r, 1)},${num(ry, 1)} 0 0 1 ${num(cx - r, 1)},${num(base - 2, 1)} Z" style="fill:url(#${gid}-h);stroke:${P.mix(col, '#000000', 0.3)}" stroke-width=".8"/>`;
+                    // grains or crystals on the surface
+                    const nG = Math.round(40 * r / 60) + 8;
+                    for (let j = 0; j < nG; j++) {
+                        const u = rnd() * 2 - 1, v = rnd(), x = cx + u * r * 0.9 * (1 - v * 0.6), y = base - 4 - v * h * 0.9 * (1 - Math.abs(u) * 0.5);
+                        const z = smp.look === 'crystals' ? 1.6 + rnd() * 2.2 : 1 + rnd();
+                        g += smp.look === 'crystals' ? `<path d="M${num(x, 1)},${num(y - z, 1)} l${num(z, 1)},${num(z, 1)} l${num(-z, 1)},${num(z, 1)} l${num(-z, 1)},${num(-z, 1)} Z" style="fill:${P.mix(col, rnd() > 0.5 ? '#FFFFFF' : '#000000', 0.25)};opacity:.8"/>`
+                            : `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(z, 1)}" style="fill:${P.mix(col, rnd() > 0.5 ? '#FFFFFF' : '#000000', 0.2)};opacity:.7"/>`;
+                    }
+                }
+                const ty = base + 38;
+                g += tx(cx, ty, smp.name.charAt(0).toUpperCase() + smp.name.slice(1), { size: 15.5, anchor: 'middle', weight: 700 }) + tx(cx, ty + 18, smp.formula, { size: 15, anchor: 'middle' });
+                if (p.values !== false) g += tx(cx, ty + 36, `${num(smp.mass_g, 2)} g · ${num(smp.volume_cm3, 1)} cm³`, { size: 13.5, anchor: 'middle', color: C.ink })
+                    + tx(cx, ty + 52, `${sci(smp.particles)} ${smp.entity.replace(/ \(.*\)$/, '')}`, { size: 12.5, anchor: 'middle', color: C.pencil });
+                s += `<g data-figpart="${esc(id)}:sample-${esc(smp.key)}">${g}</g>`;
+            });
+            // the scale: every sample is drawn at k px per cm
+            const sy = H - 14;
+            s += `<g data-figpart="${esc(id)}:scale">${line(W - 30 - 2 * k, sy, W - 30, sy, C.ink, 2)}${line(W - 30 - 2 * k, sy - 5, W - 30 - 2 * k, sy + 5, C.ink, 1.4)}${line(W - 30, sy - 5, W - 30, sy + 5, C.ink, 1.4)}`
+                + tx(W - 36 - 2 * k, sy + 4, 'all to one scale: 2 cm', { size: 12.5, anchor: 'end', color: C.pencil }) + '</g>';
+            if (p.moles != null || p.chips) {
+                s += tx(16, 28, `${num(n, 1)} mol of each: the same number of particles, ${sci(n * SCI.K.NA)}`, { size: 19, weight: 700 })
+                    + tx(16, 49, 'mass = moles × molar mass; volume = mass ÷ density', { size: 14, color: C.pencil });
+            }
+            if (p.chips) {
+                const pool = Object.keys(COMPOUNDS).concat(['Fe', 'Cu', 'Al', 'S', 'C', 'Hg', 'Au', 'Pb']), chosen = new Set(list.map(x => x.key));
+                let x = 16, y = 62;
+                pool.forEach(key => {
+                    const lbl = COMPOUNDS[key] ? fmtFormula(key) : key, w = lbl.length * 8 + 22, on = chosen.has(key);
+                    if (x + w > W - 10) { x = 16; y += 28; }
+                    s += `<g data-act="sub:${esc(key)}" tabindex="0" role="button" aria-label="${esc(lbl)}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="22" rx="11" style="fill:${on ? C.ink : 'var(--paper, #fff)'};stroke:${C.ink}" stroke-width="1"/>`
+                        + tx(x + w / 2, y + 16, lbl, { size: 13, anchor: 'middle', color: on ? 'var(--paper, #fff)' : C.ink }) + '</g>';
+                    x += w + 6;
+                });
+            }
+            return svgWrap(id, W, H, s, label || 'One mole of various substances');
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -3693,7 +3843,8 @@
         atomFacts, ieFacts, pairFacts, sup, subs, fmtInt,
         particles: { facts: particleFacts, positions: particlePositions, substance: substanceOf, WATER },
         molecule: { atoms: moleculeAtoms, facts: moleculeFacts, place: placeAtoms, balls: drawBalls, grads: ballGrads, vdw, MOLS },
-        gas: { scene: gasScene, REACTIONS }
+        gas: { scene: gasScene, REACTIONS },
+        mole: { sample: moleSample, heapR, COMPOUNDS, DEFAULT: MOLE_DEFAULT }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

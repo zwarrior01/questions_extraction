@@ -325,6 +325,41 @@ const draws = (tool, p) => { try { F.render(tool, p, { id: 'chk' }); return true
     ok('refuses an unknown weight', F.validate('balance', { mass_g: 1, weights: ['3g'] }).length > 0);
 }
 
+/* ---- 9. mole_samples (Fig 1.11, Option A) */
+{
+    const S = (k, n = 1) => F.chem.mole.sample(k, n), am = s => F.chem.element(s).atomic_mass.value;
+    near('water: M = 2 × 1.008 + 16.00 = 18.016 g/mol', S('H2O').molar_mass, 2 * am('H') + am('O'), 5e-4);
+    near('… 18.016 g fills 18.07 cm³ (ρ 0.9970)', S('H2O').volume_cm3, 18.016 / 0.997, 0.001);
+    near('sodium chloride: M = Na + Cl from the data', S('NaCl').molar_mass, am('Na') + am('Cl'), 5e-4);
+    near('sucrose C₁₂H₂₂O₁₁: M = 342.30', S('C12H22O11').molar_mass, 12 * am('C') + 22 * am('H') + 11 * am('O'), 5e-4);
+    near('… about 342.3 g', S('C12H22O11').mass_g, 342.3, 0.1);
+    near('copper sulfate CuSO₄·5H₂O: M = Cu + S + 9 O + 10 H', S('CuSO4·5H2O').molar_mass, am('Cu') + am('S') + 9 * am('O') + 10 * am('H'), 5e-4);
+    near('glucose (Problem 1.1): 180.16 g/mol', S('C6H12O6').molar_mass, 6 * am('C') + 12 * am('H') + 6 * am('O'), 5e-4);
+    near('iron: 55.85 g fill 7.09 cm³ (ρ 7.874)', S('Fe').volume_cm3, 55.85 / 7.874, 1e-6);
+    near('sulfur: 32.06 g, 15.5 cm³', S('S').volume_cm3, 32.06 / 2.067, 1e-6);
+    near('every sample: 6.02214076 × 10²³ particles', S('NaCl').particles, 6.02214076e23, 1);
+    near('0.5 mol: half the particles', S('Fe', 0.5).particles, 3.01107038e23, 1);
+    near('2 mol of water: 36.03 g', S('H2O', 2).mass_g, 2 * (2 * am('H') + am('O')), 1e-9);
+    ok('formula written CuSO₄·5H₂O', S('CuSO4·5H2O').formula === 'CuSO₄·5H₂O', S('CuSO4·5H2O').formula);
+    ok('entities: molecules for water, formula units for salt, atoms for iron', S('H2O').entity === 'molecules' && /formula units/.test(S('NaCl').entity) && S('Fe').entity === 'atoms');
+    ok('looks: water liquid, iron metal, sulfur powder, mercury liquid', S('H2O').look === 'liquid' && S('Fe').look === 'metal' && S('S').look === 'powder' && S('Hg').look === 'liquid');
+    // drawn to one scale: a heap's volume is its sample's
+    near('heap radius from r³ = 3V/(0.6π): sucrose 7.0 cm', F.chem.mole.heapR(S('C12H22O11').volume_cm3), 7.0, 0.05);
+    near('sucrose heap twice as wide as salt (8× the volume)', F.chem.mole.heapR(S('C12H22O11').volume_cm3) / F.chem.mole.heapR(S('NaCl').volume_cm3), Math.cbrt(S('C12H22O11').volume_cm3 / S('NaCl').volume_cm3), 1e-9);
+    const sb = F.render('mole_samples', {}, { id: 'chk' });
+    ['water', 'sodium chloride', 'sucrose (sugar)', 'copper sulfate (blue vitriol)', 'iron', 'sulfur'].forEach(n => ok(`book view shows ${n}`, sb.toLowerCase().includes(`>${n}<`)));
+    ok('book view: six samples', (sb.match(/data-figpart="chk:sample-/g) || []).length === 6);
+    const t = F.families.mole_samples;
+    ok('chip adds a substance', t.act({ chips: true, substances: ['H2O'] }, 'sub:Fe').substances.join() === 'H2O,Fe');
+    ok('chip removes it again', t.act({ chips: true, substances: ['H2O', 'Fe'] }, 'sub:Fe').substances.join() === 'H2O');
+    ok('cannot remove the last one', t.act({ chips: true, substances: ['H2O'] }, 'sub:H2O') === null);
+    ok('at most six', t.act({ chips: true, substances: ['H2O', 'NaCl', 'C12H22O11', 'CuSO4·5H2O', 'Fe', 'S'] }, 'sub:Cu') === null);
+    for (const p of [{}, { moles: 2 }, { moles: 0.1, chips: true }, { substances: ['Hg', 'Au', 'C2H5OH'], moles: 3 }, { substances: ['Na'], values: false }]) ok(`mole_samples ${JSON.stringify(p)} draws`, draws('mole_samples', p) === true, draws('mole_samples', p));
+    ok('refuses a gas', /24\.8 L/.test(F.validate('mole_samples', { substances: ['O'] }).join()));
+    ok('refuses an unknown substance', F.validate('mole_samples', { substances: ['Xy'] }).length > 0);
+    ok('refuses seven', F.validate('mole_samples', { substances: ['H2O', 'NaCl', 'C12H22O11', 'CuSO4·5H2O', 'Fe', 'S', 'Cu'] }).length > 0);
+}
+
 console.log(`Chem 11 Ch 1 tools: ${pass} checks pass, ${fails.length} fail`);
 fails.forEach(f => console.log('  FAIL', f));
 process.exit(fails.length ? 1 : 0);
