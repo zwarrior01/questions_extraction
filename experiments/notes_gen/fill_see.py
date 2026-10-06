@@ -7,7 +7,8 @@ data, Jev checks every fact against the textbook section, and the proposals wait
 
 Writes experiments/notes_gen/see_runs/<chapter_id>.json (proposals, problems, Jev verdicts, tokens). --apply puts every
 proposal not marked "drop": true into block.see of the note files. Nothing goes to the database.
-Tools: frontend/notes/explainers.js (word_roots, timeline, part_whole, sort); checks: notes_core.see_problems.
+Tools: frontend/notes/explainers*.js (gallery: explainers.html; list: experiments/notes_gen/EXPLAINER_TOOLS.md);
+checks: notes_core.see_problems. Chemistry tools are offered only for chemistry chapters (default_types).
 """
 
 import json
@@ -85,7 +86,55 @@ TOOLS = {"word_roots": """
   {"title": "...", "items": [{"word": "Lazy", "stands_for": "Length: metre"}]}
   Each word starts with the first letter of what it stands for, and the words read as a memorable phrase. Only for a
   list the source gives and exams ask for in full.""",
+    "faded": """
+- faded: a worked example that hands over to the student: early steps shown, later steps ask "what next?" first.
+  {"title": "...", "problem": "...", "steps": [{"show": "...", "say": "...", "ask": {"prompt": "...", "choices": ["...", "..."],
+   "answer": <index of the right choice>, "why": ["why choice 0 is wrong", "", ...]}}], "result": "..."}
+  The first step has no ask; 1-3 later steps ask. Wrong choices are the mistakes students really make, each with its
+  reason. Use the source's own worked problem or one with the same method.""",
+    "spot_mistake": """
+- spot_mistake: a full solution with ONE classic error for the student to find.
+  {"title": "...", "problem": "...", "lines": ["...", "...", "..."], "wrong": <index of the wrong line>, "why": "...", "fix": "..."}
+  3-6 lines. The error must be the one the source (or its trap) warns about; every other line correct.""",
+    "equation": """
+- equation: a chemical equation to balance. Code finds the coefficients, counts atoms per side and walks the student
+  through balancing by inspection; it also has a "try it yourself" mode.
+  {"title": "...", "equation": "C3H8(g) + O2(g) -> CO2(g) + H2O(l)"}
+  Plain formulas (not $...$): Ca(OH)2, CuSO4.5H2O, charges as SO4^2- or Fe^3+, states (g) (l) (s) (aq). Leave the
+  coefficients out (code finds them) or write the book's; written coefficients must balance. For equations the
+  source balances or asks to balance.""",
+    "reaction_particles": """
+- reaction_particles: the reactant molecules break up and their atoms regroup into the products; the atom tally never
+  changes (conservation of atoms and mass). {"title": "...", "equation": "CH4 + O2 -> CO2 + H2O"}
+  Small molecules only (code refuses more than 60 atoms). Where the source states that atoms are rearranged or that
+  a balanced equation has equal atoms on both sides.""",
+    "formula_mass": """
+- formula_mass: a formula split into atoms × atomic mass, giving the molecular/molar mass and each element's mass per cent.
+  {"title": "...", "formula": "C2H5OH", "unit": "u" | "g mol^-1", "masses": {"C": 12.01, "H": 1.008, "O": 16.00}}
+  masses: the atomic masses the source uses in that calculation (code has NCERT values otherwise).""",
+    "empirical": """
+- empirical: mass per cent → grams in 100 g → moles → ÷ smallest → whole numbers → empirical formula (→ molecular
+  formula with molar_mass). Shows the "dividing percentages" mistake too.
+  {"title": "...", "composition": [{"el": "C", "percent": 24.27}], "molar_mass": 98.96, "masses": {...}, "expect": "C2H4Cl2"}
+  expect: the formula the source gets (code checks it).""",
+    "mole_bridge": """
+- mole_bridge: stoichiometry as a route through moles: given amount → moles → mole ratio from the equation → moles →
+  wanted amount. Code computes every number; the student can change the starting amount.
+  {"title": "...", "equation": "CH4 + 2O2 -> CO2 + 2H2O", "given": {"formula": "CH4", "amount": 16, "unit": "g"},
+   "find": {"formula": "H2O", "unit": "g"}, "masses": {"C": 12, "H": 1, "O": 16}}
+  units: g, mol, particles, L (gas at STP, 22.7 L mol^-1). masses: as the source's problem rounds them; a whole
+  formula may be given ("NH3": 17.0).""",
+    "limiting": """
+- limiting: which reactant runs out first, how much product forms and how much of the other is left.
+  {"title": "...", "equation": "N2 + 3H2 -> 2NH3", "amounts": [{"formula": "N2", "amount": 50.0, "unit": "kg"},
+   {"formula": "H2", "amount": 10.0, "unit": "kg"}], "masses": {...}}
+  units: g, kg, mol, molecules (small whole numbers also draw the molecules), particles, L.""",
+    "electron_fill": """
+- electron_fill: electronic configuration built one electron at a time, each step labelled Aufbau, Pauli or Hund;
+  exceptions (Cr, Cu, ...) then show the real configuration and why. {"title": "...", "element": "Cr", "core": true}
+  core: start from the noble-gas core (default for Z > 20).""",
 }
+CHEM_TOOLS = ["equation", "reaction_particles", "formula_mass", "empirical", "mole_bridge", "limiting", "electron_fill"]
 
 RULES = """
 ## Rules
@@ -96,7 +145,8 @@ RULES = """
   lists (marked [has: ...]).
 - Every fact, number, date and group membership comes from the source section.
 - Attach each explainer to the block whose text it explains ("block": "<block id>" from the outline).
-- Maths and chemical formulas go in $...$ (not in unit_chain units). Keep every text short.
+- Maths and chemical formulas go in $...$, except unit_chain units and the chemistry tools' equation, formula and
+  amount fields, which are plain ("CH4 + 2O2 -> CO2 + 2H2O"). Keep every text short.
 - "label" (optional): the chip text, e.g. "Try sorting: contact or non-contact".
 
 Output ONLY JSON: {"see": [{"block": "<id>", "type": "<one of the tools above>", "label": "...", "data": {...}}]}
@@ -105,6 +155,11 @@ Output ONLY JSON: {"see": [{"block": "<id>", "type": "<one of the tools above>",
 
 def spec(types=None) -> str:
     return HEAD + "".join(TOOLS[t] for t in (types or TOOLS)) + "\n" + RULES
+
+
+def default_types(subject: str) -> list:
+    """The chemistry tools are offered only for chemistry chapters (the rest of the list suits every subject)."""
+    return [t for t in TOOLS if t not in CHEM_TOOLS or "chem" in (subject or "").lower()]
 
 
 SPEC = spec()
@@ -178,7 +233,22 @@ def claims(p: dict) -> list:
                 + [f"This is true of {d.get('b')} but not of {d.get('a')}: {x}" for x in d.get("only_b") or []])
     if t == "mnemonic":
         return [f"The list being remembered includes: {x.get('stands_for')}" for x in d.get("items") or []]
-    return []   # unit_chain: code checks the arithmetic and the units exactly
+    if t in ("equation", "reaction_particles"):
+        return [f"The source discusses the reaction {d.get('equation')}."]
+    if t == "empirical":
+        comp = ", ".join("%s%% %s" % (c.get("percent"), c.get("el")) for c in d.get("composition") or [])
+        return [f"The source gives a compound with {comp}."]
+    if t in ("mole_bridge", "limiting"):
+        am = [d.get("given") or {}] if t == "mole_bridge" else d.get("amounts") or []
+        amounts = ", ".join("%s %s of %s" % (a.get("amount"), a.get("unit"), a.get("formula")) for a in am)
+        return [f"The source uses the reaction {d.get('equation')} with {amounts}."]
+    if t == "faded":
+        return [f"{s.get('say')} ({s.get('show')})" for s in d.get("steps") or []]
+    if t == "spot_mistake":
+        lines, w = d.get("lines") or [], d.get("wrong")
+        bad = lines[w] if isinstance(w, int) and 0 <= w < len(lines) else ""
+        return [f"This is a mistake: {bad}. Reason: {d.get('why')}", f"The correct working is: {d.get('fix')}"]
+    return []   # unit_chain, formula_mass, electron_fill: code computes everything from the data
 
 
 def jev_check(proposals: list, source: str) -> dict:
@@ -273,6 +343,7 @@ def main():
     if types and any(t not in TOOLS for t in types):
         raise SystemExit(f"--types must be from {sorted(TOOLS)}")
     chapter, cfgs, _ = cn.topic_configs(chapter_id, only, propose=False)
+    types = types or default_types(chapter.get("subject"))
     print(f"{chapter['subject']} Ch {chapter['number']} {chapter['name']}: {len(cfgs)} topics, model {model}, tools {types or 'all'}", flush=True)
     def safe(c):   # one failed call (e.g. the openai client's import race when threads start together) must not lose the rest
         for attempt in (1, 2):

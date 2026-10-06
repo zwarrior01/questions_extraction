@@ -243,12 +243,67 @@ PHASE3 = {
 }
 
 
+# Phase 4 (Oct 7): chemistry tools that compute from formulas (explainers-chem.js) and the learning tools
+# (explainers-learn.js). Masses are the ones each worked problem uses, so the tools print the book's numbers.
+BOOK_112 = {"H": 1.008, "C": 12.01, "Cl": 35.453}
+PHASE4 = {
+    "1.7": {
+        "glucose-problem": [{"type": "formula_mass", "data": {"title": "Problem 1.1: glucose, atom by atom", "formula": "C6H12O6",
+                                                              "unit": "u", "masses": {"C": 12.011, "H": 1.008, "O": 16.00}, "expect": 180.162}}],
+        "subscript-trap": [{"type": "spot_mistake", "data": {"title": "Molecular mass of water", "problem": "Find the molecular mass of $H_2O$ (H = $1.008\\ \\mathrm{u}$, O = $16.00\\ \\mathrm{u}$).",
+            "lines": ["$H_2O$ has hydrogen and oxygen.", "Molecular mass $= 1.008 + 2(16.00)$", "$= 33.008\\ \\mathrm{u}$"],
+            "wrong": 1, "why": "The subscript 2 belongs to H, the element just before it; oxygen has no subscript, so there is one O atom.",
+            "fix": "$2(1.008) + 16.00 = 18.016\\ \\mathrm{u}$"}}],
+    },
+    "1.8": {
+        "molar-mass-examples": [{"type": "faded", "label": "Try the next step: grams to moles", "data": {
+            "title": "How many moles are in 36.04 g of water?", "problem": "Find the amount of water, in moles, in $36.04\\ \\mathrm{g}$ of $H_2O$.",
+            "steps": [
+                {"show": "$n = \\dfrac{\\text{mass}}{\\text{molar mass}}$", "say": "The molar mass is the mass of one mole, so dividing by it counts the moles."},
+                {"show": "$M(H_2O) = 2(1.008) + 16.00 = 18.02\\ \\mathrm{g\\ mol^{-1}}$", "say": "Molar mass in grams = molecular mass in u.",
+                 "ask": {"prompt": "What is the molar mass of water?", "choices": ["$17.01\\ \\mathrm{g\\ mol^{-1}}$", "$18.02\\ \\mathrm{g\\ mol^{-1}}$", "$34.02\\ \\mathrm{g\\ mol^{-1}}$"],
+                         "answer": 1, "why": ["That counts one H atom; water has two.", "", "That counts two O atoms; water has one."]}},
+                {"show": "$n = \\dfrac{36.04\\ \\mathrm{g}}{18.02\\ \\mathrm{g\\ mol^{-1}}} = 2.000\\ \\mathrm{mol}$", "say": "Grams cancel and mol is left.",
+                 "ask": {"prompt": "Now finish it: how many moles?", "choices": ["$649.4\\ \\mathrm{mol}$", "$0.5000\\ \\mathrm{mol}$", "$2.000\\ \\mathrm{mol}$"],
+                         "answer": 2, "why": ["That multiplies; divide the mass by the molar mass.", "That divides the wrong way round (molar mass ÷ mass).", ""]}}],
+            "result": "$36.04\\ \\mathrm{g}$ of water is $2.000\\ \\mathrm{mol}$, that is $2\\times6.022\\times10^{23}$ molecules."}}],
+    },
+    "1.9": {
+        "water-percent": [{"type": "formula_mass", "label": "Break down the mass: ethanol", "data": {"title": "Ethanol: where its mass per cent comes from",
+                                                        "formula": "C2H5OH", "masses": {"C": 12.01, "H": 1.008, "O": 16.00}}}],
+        "problem-1-2": [{"type": "empirical", "data": {"title": "Problem 1.2, column by column",
+            "composition": [{"el": "C", "percent": 24.27}, {"el": "H", "percent": 4.07}, {"el": "Cl", "percent": 71.65}],
+            "molar_mass": 98.96, "masses": BOOK_112, "expect": "C2H4Cl2"}}],
+        "moles-trap": [{"type": "spot_mistake", "data": {"title": "Problem 1.2 done the wrong way", "problem": "4.07% H, 24.27% C and 71.65% Cl: find the empirical formula.",
+            "lines": ["Take 100 g: H 4.07 g, C 24.27 g, Cl 71.65 g.", "Divide each by the smallest, 4.07: H 1, C 5.96, Cl 17.6.",
+                      "Round: H 1, C 6, Cl 18, so the formula is $C_6HCl_{18}$."],
+            "wrong": 1, "why": "Masses were divided, not moles. A formula counts atoms, and one Cl atom is about 35 times heavier than one H atom.",
+            "fix": "Moles first: H $4.07/1.008=4.04$, C $24.27/12.01=2.021$, Cl $71.65/35.453=2.021$; ÷ 2.021 gives $CH_2Cl$."}}],
+    },
+    "1.10": {
+        "balance-def": [{"type": "reaction_particles", "data": {"title": "Burning methane at the level of atoms", "equation": "CH4 + 2O2 -> CO2 + 2H2O"}}],
+        "balance-examples": [{"type": "equation", "data": {"title": "The book's unbalanced example", "equation": "P4(s) + O2(g) -> P4O10(s)"}}],
+        "methane-water-problem": [{"type": "mole_bridge", "data": {"title": "Problem 1.3 as a route through moles", "equation": "CH4 + 2O2 -> CO2 + 2H2O",
+            "given": {"formula": "CH4", "amount": 16, "unit": "g"}, "find": {"formula": "H2O", "unit": "g"}, "masses": {"C": 12, "H": 1, "O": 16}}}],
+        "methane-carbon-dioxide": [{"type": "mole_bridge", "data": {"title": "Problem 1.4 as a route through moles", "equation": "CH4 + 2O2 -> CO2 + 2H2O",
+            "given": {"formula": "CO2", "amount": 22, "unit": "g"}, "find": {"formula": "CH4", "unit": "mol"}, "masses": {"C": 12, "H": 1, "O": 16}}}],
+        "limiting-idea": [{"type": "limiting", "label": "Which runs out first? (molecules)", "data": {"title": "5 $N_2$ molecules meet 9 $H_2$ molecules",
+            "equation": "N2 + 3H2 -> 2NH3", "amounts": [{"formula": "N2", "amount": 5, "unit": "molecules"}, {"formula": "H2", "amount": 9, "unit": "molecules"}]}}],
+        "ammonia-problem": [{"type": "limiting", "data": {"title": "Problem 1.5", "equation": "N2 + 3H2 -> 2NH3",
+            "amounts": [{"formula": "N2", "amount": 50.0, "unit": "kg"}, {"formula": "H2", "amount": 10.0, "unit": "kg"}],
+            "masses": {"N2": 28.0, "H2": 2.016, "NH3": 17.0}}}],
+    },
+}
+# the propane step_through is replaced by the equation tool, which shows the same steps and lets the student try
+PHASE3["1.10"]["propane-steps"] = [{"type": "equation", "data": {"title": "Balancing the combustion of propane", "equation": "C3H8(g) + O2(g) -> CO2(g) + H2O(l)"}}]
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.path.insert(0, os.path.join(ROOT, "experiments", "notes_gen"))
     import notes_core as core
     merged = {n: {b: list(v) for b, v in blocks.items()} for n, blocks in SEE.items()}
-    for n, blocks in PHASE3.items():
+    for n, blocks in list(PHASE3.items()) + list(PHASE4.items()):
         for b, v in blocks.items():
             merged.setdefault(n, {}).setdefault(b, []).extend(v)
     for num, by_block in merged.items():

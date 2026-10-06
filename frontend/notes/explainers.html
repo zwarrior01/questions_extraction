@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explainer Tools · Q-Extract AI</title>
+    <meta name="description" content="The 'See it' explainer tools: reusable visual explanations a model fills with data and code checks and draws.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="notes.css?v=20">
+    <link rel="stylesheet" href="explainers.css?v=5">
+    <script defer src="explainers.js?v=5"></script>
+    <script defer src="explainers-chem-data.js?v=1"></script>
+    <script defer src="explainers-chem.js?v=1"></script>
+    <script defer src="explainers-learn.js?v=1"></script>
+    <style>
+        .xg-page { max-width: 1100px; margin: 0 auto; padding: 18px 16px 60px; font-family: var(--f-clean); color: var(--ink); }
+        .xg-intro h1 { font: 700 28px/1.2 var(--f-clean); margin: 6px 0 8px; }
+        .xg-intro p { color: var(--ink-soft); max-width: 760px; line-height: 1.5; margin: 0 0 8px; }
+        .xg-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+        .xg-nav a { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--bar-border); font-size: 12.5px; color: var(--ink-soft); text-decoration: none; }
+        .xg-nav a:hover { color: var(--ink); border-color: var(--ink-soft); }
+        .xg-group { margin: 28px 0 0; font: 700 13px var(--f-clean); text-transform: uppercase; letter-spacing: .06em; color: var(--pencil); border-bottom: 1px solid var(--bar-border); padding-bottom: 6px; }
+        .xg-tool { margin: 18px 0 0; }
+        .xg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+        .xg-head h3 { margin: 0; font: 700 18px var(--f-clean); }
+        .xg-head code { font-size: 12.5px; color: var(--pencil); }
+        .xg-new { font: 700 11px var(--f-clean); padding: 1px 7px; border-radius: 999px; background: var(--ex-c2-soft); color: var(--ex-c2); }
+        .xg-use { margin: 4px 0 8px; color: var(--ink-soft); font-size: 13.5px; }
+        .xg-shape { font-size: 12px; color: var(--pencil); }
+        .xg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 12px; }
+        .xg-cell { border: 1px solid var(--bar-border); border-radius: 12px; background: var(--ex-panel); padding: 12px 14px; min-width: 0; }
+        .xg-for { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 12px; color: var(--pencil); }
+        .xg-for b { color: var(--ink-soft); }
+        .xg-chip { margin-bottom: 8px; }
+        .xg-src { margin-top: 10px; font-size: 12px; }
+        .xg-src summary { cursor: pointer; color: var(--pencil); }
+        .xg-src pre { white-space: pre-wrap; word-break: break-word; font-size: 11.5px; max-height: 320px; overflow: auto; background: var(--sticky-gray); padding: 8px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <header class="nb-bar">
+        <a class="nb-back" href="index.html" title="Back to the notes"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Notes</span></a>
+        <div class="nb-bar-title">
+            <span class="nb-eyebrow">Study notes · R&amp;D</span>
+            <strong>Explainer tools: "See it" panels a model fills</strong>
+        </div>
+        <div class="nb-controls"><a class="nb-icon-btn nb-link-btn" href="figures.html" title="Figure library"><i class="fa-solid fa-shapes" aria-hidden="true"></i></a></div>
+    </header>
+    <main class="xg-page" id="xg-page"><p class="nb-loading">Loading…</p></main>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const X = window.QXExplain, esc = X.esc;
+        // the notes' inline markup, enough for samples: **bold**, *italic*; $maths$ is left for KaTeX
+        const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<i>$2</i>');
+        const NEW = new Set(['faded', 'spot_mistake', 'equation', 'reaction_particles', 'formula_mass', 'empirical', 'mole_bridge', 'limiting', 'electron_fill']);
+        const page = document.getElementById('xg-page');
+        let data;
+        try { data = await (await fetch('data/explainer_gallery.json?v=' + Date.now())).json(); }
+        catch (e) { page.innerHTML = `<p class="ex-missing">Could not load data/explainer_gallery.json (${esc(e.message)}).</p>`; return; }
+        const groups = [...new Set(data.tools.map(t => t.group))];
+        const cell = (t, e, i) => {
+            const k = X.kinds[t.type] || { icon: 'fa-eye', label: 'See it' };
+            return `<div class="xg-cell"><p class="xg-for"><span>${esc(e.for)}</span><b>${JSON.stringify(e.data).length} chars of data</b></p>
+                <div class="xg-chip"><span class="see-chip on"><i class="fa-solid ${k.icon}" aria-hidden="true"></i>${esc(k.label)}</span></div>
+                <div class="xg-body">${X.render(t.type, e.data, { inline })}</div>
+                <details class="xg-src"><summary>Data the model writes</summary><pre>${esc(JSON.stringify({ type: t.type, data: e.data }, null, 1))}</pre></details></div>`;
+        };
+        page.innerHTML = `<div class="xg-intro"><h1>Explainer tools</h1>
+            <p>Each "See it" chip in the notes opens one of these under the paragraph it explains; the notes text never depends on them. A model only picks a tool and writes its data; code checks the data (<code>notes_core.see_problems</code>) and draws it. The chemistry tools go further: the model gives just the formula or equation and the amounts, and code balances, counts and calculates, so the numbers are always right.</p>
+            <p><b>${data.tools.length} tools</b>, ${data.tools.filter(t => NEW.has(t.type)).length} of them new. Examples marked "in the notes" are live in published chapters; the others are sample data, including cases for chapters not written yet.</p>
+            <nav class="xg-nav">${data.tools.map(t => `<a href="#t-${t.type}">${esc((X.kinds[t.type] || {}).label || t.type)}</a>`).join('')}</nav></div>
+            ${groups.map(g => `<h2 class="xg-group">${esc(g)}</h2>${data.tools.filter(t => t.group === g).map(t => `<section class="xg-tool" id="t-${t.type}">
+                <div class="xg-head"><h3>${esc((X.kinds[t.type] || {}).label || t.type)}</h3><code>${esc(t.type)}</code>${NEW.has(t.type) ? '<span class="xg-new">new</span>' : ''}</div>
+                <p class="xg-use">${esc(t.use_when)} <span class="xg-shape">Data: <code>${esc(t.shape)}</code></span></p>
+                <div class="xg-grid">${t.examples.map((e, i) => cell(t, e, i)).join('')}</div></section>`).join('')}`).join('')}`;
+        if (window.renderMathInElement) window.renderMathInElement(page, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+        X.wire(page);
+    });
+    </script>
+</body>
+</html>

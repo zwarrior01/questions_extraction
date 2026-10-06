@@ -221,6 +221,14 @@
     const RENDER = { word_roots: wordRoots, timeline, part_whole: partWhole, sort: sortTask, step_through: stepThrough,
         unit_chain: unitChain, scale: scaleLine, compare, mnemonic };
 
+    const EXTRA_WIRES = [];
+    /* other files (explainers-chem.js, explainers-learn.js) add tools: QXExplain.add(type, {render, wire?, kind}) */
+    function add(type, t) {
+        RENDER[type] = t.render;
+        if (t.kind) KINDS[type] = t.kind;
+        if (t.wire && !EXTRA_WIRES.includes(t.wire)) EXTRA_WIRES.push(t.wire);
+    }
+
     function render(type, data, opts) {
         const inl = (opts && opts.inline) || esc;
         const fn = RENDER[type];
@@ -281,6 +289,7 @@
             });
             box.querySelectorAll('[data-ex-mn-item]').forEach(b => b.addEventListener('click', () => b.classList.add('shown')));
         });
+        EXTRA_WIRES.forEach(w => w(root));
     }
 
     function wireSort(box) {
@@ -347,5 +356,5 @@
         });
     }
 
-    window.QXExplain = { render, wire, kinds: KINDS };
+    window.QXExplain = { render, wire, add, esc, kinds: KINDS, N_COLOURS };
 })();

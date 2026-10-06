@@ -1,0 +1,24 @@
+{
+ "chapter": {"subject": "Chemistry", "class": 11, "number": 2, "name": "Structure of Atom"},
+ "model": "claude (by hand, Oct 7 2026)",
+ "types": ["electron_fill", "spot_mistake"],
+ "note": "Phase 4 tools placed by hand for review, like Ch 1's see_ch1.py. Merged with the Terra runs by fill_see.py --apply.",
+ "topics": [
+  {"topic": "2.6", "proposals": [
+   {"block": "aufbau-explanation", "type": "electron_fill", "label": "Fill the electrons: potassium (4s before 3d)",
+    "data": {"title": "Potassium: why the 19th electron goes to 4s", "element": "K", "core": false}},
+   {"block": "hund-explanation", "type": "electron_fill", "label": "Fill the electrons: nitrogen",
+    "data": {"title": "Nitrogen: one electron in each 2p orbital first", "element": "N"}},
+   {"block": "hund-patterns", "type": "spot_mistake",
+    "data": {"title": "Filling nitrogen's 2p orbitals", "problem": "Write the orbital filling of nitrogen ($Z = 7$).",
+     "lines": ["Nitrogen has 7 electrons.", "$1s$ and $2s$ take two each: $1s^2\\,2s^2$.",
+               "The other 3 go into $2p$ as $2p_x^2\\,2p_y^1$, leaving $2p_z$ empty.", "In total: $1s^2\\,2s^2\\,2p^3$."],
+     "wrong": 2, "why": "Hund's rule: in degenerate $2p$ orbitals, pairing starts only after each orbital has one electron.",
+     "fix": "$2p_x^1\\,2p_y^1\\,2p_z^1$: three unpaired electrons with parallel spins."}},
+   {"block": "cr-cu-configurations", "type": "electron_fill", "label": "Fill the electrons: chromium",
+    "data": {"title": "Chromium: expected 3d⁴ 4s², found 3d⁵ 4s¹", "element": "Cr"}},
+   {"block": "cr-cu-configurations", "type": "electron_fill", "label": "Fill the electrons: copper",
+    "data": {"title": "Copper: expected 3d⁹ 4s², found 3d¹⁰ 4s¹", "element": "Cu"}}
+  ]}
+ ]
+}

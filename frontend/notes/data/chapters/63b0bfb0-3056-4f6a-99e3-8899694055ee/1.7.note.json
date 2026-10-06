@@ -480,14 +480,47 @@
       }
      ],
      "result": "\\text{Molecular mass of }\\mathrm{C}_6\\mathrm{H}_{12}\\mathrm{O}_6=180.162\\ \\mathrm{u}",
-     "quick": "Glucose: $6(12.011)+12(1.008)+6(16.00)=180.162\\ \\mathrm{u}$."
+     "quick": "Glucose: $6(12.011)+12(1.008)+6(16.00)=180.162\\ \\mathrm{u}$.",
+     "see": [
+      {
+       "type": "formula_mass",
+       "data": {
+        "title": "Problem 1.1: glucose, atom by atom",
+        "formula": "C6H12O6",
+        "unit": "u",
+        "masses": {
+         "C": 12.011,
+         "H": 1.008,
+         "O": 16.0
+        },
+        "expect": 180.162
+       }
+      }
+     ]
     },
     {
      "id": "subscript-trap",
      "type": "trap",
      "level": "more",
      "text": "The subscript multiplies only the element immediately before it. In $\\mathrm{H}_2\\mathrm{O}$, multiply hydrogen by 2, but oxygen occurs once and contributes $16.00\\ \\mathrm{u}$.",
-     "quick": "In $\\mathrm{H}_2\\mathrm{O}$, use $2\\times$ H and $1\\times$ O."
+     "quick": "In $\\mathrm{H}_2\\mathrm{O}$, use $2\\times$ H and $1\\times$ O.",
+     "see": [
+      {
+       "type": "spot_mistake",
+       "data": {
+        "title": "Molecular mass of water",
+        "problem": "Find the molecular mass of $H_2O$ (H = $1.008\\ \\mathrm{u}$, O = $16.00\\ \\mathrm{u}$).",
+        "lines": [
+         "$H_2O$ has hydrogen and oxygen.",
+         "Molecular mass $= 1.008 + 2(16.00)$",
+         "$= 33.008\\ \\mathrm{u}$"
+        ],
+        "wrong": 1,
+        "why": "The subscript 2 belongs to H, the element just before it; oxygen has no subscript, so there is one O atom.",
+        "fix": "$2(1.008) + 16.00 = 18.016\\ \\mathrm{u}$"
+       }
+      }
+     ]
     },
     {
      "id": "check-molecular-mass",

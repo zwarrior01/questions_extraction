@@ -386,6 +386,8 @@ def plain_math_fields(note: dict) -> list:
             continue
         if "see" in p and p[-1] == "unit":   # an explainer's unit ("cm^3") is data the tool typesets itself
             continue
+        if "see" in p and any(k in p for k in CHEM_SEE_KEYS):   # formulas and equations a chemistry explainer typesets
+            continue
         t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
         if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
             t = re.sub(r"[A-Za-z]_\{?\w+\}?", " ", t)
@@ -604,8 +606,84 @@ def depth_problems(note: dict, cfg: dict) -> list:
     return probs
 
 
-SEE_TYPES = {"word_roots", "timeline", "part_whole", "sort", "step_through", "unit_chain", "scale", "compare", "mnemonic"}
+CHEM_SEE = {"equation", "mole_bridge", "limiting", "formula_mass", "empirical", "electron_fill", "reaction_particles"}
+CHEM_SEE_KEYS = ("equation", "formula", "given", "find", "amounts", "composition", "element", "masses", "order")
+SEE_TYPES = {"word_roots", "timeline", "part_whole", "sort", "step_through", "unit_chain", "scale", "compare", "mnemonic",
+             "faded", "spot_mistake"} | CHEM_SEE
 _NUM = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _chem_see_problems(t: str, d: dict) -> list:
+    """The chemistry explainers compute everything from formulas; check that code can read them and that the numbers
+    a model may add for the record ("expect") agree with what the page will show."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "chem"))
+    import chem_formula as cf
+    try:
+        if t == "electron_fill":
+            el = d.get("element")
+            if not (isinstance(el, int) and 1 <= el <= 118) and el not in cf.elements():
+                return [f"electron_fill: unknown element {el!r}"]
+            return []
+        if t == "formula_mass":
+            m = cf.molar_mass(d["formula"], d.get("masses"))
+            exp = d.get("expect")
+            return [f"formula_mass: {d['formula']} gives {m:.4g}, not {exp}"] if exp and abs(m - float(exp)) > 0.01 * m else []
+        if t == "empirical":
+            comp = d.get("composition") or []
+            if len(comp) < 2 or abs(sum(float(c["percent"]) for c in comp) - 100) > 1.5:
+                return [f"empirical: 2+ elements whose percentages add to about 100 (now {sum(float(c.get('percent', 0)) for c in comp):.4g})"]
+            r = cf.empirical(comp, d.get("masses"))
+            exp = d.get("expect")
+            if exp and exp.replace(" ", "") not in (r["formula"],):
+                n = round(float(d["molar_mass"]) / r["mass"]) if d.get("molar_mass") else 0
+                mol = "".join(c["el"] + (str(w * n) if w * n > 1 else "") for c, w in zip(comp, r["whole"])) if n else ""
+                if exp.replace(" ", "") != mol:
+                    return [f"empirical: the data give {r['formula']}{f' / {mol}' if mol else ''}, not {exp}"]
+            return []
+        eq = cf.equation(d["equation"])
+        sp = [s["formula"] for s in eq["reactants"] + eq["products"]]
+        if t == "reaction_particles":
+            n = sum(c * sum(v for k, v in s["atoms"].items() if k != "+") for c, s in zip(eq["coefficients"], eq["reactants"]))
+            return [f"reaction_particles: {n} atoms is too many to draw (max 60)"] if n > 60 else []
+        if t == "mole_bridge":
+            g, f = d.get("given") or {}, d.get("find") or {}
+            probs = [f"mole_bridge: {x.get('formula')} is not in the equation" for x in (g, f) if x.get("formula") not in sp]
+            probs += [f"mole_bridge: unit must be g, mol, particles or L, not {x.get('unit')!r}" for x in (g, f) if x.get("unit") not in ("g", "mol", "particles", "L")]
+            if not isinstance(g.get("amount"), (int, float)) or g["amount"] <= 0:
+                probs.append("mole_bridge: given.amount must be a positive number")
+            return probs
+        if t == "limiting":
+            am = d.get("amounts") or []
+            reac = [s["formula"] for s in eq["reactants"]]
+            probs = [f"limiting: {a.get('formula')} is not a reactant" for a in am if a.get("formula") not in reac]
+            if len(am) < 2:
+                probs.append("limiting: give amounts of 2+ reactants")
+            probs += [f"limiting: unit must be g, kg, mol, molecules, particles or L, not {a.get('unit')!r}" for a in am
+                      if a.get("unit") not in ("g", "kg", "mol", "molecules", "particles", "L")]
+            return probs
+        return []
+    except (KeyError, TypeError, ValueError) as e:
+        return [f"{t}: {e}"]
+
+
+def _learn_see_problems(t: str, d: dict) -> list:
+    if t == "faded":
+        steps = d.get("steps") or []
+        if len(steps) < 2 or any(not s.get("show") or not s.get("say") for s in steps) or not d.get("problem"):
+            return ["faded: a problem and 2+ steps, each with show and say"]
+        asks = [s["ask"] for s in steps if s.get("ask")]
+        if not asks:
+            return ["faded: at least one step must ask the student (ask: {choices, answer})"]
+        if steps[0].get("ask"):
+            return ["faded: show the first step worked; ask from a later step"]
+        bad = [a for a in asks if len(a.get("choices") or []) < 2 or not isinstance(a.get("answer"), int)
+               or not 0 <= a["answer"] < len(a["choices"])]
+        return ["faded: each ask needs 2+ choices and answer = the index of the right one"] if bad else []
+    if t == "spot_mistake":
+        lines = d.get("lines") or []
+        if len(lines) < 3 or not isinstance(d.get("wrong"), int) or not 0 <= d["wrong"] < len(lines) or not d.get("why") or not d.get("fix"):
+            return ["spot_mistake: problem, 3+ lines, wrong = index of the wrong line, why and fix"]
+    return []
 
 
 def _unit_counts(u) -> dict:
@@ -654,6 +732,10 @@ def see_problems(note: dict, source_text: str = "") -> list:
             if t not in SEE_TYPES:
                 probs.append(f"{where}: type must be one of {sorted(SEE_TYPES)}")
                 continue
+            if t in CHEM_SEE:
+                probs += [f"{where}: {p}" for p in _chem_see_problems(t, d)]
+            elif t in ("faded", "spot_mistake"):
+                probs += [f"{where}: {p}" for p in _learn_see_problems(t, d)]
             if t == "word_roots":
                 parts = d.get("parts") or []
                 if len(parts) < 2 or any(not p.get("piece") or not p.get("meaning") for p in parts):
@@ -769,7 +851,13 @@ def wrap_chem(note: dict) -> dict:
         s = close_dollars(s)
         return _outside(s, lambda t: _CHEM_RE.sub(lambda m: f"${rep[m.group(1)]}$", t))
     skip = _POST_SKIP - {"concepts"}   # concept labels and tips are shown to students too
-    return {**note, **{k: map_strings(note.get(k), fix, skip) for k in ("concepts", "intro", "subtopics", "recap") if k in note}}
+    out = {**note, **{k: map_strings(note.get(k), fix, skip) for k in ("concepts", "intro", "subtopics", "recap") if k in note}}
+    # the chemistry explainers read plain formulas ("CH4 + 2O2 -> CO2"): keep their data as written
+    for (_, b0), (_, b1) in zip(_blocks(note), _blocks(out)):
+        for v0, v1 in zip(b0.get("see") or [], b1.get("see") or []):
+            if isinstance(v0, dict) and v0.get("type") in CHEM_SEE:
+                v1["data"] = v0.get("data")
+    return out
 
 
 def close_dollars(s: str) -> str:
