@@ -384,6 +384,8 @@ def plain_math_fields(note: dict) -> list:
             continue
         if "params" in p and p[-1] == "formula":   # a tool's formula setting ("H2" for the molecule tool) is a value, not text
             continue
+        if "see" in p and p[-1] == "unit":   # an explainer's unit ("cm^3") is data the tool typesets itself
+            continue
         t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
         if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
             t = re.sub(r"[A-Za-z]_\{?\w+\}?", " ", t)
@@ -602,8 +604,42 @@ def depth_problems(note: dict, cfg: dict) -> list:
     return probs
 
 
-SEE_TYPES = {"word_roots", "timeline", "part_whole", "sort"}
+SEE_TYPES = {"word_roots", "timeline", "part_whole", "sort", "step_through", "unit_chain", "scale", "compare", "mnemonic"}
 _NUM = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _unit_counts(u) -> dict:
+    """'g mol^-1' → {'g': 1, 'mol': -1}; 'cm^3' stays one token (it cancels only against cm^3, as the page draws it)."""
+    out = {}
+    for t in str(u or "").split():
+        m = re.match(r"^(.+?)\^(-?\d+)$", t)
+        name, p = (m.group(1), int(m.group(2))) if m and int(m.group(2)) < 0 else (t, 1)
+        out[name] = out.get(name, 0) + p
+    return {k: v for k, v in out.items() if v}
+
+
+def _unit_chain_problems(d: dict) -> list:
+    try:
+        start, fs, res = d["start"], d.get("factors") or [], d["result"]
+        if not fs:
+            return ["unit_chain needs at least one factor"]
+        units = dict(_unit_counts(start["unit"]))
+        value = float(start["value"])
+        for f in fs:
+            for k, v in _unit_counts(f["num"]["unit"]).items():
+                units[k] = units.get(k, 0) + v
+            for k, v in _unit_counts(f["den"]["unit"]).items():
+                units[k] = units.get(k, 0) - v
+            value *= float(f["num"]["value"]) / float(f["den"]["value"])
+        units = {k: v for k, v in units.items() if v}
+        probs = []
+        if units != _unit_counts(res["unit"]):
+            probs.append(f"unit_chain: the units cancel to {units or 'nothing'}, not to '{res['unit']}'")
+        if abs(value - float(res["value"])) > 5e-3 * max(abs(value), 1e-300):
+            probs.append(f"unit_chain: the factors give {value:.6g}, not {res['value']}")
+        return probs
+    except (KeyError, TypeError, ValueError, ZeroDivisionError) as e:
+        return [f"unit_chain: needs start, factors [{{num, den}}] and result, each {{value, unit}} ({e})"]
 
 
 def see_problems(note: dict, source_text: str = "") -> list:
@@ -660,6 +696,29 @@ def see_problems(note: dict, source_text: str = "") -> list:
                     probs.append(f"{where}: every item's bin must be one of {sorted(bins)}")
                 elif len({it.get("bin") for it in items}) < 2:
                     probs.append(f"{where}: items must use at least 2 bins")
+            elif t == "step_through":
+                steps = d.get("steps") or []
+                if len(steps) < 2 or any(not s.get("show") or not s.get("say") for s in steps):
+                    probs.append(f"{where}: step_through needs 2+ steps, each with show and say")
+            elif t == "unit_chain":
+                probs += [f"{where}: {p}" for p in _unit_chain_problems(d)]
+            elif t == "scale":
+                items = d.get("items") or []
+                if len(items) < 3 or any(not isinstance(x.get("value"), (int, float)) or x["value"] <= 0 for x in items):
+                    probs.append(f"{where}: scale needs 3+ items with positive numeric values")
+            elif t == "compare":
+                if not d.get("a") or not d.get("b") or not d.get("only_a") or not d.get("only_b") \
+                        or len(d.get("only_a", [])) + len(d.get("both", [])) + len(d.get("only_b", [])) < 4:
+                    probs.append(f"{where}: compare needs a, b, at least one only_a and only_b, and 4+ points in all")
+            elif t == "mnemonic":
+                items = d.get("items") or []
+                if len(items) < 3:
+                    probs.append(f"{where}: a mnemonic needs 3+ items")
+                bad = [x.get("word") for x in items
+                       if not x.get("word") or not x.get("stands_for")
+                       or x["word"][0].lower() != re.sub(r"^[\W\d_]+", "", re.sub(r"\$[^$]*\$", "", str(x["stands_for"])))[:1].lower()]
+                if bad:
+                    probs.append(f"{where}: each word must start with the first letter of what it stands for: {bad}")
     return probs
 
 

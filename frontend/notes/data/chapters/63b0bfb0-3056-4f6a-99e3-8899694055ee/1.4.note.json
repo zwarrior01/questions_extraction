@@ -658,6 +658,33 @@
      "quick": "Put the desired unit in the numerator and cancel the original unit.",
      "concepts": [
       "dimensional-analysis-unit-factor"
+     ],
+     "see": [
+      {
+       "type": "unit_chain",
+       "data": {
+        "start": {
+         "value": 3,
+         "unit": "in"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 2.54,
+           "unit": "cm"
+          },
+          "den": {
+           "value": 1,
+           "unit": "in"
+          }
+         }
+        ],
+        "result": {
+         "value": 7.62,
+         "unit": "cm"
+        }
+       }
+      }
      ]
     },
     {
@@ -690,6 +717,43 @@
      "quick": "Cube the complete length factor: $(1\\ \\mathrm{m}/100\\ \\mathrm{cm})^3$.",
      "concepts": [
       "dimensional-analysis-cubed-units"
+     ],
+     "see": [
+      {
+       "type": "unit_chain",
+       "data": {
+        "start": {
+         "value": 2,
+         "unit": "L"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "cm^3"
+          },
+          "den": {
+           "value": 1,
+           "unit": "L"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "m^3"
+          },
+          "den": {
+           "value": 1000000,
+           "unit": "cm^3"
+          }
+         }
+        ],
+        "result": {
+         "value": 0.002,
+         "unit": "m^3"
+        }
+       }
+      }
      ]
     },
     {
@@ -712,6 +776,53 @@
      "quick": "Chain unit factors so day, h and min cancel, leaving s.",
      "concepts": [
       "dimensional-analysis-series-conversion"
+     ],
+     "see": [
+      {
+       "type": "unit_chain",
+       "data": {
+        "start": {
+         "value": 2,
+         "unit": "day"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 24,
+           "unit": "h"
+          },
+          "den": {
+           "value": 1,
+           "unit": "day"
+          }
+         },
+         {
+          "num": {
+           "value": 60,
+           "unit": "min"
+          },
+          "den": {
+           "value": 1,
+           "unit": "h"
+          }
+         },
+         {
+          "num": {
+           "value": 60,
+           "unit": "s"
+          },
+          "den": {
+           "value": 1,
+           "unit": "min"
+          }
+         }
+        ],
+        "result": {
+         "value": 172800,
+         "unit": "s"
+        }
+       }
+      }
      ]
     },
     {

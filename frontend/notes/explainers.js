@@ -6,6 +6,12 @@
                instead of the year ("6th century CE"); approx / outside_source mark years the check cannot find in the source
    part_whole  {title?, unit, bars: [{label, parts: [{label, value}]}], compare?: part label, note?}
    sort        {prompt, bins: [{id, label}], items: [{text, bin, why?}]}
+   step_through {title?, steps: [{show, say}], result?}                  one step at a time; show = the state, say = why
+   unit_chain  {start: {value, unit}, factors: [{num: {value, unit}, den: {value, unit}}], result: {value, unit}}
+               units are space-separated tokens with powers ("cm^3", "g mol^-1"); code cancels them and checks the result
+   scale       {title?, unit?, items: [{label, value, note?}]}            values > 0 on one powers-of-ten line
+   compare     {a, b, only_a: [], both: [], only_b: []}                  what is only A, shared, only B
+   mnemonic    {title?, phrase?, items: [{word, stands_for}]}             each word starts with the letter of what it stands for
 
    QXExplain.render(type, data, {inline}) → HTML;  QXExplain.wire(el) adds the interaction;  QXExplain.kinds = chip labels.
    Text fields may use the notes' inline markup ($maths$, **bold**); the host passes its inline() renderer. */
@@ -16,7 +22,12 @@
         word_roots: { icon: 'fa-spell-check', label: 'See the word' },
         timeline: { icon: 'fa-timeline', label: 'See the timeline' },
         part_whole: { icon: 'fa-chart-simple', label: 'See the proportions' },
-        sort: { icon: 'fa-shuffle', label: 'Try sorting' }
+        sort: { icon: 'fa-shuffle', label: 'Try sorting' },
+        step_through: { icon: 'fa-shoe-prints', label: 'Step through it' },
+        unit_chain: { icon: 'fa-link', label: 'See the units cancel' },
+        scale: { icon: 'fa-ruler-horizontal', label: 'See the scale' },
+        compare: { icon: 'fa-code-compare', label: 'Compare' },
+        mnemonic: { icon: 'fa-brain', label: 'Memory aid' }
     };
     const N_COLOURS = 6;
     const yearText = y => y < 0 ? `${-y} BCE` : `${y}`;
@@ -111,7 +122,104 @@
         </div>`;
     }
 
-    const RENDER = { word_roots: wordRoots, timeline, part_whole: partWhole, sort: sortTask };
+    /* ---------- step through: one step at a time, earlier steps stay visible, the current one is lit ---------- */
+    function stepThrough(d, inl) {
+        const steps = d.steps || [];
+        return `<div class="ex ex-steps" data-ex-steps data-n="${steps.length}">${d.title ? `<h4 class="ex-title">${inl(d.title)}</h4>` : ''}
+            <ol class="ex-step-list">${steps.map((s, i) => `<li class="ex-step" data-i="${i}" ${i ? 'hidden' : ''}>
+                <div class="ex-step-show">${inl(s.show)}</div><div class="ex-step-say">${inl(s.say)}</div></li>`).join('')}</ol>
+            ${d.result ? `<div class="ex-step-result" hidden>${inl(d.result)}</div>` : ''}
+            <div class="ex-step-bar"><button type="button" class="ex-btn" data-ex-prev disabled>← Back</button>
+                <span class="ex-step-count" aria-live="polite">Step 1 of ${steps.length}</span>
+                <button type="button" class="ex-btn ex-btn-main" data-ex-next>${steps.length > 1 ? 'Next step →' : 'Done'}</button></div></div>`;
+    }
+
+    /* ---------- unit chain: conversion factors in a row; matching units above and below the line cancel ---------- */
+    const parseUnit = u => String(u || '').trim().split(/\s+/).filter(Boolean).map(t => {
+        const m = t.match(/^(.+?)(?:\^(-?\d+))?$/);
+        return { name: m[1], pow: m[2] ? +m[2] : 1, raw: t };
+    });
+    const unitHTML = (t, cls) => `<span class="ex-u ${cls || ''}">${esc(t.name)}${t.pow !== 1 ? `<sup>${t.pow}</sup>` : ''}</span>`;
+    const fmtVal = v => {
+        const lg = Math.log10(Math.abs(v));
+        if (v > 0 && Math.abs(lg - Math.round(lg)) < 1e-12 && Math.abs(lg) >= 4) return `10<sup>${Math.round(lg)}</sup>`;
+        return Math.abs(v) >= 1e6 || (v !== 0 && Math.abs(v) < 1e-3) ? fmtNum(v) : String(+(+v).toPrecision(10));
+    };
+    function unitChain(d, inl) {
+        const fs = d.factors || [];
+        // tokens on top (start + numerators) and below (denominators); each top token cancels one identical token below
+        const top = [{ k: 's', toks: parseUnit(d.start && d.start.unit) }, ...fs.map((f, i) => ({ k: 'n' + i, toks: parseUnit(f.num && f.num.unit) }))];
+        const bot = fs.map((f, i) => ({ k: 'd' + i, toks: parseUnit(f.den && f.den.unit) }));
+        // a token with a negative power counts on the other side (h^-1 on top cancels an h on top, like an h below)
+        const slots = [...top.flatMap(g => g.toks.map((t, j) => ({ id: `${g.k}.${j}`, up: t.pow > 0, key: `${t.name}^${Math.abs(t.pow)}` }))),
+                       ...bot.flatMap(g => g.toks.map((t, j) => ({ id: `${g.k}.${j}`, up: t.pow < 0, key: `${t.name}^${Math.abs(t.pow)}` })))];
+        const struck = new Set();
+        slots.filter(s => !s.up).forEach(s => {
+            const m = slots.find(x => x.up && x.key === s.key && !struck.has(x.id));
+            if (m) { struck.add(m.id); struck.add(s.id); }
+        });
+        const units = (side, toks) => toks.map((t, j) => unitHTML(t, struck.has(`${side}.${j}`) ? 'cut' : '')).join(' ');
+        const frac = (i, f) => `<span class="ex-x" aria-hidden="true">×</span><span class="ex-frac" style="--i:${i}">
+            <span class="ex-num">${fmtVal(+f.num.value)} ${units('n' + i, top[i + 1].toks)}</span>
+            <span class="ex-den">${fmtVal(+f.den.value)} ${units('d' + i, bot[i].toks)}</span></span>`;
+        const product = fs.reduce((p, f) => p * (+f.num.value) / (+f.den.value), +(d.start || {}).value);
+        const r = d.result || {};
+        return `<div class="ex ex-units" data-ex-units>${d.title ? `<h4 class="ex-title">${inl(d.title)}</h4>` : ''}
+            <div class="ex-chain"><span class="ex-start">${fmtVal(+d.start.value)} ${units('s', top[0].toks)}</span>
+                ${fs.map((f, i) => frac(i, f)).join('')}
+                <span class="ex-x" aria-hidden="true">=</span><span class="ex-res">${fmtVal(+r.value)} ${parseUnit(r.unit).map(t => unitHTML(t)).join(' ')}</span></div>
+            <p class="ex-gloss">Each factor equals 1 (top and bottom are the same amount), so the quantity is unchanged; only its unit changes.
+                Numbers: ${[fmtVal(+d.start.value), ...fs.map(f => `${fmtVal(+f.num.value)}/${fmtVal(+f.den.value)}`)].join(' × ')} = ${fmtVal(product)}.</p>
+            <button type="button" class="ex-btn" data-ex-cancel>Cancel the units</button></div>`;
+    }
+
+    /* ---------- scale: items on one powers-of-ten line, smallest first, with how many times bigger each step is ---------- */
+    function scaleLine(d, inl) {
+        const items = (d.items || []).filter(x => +x.value > 0).slice().sort((a, b) => a.value - b.value);
+        if (!items.length) return '';
+        const lo = Math.floor(Math.log10(items[0].value)), hi = Math.ceil(Math.log10(items[items.length - 1].value));
+        const span = Math.max(hi - lo, 1);
+        const pos = v => (Math.log10(v) - lo) / span * 100;
+        // ordinary numbers (0.01 to 9999) as they are; others as m × 10^e, or 10^e when m is 1
+        const expo = (v, sig = 4) => {
+            if (v >= 0.01 && v < 1e4) return String(+v.toPrecision(sig));
+            const e = Math.floor(Math.log10(v) + 1e-9), m = v / 10 ** e;
+            return `${Math.abs(m - 1) < 1e-6 ? '' : `${+m.toPrecision(sig)} × `}10<sup>${e}</sup>`;
+        };
+        const ticks = Array.from({ length: span + 1 }, (_, k) => `<i style="left:${k / span * 100}%"></i>`).join('');
+        const rows = items.map((x, i) => {
+            const prev = items[i - 1];
+            const times = prev ? x.value / prev.value : null;
+            const exact = times != null && Math.abs(Math.log10(times) - Math.round(Math.log10(times))) < 1e-6;
+            const t = times == null ? '' : times < 999.5 ? `${+times.toPrecision(3)} times the one above`
+                : `${exact ? '' : 'about '}${expo(times, 2)} times the one above`;
+            return `<li class="ex-sc-row" style="--i:${i}"><div class="ex-sc-head"><b>${inl(x.label)}</b><span>${expo(+x.value)}${d.unit ? ' ' + esc(d.unit) : ''}</span></div>
+                <div class="ex-sc-track">${ticks}<span class="ex-sc-dot exc${i % N_COLOURS}" style="--p:${pos(+x.value)}%"></span></div>
+                ${t || x.note ? `<div class="ex-sc-note">${t}${t && x.note ? ' · ' : ''}${x.note ? inl(x.note) : ''}</div>` : ''}</li>`;
+        }).join('');
+        return `<div class="ex ex-scale">${d.title ? `<h4 class="ex-title">${inl(d.title)}</h4>` : ''}<ol class="ex-sc">${rows}</ol>
+            <p class="ex-hint">Each tick is ×10. Equal steps on this line are equal multiplications, not additions.</p></div>`;
+    }
+
+    /* ---------- compare: only A | shared | only B ---------- */
+    function compare(d, inl) {
+        const col = (cls, head, list) => `<div class="ex-cmp-col ${cls}"><h5>${head}</h5><ul>${(list || []).map(x => `<li>${inl(x)}</li>`).join('')}</ul></div>`;
+        return `<div class="ex ex-cmp">${d.title ? `<h4 class="ex-title">${inl(d.title)}</h4>` : ''}<div class="ex-cmp-grid">
+            ${col('exc0 a', `Only ${inl(d.a)}`, d.only_a)}${col('both', 'Both', d.both)}${col('exc1 b', `Only ${inl(d.b)}`, d.only_b)}</div></div>`;
+    }
+
+    /* ---------- mnemonic: the phrase with first letters lit; cover the meanings to test recall ---------- */
+    function mnemonic(d, inl) {
+        const items = d.items || [];
+        const phrase = items.map((x, i) => `<span class="ex-mn-w exc${i % N_COLOURS}"><b>${esc(x.word.charAt(0))}</b>${esc(x.word.slice(1))}</span>`).join(' ');
+        return `<div class="ex ex-mn" data-ex-mn>${d.title ? `<h4 class="ex-title">${inl(d.title)}</h4>` : ''}<p class="ex-mn-phrase">${phrase}</p>
+            <ol class="ex-mn-list">${items.map((x, i) => `<li class="exc${i % N_COLOURS}"><span class="ex-mn-l">${esc(x.word.charAt(0).toUpperCase())}</span>
+                <button type="button" class="ex-mn-what" data-ex-mn-item>${inl(x.stands_for)}</button></li>`).join('')}</ol>
+            <button type="button" class="ex-btn" data-ex-mn-test>Test yourself</button></div>`;
+    }
+
+    const RENDER = { word_roots: wordRoots, timeline, part_whole: partWhole, sort: sortTask, step_through: stepThrough,
+        unit_chain: unitChain, scale: scaleLine, compare, mnemonic };
 
     function render(type, data, opts) {
         const inl = (opts && opts.inline) || esc;
@@ -141,6 +249,38 @@
             });
         });
         root.querySelectorAll('[data-ex-sort]').forEach(wireSort);
+        root.querySelectorAll('[data-ex-steps]').forEach(box => {
+            const steps = [...box.querySelectorAll('.ex-step')], n = steps.length;
+            const prev = box.querySelector('[data-ex-prev]'), next = box.querySelector('[data-ex-next]');
+            const count = box.querySelector('.ex-step-count'), res = box.querySelector('.ex-step-result');
+            let i = 0;
+            const show = () => {
+                steps.forEach((s, k) => { s.hidden = k > i; s.classList.toggle('now', k === i); });
+                if (res) res.hidden = i < n - 1;
+                prev.disabled = i === 0;
+                next.disabled = i === n - 1;
+                next.textContent = i === n - 1 ? 'Done' : 'Next step →';
+                count.textContent = `Step ${i + 1} of ${n}`;
+            };
+            prev.addEventListener('click', () => { if (i > 0) { i--; show(); } });
+            next.addEventListener('click', () => { if (i < n - 1) { i++; show(); } });
+            show();
+        });
+        root.querySelectorAll('[data-ex-units]').forEach(box => {
+            box.querySelector('[data-ex-cancel]').addEventListener('click', e => {
+                const on = box.classList.toggle('cancelled');
+                e.currentTarget.textContent = on ? 'Show the units again' : 'Cancel the units';
+            });
+        });
+        root.querySelectorAll('.ex-scale').forEach(ex => requestAnimationFrame(() => ex.classList.add('play')));
+        root.querySelectorAll('[data-ex-mn]').forEach(box => {
+            box.querySelector('[data-ex-mn-test]').addEventListener('click', e => {
+                const on = box.classList.toggle('testing');
+                box.querySelectorAll('.ex-mn-what').forEach(b => b.classList.remove('shown'));
+                e.currentTarget.textContent = on ? 'Show all' : 'Test yourself';
+            });
+            box.querySelectorAll('[data-ex-mn-item]').forEach(b => b.addEventListener('click', () => b.classList.add('shown')));
+        });
     }
 
     function wireSort(box) {

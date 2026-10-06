@@ -187,11 +187,71 @@ SEE = {
 }
 
 
+# Phase 3 tools (step_through, unit_chain, scale, compare, mnemonic), added to the blocks above or to new ones.
+# The mnemonic phrase is invented (a memory aid, as hooks are); every fact in it is the book's.
+PHASE3 = {
+    "1.2": {
+        "classification-trap": [{"type": "compare", "data": {"a": "mixture", "b": "compound", "only_a": [
+            "Components in any ratio", "Separated by physical methods (filtration, distillation…)", "Components keep their own properties"],
+            "both": ["Contain more than one kind of particle or atom", "Made from two or more elements or substances"],
+            "only_b": ["Atoms of different elements in a fixed ratio", "Separated only by chemical methods",
+                       "Properties differ from those of its elements (water vs hydrogen and oxygen)"]}}],
+    },
+    "1.3": {
+        "si-base-units": [{"type": "mnemonic", "label": "Memory aid: the seven base quantities", "data": {
+            "title": "Seven SI base quantities, in the table's order", "items": [
+                {"word": "Lazy", "stands_for": "Length: metre ($\\mathrm{m}$)"},
+                {"word": "Monkeys", "stands_for": "Mass: kilogram ($\\mathrm{kg}$)"},
+                {"word": "Take", "stands_for": "Time: second ($\\mathrm{s}$)"},
+                {"word": "Coconuts", "stands_for": "Current (electric): ampere ($\\mathrm{A}$)"},
+                {"word": "To", "stands_for": "Temperature (thermodynamic): kelvin ($\\mathrm{K}$)"},
+                {"word": "Ancient", "stands_for": "Amount of substance: mole ($\\mathrm{mol}$)"},
+                {"word": "Lands", "stands_for": "Luminous intensity: candela ($\\mathrm{cd}$)"}]}}],
+        "si-prefixes": [{"type": "scale", "label": "See the scale: lengths with prefixes", "data": {
+            "title": "One unit of each, in metres", "unit": "m", "items": [
+                {"label": "1 nanometre (nm)", "value": 1e-9}, {"label": "1 micrometre (µm)", "value": 1e-6},
+                {"label": "1 millimetre (mm)", "value": 1e-3}, {"label": "1 centimetre (cm)", "value": 1e-2},
+                {"label": "1 metre (m)", "value": 1}, {"label": "1 kilometre (km)", "value": 1e3}]}}],
+    },
+    "1.4": {
+        "inch-conversion": [{"type": "unit_chain", "data": {"start": {"value": 3, "unit": "in"},
+            "factors": [{"num": {"value": 2.54, "unit": "cm"}, "den": {"value": 1, "unit": "in"}}], "result": {"value": 7.62, "unit": "cm"}}}],
+        "volume-conversion": [{"type": "unit_chain", "data": {"start": {"value": 2, "unit": "L"},
+            "factors": [{"num": {"value": 1000, "unit": "cm^3"}, "den": {"value": 1, "unit": "L"}},
+                        {"num": {"value": 1, "unit": "m^3"}, "den": {"value": 1000000, "unit": "cm^3"}}],
+            "result": {"value": 0.002, "unit": "m^3"}}}],
+        "time-conversion": [{"type": "unit_chain", "data": {"start": {"value": 2, "unit": "day"},
+            "factors": [{"num": {"value": 24, "unit": "h"}, "den": {"value": 1, "unit": "day"}},
+                        {"num": {"value": 60, "unit": "min"}, "den": {"value": 1, "unit": "h"}},
+                        {"num": {"value": 60, "unit": "s"}, "den": {"value": 1, "unit": "min"}}],
+            "result": {"value": 172800, "unit": "s"}}}],
+    },
+    "1.8": {
+        "why-mole-needed": [{"type": "scale", "label": "See the scale: counting units", "data": {
+            "title": "How many items one unit counts", "items": [
+                {"label": "1 dozen", "value": 12}, {"label": "1 score", "value": 20}, {"label": "1 gross", "value": 144},
+                {"label": "1 mole", "value": 6.022e23, "note": "the counting unit for atoms and molecules"}]}}],
+    },
+    "1.10": {
+        "propane-steps": [{"type": "step_through", "data": {"title": "Balancing the combustion of propane", "steps": [
+            {"show": "$C_3H_8+O_2\\rightarrow CO_2+H_2O$", "say": "Write the correct formulas. Not balanced: 3 C on the left, 1 on the right."},
+            {"show": "$C_3H_8+O_2\\rightarrow 3CO_2+H_2O$", "say": "Balance C: the 3 C atoms of propane need $3CO_2$."},
+            {"show": "$C_3H_8+O_2\\rightarrow 3CO_2+4H_2O$", "say": "Balance H: 8 H atoms need $4H_2O$ (2 H in each)."},
+            {"show": "$C_3H_8+5O_2\\rightarrow 3CO_2+4H_2O$", "say": "Balance O last: the right has $3\\times2+4\\times1=10$ O atoms, so $5O_2$."}],
+            "result": "Check: 3 C, 8 H and 10 O on each side. Only coefficients changed, never a formula."}}],
+    },
+}
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.path.insert(0, os.path.join(ROOT, "experiments", "notes_gen"))
     import notes_core as core
-    for num, by_block in SEE.items():
+    merged = {n: {b: list(v) for b, v in blocks.items()} for n, blocks in SEE.items()}
+    for n, blocks in PHASE3.items():
+        for b, v in blocks.items():
+            merged.setdefault(n, {}).setdefault(b, []).extend(v)
+    for num, by_block in merged.items():
         p = os.path.join(D, f"{num}.note.json")
         n = json.load(open(p, encoding="utf-8"))
         found = set()
