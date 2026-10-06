@@ -5,6 +5,7 @@ Generate study notes for a whole chapter, one note per NCERT topic, plus a manif
     python experiments/notes_gen/chapter_notes.py <chapter_id> --topics 2.1,2.4     # some topics
     python experiments/notes_gen/chapter_notes.py <chapter_id> --reuse 2.3=<note.json>
     python experiments/notes_gen/chapter_notes.py <chapter_id> --manifest-only      # rebuild manifest from files
+    python experiments/notes_gen/chapter_notes.py <chapter_id> --model gpt-5.6-terra [--fallback <model>]
 
 Reads chapters/topics/subtopics from Supabase and the textbook PDF (read-only). Writes only local files:
 frontend/notes/data/chapters/<chapter_id>/<topic>.note.json, verify/<topic>.verify.json, manifest.json,
@@ -60,19 +61,42 @@ def chapter_meta(chapter_id: str) -> dict:
 def order_subtopics(subs: list, source: str) -> list:
     """Subtopics in the order the textbook introduces them (first appearance of their distinctive words)."""
     low = source.lower()
+    # a word in more than one name ("chemistry" in "Importance of Chemistry" and "Development of Chemistry") says
+    # nothing about where either begins
+    seen = [w for s in subs for w in set(re.findall(r"[a-z]{5,}", s["name"].lower()))]
+    shared = {w for w in seen if seen.count(w) > 1}
 
     def pos(name):
-        words = [w for w in re.findall(r"[a-z]{5,}", name.lower()) if w not in ("motion", "velocity", "acceleration")]
+        words = [w for w in re.findall(r"[a-z]{5,}", name.lower()) if w not in ("motion", "velocity", "acceleration") and w not in shared]
         hits = [low.find(w) for w in words if low.find(w) >= 0]
         return min(hits) if hits else len(low)
 
-    # a subtopic named with its book number ("1.2.1 Species") goes by that number: an opening sentence that lists every
-    # rank ("kingdom, phylum, class, order...") would otherwise scramble them; un-numbered ones (the section's opening
-    # text) come first, in order of appearance
+    # a subtopic with its book number (the subtopics.section_number column, or a name like "1.2.1 Species") goes by that
+    # number: an opening sentence that lists every rank ("kingdom, phylum, class, order...") or an Objectives box would
+    # otherwise scramble them; un-numbered ones (the section's opening text) come first, in order of appearance
     def key(s):
-        m = re.match(r"\s*(\d+(?:\.\d+)+)\s", s["name"])
+        m = re.match(r"\s*(\d+(?:\.\d+)+)\.?\s", s["section_number"] + " " if s.get("section_number") else s["name"])
         return (1, [int(x) for x in m.group(1).split(".")], 0) if m else (0, [], pos(s["name"]))
     return sorted(subs, key=key)
+
+
+# The chapter's "Objectives" box (a bullet list of everything the unit teaches) sits in the first section's text. It is
+# not that section's content: the keyword and coverage checks would make the note teach the whole chapter there.
+def strip_objectives(text: str) -> str:
+    """Drop the "Objectives" heading, its lead-in line ("After studying this unit…") and its bullets."""
+    lines = text.split("\n")
+    start = next((i for i, l in enumerate(lines) if re.fullmatch(r"\W*Objectives\W*", l.strip(), re.I)), None)
+    if start is None:
+        return text
+    end, bullets = start + 1, 0
+    while end < len(lines):
+        l = lines[end].strip()
+        if l.startswith(("•", "-", "–")):
+            bullets += 1
+        elif l and (bullets or end - start > 3):   # the first paragraph after the bullets
+            break
+        end += 1
+    return text if not bullets else "\n".join(lines[:start] + lines[end:])
 
 
 def _find_anchor(text: str, anchor: str) -> int:
@@ -158,7 +182,7 @@ def topic_configs(chapter_id: str, only: set = None, propose: bool = True, force
             skipped.append({"number": num, "id": db["id"] if db else None, "name": name, "status": "not-in-textbook",
                             "note": "This section has no body text in the current NCERT book (rationalised syllabus)."})
             continue
-        source = tob.section_text(outline, num)
+        source = strip_objectives(tob.section_text(outline, num))
         known = KNOWN.get(db["id"]) if db else None
         topic = {"id": db["id"] if db else None, "number": num, "name": name}
         if known:
@@ -286,6 +310,8 @@ def main():
     runs = {}
     if "--manifest-only" not in args:
         primary, fallback = get_task_model("notes"), get_task_fallback("notes")
+        if "--model" in args:      # e.g. --model gpt-5.6-terra (chemistry notes); the registry's notes model stays the fallback
+            primary, fallback = args[args.index("--model") + 1], primary if "--fallback" not in args else args[args.index("--fallback") + 1]
         todo = []
         for cfg in cfgs:
             num = cfg["topic"]["number"]

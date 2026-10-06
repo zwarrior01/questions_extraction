@@ -111,9 +111,14 @@ def exemplar() -> str:
 def figures_section(cfg: dict) -> str:
     figs = cfg.get("figures") or []
     if figs:
-        return ("## Figures for this section (textbook figures, already drawn: copy fig_id, tool and params exactly)\n" +
-                "\n".join(json.dumps({k: f[k] for k in ("fig_id", "book_ref", "title", "caption", "tool", "params", "parts")},
-                                     ensure_ascii=False) for f in figs))
+        # a figure with an Explore version is interactive on the page; `explore` says what the student does with it and
+        # what that shows, so the text teaches what is on screen rather than the printed figure
+        return ("## Figures for this section (textbook figures, already drawn: copy fig_id, tool and params exactly)\n"
+                "A figure with `explore` is interactive on the page, and `explore` says what the student does with it and "
+                "what that shows. Write the text around it to teach that idea (the same facts the source gives), so the "
+                "paragraph and the figure explain each other.\n" +
+                "\n".join(json.dumps({**{k: f[k] for k in ("fig_id", "book_ref", "title", "caption", "tool", "params", "parts")},
+                                      **({"explore": f["why"]} if f.get("why") else {})}, ensure_ascii=False) for f in figs))
     return ("## Figures for this section\nNo textbook figures are drawn for this section yet. Where a figure genuinely helps, "
             "add at most one per subtopic with a tool from this library: {\"type\": \"figure\", \"fig_id\": \"fig-...\", "
             "\"tool\": ..., \"params\": {...}, \"caption\": ...}. Code checks the values. Link the text to its parts.\n"
@@ -140,6 +145,111 @@ def repair_prompt(body: dict, problems: list) -> str:
             "return the COMPLETE corrected JSON object (same shape: concepts, intro, subtopics, recap). Keep everything "
             "that is already correct. Output ONLY the JSON.\n\nProblems:\n" + "\n".join(f"- {p}" for p in problems) +
             "\n\nThe rules you must follow:\n" + spec_text() + "\n\nYour JSON:\n" + json.dumps(body, ensure_ascii=False))
+
+
+# Targeted repair: instead of re-sending and re-writing the whole note (47% of Terra's Ch 1 output tokens went to
+# whole-note repairs, and rewrites brought in new slips), the model sees an outline of its note plus only the blocks the
+# problems name, and returns a patch. Problems about the note's skeleton still get a whole-note repair.
+WHOLE_NOTE = re.compile(r"^(subtopics must be exactly|duplicate block id|concepts is empty)")
+_PATH = re.compile(r"\b(intro|subtopics)\.(\d+)(?:\.blocks\.(\d+))?")
+
+
+def _snippet(b: dict) -> str:
+    raw = " ".join(s for _, s in text_fields({k: v for k, v in b.items() if k not in ("id", "type", "level")}))
+    return re.sub(r"\s+", " ", raw)[:110]
+
+
+def patch_scope(note: dict, problems: list) -> list:
+    """Ids of the blocks a patch must see in full: blocks a problem names (by id or path), and a figure a problem names
+    with the two blocks on each side (linking a figure means editing the paragraphs around it)."""
+    want, text = [], "\n".join(problems)
+    subs = note.get("subtopics") or []
+    for m in _PATH.finditer(text):   # "subtopics.0.blocks.11.params.formula", "intro.2.text"
+        if m.group(1) == "intro":
+            blocks, i = note.get("intro") or [], int(m.group(2))
+        elif m.group(3) is not None and int(m.group(2)) < len(subs):
+            blocks, i = subs[int(m.group(2))].get("blocks") or [], int(m.group(3))
+        else:
+            continue
+        if i < len(blocks):
+            want.append(blocks[i].get("id"))
+    for blocks in [note.get("intro") or []] + [s.get("blocks") or [] for s in subs]:
+        for i, b in enumerate(blocks):
+            bid, fid = b.get("id"), b.get("fig_id") if b.get("type") == "figure" else None
+            if bid and re.search(r"(?<![\w-])" + re.escape(bid) + r"(?![\w-])", text):
+                want.append(bid)
+            if fid and re.search(r"(?<![\w-])" + re.escape(fid) + r"(?![\w-])", text):
+                want += [x.get("id") for x in blocks[max(0, i - 2):i + 3]]
+    return list(dict.fromkeys(w for w in want if w))
+
+
+def patch_prompt(note: dict, problems: list, cfg: dict) -> str:
+    scope = set(patch_scope(note, problems))
+    outline, full = [], []
+    for part, blocks in [("intro", note.get("intro") or [])] + [(f'subtopic key "{s.get("key")}" ({s.get("name")})', s.get("blocks") or [])
+                                                                 for s in note.get("subtopics") or []]:
+        if not blocks and part == "intro":
+            continue
+        outline.append(part + ":")
+        for b in blocks:
+            outline.append(f'  - {b.get("id")} ({b.get("type")}, {b.get("level")}): {_snippet(b)}')
+            if b.get("id") in scope:
+                full.append(json.dumps(b, ensure_ascii=False))
+    figs = any(p.startswith(("figures:", "figure block", "depth:")) for p in problems)
+    return ("You wrote the study note outlined below. Automatic checks found the problems listed. Fix ONLY these problems; "
+            "everything else stays exactly as it is.\n\nReturn ONLY a JSON patch object:\n"
+            '{"replace": [complete block objects, each with the id of the block it replaces],\n'
+            ' "insert": [{"after": "<id of an existing block, or a subtopic key to put the block first in that subtopic>", '
+            '"block": {complete new block with a new unique id}}],\n'
+            ' "concepts": {"<key>": {"label": "...", "block": "<block id>", "tip": "..."}} (only new or changed concepts),\n'
+            ' "recap": ["..."] (only when a problem is about the recap: the whole new recap)}\n'
+            "Leave out keys you do not need. A coverage problem: add the missing idea in the subtopic it belongs to, "
+            "in the order of the source, either inside an existing block (replace it) or as a new block; keep the "
+            "source's wording for definitions.\n\nProblems:\n" + "\n".join(f"- {p}" for p in problems) +
+            "\n\nThe rules the note follows:\n" + spec_text() +
+            ("\n\n" + figures_section(cfg) if figs else "") +
+            "\n\nOutline of your note (block id, type, level, start of its text):\n" + "\n".join(outline) +
+            ("\n\nThe blocks the problems name, in full:\n" + "\n".join(full) if full else "") + "\n")
+
+
+def apply_patch(body: dict, patch: dict) -> tuple:
+    """(new body, [what could not be applied]). New blocks never go after a subtopic's check block: it stays last."""
+    body = json.loads(json.dumps({k: body.get(k) for k in ("concepts", "intro", "subtopics", "recap")}, ensure_ascii=False))
+    body["intro"] = body.get("intro") or []
+    for s in body.get("subtopics") or []:
+        s["blocks"] = s.get("blocks") or []
+    lists = [body["intro"]] + [s["blocks"] for s in body.get("subtopics") or []]
+    where = {b.get("id"): lst for lst in lists for b in lst}
+    misses = []
+    for b in (patch.get("replace") or []):
+        lst = where.get(b.get("id")) if isinstance(b, dict) else None
+        if lst is None:
+            misses.append(f"replace {b.get('id') if isinstance(b, dict) else b!r}: no such block")
+            continue
+        lst[[x.get("id") for x in lst].index(b["id"])] = b
+    subs = {s.get("key"): s["blocks"] for s in body.get("subtopics") or []}
+    for ins in (patch.get("insert") or []):
+        b, after = (ins.get("block"), ins.get("after")) if isinstance(ins, dict) else (None, None)
+        if not isinstance(b, dict) or not b.get("id") or b["id"] in where:
+            misses.append(f"insert {after!r}: block missing or its id is taken")
+            continue
+        if after in subs:
+            lst, i = subs[after], 0
+        elif after in where:
+            lst = where[after]
+            i = [x.get("id") for x in lst].index(after) + 1
+        else:
+            misses.append(f"insert after {after!r}: no such block or subtopic")
+            continue
+        if lst is not body["intro"] and i == len(lst) and lst and lst[-1].get("type") == "check":
+            i -= 1
+        lst.insert(i, b)
+        where[b["id"]] = lst
+    if isinstance(patch.get("concepts"), dict):
+        body["concepts"] = {**(body.get("concepts") or {}), **patch["concepts"]}
+    if isinstance(patch.get("recap"), list) and patch["recap"]:
+        body["recap"] = patch["recap"]
+    return body, misses
 
 
 # ---------------------------------------------------------------------------- checks
@@ -272,6 +382,8 @@ def plain_math_fields(note: dict) -> list:
         # figure code, not text: a scene object's position formula x(t), a parametric curve's [x(s), y(s)]
         if ("scene" in p and p[-1] == "x") or (len(p) >= 2 and p[-2] == "xy"):
             continue
+        if "params" in p and p[-1] == "formula":   # a tool's formula setting ("H2" for the molecule tool) is a value, not text
+            continue
         t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
         if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
             t = re.sub(r"[A-Za-z]_\{?\w+\}?", " ", t)
@@ -323,9 +435,27 @@ def coverage_problems(note: dict, cfg: dict) -> list:
     except Exception as e:  # Jev down must not block notes
         print(f"   Jev coverage skipped: {e}", flush=True)
         return []
-    return [f"coverage: the note {'CONTRADICTS' if a.choice == 'contradicted' else 'does not fully cover'} this NCERT "
-            f"statement; cover it in the right subtopic: \"{statements[int(k[1:])][:220]}\""
-            for k, a in ans.items() if a.choice != "covered" and a.confidence >= JEV_GAP_CONFIDENCE]
+    import keyword_check as kc
+    text = set(kc.stem(w) for w in kc.note_text(note).split())
+    out = []
+    for k, a in ans.items():
+        s = statements[int(k[1:])]
+        if a.choice == "covered" or a.confidence < JEV_GAP_CONFIDENCE or SIGNPOST.search(s):
+            continue
+        # "missing" with nearly every content word of the statement in the note is Jev misreading a reworded sentence
+        # (most of Terra's Ch 1 "missing" flags); asking the model to add it again only duplicates it
+        words = {kc.stem(w) for w in kc.norm(s).split() if len(w) >= 4 and w not in kc.STOP}
+        if a.choice == "missing" and len(words) >= 4 and len(words & text) >= 0.9 * len(words):
+            continue
+        out.append(f"coverage: the note {'CONTRADICTS' if a.choice == 'contradicted' else 'does not fully cover'} this NCERT "
+                   f"statement; cover it in the right subtopic: \"{s[:600]}\"")
+    return out
+
+
+# Book sentences that only steer the reader ("Let us start with…", "We will get the answer…", a rhetorical question):
+# a note that "covers" them gains a filler line, so they are not demanded.
+SIGNPOST = re.compile(r"^\W*(Let us|Let's|We will|We shall|You can think|You may (be|have)|You have (already )?(learnt|studied)|"
+                      r"In this (unit|chapter|section))\b|\?\W*$", re.I)
 
 
 CHATTY = re.compile(r"^\s*(See|Now|Let's|Let us|Imagine|Think|So,|You know|Okay|Well)\b", re.I)
@@ -410,7 +540,10 @@ def completeness_problems(note: dict, cfg: dict) -> list:
         chapter_id = os.path.basename(os.path.dirname(cfg["out_path"]))
         src, text = kc.norm(cfg.get("source_text", "")), kc.note_text(note)
         title = set(kc.norm(cfg["chapter"].get("name", "")).split())
-        for term in kc.cached_terms(chapter_id):
+        # a source extracted with the book's own **bold** / *italic* marks gives this section's keywords exactly; the
+        # chapter-wide PDF list also flags ordinary words ("compound", "average") wherever they occur
+        own = section_terms(cfg.get("source_text", ""))
+        for term in (own if own is not None else kc.cached_terms(chapter_id)):
             if set(kc.norm(term).split()) <= title:   # the running page header, not a keyword
                 continue
             if kc.norm(term) in src and not kc.phrase_in(term, text):
@@ -418,6 +551,32 @@ def completeness_problems(note: dict, cfg: dict) -> list:
     except Exception as e:
         print(f"   keyword check skipped: {e}", flush=True)
     return probs
+
+
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITALIC = re.compile(r"(?<![*\w])\*(?!\*)([^*\n]+?)(?<!\*)\*(?![*\w])")
+_SCAFFOLD = re.compile(r"^(Problem|Solution|Step|Answer|Example|Note|Fig|Figure|Table|Objectives)\b", re.I)
+
+
+def section_terms(source: str):
+    """The terms a section's source prints in bold or italics, or None when the source has no such marks. Left out:
+    a mark that fills its whole line (headings, a quotation and its author), worked-problem scaffolding, sentences."""
+    if "**" not in source and not _ITALIC.search(source):
+        return None
+    terms = []
+    for line in source.splitlines():
+        whole = line.strip()
+        for rx in (_BOLD, _ITALIC):
+            for m in rx.finditer(line):
+                t = re.sub(r"\s+", " ", m.group(1)).strip(" .,;:()‘’'\"–-")
+                if (m.group(0) == whole or whole.startswith(m.group(0)) and len(m.group(0)) > 0.8 * len(whole)
+                        or _SCAFFOLD.match(t) or len(t.split()) > 6 or len(re.sub(r"[^A-Za-z]", "", t)) < 3 or "$" in t
+                        or t.split()[-1].lower() in ("or", "and", "the", "of", "a", "to", "in")):   # a broken-off fragment
+                    continue
+                for part in re.split(r",\s*|\s+or\s+", t) if rx is _ITALIC else [t]:   # *Rasayan Shastra, Rastantra*
+                    if len(re.sub(r"[^A-Za-z]", "", part)) >= 3 and part not in terms:
+                        terms.append(part)
+    return terms
 
 
 def depth_problems(note: dict, cfg: dict) -> list:
@@ -554,6 +713,12 @@ def autolink(note: dict, parts: dict = None, per_block: int = 3) -> dict:
                     n = n.strip()
                     if 3 <= len(n) <= 40 and len(n.split()) <= 4 and n.lower() not in GENERIC_PARTS and not n.isdigit():
                         names.append((n, f, part))
+    # a name two figures of one subtopic share ("atoms" in the H2 figure and in the water/CO2 figure) cannot say which
+    # figure a sentence means: Ch 1 §1.2 got sodium's atoms linked to the water molecule. Those links stay the model's.
+    owners = {}
+    for n, f, part in names:
+        owners.setdefault((n.lower(), fig_sub.get(f)), set()).add(f)
+    names = [x for x in names if len(owners[(x[0].lower(), fig_sub.get(x[1]))]) == 1]
     names.sort(key=lambda x: -len(x[0]))
     pats = [(re.compile(r"(?<![\w-])(" + re.escape(n) + r")(s|es)?(?![\w-])", re.I), f, part) for n, f, part in names]
     used_in_sub = set()
@@ -594,10 +759,40 @@ def autolink(note: dict, parts: dict = None, per_block: int = 3) -> dict:
     return note
 
 
+def latex_results(note: dict) -> dict:
+    """A derivation's `result` (and step `latex`) is rendered as one LaTeX expression; a model sometimes writes it as a
+    sentence with $...$ inside ("$H_2$ is the limiting reagent; ..."), which fails to render. Text → \\text{...}."""
+    def fix(s):
+        if not isinstance(s, str) or "$" not in s:
+            return s
+        parts = re.split(r"\$([^$]*)\$", s)   # even: text, odd: maths
+        return "".join((p if i % 2 else (r"\text{" + p.replace("{", r"\{").replace("}", r"\}") + "}" if p.strip() else p))
+                       for i, p in enumerate(parts))
+    for _, b in _blocks(note):
+        if b.get("type") == "derivation":
+            b["result"] = fix(b.get("result"))
+            for st in b.get("steps") or []:
+                if isinstance(st, dict):
+                    st["latex"] = fix(st.get("latex"))
+    return note
+
+
+RECAP_MAX = 8
+
+
+def trim_recap(note: dict) -> dict:
+    """At most 8 recap lines, keeping the first (models write them in teaching order). Over-long recaps cost Terra a
+    whole-note repair round in 4 of 9 Ch 1 sections."""
+    recap = [r.get("text") or r.get("point") or "" if isinstance(r, dict) else r for r in note.get("recap") or []]
+    recap = [r for r in recap if isinstance(r, str) and r.strip()]
+    note["recap"] = recap[:RECAP_MAX]
+    return note
+
+
 def postprocess(note: dict) -> dict:
     """Code fixes applied to every note a model writes: chemical formulas in LaTeX, MCQ answer positions spread,
-    figure part names linked to their figures."""
-    return autolink(balance_answers(wrap_chem(note)))
+    figure part names linked to their figures, recap cut to 8 lines, derivation results as pure LaTeX."""
+    return latex_results(trim_recap(autolink(balance_answers(wrap_chem(note)))))
 
 
 # ---------------------------------------------------------------------------- model calls
@@ -706,11 +901,21 @@ def attempt(model: str, mode: str, cfg: dict, steps: list) -> tuple:
     for _ in range(REPAIR_ROUNDS):
         if not problems:
             break
-        raw2, info2 = call(model, repair_prompt(body, problems))
-        steps.append({"step": "repair", "model": model, **info2})
-        body2 = g.parse_json(raw2) if raw2.strip() else {}
-        if not (isinstance(body2, dict) and body2.get("subtopics")):
-            break
+        if any(WHOLE_NOTE.match(p) for p in problems):   # the skeleton is wrong: rewrite the whole note
+            raw2, info2 = call(model, repair_prompt(body, problems))
+            steps.append({"step": "repair", "model": model, **info2})
+            body2 = g.parse_json(raw2) if raw2.strip() else {}
+            if not (isinstance(body2, dict) and body2.get("subtopics")):
+                break
+        else:                                             # patch only the blocks the problems name
+            raw2, info2 = call(model, patch_prompt(note, problems, cfg))
+            patch = g.parse_json(raw2) if raw2.strip() else {}
+            if not isinstance(patch, dict) or not any(patch.get(k) for k in ("replace", "insert", "concepts", "recap")):
+                steps.append({"step": "patch", "model": model, **info2, "error": "no usable patch"})
+                break
+            body2, misses = apply_patch(note, patch)
+            steps.append({"step": "patch", "model": model, **info2, "replaced": len(patch.get("replace") or []),
+                          "inserted": len(patch.get("insert") or []), "not_applied": misses})
         body = body2
         note = save(body)
         problems = check(note, cfg["out_path"], cfg)
