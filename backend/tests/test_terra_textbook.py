@@ -187,3 +187,64 @@ def test_figure_finds_the_section_of_its_caption():
     at = tt.sections_by_page(recs)
     assert at[(3, tt.fig_key("Fig.2.2"))] == "2.1" and at[(3, tt.fig_key("Fig. 2.3"))] == "2.2"
     assert tt.fig_key("Figure 2.1 (a)") == tt.fig_key("Fig. 2.1(a)")
+
+
+def test_numbered_or_lettered_subheadings_are_never_merged():
+    assert not tt.same_proposal("3.6.1 The s-Block Elements", "3.6.2 The p-Block Elements")
+    assert not tt.same_proposal("The s-Block Elements", "The d-Block Elements (Transition Elements)")
+    assert not tt.same_proposal("(a) Atomic Radius", "(b) Ionic Radius")
+    assert tt.same_proposal("Ionization Enthalpy", "Ionization enthalpy trends")   # Terra renaming one idea
+    recs = [{"page": 1, "figures": [], "text": "<<<PAGE 1>>>\n@@T NEW: 3.6 TYPES OF ELEMENTS@@\n## 3.6 TYPES\n\n"
+                                               "@@S NEW: 3.6.1 The s-Block Elements@@\nGroup 1 and 2.\n\n"
+                                               "@@S NEW: 3.6.2 The p-Block Elements@@\nGroups 13 to 18."}]
+    props = tt.collect_proposals(tt.walk(recs))
+    assert [p["name"] for p in props if p["kind"] == "subtopic"] == ["3.6.1 The s-Block Elements", "3.6.2 The p-Block Elements"]
+
+
+def test_created_names_follow_the_app_style():
+    assert tt.clean_name("3.6 Electronic Configurations And Types Of Elements: S-, P-, D-, F- Blocks") == \
+        "Electronic Configurations and Types of Elements: s-, p-, d-, f- Blocks"
+    assert tt.clean_name("3.1 Why Do We Need To Classify Elements?") == "Why Do We Need to Classify Elements?"
+    assert tt.clean_name("S-Block Elements") == "s-Block Elements"
+    assert tt.clean_name("GENESIS OF PERIODIC CLASSIFICATION", "3.2") == "3.2 Genesis of Periodic Classification"
+    assert tt.clean_name("X-Ray Diffraction") == "X-Ray Diffraction"
+
+
+class _Insert:
+    def __init__(self, db, table):
+        self.db, self.table_name, self.row = db, table, None
+
+    def insert(self, row):
+        self.row = {"id": f"new{len(self.db)}", **row}
+        return self
+
+    def execute(self):
+        self.db.append((self.table_name, self.row))
+        return type("R", (), {"data": [self.row]})
+
+
+def test_every_topic_chunk_gets_a_subtopic():
+    tax = [("3.2", {"id": "t32", "name": "Genesis of Periodic Classification"}, []),
+           ("3.7", {"id": "t37", "name": "Periodic Trends"}, [("3.7-S1", {"id": "rad", "name": "Atomic Radius"}),
+                                                            ("3.7-S2", {"id": "val", "name": "Valence"})])]
+    c = lambda t, s, text="x": {"topic_id": t, "subtopic_id": s, "chunk_text": text}   # noqa: E731
+    chunks = [c("t32", None, "## 3.2 GENESIS\nClassification of elements into groups"), c("t32", None),
+              c("t37", None), c("t37", "rad"), c("t37", None), c("t37", "val"), c(None, None)]
+    created = []
+    sb = type("SB", (), {"table": lambda self, name: _Insert(created, name)})()
+    rep = tt.attach_orphans(sb, "ch", chunks, tax)
+    assert [r["name"] for _, r in created] == ["Genesis of Periodic Classification"]
+    assert created[0][1]["anchor_text"].startswith("Classification of elements")
+    assert [x["subtopic_id"] for x in chunks] == ["new0", "new0", "rad", "rad", "val", "val", None]
+    assert rep == {"created": ["Genesis of Periodic Classification"], "attached": 4}
+
+
+def test_segment_keys_resolve_to_the_subtopics_they_were_written_for():
+    before = [("3.6", {"id": "t36", "name": "Types"}, [("3.6-S1", {"id": "sblock", "name": "s-Block"}),
+                                                       ("3.6-S2", {"id": "metals", "name": "Metals"})])]
+    after = [("3.6", {"id": "t36", "name": "Types"}, [("3.6-S1", {"id": "sblock", "name": "s-Block"}),
+                                                      ("3.6-S2", {"id": "pblock", "name": "p-Block"}),   # created
+                                                      ("3.6-S3", {"id": "metals", "name": "Metals"})])]
+    segs = [{"topic": "3.6", "sub": "3.6-S2", "pages": [12], "lines": ["<<<PAGE 12>>>", "### 3.6.5 Metals"], "start_page": 12}]
+    keys = {k: s["id"] for _, _, subs in before for k, s in subs}
+    assert tt.build_chunks(segs, after, [], {}, keys)[0]["subtopic_id"] == "metals"

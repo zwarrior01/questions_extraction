@@ -15,10 +15,12 @@ Steps (tested on Class 11 Physics Gravitation and Rotation, 2026-10-05; see expe
  2. Walk: text before a page's first marker continues the previous page's subtopic.
  3. Gap fill: an existing subtopic of a section that got no text (Terra under-marks while copying) -> Terra, text
     only, that section only, copies the words where it starts; code finds them and splits there.
- 4. New topics/subtopics: near-duplicate names merged by code, decided by Muse, every decision validated by code,
-    then created in topics/subtopics (source = 'textbook', anchor_text) and linked.
+ 4. New topics/subtopics: near-duplicate names merged by code (never two different book numbers / letter labels),
+    decided by Muse, every decision validated by code, then created in topics/subtopics (source = 'textbook',
+    anchor_text, section_number; names in the app's style, numbered only when the subject's topics are) and linked.
  5. Chunks: one per subtopic span (long spans split at paragraph ends, equations never split), exact pages,
-    formulas copied from the LaTeX, key terms = bold words, figure labels.
+    formulas copied from the LaTeX, key terms = bold words, figure labels. Every chunk of a topic gets a subtopic:
+    lead-ins join the next subtopic; a section without sub-headings gets one subtopic named like the topic.
  6. Figures: generous crops (for drawing SVGs), stored in bucket textbook-figures + table textbook_figures.
  7. Embeddings (text-embedding-3-small) computed before the chunks are written, so a stored run is complete.
 Tables: textbook_pages, textbook_taxonomy_proposals, textbook_chunks_terra (every run has its own run_id; nothing
@@ -116,7 +118,7 @@ For every proposal choose ONE decision:
 - "reject": too small / an example / not a subtopic; give "into": the existing subtopic key of the same section its
   text belongs to.
 A topic proposal ("kind": "topic") is a printed book section missing from the list: decide "create" (with
-"final_name" = "<number> <Title>") unless an existing topic clearly is the same section ("merge_existing" with its key).
+"final_name" = the section's title, no number) unless an existing topic clearly is the same section ("merge_existing" with its key).
 
 SECTIONS (existing subtopics with keys) AND PROPOSALS:
 {sections}
@@ -188,6 +190,32 @@ def section_of(topic_key: Optional[str]) -> Optional[str]:
 
 def words(s: str) -> set:
     return {w for w in re.findall(r"[a-z]{3,}", (s or "").lower()) if w not in {"the", "and", "of", "for", "with"}}
+
+
+def name_labels(s: str) -> Tuple[Optional[str], Optional[str]]:
+    """The book number (3.6.2) and letter label ('p' of 'p-Block', 'b' of '(b) Ionic Radius') a NEW name carries."""
+    num = re.match(r"\s*(\d{1,2}(?:\.\d{1,2})+)", s or "")
+    letter = re.search(r"(?i)(?:^|[\s(])([a-z])(?:-\s|-[a-z]|\))", s or "")
+    return (num.group(1) if num else None), (letter.group(1).lower() if letter else None)
+
+
+def same_proposal(a: str, b: str) -> bool:
+    """Two NEW names in one section are the same idea: enough shared words and no different book number or letter
+    label ('3.6.1 The s-Block Elements' and '3.6.2 The p-Block Elements' share every long word but are not)."""
+    (na, la), (nb, lb) = name_labels(a), name_labels(b)
+    if (na and nb and na != nb) or (la and lb and la != lb):
+        return False
+    return len(words(a) & words(b)) / max(1, min(len(words(a)), len(words(b)))) >= SIMILAR
+
+
+def clean_name(s: str, number: Optional[str] = None) -> str:
+    """A reviewer's Title Case name in the app's style: no book number (unless `number` is given), small words lower
+    case, block letters as the book prints them: '3.6 Types Of Elements: S-, P- Blocks' -> 'Types of Elements: s-, p- Blocks'."""
+    s = re.sub(r"^\s*\d{1,2}(?:\.\d{1,2})+\.?\s*", "", s or "").strip()
+    s = title_case(s) if not any(c.islower() for c in s) else " ".join(
+        w if not i or w.lower() not in SMALL_WORDS else w.lower() for i, w in enumerate(s.split()))
+    s = re.sub(r"\b([SPDF])-(?=\s|,|[A-Z])", lambda m: m.group(1).lower() + "-", s)
+    return f"{number} {s}" if number else s
 
 
 def norm_words(s: str) -> List[str]:
@@ -644,8 +672,7 @@ def collect_proposals(segs) -> List[Dict[str, Any]]:
             if not key or not key.upper().startswith("NEW:"):
                 continue
             name, sec, text = key[4:].strip(), section_of(g["topic"]), body(g["lines"]).strip()
-            same = next((p for p in props if p["kind"] == kind and p["section"] == sec and
-                         len(words(p["name"]) & words(name)) / max(1, min(len(words(p["name"])), len(words(name)))) >= SIMILAR), None)
+            same = next((p for p in props if p["kind"] == kind and p["section"] == sec and same_proposal(p["name"], name)), None)
             if kind == "topic" and g["sub"] is not None:
                 if not same:
                     props.append({"id": f"P{len(props) + 1}", "kind": kind, "section": sec, "name": name, "names": [name],
@@ -721,8 +748,22 @@ def review_proposals(reviewer: str, chapter: str, tax, props, cache_path: str) -
     return out, usage
 
 
-def apply_decisions(sb, chapter_id: str, run_id: str, reviewer: str, tax, props, decisions):
-    """Creates approved topics/subtopics. Returns ({proposal id: (topic_id, subtopic_id)}, proposal rows in order)."""
+def numbered_topic_names(sb, chapter_id: str) -> bool:
+    """Whether the subject names its topics with the book number ('4.1 Introduction', as Physics does) or without
+    (Chemistry): most topics of the subject's other chapters decide; none yet -> without."""
+    ch = sb.table("chapters").select("subject_id").eq("id", chapter_id).execute().data or []
+    if not ch:
+        return False
+    others = [c["id"] for c in sb.table("chapters").select("id").eq("subject_id", ch[0]["subject_id"]).execute().data or []
+              if c["id"] != chapter_id]
+    names = [t["name"] or "" for t in (sb.table("topics").select("name").in_("chapter_id", others).execute().data or [])] if others else []
+    return sum(bool(re.match(r"\d{1,2}\.\d{1,2}\s", n)) for n in names) * 2 > len(names) > 0
+
+
+def apply_decisions(sb, chapter_id: str, run_id: str, reviewer: str, tax, props, decisions, numbered_names: bool = False):
+    """Creates approved topics/subtopics (names cleaned; topic names carry the book number when the subject's do;
+    a subtopic named after a numbered book sub-heading gets that number). Returns ({proposal id: (topic_id,
+    subtopic_id)}, proposal rows in order)."""
     topic_by_sec = {sec: t for sec, t, _ in tax}
     sub_by_key = {k: s for _, _, subs in tax for k, s in subs}
     target, rows = {}, []
@@ -732,19 +773,27 @@ def apply_decisions(sb, chapter_id: str, run_id: str, reviewer: str, tax, props,
         created = merged = None
         if d.get("status") == "valid":
             if d["decision"] == "create" and p["kind"] == "topic":
+                d["final_name"] = clean_name(d["final_name"], p["section"] if numbered_names else None)
                 created = sb.table("topics").insert({"chapter_id": chapter_id, "name": d["final_name"], "source": "textbook",
                                                      "section_number": p["section"]}).execute().data[0]["id"]
                 topic_by_sec[p["section"]] = {"id": created, "name": d["final_name"]}
                 target[p["id"]] = (created, None)
             elif d["decision"] == "create":
+                d["final_name"] = clean_name(d["final_name"])
+                num = next((n for n, _ in map(name_labels, p["names"]) if n and n.count(".") == 2
+                            and p["section"] and n.startswith(p["section"] + ".")), None)
                 topic = topic_by_sec.get(p["section"])
                 if topic:
                     created = sb.table("subtopics").insert({"topic_id": topic["id"], "name": d["final_name"], "source": "textbook",
-                                                            "anchor_text": p["anchor"]}).execute().data[0]["id"]
+                                                            "anchor_text": p["anchor"], "section_number": num}).execute().data[0]["id"]
                 target[p["id"]] = ((topic or {}).get("id"), created)
             elif d["decision"] in ("merge_existing", "reject"):
                 if p["kind"] == "topic":
                     target[p["id"]] = (topic_by_sec.get(d["into"], {}).get("id"), None)
+                elif d["decision"] == "reject" and p["excerpt"].lstrip().startswith("#"):
+                    # a rejected sub-heading ('3.7.1 Trends in Physical Properties') introduces what follows it:
+                    # attach_orphans gives it the next subtopic of its topic, whatever the reviewer named
+                    target[p["id"]] = (topic_by_sec[p["section"]]["id"], None)
                 else:
                     merged = sub_by_key[d["into"]]["id"]
                     target[p["id"]] = (topic_by_sec[p["section"]]["id"], merged)
@@ -787,9 +836,12 @@ def split_long(g) -> List[Tuple[str, List[int]]]:
     return pieces
 
 
-def build_chunks(segs, tax, props, target) -> List[Dict[str, Any]]:
+def build_chunks(segs, tax, props, target, key_ids: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
+    """key_ids: subtopic key -> id of the taxonomy the segments were keyed with. Keys are positions in a section's
+    sorted subtopics, so after subtopics are created '3.6-S2' can name another subtopic in a re-read `tax`."""
     topic_by_sec = {sec: t for sec, t, _ in tax}
-    sub_by_key = {k: s for _, _, subs in tax for k, s in subs}
+    sub_by_key = {k: {"id": i} for k, i in key_ids.items()} if key_ids is not None else \
+        {k: s for _, _, subs in tax for k, s in subs}
     seg_prop = {i: p for p in props for i in p["segments"]}
     chunks = []
     for i, g in enumerate(segs):
@@ -810,6 +862,36 @@ def build_chunks(segs, tax, props, target) -> List[Dict[str, Any]]:
                            "key_terms": sorted({b.strip() for b in BOLD.findall(piece) if not NOT_TERM.match(b.strip())}) or None,
                            "figures": sorted({label_key(f"Fig. {a}{(' ' + b) if b else ''}") for a, b in FIGREF.findall(piece)}) or None})
     return chunks
+
+
+def attach_orphans(sb, chapter_id: str, chunks: List[Dict[str, Any]], tax) -> Dict[str, Any]:
+    """Every chunk of a topic gets a subtopic. A topic with no subtopics (a book section without sub-headings) gets one
+    subtopic named like the topic; a lead-in chunk of a topic that has subtopics (the section's opening paragraph,
+    the '3.7.1 Trends in Physical Properties' heading before its (a)...(e)) joins the next subtopic of its topic, or
+    the previous one at the end. Chunks outside any topic (summary, exercises) stay as they are."""
+    subs_of = {t["id"]: [s for _, s in subs] for _, t, subs in tax}
+    topic_name = {t["id"]: t["name"] for _, t, _ in tax}
+    report = {"created": [], "attached": 0}
+    for tid in dict.fromkeys(c["topic_id"] for c in chunks if c["topic_id"] and not c["subtopic_id"]):
+        if subs_of.get(tid):
+            continue
+        first = next(c["chunk_text"] for c in chunks if c["topic_id"] == tid)
+        anchor = " ".join(re.sub(r"[#*$\\]", "", "\n".join(l for l in first.splitlines() if not l.lstrip().startswith("#"))).split()[:12])
+        name = clean_name(topic_name.get(tid, ""))
+        row = sb.table("subtopics").insert({"topic_id": tid, "name": name, "source": "textbook",
+                                            "anchor_text": anchor}).execute().data[0]
+        subs_of[tid] = [row]
+        report["created"].append(name)
+    for i, c in enumerate(chunks):
+        if not c["topic_id"] or c["subtopic_id"]:
+            continue
+        same = lambda o: o["topic_id"] == c["topic_id"] and o["subtopic_id"]   # noqa: E731
+        nxt = next((o for o in chunks[i + 1:] if same(o)), None) or next((o for o in reversed(chunks[:i]) if same(o)), None)
+        sid = nxt["subtopic_id"] if nxt else (subs_of[c["topic_id"]][0]["id"] if len(subs_of.get(c["topic_id"]) or []) == 1 else None)
+        if sid:
+            c["subtopic_id"] = sid
+            report["attached"] += 1
+    return report
 
 
 # ======================================================================================================== 5b. enrich
@@ -1426,18 +1508,23 @@ def run_chapter(chapter_id: str, textbook_url: Optional[str] = None, figures: bo
     say("reviewing", 72, "Checking new topics and subtopics with the reviewer model...")
     props = collect_proposals(segs)
     decisions, review_usage = review_proposals(reviewer, name, tax, props, os.path.join(work, "review.json"))
-    target, prop_rows = apply_decisions(sb, chapter_id, run_id, reviewer, tax, props, decisions)
+    target, prop_rows = apply_decisions(sb, chapter_id, run_id, reviewer, tax, props, decisions,
+                                        numbered_names=numbered_topic_names(sb, chapter_id))
     prop_db = {pid: sb.table("textbook_taxonomy_proposals").insert(row).execute().data[0]["id"] for pid, row in prop_rows}
-    if any(r.get("created_id") for _, r in prop_rows):
+    key_ids = {k: s["id"] for _, _, subs in tax for k, s in subs}   # the keys the segments carry
+    tax = taxonomy(sb, chapter_id)   # picks up created topics/subtopics
+    chunks = build_chunks(segs, tax, props, target, key_ids)
+    if not chunks:
+        raise TerraRunError("The pages produced no chunks.")
+    orphans = attach_orphans(sb, chapter_id, chunks, tax)
+    if orphans["created"]:
+        tax = taxonomy(sb, chapter_id)
+    if any(r.get("created_id") for _, r in prop_rows) or orphans["created"]:
         try:   # created topics/subtopics get their name embedding too (video matching reads topic_subtopic_embeddings)
             from backend.services.embedding_service import embed_and_store_topic_subtopic_taxonomy
             embed_and_store_topic_subtopic_taxonomy(chapter_id=chapter_id, api_key=api_key)
         except Exception as e:
             print(f"[terra] topic/subtopic name embeddings skipped: {e}")
-    tax = taxonomy(sb, chapter_id)   # picks up created topics/subtopics
-    chunks = build_chunks(segs, tax, props, target)
-    if not chunks:
-        raise TerraRunError("The pages produced no chunks.")
     say("enriching", 75, "Writing a summary, key terms and formula meanings for every chunk...")
     enrich = enrich_chunks(model, name, chunks, os.path.join(work, "enrich.json"))
 
@@ -1482,7 +1569,7 @@ def run_chapter(chapter_id: str, textbook_url: Optional[str] = None, figures: bo
                              "final_name": (decisions.get(p["id"]) or {}).get("final_name"),
                              "into": (decisions.get(p["id"]) or {}).get("into"),
                              "status": (decisions.get(p["id"]) or {}).get("status")} for p in props],
-              "review_usage": review_usage, "enrich": enrich, "chunks": len(chunks), "embedded": embed,
+              "review_usage": review_usage, "orphans": orphans, "enrich": enrich, "chunks": len(chunks), "embedded": embed,
               "replaced_classic": replaced, "older_runs_deleted": older,
               "chunks_without_subtopic": sum(1 for c in chunks if not c["subtopic_id"] and c["section_number"]),
               "subtopics_without_text": [n for i, n in subs_all.items() if i not in covered], "figures": n_figs,
