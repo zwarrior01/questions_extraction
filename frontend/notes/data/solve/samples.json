@@ -1,0 +1,1357 @@
+[
+ {
+  "id": "n1",
+  "kind": "numerical",
+  "group": "Numericals",
+  "level": "Class 7–9",
+  "title": "Speed × time",
+  "where": "Worked example · Physics · Motion",
+  "problem": "A car moves at a steady speed of 30 km/h for 2 h. How far does it travel?",
+  "given": [
+   {
+    "sym": "s",
+    "value": "30 km/h",
+    "from": "steady speed of 30 km/h"
+   },
+   {
+    "sym": "t",
+    "value": "2 h",
+    "from": "for 2 h"
+   }
+  ],
+  "stages": [
+   {
+    "id": "d",
+    "formula": "speed",
+    "find": "d",
+    "given": {
+     "vs": "30 km/h",
+     "t": "2 h"
+    }
+   }
+  ],
+  "ask_unit": true,
+  "answer_note": "The car travels $60$ km.",
+  "pattern": {
+   "when": "the speed is steady and you know speed and time",
+   "do": "distance = speed × time; the time unit cancels (km/h × h = km)"
+  },
+  "key_move": "relation",
+  "expect": "60 km"
+ },
+ {
+  "id": "n2",
+  "kind": "numerical",
+  "group": "Numericals",
+  "level": "NEET",
+  "title": "Braking to rest",
+  "where": "Worked example · Physics 11 · Ch 2 Motion in a Straight Line",
+  "problem": "A car moving at 72 km/h is brought to rest over a distance of 20 m by applying its brakes uniformly. Find its acceleration.",
+  "situation": {
+   "prompt": "What kind of motion is this?",
+   "choices": [
+    "Uniform motion: the speed stays the same",
+    "Uniformly retarded motion: the speed falls at a steady rate",
+    "Free fall under gravity"
+   ],
+   "answer": 1,
+   "why": [
+    "The speed changes from 72 km/h to 0, so it is not steady.",
+    "",
+    "Nothing is falling; the brakes slow the car."
+   ]
+  },
+  "given": [
+   {
+    "sym": "u",
+    "value": "72 km/h",
+    "from": "moving at 72 km/h"
+   },
+   {
+    "sym": "v",
+    "value": "0 m/s",
+    "from": "brought to rest",
+    "hidden": true
+   },
+   {
+    "sym": "s",
+    "value": "20 m",
+    "from": "over a distance of 20 m"
+   }
+  ],
+  "stages": [
+   {
+    "id": "a",
+    "formula": "eq3",
+    "find": "a",
+    "given": {
+     "u": "72 km/h",
+     "v": "0 m/s",
+     "s": "20 m"
+    }
+   }
+  ],
+  "check": {
+   "prompt": "The answer has a minus sign. What does it tell you?",
+   "choices": [
+    "The car is slowing down: the acceleration points against the motion",
+    "A mistake: acceleration cannot be negative",
+    "The car is moving backwards"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Acceleration can be negative: the sign only gives its direction compared with the motion.",
+    "The car moves forward the whole time; only its speed falls."
+   ]
+  },
+  "answer_note": "The retardation is $10$ m/s² (the size of the negative acceleration).",
+  "pattern": {
+   "when": "a body is brought to rest over a known distance",
+   "do": "put $v = 0$ and use $v^2 = u^2 + 2as$ (it has no $t$); change km/h to m/s first"
+  },
+  "key_move": "given",
+  "expect": "-10 m/s^2"
+ },
+ {
+  "id": "n3",
+  "kind": "numerical",
+  "group": "Numericals",
+  "level": "JEE Main",
+  "title": "Same brakes, double speed",
+  "where": "Worked example · Physics 11 · Ch 2 (two stages)",
+  "problem": "A car moving at 30 km/h can be stopped in 8 m by applying its brakes. With the same braking, how far will it travel before stopping if it is moving at 60 km/h?",
+  "plan": {
+   "prompt": "You want the stopping distance at 60 km/h. Which quantity is not given for that case, but can be found from the 30 km/h case?",
+   "choices": [
+    "The retardation $a$",
+    "The time taken to stop",
+    "The final speed"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Time is not needed: $v^2 = u^2 + 2as$ has no $t$.",
+    "The final speed is $0$ in both cases: the car stops."
+   ]
+  },
+  "given": [
+   {
+    "stage": "a",
+    "sym": "u",
+    "label": "u_1",
+    "value": "30 km/h",
+    "from": "moving at 30 km/h"
+   },
+   {
+    "stage": "a",
+    "sym": "v",
+    "label": "v_1",
+    "value": "0 m/s",
+    "from": "stopped",
+    "hidden": true
+   },
+   {
+    "stage": "a",
+    "sym": "s",
+    "label": "s_1",
+    "value": "8 m",
+    "from": "in 8 m"
+   },
+   {
+    "stage": "s",
+    "sym": "u",
+    "label": "u_2",
+    "value": "60 km/h",
+    "from": "moving at 60 km/h"
+   },
+   {
+    "stage": "s",
+    "sym": "v",
+    "label": "v_2",
+    "value": "0 m/s",
+    "from": "before stopping",
+    "hidden": true
+   },
+   {
+    "stage": "s",
+    "sym": "a",
+    "label": "a_2",
+    "value": "$a",
+    "from": "With the same braking",
+    "hidden": true,
+    "key": true,
+    "ask": {
+     "prompt": "“With the same braking” tells you that…",
+     "choices": [
+      "$a_2 = a_1$: the retardation is the same in both cases",
+      "$s_2 = s_1$: the stopping distance is the same",
+      "$u_2 = u_1$: the speeds are the same"
+     ],
+     "answer": 0,
+     "why": [
+      "",
+      "The distance is what changes: it is what you are asked to find.",
+      "The speeds are 30 km/h and 60 km/h."
+     ]
+    }
+   }
+  ],
+  "stages": [
+   {
+    "id": "a",
+    "formula": "eq3",
+    "find": "a",
+    "label": "a_1",
+    "given": {
+     "u": "30 km/h",
+     "v": "0 m/s",
+     "s": "8 m"
+    },
+    "say": "The 30 km/h case gives the braking."
+   },
+   {
+    "id": "s",
+    "formula": "eq3",
+    "find": "s",
+    "label": "s_2",
+    "given": {
+     "u": "60 km/h",
+     "v": "0 m/s",
+     "a": "$a"
+    },
+    "say": "The 60 km/h case uses the same braking."
+   }
+  ],
+  "answer_note": "At double the speed the car needs $32$ m, four times as far.",
+  "insight": "**Topper's way.** With the same $a$ and $v = 0$: $s = \\dfrac{u^2}{2|a|}$, so $s \\propto u^2$. Doubling the speed gives $2^2 = 4$ times the distance: $8 \\times 4 = 32$ m. You never need the value of $a$.",
+  "pattern": {
+   "when": "the same brakes (same force) act at a different speed",
+   "do": "stopping distance ∝ $u^2$: multiply by $(u_2/u_1)^2$"
+  },
+  "key_move": "plan",
+  "expect": "32 m"
+ },
+ {
+  "id": "e1",
+  "kind": "numerical",
+  "group": "Practice",
+  "practice": true,
+  "mirrors": "n2",
+  "level": "NEET",
+  "title": "Exemplar: bus braking",
+  "where": "Exemplar-style MCQ · answered after the worked example",
+  "problem": "A bus moving at 54 km/h is brought to rest in 15 m by applying its brakes uniformly. Its retardation is",
+  "options": [
+   "7.5 m/s²",
+   "97.2 m/s²",
+   "15 m/s²",
+   "0.5 m/s²"
+  ],
+  "correct": 0,
+  "answer_as": "magnitude",
+  "given": [
+   {
+    "sym": "u",
+    "value": "54 km/h",
+    "from": "moving at 54 km/h"
+   },
+   {
+    "sym": "v",
+    "value": "0 m/s",
+    "from": "brought to rest",
+    "hidden": true
+   },
+   {
+    "sym": "s",
+    "value": "15 m",
+    "from": "in 15 m"
+   }
+  ],
+  "stages": [
+   {
+    "id": "a",
+    "formula": "eq3",
+    "find": "a",
+    "given": {
+     "u": "54 km/h",
+     "v": "0 m/s",
+     "s": "15 m"
+    }
+   }
+  ],
+  "answer_note": "The retardation is $7.5$ m/s².",
+  "pattern": {
+   "when": "a body is brought to rest over a known distance",
+   "do": "put $v = 0$ and use $v^2 = u^2 + 2as$ (it has no $t$); change km/h to m/s first"
+  },
+  "key_move": "given",
+  "expect": "-7.5 m/s^2"
+ },
+ {
+  "id": "t1",
+  "kind": "eliminate",
+  "group": "Theory",
+  "level": "NEET",
+  "title": "Combination options",
+  "where": "Body Fluids and Circulation · 15.1",
+  "problem": "Which of the following white blood cells are phagocytic?",
+  "cue": {
+   "prompt": "“Phagocytic” cells are cells that…",
+   "choices": [
+    "engulf and destroy foreign organisms entering the body",
+    "secrete histamine, serotonin and heparin",
+    "give the immune responses as B and T cells"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "That is what basophils do.",
+    "That is what lymphocytes do."
+   ]
+  },
+  "members": [
+   {
+    "name": "Neutrophils",
+    "verdict": true,
+    "why": "Neutrophils (60–65% of WBCs) are phagocytic."
+   },
+   {
+    "name": "Basophils",
+    "verdict": false,
+    "why": "Basophils secrete histamine, serotonin and heparin (inflammatory reactions); they are not phagocytic."
+   },
+   {
+    "name": "Monocytes",
+    "verdict": true,
+    "why": "Monocytes (6–8%) are phagocytic."
+   },
+   {
+    "name": "Eosinophils",
+    "verdict": false,
+    "why": "Eosinophils (2–3%) resist infections and are associated with allergic reactions."
+   },
+   {
+    "name": "Lymphocytes",
+    "verdict": false,
+    "why": "Lymphocytes (B and T) are responsible for immune responses, not engulfing."
+   }
+  ],
+  "member_prompt": "Is it phagocytic?",
+  "options": [
+   [
+    "Neutrophils",
+    "Basophils"
+   ],
+   [
+    "Neutrophils",
+    "Monocytes"
+   ],
+   [
+    "Basophils",
+    "Eosinophils"
+   ],
+   [
+    "Lymphocytes",
+    "Monocytes"
+   ]
+  ],
+  "correct": 1,
+  "method": "Judge each cell once. **One wrong member sinks the whole option.**",
+  "note": "From your notes (15.1): phagocytic cells are neutrophils and monocytes, not basophils or eosinophils.",
+  "pattern": {
+   "when": "the options are pairs or groups of items",
+   "do": "judge each item once, then strike every option that contains a wrong one"
+  },
+  "key_move": "members"
+ },
+ {
+  "id": "t2",
+  "kind": "statements",
+  "group": "Theory",
+  "level": "NEET",
+  "title": "How many are correct?",
+  "where": "Body Fluids and Circulation · 15.1",
+  "problem": "How many of the following statements about blood are correct?",
+  "cue": {
+   "prompt": "In a “how many are correct” question, the false statements are usually made by…",
+   "choices": [
+    "swapping one word: formed ↔ destroyed, most ↔ least",
+    "adding a fact from another chapter",
+    "using a different unit"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Rare: the trap is nearly always a small change to a true sentence.",
+    "Rare in biology statements."
+   ]
+  },
+  "statements": [
+   {
+    "text": "Platelets are cell fragments produced from megakaryocytes.",
+    "verdict": true,
+    "why": "Megakaryocytes are special cells in the bone marrow; platelets are their fragments."
+   },
+   {
+    "text": "In adults, RBCs are formed in the spleen.",
+    "verdict": false,
+    "why": "Formed and destroyed are swapped.",
+    "fix": "In adults, RBCs are formed in the **red bone marrow**; the spleen **destroys** old RBCs (the graveyard of RBCs)."
+   },
+   {
+    "text": "Basophils secrete histamine, serotonin and heparin.",
+    "verdict": true,
+    "why": "They are involved in inflammatory reactions."
+   },
+   {
+    "text": "Neutrophils are the least abundant WBCs.",
+    "verdict": false,
+    "why": "Most and least are swapped.",
+    "fix": "Neutrophils are the **most** abundant WBCs (60–65%); basophils are the least (0.5–1%)."
+   }
+  ],
+  "options": [
+   "One",
+   "Two",
+   "Three",
+   "Four"
+  ],
+  "count_from": 1,
+  "correct": 1,
+  "note": "From your notes (15.1): RBCs formed in red bone marrow, destroyed in the spleen; neutrophils most, basophils fewest.",
+  "pattern": {
+   "when": "“How many statements are correct?”",
+   "do": "mark each one T or F on its own, write the fix for each false one, and count only at the end"
+  },
+  "key_move": "statements"
+ },
+ {
+  "id": "t3",
+  "kind": "assertion_reason",
+  "group": "Theory",
+  "level": "NEET",
+  "title": "Assertion–Reason",
+  "where": "Body Fluids and Circulation · 15.1",
+  "problem": "Read the assertion (A) and the reason (R).",
+  "assertion": "RBCs of most mammals are devoid of a nucleus.",
+  "reason": "In adults, RBCs are formed in the red bone marrow.",
+  "a_true": true,
+  "r_true": true,
+  "explains": false,
+  "why": {
+   "a": "True: RBCs are devoid of nucleus in most mammals, and are biconcave.",
+   "r": "True: in adults, RBCs are formed in the red bone marrow.",
+   "link": "Read it as “RBCs have no nucleus *because* they are made in the bone marrow”. R only says where RBCs are made; it says nothing about why they lack a nucleus. Two true sentences are not an explanation."
+  },
+  "correct": 1,
+  "note": "From your notes (15.1): RBCs devoid of nucleus in most mammals; formed in red bone marrow in adults.",
+  "pattern": {
+   "when": "Assertion–Reason",
+   "do": "check A alone, then R alone, then read “A because R” aloud: two true statements are not enough"
+  },
+  "key_move": "link"
+ },
+ {
+  "id": "t4",
+  "kind": "chain",
+  "group": "Theory",
+  "level": "Board / NEET",
+  "title": "Why does it happen?",
+  "where": "Laws of Motion · 4.4",
+  "problem": "Why does a passenger standing in a bus fall backward when the bus starts suddenly?",
+  "links": [
+   {
+    "text": "Before the start, the passenger and the bus are both at rest."
+   },
+   {
+    "text": "The bus floor suddenly moves forward."
+   },
+   {
+    "text": "Friction from the floor carries the passenger's feet forward with the bus."
+   },
+   {
+    "text": "The upper body gets no such push, so by **inertia** it tends to stay at rest."
+   },
+   {
+    "text": "The feet move ahead of the upper body: relative to the bus, the passenger falls backward."
+   }
+  ],
+  "traps": [
+   {
+    "text": "The bus pushes the passenger backward.",
+    "why": "No force pushes the passenger backward. The fall is the inertia of the upper body, seen from the accelerating bus."
+   }
+  ],
+  "model_answer": "When the bus starts suddenly, **friction** from the floor carries the passenger's feet forward with the bus. The upper body gets no such push, so by **inertia** (of rest) it tends to stay where it was. The feet therefore move ahead of the upper body and, **relative to the bus**, the passenger falls backward. **No backward force** acts on the passenger.",
+  "keywords": [
+   {
+    "word": "inertia",
+    "any": [
+     "inertia"
+    ]
+   },
+   {
+    "word": "friction on the feet",
+    "any": [
+     "friction",
+     "feet",
+     "foot",
+     "legs"
+    ]
+   },
+   {
+    "word": "upper body stays at rest",
+    "any": [
+     "upper body",
+     "upper part",
+     "stays at rest",
+     "remain at rest",
+     "remains at rest",
+     "state of rest"
+    ]
+   },
+   {
+    "word": "no backward force",
+    "any": [
+     "no force",
+     "no backward",
+     "not pushed",
+     "no push"
+    ]
+   }
+  ],
+  "note": "From your notes (4.4): the passenger is not pushed backward; inertia makes the body lag behind the accelerating bus.",
+  "pattern": {
+   "when": "“Why does … happen?” in mechanics",
+   "do": "write a cause → effect chain, one link per line; name the law (inertia) and the real force that acts (friction)"
+  },
+  "key_move": "chain"
+ },
+ {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "h",
+    "value": "60 m",
+    "from": "height of 60 m"
+   },
+   {
+    "sym": "th",
+    "value": "60°",
+    "from": "makes an angle of 60° with the ground"
+   }
+  ],
+  "find": "lng",
+  "answer_as": "magnitude",
+  "formulas": [
+   "slant_height"
+  ],
+  "distractors": [
+   {
+    "option": "120 m",
+    "slip": "divided h by cos θ instead of sin θ"
+   },
+   {
+    "option": "51.96 m",
+    "slip": "multiplied h by sin θ instead of dividing by sin θ"
+   },
+   {
+    "option": "34.64 m",
+    "slip": "divided h by tan θ instead of sin θ"
+   }
+  ],
+  "id": "trig-t10-kite-1",
+  "group": "Trigonometry",
+  "title": "Kite string from a height",
+  "level": "Class 10",
+  "problem": "A kite is flying at a height of 60 m above the ground. The string attached to the kite is tied to a point on the ground and makes an angle of 60° with the ground. Assuming there is no slack in the string, find the length of the string.",
+  "options": [
+   "69.28 m",
+   "120 m",
+   "51.96 m",
+   "34.64 m"
+  ],
+  "correct": 0,
+  "bank": [
+   "height_distance",
+   "slant_height",
+   "slant_base",
+   "pythagoras"
+  ]
+ },
+ {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "s",
+    "case": 1,
+    "value": "1.5 km",
+    "from": "at an altitude of $1.5\\text{ km}$"
+   },
+   {
+    "sym": "u",
+    "case": 1,
+    "value": "0 m/s",
+    "from": "flying horizontally",
+    "hidden": true
+   },
+   {
+    "sym": "g",
+    "case": 1,
+    "value": "9.8 m/s^2",
+    "from": "($g = 9.8\\text{ m/s}^2$)"
+   },
+   {
+    "sym": "a",
+    "case": 1,
+    "same_as": "g@1",
+    "from": "($g = 9.8\\text{ m/s}^2$)",
+    "hidden": true
+   },
+   {
+    "sym": "vs",
+    "case": 2,
+    "value": "720 km/h",
+    "from": "with speed $720\\text{ km/h}$"
+   },
+   {
+    "sym": "t",
+    "case": 2,
+    "same_as": "t@1",
+    "from": "releasing the bomb",
+    "hidden": true
+   },
+   {
+    "sym": "h",
+    "case": 2,
+    "same_as": "s@1",
+    "from": "at an altitude of $1.5\\text{ km}$",
+    "hidden": true
+   },
+   {
+    "sym": "xh",
+    "case": 2,
+    "same_as": "d@2",
+    "from": "so that the bomb hits the target",
+    "hidden": true
+   }
+  ],
+  "find": "th@2",
+  "formulas": [
+   "eq2",
+   "speed",
+   "height_distance"
+  ],
+  "distractors": [
+   {
+    "option": "$12^\\circ 06'$",
+    "slip": "halved the angle from an error in the time of fall"
+   },
+   {
+    "option": "$66^\\circ 48'$",
+    "slip": "used cot instead of tan, giving the complement measured from the vertical"
+   },
+   {
+    "option": "$43^\\circ 24'$",
+    "slip": "unit conversion error mixing km, km/h and m/s"
+   }
+  ],
+  "id": "trig-db-e4d150ae-6ae0",
+  "group": "Trigonometry",
+  "title": "Bomb release angle",
+  "level": "Class 11",
+  "problem": "A fighter plane is flying horizontally at an altitude of $1.5\\text{ km}$ with speed $720\\text{ km/h}$ ($g = 9.8\\text{ m/s}^2$). At what angle below the horizontal should the pilot see the target at the instant of releasing the bomb, so that the bomb hits the target?",
+  "options": [
+   "$12^\\circ 06'$",
+   "$23^\\circ 12'$",
+   "$66^\\circ 48'$",
+   "$43^\\circ 24'$"
+  ],
+  "correct": 1,
+  "bank": [
+   "speed",
+   "rel_same",
+   "rel_opp",
+   "eq1",
+   "eq2",
+   "eq3",
+   "centripetal",
+   "weight",
+   "comp_x",
+   "comp_y",
+   "proj_time",
+   "proj_height",
+   "proj_range",
+   "height_distance",
+   "resultant",
+   "resultant_perp",
+   "river_resultant",
+   "river_time",
+   "river_drift",
+   "river_upstream"
+  ]
+ },
+ {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "th",
+    "value": "37°",
+    "from": "\\( 37^{\\circ} \\)"
+   },
+   {
+    "sym": "mu",
+    "value": "0.25",
+    "from": "\\mu =0.25"
+   },
+   {
+    "sym": "u",
+    "value": "0 m/s",
+    "from": "released from rest",
+    "hidden": true
+   },
+   {
+    "sym": "s",
+    "value": "5 m",
+    "from": "5 \\, \\text{m}"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "g=10\\,\\text{m/s}^2"
+   }
+  ],
+  "find": "t",
+  "formulas": [
+   "incline_acc_friction",
+   "eq3",
+   "eq1"
+  ],
+  "distractors": [
+   {
+    "option": "\\( 1.12 \\, \\text{s} \\)",
+    "slip": "added friction instead of subtracting: a = g sinθ + mu g cosθ = 8 m/s^2"
+   },
+   {
+    "option": "\\( 2.00 \\, \\text{s} \\)",
+    "slip": "used a = mu g = 2.5 m/s^2, ignoring incline weight component"
+   },
+   {
+    "option": "\\( 2.50 \\, \\text{s} \\)",
+    "slip": "forgot square root and used t = 2s/a"
+   }
+  ],
+  "id": "trig-db-2dded554-4c42",
+  "group": "Trigonometry",
+  "title": "Sliding down a rough incline",
+  "level": "Class 11",
+  "problem": "A block is placed on a rough incline of angle \\( 37^{\\circ} \\) (\\( \\sin37^{\\circ}=0.6, \\cos37^{\\circ}=0.8 \\)). The coefficient of static friction is \\( \\mu =0.25 \\). The block is released from rest. How long will it take to slide a distance of \\( 5 \\, \\text{m} \\) down the incline? (\\( g=10\\,\\text{m/s}^2 \\))",
+  "options": [
+   "\\( 1.12 \\, \\text{s} \\)",
+   "\\( 2.00 \\, \\text{s} \\)",
+   "\\( 2.50 \\, \\text{s} \\)",
+   "\\( 1.58 \\, \\text{s} \\)"
+  ],
+  "correct": 3,
+  "bank": [
+   "newton2",
+   "net_force",
+   "momentum",
+   "impulse",
+   "impulse_momentum",
+   "friction",
+   "centripetal",
+   "weight",
+   "eq1",
+   "eq3",
+   "resultant",
+   "resultant_perp",
+   "incline_force",
+   "incline_normal",
+   "incline_acc",
+   "incline_acc_friction",
+   "angle_of_repose",
+   "banking",
+   "banking_max",
+   "banking_min",
+   "normal_pull",
+   "slant_height",
+   "body_down",
+   "body_up",
+   "body_table",
+   "body_table_rough",
+   "body_incline_up",
+   "body_incline_down",
+   "body_incline_up_rough",
+   "body_incline_down_rough",
+   "atwood_acc",
+   "atwood_tension",
+   "body_movable_up",
+   "body_movable_down",
+   "body_free_down",
+   "body_free_up",
+   "body_free_table",
+   "movable_constraint"
+  ]
+ },
+ {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "F1",
+    "value": "3 N",
+    "from": "3 N"
+   },
+   {
+    "sym": "F2",
+    "value": "5 N",
+    "from": "5 N"
+   },
+   {
+    "sym": "th",
+    "value": "60°",
+    "from": "angle of 60° between them"
+   }
+  ],
+  "find": "Fres",
+  "formulas": [
+   "resultant"
+  ],
+  "distractors": [
+   {
+    "option": "8 N",
+    "slip": "added the magnitudes directly, ignoring the angle"
+   },
+   {
+    "option": "5.83 N",
+    "slip": "omitted the 2F1F2 cosθ term, used right-angle formula"
+   },
+   {
+    "option": "4.36 N",
+    "slip": "used minus instead of plus, i.e. cos120°"
+   }
+  ],
+  "id": "trig-t11-resultant-1",
+  "group": "Trigonometry",
+  "title": "Resultant of two forces",
+  "level": "Class 11",
+  "problem": "Two forces of 3 N and 5 N act on a particle with an angle of 60° between them. Find the magnitude of their resultant.",
+  "options": [
+   "7 N",
+   "8 N",
+   "5.83 N",
+   "4.36 N"
+  ],
+  "correct": 0,
+  "bank": [
+   "newton2",
+   "net_force",
+   "momentum",
+   "impulse",
+   "impulse_momentum",
+   "friction",
+   "centripetal",
+   "weight",
+   "eq1",
+   "eq3",
+   "resultant",
+   "resultant_perp",
+   "incline_force",
+   "incline_normal",
+   "incline_acc",
+   "incline_acc_friction",
+   "angle_of_repose",
+   "banking",
+   "banking_max",
+   "banking_min",
+   "normal_pull",
+   "slant_height",
+   "body_down",
+   "body_up",
+   "body_table",
+   "body_table_rough",
+   "body_incline_up",
+   "body_incline_down",
+   "body_incline_up_rough",
+   "body_incline_down_rough",
+   "atwood_acc",
+   "atwood_tension",
+   "body_movable_up",
+   "body_movable_down",
+   "body_free_down",
+   "body_free_up",
+   "body_free_table",
+   "movable_constraint"
+  ]
+ },
+ {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "case": 1,
+    "value": "4 kg",
+    "from": "4 kg block"
+   },
+   {
+    "sym": "th",
+    "case": 1,
+    "value": "30°",
+    "from": "30°"
+   },
+   {
+    "sym": "g",
+    "case": 1,
+    "value": "10 m/s²",
+    "from": "g = 10 m/s²"
+   },
+   {
+    "sym": "m",
+    "case": 2,
+    "value": "6 kg",
+    "from": "6 kg block"
+   },
+   {
+    "sym": "g",
+    "case": 2,
+    "same_as": "g@1",
+    "from": "g = 10 m/s²",
+    "hidden": true
+   },
+   {
+    "sym": "Tn",
+    "case": 2,
+    "same_as": "Tn@1",
+    "from": "light string",
+    "hidden": true
+   },
+   {
+    "sym": "a",
+    "case": 2,
+    "same_as": "a@1",
+    "from": "light string",
+    "hidden": true
+   }
+  ],
+  "find": "a@1",
+  "formulas": [
+   "body_incline_up@1",
+   "body_down@2"
+  ],
+  "case_word": "body",
+  "case_labels": {
+   "1": "the 4 kg block",
+   "2": "the 6 kg block"
+  },
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "8 m/s²",
+    "slip": "added the incline weight component to the hanging weight instead of subtracting it"
+   },
+   {
+    "option": "6 m/s²",
+    "slip": "omitted the opposing incline weight component"
+   },
+   {
+    "option": "2 m/s²",
+    "slip": "took the incline weight component alone as the net driving force"
+   }
+  ],
+  "id": "trig-p-incline-1",
+  "group": "Pulleys",
+  "title": "Incline and hanging block (pulley)",
+  "level": "Class 11",
+  "problem": "A 4 kg block on a smooth incline of 30° is connected by a light string, parallel to the incline, over a smooth pulley at the top to a hanging 6 kg block. Find the acceleration of the system. (g = 10 m/s²)",
+  "options": [
+   "4 m/s²",
+   "8 m/s²",
+   "6 m/s²",
+   "2 m/s²"
+  ],
+  "correct": 0,
+  "bank": [
+   "newton2",
+   "net_force",
+   "momentum",
+   "impulse",
+   "impulse_momentum",
+   "friction",
+   "centripetal",
+   "weight",
+   "eq1",
+   "eq3",
+   "resultant",
+   "resultant_perp",
+   "incline_force",
+   "incline_normal",
+   "incline_acc",
+   "incline_acc_friction",
+   "angle_of_repose",
+   "banking",
+   "banking_max",
+   "banking_min",
+   "normal_pull",
+   "slant_height",
+   "body_down",
+   "body_up",
+   "body_table",
+   "body_table_rough",
+   "body_incline_up",
+   "body_incline_down",
+   "body_incline_up_rough",
+   "body_incline_down_rough",
+   "atwood_acc",
+   "atwood_tension",
+   "body_movable_up",
+   "body_movable_down",
+   "body_free_down",
+   "body_free_up",
+   "body_free_table",
+   "movable_constraint"
+  ]
+ },
+ {
+  "kind": "numerical",
+  "case_word": "body",
+  "case_labels": {
+   "1": "the 3 kg block on the incline",
+   "2": "the hanging 2 kg block"
+  },
+  "given": [
+   {
+    "sym": "m",
+    "case": 1,
+    "value": "3 kg",
+    "from": "mass $m_1 = 3 \\, \\text{kg}$"
+   },
+   {
+    "sym": "th",
+    "case": 1,
+    "value": "30°",
+    "from": "$\\theta = 30^\\circ$"
+   },
+   {
+    "sym": "g",
+    "case": 1,
+    "value": "10 m/s²",
+    "from": "Take $g = 10 \\, \\text{m/s}^2$"
+   },
+   {
+    "sym": "m",
+    "case": 2,
+    "value": "2 kg",
+    "from": "mass $m_2 = 2 \\, \\text{kg}$"
+   },
+   {
+    "sym": "Tn",
+    "case": 2,
+    "same_as": "Tn@1",
+    "from": "light inextensible string",
+    "hidden": true
+   },
+   {
+    "sym": "a",
+    "case": 2,
+    "same_as": "a@1",
+    "from": "connected by a light inextensible string",
+    "hidden": true
+   },
+   {
+    "sym": "g",
+    "case": 2,
+    "same_as": "g@1",
+    "from": "Take $g = 10 \\, \\text{m/s}^2$",
+    "hidden": true
+   }
+  ],
+  "formulas": [
+   "body_incline_up@1",
+   "body_down@2"
+  ],
+  "find": "a@1",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "$0 \\, \\text{m/s}^2$, system remains in equilibrium",
+    "slip": "assumed the incline component balances the hanging weight, ignoring 15 N versus 20 N"
+   },
+   {
+    "option": "$1.0 \\, \\text{m/s}^2$, $m_1$ moves down the incline and $m_2$ moves up",
+    "slip": "correct magnitude but reversed direction; the hanging weight exceeds the incline component"
+   },
+   {
+    "option": "$3.0 \\, \\text{m/s}^2$, $m_1$ moves up the incline and $m_2$ moves down",
+    "slip": "used full weight m1*g instead of m1*g*sinθ and divided by one mass only"
+   }
+  ],
+  "id": "trig-db-e79ec4e2-e77b",
+  "group": "Pulleys",
+  "title": "Incline pulley, answer with direction",
+  "level": "Class 11",
+  "problem": "A block of mass $m_1 = 3 \\, \\text{kg}$ rests on a smooth inclined plane of inclination $\\theta = 30^\\circ$. It is connected by a light inextensible string passing over a smooth frictionless pulley at the top of the incline to a hanging block of mass $m_2 = 2 \\, \\text{kg}$. The system is released from rest. What is the magnitude and direction of the acceleration of the system? (Take $g = 10 \\, \\text{m/s}^2$)",
+  "options": [
+   "$0 \\, \\text{m/s}^2$, system remains in equilibrium",
+   "$1.0 \\, \\text{m/s}^2$, $m_1$ moves down the incline and $m_2$ moves up",
+   "$1.0 \\, \\text{m/s}^2$, $m_1$ moves up the incline and $m_2$ moves down",
+   "$3.0 \\, \\text{m/s}^2$, $m_1$ moves up the incline and $m_2$ moves down"
+  ],
+  "correct": 2,
+  "bank": [
+   "newton2",
+   "net_force",
+   "momentum",
+   "impulse",
+   "impulse_momentum",
+   "friction",
+   "centripetal",
+   "weight",
+   "eq1",
+   "eq3",
+   "resultant",
+   "resultant_perp",
+   "incline_force",
+   "incline_normal",
+   "incline_acc",
+   "incline_acc_friction",
+   "angle_of_repose",
+   "banking",
+   "banking_max",
+   "banking_min",
+   "normal_pull",
+   "slant_height",
+   "body_down",
+   "body_up",
+   "body_table",
+   "body_table_rough",
+   "body_incline_up",
+   "body_incline_down",
+   "body_incline_up_rough",
+   "body_incline_down_rough",
+   "atwood_acc",
+   "atwood_tension",
+   "body_movable_up",
+   "body_movable_down",
+   "body_free_down",
+   "body_free_up",
+   "body_free_table",
+   "movable_constraint"
+  ]
+ },
+ {
+  "kind": "numerical",
+  "case_word": "body",
+  "case_labels": {
+   "1": "the 3 kg block",
+   "2": "the 2 kg block"
+  },
+  "given": [
+   {
+    "sym": "m",
+    "case": 1,
+    "value": "3 kg",
+    "from": "3 kg block"
+   },
+   {
+    "sym": "m",
+    "case": 2,
+    "value": "2 kg",
+    "from": "2 kg block"
+   },
+   {
+    "sym": "g",
+    "case": 1,
+    "value": "10 m/s²",
+    "from": "g = 10 m/s²"
+   },
+   {
+    "sym": "g",
+    "case": 2,
+    "same_as": "g@1",
+    "from": "g = 10 m/s²",
+    "hidden": true
+   },
+   {
+    "sym": "Tn",
+    "case": 2,
+    "same_as": "Tn@1",
+    "from": "light string",
+    "hidden": true
+   },
+   {
+    "sym": "aM",
+    "case": 2,
+    "same_as": "aM@1",
+    "from": "passes under a light movable pulley",
+    "hidden": true
+   }
+  ],
+  "formulas": [
+   "body_free_down@1",
+   "body_movable_up@2",
+   "movable_constraint@1"
+  ],
+  "find": "a@1",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "2.86 m/s²",
+    "slip": "reported the movable-pulley acceleration instead of the free-end acceleration"
+   },
+   {
+    "option": "10 m/s²",
+    "slip": "ignored the string tension and took free fall"
+   },
+   {
+    "option": "4 m/s²",
+    "slip": "treated the system as a simple Atwood machine and then doubled"
+   }
+  ],
+  "id": "trig-mv-2",
+  "group": "Pulleys",
+  "title": "Movable pulley (free block)",
+  "level": "Class 11",
+  "problem": "One end of a light string is fixed to the ceiling. The string passes under a light movable pulley that carries a 2 kg block, then over a fixed smooth pulley, and a 3 kg block hangs from its free end. Find the acceleration of the 3 kg block. (g = 10 m/s²)",
+  "options": [
+   "5.71 m/s²",
+   "2.86 m/s²",
+   "10 m/s²",
+   "4 m/s²"
+  ],
+  "correct": 0,
+  "bank": [
+   "newton2",
+   "net_force",
+   "momentum",
+   "impulse",
+   "impulse_momentum",
+   "friction",
+   "centripetal",
+   "weight",
+   "eq1",
+   "eq3",
+   "resultant",
+   "resultant_perp",
+   "incline_force",
+   "incline_normal",
+   "incline_acc",
+   "incline_acc_friction",
+   "angle_of_repose",
+   "banking",
+   "banking_max",
+   "banking_min",
+   "normal_pull",
+   "slant_height",
+   "body_down",
+   "body_up",
+   "body_table",
+   "body_table_rough",
+   "body_incline_up",
+   "body_incline_down",
+   "body_incline_up_rough",
+   "body_incline_down_rough",
+   "atwood_acc",
+   "atwood_tension",
+   "body_movable_up",
+   "body_movable_down",
+   "body_free_down",
+   "body_free_up",
+   "body_free_table",
+   "movable_constraint"
+  ]
+ },
+ {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m1",
+    "cancels": "m",
+    "times": 1,
+    "from": "masses m"
+   },
+   {
+    "sym": "m2",
+    "cancels": "m",
+    "times": 3,
+    "from": "3m"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s²",
+    "from": "g = 10 m/s²"
+   }
+  ],
+  "formulas": [
+   "atwood_acc"
+  ],
+  "find": "a",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "10 m/s²",
+    "slip": "ignored the string and took free fall"
+   },
+   {
+    "option": "2.5 m/s²",
+    "slip": "divided the Atwood result by an extra two"
+   },
+   {
+    "option": "7.5 m/s²",
+    "slip": "used the heavier mass instead of the mass difference in the numerator"
+   }
+  ],
+  "id": "trig-sym-1",
+  "group": "Pulleys",
+  "title": "Masses m and 3m (no numbers)",
+  "level": "Class 11",
+  "problem": "Two blocks of masses m and 3m hang from the two ends of a light string passing over a smooth fixed pulley. Find the acceleration of the blocks. (g = 10 m/s²)",
+  "options": [
+   "5 m/s²",
+   "10 m/s²",
+   "2.5 m/s²",
+   "7.5 m/s²"
+  ],
+  "correct": 0,
+  "bank": [
+   "newton2",
+   "net_force",
+   "momentum",
+   "impulse",
+   "impulse_momentum",
+   "friction",
+   "centripetal",
+   "weight",
+   "eq1",
+   "eq3",
+   "resultant",
+   "resultant_perp",
+   "incline_force",
+   "incline_normal",
+   "incline_acc",
+   "incline_acc_friction",
+   "angle_of_repose",
+   "banking",
+   "banking_max",
+   "banking_min",
+   "normal_pull",
+   "slant_height",
+   "body_down",
+   "body_up",
+   "body_table",
+   "body_table_rough",
+   "body_incline_up",
+   "body_incline_down",
+   "body_incline_up_rough",
+   "body_incline_down_rough",
+   "atwood_acc",
+   "atwood_tension",
+   "body_movable_up",
+   "body_movable_down",
+   "body_free_down",
+   "body_free_up",
+   "body_free_table",
+   "movable_constraint"
+  ]
+ }
+]

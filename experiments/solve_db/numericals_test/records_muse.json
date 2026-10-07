@@ -1,0 +1,3122 @@
+{
+ "db-7006dfde-cb59-4ed2-832a-e9229f835f51": {
+  "kind": "numerical",
+  "formula_text": "average speed = total distance/total time; second-half average over equal times = (2+4)/2 = 3; overall over equal distances 6 and 3 = 2*6*3/(6+3) = 4",
+  "given": [
+   {
+    "sym": "v1",
+    "value": "6 m/s",
+    "from": "half of the distance"
+   },
+   {
+    "sym": "vs",
+    "case": 1,
+    "value": "2 m/s",
+    "from": "half of the time of remaining journey"
+   },
+   {
+    "sym": "vs",
+    "case": 2,
+    "value": "4 m/s",
+    "from": "other half of time"
+   }
+  ],
+  "find": "vavg",
+  "distractors": [
+   {
+    "option": "\\(3 \\text{ m/s}\\)",
+    "slip": "took the average speed of the second half only as the whole-journey average"
+   },
+   {
+    "option": "\\(3/4 \\text{ m/s}\\)",
+    "slip": "inverted the harmonic-mean expression"
+   },
+   {
+    "option": "\\(5 \\text{ m/s}\\)",
+    "slip": "used simple arithmetic mean of the speeds"
+   }
+  ]
+ },
+ "db-f48bc7b9-f5bc-4910-9c04-19e2aae6ec41": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "\\(2^{\\text{nd}}\\) and \\(8^{\\text{th}}\\) second",
+    "verdict": false,
+    "why": "2+8=10, not symmetric about 5 s to max; magnitudes of distance in nth second differ",
+    "fix": "\\(2^{\\text{nd}}\\) and \\(9^{\\text{th}}\\) second have equal distance"
+   },
+   {
+    "option": "\\(4^{\\text{th}}\\) and \\(6^{\\text{th}}\\) second",
+    "verdict": false,
+    "why": "4+6=10, not symmetric; magnitudes differ",
+    "fix": "\\(4^{\\text{th}}\\) and \\(7^{\\text{th}}\\) second have equal distance"
+   },
+   {
+    "option": "Both (2) & (3)",
+    "verdict": false,
+    "why": "depends on false pairs",
+    "fix": "only pairs summing to 11 are equal"
+   },
+   {
+    "option": "\\(1^{\\text{st}}\\) and \\(10^{\\text{th}}\\) second",
+    "verdict": true,
+    "why": "time to max 5 s gives total flight 10 s; 1+10=11 so s_n magnitudes are equal"
+   }
+  ]
+ },
+ "db-7f244cdb-aa65-4714-be57-f4b89dbdeacf": {
+  "kind": "numerical",
+  "formulas": [
+   "rel_same",
+   "speed"
+  ],
+  "given": [
+   {
+    "sym": "vA",
+    "case": 1,
+    "value": "60 m/s",
+    "from": "60"
+   },
+   {
+    "sym": "vB",
+    "case": 1,
+    "value": "40 m/s",
+    "from": "40"
+   },
+   {
+    "sym": "t",
+    "value": "5 s",
+    "from": "t = 5"
+   },
+   {
+    "sym": "vs",
+    "same_as": "vr@1",
+    "hidden": true
+   }
+  ],
+  "find": "d",
+  "distractors": [
+   {
+    "option": "\\(20 \\text{ m}\\)",
+    "slip": "took relative velocity 20 m/s as position, forgot x t"
+   },
+   {
+    "option": "\\(80 \\text{ m}\\)",
+    "slip": "subtracted gravity displacement instead of cancelling equal g"
+   },
+   {
+    "option": "\\(120 \\text{ m}\\)",
+    "slip": "added gravity displacement instead of cancelling"
+   }
+  ]
+ },
+ "db-aed433f3-d345-446c-8c30-6a379030ee06": {
+  "kind": "numerical",
+  "formulas": [
+   "avg_speed"
+  ],
+  "given": [
+   {
+    "sym": "D",
+    "value": "40 m",
+    "from": "shown in figure",
+    "hidden": true
+   },
+   {
+    "sym": "T",
+    "value": "8 s",
+    "from": "t = 8"
+   }
+  ],
+  "find": "vavg",
+  "distractors": [
+   {
+    "option": "Zero",
+    "slip": "used displacement zero instead of distance, giving average velocity"
+   },
+   {
+    "option": "\\( 7.5 \\, \\text{m/s} \\)",
+    "slip": "miscounted total path length from graph"
+   },
+   {
+    "option": "\\( 9.7 \\, \\text{m/s} \\)",
+    "slip": "miscounted total path length from graph"
+   }
+  ]
+ },
+ "db-d2b3c4e5-2021-4111-8111-111111111111": {
+  "kind": "numerical",
+  "formulas": [
+   "rel_same"
+  ],
+  "given": [
+   {
+    "sym": "vA",
+    "value": "60 km/h",
+    "from": "Train A moves at"
+   },
+   {
+    "sym": "vB",
+    "value": "40 km/h",
+    "from": "Train B moves at"
+   }
+  ],
+  "find": "vr",
+  "distractors": [
+   {
+    "option": "$100~\\mathrm{km\\,h^{-1}}$",
+    "slip": "added speeds as for opposite directions"
+   },
+   {
+    "option": "$-20~\\mathrm{km\\,h^{-1}}$",
+    "slip": "computed vB - vA instead of vA - vB"
+   },
+   {
+    "option": "$2400~\\mathrm{km\\,h^{-1}}$",
+    "slip": "multiplied speeds instead of subtracting"
+   }
+  ]
+ },
+ "db-e6f7a8b9-5021-4111-8111-111111111111": {
+  "kind": "numerical",
+  "formulas": [
+   "rel_opp"
+  ],
+  "given": [
+   {
+    "sym": "vA",
+    "value": "20 m/s",
+    "from": "Train A moves North at"
+   },
+   {
+    "sym": "vB",
+    "value": "20 m/s",
+    "from": "Train B moves South at"
+   }
+  ],
+  "find": "vr",
+  "distractors": [
+   {
+    "option": "$0\\ \\mathrm{m\\,s^{-1}}$",
+    "slip": "subtracted magnitudes as for same direction"
+   },
+   {
+    "option": "$-40\\ \\mathrm{m\\,s^{-1}}$",
+    "slip": "computed B w.r.t. A, wrong sign"
+   },
+   {
+    "option": "$20\\ \\mathrm{m\\,s^{-1}}$",
+    "slip": "took speed of one train only"
+   }
+  ]
+ },
+ "db-c1b86196-5c84-4753-a332-90dc0165bff9": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "case": 1,
+    "value": "30 km/h",
+    "from": "30"
+   },
+   {
+    "sym": "v",
+    "case": 1,
+    "value": "0 km/h",
+    "from": "brought to rest",
+    "hidden": true
+   },
+   {
+    "sym": "s",
+    "case": 1,
+    "value": "8 m",
+    "from": "8"
+   },
+   {
+    "sym": "u",
+    "case": 2,
+    "value": "60 km/h",
+    "from": "60"
+   },
+   {
+    "sym": "v",
+    "case": 2,
+    "value": "0 km/h",
+    "from": "brought to rest",
+    "hidden": true
+   },
+   {
+    "sym": "a",
+    "case": 2,
+    "same_as": "a@1",
+    "from": "with same brakes",
+    "hidden": true
+   }
+  ],
+  "find": "s@2",
+  "distractors": [
+   {
+    "option": "\\(64 \\text{ m}\\)",
+    "slip": "cubed the speed ratio instead of squaring"
+   },
+   {
+    "option": "\\(16 \\text{ m}\\)",
+    "slip": "assumed stopping distance proportional to speed, forgot square"
+   },
+   {
+    "option": "\\(4 \\text{ m}\\)",
+    "slip": "inverted the square ratio"
+   }
+  ]
+ },
+ "db-31d1a8af-e575-49a9-a890-1d7119ff3b12": {
+  "kind": "numerical",
+  "formula_text": "v^2 = u^2 + 2*a*s with a=-g; 0 = u^2 -2*g*H and (10*sqrt(2))^2 = u^2 -2*g*H/3, giving H = 15",
+  "given": [
+   {
+    "sym": "v",
+    "value": "10√2 m/s",
+    "from": "its velocity at one third of its maximum height is"
+   },
+   {
+    "sym": "a",
+    "value": "-10 m/s^2",
+    "from": "thrown vertically upwards",
+    "hidden": true
+   }
+  ],
+  "find": "s",
+  "distractors": [
+   {
+    "option": "\\(20\\sqrt{2}\\) m",
+    "slip": "used velocity at H/3 as if at H/2 or dropped factor"
+   },
+   {
+    "option": "30 m",
+    "slip": "forgot 1/3 factor, doubled height"
+   },
+   {
+    "option": "12.8 m",
+    "slip": "used g=9.8 with arithmetic error or wrong fraction"
+   }
+  ]
+ },
+ "db-1aae9d5d-3f3e-4d1f-8948-d87c86e3dda5": {
+  "kind": "numerical",
+  "formulas": [
+   "avg_speed_half"
+  ],
+  "given": [
+   {
+    "sym": "v1",
+    "value": "6 m/s",
+    "from": "first half distance"
+   },
+   {
+    "sym": "v2",
+    "value": "3 m/s",
+    "from": "second half distance"
+   }
+  ],
+  "find": "vavg",
+  "distractors": [
+   {
+    "option": "5 m/s",
+    "slip": "averaged incorrectly"
+   },
+   {
+    "option": "4.5 m/s",
+    "slip": "used arithmetic mean for equal distances instead of harmonic mean"
+   },
+   {
+    "option": "2 m/s",
+    "slip": "forgot the 2 in 2*v1*v2/(v1+v2)"
+   }
+  ]
+ },
+ "db-2c682b78-3632-4e23-8918-94c2cba27491": {
+  "kind": "numerical",
+  "formula_text": "a = dv/dt = d(2*t^2*exp(-t))/dt = 4*t*exp(-t)-2*t^2*exp(-t) = 0, giving t = 2",
+  "given": [],
+  "find": "t",
+  "distractors": [
+   {
+    "option": "\\(1\\text{ s}\\)",
+    "slip": "differentiated incorrectly, dropping a factor"
+   },
+   {
+    "option": "\\(4\\text{ s}\\)",
+    "slip": "set wrong factor to zero"
+   },
+   {
+    "option": "\\(0.5\\text{ s}\\)",
+    "slip": "inverted the non-zero root"
+   }
+  ]
+ },
+ "db-5bf7f4b7-23aa-44b8-a1d7-46fdcb1bd3c4": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "value": "0 m/s",
+    "from": "at rest",
+    "hidden": true
+   },
+   {
+    "sym": "v",
+    "value": "144 km/h",
+    "from": "144"
+   },
+   {
+    "sym": "t",
+    "value": "20 s",
+    "from": "20"
+   }
+  ],
+  "find": "s",
+  "distractors": [
+   {
+    "option": "\\(1440 \\text{ cm}\\)",
+    "slip": "unit-conversion and factor error, used cm without converting km/h"
+   },
+   {
+    "option": "\\(2980 \\text{ cm}\\)",
+    "slip": "unit-conversion error"
+   },
+   {
+    "option": "\\(20 \\text{ m}\\)",
+    "slip": "used km/h value as m/s without conversion and dropped 1/2"
+   }
+  ]
+ },
+ "db-f4e5d6c7-4006-4111-8111-111111111111": {
+  "kind": "numerical",
+  "position": {
+   "x": "0.08*t^3",
+   "from": "position is given by",
+   "x_unit": "m",
+   "t_unit": "s"
+  },
+  "find": "v",
+  "at": "4.0 s",
+  "distractors": [
+   {
+    "option": "$0.08\\ \\mathrm{m\\,s^{-1}}$",
+    "slip": "took coefficient as velocity, did not differentiate"
+   },
+   {
+    "option": "$1.28\\ \\mathrm{m\\,s^{-1}}$",
+    "slip": "forgot factor 3 in derivative, used 0.08*t^2"
+   },
+   {
+    "option": "$5.12\\ \\mathrm{m\\,s^{-1}}$",
+    "slip": "differentiated with wrong power or evaluated at wrong t"
+   }
+  ]
+ },
+ "db-9f421e22-b55e-47b3-af7e-4264b8f744b3": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "case": 1,
+    "value": "0 m/s",
+    "from": "starts from rest",
+    "hidden": true
+   },
+   {
+    "sym": "a",
+    "case": 1,
+    "value": "0.2 m/s^2",
+    "from": "acceleration \\(0.2 \\text{ m/s}^2\\)"
+   },
+   {
+    "sym": "v",
+    "case": 2,
+    "value": "0 m/s",
+    "from": "comes to rest",
+    "hidden": true
+   },
+   {
+    "sym": "a",
+    "case": 2,
+    "value": "-0.4 m/s^2",
+    "from": "retardation \\(0.4 \\text{ m/s}^2\\)",
+    "hidden": true
+   },
+   {
+    "sym": "u",
+    "case": 2,
+    "same_as": "v@1",
+    "from": "attaining maximum speed",
+    "hidden": true
+   },
+   {
+    "sym": "T",
+    "value": "0.5 h",
+    "from": "half an hour"
+   }
+  ],
+  "total": {
+   "of": [
+    "s@1",
+    "s@2"
+   ],
+   "op": "+",
+   "label": "D",
+   "say": "acceleration distance + retardation distance"
+  },
+  "distractors": [
+   {
+    "option": "\\(512 \\text{ km}\\)",
+    "slip": "wrong unit conversion of half an hour to seconds"
+   },
+   {
+    "option": "\\(728 \\text{ km}\\)",
+    "slip": "added accelerations instead of combining times"
+   },
+   {
+    "option": "\\(1296 \\text{ km}\\)",
+    "slip": "used total time for each stage separately"
+   }
+  ]
+ },
+ "db-23246596-7e19-4ca9-aeae-9960d1163212": {
+  "kind": "eliminate",
+  "members": [
+   {
+    "name": "(1)",
+    "text": "\\( 0 \\)",
+    "verdict": true,
+    "why": "a=dv/dt gives factor t, so zero at t=0"
+   },
+   {
+    "name": "(2)",
+    "text": "\\( 2 \\text{ s} \\)",
+    "verdict": true,
+    "why": "a=dv/dt gives factor (2-t), so zero at t=2 s"
+   },
+   {
+    "name": "(3)",
+    "text": "\\( 3 \\)",
+    "verdict": false,
+    "why": "neither factor is zero at t=3 so acceleration is non-zero",
+    "fix": "acceleration is non-zero at t=3"
+   }
+  ]
+ },
+ "db-795b09b0-be70-46a6-890b-cc03d5acd6fd": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "\\(10\\) m/s, \\(0\\)",
+    "verdict": false,
+    "why": "displacement from t=0 to 6 s is zero so average velocity is zero, not 10 m/s",
+    "fix": "average velocity is 0"
+   },
+   {
+    "option": "\\(60\\) m/s, \\(0\\)",
+    "verdict": false,
+    "why": "displacement from t=0 to 6 s is zero so average velocity is zero, not 60 m/s",
+    "fix": "average velocity is 0"
+   },
+   {
+    "option": "\\(0\\), \\(0\\)",
+    "verdict": true,
+    "why": "x at 6 s equals x at 0 s so average velocity is zero and tangent at t=3 s is horizontal so instantaneous velocity is zero"
+   },
+   {
+    "option": "\\(0\\), \\(10\\) m/s",
+    "verdict": false,
+    "why": "tangent at t=3 s is horizontal so instantaneous velocity is zero, not 10 m/s",
+    "fix": "instantaneous velocity is 0"
+   }
+  ]
+ },
+ "db-4f36813e-d5dc-4f86-b347-ebfa7c75cd1e": {
+  "kind": "numerical",
+  "formula_text": "Same tension T throughout the light string; Newton's second law for m: m*g - T = m*a_m and for the movable pulley supporting M: 2*T - M*g = M*a_M in magnitude (m down, M up); inextensible string length 2*y_M + y_m = constant so a_m = 2*a_M; solve for a_M.",
+  "given": [
+   {
+    "sym": "m",
+    "case": 1,
+    "value": "4 kg",
+    "from": "mass \\(m=4\\,\\text{kg}\\)"
+   },
+   {
+    "sym": "m",
+    "case": 2,
+    "value": "2 kg",
+    "from": "mass \\(M=2\\,\\text{kg}\\)"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "g=10\\,\\text{m/s}^2"
+   }
+  ],
+  "find": "a@2",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "\\(6.66\\,\\text{m/s}^2\\)",
+    "slip": "reported the acceleration of the 4-kg block a_m = 2*a_M instead of the 2-kg block"
+   },
+   {
+    "option": "\\(10\\,\\text{m/s}^2\\)",
+    "slip": "assumed free fall with no string tension"
+   },
+   {
+    "option": "\\(1.67\\,\\text{m/s}^2\\)",
+    "slip": "used a single T instead of 2*T on the movable pulley"
+   }
+  ]
+ },
+ "db-24835d64-5360-46e6-b745-5b22a1169526": {
+  "kind": "numerical",
+  "formula_text": "Pull F at angle theta above horizontal; just to move: F*cos(theta)=mu_s*N, N+F*sin(theta)=m*g, so F(theta)=mu_s*m*g/(cos(theta)+mu_s*sin(theta)); minimum when tan(theta)=mu_s giving F_min=mu_s*m*g/sqrt(1+mu_s^2).",
+  "given": [
+   {
+    "sym": "m",
+    "value": "10 kg",
+    "from": "mass \\( 10 \\, \\text{kg} \\)"
+   },
+   {
+    "sym": "mu",
+    "value": "0.5",
+    "from": "\\mu_s =0.5"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "g=10\\,\\text{m/s}^2"
+   }
+  ],
+  "find": "F",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "\\( 50 \\, \\text{N} \\) at \\( 45^{\\circ} \\) above horizontal",
+    "slip": "used limiting friction mu_s*m*g as the pull, ignoring reduction of normal by vertical component"
+   },
+   {
+    "option": "\\( 50 \\, \\text{N} \\) at \\( 30^{\\circ} \\) above horizontal",
+    "slip": "used horizontal limiting friction mu_s*m*g with a guessed angle"
+   },
+   {
+    "option": "\\( 33.3 \\, \\text{N} \\) at \\( \\tan^{-1}(0.5) \\) above horizontal",
+    "slip": "divided by (1+mu_s) instead of sqrt(1+mu_s^2)"
+   }
+  ]
+ },
+ "db-027b740e-33ff-48db-b6ef-a0c8ab741117": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "5 kg",
+    "from": "5 kg"
+   },
+   {
+    "sym": "mu",
+    "value": "0.2",
+    "from": "\\mu_k =0.2"
+   },
+   {
+    "sym": "F",
+    "value": "30 N",
+    "from": "30 \\, \\text{N}"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "g=10\\,\\text{m/s}^2"
+   }
+  ],
+  "find": "a",
+  "answer_as": "magnitude",
+  "formulas": [
+   "newton2",
+   "friction",
+   "weight"
+  ],
+  "distractors": [
+   {
+    "option": "\\( 2 \\, \\text{m/s}^2 \\)",
+    "slip": "used friction force alone as net force (mu*m*g/m)"
+   },
+   {
+    "option": "\\( 6 \\, \\text{m/s}^2 \\)",
+    "slip": "ignored kinetic friction (F/m)"
+   },
+   {
+    "option": "\\( 8 \\, \\text{m/s}^2 \\)",
+    "slip": "added friction to applied force ((F+f)/m)"
+   }
+  ]
+ },
+ "db-4ce9b778-e142-4522-aacf-5f7345c8f39a": {
+  "kind": "match",
+  "key": {
+   "1": "B",
+   "2": "A",
+   "3": "D",
+   "4": "C"
+  },
+  "notes": {
+   "1": "1's Newton's third-law reaction is B: equal, opposite, same interaction type, acting on the other interacting body",
+   "2": "2's Newton's third-law reaction is A for the same reason",
+   "3": "3's Newton's third-law reaction is D for the same reason",
+   "4": "4's Newton's third-law reaction is C for the same reason"
+  }
+ },
+ "db-d5c2a79c-382f-4a9e-a254-fcc5b351b431": {
+  "kind": "match",
+  "key": {
+   "1": "B",
+   "2": "A",
+   "3": "D",
+   "4": "C"
+  },
+  "notes": {
+   "1": "1's consequence is B by ideal-spring / pseudo-force analysis in the stated frame",
+   "2": "2's consequence is A for the same reason",
+   "3": "3's consequence is D for the same reason",
+   "4": "4's consequence is C for the same reason"
+  }
+ },
+ "db-2ebc1bd9-a1ba-4e73-8bcb-16fba5fb3c3c": {
+  "kind": "numerical",
+  "formula_text": "Vertical: T*cos(theta)=m*g; horizontal centripetal: T*sin(theta)=m*v^2/r with r=L*sin(theta) and v=2*pi*r/T_period; eliminating T and r gives T_period=2*pi*sqrt(L*cos(theta)/g) with theta=60 degrees.",
+  "given": [
+   {
+    "sym": "m",
+    "value": "0.2 kg",
+    "from": "mass $0.2$ $\\text{kg}$"
+   },
+   {
+    "sym": "r",
+    "value": "1.0 m",
+    "from": "length $1.0$ $\\text{m}$"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "$g = 10$ $\\text{m/s}^2$"
+   }
+  ],
+  "find": "t",
+  "distractors": [
+   {
+    "option": "$2.0$ $\\text{s}$",
+    "slip": "used L instead of L*cos(theta)"
+   },
+   {
+    "option": "$0.7$ $\\text{s}$",
+    "slip": "took half the period (used pi instead of 2*pi)"
+   },
+   {
+    "option": "$2.8$ $\\text{s}$",
+    "slip": "doubled the period"
+   }
+  ]
+ },
+ "db-539134e5-ad09-4fb2-bba3-be29de1acef0": {
+  "kind": "numerical",
+  "formula_text": "Banking angle theta with limiting friction acting down the slope at max speed; resolving normal N and friction mu_s*N vertically and horizontally with centripetal m*v^2/r gives v_max^2 = r*g*(tan(theta)+mu_s)/(1-mu_s*tan(theta)) with theta=45 degrees.",
+  "given": [
+   {
+    "sym": "r",
+    "value": "90 m",
+    "from": "radius \\(90\\,\\text{m}\\)"
+   },
+   {
+    "sym": "mu",
+    "value": "0.20",
+    "from": "\\(0.20\\)"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "g=10\\,\\text{m/s}^2"
+   }
+  ],
+  "find": "v",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "\\(30\\,\\text{m/s}\\)",
+    "slip": "used sqrt(r*g) ignoring friction"
+   },
+   {
+    "option": "\\(21.2\\,\\text{m/s}\\)",
+    "slip": "used the minimum speed (minus sign) instead of maximum"
+   },
+   {
+    "option": "\\(45\\,\\text{m/s}\\)",
+    "slip": "overestimated friction contribution"
+   }
+  ]
+ },
+ "db-1ac760d3-1e6c-4552-b13f-91b647c1d076": {
+  "kind": "numerical",
+  "formula_text": "Impulse = area under F-t graph = (1/2)*base*peak for the triangular pulse; impulse-momentum J = Delta p.",
+  "given": [
+   {
+    "sym": "m",
+    "value": "2 kg",
+    "from": "2 kg"
+   },
+   {
+    "sym": "F",
+    "value": "10 N",
+    "from": "peak \\( 10 \\, \\text{N} \\)"
+   },
+   {
+    "sym": "t",
+    "value": "4 s",
+    "from": "t=4 \\, \\text{s}"
+   }
+  ],
+  "find": "J",
+  "distractors": [
+   {
+    "option": "\\( 10 \\, \\text{Ns}, \\Delta p =10 \\, \\text{kg m/s} \\)",
+    "slip": "took half the triangular area"
+   },
+   {
+    "option": "\\( 40 \\, \\text{Ns}, \\Delta p =40 \\, \\text{kg m/s} \\)",
+    "slip": "used base*height without 1/2"
+   },
+   {
+    "option": "\\( 20 \\, \\text{Ns}, \\Delta p =10 \\, \\text{kg m/s} \\)",
+    "slip": "computed impulse correctly but halved the momentum change, violating J=Delta p"
+   }
+  ]
+ },
+ "db-98847cb8-b510-4195-bcc1-04794cf11d95": {
+  "kind": "match",
+  "key": {
+   "1": "C",
+   "2": "D",
+   "3": "B",
+   "4": "A"
+  },
+  "notes": {
+   "1": "1's consequence is C",
+   "2": "2's consequence is D",
+   "3": "3's consequence is B",
+   "4": "4's consequence is A"
+  }
+ },
+ "db-37dadedd-3916-4934-8b93-013c7e521a42": {
+  "kind": "match",
+  "key": {
+   "1": "A",
+   "2": "B",
+   "3": "C",
+   "4": "D"
+  },
+  "notes": {
+   "1": "1's magnitude is A with g=10 m/s^2",
+   "2": "2's magnitude is B",
+   "3": "3's magnitude is C",
+   "4": "4's magnitude is D"
+  }
+ },
+ "db-59130aeb-b20c-454e-87bd-e038a59e7129": {
+  "kind": "numerical",
+  "formula_text": "Equilibrium vector sum zero, so F balances the resultant of the 6-N and 8-N forces at right angles; magnitude by Pythagoras |F| = sqrt(6^2+8^2).",
+  "given": [
+   {
+    "sym": "F",
+    "case": 1,
+    "value": "6 N",
+    "from": "\\(6\\,\\text{N}\\)"
+   },
+   {
+    "sym": "F",
+    "case": 2,
+    "value": "8 N",
+    "from": "\\(8\\,\\text{N}\\)"
+   }
+  ],
+  "find": "F@3",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "\\(14\\,\\text{N}\\)",
+    "slip": "added magnitudes directly (6+8)"
+   },
+   {
+    "option": "\\(2\\,\\text{N}\\)",
+    "slip": "subtracted magnitudes (8-6)"
+   },
+   {
+    "option": "\\(48\\,\\text{N}\\)",
+    "slip": "multiplied magnitudes"
+   }
+  ]
+ },
+ "db-ac7e40ad-3423-45e4-8908-c6bce1a4de1a": {
+  "kind": "numerical",
+  "formula_text": "p_i=m*v_i, p_f=m*v_f with v_i perpendicular to v_f; |Delta p| = sqrt((m*v_i)^2+(m*v_f)^2) = m*sqrt(v_i^2+v_f^2).",
+  "given": [
+   {
+    "sym": "m",
+    "value": "0.5 kg",
+    "from": "mass $0.5 \\text{ kg}$"
+   },
+   {
+    "sym": "u",
+    "value": "6 m/s",
+    "from": "$\\vec{v}_i = 6 \\hat{i} \\text{ m/s}$"
+   },
+   {
+    "sym": "v",
+    "value": "8 m/s",
+    "from": "$\\vec{v}_f = 8 \\hat{j} \\text{ m/s}$"
+   }
+  ],
+  "find": "dp",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "$1 \\text{ kg m/s}$",
+    "slip": "used scalar difference of speeds m*(8-6)"
+   },
+   {
+    "option": "$0 \\text{ kg m/s}$",
+    "slip": "thought same speed magnitude means no change"
+   },
+   {
+    "option": "$7 \\text{ kg m/s}$",
+    "slip": "used scalar sum m*(6+8)"
+   }
+  ]
+ },
+ "db-d4779265-f197-42cd-bf46-2722ee37ad68": {
+  "kind": "match",
+  "key": {
+   "1": "B",
+   "2": "A",
+   "3": "C",
+   "4": "D"
+  },
+  "notes": {
+   "1": "1 pairs with B by the series/parallel effective-constant rule",
+   "2": "2 pairs with A by the series/parallel effective-constant rule",
+   "3": "3 pairs with C by the series/parallel effective-constant rule",
+   "4": "4 pairs with D by the series/parallel effective-constant rule"
+  }
+ },
+ "db-c25c4dd1-1fe7-4614-9aa4-6344c0d73d12": {
+  "kind": "match",
+  "key": {
+   "1": "B",
+   "2": "A",
+   "3": "D",
+   "4": "C"
+  },
+  "notes": {
+   "1": "1 pairs with B by force equilibrium involving W, N and T",
+   "2": "2 pairs with A by force equilibrium involving W, N and T",
+   "3": "3 pairs with D by force equilibrium involving W, N and T",
+   "4": "4 pairs with C by force equilibrium involving W, N and T"
+  }
+ },
+ "db-175be441-e0ad-4dd7-86d5-a99057432e73": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "case": 1,
+    "value": "2 kg",
+    "from": "$2 \\, kg$ block $A$"
+   },
+   {
+    "sym": "mu",
+    "case": 1,
+    "value": "0.40",
+    "from": "$\\mu_s = 0.40$"
+   },
+   {
+    "sym": "g",
+    "case": 1,
+    "value": "10 m/s^2",
+    "from": "$g = 10 \\, m/s^2$"
+   },
+   {
+    "sym": "F",
+    "case": 1,
+    "same_as": "fr@1",
+    "from": "static friction between $A$ and $B$",
+    "hidden": true
+   },
+   {
+    "sym": "Nr",
+    "case": 1,
+    "same_as": "Wt@1",
+    "from": "is placed on a",
+    "hidden": true
+   },
+   {
+    "sym": "m",
+    "case": 2,
+    "value": "$M",
+    "from": "rests on a smooth horizontal surface",
+    "hidden": true
+   },
+   {
+    "sym": "a",
+    "case": 2,
+    "same_as": "a@1",
+    "from": "does not slip on $B$",
+    "hidden": true
+   }
+  ],
+  "pre": [
+   {
+    "id": "M",
+    "tool": "combine",
+    "params": {
+     "a": "2 kg",
+     "b": "4 kg",
+     "op": "+"
+    },
+    "label": "M",
+    "say": "total mass of A and B"
+   }
+  ],
+  "formulas": [
+   "newton2",
+   "friction",
+   "weight"
+  ],
+  "find": "F@2",
+  "distractors": [
+   {
+    "option": "$30 \\, N$",
+    "slip": "added kinetic friction of A to the correct static limit"
+   },
+   {
+    "option": "$12 \\, N$",
+    "slip": "used mu_k times mass of B alone as F"
+   },
+   {
+    "option": "$18 \\, N$",
+    "slip": "used mu_k instead of mu_s for the total mass"
+   }
+  ]
+ },
+ "db-d5908d20-1ab3-4458-fb90-2b24e97be376": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "nq",
+    "case": 1,
+    "value": "5",
+    "from": "$n = 5$"
+   },
+   {
+    "sym": "nq",
+    "case": 2,
+    "value": "2",
+    "from": "$n = 2$"
+   }
+  ],
+  "find": "nu",
+  "formulas": [
+   "bohr_energy",
+   "photon_energy"
+  ],
+  "distractors": [
+   {
+    "option": "$4.58 \\\\times 10^{-19}\\\\ \\\\mathrm{Hz}$",
+    "slip": "took the energy difference in joules as the frequency, forgetting to divide by h"
+   },
+   {
+    "option": "$2.18 \\\\times 10^{-18}\\\\ \\\\mathrm{Hz}$",
+    "slip": "used the ground-state energy magnitude 13.6 eV in joules as the photon frequency"
+   },
+   {
+    "option": "$3.29 \\\\times 10^{15}\\\\ \\\\mathrm{Hz}$",
+    "slip": "used the full Rydberg frequency instead of the 5 to 2 difference"
+   }
+  ]
+ },
+ "db-4a15e85e-ada9-4144-a90b-f3f43d4a2683": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "nu",
+    "value": "4.5 × 10^14 Hz",
+    "from": "4.5 \\times 10^{14} \\text{ Hz}"
+   },
+   {
+    "sym": "hP",
+    "value": "6.63 × 10^-34 J s",
+    "from": "h = 6.63 \\times 10^{-34} \\text{ J s}"
+   }
+  ],
+  "find": "W0",
+  "formulas": [
+   "photon_energy"
+  ],
+  "distractors": [
+   {
+    "option": "$0.53 \\text{ eV}$",
+    "slip": "inverted the J to eV conversion, dividing 1.6e-19 J by hν instead of hν by 1.6e-19 J"
+   },
+   {
+    "option": "$4.50 \\text{ eV}$",
+    "slip": "read the frequency number 4.5 × 10^14 Hz directly as 4.5 eV"
+   },
+   {
+    "option": "$2.98 \\text{ eV}$",
+    "slip": "left the energy as 2.98 × 10^-19 J and read the number as eV, omitting division by 1.6e-19"
+   }
+  ]
+ },
+ "db-b74e6b0e-f891-4236-d97e-0902c759c154": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$3p < 3d < 4s < 4p$",
+    "verdict": false,
+    "why": "4s has n+l=4 while 3d has n+l=5, so 4s fills before 3d",
+    "fix": "$3p < 4s < 3d < 4p$"
+   },
+   {
+    "option": "$3p < 4s < 3d < 4p$",
+    "verdict": true,
+    "why": "n+l values are 3p=4, 4s=4, 3d=5, 4p=5; for equal n+l lower n fills first, giving 3p<4s<3d<4p"
+   },
+   {
+    "option": "$4s < 3p < 3d < 4p$",
+    "verdict": false,
+    "why": "3p and 4s both have n+l=4 but lower n fills first, so 3p comes before 4s",
+    "fix": "$3p < 4s < 3d < 4p$"
+   },
+   {
+    "option": "$3d < 3p < 4s < 4p$",
+    "verdict": false,
+    "why": "3d has n+l=5, higher than 3p and 4s with n+l=4, so 3d comes after them",
+    "fix": "$3p < 4s < 3d < 4p$"
+   }
+  ]
+ },
+ "db-9c6ec24b-1d65-4663-be59-da38049b263a": {
+  "kind": "numerical",
+  "formula_text": "(1/2) m v^2 = e V and λ = h/(m v), so at the same V λ is proportional to 1/√m and λ_e/λ_p = √(m_p/m_e); nq@1 is m_p/m_e and nq@2 is λ_e/λ_p",
+  "given": [
+   {
+    "sym": "nq",
+    "case": 1,
+    "value": "1836",
+    "from": "1836"
+   }
+  ],
+  "find": "nq@2",
+  "distractors": [
+   {
+    "option": "$1/\\sqrt{1836} \\approx 0.023$",
+    "slip": "inverted the ratio, giving λ_p/λ_e instead of λ_e/λ_p"
+   },
+   {
+    "option": "$1/1836$",
+    "slip": "assumed λ proportional to 1/m instead of 1/√m and inverted"
+   },
+   {
+    "option": "$1836$",
+    "slip": "assumed λ proportional to m directly instead of 1/√m"
+   }
+  ]
+ },
+ "db-20e5d275-6f08-49ad-40e5-70793ec038cb": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "0.1 kg",
+    "from": "mass $0.1\\ \\mathrm{kg}$"
+   },
+   {
+    "sym": "v",
+    "value": "10 m/s",
+    "from": "velocity of $10\\ \\mathrm{m\\,s^{-1}}$"
+   }
+  ],
+  "find": "lam",
+  "formulas": [
+   "de_broglie"
+  ],
+  "distractors": [
+   {
+    "option": "$6.626 \\\\times 10^{-33}\\\\ \\\\mathrm{m}$",
+    "slip": "missed a factor of 10 in m v, using 0.1 instead of 1"
+   },
+   {
+    "option": "$6.626 \\\\times 10^{-35}\\\\ \\\\mathrm{m}$",
+    "slip": "introduced an extra factor of 10 in m v, using 10 instead of 1"
+   },
+   {
+    "option": "$6.626 \\\\times 10^{-32}\\\\ \\\\mathrm{m}$",
+    "slip": "missed a factor of 100 in m v"
+   }
+  ]
+ },
+ "db-a241ea77-989a-4383-bcd9-2fc1589bfd1b": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$3d < 4p < 4s < 5s$",
+    "verdict": false,
+    "why": "4s has n+l=4, lower than 3d and 4p with n+l=5, so 4s comes first",
+    "fix": "$4s < 3d < 4p < 5s$"
+   },
+   {
+    "option": "$3d < 4s < 4p < 5s$",
+    "verdict": false,
+    "why": "3d has n+l=5 while 4s has n+l=4, so 4s fills before 3d",
+    "fix": "$4s < 3d < 4p < 5s$"
+   },
+   {
+    "option": "$4s < 4p < 3d < 5s$",
+    "verdict": false,
+    "why": "3d and 4p both have n+l=5 but lower n fills first, so 3d comes before 4p",
+    "fix": "$4s < 3d < 4p < 5s$"
+   },
+   {
+    "option": "$4s < 3d < 4p < 5s$",
+    "verdict": true,
+    "why": "n+l are 4s=4, 3d=5, 4p=5, 5s=5; ordering by n+l then by n gives 4s<3d<4p<5s"
+   }
+  ]
+ },
+ "db-cb904f89-36c6-4cbb-a08b-2e6efeb21ff8": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "1-D, 2-C, 3-B, 4-A",
+    "verdict": false,
+    "why": "this combination does not give the correct Column-I to Column-II pairings",
+    "fix": "1-C, 2-D, 3-A, 4-B"
+   },
+   {
+    "option": "1-A, 2-B, 3-C, 4-D",
+    "verdict": false,
+    "why": "this combination does not give the correct Column-I to Column-II pairings",
+    "fix": "1-C, 2-D, 3-A, 4-B"
+   },
+   {
+    "option": "1-C, 2-D, 3-A, 4-B",
+    "verdict": true,
+    "why": "this combination gives the correct Column-I to Column-II pairings"
+   },
+   {
+    "option": "1-B, 2-A, 3-D, 4-C",
+    "verdict": false,
+    "why": "this combination does not give the correct Column-I to Column-II pairings",
+    "fix": "1-C, 2-D, 3-A, 4-B"
+   }
+  ]
+ },
+ "db-48b717e9-74d0-44c1-8527-8179da7cee73": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "W0",
+    "value": "3.0 eV",
+    "from": "$3.0 \\text{ eV}$"
+   }
+  ],
+  "find": "lam",
+  "formulas": [
+   "photon_energy",
+   "light_wave"
+  ],
+  "distractors": [
+   {
+    "option": "$310 \\text{ nm}$",
+    "slip": "divided hc by 4 eV instead of 3 eV"
+   },
+   {
+    "option": "$1240 \\text{ nm}$",
+    "slip": "used 1 eV instead of 3 eV, forgetting to divide hc by 3"
+   },
+   {
+    "option": "$620 \\text{ nm}$",
+    "slip": "divided hc by 2 eV instead of 3 eV"
+   }
+  ]
+ },
+ "db-bbdd3f22-f692-47af-97e3-42b57739f92a": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "nu",
+    "value": "1.0 × 10^15 Hz",
+    "from": "$1.0 \\times 10^{15} \\text{ Hz}$"
+   },
+   {
+    "sym": "W0",
+    "value": "2.0 eV",
+    "from": "work function $2.0 \\text{ eV}$"
+   },
+   {
+    "sym": "hP",
+    "value": "6.63 × 10^-34 J s",
+    "from": "h = 6.63 \\times 10^{-34} \\text{ J s}"
+   }
+  ],
+  "find": "Ek",
+  "formulas": [
+   "photon_energy",
+   "photoelectric"
+  ],
+  "distractors": [
+   {
+    "option": "$6.14 \\text{ eV}$",
+    "slip": "added the work function to the photon energy instead of subtracting it"
+   },
+   {
+    "option": "$0.14 \\text{ eV}$",
+    "slip": "subtracted the work function twice from the photon energy"
+   },
+   {
+    "option": "$4.14 \\text{ eV}$",
+    "slip": "used the photon energy hν alone, forgetting to subtract the work function"
+   }
+  ]
+ },
+ "db-8a1b38db-c56e-4f03-a64b-d6d9f4269e21": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "1 radial node, 2 angular nodes",
+    "verdict": true,
+    "why": "for 4d n=4 l=2, radial = n-l-1 = 1 and angular = l = 2"
+   },
+   {
+    "option": "2 radial nodes, 2 angular nodes",
+    "verdict": false,
+    "why": "radial nodes are n-l-1 = 1, not 2",
+    "fix": "1 radial node, 2 angular nodes"
+   },
+   {
+    "option": "2 radial nodes, 1 angular node",
+    "verdict": false,
+    "why": "radial = 1 and angular = l = 2 for a d orbital, not 2 and 1",
+    "fix": "1 radial node, 2 angular nodes"
+   },
+   {
+    "option": "3 radial nodes, 2 angular nodes",
+    "verdict": false,
+    "why": "radial nodes are n-l-1 = 1, not 3",
+    "fix": "1 radial node, 2 angular nodes"
+   }
+  ]
+ },
+ "db-b4c7773f-b566-4a59-a5bc-1d64da73b027": {
+  "kind": "numerical",
+  "formula_text": "maximum range d = u^2 / a where a = g",
+  "given": [
+   {
+    "sym": "u",
+    "value": "20 m/s",
+    "from": "initial velocity of 20 m/s"
+   },
+   {
+    "sym": "a",
+    "value": "10 m/s^2",
+    "from": "g = 10 \\text{ m/s}^2"
+   }
+  ],
+  "find": "d",
+  "distractors": [
+   {
+    "option": "20 m",
+    "slip": "used d = u^2/(2a), halved the maximum range"
+   },
+   {
+    "option": "50 m",
+    "slip": "used a = 8 m/s^2 instead of 10 m/s^2"
+   },
+   {
+    "option": "60 m",
+    "slip": "added u numerically to the correct range"
+   }
+  ]
+ },
+ "db-7977e593-629e-4808-8499-5b3589918dd7": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "\\(2\\sqrt{2}\\,\\hat{j}\\)",
+    "verdict": true,
+    "why": "Original vector 2i+2j has magnitude 2√2 at 45° to x-axis; 45° anticlockwise rotation puts it at 90°, i.e. along +y with same magnitude."
+   },
+   {
+    "option": "\\(2\\,\\hat{j}\\)",
+    "verdict": false,
+    "why": "Rotation preserves magnitude 2√2, not 2.",
+    "fix": "Magnitude remains 2√2, so 2√2 j."
+   },
+   {
+    "option": "\\(2\\,\\hat{i}\\)",
+    "verdict": false,
+    "why": "After 45° anticlockwise the vector is along y, not x, and magnitude is 2√2.",
+    "fix": "Should be 2√2 along j."
+   },
+   {
+    "option": "\\(2\\sqrt{2}\\,\\hat{i}\\)",
+    "verdict": false,
+    "why": "Direction is along +y after rotation, not along +x.",
+    "fix": "Should be 2√2 j."
+   }
+  ]
+ },
+ "db-95ef2d25-e615-4873-b833-e2f4e7715528": {
+  "kind": "numerical",
+  "formula_text": "KE = (1/2) m v^2 gives v^2 = 2*KE/m; with u = 0 the arc distance in n revolutions s = n*2*pi*r gives v^2 = u^2 + 2*a*s, so a = v^2/(2*s)",
+  "given": [
+   {
+    "sym": "m",
+    "value": "10 g",
+    "from": "mass \\(10\\ \\text{g}\\)"
+   },
+   {
+    "sym": "r",
+    "value": "6.4 cm",
+    "from": "radius \\(6.4\\ \\text{cm}\\)"
+   },
+   {
+    "sym": "KE",
+    "value": "8 \\times 10^{-4} J",
+    "from": "kinetic energy of the particle becomes equal to \\(8 \\times 10^{-4}\\ \\text{J}\\)"
+   },
+   {
+    "sym": "n",
+    "value": "2",
+    "from": "end of the second revolution"
+   },
+   {
+    "sym": "u",
+    "value": "0 m/s",
+    "from": "beginning of the motion",
+    "hidden": true
+   }
+  ],
+  "find": "a",
+  "distractors": [
+   {
+    "option": "\\(0.2\\ \\text{m/s}^2\\)",
+    "slip": "used one revolution for s instead of two, doubling a"
+   },
+   {
+    "option": "\\(0.15\\ \\text{m/s}^2\\)",
+    "slip": "arithmetic error in combining m, r and KE"
+   },
+   {
+    "option": "\\(0.18\\ \\text{m/s}^2\\)",
+    "slip": "arithmetic error in sqrt / division"
+   }
+  ]
+ },
+ "db-c6e26ee5-6c07-4da6-97d6-f1e8454546d2": {
+  "kind": "numerical",
+  "formula_text": "average velocity = displacement/(t2-t1); x = u*cos(theta)*t, y = u*sin(theta)*t - (1/2)*g*t^2; displacement from t1 to t2 gives vx_avg = u*cos(theta), vy_avg = u*sin(theta)-g*(t1+t2)/2",
+  "given": [
+   {
+    "sym": "u",
+    "value": "80 m/s",
+    "from": "speed \\(80 \\text{ m/s}\\)"
+   },
+   {
+    "sym": "theta",
+    "value": "30°",
+    "from": "angle \\(30^{\\circ}\\)"
+   },
+   {
+    "sym": "t",
+    "case": 1,
+    "value": "2 s",
+    "from": "t = 2 \\text{ s}"
+   },
+   {
+    "sym": "t",
+    "case": 2,
+    "value": "6 s",
+    "from": "t = 6 \\text{ s}"
+   },
+   {
+    "sym": "a",
+    "value": "10 m/s^2",
+    "from": "g = 10 \\text{ m/s}^2"
+   }
+  ],
+  "find": "v_avg",
+  "distractors": [
+   {
+    "option": "\\(40\\sqrt{2} \\text{ m/s}\\)",
+    "slip": "wrong vector combination of components"
+   },
+   {
+    "option": "\\(40 \\text{ m/s}\\)",
+    "slip": "used u*sin(theta) for horizontal component instead of u*cos(theta)"
+   },
+   {
+    "option": "Zero",
+    "slip": "thought displacement is zero because y2=y6, ignoring horizontal displacement"
+   }
+  ]
+ },
+ "db-153ba72a-62d7-4487-965f-da2d489ee3b1": {
+  "kind": "numerical",
+  "formula_text": "centripetal component a_c = a*cos(theta) = v^2/r, so v = sqrt(a*r*cos(theta)) with theta = 30° between total acceleration and radial direction from figure",
+  "given": [
+   {
+    "sym": "a",
+    "value": "15 m/s^2",
+    "from": "a = 15 \\text{ m/s}^{2}"
+   },
+   {
+    "sym": "r",
+    "value": "2.5 m",
+    "from": "radius \\(R = 2.5\\) m"
+   },
+   {
+    "sym": "theta",
+    "value": "30°",
+    "from": "In the given figure",
+    "hidden": true
+   }
+  ],
+  "find": "vs",
+  "distractors": [
+   {
+    "option": "4.5 m/s",
+    "slip": "used a*sin(30°) for centripetal instead of a*cos(30°)"
+   },
+   {
+    "option": "5.0 m/s",
+    "slip": "miscalculated sqrt(a*r*cos30°)"
+   },
+   {
+    "option": "6.2 m/s",
+    "slip": "used total acceleration as centripetal, v = sqrt(a*r)"
+   }
+  ]
+ },
+ "db-b048bf5d-9e54-4263-80cb-750eaf4cec2a": {
+  "kind": "numerical",
+  "formula_text": "to just clear 2*a*h = v_perp^2 and total speed vs^2 = v_parallel^2 + v_perp^2, so v_parallel = sqrt(vs^2 - v_perp^2)",
+  "given": [
+   {
+    "sym": "d",
+    "value": "500 m",
+    "from": "$500\\text{ m}$ high"
+   },
+   {
+    "sym": "a",
+    "value": "10 m/s^2",
+    "from": "g = 10\\text{ m/s}^2"
+   },
+   {
+    "sym": "vs",
+    "value": "125 m/s",
+    "from": "total speed $125\\text{ m/s}$"
+   },
+   {
+    "sym": "v_perp",
+    "value": "100 m/s",
+    "from": "minimum vertical component needed to just clear the hill is $100\\text{ m/s}$"
+   }
+  ],
+  "find": "v_parallel",
+  "distractors": [
+   {
+    "option": "$160\\text{ m/s}$",
+    "slip": "added squares sqrt(vs^2+v_perp^2) instead of subtracting"
+   },
+   {
+    "option": "$96.8\\text{ m/s}$",
+    "slip": "calculation error in sqrt(vs^2-v_perp^2)"
+   },
+   {
+    "option": "$25\\text{ m/s}$",
+    "slip": "subtracted speeds linearly vs-v_perp instead of squares"
+   }
+  ]
+ },
+ "db-d3a43627-2856-4c81-8092-23f465c40007": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$4$ units due east",
+    "verdict": false,
+    "why": "Multiplying by 4 multiplies the magnitude 2.7 by 4, not replaces it by 4.",
+    "fix": "Magnitude is 2.7×4 = 10.8 units due east."
+   },
+   {
+    "option": "$10.8$ units due east",
+    "verdict": true,
+    "why": "Positive scalar multiplication scales magnitude by 4 and keeps direction east."
+   },
+   {
+    "option": "$4$ units due west",
+    "verdict": false,
+    "why": "Magnitude is 10.8 not 4, and positive scalar does not reverse direction.",
+    "fix": "10.8 units due east."
+   },
+   {
+    "option": "$2.7$ units due east",
+    "verdict": false,
+    "why": "This is the original vector A, not 4A.",
+    "fix": "Multiply magnitude by 4 to get 10.8 units due east."
+   }
+  ]
+ },
+ "db-784eb69a-c791-47f5-8210-c16e3a2a3285": {
+  "kind": "numerical",
+  "formula_text": "vertical displacement s = u*sin(theta)*t - (1/2)*g*t^2 = -h gives t, then horizontal range d = u*cos(theta)*t",
+  "given": [
+   {
+    "sym": "u",
+    "value": "20 m/s",
+    "from": "speed \\(u = 20 \\text{ m/s}\\)"
+   },
+   {
+    "sym": "theta",
+    "value": "30°",
+    "from": "angle \\(30^\\circ\\)"
+   },
+   {
+    "sym": "h",
+    "value": "40 m",
+    "from": "building \\(40 \\text{ m}\\) high"
+   },
+   {
+    "sym": "a",
+    "value": "10 m/s^2",
+    "from": "projectile thrown",
+    "hidden": true
+   }
+  ],
+  "find": "d",
+  "distractors": [
+   {
+    "option": "\\(20\\sqrt{3} \\text{ m}\\)",
+    "slip": "used half the correct time of flight"
+   },
+   {
+    "option": "\\(40 \\text{ m}\\)",
+    "slip": "used u*sin(theta) for horizontal speed instead of u*cos(theta)"
+   },
+   {
+    "option": "\\(20 \\text{ m}\\)",
+    "slip": "used wrong time and/or wrong horizontal component"
+   }
+  ]
+ },
+ "c7-speed-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "d",
+    "value": "150 km",
+    "from": "covers 150 km"
+   },
+   {
+    "sym": "t",
+    "value": "3 h",
+    "from": "in 3 h"
+   }
+  ],
+  "find": "vs",
+  "formulas": [
+   "speed"
+  ],
+  "distractors": [
+   {
+    "option": "450 km/h",
+    "slip": "multiplied distance by time instead of dividing"
+   },
+   {
+    "option": "0.02 km/h",
+    "slip": "divided time by distance instead of distance by time"
+   },
+   {
+    "option": "153 km/h",
+    "slip": "added distance and time instead of dividing"
+   }
+  ]
+ },
+ "c7-speed-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "vs",
+    "value": "5 m/s",
+    "from": "at a steady 5 m/s"
+   },
+   {
+    "sym": "t",
+    "value": "2 min",
+    "from": "for 2 minutes"
+   }
+  ],
+  "find": "d",
+  "formulas": [
+   "speed"
+  ],
+  "distractors": [
+   {
+    "option": "10 m",
+    "slip": "used 2 min as 2 s without converting minutes to seconds"
+   },
+   {
+    "option": "2.5 m",
+    "slip": "divided speed by time instead of multiplying"
+   },
+   {
+    "option": "0.6 m",
+    "slip": "divided the correct 600 m by 1000 but kept the unit as m"
+   }
+  ]
+ },
+ "c7-si-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "Pr",
+    "value": "₹ 8000",
+    "from": "₹ 8000"
+   },
+   {
+    "sym": "rate",
+    "value": "5%",
+    "from": "5% per annum"
+   },
+   {
+    "sym": "yrs",
+    "value": "3 years",
+    "from": "for 3 years"
+   }
+  ],
+  "find": "SI",
+  "formulas": [
+   "simple_interest"
+  ],
+  "distractors": [
+   {
+    "option": "₹ 120",
+    "slip": "divided by 1000 instead of 100"
+   },
+   {
+    "option": "₹ 12000",
+    "slip": "forgot to divide by 100"
+   },
+   {
+    "option": "₹ 9200",
+    "slip": "added principal to interest, giving amount instead of interest"
+   }
+  ]
+ },
+ "c7-si-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "Pr",
+    "value": "₹ 5000",
+    "from": "₹ 5000"
+   },
+   {
+    "sym": "SI",
+    "value": "₹ 1500",
+    "from": "₹ 1500"
+   },
+   {
+    "sym": "yrs",
+    "value": "6 years",
+    "from": "in 6 years"
+   }
+  ],
+  "find": "rate",
+  "formulas": [
+   "simple_interest"
+  ],
+  "distractors": [
+   {
+    "option": "3%",
+    "slip": "used 10 years instead of 6 years"
+   },
+   {
+    "option": "6%",
+    "slip": "used 5 years instead of 6 years"
+   },
+   {
+    "option": "20%",
+    "slip": "inverted the formula, using P T / (100 SI)"
+   }
+  ]
+ },
+ "c7-si-3": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "Pr",
+    "value": "₹ 12000",
+    "from": "₹ 12000"
+   },
+   {
+    "sym": "rate",
+    "value": "10%",
+    "from": "10% per annum"
+   },
+   {
+    "sym": "yrs",
+    "value": "2 years",
+    "from": "after 2 years"
+   }
+  ],
+  "find": "Amt",
+  "formulas": [
+   "simple_interest",
+   "amount"
+  ],
+  "distractors": [
+   {
+    "option": "₹ 2400",
+    "slip": "gave simple interest only instead of amount"
+   },
+   {
+    "option": "₹ 12240",
+    "slip": "divided by 1000 instead of 100 when finding interest"
+   },
+   {
+    "option": "₹ 26400",
+    "slip": "added principal twice"
+   }
+  ]
+ },
+ "c7-profit-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "CP",
+    "value": "₹ 800",
+    "from": "for ₹ 800"
+   },
+   {
+    "sym": "SP",
+    "value": "₹ 920",
+    "from": "for ₹ 920"
+   }
+  ],
+  "find": "pct",
+  "formulas": [
+   "profit",
+   "profit_pct"
+  ],
+  "distractors": [
+   {
+    "option": "13.04%",
+    "slip": "divided profit by SP instead of CP"
+   },
+   {
+    "option": "12%",
+    "slip": "took profit as ₹ 96 from subtraction error"
+   },
+   {
+    "option": "120%",
+    "slip": "took profit ₹ 120 itself as 120%"
+   }
+  ]
+ },
+ "c8-pressure-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "F",
+    "value": "600 N",
+    "from": "force of 600 N"
+   },
+   {
+    "sym": "Ar",
+    "value": "3 m²",
+    "from": "area of 3 m²"
+   }
+  ],
+  "find": "P",
+  "formulas": [
+   "pressure"
+  ],
+  "distractors": [
+   {
+    "option": "1800 Pa",
+    "slip": "multiplied force by area instead of dividing"
+   },
+   {
+    "option": "0.005 Pa",
+    "slip": "inverted to area divided by force"
+   },
+   {
+    "option": "603 Pa",
+    "slip": "added force and area"
+   }
+  ]
+ },
+ "c8-pressure-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "20 kg",
+    "from": "mass 20 kg"
+   },
+   {
+    "sym": "Ar",
+    "value": "0.5 m²",
+    "from": "area 0.5 m²"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s²",
+    "from": "g = 10 m/s²"
+   },
+   {
+    "sym": "F",
+    "same_as": "Wt",
+    "from": "rests on a face",
+    "hidden": true
+   }
+  ],
+  "find": "P",
+  "formulas": [
+   "weight",
+   "pressure"
+  ],
+  "distractors": [
+   {
+    "option": "40 Pa",
+    "slip": "used mass as force, omitting g"
+   },
+   {
+    "option": "100 Pa",
+    "slip": "multiplied weight by area instead of dividing"
+   },
+   {
+    "option": "10 Pa",
+    "slip": "multiplied mass by area and omitted g"
+   }
+  ]
+ },
+ "c8-density-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "540 g",
+    "from": "mass 540 g"
+   },
+   {
+    "sym": "Vol",
+    "value": "200 cm³",
+    "from": "volume of 200 cm³"
+   }
+  ],
+  "find": "rho",
+  "formulas": [
+   "density"
+  ],
+  "distractors": [
+   {
+    "option": "108000 g/cm³",
+    "slip": "multiplied mass by volume"
+   },
+   {
+    "option": "0.37 g/cm³",
+    "slip": "inverted to volume divided by mass"
+   },
+   {
+    "option": "340 g/cm³",
+    "slip": "subtracted volume from mass"
+   }
+  ]
+ },
+ "c9-force-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "F",
+    "value": "50 N",
+    "from": "force of 50 N"
+   },
+   {
+    "sym": "m",
+    "value": "10 kg",
+    "from": "mass 10 kg"
+   }
+  ],
+  "find": "a",
+  "formulas": [
+   "newton2"
+  ],
+  "distractors": [
+   {
+    "option": "500 m/s²",
+    "slip": "multiplied F by m instead of dividing"
+   },
+   {
+    "option": "0.2 m/s²",
+    "slip": "divided m by F instead of F by m"
+   },
+   {
+    "option": "40 m/s²",
+    "slip": "subtracted mass from force"
+   }
+  ]
+ },
+ "c9-force-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "1200 kg",
+    "from": "mass 1200 kg"
+   },
+   {
+    "sym": "u",
+    "value": "20 m/s",
+    "from": "moving at 20 m/s"
+   },
+   {
+    "sym": "v",
+    "value": "0 m/s",
+    "from": "brought to rest",
+    "hidden": true
+   },
+   {
+    "sym": "t",
+    "value": "8 s",
+    "from": "in 8 s"
+   }
+  ],
+  "find": "F",
+  "answer_as": "magnitude",
+  "formulas": [
+   "eq1",
+   "newton2"
+  ],
+  "distractors": [
+   {
+    "option": "150 N",
+    "slip": "divided mass by time, omitting velocity"
+   },
+   {
+    "option": "24000 N",
+    "slip": "used m v as force, forgetting to divide by time"
+   },
+   {
+    "option": "1500 N",
+    "slip": "used average velocity 10 m/s instead of change 20 m/s"
+   }
+  ]
+ },
+ "c9-momentum-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "0.5 kg",
+    "from": "0.5 kg"
+   },
+   {
+    "sym": "v",
+    "value": "72 km/h",
+    "from": "moving at 72 km/h"
+   }
+  ],
+  "find": "p",
+  "formulas": [
+   "momentum"
+  ],
+  "distractors": [
+   {
+    "option": "36 kg m/s",
+    "slip": "used 72 km/h as m/s without converting to m/s"
+   },
+   {
+    "option": "144 kg m/s",
+    "slip": "divided velocity by mass instead of multiplying"
+   },
+   {
+    "option": "40 kg m/s",
+    "slip": "inverted mass to 2 kg instead of 0.5 kg with converted velocity"
+   }
+  ]
+ },
+ "c9-grav-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "60 kg",
+    "from": "60 kg person"
+   },
+   {
+    "sym": "g",
+    "value": "9.8 m/s²",
+    "from": "g = 9.8 m/s²"
+   }
+  ],
+  "find": "Wt",
+  "formulas": [
+   "weight"
+  ],
+  "distractors": [
+   {
+    "option": "60 N",
+    "slip": "used mass as weight without multiplying by g"
+   },
+   {
+    "option": "6.12 N",
+    "slip": "divided mass by g instead of multiplying"
+   },
+   {
+    "option": "69.8 N",
+    "slip": "added mass and g instead of multiplying"
+   }
+  ]
+ },
+ "c9-grav-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "value": "0 m/s",
+    "from": "dropped",
+    "hidden": true
+   },
+   {
+    "sym": "s",
+    "value": "45 m",
+    "from": "45 m high"
+   },
+   {
+    "sym": "a",
+    "value": "10 m/s²",
+    "from": "Taking g = 10 m/s²",
+    "hidden": true
+   }
+  ],
+  "find": "t",
+  "distractors": [
+   {
+    "option": "4.5 s",
+    "slip": "used t = s/g, omitting the square root"
+   },
+   {
+    "option": "9 s",
+    "slip": "used t = 2s/g, omitting the square root"
+   },
+   {
+    "option": "2.1 s",
+    "slip": "forgot the 2, used t = sqrt(s/g)"
+   }
+  ]
+ },
+ "c9-grav-3": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m1",
+    "value": "100 kg",
+    "from": "100 kg"
+   },
+   {
+    "sym": "m2",
+    "value": "200 kg",
+    "from": "200 kg"
+   },
+   {
+    "sym": "r",
+    "value": "2 m",
+    "from": "2 m apart"
+   },
+   {
+    "sym": "G",
+    "value": "6.67 × 10⁻¹¹ N m² kg⁻²",
+    "from": "G = 6.67 × 10⁻¹¹ N m² kg⁻²"
+   }
+  ],
+  "find": "F",
+  "formulas": [
+   "gravitation"
+  ],
+  "distractors": [
+   {
+    "option": "6.67 × 10⁻⁷ N",
+    "slip": "divided by r instead of r²"
+   },
+   {
+    "option": "1.334 × 10⁻⁶ N",
+    "slip": "forgot to divide by r²"
+   },
+   {
+    "option": "3.335 × 10⁻¹¹ N",
+    "slip": "omitted m1 and m2, used G/r"
+   }
+  ]
+ },
+ "c9-work-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "F",
+    "value": "20 N",
+    "from": "force of 20 N"
+   },
+   {
+    "sym": "s",
+    "value": "5 m",
+    "from": "through 5 m"
+   }
+  ],
+  "find": "W",
+  "formulas": [
+   "work"
+  ],
+  "distractors": [
+   {
+    "option": "4 J",
+    "slip": "divided force by displacement instead of multiplying"
+   },
+   {
+    "option": "25 J",
+    "slip": "added force and displacement instead of multiplying"
+   },
+   {
+    "option": "0.25 J",
+    "slip": "divided displacement by force instead of multiplying"
+   }
+  ]
+ },
+ "c9-ke-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "2 kg",
+    "from": "2 kg"
+   },
+   {
+    "sym": "v",
+    "value": "3 m/s",
+    "from": "moving at 3 m/s"
+   }
+  ],
+  "find": "Ek",
+  "formulas": [
+   "kinetic_energy"
+  ],
+  "distractors": [
+   {
+    "option": "18 J",
+    "slip": "forgot to divide by 2"
+   },
+   {
+    "option": "3 J",
+    "slip": "forgot to square v"
+   },
+   {
+    "option": "6 J",
+    "slip": "used m v instead of m v^2 /2"
+   }
+  ]
+ },
+ "c9-power-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "50 kg",
+    "from": "mass 50 kg"
+   },
+   {
+    "sym": "h",
+    "value": "8 m",
+    "from": "8 m high"
+   },
+   {
+    "sym": "t",
+    "value": "20 s",
+    "from": "in 20 s"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s²",
+    "from": "g = 10 m/s²"
+   },
+   {
+    "sym": "W",
+    "same_as": "Ep",
+    "from": "runs up a staircase",
+    "hidden": true
+   }
+  ],
+  "find": "Pw",
+  "formulas": [
+   "potential_energy",
+   "power"
+  ],
+  "distractors": [
+   {
+    "option": "20 W",
+    "slip": "omitted g"
+   },
+   {
+    "option": "4000 W",
+    "slip": "gave m g h as power without dividing by time"
+   },
+   {
+    "option": "2000 W",
+    "slip": "divided by 2 s instead of 20 s"
+   }
+  ]
+ },
+ "c9-ke-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "4 kg",
+    "from": "mass 4 kg"
+   },
+   {
+    "sym": "Ek",
+    "value": "200 J",
+    "from": "kinetic energy of 200 J"
+   }
+  ],
+  "find": "v",
+  "formulas": [
+   "kinetic_energy"
+  ],
+  "distractors": [
+   {
+    "option": "100 m/s",
+    "slip": "forgot the square root, gave 2Ek/m"
+   },
+   {
+    "option": "100 m/s",
+    "slip": "forgot the square root, gave 2Ek/m"
+   },
+   {
+    "option": "50 m/s",
+    "slip": "divided Ek by m, forgot the 2 and the square root"
+   },
+   {
+    "option": "7.07 m/s",
+    "slip": "forgot the 2, used sqrt(Ek/m)"
+   }
+  ]
+ },
+ "c9-sound-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "nu",
+    "value": "500 Hz",
+    "from": "frequency 500 Hz"
+   },
+   {
+    "sym": "lam",
+    "value": "0.68 m",
+    "from": "wavelength of 0.68 m"
+   }
+  ],
+  "find": "vw",
+  "formulas": [
+   "wave_speed"
+  ],
+  "distractors": [
+   {
+    "option": "735 m/s",
+    "slip": "divided frequency by wavelength instead of multiplying"
+   },
+   {
+    "option": "0.00136 m/s",
+    "slip": "divided wavelength by frequency instead of multiplying"
+   },
+   {
+    "option": "500.68 m/s",
+    "slip": "added frequency and wavelength instead of multiplying"
+   }
+  ]
+ },
+ "c10-ohm-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "Vp",
+    "value": "12 V",
+    "from": "12 V battery"
+   },
+   {
+    "sym": "Rs",
+    "value": "4 Ω",
+    "from": "4 Ω resistor"
+   }
+  ],
+  "find": "I",
+  "formulas": [
+   "ohm"
+  ],
+  "distractors": [
+   {
+    "option": "48 A",
+    "slip": "multiplied V by R instead of dividing V by R"
+   },
+   {
+    "option": "0.33 A",
+    "slip": "divided R by V instead of V by R"
+   },
+   {
+    "option": "16 A",
+    "slip": "added V and R instead of dividing"
+   }
+  ]
+ },
+ "c10-parallel-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "R1",
+    "value": "6 Ω",
+    "from": "Resistors of 6 Ω"
+   },
+   {
+    "sym": "R2",
+    "value": "3 Ω",
+    "from": "3 Ω"
+   },
+   {
+    "sym": "Vp",
+    "value": "6 V",
+    "from": "6 V battery"
+   }
+  ],
+  "find": "I",
+  "formulas": [
+   "parallel",
+   "ohm"
+  ],
+  "distractors": [
+   {
+    "option": "0.67 A",
+    "slip": "used series R1+R2 instead of parallel"
+   },
+   {
+    "option": "12 A",
+    "slip": "added the reciprocals 1/R1+1/R2 but forgot to invert to get R"
+   },
+   {
+    "option": "2 A",
+    "slip": "calculated the 3 Ω branch current only instead of total current"
+   }
+  ]
+ },
+ "c10-energy-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "Pw",
+    "value": "1000 W",
+    "from": "power 1000 W"
+   },
+   {
+    "sym": "t",
+    "value": "2 h",
+    "from": "for 2 h"
+   }
+  ],
+  "find": "En",
+  "formulas": [
+   "energy_pt"
+  ],
+  "distractors": [
+   {
+    "option": "2000 kWh",
+    "slip": "used power in W as kW, leaving 2000 Wh labelled as kWh"
+   },
+   {
+    "option": "500 kWh",
+    "slip": "divided 1000 by 2 instead of multiplying"
+   },
+   {
+    "option": "0.5 kWh",
+    "slip": "divided power in kW by time instead of multiplying"
+   }
+  ]
+ },
+ "c10-power-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "I",
+    "value": "0.5 A",
+    "from": "current of 0.5 A"
+   },
+   {
+    "sym": "Vp",
+    "value": "220 V",
+    "from": "220 V supply"
+   }
+  ],
+  "find": "Pw",
+  "formulas": [
+   "power_vi"
+  ],
+  "distractors": [
+   {
+    "option": "440 W",
+    "slip": "divided V by I instead of multiplying V by I"
+   },
+   {
+    "option": "0.0023 W",
+    "slip": "divided I by V instead of multiplying"
+   },
+   {
+    "option": "220.5 W",
+    "slip": "added V and I instead of multiplying"
+   }
+  ]
+ },
+ "c10-lens-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "uo",
+    "value": "-30 cm",
+    "from": "u = −30 cm"
+   },
+   {
+    "sym": "f",
+    "value": "+20 cm",
+    "from": "f = +20 cm"
+   }
+  ],
+  "find": "vi",
+  "formulas": [
+   "lens"
+  ],
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "12 cm",
+    "slip": "used u = +30 cm ignoring the sign convention"
+   },
+   {
+    "option": "-12 cm",
+    "slip": "took f as -20 cm with wrong sign for convex lens"
+   },
+   {
+    "option": "10 cm",
+    "slip": "subtracted denominators to get 1/20 - 1/30 as 1/10 instead of using a common denominator"
+   }
+  ]
+ },
+ "c10-lens-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "f",
+    "value": "-25 cm",
+    "from": "concave lens has a focal length of 25 cm",
+    "hidden": true
+   }
+  ],
+  "find": "Pl",
+  "formulas": [
+   "lens_power"
+  ],
+  "distractors": [
+   {
+    "option": "4 D",
+    "slip": "used f = +25 cm ignoring the concave negative sign"
+   },
+   {
+    "option": "-0.04 D",
+    "slip": "used f in cm instead of converting to m giving 1/(-25)"
+   },
+   {
+    "option": "-25 D",
+    "slip": "inverted cm to m conversion using 0.04 m for 25 cm giving 1/(-0.04)"
+   }
+  ]
+ },
+ "c11-mole-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "mass",
+    "value": "36 g",
+    "from": "36 g of water"
+   },
+   {
+    "sym": "Mm",
+    "value": "18 g/mol",
+    "from": "Molar mass of water = 18 g/mol"
+   }
+  ],
+  "find": "nmol",
+  "formulas": [
+   "moles_mass"
+  ],
+  "distractors": [
+   {
+    "option": "0.5 mol",
+    "slip": "divided molar mass by mass (18/36) instead of mass by molar mass"
+   },
+   {
+    "option": "648 mol",
+    "slip": "multiplied mass by molar mass (36×18) instead of dividing"
+   },
+   {
+    "option": "54 mol",
+    "slip": "added mass and molar mass (36+18) instead of dividing"
+   }
+  ]
+ },
+ "c11-mole-2": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "mass",
+    "value": "4.4 g",
+    "from": "4.4 g of carbon dioxide"
+   },
+   {
+    "sym": "Mm",
+    "value": "44 g/mol",
+    "from": "44 g/mol"
+   },
+   {
+    "sym": "NA",
+    "value": "6.022 × 10²³ mol⁻¹",
+    "from": "N_A = 6.022 × 10²³ mol⁻¹"
+   }
+  ],
+  "find": "Np",
+  "formulas": [
+   "moles_mass",
+   "moles_particles"
+  ],
+  "distractors": [
+   {
+    "option": "6.022 × 10²³",
+    "slip": "used 1 mol, omitting division of mass by molar mass"
+   },
+   {
+    "option": "2.65 × 10²⁵",
+    "slip": "multiplied molar mass by Avogadro constant instead of moles by Avogadro constant"
+   },
+   {
+    "option": "1.369 × 10²²",
+    "slip": "divided the correct molecule count by the mass instead of multiplying moles by Avogadro constant"
+   }
+  ]
+ },
+ "c11-molarity-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "mass",
+    "value": "4 g",
+    "from": "4 g of NaOH"
+   },
+   {
+    "sym": "Mm",
+    "value": "40 g/mol",
+    "from": "molar mass 40 g/mol"
+   },
+   {
+    "sym": "Vs",
+    "value": "250 mL",
+    "from": "250 mL of solution"
+   }
+  ],
+  "find": "Mc",
+  "formulas": [
+   "moles_mass",
+   "molarity"
+  ],
+  "distractors": [
+   {
+    "option": "0.1 M",
+    "slip": "used moles (0.1) as molarity without dividing by volume in litres"
+   },
+   {
+    "option": "0.016 M",
+    "slip": "divided mass by volume in mL (4/250) omitting molar mass"
+   },
+   {
+    "option": "0.0004 M",
+    "slip": "used volume as 250 L instead of 0.25 L, not converting mL to L"
+   }
+  ]
+ },
+ "c11-photon-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "lam",
+    "value": "600 nm",
+    "from": "wavelength 600 nm"
+   },
+   {
+    "sym": "hP",
+    "value": "6.626 × 10⁻³⁴ J s",
+    "from": "h = 6.626 × 10⁻³⁴ J s"
+   },
+   {
+    "sym": "c",
+    "value": "3 × 10⁸ m/s",
+    "from": "c = 3 × 10⁸ m/s"
+   }
+  ],
+  "find": "En",
+  "formulas": [
+   "photon_energy",
+   "light_wave"
+  ],
+  "distractors": [
+   {
+    "option": "3.313 × 10⁻²⁸ J",
+    "slip": "used 600 nm as 600 m, omitting the 10⁻⁹ conversion"
+   },
+   {
+    "option": "1.193 × 10⁻⁴⁰ J",
+    "slip": "multiplied h c by λ instead of dividing by λ and mishandled powers of ten"
+   },
+   {
+    "option": "6.626 × 10⁻¹⁹ J",
+    "slip": "used half the wavelength, 300 nm instead of 600 nm, doubling the energy"
+   }
+  ]
+ },
+ "c11-debroglie-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "9.1 × 10⁻³¹ kg",
+    "from": "mass 9.1 × 10⁻³¹ kg"
+   },
+   {
+    "sym": "v",
+    "value": "2 × 10⁶ m/s",
+    "from": "moving at 2 × 10⁶ m/s"
+   },
+   {
+    "sym": "hP",
+    "value": "6.626 × 10⁻³⁴ J s",
+    "from": "h = 6.626 × 10⁻³⁴ J s"
+   }
+  ],
+  "find": "lam",
+  "formulas": [
+   "de_broglie"
+  ],
+  "distractors": [
+   {
+    "option": "3.64 × 10⁻⁴ m",
+    "slip": "used v = 2 m/s instead of 2 × 10⁶ m/s, omitting 10⁶"
+   },
+   {
+    "option": "1.21 × 10⁻³ m",
+    "slip": "confused de Broglie relation with photon c = νλ and mishandled powers of ten"
+   },
+   {
+    "option": "2.75 × 10⁹ m",
+    "slip": "inverted the formula as λ = m v / h instead of h / m v"
+   }
+  ]
+ },
+ "c12-coulomb-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "q1",
+    "value": "2 μC",
+    "from": "2 μC"
+   },
+   {
+    "sym": "q2",
+    "value": "3 μC",
+    "from": "3 μC"
+   },
+   {
+    "sym": "r",
+    "value": "30 cm",
+    "from": "30 cm"
+   },
+   {
+    "sym": "kC",
+    "value": "9 × 10⁹ N m² C⁻²",
+    "from": "k = 9 × 10⁹ N m² C⁻²"
+   }
+  ],
+  "find": "F",
+  "formulas": [
+   "coulomb"
+  ],
+  "distractors": [
+   {
+    "option": "0.18 N",
+    "slip": "divided by r instead of r²"
+   },
+   {
+    "option": "6 N",
+    "slip": "multiplied 10⁻⁶ × 10⁻⁶ as 10⁻¹¹ instead of 10⁻¹²"
+   },
+   {
+    "option": "60 N",
+    "slip": "took 30 cm as 0.03 m"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000028": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$16.00\\ \\mathrm{g\\,mol^{-1}}$",
+    "verdict": false,
+    "why": "16.00 is the contribution of the O atom alone; H2O also contains two H atoms so must be heavier",
+    "fix": "Molar mass of H2O is $18.02\\ \\mathrm{g\\,mol^{-1}}$"
+   },
+   {
+    "option": "$20.02\\ \\mathrm{g\\,mol^{-1}}$",
+    "verdict": false,
+    "why": "H2O is 2xH + O, not 2xO or heavier; 20.02 is too large",
+    "fix": "Molar mass of H2O is $18.02\\ \\mathrm{g\\,mol^{-1}}$"
+   },
+   {
+    "option": "$18.02\\ \\mathrm{g\\,mol^{-1}}$",
+    "verdict": true,
+    "why": "2x~1.008 for H plus ~16.00 for O gives ~18.02"
+   },
+   {
+    "option": "$1.008\\ \\mathrm{g\\,mol^{-1}}$",
+    "verdict": false,
+    "why": "1.008 is the molar mass of one H atom alone, not H2O",
+    "fix": "Molar mass of H2O is $18.02\\ \\mathrm{g\\,mol^{-1}}$"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000026": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$58.5 \\\\text{ u}$",
+    "verdict": true,
+    "why": "Na ~23.0 u plus Cl ~35.5 u gives ~58.5 u"
+   },
+   {
+    "option": "$35.5 \\\\text{ u}$",
+    "verdict": false,
+    "why": "35.5 u is the contribution of Cl alone, omits Na",
+    "fix": "Formula mass of NaCl is $58.5 \\\\text{ u}$"
+   },
+   {
+    "option": "$23.0 \\\\text{ u}$",
+    "verdict": false,
+    "why": "23.0 u is the contribution of Na alone, omits Cl",
+    "fix": "Formula mass of NaCl is $58.5 \\\\text{ u}$"
+   },
+   {
+    "option": "$40.0 \\\\text{ u}$",
+    "verdict": false,
+    "why": "40.0 u corresponds to NaOH, not NaCl",
+    "fix": "Formula mass of NaCl is $58.5 \\\\text{ u}$"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000017": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$172800\\ \\mathrm{s}$",
+    "verdict": true,
+    "why": "2 days = 2x24x60x60 s = 172800 s"
+   },
+   {
+    "option": "$86400 \\ \\mathrm{ s}$",
+    "verdict": false,
+    "why": "86400 s is exactly 1 day, not 2 days",
+    "fix": "2 days is $172800\\ \\mathrm{s}$"
+   },
+   {
+    "option": "$345600 \\ \\mathrm{ s}$",
+    "verdict": false,
+    "why": "345600 s is 4 days, double the required 2 days",
+    "fix": "2 days is $172800\\ \\mathrm{s}$"
+   },
+   {
+    "option": "$1440 \\ \\mathrm{ s}$",
+    "verdict": false,
+    "why": "1440 is the number of minutes in 1 day, not seconds in 2 days",
+    "fix": "2 days is $172800\\ \\mathrm{s}$"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000029": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$12.000\\ \\mathrm{g}$",
+    "verdict": false,
+    "why": "12.000 g is the mass of one mole of carbon-12, not of a single atom",
+    "fix": "Mass of a single carbon-12 atom is $1.992648 \\times 10^{-23}\\ \\mathrm{g}$"
+   },
+   {
+    "option": "$1.66056 \\times 10^{-24}\\ \\mathrm{g}$",
+    "verdict": false,
+    "why": "that is the mass of ~1 u, i.e. about one H atom, not 12 u carbon-12",
+    "fix": "Mass of a single carbon-12 atom is $1.992648 \\times 10^{-23}\\ \\mathrm{g}$"
+   },
+   {
+    "option": "$6.022 \\times 10^{23}\\ \\mathrm{g}$",
+    "verdict": false,
+    "why": "6.022x10^23 is the magnitude of Avogadro's number, not a single-atom mass",
+    "fix": "Mass of a single carbon-12 atom is $1.992648 \\times 10^{-23}\\ \\mathrm{g}$"
+   },
+   {
+    "option": "$1.992648 \\times 10^{-23}\\ \\mathrm{g}$",
+    "verdict": true,
+    "why": "12 g per mole divided by Avogadro number gives ~1.992648x10^-23 g per atom"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000011": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$38.64  \\times 10^{13}$",
+    "verdict": false,
+    "why": "product value is correct but coefficient 38.64 is >=10 so not proper scientific notation",
+    "fix": "$3.864  \\times 10^{14}$"
+   },
+   {
+    "option": "$3.864  \\times 10^{13}$",
+    "verdict": false,
+    "why": "exponent is one too small; 10^5 x 10^8 = 10^13 and 5.6x6.9 gives an extra factor 10",
+    "fix": "$3.864  \\times 10^{14}$"
+   },
+   {
+    "option": "$3.864  \\times 10^{14}$",
+    "verdict": true,
+    "why": "5.6x6.9=38.64=3.864x10 and 10^5x10^8=10^13, giving 3.864x10^14"
+   },
+   {
+    "option": "$38.64  \\times 10^{14}$",
+    "verdict": false,
+    "why": "both coefficient is improper and exponent is one too large",
+    "fix": "$3.864  \\times 10^{14}$"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000039": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "Mc",
+    "case": 1,
+    "value": "1 M",
+    "from": "1\\text{M}"
+   },
+   {
+    "sym": "Vs",
+    "case": 1,
+    "value": "200 mL",
+    "from": "200 \\text{ mL}"
+   },
+   {
+    "sym": "Vs",
+    "case": 2,
+    "value": "1 litre",
+    "from": "1 \\text{ litre}"
+   },
+   {
+    "sym": "nmol",
+    "case": 2,
+    "same_as": "nmol@1",
+    "from": "diluted with water",
+    "hidden": true
+   }
+  ],
+  "find": "Mc@2",
+  "formulas": [
+   "molarity"
+  ],
+  "distractors": [
+   {
+    "option": "$0.1 \\ \\text{ M}$",
+    "slip": "divided by 10 instead of by 5, i.e. used 2 litre as final volume"
+   },
+   {
+    "option": "$0.5 \\ \\text{ M}$",
+    "slip": "used dilution factor 2 instead of 5"
+   },
+   {
+    "option": "$1.0 \\ \\text{ M}$",
+    "slip": "thought molarity is unchanged on dilution"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-00000000000c": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$1 \\text{ L} = 100 \\text{ cm}^{3}$",
+    "verdict": false,
+    "why": "1 L = 1 dm^3 = (10 cm)^3 = 1000 cm^3, not 100 cm^3.",
+    "fix": "$1 \\text{ L} = 1000 \\text{ cm}^{3}$"
+   },
+   {
+    "option": "$1 \\text{ mL} = 1 \\text{ dm}^{3}$",
+    "verdict": false,
+    "why": "1 mL = 1 cm^3 and 1 L = 1 dm^3, so 1 mL is 1/1000 of 1 dm^3.",
+    "fix": "$1 \\text{ mL} = 1 \\text{ cm}^{3}$"
+   },
+   {
+    "option": "$1000 \\text{ cm}^{3} = 10 \\text{ dm}^{3}$",
+    "verdict": false,
+    "why": "1 dm^3 = 1000 cm^3, so 1000 cm^3 = 1 dm^3, not 10 dm^3.",
+    "fix": "$1000 \\text{ cm}^{3} = 1 \\text{ dm}^{3}$"
+   },
+   {
+    "option": "$1 \\text{ L} = 1 \\text{ dm}^{3}$",
+    "verdict": true,
+    "why": "By definition 1 L equals the volume of a 10 cm cube, i.e. 1 dm^3."
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000037": {
+  "kind": "numerical",
+  "formula_text": "Take V volume of solution: n = c*V; W = m_solution - n*M; b = n/W",
+  "given": [
+   {
+    "sym": "Mc",
+    "value": "3 M",
+    "from": "$3 \\text{ M}$"
+   },
+   {
+    "sym": "mass",
+    "value": "1.25 g",
+    "from": "$1.25 \\text{ g mL}^{-1}$"
+   },
+   {
+    "sym": "Vs",
+    "value": "1 mL",
+    "from": "$1.25 \\text{ g mL}^{-1}$",
+    "hidden": true
+   },
+   {
+    "sym": "Mm",
+    "value": "58.44 g/mol",
+    "from": "$\\text{NaCl}$",
+    "hidden": true
+   }
+  ],
+  "find": "molal",
+  "distractors": [
+   {
+    "option": "$3.00 \\text{ m}$",
+    "slip": "took 1 L of solution to contain 1 kg of solvent, ignoring density and solute mass"
+   },
+   {
+    "option": "$2.50 \\text{ m}$",
+    "slip": "divided moles by mass of solution without subtracting solute mass"
+   },
+   {
+    "option": "$3.15 \\text{ m}$",
+    "slip": "used incorrect molar mass for NaCl, overestimating solute mass correction"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-00000000000e": {
+  "kind": "numerical",
+  "formula_text": "F = C*9/5 + 32",
+  "given": [
+   {
+    "sym": "C",
+    "value": "25 degC",
+    "from": "$25^\\circ \\mathrm{C}$"
+   }
+  ],
+  "find": "F",
+  "distractors": [
+   {
+    "option": "$80^\\circ \\mathrm{F}$",
+    "slip": "used rough estimate 2*C+30"
+   },
+   {
+    "option": "$298.15^\\circ \\mathrm{F}$",
+    "slip": "added 273.15 to get kelvin but kept Fahrenheit unit"
+   },
+   {
+    "option": "$45^\\circ \\mathrm{F}$",
+    "slip": "computed C*9/5 and forgot to add 32"
+   }
+  ]
+ },
+ "db-10000000-0000-4000-a000-000000000027": {
+  "kind": "pick_one",
+  "want": true,
+  "judged": [
+   {
+    "option": "$6.02214076 \\times 10^{23}\\ \\mathrm{mol^{-1}}$",
+    "verdict": true,
+    "why": "This is the exact SI defining value of the Avogadro constant."
+   },
+   {
+    "option": "$1.66056 \\times 10^{-24}\\ \\mathrm{mol^{-1}}$",
+    "verdict": false,
+    "why": "This is of order the atomic mass unit in grams, not Avogadro's number, and wrong magnitude and unit.",
+    "fix": "$6.02214076 \\times 10^{23}\\ \\mathrm{mol^{-1}}$"
+   },
+   {
+    "option": "$1.992648 \\times 10^{-23}\\ \\mathrm{mol^{-1}}$",
+    "verdict": false,
+    "why": "This is of order the mass of one atom in grams, not the number of particles per mole.",
+    "fix": "$6.02214076 \\times 10^{23}\\ \\mathrm{mol^{-1}}$"
+   },
+   {
+    "option": "$6.022 \\times 10^{22}\\ \\mathrm{mol^{-1}}$",
+    "verdict": false,
+    "why": "Power of ten is wrong by a factor of 10; it should be 10^23.",
+    "fix": "$6.02214076 \\times 10^{23}\\ \\mathrm{mol^{-1}}$"
+   }
+  ]
+ }
+}

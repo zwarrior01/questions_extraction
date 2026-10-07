@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solve It Lab</title>
+    <meta name="description" content="Prototype: worked examples you can watch, solve along or try with new numbers, then reflect on. Numericals and theory questions, sample data.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="notes.css?v=20">
+    <link rel="stylesheet" href="explainers.css?v=5">
+    <link rel="stylesheet" href="solve.css?v=4">
+    <script defer src="explainers.js?v=5"></script>
+    <script defer src="math-core.js?v=1"></script>
+    <script defer src="math-quantity.js?v=11"></script>
+    <script defer src="math-formulas.js?v=7"></script>
+    <script defer src="math-route.js?v=5"></script>
+    <script defer src="math-motion.js?v=1"></script>
+    <script defer src="solve-build.js?v=19"></script>
+    <script defer src="solve-view.js?v=8"></script>
+    <style>
+        body { background: var(--desk); margin: 0; }
+        .lab { max-width: 760px; margin: 0 auto; padding: 18px 16px 80px; font-family: var(--f-clean); color: var(--ink); }
+        .lab h1 { font: 700 26px/1.2 var(--f-clean); margin: 4px 0 6px; }
+        .lab-intro { color: var(--ink-soft); line-height: 1.5; margin: 0 0 6px; font-size: 14.5px; }
+        .lab-how { font-size: 14px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+        .lab-how summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+        .lab-how ul { margin: 6px 0; padding-left: 1.2em; line-height: 1.55; }
+        .lab-nav { display: grid; gap: 8px; margin: 14px 0; }
+        .lab-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .lab-group > span { font: 700 11px var(--f-clean); letter-spacing: .06em; text-transform: uppercase; color: var(--pencil); min-width: 86px; }
+        .lab-group button { font: 500 13px var(--f-clean); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--bar-border); background: var(--paper); color: var(--ink); cursor: pointer; }
+        .lab-group button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+        .lab-group button small { color: var(--pencil); margin-left: 4px; }
+        .lab-group button.on small { color: inherit; opacity: .75; }
+        .lab-h2 { font: 700 13px var(--f-clean); letter-spacing: .06em; text-transform: uppercase; color: var(--pencil); margin: 28px 0 8px; border-bottom: 1px solid var(--bar-border); padding-bottom: 6px; }
+        .lab-hood { font-size: 13px; margin-top: 12px; }
+        .lab-hood summary { cursor: pointer; color: var(--pencil); }
+        .lab-hood pre { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 8px; padding: 10px; overflow: auto; max-height: 340px; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+        .lab-hood .k { color: var(--ink-soft); }
+        .lab-theme { float: right; font: 500 12px var(--f-clean); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--bar-border); background: var(--paper); color: var(--ink-soft); cursor: pointer; }
+    </style>
+</head>
+<body>
+<main class="lab">
+    <button type="button" class="lab-theme" id="theme">Dark / light</button>
+    <h1>Solve it <span style="font:700 18px var(--f-hand);color:var(--amber)">lab</span></h1>
+    <p class="lab-intro">One small record per question gives a walkthrough, hints, a new-numbers try, the diagnosis of a wrong answer and a reflection. Sample data only; nothing is saved to the database.</p>
+    <details class="lab-how">
+        <summary>How each question works</summary>
+        <ul>
+            <li><b>Watch</b>: the worked example, one step at a time. Every decision is posed as “Ask yourself …”, then answered.</li>
+            <li><b>Solve along</b>: you make the decisions (amber dot), at most 5 per question; mechanical steps are shown. Wrong picks explain themselves.</li>
+            <li><b>Try one</b>: numericals come back with new numbers (the engine solves them). Wrong options are real slips: units not changed, forgot the 2, $v - u$ for $v^2 - u^2$, sign.</li>
+            <li><b>Reflect</b>: after answering: how sure you were vs the result, the step that slipped, “which step decided it?”, and a pattern card for <b>My methods</b>.</li>
+            <li><b>Theory</b>: the same three ways in, with a procedure per format: judge each item, judge each statement, A / R / “A because R”, cause → effect chain.</li>
+        </ul>
+    </details>
+    <nav class="lab-nav" id="nav"></nav>
+    <div id="item"></div>
+    <details class="lab-hood" id="hood"><summary>Under the hood: what a model writes vs what code builds</summary><div id="hood-body"></div></details>
+    <h2 class="lab-h2">My methods</h2>
+    <div id="methods"></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    let ITEMS = [], current = null;
+    const lookup = id => ITEMS.find(x => x.id === id);
+    $('theme').addEventListener('click', () => {
+        const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('qx_theme', t); } catch (e) { /* not kept */ }
+    });
+    function open(id) {
+        current = lookup(id);
+        document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+        const { built } = QXSolveView.mount($('item'), current, { lookup });
+        // what the model would write (the item, minus display-only fields) and what code made from it
+        const { group, problemEl, ...written } = current;
+        const asks = (built.moves || []).filter(m => m.asked).map(m => m.tag);
+        $('hood-body').innerHTML = `<p><b>Checks:</b> ${built.ok ? 'pass' : esc(built.errors.join('; '))}${built.answer ? ` · engine answer <b>${esc(built.answer)}</b>` : ''}${built.key ? ` · stored key ${built.key.ok ? 'matches' : 'does NOT match'}` : ''}</p>
+            ${current.kind === 'numerical' ? `<p><b>Decisions asked in Solve along (${asks.length} of max ${QXSolve.ASK_BUDGET}):</b> ${esc(asks.join(', '))}. Shown instead: ${esc(built.moves.filter(m => !m.asked && m.pri != null).map(m => m.tag).join(', ') || 'none')}.</p>` : ''}
+            <p class="k">The record a model fills (numbers in it are only copied from the question; the engine computes the rest):</p>
+            <pre>${esc(JSON.stringify(written, null, 1))}</pre>`;
+        try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// */ }
+    }
+    fetch('data/solve/samples.json').then(r => r.json()).then(items => {
+        ITEMS = items;
+        const groups = {};
+        items.forEach(it => { (groups[it.group] = groups[it.group] || []).push(it); });
+        $('nav').innerHTML = Object.entries(groups).map(([g, list]) => `<div class="lab-group"><span>${esc(g)}</span>${list.map(it => `<button type="button" data-id="${it.id}">${esc(it.title)}<small>${esc(it.level)}</small></button>`).join('')}</div>`).join('');
+        $('nav').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });
+        open(lookup((location.hash || '').slice(1)) ? location.hash.slice(1) : items[0].id);
+        QXSolveView.renderMethods($('methods'));
+        document.addEventListener('qxsolve:methods', () => QXSolveView.renderMethods($('methods')));
+        if (window.renderMathInElement) renderMathInElement(document.querySelector('.lab-how'), { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+    });
+});
+</script>
+</body>
+</html>

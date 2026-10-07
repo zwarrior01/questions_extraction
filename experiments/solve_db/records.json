@@ -1,0 +1,131 @@
+{
+ "_about": "What a model (Muse) would write per worked example and per bank question: values copied from the question with the phrase they come from, what is wanted, links between cases. No stages: the route-finder chains the formulas. No numbers computed. Authored here by Claude for the local test.",
+ "examples": [
+  {
+   "example_key": "phy11-ch2-ex-brake-to-rest",
+   "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2", "section": "2.6", "title": "Braking to rest", "level": "NEET",
+   "record": {
+    "problem": "A car moving at 72 km/h is brought to rest over a distance of 20 m by applying its brakes uniformly. Find its acceleration.",
+    "given": [
+     {"sym": "u", "value": "72 km/h", "from": "moving at 72 km/h"},
+     {"sym": "v", "value": "0 m/s", "from": "brought to rest", "hidden": true, "key": true},
+     {"sym": "s", "value": "20 m", "from": "over a distance of 20 m"}
+    ],
+    "find": "a",
+    "situation": {"prompt": "What kind of motion is this?", "choices": ["Uniform motion: the speed stays the same", "Uniformly retarded motion: the speed falls at a steady rate", "Free fall under gravity"], "answer": 1, "why": ["The speed changes from 72 km/h to 0, so it is not steady.", "", "Nothing is falling; the brakes slow the car."]},
+    "check": {"prompt": "The answer has a minus sign. What does it tell you?", "choices": ["The car is slowing down: the acceleration points against the motion", "A mistake: acceleration cannot be negative", "The car is moving backwards"], "answer": 0, "why": ["", "Acceleration can be negative: the sign only gives its direction compared with the motion.", "The car moves forward the whole time; only its speed falls."]},
+    "answer_note": "The retardation is $10$ m/s² (the size of the negative acceleration).",
+    "pattern": {"when": "a body is brought to rest over a known distance", "do": "put $v = 0$ and use $v^2 = u^2 + 2as$ (it has no $t$); change km/h to m/s first"},
+    "key_move": "given", "expect": "-10 m/s^2"
+   }
+  },
+  {
+   "example_key": "phy11-ch2-ex-same-brakes",
+   "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2", "section": "2.6", "title": "Same brakes, double speed", "level": "JEE Main",
+   "record": {
+    "problem": "A car moving at 30 km/h can be stopped in 8 m by applying its brakes. With the same braking, how far will it travel before stopping if it is moving at 60 km/h?",
+    "given": [
+     {"case": 1, "sym": "u", "value": "30 km/h", "from": "moving at 30 km/h"},
+     {"case": 1, "sym": "v", "value": "0 m/s", "from": "stopped", "hidden": true},
+     {"case": 1, "sym": "s", "value": "8 m", "from": "in 8 m"},
+     {"case": 2, "sym": "u", "value": "60 km/h", "from": "moving at 60 km/h"},
+     {"case": 2, "sym": "v", "value": "0 m/s", "from": "before stopping", "hidden": true},
+     {"case": 2, "sym": "a", "same_as": "a@1", "from": "With the same braking", "hidden": true, "key": true,
+      "ask": {"prompt": "“With the same braking” tells you that…", "choices": ["$a_2 = a_1$: the retardation is the same in both cases", "$s_2 = s_1$: the stopping distance is the same", "$u_2 = u_1$: the speeds are the same"], "answer": 0, "why": ["", "The distance is what changes: it is what you are asked to find.", "The speeds are 30 km/h and 60 km/h."]}}
+    ],
+    "find": "s@2",
+    "plan": {"prompt": "You want the stopping distance at 60 km/h. Which quantity is not given for that case, but can be found from the 30 km/h case?", "choices": ["The retardation $a$", "The time taken to stop", "The final speed"], "answer": 0, "why": ["", "Time is not needed: $v^2 = u^2 + 2as$ has no $t$.", "The final speed is $0$ in both cases: the car stops."]},
+    "answer_note": "At double the speed the car needs $32$ m, four times as far.",
+    "insight": "**Topper's way.** With the same $a$ and $v = 0$: $s = \\dfrac{u^2}{2|a|}$, so $s \\propto u^2$. Doubling the speed gives $2^2 = 4$ times the distance: $8 \\times 4 = 32$ m.",
+    "pattern": {"when": "the same brakes (same force) act at a different speed", "do": "find $a$ from the first case, then use it in the second; or use stopping distance ∝ $u^2$"},
+    "key_move": "plan", "expect": "32 m"
+   }
+  },
+  {
+   "example_key": "phy11-ch2-ex-average-velocity",
+   "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2", "section": "2.6", "title": "Speeding up: distance from u, v and t", "level": "NEET",
+   "record": {
+    "problem": "A car speeds up uniformly from 18 km/h to 54 km/h in 10 s. How far does it travel in this time?",
+    "given": [
+     {"sym": "u", "value": "18 km/h", "from": "from 18 km/h"},
+     {"sym": "v", "value": "54 km/h", "from": "to 54 km/h"},
+     {"sym": "t", "value": "10 s", "from": "in 10 s"}
+    ],
+    "find": "s",
+    "check": {"prompt": "Is 100 m sensible?", "choices": ["Yes: it lies between 5 m/s × 10 s = 50 m and 15 m/s × 10 s = 150 m", "No: it should be more than 54 × 10 = 540 m", "No: a car cannot cover 100 m in 10 s"], "answer": 0, "why": ["", "54 is in km/h; in m/s it is 15, so 540 m mixes units.", "15 m/s is about 54 km/h; 100 m in 10 s is ordinary driving."]},
+    "answer_note": "With uniform acceleration the average velocity is $\\tfrac{u + v}{2}$, so no acceleration is needed.",
+    "pattern": {"when": "acceleration is uniform and you know $u$, $v$ and $t$", "do": "distance = average velocity × time, $s = \\dfrac{u + v}{2}\\,t$ (no need to find $a$)"},
+    "key_move": "relation", "expect": "100 m"
+   }
+  },
+  {
+   "example_key": "phy11-ch2-ex-two-intervals",
+   "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2", "section": "2.6", "title": "Two intervals, two unknowns", "level": "JEE Main",
+   "record": {
+    "problem": "A body moving with uniform acceleration covers 24 m in the first 4 s and 64 m in the next 4 s. Find its initial velocity and acceleration.",
+    "pre": [{"id": "S", "tool": "combine", "params": {"a": "24 m", "b": "64 m", "op": "+"}, "label": "s_2", "say": "the distance covered in the first 8 s"}],
+    "given": [
+     {"case": 1, "sym": "s", "value": "24 m", "from": "24 m in the first 4 s"},
+     {"case": 1, "sym": "t", "value": "4 s", "from": "first 4 s"},
+     {"case": 2, "sym": "s", "value": "$S", "from": "64 m in the next 4 s"},
+     {"case": 2, "sym": "t", "value": "8 s", "from": "next 4 s"},
+     {"case": 2, "sym": "u", "same_as": "u@1"},
+     {"case": 2, "sym": "a", "same_as": "a@1"}
+    ],
+    "find": ["u@1", "a@1"], "answer_of": "a",
+    "case_labels": {"1": "first 4 s (0 to 4 s)", "2": "first 8 s (0 to 8 s)"},
+    "plan": {"prompt": "Two unknowns, $u$ and $a$, and no single equation has only one of them. What is the way in?", "choices": ["Write one equation for each interval measured from $t = 0$, then eliminate one unknown", "Use $v = u + at$ for the second interval", "Average the two distances"], "answer": 0, "why": ["", "No velocity is given, so $v = u + at$ adds a third unknown.", "Averaging the distances gives no equation for $u$ or $a$."]},
+    "answer_note": "$u = 1$ m/s and $a = 2.5$ m/s².",
+    "pattern": {"when": "distances are given for two time intervals and both $u$ and $a$ are unknown", "do": "measure both intervals from $t = 0$ (add the distances), write $s = ut + \\tfrac{1}{2}at^2$ twice, eliminate one unknown"},
+    "key_move": "combine", "expect": "2.5 m/s^2"
+   }
+  }
+ ],
+ "questions": [
+  {"question_id": "5a5e0000-0000-4000-8000-000000000001", "record": {
+    "given": [{"sym": "u", "value": "54 km/h", "from": "moving at 54 km/h"}, {"sym": "v", "value": "0 m/s", "from": "brought to rest", "hidden": true}, {"sym": "s", "value": "15 m", "from": "in 15 m"}],
+    "find": "a", "answer_as": "magnitude"}},
+  {"question_id": "5a5e0000-0000-4000-8000-000000000002", "record": {
+    "given": [{"sym": "u", "value": "36 km/h", "from": "moving at 36 km/h"}, {"sym": "v", "value": "0 m/s", "from": "brought to rest", "hidden": true}, {"sym": "s", "value": "10 m", "from": "in 10 m"}],
+    "find": "a", "answer_as": "magnitude"}},
+  {"question_id": "49e827fd-a224-47a3-a5bb-66453e0371aa", "record": {
+    "given": [
+     {"case": 1, "sym": "u", "value": "30 km/h", "from": "speed of 30 km/h"}, {"case": 1, "sym": "v", "value": "0 m/s", "from": "brought to rest", "hidden": true}, {"case": 1, "sym": "s", "value": "8 m", "from": "distance of 8 m"},
+     {"case": 2, "sym": "u", "value": "60 km/h", "from": "speed of 60 km/h"}, {"case": 2, "sym": "v", "value": "0 m/s", "from": "it can be brought to rest", "hidden": true},
+     {"case": 2, "sym": "a", "same_as": "a@1", "from": "with same brakes", "hidden": true, "key": true,
+      "ask": {"prompt": "“With same brakes” tells you that…", "choices": ["$a_2 = a_1$", "$s_2 = s_1$", "$u_2 = u_1$"], "answer": 0, "why": ["", "The stopping distance is what you are asked; it changes.", "The speeds are 30 km/h and 60 km/h."]}}],
+    "find": "s@2"}},
+  {"question_id": "c1b86196-5c84-4753-a332-90dc0165bff9", "record": {
+    "given": [
+     {"case": 1, "sym": "u", "value": "30 km/h", "from": "speed of 30 km/h"}, {"case": 1, "sym": "v", "value": "0 m/s", "from": "brought to rest", "hidden": true}, {"case": 1, "sym": "s", "value": "8 m", "from": "distance of 8 m"},
+     {"case": 2, "sym": "u", "value": "60 km/h", "from": "speed of 60 km/h"}, {"case": 2, "sym": "v", "value": "0 m/s", "from": "it can be brought to rest", "hidden": true},
+     {"case": 2, "sym": "a", "same_as": "a@1", "from": "with same brakes", "hidden": true, "key": true,
+      "ask": {"prompt": "“With same brakes” tells you that…", "choices": ["$a_2 = a_1$", "$s_2 = s_1$", "$u_2 = u_1$"], "answer": 0, "why": ["", "The stopping distance is what you are asked; it changes.", "The speeds are 30 km/h and 60 km/h."]}}],
+    "find": "s@2"}},
+  {"question_id": "5a5e0000-0000-4000-8000-000000000003", "record": {
+    "given": [
+     {"case": 1, "sym": "u", "value": "40 km/h", "from": "moving at 40 km/h"}, {"case": 1, "sym": "v", "value": "0 m/s", "from": "stops in 10 m", "hidden": true}, {"case": 1, "sym": "s", "value": "10 m", "from": "stops in 10 m"},
+     {"case": 2, "sym": "u", "value": "80 km/h", "from": "from 80 km/h"}, {"case": 2, "sym": "v", "value": "0 m/s", "from": "needs to stop", "hidden": true},
+     {"case": 2, "sym": "a", "same_as": "a@1", "from": "With the same brakes", "hidden": true, "key": true,
+      "ask": {"prompt": "“With the same brakes” tells you that…", "choices": ["$a_2 = a_1$", "$s_2 = s_1$", "$u_2 = u_1$"], "answer": 0, "why": ["", "The stopping distance is what you are asked; it changes.", "The speeds are 40 km/h and 80 km/h."]}}],
+    "find": "s@2"}},
+  {"question_id": "c348d9a3-9f87-4ffd-b167-79bbab682d69", "record": {
+    "given": [{"sym": "u", "value": "20 km/h", "from": "from 20 km/h"}, {"sym": "v", "value": "60 km/h", "from": "to 60 km/h"}, {"sym": "t", "value": "4 h", "from": "in 4 hour"}],
+    "find": "s"}},
+  {"question_id": "5bf7f4b7-23aa-44b8-a1d7-46fdcb1bd3c4", "record": {
+    "given": [{"sym": "u", "value": "0 m/s", "from": "at rest", "hidden": true}, {"sym": "v", "value": "144 km/h", "from": "speed of 144 km/h"}, {"sym": "t", "value": "20 s", "from": "in 20 s"}],
+    "find": "s"}},
+  {"question_id": "5a5e0000-0000-4000-8000-000000000004", "record": {
+    "pre": [{"id": "S", "tool": "combine", "params": {"a": "14 m", "b": "34 m", "op": "+"}, "label": "s_2", "say": "the distance covered in the first 4 s"}],
+    "given": [{"case": 1, "sym": "s", "value": "14 m", "from": "14 m in the first 2 s"}, {"case": 1, "sym": "t", "value": "2 s", "from": "first 2 s"},
+     {"case": 2, "sym": "s", "value": "$S", "from": "34 m in the next 2 s"}, {"case": 2, "sym": "t", "value": "4 s", "from": "next 2 s"},
+     {"case": 2, "sym": "u", "same_as": "u@1"}, {"case": 2, "sym": "a", "same_as": "a@1"}],
+    "find": ["u@1", "a@1"], "answer_of": "a", "case_labels": {"1": "first 2 s", "2": "first 4 s"}}},
+  {"question_id": "5a5e0000-0000-4000-8000-000000000005", "record": {
+    "pre": [{"id": "S", "tool": "combine", "params": {"a": "20 m", "b": "30 m", "op": "+"}, "label": "s_2", "say": "the distance covered in the first 4 s"}],
+    "given": [{"case": 1, "sym": "s", "value": "20 m", "from": "20 m in the first 2 s"}, {"case": 1, "sym": "t", "value": "2 s", "from": "first 2 s"},
+     {"case": 2, "sym": "s", "value": "$S", "from": "30 m in the next 2 s"}, {"case": 2, "sym": "t", "value": "4 s", "from": "next 2 s"},
+     {"case": 2, "sym": "u", "same_as": "u@1"}, {"case": 2, "sym": "a", "same_as": "a@1"}],
+    "find": ["u@1", "a@1"], "answer_of": "u", "case_labels": {"1": "first 2 s", "2": "first 4 s"}}}
+ ]
+}

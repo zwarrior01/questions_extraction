@@ -1,0 +1,2714 @@
+[
+ {
+  "example_key": "phy11-ch2-ex-brake-to-rest",
+  "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "section": "2.6",
+  "title": "Braking to rest",
+  "level": "NEET",
+  "problem_text": "A car moving at 72 km/h is brought to rest over a distance of 20 m by applying its brakes uniformly. Find its acceleration.",
+  "record": {
+   "problem": "A car moving at 72 km/h is brought to rest over a distance of 20 m by applying its brakes uniformly. Find its acceleration.",
+   "given": [
+    {
+     "sym": "u",
+     "value": "72 km/h",
+     "from": "moving at 72 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true,
+     "key": true
+    },
+    {
+     "sym": "s",
+     "value": "20 m",
+     "from": "over a distance of 20 m"
+    }
+   ],
+   "find": "a",
+   "situation": {
+    "prompt": "What kind of motion is this?",
+    "choices": [
+     "Uniform motion: the speed stays the same",
+     "Uniformly retarded motion: the speed falls at a steady rate",
+     "Free fall under gravity"
+    ],
+    "answer": 1,
+    "why": [
+     "The speed changes from 72 km/h to 0, so it is not steady.",
+     "",
+     "Nothing is falling; the brakes slow the car."
+    ]
+   },
+   "check": {
+    "prompt": "The answer has a minus sign. What does it tell you?",
+    "choices": [
+     "The car is slowing down: the acceleration points against the motion",
+     "A mistake: acceleration cannot be negative",
+     "The car is moving backwards"
+    ],
+    "answer": 0,
+    "why": [
+     "",
+     "Acceleration can be negative: the sign only gives its direction compared with the motion.",
+     "The car moves forward the whole time; only its speed falls."
+    ]
+   },
+   "answer_note": "The retardation is $10$ m/s² (the size of the negative acceleration).",
+   "pattern": {
+    "when": "a body is brought to rest over a known distance",
+    "do": "put $v = 0$ and use $v^2 = u^2 + 2as$ (it has no $t$); change km/h to m/s first"
+   },
+   "key_move": "given",
+   "expect": "-10 m/s^2"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "situation",
+     "tag": "Picture it",
+     "pri": 9,
+     "ask": {
+      "prompt": "What kind of motion is this?",
+      "choices": [
+       "Uniform motion: the speed stays the same",
+       "Uniformly retarded motion: the speed falls at a steady rate",
+       "Free fall under gravity"
+      ],
+      "answer": 1,
+      "why": [
+       "The speed changes from 72 km/h to 0, so it is not steady.",
+       "",
+       "Nothing is falling; the brakes slow the car."
+      ]
+     },
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v",
+       "value": "0 m/s",
+       "from": "brought to rest",
+       "constant": false,
+       "hidden": true,
+       "g": 1
+      },
+      {
+       "sym": "u",
+       "label": "u",
+       "value": "72 km/h",
+       "from": "moving at 72 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "s",
+       "label": "s",
+       "value": "20 m",
+       "from": "over a distance of 20 m",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 1,
+       "key": true,
+       "ask": {
+        "prompt": "“brought to rest” tells you that…",
+        "choices": [
+         "$v = 0$",
+         "$s = 0$",
+         "$u = 0$"
+        ],
+        "answer": 0,
+        "why": [
+         "",
+         "$s$ is 20 m here.",
+         "$u$ is 72 km/h here."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "a",
+      "what": "acceleration",
+      "unit": "m/s²"
+     },
+     "pri": 2,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "72 km/h",
+       "to": "m/s",
+       "value": "20 m/s",
+       "chain": {
+        "start": {
+         "value": 72,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 20,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 72 km/h to m/s.",
+      "choices": [
+       "259.2 m/s",
+       "20 m/s",
+       "72000 m/s"
+      ],
+      "answer": 1,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "",
+       "That changes km to m but forgets h → s."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "a = \\dfrac{v^2 - u^2}{2s}",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $v$, $u$, $s$ and the unknown $a$?",
+      "choices": [
+       "$v^2 = u^2 + 2as$",
+       "$v = u + 2as$",
+       "$v^2 = u + 2as$",
+       "$v^2 = u^2 + as$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $v$, $u$, $s$ (known) and $a$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in",
+     "lhs": "a",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{20}^2}{2 \\times \\htmlClass{sv sv-s}{20}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times \\text{m}} = \\dfrac{\\text{m}^{2}}{\\text{s}^{2}\\,\\text{m}} = \\text{m/s}^{2}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out",
+     "lhs": "a",
+     "result": "-10\\ \\text{m/s²}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$a = \\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{20}^2}{2 \\times \\htmlClass{sv sv-s}{20}} = \\;?$",
+      "choices": [
+       "-129.6 m/s²",
+       "-0.5 m/s²",
+       "-20 m/s²",
+       "-10 m/s²"
+      ],
+      "answer": 3,
+      "why": [
+       "Looks like you used 72 km/h as if it were 72 m/s: the unit was not changed first.",
+       "Looks like you used $v - u$ instead of $v^2 - u^2$.",
+       "Looks like you forgot the 2 in $2as$.",
+       ""
+      ]
+     },
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for a (acceleration): $a = \\dfrac{v^2 - u^2}{2s}$.",
+      "Make the units match: change initial velocity 72 km/h to m/s. 72 km/h = 20 m/s.",
+      "Substitute: $a = \\dfrac{0^2 - 20^2}{2 \\times 20} = -10\\ \\text{m/s²}$."
+     ],
+     "slips": [
+      {
+       "text": "-10 m/s²",
+       "right": true
+      },
+      {
+       "text": "-129.6 m/s²",
+       "why": "used 72 km/h as if it were 72 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "-20 m/s²",
+       "why": "forgot the 2 in $2as$",
+       "move": "relation"
+      },
+      {
+       "text": "-0.5 m/s²",
+       "why": "used $v - u$ instead of $v^2 - u^2$",
+       "move": "relation"
+      },
+      {
+       "text": "10 m/s²",
+       "why": "dropped the minus sign",
+       "move": "check"
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "check",
+     "tag": "Sense check",
+     "pri": 7,
+     "ask": {
+      "prompt": "The answer has a minus sign. What does it tell you?",
+      "choices": [
+       "The car is slowing down: the acceleration points against the motion",
+       "A mistake: acceleration cannot be negative",
+       "The car is moving backwards"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "Acceleration can be negative: the sign only gives its direction compared with the motion.",
+       "The car moves forward the whole time; only its speed falls."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$a = -10\\ \\text{m/s²}$",
+     "note": "The retardation is $10$ m/s² (the size of the negative acceleration).",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "sym": "u",
+     "value": "72 km/h",
+     "from": "moving at 72 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true,
+     "key": true
+    },
+    {
+     "sym": "s",
+     "value": "20 m",
+     "from": "over a distance of 20 m"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "situation",
+     "name": "Picture it"
+    },
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    },
+    {
+     "kind": "check",
+     "name": "Sense check"
+    }
+   ]
+  },
+  "method_key": "eq3",
+  "signature": "eq3:a",
+  "answer": "-10 m/s²",
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "routed": true
+  },
+  "pattern": {
+   "when": "a body is brought to rest over a known distance",
+   "do": "put $v = 0$ and use $v^2 = u^2 + 2as$ (it has no $t$); change km/h to m/s first"
+  },
+  "key_move": "given",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 315,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "phy11-ch2-ex-same-brakes",
+  "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "section": "2.6",
+  "title": "Same brakes, double speed",
+  "level": "JEE Main",
+  "problem_text": "A car moving at 30 km/h can be stopped in 8 m by applying its brakes. With the same braking, how far will it travel before stopping if it is moving at 60 km/h?",
+  "record": {
+   "problem": "A car moving at 30 km/h can be stopped in 8 m by applying its brakes. With the same braking, how far will it travel before stopping if it is moving at 60 km/h?",
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "30 km/h",
+     "from": "moving at 30 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "stopped",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "8 m",
+     "from": "in 8 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "60 km/h",
+     "from": "moving at 60 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "before stopping",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "With the same braking",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With the same braking” tells you that…",
+      "choices": [
+       "$a_2 = a_1$: the retardation is the same in both cases",
+       "$s_2 = s_1$: the stopping distance is the same",
+       "$u_2 = u_1$: the speeds are the same"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The distance is what changes: it is what you are asked to find.",
+       "The speeds are 30 km/h and 60 km/h."
+      ]
+     }
+    }
+   ],
+   "find": "s@2",
+   "plan": {
+    "prompt": "You want the stopping distance at 60 km/h. Which quantity is not given for that case, but can be found from the 30 km/h case?",
+    "choices": [
+     "The retardation $a$",
+     "The time taken to stop",
+     "The final speed"
+    ],
+    "answer": 0,
+    "why": [
+     "",
+     "Time is not needed: $v^2 = u^2 + 2as$ has no $t$.",
+     "The final speed is $0$ in both cases: the car stops."
+    ]
+   },
+   "answer_note": "At double the speed the car needs $32$ m, four times as far.",
+   "insight": "**Topper's way.** With the same $a$ and $v = 0$: $s = \\dfrac{u^2}{2|a|}$, so $s \\propto u^2$. Doubling the speed gives $2^2 = 4$ times the distance: $8 \\times 4 = 32$ m.",
+   "pattern": {
+    "when": "the same brakes (same force) act at a different speed",
+    "do": "find $a$ from the first case, then use it in the second; or use stopping distance ∝ $u^2$"
+   },
+   "key_move": "plan",
+   "expect": "32 m"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "plan",
+     "tag": "Plan",
+     "pri": 1,
+     "ask": {
+      "prompt": "You want the stopping distance at 60 km/h. Which quantity is not given for that case, but can be found from the 30 km/h case?",
+      "choices": [
+       "The retardation $a$",
+       "The time taken to stop",
+       "The final speed"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "Time is not needed: $v^2 = u^2 + 2as$ has no $t$.",
+       "The final speed is $0$ in both cases: the car stops."
+      ]
+     },
+     "map": [
+      {
+       "label": "a_1",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_1",
+         "from": null
+        },
+        {
+         "label": "u_1",
+         "from": null
+        },
+        {
+         "label": "s_1",
+         "from": null
+        }
+       ]
+      },
+      {
+       "label": "s_2",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_2",
+         "from": null
+        },
+        {
+         "label": "u_2",
+         "from": null
+        },
+        {
+         "label": "a_2",
+         "from": "stage 1"
+        }
+       ]
+      }
+     ],
+     "route": "found by the route-finder",
+     "asked": true
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 1",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_1",
+       "value": "0 m/s",
+       "from": "stopped",
+       "constant": false,
+       "hidden": true,
+       "g": 1
+      },
+      {
+       "sym": "u",
+       "label": "u_1",
+       "value": "30 km/h",
+       "from": "moving at 30 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "s",
+       "label": "s_1",
+       "value": "8 m",
+       "from": "in 8 m",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 1,
+       "key": false,
+       "ask": {
+        "prompt": "“stopped” tells you that…",
+        "choices": [
+         "$u_1 = 0$",
+         "$s_1 = 0$",
+         "$v_1 = 0$"
+        ],
+        "answer": 2,
+        "why": [
+         "$u_1$ is 30 km/h here.",
+         "$s_1$ is 8 m here.",
+         ""
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "a_1",
+      "what": "acceleration",
+      "unit": "m/s²"
+     },
+     "pri": 5,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 1",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "30 km/h",
+       "to": "m/s",
+       "value": "25/3 (≈ 8.333) m/s",
+       "chain": {
+        "start": {
+         "value": 30,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 8.333,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 30 km/h to m/s.",
+      "choices": [
+       "108 m/s",
+       "8.333 m/s",
+       "30000 m/s"
+      ],
+      "answer": 1,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "",
+       "That changes km to m but forgets h → s."
+      ]
+     },
+     "asked": false
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 1",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "a = \\dfrac{v^2 - u^2}{2s}",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $v$, $u$, $s$ and the unknown $a$?",
+      "choices": [
+       "$v^2 = u + 2as$",
+       "$v^2 = u^2 + 2as$",
+       "$v^2 = u^2 + as$",
+       "$v = u + 2as$"
+      ],
+      "answer": 1,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $v$, $u$, $s$ (known) and $a$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 1",
+     "lhs": "a_1",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{25}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-s}{8}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times \\text{m}} = \\dfrac{\\text{m}^{2}}{\\text{s}^{2}\\,\\text{m}} = \\text{m/s}^{2}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 1",
+     "lhs": "a_1",
+     "result": "-\\dfrac{625}{144}\\ \\text{m/s²} \\approx -4.34\\ \\text{m/s²}",
+     "keep_exact": "Keep $-\\dfrac{625}{144}$ as it is for the next stage: rounding now makes the final answer drift.",
+     "pri": null,
+     "ask": null,
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for a (acceleration): $a = \\dfrac{v^2 - u^2}{2s}$.",
+      "Make the units match: change initial velocity 30 km/h to m/s. 30 km/h = 25/3 (≈ 8.333) m/s.",
+      "Substitute: $a = \\dfrac{0^2 - \\left(\\dfrac{25}{3}\\right)^2}{2 \\times 8} = -\\dfrac{625}{144}\\ \\text{m/s²}$$ \\approx -4.34$."
+     ],
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 2",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_2",
+       "value": "0 m/s",
+       "from": "before stopping",
+       "constant": false,
+       "hidden": true,
+       "g": 4
+      },
+      {
+       "sym": "u",
+       "label": "u_2",
+       "value": "60 km/h",
+       "from": "moving at 60 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 3
+      },
+      {
+       "sym": "a",
+       "label": "a_2",
+       "value": "= $a_1$ (stage 1)",
+       "from": "With the same braking",
+       "constant": false,
+       "hidden": true,
+       "g": 5
+      }
+     ],
+     "asks": [
+      {
+       "g": 4,
+       "key": false,
+       "ask": {
+        "prompt": "“before stopping” tells you that…",
+        "choices": [
+         "$a_2 = 0$",
+         "$v_2 = 0$",
+         "$u_2 = 0$"
+        ],
+        "answer": 1,
+        "why": [
+         "$a_2$ is = $a_1$ (stage 1) here.",
+         "",
+         "$u_2$ is 60 km/h here."
+        ]
+       }
+      },
+      {
+       "g": 5,
+       "key": true,
+       "ask": {
+        "prompt": "“With the same braking” tells you that…",
+        "choices": [
+         "$a_2 = a_1$: the retardation is the same in both cases",
+         "$s_2 = s_1$: the stopping distance is the same",
+         "$u_2 = u_1$: the speeds are the same"
+        ],
+        "answer": 0,
+        "why": [
+         "",
+         "The distance is what changes: it is what you are asked to find.",
+         "The speeds are 30 km/h and 60 km/h."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "s_2",
+      "what": "displacement",
+      "unit": "m"
+     },
+     "pri": 2,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 2",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "60 km/h",
+       "to": "m/s",
+       "value": "50/3 (≈ 16.67) m/s",
+       "chain": {
+        "start": {
+         "value": 60,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 16.67,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 60 km/h to m/s.",
+      "choices": [
+       "216 m/s",
+       "16.67 m/s",
+       "60000 m/s"
+      ],
+      "answer": 1,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "",
+       "That changes km to m but forgets h → s."
+      ]
+     },
+     "asked": false
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 2",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "s = \\dfrac{v^2 - u^2}{2a}",
+     "pri": null,
+     "ask": null,
+     "same": true,
+     "asked": false
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 2",
+     "lhs": "s_2",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{50}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{625}{144}\\right)}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times (\\text{m/s}^{2})} = \\dfrac{\\text{m}^{2}\\,\\cancel{\\text{s}^{2}}}{\\cancel{\\text{s}^{2}}\\,\\text{m}} = \\text{m}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 2",
+     "lhs": "s_2",
+     "result": "32\\ \\text{m}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$s_2 = \\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{50}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{625}{144}\\right)}} = \\;?$",
+      "choices": [
+       "4 m",
+       "32 m",
+       "16 m",
+       "8 m"
+      ],
+      "answer": 1,
+      "why": [
+       "Looks like you assumed a faster car stops in a shorter distance.",
+       "",
+       "Looks like you assumed the stopping distance grows in proportion to the speed, not to its square.",
+       "Looks like you assumed the stopping distance does not change with speed."
+      ]
+     },
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for s (displacement): $s = \\dfrac{v^2 - u^2}{2a}$.",
+      "Make the units match: change initial velocity 60 km/h to m/s. 60 km/h = 50/3 (≈ 16.67) m/s.",
+      "Substitute: $s = \\dfrac{0^2 - \\left(\\dfrac{50}{3}\\right)^2}{2 \\times \\left(-\\dfrac{625}{144}\\right)} = 32\\ \\text{m}$."
+     ],
+     "slips": [
+      {
+       "text": "32 m",
+       "right": true
+      },
+      {
+       "text": "16 m",
+       "why": "assumed the stopping distance grows in proportion to the speed, not to its square",
+       "move": "relation"
+      },
+      {
+       "text": "4 m",
+       "why": "assumed a faster car stops in a shorter distance",
+       "move": "relation"
+      },
+      {
+       "text": "8 m",
+       "why": "assumed the stopping distance does not change with speed",
+       "move": "given"
+      },
+      {
+       "text": "414.7 m",
+       "why": "used 60 km/h as if it were 60 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "64 m",
+       "why": "forgot the 2 in $2as$",
+       "move": "relation"
+      },
+      {
+       "text": "1.92 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$",
+       "move": "relation"
+      },
+      {
+       "text": "2.469 m",
+       "why": "used 30 km/h as if it were 30 m/s: the unit was not changed first (stage 1)",
+       "move": "units",
+       "right": false,
+       "carried": true
+      },
+      {
+       "text": "266.7 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$ (stage 1)",
+       "move": "relation",
+       "right": false,
+       "carried": true
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$s_2 = 32\\ \\text{m}$",
+     "note": "At double the speed the car needs $32$ m, four times as far.",
+     "asked": false
+    },
+    {
+     "kind": "insight",
+     "tag": "Shortcut",
+     "text": "**Topper's way.** With the same $a$ and $v = 0$: $s = \\dfrac{u^2}{2|a|}$, so $s \\propto u^2$. Doubling the speed gives $2^2 = 4$ times the distance: $8 \\times 4 = 32$ m.",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "30 km/h",
+     "from": "moving at 30 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "stopped",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "8 m",
+     "from": "in 8 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "60 km/h",
+     "from": "moving at 60 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "before stopping",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "With the same braking",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With the same braking” tells you that…",
+      "choices": [
+       "$a_2 = a_1$: the retardation is the same in both cases",
+       "$s_2 = s_1$: the stopping distance is the same",
+       "$u_2 = u_1$: the speeds are the same"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The distance is what changes: it is what you are asked to find.",
+       "The speeds are 30 km/h and 60 km/h."
+      ]
+     }
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "plan",
+     "name": "Plan the stages"
+    },
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq3>eq3",
+  "signature": "eq3:a>eq3:s",
+  "answer": "32 m",
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "routed": true
+  },
+  "pattern": {
+   "when": "the same brakes (same force) act at a different speed",
+   "do": "find $a$ from the first case, then use it in the second; or use stopping distance ∝ $u^2$"
+  },
+  "key_move": "plan",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 363,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "phy11-ch2-ex-average-velocity",
+  "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "section": "2.6",
+  "title": "Speeding up: distance from u, v and t",
+  "level": "NEET",
+  "problem_text": "A car speeds up uniformly from 18 km/h to 54 km/h in 10 s. How far does it travel in this time?",
+  "record": {
+   "problem": "A car speeds up uniformly from 18 km/h to 54 km/h in 10 s. How far does it travel in this time?",
+   "given": [
+    {
+     "sym": "u",
+     "value": "18 km/h",
+     "from": "from 18 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "54 km/h",
+     "from": "to 54 km/h"
+    },
+    {
+     "sym": "t",
+     "value": "10 s",
+     "from": "in 10 s"
+    }
+   ],
+   "find": "s",
+   "check": {
+    "prompt": "Is 100 m sensible?",
+    "choices": [
+     "Yes: it lies between 5 m/s × 10 s = 50 m and 15 m/s × 10 s = 150 m",
+     "No: it should be more than 54 × 10 = 540 m",
+     "No: a car cannot cover 100 m in 10 s"
+    ],
+    "answer": 0,
+    "why": [
+     "",
+     "54 is in km/h; in m/s it is 15, so 540 m mixes units.",
+     "15 m/s is about 54 km/h; 100 m in 10 s is ordinary driving."
+    ]
+   },
+   "answer_note": "With uniform acceleration the average velocity is $\\tfrac{u + v}{2}$, so no acceleration is needed.",
+   "pattern": {
+    "when": "acceleration is uniform and you know $u$, $v$ and $t$",
+    "do": "distance = average velocity × time, $s = \\dfrac{u + v}{2}\\,t$ (no need to find $a$)"
+   },
+   "key_move": "relation",
+   "expect": "100 m"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "given",
+     "tag": "Given",
+     "rows": [
+      {
+       "sym": "u",
+       "label": "u",
+       "value": "18 km/h",
+       "from": "from 18 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "v",
+       "label": "v",
+       "value": "54 km/h",
+       "from": "to 54 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 1
+      },
+      {
+       "sym": "t",
+       "label": "t",
+       "value": "10 s",
+       "from": "in 10 s",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [],
+     "find": {
+      "label": "s",
+      "what": "displacement",
+      "unit": "m"
+     },
+     "pri": null,
+     "asked": false
+    },
+    {
+     "kind": "units",
+     "tag": "Units",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "18 km/h",
+       "to": "m/s",
+       "value": "5 m/s",
+       "chain": {
+        "start": {
+         "value": 18,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 5,
+         "unit": "m s^-1"
+        }
+       }
+      },
+      {
+       "sym": "v",
+       "label": "v",
+       "from": "54 km/h",
+       "to": "m/s",
+       "value": "15 m/s",
+       "chain": {
+        "start": {
+         "value": 54,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 15,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 18 km/h to m/s.",
+      "choices": [
+       "64.8 m/s",
+       "18000 m/s",
+       "5 m/s"
+      ],
+      "answer": 2,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "That changes km to m but forgets h → s.",
+       ""
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "s = \\dfrac{u + v}{2}\\, t",
+     "name": "average-velocity equation of motion",
+     "rearranged": null,
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $u$, $v$, $t$ and the unknown $s$?",
+      "choices": [
+       "$s = \\dfrac{u + v}{t}$",
+       "$s = \\dfrac{u + v}{2}\\, t$",
+       "$s = \\dfrac{v - u}{2}\\, t$",
+       "$s = (u + v)\\, t$"
+      ],
+      "answer": 1,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $u$, $v$, $t$ (known) and $s$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in",
+     "lhs": "s",
+     "tex": "\\dfrac{\\htmlClass{sv sv-u}{5} + \\htmlClass{sv sv-v}{15}}{2} \\times \\htmlClass{sv sv-t}{10}",
+     "units": "\\dfrac{(\\text{m/s}) + (\\text{m/s})}{2} \\times \\text{s} = \\dfrac{\\text{m}\\,\\cancel{\\text{s}}}{\\cancel{\\text{s}}} = \\text{m}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out",
+     "lhs": "s",
+     "result": "100\\ \\text{m}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$s = \\dfrac{\\htmlClass{sv sv-u}{5} + \\htmlClass{sv sv-v}{15}}{2} \\times \\htmlClass{sv sv-t}{10} = \\;?$",
+      "choices": [
+       "75 m",
+       "150 m",
+       "360 m",
+       "100 m"
+      ],
+      "answer": 3,
+      "why": [
+       "Looks like you used half the final velocity, as if it started from rest.",
+       "Looks like you multiplied the final velocity by the time.",
+       "Looks like you used 18 km/h as if it were 18 m/s: the unit was not changed first.",
+       ""
+      ]
+     },
+     "engine": [
+      "Use the average-velocity equation of motion: $s = \\dfrac{u + v}{2}\\, t$.",
+      "Make the units match: change initial velocity 18 km/h to m/s. 18 km/h = 5 m/s.",
+      "Make the units match: change final velocity 54 km/h to m/s. 54 km/h = 15 m/s.",
+      "Substitute: $s = \\dfrac{5 + 15}{2} \\times 10 = 100\\ \\text{m}$."
+     ],
+     "slips": [
+      {
+       "text": "100 m",
+       "right": true
+      },
+      {
+       "text": "360 m",
+       "why": "used 18 km/h as if it were 18 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "75 m",
+       "why": "used half the final velocity, as if it started from rest",
+       "move": "relation"
+      },
+      {
+       "text": "150 m",
+       "why": "multiplied the final velocity by the time",
+       "move": "relation"
+      },
+      {
+       "text": "50 m",
+       "why": "used $\\tfrac{v - u}{2}$ instead of $\\tfrac{u + v}{2}$",
+       "move": "relation"
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "check",
+     "tag": "Sense check",
+     "pri": 7,
+     "ask": {
+      "prompt": "Is 100 m sensible?",
+      "choices": [
+       "Yes: it lies between 5 m/s × 10 s = 50 m and 15 m/s × 10 s = 150 m",
+       "No: it should be more than 54 × 10 = 540 m",
+       "No: a car cannot cover 100 m in 10 s"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "54 is in km/h; in m/s it is 15, so 540 m mixes units.",
+       "15 m/s is about 54 km/h; 100 m in 10 s is ordinary driving."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$s = 100\\ \\text{m}$",
+     "note": "With uniform acceleration the average velocity is $\\tfrac{u + v}{2}$, so no acceleration is needed.",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "sym": "u",
+     "value": "18 km/h",
+     "from": "from 18 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "54 km/h",
+     "from": "to 54 km/h"
+    },
+    {
+     "sym": "t",
+     "value": "10 s",
+     "from": "in 10 s"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    },
+    {
+     "kind": "check",
+     "name": "Sense check"
+    }
+   ]
+  },
+  "method_key": "eq_avg",
+  "signature": "eq_avg:s",
+  "answer": "100 m",
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "routed": true
+  },
+  "pattern": {
+   "when": "acceleration is uniform and you know $u$, $v$ and $t$",
+   "do": "distance = average velocity × time, $s = \\dfrac{u + v}{2}\\,t$ (no need to find $a$)"
+  },
+  "key_move": "relation",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 82,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "phy11-ch2-ex-two-intervals",
+  "chapter_id": "f4639796-d4a8-49ff-b761-032cde9d4ee2",
+  "section": "2.6",
+  "title": "Two intervals, two unknowns",
+  "level": "JEE Main",
+  "problem_text": "A body moving with uniform acceleration covers 24 m in the first 4 s and 64 m in the next 4 s. Find its initial velocity and acceleration.",
+  "record": {
+   "problem": "A body moving with uniform acceleration covers 24 m in the first 4 s and 64 m in the next 4 s. Find its initial velocity and acceleration.",
+   "pre": [
+    {
+     "id": "S",
+     "tool": "combine",
+     "params": {
+      "a": "24 m",
+      "b": "64 m",
+      "op": "+"
+     },
+     "label": "s_2",
+     "say": "the distance covered in the first 8 s"
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "24 m",
+     "from": "24 m in the first 4 s"
+    },
+    {
+     "case": 1,
+     "sym": "t",
+     "value": "4 s",
+     "from": "first 4 s"
+    },
+    {
+     "case": 2,
+     "sym": "s",
+     "value": "$S",
+     "from": "64 m in the next 4 s"
+    },
+    {
+     "case": 2,
+     "sym": "t",
+     "value": "8 s",
+     "from": "next 4 s"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "same_as": "u@1"
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1"
+    }
+   ],
+   "find": [
+    "u@1",
+    "a@1"
+   ],
+   "answer_of": "a",
+   "case_labels": {
+    "1": "first 4 s (0 to 4 s)",
+    "2": "first 8 s (0 to 8 s)"
+   },
+   "plan": {
+    "prompt": "Two unknowns, $u$ and $a$, and no single equation has only one of them. What is the way in?",
+    "choices": [
+     "Write one equation for each interval measured from $t = 0$, then eliminate one unknown",
+     "Use $v = u + at$ for the second interval",
+     "Average the two distances"
+    ],
+    "answer": 0,
+    "why": [
+     "",
+     "No velocity is given, so $v = u + at$ adds a third unknown.",
+     "Averaging the distances gives no equation for $u$ or $a$."
+    ]
+   },
+   "answer_note": "$u = 1$ m/s and $a = 2.5$ m/s².",
+   "pattern": {
+    "when": "distances are given for two time intervals and both $u$ and $a$ are unknown",
+    "do": "measure both intervals from $t = 0$ (add the distances), write $s = ut + \\tfrac{1}{2}at^2$ twice, eliminate one unknown"
+   },
+   "key_move": "combine",
+   "expect": "2.5 m/s^2"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "plan",
+     "tag": "Plan",
+     "pri": 1,
+     "ask": {
+      "prompt": "Two unknowns, $u$ and $a$, and no single equation has only one of them. What is the way in?",
+      "choices": [
+       "Write one equation for each interval measured from $t = 0$, then eliminate one unknown",
+       "Use $v = u + at$ for the second interval",
+       "Average the two distances"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "No velocity is given, so $v = u + at$ adds a third unknown.",
+       "Averaging the distances gives no equation for $u$ or $a$."
+      ]
+     },
+     "map": [
+      {
+       "label": "u, a",
+       "latex": "s = ut + \\tfrac{1}{2}at^2\\ \\text{twice}",
+       "say": "two equations (2 intervals) share $u$ and $a$",
+       "needs": [
+        {
+         "label": "s_1",
+         "from": null
+        },
+        {
+         "label": "t_1",
+         "from": null
+        },
+        {
+         "label": "s_2",
+         "from": "combine"
+        },
+        {
+         "label": "t_2",
+         "from": null
+        }
+       ]
+      }
+     ],
+     "route": "found by the route-finder",
+     "asked": true
+    },
+    {
+     "kind": "combine",
+     "tag": "Combine",
+     "pri": 2,
+     "label": "s_2",
+     "text": "$s_2 = 24\\ \\text{m} + 64\\ \\text{m} = 88\\ \\text{m}$",
+     "say": "the distance covered in the first 8 s",
+     "ask": {
+      "prompt": "What is the distance covered in the first 8 s?",
+      "choices": [
+       "88 m",
+       "40 m",
+       "64 m"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "Subtracting gives the difference between the parts, not the total.",
+       "64 m is only one part; the distance covered in the first 8 s includes 24 m too."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "s = ut + \\tfrac{1}{2}at^2",
+     "name": "second equation of motion",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $s$, $t$ and the unknown $u$ and $a$?",
+      "choices": [
+       "$s = \\tfrac{1}{2}ut + at^2$",
+       "$s = ut + \\tfrac{1}{2}at$",
+       "$s = ut + \\tfrac{1}{2}at^2$",
+       "$s = ut + at^2$"
+      ],
+      "answer": 2,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "Each interval starts from the same moment with the same $u$ and $a$, so each gives one equation in them. Two equations fix two unknowns."
+     },
+     "asked": true
+    },
+    {
+     "kind": "equations",
+     "tag": "Two equations",
+     "eqs": [
+      {
+       "n": 1,
+       "case": "first 4 s (0 to 4 s)",
+       "sub": "24 = \\htmlClass{sv sv-u}{u} \\times \\htmlClass{sv sv-t}{4} + \\tfrac{1}{2} \\times \\htmlClass{sv sv-a}{a} \\times \\htmlClass{sv sv-t}{4}^2",
+       "line": "4u + 8a = 24"
+      },
+      {
+       "n": 2,
+       "case": "first 8 s (0 to 8 s)",
+       "sub": "88 = \\htmlClass{sv sv-u}{u} \\times \\htmlClass{sv sv-t}{8} + \\tfrac{1}{2} \\times \\htmlClass{sv sv-a}{a} \\times \\htmlClass{sv sv-t}{8}^2",
+       "line": "8u + 32a = 88"
+      }
+     ],
+     "pri": 1.5,
+     "ask": {
+      "prompt": "Equation (1), first 4 s (0 to 4 s): $4u + 8a = 24$. What is equation (2), first 8 s (0 to 8 s)?",
+      "choices": [
+       "$8u + 32a = 64$",
+       "$8u + 32a = 88$",
+       "$4u + 8a = 88$"
+      ],
+      "answer": 1,
+      "why": [
+       "That uses 64 m, only the second part, as if it were measured from the start.",
+       "",
+       "That uses the length of the second interval as $t$; $t$ in the formula is counted from the start."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "eliminate",
+     "tag": "Eliminate",
+     "steps": [
+      "Multiply (1) by $2$ so $u$ has the same coefficient: $8u + 16a = 48$.",
+      "Subtract it from (2): $u$ cancels, leaving $16a = 40$.",
+      "So $a = \\dfrac{40}{16} = 2.5$.",
+      "Put $a = 2.5$ back into (1): $u = 1$."
+     ],
+     "result": "u = 1\\ \\text{m/s},\\quad a = 2.5\\ \\text{m/s²}",
+     "pri": 4,
+     "ask": {
+      "prompt": "Solve the two equations. $a = \\;?$",
+      "choices": [
+       "1 m/s²",
+       "1.25 m/s²",
+       "2.5 m/s²"
+      ],
+      "answer": 2,
+      "why": [
+       "Looks like you gave the value of $u$, not $a$.",
+       "Looks like you forgot the $\\tfrac{1}{2}$ in $\\tfrac{1}{2}at^2$ in both equations.",
+       ""
+      ]
+     },
+     "engine": [
+      "Equation (1) from $s = ut + \\tfrac{1}{2}at^2$: $4u + 8a = 24$.",
+      "Equation (2) from $s = ut + \\tfrac{1}{2}at^2$: $8u + 32a = 88$.",
+      "Multiply (1) by $2$ so $u$ has the same coefficient: $8u + 16a = 48$.",
+      "Subtract it from (2): $u$ cancels, leaving $16a = 40$.",
+      "So $a = \\dfrac{40}{16} = 2.5$.",
+      "Put $a = 2.5$ back into (1): $u = 1$."
+     ],
+     "slips": [
+      {
+       "text": "2.5 m/s²",
+       "right": true
+      },
+      {
+       "text": "1 m/s²",
+       "why": "gave the value of $u$, not $a$",
+       "right": false
+      },
+      {
+       "text": "1 m/s²",
+       "why": "used 64 m (only the second part) as if it were measured from the start",
+       "right": false
+      },
+      {
+       "text": "1.25 m/s²",
+       "why": "forgot the $\\tfrac{1}{2}$ in $\\tfrac{1}{2}at^2$ in both equations",
+       "right": false
+      },
+      {
+       "text": "-1.5 m/s²",
+       "why": "used only 24 m instead of 24 m + 64 m",
+       "move": "combine",
+       "right": false,
+       "carried": true
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$a = 2.5\\ \\text{m/s²}$",
+     "note": "$u = 1$ m/s and $a = 2.5$ m/s².",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "24 m",
+     "from": "24 m in the first 4 s"
+    },
+    {
+     "case": 1,
+     "sym": "t",
+     "value": "4 s",
+     "from": "first 4 s"
+    },
+    {
+     "case": 2,
+     "sym": "s",
+     "value": "$S",
+     "from": "64 m in the next 4 s"
+    },
+    {
+     "case": 2,
+     "sym": "t",
+     "value": "8 s",
+     "from": "next 4 s"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "same_as": "u@1"
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "plan",
+     "name": "Plan the stages"
+    },
+    {
+     "kind": "combine",
+     "name": "Combine the parts"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "equations",
+     "name": "Set up two equations"
+    },
+    {
+     "kind": "eliminate",
+     "name": "Eliminate"
+    }
+   ]
+  },
+  "method_key": "combine>sim(eq2+eq2)",
+  "signature": "combine>sim(eq2+eq2):u,a",
+  "answer": "2.5 m/s²",
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "routed": true
+  },
+  "pattern": {
+   "when": "distances are given for two time intervals and both $u$ and $a$ are unknown",
+   "do": "measure both intervals from $t = 0$ (add the distances), write $s = ut + \\tfrac{1}{2}at^2$ twice, eliminate one unknown"
+  },
+  "key_move": "combine",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 211,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "bio11-ch1-ex-ar-reproduction",
+  "chapter_id": "79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "section": "1.1",
+  "title": "Assertion–Reason",
+  "level": "NEET",
+  "problem_text": "Assertion (A): Reproduction cannot be an all-inclusive defining property of living organisms.\nReason (R): Many organisms, such as mules, sterile worker bees and infertile human couples, do not reproduce.",
+  "record": {
+   "kind": "assertion_reason",
+   "problem": "Assertion (A): Reproduction cannot be an all-inclusive defining property of living organisms.\nReason (R): Many organisms, such as mules, sterile worker bees and infertile human couples, do not reproduce.",
+   "assertion": "Reproduction cannot be an all-inclusive defining property of living organisms.",
+   "reason": "Many organisms, such as mules, sterile worker bees and infertile human couples, do not reproduce.",
+   "options": [
+    "Both A and R are true, and R is the correct explanation of A",
+    "Both A and R are true, but R is not the correct explanation of A",
+    "A is true, but R is false",
+    "A is false, but R is true"
+   ],
+   "a_true": true,
+   "r_true": true,
+   "explains": true,
+   "why": {
+    "a": "True: the notes say reproduction cannot be an all-inclusive defining characteristic of living organisms.",
+    "r": "True: mules, sterile worker bees and infertile human couples are living but do not reproduce.",
+    "link": "Read it as “reproduction is not a defining property, because some living things do not reproduce”. That is exactly the reason: a defining property must hold for every living thing."
+   },
+   "note": "From your notes (1.1): defining properties are metabolism, cellular organisation and consciousness; growth and reproduction are not.",
+   "pattern": {
+    "when": "Assertion–Reason",
+    "do": "judge A alone, then R alone; only if both are true, read “A because R” as one sentence"
+   },
+   "key_move": "link"
+  },
+  "flow": {
+   "kind": "assertion_reason",
+   "moves": [
+    {
+     "kind": "gate_a",
+     "tag": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "tag": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "tag": "A because R?"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "gate_a",
+     "name": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "name": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "name": "A because R?"
+    }
+   ],
+   "theory": {
+    "answer": 0,
+    "options": [
+     "Both A and R are true, and R is the correct explanation of A",
+     "Both A and R are true, but R is not the correct explanation of A",
+     "A is true, but R is false",
+     "A is false, but R is true"
+    ],
+    "ar": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "item": {
+     "kind": "assertion_reason",
+     "assertion": "Reproduction cannot be an all-inclusive defining property of living organisms.",
+     "reason": "Many organisms, such as mules, sterile worker bees and infertile human couples, do not reproduce.",
+     "options": [
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is not the correct explanation of A",
+      "A is true, but R is false",
+      "A is false, but R is true"
+     ],
+     "a_true": true,
+     "r_true": true,
+     "explains": true,
+     "why": {
+      "a": "True: the notes say reproduction cannot be an all-inclusive defining characteristic of living organisms.",
+      "r": "True: mules, sterile worker bees and infertile human couples are living but do not reproduce.",
+      "link": "Read it as “reproduction is not a defining property, because some living things do not reproduce”. That is exactly the reason: a defining property must hold for every living thing."
+     },
+     "note": "From your notes (1.1): defining properties are metabolism, cellular organisation and consciousness; growth and reproduction are not.",
+     "pattern": {
+      "when": "Assertion–Reason",
+      "do": "judge A alone, then R alone; only if both are true, read “A because R” as one sentence"
+     },
+     "key_move": "link",
+     "id": "bio11-ch1-ex-ar-reproduction",
+     "title": "Assertion–Reason"
+    }
+   }
+  },
+  "method_key": "theory:assertion_reason",
+  "signature": "theory:assertion_reason@79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "answer": "Both A and R are true, and R is the correct explanation of A",
+  "checks": {
+   "ok": true,
+   "errors": []
+  },
+  "pattern": {
+   "when": "Assertion–Reason",
+   "do": "judge A alone, then R alone; only if both are true, read “A because R” as one sentence"
+  },
+  "key_move": "link",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 8,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "bio11-ch1-ex-how-many-categories",
+  "chapter_id": "79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "section": "1.2",
+  "title": "How many are…?",
+  "level": "NEET",
+  "problem_text": "How many of the following are taxonomic categories?\nGenus, Panthera, Order, Mammalia, Phylum, Family",
+  "record": {
+   "kind": "statements",
+   "problem": "How many of the following are taxonomic categories?\nGenus, Panthera, Order, Mammalia, Phylum, Family",
+   "options": [
+    "Two",
+    "Three",
+    "Four",
+    "Five"
+   ],
+   "cue": {
+    "prompt": "A taxonomic category is…",
+    "choices": [
+     "a rank in the hierarchy, such as genus or family",
+     "a named group of real organisms, such as Felidae",
+     "any Latin word in a scientific name"
+    ],
+    "answer": 0,
+    "why": [
+     "",
+     "That is a taxon. Felidae is a taxon at the rank (category) family.",
+     "No: Latin words name taxa; categories are the ranks themselves."
+    ]
+   },
+   "statements": [
+    {
+     "text": "Genus",
+     "verdict": true,
+     "why": "A rank: the category above species."
+    },
+    {
+     "text": "Panthera",
+     "verdict": false,
+     "why": "A taxon, not a rank.",
+     "fix": "**Panthera** is a taxon at the category **genus**."
+    },
+    {
+     "text": "Order",
+     "verdict": true,
+     "why": "A rank: the category above family."
+    },
+    {
+     "text": "Mammalia",
+     "verdict": false,
+     "why": "A taxon, not a rank.",
+     "fix": "**Mammalia** is a taxon at the category **class**."
+    },
+    {
+     "text": "Phylum",
+     "verdict": true,
+     "why": "A rank: the category above class."
+    },
+    {
+     "text": "Family",
+     "verdict": true,
+     "why": "A rank: the category above genus."
+    }
+   ],
+   "note": "From your notes (1.2): categories are ranks (species, genus, family, order, class, phylum, kingdom); taxa are the real groups at those ranks.",
+   "pattern": {
+    "when": "“How many of the following …?”",
+    "do": "mark each item yes or no on its own, then count only the yeses"
+   },
+   "key_move": "statements"
+  },
+  "flow": {
+   "kind": "statements",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "A taxonomic category is…",
+      "choices": [
+       "a rank in the hierarchy, such as genus or family",
+       "a named group of real organisms, such as Felidae",
+       "any Latin word in a scientific name"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "That is a taxon. Felidae is a taxon at the rank (category) family.",
+       "No: Latin words name taxa; categories are the ranks themselves."
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each statement",
+     "pri": 1
+    },
+    {
+     "kind": "count",
+     "tag": "Count"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "count",
+     "name": "Count"
+    }
+   ],
+   "theory": {
+    "answer": 2,
+    "options": [
+     "Two",
+     "Three",
+     "Four",
+     "Five"
+    ],
+    "counts": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "item": {
+     "kind": "statements",
+     "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+     ],
+     "cue": {
+      "prompt": "A taxonomic category is…",
+      "choices": [
+       "a rank in the hierarchy, such as genus or family",
+       "a named group of real organisms, such as Felidae",
+       "any Latin word in a scientific name"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "That is a taxon. Felidae is a taxon at the rank (category) family.",
+       "No: Latin words name taxa; categories are the ranks themselves."
+      ]
+     },
+     "statements": [
+      {
+       "text": "Genus",
+       "verdict": true,
+       "why": "A rank: the category above species."
+      },
+      {
+       "text": "Panthera",
+       "verdict": false,
+       "why": "A taxon, not a rank.",
+       "fix": "**Panthera** is a taxon at the category **genus**."
+      },
+      {
+       "text": "Order",
+       "verdict": true,
+       "why": "A rank: the category above family."
+      },
+      {
+       "text": "Mammalia",
+       "verdict": false,
+       "why": "A taxon, not a rank.",
+       "fix": "**Mammalia** is a taxon at the category **class**."
+      },
+      {
+       "text": "Phylum",
+       "verdict": true,
+       "why": "A rank: the category above class."
+      },
+      {
+       "text": "Family",
+       "verdict": true,
+       "why": "A rank: the category above genus."
+      }
+     ],
+     "note": "From your notes (1.2): categories are ranks (species, genus, family, order, class, phylum, kingdom); taxa are the real groups at those ranks.",
+     "pattern": {
+      "when": "“How many of the following …?”",
+      "do": "mark each item yes or no on its own, then count only the yeses"
+     },
+     "key_move": "statements",
+     "id": "bio11-ch1-ex-how-many-categories",
+     "title": "How many are…?"
+    }
+   }
+  },
+  "method_key": "theory:how_many",
+  "signature": "theory:how_many@79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "answer": "Four",
+  "checks": {
+   "ok": true,
+   "errors": []
+  },
+  "pattern": {
+   "when": "“How many of the following …?”",
+   "do": "mark each item yes or no on its own, then count only the yeses"
+  },
+  "key_move": "statements",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 3,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "bio11-ch1-ex-which-statements",
+  "chapter_id": "79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "section": "1.3",
+  "title": "Which statements are correct?",
+  "level": "NEET",
+  "problem_text": "Read the following statements:\n(i) Keys are based on contrasting characters, generally in a pair called a couplet.\n(ii) Herbarium sheets carry no information about the plant.\n(iii) Flora contains the actual account of habitat and distribution of plants of a given area.\n(iv) Monographs contain information on many taxa from different areas.\nWhich of the statements are correct?",
+  "record": {
+   "kind": "eliminate",
+   "problem": "Read the following statements:\n(i) Keys are based on contrasting characters, generally in a pair called a couplet.\n(ii) Herbarium sheets carry no information about the plant.\n(iii) Flora contains the actual account of habitat and distribution of plants of a given area.\n(iv) Monographs contain information on many taxa from different areas.\nWhich of the statements are correct?",
+   "options": [
+    "(i) and (ii)",
+    "(i) and (iii)",
+    "(ii) and (iv)",
+    "(iii) and (iv)"
+   ],
+   "members": [
+    {
+     "name": "(i)",
+     "text": "Keys are based on contrasting characters, generally in a pair called a couplet.",
+     "verdict": true,
+     "why": "True: each couplet gives two contrasting choices, and you accept one and reject the other."
+    },
+    {
+     "name": "(ii)",
+     "text": "Herbarium sheets carry no information about the plant.",
+     "verdict": false,
+     "why": "False.",
+     "fix": "Herbarium sheets carry a **label** with the date and place of collection, English, local and botanical names, family and the collector's name."
+    },
+    {
+     "name": "(iii)",
+     "text": "Flora contains the actual account of habitat and distribution of plants of a given area.",
+     "verdict": true,
+     "why": "True: that is what a flora is."
+    },
+    {
+     "name": "(iv)",
+     "text": "Monographs contain information on many taxa from different areas.",
+     "verdict": false,
+     "why": "False.",
+     "fix": "A monograph contains information on **any one taxon**."
+    }
+   ],
+   "note": "From your notes (1.3): taxonomic aids: herbarium, botanical gardens, museum, zoos, keys, flora, manuals, monographs, catalogues.",
+   "pattern": {
+    "when": "the options are groups of statements",
+    "do": "judge each statement once; a false one strikes every option that has it, a true one strikes every option without it"
+   },
+   "key_move": "members"
+  },
+  "flow": {
+   "kind": "eliminate",
+   "moves": [
+    {
+     "kind": "members",
+     "tag": "Judge each statement",
+     "pri": 1
+    },
+    {
+     "kind": "options",
+     "tag": "Strike options"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "members",
+     "name": "Judge each item"
+    },
+    {
+     "kind": "options",
+     "name": "Strike options"
+    }
+   ],
+   "theory": {
+    "answer": 1,
+    "options": [
+     "(i) and (ii)",
+     "(i) and (iii)",
+     "(ii) and (iv)",
+     "(iii) and (iv)"
+    ],
+    "item": {
+     "kind": "eliminate",
+     "options": [
+      [
+       "(i)",
+       "(ii)"
+      ],
+      [
+       "(i)",
+       "(iii)"
+      ],
+      [
+       "(ii)",
+       "(iv)"
+      ],
+      [
+       "(iii)",
+       "(iv)"
+      ]
+     ],
+     "members": [
+      {
+       "name": "(i)",
+       "text": "Keys are based on contrasting characters, generally in a pair called a couplet.",
+       "verdict": true,
+       "why": "True: each couplet gives two contrasting choices, and you accept one and reject the other."
+      },
+      {
+       "name": "(ii)",
+       "text": "Herbarium sheets carry no information about the plant.",
+       "verdict": false,
+       "why": "False.",
+       "fix": "Herbarium sheets carry a **label** with the date and place of collection, English, local and botanical names, family and the collector's name."
+      },
+      {
+       "name": "(iii)",
+       "text": "Flora contains the actual account of habitat and distribution of plants of a given area.",
+       "verdict": true,
+       "why": "True: that is what a flora is."
+      },
+      {
+       "name": "(iv)",
+       "text": "Monographs contain information on many taxa from different areas.",
+       "verdict": false,
+       "why": "False.",
+       "fix": "A monograph contains information on **any one taxon**."
+      }
+     ],
+     "note": "From your notes (1.3): taxonomic aids: herbarium, botanical gardens, museum, zoos, keys, flora, manuals, monographs, catalogues.",
+     "pattern": {
+      "when": "the options are groups of statements",
+      "do": "judge each statement once; a false one strikes every option that has it, a true one strikes every option without it"
+     },
+     "key_move": "members",
+     "id": "bio11-ch1-ex-which-statements",
+     "title": "Which statements are correct?",
+     "option_text": [
+      "(i) and (ii)",
+      "(i) and (iii)",
+      "(ii) and (iv)",
+      "(iii) and (iv)"
+     ],
+     "variant": "statements",
+     "strike_missing": true
+    }
+   }
+  },
+  "method_key": "theory:which_statements",
+  "signature": "theory:which_statements@79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "answer": "(i) and (iii)",
+  "checks": {
+   "ok": true,
+   "errors": []
+  },
+  "pattern": {
+   "when": "the options are groups of statements",
+   "do": "judge each statement once; a false one strikes every option that has it, a true one strikes every option without it"
+  },
+  "key_move": "members",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 6,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "bio11-ch1-ex-match-families",
+  "chapter_id": "79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "section": "1.2",
+  "title": "Match the columns",
+  "level": "NEET",
+  "problem_text": "Match Column I with Column II.\nColumn I: a. Lion b. Mango c. Housefly d. Wheat\nColumn II: (i) Muscidae (ii) Poaceae (iii) Felidae (iv) Anacardiaceae",
+  "record": {
+   "kind": "eliminate",
+   "problem": "Match Column I with Column II.\nColumn I: a. Lion  b. Mango  c. Housefly  d. Wheat\nColumn II: (i) Muscidae  (ii) Poaceae  (iii) Felidae  (iv) Anacardiaceae",
+   "options": [
+    "a(iii), b(ii), c(i), d(iv)",
+    "a(iii), b(iv), c(i), d(ii)",
+    "a(i), b(iv), c(iii), d(ii)",
+    "a(iv), b(iii), c(i), d(ii)"
+   ],
+   "columns": {
+    "left": {
+     "a": "Lion",
+     "b": "Mango",
+     "c": "Housefly",
+     "d": "Wheat"
+    },
+    "right": {
+     "i": "Muscidae",
+     "ii": "Poaceae",
+     "iii": "Felidae",
+     "iv": "Anacardiaceae"
+    }
+   },
+   "key": {
+    "a": "iii",
+    "b": "iv",
+    "c": "i",
+    "d": "ii"
+   },
+   "notes": {
+    "a": "Lion (Panthera leo) is a cat: Felidae.",
+    "b": "Mango (Mangifera indica) is in Anacardiaceae.",
+    "c": "Housefly (Musca domestica) is in Muscidae.",
+    "d": "Wheat (Triticum aestivum) is a grass: Poaceae."
+   },
+   "note": "From your notes (1.2, Table 1.1): organisms with their taxonomic categories.",
+   "pattern": {
+    "when": "Match the columns",
+    "do": "start with the pair you are surest of; each answer strikes options, stop when one is left"
+   },
+   "key_move": "members"
+  },
+  "flow": {
+   "kind": "eliminate",
+   "moves": [
+    {
+     "kind": "members",
+     "tag": "Judge each pair",
+     "pri": 1
+    },
+    {
+     "kind": "options",
+     "tag": "Strike options"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "members",
+     "name": "Judge each item"
+    },
+    {
+     "kind": "options",
+     "name": "Strike options"
+    }
+   ],
+   "theory": {
+    "answer": 1,
+    "options": [
+     "a(iii), b(ii), c(i), d(iv)",
+     "a(iii), b(iv), c(i), d(ii)",
+     "a(i), b(iv), c(iii), d(ii)",
+     "a(iv), b(iii), c(i), d(ii)"
+    ],
+    "item": {
+     "kind": "eliminate",
+     "options": [
+      [
+       "a(iii)",
+       "b(ii)",
+       "c(i)",
+       "d(iv)"
+      ],
+      [
+       "a(iii)",
+       "b(iv)",
+       "c(i)",
+       "d(ii)"
+      ],
+      [
+       "a(i)",
+       "b(iv)",
+       "c(iii)",
+       "d(ii)"
+      ],
+      [
+       "a(iv)",
+       "b(iii)",
+       "c(i)",
+       "d(ii)"
+      ]
+     ],
+     "columns": {
+      "left": {
+       "a": "Lion",
+       "b": "Mango",
+       "c": "Housefly",
+       "d": "Wheat"
+      },
+      "right": {
+       "i": "Muscidae",
+       "ii": "Poaceae",
+       "iii": "Felidae",
+       "iv": "Anacardiaceae"
+      }
+     },
+     "key": {
+      "a": "iii",
+      "b": "iv",
+      "c": "i",
+      "d": "ii"
+     },
+     "notes": {
+      "a": "Lion (Panthera leo) is a cat: Felidae.",
+      "b": "Mango (Mangifera indica) is in Anacardiaceae.",
+      "c": "Housefly (Musca domestica) is in Muscidae.",
+      "d": "Wheat (Triticum aestivum) is a grass: Poaceae."
+     },
+     "note": "From your notes (1.2, Table 1.1): organisms with their taxonomic categories.",
+     "pattern": {
+      "when": "Match the columns",
+      "do": "start with the pair you are surest of; each answer strikes options, stop when one is left"
+     },
+     "key_move": "members",
+     "id": "bio11-ch1-ex-match-families",
+     "title": "Match the columns",
+     "members": [
+      {
+       "name": "a(i)",
+       "text": "Lion → Muscidae",
+       "verdict": false,
+       "why": "Lion goes with (iii) Felidae, not Muscidae. Lion (Panthera leo) is a cat: Felidae."
+      },
+      {
+       "name": "a(iii)",
+       "text": "Lion → Felidae",
+       "verdict": true,
+       "why": "Lion goes with Felidae. Lion (Panthera leo) is a cat: Felidae."
+      },
+      {
+       "name": "a(iv)",
+       "text": "Lion → Anacardiaceae",
+       "verdict": false,
+       "why": "Lion goes with (iii) Felidae, not Anacardiaceae. Lion (Panthera leo) is a cat: Felidae."
+      },
+      {
+       "name": "b(ii)",
+       "text": "Mango → Poaceae",
+       "verdict": false,
+       "why": "Mango goes with (iv) Anacardiaceae, not Poaceae. Mango (Mangifera indica) is in Anacardiaceae."
+      },
+      {
+       "name": "b(iii)",
+       "text": "Mango → Felidae",
+       "verdict": false,
+       "why": "Mango goes with (iv) Anacardiaceae, not Felidae. Mango (Mangifera indica) is in Anacardiaceae."
+      },
+      {
+       "name": "b(iv)",
+       "text": "Mango → Anacardiaceae",
+       "verdict": true,
+       "why": "Mango goes with Anacardiaceae. Mango (Mangifera indica) is in Anacardiaceae."
+      },
+      {
+       "name": "c(i)",
+       "text": "Housefly → Muscidae",
+       "verdict": true,
+       "why": "Housefly goes with Muscidae. Housefly (Musca domestica) is in Muscidae."
+      },
+      {
+       "name": "c(iii)",
+       "text": "Housefly → Felidae",
+       "verdict": false,
+       "why": "Housefly goes with (i) Muscidae, not Felidae. Housefly (Musca domestica) is in Muscidae."
+      },
+      {
+       "name": "d(ii)",
+       "text": "Wheat → Poaceae",
+       "verdict": true,
+       "why": "Wheat goes with Poaceae. Wheat (Triticum aestivum) is a grass: Poaceae."
+      },
+      {
+       "name": "d(iv)",
+       "text": "Wheat → Anacardiaceae",
+       "verdict": false,
+       "why": "Wheat goes with (ii) Poaceae, not Anacardiaceae. Wheat (Triticum aestivum) is a grass: Poaceae."
+      }
+     ],
+     "option_text": [
+      "a(iii), b(ii), c(i), d(iv)",
+      "a(iii), b(iv), c(i), d(ii)",
+      "a(i), b(iv), c(iii), d(ii)",
+      "a(iv), b(iii), c(i), d(ii)"
+     ],
+     "variant": "match",
+     "strike_missing": true
+    }
+   }
+  },
+  "method_key": "theory:match",
+  "signature": "theory:match@79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "answer": "a(iii), b(iv), c(i), d(ii)",
+  "checks": {
+   "ok": true,
+   "errors": []
+  },
+  "pattern": {
+   "when": "Match the columns",
+   "do": "start with the pair you are surest of; each answer strikes options, stop when one is left"
+  },
+  "key_move": "members",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 8,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "example_key": "bio11-ch1-ex-pick-incorrect",
+  "chapter_id": "79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "section": "1.2",
+  "title": "Pick the incorrect statement",
+  "level": "NEET",
+  "problem_text": "Which of the following statements is incorrect?",
+  "record": {
+   "kind": "pick_one",
+   "problem": "Which of the following statements is incorrect?",
+   "options": [
+    "Taxon is a unit of classification at any level, such as 'mammals' or 'dogs'",
+    "Species is the lowest category of the taxonomic hierarchy",
+    "As we go up from species to kingdom, the number of common characters increases",
+    "An order is an assemblage of families showing a few similar characters"
+   ],
+   "judged": [
+    {
+     "verdict": true,
+     "why": "Each unit of classification is a taxon: plants, animals, mammals and dogs are all taxa."
+    },
+    {
+     "verdict": true,
+     "why": "Species is the lowest category; kingdom is the highest."
+    },
+    {
+     "verdict": false,
+     "why": "It goes the other way.",
+     "fix": "As we go up from species to kingdom, the number of common characters **decreases**."
+    },
+    {
+     "verdict": true,
+     "why": "Families with a few similar characters form an order."
+    }
+   ],
+   "note": "From your notes (1.2): the higher the category, the fewer the common characters and the harder it is to relate taxa at that level.",
+   "pattern": {
+    "when": "“Which statement is (in)correct?”",
+    "do": "first circle what is asked (correct or NOT correct), judge every option on its own, then pick"
+   },
+   "key_move": "cue"
+  },
+  "flow": {
+   "kind": "pick_one",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each option",
+     "pri": 1
+    },
+    {
+     "kind": "pick",
+     "tag": "Pick"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "pick",
+     "name": "Pick"
+    }
+   ],
+   "theory": {
+    "answer": 2,
+    "options": [
+     "Taxon is a unit of classification at any level, such as 'mammals' or 'dogs'",
+     "Species is the lowest category of the taxonomic hierarchy",
+     "As we go up from species to kingdom, the number of common characters increases",
+     "An order is an assemblage of families showing a few similar characters"
+    ],
+    "item": {
+     "kind": "pick_one",
+     "options": [
+      "Taxon is a unit of classification at any level, such as 'mammals' or 'dogs'",
+      "Species is the lowest category of the taxonomic hierarchy",
+      "As we go up from species to kingdom, the number of common characters increases",
+      "An order is an assemblage of families showing a few similar characters"
+     ],
+     "judged": [
+      {
+       "verdict": true,
+       "why": "Each unit of classification is a taxon: plants, animals, mammals and dogs are all taxa."
+      },
+      {
+       "verdict": true,
+       "why": "Species is the lowest category; kingdom is the highest."
+      },
+      {
+       "verdict": false,
+       "why": "It goes the other way.",
+       "fix": "As we go up from species to kingdom, the number of common characters **decreases**."
+      },
+      {
+       "verdict": true,
+       "why": "Families with a few similar characters form an order."
+      }
+     ],
+     "note": "From your notes (1.2): the higher the category, the fewer the common characters and the harder it is to relate taxa at that level.",
+     "pattern": {
+      "when": "“Which statement is (in)correct?”",
+      "do": "first circle what is asked (correct or NOT correct), judge every option on its own, then pick"
+     },
+     "key_move": "cue",
+     "id": "bio11-ch1-ex-pick-incorrect",
+     "title": "Pick the incorrect statement",
+     "want": false,
+     "cue": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  "method_key": "theory:pick_one",
+  "signature": "theory:pick_one@79ac8229-f70a-4ff7-bc37-c6587bea0cb0",
+  "answer": "As we go up from species to kingdom, the number of common characters increases",
+  "checks": {
+   "ok": true,
+   "errors": []
+  },
+  "pattern": {
+   "when": "“Which statement is (in)correct?”",
+   "do": "first circle what is asked (correct or NOT correct), judge every option on its own, then pick"
+  },
+  "key_move": "cue",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 2,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ }
+]

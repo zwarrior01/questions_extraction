@@ -1,0 +1,7480 @@
+[
+ {
+  "question_id": "5a5e0000-0000-4000-8000-000000000001",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked",
+  "record": {
+   "given": [
+    {
+     "sym": "u",
+     "value": "54 km/h",
+     "from": "moving at 54 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "sym": "s",
+     "value": "15 m",
+     "from": "in 15 m"
+    }
+   ],
+   "find": "a",
+   "answer_as": "magnitude"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "given",
+     "tag": "Given",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v",
+       "value": "0 m/s",
+       "from": "brought to rest",
+       "constant": false,
+       "hidden": true,
+       "g": 1
+      },
+      {
+       "sym": "u",
+       "label": "u",
+       "value": "54 km/h",
+       "from": "moving at 54 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "s",
+       "label": "s",
+       "value": "15 m",
+       "from": "in 15 m",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 1,
+       "key": false,
+       "ask": {
+        "prompt": "“brought to rest” tells you that…",
+        "choices": [
+         "$u = 0$",
+         "$v = 0$",
+         "$s = 0$"
+        ],
+        "answer": 1,
+        "why": [
+         "$u$ is 54 km/h here.",
+         "",
+         "$s$ is 15 m here."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "a",
+      "what": "acceleration",
+      "unit": "m/s²"
+     },
+     "pri": 5,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "54 km/h",
+       "to": "m/s",
+       "value": "15 m/s",
+       "chain": {
+        "start": {
+         "value": 54,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 15,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 54 km/h to m/s.",
+      "choices": [
+       "54000 m/s",
+       "194.4 m/s",
+       "15 m/s"
+      ],
+      "answer": 2,
+      "why": [
+       "That changes km to m but forgets h → s.",
+       "That uses the conversion factor upside down.",
+       ""
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "a = \\dfrac{v^2 - u^2}{2s}",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $v$, $u$, $s$ and the unknown $a$?",
+      "choices": [
+       "$v^2 = u^2 + as$",
+       "$v = u + 2as$",
+       "$v^2 = u + 2as$",
+       "$v^2 = u^2 + 2as$"
+      ],
+      "answer": 3,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       ""
+      ],
+      "reason": "It contains exactly $v$, $u$, $s$ (known) and $a$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in",
+     "lhs": "a",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{15}^2}{2 \\times \\htmlClass{sv sv-s}{15}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times \\text{m}} = \\dfrac{\\text{m}^{2}}{\\text{s}^{2}\\,\\text{m}} = \\text{m/s}^{2}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out",
+     "lhs": "a",
+     "result": "-7.5\\ \\text{m/s²}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$a = \\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{15}^2}{2 \\times \\htmlClass{sv sv-s}{15}} = \\;?$",
+      "choices": [
+       "15 m/s²",
+       "7.5 m/s²",
+       "97.2 m/s²",
+       "0.5 m/s²"
+      ],
+      "answer": 1,
+      "why": [
+       "Looks like you forgot the 2 in $2as$.",
+       "",
+       "Looks like you used 54 km/h as if it were 54 m/s: the unit was not changed first.",
+       "Looks like you used $v - u$ instead of $v^2 - u^2$."
+      ]
+     },
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for a (acceleration): $a = \\dfrac{v^2 - u^2}{2s}$.",
+      "Make the units match: change initial velocity 54 km/h to m/s. 54 km/h = 15 m/s.",
+      "Substitute: $a = \\dfrac{0^2 - 15^2}{2 \\times 15} = -7.5\\ \\text{m/s²}$."
+     ],
+     "slips": [
+      {
+       "text": "7.5 m/s²",
+       "right": true
+      },
+      {
+       "text": "97.2 m/s²",
+       "why": "used 54 km/h as if it were 54 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "15 m/s²",
+       "why": "forgot the 2 in $2as$",
+       "move": "relation"
+      },
+      {
+       "text": "0.5 m/s²",
+       "why": "used $v - u$ instead of $v^2 - u^2$",
+       "move": "relation"
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$a = -7.5\\ \\text{m/s²}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "sym": "u",
+     "value": "54 km/h",
+     "from": "moving at 54 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "sym": "s",
+     "value": "15 m",
+     "from": "in 15 m"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq3",
+  "signature": "eq3:a",
+  "shortest_signature": "eq3:a",
+  "view": {
+   "problem_text": "A bus moving at 54 km/h is brought to rest in 15 m by applying its brakes uniformly. Its retardation is",
+   "options_text": [
+    "7.5 m/s²",
+    "97.2 m/s²",
+    "15 m/s²",
+    "0.5 m/s²"
+   ],
+   "correct_index": 0,
+   "correct_text": "7.5 m/s²"
+  },
+  "answer": {
+   "text": "-7.5 m/s²",
+   "value": -7.5,
+   "unit": "m/s^2"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     0
+    ],
+    "engine_index": 0
+   },
+   "letter_note": null,
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "7.5 m/s²",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "97.2 m/s²",
+    "right": false,
+    "why": "used 54 km/h as if it were 54 m/s: the unit was not changed first",
+    "move": "units"
+   },
+   {
+    "option": 2,
+    "text": "15 m/s²",
+    "right": false,
+    "why": "forgot the 2 in $2as$",
+    "move": "relation"
+   },
+   {
+    "option": 3,
+    "text": "0.5 m/s²",
+    "right": false,
+    "why": "used $v - u$ instead of $v^2 - u^2$",
+    "move": "relation"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 118,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "5a5e0000-0000-4000-8000-000000000002",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked",
+  "record": {
+   "given": [
+    {
+     "sym": "u",
+     "value": "36 km/h",
+     "from": "moving at 36 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "sym": "s",
+     "value": "10 m",
+     "from": "in 10 m"
+    }
+   ],
+   "find": "a",
+   "answer_as": "magnitude"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "given",
+     "tag": "Given",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v",
+       "value": "0 m/s",
+       "from": "brought to rest",
+       "constant": false,
+       "hidden": true,
+       "g": 1
+      },
+      {
+       "sym": "u",
+       "label": "u",
+       "value": "36 km/h",
+       "from": "moving at 36 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "s",
+       "label": "s",
+       "value": "10 m",
+       "from": "in 10 m",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 1,
+       "key": false,
+       "ask": {
+        "prompt": "“brought to rest” tells you that…",
+        "choices": [
+         "$u = 0$",
+         "$v = 0$",
+         "$s = 0$"
+        ],
+        "answer": 1,
+        "why": [
+         "$u$ is 36 km/h here.",
+         "",
+         "$s$ is 10 m here."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "a",
+      "what": "acceleration",
+      "unit": "m/s²"
+     },
+     "pri": 5,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "36 km/h",
+       "to": "m/s",
+       "value": "10 m/s",
+       "chain": {
+        "start": {
+         "value": 36,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 10,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 36 km/h to m/s.",
+      "choices": [
+       "129.6 m/s",
+       "36000 m/s",
+       "10 m/s"
+      ],
+      "answer": 2,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "That changes km to m but forgets h → s.",
+       ""
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "a = \\dfrac{v^2 - u^2}{2s}",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $v$, $u$, $s$ and the unknown $a$?",
+      "choices": [
+       "$v^2 = u + 2as$",
+       "$v^2 = u^2 + as$",
+       "$v = u + 2as$",
+       "$v^2 = u^2 + 2as$"
+      ],
+      "answer": 3,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       ""
+      ],
+      "reason": "It contains exactly $v$, $u$, $s$ (known) and $a$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in",
+     "lhs": "a",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{10}^2}{2 \\times \\htmlClass{sv sv-s}{10}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times \\text{m}} = \\dfrac{\\text{m}^{2}}{\\text{s}^{2}\\,\\text{m}} = \\text{m/s}^{2}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out",
+     "lhs": "a",
+     "result": "-5\\ \\text{m/s²}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$a = \\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{10}^2}{2 \\times \\htmlClass{sv sv-s}{10}} = \\;?$",
+      "choices": [
+       "64.8 m/s²",
+       "0.5 m/s²",
+       "5 m/s²",
+       "10 m/s²"
+      ],
+      "answer": 2,
+      "why": [
+       "Looks like you used 36 km/h as if it were 36 m/s: the unit was not changed first.",
+       "Looks like you used $v - u$ instead of $v^2 - u^2$.",
+       "",
+       "Looks like you forgot the 2 in $2as$."
+      ]
+     },
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for a (acceleration): $a = \\dfrac{v^2 - u^2}{2s}$.",
+      "Make the units match: change initial velocity 36 km/h to m/s. 36 km/h = 10 m/s.",
+      "Substitute: $a = \\dfrac{0^2 - 10^2}{2 \\times 10} = -5\\ \\text{m/s²}$."
+     ],
+     "slips": [
+      {
+       "text": "5 m/s²",
+       "right": true
+      },
+      {
+       "text": "64.8 m/s²",
+       "why": "used 36 km/h as if it were 36 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "10 m/s²",
+       "why": "forgot the 2 in $2as$",
+       "move": "relation"
+      },
+      {
+       "text": "0.5 m/s²",
+       "why": "used $v - u$ instead of $v^2 - u^2$",
+       "move": "relation"
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$a = -5\\ \\text{m/s²}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "sym": "u",
+     "value": "36 km/h",
+     "from": "moving at 36 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "sym": "s",
+     "value": "10 m",
+     "from": "in 10 m"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq3",
+  "signature": "eq3:a",
+  "shortest_signature": "eq3:a",
+  "view": {
+   "problem_text": "A scooter moving at 36 km/h is brought to rest in 10 m by applying its brakes uniformly. Its retardation is",
+   "options_text": [
+    "64.8 m/s²",
+    "5 m/s²",
+    "10 m/s²",
+    "0.5 m/s²"
+   ],
+   "correct_index": 1,
+   "correct_text": "5 m/s²"
+  },
+  "answer": {
+   "text": "-5 m/s²",
+   "value": -5,
+   "unit": "m/s^2"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     1
+    ],
+    "engine_index": 1
+   },
+   "letter_note": null,
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "64.8 m/s²",
+    "right": false,
+    "why": "used 36 km/h as if it were 36 m/s: the unit was not changed first",
+    "move": "units"
+   },
+   {
+    "option": 1,
+    "text": "5 m/s²",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "10 m/s²",
+    "right": false,
+    "why": "forgot the 2 in $2as$",
+    "move": "relation"
+   },
+   {
+    "option": 3,
+    "text": "0.5 m/s²",
+    "right": false,
+    "why": "used $v - u$ instead of $v^2 - u^2$",
+    "move": "relation"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 97,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "49e827fd-a224-47a3-a5bb-66453e0371aa",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked_key_warning",
+  "record": {
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "30 km/h",
+     "from": "speed of 30 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "8 m",
+     "from": "distance of 8 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "60 km/h",
+     "from": "speed of 60 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "it can be brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "with same brakes",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With same brakes” tells you that…",
+      "choices": [
+       "$a_2 = a_1$",
+       "$s_2 = s_1$",
+       "$u_2 = u_1$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The stopping distance is what you are asked; it changes.",
+       "The speeds are 30 km/h and 60 km/h."
+      ]
+     }
+    }
+   ],
+   "find": "s@2"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "plan",
+     "tag": "Plan",
+     "pri": 1,
+     "map": [
+      {
+       "label": "a_1",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_1",
+         "from": null
+        },
+        {
+         "label": "u_1",
+         "from": null
+        },
+        {
+         "label": "s_1",
+         "from": null
+        }
+       ]
+      },
+      {
+       "label": "s_2",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_2",
+         "from": null
+        },
+        {
+         "label": "u_2",
+         "from": null
+        },
+        {
+         "label": "a_2",
+         "from": "stage 1"
+        }
+       ]
+      }
+     ],
+     "route": "found by the route-finder",
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 1",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_1",
+       "value": "0 m/s",
+       "from": "brought to rest",
+       "constant": false,
+       "hidden": true,
+       "g": 1
+      },
+      {
+       "sym": "u",
+       "label": "u_1",
+       "value": "30 km/h",
+       "from": "speed of 30 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "s",
+       "label": "s_1",
+       "value": "8 m",
+       "from": "distance of 8 m",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 1,
+       "key": false,
+       "ask": {
+        "prompt": "“brought to rest” tells you that…",
+        "choices": [
+         "$s_1 = 0$",
+         "$v_1 = 0$",
+         "$u_1 = 0$"
+        ],
+        "answer": 1,
+        "why": [
+         "$s_1$ is 8 m here.",
+         "",
+         "$u_1$ is 30 km/h here."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "a_1",
+      "what": "acceleration",
+      "unit": "m/s²"
+     },
+     "pri": 5,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 1",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "30 km/h",
+       "to": "m/s",
+       "value": "25/3 (≈ 8.333) m/s",
+       "chain": {
+        "start": {
+         "value": 30,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 8.333,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 30 km/h to m/s.",
+      "choices": [
+       "108 m/s",
+       "30000 m/s",
+       "8.333 m/s"
+      ],
+      "answer": 2,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "That changes km to m but forgets h → s.",
+       ""
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 1",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "a = \\dfrac{v^2 - u^2}{2s}",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $v$, $u$, $s$ and the unknown $a$?",
+      "choices": [
+       "$v^2 = u^2 + 2as$",
+       "$v = u + 2as$",
+       "$v^2 = u^2 + as$",
+       "$v^2 = u + 2as$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $v$, $u$, $s$ (known) and $a$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 1",
+     "lhs": "a_1",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{25}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-s}{8}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times \\text{m}} = \\dfrac{\\text{m}^{2}}{\\text{s}^{2}\\,\\text{m}} = \\text{m/s}^{2}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 1",
+     "lhs": "a_1",
+     "result": "-\\dfrac{625}{144}\\ \\text{m/s²} \\approx -4.34\\ \\text{m/s²}",
+     "keep_exact": "Keep $-\\dfrac{625}{144}$ as it is for the next stage: rounding now makes the final answer drift.",
+     "pri": null,
+     "ask": null,
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for a (acceleration): $a = \\dfrac{v^2 - u^2}{2s}$.",
+      "Make the units match: change initial velocity 30 km/h to m/s. 30 km/h = 25/3 (≈ 8.333) m/s.",
+      "Substitute: $a = \\dfrac{0^2 - \\left(\\dfrac{25}{3}\\right)^2}{2 \\times 8} = -\\dfrac{625}{144}\\ \\text{m/s²}$$ \\approx -4.34$."
+     ],
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 2",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_2",
+       "value": "0 m/s",
+       "from": "it can be brought to rest",
+       "constant": false,
+       "hidden": true,
+       "g": 4
+      },
+      {
+       "sym": "u",
+       "label": "u_2",
+       "value": "60 km/h",
+       "from": "speed of 60 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 3
+      },
+      {
+       "sym": "a",
+       "label": "a_2",
+       "value": "= $a_1$ (stage 1)",
+       "from": "with same brakes",
+       "constant": false,
+       "hidden": true,
+       "g": 5
+      }
+     ],
+     "asks": [
+      {
+       "g": 4,
+       "key": false,
+       "ask": {
+        "prompt": "“it can be brought to rest” tells you that…",
+        "choices": [
+         "$a_2 = 0$",
+         "$u_2 = 0$",
+         "$v_2 = 0$"
+        ],
+        "answer": 2,
+        "why": [
+         "$a_2$ is = $a_1$ (stage 1) here.",
+         "$u_2$ is 60 km/h here.",
+         ""
+        ]
+       }
+      },
+      {
+       "g": 5,
+       "key": true,
+       "ask": {
+        "prompt": "“With same brakes” tells you that…",
+        "choices": [
+         "$a_2 = a_1$",
+         "$s_2 = s_1$",
+         "$u_2 = u_1$"
+        ],
+        "answer": 0,
+        "why": [
+         "",
+         "The stopping distance is what you are asked; it changes.",
+         "The speeds are 30 km/h and 60 km/h."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "s_2",
+      "what": "displacement",
+      "unit": "m"
+     },
+     "pri": 2,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 2",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "60 km/h",
+       "to": "m/s",
+       "value": "50/3 (≈ 16.67) m/s",
+       "chain": {
+        "start": {
+         "value": 60,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 16.67,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 60 km/h to m/s.",
+      "choices": [
+       "216 m/s",
+       "16.67 m/s",
+       "60000 m/s"
+      ],
+      "answer": 1,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "",
+       "That changes km to m but forgets h → s."
+      ]
+     },
+     "asked": false
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 2",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "s = \\dfrac{v^2 - u^2}{2a}",
+     "pri": null,
+     "ask": null,
+     "same": true,
+     "asked": false
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 2",
+     "lhs": "s_2",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{50}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{625}{144}\\right)}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times (\\text{m/s}^{2})} = \\dfrac{\\text{m}^{2}\\,\\cancel{\\text{s}^{2}}}{\\cancel{\\text{s}^{2}}\\,\\text{m}} = \\text{m}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 2",
+     "lhs": "s_2",
+     "result": "32\\ \\text{m}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$s_2 = \\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{50}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{625}{144}\\right)}} = \\;?$",
+      "choices": [
+       "4 m",
+       "8 m",
+       "32 m",
+       "16 m"
+      ],
+      "answer": 2,
+      "why": [
+       "Looks like you assumed a faster car stops in a shorter distance.",
+       "Looks like you assumed the stopping distance does not change with speed.",
+       "",
+       "Looks like you assumed the stopping distance grows in proportion to the speed, not to its square."
+      ]
+     },
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for s (displacement): $s = \\dfrac{v^2 - u^2}{2a}$.",
+      "Make the units match: change initial velocity 60 km/h to m/s. 60 km/h = 50/3 (≈ 16.67) m/s.",
+      "Substitute: $s = \\dfrac{0^2 - \\left(\\dfrac{50}{3}\\right)^2}{2 \\times \\left(-\\dfrac{625}{144}\\right)} = 32\\ \\text{m}$."
+     ],
+     "slips": [
+      {
+       "text": "32 m",
+       "right": true
+      },
+      {
+       "text": "16 m",
+       "why": "assumed the stopping distance grows in proportion to the speed, not to its square",
+       "move": "relation"
+      },
+      {
+       "text": "4 m",
+       "why": "assumed a faster car stops in a shorter distance",
+       "move": "relation"
+      },
+      {
+       "text": "8 m",
+       "why": "assumed the stopping distance does not change with speed",
+       "move": "given"
+      },
+      {
+       "text": "414.7 m",
+       "why": "used 60 km/h as if it were 60 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "64 m",
+       "why": "forgot the 2 in $2as$",
+       "move": "relation"
+      },
+      {
+       "text": "1.92 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$",
+       "move": "relation"
+      },
+      {
+       "text": "2.469 m",
+       "why": "used 30 km/h as if it were 30 m/s: the unit was not changed first (stage 1)",
+       "move": "units",
+       "right": false,
+       "carried": true
+      },
+      {
+       "text": "266.7 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$ (stage 1)",
+       "move": "relation",
+       "right": false,
+       "carried": true
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$s_2 = 32\\ \\text{m}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "30 km/h",
+     "from": "speed of 30 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "8 m",
+     "from": "distance of 8 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "60 km/h",
+     "from": "speed of 60 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "it can be brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "with same brakes",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With same brakes” tells you that…",
+      "choices": [
+       "$a_2 = a_1$",
+       "$s_2 = s_1$",
+       "$u_2 = u_1$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The stopping distance is what you are asked; it changes.",
+       "The speeds are 30 km/h and 60 km/h."
+      ]
+     }
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "plan",
+     "name": "Plan the stages"
+    },
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq3>eq3",
+  "signature": "eq3:a>eq3:s",
+  "shortest_signature": "eq3:a>eq3:s",
+  "view": {
+   "problem_text": "A car travelling at a speed of 30 km/h is brought to rest in a distance of 8 m by applying brakes. If the same car is moving at a speed of 60 km/h then it can be brought to rest with same brakes in",
+   "options_text": [
+    "64 m",
+    "16 m",
+    "4 m",
+    "32 m"
+   ],
+   "correct_index": 3,
+   "correct_text": "32 m"
+  },
+  "answer": {
+   "text": "32 m",
+   "value": 32,
+   "unit": "m"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     3
+    ],
+    "engine_index": 3,
+    "letter_ok": false,
+    "letter_note": "letter column says B (16 m) but the engine and the stored answer text say D"
+   },
+   "letter_note": "letter column says B (16 m) but the engine and the stored answer text say D",
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "64 m",
+    "right": false,
+    "why": "forgot the 2 in $2as$",
+    "move": "relation"
+   },
+   {
+    "option": 1,
+    "text": "16 m",
+    "right": false,
+    "why": "assumed the stopping distance grows in proportion to the speed, not to its square",
+    "move": "relation"
+   },
+   {
+    "option": 2,
+    "text": "4 m",
+    "right": false,
+    "why": "assumed a faster car stops in a shorter distance",
+    "move": "relation"
+   },
+   {
+    "option": 3,
+    "text": "32 m",
+    "right": true,
+    "why": null,
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 286,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "c1b86196-5c84-4753-a332-90dc0165bff9",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked_key_warning",
+  "record": {
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "30 km/h",
+     "from": "speed of 30 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "8 m",
+     "from": "distance of 8 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "60 km/h",
+     "from": "speed of 60 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "it can be brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "with same brakes",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With same brakes” tells you that…",
+      "choices": [
+       "$a_2 = a_1$",
+       "$s_2 = s_1$",
+       "$u_2 = u_1$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The stopping distance is what you are asked; it changes.",
+       "The speeds are 30 km/h and 60 km/h."
+      ]
+     }
+    }
+   ],
+   "find": "s@2"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "plan",
+     "tag": "Plan",
+     "pri": 1,
+     "map": [
+      {
+       "label": "a_1",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_1",
+         "from": null
+        },
+        {
+         "label": "u_1",
+         "from": null
+        },
+        {
+         "label": "s_1",
+         "from": null
+        }
+       ]
+      },
+      {
+       "label": "s_2",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_2",
+         "from": null
+        },
+        {
+         "label": "u_2",
+         "from": null
+        },
+        {
+         "label": "a_2",
+         "from": "stage 1"
+        }
+       ]
+      }
+     ],
+     "route": "found by the route-finder",
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 1",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_1",
+       "value": "0 m/s",
+       "from": "brought to rest",
+       "constant": false,
+       "hidden": true,
+       "g": 1
+      },
+      {
+       "sym": "u",
+       "label": "u_1",
+       "value": "30 km/h",
+       "from": "speed of 30 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "s",
+       "label": "s_1",
+       "value": "8 m",
+       "from": "distance of 8 m",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 1,
+       "key": false,
+       "ask": {
+        "prompt": "“brought to rest” tells you that…",
+        "choices": [
+         "$v_1 = 0$",
+         "$u_1 = 0$",
+         "$s_1 = 0$"
+        ],
+        "answer": 0,
+        "why": [
+         "",
+         "$u_1$ is 30 km/h here.",
+         "$s_1$ is 8 m here."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "a_1",
+      "what": "acceleration",
+      "unit": "m/s²"
+     },
+     "pri": 5,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 1",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "30 km/h",
+       "to": "m/s",
+       "value": "25/3 (≈ 8.333) m/s",
+       "chain": {
+        "start": {
+         "value": 30,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 8.333,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 30 km/h to m/s.",
+      "choices": [
+       "8.333 m/s",
+       "30000 m/s",
+       "108 m/s"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "That changes km to m but forgets h → s.",
+       "That uses the conversion factor upside down."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 1",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "a = \\dfrac{v^2 - u^2}{2s}",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $v$, $u$, $s$ and the unknown $a$?",
+      "choices": [
+       "$v^2 = u^2 + 2as$",
+       "$v = u + 2as$",
+       "$v^2 = u + 2as$",
+       "$v^2 = u^2 + as$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $v$, $u$, $s$ (known) and $a$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 1",
+     "lhs": "a_1",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{25}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-s}{8}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times \\text{m}} = \\dfrac{\\text{m}^{2}}{\\text{s}^{2}\\,\\text{m}} = \\text{m/s}^{2}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 1",
+     "lhs": "a_1",
+     "result": "-\\dfrac{625}{144}\\ \\text{m/s²} \\approx -4.34\\ \\text{m/s²}",
+     "keep_exact": "Keep $-\\dfrac{625}{144}$ as it is for the next stage: rounding now makes the final answer drift.",
+     "pri": null,
+     "ask": null,
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for a (acceleration): $a = \\dfrac{v^2 - u^2}{2s}$.",
+      "Make the units match: change initial velocity 30 km/h to m/s. 30 km/h = 25/3 (≈ 8.333) m/s.",
+      "Substitute: $a = \\dfrac{0^2 - \\left(\\dfrac{25}{3}\\right)^2}{2 \\times 8} = -\\dfrac{625}{144}\\ \\text{m/s²}$$ \\approx -4.34$."
+     ],
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 2",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_2",
+       "value": "0 m/s",
+       "from": "it can be brought to rest",
+       "constant": false,
+       "hidden": true,
+       "g": 4
+      },
+      {
+       "sym": "u",
+       "label": "u_2",
+       "value": "60 km/h",
+       "from": "speed of 60 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 3
+      },
+      {
+       "sym": "a",
+       "label": "a_2",
+       "value": "= $a_1$ (stage 1)",
+       "from": "with same brakes",
+       "constant": false,
+       "hidden": true,
+       "g": 5
+      }
+     ],
+     "asks": [
+      {
+       "g": 4,
+       "key": false,
+       "ask": {
+        "prompt": "“it can be brought to rest” tells you that…",
+        "choices": [
+         "$u_2 = 0$",
+         "$v_2 = 0$",
+         "$a_2 = 0$"
+        ],
+        "answer": 1,
+        "why": [
+         "$u_2$ is 60 km/h here.",
+         "",
+         "$a_2$ is = $a_1$ (stage 1) here."
+        ]
+       }
+      },
+      {
+       "g": 5,
+       "key": true,
+       "ask": {
+        "prompt": "“With same brakes” tells you that…",
+        "choices": [
+         "$a_2 = a_1$",
+         "$s_2 = s_1$",
+         "$u_2 = u_1$"
+        ],
+        "answer": 0,
+        "why": [
+         "",
+         "The stopping distance is what you are asked; it changes.",
+         "The speeds are 30 km/h and 60 km/h."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "s_2",
+      "what": "displacement",
+      "unit": "m"
+     },
+     "pri": 2,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 2",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "60 km/h",
+       "to": "m/s",
+       "value": "50/3 (≈ 16.67) m/s",
+       "chain": {
+        "start": {
+         "value": 60,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 16.67,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 60 km/h to m/s.",
+      "choices": [
+       "16.67 m/s",
+       "216 m/s",
+       "60000 m/s"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "That uses the conversion factor upside down.",
+       "That changes km to m but forgets h → s."
+      ]
+     },
+     "asked": false
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 2",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "s = \\dfrac{v^2 - u^2}{2a}",
+     "pri": null,
+     "ask": null,
+     "same": true,
+     "asked": false
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 2",
+     "lhs": "s_2",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{50}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{625}{144}\\right)}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times (\\text{m/s}^{2})} = \\dfrac{\\text{m}^{2}\\,\\cancel{\\text{s}^{2}}}{\\cancel{\\text{s}^{2}}\\,\\text{m}} = \\text{m}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 2",
+     "lhs": "s_2",
+     "result": "32\\ \\text{m}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$s_2 = \\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{50}{3}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{625}{144}\\right)}} = \\;?$",
+      "choices": [
+       "16 m",
+       "32 m",
+       "8 m",
+       "4 m"
+      ],
+      "answer": 1,
+      "why": [
+       "Looks like you assumed the stopping distance grows in proportion to the speed, not to its square.",
+       "",
+       "Looks like you assumed the stopping distance does not change with speed.",
+       "Looks like you assumed a faster car stops in a shorter distance."
+      ]
+     },
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for s (displacement): $s = \\dfrac{v^2 - u^2}{2a}$.",
+      "Make the units match: change initial velocity 60 km/h to m/s. 60 km/h = 50/3 (≈ 16.67) m/s.",
+      "Substitute: $s = \\dfrac{0^2 - \\left(\\dfrac{50}{3}\\right)^2}{2 \\times \\left(-\\dfrac{625}{144}\\right)} = 32\\ \\text{m}$."
+     ],
+     "slips": [
+      {
+       "text": "32 m",
+       "right": true
+      },
+      {
+       "text": "16 m",
+       "why": "assumed the stopping distance grows in proportion to the speed, not to its square",
+       "move": "relation"
+      },
+      {
+       "text": "4 m",
+       "why": "assumed a faster car stops in a shorter distance",
+       "move": "relation"
+      },
+      {
+       "text": "8 m",
+       "why": "assumed the stopping distance does not change with speed",
+       "move": "given"
+      },
+      {
+       "text": "414.7 m",
+       "why": "used 60 km/h as if it were 60 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "64 m",
+       "why": "forgot the 2 in $2as$",
+       "move": "relation"
+      },
+      {
+       "text": "1.92 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$",
+       "move": "relation"
+      },
+      {
+       "text": "2.469 m",
+       "why": "used 30 km/h as if it were 30 m/s: the unit was not changed first (stage 1)",
+       "move": "units",
+       "right": false,
+       "carried": true
+      },
+      {
+       "text": "266.7 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$ (stage 1)",
+       "move": "relation",
+       "right": false,
+       "carried": true
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$s_2 = 32\\ \\text{m}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "30 km/h",
+     "from": "speed of 30 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "8 m",
+     "from": "distance of 8 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "60 km/h",
+     "from": "speed of 60 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "it can be brought to rest",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "with same brakes",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With same brakes” tells you that…",
+      "choices": [
+       "$a_2 = a_1$",
+       "$s_2 = s_1$",
+       "$u_2 = u_1$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The stopping distance is what you are asked; it changes.",
+       "The speeds are 30 km/h and 60 km/h."
+      ]
+     }
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "plan",
+     "name": "Plan the stages"
+    },
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq3>eq3",
+  "signature": "eq3:a>eq3:s",
+  "shortest_signature": "eq3:a>eq3:s",
+  "view": {
+   "problem_text": "A car travelling at a speed of 30 km/h is brought to rest in a distance of 8 m by applying brakes. If the same car is moving at a speed of 60 km/h then it can be brought to rest with same brakes in",
+   "options_text": [
+    "64 m",
+    "16 m",
+    "4 m",
+    "32 m"
+   ],
+   "correct_index": 3,
+   "correct_text": "\\\\(32 \\\\text{ m}\\\\)"
+  },
+  "answer": {
+   "text": "32 m",
+   "value": 32,
+   "unit": "m"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     3
+    ],
+    "engine_index": 3,
+    "letter_ok": false,
+    "letter_note": "letter column says B (\\\\(16 \\\\text{ m}\\\\)) but the engine and the stored answer text say D"
+   },
+   "letter_note": "letter column says B (\\\\(16 \\\\text{ m}\\\\)) but the engine and the stored answer text say D",
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "64 m",
+    "right": false,
+    "why": "forgot the 2 in $2as$",
+    "move": "relation"
+   },
+   {
+    "option": 1,
+    "text": "16 m",
+    "right": false,
+    "why": "assumed the stopping distance grows in proportion to the speed, not to its square",
+    "move": "relation"
+   },
+   {
+    "option": 2,
+    "text": "4 m",
+    "right": false,
+    "why": "assumed a faster car stops in a shorter distance",
+    "move": "relation"
+   },
+   {
+    "option": 3,
+    "text": "32 m",
+    "right": true,
+    "why": null,
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 347,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "5a5e0000-0000-4000-8000-000000000003",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked",
+  "record": {
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "40 km/h",
+     "from": "moving at 40 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "stops in 10 m",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "10 m",
+     "from": "stops in 10 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "80 km/h",
+     "from": "from 80 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "needs to stop",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "With the same brakes",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With the same brakes” tells you that…",
+      "choices": [
+       "$a_2 = a_1$",
+       "$s_2 = s_1$",
+       "$u_2 = u_1$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The stopping distance is what you are asked; it changes.",
+       "The speeds are 40 km/h and 80 km/h."
+      ]
+     }
+    }
+   ],
+   "find": "s@2"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "plan",
+     "tag": "Plan",
+     "pri": 1,
+     "map": [
+      {
+       "label": "a_1",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_1",
+         "from": null
+        },
+        {
+         "label": "u_1",
+         "from": null
+        },
+        {
+         "label": "s_1",
+         "from": null
+        }
+       ]
+      },
+      {
+       "label": "s_2",
+       "latex": "v^2 = u^2 + 2as",
+       "say": "",
+       "needs": [
+        {
+         "label": "v_2",
+         "from": null
+        },
+        {
+         "label": "u_2",
+         "from": null
+        },
+        {
+         "label": "a_2",
+         "from": "stage 1"
+        }
+       ]
+      }
+     ],
+     "route": "found by the route-finder",
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 1",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_1",
+       "value": "0 m/s",
+       "from": "stops in 10 m",
+       "constant": false,
+       "hidden": true,
+       "g": 1
+      },
+      {
+       "sym": "u",
+       "label": "u_1",
+       "value": "40 km/h",
+       "from": "moving at 40 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "s",
+       "label": "s_1",
+       "value": "10 m",
+       "from": "stops in 10 m",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 1,
+       "key": false,
+       "ask": {
+        "prompt": "“stops in 10 m” tells you that…",
+        "choices": [
+         "$s_1 = 0$",
+         "$v_1 = 0$",
+         "$u_1 = 0$"
+        ],
+        "answer": 1,
+        "why": [
+         "$s_1$ is 10 m here.",
+         "",
+         "$u_1$ is 40 km/h here."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "a_1",
+      "what": "acceleration",
+      "unit": "m/s²"
+     },
+     "pri": 5,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 1",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "40 km/h",
+       "to": "m/s",
+       "value": "100/9 (≈ 11.11) m/s",
+       "chain": {
+        "start": {
+         "value": 40,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 11.11,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 40 km/h to m/s.",
+      "choices": [
+       "11.11 m/s",
+       "40000 m/s",
+       "144 m/s"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "That changes km to m but forgets h → s.",
+       "That uses the conversion factor upside down."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 1",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "a = \\dfrac{v^2 - u^2}{2s}",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $v$, $u$, $s$ and the unknown $a$?",
+      "choices": [
+       "$v^2 = u^2 + 2as$",
+       "$v^2 = u + 2as$",
+       "$v = u + 2as$",
+       "$v^2 = u^2 + as$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $v$, $u$, $s$ (known) and $a$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 1",
+     "lhs": "a_1",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{100}{9}\\right)}^2}{2 \\times \\htmlClass{sv sv-s}{10}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times \\text{m}} = \\dfrac{\\text{m}^{2}}{\\text{s}^{2}\\,\\text{m}} = \\text{m/s}^{2}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 1",
+     "lhs": "a_1",
+     "result": "-\\dfrac{500}{81}\\ \\text{m/s²} \\approx -6.173\\ \\text{m/s²}",
+     "keep_exact": "Keep $-\\dfrac{500}{81}$ as it is for the next stage: rounding now makes the final answer drift.",
+     "pri": null,
+     "ask": null,
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for a (acceleration): $a = \\dfrac{v^2 - u^2}{2s}$.",
+      "Make the units match: change initial velocity 40 km/h to m/s. 40 km/h = 100/9 (≈ 11.11) m/s.",
+      "Substitute: $a = \\dfrac{0^2 - \\left(\\dfrac{100}{9}\\right)^2}{2 \\times 10} = -\\dfrac{500}{81}\\ \\text{m/s²}$$ \\approx -6.173$."
+     ],
+     "asked": false
+    },
+    {
+     "kind": "given",
+     "tag": "Given · stage 2",
+     "rows": [
+      {
+       "sym": "v",
+       "label": "v_2",
+       "value": "0 m/s",
+       "from": "needs to stop",
+       "constant": false,
+       "hidden": true,
+       "g": 4
+      },
+      {
+       "sym": "u",
+       "label": "u_2",
+       "value": "80 km/h",
+       "from": "from 80 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 3
+      },
+      {
+       "sym": "a",
+       "label": "a_2",
+       "value": "= $a_1$ (stage 1)",
+       "from": "With the same brakes",
+       "constant": false,
+       "hidden": true,
+       "g": 5
+      }
+     ],
+     "asks": [
+      {
+       "g": 4,
+       "key": false,
+       "ask": {
+        "prompt": "“needs to stop” tells you that…",
+        "choices": [
+         "$v_2 = 0$",
+         "$a_2 = 0$",
+         "$u_2 = 0$"
+        ],
+        "answer": 0,
+        "why": [
+         "",
+         "$a_2$ is = $a_1$ (stage 1) here.",
+         "$u_2$ is 80 km/h here."
+        ]
+       }
+      },
+      {
+       "g": 5,
+       "key": true,
+       "ask": {
+        "prompt": "“With the same brakes” tells you that…",
+        "choices": [
+         "$a_2 = a_1$",
+         "$s_2 = s_1$",
+         "$u_2 = u_1$"
+        ],
+        "answer": 0,
+        "why": [
+         "",
+         "The stopping distance is what you are asked; it changes.",
+         "The speeds are 40 km/h and 80 km/h."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "s_2",
+      "what": "displacement",
+      "unit": "m"
+     },
+     "pri": 2,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units · stage 2",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "u",
+       "label": "u",
+       "from": "80 km/h",
+       "to": "m/s",
+       "value": "200/9 (≈ 22.22) m/s",
+       "chain": {
+        "start": {
+         "value": 80,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 22.22,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 80 km/h to m/s.",
+      "choices": [
+       "22.22 m/s",
+       "80000 m/s",
+       "288 m/s"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "That changes km to m but forgets h → s.",
+       "That uses the conversion factor upside down."
+      ]
+     },
+     "asked": false
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula · stage 2",
+     "latex": "v^2 = u^2 + 2as",
+     "name": "third equation of motion",
+     "rearranged": "s = \\dfrac{v^2 - u^2}{2a}",
+     "pri": null,
+     "ask": null,
+     "same": true,
+     "asked": false
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in · stage 2",
+     "lhs": "s_2",
+     "tex": "\\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{200}{9}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{500}{81}\\right)}}",
+     "units": "\\dfrac{(\\text{m/s})^2 - (\\text{m/s})^2}{2 \\times (\\text{m/s}^{2})} = \\dfrac{\\text{m}^{2}\\,\\cancel{\\text{s}^{2}}}{\\cancel{\\text{s}^{2}}\\,\\text{m}} = \\text{m}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out · stage 2",
+     "lhs": "s_2",
+     "result": "40\\ \\text{m}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$s_2 = \\dfrac{\\htmlClass{sv sv-v}{0}^2 - \\htmlClass{sv sv-u}{\\left(\\dfrac{200}{9}\\right)}^2}{2 \\times \\htmlClass{sv sv-a}{\\left(-\\dfrac{500}{81}\\right)}} = \\;?$",
+      "choices": [
+       "5 m",
+       "20 m",
+       "40 m",
+       "10 m"
+      ],
+      "answer": 2,
+      "why": [
+       "Looks like you assumed a faster car stops in a shorter distance.",
+       "Looks like you assumed the stopping distance grows in proportion to the speed, not to its square.",
+       "",
+       "Looks like you assumed the stopping distance does not change with speed."
+      ]
+     },
+     "engine": [
+      "Use the third equation of motion: $v^2 = u^2 + 2as$.",
+      "Rearrange for s (displacement): $s = \\dfrac{v^2 - u^2}{2a}$.",
+      "Make the units match: change initial velocity 80 km/h to m/s. 80 km/h = 200/9 (≈ 22.22) m/s.",
+      "Substitute: $s = \\dfrac{0^2 - \\left(\\dfrac{200}{9}\\right)^2}{2 \\times \\left(-\\dfrac{500}{81}\\right)} = 40\\ \\text{m}$."
+     ],
+     "slips": [
+      {
+       "text": "40 m",
+       "right": true
+      },
+      {
+       "text": "20 m",
+       "why": "assumed the stopping distance grows in proportion to the speed, not to its square",
+       "move": "relation"
+      },
+      {
+       "text": "5 m",
+       "why": "assumed a faster car stops in a shorter distance",
+       "move": "relation"
+      },
+      {
+       "text": "10 m",
+       "why": "assumed the stopping distance does not change with speed",
+       "move": "given"
+      },
+      {
+       "text": "518.4 m",
+       "why": "used 80 km/h as if it were 80 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "80 m",
+       "why": "forgot the 2 in $2as$",
+       "move": "relation"
+      },
+      {
+       "text": "1.8 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$",
+       "move": "relation"
+      },
+      {
+       "text": "3.086 m",
+       "why": "used 40 km/h as if it were 40 m/s: the unit was not changed first (stage 1)",
+       "move": "units",
+       "right": false,
+       "carried": true
+      },
+      {
+       "text": "444.4 m",
+       "why": "used $v - u$ instead of $v^2 - u^2$ (stage 1)",
+       "move": "relation",
+       "right": false,
+       "carried": true
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$s_2 = 40\\ \\text{m}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "u",
+     "value": "40 km/h",
+     "from": "moving at 40 km/h"
+    },
+    {
+     "case": 1,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "stops in 10 m",
+     "hidden": true
+    },
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "10 m",
+     "from": "stops in 10 m"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "value": "80 km/h",
+     "from": "from 80 km/h"
+    },
+    {
+     "case": 2,
+     "sym": "v",
+     "value": "0 m/s",
+     "from": "needs to stop",
+     "hidden": true
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1",
+     "from": "With the same brakes",
+     "hidden": true,
+     "key": true,
+     "ask": {
+      "prompt": "“With the same brakes” tells you that…",
+      "choices": [
+       "$a_2 = a_1$",
+       "$s_2 = s_1$",
+       "$u_2 = u_1$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "The stopping distance is what you are asked; it changes.",
+       "The speeds are 40 km/h and 80 km/h."
+      ]
+     }
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "plan",
+     "name": "Plan the stages"
+    },
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq3>eq3",
+  "signature": "eq3:a>eq3:s",
+  "shortest_signature": "eq3:a>eq3:s",
+  "view": {
+   "problem_text": "A car moving at 40 km/h stops in 10 m when its brakes are applied. With the same brakes, the distance it needs to stop from 80 km/h is",
+   "options_text": [
+    "20 m",
+    "10 m",
+    "40 m",
+    "80 m"
+   ],
+   "correct_index": 2,
+   "correct_text": "40 m"
+  },
+  "answer": {
+   "text": "40 m",
+   "value": 40,
+   "unit": "m"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     2
+    ],
+    "engine_index": 2
+   },
+   "letter_note": null,
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "20 m",
+    "right": false,
+    "why": "assumed the stopping distance grows in proportion to the speed, not to its square",
+    "move": "relation"
+   },
+   {
+    "option": 1,
+    "text": "10 m",
+    "right": false,
+    "why": "assumed the stopping distance does not change with speed",
+    "move": "given"
+   },
+   {
+    "option": 2,
+    "text": "40 m",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "80 m",
+    "right": false,
+    "why": "forgot the 2 in $2as$",
+    "move": "relation"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 244,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "c348d9a3-9f87-4ffd-b167-79bbab682d69",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked",
+  "record": {
+   "given": [
+    {
+     "sym": "u",
+     "value": "20 km/h",
+     "from": "from 20 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "60 km/h",
+     "from": "to 60 km/h"
+    },
+    {
+     "sym": "t",
+     "value": "4 h",
+     "from": "in 4 hour"
+    }
+   ],
+   "find": "s"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "given",
+     "tag": "Given",
+     "rows": [
+      {
+       "sym": "u",
+       "label": "u",
+       "value": "20 km/h",
+       "from": "from 20 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 0
+      },
+      {
+       "sym": "v",
+       "label": "v",
+       "value": "60 km/h",
+       "from": "to 60 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 1
+      },
+      {
+       "sym": "t",
+       "label": "t",
+       "value": "4 h",
+       "from": "in 4 hour",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [],
+     "find": {
+      "label": "s",
+      "what": "displacement",
+      "unit": "km"
+     },
+     "pri": null,
+     "asked": false
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "s = \\dfrac{u + v}{2}\\, t",
+     "name": "average-velocity equation of motion",
+     "rearranged": null,
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $u$, $v$, $t$ and the unknown $s$?",
+      "choices": [
+       "$s = \\dfrac{u + v}{2}\\, t$",
+       "$s = \\dfrac{v - u}{2}\\, t$",
+       "$s = \\dfrac{u + v}{t}$",
+       "$s = (u + v)\\, t$"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $u$, $v$, $t$ (known) and $s$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in",
+     "lhs": "s",
+     "tex": "\\dfrac{\\htmlClass{sv sv-u}{20} + \\htmlClass{sv sv-v}{60}}{2} \\times \\htmlClass{sv sv-t}{4}",
+     "units": "\\dfrac{(\\text{km/h}) + (\\text{km/h})}{2} \\times \\text{h} = \\dfrac{\\text{km}\\,\\cancel{\\text{h}}}{\\cancel{\\text{h}}} = \\text{km}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out",
+     "lhs": "s",
+     "result": "160\\ \\text{km}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$s = \\dfrac{\\htmlClass{sv sv-u}{20} + \\htmlClass{sv sv-v}{60}}{2} \\times \\htmlClass{sv sv-t}{4} = \\;?$",
+      "choices": [
+       "80 km",
+       "120 km",
+       "160 km",
+       "240 km"
+      ],
+      "answer": 2,
+      "why": [
+       "Looks like you used $\\tfrac{v - u}{2}$ instead of $\\tfrac{u + v}{2}$.",
+       "Looks like you used half the final velocity, as if it started from rest.",
+       "",
+       "Looks like you multiplied the final velocity by the time."
+      ]
+     },
+     "engine": [
+      "Use the average-velocity equation of motion: $s = \\dfrac{u + v}{2}\\, t$.",
+      "Substitute: $s = \\dfrac{20 + 60}{2} \\times 4 = 160\\ \\text{km}$."
+     ],
+     "slips": [
+      {
+       "text": "160 km",
+       "right": true
+      },
+      {
+       "text": "120 km",
+       "why": "used half the final velocity, as if it started from rest",
+       "move": "relation"
+      },
+      {
+       "text": "240 km",
+       "why": "multiplied the final velocity by the time",
+       "move": "relation"
+      },
+      {
+       "text": "80 km",
+       "why": "used $\\tfrac{v - u}{2}$ instead of $\\tfrac{u + v}{2}$",
+       "move": "relation"
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$s = 160\\ \\text{km}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "sym": "u",
+     "value": "20 km/h",
+     "from": "from 20 km/h"
+    },
+    {
+     "sym": "v",
+     "value": "60 km/h",
+     "from": "to 60 km/h"
+    },
+    {
+     "sym": "t",
+     "value": "4 h",
+     "from": "in 4 hour"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq_avg",
+  "signature": "eq_avg:s",
+  "shortest_signature": "eq_avg:s",
+  "view": {
+   "problem_text": "The velocity of train increases uniformly from 20 km/h to 60 km/h in 4 hour. The distance travelled by the train during this period is",
+   "options_text": [
+    "160 km",
+    "180 km",
+    "100 km",
+    "120 km"
+   ],
+   "correct_index": 0,
+   "correct_text": "\\\\(160\\\\) km"
+  },
+  "answer": {
+   "text": "160 km",
+   "value": 160,
+   "unit": "km"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     0
+    ],
+    "engine_index": 0
+   },
+   "letter_note": null,
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "160 km",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "180 km",
+    "right": false,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "100 km",
+    "right": false,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "120 km",
+    "right": false,
+    "why": "used half the final velocity, as if it started from rest",
+    "move": "relation"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 172,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "5bf7f4b7-23aa-44b8-a1d7-46fdcb1bd3c4",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked",
+  "record": {
+   "given": [
+    {
+     "sym": "u",
+     "value": "0 m/s",
+     "from": "at rest",
+     "hidden": true
+    },
+    {
+     "sym": "v",
+     "value": "144 km/h",
+     "from": "speed of 144 km/h"
+    },
+    {
+     "sym": "t",
+     "value": "20 s",
+     "from": "in 20 s"
+    }
+   ],
+   "find": "s"
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "given",
+     "tag": "Given",
+     "rows": [
+      {
+       "sym": "u",
+       "label": "u",
+       "value": "0 m/s",
+       "from": "at rest",
+       "constant": false,
+       "hidden": true,
+       "g": 0
+      },
+      {
+       "sym": "v",
+       "label": "v",
+       "value": "144 km/h",
+       "from": "speed of 144 km/h",
+       "constant": false,
+       "hidden": false,
+       "g": 1
+      },
+      {
+       "sym": "t",
+       "label": "t",
+       "value": "20 s",
+       "from": "in 20 s",
+       "constant": false,
+       "hidden": false,
+       "g": 2
+      }
+     ],
+     "asks": [
+      {
+       "g": 0,
+       "key": false,
+       "ask": {
+        "prompt": "“at rest” tells you that…",
+        "choices": [
+         "$v = 0$",
+         "$u = 0$",
+         "$t = 0$"
+        ],
+        "answer": 1,
+        "why": [
+         "$v$ is 144 km/h here.",
+         "",
+         "$t$ is 20 s here."
+        ]
+       }
+      }
+     ],
+     "find": {
+      "label": "s",
+      "what": "displacement",
+      "unit": "m"
+     },
+     "pri": 5,
+     "asked": true
+    },
+    {
+     "kind": "units",
+     "tag": "Units",
+     "pri": 6,
+     "convs": [
+      {
+       "sym": "v",
+       "label": "v",
+       "from": "144 km/h",
+       "to": "m/s",
+       "value": "40 m/s",
+       "chain": {
+        "start": {
+         "value": 144,
+         "unit": "km h^-1"
+        },
+        "factors": [
+         {
+          "num": {
+           "value": 1000,
+           "unit": "m"
+          },
+          "den": {
+           "value": 1,
+           "unit": "km"
+          }
+         },
+         {
+          "num": {
+           "value": 1,
+           "unit": "h"
+          },
+          "den": {
+           "value": 3600,
+           "unit": "s"
+          }
+         }
+        ],
+        "result": {
+         "value": 40,
+         "unit": "m s^-1"
+        }
+       }
+      }
+     ],
+     "system": "metres and seconds",
+     "ask": {
+      "prompt": "Change 144 km/h to m/s.",
+      "choices": [
+       "518.4 m/s",
+       "40 m/s",
+       "144000 m/s"
+      ],
+      "answer": 1,
+      "why": [
+       "That uses the conversion factor upside down.",
+       "",
+       "That changes km to m but forgets h → s."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "s = \\dfrac{u + v}{2}\\, t",
+     "name": "average-velocity equation of motion",
+     "rearranged": null,
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $u$, $v$, $t$ and the unknown $s$?",
+      "choices": [
+       "$s = \\dfrac{u + v}{t}$",
+       "$s = \\dfrac{u + v}{2}\\, t$",
+       "$s = (u + v)\\, t$",
+       "$s = \\dfrac{v - u}{2}\\, t$"
+      ],
+      "answer": 1,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "It contains exactly $u$, $v$, $t$ (known) and $s$ (wanted), and nothing else."
+     },
+     "same": false,
+     "asked": true
+    },
+    {
+     "kind": "substitute",
+     "tag": "Put in",
+     "lhs": "s",
+     "tex": "\\dfrac{\\htmlClass{sv sv-u}{0} + \\htmlClass{sv sv-v}{40}}{2} \\times \\htmlClass{sv sv-t}{20}",
+     "units": "\\dfrac{(\\text{m/s}) + (\\text{m/s})}{2} \\times \\text{s} = \\dfrac{\\text{m}\\,\\cancel{\\text{s}}}{\\cancel{\\text{s}}} = \\text{m}",
+     "unit_note": null,
+     "asked": false
+    },
+    {
+     "kind": "compute",
+     "tag": "Work out",
+     "lhs": "s",
+     "result": "400\\ \\text{m}",
+     "keep_exact": null,
+     "pri": 4,
+     "ask": {
+      "prompt": "$s = \\dfrac{\\htmlClass{sv sv-u}{0} + \\htmlClass{sv sv-v}{40}}{2} \\times \\htmlClass{sv sv-t}{20} = \\;?$",
+      "choices": [
+       "1440 m",
+       "800 m",
+       "400 m"
+      ],
+      "answer": 2,
+      "why": [
+       "Looks like you used 144 km/h as if it were 144 m/s: the unit was not changed first.",
+       "Looks like you multiplied the final velocity by the time.",
+       ""
+      ]
+     },
+     "engine": [
+      "Use the average-velocity equation of motion: $s = \\dfrac{u + v}{2}\\, t$.",
+      "Make the units match: change final velocity 144 km/h to m/s. 144 km/h = 40 m/s.",
+      "Substitute: $s = \\dfrac{0 + 40}{2} \\times 20 = 400\\ \\text{m}$."
+     ],
+     "slips": [
+      {
+       "text": "400 m",
+       "right": true
+      },
+      {
+       "text": "1440 m",
+       "why": "used 144 km/h as if it were 144 m/s: the unit was not changed first",
+       "move": "units"
+      },
+      {
+       "text": "800 m",
+       "why": "multiplied the final velocity by the time",
+       "move": "relation"
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$s = 400\\ \\text{m}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "sym": "u",
+     "value": "0 m/s",
+     "from": "at rest",
+     "hidden": true
+    },
+    {
+     "sym": "v",
+     "value": "144 km/h",
+     "from": "speed of 144 km/h"
+    },
+    {
+     "sym": "t",
+     "value": "20 s",
+     "from": "in 20 s"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "given",
+     "name": "Read the givens"
+    },
+    {
+     "kind": "units",
+     "name": "Make units match"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "substitute",
+     "name": "Put values in"
+    },
+    {
+     "kind": "compute",
+     "name": "Work it out"
+    }
+   ]
+  },
+  "method_key": "eq_avg",
+  "signature": "eq_avg:s",
+  "shortest_signature": "eq_avg:s",
+  "view": {
+   "problem_text": "If a car at rest accelerates uniformly to a speed of 144 km/h in 20 s, it covers a distance of",
+   "options_text": [
+    "1440 cm",
+    "2980 cm",
+    "20 m",
+    "400 m"
+   ],
+   "correct_index": 3,
+   "correct_text": "\\\\(400 \\\\text{ m}\\\\)"
+  },
+  "answer": {
+   "text": "400 m",
+   "value": 400,
+   "unit": "m"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     3
+    ],
+    "engine_index": 3
+   },
+   "letter_note": null,
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "1440 cm",
+    "right": false,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "2980 cm",
+    "right": false,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "20 m",
+    "right": false,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "400 m",
+    "right": true,
+    "why": null,
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 152,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "5a5e0000-0000-4000-8000-000000000004",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked",
+  "record": {
+   "pre": [
+    {
+     "id": "S",
+     "tool": "combine",
+     "params": {
+      "a": "14 m",
+      "b": "34 m",
+      "op": "+"
+     },
+     "label": "s_2",
+     "say": "the distance covered in the first 4 s"
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "14 m",
+     "from": "14 m in the first 2 s"
+    },
+    {
+     "case": 1,
+     "sym": "t",
+     "value": "2 s",
+     "from": "first 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "s",
+     "value": "$S",
+     "from": "34 m in the next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "t",
+     "value": "4 s",
+     "from": "next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "same_as": "u@1"
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1"
+    }
+   ],
+   "find": [
+    "u@1",
+    "a@1"
+   ],
+   "answer_of": "a",
+   "case_labels": {
+    "1": "first 2 s",
+    "2": "first 4 s"
+   }
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "plan",
+     "tag": "Plan",
+     "pri": 1,
+     "map": [
+      {
+       "label": "u, a",
+       "latex": "s = ut + \\tfrac{1}{2}at^2\\ \\text{twice}",
+       "say": "two equations (2 intervals) share $u$ and $a$",
+       "needs": [
+        {
+         "label": "s_1",
+         "from": null
+        },
+        {
+         "label": "t_1",
+         "from": null
+        },
+        {
+         "label": "s_2",
+         "from": "combine"
+        },
+        {
+         "label": "t_2",
+         "from": null
+        }
+       ]
+      }
+     ],
+     "route": "found by the route-finder",
+     "asked": false
+    },
+    {
+     "kind": "combine",
+     "tag": "Combine",
+     "pri": 2,
+     "label": "s_2",
+     "text": "$s_2 = 14\\ \\text{m} + 34\\ \\text{m} = 48\\ \\text{m}$",
+     "say": "the distance covered in the first 4 s",
+     "ask": {
+      "prompt": "What is the distance covered in the first 4 s?",
+      "choices": [
+       "20 m",
+       "34 m",
+       "48 m"
+      ],
+      "answer": 2,
+      "why": [
+       "Subtracting gives the difference between the parts, not the total.",
+       "34 m is only one part; the distance covered in the first 4 s includes 14 m too.",
+       ""
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "s = ut + \\tfrac{1}{2}at^2",
+     "name": "second equation of motion",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $s$, $t$ and the unknown $u$ and $a$?",
+      "choices": [
+       "$s = \\tfrac{1}{2}ut + at^2$",
+       "$s = ut + \\tfrac{1}{2}at^2$",
+       "$s = ut + \\tfrac{1}{2}at$",
+       "$s = ut + at^2$"
+      ],
+      "answer": 1,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "",
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "Each interval starts from the same moment with the same $u$ and $a$, so each gives one equation in them. Two equations fix two unknowns."
+     },
+     "asked": true
+    },
+    {
+     "kind": "equations",
+     "tag": "Two equations",
+     "eqs": [
+      {
+       "n": 1,
+       "case": "first 2 s",
+       "sub": "14 = \\htmlClass{sv sv-u}{u} \\times \\htmlClass{sv sv-t}{2} + \\tfrac{1}{2} \\times \\htmlClass{sv sv-a}{a} \\times \\htmlClass{sv sv-t}{2}^2",
+       "line": "2u + 2a = 14"
+      },
+      {
+       "n": 2,
+       "case": "first 4 s",
+       "sub": "48 = \\htmlClass{sv sv-u}{u} \\times \\htmlClass{sv sv-t}{4} + \\tfrac{1}{2} \\times \\htmlClass{sv sv-a}{a} \\times \\htmlClass{sv sv-t}{4}^2",
+       "line": "4u + 8a = 48"
+      }
+     ],
+     "pri": 1.5,
+     "ask": {
+      "prompt": "Equation (1), first 2 s: $2u + 2a = 14$. What is equation (2), first 4 s?",
+      "choices": [
+       "$2u + 2a = 48$",
+       "$4u + 8a = 34$",
+       "$4u + 8a = 48$"
+      ],
+      "answer": 2,
+      "why": [
+       "That uses the length of the second interval as $t$; $t$ in the formula is counted from the start.",
+       "That uses 34 m, only the second part, as if it were measured from the start.",
+       ""
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "eliminate",
+     "tag": "Eliminate",
+     "steps": [
+      "Multiply (1) by $2$ so $u$ has the same coefficient: $4u + 4a = 28$.",
+      "Subtract it from (2): $u$ cancels, leaving $4a = 20$.",
+      "So $a = \\dfrac{20}{4} = 5$.",
+      "Put $a = 5$ back into (1): $u = 2$."
+     ],
+     "result": "u = 2\\ \\text{m/s},\\quad a = 5\\ \\text{m/s²}",
+     "pri": 4,
+     "ask": {
+      "prompt": "Solve the two equations. $a = \\;?$",
+      "choices": [
+       "5 m/s²",
+       "1.5 m/s²",
+       "2 m/s²",
+       "2.5 m/s²"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "Looks like you used 34 m (only the second part) as if it were measured from the start.",
+       "Looks like you gave the value of $u$, not $a$.",
+       "Looks like you forgot the $\\tfrac{1}{2}$ in $\\tfrac{1}{2}at^2$ in both equations."
+      ]
+     },
+     "engine": [
+      "Equation (1) from $s = ut + \\tfrac{1}{2}at^2$: $2u + 2a = 14$.",
+      "Equation (2) from $s = ut + \\tfrac{1}{2}at^2$: $4u + 8a = 48$.",
+      "Multiply (1) by $2$ so $u$ has the same coefficient: $4u + 4a = 28$.",
+      "Subtract it from (2): $u$ cancels, leaving $4a = 20$.",
+      "So $a = \\dfrac{20}{4} = 5$.",
+      "Put $a = 5$ back into (1): $u = 2$."
+     ],
+     "slips": [
+      {
+       "text": "5 m/s²",
+       "right": true
+      },
+      {
+       "text": "2 m/s²",
+       "why": "gave the value of $u$, not $a$",
+       "right": false
+      },
+      {
+       "text": "1.5 m/s²",
+       "why": "used 34 m (only the second part) as if it were measured from the start",
+       "right": false
+      },
+      {
+       "text": "2.5 m/s²",
+       "why": "forgot the $\\tfrac{1}{2}$ in $\\tfrac{1}{2}at^2$ in both equations",
+       "right": false
+      },
+      {
+       "text": "-3.5 m/s²",
+       "why": "used only 14 m instead of 14 m + 34 m",
+       "move": "combine",
+       "right": false,
+       "carried": true
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$a = 5\\ \\text{m/s²}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "14 m",
+     "from": "14 m in the first 2 s"
+    },
+    {
+     "case": 1,
+     "sym": "t",
+     "value": "2 s",
+     "from": "first 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "s",
+     "value": "$S",
+     "from": "34 m in the next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "t",
+     "value": "4 s",
+     "from": "next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "same_as": "u@1"
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "plan",
+     "name": "Plan the stages"
+    },
+    {
+     "kind": "combine",
+     "name": "Combine the parts"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "equations",
+     "name": "Set up two equations"
+    },
+    {
+     "kind": "eliminate",
+     "name": "Eliminate"
+    }
+   ]
+  },
+  "method_key": "combine>sim(eq2+eq2)",
+  "signature": "combine>sim(eq2+eq2):u,a",
+  "shortest_signature": "combine>sim(eq2+eq2):u,a",
+  "view": {
+   "problem_text": "A body moving with uniform acceleration covers 14 m in the first 2 s and 34 m in the next 2 s. Its acceleration is",
+   "options_text": [
+    "5 m/s²",
+    "2 m/s²",
+    "1.5 m/s²",
+    "2.5 m/s²"
+   ],
+   "correct_index": 0,
+   "correct_text": "5 m/s²"
+  },
+  "answer": {
+   "text": "5 m/s²",
+   "value": 5,
+   "unit": "m/s^2"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     0
+    ],
+    "engine_index": 0
+   },
+   "letter_note": null,
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "5 m/s²",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "2 m/s²",
+    "right": false,
+    "why": "gave the value of $u$, not $a$",
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "1.5 m/s²",
+    "right": false,
+    "why": "used 34 m (only the second part) as if it were measured from the start",
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "2.5 m/s²",
+    "right": false,
+    "why": "forgot the $\\tfrac{1}{2}$ in $\\tfrac{1}{2}at^2$ in both equations",
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 280,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "5a5e0000-0000-4000-8000-000000000005",
+  "version": 1,
+  "kind": "numerical",
+  "status": "checked",
+  "record": {
+   "pre": [
+    {
+     "id": "S",
+     "tool": "combine",
+     "params": {
+      "a": "20 m",
+      "b": "30 m",
+      "op": "+"
+     },
+     "label": "s_2",
+     "say": "the distance covered in the first 4 s"
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "20 m",
+     "from": "20 m in the first 2 s"
+    },
+    {
+     "case": 1,
+     "sym": "t",
+     "value": "2 s",
+     "from": "first 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "s",
+     "value": "$S",
+     "from": "30 m in the next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "t",
+     "value": "4 s",
+     "from": "next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "same_as": "u@1"
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1"
+    }
+   ],
+   "find": [
+    "u@1",
+    "a@1"
+   ],
+   "answer_of": "u",
+   "case_labels": {
+    "1": "first 2 s",
+    "2": "first 4 s"
+   }
+  },
+  "flow": {
+   "moves": [
+    {
+     "kind": "plan",
+     "tag": "Plan",
+     "pri": 1,
+     "map": [
+      {
+       "label": "u, a",
+       "latex": "s = ut + \\tfrac{1}{2}at^2\\ \\text{twice}",
+       "say": "two equations (2 intervals) share $u$ and $a$",
+       "needs": [
+        {
+         "label": "s_1",
+         "from": null
+        },
+        {
+         "label": "t_1",
+         "from": null
+        },
+        {
+         "label": "s_2",
+         "from": "combine"
+        },
+        {
+         "label": "t_2",
+         "from": null
+        }
+       ]
+      }
+     ],
+     "route": "found by the route-finder",
+     "asked": false
+    },
+    {
+     "kind": "combine",
+     "tag": "Combine",
+     "pri": 2,
+     "label": "s_2",
+     "text": "$s_2 = 20\\ \\text{m} + 30\\ \\text{m} = 50\\ \\text{m}$",
+     "say": "the distance covered in the first 4 s",
+     "ask": {
+      "prompt": "What is the distance covered in the first 4 s?",
+      "choices": [
+       "10 m",
+       "50 m",
+       "30 m"
+      ],
+      "answer": 1,
+      "why": [
+       "Subtracting gives the difference between the parts, not the total.",
+       "",
+       "30 m is only one part; the distance covered in the first 4 s includes 20 m too."
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "relation",
+     "tag": "Formula",
+     "latex": "s = ut + \\tfrac{1}{2}at^2",
+     "name": "second equation of motion",
+     "pri": 3,
+     "ask": {
+      "prompt": "Which relation links $s$, $t$ and the unknown $u$ and $a$?",
+      "choices": [
+       "$s = ut + at^2$",
+       "$s = ut + \\tfrac{1}{2}at$",
+       "$s = ut + \\tfrac{1}{2}at^2$",
+       "$s = \\tfrac{1}{2}ut + at^2$"
+      ],
+      "answer": 2,
+      "why": [
+       "A common mix-up. Check it against the textbook form.",
+       "A common mix-up. Check it against the textbook form.",
+       "",
+       "A common mix-up. Check it against the textbook form."
+      ],
+      "reason": "Each interval starts from the same moment with the same $u$ and $a$, so each gives one equation in them. Two equations fix two unknowns."
+     },
+     "asked": true
+    },
+    {
+     "kind": "equations",
+     "tag": "Two equations",
+     "eqs": [
+      {
+       "n": 1,
+       "case": "first 2 s",
+       "sub": "20 = \\htmlClass{sv sv-u}{u} \\times \\htmlClass{sv sv-t}{2} + \\tfrac{1}{2} \\times \\htmlClass{sv sv-a}{a} \\times \\htmlClass{sv sv-t}{2}^2",
+       "line": "2u + 2a = 20"
+      },
+      {
+       "n": 2,
+       "case": "first 4 s",
+       "sub": "50 = \\htmlClass{sv sv-u}{u} \\times \\htmlClass{sv sv-t}{4} + \\tfrac{1}{2} \\times \\htmlClass{sv sv-a}{a} \\times \\htmlClass{sv sv-t}{4}^2",
+       "line": "4u + 8a = 50"
+      }
+     ],
+     "pri": 1.5,
+     "ask": {
+      "prompt": "Equation (1), first 2 s: $2u + 2a = 20$. What is equation (2), first 4 s?",
+      "choices": [
+       "$4u + 8a = 30$",
+       "$2u + 2a = 50$",
+       "$4u + 8a = 50$"
+      ],
+      "answer": 2,
+      "why": [
+       "That uses 30 m, only the second part, as if it were measured from the start.",
+       "That uses the length of the second interval as $t$; $t$ in the formula is counted from the start.",
+       ""
+      ]
+     },
+     "asked": true
+    },
+    {
+     "kind": "eliminate",
+     "tag": "Eliminate",
+     "steps": [
+      "Multiply (1) by $2$ so $u$ has the same coefficient: $4u + 4a = 40$.",
+      "Subtract it from (2): $u$ cancels, leaving $4a = 10$.",
+      "So $a = \\dfrac{10}{4} = 2.5$.",
+      "Put $a = 2.5$ back into (1): $u = 7.5$."
+     ],
+     "result": "u = 7.5\\ \\text{m/s},\\quad a = 2.5\\ \\text{m/s²}",
+     "pri": 4,
+     "ask": {
+      "prompt": "Solve the two equations. $u = \\;?$",
+      "choices": [
+       "2.5 m/s",
+       "12.5 m/s",
+       "7.5 m/s"
+      ],
+      "answer": 2,
+      "why": [
+       "Looks like you gave the value of $a$, not $u$.",
+       "Looks like you used 30 m (only the second part) as if it were measured from the start.",
+       ""
+      ]
+     },
+     "engine": [
+      "Equation (1) from $s = ut + \\tfrac{1}{2}at^2$: $2u + 2a = 20$.",
+      "Equation (2) from $s = ut + \\tfrac{1}{2}at^2$: $4u + 8a = 50$.",
+      "Multiply (1) by $2$ so $u$ has the same coefficient: $4u + 4a = 40$.",
+      "Subtract it from (2): $u$ cancels, leaving $4a = 10$.",
+      "So $a = \\dfrac{10}{4} = 2.5$.",
+      "Put $a = 2.5$ back into (1): $u = 7.5$."
+     ],
+     "slips": [
+      {
+       "text": "7.5 m/s",
+       "right": true
+      },
+      {
+       "text": "2.5 m/s",
+       "why": "gave the value of $a$, not $u$",
+       "right": false
+      },
+      {
+       "text": "12.5 m/s",
+       "why": "used 30 m (only the second part) as if it were measured from the start",
+       "right": false
+      },
+      {
+       "text": "7.5 m/s",
+       "why": "forgot the $\\tfrac{1}{2}$ in $\\tfrac{1}{2}at^2$ in both equations",
+       "right": false
+      },
+      {
+       "text": "15 m/s",
+       "why": "used only 20 m instead of 20 m + 30 m",
+       "move": "combine",
+       "right": false,
+       "carried": true
+      }
+     ],
+     "asked": true
+    },
+    {
+     "kind": "answer",
+     "tag": "Answer",
+     "text": "$u = 7.5\\ \\text{m/s}$",
+     "note": "",
+     "asked": false
+    }
+   ],
+   "given": [
+    {
+     "case": 1,
+     "sym": "s",
+     "value": "20 m",
+     "from": "20 m in the first 2 s"
+    },
+    {
+     "case": 1,
+     "sym": "t",
+     "value": "2 s",
+     "from": "first 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "s",
+     "value": "$S",
+     "from": "30 m in the next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "t",
+     "value": "4 s",
+     "from": "next 2 s"
+    },
+    {
+     "case": 2,
+     "sym": "u",
+     "same_as": "u@1"
+    },
+    {
+     "case": 2,
+     "sym": "a",
+     "same_as": "a@1"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "plan",
+     "name": "Plan the stages"
+    },
+    {
+     "kind": "combine",
+     "name": "Combine the parts"
+    },
+    {
+     "kind": "relation",
+     "name": "Pick the relation"
+    },
+    {
+     "kind": "equations",
+     "name": "Set up two equations"
+    },
+    {
+     "kind": "eliminate",
+     "name": "Eliminate"
+    }
+   ]
+  },
+  "method_key": "combine>sim(eq2+eq2)",
+  "signature": "combine>sim(eq2+eq2):u,a",
+  "shortest_signature": "combine>sim(eq2+eq2):u,a",
+  "view": {
+   "problem_text": "A body moving with uniform acceleration covers 20 m in the first 2 s and 30 m in the next 2 s. Its initial velocity is",
+   "options_text": [
+    "2.5 m/s",
+    "12.5 m/s",
+    "5 m/s",
+    "7.5 m/s"
+   ],
+   "correct_index": 3,
+   "correct_text": "7.5 m/s"
+  },
+  "answer": {
+   "text": "7.5 m/s",
+   "value": 7.5,
+   "unit": "m/s"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "ok": true,
+    "matches": [
+     3
+    ],
+    "engine_index": 3
+   },
+   "letter_note": null,
+   "routed": true
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "2.5 m/s",
+    "right": false,
+    "why": "gave the value of $a$, not $u$",
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "12.5 m/s",
+    "right": false,
+    "why": "used 30 m (only the second part) as if it were measured from the start",
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "5 m/s",
+    "right": false,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "7.5 m/s",
+    "right": true,
+    "why": null,
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 237,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "550e8400-e29b-41d4-a716-446655440049",
+  "version": 1,
+  "kind": "assertion_reason",
+  "status": "checked",
+  "record": {
+   "kind": "assertion_reason",
+   "assertion": "Plants use the term 'Division' instead of 'Phylum'.",
+   "reason": "The taxonomic category sitting directly below Kingdom is designated as Division for plants and Phylum for animals.",
+   "a_true": true,
+   "r_true": true,
+   "explains": true,
+   "why": {
+    "a": "True: in plants, classes with a few similar characters are put in a division; in animals the same rank is a phylum.",
+    "r": "True: the rank just below kingdom is called division in plants and phylum in animals.",
+    "link": "“Plants say division, because the rank below kingdom is named division in plants.” R names the rule that A states, so it explains A."
+   }
+  },
+  "flow": {
+   "kind": "assertion_reason",
+   "moves": [
+    {
+     "kind": "gate_a",
+     "tag": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "tag": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "tag": "A because R?"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "gate_a",
+     "name": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "name": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "name": "A because R?"
+    }
+   ],
+   "theory": {
+    "answer": 0,
+    "options": [
+     "Both A and R are true, and R is the correct explanation of A",
+     "Both A and R are true, but R is not the correct explanation of A",
+     "A is true, but R is false",
+     "A is false, but R is true"
+    ],
+    "ar": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "item": {
+     "kind": "assertion_reason",
+     "assertion": "Plants use the term 'Division' instead of 'Phylum'.",
+     "reason": "The taxonomic category sitting directly below Kingdom is designated as Division for plants and Phylum for animals.",
+     "a_true": true,
+     "r_true": true,
+     "explains": true,
+     "why": {
+      "a": "True: in plants, classes with a few similar characters are put in a division; in animals the same rank is a phylum.",
+      "r": "True: the rank just below kingdom is called division in plants and phylum in animals.",
+      "link": "“Plants say division, because the rank below kingdom is named division in plants.” R names the rule that A states, so it explains A."
+     },
+     "id": "550e8400-e29b-41d4-a716-446655440049",
+     "options": [
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is not the correct explanation of A",
+      "A is true, but R is false",
+      "A is false, but R is true"
+     ],
+     "correct": 0,
+     "correct_letter": "A"
+    }
+   }
+  },
+  "method_key": "theory:assertion_reason",
+  "signature": "theory:assertion_reason@29d0e1f2-a3b4-429d-07f8-89abcdef0123",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Assertion (A): Plants use the term 'Division' instead of 'Phylum'. Reason (R): The taxonomic category sitting directly below Kingdom is designated as Division for plants and Phylum for animals.",
+   "options_text": [
+    "Both A and R are true, and R is the correct explanation of A",
+    "Both A and R are true, but R is not the correct explanation of A",
+    "A is true, but R is false",
+    "A is false, but R is true"
+   ],
+   "correct_index": 0,
+   "correct_text": "Both A and R are true, and R is the correct explanation of A"
+  },
+  "answer": {
+   "text": "Both A and R are true, and R is the correct explanation of A"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 0,
+    "derived_index": 0,
+    "letter": 0
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Both A and R are true, and R is the correct explanation of A",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "Both A and R are true, but R is not the correct explanation of A",
+    "right": false,
+    "why": "Both are true; the slip is the “because” step. “Plants say division, because the rank below kingdom is named division in plants.” R names the rule that A states, so it explains A.",
+    "move": "link"
+   },
+   {
+    "option": 2,
+    "text": "A is true, but R is false",
+    "right": false,
+    "why": "Your option says R is false. True: the rank just below kingdom is called division in plants and phylum in animals.",
+    "move": "gate_r"
+   },
+   {
+    "option": 3,
+    "text": "A is false, but R is true",
+    "right": false,
+    "why": "Your option says A is false. True: in plants, classes with a few similar characters are put in a division; in animals the same rank is a phylum.",
+    "move": "gate_a"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 11,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "c801a070-07a6-40e7-8810-1e7a0b41d097",
+  "version": 1,
+  "kind": "assertion_reason",
+  "status": "checked",
+  "record": {
+   "kind": "assertion_reason",
+   "assertion": "Dried herbarium specimens are poisoned with HgCl₂.",
+   "reason": "HgCl₂ protects the specimens from moisture.",
+   "a_true": true,
+   "r_true": false,
+   "explains": false,
+   "why": {
+    "a": "True: dried, pressed specimens are poisoned (mercuric chloride) so that they keep.",
+    "r": "False: the poison protects the specimens from insects and fungi; drying is what removes the moisture.",
+    "link": ""
+   }
+  },
+  "flow": {
+   "kind": "assertion_reason",
+   "moves": [
+    {
+     "kind": "gate_a",
+     "tag": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "tag": "Is R true?"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "gate_a",
+     "name": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "name": "Is R true?"
+    }
+   ],
+   "theory": {
+    "answer": 2,
+    "options": [
+     "Both A and R are true, and R is the correct explanation of A",
+     "Both A and R are true, but R is not the correct explanation of A",
+     "A is true, but R is false",
+     "A is false, but R is true"
+    ],
+    "ar": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "item": {
+     "kind": "assertion_reason",
+     "assertion": "Dried herbarium specimens are poisoned with HgCl₂.",
+     "reason": "HgCl₂ protects the specimens from moisture.",
+     "a_true": true,
+     "r_true": false,
+     "explains": false,
+     "why": {
+      "a": "True: dried, pressed specimens are poisoned (mercuric chloride) so that they keep.",
+      "r": "False: the poison protects the specimens from insects and fungi; drying is what removes the moisture.",
+      "link": ""
+     },
+     "id": "c801a070-07a6-40e7-8810-1e7a0b41d097",
+     "options": [
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is not the correct explanation of A",
+      "A is true, but R is false",
+      "A is false, but R is true"
+     ],
+     "correct": 2,
+     "correct_letter": "C"
+    }
+   }
+  },
+  "method_key": "theory:assertion_reason",
+  "signature": "theory:assertion_reason@c3d4e5f6-a7b8-4c3d-a1f2-23456789abcd",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Assertion (A): Dried herbarium specimens are poisoned with HgCl₂.\nReason (R): HgCl₂ protects the specimens from moisture.",
+   "options_text": [
+    "Both A and R are true, and R is the correct explanation of A",
+    "Both A and R are true, but R is not the correct explanation of A",
+    "A is true, but R is false",
+    "A is false, but R is true"
+   ],
+   "correct_index": 2,
+   "correct_text": "A is true, but R is false"
+  },
+  "answer": {
+   "text": "A is true, but R is false"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 2,
+    "derived_index": 2,
+    "letter": 2
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Both A and R are true, and R is the correct explanation of A",
+    "right": false,
+    "why": "Your option says R is true. False: the poison protects the specimens from insects and fungi; drying is what removes the moisture.",
+    "move": "gate_r"
+   },
+   {
+    "option": 1,
+    "text": "Both A and R are true, but R is not the correct explanation of A",
+    "right": false,
+    "why": "Your option says R is true. False: the poison protects the specimens from insects and fungi; drying is what removes the moisture.",
+    "move": "gate_r"
+   },
+   {
+    "option": 2,
+    "text": "A is true, but R is false",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "A is false, but R is true",
+    "right": false,
+    "why": "Your option says A is false. True: dried, pressed specimens are poisoned (mercuric chloride) so that they keep.",
+    "move": "gate_a"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 5,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "717bda27-13fc-46f3-8159-c56630da426b",
+  "version": 1,
+  "kind": "assertion_reason",
+  "status": "checked",
+  "record": {
+   "kind": "assertion_reason",
+   "assertion": "Panthera is a polytypic genus.",
+   "reason": "Panthera has more than one specific epithet, such as leo, tigris and pardus.",
+   "a_true": true,
+   "r_true": true,
+   "explains": true,
+   "why": {
+    "a": "True: a genus with more than one species is polytypic, and Panthera has several.",
+    "r": "True: lion (leo), tiger (tigris) and leopard (pardus) are all species of Panthera.",
+    "link": "“Polytypic” means “more than one species”, which is exactly what R says. R explains A."
+   }
+  },
+  "flow": {
+   "kind": "assertion_reason",
+   "moves": [
+    {
+     "kind": "gate_a",
+     "tag": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "tag": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "tag": "A because R?"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "gate_a",
+     "name": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "name": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "name": "A because R?"
+    }
+   ],
+   "theory": {
+    "answer": 0,
+    "options": [
+     "Both A and R are true, and R is the correct explanation of A",
+     "Both A and R are true, but R is not the correct explanation of A",
+     "A is true, but R is false",
+     "A is false, but R is true"
+    ],
+    "ar": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "item": {
+     "kind": "assertion_reason",
+     "assertion": "Panthera is a polytypic genus.",
+     "reason": "Panthera has more than one specific epithet, such as leo, tigris and pardus.",
+     "a_true": true,
+     "r_true": true,
+     "explains": true,
+     "why": {
+      "a": "True: a genus with more than one species is polytypic, and Panthera has several.",
+      "r": "True: lion (leo), tiger (tigris) and leopard (pardus) are all species of Panthera.",
+      "link": "“Polytypic” means “more than one species”, which is exactly what R says. R explains A."
+     },
+     "id": "717bda27-13fc-46f3-8159-c56630da426b",
+     "options": [
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is not the correct explanation of A",
+      "A is true, but R is false",
+      "A is false, but R is true"
+     ],
+     "correct": 0,
+     "correct_letter": "A"
+    }
+   }
+  },
+  "method_key": "theory:assertion_reason",
+  "signature": "theory:assertion_reason@e5f6a7b8-c9d0-4e5f-c3b4-456789abcdef",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Assertion (A): Panthera is a polytypic genus.\nReason (R): Panthera has more than one specific epithet, such as leo, tigris and pardus.",
+   "options_text": [
+    "Both A and R are true, and R is the correct explanation of A",
+    "Both A and R are true, but R is not the correct explanation of A",
+    "A is true, but R is false",
+    "A is false, but R is true"
+   ],
+   "correct_index": 0,
+   "correct_text": "Both A and R are true, and R is the correct explanation of A"
+  },
+  "answer": {
+   "text": "Both A and R are true, and R is the correct explanation of A"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 0,
+    "derived_index": 0,
+    "letter": 0
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Both A and R are true, and R is the correct explanation of A",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "Both A and R are true, but R is not the correct explanation of A",
+    "right": false,
+    "why": "Both are true; the slip is the “because” step. “Polytypic” means “more than one species”, which is exactly what R says. R explains A.",
+    "move": "link"
+   },
+   {
+    "option": 2,
+    "text": "A is true, but R is false",
+    "right": false,
+    "why": "Your option says R is false. True: lion (leo), tiger (tigris) and leopard (pardus) are all species of Panthera.",
+    "move": "gate_r"
+   },
+   {
+    "option": 3,
+    "text": "A is false, but R is true",
+    "right": false,
+    "why": "Your option says A is false. True: a genus with more than one species is polytypic, and Panthera has several.",
+    "move": "gate_a"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 4,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "550e8400-e29b-41d4-a716-446655440030",
+  "version": 1,
+  "kind": "assertion_reason",
+  "status": "checked",
+  "record": {
+   "kind": "assertion_reason",
+   "assertion": "A genus comprises a group of related species.",
+   "reason": "The species within a genus share more common characters than species of other genera.",
+   "a_true": true,
+   "r_true": true,
+   "explains": true,
+   "why": {
+    "a": "True: genus is a group of related species.",
+    "r": "True: species in a genus have more characters in common than with species of other genera.",
+    "link": "Species are grouped into one genus because they share more characters with each other. R is the basis of A, so it explains it."
+   }
+  },
+  "flow": {
+   "kind": "assertion_reason",
+   "moves": [
+    {
+     "kind": "gate_a",
+     "tag": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "tag": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "tag": "A because R?"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "gate_a",
+     "name": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "name": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "name": "A because R?"
+    }
+   ],
+   "theory": {
+    "answer": 0,
+    "options": [
+     "Both A and R are true, and R is the correct explanation of A",
+     "Both A and R are true, but R is not the correct explanation of A",
+     "A is true, but R is false",
+     "A is false, but R is true"
+    ],
+    "ar": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "item": {
+     "kind": "assertion_reason",
+     "assertion": "A genus comprises a group of related species.",
+     "reason": "The species within a genus share more common characters than species of other genera.",
+     "a_true": true,
+     "r_true": true,
+     "explains": true,
+     "why": {
+      "a": "True: genus is a group of related species.",
+      "r": "True: species in a genus have more characters in common than with species of other genera.",
+      "link": "Species are grouped into one genus because they share more characters with each other. R is the basis of A, so it explains it."
+     },
+     "id": "550e8400-e29b-41d4-a716-446655440030",
+     "options": [
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is not the correct explanation of A",
+      "A is true, but R is false",
+      "A is false, but R is true"
+     ],
+     "correct": 0,
+     "correct_letter": "A"
+    }
+   }
+  },
+  "method_key": "theory:assertion_reason",
+  "signature": "theory:assertion_reason@e5f6a7b8-c9d0-4e5f-c3b4-456789abcdef",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Assertion (A): A genus comprises a group of related species. Reason (R): The species within a genus share more common characters than species of other genera.",
+   "options_text": [
+    "Both A and R are true, and R is the correct explanation of A",
+    "Both A and R are true, but R is not the correct explanation of A",
+    "A is true, but R is false",
+    "A is false, but R is true"
+   ],
+   "correct_index": 0,
+   "correct_text": "Both A and R are true, and R is the correct explanation of A"
+  },
+  "answer": {
+   "text": "Both A and R are true, and R is the correct explanation of A"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 0,
+    "derived_index": 0,
+    "letter": 0
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Both A and R are true, and R is the correct explanation of A",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "Both A and R are true, but R is not the correct explanation of A",
+    "right": false,
+    "why": "Both are true; the slip is the “because” step. Species are grouped into one genus because they share more characters with each other. R is the basis of A, so it explains it.",
+    "move": "link"
+   },
+   {
+    "option": 2,
+    "text": "A is true, but R is false",
+    "right": false,
+    "why": "Your option says R is false. True: species in a genus have more characters in common than with species of other genera.",
+    "move": "gate_r"
+   },
+   {
+    "option": 3,
+    "text": "A is false, but R is true",
+    "right": false,
+    "why": "Your option says A is false. True: genus is a group of related species.",
+    "move": "gate_a"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 14,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "550e8400-e29b-41d4-a716-446655440025",
+  "version": 1,
+  "kind": "assertion_reason",
+  "status": "checked",
+  "record": {
+   "kind": "assertion_reason",
+   "assertion": "One should be able to distinguish closely related species based on distinct morphological differences.",
+   "reason": "A group of individual organisms with fundamental similarities is considered a species.",
+   "a_true": true,
+   "r_true": true,
+   "explains": false,
+   "why": {
+    "a": "True: the notes say we must be able to distinguish one species from closely related species on distinct morphological differences.",
+    "r": "True: a species is a group of individuals with fundamental similarities.",
+    "link": "R defines a species by what its members share; it does not say why we must tell closely related species apart. Two true sentences, but no “because”."
+   }
+  },
+  "flow": {
+   "kind": "assertion_reason",
+   "moves": [
+    {
+     "kind": "gate_a",
+     "tag": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "tag": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "tag": "A because R?"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "gate_a",
+     "name": "Is A true?"
+    },
+    {
+     "kind": "gate_r",
+     "name": "Is R true?"
+    },
+    {
+     "kind": "link",
+     "name": "A because R?"
+    }
+   ],
+   "theory": {
+    "answer": 1,
+    "options": [
+     "Both A and R are true, and R is the correct explanation of A",
+     "Both A and R are true, but R is not the correct explanation of A",
+     "A is true, but R is false",
+     "A is false, but R is true"
+    ],
+    "ar": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "item": {
+     "kind": "assertion_reason",
+     "assertion": "One should be able to distinguish closely related species based on distinct morphological differences.",
+     "reason": "A group of individual organisms with fundamental similarities is considered a species.",
+     "a_true": true,
+     "r_true": true,
+     "explains": false,
+     "why": {
+      "a": "True: the notes say we must be able to distinguish one species from closely related species on distinct morphological differences.",
+      "r": "True: a species is a group of individuals with fundamental similarities.",
+      "link": "R defines a species by what its members share; it does not say why we must tell closely related species apart. Two true sentences, but no “because”."
+     },
+     "id": "550e8400-e29b-41d4-a716-446655440025",
+     "options": [
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is not the correct explanation of A",
+      "A is true, but R is false",
+      "A is false, but R is true"
+     ],
+     "correct": 1,
+     "correct_letter": "B"
+    }
+   }
+  },
+  "method_key": "theory:assertion_reason",
+  "signature": "theory:assertion_reason@d4e5f6a7-b8c9-4d4e-b2a3-3456789abcde",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Assertion (A): One should be able to distinguish closely related species based on distinct morphological differences. Reason (R): A group of individual organisms with fundamental similarities is considered a species.",
+   "options_text": [
+    "Both A and R are true, and R is the correct explanation of A",
+    "Both A and R are true, but R is not the correct explanation of A",
+    "A is true, but R is false",
+    "A is false, but R is true"
+   ],
+   "correct_index": 1,
+   "correct_text": "Both A and R are true, but R is not the correct explanation of A"
+  },
+  "answer": {
+   "text": "Both A and R are true, but R is not the correct explanation of A"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 1,
+    "derived_index": 1,
+    "letter": 1
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Both A and R are true, and R is the correct explanation of A",
+    "right": false,
+    "why": "Both are true; the slip is the “because” step. R defines a species by what its members share; it does not say why we must tell closely related species apart. Two true sentences, but no “because”.",
+    "move": "link"
+   },
+   {
+    "option": 1,
+    "text": "Both A and R are true, but R is not the correct explanation of A",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "A is true, but R is false",
+    "right": false,
+    "why": "Your option says R is false. True: a species is a group of individuals with fundamental similarities.",
+    "move": "gate_r"
+   },
+   {
+    "option": 3,
+    "text": "A is false, but R is true",
+    "right": false,
+    "why": "Your option says A is false. True: the notes say we must be able to distinguish one species from closely related species on distinct morphological differences.",
+    "move": "gate_a"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 3,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "9899f67e-6623-4335-8f0c-6db4dfc3d83e",
+  "version": 1,
+  "kind": "statements",
+  "status": "checked",
+  "record": {
+   "kind": "statements",
+   "statements": [
+    {
+     "text": "tuberosum",
+     "verdict": true,
+     "why": "Specific epithet of potato (Solanum tuberosum): small first letter."
+    },
+    {
+     "text": "Solanum",
+     "verdict": false,
+     "why": "A genus.",
+     "fix": "**Solanum** is a generic name (capital first letter)."
+    },
+    {
+     "text": "leo",
+     "verdict": true,
+     "why": "Specific epithet of the lion (Panthera leo)."
+    },
+    {
+     "text": "Panthera",
+     "verdict": false,
+     "why": "A genus.",
+     "fix": "**Panthera** is a generic name (capital first letter)."
+    },
+    {
+     "text": "indica",
+     "verdict": true,
+     "why": "Specific epithet of mango (Mangifera indica)."
+    },
+    {
+     "text": "sapiens",
+     "verdict": true,
+     "why": "Specific epithet of man (Homo sapiens)."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "statements",
+   "moves": [
+    {
+     "kind": "statements",
+     "tag": "Judge each statement",
+     "pri": 1
+    },
+    {
+     "kind": "count",
+     "tag": "Count"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "count",
+     "name": "Count"
+    }
+   ],
+   "theory": {
+    "answer": 2,
+    "options": [
+     "Two",
+     "Six",
+     "Four",
+     "Three"
+    ],
+    "counts": [
+     2,
+     6,
+     4,
+     3
+    ],
+    "item": {
+     "kind": "statements",
+     "statements": [
+      {
+       "text": "tuberosum",
+       "verdict": true,
+       "why": "Specific epithet of potato (Solanum tuberosum): small first letter."
+      },
+      {
+       "text": "Solanum",
+       "verdict": false,
+       "why": "A genus.",
+       "fix": "**Solanum** is a generic name (capital first letter)."
+      },
+      {
+       "text": "leo",
+       "verdict": true,
+       "why": "Specific epithet of the lion (Panthera leo)."
+      },
+      {
+       "text": "Panthera",
+       "verdict": false,
+       "why": "A genus.",
+       "fix": "**Panthera** is a generic name (capital first letter)."
+      },
+      {
+       "text": "indica",
+       "verdict": true,
+       "why": "Specific epithet of mango (Mangifera indica)."
+      },
+      {
+       "text": "sapiens",
+       "verdict": true,
+       "why": "Specific epithet of man (Homo sapiens)."
+      }
+     ],
+     "id": "9899f67e-6623-4335-8f0c-6db4dfc3d83e",
+     "options": [
+      "Two",
+      "Six",
+      "Four",
+      "Three"
+     ],
+     "correct": 2,
+     "correct_letter": "C"
+    }
+   }
+  },
+  "method_key": "theory:how_many",
+  "signature": "theory:how_many@d4e5f6a7-b8c9-4d4e-b2a3-3456789abcde",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "How many of the following are specific epithets?\ntuberosum, Solanum, leo, Panthera, indica, sapiens",
+   "options_text": [
+    "Two",
+    "Six",
+    "Four",
+    "Three"
+   ],
+   "correct_index": 2,
+   "correct_text": "Four"
+  },
+  "answer": {
+   "text": "Four"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 2,
+    "derived_index": 2,
+    "letter": 2
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Two",
+    "right": false,
+    "why": "You counted 2 fewer: 2 true ones looked wrong to you.",
+    "move": "statements"
+   },
+   {
+    "option": 1,
+    "text": "Six",
+    "right": false,
+    "why": "You counted 2 more than there are: 2 false ones got past you.",
+    "move": "statements"
+   },
+   {
+    "option": 2,
+    "text": "Four",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "Three",
+    "right": false,
+    "why": "You counted 1 fewer: a true one looked wrong to you.",
+    "move": "statements"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 3,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "7ba478ef-640a-4c83-875e-aa1a035ac53a",
+  "version": 1,
+  "kind": "statements",
+  "status": "checked",
+  "record": {
+   "kind": "statements",
+   "statements": [
+    {
+     "text": "DNA replication",
+     "verdict": true,
+     "why": "S phase is when DNA is replicated."
+    },
+    {
+     "text": "Centriole duplication",
+     "verdict": true,
+     "why": "In animal cells the centriole duplicates in the cytoplasm during S phase."
+    },
+    {
+     "text": "DNA content changes from 2C to 4C",
+     "verdict": true,
+     "why": "Replication doubles the amount of DNA."
+    },
+    {
+     "text": "Chromosome number doubles from 2n to 4n",
+     "verdict": false,
+     "why": "The number stays the same.",
+     "fix": "The chromosome number stays **2n**: each chromosome now has two chromatids."
+    },
+    {
+     "text": "Breakdown of the nuclear envelope",
+     "verdict": false,
+     "why": "Not in interphase.",
+     "fix": "The nuclear envelope breaks down at the end of **prophase** of M phase."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "statements",
+   "moves": [
+    {
+     "kind": "statements",
+     "tag": "Judge each statement",
+     "pri": 1
+    },
+    {
+     "kind": "count",
+     "tag": "Count"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "count",
+     "name": "Count"
+    }
+   ],
+   "theory": {
+    "answer": 2,
+    "options": [
+     "Five",
+     "Four",
+     "Three",
+     "Two"
+    ],
+    "counts": [
+     5,
+     4,
+     3,
+     2
+    ],
+    "item": {
+     "kind": "statements",
+     "statements": [
+      {
+       "text": "DNA replication",
+       "verdict": true,
+       "why": "S phase is when DNA is replicated."
+      },
+      {
+       "text": "Centriole duplication",
+       "verdict": true,
+       "why": "In animal cells the centriole duplicates in the cytoplasm during S phase."
+      },
+      {
+       "text": "DNA content changes from 2C to 4C",
+       "verdict": true,
+       "why": "Replication doubles the amount of DNA."
+      },
+      {
+       "text": "Chromosome number doubles from 2n to 4n",
+       "verdict": false,
+       "why": "The number stays the same.",
+       "fix": "The chromosome number stays **2n**: each chromosome now has two chromatids."
+      },
+      {
+       "text": "Breakdown of the nuclear envelope",
+       "verdict": false,
+       "why": "Not in interphase.",
+       "fix": "The nuclear envelope breaks down at the end of **prophase** of M phase."
+      }
+     ],
+     "id": "7ba478ef-640a-4c83-875e-aa1a035ac53a",
+     "options": [
+      "Five",
+      "Four",
+      "Three",
+      "Two"
+     ],
+     "correct": 2,
+     "correct_letter": "C"
+    }
+   }
+  },
+  "method_key": "theory:how_many",
+  "signature": "theory:how_many@26a978c6-b5f2-4ce9-a1c5-3c66d2f8ba7b",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "How many of the following events occur during the S phase of an animal cell?\nDNA replication; Centriole duplication; DNA content changes from 2C to 4C; Chromosome number doubles from 2n to 4n; Breakdown of the nuclear envelope",
+   "options_text": [
+    "Five",
+    "Four",
+    "Three",
+    "Two"
+   ],
+   "correct_index": 2,
+   "correct_text": "Three"
+  },
+  "answer": {
+   "text": "Three"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 2,
+    "derived_index": 2,
+    "letter": 2
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Five",
+    "right": false,
+    "why": "You counted 2 more than there are: 2 false ones got past you.",
+    "move": "statements"
+   },
+   {
+    "option": 1,
+    "text": "Four",
+    "right": false,
+    "why": "You counted 1 more than there are: a false one got past you.",
+    "move": "statements"
+   },
+   {
+    "option": 2,
+    "text": "Three",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "Two",
+    "right": false,
+    "why": "You counted 1 fewer: a true one looked wrong to you.",
+    "move": "statements"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 1,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "99676f3a-df19-43b8-9629-02727d6ae804",
+  "version": 1,
+  "kind": "eliminate",
+  "status": "checked",
+  "record": {
+   "kind": "eliminate",
+   "members": [
+    {
+     "name": "(i)",
+     "text": "No non-living object exhibits metabolism.",
+     "verdict": true,
+     "why": "True: metabolism is a defining feature of living organisms."
+    },
+    {
+     "name": "(ii)",
+     "text": "Isolated metabolic reactions in vitro are living things.",
+     "verdict": false,
+     "why": "False.",
+     "fix": "Metabolic reactions in a test tube are **not living things**, though they are surely living reactions."
+    },
+    {
+     "name": "(iii)",
+     "text": "Cellular organisation is a defining property of living organisms.",
+     "verdict": true,
+     "why": "True: cellular organisation of the body is a defining feature of life forms."
+    },
+    {
+     "name": "(iv)",
+     "text": "Human beings are the only organisms aware of themselves, i.e., they have self-consciousness.",
+     "verdict": true,
+     "why": "True: the notes say human beings are the only organisms aware of themselves."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "eliminate",
+   "moves": [
+    {
+     "kind": "members",
+     "tag": "Judge each statement",
+     "pri": 1
+    },
+    {
+     "kind": "options",
+     "tag": "Strike options"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "members",
+     "name": "Judge each item"
+    },
+    {
+     "kind": "options",
+     "name": "Strike options"
+    }
+   ],
+   "theory": {
+    "answer": 0,
+    "options": [
+     "(i), (iii) & (iv)",
+     "(i), (ii), (iii) & (iv)",
+     "(ii), (iii) & (iv)",
+     "(i) & (iii)"
+    ],
+    "item": {
+     "kind": "eliminate",
+     "members": [
+      {
+       "name": "(i)",
+       "text": "No non-living object exhibits metabolism.",
+       "verdict": true,
+       "why": "True: metabolism is a defining feature of living organisms."
+      },
+      {
+       "name": "(ii)",
+       "text": "Isolated metabolic reactions in vitro are living things.",
+       "verdict": false,
+       "why": "False.",
+       "fix": "Metabolic reactions in a test tube are **not living things**, though they are surely living reactions."
+      },
+      {
+       "name": "(iii)",
+       "text": "Cellular organisation is a defining property of living organisms.",
+       "verdict": true,
+       "why": "True: cellular organisation of the body is a defining feature of life forms."
+      },
+      {
+       "name": "(iv)",
+       "text": "Human beings are the only organisms aware of themselves, i.e., they have self-consciousness.",
+       "verdict": true,
+       "why": "True: the notes say human beings are the only organisms aware of themselves."
+      }
+     ],
+     "id": "99676f3a-df19-43b8-9629-02727d6ae804",
+     "options": [
+      [
+       "(i)",
+       "(iii)",
+       "(iv)"
+      ],
+      [
+       "(i)",
+       "(ii)",
+       "(iii)",
+       "(iv)"
+      ],
+      [
+       "(ii)",
+       "(iii)",
+       "(iv)"
+      ],
+      [
+       "(i)",
+       "(iii)"
+      ]
+     ],
+     "correct": 0,
+     "correct_letter": "A",
+     "option_text": [
+      "(i), (iii) & (iv)",
+      "(i), (ii), (iii) & (iv)",
+      "(ii), (iii) & (iv)",
+      "(i) & (iii)"
+     ],
+     "variant": "statements",
+     "strike_missing": true
+    }
+   }
+  },
+  "method_key": "theory:which_statements",
+  "signature": "theory:which_statements@c3d4e5f6-a7b8-4c3d-a1f2-23456789abcd",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Read the following statements:\n(i) No non-living object exhibits metabolism.\n(ii) Isolated metabolic reactions in vitro are living things.\n(iii) Cellular organisation is a defining property of living organisms.\n(iv) Human beings are the only organisms aware of themselves, i.e., they have self-consciousness.\nWhich of the statements are correct?",
+   "options_text": [
+    "(i), (iii) & (iv)",
+    "(i), (ii), (iii) & (iv)",
+    "(ii), (iii) & (iv)",
+    "(i) & (iii)"
+   ],
+   "correct_index": 0,
+   "correct_text": "(i), (iii) & (iv)"
+  },
+  "answer": {
+   "text": "(i), (iii) & (iv)"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 0,
+    "derived_index": 0,
+    "letter": 0
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "(i), (iii) & (iv)",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "(i), (ii), (iii) & (iv)",
+    "right": false,
+    "why": "This option includes (ii) (Isolated metabolic reactions in vitro are living things.). Metabolic reactions in a test tube are **not living things**, though they are surely living reactions.",
+    "move": "members"
+   },
+   {
+    "option": 2,
+    "text": "(ii), (iii) & (iv)",
+    "right": false,
+    "why": "This option includes (ii) (Isolated metabolic reactions in vitro are living things.). Metabolic reactions in a test tube are **not living things**, though they are surely living reactions.",
+    "move": "members"
+   },
+   {
+    "option": 3,
+    "text": "(i) & (iii)",
+    "right": false,
+    "why": "Everything in it is right, but it leaves out (iv) (Human beings are the only organisms aware of themselves, i.e., they have self-consciousness.), which is right too. The answer has to list all of them.",
+    "move": "options"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 5,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "df54c50b-1292-4e9e-8057-3aa47417ab14",
+  "version": 1,
+  "kind": "eliminate",
+  "status": "checked",
+  "record": {
+   "kind": "eliminate",
+   "members": [
+    {
+     "name": "A",
+     "text": "Cats and dogs belong to the family Felidae.",
+     "verdict": false,
+     "why": "False.",
+     "fix": "Cats are in **Felidae**; dogs are in **Canidae**."
+    },
+    {
+     "name": "B",
+     "text": "Families like Convolvulaceae and Solanaceae belong to the order Polymoniales.",
+     "verdict": true,
+     "why": "True: both are included in the order Polymoniales, on floral characters."
+    },
+    {
+     "name": "C",
+     "text": "Panthera represents a higher level of taxon than leo.",
+     "verdict": true,
+     "why": "True: Panthera is a genus, leo a species."
+    },
+    {
+     "name": "D",
+     "text": "Panthera, Felis and Canis belong to the same family.",
+     "verdict": false,
+     "why": "False.",
+     "fix": "Panthera and Felis are in **Felidae**; Canis is in **Canidae**."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "eliminate",
+   "moves": [
+    {
+     "kind": "members",
+     "tag": "Judge each statement",
+     "pri": 1
+    },
+    {
+     "kind": "options",
+     "tag": "Strike options"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "members",
+     "name": "Judge each item"
+    },
+    {
+     "kind": "options",
+     "name": "Strike options"
+    }
+   ],
+   "theory": {
+    "answer": 1,
+    "options": [
+     "A and B",
+     "B and C",
+     "C and D",
+     "A and D"
+    ],
+    "item": {
+     "kind": "eliminate",
+     "members": [
+      {
+       "name": "A",
+       "text": "Cats and dogs belong to the family Felidae.",
+       "verdict": false,
+       "why": "False.",
+       "fix": "Cats are in **Felidae**; dogs are in **Canidae**."
+      },
+      {
+       "name": "B",
+       "text": "Families like Convolvulaceae and Solanaceae belong to the order Polymoniales.",
+       "verdict": true,
+       "why": "True: both are included in the order Polymoniales, on floral characters."
+      },
+      {
+       "name": "C",
+       "text": "Panthera represents a higher level of taxon than leo.",
+       "verdict": true,
+       "why": "True: Panthera is a genus, leo a species."
+      },
+      {
+       "name": "D",
+       "text": "Panthera, Felis and Canis belong to the same family.",
+       "verdict": false,
+       "why": "False.",
+       "fix": "Panthera and Felis are in **Felidae**; Canis is in **Canidae**."
+      }
+     ],
+     "id": "df54c50b-1292-4e9e-8057-3aa47417ab14",
+     "options": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "correct": 1,
+     "correct_letter": "B",
+     "option_text": [
+      "A and B",
+      "B and C",
+      "C and D",
+      "A and D"
+     ],
+     "variant": "statements",
+     "strike_missing": true
+    }
+   }
+  },
+  "method_key": "theory:which_statements",
+  "signature": "theory:which_statements@d4e5f6a7-b8c9-4d4e-b2a3-3456789abcde",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Read the following statements:\nA. Cats and dogs belong to the family Felidae.\nB. Families like Convolvulaceae and Solanaceae belong to the order Polymoniales.\nC. Panthera represents a higher level of taxon than leo.\nD. Panthera, Felis and Canis belong to the same family.\nWhich statements are correct?",
+   "options_text": [
+    "A and B",
+    "B and C",
+    "C and D",
+    "A and D"
+   ],
+   "correct_index": 1,
+   "correct_text": "B and C"
+  },
+  "answer": {
+   "text": "B and C"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 1,
+    "derived_index": 1,
+    "letter": 1
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "A and B",
+    "right": false,
+    "why": "This option includes A (Cats and dogs belong to the family Felidae.). Cats are in **Felidae**; dogs are in **Canidae**.",
+    "move": "members"
+   },
+   {
+    "option": 1,
+    "text": "B and C",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "C and D",
+    "right": false,
+    "why": "This option includes D (Panthera, Felis and Canis belong to the same family.). Panthera and Felis are in **Felidae**; Canis is in **Canidae**.",
+    "move": "members"
+   },
+   {
+    "option": 3,
+    "text": "A and D",
+    "right": false,
+    "why": "This option includes A (Cats and dogs belong to the family Felidae.) (and 1 more wrong one). Cats are in **Felidae**; dogs are in **Canidae**.",
+    "move": "members"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 1,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "93673396-2120-471d-8ee9-247bd682371a",
+  "version": 1,
+  "kind": "eliminate",
+  "status": "checked",
+  "record": {
+   "kind": "eliminate",
+   "members": [
+    {
+     "name": "A",
+     "text": "Definition of biological species was given by Ernst Mayr.",
+     "verdict": true,
+     "why": "True: Ernst Mayr gave the biological species concept."
+    },
+    {
+     "name": "B",
+     "text": "Photoperiod does not affect reproduction in plants.",
+     "verdict": false,
+     "why": "False.",
+     "fix": "Photoperiod **affects** reproduction in seasonal breeders, both plants and animals."
+    },
+    {
+     "name": "C",
+     "text": "Binomial nomenclature system was given by R.H. Whittaker.",
+     "verdict": false,
+     "why": "False.",
+     "fix": "Binomial nomenclature was given by **Carolus Linnaeus**."
+    },
+    {
+     "name": "D",
+     "text": "In unicellular organisms, reproduction is synonymous with growth.",
+     "verdict": true,
+     "why": "True: in unicellular organisms growth (more cells) and reproduction are the same."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "eliminate",
+   "moves": [
+    {
+     "kind": "members",
+     "tag": "Judge each statement",
+     "pri": 1
+    },
+    {
+     "kind": "options",
+     "tag": "Strike options"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "members",
+     "name": "Judge each item"
+    },
+    {
+     "kind": "options",
+     "name": "Strike options"
+    }
+   ],
+   "theory": {
+    "answer": 2,
+    "options": [
+     "B and C",
+     "C and D",
+     "A and D",
+     "A and B"
+    ],
+    "item": {
+     "kind": "eliminate",
+     "members": [
+      {
+       "name": "A",
+       "text": "Definition of biological species was given by Ernst Mayr.",
+       "verdict": true,
+       "why": "True: Ernst Mayr gave the biological species concept."
+      },
+      {
+       "name": "B",
+       "text": "Photoperiod does not affect reproduction in plants.",
+       "verdict": false,
+       "why": "False.",
+       "fix": "Photoperiod **affects** reproduction in seasonal breeders, both plants and animals."
+      },
+      {
+       "name": "C",
+       "text": "Binomial nomenclature system was given by R.H. Whittaker.",
+       "verdict": false,
+       "why": "False.",
+       "fix": "Binomial nomenclature was given by **Carolus Linnaeus**."
+      },
+      {
+       "name": "D",
+       "text": "In unicellular organisms, reproduction is synonymous with growth.",
+       "verdict": true,
+       "why": "True: in unicellular organisms growth (more cells) and reproduction are the same."
+      }
+     ],
+     "id": "93673396-2120-471d-8ee9-247bd682371a",
+     "options": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "correct": 2,
+     "correct_letter": "C",
+     "option_text": [
+      "B and C",
+      "C and D",
+      "A and D",
+      "A and B"
+     ],
+     "variant": "statements",
+     "strike_missing": true
+    }
+   }
+  },
+  "method_key": "theory:which_statements",
+  "signature": "theory:which_statements@d4e5f6a7-b8c9-4d4e-b2a3-3456789abcde",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Study the four statements (A–D) given below and select the two correct ones out of them:\nA. Definition of biological species was given by Ernst Mayr.\nB. Photoperiod does not affect reproduction in plants.\nC. Binomial nomenclature system was given by R.H. Whittaker.\nD. In unicellular organisms, reproduction is synonymous with growth.\nThe two correct statements are",
+   "options_text": [
+    "B and C",
+    "C and D",
+    "A and D",
+    "A and B"
+   ],
+   "correct_index": 2,
+   "correct_text": "A and D"
+  },
+  "answer": {
+   "text": "A and D"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 2,
+    "derived_index": 2,
+    "letter": 2
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "B and C",
+    "right": false,
+    "why": "This option includes B (Photoperiod does not affect reproduction in plants.) (and 1 more wrong one). Photoperiod **affects** reproduction in seasonal breeders, both plants and animals.",
+    "move": "members"
+   },
+   {
+    "option": 1,
+    "text": "C and D",
+    "right": false,
+    "why": "This option includes C (Binomial nomenclature system was given by R.H. Whittaker.). Binomial nomenclature was given by **Carolus Linnaeus**.",
+    "move": "members"
+   },
+   {
+    "option": 2,
+    "text": "A and D",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "A and B",
+    "right": false,
+    "why": "This option includes B (Photoperiod does not affect reproduction in plants.). Photoperiod **affects** reproduction in seasonal breeders, both plants and animals.",
+    "move": "members"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 2,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "2394bddb-9584-4862-b90e-a8bad1fc455d",
+  "version": 1,
+  "kind": "eliminate",
+  "status": "checked",
+  "record": {
+   "kind": "eliminate",
+   "columns": {
+    "left": {
+     "a": "Binomial nomenclature",
+     "b": "Generic name",
+     "c": "Family",
+     "d": "Systema naturae"
+    },
+    "right": {
+     "i": "Carolus Linnaeus",
+     "ii": "Muscidae",
+     "iii": "Panthera"
+    }
+   },
+   "key": {
+    "a": "i",
+    "b": "iii",
+    "c": "ii",
+    "d": "i"
+   },
+   "notes": {
+    "a": "Linnaeus gave binomial nomenclature.",
+    "b": "Panthera is a genus.",
+    "c": "Muscidae is the housefly's family.",
+    "d": "Systema Naturae is the book Linnaeus published it in."
+   }
+  },
+  "flow": {
+   "kind": "eliminate",
+   "moves": [
+    {
+     "kind": "members",
+     "tag": "Judge each pair",
+     "pri": 1
+    },
+    {
+     "kind": "options",
+     "tag": "Strike options"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "members",
+     "name": "Judge each item"
+    },
+    {
+     "kind": "options",
+     "name": "Strike options"
+    }
+   ],
+   "theory": {
+    "answer": 1,
+    "options": [
+     "a(i), b(iii), c(iii), d(ii)",
+     "a(i), b(iii), c(ii), d(i)",
+     "a(ii), b(i), c(i), d(iii)",
+     "a(iii), b(i), c(ii), d(i)"
+    ],
+    "item": {
+     "kind": "eliminate",
+     "columns": {
+      "left": {
+       "a": "Binomial nomenclature",
+       "b": "Generic name",
+       "c": "Family",
+       "d": "Systema naturae"
+      },
+      "right": {
+       "i": "Carolus Linnaeus",
+       "ii": "Muscidae",
+       "iii": "Panthera"
+      }
+     },
+     "key": {
+      "a": "i",
+      "b": "iii",
+      "c": "ii",
+      "d": "i"
+     },
+     "notes": {
+      "a": "Linnaeus gave binomial nomenclature.",
+      "b": "Panthera is a genus.",
+      "c": "Muscidae is the housefly's family.",
+      "d": "Systema Naturae is the book Linnaeus published it in."
+     },
+     "id": "2394bddb-9584-4862-b90e-a8bad1fc455d",
+     "options": [
+      [
+       "a(i)",
+       "b(iii)",
+       "c(iii)",
+       "d(ii)"
+      ],
+      [
+       "a(i)",
+       "b(iii)",
+       "c(ii)",
+       "d(i)"
+      ],
+      [
+       "a(ii)",
+       "b(i)",
+       "c(i)",
+       "d(iii)"
+      ],
+      [
+       "a(iii)",
+       "b(i)",
+       "c(ii)",
+       "d(i)"
+      ]
+     ],
+     "correct": 1,
+     "correct_letter": "B",
+     "members": [
+      {
+       "name": "a(i)",
+       "text": "Binomial nomenclature → Carolus Linnaeus",
+       "verdict": true,
+       "why": "Binomial nomenclature goes with Carolus Linnaeus. Linnaeus gave binomial nomenclature."
+      },
+      {
+       "name": "a(ii)",
+       "text": "Binomial nomenclature → Muscidae",
+       "verdict": false,
+       "why": "Binomial nomenclature goes with (i) Carolus Linnaeus, not Muscidae. Linnaeus gave binomial nomenclature."
+      },
+      {
+       "name": "a(iii)",
+       "text": "Binomial nomenclature → Panthera",
+       "verdict": false,
+       "why": "Binomial nomenclature goes with (i) Carolus Linnaeus, not Panthera. Linnaeus gave binomial nomenclature."
+      },
+      {
+       "name": "b(i)",
+       "text": "Generic name → Carolus Linnaeus",
+       "verdict": false,
+       "why": "Generic name goes with (iii) Panthera, not Carolus Linnaeus. Panthera is a genus."
+      },
+      {
+       "name": "b(iii)",
+       "text": "Generic name → Panthera",
+       "verdict": true,
+       "why": "Generic name goes with Panthera. Panthera is a genus."
+      },
+      {
+       "name": "c(i)",
+       "text": "Family → Carolus Linnaeus",
+       "verdict": false,
+       "why": "Family goes with (ii) Muscidae, not Carolus Linnaeus. Muscidae is the housefly's family."
+      },
+      {
+       "name": "c(ii)",
+       "text": "Family → Muscidae",
+       "verdict": true,
+       "why": "Family goes with Muscidae. Muscidae is the housefly's family."
+      },
+      {
+       "name": "c(iii)",
+       "text": "Family → Panthera",
+       "verdict": false,
+       "why": "Family goes with (ii) Muscidae, not Panthera. Muscidae is the housefly's family."
+      },
+      {
+       "name": "d(i)",
+       "text": "Systema naturae → Carolus Linnaeus",
+       "verdict": true,
+       "why": "Systema naturae goes with Carolus Linnaeus. Systema Naturae is the book Linnaeus published it in."
+      },
+      {
+       "name": "d(ii)",
+       "text": "Systema naturae → Muscidae",
+       "verdict": false,
+       "why": "Systema naturae goes with (i) Carolus Linnaeus, not Muscidae. Systema Naturae is the book Linnaeus published it in."
+      },
+      {
+       "name": "d(iii)",
+       "text": "Systema naturae → Panthera",
+       "verdict": false,
+       "why": "Systema naturae goes with (i) Carolus Linnaeus, not Panthera. Systema Naturae is the book Linnaeus published it in."
+      }
+     ],
+     "option_text": [
+      "a(i), b(iii), c(iii), d(ii)",
+      "a(i), b(iii), c(ii), d(i)",
+      "a(ii), b(i), c(i), d(iii)",
+      "a(iii), b(i), c(ii), d(i)"
+     ],
+     "variant": "match",
+     "strike_missing": true
+    }
+   }
+  },
+  "method_key": "theory:match",
+  "signature": "theory:match@f6a7b8c9-d0e1-4f6a-d4c5-56789abcdef0",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Match the following columns\nColumn-I\na. Binomial nomenclature\nb. Generic name\nc. Family\nd. Systema naturae\nColumn-II\n(i) Carolus Linnaeus\n(ii) Muscidae\n(iii) Panthera",
+   "options_text": [
+    "a(i), b(iii), c(iii), d(ii)",
+    "a(i), b(iii), c(ii), d(i)",
+    "a(ii), b(i), c(i), d(iii)",
+    "a(iii), b(i), c(ii), d(i)"
+   ],
+   "correct_index": 1,
+   "correct_text": "a(i), b(iii), c(ii), d(i)"
+  },
+  "answer": {
+   "text": "a(i), b(iii), c(ii), d(i)"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 1,
+    "derived_index": 1,
+    "letter": 1
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "a(i), b(iii), c(iii), d(ii)",
+    "right": false,
+    "why": "This option pairs Family → Panthera (and 1 more wrong pair). Family goes with (ii) Muscidae, not Panthera. Muscidae is the housefly's family.",
+    "move": "members"
+   },
+   {
+    "option": 1,
+    "text": "a(i), b(iii), c(ii), d(i)",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "a(ii), b(i), c(i), d(iii)",
+    "right": false,
+    "why": "This option pairs Binomial nomenclature → Muscidae (and 3 more wrong pairs). Binomial nomenclature goes with (i) Carolus Linnaeus, not Muscidae. Linnaeus gave binomial nomenclature.",
+    "move": "members"
+   },
+   {
+    "option": 3,
+    "text": "a(iii), b(i), c(ii), d(i)",
+    "right": false,
+    "why": "This option pairs Binomial nomenclature → Panthera (and 1 more wrong pair). Binomial nomenclature goes with (i) Carolus Linnaeus, not Panthera. Linnaeus gave binomial nomenclature.",
+    "move": "members"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 6,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "f0631a9c-ef84-460c-ab60-5dce45ca5419",
+  "version": 1,
+  "kind": "eliminate",
+  "status": "checked",
+  "record": {
+   "kind": "eliminate",
+   "columns": {
+    "left": {
+     "a": "Ex-situ conservation",
+     "b": "Quick referral system",
+     "c": "Preserved plants and animals",
+     "d": "Actual account of habitat and distribution of plants of a given area"
+    },
+    "right": {
+     "i": "Central National Herbarium",
+     "ii": "Museum",
+     "iii": "Flora",
+     "iv": "Royal Botanic Gardens, Kew"
+    }
+   },
+   "key": {
+    "a": "iv",
+    "b": "i",
+    "c": "ii",
+    "d": "iii"
+   },
+   "notes": {
+    "a": "Botanical gardens grow plants outside their natural habitat.",
+    "b": "A herbarium is a quick referral system in taxonomy.",
+    "c": "Museums keep preserved plant and animal specimens.",
+    "d": "That is the definition of a flora."
+   }
+  },
+  "flow": {
+   "kind": "eliminate",
+   "moves": [
+    {
+     "kind": "members",
+     "tag": "Judge each pair",
+     "pri": 1
+    },
+    {
+     "kind": "options",
+     "tag": "Strike options"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "members",
+     "name": "Judge each item"
+    },
+    {
+     "kind": "options",
+     "name": "Strike options"
+    }
+   ],
+   "theory": {
+    "answer": 3,
+    "options": [
+     "a(ii), b(iii), c(iv), d(i)",
+     "a(i), b(iv), c(ii), d(iii)",
+     "a(iv), b(i), c(iii), d(ii)",
+     "a(iv), b(i), c(ii), d(iii)"
+    ],
+    "item": {
+     "kind": "eliminate",
+     "columns": {
+      "left": {
+       "a": "Ex-situ conservation",
+       "b": "Quick referral system",
+       "c": "Preserved plants and animals",
+       "d": "Actual account of habitat and distribution of plants of a given area"
+      },
+      "right": {
+       "i": "Central National Herbarium",
+       "ii": "Museum",
+       "iii": "Flora",
+       "iv": "Royal Botanic Gardens, Kew"
+      }
+     },
+     "key": {
+      "a": "iv",
+      "b": "i",
+      "c": "ii",
+      "d": "iii"
+     },
+     "notes": {
+      "a": "Botanical gardens grow plants outside their natural habitat.",
+      "b": "A herbarium is a quick referral system in taxonomy.",
+      "c": "Museums keep preserved plant and animal specimens.",
+      "d": "That is the definition of a flora."
+     },
+     "id": "f0631a9c-ef84-460c-ab60-5dce45ca5419",
+     "options": [
+      [
+       "a(ii)",
+       "b(iii)",
+       "c(iv)",
+       "d(i)"
+      ],
+      [
+       "a(i)",
+       "b(iv)",
+       "c(ii)",
+       "d(iii)"
+      ],
+      [
+       "a(iv)",
+       "b(i)",
+       "c(iii)",
+       "d(ii)"
+      ],
+      [
+       "a(iv)",
+       "b(i)",
+       "c(ii)",
+       "d(iii)"
+      ]
+     ],
+     "correct": 3,
+     "correct_letter": "D",
+     "members": [
+      {
+       "name": "a(i)",
+       "text": "Ex-situ conservation → Central National Herbarium",
+       "verdict": false,
+       "why": "Ex-situ conservation goes with (iv) Royal Botanic Gardens, Kew, not Central National Herbarium. Botanical gardens grow plants outside their natural habitat."
+      },
+      {
+       "name": "a(ii)",
+       "text": "Ex-situ conservation → Museum",
+       "verdict": false,
+       "why": "Ex-situ conservation goes with (iv) Royal Botanic Gardens, Kew, not Museum. Botanical gardens grow plants outside their natural habitat."
+      },
+      {
+       "name": "a(iv)",
+       "text": "Ex-situ conservation → Royal Botanic Gardens, Kew",
+       "verdict": true,
+       "why": "Ex-situ conservation goes with Royal Botanic Gardens, Kew. Botanical gardens grow plants outside their natural habitat."
+      },
+      {
+       "name": "b(i)",
+       "text": "Quick referral system → Central National Herbarium",
+       "verdict": true,
+       "why": "Quick referral system goes with Central National Herbarium. A herbarium is a quick referral system in taxonomy."
+      },
+      {
+       "name": "b(iii)",
+       "text": "Quick referral system → Flora",
+       "verdict": false,
+       "why": "Quick referral system goes with (i) Central National Herbarium, not Flora. A herbarium is a quick referral system in taxonomy."
+      },
+      {
+       "name": "b(iv)",
+       "text": "Quick referral system → Royal Botanic Gardens, Kew",
+       "verdict": false,
+       "why": "Quick referral system goes with (i) Central National Herbarium, not Royal Botanic Gardens, Kew. A herbarium is a quick referral system in taxonomy."
+      },
+      {
+       "name": "c(ii)",
+       "text": "Preserved plants and animals → Museum",
+       "verdict": true,
+       "why": "Preserved plants and animals goes with Museum. Museums keep preserved plant and animal specimens."
+      },
+      {
+       "name": "c(iii)",
+       "text": "Preserved plants and animals → Flora",
+       "verdict": false,
+       "why": "Preserved plants and animals goes with (ii) Museum, not Flora. Museums keep preserved plant and animal specimens."
+      },
+      {
+       "name": "c(iv)",
+       "text": "Preserved plants and animals → Royal Botanic Gardens, Kew",
+       "verdict": false,
+       "why": "Preserved plants and animals goes with (ii) Museum, not Royal Botanic Gardens, Kew. Museums keep preserved plant and animal specimens."
+      },
+      {
+       "name": "d(i)",
+       "text": "Actual account of habitat and distribution of plants of a given area → Central National Herbarium",
+       "verdict": false,
+       "why": "Actual account of habitat and distribution of plants of a given area goes with (iii) Flora, not Central National Herbarium. That is the definition of a flora."
+      },
+      {
+       "name": "d(ii)",
+       "text": "Actual account of habitat and distribution of plants of a given area → Museum",
+       "verdict": false,
+       "why": "Actual account of habitat and distribution of plants of a given area goes with (iii) Flora, not Museum. That is the definition of a flora."
+      },
+      {
+       "name": "d(iii)",
+       "text": "Actual account of habitat and distribution of plants of a given area → Flora",
+       "verdict": true,
+       "why": "Actual account of habitat and distribution of plants of a given area goes with Flora. That is the definition of a flora."
+      }
+     ],
+     "option_text": [
+      "a(ii), b(iii), c(iv), d(i)",
+      "a(i), b(iv), c(ii), d(iii)",
+      "a(iv), b(i), c(iii), d(ii)",
+      "a(iv), b(i), c(ii), d(iii)"
+     ],
+     "variant": "match",
+     "strike_missing": true
+    }
+   }
+  },
+  "method_key": "theory:match",
+  "signature": "theory:match@c3d4e5f6-a7b8-4c3d-a1f2-23456789abcd",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Select the correct match.\nColumn I\na. Ex-situ conservation\nb. Quick referral system\nc. Preserved plants and animals\nd. Actual account of habitat and distribution of plants of a given area\nColumn II\n(i) Central National Herbarium\n(ii) Museum\n(iii) Flora\n(iv) Royal Botanic Gardens, Kew",
+   "options_text": [
+    "a(ii), b(iii), c(iv), d(i)",
+    "a(i), b(iv), c(ii), d(iii)",
+    "a(iv), b(i), c(iii), d(ii)",
+    "a(iv), b(i), c(ii), d(iii)"
+   ],
+   "correct_index": 3,
+   "correct_text": "a(iv), b(i), c(ii), d(iii)"
+  },
+  "answer": {
+   "text": "a(iv), b(i), c(ii), d(iii)"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 3,
+    "derived_index": 3,
+    "letter": 3
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "a(ii), b(iii), c(iv), d(i)",
+    "right": false,
+    "why": "This option pairs Ex-situ conservation → Museum (and 3 more wrong pairs). Ex-situ conservation goes with (iv) Royal Botanic Gardens, Kew, not Museum. Botanical gardens grow plants outside their natural habitat.",
+    "move": "members"
+   },
+   {
+    "option": 1,
+    "text": "a(i), b(iv), c(ii), d(iii)",
+    "right": false,
+    "why": "This option pairs Ex-situ conservation → Central National Herbarium (and 1 more wrong pair). Ex-situ conservation goes with (iv) Royal Botanic Gardens, Kew, not Central National Herbarium. Botanical gardens grow plants outside their natural habitat.",
+    "move": "members"
+   },
+   {
+    "option": 2,
+    "text": "a(iv), b(i), c(iii), d(ii)",
+    "right": false,
+    "why": "This option pairs Preserved plants and animals → Flora (and 1 more wrong pair). Preserved plants and animals goes with (ii) Museum, not Flora. Museums keep preserved plant and animal specimens.",
+    "move": "members"
+   },
+   {
+    "option": 3,
+    "text": "a(iv), b(i), c(ii), d(iii)",
+    "right": true,
+    "why": null,
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 2,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "e871de37-fb89-4cec-b166-78e8bbfb2205",
+  "version": 1,
+  "kind": "pick_one",
+  "status": "checked",
+  "record": {
+   "kind": "pick_one",
+   "want": false,
+   "judged": [
+    {
+     "verdict": true,
+     "why": "Biological names are Latin or Latinised, whatever their origin."
+    },
+    {
+     "verdict": true,
+     "why": "The author's name comes after the specific epithet, abbreviated (e.g. Linn.)."
+    },
+    {
+     "verdict": false,
+     "why": "Not a rule.",
+     "fix": "When handwritten, the two words are **underlined** separately; local names are never used instead."
+    },
+    {
+     "verdict": true,
+     "why": "Generally in Latin and printed in italics."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "pick_one",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each option",
+     "pri": 1
+    },
+    {
+     "kind": "pick",
+     "tag": "Pick"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "pick",
+     "name": "Pick"
+    }
+   ],
+   "theory": {
+    "answer": 2,
+    "options": [
+     "They are Latinised or derived from Latin irrespective of their origin",
+     "The author's name is written at the end in an abbreviated form",
+     "Local names may be used instead when names are handwritten",
+     "They are generally in Latin and written in italics"
+    ],
+    "item": {
+     "kind": "pick_one",
+     "want": false,
+     "judged": [
+      {
+       "verdict": true,
+       "why": "Biological names are Latin or Latinised, whatever their origin."
+      },
+      {
+       "verdict": true,
+       "why": "The author's name comes after the specific epithet, abbreviated (e.g. Linn.)."
+      },
+      {
+       "verdict": false,
+       "why": "Not a rule.",
+       "fix": "When handwritten, the two words are **underlined** separately; local names are never used instead."
+      },
+      {
+       "verdict": true,
+       "why": "Generally in Latin and printed in italics."
+      }
+     ],
+     "id": "e871de37-fb89-4cec-b166-78e8bbfb2205",
+     "options": [
+      "They are Latinised or derived from Latin irrespective of their origin",
+      "The author's name is written at the end in an abbreviated form",
+      "Local names may be used instead when names are handwritten",
+      "They are generally in Latin and written in italics"
+     ],
+     "correct": 2,
+     "correct_letter": "C",
+     "cue": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  "method_key": "theory:pick_one",
+  "signature": "theory:pick_one@e5f6a7b8-c9d0-4e5f-c3b4-456789abcdef",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Which of the following statements about biological names is incorrect?",
+   "options_text": [
+    "They are Latinised or derived from Latin irrespective of their origin",
+    "The author's name is written at the end in an abbreviated form",
+    "Local names may be used instead when names are handwritten",
+    "They are generally in Latin and written in italics"
+   ],
+   "correct_index": 2,
+   "correct_text": "Local names may be used instead when names are handwritten"
+  },
+  "answer": {
+   "text": "Local names may be used instead when names are handwritten"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 2,
+    "derived_index": 2,
+    "letter": 2
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "They are Latinised or derived from Latin irrespective of their origin",
+    "right": false,
+    "why": "That statement is true: Biological names are Latin or Latinised, whatever their origin. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 1,
+    "text": "The author's name is written at the end in an abbreviated form",
+    "right": false,
+    "why": "That statement is true: The author's name comes after the specific epithet, abbreviated (e.g. Linn.). The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 2,
+    "text": "Local names may be used instead when names are handwritten",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 3,
+    "text": "They are generally in Latin and written in italics",
+    "right": false,
+    "why": "That statement is true: Generally in Latin and printed in italics. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 4,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "b8d83f0b-c11d-47a8-82c5-0f0e9e826aea",
+  "version": 1,
+  "kind": "pick_one",
+  "status": "checked",
+  "record": {
+   "kind": "pick_one",
+   "want": false,
+   "judged": [
+    {
+     "verdict": true,
+     "why": "Members of a species can interbreed and have fertile offspring."
+    },
+    {
+     "verdict": false,
+     "why": "It is the reverse.",
+     "fix": "Gene flow **does** occur between populations of a species (they interbreed)."
+    },
+    {
+     "verdict": true,
+     "why": "A species is reproductively isolated from other species."
+    },
+    {
+     "verdict": true,
+     "why": "Members of a species vary."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "pick_one",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each option",
+     "pri": 1
+    },
+    {
+     "kind": "pick",
+     "tag": "Pick"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "pick",
+     "name": "Pick"
+    }
+   ],
+   "theory": {
+    "answer": 1,
+    "options": [
+     "Members of a species can interbreed",
+     "Gene flow does not occur between the populations of a species",
+     "Each species is reproductively isolated from every other species",
+     "Variations occur among members of a species"
+    ],
+    "item": {
+     "kind": "pick_one",
+     "want": false,
+     "judged": [
+      {
+       "verdict": true,
+       "why": "Members of a species can interbreed and have fertile offspring."
+      },
+      {
+       "verdict": false,
+       "why": "It is the reverse.",
+       "fix": "Gene flow **does** occur between populations of a species (they interbreed)."
+      },
+      {
+       "verdict": true,
+       "why": "A species is reproductively isolated from other species."
+      },
+      {
+       "verdict": true,
+       "why": "Members of a species vary."
+      }
+     ],
+     "id": "b8d83f0b-c11d-47a8-82c5-0f0e9e826aea",
+     "options": [
+      "Members of a species can interbreed",
+      "Gene flow does not occur between the populations of a species",
+      "Each species is reproductively isolated from every other species",
+      "Variations occur among members of a species"
+     ],
+     "correct": 1,
+     "correct_letter": "B",
+     "cue": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  "method_key": "theory:pick_one",
+  "signature": "theory:pick_one@d4e5f6a7-b8c9-4d4e-b2a3-3456789abcde",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Which of the following is not true for a species?",
+   "options_text": [
+    "Members of a species can interbreed",
+    "Gene flow does not occur between the populations of a species",
+    "Each species is reproductively isolated from every other species",
+    "Variations occur among members of a species"
+   ],
+   "correct_index": 1,
+   "correct_text": "Gene flow does not occur between the populations of a species"
+  },
+  "answer": {
+   "text": "Gene flow does not occur between the populations of a species"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 1,
+    "derived_index": 1,
+    "letter": 1
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Members of a species can interbreed",
+    "right": false,
+    "why": "That statement is true: Members of a species can interbreed and have fertile offspring. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 1,
+    "text": "Gene flow does not occur between the populations of a species",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "Each species is reproductively isolated from every other species",
+    "right": false,
+    "why": "That statement is true: A species is reproductively isolated from other species. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 3,
+    "text": "Variations occur among members of a species",
+    "right": false,
+    "why": "That statement is true: Members of a species vary. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 0,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "0f9b9e25-80f5-4151-a29e-490a1327296c",
+  "version": 1,
+  "kind": "pick_one",
+  "status": "checked",
+  "record": {
+   "kind": "pick_one",
+   "want": false,
+   "judged": [
+    {
+     "verdict": false,
+     "why": "Scientific names are the opposite of common names.",
+     "fix": "Scientific names replace local or **common names**, which differ from place to place."
+    },
+    {
+     "verdict": true,
+     "why": "Each organism has only one scientific name."
+    },
+    {
+     "verdict": true,
+     "why": "Two components: the generic name and the specific epithet."
+    },
+    {
+     "verdict": true,
+     "why": "They are accepted all over the world."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "pick_one",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each option",
+     "pri": 1
+    },
+    {
+     "kind": "pick",
+     "tag": "Pick"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "pick",
+     "name": "Pick"
+    }
+   ],
+   "theory": {
+    "answer": 0,
+    "options": [
+     "These are also known as common names",
+     "These ensure that each organism has only one name",
+     "These have two components – the generic name and specific epithet",
+     "These are universally accepted names"
+    ],
+    "item": {
+     "kind": "pick_one",
+     "want": false,
+     "judged": [
+      {
+       "verdict": false,
+       "why": "Scientific names are the opposite of common names.",
+       "fix": "Scientific names replace local or **common names**, which differ from place to place."
+      },
+      {
+       "verdict": true,
+       "why": "Each organism has only one scientific name."
+      },
+      {
+       "verdict": true,
+       "why": "Two components: the generic name and the specific epithet."
+      },
+      {
+       "verdict": true,
+       "why": "They are accepted all over the world."
+      }
+     ],
+     "id": "0f9b9e25-80f5-4151-a29e-490a1327296c",
+     "options": [
+      "These are also known as common names",
+      "These ensure that each organism has only one name",
+      "These have two components – the generic name and specific epithet",
+      "These are universally accepted names"
+     ],
+     "correct": 0,
+     "correct_letter": "A",
+     "cue": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  "method_key": "theory:pick_one",
+  "signature": "theory:pick_one@c3d4e5f6-a7b8-4c3d-a1f2-23456789abcd",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Which of the following is incorrect regarding scientific names?",
+   "options_text": [
+    "These are also known as common names",
+    "These ensure that each organism has only one name",
+    "These have two components – the generic name and specific epithet",
+    "These are universally accepted names"
+   ],
+   "correct_index": 0,
+   "correct_text": "These are also known as common names"
+  },
+  "answer": {
+   "text": "These are also known as common names"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 0,
+    "derived_index": 0,
+    "letter": 0
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "These are also known as common names",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 1,
+    "text": "These ensure that each organism has only one name",
+    "right": false,
+    "why": "That statement is true: Each organism has only one scientific name. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 2,
+    "text": "These have two components – the generic name and specific epithet",
+    "right": false,
+    "why": "That statement is true: Two components: the generic name and the specific epithet. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 3,
+    "text": "These are universally accepted names",
+    "right": false,
+    "why": "That statement is true: They are accepted all over the world. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 1,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "7bad6029-bf41-4dd5-a960-465728ce00c8",
+  "version": 1,
+  "kind": "pick_one",
+  "status": "checked",
+  "record": {
+   "kind": "pick_one",
+   "want": false,
+   "judged": [
+    {
+     "verdict": true,
+     "why": "Biological names are generally in Latin."
+    },
+    {
+     "verdict": true,
+     "why": "The first word is the genus."
+    },
+    {
+     "verdict": true,
+     "why": "Printed in italics."
+    },
+    {
+     "verdict": false,
+     "why": "Capital, not small.",
+     "fix": "The generic name starts with a **capital** letter; the specific epithet with a small letter."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "pick_one",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each option",
+     "pri": 1
+    },
+    {
+     "kind": "pick",
+     "tag": "Pick"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "pick",
+     "name": "Pick"
+    }
+   ],
+   "theory": {
+    "answer": 3,
+    "options": [
+     "Biological names are generally in Latin",
+     "The first word in a biological name represents the genus",
+     "Biological names are printed in italics",
+     "The generic name starts with a small letter"
+    ],
+    "item": {
+     "kind": "pick_one",
+     "want": false,
+     "judged": [
+      {
+       "verdict": true,
+       "why": "Biological names are generally in Latin."
+      },
+      {
+       "verdict": true,
+       "why": "The first word is the genus."
+      },
+      {
+       "verdict": true,
+       "why": "Printed in italics."
+      },
+      {
+       "verdict": false,
+       "why": "Capital, not small.",
+       "fix": "The generic name starts with a **capital** letter; the specific epithet with a small letter."
+      }
+     ],
+     "id": "7bad6029-bf41-4dd5-a960-465728ce00c8",
+     "options": [
+      "Biological names are generally in Latin",
+      "The first word in a biological name represents the genus",
+      "Biological names are printed in italics",
+      "The generic name starts with a small letter"
+     ],
+     "correct": 3,
+     "correct_letter": "D",
+     "cue": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  "method_key": "theory:pick_one",
+  "signature": "theory:pick_one@c3d4e5f6-a7b8-4c3d-a1f2-23456789abcd",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Which of the following is incorrect with respect to binomial nomenclature?",
+   "options_text": [
+    "Biological names are generally in Latin",
+    "The first word in a biological name represents the genus",
+    "Biological names are printed in italics",
+    "The generic name starts with a small letter"
+   ],
+   "correct_index": 3,
+   "correct_text": "The generic name starts with a small letter"
+  },
+  "answer": {
+   "text": "The generic name starts with a small letter"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 3,
+    "derived_index": 3,
+    "letter": 3
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Biological names are generally in Latin",
+    "right": false,
+    "why": "That statement is true: Biological names are generally in Latin. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 1,
+    "text": "The first word in a biological name represents the genus",
+    "right": false,
+    "why": "That statement is true: The first word is the genus. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 2,
+    "text": "Biological names are printed in italics",
+    "right": false,
+    "why": "That statement is true: Printed in italics. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 3,
+    "text": "The generic name starts with a small letter",
+    "right": true,
+    "why": null,
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 1,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "8097d010-753d-443f-8bf0-a90ca2087826",
+  "version": 1,
+  "kind": "pick_one",
+  "status": "checked",
+  "record": {
+   "kind": "pick_one",
+   "want": false,
+   "judged": [
+    {
+     "verdict": true,
+     "why": "Botanical gardens keep living plants for reference."
+    },
+    {
+     "verdict": false,
+     "why": "Museums keep specimens, not photographs.",
+     "fix": "A museum has collections of **preserved plant and animal specimens** (in jars, stuffed, skeletons)."
+    },
+    {
+     "verdict": true,
+     "why": "A key is a taxonomic aid for identifying plants and animals."
+    },
+    {
+     "verdict": true,
+     "why": "A herbarium is a store of dried, pressed, preserved plant specimens on sheets."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "pick_one",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each option",
+     "pri": 1
+    },
+    {
+     "kind": "pick",
+     "tag": "Pick"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "pick",
+     "name": "Pick"
+    }
+   ],
+   "theory": {
+    "answer": 1,
+    "options": [
+     "Botanical gardens have collection of living plants for reference",
+     "A museum has collection of photographs of plants and animals",
+     "Key is a taxonomic aid for identification of specimens",
+     "Herbarium houses dried, pressed and preserved plant specimens"
+    ],
+    "item": {
+     "kind": "pick_one",
+     "want": false,
+     "judged": [
+      {
+       "verdict": true,
+       "why": "Botanical gardens keep living plants for reference."
+      },
+      {
+       "verdict": false,
+       "why": "Museums keep specimens, not photographs.",
+       "fix": "A museum has collections of **preserved plant and animal specimens** (in jars, stuffed, skeletons)."
+      },
+      {
+       "verdict": true,
+       "why": "A key is a taxonomic aid for identifying plants and animals."
+      },
+      {
+       "verdict": true,
+       "why": "A herbarium is a store of dried, pressed, preserved plant specimens on sheets."
+      }
+     ],
+     "id": "8097d010-753d-443f-8bf0-a90ca2087826",
+     "options": [
+      "Botanical gardens have collection of living plants for reference",
+      "A museum has collection of photographs of plants and animals",
+      "Key is a taxonomic aid for identification of specimens",
+      "Herbarium houses dried, pressed and preserved plant specimens"
+     ],
+     "correct": 1,
+     "correct_letter": "B",
+     "cue": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 1,
+      "why": [
+       "Read it again: it asks for the one that is NOT correct. Circle that word first.",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  "method_key": "theory:pick_one",
+  "signature": "theory:pick_one@c3d4e5f6-a7b8-4c3d-a1f2-23456789abcd",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Which one of the following is not a correct statement?",
+   "options_text": [
+    "Botanical gardens have collection of living plants for reference",
+    "A museum has collection of photographs of plants and animals",
+    "Key is a taxonomic aid for identification of specimens",
+    "Herbarium houses dried, pressed and preserved plant specimens"
+   ],
+   "correct_index": 1,
+   "correct_text": "A museum has collection of photographs of plants and animals"
+  },
+  "answer": {
+   "text": "A museum has collection of photographs of plants and animals"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 1,
+    "derived_index": 1,
+    "letter": 1
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "Botanical gardens have collection of living plants for reference",
+    "right": false,
+    "why": "That statement is true: Botanical gardens keep living plants for reference. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 1,
+    "text": "A museum has collection of photographs of plants and animals",
+    "right": true,
+    "why": null,
+    "move": null
+   },
+   {
+    "option": 2,
+    "text": "Key is a taxonomic aid for identification of specimens",
+    "right": false,
+    "why": "That statement is true: A key is a taxonomic aid for identifying plants and animals. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   },
+   {
+    "option": 3,
+    "text": "Herbarium houses dried, pressed and preserved plant specimens",
+    "right": false,
+    "why": "That statement is true: A herbarium is a store of dried, pressed, preserved plant specimens on sheets. The question asks for the one that is NOT correct.",
+    "move": "statements"
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 1,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ },
+ {
+  "question_id": "5cfc217f-bd7a-4b75-90ca-79ddd10cde06",
+  "version": 1,
+  "kind": "pick_one",
+  "status": "checked",
+  "record": {
+   "kind": "pick_one",
+   "want": true,
+   "judged": [
+    {
+     "verdict": false,
+     "why": "It can.",
+     "fix": "**Plants** form a taxon; so do animals, mammals and dogs."
+    },
+    {
+     "verdict": false,
+     "why": "A taxon is a group.",
+     "fix": "A taxon is a **unit of classification** (a group), at any level."
+    },
+    {
+     "verdict": false,
+     "why": "Taxa exist at every level.",
+     "fix": "Taxa are found at **every** category, from species up to kingdom."
+    },
+    {
+     "verdict": true,
+     "why": "Taxa can indicate categories at very different levels."
+    }
+   ]
+  },
+  "flow": {
+   "kind": "pick_one",
+   "moves": [
+    {
+     "kind": "cue",
+     "tag": "Decode",
+     "ask": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "Read it again: it asks which one is correct."
+      ]
+     },
+     "pri": 3
+    },
+    {
+     "kind": "statements",
+     "tag": "Judge each option",
+     "pri": 1
+    },
+    {
+     "kind": "pick",
+     "tag": "Pick"
+    }
+   ],
+   "skeleton": [
+    {
+     "kind": "cue",
+     "name": "Decode the question"
+    },
+    {
+     "kind": "statements",
+     "name": "Judge each statement"
+    },
+    {
+     "kind": "pick",
+     "name": "Pick"
+    }
+   ],
+   "theory": {
+    "answer": 3,
+    "options": [
+     "'Plants' cannot be called a taxon",
+     "A taxon always refers to a single organism",
+     "All taxa are at the species level",
+     "Taxa can indicate categories at very different levels"
+    ],
+    "item": {
+     "kind": "pick_one",
+     "want": true,
+     "judged": [
+      {
+       "verdict": false,
+       "why": "It can.",
+       "fix": "**Plants** form a taxon; so do animals, mammals and dogs."
+      },
+      {
+       "verdict": false,
+       "why": "A taxon is a group.",
+       "fix": "A taxon is a **unit of classification** (a group), at any level."
+      },
+      {
+       "verdict": false,
+       "why": "Taxa exist at every level.",
+       "fix": "Taxa are found at **every** category, from species up to kingdom."
+      },
+      {
+       "verdict": true,
+       "why": "Taxa can indicate categories at very different levels."
+      }
+     ],
+     "id": "5cfc217f-bd7a-4b75-90ca-79ddd10cde06",
+     "options": [
+      "'Plants' cannot be called a taxon",
+      "A taxon always refers to a single organism",
+      "All taxa are at the species level",
+      "Taxa can indicate categories at very different levels"
+     ],
+     "correct": 3,
+     "correct_letter": "D",
+     "cue": {
+      "prompt": "What does the question ask for?",
+      "choices": [
+       "The one statement that is correct",
+       "The one statement that is NOT correct"
+      ],
+      "answer": 0,
+      "why": [
+       "",
+       "Read it again: it asks which one is correct."
+      ]
+     }
+    }
+   }
+  },
+  "method_key": "theory:pick_one",
+  "signature": "theory:pick_one@d4e5f6a7-b8c9-4d4e-b2a3-3456789abcde",
+  "shortest_signature": null,
+  "view": {
+   "problem_text": "Which statement about taxa is correct?",
+   "options_text": [
+    "'Plants' cannot be called a taxon",
+    "A taxon always refers to a single organism",
+    "All taxa are at the species level",
+    "Taxa can indicate categories at very different levels"
+   ],
+   "correct_index": 3,
+   "correct_text": "Taxa can indicate categories at very different levels"
+  },
+  "answer": {
+   "text": "Taxa can indicate categories at very different levels"
+  },
+  "checks": {
+   "ok": true,
+   "errors": [],
+   "key": {
+    "text_index": 3,
+    "derived_index": 3,
+    "letter": 3
+   },
+   "letter_note": null
+  },
+  "option_diagnoses": [
+   {
+    "option": 0,
+    "text": "'Plants' cannot be called a taxon",
+    "right": false,
+    "why": "That statement is false. **Plants** form a taxon; so do animals, mammals and dogs.",
+    "move": "statements"
+   },
+   {
+    "option": 1,
+    "text": "A taxon always refers to a single organism",
+    "right": false,
+    "why": "That statement is false. A taxon is a **unit of classification** (a group), at any level.",
+    "move": "statements"
+   },
+   {
+    "option": 2,
+    "text": "All taxa are at the species level",
+    "right": false,
+    "why": "That statement is false. Taxa are found at **every** category, from species up to kingdom.",
+    "move": "statements"
+   },
+   {
+    "option": 3,
+    "text": "Taxa can indicate categories at very different levels",
+    "right": true,
+    "why": null,
+    "move": null
+   }
+  ],
+  "model": "claude (authored for the local test)",
+  "built_with": "solve-build v2 + math-route v1 (2026-10-07)",
+  "build_ms": 0,
+  "created_at": "2026-10-07T15:40:02.258Z"
+ }
+]

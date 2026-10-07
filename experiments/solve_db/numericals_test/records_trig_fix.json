@@ -1,0 +1,215 @@
+{
+ "db-e4d150ae-6ae0-4f7f-a760-d28851f1c2c0": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "s",
+    "case": 1,
+    "value": "1.5 km",
+    "from": "at an altitude of $1.5\\text{ km}$"
+   },
+   {
+    "sym": "u",
+    "case": 1,
+    "value": "0 m/s",
+    "from": "flying horizontally",
+    "hidden": true
+   },
+   {
+    "sym": "g",
+    "case": 1,
+    "value": "9.8 m/s^2",
+    "from": "($g = 9.8\\text{ m/s}^2$)"
+   },
+   {
+    "sym": "a",
+    "case": 1,
+    "same_as": "g@1",
+    "from": "($g = 9.8\\text{ m/s}^2$)",
+    "hidden": true
+   },
+   {
+    "sym": "vs",
+    "case": 2,
+    "value": "720 km/h",
+    "from": "with speed $720\\text{ km/h}$"
+   },
+   {
+    "sym": "t",
+    "case": 2,
+    "same_as": "t@1",
+    "from": "releasing the bomb",
+    "hidden": true
+   },
+   {
+    "sym": "h",
+    "case": 2,
+    "same_as": "s@1",
+    "from": "at an altitude of $1.5\\text{ km}$",
+    "hidden": true
+   },
+   {
+    "sym": "xh",
+    "case": 2,
+    "same_as": "d@2",
+    "from": "so that the bomb hits the target",
+    "hidden": true
+   }
+  ],
+  "find": "th@2",
+  "formulas": [
+   "eq2",
+   "speed",
+   "height_distance"
+  ],
+  "distractors": [
+   {
+    "option": "$12^\\circ 06'$",
+    "slip": "halved the angle from an error in the time of fall"
+   },
+   {
+    "option": "$66^\\circ 48'$",
+    "slip": "used cot instead of tan, giving the complement measured from the vertical"
+   },
+   {
+    "option": "$43^\\circ 24'$",
+    "slip": "unit conversion error mixing km, km/h and m/s"
+   }
+  ]
+ },
+ "db-40f51af8-797e-4f85-aa19-d036d80960d4": {
+  "kind": "numerical",
+  "formula_text": "magnitude of change in momentum = mass x magnitude of change in velocity; horizontal component unchanged, vertical component reverses, so |Δv| = 2 u sinθ",
+  "given": [
+   {
+    "sym": "m",
+    "value": "1 kg",
+    "from": "mass"
+   },
+   {
+    "sym": "u",
+    "value": "50 m/s",
+    "from": "50"
+   },
+   {
+    "sym": "th",
+    "value": "30°",
+    "from": "30"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "g = 10"
+   }
+  ],
+  "find": "Dp",
+  "answer_as": "magnitude",
+  "distractors": [
+   {
+    "option": "\\\\(100 \\\\text{ kg ms}^{-1}\\\\)",
+    "slip": "forgot sinθ, used 2 m u"
+   },
+   {
+    "option": "\\\\(25 \\\\text{ kg ms}^{-1}\\\\)",
+    "slip": "used m u sinθ only, forgot the reversal doubles it"
+   },
+   {
+    "option": "Zero",
+    "slip": "thought speed magnitude is same so change is zero, ignored vector reversal"
+   }
+  ]
+ },
+ "db-679a91be-50b6-4e60-a686-b87350e02da3": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "case": 1,
+    "value": "5 m/s",
+    "from": "with a velocity of \\(5\\ \\text{m s}^{-1}\\)"
+   },
+   {
+    "sym": "u",
+    "case": 2,
+    "value": "3 m/s",
+    "from": "with a velocity of \\(3\\ \\text{m s}^{-1}\\)"
+   },
+   {
+    "sym": "g",
+    "case": 1,
+    "value": "9.8 m/s^2",
+    "from": "(Given \\(g = 9.8\\ \\text{m s}^{-2}\\))"
+   },
+   {
+    "sym": "th",
+    "case": 2,
+    "same_as": "th@1",
+    "from": "at the same angle",
+    "hidden": true
+   },
+   {
+    "sym": "Rng",
+    "case": 2,
+    "same_as": "Rng@1",
+    "from": "identical to the trajectory",
+    "hidden": true
+   }
+  ],
+  "find": "g@2",
+  "formulas": [
+   "proj_range"
+  ],
+  "distractors": [
+   {
+    "option": "\\\\(5.9\\\\)",
+    "slip": "used g proportional to u instead of u squared"
+   },
+   {
+    "option": "\\\\(16.3\\\\)",
+    "slip": "used inverse linear ratio g x 5/3"
+   },
+   {
+    "option": "\\\\(110.8\\\\)",
+    "slip": "inverted the relation and miscalculated the square"
+   }
+  ]
+ },
+ "db-d3a43627-2856-4c81-8092-23f465c40008": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "F1",
+    "value": "8 N",
+    "from": "$8\\ \\mathrm{N}$"
+   },
+   {
+    "sym": "F2",
+    "value": "15 N",
+    "from": "$15\\ \\mathrm{N}$"
+   },
+   {
+    "sym": "Fres",
+    "value": "17 N",
+    "from": "$17\\ \\mathrm{N}$"
+   }
+  ],
+  "find": "th",
+  "formulas": [
+   "resultant"
+  ],
+  "distractors": [
+   {
+    "option": "$30^\\circ$",
+    "slip": "guessed acute angle without checking 8-15-17"
+   },
+   {
+    "option": "$45^\\circ$",
+    "slip": "assumed symmetric resultant"
+   },
+   {
+    "option": "$60^\\circ$",
+    "slip": "used cosθ = 0.5 instead of 0"
+   }
+  ]
+ }
+}

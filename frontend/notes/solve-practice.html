@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solve It Practice</title>
+    <meta name="description" content="Practice session on the local JSON DB: worked example flow, plain MCQs, the same flow after a wrong answer, then a check question of the same method.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="notes.css?v=20">
+    <link rel="stylesheet" href="explainers.css?v=5">
+    <link rel="stylesheet" href="solve.css?v=4">
+    <script defer src="explainers.js?v=5"></script>
+    <script defer src="math-core.js?v=1"></script>
+    <script defer src="math-quantity.js?v=11"></script>
+    <script defer src="math-formulas.js?v=7"></script>
+    <script defer src="math-route.js?v=5"></script>
+    <script defer src="math-motion.js?v=1"></script>
+    <script defer src="solve-build.js?v=19"></script>
+    <script defer src="solve-view.js?v=8"></script>
+    <script defer src="solve-session.js?v=2"></script>
+    <style>
+        body { background: var(--desk); margin: 0; }
+        .ps { max-width: 760px; margin: 0 auto; padding: 18px 16px 80px; font-family: var(--f-clean); color: var(--ink); }
+        .ps h1 { font: 700 26px/1.2 var(--f-clean); margin: 4px 0 6px; }
+        .ps-who { font-size: 12.5px; color: var(--pencil); }
+        .ps-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+        .ps-method { text-align: left; font: inherit; background: var(--paper); color: var(--ink); border: 1px solid var(--paper-edge); border-radius: 12px; padding: 12px 14px; cursor: pointer; box-shadow: var(--shadow-paper); display: grid; gap: 4px; }
+        .ps-method:hover { border-color: var(--ink-soft); }
+        .ps-method span { font-size: 13px; color: var(--ink-soft); }
+        .ps-method code { font-size: 11.5px; color: var(--pencil); }
+        .ps-card { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 14px; box-shadow: var(--shadow-paper); padding: 14px 16px 16px; margin: 14px 0; animation: sv-in .35s ease; }
+        .ps-card .sv-card { box-shadow: none; border-style: dashed; padding: 10px 12px; margin-top: 10px; }
+        .ps-kicker { font: 700 12px var(--f-clean); letter-spacing: .05em; text-transform: uppercase; color: var(--amber); margin: 0 0 4px; }
+        .ps-check { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--paper-edge); }
+        .ps-mcq { margin-top: 6px; }
+        .ps-table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 8px 0; }
+        .ps-table th, .ps-table td { text-align: left; border-bottom: 1px solid var(--paper-edge); padding: 5px 6px; vertical-align: top; }
+        .ps-raw pre, #timings table { font-size: 12px; }
+        .ps-raw pre { background: var(--sticky-gray); border-radius: 8px; padding: 8px; overflow: auto; max-height: 260px; }
+        #timings { font-size: 12.5px; color: var(--pencil); margin-top: 20px; }
+        #timings summary { cursor: pointer; }
+        #timings td { padding: 2px 8px 2px 0; }
+        .ps-card p, .ps-card li, .ps-card td { line-height: 1.55; }
+        .ps-card [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+<main class="ps">
+    <h1>Practice <span style="font:700 18px var(--f-hand);color:var(--amber)">local DB</span></h1>
+    <p class="ps-who">Student <b id="student"></b> · flows, answers and diagnoses come from <code>experiments/solve_db/local_db/</code></p>
+    <div id="pick"></div>
+    <div id="flowline"></div>
+    <details id="timings"></details>
+</main>
+</body>
+</html>

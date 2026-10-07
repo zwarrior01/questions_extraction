@@ -348,7 +348,8 @@ def build_generation_system_prompt(
     available_subtopics: Optional[List[Dict[str, str]]] = None,
     distribution_targets: Optional[List[Dict[str, Any]]] = None,
     num_questions: int = 5,
-    subject: Optional[str] = None
+    subject: Optional[str] = None,
+    solve_records: bool = False
 ) -> str:
     """
     System prompt for question generation: pedagogy first (item_writing), then a compact output contract.
@@ -437,6 +438,10 @@ def build_generation_system_prompt(
         "- fib: {\"blanks\": [{\"id\": \"1\", \"correct\": \"<number>\", \"unit\": ..., \"tolerance\": ..., \"hint\": ..., "
         "\"word_bank\": [4 numbers]}]} (see FORMATS: numerical)"
     )
+
+    if solve_records:
+        from backend.services.solve_records import SOLVE_RECORD_BLOCK
+        sections.append(SOLVE_RECORD_BLOCK.strip())
 
     sections.append(
         "OUTPUT: return ONLY a JSON array of question objects (no markdown fences, no commentary).\n"
@@ -565,7 +570,8 @@ def generate_questions(
     is_simulation_only: bool = False,
     exam_target: Optional[str] = None,
     use_bank_context: bool = True,
-    rigor_upgrade: Optional[bool] = None
+    rigor_upgrade: Optional[bool] = None,
+    solve_records: Optional[bool] = None
 ) -> List[Dict[str, Any]]:
     """
     Generates original questions supporting mcq, theory, tof, and mtf types (or mixed auto-distribution)
@@ -586,6 +592,8 @@ def generate_questions(
     """
     model_name = get_task_model("generation", model_name)
     import json_repair
+    from backend.services.solve_records import solve_records_enabled
+    solve_records = solve_records_enabled(solve_records)
 
     client = get_meta_client(api_key)
 
@@ -799,7 +807,8 @@ def generate_questions(
         # byte-identical across calls for the same chapter (provider prompt caching).
         system_prompt = build_generation_system_prompt(
             available_subtopics=available_subtopics,
-            subject=subject
+            subject=subject,
+            solve_records=solve_records
         )
 
     messages = [
@@ -1098,6 +1107,8 @@ def generate_questions(
             "explanation": expl_obj,
             "required_keywords": req_kw,
             "design": item.get("design") if isinstance(item.get("design"), dict) else None,
+            # what the question states + why each option is right/wrong; code derives the answer and the flow from it
+            "solve": item.get("solve") if solve_records and isinstance(item.get("solve"), dict) else None,
             "format": q_format,
             "case_group_id": item.get("case_group_id"),
             "case_passage": item.get("case_passage"),

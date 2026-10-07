@@ -1,0 +1,332 @@
+{
+ "_about": "Solve records for the 9 trial numericals, written by Claude in the shape the updated prompt asks for. They test the extended formula library without a model call; the same questions are then given to Muse with the new prompt.",
+ "neet_mixed-5": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "value": "15 m/s",
+    "from": "upwards with $15\\,\\text{m s}^{-1}$"
+   },
+   {
+    "sym": "a",
+    "value": "-10 m/s^2",
+    "from": "$g = 10\\,\\text{m s}^{-2}$ and upward as positive",
+    "hidden": true
+   },
+   {
+    "sym": "s",
+    "value": "-20 m",
+    "from": "from a $20\\,\\text{m}$ high terrace",
+    "hidden": true
+   }
+  ],
+  "find": "t"
+ },
+ "neet_mixed-6": {
+  "kind": "numerical",
+  "given": [
+   {
+    "case": 1,
+    "sym": "u",
+    "value": "0 m/s",
+    "from": "starting from rest",
+    "hidden": true
+   },
+   {
+    "case": 1,
+    "sym": "sn",
+    "value": "25 m",
+    "from": "covers $25\\,\\text{m}$ in the $3$rd second"
+   },
+   {
+    "case": 1,
+    "sym": "n",
+    "value": "3",
+    "from": "in the $3$rd second"
+   },
+   {
+    "case": 2,
+    "sym": "n",
+    "value": "5",
+    "from": "in the $5$th second"
+   },
+   {
+    "case": 2,
+    "sym": "u",
+    "same_as": "u@1",
+    "from": "starting from rest",
+    "hidden": true
+   },
+   {
+    "case": 2,
+    "sym": "a",
+    "same_as": "a@1",
+    "from": "uniform acceleration",
+    "hidden": true
+   }
+  ],
+  "find": "sn@2"
+ },
+ "neet_mixed-8": {
+  "kind": "numerical",
+  "pre": [
+   {
+    "id": "L",
+    "tool": "combine",
+    "params": {
+     "a": "200 m",
+     "b": "300 m",
+     "op": "+"
+    },
+    "label": "L",
+    "say": "the distance to cover: the sum of the two lengths"
+   }
+  ],
+  "given": [
+   {
+    "sym": "vA",
+    "value": "20 m/s",
+    "from": "$20\\,\\text{m s}^{-1}$"
+   },
+   {
+    "sym": "vB",
+    "value": "30 m/s",
+    "from": "$30\\,\\text{m s}^{-1}$"
+   },
+   {
+    "sym": "d",
+    "value": "$L",
+    "from": "completely cross each other",
+    "hidden": true
+   },
+   {
+    "sym": "vs",
+    "same_as": "vr@1",
+    "from": "move towards each other",
+    "hidden": true
+   }
+  ],
+  "find": "t",
+  "formulas": [
+   "rel_opp",
+   "speed"
+  ]
+ },
+ "neet_mixed-9": {
+  "kind": "numerical",
+  "given": [
+   {
+    "case": 1,
+    "sym": "u",
+    "value": "20 m/s",
+    "from": "starts with velocity $20\\,\\text{m s}^{-1}$"
+   },
+   {
+    "case": 1,
+    "sym": "v",
+    "value": "0 m/s",
+    "from": "till its velocity becomes zero",
+    "hidden": true
+   },
+   {
+    "case": 1,
+    "sym": "t",
+    "value": "4 s",
+    "from": "at $t = 4\\,\\text{s}$"
+   },
+   {
+    "case": 2,
+    "sym": "u",
+    "same_as": "u@1",
+    "from": "starts with velocity $20\\,\\text{m s}^{-1}$",
+    "hidden": true
+   },
+   {
+    "case": 2,
+    "sym": "a",
+    "same_as": "a@1",
+    "from": "constant acceleration",
+    "hidden": true
+   },
+   {
+    "case": 2,
+    "sym": "t",
+    "value": "6 s",
+    "from": "between $t = 0$ and $t = 6\\,\\text{s}$"
+   }
+  ],
+  "find": "s@2"
+ },
+ "jee_mixed-1": {
+  "kind": "numerical",
+  "given": [
+   {
+    "case": 1,
+    "sym": "vs",
+    "value": "30 m/s",
+    "from": "moving at $30\\, \\text{m s}^{-1}$"
+   },
+   {
+    "case": 1,
+    "sym": "t",
+    "value": "0.4 s",
+    "from": "reacts after $0.4\\, \\text{s}$"
+   },
+   {
+    "case": 2,
+    "sym": "u",
+    "value": "30 m/s",
+    "from": "moving at $30\\, \\text{m s}^{-1}$"
+   },
+   {
+    "case": 2,
+    "sym": "v",
+    "value": "0 m/s",
+    "from": "before it stops",
+    "hidden": true
+   },
+   {
+    "case": 2,
+    "sym": "a",
+    "value": "-5 m/s^2",
+    "from": "constant retardation of $5\\, \\text{m s}^{-2}$",
+    "hidden": true
+   }
+  ],
+  "formulas": [
+   "speed",
+   "eq3"
+  ],
+  "total": {
+   "of": [
+    "d@1",
+    "s@2"
+   ],
+   "op": "+",
+   "label": "D",
+   "say": "the total stopping distance (reaction distance + braking distance)"
+  }
+ },
+ "jee_mixed-4": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "value": "0 m/s",
+    "from": "starts from rest",
+    "hidden": true
+   },
+   {
+    "sym": "sn",
+    "value": "14 m",
+    "from": "in the $4$th second of motion is $14\\, \\text{m}$"
+   },
+   {
+    "sym": "n",
+    "value": "4",
+    "from": "the $4$th second"
+   },
+   {
+    "sym": "t",
+    "value": "4 s",
+    "from": "in the first $4\\, \\text{s}$"
+   }
+  ],
+  "find": "s"
+ },
+ "jee_mixed-5": {
+  "kind": "numerical",
+  "pre": [
+   {
+    "id": "L",
+    "tool": "combine",
+    "params": {
+     "a": "120 m",
+     "b": "80 m",
+     "op": "+"
+    },
+    "label": "L",
+    "say": "the distance to cover: the sum of the two lengths"
+   }
+  ],
+  "given": [
+   {
+    "sym": "vA",
+    "value": "20 m/s",
+    "from": "speeds $20\\, \\text{m s}^{-1}$"
+   },
+   {
+    "sym": "vB",
+    "value": "30 m/s",
+    "from": "and $30\\, \\text{m s}^{-1}$ respectively"
+   },
+   {
+    "sym": "d",
+    "value": "$L",
+    "from": "completely cross each other",
+    "hidden": true
+   },
+   {
+    "sym": "vs",
+    "same_as": "vr@1",
+    "from": "in opposite directions",
+    "hidden": true
+   }
+  ],
+  "find": "t",
+  "formulas": [
+   "rel_opp",
+   "speed"
+  ]
+ },
+ "jee_mixed-7": {
+  "kind": "numerical",
+  "position": {
+   "x": "t^3 - 6t^2 + 9t",
+   "from": "$x = t^3 - 6t^2 + 9t$",
+   "x_unit": "m",
+   "t_unit": "s"
+  },
+  "find": "distance",
+  "interval": [
+   "0 s",
+   "4 s"
+  ]
+ },
+ "jee_mixed-8": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "u",
+    "value": "15 m/s",
+    "from": "upward with speed $15\\, \\text{m s}^{-1}$"
+   },
+   {
+    "sym": "v",
+    "value": "0 m/s",
+    "from": "thrown vertically upward",
+    "hidden": true
+   },
+   {
+    "sym": "a",
+    "value": "-10 m/s^2",
+    "from": "Take $g = 10\\, \\text{m s}^{-2}$",
+    "hidden": true
+   }
+  ],
+  "formulas": [
+   "eq3"
+  ],
+  "total": {
+   "of": [
+    "s@1",
+    "s@1",
+    "20 m"
+   ],
+   "op": "+",
+   "label": "D",
+   "say": "the total distance: up to the top, back down to the start, then the 20 m to the ground"
+  }
+ }
+}

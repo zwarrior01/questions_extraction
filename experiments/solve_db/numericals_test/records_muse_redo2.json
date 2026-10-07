@@ -1,0 +1,155 @@
+{
+ "db-027b740e-33ff-48db-b6ef-a0c8ab741117": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "m",
+    "value": "5 kg",
+    "from": "5 kg block"
+   },
+   {
+    "sym": "mu",
+    "value": "0.2",
+    "from": "\\mu_k =0.2"
+   },
+   {
+    "sym": "Fa",
+    "value": "30 N",
+    "from": "30 \\, \\text{N}"
+   },
+   {
+    "sym": "g",
+    "value": "10 m/s^2",
+    "from": "g=10\\,\\text{m/s}^2"
+   },
+   {
+    "sym": "Nr",
+    "same_as": "Wt",
+    "from": "horizontal surface",
+    "hidden": true
+   }
+  ],
+  "find": "a",
+  "formulas": [
+   "weight",
+   "friction",
+   "net_force",
+   "newton2"
+  ],
+  "distractors": [
+   {
+    "option": "\\( 2 \\, \\text{m/s}^2 \\)",
+    "slip": "computed only the frictional deceleration μ g, ignoring the applied force"
+   },
+   {
+    "option": "\\( 6 \\, \\text{m/s}^2 \\)",
+    "slip": "ignored friction and used applied force as net force F_a/m"
+   },
+   {
+    "option": "\\( 8 \\, \\text{m/s}^2 \\)",
+    "slip": "added friction to the applied force instead of subtracting"
+   }
+  ]
+ },
+ "db-d5908d20-1ab3-4458-fb90-2b24e97be376": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "n2",
+    "value": "5",
+    "from": "from the $n = 5$ state"
+   },
+   {
+    "sym": "n1",
+    "value": "2",
+    "from": "to the $n = 2$ state"
+   }
+  ],
+  "find": "nu",
+  "formulas": [
+   "bohr_transition",
+   "photon_energy"
+  ],
+  "distractors": [
+   {
+    "option": "$4.58 \\\\times 10^{-19}\\\\ \\\\mathrm{Hz}$",
+    "slip": "took the photon energy in joules as the frequency, forgot to divide by h"
+   },
+   {
+    "option": "$2.18 \\\\times 10^{-18}\\\\ \\\\mathrm{Hz}$",
+    "slip": "took |E1| in joules as the frequency, forgot the (1/n1^2 - 1/n2^2) factor"
+   },
+   {
+    "option": "$3.29 \\\\times 10^{15}\\\\ \\\\mathrm{Hz}$",
+    "slip": "used |E1|/h, forgot the (1/n1^2 - 1/n2^2) factor"
+   }
+  ]
+ },
+ "db-4a15e85e-ada9-4144-a90b-f3f43d4a2683": {
+  "kind": "numerical",
+  "given": [
+   {
+    "sym": "nu",
+    "case": 1,
+    "value": "4.5 \\times 10^{14} \\text{ Hz}",
+    "from": "$\\nu_0 = 4.5 \\times 10^{14} \\text{ Hz}$"
+   },
+   {
+    "sym": "hP",
+    "case": 1,
+    "value": "6.63 \\times 10^{-34} \\text{ J s}",
+    "from": "h = 6.63 \\times 10^{-34} \\text{ J s}"
+   },
+   {
+    "sym": "W0",
+    "same_as": "En@1",
+    "from": "threshold frequency",
+    "hidden": true
+   }
+  ],
+  "find": "W0",
+  "formulas": [
+   "photon_energy"
+  ],
+  "distractors": [
+   {
+    "option": "$0.53 \\text{ eV}$",
+    "slip": "inverted the J to eV conversion, divided 1.6e-19 by h nu instead of h nu by 1.6e-19"
+   },
+   {
+    "option": "$4.50 \\text{ eV}$",
+    "slip": "took the numerical value 4.5 of the frequency as the work function, forgot to multiply by h"
+   },
+   {
+    "option": "$2.98 \\text{ eV}$",
+    "slip": "read 2.98 x 10^-19 J as 2.98 eV, dropped the power of ten and the J to eV conversion"
+   }
+  ]
+ },
+ "db-48b717e9-74d0-44c1-8527-8179da7cee73": {
+  "kind": "numerical",
+  "formula_text": "$\\lambda_0 = hc/\\phi_0$ with $hc = 1240 \\text{ eV nm}$",
+  "given": [
+   {
+    "sym": "W0",
+    "value": "3.0 \\text{ eV}",
+    "from": "Work function of a metal is $3.0 \\text{ eV}$"
+   }
+  ],
+  "find": "lam",
+  "distractors": [
+   {
+    "option": "$310 \\text{ nm}$",
+    "slip": "divided hc by 4 eV instead of 3 eV"
+   },
+   {
+    "option": "$1240 \\text{ nm}$",
+    "slip": "took lambda0 = hc, forgot to divide by phi0"
+   },
+   {
+    "option": "$620 \\text{ nm}$",
+    "slip": "divided hc by 2 eV instead of 3 eV"
+   }
+  ]
+ }
+}
