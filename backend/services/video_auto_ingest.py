@@ -87,6 +87,12 @@ def _unit(m: np.ndarray) -> np.ndarray:
     return m / (np.linalg.norm(m, axis=1, keepdims=True) + 1e-9)
 
 
+def _cos(a: np.ndarray, b: np.ndarray) -> float:
+    """Cosine similarity of two vectors (1-D or one row) as a plain float. _unit returns a row, so row @ row.T is a
+    1-element array, which NumPy 2.5+ no longer converts with float()."""
+    return float(_unit(a)[0] @ _unit(b)[0])
+
+
 def _parse_vec(v: Any) -> Optional[np.ndarray]:
     if v is None:
         return None
@@ -405,7 +411,7 @@ def build_units(pieces: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         join = (u is not None and p["cont"] and p["type"] != "offtopic" and u["type"] != "offtopic"
                 and (p["type"] == u["type"] or {p["type"], u["type"]} <= {"concept", "revision"})
                 and p["end"] - u["start"] <= UNIT_MAX_SEC and p["start"] - u["end"] <= 5
-                and float(V[i] @ _unit(V[u["_members"]].mean(0)).T) >= UNIT_JOIN_SIM)
+                and _cos(V[i], V[u["_members"]].mean(0)) >= UNIT_JOIN_SIM)
         if join:
             u["_members"].append(i)
             u["end"] = p["end"]
@@ -529,7 +535,7 @@ def _blocks(unsure: List[Dict[str, Any]], P: Optional[np.ndarray], pieces: List[
         prev = blocks[-1][-1] if blocks else None
         if prev is not None and pos[id(p)] == pos[id(prev)] + 1 and p["type"] == prev["type"] \
                 and p["candidates"][0][0] == prev["candidates"][0][0] \
-                and float(_unit(P[pos[id(p)]]) @ _unit(P[pos[id(blocks[-1][0])]]).T) >= BLOCK_SIM:
+                and _cos(P[pos[id(p)]], P[pos[id(blocks[-1][0])]]) >= BLOCK_SIM:
             blocks[-1].append(p)
         else:
             blocks.append([p])
@@ -604,7 +610,7 @@ def discover(pieces: List[Dict[str, Any]], P: np.ndarray, idx: Dict[str, Any], l
         v = _unit(P[i])
         best, best_sim = None, 0.0
         for g in groups:
-            sim = float(v @ _unit(g["centroid"]).T)
+            sim = _cos(v, g["centroid"])
             if pieces[i]["start"] - g["end"] <= WINDOW_SEC:
                 sim += 0.1  # adjacency bonus
             if sim > best_sim:
