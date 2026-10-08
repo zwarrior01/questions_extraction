@@ -8,7 +8,8 @@
    sort        {prompt, bins: [{id, label}], items: [{text, bin, why?}]}
    step_through {title?, steps: [{show, say}], result?}                  one step at a time; show = the state, say = why
    unit_chain  {start: {value, unit}, factors: [{num: {value, unit}, den: {value, unit}}], result: {value, unit}}
-               units are space-separated tokens with powers ("cm^3", "g mol^-1"); code cancels them and checks the result
+               units are space-separated tokens with powers ("cm^3", "g mol^-1"); code cancels them and checks the result,
+               and the quantity engine (math-quantity.js chainProblems) checks that each factor's top and bottom are equal
    scale       {title?, unit?, items: [{label, value, note?}]}            values > 0 on one powers-of-ten line
    compare     {a, b, only_a: [], both: [], only_b: []}                  what is only A, shared, only B
    mnemonic    {title?, phrase?, items: [{word, stands_for}]}             each word starts with the letter of what it stands for
@@ -146,6 +147,12 @@
         return Math.abs(v) >= 1e6 || (v !== 0 && Math.abs(v) < 1e-3) ? fmtNum(v) : String(+(+v).toPrecision(10));
     };
     function unitChain(d, inl) {
+        // every page checks the chain with the quantity engine (math-core.js + math-quantity.js, loaded before this file),
+        // the same check notes_core.see_problems runs; a chain that fails, or cannot be checked, is never drawn as true
+        const Q = window.QXMath && window.QXMath.qty;
+        if (!Q || !Q.chainProblems) return '<p class="ex-missing">This unit conversion cannot be checked on this page (load math-core.js and math-quantity.js).</p>';
+        const faults = Q.chainProblems(d);
+        if (faults.length) return `<p class="ex-missing">This unit conversion does not check: ${faults.map(esc).join('; ')}.</p>`;
         const fs = d.factors || [];
         // tokens on top (start + numerators) and below (denominators); each top token cancels one identical token below
         const top = [{ k: 's', toks: parseUnit(d.start && d.start.unit) }, ...fs.map((f, i) => ({ k: 'n' + i, toks: parseUnit(f.num && f.num.unit) }))];

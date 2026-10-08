@@ -39,7 +39,7 @@ Adding a tool:
 | mnemonic | all | each word starts with its item's letter | Chem 1; Phys 4; Bio 2 |
 | part_whole | all | % bars add to 100 | Chem 1; Phys 4 |
 | scale | all | positive values | Chem 1, 2 |
-| unit_chain | all | units cancel to the result and the arithmetic is exact | Chem 1; Phys 4 |
+| unit_chain | all | each factor is 1 (top = bottom, by the quantity engine), units cancel to the result, the arithmetic is exact | Chem 1; Phys 4 |
 | step_through | all | shape | Chem 2; Phys 4; Bio 2 |
 | **faded** | all | first step shown, valid answer indices | Chem 1 §1.8 |
 | **spot_mistake** | all | exactly one wrong line, with why and fix | Chem 1 §1.7, §1.9; Chem 2 §2.6 |

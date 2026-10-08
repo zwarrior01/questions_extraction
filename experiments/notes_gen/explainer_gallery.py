@@ -32,7 +32,7 @@ TOOLS = [
     ("mnemonic", "Words and ideas", "all", "A list must be remembered in order.", "{title?, phrase?, items: [{word, stands_for}]}"),
     ("part_whole", "Numbers", "all", "Parts make up a whole, or the same part compares across wholes.", "{title?, unit, bars: [{label, parts: [{label, value}]}], compare?, note?}"),
     ("scale", "Numbers", "all", "Quantities span many powers of ten.", "{title?, unit?, items: [{label, value, note?}]}"),
-    ("unit_chain", "Numbers", "all", "A unit conversion by conversion factors (code checks units and arithmetic).", "{start: {value, unit}, factors: [{num, den}], result: {value, unit}}"),
+    ("unit_chain", "Numbers", "all", "A unit conversion by conversion factors (code checks each factor is 1, the units cancel and the arithmetic).", "{start: {value, unit}, factors: [{num, den}], result: {value, unit}}"),
     ("step_through", "Working", "all", "A procedure or derivation, one step at a time.", "{title?, steps: [{show, say}], result?}"),
     ("faded", "Working", "all", "A worked example where the student chooses later steps before they are shown.", "{title?, problem, steps: [{show, say, ask?: {prompt?, choices, answer, why?}}], result?}"),
     ("spot_mistake", "Working", "all", "A classic error: a full solution with one wrong line to find.", "{title?, problem, lines: [], wrong, why, fix}"),

@@ -71,6 +71,7 @@ TOOLS = {"word_roots": """
   {"title": "...", "start": {"value": 72, "unit": "km h^-1"}, "factors": [{"num": {"value": 1000, "unit": "m"},
    "den": {"value": 1, "unit": "km"}}], "result": {"value": 20, "unit": "m s^-1"}}
   Units are space-separated tokens, powers with ^ ("m s^-2", "cm^3"); a token cancels only against the identical token.
+  Each factor's top and bottom are the same amount (1000 m and 1 km), so it equals 1; code checks that too.
   Code multiplies the numbers and cancels the units: they must give the result exactly. Use only for a conversion the
   source performs or needs.""",
     "scale": """

@@ -687,11 +687,16 @@ def _learn_see_problems(t: str, d: dict) -> list:
 
 
 def _unit_counts(u) -> dict:
-    """'g mol^-1' → {'g': 1, 'mol': -1}; 'cm^3' stays one token (it cancels only against cm^3, as the page draws it)."""
+    """'g mol^-1' → {'g': 1, 'mol': -1}; 'cm^3' stays one token (it cancels only against cm^3, as the page draws it),
+    and 'cm^-3' is that token below the line: {'cm^3': -1}, the same pairing explainers.js uses."""
     out = {}
     for t in str(u or "").split():
         m = re.match(r"^(.+?)\^(-?\d+)$", t)
-        name, p = (m.group(1), int(m.group(2))) if m and int(m.group(2)) < 0 else (t, 1)
+        if m and int(m.group(2)) < 0:
+            p = -int(m.group(2))
+            name, p = (m.group(1) if p == 1 else f"{m.group(1)}^{p}"), -1
+        else:
+            name, p = t, 1
         out[name] = out.get(name, 0) + p
     return {k: v for k, v in out.items() if v}
 
@@ -720,11 +725,27 @@ def _unit_chain_problems(d: dict) -> list:
         return [f"unit_chain: needs start, factors [{{num, den}}] and result, each {{value, unit}} ({e})"]
 
 
+def engine_see_problems(items: list) -> list:
+    """Checks that need the page's own engine (frontend/notes/math-quantity.js, run in Node by seetools.js): for
+    unit_chain, every factor is one (top and bottom the same amount) and start and result are the same quantity.
+    items: [{type, data}] → one problem list per item. Without Node the check fails loudly instead of passing."""
+    if not items:
+        return []
+    try:
+        out = subprocess.run(["node", os.path.join(HERE, "seetools.js"), "check", "-"], input=json.dumps(items, ensure_ascii=False),
+                             capture_output=True, text=True, encoding="utf-8", timeout=60)
+        if out.returncode != 0:
+            raise RuntimeError(out.stderr.strip()[:300])
+        return json.loads(out.stdout)
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+        return [[f"{it.get('type')}: could not run the quantity engine (node seetools.js): {e}"] for it in items]
+
+
 def see_problems(note: dict, source_text: str = "") -> list:
     """The "See it" explainers (frontend/notes/explainers.js) carry data a model may write; code checks what it can:
     the word's pieces spell the word, years are in order and printed in the source, per cent bars add to 100, every
     sort item names a real group. Facts code cannot check (a root's meaning) are for the reviewer or Jev."""
-    probs, src = [], (source_text or "").replace(",", "")
+    probs, src, engine = [], (source_text or "").replace(",", ""), []
     src_years = set(int(x) for x in re.findall(r"\b\d{3,4}\b", src))
     for _, b in _blocks(note):
         for k, v in enumerate(b.get("see") or []):
@@ -784,6 +805,7 @@ def see_problems(note: dict, source_text: str = "") -> list:
                     probs.append(f"{where}: step_through needs 2+ steps, each with show and say")
             elif t == "unit_chain":
                 probs += [f"{where}: {p}" for p in _unit_chain_problems(d)]
+                engine.append((where, t, d))
             elif t == "scale":
                 items = d.get("items") or []
                 if len(items) < 3 or any(not isinstance(x.get("value"), (int, float)) or x["value"] <= 0 for x in items):
@@ -801,6 +823,8 @@ def see_problems(note: dict, source_text: str = "") -> list:
                        or x["word"][0].lower() != re.sub(r"^[\W\d_]+", "", re.sub(r"\$[^$]*\$", "", str(x["stands_for"])))[:1].lower()]
                 if bad:
                     probs.append(f"{where}: each word must start with the first letter of what it stands for: {bad}")
+    for (where, t, _), ps in zip(engine, engine_see_problems([{"type": t, "data": d} for _, t, d in engine])):
+        probs += [f"{where}: {t}: {p}" for p in ps]
     return probs
 
 

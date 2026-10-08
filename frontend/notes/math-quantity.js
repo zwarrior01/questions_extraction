@@ -89,7 +89,7 @@
     const E = (m, e) => rat(m * 10 ** Math.max(e, 0), 10 ** Math.max(-e, 0));   // exact powers of ten while they fit
     const TOKENS = {
         m: [DIM.L, rat(1), 'metre'], km: [DIM.L, rat(1000), 'kilometre'], cm: [DIM.L, rat(1, 100), 'centimetre'], mm: [DIM.L, rat(1, 1000), 'millimetre'],
-        nm: [DIM.L, { f: 1e-9 }, 'nanometre'], pm: [DIM.L, { f: 1e-12 }, 'picometre'], 'Å': [DIM.L, { f: 1e-10 }, 'angstrom'],
+        nm: [DIM.L, { f: 1e-9 }, 'nanometre'], pm: [DIM.L, { f: 1e-12 }, 'picometre'], 'Å': [DIM.L, { f: 1e-10 }, 'angstrom'], inch: [DIM.L, rat(254, 10000), 'inch'],
         kg: [DIM.M, rat(1), 'kilogram'], g: [DIM.M, rat(1, 1000), 'gram'], mg: [DIM.M, rat(1, 1000000), 'milligram'], tonne: [DIM.M, rat(1000), 'tonne'],
         u: [DIM.M, { f: 1.66054e-27 }, 'atomic mass unit'],
         s: [DIM.T, rat(1), 'second'], ms: [DIM.T, rat(1, 1000), 'millisecond'], min: [DIM.T, rat(60), 'minute'], h: [DIM.T, rat(3600), 'hour'],
@@ -118,7 +118,7 @@
         newton: 'N', newtons: 'N', joule: 'J', joules: 'J', watt: 'W', watts: 'W', pascal: 'Pa', volt: 'V', volts: 'V',
         ohm: 'Ω', ohms: 'Ω', omega: 'Ω', ampere: 'A', amperes: 'A', amp: 'A', amps: 'A', coulomb: 'C', coulombs: 'C', hertz: 'Hz', hz: 'Hz',
         kelvin: 'K', mole: 'mol', moles: 'mol', rs: 'Rs', 'rs.': 'Rs', rupee: 'Rs', rupees: 'Rs', '₹': 'Rs', inr: 'Rs',
-        degc: '°C', '°c': '°C', celsius: '°C', percent: '%', amu: 'u', angstrom: 'Å', uc: 'μC', 'µc': 'μC', 'μc': 'μC', dioptre: 'D', diopter: 'D', dioptres: 'D', ua: 'μA',
+        inches: 'inch', degc: '°C', '°c': '°C', celsius: '°C', percent: '%', amu: 'u', angstrom: 'Å', uc: 'μC', 'µc': 'μC', 'μc': 'μC', dioptre: 'D', diopter: 'D', dioptres: 'D', ua: 'μA',
         deg: '°', degree: '°', degrees: '°', radian: 'rad', radians: 'rad'
     };
     // compact spellings that the tokenizer cannot split
@@ -552,6 +552,44 @@
         }).filter(i => i !== null);
     }
 
+    /* ---------- unit_chain check (explainers.js draws it; notes_core.see_problems checks it through seetools.js) ---------- */
+    // Each factor must be one: top and bottom the same amount (2 cm / 1 m is not). The start and the result must be the
+    // same quantity. Units are the explainer's space-separated tokens ("km h^-1", "cm^3"); "in" there means inch.
+    const DIM_NAMES = ['length', 'mass', 'time', 'current', 'temperature', 'amount', 'money', 'angle'];
+    const dimName = d => d.every(x => !x) ? 'a pure number' : d.map((x, i) => x ? `${DIM_NAMES[i]}${x === 1 ? '' : sup(x)}` : '').filter(Boolean).join(' ');
+    function chainQty(q, where, out) {
+        if (!q || q.value == null || q.value === '' || !Number.isFinite(+q.value)) { out.push(`${where}: needs a numeric value`); return null; }
+        const raw = String(q.unit == null ? '' : q.unit).trim();
+        const k = unitKey(raw.split(/\s+/).map(t => t.replace(/^in(?=\^|$)/, 'inch')).join(' '));
+        if (k === null) { out.push(`${where}: '${raw}' is not a unit the quantity engine knows (math-quantity.js); use a known spelling or add the unit there`); return null; }
+        if (UNITS[k].tokens.some(([t]) => t === '°C')) { out.push(`${where}: °C is an offset scale (0 °C = 273.15 K), so it cannot be converted by multiplying factors; use K`); return null; }
+        return { value: +q.value, raw, unit: k, si: +q.value * val(UNITS[k].f), dim: UNITS[k].dim };
+    }
+    const chainTxt = q => `${short(q.value)}${q.raw ? ' ' + q.raw : ''}`;
+    function chainProblems(d, tol = 5e-3) {
+        const out = [], fs = (d && d.factors) || [];
+        if (!d || !d.start || !d.result) return ['needs start and result, each {value, unit}'];
+        if (!fs.length) return ['needs at least one factor'];
+        const start = chainQty(d.start, 'start', out), result = chainQty(d.result, 'result', out);
+        const near = (a, b) => Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b));
+        fs.forEach((f, i) => {
+            const w = `factor ${i + 1}`, n = chainQty(f && f.num, `${w} top`, out), dn = chainQty(f && f.den, `${w} bottom`, out);
+            if (!n || !dn) return;
+            if (dn.value === 0) { out.push(`${w}: the bottom is zero`); return; }
+            if (dimKey(n.dim) !== dimKey(dn.dim)) {
+                out.push(`${w}: ${chainTxt(n)} is ${dimName(n.dim)} but ${chainTxt(dn)} is ${dimName(dn.dim)}; a conversion factor needs the same kind of quantity on top and bottom`);
+            } else if (!near(n.si, dn.si)) {
+                const right = dn.si / val(UNITS[n.unit].f);
+                out.push(`${w}: ${chainTxt(n)} is not equal to ${chainTxt(dn)} (${chainTxt(dn)} = ${short(right)}${n.raw ? ' ' + n.raw : ''}), so the factor is not 1`);
+            }
+        });
+        if (start && result) {
+            if (dimKey(start.dim) !== dimKey(result.dim)) out.push(`start ${chainTxt(start)} is ${dimName(start.dim)} but result ${chainTxt(result)} is ${dimName(result.dim)}`);
+            else if (!near(start.si, result.si)) out.push(`${chainTxt(start)} is not the same amount as ${chainTxt(result)} (${chainTxt(start)} = ${short(start.si / val(UNITS[result.unit].f))}${result.raw ? ' ' + result.raw : ''})`);
+        }
+        return out;
+    }
+
     function formulaCatalog(ids) {
         return Object.values(FORMULAS).filter(F => !ids || ids.includes(F.id)).map(F => ({
             formula: F.id, name: F.name, latex: F.latex, use_when: F.about,
@@ -559,5 +597,5 @@
         }));
     }
 
-    M.qty = { trig, atrig, R, num, rat, val, tex, txt, approx, qty, qtex, qtxt, unitKey, UNITS, inUnit, FORMULAS, formulaCatalog, parseOption, matchOption, label, SYSTEMS, systemFor, dimKey, unitFor, unitTokens, DIM, D, sci };
+    M.qty = { trig, atrig, R, num, rat, val, tex, txt, approx, qty, qtex, qtxt, unitKey, UNITS, inUnit, FORMULAS, formulaCatalog, parseOption, matchOption, chainProblems, label, SYSTEMS, systemFor, dimKey, unitFor, unitTokens, DIM, D, sci };
 })(typeof window !== 'undefined' ? window : globalThis);
