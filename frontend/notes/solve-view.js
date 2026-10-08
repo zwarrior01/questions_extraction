@@ -388,8 +388,14 @@
             choices = S.practiceChoices(item); answer = item.correct; problem = problemHTML(item);
             label = item.where;
         } else if (item.kind === 'numerical') {
-            ctx.seed = (ctx.seed || 0) + 1;
-            const t = S.twin(item, ctx.seed);
+            // "Another one" must be another question: nearby seeds can make the same change of numbers
+            let t;
+            for (let k = 0; k < 8; k++) {
+                ctx.seed = (ctx.seed || 0) + 1;
+                t = S.twin(item, ctx.seed);
+                if (!t.problem || t.problem !== ctx.lastTwin) break;
+            }
+            if (t.problem) ctx.lastTwin = t.problem;
             if (!t.problem) { stage.innerHTML = `<p class="sv-sub">No new-number version for this one (${esc(t.reason)}).</p>`; return; }
             tryItem = t.item; tryBuilt = S.build(t.item);
             choices = t.choices; answer = t.answer; problem = `<p class="sv-problem">${inl(t.problem)}</p>`;
@@ -430,16 +436,29 @@
             const diag = S.diagnose(item, built, k, choices);
             if (!diag.right) b.classList.add('wrong');
             out.innerHTML = diag.right ? `<div class="sv-msg ok">Right.</div>` : `<div class="sv-msg bad"><b>Not quite.</b> ${inl(diag.why || '')}</div>`;
+            // a new-numbers question gets its own worked answer, built from its own numbers (never the stored record's)
+            if (tryItem !== item) out.insertAdjacentHTML('beforeend', twinWorked(tryBuilt));
             out.insertAdjacentHTML('beforeend', `<div class="sv-row"><button type="button" class="sv-btn" data-reflect>Reflect</button>${item.kind === 'numerical' && !item.practice ? '<button type="button" class="sv-btn ghost" data-again>Another one</button>' : ''}</div>`);
             math(out);
             out.querySelector('[data-reflect]').addEventListener('click', ev => {
                 ev.currentTarget.disabled = true;
-                reflect(box.querySelector('.sv-reflect-slot'), { item, built: tryBuilt, right: diag.right, diag, conf, hints: hints.slice(0, used), pick: k, lookup: ctx.lookup });
+                // a twin's pattern card is the one checked against its numbers (twinTexts); the id stays the stored question's
+                reflect(box.querySelector('.sv-reflect-slot'), { item: tryItem !== item ? { ...item, pattern: tryItem.pattern } : item, built: tryBuilt, right: diag.right, diag, conf, hints: hints.slice(0, used), pick: k, lookup: ctx.lookup });
             });
             const again = out.querySelector('[data-again]');
             if (again) again.addEventListener('click', () => tryOne(stage, item, built, ctx));
         });
         math(stage);
+    }
+
+    function twinWorked(b) {
+        const subs = (b.moves || []).filter(m => m.kind === 'substitute'), sub = subs[subs.length - 1];
+        const ans = (b.moves || []).find(m => m.kind === 'answer');
+        const ins = (b.moves || []).find(m => m.kind === 'insight');
+        if (!ans) return '';
+        return `<div class="sv-worked" data-twin-worked><span class="sv-lab">Worked answer</span>
+            ${sub ? `<p>$${sub.lhs} = ${sub.tex}$</p>` : ''}<div class="sv-answer">${inl(ans.text)}</div>${ans.note ? `<p class="sv-sub">${inl(ans.note)}</p>` : ''}
+            ${ins ? `<div class="sv-insight">${inl(ins.text)}</div>` : ''}</div>`;
     }
 
     function writeIt(stage, item, built, ctx) {
@@ -577,5 +596,5 @@
         return walk(stage, view, { moves: flow.moves }, mode, done, opts);
     }
 
-    window.QXSolveView = { mount, renderMethods, walkFlow, problemHTML, reflect, inl, math, esc };
+    window.QXSolveView = { mount, renderMethods, walkFlow, problemHTML, reflect, inl, math, esc, hintsFor, twinWorked };
 })();

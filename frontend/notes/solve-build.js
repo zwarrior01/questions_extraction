@@ -549,6 +549,26 @@
             signature: sig, method_key: sig, routed: false, shortest: null, stages: [], skeleton: skeleton(moves), records: [{ id: 'x', summary: rec.summary }], problem_text: problemText };
     }
 
+    // {{answer}} and {{<given label or sym>}} in the record's own words (answer_note, insight, situation, plan, check,
+    // a given's ask) are filled from the engine's answer and the givens, so the stored question and every new-numbers
+    // version state the numbers they really have. Literal numbers still work; twin() maps or hides them.
+    const REF = /\{\{\s*(\w+)\s*\}\}/g;
+    function fillRefs(item, answer, errors) {
+        const mag = item.answer_as === 'magnitude' && Q.val(answer.v) < 0 ? { v: R.mul(answer.v, R.of(-1)), unit: answer.unit } : answer;
+        const one = s => typeof s !== 'string' ? s : s.replace(REF, (all, k) => {
+            if (k === 'answer') return Q.qtxt(mag);
+            const g = (item.given || []).find(x => x.label === k) || (item.given || []).find(x => x.sym === k);
+            const q = g && !isRef(g.value) ? Q.qty(g.value) : null;
+            if (!q) { errors.push(`reference {{${k}}}: no given with that label or symbol and a value`); return all; }
+            return Q.qtxt(q);
+        });
+        const deep = x => typeof x === 'string' ? one(x) : Array.isArray(x) ? x.map(deep)
+            : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, deep(v)])) : x;
+        if (!JSON.stringify(item).includes('{{')) return item;
+        const out = { ...item, given: (item.given || []).map(g => g.ask ? { ...g, ask: deep(g.ask) } : g) };
+        TWIN_TEXT.forEach(k => { if (item[k] != null) out[k] = deep(item[k]); });
+        return out;
+    }
     function buildNumerical(item) {
         if (item.position) return buildPosition(item);
         const errors = [], rnd = seeded(item.id || item.problem);
@@ -565,6 +585,7 @@
         const stages = prep.stages, recs = {}, moves = [];
         res.records.forEach(r => { recs[r.id] = r.rec; });
         const answer = res.answer;
+        item = fillRefs(item, answer, errors);
         const solving = stages.filter(s => s.tool !== 'combine');
         const multi = solving.length > 1 || solving.some(s => s.tool === 'simultaneous');
         const givens = item.given || [];
@@ -892,6 +913,96 @@
     const numRx = s => new RegExp(`(?<![\\d.^{])${s.replace('.', '\\.')}(?![\\d.]|\\s*\\^|\\s*(st|nd|rd|th)\\b)`, 'g');
     const nice = x => Number.isFinite(x) && Math.abs(x - Math.round(x * 100) / 100) < 1e-9 && x !== 0;
     const ANGLES = [30, 45, 60, 37, 53], isAngle = k => k.endsWith(' °');
+    // The record's own words (answer_note, insight, situation, check, …) were written for its numbers. In a twin every
+    // number in them is mapped through the engine, by its role: a given, a unit conversion, a stage result or the
+    // answer, old → new, matched on value AND kind of quantity when the text names a unit ("20 m" is the distance, not
+    // the 20 m/s speed). Structure is never data: powers and coefficients (v^2, 2as) and small counts ("2 forces").
+    // A text whose numbers cannot all be accounted for is not shown, so no panel can state an old number as the answer.
+    // {{answer}} / {{u}} references (fillRefs) need none of this: they are filled from the twin's own values.
+    const TWIN_TEXT = ['answer_note', 'insight', 'situation', 'plan', 'check', 'pattern'];
+    function twinPairs(base, res, lits, map) {
+        const pair = (x, y, unit) => { const f = Q.val(Q.UNITS[unit].f); return { x, y, si: x * f, siNew: y * f, dim: dimKey(Q.UNITS[unit].dim) }; };
+        const out = Object.keys(lits).map(k => pair(Number(lits[k]), Number(map[k] ?? lits[k]), k.slice(k.indexOf(' ') + 1)));
+        const recs = r => Object.fromEntries(r.records.map(x => [x.id, x.rec]));
+        const b = recs(base), a = recs(res);
+        Object.keys(b).forEach(id => {
+            if (!a[id]) return;
+            out.push(pair(Q.val(b[id].value.v), Q.val(Q.inUnit(a[id].value, b[id].value.unit).v), b[id].value.unit));
+            (b[id].conversions || []).forEach((c, i) => {
+                const d = (a[id].conversions || [])[i];
+                if (d && c.sym === d.sym) out.push(pair(Q.val(c.value.v), Q.val(Q.inUnit(d.value, c.value.unit).v), c.value.unit));
+            });
+        });
+        return out.filter(p => [p.x, p.y, p.si, p.siNew].every(Number.isFinite));
+    }
+    // what follows a number: a unit ("$7.5$ m/s²", "54 km/h", "15\,\text{m}"), a word ("2 forces"), or nothing
+    function unitAfter(s, end) {
+        const t = s.slice(end).replace(/^\$/, '').replace(/^(?:\s|\\[,;!: ]|~)+/, '');
+        const tx = t.match(/^\\(?:text|mathrm)\s*\{([^}]*)\}/);
+        const cand = (tx ? tx[1] : (t.match(/^[A-Za-zμΩ°%][A-Za-zμΩ°%²³⁻¹]*(?:\s*\/\s*[A-Za-z²³]+)?/) || [''])[0]).replace(/[.,;:)]+$/, '');
+        if (!cand) return null;
+        const k = Q.unitKey(cand);
+        return k ? { unit: k, f: Q.val(Q.UNITS[k].f), dim: dimKey(Q.UNITS[k].dim) } : { word: cand };
+    }
+    const isMoved = p => Math.abs(p.y - p.x) > 1e-9 * Math.max(Math.abs(p.x), 1e-300);
+    function retext(s, pairs) {   // → the text with its numbers moved to the twin's, or null when one cannot be accounted for
+        if (typeof s !== 'string') return s;
+        let ok = true;
+        const part = (txt, base) => txt.replace(/\d+(?:\.\d+)?/g, (tok, at) => {
+            const n = Number(tok), dp = (tok.split('.')[1] || '').length, tol = 0.5 * 10 ** -dp + 1e-9 * n;
+            const prev = txt[at - 1] || '', next = txt[at + tok.length] || '';
+            if (/[\^_]/.test(prev) || /[A-Za-z(]/.test(next) || /[\d.]/.test(prev)) return tok;   // v^2, u_1, 2as: structure
+            const u = unitAfter(txt, at + tok.length);
+            const small = Number.isInteger(n) && n <= 12;
+            if (u && u.unit) {   // a quantity: match it by kind and size, write the new size in the text's own unit
+                const hits = pairs.filter(p => p.dim === u.dim && Math.abs(Math.abs(p.si) - n * u.f) <= tol * u.f);
+                const news = new Set(hits.map(p => fmt(Math.abs(p.siNew) / u.f)));
+                if (!hits.length || news.size > 1) { ok = false; return tok; }
+                return [...news][0];
+            }
+            if (small && u && u.word) return tok;   // a count: "2 forces", "3 blocks"
+            const hits = pairs.filter(p => Math.abs(Math.abs(p.x) - n) <= tol), moved = hits.filter(isMoved);
+            if (!hits.length) { if (!small) ok = false; return tok; }
+            if (!moved.length) return tok;
+            const news = new Set(moved.map(p => fmt(Math.abs(p.y))));
+            if (small || news.size > 1 || moved.length < hits.length || /[{\\A-Za-z]/.test(prev)) { ok = false; return tok; }
+            return [...news][0];
+        });
+        const out = s.split(/(\{\{\s*\w+\s*\}\})/).map((x, i) => i % 2 ? x : part(x)).join('');
+        // a ratio in words ("double the speed", "four times as far") was read off the old numbers; and any sum left
+        // in the text ("8 × 4 = 32") must still be true with the new ones
+        if (!ok || (pairs.some(isMoved) && RATIO_WORDS.test(out)) || !sumsHold(out)) return null;
+        return out;
+    }
+    const RATIO_WORDS = /\b(doubl\w*|twice|half|halv\w*|thrice|tripl\w*|quadrupl\w*|(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+times|times\s+(?:as|more|less|bigger|smaller|greater))\b/i;
+    function sumsHold(s) {   // "a × b = c", "a + b = c" with plain numbers (TeX or text operators)
+        const t = s.replace(/\\times|×/g, '*').replace(/\\div|÷/g, '/').replace(/−/g, '-');
+        const rx = /(\d+(?:\.\d+)?)\s*([*\/+-])\s*(\d+(?:\.\d+)?)\s*=\s*(\d+(?:\.\d+)?)/g;
+        for (const [, a, op, b, c] of t.matchAll(rx)) {
+            const v = op === '*' ? a * b : op === '/' ? a / b : op === '+' ? +a + +b : a - b;
+            if (Math.abs(v - c) > 0.005 * Math.max(Math.abs(v), 1)) return false;
+        }
+        return true;
+    }
+    function retextDeep(x, pairs) {   // strings, arrays and objects; null when any string in it fails
+        if (typeof x === 'string') return retext(x, pairs);
+        if (Array.isArray(x)) { const a = x.map(v => retextDeep(v, pairs)); return a.some(v => v === null) ? null : a; }
+        if (x && typeof x === 'object') {
+            const o = {};
+            for (const [k, v] of Object.entries(x)) { if (typeof v === 'number') { o[k] = v; continue; } const r = retextDeep(v, pairs); if (r === null) return null; o[k] = r; }
+            return o;
+        }
+        return x;
+    }
+    function twinTexts(item, pairs) {
+        const out = {}, dropped = [];
+        TWIN_TEXT.forEach(k => {
+            if (item[k] == null) return;
+            const r = retextDeep(item[k], pairs);
+            if (r === null) { out[k] = undefined; dropped.push(k); } else out[k] = r;
+        });
+        return { out, dropped };
+    }
     function twin(item, seed) {
         const rnd = seeded(`${item.id}:${seed}`);
         const prep = prepare(item);
@@ -910,7 +1021,7 @@
         }));
         const cands = Object.keys(lits).filter(k => (problemText.match(numRx(lits[k])) || []).length === 1);
         if (!cands.length) return { reason: 'no given number appears exactly once in the question' };
-        const base = runStages(prep.stages, prep.answerRef).answer;
+        const baseRun = runStages(prep.stages, prep.answerRef), base = baseRun.answer;
         const factors = [1.5, 2, 0.5, 1.25, 2.5, 0.75, 3];   // modest changes keep the story believable
         const tries = shuffle(cands.flatMap(k => factors.map(f => [[k, f]])), rnd).map(t => t.x);
         if (cands.length > 1) shuffle(factors, rnd).forEach(f => factors.forEach(g => tries.push([[cands[0], f.x], [cands[1], g]])));
@@ -935,9 +1046,23 @@
             let problem = problemText;
             change.forEach(([k]) => { problem = problem.replace(numRx(lits[k]), map[k]); });
             const m = mcq(cs, rnd);
-            const tw = { ...item, options: undefined, correct: undefined, correct_letter: undefined, expect: undefined, id: `${item.id}~${seed}`, problem, stages, answer_ref: prep.answerRef,
-                given: (item.given || []).map(g => ({ ...g, value: swap(g.value), from: g.from && change.reduce((t, [k]) => t.replace(numRx(lits[k]), map[k]), g.from) })) };
-            return { problem, choices: m.choices, answer: m.answer, answer_text: m.choices[m.answer].text, changed: change.map(([k]) => `${lits[k]} → ${map[k]}`), item: tw };
+            // the writer's words follow the new numbers or are left out; distractor reasons were for the stored options
+            const pairs = twinPairs(baseRun, res, lits, map), texts = twinTexts(item, pairs);
+            if (texts.dropped.includes('answer_note') && item.answer_as === 'magnitude') texts.out.answer_note = `Its size is $${fmt(x)}$${lbl(a.unit) ? ' ' + lbl(a.unit) : ''}.`;
+            const tw = { ...item, ...texts.out, options: undefined, correct: undefined, correct_letter: undefined, expect: undefined, distractors: undefined,
+                id: `${item.id}~${seed}`, problem, stages, answer_ref: prep.answerRef,
+                given: (item.given || []).map(g => {
+                    const ask = g.ask ? retextDeep(g.ask, pairs) : undefined;
+                    if (g.ask && ask === null) texts.dropped.push(`given ${g.label || g.sym} ask`);
+                    // "3m" with no number: the stand-in (3 kg) moved, so the multiplier moves with it ("1.5m")
+                    let times = g.times;
+                    if (g.cancels && g.times != null) {
+                        const k = keyOf(standIn(g, 0));
+                        if (k && map[k] != null) times = Number(fmt(g.times * Number(map[k]) / Number(lits[k])));
+                    }
+                    return { ...g, ...(times !== g.times ? { times } : {}), value: swap(g.value), from: g.from && change.reduce((t, [k]) => t.replace(numRx(lits[k]), map[k]), g.from), ask: ask || undefined };
+                }) };
+            return { problem, choices: m.choices, answer: m.answer, answer_text: m.choices[m.answer].text, changed: change.map(([k]) => `${lits[k]} → ${map[k]}`), dropped: texts.dropped, item: tw };
         }
         return { reason: 'no change of numbers gave a clean answer' };
     }
