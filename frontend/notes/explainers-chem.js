@@ -1,6 +1,6 @@
 /* QXExplain chemistry tools (Claude, Oct 7 2026). A model writes only what it can state reliably (a formula, an
    equation, the given amounts); this file does the counting and the arithmetic, so the numbers are always right.
-   The same rules live in experiments/notes_gen/chem/chem_formula.py, which notes_core.see_problems uses to check data.
+   The arithmetic is chem-core.js (load it first), the code notes_core.see_problems also checks the data with.
 
    equation           {equation: "C3H8 + O2 -> CO2 + H2O", title?, order?: ["C","H","O"]}
                       atom table per side; "Step by step" balances by inspection; "Try it yourself" has +/− coefficients
@@ -17,64 +17,19 @@
    masses: {"C": 12, "H": 1} overrides the NCERT Appendix II values when the book's worked problem rounds them. */
 (function () {
     'use strict';
-    const X = window.QXExplain, D = window.QXChemData;
-    if (!X || !D) return;
+    const X = window.QXExplain, D = window.QXChemData, C = window.QXChemCore;
+    if (!X || !D || !C) return;
     const esc = X.esc;
-    const MASS = {}, NAME = {};
-    D.symbols.forEach((s, i) => { MASS[s] = D.masses[i]; NAME[s] = D.names[i]; });
-    const N_A = 6.022e23, V_STP = 22.7;
-    const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+    const NAME = {};
+    D.symbols.forEach((s, i) => { NAME[s] = D.names[i]; });
+    const { N_A, V_STP, gcd, parse, massTable, molarMass, splitSpecies, equation } = C;
 
     /* ---------- fractions (balancing by inspection meets 7/2 O2) ---------- */
-    const Fr = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(Math.abs(n), d) || 1; return { n: n / g, d: d / g }; };
-    const fadd = (a, b) => Fr(a.n * b.d + b.n * a.d, a.d * b.d), fmul = (a, b) => Fr(a.n * b.n, a.d * b.d);
-    const fdiv = (a, b) => Fr(a.n * b.d, a.d * b.n), fneg = a => Fr(-a.n, a.d);
+    const { Fr, fadd, fmul, fdiv, fneg } = C;
     const fstr = a => a.d === 1 ? String(a.n) : `${a.n}/${a.d}`;
     const fhtml = a => a.d === 1 ? String(a.n) : `<span class="ex-fr"><sup>${a.n}</sup>⁄<sub>${a.d}</sub></span>`;
 
     /* ---------- formulas ---------- */
-    function parse(formula) {
-        let f = String(formula).trim();
-        if (/^e\^?-$/.test(f)) return { '+': -1 };
-        let charge = 0;
-        const m = f.match(/\^?(\d*)([+-])$/);
-        if (m) { charge = (m[1] ? +m[1] : 1) * (m[2] === '+' ? 1 : -1); f = f.slice(0, m.index); }
-        const counts = {};
-        f.split(/[.·*]/).forEach((part, k) => {
-            let mult = 1;
-            const mm = part.match(/^(\d+)(?=[A-Z(\[])/);
-            if (mm && k > 0) { mult = +mm[1]; part = part.slice(mm[0].length); }
-            const g = group(part);
-            for (const el in g) counts[el] = (counts[el] || 0) + g[el] * mult;
-        });
-        if (charge) counts['+'] = charge;
-        if (!Object.keys(counts).length) throw new Error(`empty formula "${formula}"`);
-        return counts;
-    }
-    function group(s) {
-        const stack = [{}];
-        let i = 0;
-        while (i < s.length) {
-            const c = s[i];
-            if (c === '(' || c === '[') { stack.push({}); i++; }
-            else if (c === ')' || c === ']') {
-                if (stack.length < 2) throw new Error(`unbalanced bracket in "${s}"`);
-                const g = stack.pop(); i++;
-                const m = s.slice(i).match(/^\d+/), n = m ? +m[0] : 1;
-                i += m ? m[0].length : 0;
-                for (const el in g) stack[stack.length - 1][el] = (stack[stack.length - 1][el] || 0) + g[el] * n;
-            } else {
-                const m = s.slice(i).match(/^([A-Z][a-z]?)(\d*)/);
-                if (!m) throw new Error(`cannot read "${s.slice(i)}" in "${s}"`);
-                if (!(m[1] in MASS)) throw new Error(`unknown element "${m[1]}"`);
-                const top = stack[stack.length - 1];
-                top[m[1]] = (top[m[1]] || 0) + (m[2] ? +m[2] : 1);
-                i += m[0].length;
-            }
-        }
-        if (stack.length !== 1) throw new Error(`unbalanced bracket in "${s}"`);
-        return stack[0];
-    }
     // C3H8 → C₃H₈ as HTML; CuSO4.5H2O → CuSO₄·5H₂O; SO4^2- → SO₄²⁻
     function fhtmlFormula(formula) {
         let f = String(formula).trim(), charge = '';
@@ -88,13 +43,6 @@
         }).join('·');
         return `<span class="ex-fm">${body}${charge}</span>`;
     }
-    const massTable = over => Object.assign({}, MASS, over || {});
-    // masses may also name a whole formula ({"NH3": 17.0}) when the book uses a rounded molar mass
-    const molarMass = (formula, over) => {
-        if (over && over[formula] != null) return +over[formula];
-        const M = massTable(over), a = parse(formula);
-        return Object.keys(a).filter(k => k !== '+').reduce((s, el) => s + M[el] * a[el], 0);
-    };
     // the working for a molar mass: "12.01 + 4 × 1.008 = 16.04"
     const massWorking = (formula, over) => {
         if (over && over[formula] != null) return 'as the book takes it';
@@ -115,64 +63,6 @@
     const dec = v => String(+(+v).toFixed(3));
 
     /* ---------- equations ---------- */
-    function splitSpecies(s) {
-        s = s.trim();
-        let state = '';
-        const st = s.match(/\((?:s|l|g|aq)\)$/);
-        if (st) { state = st[0]; s = s.slice(0, st.index).trim(); }
-        const m = s.match(/^(\d+(?:\/\d+)?)\s*(?=[A-Z(\[e])/);
-        let coef = null;
-        if (m) { const [n, d] = m[1].split('/'); coef = Fr(+n, d ? +d : 1); s = s.slice(m[0].length); }
-        return { coef, formula: s, state };
-    }
-    function nullspaceOne(rows, ncols) {
-        const A = rows.map(r => r.map(v => Fr(v)));
-        const piv = [];
-        let r = 0;
-        for (let c = 0; c < ncols; c++) {
-            const p = A.findIndex((row, i) => i >= r && row[c].n !== 0);
-            if (p < 0) continue;
-            [A[r], A[p]] = [A[p], A[r]];
-            const lead = A[r][c];
-            A[r] = A[r].map(v => fdiv(v, lead));
-            A.forEach((row, i) => {
-                if (i !== r && row[c].n !== 0) { const k = row[c]; A[i] = row.map((v, j) => fadd(v, fneg(fmul(k, A[r][j])))); }
-            });
-            piv.push(c); r++;
-        }
-        const free = [...Array(ncols).keys()].filter(c => !piv.includes(c));
-        if (free.length !== 1) return null;
-        const x = Array(ncols).fill(Fr(0));
-        x[free[0]] = Fr(1);
-        piv.forEach((c, i) => { x[c] = fneg(A[i][free[0]]); });
-        const l = x.reduce((acc, v) => acc * v.d / gcd(acc, v.d), 1);
-        let xi = x.map(v => v.n * l / v.d);
-        if (xi.every(v => v < 0)) xi = xi.map(v => -v);
-        if (xi.some(v => v <= 0)) return null;
-        const g = xi.reduce(gcd);
-        return xi.map(v => v / g);
-    }
-    function equation(text) {
-        const sides = String(text).trim().split(/\s*(?:->|→|⟶|=)\s*/);
-        if (sides.length !== 2) throw new Error(`an equation needs one arrow: "${text}"`);
-        const species = [];
-        sides.forEach((side, k) => side.trim().split(/\s+\+\s+/).forEach(s => {
-            const sp = splitSpecies(s);
-            species.push(Object.assign(sp, { side: k, atoms: parse(sp.formula) }));
-        }));
-        const keys = [...new Set(species.flatMap(s => Object.keys(s.atoms)))].sort((a, b) => (a === '+') - (b === '+'));
-        const rows = keys.map(k => species.map(s => (s.atoms[k] || 0) * (s.side ? -1 : 1)));
-        let co = nullspaceOne(rows, species.length);
-        const written = species.some(s => s.coef);
-        if (written) {
-            const g = species.map(s => s.coef || Fr(1));
-            const bad = keys.filter((k, i) => rows[i].reduce((acc, v, j) => fadd(acc, fmul(Fr(v), g[j])), Fr(0)).n !== 0);
-            if (bad.length) throw new Error(`"${text}" is not balanced for ${bad.join(', ')}`);
-            if (!co) co = g.map(f => f.n / f.d);
-        }
-        if (!co) throw new Error(`"${text}" has no single balanced form; write the coefficients`);
-        return { species, keys, rows, co, nR: species.filter(s => !s.side).length };
-    }
     const eqHTML = (eq, coefs, opts = {}) => {
         const part = (s, i) => {
             const c = coefs ? coefs[i] : null;
@@ -456,20 +346,7 @@
     }
 
     /* ============ empirical (and molecular) formula from mass per cent ============ */
-    function empiricalModel(d) {
-        const M = massTable(d.masses), comp = d.composition || [];
-        if (comp.length < 2) throw new Error('empirical needs 2+ elements');
-        comp.forEach(c => { if (!(c.el in MASS)) throw new Error(`unknown element "${c.el}"`); });
-        const mol = comp.map(c => c.percent / M[c.el]), small = Math.min(...mol), rat = mol.map(x => x / small);
-        let mult = 0;
-        for (let k = 1; k <= 6 && !mult; k++) if (rat.every(r => Math.abs(r * k - Math.round(r * k)) <= 0.1)) mult = k;
-        if (!mult) throw new Error(`ratios ${rat.map(r => r.toFixed(2)).join(', ')} do not become whole numbers`);
-        const whole = rat.map(r => Math.round(r * mult));
-        const emass = comp.reduce((s, c, i) => s + M[c.el] * whole[i], 0);
-        const n = d.molar_mass ? Math.round(d.molar_mass / emass) : null;
-        const fstrOf = ws => comp.map((c, i) => `${c.el}${ws[i] > 1 ? ws[i] : ''}`).join('');
-        return { M, comp, mol, rat, mult, whole, emass, n, emp: fstrOf(whole), mol_f: n ? fstrOf(whole.map(w => w * n)) : null, sum: comp.reduce((s, c) => s + c.percent, 0) };
-    }
+    const empiricalModel = d => C.empirical(d.composition, d.masses, d.molar_mass);
     function empirical(d, inl) {
         let m;
         try { m = empiricalModel(d); } catch (e) { return fail(e); }
@@ -513,10 +390,7 @@
 
     /* ============ electron configuration, one electron at a time ============ */
     const L = 'spdf';
-    const AUFBAU = [];
-    for (let n = 1; n <= 7; n++) for (let l = 0; l < Math.min(n, 4); l++) AUFBAU.push({ n, l, name: `${n}${L[l]}`, cap: 2 * (2 * l + 1) });
-    AUFBAU.sort((a, b) => (a.n + a.l) - (b.n + b.l) || a.n - b.n);
-    const CORES = [[2, 'He'], [10, 'Ne'], [18, 'Ar'], [36, 'Kr'], [54, 'Xe'], [86, 'Rn']];
+    const { AUFBAU, CORES } = C;   // fillEvents walks the Aufbau order one electron at a time, for the step labels
     function fillEvents(Z) {
         const ev = [];
         let left = Z;
@@ -539,17 +413,8 @@
         }
         return ev;
     }
-    function configOf(Z, actual) {
-        const out = {};
-        if (actual) {
-            // "[Ar] 3d5 4s1" → expand the core from the Aufbau fill, then add the listed subshells
-            const m = actual.match(/^\[(\w+)\]\s*(.*)$/);
-            const coreZ = m ? CORES.find(c => c[1] === m[1])[0] : 0;
-            fillEvents(coreZ).forEach(e => { out[e.sub] = (out[e.sub] || 0) + 1; });
-            (m ? m[2] : actual).trim().split(/\s+/).filter(Boolean).forEach(t => { const mm = t.match(/^(\d[spdf])(\d+)$/); if (mm) out[mm[1]] = +mm[2]; });
-        } else fillEvents(Z).forEach(e => { out[e.sub] = (out[e.sub] || 0) + 1; });
-        return out;
-    }
+    // the counts per subshell: the recorded real configuration, or what the Aufbau order alone gives
+    const configOf = (Z, actual) => actual ? C.readConfig(actual) : C.idealConfig(Z);
     function boxesHTML(counts, coreZ, lastSub, lastOrb, lastUp) {
         const coreSubs = new Set(fillEvents(coreZ).map(e => e.sub));
         return AUFBAU.filter(s => s.name in counts && !coreSubs.has(s.name)).map(s => {

@@ -52,6 +52,9 @@
         } catch (e) { /* no data file yet: tools report it when used */ }
     }
     const need = () => { if (!DATA) throw new Error('element data not loaded (QXFigures.chem.setData)'); };
+    // formula arithmetic and the Aufbau order are chem-core.js, shared with the explainers and the note checks
+    const chemCore = () => root.QXChemCore || (typeof require === 'function' ? require('./chem-core.js') : null);
+    if (!chemCore()) throw new Error('figures-chem.js needs chem-core.js loaded first');
     const V = (e, k) => (e && e[k] && e[k].value !== undefined ? e[k].value : null);
     const SUPD = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
     const sup = s => String(s).split('').map(c => SUPD[c] || c).join('');
@@ -91,9 +94,7 @@
     /* ================================================================ THE ATOM ENGINE */
     const L = 'spdf';
     const CAP = { s: 2, p: 6, d: 10, f: 14 };
-    const ORDER = [];                                   // aufbau: (n + l), then n
-    for (let n = 1; n <= 7; n++) for (let l = 0; l < Math.min(n, 4); l++) ORDER.push([n, l]);
-    ORDER.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
+    const ORDER = chemCore().AUFBAU.map(s => [s.n, s.l]);   // aufbau: (n + l), then n
     const subKey = (n, l) => `${n}${L[l]}`;
     const byNL = (a, b) => (+a[0] - +b[0]) || (L.indexOf(a[1]) - L.indexOf(b[1]));
     // Hund + Pauli: the k-th electron of a subshell (k from 0) goes to orbital m with spin s
@@ -1590,26 +1591,21 @@
     const fill = (text, f, wrap) => String(text).replace(/\{\{(\w+)\}\}/g, (m, k) => (f[k] ? (wrap ? wrap(k, f[k]) : f[k].text) : `⟦${k}⟧`));
 
     /* ---------------------------------------------------------------- equations: balanced or rejected */
+    // a formula as the book prints it (2H₂O, CuSO₄·5H₂O, Fe³⁺, e⁻) → atom counts times its coefficient; charge is left out
+    const SUBN = '₀₁₂₃₄₅₆₇₈₉', SUPN0 = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const asciiFormula = f => String(f).replace(/[₀-₉]/g, c => String(SUBN.indexOf(c)))
+        .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])$/, (m, n, sg) => `^${[...n].map(c => SUPN0.indexOf(c)).join('')}${sg === '⁺' ? '+' : '-'}`);
     function countAtoms(formula) {
-        const t = formula.replace(/[₀-₉]/g, c => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c))).replace(/\((?:s|l|g|aq)\)/g, '');
-        const m = /^(\d*)(.*)$/.exec(t.trim()), k = m[1] ? +m[1] : 1;
-        const out = {};
-        const walk = (s, mult) => {
-            const re = /([A-Z][a-z]?)(\d*)|\(([^()]*)\)(\d*)/g;
-            let r;
-            while ((r = re.exec(s))) {
-                if (r[1]) out[r[1]] = (out[r[1]] || 0) + (r[2] ? +r[2] : 1) * mult;
-                else walk(r[3], (r[4] ? +r[4] : 1) * mult);
-            }
-        };
-        walk(m[2].replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹+-]+$/, ''), k);
-        return out;
+        const C = chemCore(), sp = C.splitSpecies(asciiFormula(formula)), k = sp.coef ? sp.coef.n / sp.coef.d : 1, a = C.parse(sp.formula);
+        return Object.fromEntries(Object.keys(a).filter(el => el !== '+').map(el => [el, a[el] * k]));
     }
     function balanced(eq) {
         const [lhs, rhs] = eq.split(/→|->/).map(side => side.split(/\s\+\s/).map(s => s.trim()).filter(Boolean));
         if (!lhs || !rhs) return { ok: false, why: 'needs an arrow' };
         const sum = side => side.reduce((acc, f) => { Object.entries(countAtoms(f)).forEach(([k, v]) => { acc[k] = (acc[k] || 0) + v; }); return acc; }, {});
-        const a = sum(lhs), b = sum(rhs), keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+        let a, b;
+        try { a = sum(lhs); b = sum(rhs); } catch (e) { return { ok: false, why: e.message }; }
+        const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
         const bad = [...keys].filter(k => a[k] !== b[k]);
         // charge: superscript charges on ions, e⁻ for an electron, each times its coefficient
         const SUPN = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -4068,9 +4064,7 @@
         let name, rho, look, colour, entity, M, src;
         if (COMPOUNDS[key]) {
             const c = COMPOUNDS[key];
-            const counts = {};
-            key.split('·').forEach(part => Object.entries(countAtoms(part)).forEach(([el, k]) => { counts[el] = (counts[el] || 0) + k; }));
-            M = Object.entries(counts).reduce((a, [el, k]) => { if (!BY[el]) throw new Error(`unknown element ${el}`); return a + k * V(BY[el], 'atomic_mass'); }, 0);
+            M = chemCore().molarMass(key);
             ({ name, look, colour, entity } = c); rho = c.density; src = `CRC Handbook${c.note ? ` (${c.note})` : ''}`;
         } else {
             const e = BY[key];
@@ -4304,7 +4298,7 @@
 
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
-        atom: { make: makeAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
+        atom: { make: makeAtom, aufbau: aufbauAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
                 geometry, blendGeometry, draw: drawAtom, electronXY },
         facts, fill, balanced, countAtoms, planTransfer, transferScene, planShare, shareScene,
         setData, element: s => BY[s] || null, data: () => DATA, parseSpecies, speciesName, configText,
