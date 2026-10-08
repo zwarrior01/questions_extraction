@@ -19,17 +19,8 @@
 (function () {
     'use strict';
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const KINDS = {
-        word_roots: { icon: 'fa-spell-check', label: 'See the word' },
-        timeline: { icon: 'fa-timeline', label: 'See the timeline' },
-        part_whole: { icon: 'fa-chart-simple', label: 'See the proportions' },
-        sort: { icon: 'fa-shuffle', label: 'Try sorting' },
-        step_through: { icon: 'fa-shoe-prints', label: 'Step through it' },
-        unit_chain: { icon: 'fa-link', label: 'See the units cancel' },
-        scale: { icon: 'fa-ruler-horizontal', label: 'See the scale' },
-        compare: { icon: 'fa-code-compare', label: 'Compare' },
-        mnemonic: { icon: 'fa-brain', label: 'Memory aid' }
-    };
+    // chip icon and label per tool: explainer-catalog.js (load it first); a page without it shows a plain "See it" chip
+    const KINDS = Object.fromEntries(((window.QXExplainCatalog || {}).tools || []).map(t => [t.type, t.chip]));
     const N_COLOURS = 6;
     const yearText = y => y < 0 ? `${-y} BCE` : `${y}`;
     const fmtNum = v => {
@@ -232,7 +223,7 @@
     /* other files (explainers-chem.js, explainers-learn.js) add tools: QXExplain.add(type, {render, wire?, kind}) */
     function add(type, t) {
         RENDER[type] = t.render;
-        if (t.kind) KINDS[type] = t.kind;
+        if (t.kind && !KINDS[type]) KINDS[type] = t.kind;   // a tool not in the catalogue yet
         if (t.wire && !EXTRA_WIRES.includes(t.wire)) EXTRA_WIRES.push(t.wire);
     }
 

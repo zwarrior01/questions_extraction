@@ -96,6 +96,6 @@
             (box.dataset.xl === 'faded' ? wireFaded : wireSpot)(box);
         });
     }
-    X.add('faded', { render: faded, wire, kind: { icon: 'fa-person-chalkboard', label: 'Try the next step' } });
-    X.add('spot_mistake', { render: spotMistake, kind: { icon: 'fa-magnifying-glass', label: 'Spot the mistake' } });
+    X.add('faded', { render: faded, wire });
+    X.add('spot_mistake', { render: spotMistake });
 })();

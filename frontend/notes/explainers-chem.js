@@ -561,13 +561,13 @@
     }
 
     const tools = {
-        equation: { render: equationTool, kind: { icon: 'fa-scale-balanced', label: 'Balance it' } },
-        mole_bridge: { render: moleBridge, kind: { icon: 'fa-route', label: 'Follow the moles' } },
-        limiting: { render: limiting, kind: { icon: 'fa-hourglass-half', label: 'Which runs out first?' } },
-        formula_mass: { render: formulaMass, kind: { icon: 'fa-weight-hanging', label: 'Break down the mass' } },
-        empirical: { render: empirical, kind: { icon: 'fa-table-cells', label: 'Find the formula' } },
-        electron_fill: { render: electronFill, kind: { icon: 'fa-atom', label: 'Fill the electrons' } },
-        reaction_particles: { render: reactionParticles, kind: { icon: 'fa-circle-nodes', label: 'See the atoms' } }
+        equation: { render: equationTool },
+        mole_bridge: { render: moleBridge },
+        limiting: { render: limiting },
+        formula_mass: { render: formulaMass },
+        empirical: { render: empirical },
+        electron_fill: { render: electronFill },
+        reaction_particles: { render: reactionParticles }
     };
     function wire(root) {
         root.querySelectorAll('[data-xc-kind]').forEach(box => {

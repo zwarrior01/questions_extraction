@@ -26,12 +26,17 @@ right by construction. This is the same idea as the figure library (`figures.htm
   (Ch 2 example).
 
 Adding a tool:
-1. Write `render(data, inline)` and, if it is interactive, `wire(root)`. Register it with
-   `QXExplain.add(type, {render, wire, kind})`.
-2. Add a check to `see_problems`, plus `CHEM_SEE`/`CHEM_SEE_KEYS` if its fields are plain formulas.
-3. Add the data shape to `fill_see.TOOLS` and its fact-check claims to `fill_see.claims`.
-4. Add a gallery entry and a sample to `explainer_gallery.py`.
-5. Load the script in `index.html` and `explainers.html`, then bump the `?v=` numbers.
+1. Add its entry to `frontend/notes/explainer-catalog.js`: type, subject, gallery group, chip (icon, label), use_when,
+   shape and the prompt lines. `notes_core.SEE_TYPES`, `fill_see.TOOLS`, the gallery and the chips read it from there.
+2. Write `render(data, inline)` and, if it is interactive, `wire(root)`. Register it with
+   `QXExplain.add(type, {render, wire})`.
+3. Add its check to `see_problems`. If the page's engine computes it, put the check in `seetools.js` (`CHECKS`) so
+   the check and the page share the code; add `CHEM_SEE_KEYS` if its fields are plain formulas. Fact-check claims go in
+   `fill_see.claims`.
+4. Add samples to `explainer_gallery.SAMPLES` and rebuild the gallery data.
+5. Load the script in `index.html` and `explainers.html` (after `explainer-catalog.js`, and after `chem-core.js` for a
+   chemistry tool), then bump the `?v=` numbers. `tests/catalog.test.js` fails if the catalogue and the renderers
+   disagree.
 
 ## Review and apply
 

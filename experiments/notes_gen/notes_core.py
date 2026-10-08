@@ -606,10 +606,15 @@ def depth_problems(note: dict, cfg: dict) -> list:
     return probs
 
 
-CHEM_SEE = {"equation", "mole_bridge", "limiting", "formula_mass", "empirical", "electron_fill", "reaction_particles"}
+def explainer_catalog() -> list:
+    """The "See it" tools as frontend/notes/explainer-catalog.js lists them (strict JSON after its "=")."""
+    text = open(os.path.join(ROOT, "frontend", "notes", "explainer-catalog.js"), encoding="utf-8").read()
+    return json.loads(text[text.index("= {") + 2:text.rindex("}") + 1])["tools"]
+
+
+SEE_TYPES = {t["type"] for t in explainer_catalog()}
+CHEM_SEE = {t["type"] for t in explainer_catalog() if t["subject"] == "chemistry"}
 CHEM_SEE_KEYS = ("equation", "formula", "given", "find", "amounts", "composition", "element", "masses", "order")
-SEE_TYPES = {"word_roots", "timeline", "part_whole", "sort", "step_through", "unit_chain", "scale", "compare", "mnemonic",
-             "faded", "spot_mistake"} | CHEM_SEE
 _NUM = re.compile(r"\d+(?:\.\d+)?")
 
 

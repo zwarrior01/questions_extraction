@@ -23,27 +23,10 @@ CHAPTERS = os.path.join(ROOT, "frontend", "notes", "data", "chapters")
 OUT = os.path.join(ROOT, "frontend", "notes", "data", "explainer_gallery.json")
 NAMES = {"63b0bfb0": "Chemistry 11 Ch 1", "3a660f57": "Chemistry 11 Ch 2", "70e43fcc": "Physics 11 Ch 4", "1d2be7d4": "Biology 11 Ch 2"}
 
-TOOLS = [
-    # (type, group, subjects, use when, data shape)
-    ("word_roots", "Words and ideas", "all", "A term is built from Greek/Latin roots the book names.", "{word, parts: [{piece, root, lang, meaning}], gloss}"),
-    ("timeline", "Words and ideas", "all", "A section tells a history: who found what, when.", "{title?, events: [{year, to?, when?, label, detail?}], focus?}"),
-    ("compare", "Words and ideas", "all", "Two things are easily confused: what is only A, shared, only B.", "{a, b, only_a: [], both: [], only_b: []}"),
-    ("sort", "Words and ideas", "all", "Examples belong to groups the book defines (practice by sorting).", "{prompt, bins: [{id, label}], items: [{text, bin, why?}]}"),
-    ("mnemonic", "Words and ideas", "all", "A list must be remembered in order.", "{title?, phrase?, items: [{word, stands_for}]}"),
-    ("part_whole", "Numbers", "all", "Parts make up a whole, or the same part compares across wholes.", "{title?, unit, bars: [{label, parts: [{label, value}]}], compare?, note?}"),
-    ("scale", "Numbers", "all", "Quantities span many powers of ten.", "{title?, unit?, items: [{label, value, note?}]}"),
-    ("unit_chain", "Numbers", "all", "A unit conversion by conversion factors (code checks each factor is 1, the units cancel and the arithmetic).", "{start: {value, unit}, factors: [{num, den}], result: {value, unit}}"),
-    ("step_through", "Working", "all", "A procedure or derivation, one step at a time.", "{title?, steps: [{show, say}], result?}"),
-    ("faded", "Working", "all", "A worked example where the student chooses later steps before they are shown.", "{title?, problem, steps: [{show, say, ask?: {prompt?, choices, answer, why?}}], result?}"),
-    ("spot_mistake", "Working", "all", "A classic error: a full solution with one wrong line to find.", "{title?, problem, lines: [], wrong, why, fix}"),
-    ("equation", "Chemistry", "chemistry", "Any chemical equation to balance (code finds the coefficients and walks through inspection).", "{equation: \"C3H8 + O2 -> CO2 + H2O\", title?, order?}"),
-    ("reaction_particles", "Chemistry", "chemistry", "Show atoms regrouping in a reaction: conservation of atoms and mass.", "{equation, title?}"),
-    ("formula_mass", "Chemistry", "chemistry", "Molecular/molar mass and mass per cent of a formula.", "{formula, masses?, unit?: \"u\" | \"g mol^-1\", title?}"),
-    ("empirical", "Chemistry", "chemistry", "Empirical (and molecular) formula from mass per cent.", "{composition: [{el, percent}], molar_mass?, masses?, title?}"),
-    ("mole_bridge", "Chemistry", "chemistry", "Stoichiometry: amount of one substance to another through moles.", "{equation, given: {formula, amount, unit}, find: {formula, unit}, masses?, title?}"),
-    ("limiting", "Chemistry", "chemistry", "Two reactant amounts: which runs out, product formed, excess left.", "{equation, amounts: [{formula, amount, unit}], masses?, title?}"),
-    ("electron_fill", "Chemistry", "chemistry", "Electronic configuration built one electron at a time (Aufbau, Pauli, Hund, exceptions).", "{element, core?, title?}"),
-]
+# (type, group, subjects, use when, data shape) from frontend/notes/explainer-catalog.js, grouped by gallery section
+_CAT = notes_core.explainer_catalog()
+_GROUPS = list(dict.fromkeys(t["group"] for t in _CAT))
+TOOLS = [(t["type"], t["group"], t["subject"], t["use_when"], t["shape"]) for g in _GROUPS for t in _CAT if t["group"] == g]
 
 # sample data for tools not yet in the notes (and extra cases for later chapters); "for" says where each belongs
 SAMPLES = {
