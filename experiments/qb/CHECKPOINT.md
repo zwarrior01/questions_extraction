@@ -30,11 +30,13 @@ untouched.
   Claude added 2 statements. Muse so far: 3 calls, 14,561 in / 30,064 out tokens, USD 0.0075 at the recorded price.
   Suites: Node 74, pytest 109, qb browser 48, guided 98/96, reference 100 instances + 31 hand cases.
 
-## Pause
-- The owner asked for a two-hour pause after batch 3 (requested 2026-10-09).
+- Batch 4 (committed): UCM-NUM (find_a 4, find_a_rpm 4; radius vs diameter; rpm → ω with π = 3.14 stated; a path
+  through v = ωr) and ERR-SPOT as a reusable `spot_error` variant type (4 instances: four authored faulty lines, first
+  wrong line checked independently). Text rules hardened after finding real rendering bugs in batches 2–3 (a plain
+  {d} or {g} inside maths was being filled with a value): inside $…$ only {name:num}/{name:tex}/{param.field} are
+  filled; a new check catches TeX outside $…$. Muse total: 5 calls, 19,735 in / 46,785 out tokens, ~300 s,
+  USD 0.0113. Served: 8 families, 82 instances (the projectile v1 pool of 20 is kept on disk, not served).
+  Suites: Node 77, pytest 109, qb browser 48, guided 98/96, notes 51.
 
-## Next action (after the pause)
-- Batch 4: UCM-NUM (a = v²/r = ω²r, period, rpm; uses the new product powers) and ERR-SPOT (find the wrong line in a
-  worked solution generated from a family's named mistakes). Then: benchmark/comparison report, final review sheet,
-  handover. Remaining deferred: PROJ-INCLINE, GRAPH-VYT, EXPLAIN self-check, dot/cross matching, QTY-CLASS, XY-CONST,
-  DISP-2D, PROJ-INVERSE; rain-umbrella variant of REL-VEL.
+## Next action
+- Benchmark/comparison report (`experiments/qb/BENCHMARK.md`), final review-sheet pass, handover update.

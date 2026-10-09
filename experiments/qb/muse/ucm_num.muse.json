@@ -1,0 +1,627 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.ucm_num",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "title": "Acceleration in uniform circular motion",
+ "skill": {
+  "key": "centripetal_acceleration",
+  "name": "Centripetal acceleration a = v²/r = ω²r, with the radius from a stated radius or diameter and ω from revolutions per minute",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.10",
+  "subtopic_ids": [
+   "b5a034ec-f236-4767-a25f-2c9e4bfdcc10"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Structure, numbers and checks by Claude; wording drafted by Muse (muse-spark-1.3-contributor) from this specification and reviewed by Claude, 2026-10-09; for the owner's review",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Syllabus topic 'uniform circular motion' (NMC NEET UG 2025 Unit 2; NCERT 3.10 in this repo): a = v²/r = ω²r, ω = 2πn. Muse received only this original specification."
+ },
+ "assumptions": [
+  "Motion stays at constant speed.",
+  "The point moves on a circle of the stated size.",
+  "Use the value of $\\pi$ given in the question."
+ ],
+ "precision": {
+  "dp": 2,
+  "boundary_margin": 0.001,
+  "words": "two decimal places"
+ },
+ "practice_tolerance": {
+  "percent": 5,
+  "modes": [
+   "guided"
+  ],
+  "note": "Pilot choice, not an educational standard: guided practice only, on the acceleration step."
+ },
+ "params": {
+  "L": {
+   "tex": "L",
+   "name": "stated size of the circle",
+   "unit": "m",
+   "min": 4,
+   "max": 10,
+   "step": 1
+  },
+  "size": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "radius",
+     "word": "radius",
+     "data": {
+      "half": "1"
+     }
+    },
+    {
+     "id": "diameter",
+     "word": "diameter",
+     "data": {
+      "half": "0.5"
+     }
+    }
+   ]
+  },
+  "v": {
+   "tex": "v",
+   "name": "speed",
+   "unit": "m/s",
+   "min": 2,
+   "max": 8,
+   "step": 1
+  },
+  "n": {
+   "tex": "n",
+   "name": "revolutions per minute",
+   "unit": "",
+   "min": 6,
+   "max": 15,
+   "step": 1
+  }
+ },
+ "contexts": {
+  "ride": {
+   "label": "Fairground ride",
+   "label_line": "Ride: {size.word} {L:tex}",
+   "object": "the rider",
+   "data": {
+    "pi": "3.14",
+    "sixty": "60 s",
+    "two": "2"
+   },
+   "params": {
+    "L": {
+     "unit": "m",
+     "min": 4,
+     "max": 12,
+     "step": 1
+    },
+    "v": {
+     "unit": "m/s",
+     "min": 2,
+     "max": 8,
+     "step": 1
+    },
+    "n": {
+     "unit": "",
+     "min": 6,
+     "max": 15,
+     "step": 1
+    }
+   },
+   "stems": {
+    "find_a": "A rider sits on a fairground ride that carries her round a horizontal circle of {size.word} {L} at a steady speed of {v}.",
+    "find_a_rpm": "A fairground ride turns a horizontal circle of {size.word} {L} at a steady {n} revolutions per minute with a rider at the edge. Take $\\pi = {pi}$."
+   },
+   "stem_assumptions": [
+    "steady"
+   ],
+   "limits": {
+    "a": {
+     "range": [
+      0.5,
+      25
+     ],
+     "kind": "context",
+     "why": "Ride acceleration stays within a few g."
+    },
+    "r": {
+     "range": [
+      2,
+      12
+     ],
+     "kind": "context",
+     "why": "This matches the size of a fairground ride."
+    },
+    "a2": {
+     "range": [
+      0.5,
+      25
+     ],
+     "kind": "context",
+     "why": "Ride acceleration stays within a few g."
+    }
+   }
+  },
+  "dryer": {
+   "label": "Spin dryer",
+   "label_line": "Dryer: {size.word} {L:tex}",
+   "object": "the sock",
+   "data": {
+    "pi": "3.14",
+    "sixty": "60 s",
+    "two": "2"
+   },
+   "params": {
+    "L": {
+     "unit": "m",
+     "min": 0.3,
+     "max": 0.6,
+     "step": 0.1
+    },
+    "v": {
+     "unit": "m/s",
+     "min": 8,
+     "max": 20,
+     "step": 1
+    },
+    "n": {
+     "unit": "",
+     "min": 400,
+     "max": 1200,
+     "step": 100
+    }
+   },
+   "stems": {
+    "find_a": "A sock is pressed against the inside wall of a washing-machine drum of {size.word} {L} that spins so the wall moves at a steady {v}.",
+    "find_a_rpm": "The drum of a washing machine of {size.word} {L} spins at a steady {n} revolutions per minute with a sock pressed against its wall. Take $\\pi = {pi}$."
+   },
+   "stem_assumptions": [
+    "steady"
+   ],
+   "limits": {
+    "a": {
+     "range": [
+      50,
+      5000
+     ],
+     "kind": "context",
+     "why": "Spin dryers give very large accelerations."
+    },
+    "r": {
+     "range": [
+      0.15,
+      0.3
+     ],
+     "kind": "context",
+     "why": "This matches the radius of a home washing-machine drum."
+    },
+    "a2": {
+     "range": [
+      50,
+      5000
+     ],
+     "kind": "context",
+     "why": "Spin dryers give very large accelerations."
+    }
+   }
+  }
+ },
+ "quantities": {
+  "r": {
+   "tex": "r"
+  },
+  "a": {
+   "tex": "a"
+  },
+  "omega": {
+   "tex": "\\omega"
+  },
+  "a2": {
+   "tex": "a"
+  }
+ },
+ "chain": [
+  {
+   "id": "r",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "L": "L",
+    "h": "half"
+   }
+  },
+  {
+   "id": "a",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "v": "v",
+    "r": "$r"
+   },
+   "powers": {
+    "v": 2,
+    "r": -1
+   }
+  },
+  {
+   "id": "a_nosq",
+   "local": "product",
+   "unit": "s^-1",
+   "in": {
+    "v": "v",
+    "r": "$r"
+   },
+   "powers": {
+    "r": -1
+   }
+  },
+  {
+   "id": "omega",
+   "local": "product",
+   "unit": "s^-1",
+   "in": {
+    "k": "two",
+    "p": "pi",
+    "n": "n",
+    "s": "sixty"
+   },
+   "powers": {
+    "s": -1
+   }
+  },
+  {
+   "id": "a2",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "w": "$omega",
+    "r": "$r"
+   },
+   "powers": {
+    "w": 2
+   }
+  },
+  {
+   "id": "v_rpm",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "w": "$omega",
+    "r": "$r"
+   }
+  }
+ ],
+ "sign_rules": {
+  "a": 1,
+  "a2": 1,
+  "omega": 1
+ },
+ "steps": {
+  "rad": {
+   "label": "Radius",
+   "title": "Radius of the circle",
+   "intro": "The formulas need the radius, the distance from the centre to the moving point.",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "r",
+     "unit": "m",
+     "answer_tex": "r =",
+     "precision": {
+      "exact": true
+     },
+     "hints": [
+      "Check whether the given size is a radius or a diameter."
+     ],
+     "worked": [
+      "$r = {{r}}\\ \\text{m}$ (the {size.word} is {L:tex})"
+     ],
+     "mistakes": [
+      {
+       "id": "diameter",
+       "change": {
+        "set": {
+         "r.h": "1"
+        }
+       },
+       "say": "This value could come from using the diameter. The radius is half of it."
+      }
+     ]
+    }
+   ]
+  },
+  "acc": {
+   "label": "Acceleration",
+   "title": "Centripetal acceleration",
+   "intro": "For uniform circular motion the acceleration points to the centre and has size $a = v^2/r$.",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "a_rel",
+     "prompt": "Which relation gives the size of the acceleration?",
+     "options": [
+      {
+       "id": "v2r",
+       "tex": "$a = \\dfrac{v^2}{r}$",
+       "correct": true
+      },
+      {
+       "id": "vr",
+       "tex": "$a = \\dfrac{v}{r}$",
+       "slip": "no_square",
+       "say": "The units of $v/r$ are $1/\\text{s}$, not $\\text{m/s}^2$. The speed must be squared."
+      },
+      {
+       "id": "v2xr",
+       "tex": "$a = v^2 r$",
+       "slip": "times_r",
+       "say": "A larger circle turns the velocity more gently at the same speed, so $a$ gets smaller as $r$ grows. Divide by $r$."
+      },
+      {
+       "id": "zero",
+       "tex": "$a = 0$, because the speed is constant",
+       "slip": "zero",
+       "say": "The speed is constant but the direction keeps changing, so there is an acceleration towards the centre."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "a",
+     "unit": "m/s^2",
+     "answer_tex": "a =",
+     "precision": {
+      "dp": 2
+     },
+     "tolerance": "default",
+     "hints": [
+      "Square the speed, then divide by the radius.",
+      "$a = \\dfrac{ {{v}}^2 }{ {{r}} }$"
+     ],
+     "worked": [
+      "$a = \\dfrac{v^2}{r} = \\dfrac{ {{v}}^2 }{ {{r}} } = {{a}}\\ \\text{m/s}^2$"
+     ],
+     "mistakes": [
+      {
+       "id": "diameter",
+       "change": {
+        "set": {
+         "r.h": "1"
+        }
+       },
+       "say": "This value could come from dividing by the diameter instead of the radius."
+      },
+      {
+       "id": "no_square",
+       "change": {
+        "value_of": "a_nosq"
+       },
+       "say": "A value like this could come from dividing the speed by the radius without squaring it."
+      }
+     ]
+    }
+   ]
+  },
+  "omega": {
+   "label": "Angular speed",
+   "title": "Angular speed in radians per second",
+   "intro": "One revolution is $2\\pi$ radians and one minute is $60\\ \\text{s}$. So $\\omega = 2\\pi n/60$.",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "omega",
+     "unit": "s^-1",
+     "answer_tex": "\\omega =",
+     "precision": {
+      "dp": 2
+     },
+     "hints": [
+      "Turn revolutions into radians and minutes into seconds.",
+      "$\\omega = \\dfrac{2\\pi n}{60} = \\dfrac{2 \\times {{pi}} \\times {{n}}}{60}$"
+     ],
+     "worked": [
+      "$\\omega = \\dfrac{2\\pi n}{60} = \\dfrac{2 \\times {{pi}} \\times {{n}}}{60} = {{omega}}\\ \\text{rad/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "no_2pi",
+       "change": {
+        "set": {
+         "omega.k": "1",
+         "omega.p": "1"
+        }
+       },
+       "say": "This could be revolutions per second. Each revolution is $2\\pi$ radians."
+      },
+      {
+       "id": "no_60",
+       "change": {
+        "set": {
+         "omega.s": "1 s"
+        }
+       },
+       "say": "This value could keep minutes instead of changing to seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "acc2": {
+   "label": "Acceleration",
+   "title": "Centripetal acceleration from angular speed",
+   "intro": "With $\\omega$ in rad/s, the size is $a = \\omega^2 r$.",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "a2",
+     "unit": "m/s^2",
+     "answer_tex": "a =",
+     "precision": {
+      "dp": 2
+     },
+     "tolerance": "default",
+     "hints": [
+      "Square $\\omega$, then multiply by the radius.",
+      "$a = \\omega^2 r = ({{omega}})^2 \\times {{r}}$"
+     ],
+     "worked": [
+      "$a = \\omega^2 r = ({{omega}})^2 \\times {{r}} = {{a2}}\\ \\text{m/s}^2$"
+     ],
+     "accept": [
+      {
+       "id": "rounded_omega",
+       "change": {
+        "set": {
+         "a2.w": {
+          "rounded": {
+           "of": "omega",
+           "dp": 2,
+           "unit": "s^-1"
+          }
+         }
+        }
+       },
+       "say": "This uses ω rounded to two decimal places, which is fine here."
+      }
+     ],
+     "mistakes": [
+      {
+       "id": "no_2pi",
+       "change": {
+        "set": {
+         "omega.k": "1",
+         "omega.p": "1"
+        }
+       },
+       "say": "This could use revolutions per second as if they were radians per second."
+      },
+      {
+       "id": "no_60",
+       "change": {
+        "set": {
+         "omega.s": "1 s"
+        }
+       },
+       "say": "This could use $\\omega$ per minute instead of per second."
+      },
+      {
+       "id": "diameter",
+       "change": {
+        "set": {
+         "r.h": "1"
+        }
+       },
+       "say": "This could use the diameter instead of the radius."
+      },
+      {
+       "id": "no_square",
+       "change": {
+        "value_of": "v_rpm"
+       },
+       "say": "A value like this could come from $\\omega r$, which is the speed and not the acceleration."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "find_a": {
+   "label": "From the speed",
+   "subtopic_id": "b5a034ec-f236-4767-a25f-2c9e4bfdcc10",
+   "target": "a",
+   "steps": [
+    "rad",
+    "acc"
+   ],
+   "ask": "What is the size of the centripetal acceleration of {object}? Give your answer in $\\text{m/s}^2$ to {dp_words}.",
+   "level": "foundational",
+   "level_why": "One relation, a = v²/r, after reading whether the radius or the diameter is given."
+  },
+  "find_a_rpm": {
+   "label": "From revolutions per minute",
+   "subtopic_id": "b5a034ec-f236-4767-a25f-2c9e4bfdcc10",
+   "target": "a2",
+   "steps": [
+    "rad",
+    "omega",
+    "acc2"
+   ],
+   "ask": "What is the size of the centripetal acceleration of {object}? Give your answer in $\\text{m/s}^2$ to {dp_words}.",
+   "level": "intermediate",
+   "level_why": "Two conversions (revolutions to radians, minutes to seconds) before a = ω²r."
+  }
+ },
+ "alternatives": {
+  "find_a_rpm": [
+   {
+    "label": "Through the speed",
+    "target": "a2",
+    "worked": [
+     "$v = \\omega r = {{omega}} \\times {{r}} = {{v_rpm}}\\ \\text{m/s}$",
+     "$a = \\dfrac{v^2}{r} = \\dfrac{ ({{v_rpm}})^2 }{ {{r}} } = {{a2}}\\ \\text{m/s}^2$"
+    ]
+   }
+  ]
+ },
+ "review": {
+  "find_a": "Use the radius, which is half the diameter if the diameter is given. The acceleration is towards the centre with size $a = v^2/r$.",
+  "find_a_rpm": "First get $\\omega = 2\\pi n/60$ in rad/s. Then $a = \\omega^2 r$, which is the same as $v = \\omega r$ with $a = v^2/r$."
+ },
+ "fresh": "Same variant, the other context (ride <-> spin dryer): a very different scale and usually radius vs diameter.",
+ "allowed_numbers": [
+  60,
+  2
+ ],
+ "reference_cases": [
+  {
+   "variant": "find_a",
+   "context": "ride",
+   "params": {
+    "L": "8 m",
+    "size": "diameter",
+    "v": "6 m/s",
+    "n": "10"
+   },
+   "expect": {
+    "r": "4",
+    "a": "9"
+   },
+   "worked_by_hand": "r = 4 m; a = 36/4 = 9 m/s²"
+  },
+  {
+   "variant": "find_a_rpm",
+   "context": "dryer",
+   "params": {
+    "L": "0.5 m",
+    "size": "diameter",
+    "v": "10 m/s",
+    "n": "600"
+   },
+   "expect": {
+    "omega": "62.8",
+    "a2": "985.96"
+   },
+   "worked_by_hand": "ω = 2 × 3.14 × 600/60 = 62.8 rad/s; r = 0.25 m; a = 62.8² × 0.25 = 985.96 m/s²"
+  },
+  {
+   "variant": "find_a",
+   "context": "dryer",
+   "params": {
+    "L": "0.3 m",
+    "size": "radius",
+    "v": "12 m/s",
+    "n": "400"
+   },
+   "expect": {
+    "a": "480"
+   },
+   "worked_by_hand": "a = 144/0.3 = 480 m/s²"
+  }
+ ]
+}

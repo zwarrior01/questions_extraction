@@ -30,7 +30,9 @@ const PLAN = {
     'phys11.mip.rel_vel': { version: 1, per: { cross_drift: 4, opposite: 4, can_cross: 4 } },
     // batch 3: beyond the shortcut (wording drafted by Muse, reviewed by Claude)
     'phys11.mip.proj_height': { version: 1, per: { find_T: 4, find_R: 4 } },
-    'phys11.mip.proj_compare': { version: 1, per: { compare: 4 } }
+    'phys11.mip.proj_compare': { version: 1, per: { compare: 4 } },
+    // batch 4
+    'phys11.mip.ucm_num': { version: 1, per: { find_a: 4, find_a_rpm: 4, spot_error: 4 } }
 };
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -147,6 +149,7 @@ function reviewSheet(files, reference) {
             ${i.level ? `<p class="meta">Level: <b>${esc(i.level)}</b> (${esc(i.level_why)})</p>` : ''}
             <p class="meta"><code>${esc(i.id)}</code> · status <b>${esc(i.status)}</b> · template ${esc(i.template_id)}@${i.template_version} · subtopic <code>${esc(i.subtopic_id)}</code> · params <code>${esc(JSON.stringify(i.params))}</code></p>
             <div class="row"><div class="q"><p class="lab">Question</p><p>${esc(i.question.stem)}</p><p><b>${esc(i.question.ask)}</b></p></div><div class="fig">${figure}</div></div>
+            ${i.worklines ? `<p class="lab">The student's worked solution shown (first mistake: line ${i.fault.line}, ${esc(i.fault.mistake)})</p><ol>${i.worklines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}
             <p class="lab">Assumptions</p><ul>${i.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
             ${i.sign_convention ? `<p class="lab">Signs</p><p>${esc(i.sign_convention)}</p>` : ''}
             <p class="lab">Answer</p><p class="ans">${esc(i.review.answer_line)}</p>

@@ -36,11 +36,17 @@
 
     /* ---------- text: {name}, {name:num}, {name:tex}, {param.field}; {{id}} for calculated numbers ---------- */
     const PH = /\{([A-Za-z_]\w*(?:\.\w+)?)(?::(num|tex|unit))?\}/g;
+    // inside $…$ a plain {name} is TeX (\dfrac{d}{v_b}), never a placeholder: substituting it would nest "$…$" in maths.
+    // There only {name:tex}, {name:num} and {param.field} are filled.
     function words(text, map) {
-        return String(text).replace(PH, (all, k, style) => {
-            const v = map[style ? `${k}:${style}` : k];
-            return v == null ? all : v;
-        });
+        return String(text).split(/(\$[^$]*\$)/).map((seg, i) => {
+            const inMath = i % 2 === 1;
+            return seg.replace(PH, (all, k, style) => {
+                if (inMath && !style && !k.includes('.')) return all;
+                const v = map[style ? `${k}:${style}` : k];
+                return v == null ? all : v;
+            });
+        }).join('');
     }
     const fillNums = (text, ctx) => String(text).replace(/\{\{(\w+)\}\}/g, (all, k) => (k in ctx ? num(ctx[k]) : all));
 
@@ -97,6 +103,12 @@
             }
         }));
         Object.entries(t.variants || {}).forEach(([vid, v]) => {
+            if (v.type === 'spot_error') {
+                need(t.variants[v.source] && !t.variants[v.source].type, `variants.${vid}: source must be an ordinary variant`);
+                need(Array.isArray(v.faults) && v.faults.length >= 2 && v.faults.every(f => f.part && f.mistake && f.student_line), `variants.${vid}: at least two faults, each with part, mistake and student_line`);
+                need(['foundational', 'intermediate', 'advanced'].includes(v.level) && v.level_why && v.ask, `variants.${vid}: level, level_why and ask`);
+                return;
+            }
             (v.steps || []).forEach(sid => need(!!t.steps[sid], `variants.${vid}: no step ${sid}`));
             need(['foundational', 'intermediate', 'advanced'].includes(v.level) && v.level_why, `variants.${vid}: level and level_why`);
             need(v.target, `variants.${vid}: target`);
@@ -189,8 +201,67 @@
         : { set: Object.fromEntries(Object.entries((change || {}).set || {}).map(([k, x]) => [k, literal(x, base, params)])) });
     const valueUnder = (plan, change, target) => (change.value_of ? Q.val(G.runChain(plan, null)[change.value_of].v) : Q.val(G.runChain(plan, change)[target].v));
 
+    /* error analysis ("spot the error"): a variant {type: "spot_error", source, faults: [{part, mistake, student_line}]}
+       shows a worked solution of the source variant in which ONE line uses a named mistake (the student's own wrong
+       line, as authored); lines before it are right, lines after it are worked correctly FROM the wrong value. The
+       student finds the first wrong line, corrects that value, then gives the right final answer. */
+    function generateSpotError(t, variant, cid, seed, params) {
+        const v = t.variants[variant], src = generate(t, v.source, cid, seed, params);
+        const nums = src.steps.flatMap(s => s.parts.filter(p => p.kind === 'number'));
+        const usable = v.faults.filter(f => { const p = nums.find(x => x.id === f.part); return p && p.mistakes.some(m => m.id === f.mistake); });
+        const fault = usable[Math.floor(rng(seed * 13 + 7)() * usable.length)];
+        const fi = nums.findIndex(x => x.id === fault.part), fp = nums[fi], fm = fp.mistakes.find(m => m.id === fault.mistake);
+        const base = src.values;
+        let wrong;
+        if (fm.change.value_of) { wrong = { ...base, [fp.target]: base[fm.change.value_of] }; }
+        else { const out = G.runChain(src, fm.change); wrong = { ...base }; Object.entries(out).forEach(([k, q]) => { wrong[k] = Q.val(q.v); }); }
+        const map = wordsMap(t, cid, params, src.data);
+        const raw = id => { const [sid] = id.split('.'); return t.steps[sid].parts.find(p => p.kind === 'number' && `${sid}.${p.target}` === id).worked[0]; };
+        const lines = nums.map((p, k) => words(fillNums(k === fi ? fault.student_line : raw(p.id), k < fi ? base : wrong), map));
+        const lineOpts = lines.map((l, k) => ({ id: `L${k + 1}`, text: `Line ${k + 1}`, correct: k === fi,
+            say: k === fi ? null : k < fi ? `Line ${k + 1} is right.` : `Line ${k + 1} follows correctly from the line before it; any error in it was carried forward from earlier.` }));
+        const last = nums[nums.length - 1];
+        const steps = [
+            { id: 'which', label: 'Find the error', title: words(v.which_title || 'Which line has the first mistake?', map), intro: words(v.which_intro || '', map), final: false,
+              parts: [{ kind: 'choice', id: 'which_line', prompt: words(v.which_title || 'Which line has the first mistake?', map), multi: false, hints: (v.which_hints || []).map(h => words(h, map)), worked: [`The first wrong line is line ${fi + 1}.`], options: lineOpts, rule: 'static' }] },
+            { id: 'fix', label: 'Correct it', title: words(v.fix_title || 'Correct that line', map), intro: '', final: false,
+              parts: [{ ...fp, id: `fix.${fp.target}`, hints: (v.fix_hints || []).map(h => words(h, map)), worked: [words(fillNums(raw(fp.id), base), map)],
+                mistakes: [{ id: 'copied', change: fm.change, value: fm.value, say: words(v.copied_say || 'This is the value in the student\'s line, which has the mistake.', map) }], accept: [] }] }
+        ];
+        if (last !== fp) steps.push({ id: 'final', label: 'Final answer', title: words(v.final_title || 'The correct final answer', map), intro: '', final: true,
+            parts: [{ ...last, id: `final.${last.target}`, mistakes: [{ id: 'student_final', change: fm.change, value: wrong[last.target], say: words(v.student_final_say || 'This is the student\'s final answer, which carries the mistake forward.', map) }] }] });
+        else steps[1].final = true;
+        steps.forEach(s => s.parts.forEach(p => { if (p.kind === 'number') delete p.dropped_mistakes; }));
+        const finalPart = steps[steps.length - 1].parts[0], dp = finalPart.precision.dp, show = x => (dp != null ? disp(x, dp) : String(round(x, 6)));
+        const inst = { ...src, id: `${t.id}@${t.version}:${variant}:${cid}:s${seed}`, variant, title: `${t.title}: ${v.label.toLowerCase()}`,
+            subtopic_id: v.subtopic_id, level: v.level, level_why: v.level_why, steps,
+            question: { stem: src.question.stem, ask: words(v.ask, map) },
+            worklines: lines, fault: { part: fp.id, mistake: fm.id, line: fi + 1 },
+            check_parts: ['which_line', finalPart.id], alternatives: [] };
+        inst.question.text = `${inst.question.stem} ${inst.question.ask}`;
+        inst.answer = { ...src.answer, target: finalPart.target, value: base[finalPart.target], display: show(base[finalPart.target]) };
+        inst.wrong_answers = finalPart.mistakes.map(m => ({ id: m.id, value: m.value, display: show(m.value), say: m.say }));
+        inst.distractors = inst.wrong_answers.map(w => w.id);
+        inst.accepted_alternatives = (finalPart.accept || []).map(a => ({ id: a.id, value: a.value, display: show(a.value), say: a.say }));
+        inst.review = { summary: words(fillNums(v.review || '', base), map), worked: nums.map(p => words(fillNums(raw(p.id), base), map)),
+            answer_line: `Line ${fi + 1} has the first mistake; the correct final answer is $${src.answer.tex}$` };
+        delete inst.label; inst.label = `${src.label} · spot the error`;
+        return inst;
+    }
+    function wordsMap(t, cid, params, data) {
+        const c = t.contexts[cid], map = { object: c.object || '', dp_words: (t.precision || {}).words || '', ...(c.words || {}) };
+        data.forEach(d => {
+            const q = Q.qty(d.value); if (!q) return;
+            const n = String(round(Q.val(q.v), 6)), tx = q.unit === '°' ? `${n}^\\circ` : q.unit ? `${n}\\ ${unitTex(q.unit)}` : n;
+            map[d.sym] = q.unit ? `$${tx}$` : n; map[`${d.sym}:num`] = n; map[`${d.sym}:tex`] = tx; map[`${d.sym}:unit`] = q.unit ? unitTex(q.unit) : '';
+        });
+        Object.entries(t.params).forEach(([k, sp]) => { if (sp.type !== 'choose') return; const o = sp.options.find(x => x.id === params[k]); Object.entries(o).forEach(([f, val]) => { if (typeof val === 'string') map[`${k}.${f}`] = val; }); });
+        return map;
+    }
+
     function generate(t, variant, cid, seed, fixed) {
-        const params = fixed || sampleParams(t, cid, seed, variant);
+        const params = fixed || sampleParams(t, cid, seed, (t.variants[variant] || {}).source || variant);
+        if (t.variants[variant].type === 'spot_error') return generateSpotError(t, variant, cid, seed, params);
         if (!params) throw new Error(`${t.id}: no parameters satisfy the constraints (context ${cid})`);
         const v = t.variants[variant], c = t.contexts[cid];
         const data = buildData(t, cid, params);
@@ -405,7 +476,7 @@
     /* ======================= checks ======================= */
     function check(t, inst) {
         const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail: detail || '' });
-        const v = t.variants[inst.variant], c = t.contexts[inst.context], x = inst.values;
+        const v0 = t.variants[inst.variant], v = v0.type === 'spot_error' ? t.variants[v0.source] : v0, c = t.contexts[inst.context], x = inst.values;
         const C = G.compute(inst);
         if (inst.answer.value != null) ok('engine_answer', same(C.ctx[v.target], inst.answer.value), `${v.target} = ${inst.answer.value}`);
         // dimensions (product powers included)
@@ -451,6 +522,9 @@
         // TeX commands keep all their brace groups (\tfrac{1}{2}); only braces left around a bare number or "$" are stray
         const stray = texts.filter(s => /\{\$|\{-?\d+(\.\d+)?\}/.test(s.replace(/\\[a-zA-Z]+(\{[^{}]*\})+/g, '').replace(/[_^]\{[^}]*\}/g, '')));
         ok('text_clean', !stray.length, stray[0] || 'no stray braces around numbers');
+        // TeX belongs inside $…$: a backslash command outside the maths would print literally
+        const outside = [inst.question.text, ...texts, ...(inst.worklines || [])].filter(s => /\\[a-zA-Z]+/.test(String(s).replace(/\$[^$]*\$/g, '')));
+        ok('tex_inside_math', !outside.length, outside[0] || 'every TeX command is inside $…$');
         const dollars = (inst.question.text.match(/(?<!\\)\$/g) || []).length;
         ok('math_delimiters', dollars % 2 === 0 && !/\$\s*\$/.test(inst.question.text), `${dollars} delimiters`);
         const givens = new Set(inst.data.map(d => { const q = Q.qty(d.value); return q ? round(Q.val(q.v), 6) : null; }).filter(n => n != null).map(Math.abs));
@@ -482,6 +556,15 @@
         ok('mistakes_inside_tolerance', true, inside.length ? `inside the tolerance, still rejected: ${inside.join(', ')}` : 'none');
         // other valid paths agree
         (inst.alternatives || []).forEach(a => ok(`alternative_${a.target}`, Math.abs(a.value - x[v.target]) <= 1e-6 * Math.max(1, Math.abs(x[v.target])), `${a.label}: ${num(a.value).replace('\\ldots', '…')}`));
+        // error analysis: exactly one first wrong line, and the error really shows (later lines and the final answer differ)
+        if (inst.fault) {
+            const which = inst.steps[0].parts[0];
+            ok('spot_one_fault_line', which.options.filter(o => o.correct).length === 1 && which.options.findIndex(o => o.correct) + 1 === inst.fault.line, `line ${inst.fault.line}`);
+            const fix = inst.steps[1].parts[0], copied = fix.mistakes[0];
+            ok('spot_fault_wrong', !same(copied.value, fix.value), `${inst.fault.mistake}: student ${num(copied.value)} vs ${num(fix.value)}`);
+            ok('spot_final_differs', inst.wrong_answers.every(w => w.display !== inst.answer.display), inst.wrong_answers.map(w => w.display).join(', '));
+            ok('spot_answer_not_shown', !inst.worklines.some(l => numbersIn(l).some(n => n === round(inst.answer.value, inst.answer.dp == null ? 6 : inst.answer.dp))), 'the correct final value is not in the shown solution');
+        }
         // figure agrees with the values
         if (inst.figure && inst.figure.type === 'vectors' && t.figure.builder === 'vector_heading') {
             const th = Math.atan2(x.sin, x.cos) * 180 / Math.PI, a = inst.figure.arc;

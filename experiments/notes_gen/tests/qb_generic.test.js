@@ -174,3 +174,42 @@ test('comparing two launches: every instance has true and false statements, deci
     const same = QX.generate(CMP, 'compare', 'fountain', 1, { pair: 'same_uy' });
     assert.deepStrictEqual(same.answer.options.slice().sort(), ['R_B', 'T_eq']);
 });
+
+/* ---------- batch 4: circular motion and error analysis ---------- */
+const UCM = T('phys11.mip.ucm_num.v1');
+
+test('circular motion: radius from a stated diameter, rpm converted, two valid paths, context limits by setting', () => {
+    assert.deepStrictEqual(QX.validateTemplate(UCM), []);
+    const a = QX.generate(UCM, 'find_a', 'ride', 1, { L: '8 m', size: 'diameter', v: '6 m/s', n: '10' });
+    assert.strictEqual(a.answer.display, '9.00');
+    const A = a.steps.find(s => s.id === 'acc').parts[1];
+    assert.strictEqual(QX.judgeNumber(A, '4.5').mistake.id, 'diameter');
+    const b = QX.generate(UCM, 'find_a_rpm', 'dryer', 1, { L: '0.5 m', size: 'diameter', v: '10 m/s', n: '600' });
+    assert.strictEqual(b.answer.display, '985.96');
+    assert.ok(Math.abs(b.alternatives[0].value - b.answer.value) < 1e-6, 'through v = ωr agrees');
+    const big = QX.generate(UCM, 'find_a', 'dryer', 1, { L: '0.6 m', size: 'radius', v: '20 m/s', n: '400' });
+    assert.ok(failed(UCM, big).includes('limit_context_r'), 'a 0.6 m drum radius is not a home washing machine');
+    for (const i of POOL('phys11.mip.ucm_num.v1').instances) assert.deepStrictEqual(failed(UCM, i), [], i.id);
+});
+
+test('spot the error: one first wrong line, later lines carry it, the right answer never appears in the shown work', () => {
+    const pool = POOL('phys11.mip.ucm_num.v1').instances.filter(i => i.variant === 'spot_error');
+    assert.ok(new Set(pool.map(i => i.fault.mistake)).size >= 2, 'different faults across the pool');
+    for (const i of pool) {
+        const which = i.steps[0].parts[0];
+        assert.deepStrictEqual(which.options.filter(o => o.correct).map(o => o.id), [`L${i.fault.line}`]);
+        assert.ok(!i.worklines.join(' ').includes(i.answer.display));
+        const fix = i.steps[1].parts[0];
+        assert.strictEqual(QX.judgeNumber(fix, String(fix.mistakes[0].value)).mistake.id, 'copied', 'copying the student value is recognised');
+        assert.deepStrictEqual(i.check_parts[0], 'which_line');
+    }
+    const t = clone(UCM); t.variants.spot_error.faults = t.variants.spot_error.faults.slice(0, 1);
+    assert.ok(QX.validateTemplate(t).length > 0, 'at least two faults');
+});
+
+test('text: TeX like \\dfrac{d}{v_b} is never mistaken for a placeholder, and TeX outside $…$ is caught', () => {
+    const i = QX.generate(REL, 'cross_drift', 'swimmer', 1, { d: '70 m', speeds: 's3' });
+    assert.strictEqual(i.steps[0].parts[1].hints[1], '$t = \\dfrac{d}{v_b} = \\dfrac{ 70 }{ 2 }$');
+    const t = clone(RES); t.steps.R.parts[0].hints[0] = 'With θ = {th:tex}, $\\cos\\theta = {{cth}}$.';
+    assert.ok(failed(t, QX.generate(t, 'find_R', 'ropes', 2)).includes('tex_inside_math'));
+});

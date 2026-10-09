@@ -233,7 +233,15 @@ def ref_proj_compare(params, g):
     return {"dT": TA - TB, "dH": (uyA ** 2 - uyB ** 2) / (2 * g), "dR": uxA * TA - uxB * TB, "dTop": uxA - uxB}
 
 
-GENERIC = {"phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel,
+def ref_ucm_num(params):
+    pi = 3.14                                          # as the questions state
+    r = float(qnum(params["L"])) * (0.5 if params["size"] == "diameter" else 1.0)
+    v, n = float(qnum(params["v"])), float(qnum(params["n"]))
+    w = 2 * pi * n / 60
+    return {"r": r, "a": v * v / r, "omega": w, "a2": w * w * r}
+
+
+GENERIC = {"phys11.mip.ucm_num": ref_ucm_num, "phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel,
            "phys11.mip.proj_height": ref_proj_height, "phys11.mip.proj_compare": ref_proj_compare}
 NEEDS_G = {"phys11.mip.proj_height", "phys11.mip.proj_compare"}
 
@@ -274,6 +282,23 @@ def check_generic(template, inst):
                 got = sorted(o["id"] for o in p["options"] if o["correct"])
                 if want != got:
                     errs.append(f"{p['id']}: engine {got}, reference {want}")
+    if inst.get("fault") and template["id"] == "phys11.mip.ucm_num":
+        # the student's values, from what each mistake means, written out again: the first line that differs is the fault
+        p = inst["params"]
+        wrong = dict(ref)
+        m = inst["fault"]["mistake"]
+        if m == "diameter":
+            wrong["r"] = float(qnum(p["L"]))
+        if m in ("no_2pi", "no_60"):
+            n = float(qnum(p["n"]))
+            wrong["omega"] = n / 60 if m == "no_2pi" else 2 * 3.14 * n
+        wrong["a2"] = wrong["omega"] ** 2 * wrong["r"] if m != "no_square" else ref["omega"] * ref["r"]
+        first = next(k + 1 for k, key in enumerate(["r", "omega", "a2"]) if abs(wrong[key] - ref[key]) > 1e-9 * max(1, abs(ref[key])))
+        if first != inst["fault"]["line"]:
+            errs.append(f"fault line: engine {inst['fault']['line']}, reference {first}")
+        right = [o["id"] for o in inst["steps"][0]["parts"][0]["options"] if o["correct"]]
+        if right != [f"L{first}"]:
+            errs.append(f"which_line: engine {right}, reference L{first}")
     if "value" in inst.get("answer", {}) and inst["answer"].get("dp") is not None:
         t = inst["answer"]["target"]
         if inst["answer"]["display"] != f"{float(ref[t]):.{inst['answer']['dp']}f}" and inst["answer"]["display"] != half_up(Fraction(ref[t]).limit_denominator(10**9), inst["answer"]["dp"]):

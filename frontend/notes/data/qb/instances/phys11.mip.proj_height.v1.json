@@ -283,7 +283,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         }
        ],
@@ -353,13 +353,13 @@
         "$\\tfrac{1}{2}(9.8)T^2 - (5.4)T - 10 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.082\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.082\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -425,7 +425,7 @@
      "id": "level",
      "value": 1.1020408163265305,
      "display": "1.10",
-     "say": "This value is what $\\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below."
+     "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below."
     },
     {
      "id": "other_root",
@@ -447,18 +447,18 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ would only bring it back to the launch level.",
+    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}{g}$ would only bring it back to the launch level.",
     "worked": [
      "$u_y = u\\sin\\theta = 9 \\times 0.6 = 5.4\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.082\\ldots\\ \\text{s}$"
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.082\\ldots\\ \\text{s}$"
     ],
     "answer_line": "$T = 2.08\\ \\text{s}$ (to two decimal places)",
     "alternatives": [
      {
       "label": "Up to the top, then down",
       "worked": [
-       "$t_{\\text{up}} = \\dfrac{u_y}$9.8\\ \\text{m/s}^2$ = 0.551\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 1.488\\ldots\\ \\text{m}$",
-       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$9.8\\ \\text{m/s}^2$} = 1.531\\ldots\\ \\text{s}$",
+       "$t_{\\text{up}} = \\dfrac{u_y}{g} = 0.551\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 1.488\\ldots\\ \\text{m}$",
+       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 1.531\\ldots\\ \\text{s}$",
        "$T = t_{\\text{up}} + t_{\\text{down}} = 2.082\\ldots\\ \\text{s}$"
       ]
      }
@@ -470,8 +470,8 @@
      "target": "T_alt",
      "value": 2.082176774032873,
      "worked": [
-      "$t_{\\text{up}} = \\dfrac{u_y}$9.8\\ \\text{m/s}^2$ = 0.551\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 1.488\\ldots\\ \\text{m}$",
-      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$9.8\\ \\text{m/s}^2$} = 1.531\\ldots\\ \\text{s}$",
+      "$t_{\\text{up}} = \\dfrac{u_y}{g} = 0.551\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 1.488\\ldots\\ \\text{m}$",
+      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 1.531\\ldots\\ \\text{s}$",
       "$T = t_{\\text{up}} + t_{\\text{down}} = 2.082\\ldots\\ \\text{s}$"
      ]
     }
@@ -560,6 +560,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",
@@ -819,7 +824,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$10\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         },
         {
@@ -901,13 +906,13 @@
         "$\\tfrac{1}{2}(10)T^2 - (12)T - 45 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 4.431\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 4.431\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$10\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -973,7 +978,7 @@
      "id": "level",
      "value": 2.4,
      "display": "2.40",
-     "say": "This value is what $\\dfrac{2u_y}$10\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below."
+     "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below."
     },
     {
      "id": "other_root",
@@ -995,18 +1000,18 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}$10\\ \\text{m/s}^2$$ would only bring it back to the launch level.",
+    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}{g}$ would only bring it back to the launch level.",
     "worked": [
      "$u_y = u\\sin\\theta = 15 \\times 0.8 = 12\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 4.431\\ldots\\ \\text{s}$"
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 4.431\\ldots\\ \\text{s}$"
     ],
     "answer_line": "$T = 4.43\\ \\text{s}$ (to two decimal places)",
     "alternatives": [
      {
       "label": "Up to the top, then down",
       "worked": [
-       "$t_{\\text{up}} = \\dfrac{u_y}$10\\ \\text{m/s}^2$ = 1.2\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 7.2\\ \\text{m}$",
-       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$10\\ \\text{m/s}^2$} = 3.231\\ldots\\ \\text{s}$",
+       "$t_{\\text{up}} = \\dfrac{u_y}{g} = 1.2\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 7.2\\ \\text{m}$",
+       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 3.231\\ldots\\ \\text{s}$",
        "$T = t_{\\text{up}} + t_{\\text{down}} = 4.431\\ldots\\ \\text{s}$"
       ]
      }
@@ -1018,8 +1023,8 @@
      "target": "T_alt",
      "value": 4.431098884280702,
      "worked": [
-      "$t_{\\text{up}} = \\dfrac{u_y}$10\\ \\text{m/s}^2$ = 1.2\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 7.2\\ \\text{m}$",
-      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$10\\ \\text{m/s}^2$} = 3.231\\ldots\\ \\text{s}$",
+      "$t_{\\text{up}} = \\dfrac{u_y}{g} = 1.2\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 7.2\\ \\text{m}$",
+      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 3.231\\ldots\\ \\text{s}$",
       "$T = t_{\\text{up}} + t_{\\text{down}} = 4.431\\ldots\\ \\text{s}$"
      ]
     }
@@ -1108,6 +1113,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",
@@ -1367,7 +1377,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         },
         {
@@ -1449,13 +1459,13 @@
         "$\\tfrac{1}{2}(9.8)T^2 - (9.6)T - 10 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.712\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.712\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -1521,7 +1531,7 @@
      "id": "level",
      "value": 1.9591836734693877,
      "display": "1.96",
-     "say": "This value is what $\\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below."
+     "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below."
     },
     {
      "id": "other_root",
@@ -1543,18 +1553,18 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ would only bring it back to the launch level.",
+    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}{g}$ would only bring it back to the launch level.",
     "worked": [
      "$u_y = u\\sin\\theta = 12 \\times 0.8 = 9.6\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.712\\ldots\\ \\text{s}$"
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.712\\ldots\\ \\text{s}$"
     ],
     "answer_line": "$T = 2.71\\ \\text{s}$ (to two decimal places)",
     "alternatives": [
      {
       "label": "Up to the top, then down",
       "worked": [
-       "$t_{\\text{up}} = \\dfrac{u_y}$9.8\\ \\text{m/s}^2$ = 0.9796\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.702\\ldots\\ \\text{m}$",
-       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$9.8\\ \\text{m/s}^2$} = 1.732\\ldots\\ \\text{s}$",
+       "$t_{\\text{up}} = \\dfrac{u_y}{g} = 0.9796\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.702\\ldots\\ \\text{m}$",
+       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 1.732\\ldots\\ \\text{s}$",
        "$T = t_{\\text{up}} + t_{\\text{down}} = 2.712\\ldots\\ \\text{s}$"
       ]
      }
@@ -1566,8 +1576,8 @@
      "target": "T_alt",
      "value": 2.7117628713406483,
      "worked": [
-      "$t_{\\text{up}} = \\dfrac{u_y}$9.8\\ \\text{m/s}^2$ = 0.9796\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.702\\ldots\\ \\text{m}$",
-      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$9.8\\ \\text{m/s}^2$} = 1.732\\ldots\\ \\text{s}$",
+      "$t_{\\text{up}} = \\dfrac{u_y}{g} = 0.9796\\ldots\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.702\\ldots\\ \\text{m}$",
+      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 1.732\\ldots\\ \\text{s}$",
       "$T = t_{\\text{up}} + t_{\\text{down}} = 2.712\\ldots\\ \\text{s}$"
      ]
     }
@@ -1656,6 +1666,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",
@@ -1921,7 +1936,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$10\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         },
         {
@@ -1997,13 +2012,13 @@
         "$\\tfrac{1}{2}(10)T^2 - (9)T - 50 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 4.188\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 4.188\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$10\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -2069,7 +2084,7 @@
      "id": "level",
      "value": 1.8,
      "display": "1.80",
-     "say": "This value is what $\\dfrac{2u_y}$10\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below."
+     "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below."
     },
     {
      "id": "other_root",
@@ -2091,18 +2106,18 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}$10\\ \\text{m/s}^2$$ would only bring it back to the launch level.",
+    "summary": "With up as positive, the landing displacement is $-h$, so the vertical equation gives a quadratic for $T$ and only the positive root is kept. $T = \\dfrac{2u_y}{g}$ would only bring it back to the launch level.",
     "worked": [
      "$u_y = u\\sin\\theta = 15 \\times 0.6 = 9\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 4.188\\ldots\\ \\text{s}$"
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 4.188\\ldots\\ \\text{s}$"
     ],
     "answer_line": "$T = 4.19\\ \\text{s}$ (to two decimal places)",
     "alternatives": [
      {
       "label": "Up to the top, then down",
       "worked": [
-       "$t_{\\text{up}} = \\dfrac{u_y}$10\\ \\text{m/s}^2$ = 0.9\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.05\\ \\text{m}$",
-       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$10\\ \\text{m/s}^2$} = 3.288\\ldots\\ \\text{s}$",
+       "$t_{\\text{up}} = \\dfrac{u_y}{g} = 0.9\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.05\\ \\text{m}$",
+       "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 3.288\\ldots\\ \\text{s}$",
        "$T = t_{\\text{up}} + t_{\\text{down}} = 4.188\\ldots\\ \\text{s}$"
       ]
      }
@@ -2114,8 +2129,8 @@
      "target": "T_alt",
      "value": 4.187856444554719,
      "worked": [
-      "$t_{\\text{up}} = \\dfrac{u_y}$10\\ \\text{m/s}^2$ = 0.9\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.05\\ \\text{m}$",
-      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}$10\\ \\text{m/s}^2$} = 3.288\\ldots\\ \\text{s}$",
+      "$t_{\\text{up}} = \\dfrac{u_y}{g} = 0.9\\ \\text{s}$, rising $H = \\dfrac{u_y^2}{2g} = 4.05\\ \\text{m}$",
+      "From rest at the top it falls $h + H$: $t_{\\text{down}} = \\sqrt{\\dfrac{2(h + H)}{g}} = 3.288\\ldots\\ \\text{s}$",
       "$T = t_{\\text{up}} + t_{\\text{down}} = 4.188\\ldots\\ \\text{s}$"
      ]
     }
@@ -2204,6 +2219,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",
@@ -2443,7 +2463,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         }
        ],
@@ -2513,13 +2533,13 @@
         "$\\tfrac{1}{2}(9.8)T^2 - (7.2)T - 10 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.341\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.341\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -2676,7 +2696,7 @@
     "summary": "Find the time of flight from the vertical quadratic, keeping the positive root. Then use $R = u_x T$ for the constant horizontal motion.",
     "worked": [
      "$u_y = u\\sin\\theta = 9 \\times 0.8 = 7.2\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.341\\ldots\\ \\text{s}$",
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.341\\ldots\\ \\text{s}$",
      "$R = u_x T = 5.4 \\times 2.341\\ldots = 12.64\\ldots\\ \\text{m}$"
     ],
     "answer_line": "$R = 12.64\\ \\text{m}$ (to two decimal places)"
@@ -2764,6 +2784,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",
@@ -2998,7 +3023,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$10\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         }
        ],
@@ -3068,13 +3093,13 @@
         "$\\tfrac{1}{2}(10)T^2 - (8.8)T - 40 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 3.842\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 3.842\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$10\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -3231,7 +3256,7 @@
     "summary": "Find the time of flight from the vertical quadratic, keeping the positive root. Then use $R = u_x T$ for the constant horizontal motion.",
     "worked": [
      "$u_y = u\\sin\\theta = 11 \\times 0.8 = 8.8\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 3.842\\ldots\\ \\text{s}$",
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 3.842\\ldots\\ \\text{s}$",
      "$R = u_x T = 6.6 \\times 3.842\\ldots = 25.36\\ldots\\ \\text{m}$"
     ],
     "answer_line": "$R = 25.36\\ \\text{m}$ (to two decimal places)"
@@ -3319,6 +3344,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",
@@ -3553,7 +3583,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         }
        ],
@@ -3623,13 +3653,13 @@
         "$\\tfrac{1}{2}(9.8)T^2 - (4.8)T - 17 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.416\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.416\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$9.8\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -3786,7 +3816,7 @@
     "summary": "Find the time of flight from the vertical quadratic, keeping the positive root. Then use $R = u_x T$ for the constant horizontal motion.",
     "worked": [
      "$u_y = u\\sin\\theta = 6 \\times 0.8 = 4.8\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$9.8\\ \\text{m/s}^2$ = 2.416\\ldots\\ \\text{s}$",
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 2.416\\ldots\\ \\text{s}$",
      "$R = u_x T = 3.6 \\times 2.416\\ldots = 8.697\\ldots\\ \\text{m}$"
     ],
     "answer_line": "$R = 8.70\\ \\text{m}$ (to two decimal places)"
@@ -3874,6 +3904,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",
@@ -4096,7 +4131,7 @@
         {
          "id": "level",
          "say": "That result is for landing back at the launch level. Here it lands lower down, so it stays in the air longer.",
-         "tex": "$T = \\dfrac{2u_y}$10\\ \\text{m/s}^2$$",
+         "tex": "$T = \\dfrac{2u_y}{g}$",
          "slip": "level"
         },
         {
@@ -4178,13 +4213,13 @@
         "$\\tfrac{1}{2}(10)T^2 - (12)T - 45 = 0$"
        ],
        "worked": [
-        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 4.431\\ldots\\ \\text{s}$"
+        "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 4.431\\ldots\\ \\text{s}$"
        ],
        "signed": false,
        "mistakes": [
         {
          "id": "level",
-         "say": "This value is what $\\dfrac{2u_y}$10\\ \\text{m/s}^2$$ gives, the time to return to the launch level rather than to the ground below.",
+         "say": "This value is what $\\dfrac{2u_y}{g}$ gives, the time to return to the launch level rather than to the ground below.",
          "change": {
           "value_of": "Tlevel"
          },
@@ -4341,7 +4376,7 @@
     "summary": "Find the time of flight from the vertical quadratic, keeping the positive root. Then use $R = u_x T$ for the constant horizontal motion.",
     "worked": [
      "$u_y = u\\sin\\theta = 15 \\times 0.8 = 12\\ \\text{m/s}$",
-     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}$10\\ \\text{m/s}^2$ = 4.431\\ldots\\ \\text{s}$",
+     "$\\tfrac{1}{2} g T^2 - u_y T - h = 0 \\Rightarrow T = \\dfrac{u_y + \\sqrt{u_y^2 + 2gh}}{g} = 4.431\\ldots\\ \\text{s}$",
      "$R = u_x T = 9 \\times 4.431\\ldots = 39.88\\ldots\\ \\text{m}$"
     ],
     "answer_line": "$R = 39.88\\ \\text{m}$ (to two decimal places)"
@@ -4429,6 +4464,11 @@
      "id": "text_clean",
      "ok": true,
      "detail": "no stray braces around numbers"
+    },
+    {
+     "id": "tex_inside_math",
+     "ok": true,
+     "detail": "every TeX command is inside $…$"
     },
     {
      "id": "math_delimiters",

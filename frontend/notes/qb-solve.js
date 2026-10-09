@@ -66,7 +66,8 @@
             </header>
             <ol class="gd-progress" id="qb-progress" aria-label="Progress"${mode === 'check' ? ' hidden' : ''}></ol>
             <section class="gd-q" aria-labelledby="qb-q-h"><h3 class="gd-h" id="qb-q-h">Question</h3>
-                <div class="qb-qrow"><div class="gd-qtext">${esc(inst.question.stem)} <b>${esc(askFor(inst, mode))}</b></div>${fig ? `<div class="qb-figbox">${fig}</div>` : ''}</div></section>
+                <div class="qb-qrow"><div class="gd-qtext">${esc(inst.question.stem)} <b>${esc(askFor(inst, mode))}</b></div>${fig ? `<div class="qb-figbox">${fig}</div>` : ''}</div>
+                ${inst.worklines ? `<ol class="qb-lines" aria-label="The student's worked solution">${inst.worklines.map((l, k) => `<li><span class="qb-lineno">Line ${k + 1}</span> ${esc(l)}</li>`).join('')}</ol>` : ''}</section>
             <section class="gd-task" id="qb-task" tabindex="-1" aria-live="polite"></section>`;
         const $ = id => el.querySelector('#' + id);
         math(el.querySelector('.gd-q'));
