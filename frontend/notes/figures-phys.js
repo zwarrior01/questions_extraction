@@ -3232,7 +3232,8 @@
             + 'components along and across a slope; equilibrium (net force zero); F = ma. The tool adds the forces itself; Play can draw them one by one and move the body under the net force.',
         params: {
             forces: { type: 'array', required: true, desc: 'each {label (e.g. "mg", "N", "T_1"), name (to refer to it), mag (size; arrows are drawn to scale), angle (degrees anticlockwise from +x) OR dir (right|left|up|down|up_slope|down_slope|normal|into), '
-                + 'value (write "= size unit" on the label), unknown (true: never write its size), color (ink|v|a|amber|green), dashed, note (caption for its step when played)}' },
+                + 'value (write "= size unit" on the label), unknown (true: never write its size), color (ink|v|a|amber|green), dashed, note (caption for its step when played), '
+                + 'angle_mark (optional text, e.g. "θ = 37°": draws the angle between the force and the surface, or the floor line, with this label)}' },
             body: { type: 'string', enum: ['box', 'dot', 'ball', 'car', 'block_cylinder', 'trolley'], desc: 'what the forces act on (default box; dot for a particle or a point of a rope)' },
             body_label: { type: 'string', desc: 'written on the body, e.g. "m", "20 kg", "W"' },
             surface: { type: 'object', desc: '{angle (degrees; > 0 rises to the right), label (angle name, default θ), kind (ground default | none)} — the body rests on it and slope words follow it' },
@@ -3245,6 +3246,7 @@
             values: { type: 'boolean', desc: 'write every known size on its label' }, unit: { type: 'string', desc: 'force unit (default N)' },
             build: { type: 'boolean', desc: 'Play draws the forces one at a time in the order listed (then components, then the net force), before any motion' },
             hints: { type: 'boolean', desc: 'false: no net force, no sizes of unknown forces (for questions)' },
+            avoid_arrows: { type: 'boolean', desc: 'true: names and values are placed clear of the arrows as well as of each other (default false: beside the arrow heads as usual)' },
             at: { type: 'number', min: 0, desc: 'time when played (set by Play)' }
         },
         parts: 'body, surface, force-<name>, components, net, acceleration',
@@ -3335,14 +3337,18 @@
         // label boxes already used, to keep names apart
         const taken = [[C[0] - half[0] - 4, C[1] - half[1] - 4, C[0] + half[0] + 4, C[1] + half[1] + 4]];
         const ov = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+        // avoid_arrows: points along every arrow (forces, their parts, the net force), which names then keep clear of
+        const arrowPts = p.avoid_arrows ? fbdArrowPoints(p, sol, C, len, sA, minL, big, half, bodyKind, hints) : [];
         const placeLabel = (tip, dirv, text, size) => {
             // beyond the arrow head, or beside it if that is crowded
             const w = plainLen0(text) * size * 0.45 + 4, cands = [[dirv[0] * 14, dirv[1] * 14 + 6], [-dirv[1] * 16 + dirv[0] * 4, dirv[0] * 16 + 6], [dirv[1] * 16 + dirv[0] * 4, -dirv[0] * 16 + 6], [dirv[0] * 30, dirv[1] * 30 + 6]];
+            if (p.avoid_arrows) cands.push([-dirv[1] * 30 + dirv[0] * 8, dirv[0] * 30 + 6], [dirv[1] * 30 + dirv[0] * 8, -dirv[0] * 30 + 6], [dirv[0] * 48, dirv[1] * 48 + 6]);
             let best = null;
             cands.forEach((o, i) => {
                 const x = tip[0] + o[0], y = tip[1] + o[1], anchor = Math.abs(o[0]) < 6 ? 'middle' : o[0] > 0 ? 'start' : 'end';
                 const x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, bx = [x0, y - size * 0.8, x0 + w, y + size * 0.2];
-                const sc = taken.reduce((c, t) => c + ov(bx, t), 0) * 10 + i * 30 + (bx[0] < 2 || bx[2] > W - 2 ? 2000 : 0);
+                const crossed = arrowPts.length ? arrowPts.filter(q => q[0] > bx[0] - 2 && q[0] < bx[2] + 2 && q[1] > bx[1] - 2 && q[1] < bx[3] + 2).length : 0;
+                const sc = taken.reduce((c, t) => c + ov(bx, t), 0) * 10 + i * 30 + crossed * 400 + (bx[0] < 2 || bx[2] > W - 2 ? 2000 : 0);
                 if (!best || sc < best.sc) best = { x, y, anchor, bx, sc };
             });
             taken.push(best.bx);
@@ -3356,6 +3362,7 @@
             const L = len(sf) * e, d = [Math.cos(rad(sf.angle_deg)), -Math.sin(rad(sf.angle_deg))], tip = [C[0] + d[0] * L, C[1] + d[1] * L];
             let h = arr(id, C[0], C[1], tip[0], tip[1], f.color || 'ink', 2.4, f.dashed);
             if (e >= 1) { const lb = placeLabel(tip, d, nameOf(f, sf), 19); h += tx(lb.x, lb.y, nameOf(f, sf), { anchor: lb.anchor, size: 19, weight: 700, color: f.color }); }
+            if (e >= 1 && f.angle_mark) h += fbdAngleMark(f, sf, C, sA, half, placeLabel);
             body += part(id, `force-${slugify(sf.name)}`, h);
         });
         if ((p.components || []).length) {
@@ -3447,6 +3454,34 @@
             key([['body', 'the body'], ...sol.forces.map(f => [`force-${slugify(f.name)}`, f.label]), ['components', 'components'], ['net', 'net force']]));
     }
     const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'f';
+    // angle_mark: the angle between a force and the surface line (whichever way along it is nearer), with its label
+    function fbdAngleMark(f, sf, C, sA, half, placeLabel) {
+        const a = sf.angle_deg, near = [sA, sA + 180].map(r => ((a - r) % 360 + 540) % 360 - 180).sort((x, y) => Math.abs(x) - Math.abs(y))[0];
+        if (Math.abs(near) < 2 || Math.abs(near) > 178) return '';
+        const ref = a - near, r = Math.max(...half) + 18, a0 = Math.min(ref, ref + near), a1 = Math.max(ref, ref + near), mid = (ref + ref + near) / 2 * Math.PI / 180;
+        const end = [C[0] + Math.cos(ref * Math.PI / 180) * (r + 10), C[1] - Math.sin(ref * Math.PI / 180) * (r + 10)];
+        const lb = placeLabel([C[0] + Math.cos(mid) * (r + 4), C[1] - Math.sin(mid) * (r + 4)], [Math.cos(mid), -Math.sin(mid)], f.angle_mark, 17);
+        return ln(C[0], C[1], end[0], end[1], 'pencil', 1, '3 4') + arc(C[0], C[1], r, a0, a1, f.color || 'ink', 1.4)
+            + tx(lb.x, lb.y, f.angle_mark, { anchor: lb.anchor, size: 17, color: f.color });
+    }
+    // points every few px along each arrow fbdRender will draw (forces, their parts, the net force), for avoid_arrows
+    function fbdArrowPoints(p, sol, C, len, sA, minL, big, half, bodyKind, hints) {
+        const rad = d => d * Math.PI / 180, out = [], seg = (x0, y0, x1, y1) => { const n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6)); for (let k = 2; k <= n; k++) out.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]); };
+        sol.forces.forEach(f => seg(C[0], C[1], C[0] + Math.cos(rad(f.angle_deg)) * len(f), C[1] - Math.sin(rad(f.angle_deg)) * len(f)));
+        (p.components || []).forEach(c => {
+            const sf = sol.forces.find(f => f.name === c.of || f.label === c.of);
+            if (!sf || c.chain) return;
+            const ax = c.axis == null || c.axis === 'surface' ? sA : +c.axis, L = len(sf), d = rad(sf.angle_deg - ax), pa = L * Math.cos(d), pp = L * Math.sin(d);
+            seg(C[0], C[1], C[0] + Math.cos(rad(ax)) * pa, C[1] - Math.sin(rad(ax)) * pa);
+            seg(C[0], C[1], C[0] - Math.sin(rad(ax)) * pp, C[1] - Math.cos(rad(ax)) * pp);
+        });
+        if (p.net && hints && !sol.equilibrium) {
+            const L = Math.max(minL, 110 * sol.net.mag / big), d = [Math.cos(rad(sol.net.angle_deg)), -Math.sin(rad(sol.net.angle_deg))];
+            const along = sol.forces.some(f => Math.abs(((f.angle_deg - sol.net.angle_deg + 540) % 360) - 180) < 8), sep = bodyKind === 'dot' ? 14 : Math.max(...half) + 16, off = along ? [d[1] * sep, -d[0] * sep] : [0, 0];
+            seg(C[0] + off[0], C[1] + off[1], C[0] + off[0] + d[0] * L, C[1] + off[1] + d[1] * L);
+        }
+        return out;
+    }
     // the body itself, centred at c and turned to the surface
     function fbdBody(kind, c, half, sA, lab) {
         const rot = ` transform="rotate(${num(-sA, 2)} ${num(c[0], 1)} ${num(c[1], 1)})"`, [hw, hh] = half;
