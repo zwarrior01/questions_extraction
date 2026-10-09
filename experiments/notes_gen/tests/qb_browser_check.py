@@ -23,7 +23,9 @@ BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1
 SHOTS = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 EXPORT = sys.argv[sys.argv.index("--export") + 1] if "--export" in sys.argv else None   # write this run's records (for metrics.py)
 QB = Path(__file__).resolve().parents[3] / "frontend" / "notes" / "data" / "qb" / "instances"
-POOLS = {i["id"]: i for f in QB.glob("phys11.*.json") for i in json.loads(f.read_text())["instances"]}
+# only the pools the pilot serves (index.json); older committed versions stay on disk as records
+SERVED = [p["file"].split("/")[-1] for p in json.loads((QB / "index.json").read_text())["pools"]]
+POOLS = {i["id"]: i for f in SERVED for i in json.loads((QB / f).read_text())["instances"]}
 results = []
 
 
@@ -125,7 +127,7 @@ def run(browser):
     shot(page, "guided-review")
     rec = [r for r in records(page) if r["instance_id"] == g["id"] and r["kind"] == "guided"][-1]
     check("guided record: exact instance and template version, outcome hinted, no model calls",
-          rec["status"] == "completed" and rec["outcome"] == "hinted" and rec["template_version"] == 1 and rec["seed"] == g["seed"] and rec["llm_calls"] == 0, rec["outcome"])
+          rec["status"] == "completed" and rec["outcome"] == "hinted" and rec["template_version"] == 2 and rec["seed"] == g["seed"] and rec["llm_calls"] == 0, rec["outcome"])
     check("guided record keeps the slips and choices", "conv_inverse" in rec["parts"]["convert.u_si"]["slips"] and "cos" in rec["parts"]["uy_rel"]["chosen"])
 
     # ---------------- the fresh question that follows: no help on screen, another setting ----------------
@@ -189,6 +191,56 @@ def run(browser):
     page.click('[data-act="finish"]')
     r5 = [r for r in records(page) if r["instance_id"] == cf["id"]][-1]
     check("conceptual fresh check: first attempt correct", r5["first_attempt_correct"] is True and r5["outcome"] == "first_attempt_success")
+
+    # ---------------- practice tolerance (guided only): close, follow-through, a mistake inside 5%, outside the range ----------------
+    k = next(i for i in POOLS.values() if i["variant"] == "find_R" and i["context"] == "sprinkler" and i["params"]["u"] == "7 m/s")
+    open_inst(page, k["id"], "guided")
+    pick(page, "ux_rel", "cos"); enter(page, "comp.ux", "5.6"); enter(page, "comp.uy", "4.2"); nxt(page)
+    pick(page, "T_rel", "land")
+    enter(page, "T.T", "0.83")
+    t = fb(page, "T.T")
+    check("guided: 3% off is 'close enough to continue', with the expected value and the difference",
+          "Close enough to continue" in t and "0.86" in t and "3.2%" in t and "can't see your working" in t, t[:140])
+    check("a close answer shows no hint by itself", page.locator('.qb-part[data-part="T.T"] .gd-hint').count() == 0)
+    nxt(page)
+    strip = page.inner_text(".qb-strip")
+    check("later steps show the corrected value", "0.86" in strip and "you entered 0.83" in strip, strip[:120])
+    pick(page, "R_rel", "uxT")
+    enter(page, "R.R", "4.65")
+    t = fb(page, "R.R")
+    check("follow-through: the right relation on the student's own earlier value is close, not correct",
+          "Close enough to continue" in t and "your earlier value" in t and "4.80" in t, t[:160])
+    nxt(page)
+    rk = [r for r in records(page) if r["instance_id"] == k["id"] and r["kind"] == "guided"][-1]
+    check("records: close answers kept beside help use, not counted as exact independent success",
+          rk["outcome"] == "independent" and rk["close_parts"] == 2 and rk["exact_independent_success"] is False
+          and rk["parts"]["T.T"]["close"] and rk["parts"]["T.T"]["first_try"] is False and rk["parts"]["R.R"]["close_reason"] == "carried",
+          f"outcome {rk['outcome']}, close_parts {rk['close_parts']}")
+    shot(page, "close-review")
+    m5 = next(i for i in POOLS.values() if i["variant"] == "find_R" and i["params"]["u"] == "18 m/s" and i["params"]["angle"] == "t7_24")
+    open_inst(page, m5["id"], "guided")
+    pick(page, "ux_rel", "cos")
+    enter(page, "comp.ux", str(m5["values"]["ux"])); enter(page, "comp.uy", str(m5["values"]["uy"])); nxt(page)
+    pick(page, "T_rel", "land"); enter(page, "T.T", f"{m5['values']['T']:.2f}"); nxt(page)
+    pick(page, "R_rel", "uxT")
+    wrong = next(w for w in m5["wrong_answers"] if w["id"] == "unresolved_R")
+    enter(page, "R.R", wrong["display"])
+    t = fb(page, "R.R")
+    check("a known mistake inside 5% (full speed instead of u cos θ) still needs another attempt, worded as a possibility",
+          "Not yet" in t and "possible mistake" in t and "Close enough" not in t, f"{wrong['display']} vs {m5['answer']['display']}: {t[:90]}")
+    check("after a retry, hints stay available but none is shown automatically",
+          page.locator('.qb-part[data-part="R.R"] .gd-hint').count() == 0 and page.locator('[data-act="hint"][data-pid="R.R"]').count() == 1)
+    enter(page, "R.R", f"{m5['values']['R'] * 0.9:.2f}")
+    check("10% off is outside the practice range", "outside the 5% practice range" in fb(page, "R.R"), fb(page, "R.R")[:100])
+    enter(page, "R.R", m5["answer"]["display"])
+    check("then the expected answer is correct", fb(page, "R.R").startswith("Correct"))
+    fq = next(i for i in POOLS.values() if i["variant"] == "find_T" and i["context"] == "sprinkler" and i["id"] != f["id"])
+    open_inst(page, fq["id"], "check")
+    enter(page, fq["check_parts"][0], f"{fq['answer']['value'] * 1.03:.2f}")
+    t = fb(page, fq["check_parts"][0])
+    rq = [r for r in records(page) if r["instance_id"] == fq["id"] and r["kind"] == "check"][-1]
+    check("fresh question: no practice tolerance; 3% off needs another attempt and is not a first-attempt success",
+          "Not yet" in t and "Close" not in t and rq["first_attempt_correct"] is False, t[:80])
 
     # ---------------- reopening continues the same instance ----------------
     z = next(i for i in POOLS.values() if i["variant"] == "find_R" and i["params"]["u"].endswith("m/s") and i["context"] == "football")

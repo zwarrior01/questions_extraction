@@ -16,14 +16,16 @@ def load(name):
     return json.loads((QB / name).read_text(encoding="utf-8"))
 
 
-PROJ_T, VA_T = load("templates/phys11.mip.proj_level.v1.json"), load("templates/phys11.mip.va_dir.v1.json")
-PROJ, VA = load("instances/phys11.mip.proj_level.v1.json")["instances"], load("instances/phys11.mip.va_dir.v1.json")["instances"]
+PROJ_T, VA_T = load("templates/phys11.mip.proj_level.v2.json"), load("templates/phys11.mip.va_dir.v1.json")
+PROJ, VA = load("instances/phys11.mip.proj_level.v2.json")["instances"], load("instances/phys11.mip.va_dir.v1.json")["instances"]
 
 
 def test_reference_agrees_with_every_instance_and_hand_case():
     out = ref.run()
     assert out["failures"] == []
-    assert sum(p["instances"] for p in out["pools"]) == 30
+    served = {p["template"] for p in load("instances/index.json")["pools"]}
+    assert served <= {p["template"] for p in out["pools"]}          # every served pool is checked (older versions too)
+    assert sum(p["instances"] for p in out["pools"] if p["template"] in served) == 30
     assert all(p["hand_cases"] >= 4 for p in out["pools"])
 
 

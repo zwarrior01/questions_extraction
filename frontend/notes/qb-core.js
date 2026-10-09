@@ -63,7 +63,7 @@
 
     /* ======================= templates: what is allowed ======================= */
     const STATUS = ['draft', 'in_review', 'approved', 'retired'];
-    const TOP = { numerical: ['schema', 'id', 'version', 'status', 'kind', 'title', 'skill', 'provenance', 'assumptions', 'sign_convention', 'angles', 'precision', 'contexts', 'variants', 'quantities', 'chain', 'steps', 'review', 'fresh', 'reference_cases'],
+    const TOP = { numerical: ['schema', 'id', 'version', 'status', 'kind', 'title', 'skill', 'provenance', 'assumptions', 'sign_convention', 'angles', 'precision', 'practice_tolerance', 'contexts', 'variants', 'quantities', 'chain', 'steps', 'review', 'fresh', 'reference_cases', 'changes'],
         concept_choice: ['schema', 'id', 'version', 'status', 'kind', 'title', 'skill', 'provenance', 'assumptions', 'rule', 'directions', 'variants', 'ask', 'steps', 'explain', 'fresh', 'reference_cases'] };
     const LOCAL = ['product', 'sum', 'convert'];
     const VALUE_OPS = ['times', 'as_unit', 'rounded'];
@@ -128,6 +128,7 @@
                 if (p.kind === 'number') {
                     need(ids.includes(p.target), `${where}: target "${p.target}" is not a step of the calculation`);
                     need(p.precision && (p.precision.exact === true || Number.isInteger(p.precision.dp)), `${where}: precision {exact: true} or {dp: n}`);
+                    if (p.tolerance != null) toleranceOk(t, p, where, need);
                     (p.mistakes || []).forEach((m, k) => changeOk(m.change, `${where}.mistakes[${k}] ${m.id}`));
                     (p.accept || []).forEach((m, k) => changeOk(m.change, `${where}.accept[${k}] ${m.id}`));
                     need(Array.isArray(p.hints) && p.hints.length && Array.isArray(p.worked) && p.worked.length, `${where}: hints and worked lines`);
@@ -144,6 +145,7 @@
             const lastNum = last && (last.parts || []).filter(p => p.kind === 'number').slice(-1)[0];
             need(lastNum && lastNum.target === v.target, `variants.${vid}: its last step must ask for the target "${v.target}"`);
         });
+        validatePracticeTolerance(t, need);
         Object.entries(t.contexts || {}).forEach(([cid, c]) => {
             ['{u}', '{sin}', '{cos}', '{g}'].forEach(k => need((c.stem || '').includes(k), `contexts.${cid}: the stem must state ${k}`));
             (c.stem_assumptions || []).forEach(a => need((c.stem || '').toLowerCase().includes(a.toLowerCase()), `contexts.${cid}: the stem must state "${a}"`));
@@ -154,6 +156,31 @@
             const s = Number(a.sin), c = Number(a.cos);
             need(s > 0 && c > 0 && Math.abs(s * s + c * c - 1) < 1e-12, `angles.${a.id}: sin² + cos² must be exactly 1, both positive (got ${a.sin}, ${a.cos})`);
         });
+    }
+
+    // practice tolerance: a template default ({percent, modes}) that a number part opts into ("default"), overrides
+    // ({percent}, {absolute, near_zero_below}) or switches off ({off: true}); nothing else is accepted
+    function toleranceOk(t, p, where, need) {
+        const T = t.practice_tolerance, tl = p.tolerance;
+        if (tl === 'default') return need(!!T, `${where}: tolerance "default" but the template has no practice_tolerance`);
+        if (!tl || typeof tl !== 'object') return need(false, `${where}: tolerance must be "default" or an object`);
+        Object.keys(tl).forEach(k => need(['off', 'percent', 'absolute', 'near_zero_below', 'modes'].includes(k), `${where}: unknown tolerance key "${k}"`));
+        if (tl.off) return;
+        const pct = tl.percent != null ? tl.percent : T && T.percent;
+        need(typeof pct === 'number' && pct > 0 && pct <= 20, `${where}: tolerance percent must be above 0 and at most 20`);
+        ['absolute', 'near_zero_below'].forEach(k => {
+            if (tl[k] == null) return;
+            const q = Q.qty(tl[k]);
+            need(q && Q.UNITS[q.unit] && sameDims(Q.UNITS[q.unit].dim, Q.UNITS[Q.unitKey(p.unit)].dim), `${where}: tolerance ${k} must be a quantity in units of ${p.unit}`);
+        });
+        need((tl.near_zero_below == null) || tl.absolute != null, `${where}: near_zero_below needs an absolute tolerance`);
+    }
+    function validatePracticeTolerance(t, need) {
+        const T = t.practice_tolerance;
+        if (!T) return;
+        Object.keys(T).forEach(k => need(['percent', 'modes', 'note'].includes(k), `practice_tolerance: unknown key "${k}"`));
+        need(typeof T.percent === 'number' && T.percent > 0 && T.percent <= 20, 'practice_tolerance.percent must be above 0 and at most 20');
+        need(Array.isArray(T.modes) && T.modes.length && T.modes.every(m => ['guided', 'check'].includes(m)), 'practice_tolerance.modes: "guided" and/or "check"');
     }
 
     function validateConcept(t, e) {
@@ -191,6 +218,18 @@
         return t.chain.filter(s => want.has(s.id));
     }
 
+    // a part's practice tolerance, resolved to plain numbers in the part's own unit (null: none)
+    function resolveTolerance(t, p) {
+        const T = t.practice_tolerance, tl = p.tolerance;
+        if (!tl || tl.off) return null;
+        const o = tl === 'default' ? {} : tl;
+        const inUnit = v => Q.val(Q.inUnit(Q.qty(v), Q.unitKey(p.unit)).v);
+        const out = { percent: o.percent != null ? o.percent : T.percent, modes: o.modes || T.modes };
+        if (o.absolute != null) out.absolute = inUnit(o.absolute);
+        if (o.near_zero_below != null) out.near_zero_below = inUnit(o.near_zero_below);
+        return out;
+    }
+
     function generate(t, variant, context, seed, fixed) {
         if (t.kind === 'concept_choice') return generateConcept(t, variant, seed, fixed);
         const params = fixed || numericalParams(t, context, seed);
@@ -225,7 +264,8 @@
                     kind: 'number', id: `${sid}.${p.target}`, target: p.target, unit: p.unit, answer_tex: p.answer_tex, precision: p.precision,
                     hints: p.hints, worked: p.worked,
                     mistakes: (p.mistakes || []).filter(m => when(m.when)).map(m => ({ id: m.id, say: m.say, change: { set: Object.fromEntries(Object.entries(m.change.set).map(([k, x]) => [k, literal(x, base)])) } })),
-                    accept: (p.accept || []).map(m => ({ id: m.id, say: m.say, change: { set: Object.fromEntries(Object.entries(m.change.set).map(([k, x]) => [k, literal(x, base)])) } }))
+                    accept: (p.accept || []).map(m => ({ id: m.id, say: m.say, change: { set: Object.fromEntries(Object.entries(m.change.set).map(([k, x]) => [k, literal(x, base)])) } })),
+                    ...(resolveTolerance(t, p) ? { tolerance: resolveTolerance(t, p) } : {})
                 }) };
         });
         const inst = {
@@ -454,6 +494,19 @@
         const allowed = { find_T: ['u_si', 'uy', 'T'], find_R: ['u_si', 'ux', 'uy', 'T', 'R'] }[inst.variant] || targets;
         ok('own_solving_path', targets.every(k => allowed.includes(k)) && targets[targets.length - 1] === v.target, targets.join(' → '));
         ok('choices_one_correct', inst.steps.every(s => s.parts.filter(p => p.kind === 'choice').every(p => p.options.filter(o => o.correct).length === 1)), 'every relation choice');
+        // answer checking: the expected value is judged correct; with a practice tolerance, every named mistake is still
+        // judged "retry" (never close), and a value near zero has an absolute tolerance
+        const nums = inst.steps.flatMap(s => s.parts.filter(p => p.kind === 'number'));
+        const show = (p, v) => (p.precision.dp != null ? round(v, p.precision.dp).toFixed(p.precision.dp) : String(round(v, 6)));
+        ok('expected_judged_correct', nums.every(p => judgeNumber(p, show(p, p.value), { mode: 'guided' }).outcome === 'correct'), 'every step');
+        const tolParts = nums.filter(p => p.tolerance);
+        const badZero = tolParts.filter(p => (p.value === 0 || (p.tolerance.near_zero_below != null && Math.abs(p.value) < p.tolerance.near_zero_below)) && p.tolerance.absolute == null);
+        ok('tolerance_policy', tolParts.every(p => p.tolerance.percent > 0 && p.tolerance.percent <= 20) && !badZero.length,
+            tolParts.length ? tolParts.map(p => `${p.id}: ${p.tolerance.percent}% (${p.tolerance.modes.join(', ')})`).join('; ') : 'no practice tolerance');
+        const leak = tolParts.flatMap(p => p.mistakes.filter(m => judgeNumber(p, show(p, m.value), { mode: 'guided' }).outcome !== 'retry').map(m => `${p.id}:${m.id}`));
+        ok('mistakes_never_close', !leak.length, leak.join(', ') || 'every named mistake is "retry" in guided mode');
+        const inside = tolParts.flatMap(p => p.mistakes.filter(m => pctDiff(m.value, p.value) <= p.tolerance.percent).map(m => `${p.id}:${m.id} (${pctDiff(m.value, p.value).toFixed(2)}%)`));
+        ok('mistakes_inside_tolerance', true, inside.length ? `inside the tolerance, still rejected: ${inside.join(', ')}` : 'none');
         return out;
     }
 
@@ -546,10 +599,16 @@
     }
 
     /* ======================= judging an entry ======================= */
+    // digit grouping: international 1,000 / 12,345.6 and Indian 1,00,000; a single comma before 1-2 digits is a decimal
+    // comma (2,45); anything else with commas is left as it is (and may not read)
+    const GROUPED = /^[+-]?(\d{1,3}(,\d{3})+|\d{1,2}(,\d{2})+,\d{3})(\.\d+)?(?=\s|[a-zA-Z]|$)/;
     function parseEntry(input, unit) {
         let s = String(input == null ? '' : input).trim().replace(/\s+/g, ' ');
         if (!s) return { kind: 'empty' };
-        s = s.replace(/^[^=\d-]{1,12}=\s*/, '').replace(/(\d),(\d)/g, '$1.$2').replace(/\bm\/s2\b/i, 'm/s^2').replace(/\bsec(onds?)?\b|\bseconds?\b/i, 's').replace(/\bmetres?\b|\bmeters?\b/i, 'm');
+        s = s.replace(/^[^=\d+-]{1,12}=\s*/, '');
+        const g = s.match(GROUPED);
+        if (g) s = g[0].replace(/,/g, '') + s.slice(g[0].length);
+        s = s.replace(/^\+\s*/, '').replace(/(\d),(\d)/g, '$1.$2').replace(/\bm\/s2\b/i, 'm/s^2').replace(/\bsec(onds?)?\b|\bseconds?\b/i, 's').replace(/\bmetres?\b|\bmeters?\b/i, 'm');
         const numText = (s.match(/^-?\d*\.?\d+/) || [''])[0];
         const q = numText ? Q.qty(s) : null;
         if (!q) return { kind: 'unreadable' };
@@ -561,23 +620,80 @@
         const typedDp = q.unit === '' || q.unit === want ? (numText.split('.')[1] || '').length : null;
         return { kind: 'number', x, typedDp };
     }
-    // → {kind: empty | unreadable | unit | right | accepted | precision | match | sign | unknown, ...}
-    function judgeNumber(part, input) {
+
+    /* judgeNumber(part, input, {mode, carried}) → {outcome: correct | close | retry | invalid, kind, reason, x, pct, …}
+       In this order, stopping at the first that applies:
+         1 read the entry (units converted); a wrong kind of unit → retry (reason unit)
+         2 the declared rule: exact, or the stated decimal places by half-up rounding, or a listed fair-rounding path → correct
+         3 a named mistake: its value to the stated rounding, or (with a practice tolerance) nearer to it than to the answer
+           and within the tolerance of it → retry, worded as a possible explanation
+         4 the right size with the wrong sign → retry (reason sign)
+         5 the right relation applied to the student's own earlier close value(s) → close (reason carried)
+         6 fewer decimal places than asked, but the answer rounded that far → close if within the practice tolerance,
+           else retry (reason precision)
+         7 within the practice tolerance for this mode → close (reason tolerance)
+         8 otherwise → retry (reason unknown)
+       The practice tolerance exists only where the part declares one, and only in its modes (the pilot: guided only).
+       Percentage difference = |student − expected| / |expected| × 100; near zero, the part's absolute tolerance. */
+    const pctDiff = (x, v) => (v === 0 ? (x === 0 ? 0 : Infinity) : Math.abs(x - v) / Math.abs(v) * 100);
+    const tolFor = (part, mode) => (part.tolerance && (part.tolerance.modes || ['guided']).includes(mode) ? part.tolerance : null);
+    function withinTol(x, v, tol) {
+        if (tol.near_zero_below != null && Math.abs(v) < tol.near_zero_below) return Math.abs(x - v) <= tol.absolute + 1e-12;
+        if (v === 0) return tol.absolute != null && Math.abs(x) <= tol.absolute + 1e-12;
+        return pctDiff(x, v) <= tol.percent + 1e-9;
+    }
+    function judgeNumber(part, input, opts = {}) {
+        const mode = opts.mode || 'guided';
+        if (!part || typeof part.value !== 'number' || !part.precision || (part.precision.exact !== true && !Number.isInteger(part.precision.dp)))
+            return { outcome: 'invalid', kind: 'invalid', reason: 'policy' };   // a template error, never a crash
         const e = parseEntry(input, part.unit);
-        if (e.kind !== 'number') return e;
-        const { x, typedDp } = e, target = part.value, dp = part.precision.dp;
+        if (e.kind === 'empty' || e.kind === 'unreadable') return { ...e, outcome: 'retry', reason: e.kind, counted: false };
+        if (e.kind === 'unit') return { ...e, outcome: 'retry', reason: 'unit' };
+        const { x, typedDp } = e, target = part.value, dp = part.precision.dp, tol = tolFor(part, mode);
+        const res = (kind, outcome, extra = {}) => ({ kind, outcome, reason: extra.reason || kind, x, typedDp, expected: target, pct: pctDiff(x, target), ...extra });
         const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
-        if (same(x, target)) return { kind: 'right', x };
+        const atRounding = (a, b) => (dp != null ? round(a, dp) === round(b, dp) || same(a, b) : Math.abs(a - b) <= 0.005 * Math.abs(b));
+        // 2 the declared rule
+        if (same(x, target)) return res('right', 'correct');
         if (dp != null) {
-            if ((typedDp == null || typedDp >= dp) && round(x, dp) === round(target, dp)) return { kind: 'right', x, rounded: true };
+            if ((typedDp == null || typedDp >= dp) && round(x, dp) === round(target, dp)) return res('right', 'correct', { rounded: true });
             const alt = (part.accept || []).find(a => (typedDp == null || typedDp >= dp) && round(x, dp) === round(a.value, dp));
-            if (alt) return { kind: 'accepted', x, alt };
-            if (typedDp != null && typedDp < dp && same(x, round(target, typedDp))) return { kind: 'precision', x, typedDp, dp };
-        } else if (typedDp != null && same(x, round(target, typedDp)) && !isTerminating(target, typedDp)) return { kind: 'precision', x, typedDp, dp: null };
-        const slip = (part.mistakes || []).find(m => (dp != null ? round(x, dp) === round(m.value, dp) || same(x, m.value) : Math.abs(x - m.value) <= 0.005 * Math.abs(m.value)));
-        if (slip) return { kind: 'match', x, mistake: slip };
-        if (same(-x, target) || (dp != null && round(-x, dp) === round(target, dp))) return { kind: 'sign', x };
-        return { kind: 'unknown', x };
+            if (alt) return res('accepted', 'correct', { alt, reason: 'fair_rounding' });
+        }
+        // 3 a named mistake, before any tolerance: a known conceptual mistake never passes as close
+        const ms = (part.mistakes || []).filter(m => !same(m.value, target));
+        const exact = ms.find(m => atRounding(x, m.value));
+        if (exact) return res('match', 'retry', { mistake: exact, reason: 'mistake' });
+        if (tol) {
+            const near = ms.filter(m => Math.abs(x - m.value) < Math.abs(x - target) && withinTol(x, m.value, tol))
+                .sort((a, b) => Math.abs(x - a.value) - Math.abs(x - b.value))[0];
+            if (near) return res('match', 'retry', { mistake: near, nearer: true, reason: 'mistake' });
+        }
+        // 4 sign
+        if (same(-x, target) || (dp != null && round(-x, dp) === round(target, dp))) return res('sign', 'retry', { reason: 'sign' });
+        // 5 follow-through from the student's own earlier close values
+        const carried = (opts.carried || []).find(c => c && typeof c.value === 'number' && !same(c.value, target) && atRounding(x, c.value));
+        if (carried) return res('carried', 'close', { carried, reason: 'carried' });
+        // 6 too few decimal places (the answer, rounded further than asked)
+        const fewer = typedDp != null && (dp == null || typedDp < dp) && same(x, round(target, typedDp)) && !isTerminating(target, typedDp);
+        if (fewer) return res('precision', tol && withinTol(x, target, tol) ? 'close' : 'retry', { reason: 'precision', dp: dp != null ? dp : null });
+        // 7 practice tolerance
+        if (tol && withinTol(x, target, tol)) return res('near', 'close', { reason: 'tolerance', tolerance: tol });
+        return res('unknown', 'retry', { reason: 'unknown' });
+    }
+    /* the value a later part has when the student's own earlier values (for the targets in `own`) replace the expected
+       ones: the same calculation chain, with those values set in; null when they do not change this part */
+    function carriedValue(inst, part, own) {
+        const set = {};
+        Object.entries(own || {}).forEach(([k, v]) => {
+            const unit = (inst.chain.find(c => c.id === k) || {}).unit;
+            if (unit == null) return;
+            inst.chain.forEach(c => Object.entries(c.in).forEach(([inp, r]) => { if (r === `$${k}`) set[`${c.id}.${inp}`] = `${v} ${unit}`; }));
+        });
+        if (!Object.keys(set).length) return null;
+        const out = G.runChain(inst, { set })[part.target];
+        const v = out && Q.val(out.v);
+        return v == null || Math.abs(v - part.value) <= 1e-12 * Math.max(1, Math.abs(part.value)) ? null : v;
     }
     function judgeChoice(part, optionId) {
         const o = part.options.find(z => z.id === optionId);
@@ -649,7 +765,7 @@
         return `<svg class="qb-dir" viewBox="0 0 40 40" aria-hidden="true"><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>${arrowHead(b, [x, -y], 6)}</svg>`;
     }
 
-    const api = { ENGINE, rng, validateTemplate, generate, checkInstance, checkPool, freshFor, judgeNumber, judgeChoice, parseEntry,
+    const api = { ENGINE, rng, validateTemplate, generate, checkInstance, checkPool, freshFor, judgeNumber, judgeChoice, parseEntry, pctDiff, carriedValue,
         renderFigure, figureGeometry, directionIcon, motionAt, numbersIn, round, num, fill };
     root.QXQB = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

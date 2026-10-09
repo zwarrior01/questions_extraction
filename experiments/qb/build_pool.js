@@ -20,7 +20,7 @@ const QX = require(path.join(NOTES, 'qb-core.js'));
 
 // the reduced Phase A: ~20 numerical (10 per variant) and 10 conceptual (5 per variant)
 const PLAN = {
-    'phys11.mip.proj_level': { version: 1, per: { find_T: 10, find_R: 10 } },
+    'phys11.mip.proj_level': { version: 2, per: { find_T: 10, find_R: 10 } },
     'phys11.mip.va_dir': { version: 1, per: { projectile: 5, ucm: 5 } }
 };
 
@@ -109,6 +109,7 @@ function reviewSheet(files, reference) {
     const part = p => {
         if (p.kind === 'choice') return `<div class="part"><p class="lab">Choice: ${esc(p.prompt)}</p><ul>${p.options.map(o => `<li>${o.correct ? '<b>✓</b> ' : '✗ '}${o.tex ? esc(o.tex) : esc(o.text)}${o.say ? `<div class="fb">Feedback: ${esc(o.say)}</div>` : ''}</li>`).join('')}</ul>${p.hints && p.hints.length ? `<p class="lab">Hints</p><ol>${p.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}</div>`;
         return `<div class="part"><p class="lab">Enter $${esc(p.answer_tex)}$ … ${esc(p.unit)} · correct value <b>${esc(QX.num(p.value).replace('\\ldots', '…'))}</b>${p.precision.dp != null ? ` (asked to ${p.precision.dp} d.p.: ${esc(QX.round(p.value, p.precision.dp).toFixed(p.precision.dp))})` : ' (exact)'}</p>
+            <p class="lab">Answer checking</p><p>${p.tolerance ? `Practice tolerance ${p.tolerance.percent}% in ${esc(p.tolerance.modes.join(', '))} mode only: a value within it that the ordinary rule does not accept is "close enough to continue" (never "correct"). Named mistakes are always "needs another attempt"${p.mistakes.filter(m => QX.pctDiff(m.value, p.value) <= p.tolerance.percent).length ? `, including these inside the tolerance: ${esc(p.mistakes.filter(m => QX.pctDiff(m.value, p.value) <= p.tolerance.percent).map(m => `${m.id} (${QX.pctDiff(m.value, p.value).toFixed(2)}%)`).join(', '))}` : ''}.` : 'No practice tolerance: the declared rule only (exact, or the stated decimal places by half-up rounding).'}</p>
             <p class="lab">Hints (shown one at a time, only when asked)</p><ol>${p.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
             <p class="lab">Worked step (only when asked)</p>${p.worked.map(w => `<p>${esc(w)}</p>`).join('')}
             ${p.mistakes.length ? `<p class="lab">Recognised wrong values (feedback is worded as a possibility)</p><table><tr><th>Mistake</th><th>Value</th><th>Feedback</th></tr>${p.mistakes.map(m => `<tr><td>${esc(m.id)}</td><td>${esc(p.precision.dp != null ? QX.round(m.value, p.precision.dp).toFixed(p.precision.dp) : QX.num(m.value))}</td><td>${esc(m.say)}</td></tr>`).join('')}</table>` : ''}

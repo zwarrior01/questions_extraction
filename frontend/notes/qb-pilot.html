@@ -14,13 +14,13 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
     <link rel="stylesheet" href="notes.css?v=20">
     <link rel="stylesheet" href="solve-guided.css?v=4">
-    <link rel="stylesheet" href="qb-solve.css?v=1">
+    <link rel="stylesheet" href="qb-solve.css?v=2">
     <script defer src="math-core.js?v=1"></script>
     <script defer src="math-quantity.js?v=12"></script>
     <script defer src="math-formulas.js?v=7"></script>
     <script defer src="solve-guided.js?v=6"></script>
-    <script defer src="qb-core.js?v=1"></script>
-    <script defer src="qb-solve.js?v=1"></script>
+    <script defer src="qb-core.js?v=2"></script>
+    <script defer src="qb-solve.js?v=2"></script>
 </head>
 <body>
 <main class="qbp">
@@ -101,11 +101,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function renderRecords() {
         const recs = QXQBRecords.all().sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
-        $('qbp-recs').innerHTML = recs.length ? `<table><tr><th>Kind</th><th>Instance</th><th>Template</th><th>Status</th><th>Outcome</th><th>First attempt (no help)</th><th>Hints</th><th>Worked</th><th>Unrecognised</th><th>Model calls</th></tr>${recs.map(r => {
+        $('qbp-recs').innerHTML = recs.length ? `<table><tr><th>Kind</th><th>Instance</th><th>Template</th><th>Status</th><th>Outcome</th><th>First attempt (no help)</th><th>Close (not exact)</th><th>Hints</th><th>Worked</th><th>Unrecognised</th><th>Model calls</th></tr>${recs.map(r => {
             const ps = Object.values(r.parts);
             return `<tr><td>${esc(r.kind)}</td><td><code>${esc(r.instance_id.split(':').slice(1).join(':'))}</code></td><td>${esc(r.template_id)}@${r.template_version}</td><td>${esc(r.status)}</td><td>${esc(r.outcome || '')}</td>
                 <td>${r.kind === 'check' ? (r.first_attempt_correct === null ? (r.help_requested ? 'none (help first)' : '–') : r.first_attempt_correct ? 'correct' : 'not correct') : 'n/a'}</td>
-                <td>${ps.reduce((n, p) => n + (p.hints || 0), 0)}</td><td>${ps.filter(p => p.worked).length}</td><td>${ps.reduce((n, p) => n + (p.unrecognised || []).length, 0)}</td><td>${r.llm_calls}</td></tr>`;
+                <td>${ps.filter(p => p.close).length}</td><td>${ps.reduce((n, p) => n + (p.hints || 0), 0)}</td><td>${ps.filter(p => p.worked).length}</td><td>${ps.reduce((n, p) => n + (p.unrecognised || []).length, 0)}</td><td>${r.llm_calls}</td></tr>`;
         }).join('')}</table>` : '<p class="gd-sub">No attempts yet.</p>';
     }
 

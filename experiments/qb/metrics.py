@@ -9,7 +9,8 @@ experiments/qb/authoring_log.json. Unlike quantities are reported apart and neve
   runtime          model calls and tokens per attempt (from the records; 0 in this pilot, which calls no model)
   review           human review minutes and decisions (review_log.json)
   content checks   automatic and independent-reference results (from the pools)
-  learning         guided outcomes, hint dependence, fresh-question first-attempt success (separately from assisted
+  learning         guided outcomes, hint dependence, close-not-exact answers (practice tolerance, own line), fresh-question
+                   first-attempt success (separately from assisted
                    completion), and fresh-question success after each kind of guided attempt
   mistake coverage wrong entries that matched a recognised mistake vs entries nothing recognised (where a model might
                    help later)
@@ -71,7 +72,11 @@ def report(records):
     out["guided"] = {"completed": len(guided), "outcomes": dict(Counter(r["outcome"] for r in guided)),
                      "hints_per_part_mean": round(statistics.mean(p.get("hints", 0) for p in parts), 2) if parts else None,
                      "parts_with_worked_step": rate(sum(1 for p in parts if p.get("worked")), len(parts)),
-                     "parts_right_first_try": rate(sum(1 for p in parts if p.get("first_try") is True), len(parts))}
+                     "parts_right_first_try": rate(sum(1 for p in parts if p.get("first_try") is True), len(parts)),
+                     # practice tolerance: close answers are counted on their own, beside help use, never as correct
+                     "parts_close_not_exact": rate(sum(1 for p in parts if p.get("close")), len(parts)),
+                     "close_reasons": dict(Counter(p.get("close_reason") for p in parts if p.get("close"))),
+                     "exact_independent_success": rate(sum(1 for r in guided if r.get("exact_independent_success")), len(guided))}
     out["fresh_checks"] = {
         "started": len(check), "completed": sum(1 for r in check if r["status"] == "completed"),
         "first_attempt_success": rate(sum(1 for r in attempted if r["first_attempt_correct"]), len(attempted)),

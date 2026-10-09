@@ -106,7 +106,11 @@ create table if not exists public.qb_attempts (
     help_requested        boolean     not null default false,
     steps_opened          boolean     not null default false,
     from_attempt          uuid        references public.qb_attempts(id) on delete set null,   -- the guided attempt a check followed
-    parts                 jsonb       not null default '{}',   -- per part: misses, hints, worked, chosen, slips, unrecognised inputs
+    close_parts           integer     not null default 0 check (close_parts >= 0),   -- guided: answers "close enough to continue" (practice tolerance)
+    exact_independent_success boolean,  -- guided: completed with no hints, no worked steps and no close answers
+    judge                 text        not null default 'qb-judge/2',
+    parts                 jsonb       not null default '{}',   -- per part: misses, hints, worked, results [{outcome correct|close|retry, reason, pct}],
+                                                               -- close, close_reason, chosen, slips, unrecognised inputs
     llm_calls             integer     not null default 0 check (llm_calls >= 0),
     llm_tokens            integer     not null default 0 check (llm_tokens >= 0),
     engine                text        not null,
@@ -114,8 +118,10 @@ create table if not exists public.qb_attempts (
     finished_at           timestamptz,
     foreign key (template_id, template_version) references public.qb_templates (id, version),
     constraint qb_attempts_kind_outcome check (
-        (kind = 'guided' and first_attempt_correct is null and (outcome is null or outcome in ('independent', 'hinted', 'worked')))
+        (kind = 'guided' and first_attempt_correct is null and (outcome is null or outcome in ('independent', 'hinted', 'worked'))
+            and (exact_independent_success is not true or (outcome = 'independent' and close_parts = 0)))
      or (kind = 'check' and (outcome is null or outcome in ('first_attempt_success', 'success_after_retry', 'success_with_help')))),
+    constraint qb_attempts_check_no_close check (kind = 'guided' or close_parts = 0),   -- fresh questions have no practice tolerance
     constraint qb_attempts_first_success check (outcome is distinct from 'first_attempt_success' or first_attempt_correct is true),
     constraint qb_attempts_finished check ((status = 'completed') = (finished_at is not null))
 );

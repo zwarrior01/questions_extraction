@@ -55,6 +55,24 @@ LD_LIBRARY_PATH=$HOME/.local/opt/chrome-deps/root/usr/lib/x86_64-linux-gnu \
 python3 experiments/qb/metrics.py <exported records.json>
 ```
 
+**Answer checking, v2 (practice tolerance, guided practice only).** `phys11.mip.proj_level` is now served at **v2**
+(v1 template and pool stay on disk as committed; v1 attempts in a browser no longer open). The only change: a
+**5% practice tolerance on the time-of-flight and range steps in guided practice** (a pilot choice, not an
+educational standard). None for unit conversions, component steps, relationship choices, MCQs or fresh questions.
+`judgeNumber(part, input, {mode, carried})` returns `correct | close | retry` (or `invalid` for a step with no policy,
+instead of crashing), checking in this order: units (wrong kind → retry); the declared rule (exact, or stated
+decimal places by half-up rounding: 100.005 is **not** correct for 100.00, but can be close); a named mistake (also
+when nearer to it than to the answer and within the tolerance of it) → retry, worded as a possible explanation; sign
+→ retry; the right relation on the student's own earlier close value → close ("carried"); fewer decimal places than
+asked → close only within the tolerance; within the tolerance → close; else retry. Percentage =
+|student − expected| / |expected| × 100; near zero a step must declare an absolute tolerance. The page says "Close
+enough to continue. The expected answer is 0.86 s; yours differs by 3.2%. … We'll use T = 0.86 s from here", shows
+corrected values in "Values so far", and never reveals a hint by itself. Records keep `results`, `close`,
+`close_reason`, `close_pct` per part beside hints/worked; attempts add `close_parts` and
+`exact_independent_success` (no help and no close answers). Parsing: `1,000`, `1,00,000`, `12,345.6` read as grouped,
+`2,45` as a decimal comma, a leading `+` accepted. Real case kept out: with sin θ = 0.28, using u instead of u cos θ
+for the range is 4.17% off and is still "needs another attempt" (2 instances).
+
 Pilot limitations: one chapter, two templates, 30 instances; nobody has reviewed them yet (`review_log.json` is
 empty). No height or inverse (find u) variants yet. The judge recognises listed mistakes only; anything else is
 "not recognised" and logged (no model fallback). Answers are in the instance files the browser loads (fine for

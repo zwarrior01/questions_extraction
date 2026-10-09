@@ -38,7 +38,8 @@
         return { schema: 'qx-qb-record/v1', record_id: newId(), kind: mode, instance_id: inst.id, template_id: inst.template_id,
             template_version: inst.template_version, variant: inst.variant, context: inst.context, seed: inst.seed, engine: inst.engine,
             from_record: fromRecord || null, started_at: now(), finished_at: null, status: 'in_progress', outcome: null,
-            first_attempt_correct: null, help_requested: false, steps_opened: false, parts: {}, llm_calls: 0, llm_tokens: 0 };
+            first_attempt_correct: null, help_requested: false, steps_opened: false, close_parts: 0, exact_independent_success: null,
+            judge: 'qb-judge/2', parts: {}, llm_calls: 0, llm_tokens: 0 };
     }
 
     /* ---------- the parts this mode shows ---------- */
@@ -48,8 +49,11 @@
     function mount(el, inst, opts = {}) {
         const mode = opts.mode === 'check' ? 'check' : 'guided';
         let rec = opts.record && opts.record.instance_id === inst.id && opts.record.kind === mode ? opts.record : newRecord(inst, mode, opts.fromRecord);
-        let st = Records.state(rec.record_id) || { i: 0, part: 0, view: mode === 'check' ? 'check' : 'task', fb: {}, typed: {}, hintsShown: {}, workedShown: {}, picked: {}, done: {} };
-        const P = pid => (rec.parts[pid] = rec.parts[pid] || { misses: 0, hints: 0, worked: false, first_try: null, chosen: [], slips: [], unrecognised: [], done: false });
+        let st = Records.state(rec.record_id) || { i: 0, part: 0, view: mode === 'check' ? 'check' : 'task', fb: {}, typed: {}, hintsShown: {}, workedShown: {}, picked: {}, done: {}, own: {} };
+        st.own = st.own || {};   // the student's own values for steps that ended "close" (target → value), for follow-through
+        // per part: help used (hints, worked), every result in order, and how it ended; "close" sits beside the help
+        // counts, never in place of them, and never counts as right first time
+        const P = pid => (rec.parts[pid] = rec.parts[pid] || { misses: 0, hints: 0, worked: false, first_try: null, first_result: null, results: [], close: false, close_reason: null, close_pct: null, chosen: [], slips: [], unrecognised: [], done: false });
         const save = () => { Records.put(rec); Records.keepState(rec.record_id, st); if (opts.onRecord) opts.onRecord(rec); };
         const fig = inst.figure ? QX.renderFigure(inst.figure, figLabel(inst)) : '';
 
@@ -109,7 +113,9 @@
             const visible = s.parts.filter((p, k) => k <= st.part || st.done[p.id]);
             const allDone = s.parts.every(p => st.done[p.id]);
             const cur = s.parts[Math.min(st.part, s.parts.length - 1)];
-            box.innerHTML = `<p class="gd-stepno">Step ${st.i + 1} of ${inst.steps.length}${st.stepsMode ? ' · steps opened from the fresh question' : ''}</p>
+            const found = inst.steps.slice(0, st.i + 1).flatMap(x => x.parts).filter(p => p.kind === 'number' && st.done[p.id]);
+            const strip = found.length ? `<p class="qb-strip"><span class="gd-tag">Values so far</span> ${found.map(p => `$${qtyName(p)} = ${show(p, p.value)}$ ${esc(unitTxt(p.unit))}${(rec.parts[p.id] || {}).close ? ` <span class="gd-sub">(corrected; you entered ${esc(String(Number((st.own[p.target] != null ? st.own[p.target] : 0).toPrecision(10))))})</span>` : ''}`).join(' · ')}</p>` : '';
+            box.innerHTML = `${strip}<p class="gd-stepno">Step ${st.i + 1} of ${inst.steps.length}${st.stepsMode ? ' · steps opened from the fresh question' : ''}</p>
                 <h3 class="gd-task-title" id="qb-task-title" tabindex="-1">${esc(s.title || s.label)}</h3>
                 ${s.intro ? `<p class="gd-intro">${esc(s.intro)}</p>` : ''}
                 ${visible.map(p => `<div class="qb-part" data-part="${esc(p.id)}">${p.kind === 'choice'
@@ -161,9 +167,10 @@
         function guidedSummary() {
             return inst.steps.map(s => {
                 const ps = s.parts.map(p => rec.parts[p.id] || {});
-                const how = ps.some(x => x.worked) ? 'worked step shown' : ps.some(x => x.hints) ? `${ps.reduce((n, x) => n + (x.hints || 0), 0)} hint(s)` : ps.some(x => x.misses) ? 'on your own, after a retry' : 'on your own, first try';
-                return `<li class="${ps.some(x => x.worked) ? 'helped' : ps.some(x => x.hints) ? 'hinted' : 'solo'}"><span>${esc(s.label)}</span><span>${esc(how)}</span></li>`;
-            }).join('') + `<li><span>Outcome</span><span>${esc({ independent: 'completed without help', hinted: 'completed with hints', worked: 'completed with worked steps' }[rec.outcome] || '')}</span></li>`;
+                const help = ps.some(x => x.worked) ? 'worked step shown' : ps.some(x => x.hints) ? `${ps.reduce((n, x) => n + (x.hints || 0), 0)} hint(s)` : ps.some(x => x.misses) ? 'on your own, after a retry' : ps.some(x => x.close) ? 'on your own' : 'on your own, first try';
+                const close = ps.filter(x => x.close).map(x => `close (${pctText(x.close_pct)} off), not exact`);
+                return `<li class="${ps.some(x => x.worked) ? 'helped' : ps.some(x => x.hints || x.close) ? 'hinted' : 'solo'}"><span>${esc(s.label)}</span><span>${esc([help, ...close].join('; '))}</span></li>`;
+            }).join('') + `<li><span>Outcome</span><span>${esc({ independent: 'completed without help', hinted: 'completed with hints', worked: 'completed with worked steps' }[rec.outcome] || '')}${rec.close_parts ? esc(`; ${rec.close_parts} answer${rec.close_parts > 1 ? 's' : ''} close rather than exact`) : ''}</span></li>`;
         }
         function checkSummary() {
             return `<li class="${rec.first_attempt_correct ? 'solo' : 'hinted'}"><span>First attempt (no help)</span><span>${rec.first_attempt_correct ? 'correct' : rec.first_attempt_correct === false ? 'not correct' : 'not made: help was asked for first'}</span></li>
@@ -180,30 +187,58 @@
             }
             return null;
         };
+        // what the page shows for a value: to the step's decimal places, or exactly
+        const show = (p, v) => (p.precision.dp != null ? QX.round(v, p.precision.dp).toFixed(p.precision.dp) : String(QX.round(v, 6)));
+        const pctText = pct => (pct < 0.1 ? 'less than 0.1%' : `${String(Number(pct.toFixed(1)))}%`);
+        const qtyName = p => esc(p.answer_tex.replace(/\s*=\s*$/, ''));
         function judgeNumberPart(p, pid, input) {
-            const j = QX.judgeNumber(p, input), r = P(pid), u = esc(unitTxt(p.unit));
+            // guided practice may have a practice tolerance; a fresh question (and steps opened from it) never does
+            const judgeMode = mode === 'check' ? 'check' : 'guided';
+            const cv = mode === 'guided' && Object.keys(st.own).length ? QX.carriedValue(inst, p, st.own) : null;
+            const j = QX.judgeNumber(p, input, { mode: judgeMode, carried: cv == null ? [] : [{ value: cv, own: { ...st.own } }] });
+            const r = P(pid), u = esc(unitTxt(p.unit));
             st.typed[pid] = input;
             const say = (ok, html) => { st.fb[pid] = { ok, html }; return ok; };
+            if (j.outcome === 'invalid') return say(false, 'This step cannot be checked (a template error has been noted). Use "Show this step" to go on.');
             if (j.kind === 'empty') return say(false, 'Enter a number first.');
-            if (j.kind === 'unreadable') return say(false, `That could not be read as a number. Enter just the number, for example <b>12.5</b>; the unit (${u}) is already shown.`);
-            if (j.kind === 'unit') return say(false, `That unit is ${esc(j.unit)}; this answer is in ${u}.`);
-            if (r.first_try === null) r.first_try = j.kind === 'right' || j.kind === 'accepted';
-            if (j.kind === 'right' || j.kind === 'accepted') {
+            if (j.kind === 'unreadable') return say(false, `That could not be read as a number. Enter just the number, for example <b>12.5</b> or <b>1,000</b>; the unit (${u}) is already shown.`);
+            r.results.push({ outcome: j.outcome, reason: j.reason, pct: j.pct != null && isFinite(j.pct) ? Number(j.pct.toFixed(3)) : null });
+            if (r.results.length > 30) r.results.shift();
+            if (r.first_result === null) { r.first_result = j.outcome; r.first_try = j.outcome === 'correct'; }
+            const exp = `${show(p, p.value)} ${u}`, shown = esc(String(Number(j.x != null ? j.x.toPrecision(10) : 0)));
+            if (j.outcome === 'correct') {
                 r.done = true; st.done[pid] = true;
-                return say(true, j.kind === 'right' ? 'Correct.' : `Accepted. ${esc(j.alt.say)}`);
+                return say(true, j.kind === 'accepted' ? `Correct. ${esc(j.alt.say)}` : j.rounded ? `Correct: it rounds to ${exp}.` : 'Correct.');
             }
+            if (j.outcome === 'close') {
+                // close enough to continue: the step is done, the corrected value is shown and used from here
+                r.done = true; st.done[pid] = true; r.close = true; r.close_reason = j.reason; r.close_pct = Number(j.pct.toFixed(3));
+                st.own[p.target] = j.x;
+                const tail = ` We'll use $${qtyName(p)} = ${show(p, p.value)}$ ${u} from here.`;
+                if (j.reason === 'carried') {
+                    const mine = Object.entries(j.carried.own).map(([k, v]) => `${esc(k)} = ${esc(String(Number(v.toPrecision(10))))}`).join(', ');
+                    return say(true, `<b>Close enough to continue.</b> Your answer matches the right relation applied to your earlier value (${mine}). With the corrected value the expected answer is ${exp}; yours differs by ${pctText(j.pct)}.${tail}`);
+                }
+                if (j.reason === 'precision') return say(true, `<b>Close enough to continue.</b> The expected answer is ${exp}, to ${p.precision.dp} decimal places; you gave ${shown}, which has fewer decimal places than asked (it differs by ${pctText(j.pct)}).${tail}`);
+                return say(true, `<b>Close enough to continue.</b> The expected answer is ${exp}; yours differs by ${pctText(j.pct)}. We can't see your working, so check whether the difference comes from rounding or from a step.${tail}`);
+            }
+            // needs another attempt: hints stay available, none is shown automatically
             r.misses++;
-            const shown = esc(String(Number(j.x.toPrecision(10))));
-            if (j.kind === 'precision') return say(false, `<b>Not precise enough: ${shown} ${u}.</b> ${p.precision.dp != null ? `Give it to ${p.precision.dp} decimal places, as the question asks.` : 'This value comes out exactly; enter it without rounding.'}`);
-            if (j.kind === 'match') {
+            const lead = `<b>Not yet: ${shown} ${u}.</b> `;
+            if (j.reason === 'unit') return say(false, `That unit is ${esc(j.unit)}; this answer is in ${u}.`);
+            if (j.reason === 'precision') return say(false, `<b>Not precise enough: ${shown} ${u}.</b> ${p.precision.dp != null ? `Give it to ${p.precision.dp} decimal places, as the question asks.` : 'This value comes out exactly; enter it without rounding.'}`);
+            if (j.reason === 'mistake') {
                 r.slips.push(j.mistake.id);
                 const c = confirmedBy(j.mistake.id);
-                if (c) return say(false, `<b>Not yet: ${shown} ${u}.</b> Earlier you chose ${esc(c.tex || c.text)}, and this is the value that relation gives. ${esc(j.mistake.say)}`);
-                return say(false, `<b>Not yet: ${shown} ${u}.</b> This value matches a possible mistake: ${esc(j.mistake.say)} <span class="gd-sub">That may not be what you did; if not, a hint may help.</span>`);
+                if (c) return say(false, `${lead}Earlier you chose ${esc(c.tex || c.text)}, and this is the value that relation gives. ${esc(j.mistake.say)}`);
+                if (j.nearer) return say(false, `${lead}This is nearer to the value of a possible mistake than to the expected answer: ${esc(j.mistake.say)} <span class="gd-sub">That may not be what you did; if not, a hint may help.</span>`);
+                return say(false, `${lead}This value matches a possible mistake: ${esc(j.mistake.say)} <span class="gd-sub">That may not be what you did; if not, a hint may help.</span>`);
             }
+            if (j.reason === 'sign') return say(false, `${lead}The size is right, but the sign is not: this answer is a size, which is never negative.`);
             r.unrecognised.push(String(input).slice(0, 40));
-            if (j.kind === 'sign') return say(false, `<b>Not yet: ${shown} ${u}.</b> The size is right, but the question asks for a size, which is never negative.`);
-            return say(false, `<b>Not yet: ${shown} ${u}.</b> This doesn't match a mistake we can recognise, so we can't tell where it went wrong. Check your working${mode === 'guided' || rec.help_requested ? ', or ask for a hint' : ''}.`);
+            const tol = p.tolerance && (p.tolerance.modes || []).includes(judgeMode) ? p.tolerance : null;
+            if (tol) return say(false, `${lead}That is ${pctText(j.pct)} from the expected answer, outside the ${tol.percent}% practice range. Check your working, or ask for a hint.`);
+            return say(false, `${lead}This doesn't match a mistake we can recognise, so we can't tell where it went wrong. Check your working${mode === 'guided' || rec.help_requested ? ', or ask for a hint' : ''}.`);
         }
         function judgeChoicePart(p, pid, optId) {
             const j = QX.judgeChoice(p, optId), r = P(pid);
@@ -220,7 +255,9 @@
         /* ---------- outcomes ---------- */
         function finishGuided() {
             const ps = Object.values(rec.parts);
-            rec.outcome = ps.some(x => x.worked) ? 'worked' : ps.some(x => x.hints) ? 'hinted' : 'independent';
+            rec.outcome = ps.some(x => x.worked) ? 'worked' : ps.some(x => x.hints) ? 'hinted' : 'independent';   // help used
+            rec.close_parts = ps.filter(x => x.close).length;                                                       // beside it
+            rec.exact_independent_success = rec.outcome === 'independent' && rec.close_parts === 0;
             rec.status = 'completed'; rec.finished_at = now();
         }
         function finishCheck() {
@@ -278,7 +315,7 @@
                 case 'fresh': return opts.onFresh && opts.onFresh(inst, rec);
                 case 'again': {
                     rec = newRecord(inst, mode, rec.from_record);
-                    st = { i: 0, part: 0, view: mode === 'check' ? 'check' : 'task', fb: {}, typed: {}, hintsShown: {}, workedShown: {}, picked: {}, done: {} };
+                    st = { i: 0, part: 0, view: mode === 'check' ? 'check' : 'task', fb: {}, typed: {}, hintsShown: {}, workedShown: {}, picked: {}, done: {}, own: {} };
                     return draw('title');
                 }
             }
