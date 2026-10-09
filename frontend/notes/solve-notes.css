@@ -1,0 +1,35 @@
+/* "Solve with me" in the notes (solve-notes.js): the practice card in the note and the one solving panel. */
+
+/* the card: like a worked example, but labelled as additional practice from the question bank */
+.gp-card { font-family: var(--f-clean); border: 1.5px dashed var(--bar-border); border-radius: 12px; padding: 12px 16px 14px; background: var(--paper); }
+.gp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; line-height: 1.4; }
+.gp-head .box-label { color: var(--fig-v); }
+.gp-origin { font-size: 13px; line-height: 1.4; color: var(--pencil); }
+.gp-card .prob { margin: 8px 0 10px; font-size: 16px; line-height: 1.6; }
+.gp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gp-actions .btn { min-height: 44px; }
+.gp-where { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+.gp-where:empty { display: none; }
+.gp-worked { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--sticky-gray); font-size: 15px; line-height: 1.6; }
+.gp-worked ol { margin: 0 0 6px; padding-left: 1.3em; }
+.gp-worked p { margin: 0; }
+
+/* the panel: one <dialog>, beside the notes (.at-side, non-modal) or full screen (.at-full, modal) */
+.gs-panel { padding: 0; border: 0; color: var(--ink); background: var(--desk); font-family: var(--f-clean); }
+.gs-panel[open] { display: flex; flex-direction: column; }
+.gs-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--bar-border); background: var(--bar-bg); }
+.gs-head-t { flex: 1; min-width: 0; }
+.gs-eyebrow { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--pencil); }
+.gs-title { margin: 0; font-size: 16px; line-height: 1.3; }
+.gs-close { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--bar-border); background: var(--paper); color: var(--ink); cursor: pointer; font: 600 14px var(--f-clean); }
+.gs-close:hover { background: var(--rule); }
+.gs-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+
+:root { --gs-w: min(480px, 44vw); }
+.gs-panel.at-side { position: fixed; inset: var(--gs-top, 0px) 0 0 auto; margin: 0; width: var(--gs-w); max-width: none; height: auto; max-height: none; z-index: 30; border-left: 1.5px solid var(--bar-border); box-shadow: -18px 0 40px -28px rgba(30, 25, 10, .45); }
+body.gs-side .nb-layout, body.gs-side .nb-foot { padding-right: calc(var(--gs-w) + 24px); }
+.gs-panel.at-full { position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+.gs-panel.at-full::backdrop { background: var(--desk); }
+body.gs-modal { overflow: hidden; }
+/* while solving, the notes' figure dock and hover preview stay away (no second floating panel) */
+body.gs-open .fig-dock, body.gs-open .fig-peek { display: none !important; }

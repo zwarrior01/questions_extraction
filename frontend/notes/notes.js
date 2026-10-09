@@ -1610,8 +1610,8 @@
             if (fc && state.deck) state.deck.act(fc.dataset.fc);
         });
         $('#ctl-reset').addEventListener('click', () => {
-            if (!confirm('Clear your practice answers, drafts, ticks and "got it" marks for these notes? (Only in this browser.)')) return;
-            store.clearWhere(k => /^(check|explain|explainShown|ticks|conf|fc)\./.test(k));
+            if (!confirm('Clear your practice answers, drafts, ticks, "got it" marks and guided-solving progress for these notes? (Only in this browser.)')) return;
+            store.clearWhere(k => /^(check|explain|explainShown|ticks|conf|fc|guided)\./.test(k));
             render();
         });
     }

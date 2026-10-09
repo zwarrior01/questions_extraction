@@ -1,0 +1,1320 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "70e43fcc-4.9",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 4 (Laws of Motion), Section 4.9",
+ "chapter": {
+  "id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
+  "number": 4,
+  "name": "Laws of Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "8790b71b-7c3d-4bc9-b83c-7ce15269a6b7",
+  "number": "4.9",
+  "name": "Common forces in mechanics"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "contact-forces": {
+   "label": "Common forces",
+   "block": "cf-t1",
+   "tip": "Gravity at a distance; the rest are contact forces."
+  },
+  "spring": {
+   "label": "Spring force",
+   "block": "cf-d1",
+   "tip": "F = −kx, restoring."
+  },
+  "microscopic": {
+   "label": "Origin of contact forces",
+   "block": "or-p1",
+   "tip": "Electrical forces between atoms."
+  },
+  "static-friction": {
+   "label": "Static friction",
+   "block": "sf-d1",
+   "tip": "Self-adjusting, opposes impending motion, up to μs N."
+  },
+  "friction-graph": {
+   "label": "When f_s = μs N",
+   "block": "sf-tr1",
+   "tip": "Only at the point of slipping."
+  },
+  "friction-laws": {
+   "label": "Laws of friction",
+   "block": "lw-t1",
+   "tip": "fs ≤ μs N; fk = μk N; μk < μs; area-independent."
+  },
+  "relative-motion": {
+   "label": "Relative motion",
+   "block": "lw-d1",
+   "tip": "Friction opposes relative motion, not motion."
+  },
+  "friction-accelerates": {
+   "label": "Friction can accelerate",
+   "block": "tb-p1",
+   "tip": "Box in a train, walking, cars."
+  },
+  "incline": {
+   "label": "Inclined plane",
+   "block": "ic-fx",
+   "tip": "Slips when tan θ = μs."
+  },
+  "connected": {
+   "label": "Connected bodies",
+   "block": "kf-ex1",
+   "tip": "One equation per body; shared a and T."
+  },
+  "rolling": {
+   "label": "Rolling friction",
+   "block": "rf-d1",
+   "tip": "Much smaller than sliding friction."
+  },
+  "friction-uses": {
+   "label": "Uses of friction",
+   "block": "us-t1",
+   "tip": "Unwanted in machines; needed to walk, brake, drive."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "common-forces",
+   "id": "f12a706b-38ee-4f40-af5c-4b2edbc49287",
+   "name": "Common forces in mechanics",
+   "blocks": [
+    {
+     "id": "cf-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Mechanics problems keep meeting the same few {{phy11-04-fig-4-9-a.force|forces}}. Apart from gravity, every one of them is a **contact {{phy11-04-fig-4-9-b.force|force}}**.",
+     "concepts": [
+      "contact-forces"
+     ],
+     "see": [
+      {
+       "type": "sort",
+       "label": "Try sorting: contact or non-contact",
+       "data": {
+        "prompt": "Sort these common forces by whether they need contact between objects.",
+        "bins": [
+         {
+          "id": "contact",
+          "label": "Contact force"
+         },
+         {
+          "id": "noncontact",
+          "label": "Acts at a distance"
+         }
+        ],
+        "items": [
+         {
+          "text": "Gravity",
+          "bin": "noncontact",
+          "why": "Gravity can act at a distance without an intervening medium."
+         },
+         {
+          "text": "Normal reaction",
+          "bin": "contact",
+          "why": "It is the component of contact force normal to the surfaces in contact."
+         },
+         {
+          "text": "Friction",
+          "bin": "contact",
+          "why": "It is the component of contact force parallel to surfaces in contact."
+         },
+         {
+          "text": "Buoyant force",
+          "bin": "contact",
+          "why": "It acts on a solid immersed in a fluid."
+         },
+         {
+          "text": "Viscous force",
+          "bin": "contact",
+          "why": "It arises when a body is in contact with a fluid."
+         },
+         {
+          "text": "Tension in a string",
+          "bin": "contact",
+          "why": "It is the restoring force in a string."
+         },
+         {
+          "text": "Spring force",
+          "bin": "contact",
+          "why": "It is generated when a spring is compressed or extended."
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "cf-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Force",
+      "Acts…",
+      "Key facts"
+     ],
+     "rows": [
+      [
+       "**Gravity** (weight $mg$)",
+       "at a distance",
+       "pervasive: every {{phy11-04-fig-4-9-a.object|object}} on Earth has it; also governs planets; needs no medium"
+      ],
+      [
+       "**Normal reaction** $N$",
+       "by contact",
+       "the component of the contact force **perpendicular** to the surfaces in contact"
+      ],
+      [
+       "**Friction** $f$",
+       "by contact",
+       "the component of the contact force **parallel** to the surfaces; opposes relative motion"
+      ],
+      [
+       "{{phy11-04-fig-4-9-a.force|**Tension** $T$}}",
+       "along a string or rope",
+       "a pull along the string; the same throughout a massless string"
+      ],
+      [
+       "{{phy11-04-fig-4-9-b.force|**Spring force**}}",
+       "by a stretched or compressed spring",
+       "$F = -kx$: proportional to the stretch, opposite to the displacement"
+      ],
+      [
+       "{{phy11-04-fig-4-9-c.force|**Viscous drag**}}, air resistance",
+       "by a fluid on a moving body",
+       "opposes motion through the fluid"
+      ],
+      [
+       "{{phy11-04-fig-4-9-d.force|**Buoyancy** (upthrust)}}",
+       "by a fluid on an immersed body",
+       "upward, equal to the weight of fluid displaced"
+      ]
+     ],
+     "title": "The common forces of mechanics",
+     "quick": "Gravity acts at a distance; normal reaction, friction, tension, spring force, drag and buoyancy are contact forces.",
+     "concepts": [
+      "contact-forces"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-9",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-9",
+     "tool": "panels",
+     "params": {
+      "columns": 4,
+      "panels": [
+       {
+        "tool": "contact_forces",
+        "params": {
+         "kind": "crane"
+        },
+        "caption": "tension"
+       },
+       {
+        "tool": "contact_forces",
+        "params": {
+         "kind": "spring"
+        },
+        "caption": "spring force"
+       },
+       {
+        "tool": "contact_forces",
+        "params": {
+         "kind": "stir"
+        },
+        "caption": "viscous drag"
+       },
+       {
+        "tool": "contact_forces",
+        "params": {
+         "kind": "immersed"
+        },
+        "caption": "upthrust"
+       }
+      ]
+     },
+     "caption": "Contact forces, each shown with the weight: {{phy11-04-fig-4-9-a.force|tension in a crane's rope}}, {{phy11-04-fig-4-9-b.force|the spring force}}, {{phy11-04-fig-4-9-c.force|viscous drag on a stirred rod}} and {{phy11-04-fig-4-9-d.force|the upthrust on an immersed body}}.",
+     "concepts": [
+      "contact-forces"
+     ]
+    },
+    {
+     "id": "cf-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Spring force (Hooke's law)",
+     "text": "When a spring is stretched or compressed by $x$ (small), it pulls or pushes back with $F = -kx$. $k$ is the **{{phy11-04-fig-4-9-a.force|force}} constant** (spring constant); the minus sign means the {{phy11-04-fig-4-9-b.force|force}} is opposite to the displacement from the unstretched length, so it is a **restoring** {{phy11-04-fig-4-9-c.force|force}}.",
+     "latex": "F = -kx",
+     "quick": "$F = -kx$: restoring, proportional to the stretch $x$.",
+     "concepts": [
+      "spring"
+     ],
+     "see": [
+      {
+       "type": "step_through",
+       "label": "See why the spring force has a minus sign",
+       "data": {
+        "title": "Spring force opposes displacement",
+        "steps": [
+         {
+          "show": "Unstretched spring: $x=0$, so $F=0$",
+          "say": "There is no restoring force at its natural length."
+         },
+         {
+          "show": "Stretch it right: $x>0$",
+          "say": "The spring pulls back left, opposite to the displacement."
+         },
+         {
+          "show": "Compress it left: $x<0$",
+          "say": "The spring pushes back right, again opposite to the displacement."
+         }
+        ],
+        "result": "$F=-kx$: the minus sign means the force is opposite to $x$."
+       }
+      }
+     ]
+    },
+    {
+     "id": "cf-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Tension",
+     "text": "The restoring {{phy11-04-fig-4-9-a.force|force}} in a string, which is like a very stiff spring (huge $k$). For a string of **negligible mass** the tension $T$ is the same all along it.",
+     "quick": "Tension: pull along a string; same throughout a massless string.",
+     "concepts": [
+      "spring"
+     ]
+    },
+    {
+     "id": "cf-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Contact {{phy11-04-fig-4-9-a.force|forces}} are **pairs** obeying the third law: the floor pushes the box up, and the box pushes the floor down equally. Decide carefully which of the pair acts on {{phy11-04-fig-4-9-a.object|the body}} you are studying.",
+     "quick": "Contact forces come in third-law pairs.",
+     "concepts": [
+      "contact-forces"
+     ]
+    },
+    {
+     "id": "cf-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cf-chk-q1",
+       "q": "Which of these is not a contact force?",
+       "options": [
+        "the gravitational force",
+        "tension",
+        "friction",
+        "buoyancy"
+       ],
+       "answer": 0,
+       "why": "Gravity acts at a distance."
+      },
+      {
+       "id": "cf-chk-q2",
+       "q": "A spring of force constant 200 N/m is stretched by 5 cm. The restoring force is:",
+       "options": [
+        "4 N",
+        "1000 N",
+        "40 N",
+        "10 N"
+       ],
+       "answer": 3,
+       "why": "$|F| = kx = 200 \\times 0.05 = 10$ N, opposite to the stretch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "microscopic-origin",
+   "id": "ce2f424e-3689-4423-b6c7-833df121bc5b",
+   "name": "Microscopic origin of contact forces",
+   "blocks": [
+    {
+     "id": "or-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Of the four fundamental forces, only **gravitational** and **electrical** forces matter in mechanics (the strong and weak forces act inside nuclei). Surprisingly, all the contact forces, normal reaction, friction, tension, spring force, drag, come from the **electrical** forces between the charged particles (nuclei and electrons) of the bodies in contact.",
+     "concepts": [
+      "microscopic"
+     ]
+    },
+    {
+     "id": "or-p2",
+     "type": "para",
+     "level": "core",
+     "text": "The microscopic details are too complex to be useful for everyday mechanics, so each contact force is treated as its own type, with properties found by experiment (like the laws of friction below).",
+     "concepts": [
+      "microscopic"
+     ]
+    },
+    {
+     "id": "or-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "or-chk-q1",
+       "q": "Contact forces such as friction and the normal force arise fundamentally from:",
+       "options": [
+        "gravitational forces",
+        "the strong nuclear force",
+        "electrical forces between charged constituents",
+        "the weak nuclear force"
+       ],
+       "answer": 2,
+       "why": "All contact forces trace back to electrical forces between atoms."
+      },
+      {
+       "id": "or-chk-q2",
+       "q": "Which fundamental forces are relevant in mechanics?",
+       "options": [
+        "strong and weak",
+        "gravitational and electrical",
+        "only gravitational",
+        "only weak"
+       ],
+       "answer": 1,
+       "why": "The others act only inside nuclei."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "static-friction",
+   "id": "01881865-c4db-4f5c-9ea2-751693b7f5b0",
+   "name": "Static friction",
+   "blocks": [
+    {
+     "id": "sf-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A {{phy11-04-fig-4-10-a.body|body}} rests on a table: gravity $mg$ is cancelled by the table's normal reaction $N$. Now push it gently: it does not move. If your push $F$ were the only horizontal force, the box would accelerate however small $F$ was. So another force must appear and cancel it.",
+     "concepts": [
+      "static-friction"
+     ]
+    },
+    {
+     "id": "sf-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Static friction",
+     "text": "The force parallel to the {{phy11-04-fig-4-10-a.surface|surface}} that **opposes impending motion** (the motion that would happen if there were no friction). It does not exist on its own: with no push, there is no static friction. As the push grows, {{phy11-04-fig-4-10-a.force-f-s|$f_s$}} grows with it, staying **equal and opposite** to {{phy11-04-fig-4-10-a.force-f|the push $F$}}: it is **self-adjusting**, up to a maximum.",
+     "quick": "Static friction $f_s$ opposes impending motion; self-adjusting, $f_s = F$ until it reaches its limit.",
+     "concepts": [
+      "static-friction"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-10",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-10",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "box",
+         "surface": {
+          "angle": 0
+         },
+         "forces": [
+          {
+           "label": "F",
+           "mag": 1,
+           "dir": "right"
+          },
+          {
+           "label": "f_s",
+           "mag": 1,
+           "dir": "left"
+          }
+         ],
+         "net": true,
+         "build": true
+        }
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "box",
+         "surface": {
+          "angle": 0
+         },
+         "forces": [
+          {
+           "label": "F",
+           "mag": 1,
+           "dir": "right"
+          },
+          {
+           "label": "f_k",
+           "mag": 0.6,
+           "dir": "left"
+          }
+         ],
+         "mass": 1,
+         "move": true,
+         "v0": 0.5
+        }
+       }
+      ]
+     },
+     "caption": "(a) At rest: {{phy11-04-fig-4-10-a.force-f-s|static friction $f_s$}} matches {{phy11-04-fig-4-10-a.force-f|the push $F$}}, {{phy11-04-fig-4-10-a.net|net force zero}}. (b) Once sliding, {{phy11-04-fig-4-10-b.force-f-k|kinetic friction $f_k$}}, usually smaller, opposes the motion.",
+     "concepts": [
+      "static-friction"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-extra-friction-graph",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-extra-friction-graph",
+     "tool": "friction_ramp",
+     "params": {
+      "m": 2,
+      "mu_s": 0.5,
+      "mu_k": 0.3
+     },
+     "caption": "Press Play: {{phy11-04-extra-friction-graph-fb.force-f-s|static friction}} keeps pace with {{phy11-04-extra-friction-graph-fb.force-f|the push}} up to its maximum $\\mu_s N$ ({{phy11-04-extra-friction-graph.graph|the graph}}); then the block slips and the smaller kinetic friction takes over.",
+     "concepts": [
+      "friction-graph"
+     ]
+    },
+    {
+     "id": "sf-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Static friction is **not** always $\\mu_s N$. It is only as large as needed to prevent slipping. Use $f_s = \\mu_s N$ only when you know {{phy11-04-fig-4-10-a.body|the body}} is **just about to slip**.",
+     "quick": "$f_s \\le \\mu_s N$; set $f_s = \\mu_s N$ only at the point of slipping.",
+     "concepts": [
+      "static-friction"
+     ]
+    },
+    {
+     "id": "sf-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sf-chk-q1",
+       "q": "A 10 kg box ($\\mu_s = 0.4$, $g = 10$ m/s$^2$) is pushed horizontally with 25 N. The friction on it is:",
+       "options": [
+        "25 N",
+        "40 N",
+        "0",
+        "30 N"
+       ],
+       "answer": 0,
+       "why": "Maximum static friction is $0.4 \\times 100 = 40$ N; the push is only 25 N, so friction just balances it: 25 N."
+      },
+      {
+       "id": "sf-chk-q2",
+       "q": "When no force is applied to a box at rest on a floor, the static friction on it is:",
+       "options": [
+        "$\\mu_s mg$",
+        "$mg$",
+        "$\\mu_k mg$",
+        "zero"
+       ],
+       "answer": 3,
+       "why": "Static friction appears only to oppose an impending motion."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "friction-laws",
+   "id": "cc6c7d62-2c97-465c-9a84-a601643c9449",
+   "name": "Laws of static and kinetic friction",
+   "blocks": [
+    {
+     "id": "lw-fx1",
+     "type": "formula",
+     "level": "core",
+     "name": "Law of static friction",
+     "latex": "f_s \\le (f_s)_{\\max} = \\mu_s N",
+     "where": [
+      [
+       "\\mu_s",
+       "coefficient of static friction: depends only on the pair of surfaces"
+      ],
+      [
+       "N",
+       "normal force between the surfaces"
+      ]
+     ],
+     "note": "The limiting friction does not depend on the area of contact.",
+     "quick": "$f_s \\le \\mu_s N$ (Eqs. 4.13, 4.14).",
+     "concepts": [
+      "friction-laws"
+     ]
+    },
+    {
+     "id": "lw-fx2",
+     "type": "formula",
+     "level": "core",
+     "name": "Law of kinetic (sliding) friction",
+     "latex": "f_k = \\mu_k N",
+     "where": [
+      [
+       "\\mu_k",
+       "coefficient of kinetic friction"
+      ],
+      [
+       "N",
+       "normal force"
+      ]
+     ],
+     "note": "Kinetic friction is independent of the area of contact and nearly independent of the speed.",
+     "quick": "$f_k = \\mu_k N$, with $\\mu_k < \\mu_s$ (Eq. 4.15).",
+     "concepts": [
+      "friction-laws"
+     ]
+    },
+    {
+     "id": "lw-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "",
+      "Static friction",
+      "Kinetic friction"
+     ],
+     "rows": [
+      [
+       "Opposes",
+       "**impending** relative motion",
+       "**actual** relative motion"
+      ],
+      [
+       "Size",
+       "self-adjusting, from 0 up to $\\mu_s N$",
+       "fixed, $\\mu_k N$"
+      ],
+      [
+       "Coefficient",
+       "$\\mu_s$ (larger)",
+       "$\\mu_k$ (smaller): $\\mu_k < \\mu_s$"
+      ],
+      [
+       "Depends on area of contact?",
+       "no",
+       "no"
+      ],
+      [
+       "Depends on speed?",
+       "—",
+       "nearly independent"
+      ]
+     ],
+     "title": "Static versus kinetic friction",
+     "quick": "Static: 0 to μs N, opposes impending motion; kinetic: μk N, opposes actual motion; μk < μs.",
+     "concepts": [
+      "friction-laws"
+     ]
+    },
+    {
+     "id": "lw-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Once sliding, the acceleration is $(F - f_k)/m$; at constant velocity $F = f_k$; with the push removed the body decelerates at $f_k/m$ and stops. These laws are **empirical** and only approximate, unlike the fundamental laws of gravitation or electricity, but they are very useful in practice.",
+     "concepts": [
+      "friction-laws"
+     ]
+    },
+    {
+     "id": "lw-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Friction (general definition)",
+     "text": "Friction is the component of the contact force **parallel** to the surfaces in contact that opposes **relative** motion (impending or actual) between them. It opposes **relative** motion, not motion itself.",
+     "quick": "Friction opposes relative motion between the surfaces, not motion as such.",
+     "concepts": [
+      "relative-motion"
+     ]
+    },
+    {
+     "id": "lw-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "lw-chk-q1",
+       "q": "For a given pair of surfaces:",
+       "options": [
+        "$\\mu_k > \\mu_s$",
+        "$\\mu_k = \\mu_s$",
+        "$\\mu_k < \\mu_s$",
+        "$\\mu_k$ does not exist"
+       ],
+       "answer": 2,
+       "why": "It is harder to start sliding than to keep sliding."
+      },
+      {
+       "id": "lw-chk-q2",
+       "q": "Doubling the area of contact (same normal force) makes the limiting friction:",
+       "options": [
+        "double",
+        "unchanged",
+        "half",
+        "four times"
+       ],
+       "answer": 1,
+       "why": "Friction is independent of the area of contact."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "friction-accelerates",
+   "id": "cbf1af3f-5066-4839-8107-fbb8c7175ef0",
+   "name": "Static friction providing acceleration",
+   "blocks": [
+    {
+     "id": "tb-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Friction can **cause** motion. A box lies on the floor of an accelerating train and stays still relative to the train, so it is accelerating with the train. The only horizontal force on it is friction. Without friction the floor would slide away under the box. Static friction opposes this **impending relative** motion and so drags the box **forward**, giving it the train's acceleration.",
+     "concepts": [
+      "friction-accelerates"
+     ],
+     "see": [
+      {
+       "type": "step_through",
+       "label": "Why friction accelerates the box",
+       "data": {
+        "title": "Box in an accelerating train",
+        "steps": [
+         {
+          "show": "Train accelerates forward; the box initially tends to remain at its original position.",
+          "say": "Inertia would make the floor slip forward relative to the box."
+         },
+         {
+          "show": "Impending relative motion: floor moves forward beneath the box.",
+          "say": "Static friction opposes this impending relative motion."
+         },
+         {
+          "show": "Static friction on the box points forward: $f_s=ma$.",
+          "say": "It gives the box the train's acceleration, so the box stays at rest relative to the train."
+         }
+        ],
+        "result": "Static friction can cause acceleration; it is not always a force that slows an object."
+       }
+      }
+     ]
+    },
+    {
+     "id": "tb-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.7** Find the maximum acceleration of a train for which a box on its floor stays stationary relative to it, if $\\mu_s = 0.15$ ($g = 10$ m s$^{-2}$).",
+     "steps": [
+      "The box's acceleration comes only from static friction: $ma = f_s \\le \\mu_s N = \\mu_s mg$.",
+      "So $a \\le \\mu_s g$, and $a_{\\max} = 0.15 \\times 10 = 1.5$ m s$^{-2}$, whatever the box's mass."
+     ],
+     "concepts": [
+      "friction-accelerates"
+     ]
+    },
+    {
+     "id": "tb-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "You can **walk** only because static friction from the ground pushes your foot forward.",
+      "A **car** accelerates because road friction on the tyres pushes it forward; on a very slippery road it cannot move.",
+      "Even a living body needs an **external** force to accelerate: without friction we could not walk."
+     ],
+     "title": "Friction that makes things move",
+     "quick": "Walking, driving and the box in the train are all accelerated by static friction.",
+     "concepts": [
+      "friction-accelerates"
+     ]
+    },
+    {
+     "id": "tb-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "tb-chk-q1",
+       "q": "A box on the floor of an accelerating truck moves with it. The force accelerating the box is:",
+       "options": [
+        "static friction, forward",
+        "the normal force",
+        "its weight",
+        "kinetic friction, backward"
+       ],
+       "answer": 0,
+       "why": "Friction opposes the impending backward slide, so it acts forward."
+      },
+      {
+       "id": "tb-chk-q2",
+       "q": "With $\\mu_s = 0.2$ ($g = 10$ m/s$^2$), the largest acceleration a truck can have without a crate on it sliding is:",
+       "options": [
+        "0.2 m/s$^2$",
+        "10 m/s$^2$",
+        "20 m/s$^2$",
+        "2 m/s$^2$"
+       ],
+       "answer": 3,
+       "why": "$a_{\\max} = \\mu_s g = 2$ m/s$^2$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "incline",
+   "id": "4a1a84ac-9b55-4ce2-8972-9f3e1c638868",
+   "name": "Friction on an inclined plane",
+   "blocks": [
+    {
+     "id": "blk-phy11-04-fig-4-11",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-11",
+     "tool": "free_body",
+     "params": {
+      "body": "box",
+      "body_label": "m",
+      "surface": {
+       "angle": 15
+      },
+      "mass": 4,
+      "forces": [
+       {
+        "label": "mg",
+        "mag": 39.2,
+        "dir": "down"
+       },
+       {
+        "label": "N",
+        "mag": 37.864,
+        "dir": "normal"
+       },
+       {
+        "label": "f_s",
+        "mag": 10.146,
+        "dir": "up_slope"
+       }
+      ],
+      "components": [
+       {
+        "of": "mg",
+        "axis": "surface",
+        "labels": [
+         "mg sin θ",
+         "mg cos θ"
+        ]
+       }
+      ],
+      "net": true,
+      "build": true
+     },
+     "caption": "A block on a plane tilted to $15^\\circ$, just about to slide: {{phy11-04-fig-4-11.force-mg|its weight $mg$}} resolves into {{phy11-04-fig-4-11.components|$mg\\sin\\theta$ down the slope and $mg\\cos\\theta$ into it}}, balanced by {{phy11-04-fig-4-11.force-f-s|static friction $f_s$}} and {{phy11-04-fig-4-11.force-n|the normal force $N$}}.",
+     "concepts": [
+      "incline"
+     ]
+    },
+    {
+     "id": "ic-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.8** A 4 kg mass rests on a horizontal plane. The plane is gradually tilted until, at $\\theta = 15^\\circ$, the mass just begins to slide. Find $\\mu_s$.",
+     "steps": [
+      "Forces: {{phy11-04-fig-4-11.force-mg|weight $mg$}} down, {{phy11-04-fig-4-11.force-n|normal force $N$}} perpendicular to the plane, {{phy11-04-fig-4-11.force-f-s|static friction $f_s$}} up the slope.",
+      "Resolve {{phy11-04-fig-4-11.components|the weight along and perpendicular to the plane}}: $mg\\sin\\theta = f_s$ and $mg\\cos\\theta = N$.",
+      "As $\\theta$ grows, $f_s$ grows until, at $\\theta_{\\max}$, $f_s = \\mu_s N$. Dividing: $\\tan\\theta_{\\max} = \\mu_s$.",
+      "$\\mu_s = \\tan 15^\\circ \\approx 0.27$. Note $\\theta_{\\max}$ depends only on $\\mu_s$, not on the mass."
+     ],
+     "concepts": [
+      "incline"
+     ]
+    },
+    {
+     "id": "ic-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Slipping on a tilted plane",
+     "latex": "\\tan\\theta_{\\max} = \\mu_s",
+     "note": "Below $\\theta_{\\max}$ the block stays at rest with $f_s = mg\\sin\\theta$ (less than $\\mu_s N$).",
+     "quick": "A block starts to slip when $\\tan\\theta = \\mu_s$, whatever its mass.",
+     "concepts": [
+      "incline"
+     ]
+    },
+    {
+     "id": "blk-phy11-04-extra-incline-tilt",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-extra-incline-tilt",
+     "tool": "incline_tilt",
+     "params": {
+      "mu_s": 0.27,
+      "m": 4
+     },
+     "caption": "Play tilts the plane slowly: the block stays while {{phy11-04-extra-incline-tilt-fb.components|$mg\\sin\\theta$}} is no more than {{phy11-04-extra-incline-tilt-fb.force-f-s|the largest static friction}} $\\mu_s mg\\cos\\theta$, and slips once $\\tan\\theta > \\mu_s$.",
+     "concepts": [
+      "incline"
+     ]
+    },
+    {
+     "id": "ic-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "On an incline the normal force is $N = mg\\cos\\theta$, **not** $mg$. Friction limits must use this $N$.",
+     "quick": "On an incline $N = mg\\cos\\theta$.",
+     "concepts": [
+      "incline"
+     ]
+    },
+    {
+     "id": "ic-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ic-chk-q1",
+       "q": "A block rests on a rough incline at angle $\\theta$ below the slipping angle. The friction on it is:",
+       "options": [
+        "$\\mu_s mg\\cos\\theta$",
+        "$mg\\cos\\theta$",
+        "$mg\\sin\\theta$",
+        "zero"
+       ],
+       "answer": 2,
+       "why": "Static friction just balances the component $mg\\sin\\theta$."
+      },
+      {
+       "id": "ic-chk-q2",
+       "q": "With $\\mu_s = 0.75$, a block on a plane begins to slide when the angle reaches:",
+       "options": [
+        "30°",
+        "37°",
+        "45°",
+        "53°"
+       ],
+       "answer": 1,
+       "why": "$\\tan\\theta = 0.75$, so $\\theta \\approx 37^\\circ$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "kinetic-application",
+   "id": "50373c49-076b-4990-8df8-307d3141cbf9",
+   "name": "Kinetic friction: a connected system",
+   "blocks": [
+    {
+     "id": "blk-phy11-04-fig-4-12",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-12",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "pulley_blocks",
+        "params": {
+         "m1": 20,
+         "m2": 3,
+         "mu_k": 0.04,
+         "g": 10,
+         "hints": false
+        }
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "dot",
+         "body_label": "w",
+         "forces": [
+          {
+           "label": "T",
+           "mag": 27.13,
+           "dir": "up"
+          },
+          {
+           "label": "30 N",
+           "mag": 30,
+           "dir": "down"
+          }
+         ],
+         "build": true
+        }
+       },
+       {
+        "tool": "free_body",
+        "params": {
+         "body": "dot",
+         "body_label": "W",
+         "forces": [
+          {
+           "label": "T",
+           "mag": 27.13,
+           "dir": "right"
+          },
+          {
+           "label": "f_k",
+           "mag": 8,
+           "dir": "left"
+          }
+         ],
+         "build": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) {{phy11-04-fig-4-12-a.trolley|A 20 kg trolley}} on a table ($\\mu_k = 0.04$) pulled by {{phy11-04-fig-4-12-a.hanging|a 3 kg block}} over {{phy11-04-fig-4-12-a.pulley|a pulley}}. (b) The block: {{phy11-04-fig-4-12-b.force-t|$T$}} up, {{phy11-04-fig-4-12-b.force-30-n|30 N}} down. (c) The trolley: {{phy11-04-fig-4-12-c.force-t|$T$}} forward, {{phy11-04-fig-4-12-c.force-f-k|$f_k$}} backward.",
+     "concepts": [
+      "connected"
+     ]
+    },
+    {
+     "id": "kf-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 4.9** Find the acceleration of the block-and-trolley system in Fig. 4.12(a) and the tension in the string, if $\\mu_k = 0.04$ between trolley and table ($g = 10$ m s$^{-2}$, string massless).",
+     "steps": [
+      "The string is inextensible and the pulley smooth, so {{phy11-04-fig-4-12-a.hanging|the block}} and {{phy11-04-fig-4-12-a.trolley|the trolley}} have the same acceleration $a$, and the tension is the same at both ends.",
+      "Block ({{phy11-04-fig-4-12-b.body|diagram (b)}}): {{phy11-04-fig-4-12-b.force-30-n|weight 30 N}} down, {{phy11-04-fig-4-12-b.force-t|$T$}} up: $30 - T = 3a$.",
+      "Trolley ({{phy11-04-fig-4-12-c.body|diagram (c)}}): $N = 20 \\times 10 = 200$ N, so {{phy11-04-fig-4-12-c.force-f-k|$f_k$}} $= 0.04 \\times 200 = 8$ N, and $T - 8 = 20a$.",
+      "Add the two equations: $22 = 23a$, so $a = \\dfrac{22}{23} \\approx 0.96$ m s$^{-2}$; then $T = 30 - 3a \\approx 27.1$ N."
+     ],
+     "concepts": [
+      "connected"
+     ]
+    },
+    {
+     "id": "gp-d8c6cfe4",
+     "type": "guided_practice",
+     "level": "core",
+     "plan": "d8c6cfe4-1b2a-4ac8-aee3-912ac3db9f64",
+     "origin": "Question bank (question d8c6cfe4), not a textbook example",
+     "text": "**Additional practice** (from the question bank, not a textbook example): a block of mass $10$ kg on a rough floor ($\\mu_k = 0.4$) is pulled by $F = 60$ N at $37^\\circ$ above the horizontal ($\\sin 37^\\circ = 0.6$, $\\cos 37^\\circ = 0.8$, $g = 10$ m/s$^2$). Find its acceleration."
+    },
+    {
+     "id": "kf-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Write one second-law equation **per {{phy11-04-fig-4-12-b.body|body}}**, each with the {{phy11-04-fig-4-12-a.forces|forces}} on that {{phy11-04-fig-4-12-c.body|body}} only, and link them by the shared acceleration and tension. Adding the equations makes the internal tension cancel."
+    },
+    {
+     "id": "kf-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "kf-chk-q1",
+       "q": "A 5 kg block is pushed on a floor ($\\mu_k = 0.2$, $g = 10$ m/s$^2$) by a 30 N horizontal force. Its acceleration is:",
+       "options": [
+        "4 m/s$^2$",
+        "2 m/s$^2$",
+        "6 m/s$^2$",
+        "5 m/s$^2$"
+       ],
+       "answer": 0,
+       "why": "$f_k = 0.2 \\times 50 = 10$ N, net $20$ N, $a = 20/5 = 4$ m/s$^2$."
+      },
+      {
+       "id": "kf-chk-q2",
+       "q": "In Example 4.9, the tension is less than the hanging block's weight because:",
+       "options": [
+        "the string stretches",
+        "the pulley has mass",
+        "friction acts on the block",
+        "the block accelerates downward"
+       ],
+       "answer": 3,
+       "why": "For the block, $30 - T = 3a > 0$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rolling",
+   "id": "c9af3744-17ae-4c5a-b585-9d0dc730f63f",
+   "name": "Rolling friction",
+   "blocks": [
+    {
+     "id": "rf-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A ring or sphere rolling **without slipping** touches the floor at one point, and that point is momentarily at rest relative to the floor. Ideally, then, there is no static or kinetic friction and it would roll forever.",
+     "concepts": [
+      "rolling"
+     ]
+    },
+    {
+     "id": "rf-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Rolling friction",
+     "text": "In practice a rolling body does slow down. The surfaces deform slightly, so contact is over a small area, not a point, and the parallel part of the contact force opposes the motion. For the same weight, rolling friction is **much smaller** (2 or 3 orders of magnitude) than static or sliding friction.",
+     "quick": "Rolling friction: from slight deformation; 100–1000 times smaller than sliding friction.",
+     "concepts": [
+      "rolling"
+     ],
+     "see": [
+      {
+       "type": "compare",
+       "label": "Ideal rolling vs real rolling",
+       "data": {
+        "a": "Ideal rolling without slipping",
+        "b": "Real rolling in practice",
+        "only_a": [
+         "One contact point",
+         "No relative motion at that point",
+         "Static and kinetic friction are zero",
+         "Constant velocity"
+        ],
+        "both": [
+         "A body rolls on a surface"
+        ],
+        "only_b": [
+         "Surfaces deform slightly",
+         "Contact covers a finite area",
+         "A force opposing motion occurs: rolling friction"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "rf-p2",
+     "type": "para",
+     "level": "core",
+     "text": "That is why the invention of the **wheel** was a milestone in human history.",
+     "concepts": [
+      "rolling"
+     ]
+    },
+    {
+     "id": "rf-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "rf-chk-q1",
+       "q": "Rolling friction arises mainly because:",
+       "options": [
+        "the contact point slides",
+        "air resistance acts",
+        "the surfaces deform slightly, giving a finite contact area",
+        "the body is heavy"
+       ],
+       "answer": 2,
+       "why": "Ideal rolling has a stationary contact point; real surfaces deform."
+      },
+      {
+       "id": "rf-chk-q2",
+       "q": "Compared with sliding friction for the same weight, rolling friction is:",
+       "options": [
+        "much larger",
+        "much smaller",
+        "about equal",
+        "zero"
+       ],
+       "answer": 1,
+       "why": "Smaller by 2 or 3 orders of magnitude."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "friction-uses",
+   "id": "5f5b8df3-1151-4db9-943f-a6b5592458d3",
+   "name": "Reducing friction, and why it is needed",
+   "blocks": [
+    {
+     "id": "us-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Friction is a problem…",
+      "Friction is essential…"
+     ],
+     "rows": [
+      [
+       "in machines: it opposes relative motion of parts and wastes power as heat",
+       "for walking: static friction pushes the foot forward"
+      ],
+      [
+       "it causes wear and tear",
+       "for brakes: kinetic friction stops vehicles and machines"
+      ],
+      [
+       "",
+       "for a car to start, stop or turn on a road"
+      ]
+     ],
+     "title": "Friction: enemy and friend",
+     "quick": "Unwanted in machines (heat, wear); essential for walking, brakes and driving.",
+     "concepts": [
+      "friction-uses"
+     ],
+     "see": [
+      {
+       "type": "sort",
+       "label": "Try sorting: where friction helps",
+       "data": {
+        "prompt": "Sort each situation by the type of friction the text says is important.",
+        "bins": [
+         {
+          "id": "static",
+          "label": "Static friction"
+         },
+         {
+          "id": "kinetic",
+          "label": "Kinetic friction"
+         }
+        ],
+        "items": [
+         {
+          "text": "A box moves with an accelerating train without slipping",
+          "bin": "static",
+          "why": "Static friction opposes the impending relative motion between the box and the train floor."
+         },
+         {
+          "text": "Walking",
+          "bin": "static",
+          "why": "Walking is possible because friction with the ground provides the needed force."
+         },
+         {
+          "text": "A car accelerating on an ordinary road",
+          "bin": "static",
+          "why": "Friction between the tyres and road provides the external force that accelerates the car."
+         },
+         {
+          "text": "Brakes stopping relative motion",
+          "bin": "kinetic",
+          "why": "Kinetic friction dissipates power and is used to stop relative motion quickly."
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "blk-phy11-04-fig-4-13",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-04-fig-4-13",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "panels": [
+       {
+        "tool": "friction_reducers",
+        "params": {
+         "kind": "bearings"
+        }
+       },
+       {
+        "tool": "friction_reducers",
+        "params": {
+         "kind": "air_cushion"
+        }
+       }
+      ]
+     },
+     "caption": "Two ways of reducing friction: (a) {{phy11-04-fig-4-13-a.balls|ball bearings}} between {{phy11-04-fig-4-13-a.shaft|a shaft}} and {{phy11-04-fig-4-13-a.outer|its housing}} replace sliding by rolling; (b) {{phy11-04-fig-4-13-b.air|a cushion of compressed air}} from {{phy11-04-fig-4-13-b.balloon|a balloon}} lifts {{phy11-04-fig-4-13-b.disc|a disc}} off the surface.",
+     "concepts": [
+      "friction-uses"
+     ]
+    },
+    {
+     "id": "us-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**Lubricants** (oil, grease) reduce kinetic friction between moving parts.",
+      "**Ball bearings** ({{phy11-04-fig-4-13-a.balls|Fig. 4.13(a)}}): rolling friction is far smaller than sliding friction.",
+      "**An air cushion** ({{phy11-04-fig-4-13-b.air|Fig. 4.13(b)}}) between surfaces in relative motion."
+     ],
+     "title": "Ways to reduce friction",
+     "quick": "Lubricants, ball bearings, air cushions.",
+     "concepts": [
+      "friction-uses"
+     ]
+    },
+    {
+     "id": "us-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "us-chk-q1",
+       "q": "Ball bearings reduce friction because:",
+       "options": [
+        "rolling friction is much less than sliding friction",
+        "they are smooth",
+        "they are made of steel",
+        "they remove the normal force"
+       ],
+       "answer": 0,
+       "why": "They convert sliding into rolling."
+      },
+      {
+       "id": "us-chk-q2",
+       "q": "Which situation depends on friction being present?",
+       "options": [
+        "a satellite in orbit",
+        "a ball in free fall",
+        "a hockey puck on ideal ice",
+        "a person walking"
+       ],
+       "answer": 3,
+       "why": "Static friction pushes the foot forward."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Gravity acts at a distance; normal reaction, friction, tension, spring force, drag and buoyancy are contact forces.",
+  "Contact forces come from electrical forces between atoms.",
+  "Spring force $F = -kx$; tension is the same throughout a massless string.",
+  "Static friction is self-adjusting: $f_s \\le \\mu_s N$; kinetic friction $f_k = \\mu_k N$, with $\\mu_k < \\mu_s$.",
+  "Friction is independent of the area of contact and opposes relative motion.",
+  "Box in a train: $a_{\\max} = \\mu_s g$. Incline: slips when $\\tan\\theta = \\mu_s$.",
+  "Rolling friction is far smaller than sliding friction; lubricants, bearings and air cushions reduce friction."
+ ],
+ "fixture": "Local preview fixture for the guided-solving prototype (notes-guided.html): topic 4.9 of chapter 70e43fcc-4ea1-4294-8d81-b6a797b5ca8a with ONE added block, 'gp-d8c6cfe4' (additional practice from the question bank, after Example 4.9). Not published; the real notes are unchanged."
+}
