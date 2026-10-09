@@ -1,0 +1,100 @@
+// Question-bank pilot, generic template schema v2 (frontend/notes/qb-generic.js): the vector families.
+// node --test experiments/notes_gen/tests/qb_generic.test.js
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const path = require('path');
+const fs = require('fs');
+
+const NOTES = path.resolve(__dirname, '../../../frontend/notes');
+const QX = require(path.join(NOTES, 'qb-core.js'));
+require(path.join(NOTES, 'qb-generic.js'));
+const T = id => JSON.parse(fs.readFileSync(path.join(NOTES, 'data/qb/templates', id + '.json'), 'utf8'));
+const POOL = id => JSON.parse(fs.readFileSync(path.join(NOTES, 'data/qb/instances', id + '.json'), 'utf8'));
+const clone = x => JSON.parse(JSON.stringify(x));
+const COMP = T('phys11.mip.vec_comp.v1'), RES = T('phys11.mip.vec_resultant.v1');
+const failed = (t, i) => QX.checkInstance(t, i).filter(c => !c.ok).map(c => c.id);
+
+test('the vector templates are valid, original, in review, with a level and reason per variant', () => {
+    for (const t of [COMP, RES]) {
+        assert.deepStrictEqual(QX.validateTemplate(t), []);
+        assert.strictEqual(t.status, 'in_review');
+        assert.strictEqual(t.provenance.exemplar_text_used, false);
+        Object.values(t.variants).forEach(v => assert.ok(['foundational', 'intermediate', 'advanced'].includes(v.level) && v.level_why));
+    }
+});
+
+test('pools: every instance passes, regenerates exactly, and has a fresh question in another context', () => {
+    for (const [t, id] of [[COMP, 'phys11.mip.vec_comp.v1'], [RES, 'phys11.mip.vec_resultant.v1']]) {
+        const pool = POOL(id);
+        for (const i of pool.instances) {
+            assert.deepStrictEqual(failed(t, i), [], i.id);
+            const { checks, fresh_check, ...stored } = i;
+            assert.deepStrictEqual(JSON.parse(JSON.stringify(QX.generate(t, i.variant, i.context, i.seed))), stored);
+            const f = QX.freshFor(i, pool.instances, []);
+            assert.ok(f && f.variant === i.variant && f.context !== i.context);
+        }
+        assert.ok(pool.pool_checks.every(c => c.ok) && pool.hand_reference_cases.every(h => h.ok));
+    }
+});
+
+test('components: the right option is decided by the calculation, and each wrong one gets ratio or sign feedback', () => {
+    const i = QX.generate(COMP, 'find_x', 'hiker', 7, { A: '500 m', angle: 't345', heading: 'W_of_N' });
+    const opts = i.steps[0].parts[0].options;
+    assert.deepStrictEqual(opts.filter(o => o.correct).map(o => o.id), ['mAsin']);
+    assert.match(opts.find(o => o.id === 'Asin').say, /sign is not/);
+    assert.match(opts.find(o => o.id === 'mAcos').say, /wrong ratio/);
+    assert.strictEqual(i.answer.value, -300);
+    const num = i.steps[0].parts[1];
+    assert.deepStrictEqual(QX.judgeNumber(num, '-300').outcome, 'correct');
+    const j = QX.judgeNumber(num, '300');
+    assert.deepStrictEqual([j.outcome, j.mistake && j.mistake.id], ['retry', 'sign']);
+    assert.strictEqual(QX.judgeNumber(num, '-0.3 km').outcome, 'correct', 'units converted');
+    assert.ok(!num.tolerance, 'no practice tolerance on a component step');
+});
+
+test('resultant: two valid paths agree; mistakes that equal the answer at 90° are left out; tolerance only on R', () => {
+    const a90 = QX.generate(RES, 'find_R', 'ropes', 9, { F1: '60 N', F2: '30 N', angle: 'a90' });
+    const R = a90.steps[1].parts[0];
+    assert.deepStrictEqual(R.dropped_mistakes, ['pyth', 'flip']);
+    assert.ok(Math.abs(a90.alternatives[0].value - a90.answer.value) < 1e-9);
+    assert.deepStrictEqual(R.tolerance, { percent: 5, modes: ['guided'] });
+    const a60 = QX.generate(RES, 'find_R', 'ropes', 9, { F1: '50 N', F2: '30 N', angle: 'a60' });
+    assert.strictEqual(a60.answer.display, '70.00');
+    assert.strictEqual(QX.judgeNumber(a60.steps[1].parts[0], '68').outcome, 'close');
+    assert.strictEqual(QX.judgeNumber(a60.steps[1].parts[0], '68', { mode: 'check' }).outcome, 'retry');
+});
+
+test('"which sizes are possible": the correct set is the calculated range; judging needs the exact set', () => {
+    const i = QX.generate(RES, 'possible_R', 'tugs', 9, { F1: '5000 N', F2: '3000 N', angle: 'a90' });
+    const p = i.steps[2].parts[0];
+    assert.ok(p.multi);
+    assert.deepStrictEqual(p.options.filter(o => o.correct).map(o => o.id).sort(), ['max', 'mid', 'min']);
+    assert.strictEqual(QX.judgeChoice(p, ['min', 'mid', 'max']).kind, 'right');
+    const w = QX.judgeChoice(p, ['min', 'above']);
+    assert.deepStrictEqual([w.kind, w.extra, w.missing.sort()], ['wrong', ['above'], ['max', 'mid']]);
+    assert.strictEqual(QX.judgeChoice(p, []).kind, 'empty');
+});
+
+test('the generic validator rejects hand-set truth in rule parts, expressions, missing levels and unlabelled limits', () => {
+    const cases = [
+        ['correct set by hand in a rule part', t => { t.steps.x.parts[0].options[0].correct = true; }],
+        ['a formula as an expression', t => { t.chain[0].formula = 'A*cos'; }],
+        ['an unknown local step', t => { t.chain[0].local = 'eval'; }],
+        ['a power that is not a small whole number', t => { t.chain[0].powers = { A: 0.5 }; }],
+        ['a variant without a level reason', t => { delete t.variants.find_x.level_why; }],
+        ['a limit without a kind', t => { t.contexts.hiker.limits.A.kind = 'nice'; }],
+        ['only one context', t => { delete t.contexts.drone; }],
+        ['provenance from Exemplar text', t => { t.provenance.exemplar_text_used = true; }],
+        ['an unknown figure builder', t => { t.figure.builder = 'svg_text'; }]
+    ];
+    for (const [what, f] of cases) { const t = clone(COMP); f(t); assert.ok(QX.validateTemplate(t).length > 0, what); }
+});
+
+test('checks catch a figure whose angle mark disagrees with the question, and a hint that gives the answer', () => {
+    const i = clone(POOL('phys11.mip.vec_comp.v1').instances[0]);
+    i.figure.arc.from = (i.figure.arc.from + 90) % 360;
+    assert.ok(failed(COMP, i).includes('figure_matches_question'));
+    const t = clone(RES); t.steps.R.parts[0].hints.push('$R = {{R}}$');
+    assert.ok(failed(t, QX.generate(t, 'find_R', 'ropes', 2)).includes('unknown_not_revealed'));
+});

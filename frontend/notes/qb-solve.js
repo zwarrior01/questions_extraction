@@ -62,7 +62,7 @@
             <header class="gd-head qb-head">
                 <p class="qb-mode ${mode}">${mode === 'check' ? 'Fresh question · on your own' : 'Guided practice · step by step'}</p>
                 <h2 class="gd-title">${esc(inst.title)}</h2>
-                <p class="qb-tag">Pilot question, in review · ${esc(inst.context_label)} · <code>${esc(inst.id.split(':').slice(1).join(':'))}</code></p>
+                <p class="qb-tag">Pilot question, in review${inst.level ? ` · ${esc(inst.level)}` : ''} · ${esc(inst.context_label)} · <code>${esc(inst.id.split(':').slice(1).join(':'))}</code></p>
             </header>
             <ol class="gd-progress" id="qb-progress" aria-label="Progress"${mode === 'check' ? ' hidden' : ''}></ol>
             <section class="gd-q" aria-labelledby="qb-q-h"><h3 class="gd-h" id="qb-q-h">Question</h3>
@@ -73,7 +73,9 @@
 
         /* ---------- shared pieces ---------- */
         function optionHTML(p, o, pid, disabled) {
-            const picked = st.picked[pid] === o.id, state = picked ? (o.correct ? ' right' : ' wrong') : '';
+            // "select all that apply": options toggle; colours only once the part is judged
+            const multi = !!p.multi, sel = multi ? (st.picked[pid] || []).includes(o.id) : st.picked[pid] === o.id;
+            const picked = sel, state = multi ? (sel ? (st.done[pid] ? ' right' : ' sel') : '') : picked ? (o.correct ? ' right' : ' wrong') : '';
             const icon = o.vector !== undefined ? QX.directionIcon(o.vector) : '';
             return `<button type="button" class="qb-opt${state}" data-opt="${esc(o.id)}" data-pid="${esc(pid)}" aria-pressed="${picked}"${disabled ? ' disabled' : ''}>${icon}<span>${o.tex ? esc(o.tex) : esc(o.text)}</span></button>`;
         }
@@ -119,7 +121,7 @@
                 <h3 class="gd-task-title" id="qb-task-title" tabindex="-1">${esc(s.title || s.label)}</h3>
                 ${s.intro ? `<p class="gd-intro">${esc(s.intro)}</p>` : ''}
                 ${visible.map(p => `<div class="qb-part" data-part="${esc(p.id)}">${p.kind === 'choice'
-                    ? `${p.prompt !== s.title ? `<p class="qb-prompt">${esc(p.prompt)}</p>` : ''}<div class="qb-opts" role="group" aria-label="${esc(p.prompt.replace(/\$/g, ''))}">${p.options.map(o => optionHTML(p, o, p.id, st.done[p.id])).join('')}</div>`
+                    ? `${p.prompt !== s.title ? `<p class="qb-prompt">${esc(p.prompt)}</p>` : ''}<div class="qb-opts" role="group" aria-label="${esc(p.prompt.replace(/\$/g, ''))}">${p.options.map(o => optionHTML(p, o, p.id, st.done[p.id])).join('')}</div>${p.multi && !st.done[p.id] ? `<div class="gd-row"><button type="button" class="gd-btn" data-act="check-multi" data-pid="${esc(p.id)}">Check my selection</button></div>` : ''}`
                     : numberHTML(p, p.id, st.done[p.id])}${fbHTML(p.id)}${p === cur || !st.done[p.id] ? helpHTML(p, p.id) : ''}</div>`).join('')}
                 ${allDone || (cur && st.workedShown[cur.id] && !st.done[cur.id]) ? `<div class="gd-row"><button type="button" class="gd-btn" data-act="next">${allDone ? (st.i === inst.steps.length - 1 ? 'See the full solution' : 'Next step') : 'Use the worked step and go on'}</button></div>` : ''}`;
             math(box); drawProgress(); save();
@@ -155,6 +157,7 @@
                 <div class="gd-answer"><span class="gd-tag">Answer</span> ${esc(r.answer_line)}</div>
                 <p class="gd-intro">${esc(r.summary)}</p>
                 ${r.worked ? `<ol class="gd-sol">${r.worked.map(w => `<li>${esc(w)}</li>`).join('')}</ol>` : ''}
+                ${(r.alternatives || []).map(a => `<details class="gd-more"><summary>Another valid way: ${esc(a.label)}</summary><ol class="gd-sol">${a.worked.map(w => `<li>${esc(w)}</li>`).join('')}</ol></details>`).join('')}
                 <details class="gd-more"><summary>Assumptions</summary><ul>${inst.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>
                 <h4 class="gd-h3">Your attempt</h4><ul class="gd-summary">${lines}</ul>
                 <div class="gd-row wrap">
@@ -234,7 +237,7 @@
                 if (j.nearer) return say(false, `${lead}This is nearer to the value of a possible mistake than to the expected answer: ${esc(j.mistake.say)} <span class="gd-sub">That may not be what you did; if not, a hint may help.</span>`);
                 return say(false, `${lead}This value matches a possible mistake: ${esc(j.mistake.say)} <span class="gd-sub">That may not be what you did; if not, a hint may help.</span>`);
             }
-            if (j.reason === 'sign') return say(false, `${lead}The size is right, but the sign is not: this answer is a size, which is never negative.`);
+            if (j.reason === 'sign') return say(false, `${lead}${p.signed && p.sign_say ? esc(p.sign_say) : 'The size is right, but the sign is not: this answer is a size, which is never negative.'}`);
             r.unrecognised.push(String(input).slice(0, 40));
             const tol = p.tolerance && (p.tolerance.modes || []).includes(judgeMode) ? p.tolerance : null;
             if (tol) return say(false, `${lead}That is ${pctText(j.pct)} from the expected answer, outside the ${tol.percent}% practice range. Check your working, or ask for a hint.`);
@@ -242,11 +245,17 @@
         }
         function judgeChoicePart(p, pid, optId) {
             const j = QX.judgeChoice(p, optId), r = P(pid);
+            if (j.kind === 'empty') { st.fb[pid] = { ok: false, html: p.multi ? 'Select at least one option.' : 'Choose one.' }; return false; }
             st.picked[pid] = optId;
             r.chosen.push(optId);
             if (r.first_try === null) r.first_try = j.kind === 'right';
-            if (j.kind === 'right') { r.done = true; st.done[pid] = true; st.fb[pid] = { ok: true, html: 'Yes.' }; return true; }
+            if (j.kind === 'right') { r.done = true; st.done[pid] = true; st.fb[pid] = { ok: true, html: p.multi ? 'Yes: exactly the right set.' : 'Yes.' }; return true; }
             r.misses++;
+            if (p.multi) {   // say why each wrongly selected option fails, and how many right ones were left out (not which)
+                const why = j.options.map(o => `<li>${esc(o.tex || o.text)}: ${esc(o.say || '')}</li>`).join('');
+                st.fb[pid] = { ok: false, html: `<b>Not quite.</b>${why ? `<ul>${why}</ul>` : ''}${j.missing.length ? ` ${j.missing.length === 1 ? 'One more option is' : `${j.missing.length} more options are`} also possible.` : ''}` };
+                return false;
+            }
             if (j.option.slip) r.slips.push(j.option.slip);
             st.fb[pid] = { ok: false, html: `<b>Not this one.</b> ${esc(j.option.say || '')}` };
             return false;
@@ -269,14 +278,26 @@
             const b = e.target.closest('button'); if (!b || b.disabled) return;
             const pid = b.dataset.pid;
             if (b.dataset.opt) {
-                if (mode === 'check' && st.view === 'check') { st.picked[pid] = b.dataset.opt; st.fb[pid] = null; return drawCheck(); }   // chosen; judged on "Check my answer"
                 const p = allParts(inst).find(x => x.pid === pid).part;
+                if (p.multi) {   // toggle; judged on "Check my selection" (or "Check my answer" in a fresh question)
+                    const cur = new Set(st.picked[pid] || []);
+                    cur.has(b.dataset.opt) ? cur.delete(b.dataset.opt) : cur.add(b.dataset.opt);
+                    st.picked[pid] = [...cur]; st.fb[pid] = null;
+                    return st.view === 'check' ? drawCheck() : drawTask();
+                }
+                if (mode === 'check' && st.view === 'check') { st.picked[pid] = b.dataset.opt; st.fb[pid] = null; return drawCheck(); }   // chosen; judged on "Check my answer"
                 const ok = judgeChoicePart(p, pid, b.dataset.opt);
                 if (ok) { const s = inst.steps[st.i]; if (st.part < s.parts.length - 1) st.part++; }
                 return drawTask(ok ? 'input' : null);
             }
             const s = inst.steps[st.i];
             switch (b.dataset.act) {
+                case 'check-multi': {
+                    const p = allParts(inst).find(x => x.pid === pid).part;
+                    const ok = judgeChoicePart(p, pid, st.picked[pid] || []);
+                    if (ok) { const s2 = inst.steps[st.i]; if (st.part < s2.parts.length - 1) st.part++; }
+                    return drawTask(ok ? 'next' : null);
+                }
                 case 'hint': { const r = P(pid); st.hintsShown[pid] = (st.hintsShown[pid] || 0) + 1; r.hints++; return st.view === 'check' ? drawCheck() : drawTask(); }
                 case 'worked': {
                     const r = P(pid), part = allParts(inst).find(x => x.pid === pid).part;

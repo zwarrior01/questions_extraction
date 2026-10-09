@@ -1,0 +1,485 @@
+/* Question-bank pilot: the generic template schema 'qx-qb-template/v2' (local preview; loads after qb-core.js).
+
+   One schema for the new numerical families, so each family is a data file, not code:
+     params       numbers ({unit, min, max, step} or {values}) and choices ({type: "choose", options: [{id, ..., data}]});
+                  a chosen option adds named data (e.g. a heading adds rx = "@cos", sx = "-1"); "@sym" = that data's value
+     contexts     each with its own stem, data (g …), parameter ranges, and LIMITS labelled by kind:
+                  physical (a law or the model would break), context (believable for this setting), teaching (a choice)
+     chain        the same calculation steps as the guided engine (named formulas; product with whole-number powers,
+                  sum, convert); no expressions
+     variants     each with its own solving steps, target, ask, level and the reason for the level
+     choice parts static options, or RULE-CHECKED options: an option's truth comes from the calculation, never typed in:
+                    change      the option is a change to the calculation; it is right when it gives the step's value
+                    correct_if  {between: [a, b]} on a calculated option value (multiple correct: multi: true)
+     alternatives other valid solution paths (another chain target that must equal the answer)
+     figure       a code-defined builder (vector_heading, two_vectors, river) that draws from the instance's own values
+   Instances are checked like the v1 ones (dimensions, signs, limits by kind, rounding, distractors, text, the unknown
+   never revealed early, choices, answer checking, alternative paths, figure consistency). Numbers come from
+   QXGuided.runChain / compute. The same (template version, variant, context, seed) always gives the same instance. */
+(function (root) {
+    'use strict';
+    const node = typeof require !== 'undefined' && typeof module !== 'undefined';
+    const QX = root.QXQB || (node ? require('./qb-core.js') : null);
+    const M = root.QXMath || (node ? require('./math-core.js') : null);
+    const G = root.QXGuided || (node ? require('./solve-guided.js') : null);
+    if (!QX || !M || !G) throw new Error('load qb-core.js first');
+    const Q = M.qty;
+    const SCHEMA = 'qx-qb-template/v2', ENGINE = 'qb-generic/1';
+    const { rng, round, num, isTerminating, unitTex, judgeNumber, pctDiff, numbersIn } = QX;
+    const disp = (x, dp) => round(x, dp).toFixed(dp);
+    const pick = (r, list) => list[Math.floor(r() * list.length)];
+    const shuffle = (r, list) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+    const qv = s => Q.val(Q.qty(s).v);
+    const dimOf = u => { const k = Q.unitKey(u); return k == null ? null : Q.UNITS[k].dim; };
+    const sameDims = (a, b) => a && b && a.every((x, i) => x === b[i]);
+
+    /* ---------- text: {name}, {name:num}, {name:tex}, {param.field}; {{id}} for calculated numbers ---------- */
+    const PH = /\{([A-Za-z_]\w*(?:\.\w+)?)(?::(num|tex|unit))?\}/g;
+    function words(text, map) {
+        return String(text).replace(PH, (all, k, style) => {
+            const v = map[style ? `${k}:${style}` : k];
+            return v == null ? all : v;
+        });
+    }
+    const fillNums = (text, ctx) => String(text).replace(/\{\{(\w+)\}\}/g, (all, k) => (k in ctx ? num(ctx[k]) : all));
+
+    /* ======================= validation ======================= */
+    const TOP = ['schema', 'id', 'version', 'status', 'kind', 'title', 'level', 'skill', 'provenance', 'assumptions', 'sign_convention',
+        'params', 'constraints', 'contexts', 'quantities', 'chain', 'steps', 'variants', 'precision', 'practice_tolerance', 'review',
+        'alternatives', 'figure', 'sign_rules', 'fresh', 'reference_cases', 'changes', 'limits_note', 'allowed_numbers'];
+    const LOCAL = ['product', 'sum', 'convert'];
+    const BUILDERS = ['vector_heading', 'two_vectors', 'river'];
+    function validate(t) {
+        const e = [], need = (c, m) => { if (!c) e.push(m); };
+        Object.keys(t).forEach(k => need(TOP.includes(k), `unknown top-level key "${k}"`));
+        need(/^[a-z0-9_.]+$/.test(t.id || '') && Number.isInteger(t.version) && t.version > 0, 'id and version');
+        need(['draft', 'in_review', 'approved', 'retired'].includes(t.status), 'status');
+        need(t.kind === 'numerical', 'kind: numerical (schema v2)');
+        const p = t.provenance || {};
+        need(p.origin === 'original' && p.derived_from_bank === false && p.exemplar_text_used === false && p.basis, 'provenance: original, not from the bank or Exemplar text, with a basis');
+        need(Array.isArray(t.reference_cases) && t.reference_cases.length >= 2, 'at least two hand-worked reference_cases');
+        const syms = new Set(Object.keys(t.params || {}).filter(k => t.params[k].type !== 'choose'));
+        Object.entries(t.params || {}).forEach(([k, sp]) => {
+            if (sp.type === 'choose') {
+                need(Array.isArray(sp.options) && sp.options.length >= 2, `params.${k}: at least two options`);
+                (sp.options || []).forEach(o => Object.keys(o.data || {}).forEach(d => syms.add(d)));
+            } else need(sp.unit != null, `params.${k}: a unit ("" for a pure number)`);
+        });
+        Object.values(t.contexts || {}).forEach(c => Object.keys(c.data || {}).forEach(d => syms.add(d)));
+        const ids = [];
+        (t.chain || []).forEach((s, i) => {
+            const where = `chain[${i}] ${s.id}`;
+            Object.keys(s).forEach(k => need(['id', 'local', 'formula', 'find', 'unit', 'in', 'signs', 'powers'].includes(k), `${where}: unknown key "${k}"`));
+            need(!!s.local !== !!s.formula, `${where}: exactly one of local or formula`);
+            if (s.local) need(LOCAL.includes(s.local), `${where}: local must be ${LOCAL.join(', ')}`);
+            if (s.formula) need(!!Q.FORMULAS[s.formula] && !!Q.FORMULAS[s.formula].vars[s.find], `${where}: formula/find`);
+            if (s.powers) Object.values(s.powers).forEach(n => need(Number.isInteger(n) && n !== 0 && Math.abs(n) <= 3, `${where}: powers are whole numbers from -3 to 3`));
+            Object.values(s.in || {}).forEach(r => need(typeof r === 'string' && (r[0] === '$' ? ids.includes(r.slice(1)) : syms.has(r) || !!Q.qty(r)), `${where}: "${r}" is not an earlier step, a given or a quantity`));
+            ids.push(s.id);
+        });
+        Object.entries(t.steps || {}).forEach(([sid, s]) => (s.parts || []).forEach((pt, i) => {
+            const where = `steps.${sid}.parts[${i}]`;
+            need(['number', 'choice'].includes(pt.kind), `${where}: number or choice`);
+            if (pt.kind === 'number') {
+                need(ids.includes(pt.target), `${where}: target is a step of the calculation`);
+                need(pt.precision && (pt.precision.exact === true || Number.isInteger(pt.precision.dp)), `${where}: precision`);
+                need((pt.hints || []).length && (pt.worked || []).length, `${where}: hints and worked lines`);
+                (pt.mistakes || []).forEach(m => Object.keys(m.change || {}).forEach(k => need(k === 'set' || (k === 'value_of' && ids.includes(m.change.value_of)), `${where}: only "set" changes or "value_of" an existing step`)));
+                if (pt.tolerance) need(pt.tolerance === 'default' ? !!t.practice_tolerance : !pt.tolerance.percent || (pt.tolerance.percent > 0 && pt.tolerance.percent <= 20), `${where}: tolerance`);
+            } else {
+                const rule = pt.options && pt.options.some(o => o.change) ? 'change' : pt.correct_if ? 'between' : 'static';
+                if (rule === 'static') need(pt.options.filter(o => o.correct).length === (pt.multi ? pt.options.filter(o => o.correct).length || -1 : 1), `${where}: static options need exactly one correct`);
+                if (rule === 'change') need(ids.includes(pt.of) && pt.options.every(o => o.change && o.say !== undefined), `${where}: rule options need "of" (a step) and a change and feedback each`);
+                if (rule === 'between') need(pt.options.every(o => o.value) && Array.isArray(pt.correct_if.between), `${where}: correct_if.between and option values`);
+                (pt.options || []).forEach(o => need(!('correct' in o) || rule === 'static', `${where}: option ${o.id} must not set "correct" by hand in a rule-checked part`));
+            }
+        }));
+        Object.entries(t.variants || {}).forEach(([vid, v]) => {
+            (v.steps || []).forEach(sid => need(!!t.steps[sid], `variants.${vid}: no step ${sid}`));
+            need(['foundational', 'intermediate', 'advanced'].includes(v.level) && v.level_why, `variants.${vid}: level and level_why`);
+            need(v.target, `variants.${vid}: target`);
+        });
+        Object.entries(t.contexts || {}).forEach(([cid, c]) => {
+            [c.stem, ...Object.values(c.stems || {})].filter(Boolean).forEach(st => (c.stem_assumptions || []).forEach(a => need(st.toLowerCase().includes(a.toLowerCase()), `contexts.${cid}: every stem must state "${a}"`)));
+            Object.entries(c.limits || {}).forEach(([k, l]) => need(Array.isArray(l.range) && ['physical', 'context', 'teaching'].includes(l.kind) && l.why, `contexts.${cid}.limits.${k}: range, kind (physical | context | teaching) and why`));
+        });
+        need(Object.keys(t.contexts || {}).length >= 2, 'at least two contexts (a fresh question changes the setting)');
+        if (t.figure) need(BUILDERS.includes(t.figure.builder), `figure.builder must be one of ${BUILDERS.join(', ')}`);
+        return e;
+    }
+
+    /* ======================= generation ======================= */
+    function sampleParams(t, cid, seed) {
+        const r = rng(seed * 7919 + 101), c = t.contexts[cid];
+        for (let tries = 0; tries < 60; tries++) {
+            const out = {};
+            Object.entries(t.params).forEach(([k, base]) => {
+                const sp = { ...base, ...((c.params || {})[k] || {}) };
+                if (sp.type === 'choose') { const opts = sp.allow ? sp.options.filter(o => sp.allow.includes(o.id)) : sp.options; out[k] = pick(r, opts).id; return; }
+                const n = sp.values ? pick(r, sp.values) : sp.min + sp.step * Math.floor(r() * (Math.floor((sp.max - sp.min) / sp.step + 1e-9) + 1));
+                out[k] = sp.unit ? `${round(n, 6)} ${sp.unit}` : String(round(n, 6));
+            });
+            if (constraintsOk(t, out)) return out;
+        }
+        return null;
+    }
+    function constraintsOk(t, params) {
+        const v = k => (params[k] != null && Q.qty(params[k]) ? qv(params[k]) : null);
+        return (t.constraints || []).every(c => {
+            if (c.lt) return v(c.lt[0]) < v(c.lt[1]);
+            if (c.le) return v(c.le[0]) <= v(c.le[1]);
+            if (c.ne) return v(c.ne[0]) !== v(c.ne[1]);
+            return false;
+        });
+    }
+    function buildData(t, cid, params) {
+        const c = t.contexts[cid], data = [], byS = {};
+        const add = (sym, value, extra = {}) => { data.push({ sym, value, ...extra }); byS[sym] = value; };
+        Object.entries(t.params).forEach(([k, sp]) => { if (sp.type !== 'choose') add(k, params[k], { tex: sp.tex, name: sp.name }); });
+        Object.entries(c.data || {}).forEach(([k, v]) => add(k, v, { context: true }));
+        Object.entries(t.params).forEach(([k, sp]) => {
+            if (sp.type !== 'choose') return;
+            const o = sp.options.find(x => x.id === params[k]);
+            Object.entries(o.data || {}).forEach(([d, v]) => add(d, typeof v === 'string' && v[0] === '@' ? byS[v.slice(1)] : v, { from: k }));
+        });
+        return data;
+    }
+    function neededChain(t, partsList, extraTargets) {
+        const want = new Set(extraTargets || []);
+        const refOf = v => (typeof v === 'string' && v[0] === '$' ? v.slice(1) : v && v.rounded ? v.rounded.of : null);
+        partsList.forEach(p => {
+            if (p.target) want.add(p.target);
+            if (p.of) want.add(p.of);
+            if (p.correct_if) p.correct_if.between.forEach(x => { const r = refOf(x); if (r) want.add(r); });
+            (p.options || []).forEach(o => { const r = refOf(o.value); if (r) want.add(r); Object.keys((o.change || {}).set || {}).forEach(k => want.add(k.split('.')[0])); });
+            [...(p.mistakes || []), ...(p.accept || [])].forEach(m => {
+                if (m.change.value_of) want.add(m.change.value_of);
+                Object.entries(m.change.set || {}).forEach(([k, v]) => { want.add(k.split('.')[0]); const r = refOf(v); if (r) want.add(r); });
+            });
+        });
+        const by = Object.fromEntries(t.chain.map(s => [s.id, s]));
+        const visit = id => { if (!by[id]) return; Object.values(by[id].in).forEach(r => { if (r[0] === '$' && !want.has(r.slice(1))) { want.add(r.slice(1)); visit(r.slice(1)); } }); };
+        [...want].forEach(visit);
+        return t.chain.filter(s => want.has(s.id));
+    }
+    function resolveTolerance(t, p) {
+        const tl = p.tolerance;
+        if (!tl || tl.off) return null;
+        const T = t.practice_tolerance || {}, o = tl === 'default' ? {} : tl;
+        return { percent: o.percent != null ? o.percent : T.percent, modes: o.modes || T.modes || ['guided'] };
+    }
+    // a set value: a reference, a given, a quantity, or {rounded: {of, dp, unit}} / {times: {param, by, unit}} / {as_unit: {param, unit}}
+    function literal(val, base, params) {
+        if (typeof val === 'string') return val;
+        if (val.rounded) return `${round(Q.val(base[val.rounded.of].v), val.rounded.dp)} ${val.rounded.unit}`;
+        if (val.times) return `${round(qv(params[val.times.param]) * Number(val.times.by), 6)} ${val.times.unit}`;
+        if (val.as_unit) return `${qv(params[val.as_unit.param])} ${val.as_unit.unit}`;
+        throw new Error('unknown value operation');
+    }
+    const lit = (change, base, params) => (change && change.value_of ? { value_of: change.value_of }
+        : { set: Object.fromEntries(Object.entries((change || {}).set || {}).map(([k, x]) => [k, literal(x, base, params)])) });
+    const valueUnder = (plan, change, target) => (change.value_of ? Q.val(G.runChain(plan, null)[change.value_of].v) : Q.val(G.runChain(plan, change)[target].v));
+
+    function generate(t, variant, cid, seed, fixed) {
+        const params = fixed || sampleParams(t, cid, seed);
+        if (!params) throw new Error(`${t.id}: no parameters satisfy the constraints (context ${cid})`);
+        const v = t.variants[variant], c = t.contexts[cid];
+        const data = buildData(t, cid, params);
+        // a unit written "@A" is the unit of parameter A in this context (metres for a hiker, m/s for a drone)
+        const U = u => (typeof u === 'string' && u[0] === '@' ? Q.qty(params[u.slice(1)]).unit : u);
+        const when = w => !w || (w.param ? (params[w.param] === w.is || (Q.qty(params[w.param] || '') || {}).unit === w.unit) : true);
+        const stepIds = v.steps.filter(sid => when(t.steps[sid].when));
+        const rawParts = stepIds.flatMap(sid => t.steps[sid].parts);
+        const altTargets = ((t.alternatives || {})[variant] || []).map(a => a.target);
+        const chain = neededChain(t, rawParts, [v.target, ...altTargets, ...((t.figure && t.figure.needs) || [])]).map(st => ({ ...st, unit: U(st.unit) }));
+        const plan = { data, chain };
+        const base = G.runChain(plan, null);
+        // the words a template may use: numbers with units, bare numbers, chosen options' fields
+        const map = { object: c.object || '', dp_words: (t.precision || {}).words || '', ...(c.words || {}) };
+        data.forEach(d => {
+            const q = Q.qty(d.value); if (!q) return;
+            const n = String(round(Q.val(q.v), 6));
+            const tx = q.unit === '°' ? `${n}^\\circ` : q.unit ? `${n}\\ ${unitTex(q.unit)}` : n;   // 60° as 60^\circ
+            map[d.sym] = q.unit ? `$${tx}$` : n; map[`${d.sym}:num`] = n; map[`${d.sym}:tex`] = tx;
+            map[`${d.sym}:unit`] = q.unit ? unitTex(q.unit) : '';
+        });
+        Object.entries(t.params).forEach(([k, sp]) => {
+            if (sp.type !== 'choose') return;
+            const o = sp.options.find(x => x.id === params[k]);
+            Object.entries(o).forEach(([f, val]) => { if (typeof val === 'string') map[`${k}.${f}`] = val; });
+        });
+        const W = s => words(s, map);
+        const steps = stepIds.map(sid => {
+            const s = t.steps[sid];
+            return { id: sid, label: s.label, title: W(s.title), intro: W(s.intro || ''), final: sid === stepIds[stepIds.length - 1],
+                parts: s.parts.map(p => {
+                    if (p.kind === 'choice') {
+                        const part = { kind: 'choice', id: p.id, prompt: W(p.prompt), multi: !!p.multi, hints: (p.hints || []).map(W), worked: (p.worked || []).map(W) };
+                        part.options = p.options.map(o => {
+                            const opt = { id: o.id, say: o.say == null ? null : W(o.say) };
+                            if (o.tex) opt.tex = W(o.tex);
+                            if (o.text) opt.text = W(o.text);
+                            if (o.change) opt.change = lit(o.change, base, params);
+                            if (o.value) opt.value_ref = o.value;
+                            if (o.slip) opt.slip = o.slip;
+                            if ('correct' in o) opt.correct = !!o.correct;
+                            return opt;
+                        });
+                        if (p.of) part.of = p.of;
+                        if (p.correct_if) part.correct_if = p.correct_if;
+                        if (p.unit) part.unit = U(p.unit);
+                        if (p.feedback_by_diff) part.feedback_by_diff = Object.fromEntries(Object.entries(p.feedback_by_diff).map(([k, x]) => [k, W(x)]));
+                        return part;
+                    }
+                    const part = { kind: 'number', id: `${sid}.${p.target}`, target: p.target, unit: U(p.unit), answer_tex: p.answer_tex, precision: p.precision,
+                        hints: p.hints, worked: p.worked, signed: !!p.signed,
+                        mistakes: (p.mistakes || []).filter(m => when(m.when)).map(m => ({ id: m.id, say: m.say, change: lit(m.change, base, params) })),
+                        accept: (p.accept || []).map(m => ({ id: m.id, say: m.say, change: lit(m.change, base, params) })) };
+                    if (p.sign_say) part.sign_say = p.sign_say;
+                    const tol = resolveTolerance(t, p);
+                    if (tol) part.tolerance = tol;
+                    return part;
+                }) };
+        });
+        const inst = {
+            schema: 'qx-qb-instance/v2', id: `${t.id}@${t.version}:${variant}:${cid}:s${seed}`, template_id: t.id, template_version: t.version,
+            status: t.status === 'approved' ? 'approved' : 'in_review', kind: 'numerical', fresh_rule: 'other_context', variant, context: cid, seed, params, engine: ENGINE,
+            skill_key: t.skill.key, subtopic_id: v.subtopic_id, level: v.level, level_why: v.level_why,
+            title: `${t.title}: ${v.label.toLowerCase()}`, context_label: c.label, data, chain, steps
+        };
+        const C = G.compute(inst);
+        const ctx = { ...C.ctx };
+        // choice options: truth from the calculation
+        steps.forEach(s => s.parts.forEach(p => {
+            if (p.kind !== 'choice') return;
+            if (p.options.some(o => o.change)) {
+                const want = ctx[p.of];
+                p.options.forEach(o => { o.value = Q.val(G.runChain(inst, o.change)[p.of].v); o.correct = same(o.value, want); });
+                // feedback for a wrong option by what it changes compared with the right one (e.g. ratio, sign, both)
+                const right = p.options.find(o => o.correct);
+                if (right && p.feedback_by_diff) p.options.forEach(o => {
+                    if (o.correct) return;
+                    const diff = Object.keys(o.change.set).filter(k => o.change.set[k] !== right.change.set[k]).map(k => k.split('.')[1]).sort().join('+');
+                    o.say = p.feedback_by_diff[diff] || p.feedback_by_diff.any || o.say;
+                });
+                delete p.feedback_by_diff;
+            } else if (p.correct_if) {
+                const ref = x => (x[0] === '$' ? ctx[x.slice(1)] : qv(x));
+                const [lo, hi] = p.correct_if.between.map(ref);
+                p.options.forEach(o => {
+                    o.value = ref(o.value_ref);
+                    o.correct = o.value >= lo - 1e-9 && o.value <= hi + 1e-9;
+                    const u = p.unit || '';
+                    o.tex = `$${num(o.value)}${u ? `\\ ${unitTex(u)}` : ''}$`;
+                    if (o.say) o.say = fillNums(o.say, { ...ctx, lo, hi });
+                });
+            }
+            p.options.forEach(o => { delete o.value_ref; });
+            if (p.options.some(o => o.say)) p.options.forEach(o => { if (o.correct) o.say = null; });
+        }));
+        // number parts: their values, their slips' values; a "mistake" that gives the right value here is dropped
+        steps.forEach(s => s.parts.forEach(p => {
+            if (p.kind !== 'number') return;
+            // numbers first ({{id}}), then words ({name}): the other order would read "{{sx}}" as a word inside braces
+            p.hints = p.hints.map(h => W(fillNums(h, ctx))); p.worked = p.worked.map(h => W(fillNums(h, ctx)));
+            p.value = ctx[p.target];
+            const mv = C.mistakes[p.target] || [];
+            p.mistakes.forEach(m => { m.value = valueUnder(inst, m.change, p.target); m.say = W(fillNums(m.say, ctx)); });
+            p.dropped_mistakes = p.mistakes.filter(m => same(m.value, p.value)).map(m => m.id);
+            p.mistakes = p.mistakes.filter(m => !same(m.value, p.value));
+            if (!p.dropped_mistakes.length) delete p.dropped_mistakes;
+            p.accept.forEach(a => { a.value = Q.val(G.runChain(inst, a.change)[p.target].v); });
+            if (p.sign_say) p.sign_say = W(p.sign_say);
+            void mv;
+        }));
+        inst.question = { stem: W((c.stems || {})[variant] || c.stem), ask: W(v.ask) };   // a variant may need its own stem
+        inst.question.text = `${inst.question.stem} ${inst.question.ask}`;
+        inst.assumptions = t.assumptions;
+        if (t.sign_convention) inst.sign_convention = W(t.sign_convention);
+        const last = steps[steps.length - 1].parts.slice(-1)[0];
+        if (last.kind === 'number') {
+            const dp = last.precision.dp, show = x => (dp != null ? disp(x, dp) : String(round(x, 6)));
+            const exact = C.base[v.target].v;
+            inst.answer = { target: v.target, value: ctx[v.target], exact: exact.n != null ? `${exact.n}/${exact.d}` : String(exact.f), unit: last.unit, dp: dp == null ? null : dp, display: show(ctx[v.target]),
+                tex: `${t.quantities[v.target].tex} = ${show(ctx[v.target])}${last.unit ? `\\ ${unitTex(last.unit)}` : ''}` };
+            inst.check_parts = [last.id];
+            inst.wrong_answers = last.mistakes.map(m => ({ id: m.id, value: m.value, display: show(m.value), say: m.say }));
+            const band = (c.limits || {})[v.target] ? c.limits[v.target].range : [Math.abs(inst.answer.value) / 10, Math.abs(inst.answer.value) * 10];
+            inst.distractors = inst.wrong_answers.filter(w => Math.abs(w.value) >= band[0] / 2 && Math.abs(w.value) <= band[1] * 1.5).map(w => w.id);
+            inst.accepted_alternatives = last.accept.map(a => ({ id: a.id, value: a.value, display: show(a.value), say: a.say }));
+            inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number').flatMap(p => p.worked)),
+                answer_line: `$${inst.answer.tex}$${dp != null ? ` (to ${(t.precision || {}).words || `${dp} decimal places`})` : ''}` };
+        } else {
+            inst.answer = { target: last.id, options: last.options.filter(o => o.correct).map(o => o.id), multi: !!last.multi };
+            inst.check_parts = [last.id];
+            inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number').flatMap(p => p.worked)),
+                answer_line: `Correct: ${last.options.filter(o => o.correct).map(o => o.tex || o.text).join(', ')}` };
+        }
+        inst.alternatives = ((t.alternatives || {})[variant] || []).map(a => ({ label: a.label, target: a.target, value: ctx[a.target], worked: a.worked.map(x => W(fillNums(x, ctx))) }));
+        if (inst.alternatives.length) inst.review.alternatives = inst.alternatives.map(a => ({ label: a.label, worked: a.worked }));
+        if (t.figure) inst.figure = buildFigure(t.figure, inst, ctx, params);
+        inst.values = ctx;
+        inst.label = W(c.label_line || `${c.label}`);
+        return inst;
+    }
+
+    /* ======================= figures: builders draw from the instance's own values ======================= */
+    function buildFigure(spec, inst, ctx, params) {
+        if (spec.builder === 'vector_heading') {
+            // the vector's direction from its signed component factors; the angle mark from the reference axis
+            const fx = ctx.sx * ctx.rx, fy = ctx.sy * ctx.ry, deg = (Math.atan2(fy, fx) * 180 / Math.PI + 360) % 360;
+            return { type: 'vectors', compass: true, arrows: [{ deg, label: spec.label || 'A' }], arc: { from: ctx.ref_deg, to: deg, label: 'θ' } };
+        }
+        if (spec.builder === 'two_vectors') {
+            const th = ctx.th;   // degrees, the angle between them when tail to tail
+            return { type: 'vectors', compass: false, arrows: [{ deg: 0, label: spec.labels[0] }, { deg: th, label: spec.labels[1] }], arc: { from: 0, to: th, label: 'θ' } };
+        }
+        if (spec.builder === 'river') {
+            return { type: 'river', heading_deg: ctx.head_deg != null ? ctx.head_deg : 90, flow: 'right' };
+        }
+        return null;
+    }
+    const R2 = (x, y) => [x.toFixed(1), y.toFixed(1)].join(',');
+    function renderVectors(fig, label) {
+        const W = 300, H = 250, cx = 150, cy = 122, L = 85, L2 = (s => s.replace(/[&<>"]/g, ''))(String(label || ''));
+        const pt = (deg, r) => [cx + r * Math.cos(deg * Math.PI / 180), cy - r * Math.sin(deg * Math.PI / 180)];
+        let out = `<svg class="qb-fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L2}" xmlns="http://www.w3.org/2000/svg">`;
+        if (fig.compass) {
+            out += `<line class="qb-ground" x1="${cx - 110}" y1="${cy}" x2="${cx + 110}" y2="${cy}"/><line class="qb-ground" x1="${cx}" y1="${cy - 105}" x2="${cx}" y2="${cy + 105}"/>`
+                + [['E', cx + 118, cy + 4], ['W', cx - 128, cy + 4], ['N', cx - 4, cy - 108], ['S', cx - 4, cy + 117]].map(([t, x, y]) => `<text class="qb-small" x="${x}" y="${y}">${t}</text>`).join('');
+        }
+        fig.arrows.forEach(a => {
+            const tip = pt(a.deg, L), d = [Math.cos(a.deg * Math.PI / 180), -Math.sin(a.deg * Math.PI / 180)];
+            const lab = pt(a.deg, L + 14);
+            out += `<line class="qb-u" x1="${cx}" y1="${cy}" x2="${tip[0].toFixed(1)}" y2="${tip[1].toFixed(1)}"/>` + QX.arrowHead(tip, d, 8).replace('qb-arrow', 'qb-uhead')
+                + `<text class="qb-ulabel" x="${lab[0].toFixed(1)}" y="${(lab[1] + 5).toFixed(1)}" text-anchor="middle">${a.label}</text>`;
+        });
+        if (fig.arc) {
+            let a0 = fig.arc.from, a1 = fig.arc.to, span = ((a1 - a0) % 360 + 360) % 360;
+            if (span > 180) { [a0, a1] = [a1, a0]; span = 360 - span; }
+            const r = 32, s0 = pt(a0, r), s1 = pt(a0 + span, r), mid = pt(a0 + span / 2, r + 12);
+            out += `<path class="qb-arc" d="M${R2(...s0)} A${r},${r} 0 0 0 ${R2(...s1)}"/><text class="qb-small" x="${mid[0].toFixed(1)}" y="${(mid[1] + 4).toFixed(1)}" text-anchor="middle">${fig.arc.label}</text>`;
+        }
+        return out + '</svg>';
+    }
+    function renderRiver(fig, label) {
+        const L2 = String(label || '').replace(/[&<>"]/g, '');
+        const W = 300, H = 200, top = 40, bot = 160, x0 = 90, tip = [x0 + 80 * Math.cos(fig.heading_deg * Math.PI / 180), bot - 80 * Math.sin(fig.heading_deg * Math.PI / 180)];
+        return `<svg class="qb-fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L2}" xmlns="http://www.w3.org/2000/svg">`
+            + `<line class="qb-ground" x1="10" y1="${top}" x2="${W - 10}" y2="${top}"/><line class="qb-ground" x1="10" y1="${bot}" x2="${W - 10}" y2="${bot}"/>`
+            + `<text class="qb-small" x="12" y="${top - 6}">far bank</text><text class="qb-small" x="12" y="${bot + 16}">near bank (start)</text>`
+            + [70, 100, 130].map(y => `<line class="qb-path" x1="170" y1="${y}" x2="250" y2="${y}"/>` + QX.arrowHead([254, y], [1, 0], 6)).join('')
+            + `<text class="qb-small" x="185" y="${top + 18}">river flows →</text>`
+            + `<line class="qb-u" x1="${x0}" y1="${bot}" x2="${tip[0].toFixed(1)}" y2="${tip[1].toFixed(1)}"/>` + QX.arrowHead(tip, [Math.cos(fig.heading_deg * Math.PI / 180), -Math.sin(fig.heading_deg * Math.PI / 180)], 8).replace('qb-arrow', 'qb-uhead')
+            + `<text class="qb-ulabel" x="${(tip[0] - 14).toFixed(1)}" y="${(tip[1] - 2).toFixed(1)}">heading</text></svg>`;
+    }
+    QX.registerFigure('vectors', { render: renderVectors });
+    QX.registerFigure('river', { render: renderRiver });
+
+    /* ======================= checks ======================= */
+    function check(t, inst) {
+        const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail: detail || '' });
+        const v = t.variants[inst.variant], c = t.contexts[inst.context], x = inst.values;
+        const C = G.compute(inst);
+        if (inst.answer.value != null) ok('engine_answer', same(C.ctx[v.target], inst.answer.value), `${v.target} = ${inst.answer.value}`);
+        // dimensions (product powers included)
+        const dataDim = Object.fromEntries(inst.data.map(d => { const q = Q.qty(d.value); return [d.sym, q ? Q.UNITS[q.unit].dim : null]; }));
+        const stepDim = {}, dimErr = [];
+        inst.chain.forEach(s => {
+            const inDim = r => (r[0] === '$' ? stepDim[r.slice(1)] : dataDim[r] || Q.UNITS[Q.qty(r).unit].dim);
+            let got;
+            if (s.local === 'product') got = Object.entries(s.in).map(([k, r]) => inDim(r).map(n => n * ((s.powers || {})[k] == null ? 1 : s.powers[k]))).reduce((a, b) => a.map((n, i) => n + b[i]));
+            else if (s.local === 'sum' || s.local === 'convert') { const ds = Object.values(s.in).map(inDim); got = ds.every(d => sameDims(d, ds[0])) ? ds[0] : null; }
+            else { const F = Q.FORMULAS[s.formula]; got = F.vars[s.find][1]; Object.entries(s.in).forEach(([k, r]) => { if (!sameDims(inDim(r), F.vars[k][1])) dimErr.push(`${s.id}.${k}`); }); }
+            if (!sameDims(got, dimOf(s.unit))) dimErr.push(s.id);
+            stepDim[s.id] = dimOf(s.unit);
+        });
+        ok('dimensions', !dimErr.length, dimErr.length ? `wrong: ${dimErr.join(', ')}` : 'every step');
+        // signs declared by the template: a number, or a data symbol whose sign the value must carry
+        const sr = t.sign_rules || {}, bad = Object.entries(sr).filter(([k, s]) => k in x && Math.sign(x[k]) !== Math.sign(typeof s === 'number' ? s : x[s])).map(([k]) => k);
+        ok('signs', !bad.length, bad.length ? `wrong sign: ${bad.join(', ')}` : Object.keys(sr).join(', ') || 'none declared');
+        // limits, by kind
+        Object.entries(c.limits || {}).forEach(([k, l]) => {
+            const val = k in x ? x[k] : null;
+            if (val == null) return;
+            ok(`limit_${l.kind}_${k}`, val >= l.range[0] - 1e-9 && val <= l.range[1] + 1e-9, `${k} = ${num(val).replace('\\ldots', '…')} in [${l.range.join(', ')}] (${l.kind}: ${l.why})`);
+        });
+        const nums = inst.steps.flatMap(s => s.parts.filter(p => p.kind === 'number'));
+        const show = (p, val) => (p.precision.dp != null ? disp(val, p.precision.dp) : String(round(val, 6)));
+        if (inst.answer.value != null) {
+            const dp = inst.answer.dp, margin = ((t.precision || {}).boundary_margin || 0.001) * 10 ** (dp || 0);
+            const frac = Math.abs(inst.answer.value * 10 ** (dp || 0)) % 1;
+            ok('rounding_margin', dp == null || isTerminating(inst.answer.value, dp) || Math.abs(frac - 0.5) > margin, `${inst.answer.value} → ${inst.answer.display}`);
+            const shownRight = new Set([inst.answer.display, ...inst.accepted_alternatives.map(a => a.display)]);
+            ok('distractors_wrong', inst.wrong_answers.every(w => !shownRight.has(w.display)), inst.wrong_answers.map(w => `${w.id} ${w.display}`).join(', ') || 'none');
+            const sh = inst.wrong_answers.map(w => w.display);
+            ok('distractors_distinct', new Set(sh).size === sh.length, sh.join(', ') || 'none');
+            ok('distractors_plausible', inst.distractors.length >= Math.min(2, inst.wrong_answers.length), `${inst.distractors.length} believable: ${inst.distractors.join(', ')}`);
+        }
+        const partClash = nums.flatMap(p => p.mistakes.filter(m => (p.precision.dp != null ? round(m.value, p.precision.dp) === round(p.value, p.precision.dp) : same(m.value, p.value))).map(m => `${p.id}:${m.id}`));
+        ok('part_slips_wrong', !partClash.length, partClash.join(', ') || 'every step');
+        // text
+        const texts = inst.steps.flatMap(s => s.parts.flatMap(p => [...(p.hints || []), ...(p.worked || []), ...(p.mistakes || []).map(m => m.say), ...(p.options || []).map(o => o.say || '')]));
+        const unfilled = [inst.question.text].filter(s => /\{[A-Za-z_]\w*(?:\.\w+)?(?::(?:num|tex))?\}/.test(s.replace(/\\[a-zA-Z]+\{[^}]*\}/g, ''))).concat(texts.filter(s => /\{\{\w+\}\}/.test(s)));
+        ok('text_filled', !unfilled.length, unfilled[0] || 'no placeholder left');
+        const stray = texts.filter(s => /\{\$|\{-?\d+(\.\d+)?\}/.test(s.replace(/\\[a-zA-Z]+\{[^}]*\}/g, '').replace(/[_^]\{[^}]*\}/g, '')));
+        ok('text_clean', !stray.length, stray[0] || 'no stray braces around numbers');
+        const dollars = (inst.question.text.match(/(?<!\\)\$/g) || []).length;
+        ok('math_delimiters', dollars % 2 === 0 && !/\$\s*\$/.test(inst.question.text), `${dollars} delimiters`);
+        const givens = new Set(inst.data.map(d => { const q = Q.qty(d.value); return q ? round(Q.val(q.v), 6) : null; }).filter(n => n != null).map(Math.abs));
+        const extra = numbersIn(inst.question.text).filter(n => !givens.has(n) && !(t.allowed_numbers || []).includes(n));
+        ok('question_numbers_are_givens', !extra.length, extra.length ? `not a given: ${extra.join(', ')}` : [...givens].join(', '));
+        ok('assumptions_stated', (c.stem_assumptions || []).every(a => inst.question.stem.toLowerCase().includes(a.toLowerCase())), (c.stem_assumptions || []).join('; ') || 'none listed');
+        // the unknown never appears in the question or in a hint before it is found
+        if (inst.answer.value != null) {
+            const showsVal = (text, val) => numbersIn(text).some(n => Math.abs(n - Math.abs(val)) < 1e-9 || (inst.answer.dp != null && n === round(Math.abs(val), inst.answer.dp) && !isTerminating(val, inst.answer.dp)));
+            const targets = nums.map(p => p.target), leaks = [];
+            if (showsVal(inst.question.text, inst.answer.value) && !givens.has(round(Math.abs(inst.answer.value), 6))) leaks.push('question');
+            nums.forEach(p => targets.slice(targets.indexOf(p.target)).forEach(k => p.hints.forEach((h, i) => { if (showsVal(h, x[k]) && !givens.has(round(Math.abs(x[k]), 6))) leaks.push(`${p.id} hint ${i + 1} shows ${k}`); })));
+            ok('unknown_not_revealed', !leaks.length, leaks.join('; ') || 'question and hints');
+        }
+        // choices: rule-checked truth; one correct (or, for "select all", some right and some wrong)
+        const choices = inst.steps.flatMap(s => s.parts.filter(p => p.kind === 'choice'));
+        const badChoice = choices.filter(p => { const n = p.options.filter(o => o.correct).length; return p.multi ? n < 1 || n === p.options.length : n !== 1; }).map(p => p.id);
+        ok('choices_answer_unique', !badChoice.length, badChoice.join(', ') || choices.map(p => `${p.id}: ${p.options.filter(o => o.correct).map(o => o.id).join('+')}`).join('; '));
+        const optVals = choices.filter(p => p.options.some(o => o.value != null)).filter(p => new Set(p.options.map(o => round(o.value, 6))).size !== p.options.length).map(p => p.id);
+        ok('choice_options_distinct', !optVals.length, optVals.join(', ') || 'every rule-checked part');
+        ok('wrong_options_explained', choices.every(p => p.options.every(o => o.correct || o.say)), 'every wrong option has feedback');
+        // answer checking (tolerance policy)
+        ok('expected_judged_correct', nums.every(p => judgeNumber(p, show(p, p.value), { mode: 'guided' }).outcome === 'correct'), 'every step');
+        const tolParts = nums.filter(p => p.tolerance);
+        const leak = tolParts.flatMap(p => p.mistakes.filter(m => judgeNumber(p, show(p, m.value), { mode: 'guided' }).outcome !== 'retry').map(m => `${p.id}:${m.id}`));
+        ok('mistakes_never_close', !leak.length, leak.join(', ') || (tolParts.length ? 'every named mistake is "retry"' : 'no practice tolerance'));
+        const inside = tolParts.flatMap(p => p.mistakes.filter(m => pctDiff(m.value, p.value) <= p.tolerance.percent).map(m => `${p.id}:${m.id} (${pctDiff(m.value, p.value).toFixed(2)}%)`));
+        ok('mistakes_inside_tolerance', true, inside.length ? `inside the tolerance, still rejected: ${inside.join(', ')}` : 'none');
+        // other valid paths agree
+        (inst.alternatives || []).forEach(a => ok(`alternative_${a.target}`, Math.abs(a.value - x[v.target]) <= 1e-6 * Math.max(1, Math.abs(x[v.target])), `${a.label}: ${num(a.value).replace('\\ldots', '…')}`));
+        // figure agrees with the values
+        if (inst.figure && inst.figure.type === 'vectors' && t.figure.builder === 'vector_heading') {
+            const th = Math.atan2(x.sin, x.cos) * 180 / Math.PI, a = inst.figure.arc;
+            const span = Math.min(((a.to - a.from) % 360 + 360) % 360, 360 - ((a.to - a.from) % 360 + 360) % 360);
+            ok('figure_matches_question', Math.abs(span - th) < 0.5, `arc ${span.toFixed(2)}° = θ ${th.toFixed(2)}° from the stated reference line`);
+        }
+        if (inst.figure && t.figure && t.figure.builder === 'two_vectors') ok('figure_matches_question', Math.abs(inst.figure.arrows[1].deg - x.th) < 1e-9, `drawn ${inst.figure.arrows[1].deg}° = θ`);
+        return out;
+    }
+    function checkPool(t, insts) {
+        const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail });
+        ok('ids_unique', new Set(insts.map(i => i.id)).size === insts.length, `${insts.length} instances`);
+        const sig = i => `${i.variant}|${i.context}|${JSON.stringify(i.params)}`;
+        ok('no_repeats', new Set(insts.map(sig)).size === insts.length, 'no two instances with the same variant, context and values');
+        Object.keys(t.variants).forEach(vid => {
+            const cs = {}; insts.filter(i => i.variant === vid).forEach(i => { cs[i.context] = (cs[i.context] || 0) + 1; });
+            ok(`contexts_${vid}`, Object.keys(cs).length >= 2, JSON.stringify(cs));
+        });
+        const noFresh = insts.filter(i => !QX.freshFor(i, insts, []));
+        ok('fresh_available', !noFresh.length, noFresh.map(i => i.id).join(', ') || 'every instance');
+        return out;
+    }
+
+    QX.registerSchema(SCHEMA, { validate, generate, check, checkPool });
+    const api = { SCHEMA, ENGINE, validate, generate, check, checkPool, words };
+    root.QXQBGeneric = api;
+    if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);

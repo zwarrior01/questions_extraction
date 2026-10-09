@@ -173,11 +173,67 @@ def check_concept(template, inst):
     return errs
 
 
+# ---------- generic families (schema v2): their own closed forms, from the parameters alone ----------
+RATIOS = {"t345": (Fraction(3, 5), Fraction(4, 5)), "t435": (Fraction(4, 5), Fraction(3, 5)), "t7_24": (Fraction(7, 25), Fraction(24, 25))}
+# heading -> (axis θ is measured from, sign of east, sign of north): the geometry written out independently
+HEADINGS = {"N_of_E": ("x", 1, 1), "S_of_E": ("x", 1, -1), "N_of_W": ("x", -1, 1),
+            "W_of_N": ("y", -1, 1), "E_of_N": ("y", 1, 1), "E_of_S": ("y", 1, -1)}
+
+
+def qnum(text):
+    return frac(str(text).split()[0].replace("°", ""))
+
+
+def ref_vec_comp(params):
+    s, c = RATIOS[params["angle"]]
+    axis, ex, ny = HEADINGS[params["heading"]]
+    a = qnum(params["A"])
+    along, across = a * c, a * s
+    return {"x": ex * (along if axis == "x" else across), "y": ny * (across if axis == "x" else along)}
+
+
+def ref_vec_resultant(params):
+    f1, f2 = float(qnum(params["F1"])), float(qnum(params["F2"]))
+    th = {"a60": 60, "a90": 90, "a120": 120}[params["angle"]]
+    r = math.sqrt(f1 * f1 + f2 * f2 + 2 * f1 * f2 * math.cos(math.radians(th)))
+    return {"R": r, "Rmax": f1 + f2, "Rmin": abs(f1 - f2)}
+
+
+GENERIC = {"phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant}
+
+
+def check_generic(template, inst):
+    errs = []
+    ref = GENERIC[template["id"]](inst["params"])
+    for step in inst["steps"]:
+        for p in step["parts"]:
+            if p["kind"] == "number":
+                want = float(ref[p["target"]])
+                if abs(p["value"] - want) > 1e-9 * max(1, abs(want)):
+                    errs.append(f"{p['id']}: engine {p['value']}, reference {want}")
+            elif p["kind"] == "choice" and any("value" in o for o in p["options"]) and p.get("correct_if"):
+                lo, hi = float(ref["Rmin"]), float(ref["Rmax"])     # "which sizes are possible": the triangle inequality
+                want = sorted(o["id"] for o in p["options"] if lo - 1e-9 <= o["value"] <= hi + 1e-9)
+                got = sorted(o["id"] for o in p["options"] if o["correct"])
+                if want != got:
+                    errs.append(f"{p['id']}: engine {got}, reference {want}")
+    if "value" in inst.get("answer", {}) and inst["answer"].get("dp") is not None:
+        t = inst["answer"]["target"]
+        if inst["answer"]["display"] != f"{float(ref[t]):.{inst['answer']['dp']}f}" and inst["answer"]["display"] != half_up(Fraction(ref[t]).limit_denominator(10**9), inst["answer"]["dp"]):
+            errs.append(f"display: engine {inst['answer']['display']}, reference {float(ref[t])}")
+    return errs
+
+
 def check_reference_cases(template):
     """The template's hand-worked cases, recomputed here and compared with the hand values."""
     errs = []
     for case in template.get("reference_cases", []):
-        if template["kind"] == "numerical":
+        if template["id"] in GENERIC:
+            ref = GENERIC[template["id"]](case["params"])
+            for k, hand in case["expect"].items():
+                if abs(float(ref[k]) - float(hand)) > 0.006:
+                    errs.append(f"hand case {case['variant']} {case['params']}: {k} by hand {hand}, reference {float(ref[k])}")
+        elif template["kind"] == "numerical":
             ang = next(a for a in template["angles"] if a["id"] == case["params"]["angle"])
             ref = proj_values(speed_ms(case["params"]["u"]), frac(ang["sin"]), frac(ang["cos"]), accel(template["contexts"][case["context"]]["g"]))
             for k, hand in case["expect"].items():
@@ -212,7 +268,8 @@ def run():
         hand = check_reference_cases(template)
         per = {}
         for inst in pool["instances"]:
-            errs = check_numerical(template, inst) if inst["kind"] == "numerical" else check_concept(template, inst)
+            errs = (check_generic(template, inst) if template["id"] in GENERIC
+                    else check_numerical(template, inst) if inst["kind"] == "numerical" else check_concept(template, inst))
             per[inst["id"]] = errs
             results["failures"] += [f"{inst['id']}: {e}" for e in errs]
         results["failures"] += [f"{template['id']}: {e}" for e in hand]

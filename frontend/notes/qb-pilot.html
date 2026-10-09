@@ -14,13 +14,14 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
     <link rel="stylesheet" href="notes.css?v=20">
     <link rel="stylesheet" href="solve-guided.css?v=4">
-    <link rel="stylesheet" href="qb-solve.css?v=2">
+    <link rel="stylesheet" href="qb-solve.css?v=3">
     <script defer src="math-core.js?v=1"></script>
     <script defer src="math-quantity.js?v=12"></script>
     <script defer src="math-formulas.js?v=7"></script>
-    <script defer src="solve-guided.js?v=6"></script>
-    <script defer src="qb-core.js?v=2"></script>
-    <script defer src="qb-solve.js?v=2"></script>
+    <script defer src="solve-guided.js?v=7"></script>
+    <script defer src="qb-core.js?v=3"></script>
+    <script defer src="qb-generic.js?v=1"></script>
+    <script defer src="qb-solve.js?v=3"></script>
 </head>
 <body>
 <main class="qbp">
@@ -62,7 +63,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     function pool_id(p) { return p.template.replace('@', '.v'); }
 
-    const short = i => i.kind === 'numerical'
+    const short = i => i.label ? i.label.replace(/\$|\\[a-z]+|[{}^]/g, '').replace(/\s+/g, ' ')
+        : i.kind === 'numerical'
         ? `${i.context_label}: ${i.params.u}, sin θ = ${i.data[1].value}`
         : i.variant === 'projectile' ? `Projectile, P ${i.params.phase === 'top' ? 'at the top' : i.params.phase === 'rise' ? 'on the way up' : 'on the way down'}, thrown ${i.params.travel}` : `Circle, ${i.params.sense}, P at ${i.params.phi}°`;
     function renderFamilies() {
@@ -71,7 +73,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return `<section class="qbp-fam"><h2>${esc(t.title)}</h2><p class="gd-sub">${esc(t.skill.name)} · template <code>${esc(t.id)}@${t.version}</code> · status <b>${esc(t.status)}</b></p>
                 ${Object.entries(t.variants).map(([v, vd]) => {
                     const list = pool.instances.filter(i => i.variant === v);
-                    return `<h3 class="gd-h3">${esc(vd.label)} <span class="gd-sub">(${list.length})</span>
+                    return `<h3 class="gd-h3">${esc(vd.label)} <span class="gd-sub">(${list.length}${vd.level ? ` · ${esc(vd.level)}` : ''})</span>
                         <button type="button" class="gd-btn" data-open="${esc(list[0].id)}" data-mode="guided">Start here: guided</button></h3>
                         <ul class="qbp-list">${list.map(i => `<li><span class="qbp-what">${esc(short(i))}</span><span><button type="button" class="gd-btn ghost" data-open="${esc(i.id)}" data-mode="guided">Guided</button> <button type="button" class="gd-btn ghost" data-open="${esc(i.id)}" data-mode="check">Fresh question</button></span></li>`).join('')}</ul>`;
                 }).join('')}</section>`;

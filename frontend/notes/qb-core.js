@@ -25,7 +25,7 @@
     const M = root.QXMath || (node ? require('./math-core.js') : null);
     if (!M) throw new Error('load math-core.js, math-quantity.js, math-formulas.js and solve-guided.js first');
     if (node && !M.qty) require('./math-quantity.js');
-    if (node && !M.qty.FORMULAS.eq1) require('./math-formulas.js');
+    if (node && !M.qty.FORMULAS.newton2) require('./math-formulas.js');   // the full formula library (resultant, river_*, …)
     const G = root.QXGuided || (node ? require('./solve-guided.js') : null);
     const Q = M.qty;
     const ENGINE = 'qb-core/1';
@@ -69,7 +69,14 @@
     const VALUE_OPS = ['times', 'as_unit', 'rounded'];
     const PARAM_SYMS = ['u', 'sin', 'cos', 'g'];
 
+    /* other template schemas (qb-generic.js registers 'qx-qb-template/v2') take over validate, generate and check;
+       the projectile and VA-DIR templates keep schema v1 and the code below, so their pools stay reproducible */
+    const SCHEMAS = {};
+    const schemaOf = t => (t && SCHEMAS[t.schema]) || null;
+    function registerSchema(name, impl) { SCHEMAS[name] = impl; }
+
     function validateTemplate(t) {
+        if (schemaOf(t)) return schemaOf(t).validate(t);
         const e = [];
         const need = (c, m) => { if (!c) e.push(m); };
         need(t && t.schema === 'qx-qb-template/v1', 'schema must be qx-qb-template/v1');
@@ -231,6 +238,7 @@
     }
 
     function generate(t, variant, context, seed, fixed) {
+        if (schemaOf(t)) return schemaOf(t).generate(t, variant, context, seed, fixed);
         if (t.kind === 'concept_choice') return generateConcept(t, variant, seed, fixed);
         const params = fixed || numericalParams(t, context, seed);
         const c = t.contexts[context], v = t.variants[variant], ang = t.angles.find(a => a.id === params.angle);
@@ -423,6 +431,7 @@
     const sameDims = (a, b) => a && b && a.every((x, i) => x === b[i]);
 
     function checkInstance(t, inst) {
+        if (schemaOf(t)) return schemaOf(t).check(t, inst);
         const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail: detail || '' });
         if (inst.kind === 'concept_choice') return checkConcept(t, inst, ok, out);
         const c = t.contexts[inst.context], v = t.variants[inst.variant], dp = t.precision.dp, x = inst.values;
@@ -561,6 +570,7 @@
 
     // a pool: no repeated situation, contexts balanced, every instance has a fresh check to go to
     function checkPool(t, insts) {
+        if (schemaOf(t) && schemaOf(t).checkPool) return schemaOf(t).checkPool(t, insts);
         const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail });
         const ids = insts.map(i => i.id);
         ok('ids_unique', new Set(ids).size === ids.length, `${ids.length} instances`);
@@ -590,7 +600,7 @@
        More than the numbers change: the setting, g and number style, or the whole picture and the questions asked. */
     function freshFor(inst, pool, seen) {
         const done = new Set(seen || []);
-        const cands = pool.filter(i => i.id !== inst.id && !done.has(i.id) && i.template_id === inst.template_id && (inst.kind === 'numerical'
+        const cands = pool.filter(i => i.id !== inst.id && !done.has(i.id) && i.template_id === inst.template_id && (inst.kind === 'numerical' || inst.fresh_rule === 'other_context'
             ? i.variant === inst.variant && i.context !== inst.context : i.variant !== inst.variant));
         if (!cands.length) return null;
         // deterministic: the first candidate after this one's seed, so a student meets a spread of them
@@ -696,6 +706,13 @@
         return v == null || Math.abs(v - part.value) <= 1e-12 * Math.max(1, Math.abs(part.value)) ? null : v;
     }
     function judgeChoice(part, optionId) {
+        if (part.multi) {   // select all that apply: right only when the selected set is exactly the correct set
+            const picked = new Set([].concat(optionId || [])), right = part.options.filter(o => o.correct).map(o => o.id);
+            if (!picked.size) return { kind: 'empty' };
+            const missing = right.filter(id => !picked.has(id)), extra = [...picked].filter(id => !right.includes(id));
+            return !missing.length && !extra.length ? { kind: 'right', picked: [...picked] }
+                : { kind: 'wrong', picked: [...picked], missing, extra, options: part.options.filter(o => extra.includes(o.id)) };
+        }
         const o = part.options.find(z => z.id === optionId);
         if (!o) return { kind: 'empty' };
         return o.correct ? { kind: 'right', option: o } : { kind: 'wrong', option: o };
@@ -726,7 +743,10 @@
         const [x, y] = at, [ux, uy] = unit2(dir), px = -uy, py = ux;
         return `<path class="qb-arrow" d="M${(x + ux * size).toFixed(1)},${(y + uy * size).toFixed(1)} L${(x - ux * size * 0.6 + px * size * 0.7).toFixed(1)},${(y - uy * size * 0.6 + py * size * 0.7).toFixed(1)} L${(x - ux * size * 0.6 - px * size * 0.7).toFixed(1)},${(y - uy * size * 0.6 - py * size * 0.7).toFixed(1)} Z"/>`;
     };
+    const FIGS = {};   // figure types registered by other modules (qb-generic.js): {render(fig, label)}
+    function registerFigure(type, impl) { FIGS[type] = impl; }
     function renderFigure(fig, label) {
+        if (FIGS[fig.type]) return FIGS[fig.type].render(fig, label);
         const f = figureGeometry(fig), L = String(label || '').replace(/[&<>"]/g, '');
         const open = `<svg class="qb-fig" viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${L}" xmlns="http://www.w3.org/2000/svg">`;
         if (f.type === 'ucm') {
@@ -765,8 +785,8 @@
         return `<svg class="qb-dir" viewBox="0 0 40 40" aria-hidden="true"><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>${arrowHead(b, [x, -y], 6)}</svg>`;
     }
 
-    const api = { ENGINE, rng, validateTemplate, generate, checkInstance, checkPool, freshFor, judgeNumber, judgeChoice, parseEntry, pctDiff, carriedValue,
-        renderFigure, figureGeometry, directionIcon, motionAt, numbersIn, round, num, fill };
+    const api = { ENGINE, rng, registerSchema, registerFigure, validateTemplate, generate, checkInstance, checkPool, freshFor, judgeNumber, judgeChoice, parseEntry, pctDiff, carriedValue,
+        renderFigure, figureGeometry, directionIcon, motionAt, numbersIn, round, num, fill, isTerminating, unitTex, qtyTex, arrowHead, unit2 };
     root.QXQB = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

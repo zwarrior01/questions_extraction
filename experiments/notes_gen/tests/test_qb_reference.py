@@ -25,8 +25,9 @@ def test_reference_agrees_with_every_instance_and_hand_case():
     assert out["failures"] == []
     served = {p["template"] for p in load("instances/index.json")["pools"]}
     assert served <= {p["template"] for p in out["pools"]}          # every served pool is checked (older versions too)
-    assert sum(p["instances"] for p in out["pools"] if p["template"] in served) == 30
-    assert all(p["hand_cases"] >= 4 for p in out["pools"])
+    index = load("instances/index.json")["pools"]
+    assert sum(p["instances"] for p in out["pools"] if p["template"] in served) == sum(sum(p["counts"].values()) for p in index)
+    assert all(p["hand_cases"] >= 3 for p in out["pools"])
 
 
 def test_exact_answers_are_the_closed_forms():

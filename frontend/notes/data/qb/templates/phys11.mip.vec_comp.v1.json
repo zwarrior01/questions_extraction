@@ -1,0 +1,614 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.vec_comp",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "title": "Components of a vector",
+ "skill": {
+  "key": "vector_components_signed",
+  "name": "Resolve a vector into east (x) and north (y) components when the angle is measured from different reference lines; give each component its sign",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.5",
+  "subtopic_ids": [
+   "407e7cc9-497d-45db-b2ea-9c09199d9ed1"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Claude (Claude Code session, 2026-10-09), for the owner's review",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Syllabus topic 'resolution of a vector, unit vectors' (NMC NEET UG 2025 Unit 2; NCERT 3.5 in this repo) and standard vector geometry. No bank, Exemplar or textbook item was adapted."
+ },
+ "assumptions": [
+  "East is the positive x direction and north the positive y direction; a component pointing west or south is negative.",
+  "θ is given only through exact values of sin θ and cos θ (3-4-5 and 7-24-25 triangles), so every component is exact.",
+  "The motion is in a horizontal plane (a map view); nothing vertical is involved."
+ ],
+ "sign_convention": "East and north are positive. The answer is a signed component, not a size.",
+ "params": {
+  "A": {
+   "tex": "A",
+   "name": "the vector's magnitude",
+   "unit": "m",
+   "min": 200,
+   "max": 900,
+   "step": 50
+  },
+  "angle": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "t345",
+     "data": {
+      "sin": "0.6",
+      "cos": "0.8"
+     }
+    },
+    {
+     "id": "t435",
+     "data": {
+      "sin": "0.8",
+      "cos": "0.6"
+     }
+    },
+    {
+     "id": "t7_24",
+     "data": {
+      "sin": "0.28",
+      "cos": "0.96"
+     }
+    }
+   ]
+  },
+  "heading": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "N_of_E",
+     "say": "at an angle $\\theta$ north of east",
+     "ref_word": "the east direction",
+     "toward": "north",
+     "x_expr": "A\\cos\\theta",
+     "y_expr": "A\\sin\\theta",
+     "x_sign_word": "positive (east)",
+     "y_sign_word": "positive (north)",
+     "data": {
+      "rx": "@cos",
+      "ry": "@sin",
+      "sx": "1",
+      "sy": "1",
+      "nsx": "-1",
+      "nsy": "-1",
+      "ref_deg": "0"
+     }
+    },
+    {
+     "id": "S_of_E",
+     "say": "at an angle $\\theta$ south of east",
+     "ref_word": "the east direction",
+     "toward": "south",
+     "x_expr": "A\\cos\\theta",
+     "y_expr": "-A\\sin\\theta",
+     "x_sign_word": "positive (east)",
+     "y_sign_word": "negative (south)",
+     "data": {
+      "rx": "@cos",
+      "ry": "@sin",
+      "sx": "1",
+      "sy": "-1",
+      "nsx": "-1",
+      "nsy": "1",
+      "ref_deg": "0"
+     }
+    },
+    {
+     "id": "W_of_N",
+     "say": "at an angle $\\theta$ west of north",
+     "ref_word": "the north direction",
+     "toward": "west",
+     "x_expr": "-A\\sin\\theta",
+     "y_expr": "A\\cos\\theta",
+     "x_sign_word": "negative (west)",
+     "y_sign_word": "positive (north)",
+     "data": {
+      "rx": "@sin",
+      "ry": "@cos",
+      "sx": "-1",
+      "sy": "1",
+      "nsx": "1",
+      "nsy": "-1",
+      "ref_deg": "90"
+     }
+    },
+    {
+     "id": "E_of_N",
+     "say": "at an angle $\\theta$ east of north",
+     "ref_word": "the north direction",
+     "toward": "east",
+     "x_expr": "A\\sin\\theta",
+     "y_expr": "A\\cos\\theta",
+     "x_sign_word": "positive (east)",
+     "y_sign_word": "positive (north)",
+     "data": {
+      "rx": "@sin",
+      "ry": "@cos",
+      "sx": "1",
+      "sy": "1",
+      "nsx": "-1",
+      "nsy": "-1",
+      "ref_deg": "90"
+     }
+    },
+    {
+     "id": "E_of_S",
+     "say": "at an angle $\\theta$ east of south",
+     "ref_word": "the south direction",
+     "toward": "east",
+     "x_expr": "A\\sin\\theta",
+     "y_expr": "-A\\cos\\theta",
+     "x_sign_word": "positive (east)",
+     "y_sign_word": "negative (south)",
+     "data": {
+      "rx": "@sin",
+      "ry": "@cos",
+      "sx": "1",
+      "sy": "-1",
+      "nsx": "-1",
+      "nsy": "1",
+      "ref_deg": "270"
+     }
+    },
+    {
+     "id": "N_of_W",
+     "say": "at an angle $\\theta$ north of west",
+     "ref_word": "the west direction",
+     "toward": "north",
+     "x_expr": "-A\\cos\\theta",
+     "y_expr": "A\\sin\\theta",
+     "x_sign_word": "negative (west)",
+     "y_sign_word": "positive (north)",
+     "data": {
+      "rx": "@cos",
+      "ry": "@sin",
+      "sx": "-1",
+      "sy": "1",
+      "nsx": "1",
+      "nsy": "-1",
+      "ref_deg": "180"
+     }
+    }
+   ]
+  }
+ },
+ "contexts": {
+  "hiker": {
+   "label": "Hiker",
+   "label_line": "Hiker: {A:tex} {heading.say}",
+   "object": "the hiker",
+   "words": {
+    "vec_word": "displacement"
+   },
+   "params": {
+    "A": {
+     "unit": "m",
+     "min": 200,
+     "max": 900,
+     "step": 50
+    }
+   },
+   "stem": "A hiker walks {A} in a straight line from a camp, heading {heading.say}, where $\\sin\\theta = {sin}$ and $\\cos\\theta = {cos}$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
+   "stem_assumptions": [
+    "east as the positive",
+    "north as the positive"
+   ],
+   "limits": {
+    "A": {
+     "range": [
+      200,
+      900
+     ],
+     "kind": "context",
+     "why": "a straight stretch of a walk: a few hundred metres"
+    }
+   }
+  },
+  "drone": {
+   "label": "Drone",
+   "label_line": "Drone: {A:tex} {heading.say}",
+   "object": "the drone",
+   "words": {
+    "vec_word": "velocity"
+   },
+   "params": {
+    "A": {
+     "unit": "m/s",
+     "min": 4,
+     "max": 20,
+     "step": 1
+    }
+   },
+   "stem": "A delivery drone flies horizontally at {A} relative to the ground, heading {heading.say}, where $\\sin\\theta = {sin}$ and $\\cos\\theta = {cos}$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
+   "stem_assumptions": [
+    "east as the positive",
+    "north as the positive"
+   ],
+   "limits": {
+    "A": {
+     "range": [
+      4,
+      20
+     ],
+     "kind": "context",
+     "why": "cruising speeds of small delivery drones (approximate)"
+    }
+   }
+  }
+ },
+ "quantities": {
+  "x": {
+   "tex": "A_x"
+  },
+  "y": {
+   "tex": "A_y"
+  }
+ },
+ "chain": [
+  {
+   "id": "x",
+   "local": "product",
+   "unit": "@A",
+   "in": {
+    "A": "A",
+    "r": "rx",
+    "s": "sx"
+   }
+  },
+  {
+   "id": "y",
+   "local": "product",
+   "unit": "@A",
+   "in": {
+    "A": "A",
+    "r": "ry",
+    "s": "sy"
+   }
+  }
+ ],
+ "sign_rules": {
+  "x": "sx",
+  "y": "sy"
+ },
+ "steps": {
+  "x": {
+   "label": "East component",
+   "title": "Find the east ($x$) component",
+   "intro": "θ is measured from {heading.ref_word}. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "x_rel",
+     "of": "x",
+     "prompt": "Which expression gives the east component $A_x$?",
+     "options": [
+      {
+       "id": "Acos",
+       "tex": "$A\\cos\\theta$",
+       "change": {
+        "set": {
+         "x.r": "cos",
+         "x.s": "1"
+        }
+       },
+       "say": ""
+      },
+      {
+       "id": "Asin",
+       "tex": "$A\\sin\\theta$",
+       "change": {
+        "set": {
+         "x.r": "sin",
+         "x.s": "1"
+        }
+       },
+       "say": ""
+      },
+      {
+       "id": "mAcos",
+       "tex": "$-A\\cos\\theta$",
+       "change": {
+        "set": {
+         "x.r": "cos",
+         "x.s": "-1"
+        }
+       },
+       "say": ""
+      },
+      {
+       "id": "mAsin",
+       "tex": "$-A\\sin\\theta$",
+       "change": {
+        "set": {
+         "x.r": "sin",
+         "x.s": "-1"
+        }
+       },
+       "say": ""
+      }
+     ],
+     "feedback_by_diff": {
+      "r": "This uses the wrong ratio. θ is measured from {heading.ref_word}, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+      "s": "The ratio is right but the sign is not: the east component here is {heading.x_sign_word}.",
+      "r+s": "Both the ratio and the sign need another look: θ is measured from {heading.ref_word}, and the east component here is {heading.x_sign_word}."
+     }
+    },
+    {
+     "kind": "number",
+     "target": "x",
+     "unit": "@A",
+     "answer_tex": "A_x =",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "sign_say": "The size is right, but the sign is not: the east component here is {heading.x_sign_word}.",
+     "hints": [
+      "Sketch it: start along {heading.ref_word} and turn through θ towards the {heading.toward}. Is the arrow's tip east or west of the start?",
+      "$A_x = {heading.x_expr}$, with $A = {A:tex}$."
+     ],
+     "worked": [
+      "$A_x = {heading.x_expr} = ({{sx}}) \\times {{A}} \\times {{rx}} = {{x}}\\ {A:unit}$"
+     ],
+     "mistakes": [
+      {
+       "id": "swap",
+       "change": {
+        "set": {
+         "x.r": "ry"
+        }
+       },
+       "say": "This is what the other ratio gives. θ is measured from {heading.ref_word}: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
+      },
+      {
+       "id": "sign",
+       "change": {
+        "set": {
+         "x.s": "nsx"
+        }
+       },
+       "say": "This has the right size and the opposite sign. The east component here is {heading.x_sign_word}."
+      },
+      {
+       "id": "swap_sign",
+       "change": {
+        "set": {
+         "x.r": "ry",
+         "x.s": "nsx"
+        }
+       },
+       "say": "This value has both the other ratio and the opposite sign."
+      },
+      {
+       "id": "whole",
+       "change": {
+        "set": {
+         "x.r": "1"
+        }
+       },
+       "say": "This is the whole magnitude with a sign; a component is only part of it."
+      }
+     ]
+    }
+   ]
+  },
+  "y": {
+   "label": "North component",
+   "title": "Find the north ($y$) component",
+   "intro": "θ is measured from {heading.ref_word}. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "y_rel",
+     "of": "y",
+     "prompt": "Which expression gives the north component $A_y$?",
+     "options": [
+      {
+       "id": "Acos",
+       "tex": "$A\\cos\\theta$",
+       "change": {
+        "set": {
+         "y.r": "cos",
+         "y.s": "1"
+        }
+       },
+       "say": ""
+      },
+      {
+       "id": "Asin",
+       "tex": "$A\\sin\\theta$",
+       "change": {
+        "set": {
+         "y.r": "sin",
+         "y.s": "1"
+        }
+       },
+       "say": ""
+      },
+      {
+       "id": "mAcos",
+       "tex": "$-A\\cos\\theta$",
+       "change": {
+        "set": {
+         "y.r": "cos",
+         "y.s": "-1"
+        }
+       },
+       "say": ""
+      },
+      {
+       "id": "mAsin",
+       "tex": "$-A\\sin\\theta$",
+       "change": {
+        "set": {
+         "y.r": "sin",
+         "y.s": "-1"
+        }
+       },
+       "say": ""
+      }
+     ],
+     "feedback_by_diff": {
+      "r": "This uses the wrong ratio. θ is measured from {heading.ref_word}, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+      "s": "The ratio is right but the sign is not: the north component here is {heading.y_sign_word}.",
+      "r+s": "Both the ratio and the sign need another look: θ is measured from {heading.ref_word}, and the north component here is {heading.y_sign_word}."
+     }
+    },
+    {
+     "kind": "number",
+     "target": "y",
+     "unit": "@A",
+     "answer_tex": "A_y =",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "sign_say": "The size is right, but the sign is not: the north component here is {heading.y_sign_word}.",
+     "hints": [
+      "Sketch it: start along {heading.ref_word} and turn through θ towards the {heading.toward}. Is the arrow's tip north or south of the start?",
+      "$A_y = {heading.y_expr}$, with $A = {A:tex}$."
+     ],
+     "worked": [
+      "$A_y = {heading.y_expr} = ({{sy}}) \\times {{A}} \\times {{ry}} = {{y}}\\ {A:unit}$"
+     ],
+     "mistakes": [
+      {
+       "id": "swap",
+       "change": {
+        "set": {
+         "y.r": "rx"
+        }
+       },
+       "say": "This is what the other ratio gives. θ is measured from {heading.ref_word}: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
+      },
+      {
+       "id": "sign",
+       "change": {
+        "set": {
+         "y.s": "nsy"
+        }
+       },
+       "say": "This has the right size and the opposite sign. The north component here is {heading.y_sign_word}."
+      },
+      {
+       "id": "swap_sign",
+       "change": {
+        "set": {
+         "y.r": "rx",
+         "y.s": "nsy"
+        }
+       },
+       "say": "This value has both the other ratio and the opposite sign."
+      },
+      {
+       "id": "whole",
+       "change": {
+        "set": {
+         "y.r": "1"
+        }
+       },
+       "say": "This is the whole magnitude with a sign; a component is only part of it."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "find_x": {
+   "label": "East component",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "target": "x",
+   "steps": [
+    "x"
+   ],
+   "ask": "What is the east ($x$) component of {object}'s {vec_word}? Give it with its sign.",
+   "level": "foundational",
+   "level_why": "One relation; the reference line and the sign change from question to question."
+  },
+  "find_y": {
+   "label": "North component",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "target": "y",
+   "steps": [
+    "y"
+   ],
+   "ask": "What is the north ($y$) component of {object}'s {vec_word}? Give it with its sign.",
+   "level": "foundational",
+   "level_why": "One relation; the reference line and the sign change from question to question."
+  }
+ },
+ "review": {
+  "find_x": "Measure θ from {heading.ref_word}: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the east component its sign: east positive, west negative.",
+  "find_y": "Measure θ from {heading.ref_word}: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the north component its sign: north positive, south negative."
+ },
+ "figure": {
+  "builder": "vector_heading",
+  "label": "A"
+ },
+ "fresh": "Same component, the other context (hiker ↔ drone), so the quantity, its unit and usually the heading change.",
+ "reference_cases": [
+  {
+   "variant": "find_x",
+   "context": "hiker",
+   "params": {
+    "A": "500 m",
+    "angle": "t345",
+    "heading": "N_of_E"
+   },
+   "expect": {
+    "x": "400"
+   },
+   "worked_by_hand": "north of east: x = 500 × 0.8 = 400 m"
+  },
+  {
+   "variant": "find_y",
+   "context": "hiker",
+   "params": {
+    "A": "500 m",
+    "angle": "t345",
+    "heading": "N_of_E"
+   },
+   "expect": {
+    "y": "300"
+   },
+   "worked_by_hand": "north of east: y = 500 × 0.6 = 300 m"
+  },
+  {
+   "variant": "find_x",
+   "context": "hiker",
+   "params": {
+    "A": "500 m",
+    "angle": "t345",
+    "heading": "W_of_N"
+   },
+   "expect": {
+    "x": "-300"
+   },
+   "worked_by_hand": "west of north: x = −500 × sin θ = −300 m"
+  },
+  {
+   "variant": "find_y",
+   "context": "drone",
+   "params": {
+    "A": "10 m/s",
+    "angle": "t7_24",
+    "heading": "E_of_S"
+   },
+   "expect": {
+    "y": "-9.6"
+   },
+   "worked_by_hand": "east of south: y = −10 × cos θ = −9.6 m/s (x = +2.8 m/s)"
+  }
+ ]
+}

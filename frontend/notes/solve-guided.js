@@ -37,8 +37,13 @@
                 if (!q) throw new Error(`${s.id}: no value for ${k} (${r})`);
                 inp[k] = q;
             }
-            if (s.local === 'product') {   // F × (a ratio the question states)
-                out[s.id] = { v: Object.values(inp).reduce((acc, q) => Q.R.mul(acc, q.v), Q.num('1')), unit: Q.unitKey(s.unit) };
+            if (s.local === 'product') {   // F × (a ratio the question states); optional whole-number powers: v² / r = {v: 2, r: -1}
+                const pw = s.powers || {};
+                out[s.id] = { v: Object.entries(inp).reduce((acc, [k, q]) => {
+                    const n = pw[k] == null ? 1 : pw[k];
+                    for (let i = 0; i < Math.abs(n); i++) acc = n > 0 ? Q.R.mul(acc, q.v) : Q.R.div(acc, q.v);
+                    return acc;
+                }, Q.num('1')), unit: Q.unitKey(s.unit) };
             } else if (s.local === 'sum') {   // N = mg − F sin θ: signed terms of one unit
                 out[s.id] = { v: Object.entries(inp).reduce((acc, [k, q]) => Q.R.add(acc, Q.R.mul(Q.num(String(sign[`${s.id}.${k}`] || s.signs[k])), q.v)), Q.num('0')), unit: Q.unitKey(s.unit) };
             } else if (s.local === 'convert') {   // 72 km/h → 20 m/s: the one input in the step's unit, exactly

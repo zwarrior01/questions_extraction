@@ -17,11 +17,15 @@ const ROOT = path.resolve(__dirname, '../..');
 const NOTES = path.join(ROOT, 'frontend/notes');
 const QB = path.join(NOTES, 'data/qb');
 const QX = require(path.join(NOTES, 'qb-core.js'));
+require(path.join(NOTES, 'qb-generic.js'));   // registers the generic schema (qx-qb-template/v2)
 
 // the reduced Phase A: ~20 numerical (10 per variant) and 10 conceptual (5 per variant)
 const PLAN = {
     'phys11.mip.proj_level': { version: 2, per: { find_T: 10, find_R: 10 } },
-    'phys11.mip.va_dir': { version: 1, per: { projectile: 5, ucm: 5 } }
+    'phys11.mip.va_dir': { version: 1, per: { projectile: 5, ucm: 5 } },
+    // expansion, batch 1 (generic schema): a few representative instances per variant, reviewed before pools grow
+    'phys11.mip.vec_comp': { version: 1, per: { find_x: 4, find_y: 4 } },
+    'phys11.mip.vec_resultant': { version: 1, per: { find_R: 4, possible_R: 4 } }
 };
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -48,7 +52,7 @@ function buildPool(t, per) {
     const instances = [], rejected = {}, seen = new Set();
     const sig = i => (i.kind === 'numerical' ? `${i.variant}|${i.context}|${i.params.u}|${i.params.angle}` : `${i.variant}|${i.situation}`);
     for (const [variant, want] of Object.entries(per)) {
-        const contexts = t.kind === 'numerical' ? Object.keys(t.contexts) : [variant];
+        const contexts = t.contexts ? Object.keys(t.contexts) : [variant];
         const seeds = Object.fromEntries(contexts.map(c => [c, 0]));
         let made = 0, turn = 0;
         while (made < want) {
@@ -60,9 +64,12 @@ function buildPool(t, per) {
             const failed = checks.filter(c => !c.ok).map(c => c.id);
             if (seen.has(sig(inst))) failed.push('repeat');
             // variety: a launch speed (or situation) at most once per variant and context
-            if (inst.kind === 'numerical' && instances.some(i => i.variant === variant && i.context === context && i.params.u === inst.params.u)) failed.push('repeat_speed');
+            const v1 = t.schema === 'qx-qb-template/v1';   // the projectile pool's own variety rules
+            if (v1 && inst.kind === 'numerical' && instances.some(i => i.variant === variant && i.context === context && i.params.u === inst.params.u)) failed.push('repeat_speed');
             // and the launch angles shared out: none more than its fair share (rounded up) plus one in a variant
-            if (inst.kind === 'numerical' && instances.filter(i => i.variant === variant && i.params.angle === inst.params.angle).length >= Math.ceil(want / t.angles.length) + 1) failed.push('angle_overused');
+            if (v1 && inst.kind === 'numerical' && instances.filter(i => i.variant === variant && i.params.angle === inst.params.angle).length >= Math.ceil(want / t.angles.length) + 1) failed.push('angle_overused');
+            // generic families: no repeated main value within a variant and context (e.g. the same magnitude twice)
+            if (!v1 && t.params && instances.some(i => i.variant === variant && i.context === context && Object.keys(t.params).filter(k => t.params[k].type !== 'choose').every(k => i.params[k] === inst.params[k]))) failed.push('repeat_values');
             if (failed.length) { failed.forEach(f => { rejected[f] = (rejected[f] || 0) + 1; }); continue; }
             seen.add(sig(inst));
             inst.checks = checks;
@@ -95,6 +102,10 @@ function build() {
             instance_checks_ok: instances.every(i => i.checks.every(c => c.ok)), rejected_seeds: rejected });
         if (!hand.every(h => h.ok)) throw new Error(`${id}: hand-worked reference cases disagree: ${JSON.stringify(hand.filter(h => !h.ok))}`);
         if (!poolChecks.every(c => c.ok)) throw new Error(`${id}: pool checks fail: ${JSON.stringify(poolChecks.filter(c => !c.ok))}`);
+        // every subtopic named must exist in the chapter's taxonomy (the repo manifest), never a made-up id
+        const known = new Set(readJSON(path.join(NOTES, 'data/chapters/0c443508-6b4d-40ed-9b39-957189f55164/manifest.json')).topics.flatMap(x => x.subtopics.map(s => s.id)));
+        const unknown = [...new Set([...instances.map(i => i.subtopic_id), ...((t.skill || {}).subtopic_ids || [])])].filter(sid => sid && !known.has(sid));
+        if (unknown.length) throw new Error(`${id}: subtopic ids not in the chapter manifest: ${unknown.join(', ')}`);
     }
     files[path.join(QB, 'instances', 'index.json')] = JSON.stringify({ schema: 'qx-qb-index/v1', pools: summary }, null, 1) + '\n';
     return { files, summary };
@@ -107,18 +118,20 @@ function reviewSheet(files, reference) {
     const refBy = {}; reference.pools.forEach(p => Object.assign(refBy, p.per_instance));
     const tick = ok => (ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>');
     const part = p => {
-        if (p.kind === 'choice') return `<div class="part"><p class="lab">Choice: ${esc(p.prompt)}</p><ul>${p.options.map(o => `<li>${o.correct ? '<b>✓</b> ' : '✗ '}${o.tex ? esc(o.tex) : esc(o.text)}${o.say ? `<div class="fb">Feedback: ${esc(o.say)}</div>` : ''}</li>`).join('')}</ul>${p.hints && p.hints.length ? `<p class="lab">Hints</p><ol>${p.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}</div>`;
+        if (p.kind === 'choice') return `<div class="part"><p class="lab">${p.multi ? 'Select all that apply' : 'Choice'}${p.of || p.correct_if ? ' (truth computed from the calculation)' : ''}: ${esc(p.prompt)}</p><ul>${p.options.map(o => `<li>${o.correct ? '<b>✓</b> ' : '✗ '}${o.tex ? esc(o.tex) : esc(o.text)}${o.say ? `<div class="fb">Feedback: ${esc(o.say)}</div>` : ''}</li>`).join('')}</ul>${p.hints && p.hints.length ? `<p class="lab">Hints</p><ol>${p.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}</div>`;
         return `<div class="part"><p class="lab">Enter $${esc(p.answer_tex)}$ … ${esc(p.unit)} · correct value <b>${esc(QX.num(p.value).replace('\\ldots', '…'))}</b>${p.precision.dp != null ? ` (asked to ${p.precision.dp} d.p.: ${esc(QX.round(p.value, p.precision.dp).toFixed(p.precision.dp))})` : ' (exact)'}</p>
             <p class="lab">Answer checking</p><p>${p.tolerance ? `Practice tolerance ${p.tolerance.percent}% in ${esc(p.tolerance.modes.join(', '))} mode only: a value within it that the ordinary rule does not accept is "close enough to continue" (never "correct"). Named mistakes are always "needs another attempt"${p.mistakes.filter(m => QX.pctDiff(m.value, p.value) <= p.tolerance.percent).length ? `, including these inside the tolerance: ${esc(p.mistakes.filter(m => QX.pctDiff(m.value, p.value) <= p.tolerance.percent).map(m => `${m.id} (${QX.pctDiff(m.value, p.value).toFixed(2)}%)`).join(', '))}` : ''}.` : 'No practice tolerance: the declared rule only (exact, or the stated decimal places by half-up rounding).'}</p>
             <p class="lab">Hints (shown one at a time, only when asked)</p><ol>${p.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
             <p class="lab">Worked step (only when asked)</p>${p.worked.map(w => `<p>${esc(w)}</p>`).join('')}
             ${p.mistakes.length ? `<p class="lab">Recognised wrong values (feedback is worded as a possibility)</p><table><tr><th>Mistake</th><th>Value</th><th>Feedback</th></tr>${p.mistakes.map(m => `<tr><td>${esc(m.id)}</td><td>${esc(p.precision.dp != null ? QX.round(m.value, p.precision.dp).toFixed(p.precision.dp) : QX.num(m.value))}</td><td>${esc(m.say)}</td></tr>`).join('')}</table>` : ''}
+            ${(p.dropped_mistakes || []).length ? `<p class="lab">Mistakes left out here (they give the right value in this instance)</p><p>${esc(p.dropped_mistakes.join(', '))}</p>` : ''}
             ${(p.accept || []).length ? `<p class="lab">Also accepted</p><ul>${p.accept.map(a => `<li>${esc(a.id)}: ${esc(QX.round(a.value, p.precision.dp).toFixed(p.precision.dp))}: ${esc(a.say)}</li>`).join('')}</ul>` : ''}</div>`;
     };
     const card = (i, n) => {
         const ref = refBy[i.id] || ['not checked by the reference'];
         const figure = QX.renderFigure(i.figure, 'Figure for this question');
         return `<section class="inst" id="${esc(i.id)}"><h3>${n}. ${esc(i.title)} <small>${esc(i.context_label)} · seed ${i.seed}</small></h3>
+            ${i.level ? `<p class="meta">Level: <b>${esc(i.level)}</b> (${esc(i.level_why)})</p>` : ''}
             <p class="meta"><code>${esc(i.id)}</code> · status <b>${esc(i.status)}</b> · template ${esc(i.template_id)}@${i.template_version} · subtopic <code>${esc(i.subtopic_id)}</code> · params <code>${esc(JSON.stringify(i.params))}</code></p>
             <div class="row"><div class="q"><p class="lab">Question</p><p>${esc(i.question.stem)}</p><p><b>${esc(i.question.ask)}</b></p></div><div class="fig">${figure}</div></div>
             <p class="lab">Assumptions</p><ul>${i.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
@@ -127,6 +140,7 @@ function reviewSheet(files, reference) {
             ${i.wrong_answers ? `<p class="lab">Distractors (believable sizes in this context)</p><p>${i.wrong_answers.filter(w => i.distractors.includes(w.id)).map(w => `${esc(w.display)} (${esc(w.id)})`).join(' · ')}</p><p class="lab">Every recognised wrong answer (used for feedback)</p><p>${i.wrong_answers.map(w => `${esc(w.display)} (${esc(w.id)})`).join(' · ')}${i.accepted_alternatives.length ? ` · also accepted: ${i.accepted_alternatives.map(a => `${esc(a.display)} (${esc(a.id)})`).join(', ')}` : ''}</p>` : ''}
             <details open><summary>Solving path (${i.steps.length} steps; the fresh check asks only: ${esc(i.check_parts.join(', '))})</summary>${i.steps.map((s, k) => `<div class="step"><p class="sh">Step ${k + 1}: ${esc(s.title || s.label)}</p>${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ''}${s.parts.map(part).join('')}</div>`).join('')}</details>
             <p class="lab">Explanation shown at the end</p><p>${esc(i.review.summary)}</p>
+            ${(i.review.alternatives || []).map(a => `<p class="lab">Another valid path: ${esc(a.label)}</p><ol>${a.worked.map(w => `<li>${esc(w)}</li>`).join('')}</ol>`).join('')}
             ${i.review.worked ? `<ol>${i.review.worked.map(w => `<li>${esc(w)}</li>`).join('')}</ol>` : ''}
             <p class="lab">Fresh check after this one</p><p><code>${esc(i.fresh_check)}</code></p>
             <details><summary>Automatic checks: ${i.checks.filter(c => c.ok).length}/${i.checks.length} pass · independent reference: ${ref.length ? 'DISAGREES' : 'agrees'}</summary><table>${i.checks.map(c => `<tr><td>${tick(c.ok)}</td><td>${esc(c.id)}</td><td>${esc(c.detail)}</td></tr>`).join('')}${ref.map(r => `<tr><td>${tick(false)}</td><td>reference</td><td>${esc(r)}</td></tr>`).join('')}</table></details>
