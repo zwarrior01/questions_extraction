@@ -1,0 +1,792 @@
+{
+ "id": "d8c6cfe4-1b2a-4ac8-aee3-912ac3db9f64",
+ "version": 3,
+ "about": "Guided-solve prototype for ONE question (solve-guided.html). 'source' is the stored question row, copied read-only from the question bank; the rest is the teaching plan. Numbers in the text are {{ids}} computed by solve-guided.js.",
+ "source": {
+  "_snapshot": "copied read-only from the question bank, 2026-10-09 (fields the prototype uses only)",
+  "id": "d8c6cfe4-1b2a-4ac8-aee3-912ac3db9f64",
+  "question_text": "A block of mass $10 \\, \\text{kg}$ on a rough horizontal surface with coefficient of kinetic friction $\\mu_k = 0.4$ is pulled by a constant force $F = 60 \\, \\text{N}$ directed at $37^\\circ$ above the horizontal. Given $\\sin 37^\\circ = 0.6$, $\\cos 37^\\circ = 0.8$ and $g = 10 \\, \\text{m/s}^2$, what is the acceleration of the block?",
+  "question_type": "mcq",
+  "correct_answer": "$2.24 \\, \\text{m/s}^2$",
+  "question_data": {
+   "options": [
+    "$2.24 \\, \\text{m/s}^2$",
+    "$1.20 \\, \\text{m/s}^2$",
+    "$0.80 \\, \\text{m/s}^2$",
+    "$4.80 \\, \\text{m/s}^2$"
+   ],
+   "correct_answer": "$2.24 \\, \\text{m/s}^2$"
+  },
+  "explanation": {
+   "steps": [
+    {
+     "text": "$N = mg - F\\sin 37^\\circ = 10 \\times 10 - 60 \\times 0.6 = 100 - 36 = 64 \\, \\text{N}$.",
+     "title": "Normal reaction",
+     "step_number": 1
+    },
+    {
+     "text": "$f_k = \\mu_k N = 0.4 \\times 64 = 25.6 \\, \\text{N}$.",
+     "title": "Kinetic friction",
+     "step_number": 2
+    },
+    {
+     "text": "Forward component $F\\cos 37^\\circ = 60 \\times 0.8 = 48 \\, \\text{N}$. Net force $F_{net} = 48 - 25.6 = 22.4 \\, \\text{N}$. Hence $a = F_{net}/m = 22.4/10 = 2.24 \\, \\text{m/s}^2$.",
+     "title": "Horizontal dynamics",
+     "step_number": 3
+    }
+   ],
+   "summary": "Vertical component of pull reduces normal reaction to $N = mg - F\\sin\\theta$, so kinetic friction $\\mu_k N$ is reduced. Net horizontal force $F\\cos\\theta - \\mu_k N$ gives acceleration.",
+   "definition": "On horizontal plane with angled pull: $N = mg - F\\sin\\theta$, $f_k = \\mu_k N$ opposite motion, $a = (F\\cos\\theta - f_k)/m$.",
+   "common_mistake": "Taking $N = mg$ and getting $f_k = 40 \\, \\text{N}$ leading to $a = 0.8 \\, \\text{m/s}^2$, or using $\\mu_s$ instead of $\\mu_k$ once block is moving, or incorrectly adding $F\\sin\\theta$ to $N$ as in pushing case."
+  },
+  "taxonomy": {
+   "subject": "Physics",
+   "chapter": "Laws Of Motion",
+   "chapter_order": 4,
+   "chapter_id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
+   "topic": "4.9 Common forces in mechanics",
+   "subtopic": "Friction - laws of static and kinetic friction"
+  }
+ },
+ "title": "Pulled at an angle across a rough floor",
+ "data": [
+  {
+   "sym": "m",
+   "tex": "m",
+   "name": "mass of the block",
+   "value": "10 kg",
+   "card": "10\\ \\text{kg}",
+   "dim": "mass",
+   "phrase": "$10 \\, \\text{kg}$"
+  },
+  {
+   "sym": "mu",
+   "tex": "\\mu_k",
+   "name": "coefficient of kinetic friction",
+   "value": "0.4",
+   "card": "0.4",
+   "dim": "number",
+   "phrase": "$\\mu_k = 0.4$"
+  },
+  {
+   "sym": "F",
+   "tex": "F",
+   "name": "the pull",
+   "value": "60 N",
+   "card": "60\\ \\text{N}",
+   "dim": "force",
+   "phrase": "$F = 60 \\, \\text{N}$"
+  },
+  {
+   "sym": "th",
+   "tex": "\\theta",
+   "name": "angle of the pull above the horizontal",
+   "value": "37°",
+   "card": "37^\\circ",
+   "dim": "angle",
+   "phrase": "$37^\\circ$",
+   "display_only": true
+  },
+  {
+   "sym": "sin",
+   "tex": "\\sin\\theta",
+   "name": "sine of the angle",
+   "value": "0.6",
+   "card": "0.6",
+   "dim": "number",
+   "phrase": "$\\sin 37^\\circ = 0.6$"
+  },
+  {
+   "sym": "cos",
+   "tex": "\\cos\\theta",
+   "name": "cosine of the angle",
+   "value": "0.8",
+   "card": "0.8",
+   "dim": "number",
+   "phrase": "$\\cos 37^\\circ = 0.8$"
+  },
+  {
+   "sym": "g",
+   "tex": "g",
+   "name": "acceleration due to gravity",
+   "value": "10 m/s^2",
+   "card": "10\\ \\text{m/s}^2",
+   "dim": "acceleration",
+   "phrase": "$g = 10 \\, \\text{m/s}^2$"
+  },
+  {
+   "sym": "a",
+   "tex": "a",
+   "name": "acceleration of the block",
+   "unknown": true,
+   "card": "?",
+   "dim": "acceleration",
+   "phrase": "what is the acceleration of the block?"
+  }
+ ],
+ "dims": {
+  "mass": "a mass (kg)",
+  "number": "a pure number",
+  "force": "a force (N)",
+  "angle": "an angle",
+  "acceleration": "an acceleration (m/s²)"
+ },
+ "chain": [
+  {
+   "id": "Fx",
+   "tex": "F\\cos\\theta",
+   "name": "part of the pull along the floor",
+   "unit": "N",
+   "local": "product",
+   "in": {
+    "F": "F",
+    "r": "cos"
+   }
+  },
+  {
+   "id": "Fy",
+   "tex": "F\\sin\\theta",
+   "name": "part of the pull lifting the block",
+   "unit": "N",
+   "local": "product",
+   "in": {
+    "F": "F",
+    "r": "sin"
+   }
+  },
+  {
+   "id": "mg",
+   "tex": "mg",
+   "name": "weight",
+   "unit": "N",
+   "formula": "weight",
+   "find": "Wt",
+   "in": {
+    "m": "m",
+    "g": "g"
+   }
+  },
+  {
+   "id": "N",
+   "tex": "N",
+   "name": "normal reaction",
+   "unit": "N",
+   "local": "sum",
+   "in": {
+    "W": "$mg",
+    "L": "$Fy"
+   },
+   "signs": {
+    "W": 1,
+    "L": -1
+   }
+  },
+  {
+   "id": "f",
+   "tex": "f_k",
+   "name": "kinetic friction",
+   "unit": "N",
+   "formula": "friction",
+   "find": "fr",
+   "in": {
+    "mu": "mu",
+    "Nr": "$N"
+   }
+  },
+  {
+   "id": "Fnet",
+   "tex": "F_{\\text{net}}",
+   "name": "horizontal resultant",
+   "unit": "N",
+   "formula": "net_force",
+   "find": "F",
+   "in": {
+    "Fa": "$Fx",
+    "fr": "$f"
+   }
+  },
+  {
+   "id": "a",
+   "tex": "a",
+   "name": "acceleration",
+   "unit": "m/s^2",
+   "formula": "newton2",
+   "find": "a",
+   "in": {
+    "F": "$Fnet",
+    "m": "m"
+   }
+  }
+ ],
+ "local_note": "F sin θ, F cos θ and N = mg − F sin θ are computed here, with the question's sin 37° = 0.6 and cos 37° = 0.8, using the engine's exact arithmetic. The engine's normal_pull formula takes the angle and computes sin 37° = 0.6018 itself, which would give N = 63.89 N; it has no input for a stated ratio.",
+ "derived": {
+  "f_mg": {
+   "of": "f",
+   "change": {
+    "set": {
+     "N.L": "0 N"
+    }
+   }
+  },
+  "a_mg": {
+   "of": "a",
+   "change": {
+    "set": {
+     "N.L": "0 N"
+    }
+   }
+  },
+  "a_nofr": {
+   "of": "a",
+   "change": {
+    "set": {
+     "Fnet.fr": "0 N"
+    }
+   }
+  }
+ },
+ "help": {
+  "forces": {
+   "label": "Show the forces",
+   "figure": false,
+   "text": [
+    "Four forces act on the sliding block: its weight $mg$ (down), the normal reaction $N$ from the floor (up), the pull $F$ at $37^\\circ$ above the horizontal, and kinetic friction $f_k$ (backwards).",
+    "There is no extra forward force keeping it moving. The friction is kinetic because the block slides; that is why the question gives $\\mu_k$."
+   ],
+   "light": [
+    "mg",
+    "N",
+    "F",
+    "fk"
+   ]
+  },
+  "split": {
+   "label": "Why split the pull?",
+   "text": [
+    "The pull is the only slanting force. Split it into a part along the floor and a part straight up.",
+    "Along the floor: $F\\cos\\theta = {{F}} \\times {{cos}} = {{Fx}}\\ \\text{N}$. Up: $F\\sin\\theta = {{F}} \\times {{sin}} = {{Fy}}\\ \\text{N}$. The question gives $\\cos 37^\\circ = 0.8$ and $\\sin 37^\\circ = 0.6$, so use those values.",
+    "Cosine goes with the side next to the angle. The angle is measured from the floor, so the part along the floor is $F\\cos\\theta$."
+   ],
+   "light": [
+    "F",
+    "components"
+   ]
+  },
+  "sense": {
+   "label": "Does the answer make sense?",
+   "text": [
+    "The block stays on the floor: the upward pull, ${{Fy}}\\ \\text{N}$, is less than the weight, ${{mg}}\\ \\text{N}$.",
+    "It speeds up: the forward pull, ${{Fx}}\\ \\text{N}$, is more than friction, ${{f}}\\ \\text{N}$.",
+    "It is less than ${{a_nofr}}\\ \\text{m/s}^2$, the value with no friction, and more than ${{a_mg}}\\ \\text{m/s}^2$, the value if $N$ were $mg$. The rope's upward pull lowers $N$, so friction is smaller."
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "data",
+   "label": "Givens",
+   "kind": "match",
+   "title": "Match the data to the quantities",
+   "intro": "Pick a value card, then the quantity it belongs to. One quantity is the unknown.",
+   "hints": [
+    "Units help: kg is a mass, N is a force, m/s² is an acceleration. Three cards are plain numbers; the question names each of them.",
+    "The card $?$ goes with what the question asks for."
+   ],
+   "worked": [
+    "$m = 10\\ \\text{kg}$, $\\mu_k = 0.4$, $F = 60\\ \\text{N}$, $\\theta = 37^\\circ$ with $\\sin\\theta = 0.6$ and $\\cos\\theta = 0.8$, $g = 10\\ \\text{m/s}^2$, and $a = ?$"
+   ]
+  },
+  {
+   "id": "N",
+   "label": "Normal reaction",
+   "help": [
+    "forces",
+    "split"
+   ],
+   "title": "Find the normal reaction",
+   "intro": "The block neither lifts off nor sinks into the floor, so the vertical forces balance. How hard does the floor push up on the block? With the question's numbers this comes out exactly, so do not round.",
+   "parts": [
+    {
+     "target": "N",
+     "unit": "N",
+     "answer_tex": "N =",
+     "mistakes": [
+      {
+       "id": "n_mg",
+       "change": {
+        "set": {
+         "N.L": "0 N"
+        }
+       },
+       "say": "This equals $mg$, the full weight. The rope also pulls up, by $F\\sin\\theta$, so the floor does not carry all of the weight."
+      },
+      {
+       "id": "n_plus",
+       "change": {
+        "sign": {
+         "N.L": 1
+        }
+       },
+       "say": "This equals $mg + F\\sin\\theta$. That would be right for a force pushing down at an angle; this rope pulls up."
+      },
+      {
+       "id": "n_cos",
+       "change": {
+        "set": {
+         "N.L": "$Fx"
+        }
+       },
+       "say": "This equals $mg - F\\cos\\theta$. The part of the pull that changes the vertical balance is $F\\sin\\theta$."
+      },
+      {
+       "id": "n_fy",
+       "change": {
+        "value_of": "Fy"
+       },
+       "say": "This equals $F\\sin\\theta$, the upward part of the pull, not the floor's push."
+      },
+      {
+       "id": "calc_trig",
+       "change": {
+        "set": {
+         "Fx.r": "0.7986355100",
+         "Fy.r": "0.6018150232"
+        }
+       },
+       "tol": 0.0004,
+       "say": "This value is what a calculator's $\\sin 37^\\circ = 0.6018$ gives, so that may be how it was found; the method itself is right. This question supplies rounded values, $\\sin 37^\\circ = 0.6$ and $\\cos 37^\\circ = 0.8$, to be used as given, so use $0.6$ here.",
+       "convention": true
+      }
+     ],
+     "hints": [
+      "Vertical forces. Up: $N$ and $F\\sin\\theta$. Down: $mg$.",
+      "$N + F\\sin\\theta = mg$, so $N = mg - F\\sin\\theta$."
+     ],
+     "worked": [
+      "$N + F\\sin\\theta = mg$",
+      "$N = mg - F\\sin\\theta = {{m}} \\times {{g}} - {{F}} \\times {{sin}} = {{mg}} - {{Fy}} = {{N}}\\ \\text{N}$"
+     ],
+     "precision": {
+      "exact": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr",
+   "label": "Friction and resultant",
+   "help": [
+    "forces",
+    "split"
+   ],
+   "title": "Find the friction, then the horizontal resultant",
+   "intro": "The block slides, so the friction is kinetic. Then combine the horizontal forces.",
+   "parts": [
+    {
+     "target": "f",
+     "unit": "N",
+     "answer_tex": "f_k =",
+     "mistakes": [
+      {
+       "id": "f_mg",
+       "change": {
+        "set": {
+         "N.L": "0 N"
+        }
+       },
+       "say": "This equals $\\mu_k mg$, which uses $N = mg$. Use the normal reaction from step 2."
+      },
+      {
+       "id": "f_noMu",
+       "change": {
+        "value_of": "N"
+       },
+       "say": "This equals $N$ itself. Kinetic friction is $\\mu_k N$."
+      },
+      {
+       "id": "f_Fx",
+       "change": {
+        "set": {
+         "f.Nr": "$Fx"
+        }
+       },
+       "say": "This equals $\\mu_k F\\cos\\theta$. Friction depends on the normal reaction, not on the pull."
+      },
+      {
+       "id": "calc_trig",
+       "change": {
+        "set": {
+         "Fx.r": "0.7986355100",
+         "Fy.r": "0.6018150232"
+        }
+       },
+       "tol": 0.0004,
+       "say": "This value is what a calculator's $\\sin 37^\\circ$ gives for $N$, so that may be how it was found; the method itself is right. This question supplies rounded values, $\\sin 37^\\circ = 0.6$ and $\\cos 37^\\circ = 0.8$, to be used as given.",
+       "convention": true
+      }
+     ],
+     "hints": [
+      "$f_k = \\mu_k N$",
+      "$f_k = {{mu}} \\times {{N}}$"
+     ],
+     "worked": [
+      "$f_k = \\mu_k N = {{mu}} \\times {{N}} = {{f}}\\ \\text{N}$, backwards."
+     ],
+     "precision": {
+      "exact": true
+     }
+    },
+    {
+     "target": "Fnet",
+     "unit": "N",
+     "answer_tex": "F_{\\text{net}} =",
+     "mistakes": [
+      {
+       "id": "fn_nofr",
+       "change": {
+        "value_of": "Fx"
+       },
+       "say": "This equals $F\\cos\\theta$ alone. Friction acts backwards, so subtract it."
+      },
+      {
+       "id": "fn_full",
+       "change": {
+        "set": {
+         "Fnet.Fa": "F"
+        }
+       },
+       "say": "This equals $F - f_k$. Only $F\\cos\\theta$ acts along the floor."
+      },
+      {
+       "id": "fn_add",
+       "change": {
+        "slip": {
+         "step": "Fnet",
+         "match": "added"
+        }
+       },
+       "say": "This equals $F\\cos\\theta + f_k$. Friction opposes the motion, so subtract it."
+      },
+      {
+       "id": "fn_fy",
+       "change": {
+        "set": {
+         "Fnet.fr": "$Fy"
+        }
+       },
+       "say": "This equals $F\\cos\\theta - F\\sin\\theta$. $F\\sin\\theta$ is vertical; along the floor, subtract friction."
+      },
+      {
+       "id": "calc_trig",
+       "change": {
+        "set": {
+         "Fx.r": "0.7986355100",
+         "Fy.r": "0.6018150232"
+        }
+       },
+       "tol": 0.0004,
+       "say": "This value is what a calculator's $\\sin 37^\\circ$ and $\\cos 37^\\circ$ give, so that may be how it was found; the method itself is right. This question supplies rounded values, $\\sin 37^\\circ = 0.6$ and $\\cos 37^\\circ = 0.8$, to be used as given.",
+       "convention": true
+      }
+     ],
+     "hints": [
+      "Forward: $F\\cos\\theta$. Backward: $f_k$.",
+      "$F_{\\text{net}} = F\\cos\\theta - f_k = {{F}} \\times {{cos}} - {{f}}$"
+     ],
+     "worked": [
+      "$F\\cos\\theta = {{F}} \\times {{cos}} = {{Fx}}\\ \\text{N}$",
+      "$F_{\\text{net}} = F\\cos\\theta - f_k = {{Fx}} - {{f}} = {{Fnet}}\\ \\text{N}$, forwards."
+     ],
+     "precision": {
+      "exact": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "label": "Acceleration",
+   "final": true,
+   "help": [
+    "forces",
+    "split"
+   ],
+   "title": "Find the acceleration",
+   "intro": "Newton's second law along the floor. Give $a$ to two decimal places, as in the answer options.",
+   "solo_title": "Find the acceleration of the block",
+   "solo_intro": "Work it out on paper, then enter $a$ to two decimal places, as in the answer options.",
+   "parts": [
+    {
+     "target": "a",
+     "unit": "m/s^2",
+     "answer_tex": "a =",
+     "mistakes": [
+      {
+       "id": "a_mg",
+       "change": {
+        "set": {
+         "N.L": "0 N"
+        }
+       },
+       "say": "This is the value you get with $N = mg$. The rope's upward pull makes $N$ smaller, and so makes friction smaller."
+      },
+      {
+       "id": "a_nofr",
+       "change": {
+        "set": {
+         "Fnet.fr": "0 N"
+        }
+       },
+       "say": "This is the value with no friction: $F\\cos\\theta / m$."
+      },
+      {
+       "id": "a_full",
+       "change": {
+        "set": {
+         "Fnet.Fa": "F"
+        }
+       },
+       "say": "This is the value with the whole pull along the floor. Only $F\\cos\\theta$ acts along it."
+      },
+      {
+       "id": "a_fy",
+       "change": {
+        "set": {
+         "Fnet.fr": "$Fy"
+        }
+       },
+       "say": "This is $(F\\cos\\theta - F\\sin\\theta)/m$: the upward part subtracted instead of friction."
+      },
+      {
+       "id": "a_Fm",
+       "change": {
+        "set": {
+         "Fnet.Fa": "F",
+         "Fnet.fr": "0 N"
+        }
+       },
+       "say": "This is $F/m$: the whole pull, no friction."
+      },
+      {
+       "id": "a_inv",
+       "change": {
+        "slip": {
+         "step": "a",
+         "match": "upside down"
+        }
+       },
+       "say": "This is $m / F_{\\text{net}}$. Newton's second law gives $a = F_{\\text{net}}/m$."
+      },
+      {
+       "id": "a_mul",
+       "change": {
+        "slip": {
+         "step": "a",
+         "match": "multiplied"
+        }
+       },
+       "say": "This is $F_{\\text{net}} \\times m$. Divide by the mass instead."
+      },
+      {
+       "id": "calc_trig",
+       "change": {
+        "set": {
+         "Fx.r": "0.7986355100",
+         "Fy.r": "0.6018150232"
+        }
+       },
+       "tol": 0.0004,
+       "say": "It may come from a calculator's $\\sin 37^\\circ$ and $\\cos 37^\\circ$ (0.6018 and 0.7986), which is a correct method. This question supplies the rounded values $0.6$ and $0.8$ to be used as given, and with them the answer is exactly {{a}} m/s².",
+       "convention": true
+      }
+     ],
+     "hints": [
+      "$F_{\\text{net}} = ma$",
+      "$a = F_{\\text{net}}/m = {{Fnet}} / {{m}}$"
+     ],
+     "solo_hints": [
+      "Start with the normal reaction: the rope pulls partly upward, so $N + F\\sin\\theta = mg$.",
+      "Then $f_k = \\mu_k N$, $F_{\\text{net}} = F\\cos\\theta - f_k$, and $a = F_{\\text{net}}/m$."
+     ],
+     "worked": [
+      "$a = F_{\\text{net}}/m = {{Fnet}} / {{m}} = {{a}}\\ \\text{m/s}^2$, in the direction of the pull's horizontal part."
+     ],
+     "precision": {
+      "dp": 2,
+      "why": "as in the answer options"
+     }
+    }
+   ]
+  }
+ ],
+ "review": {
+  "summary": "The rope's upward pull lightens the block on the floor, so $N = mg - F\\sin\\theta$ is less than $mg$ and kinetic friction $\\mu_k N$ is smaller. The horizontal resultant $F\\cos\\theta - \\mu_k N$ gives the acceleration.",
+  "steps": [
+   {
+    "title": "Givens",
+    "text": "$m = {{m}}\\ \\text{kg}$, $\\mu_k = {{mu}}$, $F = {{F}}\\ \\text{N}$, $\\sin\\theta = {{sin}}$, $\\cos\\theta = {{cos}}$, $g = {{g}}\\ \\text{m/s}^2$; find $a$."
+   },
+   {
+    "title": "Normal reaction",
+    "text": "$N = mg - F\\sin\\theta = {{mg}} - {{F}} \\times {{sin}} = {{N}}\\ \\text{N}$"
+   },
+   {
+    "title": "Friction and resultant",
+    "text": "$f_k = \\mu_k N = {{mu}} \\times {{N}} = {{f}}\\ \\text{N}$; $F_{\\text{net}} = F\\cos\\theta - f_k = {{Fx}} - {{f}} = {{Fnet}}\\ \\text{N}$"
+   },
+   {
+    "title": "Acceleration",
+    "text": "$a = F_{\\text{net}}/m = {{Fnet}}/{{m}} = {{a}}\\ \\text{m/s}^2$"
+   }
+  ],
+  "common_mistake": "Taking $N = mg$ gives $f_k = {{f_mg}}\\ \\text{N}$ and $a = {{a_mg}}\\ \\text{m/s}^2$.",
+  "notes": [
+   "The stored explanation agrees with the question and the stored answer (2.24 m/s²). Its three steps are kept; the givens are matched first.",
+   "Added, not corrected: why the friction is kinetic, and the sense checks. The question gives only $\\mu_k$, so it treats the block as sliding; with $F\\cos\\theta = 48$ N against $f_k = 25.6$ N it keeps sliding.",
+   "Every number uses the question's $\\sin 37^\\circ = 0.6$ and $\\cos 37^\\circ = 0.8$ (rounded values; to four figures they are 0.6018 and 0.7986), as the stored explanation does.",
+   "Precision: $N$, $f_k$ and $F_{\\text{net}}$ come out exactly from the question's numbers (64 N, 25.6 N, 22.4 N), so they are checked exactly. The acceleration is asked to two decimal places, as the answer options are written: 2.24 is expected, a longer value that rounds to it (such as 2.236) is accepted, and 2.2 is not precise enough. The data are not all given to three significant figures ($g = 10$, $\\mu_k = 0.4$, $\\sin\\theta = 0.6$), so no significant-figure rule is applied."
+  ]
+ },
+ "figure": {
+  "about": "Structured figure spec: a tool from the figure catalogue and its params, as a model would select them (QXFigures.catalog). The drawing is schematic: the pull is drawn at the stated 37°. Every number written on it, or read out, is the lesson's own result ('$id' references to the calculation, which uses the question's sin 37° = 0.6 and cos 37° = 0.8). The page decides when a value may appear (known_after) and checks the drawing against the calculation before showing it (QXGuided.figureCheck): a difference within the rounding of the stated ratios is a geometric approximation; a larger one is an inconsistency and the figure is left out.",
+  "selected_by": "written in session by Claude (the model that wrote this plan), choosing free_body from the catalogue; not yet produced by the notes pipeline",
+  "tool": "free_body",
+  "label": "Free-body diagram of the block",
+  "params": {
+   "body": "box",
+   "body_label": "m",
+   "surface": {
+    "angle": 0
+   },
+   "unit": "N",
+   "forces": [
+    {
+     "name": "mg",
+     "label": "mg",
+     "mag": "$mg",
+     "dir": "down",
+     "known_after": "N",
+     "say": "weight $mg$, down"
+    },
+    {
+     "name": "N",
+     "label": "N",
+     "mag": "$N",
+     "dir": "up",
+     "color": "v",
+     "known_after": "N",
+     "say": "normal reaction $N$, up"
+    },
+    {
+     "name": "F",
+     "label": "F",
+     "mag": "$F",
+     "angle": {
+      "stated": "th",
+      "ratios": {
+       "sin": "sin",
+       "cos": "cos"
+      }
+     },
+     "color": "amber",
+     "known_after": "data",
+     "say": "the pull $F$, $\\theta$ above the floor",
+     "angle_mark": "θ = 37°"
+    },
+    {
+     "name": "fk",
+     "label": "f_k",
+     "mag": "$f",
+     "dir": "left",
+     "color": "a",
+     "known_after": "f",
+     "say": "kinetic friction $f_k$, backwards"
+    }
+   ],
+   "components": [
+    {
+     "of": "F",
+     "axis": 0,
+     "labels": [
+      "F cos θ",
+      "F sin θ"
+     ],
+     "refs": [
+      "Fx",
+      "Fy"
+     ],
+     "known_after": [
+      "Fnet",
+      "N"
+     ]
+    }
+   ],
+   "avoid_arrows": true
+  },
+  "stages": {
+   "N": {
+    "show": [
+     "mg",
+     "N",
+     "F",
+     "fk",
+     "components"
+    ],
+    "light": [
+     "mg",
+     "N",
+     "components"
+    ],
+    "caption": "Vertical: $N$ and $F\\sin\\theta$ up, $mg$ down."
+   },
+   "fr": {
+    "show": [
+     "mg",
+     "N",
+     "F",
+     "fk",
+     "components"
+    ],
+    "light": [
+     "fk",
+     "components"
+    ],
+    "caption": "Along the floor: $F\\cos\\theta$ forwards, $f_k$ backwards."
+   },
+   "a": {
+    "show": [
+     "mg",
+     "N",
+     "F",
+     "fk",
+     "net"
+    ],
+    "light": [
+     "net",
+     "fk"
+    ],
+    "caption": "Along the floor the resultant $F_{\\text{net}} = F\\cos\\theta - f_k$ gives the acceleration."
+   },
+   "review": {
+    "show": [
+     "mg",
+     "N",
+     "F",
+     "fk",
+     "components"
+    ],
+    "light": [],
+    "caption": "The four forces and the two parts of $F$. Vertically they balance; along the floor $F\\cos\\theta - f_k = {{Fnet}}\\ \\text{N}$."
+   }
+  },
+  "notes": [
+   "The pull is drawn at the stated 37° (schematic). Its numbers come from the lesson, which uses the question's rounded sin 37° = 0.6 and cos 37° = 0.8; the drawn parts at 37° differ from 48 N and 36 N by less than the rounding of those ratios, and no number on the figure comes from the drawing.",
+   "The dashed arrows are the two parts of $F$; the tool adds only the four forces, never the parts.",
+   "The block is treated as a particle: every force is drawn from its centre, the floor is level, $F$ is constant and the block slides (kinetic friction backwards)."
+  ],
+  "expect_net": {
+   "x": "Fnet",
+   "y": 0
+  }
+ }
+}
