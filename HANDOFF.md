@@ -112,6 +112,43 @@ in this repo reads `notes_attempts` directly (the page goes through the main ser
 connects. Other student tables were not checked; the page's `fetchLive` reads `submissions`, `students` etc. with the
 anon key when no `accessToken` is posted (`notes.js` ~1799), which suggests the same exposure class.
 
+## Question-bank expansion: Motion in a Plane families (2026-10-09, branch `pilot/qb-motion-in-a-plane`)
+
+Local preview only; nothing deployed, no migration applied, the `questions` table and production notes untouched.
+Every template and instance is `in_review` (Claude review is not owner approval). Commits: `b772d4e` (coverage map,
+generic schema, vectors), `6336427` (relative velocity, first Muse batch), `1e64b03` (projectile from a height,
+comparing launches), `774e810` (circular motion, spot-the-error, text-rule fixes).
+
+- **Docs:** `experiments/qb/COVERAGE.md` (sources, taxonomy gaps, coverage map with levels and reasons, status),
+  `experiments/qb/BENCHMARK.md` (Exemplar pattern comparison; what was not accessible), `experiments/qb/CHECKPOINT.md`.
+- **Served:** 8 families, 82 instances (2–4 per variant for the new families): PROJ-LEVEL v2 (20), VA-DIR (10),
+  VEC-COMP (8), VEC-RESULTANT (8), REL-VEL (12), PROJ-HEIGHT (8), PROJ-COMPARE (4), UCM-NUM (12, incl. 4
+  spot-the-error). The projectile v1 template and pool stay on disk as committed, not served.
+- **Engine:** `frontend/notes/qb-generic.js`, schema `qx-qb-template/v2`, used by every new family: parameters (numbers
+  or chosen options), contexts with limits labelled physical / context / teaching, the guided engine's calculation
+  steps (product with whole-number powers was added to `solve-guided.js`, additive), rule-checked choices (truth from
+  the calculation, never typed by hand; multiple-correct), alternative solution paths checked against the answer,
+  seeded option shuffling, `spot_error` variants, code-defined figures (vectors, river). Pool guards: no repeats,
+  contexts and answers spread, subtopic ids must exist in the chapter manifest.
+- **Checks:** per instance (dimensions, signs, limits by kind, rounding, distractors, the unknown never revealed early,
+  text and TeX placement, choices, tolerance policy, alternative paths, figure agreement, error lines) and an
+  independent Python reference for every family (`experiments/qb/reference.py`; 102 instances, i.e. the 82 served plus the 20 in the retired projectile v1 pool, and 33 hand-worked cases agree).
+  Tests: `experiments/notes_gen/tests/qb_generic.test.js` (17), plus the earlier qb tests.
+- **Muse (authoring wording only):** `experiments/qb/muse_draft.py` sends an abstract skeleton (our own specification;
+  never source questions, student data or credentials) and merges back only the "TODO" wording fields. 5 calls,
+  19,735 input / 46,785 output tokens, about 300 s, about USD 0.011 at the project's recorded price (0.10 / 0.20 per
+  million; not verified). Every draft was read and reviewed: 27 fields changed or added across 5 drafts
+  (`experiments/qb/muse/*.review.json`); two of the changes removed hints that gave the answer away (Claude's own
+  skeleton notes were too leading). Muse uses its own API key and account, not Claude's allowance; its balance is not
+  visible here.
+- **Preview:** `qb-pilot.html` lists every served family (Guided / Fresh question); review sheet
+  `notes/data/qb/review/review-sheet.html`; notes preview `notes-qb.html?chapter=qb-0c443508&topic=3.9&src=files&qb=1`
+  (only the earlier PROJ-LEVEL and VA-DIR blocks are in the notes fixture so far).
+- **Limitations:** no official past papers or institute samples were reviewable (403 / not located), so no difficulty
+  claim; Exemplar reviewed for tags only; the older PROJ-LEVEL template never shuffles its relation options (left as
+  committed); new families are not yet placed in the notes fixture; deferred families are listed in COVERAGE.md 4a;
+  Claude usage could not be measured in-session.
+
 ## The explainer commits (oldest first, on top of `ee965bf`)
 
 | Commit | What it does |

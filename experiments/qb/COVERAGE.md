@@ -79,6 +79,14 @@ or a non-standard condition. The reason is given per row; labels are ours, not e
 Deferred and documented: PROJ-INCLINE, GRAPH-VYT, EXPLAIN self-check UI, dot/cross matching, QTY-CLASS, XY-CONST,
 DISP-2D, PROJ-INVERSE.
 
+## 4a. Status after batches 1–4 (2026-10-09)
+
+Built and served (all `in_review`): VEC-COMP (row 2), VEC-RESULTANT (row 3, incl. "which sizes are possible"),
+REL-VEL (row 15), PROJ-HEIGHT (row 9), PROJ-COMPARE (row 10), UCM-NUM (row 13) and ERR-SPOT as a reusable
+`spot_error` variant (row 16, first on UCM-NUM), alongside the earlier PROJ-LEVEL (row 8) and VA-DIR (rows 6, 14).
+Still deferred: rows 1, 4, 5, 7, 11, 12, 17, 18, 19 and the rain-umbrella case of row 15. The benchmark comparison is
+in `BENCHMARK.md`.
+
 ## 5. Engine decisions (keep it maintainable)
 
 - New families use one **generic numerical template schema** (`qx-qb-template/v2`): parameters, contexts with their

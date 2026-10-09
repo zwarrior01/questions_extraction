@@ -38,5 +38,10 @@ untouched.
   USD 0.0113. Served: 8 families, 82 instances (the projectile v1 pool of 20 is kept on disk, not served).
   Suites: Node 77, pytest 109, qb browser 48, guided 98/96, notes 51.
 
-## Next action
-- Benchmark/comparison report (`experiments/qb/BENCHMARK.md`), final review-sheet pass, handover update.
+- Benchmark report (`BENCHMARK.md`), coverage status (COVERAGE.md 4a) and handover (HANDOFF.md) written and committed.
+
+## Next action (owner's choice)
+- Review the families on the review sheet; record decisions in `experiments/qb/review_log.json`.
+- Possible next batches: a statements family on vector conditions (reuses the multiple-correct machinery), a
+  multi-part constrained projectile context, a figure-reading variant of VEC-COMP, placing the new families in the
+  notes fixture, and shuffling the older PROJ-LEVEL relation options in a v3.
