@@ -137,7 +137,7 @@ comparing launches), `774e810` (circular motion, spot-the-error, text-rule fixes
 - **Muse (authoring wording only):** `experiments/qb/muse_draft.py` sends an abstract skeleton (our own specification;
   never source questions, student data or credentials) and merges back only the "TODO" wording fields. 5 calls,
   19,735 input / 46,785 output tokens, about 300 s, about USD 0.011 at the project's recorded price (0.10 / 0.20 per
-  million; not verified). Every draft was read and reviewed: 27 fields changed or added across 5 drafts
+  million; not verified). Every draft was read and reviewed: 28 fields changed or added across 5 drafts (26 edited, 2 statements added)
   (`experiments/qb/muse/*.review.json`); two of the changes removed hints that gave the answer away (Claude's own
   skeleton notes were too leading). Muse uses its own API key and account, not Claude's allowance; its balance is not
   visible here.
