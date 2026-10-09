@@ -92,8 +92,9 @@ def run(browser):
     # ---------------- numerical, guided: km/h, a confirmed slip, a possible slip, a hint ----------------
     page = new_page(browser)
     page.goto(BASE + "qb-pilot.html")
-    page.wait_for_selector(".qbp-fam h2")
-    check("pilot page lists both families", page.locator(".qbp-fam h2").count() >= 3, page.locator(".qbp-fam h2").all_inner_texts()[:2])
+    page.wait_for_selector("#qbp-fams .qbp-fam h2")   # the loaded families, not the static attempts heading
+    served = json.loads((QB / "index.json").read_text())["pools"]
+    check("pilot page lists every served family", page.locator("#qbp-fams .qbp-fam h2").count() == len(served), page.locator("#qbp-fams .qbp-fam h2").all_inner_texts())
     check("pilot page says in review and local only", "In review, local preview only" in page.inner_text(".qbp-banner"))
     g = next(i for i in POOLS.values() if i["variant"] == "find_T" and i["params"]["u"].endswith("km/h"))
     open_inst(page, g["id"], "guided")
