@@ -1698,10 +1698,12 @@
         wireLinks();
         wirePeek();
         wirePractice();
+        wireHostFullscreen();
         window.addEventListener('resize', scheduleLayout);
         renderTopicBar();
         render();
-        tellHost({ type: 'qx-notes:ready', topic: state.chapterId ? state.version : null });
+        // features: what this page can do for the host; an app only offers full screen when the page can lead back out
+        tellHost({ type: 'qx-notes:ready', topic: state.chapterId ? state.version : null, features: ['exit-fullscreen'] });
     }
 
     /* ==========================================================================
@@ -1779,6 +1781,27 @@
         if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
         if (d && d.type === 'qx-notes:session') onSession(d);
         if (d && d.type === 'qx-notes:dictation') onDictation(d);
+        if (d && d.type === 'qx-notes:fullscreen') setHostFullscreen(d.on === true);
+    }
+    /* ---------- the host app's full screen ----------
+       The app hides its own bar and asks with {type: 'qx-notes:fullscreen', on}. Its own controls can't sit on top of
+       the page (taps over an iframe land in the iframe), so the way back lives here: a floating button, and Escape,
+       both answered with {type: 'qx-notes:exit-fullscreen'}. */
+    function setHostFullscreen(on) {
+        state.hostFullscreen = on;
+        document.body.classList.toggle('host-fullscreen', on);
+        const b = $('#ctl-exit-fs');
+        if (b) b.hidden = !on;
+    }
+    function wireHostFullscreen() {
+        const b = $('#ctl-exit-fs');
+        if (b) b.addEventListener('click', () => tellHost({ type: 'qx-notes:exit-fullscreen' }));
+        // capture phase: runs before the page's own Escape handlers, so an open peek or dialog closes first
+        window.addEventListener('keydown', e => {
+            if (e.key !== 'Escape' || !state.hostFullscreen || e.defaultPrevented) return;
+            if ((peek.el && !peek.el.hidden) || document.querySelector('dialog[open]')) return;
+            tellHost({ type: 'qx-notes:exit-fullscreen' });
+        }, true);
     }
     async function onSession(sess) {
         if (!sess || !sess.supabaseUrl || !sess.anonKey || !sess.studentId) return;

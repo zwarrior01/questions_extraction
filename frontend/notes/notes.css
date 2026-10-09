@@ -846,6 +846,24 @@ body.embed .nb-controls .nb-seg { flex: 1 1 auto; }
 body.embed .nb-controls .nb-seg button { padding: 6px 8px; font-size: 12px; }
 body.embed .topic-bar { top: 45px; }
 
+/* host app full screen (the app sends qx-notes:fullscreen): no sticky bars, so the whole screen reads; the bars stay at
+   the top of the page and scroll away. One small floating way back, clear of the bar's own controls. */
+body.host-fullscreen .nb-bar, body.host-fullscreen .topic-bar { position: static; }
+body.host-fullscreen .nb-bar { padding-right: 64px; }
+.nb-exit-fs {
+    position: fixed; z-index: 50;
+    top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
+    width: 48px; height: 48px; padding: 0; border-radius: 50%;
+    display: grid; place-items: center; font-size: 17px; cursor: pointer;
+    color: var(--ink); background: var(--bar-bg); border: 1px solid var(--bar-border);
+    backdrop-filter: blur(8px); box-shadow: 0 6px 18px -10px rgba(30, 25, 10, 0.5);
+    opacity: .8; transition: opacity .15s;
+}
+.nb-exit-fs:hover, .nb-exit-fs:focus-visible { opacity: 1; }
+.nb-exit-fs:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.nb-exit-fs[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .nb-exit-fs { transition: none; } }
+
 @media (max-width: 720px) {
     .topic-bar { position: static; padding: 8px 12px; }
     .tb-topic span { max-width: 130px; }
