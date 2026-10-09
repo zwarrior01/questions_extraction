@@ -1,0 +1,193 @@
+{
+ "schema": "see-run/2",
+ "chapter": {
+  "id": "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a",
+  "name": "Laws of Motion"
+ },
+ "model": "reviewer edit",
+ "types": [
+  "part_whole",
+  "sort",
+  "compare"
+ ],
+ "date": "2026-10-09",
+ "note": "Review of the three explainers Jev marked contradicted (Phys 11 Ch 4). The originals and their flags stay in 70e43fcc-….json / .p3.json as history; these replace them in the notes.",
+ "topics": [
+  {
+   "topic": "4.5",
+   "proposals": [
+    {
+     "block": "im-tr1",
+     "type": "part_whole",
+     "label": "Why reversal doubles the impulse",
+     "data": {
+      "title": "Example 4.4: momentum change when the ball reverses",
+      "unit": "N s",
+      "bars": [
+       {
+        "label": "Change in momentum",
+        "parts": [
+         {
+          "label": "Cancel incoming momentum",
+          "value": 1.8
+         },
+         {
+          "label": "Give outgoing momentum",
+          "value": 1.8
+         }
+        ]
+       }
+      ],
+      "note": "The two contributions add: $1.8+1.8=3.6\\ \\mathrm{N\\,s}$, not zero."
+     },
+     "replaces": "b4322373d3",
+     "history": {
+      "replaces": "b4322373d3",
+      "from_run": [
+       "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a.json#4.5[1]"
+      ],
+      "jev_flags": [
+       [
+        "Change in momentum: Cancel incoming momentum is 1.8 N s",
+        "contradicted",
+        0.48
+       ]
+      ],
+      "edit": "title names the source, Example 4.4; calculation unchanged"
+     },
+     "id": "91395de177",
+     "review": {
+      "decision": "accept",
+      "facts": "checked",
+      "by": "owner review 2026-10-09 (recorded by Claude)",
+      "date": "2026-10-09",
+      "note": "NCERT Phys 11 Ch 4, §4.5 Example 4.4, book p. 56 (PDF p. 8): change in momentum = 0.15 × 12 – (–0.15 × 12) = 3.6 N s. The bar's two parts are the book's two terms, 1.8 N s each. Jev 'contradicted' (0.48) on 'Cancel incoming momentum is 1.8 N s' not justified: the book's wording differs, the numbers are its own. Title now names Example 4.4.",
+      "pid": "91395de177"
+     }
+    }
+   ],
+   "first_problems": [],
+   "problems": [],
+   "jev_flags": {
+    "error": "not run: reviewer edits, fact-checked by hand against NCERT Physics 11 Ch 4 (backend/data/1cdcyO85kMy-UUzJzE5LzwaB66XiufFRN.pdf)"
+   }
+  },
+  {
+   "topic": "4.8",
+   "proposals": [
+    {
+     "block": "fb-ex1",
+     "type": "sort",
+     "label": "Try sorting: force components",
+     "data": {
+      "prompt": "Sort each force or component by the axis along which it acts at point $P$ ($\\theta$ is measured from the vertical).",
+      "bins": [
+       {
+        "id": "horizontal",
+        "label": "Horizontal"
+       },
+       {
+        "id": "vertical",
+        "label": "Vertical"
+       }
+      ],
+      "items": [
+       {
+        "text": "$T_1\\sin\\theta$",
+        "bin": "horizontal",
+        "why": "It balances the applied horizontal force of $50\\ \\mathrm{N}$."
+       },
+       {
+        "text": "$50\\ \\mathrm{N}$ force",
+        "bin": "horizontal",
+        "why": "The applied force is stated to act in the horizontal direction."
+       },
+       {
+        "text": "$T_1\\cos\\theta$",
+        "bin": "vertical",
+        "why": "It balances the vertical tension $T_2$."
+       },
+       {
+        "text": "$T_2=60\\ \\mathrm{N}$",
+        "bin": "vertical",
+        "why": "It supports the hanging weight, so it acts vertically."
+       }
+      ]
+     },
+     "replaces": "1acd14937a",
+     "history": {
+      "replaces": "1acd14937a",
+      "from_run": [
+       "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a.json#4.8[1]"
+      ],
+      "jev_flags": [
+       [
+        "'$T_1\\cos\\theta$' belongs to the group 'Vertical'.",
+        "contradicted",
+        0.6
+       ]
+      ],
+      "edit": "prompt states that θ is measured from the vertical, so the activity stands on its own"
+     },
+     "id": "79a5441b6b",
+     "review": {
+      "decision": "accept",
+      "facts": "checked",
+      "by": "owner review 2026-10-09 (recorded by Claude)",
+      "date": "2026-10-09",
+      "note": "NCERT Phys 11 Ch 4, §4.8 Example 4.6, book pp. 58-59 (PDF pp. 10-11): the rope's angle is 'with the vertical', and 'T1 cos θ = T2 = 60 N, T1 sin θ = 50 N'. Jev 'contradicted' (0.6) on 'T1 cos θ belongs to Vertical' not justified: with θ from the vertical, T1 cos θ is the vertical component. Prompt now says θ is measured from the vertical.",
+      "pid": "79a5441b6b"
+     }
+    },
+    {
+     "block": "eq-tr1",
+     "type": "compare",
+     "label": "Particle or extended body?",
+     "data": {
+      "a": "a particle",
+      "b": "an extended body",
+      "only_a": [
+       "Only the forces need to balance: a point cannot rotate"
+      ],
+      "both": [
+       "Net external force is zero",
+       "The centre of mass remains at rest or moves with constant velocity; for a particle, this describes the particle itself."
+      ],
+      "only_b": [
+       "Net external torque must also be zero"
+      ]
+     },
+     "replaces": "608882943f",
+     "history": {
+      "replaces": "608882943f",
+      "from_run": [
+       "70e43fcc-4ea1-4294-8d81-b6a797b5ca8a.p3.json#4.8[0]"
+      ],
+      "jev_flags": [
+       [
+        "This is true of Extended-body equilibrium but not of Particle equilibrium: Net external force is zero",
+        "contradicted",
+        0.86
+       ]
+      ],
+      "edit": "'both' motion statement: the book's 'at rest or uniform motion' is said of a particle; for an extended body it holds for the centre of mass"
+     },
+     "id": "3f6bee9484",
+     "review": {
+      "decision": "accept",
+      "facts": "checked",
+      "by": "owner review 2026-10-09 (recorded by Claude)",
+      "date": "2026-10-09",
+      "note": "NCERT Phys 11 Ch 4, §4.8, book p. 58 (PDF p. 10): a particle is in equilibrium when the net external force is zero, so it is 'at rest or in uniform motion'; footnote: a body also needs zero net external torque (Ch 6). Jev 'contradicted' (0.86) was justified for the first draft (net force listed for the body only); fixed 2026-10-06. Motion statement in 'both' now says the centre of mass, as the book's sentence is about a particle.",
+      "pid": "3f6bee9484"
+     }
+    }
+   ],
+   "first_problems": [],
+   "problems": [],
+   "jev_flags": {
+    "error": "not run: reviewer edits, fact-checked by hand against NCERT Physics 11 Ch 4 (backend/data/1cdcyO85kMy-UUzJzE5LzwaB66XiufFRN.pdf)"
+   }
+  }
+ ]
+}
