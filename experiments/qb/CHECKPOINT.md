@@ -18,7 +18,12 @@ untouched.
   possible_R: 4 + 4); Python references; review sheet; `qb_generic.test.js` (7). All suites green (Node 67,
   pytest 109, qb browser 48, guided 98/96, reference 66 instances + 21 hand cases).
 
+- Batch 2 (committed): REL-VEL (cross_drift, opposite, can_cross: 4 each), the taxonomy-gap topic. Structure,
+  numbers and truth rules by Claude; wording drafted by Muse in ONE call (5,776 in / 10,530 out tokens, 62 s,
+  USD 0.0027 at the project's recorded price), 72 fields, 6 changed in review (`experiments/qb/muse/rel_vel.review.json`;
+  one was a hint that gave the answer away). New guards: options shuffled per instance; answer variety per variant;
+  subtopic ids checked against the chapter.
+
 ## Next action
-- Batch 2: REL-VEL with the Muse pilot: send Muse the abstract REL-VEL specification only (no source questions),
-  ask for original contexts, stems, hints and misconception feedback as JSON in the v2 schema; log tokens and cost;
-  review and correct; generate 3–4 instances per variant; references; tests.
+- Batch 3: PROJ-HEIGHT (launch from a height; the shortcut fails) and PROJ-COMPARE (multiple-correct statements
+  checked by computation). Muse drafts the wording from skeletons; Claude reviews.

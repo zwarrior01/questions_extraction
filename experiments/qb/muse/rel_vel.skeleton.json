@@ -1,0 +1,854 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.rel_vel",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "title": "Crossing a river",
+ "skill": {
+  "key": "relative_velocity_river",
+  "name": "Relative velocity in two dimensions: crossing a flowing river, by heading straight across or aiming for the point opposite, and recognising when that is impossible",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "syllabus extension (relative velocity, NMC NEET UG 2025 Unit 2)",
+  "subtopic_ids": [
+   "9b7f5de4-5a23-4fec-b677-4cfb6cdfb603"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Structure, numbers and checks by Claude; wording drafted by Muse (muse-spark-1.3-contributor) from this abstract specification and reviewed by Claude, 2026-10-09; for the owner's review",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Syllabus topic 'relative velocity' (NMC NEET UG 2025 Unit 2) and standard vector addition of velocities. Muse received only this original specification; no question bank, Exemplar or textbook item."
+ },
+ "assumptions": [
+  "TODO: 3-4 short model assumptions: banks straight and parallel; the river flows at the same speed everywhere and parallel to the banks; the swimmer's or boat's speed relative to the water is constant; the size of the swimmer/boat is ignored"
+ ],
+ "sign_convention": "TODO: one sentence: speeds are sizes; 'across' is perpendicular to the banks and 'downstream' is the direction of the flow",
+ "precision": {
+  "dp": 2,
+  "boundary_margin": 0.001,
+  "words": "two decimal places"
+ },
+ "practice_tolerance": {
+  "percent": 5,
+  "modes": [
+   "guided"
+  ],
+  "note": "Pilot choice, not an educational standard: guided practice only, on the drift and crossing-time steps; never correct, only 'close enough to continue'."
+ },
+ "params": {
+  "d": {
+   "tex": "d",
+   "name": "width of the river",
+   "unit": "m",
+   "min": 30,
+   "max": 90,
+   "step": 10
+  },
+  "speeds": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "s1",
+     "data": {
+      "vb": "1 m/s",
+      "vr": "0.6 m/s"
+     }
+    },
+    {
+     "id": "s2",
+     "data": {
+      "vb": "1.5 m/s",
+      "vr": "0.9 m/s"
+     }
+    },
+    {
+     "id": "s3",
+     "data": {
+      "vb": "2 m/s",
+      "vr": "1.2 m/s"
+     }
+    },
+    {
+     "id": "s4",
+     "data": {
+      "vb": "1.25 m/s",
+      "vr": "0.75 m/s"
+     }
+    },
+    {
+     "id": "s5",
+     "data": {
+      "vb": "1.3 m/s",
+      "vr": "0.5 m/s"
+     }
+    },
+    {
+     "id": "s6",
+     "data": {
+      "vb": "2.5 m/s",
+      "vr": "0.7 m/s"
+     }
+    },
+    {
+     "id": "s7",
+     "data": {
+      "vb": "1 m/s",
+      "vr": "0.8 m/s"
+     }
+    },
+    {
+     "id": "x1",
+     "data": {
+      "vb": "0.8 m/s",
+      "vr": "1 m/s"
+     }
+    },
+    {
+     "id": "x2",
+     "data": {
+      "vb": "1.2 m/s",
+      "vr": "1.5 m/s"
+     }
+    },
+    {
+     "id": "x3",
+     "data": {
+      "vb": "1 m/s",
+      "vr": "1 m/s"
+     }
+    },
+    {
+     "id": "b1",
+     "data": {
+      "vb": "5 m/s",
+      "vr": "3 m/s"
+     }
+    },
+    {
+     "id": "b2",
+     "data": {
+      "vb": "5 m/s",
+      "vr": "4 m/s"
+     }
+    },
+    {
+     "id": "b3",
+     "data": {
+      "vb": "4 m/s",
+      "vr": "2.4 m/s"
+     }
+    },
+    {
+     "id": "b4",
+     "data": {
+      "vb": "6.5 m/s",
+      "vr": "2.5 m/s"
+     }
+    },
+    {
+     "id": "b5",
+     "data": {
+      "vb": "6 m/s",
+      "vr": "3.6 m/s"
+     }
+    },
+    {
+     "id": "y1",
+     "data": {
+      "vb": "3 m/s",
+      "vr": "4 m/s"
+     }
+    },
+    {
+     "id": "y2",
+     "data": {
+      "vb": "2.5 m/s",
+      "vr": "2.5 m/s"
+     }
+    }
+   ]
+  }
+ },
+ "contexts": {
+  "swimmer": {
+   "label": "TODO: short label, e.g. 'Swimmer'",
+   "label_line": "Swimmer: {vb:tex} in water flowing at {vr:tex}, {d:tex} wide",
+   "object": "TODO: e.g. 'the swimmer'",
+   "params": {
+    "d": {
+     "unit": "m",
+     "min": 30,
+     "max": 90,
+     "step": 10
+    },
+    "speeds": {
+     "allow": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "x1",
+      "x2",
+      "x3"
+     ]
+    }
+   },
+   "stems": {
+    "cross_drift": "TODO: stem: a swimmer who swims at {vb} relative to the water crosses a river {d} wide that flows at {vr}; the swimmer points straight across (perpendicular to the banks) the whole time. Must contain the exact words 'perpendicular to the banks' and 'relative to the water'. Do not state any answer.",
+    "opposite": "TODO: stem: same swimmer, speeds {vb} relative to the water and river {vr}, width {d}; the swimmer wants to land at the point directly opposite the start. Must contain 'relative to the water' and 'directly opposite'.",
+    "can_cross": "TODO: stem: a swimmer who swims at {vb} relative to the water wants to reach the point directly opposite on a river flowing at {vr}. Must contain 'relative to the water' and 'directly opposite'. No width needed."
+   },
+   "stem_assumptions": [
+    "relative to the water"
+   ],
+   "limits": {
+    "vb": {
+     "range": [
+      0.5,
+      2.6
+     ],
+     "kind": "context",
+     "why": "TODO: why: typical swimming speeds"
+    },
+    "d": {
+     "range": [
+      20,
+      100
+     ],
+     "kind": "context",
+     "why": "TODO: why: a river a person might swim across"
+    }
+   }
+  },
+  "ferry": {
+   "label": "TODO: short label, e.g. 'Ferry'",
+   "label_line": "Ferry: {vb:tex} in water flowing at {vr:tex}, {d:tex} wide",
+   "object": "TODO: e.g. 'the ferry'",
+   "params": {
+    "d": {
+     "unit": "m",
+     "min": 120,
+     "max": 480,
+     "step": 40
+    },
+    "speeds": {
+     "allow": [
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "y1",
+      "y2"
+     ]
+    }
+   },
+   "stems": {
+    "cross_drift": "TODO: stem: a small ferry whose speed relative to the water is {vb} crosses a river {d} wide flowing at {vr}, keeping its bow pointed perpendicular to the banks. Must contain 'perpendicular to the banks' and 'relative to the water'.",
+    "opposite": "TODO: stem: the ferry, speed {vb} relative to the water, river {vr}, width {d}, must dock at the jetty directly opposite. Must contain 'relative to the water' and 'directly opposite'.",
+    "can_cross": "TODO: stem: the ferry, speed {vb} relative to the water, river flowing at {vr}; can it reach the jetty directly opposite? Must contain 'relative to the water' and 'directly opposite'."
+   },
+   "stem_assumptions": [
+    "relative to the water"
+   ],
+   "limits": {
+    "vb": {
+     "range": [
+      2,
+      7
+     ],
+     "kind": "context",
+     "why": "TODO: why: small river ferries"
+    },
+    "d": {
+     "range": [
+      100,
+      500
+     ],
+     "kind": "context",
+     "why": "TODO: why: a wide river"
+    }
+   }
+  }
+ },
+ "quantities": {
+  "t_cross": {
+   "tex": "t"
+  },
+  "x_drift": {
+   "tex": "x"
+  },
+  "veff": {
+   "tex": "v_{\\text{across}}"
+  },
+  "t_opp": {
+   "tex": "t"
+  },
+  "ratio": {
+   "tex": "v_r / v_b"
+  }
+ },
+ "chain": [
+  {
+   "id": "t_cross",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "d": "d",
+    "vb": "vb"
+   },
+   "powers": {
+    "vb": -1
+   }
+  },
+  {
+   "id": "x_drift",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "vr": "vr",
+    "t": "$t_cross"
+   }
+  },
+  {
+   "id": "vres",
+   "formula": "river_resultant",
+   "find": "vR",
+   "unit": "m/s",
+   "in": {
+    "vb": "vb",
+    "vriv": "vr"
+   }
+  },
+  {
+   "id": "t_res",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "d": "d",
+    "v": "$vres"
+   },
+   "powers": {
+    "v": -1
+   }
+  },
+  {
+   "id": "x_res",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "vr": "vr",
+    "t": "$t_res"
+   }
+  },
+  {
+   "id": "ratio",
+   "local": "product",
+   "unit": "",
+   "in": {
+    "vr": "vr",
+    "vb": "vb"
+   },
+   "powers": {
+    "vb": -1
+   }
+  },
+  {
+   "id": "inv",
+   "local": "product",
+   "unit": "",
+   "in": {
+    "vb": "vb",
+    "vr": "vr"
+   },
+   "powers": {
+    "vr": -1
+   }
+  },
+  {
+   "id": "veff",
+   "formula": "river_resultant",
+   "find": "vb",
+   "unit": "m/s",
+   "in": {
+    "vR": "vb",
+    "vriv": "vr"
+   }
+  },
+  {
+   "id": "vdiff",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "a": "vb",
+    "b": "vr"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "t_opp",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "d": "d",
+    "v": "$veff"
+   },
+   "powers": {
+    "v": -1
+   }
+  }
+ ],
+ "sign_rules": {
+  "t_cross": 1,
+  "x_drift": 1,
+  "t_opp": 1,
+  "veff": 1
+ },
+ "steps": {
+  "tc": {
+   "label": "Crossing time",
+   "title": "TODO: step title: find how long the crossing takes",
+   "intro": "TODO: 1-2 sentences: only the velocity across the river carries the swimmer/boat to the far bank; the flow only moves it sideways",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "tc_rel",
+     "prompt": "TODO: question: which speed decides how long the crossing takes?",
+     "options": [
+      {
+       "id": "vb",
+       "text": "TODO: option: its own speed relative to the water, v_b, pointed straight across",
+       "correct": true
+      },
+      {
+       "id": "vres",
+       "text": "TODO: option: its resultant speed over the ground, sqrt(v_b^2 + v_r^2)",
+       "slip": "res",
+       "say": "TODO: feedback why wrong: the resultant is slanted; only its across-part, v_b, closes the gap between the banks"
+      },
+      {
+       "id": "vr",
+       "text": "TODO: option: the river's speed v_r",
+       "slip": "vr",
+       "say": "TODO: feedback why wrong: the flow is parallel to the banks and does not carry anything across"
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "t_cross",
+     "unit": "s",
+     "answer_tex": "t =",
+     "precision": {
+      "dp": 2
+     },
+     "hints": [
+      "TODO: hint 1 (no numbers): distance across divided by the speed across",
+      "$t = \\dfrac{d}{v_b} = \\dfrac{ {{d}} }{ {{vb}} }$"
+     ],
+     "worked": [
+      "$t = \\dfrac{d}{v_b} = \\dfrac{ {{d}} }{ {{vb}} } = {{t_cross}}\\ \\text{s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "res",
+       "change": {
+        "value_of": "t_res"
+       },
+       "say": "TODO: feedback (as a possibility): this value is what dividing the width by the resultant speed gives"
+      },
+      {
+       "id": "vr",
+       "change": {
+        "set": {
+         "t_cross.vb": "vr"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): this value is what dividing by the river's speed gives"
+      }
+     ]
+    }
+   ]
+  },
+  "drift": {
+   "label": "Drift",
+   "title": "TODO: step title: how far downstream it lands",
+   "intro": "TODO: 1-2 sentences: during the crossing time the flow carries it downstream at v_r",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "x_drift",
+     "unit": "m",
+     "answer_tex": "x =",
+     "precision": {
+      "dp": 2
+     },
+     "tolerance": "default",
+     "hints": [
+      "TODO: hint 1 (no numbers): drift = river speed x crossing time",
+      "$x = v_r t = {{vr}} \\times {{t_cross}}$"
+     ],
+     "worked": [
+      "$x = v_r t = {{vr}} \\times {{t_cross}} = {{x_drift}}\\ \\text{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "res",
+       "change": {
+        "value_of": "x_res"
+       },
+       "say": "TODO: feedback (as a possibility): this uses the crossing time from the resultant speed"
+      },
+      {
+       "id": "width",
+       "change": {
+        "set": {
+         "x_drift.vr": "vb"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): this equals the river's width; it multiplies the crossing time by v_b instead of v_r"
+      },
+      {
+       "id": "zero",
+       "change": {
+        "set": {
+         "x_drift.vr": "0 m/s"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): pointing straight across does not mean landing straight across; the flow carries it downstream"
+      }
+     ]
+    }
+   ]
+  },
+  "head": {
+   "label": "Heading",
+   "title": "TODO: step title: which way to point",
+   "intro": "TODO: 1-2 sentences: to land directly opposite, the upstream part of its velocity relative to the water must cancel the flow",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "head_rel",
+     "prompt": "TODO: question: which way should it point?",
+     "options": [
+      {
+       "id": "up_sin",
+       "text": "TODO: option: upstream at an angle alpha from the straight-across line, with sin(alpha) = v_r / v_b",
+       "correct": true
+      },
+      {
+       "id": "straight",
+       "text": "TODO: option: straight across",
+       "slip": "straight",
+       "say": "TODO: feedback: pointing straight across lets the flow carry it downstream"
+      },
+      {
+       "id": "up_tan",
+       "text": "TODO: option: upstream at alpha with tan(alpha) = v_r / v_b",
+       "slip": "tan",
+       "say": "TODO: feedback: v_b is the hypotenuse of the velocity triangle (its speed relative to the water), so the ratio is sine, not tangent"
+      },
+      {
+       "id": "down",
+       "text": "TODO: option: downstream at alpha",
+       "slip": "down",
+       "say": "TODO: feedback: pointing downstream adds to the drift instead of cancelling it"
+      }
+     ]
+    }
+   ]
+  },
+  "veff": {
+   "label": "Speed across",
+   "title": "TODO: step title: its speed straight across",
+   "intro": "TODO: 1 sentence: the velocity relative to the water is the hypotenuse; the flow and the across-speed are the two shorter sides",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "veff",
+     "unit": "m/s",
+     "answer_tex": "v_{\\text{across}} =",
+     "precision": {
+      "exact": true
+     },
+     "hints": [
+      "TODO: hint 1 (no numbers): Pythagoras with v_b as the hypotenuse",
+      "$v_{\\text{across}} = \\sqrt{v_b^2 - v_r^2} = \\sqrt{ {{vb}}^2 - {{vr}}^2 }$"
+     ],
+     "worked": [
+      "$v_{\\text{across}} = \\sqrt{ {{vb}}^2 - {{vr}}^2 } = {{veff}}\\ \\text{m/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "res",
+       "change": {
+        "value_of": "vres"
+       },
+       "say": "TODO: feedback (as a possibility): this adds the squares; v_b is the hypotenuse, so subtract"
+      },
+      {
+       "id": "diff",
+       "change": {
+        "value_of": "vdiff"
+       },
+       "say": "TODO: feedback (as a possibility): this subtracts the speeds directly; they are at right angles, so use Pythagoras"
+      }
+     ]
+    }
+   ]
+  },
+  "topp": {
+   "label": "Crossing time",
+   "title": "TODO: step title: how long the crossing to the opposite point takes",
+   "intro": "TODO: 1 sentence: width divided by the speed across",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "t_opp",
+     "unit": "s",
+     "answer_tex": "t =",
+     "precision": {
+      "dp": 2
+     },
+     "tolerance": "default",
+     "hints": [
+      "TODO: hint 1 (no numbers): only the across-speed carries it over",
+      "$t = \\dfrac{d}{v_{\\text{across}}} = \\dfrac{ {{d}} }{ {{veff}} }$"
+     ],
+     "worked": [
+      "$t = \\dfrac{d}{v_{\\text{across}}} = \\dfrac{ {{d}} }{ {{veff}} } = {{t_opp}}\\ \\text{s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "straight",
+       "change": {
+        "value_of": "t_cross"
+       },
+       "say": "TODO: feedback (as a possibility): this is the time when pointing straight across; aiming upstream makes the across-speed smaller, so the trip takes longer"
+      },
+      {
+       "id": "res",
+       "change": {
+        "value_of": "t_res"
+       },
+       "say": "TODO: feedback (as a possibility): this divides by the resultant of adding the speeds"
+      }
+     ]
+    }
+   ]
+  },
+  "ratio": {
+   "label": "Compare speeds",
+   "title": "TODO: step title: compare the river's speed with its own",
+   "intro": "TODO: 1 sentence: aiming upstream can cancel the flow only if the upstream part of its velocity can be as large as v_r",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "ratio",
+     "unit": "",
+     "answer_tex": "\\dfrac{v_r}{v_b} =",
+     "precision": {
+      "exact": true
+     },
+     "hints": [
+      "TODO: hint 1: divide the river's speed by its own speed relative to the water"
+     ],
+     "worked": [
+      "$\\dfrac{v_r}{v_b} = \\dfrac{ {{vr}} }{ {{vb}} } = {{ratio}}$"
+     ],
+     "mistakes": [
+      {
+       "id": "inverted",
+       "change": {
+        "value_of": "inv"
+       },
+       "say": "TODO: feedback (as a possibility): this is v_b / v_r, the other way up"
+      }
+     ]
+    }
+   ]
+  },
+  "can": {
+   "label": "Possible?",
+   "title": "TODO: step title: can it land directly opposite?",
+   "intro": "TODO: 1 sentence: for a zero-drift crossing, sin(alpha) = v_r / v_b must be less than 1",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "can_land",
+     "prompt": "TODO: question: can it land at the point directly opposite?",
+     "options": [
+      {
+       "id": "yes",
+       "value": "$ratio",
+       "correct_if": {
+        "between": [
+         "0",
+         "0.999999"
+        ]
+       },
+       "text": "TODO: option: yes, by pointing upstream at a suitable angle",
+       "say": "TODO: feedback when wrong: here v_r / v_b = {{ratio}}, which is at least 1: no upstream angle can cancel the flow"
+      },
+      {
+       "id": "no",
+       "value": "$ratio",
+       "correct_if": {
+        "between": [
+         "1",
+         "inf"
+        ]
+       },
+       "text": "TODO: option: no, some drift downstream cannot be avoided",
+       "say": "TODO: feedback when wrong: here v_r / v_b = {{ratio}} is less than 1, so pointing upstream at the right angle cancels the flow"
+      },
+      {
+       "id": "straight_only",
+       "value": "$ratio",
+       "correct_if": {
+        "between": [
+         "-2",
+         "-1"
+        ]
+       },
+       "text": "TODO: option: yes, by pointing straight across",
+       "say": "TODO: feedback: pointing straight across always leaves a downstream drift"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "cross_drift": {
+   "label": "Straight across: drift",
+   "subtopic_id": "9b7f5de4-5a23-4fec-b677-4cfb6cdfb603",
+   "target": "x_drift",
+   "steps": [
+    "tc",
+    "drift"
+   ],
+   "params": {
+    "speeds": {
+     "allow": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5"
+     ]
+    }
+   },
+   "ask": "TODO: ask: how far downstream of the point directly opposite does {object} land? Give it in metres, to {dp_words}.",
+   "level": "intermediate",
+   "level_why": "Two linked steps; the crossing time uses only the speed across, not the resultant."
+  },
+  "opposite": {
+   "label": "Land directly opposite",
+   "subtopic_id": "9b7f5de4-5a23-4fec-b677-4cfb6cdfb603",
+   "target": "t_opp",
+   "steps": [
+    "head",
+    "veff",
+    "topp"
+   ],
+   "params": {
+    "speeds": {
+     "allow": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5"
+     ]
+    }
+   },
+   "ask": "TODO: ask: how long does the crossing take? Give it in seconds, to {dp_words}.",
+   "level": "intermediate",
+   "level_why": "Choosing the heading is a reasoning step, and the crossing is slower than going straight across."
+  },
+  "can_cross": {
+   "label": "Is zero drift possible?",
+   "subtopic_id": "9b7f5de4-5a23-4fec-b677-4cfb6cdfb603",
+   "target": "ratio",
+   "steps": [
+    "ratio",
+    "can"
+   ],
+   "ask": "TODO: ask: can {object} land at the point directly opposite?",
+   "level": "intermediate",
+   "level_why": "The usual zero-drift method fails when the river is at least as fast as the swimmer or boat; recognising that is the point."
+  }
+ },
+ "review": {
+  "cross_drift": "TODO: 2 sentences: crossing time from the across-speed only; drift = river speed x that time",
+  "opposite": "TODO: 2 sentences: point upstream with sin(alpha) = v_r/v_b; the across-speed is sqrt(v_b^2 - v_r^2), so t = d / that",
+  "can_cross": "TODO: 2 sentences: zero drift needs v_r < v_b; otherwise the flow always wins some distance"
+ },
+ "figure": {
+  "builder": "river"
+ },
+ "fresh": "Same variant, the other context (swimmer <-> ferry).",
+ "reference_cases": [
+  {
+   "variant": "cross_drift",
+   "context": "swimmer",
+   "params": {
+    "d": "60 m",
+    "speeds": "s2"
+   },
+   "expect": {
+    "t_cross": "40",
+    "x_drift": "36"
+   },
+   "worked_by_hand": "t = 60/1.5 = 40 s; x = 0.9 × 40 = 36 m"
+  },
+  {
+   "variant": "opposite",
+   "context": "ferry",
+   "params": {
+    "d": "200 m",
+    "speeds": "b1"
+   },
+   "expect": {
+    "veff": "4",
+    "t_opp": "50"
+   },
+   "worked_by_hand": "v_across = √(25 − 9) = 4 m/s; t = 200/4 = 50 s"
+  },
+  {
+   "variant": "can_cross",
+   "context": "swimmer",
+   "params": {
+    "d": "50 m",
+    "speeds": "x2"
+   },
+   "expect": {
+    "ratio": "1.25"
+   },
+   "worked_by_hand": "1.5/1.2 = 1.25 ≥ 1: impossible"
+  }
+ ]
+}

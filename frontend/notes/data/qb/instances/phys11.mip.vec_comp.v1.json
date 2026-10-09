@@ -9,10 +9,7 @@
   "find_x": 4,
   "find_y": 4
  },
- "rejected_seeds": {
-  "repeat": 4,
-  "repeat_values": 2
- },
+ "rejected_seeds": {},
  "hand_reference_cases": [
   {
    "case": 0,
@@ -189,17 +186,17 @@
          "correct": false
         },
         {
-         "id": "Asin",
-         "say": null,
-         "tex": "$A\\sin\\theta$",
+         "id": "mAsin",
+         "say": "The ratio is right but the sign is not: the east component here is positive (east).",
+         "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
            "x.r": "sin",
-           "x.s": "1"
+           "x.s": "-1"
           }
          },
-         "value": 520,
-         "correct": true
+         "value": -520,
+         "correct": false
         },
         {
          "id": "mAcos",
@@ -215,20 +212,21 @@
          "correct": false
         },
         {
-         "id": "mAsin",
-         "say": "The ratio is right but the sign is not: the east component here is positive (east).",
-         "tex": "$-A\\sin\\theta$",
+         "id": "Asin",
+         "say": null,
+         "tex": "$A\\sin\\theta$",
          "change": {
           "set": {
            "x.r": "sin",
-           "x.s": "-1"
+           "x.s": "1"
           }
          },
-         "value": -520,
-         "correct": false
+         "value": 520,
+         "correct": true
         }
        ],
-       "of": "x"
+       "of": "x",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -502,7 +500,7 @@
      "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
-   "fresh_check": "phys11.mip.vec_comp@1:find_x:drone:s3"
+   "fresh_check": "phys11.mip.vec_comp@1:find_x:drone:s2"
   },
   {
    "schema": "qx-qb-instance/v2",
@@ -622,17 +620,17 @@
          "correct": false
         },
         {
-         "id": "Asin",
-         "say": null,
-         "tex": "$A\\sin\\theta$",
+         "id": "mAsin",
+         "say": "The ratio is right but the sign is not: the east component here is positive (east).",
+         "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
            "x.r": "sin",
-           "x.s": "1"
+           "x.s": "-1"
           }
          },
-         "value": 11.2,
-         "correct": true
+         "value": -11.2,
+         "correct": false
         },
         {
          "id": "mAcos",
@@ -648,20 +646,21 @@
          "correct": false
         },
         {
-         "id": "mAsin",
-         "say": "The ratio is right but the sign is not: the east component here is positive (east).",
-         "tex": "$-A\\sin\\theta$",
+         "id": "Asin",
+         "say": null,
+         "tex": "$A\\sin\\theta$",
          "change": {
           "set": {
            "x.r": "sin",
-           "x.s": "-1"
+           "x.s": "1"
           }
          },
-         "value": -11.2,
-         "correct": false
+         "value": 11.2,
+         "correct": true
         }
        ],
-       "of": "x"
+       "of": "x",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -935,11 +934,11 @@
      "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
-   "fresh_check": "phys11.mip.vec_comp@1:find_x:hiker:s4"
+   "fresh_check": "phys11.mip.vec_comp@1:find_x:hiker:s2"
   },
   {
    "schema": "qx-qb-instance/v2",
-   "id": "phys11.mip.vec_comp@1:find_x:hiker:s4",
+   "id": "phys11.mip.vec_comp@1:find_x:hiker:s2",
    "template_id": "phys11.mip.vec_comp",
    "template_version": 1,
    "status": "in_review",
@@ -947,11 +946,11 @@
    "fresh_rule": "other_context",
    "variant": "find_x",
    "context": "hiker",
-   "seed": 4,
+   "seed": 2,
    "params": {
-    "A": "450 m",
-    "angle": "t7_24",
-    "heading": "E_of_S"
+    "A": "900 m",
+    "angle": "t435",
+    "heading": "N_of_W"
    },
    "engine": "qb-generic/1",
    "skill_key": "vector_components_signed",
@@ -963,53 +962,53 @@
    "data": [
     {
      "sym": "A",
-     "value": "450 m",
+     "value": "900 m",
      "tex": "A",
      "name": "the vector's magnitude"
     },
     {
      "sym": "sin",
-     "value": "0.28",
+     "value": "0.8",
      "from": "angle"
     },
     {
      "sym": "cos",
-     "value": "0.96",
+     "value": "0.6",
      "from": "angle"
     },
     {
      "sym": "rx",
-     "value": "0.28",
+     "value": "0.6",
      "from": "heading"
     },
     {
      "sym": "ry",
-     "value": "0.96",
+     "value": "0.8",
      "from": "heading"
     },
     {
      "sym": "sx",
-     "value": "1",
+     "value": "-1",
      "from": "heading"
     },
     {
      "sym": "sy",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsx",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsy",
      "value": "1",
      "from": "heading"
     },
     {
+     "sym": "nsx",
+     "value": "1",
+     "from": "heading"
+    },
+    {
+     "sym": "nsy",
+     "value": "-1",
+     "from": "heading"
+    },
+    {
      "sym": "ref_deg",
-     "value": "270",
+     "value": "180",
      "from": "heading"
     }
    ],
@@ -1030,7 +1029,7 @@
      "id": "x",
      "label": "East component",
      "title": "Find the east ($x$) component",
-     "intro": "θ is measured from the south direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
+     "intro": "θ is measured from the west direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
      "final": true,
      "parts": [
       {
@@ -1043,7 +1042,7 @@
        "options": [
         {
          "id": "Acos",
-         "say": "This uses the wrong ratio. θ is measured from the south direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+         "say": "The ratio is right but the sign is not: the east component here is negative (west).",
          "tex": "$A\\cos\\theta$",
          "change": {
           "set": {
@@ -1051,12 +1050,12 @@
            "x.s": "1"
           }
          },
-         "value": 432,
+         "value": 540,
          "correct": false
         },
         {
          "id": "Asin",
-         "say": null,
+         "say": "Both the ratio and the sign need another look: θ is measured from the west direction, and the east component here is negative (west).",
          "tex": "$A\\sin\\theta$",
          "change": {
           "set": {
@@ -1064,12 +1063,12 @@
            "x.s": "1"
           }
          },
-         "value": 126,
-         "correct": true
+         "value": 720,
+         "correct": false
         },
         {
          "id": "mAcos",
-         "say": "Both the ratio and the sign need another look: θ is measured from the south direction, and the east component here is positive (east).",
+         "say": null,
          "tex": "$-A\\cos\\theta$",
          "change": {
           "set": {
@@ -1077,12 +1076,12 @@
            "x.s": "-1"
           }
          },
-         "value": -432,
-         "correct": false
+         "value": -540,
+         "correct": true
         },
         {
          "id": "mAsin",
-         "say": "The ratio is right but the sign is not: the east component here is positive (east).",
+         "say": "This uses the wrong ratio. θ is measured from the west direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
          "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
@@ -1090,11 +1089,12 @@
            "x.s": "-1"
           }
          },
-         "value": -126,
+         "value": -720,
          "correct": false
         }
        ],
-       "of": "x"
+       "of": "x",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -1106,33 +1106,33 @@
         "exact": true
        },
        "hints": [
-        "Sketch it: start along the south direction and turn through θ towards the east. Is the arrow's tip east or west of the start?",
-        "$A_x = A\\sin\\theta$, with $A = 450\\ \\text{m}$."
+        "Sketch it: start along the west direction and turn through θ towards the north. Is the arrow's tip east or west of the start?",
+        "$A_x = -A\\cos\\theta$, with $A = 900\\ \\text{m}$."
        ],
        "worked": [
-        "$A_x = A\\sin\\theta = (1) \\times 450 \\times 0.28 = 126\\ \\text{m}$"
+        "$A_x = -A\\cos\\theta = (-1) \\times 900 \\times 0.6 = -540\\ \\text{m}$"
        ],
        "signed": true,
        "mistakes": [
         {
          "id": "swap",
-         "say": "This is what the other ratio gives. θ is measured from the south direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
+         "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
          "change": {
           "set": {
            "x.r": "ry"
           }
          },
-         "value": 432
+         "value": -720
         },
         {
          "id": "sign",
-         "say": "This has the right size and the opposite sign. The east component here is positive (east).",
+         "say": "This has the right size and the opposite sign. The east component here is negative (west).",
          "change": {
           "set": {
            "x.s": "nsx"
           }
          },
-         "value": -126
+         "value": 540
         },
         {
          "id": "swap_sign",
@@ -1143,7 +1143,7 @@
            "x.s": "nsx"
           }
          },
-         "value": -432
+         "value": 720
         },
         {
          "id": "whole",
@@ -1153,20 +1153,20 @@
            "x.r": "1"
           }
          },
-         "value": 450
+         "value": -900
         }
        ],
        "accept": [],
-       "sign_say": "The size is right, but the sign is not: the east component here is positive (east).",
-       "value": 126
+       "sign_say": "The size is right, but the sign is not: the east component here is negative (west).",
+       "value": -540
       }
      ]
     }
    ],
    "question": {
-    "stem": "A hiker walks $450\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ east of south, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
+    "stem": "A hiker walks $900\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
     "ask": "What is the east ($x$) component of the hiker's displacement? Give it with its sign.",
-    "text": "A hiker walks $450\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ east of south, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the east ($x$) component of the hiker's displacement? Give it with its sign."
+    "text": "A hiker walks $900\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the east ($x$) component of the hiker's displacement? Give it with its sign."
    },
    "assumptions": [
     "East is the positive x direction and north the positive y direction; a component pointing west or south is negative.",
@@ -1176,12 +1176,12 @@
    "sign_convention": "East and north are positive. The answer is a signed component, not a size.",
    "answer": {
     "target": "x",
-    "value": 126,
-    "exact": "126/1",
+    "value": -540,
+    "exact": "-540/1",
     "unit": "m",
     "dp": null,
-    "display": "126",
-    "tex": "A_x = 126\\ \\text{m}"
+    "display": "-540",
+    "tex": "A_x = -540\\ \\text{m}"
    },
    "check_parts": [
     "x.x"
@@ -1189,26 +1189,26 @@
    "wrong_answers": [
     {
      "id": "swap",
-     "value": 432,
-     "display": "432",
-     "say": "This is what the other ratio gives. θ is measured from the south direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
+     "value": -720,
+     "display": "-720",
+     "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
     },
     {
      "id": "sign",
-     "value": -126,
-     "display": "-126",
-     "say": "This has the right size and the opposite sign. The east component here is positive (east)."
+     "value": 540,
+     "display": "540",
+     "say": "This has the right size and the opposite sign. The east component here is negative (west)."
     },
     {
      "id": "swap_sign",
-     "value": -432,
-     "display": "-432",
+     "value": 720,
+     "display": "720",
      "say": "This value has both the other ratio and the opposite sign."
     },
     {
      "id": "whole",
-     "value": 450,
-     "display": "450",
+     "value": -900,
+     "display": "-900",
      "say": "This is the whole magnitude with a sign; a component is only part of it."
     }
    ],
@@ -1220,11 +1220,11 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "Measure θ from the south direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the east component its sign: east positive, west negative.",
+    "summary": "Measure θ from the west direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the east component its sign: east positive, west negative.",
     "worked": [
-     "$A_x = A\\sin\\theta = (1) \\times 450 \\times 0.28 = 126\\ \\text{m}$"
+     "$A_x = -A\\cos\\theta = (-1) \\times 900 \\times 0.6 = -540\\ \\text{m}$"
     ],
-    "answer_line": "$A_x = 126\\ \\text{m}$"
+    "answer_line": "$A_x = -540\\ \\text{m}$"
    },
    "alternatives": [],
    "figure": {
@@ -1232,35 +1232,35 @@
     "compass": true,
     "arrows": [
      {
-      "deg": 286.26020470831196,
+      "deg": 126.86989764584405,
       "label": "A"
      }
     ],
     "arc": {
-     "from": 270,
-     "to": 286.26020470831196,
+     "from": 180,
+     "to": 126.86989764584405,
      "label": "θ"
     }
    },
    "values": {
-    "A": 450,
-    "sin": 0.28,
-    "cos": 0.96,
-    "rx": 0.28,
-    "ry": 0.96,
-    "sx": 1,
-    "sy": -1,
-    "nsx": -1,
-    "nsy": 1,
-    "ref_deg": 270,
-    "x": 126
+    "A": 900,
+    "sin": 0.8,
+    "cos": 0.6,
+    "rx": 0.6,
+    "ry": 0.8,
+    "sx": -1,
+    "sy": 1,
+    "nsx": 1,
+    "nsy": -1,
+    "ref_deg": 180,
+    "x": -540
    },
-   "label": "Hiker: 450\\ \\text{m} at an angle $\\theta$ east of south",
+   "label": "Hiker: 900\\ \\text{m} at an angle $\\theta$ north of west",
    "checks": [
     {
      "id": "engine_answer",
      "ok": true,
-     "detail": "x = 126"
+     "detail": "x = -540"
     },
     {
      "id": "dimensions",
@@ -1275,22 +1275,22 @@
     {
      "id": "limit_context_A",
      "ok": true,
-     "detail": "A = 450 in [200, 900] (context: a straight stretch of a walk: a few hundred metres)"
+     "detail": "A = 900 in [200, 900] (context: a straight stretch of a walk: a few hundred metres)"
     },
     {
      "id": "rounding_margin",
      "ok": true,
-     "detail": "126 → 126"
+     "detail": "-540 → -540"
     },
     {
      "id": "distractors_wrong",
      "ok": true,
-     "detail": "swap 432, sign -126, swap_sign -432, whole 450"
+     "detail": "swap -720, sign 540, swap_sign 720, whole -900"
     },
     {
      "id": "distractors_distinct",
      "ok": true,
-     "detail": "432, -126, -432, 450"
+     "detail": "-720, 540, 720, -900"
     },
     {
      "id": "distractors_plausible",
@@ -1320,7 +1320,7 @@
     {
      "id": "question_numbers_are_givens",
      "ok": true,
-     "detail": "450, 0.28, 0.96, 1, 270"
+     "detail": "900, 0.8, 0.6, 1, 180"
     },
     {
      "id": "assumptions_stated",
@@ -1335,7 +1335,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "x_rel: Asin"
+     "detail": "x_rel: mAcos"
     },
     {
      "id": "choice_options_distinct",
@@ -1365,14 +1365,14 @@
     {
      "id": "figure_matches_question",
      "ok": true,
-     "detail": "arc 16.26° = θ 16.26° from the stated reference line"
+     "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
    "fresh_check": "phys11.mip.vec_comp@1:find_x:drone:s1"
   },
   {
    "schema": "qx-qb-instance/v2",
-   "id": "phys11.mip.vec_comp@1:find_x:drone:s3",
+   "id": "phys11.mip.vec_comp@1:find_x:drone:s2",
    "template_id": "phys11.mip.vec_comp",
    "template_version": 1,
    "status": "in_review",
@@ -1380,11 +1380,11 @@
    "fresh_rule": "other_context",
    "variant": "find_x",
    "context": "drone",
-   "seed": 3,
+   "seed": 2,
    "params": {
-    "A": "15 m/s",
-    "angle": "t7_24",
-    "heading": "S_of_E"
+    "A": "20 m/s",
+    "angle": "t435",
+    "heading": "N_of_W"
    },
    "engine": "qb-generic/1",
    "skill_key": "vector_components_signed",
@@ -1396,53 +1396,53 @@
    "data": [
     {
      "sym": "A",
-     "value": "15 m/s",
+     "value": "20 m/s",
      "tex": "A",
      "name": "the vector's magnitude"
     },
     {
      "sym": "sin",
-     "value": "0.28",
+     "value": "0.8",
      "from": "angle"
     },
     {
      "sym": "cos",
-     "value": "0.96",
+     "value": "0.6",
      "from": "angle"
     },
     {
      "sym": "rx",
-     "value": "0.96",
+     "value": "0.6",
      "from": "heading"
     },
     {
      "sym": "ry",
-     "value": "0.28",
+     "value": "0.8",
      "from": "heading"
     },
     {
      "sym": "sx",
-     "value": "1",
+     "value": "-1",
      "from": "heading"
     },
     {
      "sym": "sy",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsx",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsy",
      "value": "1",
      "from": "heading"
     },
     {
+     "sym": "nsx",
+     "value": "1",
+     "from": "heading"
+    },
+    {
+     "sym": "nsy",
+     "value": "-1",
+     "from": "heading"
+    },
+    {
      "sym": "ref_deg",
-     "value": "0",
+     "value": "180",
      "from": "heading"
     }
    ],
@@ -1463,7 +1463,7 @@
      "id": "x",
      "label": "East component",
      "title": "Find the east ($x$) component",
-     "intro": "θ is measured from the east direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
+     "intro": "θ is measured from the west direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
      "final": true,
      "parts": [
       {
@@ -1476,7 +1476,7 @@
        "options": [
         {
          "id": "Acos",
-         "say": null,
+         "say": "The ratio is right but the sign is not: the east component here is negative (west).",
          "tex": "$A\\cos\\theta$",
          "change": {
           "set": {
@@ -1484,12 +1484,12 @@
            "x.s": "1"
           }
          },
-         "value": 14.4,
-         "correct": true
+         "value": 12,
+         "correct": false
         },
         {
          "id": "Asin",
-         "say": "This uses the wrong ratio. θ is measured from the east direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+         "say": "Both the ratio and the sign need another look: θ is measured from the west direction, and the east component here is negative (west).",
          "tex": "$A\\sin\\theta$",
          "change": {
           "set": {
@@ -1497,12 +1497,12 @@
            "x.s": "1"
           }
          },
-         "value": 4.2,
+         "value": 16,
          "correct": false
         },
         {
          "id": "mAcos",
-         "say": "The ratio is right but the sign is not: the east component here is positive (east).",
+         "say": null,
          "tex": "$-A\\cos\\theta$",
          "change": {
           "set": {
@@ -1510,12 +1510,12 @@
            "x.s": "-1"
           }
          },
-         "value": -14.4,
-         "correct": false
+         "value": -12,
+         "correct": true
         },
         {
          "id": "mAsin",
-         "say": "Both the ratio and the sign need another look: θ is measured from the east direction, and the east component here is positive (east).",
+         "say": "This uses the wrong ratio. θ is measured from the west direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
          "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
@@ -1523,11 +1523,12 @@
            "x.s": "-1"
           }
          },
-         "value": -4.2,
+         "value": -16,
          "correct": false
         }
        ],
-       "of": "x"
+       "of": "x",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -1539,33 +1540,33 @@
         "exact": true
        },
        "hints": [
-        "Sketch it: start along the east direction and turn through θ towards the south. Is the arrow's tip east or west of the start?",
-        "$A_x = A\\cos\\theta$, with $A = 15\\ \\text{m/s}$."
+        "Sketch it: start along the west direction and turn through θ towards the north. Is the arrow's tip east or west of the start?",
+        "$A_x = -A\\cos\\theta$, with $A = 20\\ \\text{m/s}$."
        ],
        "worked": [
-        "$A_x = A\\cos\\theta = (1) \\times 15 \\times 0.96 = 14.4\\ \\text{m/s}$"
+        "$A_x = -A\\cos\\theta = (-1) \\times 20 \\times 0.6 = -12\\ \\text{m/s}$"
        ],
        "signed": true,
        "mistakes": [
         {
          "id": "swap",
-         "say": "This is what the other ratio gives. θ is measured from the east direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
+         "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
          "change": {
           "set": {
            "x.r": "ry"
           }
          },
-         "value": 4.2
+         "value": -16
         },
         {
          "id": "sign",
-         "say": "This has the right size and the opposite sign. The east component here is positive (east).",
+         "say": "This has the right size and the opposite sign. The east component here is negative (west).",
          "change": {
           "set": {
            "x.s": "nsx"
           }
          },
-         "value": -14.4
+         "value": 12
         },
         {
          "id": "swap_sign",
@@ -1576,7 +1577,7 @@
            "x.s": "nsx"
           }
          },
-         "value": -4.2
+         "value": 16
         },
         {
          "id": "whole",
@@ -1586,20 +1587,20 @@
            "x.r": "1"
           }
          },
-         "value": 15
+         "value": -20
         }
        ],
        "accept": [],
-       "sign_say": "The size is right, but the sign is not: the east component here is positive (east).",
-       "value": 14.4
+       "sign_say": "The size is right, but the sign is not: the east component here is negative (west).",
+       "value": -12
       }
      ]
     }
    ],
    "question": {
-    "stem": "A delivery drone flies horizontally at $15\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ south of east, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
+    "stem": "A delivery drone flies horizontally at $20\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
     "ask": "What is the east ($x$) component of the drone's velocity? Give it with its sign.",
-    "text": "A delivery drone flies horizontally at $15\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ south of east, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the east ($x$) component of the drone's velocity? Give it with its sign."
+    "text": "A delivery drone flies horizontally at $20\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the east ($x$) component of the drone's velocity? Give it with its sign."
    },
    "assumptions": [
     "East is the positive x direction and north the positive y direction; a component pointing west or south is negative.",
@@ -1609,12 +1610,12 @@
    "sign_convention": "East and north are positive. The answer is a signed component, not a size.",
    "answer": {
     "target": "x",
-    "value": 14.4,
-    "exact": "72/5",
+    "value": -12,
+    "exact": "-12/1",
     "unit": "m/s",
     "dp": null,
-    "display": "14.4",
-    "tex": "A_x = 14.4\\ \\text{m/s}"
+    "display": "-12",
+    "tex": "A_x = -12\\ \\text{m/s}"
    },
    "check_parts": [
     "x.x"
@@ -1622,26 +1623,26 @@
    "wrong_answers": [
     {
      "id": "swap",
-     "value": 4.2,
-     "display": "4.2",
-     "say": "This is what the other ratio gives. θ is measured from the east direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
+     "value": -16,
+     "display": "-16",
+     "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
     },
     {
      "id": "sign",
-     "value": -14.4,
-     "display": "-14.4",
-     "say": "This has the right size and the opposite sign. The east component here is positive (east)."
+     "value": 12,
+     "display": "12",
+     "say": "This has the right size and the opposite sign. The east component here is negative (west)."
     },
     {
      "id": "swap_sign",
-     "value": -4.2,
-     "display": "-4.2",
+     "value": 16,
+     "display": "16",
      "say": "This value has both the other ratio and the opposite sign."
     },
     {
      "id": "whole",
-     "value": 15,
-     "display": "15",
+     "value": -20,
+     "display": "-20",
      "say": "This is the whole magnitude with a sign; a component is only part of it."
     }
    ],
@@ -1653,11 +1654,11 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "Measure θ from the east direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the east component its sign: east positive, west negative.",
+    "summary": "Measure θ from the west direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the east component its sign: east positive, west negative.",
     "worked": [
-     "$A_x = A\\cos\\theta = (1) \\times 15 \\times 0.96 = 14.4\\ \\text{m/s}$"
+     "$A_x = -A\\cos\\theta = (-1) \\times 20 \\times 0.6 = -12\\ \\text{m/s}$"
     ],
-    "answer_line": "$A_x = 14.4\\ \\text{m/s}$"
+    "answer_line": "$A_x = -12\\ \\text{m/s}$"
    },
    "alternatives": [],
    "figure": {
@@ -1665,35 +1666,35 @@
     "compass": true,
     "arrows": [
      {
-      "deg": 343.73979529168804,
+      "deg": 126.86989764584405,
       "label": "A"
      }
     ],
     "arc": {
-     "from": 0,
-     "to": 343.73979529168804,
+     "from": 180,
+     "to": 126.86989764584405,
      "label": "θ"
     }
    },
    "values": {
-    "A": 15,
-    "sin": 0.28,
-    "cos": 0.96,
-    "rx": 0.96,
-    "ry": 0.28,
-    "sx": 1,
-    "sy": -1,
-    "nsx": -1,
-    "nsy": 1,
-    "ref_deg": 0,
-    "x": 14.4
+    "A": 20,
+    "sin": 0.8,
+    "cos": 0.6,
+    "rx": 0.6,
+    "ry": 0.8,
+    "sx": -1,
+    "sy": 1,
+    "nsx": 1,
+    "nsy": -1,
+    "ref_deg": 180,
+    "x": -12
    },
-   "label": "Drone: 15\\ \\text{m/s} at an angle $\\theta$ south of east",
+   "label": "Drone: 20\\ \\text{m/s} at an angle $\\theta$ north of west",
    "checks": [
     {
      "id": "engine_answer",
      "ok": true,
-     "detail": "x = 14.4"
+     "detail": "x = -12"
     },
     {
      "id": "dimensions",
@@ -1708,22 +1709,22 @@
     {
      "id": "limit_context_A",
      "ok": true,
-     "detail": "A = 15 in [4, 20] (context: cruising speeds of small delivery drones (approximate))"
+     "detail": "A = 20 in [4, 20] (context: cruising speeds of small delivery drones (approximate))"
     },
     {
      "id": "rounding_margin",
      "ok": true,
-     "detail": "14.4 → 14.4"
+     "detail": "-12 → -12"
     },
     {
      "id": "distractors_wrong",
      "ok": true,
-     "detail": "swap 4.2, sign -14.4, swap_sign -4.2, whole 15"
+     "detail": "swap -16, sign 12, swap_sign 16, whole -20"
     },
     {
      "id": "distractors_distinct",
      "ok": true,
-     "detail": "4.2, -14.4, -4.2, 15"
+     "detail": "-16, 12, 16, -20"
     },
     {
      "id": "distractors_plausible",
@@ -1753,7 +1754,7 @@
     {
      "id": "question_numbers_are_givens",
      "ok": true,
-     "detail": "15, 0.28, 0.96, 1, 0"
+     "detail": "20, 0.8, 0.6, 1, 180"
     },
     {
      "id": "assumptions_stated",
@@ -1768,7 +1769,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "x_rel: Acos"
+     "detail": "x_rel: mAcos"
     },
     {
      "id": "choice_options_distinct",
@@ -1798,10 +1799,10 @@
     {
      "id": "figure_matches_question",
      "ok": true,
-     "detail": "arc 16.26° = θ 16.26° from the stated reference line"
+     "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
-   "fresh_check": "phys11.mip.vec_comp@1:find_x:hiker:s4"
+   "fresh_check": "phys11.mip.vec_comp@1:find_x:hiker:s1"
   },
   {
    "schema": "qx-qb-instance/v2",
@@ -1908,6 +1909,19 @@
        "worked": [],
        "options": [
         {
+         "id": "Asin",
+         "say": "This uses the wrong ratio. θ is measured from the north direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+         "tex": "$A\\sin\\theta$",
+         "change": {
+          "set": {
+           "y.r": "sin",
+           "y.s": "1"
+          }
+         },
+         "value": 520,
+         "correct": false
+        },
+        {
          "id": "Acos",
          "say": null,
          "tex": "$A\\cos\\theta$",
@@ -1921,16 +1935,16 @@
          "correct": true
         },
         {
-         "id": "Asin",
-         "say": "This uses the wrong ratio. θ is measured from the north direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
-         "tex": "$A\\sin\\theta$",
+         "id": "mAsin",
+         "say": "Both the ratio and the sign need another look: θ is measured from the north direction, and the north component here is positive (north).",
+         "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
            "y.r": "sin",
-           "y.s": "1"
+           "y.s": "-1"
           }
          },
-         "value": 520,
+         "value": -520,
          "correct": false
         },
         {
@@ -1945,22 +1959,10 @@
          },
          "value": -390,
          "correct": false
-        },
-        {
-         "id": "mAsin",
-         "say": "Both the ratio and the sign need another look: θ is measured from the north direction, and the north component here is positive (north).",
-         "tex": "$-A\\sin\\theta$",
-         "change": {
-          "set": {
-           "y.r": "sin",
-           "y.s": "-1"
-          }
-         },
-         "value": -520,
-         "correct": false
         }
        ],
-       "of": "y"
+       "of": "y",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -2234,7 +2236,7 @@
      "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
-   "fresh_check": "phys11.mip.vec_comp@1:find_y:drone:s3"
+   "fresh_check": "phys11.mip.vec_comp@1:find_y:drone:s2"
   },
   {
    "schema": "qx-qb-instance/v2",
@@ -2341,6 +2343,19 @@
        "worked": [],
        "options": [
         {
+         "id": "Asin",
+         "say": "This uses the wrong ratio. θ is measured from the north direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+         "tex": "$A\\sin\\theta$",
+         "change": {
+          "set": {
+           "y.r": "sin",
+           "y.s": "1"
+          }
+         },
+         "value": 11.2,
+         "correct": false
+        },
+        {
          "id": "Acos",
          "say": null,
          "tex": "$A\\cos\\theta$",
@@ -2354,16 +2369,16 @@
          "correct": true
         },
         {
-         "id": "Asin",
-         "say": "This uses the wrong ratio. θ is measured from the north direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
-         "tex": "$A\\sin\\theta$",
+         "id": "mAsin",
+         "say": "Both the ratio and the sign need another look: θ is measured from the north direction, and the north component here is positive (north).",
+         "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
            "y.r": "sin",
-           "y.s": "1"
+           "y.s": "-1"
           }
          },
-         "value": 11.2,
+         "value": -11.2,
          "correct": false
         },
         {
@@ -2378,22 +2393,10 @@
          },
          "value": -8.4,
          "correct": false
-        },
-        {
-         "id": "mAsin",
-         "say": "Both the ratio and the sign need another look: θ is measured from the north direction, and the north component here is positive (north).",
-         "tex": "$-A\\sin\\theta$",
-         "change": {
-          "set": {
-           "y.r": "sin",
-           "y.s": "-1"
-          }
-         },
-         "value": -11.2,
-         "correct": false
         }
        ],
-       "of": "y"
+       "of": "y",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -2667,11 +2670,11 @@
      "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
-   "fresh_check": "phys11.mip.vec_comp@1:find_y:hiker:s4"
+   "fresh_check": "phys11.mip.vec_comp@1:find_y:hiker:s2"
   },
   {
    "schema": "qx-qb-instance/v2",
-   "id": "phys11.mip.vec_comp@1:find_y:hiker:s4",
+   "id": "phys11.mip.vec_comp@1:find_y:hiker:s2",
    "template_id": "phys11.mip.vec_comp",
    "template_version": 1,
    "status": "in_review",
@@ -2679,11 +2682,11 @@
    "fresh_rule": "other_context",
    "variant": "find_y",
    "context": "hiker",
-   "seed": 4,
+   "seed": 2,
    "params": {
-    "A": "450 m",
-    "angle": "t7_24",
-    "heading": "E_of_S"
+    "A": "900 m",
+    "angle": "t435",
+    "heading": "N_of_W"
    },
    "engine": "qb-generic/1",
    "skill_key": "vector_components_signed",
@@ -2695,53 +2698,53 @@
    "data": [
     {
      "sym": "A",
-     "value": "450 m",
+     "value": "900 m",
      "tex": "A",
      "name": "the vector's magnitude"
     },
     {
      "sym": "sin",
-     "value": "0.28",
+     "value": "0.8",
      "from": "angle"
     },
     {
      "sym": "cos",
-     "value": "0.96",
+     "value": "0.6",
      "from": "angle"
     },
     {
      "sym": "rx",
-     "value": "0.28",
+     "value": "0.6",
      "from": "heading"
     },
     {
      "sym": "ry",
-     "value": "0.96",
+     "value": "0.8",
      "from": "heading"
     },
     {
      "sym": "sx",
-     "value": "1",
+     "value": "-1",
      "from": "heading"
     },
     {
      "sym": "sy",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsx",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsy",
      "value": "1",
      "from": "heading"
     },
     {
+     "sym": "nsx",
+     "value": "1",
+     "from": "heading"
+    },
+    {
+     "sym": "nsy",
+     "value": "-1",
+     "from": "heading"
+    },
+    {
      "sym": "ref_deg",
-     "value": "270",
+     "value": "180",
      "from": "heading"
     }
    ],
@@ -2762,7 +2765,7 @@
      "id": "y",
      "label": "North component",
      "title": "Find the north ($y$) component",
-     "intro": "θ is measured from the south direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
+     "intro": "θ is measured from the west direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
      "final": true,
      "parts": [
       {
@@ -2775,7 +2778,7 @@
        "options": [
         {
          "id": "Acos",
-         "say": "The ratio is right but the sign is not: the north component here is negative (south).",
+         "say": "This uses the wrong ratio. θ is measured from the west direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
          "tex": "$A\\cos\\theta$",
          "change": {
           "set": {
@@ -2783,25 +2786,12 @@
            "y.s": "1"
           }
          },
-         "value": 432,
-         "correct": false
-        },
-        {
-         "id": "Asin",
-         "say": "Both the ratio and the sign need another look: θ is measured from the south direction, and the north component here is negative (south).",
-         "tex": "$A\\sin\\theta$",
-         "change": {
-          "set": {
-           "y.r": "sin",
-           "y.s": "1"
-          }
-         },
-         "value": 126,
+         "value": 540,
          "correct": false
         },
         {
          "id": "mAcos",
-         "say": null,
+         "say": "Both the ratio and the sign need another look: θ is measured from the west direction, and the north component here is positive (north).",
          "tex": "$-A\\cos\\theta$",
          "change": {
           "set": {
@@ -2809,12 +2799,25 @@
            "y.s": "-1"
           }
          },
-         "value": -432,
+         "value": -540,
+         "correct": false
+        },
+        {
+         "id": "Asin",
+         "say": null,
+         "tex": "$A\\sin\\theta$",
+         "change": {
+          "set": {
+           "y.r": "sin",
+           "y.s": "1"
+          }
+         },
+         "value": 720,
          "correct": true
         },
         {
          "id": "mAsin",
-         "say": "This uses the wrong ratio. θ is measured from the south direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+         "say": "The ratio is right but the sign is not: the north component here is positive (north).",
          "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
@@ -2822,11 +2825,12 @@
            "y.s": "-1"
           }
          },
-         "value": -126,
+         "value": -720,
          "correct": false
         }
        ],
-       "of": "y"
+       "of": "y",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -2838,33 +2842,33 @@
         "exact": true
        },
        "hints": [
-        "Sketch it: start along the south direction and turn through θ towards the east. Is the arrow's tip north or south of the start?",
-        "$A_y = -A\\cos\\theta$, with $A = 450\\ \\text{m}$."
+        "Sketch it: start along the west direction and turn through θ towards the north. Is the arrow's tip north or south of the start?",
+        "$A_y = A\\sin\\theta$, with $A = 900\\ \\text{m}$."
        ],
        "worked": [
-        "$A_y = -A\\cos\\theta = (-1) \\times 450 \\times 0.96 = -432\\ \\text{m}$"
+        "$A_y = A\\sin\\theta = (1) \\times 900 \\times 0.8 = 720\\ \\text{m}$"
        ],
        "signed": true,
        "mistakes": [
         {
          "id": "swap",
-         "say": "This is what the other ratio gives. θ is measured from the south direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
+         "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
          "change": {
           "set": {
            "y.r": "rx"
           }
          },
-         "value": -126
+         "value": 540
         },
         {
          "id": "sign",
-         "say": "This has the right size and the opposite sign. The north component here is negative (south).",
+         "say": "This has the right size and the opposite sign. The north component here is positive (north).",
          "change": {
           "set": {
            "y.s": "nsy"
           }
          },
-         "value": 432
+         "value": -720
         },
         {
          "id": "swap_sign",
@@ -2875,7 +2879,7 @@
            "y.s": "nsy"
           }
          },
-         "value": 126
+         "value": -540
         },
         {
          "id": "whole",
@@ -2885,20 +2889,20 @@
            "y.r": "1"
           }
          },
-         "value": -450
+         "value": 900
         }
        ],
        "accept": [],
-       "sign_say": "The size is right, but the sign is not: the north component here is negative (south).",
-       "value": -432
+       "sign_say": "The size is right, but the sign is not: the north component here is positive (north).",
+       "value": 720
       }
      ]
     }
    ],
    "question": {
-    "stem": "A hiker walks $450\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ east of south, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
+    "stem": "A hiker walks $900\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
     "ask": "What is the north ($y$) component of the hiker's displacement? Give it with its sign.",
-    "text": "A hiker walks $450\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ east of south, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the north ($y$) component of the hiker's displacement? Give it with its sign."
+    "text": "A hiker walks $900\\ \\text{m}$ in a straight line from a camp, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the north ($y$) component of the hiker's displacement? Give it with its sign."
    },
    "assumptions": [
     "East is the positive x direction and north the positive y direction; a component pointing west or south is negative.",
@@ -2908,12 +2912,12 @@
    "sign_convention": "East and north are positive. The answer is a signed component, not a size.",
    "answer": {
     "target": "y",
-    "value": -432,
-    "exact": "-432/1",
+    "value": 720,
+    "exact": "720/1",
     "unit": "m",
     "dp": null,
-    "display": "-432",
-    "tex": "A_y = -432\\ \\text{m}"
+    "display": "720",
+    "tex": "A_y = 720\\ \\text{m}"
    },
    "check_parts": [
     "y.y"
@@ -2921,26 +2925,26 @@
    "wrong_answers": [
     {
      "id": "swap",
-     "value": -126,
-     "display": "-126",
-     "say": "This is what the other ratio gives. θ is measured from the south direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
+     "value": 540,
+     "display": "540",
+     "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
     },
     {
      "id": "sign",
-     "value": 432,
-     "display": "432",
-     "say": "This has the right size and the opposite sign. The north component here is negative (south)."
+     "value": -720,
+     "display": "-720",
+     "say": "This has the right size and the opposite sign. The north component here is positive (north)."
     },
     {
      "id": "swap_sign",
-     "value": 126,
-     "display": "126",
+     "value": -540,
+     "display": "-540",
      "say": "This value has both the other ratio and the opposite sign."
     },
     {
      "id": "whole",
-     "value": -450,
-     "display": "-450",
+     "value": 900,
+     "display": "900",
      "say": "This is the whole magnitude with a sign; a component is only part of it."
     }
    ],
@@ -2952,11 +2956,11 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "Measure θ from the south direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the north component its sign: north positive, south negative.",
+    "summary": "Measure θ from the west direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the north component its sign: north positive, south negative.",
     "worked": [
-     "$A_y = -A\\cos\\theta = (-1) \\times 450 \\times 0.96 = -432\\ \\text{m}$"
+     "$A_y = A\\sin\\theta = (1) \\times 900 \\times 0.8 = 720\\ \\text{m}$"
     ],
-    "answer_line": "$A_y = -432\\ \\text{m}$"
+    "answer_line": "$A_y = 720\\ \\text{m}$"
    },
    "alternatives": [],
    "figure": {
@@ -2964,35 +2968,35 @@
     "compass": true,
     "arrows": [
      {
-      "deg": 286.26020470831196,
+      "deg": 126.86989764584405,
       "label": "A"
      }
     ],
     "arc": {
-     "from": 270,
-     "to": 286.26020470831196,
+     "from": 180,
+     "to": 126.86989764584405,
      "label": "θ"
     }
    },
    "values": {
-    "A": 450,
-    "sin": 0.28,
-    "cos": 0.96,
-    "rx": 0.28,
-    "ry": 0.96,
-    "sx": 1,
-    "sy": -1,
-    "nsx": -1,
-    "nsy": 1,
-    "ref_deg": 270,
-    "y": -432
+    "A": 900,
+    "sin": 0.8,
+    "cos": 0.6,
+    "rx": 0.6,
+    "ry": 0.8,
+    "sx": -1,
+    "sy": 1,
+    "nsx": 1,
+    "nsy": -1,
+    "ref_deg": 180,
+    "y": 720
    },
-   "label": "Hiker: 450\\ \\text{m} at an angle $\\theta$ east of south",
+   "label": "Hiker: 900\\ \\text{m} at an angle $\\theta$ north of west",
    "checks": [
     {
      "id": "engine_answer",
      "ok": true,
-     "detail": "y = -432"
+     "detail": "y = 720"
     },
     {
      "id": "dimensions",
@@ -3007,22 +3011,22 @@
     {
      "id": "limit_context_A",
      "ok": true,
-     "detail": "A = 450 in [200, 900] (context: a straight stretch of a walk: a few hundred metres)"
+     "detail": "A = 900 in [200, 900] (context: a straight stretch of a walk: a few hundred metres)"
     },
     {
      "id": "rounding_margin",
      "ok": true,
-     "detail": "-432 → -432"
+     "detail": "720 → 720"
     },
     {
      "id": "distractors_wrong",
      "ok": true,
-     "detail": "swap -126, sign 432, swap_sign 126, whole -450"
+     "detail": "swap 540, sign -720, swap_sign -540, whole 900"
     },
     {
      "id": "distractors_distinct",
      "ok": true,
-     "detail": "-126, 432, 126, -450"
+     "detail": "540, -720, -540, 900"
     },
     {
      "id": "distractors_plausible",
@@ -3052,7 +3056,7 @@
     {
      "id": "question_numbers_are_givens",
      "ok": true,
-     "detail": "450, 0.28, 0.96, 1, 270"
+     "detail": "900, 0.8, 0.6, 1, 180"
     },
     {
      "id": "assumptions_stated",
@@ -3067,7 +3071,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "y_rel: mAcos"
+     "detail": "y_rel: Asin"
     },
     {
      "id": "choice_options_distinct",
@@ -3097,14 +3101,14 @@
     {
      "id": "figure_matches_question",
      "ok": true,
-     "detail": "arc 16.26° = θ 16.26° from the stated reference line"
+     "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
    "fresh_check": "phys11.mip.vec_comp@1:find_y:drone:s1"
   },
   {
    "schema": "qx-qb-instance/v2",
-   "id": "phys11.mip.vec_comp@1:find_y:drone:s3",
+   "id": "phys11.mip.vec_comp@1:find_y:drone:s2",
    "template_id": "phys11.mip.vec_comp",
    "template_version": 1,
    "status": "in_review",
@@ -3112,11 +3116,11 @@
    "fresh_rule": "other_context",
    "variant": "find_y",
    "context": "drone",
-   "seed": 3,
+   "seed": 2,
    "params": {
-    "A": "15 m/s",
-    "angle": "t7_24",
-    "heading": "S_of_E"
+    "A": "20 m/s",
+    "angle": "t435",
+    "heading": "N_of_W"
    },
    "engine": "qb-generic/1",
    "skill_key": "vector_components_signed",
@@ -3128,53 +3132,53 @@
    "data": [
     {
      "sym": "A",
-     "value": "15 m/s",
+     "value": "20 m/s",
      "tex": "A",
      "name": "the vector's magnitude"
     },
     {
      "sym": "sin",
-     "value": "0.28",
+     "value": "0.8",
      "from": "angle"
     },
     {
      "sym": "cos",
-     "value": "0.96",
+     "value": "0.6",
      "from": "angle"
     },
     {
      "sym": "rx",
-     "value": "0.96",
+     "value": "0.6",
      "from": "heading"
     },
     {
      "sym": "ry",
-     "value": "0.28",
+     "value": "0.8",
      "from": "heading"
     },
     {
      "sym": "sx",
-     "value": "1",
+     "value": "-1",
      "from": "heading"
     },
     {
      "sym": "sy",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsx",
-     "value": "-1",
-     "from": "heading"
-    },
-    {
-     "sym": "nsy",
      "value": "1",
      "from": "heading"
     },
     {
+     "sym": "nsx",
+     "value": "1",
+     "from": "heading"
+    },
+    {
+     "sym": "nsy",
+     "value": "-1",
+     "from": "heading"
+    },
+    {
      "sym": "ref_deg",
-     "value": "0",
+     "value": "180",
      "from": "heading"
     }
    ],
@@ -3195,7 +3199,7 @@
      "id": "y",
      "label": "North component",
      "title": "Find the north ($y$) component",
-     "intro": "θ is measured from the east direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
+     "intro": "θ is measured from the west direction. The part of the vector along that line is the side next to θ; the part across it is the side opposite θ.",
      "final": true,
      "parts": [
       {
@@ -3208,7 +3212,7 @@
        "options": [
         {
          "id": "Acos",
-         "say": "Both the ratio and the sign need another look: θ is measured from the east direction, and the north component here is negative (south).",
+         "say": "This uses the wrong ratio. θ is measured from the west direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
          "tex": "$A\\cos\\theta$",
          "change": {
           "set": {
@@ -3216,25 +3220,12 @@
            "y.s": "1"
           }
          },
-         "value": 14.4,
-         "correct": false
-        },
-        {
-         "id": "Asin",
-         "say": "The ratio is right but the sign is not: the north component here is negative (south).",
-         "tex": "$A\\sin\\theta$",
-         "change": {
-          "set": {
-           "y.r": "sin",
-           "y.s": "1"
-          }
-         },
-         "value": 4.2,
+         "value": 12,
          "correct": false
         },
         {
          "id": "mAcos",
-         "say": "This uses the wrong ratio. θ is measured from the east direction, so the component along that line is $A\\cos\\theta$ and the one across it is $A\\sin\\theta$.",
+         "say": "Both the ratio and the sign need another look: θ is measured from the west direction, and the north component here is positive (north).",
          "tex": "$-A\\cos\\theta$",
          "change": {
           "set": {
@@ -3242,12 +3233,25 @@
            "y.s": "-1"
           }
          },
-         "value": -14.4,
+         "value": -12,
          "correct": false
         },
         {
-         "id": "mAsin",
+         "id": "Asin",
          "say": null,
+         "tex": "$A\\sin\\theta$",
+         "change": {
+          "set": {
+           "y.r": "sin",
+           "y.s": "1"
+          }
+         },
+         "value": 16,
+         "correct": true
+        },
+        {
+         "id": "mAsin",
+         "say": "The ratio is right but the sign is not: the north component here is positive (north).",
          "tex": "$-A\\sin\\theta$",
          "change": {
           "set": {
@@ -3255,11 +3259,12 @@
            "y.s": "-1"
           }
          },
-         "value": -4.2,
-         "correct": true
+         "value": -16,
+         "correct": false
         }
        ],
-       "of": "y"
+       "of": "y",
+       "rule": "change"
       },
       {
        "kind": "number",
@@ -3271,33 +3276,33 @@
         "exact": true
        },
        "hints": [
-        "Sketch it: start along the east direction and turn through θ towards the south. Is the arrow's tip north or south of the start?",
-        "$A_y = -A\\sin\\theta$, with $A = 15\\ \\text{m/s}$."
+        "Sketch it: start along the west direction and turn through θ towards the north. Is the arrow's tip north or south of the start?",
+        "$A_y = A\\sin\\theta$, with $A = 20\\ \\text{m/s}$."
        ],
        "worked": [
-        "$A_y = -A\\sin\\theta = (-1) \\times 15 \\times 0.28 = -4.2\\ \\text{m/s}$"
+        "$A_y = A\\sin\\theta = (1) \\times 20 \\times 0.8 = 16\\ \\text{m/s}$"
        ],
        "signed": true,
        "mistakes": [
         {
          "id": "swap",
-         "say": "This is what the other ratio gives. θ is measured from the east direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
+         "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$.",
          "change": {
           "set": {
            "y.r": "rx"
           }
          },
-         "value": -14.4
+         "value": 12
         },
         {
          "id": "sign",
-         "say": "This has the right size and the opposite sign. The north component here is negative (south).",
+         "say": "This has the right size and the opposite sign. The north component here is positive (north).",
          "change": {
           "set": {
            "y.s": "nsy"
           }
          },
-         "value": 4.2
+         "value": -16
         },
         {
          "id": "swap_sign",
@@ -3308,7 +3313,7 @@
            "y.s": "nsy"
           }
          },
-         "value": 14.4
+         "value": -12
         },
         {
          "id": "whole",
@@ -3318,20 +3323,20 @@
            "y.r": "1"
           }
          },
-         "value": -15
+         "value": 20
         }
        ],
        "accept": [],
-       "sign_say": "The size is right, but the sign is not: the north component here is negative (south).",
-       "value": -4.2
+       "sign_say": "The size is right, but the sign is not: the north component here is positive (north).",
+       "value": 16
       }
      ]
     }
    ],
    "question": {
-    "stem": "A delivery drone flies horizontally at $15\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ south of east, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
+    "stem": "A delivery drone flies horizontally at $20\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction.",
     "ask": "What is the north ($y$) component of the drone's velocity? Give it with its sign.",
-    "text": "A delivery drone flies horizontally at $15\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ south of east, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the north ($y$) component of the drone's velocity? Give it with its sign."
+    "text": "A delivery drone flies horizontally at $20\\ \\text{m/s}$ relative to the ground, heading at an angle $\\theta$ north of west, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the north ($y$) component of the drone's velocity? Give it with its sign."
    },
    "assumptions": [
     "East is the positive x direction and north the positive y direction; a component pointing west or south is negative.",
@@ -3341,12 +3346,12 @@
    "sign_convention": "East and north are positive. The answer is a signed component, not a size.",
    "answer": {
     "target": "y",
-    "value": -4.2,
-    "exact": "-21/5",
+    "value": 16,
+    "exact": "16/1",
     "unit": "m/s",
     "dp": null,
-    "display": "-4.2",
-    "tex": "A_y = -4.2\\ \\text{m/s}"
+    "display": "16",
+    "tex": "A_y = 16\\ \\text{m/s}"
    },
    "check_parts": [
     "y.y"
@@ -3354,26 +3359,26 @@
    "wrong_answers": [
     {
      "id": "swap",
-     "value": -14.4,
-     "display": "-14.4",
-     "say": "This is what the other ratio gives. θ is measured from the east direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
+     "value": 12,
+     "display": "12",
+     "say": "This is what the other ratio gives. θ is measured from the west direction: along that line is $A\\cos\\theta$, across it is $A\\sin\\theta$."
     },
     {
      "id": "sign",
-     "value": 4.2,
-     "display": "4.2",
-     "say": "This has the right size and the opposite sign. The north component here is negative (south)."
+     "value": -16,
+     "display": "-16",
+     "say": "This has the right size and the opposite sign. The north component here is positive (north)."
     },
     {
      "id": "swap_sign",
-     "value": 14.4,
-     "display": "14.4",
+     "value": -12,
+     "display": "-12",
      "say": "This value has both the other ratio and the opposite sign."
     },
     {
      "id": "whole",
-     "value": -15,
-     "display": "-15",
+     "value": 20,
+     "display": "20",
      "say": "This is the whole magnitude with a sign; a component is only part of it."
     }
    ],
@@ -3385,11 +3390,11 @@
    ],
    "accepted_alternatives": [],
    "review": {
-    "summary": "Measure θ from the east direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the north component its sign: north positive, south negative.",
+    "summary": "Measure θ from the west direction: the component along that line is $A\\cos\\theta$, the one across it $A\\sin\\theta$. Then give the north component its sign: north positive, south negative.",
     "worked": [
-     "$A_y = -A\\sin\\theta = (-1) \\times 15 \\times 0.28 = -4.2\\ \\text{m/s}$"
+     "$A_y = A\\sin\\theta = (1) \\times 20 \\times 0.8 = 16\\ \\text{m/s}$"
     ],
-    "answer_line": "$A_y = -4.2\\ \\text{m/s}$"
+    "answer_line": "$A_y = 16\\ \\text{m/s}$"
    },
    "alternatives": [],
    "figure": {
@@ -3397,35 +3402,35 @@
     "compass": true,
     "arrows": [
      {
-      "deg": 343.73979529168804,
+      "deg": 126.86989764584405,
       "label": "A"
      }
     ],
     "arc": {
-     "from": 0,
-     "to": 343.73979529168804,
+     "from": 180,
+     "to": 126.86989764584405,
      "label": "θ"
     }
    },
    "values": {
-    "A": 15,
-    "sin": 0.28,
-    "cos": 0.96,
-    "rx": 0.96,
-    "ry": 0.28,
-    "sx": 1,
-    "sy": -1,
-    "nsx": -1,
-    "nsy": 1,
-    "ref_deg": 0,
-    "y": -4.2
+    "A": 20,
+    "sin": 0.8,
+    "cos": 0.6,
+    "rx": 0.6,
+    "ry": 0.8,
+    "sx": -1,
+    "sy": 1,
+    "nsx": 1,
+    "nsy": -1,
+    "ref_deg": 180,
+    "y": 16
    },
-   "label": "Drone: 15\\ \\text{m/s} at an angle $\\theta$ south of east",
+   "label": "Drone: 20\\ \\text{m/s} at an angle $\\theta$ north of west",
    "checks": [
     {
      "id": "engine_answer",
      "ok": true,
-     "detail": "y = -4.2"
+     "detail": "y = 16"
     },
     {
      "id": "dimensions",
@@ -3440,22 +3445,22 @@
     {
      "id": "limit_context_A",
      "ok": true,
-     "detail": "A = 15 in [4, 20] (context: cruising speeds of small delivery drones (approximate))"
+     "detail": "A = 20 in [4, 20] (context: cruising speeds of small delivery drones (approximate))"
     },
     {
      "id": "rounding_margin",
      "ok": true,
-     "detail": "-4.2 → -4.2"
+     "detail": "16 → 16"
     },
     {
      "id": "distractors_wrong",
      "ok": true,
-     "detail": "swap -14.4, sign 4.2, swap_sign 14.4, whole -15"
+     "detail": "swap 12, sign -16, swap_sign -12, whole 20"
     },
     {
      "id": "distractors_distinct",
      "ok": true,
-     "detail": "-14.4, 4.2, 14.4, -15"
+     "detail": "12, -16, -12, 20"
     },
     {
      "id": "distractors_plausible",
@@ -3485,7 +3490,7 @@
     {
      "id": "question_numbers_are_givens",
      "ok": true,
-     "detail": "15, 0.28, 0.96, 1, 0"
+     "detail": "20, 0.8, 0.6, 1, 180"
     },
     {
      "id": "assumptions_stated",
@@ -3500,7 +3505,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "y_rel: mAsin"
+     "detail": "y_rel: Asin"
     },
     {
      "id": "choice_options_distinct",
@@ -3530,10 +3535,10 @@
     {
      "id": "figure_matches_question",
      "ok": true,
-     "detail": "arc 16.26° = θ 16.26° from the stated reference line"
+     "detail": "arc 53.13° = θ 53.13° from the stated reference line"
     }
    ],
-   "fresh_check": "phys11.mip.vec_comp@1:find_y:hiker:s4"
+   "fresh_check": "phys11.mip.vec_comp@1:find_y:hiker:s1"
   }
  ]
 }

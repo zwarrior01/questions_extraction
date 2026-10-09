@@ -98,3 +98,48 @@ test('checks catch a figure whose angle mark disagrees with the question, and a 
     const t = clone(RES); t.steps.R.parts[0].hints.push('$R = {{R}}$');
     assert.ok(failed(t, QX.generate(t, 'find_R', 'ropes', 2)).includes('unknown_not_revealed'));
 });
+
+/* ---------- batch 2: relative velocity (wording drafted by Muse, reviewed) ---------- */
+const REL = T('phys11.mip.rel_vel.v1');
+
+test('river family: valid, in review, provenance names Muse drafting and Claude review; every instance passes', () => {
+    assert.deepStrictEqual(QX.validateTemplate(REL), []);
+    assert.match(REL.provenance.written_by, /Muse/);
+    assert.match(REL.provenance.written_by, /reviewed/);
+    for (const i of POOL('phys11.mip.rel_vel.v1').instances) assert.deepStrictEqual(failed(REL, i), [], i.id);
+});
+
+test('"can it land directly opposite?": both answers occur, decided by v_r / v_b, never by hand', () => {
+    const pool = POOL('phys11.mip.rel_vel.v1').instances.filter(i => i.variant === 'can_cross');
+    const answers = new Set(pool.map(i => i.answer.options[0]));
+    assert.deepStrictEqual([...answers].sort(), ['no', 'yes']);
+    const eq = QX.generate(REL, 'can_cross', 'swimmer', 1, { d: '50 m', speeds: 'x3' });   // equal speeds: impossible
+    assert.deepStrictEqual(eq.answer.options, ['no']);
+    const ok = QX.generate(REL, 'can_cross', 'ferry', 1, { d: '200 m', speeds: 'b2' });
+    assert.deepStrictEqual(ok.answer.options, ['yes']);
+});
+
+test('river: the shortcut fails as intended; pointing straight across drifts; aiming upstream takes longer', () => {
+    const i = QX.generate(REL, 'opposite', 'ferry', 1, { d: '480 m', speeds: 'b2' });
+    assert.strictEqual(i.answer.value, 160);
+    const T = i.steps.find(s => s.id === 'topp').parts[0];
+    assert.strictEqual(QX.judgeNumber(T, '96').mistake.id, 'straight', 'the straight-across time is a named mistake');
+    const d = QX.generate(REL, 'cross_drift', 'swimmer', 1, { d: '70 m', speeds: 's3' });
+    const X = d.steps.find(s => s.id === 'drift').parts[0];
+    assert.strictEqual(QX.judgeNumber(X, '0').mistake.id, 'zero');
+    assert.strictEqual(QX.judgeNumber(X, '42').outcome, 'correct');
+});
+
+test('figures: the heading is drawn only when the question gives it', () => {
+    assert.strictEqual(QX.generate(REL, 'cross_drift', 'ferry', 2).figure.heading_deg, 90);
+    assert.strictEqual(QX.generate(REL, 'opposite', 'ferry', 2).figure.heading_deg, null);
+    assert.doesNotMatch(QX.renderFigure(QX.generate(REL, 'opposite', 'ferry', 2).figure, 'x'), /heading/);
+});
+
+test('choice options are shuffled per instance, so the right one moves around across a pool', () => {
+    for (const id of ['phys11.mip.vec_comp.v1', 'phys11.mip.vec_resultant.v1', 'phys11.mip.rel_vel.v1']) {
+        const where = new Set();
+        POOL(id).instances.forEach(i => i.steps.forEach(s => s.parts.filter(p => p.kind === 'choice' && !p.multi).forEach(p => where.add(p.options.findIndex(o => o.correct)))));
+        assert.ok(where.size >= 2, `${id}: the correct option is not always in one place`);
+    }
+});

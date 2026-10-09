@@ -199,7 +199,21 @@ def ref_vec_resultant(params):
     return {"R": r, "Rmax": f1 + f2, "Rmin": abs(f1 - f2)}
 
 
-GENERIC = {"phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant}
+def ref_rel_vel(params):
+    # the authored speed pairs, written out again here (boat or swimmer speed relative to the water, river speed)
+    pairs = {"s1": (1.0, 0.6), "s2": (1.5, 0.9), "s3": (2.0, 1.2), "s4": (1.25, 0.75), "s5": (1.3, 0.5), "s6": (2.5, 0.7), "s7": (1.0, 0.8),
+             "x1": (0.8, 1.0), "x2": (1.2, 1.5), "x3": (1.0, 1.0), "b1": (5, 3), "b2": (5, 4), "b3": (4, 2.4), "b4": (6.5, 2.5), "b5": (6, 3.6),
+             "y1": (3, 4), "y2": (2.5, 2.5)}
+    vb, vr = pairs[params["speeds"]]
+    d = float(qnum(params["d"]))
+    out = {"t_cross": d / vb, "x_drift": vr * d / vb, "ratio": vr / vb, "can": vr < vb}
+    if vr < vb:
+        out["veff"] = math.sqrt(vb * vb - vr * vr)
+        out["t_opp"] = d / out["veff"]
+    return out
+
+
+GENERIC = {"phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel}
 
 
 def check_generic(template, inst):
@@ -211,6 +225,10 @@ def check_generic(template, inst):
                 want = float(ref[p["target"]])
                 if abs(p["value"] - want) > 1e-9 * max(1, abs(want)):
                     errs.append(f"{p['id']}: engine {p['value']}, reference {want}")
+            elif p["kind"] == "choice" and p["id"] == "can_land":
+                got = [o["id"] for o in p["options"] if o["correct"]]
+                if got != (["yes"] if ref["can"] else ["no"]):
+                    errs.append(f"can_land: engine {got}, reference {'yes' if ref['can'] else 'no'}")
             elif p["kind"] == "choice" and any("value" in o for o in p["options"]) and p.get("correct_if"):
                 lo, hi = float(ref["Rmin"]), float(ref["Rmax"])     # "which sizes are possible": the triangle inequality
                 want = sorted(o["id"] for o in p["options"] if lo - 1e-9 <= o["value"] <= hi + 1e-9)

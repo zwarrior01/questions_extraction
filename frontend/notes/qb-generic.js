@@ -88,7 +88,8 @@
                 (pt.mistakes || []).forEach(m => Object.keys(m.change || {}).forEach(k => need(k === 'set' || (k === 'value_of' && ids.includes(m.change.value_of)), `${where}: only "set" changes or "value_of" an existing step`)));
                 if (pt.tolerance) need(pt.tolerance === 'default' ? !!t.practice_tolerance : !pt.tolerance.percent || (pt.tolerance.percent > 0 && pt.tolerance.percent <= 20), `${where}: tolerance`);
             } else {
-                const rule = pt.options && pt.options.some(o => o.change) ? 'change' : pt.correct_if ? 'between' : 'static';
+                const rule = pt.options && pt.options.some(o => o.change) ? 'change' : pt.correct_if ? 'between' : pt.options && pt.options.some(o => o.correct_if) ? 'option_rules' : 'static';
+                if (rule === 'option_rules') need(pt.options.every(o => o.correct_if && o.value && Array.isArray(o.correct_if.between)), `${where}: every option needs value and correct_if.between`);
                 if (rule === 'static') need(pt.options.filter(o => o.correct).length === (pt.multi ? pt.options.filter(o => o.correct).length || -1 : 1), `${where}: static options need exactly one correct`);
                 if (rule === 'change') need(ids.includes(pt.of) && pt.options.every(o => o.change && o.say !== undefined), `${where}: rule options need "of" (a step) and a change and feedback each`);
                 if (rule === 'between') need(pt.options.every(o => o.value) && Array.isArray(pt.correct_if.between), `${where}: correct_if.between and option values`);
@@ -110,13 +111,16 @@
     }
 
     /* ======================= generation ======================= */
-    function sampleParams(t, cid, seed) {
-        const r = rng(seed * 7919 + 101), c = t.contexts[cid];
+    function sampleParams(t, cid, seed, variant) {
+        const r = rng(seed * 7919 + 101), c = t.contexts[cid], vp = ((t.variants[variant] || {}).params) || {};
         for (let tries = 0; tries < 60; tries++) {
             const out = {};
             Object.entries(t.params).forEach(([k, base]) => {
-                const sp = { ...base, ...((c.params || {})[k] || {}) };
-                if (sp.type === 'choose') { const opts = sp.allow ? sp.options.filter(o => sp.allow.includes(o.id)) : sp.options; out[k] = pick(r, opts).id; return; }
+                const sp = { ...base, ...((c.params || {})[k] || {}) }, va = (vp[k] || {}).allow;
+                if (sp.type === 'choose') {   // the context's allowed options, narrowed further by the variant's
+                    const opts = sp.options.filter(o => (!sp.allow || sp.allow.includes(o.id)) && (!va || va.includes(o.id)));
+                    out[k] = pick(r, opts).id; return;
+                }
                 const n = sp.values ? pick(r, sp.values) : sp.min + sp.step * Math.floor(r() * (Math.floor((sp.max - sp.min) / sp.step + 1e-9) + 1));
                 out[k] = sp.unit ? `${round(n, 6)} ${sp.unit}` : String(round(n, 6));
             });
@@ -152,7 +156,11 @@
             if (p.target) want.add(p.target);
             if (p.of) want.add(p.of);
             if (p.correct_if) p.correct_if.between.forEach(x => { const r = refOf(x); if (r) want.add(r); });
-            (p.options || []).forEach(o => { const r = refOf(o.value); if (r) want.add(r); Object.keys((o.change || {}).set || {}).forEach(k => want.add(k.split('.')[0])); });
+            (p.options || []).forEach(o => {
+                const r = refOf(o.value); if (r) want.add(r);
+                Object.keys((o.change || {}).set || {}).forEach(k => want.add(k.split('.')[0]));
+                ((o.correct_if || {}).between || []).forEach(b => { const rb = refOf(b); if (rb) want.add(rb); });
+            });
             [...(p.mistakes || []), ...(p.accept || [])].forEach(m => {
                 if (m.change.value_of) want.add(m.change.value_of);
                 Object.entries(m.change.set || {}).forEach(([k, v]) => { want.add(k.split('.')[0]); const r = refOf(v); if (r) want.add(r); });
@@ -182,7 +190,7 @@
     const valueUnder = (plan, change, target) => (change.value_of ? Q.val(G.runChain(plan, null)[change.value_of].v) : Q.val(G.runChain(plan, change)[target].v));
 
     function generate(t, variant, cid, seed, fixed) {
-        const params = fixed || sampleParams(t, cid, seed);
+        const params = fixed || sampleParams(t, cid, seed, variant);
         if (!params) throw new Error(`${t.id}: no parameters satisfy the constraints (context ${cid})`);
         const v = t.variants[variant], c = t.contexts[cid];
         const data = buildData(t, cid, params);
@@ -222,6 +230,7 @@
                             if (o.text) opt.text = W(o.text);
                             if (o.change) opt.change = lit(o.change, base, params);
                             if (o.value) opt.value_ref = o.value;
+                            if (o.correct_if) opt.correct_if = o.correct_if;
                             if (o.slip) opt.slip = o.slip;
                             if ('correct' in o) opt.correct = !!o.correct;
                             return opt;
@@ -253,6 +262,7 @@
         // choice options: truth from the calculation
         steps.forEach(s => s.parts.forEach(p => {
             if (p.kind !== 'choice') return;
+            p.rule = p.options.some(o => o.change) ? 'change' : p.options.some(o => o.correct_if) ? 'option_rules' : p.correct_if ? 'between' : 'static';
             if (p.options.some(o => o.change)) {
                 const want = ctx[p.of];
                 p.options.forEach(o => { o.value = Q.val(G.runChain(inst, o.change)[p.of].v); o.correct = same(o.value, want); });
@@ -264,6 +274,14 @@
                     o.say = p.feedback_by_diff[diff] || p.feedback_by_diff.any || o.say;
                 });
                 delete p.feedback_by_diff;
+            } else if (p.options.some(o => o.correct_if)) {   // each option carries its own rule on a calculated value
+                const ref = x => (x[0] === '$' ? ctx[x.slice(1)] : qv(x));
+                p.options.forEach(o => {
+                    const val = ref(o.value_ref), [lo, hi] = o.correct_if.between.map(b => (b === 'inf' ? Infinity : ref(b)));
+                    o.value = val; o.correct = val >= lo - 1e-9 && val <= hi + 1e-9;
+                    if (o.say) o.say = fillNums(o.say, ctx);
+                    delete o.correct_if;
+                });
             } else if (p.correct_if) {
                 const ref = x => (x[0] === '$' ? ctx[x.slice(1)] : qv(x));
                 const [lo, hi] = p.correct_if.between.map(ref);
@@ -276,6 +294,8 @@
                 });
             }
             p.options.forEach(o => { delete o.value_ref; });
+            // shown in a seeded shuffled order, so the right option is not always in the same place
+            if (!p.keep_order) p.options = shuffle(rng(seed * 31 + p.id.length * 7 + p.id.charCodeAt(0)), p.options);
             if (p.options.some(o => o.say)) p.options.forEach(o => { if (o.correct) o.say = null; });
         }));
         // number parts: their values, their slips' values; a "mistake" that gives the right value here is dropped
@@ -336,7 +356,8 @@
             return { type: 'vectors', compass: false, arrows: [{ deg: 0, label: spec.labels[0] }, { deg: th, label: spec.labels[1] }], arc: { from: 0, to: th, label: 'θ' } };
         }
         if (spec.builder === 'river') {
-            return { type: 'river', heading_deg: ctx.head_deg != null ? ctx.head_deg : 90, flow: 'right' };
+            // the heading is drawn only when the question gives it (straight across); where choosing it is the task, it is not
+            return { type: 'river', heading_deg: inst.variant === 'cross_drift' ? 90 : null, flow: 'right' };
         }
         return null;
     }
@@ -365,14 +386,16 @@
     }
     function renderRiver(fig, label) {
         const L2 = String(label || '').replace(/[&<>"]/g, '');
-        const W = 300, H = 200, top = 40, bot = 160, x0 = 90, tip = [x0 + 80 * Math.cos(fig.heading_deg * Math.PI / 180), bot - 80 * Math.sin(fig.heading_deg * Math.PI / 180)];
+        const W = 300, H = 200, top = 40, bot = 160, x0 = 90, hd = fig.heading_deg == null ? 90 : fig.heading_deg;
+        const tip = [x0 + 80 * Math.cos(hd * Math.PI / 180), bot - 80 * Math.sin(hd * Math.PI / 180)];
         return `<svg class="qb-fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L2}" xmlns="http://www.w3.org/2000/svg">`
             + `<line class="qb-ground" x1="10" y1="${top}" x2="${W - 10}" y2="${top}"/><line class="qb-ground" x1="10" y1="${bot}" x2="${W - 10}" y2="${bot}"/>`
-            + `<text class="qb-small" x="12" y="${top - 6}">far bank</text><text class="qb-small" x="12" y="${bot + 16}">near bank (start)</text>`
+            + `<text class="qb-small" x="12" y="${top + 16}">far bank</text><text class="qb-small" x="12" y="${bot + 16}">near bank (start)</text>`
             + [70, 100, 130].map(y => `<line class="qb-path" x1="170" y1="${y}" x2="250" y2="${y}"/>` + QX.arrowHead([254, y], [1, 0], 6)).join('')
             + `<text class="qb-small" x="185" y="${top + 18}">river flows →</text>`
-            + `<line class="qb-u" x1="${x0}" y1="${bot}" x2="${tip[0].toFixed(1)}" y2="${tip[1].toFixed(1)}"/>` + QX.arrowHead(tip, [Math.cos(fig.heading_deg * Math.PI / 180), -Math.sin(fig.heading_deg * Math.PI / 180)], 8).replace('qb-arrow', 'qb-uhead')
-            + `<text class="qb-ulabel" x="${(tip[0] - 14).toFixed(1)}" y="${(tip[1] - 2).toFixed(1)}">heading</text></svg>`;
+            + (fig.heading_deg == null ? `<circle class="qb-p" cx="${x0}" cy="${bot}" r="5"/><text class="qb-small" x="${x0 + 8}" y="${bot - 6}">start</text><circle class="qb-centre" cx="${x0}" cy="${top}" r="4"/><text class="qb-small" x="${x0 + 8}" y="${top - 6}">directly opposite</text></svg>`
+                : `<line class="qb-u" x1="${x0}" y1="${bot}" x2="${tip[0].toFixed(1)}" y2="${tip[1].toFixed(1)}"/>` + QX.arrowHead(tip, [Math.cos(fig.heading_deg * Math.PI / 180), -Math.sin(fig.heading_deg * Math.PI / 180)], 8).replace('qb-arrow', 'qb-uhead')
+                + `<text class="qb-ulabel" x="${(tip[0] - 14).toFixed(1)}" y="${(tip[1] - 2).toFixed(1)}">heading</text></svg>`);
     }
     QX.registerFigure('vectors', { render: renderVectors });
     QX.registerFigure('river', { render: renderRiver });
@@ -443,7 +466,8 @@
         const choices = inst.steps.flatMap(s => s.parts.filter(p => p.kind === 'choice'));
         const badChoice = choices.filter(p => { const n = p.options.filter(o => o.correct).length; return p.multi ? n < 1 || n === p.options.length : n !== 1; }).map(p => p.id);
         ok('choices_answer_unique', !badChoice.length, badChoice.join(', ') || choices.map(p => `${p.id}: ${p.options.filter(o => o.correct).map(o => o.id).join('+')}`).join('; '));
-        const optVals = choices.filter(p => p.options.some(o => o.value != null)).filter(p => new Set(p.options.map(o => round(o.value, 6))).size !== p.options.length).map(p => p.id);
+        // options that ARE values ("which sizes are possible") must differ; yes/no options judged on one shared value need not
+        const optVals = choices.filter(p => p.rule === 'between' || p.rule === 'change').filter(p => new Set(p.options.map(o => round(o.value, 6))).size !== p.options.length).map(p => p.id);
         ok('choice_options_distinct', !optVals.length, optVals.join(', ') || 'every rule-checked part');
         ok('wrong_options_explained', choices.every(p => p.options.every(o => o.correct || o.say)), 'every wrong option has feedback');
         // answer checking (tolerance policy)
@@ -472,6 +496,13 @@
         Object.keys(t.variants).forEach(vid => {
             const cs = {}; insts.filter(i => i.variant === vid).forEach(i => { cs[i.context] = (cs[i.context] || 0) + 1; });
             ok(`contexts_${vid}`, Object.keys(cs).length >= 2, JSON.stringify(cs));
+        });
+        // a variant ending in a judged choice must not always have the same answer (a student could pass by always picking it)
+        Object.keys(t.variants).forEach(vid => {
+            // judged by what the student sees: the positions of the right option(s) in the shown order
+            const list = insts.filter(i => i.variant === vid && i.answer.options);
+            const where = i => { const p = i.steps[i.steps.length - 1].parts.slice(-1)[0]; return p.options.map((o, k) => (o.correct ? k + 1 : null)).filter(Boolean).join('+'); };
+            if (list.length >= 3) ok(`answer_variety_${vid}`, new Set(list.map(where)).size >= 2, [...new Set(list.map(where))].map(x => `positions ${x}`).join(' / '));
         });
         const noFresh = insts.filter(i => !QX.freshFor(i, insts, []));
         ok('fresh_available', !noFresh.length, noFresh.map(i => i.id).join(', ') || 'every instance');

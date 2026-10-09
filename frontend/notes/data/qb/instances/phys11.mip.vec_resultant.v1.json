@@ -9,7 +9,9 @@
   "find_R": 4,
   "possible_R": 4
  },
- "rejected_seeds": {},
+ "rejected_seeds": {
+  "answer_overused": 2
+ },
  "hand_reference_cases": [
   {
    "case": 0,
@@ -60,6 +62,11 @@
    "id": "contexts_possible_R",
    "ok": true,
    "detail": "{\"ropes\":2,\"tugs\":2}"
+  },
+  {
+   "id": "answer_variety_possible_R",
+   "ok": true,
+   "detail": "positions 2+4+5 / positions 2+4+6"
   },
   {
    "id": "fresh_available",
@@ -214,16 +221,10 @@
        "worked": [],
        "options": [
         {
-         "id": "cosplus",
-         "say": null,
-         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
-         "correct": true
-        },
-        {
-         "id": "add",
-         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
-         "tex": "$R = F_1 + F_2$",
-         "slip": "add"
+         "id": "cosminus",
+         "say": "The minus form (the cosine rule for the triangle) needs the angle inside the triangle drawn head to tail, which is $180^\\circ - \\theta$, not θ.",
+         "tex": "$R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos\\theta$",
+         "slip": "flip"
         },
         {
          "id": "pyth",
@@ -232,12 +233,19 @@
          "slip": "pyth"
         },
         {
-         "id": "cosminus",
-         "say": "The minus form (the cosine rule for the triangle) needs the angle inside the triangle drawn head to tail, which is $180^\\circ - \\theta$, not θ.",
-         "tex": "$R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos\\theta$",
-         "slip": "flip"
+         "id": "add",
+         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
+         "tex": "$R = F_1 + F_2$",
+         "slip": "add"
+        },
+        {
+         "id": "cosplus",
+         "say": null,
+         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
+         "correct": true
         }
-       ]
+       ],
+       "rule": "static"
       }
      ]
     },
@@ -654,16 +662,10 @@
        "worked": [],
        "options": [
         {
-         "id": "cosplus",
-         "say": null,
-         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
-         "correct": true
-        },
-        {
-         "id": "add",
-         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
-         "tex": "$R = F_1 + F_2$",
-         "slip": "add"
+         "id": "cosminus",
+         "say": "The minus form (the cosine rule for the triangle) needs the angle inside the triangle drawn head to tail, which is $180^\\circ - \\theta$, not θ.",
+         "tex": "$R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos\\theta$",
+         "slip": "flip"
         },
         {
          "id": "pyth",
@@ -672,12 +674,19 @@
          "slip": "pyth"
         },
         {
-         "id": "cosminus",
-         "say": "The minus form (the cosine rule for the triangle) needs the angle inside the triangle drawn head to tail, which is $180^\\circ - \\theta$, not θ.",
-         "tex": "$R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos\\theta$",
-         "slip": "flip"
+         "id": "add",
+         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
+         "tex": "$R = F_1 + F_2$",
+         "slip": "add"
+        },
+        {
+         "id": "cosplus",
+         "say": null,
+         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
+         "correct": true
         }
-       ]
+       ],
+       "rule": "static"
       }
      ]
     },
@@ -1094,18 +1103,6 @@
        "worked": [],
        "options": [
         {
-         "id": "cosplus",
-         "say": null,
-         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
-         "correct": true
-        },
-        {
-         "id": "add",
-         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
-         "tex": "$R = F_1 + F_2$",
-         "slip": "add"
-        },
-        {
          "id": "pyth",
          "say": "This is right only when the forces are at right angles; it leaves out the $2F_1F_2\\cos\\theta$ term.",
          "tex": "$R^2 = F_1^2 + F_2^2$",
@@ -1116,8 +1113,21 @@
          "say": "The minus form (the cosine rule for the triangle) needs the angle inside the triangle drawn head to tail, which is $180^\\circ - \\theta$, not θ.",
          "tex": "$R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos\\theta$",
          "slip": "flip"
+        },
+        {
+         "id": "cosplus",
+         "say": null,
+         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
+         "correct": true
+        },
+        {
+         "id": "add",
+         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
+         "tex": "$R = F_1 + F_2$",
+         "slip": "add"
         }
-       ]
+       ],
+       "rule": "static"
       }
      ]
     },
@@ -1564,18 +1574,6 @@
        "worked": [],
        "options": [
         {
-         "id": "cosplus",
-         "say": null,
-         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
-         "correct": true
-        },
-        {
-         "id": "add",
-         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
-         "tex": "$R = F_1 + F_2$",
-         "slip": "add"
-        },
-        {
          "id": "pyth",
          "say": "This is right only when the forces are at right angles; it leaves out the $2F_1F_2\\cos\\theta$ term.",
          "tex": "$R^2 = F_1^2 + F_2^2$",
@@ -1586,8 +1584,21 @@
          "say": "The minus form (the cosine rule for the triangle) needs the angle inside the triangle drawn head to tail, which is $180^\\circ - \\theta$, not θ.",
          "tex": "$R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos\\theta$",
          "slip": "flip"
+        },
+        {
+         "id": "cosplus",
+         "say": null,
+         "tex": "$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$",
+         "correct": true
+        },
+        {
+         "id": "add",
+         "say": "Adding the sizes is right only when the forces point the same way. At an angle, part of each pull is sideways to the other.",
+         "tex": "$R = F_1 + F_2$",
+         "slip": "add"
         }
-       ]
+       ],
+       "rule": "static"
       }
      ]
     },
@@ -2032,6 +2043,11 @@
        "worked": [],
        "options": [
         {
+         "id": "opp",
+         "say": "Opposite pulls work against each other: that gives the smallest resultant.",
+         "text": "when the forces point opposite ways"
+        },
+        {
          "id": "same",
          "say": null,
          "text": "when the forces point the same way (θ = 0°)",
@@ -2041,13 +2057,9 @@
          "id": "perp",
          "say": "At right angles each pull adds nothing along the other; pointing the same way adds the full sizes.",
          "text": "when the forces are at right angles"
-        },
-        {
-         "id": "opp",
-         "say": "Opposite pulls work against each other: that gives the smallest resultant.",
-         "text": "when the forces point opposite ways"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -2096,6 +2108,11 @@
        "worked": [],
        "options": [
         {
+         "id": "same",
+         "say": "Pointing the same way gives the largest resultant.",
+         "text": "when the forces point the same way"
+        },
+        {
          "id": "opp",
          "say": null,
          "text": "when the forces point opposite ways (θ = 180°)",
@@ -2105,13 +2122,9 @@
          "id": "perp",
          "say": "At right angles the resultant is still bigger than either force; opposite pulls cancel as much as possible.",
          "text": "when the forces are at right angles"
-        },
-        {
-         "id": "same",
-         "say": "Pointing the same way gives the largest resultant.",
-         "text": "when the forces point the same way"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -2178,11 +2191,11 @@
          "tex": "$30\\ \\text{N}$"
         },
         {
-         "id": "mid",
-         "say": null,
-         "value": 60,
-         "correct": true,
-         "tex": "$60\\ \\text{N}$"
+         "id": "above",
+         "say": "Too large: the largest possible is $F_1 + F_2 = 90$ N, when the forces point the same way.",
+         "value": 95,
+         "correct": false,
+         "tex": "$95\\ \\text{N}$"
         },
         {
          "id": "max",
@@ -2192,11 +2205,11 @@
          "tex": "$90\\ \\text{N}$"
         },
         {
-         "id": "above",
-         "say": "Too large: the largest possible is $F_1 + F_2 = 90$ N, when the forces point the same way.",
-         "value": 95,
-         "correct": false,
-         "tex": "$95\\ \\text{N}$"
+         "id": "mid",
+         "say": null,
+         "value": 60,
+         "correct": true,
+         "tex": "$60\\ \\text{N}$"
         },
         {
          "id": "zero",
@@ -2212,7 +2225,8 @@
          "$Rmax"
         ]
        },
-       "unit": "N"
+       "unit": "N",
+       "rule": "between"
       }
      ]
     }
@@ -2231,8 +2245,8 @@
     "target": "possible",
     "options": [
      "min",
-     "mid",
-     "max"
+     "max",
+     "mid"
     ],
     "multi": true
    },
@@ -2245,7 +2259,7 @@
      "$R_{\\max} = F_1 + F_2 = 60 + 30 = 90\\ \\text{N}$",
      "$R_{\\min} = F_1 - F_2 = 60 - 30 = 30\\ \\text{N}$"
     ],
-    "answer_line": "Correct: $30\\ \\text{N}$, $60\\ \\text{N}$, $90\\ \\text{N}$"
+    "answer_line": "Correct: $30\\ \\text{N}$, $90\\ \\text{N}$, $60\\ \\text{N}$"
    },
    "alternatives": [],
    "figure": {
@@ -2331,7 +2345,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "max_when: same; min_when: opp; possible: min+mid+max"
+     "detail": "max_when: same; min_when: opp; possible: min+max+mid"
     },
     {
      "id": "choice_options_distinct",
@@ -2364,7 +2378,7 @@
      "detail": "drawn 90° = θ"
     }
    ],
-   "fresh_check": "phys11.mip.vec_resultant@1:possible_R:tugs:s2"
+   "fresh_check": "phys11.mip.vec_resultant@1:possible_R:tugs:s3"
   },
   {
    "schema": "qx-qb-instance/v2",
@@ -2510,6 +2524,11 @@
        "worked": [],
        "options": [
         {
+         "id": "opp",
+         "say": "Opposite pulls work against each other: that gives the smallest resultant.",
+         "text": "when the forces point opposite ways"
+        },
+        {
          "id": "same",
          "say": null,
          "text": "when the forces point the same way (θ = 0°)",
@@ -2519,13 +2538,9 @@
          "id": "perp",
          "say": "At right angles each pull adds nothing along the other; pointing the same way adds the full sizes.",
          "text": "when the forces are at right angles"
-        },
-        {
-         "id": "opp",
-         "say": "Opposite pulls work against each other: that gives the smallest resultant.",
-         "text": "when the forces point opposite ways"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -2574,6 +2589,11 @@
        "worked": [],
        "options": [
         {
+         "id": "same",
+         "say": "Pointing the same way gives the largest resultant.",
+         "text": "when the forces point the same way"
+        },
+        {
          "id": "opp",
          "say": null,
          "text": "when the forces point opposite ways (θ = 180°)",
@@ -2583,13 +2603,9 @@
          "id": "perp",
          "say": "At right angles the resultant is still bigger than either force; opposite pulls cancel as much as possible.",
          "text": "when the forces are at right angles"
-        },
-        {
-         "id": "same",
-         "say": "Pointing the same way gives the largest resultant.",
-         "text": "when the forces point the same way"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -2656,11 +2672,11 @@
          "tex": "$3500\\ \\text{N}$"
         },
         {
-         "id": "mid",
-         "say": null,
-         "value": 6500,
-         "correct": true,
-         "tex": "$6500\\ \\text{N}$"
+         "id": "above",
+         "say": "Too large: the largest possible is $F_1 + F_2 = 9500$ N, when the forces point the same way.",
+         "value": 10000,
+         "correct": false,
+         "tex": "$10000\\ \\text{N}$"
         },
         {
          "id": "max",
@@ -2670,11 +2686,11 @@
          "tex": "$9500\\ \\text{N}$"
         },
         {
-         "id": "above",
-         "say": "Too large: the largest possible is $F_1 + F_2 = 9500$ N, when the forces point the same way.",
-         "value": 10000,
-         "correct": false,
-         "tex": "$10000\\ \\text{N}$"
+         "id": "mid",
+         "say": null,
+         "value": 6500,
+         "correct": true,
+         "tex": "$6500\\ \\text{N}$"
         },
         {
          "id": "zero",
@@ -2690,7 +2706,8 @@
          "$Rmax"
         ]
        },
-       "unit": "N"
+       "unit": "N",
+       "rule": "between"
       }
      ]
     }
@@ -2709,8 +2726,8 @@
     "target": "possible",
     "options": [
      "min",
-     "mid",
-     "max"
+     "max",
+     "mid"
     ],
     "multi": true
    },
@@ -2723,7 +2740,7 @@
      "$R_{\\max} = F_1 + F_2 = 6500 + 3000 = 9500\\ \\text{N}$",
      "$R_{\\min} = F_1 - F_2 = 6500 - 3000 = 3500\\ \\text{N}$"
     ],
-    "answer_line": "Correct: $3500\\ \\text{N}$, $6500\\ \\text{N}$, $9500\\ \\text{N}$"
+    "answer_line": "Correct: $3500\\ \\text{N}$, $9500\\ \\text{N}$, $6500\\ \\text{N}$"
    },
    "alternatives": [],
    "figure": {
@@ -2809,7 +2826,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "max_when: same; min_when: opp; possible: min+mid+max"
+     "detail": "max_when: same; min_when: opp; possible: min+max+mid"
     },
     {
      "id": "choice_options_distinct",
@@ -2842,11 +2859,11 @@
      "detail": "drawn 90° = θ"
     }
    ],
-   "fresh_check": "phys11.mip.vec_resultant@1:possible_R:ropes:s2"
+   "fresh_check": "phys11.mip.vec_resultant@1:possible_R:ropes:s3"
   },
   {
    "schema": "qx-qb-instance/v2",
-   "id": "phys11.mip.vec_resultant@1:possible_R:ropes:s2",
+   "id": "phys11.mip.vec_resultant@1:possible_R:ropes:s3",
    "template_id": "phys11.mip.vec_resultant",
    "template_version": 1,
    "status": "in_review",
@@ -2854,11 +2871,11 @@
    "fresh_rule": "other_context",
    "variant": "possible_R",
    "context": "ropes",
-   "seed": 2,
+   "seed": 3,
    "params": {
-    "F1": "80 N",
-    "F2": "30 N",
-    "angle": "a120"
+    "F1": "60 N",
+    "F2": "20 N",
+    "angle": "a60"
    },
    "engine": "qb-generic/1",
    "skill_key": "vector_resultant_two",
@@ -2870,13 +2887,13 @@
    "data": [
     {
      "sym": "F1",
-     "value": "80 N",
+     "value": "60 N",
      "tex": "F_1",
      "name": "the larger force"
     },
     {
      "sym": "F2",
-     "value": "30 N",
+     "value": "20 N",
      "tex": "F_2",
      "name": "the smaller force"
     },
@@ -2887,12 +2904,12 @@
     },
     {
      "sym": "th",
-     "value": "120°",
+     "value": "60°",
      "from": "angle"
     },
     {
      "sym": "cth",
-     "value": "-0.5",
+     "value": "0.5",
      "from": "angle"
     },
     {
@@ -2902,7 +2919,7 @@
     },
     {
      "sym": "supp",
-     "value": "60°",
+     "value": "120°",
      "from": "angle"
     }
    ],
@@ -2988,22 +3005,23 @@
        "worked": [],
        "options": [
         {
+         "id": "perp",
+         "say": "At right angles each pull adds nothing along the other; pointing the same way adds the full sizes.",
+         "text": "when the forces are at right angles"
+        },
+        {
          "id": "same",
          "say": null,
          "text": "when the forces point the same way (θ = 0°)",
          "correct": true
         },
         {
-         "id": "perp",
-         "say": "At right angles each pull adds nothing along the other; pointing the same way adds the full sizes.",
-         "text": "when the forces are at right angles"
-        },
-        {
          "id": "opp",
          "say": "Opposite pulls work against each other: that gives the smallest resultant.",
          "text": "when the forces point opposite ways"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -3018,7 +3036,7 @@
         "Same direction: the sizes simply add."
        ],
        "worked": [
-        "$R_{\\max} = F_1 + F_2 = 80 + 30 = 110\\ \\text{N}$"
+        "$R_{\\max} = F_1 + F_2 = 60 + 20 = 80\\ \\text{N}$"
        ],
        "signed": false,
        "mistakes": [
@@ -3028,11 +3046,11 @@
          "change": {
           "value_of": "Rmin"
          },
-         "value": 50
+         "value": 40
         }
        ],
        "accept": [],
-       "value": 110
+       "value": 80
       }
      ]
     },
@@ -3052,22 +3070,23 @@
        "worked": [],
        "options": [
         {
+         "id": "perp",
+         "say": "At right angles the resultant is still bigger than either force; opposite pulls cancel as much as possible.",
+         "text": "when the forces are at right angles"
+        },
+        {
          "id": "opp",
          "say": null,
          "text": "when the forces point opposite ways (θ = 180°)",
          "correct": true
         },
         {
-         "id": "perp",
-         "say": "At right angles the resultant is still bigger than either force; opposite pulls cancel as much as possible.",
-         "text": "when the forces are at right angles"
-        },
-        {
          "id": "same",
          "say": "Pointing the same way gives the largest resultant.",
          "text": "when the forces point the same way"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -3082,7 +3101,7 @@
         "Opposite directions: the larger minus the smaller."
        ],
        "worked": [
-        "$R_{\\min} = F_1 - F_2 = 80 - 30 = 50\\ \\text{N}$"
+        "$R_{\\min} = F_1 - F_2 = 60 - 20 = 40\\ \\text{N}$"
        ],
        "signed": false,
        "mistakes": [
@@ -3092,11 +3111,11 @@
          "change": {
           "value_of": "Rmax"
          },
-         "value": 110
+         "value": 80
         }
        ],
        "accept": [],
-       "value": 50
+       "value": 40
       }
      ]
     },
@@ -3120,46 +3139,46 @@
        ],
        "options": [
         {
-         "id": "below",
-         "say": "Too small: even pulling in opposite directions the forces leave $F_1 - F_2 = 50$ N.",
-         "value": 45,
+         "id": "zero",
+         "say": "Two forces of different sizes can never cancel completely; the smallest resultant is $F_1 - F_2 = 40$ N.",
+         "value": 0,
          "correct": false,
-         "tex": "$45\\ \\text{N}$"
-        },
-        {
-         "id": "min",
-         "say": null,
-         "value": 50,
-         "correct": true,
-         "tex": "$50\\ \\text{N}$"
+         "tex": "$0\\ \\text{N}$"
         },
         {
          "id": "mid",
+         "say": null,
+         "value": 60,
+         "correct": true,
+         "tex": "$60\\ \\text{N}$"
+        },
+        {
+         "id": "above",
+         "say": "Too large: the largest possible is $F_1 + F_2 = 80$ N, when the forces point the same way.",
+         "value": 85,
+         "correct": false,
+         "tex": "$85\\ \\text{N}$"
+        },
+        {
+         "id": "max",
          "say": null,
          "value": 80,
          "correct": true,
          "tex": "$80\\ \\text{N}$"
         },
         {
-         "id": "max",
+         "id": "below",
+         "say": "Too small: even pulling in opposite directions the forces leave $F_1 - F_2 = 40$ N.",
+         "value": 35,
+         "correct": false,
+         "tex": "$35\\ \\text{N}$"
+        },
+        {
+         "id": "min",
          "say": null,
-         "value": 110,
+         "value": 40,
          "correct": true,
-         "tex": "$110\\ \\text{N}$"
-        },
-        {
-         "id": "above",
-         "say": "Too large: the largest possible is $F_1 + F_2 = 110$ N, when the forces point the same way.",
-         "value": 115,
-         "correct": false,
-         "tex": "$115\\ \\text{N}$"
-        },
-        {
-         "id": "zero",
-         "say": "Two forces of different sizes can never cancel completely; the smallest resultant is $F_1 - F_2 = 50$ N.",
-         "value": 0,
-         "correct": false,
-         "tex": "$0\\ \\text{N}$"
+         "tex": "$40\\ \\text{N}$"
         }
        ],
        "correct_if": {
@@ -3168,15 +3187,16 @@
          "$Rmax"
         ]
        },
-       "unit": "N"
+       "unit": "N",
+       "rule": "between"
       }
      ]
     }
    ],
    "question": {
-    "stem": "Two ropes are tied to the same metal ring. One rope pulls on the ring with a force of $80\\ \\text{N}$, the other with $30\\ \\text{N}$. The angle between the two ropes, measured at the ring, can be set anywhere from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane.",
+    "stem": "Two ropes are tied to the same metal ring. One rope pulls on the ring with a force of $60\\ \\text{N}$, the other with $20\\ \\text{N}$. The angle between the two ropes, measured at the ring, can be set anywhere from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane.",
     "ask": "Which sizes of the resultant force on the ring are possible?",
-    "text": "Two ropes are tied to the same metal ring. One rope pulls on the ring with a force of $80\\ \\text{N}$, the other with $30\\ \\text{N}$. The angle between the two ropes, measured at the ring, can be set anywhere from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane. Which sizes of the resultant force on the ring are possible?"
+    "text": "Two ropes are tied to the same metal ring. One rope pulls on the ring with a force of $60\\ \\text{N}$, the other with $20\\ \\text{N}$. The angle between the two ropes, measured at the ring, can be set anywhere from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane. Which sizes of the resultant force on the ring are possible?"
    },
    "assumptions": [
     "The two forces act at the same point (the ring, or the barge's towing point), in one plane.",
@@ -3186,9 +3206,9 @@
    "answer": {
     "target": "possible",
     "options": [
-     "min",
      "mid",
-     "max"
+     "max",
+     "min"
     ],
     "multi": true
    },
@@ -3198,10 +3218,10 @@
    "review": {
     "summary": "Over all angles the resultant takes every size from $F_1 - F_2$ (opposite) to $F_1 + F_2$ (same direction), and no other.",
     "worked": [
-     "$R_{\\max} = F_1 + F_2 = 80 + 30 = 110\\ \\text{N}$",
-     "$R_{\\min} = F_1 - F_2 = 80 - 30 = 50\\ \\text{N}$"
+     "$R_{\\max} = F_1 + F_2 = 60 + 20 = 80\\ \\text{N}$",
+     "$R_{\\min} = F_1 - F_2 = 60 - 20 = 40\\ \\text{N}$"
     ],
-    "answer_line": "Correct: $50\\ \\text{N}$, $80\\ \\text{N}$, $110\\ \\text{N}$"
+    "answer_line": "Correct: $60\\ \\text{N}$, $80\\ \\text{N}$, $40\\ \\text{N}$"
    },
    "alternatives": [],
    "figure": {
@@ -3213,31 +3233,31 @@
       "label": "F₁"
      },
      {
-      "deg": 120,
+      "deg": 60,
       "label": "F₂"
      }
     ],
     "arc": {
      "from": 0,
-     "to": 120,
+     "to": 60,
      "label": "θ"
     }
    },
    "values": {
-    "F1": 80,
-    "F2": 30,
+    "F1": 60,
+    "F2": 20,
     "k": 5,
-    "th": 120,
-    "cth": -0.5,
+    "th": 60,
+    "cth": 0.5,
     "sth": 0.8660254037844386,
-    "supp": 60,
-    "Rmax": 110,
-    "Rmin": 50,
-    "below": 45,
-    "above": 115,
-    "mid": 80
+    "supp": 120,
+    "Rmax": 80,
+    "Rmin": 40,
+    "below": 35,
+    "above": 85,
+    "mid": 60
    },
-   "label": "Ropes: 80\\ \\text{N} and 30\\ \\text{N} at 120^\\circ",
+   "label": "Ropes: 60\\ \\text{N} and 20\\ \\text{N} at 60^\\circ",
    "checks": [
     {
      "id": "dimensions",
@@ -3252,7 +3272,7 @@
     {
      "id": "limit_context_F1",
      "ok": true,
-     "detail": "F1 = 80 in [20, 80] (context: hand-pulled ropes: tens of newtons)"
+     "detail": "F1 = 60 in [20, 80] (context: hand-pulled ropes: tens of newtons)"
     },
     {
      "id": "part_slips_wrong",
@@ -3277,7 +3297,7 @@
     {
      "id": "question_numbers_are_givens",
      "ok": true,
-     "detail": "80, 30, 5, 120, 0.5, 0.866025, 60"
+     "detail": "60, 20, 5, 0.5, 0.866025, 120"
     },
     {
      "id": "assumptions_stated",
@@ -3287,7 +3307,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "max_when: same; min_when: opp; possible: min+mid+max"
+     "detail": "max_when: same; min_when: opp; possible: mid+max+min"
     },
     {
      "id": "choice_options_distinct",
@@ -3317,14 +3337,14 @@
     {
      "id": "figure_matches_question",
      "ok": true,
-     "detail": "drawn 120° = θ"
+     "detail": "drawn 60° = θ"
     }
    ],
    "fresh_check": "phys11.mip.vec_resultant@1:possible_R:tugs:s1"
   },
   {
    "schema": "qx-qb-instance/v2",
-   "id": "phys11.mip.vec_resultant@1:possible_R:tugs:s2",
+   "id": "phys11.mip.vec_resultant@1:possible_R:tugs:s3",
    "template_id": "phys11.mip.vec_resultant",
    "template_version": 1,
    "status": "in_review",
@@ -3332,11 +3352,11 @@
    "fresh_rule": "other_context",
    "variant": "possible_R",
    "context": "tugs",
-   "seed": 2,
+   "seed": 3,
    "params": {
-    "F1": "9000 N",
-    "F2": "3500 N",
-    "angle": "a120"
+    "F1": "7000 N",
+    "F2": "2000 N",
+    "angle": "a60"
    },
    "engine": "qb-generic/1",
    "skill_key": "vector_resultant_two",
@@ -3348,13 +3368,13 @@
    "data": [
     {
      "sym": "F1",
-     "value": "9000 N",
+     "value": "7000 N",
      "tex": "F_1",
      "name": "the larger force"
     },
     {
      "sym": "F2",
-     "value": "3500 N",
+     "value": "2000 N",
      "tex": "F_2",
      "name": "the smaller force"
     },
@@ -3365,12 +3385,12 @@
     },
     {
      "sym": "th",
-     "value": "120°",
+     "value": "60°",
      "from": "angle"
     },
     {
      "sym": "cth",
-     "value": "-0.5",
+     "value": "0.5",
      "from": "angle"
     },
     {
@@ -3380,7 +3400,7 @@
     },
     {
      "sym": "supp",
-     "value": "60°",
+     "value": "120°",
      "from": "angle"
     }
    ],
@@ -3466,22 +3486,23 @@
        "worked": [],
        "options": [
         {
+         "id": "perp",
+         "say": "At right angles each pull adds nothing along the other; pointing the same way adds the full sizes.",
+         "text": "when the forces are at right angles"
+        },
+        {
          "id": "same",
          "say": null,
          "text": "when the forces point the same way (θ = 0°)",
          "correct": true
         },
         {
-         "id": "perp",
-         "say": "At right angles each pull adds nothing along the other; pointing the same way adds the full sizes.",
-         "text": "when the forces are at right angles"
-        },
-        {
          "id": "opp",
          "say": "Opposite pulls work against each other: that gives the smallest resultant.",
          "text": "when the forces point opposite ways"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -3496,7 +3517,7 @@
         "Same direction: the sizes simply add."
        ],
        "worked": [
-        "$R_{\\max} = F_1 + F_2 = 9000 + 3500 = 12500\\ \\text{N}$"
+        "$R_{\\max} = F_1 + F_2 = 7000 + 2000 = 9000\\ \\text{N}$"
        ],
        "signed": false,
        "mistakes": [
@@ -3506,11 +3527,11 @@
          "change": {
           "value_of": "Rmin"
          },
-         "value": 5500
+         "value": 5000
         }
        ],
        "accept": [],
-       "value": 12500
+       "value": 9000
       }
      ]
     },
@@ -3530,22 +3551,23 @@
        "worked": [],
        "options": [
         {
+         "id": "perp",
+         "say": "At right angles the resultant is still bigger than either force; opposite pulls cancel as much as possible.",
+         "text": "when the forces are at right angles"
+        },
+        {
          "id": "opp",
          "say": null,
          "text": "when the forces point opposite ways (θ = 180°)",
          "correct": true
         },
         {
-         "id": "perp",
-         "say": "At right angles the resultant is still bigger than either force; opposite pulls cancel as much as possible.",
-         "text": "when the forces are at right angles"
-        },
-        {
          "id": "same",
          "say": "Pointing the same way gives the largest resultant.",
          "text": "when the forces point the same way"
         }
-       ]
+       ],
+       "rule": "static"
       },
       {
        "kind": "number",
@@ -3560,7 +3582,7 @@
         "Opposite directions: the larger minus the smaller."
        ],
        "worked": [
-        "$R_{\\min} = F_1 - F_2 = 9000 - 3500 = 5500\\ \\text{N}$"
+        "$R_{\\min} = F_1 - F_2 = 7000 - 2000 = 5000\\ \\text{N}$"
        ],
        "signed": false,
        "mistakes": [
@@ -3570,11 +3592,11 @@
          "change": {
           "value_of": "Rmax"
          },
-         "value": 12500
+         "value": 9000
         }
        ],
        "accept": [],
-       "value": 5500
+       "value": 5000
       }
      ]
     },
@@ -3598,46 +3620,46 @@
        ],
        "options": [
         {
-         "id": "below",
-         "say": "Too small: even pulling in opposite directions the forces leave $F_1 - F_2 = 5500$ N.",
-         "value": 5000,
+         "id": "zero",
+         "say": "Two forces of different sizes can never cancel completely; the smallest resultant is $F_1 - F_2 = 5000$ N.",
+         "value": 0,
          "correct": false,
-         "tex": "$5000\\ \\text{N}$"
-        },
-        {
-         "id": "min",
-         "say": null,
-         "value": 5500,
-         "correct": true,
-         "tex": "$5500\\ \\text{N}$"
+         "tex": "$0\\ \\text{N}$"
         },
         {
          "id": "mid",
+         "say": null,
+         "value": 7000,
+         "correct": true,
+         "tex": "$7000\\ \\text{N}$"
+        },
+        {
+         "id": "above",
+         "say": "Too large: the largest possible is $F_1 + F_2 = 9000$ N, when the forces point the same way.",
+         "value": 9500,
+         "correct": false,
+         "tex": "$9500\\ \\text{N}$"
+        },
+        {
+         "id": "max",
          "say": null,
          "value": 9000,
          "correct": true,
          "tex": "$9000\\ \\text{N}$"
         },
         {
-         "id": "max",
+         "id": "below",
+         "say": "Too small: even pulling in opposite directions the forces leave $F_1 - F_2 = 5000$ N.",
+         "value": 4500,
+         "correct": false,
+         "tex": "$4500\\ \\text{N}$"
+        },
+        {
+         "id": "min",
          "say": null,
-         "value": 12500,
+         "value": 5000,
          "correct": true,
-         "tex": "$12500\\ \\text{N}$"
-        },
-        {
-         "id": "above",
-         "say": "Too large: the largest possible is $F_1 + F_2 = 12500$ N, when the forces point the same way.",
-         "value": 13000,
-         "correct": false,
-         "tex": "$13000\\ \\text{N}$"
-        },
-        {
-         "id": "zero",
-         "say": "Two forces of different sizes can never cancel completely; the smallest resultant is $F_1 - F_2 = 5500$ N.",
-         "value": 0,
-         "correct": false,
-         "tex": "$0\\ \\text{N}$"
+         "tex": "$5000\\ \\text{N}$"
         }
        ],
        "correct_if": {
@@ -3646,15 +3668,16 @@
          "$Rmax"
         ]
        },
-       "unit": "N"
+       "unit": "N",
+       "rule": "between"
       }
      ]
     }
    ],
    "question": {
-    "stem": "Two tugboats tow a barge using cables attached at the same point on its bow. One cable pulls with a force of $9000\\ \\text{N}$, the other with $3500\\ \\text{N}$. The angle between the cables, measured at the bow, can be anything from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane.",
+    "stem": "Two tugboats tow a barge using cables attached at the same point on its bow. One cable pulls with a force of $7000\\ \\text{N}$, the other with $2000\\ \\text{N}$. The angle between the cables, measured at the bow, can be anything from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane.",
     "ask": "Which sizes of the resultant force on the barge are possible?",
-    "text": "Two tugboats tow a barge using cables attached at the same point on its bow. One cable pulls with a force of $9000\\ \\text{N}$, the other with $3500\\ \\text{N}$. The angle between the cables, measured at the bow, can be anything from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane. Which sizes of the resultant force on the barge are possible?"
+    "text": "Two tugboats tow a barge using cables attached at the same point on its bow. One cable pulls with a force of $7000\\ \\text{N}$, the other with $2000\\ \\text{N}$. The angle between the cables, measured at the bow, can be anything from $0^\\circ$ to $180^\\circ$; both pulls stay in one plane. Which sizes of the resultant force on the barge are possible?"
    },
    "assumptions": [
     "The two forces act at the same point (the ring, or the barge's towing point), in one plane.",
@@ -3664,9 +3687,9 @@
    "answer": {
     "target": "possible",
     "options": [
-     "min",
      "mid",
-     "max"
+     "max",
+     "min"
     ],
     "multi": true
    },
@@ -3676,10 +3699,10 @@
    "review": {
     "summary": "Over all angles the resultant takes every size from $F_1 - F_2$ (opposite) to $F_1 + F_2$ (same direction), and no other.",
     "worked": [
-     "$R_{\\max} = F_1 + F_2 = 9000 + 3500 = 12500\\ \\text{N}$",
-     "$R_{\\min} = F_1 - F_2 = 9000 - 3500 = 5500\\ \\text{N}$"
+     "$R_{\\max} = F_1 + F_2 = 7000 + 2000 = 9000\\ \\text{N}$",
+     "$R_{\\min} = F_1 - F_2 = 7000 - 2000 = 5000\\ \\text{N}$"
     ],
-    "answer_line": "Correct: $5500\\ \\text{N}$, $9000\\ \\text{N}$, $12500\\ \\text{N}$"
+    "answer_line": "Correct: $7000\\ \\text{N}$, $9000\\ \\text{N}$, $5000\\ \\text{N}$"
    },
    "alternatives": [],
    "figure": {
@@ -3691,31 +3714,31 @@
       "label": "F₁"
      },
      {
-      "deg": 120,
+      "deg": 60,
       "label": "F₂"
      }
     ],
     "arc": {
      "from": 0,
-     "to": 120,
+     "to": 60,
      "label": "θ"
     }
    },
    "values": {
-    "F1": 9000,
-    "F2": 3500,
+    "F1": 7000,
+    "F2": 2000,
     "k": 500,
-    "th": 120,
-    "cth": -0.5,
+    "th": 60,
+    "cth": 0.5,
     "sth": 0.8660254037844386,
-    "supp": 60,
-    "Rmax": 12500,
-    "Rmin": 5500,
-    "below": 5000,
-    "above": 13000,
-    "mid": 9000
+    "supp": 120,
+    "Rmax": 9000,
+    "Rmin": 5000,
+    "below": 4500,
+    "above": 9500,
+    "mid": 7000
    },
-   "label": "Tugboats: 9000\\ \\text{N} and 3500\\ \\text{N} at 120^\\circ",
+   "label": "Tugboats: 7000\\ \\text{N} and 2000\\ \\text{N} at 60^\\circ",
    "checks": [
     {
      "id": "dimensions",
@@ -3730,7 +3753,7 @@
     {
      "id": "limit_context_F1",
      "ok": true,
-     "detail": "F1 = 9000 in [2000, 9000] (context: harbour tug towing pulls: thousands of newtons (approximate, kept small for arithmetic))"
+     "detail": "F1 = 7000 in [2000, 9000] (context: harbour tug towing pulls: thousands of newtons (approximate, kept small for arithmetic))"
     },
     {
      "id": "part_slips_wrong",
@@ -3755,7 +3778,7 @@
     {
      "id": "question_numbers_are_givens",
      "ok": true,
-     "detail": "9000, 3500, 500, 120, 0.5, 0.866025, 60"
+     "detail": "7000, 2000, 500, 60, 0.5, 0.866025, 120"
     },
     {
      "id": "assumptions_stated",
@@ -3765,7 +3788,7 @@
     {
      "id": "choices_answer_unique",
      "ok": true,
-     "detail": "max_when: same; min_when: opp; possible: min+mid+max"
+     "detail": "max_when: same; min_when: opp; possible: mid+max+min"
     },
     {
      "id": "choice_options_distinct",
@@ -3795,7 +3818,7 @@
     {
      "id": "figure_matches_question",
      "ok": true,
-     "detail": "drawn 120° = θ"
+     "detail": "drawn 60° = θ"
     }
    ],
    "fresh_check": "phys11.mip.vec_resultant@1:possible_R:ropes:s1"

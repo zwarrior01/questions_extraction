@@ -25,7 +25,9 @@ const PLAN = {
     'phys11.mip.va_dir': { version: 1, per: { projectile: 5, ucm: 5 } },
     // expansion, batch 1 (generic schema): a few representative instances per variant, reviewed before pools grow
     'phys11.mip.vec_comp': { version: 1, per: { find_x: 4, find_y: 4 } },
-    'phys11.mip.vec_resultant': { version: 1, per: { find_R: 4, possible_R: 4 } }
+    'phys11.mip.vec_resultant': { version: 1, per: { find_R: 4, possible_R: 4 } },
+    // batch 2: relative velocity (wording drafted by Muse, reviewed by Claude)
+    'phys11.mip.rel_vel': { version: 1, per: { cross_drift: 4, opposite: 4, can_cross: 4 } }
 };
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -50,7 +52,8 @@ function referenceCases(t) {
 
 function buildPool(t, per) {
     const instances = [], rejected = {}, seen = new Set();
-    const sig = i => (i.kind === 'numerical' ? `${i.variant}|${i.context}|${i.params.u}|${i.params.angle}` : `${i.variant}|${i.situation}`);
+    const sig = i => (i.schema === 'qx-qb-instance/v2' ? `${i.variant}|${i.context}|${JSON.stringify(i.params)}`
+        : i.kind === 'numerical' ? `${i.variant}|${i.context}|${i.params.u}|${i.params.angle}` : `${i.variant}|${i.situation}`);
     for (const [variant, want] of Object.entries(per)) {
         const contexts = t.contexts ? Object.keys(t.contexts) : [variant];
         const seeds = Object.fromEntries(contexts.map(c => [c, 0]));
@@ -58,7 +61,7 @@ function buildPool(t, per) {
         while (made < want) {
             const context = contexts[turn % contexts.length];
             const seed = ++seeds[context];
-            if (seed > 500) throw new Error(`${t.id} ${variant}/${context}: no instance passes after 500 seeds`);
+            if (seed > 500) throw new Error(`${t.id} ${variant}/${context}: no instance passes after 500 seeds (rejections: ${JSON.stringify(rejected)})`);
             const inst = QX.generate(t, variant, context, seed);
             const checks = QX.checkInstance(t, inst);
             const failed = checks.filter(c => !c.ok).map(c => c.id);
@@ -70,6 +73,12 @@ function buildPool(t, per) {
             if (v1 && inst.kind === 'numerical' && instances.filter(i => i.variant === variant && i.params.angle === inst.params.angle).length >= Math.ceil(want / t.angles.length) + 1) failed.push('angle_overused');
             // generic families: no repeated main value within a variant and context (e.g. the same magnitude twice)
             if (!v1 && t.params && instances.some(i => i.variant === variant && i.context === context && Object.keys(t.params).filter(k => t.params[k].type !== 'choose').every(k => i.params[k] === inst.params[k]))) failed.push('repeat_values');
+            // a variant ending in a judged choice: no one answer (and its shown position) in more than half the slots
+            if (!v1 && inst.answer && inst.answer.options) {
+                const pos = i => { const p = i.steps[i.steps.length - 1].parts.slice(-1)[0]; return p.options.map((o, k) => (o.correct ? k : '')).join(''); };
+                const same = f => instances.filter(i => i.variant === variant && f(i) === f(inst)).length >= Math.ceil(want / 2);
+                if (same(pos) || same(i => i.answer.options.join('+'))) failed.push('answer_overused');
+            }
             if (failed.length) { failed.forEach(f => { rejected[f] = (rejected[f] || 0) + 1; }); continue; }
             seen.add(sig(inst));
             inst.checks = checks;
