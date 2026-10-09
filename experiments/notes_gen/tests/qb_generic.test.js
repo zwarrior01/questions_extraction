@@ -143,3 +143,34 @@ test('choice options are shuffled per instance, so the right one moves around ac
         assert.ok(where.size >= 2, `${id}: the correct option is not always in one place`);
     }
 });
+
+/* ---------- batch 3: beyond the shortcut ---------- */
+const HGT = T('phys11.mip.proj_height.v1'), CMP = T('phys11.mip.proj_compare.v1');
+
+test('launch from a height: the level-ground shortcut and the negative root are named mistakes; two paths agree', () => {
+    assert.deepStrictEqual(QX.validateTemplate(HGT), []);
+    const i = QX.generate(HGT, 'find_T', 'cliff', 1, { u: '10 m/s', h: '27 m', angle: 't345' });
+    assert.strictEqual(i.answer.display, '3.00');
+    const Tp = i.steps.find(s => s.id === 'T').parts[0];
+    assert.strictEqual(QX.judgeNumber(Tp, '1.2').mistake.id, 'level', '2u_y/g = 1.2 s brings it back to the launch level only');
+    assert.strictEqual(QX.judgeNumber(Tp, '-1.8').mistake.id, 'other_root');
+    assert.ok(Math.abs(i.alternatives[0].value - 3) < 1e-9, 'up to the top, then down');
+    const flat = QX.generate(HGT, 'find_T', 'balcony', 1, { u: '5 m/s', h: '10 m', angle: 'horiz' });
+    assert.ok(!flat.steps.some(s => s.id === 'uy'), 'no vertical-part step for a horizontal throw');
+    assert.ok(POOL('phys11.mip.proj_height.v1').instances.filter(x => x.variant === 'find_R').every(x => x.params.angle !== 'horiz'));
+    for (const x of POOL('phys11.mip.proj_height.v1').instances) assert.deepStrictEqual(failed(HGT, x), [], x.id);
+});
+
+test('comparing two launches: every instance has true and false statements, decided by calculation', () => {
+    assert.deepStrictEqual(QX.validateTemplate(CMP), []);
+    for (const x of POOL('phys11.mip.proj_compare.v1').instances) {
+        assert.deepStrictEqual(failed(CMP, x), [], x.id);
+        const st = x.steps[x.steps.length - 1].parts[0];
+        assert.ok(st.multi && st.options.some(o => o.correct) && st.options.some(o => !o.correct));
+    }
+    const comp = QX.generate(CMP, 'compare', 'football', 1, { pair: 'comp' });
+    assert.ok(comp.answer.options.includes('R_eq'), 'complementary angles, same speed: same range');
+    assert.ok(!comp.answer.options.includes('T_eq'), '... but not the same time');
+    const same = QX.generate(CMP, 'compare', 'fountain', 1, { pair: 'same_uy' });
+    assert.deepStrictEqual(same.answer.options.slice().sort(), ['R_B', 'T_eq']);
+});

@@ -213,18 +213,57 @@ def ref_rel_vel(params):
     return out
 
 
-GENERIC = {"phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel}
+def ref_proj_height(params, g):
+    s, c = {"horiz": (0.0, 1.0), "t345": (0.6, 0.8), "t435": (0.8, 0.6)}[params["angle"]]
+    u, h = float(qnum(params["u"])), float(qnum(params["h"]))
+    uy, ux = u * s, u * c
+    t = (uy + math.sqrt(uy * uy + 2 * g * h)) / g          # the positive root of h + uy t − g t²/2 = 0
+    return {"uy": uy, "T": t, "R": ux * t}
+
+
+def ref_proj_compare(params, g):
+    # the authored pairs written out again: (u, θ in degrees) for A and B; same_uy uses its stated ratios
+    pairs = {"comp": ((20, 30), (20, 60)), "double": ((10, 45), (20, 45)), "steeper": ((20, 45), (20, 60)), "flat_fast": ((20, 30), (15, 60))}
+    if params["pair"] == "same_uy":
+        (uyA, uxA), (uyB, uxB) = (15 * 0.8, 15 * 0.6), (20 * 0.6, 20 * 0.8)
+    else:
+        (ua, ta), (ub, tb) = pairs[params["pair"]]
+        uyA, uxA, uyB, uxB = ua * math.sin(math.radians(ta)), ua * math.cos(math.radians(ta)), ub * math.sin(math.radians(tb)), ub * math.cos(math.radians(tb))
+    TA, TB = 2 * uyA / g, 2 * uyB / g
+    return {"dT": TA - TB, "dH": (uyA ** 2 - uyB ** 2) / (2 * g), "dR": uxA * TA - uxB * TB, "dTop": uxA - uxB}
+
+
+GENERIC = {"phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel,
+           "phys11.mip.proj_height": ref_proj_height, "phys11.mip.proj_compare": ref_proj_compare}
+NEEDS_G = {"phys11.mip.proj_height", "phys11.mip.proj_compare"}
+
+
+def ref_for(template, params, context):
+    f = GENERIC[template["id"]]
+    if template["id"] in NEEDS_G:
+        return f(params, float(qnum(template["contexts"][context]["data"]["g"])))
+    return f(params)
 
 
 def check_generic(template, inst):
     errs = []
-    ref = GENERIC[template["id"]](inst["params"])
+    ref = ref_for(template, inst["params"], inst["context"])
     for step in inst["steps"]:
         for p in step["parts"]:
             if p["kind"] == "number":
                 want = float(ref[p["target"]])
                 if abs(p["value"] - want) > 1e-9 * max(1, abs(want)):
                     errs.append(f"{p['id']}: engine {p['value']}, reference {want}")
+            elif p["kind"] == "choice" and template["id"] == "phys11.mip.proj_compare":
+                tol = 1e-6
+                truth = {"A": lambda d: d > tol, "B": lambda d: d < -tol, "same": lambda d: abs(d) <= tol}
+                key = {"cmp_T": "dT", "cmp_H": "dH", "cmp_R": "dR"}
+                stmt = {"T_A": ("dT", "A"), "T_B": ("dT", "B"), "T_eq": ("dT", "same"), "H_A": ("dH", "A"), "R_eq": ("dR", "same"),
+                        "R_A": ("dR", "A"), "R_B": ("dR", "B"), "top_A": ("dTop", "A")}
+                want = sorted(o["id"] for o in p["options"] if (truth[o["id"]](ref[key[p["id"]]]) if p["id"] in key else truth[stmt[o["id"]][1]](ref[stmt[o["id"]][0]])))
+                got = sorted(o["id"] for o in p["options"] if o["correct"])
+                if want != got:
+                    errs.append(f"{p['id']}: engine {got}, reference {want}")
             elif p["kind"] == "choice" and p["id"] == "can_land":
                 got = [o["id"] for o in p["options"] if o["correct"]]
                 if got != (["yes"] if ref["can"] else ["no"]):
@@ -247,7 +286,7 @@ def check_reference_cases(template):
     errs = []
     for case in template.get("reference_cases", []):
         if template["id"] in GENERIC:
-            ref = GENERIC[template["id"]](case["params"])
+            ref = ref_for(template, case["params"], case["context"])
             for k, hand in case["expect"].items():
                 if abs(float(ref[k]) - float(hand)) > 0.006:
                     errs.append(f"hand case {case['variant']} {case['params']}: {k} by hand {hand}, reference {float(ref[k])}")

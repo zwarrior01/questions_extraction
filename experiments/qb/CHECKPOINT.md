@@ -24,6 +24,17 @@ untouched.
   one was a hint that gave the answer away). New guards: options shuffled per instance; answer variety per variant;
   subtopic ids checked against the chapter.
 
-## Next action
-- Batch 3: PROJ-HEIGHT (launch from a height; the shortcut fails) and PROJ-COMPARE (multiple-correct statements
-  checked by computation). Muse drafts the wording from skeletons; Claude reviews.
+- Batch 3 (committed): PROJ-HEIGHT (find_T 4, find_R 4; T = 2u_y/g and the negative root are named mistakes; an
+  "up to the top, then down" path is checked against the quadratic) and PROJ-COMPARE (4; "select all true
+  statements", truth computed from T, H, R differences). Muse wording in 2 calls; review changed 0 + 15 fields and
+  Claude added 2 statements. Muse so far: 3 calls, 14,561 in / 30,064 out tokens, USD 0.0075 at the recorded price.
+  Suites: Node 74, pytest 109, qb browser 48, guided 98/96, reference 100 instances + 31 hand cases.
+
+## Pause
+- The owner asked for a two-hour pause after batch 3 (requested 2026-10-09).
+
+## Next action (after the pause)
+- Batch 4: UCM-NUM (a = v²/r = ω²r, period, rpm; uses the new product powers) and ERR-SPOT (find the wrong line in a
+  worked solution generated from a family's named mistakes). Then: benchmark/comparison report, final review sheet,
+  handover. Remaining deferred: PROJ-INCLINE, GRAPH-VYT, EXPLAIN self-check, dot/cross matching, QTY-CLASS, XY-CONST,
+  DISP-2D, PROJ-INVERSE; rain-umbrella variant of REL-VEL.

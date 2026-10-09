@@ -196,7 +196,9 @@
         const data = buildData(t, cid, params);
         // a unit written "@A" is the unit of parameter A in this context (metres for a hiker, m/s for a drone)
         const U = u => (typeof u === 'string' && u[0] === '@' ? Q.qty(params[u.slice(1)]).unit : u);
-        const when = w => !w || (w.param ? (params[w.param] === w.is || (Q.qty(params[w.param] || '') || {}).unit === w.unit) : true);
+        // a step or mistake that applies only for some parameter values: {param, is} / {param, not} / {param, unit}
+        const when = w => !w || !w.param || (w.is != null ? params[w.param] === w.is : w.not != null ? params[w.param] !== w.not
+            : w.unit != null ? (Q.qty(params[w.param] || '') || {}).unit === w.unit : true);
         const stepIds = v.steps.filter(sid => when(t.steps[sid].when));
         const rawParts = stepIds.flatMap(sid => t.steps[sid].parts);
         const altTargets = ((t.alternatives || {})[variant] || []).map(a => a.target);
@@ -446,7 +448,8 @@
         const texts = inst.steps.flatMap(s => s.parts.flatMap(p => [...(p.hints || []), ...(p.worked || []), ...(p.mistakes || []).map(m => m.say), ...(p.options || []).map(o => o.say || '')]));
         const unfilled = [inst.question.text].filter(s => /\{[A-Za-z_]\w*(?:\.\w+)?(?::(?:num|tex))?\}/.test(s.replace(/\\[a-zA-Z]+\{[^}]*\}/g, ''))).concat(texts.filter(s => /\{\{\w+\}\}/.test(s)));
         ok('text_filled', !unfilled.length, unfilled[0] || 'no placeholder left');
-        const stray = texts.filter(s => /\{\$|\{-?\d+(\.\d+)?\}/.test(s.replace(/\\[a-zA-Z]+\{[^}]*\}/g, '').replace(/[_^]\{[^}]*\}/g, '')));
+        // TeX commands keep all their brace groups (\tfrac{1}{2}); only braces left around a bare number or "$" are stray
+        const stray = texts.filter(s => /\{\$|\{-?\d+(\.\d+)?\}/.test(s.replace(/\\[a-zA-Z]+(\{[^{}]*\})+/g, '').replace(/[_^]\{[^}]*\}/g, '')));
         ok('text_clean', !stray.length, stray[0] || 'no stray braces around numbers');
         const dollars = (inst.question.text.match(/(?<!\\)\$/g) || []).length;
         ok('math_delimiters', dollars % 2 === 0 && !/\$\s*\$/.test(inst.question.text), `${dollars} delimiters`);

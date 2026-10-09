@@ -27,7 +27,10 @@ const PLAN = {
     'phys11.mip.vec_comp': { version: 1, per: { find_x: 4, find_y: 4 } },
     'phys11.mip.vec_resultant': { version: 1, per: { find_R: 4, possible_R: 4 } },
     // batch 2: relative velocity (wording drafted by Muse, reviewed by Claude)
-    'phys11.mip.rel_vel': { version: 1, per: { cross_drift: 4, opposite: 4, can_cross: 4 } }
+    'phys11.mip.rel_vel': { version: 1, per: { cross_drift: 4, opposite: 4, can_cross: 4 } },
+    // batch 3: beyond the shortcut (wording drafted by Muse, reviewed by Claude)
+    'phys11.mip.proj_height': { version: 1, per: { find_T: 4, find_R: 4 } },
+    'phys11.mip.proj_compare': { version: 1, per: { compare: 4 } }
 };
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -72,7 +75,8 @@ function buildPool(t, per) {
             // and the launch angles shared out: none more than its fair share (rounded up) plus one in a variant
             if (v1 && inst.kind === 'numerical' && instances.filter(i => i.variant === variant && i.params.angle === inst.params.angle).length >= Math.ceil(want / t.angles.length) + 1) failed.push('angle_overused');
             // generic families: no repeated main value within a variant and context (e.g. the same magnitude twice)
-            if (!v1 && t.params && instances.some(i => i.variant === variant && i.context === context && Object.keys(t.params).filter(k => t.params[k].type !== 'choose').every(k => i.params[k] === inst.params[k]))) failed.push('repeat_values');
+            const numeric = t.params ? Object.keys(t.params).filter(k => t.params[k].type !== 'choose') : [];
+            if (!v1 && numeric.length && instances.some(i => i.variant === variant && i.context === context && numeric.every(k => i.params[k] === inst.params[k]))) failed.push('repeat_values');
             // a variant ending in a judged choice: no one answer (and its shown position) in more than half the slots
             if (!v1 && inst.answer && inst.answer.options) {
                 const pos = i => { const p = i.steps[i.steps.length - 1].parts.slice(-1)[0]; return p.options.map((o, k) => (o.correct ? k : '')).join(''); };
@@ -138,7 +142,7 @@ function reviewSheet(files, reference) {
     };
     const card = (i, n) => {
         const ref = refBy[i.id] || ['not checked by the reference'];
-        const figure = QX.renderFigure(i.figure, 'Figure for this question');
+        const figure = i.figure ? QX.renderFigure(i.figure, 'Figure for this question') : '';
         return `<section class="inst" id="${esc(i.id)}"><h3>${n}. ${esc(i.title)} <small>${esc(i.context_label)} · seed ${i.seed}</small></h3>
             ${i.level ? `<p class="meta">Level: <b>${esc(i.level)}</b> (${esc(i.level_why)})</p>` : ''}
             <p class="meta"><code>${esc(i.id)}</code> · status <b>${esc(i.status)}</b> · template ${esc(i.template_id)}@${i.template_version} · subtopic <code>${esc(i.subtopic_id)}</code> · params <code>${esc(JSON.stringify(i.params))}</code></p>

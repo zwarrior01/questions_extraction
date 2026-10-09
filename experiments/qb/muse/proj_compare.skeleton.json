@@ -1,0 +1,605 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.proj_compare",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "title": "Comparing two projectiles",
+ "skill": {
+  "key": "projectile_comparison",
+  "name": "Compare two launches without calculating every value: time and height depend on the vertical part of the velocity, range on both parts; select all true statements",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.9",
+  "subtopic_ids": [
+   "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "e39f37c3-38f3-42e5-acae-76db575a6438"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Structure, scenarios, truth rules and checks by Claude; wording drafted by Muse (muse-spark-1.3-contributor) from this specification and reviewed by Claude, 2026-10-09; for the owner's review",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Syllabus topic 'projectile motion' (NMC NEET UG 2025 Unit 2; NCERT 3.9 in this repo): T = 2u sinθ/g, H = u² sin²θ/(2g), R = u² sin2θ/g. Muse received only this original specification."
+ },
+ "assumptions": [
+  "TODO: 3 short assumptions: both launched from and landing on the same level ground; air resistance ignored; the same g for both"
+ ],
+ "precision": {
+  "dp": 2,
+  "boundary_margin": 0.001,
+  "words": "two decimal places"
+ },
+ "params": {
+  "pair": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "comp",
+     "say_A": "at $30^\\circ$ above the horizontal",
+     "say_B": "at $60^\\circ$ above the horizontal",
+     "same_speed": "yes",
+     "data": {
+      "uA": "20 m/s",
+      "sA": "0.5",
+      "cA": "0.8660254037844386",
+      "uB": "20 m/s",
+      "sB": "0.8660254037844386",
+      "cB": "0.5"
+     }
+    },
+    {
+     "id": "double",
+     "say_A": "at $45^\\circ$ above the horizontal",
+     "say_B": "at $45^\\circ$ above the horizontal",
+     "same_speed": "no",
+     "data": {
+      "uA": "10 m/s",
+      "sA": "0.7071067811865476",
+      "cA": "0.7071067811865476",
+      "uB": "20 m/s",
+      "sB": "0.7071067811865476",
+      "cB": "0.7071067811865476"
+     }
+    },
+    {
+     "id": "steeper",
+     "say_A": "at $45^\\circ$ above the horizontal",
+     "say_B": "at $60^\\circ$ above the horizontal",
+     "same_speed": "yes",
+     "data": {
+      "uA": "20 m/s",
+      "sA": "0.7071067811865476",
+      "cA": "0.7071067811865476",
+      "uB": "20 m/s",
+      "sB": "0.8660254037844386",
+      "cB": "0.5"
+     }
+    },
+    {
+     "id": "same_uy",
+     "say_A": "at an angle with $\\sin\\theta_A = 0.8$, $\\cos\\theta_A = 0.6$",
+     "say_B": "at an angle with $\\sin\\theta_B = 0.6$, $\\cos\\theta_B = 0.8$",
+     "same_speed": "no",
+     "data": {
+      "uA": "15 m/s",
+      "sA": "0.8",
+      "cA": "0.6",
+      "uB": "20 m/s",
+      "sB": "0.6",
+      "cB": "0.8"
+     }
+    },
+    {
+     "id": "flat_fast",
+     "say_A": "at $30^\\circ$ above the horizontal",
+     "say_B": "at $60^\\circ$ above the horizontal",
+     "same_speed": "no",
+     "data": {
+      "uA": "20 m/s",
+      "sA": "0.5",
+      "cA": "0.8660254037844386",
+      "uB": "15 m/s",
+      "sB": "0.8660254037844386",
+      "cB": "0.5"
+     }
+    }
+   ]
+  }
+ },
+ "contexts": {
+  "football": {
+   "label": "TODO: short label, e.g. 'Two kicks'",
+   "label_line": "Two kicks: {pair.id}",
+   "object": "the two balls",
+   "data": {
+    "g": "10 m/s^2"
+   },
+   "stem": "TODO: stem: two footballs, A and B, are kicked from the same level pitch. Ball A is kicked at {uA} {pair.say_A}; ball B at {uB} {pair.say_B}. Ignore air resistance. Must contain 'Ignore air resistance'. Write the placeholders exactly; no numbers of your own.",
+   "stem_assumptions": [
+    "air resistance"
+   ]
+  },
+  "fountain": {
+   "label": "TODO: short label, e.g. 'Two fountain jets'",
+   "label_line": "Two jets: {pair.id}",
+   "object": "the two jets",
+   "data": {
+    "g": "10 m/s^2"
+   },
+   "stem": "TODO: stem: two nozzles, A and B, at the edge of a level fountain basin shoot water; jet A leaves at {uA} {pair.say_A}, jet B at {uB} {pair.say_B}; treat each drop as a projectile landing at the level it started from. Ignore air resistance. Must contain 'Ignore air resistance'.",
+   "stem_assumptions": [
+    "air resistance"
+   ]
+  }
+ },
+ "quantities": {
+  "dT": {
+   "tex": "T_A - T_B"
+  }
+ },
+ "chain": [
+  {
+   "id": "uyA",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "uA",
+    "s": "sA"
+   }
+  },
+  {
+   "id": "uxA",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "uA",
+    "c": "cA"
+   }
+  },
+  {
+   "id": "uyB",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "uB",
+    "s": "sB"
+   }
+  },
+  {
+   "id": "uxB",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "uB",
+    "c": "cB"
+   }
+  },
+  {
+   "id": "TA",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "k": "2",
+    "uy": "$uyA",
+    "g": "g"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "TB",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "k": "2",
+    "uy": "$uyB",
+    "g": "g"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "HA",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "k": "0.5",
+    "uy": "$uyA",
+    "g": "g"
+   },
+   "powers": {
+    "uy": 2,
+    "g": -1
+   }
+  },
+  {
+   "id": "HB",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "k": "0.5",
+    "uy": "$uyB",
+    "g": "g"
+   },
+   "powers": {
+    "uy": 2,
+    "g": -1
+   }
+  },
+  {
+   "id": "RA",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "ux": "$uxA",
+    "t": "$TA"
+   }
+  },
+  {
+   "id": "RB",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "ux": "$uxB",
+    "t": "$TB"
+   }
+  },
+  {
+   "id": "dT",
+   "local": "sum",
+   "unit": "s",
+   "in": {
+    "a": "$TA",
+    "b": "$TB"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "dH",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "$HA",
+    "b": "$HB"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "dR",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "$RA",
+    "b": "$RB"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "dTop",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "a": "$uxA",
+    "b": "$uxB"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  }
+ ],
+ "steps": {
+  "time": {
+   "label": "Time in the air",
+   "title": "TODO: question: which one is in the air for longer?",
+   "intro": "TODO: 1 sentence: what this quantity depends on (neutral; must not say which launch wins)",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "cmp_T",
+     "prompt": "TODO: question: which one is in the air for longer?",
+     "options": [
+      {
+       "id": "A",
+       "value": "$dT",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "inf"
+        ]
+       },
+       "text": "TODO: option: A",
+       "say": "TODO: feedback when this option is wrong (use {{dT}} only if helpful): explain using the vertical/horizontal parts of the velocities"
+      },
+      {
+       "id": "B",
+       "value": "$dT",
+       "correct_if": {
+        "between": [
+         "-1000000000",
+         "-0.000001"
+        ]
+       },
+       "text": "TODO: option: B",
+       "say": "TODO: feedback when this option is wrong, same idea"
+      },
+      {
+       "id": "same",
+       "value": "$dT",
+       "correct_if": {
+        "between": [
+         "-0.000001",
+         "0.000001"
+        ]
+       },
+       "text": "TODO: option: both for the same time",
+       "say": "TODO: feedback when this option is wrong: the two values differ"
+      }
+     ],
+     "hints": [
+      "TODO: hint (no numbers): which part of the launch velocity this quantity depends on"
+     ]
+    }
+   ]
+  },
+  "height": {
+   "label": "Greatest height",
+   "title": "TODO: question: which one rises higher?",
+   "intro": "TODO: 1 sentence: what this quantity depends on (neutral; must not say which launch wins)",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "cmp_H",
+     "prompt": "TODO: question: which one rises higher?",
+     "options": [
+      {
+       "id": "A",
+       "value": "$dH",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "inf"
+        ]
+       },
+       "text": "TODO: option: A",
+       "say": "TODO: feedback when this option is wrong (use {{dH}} only if helpful): explain using the vertical/horizontal parts of the velocities"
+      },
+      {
+       "id": "B",
+       "value": "$dH",
+       "correct_if": {
+        "between": [
+         "-1000000000",
+         "-0.000001"
+        ]
+       },
+       "text": "TODO: option: B",
+       "say": "TODO: feedback when this option is wrong, same idea"
+      },
+      {
+       "id": "same",
+       "value": "$dH",
+       "correct_if": {
+        "between": [
+         "-0.000001",
+         "0.000001"
+        ]
+       },
+       "text": "TODO: option: both rise to the same height",
+       "say": "TODO: feedback when this option is wrong: the two values differ"
+      }
+     ],
+     "hints": [
+      "TODO: hint (no numbers): which part of the launch velocity this quantity depends on"
+     ]
+    }
+   ]
+  },
+  "range": {
+   "label": "Range",
+   "title": "TODO: question: which one lands farther from where it started?",
+   "intro": "TODO: 1 sentence: what this quantity depends on (neutral; must not say which launch wins)",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "cmp_R",
+     "prompt": "TODO: question: which one lands farther from where it started?",
+     "options": [
+      {
+       "id": "A",
+       "value": "$dR",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "inf"
+        ]
+       },
+       "text": "TODO: option: A",
+       "say": "TODO: feedback when this option is wrong (use {{dR}} only if helpful): explain using the vertical/horizontal parts of the velocities"
+      },
+      {
+       "id": "B",
+       "value": "$dR",
+       "correct_if": {
+        "between": [
+         "-1000000000",
+         "-0.000001"
+        ]
+       },
+       "text": "TODO: option: B",
+       "say": "TODO: feedback when this option is wrong, same idea"
+      },
+      {
+       "id": "same",
+       "value": "$dR",
+       "correct_if": {
+        "between": [
+         "-0.000001",
+         "0.000001"
+        ]
+       },
+       "text": "TODO: option: both land the same distance away",
+       "say": "TODO: feedback when this option is wrong: the two values differ"
+      }
+     ],
+     "hints": [
+      "TODO: hint (no numbers): which part of the launch velocity this quantity depends on"
+     ]
+    }
+   ]
+  },
+  "statements": {
+   "label": "Statements",
+   "title": "TODO: step title: choose every true statement",
+   "intro": "TODO: 1 sentence: use what you have found; more than one statement may be true",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "statements",
+     "multi": true,
+     "prompt": "TODO: question: which of these statements are true? Select all that apply.",
+     "options": [
+      {
+       "id": "T_A",
+       "value": "$dT",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "inf"
+        ]
+       },
+       "text": "TODO: statement: A stays in the air longer than B.",
+       "say": "TODO: feedback when wrongly chosen: the time in the air depends only on u sin(theta); compare those"
+      },
+      {
+       "id": "T_B",
+       "value": "$dT",
+       "correct_if": {
+        "between": [
+         "-1000000000",
+         "-0.000001"
+        ]
+       },
+       "text": "TODO: statement: B stays in the air longer than A.",
+       "say": "TODO: feedback when wrongly chosen: same idea"
+      },
+      {
+       "id": "H_A",
+       "value": "$dH",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "inf"
+        ]
+       },
+       "text": "TODO: statement: A rises higher than B.",
+       "say": "TODO: feedback when wrongly chosen: the greatest height depends only on u sin(theta)"
+      },
+      {
+       "id": "R_eq",
+       "value": "$dR",
+       "correct_if": {
+        "between": [
+         "-0.000001",
+         "0.000001"
+        ]
+       },
+       "text": "TODO: statement: A and B land the same distance from their starting points.",
+       "say": "TODO: feedback when wrongly chosen: the ranges differ; range needs both u cos(theta) and the time"
+      },
+      {
+       "id": "R_A",
+       "value": "$dR",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "inf"
+        ]
+       },
+       "text": "TODO: statement: A lands farther away than B.",
+       "say": "TODO: feedback when wrongly chosen: compare u cos(theta) x time for both"
+      },
+      {
+       "id": "top_A",
+       "value": "$dTop",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "inf"
+        ]
+       },
+       "text": "TODO: statement: at its highest point, A moves faster than B.",
+       "say": "TODO: feedback when wrongly chosen: at the top only the horizontal part u cos(theta) is left; compare those"
+      }
+     ],
+     "hints": [
+      "TODO: hint (no numbers): time and height need only u sin(theta); the speed at the top is u cos(theta); the range needs both"
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "compare": {
+   "label": "Select all true statements",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "target": "dT",
+   "steps": [
+    "time",
+    "height",
+    "range",
+    "statements"
+   ],
+   "ask": "TODO: ask: compare {object}: which statements are true?",
+   "level": "intermediate",
+   "level_why": "No single substitution: several comparisons from how T, H and R depend on the two parts of the velocity, and more than one statement may be true."
+  }
+ },
+ "review": {
+  "compare": "TODO: 2-3 sentences: time and height depend only on u sin(theta); the speed at the top is u cos(theta); range = u cos(theta) x time, so it needs both; complementary angles at the same speed give the same range"
+ },
+ "fresh": "The other context (kicks <-> fountain jets) and usually another pair of launches.",
+ "allowed_numbers": [
+  30,
+  45,
+  60,
+  0.8,
+  0.6
+ ],
+ "reference_cases": [
+  {
+   "variant": "compare",
+   "context": "football",
+   "params": {
+    "pair": "comp"
+   },
+   "expect": {
+    "dT": "-1.46"
+   },
+   "worked_by_hand": "same speed 20 m/s at 30° and 60°: T_A = 2 s, T_B = 2√3 = 3.464 s (dT = −1.46 s); same range 34.64 m; A faster at the top"
+  },
+  {
+   "variant": "compare",
+   "context": "fountain",
+   "params": {
+    "pair": "same_uy"
+   },
+   "expect": {
+    "dT": "0"
+   },
+   "worked_by_hand": "u_y = 12 m/s for both: same time and height; u_x 9 vs 16: B lands farther and moves faster at the top"
+  }
+ ]
+}
