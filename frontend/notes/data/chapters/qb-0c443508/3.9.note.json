@@ -1,0 +1,847 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "0c443508-3.9",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section 3.9",
+ "chapter": {
+  "id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "number": 3,
+  "name": "Motion in a Plane",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "c8789d9a-a82f-410a-9d22-29fc2a29c1e7",
+  "number": "3.9",
+  "name": "Projectile motion"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "projectile": {
+   "label": "Projectile",
+   "block": "pj-d1",
+   "tip": "Moving under gravity alone after being thrown."
+  },
+  "projectile-equations": {
+   "label": "Projectile equations",
+   "block": "pj-t1",
+   "tip": "x = v0 cos θ0 t; y = v0 sin θ0 t − ½gt²; vx constant."
+  },
+  "projectile-features": {
+   "label": "Key features",
+   "block": "pj-l1",
+   "tip": "Top: vy = 0, minimum speed v0 cos θ0, a = g down."
+  },
+  "path-equation": {
+   "label": "Path is a parabola",
+   "block": "pt-der",
+   "tip": "y = x tan θ0 − g x²/(2 v0² cos² θ0)."
+  },
+  "time-max-height": {
+   "label": "Time to the top",
+   "block": "tm-der",
+   "tip": "tm = v0 sin θ0 / g."
+  },
+  "time-of-flight": {
+   "label": "Time of flight",
+   "block": "tf-der",
+   "tip": "Tf = 2 v0 sin θ0 / g = 2 tm."
+  },
+  "horizontal-throw": {
+   "label": "Thrown horizontally",
+   "block": "tf-ex1",
+   "tip": "Fall time √(2h/g), independent of the horizontal speed."
+  },
+  "max-height": {
+   "label": "Maximum height",
+   "block": "hm-der",
+   "tip": "hm = v0² sin² θ0 / 2g."
+  },
+  "range": {
+   "label": "Range",
+   "block": "rg-der",
+   "tip": "R = v0² sin 2θ0 / g; maximum v0²/g at 45°."
+  },
+  "complementary": {
+   "label": "Complementary angles",
+   "block": "rg-t1",
+   "tip": "θ and 90° − θ give the same range."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "projectile-intro",
+   "id": "e1ec8d2c-e7a1-4b1f-a444-5f29ac2d01b8",
+   "name": "What a projectile is and how it moves",
+   "blocks": [
+    {
+     "id": "pj-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Projectile",
+     "text": "An object that is **in flight after being thrown or projected** and then moves under gravity alone: a football, a cricket ball, a stone. Its {{phy11-03-fig-3-16.path|path}} is called its **trajectory**. We assume ==air resistance is negligible==.",
+     "quick": "Projectile: thrown, then moving under gravity alone (air resistance neglected).",
+     "concepts": [
+      "projectile"
+     ]
+    },
+    {
+     "id": "pj-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The whole of projectile motion follows from Section 3.8: once in flight, the only acceleration is gravity, which is **constant** and **vertically downward**. Galileo was the first to state that the horizontal and vertical motions are **independent** of each other, in his *Dialogue on the great world systems* (1632). Choosing perpendicular axes, $x$ horizontal and $y$ vertical, is what makes the analysis simple: one component of the velocity stays constant and only the other changes.",
+     "concepts": [
+      "projectile"
+     ]
+    },
+    {
+     "id": "pj-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "",
+      "Horizontal ($x$)",
+      "Vertical ($y$, up positive)"
+     ],
+     "rows": [
+      [
+       "Acceleration",
+       "$a_x = 0$",
+       "$a_y = -g$"
+      ],
+      [
+       "{{phy11-03-fig-3-16.launch|Initial velocity}}",
+       "{{phy11-03-fig-3-16.components|$v_{0x} = v_0\\cos\\theta_0$}}",
+       "{{phy11-03-fig-3-16.components|$v_{0y} = v_0\\sin\\theta_0$}}"
+      ],
+      [
+       "{{phy11-03-fig-3-17.velocities|Velocity at time $t$}}",
+       "$v_x = v_0\\cos\\theta_0$ (**never changes**)",
+       "$v_y = v_0\\sin\\theta_0 - gt$"
+      ],
+      [
+       "Position at time $t$",
+       "$x = (v_0\\cos\\theta_0)\\,t$",
+       "$y = (v_0\\sin\\theta_0)\\,t - \\tfrac{1}{2}gt^2$"
+      ],
+      [
+       "Like",
+       "uniform motion along a line",
+       "a ball thrown straight up (Chapter 2)"
+      ]
+     ],
+     "title": "A projectile = uniform motion across + free fall up and down (launched from the origin at angle $\\theta_0$)",
+     "quick": "$x = (v_0\\cos\\theta_0)t$, $y = (v_0\\sin\\theta_0)t - \\tfrac{1}{2}gt^2$; $v_x$ constant, $v_y = v_0\\sin\\theta_0 - gt$.",
+     "concepts": [
+      "projectile-equations"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-16",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-16",
+     "tool": "projectile",
+     "params": {
+      "v0": 20,
+      "theta": 55,
+      "mode": "launch"
+     },
+     "caption": "{{phy11-03-fig-3-16.launch|The launch velocity $\\mathbf{v_0}$}} at angle $\\theta_0$ splits into {{phy11-03-fig-3-16.components|$v_0\\cos\\theta_0$ (horizontal, unchanged for the whole flight) and $v_0\\sin\\theta_0$ (vertical, reduced by gravity)}}.",
+     "concepts": [
+      "projectile-equations"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-17",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-17",
+     "tool": "projectile",
+     "params": {
+      "v0": 20,
+      "theta": 60,
+      "mode": "path"
+     },
+     "caption": "{{phy11-03-fig-3-17.velocities|The velocity and its components}} at several points of {{phy11-03-fig-3-17.path|the path}}: $v_x$ is the same everywhere; $v_y$ shrinks to zero at the top, then grows downward. Press Play to fly it.",
+     "concepts": [
+      "projectile-equations"
+     ]
+    },
+    {
+     "id": "pj-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**At the highest point** $v_y = 0$: {{phy11-03-fig-3-17.velocities|the velocity is horizontal}}, equal to $v_0\\cos\\theta_0$. This is the **minimum speed** (not zero, unless thrown straight up).",
+      "**The acceleration is $g$ downward at every point**, including the top. At the top, $\\mathbf{v}$ and $\\mathbf{a}$ are perpendicular.",
+      "**Symmetry:** at equal heights on the way up and down {{phy11-03-fig-3-17.path|the path}} the speed is the same; $v_x$ is unchanged and $v_y$ just reverses sign.",
+      "**Landing at the {{phy11-03-fig-3-16.launch|launch}} level** the velocity is $v_0\\cos\\theta_0\\,\\hat{i} - v_0\\sin\\theta_0\\,\\hat{j}$: same speed, angle $\\theta_0$ below the horizontal."
+     ],
+     "title": "What the components tell you",
+     "quick": "Top: $v = v_0\\cos\\theta_0$ (minimum), $a = g$ down; symmetric up and down.",
+     "concepts": [
+      "projectile-features"
+     ]
+    },
+    {
+     "id": "pj-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "The vertical motion is exactly Chapter 2's free fall, so its third equation works too: at height $y$, $v_y^2 = (v_0\\sin\\theta_0)^2 - 2gy$. It gives the vertical speed at any height without finding the time first."
+    },
+    {
+     "id": "pj-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "\\\"At the highest point the velocity and acceleration are both zero\\\" is wrong twice: the velocity is $v_0\\cos\\theta_0$ (horizontal) and the acceleration is still $g$ downward.",
+     "quick": "Top: $v = v_0\\cos\\theta_0 \\ne 0$, $a = g$ downward.",
+     "concepts": [
+      "projectile-features"
+     ]
+    },
+    {
+     "id": "qb-va-proj",
+     "type": "qb_practice",
+     "level": "core",
+     "template": "phys11.mip.va_dir@1",
+     "variant": "projectile",
+     "text": "**Pilot practice** (in review): velocity and acceleration at a point of a projectile's path."
+    },
+    {
+     "id": "pj-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pj-chk-q1",
+       "q": "During a projectile's flight (no air resistance), which quantity stays constant?",
+       "options": [
+        "horizontal velocity",
+        "vertical velocity",
+        "speed",
+        "height"
+       ],
+       "answer": 0,
+       "why": "$a_x = 0$, so $v_x = v_0\\cos\\theta_0$ throughout."
+      },
+      {
+       "id": "pj-chk-q2",
+       "q": "The speed of a projectile is least:",
+       "options": [
+        "at launch",
+        "halfway up",
+        "just before landing",
+        "at the highest point"
+       ],
+       "answer": 3,
+       "why": "There $v_y = 0$ and only $v_0\\cos\\theta_0$ remains."
+      },
+      {
+       "id": "pj-chk-q3",
+       "q": "The speed of a projectile at its highest point is half its launch speed. The launch angle is:",
+       "options": [
+        "30°",
+        "45°",
+        "60°",
+        "75°"
+       ],
+       "answer": 2,
+       "why": "$v_0\\cos\\theta_0 = v_0/2$, so $\\cos\\theta_0 = 1/2$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why a projectile's horizontal velocity stays constant while its vertical velocity changes.",
+      "key_points": [
+       "Once in flight, the only force is gravity (air resistance neglected)",
+       "Gravity acts vertically, so the horizontal acceleration is zero",
+       "Zero horizontal acceleration means the horizontal velocity $v_0\\cos\\theta_0$ never changes",
+       "The vertical velocity changes at the rate g, exactly as in free fall"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "path",
+   "id": "f94116ac-1dff-46af-bc1d-91b452be147b",
+   "name": "Equation of the path: a parabola",
+   "blocks": [
+    {
+     "id": "pt-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Equation of the path",
+     "given": "$x = (v_0\\cos\\theta_0)t$ and $y = (v_0\\sin\\theta_0)t - \\tfrac{1}{2}gt^2$",
+     "steps": [
+      {
+       "latex": "t = \\frac{x}{v_0\\cos\\theta_0}",
+       "why": "time from the horizontal motion"
+      },
+      {
+       "latex": "y = v_0\\sin\\theta_0\\,\\frac{x}{v_0\\cos\\theta_0} - \\frac{1}{2}g\\left(\\frac{x}{v_0\\cos\\theta_0}\\right)^2",
+       "why": "put it into the vertical motion"
+      },
+      {
+       "latex": "y = (\\tan\\theta_0)\\,x - \\frac{g}{2(v_0\\cos\\theta_0)^2}\\,x^2",
+       "why": "$\\sin\\theta_0/\\cos\\theta_0 = \\tan\\theta_0$"
+      }
+     ],
+     "result": "y = (\\tan\\theta_0)\\,x - \\frac{g}{2(v_0\\cos\\theta_0)^2}\\,x^2",
+     "quick": "$y = x\\tan\\theta_0 - \\dfrac{g\\,x^2}{2v_0^2\\cos^2\\theta_0}$: a parabola.",
+     "concepts": [
+      "path-equation"
+     ]
+    },
+    {
+     "id": "pt-p1",
+     "type": "para",
+     "level": "core",
+     "text": "With $g$, $v_0$ and $\\theta_0$ fixed, this has the form $y = ax - bx^2$ ($a$, $b$ constants): the equation of a **parabola**. So ==the path of a projectile is a parabola==, opening downward ({{phy11-03-fig-3-17.path|see Fig. 3.17}}).",
+     "concepts": [
+      "path-equation"
+     ]
+    },
+    {
+     "id": "pt-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "For a path $y = ax - bx^2$, the projectile is back at $y = 0$ when $x(a - bx) = 0$, i.e. at $x = a/b$: that is the range. And $a = \\tan\\theta_0$ gives the launch angle."
+    },
+    {
+     "id": "pt-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pt-chk-q1",
+       "q": "The path of a projectile (no air resistance) is a:",
+       "options": [
+        "straight line",
+        "parabola",
+        "circle",
+        "ellipse"
+       ],
+       "answer": 1,
+       "why": "$y = ax - bx^2$ is a parabola."
+      },
+      {
+       "id": "pt-chk-q2",
+       "q": "A projectile's path is $y = ax - bx^2$. Its horizontal range is:",
+       "options": [
+        "$a/b$",
+        "$b/a$",
+        "$a + b$",
+        "$ab$"
+       ],
+       "answer": 0,
+       "why": "$y = 0$ at $x = 0$ and at $x = a/b$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "time-max-height",
+   "id": "cd82b4cc-b35f-4df4-8d96-c1edb991b5b5",
+   "name": "Time to reach the maximum height",
+   "blocks": [
+    {
+     "id": "tm-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Time to reach the maximum height",
+     "given": "$v_y = v_0\\sin\\theta_0 - gt$; at the top $v_y = 0$",
+     "steps": [
+      {
+       "latex": "0 = v_0\\sin\\theta_0 - g\\,t_m",
+       "why": "the vertical velocity is zero at the highest point"
+      },
+      {
+       "latex": "g\\,t_m = v_0\\sin\\theta_0",
+       "why": "rearrange, then divide by g"
+      }
+     ],
+     "result": "t_m = \\frac{v_0\\sin\\theta_0}{g}",
+     "quick": "$t_m = v_0\\sin\\theta_0/g$.",
+     "concepts": [
+      "time-max-height"
+     ]
+    },
+    {
+     "id": "tm-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Only the **vertical** part of the launch velocity matters: gravity removes $g$ m/s of vertical speed every second, so it takes $v_0\\sin\\theta_0/g$ seconds to remove all of it.",
+     "concepts": [
+      "time-max-height"
+     ]
+    },
+    {
+     "id": "tm-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "tm-chk-q1",
+       "q": "A ball is thrown at 20 m/s at $30^\\circ$ above the horizontal ($g = 10$ m/s$^2$). It reaches its highest point after:",
+       "options": [
+        "2 s",
+        "0.5 s",
+        "1.73 s",
+        "1 s"
+       ],
+       "answer": 3,
+       "why": "$t_m = 20 \\times 0.5/10 = 1$ s."
+      },
+      {
+       "id": "tm-chk-q2",
+       "q": "Two balls are thrown with the same vertical component of velocity but different horizontal components. Their times to reach the top are:",
+       "options": [
+        "smaller for the faster one",
+        "greater for the faster one",
+        "equal",
+        "cannot be compared"
+       ],
+       "answer": 2,
+       "why": "$t_m$ depends only on the vertical component."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "time-of-flight",
+   "id": "e66e0d29-e115-4ff1-9cf6-cdc7fef3a251",
+   "name": "Time of flight",
+   "blocks": [
+    {
+     "id": "tf-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Time of flight",
+     "given": "launched from and landing at the same level, $y = 0$",
+     "steps": [
+      {
+       "latex": "0 = (v_0\\sin\\theta_0)\\,T_f - \\tfrac{1}{2}g\\,T_f^2",
+       "why": "put y = 0 in the vertical motion"
+      },
+      {
+       "latex": "T_f\\left(v_0\\sin\\theta_0 - \\tfrac{1}{2}g\\,T_f\\right) = 0",
+       "why": "factorise; $T_f = 0$ is the launch"
+      }
+     ],
+     "result": "T_f = \\frac{2v_0\\sin\\theta_0}{g} = 2t_m",
+     "quick": "$T_f = 2v_0\\sin\\theta_0/g = 2t_m$ (same launch and landing level).",
+     "concepts": [
+      "time-of-flight"
+     ]
+    },
+    {
+     "id": "tf-p1",
+     "type": "para",
+     "level": "core",
+     "text": "$T_f = 2t_m$ is exactly what the **symmetry** of the parabola suggests: the way down takes as long as the way up.",
+     "concepts": [
+      "time-of-flight"
+     ]
+    },
+    {
+     "id": "tf-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.7** A hiker on a cliff 490 m above the ground throws a stone **horizontally** at 15 m s$^{-1}$. Find the time to reach the ground and the speed on hitting it ($g = 9.8$ m s$^{-2}$).",
+     "steps": [
+      "Origin at the cliff edge, $x$ along the throw, $y$ up. Then $v_{0x} = 15$ m/s, $v_{0y} = 0$, $a_y = -9.8$ m/s$^2$.",
+      "Vertical motion only (it starts with zero vertical velocity): $-490 = -\\tfrac{1}{2}(9.8)t^2$ gives $t = 10$ s.",
+      "At impact: $v_x = 15$ m/s (unchanged), $v_y = 0 - 9.8 \\times 10 = -98$ m/s.",
+      "Speed $= \\sqrt{15^2 + 98^2} \\approx 99$ m/s. It lands $15 \\times 10 = 150$ m from the foot of the cliff ({{phy11-03-extra-cliff-throw.path|its path}})."
+     ],
+     "concepts": [
+      "horizontal-throw"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-cliff-throw",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-cliff-throw",
+     "tool": "projectile",
+     "params": {
+      "v0": 15,
+      "theta": 0,
+      "h0": 490,
+      "mode": "plain"
+     },
+     "caption": "Thrown horizontally at 15 m/s from 490 m: {{phy11-03-extra-cliff-throw.path|it falls for 10 s and lands 150 m out}}. Play it: $v_x$ never changes while $v_y$ grows.",
+     "concepts": [
+      "horizontal-throw"
+     ]
+    },
+    {
+     "id": "tf-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "For a body thrown **horizontally**, the time of fall depends **only on the height**, $t = \\sqrt{2h/g}$, not on the horizontal speed. A bullet fired horizontally and one dropped at the same moment from the same height land together.",
+     "quick": "Horizontal throw: $t = \\sqrt{2h/g}$, independent of the horizontal speed.",
+     "concepts": [
+      "horizontal-throw"
+     ]
+    },
+    {
+     "id": "qb-proj-T",
+     "type": "qb_practice",
+     "level": "core",
+     "template": "phys11.mip.proj_level@1",
+     "variant": "find_T",
+     "text": "**Pilot practice** (in review): the time of flight of a projectile on level ground, generated from a template."
+    },
+    {
+     "id": "tf-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "tf-chk-q1",
+       "q": "A ball is thrown at 20 m/s at $45^\\circ$. It returns to the launch level after:",
+       "options": [
+        "$20/g$",
+        "$20\\sqrt{2}/g$",
+        "$10\\sqrt{2}/g$",
+        "$40/g$"
+       ],
+       "answer": 1,
+       "why": "$T_f = 2 \\times 20 \\times \\sin 45^\\circ/g = 20\\sqrt{2}/g$."
+      },
+      {
+       "id": "tf-chk-q2",
+       "q": "A stone is thrown horizontally from a 20 m high roof ($g = 10$ m/s$^2$). It reaches the ground after:",
+       "options": [
+        "2 s",
+        "1 s",
+        "4 s",
+        "it depends on the throwing speed"
+       ],
+       "answer": 0,
+       "why": "$t = \\sqrt{2 \\times 20/10} = 2$ s, whatever the horizontal speed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "max-height",
+   "id": "e39f37c3-38f3-42e5-acae-76db575a6438",
+   "name": "Maximum height",
+   "blocks": [
+    {
+     "id": "hm-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Maximum height",
+     "given": "put $t = t_m = v_0\\sin\\theta_0/g$ in $y = (v_0\\sin\\theta_0)t - \\tfrac{1}{2}gt^2$",
+     "steps": [
+      {
+       "latex": "h_m = v_0\\sin\\theta_0\\left(\\frac{v_0\\sin\\theta_0}{g}\\right) - \\frac{g}{2}\\left(\\frac{v_0\\sin\\theta_0}{g}\\right)^2",
+       "why": "substitute"
+      },
+      {
+       "latex": "h_m = \\frac{(v_0\\sin\\theta_0)^2}{g} - \\frac{(v_0\\sin\\theta_0)^2}{2g}",
+       "why": "simplify both terms"
+      }
+     ],
+     "result": "h_m = \\frac{(v_0\\sin\\theta_0)^2}{2g}",
+     "quick": "$h_m = \\dfrac{v_0^2\\sin^2\\theta_0}{2g}$.",
+     "concepts": [
+      "max-height"
+     ]
+    },
+    {
+     "id": "hm-p1",
+     "type": "para",
+     "level": "core",
+     "text": "This is just $v_{0y}^2/2g$, the height a ball thrown **straight up** with speed $v_{0y}$ would reach (Chapter 2). The horizontal motion plays no part. The height is greatest for a vertical throw ($\\theta_0 = 90^\\circ$): $h = v_0^2/2g$.",
+     "concepts": [
+      "max-height"
+     ]
+    },
+    {
+     "id": "hm-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.8** A cricket ball is thrown at 28 m s$^{-1}$ at $30^\\circ$ above the horizontal. Find (a) the maximum height, (b) the time to return to the same level, (c) the horizontal distance to that point.",
+     "steps": [
+      "(a) $h_m = \\dfrac{(28\\sin 30^\\circ)^2}{2 \\times 9.8} = \\dfrac{14 \\times 14}{19.6} = 10.0$ m.",
+      "(b) $T_f = \\dfrac{2 \\times 28 \\times \\sin 30^\\circ}{9.8} = \\dfrac{28}{9.8} \\approx 2.9$ s.",
+      "(c) $R = \\dfrac{28^2\\sin 60^\\circ}{9.8} = \\dfrac{784 \\times 0.866}{9.8} \\approx 69$ m ({{phy11-03-extra-cricket-ball.path|the whole flight}})."
+     ],
+     "concepts": [
+      "max-height",
+      "range"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-cricket-ball",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-cricket-ball",
+     "tool": "projectile",
+     "params": {
+      "v0": 28,
+      "theta": 30,
+      "mode": "path",
+      "values": true
+     },
+     "caption": "{{phy11-03-extra-cricket-ball.path|Greatest height 10 m, back to the same level after 2.9 s, 69 m away}}; {{phy11-03-extra-cricket-ball.velocities|the velocity arrows}} show $v_x$ unchanged. Change the speed and the angle and watch all three change.",
+     "concepts": [
+      "max-height",
+      "range"
+     ]
+    },
+    {
+     "id": "hm-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "hm-chk-q1",
+       "q": "A projectile is launched at 20 m/s at $30^\\circ$ ($g = 10$ m/s$^2$). Its maximum height is:",
+       "options": [
+        "20 m",
+        "10 m",
+        "2.5 m",
+        "5 m"
+       ],
+       "answer": 3,
+       "why": "$h_m = (20 \\times 0.5)^2/20 = 100/20 = 5$ m."
+      },
+      {
+       "id": "hm-chk-q2",
+       "q": "Two bodies are thrown at 45° and 60° and reach the same maximum height. The ratio of their launch speeds is:",
+       "options": [
+        "$1 : 1$",
+        "$\\sqrt{2} : \\sqrt{3}$",
+        "$\\sqrt{3} : \\sqrt{2}$",
+        "$3 : 2$"
+       ],
+       "answer": 2,
+       "why": "Equal $v_0\\sin\\theta_0$: $v_1 \\sin 45^\\circ = v_2 \\sin 60^\\circ$, so $v_1 : v_2 = \\sin 60^\\circ : \\sin 45^\\circ = \\sqrt{3} : \\sqrt{2}$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "range",
+   "id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "name": "Horizontal range",
+   "blocks": [
+    {
+     "id": "rg-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Horizontal range",
+     "given": "the horizontal distance covered during the time of flight $T_f = 2v_0\\sin\\theta_0/g$",
+     "steps": [
+      {
+       "latex": "R = (v_0\\cos\\theta_0)\\,T_f",
+       "why": "horizontal motion is uniform"
+      },
+      {
+       "latex": "R = v_0\\cos\\theta_0 \\cdot \\frac{2v_0\\sin\\theta_0}{g}",
+       "why": "substitute the time of flight"
+      },
+      {
+       "latex": "2\\sin\\theta_0\\cos\\theta_0 = \\sin 2\\theta_0",
+       "why": "double-angle identity"
+      }
+     ],
+     "result": "R = \\frac{v_0^2\\sin 2\\theta_0}{g}",
+     "quick": "$R = \\dfrac{v_0^2\\sin 2\\theta_0}{g}$ (same launch and landing level).",
+     "concepts": [
+      "range"
+     ]
+    },
+    {
+     "id": "rg-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Maximum range",
+     "latex": "R_m = \\frac{v_0^2}{g}\\quad\\text{at }\\theta_0 = 45^\\circ",
+     "note": "$\\sin 2\\theta_0$ is at most 1, when $2\\theta_0 = 90^\\circ$.",
+     "quick": "$R$ is largest at $\\theta_0 = 45^\\circ$: $R_m = v_0^2/g$.",
+     "concepts": [
+      "range"
+     ]
+    },
+    {
+     "id": "rg-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.6** Galileo stated that \\\"for elevations which exceed or fall short of $45^\\circ$ by equal amounts, the ranges are equal\\\". Prove it.",
+     "steps": [
+      "For $\\theta_0 = 45^\\circ + \\alpha$ and $45^\\circ - \\alpha$, $2\\theta_0 = 90^\\circ + 2\\alpha$ and $90^\\circ - 2\\alpha$.",
+      "$\\sin(90^\\circ + 2\\alpha) = \\sin(90^\\circ - 2\\alpha) = \\cos 2\\alpha$.",
+      "So $R = v_0^2\\sin 2\\theta_0/g$ is the same for both angles: {{phy11-03-extra-complementary-angles.others|the $30^\\circ$ and $60^\\circ$ paths}} land together, while {{phy11-03-extra-complementary-angles.path|$45^\\circ$}} goes farthest."
+     ],
+     "concepts": [
+      "complementary"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-complementary-angles",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-complementary-angles",
+     "tool": "projectile",
+     "params": {
+      "v0": 20,
+      "theta": 45,
+      "compare": [
+       30,
+       60
+      ],
+      "mode": "plain"
+     },
+     "caption": "Same speed, three angles: {{phy11-03-extra-complementary-angles.others|$30^\\circ$ and $60^\\circ$}} ($45^\\circ \\mp 15^\\circ$) land at the same point; {{phy11-03-extra-complementary-angles.path|$45^\\circ$ goes farthest}}.",
+     "concepts": [
+      "complementary"
+     ]
+    },
+    {
+     "id": "rg-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "",
+      "Lower angle ($45^\\circ - \\alpha$)",
+      "Higher angle ($45^\\circ + \\alpha$)"
+     ],
+     "rows": [
+      [
+       "Range",
+       "same",
+       "same"
+      ],
+      [
+       "Maximum height",
+       "lower",
+       "higher"
+      ],
+      [
+       "Time of flight",
+       "shorter",
+       "longer"
+      ]
+     ],
+     "title": "Complementary angles ($\\theta$ and $90^\\circ - \\theta$): same range, different flights",
+     "quick": "$\\theta$ and $90^\\circ - \\theta$: same range; the higher angle flies higher and longer.",
+     "concepts": [
+      "complementary"
+     ]
+    },
+    {
+     "id": "rg-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "$R = v_0^2\\sin 2\\theta_0/g$, $T_f$ and $h_m$ are for **landing at the launch level**. For a stone thrown from a cliff or a building, work it out from $x(t)$ and $y(t)$ instead (as in Example 3.7).",
+     "quick": "Range, time of flight and height formulas assume landing at the launch level.",
+     "concepts": [
+      "range"
+     ]
+    },
+    {
+     "id": "rg-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "A projectile's range equals its maximum height. Find the launch angle.",
+     "average": "Set the two formulas equal; $\\theta = 76^\\circ$.",
+     "topper": "$\\dfrac{2v_0^2\\sin\\theta_0\\cos\\theta_0}{g} = \\dfrac{v_0^2\\sin^2\\theta_0}{2g}$ gives $4\\cos\\theta_0 = \\sin\\theta_0$, so $\\tan\\theta_0 = 4$ and $\\theta_0 = \\tan^{-1}4 \\approx 76^\\circ$.",
+     "why": "The topper writes $\\sin 2\\theta_0$ as $2\\sin\\theta_0\\cos\\theta_0$ so that $v_0$ and $g$ cancel cleanly.",
+     "concepts": [
+      "range"
+     ]
+    },
+    {
+     "id": "qb-proj-R",
+     "type": "qb_practice",
+     "level": "core",
+     "template": "phys11.mip.proj_level@1",
+     "variant": "find_R",
+     "text": "**Pilot practice** (in review): the horizontal range of a projectile on level ground, generated from a template."
+    },
+    {
+     "id": "rg-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "rg-chk-q1",
+       "q": "A missile is fired at 20 m/s for maximum range ($g = 10$ m/s$^2$). The range is:",
+       "options": [
+        "20 m",
+        "40 m",
+        "50 m",
+        "60 m"
+       ],
+       "answer": 1,
+       "why": "$R_m = v_0^2/g = 400/10 = 40$ m."
+      },
+      {
+       "id": "rg-chk-q2",
+       "q": "A projectile fired at 15° has a range of 50 m. With the same speed at 45°, its range is:",
+       "options": [
+        "100 m",
+        "71 m",
+        "60 m",
+        "141 m"
+       ],
+       "answer": 0,
+       "why": "$\\sin 30^\\circ = 0.5$ gives 50 m, so $v_0^2/g = 100$ m: the 45° range."
+      },
+      {
+       "id": "rg-chk-q3",
+       "q": "For the same speed, which pair of angles gives equal ranges?",
+       "options": [
+        "20° and 40°",
+        "10° and 50°",
+        "45° and 90°",
+        "30° and 60°"
+       ],
+       "answer": 3,
+       "why": "Complementary angles: $\\sin 60^\\circ = \\sin 120^\\circ$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the range is greatest at a launch angle of $45^\\circ$.",
+      "key_points": [
+       "$R = v_0^2\\sin 2\\theta_0/g$ for a given launch speed",
+       "$\\sin 2\\theta_0$ has its greatest value, 1, when $2\\theta_0 = 90^\\circ$",
+       "So $\\theta_0 = 45^\\circ$ and $R_m = v_0^2/g$",
+       "Physically, $45^\\circ$ is the best balance between horizontal speed ($\\cos$) and time in the air ($\\sin$)"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Projectile = uniform motion horizontally ($a_x = 0$) + free fall vertically ($a_y = -g$), sharing one clock.",
+  "$x = (v_0\\cos\\theta_0)t$, $y = (v_0\\sin\\theta_0)t - \\tfrac{1}{2}gt^2$; the path is a parabola.",
+  "$t_m = v_0\\sin\\theta_0/g$, $T_f = 2t_m$, $h_m = v_0^2\\sin^2\\theta_0/2g$.",
+  "$R = v_0^2\\sin 2\\theta_0/g$, largest ($v_0^2/g$) at $45^\\circ$; $\\theta$ and $90^\\circ - \\theta$ give equal ranges.",
+  "At the top: velocity $v_0\\cos\\theta_0$ (minimum speed), acceleration still $g$ downward.",
+  "Thrown horizontally from height $h$: fall time $\\sqrt{2h/g}$, whatever the horizontal speed.",
+  "These range/height/time formulas assume landing at the launch level and no air resistance."
+ ]
+}

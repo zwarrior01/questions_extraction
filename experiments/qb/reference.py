@@ -1,0 +1,235 @@
+"""Independent reference check for the question-bank pilot pools (stdlib only; shares no code with the JS engine).
+
+    python3 experiments/qb/reference.py                # every pool in frontend/notes/data/qb/instances/
+    python3 experiments/qb/reference.py --json         # the same, as JSON (the build script stores it in the review sheet)
+
+Numerical (PROJ-LEVEL): exact fractions from the given decimal strings, and the textbook closed forms, not the
+engine's component chain: T = 2 u sinθ / g, R = 2 u² sinθ cosθ / g, t_top = u sinθ / g. Checked: the exact answer, its
+rounding (half up) to the stated decimal places, every intermediate value a step asks for, each recognised wrong answer
+re-derived from what its id says the mistake is, and the accepted rounded-time alternative.
+
+Conceptual (VA-DIR): the direction of velocity and acceleration from finite differences of the position (not from the
+derivatives the engine uses), each option's direction re-derived from its id, and the speed behaviour from the speed
+just before and after P (and over the whole motion).
+
+Hand-worked reference cases stored in each template are recomputed here too and compared with the hand values.
+Exit status 1 when anything disagrees.
+"""
+import json
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+QB = ROOT / "frontend" / "notes" / "data" / "qb"
+
+
+def frac(s):
+    return Fraction(str(s).strip())
+
+
+def speed_ms(text):
+    """'72 km/h' -> Fraction(20); '15 m/s' -> Fraction(15)."""
+    number, unit = text.split()
+    factor = {"m/s": Fraction(1), "km/h": Fraction(1000, 3600)}[unit]
+    return frac(number) * factor
+
+
+def accel(text):
+    number, unit = text.split()
+    assert unit in ("m/s^2", "m/s²"), unit
+    return frac(number)
+
+
+def half_up(x, dp):
+    """Round a Fraction half up (away from zero) to dp decimal places, as a string."""
+    q = 10 ** dp
+    n = math.floor(abs(x) * q + Fraction(1, 2))
+    text = str(n // q) + (f".{n % q:0{dp}d}" if dp else "")
+    return ("-" if x < 0 else "") + text
+
+
+def proj_values(u, s, c, g):
+    T = 2 * u * s / g
+    return {"u_si": u, "uy": u * s, "ux": u * c, "T": T, "Tup": u * s / g, "R": 2 * u * u * s * c / g}
+
+
+def check_numerical(template, inst):
+    errs = []
+    ang = next(a for a in template["angles"] if a["id"] == inst["params"]["angle"])
+    s, c = frac(ang["sin"]), frac(ang["cos"])
+    g = accel(template["contexts"][inst["context"]]["g"])
+    u = speed_ms(inst["params"]["u"])
+    ref = proj_values(u, s, c, g)
+    target, dp = inst["answer"]["target"], inst["answer"]["dp"]
+    n, d = inst["answer"]["exact"].split("/")
+    if Fraction(int(n), int(d)) != ref[target]:
+        errs.append(f"exact {target}: engine {inst['answer']['exact']}, reference {ref[target]}")
+    if inst["answer"]["display"] != half_up(ref[target], dp):
+        errs.append(f"display {target}: engine {inst['answer']['display']}, reference {half_up(ref[target], dp)}")
+    # every value a step asks for
+    for step in inst["steps"]:
+        for p in step["parts"]:
+            if p["kind"] == "number" and abs(p["value"] - float(ref[p["target"]])) > 1e-9 * max(1, abs(float(ref[p["target"]]))):
+                errs.append(f"step {p['id']}: engine {p['value']}, reference {float(ref[p['target']])}")
+    # each recognised wrong answer, from what its id says the mistake is
+    raw = frac(inst["params"]["u"].split()[0])   # the number as written (km/h read as m/s)
+    wrong = {
+        "T": {"top_only": ref["Tup"], "swap": 2 * u * c / g, "unresolved": 2 * u / g, "no_convert": 2 * raw * s / g},
+        "R": {"half_time": ref["R"] / 2, "unresolved_R": u * ref["T"], "no_convert": 2 * raw * raw * s * c / g},
+    }[target]
+    for w in inst["wrong_answers"]:
+        if w["id"] not in wrong:
+            errs.append(f"wrong answer {w['id']}: no reference for this mistake")
+            continue
+        if w["display"] != half_up(wrong[w["id"]], dp):
+            errs.append(f"wrong answer {w['id']}: engine {w['display']}, reference {half_up(wrong[w['id']], dp)}")
+        if w["display"] == inst["answer"]["display"]:
+            errs.append(f"wrong answer {w['id']} equals the answer")
+    for a in inst.get("accepted_alternatives", []):
+        if a["id"] == "rounded_T":
+            t2 = frac(half_up(ref["T"], 2))
+            if a["display"] != half_up(ref["ux"] * t2, dp):
+                errs.append(f"accepted {a['id']}: engine {a['display']}, reference {half_up(ref['ux'] * t2, dp)}")
+    return errs
+
+
+# ---------- conceptual: finite differences ----------
+def position(inst, t):
+    p, f = inst["params"], inst["figure"]
+    if inst["variant"] == "projectile":
+        d = -1.0 if p["travel"] == "left" else 1.0
+        s, c = f["sin"], f["cos"]
+        return (d * c * t, s * t - 0.5 * t * t)
+    w = -1.0 if p["sense"] == "clockwise" else 1.0
+    a = math.radians(p["phi"]) + w * t
+    return (math.cos(a), math.sin(a))
+
+
+def fd(inst, t, h=1e-4):
+    p0, pm, pp = position(inst, t), position(inst, t - h), position(inst, t + h)
+    v = ((pp[0] - pm[0]) / (2 * h), (pp[1] - pm[1]) / (2 * h))
+    a = ((pp[0] - 2 * p0[0] + pm[0]) / h ** 2, (pp[1] - 2 * p0[1] + pm[1]) / h ** 2)
+    return v, a
+
+
+def unit(v):
+    n = math.hypot(*v)
+    return None if n < 1e-6 else (v[0] / n, v[1] / n)
+
+
+def angle(a, b):
+    if a is None or b is None:
+        return 0.0 if a is b else 180.0
+    return math.degrees(math.acos(max(-1.0, min(1.0, a[0] * b[0] + a[1] * b[1]))))
+
+
+def option_direction(oid, inst, v, pos):
+    vh = unit(v)
+    return {
+        "travel_tangent": vh,
+        "tangent_back": vh and (-vh[0], -vh[1]),
+        "horizontal_travel": (math.copysign(1.0, v[0]), 0.0),
+        "up": (0.0, 1.0),
+        "down": (0.0, -1.0),
+        "to_centre": unit((-pos[0], -pos[1])),
+        "from_centre": unit(pos),
+        "zero": None,
+    }[oid]
+
+
+def check_concept(template, inst):
+    errs = []
+    p = inst["params"]
+    t = p["f"] * 2 * inst["figure"]["sin"] if inst["variant"] == "projectile" else 0.0
+    v, a = fd(inst, t)
+    pos = position(inst, t)
+    truth = {"v": unit(v), "a": unit(a)}
+    for step in inst["steps"]:
+        part = step["parts"][0]
+        right = [o["id"] for o in part["options"] if o["correct"]]
+        if step["id"] in ("v", "a"):
+            ok = [o["id"] for o in part["options"] if angle(option_direction(o["id"], inst, v, pos), truth[step["id"]]) < 2]
+            if ok != right or len(ok) != 1:
+                errs.append(f"{step['id']}: engine says {right}, finite differences say {ok}")
+        elif step["id"] == "angle":
+            ang = angle(unit(v), unit(a))
+            want = "eq90" if abs(ang - 90) < 0.5 else "lt90" if ang < 90 else "gt90"
+            if right != [want]:
+                errs.append(f"angle: engine {right}, reference {want} ({ang:.2f}°)")
+        elif step["id"] == "speed":
+            h = 1e-3
+            sp = lambda tt: math.hypot(*fd(inst, tt)[0])   # noqa: E731
+            change = sp(t + h) - sp(t - h)
+            if inst["variant"] == "projectile":   # the whole flight, launch to landing
+                span = [sp(x * 2 * inst["figure"]["sin"] / 40) for x in range(41)]
+            else:                                  # a full turn
+                span = [sp(x * 2 * math.pi / 40) for x in range(41)]
+            varies = max(span) - min(span) > 1e-4
+            want = ("constant" if not varies else "momentary" if abs(change) < 1e-6 else "inc" if change > 0 else "dec")
+            if right != [want]:
+                errs.append(f"speed: engine {right}, reference {want}")
+    return errs
+
+
+def check_reference_cases(template):
+    """The template's hand-worked cases, recomputed here and compared with the hand values."""
+    errs = []
+    for case in template.get("reference_cases", []):
+        if template["kind"] == "numerical":
+            ang = next(a for a in template["angles"] if a["id"] == case["params"]["angle"])
+            ref = proj_values(speed_ms(case["params"]["u"]), frac(ang["sin"]), frac(ang["cos"]), accel(template["contexts"][case["context"]]["g"]))
+            for k, hand in case["expect"].items():
+                dp = len(hand.split(".")[1]) if "." in hand else 0
+                if half_up(ref[k], dp) != hand and float(ref[k]) != float(hand):
+                    errs.append(f"hand case {case['variant']}/{case['context']} {case['params']}: {k} by hand {hand}, reference {float(ref[k])}")
+        else:
+            # a pseudo-instance with only what the finite differences need; options are re-derived from the ids
+            v = template["variants"][case["variant"]]
+            fig = {}
+            if case["variant"] == "projectile":
+                fig = {"sin": float(v["angles"][case["params"]["angle"]]["sin"]), "cos": float(v["angles"][case["params"]["angle"]]["cos"])}
+            inst = {"variant": case["variant"], "params": case["params"], "figure": fig}
+            t = case["params"]["f"] * 2 * fig["sin"] if case["variant"] == "projectile" else 0.0
+            vel, acc = fd(inst, t)
+            pos = position(inst, t)
+            for sid, truth in (("v", unit(vel)), ("a", unit(acc))):
+                d = option_direction(case["expect"][sid], inst, vel, pos)
+                if angle(d, truth) >= 2:
+                    errs.append(f"hand case {case['variant']} {case['params']}: {sid} by hand {case['expect'][sid]}, finite differences disagree")
+    return errs
+
+
+def run():
+    results = {"pools": [], "failures": []}
+    for path in sorted((QB / "instances").glob("*.json")):
+        if path.name == "index.json":
+            continue
+        pool = json.loads(path.read_text(encoding="utf-8"))
+        tpath = QB / "templates" / f"{pool['template_id']}.v{pool['template_version']}.json"
+        template = json.loads(tpath.read_text(encoding="utf-8"))
+        hand = check_reference_cases(template)
+        per = {}
+        for inst in pool["instances"]:
+            errs = check_numerical(template, inst) if inst["kind"] == "numerical" else check_concept(template, inst)
+            per[inst["id"]] = errs
+            results["failures"] += [f"{inst['id']}: {e}" for e in errs]
+        results["failures"] += [f"{template['id']}: {e}" for e in hand]
+        results["pools"].append({"template": f"{template['id']}@{template['version']}", "instances": len(pool["instances"]),
+                                 "agree": sum(1 for e in per.values() if not e), "hand_cases": len(template.get("reference_cases", [])),
+                                 "hand_case_failures": hand, "per_instance": per})
+    return results
+
+
+if __name__ == "__main__":
+    out = run()
+    if "--json" in sys.argv:
+        print(json.dumps(out, indent=1))
+    else:
+        for p in out["pools"]:
+            print(f"{p['template']}: {p['agree']}/{p['instances']} instances agree with the reference; "
+                  f"{p['hand_cases'] - len(p['hand_case_failures'])}/{p['hand_cases']} hand-worked cases agree")
+        for f in out["failures"]:
+            print("  FAIL", f)
+    sys.exit(1 if out["failures"] else 0)

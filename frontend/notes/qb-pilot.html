@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Bank Pilot</title>
+    <meta name="description" content="Local preview pilot: template-generated practice for Class 11 Physics, Motion in a Plane (projectile time of flight and range; velocity and acceleration directions). In review; nothing is sent to a server.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="notes.css?v=20">
+    <link rel="stylesheet" href="solve-guided.css?v=4">
+    <link rel="stylesheet" href="qb-solve.css?v=1">
+    <script defer src="math-core.js?v=1"></script>
+    <script defer src="math-quantity.js?v=12"></script>
+    <script defer src="math-formulas.js?v=7"></script>
+    <script defer src="solve-guided.js?v=6"></script>
+    <script defer src="qb-core.js?v=1"></script>
+    <script defer src="qb-solve.js?v=1"></script>
+</head>
+<body>
+<main class="qbp">
+    <p class="qb-tag">Class 11 Physics · Ch 3 Motion in a Plane · local preview</p>
+    <h1>Question-bank pilot</h1>
+    <p class="qbp-banner"><b>In review, local preview only.</b> Every question here was generated from a reusable template and checked automatically; none has been reviewed by a person yet. Nothing is sent to a server: attempts are kept in this browser and can be exported below. No AI model is called.</p>
+    <p class="qbp-links"><a href="data/qb/review/review-sheet.html">Review sheet (every instance)</a><a href="notes-qb.html?chapter=qb-0c443508&amp;topic=3.9&amp;src=files&amp;qb=1">In the notes: §3.9</a><a href="notes-qb.html?chapter=qb-0c443508&amp;topic=3.10&amp;src=files&amp;qb=1">§3.10</a></p>
+    <div id="qbp-fams"><p class="gd-loading">Loading the pilot questions…</p></div>
+    <section class="qbp-act gd qb" id="qbp-act" aria-label="Activity"></section>
+    <section class="qbp-fam" aria-labelledby="qbp-rec-h">
+        <h2 id="qbp-rec-h">Attempts in this browser</h2>
+        <p class="gd-sub">One row per attempt. Guided practice and fresh questions are separate records; each names the exact instance and template version. Runtime model calls and tokens are recorded per attempt (none in this pilot).</p>
+        <div class="qbp-recs" id="qbp-recs"></div>
+        <div class="gd-row wrap"><button type="button" class="gd-btn ghost" id="qbp-export">Export attempts (JSON)</button><button type="button" class="gd-btn ghost" id="qbp-clear">Clear pilot data</button></div>
+    </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    'use strict';
+    const QX = window.QXQB, $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const getJSON = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); };
+    const pools = {}, byId = {};
+    // a template that fails validation, or an instance that fails its checks now, is left out (never shown)
+    try {
+        const index = await getJSON('data/qb/instances/index.json');
+        for (const p of index.pools) {
+            const [pool, tpl] = await Promise.all([getJSON(p.file), getJSON(`data/qb/templates/${pool_id(p)}.json`)]);
+            const errs = QX.validateTemplate(tpl);
+            if (errs.length) { console.warn('[qb] template left out', p.template, errs); continue; }
+            pool.template = tpl;
+            pool.instances = pool.instances.filter(i => { const bad = QX.checkInstance(tpl, i).filter(c => !c.ok); if (bad.length) console.warn('[qb] instance left out', i.id, bad); return !bad.length; });
+            pools[p.template] = pool;
+            pool.instances.forEach(i => { byId[i.id] = { inst: i, pool }; });
+        }
+    } catch (e) {
+        $('qbp-fams').innerHTML = `<p class="gd-fb bad">The pilot questions could not be loaded (${esc(e.message)}). Nothing else is affected.</p>`;
+        return;
+    }
+    function pool_id(p) { return p.template.replace('@', '.v'); }
+
+    const short = i => i.kind === 'numerical'
+        ? `${i.context_label}: ${i.params.u}, sin θ = ${i.data[1].value}`
+        : i.variant === 'projectile' ? `Projectile, P ${i.params.phase === 'top' ? 'at the top' : i.params.phase === 'rise' ? 'on the way up' : 'on the way down'}, thrown ${i.params.travel}` : `Circle, ${i.params.sense}, P at ${i.params.phi}°`;
+    function renderFamilies() {
+        $('qbp-fams').innerHTML = Object.values(pools).map(pool => {
+            const t = pool.template;
+            return `<section class="qbp-fam"><h2>${esc(t.title)}</h2><p class="gd-sub">${esc(t.skill.name)} · template <code>${esc(t.id)}@${t.version}</code> · status <b>${esc(t.status)}</b></p>
+                ${Object.entries(t.variants).map(([v, vd]) => {
+                    const list = pool.instances.filter(i => i.variant === v);
+                    return `<h3 class="gd-h3">${esc(vd.label)} <span class="gd-sub">(${list.length})</span>
+                        <button type="button" class="gd-btn" data-open="${esc(list[0].id)}" data-mode="guided">Start here: guided</button></h3>
+                        <ul class="qbp-list">${list.map(i => `<li><span class="qbp-what">${esc(short(i))}</span><span><button type="button" class="gd-btn ghost" data-open="${esc(i.id)}" data-mode="guided">Guided</button> <button type="button" class="gd-btn ghost" data-open="${esc(i.id)}" data-mode="check">Fresh question</button></span></li>`).join('')}</ul>`;
+                }).join('')}</section>`;
+        }).join('');
+    }
+
+    function open(id, mode, fromRecord, scroll = true) {
+        const hit = byId[id];
+        if (!hit) return;
+        const box = $('qbp-act');
+        // reopening continues the latest unfinished attempt on this exact instance
+        const latest = QXQBRecords.latest(id, mode);
+        const record = latest && latest.status === 'in_progress' ? latest : null;
+        box.innerHTML = '';
+        const app = document.createElement('div');
+        box.appendChild(app);
+        QXQBSolve.mount(app, hit.inst, { mode, record, fromRecord, onRecord: renderRecords,
+            onFresh: (inst, rec) => {
+                const seen = QXQBRecords.all().map(r => r.instance_id);
+                const next = QX.freshFor(inst, hit.pool.instances, seen) || QX.freshFor(inst, hit.pool.instances, [inst.id]);
+                if (next) open(next.id, 'check', rec.record_id);
+            } });
+        const u = new URL(location.href); u.searchParams.set('i', id); u.searchParams.set('mode', mode); history.replaceState(null, '', u);
+        if (scroll) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const t = box.querySelector('.gd-title'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+    }
+
+    function renderRecords() {
+        const recs = QXQBRecords.all().sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
+        $('qbp-recs').innerHTML = recs.length ? `<table><tr><th>Kind</th><th>Instance</th><th>Template</th><th>Status</th><th>Outcome</th><th>First attempt (no help)</th><th>Hints</th><th>Worked</th><th>Unrecognised</th><th>Model calls</th></tr>${recs.map(r => {
+            const ps = Object.values(r.parts);
+            return `<tr><td>${esc(r.kind)}</td><td><code>${esc(r.instance_id.split(':').slice(1).join(':'))}</code></td><td>${esc(r.template_id)}@${r.template_version}</td><td>${esc(r.status)}</td><td>${esc(r.outcome || '')}</td>
+                <td>${r.kind === 'check' ? (r.first_attempt_correct === null ? (r.help_requested ? 'none (help first)' : '–') : r.first_attempt_correct ? 'correct' : 'not correct') : 'n/a'}</td>
+                <td>${ps.reduce((n, p) => n + (p.hints || 0), 0)}</td><td>${ps.filter(p => p.worked).length}</td><td>${ps.reduce((n, p) => n + (p.unrecognised || []).length, 0)}</td><td>${r.llm_calls}</td></tr>`;
+        }).join('')}</table>` : '<p class="gd-sub">No attempts yet.</p>';
+    }
+
+    document.addEventListener('click', e => {
+        const b = e.target.closest('[data-open]');
+        if (b) open(b.dataset.open, b.dataset.mode);
+    });
+    $('qbp-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(QXQBRecords.export(), null, 1)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'qb-pilot-attempts.json'; a.click(); URL.revokeObjectURL(a.href);
+    });
+    $('qbp-clear').addEventListener('click', () => { if (confirm('Clear every pilot attempt kept in this browser?')) { QXQBRecords.clear(); $('qbp-act').innerHTML = ''; renderRecords(); } });
+
+    renderFamilies(); renderRecords();
+    const qp = new URLSearchParams(location.search);
+    if (qp.get('i') && byId[qp.get('i')]) open(qp.get('i'), qp.get('mode') === 'check' ? 'check' : 'guided', null, false);
+});
+</script>
+</body>
+</html>

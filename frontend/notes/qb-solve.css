@@ -1,0 +1,63 @@
+/* Question-bank pilot (qb-solve.js): additions on top of solve-guided.css, with the notes' tokens from notes.css. */
+.qb .qb-head { margin-bottom: 10px; }
+.qb-mode { display: inline-block; margin: 0 0 4px; padding: 2px 10px; border-radius: 999px; font: 600 12.5px var(--f-clean); background: var(--rule); color: var(--ink); }
+.qb-mode.check { background: var(--green-soft); }
+.qb-tag { margin: 0; font-size: 12.5px; color: var(--pencil); word-break: break-word; }
+.qb-tag code { font-size: 11.5px; }
+.qb-qrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.qb-qrow .gd-qtext { flex: 1 1 300px; }
+.qb-figbox { flex: 0 1 300px; max-width: 100%; }
+.qb-fig { display: block; width: 100%; height: auto; color: var(--ink); }
+.qb-path, .qb-track { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 5 4; opacity: .7; }
+.qb-ground { stroke: var(--pencil); stroke-width: 2; }
+.qb-fig .qb-arrow, .qb-fig .qb-uhead { fill: var(--fig-v); }
+.qb-p { fill: var(--fig-a); stroke: var(--paper); stroke-width: 2; }
+.qb-plabel { font: 700 15px var(--f-clean); fill: currentColor; }
+.qb-small { font: 12px var(--f-clean); fill: var(--ink-soft); }
+.qb-centre { fill: var(--ink-soft); }
+.qb-u { stroke: var(--fig-v); stroke-width: 2.5; }
+.qb-ulabel { font: italic 700 15px serif; fill: var(--fig-v); }
+.qb-arc { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; }
+
+.qb-part { margin: 12px 0 4px; }
+.qb-prompt { margin: 0 0 6px; font-weight: 600; }
+.qb-opts { display: grid; gap: 6px; }
+.qb-opt { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 44px; padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--bar-border); background: var(--paper); color: var(--ink); font: 500 15px/1.35 var(--f-clean); cursor: pointer; }
+.qb-opt:hover:not(:disabled) { background: var(--rule); }
+.qb-opt[aria-pressed="true"] { border-color: var(--ink); }
+.qb-opt.right { border-color: var(--green); background: var(--green-soft); }
+.qb-opt.wrong { border-color: var(--red); background: var(--red-soft); }
+.qb-opt:disabled { cursor: default; opacity: .85; }
+.qb-dir { flex: 0 0 34px; width: 34px; height: 34px; }
+.qb-dir line { stroke: var(--fig-v); stroke-width: 2.5; }
+.qb-dir path, .qb-dir circle { fill: var(--fig-v); }
+.qb-note { font-size: 14px; }
+.gd-sub { color: var(--ink-soft); font-size: 13.5px; }
+
+/* the pilot page */
+.qbp { max-width: 980px; margin: 0 auto; padding: 16px 16px 64px; font: 400 15.5px/1.55 var(--f-clean); color: var(--ink); }
+.qbp h1 { font: 700 24px/1.25 var(--f-clean); margin: 6px 0; }
+.qbp-banner { padding: 10px 14px; border-radius: 10px; background: var(--rule); font-size: 14px; }
+.qbp-fam { margin: 18px 0; padding: 14px; border: 1px solid var(--bar-border); border-radius: 12px; background: var(--paper); }
+.qbp-fam h2 { margin: 0 0 4px; font: 700 18px var(--f-clean); }
+.qbp-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.qbp-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: var(--desk); font-size: 14px; }
+.qbp-list .qbp-what { flex: 1 1 280px; }
+.qbp-list .gd-btn { min-height: 36px; padding: 4px 12px; font-size: 13.5px; }
+.qbp-act { margin: 18px 0; }
+.qbp-act:empty { display: none; }
+.qbp table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.qbp td, .qbp th { border-bottom: 1px solid var(--rule); padding: 4px 6px; text-align: left; vertical-align: top; }
+.qbp-recs { overflow-x: auto; }
+.qbp-links a { margin-right: 14px; }
+
+/* in the notes (qb-notes.js) */
+.qbn-card { border: 1.5px dashed var(--bar-border); border-radius: 12px; padding: 12px 14px; background: var(--paper); }
+.qbn-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+.qbn-origin { font-size: 12.5px; color: var(--pencil); }
+.qbn-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.qbn-dialog { width: min(820px, 100vw); max-width: 100vw; max-height: 100dvh; padding: 0; border: 0; border-radius: 14px; background: var(--desk); color: var(--ink); }
+.qbn-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.qbn-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: var(--paper); border-bottom: 1px solid var(--bar-border); }
+@media (max-width: 600px) { .qbn-dialog { width: 100vw; height: 100dvh; border-radius: 0; } .qb .gd { padding: 12px; } }
+.qb .gd-title:focus, .qb .gd-task-title:focus { outline: none; }   /* focus moves here for screen readers; not a control */

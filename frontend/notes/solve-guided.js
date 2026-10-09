@@ -3,7 +3,7 @@
    A teaching plan (data/solve/guided/<question id>.json) holds the stored question row and what a teacher would say:
    the data to match, the steps, hints, worked lines, optional help and the slips worth naming. Code computes every number:
      chain     each quantity from a formula of math-formulas.js, run through QXMath.run('formula'), or a local step
-               (product, sum) on the question's own numbers with the engine's exact arithmetic
+               (product, sum, convert) on the question's own numbers with the engine's exact arithmetic
      mistakes  a changed chain ("N.L": "0 N" = no lift from the pull; "sign"; one of a formula's own slips), so a
                wrong value is compared with what that slip would give, never with a number typed into the plan.
                A match only says the value equals that slip's result; the page words it that way.
@@ -41,6 +41,8 @@
                 out[s.id] = { v: Object.values(inp).reduce((acc, q) => Q.R.mul(acc, q.v), Q.num('1')), unit: Q.unitKey(s.unit) };
             } else if (s.local === 'sum') {   // N = mg − F sin θ: signed terms of one unit
                 out[s.id] = { v: Object.entries(inp).reduce((acc, [k, q]) => Q.R.add(acc, Q.R.mul(Q.num(String(sign[`${s.id}.${k}`] || s.signs[k])), q.v)), Q.num('0')), unit: Q.unitKey(s.unit) };
+            } else if (s.local === 'convert') {   // 72 km/h → 20 m/s: the one input in the step's unit, exactly
+                out[s.id] = Q.inUnit(inp.q, Q.unitKey(s.unit));
             } else if (slip && slip.step === s.id) {
                 const F = Q.FORMULAS[s.formula], hit = Q.formulaSlips(F, s.find).find(x => x[0].includes(slip.match));
                 if (!hit) throw new Error(`${s.id}: ${s.formula} has no slip matching "${slip.match}"`);

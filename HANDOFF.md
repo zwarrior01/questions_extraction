@@ -6,6 +6,94 @@ Checkout: `/home/san/projects/questions_extraction` on the VPS, branch `main`, p
 load.sadhanapath.online) is on **`ee965bf`** and was not changed. No database content was written.
 **Do not deploy unless the owner asks.**
 
+## Question-bank pilot, Phase A (2026-10-09, local preview only, not committed yet)
+
+Template-generated practice for **Class 11 Physics, Ch 3 Motion in a Plane**: two templates, 30 checked instances,
+a student activity with guided and fresh-question modes, and a notes preview behind a switch. **Local preview only:**
+no migration applied, no database record or production note changed, no deploy, no model called. The existing
+`questions` table is untouched. Everything is `in_review` until the owner reviews it.
+
+**Try it** (preview server below, then from your computer `ssh -N -L 8014:127.0.0.1:8014 san@161.97.134.224`):
+
+- Pilot page, both families, attempts table and export: http://localhost:8014/notes/qb-pilot.html
+- Review sheet, every instance with answer, steps, distractors, assumptions and checks:
+  http://localhost:8014/notes/data/qb/review/review-sheet.html
+- In the notes (pilot on): http://localhost:8014/notes/notes-qb.html?chapter=qb-0c443508&topic=3.9&src=files&qb=1
+  and `&topic=3.10`. Without `&qb=1` the same page is the real notes (pilot blocks hidden).
+
+| File | Role |
+|---|---|
+| `frontend/notes/data/qb/templates/phys11.mip.proj_level.v1.json` | **PROJ-LEVEL** (numerical): projectile launched and landing at the same level. Variants `find_T` (time of flight: convert if km/h → u_y → T) and `find_R` (range: convert → u_x, u_y → T → R), each its own path; a time-of-flight question never computes the range. Contexts: football (g = 10, m/s or km/h) and lawn sprinkler (g = 9.8), each with its own speed range and plausibility limits. Angles are given only as exact sin/cos pairs (3-4-5, 7-24-25), no degree value, so no rounded ratio is mixed with an exact angle; g and "two decimal places" are stated. Up is positive: v_y and a_y are signed, the answers are magnitudes. |
+| `frontend/notes/data/qb/templates/phys11.mip.va_dir.v1.json` | **VA-DIR** (conceptual): direction of v and a at a point P, the angle between them, and what the speed does. Variants `projectile` (P on the way up, at the top, on the way down; never a vertical launch, so v at the top is horizontal, not zero) and `ucm`. Options are generated from authored directions; a rule decides which is right; each wrong option has misconception feedback. The speed options separate "not changing at this instant" (top of a projectile) from "constant throughout" (circle). |
+| `frontend/notes/qb-core.js` | Template validation (fixed keys; calculation only through named formulas or the guided engine's product/sum/convert; changes only "set"; **no expressions**), seeded generation, instance checks (dimensions, signs, context limits, rounding margin, distinct/plausible distractors, one correct option, no unfilled text, only givens in the question, the unknown never in the question or early hints, assumptions stated, own solving path, figure agrees with the stated motion), the answer judge, fresh-question choice, SVG figures. Numbers come from `QXGuided.compute`/`runChain`. |
+| `frontend/notes/solve-guided.js` | One additive change: a `convert` local step in `runChain` (72 km/h → 20 m/s, exact). Existing plans do not use it; the guided checks still pass (98/98, 96/96). |
+| `frontend/notes/qb-solve.js`, `qb-solve.css` | The activity. **Guided:** the variant's steps; relation/direction choices, then values; hints and a worked step only on request, each counted. **Fresh question:** only the final answer(s), nothing else on screen; the first complete answer before any help is recorded as the independent attempt; help only on request, after which the attempt counts as assisted. A matched wrong value is "a possible mistake … may not be what you did", stated plainly only when the student's own earlier choice of relation confirms it. Records (localStorage `qxqb.v1.*`): one per attempt with exact instance id, template id and version, variant, context, seed; guided and check apart; `from_record` links a check to the guided attempt before it; `llm_calls`/`llm_tokens` per attempt (0). Reopening continues the same attempt on the same instance. |
+| `frontend/notes/qb-pilot.html` | Entry page: both families, every instance (guided or fresh), attempts table, JSON export, clear. Re-validates each template and re-checks each instance on load and leaves out anything that fails. |
+| `frontend/notes/notes-qb.html`, `qb-notes.js`, `data/chapters/qb-0c443508/` | Notes preview: `index.html` plus the pilot scripts; fixture = real §3.9 and §3.10 plus four `qb_practice` blocks (time of flight, range, projectile point, circle point). Pilot shows only with `?qb=1`; off, or if anything fails to load or validate, the blocks are hidden and the page reads as the real notes. Real notes unchanged. |
+| `frontend/notes/data/qb/instances/*.json`, `review/review-sheet.html` | The pools (20 numerical: 10 + 10; 10 conceptual: 5 + 5) with each instance's checks, the seeds the checks rejected (by reason), the hand-worked cases, and the review sheet. Built by `experiments/qb/build_pool.js`; `--check` confirms a rebuild is byte-identical. |
+| `experiments/qb/reference.py` | **Independent reference** (plain Python, no shared code): exact fractions and closed forms (T = 2u sinθ/g, R = 2u² sinθ cosθ/g) for answers, every step value, each named wrong answer and the accepted rounded-time alternative; finite differences of position for the directions and the speed behaviour. Also recomputes the templates' hand-worked cases (5 + 4). |
+| `experiments/qb/metrics.py`, `review_log.json`, `authoring_log.json` | Measures from exported attempts, kept in their own units: authoring (model tokens, human minutes), runtime (model calls and tokens per attempt), review (minutes, decisions), content checks, guided outcomes and hint dependence, fresh-question first-attempt success (apart from assisted completion) and after each kind of guided attempt, recognised vs unrecognised wrong entries. Authoring tokens for these two templates are recorded as **not measured** (written in an interactive session). |
+| `experiments/qb/proposed_migration.sql` | **Not applied.** `qb_templates`, `qb_instances`, `qb_attempts`, `qb_review_log`, `qb_authoring_log`: constraints (original provenance only, reviewed before approved, approved content immutable by trigger, approved instance needs approved template and reference agreement, guided/check outcome rules), indexes, RLS (anon nothing; signed-in students read approved content and their own attempts; writes only by the service role). Lists what depends on the main server (D1–D4). |
+| `experiments/qb/notes_attempts_rls_DRAFT.sql` | **Not applied.** Draft fix for the anonymous access below, with the auth model as far as this repo shows it, read-only queries to run first, main-server conditions, verification and rollback. |
+
+Checks (2026-10-09): Node 50/50 (13 new, `qb_core.test.js`: validation incl. broken templates, byte-identical
+regeneration, own solving paths, stated g/precision/exact ratios, distractor equal to the answer caught (sin↔cos in
+the range), wrong sign / early-revealed answer / implausible context caught, wrong option and backwards figure
+caught, judge, fresh checks, figures); pytest notes_gen 109 (6 new, the reference incl. tampered copies);
+`reference.py` 30/30 instances and 9/9 hand cases; `qb_browser_check.py` 38/38 (1280/820/390 px; slips, confirmed
+slip, hints, fresh check without help, help-first, retry, conceptual top-of-path, reopening, notes off = real notes
+except the fixture's missing "← 3.8" link, notes on, broken template → hidden, no writes or API/database requests);
+existing: guided 98/98 and 96/96, notes 51/51, formula/solve/atoms (1948)/ch1 (444)/orbital (51), figure banks 322
+with 0 errors, backend offline 196.
+
+```bash
+node experiments/qb/build_pool.js            # rebuild pools + review sheet (runs reference.py)
+node experiments/qb/build_pool.js --check    # reproducibility
+python3 experiments/qb/reference.py
+LD_LIBRARY_PATH=$HOME/.local/opt/chrome-deps/root/usr/lib/x86_64-linux-gnu \
+  .venv/bin/python experiments/notes_gen/tests/qb_browser_check.py http://127.0.0.1:8014 [--shots <dir>] [--export <records.json>]
+python3 experiments/qb/metrics.py <exported records.json>
+```
+
+Pilot limitations: one chapter, two templates, 30 instances; nobody has reviewed them yet (`review_log.json` is
+empty). No height or inverse (find u) variants yet. The judge recognises listed mistakes only; anything else is
+"not recognised" and logged (no model fallback). Answers are in the instance files the browser loads (fine for
+practice, not for tests). Attempts live in one browser until Phase B. Conceptual guided outcome "independent" allows
+wrong choices before the right one (no hints); the per-part `first_try` field keeps that apart. Checked in headless
+Chromium only.
+
+### Exemplar: what exists and what the coverage claims rest on (for the owner)
+
+- `chapters.exemplar_questions` / `exemplar_answers` hold **PDF links** (Google Drive), not questions. Extraction
+  (`backend/services/exemplar_service.py` v1 Gemini, `exemplar_v2.py` Muse, `exemplar_conversion.py`) stages items in
+  `staged_questions` and promotes them into `questions` with `batch = 'exemplar'`.
+- Seen read-only with the anon key: 6 chapters have a link; in physics only **Motion in a Plane**; **Laws of Motion has
+  none**. 112 promoted rows: 63 The Living World, 49 Motion in a Plane. Provenance: `sources` = `{type:
+  "open_source_qa", title: "NCERT Exemplar …", url}`, `verification_data.source_kind`, `source_question_number` on 87
+  rows; no licence or permission field.
+- The pilot's coverage claims rest on the **syllabus section titles and this repo's taxonomy and notes**, plus Exemplar
+  **metadata counts** (question type × subtopic). No Exemplar text was read or used. Metadata counts do not show
+  difficulty alignment; that would need a person reading the Exemplar under an established permission basis.
+
+### Provenance-review issue (owner's decision; nothing was changed)
+
+**75 rows in `questions` have `verification_data.source_kind = 'ncert_exemplar_converted'`** (LLM-rewritten versions
+of Exemplar items, `is_ai_generated = true`), and 11 more `ncert_exemplar` rows are marked `is_ai_generated = true`.
+Both extraction pipelines sent full Exemplar pages to external models (Gemini, Muse). The permission basis for that
+bulk processing, and for serving the converted items, has not been established. The `sources` label
+`open_source_qa` does not record a licence. Review these rows' provenance before relying on them; this work did not
+modify, delete or relabel them, and the pilot does not use them.
+
+### Anonymous read access to `notes_attempts` (owner's decision)
+
+With the public anon key only, a count request (`HEAD /rest/v1/notes_attempts?select=id`, `Prefer: count=exact`)
+returned `200` and `Content-Range 0-77/78`: an anonymous SELECT matches all 78 student rows. No row content was
+fetched. Writes were not tested. The anon API schema also lists `rpc/exec_read_only_sql` (not called; review it). Nothing
+in this repo reads `notes_attempts` directly (the page goes through the main server), so the fix in
+`experiments/qb/notes_attempts_rls_DRAFT.sql` should not affect the notes page, but it depends on how the main server
+connects. Other student tables were not checked; the page's `fetchLive` reads `submissions`, `students` etc. with the
+anon key when no `accessToken` is posted (`notes.js` ~1799), which suggests the same exposure class.
+
 ## The explainer commits (oldest first, on top of `ee965bf`)
 
 | Commit | What it does |
