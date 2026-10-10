@@ -10,7 +10,7 @@ const C = globalThis.QXLLMCaseFlow;
 const D = globalThis.QXCaseGuidedData;
 const redesigned = new Map();
 if (!process.argv.includes('--legacy')) {
-  const bank = JSON.parse(fs.readFileSync(path.join(root, 'frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v2.json'), 'utf8'));
+  const bank = JSON.parse(fs.readFileSync(path.join(root, 'frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v3.json'), 'utf8'));
   const issues = D.validate(bank);
   if (issues.length) throw Error(issues.join('; '));
   bank.families.forEach(f => redesigned.set(f.id, f));
@@ -38,7 +38,7 @@ for (const file of ['bank.json', 'core-bank.json']) {
         const snapshot = {family: one, case: selected, variant: variant.id, seed};
         const subsetErrors = (guided ? D : C).validate({...bank, schema: guided ? 'qx-guided-cases/v2' : bank.schema, families: [one]});
         if (subsetErrors.length) throw Error(subsetErrors.join('; '));
-        questions.push({instance, snapshot, source_file: guided ? 'redesign/phase1-bank.v2.json' : file});
+        questions.push({instance, snapshot, source_file: guided ? (family.provenance.worked_formula_revision ? 'redesign/phase1-bank.v3.json' : 'redesign/phase1-bank.v2.json') : file});
       }
     });
   }

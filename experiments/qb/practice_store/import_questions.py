@@ -49,11 +49,12 @@ def independent_checks():
     spec = importlib.util.spec_from_file_location('guided_practice_reference', guided_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    bank = json.loads((ROOT / 'frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v2.json').read_text())
-    report = module.check(bank)
-    if report['errors']:
-        raise ValueError('Guided independent check failed: ' + '; '.join(report['errors'][:5]))
-    result['redesign/phase1-bank.v2.json'] = {'source_bank_hash': digest(bank), 'independent_check': report}
+    for filename in ['phase1-bank.v2.json', 'phase1-bank.v3.json']:
+        bank = json.loads((ROOT / 'frontend/notes/data/qb/case-pilot/redesign' / filename).read_text())
+        report = module.check(bank)
+        if report['errors']:
+            raise ValueError('Guided independent check failed: ' + '; '.join(report['errors'][:5]))
+        result['redesign/' + filename] = {'source_bank_hash': digest(bank), 'independent_check': report}
     return result
 
 

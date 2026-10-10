@@ -65,6 +65,10 @@ def check(bank):
         if k!=form['answer'] and abs(val-values[target])<=tol:fail(tag,'wrong method coincides')
        except Exception as e:fail(tag,'formula trace '+str(e))
      for w in s['worked']:
+      if f['provenance'].get('worked_formula_revision'):
+       relation=w.get('formula','')
+       if not relation or '{{' in relation or not w['tex'].startswith(relation+'='):
+        fail(tag,'worked step must show the symbolic formula before substitution')
       try:
        val=validate_trace(w['tex'],values,f['quantities'],degrees=w.get('degrees',False),target=w['target']);traces+=1
        if abs(val-values[w['target']])>.0052:fail(tag,'worked answer differs')
@@ -100,7 +104,7 @@ def check(bank):
   if f['id']=='core_obstacle':errors.extend(core.check({'families':[f]})['errors'])
  return {'families':len(bank['families']),'questions':questions,'arithmetic_traces_checked':traces,'decision_steps_checked':decisions,'errors':errors,'paid_model_calls':0,'subject_approval':'pending'}
 if __name__=='__main__':
- b=json.loads((ROOT/'frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v2.json').read_text());r=check(b)
+ b=json.loads((ROOT/'frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v3.json').read_text());r=check(b)
  out=Path(sys.argv[1]) if len(sys.argv)>1 else HERE/'validation.json';out.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:v for k,v in r.items() if k!='errors'}|{'errors':len(r['errors'])}))
  if r['errors']:print('\n'.join(r['errors'][:8]),file=sys.stderr)
  raise SystemExit(bool(r['errors']))

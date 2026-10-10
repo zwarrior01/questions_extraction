@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 require('../../../frontend/notes/figures.js');require('../../../frontend/notes/llm-case-flow.js');require('../../../frontend/notes/case-guided-data.js');require('../../../frontend/notes/case-guided-store.js');global.window=globalThis;require('../../../frontend/notes/solve-view.js');
-const D=QXCaseGuidedData,bank=require('../../../frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v2.json');
+const D=QXCaseGuidedData,bank=require('../../../frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v3.json');
 const plans=()=>bank.families.flatMap(f=>(f.items||f.cases).flatMap((c,k)=>(f.kind==='decision'?[{id:'decision'}]:f.variants).map(v=>({f,c,v,p:D.compile(f,c,v.id,k+1)}))));
 test('five new versions: all 22 plans are deterministic, bounded and supplied, without a physics engine',()=>{
  assert.deepEqual(D.validate(bank),[]);const before=JSON.stringify(bank);assert.equal(plans().length,22);
@@ -12,6 +12,19 @@ test('five new versions: all 22 plans are deterministic, bounded and supplied, w
 });
 test('obstacle only asks for clearance, with stored t and y as intermediate steps and six slots',()=>{
  const {p}=plans().find(x=>x.f.id==='core_obstacle');assert.deepEqual(p.asked.map(q=>q.id),['margin']);assert.equal(p.givens.length,5);assert.deepEqual(p.steps.map(s=>s.title),['Time to the wall','Height there','Clearance']);assert.equal(p.asked[0].label,String.raw`\Delta h`);
+});
+test('every numerical worked line starts with its symbolic relation, then substitution and result',()=>{
+ assert.equal(D.unit('1'),'');
+ for(const {f,v,p} of plans().filter(x=>x.p.kind==='numerical')){
+  assert.equal(f.version,4);
+  assert(p.givens.filter(g=>g.unit==='1').every(g=>!g.display.includes('mathrm{1}')));
+  v.presentation.steps.forEach((s,k)=>s.worked.forEach((w,j)=>{
+   assert(w.formula && !w.formula.includes('{{'));
+   assert(w.tex.startsWith(w.formula+'='));
+   assert(p.steps[k].worked[j].startsWith('$'+w.formula+'='));
+   assert(w.tex.split('=').length>=4);
+  }));
+ }
 });
 test('coloured formula choices distinguish known, current target and other unknown',()=>{
  const {p}=plans().find(x=>x.f.id==='projectile'&&x.v.id==='flight_time'),text=p.steps[0].formula.choices.join('');assert(text.includes('cg-known'));assert(text.includes('cg-target'));

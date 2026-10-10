@@ -3,7 +3,7 @@
  'use strict';
  const C=root.QXLLMCaseFlow;
  const num=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(8)));
- const unit=u=>({'m/s^2':String.raw`\mathrm{m/s^2}`,'m/s':String.raw`\mathrm{m/s}`,'deg':String.raw`{}^\circ`,'1':''}[u]||String.raw`\mathrm{${u}}`);
+ const unit=u=>({'m/s^2':String.raw`\mathrm{m/s^2}`,'m/s':String.raw`\mathrm{m/s}`,'deg':String.raw`{}^\circ`,'1':''}[u]??String.raw`\mathrm{${u}}`);
  function validate(bank){
   const errors=[];
   if(bank?.schema!=='qx-guided-cases/v2'||bank.status!=='in_review')errors.push('Invalid guided schema/status');
@@ -50,7 +50,9 @@
   }
   const v=f.variants.find(v=>v.id===variantId);if(!v)throw Error('Unknown variant');
   const p=v.presentation,q=id=>f.quantities.find(q=>q.id===id),known=new Set(v.givens);
-  const givens=p.givens.map(g=>({id:g.quantity,label:q(g.quantity).label,name:q(g.quantity).name,unit:q(g.quantity).unit,value:values[g.quantity],card:num(values[g.quantity]),phrase:C.fill(g.phrase,values),display:'$'+num(values[g.quantity])+'\\,'+unit(q(g.quantity).unit)+'$'}));
+  // Older saved snapshots retain their original dimensionless display; corrected versions omit the unit marker.
+  const givenUnit=u=>u==='1'&&!f.provenance?.worked_formula_revision?String.raw`\mathrm{1}`:unit(u);
+  const givens=p.givens.map(g=>({id:g.quantity,label:q(g.quantity).label,name:q(g.quantity).name,unit:q(g.quantity).unit,value:values[g.quantity],card:num(values[g.quantity]),phrase:C.fill(g.phrase,values),display:'$'+num(values[g.quantity])+'\\,'+givenUnit(q(g.quantity).unit)+'$'}));
   const steps=p.steps.map((s,k)=>{
    const old=v.steps.find(x=>x.target===s.target),entry=c.presentation.steps[v.id+'/'+s.id];
    const formula=s.formula?ordered(s.formula.choices.map(tex=>'$'+paint(tex,f,known,s.target)+'$'),s.formula.answer,s.formula.reasons,seed+30+k):null;

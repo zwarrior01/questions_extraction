@@ -16,7 +16,7 @@ commands={
  'check_guided':[sys.executable,'experiments/qb/practice_store/redesign/check.py'],
  'math_existing':['node','experiments/qb/case_authoring/audit_math.js','bank.reviewed.json',str(LOGS/'math-existing.json')],
  'math_core':['node','experiments/qb/case_authoring/audit_math.js','core/bank.json',str(LOGS/'math-core.json')],
- 'math_guided':['node','experiments/qb/case_authoring/audit_math.js','../../../frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v2.json','../practice_store/redesign/math-audit.json'],
+ 'math_guided':['node','experiments/qb/case_authoring/audit_math.js','../../../frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v3.json','../practice_store/redesign/math-audit.json'],
 }
 results={}
 for name,cmd in commands.items():

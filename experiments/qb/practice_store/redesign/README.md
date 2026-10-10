@@ -1,5 +1,7 @@
 # Phase 1: Guided Solve owner review
 
+**Latest owner correction:** numerical worked steps now show the formula → substituted values → result. See [the formula follow-up](formula-followup/README.md). The current preview loads `phase1-bank.v3.json`; the original Phase 1 bank below remains frozen for earlier attempts.
+
 **Stop here for owner review.** Five new family versions, 22 questions (15 numerical, 7 decision), all `in_review`. No paid model API calls. The other 102 questions are unchanged and await Phase 2. No database migration, insert, approval, deploy or merge was performed.
 
 ## Try the page

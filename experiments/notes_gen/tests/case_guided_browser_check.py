@@ -56,6 +56,24 @@ class GuidedChecks(unittest.TestCase):
   self.assertEqual(self.page.locator('.gd-task-title').inner_text(),'Height there');self.assertIn('0.75',self.page.locator('.gd-strip').inner_text())
   saved=self.page.evaluate('JSON.parse(localStorage.getItem("qx.case-guided.v2"))[0]');self.page.reload();self.page.wait_for_function('window.QXGuidedPreview');self.page.locator('details summary').click();self.page.locator('[data-reopen="0"]').click()
   self.assertEqual(self.page.evaluate('QXCaseGuided.current.state'),saved['state']);self.assertEqual(self.page.locator('.gd-task-title').inner_text(),'Height there')
+ def test_worked_vertical_component_shows_formula_substitution_result(self):
+  p=self.open('projectile','c1','flight_time');self.givens(p)
+  self.page.locator('[data-act="hint"]').click();self.page.locator('[data-act="show"]').click()
+  tex=self.page.locator('.gd-worked annotation[encoding="application/x-tex"]').first.text_content()
+  self.assertEqual(tex,r'u_y=u \sin\theta=20\times 0.6=12')
+  self.assertEqual(self.page.locator('.gd-worked .katex-error').count(),0)
+  self.page.set_viewport_size({'width':390,'height':844});self.page.locator('#theme').click()
+  self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
+  folder=ROOT/'experiments/qb/practice_store/redesign/formula-followup';folder.mkdir(parents=True,exist_ok=True)
+  self.page.locator('#app').screenshot(path=str(folder/'worked-formula-phone.png'))
+ def test_prior_version_saved_plan_reopens_without_rewriting(self):
+  old=self.page.evaluate('async()=>{const b=await (await fetch("data/qb/case-pilot/redesign/phase1-bank.v2.json")).json();const f=b.families.find(x=>x.id==="projectile");return QXCaseGuidedData.compile(f,f.cases[0],"flight_time",1)}')
+  self.page.evaluate('(p)=>QXCaseGuided.mount(document.getElementById("app"),p)',old)
+  self.givens(old)
+  state=self.page.evaluate('QXCaseGuided.current.state');record={'plan':old,'state':state,'summary':{'mode':'guided','outcome':'in_progress'}}
+  self.page.evaluate('(r)=>localStorage.setItem("qx.case-guided.v2",JSON.stringify([r]))',record)
+  self.page.reload();self.page.wait_for_function('window.QXGuidedPreview');self.page.locator('details summary').click();self.page.locator('[data-reopen="0"]').click()
+  self.assertEqual(self.page.evaluate('QXCaseGuided.current.plan'),old);self.assertEqual(self.page.evaluate('QXCaseGuided.current.state'),state)
  def test_wrong_decision_reason_and_independent_no_help_or_tolerance(self):
   p=self.open('core_motion_reasoning','projectile1');wrong=next(j for j in range(len(p['steps'][0]['choices'])) if j not in p['steps'][0]['correct_indices']);self.page.locator(f'[data-choice="{wrong}"]').click();self.assertEqual(self.page.locator('.gd-fb').inner_text(),p['steps'][0]['reasons'][wrong])
   p=self.open('core_feasibility','range1',mode='independent');self.assertEqual(self.page.locator('.gd-progress,[data-act="hint"],[data-act="show"]').count(),0)
@@ -74,7 +92,7 @@ class GuidedChecks(unittest.TestCase):
   self.page.reload();self.page.wait_for_function('document.getElementById("app").textContent.includes("not installed")');self.assertTrue(self.page.evaluate('typeof QXGuidedPreview==="undefined"'))
   self.assertEqual(len(self.writes),2);self.assertTrue(all('/api/interactive-practice/' in u for u in self.writes));self.writes=[]
  def test_phone_dark_theme_and_before_after_screenshots(self):
-  folder=ROOT/'experiments/qb/practice_store/redesign/screenshots';folder.mkdir(parents=True,exist_ok=True)
+  folder=Path(os.environ.get('QB_GUIDED_SCREENSHOT_DIR',ROOT/'experiments/qb/practice_store/redesign/screenshots'));folder.mkdir(parents=True,exist_ok=True)
   families=[('components','c1','x'),('projectile','c1','range'),('core_obstacle','c1','clearance'),('core_motion_reasoning','projectile1',None),('core_feasibility','range1',None)]
   for width,label in [(1280,'desktop'),(390,'phone')]:
    self.page.set_viewport_size({'width':width,'height':900 if width>400 else 844})

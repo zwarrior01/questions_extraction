@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
    document.querySelector('.cg-preview').prepend('Database: '+instances.length+' guided questions; '+loaded.legacy+' await Phase 2. ');
    if(!instances.length)throw Error('No Guided Solve questions loaded. Database loading remains paused.');
   }else{
-   const response=await fetch('data/qb/case-pilot/redesign/phase1-bank.v2.json');if(!response.ok)throw Error('Guided case bank did not load');bank=await response.json();const errors=D.validate(bank);if(errors.length)throw Error(errors.join('; '));
+   const response=await fetch('data/qb/case-pilot/redesign/phase1-bank.v3.json');if(!response.ok)throw Error('Guided case bank did not load');bank=await response.json();const errors=D.validate(bank);if(errors.length)throw Error(errors.join('; '));
    instances=bank.families.flatMap(f=>f.kind==='decision'?f.items.map((c,k)=>({family:f,case:c,plan:D.compile(f,c,'decision',k+1)})):f.cases.flatMap((c,k)=>f.variants.map(v=>({family:f,case:c,variant:v,plan:D.compile(f,c,v.id,k+1)}))));
   }
   picker.innerHTML=instances.map((i,k)=>'<option value="'+k+'">'+C.esc(i.family.title+' · '+i.case.id+' · '+(i.variant?.id||'decision'))+'</option>').join('');

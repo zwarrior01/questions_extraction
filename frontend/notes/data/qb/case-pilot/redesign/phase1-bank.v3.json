@@ -1,0 +1,2928 @@
+{
+  "schema": "qx-guided-cases/v2",
+  "status": "in_review",
+  "chapter": "Motion in a Plane",
+  "families": [
+    {
+      "id": "components",
+      "title": "Force Components",
+      "quantities": [
+        {
+          "id": "F",
+          "label": "F",
+          "name": "force magnitude",
+          "unit": "N"
+        },
+        {
+          "id": "theta",
+          "label": "\\theta",
+          "name": "direction angle",
+          "unit": "deg"
+        },
+        {
+          "id": "Fx",
+          "label": "F_x",
+          "name": "x-component of force",
+          "unit": "N"
+        },
+        {
+          "id": "Fy",
+          "label": "F_y",
+          "name": "y-component of force",
+          "unit": "N"
+        }
+      ],
+      "variants": [
+        {
+          "id": "x",
+          "stem": "A rope pulls a crate with a force of ${{F}}\\,\\mathrm{N}$ at ${{theta}}^\\circ$ anticlockwise from the positive $x$-axis.",
+          "ask": "Find the signed $x$-component of the force.",
+          "givens": [
+            "F",
+            "theta"
+          ],
+          "targets": [
+            "Fx"
+          ],
+          "steps": [
+            {
+              "target": "Fx",
+              "formula_choices": [
+                "F_x = F \\cos \\theta",
+                "F_x = F \\sin \\theta",
+                "F_x = F \\tan \\theta"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{F}} \\sin {{theta}}^\\circ",
+                "{{F}} \\cos {{theta}}^\\circ",
+                "{{F}} \\tan {{theta}}^\\circ"
+              ],
+              "correct_substitution_index": 1,
+              "working": "{{F}} \\cos({{theta}}^\\circ) = {{Fx}}",
+              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ],
+          "presentation": {
+            "precision_note": "Give numerical answers to two decimal places.",
+            "asked_phrase": "signed $x$-component",
+            "givens": [
+              {
+                "quantity": "F",
+                "phrase": "${{F}}\\,\\mathrm{N}$"
+              },
+              {
+                "quantity": "theta",
+                "phrase": "${{theta}}^\\circ$"
+              }
+            ],
+            "steps": [
+              {
+                "id": "component",
+                "target": "Fx",
+                "title": "Horizontal component",
+                "prompt": "Resolve the force along the requested axis, keeping its sign.",
+                "worked": [
+                  {
+                    "target": "Fx",
+                    "tex": "F_x=F \\cos(\\theta)={{F}} \\cos({{theta}}^\\circ) = {{Fx}}",
+                    "degrees": true,
+                    "formula": "F_x=F \\cos(\\theta)"
+                  }
+                ],
+                "hints": [
+                  "The angle is measured from positive x. Identify the adjacent/opposite component and its sign."
+                ],
+                "formula": {
+                  "choices": [
+                    "F_x = F \\cos \\theta",
+                    "F_x = F \\sin \\theta",
+                    "F_x = F \\tan \\theta"
+                  ],
+                  "answer": 0,
+                  "reasons": [
+                    "The cosine gives the horizontal component.",
+                    "The sine gives the vertical component.",
+                    "Tangent is a ratio of components, not a force projection."
+                  ]
+                },
+                "figure_from_case": true
+              }
+            ],
+            "distractor_cards": []
+          }
+        },
+        {
+          "id": "y",
+          "stem": "A rope pulls a crate with a force of ${{F}}\\,\\mathrm{N}$ at ${{theta}}^\\circ$ anticlockwise from the positive $x$-axis.",
+          "ask": "Find the signed $y$-component of the force.",
+          "givens": [
+            "F",
+            "theta"
+          ],
+          "targets": [
+            "Fy"
+          ],
+          "steps": [
+            {
+              "target": "Fy",
+              "formula_choices": [
+                "F_y = F \\cos \\theta",
+                "F_y = F \\tan \\theta",
+                "F_y = F \\sin \\theta"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{F}} \\sin {{theta}}^\\circ",
+                "{{F}} \\cos {{theta}}^\\circ",
+                "{{F}} \\tan {{theta}}^\\circ"
+              ],
+              "correct_substitution_index": 0,
+              "working": "{{F}} \\sin({{theta}}^\\circ) = {{Fy}}",
+              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ],
+          "presentation": {
+            "precision_note": "Give numerical answers to two decimal places.",
+            "asked_phrase": "signed $y$-component",
+            "givens": [
+              {
+                "quantity": "F",
+                "phrase": "${{F}}\\,\\mathrm{N}$"
+              },
+              {
+                "quantity": "theta",
+                "phrase": "${{theta}}^\\circ$"
+              }
+            ],
+            "steps": [
+              {
+                "id": "component",
+                "target": "Fy",
+                "title": "Vertical component",
+                "prompt": "Resolve the force along the requested axis, keeping its sign.",
+                "worked": [
+                  {
+                    "target": "Fy",
+                    "tex": "F_y=F \\sin(\\theta)={{F}} \\sin({{theta}}^\\circ) = {{Fy}}",
+                    "degrees": true,
+                    "formula": "F_y=F \\sin(\\theta)"
+                  }
+                ],
+                "hints": [
+                  "The angle is measured from positive x. Identify the adjacent/opposite component and its sign."
+                ],
+                "formula": {
+                  "choices": [
+                    "F_y = F \\cos \\theta",
+                    "F_y = F \\tan \\theta",
+                    "F_y = F \\sin \\theta"
+                  ],
+                  "answer": 2,
+                  "reasons": [
+                    "The cosine gives the horizontal component.",
+                    "Tangent is a ratio of components, not a force projection.",
+                    "The sine gives the vertical component."
+                  ]
+                },
+                "figure_from_case": true
+              }
+            ],
+            "distractor_cards": []
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "F": 20,
+            "theta": 30,
+            "Fx": 17.3205,
+            "Fy": 10
+          },
+          "options": {
+            "x": [
+              {
+                "value": 10,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00",
+                "reason": "This is the perpendicular component."
+              },
+              {
+                "value": 11.55,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55",
+                "reason": "Tangent is a ratio of components, not a force projection."
+              },
+              {
+                "value": 17.32,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32",
+                "reason": "Resolve the force along the requested axis, keeping its sign."
+              },
+              {
+                "value": 3.09,
+                "working": "{{F}} \\cos({{theta}}) = 3.09",
+                "reason": "The angle is in degrees; this calculation treats it as radians."
+              }
+            ],
+            "y": [
+              {
+                "value": 10,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00",
+                "reason": "Resolve the force along the requested axis, keeping its sign."
+              },
+              {
+                "value": 17.32,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32",
+                "reason": "This is the perpendicular component."
+              },
+              {
+                "value": 11.55,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55",
+                "reason": "Tangent is a ratio of components, not a force projection."
+              },
+              {
+                "value": -19.76,
+                "working": "{{F}} \\sin({{theta}}) = -19.76",
+                "reason": "The angle is in degrees; this calculation treats it as radians."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 2,
+            "y": 0
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 20,
+                    "angle": 30,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ],
+          "presentation": {
+            "steps": {
+              "x/component": {
+                "mistakes": [
+                  {
+                    "value": 9.999999999999998,
+                    "trace": "F_x = F \\sin \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fx"
+                  },
+                  {
+                    "value": 11.547005383792515,
+                    "trace": "F_x = F \\tan \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fx"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "F",
+                          "magnitude": 20,
+                          "angle": 30,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": true,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "N"
+                    }
+                  }
+                ]
+              },
+              "y/component": {
+                "mistakes": [
+                  {
+                    "value": 17.320508075688775,
+                    "trace": "F_y = F \\cos \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fy"
+                  },
+                  {
+                    "value": 11.547005383792515,
+                    "trace": "F_y = F \\tan \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fy"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "F",
+                          "magnitude": 20,
+                          "angle": 30,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": true,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "N"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "values": {
+            "F": 25,
+            "theta": 120,
+            "Fx": -12.5,
+            "Fy": 21.6506
+          },
+          "options": {
+            "x": [
+              {
+                "value": 21.65,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65",
+                "reason": "This is the perpendicular component."
+              },
+              {
+                "value": -12.5,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50",
+                "reason": "Resolve the force along the requested axis, keeping its sign."
+              },
+              {
+                "value": -43.3,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = -43.30",
+                "reason": "Tangent is a ratio of components, not a force projection."
+              },
+              {
+                "value": 12.5,
+                "working": "-{{F}} \\cos({{theta}}^\\circ) = 12.50",
+                "reason": "The sign of the component was reversed."
+              }
+            ],
+            "y": [
+              {
+                "value": -12.5,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50",
+                "reason": "This is the perpendicular component."
+              },
+              {
+                "value": -21.65,
+                "working": "-{{F}} \\sin({{theta}}^\\circ) = -21.65",
+                "reason": "The sign of the component was reversed."
+              },
+              {
+                "value": 14.52,
+                "working": "{{F}} \\sin({{theta}}) = 14.52",
+                "reason": "The angle is in degrees; this calculation treats it as radians."
+              },
+              {
+                "value": 21.65,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65",
+                "reason": "Resolve the force along the requested axis, keeping its sign."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 1,
+            "y": 3
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 25,
+                    "angle": 120,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ],
+          "presentation": {
+            "steps": {
+              "x/component": {
+                "mistakes": [
+                  {
+                    "value": 21.65063509461097,
+                    "trace": "F_x = F \\sin \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fx"
+                  },
+                  {
+                    "value": -43.30127018922196,
+                    "trace": "F_x = F \\tan \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fx"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "F",
+                          "magnitude": 25,
+                          "angle": 120,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": true,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "N"
+                    }
+                  }
+                ]
+              },
+              "y/component": {
+                "mistakes": [
+                  {
+                    "value": -12.499999999999995,
+                    "trace": "F_y = F \\cos \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fy"
+                  },
+                  {
+                    "value": -43.30127018922196,
+                    "trace": "F_y = F \\tan \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fy"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "F",
+                          "magnitude": 25,
+                          "angle": 120,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": true,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "N"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "values": {
+            "F": 32,
+            "theta": 210,
+            "Fx": -27.7128,
+            "Fy": -16
+          },
+          "options": {
+            "x": [
+              {
+                "value": -27.71,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71",
+                "reason": "Resolve the force along the requested axis, keeping its sign."
+              },
+              {
+                "value": -16,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00",
+                "reason": "This is the perpendicular component."
+              },
+              {
+                "value": 18.48,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 18.48",
+                "reason": "Tangent is a ratio of components, not a force projection."
+              },
+              {
+                "value": 27.71,
+                "working": "-{{F}} \\cos({{theta}}^\\circ) = 27.71",
+                "reason": "The sign of the component was reversed."
+              }
+            ],
+            "y": [
+              {
+                "value": -27.71,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71",
+                "reason": "This is the perpendicular component."
+              },
+              {
+                "value": 16,
+                "working": "-{{F}} \\sin({{theta}}^\\circ) = 16.00",
+                "reason": "The sign of the component was reversed."
+              },
+              {
+                "value": -16,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00",
+                "reason": "Resolve the force along the requested axis, keeping its sign."
+              },
+              {
+                "value": 14.97,
+                "working": "{{F}} \\sin({{theta}}) = 14.97",
+                "reason": "The angle is in degrees; this calculation treats it as radians."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 0,
+            "y": 2
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 32,
+                    "angle": 210,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ],
+          "presentation": {
+            "steps": {
+              "x/component": {
+                "mistakes": [
+                  {
+                    "value": -16.000000000000004,
+                    "trace": "F_x = F \\sin \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fx"
+                  },
+                  {
+                    "value": 18.47520861406803,
+                    "trace": "F_x = F \\tan \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fx"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "F",
+                          "magnitude": 32,
+                          "angle": 210,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": true,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "N"
+                    }
+                  }
+                ]
+              },
+              "y/component": {
+                "mistakes": [
+                  {
+                    "value": -27.712812921102035,
+                    "trace": "F_y = F \\cos \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fy"
+                  },
+                  {
+                    "value": 18.47520861406803,
+                    "trace": "F_y = F \\tan \\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "Fy"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "F",
+                          "magnitude": 32,
+                          "angle": 210,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": true,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "N"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "stage": 1,
+      "stage_reason": "Single relation, then signs from the stated direction.",
+      "version": 4,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.3",
+          "4.4"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call",
+        "redesign": "Phase 1 follow-up: show the symbolic relation before substituted values",
+        "previous_version": 3,
+        "paid_model_calls": 0,
+        "worked_formula_revision": true
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "projectile",
+      "title": "Projectile time and range",
+      "quantities": [
+        {
+          "id": "u",
+          "label": "u",
+          "name": "launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "sine",
+          "label": "\\sin\\theta",
+          "name": "sine of launch angle",
+          "unit": "1"
+        },
+        {
+          "id": "cosine",
+          "label": "\\cos\\theta",
+          "name": "cosine of launch angle",
+          "unit": "1"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravitational acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "ux",
+          "label": "u_x",
+          "name": "horizontal launch component",
+          "unit": "m/s"
+        },
+        {
+          "id": "uy",
+          "label": "u_y",
+          "name": "vertical launch component",
+          "unit": "m/s"
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "name": "time of flight",
+          "unit": "s"
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "name": "horizontal range",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "flight_time",
+          "stem": "A ball is thrown from level ground at ${{u}}\\,\\mathrm{m/s}$ at an angle $\\theta$ above the horizontal, with $\\sin\\theta={{sine}}$ and $\\cos\\theta={{cosine}}$. It lands at its launch level. Ignore air resistance and take $g={{g}}\\,\\mathrm{m/s^2}$.",
+          "ask": "Find the time the ball spends in the air.",
+          "givens": [
+            "u",
+            "sine",
+            "cosine",
+            "g"
+          ],
+          "targets": [
+            "T"
+          ],
+          "steps": [
+            {
+              "target": "uy",
+              "formula_choices": [
+                "u_y = u \\sin\\theta",
+                "u_y = u \\cos\\theta",
+                "u_y = u \\tan\\theta"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{u}} \\times {{cosine}}",
+                "{{u}} / {{sine}}",
+                "{{u}} \\times {{sine}}"
+              ],
+              "correct_substitution_index": 2,
+              "working": "{{u}} \\times {{sine}} = {{uy}}",
+              "hint": "Find vertical component from {{u}} and {{sine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "T",
+              "formula_choices": [
+                "T = u_y / g",
+                "T = 2 u_y / g",
+                "T = 2 u_x / g"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "2 \\times {{uy}} / {{g}}",
+                "{{uy}} / {{g}}",
+                "2 \\times {{ux}} / {{g}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "2 \\times {{uy}} / {{g}} = {{T}}",
+              "hint": "Use symmetry of vertical motion to get total time from {{uy}} and {{g}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ],
+          "presentation": {
+            "precision_note": "Give numerical answers to two decimal places.",
+            "asked_phrase": "time the ball spends in the air",
+            "givens": [
+              {
+                "quantity": "u",
+                "phrase": "${{u}}\\,\\mathrm{m/s}$"
+              },
+              {
+                "quantity": "sine",
+                "phrase": "$\\sin\\theta={{sine}}$"
+              },
+              {
+                "quantity": "cosine",
+                "phrase": "$\\cos\\theta={{cosine}}$"
+              },
+              {
+                "quantity": "g",
+                "phrase": "$g={{g}}\\,\\mathrm{m/s^2}$"
+              }
+            ],
+            "steps": [
+              {
+                "id": "vertical",
+                "target": "uy",
+                "title": "Vertical launch speed",
+                "prompt": "Resolve the launch velocity vertically.",
+                "worked": [
+                  {
+                    "target": "uy",
+                    "tex": "u_y=u \\sin\\theta={{u}}\\times {{sine}}={{uy}}",
+                    "formula": "u_y=u \\sin\\theta"
+                  }
+                ],
+                "hints": [
+                  "The angle is measured above the horizontal."
+                ],
+                "formula": {
+                  "choices": [
+                    "u_y=u \\sin\\theta",
+                    "u_y=u \\cos\\theta",
+                    "u_y=u/\\sin\\theta"
+                  ],
+                  "answer": 0,
+                  "reasons": [
+                    "Sine gives the vertical component when the angle is measured from the horizontal.",
+                    "Cosine gives the horizontal component for this angle.",
+                    "Divide only when recovering a magnitude from a known component."
+                  ]
+                },
+                "figure_from_case": true
+              },
+              {
+                "id": "flight",
+                "target": "T",
+                "title": "Time in the air",
+                "prompt": "The ball returns to its launch height.",
+                "worked": [
+                  {
+                    "target": "T",
+                    "tex": "T=\\dfrac{2u_y}{g}=2\\times {{uy}}/{{g}}={{T}}",
+                    "formula": "T=\\dfrac{2u_y}{g}"
+                  }
+                ],
+                "hints": [
+                  "The upward and downward parts take equal times."
+                ],
+                "formula": null,
+                "figure_from_case": false
+              }
+            ],
+            "distractor_cards": []
+          }
+        },
+        {
+          "id": "range",
+          "stem": "A ball is thrown from level ground at ${{u}}\\,\\mathrm{m/s}$ at an angle $\\theta$ above the horizontal, with $\\sin\\theta={{sine}}$ and $\\cos\\theta={{cosine}}$. It lands at its launch level. Ignore air resistance and take $g={{g}}\\,\\mathrm{m/s^2}$.",
+          "ask": "Find the horizontal range of the ball.",
+          "givens": [
+            "u",
+            "sine",
+            "cosine",
+            "g"
+          ],
+          "targets": [
+            "R"
+          ],
+          "steps": [
+            {
+              "target": "ux",
+              "formula_choices": [
+                "u_x = u \\sin\\theta",
+                "u_x = u / \\cos\\theta",
+                "u_x = u \\cos\\theta"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{u}} \\times {{sine}}",
+                "{{u}} \\times {{cosine}}",
+                "{{u}} / {{cosine}}"
+              ],
+              "correct_substitution_index": 1,
+              "working": "{{u}} \\times {{cosine}} = {{ux}}",
+              "hint": "Find horizontal component from {{u}} and {{cosine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "uy",
+              "formula_choices": [
+                "u_y = u \\cos\\theta",
+                "u_y = u \\tan\\theta",
+                "u_y = u \\sin\\theta"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{u}} \\times {{sine}}",
+                "{{u}} \\times {{cosine}}",
+                "{{u}} / {{sine}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "{{u}} \\times {{sine}} = {{uy}}",
+              "hint": "Find vertical component from {{u}} and {{sine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "T",
+              "formula_choices": [
+                "T = 2 u_y / g",
+                "T = u_y / g",
+                "T = u_x / g"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}} / {{g}}",
+                "2 \\times {{uy}} / {{g}}",
+                "2 \\times {{ux}} / {{g}}"
+              ],
+              "correct_substitution_index": 1,
+              "working": "2 \\times {{uy}} / {{g}} = {{T}}",
+              "hint": "Use vertical motion symmetry to get total time from {{uy}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "R",
+              "formula_choices": [
+                "R = u_y T",
+                "R = u_x T",
+                "R = u_x T / 2"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "{{uy}} \\times {{T}}",
+                "{{u}} \\times {{T}}",
+                "{{ux}} \\times {{T}}"
+              ],
+              "correct_substitution_index": 2,
+              "working": "{{ux}} \\times {{T}} = {{R}}",
+              "hint": "Use constant horizontal velocity to get range from {{ux}} and {{T}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ],
+          "presentation": {
+            "precision_note": "Give numerical answers to two decimal places.",
+            "asked_phrase": "horizontal range",
+            "givens": [
+              {
+                "quantity": "u",
+                "phrase": "${{u}}\\,\\mathrm{m/s}$"
+              },
+              {
+                "quantity": "sine",
+                "phrase": "$\\sin\\theta={{sine}}$"
+              },
+              {
+                "quantity": "cosine",
+                "phrase": "$\\cos\\theta={{cosine}}$"
+              },
+              {
+                "quantity": "g",
+                "phrase": "$g={{g}}\\,\\mathrm{m/s^2}$"
+              }
+            ],
+            "steps": [
+              {
+                "id": "flight",
+                "target": "T",
+                "title": "Time in the air",
+                "prompt": "First find how long the vertical motion lasts.",
+                "worked": [
+                  {
+                    "target": "uy",
+                    "tex": "u_y=u \\sin\\theta={{u}}\\times {{sine}}={{uy}}",
+                    "formula": "u_y=u \\sin\\theta"
+                  },
+                  {
+                    "target": "T",
+                    "tex": "T=\\dfrac{2u_y}{g}=2\\times {{uy}}/{{g}}={{T}}",
+                    "formula": "T=\\dfrac{2u_y}{g}"
+                  }
+                ],
+                "hints": [
+                  "Use the vertical launch component and the return to the launch height."
+                ],
+                "formula": null,
+                "figure_from_case": true
+              },
+              {
+                "id": "range",
+                "target": "R",
+                "title": "Horizontal range",
+                "prompt": "During this time the horizontal velocity stays constant.",
+                "worked": [
+                  {
+                    "target": "ux",
+                    "tex": "u_x=u \\cos\\theta={{u}}\\times {{cosine}}={{ux}}",
+                    "formula": "u_x=u \\cos\\theta"
+                  },
+                  {
+                    "target": "R",
+                    "tex": "R=u_x T={{ux}}\\times {{T}}={{R}}",
+                    "formula": "R=u_x T"
+                  }
+                ],
+                "hints": [
+                  "Use horizontal velocity throughout the full flight."
+                ],
+                "formula": null,
+                "figure_from_case": false
+              }
+            ],
+            "distractor_cards": []
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "u": 20,
+            "sine": 0.6,
+            "cosine": 0.8,
+            "g": 10,
+            "ux": 16,
+            "uy": 12,
+            "T": 2.4,
+            "R": 38.4
+          },
+          "options": {
+            "flight_time": [
+              {
+                "value": 1.2,
+                "working": "{{uy}} / {{g}} = 1.20",
+                "reason": "This is the time to the highest point, rather than the full flight."
+              },
+              {
+                "value": 3.2,
+                "working": "2 \\times {{ux}} / {{g}} = 3.20",
+                "reason": "This uses the horizontal component for a duration determined by vertical motion."
+              },
+              {
+                "value": 2.4,
+                "working": "2 \\times {{uy}} / {{g}} = 2.40",
+                "reason": "Use the vertical component and include both the upward and downward parts."
+              },
+              {
+                "value": 2.0,
+                "working": "{{u}} / {{g}} = 2.00",
+                "reason": "This uses the full launch speed and omits the return from the highest point."
+              }
+            ],
+            "range": [
+              {
+                "value": 38.4,
+                "working": "{{ux}}\\times {{T}} = 38.40",
+                "reason": "Use horizontal velocity throughout the full flight."
+              },
+              {
+                "value": 28.8,
+                "working": "{{uy}}\\times {{T}} = 28.80",
+                "reason": "This uses vertical velocity for a horizontal distance."
+              },
+              {
+                "value": 19.2,
+                "working": "{{ux}}\\times {{T}}/2 = 19.20",
+                "reason": "This stops at the highest point, halfway through the full flight."
+              },
+              {
+                "value": 14.4,
+                "working": "{{uy}}\\times {{T}}/2 = 14.40",
+                "reason": "This uses the vertical component and only half the flight time."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "flight_time": 2,
+            "range": 0
+          },
+          "figures": [],
+          "presentation": {
+            "steps": {
+              "flight_time/vertical": {
+                "mistakes": [
+                  {
+                    "value": 16.0,
+                    "trace": "u_y = u \\cos\\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "uy"
+                  },
+                  {
+                    "value": 14.999999999999998,
+                    "trace": "u_y = u \\tan\\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "uy"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "u",
+                          "magnitude": 20,
+                          "angle": 36.86989764584402,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": false,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "m/s"
+                    }
+                  }
+                ]
+              },
+              "flight_time/flight": {
+                "mistakes": [
+                  {
+                    "value": 1.2,
+                    "trace": "T = u_y / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  },
+                  {
+                    "value": 3.2,
+                    "trace": "T = 2 u_x / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  }
+                ],
+                "figures": []
+              },
+              "range/flight": {
+                "mistakes": [
+                  {
+                    "value": 1.2,
+                    "trace": "T = u_y / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  },
+                  {
+                    "value": 1.6,
+                    "trace": "T = u_x / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "u",
+                          "magnitude": 20,
+                          "angle": 36.86989764584402,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": false,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "m/s"
+                    }
+                  }
+                ]
+              },
+              "range/range": {
+                "mistakes": [
+                  {
+                    "value": 28.799999999999997,
+                    "trace": "R = u_y T",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "R"
+                  },
+                  {
+                    "value": 19.2,
+                    "trace": "R = u_x T / 2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "R"
+                  },
+                  {
+                    "value": 48.0,
+                    "trace": "{{u}}\\times {{T}}",
+                    "reason": "This uses the full launch speed instead of its horizontal component.",
+                    "target": "R"
+                  }
+                ],
+                "figures": []
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "values": {
+            "u": 10,
+            "sine": 0.8,
+            "cosine": 0.6,
+            "g": 10,
+            "ux": 6,
+            "uy": 8,
+            "T": 1.6,
+            "R": 9.6
+          },
+          "options": {
+            "flight_time": [
+              {
+                "value": 1.6,
+                "working": "2 \\times {{uy}} / {{g}} = 1.60",
+                "reason": "Use the vertical component and include both the upward and downward parts."
+              },
+              {
+                "value": 0.8,
+                "working": "{{uy}} / {{g}} = 0.80",
+                "reason": "This is the time to the highest point, rather than the full flight."
+              },
+              {
+                "value": 1.2,
+                "working": "2 \\times {{ux}} / {{g}} = 1.20",
+                "reason": "This uses the horizontal component for a duration determined by vertical motion."
+              },
+              {
+                "value": 1.0,
+                "working": "{{u}} / {{g}} = 1.00",
+                "reason": "This uses the full launch speed and omits the return from the highest point."
+              }
+            ],
+            "range": [
+              {
+                "value": 12.8,
+                "working": "{{uy}} \\times {{T}} = 12.80",
+                "reason": "This uses vertical velocity for a horizontal distance."
+              },
+              {
+                "value": 16.0,
+                "working": "{{u}} \\times {{T}} = 16.00",
+                "reason": "This uses the full launch speed instead of the horizontal component."
+              },
+              {
+                "value": 9.6,
+                "working": "{{ux}} \\times {{T}} = 9.60",
+                "reason": "Use horizontal velocity throughout the full flight."
+              },
+              {
+                "value": 4.8,
+                "working": "{{ux}} \\times {{T}} / 2 = 4.80",
+                "reason": "This stops at the highest point, halfway through the full flight."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "flight_time": 0,
+            "range": 2
+          },
+          "figures": [],
+          "presentation": {
+            "steps": {
+              "flight_time/vertical": {
+                "mistakes": [
+                  {
+                    "value": 6.0,
+                    "trace": "u_y = u \\cos\\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "uy"
+                  },
+                  {
+                    "value": 13.333333333333336,
+                    "trace": "u_y = u \\tan\\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "uy"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "u",
+                          "magnitude": 10,
+                          "angle": 53.13010235415599,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": false,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "m/s"
+                    }
+                  }
+                ]
+              },
+              "flight_time/flight": {
+                "mistakes": [
+                  {
+                    "value": 0.8,
+                    "trace": "T = u_y / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  },
+                  {
+                    "value": 1.2,
+                    "trace": "T = 2 u_x / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  }
+                ],
+                "figures": []
+              },
+              "range/flight": {
+                "mistakes": [
+                  {
+                    "value": 0.8,
+                    "trace": "T = u_y / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  },
+                  {
+                    "value": 0.6,
+                    "trace": "T = u_x / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "u",
+                          "magnitude": 10,
+                          "angle": 53.13010235415599,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": false,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "m/s"
+                    }
+                  }
+                ]
+              },
+              "range/range": {
+                "mistakes": [
+                  {
+                    "value": 12.8,
+                    "trace": "R = u_y T",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "R"
+                  },
+                  {
+                    "value": 4.800000000000001,
+                    "trace": "R = u_x T / 2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "R"
+                  },
+                  {
+                    "value": 16.0,
+                    "trace": "{{u}}\\times {{T}}",
+                    "reason": "This uses the full launch speed instead of its horizontal component.",
+                    "target": "R"
+                  }
+                ],
+                "figures": []
+              }
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "values": {
+            "u": 25,
+            "sine": 0.28,
+            "cosine": 0.96,
+            "g": 10,
+            "ux": 24,
+            "uy": 7,
+            "T": 1.4,
+            "R": 33.6
+          },
+          "options": {
+            "flight_time": [
+              {
+                "value": 0.7,
+                "working": "{{uy}} / {{g}} = 0.70",
+                "reason": "This is the time to the highest point, rather than the full flight."
+              },
+              {
+                "value": 4.8,
+                "working": "2 \\times {{ux}} / {{g}} = 4.80",
+                "reason": "This uses the horizontal component for a duration determined by vertical motion."
+              },
+              {
+                "value": 2.5,
+                "working": "{{u}} / {{g}} = 2.50",
+                "reason": "This uses the full launch speed and omits the return from the highest point."
+              },
+              {
+                "value": 1.4,
+                "working": "2 \\times {{uy}} / {{g}} = 1.40",
+                "reason": "Use the vertical component and include both the upward and downward parts."
+              }
+            ],
+            "range": [
+              {
+                "value": 9.8,
+                "working": "{{uy}} \\times {{T}} = 9.80",
+                "reason": "This uses vertical velocity for a horizontal distance."
+              },
+              {
+                "value": 33.6,
+                "working": "{{ux}} \\times {{T}} = 33.60",
+                "reason": "Use horizontal velocity throughout the full flight."
+              },
+              {
+                "value": 35.0,
+                "working": "{{u}} \\times {{T}} = 35.00",
+                "reason": "This uses the full launch speed instead of the horizontal component."
+              },
+              {
+                "value": 16.8,
+                "working": "{{ux}} \\times {{T}} / 2 = 16.80",
+                "reason": "This stops at the highest point, halfway through the full flight."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "flight_time": 3,
+            "range": 1
+          },
+          "figures": [],
+          "presentation": {
+            "steps": {
+              "flight_time/vertical": {
+                "mistakes": [
+                  {
+                    "value": 24.0,
+                    "trace": "u_y = u \\cos\\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "uy"
+                  },
+                  {
+                    "value": 7.291666666666667,
+                    "trace": "u_y = u \\tan\\theta",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "uy"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "u",
+                          "magnitude": 25,
+                          "angle": 16.26020470831196,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": false,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "m/s"
+                    }
+                  }
+                ]
+              },
+              "flight_time/flight": {
+                "mistakes": [
+                  {
+                    "value": 0.7,
+                    "trace": "T = u_y / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  },
+                  {
+                    "value": 4.8,
+                    "trace": "T = 2 u_x / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  }
+                ],
+                "figures": []
+              },
+              "range/flight": {
+                "mistakes": [
+                  {
+                    "value": 0.7,
+                    "trace": "T = u_y / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  },
+                  {
+                    "value": 2.4,
+                    "trace": "T = u_x / g",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "T"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "vectors",
+                    "params": {
+                      "vectors": [
+                        {
+                          "label": "u",
+                          "magnitude": 25,
+                          "angle": 16.26020470831196,
+                          "color": "v"
+                        }
+                      ],
+                      "show_angles": false,
+                      "show_components": false,
+                      "show_resultant": false,
+                      "unit": "m/s"
+                    }
+                  }
+                ]
+              },
+              "range/range": {
+                "mistakes": [
+                  {
+                    "value": 9.799999999999999,
+                    "trace": "R = u_y T",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "R"
+                  },
+                  {
+                    "value": 16.799999999999997,
+                    "trace": "R = u_x T / 2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "R"
+                  },
+                  {
+                    "value": 35.0,
+                    "trace": "{{u}}\\times {{T}}",
+                    "reason": "This uses the full launch speed instead of its horizontal component.",
+                    "target": "R"
+                  }
+                ],
+                "figures": []
+              }
+            }
+          }
+        }
+      ],
+      "stage": 2,
+      "stage_reason": "Resolve launch velocity, then connect vertical and horizontal motion.",
+      "version": 4,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.11",
+          "4.17"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call",
+        "redesign": "Phase 1 follow-up: show the symbolic relation before substituted values",
+        "previous_version": 3,
+        "paid_model_calls": 0,
+        "worked_formula_revision": true
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "core_obstacle",
+      "title": "Check an obstacle during flight",
+      "version": 4,
+      "stage": 3,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "ux",
+          "label": "u_x",
+          "name": "horizontal launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "uy",
+          "label": "u_y",
+          "name": "vertical launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravity magnitude",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "d",
+          "label": "d",
+          "name": "distance to obstacle",
+          "unit": "m"
+        },
+        {
+          "id": "wall",
+          "label": "h",
+          "name": "obstacle height",
+          "unit": "m"
+        },
+        {
+          "id": "t",
+          "label": "t",
+          "name": "time to obstacle",
+          "unit": "s"
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "name": "height at obstacle",
+          "unit": "m"
+        },
+        {
+          "id": "margin",
+          "label": "\\Delta h",
+          "name": "clearance",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "clearance",
+          "stem": "A ball leaves level ground with horizontal velocity $u_x={{ux}}\\,\\mathrm{m/s}$ and upward velocity $u_y={{uy}}\\,\\mathrm{m/s}$. A wall is $d={{d}}\\,\\mathrm{m}$ away and $h={{wall}}\\,\\mathrm{m}$ high. Ignore air resistance and take $g={{g}}\\,\\mathrm{m/s^2}$.",
+          "ask": "Find the signed clearance above the wall. A positive clearance means the ball clears it; a negative clearance means it hits it.",
+          "givens": [
+            "ux",
+            "uy",
+            "g",
+            "d",
+            "wall"
+          ],
+          "targets": [
+            "margin"
+          ],
+          "steps": [
+            {
+              "target": "t",
+              "formula_choices": [
+                "t=d/u_x",
+                "t=d/u_y",
+                "t=2\\times d/u_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{d}}/{{ux}}",
+                "{{d}}/{{uy}}",
+                "2\\times {{d}}/{{ux}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "t={{d}}/{{ux}}={{t}}",
+              "hint": "First locate the event using horizontal motion.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "y",
+              "formula_choices": [
+                "y=u_y\\times t-g\\times t^2/2",
+                "y=u_y\\times t+g\\times t^2/2",
+                "y=u_y\\times t-g\\times t^2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}}\\times {{t}}-{{g}}\\times {{t}}^2/2",
+                "{{uy}}\\times {{t}}+{{g}}\\times {{t}}^2/2",
+                "{{uy}}\\times {{t}}-{{g}}\\times {{t}}^2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "y={{uy}}\\times {{t}}-{{g}}\\times {{t}}^2/2={{y}}",
+              "hint": "Vertical displacement must use the same event time.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "margin",
+              "formula_choices": [
+                "\\Delta h=y-h",
+                "\\Delta h=h-y",
+                "\\Delta h=y+h"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{y}}-{{wall}}",
+                "{{wall}}-{{y}}",
+                "{{y}}+{{wall}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "\\Delta h={{y}}-{{wall}}={{margin}}",
+              "hint": "Define clearance relative to the top of the obstacle.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ],
+          "presentation": {
+            "precision_note": "Give numerical answers to two decimal places.",
+            "asked_phrase": "signed clearance",
+            "givens": [
+              {
+                "quantity": "ux",
+                "phrase": "$u_x={{ux}}\\,\\mathrm{m/s}$"
+              },
+              {
+                "quantity": "uy",
+                "phrase": "$u_y={{uy}}\\,\\mathrm{m/s}$"
+              },
+              {
+                "quantity": "g",
+                "phrase": "$g={{g}}\\,\\mathrm{m/s^2}$"
+              },
+              {
+                "quantity": "d",
+                "phrase": "$d={{d}}\\,\\mathrm{m}$"
+              },
+              {
+                "quantity": "wall",
+                "phrase": "$h={{wall}}\\,\\mathrm{m}$"
+              }
+            ],
+            "steps": [
+              {
+                "id": "time",
+                "target": "t",
+                "title": "Time to the wall",
+                "prompt": "Locate the wall using the horizontal motion.",
+                "worked": [
+                  {
+                    "target": "t",
+                    "tex": "t=\\dfrac{d}{u_x}={{d}}/{{ux}}={{t}}",
+                    "formula": "t=\\dfrac{d}{u_x}"
+                  }
+                ],
+                "hints": [
+                  "Horizontal velocity does not change in this model."
+                ],
+                "formula": null,
+                "figure_from_case": true
+              },
+              {
+                "id": "height",
+                "target": "y",
+                "title": "Height there",
+                "prompt": "Use that same time in the vertical motion.",
+                "worked": [
+                  {
+                    "target": "y",
+                    "tex": "y=u_y t-\\dfrac{1}{2}g t^2={{uy}}\\times {{t}}-{{g}}\\times {{t}}^2/2={{y}}",
+                    "formula": "y=u_y t-\\dfrac{1}{2}g t^2"
+                  }
+                ],
+                "hints": [
+                  "Take upward as positive; gravity reduces the height."
+                ],
+                "formula": {
+                  "choices": [
+                    "y=u_y \\times t-g \\times t^2/2",
+                    "y=u_y \\times t+g \\times t^2/2",
+                    "y=u_y \\times t-g \\times t^2"
+                  ],
+                  "answer": 0,
+                  "reasons": [
+                    "The downward acceleration contributes minus one half g t squared.",
+                    "Gravity acts downward, so its contribution is negative.",
+                    "The displacement term contains a factor of one half."
+                  ]
+                },
+                "figure_from_case": false
+              },
+              {
+                "id": "clearance",
+                "target": "margin",
+                "title": "Clearance",
+                "prompt": "Compare the ball’s height with the top of the wall.",
+                "worked": [
+                  {
+                    "target": "margin",
+                    "tex": "\\Delta h=y-h={{y}}-{{wall}}={{margin}}",
+                    "formula": "\\Delta h=y-h"
+                  }
+                ],
+                "hints": [
+                  "Clearance is measured from the top of the wall."
+                ],
+                "formula": null,
+                "figure_from_case": false
+              }
+            ],
+            "distractor_cards": []
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "ux": 12,
+            "uy": 9,
+            "g": 10,
+            "d": 9,
+            "wall": 2,
+            "t": 0.75,
+            "y": 3.9375,
+            "margin": 1.9375
+          },
+          "options": {
+            "clearance": [
+              {
+                "value": -1.94,
+                "working": "{{wall}}-{{y}} = -1.94",
+                "reason": "The subtraction is reversed."
+              },
+              {
+                "value": 5.94,
+                "working": "{{y}}+{{wall}} = 5.94",
+                "reason": "The two heights were added."
+              },
+              {
+                "value": 3.94,
+                "working": "{{y}} = 3.94",
+                "reason": "The wall height was not subtracted."
+              },
+              {
+                "value": 1.94,
+                "working": "{{y}}-{{wall}} = 1.94",
+                "reason": "Subtract the wall height from the ball’s height."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "clearance": 3
+          },
+          "figures": [],
+          "presentation": {
+            "steps": {
+              "clearance/time": {
+                "mistakes": [
+                  {
+                    "value": 1.0,
+                    "trace": "t=d/u_y",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "t"
+                  },
+                  {
+                    "value": 1.5,
+                    "trace": "t=2\\times d/u_x",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "t"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "graph",
+                    "params": {
+                      "x": {
+                        "label": "horizontal distance (m)",
+                        "min": 0,
+                        "max": 11.25,
+                        "ticks": 4.5
+                      },
+                      "y": {
+                        "label": "height (m)",
+                        "min": 0,
+                        "max": 3.0,
+                        "ticks": 1.0
+                      },
+                      "grid": false,
+                      "items": [
+                        {
+                          "id": "wall",
+                          "type": "line",
+                          "from": [
+                            9,
+                            0
+                          ],
+                          "to": [
+                            9,
+                            2
+                          ],
+                          "label": "wall"
+                        },
+                        {
+                          "id": "launch",
+                          "type": "point",
+                          "at": [
+                            0,
+                            0
+                          ],
+                          "label": "launch"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "clearance/height": {
+                "mistakes": [
+                  {
+                    "value": 9.5625,
+                    "trace": "y=u_y\\times t+g\\times t^2/2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "y"
+                  },
+                  {
+                    "value": 1.125,
+                    "trace": "y=u_y\\times t-g\\times t^2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "y"
+                  }
+                ],
+                "figures": []
+              },
+              "clearance/clearance": {
+                "mistakes": [
+                  {
+                    "value": -1.9375,
+                    "trace": "{{wall}}-{{y}}",
+                    "reason": "This reverses the clearance: subtract the wall height from the ball’s height.",
+                    "target": "margin"
+                  },
+                  {
+                    "value": 5.9375,
+                    "trace": "{{y}}+{{wall}}",
+                    "reason": "The wall height must be subtracted, not added.",
+                    "target": "margin"
+                  },
+                  {
+                    "value": 3.9375,
+                    "trace": "{{y}}",
+                    "reason": "This is the height above the ground, before subtracting the wall height.",
+                    "target": "margin"
+                  }
+                ],
+                "figures": []
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "values": {
+            "ux": 10,
+            "uy": 8,
+            "g": 10,
+            "d": 10,
+            "wall": 4,
+            "t": 1.0,
+            "y": 3.0,
+            "margin": -1.0
+          },
+          "options": {
+            "clearance": [
+              {
+                "value": 1.0,
+                "working": "{{wall}}-{{y}} = 1.00",
+                "reason": "The subtraction is reversed."
+              },
+              {
+                "value": 7.0,
+                "working": "{{y}}+{{wall}} = 7.00",
+                "reason": "The two heights were added."
+              },
+              {
+                "value": 3.0,
+                "working": "{{y}} = 3.00",
+                "reason": "The wall height was not subtracted."
+              },
+              {
+                "value": -1.0,
+                "working": "{{y}}-{{wall}} = -1.00",
+                "reason": "Subtract the wall height from the ball’s height."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "clearance": 3
+          },
+          "figures": [],
+          "presentation": {
+            "steps": {
+              "clearance/time": {
+                "mistakes": [
+                  {
+                    "value": 1.25,
+                    "trace": "t=d/u_y",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "t"
+                  },
+                  {
+                    "value": 2.0,
+                    "trace": "t=2\\times d/u_x",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "t"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "graph",
+                    "params": {
+                      "x": {
+                        "label": "horizontal distance (m)",
+                        "min": 0,
+                        "max": 12.5,
+                        "ticks": 5.0
+                      },
+                      "y": {
+                        "label": "height (m)",
+                        "min": 0,
+                        "max": 6.0,
+                        "ticks": 2.0
+                      },
+                      "grid": false,
+                      "items": [
+                        {
+                          "id": "wall",
+                          "type": "line",
+                          "from": [
+                            10,
+                            0
+                          ],
+                          "to": [
+                            10,
+                            4
+                          ],
+                          "label": "wall"
+                        },
+                        {
+                          "id": "launch",
+                          "type": "point",
+                          "at": [
+                            0,
+                            0
+                          ],
+                          "label": "launch"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "clearance/height": {
+                "mistakes": [
+                  {
+                    "value": 13.0,
+                    "trace": "y=u_y\\times t+g\\times t^2/2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "y"
+                  },
+                  {
+                    "value": -2.0,
+                    "trace": "y=u_y\\times t-g\\times t^2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "y"
+                  }
+                ],
+                "figures": []
+              },
+              "clearance/clearance": {
+                "mistakes": [
+                  {
+                    "value": 1.0,
+                    "trace": "{{wall}}-{{y}}",
+                    "reason": "This reverses the clearance: subtract the wall height from the ball’s height.",
+                    "target": "margin"
+                  },
+                  {
+                    "value": 7.0,
+                    "trace": "{{y}}+{{wall}}",
+                    "reason": "The wall height must be subtracted, not added.",
+                    "target": "margin"
+                  },
+                  {
+                    "value": 3.0,
+                    "trace": "{{y}}",
+                    "reason": "This is the height above the ground, before subtracting the wall height.",
+                    "target": "margin"
+                  }
+                ],
+                "figures": []
+              }
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "values": {
+            "ux": 8,
+            "uy": 10,
+            "g": 10,
+            "d": 12,
+            "wall": 1.5,
+            "t": 1.5,
+            "y": 3.75,
+            "margin": 2.25
+          },
+          "options": {
+            "clearance": [
+              {
+                "value": -2.25,
+                "working": "{{wall}}-{{y}} = -2.25",
+                "reason": "The subtraction is reversed."
+              },
+              {
+                "value": 5.25,
+                "working": "{{y}}+{{wall}} = 5.25",
+                "reason": "The two heights were added."
+              },
+              {
+                "value": 3.75,
+                "working": "{{y}} = 3.75",
+                "reason": "The wall height was not subtracted."
+              },
+              {
+                "value": 2.25,
+                "working": "{{y}}-{{wall}} = 2.25",
+                "reason": "Subtract the wall height from the ball’s height."
+              }
+            ]
+          },
+          "correct_option_index": {
+            "clearance": 3
+          },
+          "figures": [],
+          "presentation": {
+            "steps": {
+              "clearance/time": {
+                "mistakes": [
+                  {
+                    "value": 1.2,
+                    "trace": "t=d/u_y",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "t"
+                  },
+                  {
+                    "value": 3.0,
+                    "trace": "t=2\\times d/u_x",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "t"
+                  }
+                ],
+                "figures": [
+                  {
+                    "tool": "graph",
+                    "params": {
+                      "x": {
+                        "label": "horizontal distance (m)",
+                        "min": 0,
+                        "max": 15.0,
+                        "ticks": 6.0
+                      },
+                      "y": {
+                        "label": "height (m)",
+                        "min": 0,
+                        "max": 2.25,
+                        "ticks": 0.75
+                      },
+                      "grid": false,
+                      "items": [
+                        {
+                          "id": "wall",
+                          "type": "line",
+                          "from": [
+                            12,
+                            0
+                          ],
+                          "to": [
+                            12,
+                            1.5
+                          ],
+                          "label": "wall"
+                        },
+                        {
+                          "id": "launch",
+                          "type": "point",
+                          "at": [
+                            0,
+                            0
+                          ],
+                          "label": "launch"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "clearance/height": {
+                "mistakes": [
+                  {
+                    "value": 26.25,
+                    "trace": "y=u_y\\times t+g\\times t^2/2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "y"
+                  },
+                  {
+                    "value": -7.5,
+                    "trace": "y=u_y\\times t-g\\times t^2",
+                    "reason": "This value follows a different relation; check the direction or motion being used.",
+                    "target": "y"
+                  }
+                ],
+                "figures": []
+              },
+              "clearance/clearance": {
+                "mistakes": [
+                  {
+                    "value": -2.25,
+                    "trace": "{{wall}}-{{y}}",
+                    "reason": "This reverses the clearance: subtract the wall height from the ball’s height.",
+                    "target": "margin"
+                  },
+                  {
+                    "value": 5.25,
+                    "trace": "{{y}}+{{wall}}",
+                    "reason": "The wall height must be subtracted, not added.",
+                    "target": "margin"
+                  },
+                  {
+                    "value": 3.75,
+                    "trace": "{{y}}",
+                    "reason": "This is the height above the ground, before subtracting the wall height.",
+                    "target": "margin"
+                  }
+                ],
+                "figures": []
+              }
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0,
+        "redesign": "Phase 1 follow-up: show the symbolic relation before substituted values",
+        "previous_version": 3,
+        "subject_approval": "pending",
+        "worked_formula_revision": true
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "core_motion_reasoning",
+      "kind": "decision",
+      "title": "Velocity, acceleration and speed",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Interpret a representation or test an implication; no arithmetic tolerance.",
+      "items": [
+        {
+          "id": "projectile1",
+          "problem": "A ball is rising after being thrown to the right. Ignore air resistance.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which description fits its velocity direction?",
+              "choices": [
+                "To the right and upward",
+                "Horizontally to the right",
+                "To the right and downward"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Horizontal velocity remains positive; vertical velocity changes from upward through zero to downward.",
+              "hint": "Follow the direction of travel along the path.",
+              "choice_tags": [
+                "right_up",
+                "right",
+                "right_down"
+              ],
+              "reasons": [
+                "Upward vertical velocity applies only while the ball is rising.",
+                "Only the highest point has zero vertical velocity.",
+                "Downward vertical velocity applies only while the ball is falling."
+              ]
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does acceleration point?",
+              "choices": [
+                "Upward",
+                "Downward",
+                "Along the direction of motion"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The only acceleration in the stated model is downward gravity.",
+              "hint": "Consider what changes the velocity in the stated motion.",
+              "choice_tags": [
+                "up",
+                "down",
+                "tangent"
+              ],
+              "reasons": [
+                "Upward velocity does not mean upward acceleration; gravity acts downward.",
+                "Gravity gives downward acceleration throughout the flight.",
+                "Acceleration is set by gravity, rather than by the direction of velocity."
+              ]
+            },
+            {
+              "id": "speed",
+              "prompt": "At this instant, is its speed increasing, decreasing or momentarily not changing?",
+              "choices": [
+                "Increasing",
+                "Decreasing",
+                "Momentarily not changing"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The sign of $\\vec v\\cdot\\vec a$ gives the instantaneous change of speed.",
+              "hint": "Compare the directions of velocity and acceleration.",
+              "choice_tags": [
+                "increasing",
+                "decreasing",
+                "stationary"
+              ],
+              "reasons": [
+                "Speed increases when acceleration has a component along velocity.",
+                "Speed decreases when acceleration has a component opposing velocity.",
+                "An instant with no speed change occurs when velocity is perpendicular to acceleration."
+              ]
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "velocity_acceleration",
+            "velocity": [
+              8,
+              4
+            ],
+            "acceleration": [
+              0,
+              -10
+            ]
+          },
+          "presentation": {
+            "asked_phrase": "",
+            "given_phrases": [],
+            "steps": [
+              {
+                "id": "velocity",
+                "title": "Velocity",
+                "figure_from_case": false
+              },
+              {
+                "id": "acceleration",
+                "title": "Acceleration",
+                "figure_from_case": false
+              },
+              {
+                "id": "speed",
+                "title": "Speed change",
+                "figure_from_case": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "projectile2",
+          "problem": "A ball is at the highest point of its flight after being thrown to the right. Ignore air resistance.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which description fits its velocity direction?",
+              "choices": [
+                "To the right and upward",
+                "Horizontally to the right",
+                "To the right and downward",
+                "Zero, because it stops at the highest point."
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Horizontal velocity remains positive; vertical velocity changes from upward through zero to downward.",
+              "hint": "Follow the direction of travel along the path.",
+              "choice_tags": [
+                "right_up",
+                "right",
+                "right_down",
+                "zero"
+              ],
+              "reasons": [
+                "Upward vertical velocity applies only while the ball is rising.",
+                "Only the highest point has zero vertical velocity.",
+                "Downward vertical velocity applies only while the ball is falling.",
+                "Only vertical velocity is zero at the top; the horizontal component remains."
+              ]
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does acceleration point?",
+              "choices": [
+                "Upward",
+                "Downward",
+                "Along the direction of motion"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The only acceleration in the stated model is downward gravity.",
+              "hint": "Consider what changes the velocity in the stated motion.",
+              "choice_tags": [
+                "up",
+                "down",
+                "tangent"
+              ],
+              "reasons": [
+                "Upward velocity does not mean upward acceleration; gravity acts downward.",
+                "Gravity gives downward acceleration throughout the flight.",
+                "Acceleration is set by gravity, rather than by the direction of velocity."
+              ]
+            },
+            {
+              "id": "speed",
+              "prompt": "At this instant, is its speed increasing, decreasing or momentarily not changing?",
+              "choices": [
+                "Increasing",
+                "Decreasing",
+                "Momentarily not changing"
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "The sign of $\\vec v\\cdot\\vec a$ gives the instantaneous change of speed.",
+              "hint": "Compare the directions of velocity and acceleration.",
+              "choice_tags": [
+                "increasing",
+                "decreasing",
+                "stationary"
+              ],
+              "reasons": [
+                "Speed increases when acceleration has a component along velocity.",
+                "Speed decreases when acceleration has a component opposing velocity.",
+                "An instant with no speed change occurs when velocity is perpendicular to acceleration."
+              ]
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "velocity_acceleration",
+            "velocity": [
+              8,
+              0
+            ],
+            "acceleration": [
+              0,
+              -10
+            ]
+          },
+          "presentation": {
+            "asked_phrase": "",
+            "given_phrases": [],
+            "steps": [
+              {
+                "id": "velocity",
+                "title": "Velocity",
+                "figure_from_case": false
+              },
+              {
+                "id": "acceleration",
+                "title": "Acceleration",
+                "figure_from_case": false
+              },
+              {
+                "id": "speed",
+                "title": "Speed change",
+                "figure_from_case": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "projectile3",
+          "problem": "A ball is falling after being thrown to the right. Ignore air resistance.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which description fits its velocity direction?",
+              "choices": [
+                "To the right and upward",
+                "Horizontally to the right",
+                "To the right and downward"
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "Horizontal velocity remains positive; vertical velocity changes from upward through zero to downward.",
+              "hint": "Follow the direction of travel along the path.",
+              "choice_tags": [
+                "right_up",
+                "right",
+                "right_down"
+              ],
+              "reasons": [
+                "Upward vertical velocity applies only while the ball is rising.",
+                "Only the highest point has zero vertical velocity.",
+                "Downward vertical velocity applies only while the ball is falling."
+              ]
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does acceleration point?",
+              "choices": [
+                "Upward",
+                "Downward",
+                "Along the direction of motion"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The only acceleration in the stated model is downward gravity.",
+              "hint": "Consider what changes the velocity in the stated motion.",
+              "choice_tags": [
+                "up",
+                "down",
+                "tangent"
+              ],
+              "reasons": [
+                "Upward velocity does not mean upward acceleration; gravity acts downward.",
+                "Gravity gives downward acceleration throughout the flight.",
+                "Acceleration is set by gravity, rather than by the direction of velocity."
+              ]
+            },
+            {
+              "id": "speed",
+              "prompt": "At this instant, is its speed increasing, decreasing or momentarily not changing?",
+              "choices": [
+                "Increasing",
+                "Decreasing",
+                "Momentarily not changing"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "The sign of $\\vec v\\cdot\\vec a$ gives the instantaneous change of speed.",
+              "hint": "Compare the directions of velocity and acceleration.",
+              "choice_tags": [
+                "increasing",
+                "decreasing",
+                "stationary"
+              ],
+              "reasons": [
+                "Speed increases when acceleration has a component along velocity.",
+                "Speed decreases when acceleration has a component opposing velocity.",
+                "An instant with no speed change occurs when velocity is perpendicular to acceleration."
+              ]
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "velocity_acceleration",
+            "velocity": [
+              8,
+              -4
+            ],
+            "acceleration": [
+              0,
+              -10
+            ]
+          },
+          "presentation": {
+            "asked_phrase": "",
+            "given_phrases": [],
+            "steps": [
+              {
+                "id": "velocity",
+                "title": "Velocity",
+                "figure_from_case": false
+              },
+              {
+                "id": "acceleration",
+                "title": "Acceleration",
+                "figure_from_case": false
+              },
+              {
+                "id": "speed",
+                "title": "Speed change",
+                "figure_from_case": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "circle",
+          "problem": "A bead moves anticlockwise at constant speed on a circular wire. It is at the rightmost point of the circle.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which way does its velocity point?",
+              "choices": [
+                "Upward, along the tangent",
+                "Downward, along the tangent",
+                "Left, towards the centre"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Velocity is tangent in the stated direction of travel.",
+              "hint": "Follow the direction of travel along the path.",
+              "choice_tags": [
+                "up",
+                "down",
+                "left"
+              ],
+              "reasons": [
+                "At the rightmost point, anticlockwise travel is upward.",
+                "Downward travel here would be clockwise.",
+                "Towards the centre is the acceleration direction, not the velocity direction."
+              ]
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does its acceleration point?",
+              "choices": [
+                "Upward, along the tangent",
+                "Right, away from the centre",
+                "Left, towards the centre"
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "For uniform circular motion it points towards the centre.",
+              "hint": "Consider what changes the velocity in the stated motion.",
+              "choice_tags": [
+                "up",
+                "right",
+                "left"
+              ],
+              "reasons": [
+                "Tangential acceleration changes speed; the stated speed is constant.",
+                "An outward acceleration would not keep the bead on this circle.",
+                "Uniform circular motion has inward acceleration."
+              ]
+            },
+            {
+              "id": "why",
+              "prompt": "Why can acceleration exist at constant speed?",
+              "choices": [
+                "The direction of velocity changes.",
+                "Constant speed means acceleration is zero.",
+                "Acceleration points along the tangent because the bead keeps moving."
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Acceleration is a change of the velocity vector, including direction changes.",
+              "hint": "Velocity has both a magnitude and a direction.",
+              "choice_tags": [
+                "direction",
+                "zero",
+                "tangent"
+              ],
+              "reasons": [
+                "Acceleration includes changes in the direction of velocity.",
+                "Constant speed fixes the magnitude of velocity, but not its direction.",
+                "Acceleration along the tangent would change the speed."
+              ]
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "circle_rightmost",
+            "speed": 3,
+            "radius": 2
+          },
+          "presentation": {
+            "asked_phrase": "",
+            "given_phrases": [],
+            "steps": [
+              {
+                "id": "velocity",
+                "title": "Velocity",
+                "figure_from_case": false
+              },
+              {
+                "id": "acceleration",
+                "title": "Acceleration",
+                "figure_from_case": false
+              },
+              {
+                "id": "why",
+                "title": "Why acceleration?",
+                "figure_from_case": false
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "reference_use": "Abstract pattern study only; original wording and diagrams",
+        "paid_model_calls": 0,
+        "redesign": "Guided Solve Phase 1; originally worded editorial revision",
+        "previous_version": 1,
+        "subject_approval": "pending"
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "core_feasibility",
+      "kind": "decision",
+      "title": "Possible, unique or impossible",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Interpret a representation or test an implication; no arithmetic tolerance.",
+      "items": [
+        {
+          "id": "range1",
+          "problem": "A ball is launched at $12\\,\\mathrm{m/s}$ and lands at its launch level. Take $g=10\\,\\mathrm{m/s^2}$ and ignore air resistance. The launch angle must be between $0^\\circ$ and $90^\\circ$. Can it reach a target $10.08\\,\\mathrm{m}$ away?",
+          "values": {},
+          "steps": [
+            {
+              "id": "possibility",
+              "prompt": "How many launch angles reach the target?",
+              "choices": [
+                "No launch angle",
+                "One launch angle",
+                "Two complementary launch angles"
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "$R_{\\max}=u^2/g=12^2/10=14.4\\,\\mathrm{m}$. A positive smaller range has two complementary angles; the maximum has one; a larger range is unreachable.",
+              "hint": "Compare the target distance with the greatest possible range.",
+              "choice_tags": [
+                "none",
+                "one",
+                "two"
+              ],
+              "reasons": [
+                "A positive range below the maximum is reachable.",
+                "Below the maximum, a second complementary angle gives the same range.",
+                "Two complementary angles give this range below the maximum."
+              ]
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "range_feasibility",
+            "u": 12,
+            "g": 10,
+            "R": 10.08
+          },
+          "presentation": {
+            "asked_phrase": "",
+            "given_phrases": [],
+            "steps": [
+              {
+                "id": "possibility",
+                "title": "Reach the target?",
+                "figure_from_case": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "range2",
+          "problem": "A ball is launched at $15\\,\\mathrm{m/s}$ and lands at its launch level. Take $g=10\\,\\mathrm{m/s^2}$ and ignore air resistance. The launch angle must be between $0^\\circ$ and $90^\\circ$. Can it reach a target $22.5\\,\\mathrm{m}$ away?",
+          "values": {},
+          "steps": [
+            {
+              "id": "possibility",
+              "prompt": "How many launch angles reach the target?",
+              "choices": [
+                "No launch angle",
+                "One launch angle",
+                "Two complementary launch angles"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "$R_{\\max}=u^2/g=15^2/10=22.5\\,\\mathrm{m}$. A positive smaller range has two complementary angles; the maximum has one; a larger range is unreachable.",
+              "hint": "Compare the target distance with the greatest possible range.",
+              "choice_tags": [
+                "none",
+                "one",
+                "two"
+              ],
+              "reasons": [
+                "The maximum range is reachable at a launch angle of 45°.",
+                "At the maximum range, the two complementary angles coincide at 45°.",
+                "At the maximum range the two angles coincide, so there is only one."
+              ]
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "range_feasibility",
+            "u": 15,
+            "g": 10,
+            "R": 22.5
+          },
+          "presentation": {
+            "asked_phrase": "",
+            "given_phrases": [],
+            "steps": [
+              {
+                "id": "possibility",
+                "title": "Reach the target?",
+                "figure_from_case": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "range3",
+          "problem": "A ball is launched at $10\\,\\mathrm{m/s}$ and lands at its launch level. Take $g=10\\,\\mathrm{m/s^2}$ and ignore air resistance. The launch angle must be between $0^\\circ$ and $90^\\circ$. Can it reach a target $12\\,\\mathrm{m}$ away?",
+          "values": {},
+          "steps": [
+            {
+              "id": "possibility",
+              "prompt": "How many launch angles reach the target?",
+              "choices": [
+                "No launch angle",
+                "One launch angle",
+                "Two complementary launch angles"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "$R_{\\max}=u^2/g=10^2/10=10\\,\\mathrm{m}$. A positive smaller range has two complementary angles; the maximum has one; a larger range is unreachable.",
+              "hint": "Compare the target distance with the greatest possible range.",
+              "choice_tags": [
+                "none",
+                "one",
+                "two"
+              ],
+              "reasons": [
+                "The requested range exceeds the maximum, so no angle reaches it.",
+                "Even the largest possible range falls short of this target.",
+                "Complementary angles cannot exceed the maximum range."
+              ]
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "range_feasibility",
+            "u": 10,
+            "g": 10,
+            "R": 12.0
+          },
+          "presentation": {
+            "asked_phrase": "",
+            "given_phrases": [],
+            "steps": [
+              {
+                "id": "possibility",
+                "title": "Reach the target?",
+                "figure_from_case": false
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "reference_use": "Abstract pattern study only; original wording and diagrams",
+        "paid_model_calls": 0,
+        "redesign": "Guided Solve Phase 1; originally worded editorial revision",
+        "previous_version": 1,
+        "subject_approval": "pending"
+      },
+      "schema_version": 2
+    }
+  ]
+}
