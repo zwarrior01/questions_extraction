@@ -57,13 +57,13 @@ The established 5% policy remains on only its existing configured guided steps; 
 
 ## Evidence and source use
 
-Read-only chapter metadata: 66 textbook-chunk records supplied concept/formula metadata. No student rows, database writes or bulk source-text ingestion. Current official syllabuses, the official Exemplar chapter and publicly available exam/publisher material were consulted for scope, reasoning and format comparison. Source stems, options, solutions and diagrams were not put in templates, generation prompts or this repository. No model API was called in this batch. Muse pricing is taken as confirmed by the owner; this batch adds no Muse charge.
+Read-only chapter metadata: 66 textbook-chunk records supplied concept/formula metadata. No student rows, database writes or bulk source-text ingestion. Current official syllabuses, the official Exemplar chapter and publicly available exam/publisher material were consulted for scope, reasoning and format comparison. The authoring assistant saw source text while checking coverage. Source questions, options, solutions and diagrams were not copied into template files or sent to a separate generation/model API. These are original specifications informed by reference reading, not a clean-room authoring claim. Provenance flags describe the template content; they do not certify source rights or imply the author never read Exemplar. No model API was called in this batch. Muse pricing is taken as confirmed by the owner; this batch adds no Muse charge.
 
 Reading a source for a bounded comparison does not create permission to republish it, upload it in bulk to a model, or convert its bank. The new specifications use standard laws and original wording; this does not settle the provenance of older bank content or copied textbook notes.
 
 ## Verification
 
-- Relevant Node suites: **83/83**, including 13 completion checks and the original guided solver.
+- Relevant Node suites: **84/84**, including 14 completion checks and the original guided solver.
 - Existing pilot browser regression: **65/65** (the XY and card-count expectations were updated for the intentional new design).
 - Earlier first-attempt/neutral-feedback browser regression: **10/10**.
 - Completion browser suite: five tests; all **34 new variants** have a successful independent submission; matching, completed-record self-review, three-line errors, all practice sections and the recommendation transition are covered. The completed-record/label tests were corrected and rerun after failures.
@@ -97,4 +97,6 @@ The 65-check script needs a running static frontend server and can be pointed at
 
 Preview: `/notes/qb-pilot.html`; `/notes/notes-qb.html?chapter=qb-0c443508&topic=3.8&src=files&qb=1` (other topics work similarly).
 
-Ask Claude to review the commit diff against its parent, the source-evidence limits, content reasoning, question/solution agreement, saved-record compatibility and student-facing feedback. Do not approve or deploy simply because tests pass.
+The historical Stage 2 review is explicitly pinned to its two v1 versions, so retiring XY-CONST v1 does not remove its questions from that sheet. A regression check retains all 36 original review instances.
+
+Ask Claude to review the chapter diff from `891327ddbb2bb623577bb1ea9a904617e9f4197f` to the current branch head, the source-evidence limits, content reasoning, question/solution agreement, saved-record compatibility and student-facing feedback. Do not approve or deploy simply because tests pass.

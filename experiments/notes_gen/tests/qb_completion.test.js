@@ -71,3 +71,8 @@ test('every pre-existing template and pool retains its exact Git content hash',(
  const crypto=require('crypto'),root=path.resolve(N,'../..'),snapshot=read(path.join(root,'experiments/qb/completion_compatibility.json'));
  for(const f of snapshot.files){const b=fs.readFileSync(path.join(root,f.path)),h=crypto.createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex');assert.equal(h,f.sha,f.path);}
 });
+test('the historical Stage 2 review includes its retired XY v1 and all 36 original instances',()=>{
+ const {stage2ReviewFiles}=require('../../qb/build_pool.js'),files=stage2ReviewFiles({});
+ assert.equal(Object.keys(files).length,2);assert.equal(Object.values(files).reduce((n,s)=>n+JSON.parse(s).instances.length,0),36);
+ assert.ok(Object.keys(files).every(p=>p.endsWith('.v1.json')));
+});

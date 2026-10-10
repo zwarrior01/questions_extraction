@@ -241,6 +241,14 @@ ${body}
 `;
 }
 
+function stage2ReviewFiles(files) {
+    // Historical review is pinned to its original versions, even after one retires.
+    return Object.fromEntries(['xy_const', 'proj_constrained'].map(name => {
+        const p = path.join(QB, 'instances', `phys11.mip.${name}.v1.json`);
+        return [p, files[p] || fs.readFileSync(p, 'utf8')];
+    }));
+}
+
 function main() {
     const check = process.argv.includes('--check');
     const { files, summary } = build();
@@ -258,7 +266,7 @@ function main() {
     fs.mkdirSync(path.join(QB, 'review'), { recursive: true });
     fs.writeFileSync(path.join(QB, 'review', 'review-sheet.html'), reviewSheet(files, reference));
     // the families added in Stage 2 on their own, so they can be reviewed without scrolling past the earlier ones
-    const stage2 = Object.fromEntries(Object.entries(files).filter(([p]) => /(xy_const|proj_constrained)\.v1\.json$/.test(p)));
+    const stage2 = stage2ReviewFiles(files);
     fs.writeFileSync(path.join(QB, 'review', 'review-sheet-stage2.html'), reviewSheet(stage2, reference)
         .replace('<h1>Question-bank pilot: review sheet</h1>', '<h1>Question-bank pilot: review sheet, Stage 2 families (XY-CONST, PROJ-CONSTRAINED)</h1>'));
     summary.forEach(s => console.log(`${s.template}: ${JSON.stringify(s.counts)}; hand cases ${s.hand_cases_ok ? 'ok' : 'FAIL'}; instance checks ${s.instance_checks_ok ? 'ok' : 'FAIL'}; pool checks ${s.pool_checks_ok ? 'ok' : 'FAIL'}; rejected seeds ${JSON.stringify(s.rejected_seeds)}`));
@@ -267,4 +275,4 @@ function main() {
     if (reference.failures.length) process.exit(1);
 }
 if (require.main === module) main();
-module.exports = { build, PLAN };
+module.exports = { build, PLAN, stage2ReviewFiles };
