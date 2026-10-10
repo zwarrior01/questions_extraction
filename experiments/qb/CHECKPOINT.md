@@ -52,3 +52,6 @@ untouched.
 - Owner review of STAGE1_FIXES.md and STAGE2.md, using the review sheets. Nothing is approved until the owner says so.
 - Candidates afterwards: add section 3.8 to the notes fixture (for XY-CONST); a launch-speed-from-target variant; the
   rain-umbrella case of REL-VEL; the VEC-STATEMENTS family (Exemplar pattern 1).
+
+- Handover and usage (2026-10-10): `REVIEWER_HANDOVER.md` (for another reviewer) and `usage/USAGE_REPORT.md` (Claude
+  token usage from the session transcripts; the allowance is not visible). Branch pushed; not merged.
