@@ -1,0 +1,497 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.position_function",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Velocity and acceleration from a position function",
+ "skill": {
+  "key": "position_function",
+  "name": "Velocity and acceleration from a position function",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.7",
+  "subtopic_ids": [
+   "a52c38fb-f6f7-4148-af7b-fc133bf8e27c"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "x0": {
+   "unit": "m",
+   "values": [
+    -3,
+    2,
+    5
+   ]
+  },
+  "y0": {
+   "unit": "m",
+   "values": [
+    -4,
+    1,
+    6
+   ]
+  },
+  "bx": {
+   "unit": "m/s",
+   "values": [
+    -3,
+    2,
+    4
+   ]
+  },
+  "by": {
+   "unit": "m/s",
+   "values": [
+    -2,
+    3,
+    5
+   ]
+  },
+  "cx": {
+   "unit": "m/s^2",
+   "values": [
+    -1,
+    1,
+    2
+   ]
+  },
+  "cy": {
+   "unit": "m/s^2",
+   "values": [
+    -2,
+    1,
+    2
+   ]
+  },
+  "dx": {
+   "unit": "m/s^3",
+   "values": [
+    -1,
+    1
+   ]
+  },
+  "dy": {
+   "unit": "m/s^3",
+   "values": [
+    -1,
+    1
+   ]
+  },
+  "t": {
+   "unit": "s",
+   "values": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "contexts": {
+  "motion_sensor": {
+   "label": "Motion Sensor",
+   "stem": "A motion sensor records $x(t)=({x0:num})+({bx:num})t+({cx:num})t^2+({dx:num})t^3$ and $y(t)=({y0:num})+({by:num})t+({cy:num})t^2+({dy:num})t^3$. The numerical coordinates are in metres and the numerical time is in seconds. Evaluate at $t={t:num}\\,\\mathrm{s}$.",
+   "data": {}
+  },
+  "tracking_simulation": {
+   "label": "Tracking Simulation",
+   "stem": "A motion sensor records $x(t)=({x0:num})+({bx:num})t+({cx:num})t^2+({dx:num})t^3$ and $y(t)=({y0:num})+({by:num})t+({cy:num})t^2+({dy:num})t^3$. The numerical coordinates are in metres and the numerical time is in seconds. Evaluate at $t={t:num}\\,\\mathrm{s}$.",
+   "data": {}
+  }
+ },
+ "chain": [
+  {
+   "id": "vlinx",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "factor": "2",
+    "c": "cx",
+    "t": "t"
+   }
+  },
+  {
+   "id": "vquadx",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "factor": "3",
+    "d": "dx",
+    "t": "t"
+   },
+   "powers": {
+    "t": 2
+   }
+  },
+  {
+   "id": "vx",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "b": "bx",
+    "linear": "$vlinx",
+    "quadratic": "$vquadx"
+   },
+   "signs": {
+    "b": 1,
+    "linear": 1,
+    "quadratic": 1
+   }
+  },
+  {
+   "id": "aconstx",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "factor": "2",
+    "c": "cx"
+   }
+  },
+  {
+   "id": "alinx",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "factor": "6",
+    "d": "dx",
+    "t": "t"
+   }
+  },
+  {
+   "id": "ax",
+   "local": "sum",
+   "unit": "m/s^2",
+   "in": {
+    "constant": "$aconstx",
+    "linear": "$alinx"
+   },
+   "signs": {
+    "constant": 1,
+    "linear": 1
+   }
+  },
+  {
+   "id": "vliny",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "factor": "2",
+    "c": "cy",
+    "t": "t"
+   }
+  },
+  {
+   "id": "vquady",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "factor": "3",
+    "d": "dy",
+    "t": "t"
+   },
+   "powers": {
+    "t": 2
+   }
+  },
+  {
+   "id": "vy",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "b": "by",
+    "linear": "$vliny",
+    "quadratic": "$vquady"
+   },
+   "signs": {
+    "b": 1,
+    "linear": 1,
+    "quadratic": 1
+   }
+  },
+  {
+   "id": "aconsty",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "factor": "2",
+    "c": "cy"
+   }
+  },
+  {
+   "id": "aliny",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "factor": "6",
+    "d": "dy",
+    "t": "t"
+   }
+  },
+  {
+   "id": "ay",
+   "local": "sum",
+   "unit": "m/s^2",
+   "in": {
+    "constant": "$aconsty",
+    "linear": "$aliny"
+   },
+   "signs": {
+    "constant": 1,
+    "linear": 1
+   }
+  }
+ ],
+ "quantities": {
+  "vlinx": {
+   "tex": "vlinx"
+  },
+  "vquadx": {
+   "tex": "vquadx"
+  },
+  "vx": {
+   "tex": "vx"
+  },
+  "aconstx": {
+   "tex": "aconstx"
+  },
+  "alinx": {
+   "tex": "alinx"
+  },
+  "ax": {
+   "tex": "ax"
+  },
+  "vliny": {
+   "tex": "vliny"
+  },
+  "vquady": {
+   "tex": "vquady"
+  },
+  "vy": {
+   "tex": "vy"
+  },
+  "aconsty": {
+   "tex": "aconsty"
+  },
+  "aliny": {
+   "tex": "aliny"
+  },
+  "ay": {
+   "tex": "ay"
+  }
+ },
+ "steps": {
+  "v": {
+   "label": "Differentiate position once",
+   "title": "Differentiate position once",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "vx",
+     "unit": "m/s",
+     "answer_tex": "v_x",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "$v_x=b_x+2c_xt+3d_xt^2$, and similarly for $y$."
+     ],
+     "worked": [
+      "$v_x=({bx:num})+2({cx:num})({t:num})+3({dx:num})({t:num})^2={{vx}}$ m/s"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "vy",
+     "unit": "m/s",
+     "answer_tex": "v_y",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "$v_x=b_x+2c_xt+3d_xt^2$, and similarly for $y$."
+     ],
+     "worked": [
+      "$v_y=({by:num})+2({cy:num})({t:num})+3({dy:num})({t:num})^2={{vy}}$ m/s"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "a": {
+   "label": "Differentiate position twice",
+   "title": "Differentiate position twice",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "ax",
+     "unit": "m/s^2",
+     "answer_tex": "a_x",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "$a_x=2c_x+6d_xt$, and similarly for $y$."
+     ],
+     "worked": [
+      "$a_x=2({cx:num})+6({dx:num})({t:num})={{ax}}$ m/s^2"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "ay",
+     "unit": "m/s^2",
+     "answer_tex": "a_y",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "$a_x=2c_x+6d_xt$, and similarly for $y$."
+     ],
+     "worked": [
+      "$a_y=2({cy:num})+6({dy:num})({t:num})={{ay}}$ m/s^2"
+     ],
+     "mistakes": []
+    }
+   ]
+  }
+ },
+ "variants": {
+  "v": {
+   "label": "Velocity from position",
+   "target": "vy",
+   "steps": [
+    "v"
+   ],
+   "ask": "Find both signed velocity components exactly.",
+   "subtopic_id": "a52c38fb-f6f7-4148-af7b-fc133bf8e27c",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "v.vx",
+    "v.vy"
+   ],
+   "answer_line": "$\\vec v=({{vx}})\\hat i+({{vy}})\\hat j$ m/s"
+  },
+  "a": {
+   "label": "Acceleration from position",
+   "target": "ay",
+   "steps": [
+    "a"
+   ],
+   "ask": "Find both signed acceleration components exactly.",
+   "subtopic_id": "a52c38fb-f6f7-4148-af7b-fc133bf8e27c",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "a.ax",
+    "a.ay"
+   ],
+   "answer_line": "$\\vec a=({{ax}})\\hat i+({{ay}})\\hat j$ m/s\u00b2"
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "v",
+   "context": "motion_sensor",
+   "params": {
+    "x0": "2 m",
+    "y0": "1 m",
+    "bx": "2 m/s",
+    "by": "3 m/s",
+    "cx": "1 m/s^2",
+    "cy": "-2 m/s^2",
+    "dx": "1 m/s^3",
+    "dy": "-1 m/s^3",
+    "t": "2 s"
+   },
+   "expect": {
+    "vx": "18",
+    "vy": "-17"
+   }
+  },
+  {
+   "variant": "a",
+   "context": "tracking_simulation",
+   "params": {
+    "x0": "2 m",
+    "y0": "1 m",
+    "bx": "2 m/s",
+    "by": "3 m/s",
+    "cx": "1 m/s^2",
+    "cy": "-2 m/s^2",
+    "dx": "1 m/s^3",
+    "dy": "-1 m/s^3",
+    "t": "2 s"
+   },
+   "expect": {
+    "ax": "14",
+    "ay": "-16"
+   }
+  },
+  {
+   "variant": "v",
+   "context": "tracking_simulation",
+   "params": {
+    "x0": "2 m",
+    "y0": "1 m",
+    "bx": "2 m/s",
+    "by": "3 m/s",
+    "cx": "1 m/s^2",
+    "cy": "-2 m/s^2",
+    "dx": "1 m/s^3",
+    "dy": "-1 m/s^3",
+    "t": "1 s"
+   },
+   "expect": {
+    "vx": "7",
+    "vy": "-4"
+   }
+  }
+ ],
+ "constraints": []
+}

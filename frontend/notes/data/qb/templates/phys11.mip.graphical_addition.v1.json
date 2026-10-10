@@ -1,0 +1,356 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.graphical_addition",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Graphical triangle and parallelogram addition",
+ "skill": {
+  "key": "graphical_addition",
+  "name": "Graphical triangle and parallelogram addition",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.4",
+  "subtopic_ids": [
+   "992cd118-8686-4fdf-9730-8d5f303dc82f"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "ax": {
+   "unit": "m",
+   "values": [
+    2,
+    3,
+    5
+   ]
+  },
+  "ay": {
+   "unit": "m",
+   "values": [
+    -3,
+    1,
+    4
+   ]
+  },
+  "bx": {
+   "unit": "m",
+   "values": [
+    -4,
+    -2,
+    3
+   ]
+  },
+  "by": {
+   "unit": "m",
+   "values": [
+    -2,
+    2,
+    5
+   ]
+  },
+  "labels": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "one",
+     "start": "L",
+     "corner": "M",
+     "end": "N",
+     "other": "K"
+    },
+    {
+     "id": "two",
+     "start": "T",
+     "corner": "R",
+     "end": "S",
+     "other": "U"
+    },
+    {
+     "id": "three",
+     "start": "D",
+     "corner": "E",
+     "end": "C",
+     "other": "F"
+    }
+   ]
+  }
+ },
+ "contexts": {
+  "survey_construction": {
+   "label": "Survey Construction",
+   "stem": "The construction uses $\\vec A={ij:ax,ay}\\,\\mathrm{m}$ and $\\vec B={ij:bx,by}\\,\\mathrm{m}$. Translated arrows represent the same vector. Read the arrow directions; the drawing uses one scale for both axes.",
+   "data": {}
+  },
+  "displacement_construction": {
+   "label": "Displacement Construction",
+   "stem": "The construction uses $\\vec A={ij:ax,ay}\\,\\mathrm{m}$ and $\\vec B={ij:bx,by}\\,\\mathrm{m}$. Translated arrows represent the same vector. Read the arrow directions; the drawing uses one scale for both axes.",
+   "data": {}
+  }
+ },
+ "chain": [
+  {
+   "id": "sx",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ax",
+    "b": "bx"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "sy",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ay",
+    "b": "by"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  }
+ ],
+ "quantities": {
+  "sx": {
+   "tex": "sx"
+  },
+  "sy": {
+   "tex": "sy"
+  }
+ },
+ "steps": {
+  "diagram": {
+   "label": "Read the vector construction",
+   "title": "Read the vector construction",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "arrow",
+     "prompt": "Which directed segment represents $\\vec A+\\vec B$?",
+     "multi": false,
+     "options": [
+      {
+       "id": "sum",
+       "text": "{labels.start} \u2192 {labels.end}",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "reverse",
+       "text": "{labels.end} \u2192 {labels.start}",
+       "correct": false,
+       "say": "Reversing the resultant gives the negative of the sum."
+      },
+      {
+       "id": "first",
+       "text": "{labels.start} \u2192 {labels.corner}",
+       "correct": false,
+       "say": "This is only the first vector."
+      },
+      {
+       "id": "second",
+       "text": "{labels.corner} \u2192 {labels.end}",
+       "correct": false,
+       "say": "This is the translated second vector, not their sum."
+      }
+     ],
+     "hints": [
+      "Use the definitions and check each statement separately."
+     ],
+     "worked": [
+      "The resultant connects the common start to the final endpoint. Translating a vector preserves its magnitude and direction."
+     ]
+    }
+   ]
+  },
+  "components": {
+   "label": "Check the construction with components",
+   "title": "Check the construction with components",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "sx",
+     "unit": "m",
+     "answer_tex": "S_x",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Add the horizontal components."
+     ],
+     "worked": [
+      "$S_x=({ax:num})+({bx:num})={{sx}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "sy",
+     "unit": "m",
+     "answer_tex": "S_y",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Add the vertical components."
+     ],
+     "worked": [
+      "$S_y=({ay:num})+({by:num})={{sy}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  }
+ },
+ "variants": {
+  "triangle": {
+   "label": "Triangle construction",
+   "target": "sy",
+   "steps": [
+    "diagram",
+    "components"
+   ],
+   "ask": "Choose the resultant arrow and enter its two signed components in metres.",
+   "subtopic_id": "992cd118-8686-4fdf-9730-8d5f303dc82f",
+   "level": "foundational",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "arrow",
+    "components.sx",
+    "components.sy"
+   ],
+   "answer_line": "Resultant {labels.start} \u2192 {labels.end}; $\\vec S=({{sx}})\\hat i+({{sy}})\\hat j$ m"
+  },
+  "parallelogram": {
+   "label": "Parallelogram construction",
+   "target": "sy",
+   "steps": [
+    "diagram",
+    "components"
+   ],
+   "ask": "Choose the resultant arrow and enter its two signed components in metres.",
+   "subtopic_id": "992cd118-8686-4fdf-9730-8d5f303dc82f",
+   "level": "foundational",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "arrow",
+    "components.sx",
+    "components.sy"
+   ],
+   "answer_line": "Resultant {labels.start} \u2192 {labels.end}; $\\vec S=({{sx}})\\hat i+({{sy}})\\hat j$ m"
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "triangle",
+   "context": "survey_construction",
+   "params": {
+    "ax": "3 m",
+    "ay": "1 m",
+    "bx": "-2 m",
+    "by": "4 m",
+    "labels": "one"
+   },
+   "expect": {
+    "sx": "1",
+    "sy": "5"
+   }
+  },
+  {
+   "variant": "parallelogram",
+   "context": "displacement_construction",
+   "params": {
+    "ax": "3 m",
+    "ay": "1 m",
+    "bx": "-2 m",
+    "by": "4 m",
+    "labels": "two"
+   },
+   "expect": {
+    "sx": "1",
+    "sy": "5"
+   }
+  },
+  {
+   "variant": "triangle",
+   "context": "displacement_construction",
+   "params": {
+    "ax": "5 m",
+    "ay": "1 m",
+    "bx": "-2 m",
+    "by": "-2 m",
+    "labels": "one"
+   },
+   "expect": {
+    "sx": "3",
+    "sy": "-1"
+   }
+  }
+ ],
+ "constraints": [],
+ "figure": {
+  "builder": "vector_construction",
+  "needs": [
+   "ax",
+   "ay",
+   "bx",
+   "by"
+  ]
+ },
+ "pool_rules": {
+  "balance": {
+   "triangle": [
+    "labels"
+   ],
+   "parallelogram": [
+    "labels"
+   ]
+  }
+ }
+}

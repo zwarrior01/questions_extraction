@@ -110,6 +110,10 @@ def extra_checks(template,inst):
    if p['kind']!='choice':continue
    if p['id']=='classification':want=['vector'] if inst['params']['quantity'] in ('displacement','force','momentum') else ['scalar']
    elif p['id']=='assertion_reason':want=[str(statements(inst['params'])['aranswer'])]
+   elif p['id']=='time' and template['id']=='phys11.mip.trajectory_equation':want=['ratio']
+   elif p['id']=='arrow' and template['id']=='phys11.mip.graphical_addition':
+    label=next(o for o in template['params']['labels']['options'] if o['id']==inst['params']['labels'])
+    want=[o['id'] for o in p['options'] if o.get('text')==label['start']+' → '+label['end']]
    elif p['id'] in ('vector_truth','speed_truth','acc_truth'):want=sorted(o['id'] for o in p['options'] if statement_evidence()[o['id']])
    elif p.get('rule')=='calculated_mcq':
     ref=REFERENCES[template['id']](inst['params']);val=ref[p['target']]
@@ -128,6 +132,14 @@ def extra_checks(template,inst):
  elif f.get('type')=='route_grid':
   p=inst['params'];x,y,a,b=[n(p,k) for k in ('x0','y0','a','b')]
   if f['points']!=[[x,y],[x+a,y],[x+a,y+b]]:errors.append('route diagram differs from stated legs')
+ elif f.get('type')=='vector_construction':
+  p=inst['params'];a=(n(p,'ax'),n(p,'ay'));b=(n(p,'bx'),n(p,'by'))
+  for v,components in zip(f['params']['vectors'],[a,b]):
+   drawn=(v['magnitude']*math.cos(math.radians(v['angle'])),v['magnitude']*math.sin(math.radians(v['angle'])))
+   if math.dist(drawn,components)>1e-9:errors.append('constructed arrow differs from the input vector')
+  end=f['params']['vertices'][2]
+  if math.dist((end['x'],end['y']),(a[0]+b[0],a[1]+b[1]))>1e-9:errors.append('constructed endpoint differs from independently added components')
+  if f['params']['show_resultant']:errors.append('resultant arrow is revealed')
  return errors
 
 def theorem_checks():
@@ -180,3 +192,16 @@ def xy_fault_checks(inst, ref):
   found=re.match(r'\s*([+-]?\d+(?:\.\d+)?)',rhs)
   if not found or not math.isclose(float(found[1]),wrong[key],rel_tol=5e-4,abs_tol=.00005):errs.append(f'XY displayed line {index+1} differs from independent carried value')
  return errs
+
+# Core gap references: analytic derivatives and eliminated time, independent of the JS chain.
+def position_function(p):
+ t=n(p,'t');out={}
+ for axis in ['x','y']:
+  out['v'+axis]=n(p,'b'+axis)+2*n(p,'c'+axis)*t+3*n(p,'d'+axis)*t*t
+  out['a'+axis]=2*n(p,'c'+axis)+6*n(p,'d'+axis)*t
+ return out
+def trajectory_equation(p):
+ return {'p':n(p,'uy')/n(p,'ux'),'q':-n(p,'g')/(2*n(p,'ux')**2)}
+def graphical_addition(p):
+ return {'sx':n(p,'ax')+n(p,'bx'),'sy':n(p,'ay')+n(p,'by')}
+REFERENCES.update({'phys11.mip.position_function':position_function,'phys11.mip.trajectory_equation':trajectory_equation,'phys11.mip.graphical_addition':graphical_addition})

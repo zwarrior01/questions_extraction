@@ -547,7 +547,8 @@
             resultant_label: { type: 'string', desc: 'default "R"' },
             parallelogram: { type: 'boolean', desc: 'with exactly two vectors from the origin, draw the dashed parallelogram' },
             show_angles: { type: 'boolean', desc: 'arc and θ value for each vector from the origin' },
-            unit: { type: 'string', desc: 'unit shown after magnitudes, e.g. "N" or "m/s"' }
+            unit: { type: 'string', desc: 'unit shown after magnitudes, e.g. "N" or "m/s"' },
+            vertices: { type: 'array', desc: 'optional coordinate point labels: [{label,x,y}]; no resultant answer is shown' }
         },
         parts: 'v-<label> for each vector, resultant, components, parallelogram',
         example: { vectors: [{ label: 'A', magnitude: 4, angle: 0, color: 'v' }, { label: 'B', magnitude: 3, angle: 60, color: 'a' }], show_resultant: true, parallelogram: true, show_angles: true },
@@ -563,6 +564,7 @@
             });
             if (!(p.vectors || []).length) errs.push('vectors must have at least one vector');
             if ((p.vectors || []).length > 6) errs.push('at most 6 vectors');
+            (p.vertices || []).forEach(v => { if (!v || typeof v.label !== 'string' || !Number.isFinite(v.x) || !Number.isFinite(v.y)) errs.push('vertices need a label and finite x/y coordinates'); });
             return errs;
         },
         render(p, id, label) {
@@ -575,7 +577,7 @@
             });
             const chained = vs.some(x => x.s[0] !== 0 || x.s[1] !== 0);
             const R = chained ? vs[vs.length - 1].e : vs.reduce((a, x) => [a[0] + x.e[0], a[1] + x.e[1]], [0, 0]);
-            const pts = [[0, 0], ...vs.map(x => x.e), ...(p.show_resultant ? [R] : [])];
+            const pts = [[0, 0], ...vs.map(x => x.e), ...(p.show_resultant ? [R] : []), ...(p.vertices || []).map(v=>[v.x,v.y])];
             const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
             const minX = Math.min(0, ...xs), maxX = Math.max(0, ...xs), minY = Math.min(0, ...ys), maxY = Math.max(0, ...ys);
             const W = 440, H = 230, s = Math.min(W / ((maxX - minX) || 1), H / ((maxY - minY) || 1));
@@ -621,6 +623,7 @@
                 body += `<g data-figpart="${id}:resultant"><g filter="url(#nb-rough)">${arrow(id, X(0), Y(0), X(R[0]), Y(R[1]), 'green', { width: 3.2 })}</g>
                     ${labelAt(X(R[0]), Y(R[1]), X(R[0]) > 380 ? -1 : 1, R[1] >= 0 ? -1 : 1, `${p.resultant_label || 'R'} = ${num(mag)}${unit}, ${num(ang, 1)}°`, 'green', 10, 19)}</g>`;
             }
+            body += (p.vertices || []).map((v,k) => T(X(v.x)+(k===0?-16:8),Y(v.y)+(k===0?18:-12),v.label,{color:'ink',size:24})).join('');
             return svg(id, '0 0 560 320', body, label);
         }
     };

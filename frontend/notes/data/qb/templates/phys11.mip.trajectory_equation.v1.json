@@ -1,0 +1,291 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.trajectory_equation",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Trajectory equation by eliminating time",
+ "skill": {
+  "key": "trajectory_equation",
+  "name": "Trajectory equation by eliminating time",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.9",
+  "subtopic_ids": [
+   "e66e0d29-e115-4ff1-9cf6-cdc7fef3a251"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "four decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "ux": {
+   "unit": "m/s",
+   "values": [
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  "uy": {
+   "unit": "m/s",
+   "values": [
+    3,
+    4,
+    6,
+    8
+   ]
+  },
+  "g": {
+   "unit": "m/s^2",
+   "values": [
+    10
+   ]
+  }
+ },
+ "contexts": {
+  "launch_simulation": {
+   "label": "Launch Simulation",
+   "stem": "A projectile is launched from the coordinate origin with $u_x={ux:num}\\,\\mathrm{m/s}$ and $u_y={uy:num}\\,\\mathrm{m/s}$. Positive $x$ is horizontal and positive $y$ is upward. Ignore air resistance and use $g={g:num}\\,\\mathrm{m/s^2}$.",
+   "data": {}
+  },
+  "laboratory_launcher": {
+   "label": "Laboratory Launcher",
+   "stem": "A projectile is launched from the coordinate origin with $u_x={ux:num}\\,\\mathrm{m/s}$ and $u_y={uy:num}\\,\\mathrm{m/s}$. Positive $x$ is horizontal and positive $y$ is upward. Ignore air resistance and use $g={g:num}\\,\\mathrm{m/s^2}$.",
+   "data": {}
+  }
+ },
+ "chain": [
+  {
+   "id": "p",
+   "local": "product",
+   "unit": "",
+   "in": {
+    "y": "uy",
+    "x": "ux"
+   },
+   "powers": {
+    "x": -1
+   }
+  },
+  {
+   "id": "q",
+   "local": "product",
+   "unit": "m^-1",
+   "in": {
+    "g": "g",
+    "half": "-0.5",
+    "x": "ux"
+   },
+   "powers": {
+    "x": -2
+   }
+  },
+  {
+   "id": "qPositive",
+   "local": "product",
+   "unit": "m^-1",
+   "in": {
+    "q": "$q",
+    "minus": "-1"
+   }
+  }
+ ],
+ "quantities": {
+  "p": {
+   "tex": "p"
+  },
+  "q": {
+   "tex": "q"
+  },
+  "qPositive": {
+   "tex": "qPositive"
+  }
+ },
+ "steps": {
+  "eliminate": {
+   "label": "Eliminate time",
+   "title": "Eliminate time",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "time",
+     "prompt": "Which expression follows from the horizontal motion?",
+     "multi": false,
+     "options": [
+      {
+       "id": "ratio",
+       "text": "$t=x/u_x$",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "multiply",
+       "text": "$t=u_xx$",
+       "correct": false,
+       "say": "Check dimensions: speed multiplied by distance is not time."
+      },
+      {
+       "id": "vertical",
+       "text": "$t=y/u_y$",
+       "correct": false,
+       "say": "Vertical velocity changes under gravity."
+      }
+     ],
+     "hints": [
+      "Use the definitions and check each statement separately."
+     ],
+     "worked": [
+      "Horizontal acceleration is zero, so $x=u_xt$ from the launch origin."
+     ]
+    }
+   ]
+  },
+  "coefficients": {
+   "label": "Write the trajectory coefficients",
+   "title": "Write the trajectory coefficients",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "p",
+     "unit": "",
+     "answer_tex": "p",
+     "precision": {
+      "dp": 4
+     },
+     "signed": false,
+     "hints": [
+      "Substitute $t=x/u_x$ in the vertical displacement equation."
+     ],
+     "worked": [
+      "$p=u_y/u_x={uy:num}/{ux:num}={{p:4}}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "q",
+     "unit": "m^-1",
+     "answer_tex": "q",
+     "precision": {
+      "dp": 4
+     },
+     "signed": true,
+     "hints": [
+      "Keep the downward acceleration sign in the coefficient of $x^2$."
+     ],
+     "worked": [
+      "$q=-g/(2u_x^2)={{q:4}}\\,\\mathrm{m^{-1}}$"
+     ],
+     "mistakes": [
+      {
+       "id": "upward",
+       "change": {
+        "value_of": "qPositive"
+       },
+       "say": "This value matches using upward rather than downward gravitational acceleration."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "equation": {
+   "label": "Find the trajectory equation",
+   "target": "q",
+   "steps": [
+    "eliminate",
+    "coefficients"
+   ],
+   "ask": "Express the trajectory as $y=px+qx^2$: enter both coefficients to four decimal places. The coefficient $p$ is dimensionless and $q$ is in inverse metres.",
+   "subtopic_id": "e66e0d29-e115-4ff1-9cf6-cdc7fef3a251",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "coefficients.p",
+    "coefficients.q"
+   ],
+   "answer_line": "$y=({{p:4}})x+({{q:4}}\\,\\mathrm{m^{-1}})x^2$"
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "equation",
+   "context": "launch_simulation",
+   "params": {
+    "ux": "4 m/s",
+    "uy": "3 m/s",
+    "g": "10 m/s^2"
+   },
+   "expect": {
+    "p": "0.75",
+    "q": "-0.3125"
+   }
+  },
+  {
+   "variant": "equation",
+   "context": "laboratory_launcher",
+   "params": {
+    "ux": "5 m/s",
+    "uy": "4 m/s",
+    "g": "10 m/s^2"
+   },
+   "expect": {
+    "p": "0.8",
+    "q": "-0.2"
+   }
+  },
+  {
+   "variant": "equation",
+   "context": "launch_simulation",
+   "params": {
+    "ux": "10 m/s",
+    "uy": "8 m/s",
+    "g": "10 m/s^2"
+   },
+   "expect": {
+    "p": "0.8",
+    "q": "-0.05"
+   }
+  }
+ ],
+ "constraints": []
+}

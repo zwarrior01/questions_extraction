@@ -21,6 +21,10 @@ require(path.join(NOTES, 'qb-generic.js'));   // registers the generic schema (q
 
 // Whole-chapter representative practice pools; all templates remain in review.
 const PLAN = {
+    'phys11.mip.position_function': {"version": 1, "per": {"v": 6, "a": 6}},
+    'phys11.mip.trajectory_equation': {"version": 1, "per": {"equation": 6}},
+    'phys11.mip.graphical_addition': {"version": 1, "per": {"triangle": 6, "parallelogram": 6}},
+
     'phys11.mip.ucm_transfer': {"version": 1, "per": {"period": 6, "average": 6}},
     // served versions (older versions stay on disk as committed and are listed as retired, for reopening attempts)
     'phys11.mip.proj_level': { version: 3, per: { find_T: 10, find_R: 10 } },

@@ -62,7 +62,7 @@
         'params', 'constraints', 'contexts', 'quantities', 'chain', 'steps', 'variants', 'precision', 'practice_tolerance', 'review',
         'alternatives', 'figure', 'sign_rules', 'fresh', 'reference_cases', 'changes', 'limits_note', 'allowed_numbers', 'seed_per_variant', 'pool_rules', 'given_values', 'syllabus'];
     const LOCAL = ['product', 'sum', 'convert', 'norm2', 'angle2', 'sqrt'];
-    const BUILDERS = ['vector_heading', 'two_vectors', 'river', 'velocity_graph', 'route_grid', 'component_grid'];
+    const BUILDERS = ['vector_heading', 'two_vectors', 'river', 'velocity_graph', 'route_grid', 'component_grid', 'vector_construction'];
     function validate(t) {
         const e = [], need = (c, m) => { if (!c) e.push(m); };
         Object.keys(t).forEach(k => need(TOP.includes(k), `unknown top-level key "${k}"`));
@@ -467,7 +467,7 @@
         }
         inst.alternatives = ((t.alternatives || {})[variant] || []).map(a => ({ label: a.label, target: a.target, value: ctx[a.target], worked: a.worked.map(x => W(fillNums(x, ctx))) }));
         if (inst.alternatives.length) inst.review.alternatives = inst.alternatives.map(a => ({ label: a.label, worked: a.worked }));
-        if (t.figure && (!t.figure.only_variants || t.figure.only_variants.includes(variant))) inst.figure = buildFigure(t.figure, inst, ctx, params);
+        if (t.figure && (!t.figure.only_variants || t.figure.only_variants.includes(variant))) inst.figure = buildFigure(t.figure, inst, ctx, params, t);
         if (v.reflection) inst.reflection = { prompt: W(v.reflection.prompt), points: v.reflection.points.map(p => W(fillNums(p, ctx))) };
         inst.values = ctx;
         inst.label = W(c.label_line || `${c.label}`);
@@ -475,7 +475,16 @@
     }
 
     /* ======================= figures: builders draw from the instance's own values ======================= */
-    function buildFigure(spec, inst, ctx, params) {
+    function buildFigure(spec, inst, ctx, params, t) {
+        if (spec.builder === 'vector_construction') {
+            const labels = t.params.labels.options.find(o=>o.id===params.labels), triangle = inst.variant === 'triangle';
+            const vec = (name, x, y, from) => ({label:name, magnitude:Math.hypot(x,y), angle:Math.atan2(y,x)*180/Math.PI, from});
+            return {type:'vector_construction', mode:inst.variant, components:[ctx.ax,ctx.ay,ctx.bx,ctx.by],
+                params:{vectors:[vec('A',ctx.ax,ctx.ay,'origin'),vec('B',ctx.bx,ctx.by,triangle?'tip:A':'origin')],
+                    show_resultant:false,parallelogram:!triangle,
+                    vertices:[{label:labels.start,x:0,y:0},{label:labels.corner,x:ctx.ax,y:ctx.ay},
+                        {label:labels.end,x:ctx.ax+ctx.bx,y:ctx.ay+ctx.by},...(!triangle?[{label:labels.other,x:ctx.bx,y:ctx.by}]:[])]}};
+        }
         if (spec.builder === 'velocity_graph') return { type: 'velocity_graph', uy: ctx.uy, T: ctx.T, tTop: ctx.tTop };
         if (spec.builder === 'route_grid') return { type: 'route_grid', points: [[ctx.x0, ctx.y0], [ctx.x0 + ctx.a, ctx.y0], [ctx.x0 + ctx.a, ctx.y0 + ctx.b]], close: inst.variant === 'return_trip' };
         if (spec.builder === 'component_grid') return { type: 'component_grid', x: ctx.ax, y: ctx.ay };
@@ -562,10 +571,23 @@
     QX.registerFigure('component_grid', { render: renderCoordinateFigure });
     QX.registerFigure('route_grid', { render: renderCoordinateFigure });
     QX.registerFigure('velocity_graph', { render: renderVelocityGraph });
+    QX.registerFigure('vector_construction', { render: (fig,label) => {
+        const library = root.QXFigures || (typeof require === 'function' ? require('./figures.js') : null);
+        if (!library) throw new Error('The vector figure library is not loaded');
+        return library.render('vectors',fig.params,{id:'qb-vector-construction',label});
+    }});
 
     /* ======================= checks ======================= */
     function check(t, inst) {
         const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail: detail || '' });
+        if (inst.figure && inst.figure.type === 'vector_construction') {
+            const f=inst.figure, a=f.params.vectors[0], b=f.params.vectors[1], c=f.components;
+            const component=(v,k)=>v.magnitude*(k===0?Math.cos:Math.sin)(v.angle*Math.PI/180);
+            ok('construction_vectors', c.every((x,k)=>Math.abs(x-component(k<2?a:b,k%2))<1e-8), 'Arrow lengths/directions equal the stated components');
+            const end=f.params.vertices[2];
+            ok('construction_endpoint',Math.abs(end.x-c[0]-c[2])<1e-8 && Math.abs(end.y-c[1]-c[3])<1e-8,'Endpoint is the vector sum');
+            ok('construction_answer_hidden',f.params.show_resultant===false && b.from===(f.mode==='triangle'?'tip:A':'origin'),'Correct translated construction; no resultant arrow');
+        }
         const v0 = t.variants[inst.variant], v = v0.type === 'spot_error' ? t.variants[v0.source] : v0, c = t.contexts[inst.context], x = inst.values;
         const C = G.compute(inst);
         const tgt = inst.fault ? inst.answer.target : v.target;
