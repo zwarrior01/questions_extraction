@@ -1,0 +1,502 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.ucm_transfer",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Circular motion through different representations",
+ "skill": {
+  "key": "ucm_transfer",
+  "name": "Circular motion through different representations",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.10",
+  "subtopic_ids": [
+   "b5a034ec-f236-4767-a25f-2c9e4bfdcc10"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "r": {
+   "unit": "m",
+   "values": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "period": {
+   "unit": "s",
+   "values": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "v": {
+   "unit": "m/s",
+   "values": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "contexts": {
+  "circular_test_table": {
+   "label": "Circular Test Table",
+   "stem": "A point moves uniformly round a circle of radius {r} with period {period}. Use $\\pi={pi:num}$.",
+   "data": {
+    "pi": "3.14"
+   },
+   "stems": {
+    "average": "A point moves at constant speed {v} on a circle of radius {r}. Over the interval considered, its velocity turns from due east to due north through one-quarter revolution. Use $\\pi={pi:num}$ for arc length. Take east as positive $x$ and north as positive $y$."
+   }
+  },
+  "tracking_simulation": {
+   "label": "Tracking Simulation",
+   "stem": "A point moves uniformly round a circle of radius {r} with period {period}. Use $\\pi={pi:num}$.",
+   "data": {
+    "pi": "3.14"
+   },
+   "stems": {
+    "average": "A point moves at constant speed {v} on a circle of radius {r}. Over the interval considered, its velocity turns from due east to due north through one-quarter revolution. Use $\\pi={pi:num}$ for arc length. Take east as positive $x$ and north as positive $y$."
+   }
+  }
+ },
+ "chain": [
+  {
+   "id": "omega",
+   "local": "product",
+   "unit": "s^-1",
+   "in": {
+    "two": "2",
+    "pi": "pi",
+    "t": "period"
+   },
+   "powers": {
+    "t": -1
+   }
+  },
+  {
+   "id": "speed",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "w": "$omega",
+    "r": "r"
+   }
+  },
+  {
+   "id": "a",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "w": "$omega",
+    "r": "r"
+   },
+   "powers": {
+    "w": 2
+   }
+  },
+  {
+   "id": "quarterT",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "pi": "pi",
+    "r": "r",
+    "half": "0.5",
+    "v": "v"
+   },
+   "powers": {
+    "v": -1
+   }
+  },
+  {
+   "id": "dvx",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "v": "v",
+    "neg": "-1"
+   }
+  },
+  {
+   "id": "dvy",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "v": "v"
+   },
+   "signs": {
+    "v": 1
+   }
+  },
+  {
+   "id": "avgx",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "x": "$dvx",
+    "t": "$quarterT"
+   },
+   "powers": {
+    "t": -1
+   }
+  },
+  {
+   "id": "avgy",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "y": "$dvy",
+    "t": "$quarterT"
+   },
+   "powers": {
+    "t": -1
+   }
+  },
+  {
+   "id": "avgMag",
+   "local": "norm2",
+   "unit": "m/s^2",
+   "in": {
+    "x": "$avgx",
+    "y": "$avgy"
+   }
+  },
+  {
+   "id": "instMag",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "v": "v",
+    "r": "r"
+   },
+   "powers": {
+    "v": 2,
+    "r": -1
+   }
+  }
+ ],
+ "quantities": {
+  "omega": {
+   "tex": "omega"
+  },
+  "speed": {
+   "tex": "speed"
+  },
+  "a": {
+   "tex": "a"
+  },
+  "quarterT": {
+   "tex": "quarterT"
+  },
+  "dvx": {
+   "tex": "dvx"
+  },
+  "dvy": {
+   "tex": "dvy"
+  },
+  "avgx": {
+   "tex": "avgx"
+  },
+  "avgy": {
+   "tex": "avgy"
+  },
+  "avgMag": {
+   "tex": "avgMag"
+  },
+  "instMag": {
+   "tex": "instMag"
+  }
+ },
+ "steps": {
+  "period": {
+   "label": "Convert period to angular speed",
+   "title": "Convert period to angular speed",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "omega",
+     "unit": "s^-1",
+     "answer_tex": "\\omega",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "One revolution covers $2\\pi$ radians in one period."
+     ],
+     "worked": [
+      "$\\omega=2({pi:num})/{period:num}={{omega}}\\,\\mathrm{s^{-1}}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "speed": {
+   "label": "Find speed and acceleration",
+   "title": "Find speed and acceleration",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "speed",
+     "unit": "m/s",
+     "answer_tex": "v",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Use $v=\\omega r$."
+     ],
+     "worked": [
+      "$v={{omega}}({r:num})={{speed}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "a",
+     "unit": "m/s^2",
+     "answer_tex": "a",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Use $a=\\omega^2r$."
+     ],
+     "worked": [
+      "$a={{omega}}^2({r:num})={{a}}\\,\\mathrm{m/s^2}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "elapsed": {
+   "label": "Elapsed time for the turn",
+   "title": "Elapsed time for the turn",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "quarterT",
+     "unit": "s",
+     "answer_tex": "\\Delta t",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "The path length is one-quarter of the circumference."
+     ],
+     "worked": [
+      "$\\Delta t=({pi:num}/2)({r:num})/{v:num}={{quarterT}}\\,\\mathrm{s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "change": {
+   "label": "Calculate the change in velocity",
+   "title": "Calculate the change in velocity",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "avgx",
+     "unit": "m/s^2",
+     "answer_tex": "\\bar a_x",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "Average acceleration is change in velocity divided by elapsed time."
+     ],
+     "worked": [
+      "$\\bar a_x=-{v:num}/{{quarterT}}={{avgx}}\\,\\mathrm{m/s^2}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "avgy",
+     "unit": "m/s^2",
+     "answer_tex": "\\bar a_y",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "The final velocity points north and the initial velocity east."
+     ],
+     "worked": [
+      "$\\bar a_y={v:num}/{{quarterT}}={{avgy}}\\,\\mathrm{m/s^2}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "avgMag",
+     "unit": "m/s^2",
+     "answer_tex": "|\\bar{\\vec a}|",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Use the magnitude of the average-acceleration vector."
+     ],
+     "worked": [
+      "$|\\bar{\\vec a}|=\\sqrt{({{avgx}})^2+({{avgy}})^2}={{avgMag}}\\,\\mathrm{m/s^2}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "instMag",
+     "unit": "m/s^2",
+     "answer_tex": "a_{instant}",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Instantaneous centripetal acceleration uses the current radius and speed."
+     ],
+     "worked": [
+      "$a_{instant}={v:num}^2/{r:num}={{instMag}}\\,\\mathrm{m/s^2}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  }
+ },
+ "variants": {
+  "period": {
+   "label": "From period to speed and acceleration",
+   "target": "a",
+   "steps": [
+    "period",
+    "speed"
+   ],
+   "ask": "Find speed and acceleration magnitude, to two decimal places.",
+   "subtopic_id": "b5a034ec-f236-4767-a25f-2c9e4bfdcc10",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "speed.speed",
+    "speed.a"
+   ]
+  },
+  "average": {
+   "label": "Average versus instantaneous acceleration",
+   "target": "instMag",
+   "steps": [
+    "elapsed",
+    "change"
+   ],
+   "ask": "Find the two average-acceleration components, its magnitude, and the instantaneous-acceleration magnitude, to two decimal places.",
+   "subtopic_id": "b5a034ec-f236-4767-a25f-2c9e4bfdcc10",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "change.avgx",
+    "change.avgy",
+    "change.avgMag",
+    "change.instMag"
+   ]
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "period",
+   "context": "circular_test_table",
+   "params": {
+    "r": "2 m",
+    "period": "4 s",
+    "v": "4 m/s"
+   },
+   "expect": {
+    "omega": "1.57",
+    "speed": "3.14",
+    "a": "4.9298"
+   }
+  },
+  {
+   "variant": "average",
+   "context": "tracking_simulation",
+   "params": {
+    "r": "2 m",
+    "period": "4 s",
+    "v": "4 m/s"
+   },
+   "expect": {
+    "quarterT": "0.785",
+    "avgx": "-5.095541401274",
+    "avgy": "5.095541401274",
+    "avgMag": "7.206183757315134",
+    "instMag": "8"
+   }
+  },
+  {
+   "variant": "period",
+   "context": "tracking_simulation",
+   "params": {
+    "r": "1 m",
+    "period": "3 s",
+    "v": "2 m/s"
+   },
+   "expect": {
+    "speed": "2.093333333333",
+    "a": "4.382044444444"
+   }
+  }
+ ],
+ "constraints": []
+}

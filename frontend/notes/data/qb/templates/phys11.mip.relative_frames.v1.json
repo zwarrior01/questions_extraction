@@ -1,0 +1,626 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.relative_frames",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Rain, moving observers and moving launches",
+ "skill": {
+  "key": "relative_frames",
+  "name": "Rain, moving observers and moving launches",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.7",
+  "subtopic_ids": [
+   "16d649ab-22cf-4b95-a13f-d31e5140bbd1"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "rx": {
+   "unit": "m/s",
+   "values": [
+    -4,
+    -2,
+    0,
+    2,
+    4
+   ]
+  },
+  "down": {
+   "unit": "m/s",
+   "values": [
+    4,
+    6,
+    8,
+    10
+   ]
+  },
+  "observer": {
+   "unit": "m/s",
+   "values": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "ux": {
+   "unit": "m/s",
+   "values": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "uy": {
+   "unit": "m/s",
+   "values": [
+    4,
+    6,
+    8,
+    10
+   ]
+  },
+  "ta": {
+   "unit": "",
+   "values": [
+    0.25,
+    0.5,
+    0.75
+   ]
+  },
+  "tb": {
+   "unit": "",
+   "values": [
+    0.25,
+    0.5,
+    0.75
+   ]
+  }
+ },
+ "contexts": {
+  "moving_cart": {
+   "label": "Moving Cart",
+   "stem": "Rain has ground velocity {rx} east and {down} downward. An observer moves {observer} east at constant speed. Ignore changes in rain speed during the observation.",
+   "data": {
+    "g": "10 m/s^2"
+   },
+   "stems": {
+    "launch": "A platform travels {observer} east at constant speed. Relative to it, an ideal point projectile leaves with components {ux} east and {uy} up. It lands at launch height. Ignore air resistance; use {g}, downward.",
+    "inverse_rain": "Two observers move on level ground at equal speed {observer}, one west and one east. The westbound observer measures the FALLING rain velocity east of downward vertical, with $\\tan\\alpha={ta:num}$. The eastbound observer measures it west of downward vertical, with $\\tan\\beta={tb:num}$. Rain velocity is steady. East is positive $x$."
+   }
+  },
+  "tracking_camera": {
+   "label": "Tracking Camera",
+   "stem": "Rain has ground velocity {rx} east and {down} downward. An observer moves {observer} east at constant speed. Ignore changes in rain speed during the observation.",
+   "data": {
+    "g": "10 m/s^2"
+   },
+   "stems": {
+    "launch": "A platform travels {observer} east at constant speed. Relative to it, an ideal point projectile leaves with components {ux} east and {uy} up. It lands at launch height. Ignore air resistance; use {g}, downward.",
+    "inverse_rain": "Two observers move on level ground at equal speed {observer}, one west and one east. The westbound observer measures the FALLING rain velocity east of downward vertical, with $\\tan\\alpha={ta:num}$. The eastbound observer measures it west of downward vertical, with $\\tan\\beta={tb:num}$. Rain velocity is steady. East is positive $x$."
+   }
+  }
+ },
+ "chain": [
+  {
+   "id": "relx",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "r": "rx",
+    "o": "observer"
+   },
+   "signs": {
+    "r": 1,
+    "o": -1
+   }
+  },
+  {
+   "id": "rainSpeed",
+   "local": "norm2",
+   "unit": "m/s",
+   "in": {
+    "x": "$relx",
+    "y": "down"
+   }
+  },
+  {
+   "id": "tilt",
+   "local": "angle2",
+   "unit": "\u00b0",
+   "in": {
+    "x": "down",
+    "y": "$relx"
+   }
+  },
+  {
+   "id": "groundX",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "x": "ux",
+    "o": "observer"
+   },
+   "signs": {
+    "x": 1,
+    "o": 1
+   }
+  },
+  {
+   "id": "T",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "u": "uy",
+    "two": "2",
+    "g": "g"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "groundRange",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "$groundX",
+    "t": "$T"
+   }
+  },
+  {
+   "id": "observerRange",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "ux",
+    "t": "$T"
+   }
+  },
+  {
+   "id": "tanSum",
+   "local": "sum",
+   "unit": "",
+   "in": {
+    "a": "ta",
+    "b": "tb"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "inverseDown",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "two": "2",
+    "o": "observer",
+    "ts": "$tanSum"
+   },
+   "powers": {
+    "ts": -1
+   }
+  },
+  {
+   "id": "rainEastTerm",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "d": "$inverseDown",
+    "ta": "ta"
+   }
+  },
+  {
+   "id": "inverseEast",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "a": "$rainEastTerm",
+    "o": "observer"
+   },
+   "signs": {
+    "a": 1,
+    "o": -1
+   }
+  }
+ ],
+ "quantities": {
+  "relx": {
+   "tex": "relx"
+  },
+  "rainSpeed": {
+   "tex": "rainSpeed"
+  },
+  "tilt": {
+   "tex": "tilt"
+  },
+  "groundX": {
+   "tex": "groundX"
+  },
+  "T": {
+   "tex": "T"
+  },
+  "groundRange": {
+   "tex": "groundRange"
+  },
+  "observerRange": {
+   "tex": "observerRange"
+  },
+  "tanSum": {
+   "tex": "tanSum"
+  },
+  "inverseDown": {
+   "tex": "inverseDown"
+  },
+  "rainEastTerm": {
+   "tex": "rainEastTerm"
+  },
+  "inverseEast": {
+   "tex": "inverseEast"
+  }
+ },
+ "steps": {
+  "rain": {
+   "label": "Find rain velocity relative to the observer",
+   "title": "Find rain velocity relative to the observer",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "relx",
+     "unit": "m/s",
+     "answer_tex": "v_{rel,x}",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Subtract observer velocity from rain velocity on the same axis."
+     ],
+     "worked": [
+      "$v_{rel,x}={rx:num}-{observer:num}={{relx}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "rainSpeed",
+     "unit": "m/s",
+     "answer_tex": "v_{rel}",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "The downward component is unchanged by a horizontal observer."
+     ],
+     "worked": [
+      "$v_{rel}=\\sqrt{({{relx}})^2+{down:num}^2}={{rainSpeed}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "tilt": {
+   "label": "Choose which way to tilt the umbrella",
+   "title": "Choose which way to tilt the umbrella",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "tilt",
+     "unit": "\u00b0",
+     "answer_tex": "\\phi",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "Find the incoming rain direction. The umbrella leans against horizontal rain motion; a signed angle from vertical needs that reversal."
+     ],
+     "worked": [
+      "$\\phi=\\operatorname{atan2}({{relx}},{down:num})={{tilt}}^\\circ$; a positive umbrella tilt is WEST of upward vertical."
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "ground": {
+   "label": "Transform the horizontal launch velocity",
+   "title": "Transform the horizontal launch velocity",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "groundX",
+     "unit": "m/s",
+     "answer_tex": "u_{ground,x}",
+     "precision": {
+      "exact": true
+     },
+     "signed": false,
+     "hints": [
+      "Add the platform speed to the launch velocity relative to the platform."
+     ],
+     "worked": [
+      "$u_{ground,x}={ux:num}+{observer:num}={{groundX}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "flight": {
+   "label": "Keep the vertical motion unchanged",
+   "title": "Keep the vertical motion unchanged",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "T",
+     "unit": "s",
+     "answer_tex": "T",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "A horizontal frame change does not alter $u_y$."
+     ],
+     "worked": [
+      "$T=2\\times {uy:num}/{g:num}={{T}}\\,\\mathrm{s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "range": {
+   "label": "Compare the two measured ranges",
+   "title": "Compare the two measured ranges",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "groundRange",
+     "unit": "m",
+     "answer_tex": "R_g",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Ground range uses ground horizontal speed."
+     ],
+     "worked": [
+      "$R_g={{groundX}}({{T}})={{groundRange}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "observerRange",
+     "unit": "m",
+     "answer_tex": "R_o",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Observer range uses the horizontal velocity in that frame."
+     ],
+     "worked": [
+      "$R_o={ux:num}({{T}})={{observerRange}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "inverse": {
+   "label": "Reconstruct the ground-frame rain velocity",
+   "title": "Reconstruct the ground-frame rain velocity",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "inverseDown",
+     "unit": "m/s",
+     "answer_tex": "v_{down}",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "For observers moving in opposite directions, add the two relative horizontal components: $2V=v_{down}(\\tan\\alpha+\\tan\\beta)$."
+     ],
+     "worked": [
+      "$v_{down}=2({observer:num})/({ta:num}+{tb:num})={{inverseDown}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "inverseEast",
+     "unit": "m/s",
+     "answer_tex": "v_{east}",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "For the westbound observer, $v_{east}+V=v_{down}\\tan\\alpha$."
+     ],
+     "worked": [
+      "$v_{east}={{inverseDown}}({ta:num})-{observer:num}={{inverseEast}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  }
+ },
+ "variants": {
+  "rain": {
+   "label": "Rain and a moving observer",
+   "target": "tilt",
+   "steps": [
+    "rain",
+    "tilt"
+   ],
+   "ask": "Find relative horizontal rain velocity, relative rain speed and signed umbrella tilt. Positive tilt is WEST of upward vertical; negative is EAST. Round speed and angle to two decimal places.",
+   "subtopic_id": "16d649ab-22cf-4b95-a13f-d31e5140bbd1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "rain.relx",
+    "rain.rainSpeed",
+    "tilt.tilt"
+   ]
+  },
+  "launch": {
+   "label": "Launch from a moving platform",
+   "target": "observerRange",
+   "steps": [
+    "ground",
+    "flight",
+    "range"
+   ],
+   "ask": "Find flight time, ground range and range relative to the platform, to two decimal places.",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "flight.T",
+    "range.groundRange",
+    "range.observerRange"
+   ]
+  },
+  "inverse_rain": {
+   "label": "Infer rain motion from two observations",
+   "target": "inverseEast",
+   "steps": [
+    "inverse"
+   ],
+   "ask": "Find the downward speed and signed eastward velocity of the rain in the ground frame, to two decimal places.",
+   "subtopic_id": "16d649ab-22cf-4b95-a13f-d31e5140bbd1",
+   "level": "advanced",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "inverse.inverseDown",
+    "inverse.inverseEast"
+   ]
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "rain",
+   "context": "moving_cart",
+   "params": {
+    "rx": "4 m/s",
+    "down": "4 m/s",
+    "observer": "1 m/s",
+    "ux": "3 m/s",
+    "uy": "4 m/s",
+    "ta": "0.5",
+    "tb": "0.5"
+   },
+   "expect": {
+    "relx": "3",
+    "rainSpeed": "5",
+    "tilt": "36.869897645844"
+   }
+  },
+  {
+   "variant": "launch",
+   "context": "tracking_camera",
+   "params": {
+    "rx": "4 m/s",
+    "down": "4 m/s",
+    "observer": "1 m/s",
+    "ux": "3 m/s",
+    "uy": "4 m/s",
+    "ta": "0.5",
+    "tb": "0.5"
+   },
+   "expect": {
+    "T": "0.8",
+    "groundRange": "3.2",
+    "observerRange": "2.4"
+   }
+  },
+  {
+   "variant": "rain",
+   "context": "moving_cart",
+   "params": {
+    "rx": "-2 m/s",
+    "down": "6 m/s",
+    "observer": "2 m/s",
+    "ux": "3 m/s",
+    "uy": "4 m/s",
+    "ta": "0.5",
+    "tb": "0.5"
+   },
+   "expect": {
+    "relx": "-4",
+    "rainSpeed": "7.211102550928",
+    "tilt": "-33.69006752598"
+   }
+  },
+  {
+   "variant": "inverse_rain",
+   "context": "moving_cart",
+   "params": {
+    "rx": "4 m/s",
+    "down": "4 m/s",
+    "observer": "3 m/s",
+    "ux": "3 m/s",
+    "uy": "4 m/s",
+    "ta": "0.5",
+    "tb": "0.3333333333333333"
+   },
+   "expect": {
+    "inverseDown": "7.2",
+    "inverseEast": "0.6"
+   }
+  }
+ ],
+ "constraints": []
+}

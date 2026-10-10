@@ -1,0 +1,900 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.vec_products",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Scalar and vector products",
+ "skill": {
+  "key": "vec_products",
+  "name": "Scalar and vector products",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.5",
+  "subtopic_ids": [
+   "407e7cc9-497d-45db-b2ea-9c09199d9ed1"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "ax": {
+   "unit": "m",
+   "values": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "ay": {
+   "unit": "m",
+   "values": [
+    -4,
+    -2,
+    2,
+    4
+   ]
+  },
+  "bx": {
+   "unit": "m",
+   "values": [
+    -5,
+    -3,
+    3,
+    5
+   ]
+  },
+  "by": {
+   "unit": "m",
+   "values": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "az": {
+   "unit": "m",
+   "values": [
+    -3,
+    -1,
+    1,
+    3
+   ]
+  },
+  "bz": {
+   "unit": "m",
+   "values": [
+    -3,
+    -1,
+    1,
+    3
+   ]
+  },
+  "cx": {
+   "unit": "m",
+   "values": [
+    -3,
+    -1,
+    1,
+    3
+   ]
+  },
+  "cy": {
+   "unit": "m",
+   "values": [
+    -3,
+    -1,
+    1,
+    3
+   ]
+  },
+  "cz": {
+   "unit": "m",
+   "values": [
+    -3,
+    -1,
+    1,
+    3
+   ]
+  }
+ },
+ "contexts": {
+  "geometry_lab": {
+   "label": "Geometry Lab",
+   "stem": "Two displacement vectors in a right-handed coordinate system are $\\vec A={ij:ax,ay}\\,\\mathrm{m}$ and $\\vec B={ij:bx,by}\\,\\mathrm{m}$. Positive $\\hat k$ points out of the page.",
+   "data": {},
+   "stems": {
+    "triple": "For this three-dimensional extension, $\\vec A=({ax:num},{ay:num},{az:num})\\,\\mathrm{m}$, $\\vec B=({bx:num},{by:num},{bz:num})\\,\\mathrm{m}$ and $\\vec C=({cx:num},{cy:num},{cz:num})\\,\\mathrm{m}$. Entries are Cartesian $(x,y,z)$ components in a right-handed system.",
+    "matching": "Two displacement vectors in a right-handed coordinate system are $\\vec A={ij:ax,ay}\\,\\mathrm{m}$ and $\\vec B={ij:bx,by}\\,\\mathrm{m}$. Positive $\\hat k$ points out of the page. Let $C_z$ be the coefficient of $\\hat k$ in $\\vec A\\times\\vec B$, and $\\phi$ the angle between $\\vec A$ and $\\vec B$ in $[0^\\circ,180^\\circ]$."
+   }
+  },
+  "mapping_tool": {
+   "label": "Mapping Tool",
+   "stem": "Two displacement vectors in a right-handed coordinate system are $\\vec A={ij:ax,ay}\\,\\mathrm{m}$ and $\\vec B={ij:bx,by}\\,\\mathrm{m}$. Positive $\\hat k$ points out of the page.",
+   "data": {},
+   "stems": {
+    "triple": "For this three-dimensional extension, $\\vec A=({ax:num},{ay:num},{az:num})\\,\\mathrm{m}$, $\\vec B=({bx:num},{by:num},{bz:num})\\,\\mathrm{m}$ and $\\vec C=({cx:num},{cy:num},{cz:num})\\,\\mathrm{m}$. Entries are Cartesian $(x,y,z)$ components in a right-handed system.",
+    "matching": "Two displacement vectors in a right-handed coordinate system are $\\vec A={ij:ax,ay}\\,\\mathrm{m}$ and $\\vec B={ij:bx,by}\\,\\mathrm{m}$. Positive $\\hat k$ points out of the page. Let $C_z$ be the coefficient of $\\hat k$ in $\\vec A\\times\\vec B$, and $\\phi$ the angle between $\\vec A$ and $\\vec B$ in $[0^\\circ,180^\\circ]$."
+   }
+  }
+ },
+ "chain": [
+  {
+   "id": "xx",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "a": "ax",
+    "b": "bx"
+   }
+  },
+  {
+   "id": "yy",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "a": "ay",
+    "b": "by"
+   }
+  },
+  {
+   "id": "dot",
+   "local": "sum",
+   "unit": "m^2",
+   "in": {
+    "a": "$xx",
+    "b": "$yy"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "xy",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "a": "ax",
+    "b": "by"
+   }
+  },
+  {
+   "id": "yx",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "a": "ay",
+    "b": "bx"
+   }
+  },
+  {
+   "id": "cross",
+   "local": "sum",
+   "unit": "m^2",
+   "in": {
+    "a": "$xy",
+    "b": "$yx"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "crosssq",
+   "local": "product",
+   "unit": "m^4",
+   "in": {
+    "a": "$cross"
+   },
+   "powers": {
+    "a": 2
+   }
+  },
+  {
+   "id": "crossmag",
+   "local": "norm2",
+   "unit": "m^2",
+   "in": {
+    "x": "$cross",
+    "y": "0 m^2"
+   }
+  },
+  {
+   "id": "angle",
+   "local": "angle2",
+   "unit": "\u00b0",
+   "in": {
+    "x": "$dot",
+    "y": "$crossmag"
+   }
+  },
+  {
+   "id": "negativeDot",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "d": "$dot",
+    "neg": "-1"
+   }
+  },
+  {
+   "id": "negativeCross",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "c": "$cross",
+    "neg": "-1"
+   }
+  },
+  {
+   "id": "angleZero",
+   "local": "sum",
+   "unit": "\u00b0",
+   "in": {
+    "a": "0 \u00b0"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "angleRight",
+   "local": "sum",
+   "unit": "\u00b0",
+   "in": {
+    "a": "90 \u00b0"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "angleStraight",
+   "local": "sum",
+   "unit": "\u00b0",
+   "in": {
+    "a": "180 \u00b0"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "yz",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "y": "by",
+    "z": "cz"
+   }
+  },
+  {
+   "id": "zy",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "z": "bz",
+    "y": "cy"
+   }
+  },
+  {
+   "id": "bcx",
+   "local": "sum",
+   "unit": "m^2",
+   "in": {
+    "a": "$yz",
+    "b": "$zy"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "zx",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "z": "bz",
+    "x": "cx"
+   }
+  },
+  {
+   "id": "xz",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "x": "bx",
+    "z": "cz"
+   }
+  },
+  {
+   "id": "bcy",
+   "local": "sum",
+   "unit": "m^2",
+   "in": {
+    "a": "$zx",
+    "b": "$xz"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "xyc",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "x": "bx",
+    "y": "cy"
+   }
+  },
+  {
+   "id": "yxc",
+   "local": "product",
+   "unit": "m^2",
+   "in": {
+    "y": "by",
+    "x": "cx"
+   }
+  },
+  {
+   "id": "bcz",
+   "local": "sum",
+   "unit": "m^2",
+   "in": {
+    "a": "$xyc",
+    "b": "$yxc"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "tx",
+   "local": "product",
+   "unit": "m^3",
+   "in": {
+    "x": "ax",
+    "c": "$bcx"
+   }
+  },
+  {
+   "id": "ty",
+   "local": "product",
+   "unit": "m^3",
+   "in": {
+    "y": "ay",
+    "c": "$bcy"
+   }
+  },
+  {
+   "id": "tz",
+   "local": "product",
+   "unit": "m^3",
+   "in": {
+    "z": "az",
+    "c": "$bcz"
+   }
+  },
+  {
+   "id": "triple",
+   "local": "sum",
+   "unit": "m^3",
+   "in": {
+    "x": "$tx",
+    "y": "$ty",
+    "z": "$tz"
+   },
+   "signs": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   }
+  }
+ ],
+ "quantities": {
+  "xx": {
+   "tex": "xx"
+  },
+  "yy": {
+   "tex": "yy"
+  },
+  "dot": {
+   "tex": "dot"
+  },
+  "xy": {
+   "tex": "xy"
+  },
+  "yx": {
+   "tex": "yx"
+  },
+  "cross": {
+   "tex": "cross"
+  },
+  "crosssq": {
+   "tex": "crosssq"
+  },
+  "crossmag": {
+   "tex": "crossmag"
+  },
+  "angle": {
+   "tex": "angle"
+  },
+  "negativeDot": {
+   "tex": "negativeDot"
+  },
+  "negativeCross": {
+   "tex": "negativeCross"
+  },
+  "angleZero": {
+   "tex": "angleZero"
+  },
+  "angleRight": {
+   "tex": "angleRight"
+  },
+  "angleStraight": {
+   "tex": "angleStraight"
+  },
+  "yz": {
+   "tex": "yz"
+  },
+  "zy": {
+   "tex": "zy"
+  },
+  "bcx": {
+   "tex": "bcx"
+  },
+  "zx": {
+   "tex": "zx"
+  },
+  "xz": {
+   "tex": "xz"
+  },
+  "bcy": {
+   "tex": "bcy"
+  },
+  "xyc": {
+   "tex": "xyc"
+  },
+  "yxc": {
+   "tex": "yxc"
+  },
+  "bcz": {
+   "tex": "bcz"
+  },
+  "tx": {
+   "tex": "tx"
+  },
+  "ty": {
+   "tex": "ty"
+  },
+  "tz": {
+   "tex": "tz"
+  },
+  "triple": {
+   "tex": "triple"
+  }
+ },
+ "steps": {
+  "dot": {
+   "label": "Calculate the scalar product",
+   "title": "Calculate the scalar product",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "dot",
+     "unit": "m^2",
+     "answer_tex": "\\vec A\\cdot\\vec B",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Multiply like components, then add."
+     ],
+     "worked": [
+      "$\\vec A\\cdot\\vec B={ax:num}({bx:num})+{ay:num}({by:num})={{dot}}\\,\\mathrm{m^2}$"
+     ],
+     "mistakes": [
+      {
+       "id": "cross_instead",
+       "change": {
+        "value_of": "cross"
+       },
+       "say": "This matches the vector product component instead of the scalar product."
+      }
+     ]
+    }
+   ]
+  },
+  "cross": {
+   "label": "Calculate the signed perpendicular component",
+   "title": "Calculate the signed perpendicular component",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "cross",
+     "unit": "m^2",
+     "answer_tex": "C_z",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Use $C_z=A_xB_y-A_yB_x$; order matters."
+     ],
+     "worked": [
+      "$C_z={ax:num}({by:num})-{ay:num}({bx:num})={{cross}}\\,\\mathrm{m^2}$"
+     ],
+     "mistakes": [
+      {
+       "id": "dot_instead",
+       "change": {
+        "value_of": "dot"
+       },
+       "say": "This matches the scalar product instead of the vector product."
+      }
+     ]
+    }
+   ]
+  },
+  "angle": {
+   "label": "Find the angle from both products",
+   "title": "Find the angle from both products",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "angle",
+     "unit": "\u00b0",
+     "answer_tex": "\\phi",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "The pair $(\\vec A\\cdot\\vec B,|\\vec A\\times\\vec B|)$ sets an angle between 0 and 180 degrees."
+     ],
+     "worked": [
+      "$\\phi=\\operatorname{atan2}(|{{cross}}|,{{dot}})={{angle}}^\\circ$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "match": {
+   "label": "Match each quantity to its value",
+   "title": "Match each quantity to its value",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "dot",
+     "unit": "m^2",
+     "answer_tex": "\\vec A\\cdot\\vec B",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Multiply like components, then add."
+     ],
+     "worked": [
+      "$\\vec A\\cdot\\vec B={ax:num}({bx:num})+{ay:num}({by:num})={{dot}}\\,\\mathrm{m^2}$"
+     ],
+     "mistakes": [
+      {
+       "id": "cross_instead",
+       "change": {
+        "value_of": "cross"
+       },
+       "say": "This is the vector product component."
+      },
+      {
+       "id": "negative_dot",
+       "change": {
+        "value_of": "negativeDot"
+       },
+       "say": "This reverses the sign of the scalar product."
+      },
+      {
+       "id": "x_only",
+       "change": {
+        "value_of": "xx"
+       },
+       "say": "This leaves out the product of the y components."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "cross",
+     "unit": "m^2",
+     "answer_tex": "C_z",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Use $C_z=A_xB_y-A_yB_x$; order matters."
+     ],
+     "worked": [
+      "$C_z={ax:num}({by:num})-{ay:num}({bx:num})={{cross}}\\,\\mathrm{m^2}$"
+     ],
+     "mistakes": [
+      {
+       "id": "dot_instead",
+       "change": {
+        "value_of": "dot"
+       },
+       "say": "This is the scalar product."
+      },
+      {
+       "id": "order_reversed",
+       "change": {
+        "value_of": "negativeCross"
+       },
+       "say": "This gives the product in the opposite order."
+      },
+      {
+       "id": "term_omitted",
+       "change": {
+        "value_of": "xy"
+       },
+       "say": "This leaves out the second term in the determinant."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "angle",
+     "unit": "\u00b0",
+     "answer_tex": "\\phi",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "The pair $(\\vec A\\cdot\\vec B,|\\vec A\\times\\vec B|)$ sets an angle between 0 and 180 degrees."
+     ],
+     "worked": [
+      "$\\phi=\\operatorname{atan2}(|{{cross}}|,{{dot}})={{angle}}^\\circ$"
+     ],
+     "mistakes": [
+      {
+       "id": "parallel",
+       "change": {
+        "value_of": "angleZero"
+       },
+       "say": "This would describe same-direction parallel vectors."
+      },
+      {
+       "id": "perpendicular",
+       "change": {
+        "value_of": "angleRight"
+       },
+       "say": "This would require zero dot product."
+      },
+      {
+       "id": "opposite",
+       "change": {
+        "value_of": "angleStraight"
+       },
+       "say": "This would describe opposite parallel vectors."
+      }
+     ]
+    }
+   ]
+  },
+  "triple": {
+   "label": "Compute the scalar triple product",
+   "title": "Compute the scalar triple product",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "triple",
+     "unit": "m^3",
+     "answer_tex": "S",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Form $\\vec B\\times\\vec C$ with the signed determinant, then dot it with $\\vec A$. A zero result means the three vectors span at most a plane."
+     ],
+     "worked": [
+      "$S=A_x(B_yC_z-B_zC_y)+A_y(B_zC_x-B_xC_z)+A_z(B_xC_y-B_yC_x)={{triple}}\\,\\mathrm{m^3}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  }
+ },
+ "variants": {
+  "products": {
+   "label": "Dot and cross products",
+   "target": "cross",
+   "steps": [
+    "dot",
+    "cross"
+   ],
+   "ask": "Find the scalar product and the signed $\\hat k$ component of $\\vec A\\times\\vec B$.",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "dot.dot",
+    "cross.cross"
+   ]
+  },
+  "angle": {
+   "label": "Angle between two vectors",
+   "target": "angle",
+   "steps": [
+    "dot",
+    "cross",
+    "angle"
+   ],
+   "ask": "Find the angle between the vectors, from 0 to 180 degrees, to two decimal places.",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration."
+  },
+  "matching": {
+   "label": "Match the products and angle",
+   "target": "angle",
+   "steps": [
+    "match"
+   ],
+   "ask": "Match the scalar product, the signed vector product component, and the angle to their values. Select one value in EACH row.",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "match.dot",
+    "match.cross",
+    "match.angle"
+   ],
+   "answer_format": "matching"
+  },
+  "triple": {
+   "label": "Three-dimensional vector extension",
+   "target": "triple",
+   "steps": [
+    "triple"
+   ],
+   "ask": "Find $\\vec A\\cdot(\\vec B\\times\\vec C)$ exactly.",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "level": "advanced",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "reflection": {
+    "prompt": "What would a zero scalar triple product tell you about these three vectors?",
+    "points": [
+     "The determinant is zero if the three vectors are linearly dependent.",
+     "Their span has dimension at most two; this includes zero or parallel vectors."
+    ]
+   }
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "products",
+   "context": "geometry_lab",
+   "params": {
+    "ax": "3 m",
+    "ay": "4 m",
+    "bx": "4 m",
+    "by": "-3 m",
+    "az": "1 m",
+    "bz": "1 m",
+    "cx": "1 m",
+    "cy": "1 m",
+    "cz": "1 m"
+   },
+   "expect": {
+    "dot": "0",
+    "cross": "-25"
+   }
+  },
+  {
+   "variant": "angle",
+   "context": "mapping_tool",
+   "params": {
+    "ax": "3 m",
+    "ay": "4 m",
+    "bx": "4 m",
+    "by": "-3 m",
+    "az": "1 m",
+    "bz": "1 m",
+    "cx": "1 m",
+    "cy": "1 m",
+    "cz": "1 m"
+   },
+   "expect": {
+    "angle": "90"
+   }
+  },
+  {
+   "variant": "angle",
+   "context": "geometry_lab",
+   "params": {
+    "ax": "3 m",
+    "ay": "4 m",
+    "bx": "3 m",
+    "by": "4 m",
+    "az": "1 m",
+    "bz": "1 m",
+    "cx": "1 m",
+    "cy": "1 m",
+    "cz": "1 m"
+   },
+   "expect": {
+    "angle": "0"
+   }
+  },
+  {
+   "variant": "triple",
+   "context": "geometry_lab",
+   "params": {
+    "ax": "1 m",
+    "ay": "2 m",
+    "bx": "2 m",
+    "by": "-1 m",
+    "az": "3 m",
+    "bz": "1 m",
+    "cx": "1 m",
+    "cy": "3 m",
+    "cz": "-2 m"
+   },
+   "expect": {
+    "triple": "30"
+   }
+  }
+ ],
+ "constraints": []
+}

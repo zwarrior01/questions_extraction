@@ -1,0 +1,389 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.graph_vyt",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Reading a projectile velocity graph",
+ "skill": {
+  "key": "graph_vyt",
+  "name": "Reading a projectile velocity graph",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.9",
+  "subtopic_ids": [
+   "e66e0d29-e115-4ff1-9cf6-cdc7fef3a251"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "uy": {
+   "unit": "m/s",
+   "values": [
+    6,
+    8,
+    10,
+    12,
+    14
+   ]
+  },
+  "g": {
+   "unit": "m/s^2",
+   "values": [
+    10
+   ]
+  },
+  "ux": {
+   "unit": "m/s",
+   "values": [
+    4,
+    6,
+    8,
+    10
+   ]
+  }
+ },
+ "contexts": {
+  "motion_logger": {
+   "label": "Motion Logger",
+   "stem": "A nonvertical projectile lands at its launch level. The plot shows its vertical velocity against time. Ignore air resistance; {g} acts downward. Horizontal velocity is {ux}.",
+   "data": {}
+  },
+  "simulation_plot": {
+   "label": "Simulation Plot",
+   "stem": "A nonvertical projectile lands at its launch level. The plot shows its vertical velocity against time. Ignore air resistance; {g} acts downward. Horizontal velocity is {ux}.",
+   "data": {}
+  }
+ },
+ "chain": [
+  {
+   "id": "tTop",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "u": "uy",
+    "g": "g"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "T",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "u": "uy",
+    "two": "2",
+    "g": "g"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "H",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "uy",
+    "g": "g",
+    "half": "0.5"
+   },
+   "powers": {
+    "u": 2,
+    "g": -1
+   }
+  },
+  {
+   "id": "R",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "ux",
+    "t": "$T"
+   }
+  },
+  {
+   "id": "Htwice",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "h": "$H",
+    "two": "2"
+   }
+  },
+  {
+   "id": "Hhalf",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "h": "$H",
+    "half": "0.5"
+   }
+  },
+  {
+   "id": "Hfour",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "h": "$H",
+    "four": "4"
+   }
+  }
+ ],
+ "quantities": {
+  "tTop": {
+   "tex": "tTop"
+  },
+  "T": {
+   "tex": "T"
+  },
+  "H": {
+   "tex": "H"
+  },
+  "R": {
+   "tex": "R"
+  },
+  "Htwice": {
+   "tex": "Htwice"
+  },
+  "Hhalf": {
+   "tex": "Hhalf"
+  },
+  "Hfour": {
+   "tex": "Hfour"
+  }
+ },
+ "steps": {
+  "time": {
+   "label": "Read the zero crossing",
+   "title": "Read the zero crossing",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "tTop",
+     "unit": "s",
+     "answer_tex": "t_{top}",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Use the time-axis crossing, where vertical velocity is zero."
+     ],
+     "worked": [
+      "$t_{top}=u_y/g={uy:num}/{g:num}={{tTop}}\\,\\mathrm{s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "flight": {
+   "label": "Use signed area for the landing condition",
+   "title": "Use signed area for the landing condition",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "T",
+     "unit": "s",
+     "answer_tex": "T",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "At the launch level, the positive and negative areas under the graph cancel."
+     ],
+     "worked": [
+      "$T=2t_{top}={{T}}\\,\\mathrm{s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "top_only",
+       "change": {
+        "value_of": "tTop"
+       },
+       "say": "This is the time to the highest point, not the complete flight."
+      }
+     ]
+    }
+   ]
+  },
+  "area": {
+   "label": "Find the maximum height from graph area",
+   "title": "Find the maximum height from graph area",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "H",
+     "unit": "m",
+     "answer_tex": "H",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Height gained is the triangular area above the time axis."
+     ],
+     "worked": [
+      "$H=\\frac12 u_y t_{top}=\\frac12({uy:num})({{tTop}})={{H}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "rectangle",
+       "change": {
+        "value_of": "Htwice"
+       },
+       "say": "This uses a rectangle instead of the triangular area."
+      },
+      {
+       "id": "extra_half",
+       "change": {
+        "value_of": "Hhalf"
+       },
+       "say": "This halves the triangular area a second time."
+      },
+      {
+       "id": "full_flight_rectangle",
+       "change": {
+        "value_of": "Hfour"
+       },
+       "say": "This uses a full-flight rectangle; signed areas must be treated separately."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "flight": {
+   "label": "Time of flight from a velocity graph",
+   "target": "T",
+   "steps": [
+    "time",
+    "flight"
+   ],
+   "ask": "Use the graph to find time to the highest point and total flight time, in seconds to two decimal places.",
+   "subtopic_id": "e66e0d29-e115-4ff1-9cf6-cdc7fef3a251",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "time.tTop",
+    "flight.T"
+   ]
+  },
+  "height": {
+   "label": "Height from area under a graph",
+   "target": "H",
+   "steps": [
+    "time",
+    "area"
+   ],
+   "ask": "Use the graph to find maximum height above launch, in metres to two decimal places.",
+   "subtopic_id": "e39f37c3-38f3-42e5-acae-76db575a6438",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration."
+  },
+  "height_mcq": {
+   "label": "Height from graph: multiple choice",
+   "target": "H",
+   "steps": [
+    "time",
+    "area"
+   ],
+   "ask": "Choose the maximum height above launch from the four options.",
+   "subtopic_id": "e39f37c3-38f3-42e5-acae-76db575a6438",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "answer_format": "mcq"
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "flight",
+   "context": "motion_logger",
+   "params": {
+    "uy": "8 m/s",
+    "g": "10 m/s^2",
+    "ux": "6 m/s"
+   },
+   "expect": {
+    "tTop": "0.8",
+    "T": "1.6"
+   }
+  },
+  {
+   "variant": "height",
+   "context": "simulation_plot",
+   "params": {
+    "uy": "8 m/s",
+    "g": "10 m/s^2",
+    "ux": "6 m/s"
+   },
+   "expect": {
+    "H": "3.2"
+   }
+  },
+  {
+   "variant": "height",
+   "context": "motion_logger",
+   "params": {
+    "uy": "12 m/s",
+    "g": "10 m/s^2",
+    "ux": "8 m/s"
+   },
+   "expect": {
+    "H": "7.2"
+   }
+  }
+ ],
+ "constraints": [],
+ "figure": {
+  "builder": "velocity_graph",
+  "needs": [
+   "uy",
+   "T",
+   "tTop"
+  ]
+ }
+}

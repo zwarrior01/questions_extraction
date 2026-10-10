@@ -14,14 +14,14 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
     <link rel="stylesheet" href="notes.css?v=20">
     <link rel="stylesheet" href="solve-guided.css?v=4">
-    <link rel="stylesheet" href="qb-solve.css?v=5">
+    <link rel="stylesheet" href="qb-solve.css?v=6">
     <script defer src="math-core.js?v=1"></script>
     <script defer src="math-quantity.js?v=12"></script>
     <script defer src="math-formulas.js?v=7"></script>
-    <script defer src="solve-guided.js?v=7"></script>
+    <script defer src="solve-guided.js?v=8"></script>
     <script defer src="qb-core.js?v=4"></script>
-    <script defer src="qb-generic.js?v=4"></script>
-    <script defer src="qb-solve.js?v=5"></script>
+    <script defer src="qb-generic.js?v=5"></script>
+    <script defer src="qb-solve.js?v=6"></script>
 </head>
 <body>
 <main class="qbp">
@@ -90,17 +90,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         }).join('');
     }
 
-    function open(id, mode, fromRecord, scroll = true) {
+    function open(id, mode, fromRecord, scroll = true, recordId = null) {
         const hit = byId[id];
         if (!hit) return;
         const box = $('qbp-act');
         // reopening continues the latest unfinished attempt on this exact instance
         const latest = QXQBRecords.latest(id, mode);
-        const record = latest && latest.status === 'in_progress' ? latest : null;
+        const saved = recordId && QXQBRecords.get(recordId);
+        const record = saved && saved.instance_id === id && saved.kind === mode ? saved : latest && latest.status === 'in_progress' ? latest : null;
         box.innerHTML = '';
         const app = document.createElement('div');
         box.appendChild(app);
-        QXQBSolve.mount(app, hit.inst, { mode, record, fromRecord, onRecord: renderRecords,
+        QXQBSolve.mount(app, hit.inst, { mode, record, fromRecord, onRecord: r => {
+            renderRecords();
+            const u = new URL(location.href);
+            if (u.searchParams.get('r') !== r.record_id) { u.searchParams.set('r', r.record_id); history.replaceState(null, '', u); }
+        },
             onFresh: (inst, rec) => {
                 const seen = QXQBRecords.all().map(r => r.instance_id);
                 const next = QX.freshFor(inst, hit.pool.instances, seen) || QX.freshFor(inst, hit.pool.instances, [inst.id]);
@@ -115,7 +120,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const recs = QXQBRecords.all().sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
         $('qbp-recs').innerHTML = recs.length ? `<table><tr><th>Kind</th><th>Instance</th><th>Template</th><th>Status</th><th>Outcome</th><th>First attempt (no help)</th><th>Close (not exact)</th><th>Hints</th><th>Worked</th><th>Unrecognised</th><th>Model calls</th></tr>${recs.map(r => {
             const ps = Object.values(r.parts);
-            const reopen = byId[r.instance_id] ? `<button type="button" class="gd-btn quiet" data-open="${esc(r.instance_id)}" data-mode="${esc(r.kind)}">Reopen</button>${byId[r.instance_id].pool.retired ? ' <span class="gd-sub">(earlier version)</span>' : ''}` : '<span class="gd-sub">not available</span>';
+            const reopen = byId[r.instance_id] ? `<button type="button" class="gd-btn quiet" data-open="${esc(r.instance_id)}" data-mode="${esc(r.kind)}" data-record="${esc(r.record_id)}">Reopen</button>${byId[r.instance_id].pool.retired ? ' <span class="gd-sub">(earlier version)</span>' : ''}` : '<span class="gd-sub">not available</span>';
             return `<tr><td>${esc(r.kind)}</td><td><code>${esc(r.instance_id.split(':').slice(1).join(':'))}</code> ${reopen}</td><td>${esc(r.template_id)}@${r.template_version}</td><td>${esc(r.status)}</td><td>${esc(r.outcome || '')}</td>
                 <td>${r.kind === 'check' ? (r.first_attempt_correct === null ? (r.help_requested ? 'none (help first)' : '–') : r.first_attempt_correct ? 'correct' : 'not correct') : 'n/a'}</td>
                 <td>${ps.filter(p => p.close).length}</td><td>${ps.reduce((n, p) => n + (p.hints || 0), 0)}</td><td>${ps.filter(p => p.worked).length}</td><td>${ps.reduce((n, p) => n + (p.unrecognised || []).length, 0)}</td><td>${r.llm_calls}</td></tr>`;
@@ -124,7 +129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.addEventListener('click', e => {
         const b = e.target.closest('[data-open]');
-        if (b) open(b.dataset.open, b.dataset.mode);
+        if (b) open(b.dataset.open, b.dataset.mode, null, true, b.dataset.record || null);
     });
     $('qbp-export').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(QXQBRecords.export(), null, 1)], { type: 'application/json' });
@@ -134,7 +139,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     renderFamilies(); renderRecords();
     const qp = new URLSearchParams(location.search);
-    if (qp.get('i') && byId[qp.get('i')]) open(qp.get('i'), qp.get('mode') === 'check' ? 'check' : 'guided', null, false);
+    const saved = qp.get('r') && QXQBRecords.get(qp.get('r'));
+    if (saved && byId[saved.instance_id]) open(saved.instance_id, saved.kind, null, false, saved.record_id);
+    else if (qp.get('i') && byId[qp.get('i')]) open(qp.get('i'), qp.get('mode') === 'check' ? 'check' : 'guided', null, false);
 });
 </script>
 </body>

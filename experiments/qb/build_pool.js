@@ -19,8 +19,9 @@ const QB = path.join(NOTES, 'data/qb');
 const QX = require(path.join(NOTES, 'qb-core.js'));
 require(path.join(NOTES, 'qb-generic.js'));   // registers the generic schema (qx-qb-template/v2)
 
-// the reduced Phase A: ~20 numerical (10 per variant) and 10 conceptual (5 per variant)
+// Whole-chapter representative practice pools; all templates remain in review.
 const PLAN = {
+    'phys11.mip.ucm_transfer': {"version": 1, "per": {"period": 6, "average": 6}},
     // served versions (older versions stay on disk as committed and are listed as retired, for reopening attempts)
     'phys11.mip.proj_level': { version: 3, per: { find_T: 10, find_R: 10 } },
     'phys11.mip.va_dir': { version: 2, per: { projectile: 5, ucm: 5 } },
@@ -31,8 +32,16 @@ const PLAN = {
     'phys11.mip.proj_compare': { version: 2, per: { compare: 6 } },
     'phys11.mip.ucm_num': { version: 2, per: { find_a: 4, find_a_rpm: 4, spot_error: 4 } },
     // stage 2 (2026-10-10)
-    'phys11.mip.xy_const': { version: 1, per: { velocity: 4, position: 4, displacement: 4, parallel: 4, spot_error: 4 } },
-    'phys11.mip.proj_constrained': { version: 1, per: { clear: 6, two_angles: 4, possible: 6 } }
+    'phys11.mip.xy_const': {"version": 2, "per": {"velocity": 4, "position": 4, "displacement": 4, "parallel": 4, "spot_error": 4, "position_distance": 4}},
+    'phys11.mip.proj_constrained': { version: 1, per: { clear: 6, two_angles: 4, possible: 6 } },
+    'phys11.mip.vec_basics': {"version": 1, "per": {"classify": 6, "scale": 6, "add": 6, "subtract": 6, "unit": 6, "diagram": 6}},
+    'phys11.mip.motion_statements': {"version": 1, "per": {"vectors": 6, "speed": 6, "acceleration": 6, "assertion_reason": 8}},
+    'phys11.mip.vec_products': {"version": 1, "per": {"products": 6, "angle": 6, "matching": 6, "triple": 6}},
+    'phys11.mip.disp_2d': {"version": 1, "per": {"displacement": 6, "averages": 6, "return_trip": 6}},
+    'phys11.mip.graph_vyt': {"version": 1, "per": {"flight": 6, "height": 6, "height_mcq": 6}},
+    'phys11.mip.proj_synthesis': {"version": 1, "per": {"height": 6, "speed": 6, "elevation": 6, "screen": 6, "height_mcq": 6, "minimum": 6}},
+    'phys11.mip.proj_incline': {"version": 1, "per": {"incline": 6, "rebound": 6, "optimal": 6}},
+    'phys11.mip.relative_frames': {"version": 1, "per": {"rain": 6, "launch": 6, "inverse_rain": 6}},
 };
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -101,12 +110,12 @@ function buildPool(t, per) {
                 const same = f => instances.filter(i => i.variant === variant && f(i) === f(inst)).length >= Math.ceil(want / 2);
                 // where the template names the cases to cover, that rule sets the answer mix; positions are still spread
                 const covered = !!(((t.pool_rules || {}).cover || {})[variant]);
-                if (same(pos) || (!covered && same(i => i.answer.options.join('+')))) failed.push('answer_overused');
+                if (same(pos) || (!covered && !inst.mcq_target && same(i => i.answer.options.join('+')))) failed.push('answer_overused');
                 // and within each setting, so the setting never tells the answer (e.g. every football kick clears)
                 const perCtx = Math.ceil(want / Object.keys(t.contexts).length);
                 // (opt-in "setting_mix": a covered variant spreads its cases inside each setting too, e.g. not every hose question "one")
                 const perOutcome = covered ? (rules.setting_mix ? Math.ceil(perCtx / Object.keys(rules.cover[variant].groups).length) : null) : Math.ceil(perCtx / 2);
-                if (perOutcome && perCtx >= 2 && instances.filter(i => i.variant === variant && i.context === context && i.answer.options.join('+') === inst.answer.options.join('+')).length >= perOutcome) failed.push('answer_by_setting');
+                if (!inst.mcq_target && perOutcome && perCtx >= 2 && instances.filter(i => i.variant === variant && i.context === context && i.answer.options.join('+') === inst.answer.options.join('+')).length >= perOutcome) failed.push('answer_by_setting');
             }
             if (failed.length) { failed.forEach(f => { rejected[f] = (rejected[f] || 0) + 1; }); continue; }
             seen.add(sig(inst));
@@ -182,6 +191,7 @@ function reviewSheet(files, reference) {
             <p class="meta"><code>${esc(i.id)}</code> · status <b>${esc(i.status)}</b> · template ${esc(i.template_id)}@${i.template_version} · subtopic <code>${esc(i.subtopic_id)}</code> · params <code>${esc(JSON.stringify(i.params))}</code></p>
             <div class="row"><div class="q"><p class="lab">Question</p><p>${esc(i.question.stem)}</p><p><b>${esc(i.question.ask)}</b></p></div><div class="fig">${figure}</div></div>
             ${i.worklines ? `<p class="lab">The student's worked solution shown (first mistake: line ${i.fault.line}, ${esc(i.fault.mistake)})</p><ol>${i.worklines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}
+            ${i.reflection ? `<p class="lab">Optional written explanation (self-review only)</p><p>${esc(i.reflection.prompt)}</p><ul>${i.reflection.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}
             <p class="lab">Assumptions</p><ul>${i.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
             ${i.sign_convention ? `<p class="lab">Signs</p><p>${esc(i.sign_convention)}</p>` : ''}
             <p class="lab">Answer</p><p class="ans">${esc(i.review.answer_line)}</p>
@@ -225,7 +235,7 @@ code { font-size: 12.5px; } details summary { cursor: pointer; font-weight: 600;
 </style></head><body><main>
 <h1>Question-bank pilot: review sheet</h1>
 <p>Every generated instance, as a student would meet it, with its answer, solving path, hints, worked steps, recognised wrong answers, assumptions and check results. Local preview only. Every template and instance is <b>in_review</b>; nothing here is approved or published. Generated by <code>experiments/qb/build_pool.js</code>; the independent reference is <code>experiments/qb/reference.py</code>.</p>
-<p>Not claimed: that these questions match NCERT Exemplar difficulty (only Exemplar metadata counts were used, and no Exemplar text), that they guarantee mastery, or that they meet NEET/JEE standards.</p>
+<p>Not claimed: that these questions match NCERT Exemplar difficulty (official and public references were read to compare skills and formats; no source wording or diagrams were reproduced), that they guarantee mastery, or that they meet NEET/JEE standards.</p>
 ${body}
 </main></body></html>
 `;

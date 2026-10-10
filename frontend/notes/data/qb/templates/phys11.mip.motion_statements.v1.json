@@ -1,0 +1,530 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.motion_statements",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Reasoning about vectors and motion",
+ "skill": {
+  "key": "motion_statements",
+  "name": "Reasoning about vectors and motion",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.7",
+  "subtopic_ids": [
+   "a52c38fb-f6f7-4148-af7b-fc133bf8e27c"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "situation": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "one",
+     "name": "a laboratory motion study"
+    },
+    {
+     "id": "two",
+     "name": "a trajectory simulation"
+    },
+    {
+     "id": "three",
+     "name": "a navigation calculation"
+    },
+    {
+     "id": "four",
+     "name": "a motion sensor analysis"
+    }
+   ]
+  },
+  "arcase": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "direction",
+     "assertion": "A point can accelerate while its speed stays constant.",
+     "reason": "Velocity changes when its direction changes.",
+     "why": "Acceleration is the rate of change of the velocity vector; a direction change explains the assertion.",
+     "data": {
+      "arflag": "0"
+     }
+    },
+    {
+     "id": "top",
+     "assertion": "At the top of a non-vertical ideal projectile trajectory, acceleration is zero.",
+     "reason": "The vertical velocity is zero at the top.",
+     "why": "The vertical velocity is zero, but gravity still acts. The assertion is false and the reason true.",
+     "data": {
+      "arflag": "3"
+     }
+    },
+    {
+     "id": "axes",
+     "assertion": "Horizontal acceleration of an ideal projectile is zero.",
+     "reason": "Its vertical acceleration is constant and downward.",
+     "why": "Both statements are true, but constant vertical acceleration does not explain zero horizontal acceleration. No horizontal force does.",
+     "data": {
+      "arflag": "1"
+     }
+    },
+    {
+     "id": "average",
+     "assertion": "Average velocity for a closed route is zero.",
+     "reason": "Distance travelled on a closed route is always zero.",
+     "why": "Displacement is zero; path length need not be. The assertion is true and the reason false.",
+     "data": {
+      "arflag": "2"
+     }
+    }
+   ]
+  }
+ },
+ "contexts": {
+  "reasoning_lab": {
+   "label": "Reasoning Lab",
+   "stem": "In {situation.name}, evaluate the statements under the assumptions in the question.",
+   "data": {},
+   "stems": {
+    "assertion_reason": "Assertion: {arcase.assertion} Reason: {arcase.reason} All projectile statements assume no air resistance and constant downward gravity."
+   }
+  },
+  "simulation_review": {
+   "label": "Simulation Review",
+   "stem": "In {situation.name}, evaluate the statements under the assumptions in the question.",
+   "data": {},
+   "stems": {
+    "assertion_reason": "Assertion: {arcase.assertion} Reason: {arcase.reason} All projectile statements assume no air resistance and constant downward gravity."
+   }
+  }
+ },
+ "chain": [
+  {
+   "id": "one",
+   "local": "sum",
+   "unit": "",
+   "in": {
+    "a": "1"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "aranswer",
+   "local": "sum",
+   "unit": "",
+   "in": {
+    "x": "arflag"
+   },
+   "signs": {
+    "x": 1
+   }
+  }
+ ],
+ "quantities": {
+  "one": {
+   "tex": "one"
+  },
+  "aranswer": {
+   "tex": "aranswer"
+  }
+ },
+ "steps": {
+  "vectors": {
+   "label": "Check the vector implications",
+   "title": "Check the vector implications",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "vector_truth",
+     "prompt": "For any two real vectors $\\vec A$ and $\\vec B$, select all statements that are always true.",
+     "multi": true,
+     "options": [
+      {
+       "id": "normeq",
+       "text": "Equal magnitudes alone do not require equal vectors.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "sumdiff",
+       "text": "$|\\vec A+\\vec B|=|\\vec A-\\vec B|$ holds exactly when $\\vec A\\cdot\\vec B=0$.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "reverse",
+       "text": "Changing the sign of a nonzero vector reverses its direction.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "larger",
+       "text": "The magnitude of a sum is always larger than either magnitude.",
+       "correct": false,
+       "say": "Opposite vectors can cancel, so the sum can be smaller."
+      },
+      {
+       "id": "same",
+       "text": "Equal magnitudes require identical components.",
+       "correct": false,
+       "say": "Two opposite vectors have equal magnitudes but different components."
+      },
+      {
+       "id": "perp",
+       "text": "A zero dot product requires both vectors to be nonzero.",
+       "correct": false,
+       "say": "A zero vector has zero dot product with every vector."
+      }
+     ],
+     "hints": [
+      "Use the definitions and check each statement separately."
+     ],
+     "worked": [
+      "Expand the two squared magnitudes: their difference is $4\\vec A\\cdot\\vec B$. Include the zero-vector cases."
+     ],
+     "show": 4
+    }
+   ]
+  },
+  "speed": {
+   "label": "Separate speed from velocity",
+   "title": "Separate speed from velocity",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "speed_truth",
+     "prompt": "A differentiable motion has constant nonzero speed. Select all statements that must hold.",
+     "multi": true,
+     "options": [
+      {
+       "id": "equalpath",
+       "text": "Equal time intervals cover equal path lengths.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "orthogonal",
+       "text": "Where acceleration exists, $\\vec v\\cdot\\vec a=0$.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "circlepossible",
+       "text": "A curved path with nonzero acceleration is possible.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "zeronecessary",
+       "text": "The acceleration must be zero.",
+       "correct": false,
+       "say": "Uniform circular motion is a counterexample."
+      },
+      {
+       "id": "samevector",
+       "text": "The velocity vector must stay fixed.",
+       "correct": false,
+       "say": "Its direction can change at fixed speed."
+      },
+      {
+       "id": "avgpositive",
+       "text": "The magnitude of average velocity must be positive over every interval.",
+       "correct": false,
+       "say": "A complete closed loop has zero displacement."
+      }
+     ],
+     "hints": [
+      "Use the definitions and check each statement separately."
+     ],
+     "worked": [
+      "Differentiate $\\vec v\\cdot\\vec v$: constant speed gives $2\\vec v\\cdot\\vec a=0$. Constant speed does not prescribe the path."
+     ],
+     "show": 4
+    }
+   ]
+  },
+  "acceleration": {
+   "label": "Check which assumption is needed",
+   "title": "Check which assumption is needed",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "acc_truth",
+     "prompt": "Select the valid statements; distinguish definitions from constant-acceleration shortcuts.",
+     "multi": true,
+     "options": [
+      {
+       "id": "vdefinition",
+       "text": "Average velocity is displacement divided by elapsed time.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "adefinition",
+       "text": "Average acceleration is change in velocity divided by elapsed time.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "constantformula",
+       "text": "For constant acceleration, $\\vec v=\\vec u+\\vec a t$.",
+       "correct": true,
+       "say": ""
+      },
+      {
+       "id": "endpointalways",
+       "text": "Average velocity always equals the mean of the endpoint velocities.",
+       "correct": false,
+       "say": "For $v_x=t^2$ between 0 and 1, the average is $1/3$ but the endpoint mean is $1/2$."
+      },
+      {
+       "id": "zeroforces",
+       "text": "Zero instantaneous velocity forces instantaneous acceleration to vanish.",
+       "correct": false,
+       "say": "At the top of a vertical throw, velocity is zero but gravity remains."
+      },
+      {
+       "id": "unchangeddirection",
+       "text": "A constant acceleration always keeps the direction of velocity fixed.",
+       "correct": false,
+       "say": "A projectile changes velocity direction while its acceleration remains downward."
+      }
+     ],
+     "hints": [
+      "Use the definitions and check each statement separately."
+     ],
+     "worked": [
+      "Endpoint averaging is valid for velocity linear in time; the two average definitions do not require constant acceleration."
+     ],
+     "show": 4
+    }
+   ]
+  },
+  "ar": {
+   "label": "Judge the two statements and their link",
+   "title": "Judge the two statements and their link",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "assertion_reason",
+     "prompt": "Choose the correct relationship between assertion and reason.",
+     "multi": false,
+     "options": [
+      {
+       "id": "0",
+       "text": "Both are true, and the reason explains the assertion.",
+       "value": "$aranswer",
+       "correct_if": {
+        "between": [
+         "0",
+         "0"
+        ]
+       },
+       "say": "{arcase.why}"
+      },
+      {
+       "id": "1",
+       "text": "Both are true, but the reason does not explain the assertion.",
+       "value": "$aranswer",
+       "correct_if": {
+        "between": [
+         "1",
+         "1"
+        ]
+       },
+       "say": "{arcase.why}"
+      },
+      {
+       "id": "2",
+       "text": "The assertion is true; the reason is false.",
+       "value": "$aranswer",
+       "correct_if": {
+        "between": [
+         "2",
+         "2"
+        ]
+       },
+       "say": "{arcase.why}"
+      },
+      {
+       "id": "3",
+       "text": "The assertion is false; the reason is true.",
+       "value": "$aranswer",
+       "correct_if": {
+        "between": [
+         "3",
+         "3"
+        ]
+       },
+       "say": "{arcase.why}"
+      }
+     ],
+     "hints": [
+      "Use the definitions and check each statement separately."
+     ],
+     "worked": [
+      "{arcase.why}"
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "vectors": {
+   "label": "Vector implications",
+   "target": "one",
+   "steps": [
+    "vectors"
+   ],
+   "ask": "Select every valid vector statement.",
+   "subtopic_id": "992cd118-8686-4fdf-9730-8d5f303dc82f",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration."
+  },
+  "speed": {
+   "label": "Constant-speed implications",
+   "target": "one",
+   "steps": [
+    "speed"
+   ],
+   "ask": "Select every necessary or explicitly possible statement.",
+   "subtopic_id": "a52c38fb-f6f7-4148-af7b-fc133bf8e27c",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "reflection": {
+    "prompt": "Explain how an object can accelerate while its speed stays constant.",
+    "points": [
+     "Velocity includes direction as well as speed.",
+     "A changing direction changes the velocity vector.",
+     "Uniform circular motion supplies a concrete example; acceleration is perpendicular to velocity."
+    ]
+   }
+  },
+  "acceleration": {
+   "label": "Definitions versus shortcuts",
+   "target": "one",
+   "steps": [
+    "acceleration"
+   ],
+   "ask": "Select every valid relation or implication.",
+   "subtopic_id": "5b1b48b7-e2a2-4a0b-967a-1f8872b8c9d2",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "reflection": {
+    "prompt": "Why can endpoint averaging fail when acceleration varies?",
+    "points": [
+     "Average velocity is displacement divided by elapsed time.",
+     "Displacement depends on velocity over the whole interval.",
+     "The endpoint mean gives the average only when velocity is linear in time, or by coincidence."
+    ]
+   }
+  },
+  "assertion_reason": {
+   "label": "Assertion and reason",
+   "target": "aranswer",
+   "steps": [
+    "ar"
+   ],
+   "ask": "Decide whether each statement is true and whether the reason explains the assertion.",
+   "subtopic_id": "a52c38fb-f6f7-4148-af7b-fc133bf8e27c",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "reflection": {
+    "prompt": "Explain why the reason does or does not justify the assertion.",
+    "points": [
+     "Judge the truth of each statement separately.",
+     "An explanation must establish the assertion, not merely state another true fact."
+    ]
+   }
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "vectors",
+   "context": "reasoning_lab",
+   "params": {
+    "situation": "one",
+    "arcase": "direction"
+   },
+   "expect": {
+    "one": "1"
+   }
+  },
+  {
+   "variant": "speed",
+   "context": "simulation_review",
+   "params": {
+    "situation": "two",
+    "arcase": "direction"
+   },
+   "expect": {
+    "one": "1"
+   }
+  },
+  {
+   "variant": "acceleration",
+   "context": "reasoning_lab",
+   "params": {
+    "situation": "three",
+    "arcase": "direction"
+   },
+   "expect": {
+    "one": "1"
+   }
+  },
+  {
+   "variant": "assertion_reason",
+   "context": "reasoning_lab",
+   "params": {
+    "situation": "one",
+    "arcase": "axes"
+   },
+   "expect": {
+    "aranswer": "1"
+   }
+  }
+ ],
+ "constraints": []
+}

@@ -339,3 +339,12 @@ domain: the pages' absolute `/api/...` calls would reach the production backend.
    NumPy fix (`bbd08c3`).
 4. Twin texts are cautious by design: ratio wording ("double the speed") and same-value-without-unit texts are
    hidden, not rewritten (e.g. n3's shortcut). Records can use `{{answer}}` / `{{<given>}}` instead.
+
+## 2026-10-10 — Whole-chapter question practice (Codex)
+
+Motion in a Plane now has 19 served families, 60 variants and 340 representative questions, with all 10 retired versions / 122 questions preserved. All content remains in_review. Every original template/pool is protected by a Git-content-hash regression check. The whole-chapter notes preview has at most two practice cards per section; production notes and the database are unchanged.
+
+Read `experiments/qb/CHAPTER_COMPLETION_2026-10-10.md` for changes, tests, review commands and release gates, and `experiments/qb/BENCHMARK_COMPLETION_2026-10-10.md` for the bounded official/public comparison. Official syllabus documents and the Exemplar were consulted directly, without importing source questions or diagrams into blueprints. Aakash difficulty equivalence remains unverified. The chapter's core practice implementation is ready for Claude/subject review, not certified exam readiness or automatic publication.
+
+Key fixes for review: unit-checked vector magnitude/direction/square-root operations; correctly labelled calculated MCQs/matching; strict maths-rendering audit; specific completed-attempt reopening; optional explanations explicitly self-reviewed; three-line XY error analysis; actual recommendation-label transition coverage. See the commit diff and completion tests. No model API calls, database writes, migrations, merge or deployment in this batch.
+

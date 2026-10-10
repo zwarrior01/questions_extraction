@@ -1,3 +1,5 @@
+> 2026-10-10 update: whole-chapter implementation now has 19 served families / 60 variants / 340 instances. Read [the completion handover](CHAPTER_COMPLETION_2026-10-10.md) and [the updated bounded benchmark](BENCHMARK_COMPLETION_2026-10-10.md). Earlier counts and metadata-only judgements below describe previous checkpoints. All content remains in review.
+
 # Pilot expansion checkpoint
 
 Claude usage: **not visible** in this Claude Code session (no tool reports the five-hour allowance or its reset time),

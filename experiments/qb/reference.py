@@ -254,7 +254,7 @@ def ref_xy_const(params):
     # parallel to the x-axis: v_y = 0; to the y-axis: v_x = 0
     u, a = (f["uy"], f["ay"]) if params["axis"] == "par_x" else (f["ux"], f["ax"])
     return {"vx": vx, "vy": vy, "speed": math.hypot(vx, vy), "x": f["x0"] + dx, "y": f["y0"] + dy, "dx": dx, "dy": dy,
-            "disp": math.hypot(dx, dy), "t_star": -u / a}
+            "disp": math.hypot(dx, dy), "t_star": -u / a,"from_origin":math.hypot(f["x0"]+dx,f["y0"]+dy)}
 
 
 def ref_proj_constrained(params, g):
@@ -271,6 +271,8 @@ def ref_proj_constrained(params, g):
 
 GENERIC = {"phys11.mip.proj_constrained": ref_proj_constrained, "phys11.mip.xy_const": ref_xy_const, "phys11.mip.ucm_num": ref_ucm_num, "phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel,
            "phys11.mip.proj_height": ref_proj_height, "phys11.mip.proj_compare": ref_proj_compare}
+from completion_reference import REFERENCES, extra_checks
+GENERIC.update(REFERENCES)
 NEEDS_G = {"phys11.mip.proj_height", "phys11.mip.proj_compare", "phys11.mip.proj_constrained"}
 
 
@@ -340,6 +342,8 @@ def check_generic(template, inst):
         t = inst["answer"]["target"]
         if inst["answer"]["display"] != f"{float(ref[t]):.{inst['answer']['dp']}f}" and inst["answer"]["display"] != half_up(Fraction(ref[t]).limit_denominator(10**9), inst["answer"]["dp"]):
             errs.append(f"display: engine {inst['answer']['display']}, reference {float(ref[t])}")
+    if template["id"] in REFERENCES:
+        errs.extend(extra_checks(template, inst))
     return errs
 
 

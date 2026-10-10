@@ -1,0 +1,615 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.proj_incline",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Projectile motion on an incline and after rebound",
+ "skill": {
+  "key": "proj_incline",
+  "name": "Projectile motion on an incline and after rebound",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.9",
+  "subtopic_ids": [
+   "419cb7d1-e9db-4ab9-a417-66a93542ebc5"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "ut": {
+   "unit": "m/s",
+   "values": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "un": {
+   "unit": "m/s",
+   "values": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "slope": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "gentle",
+     "data": {
+      "sa": "0.28",
+      "ca": "0.96"
+     }
+    },
+    {
+     "id": "steep",
+     "data": {
+      "sa": "0.6",
+      "ca": "0.8"
+     }
+    }
+   ]
+  },
+  "u": {
+   "unit": "m/s",
+   "values": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ "contexts": {
+  "tilted_test_rig": {
+   "label": "Tilted Test Rig",
+   "stem": "An ideal point projectile leaves a straight inclined surface with velocity {ut} upslope and {un} perpendicular away from the surface. The slope has $\\sin\\alpha={sa:num}$, $\\cos\\alpha={ca:num}$. Ignore air resistance; {g} acts vertically downward.",
+   "data": {
+    "g": "10 m/s^2",
+    "e": "0.8"
+   },
+   "stems": {
+    "rebound": "Just before impact on a smooth, fixed inclined surface, a point projectile has velocity {ut} upslope and {un} INTO the surface. The coefficient of restitution is $e={e:num}$. The slope has $\\sin\\alpha={sa:num}$, $\\cos\\alpha={ca:num}$. Ignore air resistance; {g} acts vertically downward. The surface is long enough to include the next contact.",
+    "optimal": "An ideal point projectile is launched from an inclined surface at speed {u}. The slope rises to the right, with $\\sin\\alpha={sa:num}$, $\\cos\\alpha={ca:num}$. Choose a launch angle above the slope; the projectile next meets the same slope. Ignore air resistance; use {g}, vertically downward."
+   }
+  },
+  "slope_simulation": {
+   "label": "Slope Simulation",
+   "stem": "An ideal point projectile leaves a straight inclined surface with velocity {ut} upslope and {un} perpendicular away from the surface. The slope has $\\sin\\alpha={sa:num}$, $\\cos\\alpha={ca:num}$. Ignore air resistance; {g} acts vertically downward.",
+   "data": {
+    "g": "10 m/s^2",
+    "e": "0.8"
+   },
+   "stems": {
+    "rebound": "Just before impact on a smooth, fixed inclined surface, a point projectile has velocity {ut} upslope and {un} INTO the surface. The coefficient of restitution is $e={e:num}$. The slope has $\\sin\\alpha={sa:num}$, $\\cos\\alpha={ca:num}$. Ignore air resistance; {g} acts vertically downward. The surface is long enough to include the next contact.",
+    "optimal": "An ideal point projectile is launched from an inclined surface at speed {u}. The slope rises to the right, with $\\sin\\alpha={sa:num}$, $\\cos\\alpha={ca:num}$. Choose a launch angle above the slope; the projectile next meets the same slope. Ignore air resistance; use {g}, vertically downward."
+   }
+  }
+ },
+ "chain": [
+  {
+   "id": "gt",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "g": "g",
+    "s": "sa"
+   }
+  },
+  {
+   "id": "gn",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "g": "g",
+    "c": "ca"
+   }
+  },
+  {
+   "id": "T",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "u": "un",
+    "two": "2",
+    "g": "$gn"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "forward",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "ut",
+    "t": "$T"
+   }
+  },
+  {
+   "id": "back",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "g": "$gt",
+    "t": "$T",
+    "half": "0.5"
+   },
+   "powers": {
+    "t": 2
+   }
+  },
+  {
+   "id": "L",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "$forward",
+    "b": "$back"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "speed",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "ut",
+    "q": "1"
+   }
+  },
+  {
+   "id": "reboundT",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "u": "un",
+    "e": "e",
+    "two": "2",
+    "g": "$gn"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "reboundF",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "ut",
+    "t": "$reboundT"
+   }
+  },
+  {
+   "id": "reboundB",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "g": "$gt",
+    "t": "$reboundT",
+    "half": "0.5"
+   },
+   "powers": {
+    "t": 2
+   }
+  },
+  {
+   "id": "reboundL",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "$reboundF",
+    "b": "$reboundB"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "alpha",
+   "local": "angle2",
+   "unit": "\u00b0",
+   "in": {
+    "x": "ca",
+    "y": "sa"
+   }
+  },
+  {
+   "id": "halfAlpha",
+   "local": "product",
+   "unit": "\u00b0",
+   "in": {
+    "a": "$alpha",
+    "half": "0.5"
+   }
+  },
+  {
+   "id": "bestHorizontal",
+   "local": "sum",
+   "unit": "\u00b0",
+   "in": {
+    "a": "45 \u00b0",
+    "b": "$halfAlpha"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "denom",
+   "local": "sum",
+   "unit": "",
+   "in": {
+    "one": "1",
+    "s": "sa"
+   },
+   "signs": {
+    "one": 1,
+    "s": 1
+   }
+  },
+  {
+   "id": "Lmax",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "u",
+    "g": "g",
+    "q": "$denom"
+   },
+   "powers": {
+    "u": 2,
+    "g": -1,
+    "q": -1
+   }
+  }
+ ],
+ "quantities": {
+  "gt": {
+   "tex": "gt"
+  },
+  "gn": {
+   "tex": "gn"
+  },
+  "T": {
+   "tex": "T"
+  },
+  "forward": {
+   "tex": "forward"
+  },
+  "back": {
+   "tex": "back"
+  },
+  "L": {
+   "tex": "L"
+  },
+  "speed": {
+   "tex": "speed"
+  },
+  "reboundT": {
+   "tex": "reboundT"
+  },
+  "reboundF": {
+   "tex": "reboundF"
+  },
+  "reboundB": {
+   "tex": "reboundB"
+  },
+  "reboundL": {
+   "tex": "reboundL"
+  },
+  "alpha": {
+   "tex": "alpha"
+  },
+  "halfAlpha": {
+   "tex": "halfAlpha"
+  },
+  "bestHorizontal": {
+   "tex": "bestHorizontal"
+  },
+  "denom": {
+   "tex": "denom"
+  },
+  "Lmax": {
+   "tex": "Lmax"
+  }
+ },
+ "steps": {
+  "time": {
+   "label": "Time until it meets the slope again",
+   "title": "Time until it meets the slope again",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "T",
+     "unit": "s",
+     "answer_tex": "T",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Normal to the slope, displacement returns to zero; gravity contributes $-g\\cos\\alpha$."
+     ],
+     "worked": [
+      "$T=2\\times {un:num}/({g:num}\\times {ca:num})={{T}}\\,\\mathrm{s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "distance": {
+   "label": "Signed travel along the slope",
+   "title": "Signed travel along the slope",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "L",
+     "unit": "m",
+     "answer_tex": "L",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "Along the slope, use initial $u_t$ and acceleration $-g\\sin\\alpha$."
+     ],
+     "worked": [
+      "$L={ut:num}({{T}})-\\frac12({g:num}\\times {sa:num})({{T}})^2={{L}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "reboundtime": {
+   "label": "Use the outgoing normal component",
+   "title": "Use the outgoing normal component",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "reboundT",
+     "unit": "s",
+     "answer_tex": "T_b",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "At a smooth stationary surface, the tangential component stays unchanged and outgoing normal speed is $e$ times the incoming normal speed."
+     ],
+     "worked": [
+      "$T_b=2({e:num})({un:num})/({g:num}\\times {ca:num})={{reboundT}}\\,\\mathrm{s}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "rebounddistance": {
+   "label": "Find the next contact point",
+   "title": "Find the next contact point",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "reboundL",
+     "unit": "m",
+     "answer_tex": "L_b",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "Use the unchanged tangential velocity and the gravitational component along the slope."
+     ],
+     "worked": [
+      "$L_b={ut:num}({{reboundT}})-\\frac12({g:num}\\times {sa:num})({{reboundT}})^2={{reboundL}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "optimal": {
+   "label": "Choose the angle that maximizes travel",
+   "title": "Choose the angle that maximizes travel",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "bestHorizontal",
+     "unit": "\u00b0",
+     "answer_tex": "\\theta_*",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "For an upslope target, maximize the range along the surface: $\\theta_*=45^\\circ+\\alpha/2$."
+     ],
+     "worked": [
+      "$\\theta_*=45^\\circ+{{alpha}}^\\circ/2={{bestHorizontal}}^\\circ$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "Lmax",
+     "unit": "m",
+     "answer_tex": "L_{max}",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "The greatest along-slope distance is $u^2/[g(1+\\sin\\alpha)]$."
+     ],
+     "worked": [
+      "$L_{max}={u:num}^2/[{g:num}(1+{sa:num})]={{Lmax}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  }
+ },
+ "variants": {
+  "incline": {
+   "label": "Return to an inclined surface",
+   "target": "L",
+   "steps": [
+    "time",
+    "distance"
+   ],
+   "ask": "Find flight time and signed distance along the surface to the next contact, to two decimal places. Positive is upslope.",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "level": "advanced",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "time.T",
+    "distance.L"
+   ]
+  },
+  "rebound": {
+   "label": "Motion after a smooth rebound",
+   "target": "reboundL",
+   "steps": [
+    "reboundtime",
+    "rebounddistance"
+   ],
+   "ask": "Find time to the next contact and signed separation along the slope, to two decimal places. Positive is upslope.",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "level": "advanced",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "reboundtime.reboundT",
+    "rebounddistance.reboundL"
+   ]
+  },
+  "optimal": {
+   "label": "Maximum upslope range",
+   "target": "Lmax",
+   "steps": [
+    "optimal"
+   ],
+   "ask": "Find the launch angle above HORIZONTAL that gives the greatest upslope range, and that range along the slope, to two decimal places.",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "level": "advanced",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "optimal.bestHorizontal",
+    "optimal.Lmax"
+   ]
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "incline",
+   "context": "tilted_test_rig",
+   "params": {
+    "ut": "5 m/s",
+    "un": "4 m/s",
+    "slope": "steep",
+    "u": "8 m/s"
+   },
+   "expect": {
+    "T": "1",
+    "L": "2"
+   }
+  },
+  {
+   "variant": "rebound",
+   "context": "slope_simulation",
+   "params": {
+    "ut": "5 m/s",
+    "un": "4 m/s",
+    "slope": "steep",
+    "u": "8 m/s"
+   },
+   "expect": {
+    "reboundT": "0.8",
+    "reboundL": "2.08"
+   }
+  },
+  {
+   "variant": "incline",
+   "context": "tilted_test_rig",
+   "params": {
+    "ut": "6 m/s",
+    "un": "3 m/s",
+    "slope": "steep",
+    "u": "8 m/s"
+   },
+   "expect": {
+    "T": "0.75",
+    "L": "2.8125"
+   }
+  },
+  {
+   "variant": "optimal",
+   "context": "tilted_test_rig",
+   "params": {
+    "ut": "5 m/s",
+    "un": "4 m/s",
+    "u": "8 m/s",
+    "slope": "steep"
+   },
+   "expect": {
+    "bestHorizontal": "63.434948822922",
+    "Lmax": "4"
+   }
+  }
+ ],
+ "constraints": []
+}

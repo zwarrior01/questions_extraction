@@ -14,6 +14,7 @@ Not collected by pytest (it needs Playwright, Chromium and a server):
 Prints one line per check and exits 1 if any fails.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -282,11 +283,11 @@ def run(browser):
     check("obstacle: 'lands before it' is answered with the flight reaching the obstacle", "Not this one" in t and "still in the air" in t, t[:120])
     xs = next(i for i in POOLS.values() if i["variant"] == "spot_error" and i["template_id"] == "phys11.mip.xy_const")
     open_inst(page, xs["id"], "guided")
-    check("xy spot the error: both worked lines shown", page.locator(".qb-lines li").count() == 2)
+    check("xy spot the error: three worked lines shown", page.locator(".qb-lines li").count() == 3)
     pick(page, "which_line", f"L{xs['fault']['line']}")
     nxt(page)
-    fx = xs["check_parts"][1]
-    enter(page, fx, xs["answer"]["display"])
+    fx = xs["steps"][1]["parts"][0]["id"]
+    enter(page, fx, disp(part(xs, fx), part(xs, fx)["value"]))
     check("xy spot the error: the corrected line is accepted", fb(page, fx).startswith("Correct"), fb(page, fx)[:80])
     for v in ("velocity", "position", "displacement", "parallel"):
         xi = next(i for i in POOLS.values() if i["variant"] == v and i["template_id"] == "phys11.mip.xy_const")
@@ -335,7 +336,7 @@ def run(browser):
     page.goto(f"{BASE}notes-qb.html?chapter=qb-0c443508&topic=3.9&src=files&qb=1")
     page.wait_for_selector(".qbn-card")
     page.wait_for_timeout(800)
-    check("pilot on: three practice cards in §3.9", page.locator(".qbn-card").count() == 3)
+    check("pilot on: two practice cards in §3.9", page.locator(".qbn-card").count() == 2)
     page.click('[data-qbn="guided"][data-block="qb-proj-T"]')
     page.wait_for_selector("dialog.qbn-dialog[open] .qb-mode")
     check("a card opens the guided activity in a dialog", "Guided practice" in page.inner_text("dialog.qbn-dialog .qb-mode"))
@@ -349,7 +350,7 @@ def run(browser):
     more.locator("summary").click()
     item = more.locator("li", has_text="two launch angles").first if more.locator("li", has_text="two launch angles").count() else more.locator("li").nth(1)
     check("harder practice is suggested after a guided question, and can be started now",
-          "suggested after a guided question above; you can start any of them now" in more.inner_text() and item.locator('[data-qbn="guided"]').is_enabled(), more.inner_text()[:120])
+          "suggested after a guided question above; you can start any of it now" in more.inner_text() and item.locator('[data-qbn="guided"]').is_enabled(), more.inner_text()[:120])
     item.locator('[data-qbn="guided"]').click()
     page.wait_for_selector("dialog.qbn-dialog[open] .qb-mode")
     check("a harder item opens directly", "Guided practice" in page.inner_text("dialog.qbn-dialog .qb-mode") and "Projectiles with a condition" in page.inner_text("dialog.qbn-dialog .gd-title"))
@@ -383,7 +384,7 @@ def run(browser):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(**({'executable_path':os.environ['QB_CHROMIUM_EXECUTABLE']} if os.environ.get('QB_CHROMIUM_EXECUTABLE') else {}))
     try:
         run(b)
     finally:

@@ -48,6 +48,25 @@
                 out[s.id] = { v: Object.entries(inp).reduce((acc, [k, q]) => Q.R.add(acc, Q.R.mul(Q.num(String(sign[`${s.id}.${k}`] || s.signs[k])), q.v)), Q.num('0')), unit: Q.unitKey(s.unit) };
             } else if (s.local === 'convert') {   // 72 km/h → 20 m/s: the one input in the step's unit, exactly
                 out[s.id] = Q.inUnit(inp.q, Q.unitKey(s.unit));
+            } else if (s.local === 'sqrt') {
+                const unit = Q.UNITS[Q.unitKey(s.unit)], q = inp.q, source = Q.UNITS[q.unit];
+                if (!unit || !source || !source.dim.every((d, i) => d === 2 * unit.dim[i])) throw new Error(`${s.id}: square root units`);
+                const v = val(q.v);
+                if (v < 0) throw new Error(`${s.id}: negative radicand`);
+                out[s.id] = { v: Q.num(String(Math.sqrt(v * val(source.f)) / val(unit.f))), unit: Q.unitKey(s.unit) };
+            } else if (s.local === 'norm2' || s.local === 'angle2') {
+                // Named vector operations, with compatible input units; never an expression from a template.
+                const a = inp.x, source = Q.UNITS[a.unit], other = Q.UNITS[inp.y.unit], target = Q.UNITS[Q.unitKey(s.unit)];
+                if (!source || !other || !target || !source.dim.every((d, i) => d === other.dim[i])) throw new Error(`${s.id}: incompatible vector component units`);
+                if (s.local === 'norm2' && !source.dim.every((d, i) => d === target.dim[i])) throw new Error(`${s.id}: incompatible magnitude unit`);
+                if (s.local === 'angle2' && Q.unitKey(s.unit) !== '°') throw new Error(`${s.id}: direction must use degrees`);
+                const b = Q.inUnit(inp.y, a.unit);
+                if (!b) throw new Error(`${s.id}: incompatible vector components`);
+                const x = val(a.v), y = val(b.v);
+                if (s.local === 'angle2' && x === 0 && y === 0) throw new Error(`${s.id}: zero vector has no direction`);
+                const q = s.local === 'norm2' ? Q.qty(`${Math.hypot(x, y)} ${a.unit}`)
+                    : Q.qty(`${Math.atan2(y, x) * 180 / Math.PI} °`);
+                out[s.id] = Q.inUnit(q, Q.unitKey(s.unit));
             } else if (slip && slip.step === s.id) {
                 const F = Q.FORMULAS[s.formula], hit = Q.formulaSlips(F, s.find).find(x => x[0].includes(slip.match));
                 if (!hit) throw new Error(`${s.id}: ${s.formula} has no slip matching "${slip.match}"`);

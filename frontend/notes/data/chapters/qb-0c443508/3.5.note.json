@@ -1,0 +1,797 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "0c443508-3.5",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section 3.5",
+ "chapter": {
+  "id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "number": 3,
+  "name": "Motion in a Plane",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "5fcae111-c9ab-48e0-bb12-3b2d1c68f12d",
+  "number": "3.5",
+  "name": "Resolution of vectors"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "resolution": {
+   "label": "Resolving a vector",
+   "block": "rs-d1",
+   "tip": "A = \u03bba + \u03bcb along any two non-collinear vectors in the plane."
+  },
+  "unit-vector": {
+   "label": "Unit vector",
+   "block": "uv-d1",
+   "tip": "Magnitude 1, no unit; n\u0302 = A/A; \u00ee, \u0135, k\u0302 along the axes."
+  },
+  "components": {
+   "label": "Rectangular components",
+   "block": "rc-d1",
+   "tip": "Ax = A cos \u03b8, Ay = A sin \u03b8; A = \u221a(Ax\u00b2 + Ay\u00b2); tan \u03b8 = Ay/Ax."
+  },
+  "components-3d": {
+   "label": "Components in 3D",
+   "block": "rc-fx3",
+   "tip": "Ax = A cos \u03b1, Ay = A cos \u03b2, Az = A cos \u03b3."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "resolution",
+   "id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "name": "Resolving a vector into components",
+   "blocks": [
+    {
+     "id": "rs-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Adding vectors combines them into one. **Resolving** does the reverse: it splits one vector into two (or three) vectors along chosen directions that **add back to it**. These pieces are its **{{phy11-03-extra-resolve.components|components}}**, and they turn vector problems into ordinary arithmetic.",
+     "concepts": [
+      "resolution"
+     ]
+    },
+    {
+     "id": "rs-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Resolution along two given vectors",
+     "text": "If {{phy11-03-fig-3-8-a.vector-1|$\\mathbf{a}$}} and {{phy11-03-fig-3-8-a.vector-2|$\\mathbf{b}$}} are any two non-zero vectors in a plane with different directions, every vector {{phy11-03-fig-3-8-b.vector-1|$\\mathbf{A}$}} in that plane can be written as $\\mathbf{A} = \\lambda\\mathbf{a} + \\mu\\mathbf{b}$, with $\\lambda$ and $\\mu$ real numbers. {{phy11-03-fig-3-8-b.vector-2|$\\lambda\\mathbf{a}$}} and {{phy11-03-fig-3-8-b.vector-3|$\\mu\\mathbf{b}$}} are the **component vectors** of $\\mathbf{A}$ along $\\mathbf{a}$ and $\\mathbf{b}$.",
+     "latex": "\\mathbf{A} = \\lambda\\mathbf{a} + \\mu\\mathbf{b}",
+     "quick": "$\\mathbf{A} = \\lambda\\mathbf{a} + \\mu\\mathbf{b}$ for any two non-collinear $\\mathbf{a}$, $\\mathbf{b}$ in the plane.",
+     "concepts": [
+      "resolution"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-8",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-8",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "vectors": [
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            1.4,
+            -0.4
+           ],
+           "label": "a",
+           "side": "r",
+           "step": 1
+          },
+          {
+           "from": [
+            1.0,
+            1.2
+           ],
+           "to": [
+            0.46,
+            2.24
+           ],
+           "label": "b",
+           "side": "r",
+           "step": 2
+          }
+         ],
+         "steps": [
+          "Direction a",
+          "Direction b"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "points": [
+          {
+           "id": "O",
+           "at": [
+            0,
+            0
+           ],
+           "label": "O",
+           "pos": "w"
+          },
+          {
+           "id": "Q",
+           "at": [
+            3.08,
+            -0.88
+           ],
+           "label": "Q",
+           "pos": "e"
+          },
+          {
+           "id": "P",
+           "at": [
+            1.24,
+            2.66
+           ],
+           "label": "P",
+           "pos": "n"
+          }
+         ],
+         "vectors": [
+          {
+           "from": "O",
+           "to": "P",
+           "label": "A",
+           "side": "l",
+           "step": 1
+          },
+          {
+           "from": "O",
+           "to": "Q",
+           "label": "\u03bba",
+           "side": "r",
+           "color": "v",
+           "step": 2
+          },
+          {
+           "from": "Q",
+           "to": "P",
+           "label": "\u03bcb",
+           "side": "r",
+           "color": "v",
+           "step": 3
+          }
+         ],
+         "steps": [
+          "The vector A = OP",
+          "Along a from O to Q: \u03bba",
+          "Along b from Q to P: \u03bcb, so A = \u03bba + \u03bcb"
+         ],
+         "compact": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) Two non-collinear vectors {{phy11-03-fig-3-8-a.vector-1|$\\mathbf{a}$}} and {{phy11-03-fig-3-8-a.vector-2|$\\mathbf{b}$}}. (b) Through O draw a line parallel to $\\mathbf{a}$, through P a line parallel to $\\mathbf{b}$; they meet at Q. Then {{phy11-03-fig-3-8-b.vector-1|$\\mathbf{A}$}} $= \\mathbf{OQ} + \\mathbf{QP} =$ {{phy11-03-fig-3-8-b.vector-2|$\\lambda\\mathbf{a}$}} + {{phy11-03-fig-3-8-b.vector-3|$\\mu\\mathbf{b}$}}.",
+     "concepts": [
+      "resolution"
+     ]
+    },
+    {
+     "id": "rs-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Any two directions work, but the most convenient pair is **two perpendicular {{phy11-03-fig-3-9-a.axes|axes}}**, $x$ and $y$. To describe directions along the {{phy11-03-fig-3-9-b.axes|axes}} we use unit vectors.",
+     "concepts": [
+      "unit-vector"
+     ]
+    },
+    {
+     "id": "uv-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Unit vector",
+     "text": "A vector of **magnitude 1** that only marks a direction. It has **no unit and no dimension**. The unit vector along a vector $\\mathbf{A}$ is $\\hat{n} = \\dfrac{\\mathbf{A}}{|\\mathbf{A}|}$, so that $\\mathbf{A} = |\\mathbf{A}|\\,\\hat{n}$: \\\"how much\\\" times \\\"which way\\\".",
+     "latex": "\\hat{n} = \\frac{\\mathbf{A}}{|\\mathbf{A}|}, \\qquad \\mathbf{A} = |\\mathbf{A}|\\,\\hat{n}",
+     "quick": "Unit vector: magnitude 1, no unit, direction only; $\\hat{n} = \\mathbf{A}/A$.",
+     "concepts": [
+      "unit-vector"
+     ]
+    },
+    {
+     "id": "uv-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "{{phy11-03-fig-3-9-a.vector-1|$\\hat{i}$}}, {{phy11-03-fig-3-9-a.vector-2|$\\hat{j}$}}, {{phy11-03-fig-3-9-a.vector-3|$\\hat{k}$}}: unit vectors along the $x$-, $y$- and $z$-axes (printed bold with a cap).",
+      "Each has magnitude 1: $|\\hat{i}| = |\\hat{j}| = |\\hat{k}| = 1$ (Eq. 3.9).",
+      "They are mutually perpendicular, and form a right-handed set.",
+      "Multiplying a unit vector by a number gives a vector of that size in that direction: $5\\hat{i}$ is 5 units along $+x$.",
+      "For motion in a plane (this chapter) only two of them, $\\hat{i}$ and $\\hat{j}$, are needed."
+     ],
+     "title": "The axis unit vectors $\\hat{i}$, $\\hat{j}$, $\\hat{k}$",
+     "quick": "$\\hat{i}$, $\\hat{j}$, $\\hat{k}$: magnitude 1, along x, y, z, mutually perpendicular.",
+     "concepts": [
+      "unit-vector"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-fig-3-9",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-fig-3-9",
+     "tool": "panels",
+     "params": {
+      "columns": 3,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "axes": {
+          "at": [
+           0,
+           0
+          ],
+          "x": 3.6,
+          "y": 3.4,
+          "z": 3.4,
+          "origin": "O"
+         },
+         "vectors": [
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            1,
+            0
+           ],
+           "label": "\u00ee",
+           "side": "r",
+           "step": 1
+          },
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            0,
+            1
+           ],
+           "label": "\u0135",
+           "side": "r",
+           "step": 2
+          },
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            -0.6,
+            -0.6
+           ],
+           "label": "k\u0302",
+           "side": "l",
+           "step": 3
+          }
+         ],
+         "steps": [
+          "\u00ee: length 1 along x",
+          "\u0135: length 1 along y",
+          "k\u0302: length 1 along z"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "axes": {
+          "at": [
+           0,
+           0
+          ],
+          "x": 3.8,
+          "y": 3.4,
+          "origin": "O"
+         },
+         "vectors": [
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            3,
+            2.8
+           ],
+           "label": "A",
+           "side": "r",
+           "color": "v",
+           "step": 1
+          },
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            3,
+            0
+           ],
+           "label": "A_1",
+           "side": "r",
+           "step": 3
+          },
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            0,
+            2.8
+           ],
+           "label": "A_2",
+           "side": "l",
+           "step": 3
+          }
+         ],
+         "lines": [
+          {
+           "from": [
+            3,
+            2.8
+           ],
+           "to": [
+            3,
+            0
+           ],
+           "step": 2
+          },
+          {
+           "from": [
+            3,
+            2.8
+           ],
+           "to": [
+            0,
+            2.8
+           ],
+           "step": 2
+          }
+         ],
+         "steps": [
+          "Vector A",
+          "Drop perpendiculars from its head to the axes",
+          "A\u2081 along x and A\u2082 along y: A = A\u2081 + A\u2082"
+         ],
+         "compact": true
+        }
+       },
+       {
+        "tool": "vector_diagram",
+        "params": {
+         "axes": {
+          "at": [
+           0,
+           0
+          ],
+          "x": 3.8,
+          "y": 3.4,
+          "origin": "O"
+         },
+         "vectors": [
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            3,
+            2.8
+           ],
+           "label": "A",
+           "side": "r",
+           "color": "v",
+           "step": 1
+          },
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            3,
+            0
+           ],
+           "label": "A_x \u00ee",
+           "side": "r",
+           "step": 3
+          },
+          {
+           "from": [
+            0,
+            0
+           ],
+           "to": [
+            0,
+            2.8
+           ],
+           "label": "A_y \u0135",
+           "side": "l",
+           "step": 3
+          }
+         ],
+         "lines": [
+          {
+           "from": [
+            3,
+            2.8
+           ],
+           "to": [
+            3,
+            0
+           ],
+           "step": 2
+          },
+          {
+           "from": [
+            3,
+            2.8
+           ],
+           "to": [
+            0,
+            2.8
+           ],
+           "step": 2
+          }
+         ],
+         "arcs": [
+          {
+           "at": [
+            0,
+            0
+           ],
+           "from": 0,
+           "to": 43,
+           "r": 30,
+           "label": "\u03b8",
+           "step": 1
+          }
+         ],
+         "steps": [
+          "A at angle \u03b8 to the x-axis",
+          "Perpendiculars to the axes",
+          "A_x \u00ee and A_y \u0135, with A_x = A cos \u03b8 and A_y = A sin \u03b8"
+         ],
+         "compact": true
+        }
+       }
+      ]
+     },
+     "caption": "(a) Unit vectors {{phy11-03-fig-3-9-a.vector-1|$\\hat{i}$}}, {{phy11-03-fig-3-9-a.vector-2|$\\hat{j}$}}, {{phy11-03-fig-3-9-a.vector-3|$\\hat{k}$}} along the axes. (b) {{phy11-03-fig-3-9-b.vector-1|$\\mathbf{A}$}} resolved into {{phy11-03-fig-3-9-b.vector-2|$\\mathbf{A_1}$}} along $x$ and {{phy11-03-fig-3-9-b.vector-3|$\\mathbf{A_2}$}} along $y$. (c) {{phy11-03-fig-3-9-c.vector-2|$\\mathbf{A_1} = A_x\\hat{i}$}} and {{phy11-03-fig-3-9-c.vector-3|$\\mathbf{A_2} = A_y\\hat{j}$}}.",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "uv-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "A unit vector has **no unit** (it is a pure direction). \\\"Unit vector has dimension\\\" is false: dividing $\\mathbf{A}$ by its own magnitude cancels the unit.",
+     "quick": "Unit vector: magnitude 1, dimensionless, no unit.",
+     "concepts": [
+      "unit-vector"
+     ]
+    },
+    {
+     "id": "rc-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Rectangular components",
+     "text": "Drop {{phy11-03-extra-resolve.construction|perpendiculars}} from the head of {{phy11-03-extra-resolve.A|$\\mathbf{A}$}} to the {{phy11-03-fig-3-9-a.axes|axes}}. Then $\\mathbf{A} = A_x\\hat{i} + A_y\\hat{j}$ ({{phy11-03-fig-3-9-c.vector-2|$A_x\\hat{i}$}} along $x$, {{phy11-03-fig-3-9-c.vector-3|$A_y\\hat{j}$}} along $y$), where the numbers $A_x$ and $A_y$ are the {{phy11-03-extra-resolve.components|**x- and y-components**}}. If $\\mathbf{A}$ makes angle $\\theta$ with the $x$-axis: $A_x = A\\cos\\theta$, $A_y = A\\sin\\theta$.",
+     "latex": "\\mathbf{A} = A_x\\hat{i} + A_y\\hat{j},\\quad A_x = A\\cos\\theta,\\quad A_y = A\\sin\\theta",
+     "quick": "$A_x = A\\cos\\theta$, $A_y = A\\sin\\theta$ ($\\theta$ from the $x$-axis).",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "blk-phy11-03-extra-resolve",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-03-extra-resolve",
+     "tool": "vector_add",
+     "params": {
+      "A": 5,
+      "alpha": 37,
+      "mode": "resolve"
+     },
+     "caption": "{{phy11-03-extra-resolve.components|$A_x = A\\cos\\theta$ and $A_y = A\\sin\\theta$}}. Turn $\\theta$ past $90^\\circ$ and watch $A_x$ become negative. Play drops {{phy11-03-extra-resolve.construction|the perpendiculars}} from the head of {{phy11-03-extra-resolve.A|$\\mathbf{A}$}} onto the axes.",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "rc-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Magnitude and direction from components",
+     "latex": "A = \\sqrt{A_x^2 + A_y^2}, \\qquad \\tan\\theta = \\frac{A_y}{A_x}",
+     "where": [
+      [
+       "A",
+       "magnitude of the vector"
+      ],
+      [
+       "A_x, A_y",
+       "its x- and y-components (numbers, may be negative)"
+      ],
+      [
+       "\\theta",
+       "angle of the vector with the +x axis"
+      ]
+     ],
+     "note": "The two descriptions are equivalent: (magnitude, angle) \u2194 (components). Squaring and adding $A\\cos\\theta$ and $A\\sin\\theta$ gives $A^2$.",
+     "quick": "$A = \\sqrt{A_x^2 + A_y^2}$, $\\tan\\theta = A_y/A_x$.",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "rc-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "$\\theta$ (from $+x$)",
+      "$A_x = A\\cos\\theta$",
+      "$A_y = A\\sin\\theta$",
+      "Quadrant"
+     ],
+     "rows": [
+      [
+       "$0^\\circ$ to $90^\\circ$",
+       "+",
+       "+",
+       "I"
+      ],
+      [
+       "$90^\\circ$ to $180^\\circ$",
+       "\u2212",
+       "+",
+       "II"
+      ],
+      [
+       "$180^\\circ$ to $270^\\circ$",
+       "\u2212",
+       "\u2212",
+       "III"
+      ],
+      [
+       "$270^\\circ$ to $360^\\circ$",
+       "+",
+       "\u2212",
+       "IV"
+      ]
+     ],
+     "title": "Components can be positive, negative or zero",
+     "quick": "Signs of components follow the quadrant of the vector.",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "rc-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "A component like $A_x$ is a **number** (a scalar, with a sign), not a vector. The **component vector** is $A_x\\hat{i}$. And $\\tan\\theta = A_y/A_x$ alone cannot tell quadrant I from III: check the signs of $A_x$ and $A_y$.",
+     "quick": "$A_x$ is a signed number; $A_x\\hat{i}$ is the vector. Use the signs to pick the quadrant.",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "rc-p2",
+     "type": "para",
+     "level": "core",
+     "text": "**In three dimensions** the idea is the same, with a third axis. If $\\mathbf{A}$ makes angles $\\alpha$, $\\beta$, $\\gamma$ with the $x$-, $y$- and $z$-axes (angles in space):",
+     "concepts": [
+      "components-3d"
+     ]
+    },
+    {
+     "id": "rc-fx3",
+     "type": "formula",
+     "level": "core",
+     "name": "Components in three dimensions",
+     "latex": "\\mathbf{A} = A_x\\hat{i} + A_y\\hat{j} + A_z\\hat{k},\\quad A = \\sqrt{A_x^2 + A_y^2 + A_z^2}",
+     "where": [
+      [
+       "A_x = A\\cos\\alpha",
+       "angle $\\alpha$ with the $x$-axis"
+      ],
+      [
+       "A_y = A\\cos\\beta",
+       "angle $\\beta$ with the $y$-axis"
+      ],
+      [
+       "A_z = A\\cos\\gamma",
+       "angle $\\gamma$ with the $z$-axis"
+      ]
+     ],
+     "note": "The position vector of a point $(x, y, z)$ is $\\mathbf{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$ (Eq. 3.17).",
+     "quick": "$A_x = A\\cos\\alpha$, $A_y = A\\cos\\beta$, $A_z = A\\cos\\gamma$; $A = \\sqrt{A_x^2 + A_y^2 + A_z^2}$.",
+     "concepts": [
+      "components-3d"
+     ]
+    },
+    {
+     "id": "rc-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "Can 9 N and 1 N be the rectangular components of a 10 N force? What about 6 N and 8 N?",
+     "steps": [
+      "Rectangular components are perpendicular, so they must satisfy $F^2 = F_x^2 + F_y^2$.",
+      "$6^2 + 8^2 = 36 + 64 = 100 = 10^2$: **yes**, 6 N and 8 N work.",
+      "$9^2 + 1^2 = 82 \\ne 100$: **no**. (9 + 1 = 10 would only be true for components along the same line, which are not rectangular.)"
+     ],
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "rc-ex2",
+     "type": "example",
+     "level": "core",
+     "problem": "A ball is thrown at 10 m/s at $60^\\circ$ above the horizontal. Find the horizontal and vertical components of its velocity.",
+     "steps": [
+      "$v_x = v\\cos 60^\\circ = 10 \\times 0.5 = 5$ m/s.",
+      "$v_y = v\\sin 60^\\circ = 10 \\times 0.866 = 8.66$ m/s.",
+      "Check: $\\sqrt{5^2 + 8.66^2} = \\sqrt{25 + 75} = 10$ m/s."
+     ],
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "rc-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "When is the x-component of a vector largest?",
+     "average": "When the vector is long.",
+     "topper": "For a given magnitude $A$, $A_x = A\\cos\\theta$ is largest when $\\cos\\theta = 1$, i.e. $\\theta = 0^\\circ$: the vector points along the $+x$ axis and $A_x = A$. At $90^\\circ$ it is zero; at $180^\\circ$ it is $-A$.",
+     "why": "The topper fixes the magnitude and reasons from $\\cos\\theta$, naming the angle and the value.",
+     "concepts": [
+      "components"
+     ]
+    },
+    {
+     "id": "rc-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "rc-chk-q1",
+       "q": "A vector of magnitude 10 makes $30^\\circ$ with the $x$-axis. Its $y$-component is:",
+       "options": [
+        "5",
+        "8.66",
+        "10",
+        "0"
+       ],
+       "answer": 0,
+       "why": "$A_y = A\\sin 30^\\circ = 10 \\times 0.5 = 5$."
+      },
+      {
+       "id": "rc-chk-q2",
+       "q": "$\\mathbf{A} = 3\\hat{i} - 4\\hat{j}$. Its magnitude and the quadrant it lies in are:",
+       "options": [
+        "1, quadrant IV",
+        "7, quadrant I",
+        "5, quadrant II",
+        "5, quadrant IV"
+       ],
+       "answer": 3,
+       "why": "$\\sqrt{9 + 16} = 5$; $A_x > 0$, $A_y < 0$ means quadrant IV."
+      },
+      {
+       "id": "rc-chk-q3",
+       "q": "The unit vector along $3\\hat{i} + 4\\hat{j}$ is:",
+       "options": [
+        "$3\\hat{i} + 4\\hat{j}$",
+        "$\\hat{i} + \\hat{j}$",
+        "$0.6\\hat{i} + 0.8\\hat{j}$",
+        "$0.75\\hat{i} + \\hat{j}$"
+       ],
+       "answer": 2,
+       "why": "Divide by the magnitude 5: $(3\\hat{i} + 4\\hat{j})/5$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why $A_x$ and $A_y$ are scalars while $A_x\\hat{i}$ and $A_y\\hat{j}$ are vectors.",
+      "key_points": [
+       "$A_x = A\\cos\\theta$ is a signed number with a unit but no direction of its own",
+       "Multiplying it by the unit vector $\\hat{i}$ gives a vector of that size along the $x$-axis",
+       "$A_x\\hat{i}$ and $A_y\\hat{j}$ add by the triangle law to give $\\mathbf{A}$",
+       "The sign of the component tells which way along the axis the component vector points"
+      ]
+     }
+    },
+    {
+     "id": "qb-components",
+     "type": "qb_practice",
+     "template": "phys11.mip.vec_comp@2",
+     "variant": "find_x",
+     "text": "Optional generated practice; original notes remain available.",
+     "more": [
+      {
+       "template": "phys11.mip.vec_comp@2",
+       "variant": "find_y"
+      },
+      {
+       "template": "phys11.mip.vec_basics@1",
+       "variant": "diagram"
+      },
+      {
+       "template": "phys11.mip.vec_basics@1",
+       "variant": "unit"
+      }
+     ]
+    },
+    {
+     "id": "qb-products",
+     "type": "qb_practice",
+     "template": "phys11.mip.vec_products@1",
+     "variant": "products",
+     "text": "Optional generated practice; original notes remain available.",
+     "more": [
+      {
+       "template": "phys11.mip.vec_products@1",
+       "variant": "angle"
+      },
+      {
+       "template": "phys11.mip.vec_products@1",
+       "variant": "matching"
+      },
+      {
+       "template": "phys11.mip.vec_products@1",
+       "variant": "triple"
+      }
+     ],
+     "scope": "Vector products; the three-dimensional variant is an extension"
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Any vector in a plane can be written $\\lambda\\mathbf{a} + \\mu\\mathbf{b}$ along two non-collinear vectors.",
+  "Unit vector: magnitude 1, no unit; $\\hat{n} = \\mathbf{A}/A$; $\\hat{i}$, $\\hat{j}$, $\\hat{k}$ along the axes.",
+  "$\\mathbf{A} = A_x\\hat{i} + A_y\\hat{j}$ with $A_x = A\\cos\\theta$, $A_y = A\\sin\\theta$.",
+  "$A = \\sqrt{A_x^2 + A_y^2}$, $\\tan\\theta = A_y/A_x$ (signs give the quadrant).",
+  "Components are signed numbers; $A_x\\hat{i}$ is the component vector.",
+  "3D: $A_x = A\\cos\\alpha$, $A_y = A\\cos\\beta$, $A_z = A\\cos\\gamma$; $A = \\sqrt{A_x^2 + A_y^2 + A_z^2}$."
+ ]
+}

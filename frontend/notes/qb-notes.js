@@ -88,7 +88,8 @@
         const pool = pools[b.template], t = pool.template, label = t.variants[b.variant].label;
         main.innerHTML = `<div class="qbn-card" data-qb-block="${esc(b.id)}">
             <div class="qbn-head"><span class="box-label"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Pilot practice · ${esc(label.toLowerCase())}</span>
-                <span class="qbn-origin">Generated from a reusable template · in review · not a textbook example</span></div>
+                <span class="qbn-origin">Generated from a reusable template · in review</span></div>
+            ${b.scope ? `<p class="gd-sub">${esc(b.scope)}</p>` : ''}
             <p>${esc(t.title)}: ${esc(label.toLowerCase())}. Each question has its own values; a fresh question also changes the setting.</p>
             <div class="qbn-actions">
                 <button type="button" class="btn" data-qbn="guided" data-block="${esc(b.id)}" aria-haspopup="dialog">Guided practice</button>
@@ -103,8 +104,8 @@
         const ids = new Set(pools[b.template].instances.filter(i => i.variant === b.variant).map(i => i.id));
         const warmed = window.QXQBRecords.all().some(r => r.kind === 'guided' && r.status === 'completed' && ids.has(r.instance_id));
         const harder = items.some(x => levelOf(pools[x.template].template, x.variant) !== 'foundational');
-        const note = !harder ? '' : warmed ? 'Intermediate questions are recommended next.'
-            : 'Intermediate questions are suggested after a guided question above; you can start any of them now.';
+        const note = !harder ? '' : warmed ? 'Further practice is recommended next.'
+            : 'Further practice is suggested after a guided question above; you can start any of it now.';
         return `<details class="qbn-more"><summary>More practice (optional)</summary>${note ? `<p class="gd-sub qbn-note">${esc(note)}</p>` : ''}<ul>${items.map(x => {
             const t = pools[x.template].template, lv = levelOf(t, x.variant);
             return `<li><div><b>${esc(t.title)}</b>: ${esc(t.variants[x.variant].label.toLowerCase())} <span class="qbn-level">${esc(lv)}</span></div>

@@ -1,0 +1,292 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "0c443508-3.8",
+ "status": "draft",
+ "generated_on": "2026-10-02",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 3 (Motion in a Plane), Section 3.8",
+ "chapter": {
+  "id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "number": 3,
+  "name": "Motion in a Plane",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "9e38d726-2a81-42db-a7b3-85e68846175e",
+  "number": "3.8",
+  "name": "Motion in a plane with constant acceleration"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "const-a-equations": {
+   "label": "Constant-acceleration equations",
+   "block": "ca-der2",
+   "tip": "v = v0 + a t; r = r0 + v0 t + \u00bd a t\u00b2."
+  },
+  "independence": {
+   "label": "Independent motions",
+   "block": "ca-p2",
+   "tip": "x and y motions are separate 1D motions sharing t."
+  },
+  "path-shape": {
+   "label": "Shape of the path",
+   "block": "ca-l2",
+   "tip": "Straight line if v0 \u2225 a, else a parabola; not for circular motion."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "constant-acceleration",
+   "id": "5b1b48b7-e2a2-4a0b-967a-1f8872b8c9d2",
+   "name": "Equations of motion in a plane",
+   "blocks": [
+    {
+     "id": "ca-p1",
+     "type": "para",
+     "level": "core",
+     "text": "When the acceleration $\\mathbf{a}$ is **constant** (same magnitude and direction all the time), the equations of Chapter 2 carry over to a plane almost unchanged: they just become **vector** equations.",
+     "concepts": [
+      "const-a-equations"
+     ]
+    },
+    {
+     "id": "ca-der1",
+     "type": "derivation",
+     "level": "core",
+     "title": "Velocity at time t",
+     "given": "constant $\\mathbf{a}$; velocity $\\mathbf{v_0}$ at $t = 0$",
+     "steps": [
+      {
+       "latex": "\\mathbf{a} = \\frac{\\mathbf{v} - \\mathbf{v_0}}{t - 0}",
+       "why": "constant a: the average acceleration over any interval equals a"
+      },
+      {
+       "latex": "\\mathbf{a}\\,t = \\mathbf{v} - \\mathbf{v_0}",
+       "why": "multiply both sides by t"
+      }
+     ],
+     "result": "\\mathbf{v} = \\mathbf{v_0} + \\mathbf{a}t",
+     "quick": "$\\mathbf{v} = \\mathbf{v_0} + \\mathbf{a}t$; $v_x = v_{0x} + a_xt$, $v_y = v_{0y} + a_yt$.",
+     "concepts": [
+      "const-a-equations"
+     ]
+    },
+    {
+     "id": "ca-der2",
+     "type": "derivation",
+     "level": "core",
+     "title": "Position at time t",
+     "given": "positions $\\mathbf{r_0}$ at $t = 0$ and $\\mathbf{r}$ at $t$",
+     "steps": [
+      {
+       "latex": "\\mathbf{r} - \\mathbf{r_0} = \\frac{\\mathbf{v_0} + \\mathbf{v}}{2}\\,t",
+       "why": "constant a: the average velocity is the mean of the end velocities"
+      },
+      {
+       "latex": "\\mathbf{r} - \\mathbf{r_0} = \\frac{\\mathbf{v_0} + (\\mathbf{v_0} + \\mathbf{a}t)}{2}\\,t",
+       "why": "substitute $\\mathbf{v} = \\mathbf{v_0} + \\mathbf{a}t$"
+      },
+      {
+       "latex": "\\mathbf{r} - \\mathbf{r_0} = \\mathbf{v_0}t + \\tfrac{1}{2}\\mathbf{a}t^2",
+       "why": "simplify"
+      }
+     ],
+     "result": "\\mathbf{r} = \\mathbf{r_0} + \\mathbf{v_0}t + \\tfrac{1}{2}\\mathbf{a}t^2",
+     "quick": "$\\mathbf{r} = \\mathbf{r_0} + \\mathbf{v_0}t + \\tfrac{1}{2}\\mathbf{a}t^2$.",
+     "concepts": [
+      "const-a-equations"
+     ]
+    },
+    {
+     "id": "ca-p0",
+     "type": "para",
+     "level": "core",
+     "text": "**Check it:** differentiating, $d\\mathbf{r}/dt = \\mathbf{v_0} + \\mathbf{a}t$, which is the velocity equation above; and at $t = 0$ it gives $\\mathbf{r} = \\mathbf{r_0}$, as it must.",
+     "concepts": [
+      "const-a-equations"
+     ]
+    },
+    {
+     "id": "ca-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Along x",
+      "Along y"
+     ],
+     "rows": [
+      [
+       "$v_x = v_{0x} + a_xt$",
+       "$v_y = v_{0y} + a_yt$"
+      ],
+      [
+       "$x = x_0 + v_{0x}t + \\tfrac{1}{2}a_xt^2$",
+       "$y = y_0 + v_{0y}t + \\tfrac{1}{2}a_yt^2$"
+      ]
+     ],
+     "title": "The same equations, component by component (Eqs. 3.33b, 3.34b)",
+     "quick": "Two sets of Chapter 2 equations, one per axis, sharing the same t.",
+     "concepts": [
+      "independence"
+     ]
+    },
+    {
+     "id": "ca-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Look at the table: the $x$-equations contain only $x$-quantities and the $y$-equations only $y$-quantities. ==Motion in a plane is two independent one-dimensional motions along perpendicular axes, happening at the same time==. The only thing they share is the **clock** $t$. This is the key idea behind projectile motion. The same holds in three dimensions, with a third, independent $z$-motion.",
+     "concepts": [
+      "independence"
+     ]
+    },
+    {
+     "id": "ca-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "Choose axes that make one acceleration component zero if you can (for a projectile: $x$ horizontal, $y$ vertical).",
+      "Write the $x$-equations and the $y$-equations separately.",
+      "Use the common time $t$ to link them: find $t$ from one axis, use it in the other.",
+      "Combine the answers as vectors at the end: $v = \\sqrt{v_x^2 + v_y^2}$."
+     ],
+     "title": "Solving any constant-acceleration problem in a plane",
+     "concepts": [
+      "independence"
+     ]
+    },
+    {
+     "id": "ca-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 3.5** A particle starts from the origin at $t = 0$ with velocity $5.0\\hat{i}$ m/s and has constant acceleration $(3.0\\hat{i} + 2.0\\hat{j})$ m/s$^2$. (a) What is its $y$-coordinate when $x = 84$ m? (b) What is its speed then?",
+     "steps": [
+      "$\\mathbf{r} = \\mathbf{v_0}t + \\tfrac{1}{2}\\mathbf{a}t^2 = 5.0t\\,\\hat{i} + \\tfrac{1}{2}(3.0\\hat{i} + 2.0\\hat{j})t^2$, so $x = 5.0t + 1.5t^2$ and $y = 1.0t^2$.",
+      "Use the $x$-motion to find the time: $5.0t + 1.5t^2 = 84$ gives $t = 6$ s (the other root is negative).",
+      "Use that time in the $y$-motion: $y = 1.0 \\times 6^2 = 36$ m.",
+      "Velocity: $\\mathbf{v} = (5.0 + 3.0t)\\hat{i} + 2.0t\\,\\hat{j} = 23\\hat{i} + 12\\hat{j}$ m/s at $t = 6$ s, so speed $= \\sqrt{23^2 + 12^2} \\approx 26$ m/s."
+     ],
+     "concepts": [
+      "independence"
+     ]
+    },
+    {
+     "id": "ca-l2",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "The vector equations $\\mathbf{v} = \\mathbf{v_0} + \\mathbf{a}t$ and $\\mathbf{r} = \\mathbf{r_0} + \\mathbf{v_0}t + \\tfrac{1}{2}\\mathbf{a}t^2$ do not depend on any choice of axes; you may resolve them along any two perpendicular directions.",
+      "The **shape of the path** depends on the initial velocity as well as the acceleration: with $\\mathbf{v_0}$ along (or opposite to) $\\mathbf{a}$ the path is a **straight line**; with $\\mathbf{v_0}$ at an angle to $\\mathbf{a}$ it is a **parabola**.",
+      "These equations need **constant** $\\mathbf{a}$ (magnitude **and** direction). They do **not** apply to uniform circular motion, where the size of $\\mathbf{a}$ is constant but its direction keeps turning."
+     ],
+     "title": "Points to remember",
+     "quick": "Constant $\\mathbf{a}$: straight line if $\\mathbf{v_0} \\parallel \\mathbf{a}$, parabola otherwise; not for circular motion.",
+     "concepts": [
+      "path-shape"
+     ]
+    },
+    {
+     "id": "ca-top",
+     "type": "topper",
+     "level": "more",
+     "prompt": "A constant force acts on a body in a direction different from its initial velocity. What is the shape of its path?",
+     "average": "It moves in a curve.",
+     "topper": "A constant force gives a constant acceleration $\\mathbf{a}$. Taking $x$ along $\\mathbf{a}$ and $y$ perpendicular to it, the motion is uniform along $y$ ($y \\propto t$) and uniformly accelerated along $x$ ($x$ has a $t^2$ term), so $x$ depends on $y^2$: the path is a **parabola**. (If $\\mathbf{v_0}$ were along $\\mathbf{a}$, it would be a straight line.)",
+     "why": "The topper chooses axes along and across $\\mathbf{a}$, eliminates $t$, and names the exception.",
+     "concepts": [
+      "path-shape"
+     ]
+    },
+    {
+     "id": "ca-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ca-chk-q1",
+       "q": "A particle has initial velocity $(3\\hat{i} + 4\\hat{j})$ and constant acceleration $(0.4\\hat{i} + 0.3\\hat{j})$. Its speed after 10 s is:",
+       "options": [
+        "$7\\sqrt{2}$",
+        "$8.5$",
+        "$7$",
+        "$10$"
+       ],
+       "answer": 0,
+       "why": "$\\mathbf{v} = (3 + 4)\\hat{i} + (4 + 3)\\hat{j} = 7\\hat{i} + 7\\hat{j}$, speed $7\\sqrt{2}$."
+      },
+      {
+       "id": "ca-chk-q2",
+       "q": "Motion in a plane with constant acceleration can be treated as:",
+       "options": [
+        "one motion along the acceleration only",
+        "uniform motion",
+        "circular motion",
+        "two independent 1D motions along perpendicular axes, sharing the same time"
+       ],
+       "answer": 3,
+       "why": "The x- and y-equations are independent; only t links them."
+      },
+      {
+       "id": "ca-chk-q3",
+       "q": "The kinematic equations for constant acceleration do not apply to uniform circular motion because:",
+       "options": [
+        "the speed changes",
+        "the acceleration is zero",
+        "the direction of the acceleration keeps changing",
+        "the path is closed"
+       ],
+       "answer": 2,
+       "why": "Constant acceleration needs a fixed direction too."
+      }
+     ]
+    },
+    {
+     "id": "qb-xy",
+     "type": "qb_practice",
+     "template": "phys11.mip.xy_const@2",
+     "variant": "velocity",
+     "text": "Optional generated practice; original notes remain available.",
+     "more": [
+      {
+       "template": "phys11.mip.xy_const@2",
+       "variant": "position"
+      },
+      {
+       "template": "phys11.mip.xy_const@2",
+       "variant": "position_distance"
+      },
+      {
+       "template": "phys11.mip.xy_const@2",
+       "variant": "displacement"
+      },
+      {
+       "template": "phys11.mip.xy_const@2",
+       "variant": "parallel"
+      },
+      {
+       "template": "phys11.mip.xy_const@2",
+       "variant": "spot_error"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Constant $\\mathbf{a}$: $\\mathbf{v} = \\mathbf{v_0} + \\mathbf{a}t$ and $\\mathbf{r} = \\mathbf{r_0} + \\mathbf{v_0}t + \\tfrac{1}{2}\\mathbf{a}t^2$.",
+  "In components: Chapter 2's equations, once for $x$ and once for $y$.",
+  "The x- and y-motions are independent; only the time t links them.",
+  "Find t from one axis, use it on the other, then combine the components.",
+  "Path: straight line if the initial velocity is along a; otherwise a parabola.",
+  "Not valid for uniform circular motion (a changes direction)."
+ ]
+}

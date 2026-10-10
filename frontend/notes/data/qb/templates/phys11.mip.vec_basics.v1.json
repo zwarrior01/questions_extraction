@@ -1,0 +1,869 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.vec_basics",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Vector foundations and coordinate diagrams",
+ "skill": {
+  "key": "vec_basics",
+  "name": "Vector foundations and coordinate diagrams",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.2",
+  "subtopic_ids": [
+   "878818df-6f78-4ced-83bc-20e294b5d4a4"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "ax": {
+   "unit": "m",
+   "values": [
+    -12,
+    -9,
+    -6,
+    -3,
+    3,
+    6,
+    9,
+    12
+   ]
+  },
+  "ay": {
+   "unit": "m",
+   "values": [
+    -16,
+    -12,
+    -8,
+    -4,
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "bx": {
+   "unit": "m",
+   "values": [
+    -5,
+    -2,
+    2,
+    5
+   ]
+  },
+  "by": {
+   "unit": "m",
+   "values": [
+    -6,
+    -3,
+    3,
+    6
+   ]
+  },
+  "k": {
+   "unit": "",
+   "values": [
+    -3,
+    -2,
+    2,
+    3
+   ]
+  },
+  "quantity": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "displacement",
+     "name": "displacement",
+     "data": {
+      "flag": "1"
+     }
+    },
+    {
+     "id": "force",
+     "name": "force",
+     "data": {
+      "flag": "1"
+     }
+    },
+    {
+     "id": "momentum",
+     "name": "momentum",
+     "data": {
+      "flag": "1"
+     }
+    },
+    {
+     "id": "temperature",
+     "name": "temperature",
+     "data": {
+      "flag": "0"
+     }
+    },
+    {
+     "id": "duration",
+     "name": "duration",
+     "data": {
+      "flag": "0"
+     }
+    },
+    {
+     "id": "work",
+     "name": "work",
+     "data": {
+      "flag": "0"
+     }
+    }
+   ]
+  }
+ },
+ "contexts": {
+  "survey_board": {
+   "label": "Survey Board",
+   "stem": "On a measuring board, $\\vec A={ij:ax,ay}\\,\\mathrm{m}$, $\\vec B={ij:bx,by}\\,\\mathrm{m}$ and $k={k:num}$.",
+   "data": {},
+   "stems": {
+    "classify": "A {quantity.name} reading is recorded in this coordinate system.",
+    "diagram": "The arrow $\\vec A$ starts at the origin of the coordinate diagram. The endpoint coordinates are marked in metres."
+   }
+  },
+  "navigation_display": {
+   "label": "Navigation Display",
+   "stem": "On a coordinate display, $\\vec A={ij:ax,ay}\\,\\mathrm{m}$, $\\vec B={ij:bx,by}\\,\\mathrm{m}$ and $k={k:num}$.",
+   "data": {},
+   "stems": {
+    "classify": "A {quantity.name} reading is recorded in this coordinate system.",
+    "diagram": "The arrow $\\vec A$ starts at the origin of the coordinate diagram. The endpoint coordinates are marked in metres."
+   }
+  }
+ },
+ "chain": [
+  {
+   "id": "classflag",
+   "local": "sum",
+   "unit": "",
+   "in": {
+    "a": "flag"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "kx",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "k": "k",
+    "a": "ax"
+   }
+  },
+  {
+   "id": "ky",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "k": "k",
+    "a": "ay"
+   }
+  },
+  {
+   "id": "sx",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ax",
+    "b": "bx"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "sy",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ay",
+    "b": "by"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "dx",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ax",
+    "b": "bx"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "dy",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ay",
+    "b": "by"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "mag",
+   "local": "norm2",
+   "unit": "m",
+   "in": {
+    "x": "ax",
+    "y": "ay"
+   }
+  },
+  {
+   "id": "nx",
+   "local": "product",
+   "unit": "",
+   "in": {
+    "a": "ax",
+    "m": "$mag"
+   },
+   "powers": {
+    "m": -1
+   }
+  },
+  {
+   "id": "ny",
+   "local": "product",
+   "unit": "",
+   "in": {
+    "a": "ay",
+    "m": "$mag"
+   },
+   "powers": {
+    "m": -1
+   }
+  },
+  {
+   "id": "readx",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ax"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "ready",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "ay"
+   },
+   "signs": {
+    "a": 1
+   }
+  }
+ ],
+ "quantities": {
+  "classflag": {
+   "tex": "classflag"
+  },
+  "kx": {
+   "tex": "kx"
+  },
+  "ky": {
+   "tex": "ky"
+  },
+  "sx": {
+   "tex": "sx"
+  },
+  "sy": {
+   "tex": "sy"
+  },
+  "dx": {
+   "tex": "dx"
+  },
+  "dy": {
+   "tex": "dy"
+  },
+  "mag": {
+   "tex": "mag"
+  },
+  "nx": {
+   "tex": "nx"
+  },
+  "ny": {
+   "tex": "ny"
+  },
+  "readx": {
+   "tex": "readx"
+  },
+  "ready": {
+   "tex": "ready"
+  }
+ },
+ "steps": {
+  "class": {
+   "label": "Classify the quantity",
+   "title": "Classify the quantity",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "classification",
+     "prompt": "Is {quantity.name} a scalar or a vector?",
+     "multi": false,
+     "options": [
+      {
+       "id": "scalar",
+       "text": "Scalar",
+       "value": "$classflag",
+       "correct_if": {
+        "between": [
+         "0",
+         "0"
+        ]
+       },
+       "say": "Scalars have no vector direction; they may still have signs."
+      },
+      {
+       "id": "vector",
+       "text": "Vector",
+       "value": "$classflag",
+       "correct_if": {
+        "between": [
+         "1",
+         "1"
+        ]
+       },
+       "say": "A vector requires magnitude and direction and follows vector addition."
+      }
+     ],
+     "hints": [
+      "Use the definitions and check each statement separately."
+     ],
+     "worked": [
+      "Displacement, force and momentum are vectors. Temperature, duration and work are scalars."
+     ]
+    }
+   ]
+  },
+  "scale": {
+   "label": "Multiply both components",
+   "title": "Multiply both components",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "kx",
+     "unit": "m",
+     "answer_tex": "C_x",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Multiply each component by the signed factor $k$."
+     ],
+     "worked": [
+      "$C_x={k:num}\\times {ax:num}={{kx}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "factor_omitted",
+       "change": {
+        "set": {
+         "kx.k": "1"
+        }
+       },
+       "say": "This value matches leaving out the scalar multiplier."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "ky",
+     "unit": "m",
+     "answer_tex": "C_y",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "The same signed factor acts on the second component."
+     ],
+     "worked": [
+      "$C_y={k:num}\\times {ay:num}={{ky}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "factor_omitted",
+       "change": {
+        "set": {
+         "ky.k": "1"
+        }
+       },
+       "say": "This value matches leaving out the scalar multiplier."
+      }
+     ]
+    }
+   ]
+  },
+  "sum": {
+   "label": "Add like components",
+   "title": "Add like components",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "sx",
+     "unit": "m",
+     "answer_tex": "S_x",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Add the two $x$ components."
+     ],
+     "worked": [
+      "$S_x={ax:num}+({bx:num})={{sx}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "other_axis",
+       "change": {
+        "value_of": "sy"
+       },
+       "say": "This value matches the other component."
+      },
+      {
+       "id": "other_operation",
+       "change": {
+        "value_of": "dx"
+       },
+       "say": "This value matches subtraction instead of addition, or vice versa."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "sy",
+     "unit": "m",
+     "answer_tex": "S_y",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Add the two $y$ components."
+     ],
+     "worked": [
+      "$S_y={ay:num}+({by:num})={{sy}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "other_axis",
+       "change": {
+        "value_of": "sx"
+       },
+       "say": "This value matches the other component."
+      }
+     ]
+    }
+   ]
+  },
+  "diff": {
+   "label": "Subtract like components",
+   "title": "Subtract like components",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "dx",
+     "unit": "m",
+     "answer_tex": "D_x",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Subtract $B_x$ from $A_x$."
+     ],
+     "worked": [
+      "$D_x={ax:num}-({bx:num})={{dx}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "other_axis",
+       "change": {
+        "value_of": "dy"
+       },
+       "say": "This value matches the other component."
+      },
+      {
+       "id": "other_operation",
+       "change": {
+        "value_of": "sx"
+       },
+       "say": "This value matches subtraction instead of addition, or vice versa."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "dy",
+     "unit": "m",
+     "answer_tex": "D_y",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Subtract $B_y$ from $A_y$."
+     ],
+     "worked": [
+      "$D_y={ay:num}-({by:num})={{dy}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "other_axis",
+       "change": {
+        "value_of": "dx"
+       },
+       "say": "This value matches the other component."
+      }
+     ]
+    }
+   ]
+  },
+  "norm": {
+   "label": "Find the magnitude",
+   "title": "Find the magnitude",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "mag",
+     "unit": "m",
+     "answer_tex": "A",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Use the length of the vector, not the sum of its components."
+     ],
+     "worked": [
+      "$A=\\sqrt{({ax:num})^2+({ay:num})^2}={{mag}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "unit": {
+   "label": "Normalize the vector",
+   "title": "Normalize the vector",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "nx",
+     "unit": "",
+     "answer_tex": "n_x",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "Divide $A_x$ by the magnitude of $\\vec A$."
+     ],
+     "worked": [
+      "$n_x={ax:num}/{{mag}}={{nx}}$"
+     ],
+     "mistakes": [
+      {
+       "id": "unnormalized",
+       "change": {
+        "value_of": "readx"
+       },
+       "say": "This keeps the original displacement component rather than dividing by magnitude."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "ny",
+     "unit": "",
+     "answer_tex": "n_y",
+     "precision": {
+      "dp": 2
+     },
+     "signed": true,
+     "hints": [
+      "Divide $A_y$ by the same magnitude."
+     ],
+     "worked": [
+      "$n_y={ay:num}/{{mag}}={{ny}}$"
+     ],
+     "mistakes": [
+      {
+       "id": "unnormalized",
+       "change": {
+        "value_of": "ready"
+       },
+       "say": "This keeps the original displacement component rather than dividing by magnitude."
+      }
+     ]
+    }
+   ]
+  },
+  "read": {
+   "label": "Read both components from the diagram",
+   "title": "Read both components from the diagram",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "readx",
+     "unit": "m",
+     "answer_tex": "A_x",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "The arrow starts at the origin: read its horizontal endpoint coordinate."
+     ],
+     "worked": [
+      "$A_x={ax:num}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "ready",
+     "unit": "m",
+     "answer_tex": "A_y",
+     "precision": {
+      "exact": true
+     },
+     "signed": true,
+     "hints": [
+      "Read the vertical endpoint coordinate; keep its sign."
+     ],
+     "worked": [
+      "$A_y={ay:num}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  }
+ },
+ "variants": {
+  "classify": {
+   "label": "Scalar or vector",
+   "target": "classflag",
+   "steps": [
+    "class"
+   ],
+   "ask": "Classify the displayed quantity.",
+   "subtopic_id": "878818df-6f78-4ced-83bc-20e294b5d4a4",
+   "level": "foundational",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration."
+  },
+  "scale": {
+   "label": "A signed scalar multiple",
+   "target": "ky",
+   "steps": [
+    "scale"
+   ],
+   "ask": "Find both components of $\\vec C=k\\vec A$. Give exact values.",
+   "subtopic_id": "6b6fb587-c1d5-4ad9-a722-1d5423f1a074",
+   "level": "foundational",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "scale.kx",
+    "scale.ky"
+   ]
+  },
+  "add": {
+   "label": "Add two vectors",
+   "target": "sy",
+   "steps": [
+    "sum"
+   ],
+   "ask": "Find both components of $\\vec A+\\vec B$. Give exact values.",
+   "subtopic_id": "992cd118-8686-4fdf-9730-8d5f303dc82f",
+   "level": "foundational",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "sum.sx",
+    "sum.sy"
+   ]
+  },
+  "subtract": {
+   "label": "Subtract two vectors",
+   "target": "dy",
+   "steps": [
+    "diff"
+   ],
+   "ask": "Find both components of $\\vec A-\\vec B$. Give exact values.",
+   "subtopic_id": "992cd118-8686-4fdf-9730-8d5f303dc82f",
+   "level": "foundational",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "diff.dx",
+    "diff.dy"
+   ]
+  },
+  "unit": {
+   "label": "Unit vector along a displacement",
+   "target": "ny",
+   "steps": [
+    "norm",
+    "unit"
+   ],
+   "ask": "Find both dimensionless components of the unit vector along $\\vec A$, to two decimal places.",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "unit.nx",
+    "unit.ny"
+   ]
+  },
+  "diagram": {
+   "label": "Components from a coordinate diagram",
+   "target": "ready",
+   "steps": [
+    "read"
+   ],
+   "ask": "Read both components of $\\vec A$ from the coordinate diagram, in metres.",
+   "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1",
+   "level": "foundational",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "read.readx",
+    "read.ready"
+   ]
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "unit",
+   "context": "survey_board",
+   "params": {
+    "ax": "3 m",
+    "ay": "4 m",
+    "bx": "2 m",
+    "by": "-3 m",
+    "k": "-2",
+    "quantity": "force"
+   },
+   "expect": {
+    "mag": "5",
+    "nx": "0.6",
+    "ny": "0.8"
+   }
+  },
+  {
+   "variant": "subtract",
+   "context": "navigation_display",
+   "params": {
+    "ax": "3 m",
+    "ay": "4 m",
+    "bx": "2 m",
+    "by": "-3 m",
+    "k": "-2",
+    "quantity": "force"
+   },
+   "expect": {
+    "dx": "1",
+    "dy": "7"
+   }
+  },
+  {
+   "variant": "scale",
+   "context": "survey_board",
+   "params": {
+    "ax": "3 m",
+    "ay": "4 m",
+    "bx": "2 m",
+    "by": "-3 m",
+    "k": "-2",
+    "quantity": "force"
+   },
+   "expect": {
+    "kx": "-6",
+    "ky": "-8"
+   }
+  }
+ ],
+ "constraints": [],
+ "figure": {
+  "builder": "component_grid",
+  "needs": [
+   "ax",
+   "ay"
+  ],
+  "only_variants": [
+   "diagram"
+  ]
+ },
+ "pool_rules": {
+  "balance": {
+   "classify": [
+    "quantity"
+   ]
+  }
+ }
+}

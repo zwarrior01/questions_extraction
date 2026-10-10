@@ -1,0 +1,598 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.disp_2d",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": "variant_context",
+ "title": "Displacement, distance and averages",
+ "skill": {
+  "key": "disp_2d",
+  "name": "Displacement, distance and averages",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.7",
+  "subtopic_ids": [
+   "16d649ab-22cf-4b95-a13f-d31e5140bbd1"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input."
+ },
+ "syllabus": {
+  "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+ },
+ "assumptions": [
+  "Use the stated coordinate directions and units.",
+  "All supplied mathematical values are exact unless stated otherwise."
+ ],
+ "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+ "precision": {
+  "dp": 2,
+  "words": "two decimal places",
+  "boundary_margin": 0.0001
+ },
+ "allowed_numbers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  45,
+  90,
+  180,
+  360
+ ],
+ "params": {
+  "a": {
+   "unit": "m",
+   "values": [
+    12,
+    18,
+    24,
+    30,
+    36
+   ]
+  },
+  "b": {
+   "unit": "m",
+   "values": [
+    9,
+    15,
+    21,
+    27
+   ]
+  },
+  "t": {
+   "unit": "s",
+   "values": [
+    20,
+    25,
+    30,
+    40,
+    50
+   ]
+  },
+  "x0": {
+   "unit": "m",
+   "values": [
+    -8,
+    -4,
+    4,
+    8
+   ]
+  },
+  "y0": {
+   "unit": "m",
+   "values": [
+    -6,
+    -3,
+    3,
+    6
+   ]
+  }
+ },
+ "contexts": {
+  "floor_robot": {
+   "label": "Floor Robot",
+   "stem": "Starting at $({x0:num},{y0:num})\\,\\mathrm{m}$, an object follows two straight legs: {a} east, then {b} north. The total elapsed time is {t}. The diagram uses the same coordinates.",
+   "data": {}
+  },
+  "field_survey": {
+   "label": "Field Survey",
+   "stem": "Starting at $({x0:num},{y0:num})\\,\\mathrm{m}$, an object follows two straight legs: {a} east, then {b} north. The total elapsed time is {t}. The diagram uses the same coordinates.",
+   "data": {}
+  }
+ },
+ "chain": [
+  {
+   "id": "dx",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "a"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "dy",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "b": "b"
+   },
+   "signs": {
+    "b": 1
+   }
+  },
+  {
+   "id": "disp",
+   "local": "norm2",
+   "unit": "m",
+   "in": {
+    "x": "a",
+    "y": "b"
+   }
+  },
+  {
+   "id": "length",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "a",
+    "b": "b"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "vx",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "a": "a",
+    "t": "t"
+   },
+   "powers": {
+    "t": -1
+   }
+  },
+  {
+   "id": "vy",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "b": "b",
+    "t": "t"
+   },
+   "powers": {
+    "t": -1
+   }
+  },
+  {
+   "id": "speed",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "d": "$length",
+    "t": "t"
+   },
+   "powers": {
+    "t": -1
+   }
+  },
+  {
+   "id": "roundLength",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "$length",
+    "b": "$length"
+   },
+   "signs": {
+    "a": 1,
+    "b": 1
+   }
+  },
+  {
+   "id": "roundSpeed",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "d": "$roundLength",
+    "t": "t"
+   },
+   "powers": {
+    "t": -1
+   }
+  },
+  {
+   "id": "zero",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "a": "0 m/s"
+   },
+   "signs": {
+    "a": 1
+   }
+  },
+  {
+   "id": "vdisp",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "d": "$disp",
+    "t": "t"
+   },
+   "powers": {
+    "t": -1
+   }
+  }
+ ],
+ "quantities": {
+  "dx": {
+   "tex": "dx"
+  },
+  "dy": {
+   "tex": "dy"
+  },
+  "disp": {
+   "tex": "disp"
+  },
+  "length": {
+   "tex": "length"
+  },
+  "vx": {
+   "tex": "vx"
+  },
+  "vy": {
+   "tex": "vy"
+  },
+  "speed": {
+   "tex": "speed"
+  },
+  "roundLength": {
+   "tex": "roundLength"
+  },
+  "roundSpeed": {
+   "tex": "roundSpeed"
+  },
+  "zero": {
+   "tex": "zero"
+  },
+  "vdisp": {
+   "tex": "vdisp"
+  }
+ },
+ "steps": {
+  "disp": {
+   "label": "Displacement and path length",
+   "title": "Displacement and path length",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "dx",
+     "unit": "m",
+     "answer_tex": "\\Delta x",
+     "precision": {
+      "exact": true
+     },
+     "signed": false,
+     "hints": [
+      "Read the net horizontal change, not the final coordinate."
+     ],
+     "worked": [
+      "$\\Delta x={a:num}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "dy",
+     "unit": "m",
+     "answer_tex": "\\Delta y",
+     "precision": {
+      "exact": true
+     },
+     "signed": false,
+     "hints": [
+      "Read the net vertical change."
+     ],
+     "worked": [
+      "$\\Delta y={b:num}\\,\\mathrm{m}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "disp",
+     "unit": "m",
+     "answer_tex": "|\\Delta\\vec r|",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Use the length of the displacement vector."
+     ],
+     "worked": [
+      "$|\\Delta\\vec r|=\\sqrt{{a:num}^2+{b:num}^2}={{disp}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "path_for_displacement",
+       "change": {
+        "value_of": "length"
+       },
+       "say": "This is the total path length, not the straight-line displacement magnitude."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "length",
+     "unit": "m",
+     "answer_tex": "L",
+     "precision": {
+      "exact": true
+     },
+     "signed": false,
+     "hints": [
+      "Add the lengths of both legs."
+     ],
+     "worked": [
+      "$L={a:num}+{b:num}={{length}}\\,\\mathrm{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "displacement_for_path",
+       "change": {
+        "value_of": "disp"
+       },
+       "say": "This is the displacement magnitude; both route legs contribute to distance."
+      }
+     ]
+    }
+   ]
+  },
+  "avg": {
+   "label": "Average velocity and average speed",
+   "title": "Average velocity and average speed",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "vx",
+     "unit": "m/s",
+     "answer_tex": "\\bar v_x",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Divide horizontal displacement by the total time."
+     ],
+     "worked": [
+      "$\\bar v_x={a:num}/{t:num}={{vx}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "vy",
+     "unit": "m/s",
+     "answer_tex": "\\bar v_y",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Divide vertical displacement by the total time."
+     ],
+     "worked": [
+      "$\\bar v_y={b:num}/{t:num}={{vy}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "speed",
+     "unit": "m/s",
+     "answer_tex": "\\bar s",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "Average speed uses total path length."
+     ],
+     "worked": [
+      "$\\bar s=({a:num}+{b:num})/{t:num}={{speed}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "velocity_magnitude",
+       "change": {
+        "value_of": "vdisp"
+       },
+       "say": "This is the magnitude of average velocity; average speed uses path length."
+      }
+     ]
+    }
+   ]
+  },
+  "return": {
+   "label": "Check the complete return trip",
+   "title": "Check the complete return trip",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "zero",
+     "unit": "m/s",
+     "answer_tex": "|\\bar{\\vec v}|",
+     "precision": {
+      "exact": true
+     },
+     "signed": false,
+     "hints": [
+      "Compare the final point with the initial point."
+     ],
+     "worked": [
+      "$\\Delta\\vec r=\\vec0$, so $|\\bar{\\vec v}|=0\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": []
+    },
+    {
+     "kind": "number",
+     "target": "roundSpeed",
+     "unit": "m/s",
+     "answer_tex": "\\bar s",
+     "precision": {
+      "dp": 2
+     },
+     "signed": false,
+     "hints": [
+      "The outward and return path lengths both contribute."
+     ],
+     "worked": [
+      "$\\bar s=2({a:num}+{b:num})/{t:num}={{roundSpeed}}\\,\\mathrm{m/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "return_leg_omitted",
+       "change": {
+        "value_of": "speed"
+       },
+       "say": "This matches counting only the outward leg lengths."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "displacement": {
+   "label": "Distance versus displacement",
+   "target": "length",
+   "steps": [
+    "disp"
+   ],
+   "ask": "Find both displacement components, displacement magnitude and path length. Round magnitudes to two decimal places.",
+   "subtopic_id": "16d649ab-22cf-4b95-a13f-d31e5140bbd1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "disp.dx",
+    "disp.dy",
+    "disp.disp",
+    "disp.length"
+   ]
+  },
+  "averages": {
+   "label": "Average velocity versus average speed",
+   "target": "speed",
+   "steps": [
+    "disp",
+    "avg"
+   ],
+   "ask": "Find the two average-velocity components and the average speed for the whole trip, to two decimal places.",
+   "subtopic_id": "16d649ab-22cf-4b95-a13f-d31e5140bbd1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "avg.vx",
+    "avg.vy",
+    "avg.speed"
+   ]
+  },
+  "return_trip": {
+   "label": "An out-and-back trip",
+   "target": "roundSpeed",
+   "steps": [
+    "return"
+   ],
+   "ask": "It then retraces both legs to the starting point. The stated time is for this COMPLETE return trip. Find the magnitude of average velocity and average speed, to two decimal places.",
+   "subtopic_id": "16d649ab-22cf-4b95-a13f-d31e5140bbd1",
+   "level": "intermediate",
+   "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+   "check_parts": [
+    "return.zero",
+    "return.roundSpeed"
+   ]
+  }
+ },
+ "reference_cases": [
+  {
+   "variant": "displacement",
+   "context": "floor_robot",
+   "params": {
+    "a": "12 m",
+    "b": "9 m",
+    "t": "30 s",
+    "x0": "4 m",
+    "y0": "-3 m"
+   },
+   "expect": {
+    "disp": "15",
+    "length": "21"
+   }
+  },
+  {
+   "variant": "averages",
+   "context": "field_survey",
+   "params": {
+    "a": "12 m",
+    "b": "9 m",
+    "t": "30 s",
+    "x0": "4 m",
+    "y0": "-3 m"
+   },
+   "expect": {
+    "vx": "0.4",
+    "vy": "0.3",
+    "speed": "0.7"
+   }
+  },
+  {
+   "variant": "return_trip",
+   "context": "floor_robot",
+   "params": {
+    "a": "12 m",
+    "b": "9 m",
+    "t": "30 s",
+    "x0": "4 m",
+    "y0": "-3 m"
+   },
+   "expect": {
+    "zero": "0",
+    "roundSpeed": "1.4"
+   }
+  }
+ ],
+ "constraints": [],
+ "figure": {
+  "builder": "route_grid",
+  "needs": [
+   "x0",
+   "y0",
+   "a",
+   "b"
+  ]
+ }
+}

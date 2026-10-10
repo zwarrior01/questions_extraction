@@ -67,7 +67,8 @@
             <ol class="gd-progress" id="qb-progress" aria-label="Progress"${mode === 'check' ? ' hidden' : ''}></ol>
             <section class="gd-q" aria-labelledby="qb-q-h"><h3 class="gd-h" id="qb-q-h">Question</h3>
                 <div class="qb-qrow"><div class="gd-qtext">${esc(inst.question.stem)} <b>${esc(askFor(inst, mode))}</b></div>${fig ? `<div class="qb-figbox">${fig}</div>` : ''}</div>
-                ${inst.worklines ? `<ol class="qb-lines" aria-label="The student's worked solution">${inst.worklines.map((l, k) => `<li><span class="qb-lineno">Line ${k + 1}</span> ${esc(l)}</li>`).join('')}</ol>` : ''}</section>
+                ${inst.worklines ? `<ol class="qb-lines" aria-label="The student's worked solution">${inst.worklines.map((l, k) => `<li><span class="qb-lineno">Line ${k + 1}</span> ${esc(l)}</li>`).join('')}</ol>` : ''}
+                ${inst.reflection ? `<div class="qb-reflection"><label for="qb-explanation"><b>Explain in your own words (optional)</b><p>${esc(inst.reflection.prompt)}</p></label><textarea id="qb-explanation" rows="3" placeholder="Write your explanation before checking the answer.">${esc((rec.reflection || {}).text || '')}</textarea><p class="gd-sub">Saved in this browser. You will compare it with key points after solving; this text is not automatically graded.</p></div>` : ''}</section>
             <section class="gd-task" id="qb-task" tabindex="-1" aria-live="polite"></section>`;
         const $ = id => el.querySelector('#' + id);
         math(el.querySelector('.gd-q'));
@@ -139,7 +140,7 @@
             const allDone = parts.every(x => st.done[x.pid]);
             box.innerHTML = `<p class="gd-intro qb-note">${rec.help_requested ? 'Help is on: this attempt now counts as assisted.' : 'No hints are shown. Your first answer is recorded as your own attempt; you can still ask for help.'}</p>
                 ${parts.map(({ step, part, pid }) => `<div class="qb-part" data-part="${esc(pid)}">${part.kind === 'choice'
-                    ? `<p class="qb-prompt">${esc(step.title || part.prompt)}</p><div class="qb-opts" role="group" aria-label="${esc((step.title || part.prompt).replace(/\$/g, ''))}">${part.options.map(o => optionHTML(part, o, pid, st.done[pid])).join('')}</div>`
+                    ? `<p class="qb-prompt">${esc(part.rule === 'calculated_mcq' ? part.prompt : step.title || part.prompt)}</p><div class="qb-opts" role="group" aria-label="${esc((part.rule === 'calculated_mcq' ? part.prompt : step.title || part.prompt).replace(/\$/g, ''))}">${part.options.map(o => optionHTML(part, o, pid, st.done[pid])).join('')}</div>`
                     : numberHTML(part, pid, st.done[pid])}${fbHTML(pid)}${rec.help_requested && !st.done[pid] ? helpHTML(part, pid) : ''}</div>`).join('')}
                 <div class="gd-row wrap">
                     ${allDone ? '<button type="button" class="gd-btn" data-act="finish">See the full solution</button>'
@@ -159,6 +160,7 @@
             box.innerHTML = `<p class="gd-stepno">Finished</p><h3 class="gd-task-title" id="qb-task-title" tabindex="-1">The full solution</h3>
                 <div class="gd-answer"><span class="gd-tag">Answer</span> ${esc(r.answer_line)}</div>
                 <p class="gd-intro">${esc(r.summary)}</p>
+                ${inst.reflection ? `<section class="qb-reflection-review"><h4 class="gd-h3">Review your explanation</h4><p>${esc((rec.reflection || {}).text || 'No written explanation was entered.')}</p><p class="gd-sub">Check the points your explanation covers. This is your self-review and is separate from answer correctness.</p>${inst.reflection.points.map((p,k)=>`<label class="qb-reflection-point"><input type="checkbox" data-reflection-point="${k}" ${((rec.reflection || {}).covered || []).includes(k) ? 'checked' : ''}> ${esc(p)}</label>`).join('')}</section>` : ''}
                 ${r.worked ? `<ol class="gd-sol">${r.worked.map(w => `<li>${esc(w)}</li>`).join('')}</ol>` : ''}
                 ${(r.alternatives || []).map(a => `<details class="gd-more"><summary>Another valid way: ${esc(a.label)}</summary><ol class="gd-sol">${a.worked.map(w => `<li>${esc(w)}</li>`).join('')}</ol></details>`).join('')}
                 <details class="gd-more"><summary>Assumptions</summary><ul>${inst.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>
@@ -277,6 +279,16 @@
             rec.status = 'completed'; rec.finished_at = now();
         }
 
+        el.addEventListener('input', e => {
+            if (e.target.id !== 'qb-explanation') return;
+            rec.reflection = { ...(rec.reflection || {}), text:e.target.value, assessment:'self_review_only' }; save();
+        });
+        el.addEventListener('change', e => {
+            if (!e.target.hasAttribute('data-reflection-point')) return;
+            const covered=new Set((rec.reflection || {}).covered || []), k=Number(e.target.dataset.reflectionPoint);
+            e.target.checked ? covered.add(k) : covered.delete(k);
+            rec.reflection={...(rec.reflection || {}),covered:[...covered],assessment:'self_review_only'}; save();
+        });
         el.addEventListener('click', e => {
             const b = e.target.closest('button'); if (!b || b.disabled) return;
             const pid = b.dataset.pid;
@@ -371,9 +383,11 @@
 
     function figLabel(inst) {
         const f = inst.figure;
+        const labels = { vectors:'Vector diagram with the stated axes and directions.', river:'River crossing diagram showing the banks and current.', component_grid:'A vector from the origin to an endpoint with labelled coordinates in metres.', route_grid:'The route through labelled coordinates, in metres.', velocity_graph:'Vertical velocity in metres per second versus elapsed time in seconds.' };
+        if (labels[f.type]) return labels[f.type];
         if (f.type === 'launch') return 'A launch from level ground: the launch velocity u at an angle θ above the horizontal, and the path back down to the same level.';
         if (f.type === 'projectile_point') return `The path of a ball thrown to the ${f.travel}, from level ground. Arrowheads show the direction of travel. P is marked ${inst.question.stem.match(/P marks its position ([^.]*)/)[1]}.`;
-        return `A circular track seen from above, with its centre marked. The car moves ${f.sense}; arrowheads show the direction of travel. P marks the car's position.`;
+        return f.type === 'ucm_point' ? `A circular track seen from above, with its centre marked. The car moves ${f.sense}; arrowheads show the direction of travel. P marks the car's position.` : 'Diagram for the stated question.';
     }
 
     window.QXQBRecords = Records;

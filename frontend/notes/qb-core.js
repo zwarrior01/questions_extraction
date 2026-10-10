@@ -58,7 +58,7 @@
     }
     // the template placeholders (TeX braces such as \dfrac{2u_y}{g} are not placeholders)
     const UNFILLED = /\{\{\w+\}\}|\{(?:u|sin|cos|g|object|dp_words|phase_words|sense|updown)\}/;
-    const unitTex = u => ({ 'm/s': '\\text{m/s}', 'km/h': '\\text{km/h}', 'm/s^2': '\\text{m/s}^2', s: '\\text{s}', m: '\\text{m}' }[u] || `\\text{${u}}`);
+    const unitTex = u => ({ 'm^2': '\\text{m}^2', 'm^3': '\\text{m}^3', 's^-1': '\\text{s}^{-1}', 'm/s': '\\text{m/s}', 'km/h': '\\text{km/h}', 'm/s^2': '\\text{m/s}^2', s: '\\text{s}', m: '\\text{m}' }[u] || `\\text{${u}}`);
     const qtyTex = (n, u) => `$${n}\\ ${unitTex(u)}$`;
 
     /* ======================= templates: what is allowed ======================= */

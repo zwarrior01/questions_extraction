@@ -33,47 +33,47 @@
   "projectile-equations": {
    "label": "Projectile equations",
    "block": "pj-t1",
-   "tip": "x = v0 cos θ0 t; y = v0 sin θ0 t − ½gt²; vx constant."
+   "tip": "x = v0 cos \u03b80 t; y = v0 sin \u03b80 t \u2212 \u00bdgt\u00b2; vx constant."
   },
   "projectile-features": {
    "label": "Key features",
    "block": "pj-l1",
-   "tip": "Top: vy = 0, minimum speed v0 cos θ0, a = g down."
+   "tip": "Top: vy = 0, minimum speed v0 cos \u03b80, a = g down."
   },
   "path-equation": {
    "label": "Path is a parabola",
    "block": "pt-der",
-   "tip": "y = x tan θ0 − g x²/(2 v0² cos² θ0)."
+   "tip": "y = x tan \u03b80 \u2212 g x\u00b2/(2 v0\u00b2 cos\u00b2 \u03b80)."
   },
   "time-max-height": {
    "label": "Time to the top",
    "block": "tm-der",
-   "tip": "tm = v0 sin θ0 / g."
+   "tip": "tm = v0 sin \u03b80 / g."
   },
   "time-of-flight": {
    "label": "Time of flight",
    "block": "tf-der",
-   "tip": "Tf = 2 v0 sin θ0 / g = 2 tm."
+   "tip": "Tf = 2 v0 sin \u03b80 / g = 2 tm."
   },
   "horizontal-throw": {
    "label": "Thrown horizontally",
    "block": "tf-ex1",
-   "tip": "Fall time √(2h/g), independent of the horizontal speed."
+   "tip": "Fall time \u221a(2h/g), independent of the horizontal speed."
   },
   "max-height": {
    "label": "Maximum height",
    "block": "hm-der",
-   "tip": "hm = v0² sin² θ0 / 2g."
+   "tip": "hm = v0\u00b2 sin\u00b2 \u03b80 / 2g."
   },
   "range": {
    "label": "Range",
    "block": "rg-der",
-   "tip": "R = v0² sin 2θ0 / g; maximum v0²/g at 45°."
+   "tip": "R = v0\u00b2 sin 2\u03b80 / g; maximum v0\u00b2/g at 45\u00b0."
   },
   "complementary": {
    "label": "Complementary angles",
    "block": "rg-t1",
-   "tip": "θ and 90° − θ give the same range."
+   "tip": "\u03b8 and 90\u00b0 \u2212 \u03b8 give the same range."
   }
  },
  "intro": [],
@@ -211,14 +211,6 @@
      ]
     },
     {
-     "id": "qb-va-proj",
-     "type": "qb_practice",
-     "level": "core",
-     "template": "phys11.mip.va_dir@2",
-     "variant": "projectile",
-     "text": "**Pilot practice** (in review): velocity and acceleration at a point of a projectile's path."
-    },
-    {
      "id": "pj-chk",
      "type": "check",
      "level": "more",
@@ -251,10 +243,10 @@
        "id": "pj-chk-q3",
        "q": "The speed of a projectile at its highest point is half its launch speed. The launch angle is:",
        "options": [
-        "30°",
-        "45°",
-        "60°",
-        "75°"
+        "30\u00b0",
+        "45\u00b0",
+        "60\u00b0",
+        "75\u00b0"
        ],
        "answer": 2,
        "why": "$v_0\\cos\\theta_0 = v_0/2$, so $\\cos\\theta_0 = 1/2$."
@@ -499,24 +491,6 @@
      ]
     },
     {
-     "id": "qb-proj-T",
-     "type": "qb_practice",
-     "level": "core",
-     "template": "phys11.mip.proj_level@3",
-     "variant": "find_T",
-     "text": "**Pilot practice** (in review): the time of flight of a projectile on level ground, generated from a template.",
-     "more": [
-      {
-       "template": "phys11.mip.proj_height@2",
-       "variant": "find_T"
-      },
-      {
-       "template": "phys11.mip.proj_constrained@1",
-       "variant": "clear"
-      }
-     ]
-    },
-    {
      "id": "tf-chk",
      "type": "check",
      "level": "more",
@@ -544,6 +518,43 @@
        ],
        "answer": 0,
        "why": "$t = \\sqrt{2 \\times 20/10} = 2$ s, whatever the horizontal speed."
+      }
+     ]
+    },
+    {
+     "id": "qb-proj-T",
+     "type": "qb_practice",
+     "template": "phys11.mip.proj_level@3",
+     "variant": "find_T",
+     "text": "Optional generated practice; original notes remain available.",
+     "more": [
+      {
+       "template": "phys11.mip.va_dir@2",
+       "variant": "projectile"
+      },
+      {
+       "template": "phys11.mip.proj_height@2",
+       "variant": "find_T"
+      },
+      {
+       "template": "phys11.mip.graph_vyt@1",
+       "variant": "flight"
+      },
+      {
+       "template": "phys11.mip.graph_vyt@1",
+       "variant": "height"
+      },
+      {
+       "template": "phys11.mip.graph_vyt@1",
+       "variant": "height_mcq"
+      },
+      {
+       "template": "phys11.mip.proj_synthesis@1",
+       "variant": "height"
+      },
+      {
+       "template": "phys11.mip.proj_synthesis@1",
+       "variant": "height_mcq"
       }
      ]
     }
@@ -637,7 +648,7 @@
       },
       {
        "id": "hm-chk-q2",
-       "q": "Two bodies are thrown at 45° and 60° and reach the same maximum height. The ratio of their launch speeds is:",
+       "q": "Two bodies are thrown at 45\u00b0 and 60\u00b0 and reach the same maximum height. The ratio of their launch speeds is:",
        "options": [
         "$1 : 1$",
         "$\\sqrt{2} : \\sqrt{3}$",
@@ -783,32 +794,6 @@
      ]
     },
     {
-     "id": "qb-proj-R",
-     "type": "qb_practice",
-     "level": "core",
-     "template": "phys11.mip.proj_level@3",
-     "variant": "find_R",
-     "text": "**Pilot practice** (in review): the horizontal range of a projectile on level ground, generated from a template.",
-     "more": [
-      {
-       "template": "phys11.mip.proj_constrained@1",
-       "variant": "possible"
-      },
-      {
-       "template": "phys11.mip.proj_constrained@1",
-       "variant": "two_angles"
-      },
-      {
-       "template": "phys11.mip.proj_compare@2",
-       "variant": "compare"
-      },
-      {
-       "template": "phys11.mip.proj_height@2",
-       "variant": "find_R"
-      }
-     ]
-    },
-    {
      "id": "rg-chk",
      "type": "check",
      "level": "more",
@@ -827,7 +812,7 @@
       },
       {
        "id": "rg-chk-q2",
-       "q": "A projectile fired at 15° has a range of 50 m. With the same speed at 45°, its range is:",
+       "q": "A projectile fired at 15\u00b0 has a range of 50 m. With the same speed at 45\u00b0, its range is:",
        "options": [
         "100 m",
         "71 m",
@@ -835,16 +820,16 @@
         "141 m"
        ],
        "answer": 0,
-       "why": "$\\sin 30^\\circ = 0.5$ gives 50 m, so $v_0^2/g = 100$ m: the 45° range."
+       "why": "$\\sin 30^\\circ = 0.5$ gives 50 m, so $v_0^2/g = 100$ m: the 45\u00b0 range."
       },
       {
        "id": "rg-chk-q3",
        "q": "For the same speed, which pair of angles gives equal ranges?",
        "options": [
-        "20° and 40°",
-        "10° and 50°",
-        "45° and 90°",
-        "30° and 60°"
+        "20\u00b0 and 40\u00b0",
+        "10\u00b0 and 50\u00b0",
+        "45\u00b0 and 90\u00b0",
+        "30\u00b0 and 60\u00b0"
        ],
        "answer": 3,
        "why": "Complementary angles: $\\sin 60^\\circ = \\sin 120^\\circ$."
@@ -859,6 +844,63 @@
        "Physically, $45^\\circ$ is the best balance between horizontal speed ($\\cos$) and time in the air ($\\sin$)"
       ]
      }
+    },
+    {
+     "id": "qb-proj-R",
+     "type": "qb_practice",
+     "template": "phys11.mip.proj_level@3",
+     "variant": "find_R",
+     "text": "Optional generated practice; original notes remain available.",
+     "more": [
+      {
+       "template": "phys11.mip.proj_constrained@1",
+       "variant": "possible"
+      },
+      {
+       "template": "phys11.mip.proj_constrained@1",
+       "variant": "two_angles"
+      },
+      {
+       "template": "phys11.mip.proj_constrained@1",
+       "variant": "clear"
+      },
+      {
+       "template": "phys11.mip.proj_compare@2",
+       "variant": "compare"
+      },
+      {
+       "template": "phys11.mip.proj_height@2",
+       "variant": "find_R"
+      },
+      {
+       "template": "phys11.mip.proj_synthesis@1",
+       "variant": "speed"
+      },
+      {
+       "template": "phys11.mip.proj_synthesis@1",
+       "variant": "elevation"
+      },
+      {
+       "template": "phys11.mip.proj_synthesis@1",
+       "variant": "screen"
+      },
+      {
+       "template": "phys11.mip.proj_synthesis@1",
+       "variant": "minimum"
+      },
+      {
+       "template": "phys11.mip.proj_incline@1",
+       "variant": "incline"
+      },
+      {
+       "template": "phys11.mip.proj_incline@1",
+       "variant": "rebound"
+      },
+      {
+       "template": "phys11.mip.proj_incline@1",
+       "variant": "optimal"
+      }
+     ]
     }
    ]
   }

@@ -2,6 +2,27 @@
  "schema": "qx-qb-index/v1",
  "pools": [
   {
+   "template": "phys11.mip.ucm_transfer@1",
+   "status": "in_review",
+   "title": "Circular motion through different representations",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.ucm_transfer.v1.json",
+   "counts": {
+    "period": 6,
+    "average": 6
+   },
+   "variants": {
+    "period": "From period to speed and acceleration",
+    "average": "Average versus instantaneous acceleration"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "rounding_margin": 1
+   }
+  },
+  {
    "template": "phys11.mip.proj_level@3",
    "status": "in_review",
    "title": "A projectile on level ground",
@@ -196,36 +217,38 @@
    }
   },
   {
-   "template": "phys11.mip.xy_const@1",
+   "template": "phys11.mip.xy_const@2",
    "status": "in_review",
    "title": "Motion in a plane with constant acceleration",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.xy_const.v1.json",
+   "file": "data/qb/instances/phys11.mip.xy_const.v2.json",
    "counts": {
     "velocity": 4,
     "position": 4,
     "displacement": 4,
     "parallel": 4,
-    "spot_error": 4
+    "spot_error": 4,
+    "position_distance": 4
    },
    "variants": {
     "velocity": "Velocity and speed",
     "position": "Position",
     "displacement": "Distance from the start",
     "parallel": "Moving parallel to an axis",
-    "spot_error": "Spot the error"
+    "spot_error": "Spot the error",
+    "position_distance": "Position and distance from the origin"
    },
    "hand_cases_ok": true,
    "pool_checks_ok": true,
    "instance_checks_ok": true,
    "rejected_seeds": {
     "unknown_not_revealed": 2,
-    "rounding_margin": 6,
-    "balance_axis": 22,
+    "rounding_margin": 9,
+    "balance_axis": 30,
     "signs": 3,
     "limit_physical_t_star": 3,
-    "fault_overused": 6,
-    "fault_line_overused": 15
+    "fault_overused": 7,
+    "fault_line_overused": 19
    }
   },
   {
@@ -256,6 +279,216 @@
     "cover_spread": 17,
     "answer_by_setting": 20,
     "answer_overused": 2
+   }
+  },
+  {
+   "template": "phys11.mip.vec_basics@1",
+   "status": "in_review",
+   "title": "Vector foundations and coordinate diagrams",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.vec_basics.v1.json",
+   "counts": {
+    "classify": 6,
+    "scale": 6,
+    "add": 6,
+    "subtract": 6,
+    "unit": 6,
+    "diagram": 6
+   },
+   "variants": {
+    "classify": "Scalar or vector",
+    "scale": "A signed scalar multiple",
+    "add": "Add two vectors",
+    "subtract": "Subtract two vectors",
+    "unit": "Unit vector along a displacement",
+    "diagram": "Components from a coordinate diagram"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "balance_quantity": 14,
+    "answer_overused": 12,
+    "answer_by_setting": 5,
+    "distractors_plausible": 4
+   }
+  },
+  {
+   "template": "phys11.mip.motion_statements@1",
+   "status": "in_review",
+   "title": "Reasoning about vectors and motion",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.motion_statements.v1.json",
+   "counts": {
+    "vectors": 6,
+    "speed": 6,
+    "acceleration": 6,
+    "assertion_reason": 8
+   },
+   "variants": {
+    "vectors": "Vector implications",
+    "speed": "Constant-speed implications",
+    "acceleration": "Definitions versus shortcuts",
+    "assertion_reason": "Assertion and reason"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "answer_overused": 1
+   }
+  },
+  {
+   "template": "phys11.mip.vec_products@1",
+   "status": "in_review",
+   "title": "Scalar and vector products",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.vec_products.v1.json",
+   "counts": {
+    "products": 6,
+    "angle": 6,
+    "matching": 6,
+    "triple": 6
+   },
+   "variants": {
+    "products": "Dot and cross products",
+    "angle": "Angle between two vectors",
+    "matching": "Match the products and angle",
+    "triple": "Three-dimensional vector extension"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "rounding_margin": 2,
+    "unknown_not_revealed": 1,
+    "calculated_options_four": 2
+   }
+  },
+  {
+   "template": "phys11.mip.disp_2d@1",
+   "status": "in_review",
+   "title": "Displacement, distance and averages",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.disp_2d.v1.json",
+   "counts": {
+    "displacement": 6,
+    "averages": 6,
+    "return_trip": 6
+   },
+   "variants": {
+    "displacement": "Distance versus displacement",
+    "averages": "Average velocity versus average speed",
+    "return_trip": "An out-and-back trip"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "rounding_margin": 1
+   }
+  },
+  {
+   "template": "phys11.mip.graph_vyt@1",
+   "status": "in_review",
+   "title": "Reading a projectile velocity graph",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.graph_vyt.v1.json",
+   "counts": {
+    "flight": 6,
+    "height": 6,
+    "height_mcq": 6
+   },
+   "variants": {
+    "flight": "Time of flight from a velocity graph",
+    "height": "Height from area under a graph",
+    "height_mcq": "Height from graph: multiple choice"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "repeat": 2,
+    "repeat_values": 2,
+    "answer_overused": 1
+   }
+  },
+  {
+   "template": "phys11.mip.proj_synthesis@1",
+   "status": "in_review",
+   "title": "Projectile inverses and linked constraints",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.proj_synthesis.v1.json",
+   "counts": {
+    "height": 6,
+    "speed": 6,
+    "elevation": 6,
+    "screen": 6,
+    "height_mcq": 6,
+    "minimum": 6
+   },
+   "variants": {
+    "height": "Maximum height",
+    "speed": "Launch speed from a target range",
+    "elevation": "Required elevation at a fixed launch angle",
+    "screen": "A complete constrained flight",
+    "height_mcq": "Maximum height: multiple choice",
+    "minimum": "Minimum speed to a raised target"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "rounding_margin": 1,
+    "limit_context_neededHeight": 9,
+    "limit_physical_yw": 3
+   }
+  },
+  {
+   "template": "phys11.mip.proj_incline@1",
+   "status": "in_review",
+   "title": "Projectile motion on an incline and after rebound",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.proj_incline.v1.json",
+   "counts": {
+    "incline": 6,
+    "rebound": 6,
+    "optimal": 6
+   },
+   "variants": {
+    "incline": "Return to an inclined surface",
+    "rebound": "Motion after a smooth rebound",
+    "optimal": "Maximum upslope range"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "unknown_not_revealed": 1
+   }
+  },
+  {
+   "template": "phys11.mip.relative_frames@1",
+   "status": "in_review",
+   "title": "Rain, moving observers and moving launches",
+   "kind": "numerical",
+   "file": "data/qb/instances/phys11.mip.relative_frames.v1.json",
+   "counts": {
+    "rain": 6,
+    "launch": 6,
+    "inverse_rain": 6
+   },
+   "variants": {
+    "rain": "Rain and a moving observer",
+    "launch": "Launch from a moving platform",
+    "inverse_rain": "Infer rain motion from two observations"
+   },
+   "hand_cases_ok": true,
+   "pool_checks_ok": true,
+   "instance_checks_ok": true,
+   "rejected_seeds": {
+    "rounding_margin": 3,
+    "unknown_not_revealed": 1
    }
   }
  ],
@@ -295,6 +528,10 @@
   {
    "template": "phys11.mip.vec_resultant@1",
    "file": "data/qb/instances/phys11.mip.vec_resultant.v1.json"
+  },
+  {
+   "template": "phys11.mip.xy_const@1",
+   "file": "data/qb/instances/phys11.mip.xy_const.v1.json"
   }
  ]
 }

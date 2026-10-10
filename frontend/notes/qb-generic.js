@@ -61,8 +61,8 @@
     const TOP = ['schema', 'id', 'version', 'status', 'kind', 'title', 'level', 'skill', 'provenance', 'assumptions', 'sign_convention',
         'params', 'constraints', 'contexts', 'quantities', 'chain', 'steps', 'variants', 'precision', 'practice_tolerance', 'review',
         'alternatives', 'figure', 'sign_rules', 'fresh', 'reference_cases', 'changes', 'limits_note', 'allowed_numbers', 'seed_per_variant', 'pool_rules', 'given_values', 'syllabus'];
-    const LOCAL = ['product', 'sum', 'convert'];
-    const BUILDERS = ['vector_heading', 'two_vectors', 'river'];
+    const LOCAL = ['product', 'sum', 'convert', 'norm2', 'angle2', 'sqrt'];
+    const BUILDERS = ['vector_heading', 'two_vectors', 'river', 'velocity_graph', 'route_grid', 'component_grid'];
     function validate(t) {
         const e = [], need = (c, m) => { if (!c) e.push(m); };
         Object.keys(t).forEach(k => need(TOP.includes(k), `unknown top-level key "${k}"`));
@@ -86,6 +86,12 @@
             Object.keys(s).forEach(k => need(['id', 'local', 'formula', 'find', 'unit', 'in', 'signs', 'powers'].includes(k), `${where}: unknown key "${k}"`));
             need(!!s.local !== !!s.formula, `${where}: exactly one of local or formula`);
             if (s.local) need(LOCAL.includes(s.local), `${where}: local must be ${LOCAL.join(', ')}`);
+            if (['norm2', 'angle2', 'sqrt'].includes(s.local)) {
+                const keys = Object.keys(s.in || {}).sort().join(',');
+                need(keys === (s.local === 'sqrt' ? 'q' : 'x,y'), `${where}: named operation inputs`);
+                need(!!dimOf(s.unit), `${where}: known output unit`);
+                if (s.local === 'angle2') need(s.unit === '°', `${where}: direction is in degrees`);
+            }
             if (s.formula) need(!!Q.FORMULAS[s.formula] && !!Q.FORMULAS[s.formula].vars[s.find], `${where}: formula/find`);
             if (s.powers) Object.values(s.powers).forEach(n => need(Number.isInteger(n) && n !== 0 && Math.abs(n) <= 3, `${where}: powers are whole numbers from -3 to 3`));
             Object.values(s.in || {}).forEach(r => need(typeof r === 'string' && (r[0] === '$' ? ids.includes(r.slice(1)) : syms.has(r) || !!Q.qty(r)), `${where}: "${r}" is not an earlier step, a given or a quantity`));
@@ -119,6 +125,8 @@
             (v.steps || []).forEach(sid => need(!!t.steps[sid], `variants.${vid}: no step ${sid}`));
             need(['foundational', 'intermediate', 'advanced'].includes(v.level) && v.level_why, `variants.${vid}: level and level_why`);
             need(v.target, `variants.${vid}: target`);
+            if (v.answer_format) need(['mcq', 'matching'].includes(v.answer_format), `variants.${vid}: supported answer format`);
+            if (v.reflection) need(typeof v.reflection.prompt === 'string' && Array.isArray(v.reflection.points) && v.reflection.points.length > 0 && v.reflection.points.every(p => typeof p === 'string'), `variants.${vid}: reflection prompt and key points`);
             Object.entries(v.limits || {}).forEach(([k, l]) => need(Array.isArray(l.range) && ['physical', 'context', 'teaching'].includes(l.kind) && l.why, `variants.${vid}.limits.${k}: range, kind and why`));
         });
         Object.entries(t.contexts || {}).forEach(([cid, c]) => {
@@ -127,6 +135,7 @@
         });
         need(Object.keys(t.contexts || {}).length >= 2, 'at least two contexts (a fresh question changes the setting)');
         if (t.figure) need(BUILDERS.includes(t.figure.builder), `figure.builder must be one of ${BUILDERS.join(', ')}`);
+        if (t.figure && t.figure.only_variants) need(t.figure.only_variants.every(v => !!t.variants[v]), 'figure.only_variants must exist');
         return e;
     }
 
@@ -416,6 +425,19 @@
             if (p.sign_say) p.sign_say = W(p.sign_say);
             void mv;
         }));
+        if (v.answer_format === 'mcq' || v.answer_format === 'matching') {
+            const selected = v.answer_format === 'matching' ? steps.flatMap(s => s.parts.filter(p => p.kind === 'number').map(p => ({s,p})))
+                : [{s:steps[steps.length-1],p:steps[steps.length-1].parts.slice(-1)[0]}];
+            selected.forEach(({s,p}) => {
+                if (p.kind !== 'number') throw new Error(`${t.id}/${variant}: numeric options need a numeric source`);
+                const shown = x => disp(x,p.precision.dp == null ? 2 : p.precision.dp);
+                const candidates = [{ id:'answer', value:p.value, correct:true, say:null },...p.mistakes.map(m=>({id:m.id,value:m.value,correct:false,say:m.say}))];
+                const used=new Set(),opts=candidates.filter(o=>{ const k=shown(o.value);if(used.has(k))return false;used.add(k);return true; }).slice(0,4);
+                s.parts[s.parts.indexOf(p)]={kind:'choice',id:p.id,target:p.target,prompt:`Match $${p.answer_tex}$ to its value.`,multi:false,rule:'calculated_mcq',
+                    options:shuffle(rng(seed*71+hashText(cid+p.id)),opts.map(o=>({...o,tex:`$${shown(o.value)}\\ ${unitTex(p.unit)}$`}))),hints:p.hints,worked:p.worked};
+            });
+            inst.mcq_target=v.target;
+        }
         // a variant may need its own stem; {{id}} in a stem may name only a declared given value (given_values)
         const givenCtx = Object.fromEntries((t.given_values || []).filter(k => k in ctx).map(k => [k, ctx[k]]));
         inst.question = { stem: W(fillNums((c.stems || {})[variant] || c.stem, givenCtx)), ask: W(fillNums(v.ask, givenCtx)) };
@@ -433,18 +455,19 @@
             const band = (c.limits || {})[v.target] ? c.limits[v.target].range : [Math.abs(inst.answer.value) / 10, Math.abs(inst.answer.value) * 10];
             inst.distractors = inst.wrong_answers.filter(w => Math.abs(w.value) >= band[0] / 2 && Math.abs(w.value) <= band[1] * 1.5).map(w => w.id);
             inst.accepted_alternatives = last.accept.map(a => ({ id: a.id, value: a.value, display: show(a.value), say: a.say }));
-            inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number').flatMap(p => p.worked)),
+            inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number' || ['mcq','matching'].includes(v.answer_format)).flatMap(p => p.worked || [])),
                 answer_line: v.answer_line ? W(fillNums(v.answer_line, ctx)) : `$${inst.answer.tex}$${dp != null ? ` (to ${(t.precision || {}).words || `${dp} decimal places`})` : ''}` };
         } else {
             inst.answer = { target: last.id, options: last.options.filter(o => o.correct).map(o => o.id), multi: !!last.multi };
             inst.check_parts = v.check_parts ? steps.flatMap(s => s.parts).filter(p => v.check_parts.includes(p.id)).map(p => p.id) : [last.id];
-            inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number').flatMap(p => p.worked)),
+            inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number' || ['mcq','matching'].includes(v.answer_format)).flatMap(p => p.worked || [])),
                 // a variant that also asks for a number states it first (e.g. the height at the obstacle, then the decision)
                 answer_line: `${v.answer_line ? `${W(fillNums(v.answer_line, ctx))}. ` : ''}Correct: ${last.options.filter(o => o.correct).map(o => o.tex || o.text).join(', ')}` };
         }
         inst.alternatives = ((t.alternatives || {})[variant] || []).map(a => ({ label: a.label, target: a.target, value: ctx[a.target], worked: a.worked.map(x => W(fillNums(x, ctx))) }));
         if (inst.alternatives.length) inst.review.alternatives = inst.alternatives.map(a => ({ label: a.label, worked: a.worked }));
-        if (t.figure) inst.figure = buildFigure(t.figure, inst, ctx, params);
+        if (t.figure && (!t.figure.only_variants || t.figure.only_variants.includes(variant))) inst.figure = buildFigure(t.figure, inst, ctx, params);
+        if (v.reflection) inst.reflection = { prompt: W(v.reflection.prompt), points: v.reflection.points.map(p => W(fillNums(p, ctx))) };
         inst.values = ctx;
         inst.label = W(c.label_line || `${c.label}`);
         return inst;
@@ -452,6 +475,9 @@
 
     /* ======================= figures: builders draw from the instance's own values ======================= */
     function buildFigure(spec, inst, ctx, params) {
+        if (spec.builder === 'velocity_graph') return { type: 'velocity_graph', uy: ctx.uy, T: ctx.T, tTop: ctx.tTop };
+        if (spec.builder === 'route_grid') return { type: 'route_grid', points: [[ctx.x0, ctx.y0], [ctx.x0 + ctx.a, ctx.y0], [ctx.x0 + ctx.a, ctx.y0 + ctx.b]], close: inst.variant === 'return_trip' };
+        if (spec.builder === 'component_grid') return { type: 'component_grid', x: ctx.ax, y: ctx.ay };
         if (spec.builder === 'vector_heading') {
             // the vector's direction from its signed component factors; the angle mark from the reference axis
             const fx = ctx.sx * ctx.rx, fy = ctx.sy * ctx.ry, deg = (Math.atan2(fy, fx) * 180 / Math.PI + 360) % 360;
@@ -506,6 +532,36 @@
     QX.registerFigure('vectors', { render: renderVectors });
     QX.registerFigure('river', { render: renderRiver });
 
+    const svgEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    function renderCoordinateFigure(fig, label) {
+        const pts = fig.type === 'component_grid' ? [[0, 0], [fig.x, fig.y]] : fig.points;
+        const xmin = Math.min(0, ...pts.map(p => p[0])), xmax = Math.max(1, ...pts.map(p => p[0]));
+        const ymin = Math.min(0, ...pts.map(p => p[1])), ymax = Math.max(1, ...pts.map(p => p[1]));
+        const scale = Math.min(220 / Math.max(1, xmax - xmin), 140 / Math.max(1, ymax - ymin));
+        const xy = p => [45 + (p[0] - xmin) * scale, 175 - (p[1] - ymin) * scale];
+        const start = xy([0,0]), tick = p => xy(p).map(x => x.toFixed(2)).join(',');
+        const title = fig.type === 'component_grid' ? 'Vector endpoint coordinates in metres' : 'Route coordinates in metres';
+        const path = fig.close ? [...pts, ...pts.slice(0,-1).reverse()] : pts;
+        return `<svg class="qb-fig" viewBox="0 0 340 230" role="img" aria-label="${svgEsc(label || title)}" xmlns="http://www.w3.org/2000/svg"><title>${svgEsc(title)}</title>`
+            + `<line class="qb-ground" x1="25" y1="${start[1]}" x2="315" y2="${start[1]}"/><line class="qb-ground" x1="${start[0]}" y1="20" x2="${start[0]}" y2="195"/>`
+            + `<text class="qb-small" x="313" y="${start[1]-8}">x (m)</text><text class="qb-small" x="${start[0]+6}" y="20">y (m)</text>`
+            + `<polyline class="qb-path" points="${path.map(tick).join(' ')}" fill="none"/>`
+            + pts.map((p,k) => { const [x,y] = xy(p), left = x > 170; return `<circle class="qb-p" cx="${x}" cy="${y}" r="4"/><text class="qb-small" x="${x+(left ? -6 : 6)}" y="${y+16}" text-anchor="${left ? 'end' : 'start'}">${svgEsc(fig.type === 'component_grid' && k === 1 ? 'A' : ['Start','Turn','End'][k])}: (${p.join(', ')})</text>`; }).join('')
+            + (fig.type === 'component_grid' ? QX.arrowHead(xy(pts[1]), [fig.x, -fig.y], 7) : '') + '</svg>';
+    }
+    function renderVelocityGraph(fig, label) {
+        const x0=45,y0=112,sx=235/(fig.T*1.2),sy=70/fig.uy;
+        const x = t => x0+t*sx, y = v => y0-v*sy;
+        return `<svg class="qb-fig" viewBox="0 0 340 220" role="img" aria-label="${svgEsc(label || 'Vertical velocity versus time graph')}" xmlns="http://www.w3.org/2000/svg"><title>Vertical velocity versus time; read values from the axes</title>`
+            + `<line class="qb-ground" x1="30" y1="${y0}" x2="315" y2="${y0}"/><line class="qb-ground" x1="${x0}" y1="15" x2="${x0}" y2="205"/>`
+            + `<line class="qb-path" x1="${x0}" y1="${y(fig.uy)}" x2="${x(fig.T*1.15)}" y2="${y(-fig.uy*1.3)}"/>`
+            + `<text class="qb-small" x="${x0-8}" y="${y0+16}">0</text><text class="qb-small" x="10" y="${y(fig.uy)}">${fig.uy}</text><text class="qb-small" x="${x(fig.tTop)}" y="${y0+20}" text-anchor="middle">${num(fig.tTop)}</text>`
+            + `<line class="qb-ground" x1="${x(fig.tTop)}" y1="${y0-4}" x2="${x(fig.tTop)}" y2="${y0+4}"/><text class="qb-small" x="286" y="${y0-9}">t (s)</text><text class="qb-small" x="52" y="18">v_y (m/s)</text></svg>`;
+    }
+    QX.registerFigure('component_grid', { render: renderCoordinateFigure });
+    QX.registerFigure('route_grid', { render: renderCoordinateFigure });
+    QX.registerFigure('velocity_graph', { render: renderVelocityGraph });
+
     /* ======================= checks ======================= */
     function check(t, inst) {
         const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail: detail || '' });
@@ -520,7 +576,8 @@
             const inDim = r => (r[0] === '$' ? stepDim[r.slice(1)] : dataDim[r] || Q.UNITS[Q.qty(r).unit].dim);
             let got;
             if (s.local === 'product') got = Object.entries(s.in).map(([k, r]) => inDim(r).map(n => n * ((s.powers || {})[k] == null ? 1 : s.powers[k]))).reduce((a, b) => a.map((n, i) => n + b[i]));
-            else if (s.local === 'sum' || s.local === 'convert') { const ds = Object.values(s.in).map(inDim); got = ds.every(d => sameDims(d, ds[0])) ? ds[0] : null; }
+            else if (s.local === 'sqrt') got = inDim(s.in.q).map(n => n / 2);
+            else if (['sum', 'convert', 'norm2', 'angle2'].includes(s.local)) { const ds = Object.values(s.in).map(inDim); got = ds.every(d => sameDims(d, ds[0])) ? (s.local === 'angle2' ? dimOf('°') : ds[0]) : null; }
             else { const F = Q.FORMULAS[s.formula]; got = F.vars[s.find][1]; Object.entries(s.in).forEach(([k, r]) => { if (!sameDims(inDim(r), F.vars[k][1])) dimErr.push(`${s.id}.${k}`); }); }
             if (!sameDims(got, dimOf(s.unit))) dimErr.push(s.id);
             stepDim[s.id] = dimOf(s.unit);
@@ -577,6 +634,7 @@
         // choices: rule-checked truth; one correct (or, for "select all", some right and some wrong)
         const choices = inst.steps.flatMap(s => s.parts.filter(p => p.kind === 'choice'));
         const badChoice = choices.filter(p => { const n = p.options.filter(o => o.correct).length; return p.multi ? n < 1 || n === p.options.length : n !== 1; }).map(p => p.id);
+        if (choices.some(p => p.rule === 'calculated_mcq')) ok('calculated_options_four', choices.filter(p => p.rule === 'calculated_mcq').every(p => p.options.length === 4 && p.options.every(o => Number.isFinite(o.value)) && new Set(p.options.map(o => o.tex)).size === 4), 'four finite distinct displayed values per calculated option row');
         ok('choices_answer_unique', !badChoice.length, badChoice.join(', ') || choices.map(p => `${p.id}: ${p.options.filter(o => o.correct).map(o => o.id).join('+')}`).join('; '));
         // options that ARE values ("which sizes are possible") must differ; yes/no options judged on one shared value need not
         const optVals = choices.filter(p => p.rule === 'between' || p.rule === 'change').filter(p => new Set(p.options.map(o => round(o.value, 6))).size !== p.options.length).map(p => p.id);
