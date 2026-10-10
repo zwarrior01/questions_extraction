@@ -1,0 +1,465 @@
+{
+  "families": [
+    {
+      "id": "components",
+      "title": "Force Components",
+      "quantities": [
+        {
+          "id": "F",
+          "label": "F",
+          "name": "force magnitude",
+          "unit": "N"
+        },
+        {
+          "id": "theta",
+          "label": "\\theta",
+          "name": "direction angle",
+          "unit": "deg"
+        },
+        {
+          "id": "Fx",
+          "label": "F_x",
+          "name": "x-component of force",
+          "unit": "N"
+        },
+        {
+          "id": "Fy",
+          "label": "F_y",
+          "name": "y-component of force",
+          "unit": "N"
+        }
+      ],
+      "variants": [
+        {
+          "id": "x",
+          "stem": "A force with magnitude {{F}} N acts at {{theta}} degrees anticlockwise from the positive x-axis. What is the x-component of the force?",
+          "ask": "Find {{Fx}} in N to 2 decimal places.",
+          "givens": [
+            "F",
+            "theta"
+          ],
+          "targets": [
+            "Fx"
+          ],
+          "steps": [
+            {
+              "target": "Fx",
+              "formula_choices": [
+                "{{Fx}} = {{F}} \\cos {{theta}}",
+                "{{Fx}} = {{F}} \\sin {{theta}}",
+                "{{Fx}} = {{F}} \\tan {{theta}}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{F}} \\sin {{theta}}",
+                "{{F}} \\cos {{theta}}",
+                "{{F}} \\tan {{theta}}"
+              ],
+              "correct_substitution_index": 1,
+              "working": "{{F}} \\cos({{theta}}^\\circ) = {{Fx}}",
+              "hint": "Remember the x-component uses cosine of {{theta}} from the x-axis to get {{Fx}}."
+            }
+          ]
+        },
+        {
+          "id": "y",
+          "stem": "A force with magnitude {{F}} N acts at {{theta}} degrees anticlockwise from the positive x-axis. What is the y-component of the force?",
+          "ask": "Find {{Fy}} in N to 2 decimal places.",
+          "givens": [
+            "F",
+            "theta"
+          ],
+          "targets": [
+            "Fy"
+          ],
+          "steps": [
+            {
+              "target": "Fy",
+              "formula_choices": [
+                "{{Fy}} = {{F}} \\cos {{theta}}",
+                "{{Fy}} = {{F}} \\tan {{theta}}",
+                "{{Fy}} = {{F}} \\sin {{theta}}"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{F}} \\sin {{theta}}",
+                "{{F}} \\cos {{theta}}",
+                "{{F}} \\tan {{theta}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "{{F}} \\sin({{theta}}^\\circ) = {{Fy}}",
+              "hint": "Remember the y-component uses sine of {{theta}} from the x-axis to get {{Fy}}."
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "F": 20,
+            "theta": 30,
+            "Fx": 17.3205,
+            "Fy": 10
+          },
+          "options": {
+            "x": [
+              {
+                "value": 10,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00"
+              },
+              {
+                "value": 11.55,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55"
+              },
+              {
+                "value": 17.32,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32"
+              },
+              {
+                "value": 3.09,
+                "working": "{{F}} \\cos({{theta}}) = 3.09"
+              }
+            ],
+            "y": [
+              {
+                "value": 10,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00"
+              },
+              {
+                "value": 17.32,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32"
+              },
+              {
+                "value": 11.55,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55"
+              },
+              {
+                "value": -19.76,
+                "working": "{{F}} \\sin({{theta}}) = -19.76"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 2,
+            "y": 0
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 20,
+                    "angle": 30,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "values": {
+            "F": 25,
+            "theta": 120,
+            "Fx": -12.5,
+            "Fy": 21.6506
+          },
+          "options": {
+            "x": [
+              {
+                "value": 21.65,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65"
+              },
+              {
+                "value": -12.5,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50"
+              },
+              {
+                "value": -43.3,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = -43.30"
+              },
+              {
+                "value": 12.5,
+                "working": "-{{F}} \\cos({{theta}}^\\circ) = 12.50"
+              }
+            ],
+            "y": [
+              {
+                "value": -12.5,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50"
+              },
+              {
+                "value": -21.65,
+                "working": "-{{F}} \\sin({{theta}}^\\circ) = -21.65"
+              },
+              {
+                "value": 14.52,
+                "working": "{{F}} \\sin({{theta}}) = 14.52"
+              },
+              {
+                "value": 21.65,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 1,
+            "y": 3
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 25,
+                    "angle": 120,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "values": {
+            "F": 32,
+            "theta": 210,
+            "Fx": -27.7128,
+            "Fy": -16
+          },
+          "options": {
+            "x": [
+              {
+                "value": -27.71,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71"
+              },
+              {
+                "value": -16,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00"
+              },
+              {
+                "value": 18.48,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 18.48"
+              },
+              {
+                "value": 27.71,
+                "working": "-{{F}} \\cos({{theta}}^\\circ) = 27.71"
+              }
+            ],
+            "y": [
+              {
+                "value": -27.71,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71"
+              },
+              {
+                "value": 16,
+                "working": "-{{F}} \\sin({{theta}}^\\circ) = 16.00"
+              },
+              {
+                "value": -16,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00"
+              },
+              {
+                "value": 14.97,
+                "working": "{{F}} \\sin({{theta}}) = 14.97"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 0,
+            "y": 2
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 32,
+                    "angle": 210,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circular",
+      "title": "Centripetal Acceleration",
+      "quantities": [
+        {
+          "id": "v",
+          "label": "v",
+          "name": "speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "r",
+          "label": "r",
+          "name": "radius",
+          "unit": "m"
+        },
+        {
+          "id": "ac",
+          "label": "a_c",
+          "name": "centripetal acceleration",
+          "unit": "m/s^2"
+        }
+      ],
+      "variants": [
+        {
+          "id": "acceleration",
+          "stem": "An object in uniform circular motion moves with speed {{v}} m/s on a circle of radius {{r}} m. What is the magnitude of its centripetal acceleration?",
+          "ask": "Find {{ac}} in m/s^2 to 2 decimal places.",
+          "givens": [
+            "v",
+            "r"
+          ],
+          "targets": [
+            "ac"
+          ],
+          "steps": [
+            {
+              "target": "ac",
+              "formula_choices": [
+                "{{ac}} = {{v}} / {{r}}",
+                "{{ac}} = {{v}}^2 / {{r}}",
+                "{{ac}} = {{v}}^2 {{r}}"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "{{v}} / {{r}}",
+                "{{v}}^2 {{r}}",
+                "{{v}}^2 / {{r}}"
+              ],
+              "correct_substitution_index": 2,
+              "working": "{{v}}^2 / {{r}} = {{ac}}",
+              "hint": "Recall centripetal acceleration uses speed squared over radius to get {{ac}}."
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "v": 4,
+            "r": 5,
+            "ac": 3.2
+          },
+          "options": {
+            "acceleration": [
+              {
+                "value": 0.8,
+                "working": "{{v}} / {{r}} = 0.80"
+              },
+              {
+                "value": 3.2,
+                "working": "{{v}}^2 / {{r}} = 3.20"
+              },
+              {
+                "value": 80,
+                "working": "{{v}}^2 {{r}} = 80.00"
+              },
+              {
+                "value": 20,
+                "working": "{{v}} {{r}} = 20.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "acceleration": 1
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "v": 6,
+            "r": 8,
+            "ac": 4.5
+          },
+          "options": {
+            "acceleration": [
+              {
+                "value": 4.5,
+                "working": "{{v}}^2 / {{r}} = 4.50"
+              },
+              {
+                "value": 0.75,
+                "working": "{{v}} / {{r}} = 0.75"
+              },
+              {
+                "value": 48,
+                "working": "{{v}} {{r}} = 48.00"
+              },
+              {
+                "value": 1.33,
+                "working": "{{r}} / {{v}} = 1.33"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "acceleration": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "v": 5,
+            "r": 3,
+            "ac": 8.3333
+          },
+          "options": {
+            "acceleration": [
+              {
+                "value": 1.67,
+                "working": "{{v}} / {{r}} = 1.67"
+              },
+              {
+                "value": 15,
+                "working": "{{v}} {{r}} = 15.00"
+              },
+              {
+                "value": 0.12,
+                "working": "{{r}} / {{v}}^2 = 0.12"
+              },
+              {
+                "value": 8.33,
+                "working": "{{v}}^2 / {{r}} = 8.33"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "acceleration": 3
+          },
+          "figures": []
+        }
+      ]
+    }
+  ]
+}

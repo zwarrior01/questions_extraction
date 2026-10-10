@@ -1,3 +1,7 @@
+## Latest checkpoint — 2026-10-10 supplied-case trial
+
+The owner revised the architecture: the LLM supplies complete case sets, answers, options and concise working; existing tools present them. New isolated trial: `experiments/qb/case_authoring/README.md`, preview `frontend/notes/llm-case-pilot.html`. Six families, 18 case sets, 27 instances, all in review. Earlier frozen chapter pools are unchanged. Actual Muse totals including one empty response: 4,748 input / 88,426 completion tokens, $0.01816. Runtime model calls: zero. Independent authoring checks: 261 traces; 10 Python, 10 Node, 5 browser tests; 552 maths renders. Codex billing counters unavailable. Next: owner review, then measure case-only expansion before estimating curriculum-scale savings.
+
 > Authoring trial started after the chapter freeze: [authoring/README.md](authoring/README.md). Three abstract blueprints; one Muse wording trial; 12 independently checked drafts kept outside the served chapter pool. Next action is human review, not further chapter expansion.
 
 > Current checkpoint: the three identified core assessment gaps are implemented. Chapter expansion frozen: 22 families / 65 variants / 380 served instances. See [CORE_GAPS_2026-10-10.md](CORE_GAPS_2026-10-10.md). Earlier counts below are historical; no complete exam-level or human-approval claim.

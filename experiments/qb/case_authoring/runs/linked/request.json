@@ -1,0 +1,92 @@
+{
+  "families": {
+    "projectile": {
+      "stage": 2,
+      "variants": {
+        "flight_time": [
+          "T"
+        ],
+        "range": [
+          "R"
+        ]
+      },
+      "given": [
+        "u",
+        "sine",
+        "cosine",
+        "g"
+      ],
+      "values": [
+        "u",
+        "sine",
+        "cosine",
+        "g",
+        "ux",
+        "uy",
+        "T",
+        "R"
+      ],
+      "relations": "ux=u*cosine; uy=u*sine; T=2uy/g; R=ux*T.",
+      "constraints": "Same launch/landing level; no air resistance; g=10 m/s^2. Use exact sine/cosine pairs (0.6,0.8),(0.8,0.6),(0.28,0.96), one per case; u between 8 and 25 m/s. State sine/cosine values, not approximate degree angles.",
+      "steps": {
+        "flight_time": [
+          "uy",
+          "T"
+        ],
+        "range": [
+          "ux",
+          "uy",
+          "T",
+          "R"
+        ]
+      },
+      "units": {
+        "u": "m/s",
+        "sine": "1",
+        "cosine": "1",
+        "g": "m/s^2",
+        "ux": "m/s",
+        "uy": "m/s",
+        "T": "s",
+        "R": "m"
+      }
+    },
+    "horizontal_release": {
+      "stage": 2,
+      "variants": {
+        "landing_distance": [
+          "t",
+          "x"
+        ]
+      },
+      "given": [
+        "u",
+        "h",
+        "g"
+      ],
+      "values": [
+        "u",
+        "h",
+        "g",
+        "t",
+        "x"
+      ],
+      "relations": "Initially vertical speed=0. t=sqrt(2h/g), positive root; x=u*t.",
+      "constraints": "Release horizontally from height h above a level landing surface; no air resistance; g=10 m/s^2; h between 5 and 45 m, u between 3 and 12 m/s. Choose h=5,20,45 for three cases with different horizontal speeds. Original laboratory or simulation context; no military context.",
+      "steps": {
+        "landing_distance": [
+          "t",
+          "x"
+        ]
+      },
+      "units": {
+        "u": "m/s",
+        "h": "m",
+        "g": "m/s^2",
+        "t": "s",
+        "x": "m"
+      }
+    }
+  },
+  "cases_per_family": 3
+}

@@ -8,7 +8,8 @@
    QXSolveView.renderMethods(el)           the saved pattern cards */
 (function () {
     'use strict';
-    const S = window.QXSolve, X = window.QXExplain;
+    // Stored flows can be rendered without loading the calculation/build engine.
+    const S = window.QXSolve || { MOVE_NAMES: {}, plainText: x => String(x) }, X = window.QXExplain;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const fixTex = s => String(s).replace(/\\text\{([^}]*)²\}/g, '\\text{$1}^{2}');
     const inl = s => esc(fixTex(s == null ? '' : s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(“])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
@@ -43,13 +44,62 @@
         return `<p class="sv-problem">${out}</p>${extra}`;
     }
     function askHTML(ask, id, turn = 'Your turn') {
+        if (ask.type === 'numeric') return `<div class="sv-ask" data-ask="${id}"><p class="sv-q"><span class="sv-turn">${turn}</span> ${inl(ask.prompt)}</p><div class="sv-number-row"><input class="sv-number" type="text" inputmode="decimal" aria-label="${esc(ask.prompt)}" autocomplete="off"><span>${esc(ask.unit || '')}</span><button type="button" class="sv-btn" data-number-check>Check</button></div><p class="sv-fb" aria-live="polite"></p>${hintHTML(ask)}</div>`;
         return `<div class="sv-ask" data-ask="${id}"><p class="sv-q"><span class="sv-turn">${turn}</span> ${inl(ask.prompt)}</p>
             <div class="sv-choices">${ask.choices.map((c, k) => `<button type="button" class="sv-choice" data-k="${k}">${inl(c)}</button>`).join('')}</div>
-            <p class="sv-fb" aria-live="polite"></p></div>`;
+            <p class="sv-fb" aria-live="polite"></p>${hintHTML(ask)}</div>`;
     }
-    function selfAsk(ask) { return `<p class="sv-self"><span class="sv-selfl">Ask yourself</span> ${inl(ask.prompt)} <b class="sv-self-a">${inl(ask.choices[ask.answer])}</b></p>`; }
+    function hintHTML(ask) {
+        return ask.hints && ask.hints.length ? '<button type="button" class="sv-btn ghost" data-ask-hint>Hint</button><div class="sv-ask-hints" aria-live="polite"></div>' : '';
+    }
+    function wireHints(box, ask) {
+        let used = 0;
+        box.addEventListener('click', e => {
+            const b = e.target.closest('[data-ask-hint]');
+            if (!b || box.classList.contains('solved')) return;
+            const hints = ask.hints || [];
+            if (used >= hints.length) return;
+            box.querySelector('.sv-ask-hints').insertAdjacentHTML('beforeend', `<p>${inl(hints[used++])}</p>`);
+            b.disabled = used >= hints.length; math(box);
+        });
+        return () => used;
+    }
+    function wireNumber(box, ask, onRight) {
+        let tries = 0;
+        const hintCount = wireHints(box, ask), input = box.querySelector('.sv-number'), fb = box.querySelector('.sv-fb');
+        const invalid = !Number.isFinite(ask.expected) || !Number.isInteger(ask.dp) || ask.dp < 0 || ask.dp > 8;
+        const check = () => {
+            if (box.classList.contains('solved')) return;
+            if (invalid) { fb.textContent = 'This step has an invalid answer setting.'; return; }
+            const raw = input.value.trim(), unit = ask.unit || '';
+            const ending = unit && raw.endsWith(unit) ? raw.slice(0, -unit.length).trim() : raw;
+            if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(ending)) { fb.className='sv-fb bad'; fb.textContent='Enter a number in '+unit+'.'; return; }
+            const x = Number(ending);
+            if (!Number.isFinite(x)) { fb.textContent='Enter a finite number.'; return; }
+            const rounded = n => Number(n.toFixed(ask.dp));
+            const exact = rounded(x) === rounded(ask.expected);
+            const signWrong = ask.expected !== 0 && x !== 0 && Math.sign(x) !== Math.sign(ask.expected);
+            const mistake = (ask.mistakes || []).find(m => rounded(x) === rounded(m.value));
+            const pct = ask.expected === 0 ? null : Math.abs(x-ask.expected)/Math.abs(ask.expected)*100;
+            const close = !exact && !signWrong && !mistake && pct !== null && ask.practice_percent > 0 && pct <= ask.practice_percent + 1e-9;
+            if (exact || close) {
+                box.classList.add('solved'); input.disabled=true;box.querySelector('[data-number-check]').disabled=true;
+                fb.className='sv-fb ok';
+                fb.textContent=close ? `Close enough to continue (${pct.toFixed(1)}% difference). Reference value: ${ask.expected.toFixed(ask.dp)} ${unit}.` : 'Correct.';
+                onRight(exact && tries===0 && hintCount()===0, {type:'numeric',outcome:exact?'correct':'close',entered:raw,expected:ask.expected,misses:tries,hints:hintCount(),percentage_difference:pct});
+            } else {
+                tries++;fb.className='sv-fb bad';
+                fb.innerHTML=mistake ? `Not yet. This value matches: $${inl(mistake.working)}$` : signWrong ? 'Check the sign as well as the size.' : 'Not yet. Check the substitution or ask for a hint.'; math(fb);
+            }
+        };
+        box.addEventListener('click',e=>{if(e.target.closest('[data-number-check]'))check();});
+        input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});
+    }
+    function selfAsk(ask) { if (ask.type === 'numeric') return `<p class="sv-self">${inl(ask.prompt)} <b>${ask.expected.toFixed(ask.dp)} ${esc(ask.unit || '')}</b></p>`; return `<p class="sv-self"><span class="sv-selfl">Ask yourself</span> ${inl(ask.prompt)} <b class="sv-self-a">${inl(ask.choices[ask.answer])}</b></p>`; }
     // one asked decision: right → onRight(firstTry); wrong → its reason; two misses → "Show me"
     function wireAsk(box, ask, onRight) {
+        if (ask.type === 'numeric') return wireNumber(box, ask, onRight);
+        const hintCount = wireHints(box, ask);
         let tries = 0;
         const fb = box.querySelector('.sv-fb');
         box.addEventListener('click', e => {
@@ -60,7 +110,7 @@
                     b.classList.add('right'); box.classList.add('solved');
                     box.querySelectorAll('.sv-choice').forEach(x => { x.disabled = true; });
                     fb.className = 'sv-fb ok'; fb.innerHTML = tries ? 'Right.' : 'Right, first time.';
-                    onRight(tries === 0);
+                    onRight(tries === 0 && hintCount() === 0, {type:'choice',outcome:'correct',misses:tries,hints:hintCount()});
                 } else {
                     tries++;
                     b.classList.add('wrong'); b.disabled = true;
@@ -73,7 +123,7 @@
                 box.classList.add('solved');
                 box.querySelectorAll('.sv-choice').forEach(x => { x.disabled = true; });
                 fb.className = 'sv-fb'; fb.textContent = 'Shown.';
-                onRight(false);
+                onRight(false, {type:'choice',outcome:'shown',misses:tries,hints:hintCount()});
             }
         });
     }
@@ -108,7 +158,7 @@
                 <ul class="sv-board">${m.rows.map(r => `<li class="${r.chosen ? 'chosen' : ''}${r.ready ? ' ready' : ''}">$${r.tex}$ <span class="sv-bnote">${r.chosen ? 'pick this: one unknown' : r.other ? 'one unknown, but another situation' : r.ready ? (r.useful ? 'one unknown: also works' : 'one unknown, but not needed') : `${r.open} unknowns`}</span></li>`).join('')}</ul>`;
             case 'work': return `${m.say ? `<p class="sv-sub">${inl(m.say)}</p>` : ''}${m.lines.map(l => `<p class="sv-line">$${l}$</p>`).join('')}`;
             case 'compute': return `<p class="sv-line">$${m.lhs} = ${m.result}$</p>${m.keep_exact ? `<p class="sv-tip">${inl(m.keep_exact)}</p>` : ''}
-                <details class="sv-how"><summary>How the engine did it</summary><ol>${m.engine.map(t => `<li>${inl(t)}</li>`).join('')}</ol></details>`;
+                ${m.engine && m.engine.length ? `<details class="sv-how"><summary>How the engine did it</summary><ol>${m.engine.map(t => `<li>${inl(t)}</li>`).join('')}</ol></details>` : ''}`;
             case 'check': return `<p>${inl(m.ask.choices[m.ask.answer])}</p>`;
             case 'combine': return `${m.say ? `<p class="sv-sub">${inl(m.say.charAt(0).toUpperCase() + m.say.slice(1))}:</p>` : ''}<p class="sv-line">${inl(m.text)}</p>`;
             case 'equations': return `<div class="sv-eqs">${m.eqs.map(e => `<p class="sv-eq"><span class="sv-eqn">(${e.n})</span> <span class="sv-sub">${esc(e.case)}:</span> $${e.sub}$ <span class="sv-arrow">⇒</span> $${e.line}$</p>`).join('')}</div>`;
@@ -136,6 +186,7 @@
         const secs = [...stage.querySelectorAll('.sv-move')], next = stage.querySelector('[data-next]'), count = stage.querySelector('.sv-count');
         const all = stage.querySelector('[data-all]');
         let i = -1, firstTry = 0, nAsked = Object.keys(asks).length;
+        const responses = [];
         const ready = k => !asks[k] || secs[k].classList.contains('solved');
         const lightPhrases = sec => sec.querySelectorAll('[data-row-g]').forEach(r => {
             if (r.classList.contains('hidden-given') && sec.classList.contains('asking') && !sec.classList.contains('solved')) return;
@@ -160,7 +211,7 @@
             if (after.dataset.done) return;
             after.dataset.done = '1';
             stage.querySelector('.sv-bar').classList.add('done');
-            if (opts.end === false) { if (done) done({ firstTry, nAsked, missed: secs.filter(x => x.classList.contains('missed')).map(x => moves[+x.dataset.i].kind) }); return; }
+            if (opts.end === false) { if (done) done({ firstTry, nAsked, missed: secs.filter(x => x.classList.contains('missed')).map(x => moves[+x.dataset.i].kind), responses }); return; }
             after.innerHTML = `<div class="sv-end">${mode === 'along' ? `<p><b>${firstTry} of ${nAsked}</b> decisions right first time.${nAsked > firstTry ? ' The ones you missed are marked in red.' : ''}</p>` : ''}
                 ${item.pattern ? `<p class="sv-pattern-mini"><b>The method in one line:</b> when ${inl(item.pattern.when)} → ${inl(item.pattern.do)}</p>` : ''}
                 <div class="sv-row"><button type="button" class="sv-btn" data-go="try">${item.kind === 'numerical' ? 'Try one with new numbers →' : 'Try it as an exam question →'}</button>
@@ -170,7 +221,8 @@
         };
         Object.entries(asks).forEach(([k, ask]) => {
             const sec = secs[k];
-            const solved = first => {
+            const solved = (first, detail) => {
+                if (detail) responses.push({step:Number(k), ...detail});
                 if (first) firstTry++; else sec.classList.add('missed');
                 sec.classList.add('solved');
                 const body = sec.querySelector('.sv-body'); body.hidden = false;
@@ -181,7 +233,7 @@
             // match the givens: every row answered → the step is done (right first time only if every row was)
             const boxes = [...sec.querySelectorAll('.sv-ask')];
             let left = boxes.length, clean = true;
-            boxes.forEach((box, j) => wireAsk(box, ask.multi[j], first => { if (!first) clean = false; if (--left === 0) solved(clean); }));
+            boxes.forEach((box, j) => wireAsk(box, ask.multi[j], (first, detail) => { if(detail) responses.push({step:Number(k),row:j,...detail}); if (!first) clean = false; if (--left === 0) solved(clean); }));
         });
         next.addEventListener('click', () => { if (i < secs.length - 1 && ready(i)) { i++; show(); } });
         all.addEventListener('click', () => { while (i < secs.length - 1 && ready(i)) { i++; show(); } });
@@ -559,6 +611,7 @@
 
     /* ---------- mount ---------- */
     function mount(el, item, opts = {}) {
+        if (!S.build) throw new Error('Use walkFlow for a stored flow, or load solve-build.js before mount.');
         const built = S.build(item);
         const ctx = { lookup: opts.lookup, seed: 0 };
         const practice = item.practice;

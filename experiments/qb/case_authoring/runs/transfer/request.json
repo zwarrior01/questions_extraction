@@ -1,0 +1,94 @@
+{
+  "families": {
+    "range_comparison": {
+      "stage": 3,
+      "variants": {
+        "new_range": [
+          "R2"
+        ]
+      },
+      "given": [
+        "R1",
+        "s1",
+        "c1",
+        "s2",
+        "c2"
+      ],
+      "values": [
+        "R1",
+        "s1",
+        "c1",
+        "s2",
+        "c2",
+        "ratio",
+        "R2"
+      ],
+      "relations": "At the same launch speed and g on level ground: ratio=(s2*c2)/(s1*c1); R2=R1*ratio. Unknown launch speed cancels.",
+      "constraints": "No air resistance; same speed, gravity and launch/landing level in both trials. R1 between 10 and 45 m. Sine/cosine exact pairs chosen from (0.6,0.8),(0.8,0.6),(0.28,0.96); include one equal-range case and two unequal-range cases, including an increase and a decrease.",
+      "steps": {
+        "new_range": [
+          "ratio",
+          "R2"
+        ]
+      },
+      "units": {
+        "R1": "m",
+        "s1": "1",
+        "c1": "1",
+        "s2": "1",
+        "c2": "1",
+        "ratio": "1",
+        "R2": "m"
+      }
+    },
+    "river": {
+      "stage": 3,
+      "variants": {
+        "drift": [
+          "td",
+          "drift"
+        ],
+        "opposite_time": [
+          "cross_speed",
+          "to"
+        ]
+      },
+      "given": [
+        "vb",
+        "vr",
+        "width"
+      ],
+      "values": [
+        "vb",
+        "vr",
+        "width",
+        "td",
+        "drift",
+        "cross_speed",
+        "to"
+      ],
+      "relations": "Heading perpendicular to banks: td=width/vb; drift=vr*td. Heading to land directly opposite: cross_speed=sqrt(vb^2-vr^2); to=width/cross_speed.",
+      "constraints": "Motor boat, not swimmer. Parallel banks, steady current downstream, constant speed vb relative to water. Require 2<=vb<=8 m/s, 0<vr<vb, width 30..200 m. Include a current much slower than the boat and one closer to its speed. For opposite_time, the boat is steered upstream to cancel drift. Distinct cases; never imply that heading straight across lands directly opposite.",
+      "steps": {
+        "drift": [
+          "td",
+          "drift"
+        ],
+        "opposite_time": [
+          "cross_speed",
+          "to"
+        ]
+      },
+      "units": {
+        "vb": "m/s",
+        "vr": "m/s",
+        "width": "m",
+        "td": "s",
+        "drift": "m",
+        "cross_speed": "m/s",
+        "to": "s"
+      }
+    }
+  },
+  "cases_per_family": 3
+}

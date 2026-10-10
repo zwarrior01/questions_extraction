@@ -135,3 +135,8 @@ On this VPS, Chromium needs:
   - element-only screenshots.
 
   None of these removes a check.
+
+
+## Revised architecture trial — 2026-10-10
+
+Read `experiments/qb/case_authoring/README.md` and `report.json` first. Unlike the frozen chapter generator, this isolated trial has Muse-supplied complete tuples and option workings. The page uses `QXSolveView.walkFlow`, existing green/red/amber styles and the vector figure renderer. Additive numeric/hint support in `solve-view.js`; no solver/build engine loaded by the new preview. No production integration or DB import. Review raw replies against `review.json` (29 corrected fields), source associations against `sources.json`, and the 27 guided/independent activities. Independent maths/trace checks are authoring-only. Subject approval and exam difficulty calibration remain pending; no full chapter/Aakash equivalence claim.

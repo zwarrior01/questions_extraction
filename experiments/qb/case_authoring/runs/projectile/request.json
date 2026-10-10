@@ -1,0 +1,56 @@
+{
+  "families": {
+    "projectile": {
+      "stage": 2,
+      "variants": {
+        "flight_time": [
+          "T"
+        ],
+        "range": [
+          "R"
+        ]
+      },
+      "given": [
+        "u",
+        "sine",
+        "cosine",
+        "g"
+      ],
+      "values": [
+        "u",
+        "sine",
+        "cosine",
+        "g",
+        "ux",
+        "uy",
+        "T",
+        "R"
+      ],
+      "relations": "ux=u*cosine; uy=u*sine; T=2uy/g; R=ux*T.",
+      "constraints": "Same launch/landing level; no air resistance; g=10 m/s^2. Use exact sine/cosine pairs (0.6,0.8),(0.8,0.6),(0.28,0.96), one per case; u between 8 and 25 m/s. State sine/cosine values, not approximate degree angles.",
+      "steps": {
+        "flight_time": [
+          "uy",
+          "T"
+        ],
+        "range": [
+          "ux",
+          "uy",
+          "T",
+          "R"
+        ]
+      },
+      "units": {
+        "u": "m/s",
+        "sine": "1",
+        "cosine": "1",
+        "g": "m/s^2",
+        "ux": "m/s",
+        "uy": "m/s",
+        "T": "s",
+        "R": "m"
+      }
+    }
+  },
+  "cases_per_family": 3
+}
