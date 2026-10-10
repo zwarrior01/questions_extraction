@@ -82,6 +82,7 @@ class PracticeStoreTests(unittest.TestCase):
         self.assertEqual(len(out['subtopics']), 2)
         self.assertEqual(calls[0][2]['filters']['status'], 'in.(in_review,approved)')
         self.assertTrue(calls[0][2]['service'])
+        self.assertIn('schema_version', calls[0][1].split(','))
         with patch.object(store, 'rows', side_effect=read):
             store.questions(cid)
         self.assertEqual(calls[4][2]['filters']['status'], 'eq.approved')

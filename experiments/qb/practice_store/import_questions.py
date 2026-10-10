@@ -45,6 +45,15 @@ def independent_checks():
         if report['errors']:
             raise ValueError('Independent check failed: ' + '; '.join(report['errors'][:5]))
         result[name] = {'source_bank_hash': digest(bank), 'independent_check': report}
+    guided_path = HERE / 'redesign/check.py'
+    spec = importlib.util.spec_from_file_location('guided_practice_reference', guided_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    bank = json.loads((ROOT / 'frontend/notes/data/qb/case-pilot/redesign/phase1-bank.v2.json').read_text())
+    report = module.check(bank)
+    if report['errors']:
+        raise ValueError('Guided independent check failed: ' + '; '.join(report['errors'][:5]))
+    result['redesign/phase1-bank.v2.json'] = {'source_bank_hash': digest(bank), 'independent_check': report}
     return result
 
 
@@ -92,7 +101,7 @@ def prepare(compiled, mapping, topics, subtopics, chunks, reports):
             'title': family['title'], 'question_text': instance['problem'],
             'kind': instance['kind'], 'reasoning_stage': family['stage'],
             'alignment': 'syllabus_extension' if extension else 'chapter_core',
-            'schema_version': 1, 'status': 'in_review',
+            'schema_version': family.get('schema_version', 1), 'status': 'in_review',
             'payload': {'instance': instance, 'snapshot': snapshot}, 'source_chunk_ids': source_ids,
             'provenance': {**family.get('provenance', {}), 'packaged_from': supplied['source_file'],
                 'source_use': 'Metadata links and hashes only; no textbook text added to the question',

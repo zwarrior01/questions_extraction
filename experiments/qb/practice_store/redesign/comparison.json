@@ -1,0 +1,1223 @@
+{
+  "action_definition": "Required responses count variable/value matches, relation choices and numeric answers. Gesture counts additionally count two taps per value/slot pair, a givens check, a numeric entry and check, and Next/Finish presses. Optional help/retries and page/question selection are excluded.",
+  "counts": [
+    {
+      "family": "components",
+      "variant": "x",
+      "old_version": 2,
+      "new_version": 3,
+      "responses_before": 6,
+      "responses_after": 5,
+      "tabs_after": 2,
+      "tap_type_check_actions_before": 11,
+      "tap_type_check_actions_after": 12
+    },
+    {
+      "family": "components",
+      "variant": "y",
+      "old_version": 2,
+      "new_version": 3,
+      "responses_before": 6,
+      "responses_after": 5,
+      "tabs_after": 2,
+      "tap_type_check_actions_before": 11,
+      "tap_type_check_actions_after": 12
+    },
+    {
+      "family": "projectile",
+      "variant": "flight_time",
+      "old_version": 2,
+      "new_version": 3,
+      "responses_before": 11,
+      "responses_after": 8,
+      "tabs_after": 3,
+      "tap_type_check_actions_before": 20,
+      "tap_type_check_actions_after": 19
+    },
+    {
+      "family": "projectile",
+      "variant": "range",
+      "old_version": 2,
+      "new_version": 3,
+      "responses_before": 17,
+      "responses_after": 7,
+      "tabs_after": 3,
+      "tap_type_check_actions_before": 34,
+      "tap_type_check_actions_after": 18
+    },
+    {
+      "family": "core_obstacle",
+      "variant": "clearance",
+      "old_version": 2,
+      "new_version": 3,
+      "responses_before": 17,
+      "responses_after": 10,
+      "tabs_after": 4,
+      "tap_type_check_actions_before": 30,
+      "tap_type_check_actions_after": 24
+    },
+    {
+      "family": "core_motion_reasoning",
+      "variant": "projectile1",
+      "old_version": 1,
+      "new_version": 2,
+      "responses_before": 3,
+      "responses_after": 3,
+      "tabs_after": 3,
+      "tap_type_check_actions_before": 6,
+      "tap_type_check_actions_after": 6
+    },
+    {
+      "family": "core_motion_reasoning",
+      "variant": "projectile2",
+      "old_version": 1,
+      "new_version": 2,
+      "responses_before": 3,
+      "responses_after": 3,
+      "tabs_after": 3,
+      "tap_type_check_actions_before": 6,
+      "tap_type_check_actions_after": 6
+    },
+    {
+      "family": "core_motion_reasoning",
+      "variant": "projectile3",
+      "old_version": 1,
+      "new_version": 2,
+      "responses_before": 3,
+      "responses_after": 3,
+      "tabs_after": 3,
+      "tap_type_check_actions_before": 6,
+      "tap_type_check_actions_after": 6
+    },
+    {
+      "family": "core_motion_reasoning",
+      "variant": "circle",
+      "old_version": 1,
+      "new_version": 2,
+      "responses_before": 3,
+      "responses_after": 3,
+      "tabs_after": 3,
+      "tap_type_check_actions_before": 6,
+      "tap_type_check_actions_after": 6
+    },
+    {
+      "family": "core_feasibility",
+      "variant": "range1",
+      "old_version": 1,
+      "new_version": 2,
+      "responses_before": 1,
+      "responses_after": 1,
+      "tabs_after": 1,
+      "tap_type_check_actions_before": 2,
+      "tap_type_check_actions_after": 2
+    },
+    {
+      "family": "core_feasibility",
+      "variant": "range2",
+      "old_version": 1,
+      "new_version": 2,
+      "responses_before": 1,
+      "responses_after": 1,
+      "tabs_after": 1,
+      "tap_type_check_actions_before": 2,
+      "tap_type_check_actions_after": 2
+    },
+    {
+      "family": "core_feasibility",
+      "variant": "range3",
+      "old_version": 1,
+      "new_version": 2,
+      "responses_before": 1,
+      "responses_after": 1,
+      "tabs_after": 1,
+      "tap_type_check_actions_before": 2,
+      "tap_type_check_actions_after": 2
+    }
+  ],
+  "option_edits": [
+    {
+      "family": "components",
+      "variant": "x",
+      "removed_actions": "All 1 separate substitution-choice questions; substituted values are shown only in worked steps.",
+      "remaining_formula_choices": [
+        "component"
+      ]
+    },
+    {
+      "family": "components",
+      "variant": "y",
+      "removed_actions": "All 1 separate substitution-choice questions; substituted values are shown only in worked steps.",
+      "remaining_formula_choices": [
+        "component"
+      ]
+    },
+    {
+      "family": "components",
+      "case": "c1",
+      "variant": "x",
+      "old_final_options": [
+        {
+          "value": 10,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00"
+        },
+        {
+          "value": 11.55,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55"
+        },
+        {
+          "value": 17.32,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32"
+        },
+        {
+          "value": 3.09,
+          "working": "{{F}} \\cos({{theta}}) = 3.09"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 10,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00",
+          "reason": "This is the perpendicular component."
+        },
+        {
+          "value": 11.55,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55",
+          "reason": "Tangent is a ratio of components, not a force projection."
+        },
+        {
+          "value": 17.32,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32",
+          "reason": "Resolve the force along the requested axis, keeping its sign."
+        },
+        {
+          "value": 3.09,
+          "working": "{{F}} \\cos({{theta}}) = 3.09",
+          "reason": "The angle is in degrees; this calculation treats it as radians."
+        }
+      ]
+    },
+    {
+      "family": "components",
+      "case": "c1",
+      "variant": "y",
+      "old_final_options": [
+        {
+          "value": 10,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00"
+        },
+        {
+          "value": 17.32,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32"
+        },
+        {
+          "value": 11.55,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55"
+        },
+        {
+          "value": -19.76,
+          "working": "{{F}} \\sin({{theta}}) = -19.76"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 10,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00",
+          "reason": "Resolve the force along the requested axis, keeping its sign."
+        },
+        {
+          "value": 17.32,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32",
+          "reason": "This is the perpendicular component."
+        },
+        {
+          "value": 11.55,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55",
+          "reason": "Tangent is a ratio of components, not a force projection."
+        },
+        {
+          "value": -19.76,
+          "working": "{{F}} \\sin({{theta}}) = -19.76",
+          "reason": "The angle is in degrees; this calculation treats it as radians."
+        }
+      ]
+    },
+    {
+      "family": "components",
+      "case": "c2",
+      "variant": "x",
+      "old_final_options": [
+        {
+          "value": 21.65,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65"
+        },
+        {
+          "value": -12.5,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50"
+        },
+        {
+          "value": -43.3,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = -43.30"
+        },
+        {
+          "value": 12.5,
+          "working": "-{{F}} \\cos({{theta}}^\\circ) = 12.50"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 21.65,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65",
+          "reason": "This is the perpendicular component."
+        },
+        {
+          "value": -12.5,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50",
+          "reason": "Resolve the force along the requested axis, keeping its sign."
+        },
+        {
+          "value": -43.3,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = -43.30",
+          "reason": "Tangent is a ratio of components, not a force projection."
+        },
+        {
+          "value": 12.5,
+          "working": "-{{F}} \\cos({{theta}}^\\circ) = 12.50",
+          "reason": "The sign of the component was reversed."
+        }
+      ]
+    },
+    {
+      "family": "components",
+      "case": "c2",
+      "variant": "y",
+      "old_final_options": [
+        {
+          "value": -12.5,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50"
+        },
+        {
+          "value": -21.65,
+          "working": "-{{F}} \\sin({{theta}}^\\circ) = -21.65"
+        },
+        {
+          "value": 14.52,
+          "working": "{{F}} \\sin({{theta}}) = 14.52"
+        },
+        {
+          "value": 21.65,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": -12.5,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50",
+          "reason": "This is the perpendicular component."
+        },
+        {
+          "value": -21.65,
+          "working": "-{{F}} \\sin({{theta}}^\\circ) = -21.65",
+          "reason": "The sign of the component was reversed."
+        },
+        {
+          "value": 14.52,
+          "working": "{{F}} \\sin({{theta}}) = 14.52",
+          "reason": "The angle is in degrees; this calculation treats it as radians."
+        },
+        {
+          "value": 21.65,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65",
+          "reason": "Resolve the force along the requested axis, keeping its sign."
+        }
+      ]
+    },
+    {
+      "family": "components",
+      "case": "c3",
+      "variant": "x",
+      "old_final_options": [
+        {
+          "value": -27.71,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71"
+        },
+        {
+          "value": -16,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00"
+        },
+        {
+          "value": 18.48,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = 18.48"
+        },
+        {
+          "value": 27.71,
+          "working": "-{{F}} \\cos({{theta}}^\\circ) = 27.71"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": -27.71,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71",
+          "reason": "Resolve the force along the requested axis, keeping its sign."
+        },
+        {
+          "value": -16,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00",
+          "reason": "This is the perpendicular component."
+        },
+        {
+          "value": 18.48,
+          "working": "{{F}} \\tan({{theta}}^\\circ) = 18.48",
+          "reason": "Tangent is a ratio of components, not a force projection."
+        },
+        {
+          "value": 27.71,
+          "working": "-{{F}} \\cos({{theta}}^\\circ) = 27.71",
+          "reason": "The sign of the component was reversed."
+        }
+      ]
+    },
+    {
+      "family": "components",
+      "case": "c3",
+      "variant": "y",
+      "old_final_options": [
+        {
+          "value": -27.71,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71"
+        },
+        {
+          "value": 16,
+          "working": "-{{F}} \\sin({{theta}}^\\circ) = 16.00"
+        },
+        {
+          "value": -16,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00"
+        },
+        {
+          "value": 14.97,
+          "working": "{{F}} \\sin({{theta}}) = 14.97"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": -27.71,
+          "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71",
+          "reason": "This is the perpendicular component."
+        },
+        {
+          "value": 16,
+          "working": "-{{F}} \\sin({{theta}}^\\circ) = 16.00",
+          "reason": "The sign of the component was reversed."
+        },
+        {
+          "value": -16,
+          "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00",
+          "reason": "Resolve the force along the requested axis, keeping its sign."
+        },
+        {
+          "value": 14.97,
+          "working": "{{F}} \\sin({{theta}}) = 14.97",
+          "reason": "The angle is in degrees; this calculation treats it as radians."
+        }
+      ]
+    },
+    {
+      "family": "projectile",
+      "variant": "flight_time",
+      "removed_actions": "All 2 separate substitution-choice questions; substituted values are shown only in worked steps.",
+      "remaining_formula_choices": [
+        "vertical"
+      ]
+    },
+    {
+      "family": "projectile",
+      "variant": "range",
+      "removed_actions": "All 4 separate substitution-choice questions; substituted values are shown only in worked steps.",
+      "remaining_formula_choices": []
+    },
+    {
+      "family": "projectile",
+      "case": "c1",
+      "variant": "flight_time",
+      "old_final_options": [
+        {
+          "value": 1.2,
+          "working": "{{uy}} / {{g}} = 1.20"
+        },
+        {
+          "value": 3.2,
+          "working": "2 \\times {{ux}} / {{g}} = 3.20"
+        },
+        {
+          "value": 2.4,
+          "working": "2 \\times {{uy}} / {{g}} = 2.40"
+        },
+        {
+          "value": 2.0,
+          "working": "{{u}} / {{g}} = 2.00"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 1.2,
+          "working": "{{uy}} / {{g}} = 1.20",
+          "reason": "This is the time to the highest point, rather than the full flight."
+        },
+        {
+          "value": 3.2,
+          "working": "2 \\times {{ux}} / {{g}} = 3.20",
+          "reason": "This uses the horizontal component for a duration determined by vertical motion."
+        },
+        {
+          "value": 2.4,
+          "working": "2 \\times {{uy}} / {{g}} = 2.40",
+          "reason": "Use the vertical component and include both the upward and downward parts."
+        },
+        {
+          "value": 2.0,
+          "working": "{{u}} / {{g}} = 2.00",
+          "reason": "This uses the full launch speed and omits the return from the highest point."
+        }
+      ]
+    },
+    {
+      "family": "projectile",
+      "case": "c1",
+      "variant": "range",
+      "old_final_options": [
+        {
+          "value": 38.4,
+          "working": "{{ux}}\\times {{T}} = 38.40"
+        },
+        {
+          "value": 28.8,
+          "working": "{{uy}}\\times {{T}} = 28.80"
+        },
+        {
+          "value": 19.2,
+          "working": "{{ux}}\\times {{T}}/2 = 19.20"
+        },
+        {
+          "value": 14.4,
+          "working": "{{uy}}\\times {{T}}/2 = 14.40"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 38.4,
+          "working": "{{ux}}\\times {{T}} = 38.40",
+          "reason": "Use horizontal velocity throughout the full flight."
+        },
+        {
+          "value": 28.8,
+          "working": "{{uy}}\\times {{T}} = 28.80",
+          "reason": "This uses vertical velocity for a horizontal distance."
+        },
+        {
+          "value": 19.2,
+          "working": "{{ux}}\\times {{T}}/2 = 19.20",
+          "reason": "This stops at the highest point, halfway through the full flight."
+        },
+        {
+          "value": 14.4,
+          "working": "{{uy}}\\times {{T}}/2 = 14.40",
+          "reason": "This uses the vertical component and only half the flight time."
+        }
+      ]
+    },
+    {
+      "family": "projectile",
+      "case": "c2",
+      "variant": "flight_time",
+      "old_final_options": [
+        {
+          "value": 1.6,
+          "working": "2 \\times {{uy}} / {{g}} = 1.60"
+        },
+        {
+          "value": 0.8,
+          "working": "{{uy}} / {{g}} = 0.80"
+        },
+        {
+          "value": 1.2,
+          "working": "2 \\times {{ux}} / {{g}} = 1.20"
+        },
+        {
+          "value": 1.0,
+          "working": "{{u}} / {{g}} = 1.00"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 1.6,
+          "working": "2 \\times {{uy}} / {{g}} = 1.60",
+          "reason": "Use the vertical component and include both the upward and downward parts."
+        },
+        {
+          "value": 0.8,
+          "working": "{{uy}} / {{g}} = 0.80",
+          "reason": "This is the time to the highest point, rather than the full flight."
+        },
+        {
+          "value": 1.2,
+          "working": "2 \\times {{ux}} / {{g}} = 1.20",
+          "reason": "This uses the horizontal component for a duration determined by vertical motion."
+        },
+        {
+          "value": 1.0,
+          "working": "{{u}} / {{g}} = 1.00",
+          "reason": "This uses the full launch speed and omits the return from the highest point."
+        }
+      ]
+    },
+    {
+      "family": "projectile",
+      "case": "c2",
+      "variant": "range",
+      "old_final_options": [
+        {
+          "value": 12.8,
+          "working": "{{uy}} \\times {{T}} = 12.80"
+        },
+        {
+          "value": 16.0,
+          "working": "{{u}} \\times {{T}} = 16.00"
+        },
+        {
+          "value": 9.6,
+          "working": "{{ux}} \\times {{T}} = 9.60"
+        },
+        {
+          "value": 4.8,
+          "working": "{{ux}} \\times {{T}} / 2 = 4.80"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 12.8,
+          "working": "{{uy}} \\times {{T}} = 12.80",
+          "reason": "This uses vertical velocity for a horizontal distance."
+        },
+        {
+          "value": 16.0,
+          "working": "{{u}} \\times {{T}} = 16.00",
+          "reason": "This uses the full launch speed instead of the horizontal component."
+        },
+        {
+          "value": 9.6,
+          "working": "{{ux}} \\times {{T}} = 9.60",
+          "reason": "Use horizontal velocity throughout the full flight."
+        },
+        {
+          "value": 4.8,
+          "working": "{{ux}} \\times {{T}} / 2 = 4.80",
+          "reason": "This stops at the highest point, halfway through the full flight."
+        }
+      ]
+    },
+    {
+      "family": "projectile",
+      "case": "c3",
+      "variant": "flight_time",
+      "old_final_options": [
+        {
+          "value": 0.7,
+          "working": "{{uy}} / {{g}} = 0.70"
+        },
+        {
+          "value": 4.8,
+          "working": "2 \\times {{ux}} / {{g}} = 4.80"
+        },
+        {
+          "value": 2.5,
+          "working": "{{u}} / {{g}} = 2.50"
+        },
+        {
+          "value": 1.4,
+          "working": "2 \\times {{uy}} / {{g}} = 1.40"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 0.7,
+          "working": "{{uy}} / {{g}} = 0.70",
+          "reason": "This is the time to the highest point, rather than the full flight."
+        },
+        {
+          "value": 4.8,
+          "working": "2 \\times {{ux}} / {{g}} = 4.80",
+          "reason": "This uses the horizontal component for a duration determined by vertical motion."
+        },
+        {
+          "value": 2.5,
+          "working": "{{u}} / {{g}} = 2.50",
+          "reason": "This uses the full launch speed and omits the return from the highest point."
+        },
+        {
+          "value": 1.4,
+          "working": "2 \\times {{uy}} / {{g}} = 1.40",
+          "reason": "Use the vertical component and include both the upward and downward parts."
+        }
+      ]
+    },
+    {
+      "family": "projectile",
+      "case": "c3",
+      "variant": "range",
+      "old_final_options": [
+        {
+          "value": 9.8,
+          "working": "{{uy}} \\times {{T}} = 9.80"
+        },
+        {
+          "value": 33.6,
+          "working": "{{ux}} \\times {{T}} = 33.60"
+        },
+        {
+          "value": 35.0,
+          "working": "{{u}} \\times {{T}} = 35.00"
+        },
+        {
+          "value": 16.8,
+          "working": "{{ux}} \\times {{T}} / 2 = 16.80"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 9.8,
+          "working": "{{uy}} \\times {{T}} = 9.80",
+          "reason": "This uses vertical velocity for a horizontal distance."
+        },
+        {
+          "value": 33.6,
+          "working": "{{ux}} \\times {{T}} = 33.60",
+          "reason": "Use horizontal velocity throughout the full flight."
+        },
+        {
+          "value": 35.0,
+          "working": "{{u}} \\times {{T}} = 35.00",
+          "reason": "This uses the full launch speed instead of the horizontal component."
+        },
+        {
+          "value": 16.8,
+          "working": "{{ux}} \\times {{T}} / 2 = 16.80",
+          "reason": "This stops at the highest point, halfway through the full flight."
+        }
+      ]
+    },
+    {
+      "family": "core_obstacle",
+      "variant": "clearance",
+      "removed_actions": "All 3 separate substitution-choice questions; substituted values are shown only in worked steps.",
+      "remaining_formula_choices": [
+        "height"
+      ]
+    },
+    {
+      "family": "core_obstacle",
+      "case": "c1",
+      "variant": "clearance",
+      "old_final_options": [
+        {
+          "value": 7.75,
+          "working": "4\\times ({{y}}-{{wall}}) = 7.75"
+        },
+        {
+          "value": -1.94,
+          "working": "{{wall}}-{{y}} = -1.94"
+        },
+        {
+          "value": 1.94,
+          "working": "{{y}}-{{wall}} = 1.94"
+        },
+        {
+          "value": 3.88,
+          "working": "2\\times ({{y}}-{{wall}}) = 3.88"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": -1.94,
+          "working": "{{wall}}-{{y}} = -1.94",
+          "reason": "The subtraction is reversed."
+        },
+        {
+          "value": 5.94,
+          "working": "{{y}}+{{wall}} = 5.94",
+          "reason": "The two heights were added."
+        },
+        {
+          "value": 3.94,
+          "working": "{{y}} = 3.94",
+          "reason": "The wall height was not subtracted."
+        },
+        {
+          "value": 1.94,
+          "working": "{{y}}-{{wall}} = 1.94",
+          "reason": "Subtract the wall height from the ball’s height."
+        }
+      ]
+    },
+    {
+      "family": "core_obstacle",
+      "case": "c2",
+      "variant": "clearance",
+      "old_final_options": [
+        {
+          "value": -4.0,
+          "working": "4\\times ({{y}}-{{wall}}) = -4.00"
+        },
+        {
+          "value": -8.0,
+          "working": "8\\times ({{y}}-{{wall}}) = -8.00"
+        },
+        {
+          "value": -0.12,
+          "working": "({{y}}-{{wall}})/8 = -0.12"
+        },
+        {
+          "value": -1.0,
+          "working": "{{y}}-{{wall}} = -1.00"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": 1.0,
+          "working": "{{wall}}-{{y}} = 1.00",
+          "reason": "The subtraction is reversed."
+        },
+        {
+          "value": 7.0,
+          "working": "{{y}}+{{wall}} = 7.00",
+          "reason": "The two heights were added."
+        },
+        {
+          "value": 3.0,
+          "working": "{{y}} = 3.00",
+          "reason": "The wall height was not subtracted."
+        },
+        {
+          "value": -1.0,
+          "working": "{{y}}-{{wall}} = -1.00",
+          "reason": "Subtract the wall height from the ball’s height."
+        }
+      ]
+    },
+    {
+      "family": "core_obstacle",
+      "case": "c3",
+      "variant": "clearance",
+      "old_final_options": [
+        {
+          "value": 1.12,
+          "working": "({{y}}-{{wall}})/2 = 1.12"
+        },
+        {
+          "value": 0.28,
+          "working": "({{y}}-{{wall}})/8 = 0.28"
+        },
+        {
+          "value": 2.25,
+          "working": "{{y}}-{{wall}} = 2.25"
+        },
+        {
+          "value": 9.0,
+          "working": "4\\times ({{y}}-{{wall}}) = 9.00"
+        }
+      ],
+      "new_final_options": [
+        {
+          "value": -2.25,
+          "working": "{{wall}}-{{y}} = -2.25",
+          "reason": "The subtraction is reversed."
+        },
+        {
+          "value": 5.25,
+          "working": "{{y}}+{{wall}} = 5.25",
+          "reason": "The two heights were added."
+        },
+        {
+          "value": 3.75,
+          "working": "{{y}} = 3.75",
+          "reason": "The wall height was not subtracted."
+        },
+        {
+          "value": 2.25,
+          "working": "{{y}}-{{wall}} = 2.25",
+          "reason": "Subtract the wall height from the ball’s height."
+        }
+      ]
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile1",
+      "step": "velocity",
+      "removed_or_rephrased": [
+        "Right and upward",
+        "Right, horizontal",
+        "Right and downward",
+        "Zero velocity"
+      ],
+      "replacement_options": [
+        {
+          "option": "To the right and upward",
+          "reason": "Upward vertical velocity applies only while the ball is rising."
+        },
+        {
+          "option": "Horizontally to the right",
+          "reason": "Only the highest point has zero vertical velocity."
+        },
+        {
+          "option": "To the right and downward",
+          "reason": "Downward vertical velocity applies only while the ball is falling."
+        }
+      ],
+      "all_current_reasons": {
+        "To the right and upward": "Upward vertical velocity applies only while the ball is rising.",
+        "Horizontally to the right": "Only the highest point has zero vertical velocity.",
+        "To the right and downward": "Downward vertical velocity applies only while the ball is falling."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile1",
+      "step": "acceleration",
+      "removed_or_rephrased": [
+        "Along velocity",
+        "It is zero"
+      ],
+      "replacement_options": [
+        {
+          "option": "Along the direction of motion",
+          "reason": "Acceleration is set by gravity, rather than by the direction of velocity."
+        }
+      ],
+      "all_current_reasons": {
+        "Upward": "Upward velocity does not mean upward acceleration; gravity acts downward.",
+        "Downward": "Gravity gives downward acceleration throughout the flight.",
+        "Along the direction of motion": "Acceleration is set by gravity, rather than by the direction of velocity."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile1",
+      "step": "speed",
+      "removed_or_rephrased": [],
+      "replacement_options": [],
+      "all_current_reasons": {
+        "Increasing": "Speed increases when acceleration has a component along velocity.",
+        "Decreasing": "Speed decreases when acceleration has a component opposing velocity.",
+        "Momentarily not changing": "An instant with no speed change occurs when velocity is perpendicular to acceleration."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile2",
+      "step": "velocity",
+      "removed_or_rephrased": [
+        "Right and upward",
+        "Right, horizontal",
+        "Right and downward",
+        "Zero velocity"
+      ],
+      "replacement_options": [
+        {
+          "option": "To the right and upward",
+          "reason": "Upward vertical velocity applies only while the ball is rising."
+        },
+        {
+          "option": "Horizontally to the right",
+          "reason": "Only the highest point has zero vertical velocity."
+        },
+        {
+          "option": "To the right and downward",
+          "reason": "Downward vertical velocity applies only while the ball is falling."
+        },
+        {
+          "option": "Zero, because it stops at the highest point.",
+          "reason": "Only vertical velocity is zero at the top; the horizontal component remains."
+        }
+      ],
+      "all_current_reasons": {
+        "To the right and upward": "Upward vertical velocity applies only while the ball is rising.",
+        "Horizontally to the right": "Only the highest point has zero vertical velocity.",
+        "To the right and downward": "Downward vertical velocity applies only while the ball is falling.",
+        "Zero, because it stops at the highest point.": "Only vertical velocity is zero at the top; the horizontal component remains."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile2",
+      "step": "acceleration",
+      "removed_or_rephrased": [
+        "Along velocity",
+        "It is zero"
+      ],
+      "replacement_options": [
+        {
+          "option": "Along the direction of motion",
+          "reason": "Acceleration is set by gravity, rather than by the direction of velocity."
+        }
+      ],
+      "all_current_reasons": {
+        "Upward": "Upward velocity does not mean upward acceleration; gravity acts downward.",
+        "Downward": "Gravity gives downward acceleration throughout the flight.",
+        "Along the direction of motion": "Acceleration is set by gravity, rather than by the direction of velocity."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile2",
+      "step": "speed",
+      "removed_or_rephrased": [],
+      "replacement_options": [],
+      "all_current_reasons": {
+        "Increasing": "Speed increases when acceleration has a component along velocity.",
+        "Decreasing": "Speed decreases when acceleration has a component opposing velocity.",
+        "Momentarily not changing": "An instant with no speed change occurs when velocity is perpendicular to acceleration."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile3",
+      "step": "velocity",
+      "removed_or_rephrased": [
+        "Right and upward",
+        "Right, horizontal",
+        "Right and downward",
+        "Zero velocity"
+      ],
+      "replacement_options": [
+        {
+          "option": "To the right and upward",
+          "reason": "Upward vertical velocity applies only while the ball is rising."
+        },
+        {
+          "option": "Horizontally to the right",
+          "reason": "Only the highest point has zero vertical velocity."
+        },
+        {
+          "option": "To the right and downward",
+          "reason": "Downward vertical velocity applies only while the ball is falling."
+        }
+      ],
+      "all_current_reasons": {
+        "To the right and upward": "Upward vertical velocity applies only while the ball is rising.",
+        "Horizontally to the right": "Only the highest point has zero vertical velocity.",
+        "To the right and downward": "Downward vertical velocity applies only while the ball is falling."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile3",
+      "step": "acceleration",
+      "removed_or_rephrased": [
+        "Along velocity",
+        "It is zero"
+      ],
+      "replacement_options": [
+        {
+          "option": "Along the direction of motion",
+          "reason": "Acceleration is set by gravity, rather than by the direction of velocity."
+        }
+      ],
+      "all_current_reasons": {
+        "Upward": "Upward velocity does not mean upward acceleration; gravity acts downward.",
+        "Downward": "Gravity gives downward acceleration throughout the flight.",
+        "Along the direction of motion": "Acceleration is set by gravity, rather than by the direction of velocity."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "projectile3",
+      "step": "speed",
+      "removed_or_rephrased": [],
+      "replacement_options": [],
+      "all_current_reasons": {
+        "Increasing": "Speed increases when acceleration has a component along velocity.",
+        "Decreasing": "Speed decreases when acceleration has a component opposing velocity.",
+        "Momentarily not changing": "An instant with no speed change occurs when velocity is perpendicular to acceleration."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "circle",
+      "step": "velocity",
+      "removed_or_rephrased": [
+        "Up",
+        "Down",
+        "Right",
+        "Left"
+      ],
+      "replacement_options": [
+        {
+          "option": "Upward, along the tangent",
+          "reason": "At the rightmost point, anticlockwise travel is upward."
+        },
+        {
+          "option": "Downward, along the tangent",
+          "reason": "Downward travel here would be clockwise."
+        },
+        {
+          "option": "Left, towards the centre",
+          "reason": "Towards the centre is the acceleration direction, not the velocity direction."
+        }
+      ],
+      "all_current_reasons": {
+        "Upward, along the tangent": "At the rightmost point, anticlockwise travel is upward.",
+        "Downward, along the tangent": "Downward travel here would be clockwise.",
+        "Left, towards the centre": "Towards the centre is the acceleration direction, not the velocity direction."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "circle",
+      "step": "acceleration",
+      "removed_or_rephrased": [
+        "Up",
+        "Down",
+        "Right",
+        "Left"
+      ],
+      "replacement_options": [
+        {
+          "option": "Upward, along the tangent",
+          "reason": "Tangential acceleration changes speed; the stated speed is constant."
+        },
+        {
+          "option": "Right, away from the centre",
+          "reason": "An outward acceleration would not keep the bead on this circle."
+        },
+        {
+          "option": "Left, towards the centre",
+          "reason": "Uniform circular motion has inward acceleration."
+        }
+      ],
+      "all_current_reasons": {
+        "Upward, along the tangent": "Tangential acceleration changes speed; the stated speed is constant.",
+        "Right, away from the centre": "An outward acceleration would not keep the bead on this circle.",
+        "Left, towards the centre": "Uniform circular motion has inward acceleration."
+      }
+    },
+    {
+      "family": "core_motion_reasoning",
+      "case": "circle",
+      "step": "why",
+      "removed_or_rephrased": [
+        "Its velocity direction changes.",
+        "Its speed must secretly increase.",
+        "Its acceleration is actually zero.",
+        "Its velocity is zero."
+      ],
+      "replacement_options": [
+        {
+          "option": "The direction of velocity changes.",
+          "reason": "Acceleration includes changes in the direction of velocity."
+        },
+        {
+          "option": "Constant speed means acceleration is zero.",
+          "reason": "Constant speed fixes the magnitude of velocity, but not its direction."
+        },
+        {
+          "option": "Acceleration points along the tangent because the bead keeps moving.",
+          "reason": "Acceleration along the tangent would change the speed."
+        }
+      ],
+      "all_current_reasons": {
+        "The direction of velocity changes.": "Acceleration includes changes in the direction of velocity.",
+        "Constant speed means acceleration is zero.": "Constant speed fixes the magnitude of velocity, but not its direction.",
+        "Acceleration points along the tangent because the bead keeps moving.": "Acceleration along the tangent would change the speed."
+      }
+    },
+    {
+      "family": "core_feasibility",
+      "case": "range1",
+      "step": "possibility",
+      "removed_or_rephrased": [
+        "None",
+        "Exactly one",
+        "Exactly two",
+        "Every angle"
+      ],
+      "replacement_options": [
+        {
+          "option": "No launch angle",
+          "reason": "A positive range below the maximum is reachable."
+        },
+        {
+          "option": "One launch angle",
+          "reason": "Below the maximum, a second complementary angle gives the same range."
+        },
+        {
+          "option": "Two complementary launch angles",
+          "reason": "Two complementary angles give this range below the maximum."
+        }
+      ],
+      "all_current_reasons": {
+        "No launch angle": "A positive range below the maximum is reachable.",
+        "One launch angle": "Below the maximum, a second complementary angle gives the same range.",
+        "Two complementary launch angles": "Two complementary angles give this range below the maximum."
+      }
+    },
+    {
+      "family": "core_feasibility",
+      "case": "range2",
+      "step": "possibility",
+      "removed_or_rephrased": [
+        "None",
+        "Exactly one",
+        "Exactly two",
+        "Every angle"
+      ],
+      "replacement_options": [
+        {
+          "option": "No launch angle",
+          "reason": "The maximum range is reachable at a launch angle of 45°."
+        },
+        {
+          "option": "One launch angle",
+          "reason": "At the maximum range, the two complementary angles coincide at 45°."
+        },
+        {
+          "option": "Two complementary launch angles",
+          "reason": "At the maximum range the two angles coincide, so there is only one."
+        }
+      ],
+      "all_current_reasons": {
+        "No launch angle": "The maximum range is reachable at a launch angle of 45°.",
+        "One launch angle": "At the maximum range, the two complementary angles coincide at 45°.",
+        "Two complementary launch angles": "At the maximum range the two angles coincide, so there is only one."
+      }
+    },
+    {
+      "family": "core_feasibility",
+      "case": "range3",
+      "step": "possibility",
+      "removed_or_rephrased": [
+        "None",
+        "Exactly one",
+        "Exactly two",
+        "Every angle"
+      ],
+      "replacement_options": [
+        {
+          "option": "No launch angle",
+          "reason": "The requested range exceeds the maximum, so no angle reaches it."
+        },
+        {
+          "option": "One launch angle",
+          "reason": "Even the largest possible range falls short of this target."
+        },
+        {
+          "option": "Two complementary launch angles",
+          "reason": "Complementary angles cannot exceed the maximum range."
+        }
+      ],
+      "all_current_reasons": {
+        "No launch angle": "The requested range exceeds the maximum, so no angle reaches it.",
+        "One launch angle": "Even the largest possible range falls short of this target.",
+        "Two complementary launch angles": "Complementary angles cannot exceed the maximum range."
+      }
+    }
+  ]
+}

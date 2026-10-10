@@ -68,7 +68,7 @@ def questions(chapter_id, subtopic_id=None, *, preview=False):
     filters = {'chapter_id': 'eq.' + chapter_id, 'status': 'in.(in_review,approved)' if preview else 'eq.approved'}
     if subtopic_id is not None:
         filters['subtopic_id'] = 'eq.' + str(UUID(str(subtopic_id)))
-    result = rows(TABLE, 'id,chapter_id,subtopic_id,blueprint_id,blueprint_version,case_id,variant_id,seed,title,kind,alignment,status,payload,content_hash', filters=filters, service=preview)
+    result = rows(TABLE, 'id,chapter_id,subtopic_id,blueprint_id,blueprint_version,case_id,variant_id,seed,title,kind,alignment,schema_version,status,payload,content_hash', filters=filters, service=preview)
     chapter_topics = rows('topics', 'id', filters={'chapter_id': 'eq.' + chapter_id})
     ids = ','.join(t['id'] for t in chapter_topics)
     labels = rows('subtopics', 'id,name', filters={'topic_id': 'in.(' + ids + ')'}) if ids else []

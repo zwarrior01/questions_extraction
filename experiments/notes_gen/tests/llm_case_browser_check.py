@@ -49,7 +49,7 @@ class LLMCaseBrowserChecks(unittest.TestCase):
    section=self.page.locator(f'#activity section[data-i="{k}"]');self.assertTrue(section.is_visible())
    if m.get('asked'):
     if m['kind']=='match':
-     for j,row in enumerate(m['rows']):section.locator(f'.sv-ask[data-ask="{k}-{j}"] [data-value-match]').select_option(str(row['ask']['answer']))
+     for j,row in enumerate(m['rows']):section.locator(f'.sv-ask[data-ask="{k}-{j}"] [data-value-match]').select_option(index=row['ask']['answer']+1)
     elif m['ask'].get('type')=='numeric':
      a=m['ask'];inp=section.locator('.sv-number');button=section.locator('[data-number-check]')
      if wrong and not used_wrong:
@@ -80,8 +80,8 @@ class LLMCaseBrowserChecks(unittest.TestCase):
   r=self.step_through(0,wrong=True,hint=True);self.assertEqual(r['outcome'],'completed_with_help_or_retries');self.assertEqual(r['hints'],1)
   r=self.step_through(self.index('circular'),close=True);self.assertEqual(r['outcome'],'completed_with_close');self.assertEqual(r['close_count'],1)
  def test_known_mistake_35_01_and_sign_feedback(self):
-  r=self.step_through(self.index('projectile','c3','range'),probe=('R','35.01','possible mistake'));history=next(x['history'] for x in r['responses'] if x.get('target')=='R');self.assertEqual(history[0]['reason'],'mistake');self.assertEqual(history[0]['outcome'],'retry')
-  r=self.step_through(self.index('components','c2','x'),probe=('Fx','12.5','sign'));self.assertEqual(next(x for x in r['responses'] if x.get('target')=='Fx')['history'][0]['reason'],'sign')
+  r=self.step_through(self.index('projectile','c3','range'),probe=('R','35.01','possible mistake'));history=next(x['history'] for x in r['responses'] if x.get('target')=='R' and x.get('type')=='numeric');self.assertEqual(history[0]['reason'],'mistake');self.assertEqual(history[0]['outcome'],'retry')
+  r=self.step_through(self.index('components','c2','x'),probe=('Fx','12.5','sign'));self.assertEqual(next(x for x in r['responses'] if x.get('target')=='Fx' and x.get('type')=='numeric')['history'][0]['reason'],'sign')
  def test_show_me_on_number_marks_worked(self):
   r=self.step_through(self.index('horizontal_release'),show=True);self.assertEqual(r['outcome'],'completed_with_worked_steps');self.assertEqual(r['worked_steps'],1);self.assertTrue(any(x['outcome']=='shown' for x in r['responses']))
  def test_independent_does_not_leak_working_or_confirm_one_part(self):
@@ -102,7 +102,7 @@ class LLMCaseBrowserChecks(unittest.TestCase):
   if not self.kd or not (self.kd/'katex.min.js').exists():self.skipTest('Set QB_KATEX_DIR to local KaTeX dist for offline colour/rendering check')
   self.page.set_viewport_size({'width':390,'height':844});self.page.evaluate('QXCasePilot.open(0,"guided")');self.assertEqual(self.page.locator('#activity svg').count(),1)
   i=self.page.evaluate('QXCasePilot.current.instance');m=self.page.evaluate('QXCasePilot.current.display_flow.moves[0]')
-  for j,row in enumerate(m['rows']):self.page.locator(f'.sv-ask[data-ask="0-{j}"] [data-value-match]').select_option(str(row['ask']['answer']))
+  for j,row in enumerate(m['rows']):self.page.locator(f'.sv-ask[data-ask="0-{j}"] [data-value-match]').select_option(index=row['ask']['answer']+1)
   self.page.locator('#activity [data-next]').click();self.assertGreater(self.page.locator('#activity .katex .sv-bk').count(),0);self.assertGreater(self.page.locator('#activity .katex .sv-bt').count(),0);self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
   directory=os.environ.get('QB_SCREENSHOT_DIR')
   if directory:out=Path(directory);out.mkdir(parents=True,exist_ok=True);self.page.locator('#activity').screenshot(path=str(out/'llm-case-mobile.png'))

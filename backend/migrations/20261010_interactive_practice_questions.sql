@@ -16,7 +16,7 @@ create table if not exists public.interactive_practice_questions (
     kind text not null check (kind in ('numerical', 'decision')),
     reasoning_stage integer not null check (reasoning_stage > 0),
     alignment text not null check (alignment in ('chapter_core', 'syllabus_extension')),
-    schema_version integer not null default 1 check (schema_version = 1),
+    schema_version integer not null default 1 check (schema_version in (1, 2)),
     status text not null default 'in_review'
         check (status in ('in_review', 'approved', 'retired')),
     payload jsonb not null check (
@@ -25,6 +25,11 @@ create table if not exists public.interactive_practice_questions (
         and jsonb_typeof(payload->'instance') = 'object'
         and jsonb_typeof(payload->'snapshot') = 'object'
     ),
+    check (schema_version <> 2 or coalesce((
+        payload->'instance'->>'schema' = 'qx-guided-plan/v2'
+        and payload->'snapshot'->'family'->>'schema_version' = '2'
+        and jsonb_typeof(payload->'instance'->'steps') = 'array'
+    ), false)),
     source_chunk_ids uuid[] not null default '{}',
     provenance jsonb not null,
     checks jsonb not null,

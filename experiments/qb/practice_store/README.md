@@ -1,5 +1,11 @@
 # Subtopic-linked interactive practice storage
 
+## Current checkpoint: Guided Solve Phase 1
+
+**Stop for owner review.** [The Phase 1 report](redesign/README.md) is the current preview and validation guide. Five new family versions supply 22 Guided Solve questions; the other 102 packages are unchanged. Run `python3 -m http.server 8014 --bind 127.0.0.1 --directory frontend` and open http://localhost:8014/notes/case-guided.html. The importer defaults to the mixed versioned package; `compile.js --legacy` retains original packaging. The API read selection now includes `schema_version` for the new reader. No migration was applied and no rows were inserted. Phase 2 and live database loading remain paused.
+
+The application/import commands below document the earlier delivery work; they are not instructions to run them during this owner-review pause.
+
 This is a bounded database delivery pilot for the existing **124 Motion in a Plane questions**: 99 numerical and 25 conceptual/diagram items, 22 blueprint families, mapped to 18 primary subtopics. It does not generate a new bank or approve content. Every imported row is `in_review`.
 
 ## What changed

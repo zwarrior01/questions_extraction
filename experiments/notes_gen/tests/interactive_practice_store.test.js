@@ -30,6 +30,10 @@ test('migration, 124 complete rows, hierarchy, immutability, idempotency, and RL
   assert.equal((await db.query('select count(*)::int n from interactive_practice_questions')).rows[0].n,124);
   const restored=(await db.query('select id,payload,content_hash from interactive_practice_questions where id=$1',[rows[0].id])).rows[0];
   assert.deepEqual(restored.payload,rows[0].payload);assert.equal(restored.content_hash,rows[0].content_hash);
+  if(rows.some(r=>r.schema_version===2)){
+   const broken={...rows.find(r=>r.schema_version===2),id:'00000000-0000-4000-8000-000000000008',case_id:'broken-schema',payload:{instance:{},snapshot:{}}};
+   await assert.rejects(()=>insert([broken]),/check constraint/);
+  }
   await assert.rejects(()=>db.query("update interactive_practice_questions set payload='{}' where id=$1",[rows[0].id]));
   await assert.rejects(()=>db.query('update interactive_practice_questions set subtopic_id=$1 where id=$2',[mapping.subtopics.at(-1).id,rows[0].id]),/immutable/);
   const outside='00000000-0000-4000-8000-000000000001',foreignTopic='00000000-0000-4000-8000-000000000002',foreignSub='00000000-0000-4000-8000-000000000003';
@@ -54,19 +58,23 @@ test('migration, 124 complete rows, hierarchy, immutability, idempotency, and RL
 require(path.join(root, 'frontend/notes/figures.js'));
 require(path.join(root, 'frontend/notes/llm-case-flow.js'));
 require(path.join(root, 'frontend/notes/llm-case-store.js'));
+require(path.join(root, 'frontend/notes/case-guided-data.js'));
+require(path.join(root, 'frontend/notes/case-guided-store.js'));
+const hasGuided=rows.some(r=>r.schema_version===2);
+const decode=data=>hasGuided?globalThis.QXCaseGuidedStore.fromDatabase(data):globalThis.QXPracticeStore.fromDatabase(data);
 const envelope=(questions=rows)=>({schema:'qx-interactive-practice/v1',source:'database',chapter_id:mapping.chapter_id,preview:true,count:questions.length,questions,subtopics:[]});
 test('database plans reconstruct all saved questions without a physics engine',()=>{
- const result=globalThis.QXPracticeStore.fromDatabase(envelope());
- assert.equal(result.instances.length,124);assert.equal(result.bank.families.length,22);
+ const result=decode(envelope());
+ assert.equal(result.instances.length,hasGuided?22:124);if(hasGuided)assert.equal(result.legacy,102);else assert.equal(result.bank.families.length,22);
  assert.equal(typeof globalThis.QXMath,'undefined');
  assert.equal(result.instances[0].database_id,rows[0].id);
 });
 test('malformed, cross-chapter, stale and unapproved-public rows are rejected',()=>{
  const changed=structuredClone(rows.slice(0,1));changed[0].payload.instance.answer='wrong';
- assert.throws(()=>globalThis.QXPracticeStore.fromDatabase(envelope(changed)),/mismatch/);
- assert.throws(()=>globalThis.QXPracticeStore.fromDatabase({...envelope(rows.slice(0,1)),preview:false}),/status/);
- assert.throws(()=>globalThis.QXPracticeStore.fromDatabase(envelope([{...rows[0],chapter_id:'other'}])),/identity/);
- assert.throws(()=>globalThis.QXPracticeStore.fromDatabase(envelope([rows[0],rows[0]])),/identity/);
+ assert.throws(()=>decode(envelope(changed)),/mismatch/);
+ assert.throws(()=>decode({...envelope(rows.slice(0,1)),preview:false}),/status/);
+ assert.throws(()=>decode(envelope([{...rows[0],chapter_id:'other'}])),/identity/);
+ assert.throws(()=>decode(envelope([rows[0],rows[0]])),/identity/);
 });
 test('explicit DB errors stay errors; never silently fall back to fixtures',async()=>{
  await assert.rejects(()=>globalThis.QXPracticeStore.loadDatabase({chapterId:mapping.chapter_id,fetcher:async()=>({ok:false,json:async()=>({detail:'Practice table is not installed'})})}),/not installed/);

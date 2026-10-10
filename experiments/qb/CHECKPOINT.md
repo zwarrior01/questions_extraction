@@ -98,3 +98,9 @@ Branch: `pilot/qb-database-practice`, based on `9ff4a75`. Read `experiments/qb/p
 Next: the owner applies `backend/migrations/20261010_interactive_practice_questions.sql` in Supabase SQL Editor (or configures a PostgreSQL connection). Then run the idempotent importer with `--apply`, verify 124 rows by service-role read, verify anon sees zero in-review rows, and run the isolated owner preview. Do not regenerate the bank, change existing extraction data, or approve questions automatically. No new paid model calls have been made.
 
 Owner paused the live database work. A subsequent small display correction replaces numerical guided quantity-identification questions with variable-to-value selectors (**Match the values**). Stored snapshots and bank files remain unchanged; formula colours and later solving steps are retained. Resume database creation/loading only after further discussion with the owner.
+
+## Guided Solve redesign: Phase 1 owner-review stop
+
+On `pilot/qb-database-practice`, five new family versions provide 22 schema-v2 supplied-data questions in Design A. Read `experiments/qb/practice_store/redesign/README.md` and `CHECKS.json` for the before/after images, required response counts, option edits and validation. The original banks, renderers, saved-attempt path and subtopic mappings remain unchanged. Default dry-run packaging contains 22 new plans and 102 unchanged legacy plans; all are `in_review`. No live migration, insert, approval, deploy or merge occurred. No paid model calls.
+
+**STOP here.** Phase 2 has not started. Wait for the owner to review Phase 1 before converting the remaining families or resuming database work. Preview from the repository root: `python3 -m http.server 8014 --bind 127.0.0.1 --directory frontend`, then http://localhost:8014/notes/case-guided.html.
