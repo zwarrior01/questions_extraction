@@ -61,7 +61,9 @@ class GuidedChecks(unittest.TestCase):
   self.page.locator('[data-act="hint"]').click();self.page.locator('[data-act="show"]').click()
   tex=''.join(self.page.locator('.gd-worked annotation[encoding="application/x-tex"]').all_text_contents())
   tex=re.sub(r'\\htmlClass\{cg-(?:known|target|unknown)\}\{([^{}]+)\}',r'\1',tex)
-  self.assertEqual(tex,r'u_y=u \sin\theta=20\times 0.6=12')
+  # Each side is braced so a phone wraps only after "="; the step's answer carries its unit.
+  tex=re.sub(r'\}(=|$)',r'\1',re.sub(r'(^|=)\{',r'\1',tex.replace('\\displaystyle ','')))
+  self.assertEqual(tex,r'u_y=u \sin\theta=20\times 0.6=12\,\mathrm{m/s}')
   self.assertEqual(self.page.locator('.gd-worked .katex-error').count(),0)
   self.page.set_viewport_size({'width':390,'height':844});self.page.locator('#theme').click()
   self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
@@ -70,7 +72,7 @@ class GuidedChecks(unittest.TestCase):
  def test_complete_solution_is_shown_only_after_finishing_and_colours_change_by_step(self):
   p=self.open('projectile','c1','range');self.assertEqual(self.page.locator('.cg-solution').count(),0);self.finish(p)
   review=self.page.locator('.cg-solution');self.assertEqual(review.locator('h4').all_text_contents(),['Given','Find','Time in the air','Horizontal range'])
-  self.assertIn('Other unknown',review.inner_text());self.assertGreater(review.locator('.cg-known').count(),0);self.assertGreater(review.locator('.cg-target').count(),0);self.assertGreater(review.locator('.cg-unknown').count(),0)
+  self.assertIn('Found along the way',review.inner_text());self.assertEqual(review.locator('.cg-equation').evaluate_all('es=>es.filter(e=>e.scrollWidth>e.clientWidth+1||getComputedStyle(e).overflowX!=="visible").length'),0);self.assertGreater(review.locator('.cg-known').count(),0);self.assertGreater(review.locator('.cg-target').count(),0);self.assertGreater(review.locator('.cg-unknown').count(),0)
   equations=review.locator('.cg-solution-steps .cg-equation');self.assertEqual(equations.count(),4)
   tex=''.join(equations.nth(1).locator('annotation[encoding="application/x-tex"]').all_text_contents());self.assertIn(r'\htmlClass{cg-known}{u_y}',tex);self.assertIn(r'\htmlClass{cg-target}{T}',tex)
   self.assertEqual(review.locator('.katex-error').count(),0)

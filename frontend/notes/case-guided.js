@@ -39,7 +39,13 @@
    return '<fieldset class="cg-formula"><legend>Choose the relation</legend>'+s.formula.choices.map((text,k)=>'<button class="gd-btn ghost cg-choice'+(r.formula_done&&k===s.formula.answer?' correct':'')+'" data-formula="'+k+'"'+(r.formula_done?' disabled':'')+'>'+T(text)+'</button>').join('')+'</fieldset>';
   }
   function equationHTML(text){
-   if(text.startsWith('$')&&text.endsWith('$'))return '<p class="cg-equation">'+text.slice(1,-1).split('=').map((part,k)=>'<span>'+T('$'+(k?'=':'')+part+'$')+'</span>').join('')+'</p>';
+   // One expression per line, each side braced so a phone wraps only after "=", never inside a term; no scroll boxes.
+   if(text.startsWith('$')&&text.endsWith('$')){
+    const sides=[];let d=0,start=0;const tex=text.slice(1,-1);
+    for(let k=0;k<tex.length;k++){if(tex[k]==='{')d++;else if(tex[k]==='}')d--;else if(!d&&tex[k]==='='){sides.push(tex.slice(start,k));start=k+1;}}
+    sides.push(tex.slice(start));
+    return '<p class="cg-equation">'+T('$\\displaystyle '+sides.map(s=>'{'+s+'}').join('=')+'$')+'</p>';
+   }
    return '<p class="cg-equation">'+T(text)+'</p>';
   }
   function stepHTML(k){
@@ -56,7 +62,7 @@
   }
   function solutionHTML(){
    const legend='<p class="cg-colour-key"><span class="cg-known">Green: known</span><span class="cg-unknown">Yellow: other unknown</span><span class="cg-target">Red: find in this step</span></p>';
-   const givens=hasMatch?'<div class="cg-solution-givens"><h4>Given</h4><div class="gd-strip">'+plan.givens.map(g=>'<span class="gd-chip">$\\htmlClass{cg-known}{'+g.label+'}=$ '+g.display+'</span>').join('')+'</div><h4>Find</h4><div class="gd-strip">'+plan.asked.map(q=>'<span class="gd-chip">$\\htmlClass{cg-target}{'+q.label+'}=?$</span>').join('')+'</div>'+(review.unknowns.length?'<p class="gd-sub">Other unknowns at the start: '+review.unknowns.map(label=>'$\\htmlClass{cg-unknown}{'+label+'}=?$').join(' · ')+'</p>':'')+'</div>':'';
+   const givens=hasMatch?'<div class="cg-solution-givens"><h4>Given</h4><div class="gd-strip">'+plan.givens.map(g=>'<span class="gd-chip">$\\htmlClass{cg-known}{'+g.label+'}=$ '+g.display+'</span>').join('')+'</div><h4>Find</h4><div class="gd-strip">'+plan.asked.map(q=>'<span class="gd-chip">$\\htmlClass{cg-target}{'+q.label+'}=\\mathord{?}$</span>').join('')+'</div>'+(review.unknowns.length?'<p class="gd-sub cg-along">Found along the way: '+review.unknowns.map(label=>'$\\htmlClass{cg-unknown}{'+label+'}$').join(', ')+'</p>':'')+'</div>':'';
    return '<section class="cg-solution" aria-label="Complete solution"><h3>Solution</h3>'+(hasMatch?legend:'')+givens+'<ol class="cg-solution-steps">'+review.steps.map((s,k)=>'<li><h4>'+esc(s.title)+'</h4>'+s.lines.map(equationHTML).join('')+(hasMatch?'':'<p>'+plan.steps[k].correct_indices.map(j=>T(plan.steps[k].choices[j])).join(' · ')+'</p>')+'</li>').join('')+'</ol></section>';
   }
   function render(){

@@ -66,6 +66,13 @@
   const stem=C.fill(v.stem,values),ask=C.fill(v.ask,values),answer=asked.map(a=>'$'+a.label+'='+a.expected.toFixed(a.grading.dp)+'\\,'+unit(a.unit)+'$').join(' · ');
   return {...base,problem:stem+' '+ask,question:{stem,ask,precision_note:p.precision_note,highlights:givens.map(g=>({id:g.id,phrase:g.phrase})),asked_phrase:p.asked_phrase},givens,asked,steps,answer,independent};
  }
+ // Presentation only: a top-level a/b inside a sum becomes \dfrac{a}{b}. The supplied numbers are unchanged.
+ function fractions(tex){
+  const split=(s,test)=>{const out=[];let d=0,start=0;for(let k=0;k<s.length;k++){const ch=s[k];if(ch==='{'||ch==='(')d++;else if(ch==='}'||ch===')')d--;else if(!d&&test(s,k)){out.push(s.slice(start,k),ch);start=k+1;}}out.push(s.slice(start));return out;};
+  const sign=(s,k)=>(s[k]==='+'||s[k]==='-')&&/[\w})]\s*$/.test(s.slice(0,k));
+  const term=t=>{const p=split(t,(s,k)=>s[k]==='/');return p.length===3?'\\dfrac{'+p[0].trim()+'}{'+p[2].trim()+'}':t;};
+  return split(tex,(s,k)=>s[k]==='=').map((seg,k)=>k%2?seg:split(seg,sign).map((t,j)=>j%2?t:term(t)).join('')).join('');
+ }
  // Presentation only: annotate supplied equations in their teaching order. No value is calculated here.
  function solutionReview(plan){
   if(plan.kind!=='numerical')return {steps:plan.steps.map(s=>({title:s.title,lines:s.worked}))};
@@ -79,7 +86,7 @@
   const unknowns=[...labels].filter(label=>!known.has(label)&&!asked.has(label));
   const steps=plan.steps.map(s=>({title:s.title,lines:s.worked.map(t=>{
    const target=lhs(t)||s.label;
-   const line='$'+paint(strip(t),registry,known,target)+'$';
+   const line='$'+paint(fractions(strip(t)),registry,known,target)+(target===s.label&&s.unit?'\\,'+unit(s.unit):'')+'$';
    known.add(target);return line;
   })}));
   return {unknowns,steps};
