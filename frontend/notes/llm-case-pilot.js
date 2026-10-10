@@ -7,15 +7,26 @@ document.addEventListener('DOMContentLoaded',async()=>{
   document.getElementById('attempts').innerHTML=records.length?records.map((r,k)=>'<p>'+C.esc(r.instance_id+' · '+r.mode+' · '+r.outcome+' · hints '+(r.hints||0)+' · close '+(r.close_count||0))+' <button class="sv-btn ghost" data-reopen="'+k+'">Reopen question</button></p>').join(''):'No attempts yet.';
  };save();
  try{
-  const r=await fetch('data/qb/case-pilot/bank.json');if(!r.ok)throw Error('Case bank did not load');const bank=await r.json();
-  const errors=C.validate(bank);if(errors.length)throw Error(errors.join('; '));
-  try{const extra=await fetch('data/qb/case-pilot/core-bank.json');if(extra.ok){const core=await extra.json(),issues=C.validate(core);if(issues.length)throw Error(issues.join('; '));bank.families.push(...core.families);}}
-  catch(error){list.insertAdjacentHTML('beforebegin','<p class="pilot-notice">Core extension unavailable: '+C.esc(error.message)+'. The earlier practice remains available.</p>');}
-  const instances=bank.families.flatMap(f=>f.kind==='decision'?f.items.map((c,k)=>({...C.compileDecision(f,c,k+1),family:f,case:c,seed:k+1})):f.cases.flatMap((c,k)=>f.variants.map(v=>({...C.compile(f,c,v.id,k+1),family:f,case:c,seed:k+1}))));
+  const query=new URLSearchParams(location.search);let bank,instances,delivery='files';
+  if(query.get('source')==='db'){
+   const loaded=await QXPracticeStore.loadDatabase({chapterId:query.get('chapter')||document.body.dataset.chapterId,subtopicId:query.get('subtopic'),preview:query.get('preview')==='1'});
+   ({bank,instances}=loaded);delivery='database';
+   document.getElementById('delivery').textContent='Database · '+instances.length+' questions · '+(loaded.preview?'owner preview: in review and approved':'approved practice')+'.';
+   const filter=document.getElementById('subtopic-filter');document.getElementById('skill-picker').hidden=false;
+   filter.innerHTML='<option value="">All primary skills</option>'+loaded.subtopics.map(s=>'<option value="'+C.esc(s.id)+'">'+C.esc(s.name)+'</option>').join('');
+   filter.value=query.get('subtopic')||'';
+   filter.addEventListener('change',()=>{const url=new URL(location.href);if(filter.value)url.searchParams.set('subtopic',filter.value);else url.searchParams.delete('subtopic');location.assign(url);});
+  }else{
+   const r=await fetch('data/qb/case-pilot/bank.json');if(!r.ok)throw Error('Case bank did not load');bank=await r.json();
+   const errors=C.validate(bank);if(errors.length)throw Error(errors.join('; '));
+   try{const extra=await fetch('data/qb/case-pilot/core-bank.json');if(extra.ok){const core=await extra.json(),issues=C.validate(core);if(issues.length)throw Error(issues.join('; '));bank.families.push(...core.families);}}
+   catch(error){list.insertAdjacentHTML('beforebegin','<p class="pilot-notice">Core extension unavailable: '+C.esc(error.message)+'. The earlier practice remains available.</p>');}
+   instances=bank.families.flatMap(f=>f.kind==='decision'?f.items.map((c,k)=>({...C.compileDecision(f,c,k+1),family:f,case:c,seed:k+1})):f.cases.flatMap((c,k)=>f.variants.map(v=>({...C.compile(f,c,v.id,k+1),family:f,case:c,seed:k+1}))));
+  }
   const renderFigure=i=>i.figures.map((f,k)=>'<div class="case-figure">'+QXFigures.render(f.tool,f.params,{id:'case-figure-'+k})+'</div>').join('');
   const record=(i,mode,result,override)=>{
    const responses=result.responses||[],close=responses.filter(x=>x.outcome==='close').length,hints=responses.reduce((s,x)=>s+(x.hints||0),0),shown=responses.filter(x=>x.outcome==='shown').length;
-   records.push({instance_id:i.id,blueprint_id:i.family.id,template_version:i.family.version,case_id:i.case.id,variant:i.variant.id,seed:i.seed,mode,outcome:override||(shown?'completed_with_worked_steps':close?'completed_with_close':result.firstTry===result.nAsked?(mode==='guided'?'guided_correct_without_help':'independent_correct'):'completed_with_help_or_retries'),first_try:result.firstTry,asked:result.nAsked,close_count:close,hints,worked_steps:shown,responses,llm_calls:0,finished_at:new Date().toISOString(),snapshot:{family:{...i.family,[i.family.kind==='decision'?'items':'cases']:[i.case]},case:i.case,variant:i.variant.id,seed:i.seed}});save();
+   records.push({instance_id:i.id,database_question_id:i.database_id||null,subtopic_id:i.subtopic_id||null,delivery_source:i.delivery_source||delivery,blueprint_id:i.family.id,template_version:i.family.version,case_id:i.case.id,variant:i.variant.id,seed:i.seed,mode,outcome:override||(shown?'completed_with_worked_steps':close?'completed_with_close':result.firstTry===result.nAsked?(mode==='guided'?'guided_correct_without_help':'independent_correct'):'completed_with_help_or_retries'),first_try:result.firstTry,asked:result.nAsked,close_count:close,hints,worked_steps:shown,responses,llm_calls:0,finished_at:new Date().toISOString(),snapshot:{family:{...i.family,[i.family.kind==='decision'?'items':'cases']:[i.case]},case:i.case,variant:i.variant.id,seed:i.seed}});save();
   };
   function openDecision(i,stage,index){
    stage.innerHTML=i.decisions.map((ask,k)=>'<fieldset data-decision="'+k+'"><legend>'+V.inl(ask.prompt)+'</legend><div class="sv-choices">'+ask.choices.map((text,j)=>'<button type="button" class="sv-choice" data-pick="'+j+'" aria-pressed="false">'+V.inl(text)+'</button>').join('')+'</div></fieldset>').join('')+'<button class="sv-btn" data-decisions-check>Check all answers</button><p class="sv-fb" aria-live="polite"></p><button class="sv-btn ghost" data-guided>Get guided help</button>';V.math(stage);
@@ -70,7 +81,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
    window.QXCasePilot.current={index,mode,instance:i};
   }
   const open=(index,mode)=>openInstance(instances[index],mode,index);
-  list.innerHTML=bank.families.map(f=>'<article><h2>'+C.esc(f.title)+'</h2><p>Stage '+f.stage+' · '+C.esc(f.stage_reason)+'</p>'+instances.map((i,k)=>i.family.id===f.id?'<div class="case-actions"><span>'+C.esc(i.case.id+' / '+i.variant.id)+'</span><button class="sv-btn" data-open="'+k+'" data-mode="guided">Guided</button><button class="sv-btn ghost" data-open="'+k+'" data-mode="independent">On your own</button></div>':'').join('')+'</article>').join('');
+  list.innerHTML=bank.families.map(f=>'<article><h2>'+C.esc(f.title)+'</h2><p>Stage '+f.stage+' · '+C.esc(f.stage_reason)+'</p>'+instances.map((i,k)=>i.family.id===f.id&&i.family.version===f.version?'<div class="case-actions"><span>'+C.esc(i.case.id+' / '+i.variant.id)+(i.alignment==='syllabus_extension'?' · syllabus extension':'')+'</span><button class="sv-btn" data-open="'+k+'" data-mode="guided">Guided</button><button class="sv-btn ghost" data-open="'+k+'" data-mode="independent">On your own</button></div>':'').join('')+'</article>').join('');
   list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(Number(b.dataset.open),b.dataset.mode);});
   window.QXCasePilot={bank,instances,open,records,current:null};
   document.getElementById('attempts').addEventListener('click',async e=>{
@@ -78,7 +89,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
    try{
     let snap=row.snapshot;
     if(!snap){const r=await fetch('data/qb/case-pilot/bank.v1.json');if(!r.ok)throw Error('Original question bank is unavailable');const old=await r.json(),parts=row.instance_id.split(':'),f=old.families.find(f=>f.id===parts[0]),c=f?.cases.find(c=>c.id===parts[1]);if(!c)throw Error('Original question is unavailable');snap={family:f,case:c,variant:parts[2],seed:f.cases.indexOf(c)+1};}
-    const i={...C.compile(snap.family,snap.case,snap.variant,snap.seed),family:snap.family,case:snap.case,seed:snap.seed};openInstance(i,row.mode);activity.insertAdjacentHTML('afterbegin','<p class="pilot-notice">Same saved question, new attempt. The original record is unchanged.</p>');
+    const i={...C.compile(snap.family,snap.case,snap.variant,snap.seed),family:snap.family,case:snap.case,seed:snap.seed,database_id:row.database_question_id||null,subtopic_id:row.subtopic_id||null,delivery_source:row.delivery_source||'files'};openInstance(i,row.mode);activity.insertAdjacentHTML('afterbegin','<p class="pilot-notice">Same saved question, new attempt. The original record is unchanged.</p>');
    }catch(error){activity.textContent=error.message;}
   });
   document.getElementById('export').addEventListener('click',()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));a.href=url;a.download='case-pilot-attempts.json';a.click();URL.revokeObjectURL(url);});

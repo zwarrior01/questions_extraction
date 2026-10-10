@@ -89,3 +89,10 @@ untouched.
 Read `REVIEW_FIXES_2026-10-10.md`. New served versions: motion_statements v2, vec_products v2, graph_vyt v2, proj_synthesis v2, xy_const v3. Original versions and Stage 2 sheet are frozen. Review all changes from `11490e9080a92a6fc8fe53930dfb703f13652788`.
 
 Next content scope: r(t) differentiation; direct trajectory equation; graphical addition. Smaller follow-ups: direction/path variety, angular-speed presentation, family/context configuration. Production/student approval remains separate.
+
+
+## Database-linked interactive practice delivery
+
+Branch: `pilot/qb-database-practice`, based on `9ff4a75`. Read `experiments/qb/practice_store/README.md` and `DELIVERY_REPORT.json`. The 124 original stored-case questions are prepared for a separate table, linked to 18 primary subtopics, with two missing extension labels prepared. Existing question banks/production notes are unchanged. All new and relevant regression tests pass. The live import was attempted and stopped before any writes because the table is not installed. Current REST keys cannot create tables.
+
+Next: the owner applies `backend/migrations/20261010_interactive_practice_questions.sql` in Supabase SQL Editor (or configures a PostgreSQL connection). Then run the idempotent importer with `--apply`, verify 124 rows by service-role read, verify anon sees zero in-review rows, and run the isolated owner preview. Do not regenerate the bank, change existing extraction data, or approve questions automatically. No new paid model calls have been made.

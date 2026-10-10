@@ -5,13 +5,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
-<script defer src="figures.js"></script><script defer src="solve-view.js"></script><script defer src="llm-case-flow.js"></script>
+<script defer src="figures.js"></script><script defer src="solve-view.js"></script><script defer src="llm-case-flow.js"></script><script defer src="llm-case-store.js"></script>
 <style>
+#skill-picker:not([hidden]){display:block}#subtopic-filter{display:block;width:100%;max-width:100%;min-width:0;margin:8px 0}
 body{margin:0;padding:20px;background:var(--paper);color:var(--ink);font-family:var(--f-clean,Arial)}main{max-width:920px;margin:auto}button{cursor:pointer}#families article{padding:12px 0;border-bottom:1px solid var(--paper-edge)}.case-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#activity{margin:24px 0}.case-figure{max-width:500px;margin:12px auto}.case-figure svg{width:100%;height:auto}.case-figure text{fill:var(--ink)}.case-figure .axis{stroke:var(--pencil)}.pilot-notice{padding:12px;background:var(--amber-soft);border:1px solid var(--paper-edge);border-radius:8px}#attempts{overflow-wrap:anywhere;font-size:14px}.sv-stage fieldset{min-width:0;margin:10px 0;border:1px solid var(--paper-edge)}.review{padding:10px;background:var(--paper)}@media(max-width:500px){body{padding:12px}.sv-card{padding:12px}.sv-board li{display:block}.sv-choices{display:grid}.sv-choice{max-width:100%;overflow-x:auto}.sv-line{overflow-x:auto}}
-</style></head><body><main>
+</style></head><body data-chapter-id="0c443508-6b4d-40ed-9b39-957189f55164"><main>
 <h1>Motion in a Plane: supplied cases</h1>
 <p class="pilot-notice">Local practice preview · in review. The original model drafts and the new teacher-authored core cases were checked and reviewed. Existing tools display the supplied values, answers, options and working. Independent maths checks happen before publication. No model call is made while solving. This is practice, not a secure exam.</p>
 <p><span class="sv-bk">Known</span> · <span class="sv-bt">Required answer</span> · <span class="sv-bu">Other unknown</span></p>
+<p id="delivery">Source: existing JSON files. <a href="?source=db&amp;preview=1">Test questions from the database</a></p>
+<label id="skill-picker" hidden>Primary skill <select id="subtopic-filter" aria-label="Filter by primary subtopic"></select></label>
 <p><a href="qb-pilot.html">Earlier chapter pilot</a> · <a href="llm-case-core-review.html">Review the core questions</a> · <a href="data/qb/case-pilot/report.json">Measured usage and time</a></p>
 <section id="families">Loading…</section><section id="activity"></section>
 <h2>Your local attempts</h2><div id="attempts"></div><button class="sv-btn ghost" id="export">Export attempts</button>
