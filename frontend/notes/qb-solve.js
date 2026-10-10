@@ -74,9 +74,11 @@
 
         /* ---------- shared pieces ---------- */
         function optionHTML(p, o, pid, disabled) {
-            // "select all that apply": options toggle; colours only once the part is judged
+            // A fresh-question selection is neutral until checked. Guided choices are judged on click.
             const multi = !!p.multi, sel = multi ? (st.picked[pid] || []).includes(o.id) : st.picked[pid] === o.id;
-            const picked = sel, state = multi ? (sel ? (st.done[pid] ? ' right' : ' sel') : '') : picked ? (o.correct ? ' right' : ' wrong') : '';
+            const judged = !!st.fb[pid] || !!st.done[pid];
+            const picked = sel, state = multi ? (sel ? (st.done[pid] ? ' right' : ' sel') : '')
+                : picked ? (judged ? (o.correct ? ' right' : ' wrong') : ' sel') : '';
             const icon = o.vector !== undefined ? QX.directionIcon(o.vector) : '';
             return `<button type="button" class="qb-opt${state}" data-opt="${esc(o.id)}" data-pid="${esc(pid)}" aria-pressed="${picked}"${disabled ? ' disabled' : ''}>${icon}<span>${o.tex ? esc(o.tex) : esc(o.text)}</span></button>`;
         }
@@ -322,9 +324,13 @@
                         const input = el.querySelector(`form[data-pid="${CSS.escape(id)}"] input`).value;
                         return judgeNumberPart(part, id, input);
                     });
-                    // the first complete submission before any help is the independent attempt
-                    const answeredAll = parts.every(({ pid: id }) => (rec.parts[id] || {}).first_try !== null && (rec.parts[id] || {}).first_try !== undefined);
-                    if (rec.first_attempt_correct === null && !rec.help_requested && answeredAll) rec.first_attempt_correct = results.every(Boolean);
+                    // A wrong first response counts even when other boxes are blank. Empty/unreadable inputs do not.
+                    // Use the recorded first results, never the corrected values on a later submission.
+                    if (rec.first_attempt_correct === null && !rec.help_requested) {
+                        const firstResults = parts.map(({ pid: id }) => (rec.parts[id] || {}).first_try);
+                        if (firstResults.some(result => result === false)) rec.first_attempt_correct = false;
+                        else if (firstResults.every(result => result === true)) rec.first_attempt_correct = true;
+                    }
                     if (results.every(Boolean)) { finishCheck(); }
                     return drawCheck('input');
                 }

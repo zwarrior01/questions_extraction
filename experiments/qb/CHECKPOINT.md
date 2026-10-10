@@ -55,3 +55,7 @@ untouched.
 
 - Handover and usage (2026-10-10): `REVIEWER_HANDOVER.md` (for another reviewer) and `usage/USAGE_REPORT.md` (Claude
   token usage from the session transcripts; the allowance is not visible). Branch pushed; not merged.
+
+- Codex review fixes (2026-10-10): `CODEX_REVIEW_FIXES_2026-10-10.md` explains neutral option selection in fresh
+  questions, first-attempt recording for partial submissions, regression checks and the requested Claude review.
+  No question pools, database records or production notes changed; everything remains `in_review`.
