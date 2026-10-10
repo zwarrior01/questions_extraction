@@ -1,5 +1,11 @@
 # Motion in a Plane pilot: benchmark and comparison report (2026-10-09)
 
+> **Status (added 2026-10-10): this is Claude's classification, not a verified Exemplar comparison.** The 15 patterns
+> are Claude's grouping of the 27 Exemplar items stored in this project's database, read only as their first ~260
+> characters (no figures, options or answers); the 27 rows were not checked against the printed chapter for
+> completeness. "Tested / partly / not" are Claude's judgements by the criteria in `REVIEW_2026-10-10.md` §2. The
+> owner (or a reviewer with lawful access) should verify the pattern list against the official Exemplar chapter.
+
 **What this compares:** the reasoning demands of our original question families with the patterns in the NCERT
 Exemplar chapter *Motion in a Plane*, the only benchmark that could be reviewed lawfully in this work. No Exemplar
 text, scenario, diagram or option set is reproduced here or in any template; Exemplar items are referred to by
