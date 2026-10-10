@@ -106,3 +106,5 @@ On `pilot/qb-database-practice`, five new family versions provide 22 schema-v2 s
 **STOP here.** Phase 2 has not started. Wait for the owner to review Phase 1 before converting the remaining families or resuming database work. Preview from the repository root: `python3 -m http.server 8014 --bind 127.0.0.1 --directory frontend`, then http://localhost:8014/notes/case-guided.html.
 
 Owner correction: every numerical worked step now shows formula → substitution → result. Components, projectile and obstacle are v4 in `phase1-bank.v3.json`; the prior Phase 1 bank stays frozen. Read `experiments/qb/practice_store/redesign/formula-followup/README.md`. The user's VPS preview and SSH tunnel use port 8015. Phase 2 and live database work remain paused.
+
+Owner correction: the completed activity now shows a full solution recap with green known variables, red current targets and yellow other unknowns. Worked reveals use the same colouring. Read `experiments/qb/practice_store/redesign/solution-followup/README.md`. All 124 payloads/hashes remain unchanged; this is presentation only. Continue to stop for owner review, not Phase 2.

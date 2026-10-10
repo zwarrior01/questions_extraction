@@ -1,5 +1,5 @@
 """Design-A supplied plans: wrong answers, help, saved progress and responsive screenshots."""
-import json,os,sys,unittest
+import json,os,re,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import llm_case_browser_check as base
@@ -59,13 +59,33 @@ class GuidedChecks(unittest.TestCase):
  def test_worked_vertical_component_shows_formula_substitution_result(self):
   p=self.open('projectile','c1','flight_time');self.givens(p)
   self.page.locator('[data-act="hint"]').click();self.page.locator('[data-act="show"]').click()
-  tex=self.page.locator('.gd-worked annotation[encoding="application/x-tex"]').first.text_content()
+  tex=''.join(self.page.locator('.gd-worked annotation[encoding="application/x-tex"]').all_text_contents())
+  tex=re.sub(r'\\htmlClass\{cg-(?:known|target|unknown)\}\{([^{}]+)\}',r'\1',tex)
   self.assertEqual(tex,r'u_y=u \sin\theta=20\times 0.6=12')
   self.assertEqual(self.page.locator('.gd-worked .katex-error').count(),0)
   self.page.set_viewport_size({'width':390,'height':844});self.page.locator('#theme').click()
   self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
-  folder=ROOT/'experiments/qb/practice_store/redesign/formula-followup';folder.mkdir(parents=True,exist_ok=True)
+  folder=Path(os.environ.get('QB_WORKED_SCREENSHOT_DIR',ROOT/'experiments/qb/practice_store/redesign/formula-followup'));folder.mkdir(parents=True,exist_ok=True)
   self.page.locator('#app').screenshot(path=str(folder/'worked-formula-phone.png'))
+ def test_complete_solution_is_shown_only_after_finishing_and_colours_change_by_step(self):
+  p=self.open('projectile','c1','range');self.assertEqual(self.page.locator('.cg-solution').count(),0);self.finish(p)
+  review=self.page.locator('.cg-solution');self.assertEqual(review.locator('h4').all_text_contents(),['Given','Find','Time in the air','Horizontal range'])
+  self.assertIn('Other unknown',review.inner_text());self.assertGreater(review.locator('.cg-known').count(),0);self.assertGreater(review.locator('.cg-target').count(),0);self.assertGreater(review.locator('.cg-unknown').count(),0)
+  equations=review.locator('.cg-solution-steps .cg-equation');self.assertEqual(equations.count(),4)
+  tex=''.join(equations.nth(1).locator('annotation[encoding="application/x-tex"]').all_text_contents());self.assertIn(r'\htmlClass{cg-known}{u_y}',tex);self.assertIn(r'\htmlClass{cg-target}{T}',tex)
+  self.assertEqual(review.locator('.katex-error').count(),0)
+  record=self.page.evaluate('JSON.parse(localStorage.getItem("qx.case-guided.v2"))[0]');self.page.reload();self.page.wait_for_function('window.QXGuidedPreview');self.page.locator('details summary').click();self.page.locator('[data-reopen="0"]').click()
+  self.assertEqual(self.page.evaluate('QXCaseGuided.current.plan'),record['plan']);self.assertEqual(self.page.locator('.cg-solution-steps .cg-equation').count(),4)
+  folder=ROOT/'experiments/qb/practice_store/redesign/solution-followup';folder.mkdir(parents=True,exist_ok=True)
+  for width,name in [(1280,'desktop'),(390,'phone')]:
+   self.page.set_viewport_size({'width':width,'height':844});self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'));self.page.locator('#app').screenshot(path=str(folder/f'solution-{name}.png'))
+  self.page.locator('#theme').click();self.assertEqual(self.page.evaluate('document.documentElement.dataset.theme'),'dark');self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'));self.page.locator('#app').screenshot(path=str(folder/'solution-phone-dark.png'))
+  self.assertFalse(self.writes)
+ def test_independent_solution_waits_for_correct_submission_and_decisions_get_explanations(self):
+  p=self.open('projectile','c1','range',mode='independent');self.assertEqual(self.page.locator('.cg-solution').count(),0)
+  wrong=next(j for j in range(len(p['independent']['choices'])) if j not in p['independent']['correct_indices']);self.page.locator(f'[data-own="{wrong}"]').click();self.page.locator('[data-act="own-check"]').click();self.assertEqual(self.page.locator('.cg-solution').count(),0)
+  self.page.locator(f'[data-own="{p["independent"]["correct_indices"][0]}"]').click();self.page.locator('[data-act="own-check"]').click();self.assertEqual(self.page.locator('.cg-solution-steps .cg-equation').count(),4)
+  p=self.open('core_motion_reasoning','projectile1');self.finish(p);self.assertEqual(self.page.locator('.cg-solution-steps li').count(),3)
  def test_prior_version_saved_plan_reopens_without_rewriting(self):
   old=self.page.evaluate('async()=>{const b=await (await fetch("data/qb/case-pilot/redesign/phase1-bank.v2.json")).json();const f=b.families.find(x=>x.id==="projectile");return QXCaseGuidedData.compile(f,f.cases[0],"flight_time",1)}')
   self.page.evaluate('(p)=>QXCaseGuided.mount(document.getElementById("app"),p)',old)

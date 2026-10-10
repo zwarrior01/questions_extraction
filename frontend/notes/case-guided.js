@@ -10,6 +10,7 @@
   const cards=hasMatch?root.QXLLMCaseFlow.shuffle([...new Set(slots.map(q=>q.card))],plan.seed+5).map(x=>x.value):[];
   const st=state||{mode,index:0,selectedCard:null,selectedSlot:null,match:{assigned:{},done:false,misses:0,hints:0,shown:false},steps:plan.steps.map(()=>({done:false,outcome:null,history:[],formula_history:[],selection:[],hints:0,shown:false,formula_done:false,entered:''})),independent:{history:[],selection:plan.kind==='decision'?plan.steps.map(()=>[]):[],complete:false},complete:false};
   const allTitles=(hasMatch?['Givens']:[]).concat(plan.steps.map(s=>s.title));
+  const review=D.solutionReview(plan);
   const notify=()=>onChange(structuredClone(st),summary());
   function summary(){
    const responses=(hasMatch?[{type:'match',outcome:st.match.shown?'shown':st.match.done?'correct':'unanswered',misses:st.match.misses,hints:st.match.hints}]:[]).concat(st.steps.map((r,k)=>({target:plan.steps[k].target||plan.steps[k].id,outcome:r.outcome||'unanswered',misses:r.history.filter(x=>x.outcome==='retry').length,hints:r.hints,worked:r.shown,history:r.history,formula_history:r.formula_history})));
@@ -37,21 +38,31 @@
    if(!s.formula)return '';
    return '<fieldset class="cg-formula"><legend>Choose the relation</legend>'+s.formula.choices.map((text,k)=>'<button class="gd-btn ghost cg-choice'+(r.formula_done&&k===s.formula.answer?' correct':'')+'" data-formula="'+k+'"'+(r.formula_done?' disabled':'')+'>'+T(text)+'</button>').join('')+'</fieldset>';
   }
+  function equationHTML(text){
+   if(text.startsWith('$')&&text.endsWith('$'))return '<p class="cg-equation">'+text.slice(1,-1).split('=').map((part,k)=>'<span>'+T('$'+(k?'=':'')+part+'$')+'</span>').join('')+'</p>';
+   return '<p class="cg-equation">'+T(text)+'</p>';
+  }
   function stepHTML(k){
    const s=plan.steps[k],r=st.steps[k];
    const header='<h2 class="gd-task-title">'+esc(s.title)+'</h2><p class="gd-intro">'+T(s.prompt)+'</p>'+figures(s.figures);
    let body;
    if(s.type==='numeric')body=formulaHTML(s,r)+'<div class="gd-num"><label class="gd-numlab" for="cg-answer">$'+s.label+'=$</label><input class="gd-in" id="cg-answer" data-number inputmode="decimal" aria-label="'+esc(s.title)+'" value="'+esc(r.entered)+'"'+(r.done||s.formula&&!r.formula_done?' disabled':'')+'><span class="gd-unit">$'+D.unit(s.unit)+'$</span>'+(!r.done?'<button class="gd-btn" data-act="number-check"'+(s.formula&&!r.formula_done?' disabled':'')+'>Check</button>':'<span class="gd-tick">✓</span>')+'</div>';
    else body='<div class="cg-choices">'+s.choices.map((text,j)=>'<button class="gd-btn ghost cg-choice'+(r.selection.includes(j)?' selected':'')+'" data-choice="'+j+'" aria-pressed="'+r.selection.includes(j)+'"'+(r.done?' disabled':'')+'>'+T(text)+'</button>').join('')+'</div>'+(s.multi&&!r.done?'<button class="gd-btn" data-act="decision-check">Check selection</button>':'');
-   return header+body+'<div class="gd-fb '+(r.feedbackKind||'')+'" aria-live="polite">'+T(r.feedback||'')+'</div>'+(r.done?'<button class="gd-btn cg-next" data-act="next">'+(st.index===allTitles.length-1?'Finish':'Next step →')+'</button>':help(r))+(r.hints?'<div class="gd-hint">'+T(s.hints[Math.min(r.hints,s.hints.length)-1])+'</div>':'')+(r.shown?'<div class="gd-worked"><b>Worked step</b>'+s.worked.map(t=>'<p>'+T(t)+'</p>').join('')+(s.type==='decision'?'<p>'+s.correct_indices.map(j=>T(s.choices[j])).join(' · ')+'</p>':'')+(r.done?'':'<button class="gd-btn" data-act="use">Use the worked value and go on</button>')+'</div>':'');
+   return header+body+'<div class="gd-fb '+(r.feedbackKind||'')+'" aria-live="polite">'+T(r.feedback||'')+'</div>'+(r.done?'<button class="gd-btn cg-next" data-act="next">'+(st.index===allTitles.length-1?'Finish':'Next step →')+'</button>':help(r))+(r.hints?'<div class="gd-hint">'+T(s.hints[Math.min(r.hints,s.hints.length)-1])+'</div>':'')+(r.shown?'<div class="gd-worked"><b>Worked step</b>'+review.steps[k].lines.map(equationHTML).join('')+(s.type==='decision'?'<p>'+s.correct_indices.map(j=>T(s.choices[j])).join(' · ')+'</p>':'')+(r.done?'':'<button class="gd-btn" data-act="use">Use the worked value and go on</button>')+'</div>':'');
   }
   function ownHTML(){
    const r=st.independent;
    return '<h2 class="gd-task-title">On your own</h2>'+(plan.kind==='numerical'?'<p>Choose the '+esc(plan.asked.at(-1).name)+'.</p><div class="cg-choices">'+plan.independent.choices.map((text,k)=>'<button class="gd-btn ghost cg-choice'+(r.selection.includes(k)?' selected':'')+'" data-own="'+k+'" aria-pressed="'+r.selection.includes(k)+'">'+T(text)+'</button>').join('')+'</div>':plan.steps.map((s,k)=>'<fieldset class="cg-own-decision"><legend>'+T(s.prompt)+'</legend>'+s.choices.map((text,j)=>'<button class="gd-btn ghost cg-choice'+(r.selection[k].includes(j)?' selected':'')+'" data-own-step="'+k+'" data-own="'+j+'" aria-pressed="'+r.selection[k].includes(j)+'">'+T(text)+'</button>').join('')+'</fieldset>').join(''))+'<button class="gd-btn cg-next" data-act="own-check">Submit answer</button><p class="gd-fb '+(r.feedbackKind||'')+'" aria-live="polite">'+T(r.feedback||'')+'</p>'+(r.history.length?'<button class="gd-btn quiet" data-act="guided">Solve with guidance</button>':'');
   }
+  function solutionHTML(){
+   const legend='<p class="cg-colour-key"><span class="cg-known">Green: known</span><span class="cg-unknown">Yellow: other unknown</span><span class="cg-target">Red: find in this step</span></p>';
+   const givens=hasMatch?'<div class="cg-solution-givens"><h4>Given</h4><div class="gd-strip">'+plan.givens.map(g=>'<span class="gd-chip">$\\htmlClass{cg-known}{'+g.label+'}=$ '+g.display+'</span>').join('')+'</div><h4>Find</h4><div class="gd-strip">'+plan.asked.map(q=>'<span class="gd-chip">$\\htmlClass{cg-target}{'+q.label+'}=?$</span>').join('')+'</div>'+(review.unknowns.length?'<p class="gd-sub">Other unknowns at the start: '+review.unknowns.map(label=>'$\\htmlClass{cg-unknown}{'+label+'}=?$').join(' · ')+'</p>':'')+'</div>':'';
+   return '<section class="cg-solution" aria-label="Complete solution"><h3>Solution</h3>'+(hasMatch?legend:'')+givens+'<ol class="cg-solution-steps">'+review.steps.map((s,k)=>'<li><h4>'+esc(s.title)+'</h4>'+s.lines.map(equationHTML).join('')+(hasMatch?'':'<p>'+plan.steps[k].correct_indices.map(j=>T(plan.steps[k].choices[j])).join(' · ')+'</p>')+'</li>').join('')+'</ol></section>';
+  }
   function render(){
    const completed=st.complete||st.independent.complete;
    el.innerHTML='<header class="gd-head"><p class="gd-crumbs">Motion in a Plane · Practice</p><h1 class="gd-title">'+esc(plan.title)+'</h1></header><article class="gd-q"><p class="gd-h">Question</p><div class="gd-qtext">'+markedQuestion()+'</div>'+(plan.question.precision_note?'<p class="gd-sub">'+esc(plan.question.precision_note)+'</p>':'')+chips()+'</article>'+(st.mode==='guided'&&!completed?'<ol class="gd-progress" style="grid-template-columns:repeat('+allTitles.length+',minmax(0,1fr))">'+allTitles.map((t,k)=>'<li class="'+(st.index===k?'now':(hasMatch&&k===0?st.match.done:st.steps[k-offset]?.done)?'done':'')+'"><button data-tab="'+k+'"'+(k>st.index?' disabled':'')+'><span class="gd-pn">'+(k+1)+'</span> '+esc(t)+'</button></li>').join('')+'</ol>':'')+'<section class="gd-task" aria-label="Current solve step">'+(completed?'<h2 class="gd-task-title">Answer</h2><div class="gd-answer">'+T(plan.answer)+'</div><p class="gd-sub">'+(summary().outcome.includes('worked')?'Completed with worked steps.':summary().outcome.includes('close')?'Completed with a close answer.':'Completed. Try another case to check your understanding.')+'</p>':st.mode==='independent'?ownHTML():hasMatch&&st.index===0?matchHTML():stepHTML(st.index-offset))+'</section>';
+   if(completed)el.querySelector('.gd-task').insertAdjacentHTML('beforeend',solutionHTML());
    math(el);root.QXCaseGuided.current={plan,state:st,summary:summary()};
   }
   function next(){if(st.index>=allTitles.length-1)st.complete=true;else st.index++;}

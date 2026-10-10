@@ -15,7 +15,7 @@ if(bank.schema==='qx-guided-cases/v2'){
  const D=QXCaseGuidedData,issues=D.validate(bank);issues.forEach(error=>errors.push({error}));
  for(const f of bank.families)for(const c of f.items||f.cases)for(const v of f.kind==='decision'?[{id:'decision'}]:f.variants){
   const i=D.compile(f,c,v.id);
-  const strings=[i.problem,i.answer,...i.givens.map(g=>g.display),...i.steps.flatMap(s=>[s.prompt,...s.worked,...s.hints,...(s.formula?.choices||[]),...(s.choices||[])])];
+  const strings=[i.problem,i.answer,...i.givens.map(g=>g.display),...i.steps.flatMap(s=>[s.prompt,...s.worked,...s.hints,...(s.formula?.choices||[]),...(s.choices||[])]),...D.solutionReview(i).steps.flatMap(s=>s.lines)];
   for(const s of strings)for(const hit of s.matchAll(/\$([^$]+)\$/g))add(hit[1]);
   for(const s of i.steps)if(s.label)add(s.label);
  }

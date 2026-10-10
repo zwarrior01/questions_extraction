@@ -31,6 +31,19 @@ test('coloured formula choices distinguish known, current target and other unkno
  const f=structuredClone(bank.families.find(x=>x.id==='projectile'));f.variants[0].presentation.steps[0].formula.choices[1]=String.raw`u_y=u_x`;
  assert(D.compile(f,f.cases[0],'flight_time').steps[0].formula.choices.join('').includes('cg-unknown'));
 });
+test('solution review colours each target red and earlier results green without changing the supplied plan',()=>{
+ const {p}=plans().find(x=>x.f.id==='projectile'&&x.v.id==='range'),before=JSON.stringify(p),review=D.solutionReview(p);
+ assert.deepEqual(new Set(review.unknowns),new Set(['u_y','T','u_x']));
+ assert(review.steps[0].lines[0].includes(String.raw`\htmlClass{cg-target}{u_y}`));
+ assert(review.steps[0].lines[0].includes(String.raw`\htmlClass{cg-known}{u}`));
+ assert(review.steps[0].lines[1].includes(String.raw`\htmlClass{cg-known}{u_y}`));
+ assert(review.steps[1].lines[1].includes(String.raw`\htmlClass{cg-target}{R}`));
+ assert(review.steps[1].lines[1].includes(String.raw`\htmlClass{cg-known}{u_x}`));
+ assert(review.steps[1].lines[1].includes(String.raw`\htmlClass{cg-known}{T}`));
+ assert.equal(JSON.stringify(p),before);
+ const sample={kind:'numerical',givens:[{label:'b'}],asked:[{label:'a'}],steps:[{label:'a',title:'First',worked:['$a=b+c=1+2=3$']},{label:'c',title:'Later',worked:['$c=b+1=1+1=2$']}]};
+ assert(D.solutionReview(sample).steps[0].lines[0].includes(String.raw`\htmlClass{cg-unknown}{c}`));
+});
 test('known mistake near 35 precedes close; units, signs, near zero and independent exclusions',()=>{
  const {p}=plans().find(x=>x.f.id==='projectile'&&x.c.id==='c3'&&x.v.id==='range'),s=p.steps[1],a={expected:s.expected,unit:s.unit,...s.grading,mistakes:s.mistakes};
  for(const raw of ['35.01 m','34.99 m'])assert.equal(QXSolveView.gradeNumber(raw,a).reason,'mistake');

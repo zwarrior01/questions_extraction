@@ -66,5 +66,23 @@
   const stem=C.fill(v.stem,values),ask=C.fill(v.ask,values),answer=asked.map(a=>'$'+a.label+'='+a.expected.toFixed(a.grading.dp)+'\\,'+unit(a.unit)+'$').join(' · ');
   return {...base,problem:stem+' '+ask,question:{stem,ask,precision_note:p.precision_note,highlights:givens.map(g=>({id:g.id,phrase:g.phrase})),asked_phrase:p.asked_phrase},givens,asked,steps,answer,independent};
  }
- root.QXCaseGuidedData={validate,compile,unit};
+ // Presentation only: annotate supplied equations in their teaching order. No value is calculated here.
+ function solutionReview(plan){
+  if(plan.kind!=='numerical')return {steps:plan.steps.map(s=>({title:s.title,lines:s.worked}))};
+  const labels=new Set([...plan.givens,...plan.asked,...plan.steps].map(q=>q.label));
+  const strip=t=>t.replace(/^\$/,'').replace(/\$$/,'');
+  const lhs=t=>{const text=strip(t).split('=')[0].trim();return /^(?:[A-Za-z](?:_[A-Za-z0-9]+|_\{[A-Za-z0-9]+\})?|\\Delta\s*[A-Za-z])$/.test(text)?text:null;};
+  plan.steps.forEach(s=>s.worked.forEach(t=>{const label=lhs(t);if(label)labels.add(label);}));
+  const registry={quantities:[...labels].map(label=>({id:label,label}))};
+  const known=new Set(plan.givens.map(q=>q.label));
+  const asked=new Set(plan.asked.map(q=>q.label));
+  const unknowns=[...labels].filter(label=>!known.has(label)&&!asked.has(label));
+  const steps=plan.steps.map(s=>({title:s.title,lines:s.worked.map(t=>{
+   const target=lhs(t)||s.label;
+   const line='$'+paint(strip(t),registry,known,target)+'$';
+   known.add(target);return line;
+  })}));
+  return {unknowns,steps};
+ }
+ root.QXCaseGuidedData={validate,compile,unit,solutionReview};
 })(typeof window!=='undefined'?window:globalThis);
