@@ -1,3 +1,13 @@
+## Current stopping point — stored-case Chapter 3 core, 2026-10-10
+
+The uploaded three-chapter reference was studied for abstract reasoning only. App Chapter 3 (Motion in a Plane; printed source Chapter 4) now adds 97 stored questions in 16 families to the unchanged 27-question trial. All 124 remain in review. Read [case_authoring/core/README.md](case_authoring/core/README.md), `coverage.json`, `validation.json`, `report.json` and `compatibility.json`. Preview `/notes/llm-case-pilot.html`; owner review `/notes/llm-case-core-review.html`.
+
+New coverage includes vector operations/angles/averages, r(t), trajectory equation, height/inverse/obstacle cases, period-based circular motion, graph slope/area, diagrams, multi-selection and assertion/reason. Runtime presents stored values only; offline authoring and independent validation do arithmetic. No additional Muse calls or cost. Codex counters unavailable. Source PDF/text stays outside Git; no source wording/solutions/figures copied or sent to Muse.
+
+**Next action: review this finite core batch, then try it with students.** Do not expand advanced patterns or the other two chapters now. No institute/exam equivalence, mastery or human approval claim. Existing pools, original 27 cases and production notes are unchanged; no database write, migration or deploy.
+
+---
+
 ## Latest checkpoint — supplied-case review fixes
 
 The shared grading/interaction and current 27-question trial are repaired as v2. Read `case_authoring/FIXES.md` and `fixes.review.json`. 17 Python, 21 Node and 10 browser checks pass; 261 arithmetic traces, 558 math renders, no wrong-method coincidences. v1 is archived and saved questions reopen. Additional Muse calls/cost: zero; Codex billing unavailable. The old 380-question pool and production notes are unchanged. Next: inspect the uploaded chapter reference, consolidate core-pattern coverage, then convert the remaining useful older families; do not claim the whole chapter is finished.

@@ -9,19 +9,38 @@ document.addEventListener('DOMContentLoaded',async()=>{
  try{
   const r=await fetch('data/qb/case-pilot/bank.json');if(!r.ok)throw Error('Case bank did not load');const bank=await r.json();
   const errors=C.validate(bank);if(errors.length)throw Error(errors.join('; '));
-  const instances=bank.families.flatMap(f=>f.cases.flatMap((c,k)=>f.variants.map(v=>({...C.compile(f,c,v.id,k+1),family:f,case:c,seed:k+1}))));
+  try{const extra=await fetch('data/qb/case-pilot/core-bank.json');if(extra.ok){const core=await extra.json(),issues=C.validate(core);if(issues.length)throw Error(issues.join('; '));bank.families.push(...core.families);}}
+  catch(error){list.insertAdjacentHTML('beforebegin','<p class="pilot-notice">Core extension unavailable: '+C.esc(error.message)+'. The earlier practice remains available.</p>');}
+  const instances=bank.families.flatMap(f=>f.kind==='decision'?f.items.map((c,k)=>({...C.compileDecision(f,c,k+1),family:f,case:c,seed:k+1})):f.cases.flatMap((c,k)=>f.variants.map(v=>({...C.compile(f,c,v.id,k+1),family:f,case:c,seed:k+1}))));
   const renderFigure=i=>i.figures.map((f,k)=>'<div class="case-figure">'+QXFigures.render(f.tool,f.params,{id:'case-figure-'+k})+'</div>').join('');
   const record=(i,mode,result,override)=>{
    const responses=result.responses||[],close=responses.filter(x=>x.outcome==='close').length,hints=responses.reduce((s,x)=>s+(x.hints||0),0),shown=responses.filter(x=>x.outcome==='shown').length;
-   records.push({instance_id:i.id,blueprint_id:i.family.id,template_version:i.family.version,case_id:i.case.id,variant:i.variant.id,seed:i.seed,mode,outcome:override||(shown?'completed_with_worked_steps':close?'completed_with_close':result.firstTry===result.nAsked?(mode==='guided'?'guided_correct_without_help':'independent_correct'):'completed_with_help_or_retries'),first_try:result.firstTry,asked:result.nAsked,close_count:close,hints,worked_steps:shown,responses,llm_calls:0,finished_at:new Date().toISOString(),snapshot:{family:{...i.family,cases:[i.case]},case:i.case,variant:i.variant.id,seed:i.seed}});save();
+   records.push({instance_id:i.id,blueprint_id:i.family.id,template_version:i.family.version,case_id:i.case.id,variant:i.variant.id,seed:i.seed,mode,outcome:override||(shown?'completed_with_worked_steps':close?'completed_with_close':result.firstTry===result.nAsked?(mode==='guided'?'guided_correct_without_help':'independent_correct'):'completed_with_help_or_retries'),first_try:result.firstTry,asked:result.nAsked,close_count:close,hints,worked_steps:shown,responses,llm_calls:0,finished_at:new Date().toISOString(),snapshot:{family:{...i.family,[i.family.kind==='decision'?'items':'cases']:[i.case]},case:i.case,variant:i.variant.id,seed:i.seed}});save();
   };
+  function openDecision(i,stage,index){
+   stage.innerHTML=i.decisions.map((ask,k)=>'<fieldset data-decision="'+k+'"><legend>'+V.inl(ask.prompt)+'</legend><div class="sv-choices">'+ask.choices.map((text,j)=>'<button type="button" class="sv-choice" data-pick="'+j+'" aria-pressed="false">'+V.inl(text)+'</button>').join('')+'</div></fieldset>').join('')+'<button class="sv-btn" data-decisions-check>Check all answers</button><p class="sv-fb" aria-live="polite"></p><button class="sv-btn ghost" data-guided>Get guided help</button>';V.math(stage);
+   const selected=i.decisions.map(()=>new Set()),history=i.decisions.map(()=>[]);let done=false,submissions=0;
+   const summary=()=>({firstTry:history.filter(rows=>rows[0]?.outcome==='correct').length,nAsked:i.decisions.length,responses:history.map((rows,k)=>({type:i.decisions[k].multi?'multi_choice':'choice',target:i.decisions[k].target,outcome:rows.at(-1)?.outcome||'unanswered',misses:rows.filter(r=>r.outcome==='retry').length,hints:0,history:rows}))});
+   pendingIndependent=outcome=>{if(submissions)record(i,'independent',summary(),outcome);};
+   stage.addEventListener('click',e=>{
+    if(done)return;
+    if(e.target.closest('[data-guided]')){pendingIndependent=null;const result=summary();result.responses.push({type:'help',outcome:'requested',hints:1});record(i,'independent',result,'help_requested');openInstance(i,'guided',index);return;}
+    const b=e.target.closest('[data-pick]');
+    if(b){const row=b.closest('[data-decision]'),k=Number(row.dataset.decision),j=Number(b.dataset.pick);if(!i.decisions[k].multi)selected[k].clear();selected[k].has(j)?selected[k].delete(j):selected[k].add(j);row.querySelectorAll('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',String(selected[k].has(Number(x.dataset.pick)))));return;}
+    if(!e.target.closest('[data-decisions-check]'))return;submissions++;
+    i.decisions.forEach((ask,k)=>{const entered=[...selected[k]].sort((a,b)=>a-b);history[k].push({entered,outcome:C.gradeDecision(entered,ask)});});
+    const fb=stage.querySelector('.sv-fb');if(!history.every(rows=>rows.at(-1).outcome==='correct')){fb.textContent='Not yet. Reconsider all your selections, or ask for guided help.';return;}
+    done=true;pendingIndependent=null;stage.querySelectorAll('button').forEach(b=>b.disabled=true);fb.innerHTML='Correct. '+i.flow.moves.slice(0,-1).map(m=>'<p>'+V.inl(m.text)+'</p>').join('');V.math(fb);record(i,'independent',summary());
+   });
+  }
   let pendingIndependent=null;
   function openInstance(i,mode,index=-1){
    if(pendingIndependent){pendingIndependent('abandoned');pendingIndependent=null;}
    activity.innerHTML='<article class="sv-card"><h2>'+C.esc(i.family.title)+'</h2><div class="sv-q-wrap">'+V.problemHTML(i)+'</div>'+renderFigure(i)+'<div class="sv-stage"></div></article>';V.math(activity);activity.scrollIntoView({block:'start'});
    if(mode==='guided'){
     V.walkFlow(activity.querySelector('.sv-stage'),i,i.flow,'along',result=>{record(i,mode,result);activity.insertAdjacentHTML('beforeend','<p class="pilot-notice">Completed. Try a different supplied case on your own. Hints, worked steps and close answers are recorded separately.</p>');},{end:false});
-   }else{
+   }else if(i.kind==='decision')openDecision(i,activity.querySelector('.sv-stage'),index);
+   else{
     const shuffled=C.shuffle(i.case.options[i.variant.id],i.seed+77),answer=i.case.correct_option_index[i.variant.id];
     const q=id=>i.family.quantities.find(q=>q.id===id),final=i.variant.targets.at(-1),dp=i.numeric_settings[final].dp;
     const targetQuestions=i.variant.targets.slice(0,-1).map(id=>'<label>'+C.esc(q(id).name)+' <input class="sv-number" data-target="'+C.esc(id)+'" aria-label="'+C.esc(q(id).name)+'" inputmode="decimal"> '+C.esc(q(id).unit==='1'?'':q(id).unit)+'</label>').join('');

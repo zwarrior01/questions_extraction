@@ -46,7 +46,7 @@
     function askHTML(ask, id, turn = 'Your turn') {
         if (ask.type === 'numeric') return `<div class="sv-ask" data-ask="${id}"><p class="sv-q"><span class="sv-turn">${turn}</span> ${inl(ask.prompt)}</p><div class="sv-number-row"><input class="sv-number" type="text" inputmode="decimal" aria-label="${esc(ask.prompt)}" autocomplete="off"><span>${esc(ask.unit || '')}</span><button type="button" class="sv-btn" data-number-check>Check</button></div><p class="sv-fb" aria-live="polite"></p>${hintHTML(ask)}</div>`;
         return `<div class="sv-ask" data-ask="${id}"><p class="sv-q"><span class="sv-turn">${turn}</span> ${inl(ask.prompt)}</p>
-            <div class="sv-choices">${ask.choices.map((c, k) => `<button type="button" class="sv-choice" data-k="${k}">${inl(c)}</button>`).join('')}</div>
+            <div class="sv-choices">${ask.choices.map((c, k) => `<button type="button" class="sv-choice" data-k="${k}"${ask.multi ? ' aria-pressed="false"' : ''}>${inl(c)}</button>`).join('')}</div>${ask.multi ? '<button type="button" class="sv-btn" data-multi-check>Check selection</button>' : ''}
             <p class="sv-fb" aria-live="polite"></p>${hintHTML(ask)}</div>`;
     }
     function hintHTML(ask) {
@@ -73,7 +73,8 @@
         s: ['time', 1], sec: ['time', 1], seconds: ['time', 1], ms: ['time', .001], min: ['time', 60], h: ['time', 3600],
         'm/s': ['speed', 1], 'km/h': ['speed', 1 / 3.6], 'cm/s': ['speed', .01],
         'm/s^2': ['acceleration', 1], 'cm/s^2': ['acceleration', .01],
-        n: ['force', 1], kn: ['force', 1000], deg: ['angle', 1], '°': ['angle', 1]
+        n: ['force', 1], kn: ['force', 1000], deg: ['angle', 1], '°': ['angle', 1],
+        'rad/s': ['angular_speed', 1], 's^-1': ['angular_speed', 1], 'm^-1': ['inverse_length', 1], '1/m': ['inverse_length', 1]
     };
     function parseNumberEntry(raw, unit = '') {
         const text = String(raw).trim().replace(/[−–]/g, '-');
@@ -152,22 +153,44 @@
         });
         input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});
     }
-    function selfAsk(ask) { if (ask.type === 'numeric') return `<p class="sv-self">${inl(ask.prompt)} <b>${ask.expected.toFixed(ask.dp)} ${esc(ask.unit || '')}</b></p>`; return `<p class="sv-self"><span class="sv-selfl">Ask yourself</span> ${inl(ask.prompt)} <b class="sv-self-a">${inl(ask.choices[ask.answer])}</b></p>`; }
+    function selfAsk(ask) { if (ask.type === 'numeric') return `<p class="sv-self">${inl(ask.prompt)} <b>${ask.expected.toFixed(ask.dp)} ${esc(ask.unit || '')}</b></p>`; return `<p class="sv-self"><span class="sv-selfl">Ask yourself</span> ${inl(ask.prompt)} <b class="sv-self-a">${inl((ask.multi ? ask.answer.map(k=>ask.choices[k]) : [ask.choices[ask.answer]]).join(' · '))}</b></p>`; }
     // one asked decision: right → onRight(firstTry); wrong → its reason; two misses → "Show me"
     function wireAsk(box, ask, onRight) {
         if (ask.type === 'numeric') return wireNumber(box, ask, onRight);
+        if (ask.multi === true) {
+            const hints = wireHints(box, ask), selected = new Set(), history = []; let misses = 0;
+            const fb = box.querySelector('.sv-fb');
+            const finish = shown => {
+                box.classList.add('solved'); box.querySelectorAll('button').forEach(b=>b.disabled=true);
+                box.querySelectorAll('.sv-choice').forEach(b=>{b.classList.toggle('right',ask.answer.includes(Number(b.dataset.k)));});
+                fb.className='sv-fb ok'; fb.textContent=shown?'Shown. Read the reasoning below.':'Correct selection.';
+                onRight(!shown && misses===0 && hints()===0,{type:'multi_choice',target:ask.target,outcome:shown?'shown':'correct',misses,hints:hints(),history});
+            };
+            box.addEventListener('click',e=>{
+                if(box.classList.contains('solved'))return;
+                const b=e.target.closest('.sv-choice');
+                if(b){const k=Number(b.dataset.k);selected.has(k)?selected.delete(k):selected.add(k);b.setAttribute('aria-pressed',String(selected.has(k)));return;}
+                if(e.target.closest('[data-multi-show]')){finish(true);return;}
+                if(!e.target.closest('[data-multi-check]'))return;
+                const entered=[...selected].sort((a,b)=>a-b),ok=entered.length===ask.answer.length&&entered.every(k=>ask.answer.includes(k));
+                history.push({entered,outcome:ok?'correct':'retry'});
+                if(ok)finish(false);else{misses++;fb.className='sv-fb bad';fb.innerHTML='Not yet. Reconsider the whole selection.'+(misses>=2?' <button type="button" class="sv-link" data-multi-show>Show me</button>':'');}
+            });
+            return;
+        }
         const hintCount = wireHints(box, ask);
-        let tries = 0;
+        let tries = 0; const history = [];
         const fb = box.querySelector('.sv-fb');
         box.addEventListener('click', e => {
             const b = e.target.closest('.sv-choice');
             if (b && !b.disabled && !box.classList.contains('solved')) {
                 const k = +b.dataset.k;
+                history.push({entered:k,outcome:k===ask.answer||(ask.also||[]).includes(k)?'correct':'retry'});
                 if (k === ask.answer || (ask.also || []).includes(k)) {
                     b.classList.add('right'); box.classList.add('solved');
                     box.querySelectorAll('.sv-choice').forEach(x => { x.disabled = true; });
                     fb.className = 'sv-fb ok'; fb.innerHTML = tries ? 'Right.' : 'Right, first time.';
-                    onRight(tries === 0 && hintCount() === 0, {type:'choice',outcome:'correct',misses:tries,hints:hintCount()});
+                    onRight(tries === 0 && hintCount() === 0, {type:'choice',target:ask.target,outcome:'correct',misses:tries,hints:hintCount(),history});
                 } else {
                     tries++;
                     b.classList.add('wrong'); b.disabled = true;
@@ -180,7 +203,7 @@
                 box.classList.add('solved');
                 box.querySelectorAll('.sv-choice').forEach(x => { x.disabled = true; });
                 fb.className = 'sv-fb'; fb.textContent = 'Shown.';
-                onRight(false, {type:'choice',outcome:'shown',misses:tries,hints:hintCount()});
+                onRight(false, {type:'choice',target:ask.target,outcome:'shown',misses:tries,hints:hintCount(),history});
             }
         });
     }
@@ -286,7 +309,7 @@
                 lightPhrases(sec);
                 if (+k === i) show();
             };
-            if (!ask.multi) return wireAsk(sec.querySelector('.sv-ask'), ask, solved);
+            if (!Array.isArray(ask.multi)) return wireAsk(sec.querySelector('.sv-ask'), ask, solved);
             // match the givens: every row answered → the step is done (right first time only if every row was)
             const boxes = [...sec.querySelectorAll('.sv-ask')];
             let left = boxes.length, clean = true;

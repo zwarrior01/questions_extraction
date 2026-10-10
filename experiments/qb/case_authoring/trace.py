@@ -31,7 +31,7 @@ def tex_expression(tex,values,quantities=(),degrees=False):
     a,i=group(t,i+5);out+='sqrt('+convert(a)+')'
    else:out+=t[i];i+=1
   return out
- s=convert(s)
+ s=convert(s).replace('\\arccos','acosd')
  for name in ['sin','cos','tan']:
   s=s.replace('\\'+name,name)
  # Degree markers are handled by converting trig argument calls to degree functions.
@@ -47,7 +47,7 @@ def tex_expression(tex,values,quantities=(),degrees=False):
  return s
 
 def evaluate(expr):
- funcs={'sqrt':math.sqrt,'sin':math.sin,'cos':math.cos,'tan':math.tan,'sind':lambda x:math.sin(math.radians(x)),'cosd':lambda x:math.cos(math.radians(x)),'tand':lambda x:math.tan(math.radians(x))}
+ funcs={'acosd':lambda x:math.degrees(math.acos(x)),'sqrt':math.sqrt,'sin':math.sin,'cos':math.cos,'tan':math.tan,'sind':lambda x:math.sin(math.radians(x)),'cosd':lambda x:math.cos(math.radians(x)),'tand':lambda x:math.tan(math.radians(x))}
  def run(n):
   if isinstance(n,ast.Constant) and type(n.value) in [int,float]:return n.value
   if isinstance(n,ast.UnaryOp) and isinstance(n.op,(ast.UAdd,ast.USub)):return run(n.operand)*(1 if isinstance(n.op,ast.UAdd) else -1)
@@ -65,14 +65,14 @@ def evaluate(expr):
 def trace_value(tex,values,quantities=(),degrees=False):
  pieces=tex.split('=')
  lhs=pieces[0].strip()
- assignment=bool(re.fullmatch(r'(?:[A-Za-z]\w*(?:_\{[^}]+\})?|\{\{\w+\}\})',lhs))
+ assignment=bool(re.fullmatch(r'(?:[A-Za-z]\w*(?:_\{[^}]+\})?|\{\{\w+\}\})',lhs)) or lhs in {q['label'] for q in quantities}
  expression=pieces[1] if len(pieces)>1 and assignment else pieces[0]
  return evaluate(tex_expression(expression,values,quantities,degrees))
 
 def validate_trace(tex,values,quantities=(),degrees=False,target=None):
  """Check the calculation AND every displayed equality, rejecting self references."""
  pieces=[s.strip() for s in tex.split('=')]
- assignment=bool(re.fullmatch(r'(?:[A-Za-z]\w*(?:_\{[^}]+\})?|\{\{\w+\}\})',pieces[0]))
+ assignment=bool(re.fullmatch(r'(?:[A-Za-z]\w*(?:_\{[^}]+\})?|\{\{\w+\}\})',pieces[0])) or pieces[0] in {q['label'] for q in quantities}
  expression=pieces[1] if len(pieces)>1 and assignment else pieces[0]
  if target:
   if '{{'+target+'}}' in expression:raise ValueError('Target used to compute itself')
@@ -90,7 +90,7 @@ def validate_trace(tex,values,quantities=(),degrees=False,target=None):
 
 def trace_dimensions(tex,quantities):
  """Authoring check: numeric option workings must have the requested dimensions."""
- units={'1':(0,0,0),'deg':(0,0,0),'m':(0,1,0),'s':(0,0,1),'m/s':(0,1,-1),'m/s^2':(0,1,-2),'N':(1,1,-2)}
+ units={'1':(0,0,0),'deg':(0,0,0),'m':(0,1,0),'m^-1':(0,-1,0),'s':(0,0,1),'rad/s':(0,0,-1),'m/s':(0,1,-1),'m/s^2':(0,1,-2),'N':(1,1,-2)}
  dimensions={q['id']:units[q['unit']] for q in quantities}
  class Symbol:
   def __init__(self,name):self.name=name
@@ -112,6 +112,6 @@ def trace_dimensions(tex,quantities):
   if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and len(n.args)==1:
    a=run(n.args[0])
    if n.func.id=='sqrt':return tuple(x/2 for x in a)
-   if n.func.id in ['sin','cos','tan','sind','cosd','tand'] and a==(0,0,0):return a
+   if n.func.id in ['sin','cos','tan','sind','cosd','tand','acosd'] and a==(0,0,0):return a
   raise ValueError('Unsupported dimensional expression')
  return run(ast.parse(code,mode='eval').body)

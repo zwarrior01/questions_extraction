@@ -1,3 +1,15 @@
+## New review target — Chapter 3 stored-case core
+
+Review the new commit after `705fcfa5a08ba5d92bcddebe77035148e9154ca5`. Read [case_authoring/core/README.md](case_authoring/core/README.md) first. It supplies 97 additional questions (72 numerical, 25 decision) alongside the unchanged 27 original questions. The private uploaded PDF is not in Git; `reference-study.json` contains only metadata, item IDs and abstract patterns.
+
+Check the new independent references, displayed-value rounding, wrong-method distinctions and dimensions; test decision retries, select-all exact grading, hints/Show me, neutral independent feedback, per-part records and saved snapshots. Confirm original grouped given-matching still works after additive multi-selection support. Inspect diagrams and graphs using only explicit stored geometry. Review `coverage.json` and concise distractor workings: scaling-derived fallback options can be weak. Mathematical checks do not establish good teaching, completeness of institute coverage or exam difficulty.
+
+Preview `/notes/llm-case-pilot.html`; owner decisions export from `/notes/llm-case-core-review.html` and do not approve content automatically. Old chapter pools and production notes are protected by `compatibility.json`. All content stays `in_review`. No paid model calls in this batch; no database/migration/deploy/main change. Both classification definitions and the textual explanatory link in assertion/reason still need subject judgement despite independent arithmetic/geometry checks.
+
+The agreed next step is review and a small student trial, not further chapter expansion.
+
+---
+
 > Review order for this batch: [CORE_GAPS_2026-10-10.md](CORE_GAPS_2026-10-10.md), then [authoring/README.md](authoring/README.md). Three identified gaps are implemented; chapter expansion is frozen. The separate 12-question draft uses no source text in its model request. Review logs include units/hint corrections and a failed Muse call.
 
 > Current checkpoint: the three identified core assessment gaps are implemented. Chapter expansion frozen: 22 families / 65 variants / 380 served instances. See [CORE_GAPS_2026-10-10.md](CORE_GAPS_2026-10-10.md). Earlier counts below are historical; no complete exam-level or human-approval claim.

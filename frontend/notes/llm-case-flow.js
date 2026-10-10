@@ -17,6 +17,23 @@
   const ids=new Set();
   for(const f of bank.families){
    if(ids.has(f.id))errors.push('Duplicate family '+f.id);ids.add(f.id);
+   if(f.kind==='decision'){
+    const itemIds=new Set();
+    if(!Array.isArray(f.items)||!f.items.length){errors.push(f.id+': missing decision items');continue;}
+    for(const item of f.items){
+     if(itemIds.has(item.id))errors.push(f.id+': duplicate decision item');itemIds.add(item.id);
+     if(!Array.isArray(item.steps)||!item.steps.length){errors.push(f.id+': missing decision steps');continue;}
+     const stepIds=new Set();
+     for(const s of item.steps){
+      if(stepIds.has(s.id))errors.push(f.id+': duplicate decision target');stepIds.add(s.id);
+      if(!Array.isArray(s.choices)||s.choices.length<2||new Set(s.choices).size!==s.choices.length||!Array.isArray(s.answer)||!s.answer.length||new Set(s.answer).size!==s.answer.length||s.answer.some(k=>!Number.isInteger(k)||k<0||k>=s.choices.length)||(!s.multi&&s.answer.length!==1))errors.push(f.id+': invalid decision choices/key');
+     }
+     for(const fig of item.figures||[])errors.push(...(root.QXFigures?root.QXFigures.validate(fig.tool,fig.params):['Figure renderer missing']));
+     const strings=[];function collect(x){if(typeof x==='string')strings.push(x);else if(Array.isArray(x))x.forEach(collect);else if(x&&typeof x==='object')Object.values(x).forEach(collect);}collect(item);
+     for(const s of strings){if(!noMarkup(s))errors.push(f.id+': untrusted markup');try{fill(s,item.values||{});}catch(e){errors.push(e.message);}}
+    }
+    continue;
+   }
    const quantities=new Map(f.quantities.map(q=>[q.id,q]));
    if(quantities.size!==f.quantities.length)errors.push(f.id+': duplicate quantity');
    for(const c of f.cases){
@@ -25,8 +42,9 @@
      const options=c.options[variant.id],key=c.correct_option_index[variant.id];
      if(!Array.isArray(options)||options.length!==4||!Number.isInteger(key)||key<0||key>=options.length){errors.push(f.id+': invalid option key');continue;}
      const target=variant.targets.at(-1);
-     if(Math.abs(options[key].value-c.values[target])>.0051)errors.push(f.id+': option key disagrees with supplied answer');
-     if(new Set(options.map(o=>o.value.toFixed(2))).size!==4)errors.push(f.id+': duplicate rounded options');
+     const dp=variant.steps.find(s=>s.target===target)?.grading?.dp??2;
+     if(Math.abs(options[key].value-c.values[target])>.5*10**-dp+1e-9)errors.push(f.id+': option key disagrees with supplied answer');
+     if(new Set(options.map(o=>o.value.toFixed(dp))).size!==4)errors.push(f.id+': duplicate rounded options');
      if([...variant.givens,...variant.targets,...variant.steps.map(s=>s.target)].some(k=>!quantities.has(k)))errors.push(f.id+': unknown quantity reference');
      for(const s of variant.steps){
       if(f.version>=2 && (!s.grading || !Number.isInteger(s.grading.dp) || s.grading.dp<0 || s.grading.dp>8 || !Number.isFinite(s.grading.practice_percent) || s.grading.practice_percent<0 || s.grading.practice_percent>10))errors.push(f.id+': invalid step grading');
@@ -65,6 +83,7 @@
   return tex.replace(rx,label=>{const q=f.quantities.find(q=>q.label===label),cls=known.has(q.id)?'sv-bk':targets.has(q.id)?'sv-bt':'sv-bu';return '\\htmlClass{'+cls+'}{'+label+'}';});
  }
  function compile(f,c,variantId,seed=1){
+  if(f.kind==='decision')return compileDecision(f,c,seed);
   const variant=f.variants.find(v=>v.id===variantId);if(!variant)throw Error('Unknown variant');
   const values=c.values,q=id=>f.quantities.find(q=>q.id===id),valueText=id=>format(values[id])+(q(id).unit==='1'?'':' '+q(id).unit);
   const targetSet=new Set(variant.targets),known=new Set(variant.givens),roles=id=>known.has(id)?'known':targetSet.has(id)?'target':'unknown';
@@ -88,7 +107,20 @@
   const numeric_settings=Object.fromEntries(moves.filter(m=>m.ask?.type==='numeric').map(m=>[m.ask.target,m.ask]));
   const answer=variant.targets.map(id=>'$'+q(id).label+' = '+values[id].toFixed(numeric_settings[id].dp)+'$ '+(q(id).unit==='1'?'':q(id).unit)).join(' · ');
   moves.push({kind:'answer',tag:'Answer',text:answer});
-  return {id:f.id+(f.version>1?'@'+f.version:'')+':'+c.id+':'+variant.id,template_version:f.version,kind:'numerical',problem:fill(variant.stem,values)+' '+fill(variant.ask,values),given:variant.givens.map(id=>({from:valueText(id)})),flow:{moves},answer,numeric_settings,roles:Object.fromEntries(f.quantities.map(q=>[q.id,roles(q.id)])),figures:c.figures||[],variant,values};
+  return {id:f.id+(f.version>1?'@'+f.version:'')+':'+c.id+':'+variant.id,template_version:f.version,kind:'numerical',problem:fill(variant.stem,values)+' '+fill(variant.ask,values),given:variant.givens.map(id=>({from:valueText(id)})),flow:{moves},answer,numeric_settings,roles:Object.fromEntries(f.quantities.map(q=>[q.id,roles(q.id)])),figures:c.variant_figures?.[variant.id]||c.figures||[],variant,values};
  }
- root.QXLLMCaseFlow={validate,compile,fill,shuffle,esc};
+ function gradeDecision(selected,ask){
+  return Array.isArray(selected)&&new Set(selected).size===selected.length&&selected.length===ask.correct_indices.length&&selected.every(k=>Number.isInteger(k)&&ask.correct_indices.includes(k))?'correct':'retry';
+ }
+ function compileDecision(f,item,seed=1){
+  const values=item.values||{},decisions=item.steps.map((s,k)=>{
+   const order=shuffle(s.choices,seed+71+k),correct_indices=order.flatMap((x,j)=>s.answer.includes(x.index)?[j]:[]);
+   return {type:'choice',target:s.id,prompt:fill(s.prompt,values),choices:order.map(x=>fill(x.value,values)),answer:s.multi?correct_indices:correct_indices[0],correct_indices,multi:!!s.multi,why:order.map(()=> 'Not yet. Check the statement or diagram.'),hints:[fill(s.hint,values)]};
+  });
+  const moves=decisions.map((ask,k)=>({kind:'combine',tag:item.steps[k].tag||'Interpret and decide',asked:true,ask,text:fill(item.steps[k].working,values)}));
+  const answer=decisions.map(s=>s.correct_indices.map(k=>s.choices[k]).join(' · ')).join(' / ');
+  moves.push({kind:'answer',tag:'Answer',text:answer});
+  return {id:f.id+'@'+f.version+':'+item.id+':decision',template_version:f.version,kind:'decision',problem:fill(item.problem,values),given:[],flow:{moves},answer,decisions,numeric_settings:{},roles:{},figures:item.figures||[],variant:{id:'decision',targets:item.steps.map(s=>s.id)},values};
+ }
+ root.QXLLMCaseFlow={validate,compile,compileDecision,gradeDecision,fill,shuffle,esc};
 })(typeof window!=='undefined'?window:globalThis);

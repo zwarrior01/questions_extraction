@@ -22,7 +22,14 @@
       "type": "array",
       "minItems": 1,
       "items": {
-        "$ref": "#/$defs/family"
+        "oneOf": [
+          {
+            "$ref": "#/$defs/family"
+          },
+          {
+            "$ref": "#/$defs/decision_family"
+          }
+        ]
       }
     }
   },
@@ -326,6 +333,152 @@
               },
               "params": {
                 "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision_family": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "version",
+        "stage",
+        "stage_reason",
+        "provenance",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "decision"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stage_reason": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/decision_item"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision_item": {
+      "type": "object",
+      "required": [
+        "id",
+        "problem",
+        "values",
+        "figures",
+        "steps",
+        "reference"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "problem": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tool",
+              "params"
+            ],
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "reference": {
+          "type": "object"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "prompt",
+              "choices",
+              "answer",
+              "multi",
+              "working",
+              "hint"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "choices": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "answer": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "multi": {
+                "type": "boolean"
+              },
+              "working": {
+                "type": "string"
+              },
+              "hint": {
+                "type": "string",
+                "maxLength": 220
               }
             },
             "additionalProperties": false

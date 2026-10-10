@@ -37,7 +37,7 @@ class LLMCaseBrowserChecks(unittest.TestCase):
     if p.is_relative_to(self.kd) and p.is_file():route.fulfill(path=str(p))
     else:route.abort()
    self.page.route('**/katex@*/dist/**',katex)
-  self.page.goto(self.base+'/notes/llm-case-pilot.html');self.page.wait_for_function('window.QXCasePilot && QXCasePilot.instances.length===27')
+  self.page.goto(self.base+'/notes/llm-case-pilot.html');self.page.wait_for_function('window.QXCasePilot && QXCasePilot.instances.length>=27')
  def tearDown(self):
   self.page.close();self.assertEqual(self.errors,[]);self.assertEqual(self.writes,[])
  def index(self,family,case=None,variant=None):
@@ -53,7 +53,7 @@ class LLMCaseBrowserChecks(unittest.TestCase):
     elif m['ask'].get('type')=='numeric':
      a=m['ask'];inp=section.locator('.sv-number');button=section.locator('[data-number-check]')
      if wrong and not used_wrong:
-      inp.fill('9999');button.click();self.assertFalse(inp.is_disabled());self.assertIn('Not yet',section.locator('.sv-fb').inner_text());used_wrong=True
+      inp.fill('9999');button.click();self.assertFalse(inp.is_disabled());self.assertTrue(section.locator('.sv-fb.bad').is_visible());self.assertTrue(section.locator('.sv-fb').inner_text());used_wrong=True
      if hint and not used_hint:section.locator('[data-ask-hint]').click();self.assertTrue(section.locator('.sv-ask-hints').inner_text());used_hint=True
      if probe and a['target']==probe[0]:
       inp.fill(probe[1]);button.click();self.assertFalse(inp.is_disabled());self.assertIn(probe[2],section.locator('.sv-fb').inner_text())

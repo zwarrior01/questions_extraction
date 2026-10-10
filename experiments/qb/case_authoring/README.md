@@ -57,3 +57,7 @@ The human/subject review remains pending. The one-off elapsed time includes rese
 Next: have the owner inspect the 27 questions and interaction. If accepted, measure additional case-only authoring on an already accepted family before extrapolating large-scale reuse savings. Add conceptual/multiple-correct/error-analysis types only when their reasoning and assessment structures are defined. Do not expand this numerical experiment into a second complete chapter engine.
 
 No source files uploaded to models, no production-note edits, database writes, migrations, deployment or main merge. Supplied answer keys are visible in this practice preview; it is not secure exam delivery.
+
+## Core expansion after the uploaded reference study
+
+The original 27-question trial and its measured Muse report are unchanged. The additive core bank supplies 97 more stored questions (72 numerical and 25 decision questions) across 16 families. Read [core/README.md](core/README.md) for scope, reproducible checks, source-study limits and separate cost figures. All 124 questions in this preview remain `in_review`. The new cases were authored by Codex with offline authoring arithmetic and independent checking, with no Muse calls. The browser still displays stored values only. Core steps add exact multiple-selection and conceptual/diagram decisions; formula selection is not forced onto qualitative tasks.

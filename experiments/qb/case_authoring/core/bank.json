@@ -1,0 +1,6171 @@
+{
+  "schema": "qx-llm-cases/v1",
+  "status": "in_review",
+  "chapter": "Class 11 Physics — Motion in a Plane (app chapter 3)",
+  "families": [
+    {
+      "id": "core_vector_operations",
+      "title": "Add, subtract and measure vectors",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "ax",
+          "label": "A_x",
+          "name": "first vector x component",
+          "unit": "m"
+        },
+        {
+          "id": "ay",
+          "label": "A_y",
+          "name": "first vector y component",
+          "unit": "m"
+        },
+        {
+          "id": "bx",
+          "label": "B_x",
+          "name": "second vector x component",
+          "unit": "m"
+        },
+        {
+          "id": "by",
+          "label": "B_y",
+          "name": "second vector y component",
+          "unit": "m"
+        },
+        {
+          "id": "sx",
+          "label": "S_x",
+          "name": "sum x component",
+          "unit": "m"
+        },
+        {
+          "id": "sy",
+          "label": "S_y",
+          "name": "sum y component",
+          "unit": "m"
+        },
+        {
+          "id": "dx",
+          "label": "D_x",
+          "name": "difference x component",
+          "unit": "m"
+        },
+        {
+          "id": "dy",
+          "label": "D_y",
+          "name": "difference y component",
+          "unit": "m"
+        },
+        {
+          "id": "mag",
+          "label": "S",
+          "name": "sum magnitude",
+          "unit": "m"
+        },
+        {
+          "id": "nx",
+          "label": "n_x",
+          "name": "unit vector x component",
+          "unit": "1"
+        },
+        {
+          "id": "ny",
+          "label": "n_y",
+          "name": "unit vector y component",
+          "unit": "1"
+        }
+      ],
+      "variants": [
+        {
+          "id": "sum",
+          "stem": "Two displacement vectors are $\\vec A=({{ax}})\\hat i+({{ay}})\\hat j$ m and $\\vec B=({{bx}})\\hat i+({{by}})\\hat j$ m. The same x and y axes apply to both.",
+          "ask": "Find sum x component (m), sum y component (m), sum magnitude (m), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "ax",
+            "ay",
+            "bx",
+            "by"
+          ],
+          "targets": [
+            "sx",
+            "sy",
+            "mag"
+          ],
+          "steps": [
+            {
+              "target": "sx",
+              "formula_choices": [
+                "S_x=A_x+B_x",
+                "S_x=A_x-B_x",
+                "S_x=2\\times A_x+B_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ax}}+{{bx}}",
+                "{{ax}}-{{bx}}",
+                "2\\times {{ax}}+{{bx}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "S_x={{ax}}+{{bx}}={{sx}}",
+              "hint": "Work with corresponding components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "sy",
+              "formula_choices": [
+                "S_y=A_y+B_y",
+                "S_y=A_y-B_y",
+                "S_y=A_y+2\\times B_y"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ay}}+{{by}}",
+                "{{ay}}-{{by}}",
+                "{{ay}}+2\\times {{by}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "S_y={{ay}}+{{by}}={{sy}}",
+              "hint": "Treat the y component independently.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "mag",
+              "formula_choices": [
+                "S=\\sqrt{S_x^2+S_y^2}",
+                "S=\\sqrt{S_x^2+4\\times S_y^2}",
+                "S=\\sqrt{4\\times S_x^2+S_y^2}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{sx}}^2+{{sy}}^2}",
+                "\\sqrt{{{sx}}^2+4\\times {{sy}}^2}",
+                "\\sqrt{4\\times {{sx}}^2+{{sy}}^2}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "S=\\sqrt{{{sx}}^2+{{sy}}^2}={{mag}}",
+              "hint": "Use the two perpendicular components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "unit",
+          "stem": "Two displacement vectors are $\\vec A=({{ax}})\\hat i+({{ay}})\\hat j$ m and $\\vec B=({{bx}})\\hat i+({{by}})\\hat j$ m. The same x and y axes apply to both.",
+          "ask": "Find unit vector x component (1), unit vector y component (1), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "ax",
+            "ay",
+            "bx",
+            "by"
+          ],
+          "targets": [
+            "nx",
+            "ny"
+          ],
+          "steps": [
+            {
+              "target": "sx",
+              "formula_choices": [
+                "S_x=A_x+B_x",
+                "S_x=A_x-B_x",
+                "S_x=2\\times A_x+B_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ax}}+{{bx}}",
+                "{{ax}}-{{bx}}",
+                "2\\times {{ax}}+{{bx}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "S_x={{ax}}+{{bx}}={{sx}}",
+              "hint": "Combine the x components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "sy",
+              "formula_choices": [
+                "S_y=A_y+B_y",
+                "S_y=A_y-B_y",
+                "S_y=A_y+2\\times B_y"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ay}}+{{by}}",
+                "{{ay}}-{{by}}",
+                "{{ay}}+2\\times {{by}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "S_y={{ay}}+{{by}}={{sy}}",
+              "hint": "Combine the y components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "mag",
+              "formula_choices": [
+                "S=\\sqrt{S_x^2+S_y^2}",
+                "S=\\sqrt{S_x^2+4\\times S_y^2}",
+                "S=\\sqrt{4\\times S_x^2+S_y^2}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{sx}}^2+{{sy}}^2}",
+                "\\sqrt{{{sx}}^2+4\\times {{sy}}^2}",
+                "\\sqrt{4\\times {{sx}}^2+{{sy}}^2}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "S=\\sqrt{{{sx}}^2+{{sy}}^2}={{mag}}",
+              "hint": "Find the magnitude before normalising.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "nx",
+              "formula_choices": [
+                "n_x=S_x/S",
+                "n_x=-S_x/S",
+                "n_x=S_x/(2\\times S)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{sx}}/{{mag}}",
+                "-{{sx}}/{{mag}}",
+                "{{sx}}/(2\\times {{mag}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "n_x={{sx}}/{{mag}}={{nx}}",
+              "hint": "A unit vector has magnitude one.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "ny",
+              "formula_choices": [
+                "n_y=S_y/S",
+                "n_y=-S_y/S",
+                "n_y=S_y/(2\\times S)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{sy}}/{{mag}}",
+                "-{{sy}}/{{mag}}",
+                "{{sy}}/(2\\times {{mag}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "n_y={{sy}}/{{mag}}={{ny}}",
+              "hint": "Divide both components by the same magnitude.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "difference",
+          "stem": "Two displacement vectors are $\\vec A=({{ax}})\\hat i+({{ay}})\\hat j$ m and $\\vec B=({{bx}})\\hat i+({{by}})\\hat j$ m. The same x and y axes apply to both.",
+          "ask": "Find difference x component (m), difference y component (m), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "ax",
+            "ay",
+            "bx",
+            "by"
+          ],
+          "targets": [
+            "dx",
+            "dy"
+          ],
+          "steps": [
+            {
+              "target": "dx",
+              "formula_choices": [
+                "D_x=A_x-B_x",
+                "D_x=A_x+B_x",
+                "D_x=B_x-A_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ax}}-{{bx}}",
+                "{{ax}}+{{bx}}",
+                "{{bx}}-{{ax}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "D_x={{ax}}-{{bx}}={{dx}}",
+              "hint": "The order in a difference matters.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "dy",
+              "formula_choices": [
+                "D_y=A_y-B_y",
+                "D_y=A_y+B_y",
+                "D_y=B_y-A_y"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ay}}-{{by}}",
+                "{{ay}}+{{by}}",
+                "{{by}}-{{ay}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "D_y={{ay}}-{{by}}={{dy}}",
+              "hint": "Keep the same order for both components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "ax": 4,
+            "ay": 3,
+            "bx": -1,
+            "by": 2,
+            "sx": 3,
+            "sy": 5,
+            "dx": 5,
+            "dy": 1,
+            "mag": 5.830951894845301,
+            "nx": 0.5144957554275265,
+            "ny": 0.8574929257125441
+          },
+          "options": {
+            "sum": [
+              {
+                "value": 1.46,
+                "working": "(\\sqrt{{{sx}}^2+{{sy}}^2})/4 = 1.46"
+              },
+              {
+                "value": -5.83,
+                "working": "-(\\sqrt{{{sx}}^2+{{sy}}^2}) = -5.83"
+              },
+              {
+                "value": 10.44,
+                "working": "\\sqrt{{{sx}}^2+4\\times {{sy}}^2} = 10.44"
+              },
+              {
+                "value": 5.83,
+                "working": "\\sqrt{{{sx}}^2+{{sy}}^2} = 5.83"
+              }
+            ],
+            "unit": [
+              {
+                "value": 0.21,
+                "working": "({{sy}}/{{mag}})/4 = 0.21"
+              },
+              {
+                "value": 0.43,
+                "working": "{{sy}}/(2\\times {{mag}}) = 0.43"
+              },
+              {
+                "value": 0.86,
+                "working": "{{sy}}/{{mag}} = 0.86"
+              },
+              {
+                "value": 3.43,
+                "working": "4\\times ({{sy}}/{{mag}}) = 3.43"
+              }
+            ],
+            "difference": [
+              {
+                "value": 1,
+                "working": "{{ay}}-{{by}} = 1.00"
+              },
+              {
+                "value": 0.25,
+                "working": "({{ay}}-{{by}})/4 = 0.25"
+              },
+              {
+                "value": 4,
+                "working": "4\\times ({{ay}}-{{by}}) = 4.00"
+              },
+              {
+                "value": -1,
+                "working": "{{by}}-{{ay}} = -1.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "sum": 3,
+            "unit": 2,
+            "difference": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "ax": -3,
+            "ay": 5,
+            "bx": 2,
+            "by": -1,
+            "sx": -1,
+            "sy": 4,
+            "dx": -5,
+            "dy": 6,
+            "mag": 4.123105625617661,
+            "nx": -0.24253562503633297,
+            "ny": 0.9701425001453319
+          },
+          "options": {
+            "sum": [
+              {
+                "value": -4.12,
+                "working": "-(\\sqrt{{{sx}}^2+{{sy}}^2}) = -4.12"
+              },
+              {
+                "value": 2.06,
+                "working": "(\\sqrt{{{sx}}^2+{{sy}}^2})/2 = 2.06"
+              },
+              {
+                "value": 1.03,
+                "working": "(\\sqrt{{{sx}}^2+{{sy}}^2})/4 = 1.03"
+              },
+              {
+                "value": 4.12,
+                "working": "\\sqrt{{{sx}}^2+{{sy}}^2} = 4.12"
+              }
+            ],
+            "unit": [
+              {
+                "value": 0.49,
+                "working": "{{sy}}/(2\\times {{mag}}) = 0.49"
+              },
+              {
+                "value": 0.24,
+                "working": "({{sy}}/{{mag}})/4 = 0.24"
+              },
+              {
+                "value": 0.97,
+                "working": "{{sy}}/{{mag}} = 0.97"
+              },
+              {
+                "value": -0.97,
+                "working": "-{{sy}}/{{mag}} = -0.97"
+              }
+            ],
+            "difference": [
+              {
+                "value": 6,
+                "working": "{{ay}}-{{by}} = 6.00"
+              },
+              {
+                "value": 12,
+                "working": "2\\times ({{ay}}-{{by}}) = 12.00"
+              },
+              {
+                "value": 48,
+                "working": "8\\times ({{ay}}-{{by}}) = 48.00"
+              },
+              {
+                "value": 24,
+                "working": "4\\times ({{ay}}-{{by}}) = 24.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "sum": 3,
+            "unit": 2,
+            "difference": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "ax": 6,
+            "ay": -2,
+            "bx": -2,
+            "by": -3,
+            "sx": 4,
+            "sy": -5,
+            "dx": 8,
+            "dy": 1,
+            "mag": 6.4031242374328485,
+            "nx": 0.6246950475544243,
+            "ny": -0.7808688094430304
+          },
+          "options": {
+            "sum": [
+              {
+                "value": 10.77,
+                "working": "\\sqrt{{{sx}}^2+4\\times {{sy}}^2} = 10.77"
+              },
+              {
+                "value": 6.4,
+                "working": "\\sqrt{{{sx}}^2+{{sy}}^2} = 6.40"
+              },
+              {
+                "value": 25.61,
+                "working": "4\\times (\\sqrt{{{sx}}^2+{{sy}}^2}) = 25.61"
+              },
+              {
+                "value": 51.22,
+                "working": "8\\times (\\sqrt{{{sx}}^2+{{sy}}^2}) = 51.22"
+              }
+            ],
+            "unit": [
+              {
+                "value": -0.78,
+                "working": "{{sy}}/{{mag}} = -0.78"
+              },
+              {
+                "value": -0.1,
+                "working": "({{sy}}/{{mag}})/8 = -0.10"
+              },
+              {
+                "value": 0.78,
+                "working": "-{{sy}}/{{mag}} = 0.78"
+              },
+              {
+                "value": -0.39,
+                "working": "{{sy}}/(2\\times {{mag}}) = -0.39"
+              }
+            ],
+            "difference": [
+              {
+                "value": 1,
+                "working": "{{ay}}-{{by}} = 1.00"
+              },
+              {
+                "value": -5,
+                "working": "{{ay}}+{{by}} = -5.00"
+              },
+              {
+                "value": 0.25,
+                "working": "({{ay}}-{{by}})/4 = 0.25"
+              },
+              {
+                "value": -1,
+                "working": "{{by}}-{{ay}} = -1.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "sum": 1,
+            "unit": 0,
+            "difference": 0
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_resultant",
+      "title": "Resultant from an included angle",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "a",
+          "label": "A",
+          "name": "first force magnitude",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "name": "second force magnitude",
+          "unit": "N"
+        },
+        {
+          "id": "cosine",
+          "label": "c",
+          "name": "cosine of included angle",
+          "unit": "1"
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "name": "resultant magnitude",
+          "unit": "N"
+        }
+      ],
+      "variants": [
+        {
+          "id": "magnitude",
+          "stem": "Two forces of {{a}} N and {{b}} N act at one point. Their common-tail angle has $\\cos\\theta={{cosine}}$.",
+          "ask": "Find resultant magnitude (N), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "a",
+            "b",
+            "cosine"
+          ],
+          "targets": [
+            "R"
+          ],
+          "steps": [
+            {
+              "target": "R",
+              "formula_choices": [
+                "R=\\sqrt{A^2+B^2+2\\times A\\times B\\times c}",
+                "R=\\sqrt{A^2+B^2-2\\times A\\times B\\times c}",
+                "R=A+B"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}}",
+                "\\sqrt{{{a}}^2+{{b}}^2-2\\times {{a}}\\times {{b}}\\times {{cosine}}}",
+                "{{a}}+{{b}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "R=\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}}={{R}}",
+              "hint": "Identify the angle between common-tail vectors.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "a": 8,
+            "b": 5,
+            "cosine": 0.5,
+            "R": 11.357816691600547
+          },
+          "options": {
+            "magnitude": [
+              {
+                "value": 22.72,
+                "working": "2\\times (\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}}) = 22.72"
+              },
+              {
+                "value": 45.43,
+                "working": "4\\times (\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}}) = 45.43"
+              },
+              {
+                "value": 90.86,
+                "working": "8\\times (\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}}) = 90.86"
+              },
+              {
+                "value": 11.36,
+                "working": "\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}} = 11.36"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "magnitude": 3
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "a": 9,
+            "b": 4,
+            "cosine": -0.5,
+            "R": 7.810249675906654
+          },
+          "options": {
+            "magnitude": [
+              {
+                "value": 13,
+                "working": "{{a}}+{{b}} = 13.00"
+              },
+              {
+                "value": 15.62,
+                "working": "2\\times (\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}}) = 15.62"
+              },
+              {
+                "value": 7.81,
+                "working": "\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}} = 7.81"
+              },
+              {
+                "value": 3.91,
+                "working": "(\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}})/2 = 3.91"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "magnitude": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "a": 12,
+            "b": 7,
+            "cosine": 0.6,
+            "R": 17.140595088852663
+          },
+          "options": {
+            "magnitude": [
+              {
+                "value": -17.14,
+                "working": "-(\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}}) = -17.14"
+              },
+              {
+                "value": 2.14,
+                "working": "(\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}})/8 = 2.14"
+              },
+              {
+                "value": 17.14,
+                "working": "\\sqrt{{{a}}^2+{{b}}^2+2\\times {{a}}\\times {{b}}\\times {{cosine}}} = 17.14"
+              },
+              {
+                "value": 19,
+                "working": "{{a}}+{{b}} = 19.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "magnitude": 2
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_vector_products",
+      "title": "Scalar and vector products",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "ax",
+          "label": "A_x",
+          "name": "A x component",
+          "unit": "1"
+        },
+        {
+          "id": "ay",
+          "label": "A_y",
+          "name": "A y component",
+          "unit": "1"
+        },
+        {
+          "id": "bx",
+          "label": "B_x",
+          "name": "B x component",
+          "unit": "1"
+        },
+        {
+          "id": "by",
+          "label": "B_y",
+          "name": "B y component",
+          "unit": "1"
+        },
+        {
+          "id": "dot",
+          "label": "P",
+          "name": "scalar product",
+          "unit": "1"
+        },
+        {
+          "id": "cross",
+          "label": "C",
+          "name": "signed k component of cross product",
+          "unit": "1"
+        },
+        {
+          "id": "na",
+          "label": "A",
+          "name": "first vector magnitude",
+          "unit": "1"
+        },
+        {
+          "id": "nb",
+          "label": "B",
+          "name": "second vector magnitude",
+          "unit": "1"
+        },
+        {
+          "id": "cosine",
+          "label": "c",
+          "name": "cosine of angle",
+          "unit": "1"
+        },
+        {
+          "id": "theta",
+          "label": "\\theta",
+          "name": "angle between vectors",
+          "unit": "deg"
+        }
+      ],
+      "variants": [
+        {
+          "id": "angle",
+          "stem": "Two dimensionless vectors are $\\vec A=({{ax}})\\hat i+({{ay}})\\hat j$ and $\\vec B=({{bx}})\\hat i+({{by}})\\hat j$. Find their common-tail angle between 0° and 180°.",
+          "ask": "Find angle between vectors (deg), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "ax",
+            "ay",
+            "bx",
+            "by"
+          ],
+          "targets": [
+            "theta"
+          ],
+          "steps": [
+            {
+              "target": "dot",
+              "formula_choices": [
+                "P=A_x\\times B_x+A_y\\times B_y",
+                "P=A_x\\times B_y+A_y\\times B_x",
+                "P=A_x\\times B_x-A_y\\times B_y"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ax}}\\times {{bx}}+{{ay}}\\times {{by}}",
+                "{{ax}}\\times {{by}}+{{ay}}\\times {{bx}}",
+                "{{ax}}\\times {{bx}}-{{ay}}\\times {{by}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "P={{ax}}\\times {{bx}}+{{ay}}\\times {{by}}={{dot}}",
+              "hint": "Use the scalar product of corresponding components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "na",
+              "formula_choices": [
+                "A=\\sqrt{A_x^2+A_y^2}",
+                "A=\\sqrt{A_x^2+4\\times A_y^2}",
+                "A=\\sqrt{4\\times A_x^2+A_y^2}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{ax}}^2+{{ay}}^2}",
+                "\\sqrt{{{ax}}^2+4\\times {{ay}}^2}",
+                "\\sqrt{4\\times {{ax}}^2+{{ay}}^2}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "A=\\sqrt{{{ax}}^2+{{ay}}^2}={{na}}",
+              "hint": "Find the first magnitude.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "nb",
+              "formula_choices": [
+                "B=\\sqrt{B_x^2+B_y^2}",
+                "B=\\sqrt{B_x^2+4\\times B_y^2}",
+                "B=\\sqrt{4\\times B_x^2+B_y^2}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{bx}}^2+{{by}}^2}",
+                "\\sqrt{{{bx}}^2+4\\times {{by}}^2}",
+                "\\sqrt{4\\times {{bx}}^2+{{by}}^2}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "B=\\sqrt{{{bx}}^2+{{by}}^2}={{nb}}",
+              "hint": "Find the second magnitude.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "cosine",
+              "formula_choices": [
+                "c=P/(A\\times B)",
+                "c=P/(2\\times A\\times B)",
+                "c=-P/(A\\times B)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{dot}}/({{na}}\\times {{nb}})",
+                "{{dot}}/(2\\times {{na}}\\times {{nb}})",
+                "-{{dot}}/({{na}}\\times {{nb}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "c={{dot}}/({{na}}\\times {{nb}})={{cosine}}",
+              "hint": "Rearrange the scalar-product relation.",
+              "grading": {
+                "dp": 4,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "theta",
+              "formula_choices": [
+                "\\theta=\\arccos(c)",
+                "\\theta=180-\\arccos(c)",
+                "\\theta=\\arccos(c/2)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\arccos({{cosine}})",
+                "180-\\arccos({{cosine}})",
+                "\\arccos({{cosine}}/2)"
+              ],
+              "correct_substitution_index": 0,
+              "working": "\\theta=\\arccos({{cosine}})={{theta}}",
+              "hint": "Use the inverse cosine, in degrees.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "stem": "Two dimensionless vectors have components $\\vec A=({{ax}})\\hat i+({{ay}})\\hat j$ and $\\vec B=({{bx}})\\hat i+({{by}})\\hat j$.",
+          "ask": "Find scalar product (1), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "ax",
+            "ay",
+            "bx",
+            "by"
+          ],
+          "targets": [
+            "dot"
+          ],
+          "steps": [
+            {
+              "target": "dot",
+              "formula_choices": [
+                "P=A_x\\times B_x+A_y\\times B_y",
+                "P=A_x\\times B_y+A_y\\times B_x",
+                "P=A_x\\times B_x-A_y\\times B_y"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ax}}\\times {{bx}}+{{ay}}\\times {{by}}",
+                "{{ax}}\\times {{by}}+{{ay}}\\times {{bx}}",
+                "{{ax}}\\times {{bx}}-{{ay}}\\times {{by}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "P={{ax}}\\times {{bx}}+{{ay}}\\times {{by}}={{dot}}",
+              "hint": "Use corresponding components for the scalar product.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "cross",
+          "stem": "Use right-handed x, y and z axes. Two dimensionless vectors are $\\vec A=({{ax}})\\hat i+({{ay}})\\hat j$ and $\\vec B=({{bx}})\\hat i+({{by}})\\hat j$. Find the signed k component of $\\vec A\\times\\vec B$.",
+          "ask": "Find signed k component of cross product (1), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "ax",
+            "ay",
+            "bx",
+            "by"
+          ],
+          "targets": [
+            "cross"
+          ],
+          "steps": [
+            {
+              "target": "cross",
+              "formula_choices": [
+                "C=A_x\\times B_y-A_y\\times B_x",
+                "C=A_y\\times B_x-A_x\\times B_y",
+                "C=A_x\\times B_y+A_y\\times B_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{ax}}\\times {{by}}-{{ay}}\\times {{bx}}",
+                "{{ay}}\\times {{bx}}-{{ax}}\\times {{by}}",
+                "{{ax}}\\times {{by}}+{{ay}}\\times {{bx}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "C={{ax}}\\times {{by}}-{{ay}}\\times {{bx}}={{cross}}",
+              "hint": "Respect the stated order and right-handed axes.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "ax": 3,
+            "ay": 4,
+            "bx": 3,
+            "by": -4,
+            "dot": -7,
+            "cross": -24,
+            "na": 5.0,
+            "nb": 5.0,
+            "cosine": -0.28,
+            "theta": 106.26020470831197
+          },
+          "options": {
+            "angle": [
+              {
+                "value": 53.13,
+                "working": "(\\arccos({{cosine}}))/2 = 53.13"
+              },
+              {
+                "value": 13.28,
+                "working": "(\\arccos({{cosine}}))/8 = 13.28"
+              },
+              {
+                "value": 106.26,
+                "working": "\\arccos({{cosine}}) = 106.26"
+              },
+              {
+                "value": 98.05,
+                "working": "\\arccos({{cosine}}/2) = 98.05"
+              }
+            ],
+            "dot": [
+              {
+                "value": -7,
+                "working": "{{ax}}\\times {{bx}}+{{ay}}\\times {{by}} = -7.00"
+              },
+              {
+                "value": -28,
+                "working": "4\\times ({{ax}}\\times {{bx}}+{{ay}}\\times {{by}}) = -28.00"
+              },
+              {
+                "value": -14,
+                "working": "2\\times ({{ax}}\\times {{bx}}+{{ay}}\\times {{by}}) = -14.00"
+              },
+              {
+                "value": -56,
+                "working": "8\\times ({{ax}}\\times {{bx}}+{{ay}}\\times {{by}}) = -56.00"
+              }
+            ],
+            "cross": [
+              {
+                "value": -12.0,
+                "working": "({{ax}}\\times {{by}}-{{ay}}\\times {{bx}})/2 = -12.00"
+              },
+              {
+                "value": -3.0,
+                "working": "({{ax}}\\times {{by}}-{{ay}}\\times {{bx}})/8 = -3.00"
+              },
+              {
+                "value": -24,
+                "working": "{{ax}}\\times {{by}}-{{ay}}\\times {{bx}} = -24.00"
+              },
+              {
+                "value": 24,
+                "working": "{{ay}}\\times {{bx}}-{{ax}}\\times {{by}} = 24.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "angle": 2,
+            "dot": 0,
+            "cross": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "ax": 3,
+            "ay": 4,
+            "bx": 4,
+            "by": 3,
+            "dot": 24,
+            "cross": -7,
+            "na": 5.0,
+            "nb": 5.0,
+            "cosine": 0.96,
+            "theta": 16.260204708311967
+          },
+          "options": {
+            "angle": [
+              {
+                "value": 32.52,
+                "working": "2\\times (\\arccos({{cosine}})) = 32.52"
+              },
+              {
+                "value": 130.08,
+                "working": "8\\times (\\arccos({{cosine}})) = 130.08"
+              },
+              {
+                "value": 65.04,
+                "working": "4\\times (\\arccos({{cosine}})) = 65.04"
+              },
+              {
+                "value": 16.26,
+                "working": "\\arccos({{cosine}}) = 16.26"
+              }
+            ],
+            "dot": [
+              {
+                "value": 3.0,
+                "working": "({{ax}}\\times {{bx}}+{{ay}}\\times {{by}})/8 = 3.00"
+              },
+              {
+                "value": 48,
+                "working": "2\\times ({{ax}}\\times {{bx}}+{{ay}}\\times {{by}}) = 48.00"
+              },
+              {
+                "value": 24,
+                "working": "{{ax}}\\times {{bx}}+{{ay}}\\times {{by}} = 24.00"
+              },
+              {
+                "value": 6.0,
+                "working": "({{ax}}\\times {{bx}}+{{ay}}\\times {{by}})/4 = 6.00"
+              }
+            ],
+            "cross": [
+              {
+                "value": -28,
+                "working": "4\\times ({{ax}}\\times {{by}}-{{ay}}\\times {{bx}}) = -28.00"
+              },
+              {
+                "value": -14,
+                "working": "2\\times ({{ax}}\\times {{by}}-{{ay}}\\times {{bx}}) = -14.00"
+              },
+              {
+                "value": -56,
+                "working": "8\\times ({{ax}}\\times {{by}}-{{ay}}\\times {{bx}}) = -56.00"
+              },
+              {
+                "value": -7,
+                "working": "{{ax}}\\times {{by}}-{{ay}}\\times {{bx}} = -7.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "angle": 3,
+            "dot": 2,
+            "cross": 3
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "ax": 3,
+            "ay": 4,
+            "bx": -3,
+            "by": 4,
+            "dot": 7,
+            "cross": 24,
+            "na": 5.0,
+            "nb": 5.0,
+            "cosine": 0.28,
+            "theta": 73.73979529168804
+          },
+          "options": {
+            "angle": [
+              {
+                "value": 73.74,
+                "working": "\\arccos({{cosine}}) = 73.74"
+              },
+              {
+                "value": 81.95,
+                "working": "\\arccos({{cosine}}/2) = 81.95"
+              },
+              {
+                "value": 106.26,
+                "working": "180-\\arccos({{cosine}}) = 106.26"
+              },
+              {
+                "value": 147.48,
+                "working": "2\\times (\\arccos({{cosine}})) = 147.48"
+              }
+            ],
+            "dot": [
+              {
+                "value": 7,
+                "working": "{{ax}}\\times {{bx}}+{{ay}}\\times {{by}} = 7.00"
+              },
+              {
+                "value": 28,
+                "working": "4\\times ({{ax}}\\times {{bx}}+{{ay}}\\times {{by}}) = 28.00"
+              },
+              {
+                "value": 1.75,
+                "working": "({{ax}}\\times {{bx}}+{{ay}}\\times {{by}})/4 = 1.75"
+              },
+              {
+                "value": -25,
+                "working": "{{ax}}\\times {{bx}}-{{ay}}\\times {{by}} = -25.00"
+              }
+            ],
+            "cross": [
+              {
+                "value": 6.0,
+                "working": "({{ax}}\\times {{by}}-{{ay}}\\times {{bx}})/4 = 6.00"
+              },
+              {
+                "value": 192,
+                "working": "8\\times ({{ax}}\\times {{by}}-{{ay}}\\times {{bx}}) = 192.00"
+              },
+              {
+                "value": 96,
+                "working": "4\\times ({{ax}}\\times {{by}}-{{ay}}\\times {{bx}}) = 96.00"
+              },
+              {
+                "value": 24,
+                "working": "{{ax}}\\times {{by}}-{{ay}}\\times {{bx}} = 24.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "angle": 0,
+            "dot": 0,
+            "cross": 3
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_planar_motion",
+      "title": "Constant acceleration in two dimensions",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "x0",
+          "label": "x_0",
+          "name": "initial x position",
+          "unit": "m"
+        },
+        {
+          "id": "y0",
+          "label": "y_0",
+          "name": "initial y position",
+          "unit": "m"
+        },
+        {
+          "id": "vx0",
+          "label": "u_x",
+          "name": "initial x velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "vy0",
+          "label": "u_y",
+          "name": "initial y velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "ax",
+          "label": "a_x",
+          "name": "constant x acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "ay",
+          "label": "a_y",
+          "name": "constant y acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "t",
+          "label": "t",
+          "name": "elapsed time",
+          "unit": "s"
+        },
+        {
+          "id": "vx",
+          "label": "v_x",
+          "name": "final x velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "vy",
+          "label": "v_y",
+          "name": "final y velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "speed",
+          "label": "v",
+          "name": "final speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "dx",
+          "label": "d_x",
+          "name": "x displacement",
+          "unit": "m"
+        },
+        {
+          "id": "dy",
+          "label": "d_y",
+          "name": "y displacement",
+          "unit": "m"
+        },
+        {
+          "id": "x",
+          "label": "x",
+          "name": "final x position",
+          "unit": "m"
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "name": "final y position",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "velocity",
+          "stem": "At $t=0$, a point is at ({{x0}}, {{y0}}) m with velocity $({{vx0}})\\hat i+({{vy0}})\\hat j$ m/s. Its constant acceleration is $({{ax}})\\hat i+({{ay}})\\hat j$ m/s². Consider {{t}} s later; positive axes are right and up.",
+          "ask": "Find final x velocity (m/s), final y velocity (m/s), final speed (m/s), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "x0",
+            "y0",
+            "vx0",
+            "vy0",
+            "ax",
+            "ay",
+            "t"
+          ],
+          "targets": [
+            "vx",
+            "vy",
+            "speed"
+          ],
+          "steps": [
+            {
+              "target": "vx",
+              "formula_choices": [
+                "v_x=u_x+a_x\\times t",
+                "v_x=u_x-a_x\\times t",
+                "v_x=u_x+2\\times a_x\\times t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{vx0}}+{{ax}}\\times {{t}}",
+                "{{vx0}}-{{ax}}\\times {{t}}",
+                "{{vx0}}+2\\times {{ax}}\\times {{t}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "v_x={{vx0}}+{{ax}}\\times {{t}}={{vx}}",
+              "hint": "Keep the x motion on the x axis.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "vy",
+              "formula_choices": [
+                "v_y=u_y+a_y\\times t",
+                "v_y=u_y-a_y\\times t",
+                "v_y=u_y+2\\times a_y\\times t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{vy0}}+{{ay}}\\times {{t}}",
+                "{{vy0}}-{{ay}}\\times {{t}}",
+                "{{vy0}}+2\\times {{ay}}\\times {{t}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "v_y={{vy0}}+{{ay}}\\times {{t}}={{vy}}",
+              "hint": "Keep the y motion on the y axis.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "speed",
+              "formula_choices": [
+                "v=\\sqrt{v_x^2+v_y^2}",
+                "v=\\sqrt{4\\times v_x^2+v_y^2}",
+                "v=\\sqrt{v_x^2+4\\times v_y^2}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{vx}}^2+{{vy}}^2}",
+                "\\sqrt{4\\times {{vx}}^2+{{vy}}^2}",
+                "\\sqrt{{{vx}}^2+4\\times {{vy}}^2}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "v=\\sqrt{{{vx}}^2+{{vy}}^2}={{speed}}",
+              "hint": "Combine perpendicular velocity components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "displacement",
+          "stem": "At $t=0$, a point is at ({{x0}}, {{y0}}) m with velocity $({{vx0}})\\hat i+({{vy0}})\\hat j$ m/s. Its constant acceleration is $({{ax}})\\hat i+({{ay}})\\hat j$ m/s². Consider {{t}} s later; positive axes are right and up.",
+          "ask": "Find x displacement (m), y displacement (m), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "x0",
+            "y0",
+            "vx0",
+            "vy0",
+            "ax",
+            "ay",
+            "t"
+          ],
+          "targets": [
+            "dx",
+            "dy"
+          ],
+          "steps": [
+            {
+              "target": "dx",
+              "formula_choices": [
+                "d_x=u_x\\times t+a_x\\times t^2/2",
+                "d_x=u_x\\times t+a_x\\times t^2",
+                "d_x=u_x\\times t-a_x\\times t^2/2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{vx0}}\\times {{t}}+{{ax}}\\times {{t}}^2/2",
+                "{{vx0}}\\times {{t}}+{{ax}}\\times {{t}}^2",
+                "{{vx0}}\\times {{t}}-{{ax}}\\times {{t}}^2/2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "d_x={{vx0}}\\times {{t}}+{{ax}}\\times {{t}}^2/2={{dx}}",
+              "hint": "Displacement is measured from the starting point.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "dy",
+              "formula_choices": [
+                "d_y=u_y\\times t+a_y\\times t^2/2",
+                "d_y=u_y\\times t+a_y\\times t^2",
+                "d_y=u_y\\times t-a_y\\times t^2/2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2",
+                "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2",
+                "{{vy0}}\\times {{t}}-{{ay}}\\times {{t}}^2/2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "d_y={{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2={{dy}}",
+              "hint": "Use the same elapsed time on both axes.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "position",
+          "stem": "At $t=0$, a point is at ({{x0}}, {{y0}}) m with velocity $({{vx0}})\\hat i+({{vy0}})\\hat j$ m/s. Its constant acceleration is $({{ax}})\\hat i+({{ay}})\\hat j$ m/s². Consider {{t}} s later; positive axes are right and up.",
+          "ask": "Find final x position (m), final y position (m), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "x0",
+            "y0",
+            "vx0",
+            "vy0",
+            "ax",
+            "ay",
+            "t"
+          ],
+          "targets": [
+            "x",
+            "y"
+          ],
+          "steps": [
+            {
+              "target": "dx",
+              "formula_choices": [
+                "d_x=u_x\\times t+a_x\\times t^2/2",
+                "d_x=u_x\\times t+a_x\\times t^2",
+                "d_x=u_x\\times t-a_x\\times t^2/2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{vx0}}\\times {{t}}+{{ax}}\\times {{t}}^2/2",
+                "{{vx0}}\\times {{t}}+{{ax}}\\times {{t}}^2",
+                "{{vx0}}\\times {{t}}-{{ax}}\\times {{t}}^2/2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "d_x={{vx0}}\\times {{t}}+{{ax}}\\times {{t}}^2/2={{dx}}",
+              "hint": "Displacement is measured from the starting point.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "dy",
+              "formula_choices": [
+                "d_y=u_y\\times t+a_y\\times t^2/2",
+                "d_y=u_y\\times t+a_y\\times t^2",
+                "d_y=u_y\\times t-a_y\\times t^2/2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2",
+                "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2",
+                "{{vy0}}\\times {{t}}-{{ay}}\\times {{t}}^2/2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "d_y={{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2={{dy}}",
+              "hint": "Use the same elapsed time on both axes.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "x",
+              "formula_choices": [
+                "x=x_0+d_x",
+                "x=d_x",
+                "x=x_0-d_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{x0}}+{{dx}}",
+                "{{dx}}",
+                "{{x0}}-{{dx}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "x={{x0}}+{{dx}}={{x}}",
+              "hint": "Position includes the starting coordinate.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "y",
+              "formula_choices": [
+                "y=y_0+d_y",
+                "y=d_y",
+                "y=y_0-d_y"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{y0}}+{{dy}}",
+                "{{dy}}",
+                "{{y0}}-{{dy}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "y={{y0}}+{{dy}}={{y}}",
+              "hint": "Distinguish final position from displacement.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "x0": -3,
+            "y0": 2,
+            "vx0": 4,
+            "vy0": 2,
+            "ax": -0.5,
+            "ay": 0.75,
+            "t": 4,
+            "vx": 2.0,
+            "vy": 5.0,
+            "speed": 5.385164807134504,
+            "dx": 12.0,
+            "dy": 14.0,
+            "x": 9.0,
+            "y": 16.0
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 0.67,
+                "working": "(\\sqrt{{{vx}}^2+{{vy}}^2})/8 = 0.67"
+              },
+              {
+                "value": 6.4,
+                "working": "\\sqrt{4\\times {{vx}}^2+{{vy}}^2} = 6.40"
+              },
+              {
+                "value": 43.08,
+                "working": "8\\times (\\sqrt{{{vx}}^2+{{vy}}^2}) = 43.08"
+              },
+              {
+                "value": 5.39,
+                "working": "\\sqrt{{{vx}}^2+{{vy}}^2} = 5.39"
+              }
+            ],
+            "displacement": [
+              {
+                "value": 28.0,
+                "working": "2\\times ({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2) = 28.00"
+              },
+              {
+                "value": 14.0,
+                "working": "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2 = 14.00"
+              },
+              {
+                "value": 56.0,
+                "working": "4\\times ({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2) = 56.00"
+              },
+              {
+                "value": 1.75,
+                "working": "({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2)/8 = 1.75"
+              }
+            ],
+            "position": [
+              {
+                "value": 2.0,
+                "working": "({{y0}}+{{dy}})/8 = 2.00"
+              },
+              {
+                "value": 16.0,
+                "working": "{{y0}}+{{dy}} = 16.00"
+              },
+              {
+                "value": 8.0,
+                "working": "({{y0}}+{{dy}})/2 = 8.00"
+              },
+              {
+                "value": 14.0,
+                "working": "{{dy}} = 14.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 3,
+            "displacement": 1,
+            "position": 1
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "x0": 2,
+            "y0": -4,
+            "vx0": -2,
+            "vy0": 5,
+            "ax": 1,
+            "ay": -0.5,
+            "t": 3,
+            "vx": 1,
+            "vy": 3.5,
+            "speed": 3.640054944640259,
+            "dx": -1.5,
+            "dy": 12.75,
+            "x": 0.5,
+            "y": 8.75
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 0.91,
+                "working": "(\\sqrt{{{vx}}^2+{{vy}}^2})/4 = 0.91"
+              },
+              {
+                "value": -3.64,
+                "working": "-(\\sqrt{{{vx}}^2+{{vy}}^2}) = -3.64"
+              },
+              {
+                "value": 3.64,
+                "working": "\\sqrt{{{vx}}^2+{{vy}}^2} = 3.64"
+              },
+              {
+                "value": 1.82,
+                "working": "(\\sqrt{{{vx}}^2+{{vy}}^2})/2 = 1.82"
+              }
+            ],
+            "displacement": [
+              {
+                "value": 6.38,
+                "working": "({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2)/2 = 6.38"
+              },
+              {
+                "value": 3.19,
+                "working": "({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2)/4 = 3.19"
+              },
+              {
+                "value": 10.5,
+                "working": "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2 = 10.50"
+              },
+              {
+                "value": 12.75,
+                "working": "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2 = 12.75"
+              }
+            ],
+            "position": [
+              {
+                "value": 35.0,
+                "working": "4\\times ({{y0}}+{{dy}}) = 35.00"
+              },
+              {
+                "value": 70.0,
+                "working": "8\\times ({{y0}}+{{dy}}) = 70.00"
+              },
+              {
+                "value": 8.75,
+                "working": "{{y0}}+{{dy}} = 8.75"
+              },
+              {
+                "value": 12.75,
+                "working": "{{dy}} = 12.75"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 2,
+            "displacement": 3,
+            "position": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "x0": 5,
+            "y0": 3,
+            "vx0": 3,
+            "vy0": -2,
+            "ax": 0.5,
+            "ay": 1.5,
+            "t": 2,
+            "vx": 4.0,
+            "vy": 1.0,
+            "speed": 4.123105625617661,
+            "dx": 7.0,
+            "dy": -1.0,
+            "x": 12.0,
+            "y": 2.0
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 4.12,
+                "working": "\\sqrt{{{vx}}^2+{{vy}}^2} = 4.12"
+              },
+              {
+                "value": -4.12,
+                "working": "-(\\sqrt{{{vx}}^2+{{vy}}^2}) = -4.12"
+              },
+              {
+                "value": 16.49,
+                "working": "4\\times (\\sqrt{{{vx}}^2+{{vy}}^2}) = 16.49"
+              },
+              {
+                "value": 32.98,
+                "working": "8\\times (\\sqrt{{{vx}}^2+{{vy}}^2}) = 32.98"
+              }
+            ],
+            "displacement": [
+              {
+                "value": -4.0,
+                "working": "4\\times ({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2) = -4.00"
+              },
+              {
+                "value": -2.0,
+                "working": "2\\times ({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2) = -2.00"
+              },
+              {
+                "value": -8.0,
+                "working": "8\\times ({{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2) = -8.00"
+              },
+              {
+                "value": -1.0,
+                "working": "{{vy0}}\\times {{t}}+{{ay}}\\times {{t}}^2/2 = -1.00"
+              }
+            ],
+            "position": [
+              {
+                "value": 0.5,
+                "working": "({{y0}}+{{dy}})/4 = 0.50"
+              },
+              {
+                "value": 4.0,
+                "working": "{{y0}}-{{dy}} = 4.00"
+              },
+              {
+                "value": 2.0,
+                "working": "{{y0}}+{{dy}} = 2.00"
+              },
+              {
+                "value": -2.0,
+                "working": "-({{y0}}+{{dy}}) = -2.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 0,
+            "displacement": 3,
+            "position": 2
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_position_function",
+      "title": "Read motion from a position function",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "x0",
+          "label": "x_0",
+          "name": "x constant",
+          "unit": "m"
+        },
+        {
+          "id": "y0",
+          "label": "y_0",
+          "name": "y constant",
+          "unit": "m"
+        },
+        {
+          "id": "bx",
+          "label": "b_x",
+          "name": "linear x coefficient",
+          "unit": "m/s"
+        },
+        {
+          "id": "by",
+          "label": "b_y",
+          "name": "linear y coefficient",
+          "unit": "m/s"
+        },
+        {
+          "id": "cx",
+          "label": "c_x",
+          "name": "quadratic x coefficient",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "cy",
+          "label": "c_y",
+          "name": "quadratic y coefficient",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "t",
+          "label": "t",
+          "name": "evaluation time",
+          "unit": "s"
+        },
+        {
+          "id": "vx",
+          "label": "v_x",
+          "name": "x velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "vy",
+          "label": "v_y",
+          "name": "y velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "ax",
+          "label": "a_x",
+          "name": "x acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "ay",
+          "label": "a_y",
+          "name": "y acceleration",
+          "unit": "m/s^2"
+        }
+      ],
+      "variants": [
+        {
+          "id": "velocity",
+          "stem": "A sensor gives $x(t)={{x0}}+({{bx}})t+({{cx}})t^2$ and $y(t)={{y0}}+({{by}})t+({{cy}})t^2$. Numerical positions are in metres and time in seconds. Evaluate at {{t}} s.",
+          "ask": "Find x velocity (m/s), y velocity (m/s), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "x0",
+            "y0",
+            "bx",
+            "by",
+            "cx",
+            "cy",
+            "t"
+          ],
+          "targets": [
+            "vx",
+            "vy"
+          ],
+          "steps": [
+            {
+              "target": "vx",
+              "formula_choices": [
+                "v_x=b_x+2\\times c_x\\times t",
+                "v_x=b_x+c_x\\times t",
+                "v_x=2\\times b_x+c_x\\times t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{bx}}+2\\times {{cx}}\\times {{t}}",
+                "{{bx}}+{{cx}}\\times {{t}}",
+                "2\\times {{bx}}+{{cx}}\\times {{t}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "v_x={{bx}}+2\\times {{cx}}\\times {{t}}={{vx}}",
+              "hint": "Velocity is the rate of change of position.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "vy",
+              "formula_choices": [
+                "v_y=b_y+2\\times c_y\\times t",
+                "v_y=b_y+c_y\\times t",
+                "v_y=2\\times b_y+c_y\\times t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{by}}+2\\times {{cy}}\\times {{t}}",
+                "{{by}}+{{cy}}\\times {{t}}",
+                "2\\times {{by}}+{{cy}}\\times {{t}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "v_y={{by}}+2\\times {{cy}}\\times {{t}}={{vy}}",
+              "hint": "Differentiate the y position independently.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "acceleration",
+          "stem": "A sensor gives $x(t)={{x0}}+({{bx}})t+({{cx}})t^2$ and $y(t)={{y0}}+({{by}})t+({{cy}})t^2$. Numerical positions are in metres and time in seconds. Evaluate at {{t}} s.",
+          "ask": "Find x acceleration (m/s^2), y acceleration (m/s^2), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "x0",
+            "y0",
+            "bx",
+            "by",
+            "cx",
+            "cy",
+            "t"
+          ],
+          "targets": [
+            "ax",
+            "ay"
+          ],
+          "steps": [
+            {
+              "target": "ax",
+              "formula_choices": [
+                "a_x=2\\times c_x",
+                "a_x=c_x",
+                "a_x=4\\times c_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "2\\times {{cx}}",
+                "{{cx}}",
+                "4\\times {{cx}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "a_x=2\\times {{cx}}={{ax}}",
+              "hint": "Acceleration is the second derivative of position.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "ay",
+              "formula_choices": [
+                "a_y=2\\times c_y",
+                "a_y=c_y",
+                "a_y=4\\times c_y"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "2\\times {{cy}}",
+                "{{cy}}",
+                "4\\times {{cy}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "a_y=2\\times {{cy}}={{ay}}",
+              "hint": "A quadratic coefficient contributes a constant second derivative.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "x0": 2,
+            "y0": -1,
+            "bx": 3,
+            "by": -2,
+            "cx": 0.5,
+            "cy": 1,
+            "t": 3,
+            "vx": 6.0,
+            "vy": 4,
+            "ax": 1.0,
+            "ay": 2
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 32,
+                "working": "8\\times ({{by}}+2\\times {{cy}}\\times {{t}}) = 32.00"
+              },
+              {
+                "value": 1,
+                "working": "{{by}}+{{cy}}\\times {{t}} = 1.00"
+              },
+              {
+                "value": 4,
+                "working": "{{by}}+2\\times {{cy}}\\times {{t}} = 4.00"
+              },
+              {
+                "value": 8,
+                "working": "2\\times ({{by}}+2\\times {{cy}}\\times {{t}}) = 8.00"
+              }
+            ],
+            "acceleration": [
+              {
+                "value": 2,
+                "working": "2\\times {{cy}} = 2.00"
+              },
+              {
+                "value": 0.5,
+                "working": "(2\\times {{cy}})/4 = 0.50"
+              },
+              {
+                "value": -2,
+                "working": "-(2\\times {{cy}}) = -2.00"
+              },
+              {
+                "value": 1,
+                "working": "{{cy}} = 1.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 2,
+            "acceleration": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "x0": -4,
+            "y0": 3,
+            "bx": -3,
+            "by": 4,
+            "cx": -1,
+            "cy": 0.5,
+            "t": 2,
+            "vx": -7,
+            "vy": 6.0,
+            "ax": -2,
+            "ay": 1.0
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 12.0,
+                "working": "2\\times ({{by}}+2\\times {{cy}}\\times {{t}}) = 12.00"
+              },
+              {
+                "value": 9.0,
+                "working": "2\\times {{by}}+{{cy}}\\times {{t}} = 9.00"
+              },
+              {
+                "value": 1.5,
+                "working": "({{by}}+2\\times {{cy}}\\times {{t}})/4 = 1.50"
+              },
+              {
+                "value": 6.0,
+                "working": "{{by}}+2\\times {{cy}}\\times {{t}} = 6.00"
+              }
+            ],
+            "acceleration": [
+              {
+                "value": 1.0,
+                "working": "2\\times {{cy}} = 1.00"
+              },
+              {
+                "value": 0.12,
+                "working": "(2\\times {{cy}})/8 = 0.12"
+              },
+              {
+                "value": 4.0,
+                "working": "4\\times (2\\times {{cy}}) = 4.00"
+              },
+              {
+                "value": 0.5,
+                "working": "{{cy}} = 0.50"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 3,
+            "acceleration": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "x0": 1,
+            "y0": -2,
+            "bx": 2,
+            "by": 3,
+            "cx": 1.5,
+            "cy": -1,
+            "t": 4,
+            "vx": 14.0,
+            "vy": -5,
+            "ax": 3.0,
+            "ay": -2
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": -0.62,
+                "working": "({{by}}+2\\times {{cy}}\\times {{t}})/8 = -0.62"
+              },
+              {
+                "value": 2,
+                "working": "2\\times {{by}}+{{cy}}\\times {{t}} = 2.00"
+              },
+              {
+                "value": -5,
+                "working": "{{by}}+2\\times {{cy}}\\times {{t}} = -5.00"
+              },
+              {
+                "value": -10,
+                "working": "2\\times ({{by}}+2\\times {{cy}}\\times {{t}}) = -10.00"
+              }
+            ],
+            "acceleration": [
+              {
+                "value": -1,
+                "working": "{{cy}} = -1.00"
+              },
+              {
+                "value": -0.5,
+                "working": "(2\\times {{cy}})/4 = -0.50"
+              },
+              {
+                "value": 2,
+                "working": "-(2\\times {{cy}}) = 2.00"
+              },
+              {
+                "value": -2,
+                "working": "2\\times {{cy}} = -2.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 2,
+            "acceleration": 3
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_vector_averages",
+      "title": "Average speed, velocity and acceleration",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "xs",
+          "label": "x_s",
+          "name": "initial x position",
+          "unit": "m"
+        },
+        {
+          "id": "ys",
+          "label": "y_s",
+          "name": "initial y position",
+          "unit": "m"
+        },
+        {
+          "id": "xe",
+          "label": "x_e",
+          "name": "final x position",
+          "unit": "m"
+        },
+        {
+          "id": "ye",
+          "label": "y_e",
+          "name": "final y position",
+          "unit": "m"
+        },
+        {
+          "id": "dt",
+          "label": "\\Delta t",
+          "name": "elapsed time",
+          "unit": "s"
+        },
+        {
+          "id": "path",
+          "label": "L",
+          "name": "path length",
+          "unit": "m"
+        },
+        {
+          "id": "vx0",
+          "label": "u_x",
+          "name": "initial x velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "vy0",
+          "label": "u_y",
+          "name": "initial y velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "vx1",
+          "label": "v_x",
+          "name": "final x velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "vy1",
+          "label": "v_y",
+          "name": "final y velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "avx",
+          "label": "V_x",
+          "name": "average x velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "avy",
+          "label": "V_y",
+          "name": "average y velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "vmag",
+          "label": "V",
+          "name": "average velocity magnitude",
+          "unit": "m/s"
+        },
+        {
+          "id": "avg_speed",
+          "label": "s",
+          "name": "average speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "aax",
+          "label": "a_x",
+          "name": "average x acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "aay",
+          "label": "a_y",
+          "name": "average y acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "amag",
+          "label": "a",
+          "name": "average acceleration magnitude",
+          "unit": "m/s^2"
+        }
+      ],
+      "variants": [
+        {
+          "id": "velocity",
+          "stem": "A point moves from ({{xs}}, {{ys}}) m to ({{xe}}, {{ye}}) m in {{dt}} s, along a route of total length {{path}} m. Coordinates use the same fixed axes.",
+          "ask": "Find average x velocity (m/s), average y velocity (m/s), average velocity magnitude (m/s), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "xs",
+            "ys",
+            "xe",
+            "ye",
+            "dt",
+            "path"
+          ],
+          "targets": [
+            "avx",
+            "avy",
+            "vmag"
+          ],
+          "steps": [
+            {
+              "target": "avx",
+              "formula_choices": [
+                "V_x=(x_e-x_s)/\\Delta t",
+                "V_x=(x_e+x_s)/\\Delta t",
+                "V_x=(x_s-x_e)/\\Delta t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "({{xe}}-{{xs}})/{{dt}}",
+                "({{xe}}+{{xs}})/{{dt}}",
+                "({{xs}}-{{xe}})/{{dt}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "V_x=({{xe}}-{{xs}})/{{dt}}={{avx}}",
+              "hint": "Use the change in x position.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "avy",
+              "formula_choices": [
+                "V_y=(y_e-y_s)/\\Delta t",
+                "V_y=(y_e+y_s)/\\Delta t",
+                "V_y=(y_s-y_e)/\\Delta t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "({{ye}}-{{ys}})/{{dt}}",
+                "({{ye}}+{{ys}})/{{dt}}",
+                "({{ys}}-{{ye}})/{{dt}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "V_y=({{ye}}-{{ys}})/{{dt}}={{avy}}",
+              "hint": "Use the change in y position.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "vmag",
+              "formula_choices": [
+                "V=\\sqrt{V_x^2+V_y^2}",
+                "V=\\sqrt{4\\times V_x^2+V_y^2}",
+                "V=\\sqrt{V_x^2+4\\times V_y^2}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{avx}}^2+{{avy}}^2}",
+                "\\sqrt{4\\times {{avx}}^2+{{avy}}^2}",
+                "\\sqrt{{{avx}}^2+4\\times {{avy}}^2}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "V=\\sqrt{{{avx}}^2+{{avy}}^2}={{vmag}}",
+              "hint": "Combine the average-velocity components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "stem": "A point moves from ({{xs}}, {{ys}}) m to ({{xe}}, {{ye}}) m in {{dt}} s, along a route of total length {{path}} m. Coordinates use the same fixed axes.",
+          "ask": "Find average speed (m/s), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "xs",
+            "ys",
+            "xe",
+            "ye",
+            "dt",
+            "path"
+          ],
+          "targets": [
+            "avg_speed"
+          ],
+          "steps": [
+            {
+              "target": "avg_speed",
+              "formula_choices": [
+                "s=L/\\Delta t",
+                "s=\\sqrt{(x_e-x_s)^2+(y_e-y_s)^2}/\\Delta t",
+                "s=2\\times L/\\Delta t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{path}}/{{dt}}",
+                "\\sqrt{({{xe}}-{{xs}})^2+({{ye}}-{{ys}})^2}/{{dt}}",
+                "2\\times {{path}}/{{dt}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "s={{path}}/{{dt}}={{avg_speed}}",
+              "hint": "Average speed uses total path length, not just endpoint separation.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "acceleration",
+          "stem": "A point has velocity $({{vx0}})\\hat i+({{vy0}})\\hat j$ m/s at the beginning of an interval and $({{vx1}})\\hat i+({{vy1}})\\hat j$ m/s {{dt}} s later.",
+          "ask": "Find average x acceleration (m/s^2), average y acceleration (m/s^2), average acceleration magnitude (m/s^2), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "vx0",
+            "vy0",
+            "vx1",
+            "vy1",
+            "dt"
+          ],
+          "targets": [
+            "aax",
+            "aay",
+            "amag"
+          ],
+          "steps": [
+            {
+              "target": "aax",
+              "formula_choices": [
+                "a_x=(v_x-u_x)/\\Delta t",
+                "a_x=(v_x+u_x)/\\Delta t",
+                "a_x=(u_x-v_x)/\\Delta t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "({{vx1}}-{{vx0}})/{{dt}}",
+                "({{vx1}}+{{vx0}})/{{dt}}",
+                "({{vx0}}-{{vx1}})/{{dt}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "a_x=({{vx1}}-{{vx0}})/{{dt}}={{aax}}",
+              "hint": "Use the change of the velocity vector.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "aay",
+              "formula_choices": [
+                "a_y=(v_y-u_y)/\\Delta t",
+                "a_y=(v_y+u_y)/\\Delta t",
+                "a_y=(u_y-v_y)/\\Delta t"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "({{vy1}}-{{vy0}})/{{dt}}",
+                "({{vy1}}+{{vy0}})/{{dt}}",
+                "({{vy0}}-{{vy1}})/{{dt}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "a_y=({{vy1}}-{{vy0}})/{{dt}}={{aay}}",
+              "hint": "Treat the y velocity change independently.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "amag",
+              "formula_choices": [
+                "a=\\sqrt{a_x^2+a_y^2}",
+                "a=\\sqrt{4\\times a_x^2+a_y^2}",
+                "a=\\sqrt{a_x^2+4\\times a_y^2}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "\\sqrt{{{aax}}^2+{{aay}}^2}",
+                "\\sqrt{4\\times {{aax}}^2+{{aay}}^2}",
+                "\\sqrt{{{aax}}^2+4\\times {{aay}}^2}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "a=\\sqrt{{{aax}}^2+{{aay}}^2}={{amag}}",
+              "hint": "The average acceleration has two perpendicular components.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "xs": 1,
+            "ys": 2,
+            "xe": 7,
+            "ye": 10,
+            "dt": 4,
+            "path": 18,
+            "vx0": 2,
+            "vy0": -3,
+            "vx1": 6,
+            "vy1": 1,
+            "avx": 1.5,
+            "avy": 2.0,
+            "vmag": 2.5,
+            "avg_speed": 4.5,
+            "aax": 1.0,
+            "aay": 1.0,
+            "amag": 1.4142135623730951
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 4.27,
+                "working": "\\sqrt{{{avx}}^2+4\\times {{avy}}^2} = 4.27"
+              },
+              {
+                "value": 1.25,
+                "working": "(\\sqrt{{{avx}}^2+{{avy}}^2})/2 = 1.25"
+              },
+              {
+                "value": 2.5,
+                "working": "\\sqrt{{{avx}}^2+{{avy}}^2} = 2.50"
+              },
+              {
+                "value": 0.31,
+                "working": "(\\sqrt{{{avx}}^2+{{avy}}^2})/8 = 0.31"
+              }
+            ],
+            "speed": [
+              {
+                "value": 2.5,
+                "working": "\\sqrt{({{xe}}-{{xs}})^2+({{ye}}-{{ys}})^2}/{{dt}} = 2.50"
+              },
+              {
+                "value": 18.0,
+                "working": "4\\times ({{path}}/{{dt}}) = 18.00"
+              },
+              {
+                "value": 4.5,
+                "working": "{{path}}/{{dt}} = 4.50"
+              },
+              {
+                "value": 36.0,
+                "working": "8\\times ({{path}}/{{dt}}) = 36.00"
+              }
+            ],
+            "acceleration": [
+              {
+                "value": 0.71,
+                "working": "(\\sqrt{{{aax}}^2+{{aay}}^2})/2 = 0.71"
+              },
+              {
+                "value": -1.41,
+                "working": "-(\\sqrt{{{aax}}^2+{{aay}}^2}) = -1.41"
+              },
+              {
+                "value": 1.41,
+                "working": "\\sqrt{{{aax}}^2+{{aay}}^2} = 1.41"
+              },
+              {
+                "value": 0.35,
+                "working": "(\\sqrt{{{aax}}^2+{{aay}}^2})/4 = 0.35"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 2,
+            "speed": 2,
+            "acceleration": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "xs": -2,
+            "ys": 1,
+            "xe": 3,
+            "ye": -5,
+            "dt": 5,
+            "path": 12,
+            "vx0": -4,
+            "vy0": 2,
+            "vx1": 3,
+            "vy1": -1,
+            "avx": 1.0,
+            "avy": -1.2,
+            "vmag": 1.5620499351813308,
+            "avg_speed": 2.4,
+            "aax": 1.4,
+            "aay": -0.6,
+            "amag": 1.5231546211727818
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 2.6,
+                "working": "\\sqrt{{{avx}}^2+4\\times {{avy}}^2} = 2.60"
+              },
+              {
+                "value": -1.56,
+                "working": "-(\\sqrt{{{avx}}^2+{{avy}}^2}) = -1.56"
+              },
+              {
+                "value": 1.56,
+                "working": "\\sqrt{{{avx}}^2+{{avy}}^2} = 1.56"
+              },
+              {
+                "value": 12.5,
+                "working": "8\\times (\\sqrt{{{avx}}^2+{{avy}}^2}) = 12.50"
+              }
+            ],
+            "speed": [
+              {
+                "value": 19.2,
+                "working": "8\\times ({{path}}/{{dt}}) = 19.20"
+              },
+              {
+                "value": 0.6,
+                "working": "({{path}}/{{dt}})/4 = 0.60"
+              },
+              {
+                "value": 2.4,
+                "working": "{{path}}/{{dt}} = 2.40"
+              },
+              {
+                "value": 1.2,
+                "working": "({{path}}/{{dt}})/2 = 1.20"
+              }
+            ],
+            "acceleration": [
+              {
+                "value": 1.52,
+                "working": "\\sqrt{{{aax}}^2+{{aay}}^2} = 1.52"
+              },
+              {
+                "value": -1.52,
+                "working": "-(\\sqrt{{{aax}}^2+{{aay}}^2}) = -1.52"
+              },
+              {
+                "value": 0.19,
+                "working": "(\\sqrt{{{aax}}^2+{{aay}}^2})/8 = 0.19"
+              },
+              {
+                "value": 0.76,
+                "working": "(\\sqrt{{{aax}}^2+{{aay}}^2})/2 = 0.76"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 2,
+            "speed": 2,
+            "acceleration": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "xs": 3,
+            "ys": -2,
+            "xe": -1,
+            "ye": 4,
+            "dt": 3,
+            "path": 10,
+            "vx0": 3,
+            "vy0": 1,
+            "vx1": -2,
+            "vy1": 4,
+            "avx": -1.3333333333333333,
+            "avy": 2.0,
+            "vmag": 2.4037008503093262,
+            "avg_speed": 3.3333333333333335,
+            "aax": -1.6666666666666667,
+            "aay": 1.0,
+            "amag": 1.9436506316151003
+          },
+          "options": {
+            "velocity": [
+              {
+                "value": 4.22,
+                "working": "\\sqrt{{{avx}}^2+4\\times {{avy}}^2} = 4.22"
+              },
+              {
+                "value": 4.81,
+                "working": "2\\times (\\sqrt{{{avx}}^2+{{avy}}^2}) = 4.81"
+              },
+              {
+                "value": 2.4,
+                "working": "\\sqrt{{{avx}}^2+{{avy}}^2} = 2.40"
+              },
+              {
+                "value": 3.33,
+                "working": "\\sqrt{4\\times {{avx}}^2+{{avy}}^2} = 3.33"
+              }
+            ],
+            "speed": [
+              {
+                "value": 13.33,
+                "working": "4\\times ({{path}}/{{dt}}) = 13.33"
+              },
+              {
+                "value": 6.67,
+                "working": "2\\times {{path}}/{{dt}} = 6.67"
+              },
+              {
+                "value": 3.33,
+                "working": "{{path}}/{{dt}} = 3.33"
+              },
+              {
+                "value": 26.67,
+                "working": "8\\times ({{path}}/{{dt}}) = 26.67"
+              }
+            ],
+            "acceleration": [
+              {
+                "value": 0.49,
+                "working": "(\\sqrt{{{aax}}^2+{{aay}}^2})/4 = 0.49"
+              },
+              {
+                "value": 2.6,
+                "working": "\\sqrt{{{aax}}^2+4\\times {{aay}}^2} = 2.60"
+              },
+              {
+                "value": 7.77,
+                "working": "4\\times (\\sqrt{{{aax}}^2+{{aay}}^2}) = 7.77"
+              },
+              {
+                "value": 1.94,
+                "working": "\\sqrt{{{aax}}^2+{{aay}}^2} = 1.94"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "velocity": 2,
+            "speed": 2,
+            "acceleration": 3
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_projectile_vertical",
+      "title": "Height, inverse launch and equal-height events",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "u",
+          "label": "u",
+          "name": "launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "sine",
+          "label": "s",
+          "name": "sine of launch angle",
+          "unit": "1"
+        },
+        {
+          "id": "cosine",
+          "label": "c",
+          "name": "cosine of launch angle",
+          "unit": "1"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravity magnitude",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "uy",
+          "label": "u_y",
+          "name": "vertical launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "H",
+          "label": "H",
+          "name": "maximum height",
+          "unit": "m"
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "name": "total flight time",
+          "unit": "s"
+        },
+        {
+          "id": "t1",
+          "label": "t_1",
+          "name": "earlier time at a height",
+          "unit": "s"
+        },
+        {
+          "id": "t2",
+          "label": "t_2",
+          "name": "later time at that height",
+          "unit": "s"
+        }
+      ],
+      "variants": [
+        {
+          "id": "height",
+          "stem": "A point is launched at {{u}} m/s above the horizontal with $\\sin\\theta={{sine}}$ and $\\cos\\theta={{cosine}}$. It lands at launch level. Ignore drag and use $g={{g}}$ m/s².",
+          "ask": "Find maximum height (m), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "u",
+            "sine",
+            "cosine",
+            "g"
+          ],
+          "targets": [
+            "H"
+          ],
+          "steps": [
+            {
+              "target": "uy",
+              "formula_choices": [
+                "u_y=u\\times s",
+                "u_y=u\\times c",
+                "u_y=u"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{u}}\\times {{sine}}",
+                "{{u}}\\times {{cosine}}",
+                "{{u}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "u_y={{u}}\\times {{sine}}={{uy}}",
+              "hint": "Choose the component acted on by gravity.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "H",
+              "formula_choices": [
+                "H=u_y^2/(2\\times g)",
+                "H=u_y^2/g",
+                "H=u_y^2/(4\\times g)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}}^2/(2\\times {{g}})",
+                "{{uy}}^2/{{g}}",
+                "{{uy}}^2/(4\\times {{g}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "H={{uy}}^2/(2\\times {{g}})={{H}}",
+              "hint": "At the highest point the vertical velocity is zero.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "inverse_speed",
+          "stem": "A level-ground projectile stays in the air for {{T}} s. Its launch angle has $\\sin\\theta={{sine}}$ and $\\cos\\theta={{cosine}}$. Ignore drag and use $g={{g}}$ m/s².",
+          "ask": "Find launch speed (m/s), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "T",
+            "sine",
+            "cosine",
+            "g"
+          ],
+          "targets": [
+            "u"
+          ],
+          "steps": [
+            {
+              "target": "u",
+              "formula_choices": [
+                "u=g\\times T/(2\\times s)",
+                "u=g\\times T/s",
+                "u=g\\times T/(2\\times c)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{g}}\\times {{T}}/(2\\times {{sine}})",
+                "{{g}}\\times {{T}}/{{sine}}",
+                "{{g}}\\times {{T}}/(2\\times {{cosine}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "u={{g}}\\times {{T}}/(2\\times {{sine}})={{u}}",
+              "hint": "Rearrange the flight-time relation before substituting.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "equal_height",
+          "stem": "A projectile passes the same height at {{t1}} s and {{t2}} s after launch, once rising and once falling. Ignore drag; $g={{g}}$ m/s² acts downward.",
+          "ask": "Find vertical launch speed (m/s), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "t1",
+            "t2",
+            "g"
+          ],
+          "targets": [
+            "uy"
+          ],
+          "steps": [
+            {
+              "target": "uy",
+              "formula_choices": [
+                "u_y=g\\times (t_1+t_2)/2",
+                "u_y=g\\times (t_2-t_1)/2",
+                "u_y=g\\times (t_1+t_2)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{g}}\\times ({{t1}}+{{t2}})/2",
+                "{{g}}\\times ({{t2}}-{{t1}})/2",
+                "{{g}}\\times ({{t1}}+{{t2}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "u_y={{g}}\\times ({{t1}}+{{t2}})/2={{uy}}",
+              "hint": "The two crossings lie on opposite sides of the highest point.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "u": 15,
+            "sine": 0.6,
+            "cosine": 0.8,
+            "g": 10,
+            "t1": 0.4,
+            "uy": 9.0,
+            "H": 4.05,
+            "T": 1.8,
+            "t2": 1.4
+          },
+          "options": {
+            "height": [
+              {
+                "value": 4.05,
+                "working": "{{uy}}^2/(2\\times {{g}}) = 4.05"
+              },
+              {
+                "value": -4.05,
+                "working": "-({{uy}}^2/(2\\times {{g}})) = -4.05"
+              },
+              {
+                "value": 1.01,
+                "working": "({{uy}}^2/(2\\times {{g}}))/4 = 1.01"
+              },
+              {
+                "value": 0.51,
+                "working": "({{uy}}^2/(2\\times {{g}}))/8 = 0.51"
+              }
+            ],
+            "inverse_speed": [
+              {
+                "value": 15,
+                "working": "{{g}}\\times {{T}}/(2\\times {{sine}}) = 15.00"
+              },
+              {
+                "value": 30.0,
+                "working": "{{g}}\\times {{T}}/{{sine}} = 30.00"
+              },
+              {
+                "value": 60.0,
+                "working": "4\\times ({{g}}\\times {{T}}/(2\\times {{sine}})) = 60.00"
+              },
+              {
+                "value": 3.75,
+                "working": "({{g}}\\times {{T}}/(2\\times {{sine}}))/4 = 3.75"
+              }
+            ],
+            "equal_height": [
+              {
+                "value": 72.0,
+                "working": "8\\times ({{g}}\\times ({{t1}}+{{t2}})/2) = 72.00"
+              },
+              {
+                "value": 36.0,
+                "working": "4\\times ({{g}}\\times ({{t1}}+{{t2}})/2) = 36.00"
+              },
+              {
+                "value": 9.0,
+                "working": "{{g}}\\times ({{t1}}+{{t2}})/2 = 9.00"
+              },
+              {
+                "value": 18.0,
+                "working": "{{g}}\\times ({{t1}}+{{t2}}) = 18.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "height": 0,
+            "inverse_speed": 0,
+            "equal_height": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "u": 20,
+            "sine": 0.8,
+            "cosine": 0.6,
+            "g": 10,
+            "t1": 0.7,
+            "uy": 16.0,
+            "H": 12.8,
+            "T": 3.2,
+            "t2": 2.5
+          },
+          "options": {
+            "height": [
+              {
+                "value": 6.4,
+                "working": "{{uy}}^2/(4\\times {{g}}) = 6.40"
+              },
+              {
+                "value": 12.8,
+                "working": "{{uy}}^2/(2\\times {{g}}) = 12.80"
+              },
+              {
+                "value": 1.6,
+                "working": "({{uy}}^2/(2\\times {{g}}))/8 = 1.60"
+              },
+              {
+                "value": 3.2,
+                "working": "({{uy}}^2/(2\\times {{g}}))/4 = 3.20"
+              }
+            ],
+            "inverse_speed": [
+              {
+                "value": 10.0,
+                "working": "({{g}}\\times {{T}}/(2\\times {{sine}}))/2 = 10.00"
+              },
+              {
+                "value": 20,
+                "working": "{{g}}\\times {{T}}/(2\\times {{sine}}) = 20.00"
+              },
+              {
+                "value": 2.5,
+                "working": "({{g}}\\times {{T}}/(2\\times {{sine}}))/8 = 2.50"
+              },
+              {
+                "value": 5.0,
+                "working": "({{g}}\\times {{T}}/(2\\times {{sine}}))/4 = 5.00"
+              }
+            ],
+            "equal_height": [
+              {
+                "value": 4.0,
+                "working": "({{g}}\\times ({{t1}}+{{t2}})/2)/4 = 4.00"
+              },
+              {
+                "value": 16.0,
+                "working": "{{g}}\\times ({{t1}}+{{t2}})/2 = 16.00"
+              },
+              {
+                "value": 64.0,
+                "working": "4\\times ({{g}}\\times ({{t1}}+{{t2}})/2) = 64.00"
+              },
+              {
+                "value": 8.0,
+                "working": "({{g}}\\times ({{t1}}+{{t2}})/2)/2 = 8.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "height": 1,
+            "inverse_speed": 1,
+            "equal_height": 1
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "u": 12.5,
+            "sine": 0.8,
+            "cosine": 0.6,
+            "g": 10,
+            "t1": 0.5,
+            "uy": 10.0,
+            "H": 5.0,
+            "T": 2.0,
+            "t2": 1.5
+          },
+          "options": {
+            "height": [
+              {
+                "value": 5.0,
+                "working": "{{uy}}^2/(2\\times {{g}}) = 5.00"
+              },
+              {
+                "value": 40.0,
+                "working": "8\\times ({{uy}}^2/(2\\times {{g}})) = 40.00"
+              },
+              {
+                "value": 0.62,
+                "working": "({{uy}}^2/(2\\times {{g}}))/8 = 0.62"
+              },
+              {
+                "value": 10.0,
+                "working": "{{uy}}^2/{{g}} = 10.00"
+              }
+            ],
+            "inverse_speed": [
+              {
+                "value": 100.0,
+                "working": "8\\times ({{g}}\\times {{T}}/(2\\times {{sine}})) = 100.00"
+              },
+              {
+                "value": 12.5,
+                "working": "{{g}}\\times {{T}}/(2\\times {{sine}}) = 12.50"
+              },
+              {
+                "value": 16.67,
+                "working": "{{g}}\\times {{T}}/(2\\times {{cosine}}) = 16.67"
+              },
+              {
+                "value": 50.0,
+                "working": "4\\times ({{g}}\\times {{T}}/(2\\times {{sine}})) = 50.00"
+              }
+            ],
+            "equal_height": [
+              {
+                "value": 5.0,
+                "working": "{{g}}\\times ({{t2}}-{{t1}})/2 = 5.00"
+              },
+              {
+                "value": 10.0,
+                "working": "{{g}}\\times ({{t1}}+{{t2}})/2 = 10.00"
+              },
+              {
+                "value": 1.25,
+                "working": "({{g}}\\times ({{t1}}+{{t2}})/2)/8 = 1.25"
+              },
+              {
+                "value": 2.5,
+                "working": "({{g}}\\times ({{t1}}+{{t2}})/2)/4 = 2.50"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "height": 0,
+            "inverse_speed": 1,
+            "equal_height": 1
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_trajectory",
+      "title": "Trajectory equation and its intercepts",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "ux",
+          "label": "u_x",
+          "name": "horizontal launch velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "uy",
+          "label": "u_y",
+          "name": "vertical launch velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravity magnitude",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "p",
+          "label": "p",
+          "name": "linear trajectory coefficient",
+          "unit": "1"
+        },
+        {
+          "id": "z",
+          "label": "q",
+          "name": "quadratic trajectory coefficient",
+          "unit": "m^-1"
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "name": "level-ground range",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "coefficients",
+          "stem": "An ideal projectile launches from (0,0) with horizontal velocity {{ux}} m/s and upward velocity {{uy}} m/s. Gravity is {{g}} m/s² downward. Write $y=px+qx^2$.",
+          "ask": "Give p and q to four decimal places; q is in inverse metres. Retain unrounded values between steps.",
+          "givens": [
+            "ux",
+            "uy",
+            "g"
+          ],
+          "targets": [
+            "p",
+            "z"
+          ],
+          "steps": [
+            {
+              "target": "p",
+              "formula_choices": [
+                "p=u_y/u_x",
+                "p=u_x/u_y",
+                "p=2\\times u_y/u_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}}/{{ux}}",
+                "{{ux}}/{{uy}}",
+                "2\\times {{uy}}/{{ux}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "p={{uy}}/{{ux}}={{p}}",
+              "hint": "Eliminate time between the coordinate equations.",
+              "grading": {
+                "dp": 4,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "z",
+              "formula_choices": [
+                "q=-g/(2\\times u_x^2)",
+                "q=g/(2\\times u_x^2)",
+                "q=-g/u_x^2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "-{{g}}/(2\\times {{ux}}^2)",
+                "{{g}}/(2\\times {{ux}}^2)",
+                "-{{g}}/{{ux}}^2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "q=-{{g}}/(2\\times {{ux}}^2)={{z}}",
+              "hint": "Keep the downward acceleration sign.",
+              "grading": {
+                "dp": 4,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "range_from_equation",
+          "stem": "A projectile trajectory is $y=({{p}})x+({{z}})x^2$, with x and y in metres. It lands back at y=0.",
+          "ask": "Find level-ground range (m), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "p",
+            "z"
+          ],
+          "targets": [
+            "R"
+          ],
+          "steps": [
+            {
+              "target": "R",
+              "formula_choices": [
+                "R=-p/q",
+                "R=p/q",
+                "R=-p/(2\\times q)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "-{{p}}/{{z}}",
+                "{{p}}/{{z}}",
+                "-{{p}}/(2\\times {{z}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "R=-{{p}}/{{z}}={{R}}",
+              "hint": "Reject the launch-point root when finding the landing distance.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "ux": 10,
+            "uy": 6,
+            "g": 10,
+            "p": 0.6,
+            "z": -0.05,
+            "R": 12.0
+          },
+          "options": {
+            "coefficients": [
+              {
+                "value": -0.05,
+                "working": "-{{g}}/(2\\times {{ux}}^2) = -0.0500"
+              },
+              {
+                "value": -0.4,
+                "working": "8\\times (-{{g}}/(2\\times {{ux}}^2)) = -0.4000"
+              },
+              {
+                "value": -0.025,
+                "working": "(-{{g}}/(2\\times {{ux}}^2))/2 = -0.0250"
+              },
+              {
+                "value": -0.1,
+                "working": "-{{g}}/{{ux}}^2 = -0.1000"
+              }
+            ],
+            "range_from_equation": [
+              {
+                "value": 6.0,
+                "working": "-{{p}}/(2\\times {{z}}) = 6.00"
+              },
+              {
+                "value": 12.0,
+                "working": "-{{p}}/{{z}} = 12.00"
+              },
+              {
+                "value": 3.0,
+                "working": "(-{{p}}/{{z}})/4 = 3.00"
+              },
+              {
+                "value": 48.0,
+                "working": "4\\times (-{{p}}/{{z}}) = 48.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "coefficients": 0,
+            "range_from_equation": 1
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "ux": 20,
+            "uy": 12,
+            "g": 10,
+            "p": 0.6,
+            "z": -0.0125,
+            "R": 48.0
+          },
+          "options": {
+            "coefficients": [
+              {
+                "value": -0.0125,
+                "working": "-{{g}}/(2\\times {{ux}}^2) = -0.0125"
+              },
+              {
+                "value": -0.1,
+                "working": "8\\times (-{{g}}/(2\\times {{ux}}^2)) = -0.1000"
+              },
+              {
+                "value": -0.05,
+                "working": "4\\times (-{{g}}/(2\\times {{ux}}^2)) = -0.0500"
+              },
+              {
+                "value": -0.025,
+                "working": "-{{g}}/{{ux}}^2 = -0.0250"
+              }
+            ],
+            "range_from_equation": [
+              {
+                "value": 48.0,
+                "working": "-{{p}}/{{z}} = 48.00"
+              },
+              {
+                "value": -48.0,
+                "working": "{{p}}/{{z}} = -48.00"
+              },
+              {
+                "value": 12.0,
+                "working": "(-{{p}}/{{z}})/4 = 12.00"
+              },
+              {
+                "value": 384.0,
+                "working": "8\\times (-{{p}}/{{z}}) = 384.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "coefficients": 0,
+            "range_from_equation": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "ux": 5,
+            "uy": 8,
+            "g": 10,
+            "p": 1.6,
+            "z": -0.2,
+            "R": 8.0
+          },
+          "options": {
+            "coefficients": [
+              {
+                "value": -0.2,
+                "working": "-{{g}}/(2\\times {{ux}}^2) = -0.2000"
+              },
+              {
+                "value": -0.025,
+                "working": "(-{{g}}/(2\\times {{ux}}^2))/8 = -0.0250"
+              },
+              {
+                "value": 0.2,
+                "working": "{{g}}/(2\\times {{ux}}^2) = 0.2000"
+              },
+              {
+                "value": -0.1,
+                "working": "(-{{g}}/(2\\times {{ux}}^2))/2 = -0.1000"
+              }
+            ],
+            "range_from_equation": [
+              {
+                "value": 32.0,
+                "working": "4\\times (-{{p}}/{{z}}) = 32.00"
+              },
+              {
+                "value": 16.0,
+                "working": "2\\times (-{{p}}/{{z}}) = 16.00"
+              },
+              {
+                "value": 8.0,
+                "working": "-{{p}}/{{z}} = 8.00"
+              },
+              {
+                "value": 64.0,
+                "working": "8\\times (-{{p}}/{{z}}) = 64.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "coefficients": 0,
+            "range_from_equation": 2
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_obstacle",
+      "title": "Check an obstacle during flight",
+      "version": 2,
+      "stage": 3,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "ux",
+          "label": "u_x",
+          "name": "horizontal launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "uy",
+          "label": "u_y",
+          "name": "vertical launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravity magnitude",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "d",
+          "label": "d",
+          "name": "distance to obstacle",
+          "unit": "m"
+        },
+        {
+          "id": "wall",
+          "label": "h",
+          "name": "obstacle height",
+          "unit": "m"
+        },
+        {
+          "id": "t",
+          "label": "t",
+          "name": "time to obstacle",
+          "unit": "s"
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "name": "height at obstacle",
+          "unit": "m"
+        },
+        {
+          "id": "margin",
+          "label": "M",
+          "name": "signed clearance",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "clearance",
+          "stem": "A point launches from ground with horizontal and upward velocities {{ux}} m/s and {{uy}} m/s. An obstacle {{d}} m away is {{wall}} m high. Ignore drag; gravity is {{g}} m/s².",
+          "ask": "Find time to the obstacle, height there and signed clearance, to two decimal places. Positive clearance means it clears; negative means it hits. Retain unrounded values between steps.",
+          "givens": [
+            "ux",
+            "uy",
+            "g",
+            "d",
+            "wall"
+          ],
+          "targets": [
+            "t",
+            "y",
+            "margin"
+          ],
+          "steps": [
+            {
+              "target": "t",
+              "formula_choices": [
+                "t=d/u_x",
+                "t=d/u_y",
+                "t=2\\times d/u_x"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{d}}/{{ux}}",
+                "{{d}}/{{uy}}",
+                "2\\times {{d}}/{{ux}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "t={{d}}/{{ux}}={{t}}",
+              "hint": "First locate the event using horizontal motion.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "y",
+              "formula_choices": [
+                "y=u_y\\times t-g\\times t^2/2",
+                "y=u_y\\times t+g\\times t^2/2",
+                "y=u_y\\times t-g\\times t^2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}}\\times {{t}}-{{g}}\\times {{t}}^2/2",
+                "{{uy}}\\times {{t}}+{{g}}\\times {{t}}^2/2",
+                "{{uy}}\\times {{t}}-{{g}}\\times {{t}}^2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "y={{uy}}\\times {{t}}-{{g}}\\times {{t}}^2/2={{y}}",
+              "hint": "Vertical displacement must use the same event time.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "margin",
+              "formula_choices": [
+                "M=y-h",
+                "M=h-y",
+                "M=y+h"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{y}}-{{wall}}",
+                "{{wall}}-{{y}}",
+                "{{y}}+{{wall}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "M={{y}}-{{wall}}={{margin}}",
+              "hint": "Define clearance relative to the top of the obstacle.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "ux": 12,
+            "uy": 9,
+            "g": 10,
+            "d": 9,
+            "wall": 2,
+            "t": 0.75,
+            "y": 3.9375,
+            "margin": 1.9375
+          },
+          "options": {
+            "clearance": [
+              {
+                "value": 7.75,
+                "working": "4\\times ({{y}}-{{wall}}) = 7.75"
+              },
+              {
+                "value": -1.94,
+                "working": "{{wall}}-{{y}} = -1.94"
+              },
+              {
+                "value": 1.94,
+                "working": "{{y}}-{{wall}} = 1.94"
+              },
+              {
+                "value": 3.88,
+                "working": "2\\times ({{y}}-{{wall}}) = 3.88"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "clearance": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "ux": 10,
+            "uy": 8,
+            "g": 10,
+            "d": 10,
+            "wall": 4,
+            "t": 1.0,
+            "y": 3.0,
+            "margin": -1.0
+          },
+          "options": {
+            "clearance": [
+              {
+                "value": -4.0,
+                "working": "4\\times ({{y}}-{{wall}}) = -4.00"
+              },
+              {
+                "value": -8.0,
+                "working": "8\\times ({{y}}-{{wall}}) = -8.00"
+              },
+              {
+                "value": -0.12,
+                "working": "({{y}}-{{wall}})/8 = -0.12"
+              },
+              {
+                "value": -1.0,
+                "working": "{{y}}-{{wall}} = -1.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "clearance": 3
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "ux": 8,
+            "uy": 10,
+            "g": 10,
+            "d": 12,
+            "wall": 1.5,
+            "t": 1.5,
+            "y": 3.75,
+            "margin": 2.25
+          },
+          "options": {
+            "clearance": [
+              {
+                "value": 1.12,
+                "working": "({{y}}-{{wall}})/2 = 1.12"
+              },
+              {
+                "value": 0.28,
+                "working": "({{y}}-{{wall}})/8 = 0.28"
+              },
+              {
+                "value": 2.25,
+                "working": "{{y}}-{{wall}} = 2.25"
+              },
+              {
+                "value": 9.0,
+                "working": "4\\times ({{y}}-{{wall}}) = 9.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "clearance": 2
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_circular_period",
+      "title": "Period, speed and centripetal acceleration",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "r",
+          "label": "r",
+          "name": "radius",
+          "unit": "m"
+        },
+        {
+          "id": "period",
+          "label": "P",
+          "name": "period",
+          "unit": "s"
+        },
+        {
+          "id": "pi",
+          "label": "p",
+          "name": "stated pi value",
+          "unit": "1"
+        },
+        {
+          "id": "omega",
+          "label": "\\omega",
+          "name": "angular speed",
+          "unit": "rad/s"
+        },
+        {
+          "id": "v",
+          "label": "v",
+          "name": "speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "ac",
+          "label": "a_c",
+          "name": "centripetal acceleration",
+          "unit": "m/s^2"
+        }
+      ],
+      "variants": [
+        {
+          "id": "period_chain",
+          "stem": "A point moves uniformly on a circle of radius {{r}} m, taking {{period}} s per revolution. Use $\\pi={{pi}}$.",
+          "ask": "Find angular speed (rad/s), speed (m/s), centripetal acceleration (m/s^2), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "r",
+            "period",
+            "pi"
+          ],
+          "targets": [
+            "omega",
+            "v",
+            "ac"
+          ],
+          "steps": [
+            {
+              "target": "omega",
+              "formula_choices": [
+                "\\omega=2\\times p/P",
+                "\\omega=p/P",
+                "\\omega=4\\times p/P"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "2\\times {{pi}}/{{period}}",
+                "{{pi}}/{{period}}",
+                "4\\times {{pi}}/{{period}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "\\omega=2\\times {{pi}}/{{period}}={{omega}}",
+              "hint": "One complete revolution has 2 pi radians.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "v",
+              "formula_choices": [
+                "v=\\omega\\times r",
+                "v=2\\times \\omega\\times r",
+                "v=\\omega\\times r/2"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{omega}}\\times {{r}}",
+                "2\\times {{omega}}\\times {{r}}",
+                "{{omega}}\\times {{r}}/2"
+              ],
+              "correct_substitution_index": 0,
+              "working": "v={{omega}}\\times {{r}}={{v}}",
+              "hint": "Connect angular speed to the path speed.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "ac",
+              "formula_choices": [
+                "a_c=v^2/r",
+                "a_c=v^2/(2\\times r)",
+                "a_c=2\\times v^2/r"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{v}}^2/{{r}}",
+                "{{v}}^2/(2\\times {{r}})",
+                "2\\times {{v}}^2/{{r}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "a_c={{v}}^2/{{r}}={{ac}}",
+              "hint": "Its changing direction needs centripetal acceleration.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "r": 2,
+            "period": 4,
+            "pi": 3.14,
+            "omega": 1.57,
+            "v": 3.14,
+            "ac": 4.9298
+          },
+          "options": {
+            "period_chain": [
+              {
+                "value": 4.93,
+                "working": "{{v}}^2/{{r}} = 4.93"
+              },
+              {
+                "value": 1.23,
+                "working": "({{v}}^2/{{r}})/4 = 1.23"
+              },
+              {
+                "value": 9.86,
+                "working": "2\\times {{v}}^2/{{r}} = 9.86"
+              },
+              {
+                "value": 39.44,
+                "working": "8\\times ({{v}}^2/{{r}}) = 39.44"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "period_chain": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "r": 3,
+            "period": 5,
+            "pi": 3.14,
+            "omega": 1.256,
+            "v": 3.768,
+            "ac": 4.732608
+          },
+          "options": {
+            "period_chain": [
+              {
+                "value": -4.73,
+                "working": "-({{v}}^2/{{r}}) = -4.73"
+              },
+              {
+                "value": 1.18,
+                "working": "({{v}}^2/{{r}})/4 = 1.18"
+              },
+              {
+                "value": 2.37,
+                "working": "{{v}}^2/(2\\times {{r}}) = 2.37"
+              },
+              {
+                "value": 4.73,
+                "working": "{{v}}^2/{{r}} = 4.73"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "period_chain": 3
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "r": 1.5,
+            "period": 3,
+            "pi": 3.14,
+            "omega": 2.0933333333333333,
+            "v": 3.14,
+            "ac": 6.573066666666667
+          },
+          "options": {
+            "period_chain": [
+              {
+                "value": 13.15,
+                "working": "2\\times {{v}}^2/{{r}} = 13.15"
+              },
+              {
+                "value": 52.58,
+                "working": "8\\times ({{v}}^2/{{r}}) = 52.58"
+              },
+              {
+                "value": 6.57,
+                "working": "{{v}}^2/{{r}} = 6.57"
+              },
+              {
+                "value": 1.64,
+                "working": "({{v}}^2/{{r}})/4 = 1.64"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "period_chain": 2
+          },
+          "figures": []
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_velocity_graph",
+      "title": "Read flight from a velocity–time graph",
+      "version": 2,
+      "stage": 2,
+      "stage_reason": "Apply a definition, choose a relation, or connect two stages; level is not exam-calibrated.",
+      "quantities": [
+        {
+          "id": "uy",
+          "label": "u_y",
+          "name": "initial vertical velocity",
+          "unit": "m/s"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravity magnitude",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "vend",
+          "label": "v_e",
+          "name": "vertical velocity at the last plotted point",
+          "unit": "m/s"
+        },
+        {
+          "id": "tend",
+          "label": "t_e",
+          "name": "time of the last plotted point",
+          "unit": "s"
+        },
+        {
+          "id": "top",
+          "label": "t_p",
+          "name": "time of maximum height",
+          "unit": "s"
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "name": "total flight time",
+          "unit": "s"
+        },
+        {
+          "id": "H",
+          "label": "H",
+          "name": "height above launch",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "height",
+          "stem": "The graph shows vertical velocity against time for an ideal nonvertical projectile. It lands at its launch level. Use the numbered axes to read the launch velocity and the time-axis crossing. Read the acceleration magnitude from the slope before using a flight relation.",
+          "ask": "Find gravity magnitude (m/s^2), time of maximum height (s), height above launch (m), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "uy",
+            "vend",
+            "tend"
+          ],
+          "targets": [
+            "g",
+            "top",
+            "H"
+          ],
+          "steps": [
+            {
+              "target": "g",
+              "formula_choices": [
+                "g=(u_y-v_e)/t_e",
+                "g=(u_y+v_e)/t_e",
+                "g=(u_y-v_e)/(2\\times t_e)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "({{uy}}-{{vend}})/{{tend}}",
+                "({{uy}}+{{vend}})/{{tend}}",
+                "({{uy}}-{{vend}})/(2\\times {{tend}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "g=({{uy}}-{{vend}})/{{tend}}={{g}}",
+              "hint": "Read the velocity change and elapsed time from the line.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              },
+              "reasoning_after_choice": "The constant downward acceleration magnitude is the magnitude of the slope, $|\\Delta v_y/\\Delta t|$."
+            },
+            {
+              "target": "top",
+              "formula_choices": [
+                "t_p=u_y/g",
+                "t_p=2\\times u_y/g",
+                "t_p=u_y/(2\\times g)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}}/{{g}}",
+                "2\\times {{uy}}/{{g}}",
+                "{{uy}}/(2\\times {{g}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "t_p={{uy}}/{{g}}={{top}}",
+              "hint": "The time-axis crossing marks zero vertical velocity.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              },
+              "reasoning_after_choice": "The constant downward acceleration magnitude is the magnitude of the slope, $|\\Delta v_y/\\Delta t|$."
+            },
+            {
+              "target": "H",
+              "formula_choices": [
+                "H=u_y\\times t_p/2",
+                "H=u_y\\times t_p",
+                "H=u_y\\times t_p/4"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}}\\times {{top}}/2",
+                "{{uy}}\\times {{top}}",
+                "{{uy}}\\times {{top}}/4"
+              ],
+              "correct_substitution_index": 0,
+              "working": "H={{uy}}\\times {{top}}/2={{H}}",
+              "hint": "Height gained is the positive area under this graph.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              },
+              "reasoning_after_choice": "The constant downward acceleration magnitude is the magnitude of the slope, $|\\Delta v_y/\\Delta t|$."
+            }
+          ]
+        },
+        {
+          "id": "flight",
+          "stem": "The graph shows vertical velocity against time for an ideal nonvertical projectile, landing at its launch level. The straight line means constant vertical acceleration. Read the acceleration magnitude from the slope before using a flight relation.",
+          "ask": "Find gravity magnitude (m/s^2), total flight time (s), to two decimal places. Retain unrounded values between steps.",
+          "givens": [
+            "uy",
+            "vend",
+            "tend"
+          ],
+          "targets": [
+            "g",
+            "T"
+          ],
+          "steps": [
+            {
+              "target": "g",
+              "formula_choices": [
+                "g=(u_y-v_e)/t_e",
+                "g=(u_y+v_e)/t_e",
+                "g=(u_y-v_e)/(2\\times t_e)"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "({{uy}}-{{vend}})/{{tend}}",
+                "({{uy}}+{{vend}})/{{tend}}",
+                "({{uy}}-{{vend}})/(2\\times {{tend}})"
+              ],
+              "correct_substitution_index": 0,
+              "working": "g=({{uy}}-{{vend}})/{{tend}}={{g}}",
+              "hint": "Use the slope of the plotted line.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              },
+              "reasoning_after_choice": "The constant downward acceleration magnitude is the magnitude of the slope, $|\\Delta v_y/\\Delta t|$."
+            },
+            {
+              "target": "T",
+              "formula_choices": [
+                "T=2\\times u_y/g",
+                "T=u_y/g",
+                "T=4\\times u_y/g"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "2\\times {{uy}}/{{g}}",
+                "{{uy}}/{{g}}",
+                "4\\times {{uy}}/{{g}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "T=2\\times {{uy}}/{{g}}={{T}}",
+              "hint": "At the launch height, positive and negative areas cancel.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              },
+              "reasoning_after_choice": "The constant downward acceleration magnitude is the magnitude of the slope, $|\\Delta v_y/\\Delta t|$."
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "uy": 6,
+            "g": 10,
+            "top": 0.6,
+            "T": 1.2,
+            "H": 1.8,
+            "vend": -3.0,
+            "tend": 0.9
+          },
+          "options": {
+            "height": [
+              {
+                "value": 1.8,
+                "working": "{{uy}}\\times {{top}}/2 = 1.80"
+              },
+              {
+                "value": 0.9,
+                "working": "{{uy}}\\times {{top}}/4 = 0.90"
+              },
+              {
+                "value": 0.22,
+                "working": "({{uy}}\\times {{top}}/2)/8 = 0.22"
+              },
+              {
+                "value": 0.45,
+                "working": "({{uy}}\\times {{top}}/2)/4 = 0.45"
+              }
+            ],
+            "flight": [
+              {
+                "value": 0.6,
+                "working": "{{uy}}/{{g}} = 0.60"
+              },
+              {
+                "value": -1.2,
+                "working": "-(2\\times {{uy}}/{{g}}) = -1.20"
+              },
+              {
+                "value": 0.3,
+                "working": "(2\\times {{uy}}/{{g}})/4 = 0.30"
+              },
+              {
+                "value": 1.2,
+                "working": "2\\times {{uy}}/{{g}} = 1.20"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "height": 0,
+            "flight": 3
+          },
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "t (s)",
+                  "min": 0,
+                  "max": 0.9900000000000001,
+                  "ticks": 0.3
+                },
+                "y": {
+                  "label": "vertical velocity (m/s)",
+                  "min": -7.199999999999999,
+                  "max": 7.199999999999999,
+                  "ticks": 3.0
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "measured_line",
+                    "type": "line",
+                    "from": [
+                      0,
+                      6
+                    ],
+                    "to": [
+                      0.9,
+                      -3.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "values": {
+            "uy": 8,
+            "g": 10,
+            "top": 0.8,
+            "T": 1.6,
+            "H": 3.2,
+            "vend": -4.0,
+            "tend": 1.2
+          },
+          "options": {
+            "height": [
+              {
+                "value": 6.4,
+                "working": "{{uy}}\\times {{top}} = 6.40"
+              },
+              {
+                "value": 25.6,
+                "working": "8\\times ({{uy}}\\times {{top}}/2) = 25.60"
+              },
+              {
+                "value": 12.8,
+                "working": "4\\times ({{uy}}\\times {{top}}/2) = 12.80"
+              },
+              {
+                "value": 3.2,
+                "working": "{{uy}}\\times {{top}}/2 = 3.20"
+              }
+            ],
+            "flight": [
+              {
+                "value": 0.8,
+                "working": "{{uy}}/{{g}} = 0.80"
+              },
+              {
+                "value": 0.4,
+                "working": "(2\\times {{uy}}/{{g}})/4 = 0.40"
+              },
+              {
+                "value": 1.6,
+                "working": "2\\times {{uy}}/{{g}} = 1.60"
+              },
+              {
+                "value": -1.6,
+                "working": "-(2\\times {{uy}}/{{g}}) = -1.60"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "height": 3,
+            "flight": 2
+          },
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "t (s)",
+                  "min": 0,
+                  "max": 1.32,
+                  "ticks": 0.4
+                },
+                "y": {
+                  "label": "vertical velocity (m/s)",
+                  "min": -9.6,
+                  "max": 9.6,
+                  "ticks": 4.0
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "measured_line",
+                    "type": "line",
+                    "from": [
+                      0,
+                      8
+                    ],
+                    "to": [
+                      1.2,
+                      -4.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "values": {
+            "uy": 12,
+            "g": 10,
+            "top": 1.2,
+            "T": 2.4,
+            "H": 7.2,
+            "vend": -6.0,
+            "tend": 1.8
+          },
+          "options": {
+            "height": [
+              {
+                "value": 28.8,
+                "working": "4\\times ({{uy}}\\times {{top}}/2) = 28.80"
+              },
+              {
+                "value": 7.2,
+                "working": "{{uy}}\\times {{top}}/2 = 7.20"
+              },
+              {
+                "value": 57.6,
+                "working": "8\\times ({{uy}}\\times {{top}}/2) = 57.60"
+              },
+              {
+                "value": 14.4,
+                "working": "{{uy}}\\times {{top}} = 14.40"
+              }
+            ],
+            "flight": [
+              {
+                "value": 1.2,
+                "working": "{{uy}}/{{g}} = 1.20"
+              },
+              {
+                "value": 4.8,
+                "working": "4\\times {{uy}}/{{g}} = 4.80"
+              },
+              {
+                "value": 2.4,
+                "working": "2\\times {{uy}}/{{g}} = 2.40"
+              },
+              {
+                "value": 9.6,
+                "working": "4\\times (2\\times {{uy}}/{{g}}) = 9.60"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "height": 1,
+            "flight": 2
+          },
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "t (s)",
+                  "min": 0,
+                  "max": 1.9800000000000002,
+                  "ticks": 0.6
+                },
+                "y": {
+                  "label": "vertical velocity (m/s)",
+                  "min": -14.399999999999999,
+                  "max": 14.399999999999999,
+                  "ticks": 6.0
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "measured_line",
+                    "type": "line",
+                    "from": [
+                      0,
+                      12
+                    ],
+                    "to": [
+                      1.8,
+                      -6.0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "method": "Original authoring using established laws and the earlier original chapter specifications",
+        "reference_use": "Abstract reasoning/coverage study; no source wording, options, solution or figure copied",
+        "status": "in_review",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_vector_reasoning",
+      "kind": "decision",
+      "title": "Vector properties and implications",
+      "version": 1,
+      "stage": 2,
+      "stage_reason": "Interpret a representation or test an implication; no arithmetic tolerance.",
+      "items": [
+        {
+          "id": "displacement",
+          "problem": "Consider displacement in ordinary classical mechanics.",
+          "values": {},
+          "steps": [
+            {
+              "id": "classify",
+              "prompt": "Is this a scalar or a vector?",
+              "choices": [
+                "Scalar",
+                "Vector"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Displacement and acceleration are vectors; speed is a scalar. Magnitude alone does not specify a vector.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "quantity_classification",
+            "quantity": "displacement"
+          }
+        },
+        {
+          "id": "speed",
+          "problem": "Consider speed in ordinary classical mechanics.",
+          "values": {},
+          "steps": [
+            {
+              "id": "classify",
+              "prompt": "Is this a scalar or a vector?",
+              "choices": [
+                "Scalar",
+                "Vector"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Displacement and acceleration are vectors; speed is a scalar. Magnitude alone does not specify a vector.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "quantity_classification",
+            "quantity": "speed"
+          }
+        },
+        {
+          "id": "acceleration",
+          "problem": "Consider acceleration in ordinary classical mechanics.",
+          "values": {},
+          "steps": [
+            {
+              "id": "classify",
+              "prompt": "Is this a scalar or a vector?",
+              "choices": [
+                "Scalar",
+                "Vector"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Displacement and acceleration are vectors; speed is a scalar. Magnitude alone does not specify a vector.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "quantity_classification",
+            "quantity": "acceleration"
+          }
+        },
+        {
+          "id": "equal_magnitudes",
+          "problem": "Two nonzero vectors have equal magnitudes; their directions are unspecified.",
+          "values": {},
+          "steps": [
+            {
+              "id": "implications",
+              "prompt": "Select all statements that must be true.",
+              "choices": [
+                "They must be identical vectors.",
+                "They may point in opposite directions.",
+                "Their difference must be zero.",
+                "Their directions cannot be deduced from magnitudes alone."
+              ],
+              "answer": [
+                1,
+                3
+              ],
+              "multi": true,
+              "working": "Equal magnitudes allow many directions. For example, $\\vec B=-\\vec A$ has the same magnitude.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "equal_magnitude_implications"
+          }
+        },
+        {
+          "id": "perpendicular",
+          "problem": "Two nonzero vectors are perpendicular.",
+          "values": {},
+          "steps": [
+            {
+              "id": "relations",
+              "prompt": "Select every valid relation.",
+              "choices": [
+                "$\\vec A\\cdot\\vec B=0$",
+                "$|\\vec A+\\vec B|=|\\vec A-\\vec B|$",
+                "$\\vec A\\times\\vec B=0$",
+                "$|\\vec A+\\vec B|=|\\vec A|+|\\vec B|$"
+              ],
+              "answer": [
+                0,
+                1
+              ],
+              "multi": true,
+              "working": "The scalar product vanishes. Expanding squared sum/difference magnitudes gives equality; the nonzero perpendicular cross product does not vanish.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "perpendicular_relations"
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "reference_use": "Abstract pattern study only; original wording and diagrams",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_vector_diagrams",
+      "kind": "decision",
+      "title": "Read vector constructions",
+      "version": 1,
+      "stage": 2,
+      "stage_reason": "Interpret a representation or test an implication; no arithmetic tolerance.",
+      "items": [
+        {
+          "id": "triangle1",
+          "problem": "The diagram marks O, P and Q. Vector A runs from O to P, and vector B from P to Q. Both coordinate axes are labelled in the same units.",
+          "values": {},
+          "steps": [
+            {
+              "id": "sum",
+              "prompt": "Which directed segment represents A + B?",
+              "choices": [
+                "O → Q",
+                "Q → O",
+                "O → P",
+                "P → Q"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Joining consecutive displacements gives the direct displacement from their initial point O to final point Q.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "difference",
+              "prompt": "Which expression represents the vector from Q to O?",
+              "choices": [
+                "$\\vec A+\\vec B$",
+                "$-(\\vec A+\\vec B)$",
+                "$\\vec A-\\vec B$",
+                "$\\vec B-\\vec A$"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Reversing the direct displacement negates both components.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "x",
+                  "min": -6,
+                  "max": 8,
+                  "ticks": 2
+                },
+                "y": {
+                  "label": "y",
+                  "min": -7,
+                  "max": 7,
+                  "ticks": 2
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "A",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      2
+                    ],
+                    "label": "O to P"
+                  },
+                  {
+                    "id": "B",
+                    "type": "line",
+                    "from": [
+                      3,
+                      2
+                    ],
+                    "to": [
+                      5,
+                      1
+                    ],
+                    "label": "P to Q"
+                  },
+                  {
+                    "id": "O",
+                    "type": "point",
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "label": "O"
+                  },
+                  {
+                    "id": "P",
+                    "type": "point",
+                    "at": [
+                      3,
+                      2
+                    ],
+                    "label": "P"
+                  },
+                  {
+                    "id": "Q",
+                    "type": "point",
+                    "at": [
+                      5,
+                      1
+                    ],
+                    "label": "Q"
+                  }
+                ]
+              }
+            }
+          ],
+          "reference": {
+            "rule": "triangle_segments",
+            "A": [
+              3,
+              2
+            ],
+            "B": [
+              2,
+              -1
+            ]
+          }
+        },
+        {
+          "id": "triangle2",
+          "problem": "The diagram marks O, P and Q. Vector A runs from O to P, and vector B from P to Q. Both coordinate axes are labelled in the same units.",
+          "values": {},
+          "steps": [
+            {
+              "id": "sum",
+              "prompt": "Which directed segment represents A + B?",
+              "choices": [
+                "O → Q",
+                "Q → O",
+                "O → P",
+                "P → Q"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Joining consecutive displacements gives the direct displacement from their initial point O to final point Q.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "difference",
+              "prompt": "Which expression represents the vector from Q to O?",
+              "choices": [
+                "$\\vec A+\\vec B$",
+                "$-(\\vec A+\\vec B)$",
+                "$\\vec A-\\vec B$",
+                "$\\vec B-\\vec A$"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Reversing the direct displacement negates both components.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "x",
+                  "min": -6,
+                  "max": 8,
+                  "ticks": 2
+                },
+                "y": {
+                  "label": "y",
+                  "min": -7,
+                  "max": 7,
+                  "ticks": 2
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "A",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      -2,
+                      3
+                    ],
+                    "label": "O to P"
+                  },
+                  {
+                    "id": "B",
+                    "type": "line",
+                    "from": [
+                      -2,
+                      3
+                    ],
+                    "to": [
+                      2,
+                      4
+                    ],
+                    "label": "P to Q"
+                  },
+                  {
+                    "id": "O",
+                    "type": "point",
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "label": "O"
+                  },
+                  {
+                    "id": "P",
+                    "type": "point",
+                    "at": [
+                      -2,
+                      3
+                    ],
+                    "label": "P"
+                  },
+                  {
+                    "id": "Q",
+                    "type": "point",
+                    "at": [
+                      2,
+                      4
+                    ],
+                    "label": "Q"
+                  }
+                ]
+              }
+            }
+          ],
+          "reference": {
+            "rule": "triangle_segments",
+            "A": [
+              -2,
+              3
+            ],
+            "B": [
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "id": "triangle3",
+          "problem": "The diagram marks O, P and Q. Vector A runs from O to P, and vector B from P to Q. Both coordinate axes are labelled in the same units.",
+          "values": {},
+          "steps": [
+            {
+              "id": "sum",
+              "prompt": "Which directed segment represents A + B?",
+              "choices": [
+                "O → Q",
+                "Q → O",
+                "O → P",
+                "P → Q"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Joining consecutive displacements gives the direct displacement from their initial point O to final point Q.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "difference",
+              "prompt": "Which expression represents the vector from Q to O?",
+              "choices": [
+                "$\\vec A+\\vec B$",
+                "$-(\\vec A+\\vec B)$",
+                "$\\vec A-\\vec B$",
+                "$\\vec B-\\vec A$"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Reversing the direct displacement negates both components.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "x",
+                  "min": -6,
+                  "max": 8,
+                  "ticks": 2
+                },
+                "y": {
+                  "label": "y",
+                  "min": -7,
+                  "max": 7,
+                  "ticks": 2
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "A",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      -2
+                    ],
+                    "label": "O to P"
+                  },
+                  {
+                    "id": "B",
+                    "type": "line",
+                    "from": [
+                      4,
+                      -2
+                    ],
+                    "to": [
+                      3,
+                      -5
+                    ],
+                    "label": "P to Q"
+                  },
+                  {
+                    "id": "O",
+                    "type": "point",
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "label": "O"
+                  },
+                  {
+                    "id": "P",
+                    "type": "point",
+                    "at": [
+                      4,
+                      -2
+                    ],
+                    "label": "P"
+                  },
+                  {
+                    "id": "Q",
+                    "type": "point",
+                    "at": [
+                      3,
+                      -5
+                    ],
+                    "label": "Q"
+                  }
+                ]
+              }
+            }
+          ],
+          "reference": {
+            "rule": "triangle_segments",
+            "A": [
+              4,
+              -2
+            ],
+            "B": [
+              -1,
+              -3
+            ]
+          }
+        },
+        {
+          "id": "parallelogram1",
+          "problem": "The diagram is a parallelogram O–P–Q–R. Vector A is O → P and vector B is O → R. Both coordinate axes are labelled in the same units.",
+          "values": {},
+          "steps": [
+            {
+              "id": "diagonal",
+              "prompt": "Which directed diagonal represents A + B?",
+              "choices": [
+                "O → Q",
+                "Q → O",
+                "P → R",
+                "R → P"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "The sum is the diagonal from the common origin to the opposite corner.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "difference",
+              "prompt": "Which expression represents Q → O?",
+              "choices": [
+                "$\\vec A+\\vec B$",
+                "$-(\\vec A+\\vec B)$",
+                "$\\vec A-\\vec B$",
+                "$\\vec B-\\vec A$"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The reverse diagonal is the negative of the vector sum.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "x",
+                  "min": -6,
+                  "max": 8,
+                  "ticks": 2
+                },
+                "y": {
+                  "label": "y",
+                  "min": -7,
+                  "max": 7,
+                  "ticks": 2
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "A",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      2
+                    ]
+                  },
+                  {
+                    "id": "B",
+                    "type": "line",
+                    "from": [
+                      3,
+                      2
+                    ],
+                    "to": [
+                      5,
+                      1
+                    ]
+                  },
+                  {
+                    "id": "other_A",
+                    "type": "line",
+                    "from": [
+                      2,
+                      -1
+                    ],
+                    "to": [
+                      5,
+                      1
+                    ]
+                  },
+                  {
+                    "id": "other_B",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      -1
+                    ]
+                  },
+                  {
+                    "id": "O",
+                    "type": "point",
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "label": "O"
+                  },
+                  {
+                    "id": "P",
+                    "type": "point",
+                    "at": [
+                      3,
+                      2
+                    ],
+                    "label": "P"
+                  },
+                  {
+                    "id": "Q",
+                    "type": "point",
+                    "at": [
+                      5,
+                      1
+                    ],
+                    "label": "Q"
+                  },
+                  {
+                    "id": "R",
+                    "type": "point",
+                    "at": [
+                      2,
+                      -1
+                    ],
+                    "label": "R"
+                  }
+                ]
+              }
+            }
+          ],
+          "reference": {
+            "rule": "parallelogram_segments",
+            "A": [
+              3,
+              2
+            ],
+            "B": [
+              2,
+              -1
+            ]
+          }
+        },
+        {
+          "id": "parallelogram2",
+          "problem": "The diagram is a parallelogram O–P–Q–R. Vector A is O → P and vector B is O → R. Both coordinate axes are labelled in the same units.",
+          "values": {},
+          "steps": [
+            {
+              "id": "diagonal",
+              "prompt": "Which directed diagonal represents A + B?",
+              "choices": [
+                "O → Q",
+                "Q → O",
+                "P → R",
+                "R → P"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "The sum is the diagonal from the common origin to the opposite corner.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "difference",
+              "prompt": "Which expression represents Q → O?",
+              "choices": [
+                "$\\vec A+\\vec B$",
+                "$-(\\vec A+\\vec B)$",
+                "$\\vec A-\\vec B$",
+                "$\\vec B-\\vec A$"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The reverse diagonal is the negative of the vector sum.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "x",
+                  "min": -6,
+                  "max": 8,
+                  "ticks": 2
+                },
+                "y": {
+                  "label": "y",
+                  "min": -7,
+                  "max": 7,
+                  "ticks": 2
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "A",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      -2,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "B",
+                    "type": "line",
+                    "from": [
+                      -2,
+                      3
+                    ],
+                    "to": [
+                      2,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "other_A",
+                    "type": "line",
+                    "from": [
+                      4,
+                      1
+                    ],
+                    "to": [
+                      2,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "other_B",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      1
+                    ]
+                  },
+                  {
+                    "id": "O",
+                    "type": "point",
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "label": "O"
+                  },
+                  {
+                    "id": "P",
+                    "type": "point",
+                    "at": [
+                      -2,
+                      3
+                    ],
+                    "label": "P"
+                  },
+                  {
+                    "id": "Q",
+                    "type": "point",
+                    "at": [
+                      2,
+                      4
+                    ],
+                    "label": "Q"
+                  },
+                  {
+                    "id": "R",
+                    "type": "point",
+                    "at": [
+                      4,
+                      1
+                    ],
+                    "label": "R"
+                  }
+                ]
+              }
+            }
+          ],
+          "reference": {
+            "rule": "parallelogram_segments",
+            "A": [
+              -2,
+              3
+            ],
+            "B": [
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "id": "parallelogram3",
+          "problem": "The diagram is a parallelogram O–P–Q–R. Vector A is O → P and vector B is O → R. Both coordinate axes are labelled in the same units.",
+          "values": {},
+          "steps": [
+            {
+              "id": "diagonal",
+              "prompt": "Which directed diagonal represents A + B?",
+              "choices": [
+                "O → Q",
+                "Q → O",
+                "P → R",
+                "R → P"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "The sum is the diagonal from the common origin to the opposite corner.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "difference",
+              "prompt": "Which expression represents Q → O?",
+              "choices": [
+                "$\\vec A+\\vec B$",
+                "$-(\\vec A+\\vec B)$",
+                "$\\vec A-\\vec B$",
+                "$\\vec B-\\vec A$"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The reverse diagonal is the negative of the vector sum.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [
+            {
+              "tool": "graph",
+              "params": {
+                "x": {
+                  "label": "x",
+                  "min": -6,
+                  "max": 8,
+                  "ticks": 2
+                },
+                "y": {
+                  "label": "y",
+                  "min": -7,
+                  "max": 7,
+                  "ticks": 2
+                },
+                "grid": true,
+                "items": [
+                  {
+                    "id": "A",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      -2
+                    ]
+                  },
+                  {
+                    "id": "B",
+                    "type": "line",
+                    "from": [
+                      4,
+                      -2
+                    ],
+                    "to": [
+                      3,
+                      -5
+                    ]
+                  },
+                  {
+                    "id": "other_A",
+                    "type": "line",
+                    "from": [
+                      -1,
+                      -3
+                    ],
+                    "to": [
+                      3,
+                      -5
+                    ]
+                  },
+                  {
+                    "id": "other_B",
+                    "type": "line",
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      -1,
+                      -3
+                    ]
+                  },
+                  {
+                    "id": "O",
+                    "type": "point",
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "label": "O"
+                  },
+                  {
+                    "id": "P",
+                    "type": "point",
+                    "at": [
+                      4,
+                      -2
+                    ],
+                    "label": "P"
+                  },
+                  {
+                    "id": "Q",
+                    "type": "point",
+                    "at": [
+                      3,
+                      -5
+                    ],
+                    "label": "Q"
+                  },
+                  {
+                    "id": "R",
+                    "type": "point",
+                    "at": [
+                      -1,
+                      -3
+                    ],
+                    "label": "R"
+                  }
+                ]
+              }
+            }
+          ],
+          "reference": {
+            "rule": "parallelogram_segments",
+            "A": [
+              4,
+              -2
+            ],
+            "B": [
+              -1,
+              -3
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "reference_use": "Abstract pattern study only; original wording and diagrams",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_motion_reasoning",
+      "kind": "decision",
+      "title": "Velocity, acceleration and speed",
+      "version": 1,
+      "stage": 2,
+      "stage_reason": "Interpret a representation or test an implication; no arithmetic tolerance.",
+      "items": [
+        {
+          "id": "projectile1",
+          "problem": "An ideal projectile is rising. It was launched to the right. Gravity acts downward and air resistance is ignored.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which description fits its velocity direction?",
+              "choices": [
+                "Right and upward",
+                "Right, horizontal",
+                "Right and downward",
+                "Zero velocity"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Horizontal velocity remains positive; vertical velocity changes from upward through zero to downward.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does acceleration point?",
+              "choices": [
+                "Upward",
+                "Downward",
+                "Along velocity",
+                "It is zero"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The only acceleration in the stated model is downward gravity.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "speed",
+              "prompt": "At this instant, is its speed increasing, decreasing or momentarily not changing?",
+              "choices": [
+                "Increasing",
+                "Decreasing",
+                "Momentarily not changing"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The sign of $\\vec v\\cdot\\vec a$ gives the instantaneous change of speed.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "velocity_acceleration",
+            "velocity": [
+              8,
+              4
+            ],
+            "acceleration": [
+              0,
+              -10
+            ]
+          }
+        },
+        {
+          "id": "projectile2",
+          "problem": "An ideal nonvertical projectile is at its highest point. It was launched to the right. Gravity acts downward and air resistance is ignored.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which description fits its velocity direction?",
+              "choices": [
+                "Right and upward",
+                "Right, horizontal",
+                "Right and downward",
+                "Zero velocity"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Horizontal velocity remains positive; vertical velocity changes from upward through zero to downward.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does acceleration point?",
+              "choices": [
+                "Upward",
+                "Downward",
+                "Along velocity",
+                "It is zero"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The only acceleration in the stated model is downward gravity.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "speed",
+              "prompt": "At this instant, is its speed increasing, decreasing or momentarily not changing?",
+              "choices": [
+                "Increasing",
+                "Decreasing",
+                "Momentarily not changing"
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "The sign of $\\vec v\\cdot\\vec a$ gives the instantaneous change of speed.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "velocity_acceleration",
+            "velocity": [
+              8,
+              0
+            ],
+            "acceleration": [
+              0,
+              -10
+            ]
+          }
+        },
+        {
+          "id": "projectile3",
+          "problem": "An ideal projectile is falling. It was launched to the right. Gravity acts downward and air resistance is ignored.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which description fits its velocity direction?",
+              "choices": [
+                "Right and upward",
+                "Right, horizontal",
+                "Right and downward",
+                "Zero velocity"
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "Horizontal velocity remains positive; vertical velocity changes from upward through zero to downward.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does acceleration point?",
+              "choices": [
+                "Upward",
+                "Downward",
+                "Along velocity",
+                "It is zero"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "The only acceleration in the stated model is downward gravity.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "speed",
+              "prompt": "At this instant, is its speed increasing, decreasing or momentarily not changing?",
+              "choices": [
+                "Increasing",
+                "Decreasing",
+                "Momentarily not changing"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "The sign of $\\vec v\\cdot\\vec a$ gives the instantaneous change of speed.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "velocity_acceleration",
+            "velocity": [
+              8,
+              -4
+            ],
+            "acceleration": [
+              0,
+              -10
+            ]
+          }
+        },
+        {
+          "id": "circle",
+          "problem": "A point travels counterclockwise at constant nonzero speed on a circle. It is at the rightmost point.",
+          "values": {},
+          "steps": [
+            {
+              "id": "velocity",
+              "prompt": "Which way does its velocity point?",
+              "choices": [
+                "Up",
+                "Down",
+                "Right",
+                "Left"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Velocity is tangent in the stated direction of travel.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "acceleration",
+              "prompt": "Which way does its acceleration point?",
+              "choices": [
+                "Up",
+                "Down",
+                "Right",
+                "Left"
+              ],
+              "answer": [
+                3
+              ],
+              "multi": false,
+              "working": "For uniform circular motion it points towards the centre.",
+              "hint": "Check the definition or diagram before selecting."
+            },
+            {
+              "id": "why",
+              "prompt": "Why can acceleration exist at constant speed?",
+              "choices": [
+                "Its velocity direction changes.",
+                "Its speed must secretly increase.",
+                "Its acceleration is actually zero.",
+                "Its velocity is zero."
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "Acceleration is a change of the velocity vector, including direction changes.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "circle_rightmost",
+            "speed": 3,
+            "radius": 2
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "reference_use": "Abstract pattern study only; original wording and diagrams",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_assertion_reason",
+      "kind": "decision",
+      "title": "Judge statements and their reasons",
+      "version": 1,
+      "stage": 2,
+      "stage_reason": "Interpret a representation or test an implication; no arithmetic tolerance.",
+      "items": [
+        {
+          "id": "gravity_top",
+          "problem": "Assertion: At the highest point of an ideal nonvertical projectile, its acceleration is zero. Reason: Its vertical velocity is zero at that point.",
+          "values": {},
+          "steps": [
+            {
+              "id": "verdict",
+              "prompt": "Choose the correct verdict.",
+              "choices": [
+                "Both true; the reason explains the assertion.",
+                "Both true; the reason does not explain the assertion.",
+                "Assertion true; reason false.",
+                "Assertion false; reason true.",
+                "Both false."
+              ],
+              "answer": [
+                3
+              ],
+              "multi": false,
+              "working": "Gravity is still downward; zero vertical velocity does not remove acceleration.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "assertion_reason",
+            "case": "gravity_top"
+          }
+        },
+        {
+          "id": "circular",
+          "problem": "Assertion: A point can accelerate at constant nonzero speed. Reason: The direction of its velocity can change.",
+          "values": {},
+          "steps": [
+            {
+              "id": "verdict",
+              "prompt": "Choose the correct verdict.",
+              "choices": [
+                "Both true; the reason explains the assertion.",
+                "Both true; the reason does not explain the assertion.",
+                "Assertion true; reason false.",
+                "Assertion false; reason true.",
+                "Both false."
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "The changing velocity direction is itself a change of the velocity vector.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "assertion_reason",
+            "case": "circular"
+          }
+        },
+        {
+          "id": "uniform_line",
+          "problem": "Assertion: A point moving with a constant velocity vector has zero acceleration. Reason: Acceleration is the rate of change of the velocity vector.",
+          "values": {},
+          "steps": [
+            {
+              "id": "verdict",
+              "prompt": "Choose the correct verdict.",
+              "choices": [
+                "Both true; the reason explains the assertion.",
+                "Both true; the reason does not explain the assertion.",
+                "Assertion true; reason false.",
+                "Assertion false; reason true.",
+                "Both false."
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "The derivative of a constant vector is zero.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "assertion_reason",
+            "case": "uniform_line"
+          }
+        },
+        {
+          "id": "constant_speed",
+          "problem": "Assertion: Constant speed requires a constant velocity vector. Reason: Speed is the magnitude of velocity.",
+          "values": {},
+          "steps": [
+            {
+              "id": "verdict",
+              "prompt": "Choose the correct verdict.",
+              "choices": [
+                "Both true; the reason explains the assertion.",
+                "Both true; the reason does not explain the assertion.",
+                "Assertion true; reason false.",
+                "Assertion false; reason true.",
+                "Both false."
+              ],
+              "answer": [
+                3
+              ],
+              "multi": false,
+              "working": "The definition of speed is true, but a circular path is a counterexample to the assertion.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "assertion_reason",
+            "case": "constant_speed"
+          }
+        },
+        {
+          "id": "unrelated",
+          "problem": "Assertion: In uniform circular motion, velocity is perpendicular to acceleration. Reason: A nonzero vector and its negative have equal magnitudes.",
+          "values": {},
+          "steps": [
+            {
+              "id": "verdict",
+              "prompt": "Choose the correct verdict.",
+              "choices": [
+                "Both true; the reason explains the assertion.",
+                "Both true; the reason does not explain the assertion.",
+                "Assertion true; reason false.",
+                "Assertion false; reason true.",
+                "Both false."
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "Both statements are true; the magnitude of a vector and its negative does not explain centripetal acceleration.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "assertion_reason",
+            "case": "unrelated"
+          }
+        },
+        {
+          "id": "horizontal_apex",
+          "problem": "Assertion: At the apex of an ideal nonvertical projectile, horizontal velocity is nonzero. Reason: Gravity does not change any component of velocity.",
+          "values": {},
+          "steps": [
+            {
+              "id": "verdict",
+              "prompt": "Choose the correct verdict.",
+              "choices": [
+                "Both true; the reason explains the assertion.",
+                "Both true; the reason does not explain the assertion.",
+                "Assertion true; reason false.",
+                "Assertion false; reason true.",
+                "Both false."
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "Horizontal velocity remains nonzero, but gravity continuously changes vertical velocity.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "assertion_reason",
+            "case": "horizontal_apex"
+          }
+        },
+        {
+          "id": "both_false",
+          "problem": "Assertion: At the apex of an ideal nonvertical projectile, the whole velocity is zero. Reason: Gravity switches off when vertical velocity is zero.",
+          "values": {},
+          "steps": [
+            {
+              "id": "verdict",
+              "prompt": "Choose the correct verdict.",
+              "choices": [
+                "Both true; the reason explains the assertion.",
+                "Both true; the reason does not explain the assertion.",
+                "Assertion true; reason false.",
+                "Assertion false; reason true.",
+                "Both false."
+              ],
+              "answer": [
+                4
+              ],
+              "multi": false,
+              "working": "The horizontal velocity remains nonzero and downward gravity continues.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "assertion_reason",
+            "case": "both_false"
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "reference_use": "Abstract pattern study only; original wording and diagrams",
+        "paid_model_calls": 0
+      }
+    },
+    {
+      "id": "core_feasibility",
+      "kind": "decision",
+      "title": "Possible, unique or impossible",
+      "version": 1,
+      "stage": 2,
+      "stage_reason": "Interpret a representation or test an implication; no arithmetic tolerance.",
+      "items": [
+        {
+          "id": "range1",
+          "problem": "An ideal point projectile launches and lands at ground level at 12 m/s. Gravity is 10 m/s², air resistance is ignored and launch angles must lie strictly between 0° and 90°. The requested horizontal range is 10.08 m.",
+          "values": {},
+          "steps": [
+            {
+              "id": "possibility",
+              "prompt": "How many launch angles can achieve that range?",
+              "choices": [
+                "None",
+                "Exactly one",
+                "Exactly two",
+                "Every angle"
+              ],
+              "answer": [
+                2
+              ],
+              "multi": false,
+              "working": "$R=(u^2/g)\\sin(2\\theta)$. A positive range below the maximum gives two angles; the maximum gives one at 45°; a larger range is impossible.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "range_feasibility",
+            "u": 12,
+            "g": 10,
+            "R": 10.08
+          }
+        },
+        {
+          "id": "range2",
+          "problem": "An ideal point projectile launches and lands at ground level at 15 m/s. Gravity is 10 m/s², air resistance is ignored and launch angles must lie strictly between 0° and 90°. The requested horizontal range is 22.50 m.",
+          "values": {},
+          "steps": [
+            {
+              "id": "possibility",
+              "prompt": "How many launch angles can achieve that range?",
+              "choices": [
+                "None",
+                "Exactly one",
+                "Exactly two",
+                "Every angle"
+              ],
+              "answer": [
+                1
+              ],
+              "multi": false,
+              "working": "$R=(u^2/g)\\sin(2\\theta)$. A positive range below the maximum gives two angles; the maximum gives one at 45°; a larger range is impossible.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "range_feasibility",
+            "u": 15,
+            "g": 10,
+            "R": 22.5
+          }
+        },
+        {
+          "id": "range3",
+          "problem": "An ideal point projectile launches and lands at ground level at 10 m/s. Gravity is 10 m/s², air resistance is ignored and launch angles must lie strictly between 0° and 90°. The requested horizontal range is 12.00 m.",
+          "values": {},
+          "steps": [
+            {
+              "id": "possibility",
+              "prompt": "How many launch angles can achieve that range?",
+              "choices": [
+                "None",
+                "Exactly one",
+                "Exactly two",
+                "Every angle"
+              ],
+              "answer": [
+                0
+              ],
+              "multi": false,
+              "working": "$R=(u^2/g)\\sin(2\\theta)$. A positive range below the maximum gives two angles; the maximum gives one at 45°; a larger range is impossible.",
+              "hint": "Check the definition or diagram before selecting."
+            }
+          ],
+          "figures": [],
+          "reference": {
+            "rule": "range_feasibility",
+            "u": 10,
+            "g": 10,
+            "R": 12.0
+          }
+        }
+      ],
+      "provenance": {
+        "origin": "original",
+        "author": "Codex",
+        "reference_use": "Abstract pattern study only; original wording and diagrams",
+        "paid_model_calls": 0
+      }
+    }
+  ]
+}
