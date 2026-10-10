@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Bank Pilot</title>
+    <meta name="description" content="Local preview pilot: template-generated practice for Class 11 Physics, Motion in a Plane (projectile time of flight and range; velocity and acceleration directions). In review; nothing is sent to a server.">
+    <script>(function(){try{var t=localStorage.getItem("qx_theme")||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="notes.css?v=20">
+    <link rel="stylesheet" href="solve-guided.css?v=4">
+    <link rel="stylesheet" href="qb-solve.css?v=6">
+    <script defer src="math-core.js?v=1"></script>
+    <script defer src="math-quantity.js?v=12"></script>
+    <script defer src="math-formulas.js?v=7"></script>
+    <script defer src="solve-guided.js?v=8"></script>
+    <script defer src="qb-core.js?v=4"></script>
+    <script defer src="figures.js?v=20"></script>
+    <script defer src="qb-generic.js?v=5"></script>
+    <script defer src="qb-solve.js?v=6"></script>
+</head>
+<body><main class="qbp">
+<p class="qb-tag">Blueprint authoring experiment · separate from the frozen chapter</p>
+<h1>Original questions from a blueprint</h1>
+<p class="qbp-banner">In review. These 12 questions use a fixed checked physics plan and original Muse-drafted wording reviewed by Codex. Owner/subject approval is pending. Model calls happen during authoring; solving here makes no model call. Attempts stay in this browser.</p>
+<p class="qbp-links"><a href="qb-pilot.html">Frozen chapter pilot</a></p>
+<section id="draft-list" class="qbp-fam">Loading…</section><section id="qbp-act" class="gd qb"></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',async()=>{
+ const Q=window.QXQB,list=document.getElementById('draft-list'),box=document.getElementById('qbp-act');
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try {
+  const get=async f=>{const r=await fetch('data/qb/authoring-pilot/'+f);if(!r.ok)throw Error('Draft did not load');return r.json();};
+  const [t,pool,v]=await Promise.all([get('template.draft.json'),get('instances.draft.json'),get('validation.json')]);
+  if(Q.validateTemplate(t).length||v.independent_reference.failures.length||pool.instances.some(i=>Q.checkInstance(t,i).some(c=>!c.ok)))throw Error('Draft checks failed');
+  const open=(i,mode,fromRecord)=>{box.innerHTML='';QXQBSolve.mount(box,i,{mode,fromRecord,onFresh:(current,record)=>{const next=Q.freshFor(current,pool.instances,[]);if(next)open(next,'check',record.record_id);}});box.scrollIntoView();};
+  list.innerHTML='<h2>12 independently checked drafts</h2>'+pool.instances.map((i,k)=>`<article><h3>${k+1}. ${esc(i.context_label)} · seed ${i.seed}</h3><p>${esc(i.question.stem)}</p><p>${esc(i.question.ask)}</p><button class="gd-btn" data-i="${k}" data-mode="guided">Guided</button> <button class="gd-btn ghost" data-i="${k}" data-mode="check">On your own</button><details><summary>Reviewer: answer and working</summary><p>${esc(i.review.answer_line)}</p>${i.steps.flatMap(s=>s.parts.flatMap(p=>(p.worked||[]).map(w=>`<p>${esc(w)}</p>`))).join('')}</details></article>`).join('');
+  list.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(pool.instances[Number(b.dataset.i)],b.dataset.mode);});
+  if(window.renderMathInElement)renderMathInElement(list,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
+  window.QXAuthoringPilot={instances:pool.instances,open};
+ } catch(e){list.textContent=e.message;}
+});
+</script></body></html>

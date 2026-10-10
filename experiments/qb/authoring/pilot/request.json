@@ -1,0 +1,71 @@
+{
+  "blueprint": {
+    "concept": "ideal projectile trajectory",
+    "given": [
+      "horizontal launch component",
+      "vertical launch component",
+      "gravity"
+    ],
+    "ask": [
+      "two trajectory coefficients"
+    ],
+    "relations": [
+      "x=u_x*t",
+      "y=u_y*t-g*t^2/2",
+      "p=u_y/u_x",
+      "q=-g/(2*u_x^2)"
+    ],
+    "reasoning_steps": [
+      "choose horizontal time relation",
+      "substitute into vertical displacement",
+      "check coefficients and their units"
+    ],
+    "assumptions": [
+      "Positive horizontal launch velocity.",
+      "Coordinate origin is the launch point.",
+      "Uniform gravity downward and no drag."
+    ],
+    "representation": "two linked coefficient entries; optional existing projectile figure",
+    "misconceptions": [
+      "t=y/u_y ignores vertical acceleration",
+      "positive curvature assigns upward gravity"
+    ],
+    "variations": [
+      "find equation"
+    ]
+  },
+  "fields": {
+    "field0": {
+      "instruction": "Describe an idealized launch simulation. State the origin and axis directions, no air resistance, and all given placeholders. Use exactly {ux:num}, {uy:num}, {g:num}, maths in $...$. Do not state the trajectory equation or coefficients.",
+      "required_placeholders": [
+        "{ux:num}",
+        "{uy:num}",
+        "{g:num}"
+      ]
+    },
+    "field1": {
+      "instruction": "Describe a small laboratory projectile launcher. State the origin and axis directions, no air resistance, and all given placeholders. Use exactly {ux:num}, {uy:num}, {g:num}, maths in $...$. Do not state the trajectory equation or coefficients.",
+      "required_placeholders": [
+        "{ux:num}",
+        "{uy:num}",
+        "{g:num}"
+      ]
+    },
+    "field2": {
+      "instruction": "Ask students to give p and q in y=px+qx^2 to four decimal places; p is dimensionless and q is in inverse metres. Do not give their formulas or values.",
+      "required_placeholders": []
+    },
+    "field3": {
+      "instruction": "A short first hint: direct attention to horizontal motion, with no worked relation or numbers.",
+      "required_placeholders": []
+    },
+    "field4": {
+      "instruction": "A short first hint about replacing time using horizontal motion. Do not give p or any numerical coefficient.",
+      "required_placeholders": []
+    },
+    "field5": {
+      "instruction": "A short first hint encouraging a check of the downward acceleration sign in the squared-distance term. No numerical answer.",
+      "required_placeholders": []
+    }
+  }
+}
