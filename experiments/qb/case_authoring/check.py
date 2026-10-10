@@ -2,7 +2,7 @@
 import json, math, re
 from pathlib import Path
 from author import PROFILES
-from trace import trace_value
+from trace import trace_value,validate_trace,trace_dimensions
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -23,7 +23,7 @@ def reference(fid,v):
  raise ValueError('No independent checker registered for '+fid)
 
 def check(bank):
- errors=[];cases=0;questions=0;traces=0
+ errors=[];cases=0;questions=0;traces=0;collisions=0;ranks=[]
  if sorted(f['id'] for f in bank['families'])!=sorted(PROFILES):errors.append('Expected six registered families')
  for f in bank['families']:
   fid=f['id'];p=PROFILES[fid];qs={q['id']:q for q in f['quantities']}
@@ -43,6 +43,9 @@ def check(bank):
    if not refs.issubset(set(variant['givens'])):errors.append(fid+'/'+vid+': answer leak in question')
    available=set(variant['givens'])
    for step in variant['steps']:
+    if f['version']>=2:
+     grading=step.get('grading',{})
+     if not isinstance(grading.get('dp'),int) or not 0<=grading.get('dp',-1)<=8 or not 0<=grading.get('practice_percent',-1)<=10:errors.append(fid+'/'+vid+': invalid grading')
     if not set(re.findall(r'\{\{(\w+)\}\}',step['hint'])).issubset(available):errors.append(fid+'/'+vid+': answer leak in hint')
     available.add(step['target'])
     for key,idx in [('formula_choices','correct_formula_index'),('substitution_choices','correct_substitution_index')]:
@@ -63,7 +66,7 @@ def check(bank):
     if not 10<=v['R1']<=45:errors.append(name+': R1 bounds')
     for n in [1,2]:
      if abs(v['s'+str(n)]**2+v['c'+str(n)]**2-1)>1e-8:errors.append(name+': angle pair')
-   if fid=='horizontal_release' and not (v['h'] in [5,20,45] and 3<=v['u']<=12):errors.append(name+': release values')
+   if fid=='horizontal_release' and not (5<=v['h']<=50 and 3<=v['u']<=12):errors.append(name+': release values')
    if fid=='river' and not (2<=v['vb']<=8 and 0<v['vr']<v['vb'] and 30<=v['width']<=200):errors.append(name+': crossing values');continue
    try:expected=reference(fid,v)
    except (ValueError,ZeroDivisionError):errors.append(name+': unphysical inputs');continue
@@ -75,18 +78,30 @@ def check(bank):
     if len({round(o['value'],2) for o in opts})!=4:errors.append(name+'/'+vid+': duplicate options')
     hits=[i for i,o in enumerate(opts) if abs(o['value']-v[target])<0.0051]
     if hits!=[idx]:errors.append(name+'/'+vid+': answer key mismatch')
+    ranks.append(1+sum(o['value']<opts[idx]['value'] for o in opts))
     if any(len(o['working'])>200 for o in opts):errors.append(name+'/'+vid+': oversized option working')
     for o in opts:
      try:
-      result=trace_value(o['working'],v);traces+=1
+      result=validate_trace(o['working'],v,f['quantities'],target=target);traces+=1
       if abs(result-o['value'])>.0052:errors.append(name+'/'+vid+': option working disagrees with option')
+      if f['version']>=2:
+       dims={'1':(0,0,0),'N':(1,1,-2),'m':(0,1,0),'s':(0,0,1),'m/s':(0,1,-1),'m/s^2':(0,1,-2)}
+       if trace_dimensions(o['working'],f['quantities'])!=dims[qs[target]['unit']]:errors.append(name+'/'+vid+': option calculation has the wrong dimensions')
      except Exception as e:errors.append(name+'/'+vid+': unsupported option working: '+str(e))
     for step in variant['steps']:
      for tex,kind in [(step['working'],'working'),(step['substitution_choices'][step['correct_substitution_index']],'substitution'),(step['formula_choices'][step['correct_formula_index']],'formula')]:
       try:
-       result=trace_value(tex,v,f['quantities'],degrees=kind=='formula');traces+=1
+       result=validate_trace(tex,v,f['quantities'],degrees=kind=='formula',target=step['target']);traces+=1
        if abs(result-v[step['target']])>.0052:errors.append(name+'/'+vid+': '+kind+' disagrees with expected step')
       except Exception as e:errors.append(name+'/'+vid+': unsupported '+kind+': '+str(e))
+     if f['version']>=2:
+      for key,index,degrees in [('formula_choices','correct_formula_index',True),('substitution_choices','correct_substitution_index',False)]:
+       for choice_index,tex in enumerate(step[key]):
+        if choice_index==step[index]:continue
+        try:
+         wrong=trace_value(tex,v,f['quantities'],degrees=degrees)
+         if abs(wrong-v[step['target']])<.0052:errors.append(name+'/'+vid+': wrong method coincides with correct step');collisions+=1
+        except Exception as e:errors.append(name+'/'+vid+': unsupported wrong-method probe: '+str(e))
    for fig in c.get('figures',[]):
     if fig['tool']!='vectors':errors.append(name+': unregistered figure tool')
     if fid=='components':
@@ -104,7 +119,7 @@ def check(bank):
    for y in x:yield from texts(y)
  for s in texts(bank):
   if re.search(r'<(?:script|iframe|img)|javascript:|\\(?:href|url|htmlClass|htmlId|htmlData|includegraphics)',s,re.I):errors.append('Untrusted markup in author content')
- return {'families':len(bank['families']),'cases':cases,'questions':questions,'arithmetic_traces_checked':traces,'errors':errors,'independent_math_pass':not errors,'subject_approval':'pending','exam_difficulty':'uncalibrated','runtime_calculations':0}
+ return {'families':len(bank['families']),'cases':cases,'questions':questions,'arithmetic_traces_checked':traces,'wrong_method_collisions':collisions,'option_rank_counts':{str(i):ranks.count(i) for i in range(1,5)},'errors':errors,'independent_math_pass':not errors,'subject_approval':'pending','exam_difficulty':'uncalibrated','runtime_calculations':0}
 
 if __name__=='__main__':
  bank=json.loads((HERE/'bank.reviewed.json').read_text());result=check(bank)

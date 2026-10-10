@@ -17,6 +17,8 @@ def group(s,pos):
 def tex_expression(tex,values,quantities=(),degrees=False):
  # All substituted numbers are grouped, so 2{{h}} means 2*(h), not concatenation.
  s=re.sub(r'\{\{(\w+)\}\}',lambda m:'('+repr(values[m[1]])+')',tex)
+ if 'sine' in values and 'cosine' in values and isinstance(values['sine'],(int,float)):
+  s=s.replace(r'\tan\theta','('+repr(values['sine']/values['cosine'])+')')
  for q in sorted(quantities,key=lambda q:-len(q['label'])):
   label=q['label'];s=re.sub(r'(?<![A-Za-z])'+re.escape(label)+r'(?![A-Za-z])','('+repr(values[q['id']])+')',s)
  s=s.replace('\\left','').replace('\\right','').replace('\\,','').replace('\\times','*').replace('\\cdot','*')
@@ -66,3 +68,50 @@ def trace_value(tex,values,quantities=(),degrees=False):
  assignment=bool(re.fullmatch(r'(?:[A-Za-z]\w*(?:_\{[^}]+\})?|\{\{\w+\}\})',lhs))
  expression=pieces[1] if len(pieces)>1 and assignment else pieces[0]
  return evaluate(tex_expression(expression,values,quantities,degrees))
+
+def validate_trace(tex,values,quantities=(),degrees=False,target=None):
+ """Check the calculation AND every displayed equality, rejecting self references."""
+ pieces=[s.strip() for s in tex.split('=')]
+ assignment=bool(re.fullmatch(r'(?:[A-Za-z]\w*(?:_\{[^}]+\})?|\{\{\w+\}\})',pieces[0]))
+ expression=pieces[1] if len(pieces)>1 and assignment else pieces[0]
+ if target:
+  if '{{'+target+'}}' in expression:raise ValueError('Target used to compute itself')
+  label=next((q['label'] for q in quantities if q['id']==target),None)
+  symbolic=re.sub(r'\{\{\w+\}\}',' ',expression)
+  for q in sorted(quantities,key=lambda q:-len(q['label'])):
+   if q['id']!=target:symbolic=re.sub(r'(?<![A-Za-z])'+re.escape(q['label'])+r'(?![A-Za-z0-9_])',' ',symbolic)
+  if label and re.search(r'(?<![A-Za-z])'+re.escape(label)+r'(?![A-Za-z0-9_])',symbolic):raise ValueError('Target used to compute itself')
+ value=evaluate(tex_expression(expression,values,quantities,degrees))
+ if not math.isfinite(value):raise ValueError('Non-finite trace')
+ for displayed in pieces[2 if assignment else 1:]:
+  stated=evaluate(tex_expression(displayed,values,quantities,degrees))
+  if abs(stated-value)>.0052:raise ValueError('Printed equality disagrees with calculated value')
+ return value
+
+def trace_dimensions(tex,quantities):
+ """Authoring check: numeric option workings must have the requested dimensions."""
+ units={'1':(0,0,0),'deg':(0,0,0),'m':(0,1,0),'s':(0,0,1),'m/s':(0,1,-1),'m/s^2':(0,1,-2),'N':(1,1,-2)}
+ dimensions={q['id']:units[q['unit']] for q in quantities}
+ class Symbol:
+  def __init__(self,name):self.name=name
+  def __repr__(self):return self.name
+ expression=tex.split('=')[0]
+ code=tex_expression(expression,{k:Symbol(k) for k in dimensions},quantities)
+ def run(n):
+  if isinstance(n,ast.Constant) and type(n.value) in [int,float]:return (0,0,0)
+  if isinstance(n,ast.Name) and n.id in dimensions:return dimensions[n.id]
+  if isinstance(n,ast.UnaryOp):return run(n.operand)
+  if isinstance(n,ast.BinOp):
+   a,b=run(n.left),run(n.right)
+   if isinstance(n.op,(ast.Add,ast.Sub)):
+    if a!=b:raise ValueError('Adding quantities with different units')
+    return a
+   if isinstance(n.op,ast.Mult):return tuple(x+y for x,y in zip(a,b))
+   if isinstance(n.op,ast.Div):return tuple(x-y for x,y in zip(a,b))
+   if isinstance(n.op,ast.Pow) and isinstance(n.right,ast.Constant):return tuple(x*n.right.value for x in a)
+  if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and len(n.args)==1:
+   a=run(n.args[0])
+   if n.func.id=='sqrt':return tuple(x/2 for x in a)
+   if n.func.id in ['sin','cos','tan','sind','cosd','tand'] and a==(0,0,0):return a
+  raise ValueError('Unsupported dimensional expression')
+ return run(ast.parse(code,mode='eval').body)

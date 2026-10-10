@@ -1,27 +1,338 @@
 {
- "$schema":"https://json-schema.org/draft/2020-12/schema",
- "title":"Reviewed LLM-authored case bank",
- "type":"object",
- "required":["schema","status","chapter","families"],
- "properties":{
-  "schema":{"const":"qx-llm-cases/v1"},"status":{"const":"in_review"},"chapter":{"type":"string"},
-  "families":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/family"}}
- },
- "additionalProperties":false,
- "$defs":{
-  "family":{"type":"object","required":["id","title","version","stage","stage_reason","quantities","variants","cases","provenance"],"properties":{
-   "id":{"type":"string"},"title":{"type":"string"},"version":{"type":"integer","minimum":1},"stage":{"type":"integer","minimum":1},"stage_reason":{"type":"string"},"provenance":{"type":"object"},
-   "quantities":{"type":"array","items":{"type":"object","required":["id","label","name","unit"],"properties":{"id":{"type":"string"},"label":{"type":"string"},"name":{"type":"string"},"unit":{"type":"string"}},"additionalProperties":false}},
-   "variants":{"type":"array","items":{"$ref":"#/$defs/variant"}},"cases":{"type":"array","items":{"$ref":"#/$defs/case"}}
-  },"additionalProperties":false},
-  "variant":{"type":"object","required":["id","stem","ask","givens","targets","steps"],"properties":{
-   "id":{"type":"string"},"stem":{"type":"string"},"ask":{"type":"string"},"givens":{"type":"array","items":{"type":"string"}},"targets":{"type":"array","minItems":1,"items":{"type":"string"}},"steps":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/step"}}
-  },"additionalProperties":false},
-  "step":{"type":"object","required":["target","formula_choices","correct_formula_index","substitution_choices","correct_substitution_index","working","hint"],"properties":{
-   "target":{"type":"string"},"formula_choices":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"string"}},"correct_formula_index":{"type":"integer","minimum":0,"maximum":2},"substitution_choices":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"string"}},"correct_substitution_index":{"type":"integer","minimum":0,"maximum":2},"working":{"type":"string"},"hint":{"type":"string","maxLength":220}
-  },"additionalProperties":false},
-  "case":{"type":"object","required":["id","values","options","correct_option_index","figures"],"properties":{
-   "id":{"type":"string"},"values":{"type":"object","additionalProperties":{"type":"number"}},"options":{"type":"object","additionalProperties":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"object","required":["value","working"],"properties":{"value":{"type":"number"},"working":{"type":"string","maxLength":200}},"additionalProperties":false}}},"correct_option_index":{"type":"object","additionalProperties":{"type":"integer","minimum":0,"maximum":3}},"figures":{"type":"array","items":{"type":"object","required":["tool","params"],"properties":{"tool":{"type":"string"},"params":{"type":"object"}},"additionalProperties":false}}
-  },"additionalProperties":false}
- }
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed LLM-authored case bank",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "chapter",
+    "families"
+  ],
+  "properties": {
+    "schema": {
+      "const": "qx-llm-cases/v1"
+    },
+    "status": {
+      "const": "in_review"
+    },
+    "chapter": {
+      "type": "string"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "family": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "version",
+        "stage",
+        "stage_reason",
+        "quantities",
+        "variants",
+        "cases",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stage_reason": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "quantities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "name",
+              "unit"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "version": {
+                "minimum": 2
+              }
+            },
+            "required": [
+              "version"
+            ]
+          },
+          "then": {
+            "properties": {
+              "variants": {
+                "items": {
+                  "properties": {
+                    "steps": {
+                      "items": {
+                        "required": [
+                          "grading"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "variant": {
+      "type": "object",
+      "required": [
+        "id",
+        "stem",
+        "ask",
+        "givens",
+        "targets",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "stem": {
+          "type": "string"
+        },
+        "ask": {
+          "type": "string"
+        },
+        "givens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "target",
+        "formula_choices",
+        "correct_formula_index",
+        "substitution_choices",
+        "correct_substitution_index",
+        "working",
+        "hint"
+      ],
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "formula_choices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "correct_formula_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "substitution_choices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "correct_substitution_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "working": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "grading": {
+          "type": "object",
+          "required": [
+            "dp",
+            "practice_percent"
+          ],
+          "properties": {
+            "dp": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "practice_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "near_zero_below": {
+              "type": "number",
+              "minimum": 0
+            },
+            "absolute_tolerance": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "reasoning_after_choice": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "values",
+        "options",
+        "correct_option_index",
+        "figures"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "value",
+                "working"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "working": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "correct_option_index": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tool",
+              "params"
+            ],
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }

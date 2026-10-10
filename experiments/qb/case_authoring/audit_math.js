@@ -6,7 +6,7 @@ const bank=require('./bank.reviewed.json');let count=0,errors=[];
 function add(tex){try{katex.renderToString(tex,{throwOnError:true,trust:c=>c.command==='\\htmlClass',strict:'ignore'});count++;}catch(e){errors.push({tex,error:e.message});}}
 for(const f of bank.families)for(const c of f.cases)for(const v of f.variants){
  const i=QXLLMCaseFlow.compile(f,c,v.id);
- for(const m of i.flow.moves)for(const s of [m.text,...(m.lines||[]),...(m.ask?.choices||[])].filter(Boolean)){
+ for(const m of i.flow.moves)for(const s of [m.text,m.say,m.ask?.prompt,...(m.lines||[]),...(m.ask?.choices||[]),...(m.ask?.hints||[])].filter(Boolean)){
   const hits=[...s.matchAll(/\$([^$]+)\$/g)];if(hits.length)hits.forEach(x=>add(x[1]));else if(m.lines?.includes(s))add(s);
  }
  for(const o of c.options[v.id])add(QXLLMCaseFlow.fill(o.working,c.values));

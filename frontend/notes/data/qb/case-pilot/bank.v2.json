@@ -1,0 +1,1705 @@
+{
+  "schema": "qx-llm-cases/v1",
+  "status": "in_review",
+  "chapter": "Class 11 Physics \u2014 Motion in a Plane",
+  "families": [
+    {
+      "id": "components",
+      "title": "Force Components",
+      "quantities": [
+        {
+          "id": "F",
+          "label": "F",
+          "name": "force magnitude",
+          "unit": "N"
+        },
+        {
+          "id": "theta",
+          "label": "\\theta",
+          "name": "direction angle",
+          "unit": "deg"
+        },
+        {
+          "id": "Fx",
+          "label": "F_x",
+          "name": "x-component of force",
+          "unit": "N"
+        },
+        {
+          "id": "Fy",
+          "label": "F_y",
+          "name": "y-component of force",
+          "unit": "N"
+        }
+      ],
+      "variants": [
+        {
+          "id": "x",
+          "stem": "A force with magnitude {{F}} N acts at {{theta}} degrees anticlockwise from the positive x-axis.",
+          "ask": "Find the signed x-component in N to two decimal places.",
+          "givens": [
+            "F",
+            "theta"
+          ],
+          "targets": [
+            "Fx"
+          ],
+          "steps": [
+            {
+              "target": "Fx",
+              "formula_choices": [
+                "F_x = F \\cos \\theta",
+                "F_x = F \\sin \\theta",
+                "F_x = F \\tan \\theta"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{F}} \\sin {{theta}}^\\circ",
+                "{{F}} \\cos {{theta}}^\\circ",
+                "{{F}} \\tan {{theta}}^\\circ"
+              ],
+              "correct_substitution_index": 1,
+              "working": "{{F}} \\cos({{theta}}^\\circ) = {{Fx}}",
+              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "y",
+          "stem": "A force with magnitude {{F}} N acts at {{theta}} degrees anticlockwise from the positive x-axis.",
+          "ask": "Find the signed y-component in N to two decimal places.",
+          "givens": [
+            "F",
+            "theta"
+          ],
+          "targets": [
+            "Fy"
+          ],
+          "steps": [
+            {
+              "target": "Fy",
+              "formula_choices": [
+                "F_y = F \\cos \\theta",
+                "F_y = F \\tan \\theta",
+                "F_y = F \\sin \\theta"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{F}} \\sin {{theta}}^\\circ",
+                "{{F}} \\cos {{theta}}^\\circ",
+                "{{F}} \\tan {{theta}}^\\circ"
+              ],
+              "correct_substitution_index": 0,
+              "working": "{{F}} \\sin({{theta}}^\\circ) = {{Fy}}",
+              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "F": 20,
+            "theta": 30,
+            "Fx": 17.3205,
+            "Fy": 10
+          },
+          "options": {
+            "x": [
+              {
+                "value": 10,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00"
+              },
+              {
+                "value": 11.55,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55"
+              },
+              {
+                "value": 17.32,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32"
+              },
+              {
+                "value": 3.09,
+                "working": "{{F}} \\cos({{theta}}) = 3.09"
+              }
+            ],
+            "y": [
+              {
+                "value": 10,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 10.00"
+              },
+              {
+                "value": 17.32,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = 17.32"
+              },
+              {
+                "value": 11.55,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 11.55"
+              },
+              {
+                "value": -19.76,
+                "working": "{{F}} \\sin({{theta}}) = -19.76"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 2,
+            "y": 0
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 20,
+                    "angle": 30,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "values": {
+            "F": 25,
+            "theta": 120,
+            "Fx": -12.5,
+            "Fy": 21.6506
+          },
+          "options": {
+            "x": [
+              {
+                "value": 21.65,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65"
+              },
+              {
+                "value": -12.5,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50"
+              },
+              {
+                "value": -43.3,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = -43.30"
+              },
+              {
+                "value": 12.5,
+                "working": "-{{F}} \\cos({{theta}}^\\circ) = 12.50"
+              }
+            ],
+            "y": [
+              {
+                "value": -12.5,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -12.50"
+              },
+              {
+                "value": -21.65,
+                "working": "-{{F}} \\sin({{theta}}^\\circ) = -21.65"
+              },
+              {
+                "value": 14.52,
+                "working": "{{F}} \\sin({{theta}}) = 14.52"
+              },
+              {
+                "value": 21.65,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = 21.65"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 1,
+            "y": 3
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 25,
+                    "angle": 120,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "values": {
+            "F": 32,
+            "theta": 210,
+            "Fx": -27.7128,
+            "Fy": -16
+          },
+          "options": {
+            "x": [
+              {
+                "value": -27.71,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71"
+              },
+              {
+                "value": -16,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00"
+              },
+              {
+                "value": 18.48,
+                "working": "{{F}} \\tan({{theta}}^\\circ) = 18.48"
+              },
+              {
+                "value": 27.71,
+                "working": "-{{F}} \\cos({{theta}}^\\circ) = 27.71"
+              }
+            ],
+            "y": [
+              {
+                "value": -27.71,
+                "working": "{{F}} \\cos({{theta}}^\\circ) = -27.71"
+              },
+              {
+                "value": 16,
+                "working": "-{{F}} \\sin({{theta}}^\\circ) = 16.00"
+              },
+              {
+                "value": -16,
+                "working": "{{F}} \\sin({{theta}}^\\circ) = -16.00"
+              },
+              {
+                "value": 14.97,
+                "working": "{{F}} \\sin({{theta}}) = 14.97"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "x": 0,
+            "y": 2
+          },
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "F",
+                    "magnitude": 32,
+                    "angle": 210,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ]
+        }
+      ],
+      "stage": 1,
+      "stage_reason": "Single relation, then signs from the stated direction.",
+      "version": 2,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.3",
+          "4.4"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
+      }
+    },
+    {
+      "id": "circular",
+      "title": "Centripetal Acceleration",
+      "quantities": [
+        {
+          "id": "v",
+          "label": "v",
+          "name": "speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "r",
+          "label": "r",
+          "name": "radius",
+          "unit": "m"
+        },
+        {
+          "id": "ac",
+          "label": "a_c",
+          "name": "centripetal acceleration",
+          "unit": "m/s^2"
+        }
+      ],
+      "variants": [
+        {
+          "id": "acceleration",
+          "stem": "An object in uniform circular motion moves with speed {{v}} m/s on a circle of radius {{r}} m.",
+          "ask": "Find the magnitude of centripetal acceleration in m/s^2 to two decimal places.",
+          "givens": [
+            "v",
+            "r"
+          ],
+          "targets": [
+            "ac"
+          ],
+          "steps": [
+            {
+              "target": "ac",
+              "formula_choices": [
+                "a_c=\\frac{v^2}{2r}",
+                "a_c=\\frac{v^2}{r}",
+                "a_c=\\frac{4v^2}{r}"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "\\frac{{{v}}^2}{2\\times {{r}}}",
+                "\\frac{{{v}}^2}{{{r}}}",
+                "\\frac{4\\times {{v}}^2}{{{r}}}"
+              ],
+              "correct_substitution_index": 1,
+              "working": "{{v}}^2 / {{r}} = {{ac}}",
+              "hint": "The acceleration depends on speed and the curvature of the path. Check which relationship has acceleration units.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "v": 4.5,
+            "r": 3.5,
+            "ac": 5.7857142857
+          },
+          "options": {
+            "acceleration": [
+              {
+                "value": 5.79,
+                "working": "{{v}}^2 / {{r}} = 5.79"
+              },
+              {
+                "value": 11.57,
+                "working": "{{v}}^2 / ({{r}}/2) = 11.57"
+              },
+              {
+                "value": 23.14,
+                "working": "(2{{v}})^2 / {{r}} = 23.14"
+              },
+              {
+                "value": 52.07,
+                "working": "(3{{v}})^2 / {{r}} = 52.07"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "acceleration": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "v": 6.4,
+            "r": 7.5,
+            "ac": 5.4613333333
+          },
+          "options": {
+            "acceleration": [
+              {
+                "value": 1.37,
+                "working": "{{v}}^2 / (4{{r}}) = 1.37"
+              },
+              {
+                "value": 2.73,
+                "working": "{{v}}^2 / (2{{r}}) = 2.73"
+              },
+              {
+                "value": 5.46,
+                "working": "{{v}}^2 / {{r}} = 5.46"
+              },
+              {
+                "value": 21.85,
+                "working": "(2{{v}})^2 / {{r}} = 21.85"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "acceleration": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "v": 5.5,
+            "r": 3,
+            "ac": 10.0833333333
+          },
+          "options": {
+            "acceleration": [
+              {
+                "value": 5.04,
+                "working": "{{v}}^2 / (2{{r}}) = 5.04"
+              },
+              {
+                "value": 10.08,
+                "working": "{{v}}^2 / {{r}} = 10.08"
+              },
+              {
+                "value": 20.17,
+                "working": "{{v}}^2 / ({{r}}/2) = 20.17"
+              },
+              {
+                "value": 40.33,
+                "working": "(2{{v}})^2 / {{r}} = 40.33"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "acceleration": 1
+          },
+          "figures": []
+        }
+      ],
+      "stage": 1,
+      "stage_reason": "Apply one circular-motion relation.",
+      "version": 2,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.14",
+          "4.16"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
+      }
+    },
+    {
+      "id": "projectile",
+      "title": "Projectile time and range",
+      "quantities": [
+        {
+          "id": "u",
+          "label": "u",
+          "name": "launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "sine",
+          "label": "\\sin\\theta",
+          "name": "sine of launch angle",
+          "unit": "1"
+        },
+        {
+          "id": "cosine",
+          "label": "\\cos\\theta",
+          "name": "cosine of launch angle",
+          "unit": "1"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravitational acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "ux",
+          "label": "u_x",
+          "name": "horizontal launch component",
+          "unit": "m/s"
+        },
+        {
+          "id": "uy",
+          "label": "u_y",
+          "name": "vertical launch component",
+          "unit": "m/s"
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "name": "time of flight",
+          "unit": "s"
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "name": "horizontal range",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "flight_time",
+          "stem": "A projectile is launched from ground level with speed {{u}} m/s. The sine of the launch angle is {{sine}} and the cosine is {{cosine}}. Gravitational acceleration is {{g}} m/s^2 and air resistance is negligible. The projectile lands at the same level as launch.",
+          "ask": "Find the total flight time in seconds to two decimal places.",
+          "givens": [
+            "u",
+            "sine",
+            "cosine",
+            "g"
+          ],
+          "targets": [
+            "T"
+          ],
+          "steps": [
+            {
+              "target": "uy",
+              "formula_choices": [
+                "u_y = u \\sin\\theta",
+                "u_y = u \\cos\\theta",
+                "u_y = u \\tan\\theta"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{u}} \\times {{cosine}}",
+                "{{u}} / {{sine}}",
+                "{{u}} \\times {{sine}}"
+              ],
+              "correct_substitution_index": 2,
+              "working": "{{u}} \\times {{sine}} = {{uy}}",
+              "hint": "Find vertical component from {{u}} and {{sine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "T",
+              "formula_choices": [
+                "T = u_y / g",
+                "T = 2 u_y / g",
+                "T = 2 u_x / g"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "2 \\times {{uy}} / {{g}}",
+                "{{uy}} / {{g}}",
+                "2 \\times {{ux}} / {{g}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "2 \\times {{uy}} / {{g}} = {{T}}",
+              "hint": "Use symmetry of vertical motion to get total time from {{uy}} and {{g}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "range",
+          "stem": "A projectile is launched from ground level with speed {{u}} m/s. The sine of the launch angle is {{sine}} and the cosine is {{cosine}}. Gravitational acceleration is {{g}} m/s^2 and air resistance is negligible. It lands at the same horizontal level as launch.",
+          "ask": "Find the horizontal range in metres to two decimal places.",
+          "givens": [
+            "u",
+            "sine",
+            "cosine",
+            "g"
+          ],
+          "targets": [
+            "R"
+          ],
+          "steps": [
+            {
+              "target": "ux",
+              "formula_choices": [
+                "u_x = u \\sin\\theta",
+                "u_x = u / \\cos\\theta",
+                "u_x = u \\cos\\theta"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{u}} \\times {{sine}}",
+                "{{u}} \\times {{cosine}}",
+                "{{u}} / {{cosine}}"
+              ],
+              "correct_substitution_index": 1,
+              "working": "{{u}} \\times {{cosine}} = {{ux}}",
+              "hint": "Find horizontal component from {{u}} and {{cosine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "uy",
+              "formula_choices": [
+                "u_y = u \\cos\\theta",
+                "u_y = u \\tan\\theta",
+                "u_y = u \\sin\\theta"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{u}} \\times {{sine}}",
+                "{{u}} \\times {{cosine}}",
+                "{{u}} / {{sine}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "{{u}} \\times {{sine}} = {{uy}}",
+              "hint": "Find vertical component from {{u}} and {{sine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "T",
+              "formula_choices": [
+                "T = 2 u_y / g",
+                "T = u_y / g",
+                "T = u_x / g"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{uy}} / {{g}}",
+                "2 \\times {{uy}} / {{g}}",
+                "2 \\times {{ux}} / {{g}}"
+              ],
+              "correct_substitution_index": 1,
+              "working": "2 \\times {{uy}} / {{g}} = {{T}}",
+              "hint": "Use vertical motion symmetry to get total time from {{uy}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
+            },
+            {
+              "target": "R",
+              "formula_choices": [
+                "R = u_y T",
+                "R = u_x T",
+                "R = u_x T / 2"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "{{uy}} \\times {{T}}",
+                "{{u}} \\times {{T}}",
+                "{{ux}} \\times {{T}}"
+              ],
+              "correct_substitution_index": 2,
+              "working": "{{ux}} \\times {{T}} = {{R}}",
+              "hint": "Use constant horizontal velocity to get range from {{ux}} and {{T}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "u": 20,
+            "sine": 0.6,
+            "cosine": 0.8,
+            "g": 10,
+            "ux": 16,
+            "uy": 12,
+            "T": 2.4,
+            "R": 38.4
+          },
+          "options": {
+            "flight_time": [
+              {
+                "value": 1.2,
+                "working": "{{uy}} / {{g}} = 1.20"
+              },
+              {
+                "value": 3.2,
+                "working": "2 \\times {{ux}} / {{g}} = 3.20"
+              },
+              {
+                "value": 2.4,
+                "working": "2 \\times {{uy}} / {{g}} = 2.40"
+              },
+              {
+                "value": 2.0,
+                "working": "{{u}} / {{g}} = 2.00"
+              }
+            ],
+            "range": [
+              {
+                "value": 38.4,
+                "working": "{{ux}}\\times {{T}} = 38.40"
+              },
+              {
+                "value": 28.8,
+                "working": "{{uy}}\\times {{T}} = 28.80"
+              },
+              {
+                "value": 19.2,
+                "working": "{{ux}}\\times {{T}}/2 = 19.20"
+              },
+              {
+                "value": 14.4,
+                "working": "{{uy}}\\times {{T}}/2 = 14.40"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "flight_time": 2,
+            "range": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "u": 10,
+            "sine": 0.8,
+            "cosine": 0.6,
+            "g": 10,
+            "ux": 6,
+            "uy": 8,
+            "T": 1.6,
+            "R": 9.6
+          },
+          "options": {
+            "flight_time": [
+              {
+                "value": 1.6,
+                "working": "2 \\times {{uy}} / {{g}} = 1.60"
+              },
+              {
+                "value": 0.8,
+                "working": "{{uy}} / {{g}} = 0.80"
+              },
+              {
+                "value": 1.2,
+                "working": "2 \\times {{ux}} / {{g}} = 1.20"
+              },
+              {
+                "value": 1.0,
+                "working": "{{u}} / {{g}} = 1.00"
+              }
+            ],
+            "range": [
+              {
+                "value": 12.8,
+                "working": "{{uy}} \\times {{T}} = 12.80"
+              },
+              {
+                "value": 16.0,
+                "working": "{{u}} \\times {{T}} = 16.00"
+              },
+              {
+                "value": 9.6,
+                "working": "{{ux}} \\times {{T}} = 9.60"
+              },
+              {
+                "value": 4.8,
+                "working": "{{ux}} \\times {{T}} / 2 = 4.80"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "flight_time": 0,
+            "range": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "u": 25,
+            "sine": 0.28,
+            "cosine": 0.96,
+            "g": 10,
+            "ux": 24,
+            "uy": 7,
+            "T": 1.4,
+            "R": 33.6
+          },
+          "options": {
+            "flight_time": [
+              {
+                "value": 0.7,
+                "working": "{{uy}} / {{g}} = 0.70"
+              },
+              {
+                "value": 4.8,
+                "working": "2 \\times {{ux}} / {{g}} = 4.80"
+              },
+              {
+                "value": 2.5,
+                "working": "{{u}} / {{g}} = 2.50"
+              },
+              {
+                "value": 1.4,
+                "working": "2 \\times {{uy}} / {{g}} = 1.40"
+              }
+            ],
+            "range": [
+              {
+                "value": 9.8,
+                "working": "{{uy}} \\times {{T}} = 9.80"
+              },
+              {
+                "value": 33.6,
+                "working": "{{ux}} \\times {{T}} = 33.60"
+              },
+              {
+                "value": 35.0,
+                "working": "{{u}} \\times {{T}} = 35.00"
+              },
+              {
+                "value": 16.8,
+                "working": "{{ux}} \\times {{T}} / 2 = 16.80"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "flight_time": 3,
+            "range": 1
+          },
+          "figures": []
+        }
+      ],
+      "stage": 2,
+      "stage_reason": "Resolve launch velocity, then connect vertical and horizontal motion.",
+      "version": 2,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.11",
+          "4.17"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
+      }
+    },
+    {
+      "id": "horizontal_release",
+      "title": "Horizontal Release Landing",
+      "quantities": [
+        {
+          "id": "u",
+          "label": "u",
+          "name": "horizontal launch speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "h",
+          "label": "h",
+          "name": "release height",
+          "unit": "m"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "name": "gravitational acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "id": "t",
+          "label": "t",
+          "name": "flight time",
+          "unit": "s"
+        },
+        {
+          "id": "x",
+          "label": "x",
+          "name": "horizontal landing distance",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "landing_distance",
+          "stem": "A simulation releases a small particle horizontally at {{u}} m/s from a height of {{h}} m above a level surface. Its initial vertical velocity is zero. Ignore air resistance and take g = {{g}} m/s^2.",
+          "ask": "Find the flight time in seconds and the horizontal landing distance in metres. Give each to two decimal places.",
+          "givens": [
+            "u",
+            "h",
+            "g"
+          ],
+          "targets": [
+            "t",
+            "x"
+          ],
+          "steps": [
+            {
+              "target": "t",
+              "formula_choices": [
+                "t=\\frac{h}{u}",
+                "t=\\sqrt{\\frac{2h}{g}}",
+                "t=\\sqrt{\\frac{h}{g}}"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "\\sqrt{\\frac{{{h}}}{{{g}}}}",
+                "\\frac{{{h}}}{{{u}}}",
+                "\\sqrt{\\frac{2\\times {{h}}}{{{g}}}}"
+              ],
+              "correct_substitution_index": 2,
+              "working": "t=\\sqrt{\\frac{2\\times {{h}}}{{{g}}}}={{t}}",
+              "hint": "Analyse vertical motion starting from rest using {{h}} and {{g}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            },
+            {
+              "target": "x",
+              "formula_choices": [
+                "x=u\\times t",
+                "x=2u\\times t",
+                "x=\\frac{u^2}{g}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{u}}\\times {{t}}",
+                "2\\times {{u}}\\times {{t}}",
+                "\\frac{{{u}}^2}{{{g}}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "x={{u}}\\times {{t}}={{x}}",
+              "hint": "Use constant horizontal speed {{u}} during time {{t}} with no air resistance.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "c1",
+          "values": {
+            "u": 4.5,
+            "h": 11.25,
+            "g": 10,
+            "t": 1.5,
+            "x": 6.75
+          },
+          "options": {
+            "landing_distance": [
+              {
+                "value": 6.75,
+                "working": "{{u}}\\times {{t}} = 6.75"
+              },
+              {
+                "value": 13.5,
+                "working": "2{{u}}\\times {{t}} = 13.50"
+              },
+              {
+                "value": 2.02,
+                "working": "{{u}}^2/{{g}} = 2.02"
+              },
+              {
+                "value": 4.77,
+                "working": "{{u}}\\sqrt{ {{h}}/{{g}} } = 4.77"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "landing_distance": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c2",
+          "values": {
+            "u": 7,
+            "h": 20,
+            "g": 10,
+            "t": 2,
+            "x": 14
+          },
+          "options": {
+            "landing_distance": [
+              {
+                "value": 14,
+                "working": "{{u}}\\times {{t}} = 14.00"
+              },
+              {
+                "value": 28,
+                "working": "2{{u}}\\times {{t}} = 28.00"
+              },
+              {
+                "value": 7.0,
+                "working": "{{u}}\\times {{t}}/2 = 7.00"
+              },
+              {
+                "value": 9.9,
+                "working": "{{u}}\\sqrt{ {{h}}/{{g}} } = 9.90"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "landing_distance": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "u": 11,
+            "h": 45,
+            "g": 10,
+            "t": 3,
+            "x": 33
+          },
+          "options": {
+            "landing_distance": [
+              {
+                "value": 33,
+                "working": "{{u}}\\times {{t}} = 33.00"
+              },
+              {
+                "value": 12.1,
+                "working": "{{u}}^2/{{g}} = 12.10"
+              },
+              {
+                "value": 6.05,
+                "working": "{{u}}^2/(2{{g}}) = 6.05"
+              },
+              {
+                "value": 23.33,
+                "working": "{{u}}\\sqrt{ {{h}}/{{g}} } = 23.33"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "landing_distance": 0
+          },
+          "figures": []
+        }
+      ],
+      "stage": 2,
+      "stage_reason": "Choose the physical time from vertical motion, then use horizontal motion.",
+      "version": 2,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.24"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
+      }
+    },
+    {
+      "id": "range_comparison",
+      "title": "Projectile Range Comparison",
+      "quantities": [
+        {
+          "id": "R1",
+          "label": "R_{1}",
+          "name": "first range",
+          "unit": "m"
+        },
+        {
+          "id": "s1",
+          "label": "s_{1}",
+          "name": "sine factor of first launch",
+          "unit": "1"
+        },
+        {
+          "id": "c1",
+          "label": "c_{1}",
+          "name": "cosine factor of first launch",
+          "unit": "1"
+        },
+        {
+          "id": "s2",
+          "label": "s_{2}",
+          "name": "sine factor of second launch",
+          "unit": "1"
+        },
+        {
+          "id": "c2",
+          "label": "c_{2}",
+          "name": "cosine factor of second launch",
+          "unit": "1"
+        },
+        {
+          "id": "ratio",
+          "label": "r",
+          "name": "range ratio",
+          "unit": "1"
+        },
+        {
+          "id": "R2",
+          "label": "R_{2}",
+          "name": "second range",
+          "unit": "m"
+        }
+      ],
+      "variants": [
+        {
+          "id": "new_range",
+          "stem": "The same projectile is launched twice over level ground with the same speed and no air resistance. The first launch has range {{R1}} m with sine factor {{s1}} and cosine factor {{c1}}. The second launch has sine factor {{s2}} and cosine factor {{c2}}.",
+          "ask": "Using {{R1}}, {{s1}}, {{c1}}, {{s2}} and {{c2}}, find the second range in metres to 2 decimal places.",
+          "givens": [
+            "R1",
+            "s1",
+            "c1",
+            "s2",
+            "c2"
+          ],
+          "targets": [
+            "R2"
+          ],
+          "steps": [
+            {
+              "target": "ratio",
+              "formula_choices": [
+                "r=\\frac{s_{2}}{s_{1}}",
+                "r=\\frac{s_{2} c_{2}}{s_{1} c_{1}}",
+                "r=\\frac{c_{2}}{c_{1}}"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "{{s2}}/{{s1}}",
+                "{{c2}}/{{c1}}",
+                "({{s2}}\\times {{c2}})/({{s1}}\\times {{c1}})"
+              ],
+              "correct_substitution_index": 2,
+              "working": "r = ({{s2}} \\times {{c2}})/({{s1}} \\times {{c1}}) = {{ratio}}",
+              "hint": "Write a range relation for each launch. Which quantities are shared and cancel in their ratio?",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              },
+              "reasoning_after_choice": "$R=u^2\\sin(2\\theta)/g$. The launch speed and gravity are shared, so $R_2/R_1=\\sin(2\\theta_2)/\\sin(2\\theta_1)=s_2c_2/(s_1c_1)$."
+            },
+            {
+              "target": "R2",
+              "formula_choices": [
+                "R_{2}=R_{1}\\frac{s_{2}}{c_{2}}",
+                "R_{2}=R_{1}\\frac{c_{2}}{s_{2}}",
+                "R_{2}=R_{1}\\times r"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{R1}}\\times {{ratio}}",
+                "{{R1}}\\times {{s2}}/{{c2}}",
+                "{{R1}}\\times {{c2}}/{{s2}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "R_{2} = {{R1}} \\times {{ratio}} = {{R2}}",
+              "hint": "Multiply the first range by the ratio.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "rc1",
+          "values": {
+            "R1": 24,
+            "s1": 0.6,
+            "c1": 0.8,
+            "s2": 0.8,
+            "c2": 0.6,
+            "ratio": 1,
+            "R2": 24
+          },
+          "options": {
+            "new_range": [
+              {
+                "value": 24,
+                "working": "{{R1}}\\times {{ratio}} = 24.00"
+              },
+              {
+                "value": 19.2,
+                "working": "{{R1}}\\times {{s2}} = 19.20"
+              },
+              {
+                "value": 14.4,
+                "working": "{{R1}}\\times {{c2}} = 14.40"
+              },
+              {
+                "value": 11.52,
+                "working": "{{R1}}\\times {{s2}}\\times {{c2}} = 11.52"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "new_range": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "rc2",
+          "values": {
+            "R1": 28,
+            "s1": 0.28,
+            "c1": 0.96,
+            "s2": 0.6,
+            "c2": 0.8,
+            "ratio": 1.7857142857,
+            "R2": 50
+          },
+          "options": {
+            "new_range": [
+              {
+                "value": 50.0,
+                "working": "{{R1}}\\times {{ratio}} = 50.00"
+              },
+              {
+                "value": 15.68,
+                "working": "{{R1}}/{{ratio}} = 15.68"
+              },
+              {
+                "value": 13.44,
+                "working": "{{R1}}\\times {{s2}}\\times {{c2}} = 13.44"
+              },
+              {
+                "value": 21.0,
+                "working": "{{R1}}\\times {{s2}}/{{c2}} = 21.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "new_range": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "rc3",
+          "values": {
+            "R1": 35,
+            "s1": 0.6,
+            "c1": 0.8,
+            "s2": 0.28,
+            "c2": 0.96,
+            "ratio": 0.56,
+            "R2": 19.6
+          },
+          "options": {
+            "new_range": [
+              {
+                "value": 19.6,
+                "working": "{{R1}}\\times {{ratio}} = 19.60"
+              },
+              {
+                "value": 62.5,
+                "working": "{{R1}}/{{ratio}} = 62.50"
+              },
+              {
+                "value": 120.0,
+                "working": "{{R1}}\\times {{c2}}/{{s2}} = 120.00"
+              },
+              {
+                "value": 75.0,
+                "working": "{{R1}}\\times {{s1}}/{{s2}} = 75.00"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "new_range": 0
+          },
+          "figures": []
+        }
+      ],
+      "stage": 3,
+      "stage_reason": "Compare two launches and eliminate an unknown shared speed.",
+      "version": 2,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.5",
+          "4.11"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
+      }
+    },
+    {
+      "id": "river",
+      "title": "River Crossing Boat",
+      "quantities": [
+        {
+          "id": "vb",
+          "label": "v_{b}",
+          "name": "boat speed relative to water",
+          "unit": "m/s"
+        },
+        {
+          "id": "vr",
+          "label": "v_{r}",
+          "name": "river current speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "width",
+          "label": "w",
+          "name": "river width",
+          "unit": "m"
+        },
+        {
+          "id": "td",
+          "label": "t_{d}",
+          "name": "perpendicular heading crossing time",
+          "unit": "s"
+        },
+        {
+          "id": "drift",
+          "label": "d",
+          "name": "downstream drift distance",
+          "unit": "m"
+        },
+        {
+          "id": "cross_speed",
+          "label": "v_{c}",
+          "name": "direct crossing cross-river speed",
+          "unit": "m/s"
+        },
+        {
+          "id": "to",
+          "label": "t_{o}",
+          "name": "direct crossing time",
+          "unit": "s"
+        }
+      ],
+      "variants": [
+        {
+          "id": "drift",
+          "stem": "A motor boat with speed {{vb}} m/s relative to water crosses a river of width {{width}} m with parallel banks. The steady downstream current is {{vr}} m/s. The boat heads perpendicular to the banks and drifts downstream.",
+          "ask": "Find the crossing time in seconds and downstream drift in metres, both to two decimal places.",
+          "givens": [
+            "vb",
+            "vr",
+            "width"
+          ],
+          "targets": [
+            "td",
+            "drift"
+          ],
+          "steps": [
+            {
+              "target": "td",
+              "formula_choices": [
+                "t_{d} = w / v_{b}",
+                "t_{d} = w / v_{r}",
+                "t_{d} = w \\times v_{b}"
+              ],
+              "correct_formula_index": 0,
+              "substitution_choices": [
+                "{{width}} / {{vr}}",
+                "{{width}} / {{vb}}",
+                "{{width}} \\times {{vb}}"
+              ],
+              "correct_substitution_index": 1,
+              "working": "t_{d} = {{width}} / {{vb}} = {{td}}",
+              "hint": "Across-river progress depends only on the across-river component.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            },
+            {
+              "target": "drift",
+              "formula_choices": [
+                "d = v_{r} / t_{d}",
+                "d = v_{b} \\times t_{d}",
+                "d = v_{r} \\times t_{d}"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{vr}} \\times {{td}}",
+                "{{vb}} \\times {{td}}",
+                "{{vr}} / {{td}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "d = {{vr}} \\times {{td}} = {{drift}}",
+              "hint": "Downstream drift grows with time in the current.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "opposite_time",
+          "stem": "A motor boat with speed {{vb}} m/s relative to water crosses a river of width {{width}} m with parallel banks. The steady downstream current is {{vr}} m/s. The boat is steered upstream so as to land directly opposite the starting point.",
+          "ask": "Find the cross-river speed in m/s and crossing time in seconds, both to two decimal places.",
+          "givens": [
+            "vb",
+            "vr",
+            "width"
+          ],
+          "targets": [
+            "cross_speed",
+            "to"
+          ],
+          "steps": [
+            {
+              "target": "cross_speed",
+              "formula_choices": [
+                "v_{c} = v_{b} - v_{r}",
+                "v_{c} = \\sqrt{ v_{b}^{2} - v_{r}^{2} }",
+                "v_{c} = \\sqrt{ v_{b}^{2} + v_{r}^{2} }"
+              ],
+              "correct_formula_index": 1,
+              "substitution_choices": [
+                "{{vb}} - {{vr}}",
+                "\\sqrt{ {{vb}}^{2} - {{vr}}^{2} }",
+                "\\sqrt{ {{vb}}^{2} + {{vr}}^{2} }"
+              ],
+              "correct_substitution_index": 1,
+              "working": "v_{c} = \\sqrt{ {{vb}}^{2} - {{vr}}^{2} } = {{cross_speed}}",
+              "hint": "The upstream component must cancel the current.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            },
+            {
+              "target": "to",
+              "formula_choices": [
+                "t_{o} = w \\times v_{c}",
+                "t_{o} = w / v_{b}",
+                "t_{o} = w / v_{c}"
+              ],
+              "correct_formula_index": 2,
+              "substitution_choices": [
+                "{{width}} / {{cross_speed}}",
+                "{{width}} / {{vb}}",
+                "{{width}} \\times {{cross_speed}}"
+              ],
+              "correct_substitution_index": 0,
+              "working": "t_{o} = {{width}} / {{cross_speed}} = {{to}}",
+              "hint": "Use the component that moves the boat across the river, rather than its full speed relative to water.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "rv1",
+          "values": {
+            "vb": 5,
+            "vr": 3,
+            "width": 120,
+            "td": 24,
+            "drift": 72,
+            "cross_speed": 4,
+            "to": 30
+          },
+          "options": {
+            "drift": [
+              {
+                "value": 72,
+                "working": "{{vr}}\\times {{td}} = 72.00"
+              },
+              {
+                "value": 120,
+                "working": "{{vb}}\\times {{td}} = 120.00"
+              },
+              {
+                "value": 45.0,
+                "working": "{{vr}}\\times {{width}}/({{vb}}+{{vr}}) = 45.00"
+              },
+              {
+                "value": 90,
+                "working": "{{vr}}\\times {{to}} = 90.00"
+              }
+            ],
+            "opposite_time": [
+              {
+                "value": 24,
+                "working": "{{width}} / {{vb}} = 24.00"
+              },
+              {
+                "value": 40,
+                "working": "{{width}} / {{vr}} = 40.00"
+              },
+              {
+                "value": 30,
+                "working": "{{width}} / {{cross_speed}} = 30.00"
+              },
+              {
+                "value": 20.58,
+                "working": "{{width}} / \\sqrt{ {{vb}}^{2} + {{vr}}^{2} } = 20.58"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "drift": 0,
+            "opposite_time": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "rv2",
+          "values": {
+            "vb": 6.5,
+            "vr": 2.5,
+            "width": 156,
+            "td": 24,
+            "drift": 60,
+            "cross_speed": 6,
+            "to": 26
+          },
+          "options": {
+            "drift": [
+              {
+                "value": 60.0,
+                "working": "{{vr}}\\times {{td}} = 60.00"
+              },
+              {
+                "value": 156.0,
+                "working": "{{vb}}\\times {{td}} = 156.00"
+              },
+              {
+                "value": 97.5,
+                "working": "{{vr}}\\times {{width}}/({{vb}}-{{vr}}) = 97.50"
+              },
+              {
+                "value": 65.0,
+                "working": "{{vr}}\\times {{to}} = 65.00"
+              }
+            ],
+            "opposite_time": [
+              {
+                "value": 26,
+                "working": "{{width}} / {{cross_speed}} = 26.00"
+              },
+              {
+                "value": 24,
+                "working": "{{width}} / {{vb}} = 24.00"
+              },
+              {
+                "value": 62.4,
+                "working": "{{width}} / {{vr}} = 62.40"
+              },
+              {
+                "value": 22.4,
+                "working": "{{width}} / \\sqrt{ {{vb}}^{2} + {{vr}}^{2} } = 22.40"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "drift": 0,
+            "opposite_time": 0
+          },
+          "figures": []
+        },
+        {
+          "id": "rv3",
+          "values": {
+            "vb": 5,
+            "vr": 4,
+            "width": 60,
+            "td": 12,
+            "drift": 48,
+            "cross_speed": 3,
+            "to": 20
+          },
+          "options": {
+            "drift": [
+              {
+                "value": 48,
+                "working": "{{vr}}\\times {{td}} = 48.00"
+              },
+              {
+                "value": 60,
+                "working": "{{vb}}\\times {{td}} = 60.00"
+              },
+              {
+                "value": 26.67,
+                "working": "{{vr}}\\times {{width}}/({{vb}}+{{vr}}) = 26.67"
+              },
+              {
+                "value": 80,
+                "working": "{{vr}}\\times {{to}} = 80.00"
+              }
+            ],
+            "opposite_time": [
+              {
+                "value": 12,
+                "working": "{{width}} / {{vb}} = 12.00"
+              },
+              {
+                "value": 20,
+                "working": "{{width}} / {{cross_speed}} = 20.00"
+              },
+              {
+                "value": 15,
+                "working": "{{width}} / {{vr}} = 15.00"
+              },
+              {
+                "value": 9.37,
+                "working": "{{width}} / \\sqrt{ {{vb}}^{2} + {{vr}}^{2} } = 9.37"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "drift": 0,
+            "opposite_time": 1
+          },
+          "figures": []
+        }
+      ],
+      "stage": 3,
+      "stage_reason": "Distinguish headings and combine perpendicular velocity components.",
+      "version": 2,
+      "provenance": {
+        "origin": "original LLM-authored case family, editorially reviewed",
+        "exemplar_consulted": true,
+        "source_items": [
+          "4.34"
+        ],
+        "source_text_sent": false,
+        "subject_approval": "pending",
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
+      }
+    }
+  ]
+}

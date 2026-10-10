@@ -2,6 +2,10 @@
 
 This is the user's revised architecture, separate from the earlier calculation-driven chapter pool. **The LLM supplies every case value, answer, option and working.** Browser tools only bind supplied data, render figures, display stored steps and compare student responses with supplied answers. The browser loads neither `math-core.js` nor `solve-build.js` and makes no model/API/database call.
 
+## Current trial: reviewed version 2
+
+The first reviewed bank is archived in `archive/bank.reviewed.v1.json` and browser `bank.v1.json`. `repair.py` writes reviewed v2 cases with no additional model call; its field-level edits are in `fixes.review.json`. Read `FIXES.md` for the review findings, changes and remaining scope. Original provider requests/replies, the v1 cost report and the 29 original review edits remain unchanged.
+
 ## Delivered trial
 
 - Six blueprint families, nine variants, eighteen linked case sets, **27 questions**. All `in_review`; owner/subject approval remains pending.
@@ -18,7 +22,7 @@ This is the user's revised architecture, separate from the earlier calculation-d
 
 `llm-case-flow.js` maps reviewed case data to these existing moves. Formula colours are based on supplied quantity roles; a found intermediate becomes known for the next stage. Figure `vectors` receives the supplied magnitude/angle; geometry is drawn, not inferred from prose. Numerical comparison and display formatting do not derive a physics answer. No generated code, `eval`, HTML or privileged TeX is accepted from the model.
 
-Guided final numerical steps may use a 5% practice range. Component steps, intermediate calculations and MCQs use no percentage tolerance. A supplied wrong-option value is checked before "close". Guided first-try correctness, hints/retries, close completion and independent answers are recorded separately; none is labelled mastery. Independent multi-part questions require the earlier requested numeric values as well as the final MCQ. Numeric input supports the stated unit or a bare number; broader equivalent-unit/fraction parsing is not built in this trial.
+Guided final numerical steps may use a 5% practice range explicitly stored per step; intermediate/current-step targets are red and other unknowns amber. Component steps, intermediate calculations and MCQs use no percentage tolerance. A small neighbourhood of each supplied wrong-option value is checked before "close", capped to avoid overlapping the correct-answer region. Sign feedback takes priority. A numeric worked answer becomes available after two misses and is recorded as shown. Guided first-try correctness, hints/retries, close completion and independent answers are recorded separately; none is labelled mastery. Independent multi-part questions are submitted together. Before successful completion, feedback is neutral and does not reveal workings or confirm a single correct part. Each requested quantity has its own retry history; asking for guided help retains those histories and ends the independent attempt. Independent multi-part questions require the earlier requested numeric values as well as the final MCQ. Both guided and independent numeric entry use the same checker. It accepts fractions, Unicode minus and compatible units registered for this chapter. Formatting zeros do not affect correctness; numerical agreement still follows the stated precision. The registry is finite and will need extension for other quantities.
 
 ## Authoring and review
 
@@ -33,7 +37,7 @@ Raw requests and replies remain under `runs/`. `review.py` deterministically app
 From the repository root:
 
 ```sh
-python experiments/qb/case_authoring/review.py
+python experiments/qb/case_authoring/repair.py
 python experiments/qb/case_authoring/check.py
 cp experiments/qb/case_authoring/bank.reviewed.json frontend/notes/data/qb/case-pilot/bank.json
 python experiments/notes_gen/tests/test_llm_case_authoring.py
@@ -42,7 +46,7 @@ QB_CHROMIUM_EXECUTABLE=/usr/bin/chromium python experiments/notes_gen/tests/llm_
 python -m http.server 8014 --directory frontend
 ```
 
-Open `/notes/llm-case-pilot.html`. All 27 guided flows, wrong/retry/hint, close, independent retry, all requested answers, phone width and actual coloured KaTeX have been exercised. Browser dependencies may require the platform's Chromium library path. The existing chapter's 380 served questions remain separate and unchanged.
+Open `/notes/llm-case-pilot.html`. The offline browser suite exercises all 27 guided flows, wrong-answer probes, hints, numeric worked steps, close completion, independent multi-part attempts, help records, old-question reopening and phone layout. Set `QB_KATEX_DIR` to a local KaTeX dist directory for the rendering test; without it, that test is explicitly skipped. Screenshots use optional `QB_SCREENSHOT_DIR`, not a hard-coded workspace. Browser dependencies may require the platform's Chromium library path. The existing chapter's 380 served questions remain separate and unchanged. Saved completed question records can reopen the same snapshot or the archived v1 question as a new attempt; this is not restoration of an unfinished step.
 
 ## Costs, time and next use
 

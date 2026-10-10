@@ -29,6 +29,8 @@
      if(new Set(options.map(o=>o.value.toFixed(2))).size!==4)errors.push(f.id+': duplicate rounded options');
      if([...variant.givens,...variant.targets,...variant.steps.map(s=>s.target)].some(k=>!quantities.has(k)))errors.push(f.id+': unknown quantity reference');
      for(const s of variant.steps){
+      if(f.version>=2 && (!s.grading || !Number.isInteger(s.grading.dp) || s.grading.dp<0 || s.grading.dp>8 || !Number.isFinite(s.grading.practice_percent) || s.grading.practice_percent<0 || s.grading.practice_percent>10))errors.push(f.id+': invalid step grading');
+      if(s.grading?.practice_percent>0 && Math.abs(c.values[s.target])<= (s.grading.near_zero_below||0) && !Number.isFinite(s.grading.absolute_tolerance))errors.push(f.id+': near-zero tolerance needs an absolute setting');
       for(const [list,idx]of[['formula_choices','correct_formula_index'],['substitution_choices','correct_substitution_index']]){
        if(!Array.isArray(s[list])||s[list].length!==3||new Set(s[list]).size!==3||!Number.isInteger(s[idx])||s[idx]<0||s[idx]>=3)errors.push(f.id+': invalid step choices');
       }
@@ -75,16 +77,18 @@
   }
   const moves=[{kind:'match',tag:'Identify the givens and what to find',rows,asked:true}];
   variant.steps.forEach((s,k)=>{
-   const target=q(s.target), formulas=s.formula_choices.map(t=>paint(t,f,known,targetSet));
-   moves.push({kind:'board',tag:'Choose a relationship',asked:true,rows:[],ask:choice('Choose the relationship for '+target.name+'.',formulas.map(t=>'$'+t+'$'),s.correct_formula_index,seed+10+k,[fill(s.hint,values)])});
+   const target=q(s.target), stepTargets=new Set([s.target]), formulas=s.formula_choices.map(t=>paint(t,f,known,stepTargets));
+   moves.push({kind:'board',tag:'Choose a relationship',asked:true,rows:[{tex:formulas[s.correct_formula_index],chosen:true,ready:true}],say:s.reasoning_after_choice||'',ask:choice('Choose the relationship for '+target.name+'.',formulas.map(t=>'$'+t+'$'),s.correct_formula_index,seed+10+k,[fill(s.hint,values)])});
    moves.push({kind:'work',tag:'Substitute the values',say:'',lines:[fill(s.substitution_choices[s.correct_substitution_index],values)],asked:true,ask:choice('Which substitution fits the given values?',s.substitution_choices.map(t=>'$'+fill(t,values)+'$'),s.correct_substitution_index,seed+30+k,[fill(s.hint,values)])});
-   const final=variant.targets.includes(s.target),mistakes=s.target===variant.targets.at(-1)?c.options[variant.id].filter((_,i)=>i!==c.correct_option_index[variant.id]).map(o=>({value:o.value,working:fill(o.working,values)})):[];
-   moves.push({kind:'work',tag:'Calculate '+target.name,lines:[fill(s.working,values)],asked:true,ask:{type:'numeric',prompt:'Enter '+target.name+' to two decimal places.',expected:values[s.target],unit:target.unit==='1'?'':target.unit,dp:2,practice_percent:final&&f.id!=='components'?5:0,hints:[fill(s.hint,values)],mistakes}});
+   const mistakes=s.target===variant.targets.at(-1)?c.options[variant.id].filter((_,i)=>i!==c.correct_option_index[variant.id]).map(o=>({value:o.value,working:fill(o.working,values)})):[];
+   const grading=s.grading||{dp:2,practice_percent:0};
+   moves.push({kind:'work',tag:'Calculate '+target.name,lines:[fill(s.working,values)],asked:true,ask:{type:'numeric',target:s.target,prompt:'Enter '+target.name+' to '+grading.dp+' decimal places.',expected:values[s.target],unit:target.unit==='1'?'':target.unit,...grading,hints:[fill(s.hint,values)],mistakes}});
    known.add(s.target);
   });
-  const answer=variant.targets.map(id=>'$'+q(id).label+' = '+values[id].toFixed(2)+'$ '+(q(id).unit==='1'?'':q(id).unit)).join(' · ');
+  const numeric_settings=Object.fromEntries(moves.filter(m=>m.ask?.type==='numeric').map(m=>[m.ask.target,m.ask]));
+  const answer=variant.targets.map(id=>'$'+q(id).label+' = '+values[id].toFixed(numeric_settings[id].dp)+'$ '+(q(id).unit==='1'?'':q(id).unit)).join(' · ');
   moves.push({kind:'answer',tag:'Answer',text:answer});
-  return {id:f.id+':'+c.id+':'+variant.id,kind:'numerical',problem:fill(variant.stem,values)+' '+fill(variant.ask,values),given:variant.givens.map(id=>({from:valueText(id)})),flow:{moves},answer,roles:Object.fromEntries(f.quantities.map(q=>[q.id,roles(q.id)])),figures:c.figures||[],variant,values};
+  return {id:f.id+(f.version>1?'@'+f.version:'')+':'+c.id+':'+variant.id,template_version:f.version,kind:'numerical',problem:fill(variant.stem,values)+' '+fill(variant.ask,values),given:variant.givens.map(id=>({from:valueText(id)})),flow:{moves},answer,numeric_settings,roles:Object.fromEntries(f.quantities.map(q=>[q.id,roles(q.id)])),figures:c.figures||[],variant,values};
  }
  root.QXLLMCaseFlow={validate,compile,fill,shuffle,esc};
 })(typeof window!=='undefined'?window:globalThis);

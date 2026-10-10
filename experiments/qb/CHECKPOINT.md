@@ -1,3 +1,7 @@
+## Latest checkpoint — supplied-case review fixes
+
+The shared grading/interaction and current 27-question trial are repaired as v2. Read `case_authoring/FIXES.md` and `fixes.review.json`. 17 Python, 21 Node and 10 browser checks pass; 261 arithmetic traces, 558 math renders, no wrong-method coincidences. v1 is archived and saved questions reopen. Additional Muse calls/cost: zero; Codex billing unavailable. The old 380-question pool and production notes are unchanged. Next: inspect the uploaded chapter reference, consolidate core-pattern coverage, then convert the remaining useful older families; do not claim the whole chapter is finished.
+
 ## Latest checkpoint — 2026-10-10 supplied-case trial
 
 The owner revised the architecture: the LLM supplies complete case sets, answers, options and concise working; existing tools present them. New isolated trial: `experiments/qb/case_authoring/README.md`, preview `frontend/notes/llm-case-pilot.html`. Six families, 18 case sets, 27 instances, all in review. Earlier frozen chapter pools are unchanged. Actual Muse totals including one empty response: 4,748 input / 88,426 completion tokens, $0.01816. Runtime model calls: zero. Independent authoring checks: 261 traces; 10 Python, 10 Node, 5 browser tests; 552 maths renders. Codex billing counters unavailable. Next: owner review, then measure case-only expansion before estimating curriculum-scale savings.

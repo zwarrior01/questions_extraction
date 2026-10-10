@@ -64,35 +64,92 @@
         });
         return () => used;
     }
+    // Shared numeric entry for stored practice flows and independent questions.
+    // Converts units and compares supplied answers; it does not solve physics.
+    const unitKey = s => String(s || '').trim().toLowerCase().replace(/²/g, '^2').replace(/⁻¹/g, '^-1').replace(/\s+/g, '').replace(/\*\*/g, '^');
+    const entryUnits = {
+        '': ['1', 1], '1': ['1', 1],
+        m: ['length', 1], metre: ['length', 1], metres: ['length', 1], meter: ['length', 1], meters: ['length', 1], km: ['length', 1000], cm: ['length', .01], mm: ['length', .001],
+        s: ['time', 1], sec: ['time', 1], seconds: ['time', 1], ms: ['time', .001], min: ['time', 60], h: ['time', 3600],
+        'm/s': ['speed', 1], 'km/h': ['speed', 1 / 3.6], 'cm/s': ['speed', .01],
+        'm/s^2': ['acceleration', 1], 'cm/s^2': ['acceleration', .01],
+        n: ['force', 1], kn: ['force', 1000], deg: ['angle', 1], '°': ['angle', 1]
+    };
+    function parseNumberEntry(raw, unit = '') {
+        const text = String(raw).trim().replace(/[−–]/g, '-');
+        const token = '[+-]?(?:[\\d,]+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?';
+        const match = text.match(new RegExp('^(' + token + ')(?:\\s*/\\s*(' + token + '))?\\s*([^\\d]*.*)?$', 'i'));
+        if (!match) return {error: 'format'};
+        const number = s => {
+            if (!s.includes(',')) return Number(s);
+            if (!/^[+-]?(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d*)?(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+            return Number(s.replace(/,/g, ''));
+        };
+        const numerator = number(match[1]), denominator = match[2] ? number(match[2]) : 1;
+        if (!Number.isFinite(numerator) || !Number.isFinite(denominator) || denominator === 0) return {error: 'format'};
+        const expected = entryUnits[unitKey(unit)], written = (match[3] || '').trim();
+        if (!expected) return {error: 'setting'};
+        const supplied = written ? entryUnits[unitKey(written)] : expected;
+        if (!supplied || supplied[0] !== expected[0]) return {error: 'unit'};
+        const value = numerator / denominator * supplied[1] / expected[1];
+        return Number.isFinite(value) ? {value} : {error: 'format'};
+    }
+    function gradeNumber(raw, ask, mode = 'guided') {
+        if (!Number.isFinite(ask.expected) || !Number.isInteger(ask.dp) || ask.dp < 0 || ask.dp > 8) return {outcome: 'retry', reason: 'setting'};
+        const parsed = parseNumberEntry(raw, ask.unit);
+        if (parsed.error) return {outcome: 'retry', reason: parsed.error};
+        const x = parsed.value, expected = ask.expected, rounded = n => Number(n.toFixed(ask.dp));
+        const pct = expected === 0 ? null : Math.abs(x - expected) / Math.abs(expected) * 100;
+        const detail = {value: x, percentage_difference: pct};
+        if (rounded(x) === rounded(expected)) return {...detail, outcome: 'correct', reason: 'value'};
+        if (expected !== 0 && x !== 0 && Math.sign(x) !== Math.sign(expected)) return {...detail, outcome: 'retry', reason: 'sign'};
+        const mistake = (ask.mistakes || []).find(m => {
+            if (!Number.isFinite(m.value)) return false;
+            const delta = Math.abs(x - m.value), distance = Math.abs(m.value - expected);
+            const margin = Math.min(Math.max(.5 * 10 ** -ask.dp, Math.abs(m.value) * .001), distance / 2);
+            return delta <= margin + 1e-10 && delta < Math.abs(x - expected);
+        });
+        if (mistake) return {...detail, outcome: 'retry', reason: 'mistake', mistake};
+        if (mode === 'guided') {
+            const nearZero = Math.abs(expected) <= (ask.near_zero_below || 0);
+            const close = nearZero ? Number.isFinite(ask.absolute_tolerance) && Math.abs(x - expected) <= ask.absolute_tolerance
+                : ask.practice_percent > 0 && pct !== null && pct <= ask.practice_percent + 1e-9;
+            if (close) return {...detail, outcome: 'close', reason: 'practice_tolerance'};
+        }
+        return {...detail, outcome: 'retry', reason: 'value'};
+    }
     function wireNumber(box, ask, onRight) {
         let tries = 0;
+        const history = [];
         const hintCount = wireHints(box, ask), input = box.querySelector('.sv-number'), fb = box.querySelector('.sv-fb');
-        const invalid = !Number.isFinite(ask.expected) || !Number.isInteger(ask.dp) || ask.dp < 0 || ask.dp > 8;
+        const finish = (outcome, raw, result = {}) => {
+            box.classList.add('solved'); input.disabled = true; box.querySelector('[data-number-check]').disabled = true;
+            onRight(outcome === 'correct' && tries === 0 && hintCount() === 0, {type: 'numeric', target: ask.target, outcome, entered: raw, expected: ask.expected, misses: tries, hints: hintCount(), history, ...result});
+        };
         const check = () => {
             if (box.classList.contains('solved')) return;
-            if (invalid) { fb.textContent = 'This step has an invalid answer setting.'; return; }
             const raw = input.value.trim(), unit = ask.unit || '';
-            const ending = unit && raw.endsWith(unit) ? raw.slice(0, -unit.length).trim() : raw;
-            if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(ending)) { fb.className='sv-fb bad'; fb.textContent='Enter a number in '+unit+'.'; return; }
-            const x = Number(ending);
-            if (!Number.isFinite(x)) { fb.textContent='Enter a finite number.'; return; }
-            const rounded = n => Number(n.toFixed(ask.dp));
-            const exact = rounded(x) === rounded(ask.expected);
-            const signWrong = ask.expected !== 0 && x !== 0 && Math.sign(x) !== Math.sign(ask.expected);
-            const mistake = (ask.mistakes || []).find(m => rounded(x) === rounded(m.value));
-            const pct = ask.expected === 0 ? null : Math.abs(x-ask.expected)/Math.abs(ask.expected)*100;
-            const close = !exact && !signWrong && !mistake && pct !== null && ask.practice_percent > 0 && pct <= ask.practice_percent + 1e-9;
-            if (exact || close) {
-                box.classList.add('solved'); input.disabled=true;box.querySelector('[data-number-check]').disabled=true;
+            const result = gradeNumber(raw, ask);
+            history.push({entered: raw, outcome: result.outcome, reason: result.reason, value: result.value, percentage_difference: result.percentage_difference});
+            if (result.outcome !== 'retry') {
                 fb.className='sv-fb ok';
-                fb.textContent=close ? `Close enough to continue (${pct.toFixed(1)}% difference). Reference value: ${ask.expected.toFixed(ask.dp)} ${unit}.` : 'Correct.';
-                onRight(exact && tries===0 && hintCount()===0, {type:'numeric',outcome:exact?'correct':'close',entered:raw,expected:ask.expected,misses:tries,hints:hintCount(),percentage_difference:pct});
+                fb.textContent = result.outcome === 'close' ? `Close enough to continue${result.percentage_difference === null ? '' : ' (' + result.percentage_difference.toFixed(1) + '% difference)'}. Use the reference value ${ask.expected.toFixed(ask.dp)} ${unit} from here.` : 'Correct.';
+                finish(result.outcome, raw, {reason: result.reason, percentage_difference: result.percentage_difference});
             } else {
                 tries++;fb.className='sv-fb bad';
-                fb.innerHTML=mistake ? `Not yet. This value matches: $${inl(mistake.working)}$` : signWrong ? 'Check the sign as well as the size.' : 'Not yet. Check the substitution or ask for a hint.'; math(fb);
+                const messages = {setting: 'This step has an invalid answer setting.', format: 'Enter a number or fraction, with an optional compatible unit.', unit: 'Check the unit: this step needs ' + unit + '.', sign: 'Check the sign as well as the size.', value: 'Not yet. Check the substitution or ask for a hint.'};
+                fb.innerHTML = result.reason === 'mistake' ? `Not yet. This is close to what this possible mistake gives: $${inl(result.mistake.working)}$. Check whether that was your method.` : inl(messages[result.reason]);
+                if (tries >= 2 && result.reason !== 'setting') fb.insertAdjacentHTML('beforeend', ' <button type="button" class="sv-link" data-number-show>Show me</button>');
+                math(fb);
             }
         };
-        box.addEventListener('click',e=>{if(e.target.closest('[data-number-check]'))check();});
+        box.addEventListener('click',e=>{
+            if(e.target.closest('[data-number-check]'))check();
+            if(e.target.closest('[data-number-show]') && !box.classList.contains('solved')) {
+                input.value = ask.expected.toFixed(ask.dp); fb.className = 'sv-fb'; fb.textContent = 'Shown. Follow the worked calculation below.';
+                finish('shown', history.at(-1)?.entered || '', {reason: 'worked_step'});
+            }
+        });
         input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});
     }
     function selfAsk(ask) { if (ask.type === 'numeric') return `<p class="sv-self">${inl(ask.prompt)} <b>${ask.expected.toFixed(ask.dp)} ${esc(ask.unit || '')}</b></p>`; return `<p class="sv-self"><span class="sv-selfl">Ask yourself</span> ${inl(ask.prompt)} <b class="sv-self-a">${inl(ask.choices[ask.answer])}</b></p>`; }
@@ -155,7 +212,7 @@
             case 'substitute': return `<p class="sv-line">$${m.lhs} = ${m.tex}$</p>${m.units ? `<p class="sv-units"><span class="sv-lab">Units</span> $${m.units}$</p>` : ''}${m.unit_note ? `<p class="sv-units"><span class="sv-lab">Units</span> ${inl(m.unit_note)}</p>` : ''}`;
             case 'match': return `<table class="sv-given sv-match">${m.rows.map(r => `<tr class="${r.target ? 'sv-findrow' : r.hidden ? 'hidden-given' : ''}"><td class="sv-from">${r.target ? 'to find' : `“${inl(quote(r.from))}”`}</td><td class="sv-sym">$${r.label}$</td><td class="sv-val">${r.target ? '= ?' : `= ${inl(r.value)}`}</td></tr>`).join('')}</table>`;
             case 'board': return `<p class="sv-legend"><span class="sv-bk">known</span> <span class="sv-bt">wanted</span> <span class="sv-bu">not known yet</span></p>
-                <ul class="sv-board">${m.rows.map(r => `<li class="${r.chosen ? 'chosen' : ''}${r.ready ? ' ready' : ''}">$${r.tex}$ <span class="sv-bnote">${r.chosen ? 'pick this: one unknown' : r.other ? 'one unknown, but another situation' : r.ready ? (r.useful ? 'one unknown: also works' : 'one unknown, but not needed') : `${r.open} unknowns`}</span></li>`).join('')}</ul>`;
+                <ul class="sv-board">${m.rows.map(r => `<li class="${r.chosen ? 'chosen' : ''}${r.ready ? ' ready' : ''}">$${r.tex}$ <span class="sv-bnote">${r.chosen ? 'pick this: one unknown' : r.other ? 'one unknown, but another situation' : r.ready ? (r.useful ? 'one unknown: also works' : 'one unknown, but not needed') : `${r.open} unknowns`}</span></li>`).join('')}</ul>${m.say ? `<p class="sv-sub">${inl(m.say)}</p>` : ''}`;
             case 'work': return `${m.say ? `<p class="sv-sub">${inl(m.say)}</p>` : ''}${m.lines.map(l => `<p class="sv-line">$${l}$</p>`).join('')}`;
             case 'compute': return `<p class="sv-line">$${m.lhs} = ${m.result}$</p>${m.keep_exact ? `<p class="sv-tip">${inl(m.keep_exact)}</p>` : ''}
                 ${m.engine && m.engine.length ? `<details class="sv-how"><summary>How the engine did it</summary><ol>${m.engine.map(t => `<li>${inl(t)}</li>`).join('')}</ol></details>` : ''}`;
@@ -649,5 +706,5 @@
         return walk(stage, view, { moves: flow.moves }, mode, done, opts);
     }
 
-    window.QXSolveView = { mount, renderMethods, walkFlow, problemHTML, reflect, inl, math, esc, hintsFor, twinWorked };
+    window.QXSolveView = { mount, renderMethods, walkFlow, problemHTML, reflect, inl, math, esc, hintsFor, twinWorked, parseNumberEntry, gradeNumber };
 })();

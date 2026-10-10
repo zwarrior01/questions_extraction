@@ -1,7 +1,7 @@
 {
   "schema": "qx-llm-cases/v1",
   "status": "in_review",
-  "chapter": "Class 11 Physics — Motion in a Plane",
+  "chapter": "Class 11 Physics \u2014 Motion in a Plane",
   "families": [
     {
       "id": "components",
@@ -60,7 +60,11 @@
               ],
               "correct_substitution_index": 1,
               "working": "{{F}} \\cos({{theta}}^\\circ) = {{Fx}}",
-              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign."
+              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
             }
           ]
         },
@@ -91,7 +95,11 @@
               ],
               "correct_substitution_index": 0,
               "working": "{{F}} \\sin({{theta}}^\\circ) = {{Fy}}",
-              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign."
+              "hint": "The angle is measured from positive x. Identify the adjacent/opposite component and its sign.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
             }
           ]
         }
@@ -310,7 +318,7 @@
       ],
       "stage": 1,
       "stage_reason": "Single relation, then signs from the stated direction.",
-      "version": 1,
+      "version": 2,
       "provenance": {
         "origin": "original LLM-authored case family, editorially reviewed",
         "exemplar_consulted": true,
@@ -320,7 +328,8 @@
         ],
         "source_text_sent": false,
         "subject_approval": "pending",
-        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty"
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
       }
     },
     {
@@ -362,19 +371,23 @@
             {
               "target": "ac",
               "formula_choices": [
-                "a_c = v / r",
-                "a_c = v^2 / r",
-                "a_c = v^2 r"
+                "a_c=\\frac{v^2}{2r}",
+                "a_c=\\frac{v^2}{r}",
+                "a_c=\\frac{4v^2}{r}"
               ],
               "correct_formula_index": 1,
               "substitution_choices": [
-                "{{v}} / {{r}}",
-                "{{v}}^2 {{r}}",
-                "{{v}}^2 / {{r}}"
+                "\\frac{{{v}}^2}{2\\times {{r}}}",
+                "\\frac{{{v}}^2}{{{r}}}",
+                "\\frac{4\\times {{v}}^2}{{{r}}}"
               ],
-              "correct_substitution_index": 2,
+              "correct_substitution_index": 1,
               "working": "{{v}}^2 / {{r}} = {{ac}}",
-              "hint": "The acceleration depends on speed and the curvature of the path. Check which relationship has acceleration units."
+              "hint": "The acceleration depends on speed and the curvature of the path. Check which relationship has acceleration units.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             }
           ]
         }
@@ -383,59 +396,27 @@
         {
           "id": "c1",
           "values": {
-            "v": 4,
-            "r": 5,
-            "ac": 3.2
+            "v": 4.5,
+            "r": 3.5,
+            "ac": 5.7857142857
           },
           "options": {
             "acceleration": [
               {
-                "value": 0.8,
-                "working": "{{v}} / {{r}} = 0.80"
+                "value": 5.79,
+                "working": "{{v}}^2 / {{r}} = 5.79"
               },
               {
-                "value": 3.2,
-                "working": "{{v}}^2 / {{r}} = 3.20"
+                "value": 11.57,
+                "working": "{{v}}^2 / ({{r}}/2) = 11.57"
               },
               {
-                "value": 80,
-                "working": "{{v}}^2 {{r}} = 80.00"
+                "value": 23.14,
+                "working": "(2{{v}})^2 / {{r}} = 23.14"
               },
               {
-                "value": 20,
-                "working": "{{v}} {{r}} = 20.00"
-              }
-            ]
-          },
-          "correct_option_index": {
-            "acceleration": 1
-          },
-          "figures": []
-        },
-        {
-          "id": "c2",
-          "values": {
-            "v": 6,
-            "r": 8,
-            "ac": 4.5
-          },
-          "options": {
-            "acceleration": [
-              {
-                "value": 4.5,
-                "working": "{{v}}^2 / {{r}} = 4.50"
-              },
-              {
-                "value": 0.75,
-                "working": "{{v}} / {{r}} = 0.75"
-              },
-              {
-                "value": 48,
-                "working": "{{v}} {{r}} = 48.00"
-              },
-              {
-                "value": 1.33,
-                "working": "{{r}} / {{v}} = 1.33"
+                "value": 52.07,
+                "working": "(3{{v}})^2 / {{r}} = 52.07"
               }
             ]
           },
@@ -445,41 +426,73 @@
           "figures": []
         },
         {
-          "id": "c3",
+          "id": "c2",
           "values": {
-            "v": 5,
-            "r": 3,
-            "ac": 8.3333
+            "v": 6.4,
+            "r": 7.5,
+            "ac": 5.4613333333
           },
           "options": {
             "acceleration": [
               {
-                "value": 1.67,
-                "working": "{{v}} / {{r}} = 1.67"
+                "value": 1.37,
+                "working": "{{v}}^2 / (4{{r}}) = 1.37"
               },
               {
-                "value": 15,
-                "working": "{{v}} {{r}} = 15.00"
+                "value": 2.73,
+                "working": "{{v}}^2 / (2{{r}}) = 2.73"
               },
               {
-                "value": 0.12,
-                "working": "{{r}} / {{v}}^2 = 0.12"
+                "value": 5.46,
+                "working": "{{v}}^2 / {{r}} = 5.46"
               },
               {
-                "value": 8.33,
-                "working": "{{v}}^2 / {{r}} = 8.33"
+                "value": 21.85,
+                "working": "(2{{v}})^2 / {{r}} = 21.85"
               }
             ]
           },
           "correct_option_index": {
-            "acceleration": 3
+            "acceleration": 2
+          },
+          "figures": []
+        },
+        {
+          "id": "c3",
+          "values": {
+            "v": 5.5,
+            "r": 3,
+            "ac": 10.0833333333
+          },
+          "options": {
+            "acceleration": [
+              {
+                "value": 5.04,
+                "working": "{{v}}^2 / (2{{r}}) = 5.04"
+              },
+              {
+                "value": 10.08,
+                "working": "{{v}}^2 / {{r}} = 10.08"
+              },
+              {
+                "value": 20.17,
+                "working": "{{v}}^2 / ({{r}}/2) = 20.17"
+              },
+              {
+                "value": 40.33,
+                "working": "(2{{v}})^2 / {{r}} = 40.33"
+              }
+            ]
+          },
+          "correct_option_index": {
+            "acceleration": 1
           },
           "figures": []
         }
       ],
       "stage": 1,
       "stage_reason": "Apply one circular-motion relation.",
-      "version": 1,
+      "version": 2,
       "provenance": {
         "origin": "original LLM-authored case family, editorially reviewed",
         "exemplar_consulted": true,
@@ -489,7 +502,8 @@
         ],
         "source_text_sent": false,
         "subject_approval": "pending",
-        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty"
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
       }
     },
     {
@@ -575,7 +589,11 @@
               ],
               "correct_substitution_index": 2,
               "working": "{{u}} \\times {{sine}} = {{uy}}",
-              "hint": "Find vertical component from {{u}} and {{sine}}."
+              "hint": "Find vertical component from {{u}} and {{sine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
             },
             {
               "target": "T",
@@ -592,7 +610,11 @@
               ],
               "correct_substitution_index": 0,
               "working": "2 \\times {{uy}} / {{g}} = {{T}}",
-              "hint": "Use symmetry of vertical motion to get total time from {{uy}} and {{g}}."
+              "hint": "Use symmetry of vertical motion to get total time from {{uy}} and {{g}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             }
           ]
         },
@@ -625,7 +647,11 @@
               ],
               "correct_substitution_index": 1,
               "working": "{{u}} \\times {{cosine}} = {{ux}}",
-              "hint": "Find horizontal component from {{u}} and {{cosine}}."
+              "hint": "Find horizontal component from {{u}} and {{cosine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
             },
             {
               "target": "uy",
@@ -642,7 +668,11 @@
               ],
               "correct_substitution_index": 0,
               "working": "{{u}} \\times {{sine}} = {{uy}}",
-              "hint": "Find vertical component from {{u}} and {{sine}}."
+              "hint": "Find vertical component from {{u}} and {{sine}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
             },
             {
               "target": "T",
@@ -659,7 +689,11 @@
               ],
               "correct_substitution_index": 1,
               "working": "2 \\times {{uy}} / {{g}} = {{T}}",
-              "hint": "Use vertical motion symmetry to get total time from {{uy}}."
+              "hint": "Use vertical motion symmetry to get total time from {{uy}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              }
             },
             {
               "target": "R",
@@ -676,7 +710,11 @@
               ],
               "correct_substitution_index": 2,
               "working": "{{ux}} \\times {{T}} = {{R}}",
-              "hint": "Use constant horizontal velocity to get range from {{ux}} and {{T}}."
+              "hint": "Use constant horizontal velocity to get range from {{ux}} and {{T}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             }
           ]
         }
@@ -716,19 +754,19 @@
             "range": [
               {
                 "value": 38.4,
-                "working": "{{ux}} \\times {{T}} = 38.40"
+                "working": "{{ux}}\\times {{T}} = 38.40"
               },
               {
                 "value": 28.8,
-                "working": "{{uy}} \\times {{T}} = 28.80"
-              },
-              {
-                "value": 48.0,
-                "working": "{{u}} \\times {{T}} = 48.00"
+                "working": "{{uy}}\\times {{T}} = 28.80"
               },
               {
                 "value": 19.2,
-                "working": "{{ux}} \\times {{T}} / 2 = 19.20"
+                "working": "{{ux}}\\times {{T}}/2 = 19.20"
+              },
+              {
+                "value": 14.4,
+                "working": "{{uy}}\\times {{T}}/2 = 14.40"
               }
             ]
           },
@@ -853,7 +891,7 @@
       ],
       "stage": 2,
       "stage_reason": "Resolve launch velocity, then connect vertical and horizontal motion.",
-      "version": 1,
+      "version": 2,
       "provenance": {
         "origin": "original LLM-authored case family, editorially reviewed",
         "exemplar_consulted": true,
@@ -863,7 +901,8 @@
         ],
         "source_text_sent": false,
         "subject_approval": "pending",
-        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty"
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
       }
     },
     {
@@ -919,36 +958,44 @@
             {
               "target": "t",
               "formula_choices": [
-                "t=\\frac{2h}{g}",
+                "t=\\frac{h}{u}",
                 "t=\\sqrt{\\frac{2h}{g}}",
                 "t=\\sqrt{\\frac{h}{g}}"
               ],
               "correct_formula_index": 1,
               "substitution_choices": [
                 "\\sqrt{\\frac{{{h}}}{{{g}}}}",
-                "\\frac{2\\times {{h}}}{{{g}}}",
+                "\\frac{{{h}}}{{{u}}}",
                 "\\sqrt{\\frac{2\\times {{h}}}{{{g}}}}"
               ],
               "correct_substitution_index": 2,
               "working": "t=\\sqrt{\\frac{2\\times {{h}}}{{{g}}}}={{t}}",
-              "hint": "Analyse vertical motion starting from rest using {{h}} and {{g}}."
+              "hint": "Analyse vertical motion starting from rest using {{h}} and {{g}}.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             },
             {
               "target": "x",
               "formula_choices": [
                 "x=u\\times t",
-                "x=u+t",
-                "x=\\frac{u}{t}"
+                "x=2u\\times t",
+                "x=\\frac{u^2}{g}"
               ],
               "correct_formula_index": 0,
               "substitution_choices": [
                 "{{u}}\\times {{t}}",
-                "{{u}}+{{t}}",
-                "\\frac{{{u}}}{{{t}}}"
+                "2\\times {{u}}\\times {{t}}",
+                "\\frac{{{u}}^2}{{{g}}}"
               ],
               "correct_substitution_index": 0,
               "working": "x={{u}}\\times {{t}}={{x}}",
-              "hint": "Use constant horizontal speed {{u}} during time {{t}} with no air resistance."
+              "hint": "Use constant horizontal speed {{u}} during time {{t}} with no air resistance.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             }
           ]
         }
@@ -957,34 +1004,34 @@
         {
           "id": "c1",
           "values": {
-            "u": 4,
-            "h": 5,
+            "u": 4.5,
+            "h": 11.25,
             "g": 10,
-            "t": 1,
-            "x": 4
+            "t": 1.5,
+            "x": 6.75
           },
           "options": {
             "landing_distance": [
               {
-                "value": 2,
-                "working": "{{u}}\\times {{h}}/{{g}}=2.00"
+                "value": 6.75,
+                "working": "{{u}}\\times {{t}} = 6.75"
               },
               {
-                "value": 5,
-                "working": "{{u}}+{{t}}=5.00"
+                "value": 13.5,
+                "working": "2{{u}}\\times {{t}} = 13.50"
               },
               {
-                "value": 4,
-                "working": "{{u}}\\times {{t}}=4.00"
+                "value": 2.02,
+                "working": "{{u}}^2/{{g}} = 2.02"
               },
               {
-                "value": 2.83,
-                "working": "{{u}}\\times \\sqrt{{{h}}/{{g}}}=2.83"
+                "value": 4.77,
+                "working": "{{u}}\\sqrt{ {{h}}/{{g}} } = 4.77"
               }
             ]
           },
           "correct_option_index": {
-            "landing_distance": 2
+            "landing_distance": 0
           },
           "figures": []
         },
@@ -1001,19 +1048,19 @@
             "landing_distance": [
               {
                 "value": 14,
-                "working": "{{u}}\\times {{t}}=14.00"
-              },
-              {
-                "value": 9,
-                "working": "{{u}}+{{t}}=9.00"
+                "working": "{{u}}\\times {{t}} = 14.00"
               },
               {
                 "value": 28,
-                "working": "{{u}}\\times 2{{h}}/{{g}}=28.00"
+                "working": "2{{u}}\\times {{t}} = 28.00"
+              },
+              {
+                "value": 7.0,
+                "working": "{{u}}\\times {{t}}/2 = 7.00"
               },
               {
                 "value": 9.9,
-                "working": "{{u}}\\times \\sqrt{{{h}}/{{g}}}=9.90"
+                "working": "{{u}}\\sqrt{ {{h}}/{{g}} } = 9.90"
               }
             ]
           },
@@ -1034,32 +1081,32 @@
           "options": {
             "landing_distance": [
               {
-                "value": 23.33,
-                "working": "{{u}}\\times \\sqrt{{{h}}/{{g}}}=23.33"
-              },
-              {
-                "value": 14,
-                "working": "{{u}}+{{t}}=14.00"
-              },
-              {
-                "value": 99,
-                "working": "{{u}}\\times 2{{h}}/{{g}}=99.00"
-              },
-              {
                 "value": 33,
-                "working": "{{u}}\\times {{t}}=33.00"
+                "working": "{{u}}\\times {{t}} = 33.00"
+              },
+              {
+                "value": 12.1,
+                "working": "{{u}}^2/{{g}} = 12.10"
+              },
+              {
+                "value": 6.05,
+                "working": "{{u}}^2/(2{{g}}) = 6.05"
+              },
+              {
+                "value": 23.33,
+                "working": "{{u}}\\sqrt{ {{h}}/{{g}} } = 23.33"
               }
             ]
           },
           "correct_option_index": {
-            "landing_distance": 3
+            "landing_distance": 0
           },
           "figures": []
         }
       ],
       "stage": 2,
       "stage_reason": "Choose the physical time from vertical motion, then use horizontal motion.",
-      "version": 1,
+      "version": 2,
       "provenance": {
         "origin": "original LLM-authored case family, editorially reviewed",
         "exemplar_consulted": true,
@@ -1068,7 +1115,8 @@
         ],
         "source_text_sent": false,
         "subject_approval": "pending",
-        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty"
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
       }
     },
     {
@@ -1137,36 +1185,45 @@
             {
               "target": "ratio",
               "formula_choices": [
-                "r = \\frac{s_{1} c_{1}}{s_{2} c_{2}}",
-                "r = \\frac{s_{2} c_{2}}{s_{1} c_{1}}",
-                "r = \\frac{s_{2} + c_{2}}{s_{1} + c_{1}}"
+                "r=\\frac{s_{2}}{s_{1}}",
+                "r=\\frac{s_{2} c_{2}}{s_{1} c_{1}}",
+                "r=\\frac{c_{2}}{c_{1}}"
               ],
               "correct_formula_index": 1,
               "substitution_choices": [
-                "({{s1}} \\times {{c1}})/({{s2}} \\times {{c2}})",
-                "({{s2}} + {{c2}})/({{s1}} + {{c1}})",
-                "({{s2}} \\times {{c2}})/({{s1}} \\times {{c1}})"
+                "{{s2}}/{{s1}}",
+                "{{c2}}/{{c1}}",
+                "({{s2}}\\times {{c2}})/({{s1}}\\times {{c1}})"
               ],
               "correct_substitution_index": 2,
               "working": "r = ({{s2}} \\times {{c2}})/({{s1}} \\times {{c1}}) = {{ratio}}",
-              "hint": "Write a range relation for each launch. Which quantities are shared and cancel in their ratio?"
+              "hint": "Write a range relation for each launch. Which quantities are shared and cancel in their ratio?",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 0
+              },
+              "reasoning_after_choice": "$R=u^2\\sin(2\\theta)/g$. The launch speed and gravity are shared, so $R_2/R_1=\\sin(2\\theta_2)/\\sin(2\\theta_1)=s_2c_2/(s_1c_1)$."
             },
             {
               "target": "R2",
               "formula_choices": [
-                "R_{2} = R_{1} + r",
-                "R_{2} = R_{1} / r",
-                "R_{2} = R_{1} \\times r"
+                "R_{2}=R_{1}\\frac{s_{2}}{c_{2}}",
+                "R_{2}=R_{1}\\frac{c_{2}}{s_{2}}",
+                "R_{2}=R_{1}\\times r"
               ],
               "correct_formula_index": 2,
               "substitution_choices": [
-                "{{R1}} \\times {{ratio}}",
-                "{{R1}} / {{ratio}}",
-                "{{R1}} + {{ratio}}"
+                "{{R1}}\\times {{ratio}}",
+                "{{R1}}\\times {{s2}}/{{c2}}",
+                "{{R1}}\\times {{c2}}/{{s2}}"
               ],
               "correct_substitution_index": 0,
               "working": "R_{2} = {{R1}} \\times {{ratio}} = {{R2}}",
-              "hint": "Multiply the first range by the ratio."
+              "hint": "Multiply the first range by the ratio.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             }
           ]
         }
@@ -1186,25 +1243,25 @@
           "options": {
             "new_range": [
               {
-                "value": 19.2,
-                "working": "{{R1}} \\times {{s2}} = 19.20"
-              },
-              {
-                "value": 33.6,
-                "working": "{{R1}} \\times ({{s2}} + {{c2}}) = 33.60"
-              },
-              {
                 "value": 24,
-                "working": "{{R1}} \\times {{ratio}} = 24.00"
+                "working": "{{R1}}\\times {{ratio}} = 24.00"
+              },
+              {
+                "value": 19.2,
+                "working": "{{R1}}\\times {{s2}} = 19.20"
               },
               {
                 "value": 14.4,
-                "working": "{{R1}} \\times {{c2}} = 14.40"
+                "working": "{{R1}}\\times {{c2}} = 14.40"
+              },
+              {
+                "value": 11.52,
+                "working": "{{R1}}\\times {{s2}}\\times {{c2}} = 11.52"
               }
             ]
           },
           "correct_option_index": {
-            "new_range": 2
+            "new_range": 0
           },
           "figures": []
         },
@@ -1222,20 +1279,20 @@
           "options": {
             "new_range": [
               {
-                "value": 50,
-                "working": "{{R1}} \\times {{ratio}} = 50.00"
+                "value": 50.0,
+                "working": "{{R1}}\\times {{ratio}} = 50.00"
               },
               {
                 "value": 15.68,
-                "working": "{{R1}} / {{ratio}} = 15.68"
+                "working": "{{R1}}/{{ratio}} = 15.68"
               },
               {
                 "value": 13.44,
-                "working": "{{R1}} \\times {{s2}} \\times {{c2}} = 13.44"
+                "working": "{{R1}}\\times {{s2}}\\times {{c2}} = 13.44"
               },
               {
-                "value": 29.79,
-                "working": "{{R1}} + {{ratio}} = 29.79"
+                "value": 21.0,
+                "working": "{{R1}}\\times {{s2}}/{{c2}} = 21.00"
               }
             ]
           },
@@ -1258,32 +1315,32 @@
           "options": {
             "new_range": [
               {
-                "value": 62.5,
-                "working": "{{R1}} / {{ratio}} = 62.50"
-              },
-              {
-                "value": 9.41,
-                "working": "{{R1}} \\times {{s2}} \\times {{c2}} = 9.41"
-              },
-              {
-                "value": 35.56,
-                "working": "{{R1}} + {{ratio}} = 35.56"
-              },
-              {
                 "value": 19.6,
-                "working": "{{R1}} \\times {{ratio}} = 19.60"
+                "working": "{{R1}}\\times {{ratio}} = 19.60"
+              },
+              {
+                "value": 62.5,
+                "working": "{{R1}}/{{ratio}} = 62.50"
+              },
+              {
+                "value": 120.0,
+                "working": "{{R1}}\\times {{c2}}/{{s2}} = 120.00"
+              },
+              {
+                "value": 75.0,
+                "working": "{{R1}}\\times {{s1}}/{{s2}} = 75.00"
               }
             ]
           },
           "correct_option_index": {
-            "new_range": 3
+            "new_range": 0
           },
           "figures": []
         }
       ],
       "stage": 3,
       "stage_reason": "Compare two launches and eliminate an unknown shared speed.",
-      "version": 1,
+      "version": 2,
       "provenance": {
         "origin": "original LLM-authored case family, editorially reviewed",
         "exemplar_consulted": true,
@@ -1293,7 +1350,8 @@
         ],
         "source_text_sent": false,
         "subject_approval": "pending",
-        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty"
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
       }
     },
     {
@@ -1373,7 +1431,11 @@
               ],
               "correct_substitution_index": 1,
               "working": "t_{d} = {{width}} / {{vb}} = {{td}}",
-              "hint": "Across-river progress depends only on the across-river component."
+              "hint": "Across-river progress depends only on the across-river component.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             },
             {
               "target": "drift",
@@ -1390,7 +1452,11 @@
               ],
               "correct_substitution_index": 0,
               "working": "d = {{vr}} \\times {{td}} = {{drift}}",
-              "hint": "Downstream drift grows with time in the current."
+              "hint": "Downstream drift grows with time in the current.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             }
           ]
         },
@@ -1423,7 +1489,11 @@
               ],
               "correct_substitution_index": 1,
               "working": "v_{c} = \\sqrt{ {{vb}}^{2} - {{vr}}^{2} } = {{cross_speed}}",
-              "hint": "The upstream component must cancel the current."
+              "hint": "The upstream component must cancel the current.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             },
             {
               "target": "to",
@@ -1440,7 +1510,11 @@
               ],
               "correct_substitution_index": 0,
               "working": "t_{o} = {{width}} / {{cross_speed}} = {{to}}",
-              "hint": "Use the component that moves the boat across the river, rather than its full speed relative to water."
+              "hint": "Use the component that moves the boat across the river, rather than its full speed relative to water.",
+              "grading": {
+                "dp": 2,
+                "practice_percent": 5
+              }
             }
           ]
         }
@@ -1460,20 +1534,20 @@
           "options": {
             "drift": [
               {
-                "value": 120,
-                "working": "{{vb}} \\times {{td}} = 120.00"
-              },
-              {
                 "value": 72,
-                "working": "{{vr}} \\times {{td}} = 72.00"
+                "working": "{{vr}}\\times {{td}} = 72.00"
               },
               {
-                "value": 45,
-                "working": "{{vr}} \\times {{width}} / ({{vb}} + {{vr}}) = 45.00"
+                "value": 120,
+                "working": "{{vb}}\\times {{td}} = 120.00"
               },
               {
-                "value": 360,
-                "working": "{{vr}} \\times {{width}} = 360.00"
+                "value": 45.0,
+                "working": "{{vr}}\\times {{width}}/({{vb}}+{{vr}}) = 45.00"
+              },
+              {
+                "value": 90,
+                "working": "{{vr}}\\times {{to}} = 90.00"
               }
             ],
             "opposite_time": [
@@ -1496,7 +1570,7 @@
             ]
           },
           "correct_option_index": {
-            "drift": 1,
+            "drift": 0,
             "opposite_time": 2
           },
           "figures": []
@@ -1515,20 +1589,20 @@
           "options": {
             "drift": [
               {
-                "value": 156,
-                "working": "{{vb}} \\times {{td}} = 156.00"
+                "value": 60.0,
+                "working": "{{vr}}\\times {{td}} = 60.00"
               },
               {
-                "value": 390,
-                "working": "{{vr}} \\times {{width}} = 390.00"
+                "value": 156.0,
+                "working": "{{vb}}\\times {{td}} = 156.00"
               },
               {
-                "value": 43.33,
-                "working": "{{vr}} \\times {{width}} / ({{vb}} + {{vr}}) = 43.33"
+                "value": 97.5,
+                "working": "{{vr}}\\times {{width}}/({{vb}}-{{vr}}) = 97.50"
               },
               {
-                "value": 60,
-                "working": "{{vr}} \\times {{td}} = 60.00"
+                "value": 65.0,
+                "working": "{{vr}}\\times {{to}} = 65.00"
               }
             ],
             "opposite_time": [
@@ -1551,7 +1625,7 @@
             ]
           },
           "correct_option_index": {
-            "drift": 3,
+            "drift": 0,
             "opposite_time": 0
           },
           "figures": []
@@ -1571,19 +1645,19 @@
             "drift": [
               {
                 "value": 48,
-                "working": "{{vr}} \\times {{td}} = 48.00"
+                "working": "{{vr}}\\times {{td}} = 48.00"
               },
               {
                 "value": 60,
-                "working": "{{vb}} \\times {{td}} = 60.00"
-              },
-              {
-                "value": 240,
-                "working": "{{vr}} \\times {{width}} = 240.00"
+                "working": "{{vb}}\\times {{td}} = 60.00"
               },
               {
                 "value": 26.67,
-                "working": "{{vr}} \\times {{width}} / ({{vb}} + {{vr}}) = 26.67"
+                "working": "{{vr}}\\times {{width}}/({{vb}}+{{vr}}) = 26.67"
+              },
+              {
+                "value": 80,
+                "working": "{{vr}}\\times {{to}} = 80.00"
               }
             ],
             "opposite_time": [
@@ -1614,7 +1688,7 @@
       ],
       "stage": 3,
       "stage_reason": "Distinguish headings and combine perpendicular velocity components.",
-      "version": 1,
+      "version": 2,
       "provenance": {
         "origin": "original LLM-authored case family, editorially reviewed",
         "exemplar_consulted": true,
@@ -1623,7 +1697,8 @@
         ],
         "source_text_sent": false,
         "subject_approval": "pending",
-        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty"
+        "difficulty_claim": "Reasoning progression, not calibrated exam difficulty",
+        "v2_review": "Editorial repair of the original Muse draft; no additional model call"
       }
     }
   ]
