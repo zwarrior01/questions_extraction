@@ -348,3 +348,11 @@ Read `experiments/qb/CHAPTER_COMPLETION_2026-10-10.md` for changes, tests, revie
 
 Key fixes for review: unit-checked vector magnitude/direction/square-root operations; correctly labelled calculated MCQs/matching; strict maths-rendering audit; specific completed-attempt reopening; optional explanations explicitly self-reviewed; three-line XY error analysis; actual recommendation-label transition coverage. See the commit diff and completion tests. No model API calls, database writes, migrations, merge or deployment in this batch.
 
+
+### Claude review fixes (2026-10-10)
+
+Read `experiments/qb/REVIEW_FIXES_2026-10-10.md` before approving the chapter. Review base is `11490e9080a92a6fc8fe53930dfb703f13652788`; compare the full follow-up diff. Five new versions fix revealing prompts, numeric-option guessing patterns, signed working, assertion/reason variety and XY three-line error coverage. The independent reference now exercises statement identities/counterexamples and reconstructs XY incorrect lines. Statement meaning and assertion/reason explanatory links still require subject judgement.
+
+Current served set: 19 families / 350 instances. Retired: 15 versions / 250 instances; total 600, with 129 authored reference cases. Earlier template/pool files and the historical 36-question Stage 2 sheet are preserved. All content stays `in_review`; no production/database/deployment changes or model calls.
+
+The review identified three remaining core formats: deriving velocity/acceleration from r(t), directly finding y(x), and graphical triangle/parallelogram addition. Do not describe complete assessment coverage or institute equivalence. Neutral IDs remove the obvious option-ID clue only: browser JSON still contains practice answers and is unsuitable for secure exams. Additional chapter configuration is still needed to reuse the engine.

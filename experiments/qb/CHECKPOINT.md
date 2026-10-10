@@ -61,3 +61,9 @@ untouched.
 - Codex review fixes (2026-10-10): `CODEX_REVIEW_FIXES_2026-10-10.md` explains neutral option selection in fresh
   questions, first-attempt recording for partial submissions, regression checks and the requested Claude review.
   No question pools, database records or production notes changed; everything remains `in_review`.
+
+## After Claude's review: corrective batch, 2026-10-10
+
+Read `REVIEW_FIXES_2026-10-10.md`. New served versions: motion_statements v2, vec_products v2, graph_vyt v2, proj_synthesis v2, xy_const v3. Original versions and Stage 2 sheet are frozen. Review all changes from `11490e9080a92a6fc8fe53930dfb703f13652788`.
+
+Next content scope: r(t) differentiation; direct trajectory equation; graphical addition. Smaller follow-ups: direction/path variety, angular-speed presentation, family/context configuration. Production/student approval remains separate.

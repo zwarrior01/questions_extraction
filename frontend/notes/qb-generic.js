@@ -432,9 +432,10 @@
                 if (p.kind !== 'number') throw new Error(`${t.id}/${variant}: numeric options need a numeric source`);
                 const shown = x => disp(x,p.precision.dp == null ? 2 : p.precision.dp);
                 const candidates = [{ id:'answer', value:p.value, correct:true, say:null },...p.mistakes.map(m=>({id:m.id,value:m.value,correct:false,say:m.say}))];
-                const used=new Set(),opts=candidates.filter(o=>{ const k=shown(o.value);if(used.has(k))return false;used.add(k);return true; }).slice(0,4);
-                s.parts[s.parts.indexOf(p)]={kind:'choice',id:p.id,target:p.target,prompt:`Match $${p.answer_tex}$ to its value.`,multi:false,rule:'calculated_mcq',
-                    options:shuffle(rng(seed*71+hashText(cid+p.id)),opts.map(o=>({...o,tex:`$${shown(o.value)}\\ ${unitTex(p.unit)}$`}))),hints:p.hints,worked:p.worked};
+                const ordered=v.sample_distractors ? [candidates[0],...shuffle(rng(seed*103+hashText(cid+p.id)),candidates.slice(1))] : candidates;
+                const used=new Set(),opts=ordered.filter(o=>{ const k=shown(o.value);if(used.has(k))return false;used.add(k);return true; }).slice(0,4);
+                s.parts[s.parts.indexOf(p)]={kind:'choice',id:p.id,target:p.target,prompt:v.sample_distractors && v.answer_format === 'mcq' ? `Choose the value of $${p.answer_tex}$.` : `Match $${p.answer_tex}$ to its value.`,multi:false,rule:'calculated_mcq',
+                    options:shuffle(rng(seed*71+hashText(cid+p.id)),opts.map(o=>({...o,tex:`$${shown(o.value)}\\ ${unitTex(p.unit)}$`}))).map((o,k)=>v.sample_distractors ? {...o,id:`value_${k}`} : o),hints:p.hints,worked:p.worked};
             });
             inst.mcq_target=v.target;
         }

@@ -1,5 +1,7 @@
 # Motion in a Plane: chapter practice ready for review
 
+**Subsequent review:** see `REVIEW_FIXES_2026-10-10.md`. The review identified three missing core assessment formats. Five corrective versions now serve 350 questions; this original completion report records the earlier 340-question delivery, not a claim of complete coverage.
+
 This completes the chapter's reusable practice implementation and whole-chapter local preview. It does **not** certify that every possible exam question is covered, approve content for students, or prove a student will solve a named institute's bank. All templates and instances remain `in_review`. The next gate is Claude/subject review, followed by student evidence and production integration.
 
 ## Delivered scope

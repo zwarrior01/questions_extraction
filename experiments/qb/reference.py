@@ -271,7 +271,7 @@ def ref_proj_constrained(params, g):
 
 GENERIC = {"phys11.mip.proj_constrained": ref_proj_constrained, "phys11.mip.xy_const": ref_xy_const, "phys11.mip.ucm_num": ref_ucm_num, "phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel,
            "phys11.mip.proj_height": ref_proj_height, "phys11.mip.proj_compare": ref_proj_compare}
-from completion_reference import REFERENCES, extra_checks
+from completion_reference import REFERENCES, extra_checks, xy_fault_checks
 GENERIC.update(REFERENCES)
 NEEDS_G = {"phys11.mip.proj_height", "phys11.mip.proj_compare", "phys11.mip.proj_constrained"}
 
@@ -334,6 +334,8 @@ def check_generic(template, inst):
         right = [o["id"] for o in inst["steps"][0]["parts"][0]["options"] if o["correct"]]
         if right != [f"L{first}"]:
             errs.append(f"which_line: engine {right}, reference L{first}")
+    if inst.get("fault") and template["id"] == "phys11.mip.xy_const":
+        errs.extend(xy_fault_checks(inst, ref))
     if "value" in inst.get("answer", {}):                     # the stored answer value itself, not only its display
         want = float(ref[inst["answer"]["target"]])
         if abs(inst["answer"]["value"] - want) > 1e-9 * max(1, abs(want)):

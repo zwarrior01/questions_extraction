@@ -32,14 +32,14 @@ const PLAN = {
     'phys11.mip.proj_compare': { version: 2, per: { compare: 6 } },
     'phys11.mip.ucm_num': { version: 2, per: { find_a: 4, find_a_rpm: 4, spot_error: 4 } },
     // stage 2 (2026-10-10)
-    'phys11.mip.xy_const': {"version": 2, "per": {"velocity": 4, "position": 4, "displacement": 4, "parallel": 4, "spot_error": 4, "position_distance": 4}},
+    'phys11.mip.xy_const': {"version": 3, "per": {"velocity": 4, "position": 4, "displacement": 4, "parallel": 4, "spot_error": 6, "position_distance": 4}},
     'phys11.mip.proj_constrained': { version: 1, per: { clear: 6, two_angles: 4, possible: 6 } },
     'phys11.mip.vec_basics': {"version": 1, "per": {"classify": 6, "scale": 6, "add": 6, "subtract": 6, "unit": 6, "diagram": 6}},
-    'phys11.mip.motion_statements': {"version": 1, "per": {"vectors": 6, "speed": 6, "acceleration": 6, "assertion_reason": 8}},
-    'phys11.mip.vec_products': {"version": 1, "per": {"products": 6, "angle": 6, "matching": 6, "triple": 6}},
+    'phys11.mip.motion_statements': {"version": 2, "per": {"vectors": 6, "speed": 6, "acceleration": 6, "assertion_reason": 16}},
+    'phys11.mip.vec_products': {"version": 2, "per": {"products": 6, "angle": 6, "matching": 6, "triple": 6}},
     'phys11.mip.disp_2d': {"version": 1, "per": {"displacement": 6, "averages": 6, "return_trip": 6}},
-    'phys11.mip.graph_vyt': {"version": 1, "per": {"flight": 6, "height": 6, "height_mcq": 6}},
-    'phys11.mip.proj_synthesis': {"version": 1, "per": {"height": 6, "speed": 6, "elevation": 6, "screen": 6, "height_mcq": 6, "minimum": 6}},
+    'phys11.mip.graph_vyt': {"version": 2, "per": {"flight": 6, "height": 6, "height_mcq": 6}},
+    'phys11.mip.proj_synthesis': {"version": 2, "per": {"height": 6, "speed": 6, "elevation": 6, "screen": 6, "height_mcq": 6, "minimum": 6}},
     'phys11.mip.proj_incline': {"version": 1, "per": {"incline": 6, "rebound": 6, "optimal": 6}},
     'phys11.mip.relative_frames': {"version": 1, "per": {"rain": 6, "launch": 6, "inverse_rain": 6}},
 };
@@ -103,7 +103,7 @@ function buildPool(t, per) {
             }
             if (!v1 && inst.fault && instances.filter(i => i.variant === variant && i.fault.mistake === inst.fault.mistake).length >= Math.max(1, Math.ceil(want / t.variants[variant].faults.length))) failed.push('fault_overused');
             // (opt-in "fault_line_spread": the faulty line is not always the same line, so its position is no clue)
-            if (rules.fault_line_spread && inst.fault && instances.filter(i => i.variant === variant && i.fault.line === inst.fault.line).length >= Math.ceil(want / 2)) failed.push('fault_line_overused');
+            if (rules.fault_line_spread && inst.fault && instances.filter(i => i.variant === variant && i.fault.line === inst.fault.line).length >= Math.ceil(want / (rules.fault_line_count || 2))) failed.push('fault_line_overused');
             // a variant ending in a judged choice: no one answer (and its shown position) in more than half the slots
             if (!v1 && inst.answer && inst.answer.options) {
                 const pos = i => { const p = i.steps[i.steps.length - 1].parts.slice(-1)[0]; return p.options.map((o, k) => (o.correct ? k : '')).join(''); };
@@ -116,6 +116,11 @@ function buildPool(t, per) {
                 // (opt-in "setting_mix": a covered variant spreads its cases inside each setting too, e.g. not every hose question "one")
                 const perOutcome = covered ? (rules.setting_mix ? Math.ceil(perCtx / Object.keys(rules.cover[variant].groups).length) : null) : Math.ceil(perCtx / 2);
                 if (!inst.mcq_target && perOutcome && perCtx >= 2 && instances.filter(i => i.variant === variant && i.context === context && i.answer.options.join('+') === inst.answer.options.join('+')).length >= perOutcome) failed.push('answer_by_setting');
+            }
+            // Opt-in numeric rank balance prevents every correct height being the second-smallest choice.
+            if (rules.mcq_rank_spread && inst.mcq_target) {
+                const rank = i => { const p=i.steps.at(-1).parts.at(-1); const opts=[...p.options].sort((a,b)=>a.value-b.value); return opts.findIndex(o=>o.correct); };
+                if (instances.filter(i=>i.variant===variant && rank(i)===rank(inst)).length>=Math.ceil(want/2)) failed.push('mcq_rank_overused');
             }
             if (failed.length) { failed.forEach(f => { rejected[f] = (rejected[f] || 0) + 1; }); continue; }
             seen.add(sig(inst));

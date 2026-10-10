@@ -1,0 +1,988 @@
+{
+  "schema": "qx-qb-template/v2",
+  "id": "phys11.mip.proj_synthesis",
+  "version": 2,
+  "status": "in_review",
+  "kind": "numerical",
+  "seed_per_variant": "variant_context",
+  "title": "Projectile inverses and linked constraints",
+  "skill": {
+    "key": "proj_synthesis",
+    "name": "Projectile inverses and linked constraints",
+    "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+    "section": "3.9",
+    "subtopic_ids": [
+      "e66e0d29-e115-4ff1-9cf6-cdc7fef3a251"
+    ]
+  },
+  "provenance": {
+    "origin": "original",
+    "written_by": "Codex, 2026-10-10; independently checked; awaiting owner/subject reviewer approval",
+    "derived_from_bank": false,
+    "exemplar_text_used": false,
+    "basis": "Original specifications from standard vector algebra and kinematics. Database concepts and official/public references checked for scope and reasoning demands; no source stems, options or diagrams used as generation input.",
+    "exemplar_consulted": true,
+    "reference_use": "Consulted for broad concepts and comparison; no source wording or diagrams reproduced. Not a clean-room or copyright-clearance claim."
+  },
+  "syllabus": {
+    "alignment": "CBSE 2026-27 and NEET/JEE 2026 documents checked; advanced and exam extensions labelled separately; 2027 entrance exam syllabus not assumed."
+  },
+  "assumptions": [
+    "Use the stated coordinate directions and units.",
+    "All supplied mathematical values are exact unless stated otherwise."
+  ],
+  "sign_convention": "Components carry their signs; magnitudes, durations and distances are non-negative.",
+  "precision": {
+    "dp": 2,
+    "words": "two decimal places",
+    "boundary_margin": 0.0001
+  },
+  "allowed_numbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    45,
+    90,
+    180,
+    360
+  ],
+  "params": {
+    "u": {
+      "unit": "m/s",
+      "values": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ]
+    },
+    "Rgiven": {
+      "unit": "m",
+      "values": [
+        10,
+        15,
+        20,
+        25,
+        30,
+        35
+      ]
+    },
+    "D": {
+      "unit": "m",
+      "values": [
+        8,
+        12,
+        16,
+        20
+      ]
+    },
+    "hWall": {
+      "unit": "m",
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "angle": {
+      "type": "choose",
+      "options": [
+        {
+          "id": "a",
+          "data": {
+            "sin": "0.6",
+            "cos": "0.8"
+          }
+        },
+        {
+          "id": "b",
+          "data": {
+            "sin": "0.8",
+            "cos": "0.6"
+          }
+        },
+        {
+          "id": "c",
+          "data": {
+            "sin": "0.28",
+            "cos": "0.96"
+          }
+        }
+      ]
+    }
+  },
+  "contexts": {
+    "calibration_launcher": {
+      "label": "Calibration Launcher",
+      "stem": "An ideal point-like projectile is launched at {u} with $\\sin\\theta={sin:num}$, $\\cos\\theta={cos:num}$. Ignore air resistance and use {g}, downward. Launch and landing are at the same level.",
+      "data": {
+        "g": "10 m/s^2"
+      },
+      "stems": {
+        "speed": "An ideal point projectile must land {Rgiven} away at the launch level, with $\\sin\\theta={sin:num}$ and $\\cos\\theta={cos:num}$. Ignore air resistance; use {g}, downward.",
+        "elevation": "An ideal point projectile starts above ground with speed {u}, at $\\sin\\theta={sin:num}$, $\\cos\\theta={cos:num}$. Its target on the ground is {Rgiven} horizontally away. Ignore air resistance; use {g}, downward.",
+        "screen": "An ideal point-like projectile is launched at {u} with $\\sin\\theta={sin:num}$, $\\cos\\theta={cos:num}$. Ignore air resistance and use {g}, downward. Launch and landing are at the same level. A vertical screen at {D} has height {hWall}. For calculating the unobstructed landing range, assume the screen is removed after checking clearance.",
+        "minimum": "An ideal point projectile must reach a sensor {D} horizontally away and {hWall} ABOVE its launch point. The launch angle and speed may be chosen. Ignore air resistance; use {g}, downward."
+      }
+    },
+    "trajectory_model": {
+      "label": "Trajectory Model",
+      "stem": "An ideal point-like projectile is launched at {u} with $\\sin\\theta={sin:num}$, $\\cos\\theta={cos:num}$. Ignore air resistance and use {g}, downward. Launch and landing are at the same level.",
+      "data": {
+        "g": "10 m/s^2"
+      },
+      "stems": {
+        "speed": "An ideal point projectile must land {Rgiven} away at the launch level, with $\\sin\\theta={sin:num}$ and $\\cos\\theta={cos:num}$. Ignore air resistance; use {g}, downward.",
+        "elevation": "An ideal point projectile starts above ground with speed {u}, at $\\sin\\theta={sin:num}$, $\\cos\\theta={cos:num}$. Its target on the ground is {Rgiven} horizontally away. Ignore air resistance; use {g}, downward.",
+        "screen": "An ideal point-like projectile is launched at {u} with $\\sin\\theta={sin:num}$, $\\cos\\theta={cos:num}$. Ignore air resistance and use {g}, downward. Launch and landing are at the same level. A vertical screen at {D} has height {hWall}. For calculating the unobstructed landing range, assume the screen is removed after checking clearance.",
+        "minimum": "An ideal point projectile must reach a sensor {D} horizontally away and {hWall} ABOVE its launch point. The launch angle and speed may be chosen. Ignore air resistance; use {g}, downward."
+      }
+    }
+  },
+  "chain": [
+    {
+      "id": "ux",
+      "local": "product",
+      "unit": "m/s",
+      "in": {
+        "u": "u",
+        "c": "cos"
+      }
+    },
+    {
+      "id": "uy",
+      "local": "product",
+      "unit": "m/s",
+      "in": {
+        "u": "u",
+        "s": "sin"
+      }
+    },
+    {
+      "id": "H",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "u": "$uy",
+        "half": "0.5",
+        "g": "g"
+      },
+      "powers": {
+        "u": 2,
+        "g": -1
+      }
+    },
+    {
+      "id": "sin2",
+      "local": "product",
+      "unit": "",
+      "in": {
+        "s": "sin",
+        "c": "cos",
+        "two": "2"
+      }
+    },
+    {
+      "id": "tw",
+      "local": "product",
+      "unit": "s",
+      "in": {
+        "d": "D",
+        "v": "$ux"
+      },
+      "powers": {
+        "v": -1
+      }
+    },
+    {
+      "id": "rise",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "u": "$uy",
+        "t": "$tw"
+      }
+    },
+    {
+      "id": "fall",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "g": "g",
+        "t": "$tw",
+        "half": "0.5"
+      },
+      "powers": {
+        "t": 2
+      }
+    },
+    {
+      "id": "yw",
+      "local": "sum",
+      "unit": "m",
+      "in": {
+        "a": "$rise",
+        "b": "$fall"
+      },
+      "signs": {
+        "a": 1,
+        "b": -1
+      }
+    },
+    {
+      "id": "margin",
+      "local": "sum",
+      "unit": "m",
+      "in": {
+        "y": "$yw",
+        "h": "hWall"
+      },
+      "signs": {
+        "y": 1,
+        "h": -1
+      }
+    },
+    {
+      "id": "T",
+      "local": "product",
+      "unit": "s",
+      "in": {
+        "u": "$uy",
+        "two": "2",
+        "g": "g"
+      },
+      "powers": {
+        "g": -1
+      }
+    },
+    {
+      "id": "R",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "u": "$ux",
+        "t": "$T"
+      }
+    },
+    {
+      "id": "toTarget",
+      "local": "product",
+      "unit": "s",
+      "in": {
+        "r": "Rgiven",
+        "u": "$ux"
+      },
+      "powers": {
+        "u": -1
+      }
+    },
+    {
+      "id": "targetDrop",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "g": "g",
+        "t": "$toTarget",
+        "half": "0.5"
+      },
+      "powers": {
+        "t": 2
+      }
+    },
+    {
+      "id": "targetRise",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "u": "$uy",
+        "t": "$toTarget"
+      }
+    },
+    {
+      "id": "neededHeight",
+      "local": "sum",
+      "unit": "m",
+      "in": {
+        "a": "$targetDrop",
+        "b": "$targetRise"
+      },
+      "signs": {
+        "a": 1,
+        "b": -1
+      }
+    },
+    {
+      "id": "usq",
+      "local": "product",
+      "unit": "m^2/s^2",
+      "in": {
+        "r": "Rgiven",
+        "g": "g",
+        "s": "$sin2"
+      },
+      "powers": {
+        "s": -1
+      }
+    },
+    {
+      "id": "requiredU",
+      "local": "sqrt",
+      "unit": "m/s",
+      "in": {
+        "q": "$usq"
+      }
+    },
+    {
+      "id": "Hfull",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "u": "u",
+        "half": "0.5",
+        "g": "g"
+      },
+      "powers": {
+        "u": 2,
+        "g": -1
+      }
+    },
+    {
+      "id": "Htwice",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "h": "$H",
+        "two": "2"
+      }
+    },
+    {
+      "id": "Hhalf",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "h": "$H",
+        "half": "0.5"
+      }
+    },
+    {
+      "id": "slant",
+      "local": "norm2",
+      "unit": "m",
+      "in": {
+        "x": "D",
+        "y": "hWall"
+      }
+    },
+    {
+      "id": "plusH",
+      "local": "sum",
+      "unit": "m",
+      "in": {
+        "r": "$slant",
+        "h": "hWall"
+      },
+      "signs": {
+        "r": 1,
+        "h": 1
+      }
+    },
+    {
+      "id": "minUSq",
+      "local": "product",
+      "unit": "m^2/s^2",
+      "in": {
+        "g": "g",
+        "r": "$plusH"
+      }
+    },
+    {
+      "id": "minU",
+      "local": "sqrt",
+      "unit": "m/s",
+      "in": {
+        "q": "$minUSq"
+      }
+    },
+    {
+      "id": "bestAngle",
+      "local": "angle2",
+      "unit": "°",
+      "in": {
+        "x": "D",
+        "y": "$plusH"
+      }
+    },
+    {
+      "id": "Hquarter",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "a": "$H",
+        "b": "0.25"
+      }
+    },
+    {
+      "id": "Hhorizontal",
+      "local": "product",
+      "unit": "m",
+      "in": {
+        "u": "$ux",
+        "half": "0.5",
+        "g": "g"
+      },
+      "powers": {
+        "u": 2,
+        "g": -1
+      }
+    }
+  ],
+  "quantities": {
+    "ux": {
+      "tex": "ux"
+    },
+    "uy": {
+      "tex": "uy"
+    },
+    "H": {
+      "tex": "H"
+    },
+    "sin2": {
+      "tex": "sin2"
+    },
+    "tw": {
+      "tex": "tw"
+    },
+    "rise": {
+      "tex": "rise"
+    },
+    "fall": {
+      "tex": "fall"
+    },
+    "yw": {
+      "tex": "yw"
+    },
+    "margin": {
+      "tex": "margin"
+    },
+    "T": {
+      "tex": "T"
+    },
+    "R": {
+      "tex": "R"
+    },
+    "toTarget": {
+      "tex": "toTarget"
+    },
+    "targetDrop": {
+      "tex": "targetDrop"
+    },
+    "targetRise": {
+      "tex": "targetRise"
+    },
+    "neededHeight": {
+      "tex": "neededHeight"
+    },
+    "usq": {
+      "tex": "usq"
+    },
+    "requiredU": {
+      "tex": "u"
+    },
+    "Hfull": {
+      "tex": "Hfull"
+    },
+    "Htwice": {
+      "tex": "Htwice"
+    },
+    "Hhalf": {
+      "tex": "Hhalf"
+    },
+    "slant": {
+      "tex": "slant"
+    },
+    "plusH": {
+      "tex": "plusH"
+    },
+    "minUSq": {
+      "tex": "minUSq"
+    },
+    "minU": {
+      "tex": "minU"
+    },
+    "bestAngle": {
+      "tex": "bestAngle"
+    }
+  },
+  "steps": {
+    "height": {
+      "label": "Find the peak above the launch level",
+      "title": "Find the peak above the launch level",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "H",
+          "unit": "m",
+          "answer_tex": "H",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "At the top, vertical velocity is zero: use $H=u_y^2/(2g)$."
+          ],
+          "worked": [
+            "$H=({u:num}\\times {sin:num})^2/(2\\times {g:num})={{H}}\\,\\mathrm{m}$"
+          ],
+          "mistakes": [
+            {
+              "id": "whole_speed",
+              "change": {
+                "value_of": "Hfull"
+              },
+              "say": "This uses the whole speed instead of its vertical component."
+            },
+            {
+              "id": "no_half",
+              "change": {
+                "value_of": "Htwice"
+              },
+              "say": "This omits the factor one-half."
+            },
+            {
+              "id": "half_twice",
+              "change": {
+                "value_of": "Hhalf"
+              },
+              "say": "This introduces an extra factor one-half."
+            },
+            {
+              "id": "quarter_height",
+              "change": {
+                "value_of": "Hquarter"
+              },
+              "say": "This applies two extra factors of one-half to the height."
+            },
+            {
+              "id": "horizontal_speed",
+              "change": {
+                "value_of": "Hhorizontal"
+              },
+              "say": "This uses the horizontal rather than the vertical launch speed."
+            }
+          ]
+        }
+      ]
+    },
+    "inverse": {
+      "label": "Rearrange the range equation",
+      "title": "Rearrange the range equation",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "requiredU",
+          "unit": "m/s",
+          "answer_tex": "u",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "From $R=u^2(2\\sin\\theta\\cos\\theta)/g$, take the positive speed root."
+          ],
+          "worked": [
+            "$u=\\sqrt{ {Rgiven:num}\\times {g:num}/(2\\times {sin:num}\\times {cos:num}) }={{requiredU}}\\,\\mathrm{m/s}$"
+          ],
+          "mistakes": []
+        }
+      ]
+    },
+    "time": {
+      "label": "Find when it reaches the screen",
+      "title": "Find when it reaches the screen",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "tw",
+          "unit": "s",
+          "answer_tex": "t_w",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "Use the horizontal component and the screen distance."
+          ],
+          "worked": [
+            "$t_w={D:num}/({u:num}\\times {cos:num})={{tw}}\\,\\mathrm{s}$"
+          ],
+          "mistakes": []
+        }
+      ]
+    },
+    "screen": {
+      "label": "Find height at the screen",
+      "title": "Find height at the screen",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "yw",
+          "unit": "m",
+          "answer_tex": "y_w",
+          "precision": {
+            "dp": 2
+          },
+          "signed": true,
+          "hints": [
+            "Use vertical displacement at the screen time."
+          ],
+          "worked": [
+            "$y_w=({u:num}\\times {sin:num})({{tw}})-\\frac12({g:num})({{tw}})^2={{yw}}\\,\\mathrm{m}$"
+          ],
+          "mistakes": []
+        }
+      ]
+    },
+    "margin": {
+      "label": "Calculate signed clearance",
+      "title": "Calculate signed clearance",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "margin",
+          "unit": "m",
+          "answer_tex": "\\delta",
+          "precision": {
+            "dp": 2
+          },
+          "signed": true,
+          "hints": [
+            "Subtract the screen height; positive means clearing, negative means hitting."
+          ],
+          "worked": [
+            "$\\delta={{yw}}-{hWall:num}={{margin}}\\,\\mathrm{m}$"
+          ],
+          "mistakes": []
+        }
+      ]
+    },
+    "landing": {
+      "label": "Complete the flight",
+      "title": "Complete the flight",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "T",
+          "unit": "s",
+          "answer_tex": "T",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "Launch and landing are at the same level."
+          ],
+          "worked": [
+            "$T=2({u:num}\\times {sin:num})/{g:num}={{T}}\\,\\mathrm{s}$"
+          ],
+          "mistakes": []
+        },
+        {
+          "kind": "number",
+          "target": "R",
+          "unit": "m",
+          "answer_tex": "R",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "Multiply the horizontal speed by the total time."
+          ],
+          "worked": [
+            "$R=({u:num}\\times {cos:num})({{T}})={{R}}\\,\\mathrm{m}$"
+          ],
+          "mistakes": []
+        }
+      ]
+    },
+    "elevation": {
+      "label": "Solve for launch elevation",
+      "title": "Solve for launch elevation",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "neededHeight",
+          "unit": "m",
+          "answer_tex": "h",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "Use $t=R/u_x$ and $0=h+u_y t-gt^2/2$; solve for $h$."
+          ],
+          "worked": [
+            "$h=\\frac12({g:num})({{toTarget}})^2-({u:num}\\times {sin:num})({{toTarget}})={{neededHeight}}\\,\\mathrm{m}$"
+          ],
+          "mistakes": []
+        }
+      ]
+    },
+    "minimum": {
+      "label": "Find the minimum launch speed",
+      "title": "Find the minimum launch speed",
+      "intro": "",
+      "parts": [
+        {
+          "kind": "number",
+          "target": "minU",
+          "unit": "m/s",
+          "answer_tex": "u_{min}",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "Minimizing the required speed over the launch angle gives $u_{min}^2=g(\\sqrt{D^2+h^2}+h)$."
+          ],
+          "worked": [
+            "$u_{min}=\\sqrt{ {g:num}(\\sqrt{ {D:num}^2+{hWall:num}^2}+{hWall:num}) }={{minU}}\\,\\mathrm{m/s}$"
+          ],
+          "mistakes": []
+        },
+        {
+          "kind": "number",
+          "target": "bestAngle",
+          "unit": "°",
+          "answer_tex": "\\theta_*",
+          "precision": {
+            "dp": 2
+          },
+          "signed": false,
+          "hints": [
+            "At the minimum, $\\tan\\theta_*=(h+\\sqrt{D^2+h^2})/D$."
+          ],
+          "worked": [
+            "$\\theta_*=\\operatorname{atan2}({{plusH}},{D:num})={{bestAngle}}^\\circ$"
+          ],
+          "mistakes": []
+        }
+      ]
+    }
+  },
+  "variants": {
+    "height": {
+      "label": "Maximum height",
+      "target": "H",
+      "steps": [
+        "height"
+      ],
+      "ask": "Find maximum height above launch, in metres to two decimal places.",
+      "subtopic_id": "e39f37c3-38f3-42e5-acae-76db575a6438",
+      "level": "foundational",
+      "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration."
+    },
+    "speed": {
+      "label": "Launch speed from a target range",
+      "target": "requiredU",
+      "steps": [
+        "inverse"
+      ],
+      "ask": "At the stated angle, what launch speed gives the specified range? Give metres per second to two decimal places.",
+      "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+      "level": "intermediate",
+      "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration."
+    },
+    "elevation": {
+      "label": "Required launch height above landing",
+      "target": "neededHeight",
+      "steps": [
+        "elevation"
+      ],
+      "ask": "Find the launch height above the landing level needed to land at the target distance. Keep the stated speed and angle. Give metres to two decimal places.",
+      "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+      "level": "intermediate",
+      "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+      "limits": {
+        "neededHeight": {
+          "range": [
+            0.5,
+            40
+          ],
+          "kind": "context",
+          "why": "An elevated launcher is needed and has a finite positive elevation."
+        }
+      }
+    },
+    "screen": {
+      "label": "A complete constrained flight",
+      "target": "R",
+      "steps": [
+        "time",
+        "screen",
+        "margin",
+        "landing"
+      ],
+      "ask": "Find time to the screen, height there, signed clearance, total flight time, and landing range. Give answers to two decimal places. A positive clearance means it clears; a negative clearance means it hits.",
+      "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+      "level": "advanced",
+      "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+      "check_parts": [
+        "time.tw",
+        "screen.yw",
+        "margin.margin",
+        "landing.T",
+        "landing.R"
+      ],
+      "limits": {
+        "yw": {
+          "range": [
+            0.2,
+            30
+          ],
+          "kind": "physical",
+          "why": "The screen is reached before an unobstructed landing."
+        },
+        "margin": {
+          "range": [
+            -10,
+            30
+          ],
+          "kind": "teaching",
+          "why": "Signed clearance is assessed."
+        }
+      }
+    },
+    "height_mcq": {
+      "label": "Maximum height: multiple choice",
+      "target": "H",
+      "steps": [
+        "height"
+      ],
+      "ask": "Choose the maximum height above launch from the four options.",
+      "subtopic_id": "e39f37c3-38f3-42e5-acae-76db575a6438",
+      "level": "foundational",
+      "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+      "answer_format": "mcq",
+      "sample_distractors": true
+    },
+    "minimum": {
+      "label": "Minimum speed to a raised target",
+      "target": "bestAngle",
+      "steps": [
+        "minimum"
+      ],
+      "ask": "Find the minimum launch speed and the corresponding angle above horizontal, to two decimal places.",
+      "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+      "level": "advanced",
+      "level_why": "Choose and connect the appropriate definitions or equations; difficulty is an authoring label, not an exam calibration.",
+      "check_parts": [
+        "minimum.minU",
+        "minimum.bestAngle"
+      ]
+    }
+  },
+  "reference_cases": [
+    {
+      "variant": "height",
+      "context": "calibration_launcher",
+      "params": {
+        "u": "10 m/s",
+        "Rgiven": "9.6 m",
+        "D": "4 m",
+        "hWall": "1 m",
+        "angle": "a"
+      },
+      "expect": {
+        "H": "1.8"
+      }
+    },
+    {
+      "variant": "speed",
+      "context": "trajectory_model",
+      "params": {
+        "u": "10 m/s",
+        "Rgiven": "9.6 m",
+        "D": "4 m",
+        "hWall": "1 m",
+        "angle": "a"
+      },
+      "expect": {
+        "requiredU": "10"
+      }
+    },
+    {
+      "variant": "screen",
+      "context": "calibration_launcher",
+      "params": {
+        "u": "10 m/s",
+        "Rgiven": "9.6 m",
+        "D": "4 m",
+        "hWall": "1 m",
+        "angle": "a"
+      },
+      "expect": {
+        "tw": "0.5",
+        "yw": "1.75",
+        "margin": "0.75",
+        "T": "1.2",
+        "R": "9.6"
+      }
+    },
+    {
+      "variant": "elevation",
+      "context": "trajectory_model",
+      "params": {
+        "u": "10 m/s",
+        "Rgiven": "16 m",
+        "D": "4 m",
+        "hWall": "1 m",
+        "angle": "a"
+      },
+      "expect": {
+        "neededHeight": "8"
+      }
+    },
+    {
+      "variant": "minimum",
+      "context": "calibration_launcher",
+      "params": {
+        "u": "10 m/s",
+        "Rgiven": "10 m",
+        "D": "8 m",
+        "hWall": "6 m",
+        "angle": "a"
+      },
+      "expect": {
+        "minU": "12.649110640674",
+        "bestAngle": "63.434948822922"
+      }
+    }
+  ],
+  "constraints": [],
+  "given_values": [
+    "sin",
+    "cos"
+  ],
+  "pool_rules": {
+    "mcq_rank_spread": true
+  }
+}

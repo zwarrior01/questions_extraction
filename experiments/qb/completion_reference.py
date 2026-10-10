@@ -6,7 +6,43 @@ def n(p,k):return float(Fraction(str(p[k]).split()[0]))
 def basics(p):
  ax,ay,bx,by,k=[n(p,x) for x in ('ax','ay','bx','by','k')];m=math.hypot(ax,ay)
  return dict(kx=k*ax,ky=k*ay,sx=ax+bx,sy=ay+by,dx=ax-bx,dy=ay-by,mag=m,nx=ax/m,ny=ay/m,readx=ax,ready=ay,classflag=int(p['quantity'] in ('displacement','force','momentum')))
-def statements(p):return {'one':1,'aranswer':{'direction':0,'axes':1,'average':2,'top':3}.get(p.get('arcase','direction'),0)}
+def assertion_evidence(case):
+ """Compute truth from independent examples/identities; explanation links are explicitly reviewed judgements.
+ These cases are specifications, not a natural-language theorem prover. No template arflag is read.
+ """
+ v=(0.,1.); a=(-1.,0.); acceleration=math.hypot(*a)
+ if case in ('direction','circle'):
+  assertion=acceleration>0 and math.isclose(math.hypot(*v),1)
+  reason=any(x!=0 for x in a); explains=True
+ elif case=='top':
+  assertion=math.isclose(math.hypot(0,-10),0); reason=math.isclose(6-10*.6,0); explains=False
+ elif case=='axes':
+  # Legacy: ideal projectile horizontal acceleration is zero. v2: triangle inequality.
+  # Both follow from their respective equations; downward constant acceleration alone does not explain ax=0.
+  A=(2.,3.);B=(-2.,-3.);dot=sum(x*y for x,y in zip(A,B));cross=A[0]*B[1]-A[1]*B[0]
+  # Cauchy-Schwarz follows from |A|^2|B|^2-(A.B)^2 = cross^2 >= 0.
+  assertion=math.isclose(math.hypot(*A)**2*math.hypot(*B)**2-dot**2,cross**2,abs_tol=1e-12) and cross**2>=0
+  reason=math.isclose(math.hypot(*A),math.hypot(*B));explains=False
+ elif case=='average':
+  route=((0,0),(3,0),(3,4),(0,0));length=sum(math.dist(x,y) for x,y in zip(route,route[1:]))
+  assertion=math.dist(route[0],route[-1])==0;reason=length==0;explains=False
+ elif case=='unrelated':
+  uy,g=6,10;up=uy/g;total=2*uy/g
+  assertion=math.isclose(up,total-up);reason=math.isclose(8,8+0*total);explains=False
+ elif case=='endpoint':
+  u,a,T=2,3,4;integral=u*T+.5*a*T*T
+  assertion=math.isclose(integral/T,(u+(u+a*T))/2);reason=math.isclose(abs(u),abs(u+a*T));explains=False
+ elif case=='closedpath':
+  length=3+4+5;duration=6
+  assertion=math.isclose(length/duration,0);reason=math.dist((0,0),(0,0))==0;explains=False
+ else:raise ValueError('Unreviewed assertion/reason case: '+case)
+ return assertion,reason,explains
+
+def statements(p):
+ a,r,e=assertion_evidence(p.get('arcase','direction'))
+ if not a and not r:raise ValueError('Both-false case requires a fifth answer category')
+ return {'one':1,'aranswer':(0 if e else 1) if a and r else 2 if a else 3}
+
 def products(p):
  ax,ay,bx,by=[n(p,x) for x in ('ax','ay','bx','by')];d=ax*bx+ay*by;c=ax*by-ay*bx
  triple=n(p,'ax')*(n(p,'by')*n(p,'cz')-n(p,'bz')*n(p,'cy'))+n(p,'ay')*(n(p,'bz')*n(p,'cx')-n(p,'bx')*n(p,'cz'))+n(p,'az')*(n(p,'bx')*n(p,'cy')-n(p,'by')*n(p,'cx'))
@@ -31,7 +67,42 @@ def circle_transfer(p):
  r,t,v=[n(p,k) for k in ('r','period','v')];w=2*3.14/t;dt=3.14*r/(2*v)
  return dict(omega=w,speed=w*r,a=w*w*r,quarterT=dt,avgx=-v/dt,avgy=v/dt,avgMag=math.sqrt(2)*v/dt,instMag=v*v/r)
 REFERENCES={f'phys11.mip.{k}':v for k,v in dict(vec_basics=basics,motion_statements=statements,vec_products=products,disp_2d=displacement,graph_vyt=graph,proj_synthesis=synthesis,proj_incline=incline,relative_frames=frames,ucm_transfer=circle_transfer).items()}
-TRUE_STATEMENTS={'normeq','sumdiff','reverse','equalpath','orthogonal','circlepossible','vdefinition','adefinition','constantformula'}
+def statement_evidence():
+ """Independent identities and explicit counterexamples, tied to each supported statement ID.
+ Universal proofs are algebra/definitions stated below; finite examples only check their implementation.
+ Changing statement wording or adding IDs still requires subject review.
+ """
+ A=(2.,0.);B=(-2.,0.);dt=2.;constant_speed=3.
+ dot=lambda a,b:sum(x*y for x,y in zip(a,b))
+ add=lambda a,b:tuple(x+y for x,y in zip(a,b))
+ sub=lambda a,b:tuple(x-y for x,y in zip(a,b))
+ norm=lambda a:math.hypot(*a)
+ v=(0.,1.);a=(-1.,0.) # unit circle at t=0
+ # ||A+B||^2-||A-B||^2 = 4 A.B proves the iff, including zeros.
+ identity=norm(add(A,B))**2-norm(sub(A,B))**2
+ return {
+  'normeq':norm(A)==norm(B) and A!=B,
+  'sumdiff':math.isclose(identity,4*dot(A,B)),
+  'reverse':add(A,tuple(-x for x in A))==(0.,0.) and A!=(0.,0.),
+  'larger':norm(add(A,B))>max(norm(A),norm(B)),
+  'same':not(norm(A)==norm(B)) or A==B,
+  'perp':not(dot((0,0),A)==0) or norm((0,0))>0,
+  # s=v0*t gives equal path lengths; d(v.v)/dt=2 v.a=0 at constant nonzero speed.
+  'equalpath':math.isclose(constant_speed*dt,constant_speed*((2*dt)-dt)),
+  'orthogonal':math.isclose(dot(v,a),0),
+  'circlepossible':norm(v)>0 and norm(a)>0,
+  'zeronecessary':norm(a)==0,
+  'samevector':(0.,1.)==(-1.,0.),
+  'avgpositive':math.dist((1,0),(1,0))/(2*math.pi)>0,
+  # Definitions: averages are integrals/duration; a constant derivative integrates to u+a*t.
+  'vdefinition':math.isclose((5-1)/dt,2),
+  'adefinition':math.isclose((7-1)/dt,3),
+  'constantformula':math.isclose(1+3*dt,7),
+  'endpointalways':math.isclose(1/3,(0+1)/2), # vx=t^2, interval [0,1]
+  'zeroforces':math.hypot(0,-10)==0, # vertical throw at its apex
+  'unchangeddirection':math.isclose(math.atan2(6,8),math.atan2(-6,8)),
+ }
+
 def extra_checks(template,inst):
  errors=[]
  for s in inst['steps']:
@@ -39,7 +110,7 @@ def extra_checks(template,inst):
    if p['kind']!='choice':continue
    if p['id']=='classification':want=['vector'] if inst['params']['quantity'] in ('displacement','force','momentum') else ['scalar']
    elif p['id']=='assertion_reason':want=[str(statements(inst['params'])['aranswer'])]
-   elif p['id'] in ('vector_truth','speed_truth','acc_truth'):want=sorted(o['id'] for o in p['options'] if o['id'] in TRUE_STATEMENTS)
+   elif p['id'] in ('vector_truth','speed_truth','acc_truth'):want=sorted(o['id'] for o in p['options'] if statement_evidence()[o['id']])
    elif p.get('rule')=='calculated_mcq':
     ref=REFERENCES[template['id']](inst['params']);val=ref[p['target']]
     want=sorted(o['id'] for o in p['options'] if abs(o['value']-val)<1e-9*max(1,abs(val)))
@@ -74,4 +145,38 @@ def theorem_checks():
  for t in (0,.3,1.2,2.4):
   v=(-math.sin(t),math.cos(t));a=(-math.cos(t),-math.sin(t))
   assert abs(sum(x*y for x,y in zip(v,a)))<1e-12 and math.hypot(*a)>0
+ # The smoke check now exercises the actual statement evaluator, not an unrelated truth list.
+ e=statement_evidence()
+ assert e['sumdiff'] and e['orthogonal'] and e['circlepossible']
+ assert not e['perp'] and not e['endpointalways'] and not e['zeroforces']
+ assert statements({'arcase':'top'})['aranswer']==3
+ assert statements({'arcase':'endpoint'})['aranswer']==2
  return True
+
+def xy_fault_checks(inst, ref):
+ """Independently reconstruct each displayed student's value and first incorrect line.
+ Closed forms only; does not execute any JS chain, template change or stored answer flag.
+ """
+ import re
+ p=inst['params'];num=lambda k:n(p,k)
+ x0,y0,ux,uy,ax,ay,t=[num(k) for k in ('x0','y0','ux','uy','ax','ay','t')]
+ x=x0+ux*t+.5*ax*t*t;y=y0+uy*t+.5*ay*t*t
+ wrong=dict(x=x,y=y);mistake=inst['fault']['mistake']
+ if mistake=='no_half':wrong['x']=x0+ux*t+ax*t*t
+ elif mistake=='no_start':wrong['x']=ux*t+.5*ax*t*t
+ elif mistake=='axis_mix':wrong['y']=y0+uy*t+.5*ax*t*t
+ elif mistake!='add_coordinates':return ['Unknown XY fault: '+mistake]
+ wrong['from_origin']=wrong['x']+wrong['y'] if mistake=='add_coordinates' else math.hypot(wrong['x'],wrong['y'])
+ keys=['x','y']+(['from_origin'] if len(inst['worklines'])==3 else [])
+ correct={'x':x,'y':y,'from_origin':math.hypot(x,y)}
+ differences=[k+1 for k,key in enumerate(keys) if not math.isclose(wrong[key],correct[key],rel_tol=1e-9,abs_tol=1e-9)]
+ if not differences:return ['XY fault makes no difference']
+ first=differences[0];errs=[]
+ if inst['fault']['line']!=first:errs.append('XY fault metadata has wrong first line')
+ opts=inst['steps'][0]['parts'][0]['options']
+ if [o['id'] for o in opts if o['correct']]!=[f'L{first}']:errs.append('XY which_line truth differs from independent reconstruction')
+ for index,(key,line) in enumerate(zip(keys,inst['worklines'])):
+  rhs=line.rsplit('=',1)[-1]
+  found=re.match(r'\s*([+-]?\d+(?:\.\d+)?)',rhs)
+  if not found or not math.isclose(float(found[1]),wrong[key],rel_tol=5e-4,abs_tol=.00005):errs.append(f'XY displayed line {index+1} differs from independent carried value')
+ return errs

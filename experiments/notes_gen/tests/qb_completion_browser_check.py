@@ -71,13 +71,13 @@ class CompletionBrowserChecks(unittest.TestCase):
             choice=self.page.locator('dialog .qb-opt:not(:disabled)').first
             if choice.count():
                 pid=choice.get_attribute('data-pid');instid=self.record()['instance_id']
-                inst=next(i for i in json.loads((common.POOLS/'phys11.mip.xy_const.v2.json').read_text())['instances'] if i['id']==instid)
+                inst=next(i for i in json.loads((common.POOLS/'phys11.mip.xy_const.v3.json').read_text())['instances'] if i['id']==instid)
                 p=next(p for s in inst['steps'] for p in s['parts'] if p['id']==pid)
                 if p['kind']=='choice':self.pick(p,next(o for o in p['options'] if o.get('correct')))
             num=self.page.locator('dialog form[data-pid] input:not(:disabled)').first
             if num.count():
                 pid=num.evaluate("e=>e.closest('form').dataset.pid")
-                instid=self.record()['instance_id'];inst=next(i for i in json.loads((common.POOLS/'phys11.mip.xy_const.v2.json').read_text())['instances'] if i['id']==instid)
+                instid=self.record()['instance_id'];inst=next(i for i in json.loads((common.POOLS/'phys11.mip.xy_const.v3.json').read_text())['instances'] if i['id']==instid)
                 p=next(p for s in inst['steps'] for p in s['parts'] if p['id']==pid);num.fill(f"{p['value']:.2f}");num.press('Enter')
             nextbtn=self.page.locator('dialog [data-act="next"]')
             if nextbtn.count() and nextbtn.is_enabled():nextbtn.click()

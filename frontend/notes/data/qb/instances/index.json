@@ -217,17 +217,17 @@
    }
   },
   {
-   "template": "phys11.mip.xy_const@2",
+   "template": "phys11.mip.xy_const@3",
    "status": "in_review",
    "title": "Motion in a plane with constant acceleration",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.xy_const.v2.json",
+   "file": "data/qb/instances/phys11.mip.xy_const.v3.json",
    "counts": {
     "velocity": 4,
     "position": 4,
     "displacement": 4,
     "parallel": 4,
-    "spot_error": 4,
+    "spot_error": 6,
     "position_distance": 4
    },
    "variants": {
@@ -244,11 +244,12 @@
    "rejected_seeds": {
     "unknown_not_revealed": 2,
     "rounding_margin": 9,
-    "balance_axis": 30,
+    "balance_axis": 26,
     "signs": 3,
     "limit_physical_t_star": 3,
-    "fault_overused": 7,
-    "fault_line_overused": 19
+    "fault_overused": 8,
+    "fault_line_overused": 18,
+    "spot_answer_not_shown": 1
    }
   },
   {
@@ -314,16 +315,16 @@
    }
   },
   {
-   "template": "phys11.mip.motion_statements@1",
+   "template": "phys11.mip.motion_statements@2",
    "status": "in_review",
    "title": "Reasoning about vectors and motion",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.motion_statements.v1.json",
+   "file": "data/qb/instances/phys11.mip.motion_statements.v2.json",
    "counts": {
     "vectors": 6,
     "speed": 6,
     "acceleration": 6,
-    "assertion_reason": 8
+    "assertion_reason": 16
    },
    "variants": {
     "vectors": "Vector implications",
@@ -335,15 +336,17 @@
    "pool_checks_ok": true,
    "instance_checks_ok": true,
    "rejected_seeds": {
-    "answer_overused": 1
+    "answer_overused": 1,
+    "balance_arcase": 16,
+    "repeat": 8
    }
   },
   {
-   "template": "phys11.mip.vec_products@1",
+   "template": "phys11.mip.vec_products@2",
    "status": "in_review",
    "title": "Scalar and vector products",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.vec_products.v1.json",
+   "file": "data/qb/instances/phys11.mip.vec_products.v2.json",
    "counts": {
     "products": 6,
     "angle": 6,
@@ -389,11 +392,11 @@
    }
   },
   {
-   "template": "phys11.mip.graph_vyt@1",
+   "template": "phys11.mip.graph_vyt@2",
    "status": "in_review",
    "title": "Reading a projectile velocity graph",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.graph_vyt.v1.json",
+   "file": "data/qb/instances/phys11.mip.graph_vyt.v2.json",
    "counts": {
     "flight": 6,
     "height": 6,
@@ -410,15 +413,16 @@
    "rejected_seeds": {
     "repeat": 2,
     "repeat_values": 2,
-    "answer_overused": 1
+    "answer_overused": 2,
+    "mcq_rank_overused": 1
    }
   },
   {
-   "template": "phys11.mip.proj_synthesis@1",
+   "template": "phys11.mip.proj_synthesis@2",
    "status": "in_review",
    "title": "Projectile inverses and linked constraints",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.proj_synthesis.v1.json",
+   "file": "data/qb/instances/phys11.mip.proj_synthesis.v2.json",
    "counts": {
     "height": 6,
     "speed": 6,
@@ -430,7 +434,7 @@
    "variants": {
     "height": "Maximum height",
     "speed": "Launch speed from a target range",
-    "elevation": "Required elevation at a fixed launch angle",
+    "elevation": "Required launch height above landing",
     "screen": "A complete constrained flight",
     "height_mcq": "Maximum height: multiple choice",
     "minimum": "Minimum speed to a raised target"
@@ -441,7 +445,8 @@
    "rejected_seeds": {
     "rounding_margin": 1,
     "limit_context_neededHeight": 9,
-    "limit_physical_yw": 3
+    "limit_physical_yw": 3,
+    "mcq_rank_overused": 2
    }
   },
   {
@@ -494,6 +499,14 @@
  ],
  "retired": [
   {
+   "template": "phys11.mip.graph_vyt@1",
+   "file": "data/qb/instances/phys11.mip.graph_vyt.v1.json"
+  },
+  {
+   "template": "phys11.mip.motion_statements@1",
+   "file": "data/qb/instances/phys11.mip.motion_statements.v1.json"
+  },
+  {
    "template": "phys11.mip.proj_compare@1",
    "file": "data/qb/instances/phys11.mip.proj_compare.v1.json"
   },
@@ -508,6 +521,10 @@
   {
    "template": "phys11.mip.proj_level@2",
    "file": "data/qb/instances/phys11.mip.proj_level.v2.json"
+  },
+  {
+   "template": "phys11.mip.proj_synthesis@1",
+   "file": "data/qb/instances/phys11.mip.proj_synthesis.v1.json"
   },
   {
    "template": "phys11.mip.rel_vel@1",
@@ -526,12 +543,20 @@
    "file": "data/qb/instances/phys11.mip.vec_comp.v1.json"
   },
   {
+   "template": "phys11.mip.vec_products@1",
+   "file": "data/qb/instances/phys11.mip.vec_products.v1.json"
+  },
+  {
    "template": "phys11.mip.vec_resultant@1",
    "file": "data/qb/instances/phys11.mip.vec_resultant.v1.json"
   },
   {
    "template": "phys11.mip.xy_const@1",
    "file": "data/qb/instances/phys11.mip.xy_const.v1.json"
+  },
+  {
+   "template": "phys11.mip.xy_const@2",
+   "file": "data/qb/instances/phys11.mip.xy_const.v2.json"
   }
  ]
 }
