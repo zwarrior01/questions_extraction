@@ -62,3 +62,24 @@ def test_reference_speed_at_the_top_is_momentary_not_constant():
         right = next(o["id"] for o in i["steps"][3]["parts"][0]["options"] if o["correct"])
         assert right == "momentary"
         assert ref.check_concept(VA_T, i) == []
+
+
+def test_reference_notices_tampered_stage2_answers():
+    """XY-CONST and PROJ-CONSTRAINED: a wrong angle, a wrongly marked outcome and a wrong position are all caught."""
+    pc_t, pc = load("templates/phys11.mip.proj_constrained.v1.json"), load("instances/phys11.mip.proj_constrained.v1.json")["instances"]
+    two = copy.deepcopy(next(x for x in pc if x["variant"] == "two_angles"))
+    assert ref.check_generic(pc_t, two) == []
+    two["answer"]["value"] = 180 - two["values"]["th_low"]          # the 180° − θ slip stored as the answer
+    assert ref.check_generic(pc_t, two)
+    for variant, part in (("clear", "clears"), ("possible", "how_many")):
+        i = copy.deepcopy(next(x for x in pc if x["variant"] == variant))
+        assert ref.check_generic(pc_t, i) == []
+        opts = i["steps"][-1]["parts"][0]["options"]
+        right, wrong = next(o for o in opts if o["correct"]), next(o for o in opts if not o["correct"])
+        right["correct"], wrong["correct"] = False, True
+        assert ref.check_generic(pc_t, i), f"{variant}: a wrongly marked {part} is caught"
+    xy_t, xy = load("templates/phys11.mip.xy_const.v1.json"), load("instances/phys11.mip.xy_const.v1.json")["instances"]
+    pos = copy.deepcopy(next(x for x in xy if x["variant"] == "position"))
+    assert ref.check_generic(xy_t, pos) == []
+    pos["answer"]["value"] += 1
+    assert ref.check_generic(xy_t, pos)

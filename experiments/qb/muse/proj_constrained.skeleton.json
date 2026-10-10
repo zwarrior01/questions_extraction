@@ -1,0 +1,996 @@
+{
+ "schema": "qx-qb-template/v2",
+ "id": "phys11.mip.proj_constrained",
+ "version": 1,
+ "status": "in_review",
+ "kind": "numerical",
+ "seed_per_variant": true,
+ "title": "Projectiles with a condition",
+ "syllabus": {
+  "alignment": "provisional",
+  "checked": "CBSE Class XI 2025-26 Chapter 3 'projectile motion' (official PDF, read); NMC NEET UG 2025 Unit 2 'projectile motion' (official PDF, read); NCERT 3.9 in this repo. CBSE 2026-27 and NEET 2027 not verified."
+ },
+ "skill": {
+  "key": "projectile_constraint_inverse",
+  "name": "Use the path of a projectile: its height at a given distance (does it clear an obstacle?), and the launch angles that give a stated range: two, exactly one, or none",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "section": "3.9",
+  "subtopic_ids": [
+   "f94116ac-1dff-46af-bc1d-91b452be147b",
+   "419cb7d1-e9db-4ab9-a417-66a93542ebc5"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Structure, numbers, truth rules and checks by Claude; wording drafted by Muse (muse-spark-1.3-contributor) from this specification and reviewed by Claude, 2026-10-10; for the owner's review",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "CBSE Class XI 2025-26 Ch 3 'projectile motion'; the path y = x tanθ − g x²/(2u² cos²θ) and R = u² sin 2θ / g. Muse received only this original specification."
+ },
+ "assumptions": [
+  "TODO: 4 short assumptions: launched from and landing on level ground; air resistance ignored; g constant and straight down, value as stated in the question; launch angles are measured above the horizontal, between 0 and 90 degrees; the ball and the obstacle are treated as a point and a thin vertical line"
+ ],
+ "sign_convention": "Up is positive and $x$ is measured horizontally from the launch point.",
+ "precision": {
+  "dp": 2,
+  "boundary_margin": 0.001,
+  "words": "two decimal places"
+ },
+ "practice_tolerance": {
+  "percent": 5,
+  "modes": [
+   "guided"
+  ],
+  "note": "Pilot choice, not an educational standard: guided practice only, on the height-at-the-obstacle step."
+ },
+ "params": {
+  "u": {
+   "unit": "m/s",
+   "min": 10,
+   "max": 25,
+   "step": 1
+  },
+  "angle": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "t345",
+     "say": "at an angle $\\theta$ above the horizontal, where $\\sin\\theta = 0.6$ and $\\cos\\theta = 0.8$",
+     "data": {
+      "sin": "0.6",
+      "cos": "0.8"
+     }
+    },
+    {
+     "id": "t435",
+     "say": "at an angle $\\theta$ above the horizontal, where $\\sin\\theta = 0.8$ and $\\cos\\theta = 0.6$",
+     "data": {
+      "sin": "0.8",
+      "cos": "0.6"
+     }
+    },
+    {
+     "id": "t7_24",
+     "say": "at an angle $\\theta$ above the horizontal, where $\\sin\\theta = 0.28$ and $\\cos\\theta = 0.96$",
+     "data": {
+      "sin": "0.28",
+      "cos": "0.96"
+     }
+    }
+   ]
+  },
+  "D": {
+   "unit": "m",
+   "min": 5,
+   "max": 30,
+   "step": 1
+  },
+  "Hw": {
+   "unit": "m",
+   "min": 1.5,
+   "max": 3,
+   "step": 0.5
+  },
+  "case": {
+   "type": "choose",
+   "options": [
+    {
+     "id": "two_60",
+     "data": {
+      "frac": "0.6"
+     }
+    },
+    {
+     "id": "two_80",
+     "data": {
+      "frac": "0.8"
+     }
+    },
+    {
+     "id": "two_96",
+     "data": {
+      "frac": "0.96"
+     }
+    },
+    {
+     "id": "one",
+     "data": {
+      "frac": "1"
+     }
+    },
+    {
+     "id": "none_110",
+     "data": {
+      "frac": "1.1"
+     }
+    },
+    {
+     "id": "none_125",
+     "data": {
+      "frac": "1.25"
+     }
+    }
+   ]
+  }
+ },
+ "given_values": [
+  "Rgiven"
+ ],
+ "contexts": {
+  "football": {
+   "label": "TODO: short label, e.g. 'Football'",
+   "label_line": "Football: {u:tex}",
+   "object": "TODO: e.g. 'the ball'",
+   "data": {
+    "g": "10 m/s^2"
+   },
+   "params": {
+    "u": {
+     "unit": "m/s",
+     "min": 10,
+     "max": 25,
+     "step": 1
+    },
+    "D": {
+     "unit": "m",
+     "min": 5,
+     "max": 30,
+     "step": 1
+    },
+    "Hw": {
+     "unit": "m",
+     "min": 1.5,
+     "max": 3,
+     "step": 0.5
+    }
+   },
+   "stems": {
+    "clear": "TODO: stem: a football is kicked from level ground with a speed of {u} {angle.say}. A wall {Hw} high stands {D} away (horizontally) in the direction of the kick. Ignore air resistance and take $g = {g:tex}$. Must contain 'level ground', 'Ignore air resistance' and '$g = {g:tex}$'; use each placeholder once; no numbers of your own.",
+    "two_angles": "TODO: stem: a footballer can kick the ball from level ground at {u}. A teammate stands {{Rgiven}} m away on the same level. Ignore air resistance and take $g = {g:tex}$; launch angles are above the horizontal, between $0^\\circ$ and $90^\\circ$. Must contain 'level ground', 'Ignore air resistance', '$g = {g:tex}$' and the angle interval exactly as written. Keep {{Rgiven}} exactly.",
+    "possible": "TODO: stem: a footballer kicks from level ground at {u} and wants the ball to land {{Rgiven}} m away on the same level. Ignore air resistance and take $g = {g:tex}$; launch angles are above the horizontal, between $0^\\circ$ and $90^\\circ$. Must contain 'level ground', 'Ignore air resistance', '$g = {g:tex}$'. Keep {{Rgiven}} exactly."
+   },
+   "stem_assumptions": [
+    "level ground",
+    "air resistance",
+    "g ="
+   ],
+   "limits": {
+    "u": {
+     "range": [
+      10,
+      25
+     ],
+     "kind": "context",
+     "why": "TODO: why: a firm kick"
+    },
+    "yw": {
+     "range": [
+      0.05,
+      40
+     ],
+     "kind": "physical",
+     "why": "The ball must be above the ground when it reaches the wall"
+    },
+    "left": {
+     "range": [
+      0.5,
+      200
+     ],
+     "kind": "physical",
+     "why": "The wall must be reached during the actual flight: on level ground the ball would land beyond it"
+    },
+    "Rgiven": {
+     "range": [
+      3,
+      80
+     ],
+     "kind": "context",
+     "why": "TODO: why: a pass on a football pitch"
+    }
+   }
+  },
+  "hose": {
+   "label": "TODO: short label, e.g. 'Garden hose'",
+   "label_line": "Hose: {u:tex}",
+   "object": "TODO: e.g. 'the water'",
+   "data": {
+    "g": "9.8 m/s^2"
+   },
+   "params": {
+    "u": {
+     "unit": "m/s",
+     "min": 5,
+     "max": 12,
+     "step": 1
+    },
+    "D": {
+     "unit": "m",
+     "min": 2,
+     "max": 10,
+     "step": 1
+    },
+    "Hw": {
+     "unit": "m",
+     "min": 0.5,
+     "max": 1.5,
+     "step": 0.5
+    }
+   },
+   "stems": {
+    "clear": "TODO: stem: water leaves a hose nozzle held at ground level with a speed of {u} {angle.say}. A hedge {Hw} tall stands {D} away (horizontally) in the direction of the jet. Treat the water as a projectile, ignore air resistance and take $g = {g:tex}$. Must contain 'ground level', 'ignore air resistance', '$g = {g:tex}$'.",
+    "two_angles": "TODO: stem: water leaves a hose nozzle at ground level at {u} and must land on a spot {{Rgiven}} m away on level ground. Ignore air resistance and take $g = {g:tex}$; angles between $0^\\circ$ and $90^\\circ$ above the horizontal. Must contain 'level ground', 'Ignore air resistance', '$g = {g:tex}$'. Keep {{Rgiven}} exactly.",
+    "possible": "TODO: stem: water leaves a hose nozzle at ground level at {u}; can it reach a spot {{Rgiven}} m away on level ground? Ignore air resistance and take $g = {g:tex}$; angles between $0^\\circ$ and $90^\\circ$ above the horizontal. Must contain 'level ground', 'Ignore air resistance', '$g = {g:tex}$'. Keep {{Rgiven}} exactly."
+   },
+   "stem_assumptions": [
+    "level ground",
+    "air resistance",
+    "g ="
+   ],
+   "limits": {
+    "u": {
+     "range": [
+      5,
+      12
+     ],
+     "kind": "context",
+     "why": "TODO: why: a garden hose jet"
+    },
+    "yw": {
+     "range": [
+      0.05,
+      10
+     ],
+     "kind": "physical",
+     "why": "The water must be above the ground when it reaches the hedge"
+    },
+    "left": {
+     "range": [
+      0.3,
+      50
+     ],
+     "kind": "physical",
+     "why": "The hedge must be reached during the actual flight"
+    },
+    "Rgiven": {
+     "range": [
+      1,
+      20
+     ],
+     "kind": "context",
+     "why": "TODO: why: a garden"
+    }
+   }
+  }
+ },
+ "quantities": {
+  "tw": {
+   "tex": "t"
+  },
+  "yw": {
+   "tex": "y"
+  },
+  "Rmax": {
+   "tex": "R_{\\max}"
+  },
+  "sin2": {
+   "tex": "\\sin 2\\theta"
+  },
+  "th_low": {
+   "tex": "\\theta_1"
+  },
+  "th_high": {
+   "tex": "\\theta_2"
+  },
+  "yw_alt": {
+   "tex": "y"
+  }
+ },
+ "chain": [
+  {
+   "id": "uy",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "u",
+    "r": "sin"
+   }
+  },
+  {
+   "id": "ux",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "u",
+    "r": "cos"
+   }
+  },
+  {
+   "id": "ay",
+   "local": "sum",
+   "unit": "m/s^2",
+   "in": {
+    "g": "g"
+   },
+   "signs": {
+    "g": -1
+   }
+  },
+  {
+   "id": "ay2",
+   "local": "product",
+   "unit": "m/s^2",
+   "in": {
+    "a": "$ay",
+    "k": "2"
+   }
+  },
+  {
+   "id": "tw",
+   "local": "product",
+   "unit": "s",
+   "in": {
+    "d": "D",
+    "v": "$ux"
+   },
+   "powers": {
+    "v": -1
+   }
+  },
+  {
+   "id": "yw",
+   "formula": "eq2",
+   "find": "s",
+   "unit": "m",
+   "in": {
+    "u": "$uy",
+    "a": "$ay",
+    "t": "$tw"
+   }
+  },
+  {
+   "id": "margin",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "y": "$yw",
+    "h": "Hw"
+   },
+   "signs": {
+    "y": 1,
+    "h": -1
+   }
+  },
+  {
+   "id": "Rfull",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "k": "2",
+    "a": "$uy",
+    "b": "$ux",
+    "g": "g"
+   },
+   "powers": {
+    "g": -1
+   }
+  },
+  {
+   "id": "left",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "r": "$Rfull",
+    "d": "D"
+   },
+   "signs": {
+    "r": 1,
+    "d": -1
+   }
+  },
+  {
+   "id": "tanD",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "d": "D",
+    "s": "sin",
+    "c": "cos"
+   },
+   "powers": {
+    "c": -1
+   }
+  },
+  {
+   "id": "drop",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "h": "0.5",
+    "g": "g",
+    "d": "D",
+    "u": "u",
+    "c": "cos"
+   },
+   "powers": {
+    "d": 2,
+    "u": -2,
+    "c": -2
+   }
+  },
+  {
+   "id": "yw_alt",
+   "local": "sum",
+   "unit": "m",
+   "in": {
+    "a": "$tanD",
+    "b": "$drop"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "Rmax",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "u": "u",
+    "g": "g"
+   },
+   "powers": {
+    "u": 2,
+    "g": -1
+   }
+  },
+  {
+   "id": "Rgiven",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "f": "frac",
+    "u": "u",
+    "g": "g"
+   },
+   "powers": {
+    "u": 2,
+    "g": -1
+   }
+  },
+  {
+   "id": "sin2",
+   "local": "product",
+   "unit": "",
+   "in": {
+    "r": "$Rgiven",
+    "m": "$Rmax"
+   },
+   "powers": {
+    "m": -1
+   }
+  },
+  {
+   "id": "th_low",
+   "formula": "proj_range",
+   "find": "th",
+   "unit": "°",
+   "in": {
+    "Rng": "$Rgiven",
+    "u": "u",
+    "g": "g"
+   }
+  },
+  {
+   "id": "th_high",
+   "local": "sum",
+   "unit": "°",
+   "in": {
+    "a": "90°",
+    "b": "$th_low"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  },
+  {
+   "id": "two_th",
+   "local": "product",
+   "unit": "°",
+   "in": {
+    "t": "$th_low",
+    "k": "2"
+   }
+  },
+  {
+   "id": "sup",
+   "local": "sum",
+   "unit": "°",
+   "in": {
+    "a": "180°",
+    "b": "$th_low"
+   },
+   "signs": {
+    "a": 1,
+    "b": -1
+   }
+  }
+ ],
+ "sign_rules": {
+  "tw": 1,
+  "Rmax": 1
+ },
+ "steps": {
+  "tw": {
+   "label": "Time to the wall",
+   "title": "TODO: step title: when it reaches the obstacle",
+   "intro": "TODO: 1 sentence: horizontally it moves at a steady u cos(theta), so the time to cover the distance D is D divided by that",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "tw",
+     "unit": "s",
+     "answer_tex": "t =",
+     "precision": {
+      "dp": 2
+     },
+     "hints": [
+      "TODO: hint (no numbers): only the horizontal part of the velocity carries it towards the obstacle",
+      "$t = \\dfrac{D}{u\\cos\\theta} = \\dfrac{ {{D}} }{ {{u}} \\times {{cos}} }$"
+     ],
+     "worked": [
+      "$t = \\dfrac{D}{u\\cos\\theta} = \\dfrac{ {{D}} }{ {{ux}} } = {{tw}}\\ \\text{s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "used_u",
+       "change": {
+        "set": {
+         "tw.v": "u"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): this divides by the full speed; only u cos(theta) is horizontal"
+      },
+      {
+       "id": "used_uy",
+       "change": {
+        "set": {
+         "tw.v": "$uy"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): this divides by the vertical part u sin(theta)"
+      }
+     ]
+    }
+   ]
+  },
+  "yw": {
+   "label": "Height at the obstacle",
+   "title": "TODO: step title: its height when it reaches the obstacle",
+   "intro": "TODO: 1 sentence: use the vertical motion at that time; up is positive",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "yw",
+     "unit": "m",
+     "answer_tex": "y =",
+     "precision": {
+      "dp": 2
+     },
+     "tolerance": "default",
+     "hints": [
+      "TODO: hint (no numbers): vertical displacement = u_y t - (1/2) g t^2 at that time",
+      "$y = u\\sin\\theta \\, t - \\tfrac{1}{2} g t^2 = ({{uy}})({{tw}}) - \\tfrac{1}{2}({{g}})({{tw}})^2$"
+     ],
+     "worked": [
+      "$y = u\\sin\\theta \\, t - \\tfrac{1}{2} g t^2 = ({{uy}})({{tw}}) - \\tfrac{1}{2}({{g}})({{tw}})^2 = {{yw}}\\ \\text{m}$"
+     ],
+     "mistakes": [
+      {
+       "id": "no_half",
+       "change": {
+        "set": {
+         "yw.a": "$ay2"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): this leaves out the one-half in (1/2) g t^2"
+      },
+      {
+       "id": "plus_g",
+       "change": {
+        "set": {
+         "yw.a": "g"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): this adds the gravity term; with up positive, gravity reduces the height"
+      },
+      {
+       "id": "full_u",
+       "change": {
+        "set": {
+         "yw.u": "u"
+        }
+       },
+       "say": "TODO: feedback (as a possibility): this uses the full speed as the vertical part"
+      }
+     ]
+    }
+   ]
+  },
+  "decide": {
+   "label": "Does it clear?",
+   "title": "TODO: step title: does it clear the obstacle?",
+   "intro": "",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "clears",
+     "prompt": "TODO: question: what happens at the obstacle?",
+     "options": [
+      {
+       "id": "over",
+       "value": "$margin",
+       "correct_if": {
+        "between": [
+         "0.000001",
+         "1000000000"
+        ]
+       },
+       "text": "TODO: option: it passes over the top",
+       "say": "TODO: feedback when wrong: at the obstacle it is only {{yw:2}} m high, not above the obstacle's height"
+      },
+      {
+       "id": "hits",
+       "value": "$margin",
+       "correct_if": {
+        "between": [
+         "-1000000000",
+         "0"
+        ]
+       },
+       "text": "TODO: option: it hits the obstacle (or just touches its top)",
+       "say": "TODO: feedback when wrong: at the obstacle it is {{yw:2}} m high, above the top"
+      },
+      {
+       "id": "before",
+       "value": "$left",
+       "correct_if": {
+        "between": [
+         "-1000000000",
+         "0"
+        ]
+       },
+       "text": "TODO: option: it lands before it reaches the obstacle",
+       "say": "TODO: feedback when wrong: on level ground it would land {{Rfull:2}} m away, beyond the obstacle, so it is still in the air there"
+      }
+     ]
+    }
+   ]
+  },
+  "rmax": {
+   "label": "Largest range",
+   "title": "TODO: step title: the largest range at this speed",
+   "intro": "TODO: 1 sentence: on level ground the range is u^2 sin(2 theta)/g, largest when sin(2 theta) = 1, that is at 45 degrees",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "Rmax",
+     "unit": "m",
+     "answer_tex": "R_{\\max} =",
+     "precision": {
+      "dp": 2
+     },
+     "hints": [
+      "TODO: hint (no numbers): the largest value of sin(2 theta) is 1"
+     ],
+     "worked": [
+      "$R_{\\max} = \\dfrac{u^2}{g} = \\dfrac{ {{u}}^2 }{ {{g}} } = {{Rmax}}\\ \\text{m}$"
+     ],
+     "mistakes": []
+    }
+   ]
+  },
+  "count": {
+   "label": "How many angles?",
+   "title": "TODO: step title: how many launch angles give this range?",
+   "intro": "TODO: 1 sentence: compare the range wanted with the largest range; between 0 and 90 degrees, sin(2 theta) takes each value below 1 twice",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "how_many",
+     "prompt": "TODO: question: between 0 and 90 degrees, how many launch angles give exactly this range?",
+     "options": [
+      {
+       "id": "two",
+       "value": "$sin2",
+       "correct_if": {
+        "between": [
+         "0",
+         "0.999999"
+        ]
+       },
+       "text": "TODO: option: two angles, theta and 90 degrees minus theta",
+       "say": "TODO: feedback when wrong: here the range wanted is {{sin2:2}} of the largest range, so ...(state: equal to it → only 45 degrees; more than it → none)"
+      },
+      {
+       "id": "one",
+       "value": "$sin2",
+       "correct_if": {
+        "between": [
+         "0.999999",
+         "1.000001"
+        ]
+       },
+       "text": "TODO: option: exactly one angle, 45 degrees",
+       "say": "TODO: feedback when wrong: only a range equal to the largest range needs exactly 45 degrees; compare the two ranges"
+      },
+      {
+       "id": "none",
+       "value": "$sin2",
+       "correct_if": {
+        "between": [
+         "1.000001",
+         "1000000000"
+        ]
+       },
+       "text": "TODO: option: none: the range is out of reach at this speed",
+       "say": "TODO: feedback when wrong: the range wanted is not more than the largest range, so some angle reaches it"
+      }
+     ]
+    }
+   ]
+  },
+  "low": {
+   "label": "Smaller angle",
+   "title": "TODO: step title: the smaller launch angle",
+   "intro": "TODO: 1 sentence: sin(2 theta) = g R / u^2; find 2 theta, then halve it",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "th_low",
+     "unit": "°",
+     "answer_tex": "\\theta_1 =",
+     "precision": {
+      "dp": 1
+     },
+     "hints": [
+      "TODO: hint (no numbers): first find sin(2 theta) = g R / u^2, then the angle whose sine that is, then halve it",
+      "$\\sin 2\\theta = \\dfrac{gR}{u^2} = \\dfrac{ {{g}} \\times {{Rgiven}} }{ {{u}}^2 } = {{sin2}}$"
+     ],
+     "worked": [
+      "$\\sin 2\\theta = {{sin2}} \\Rightarrow 2\\theta = {{two_th}}^\\circ \\Rightarrow \\theta_1 = {{th_low}}^\\circ$"
+     ],
+     "mistakes": [
+      {
+       "id": "not_halved",
+       "change": {
+        "value_of": "two_th"
+       },
+       "say": "TODO: feedback (as a possibility): this is 2 theta; halve it to get theta"
+      }
+     ]
+    }
+   ]
+  },
+  "high": {
+   "label": "Larger angle",
+   "title": "TODO: step title: the other launch angle",
+   "intro": "TODO: 1 sentence: sin(2 theta) has the same value at 2 theta and at 180 degrees minus 2 theta, so the other angle is 90 degrees minus theta_1",
+   "parts": [
+    {
+     "kind": "number",
+     "target": "th_high",
+     "unit": "°",
+     "answer_tex": "\\theta_2 =",
+     "precision": {
+      "dp": 1
+     },
+     "hints": [
+      "TODO: hint (no numbers): the two angles add up to 90 degrees"
+     ],
+     "worked": [
+      "$\\theta_2 = 90^\\circ - \\theta_1 = 90^\\circ - {{th_low}}^\\circ = {{th_high}}^\\circ$"
+     ],
+     "mistakes": [
+      {
+       "id": "supplement",
+       "change": {
+        "value_of": "sup"
+       },
+       "say": "TODO: feedback (as a possibility): this is 180 degrees minus theta_1, which is not a launch angle above the horizontal below 90 degrees"
+      },
+      {
+       "id": "same",
+       "change": {
+        "value_of": "th_low"
+       },
+       "say": "TODO: feedback (as a possibility): this repeats the first angle; there is a second, different one"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "clear": {
+   "label": "Clear the obstacle?",
+   "subtopic_id": "f94116ac-1dff-46af-bc1d-91b452be147b",
+   "target": "yw",
+   "steps": [
+    "tw",
+    "yw",
+    "decide"
+   ],
+   "check_parts": [
+    "yw.yw",
+    "clears"
+   ],
+   "params": {
+    "case": {
+     "allow": [
+      "two_60"
+     ]
+    }
+   },
+   "ask": "TODO: ask: what is its height when it reaches the obstacle, to {dp_words}, and does it clear it?",
+   "level": "intermediate",
+   "level_why": "The height at a chosen distance, from the path rather than the standard results, then a decision; the obstacle must be met during the flight."
+  },
+  "two_angles": {
+   "label": "Both launch angles",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "target": "th_high",
+   "steps": [
+    "low",
+    "high"
+   ],
+   "check_parts": [
+    "low.th_low",
+    "high.th_high"
+   ],
+   "params": {
+    "case": {
+     "allow": [
+      "two_60",
+      "two_80",
+      "two_96"
+     ]
+    }
+   },
+   "answer_line": "$\\theta_1 = {{th_low:1}}^\\circ$ or $\\theta_2 = {{th_high:1}}^\\circ$",
+   "ask": "TODO: ask: find both launch angles that make it land exactly there, each to one decimal place in degrees.",
+   "level": "intermediate",
+   "level_why": "An inverse question with two answers, from sin 2θ having two angles in the interval 0° to 90°."
+  },
+  "possible": {
+   "label": "Is the range possible?",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "target": "Rmax",
+   "steps": [
+    "rmax",
+    "count"
+   ],
+   "check_parts": [
+    "rmax.Rmax",
+    "how_many"
+   ],
+   "ask": "TODO: ask: how many launch angles between 0 and 90 degrees give exactly this range: two, one or none?",
+   "level": "intermediate",
+   "level_why": "Comparing with the largest range: two angles, exactly one (45°), or none when the range is out of reach."
+  }
+ },
+ "alternatives": {
+  "clear": [
+   {
+    "label": "TODO: short label: 'From the equation of the path'",
+    "target": "yw_alt",
+    "worked": [
+     "$y = x\\tan\\theta - \\dfrac{g x^2}{2u^2\\cos^2\\theta} = {{tanD}} - {{drop}} = {{yw_alt}}\\ \\text{m}$ at $x = {{D}}\\ \\text{m}$"
+    ]
+   }
+  ]
+ },
+ "review": {
+  "clear": "TODO: 2 sentences: time to reach it = D / (u cos theta); height then = u sin(theta) t - g t^2/2, or y = x tan(theta) - g x^2/(2u^2 cos^2 theta); compare with the obstacle's height",
+  "two_angles": "TODO: 2 sentences: sin 2theta = gR/u^2; below 1 there are two angles theta and 90 degrees minus theta, which give the same range",
+  "possible": "TODO: 2 sentences: the largest range is u^2/g at 45 degrees; a smaller range has two angles, an equal range one, a larger range none"
+ },
+ "pool_rules": {
+  "balance": [
+   "angle"
+  ],
+  "cover": {
+   "possible": {
+    "param": "case",
+    "groups": {
+     "two": [
+      "two_60",
+      "two_80",
+      "two_96"
+     ],
+     "one": [
+      "one"
+     ],
+     "none": [
+      "none_110",
+      "none_125"
+     ]
+    }
+   }
+  }
+ },
+ "allowed_numbers": [
+  0,
+  90
+ ],
+ "fresh": "Same variant, the other context (football <-> garden hose): another scale, g and setting.",
+ "reference_cases": [
+  {
+   "variant": "clear",
+   "context": "football",
+   "params": {
+    "u": "15 m/s",
+    "angle": "t345",
+    "D": "15 m",
+    "Hw": "2.5 m",
+    "case": "two_60"
+   },
+   "expect": {
+    "tw": "1.25",
+    "yw": "3.44"
+   },
+   "worked_by_hand": "t = 15/12 = 1.25 s; y = 9 × 1.25 − 5 × 1.5625 = 11.25 − 7.8125 = 3.4375 m; clears a 2.5 m wall"
+  },
+  {
+   "variant": "two_angles",
+   "context": "football",
+   "params": {
+    "u": "15 m/s",
+    "angle": "t345",
+    "D": "10 m",
+    "Hw": "2 m",
+    "case": "two_80"
+   },
+   "expect": {
+    "th_low": "26.6",
+    "th_high": "63.4"
+   },
+   "worked_by_hand": "R = 0.8 × 22.5 = 18 m; sin 2θ = 0.8; 2θ = 53.13°; θ = 26.57° or 63.43°"
+  },
+  {
+   "variant": "possible",
+   "context": "hose",
+   "params": {
+    "u": "7 m/s",
+    "angle": "t345",
+    "D": "5 m",
+    "Hw": "1 m",
+    "case": "none_125"
+   },
+   "expect": {
+    "Rmax": "5"
+   },
+   "worked_by_hand": "R_max = 49/9.8 = 5 m; the spot is 6.25 m away: no angle reaches it"
+  }
+ ]
+}

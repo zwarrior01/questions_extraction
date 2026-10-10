@@ -87,6 +87,15 @@ REL-VEL (row 15), PROJ-HEIGHT (row 9), PROJ-COMPARE (row 10), UCM-NUM (row 13) a
 Still deferred: rows 1, 4, 5, 7, 11, 12, 17, 18, 19 and the rain-umbrella case of row 15. The benchmark comparison is
 in `BENCHMARK.md`.
 
+## 4b. Status after Stage 2 (2026-10-10)
+
+Added (all `in_review`): XY-CONST (row 7: velocity, position from a stated start, displacement, "parallel to an axis",
+spot the error) and PROJ-CONSTRAINED (rows 11 and 12 in part: clear an obstacle met during the flight; both launch
+angles; two / one / none angles). Syllabus alignment is **provisional** (CBSE 2025-26 and NMC NEET 2025 read; the
+2026-27 CBSE and NEET 2027 documents were not available). REL-VEL stays a NEET-syllabus extension. Details are in
+`STAGE2.md`. Still deferred: rows 1, 4, 5, 12 (the multi-part hill form), 17, 18, 19, the rain-umbrella case of
+row 15, and finding a launch speed from a target (an inverse of row 11).
+
 ## 5. Engine decisions (keep it maintainable)
 
 - New families use one **generic numerical template schema** (`qx-qb-template/v2`): parameters, contexts with their

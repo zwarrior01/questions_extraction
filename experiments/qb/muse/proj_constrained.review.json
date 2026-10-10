@@ -1,0 +1,43 @@
+{
+ "template": "phys11.mip.proj_constrained@1",
+ "muse_fields": 62,
+ "fields_changed_in_review": 3,
+ "edits": [
+  {
+   "field": "steps/high/parts/0/hints",
+   "muse": [
+    "The two angles add up to $90^\\circ$.",
+    "$\\theta_2 = 90^\\circ - \\theta_1 = 90^\\circ - {{th_low}}^\\circ = {{th_high}}^\\circ$"
+   ],
+   "reviewed": [
+    "The two angles add up to $90^\\circ$."
+   ],
+   "why": "Muse added a second hint that wrote out the answer (θ₂ = … = value)"
+  },
+  {
+   "field": "steps/count/parts/0/options/0/say",
+   "muse": "The wanted range is {{sin2:2}} times the largest range. It is not smaller, so two angles are not possible. If equal, only $45^\\circ$ works. If larger, no angle reaches it.",
+   "reviewed": "Two angles need the wanted range to be less than the largest range. Here it is {{sin2:2}} times the largest range, so either only $45^\\circ$ works (if it is exactly equal) or no angle does (if it is larger).",
+   "why": "clearer wording"
+  },
+  {
+   "field": "contexts/*/stems (two_angles, possible)",
+   "muse": "{{Rgiven}} m away",
+   "reviewed": "${{Rgiven}}\\ \\text{m}$ away",
+   "why": "typeset the target distance like the other givens"
+  },
+  {
+   "field": "variants/clear/answer_line",
+   "muse": "(none)",
+   "reviewed": "Height at the obstacle $y = {{yw:2}}\\ \\text{m}$ …, against an obstacle {Hw} high",
+   "why": "the question asks for the height as well as the decision"
+  }
+ ],
+ "checked_by_claude": "every drafted field read against the physics and the rules",
+ "json_repair": "the reply closed the object one brace early; removed by the bounded repair in muse_draft.py (no second call)",
+ "structural_changes_by_claude": [
+  "hose context g = 10 m/s² so stated ranges are exact (the 'exactly one angle' case needs R = u²/g exactly)",
+  "range fraction 0.96 replaced by 0.9 (stated ranges with at most two decimals)",
+  "hose stems' required wording: 'ground level'"
+ ]
+}

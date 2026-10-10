@@ -38,7 +38,13 @@
     const PH = /\{([A-Za-z_]\w*(?:\.\w+)?)(?::(num|tex|unit))?\}/g;
     // inside $…$ a plain {name} is TeX (\dfrac{d}{v_b}), never a placeholder: substituting it would nest "$…$" in maths.
     // There only {name:tex}, {name:num} and {param.field} are filled.
+    const ij = (a, b) => {   // (3\hat{i} - 2\hat{j}) from two numbers
+        const n = x => String(Number(x));
+        const bx = Number(b);
+        return `(${n(a)}\\hat{i} ${bx < 0 ? '-' : '+'} ${n(Math.abs(bx))}\\hat{j})`;
+    };
     function words(text, map) {
+        text = String(text).replace(/\{ij:(\w+),(\w+)\}/g, (all, a, b) => (map[`${a}:num`] != null && map[`${b}:num`] != null ? ij(map[`${a}:num`], map[`${b}:num`]) : all));
         return String(text).split(/(\$[^$]*\$)/).map((seg, i) => {
             const inMath = i % 2 === 1;
             return seg.replace(PH, (all, k, style) => {
@@ -48,12 +54,13 @@
             });
         }).join('');
     }
-    const fillNums = (text, ctx) => String(text).replace(/\{\{(\w+)\}\}/g, (all, k) => (k in ctx ? num(ctx[k]) : all));
+    // {{id}} a calculated number (exact if short, else 4 significant figures with "…"); {{id:2}} rounded to 2 decimal places
+    const fillNums = (text, ctx) => String(text).replace(/\{\{(\w+)(?::(\d))?\}\}/g, (all, k, dp) => (k in ctx ? (dp != null ? disp(ctx[k], Number(dp)) : num(ctx[k])) : all));
 
     /* ======================= validation ======================= */
     const TOP = ['schema', 'id', 'version', 'status', 'kind', 'title', 'level', 'skill', 'provenance', 'assumptions', 'sign_convention',
         'params', 'constraints', 'contexts', 'quantities', 'chain', 'steps', 'variants', 'precision', 'practice_tolerance', 'review',
-        'alternatives', 'figure', 'sign_rules', 'fresh', 'reference_cases', 'changes', 'limits_note', 'allowed_numbers', 'seed_per_variant', 'pool_rules'];
+        'alternatives', 'figure', 'sign_rules', 'fresh', 'reference_cases', 'changes', 'limits_note', 'allowed_numbers', 'seed_per_variant', 'pool_rules', 'given_values', 'syllabus'];
     const LOCAL = ['product', 'sum', 'convert'];
     const BUILDERS = ['vector_heading', 'two_vectors', 'river'];
     function validate(t) {
@@ -112,6 +119,7 @@
             (v.steps || []).forEach(sid => need(!!t.steps[sid], `variants.${vid}: no step ${sid}`));
             need(['foundational', 'intermediate', 'advanced'].includes(v.level) && v.level_why, `variants.${vid}: level and level_why`);
             need(v.target, `variants.${vid}: target`);
+            Object.entries(v.limits || {}).forEach(([k, l]) => need(Array.isArray(l.range) && ['physical', 'context', 'teaching'].includes(l.kind) && l.why, `variants.${vid}.limits.${k}: range, kind and why`));
         });
         Object.entries(t.contexts || {}).forEach(([cid, c]) => {
             [c.stem, ...Object.values(c.stems || {})].filter(Boolean).forEach(st => (c.stem_assumptions || []).forEach(a => need(st.toLowerCase().includes(a.toLowerCase()), `contexts.${cid}: every stem must state "${a}"`)));
@@ -124,9 +132,11 @@
 
     /* ======================= generation ======================= */
     const hashText = x => [...String(x)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
-    function sampleParams(t, cid, seed, variant) {
-        // with seed_per_variant (from the v2 templates on), each variant draws its own situations for the same seed
-        const r = rng(seed * 7919 + 101 + (t.seed_per_variant ? hashText(variant) % 100003 : 0)), c = t.contexts[cid], vp = ((t.variants[variant] || {}).params) || {};
+    function sampleParams(t, cid, seed, variant, own) {
+        // with seed_per_variant (from the v2 templates on), each variant draws its own situations for the same seed;
+        // "variant_context" (Stage 2 families) also separates contexts and a spot_error variant from its source variant
+        const key = t.seed_per_variant === 'variant_context' ? `${own || variant}|${cid}` : variant;
+        const r = rng(seed * 7919 + 101 + (t.seed_per_variant ? hashText(key) % 100003 : 0)), c = t.contexts[cid], vp = ((t.variants[variant] || {}).params) || {};
         for (let tries = 0; tries < 60; tries++) {
             const out = {};
             Object.entries(t.params).forEach(([k, base]) => {
@@ -138,7 +148,7 @@
                 const n = sp.values ? pick(r, sp.values) : sp.min + sp.step * Math.floor(r() * (Math.floor((sp.max - sp.min) / sp.step + 1e-9) + 1));
                 out[k] = sp.unit ? `${round(n, 6)} ${sp.unit}` : String(round(n, 6));
             });
-            if (constraintsOk(t, out)) return out;
+            if (constraintsOk(t, out) && constraintsOk({ constraints: (t.variants[variant] || {}).constraints || [] }, out)) return out;
         }
         return null;
     }
@@ -148,6 +158,7 @@
             if (c.lt) return v(c.lt[0]) < v(c.lt[1]);
             if (c.le) return v(c.le[0]) <= v(c.le[1]);
             if (c.ne) return v(c.ne[0]) !== v(c.ne[1]);
+            if (c.nonzero) return c.nonzero.every(k => v(k) !== 0);
             return false;
         });
     }
@@ -163,8 +174,11 @@
         });
         return data;
     }
-    function neededChain(t, partsList, extraTargets) {
+    function neededChain(t, partsList, extraTargets, texts) {
         const want = new Set(extraTargets || []);
+        // every calculated value a hint, worked line or answer line names ({{id}}) must be calculated too
+        const ids = new Set(t.chain.map(c => c.id));
+        (JSON.stringify(partsList) + JSON.stringify(texts || [])).replace(/\{\{(\w+)(?::\d)?\}\}/g, (all, k) => { if (ids.has(k)) want.add(k); return all; });
         const refOf = v => (typeof v === 'string' && v[0] === '$' ? v.slice(1) : v && v.rounded ? v.rounded.of : null);
         partsList.forEach(p => {
             if (p.target) want.add(p.target);
@@ -230,7 +244,8 @@
               parts: [{ ...fp, id: `fix.${fp.target}`, hints: (v.fix_hints || []).map(h => words(h, map)), worked: [words(fillNums(raw(fp.id), base), map)],
                 mistakes: [{ id: 'copied', change: fm.change, value: fm.value, say: words(v.copied_say || 'This is the value in the student\'s line, which has the mistake.', map) }], accept: [] }] }
         ];
-        if (last !== fp) steps.push({ id: 'final', label: 'Final answer', title: words(v.final_title || 'The correct final answer', map), intro: '', final: true,
+        // the final step only when the fault reaches the final answer (independent axes: an x error leaves y unchanged)
+        if (last !== fp && !same(wrong[last.target], base[last.target])) steps.push({ id: 'final', label: 'Final answer', title: words(v.final_title || 'The correct final answer', map), intro: '', final: true,
             parts: [{ ...last, id: `final.${last.target}`, mistakes: [{ id: 'student_final', change: fm.change, value: wrong[last.target], say: words(v.student_final_say || 'This is the student\'s final answer, which carries the mistake forward.', map) }] }] });
         else steps[1].final = true;
         steps.forEach(s => s.parts.forEach(p => { if (p.kind === 'number') delete p.dropped_mistakes; }));
@@ -246,7 +261,9 @@
         inst.distractors = inst.wrong_answers.map(w => w.id);
         inst.accepted_alternatives = (finalPart.accept || []).map(a => ({ id: a.id, value: a.value, display: show(a.value), say: a.say }));
         inst.review = { summary: words(fillNums(v.review || '', base), map), worked: nums.map(p => words(fillNums(raw(p.id), base), map)),
-            answer_line: `Line ${fi + 1} has the first mistake; the correct final answer is $${src.answer.tex}$` };
+            // (wording kept exactly as in the committed UCM-NUM pools when the last line is the answer being checked)
+            answer_line: finalPart.target === last.target ? `Line ${fi + 1} has the first mistake; the correct final answer is $${src.answer.tex}$`
+                : `Line ${fi + 1} has the first mistake; the correct value is $${(t.quantities[finalPart.target] || { tex: finalPart.target }).tex} = ${show(base[finalPart.target])}${finalPart.unit ? `\\ ${unitTex(finalPart.unit)}` : ''}$` };
         delete inst.label; inst.label = `${src.label} · spot the error`;
         return inst;
     }
@@ -262,7 +279,7 @@
     }
 
     function generate(t, variant, cid, seed, fixed) {
-        const params = fixed || sampleParams(t, cid, seed, (t.variants[variant] || {}).source || variant);
+        const params = fixed || sampleParams(t, cid, seed, (t.variants[variant] || {}).source || variant, variant);
         if (t.variants[variant].type === 'spot_error') return generateSpotError(t, variant, cid, seed, params);
         if (!params) throw new Error(`${t.id}: no parameters satisfy the constraints (context ${cid})`);
         const v = t.variants[variant], c = t.contexts[cid];
@@ -275,7 +292,8 @@
         const stepIds = v.steps.filter(sid => when(t.steps[sid].when));
         const rawParts = stepIds.flatMap(sid => t.steps[sid].parts);
         const altTargets = ((t.alternatives || {})[variant] || []).map(a => a.target);
-        const chain = neededChain(t, rawParts, [v.target, ...altTargets, ...((t.figure && t.figure.needs) || [])]).map(st => ({ ...st, unit: U(st.unit) }));
+        const texts = [v.answer_line, v.ask, (c.stems || {})[variant] || c.stem, ((t.alternatives || {})[variant] || []).map(a => a.worked), t.steps && stepIds.map(sid => t.steps[sid].intro)];
+        const chain = neededChain(t, rawParts, [v.target, ...altTargets, ...((t.figure && t.figure.needs) || [])], texts).map(st => ({ ...st, unit: U(st.unit) }));
         const plan = { data, chain };
         const base = G.runChain(plan, null);
         // the words a template may use: numbers with units, bare numbers, chosen options' fields
@@ -398,7 +416,9 @@
             if (p.sign_say) p.sign_say = W(p.sign_say);
             void mv;
         }));
-        inst.question = { stem: W((c.stems || {})[variant] || c.stem), ask: W(v.ask) };   // a variant may need its own stem
+        // a variant may need its own stem; {{id}} in a stem may name only a declared given value (given_values)
+        const givenCtx = Object.fromEntries((t.given_values || []).filter(k => k in ctx).map(k => [k, ctx[k]]));
+        inst.question = { stem: W(fillNums((c.stems || {})[variant] || c.stem, givenCtx)), ask: W(fillNums(v.ask, givenCtx)) };
         inst.question.text = `${inst.question.stem} ${inst.question.ask}`;
         inst.assumptions = t.assumptions;
         if (t.sign_convention) inst.sign_convention = W(t.sign_convention);
@@ -408,18 +428,19 @@
             const exact = C.base[v.target].v;
             inst.answer = { target: v.target, value: ctx[v.target], exact: exact.n != null ? `${exact.n}/${exact.d}` : String(exact.f), unit: last.unit, dp: dp == null ? null : dp, display: show(ctx[v.target]),
                 tex: `${t.quantities[v.target].tex} = ${show(ctx[v.target])}${last.unit ? `\\ ${unitTex(last.unit)}` : ''}` };
-            inst.check_parts = [last.id];
+            inst.check_parts = v.check_parts ? steps.flatMap(s => s.parts).filter(p => v.check_parts.includes(p.id)).map(p => p.id) : [last.id];
             inst.wrong_answers = last.mistakes.map(m => ({ id: m.id, value: m.value, display: show(m.value), say: m.say }));
             const band = (c.limits || {})[v.target] ? c.limits[v.target].range : [Math.abs(inst.answer.value) / 10, Math.abs(inst.answer.value) * 10];
             inst.distractors = inst.wrong_answers.filter(w => Math.abs(w.value) >= band[0] / 2 && Math.abs(w.value) <= band[1] * 1.5).map(w => w.id);
             inst.accepted_alternatives = last.accept.map(a => ({ id: a.id, value: a.value, display: show(a.value), say: a.say }));
             inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number').flatMap(p => p.worked)),
-                answer_line: `$${inst.answer.tex}$${dp != null ? ` (to ${(t.precision || {}).words || `${dp} decimal places`})` : ''}` };
+                answer_line: v.answer_line ? W(fillNums(v.answer_line, ctx)) : `$${inst.answer.tex}$${dp != null ? ` (to ${(t.precision || {}).words || `${dp} decimal places`})` : ''}` };
         } else {
             inst.answer = { target: last.id, options: last.options.filter(o => o.correct).map(o => o.id), multi: !!last.multi };
-            inst.check_parts = [last.id];
+            inst.check_parts = v.check_parts ? steps.flatMap(s => s.parts).filter(p => v.check_parts.includes(p.id)).map(p => p.id) : [last.id];
             inst.review = { summary: W((t.review || {})[variant] || ''), worked: steps.flatMap(s => s.parts.filter(p => p.kind === 'number').flatMap(p => p.worked)),
-                answer_line: `Correct: ${last.options.filter(o => o.correct).map(o => o.tex || o.text).join(', ')}` };
+                // a variant that also asks for a number states it first (e.g. the height at the obstacle, then the decision)
+                answer_line: `${v.answer_line ? `${W(fillNums(v.answer_line, ctx))}. ` : ''}Correct: ${last.options.filter(o => o.correct).map(o => o.tex || o.text).join(', ')}` };
         }
         inst.alternatives = ((t.alternatives || {})[variant] || []).map(a => ({ label: a.label, target: a.target, value: ctx[a.target], worked: a.worked.map(x => W(fillNums(x, ctx))) }));
         if (inst.alternatives.length) inst.review.alternatives = inst.alternatives.map(a => ({ label: a.label, worked: a.worked }));
@@ -490,7 +511,8 @@
         const out = [], ok = (id, pass, detail) => out.push({ id, ok: !!pass, detail: detail || '' });
         const v0 = t.variants[inst.variant], v = v0.type === 'spot_error' ? t.variants[v0.source] : v0, c = t.contexts[inst.context], x = inst.values;
         const C = G.compute(inst);
-        if (inst.answer.value != null) ok('engine_answer', same(C.ctx[v.target], inst.answer.value), `${v.target} = ${inst.answer.value}`);
+        const tgt = inst.fault ? inst.answer.target : v.target;
+        if (inst.answer.value != null) ok('engine_answer', same(C.ctx[tgt], inst.answer.value), `${tgt} = ${inst.answer.value}`);
         // dimensions (product powers included)
         const dataDim = Object.fromEntries(inst.data.map(d => { const q = Q.qty(d.value); return [d.sym, q ? Q.UNITS[q.unit].dim : null]; }));
         const stepDim = {}, dimErr = [];
@@ -508,7 +530,7 @@
         const sr = t.sign_rules || {}, bad = Object.entries(sr).filter(([k, s]) => k in x && Math.sign(x[k]) !== Math.sign(typeof s === 'number' ? s : x[s])).map(([k]) => k);
         ok('signs', !bad.length, bad.length ? `wrong sign: ${bad.join(', ')}` : Object.keys(sr).join(', ') || 'none declared');
         // limits, by kind
-        Object.entries(c.limits || {}).forEach(([k, l]) => {
+        Object.entries({ ...(c.limits || {}), ...(v0.limits || {}) }).forEach(([k, l]) => {
             const val = k in x ? x[k] : null;
             if (val == null) return;
             ok(`limit_${l.kind}_${k}`, val >= l.range[0] - 1e-9 && val <= l.range[1] + 1e-9, `${k} = ${num(val).replace('\\ldots', '…')} in [${l.range.join(', ')}] (${l.kind}: ${l.why})`);
@@ -540,6 +562,7 @@
         const dollars = (inst.question.text.match(/(?<!\\)\$/g) || []).length;
         ok('math_delimiters', dollars % 2 === 0 && !/\$\s*\$/.test(inst.question.text), `${dollars} delimiters`);
         const givens = new Set(inst.data.map(d => { const q = Q.qty(d.value); return q ? round(Q.val(q.v), 6) : null; }).filter(n => n != null).map(Math.abs));
+        (t.given_values || []).forEach(k => { if (k in x) givens.add(round(Math.abs(x[k]), 6)); });
         const extra = numbersIn(inst.question.text).filter(n => !givens.has(n) && !(t.allowed_numbers || []).includes(n));
         ok('question_numbers_are_givens', !extra.length, extra.length ? `not a given: ${extra.join(', ')}` : [...givens].join(', '));
         ok('assumptions_stated', (c.stem_assumptions || []).every(a => inst.question.stem.toLowerCase().includes(a.toLowerCase())), (c.stem_assumptions || []).join('; ') || 'none listed');

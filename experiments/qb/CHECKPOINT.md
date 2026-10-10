@@ -43,5 +43,12 @@ untouched.
 - Stage 1 fixes (committed): new versions PROJ-LEVEL v3, VA-DIR v2, VEC-COMP v2, VEC-RESULTANT v2, REL-VEL v2,
   PROJ-HEIGHT v2, PROJ-COMPARE v2, UCM-NUM v2; older versions retired but reopenable. See STAGE1_FIXES.md.
 
+- Stage 2 (committed): XY-CONST v1 (20) and PROJ-CONSTRAINED v1 (16), with provisional syllabus alignment, a Stage 2
+  review sheet, and a notes card with optional further practice. Muse: 7 calls in total, 34,211 in / 80,495 out tokens,
+  USD 0.0195 at the recorded price. Suites: Node 91, pytest 110, qb browser 65, guided 98/96, notes 51, formula check,
+  reference (all served and retired pools). See STAGE2.md.
+
 ## Next action
-- Stage 2: XY-CONST and PROJ-CONSTRAINED (syllabus check for the intended year first; label provisional if unavailable).
+- Owner review of STAGE1_FIXES.md and STAGE2.md, using the review sheets. Nothing is approved until the owner says so.
+- Candidates afterwards: add section 3.8 to the notes fixture (for XY-CONST); a launch-speed-from-target variant; the
+  rain-umbrella case of REL-VEL; the VEC-STATEMENTS family (Exemplar pattern 1).

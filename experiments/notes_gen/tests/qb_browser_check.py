@@ -81,6 +81,13 @@ def disp(p, v):
     return f"{v:.{dp}f}" if dp is not None else f"{round(v, 6):g}"
 
 
+def tex(page):
+    """The question as written, maths included (KaTeX keeps each formula's TeX in an annotation)."""
+    return page.evaluate("(() => { const q = document.querySelector('.gd-qtext').cloneNode(true);"
+                         " q.querySelectorAll('.katex').forEach(k => { const a = k.querySelector('annotation'); k.replaceWith(a ? a.textContent : k.textContent); });"
+                         " return q.textContent; })()")
+
+
 def open_inst(page, iid, mode):
     page.goto(f"{BASE}qb-pilot.html?i={iid}&mode={mode}")
     page.wait_for_selector("#qbp-act .gd-title")
@@ -243,6 +250,50 @@ def run(browser):
     check("fresh question: no practice tolerance; 3% off needs another attempt and is not a first-attempt success",
           "Not yet" in t and "Close" not in t and rq["first_attempt_correct"] is False, t[:80])
 
+    # ---------------- Stage 2: inverse angles, an obstacle, constant acceleration in a plane ----------------
+    two = next(i for i in POOLS.values() if i["variant"] == "two_angles")
+    open_inst(page, two["id"], "guided")
+    check("two angles: the question states g and the permitted angle interval",
+          "g = " in tex(page) and "between 0^\\circ" in tex(page).replace("$", ""), tex(page)[:160])
+    enter(page, "low.th_low", disp(part(two, "low.th_low"), two["values"]["th_low"]))
+    nxt(page)
+    hp = part(two, "high.th_high")
+    enter(page, "high.th_high", disp(hp, next(m for m in hp["mistakes"] if m["id"] == "supplement")["value"]))
+    t = fb(page, "high.th_high")
+    check("two angles: 180° − θ is explained as outside the launch interval", "Not yet" in t and "between" in t, t[:120])
+    enter(page, "high.th_high", disp(hp, hp["value"]))
+    nxt(page)
+    check("two angles: the review gives both angles", all(disp(hp, two["values"][k]) in page.inner_text(".gd-answer") for k in ("th_low", "th_high")), page.inner_text(".gd-answer")[:120])
+    pos = next(i for i in POOLS.values() if i["variant"] == "possible" and i["answer"]["options"] == ["none"])
+    open_inst(page, pos["id"], "guided")
+    enter(page, "rmax.Rmax", disp(part(pos, "rmax.Rmax"), pos["values"]["Rmax"]))
+    nxt(page)
+    pick(page, "how_many", "two")
+    check("out of reach: choosing two angles gets its own explanation", "Not this one" in fb(page, "how_many"), fb(page, "how_many")[:120])
+    pick(page, "how_many", "none")
+    check("out of reach: none is accepted", page.locator('.qb-opt[data-pid="how_many"].right').count() == 1)
+    cl = next(i for i in POOLS.values() if i["variant"] == "clear")
+    open_inst(page, cl["id"], "guided")
+    for pid in ("tw.tw", "yw.yw"):
+        enter(page, pid, disp(part(cl, pid), cl["values"][pid.split(".")[1]]))
+        nxt(page)
+    pick(page, "clears", "before")
+    t = fb(page, "clears")
+    check("obstacle: 'lands before it' is answered with the flight reaching the obstacle", "Not this one" in t and "still in the air" in t, t[:120])
+    xs = next(i for i in POOLS.values() if i["variant"] == "spot_error" and i["template_id"] == "phys11.mip.xy_const")
+    open_inst(page, xs["id"], "guided")
+    check("xy spot the error: both worked lines shown", page.locator(".qb-lines li").count() == 2)
+    pick(page, "which_line", f"L{xs['fault']['line']}")
+    nxt(page)
+    fx = xs["check_parts"][1]
+    enter(page, fx, xs["answer"]["display"])
+    check("xy spot the error: the corrected line is accepted", fb(page, fx).startswith("Correct"), fb(page, fx)[:80])
+    for v in ("velocity", "position", "displacement", "parallel"):
+        xi = next(i for i in POOLS.values() if i["variant"] == v and i["template_id"] == "phys11.mip.xy_const")
+        open_inst(page, xi["id"], "check")
+        check(f"xy {v}: renders with the starting point and no maths errors",
+              "t = 0" in tex(page) and page.locator(".katex-error").count() == 0, tex(page)[:120])
+
     # ---------------- reopening continues the same instance ----------------
     z = next(i for i in POOLS.values() if i["variant"] == "find_R" and i["params"]["u"].endswith("m/s") and i["context"] == "football")
     open_inst(page, z["id"], "guided")
@@ -292,6 +343,18 @@ def run(browser):
     page.click("[data-qbn-close]")
     page.wait_for_timeout(200)
     check("closing returns to the card", page.evaluate("document.activeElement && document.activeElement.dataset.qbn") == "guided")
+    card = page.locator('.qbn-card[data-qb-block="qb-proj-R"]')
+    more = card.locator("details.qbn-more")
+    check("a card stays small: further practice is optional and collapsed", more.count() == 1 and not more.evaluate("d => d.open"))
+    more.locator("summary").click()
+    item = more.locator("li", has_text="two launch angles").first if more.locator("li", has_text="two launch angles").count() else more.locator("li").nth(1)
+    check("harder practice is suggested after a guided question, and can be started now",
+          "suggested after a guided question above; you can start any of them now" in more.inner_text() and item.locator('[data-qbn="guided"]').is_enabled(), more.inner_text()[:120])
+    item.locator('[data-qbn="guided"]').click()
+    page.wait_for_selector("dialog.qbn-dialog[open] .qb-mode")
+    check("a harder item opens directly", "Guided practice" in page.inner_text("dialog.qbn-dialog .qb-mode") and "Projectiles with a condition" in page.inner_text("dialog.qbn-dialog .gd-title"))
+    page.click("[data-qbn-close]")
+    page.wait_for_timeout(200)
     check("notes: no writes, no API or database requests", not page.bad, "; ".join(page.bad[:3]))
     page.close()
 

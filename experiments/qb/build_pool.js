@@ -29,7 +29,10 @@ const PLAN = {
     'phys11.mip.rel_vel': { version: 2, per: { cross_drift: 4, opposite: 4, can_cross: 6 } },
     'phys11.mip.proj_height': { version: 2, per: { find_T: 4, find_R: 4 } },
     'phys11.mip.proj_compare': { version: 2, per: { compare: 6 } },
-    'phys11.mip.ucm_num': { version: 2, per: { find_a: 4, find_a_rpm: 4, spot_error: 4 } }
+    'phys11.mip.ucm_num': { version: 2, per: { find_a: 4, find_a_rpm: 4, spot_error: 4 } },
+    // stage 2 (2026-10-10)
+    'phys11.mip.xy_const': { version: 1, per: { velocity: 4, position: 4, displacement: 4, parallel: 4, spot_error: 4 } },
+    'phys11.mip.proj_constrained': { version: 1, per: { clear: 6, two_angles: 4, possible: 6 } }
 };
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -78,7 +81,8 @@ function buildPool(t, per) {
             if (!v1 && numeric.length && instances.some(i => i.variant === variant && i.context === context && numeric.every(k => i.params[k] === inst.params[k]))) failed.push('repeat_values');
             // template pool rules (v2 templates): balance chosen options; cover named groups of cases; spread faults
             const rules = (!v1 && t.pool_rules) || {};
-            (rules.balance || []).forEach(k => {
+            // balance: a list for every variant, or {variant: [params]} for named variants only
+            (Array.isArray(rules.balance) ? rules.balance : (rules.balance || {})[variant] || []).forEach(k => {
                 const n = (t.params[k] && t.params[k].options || []).length;
                 if (n && instances.filter(i => i.variant === variant && i.params[k] === inst.params[k]).length >= Math.max(1, Math.ceil(want / n))) failed.push(`balance_${k}`);
             });
@@ -89,6 +93,8 @@ function buildPool(t, per) {
                 if (instances.filter(i => i.variant === variant && group(i.params[cover.param]) === g).length >= Math.ceil(want / Object.keys(cover.groups).length)) failed.push('cover_spread');
             }
             if (!v1 && inst.fault && instances.filter(i => i.variant === variant && i.fault.mistake === inst.fault.mistake).length >= Math.max(1, Math.ceil(want / t.variants[variant].faults.length))) failed.push('fault_overused');
+            // (opt-in "fault_line_spread": the faulty line is not always the same line, so its position is no clue)
+            if (rules.fault_line_spread && inst.fault && instances.filter(i => i.variant === variant && i.fault.line === inst.fault.line).length >= Math.ceil(want / 2)) failed.push('fault_line_overused');
             // a variant ending in a judged choice: no one answer (and its shown position) in more than half the slots
             if (!v1 && inst.answer && inst.answer.options) {
                 const pos = i => { const p = i.steps[i.steps.length - 1].parts.slice(-1)[0]; return p.options.map((o, k) => (o.correct ? k : '')).join(''); };
@@ -96,6 +102,11 @@ function buildPool(t, per) {
                 // where the template names the cases to cover, that rule sets the answer mix; positions are still spread
                 const covered = !!(((t.pool_rules || {}).cover || {})[variant]);
                 if (same(pos) || (!covered && same(i => i.answer.options.join('+')))) failed.push('answer_overused');
+                // and within each setting, so the setting never tells the answer (e.g. every football kick clears)
+                const perCtx = Math.ceil(want / Object.keys(t.contexts).length);
+                // (opt-in "setting_mix": a covered variant spreads its cases inside each setting too, e.g. not every hose question "one")
+                const perOutcome = covered ? (rules.setting_mix ? Math.ceil(perCtx / Object.keys(rules.cover[variant].groups).length) : null) : Math.ceil(perCtx / 2);
+                if (perOutcome && perCtx >= 2 && instances.filter(i => i.variant === variant && i.context === context && i.answer.options.join('+') === inst.answer.options.join('+')).length >= perOutcome) failed.push('answer_by_setting');
             }
             if (failed.length) { failed.forEach(f => { rejected[f] = (rejected[f] || 0) + 1; }); continue; }
             seen.add(sig(inst));
@@ -236,6 +247,10 @@ function main() {
     catch (e) { reference = e.stdout ? JSON.parse(e.stdout) : { pools: [], failures: ['the reference did not run'] }; }
     fs.mkdirSync(path.join(QB, 'review'), { recursive: true });
     fs.writeFileSync(path.join(QB, 'review', 'review-sheet.html'), reviewSheet(files, reference));
+    // the families added in Stage 2 on their own, so they can be reviewed without scrolling past the earlier ones
+    const stage2 = Object.fromEntries(Object.entries(files).filter(([p]) => /(xy_const|proj_constrained)\.v1\.json$/.test(p)));
+    fs.writeFileSync(path.join(QB, 'review', 'review-sheet-stage2.html'), reviewSheet(stage2, reference)
+        .replace('<h1>Question-bank pilot: review sheet</h1>', '<h1>Question-bank pilot: review sheet, Stage 2 families (XY-CONST, PROJ-CONSTRAINED)</h1>'));
     summary.forEach(s => console.log(`${s.template}: ${JSON.stringify(s.counts)}; hand cases ${s.hand_cases_ok ? 'ok' : 'FAIL'}; instance checks ${s.instance_checks_ok ? 'ok' : 'FAIL'}; pool checks ${s.pool_checks_ok ? 'ok' : 'FAIL'}; rejected seeds ${JSON.stringify(s.rejected_seeds)}`));
     console.log(`Independent reference: ${reference.failures.length ? reference.failures.length + ' disagreement(s)' : 'agrees with every instance and hand case'}`);
     reference.failures.forEach(f => console.log('  FAIL', f));

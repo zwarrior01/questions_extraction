@@ -246,9 +246,32 @@ def ref_ucm_num(params):
     return {"r": r, "a": v * v / r, "omega": w, "a2": w * w * r}
 
 
-GENERIC = {"phys11.mip.ucm_num": ref_ucm_num, "phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel,
+def ref_xy_const(params):
+    f = {k: float(qnum(params[k])) for k in ("ux", "uy", "ax", "ay", "t", "x0", "y0")}
+    t = f["t"]
+    vx, vy = f["ux"] + f["ax"] * t, f["uy"] + f["ay"] * t
+    dx, dy = f["ux"] * t + 0.5 * f["ax"] * t * t, f["uy"] * t + 0.5 * f["ay"] * t * t
+    # parallel to the x-axis: v_y = 0; to the y-axis: v_x = 0
+    u, a = (f["uy"], f["ay"]) if params["axis"] == "par_x" else (f["ux"], f["ax"])
+    return {"vx": vx, "vy": vy, "speed": math.hypot(vx, vy), "x": f["x0"] + dx, "y": f["y0"] + dy, "dx": dx, "dy": dy,
+            "disp": math.hypot(dx, dy), "t_star": -u / a}
+
+
+def ref_proj_constrained(params, g):
+    s, c = {"t345": (0.6, 0.8), "t435": (0.8, 0.6), "t7_24": (0.28, 0.96)}[params["angle"]]
+    u, d, hw = float(qnum(params["u"])), float(qnum(params["D"])), float(qnum(params["Hw"]))
+    frac = {"two_50": 0.5, "two_70": 0.7, "two_60": 0.6, "two_80": 0.8, "two_90": 0.9, "one": 1.0, "none_110": 1.1, "none_125": 1.25}[params["case"]]
+    y = d * s / c - g * d * d / (2 * u * u * c * c)        # the path equation, not the time-stepped route the engine uses
+    out = {"tw": d / (u * c), "yw": y, "clears": y > hw, "Rmax": u * u / g, "count": "two" if frac < 1 else "one" if frac == 1 else "none"}
+    if frac < 1:
+        lo = math.degrees(math.asin(frac)) / 2
+        out.update({"th_low": lo, "th_high": 90 - lo})
+    return out
+
+
+GENERIC = {"phys11.mip.proj_constrained": ref_proj_constrained, "phys11.mip.xy_const": ref_xy_const, "phys11.mip.ucm_num": ref_ucm_num, "phys11.mip.vec_comp": ref_vec_comp, "phys11.mip.vec_resultant": ref_vec_resultant, "phys11.mip.rel_vel": ref_rel_vel,
            "phys11.mip.proj_height": ref_proj_height, "phys11.mip.proj_compare": ref_proj_compare}
-NEEDS_G = {"phys11.mip.proj_height", "phys11.mip.proj_compare"}
+NEEDS_G = {"phys11.mip.proj_height", "phys11.mip.proj_compare", "phys11.mip.proj_constrained"}
 
 
 def ref_for(template, params, context):
@@ -277,6 +300,11 @@ def check_generic(template, inst):
                 got = sorted(o["id"] for o in p["options"] if o["correct"])
                 if want != got:
                     errs.append(f"{p['id']}: engine {got}, reference {want}")
+            elif p["kind"] == "choice" and p["id"] in ("clears", "how_many"):
+                got = [o["id"] for o in p["options"] if o["correct"]]
+                want = (["over"] if ref["clears"] else ["hits"]) if p["id"] == "clears" else [ref["count"]]
+                if got != want:
+                    errs.append(f"{p['id']}: engine {got}, reference {want}")
             elif p["kind"] == "choice" and p["id"] == "can_land":
                 got = [o["id"] for o in p["options"] if o["correct"]]
                 if got != (["yes"] if ref["can"] else ["no"]):
@@ -304,6 +332,10 @@ def check_generic(template, inst):
         right = [o["id"] for o in inst["steps"][0]["parts"][0]["options"] if o["correct"]]
         if right != [f"L{first}"]:
             errs.append(f"which_line: engine {right}, reference L{first}")
+    if "value" in inst.get("answer", {}):                     # the stored answer value itself, not only its display
+        want = float(ref[inst["answer"]["target"]])
+        if abs(inst["answer"]["value"] - want) > 1e-9 * max(1, abs(want)):
+            errs.append(f"answer: engine {inst['answer']['value']}, reference {want}")
     if "value" in inst.get("answer", {}) and inst["answer"].get("dp") is not None:
         t = inst["answer"]["target"]
         if inst["answer"]["display"] != f"{float(ref[t]):.{inst['answer']['dp']}f}" and inst["answer"]["display"] != half_up(Fraction(ref[t]).limit_denominator(10**9), inst["answer"]["dp"]):
@@ -318,7 +350,8 @@ def check_reference_cases(template):
         if template["id"] in GENERIC:
             ref = ref_for(template, case["params"], case["context"])
             for k, hand in case["expect"].items():
-                if abs(float(ref[k]) - float(hand)) > 0.006:
+                dp = len(hand.split(".")[1]) if "." in hand else 0     # compare at the hand value's own precision
+                if f"{float(ref[k]):.{dp}f}" != f"{float(hand):.{dp}f}" and abs(float(ref[k]) - float(hand)) > 1e-9:
                     errs.append(f"hand case {case['variant']} {case['params']}: {k} by hand {hand}, reference {float(ref[k])}")
         elif template["kind"] == "numerical":
             ang = next(a for a in template["angles"] if a["id"] == case["params"]["angle"])

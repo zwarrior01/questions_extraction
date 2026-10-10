@@ -149,6 +149,23 @@ comparing launches), `774e810` (circular motion, spot-the-error, text-rule fixes
   committed); new families are not yet placed in the notes fixture; deferred families are listed in COVERAGE.md 4a;
   Claude usage could not be measured in-session.
 
+### Stage 1 fixes and Stage 2 families (2026-10-10, same branch)
+
+- **Stage 1** (commit `2f96663`, details and before/after examples in `experiments/qb/STAGE1_FIXES.md`): the reviewed
+  problems are fixed as new template versions (PROJ-LEVEL v3, VA-DIR v2 and v2 of the other six families). Older
+  versions stay byte-identical on disk, are listed as `retired` in `instances/index.json`, and saved attempts on them
+  still reopen. This supersedes the limitation above about unshuffled relation options.
+- **Stage 2** (`experiments/qb/STAGE2.md`): XY-CONST v1 (20 instances) and PROJ-CONSTRAINED v1 (16). Syllabus alignment
+  is labelled provisional. The independent reference also checks stored answer values now. The review sheet for the
+  two families alone is `notes/data/qb/review/review-sheet-stage2.html`. The notes cards now have a collapsed
+  "More practice (optional)" list: harder items are recommended after a guided question but never locked. Served:
+  10 families.
+- **New opt-in generator settings** (older templates are unaffected): `seed_per_variant: "variant_context"`, and the
+  pool rules `fault_line_spread` and `setting_mix`.
+- **Muse total:** 7 calls, 34,211 input / 80,495 output tokens, about USD 0.020 at the recorded price.
+- Run the browser checks with `LD_LIBRARY_PATH=$HOME/.local/opt/chrome-deps/root/usr/lib/x86_64-linux-gnu`, because
+  Chromium needs these user-space libraries on this VPS.
+
 ## The explainer commits (oldest first, on top of `ee965bf`)
 
 | Commit | What it does |

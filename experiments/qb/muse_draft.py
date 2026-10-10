@@ -93,10 +93,21 @@ def merge(skeleton, draft):
 
 
 def parse_json(text):
+    """The reply's JSON object. One bounded repair: a reply that closes the object early (a stray "}" followed by more
+    keys) is retried with that single brace removed, at most 3 times; anything else is reported as not valid JSON."""
     text = text.strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
-    return json.loads(text[text.index("{"): text.rindex("}") + 1])
+    body = text[text.index("{"): text.rindex("}") + 1]
+    for _ in range(4):
+        try:
+            return json.loads(body)
+        except json.JSONDecodeError as e:
+            obj, end = json.JSONDecoder().raw_decode(body)
+            if end >= len(body) or body[end:].lstrip()[:1] != "," or body[end - 1] != "}":
+                raise e
+            body = body[:end - 1] + body[end:]          # drop the one brace that closed the object too early
+    return json.loads(body)
 
 
 def main(path):
@@ -131,5 +142,17 @@ def main(path):
         print("  ", p)
 
 
+def reparse(path):
+    """Merge again from the saved raw reply (no model call)."""
+    sk_path = Path(path)
+    skeleton = json.loads(sk_path.read_text(encoding="utf-8"))
+    raw = sk_path.with_suffix("").with_suffix(".muse.raw.txt").read_text(encoding="utf-8")
+    merged, problems = merge(skeleton, parse_json(raw))
+    sk_path.with_suffix("").with_suffix(".muse.json").write_text(json.dumps(merged, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"re-merged without a model call; unfinished: {len(problems)}")
+    for p in problems[:20]:
+        print("  ", p)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    reparse(sys.argv[2]) if sys.argv[1] == "--reparse" else main(sys.argv[1])

@@ -2,6 +2,9 @@
 
    A note block {type: 'qb_practice', template: '<id>@<version>', variant} becomes a practice card with "Guided practice"
    and "Fresh question on your own", opening the pilot activity (qb-solve.js) in a dialog.
+   A block may add optional further practice, {more: [{template, variant}]}: a small card first, then a collapsed
+   "More practice (optional)" list. Harder items (intermediate or advanced) say they are suggested after a guided
+   question on the card, and "recommended next" once one is completed; they can always be opened directly.
    Controlled and reversible:
      - the pilot shows only with ?qb=1 in the address; without it every pilot block is hidden, so the page is the
        real notes exactly as they are today
@@ -25,7 +28,10 @@
         const man = await getJSON(base + 'manifest.json');
         for (const t of man.topics.filter(x => x.status === 'ready')) {
             const note = await getJSON(base + t.file);
-            [...(note.intro || []), ...note.subtopics.flatMap(s => s.blocks || [])].filter(b => b.type === 'qb_practice').forEach(b => { blocks[b.id] = b; });
+            [...(note.intro || []), ...note.subtopics.flatMap(s => s.blocks || [])].filter(b => b.type === 'qb_practice').forEach(b => {
+                blocks[b.id] = b;
+                (b.more || []).forEach((m, k) => { blocks[`${b.id}~${k}`] = { ...m, id: `${b.id}~${k}`, extra: true }; });
+            });
         }
     }
     async function loadPools() {
@@ -73,7 +79,12 @@
 
     function fillCard(row, b) {
         const main = row.querySelector('.main') || row;
-        if (main.querySelector('.qbn-card')) { const s = main.querySelector('.qbn-status'); if (s) s.textContent = statusLine(b); return; }
+        if (main.querySelector('.qbn-card')) {
+            const s = main.querySelector('.qbn-status'); if (s) s.textContent = statusLine(b);
+            const d = main.querySelector('.qbn-more');
+            if (d) { const open = d.open; d.outerHTML = moreList(b); const n = main.querySelector('.qbn-more'); if (n) n.open = open; }
+            return;
+        }
         const pool = pools[b.template], t = pool.template, label = t.variants[b.variant].label;
         main.innerHTML = `<div class="qbn-card" data-qb-block="${esc(b.id)}">
             <div class="qbn-head"><span class="box-label"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Pilot practice · ${esc(label.toLowerCase())}</span>
@@ -83,10 +94,26 @@
                 <button type="button" class="btn" data-qbn="guided" data-block="${esc(b.id)}" aria-haspopup="dialog">Guided practice</button>
                 <button type="button" class="btn ghost" data-qbn="check" data-block="${esc(b.id)}" aria-haspopup="dialog">Fresh question on your own</button>
             </div>
-            <p class="qbn-status gd-sub" aria-live="polite">${esc(statusLine(b))}</p></div>`;
+            <p class="qbn-status gd-sub" aria-live="polite">${esc(statusLine(b))}</p>${moreList(b)}</div>`;
+    }
+    const levelOf = (t, v) => (t.variants[v] || {}).level || t.level || 'foundational';
+    function moreList(b) {
+        const items = (b.more || []).map((m, k) => blocks[`${b.id}~${k}`]).filter(x => pools[x.template]);
+        if (!items.length) return '';
+        const ids = new Set(pools[b.template].instances.filter(i => i.variant === b.variant).map(i => i.id));
+        const warmed = window.QXQBRecords.all().some(r => r.kind === 'guided' && r.status === 'completed' && ids.has(r.instance_id));
+        const harder = items.some(x => levelOf(pools[x.template].template, x.variant) !== 'foundational');
+        const note = !harder ? '' : warmed ? 'Intermediate questions are recommended next.'
+            : 'Intermediate questions are suggested after a guided question above; you can start any of them now.';
+        return `<details class="qbn-more"><summary>More practice (optional)</summary>${note ? `<p class="gd-sub qbn-note">${esc(note)}</p>` : ''}<ul>${items.map(x => {
+            const t = pools[x.template].template, lv = levelOf(t, x.variant);
+            return `<li><div><b>${esc(t.title)}</b>: ${esc(t.variants[x.variant].label.toLowerCase())} <span class="qbn-level">${esc(lv)}</span></div>
+                <div class="qbn-actions"><button type="button" class="btn ghost" data-qbn="guided" data-block="${esc(x.id)}" aria-haspopup="dialog">Guided</button>
+                <button type="button" class="btn ghost" data-qbn="check" data-block="${esc(x.id)}" aria-haspopup="dialog">On your own</button></div></li>`;
+        }).join('')}</ul></details>`;
     }
     function upgrade() {
-        Object.values(blocks).forEach(b => {
+        Object.values(blocks).filter(b => !b.extra).forEach(b => {
             const row = document.getElementById(`blk-${b.id}`);
             if (!row) return;
             // the existing notes, unchanged (inline display, since the notes' CSS gives rows their own display)

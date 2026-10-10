@@ -21,6 +21,13 @@ or any effect on learning (there is no student data).
 | Reputable institute samples | **Not reviewed**: no official, lawfully public sample located | Limitation |
 | NMC NEET UG 2025 syllabus | Read (official PDF) | Topic scope only, not difficulty |
 
+> **Update (2026-10-10, Stage 2):** the served versions are now the Stage 1 versions (PROJ-LEVEL v3, VA-DIR v2 and
+> v2 of the other six), plus XY-CONST v1 (20) and PROJ-CONSTRAINED v1 (16). By the same provisional classification,
+> pattern 7 (constant-acceleration relations) and pattern 11 (raised launch, inverse) move from "no" or "partly" to
+> **partly**, and pattern 12 (constraint contexts) moves to **partly**: the wall-clearing and angle-finding questions
+> are covered, but not the four-part hill form. This still does not establish comprehensive Exemplar coverage; see
+> the status note at the top. The table below is as of 2026-10-09.
+
 ## Our families (served pools, all `in_review`)
 
 | Family | Variants (level) | Formats | Served |
