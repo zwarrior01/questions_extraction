@@ -40,8 +40,8 @@ untouched.
 
 - Benchmark report (`BENCHMARK.md`), coverage status (COVERAGE.md 4a) and handover (HANDOFF.md) written and committed.
 
-## Next action (owner's choice)
-- Review the families on the review sheet; record decisions in `experiments/qb/review_log.json`.
-- Possible next batches: a statements family on vector conditions (reuses the multiple-correct machinery), a
-  multi-part constrained projectile context, a figure-reading variant of VEC-COMP, placing the new families in the
-  notes fixture, and shuffling the older PROJ-LEVEL relation options in a v3.
+- Stage 1 fixes (committed): new versions PROJ-LEVEL v3, VA-DIR v2, VEC-COMP v2, VEC-RESULTANT v2, REL-VEL v2,
+  PROJ-HEIGHT v2, PROJ-COMPARE v2, UCM-NUM v2; older versions retired but reopenable. See STAGE1_FIXES.md.
+
+## Next action
+- Stage 2: XY-CONST and PROJ-CONSTRAINED (syllabus check for the intended year first; label provisional if unavailable).

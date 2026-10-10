@@ -21,18 +21,15 @@ require(path.join(NOTES, 'qb-generic.js'));   // registers the generic schema (q
 
 // the reduced Phase A: ~20 numerical (10 per variant) and 10 conceptual (5 per variant)
 const PLAN = {
-    'phys11.mip.proj_level': { version: 2, per: { find_T: 10, find_R: 10 } },
-    'phys11.mip.va_dir': { version: 1, per: { projectile: 5, ucm: 5 } },
-    // expansion, batch 1 (generic schema): a few representative instances per variant, reviewed before pools grow
-    'phys11.mip.vec_comp': { version: 1, per: { find_x: 4, find_y: 4 } },
-    'phys11.mip.vec_resultant': { version: 1, per: { find_R: 4, possible_R: 4 } },
-    // batch 2: relative velocity (wording drafted by Muse, reviewed by Claude)
-    'phys11.mip.rel_vel': { version: 1, per: { cross_drift: 4, opposite: 4, can_cross: 4 } },
-    // batch 3: beyond the shortcut (wording drafted by Muse, reviewed by Claude)
-    'phys11.mip.proj_height': { version: 1, per: { find_T: 4, find_R: 4 } },
-    'phys11.mip.proj_compare': { version: 1, per: { compare: 4 } },
-    // batch 4
-    'phys11.mip.ucm_num': { version: 1, per: { find_a: 4, find_a_rpm: 4, spot_error: 4 } }
+    // served versions (older versions stay on disk as committed and are listed as retired, for reopening attempts)
+    'phys11.mip.proj_level': { version: 3, per: { find_T: 10, find_R: 10 } },
+    'phys11.mip.va_dir': { version: 2, per: { projectile: 5, ucm: 5 } },
+    'phys11.mip.vec_comp': { version: 2, per: { find_x: 6, find_y: 6 } },
+    'phys11.mip.vec_resultant': { version: 2, per: { find_R: 6, possible_R: 6 } },
+    'phys11.mip.rel_vel': { version: 2, per: { cross_drift: 4, opposite: 4, can_cross: 6 } },
+    'phys11.mip.proj_height': { version: 2, per: { find_T: 4, find_R: 4 } },
+    'phys11.mip.proj_compare': { version: 2, per: { compare: 6 } },
+    'phys11.mip.ucm_num': { version: 2, per: { find_a: 4, find_a_rpm: 4, spot_error: 4 } }
 };
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -79,11 +76,26 @@ function buildPool(t, per) {
             // generic families: no repeated main value within a variant and context (e.g. the same magnitude twice)
             const numeric = t.params ? Object.keys(t.params).filter(k => t.params[k].type !== 'choose') : [];
             if (!v1 && numeric.length && instances.some(i => i.variant === variant && i.context === context && numeric.every(k => i.params[k] === inst.params[k]))) failed.push('repeat_values');
+            // template pool rules (v2 templates): balance chosen options; cover named groups of cases; spread faults
+            const rules = (!v1 && t.pool_rules) || {};
+            (rules.balance || []).forEach(k => {
+                const n = (t.params[k] && t.params[k].options || []).length;
+                if (n && instances.filter(i => i.variant === variant && i.params[k] === inst.params[k]).length >= Math.max(1, Math.ceil(want / n))) failed.push(`balance_${k}`);
+            });
+            const cover = (rules.cover || {})[variant];
+            if (cover) {
+                const group = id => Object.keys(cover.groups).find(g => cover.groups[g].includes(id));
+                const g = group(inst.params[cover.param]);
+                if (instances.filter(i => i.variant === variant && group(i.params[cover.param]) === g).length >= Math.ceil(want / Object.keys(cover.groups).length)) failed.push('cover_spread');
+            }
+            if (!v1 && inst.fault && instances.filter(i => i.variant === variant && i.fault.mistake === inst.fault.mistake).length >= Math.max(1, Math.ceil(want / t.variants[variant].faults.length))) failed.push('fault_overused');
             // a variant ending in a judged choice: no one answer (and its shown position) in more than half the slots
             if (!v1 && inst.answer && inst.answer.options) {
                 const pos = i => { const p = i.steps[i.steps.length - 1].parts.slice(-1)[0]; return p.options.map((o, k) => (o.correct ? k : '')).join(''); };
                 const same = f => instances.filter(i => i.variant === variant && f(i) === f(inst)).length >= Math.ceil(want / 2);
-                if (same(pos) || same(i => i.answer.options.join('+'))) failed.push('answer_overused');
+                // where the template names the cases to cover, that rule sets the answer mix; positions are still spread
+                const covered = !!(((t.pool_rules || {}).cover || {})[variant]);
+                if (same(pos) || (!covered && same(i => i.answer.options.join('+')))) failed.push('answer_overused');
             }
             if (failed.length) { failed.forEach(f => { rejected[f] = (rejected[f] || 0) + 1; }); continue; }
             seen.add(sig(inst));
@@ -116,13 +128,22 @@ function build() {
             hand_cases_ok: hand.every(h => h.ok), pool_checks_ok: poolChecks.every(c => c.ok),
             instance_checks_ok: instances.every(i => i.checks.every(c => c.ok)), rejected_seeds: rejected });
         if (!hand.every(h => h.ok)) throw new Error(`${id}: hand-worked reference cases disagree: ${JSON.stringify(hand.filter(h => !h.ok))}`);
+        // every named group of cases must appear (e.g. a current slower than, equal to and faster than the boat)
+        Object.entries((t.pool_rules || {}).cover || {}).forEach(([vid, cv]) => {
+            const seen = new Set(instances.filter(i => i.variant === vid).map(i => Object.keys(cv.groups).find(g => cv.groups[g].includes(i.params[cv.param]))));
+            poolChecks.push({ id: `cover_${vid}`, ok: Object.keys(cv.groups).every(g => seen.has(g)), detail: [...seen].join(', ') });
+        });
         if (!poolChecks.every(c => c.ok)) throw new Error(`${id}: pool checks fail: ${JSON.stringify(poolChecks.filter(c => !c.ok))}`);
         // every subtopic named must exist in the chapter's taxonomy (the repo manifest), never a made-up id
         const known = new Set(readJSON(path.join(NOTES, 'data/chapters/0c443508-6b4d-40ed-9b39-957189f55164/manifest.json')).topics.flatMap(x => x.subtopics.map(s => s.id)));
         const unknown = [...new Set([...instances.map(i => i.subtopic_id), ...((t.skill || {}).subtopic_ids || [])])].filter(sid => sid && !known.has(sid));
         if (unknown.length) throw new Error(`${id}: subtopic ids not in the chapter manifest: ${unknown.join(', ')}`);
     }
-    files[path.join(QB, 'instances', 'index.json')] = JSON.stringify({ schema: 'qx-qb-index/v1', pools: summary }, null, 1) + '\n';
+    // older pool files stay on disk exactly as committed; listed so a saved attempt on them can still be reopened
+    const served = new Set(Object.keys(files).map(f => path.basename(f)));
+    const retired = fs.readdirSync(path.join(QB, 'instances')).filter(f => /^phys11\..+\.v\d+\.json$/.test(f) && !served.has(f)).sort()
+        .map(f => { const m = f.match(/^(.+)\.v(\d+)\.json$/); return { template: `${m[1]}@${m[2]}`, file: `data/qb/instances/${f}` }; });
+    files[path.join(QB, 'instances', 'index.json')] = JSON.stringify({ schema: 'qx-qb-index/v1', pools: summary, retired }, null, 1) + '\n';
     return { files, summary };
 }
 

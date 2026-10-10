@@ -128,7 +128,7 @@ def run(browser):
     shot(page, "guided-review")
     rec = [r for r in records(page) if r["instance_id"] == g["id"] and r["kind"] == "guided"][-1]
     check("guided record: exact instance and template version, outcome hinted, no model calls",
-          rec["status"] == "completed" and rec["outcome"] == "hinted" and rec["template_version"] == 2 and rec["seed"] == g["seed"] and rec["llm_calls"] == 0, rec["outcome"])
+          rec["status"] == "completed" and rec["outcome"] == "hinted" and rec["template_version"] == 3 and rec["seed"] == g["seed"] and rec["llm_calls"] == 0, rec["outcome"])
     check("guided record keeps the slips and choices", "conv_inverse" in rec["parts"]["convert.u_si"]["slips"] and "cos" in rec["parts"]["uy_rel"]["chosen"])
 
     # ---------------- the fresh question that follows: no help on screen, another setting ----------------
@@ -254,6 +254,16 @@ def run(browser):
           and page.locator('.qb-opt[data-pid="ux_rel"].right').count() == 1)
     if EXPORT:
         Path(EXPORT).write_text(json.dumps(page.evaluate("QXQBRecords.export()"), indent=1))
+    # a saved attempt on a RETIRED version still reopens (frozen records; the newer version is what is listed)
+    old_id = json.loads((QB / "phys11.mip.vec_comp.v1.json").read_text())["instances"][0]["id"]
+    open_inst(page, old_id, "guided")
+    pick(page, "x_rel", next(o["id"] for o in json.loads((QB / "phys11.mip.vec_comp.v1.json").read_text())["instances"][0]["steps"][0]["parts"][0]["options"] if o["correct"]))
+    open_inst(page, old_id, "guided")
+    again = [r for r in records(page) if r["instance_id"] == old_id and r["status"] == "in_progress"]
+    check("an attempt on a retired version reopens on the same instance", len(again) == 1 and again[0]["template_version"] == 1
+          and page.locator('.qb-opt[data-pid="x_rel"].right').count() == 1)
+    page.goto(BASE + "qb-pilot.html"); page.wait_for_selector("#qbp-fams .qbp-fam h2")
+    check("the attempts table offers Reopen, marking earlier versions", page.locator("#qbp-recs [data-open]").count() >= 1 and "earlier version" in page.inner_text("#qbp-recs"))
     check("pilot page: no writes, no API or database requests", not page.bad, "; ".join(page.bad[:3]))
     check("pilot page: no script errors", not page.errors, "; ".join(page.errors[:2]))
     page.close()

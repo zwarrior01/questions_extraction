@@ -63,8 +63,8 @@
 
     /* ======================= templates: what is allowed ======================= */
     const STATUS = ['draft', 'in_review', 'approved', 'retired'];
-    const TOP = { numerical: ['schema', 'id', 'version', 'status', 'kind', 'title', 'skill', 'provenance', 'assumptions', 'sign_convention', 'angles', 'precision', 'practice_tolerance', 'contexts', 'variants', 'quantities', 'chain', 'steps', 'review', 'fresh', 'reference_cases', 'changes'],
-        concept_choice: ['schema', 'id', 'version', 'status', 'kind', 'title', 'skill', 'provenance', 'assumptions', 'rule', 'directions', 'variants', 'ask', 'steps', 'explain', 'fresh', 'reference_cases'] };
+    const TOP = { numerical: ['schema', 'id', 'version', 'status', 'kind', 'title', 'skill', 'provenance', 'assumptions', 'sign_convention', 'angles', 'precision', 'practice_tolerance', 'contexts', 'variants', 'quantities', 'chain', 'steps', 'review', 'fresh', 'reference_cases', 'changes', 'shuffle_options'],
+        concept_choice: ['schema', 'id', 'version', 'status', 'kind', 'title', 'skill', 'provenance', 'assumptions', 'rule', 'directions', 'variants', 'ask', 'steps', 'explain', 'fresh', 'reference_cases', 'changes'] };
     const LOCAL = ['product', 'sum', 'convert'];
     const VALUE_OPS = ['times', 'as_unit', 'rounded'];
     const PARAM_SYMS = ['u', 'sin', 'cos', 'g'];
@@ -282,6 +282,8 @@
             skill_key: t.skill.key, subtopic_id: v.subtopic_id, title: `${t.title}: ${v.label.toLowerCase()}`,
             data, chain, steps
         };
+        // shown in a seeded shuffled order when the template asks for it (from PROJ-LEVEL v3; earlier versions unchanged)
+        if (t.shuffle_options) steps.forEach((s, k) => s.parts.forEach(p => { if (p.kind === 'choice') p.options = shuffle(rng(seed * 37 + k * 11 + 3), p.options); }));
         const C = G.compute(inst);   // the guided engine: every value, every mistake's value
         const ctx = { ...C.ctx };
         if (uUnit === 'km/h') ctx.u_kmh = uNum;
@@ -378,10 +380,12 @@
         const fillW = s => words(s, { updown: m.v[1] > 0 ? 'up' : 'down', sense: params.sense || '' });
         const truth = { v: unit2(m.v), a: unit2(m.a) };
         const correct = { angle: angleCategory(m), speed: speedCategory(variant, m) };
-        const steps = ['v', 'a', 'angle', 'speed'].map(sid => {
+        const steps = (v.steps || ['v', 'a', 'angle', 'speed']).map(sid => {
             const s = t.steps[sid];
             let options;
-            if (s.pool) {
+            if (Array.isArray(s.static_options)) {   // authored options with their truth (a reasoning step, not a direction)
+                options = s.static_options.map(o => ({ id: o.id, text: fillW(o.text), correct: !!o.correct, say: o.correct ? null : fillW(o.say) }));
+            } else if (s.pool) {
                 const cands = s.pool[variant].map(id => ({ id, vec: directionVector(id, m) }));
                 const isRight = c => angleBetween(c.vec, truth[sid]) < 1;
                 // directions that coincide here (at the top, "along the path" = "horizontal") keep one option only
@@ -538,7 +542,11 @@
             }
         });
         ok('angle_rule', inst.answer.angle === angleCategory(m), inst.answer.angle);
-        ok('speed_rule', inst.answer.speed === speedCategory(inst.variant, m), inst.answer.speed);
+        if (inst.answer.speed != null) ok('speed_rule', inst.answer.speed === speedCategory(inst.variant, m), inst.answer.speed);
+        inst.steps.filter(s => !['v', 'a', 'angle', 'speed'].includes(s.id)).forEach(s => {
+            const o = s.parts[0].options;
+            ok(`${s.id}_one_correct`, o.filter(x => x.correct).length === 1 && o.every(x => x.correct || x.say), 'authored step: one correct option, feedback on the others');
+        });
         if (inst.variant === 'projectile') {
             ok('launch_not_vertical', geo.cos > 0 && Math.abs(m.v[0]) > 0, `horizontal velocity ${m.v[0].toFixed(3)} (never zero, so the speed at the top is not zero)`);
             if (inst.answer.speed === 'momentary') ok('speed_changes_elsewhere', Math.abs(m.speedAt(0) - m.speedAt(m.t)) > 1e-6, `speed at launch ${m.speedAt(0).toFixed(3)}, at P ${m.speedAt(m.t).toFixed(3)}`);

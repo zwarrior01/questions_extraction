@@ -203,7 +203,9 @@ def ref_rel_vel(params):
     # the authored speed pairs, written out again here (boat or swimmer speed relative to the water, river speed)
     pairs = {"s1": (1.0, 0.6), "s2": (1.5, 0.9), "s3": (2.0, 1.2), "s4": (1.25, 0.75), "s5": (1.3, 0.5), "s6": (2.5, 0.7), "s7": (1.0, 0.8),
              "x1": (0.8, 1.0), "x2": (1.2, 1.5), "x3": (1.0, 1.0), "b1": (5, 3), "b2": (5, 4), "b3": (4, 2.4), "b4": (6.5, 2.5), "b5": (6, 3.6),
-             "y1": (3, 4), "y2": (2.5, 2.5)}
+             "y1": (3, 4), "y2": (2.5, 2.5),
+             # v2 additions: realistic swimmers; current equal to or faster than the swimmer or ferry
+             "s8": (1.5, 0.9), "s9": (0.75, 0.45), "x4": (0.6, 1.0), "x5": (0.8, 0.8), "y3": (3, 3.6)}
     vb, vr = pairs[params["speeds"]]
     d = float(qnum(params["d"]))
     out = {"t_cross": d / vb, "x_drift": vr * d / vb, "ratio": vr / vb, "can": vr < vb}
@@ -223,9 +225,12 @@ def ref_proj_height(params, g):
 
 def ref_proj_compare(params, g):
     # the authored pairs written out again: (u, θ in degrees) for A and B; same_uy uses its stated ratios
-    pairs = {"comp": ((20, 30), (20, 60)), "double": ((10, 45), (20, 45)), "steeper": ((20, 45), (20, 60)), "flat_fast": ((20, 30), (15, 60))}
+    pairs = {"comp": ((20, 30), (20, 60)), "double": ((10, 45), (20, 45)), "steeper": ((20, 45), (20, 60)), "flat_fast": ((20, 30), (15, 60)),
+             "slow_steep": ((10, 60), (20, 30))}
     if params["pair"] == "same_uy":
         (uyA, uxA), (uyB, uxB) = (15 * 0.8, 15 * 0.6), (20 * 0.6, 20 * 0.8)
+    elif params["pair"] == "comp2":
+        (uyA, uxA), (uyB, uxB) = (15 * 0.6, 15 * 0.8), (15 * 0.8, 15 * 0.6)
     else:
         (ua, ta), (ub, tb) = pairs[params["pair"]]
         uyA, uxA, uyB, uxB = ua * math.sin(math.radians(ta)), ua * math.cos(math.radians(ta)), ub * math.sin(math.radians(tb)), ub * math.cos(math.radians(tb))
@@ -266,8 +271,8 @@ def check_generic(template, inst):
                 tol = 1e-6
                 truth = {"A": lambda d: d > tol, "B": lambda d: d < -tol, "same": lambda d: abs(d) <= tol}
                 key = {"cmp_T": "dT", "cmp_H": "dH", "cmp_R": "dR"}
-                stmt = {"T_A": ("dT", "A"), "T_B": ("dT", "B"), "T_eq": ("dT", "same"), "H_A": ("dH", "A"), "R_eq": ("dR", "same"),
-                        "R_A": ("dR", "A"), "R_B": ("dR", "B"), "top_A": ("dTop", "A")}
+                stmt = {"T_A": ("dT", "A"), "T_B": ("dT", "B"), "T_eq": ("dT", "same"), "H_A": ("dH", "A"), "H_B": ("dH", "B"), "H_eq": ("dH", "same"),
+                        "R_eq": ("dR", "same"), "R_A": ("dR", "A"), "R_B": ("dR", "B"), "top_A": ("dTop", "A"), "top_B": ("dTop", "B"), "top_eq": ("dTop", "same")}
                 want = sorted(o["id"] for o in p["options"] if (truth[o["id"]](ref[key[p["id"]]]) if p["id"] in key else truth[stmt[o["id"]][1]](ref[stmt[o["id"]][0]])))
                 got = sorted(o["id"] for o in p["options"] if o["correct"])
                 if want != got:

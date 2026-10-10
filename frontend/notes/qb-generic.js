@@ -53,7 +53,7 @@
     /* ======================= validation ======================= */
     const TOP = ['schema', 'id', 'version', 'status', 'kind', 'title', 'level', 'skill', 'provenance', 'assumptions', 'sign_convention',
         'params', 'constraints', 'contexts', 'quantities', 'chain', 'steps', 'variants', 'precision', 'practice_tolerance', 'review',
-        'alternatives', 'figure', 'sign_rules', 'fresh', 'reference_cases', 'changes', 'limits_note', 'allowed_numbers'];
+        'alternatives', 'figure', 'sign_rules', 'fresh', 'reference_cases', 'changes', 'limits_note', 'allowed_numbers', 'seed_per_variant', 'pool_rules'];
     const LOCAL = ['product', 'sum', 'convert'];
     const BUILDERS = ['vector_heading', 'two_vectors', 'river'];
     function validate(t) {
@@ -123,8 +123,10 @@
     }
 
     /* ======================= generation ======================= */
+    const hashText = x => [...String(x)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
     function sampleParams(t, cid, seed, variant) {
-        const r = rng(seed * 7919 + 101), c = t.contexts[cid], vp = ((t.variants[variant] || {}).params) || {};
+        // with seed_per_variant (from the v2 templates on), each variant draws its own situations for the same seed
+        const r = rng(seed * 7919 + 101 + (t.seed_per_variant ? hashText(variant) % 100003 : 0)), c = t.contexts[cid], vp = ((t.variants[variant] || {}).params) || {};
         for (let tries = 0; tries < 60; tries++) {
             const out = {};
             Object.entries(t.params).forEach(([k, base]) => {
@@ -310,6 +312,7 @@
                         });
                         if (p.of) part.of = p.of;
                         if (p.correct_if) part.correct_if = p.correct_if;
+                        if (p.show) part.show = p.show;
                         if (p.unit) part.unit = U(p.unit);
                         if (p.feedback_by_diff) part.feedback_by_diff = Object.fromEntries(Object.entries(p.feedback_by_diff).map(([k, x]) => [k, W(x)]));
                         return part;
@@ -367,6 +370,15 @@
                 });
             }
             p.options.forEach(o => { delete o.value_ref; });
+            // a seeded subset of the candidates (some right, some wrong), so the options are not the same set every time
+            if (p.show && p.options.length > p.show) {
+                const r2 = rng(seed * 53 + p.id.length * 13 + 1), pool = shuffle(r2, p.options);
+                const right = pool.filter(o => o.correct), wrong = pool.filter(o => !o.correct);
+                const pickR = Math.max(1, Math.min(right.length, p.show - 1 - Math.floor(r2() * Math.max(1, Math.min(right.length, p.show - 1)))));
+                p.options = [...right.slice(0, pickR), ...wrong.slice(0, p.show - pickR)];
+                if (p.options.length < p.show) p.options.push(...right.slice(pickR, pickR + p.show - p.options.length));
+            }
+            delete p.show;
             // shown in a seeded shuffled order, so the right option is not always in the same place
             if (!p.keep_order) p.options = shuffle(rng(seed * 31 + p.id.length * 7 + p.id.charCodeAt(0)), p.options);
             if (p.options.some(o => o.say)) p.options.forEach(o => { if (o.correct) o.say = null; });
@@ -563,6 +575,9 @@
             const fix = inst.steps[1].parts[0], copied = fix.mistakes[0];
             ok('spot_fault_wrong', !same(copied.value, fix.value), `${inst.fault.mistake}: student ${num(copied.value)} vs ${num(fix.value)}`);
             ok('spot_final_differs', inst.wrong_answers.every(w => w.display !== inst.answer.display), inst.wrong_answers.map(w => w.display).join(', '));
+            const wordsOnly = x => String(x).replace(/\$[^$]*\$/g, '§').trim();
+            const correctLine = words(fillNums(t.steps[inst.fault.part.split('.')[0]].parts.find(p => p.kind === 'number' && `${inst.fault.part.split('.')[0]}.${p.target}` === inst.fault.part).worked[0], x), wordsMap(t, inst.context, inst.params, inst.data));
+            ok('spot_layout_same', wordsOnly(inst.worklines[inst.fault.line - 1]) === wordsOnly(correctLine), 'the faulty line has the same words around its maths as a correct line would');
             ok('spot_answer_not_shown', !inst.worklines.some(l => numbersIn(l).some(n => n === round(inst.answer.value, inst.answer.dp == null ? 6 : inst.answer.dp))), 'the correct final value is not in the shown solution');
         }
         // figure agrees with the values

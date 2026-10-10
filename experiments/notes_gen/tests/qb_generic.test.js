@@ -189,7 +189,9 @@ test('circular motion: radius from a stated diameter, rpm converted, two valid p
     assert.ok(Math.abs(b.alternatives[0].value - b.answer.value) < 1e-6, 'through v = ωr agrees');
     const big = QX.generate(UCM, 'find_a', 'dryer', 1, { L: '0.6 m', size: 'radius', v: '20 m/s', n: '400' });
     assert.ok(failed(UCM, big).includes('limit_context_r'), 'a 0.6 m drum radius is not a home washing machine');
-    for (const i of POOL('phys11.mip.ucm_num.v1').instances) assert.deepStrictEqual(failed(UCM, i), [], i.id);
+    // v1 is a frozen record: its instances passed every check of their day (later checks, e.g. the spot-the-error
+    // layout check added in v2, are applied to new versions only)
+    for (const i of POOL('phys11.mip.ucm_num.v1').instances) assert.ok(i.checks.every(c => c.ok), i.id);
 });
 
 test('spot the error: one first wrong line, later lines carry it, the right answer never appears in the shown work', () => {

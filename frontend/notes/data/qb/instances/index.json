@@ -2,11 +2,11 @@
  "schema": "qx-qb-index/v1",
  "pools": [
   {
-   "template": "phys11.mip.proj_level@2",
+   "template": "phys11.mip.proj_level@3",
    "status": "in_review",
    "title": "A projectile on level ground",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.proj_level.v2.json",
+   "file": "data/qb/instances/phys11.mip.proj_level.v3.json",
    "counts": {
     "find_T": 10,
     "find_R": 10
@@ -28,11 +28,11 @@
    }
   },
   {
-   "template": "phys11.mip.va_dir@1",
+   "template": "phys11.mip.va_dir@2",
    "status": "in_review",
    "title": "Velocity and acceleration at a point on a path",
    "kind": "concept_choice",
-   "file": "data/qb/instances/phys11.mip.va_dir.v1.json",
+   "file": "data/qb/instances/phys11.mip.va_dir.v2.json",
    "counts": {
     "projectile": 5,
     "ucm": 5
@@ -49,14 +49,14 @@
    }
   },
   {
-   "template": "phys11.mip.vec_comp@1",
+   "template": "phys11.mip.vec_comp@2",
    "status": "in_review",
    "title": "Components of a vector",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.vec_comp.v1.json",
+   "file": "data/qb/instances/phys11.mip.vec_comp.v2.json",
    "counts": {
-    "find_x": 4,
-    "find_y": 4
+    "find_x": 6,
+    "find_y": 6
    },
    "variants": {
     "find_x": "East component",
@@ -65,17 +65,22 @@
    "hand_cases_ok": true,
    "pool_checks_ok": true,
    "instance_checks_ok": true,
-   "rejected_seeds": {}
+   "rejected_seeds": {
+    "balance_heading": 37,
+    "balance_angle": 17,
+    "repeat_values": 5,
+    "repeat": 1
+   }
   },
   {
-   "template": "phys11.mip.vec_resultant@1",
+   "template": "phys11.mip.vec_resultant@2",
    "status": "in_review",
    "title": "Resultant of two forces",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.vec_resultant.v1.json",
+   "file": "data/qb/instances/phys11.mip.vec_resultant.v2.json",
    "counts": {
-    "find_R": 4,
-    "possible_R": 4
+    "find_R": 6,
+    "possible_R": 6
    },
    "variants": {
     "find_R": "Size at a given angle",
@@ -85,19 +90,22 @@
    "pool_checks_ok": true,
    "instance_checks_ok": true,
    "rejected_seeds": {
-    "answer_overused": 2
+    "rounding_margin": 4,
+    "balance_angle": 13,
+    "repeat_values": 1,
+    "distractors_distinct": 1
    }
   },
   {
-   "template": "phys11.mip.rel_vel@1",
+   "template": "phys11.mip.rel_vel@2",
    "status": "in_review",
    "title": "Crossing a river",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.rel_vel.v1.json",
+   "file": "data/qb/instances/phys11.mip.rel_vel.v2.json",
    "counts": {
     "cross_drift": 4,
     "opposite": 4,
-    "can_cross": 4
+    "can_cross": 6
    },
    "variants": {
     "cross_drift": "Straight across: drift",
@@ -108,16 +116,18 @@
    "pool_checks_ok": true,
    "instance_checks_ok": true,
    "rejected_seeds": {
-    "answer_overused": 22,
-    "repeat_values": 4
+    "cover_spread": 6,
+    "answer_overused": 3,
+    "repeat": 1,
+    "repeat_values": 1
    }
   },
   {
-   "template": "phys11.mip.proj_height@1",
+   "template": "phys11.mip.proj_height@2",
    "status": "in_review",
    "title": "A projectile launched from a height",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.proj_height.v1.json",
+   "file": "data/qb/instances/phys11.mip.proj_height.v2.json",
    "counts": {
     "find_T": 4,
     "find_R": 4
@@ -131,17 +141,20 @@
    "instance_checks_ok": true,
    "rejected_seeds": {
     "rounding_margin": 4,
-    "distractors_plausible": 1
+    "balance_angle": 4,
+    "distractors_plausible": 4,
+    "unknown_not_revealed": 1,
+    "repeat_values": 1
    }
   },
   {
-   "template": "phys11.mip.proj_compare@1",
+   "template": "phys11.mip.proj_compare@2",
    "status": "in_review",
    "title": "Comparing two projectiles",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.proj_compare.v1.json",
+   "file": "data/qb/instances/phys11.mip.proj_compare.v2.json",
    "counts": {
-    "compare": 4
+    "compare": 6
    },
    "variants": {
     "compare": "Select all true statements"
@@ -149,14 +162,17 @@
    "hand_cases_ok": true,
    "pool_checks_ok": true,
    "instance_checks_ok": true,
-   "rejected_seeds": {}
+   "rejected_seeds": {
+    "balance_pair": 6,
+    "repeat": 1
+   }
   },
   {
-   "template": "phys11.mip.ucm_num@1",
+   "template": "phys11.mip.ucm_num@2",
    "status": "in_review",
    "title": "Acceleration in uniform circular motion",
    "kind": "numerical",
-   "file": "data/qb/instances/phys11.mip.ucm_num.v1.json",
+   "file": "data/qb/instances/phys11.mip.ucm_num.v2.json",
    "counts": {
     "find_a": 4,
     "find_a_rpm": 4,
@@ -171,10 +187,51 @@
    "pool_checks_ok": true,
    "instance_checks_ok": true,
    "rejected_seeds": {
-    "limit_context_r": 8,
-    "distractors_plausible": 3,
-    "rounding_margin": 2
+    "balance_size": 52,
+    "limit_context_r": 32,
+    "distractors_plausible": 7,
+    "rounding_margin": 22,
+    "fault_overused": 33,
+    "limit_context_a2": 6
    }
+  }
+ ],
+ "retired": [
+  {
+   "template": "phys11.mip.proj_compare@1",
+   "file": "data/qb/instances/phys11.mip.proj_compare.v1.json"
+  },
+  {
+   "template": "phys11.mip.proj_height@1",
+   "file": "data/qb/instances/phys11.mip.proj_height.v1.json"
+  },
+  {
+   "template": "phys11.mip.proj_level@1",
+   "file": "data/qb/instances/phys11.mip.proj_level.v1.json"
+  },
+  {
+   "template": "phys11.mip.proj_level@2",
+   "file": "data/qb/instances/phys11.mip.proj_level.v2.json"
+  },
+  {
+   "template": "phys11.mip.rel_vel@1",
+   "file": "data/qb/instances/phys11.mip.rel_vel.v1.json"
+  },
+  {
+   "template": "phys11.mip.ucm_num@1",
+   "file": "data/qb/instances/phys11.mip.ucm_num.v1.json"
+  },
+  {
+   "template": "phys11.mip.va_dir@1",
+   "file": "data/qb/instances/phys11.mip.va_dir.v1.json"
+  },
+  {
+   "template": "phys11.mip.vec_comp@1",
+   "file": "data/qb/instances/phys11.mip.vec_comp.v1.json"
+  },
+  {
+   "template": "phys11.mip.vec_resultant@1",
+   "file": "data/qb/instances/phys11.mip.vec_resultant.v1.json"
   }
  ]
 }

@@ -1,0 +1,809 @@
+{
+ "schema": "qx-qb-template/v1",
+ "id": "phys11.mip.proj_level",
+ "version": 3,
+ "status": "in_review",
+ "kind": "numerical",
+ "title": "A projectile on level ground",
+ "changes": [
+  "v2 (2026-10-09): practice tolerance (5%, guided only) on the time-of-flight and range steps; nothing else changed. v1 stays as committed.",
+  "v3 (2026-10-10): the relation options are shown in a seeded shuffled order (in v1 and v2 the correct one was always first). Nothing else changed; v1 and v2 stay as committed."
+ ],
+ "skill": {
+  "key": "projectile_level_ground",
+  "name": "Projectile launched and landing at the same level: time of flight and horizontal range",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "chapter": "Class 11 Physics, Ch 3 Motion in a Plane",
+  "section": "3.9",
+  "also_uses": [
+   "3.5 resolving a vector into components",
+   "2.4 v = u + at, applied to one axis"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Claude (Claude Code session, 2026-10-09), for the owner's review",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "The section title and subtopics of Ch 3 in this project's taxonomy and notes (3.9 Projectile motion: time of flight, horizontal range) and standard projectile kinematics. No question bank row, Exemplar item or textbook example was read or adapted to write it."
+ },
+ "assumptions": [
+  "The launch point and the landing point are at the same level.",
+  "Air resistance is ignored, so the only acceleration is $g$, straight down, for the whole flight.",
+  "The launch is at an angle above the horizontal, so both components of the launch velocity are positive.",
+  "The angle is given only through $\\sin\\theta$ and $\\cos\\theta$ (exact values from a 3-4-5 or 7-24-25 triangle), so no rounded trigonometric value is used anywhere; the figure is drawn at the angle these values define."
+ ],
+ "sign_convention": "Upward is positive. The vertical velocity is signed ($+u_y$ at launch, $-u_y$ on landing, $a_y = -g$); the answers asked for (a time and a distance) are magnitudes.",
+ "angles": [
+  {
+   "id": "t345",
+   "sin": "0.6",
+   "cos": "0.8"
+  },
+  {
+   "id": "t435",
+   "sin": "0.8",
+   "cos": "0.6"
+  },
+  {
+   "id": "t7_24",
+   "sin": "0.28",
+   "cos": "0.96"
+  }
+ ],
+ "precision": {
+  "dp": 2,
+  "boundary_margin": 0.001,
+  "words": "two decimal places"
+ },
+ "practice_tolerance": {
+  "percent": 5,
+  "modes": [
+   "guided"
+  ],
+  "note": "Pilot choice, not an established educational standard: in guided practice only, a value within 5% of the expected answer that the ordinary rules do not accept is 'close enough to continue', never 'correct'. Fresh questions, unit conversions, component steps, relationship choices and MCQs have none."
+ },
+ "contexts": {
+  "football": {
+   "label": "Football kick",
+   "object": "the ball",
+   "g": "10 m/s^2",
+   "speed": {
+    "m/s": {
+     "min": 10,
+     "max": 25,
+     "step": 1
+    },
+    "km/h": {
+     "values": [
+      36,
+      54,
+      72,
+      90
+     ]
+    },
+    "km/h_every": 3
+   },
+   "limits": {
+    "T": [
+     0.5,
+     5
+    ],
+    "R": [
+     5,
+     65
+    ],
+    "H": [
+     0.5,
+     20
+    ]
+   },
+   "limits_why": "A long kick on a pitch: under about 65 m and 20 m high.",
+   "stem": "A football is kicked from a level pitch with a speed of {u} at an angle $\\theta$ above the horizontal, where $\\sin\\theta = {sin}$ and $\\cos\\theta = {cos}$. It lands back on the pitch. Ignore air resistance and take $g = {g}$.",
+   "stem_assumptions": [
+    "level",
+    "air resistance",
+    "g ="
+   ]
+  },
+  "sprinkler": {
+   "label": "Lawn sprinkler",
+   "object": "a drop of water",
+   "g": "9.8 m/s^2",
+   "speed": {
+    "m/s": {
+     "min": 4,
+     "max": 12,
+     "step": 1
+    }
+   },
+   "limits": {
+    "T": [
+     0.2,
+     2.5
+    ],
+    "R": [
+     0.5,
+     15
+    ],
+    "H": [
+     0.1,
+     5
+    ]
+   },
+   "limits_why": "A garden sprinkler: a jet a few metres long and at most a few metres high.",
+   "stem": "A lawn sprinkler's nozzle is level with the grass. Water leaves it at {u}, at an angle $\\theta$ above the horizontal, where $\\sin\\theta = {sin}$ and $\\cos\\theta = {cos}$. Treat each drop as a projectile that lands on the grass, ignore air resistance and take $g = {g}$.",
+   "stem_assumptions": [
+    "level",
+    "air resistance",
+    "g ="
+   ]
+  }
+ },
+ "variants": {
+  "find_T": {
+   "label": "Time of flight",
+   "subtopic_id": "e66e0d29-e115-4ff1-9cf6-cdc7fef3a251",
+   "ask": "How long is {object} in the air? Give the time of flight in seconds, to {dp_words}.",
+   "target": "T",
+   "steps": [
+    "convert",
+    "uy",
+    "T"
+   ]
+  },
+  "find_R": {
+   "label": "Horizontal range",
+   "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5",
+   "ask": "How far from the launch point does {object} land? Give the horizontal range in metres, to {dp_words}.",
+   "target": "R",
+   "steps": [
+    "convert",
+    "comp",
+    "T",
+    "R"
+   ]
+  }
+ },
+ "quantities": {
+  "u_si": {
+   "tex": "u",
+   "name": "launch speed in m/s",
+   "unit": "m/s"
+  },
+  "ux": {
+   "tex": "u_x",
+   "name": "horizontal part of the launch velocity",
+   "unit": "m/s"
+  },
+  "uy": {
+   "tex": "u_y",
+   "name": "vertical part of the launch velocity",
+   "unit": "m/s"
+  },
+  "vland": {
+   "tex": "v_y",
+   "name": "vertical velocity on landing (signed)",
+   "unit": "m/s"
+  },
+  "ay": {
+   "tex": "a_y",
+   "name": "vertical acceleration (signed)",
+   "unit": "m/s^2"
+  },
+  "T": {
+   "tex": "T",
+   "name": "time of flight",
+   "unit": "s"
+  },
+  "Tup": {
+   "tex": "t_{\\text{top}}",
+   "name": "time to the highest point",
+   "unit": "s"
+  },
+  "R": {
+   "tex": "R",
+   "name": "horizontal range",
+   "unit": "m"
+  }
+ },
+ "chain": [
+  {
+   "id": "u_si",
+   "local": "convert",
+   "unit": "m/s",
+   "in": {
+    "q": "u"
+   }
+  },
+  {
+   "id": "ux",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "$u_si",
+    "r": "cos"
+   }
+  },
+  {
+   "id": "uy",
+   "local": "product",
+   "unit": "m/s",
+   "in": {
+    "u": "$u_si",
+    "r": "sin"
+   }
+  },
+  {
+   "id": "vland",
+   "local": "sum",
+   "unit": "m/s",
+   "in": {
+    "v": "$uy"
+   },
+   "signs": {
+    "v": -1
+   }
+  },
+  {
+   "id": "ay",
+   "local": "sum",
+   "unit": "m/s^2",
+   "in": {
+    "g": "g"
+   },
+   "signs": {
+    "g": -1
+   }
+  },
+  {
+   "id": "T",
+   "formula": "eq1",
+   "find": "t",
+   "unit": "s",
+   "in": {
+    "v": "$vland",
+    "u": "$uy",
+    "a": "$ay"
+   }
+  },
+  {
+   "id": "Tup",
+   "formula": "eq1",
+   "find": "t",
+   "unit": "s",
+   "in": {
+    "v": "0 m/s",
+    "u": "$uy",
+    "a": "$ay"
+   }
+  },
+  {
+   "id": "R",
+   "local": "product",
+   "unit": "m",
+   "in": {
+    "ux": "$ux",
+    "t": "$T"
+   }
+  }
+ ],
+ "steps": {
+  "convert": {
+   "label": "Speed in m/s",
+   "title": "Write the launch speed in m/s",
+   "intro": "$g$ is in m/s², so work in metres and seconds.",
+   "when": {
+    "speed_unit": "km/h"
+   },
+   "parts": [
+    {
+     "kind": "number",
+     "target": "u_si",
+     "unit": "m/s",
+     "answer_tex": "u =",
+     "precision": {
+      "exact": true
+     },
+     "hints": [
+      "$1\\ \\text{km/h} = \\dfrac{1000\\ \\text{m}}{3600\\ \\text{s}} = \\dfrac{5}{18}\\ \\text{m/s}$."
+     ],
+     "worked": [
+      "$u = {{u_kmh}} \\times \\dfrac{5}{18} = {{u_si}}\\ \\text{m/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "conv_inverse",
+       "change": {
+        "set": {
+         "u_si.q": {
+          "times": {
+           "param": "u",
+           "by": "3.6",
+           "unit": "m/s"
+          }
+         }
+        }
+       },
+       "say": "This is the speed multiplied by $\\tfrac{18}{5}$. Going from km/h to m/s makes the number smaller: multiply by $\\tfrac{5}{18}$."
+      }
+     ]
+    }
+   ]
+  },
+  "uy": {
+   "label": "Vertical part",
+   "title": "Find the vertical part of the launch velocity",
+   "intro": "Only the vertical motion decides how long the flight lasts. Gravity changes the vertical part of the velocity; it does nothing to the horizontal part.",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "uy_rel",
+     "prompt": "Which expression gives the vertical part $u_y$?",
+     "options": [
+      {
+       "id": "sin",
+       "tex": "$u_y = u\\sin\\theta$",
+       "correct": true
+      },
+      {
+       "id": "cos",
+       "tex": "$u_y = u\\cos\\theta$",
+       "slip": "swap",
+       "say": "$u\\cos\\theta$ is the side next to $\\theta$. Because $\\theta$ is measured from the horizontal, that side is the horizontal part."
+      },
+      {
+       "id": "u",
+       "tex": "$u_y = u$",
+       "slip": "unresolved",
+       "say": "$u$ is the whole launch speed, along the slanting direction. Only part of it points up."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "uy",
+     "unit": "m/s",
+     "answer_tex": "u_y =",
+     "precision": {
+      "exact": true
+     },
+     "hints": [
+      "Multiply the launch speed in m/s by the value of $\\sin\\theta$ the question gives.",
+      "$u_y = u\\sin\\theta = {{u_si}} \\times {{sin}}$"
+     ],
+     "worked": [
+      "$u_y = u\\sin\\theta = {{u_si}} \\times {{sin}} = {{uy}}\\ \\text{m/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "swap",
+       "change": {
+        "set": {
+         "uy.r": "cos"
+        }
+       },
+       "say": "$u\\cos\\theta$ gives this value: that is the horizontal part."
+      },
+      {
+       "id": "unresolved",
+       "change": {
+        "set": {
+         "uy.r": "1"
+        }
+       },
+       "say": "The whole launch speed gives this value; only its vertical part is needed."
+      },
+      {
+       "id": "no_convert",
+       "when": {
+        "speed_unit": "km/h"
+       },
+       "change": {
+        "set": {
+         "u_si.q": {
+          "as_unit": {
+           "param": "u",
+           "unit": "m/s"
+          }
+         }
+        }
+       },
+       "say": "The speed in km/h, used as if it were in m/s, gives this value."
+      }
+     ]
+    }
+   ]
+  },
+  "comp": {
+   "label": "Components",
+   "title": "Split the launch velocity into its two parts",
+   "intro": "The horizontal and vertical motions can be treated separately. You will need both parts.",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "ux_rel",
+     "prompt": "Which expression gives the horizontal part $u_x$?",
+     "options": [
+      {
+       "id": "cos",
+       "tex": "$u_x = u\\cos\\theta$",
+       "correct": true
+      },
+      {
+       "id": "sin",
+       "tex": "$u_x = u\\sin\\theta$",
+       "slip": "swap",
+       "say": "$u\\sin\\theta$ is the side opposite $\\theta$. With $\\theta$ measured from the horizontal, that side is vertical."
+      },
+      {
+       "id": "u",
+       "tex": "$u_x = u$",
+       "slip": "unresolved",
+       "say": "The whole launch speed is along the slanting direction, not along the ground."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "ux",
+     "unit": "m/s",
+     "answer_tex": "u_x =",
+     "precision": {
+      "exact": true
+     },
+     "hints": [
+      "$u_x = u\\cos\\theta = {{u_si}} \\times {{cos}}$"
+     ],
+     "worked": [
+      "$u_x = u\\cos\\theta = {{u_si}} \\times {{cos}} = {{ux}}\\ \\text{m/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "swap",
+       "change": {
+        "set": {
+         "ux.r": "sin"
+        }
+       },
+       "say": "$u\\sin\\theta$ gives this value: that is the vertical part."
+      },
+      {
+       "id": "unresolved",
+       "change": {
+        "set": {
+         "ux.r": "1"
+        }
+       },
+       "say": "The whole launch speed gives this value; only its horizontal part is needed."
+      },
+      {
+       "id": "no_convert",
+       "when": {
+        "speed_unit": "km/h"
+       },
+       "change": {
+        "set": {
+         "u_si.q": {
+          "as_unit": {
+           "param": "u",
+           "unit": "m/s"
+          }
+         }
+        }
+       },
+       "say": "The speed in km/h, used as if it were in m/s, gives this value."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "uy",
+     "unit": "m/s",
+     "answer_tex": "u_y =",
+     "precision": {
+      "exact": true
+     },
+     "hints": [
+      "$u_y = u\\sin\\theta = {{u_si}} \\times {{sin}}$"
+     ],
+     "worked": [
+      "$u_y = u\\sin\\theta = {{u_si}} \\times {{sin}} = {{uy}}\\ \\text{m/s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "swap",
+       "change": {
+        "set": {
+         "uy.r": "cos"
+        }
+       },
+       "say": "$u\\cos\\theta$ gives this value: that is the horizontal part."
+      },
+      {
+       "id": "unresolved",
+       "change": {
+        "set": {
+         "uy.r": "1"
+        }
+       },
+       "say": "The whole launch speed gives this value; only its vertical part is needed."
+      }
+     ]
+    }
+   ]
+  },
+  "T": {
+   "label": "Time of flight",
+   "title": "Find how long the flight lasts",
+   "intro": "Use the vertical motion only. Take upward as positive, so the acceleration is $a_y = -g$.",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "T_rel",
+     "prompt": "From launch to landing back at the launch level, which equation describes the vertical motion? ($T$ is the time of flight.)",
+     "options": [
+      {
+       "id": "land",
+       "tex": "$-u_y = u_y - gT$",
+       "correct": true
+      },
+      {
+       "id": "top",
+       "tex": "$0 = u_y - gT$",
+       "slip": "top_only",
+       "say": "The vertical velocity is zero at the highest point, not on landing, so this equation gives the time to the top. On landing at the launch level the vertical velocity has the same size as at launch but points down: $-u_y$."
+      },
+      {
+       "id": "same",
+       "tex": "$u_y = u_y - gT$",
+       "slip": "sign_land",
+       "say": "This says the vertical velocity on landing is $+u_y$, still upward; it would give $T = 0$. With upward positive, a body coming down has a negative vertical velocity."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "T",
+     "unit": "s",
+     "answer_tex": "T =",
+     "precision": {
+      "dp": 2
+     },
+     "hints": [
+      "The vertical velocity goes from $+u_y$ to $-u_y$ while the acceleration is $-g$: use $v_y = u_y + a_y t$.",
+      "$-{{uy}} = {{uy}} - {{g}}\\,T$, so $T = \\dfrac{2u_y}{g}$."
+     ],
+     "worked": [
+      "$-u_y = u_y - gT \\Rightarrow T = \\dfrac{2u_y}{g} = \\dfrac{2 \\times {{uy}}}{{{g}}} = {{T}}\\ \\text{s}$"
+     ],
+     "mistakes": [
+      {
+       "id": "top_only",
+       "change": {
+        "set": {
+         "T.v": "0 m/s"
+        }
+       },
+       "say": "$u_y/g$ gives this value. That is the time to reach the highest point; coming back down to the launch level takes as long again."
+      },
+      {
+       "id": "swap",
+       "change": {
+        "set": {
+         "uy.r": "cos"
+        }
+       },
+       "say": "Using $u\\cos\\theta$ (the horizontal part) as the vertical part gives this value."
+      },
+      {
+       "id": "unresolved",
+       "change": {
+        "set": {
+         "uy.r": "1"
+        }
+       },
+       "say": "Using the whole launch speed instead of its vertical part gives this value."
+      },
+      {
+       "id": "no_convert",
+       "when": {
+        "speed_unit": "km/h"
+       },
+       "change": {
+        "set": {
+         "u_si.q": {
+          "as_unit": {
+           "param": "u",
+           "unit": "m/s"
+          }
+         }
+        }
+       },
+       "say": "Using the speed in km/h as if it were in m/s gives this value."
+      }
+     ],
+     "tolerance": "default"
+    }
+   ]
+  },
+  "R": {
+   "label": "Range",
+   "title": "Find the horizontal range",
+   "intro": "Nothing pushes or pulls horizontally (air resistance is ignored), so the horizontal part of the velocity stays the same for the whole flight.",
+   "parts": [
+    {
+     "kind": "choice",
+     "id": "R_rel",
+     "prompt": "Which expression gives the horizontal range $R$?",
+     "options": [
+      {
+       "id": "uxT",
+       "tex": "$R = u_x T$",
+       "correct": true
+      },
+      {
+       "id": "half",
+       "tex": "$R = u_x \\cdot \\dfrac{T}{2}$",
+       "slip": "half_time",
+       "say": "$T/2$ only takes the ball to the highest point, which is halfway across. It keeps moving forward for the whole time of flight $T$."
+      },
+      {
+       "id": "uT",
+       "tex": "$R = uT$",
+       "slip": "unresolved_R",
+       "say": "Along the ground, only the horizontal part of the velocity carries the ball forward: $u_x$, not the full speed $u$."
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "target": "R",
+     "unit": "m",
+     "answer_tex": "R =",
+     "precision": {
+      "dp": 2
+     },
+     "hints": [
+      "Horizontal motion at a steady $u_x$ for a time $T$.",
+      "$R = u_x T = {{ux}} \\times {{T}}$"
+     ],
+     "worked": [
+      "$R = u_x T = {{ux}} \\times {{T}} = {{R}}\\ \\text{m}$"
+     ],
+     "accept": [
+      {
+       "id": "rounded_T",
+       "change": {
+        "set": {
+         "R.t": {
+          "rounded": {
+           "of": "T",
+           "dp": 2,
+           "unit": "s"
+          }
+         }
+        }
+       },
+       "say": "This uses the time of flight rounded to two decimal places, which is fine here."
+      }
+     ],
+     "mistakes": [
+      {
+       "id": "half_time",
+       "change": {
+        "set": {
+         "R.t": "$Tup"
+        }
+       },
+       "say": "$u_x \\times \\tfrac{T}{2}$ gives this value: the distance to the point below the top of the path, halfway across."
+      },
+      {
+       "id": "unresolved_R",
+       "change": {
+        "set": {
+         "R.ux": "$u_si"
+        }
+       },
+       "say": "Using the full launch speed for the horizontal motion gives this value."
+      },
+      {
+       "id": "no_convert",
+       "when": {
+        "speed_unit": "km/h"
+       },
+       "change": {
+        "set": {
+         "u_si.q": {
+          "as_unit": {
+           "param": "u",
+           "unit": "m/s"
+          }
+         }
+        }
+       },
+       "say": "Using the speed in km/h as if it were in m/s gives this value."
+      }
+     ],
+     "tolerance": "default"
+    }
+   ]
+  }
+ },
+ "review": {
+  "find_T": {
+   "summary": "The flight lasts as long as the vertical motion takes to return to the launch level: up to the top and the same time back down. The horizontal motion plays no part."
+  },
+  "find_R": {
+   "summary": "Find the time of flight from the vertical motion, then the horizontal distance covered at the steady horizontal speed $u_x$ in that time."
+  }
+ },
+ "fresh": "Same variant (same unknown); a different context, which changes the setting, the value of g and the number style, and for the football context sometimes the speed unit.",
+ "reference_cases": [
+  {
+   "variant": "find_T",
+   "context": "football",
+   "params": {
+    "u": "20 m/s",
+    "angle": "t345"
+   },
+   "expect": {
+    "T": "2.4"
+   },
+   "worked_by_hand": "u_y = 20 × 0.6 = 12 m/s; T = 2 × 12 / 10 = 2.4 s"
+  },
+  {
+   "variant": "find_R",
+   "context": "football",
+   "params": {
+    "u": "20 m/s",
+    "angle": "t345"
+   },
+   "expect": {
+    "T": "2.4",
+    "R": "38.4"
+   },
+   "worked_by_hand": "u_x = 20 × 0.8 = 16 m/s; T = 2.4 s; R = 16 × 2.4 = 38.4 m"
+  },
+  {
+   "variant": "find_R",
+   "context": "football",
+   "params": {
+    "u": "90 km/h",
+    "angle": "t435"
+   },
+   "expect": {
+    "u_si": "25",
+    "T": "4",
+    "R": "60"
+   },
+   "worked_by_hand": "90 km/h = 25 m/s; u_y = 20, u_x = 15; T = 40/10 = 4 s; R = 15 × 4 = 60 m"
+  },
+  {
+   "variant": "find_T",
+   "context": "sprinkler",
+   "params": {
+    "u": "10 m/s",
+    "angle": "t7_24"
+   },
+   "expect": {
+    "T": "0.57"
+   },
+   "worked_by_hand": "u_y = 10 × 0.28 = 2.8 m/s; T = 2 × 2.8 / 9.8 = 0.571428… ≈ 0.57 s"
+  },
+  {
+   "variant": "find_R",
+   "context": "sprinkler",
+   "params": {
+    "u": "7 m/s",
+    "angle": "t345"
+   },
+   "expect": {
+    "T": "0.86",
+    "R": "4.8"
+   },
+   "worked_by_hand": "u_y = 4.2, u_x = 5.6 m/s; T = 8.4/9.8 = 6/7 s ≈ 0.857; R = 5.6 × 6/7 = 4.8 m exactly"
+  }
+ ],
+ "shuffle_options": true
+}

@@ -1,0 +1,381 @@
+{
+ "schema": "qx-qb-template/v1",
+ "id": "phys11.mip.va_dir",
+ "version": 2,
+ "status": "in_review",
+ "kind": "concept_choice",
+ "title": "Velocity and acceleration at a point on a path",
+ "changes": [
+  "v2 (2026-10-10): for the circle, the last step no longer asks what the speed is doing (the question states 'constant speed'); it asks why there can be an acceleration at constant speed. The projectile variant is unchanged. v1 stays as committed."
+ ],
+ "skill": {
+  "key": "velocity_acceleration_direction",
+  "name": "Direction of velocity and acceleration at a point of a curved path, and what the angle between them says about the speed",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "chapter": "Class 11 Physics, Ch 3 Motion in a Plane",
+  "section": "3.7, 3.9, 3.10",
+  "subtopic_ids": [
+   "9b7f5de4-5a23-4fec-b677-4cfb6cdfb603",
+   "a52c38fb-f6f7-4148-af7b-fc133bf8e27c",
+   "e1ec8d2c-e7a1-4b1f-a444-5f29ac2d01b8",
+   "b5a034ec-f236-4767-a25f-2c9e4bfdcc10"
+  ]
+ },
+ "provenance": {
+  "origin": "original",
+  "written_by": "Claude (Claude Code session, 2026-10-09), for the owner's review v2 'why' step written by Claude.",
+  "derived_from_bank": false,
+  "exemplar_text_used": false,
+  "basis": "The subtopics of Ch 3 in this project's taxonomy and notes (3.7 velocity and acceleration in a plane, 3.9 projectile motion, 3.10 uniform circular motion) and standard kinematics. No question bank row, Exemplar item or textbook example was read or adapted to write it."
+ },
+ "assumptions": [
+  "Projectile: thrown from level ground at an angle above the horizontal (never straight up), so its horizontal velocity, and so its speed at the top, is never zero; air resistance is ignored, so its acceleration is $g$, straight down, everywhere.",
+  "Circle: the speed is constant (uniform circular motion), so the acceleration is towards the centre at every point.",
+  "Directions are judged in the plane of the figure; the figure shows the path, the point P and arrowheads for the direction of travel, never the velocity or acceleration arrows."
+ ],
+ "rule": "Velocity at P = the derivative of the position along the path at that instant (tangent, in the direction of travel); acceleration = the second derivative. An option is correct when its direction is within 1° of the true one (or both are zero). Angle between v and a: from the sign of v·a. Speed: v·a > 0 increasing, < 0 decreasing, = 0 with the speed changing elsewhere on the path 'not changing at this instant', = 0 everywhere 'constant throughout'.",
+ "directions": {
+  "travel_tangent": {
+   "projectile": "along the path, in the direction of travel",
+   "ucm": "along the track (tangent to the circle), in the direction of travel"
+  },
+  "tangent_back": {
+   "ucm": "along the track, against the direction of travel"
+  },
+  "horizontal_travel": {
+   "projectile": "horizontal, in the direction of travel"
+  },
+  "up": {
+   "projectile": "straight up"
+  },
+  "down": {
+   "projectile": "straight down"
+  },
+  "to_centre": {
+   "ucm": "towards the centre of the circle"
+  },
+  "from_centre": {
+   "ucm": "away from the centre of the circle"
+  },
+  "zero": {
+   "projectile": "nowhere: it is zero at P",
+   "ucm": "nowhere: it is zero at P"
+  }
+ },
+ "variants": {
+  "projectile": {
+   "label": "Projectile",
+   "object": "the ball",
+   "subtopic_id": "e1ec8d2c-e7a1-4b1f-a444-5f29ac2d01b8",
+   "stem": "A ball is thrown from level ground at an angle above the horizontal (not straight up) and moves along the path shown. Air resistance is ignored. The arrowheads on the path show its direction of travel, and P marks its position {phase_words}.",
+   "angles": [
+    {
+     "sin": "0.6",
+     "cos": "0.8"
+    },
+    {
+     "sin": "0.8",
+     "cos": "0.6"
+    }
+   ],
+   "travel": [
+    "right",
+    "left"
+   ],
+   "phases": {
+    "rise": {
+     "f": [
+      0.2,
+      0.25,
+      0.3
+     ],
+     "words": "at one instant on its way up"
+    },
+    "top": {
+     "f": [
+      0.5
+     ],
+     "words": "at the highest point of the path"
+    },
+    "fall": {
+     "f": [
+      0.7,
+      0.75,
+      0.8
+     ],
+     "words": "at one instant on its way down"
+    }
+   },
+   "check_parts": [
+    "a",
+    "speed"
+   ]
+  },
+  "ucm": {
+   "label": "Uniform circular motion",
+   "object": "the car",
+   "subtopic_id": "b5a034ec-f236-4767-a25f-2c9e4bfdcc10",
+   "stem": "A toy car goes round a flat circular track at constant speed, moving {sense} as seen from above. The arrowheads on the track show its direction of travel, and P marks its position at one instant.",
+   "phi": [
+    20,
+    70,
+    110,
+    160,
+    200,
+    250,
+    290,
+    340
+   ],
+   "sense": [
+    "anticlockwise",
+    "clockwise"
+   ],
+   "check_parts": [
+    "a",
+    "why"
+   ],
+   "steps": [
+    "v",
+    "a",
+    "angle",
+    "why"
+   ]
+  }
+ },
+ "ask": "At P, which way do the velocity and the acceleration point, and what is happening to the speed?",
+ "steps": {
+  "v": {
+   "label": "Velocity",
+   "title": "Which way does the velocity point at P?",
+   "pool": {
+    "projectile": [
+     "travel_tangent",
+     "horizontal_travel",
+     "up",
+     "down",
+     "zero"
+    ],
+    "ucm": [
+     "travel_tangent",
+     "to_centre",
+     "tangent_back",
+     "from_centre"
+    ]
+   },
+   "hints": {
+    "projectile": [
+     "Velocity points the way the ball is moving at that instant. Follow the path through P in the direction of the arrowheads."
+    ],
+    "ucm": [
+     "Velocity points the way the car is moving at that instant. Follow the track through P in the direction of the arrowheads."
+    ]
+   },
+   "feedback": {
+    "horizontal_travel": "Only at the highest point is the path horizontal. At P the ball is also moving {updown}, so the velocity is along the path, slanting {updown}.",
+    "zero": "The velocity at P is not zero: the ball is still moving. At the highest point only the vertical part of the velocity is zero; the horizontal part, $u\\cos\\theta$, never changes.",
+    "up": "Velocity points the way the ball is moving at P: along its path, not straight up.",
+    "down": "Velocity points the way the ball is moving at P: along its path, not straight down.",
+    "to_centre": "That is the direction of the acceleration in uniform circular motion. The velocity is along the motion: tangent to the circle at P.",
+    "from_centre": "Velocity is along the motion, tangent to the circle at P; nothing in the car's motion points outward.",
+    "tangent_back": "Check the arrowheads: the car moves {sense}, so at P it is heading the other way along the track."
+   },
+   "prefer": [
+    "horizontal_travel"
+   ],
+   "prefer_why": "At the top, \"along the path\" and \"horizontal\" are the same direction; the option list keeps only \"horizontal, in the direction of travel\", so exactly one option is right."
+  },
+  "a": {
+   "label": "Acceleration",
+   "title": "Which way does the acceleration point at P?",
+   "pool": {
+    "projectile": [
+     "down",
+     "travel_tangent",
+     "zero",
+     "up",
+     "horizontal_travel"
+    ],
+    "ucm": [
+     "to_centre",
+     "travel_tangent",
+     "from_centre",
+     "zero"
+    ]
+   },
+   "hints": {
+    "projectile": [
+     "What forces act on the ball in flight? With air resistance ignored there is only one, and it is the same at every point."
+    ],
+    "ucm": [
+     "The speed does not change, but the direction of the velocity does, all the time. Which way must the velocity be turning at P?"
+    ]
+   },
+   "feedback": {
+    "travel_tangent": {
+     "projectile": "Acceleration does not have to point along the motion. The only force on the ball is gravity, so the acceleration is $g$, straight down, at every point of the path.",
+     "ucm": "The speed is constant, so there is no acceleration along the track. The velocity keeps turning towards the centre, and that needs an acceleration towards the centre."
+    },
+    "horizontal_travel": "Nothing acts horizontally on the ball once air resistance is ignored, so there is no horizontal acceleration. The acceleration is $g$, straight down.",
+    "up": "Gravity pulls down at every point, on the way up as well. The acceleration is $g$, straight down.",
+    "zero": {
+     "projectile": "If the acceleration were zero the velocity would not change. At P the velocity is still changing (its vertical part keeps changing), so the acceleration is $g$, straight down.",
+     "ucm": "Constant speed does not mean constant velocity: the direction of motion keeps turning, so there is an acceleration, towards the centre."
+    },
+    "from_centre": "Nothing pushes the car outward. The sideways push of the track on the tyres (friction) points towards the centre, and so does the acceleration."
+   }
+  },
+  "angle": {
+   "label": "Angle between them",
+   "title": "What is the angle between the velocity and the acceleration at P?",
+   "options": {
+    "lt90": "less than 90°",
+    "eq90": "exactly 90°",
+    "gt90": "more than 90°"
+   },
+   "hints": {
+    "projectile": [
+     "Draw both arrows from P: the velocity along the path, the acceleration straight down. Compare the angle between them with a right angle."
+    ],
+    "ucm": [
+     "Draw both arrows from P: the velocity along the track, the acceleration towards the centre. A radius and a tangent meet at a right angle."
+    ]
+   },
+   "feedback": {
+    "any": "Not this one. Draw the velocity and the acceleration as arrows from the same point P, then compare the angle between them with a right angle."
+   }
+  },
+  "speed": {
+   "label": "Speed",
+   "title": "At P, what is happening to the speed?",
+   "final": true,
+   "options": {
+    "inc": "it is increasing",
+    "dec": "it is decreasing",
+    "momentary": "it is not changing at this instant (its rate of change is zero here), but it changes before and after P",
+    "constant": "it is constant throughout the motion"
+   },
+   "hints": {
+    "any": [
+     "The part of the acceleration along the velocity changes the speed; the part at right angles to it only turns the velocity. Use the angle you found."
+    ]
+   },
+   "feedback": {
+    "constant": {
+     "projectile_top": "At the top the speed is not changing at this instant (it is at its smallest there), but it is not constant: the ball slowed down on the way up and speeds up again on the way down.",
+     "projectile": "The speed is not constant over the flight: the ball slows down on the way up and speeds up on the way down."
+    },
+    "momentary": {
+     "ucm": "The rate of change of speed is zero at P, but also at every other point: the speed never changes. So 'constant throughout the motion' is the complete answer."
+    },
+    "any": "Use the angle between the velocity and the acceleration: less than 90° speeds up, more than 90° slows down, exactly 90° means the speed is not changing at that instant."
+   }
+  },
+  "why": {
+   "label": "Why an acceleration?",
+   "title": "The speed is constant. Why can the car still have an acceleration?",
+   "final": true,
+   "static_options": [
+    {
+     "id": "direction",
+     "text": "Because the direction of its velocity keeps changing, and acceleration is any change of velocity",
+     "correct": true
+    },
+    {
+     "id": "no_acc",
+     "text": "It cannot: at constant speed the acceleration is zero",
+     "say": "Acceleration is the rate of change of velocity, and velocity has a direction. Here the direction keeps turning, so the velocity changes even though its size does not."
+    },
+    {
+     "id": "speed_changes",
+     "text": "Because the speed rises and falls a little on each lap",
+     "say": "The question states that the speed is constant. The acceleration comes from the change of direction alone."
+    },
+    {
+     "id": "outward",
+     "text": "Because a force pushes the car outward, away from the centre",
+     "say": "Nothing pushes the car outward. The sideways push of the track on the tyres points towards the centre, and that is the direction of the acceleration."
+    }
+   ],
+   "hints": {
+    "ucm": [
+     "Acceleration is the rate of change of VELOCITY. What about the velocity changes on a circle at constant speed?"
+    ]
+   }
+  }
+ },
+ "explain": {
+  "projectile": {
+   "rise": "On the way up the ball moves up and forward, so its velocity slants upward along the path. Gravity gives an acceleration $g$ straight down. The angle between them is more than 90°: part of the acceleration acts against the motion, so the ball slows down.",
+   "top": "At the highest point the vertical part of the velocity is zero but the horizontal part is not, so the velocity is horizontal, in the direction of travel. The acceleration is still $g$, straight down, at exactly 90° to the velocity. So at this instant the speed is not changing; it is at its smallest. It was larger before and is larger again afterwards.",
+   "fall": "On the way down the ball moves down and forward, so its velocity slants downward along the path. The acceleration is $g$, straight down, less than 90° from the velocity: part of it acts along the motion, so the ball speeds up."
+  },
+  "ucm": {
+   "any": "The velocity is along the track (tangent to the circle at P) in the direction of travel. In uniform circular motion the acceleration points towards the centre, along the radius, so it is at exactly 90° to the velocity. It turns the velocity without changing its size, at every point: the speed is constant throughout."
+  }
+ },
+ "fresh": "The other variant: a projectile after a circle, a circle after a projectile. The setting, the figure and which question is asked all change.",
+ "reference_cases": [
+  {
+   "variant": "projectile",
+   "params": {
+    "phase": "top",
+    "f": 0.5,
+    "travel": "right",
+    "angle": 0
+   },
+   "expect": {
+    "v": "horizontal_travel",
+    "a": "down",
+    "angle": "eq90",
+    "speed": "momentary"
+   },
+   "worked_by_hand": "At t = T/2, v_y = 0 and v_x = u cos θ > 0: velocity horizontal, forward. a = (0, −g). v·a = 0. Speed is u cos θ here and larger at launch: momentary."
+  },
+  {
+   "variant": "projectile",
+   "params": {
+    "phase": "rise",
+    "f": 0.25,
+    "travel": "left",
+    "angle": 1
+   },
+   "expect": {
+    "v": "travel_tangent",
+    "a": "down",
+    "angle": "gt90",
+    "speed": "dec"
+   },
+   "worked_by_hand": "v_y > 0 on the way up; a = (0, −g); v·a = −g v_y < 0: angle over 90°, slowing."
+  },
+  {
+   "variant": "projectile",
+   "params": {
+    "phase": "fall",
+    "f": 0.75,
+    "travel": "right",
+    "angle": 0
+   },
+   "expect": {
+    "v": "travel_tangent",
+    "a": "down",
+    "angle": "lt90",
+    "speed": "inc"
+   },
+   "worked_by_hand": "v_y < 0 on the way down; v·a = −g v_y > 0: angle under 90°, speeding up."
+  },
+  {
+   "variant": "ucm",
+   "params": {
+    "phi": 110,
+    "sense": "clockwise"
+   },
+   "expect": {
+    "v": "travel_tangent",
+    "a": "to_centre",
+    "angle": "eq90",
+    "why": "direction"
+   },
+   "worked_by_hand": "r = R(cos φ, sin φ); clockwise v = Rω(sin φ, −cos φ); a = −ω² r: towards the centre; v·a = 0 everywhere. The speed is constant, so the acceleration comes from the change of direction alone."
+  }
+ ]
+}

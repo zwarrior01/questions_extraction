@@ -19,8 +19,8 @@
     <script defer src="math-quantity.js?v=12"></script>
     <script defer src="math-formulas.js?v=7"></script>
     <script defer src="solve-guided.js?v=7"></script>
-    <script defer src="qb-core.js?v=3"></script>
-    <script defer src="qb-generic.js?v=2"></script>
+    <script defer src="qb-core.js?v=4"></script>
+    <script defer src="qb-generic.js?v=3"></script>
     <script defer src="qb-solve.js?v=4"></script>
 </head>
 <body>
@@ -56,6 +56,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             pool.instances = pool.instances.filter(i => { const bad = QX.checkInstance(tpl, i).filter(c => !c.ok); if (bad.length) console.warn('[qb] instance left out', i.id, bad); return !bad.length; });
             pools[p.template] = pool;
             pool.instances.forEach(i => { byId[i.id] = { inst: i, pool }; });
+        }
+        // retired versions: never listed, but a saved attempt on one of their instances can still be reopened.
+        // They are frozen records, so only the template is validated (later checks are not applied to them).
+        for (const p of index.retired || []) {
+            try {
+                const [pool, tpl] = await Promise.all([getJSON(p.file), getJSON(`data/qb/templates/${pool_id(p)}.json`)]);
+                if (QX.validateTemplate(tpl).length) continue;
+                pool.template = tpl; pool.retired = true;
+                pool.instances.forEach(i => { if (!byId[i.id]) byId[i.id] = { inst: i, pool }; });
+            } catch (e) { console.warn('[qb] retired pool not loaded', p.template, e.message); }
         }
     } catch (e) {
         $('qbp-fams').innerHTML = `<p class="gd-fb bad">The pilot questions could not be loaded (${esc(e.message)}). Nothing else is affected.</p>`;
@@ -105,7 +115,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const recs = QXQBRecords.all().sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
         $('qbp-recs').innerHTML = recs.length ? `<table><tr><th>Kind</th><th>Instance</th><th>Template</th><th>Status</th><th>Outcome</th><th>First attempt (no help)</th><th>Close (not exact)</th><th>Hints</th><th>Worked</th><th>Unrecognised</th><th>Model calls</th></tr>${recs.map(r => {
             const ps = Object.values(r.parts);
-            return `<tr><td>${esc(r.kind)}</td><td><code>${esc(r.instance_id.split(':').slice(1).join(':'))}</code></td><td>${esc(r.template_id)}@${r.template_version}</td><td>${esc(r.status)}</td><td>${esc(r.outcome || '')}</td>
+            const reopen = byId[r.instance_id] ? `<button type="button" class="gd-btn quiet" data-open="${esc(r.instance_id)}" data-mode="${esc(r.kind)}">Reopen</button>${byId[r.instance_id].pool.retired ? ' <span class="gd-sub">(earlier version)</span>' : ''}` : '<span class="gd-sub">not available</span>';
+            return `<tr><td>${esc(r.kind)}</td><td><code>${esc(r.instance_id.split(':').slice(1).join(':'))}</code> ${reopen}</td><td>${esc(r.template_id)}@${r.template_version}</td><td>${esc(r.status)}</td><td>${esc(r.outcome || '')}</td>
                 <td>${r.kind === 'check' ? (r.first_attempt_correct === null ? (r.help_requested ? 'none (help first)' : '–') : r.first_attempt_correct ? 'correct' : 'not correct') : 'n/a'}</td>
                 <td>${ps.filter(p => p.close).length}</td><td>${ps.reduce((n, p) => n + (p.hints || 0), 0)}</td><td>${ps.filter(p => p.worked).length}</td><td>${ps.reduce((n, p) => n + (p.unrecognised || []).length, 0)}</td><td>${r.llm_calls}</td></tr>`;
         }).join('')}</table>` : '<p class="gd-sub">No attempts yet.</p>';
