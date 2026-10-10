@@ -75,4 +75,10 @@ Attempts remain in one browser and export locally. Server-side student attempt s
 
 ## Claude review handover
 
+### Simpler first step (owner correction)
+
+Numerical guided questions now begin with **Match the values**: each variable has a compact value selector, for example launch speed `u = [20 m/s]`, `sin θ = [0.6]`, `cos θ = [0.8]`, acceleration `g = [10 m/s²]`, and time of flight `T = [To find (?)]`. Choices contain only stated givens and the unknown marker; calculated answers are not offered. Students can reuse a value when two givens are equal. Wrong selections allow retries and a worked reveal after two misses. No event-identification questions are added.
+
+This reuses the existing matching walkthrough and colour/formula/calculation steps. The simpler flow is a display adapter: saved plans, hashes, supplied answers and question versions are untouched, including when reopened. Conceptual questions keep their existing decision steps. The database remains unmodified and the live import remains paused.
+
 Review this small storage change rather than recomputing the unchanged bank. Focus on the migration/RLS, the 18 skill mappings and two extension labels, importer conflict safety, exact snapshot delivery, local preview protection and student flow. The bank/specification files and existing production notes are unchanged. Do not approve, migrate, publish or change student records as part of a read-only review.

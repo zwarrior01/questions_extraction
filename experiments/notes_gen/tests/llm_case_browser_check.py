@@ -44,12 +44,12 @@ class LLMCaseBrowserChecks(unittest.TestCase):
   return self.page.evaluate('(a)=>QXCasePilot.instances.findIndex(i=>i.family.id===a[0]&&(!a[1]||i.case.id===a[1])&&(!a[2]||i.variant.id===a[2]))',[family,case,variant])
  def step_through(self,index,wrong=False,hint=False,close=False,show=False,probe=None):
   self.page.evaluate('(i)=>QXCasePilot.open(i,"guided")',index)
-  i=self.page.evaluate('QXCasePilot.current.instance');used_wrong=used_hint=used_close=used_show=False
+  i=self.page.evaluate('({...QXCasePilot.current.instance,flow:QXCasePilot.current.display_flow})');used_wrong=used_hint=used_close=used_show=False
   for k,m in enumerate(i['flow']['moves']):
    section=self.page.locator(f'#activity section[data-i="{k}"]');self.assertTrue(section.is_visible())
    if m.get('asked'):
     if m['kind']=='match':
-     for j,row in enumerate(m['rows']):section.locator(f'.sv-ask[data-ask="{k}-{j}"] .sv-choice[data-k="{row["ask"]["answer"]}"]').click()
+     for j,row in enumerate(m['rows']):section.locator(f'.sv-ask[data-ask="{k}-{j}"] [data-value-match]').select_option(str(row['ask']['answer']))
     elif m['ask'].get('type')=='numeric':
      a=m['ask'];inp=section.locator('.sv-number');button=section.locator('[data-number-check]')
      if wrong and not used_wrong:
@@ -101,8 +101,8 @@ class LLMCaseBrowserChecks(unittest.TestCase):
  def test_mobile_colour_board_and_figure(self):
   if not self.kd or not (self.kd/'katex.min.js').exists():self.skipTest('Set QB_KATEX_DIR to local KaTeX dist for offline colour/rendering check')
   self.page.set_viewport_size({'width':390,'height':844});self.page.evaluate('QXCasePilot.open(0,"guided")');self.assertEqual(self.page.locator('#activity svg').count(),1)
-  i=self.page.evaluate('QXCasePilot.current.instance');m=i['flow']['moves'][0]
-  for j,row in enumerate(m['rows']):self.page.locator(f'.sv-ask[data-ask="0-{j}"] .sv-choice[data-k="{row["ask"]["answer"]}"]').click()
+  i=self.page.evaluate('QXCasePilot.current.instance');m=self.page.evaluate('QXCasePilot.current.display_flow.moves[0]')
+  for j,row in enumerate(m['rows']):self.page.locator(f'.sv-ask[data-ask="0-{j}"] [data-value-match]').select_option(str(row['ask']['answer']))
   self.page.locator('#activity [data-next]').click();self.assertGreater(self.page.locator('#activity .katex .sv-bk').count(),0);self.assertGreater(self.page.locator('#activity .katex .sv-bt').count(),0);self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
   directory=os.environ.get('QB_SCREENSHOT_DIR')
   if directory:out=Path(directory);out.mkdir(parents=True,exist_ok=True);self.page.locator('#activity').screenshot(path=str(out/'llm-case-mobile.png'))

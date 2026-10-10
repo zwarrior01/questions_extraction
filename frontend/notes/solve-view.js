@@ -44,6 +44,7 @@
         return `<p class="sv-problem">${out}</p>${extra}`;
     }
     function askHTML(ask, id, turn = 'Your turn') {
+        if (ask.type === 'value_match') return `<div class="sv-ask sv-value-match" data-ask="${id}"><label><span>${inl(ask.prompt)}</span><select data-value-match aria-label="${esc(ask.accessible_label)}"><option value="">Choose a value</option>${ask.choices.map((text,k)=>`<option value="${k}">${esc(text.replace(/\^2/g,'²').replace(/\^3/g,'³'))}</option>`).join('')}</select></label><p class="sv-fb" aria-live="polite"></p></div>`;
         if (ask.type === 'numeric') return `<div class="sv-ask" data-ask="${id}"><p class="sv-q"><span class="sv-turn">${turn}</span> ${inl(ask.prompt)}</p><div class="sv-number-row"><input class="sv-number" type="text" inputmode="decimal" aria-label="${esc(ask.prompt)}" autocomplete="off"><span>${esc(ask.unit || '')}</span><button type="button" class="sv-btn" data-number-check>Check</button></div><p class="sv-fb" aria-live="polite"></p>${hintHTML(ask)}</div>`;
         return `<div class="sv-ask" data-ask="${id}"><p class="sv-q"><span class="sv-turn">${turn}</span> ${inl(ask.prompt)}</p>
             <div class="sv-choices">${ask.choices.map((c, k) => `<button type="button" class="sv-choice" data-k="${k}"${ask.multi ? ' aria-pressed="false"' : ''}>${inl(c)}</button>`).join('')}</div>${ask.multi ? '<button type="button" class="sv-btn" data-multi-check>Check selection</button>' : ''}
@@ -157,6 +158,24 @@
     // one asked decision: right → onRight(firstTry); wrong → its reason; two misses → "Show me"
     function wireAsk(box, ask, onRight) {
         if (ask.type === 'numeric') return wireNumber(box, ask, onRight);
+        if (ask.type === 'value_match') {
+            const select=box.querySelector('[data-value-match]'),fb=box.querySelector('.sv-fb'),history=[];
+            let misses=0;
+            const finish=shown=>{
+                box.classList.add('solved');select.disabled=true;select.value=String(ask.answer);
+                fb.className='sv-fb ok';fb.textContent=shown?'Shown.':'✓';
+                onRight(!shown&&misses===0,{type:'choice',target:ask.target,outcome:shown?'shown':'correct',misses,hints:0,history});
+            };
+            select.addEventListener('change',()=>{
+                if(box.classList.contains('solved')||select.value==='')return;
+                const entered=Number(select.value),correct=entered===ask.answer;
+                history.push({entered,outcome:correct?'correct':'retry'});
+                if(correct)finish(false);
+                else{misses++;fb.className='sv-fb bad';fb.innerHTML='Try another value.'+(misses>=2?' <button type="button" class="sv-link" data-value-show>Show me</button>':'');}
+            });
+            box.addEventListener('click',e=>{if(e.target.closest('[data-value-show]')&&!box.classList.contains('solved'))finish(true);});
+            return;
+        }
         if (ask.multi === true) {
             const hints = wireHints(box, ask), selected = new Set(), history = []; let misses = 0;
             const fb = box.querySelector('.sv-fb');
@@ -259,7 +278,7 @@
             const selfs = mode === 'watch' ? (m.kind === 'given' ? m.asks.map(a => a.ask) : multi ? [] : ask && m.kind !== 'compute' ? [ask] : []).map(a => `<p class="sv-self"><span class="sv-selfl">Ask yourself</span> ${inl(a.prompt)}</p>`).join('') : '';
             return `<section class="sv-move k-${m.kind}${asked ? ' asking' : ''}" data-i="${i}" hidden>
                 <div class="sv-tag">${esc(m.tag)}${asked ? '<i class="sv-dot" title="you decide"></i>' : ''}</div>
-                <div class="sv-main">${asked ? (multi ? `<div class="sv-match-asks">${m.rows.map((r, j) => askHTML(r.ask, `${i}-${j}`, j ? 'And' : 'Read it')).join('')}</div>` : askHTML(ask, i, m.kind === 'given' ? 'Read it' : 'Your turn')) : ''}${selfs}
+                <div class="sv-main">${asked ? (multi ? `<div class="sv-match-asks">${m.rows.map((r, j) => askHTML(r.ask, `${i}-${j}`, m.valueMatching ? '' : j ? 'And' : 'Read it')).join('')}</div>` : askHTML(ask, i, m.kind === 'given' ? 'Read it' : 'Your turn')) : ''}${selfs}
                     <div class="sv-body"${asked && m.kind !== 'given' ? ' hidden' : ''}>${moveBody(m, i, moves)}</div></div></section>`;
         }).join('');
         stage.innerHTML = fixTex(`<div class="sv-walk ${mode}">${html}</div>${bar(moves.length)}<div class="sv-after"></div>`);

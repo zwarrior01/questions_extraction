@@ -109,6 +109,23 @@
   moves.push({kind:'answer',tag:'Answer',text:answer});
   return {id:f.id+(f.version>1?'@'+f.version:'')+':'+c.id+':'+variant.id,template_version:f.version,kind:'numerical',problem:fill(variant.stem,values)+' '+fill(variant.ask,values),given:variant.givens.map(id=>({from:valueText(id)})),flow:{moves},answer,numeric_settings,roles:Object.fromEntries(f.quantities.map(q=>[q.id,roles(q.id)])),figures:c.variant_figures?.[variant.id]||c.figures||[],variant,values};
  }
+ // A display-only matching view. Stored plans and supplied answers remain unchanged.
+ function valueMatchingFlow(instance){
+  if(instance.kind!=='numerical')return instance.flow;
+  const f=instance.family,v=instance.variant,q=id=>f.quantities.find(x=>x.id===id);
+  const givenText=id=>format(instance.values[id])+(q(id).unit==='1'?'':' '+q(id).unit);
+  const options=[...new Set(v.givens.map(givenText)), 'To find (?)'];
+  const ids=[...v.givens,...v.targets.filter(id=>!v.givens.includes(id))];
+  return {...instance.flow,moves:instance.flow.moves.map(m=>{
+   if(m.kind!=='match')return m;
+   return {...m,tag:'Match the values',valueMatching:true,rows:m.rows.map((row,k)=>{
+    const id=ids[k],target=!v.givens.includes(id),expected=target?'To find (?)':givenText(id);
+    const ask=choice(q(id).name+' $'+q(id).label+' =$ ',options,options.indexOf(expected),(instance.seed||1)+k);
+    ask.type='value_match';ask.accessible_label=q(id).name;ask.target=id;ask.why=ask.choices.map(()=> 'Try another value.');
+    return {...row,ask};
+   })};
+  })};
+ }
  function gradeDecision(selected,ask){
   return Array.isArray(selected)&&new Set(selected).size===selected.length&&selected.length===ask.correct_indices.length&&selected.every(k=>Number.isInteger(k)&&ask.correct_indices.includes(k))?'correct':'retry';
  }
@@ -122,5 +139,5 @@
   moves.push({kind:'answer',tag:'Answer',text:answer});
   return {id:f.id+'@'+f.version+':'+item.id+':decision',template_version:f.version,kind:'decision',problem:fill(item.problem,values),given:[],flow:{moves},answer,decisions,numeric_settings:{},roles:{},figures:item.figures||[],variant:{id:'decision',targets:item.steps.map(s=>s.id)},values};
  }
- root.QXLLMCaseFlow={validate,compile,compileDecision,gradeDecision,fill,shuffle,esc};
+ root.QXLLMCaseFlow={validate,compile,compileDecision,valueMatchingFlow,gradeDecision,fill,shuffle,esc};
 })(typeof window!=='undefined'?window:globalThis);

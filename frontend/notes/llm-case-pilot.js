@@ -46,10 +46,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   let pendingIndependent=null;
   function openInstance(i,mode,index=-1){
+   const displayFlow=mode==='guided'?C.valueMatchingFlow(i):i.flow;
    if(pendingIndependent){pendingIndependent('abandoned');pendingIndependent=null;}
    activity.innerHTML='<article class="sv-card"><h2>'+C.esc(i.family.title)+'</h2><div class="sv-q-wrap">'+V.problemHTML(i)+'</div>'+renderFigure(i)+'<div class="sv-stage"></div></article>';V.math(activity);activity.scrollIntoView({block:'start'});
    if(mode==='guided'){
-    V.walkFlow(activity.querySelector('.sv-stage'),i,i.flow,'along',result=>{record(i,mode,result);activity.insertAdjacentHTML('beforeend','<p class="pilot-notice">Completed. Try a different supplied case on your own. Hints, worked steps and close answers are recorded separately.</p>');},{end:false});
+    V.walkFlow(activity.querySelector('.sv-stage'),i,displayFlow,'along',result=>{record(i,mode,result);activity.insertAdjacentHTML('beforeend','<p class="pilot-notice">Completed. Try a different supplied case on your own. Hints, worked steps and close answers are recorded separately.</p>');},{end:false});
    }else if(i.kind==='decision')openDecision(i,activity.querySelector('.sv-stage'),index);
    else{
     const shuffled=C.shuffle(i.case.options[i.variant.id],i.seed+77),answer=i.case.correct_option_index[i.variant.id];
@@ -78,7 +79,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
      fb.className='sv-fb ok';fb.innerHTML='Correct. '+C.esc(i.answer)+'<p>$'+C.esc(C.fill(shuffled[selected].value.working,i.values))+'$</p>';V.math(fb);record(i,'independent',summary());
     });
    }
-   window.QXCasePilot.current={index,mode,instance:i};
+   window.QXCasePilot.current={index,mode,instance:i,display_flow:displayFlow};
   }
   const open=(index,mode)=>openInstance(instances[index],mode,index);
   list.innerHTML=bank.families.map(f=>'<article><h2>'+C.esc(f.title)+'</h2><p>Stage '+f.stage+' · '+C.esc(f.stage_reason)+'</p>'+instances.map((i,k)=>i.family.id===f.id&&i.family.version===f.version?'<div class="case-actions"><span>'+C.esc(i.case.id+' / '+i.variant.id)+(i.alignment==='syllabus_extension'?' · syllabus extension':'')+'</span><button class="sv-btn" data-open="'+k+'" data-mode="guided">Guided</button><button class="sv-btn ghost" data-open="'+k+'" data-mode="independent">On your own</button></div>':'').join('')+'</article>').join('');

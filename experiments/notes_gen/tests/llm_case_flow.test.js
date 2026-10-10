@@ -25,4 +25,19 @@ test('missing precision setting fails without throwing',()=>assert.equal(V.grade
 test('step grading comes from data rather than a family name',()=>{const f=structuredClone(bank.families[0]);f.id='other_chapter_force';f.variants[0].steps[0].grading.practice_percent=2;f.variants[0].steps[0].grading.dp=3;const i=C.compile(f,f.cases[0],'x');assert.equal(i.numeric_settings.Fx.practice_percent,2);assert.equal(i.numeric_settings.Fx.dp,3);assert(i.id.includes('@2:'));});
 test('other unknowns stay yellow when shown in a relationship',()=>{const f=structuredClone(bank.families.find(f=>f.id==='projectile'));f.variants[1].steps[0].formula_choices[0]='u_x=u_y';const i=C.compile(f,f.cases[0],'range');assert(i.flow.moves.find(m=>m.kind==='board').ask.choices.join('').includes('\\htmlClass{sv-bu}{u_y}'));});
 test('same supplied question has reproducible choices',()=>{const f=bank.families[0];assert.deepEqual(C.compile(f,f.cases[0],'x',2),C.compile(f,f.cases[0],'x',2));});
+test('simple matching offers supplied values and an unknown, never calculated answers',()=>{
+ const f=bank.families.find(f=>f.id==='projectile'),c=f.cases[0],i={...C.compile(f,c,'range',2),family:f,case:c,seed:2};
+ const saved=JSON.stringify(i),flow=C.valueMatchingFlow(i),m=flow.moves[0];
+ assert.equal(m.tag,'Match the values');assert(m.valueMatching);
+ const allowed=new Set(f.variants.find(v=>v.id==='range').givens.map(id=>String(c.values[id])+(f.quantities.find(q=>q.id===id).unit==='1'?'':' '+f.quantities.find(q=>q.id===id).unit)));
+ allowed.add('To find (?)');
+ for(const row of m.rows){assert(row.ask.prompt.includes('=$'));assert(row.ask.choices.every(text=>allowed.has(text)));assert.equal(row.ask.choices[row.ask.answer],row.target?'To find (?)':row.value);}
+ assert.deepEqual(flow.moves.slice(1),i.flow.moves.slice(1));assert.equal(JSON.stringify(i),saved);assert.deepEqual(C.valueMatchingFlow(i),flow);
+});
+test('matching reuses equal given values and keeps conceptual decisions intact',()=>{
+ const f=structuredClone(bank.families.find(f=>f.id==='projectile'));f.cases[0].values.sine=f.cases[0].values.cosine;
+ const i={...C.compile(f,f.cases[0],'range'),family:f,seed:1},m=C.valueMatchingFlow(i).moves[0];
+ for(const row of m.rows)assert.equal(new Set(row.ask.choices).size,row.ask.choices.length);
+ const decision={kind:'decision',flow:{moves:[]}};assert.equal(C.valueMatchingFlow(decision),decision.flow);
+});
 console.log(count+' total tests passed');

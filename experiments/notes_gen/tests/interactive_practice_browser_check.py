@@ -69,6 +69,36 @@ class DatabasePracticeBrowserChecks(unittest.TestCase):
         self.assertEqual(self.page.evaluate('QXCasePilot.current.instance.database_id'), record['database_question_id'])
         self.assertEqual(self.page.evaluate('QXCasePilot.records[0]'), record)
 
+    def test_simple_variable_to_value_matching_without_answer_leaks(self):
+        self.page.evaluate('(i)=>QXCasePilot.open(i,"guided")', self.index('projectile', variant='flight_time'))
+        move = self.page.evaluate('QXCasePilot.current.display_flow.moves[0]')
+        stored = self.page.evaluate('QXCasePilot.current.instance.flow.moves[0]')
+        self.assertEqual(move['tag'], 'Match the values')
+        self.assertNotEqual(move, stored)
+        section = self.page.locator('#activity section[data-i="0"]')
+        text = section.inner_text()
+        for phrase in ['key events', 'What quantity', 'Identify the', 'Read it', 'And']:
+            self.assertNotIn(phrase, text)
+        self.assertIn('launch speed', text)
+        self.assertIn('To find (?)', text)
+        self.assertTrue(self.page.locator('#activity [data-next]').is_disabled())
+        first = move['rows'][0]['ask']
+        wrong = next(k for k in range(len(first['choices'])) if k != first['answer'])
+        section.locator('.sv-ask[data-ask="0-0"] [data-value-match]').select_option(str(wrong))
+        self.assertIn('Try another value.', section.inner_text())
+        for j, row in enumerate(move['rows']):
+            ask = row['ask']
+            self.assertIn('=$', ask['prompt'])
+            self.assertEqual(ask['choices'][ask['answer']], 'To find (?)' if row['target'] else row['value'])
+            section.locator(f'.sv-ask[data-ask="0-{j}"] [data-value-match]').select_option(str(ask['answer']))
+        self.assertFalse(self.page.locator('#activity [data-next]').is_disabled())
+        self.assertEqual(self.page.evaluate('QXCasePilot.current.instance.flow.moves[0]'), stored)
+        self.page.set_viewport_size({'width': 390, 'height': 844})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
+        folder = Path(os.environ.get('QB_SCREENSHOT_DIR', '/tmp/practice-store-screenshots'))
+        folder.mkdir(parents=True, exist_ok=True)
+        self.page.locator('#activity').screenshot(path=str(folder / 'simple-variable-matching.png'))
+
     def test_independent_multiselect_neutral_retry_and_subtopic_record(self):
         self.page.evaluate('(i)=>QXCasePilot.open(i,"independent")', self.index('core_vector_reasoning', 'perpendicular'))
         item = self.page.evaluate('QXCasePilot.current.instance')
