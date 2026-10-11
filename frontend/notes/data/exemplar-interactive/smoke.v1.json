@@ -1,0 +1,337 @@
+{
+  "schema": "qx-exemplar-smoke-preview/v1",
+  "notice": "Original offline demonstrations. Not extracted Exemplar questions. Not approved for student use.",
+  "plans": [
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "exemplar-interactive:22a92853-a286-4b55-bbe4-5af14603ecc7:smoke-1@1:6f8b1930c26d",
+      "template_version": 1,
+      "seed": 7,
+      "kind": "numerical",
+      "title": "Speed in SI units",
+      "question": {
+        "stem": "A cart travels $2.4\\,\\mathrm{km}$ in $300\\,\\mathrm{s}$.",
+        "ask": "What is its average speed in metres per second?",
+        "asked_phrase": "What is its average speed in metres per second?",
+        "precision_note": "Give the final answer to two decimal places.",
+        "highlights": [
+          {
+            "id": "d",
+            "phrase": "$2.4\\,\\mathrm{km}$"
+          },
+          {
+            "id": "t",
+            "phrase": "$300\\,\\mathrm{s}$"
+          }
+        ]
+      },
+      "givens": [
+        {
+          "id": "d",
+          "label": "d",
+          "name": "distance",
+          "unit": "km",
+          "value": 2.4,
+          "card": "2.4 km",
+          "phrase": "$2.4\\,\\mathrm{km}$",
+          "display": "$2.4\\,\\mathrm{km}$"
+        },
+        {
+          "id": "t",
+          "label": "t",
+          "name": "time",
+          "unit": "s",
+          "value": 300,
+          "card": "300 s",
+          "phrase": "$300\\,\\mathrm{s}$",
+          "display": "$300\\,\\mathrm{s}$"
+        }
+      ],
+      "asked": [
+        {
+          "id": "v",
+          "label": "v",
+          "name": "speed in si units",
+          "unit": "m/s",
+          "expected": 8,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "dm",
+          "title": "Distance in metres",
+          "target": "dm",
+          "type": "numeric",
+          "label": "d_m",
+          "unit": "m",
+          "expected": 2400,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "prompt": "Express the distance in metres.",
+          "formula": null,
+          "hints": [
+            "One kilometre is 1000 metres."
+          ],
+          "worked": [
+            "$d_m=d\\times 1000=2.4\\times1000=2400$"
+          ],
+          "figures": [],
+          "mistakes": []
+        },
+        {
+          "id": "v",
+          "title": "Average speed",
+          "target": "v",
+          "type": "numeric",
+          "label": "v",
+          "unit": "m/s",
+          "expected": 8,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "prompt": "Use the distance in metres and the travel time.",
+          "formula": null,
+          "hints": [
+            "Average speed is distance divided by time."
+          ],
+          "worked": [
+            "$v=\\dfrac{d_m}{t}=\\dfrac{2400}{300}=8$"
+          ],
+          "figures": [],
+          "mistakes": [
+            {
+              "value": 0.008,
+              "reason": "This value matches dividing the distance in kilometres by the time in seconds.",
+              "working": "$2.4/300=0.008$"
+            }
+          ]
+        }
+      ],
+      "independent": {
+        "choices": [
+          "$0.008\\,\\mathrm{m/s}$",
+          "$8\\,\\mathrm{m/s}$",
+          "$480\\,\\mathrm{m/s}$",
+          "$125\\,\\mathrm{m/s}$"
+        ],
+        "correct_indices": [
+          1
+        ],
+        "reasons": [
+          "Check the unit conversion.",
+          "Correct.",
+          "Check the conversion factors.",
+          "Check which quantities are divided."
+        ]
+      },
+      "answer": "$v=8.00\\,\\mathrm{m/s}$",
+      "chapter_title": "Units and Measurement"
+    },
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "exemplar-interactive:22a92853-a286-4b55-bbe4-5af14603ecc7:smoke-2@1:1bcbd08fe746",
+      "template_version": 1,
+      "seed": 7,
+      "kind": "numerical",
+      "title": "Density in SI units",
+      "question": {
+        "stem": "A solid sample has mass $240\\,\\mathrm{g}$ and volume $80\\,\\mathrm{cm^3}$.",
+        "ask": "Find its density in kilograms per cubic metre.",
+        "asked_phrase": "Find its density in kilograms per cubic metre.",
+        "precision_note": "Give the final answer to two decimal places.",
+        "highlights": [
+          {
+            "id": "m",
+            "phrase": "$240\\,\\mathrm{g}$"
+          },
+          {
+            "id": "V",
+            "phrase": "$80\\,\\mathrm{cm^3}$"
+          }
+        ]
+      },
+      "givens": [
+        {
+          "id": "m",
+          "label": "m",
+          "name": "mass",
+          "unit": "g",
+          "value": 240,
+          "card": "240 g",
+          "phrase": "$240\\,\\mathrm{g}$",
+          "display": "$240\\,\\mathrm{g}$"
+        },
+        {
+          "id": "V",
+          "label": "V",
+          "name": "volume",
+          "unit": "cm^3",
+          "value": 80,
+          "card": "80 cm^3",
+          "phrase": "$80\\,\\mathrm{cm^3}$",
+          "display": "$80\\,\\mathrm{cm^3}$"
+        }
+      ],
+      "asked": [
+        {
+          "id": "rho",
+          "label": "\\rho",
+          "name": "density in si units",
+          "unit": "kg/m^3",
+          "expected": 3000,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "mk",
+          "title": "Mass in kilograms",
+          "target": "mk",
+          "type": "numeric",
+          "label": "m_k",
+          "unit": "kg",
+          "expected": 0.24,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "prompt": "Convert the mass to kilograms.",
+          "formula": null,
+          "hints": [
+            "One kilogram is 1000 grams."
+          ],
+          "worked": [
+            "$m_k=\\dfrac{m}{1000}=\\dfrac{240}{1000}=0.24$"
+          ],
+          "figures": [],
+          "mistakes": []
+        },
+        {
+          "id": "Vm",
+          "title": "Volume in cubic metres",
+          "target": "Vm",
+          "type": "numeric",
+          "label": "V_m",
+          "unit": "m^3",
+          "expected": 8e-05,
+          "grading": {
+            "dp": 6,
+            "practice_percent": 0
+          },
+          "prompt": "Convert the volume to cubic metres.",
+          "formula": null,
+          "hints": [
+            "Cube the centimetre-to-metre conversion factor."
+          ],
+          "worked": [
+            "$V_m=V\\times10^{-6}=80\\times10^{-6}=0.000080$"
+          ],
+          "figures": [],
+          "mistakes": []
+        },
+        {
+          "id": "rho",
+          "title": "Density",
+          "target": "rho",
+          "type": "numeric",
+          "label": "\\rho",
+          "unit": "kg/m^3",
+          "expected": 3000,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "prompt": "Divide the mass in kilograms by the volume in cubic metres.",
+          "formula": null,
+          "hints": [
+            "Density is mass divided by volume."
+          ],
+          "worked": [
+            "$\\rho=\\dfrac{m_k}{V_m}=\\dfrac{0.24}{0.000080}=3000$"
+          ],
+          "figures": [],
+          "mistakes": []
+        }
+      ],
+      "independent": {
+        "choices": [
+          "$3\\,\\mathrm{kg/m^3}$",
+          "$3000\\,\\mathrm{kg/m^3}$",
+          "$300\\,\\mathrm{kg/m^3}$",
+          "$3000000\\,\\mathrm{kg/m^3}$"
+        ],
+        "correct_indices": [
+          1
+        ],
+        "reasons": [
+          "Check the unit conversion.",
+          "Correct.",
+          "Check the conversion factors.",
+          "Check which quantities are divided."
+        ]
+      },
+      "answer": "$\\rho=3000.00\\,\\mathrm{kg/m^3}$",
+      "chapter_title": "Units and Measurement"
+    },
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "exemplar-interactive:22a92853-a286-4b55-bbe4-5af14603ecc7:smoke-3@1:b09a7d4944a1",
+      "template_version": 1,
+      "seed": 9,
+      "kind": "decision",
+      "title": "Dimensions of force",
+      "question": {
+        "stem": "Which expression gives the dimensions of force?",
+        "ask": "",
+        "highlights": [],
+        "precision_note": ""
+      },
+      "givens": [],
+      "asked": [],
+      "steps": [
+        {
+          "id": "force",
+          "title": "Dimensions",
+          "type": "decision",
+          "prompt": "Choose the dimensional expression for force.",
+          "multi": false,
+          "choices": [
+            "$[M L T^{-2}]$",
+            "$[M L T^{-1}]$",
+            "$[M L^2 T^{-2}]$",
+            "$[L T^{-2}]$"
+          ],
+          "correct_indices": [
+            0
+          ],
+          "reasons": [
+            "Force is mass × acceleration.",
+            "This is the dimension of momentum.",
+            "This is the dimension of energy.",
+            "This is the dimension of acceleration; mass is missing."
+          ],
+          "hints": [
+            "Use the dimensions of mass and acceleration."
+          ],
+          "worked": [
+            "$F=m a$",
+            "$[F]=[M][L T^{-2}]=[M L T^{-2}]$"
+          ],
+          "figures": []
+        }
+      ],
+      "answer": "$[F]=[M L T^{-2}]$",
+      "chapter_title": "Units and Measurement"
+    }
+  ]
+}

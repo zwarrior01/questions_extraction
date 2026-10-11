@@ -1,0 +1,131 @@
+{
+  "schema": "qx-guided-plan/v2",
+  "id": "demo-speed",
+  "template_version": 1,
+  "seed": 7,
+  "kind": "numerical",
+  "title": "Speed in SI units",
+  "question": {
+    "stem": "A cart travels $2.4\\,\\mathrm{km}$ in $300\\,\\mathrm{s}$.",
+    "ask": "What is its average speed in metres per second?",
+    "asked_phrase": "What is its average speed in metres per second?",
+    "precision_note": "Give the final answer to two decimal places.",
+    "highlights": [
+      {
+        "id": "d",
+        "phrase": "$2.4\\,\\mathrm{km}$"
+      },
+      {
+        "id": "t",
+        "phrase": "$300\\,\\mathrm{s}$"
+      }
+    ]
+  },
+  "givens": [
+    {
+      "id": "d",
+      "label": "d",
+      "name": "distance",
+      "unit": "km",
+      "value": 2.4,
+      "card": "2.4 km",
+      "phrase": "$2.4\\,\\mathrm{km}$",
+      "display": "$2.4\\,\\mathrm{km}$"
+    },
+    {
+      "id": "t",
+      "label": "t",
+      "name": "time",
+      "unit": "s",
+      "value": 300,
+      "card": "300 s",
+      "phrase": "$300\\,\\mathrm{s}$",
+      "display": "$300\\,\\mathrm{s}$"
+    }
+  ],
+  "asked": [
+    {
+      "id": "v",
+      "label": "v",
+      "name": "speed in si units",
+      "unit": "m/s",
+      "expected": 8,
+      "grading": {
+        "dp": 2,
+        "practice_percent": 0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "dm",
+      "title": "Distance in metres",
+      "target": "dm",
+      "type": "numeric",
+      "label": "d_m",
+      "unit": "m",
+      "expected": 2400,
+      "grading": {
+        "dp": 2,
+        "practice_percent": 0
+      },
+      "prompt": "Express the distance in metres.",
+      "formula": null,
+      "hints": [
+        "One kilometre is 1000 metres."
+      ],
+      "worked": [
+        "$d_m=d\\times 1000=2.4\\times1000=2400$"
+      ],
+      "figures": [],
+      "mistakes": []
+    },
+    {
+      "id": "v",
+      "title": "Average speed",
+      "target": "v",
+      "type": "numeric",
+      "label": "v",
+      "unit": "m/s",
+      "expected": 8,
+      "grading": {
+        "dp": 2,
+        "practice_percent": 0
+      },
+      "prompt": "Use the distance in metres and the travel time.",
+      "formula": null,
+      "hints": [
+        "Average speed is distance divided by time."
+      ],
+      "worked": [
+        "$v=\\dfrac{d_m}{t}=\\dfrac{2400}{300}=8$"
+      ],
+      "figures": [],
+      "mistakes": [
+        {
+          "value": 0.008,
+          "reason": "This value matches dividing the distance in kilometres by the time in seconds.",
+          "working": "$2.4/300=0.008$"
+        }
+      ]
+    }
+  ],
+  "independent": {
+    "choices": [
+      "$0.008\\,\\mathrm{m/s}$",
+      "$8\\,\\mathrm{m/s}$",
+      "$480\\,\\mathrm{m/s}$",
+      "$125\\,\\mathrm{m/s}$"
+    ],
+    "correct_indices": [
+      1
+    ],
+    "reasons": [
+      "Check the unit conversion.",
+      "Correct.",
+      "Check the conversion factors.",
+      "Check which quantities are divided."
+    ]
+  },
+  "answer": "$v=8.00\\,\\mathrm{m/s}$"
+}

@@ -356,3 +356,26 @@ Read `experiments/qb/REVIEW_FIXES_2026-10-10.md` before approving the chapter. R
 Current served set: 19 families / 350 instances. Retired: 15 versions / 250 instances; total 600, with 129 authored reference cases. Earlier template/pool files and the historical 36-question Stage 2 sheet are preserved. All content stays `in_review`; no production/database/deployment changes or model calls.
 
 The review identified three remaining core formats: deriving velocity/acceleration from r(t), directly finding y(x), and graphical triangle/parallelogram addition. Do not describe complete assessment coverage or institute equivalence. Neutral IDs remove the obvious option-ID clue only: browser JSON still contains practice answers and is unsuitable for secure exams. Additional chapter configuration is still needed to reuse the engine.
+
+## 2026-10-11 — Units and Measurement Exemplar pipeline setup
+
+New standalone third-pipeline setup: `backend/services/exemplar_interactive.py`.
+Existing Exemplar v1/v2/importers/banks are untouched. Metadata-only inspection
+found chapter `22a92853-a286-4b55-bbe4-5af14603ecc7` has neither Exemplar PDF link.
+`inspect` reports readiness; `smoke` runs original fixtures offline; `author` is
+wired to Muse contributor but requires an explicit paid flag and a reviewed
+transcribed source bundle. No paid calls, PDF extraction, DB/migration writes,
+publication or question deletion occurred. Actual PDF extraction is next phase,
+after owner/Claude checks this setup and PDFs are supplied.
+
+Preview: `/notes/exemplar-interactive.html`, original samples only. Uses existing
+Guided Solve renderer with an optional chapter title and a new page-only unit
+adapter. Old answer/rendering files and bank snapshots remain unchanged.
+
+Contracts/commands/functionality-only Claude handover:
+`experiments/qb/exemplar_interactive/README.md` and `CLAUDE_HANDOVER.md`.
+14 setup Python checks, 6 unit-adapter Node checks, 3 new browser checks and
+existing 8 guided Python checks pass. Existing guided structural/trace check:
+22 questions, 189 arithmetic traces, 15 decision steps, zero errors.
+Physics verification of future Muse solutions is explicitly pending; setup does
+not pretend structural checks verify physics or permissions.
