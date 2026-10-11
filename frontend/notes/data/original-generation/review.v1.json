@@ -1,0 +1,751 @@
+{
+  "schema": "qx-original-review-preview/v1",
+  "status": "in_review",
+  "chapter_id": "0c443508-6b4d-40ed-9b39-957189f55164",
+  "plans": [
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "og-mip-vector-projection-stage-cable@1",
+      "template_version": 1,
+      "kind": "numerical",
+      "title": "Stage Cable Sideways Pull",
+      "seed": 3101,
+      "chapter_title": "Motion In A Plane",
+      "problem": "A cable holding a movable stage light pulls with a force of 30 N directed at 120 degrees from +x in the rigging plane. Find the x-component of the cable force to two decimal places",
+      "question": {
+        "stem": "A cable holding a movable stage light pulls with a force of 30 N directed at 120 degrees from +x in the rigging plane.",
+        "ask": "Find the x-component of the cable force to two decimal places",
+        "precision_note": "Give the final answer to two decimal places.",
+        "highlights": [
+          {
+            "id": "magnitude",
+            "phrase": "30 N"
+          },
+          {
+            "id": "angle_deg",
+            "phrase": "120 degrees from +x"
+          }
+        ],
+        "asked_phrase": "x-component"
+      },
+      "givens": [
+        {
+          "id": "magnitude",
+          "label": "V",
+          "name": "vector magnitude",
+          "unit": "N",
+          "value": 30,
+          "card": "30 N",
+          "phrase": "30 N",
+          "display": "$30\\,\\mathrm{N}$"
+        },
+        {
+          "id": "angle_deg",
+          "label": "\\theta",
+          "name": "direction angle",
+          "unit": "degrees from +x",
+          "value": 120,
+          "card": "120 degrees from +x",
+          "phrase": "120 degrees from +x",
+          "display": "$120\\,\\mathrm{degrees from +x}$"
+        }
+      ],
+      "asked": [
+        {
+          "id": "component",
+          "label": "V_x",
+          "name": "requested signed component",
+          "unit": "N",
+          "expected": -15.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 5
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "component",
+          "title": "Resolve along x",
+          "type": "numeric",
+          "prompt": "Which relation projects the magnitude onto the x-axis?",
+          "target": "component",
+          "label": "V_x",
+          "unit": "N",
+          "expected": -15.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 5
+          },
+          "formula": {
+            "choices": [
+              "$V_x=V\\cos\\theta$",
+              "$V_x=V/\\cos\\theta$",
+              "$V_x=V\\sin\\theta$"
+            ],
+            "answer": 0,
+            "reasons": [
+              "$V\\cos\\theta$ gives the adjacent projection onto $x$.",
+              "$V/\\cos\\theta$ inverts the projection and exceeds the magnitude.",
+              "$V\\sin\\theta$ gives the opposite projection onto $y$."
+            ]
+          },
+          "hints": [
+            "The $x$-projection uses $\\cos\\theta$ of the angle from $+x$.",
+            "Angles in the second quadrant make $\\cos\\theta$ negative."
+          ],
+          "worked": [
+            "$V_x=V\\cos\\theta$",
+            "$V_x=30\\cos(120^\\circ)$",
+            "$V_x=-15.00\\,\\mathrm{N}$"
+          ],
+          "figures": [
+            {
+              "tool": "vectors",
+              "params": {
+                "vectors": [
+                  {
+                    "label": "V",
+                    "magnitude": 30,
+                    "angle": 120,
+                    "color": "v"
+                  }
+                ],
+                "show_angles": true,
+                "show_components": false,
+                "show_resultant": false,
+                "unit": "N"
+              }
+            }
+          ],
+          "mistakes": [
+            {
+              "id": "swap_sine_cosine",
+              "value": 25.98,
+              "reason": "That relation gives the $y$-projection rather than the $x$-projection.",
+              "working": "swap sine cosine"
+            },
+            {
+              "id": "drop_sign",
+              "value": 15.0,
+              "reason": "$\\cos\\theta$ is negative here, so the $x$-projection stays negative.",
+              "working": "drop sign"
+            },
+            {
+              "id": "use_full_magnitude",
+              "value": 30.0,
+              "reason": "Magnitude alone omits projection by $\\cos\\theta$.",
+              "working": "use full magnitude"
+            }
+          ]
+        }
+      ],
+      "answer": "$V_x=-15.00\\,\\mathrm{N}$",
+      "independent": {
+        "choices": [
+          "$30.00\\,\\mathrm{N}$",
+          "$25.98\\,\\mathrm{N}$",
+          "$-15.00\\,\\mathrm{N}$",
+          "$15.00\\,\\mathrm{N}$"
+        ],
+        "correct_indices": [
+          2
+        ],
+        "reasons": [
+          "Full magnitude ignores projection onto the axis.",
+          "$V\\sin\\theta$ gives the other axis component.",
+          "$V\\cos\\theta$ includes the correct sign for this quadrant.",
+          "Dropping the negative sign misses the second-quadrant direction."
+        ]
+      }
+    },
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "og-mip-resultant-camera-rig@1",
+      "template_version": 1,
+      "kind": "numerical",
+      "title": "Camera Rig Tension",
+      "seed": 3108,
+      "chapter_title": "Motion In A Plane",
+      "problem": "Two control cables adjust a suspended camera rig. One cable pulls with x-component -8 N and y-component -6 N, and the other cable pulls with x-component 2 N and y-component 15 N. Find the magnitude of the resultant force, to two decimal places.",
+      "question": {
+        "stem": "Two control cables adjust a suspended camera rig. One cable pulls with x-component -8 N and y-component -6 N, and the other cable pulls with x-component 2 N and y-component 15 N.",
+        "ask": "Find the magnitude of the resultant force, to two decimal places.",
+        "precision_note": "Give the final answer to two decimal places.",
+        "highlights": [
+          {
+            "id": "Ax",
+            "phrase": "x-component -8 N"
+          },
+          {
+            "id": "Ay",
+            "phrase": "y-component -6 N"
+          },
+          {
+            "id": "Bx",
+            "phrase": "x-component 2 N"
+          },
+          {
+            "id": "By",
+            "phrase": "y-component 15 N"
+          }
+        ],
+        "asked_phrase": "magnitude of the resultant force"
+      },
+      "givens": [
+        {
+          "id": "Ax",
+          "label": "A_x",
+          "name": "first x-component",
+          "unit": "N",
+          "value": -8,
+          "card": "-8 N",
+          "phrase": "x-component -8 N",
+          "display": "$-8\\,\\mathrm{N}$"
+        },
+        {
+          "id": "Ay",
+          "label": "A_y",
+          "name": "first y-component",
+          "unit": "N",
+          "value": -6,
+          "card": "-6 N",
+          "phrase": "y-component -6 N",
+          "display": "$-6\\,\\mathrm{N}$"
+        },
+        {
+          "id": "Bx",
+          "label": "B_x",
+          "name": "second x-component",
+          "unit": "N",
+          "value": 2,
+          "card": "2 N",
+          "phrase": "x-component 2 N",
+          "display": "$2\\,\\mathrm{N}$"
+        },
+        {
+          "id": "By",
+          "label": "B_y",
+          "name": "second y-component",
+          "unit": "N",
+          "value": 15,
+          "card": "15 N",
+          "phrase": "y-component 15 N",
+          "display": "$15\\,\\mathrm{N}$"
+        }
+      ],
+      "asked": [
+        {
+          "id": "R",
+          "label": "R",
+          "name": "resultant magnitude",
+          "unit": "N",
+          "expected": 10.82,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 5
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "Rx",
+          "title": "Rig net x-pull",
+          "type": "numeric",
+          "prompt": "Add the cable x-components for the net x-component.",
+          "target": "Rx",
+          "label": "R_x",
+          "unit": "N",
+          "expected": -6.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "formula": null,
+          "hints": [
+            "Match x with x for the resultant.",
+            "Signed addition keeps the directional sense."
+          ],
+          "worked": [
+            "$R_x=A_x+B_x$",
+            "$R_x=-8+(2)$",
+            "$R_x=-6\\,\\mathrm{N}$"
+          ],
+          "figures": [],
+          "mistakes": [
+            {
+              "id": "subtract_x",
+              "value": -10.0,
+              "reason": "Subtraction of x-parts describes opposition, not the net sum.",
+              "working": "subtract x"
+            }
+          ]
+        },
+        {
+          "id": "Ry",
+          "title": "Rig net y-pull",
+          "type": "numeric",
+          "prompt": "Add the cable y-components for the net y-component.",
+          "target": "Ry",
+          "label": "R_y",
+          "unit": "N",
+          "expected": 9.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "formula": null,
+          "hints": [
+            "Match y with y for the resultant.",
+            "Opposite signs partly cancel in the sum."
+          ],
+          "worked": [
+            "$R_y=A_y+B_y$",
+            "$R_y=-6+(15)$",
+            "$R_y=9\\,\\mathrm{N}$"
+          ],
+          "figures": [],
+          "mistakes": [
+            {
+              "id": "subtract_y",
+              "value": -21.0,
+              "reason": "Subtraction of y-parts describes opposition, not the net sum.",
+              "working": "subtract y"
+            }
+          ]
+        },
+        {
+          "id": "R",
+          "title": "Rig resultant size",
+          "type": "numeric",
+          "prompt": "Find the magnitude from the net orthogonal components.",
+          "target": "R",
+          "label": "R",
+          "unit": "N",
+          "expected": 10.82,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 5
+          },
+          "formula": {
+            "choices": [
+              "$R=\\sqrt{|R_x^2-R_y^2|}$",
+              "$R=|R_x|+|R_y|$",
+              "$R=\\sqrt{R_x^2+R_y^2}$"
+            ],
+            "answer": 2,
+            "reasons": [
+              "$R=\\sqrt{|R_x^2-R_y^2|}$ is not a triangle length relation.",
+              "$R=|R_x|+|R_y|$ is the perimeter fragment, not the hypotenuse.",
+              "$R=\\sqrt{R_x^2+R_y^2}$ is the hypotenuse from orthogonal sides."
+            ]
+          },
+          "hints": [
+            "Think of $R_x$ and $R_y$ as perpendicular sides.",
+            "The resultant is the hypotenuse of those sides."
+          ],
+          "worked": [
+            "$R=\\sqrt{R_x^2+R_y^2}$",
+            "$R=\\sqrt{(-6)^2+(9)^2}$",
+            "$R=10.82\\,\\mathrm{N}$"
+          ],
+          "figures": [],
+          "mistakes": [
+            {
+              "id": "add_component_magnitudes",
+              "value": 15.0,
+              "reason": "Summing absolute sides misses the hypotenuse construction.",
+              "working": "add component magnitudes"
+            },
+            {
+              "id": "subtract_component_squares",
+              "value": 6.71,
+              "reason": "Differencing squares contradicts the addition in Pythagoras.",
+              "working": "subtract component squares"
+            },
+            {
+              "id": "add_input_magnitudes",
+              "value": 25.13,
+              "reason": "Summing cable magnitudes skips resolving into net components.",
+              "working": "add input magnitudes"
+            }
+          ]
+        }
+      ],
+      "answer": "$R=10.82\\,\\mathrm{N}$",
+      "independent": {
+        "choices": [
+          "$10.82\\,\\mathrm{N}$",
+          "$25.13\\,\\mathrm{N}$",
+          "$15.00\\,\\mathrm{N}$",
+          "$6.71\\,\\mathrm{N}$"
+        ],
+        "correct_indices": [
+          0
+        ],
+        "reasons": [
+          "Uses net components with the hypotenuse construction.",
+          "Uses sum of cable magnitudes without accounting for direction.",
+          "Uses direct addition of component lengths along one line.",
+          "Uses root of absolute squared difference, not squared sum."
+        ]
+      }
+    },
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "og-mip-average-velocity-rescue-beacon@1",
+      "template_version": 1,
+      "kind": "numerical",
+      "title": "Mapped Beacon Carry",
+      "seed": 3114,
+      "chapter_title": "Motion In A Plane",
+      "problem": "A training beacon carried between two mapped points moves from 10 m east and 3 m north to -14 m east and -4 m north in 5 s. Find the magnitude of the average velocity to two decimal places",
+      "question": {
+        "stem": "A training beacon carried between two mapped points moves from 10 m east and 3 m north to -14 m east and -4 m north in 5 s.",
+        "ask": "Find the magnitude of the average velocity to two decimal places",
+        "precision_note": "Give the final answer to two decimal places.",
+        "highlights": [
+          {
+            "id": "x0",
+            "phrase": "10 m"
+          },
+          {
+            "id": "y0",
+            "phrase": "3 m"
+          },
+          {
+            "id": "x1",
+            "phrase": "-14 m"
+          },
+          {
+            "id": "y1",
+            "phrase": "-4 m"
+          },
+          {
+            "id": "dt",
+            "phrase": "5 s"
+          }
+        ],
+        "asked_phrase": "magnitude of the average velocity"
+      },
+      "givens": [
+        {
+          "id": "x0",
+          "label": "x_0",
+          "name": "initial x-coordinate",
+          "unit": "m",
+          "value": 10,
+          "card": "10 m",
+          "phrase": "10 m",
+          "display": "$10\\,\\mathrm{m}$"
+        },
+        {
+          "id": "y0",
+          "label": "y_0",
+          "name": "initial y-coordinate",
+          "unit": "m",
+          "value": 3,
+          "card": "3 m",
+          "phrase": "3 m",
+          "display": "$3\\,\\mathrm{m}$"
+        },
+        {
+          "id": "x1",
+          "label": "x_1",
+          "name": "final x-coordinate",
+          "unit": "m",
+          "value": -14,
+          "card": "-14 m",
+          "phrase": "-14 m",
+          "display": "$-14\\,\\mathrm{m}$"
+        },
+        {
+          "id": "y1",
+          "label": "y_1",
+          "name": "final y-coordinate",
+          "unit": "m",
+          "value": -4,
+          "card": "-4 m",
+          "phrase": "-4 m",
+          "display": "$-4\\,\\mathrm{m}$"
+        },
+        {
+          "id": "dt",
+          "label": "\\Delta t",
+          "name": "elapsed time",
+          "unit": "s",
+          "value": 5,
+          "card": "5 s",
+          "phrase": "5 s",
+          "display": "$5\\,\\mathrm{s}$"
+        }
+      ],
+      "asked": [
+        {
+          "id": "vavg",
+          "label": "|\\vec v_{av}|",
+          "name": "magnitude of average velocity",
+          "unit": "m/s",
+          "expected": 5.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 5
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "dx",
+          "title": "x-displacement",
+          "type": "numeric",
+          "prompt": "Calculate the $x$-component of displacement from the initial and final $x$ positions.",
+          "target": "dx",
+          "label": "\\Delta x",
+          "unit": "m",
+          "expected": -24.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "formula": null,
+          "hints": [
+            "Recall displacement is final position minus initial position.",
+            "Keep the sign obtained from $x_1-x_0$."
+          ],
+          "worked": [
+            "$\\Delta x=x_1-x_0$",
+            "$\\Delta x=-14-(10)$",
+            "$\\Delta x=-24\\,\\mathrm{m}$"
+          ],
+          "figures": [],
+          "mistakes": [
+            {
+              "id": "reverse_x_change",
+              "value": 24.0,
+              "reason": "Uses $x_0-x_1$, which reverses the direction of $\\Delta x$.",
+              "working": "reverse x change"
+            }
+          ]
+        },
+        {
+          "id": "dy",
+          "title": "y-displacement",
+          "type": "numeric",
+          "prompt": "Calculate the $y$-component of displacement from the initial and final $y$ positions.",
+          "target": "dy",
+          "label": "\\Delta y",
+          "unit": "m",
+          "expected": -7.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 0
+          },
+          "formula": null,
+          "hints": [
+            "Recall displacement is final position minus initial position.",
+            "Keep the sign obtained from $y_1-y_0$."
+          ],
+          "worked": [
+            "$\\Delta y=y_1-y_0$",
+            "$\\Delta y=-4-(3)$",
+            "$\\Delta y=-7\\,\\mathrm{m}$"
+          ],
+          "figures": [],
+          "mistakes": [
+            {
+              "id": "reverse_y_change",
+              "value": 7.0,
+              "reason": "Uses $y_0-y_1$, which reverses the direction of $\\Delta y$.",
+              "working": "reverse y change"
+            }
+          ]
+        },
+        {
+          "id": "vavg",
+          "title": "Average-velocity magnitude",
+          "type": "numeric",
+          "prompt": "Combine the displacement components to find the magnitude of average velocity.",
+          "target": "vavg",
+          "label": "|\\vec v_{av}|",
+          "unit": "m/s",
+          "expected": 5.0,
+          "grading": {
+            "dp": 2,
+            "practice_percent": 5
+          },
+          "formula": {
+            "choices": [
+              "$|\\vec v_{av}|=\\sqrt{\\Delta x^2+\\Delta y^2}$",
+              "$|\\vec v_{av}|=\\sqrt{\\Delta x^2+\\Delta y^2}/\\Delta t$",
+              "$|\\vec v_{av}|=(|\\Delta x|+|\\Delta y|)/\\Delta t$"
+            ],
+            "answer": 1,
+            "reasons": [
+              "Uses $\\sqrt{\\Delta x^2+\\Delta y^2}$, which omits division by time.",
+              "Uses $\\sqrt{\\Delta x^2+\\Delta y^2}/\\Delta t$ for displacement magnitude over time.",
+              "Uses $(|\\Delta x|+|\\Delta y|)/\\Delta t$, which is not the magnitude of displacement."
+            ]
+          },
+          "hints": [
+            "Use $|\\vec v_{av}|=|\\Delta \\vec r|/\\Delta t$ with $|\\Delta \\vec r|=\\sqrt{\\Delta x^2+\\Delta y^2}$.",
+            "Find the straight-line distance first, then divide by the time interval."
+          ],
+          "worked": [
+            "$|\\vec v_{av}|=\\sqrt{\\Delta x^2+\\Delta y^2}/\\Delta t$",
+            "$|\\vec v_{av}|=\\sqrt{(-24)^2+(-7)^2}/5$",
+            "$|\\vec v_{av}|=5.00\\,\\mathrm{m/s}$"
+          ],
+          "figures": [],
+          "mistakes": [
+            {
+              "id": "use_manhattan_path",
+              "value": 6.2,
+              "reason": "Adds $|\\Delta x|+|\\Delta y|$ instead of $\\sqrt{\\Delta x^2+\\Delta y^2}$.",
+              "working": "use manhattan path"
+            },
+            {
+              "id": "omit_time_division",
+              "value": 25.0,
+              "reason": "Uses $\\sqrt{\\Delta x^2+\\Delta y^2}$ without dividing by $\\Delta t$.",
+              "working": "omit time division"
+            },
+            {
+              "id": "use_x_change_only",
+              "value": 4.8,
+              "reason": "Uses $|\\Delta x|/\\Delta t$ and omits the $y$ contribution.",
+              "working": "use x change only"
+            }
+          ]
+        }
+      ],
+      "answer": "$|\\vec v_{av}|=5.00\\,\\mathrm{m/s}$",
+      "independent": {
+        "choices": [
+          "$25.00\\,\\mathrm{m/s}$",
+          "$5.00\\,\\mathrm{m/s}$",
+          "$4.80\\,\\mathrm{m/s}$",
+          "$6.20\\,\\mathrm{m/s}$"
+        ],
+        "correct_indices": [
+          1
+        ],
+        "reasons": [
+          "Matches displacement magnitude without time division.",
+          "Matches displacement magnitude divided by time.",
+          "Matches $x$-change magnitude over time, omitting $y$.",
+          "Matches the Manhattan sum divided by time, not displacement."
+        ]
+      }
+    },
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "og-mip-projectile-compare-simulation-points@1",
+      "template_version": 1,
+      "kind": "decision",
+      "title": "Simulation Marker Pair",
+      "seed": 4122,
+      "chapter_title": "Motion In A Plane",
+      "problem": "A projectile-motion simulation shows one marker launched at $70^\\circ$ above the horizontal and another marker launched at $40^\\circ$ above the horizontal. Both start with the same speed from the same level and return to that level. The simulation uses uniform gravity with no air drag. Select all statements that must be true.",
+      "question": {
+        "stem": "A projectile-motion simulation shows one marker launched at $70^\\circ$ above the horizontal and another marker launched at $40^\\circ$ above the horizontal. Both start with the same speed from the same level and return to that level. The simulation uses uniform gravity with no air drag.",
+        "ask": "Select all statements that must be true.",
+        "highlights": [],
+        "precision_note": ""
+      },
+      "givens": [],
+      "asked": [],
+      "steps": [
+        {
+          "id": "projectile_comparison",
+          "title": "Compare the markers",
+          "type": "decision",
+          "prompt": "Select all statements that must be true.",
+          "multi": true,
+          "choices": [
+            "The $70^\\circ$ marker has the larger horizontal range.",
+            "The $70^\\circ$ marker reaches the larger maximum height.",
+            "The $70^\\circ$ marker has the longer flight time.",
+            "The $40^\\circ$ marker is faster at its highest point than the $70^\\circ$ marker."
+          ],
+          "correct_indices": [
+            1,
+            2,
+            3
+          ],
+          "reasons": [
+            "Range follows $\\sin 2\\theta$, which is smaller for $70^\\circ$ than for $40^\\circ$.",
+            "Maximum height follows the vertical component, which is larger for $70^\\circ$.",
+            "Flight time follows the vertical component, which is larger for $70^\\circ$.",
+            "Apex speed equals the horizontal component, which is larger for $40^\\circ$."
+          ],
+          "hints": [
+            "Ask which angle gives the larger vertical part and which gives the larger horizontal part.",
+            "Recall that range depends on both parts together, not on one part alone."
+          ],
+          "worked": [
+            "The $70^\\circ$ marker has the larger vertical component, so its height is greater.",
+            "The larger vertical component also gives the $70^\\circ$ marker the longer flight time.",
+            "The $40^\\circ$ marker has the larger horizontal component, so its speed at the top is greater."
+          ],
+          "figures": []
+        }
+      ],
+      "answer": "The $70^\\circ$ marker reaches the larger maximum height. · The $70^\\circ$ marker has the longer flight time. · The $40^\\circ$ marker is faster at its highest point than the $70^\\circ$ marker."
+    },
+    {
+      "schema": "qx-guided-plan/v2",
+      "id": "og-mip-ucm-centrifuge-sample@1",
+      "template_version": 1,
+      "kind": "decision",
+      "title": "Sample Holder at Steady Spin",
+      "seed": 4128,
+      "chapter_title": "Motion In A Plane",
+      "problem": "A sample holder in a laboratory centrifuge moves in a horizontal circle at constant speed after the centrifuge reaches steady rotation. Select all statements that must be true.",
+      "question": {
+        "stem": "A sample holder in a laboratory centrifuge moves in a horizontal circle at constant speed after the centrifuge reaches steady rotation.",
+        "ask": "Select all statements that must be true.",
+        "highlights": [],
+        "precision_note": ""
+      },
+      "givens": [],
+      "asked": [],
+      "steps": [
+        {
+          "id": "ucm_reasoning",
+          "title": "Centrifuge circular quantities",
+          "type": "decision",
+          "prompt": "Select all statements that must be true.",
+          "multi": true,
+          "choices": [
+            "The angular speed equals $v/r$ where $v$ is the speed and $r$ is the radius.",
+            "The velocity is tangent to the circle, perpendicular to the radius.",
+            "The acceleration is in the same direction as the velocity.",
+            "The acceleration direction rotates as the holder moves around."
+          ],
+          "correct_indices": [
+            0,
+            1,
+            3
+          ],
+          "reasons": [
+            "For circular motion, $v=\\omega r$ gives $\\omega=v/r$.",
+            "Instantaneous motion is along the tangent, perpendicular to $\\vec{r}$.",
+            "Steady circular acceleration is inward, perpendicular to $\\vec{v}$.",
+            "The toward-centre line turns with the holder, so $\\vec{a}$ turns too."
+          ],
+          "hints": [
+            "Relate arc distance, angle and radius for one small rotation.",
+            "Compare tangent and radial directions at different positions."
+          ],
+          "worked": [
+            "Angular speed satisfies $\\omega=v/r$ from the relation between arc speed and rotation rate.",
+            "Velocity is tangential and perpendicular to the radius for motion round a circle.",
+            "Acceleration direction rotates because the inward normal points from a different side at each position."
+          ],
+          "figures": []
+        }
+      ],
+      "answer": "The angular speed equals $v/r$ where $v$ is the speed and $r$ is the radius. · The velocity is tangent to the circle, perpendicular to the radius. · The acceleration direction rotates as the holder moves around."
+    }
+  ]
+}
