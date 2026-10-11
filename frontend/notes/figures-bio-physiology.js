@@ -22,6 +22,20 @@
     /* ---- helpers ------------------------------------------------------------ */
     const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     const g = (id, part, body, extra = '') => `<g data-figpart="${id}:${part}"${extra}>${body}</g>`;
+    // Third-party vector art embedded by experiments/notes_gen/art/make_figure.py. The source art remains data-only;
+    // this helper scales it, prefixes ids/part tags, carries anchors into figure coordinates and prints CC BY credit.
+    function licensedArt(id, key, x, y, w, W, H) {
+        const a = F.bio.art && F.bio.art[key];
+        if (!a) return { svg: `<text x="${x}" y="${y + 20}" style="fill:#B00">art "${key}" not loaded (figures-bio-art.js)</text>`, anchors: {} };
+        const [vx, vy, vw, vh] = a.vb, k = w / vw, T = ([px, py]) => [x + (px - vx) * k, y + (py - vy) * k];
+        let svg = `<defs><clipPath id="${id}-artbox"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}"/></clipPath></defs>`
+            + `<g transform="translate(${num(x, 2)},${num(y, 2)}) scale(${num(k, 5)}) translate(${-vx},${-vy})"><g clip-path="url(#${id}-artbox)">`
+            + a.art.replace(/@@/g, `${id}-`).replace(/%%/g, `${id}:`) + '</g></g>';
+        if (a.credit) svg += `<text x="${W - 8}" y="${H - 6}" text-anchor="end" style="font:9px sans-serif;fill:#8A8A8A">${a.credit}</text>`;
+        const anchors = {};
+        Object.entries(a.anchors || {}).forEach(([part, pts]) => { anchors[part] = pts.map(T); });
+        return { svg, anchors };
+    }
     const ell = (c, rx, ry, fill, a = 0, w = 1.2, stroke = X.line) => `<ellipse cx="${num(c[0], 1)}" cy="${num(c[1], 1)}" rx="${num(rx, 1)}" ry="${num(ry, 1)}"${a ? ` transform="rotate(${num(a, 1)} ${num(c[0], 1)} ${num(c[1], 1)})"` : ''} style="fill:${fill};stroke:${stroke}" stroke-width="${w}"/>`;
     const dot = (c, r, fill) => `<circle cx="${num(c[0], 1)}" cy="${num(c[1], 1)}" r="${num(r, 1)}" style="fill:${fill}"/>`;
     const shape = (d, fill, w = 1.6, extra = '') => `<path d="${d}" style="fill:${fill};stroke:${X.line}" stroke-width="${w}" stroke-linejoin="round"${extra}/>`;
@@ -1039,6 +1053,26 @@ ${show(gs[abCol])} column: ✓ everywhere → universal recipient`, { size: 14, 
             const L = leaders(items, { id, mode: p.label_mode, highlight: p.highlight, left: 150, right: 780, top: 16, bottom: H - 10, bottomY: 330, size: 13 });
             return figure(id, W, H, s + L.svg, label, L.key);
         }
+    });
+
+    /* ==========================================================================
+       Chapter 18 · Fig 18.1 Structure of a neuron. The vector is DBCLS's motor
+       neuron (CC BY 4.0), restyled and tagged by make_figure.py. Small Nissl
+       granules and a Schwann-cell nucleus are added by that route-1 config so
+       every structure printed in the book has its own visible hover target.
+       ========================================================================== */
+    add('neuron_structure', {
+        title: 'Structure of a neuron',
+        W: 820, H: 760, cols: { left: 184, right: 636, top: 12, bottom: 744, bottomY: 748 },
+        parts: {
+            dendrites: ['Dendrites', 'left'], nissl_granules: ['Nissl’s granules', 'left'], cell_body: ['Cell body', 'left'],
+            nucleus: ['Nucleus', 'right'], schwan_cell: ['Schwan cell', 'left'], axon: ['Axon', 'left'],
+            myelin_sheath: ['Myelin sheath', 'right'], node_of_ranvier: ['Node of Ranvier', 'right'],
+            axon_terminal: ['Axon terminal', 'left'], synaptic_knob: ['Synaptic knob', 'right']
+        },
+        default_labels: ['dendrites', 'nissl_granules', 'cell_body', 'nucleus', 'schwan_cell', 'axon', 'myelin_sheath',
+            'node_of_ranvier', 'axon_terminal', 'synaptic_knob'],
+        draw: id => licensedArt(id, 'neuron_structure', 260, 18, 300, 820, 760)
     });
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;

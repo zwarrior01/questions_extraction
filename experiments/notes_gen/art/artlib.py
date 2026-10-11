@@ -1,6 +1,6 @@
 """Shared helpers for turning openly licensed vector art into figure art: headless browser runs, markup compaction,
 id prefixing, colour maths, and writing entries into frontend/notes/figures-bio-art.js."""
-import colorsys, html, json, os, re, subprocess, tempfile
+import colorsys, html, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -8,18 +8,49 @@ ROOT = HERE.parents[2]
 ART_JS = ROOT / 'frontend' / 'notes' / 'figures-bio-art.js'
 EDGE = os.getenv('EDGE') or next((p for p in [r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
                                                r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
-                                               r'C:\Program Files\Google\Chrome\Application\chrome.exe'] if os.path.exists(p)), 'msedge')
+                                               r'C:\Program Files\Google\Chrome\Application\chrome.exe'] if os.path.exists(p)),
+                                              shutil.which('chromium') or shutil.which('google-chrome') or 'msedge')
 PROFILE = Path(tempfile.gettempdir()) / 'qx-art-edge'
+
+PLAYWRIGHT_RUNNER = r'''
+const { chromium } = require('playwright');
+const fs = require('fs'), { fileURLToPath } = require('url');
+(async () => {
+  const args = JSON.parse(process.argv[1]), url = process.argv[2];
+  const value = name => { const a = args.find(x => x.startsWith(name + '=')); return a ? a.slice(name.length + 1) : null; };
+  const wh = (value('--window-size') || '1400,1100').split(',').map(Number);
+  const browser = await chromium.launch({headless: true, executablePath: process.env.QX_CHROMIUM || '/usr/bin/chromium',
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu']});
+  const page = await browser.newPage({viewport: {width: wh[0], height: wh[1]}, deviceScaleFactor: +(value('--force-device-scale-factor') || 1)});
+  const html = url.startsWith('file:') ? fs.readFileSync(fileURLToPath(url), 'utf8') : null;
+  if (html !== null) await page.setContent(html, {waitUntil: 'load'}); else await page.goto(url, {waitUntil: 'load'});
+  if (args.includes('--dump-dom')) {
+    await page.waitForFunction(() => {
+      const out = document.querySelector('#out'), err = document.querySelector('#err');
+      return (out && out.textContent.trim()) || (err && err.textContent.trim());
+    }, null, {timeout: Math.max(1000, +(value('--virtual-time-budget') || 15000))}).catch(() => {});
+    process.stdout.write(await page.content());
+  }
+  const shot = value('--screenshot');
+  if (shot) {
+    await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; }))); });
+    await page.screenshot({path: shot});
+  }
+  await browser.close();
+})().catch(e => { console.error(e.stack || e); process.exit(1); });
+'''
 
 
 def _browser(args, url, timeout=180):
+    if sys.platform != 'win32' and Path(EDGE).name in ('chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable'):
+        return subprocess.run(['node', '-e', PLAYWRIGHT_RUNNER, json.dumps(args), url], capture_output=True, timeout=timeout)
     prof = Path(tempfile.mkdtemp(prefix='qx-edge-'))          # own profile per run, so runs can go in parallel
     cmd = [EDGE, '--headless=new', f'--user-data-dir={prof}', '--no-first-run', '--disable-gpu', '--hide-scrollbars',
            '--allow-file-access-from-files'] + args + [url]
     try:
         return subprocess.run(cmd, capture_output=True, timeout=timeout)
     finally:
-        import shutil; shutil.rmtree(prof, ignore_errors=True)
+        shutil.rmtree(prof, ignore_errors=True)
 
 
 def run_page(html_text, w=1400, h=1100, budget=15000):
