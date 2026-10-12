@@ -1,0 +1,5657 @@
+[
+ {
+  "question_number": "1",
+  "question_text": "Consider wind passing through the blades of a wind turbine, where power $P$ depends only on density $\\rho$, speed $v$ and area $A$ through $P = k\\,\\rho^{a}v^{b}A^{c}$, where $k$ is a dimensionless constant. What are the values of a, b and c?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$a = 1,\\ b = -3,\\ c = 4$",
+    "$a = 1,\\ b = 3,\\ c = -2$",
+    "$a = 1,\\ b = 3,\\ c = 1$",
+    "$a = -1,\\ b = -3,\\ c = -1$"
+   ],
+   "correct_answer": "$a = 1,\\ b = 3,\\ c = 1$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$a = 1,\\ b = -3,\\ c = 4$"
+   },
+   {
+    "label": "B",
+    "text": "$a = 1,\\ b = 3,\\ c = -2$"
+   },
+   {
+    "label": "C",
+    "text": "$a = 1,\\ b = 3,\\ c = 1$"
+   },
+   {
+    "label": "D",
+    "text": "$a = -1,\\ b = -3,\\ c = -1$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "Equating powers of the base dimensions gives $a = 1,\\ b = 3,\\ c = 1$, so $P = k\\,\\rho^{a}v^{b}A^{c}$ becomes $P = k\\,\\rho^{1}v^{3}A^{1}$; dimensional analysis cannot give the value of $k$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of $P$ (power). $[M L^{2} T^{-3}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write the dimensions of $\\rho$ (density). $[M L^{-3}]$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Write the dimensions of $v$ (speed). $[L T^{-1}]$"
+    },
+    {
+     "step_number": 4,
+     "title": "Step 4",
+     "text": "Write the dimensions of $A$ (area). $[L^{2}]$"
+    },
+    {
+     "step_number": 5,
+     "title": "Step 5",
+     "text": "Equate the powers of each base dimension on both sides. $M:\\ 1a = 1;\\quad L:\\ -3a + 1b + 2c = 2;\\quad T:\\ -1b = -3$"
+    },
+    {
+     "step_number": 6,
+     "title": "Step 6",
+     "text": "Solve the equations. $a = 1,\\ b = 3,\\ c = 1$"
+    }
+   ],
+   "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_power",
+   "variant": "exponents",
+   "rule_ids": [
+    "PHY-UM-13"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "coupled_block": 1,
+    "fractional": false,
+    "unfamiliar_quantities": 0,
+    "zero_exponent": false,
+    "n_factors": 3,
+    "recallable_law": false
+   },
+   "signature": "dim_power:exponents:wind_power",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "sign_T",
+     "feedback": "Wrote the time power of the left-hand side with the wrong sign."
+    },
+    {
+     "option": "B",
+     "error_id": "wrong_dim:density",
+     "feedback": "Multiplied mass by volume instead of dividing."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: equate the powers of M, L and T and solve."
+    },
+    {
+     "option": "D",
+     "error_id": "inverted",
+     "feedback": "Inverted the relation (every exponent has the wrong sign)."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of $P$ (power).",
+     "answer_tex": "[M L^{2} T^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{2} T^{-2}]",
+       "why": "used the dimensions of energy for power (forgot 'per unit time')"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $\\rho$ (density).",
+     "answer_tex": "[M L^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{3}]",
+       "why": "multiplied mass by volume instead of dividing"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $v$ (speed).",
+     "answer_tex": "[L T^{-1}]",
+     "slips": []
+    },
+    {
+     "say": "Write the dimensions of $A$ (area).",
+     "answer_tex": "[L^{2}]",
+     "slips": []
+    },
+    {
+     "say": "Equate the powers of each base dimension on both sides.",
+     "answer_tex": "M:\\ 1a = 1;\\quad L:\\ -3a + 1b + 2c = 2;\\quad T:\\ -1b = -3",
+     "slips": []
+    },
+    {
+     "say": "Solve the equations.",
+     "answer_tex": "a = 1,\\ b = 3,\\ c = 1",
+     "slips": []
+    }
+   ],
+   "seed": 100000,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "2",
+  "question_text": "Consider long ocean swells on deep water. Assume speed $v$ depends only on acceleration due to gravity $g$, wavelength $\\lambda$ and density $\\rho$ through $v = k\\,g^{a}\\lambda^{b}\\rho^{c}$, where $k$ is a dimensionless constant. What are the values of a, b and c?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$a = \\tfrac{1}{2},\\ b = 0,\\ c = \\tfrac{1}{2}$",
+    "$a = 1,\\ b = 0,\\ c = 0$",
+    "$a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$",
+    "$a = -\\tfrac{1}{2},\\ b = \\tfrac{3}{2},\\ c = 0$"
+   ],
+   "correct_answer": "$a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$a = \\tfrac{1}{2},\\ b = 0,\\ c = \\tfrac{1}{2}$"
+   },
+   {
+    "label": "B",
+    "text": "$a = 1,\\ b = 0,\\ c = 0$"
+   },
+   {
+    "label": "C",
+    "text": "$a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$"
+   },
+   {
+    "label": "D",
+    "text": "$a = -\\tfrac{1}{2},\\ b = \\tfrac{3}{2},\\ c = 0$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "Equating powers of the base dimensions gives $a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$, so $v = k\\,g^{a}\\lambda^{b}\\rho^{c}$ becomes $v = k\\,g^{\\tfrac{1}{2}}\\lambda^{\\tfrac{1}{2}}$; dimensional analysis cannot give the value of $k$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of $v$ (speed). $[L T^{-1}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write the dimensions of $g$ (acceleration due to gravity). $[L T^{-2}]$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Write the dimensions of $\\lambda$ (wavelength). $[L]$"
+    },
+    {
+     "step_number": 4,
+     "title": "Step 4",
+     "text": "Write the dimensions of $\\rho$ (density). $[M L^{-3}]$"
+    },
+    {
+     "step_number": 5,
+     "title": "Step 5",
+     "text": "Equate the powers of each base dimension on both sides. $M:\\ 1c = 0;\\quad L:\\ 1a + 1b + -3c = 1;\\quad T:\\ -2a = -1$"
+    },
+    {
+     "step_number": 6,
+     "title": "Step 6",
+     "text": "Solve the equations. $a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$"
+    }
+   ],
+   "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_power",
+   "variant": "exponents",
+   "rule_ids": [
+    "PHY-UM-16"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "coupled_block": 1,
+    "fractional": true,
+    "unfamiliar_quantities": 0,
+    "zero_exponent": true,
+    "n_factors": 3,
+    "recallable_law": false
+   },
+   "signature": "dim_power:exponents:deep_water_wave",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "swap:12",
+     "feedback": "Solved correctly but matched the exponents to the wrong quantities."
+    },
+    {
+     "option": "B",
+     "error_id": "wrong_dim:acceleration due to gravity",
+     "feedback": "Used the dimensions of speed for g."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: equate the powers of M, L and T and solve."
+    },
+    {
+     "option": "D",
+     "error_id": "sign_T",
+     "feedback": "Wrote the time power of the left-hand side with the wrong sign."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of $v$ (speed).",
+     "answer_tex": "[L T^{-1}]",
+     "slips": []
+    },
+    {
+     "say": "Write the dimensions of $g$ (acceleration due to gravity).",
+     "answer_tex": "[L T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[L T^{-1}]",
+       "why": "used the dimensions of speed for g"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $\\lambda$ (wavelength).",
+     "answer_tex": "[L]",
+     "slips": []
+    },
+    {
+     "say": "Write the dimensions of $\\rho$ (density).",
+     "answer_tex": "[M L^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{3}]",
+       "why": "multiplied mass by volume instead of dividing"
+      }
+     ]
+    },
+    {
+     "say": "Equate the powers of each base dimension on both sides.",
+     "answer_tex": "M:\\ 1c = 0;\\quad L:\\ 1a + 1b + -3c = 1;\\quad T:\\ -2a = -1",
+     "slips": []
+    },
+    {
+     "say": "Solve the equations.",
+     "answer_tex": "a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0",
+     "slips": []
+    }
+   ],
+   "seed": 100001,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "3",
+  "question_text": "A spinning impeller in a fluid has power $P$ assumed to depend only on density $\\rho$, angular velocity $\\omega$ and diameter $D$ as $P = k\\,\\rho^{a}\\omega^{b}D^{c}$, where $k$ is a dimensionless constant. What is the value of the exponent for diameter?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$-1$",
+    "$2$",
+    "$3$",
+    "$5$"
+   ],
+   "correct_answer": "$5$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$-1$"
+   },
+   {
+    "label": "B",
+    "text": "$2$"
+   },
+   {
+    "label": "C",
+    "text": "$3$"
+   },
+   {
+    "label": "D",
+    "text": "$5$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "Equating powers of the base dimensions gives $a = 1,\\ b = 3,\\ c = 5$, so $P = k\\,\\rho^{a}\\omega^{b}D^{c}$ becomes $P = k\\,\\rho^{1}\\omega^{3}D^{5}$; dimensional analysis cannot give the value of $k$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of $P$ (power). $[M L^{2} T^{-3}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write the dimensions of $\\rho$ (density). $[M L^{-3}]$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Write the dimensions of $\\omega$ (angular velocity). $[T^{-1}]$"
+    },
+    {
+     "step_number": 4,
+     "title": "Step 4",
+     "text": "Write the dimensions of $D$ (diameter). $[L]$"
+    },
+    {
+     "step_number": 5,
+     "title": "Step 5",
+     "text": "Equate the powers of each base dimension on both sides. $M:\\ 1a = 1;\\quad L:\\ -3a + 1c = 2;\\quad T:\\ -1b = -3$"
+    },
+    {
+     "step_number": 6,
+     "title": "Step 6",
+     "text": "Solve the equations. $a = 1,\\ b = 3,\\ c = 5$"
+    }
+   ],
+   "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_power",
+   "variant": "one_exponent",
+   "rule_ids": [
+    "PHY-UM-13"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "coupled_block": 1,
+    "fractional": false,
+    "unfamiliar_quantities": 0,
+    "zero_exponent": false,
+    "n_factors": 3,
+    "recallable_law": false
+   },
+   "signature": "dim_power:one_exponent:impeller_power:2",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "wrong_dim:density",
+     "feedback": "Multiplied mass by volume instead of dividing."
+    },
+    {
+     "option": "B",
+     "error_id": "wrong_dim:angular velocity",
+     "feedback": "Used the dimensions of linear speed for angular velocity."
+    },
+    {
+     "option": "C",
+     "error_id": "swap:12",
+     "feedback": "Solved correctly but matched the exponents to the wrong quantities."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of $P$ (power).",
+     "answer_tex": "[M L^{2} T^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{2} T^{-2}]",
+       "why": "used the dimensions of energy for power (forgot 'per unit time')"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $\\rho$ (density).",
+     "answer_tex": "[M L^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{3}]",
+       "why": "multiplied mass by volume instead of dividing"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $\\omega$ (angular velocity).",
+     "answer_tex": "[T^{-1}]",
+     "slips": [
+      {
+       "value_tex": "[L T^{-1}]",
+       "why": "used the dimensions of linear speed for angular velocity"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $D$ (diameter).",
+     "answer_tex": "[L]",
+     "slips": []
+    },
+    {
+     "say": "Equate the powers of each base dimension on both sides.",
+     "answer_tex": "M:\\ 1a = 1;\\quad L:\\ -3a + 1c = 2;\\quad T:\\ -1b = -3",
+     "slips": []
+    },
+    {
+     "say": "Solve the equations.",
+     "answer_tex": "a = 1,\\ b = 3,\\ c = 5",
+     "slips": []
+    }
+   ],
+   "seed": 100002,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "4",
+  "question_text": "For long ocean swells on deep water, the speed $v$ is assumed to depend only on acceleration due to gravity $g$, wavelength $\\lambda$ and density $\\rho$ through $v = k\\,g^{a}\\lambda^{b}\\rho^{c}$, where $k$ is a dimensionless constant. What are the values of a, b and c?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$",
+    "$a = 1,\\ b = 0,\\ c = 0$",
+    "$a = \\tfrac{1}{2},\\ b = 0,\\ c = \\tfrac{1}{2}$",
+    "$a = -\\tfrac{1}{2},\\ b = \\tfrac{3}{2},\\ c = 0$"
+   ],
+   "correct_answer": "$a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$"
+   },
+   {
+    "label": "B",
+    "text": "$a = 1,\\ b = 0,\\ c = 0$"
+   },
+   {
+    "label": "C",
+    "text": "$a = \\tfrac{1}{2},\\ b = 0,\\ c = \\tfrac{1}{2}$"
+   },
+   {
+    "label": "D",
+    "text": "$a = -\\tfrac{1}{2},\\ b = \\tfrac{3}{2},\\ c = 0$"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Equating powers of the base dimensions gives $a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$, so $v = k\\,g^{a}\\lambda^{b}\\rho^{c}$ becomes $v = k\\,g^{\\tfrac{1}{2}}\\lambda^{\\tfrac{1}{2}}$; dimensional analysis cannot give the value of $k$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of $v$ (speed). $[L T^{-1}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write the dimensions of $g$ (acceleration due to gravity). $[L T^{-2}]$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Write the dimensions of $\\lambda$ (wavelength). $[L]$"
+    },
+    {
+     "step_number": 4,
+     "title": "Step 4",
+     "text": "Write the dimensions of $\\rho$ (density). $[M L^{-3}]$"
+    },
+    {
+     "step_number": 5,
+     "title": "Step 5",
+     "text": "Equate the powers of each base dimension on both sides. $M:\\ 1c = 0;\\quad L:\\ 1a + 1b + -3c = 1;\\quad T:\\ -2a = -1$"
+    },
+    {
+     "step_number": 6,
+     "title": "Step 6",
+     "text": "Solve the equations. $a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$"
+    }
+   ],
+   "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_power",
+   "variant": "exponents",
+   "rule_ids": [
+    "PHY-UM-16"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "coupled_block": 1,
+    "fractional": true,
+    "unfamiliar_quantities": 0,
+    "zero_exponent": true,
+    "n_factors": 3,
+    "recallable_law": false
+   },
+   "signature": "dim_power:exponents:deep_water_wave",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct: equate the powers of M, L and T and solve."
+    },
+    {
+     "option": "B",
+     "error_id": "wrong_dim:acceleration due to gravity",
+     "feedback": "Used the dimensions of speed for g."
+    },
+    {
+     "option": "C",
+     "error_id": "swap:12",
+     "feedback": "Solved correctly but matched the exponents to the wrong quantities."
+    },
+    {
+     "option": "D",
+     "error_id": "sign_T",
+     "feedback": "Wrote the time power of the left-hand side with the wrong sign."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of $v$ (speed).",
+     "answer_tex": "[L T^{-1}]",
+     "slips": []
+    },
+    {
+     "say": "Write the dimensions of $g$ (acceleration due to gravity).",
+     "answer_tex": "[L T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[L T^{-1}]",
+       "why": "used the dimensions of speed for g"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $\\lambda$ (wavelength).",
+     "answer_tex": "[L]",
+     "slips": []
+    },
+    {
+     "say": "Write the dimensions of $\\rho$ (density).",
+     "answer_tex": "[M L^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{3}]",
+       "why": "multiplied mass by volume instead of dividing"
+      }
+     ]
+    },
+    {
+     "say": "Equate the powers of each base dimension on both sides.",
+     "answer_tex": "M:\\ 1c = 0;\\quad L:\\ 1a + 1b + -3c = 1;\\quad T:\\ -2a = -1",
+     "slips": []
+    },
+    {
+     "say": "Solve the equations.",
+     "answer_tex": "a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0",
+     "slips": []
+    }
+   ],
+   "seed": 100003,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "5",
+  "question_text": "A thread of honey or glycerine thins and breaks into drops after time $t$ which is assumed to depend only on coefficient of viscosity $\\eta$, surface tension $\\sigma$ and radius $r$ through $t = k\\,\\eta^{a}\\sigma^{b}r^{c}$, where $k$ is a dimensionless constant. What is the value of the exponent c for radius in this relation?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$-1$",
+    "$1$",
+    "$2$",
+    "$3$"
+   ],
+   "correct_answer": "$1$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$-1$"
+   },
+   {
+    "label": "B",
+    "text": "$1$"
+   },
+   {
+    "label": "C",
+    "text": "$2$"
+   },
+   {
+    "label": "D",
+    "text": "$3$"
+   }
+  ],
+  "correct_answer": "B",
+  "answer_key": "B",
+  "explanation": {
+   "summary": "Equating powers of the base dimensions gives $a = 1,\\ b = -1,\\ c = 1$, so $t = k\\,\\eta^{a}\\sigma^{b}r^{c}$ becomes $t = k\\,\\eta^{1}\\sigma^{-1}r^{1}$; dimensional analysis cannot give the value of $k$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of $t$ (time). $[T]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write the dimensions of $\\eta$ (coefficient of viscosity). $[M L^{-1} T^{-1}]$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Write the dimensions of $\\sigma$ (surface tension). $[M T^{-2}]$"
+    },
+    {
+     "step_number": 4,
+     "title": "Step 4",
+     "text": "Write the dimensions of $r$ (radius). $[L]$"
+    },
+    {
+     "step_number": 5,
+     "title": "Step 5",
+     "text": "Equate the powers of each base dimension on both sides. $M:\\ 1a + 1b = 0;\\quad L:\\ -1a + 1c = 0;\\quad T:\\ -1a + -2b = 1$"
+    },
+    {
+     "step_number": 6,
+     "title": "Step 6",
+     "text": "Solve the equations. $a = 1,\\ b = -1,\\ c = 1$"
+    }
+   ],
+   "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_power",
+   "variant": "one_exponent",
+   "rule_ids": [
+    "PHY-UM-16"
+   ],
+   "level_target": "L4",
+   "difficulty_drivers": {
+    "coupled_block": 3,
+    "fractional": false,
+    "unfamiliar_quantities": 2,
+    "zero_exponent": false,
+    "n_factors": 3,
+    "recallable_law": false
+   },
+   "signature": "dim_power:one_exponent:visco_capillary_time:2",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "wrong_dim:coefficient of viscosity",
+     "feedback": "Used the dimensions of momentum for viscosity."
+    },
+    {
+     "option": "B",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "C",
+     "error_id": "wrong_dim:surface tension",
+     "feedback": "Used the dimensions of force for surface tension (forgot 'per unit length')."
+    },
+    {
+     "option": "D",
+     "error_id": "wrong_dim:surface tension",
+     "feedback": "Used the dimensions of energy for surface tension."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of $t$ (time).",
+     "answer_tex": "[T]",
+     "slips": []
+    },
+    {
+     "say": "Write the dimensions of $\\eta$ (coefficient of viscosity).",
+     "answer_tex": "[M L^{-1} T^{-1}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{-1} T^{-2}]",
+       "why": "used the dimensions of pressure for viscosity (forgot the time factor)"
+      },
+      {
+       "value_tex": "[M L T^{-1}]",
+       "why": "used the dimensions of momentum for viscosity"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $\\sigma$ (surface tension).",
+     "answer_tex": "[M T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[M L T^{-2}]",
+       "why": "used the dimensions of force for surface tension (forgot 'per unit length')"
+      },
+      {
+       "value_tex": "[M L^{2} T^{-2}]",
+       "why": "used the dimensions of energy for surface tension"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $r$ (radius).",
+     "answer_tex": "[L]",
+     "slips": []
+    },
+    {
+     "say": "Equate the powers of each base dimension on both sides.",
+     "answer_tex": "M:\\ 1a + 1b = 0;\\quad L:\\ -1a + 1c = 0;\\quad T:\\ -1a + -2b = 1",
+     "slips": []
+    },
+    {
+     "say": "Solve the equations.",
+     "answer_tex": "a = 1,\\ b = -1,\\ c = 1",
+     "slips": []
+    }
+   ],
+   "seed": 100004,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "6",
+  "question_text": "Consider the expanding fireball of a large explosion where radius $r$ depends only on energy $E$, density $\\rho$ and time $t$ as given by $r = k\\,E^{a}\\rho^{b}t^{c}$, where $k$ is a dimensionless constant. What is the power of energy in this relation?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$-1$",
+    "$\\tfrac{1}{5}$",
+    "$\\tfrac{1}{4}$",
+    "$\\tfrac{2}{5}$"
+   ],
+   "correct_answer": "$\\tfrac{1}{5}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$-1$"
+   },
+   {
+    "label": "B",
+    "text": "$\\tfrac{1}{5}$"
+   },
+   {
+    "label": "C",
+    "text": "$\\tfrac{1}{4}$"
+   },
+   {
+    "label": "D",
+    "text": "$\\tfrac{2}{5}$"
+   }
+  ],
+  "correct_answer": "B",
+  "answer_key": "B",
+  "explanation": {
+   "summary": "Equating powers of the base dimensions gives $a = \\tfrac{1}{5},\\ b = -\\tfrac{1}{5},\\ c = \\tfrac{2}{5}$, so $r = k\\,E^{a}\\rho^{b}t^{c}$ becomes $r = k\\,E^{\\tfrac{1}{5}}\\rho^{-\\tfrac{1}{5}}t^{\\tfrac{2}{5}}$; dimensional analysis cannot give the value of $k$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of $r$ (radius). $[L]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write the dimensions of $E$ (energy). $[M L^{2} T^{-2}]$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Write the dimensions of $\\rho$ (density). $[M L^{-3}]$"
+    },
+    {
+     "step_number": 4,
+     "title": "Step 4",
+     "text": "Write the dimensions of $t$ (time). $[T]$"
+    },
+    {
+     "step_number": 5,
+     "title": "Step 5",
+     "text": "Equate the powers of each base dimension on both sides. $M:\\ 1a + 1b = 0;\\quad L:\\ 2a + -3b = 1;\\quad T:\\ -2a + 1c = 0$"
+    },
+    {
+     "step_number": 6,
+     "title": "Step 6",
+     "text": "Solve the equations. $a = \\tfrac{1}{5},\\ b = -\\tfrac{1}{5},\\ c = \\tfrac{2}{5}$"
+    }
+   ],
+   "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_power",
+   "variant": "one_exponent",
+   "rule_ids": [
+    "PHY-UM-16"
+   ],
+   "level_target": "L4",
+   "difficulty_drivers": {
+    "coupled_block": 3,
+    "fractional": true,
+    "unfamiliar_quantities": 0,
+    "zero_exponent": false,
+    "n_factors": 3,
+    "recallable_law": false
+   },
+   "signature": "dim_power:one_exponent:blast_radius:0",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "wrong_dim:density",
+     "feedback": "Multiplied mass by volume instead of dividing."
+    },
+    {
+     "option": "B",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "C",
+     "error_id": "wrong_dim:energy",
+     "feedback": "Used the dimensions of force for energy."
+    },
+    {
+     "option": "D",
+     "error_id": "swap:02",
+     "feedback": "Solved correctly but matched the exponents to the wrong quantities."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of $r$ (radius).",
+     "answer_tex": "[L]",
+     "slips": []
+    },
+    {
+     "say": "Write the dimensions of $E$ (energy).",
+     "answer_tex": "[M L^{2} T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[M L T^{-2}]",
+       "why": "used the dimensions of force for energy"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $\\rho$ (density).",
+     "answer_tex": "[M L^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{3}]",
+       "why": "multiplied mass by volume instead of dividing"
+      }
+     ]
+    },
+    {
+     "say": "Write the dimensions of $t$ (time).",
+     "answer_tex": "[T]",
+     "slips": []
+    },
+    {
+     "say": "Equate the powers of each base dimension on both sides.",
+     "answer_tex": "M:\\ 1a + 1b = 0;\\quad L:\\ 2a + -3b = 1;\\quad T:\\ -2a + 1c = 0",
+     "slips": []
+    },
+    {
+     "say": "Solve the equations.",
+     "answer_tex": "a = \\tfrac{1}{5},\\ b = -\\tfrac{1}{5},\\ c = \\tfrac{2}{5}",
+     "slips": []
+    }
+   ],
+   "seed": 100005,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "7",
+  "question_text": "Consider the power of a ceiling fan with a measured value of $7.50\\times 10^{4}$ units of power in the new system. The measurement uses a system in which the unit of mass is $10\\ \\text{kg}$; the unit of length is $10\\ \\text{cm}$; the unit of time is $5\\ \\text{s}$ while every other base unit stays the same as in SI. What is its value in SI units?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$6.00\\times 10^{0}\\ \\text{W}$",
+    "$6.00\\times 10^{1}\\ \\text{W}$",
+    "$1.50\\times 10^{4}\\ \\text{W}$",
+    "$9.38\\times 10^{7}\\ \\text{W}$"
+   ],
+   "correct_answer": "$6.00\\times 10^{1}\\ \\text{W}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$6.00\\times 10^{0}\\ \\text{W}$"
+   },
+   {
+    "label": "B",
+    "text": "$6.00\\times 10^{1}\\ \\text{W}$"
+   },
+   {
+    "label": "C",
+    "text": "$1.50\\times 10^{4}\\ \\text{W}$"
+   },
+   {
+    "label": "D",
+    "text": "$9.38\\times 10^{7}\\ \\text{W}$"
+   }
+  ],
+  "correct_answer": "B",
+  "answer_key": "B",
+  "explanation": {
+   "summary": "The dimensions of power are $[M L^{2} T^{-3}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of power. $[M L^{2} T^{-3}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write how the numerical value changes with the base units. $n_2 = n_1 \\prod (u_1/u_2)^{d}$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Substitute and evaluate. $6.00\\times 10^{1}\\ \\text{W}$"
+    }
+   ],
+   "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "unit_sys",
+   "variant": "reverse",
+   "rule_ids": [
+    "PHY-UM-03"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "base_units_converted": 3,
+    "max_power": 3,
+    "inverse_problem": true,
+    "unfamiliar_quantity": false
+   },
+   "signature": "unit_sys:reverse:power:MLT",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "skip:M",
+     "feedback": "Forgot to convert the mass unit."
+    },
+    {
+     "option": "B",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "C",
+     "error_id": "no_powers",
+     "feedback": "Converted each base unit once, ignoring the powers in the dimensional formula."
+    },
+    {
+     "option": "D",
+     "error_id": "inverted",
+     "feedback": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of power.",
+     "answer_tex": "[M L^{2} T^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{2} T^{-2}]",
+       "why": "used the dimensions of energy for power (forgot 'per unit time')"
+      }
+     ]
+    },
+    {
+     "say": "Write how the numerical value changes with the base units.",
+     "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+     "slips": []
+    },
+    {
+     "say": "Substitute and evaluate.",
+     "answer_tex": "6.00\\times 10^{1}\\ \\text{W}",
+     "slips": [
+      {
+       "value_tex": "$6.00\\times 10^{0}\\ \\text{W}$",
+       "why": "Forgot to convert the mass unit."
+      },
+      {
+       "value_tex": "$1.50\\times 10^{4}\\ \\text{W}$",
+       "why": "Converted each base unit once, ignoring the powers in the dimensional formula."
+      },
+      {
+       "value_tex": "$9.38\\times 10^{7}\\ \\text{W}$",
+       "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+      }
+     ]
+    }
+   ],
+   "seed": 100000,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "8",
+  "question_text": "the weight of a student is $F = 600\\ \\text{N}$ in SI, and its numerical value in a new system is $37.50$. In that system the unit of mass is $2\\ \\text{kg}$; the unit of length is $2\\ \\text{m}$, and any base unit not mentioned stays the same as in SI. What is the size of the new unit of time in SI units?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.250\\ \\text{s}$",
+    "$0.500\\ \\text{s}$",
+    "$2.00\\ \\text{s}$",
+    "$4.00\\ \\text{s}$"
+   ],
+   "correct_answer": "$0.500\\ \\text{s}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.250\\ \\text{s}$"
+   },
+   {
+    "label": "B",
+    "text": "$0.500\\ \\text{s}$"
+   },
+   {
+    "label": "C",
+    "text": "$2.00\\ \\text{s}$"
+   },
+   {
+    "label": "D",
+    "text": "$4.00\\ \\text{s}$"
+   }
+  ],
+  "correct_answer": "B",
+  "answer_key": "B",
+  "explanation": {
+   "summary": "With dimensions $[M L T^{-2}]$, the time unit enters with power -2; solve $n_2 = n_1\\prod(u_1/u_2)^d$ for it and take the root.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of force. $[M L T^{-2}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write how the numerical value changes with the base units. $n_2 = n_1 \\prod (u_1/u_2)^{d}$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Substitute and evaluate. $0.500\\ \\text{s}$"
+    }
+   ],
+   "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "unit_sys",
+   "variant": "base_unit",
+   "rule_ids": [
+    "PHY-UM-18"
+   ],
+   "level_target": "L4",
+   "difficulty_drivers": {
+    "base_units_converted": 3,
+    "max_power": 2,
+    "inverse_problem": true,
+    "unfamiliar_quantity": false
+   },
+   "signature": "unit_sys:base_unit:force:T",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "skip_others",
+     "feedback": "Left out the conversion of the other base units."
+    },
+    {
+     "option": "B",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "C",
+     "error_id": "inverted",
+     "feedback": "Inverted the ratio of the units."
+    },
+    {
+     "option": "D",
+     "error_id": "no_root",
+     "feedback": "Found the value of (unit)^-2 and did not take the root."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of force.",
+     "answer_tex": "[M L T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[M L T^{-1}]",
+       "why": "used the dimensions of momentum for force"
+      }
+     ]
+    },
+    {
+     "say": "Write how the numerical value changes with the base units.",
+     "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+     "slips": []
+    },
+    {
+     "say": "Substitute and evaluate.",
+     "answer_tex": "0.500\\ \\text{s}",
+     "slips": [
+      {
+       "value_tex": "$0.250\\ \\text{s}$",
+       "why": "Left out the conversion of the other base units."
+      },
+      {
+       "value_tex": "$2.00\\ \\text{s}$",
+       "why": "Inverted the ratio of the units."
+      },
+      {
+       "value_tex": "$4.00\\ \\text{s}$",
+       "why": "Found the value of (unit)^-2 and did not take the root."
+      }
+     ]
+    }
+   ],
+   "seed": 100001,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "9",
+  "question_text": "Consider the spring constant of a bathroom-scale spring with value $10.0$ units of spring constant in the new system in a new system defined by the unit of mass is $5\\ \\text{kg}$; the unit of time is $0.5\\ \\text{s}$, where all other base units are unchanged from SI. What is the value of spring constant in SI units?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.500\\ \\text{N m}^{-1}$",
+    "$20.0\\ \\text{N m}^{-1}$",
+    "$40.0\\ \\text{N m}^{-1}$",
+    "$200\\ \\text{N m}^{-1}$"
+   ],
+   "correct_answer": "$200\\ \\text{N m}^{-1}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.500\\ \\text{N m}^{-1}$"
+   },
+   {
+    "label": "B",
+    "text": "$20.0\\ \\text{N m}^{-1}$"
+   },
+   {
+    "label": "C",
+    "text": "$40.0\\ \\text{N m}^{-1}$"
+   },
+   {
+    "label": "D",
+    "text": "$200\\ \\text{N m}^{-1}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "The dimensions of spring constant are $[M T^{-2}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of spring constant. $[M T^{-2}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write how the numerical value changes with the base units. $n_2 = n_1 \\prod (u_1/u_2)^{d}$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Substitute and evaluate. $200\\ \\text{N m}^{-1}$"
+    }
+   ],
+   "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "unit_sys",
+   "variant": "reverse",
+   "rule_ids": [
+    "PHY-UM-03"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "base_units_converted": 2,
+    "max_power": 2,
+    "inverse_problem": true,
+    "unfamiliar_quantity": true
+   },
+   "signature": "unit_sys:reverse:spring constant:MT",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "inverted",
+     "feedback": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+    },
+    {
+     "option": "B",
+     "error_id": "wrong_dim:spring constant",
+     "feedback": "Used the dimensions of force for the spring constant (forgot 'per unit extension')."
+    },
+    {
+     "option": "C",
+     "error_id": "skip:M",
+     "feedback": "Forgot to convert the mass unit."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of spring constant.",
+     "answer_tex": "[M T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[M L T^{-2}]",
+       "why": "used the dimensions of force for the spring constant (forgot 'per unit extension')"
+      }
+     ]
+    },
+    {
+     "say": "Write how the numerical value changes with the base units.",
+     "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+     "slips": []
+    },
+    {
+     "say": "Substitute and evaluate.",
+     "answer_tex": "200\\ \\text{N m}^{-1}",
+     "slips": [
+      {
+       "value_tex": "$0.500\\ \\text{N m}^{-1}$",
+       "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+      },
+      {
+       "value_tex": "$20.0\\ \\text{N m}^{-1}$",
+       "why": "Used the dimensions of force for the spring constant (forgot 'per unit extension')."
+      },
+      {
+       "value_tex": "$40.0\\ \\text{N m}^{-1}$",
+       "why": "Forgot to convert the mass unit."
+      }
+     ]
+    }
+   ],
+   "seed": 100002,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "10",
+  "question_text": "the viscosity of glycerine is given by $\\eta = 1.50\\ \\text{Pa s}$. Consider a new system of units where the unit of mass is $200\\ \\text{g}$; the unit of length is $5\\ \\text{m}$; the unit of time is $0.5\\ \\text{s}$, and all other base units are the same as in SI. What is the numerical value of coefficient of viscosity in the new system of units?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.120$",
+    "$3.75$",
+    "$18.8$",
+    "$75.0$"
+   ],
+   "correct_answer": "$18.8$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.120$"
+   },
+   {
+    "label": "B",
+    "text": "$3.75$"
+   },
+   {
+    "label": "C",
+    "text": "$18.8$"
+   },
+   {
+    "label": "D",
+    "text": "$75.0$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "The dimensions of coefficient of viscosity are $[M L^{-1} T^{-1}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of coefficient of viscosity. $[M L^{-1} T^{-1}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write how the numerical value changes with the base units. $n_2 = n_1 \\prod (u_1/u_2)^{d}$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Substitute and evaluate. $18.8$"
+    }
+   ],
+   "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "unit_sys",
+   "variant": "forward",
+   "rule_ids": [
+    "PHY-UM-03"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "base_units_converted": 3,
+    "max_power": 1,
+    "inverse_problem": false,
+    "unfamiliar_quantity": true
+   },
+   "signature": "unit_sys:forward:coefficient of viscosity:MLT",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "inverted",
+     "feedback": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+    },
+    {
+     "option": "B",
+     "error_id": "skip:M",
+     "feedback": "Forgot to convert the mass unit."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "D",
+     "error_id": "sign_T",
+     "feedback": "Used the time power with the wrong sign."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of coefficient of viscosity.",
+     "answer_tex": "[M L^{-1} T^{-1}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{-1} T^{-2}]",
+       "why": "used the dimensions of pressure for viscosity (forgot the time factor)"
+      },
+      {
+       "value_tex": "[M L T^{-1}]",
+       "why": "used the dimensions of momentum for viscosity"
+      }
+     ]
+    },
+    {
+     "say": "Write how the numerical value changes with the base units.",
+     "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+     "slips": []
+    },
+    {
+     "say": "Substitute and evaluate.",
+     "answer_tex": "18.8",
+     "slips": [
+      {
+       "value_tex": "$0.120$",
+       "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+      },
+      {
+       "value_tex": "$3.75$",
+       "why": "Forgot to convert the mass unit."
+      },
+      {
+       "value_tex": "$75.0$",
+       "why": "Used the time power with the wrong sign."
+      }
+     ]
+    }
+   ],
+   "seed": 100003,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "11",
+  "question_text": "Consider the power of a small car engine with $0.150$ units of power in the new system, where the unit of mass is $5\\ \\text{kg}$; the unit of length is $10\\ \\text{m}$; the unit of time is $0.1\\ \\text{s}$ and any base unit not mentioned is unchanged from SI. What is the value of power in SI units?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$3.00\\times 10^{-7}\\ \\text{W}$",
+    "$7.50\\times 10^{-2}\\ \\text{W}$",
+    "$7.50\\times 10^{3}\\ \\text{W}$",
+    "$7.50\\times 10^{4}\\ \\text{W}$"
+   ],
+   "correct_answer": "$7.50\\times 10^{4}\\ \\text{W}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$3.00\\times 10^{-7}\\ \\text{W}$"
+   },
+   {
+    "label": "B",
+    "text": "$7.50\\times 10^{-2}\\ \\text{W}$"
+   },
+   {
+    "label": "C",
+    "text": "$7.50\\times 10^{3}\\ \\text{W}$"
+   },
+   {
+    "label": "D",
+    "text": "$7.50\\times 10^{4}\\ \\text{W}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "The dimensions of power are $[M L^{2} T^{-3}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of power. $[M L^{2} T^{-3}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write how the numerical value changes with the base units. $n_2 = n_1 \\prod (u_1/u_2)^{d}$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Substitute and evaluate. $7.50\\times 10^{4}\\ \\text{W}$"
+    }
+   ],
+   "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "unit_sys",
+   "variant": "reverse",
+   "rule_ids": [
+    "PHY-UM-03"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "base_units_converted": 3,
+    "max_power": 3,
+    "inverse_problem": true,
+    "unfamiliar_quantity": false
+   },
+   "signature": "unit_sys:reverse:power:MLT",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "inverted",
+     "feedback": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+    },
+    {
+     "option": "B",
+     "error_id": "sign_T",
+     "feedback": "Used the time power with the wrong sign."
+    },
+    {
+     "option": "C",
+     "error_id": "wrong_dim:power",
+     "feedback": "Used the dimensions of energy for power (forgot 'per unit time')."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of power.",
+     "answer_tex": "[M L^{2} T^{-3}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{2} T^{-2}]",
+       "why": "used the dimensions of energy for power (forgot 'per unit time')"
+      }
+     ]
+    },
+    {
+     "say": "Write how the numerical value changes with the base units.",
+     "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+     "slips": []
+    },
+    {
+     "say": "Substitute and evaluate.",
+     "answer_tex": "7.50\\times 10^{4}\\ \\text{W}",
+     "slips": [
+      {
+       "value_tex": "$3.00\\times 10^{-7}\\ \\text{W}$",
+       "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+      },
+      {
+       "value_tex": "$7.50\\times 10^{-2}\\ \\text{W}$",
+       "why": "Used the time power with the wrong sign."
+      },
+      {
+       "value_tex": "$7.50\\times 10^{3}\\ \\text{W}$",
+       "why": "Used the dimensions of energy for power (forgot 'per unit time')."
+      }
+     ]
+    }
+   ],
+   "seed": 100004,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "12",
+  "question_text": "the viscosity of glycerine is $0.150$ units of coefficient of viscosity in the new system where the unit of mass is $10\\ \\text{kg}$; the unit of length is $10\\ \\text{m}$; the unit of time is $0.1\\ \\text{s}$, and all other base units remain unchanged from SI. What is the value of coefficient of viscosity in SI units?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.0150\\ \\text{Pa s}$",
+    "$1.50\\ \\text{Pa s}$",
+    "$15.0\\ \\text{Pa s}$",
+    "$150\\ \\text{Pa s}$"
+   ],
+   "correct_answer": "$1.50\\ \\text{Pa s}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.0150\\ \\text{Pa s}$"
+   },
+   {
+    "label": "B",
+    "text": "$1.50\\ \\text{Pa s}$"
+   },
+   {
+    "label": "C",
+    "text": "$15.0\\ \\text{Pa s}$"
+   },
+   {
+    "label": "D",
+    "text": "$150\\ \\text{Pa s}$"
+   }
+  ],
+  "correct_answer": "B",
+  "answer_key": "B",
+  "explanation": {
+   "summary": "The dimensions of coefficient of viscosity are $[M L^{-1} T^{-1}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of coefficient of viscosity. $[M L^{-1} T^{-1}]$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Write how the numerical value changes with the base units. $n_2 = n_1 \\prod (u_1/u_2)^{d}$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Substitute and evaluate. $1.50\\ \\text{Pa s}$"
+    }
+   ],
+   "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "unit_sys",
+   "variant": "reverse",
+   "rule_ids": [
+    "PHY-UM-03"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "base_units_converted": 3,
+    "max_power": 1,
+    "inverse_problem": true,
+    "unfamiliar_quantity": true
+   },
+   "signature": "unit_sys:reverse:coefficient of viscosity:MLT",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "inverted",
+     "feedback": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+    },
+    {
+     "option": "B",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "C",
+     "error_id": "skip:L",
+     "feedback": "Forgot to convert the length unit."
+    },
+    {
+     "option": "D",
+     "error_id": "wrong_dim:coefficient of viscosity",
+     "feedback": "Used the dimensions of momentum for viscosity."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of coefficient of viscosity.",
+     "answer_tex": "[M L^{-1} T^{-1}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{-1} T^{-2}]",
+       "why": "used the dimensions of pressure for viscosity (forgot the time factor)"
+      },
+      {
+       "value_tex": "[M L T^{-1}]",
+       "why": "used the dimensions of momentum for viscosity"
+      }
+     ]
+    },
+    {
+     "say": "Write how the numerical value changes with the base units.",
+     "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+     "slips": []
+    },
+    {
+     "say": "Substitute and evaluate.",
+     "answer_tex": "1.50\\ \\text{Pa s}",
+     "slips": [
+      {
+       "value_tex": "$0.0150\\ \\text{Pa s}$",
+       "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+      },
+      {
+       "value_tex": "$15.0\\ \\text{Pa s}$",
+       "why": "Forgot to convert the length unit."
+      },
+      {
+       "value_tex": "$150\\ \\text{Pa s}$",
+       "why": "Used the dimensions of momentum for viscosity."
+      }
+     ]
+    }
+   ],
+   "seed": 100005,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "13",
+  "question_text": "The density of a steel ball bearing is determined using $\\rho = \\frac{6m}{\\pi d^3}$ with mass $m = (39.9 \\pm 0.1)\\ \\text{g}$. The maximum allowed error in density is $1.8\\%$. What is the largest permissible percentage error in measuring diameter of the ball $d$ for maximum worst-case error?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.5\\%$",
+    "$0.6\\%$",
+    "$1.5\\%$",
+    "$4.6\\%$"
+   ],
+   "correct_answer": "$0.5\\%$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.5\\%$"
+   },
+   {
+    "label": "B",
+    "text": "$0.6\\%$"
+   },
+   {
+    "label": "C",
+    "text": "$1.5\\%$"
+   },
+   {
+    "label": "D",
+    "text": "$4.6\\%$"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 1.67%.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the relative error of each measured quantity. $\\Delta m/m = 0.002506,\\ \\Delta d/d = 0.004717$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Multiply each by the size of its power and add (maximum error). $1\\times0.002506 + 3\\times0.004717$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $0.5\\%$"
+    }
+   ],
+   "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "err_prop",
+   "variant": "budget",
+   "rule_ids": [
+    "PHY-UM-10"
+   ],
+   "level_target": "L4",
+   "difficulty_drivers": {
+    "measured_quantities": 2,
+    "max_abs_power": 3.0,
+    "fractional_power": false,
+    "inverse": true,
+    "interpretive": false
+   },
+   "signature": "err_prop:budget:sphere_density:d",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "B",
+     "error_id": "ignore_others",
+     "feedback": "Ignored the errors in the other measurements."
+    },
+    {
+     "option": "C",
+     "error_id": "no_divide",
+     "feedback": "Forgot to divide by the power of this quantity."
+    },
+    {
+     "option": "D",
+     "error_id": "multiply",
+     "feedback": "Multiplied by the power instead of dividing."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the relative error of each measured quantity.",
+     "answer_tex": "\\Delta m/m = 0.002506,\\ \\Delta d/d = 0.004717",
+     "slips": []
+    },
+    {
+     "say": "Multiply each by the size of its power and add (maximum error).",
+     "answer_tex": "1\\times0.002506 + 3\\times0.004717",
+     "slips": [
+      {
+       "value_tex": "0.007223",
+       "why": "Added the relative errors without multiplying each by its power."
+      },
+      {
+       "value_tex": "0.01437",
+       "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+      },
+      {
+       "value_tex": "0.01164",
+       "why": "Subtracted the relative errors of quantities in the denominator."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "0.5\\%",
+     "slips": []
+    }
+   ],
+   "seed": 100000,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "14",
+  "question_text": "A trolley rolls along a track with speed measured using a light gate. The kinetic energy is found using $K = \\tfrac{1}{2}mv^2$ with measured values $m = (1.71 \\pm 0.01)\\ \\text{kg}$ and $v = (1.33 \\pm 0.02)\\ \\text{m/s}$. What is the maximum absolute error in the kinetic energy of the trolley?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.032\\ \\text{J}$",
+    "$0.036\\ \\text{J}$",
+    "$0.046\\ \\text{J}$",
+    "$0.054\\ \\text{J}$"
+   ],
+   "correct_answer": "$0.054\\ \\text{J}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.032\\ \\text{J}$"
+   },
+   {
+    "label": "B",
+    "text": "$0.036\\ \\text{J}$"
+   },
+   {
+    "label": "C",
+    "text": "$0.046\\ \\text{J}$"
+   },
+   {
+    "label": "D",
+    "text": "$0.054\\ \\text{J}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 3.59%.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the relative error of each measured quantity. $\\Delta m/m = 0.005848,\\ \\Delta v/v = 0.01504$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Multiply each by the size of its power and add (maximum error). $1\\times0.005848 + 2\\times0.01504$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $0.054\\ \\text{J}$"
+    }
+   ],
+   "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "err_prop",
+   "variant": "absolute",
+   "rule_ids": [
+    "PHY-UM-10"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "measured_quantities": 2,
+    "max_abs_power": 2.0,
+    "fractional_power": false,
+    "inverse": false,
+    "interpretive": false
+   },
+   "signature": "err_prop:absolute:kinetic_energy",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "no_powers",
+     "feedback": "Added the relative errors without multiplying each by its power."
+    },
+    {
+     "option": "B",
+     "error_id": "relative_as_absolute",
+     "feedback": "Reported the relative error as if it were the absolute error."
+    },
+    {
+     "option": "C",
+     "error_id": "quadrature",
+     "feedback": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the relative error of each measured quantity.",
+     "answer_tex": "\\Delta m/m = 0.005848,\\ \\Delta v/v = 0.01504",
+     "slips": []
+    },
+    {
+     "say": "Multiply each by the size of its power and add (maximum error).",
+     "answer_tex": "1\\times0.005848 + 2\\times0.01504",
+     "slips": [
+      {
+       "value_tex": "0.02089",
+       "why": "Added the relative errors without multiplying each by its power."
+      },
+      {
+       "value_tex": "0.03064",
+       "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+      },
+      {
+       "value_tex": "0.03592",
+       "why": "Subtracted the relative errors of quantities in the denominator."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "0.054\\ \\text{J}",
+     "slips": []
+    }
+   ],
+   "seed": 100001,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "15",
+  "question_text": "In a simple pendulum experiment in the school laboratory, the acceleration due to gravity is determined using $g = \\frac{4\\pi^2 l}{T^2}$. $l$ (length of the pendulum) is measured with a maximum error of $0.5\\%$ and $T$ (time period) is measured with a maximum error of $0.5\\%$. What is the maximum percentage error in the acceleration due to gravity?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.5\\%$",
+    "$1.0\\%$",
+    "$1.5\\%$",
+    "$2.5\\%$"
+   ],
+   "correct_answer": "$1.5\\%$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.5\\%$"
+   },
+   {
+    "label": "B",
+    "text": "$1.0\\%$"
+   },
+   {
+    "label": "C",
+    "text": "$1.5\\%$"
+   },
+   {
+    "label": "D",
+    "text": "$2.5\\%$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 1.5%.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the relative error of each measured quantity. $\\Delta l/l = 0.005,\\ \\Delta T/T = 0.005$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Multiply each by the size of its power and add (maximum error). $1\\times0.005 + 2\\times0.005$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $1.5\\%$"
+    }
+   ],
+   "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "err_prop",
+   "variant": "relative",
+   "rule_ids": [
+    "PHY-UM-11"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "measured_quantities": 2,
+    "max_abs_power": 2.0,
+    "fractional_power": false,
+    "inverse": false,
+    "interpretive": false
+   },
+   "signature": "err_prop:relative:pendulum_g",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "signed",
+     "feedback": "Subtracted the relative errors of quantities in the denominator."
+    },
+    {
+     "option": "B",
+     "error_id": "no_powers",
+     "feedback": "Added the relative errors without multiplying each by its power."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: relative errors add, each multiplied by the size of its power."
+    },
+    {
+     "option": "D",
+     "error_id": "power_squared",
+     "feedback": "Multiplied each relative error by the square of its power."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the relative error of each measured quantity.",
+     "answer_tex": "\\Delta l/l = 0.005,\\ \\Delta T/T = 0.005",
+     "slips": []
+    },
+    {
+     "say": "Multiply each by the size of its power and add (maximum error).",
+     "answer_tex": "1\\times0.005 + 2\\times0.005",
+     "slips": [
+      {
+       "value_tex": "0.01",
+       "why": "Added the relative errors without multiplying each by its power."
+      },
+      {
+       "value_tex": "0.01118",
+       "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+      },
+      {
+       "value_tex": "0.005",
+       "why": "Subtracted the relative errors of quantities in the denominator."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "1.5\\%",
+     "slips": []
+    }
+   ],
+   "seed": 100002,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "16",
+  "question_text": "A rubber stopper is whirled in a horizontal circle on a string, with centripetal force given by $F = \\frac{mv^2}{r}$. Here $m$ (mass of the stopper) is measured with a maximum error of $0.5\\%$, $v$ (speed of the stopper) is measured with a maximum error of $0.5\\%$, and $r$ (radius of the circle) is measured with a maximum error of $3\\%$. What is the maximum percentage error in the centripetal force?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$1.5\\%$",
+    "$4.0\\%$",
+    "$4.5\\%$",
+    "$5.5\\%$"
+   ],
+   "correct_answer": "$4.5\\%$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$1.5\\%$"
+   },
+   {
+    "label": "B",
+    "text": "$4.0\\%$"
+   },
+   {
+    "label": "C",
+    "text": "$4.5\\%$"
+   },
+   {
+    "label": "D",
+    "text": "$5.5\\%$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 4.5%.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the relative error of each measured quantity. $\\Delta m/m = 0.005,\\ \\Delta v/v = 0.005,\\ \\Delta r/r = 0.03$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Multiply each by the size of its power and add (maximum error). $1\\times0.005 + 2\\times0.005 + 1\\times0.03$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $4.5\\%$"
+    }
+   ],
+   "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "err_prop",
+   "variant": "relative",
+   "rule_ids": [
+    "PHY-UM-11"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "measured_quantities": 3,
+    "max_abs_power": 2.0,
+    "fractional_power": false,
+    "inverse": false,
+    "interpretive": false
+   },
+   "signature": "err_prop:relative:centripetal",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "signed",
+     "feedback": "Subtracted the relative errors of quantities in the denominator."
+    },
+    {
+     "option": "B",
+     "error_id": "no_powers",
+     "feedback": "Added the relative errors without multiplying each by its power."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: relative errors add, each multiplied by the size of its power."
+    },
+    {
+     "option": "D",
+     "error_id": "power_squared",
+     "feedback": "Multiplied each relative error by the square of its power."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the relative error of each measured quantity.",
+     "answer_tex": "\\Delta m/m = 0.005,\\ \\Delta v/v = 0.005,\\ \\Delta r/r = 0.03",
+     "slips": []
+    },
+    {
+     "say": "Multiply each by the size of its power and add (maximum error).",
+     "answer_tex": "1\\times0.005 + 2\\times0.005 + 1\\times0.03",
+     "slips": [
+      {
+       "value_tex": "0.04",
+       "why": "Added the relative errors without multiplying each by its power."
+      },
+      {
+       "value_tex": "0.03202",
+       "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+      },
+      {
+       "value_tex": "0.015",
+       "why": "Subtracted the relative errors of quantities in the denominator."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "4.5\\%",
+     "slips": []
+    }
+   ],
+   "seed": 100003,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "17",
+  "question_text": "A ball is released from rest and its fall is timed with an electronic timer. The acceleration due to gravity is found using $g = \\frac{2h}{t^2}$ with measured values $h = (87.4 \\pm 0.1)\\ \\text{cm}$ and $t = (0.424 \\pm 0.001)\\ \\text{s}$. What is the maximum absolute error in the acceleration due to gravity?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$5.9\\times 10^{-3}\\ \\text{m s}^{-2}$",
+    "$3.4\\times 10^{-2}\\ \\text{m s}^{-2}$",
+    "$4.7\\times 10^{-2}\\ \\text{m s}^{-2}$",
+    "$5.7\\times 10^{-2}\\ \\text{m s}^{-2}$"
+   ],
+   "correct_answer": "$5.7\\times 10^{-2}\\ \\text{m s}^{-2}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$5.9\\times 10^{-3}\\ \\text{m s}^{-2}$"
+   },
+   {
+    "label": "B",
+    "text": "$3.4\\times 10^{-2}\\ \\text{m s}^{-2}$"
+   },
+   {
+    "label": "C",
+    "text": "$4.7\\times 10^{-2}\\ \\text{m s}^{-2}$"
+   },
+   {
+    "label": "D",
+    "text": "$5.7\\times 10^{-2}\\ \\text{m s}^{-2}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 0.586%.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the relative error of each measured quantity. $\\Delta h/h = 0.001144,\\ \\Delta t/t = 0.002358$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Multiply each by the size of its power and add (maximum error). $1\\times0.001144 + 2\\times0.002358$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $5.7\\times 10^{-2}\\ \\text{m s}^{-2}$"
+    }
+   ],
+   "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "err_prop",
+   "variant": "absolute",
+   "rule_ids": [
+    "PHY-UM-10"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "measured_quantities": 2,
+    "max_abs_power": 2.0,
+    "fractional_power": false,
+    "inverse": false,
+    "interpretive": false
+   },
+   "signature": "err_prop:absolute:free_fall_g",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "relative_as_absolute",
+     "feedback": "Reported the relative error as if it were the absolute error."
+    },
+    {
+     "option": "B",
+     "error_id": "no_powers",
+     "feedback": "Added the relative errors without multiplying each by its power."
+    },
+    {
+     "option": "C",
+     "error_id": "quadrature",
+     "feedback": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the relative error of each measured quantity.",
+     "answer_tex": "\\Delta h/h = 0.001144,\\ \\Delta t/t = 0.002358",
+     "slips": []
+    },
+    {
+     "say": "Multiply each by the size of its power and add (maximum error).",
+     "answer_tex": "1\\times0.001144 + 2\\times0.002358",
+     "slips": [
+      {
+       "value_tex": "0.003503",
+       "why": "Added the relative errors without multiplying each by its power."
+      },
+      {
+       "value_tex": "0.004854",
+       "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+      },
+      {
+       "value_tex": "0.003573",
+       "why": "Subtracted the relative errors of quantities in the denominator."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "5.7\\times 10^{-2}\\ \\text{m s}^{-2}",
+     "slips": []
+    }
+   ],
+   "seed": 100004,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "18",
+  "question_text": "A mass oscillates on a spring with spring constant found using $k = \\frac{4\\pi^2 m}{T^2}$. The measured values are $m = (203 \\pm 1)\\ \\text{g}$ and $T = (1.18 \\pm 0.01)\\ \\text{s}$. What is the maximum percentage error in the spring constant?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$1.2\\%$",
+    "$1.3\\%$",
+    "$1.8\\%$",
+    "$2.2\\%$"
+   ],
+   "correct_answer": "$2.2\\%$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$1.2\\%$"
+   },
+   {
+    "label": "B",
+    "text": "$1.3\\%$"
+   },
+   {
+    "label": "C",
+    "text": "$1.8\\%$"
+   },
+   {
+    "label": "D",
+    "text": "$2.2\\%$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 2.19%.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the relative error of each measured quantity. $\\Delta m/m = 0.004926,\\ \\Delta T/T = 0.008475$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Multiply each by the size of its power and add (maximum error). $1\\times0.004926 + 2\\times0.008475$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $2.2\\%$"
+    }
+   ],
+   "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "err_prop",
+   "variant": "percent",
+   "rule_ids": [
+    "PHY-UM-10"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "measured_quantities": 2,
+    "max_abs_power": 2.0,
+    "fractional_power": false,
+    "inverse": false,
+    "interpretive": false
+   },
+   "signature": "err_prop:percent:spring_k",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "signed",
+     "feedback": "Subtracted the relative errors of quantities in the denominator."
+    },
+    {
+     "option": "B",
+     "error_id": "no_powers",
+     "feedback": "Added the relative errors without multiplying each by its power."
+    },
+    {
+     "option": "C",
+     "error_id": "quadrature",
+     "feedback": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct: relative errors add, each multiplied by the size of its power."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the relative error of each measured quantity.",
+     "answer_tex": "\\Delta m/m = 0.004926,\\ \\Delta T/T = 0.008475",
+     "slips": []
+    },
+    {
+     "say": "Multiply each by the size of its power and add (maximum error).",
+     "answer_tex": "1\\times0.004926 + 2\\times0.008475",
+     "slips": [
+      {
+       "value_tex": "0.0134",
+       "why": "Added the relative errors without multiplying each by its power."
+      },
+      {
+       "value_tex": "0.01765",
+       "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+      },
+      {
+       "value_tex": "0.01202",
+       "why": "Subtracted the relative errors of quantities in the denominator."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "2.2\\%",
+     "slips": []
+    }
+   ],
+   "seed": 100005,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "19",
+  "question_text": "A rectangular sheet of card has length $l = (38.5 \\pm 0.1)\\ \\text{cm}$ and breadth $b = (24.0 \\pm 0.1)\\ \\text{cm}$, with perimeter obtained from $P = 2l + 2b$. What is the perimeter of the sheet with its maximum absolute error?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$(125.0 \\pm 0.1)\\ \\text{cm}$",
+    "$(125.0 \\pm 0.2)\\ \\text{cm}$",
+    "$(125.0 \\pm 0.3)\\ \\text{cm}$",
+    "$(125.0 \\pm 0.4)\\ \\text{cm}$"
+   ],
+   "correct_answer": "$(125.0 \\pm 0.4)\\ \\text{cm}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$(125.0 \\pm 0.1)\\ \\text{cm}$"
+   },
+   {
+    "label": "B",
+    "text": "$(125.0 \\pm 0.2)\\ \\text{cm}$"
+   },
+   {
+    "label": "C",
+    "text": "$(125.0 \\pm 0.3)\\ \\text{cm}$"
+   },
+   {
+    "label": "D",
+    "text": "$(125.0 \\pm 0.4)\\ \\text{cm}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Find the perimeter of the sheet. $P = 125.0$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Combine the maximum errors. $2\\times0.1 + 2\\times0.1$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $(125.0 \\pm 0.4)\\ \\text{cm}$"
+    }
+   ],
+   "common_mistake": "Subtracting the error of a reading that is subtracted."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "abs_unc",
+   "variant": "multiplier",
+   "rule_ids": [
+    "PHY-UM-09"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "readings": 2,
+    "has_subtraction": false,
+    "multiplier": true,
+    "relative_insight": false
+   },
+   "signature": "abs_unc:multiplier:perimeter",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "largest_only",
+     "feedback": "Took only the largest single error."
+    },
+    {
+     "option": "B",
+     "error_id": "ignore_coeff",
+     "feedback": "Added the errors but ignored the factor multiplying the readings."
+    },
+    {
+     "option": "C",
+     "error_id": "quadrature",
+     "feedback": "Combined the errors in quadrature, which gives a typical rather than the maximum error."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct: in a sum or difference the maximum absolute errors add (scaled by any factor)."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Find the perimeter of the sheet.",
+     "answer_tex": "P = 125.0",
+     "slips": []
+    },
+    {
+     "say": "Combine the maximum errors.",
+     "answer_tex": "2\\times0.1 + 2\\times0.1",
+     "slips": [
+      {
+       "value_tex": "0.4",
+       "why": "Subtracted the error of the reading that is subtracted."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "(125.0 \\pm 0.4)\\ \\text{cm}",
+     "slips": []
+    }
+   ],
+   "seed": 100000,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "20",
+  "question_text": "The length and breadth of a rectangular card sheet are $l = (23.0 \\pm 0.1)\\ \\text{cm}$ and $b = (13.8 \\pm 0.1)\\ \\text{cm}$. The perimeter is obtained using $P = 2l + 2b$. What is the perimeter of the sheet with its maximum absolute error?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$(73.6 \\pm 0.1)\\ \\text{cm}$",
+    "$(73.6 \\pm 0.2)\\ \\text{cm}$",
+    "$(73.6 \\pm 0.3)\\ \\text{cm}$",
+    "$(73.6 \\pm 0.4)\\ \\text{cm}$"
+   ],
+   "correct_answer": "$(73.6 \\pm 0.4)\\ \\text{cm}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$(73.6 \\pm 0.1)\\ \\text{cm}$"
+   },
+   {
+    "label": "B",
+    "text": "$(73.6 \\pm 0.2)\\ \\text{cm}$"
+   },
+   {
+    "label": "C",
+    "text": "$(73.6 \\pm 0.3)\\ \\text{cm}$"
+   },
+   {
+    "label": "D",
+    "text": "$(73.6 \\pm 0.4)\\ \\text{cm}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Find the perimeter of the sheet. $P = 73.6$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Combine the maximum errors. $2\\times0.1 + 2\\times0.1$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $(73.6 \\pm 0.4)\\ \\text{cm}$"
+    }
+   ],
+   "common_mistake": "Subtracting the error of a reading that is subtracted."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "abs_unc",
+   "variant": "multiplier",
+   "rule_ids": [
+    "PHY-UM-09"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "readings": 2,
+    "has_subtraction": false,
+    "multiplier": true,
+    "relative_insight": false
+   },
+   "signature": "abs_unc:multiplier:perimeter",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "largest_only",
+     "feedback": "Took only the largest single error."
+    },
+    {
+     "option": "B",
+     "error_id": "ignore_coeff",
+     "feedback": "Added the errors but ignored the factor multiplying the readings."
+    },
+    {
+     "option": "C",
+     "error_id": "quadrature",
+     "feedback": "Combined the errors in quadrature, which gives a typical rather than the maximum error."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct: in a sum or difference the maximum absolute errors add (scaled by any factor)."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Find the perimeter of the sheet.",
+     "answer_tex": "P = 73.6",
+     "slips": []
+    },
+    {
+     "say": "Combine the maximum errors.",
+     "answer_tex": "2\\times0.1 + 2\\times0.1",
+     "slips": [
+      {
+       "value_tex": "0.4",
+       "why": "Subtracted the error of the reading that is subtracted."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "(73.6 \\pm 0.4)\\ \\text{cm}",
+     "slips": []
+    }
+   ],
+   "seed": 100001,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "21",
+  "question_text": "The extension of a spring is found from the loaded length $l_2 = (32.2 \\pm 0.1)\\ \\text{cm}$ and the unloaded length $l_1 = (30.2 \\pm 0.1)\\ \\text{cm}$ using $x = l_2 - l_1$. What is the maximum percentage error in the extension of the spring?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.3\\%$",
+    "$0.6\\%$",
+    "$10.0\\%$",
+    "$20.0\\%$"
+   ],
+   "correct_answer": "$10.0\\%$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.3\\%$"
+   },
+   {
+    "label": "B",
+    "text": "$0.6\\%$"
+   },
+   {
+    "label": "C",
+    "text": "$10.0\\%$"
+   },
+   {
+    "label": "D",
+    "text": "$20.0\\%$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Find the extension of the spring. $x = 2.0$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Combine the maximum errors. $0.1 + 0.1$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $10.0\\%$"
+    }
+   ],
+   "common_mistake": "Subtracting the error of a reading that is subtracted."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "abs_unc",
+   "variant": "pct_difference",
+   "rule_ids": [
+    "PHY-UM-09"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "readings": 2,
+    "has_subtraction": true,
+    "multiplier": false,
+    "relative_insight": true
+   },
+   "signature": "abs_unc:pct_difference:extension",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "sum_base",
+     "feedback": "Divided the error by the sum of the readings."
+    },
+    {
+     "option": "B",
+     "error_id": "add_relative",
+     "feedback": "Added the percentage errors of the two readings, as for a product."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: the absolute errors add, then divide by the (small) difference."
+    },
+    {
+     "option": "D",
+     "error_id": "full_range",
+     "feedback": "Used the full spread of possible differences instead of the ± error."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Find the extension of the spring.",
+     "answer_tex": "x = 2.0",
+     "slips": []
+    },
+    {
+     "say": "Combine the maximum errors.",
+     "answer_tex": "0.1 + 0.1",
+     "slips": [
+      {
+       "value_tex": "0.0",
+       "why": "Subtracted the error of the reading that is subtracted."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "10.0\\%",
+     "slips": []
+    }
+   ],
+   "seed": 100002,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "22",
+  "question_text": "A toy car moves between marks while a stopwatch is running. The reading at the start is $t_1 = (70.5 \\pm 0.1)\\ \\text{s}$ and the reading at the finish is $t_2 = (71.3 \\pm 0.1)\\ \\text{s}$, with the time taken given by $t = t_2 - t_1$. What is the maximum percentage error in the time taken?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.1\\%$",
+    "$0.3\\%$",
+    "$25.0\\%$",
+    "$50.0\\%$"
+   ],
+   "correct_answer": "$25.0\\%$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.1\\%$"
+   },
+   {
+    "label": "B",
+    "text": "$0.3\\%$"
+   },
+   {
+    "label": "C",
+    "text": "$25.0\\%$"
+   },
+   {
+    "label": "D",
+    "text": "$50.0\\%$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Find the time taken. $t = 0.8$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Combine the maximum errors. $0.1 + 0.1$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $25.0\\%$"
+    }
+   ],
+   "common_mistake": "Subtracting the error of a reading that is subtracted."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "abs_unc",
+   "variant": "pct_difference",
+   "rule_ids": [
+    "PHY-UM-09"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "readings": 2,
+    "has_subtraction": true,
+    "multiplier": false,
+    "relative_insight": true
+   },
+   "signature": "abs_unc:pct_difference:time_interval",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "sum_base",
+     "feedback": "Divided the error by the sum of the readings."
+    },
+    {
+     "option": "B",
+     "error_id": "add_relative",
+     "feedback": "Added the percentage errors of the two readings, as for a product."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: the absolute errors add, then divide by the (small) difference."
+    },
+    {
+     "option": "D",
+     "error_id": "full_range",
+     "feedback": "Used the full spread of possible differences instead of the ± error."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Find the time taken.",
+     "answer_tex": "t = 0.8",
+     "slips": []
+    },
+    {
+     "say": "Combine the maximum errors.",
+     "answer_tex": "0.1 + 0.1",
+     "slips": [
+      {
+       "value_tex": "0.0",
+       "why": "Subtracted the error of the reading that is subtracted."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "25.0\\%",
+     "slips": []
+    }
+   ],
+   "seed": 100003,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "23",
+  "question_text": "A toy car is timed between marks using a running stopwatch. The stopwatch reading at the finish is $t_2 = (49.0 \\pm 0.1)\\ \\text{s}$ and the stopwatch reading at the start is $t_1 = (46.3 \\pm 0.1)\\ \\text{s}$, and the time taken is found using $t = t_2 - t_1$. What is the maximum percentage error in the time taken?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$0.2\\%$",
+    "$0.4\\%$",
+    "$7.4\\%$",
+    "$14.8\\%$"
+   ],
+   "correct_answer": "$7.4\\%$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$0.2\\%$"
+   },
+   {
+    "label": "B",
+    "text": "$0.4\\%$"
+   },
+   {
+    "label": "C",
+    "text": "$7.4\\%$"
+   },
+   {
+    "label": "D",
+    "text": "$14.8\\%$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Find the time taken. $t = 2.7$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Combine the maximum errors. $0.1 + 0.1$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $7.4\\%$"
+    }
+   ],
+   "common_mistake": "Subtracting the error of a reading that is subtracted."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "abs_unc",
+   "variant": "pct_difference",
+   "rule_ids": [
+    "PHY-UM-09"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "readings": 2,
+    "has_subtraction": true,
+    "multiplier": false,
+    "relative_insight": true
+   },
+   "signature": "abs_unc:pct_difference:time_interval",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "sum_base",
+     "feedback": "Divided the error by the sum of the readings."
+    },
+    {
+     "option": "B",
+     "error_id": "add_relative",
+     "feedback": "Added the percentage errors of the two readings, as for a product."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: the absolute errors add, then divide by the (small) difference."
+    },
+    {
+     "option": "D",
+     "error_id": "full_range",
+     "feedback": "Used the full spread of possible differences instead of the ± error."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Find the time taken.",
+     "answer_tex": "t = 2.7",
+     "slips": []
+    },
+    {
+     "say": "Combine the maximum errors.",
+     "answer_tex": "0.1 + 0.1",
+     "slips": [
+      {
+       "value_tex": "0.0",
+       "why": "Subtracted the error of the reading that is subtracted."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "7.4\\%",
+     "slips": []
+    }
+   ],
+   "seed": 100004,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "24",
+  "question_text": "For a rectangular sheet of card, the length and breadth are $l = (30.5 \\pm 0.1)\\ \\text{cm}$ and $b = (11.7 \\pm 0.1)\\ \\text{cm}$. The perimeter is calculated using $P = 2l + 2b$. What is the perimeter of the sheet with its maximum absolute error?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$(84.4 \\pm 0.1)\\ \\text{cm}$",
+    "$(84.4 \\pm 0.2)\\ \\text{cm}$",
+    "$(84.4 \\pm 0.3)\\ \\text{cm}$",
+    "$(84.4 \\pm 0.4)\\ \\text{cm}$"
+   ],
+   "correct_answer": "$(84.4 \\pm 0.4)\\ \\text{cm}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$(84.4 \\pm 0.1)\\ \\text{cm}$"
+   },
+   {
+    "label": "B",
+    "text": "$(84.4 \\pm 0.2)\\ \\text{cm}$"
+   },
+   {
+    "label": "C",
+    "text": "$(84.4 \\pm 0.3)\\ \\text{cm}$"
+   },
+   {
+    "label": "D",
+    "text": "$(84.4 \\pm 0.4)\\ \\text{cm}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Find the perimeter of the sheet. $P = 84.4$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Combine the maximum errors. $2\\times0.1 + 2\\times0.1$"
+    },
+    {
+     "step_number": 3,
+     "title": "Step 3",
+     "text": "Answer. $(84.4 \\pm 0.4)\\ \\text{cm}$"
+    }
+   ],
+   "common_mistake": "Subtracting the error of a reading that is subtracted."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "abs_unc",
+   "variant": "multiplier",
+   "rule_ids": [
+    "PHY-UM-09"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "readings": 2,
+    "has_subtraction": false,
+    "multiplier": true,
+    "relative_insight": false
+   },
+   "signature": "abs_unc:multiplier:perimeter",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "largest_only",
+     "feedback": "Took only the largest single error."
+    },
+    {
+     "option": "B",
+     "error_id": "ignore_coeff",
+     "feedback": "Added the errors but ignored the factor multiplying the readings."
+    },
+    {
+     "option": "C",
+     "error_id": "quadrature",
+     "feedback": "Combined the errors in quadrature, which gives a typical rather than the maximum error."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct: in a sum or difference the maximum absolute errors add (scaled by any factor)."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Find the perimeter of the sheet.",
+     "answer_tex": "P = 84.4",
+     "slips": []
+    },
+    {
+     "say": "Combine the maximum errors.",
+     "answer_tex": "2\\times0.1 + 2\\times0.1",
+     "slips": [
+      {
+       "value_tex": "0.4",
+       "why": "Subtracted the error of the reading that is subtracted."
+      }
+     ]
+    },
+    {
+     "say": "Answer.",
+     "answer_tex": "(84.4 \\pm 0.4)\\ \\text{cm}",
+     "slips": []
+    }
+   ],
+   "seed": 100005,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "25",
+  "question_text": "A rod has original length $l_1 = 86.9\\ \\text{cm}$, the piece cut off has length $l_2 = 0.81\\ \\text{cm}$, and the saw cut removes width $l_3 = 0.055\\ \\text{cm}$, with the remaining length given by $x = l_1 - l_2 - l_3$. What is the length left after trimming, reported with the correct number of significant figures?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$86.0\\ \\text{cm}$",
+    "$86\\ \\text{cm}$",
+    "$86.035\\ \\text{cm}$",
+    "$86.04\\ \\text{cm}$"
+   ],
+   "correct_answer": "$86.0\\ \\text{cm}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$86.0\\ \\text{cm}$"
+   },
+   {
+    "label": "B",
+    "text": "$86\\ \\text{cm}$"
+   },
+   {
+    "label": "C",
+    "text": "$86.035\\ \\text{cm}$"
+   },
+   {
+    "label": "D",
+    "text": "$86.04\\ \\text{cm}$"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Calculate the result. $86.0350$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences. $86.0$"
+    }
+   ],
+   "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "sigfig",
+   "variant": "sum",
+   "rule_ids": [
+    "PHY-UM-05"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "operation": "sum",
+    "inputs": 3,
+    "two_rules_in_sequence": false
+   },
+   "signature": "sigfig:sum:trimmed_rod",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "B",
+     "error_id": "sf_rule",
+     "feedback": "Used the significant-figure rule, which applies to products, not sums."
+    },
+    {
+     "option": "C",
+     "error_id": "most_precise",
+     "feedback": "Kept the decimal places of the MOST precise term."
+    },
+    {
+     "option": "D",
+     "error_id": "one_extra",
+     "feedback": "Kept one decimal place too many."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Calculate the result.",
+     "answer_tex": "86.0350",
+     "slips": []
+    },
+    {
+     "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+     "answer_tex": "86.0",
+     "slips": [
+      {
+       "value_tex": "86",
+       "why": "Used the significant-figure rule, which applies to products, not sums."
+      },
+      {
+       "value_tex": "86.035",
+       "why": "Kept the decimal places of the MOST precise term."
+      },
+      {
+       "value_tex": "86.04",
+       "why": "Kept one decimal place too many."
+      }
+     ]
+    }
+   ],
+   "seed": 100000,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "26",
+  "question_text": "The length of the rod is $l_1 = 14.0\\ \\text{cm}$, the length of the end cap is $l_2 = 0.71\\ \\text{cm}$ and the thickness of the washer is $l_3 = 0.094\\ \\text{cm}$. The total length is obtained using $L = l_1 + l_2 + l_3$. What is the total length of the assembly, reported with the correct number of significant figures?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$14.8\\ \\text{cm}$",
+    "$15\\ \\text{cm}$",
+    "$14.804\\ \\text{cm}$",
+    "$14.80\\ \\text{cm}$"
+   ],
+   "correct_answer": "$14.8\\ \\text{cm}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$14.8\\ \\text{cm}$"
+   },
+   {
+    "label": "B",
+    "text": "$15\\ \\text{cm}$"
+   },
+   {
+    "label": "C",
+    "text": "$14.804\\ \\text{cm}$"
+   },
+   {
+    "label": "D",
+    "text": "$14.80\\ \\text{cm}$"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Calculate the result. $14.8040$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences. $14.8$"
+    }
+   ],
+   "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "sigfig",
+   "variant": "sum",
+   "rule_ids": [
+    "PHY-UM-05"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "operation": "sum",
+    "inputs": 3,
+    "two_rules_in_sequence": false
+   },
+   "signature": "sigfig:sum:rod_assembly",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "B",
+     "error_id": "sf_rule",
+     "feedback": "Used the significant-figure rule, which applies to products, not sums."
+    },
+    {
+     "option": "C",
+     "error_id": "most_precise",
+     "feedback": "Kept the decimal places of the MOST precise term."
+    },
+    {
+     "option": "D",
+     "error_id": "one_extra",
+     "feedback": "Kept one decimal place too many."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Calculate the result.",
+     "answer_tex": "14.8040",
+     "slips": []
+    },
+    {
+     "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+     "answer_tex": "14.8",
+     "slips": [
+      {
+       "value_tex": "15",
+       "why": "Used the significant-figure rule, which applies to products, not sums."
+      },
+      {
+       "value_tex": "14.804",
+       "why": "Kept the decimal places of the MOST precise term."
+      },
+      {
+       "value_tex": "14.80",
+       "why": "Kept one decimal place too many."
+      }
+     ]
+    }
+   ],
+   "seed": 100001,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "27",
+  "question_text": "A rod of original length $l_1 = 55.8\\ \\text{cm}$ is trimmed by cutting off length $l_2 = 0.21\\ \\text{cm}$ from the end with a saw of cut width $l_3 = 0.039\\ \\text{cm}$, where the remaining length is given by $x = l_1 - l_2 - l_3$. What is the length left after trimming, reported with the correct number of significant figures?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$55.6\\ \\text{cm}$",
+    "$56\\ \\text{cm}$",
+    "$55.551\\ \\text{cm}$",
+    "$55.55\\ \\text{cm}$"
+   ],
+   "correct_answer": "$55.6\\ \\text{cm}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$55.6\\ \\text{cm}$"
+   },
+   {
+    "label": "B",
+    "text": "$56\\ \\text{cm}$"
+   },
+   {
+    "label": "C",
+    "text": "$55.551\\ \\text{cm}$"
+   },
+   {
+    "label": "D",
+    "text": "$55.55\\ \\text{cm}$"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Calculate the result. $55.5510$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences. $55.6$"
+    }
+   ],
+   "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "sigfig",
+   "variant": "sum",
+   "rule_ids": [
+    "PHY-UM-05"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "operation": "sum",
+    "inputs": 3,
+    "two_rules_in_sequence": false
+   },
+   "signature": "sigfig:sum:trimmed_rod",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "B",
+     "error_id": "sf_rule",
+     "feedback": "Used the significant-figure rule, which applies to products, not sums."
+    },
+    {
+     "option": "C",
+     "error_id": "most_precise",
+     "feedback": "Kept the decimal places of the MOST precise term."
+    },
+    {
+     "option": "D",
+     "error_id": "one_extra",
+     "feedback": "Kept one decimal place too many."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Calculate the result.",
+     "answer_tex": "55.5510",
+     "slips": []
+    },
+    {
+     "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+     "answer_tex": "55.6",
+     "slips": [
+      {
+       "value_tex": "56",
+       "why": "Used the significant-figure rule, which applies to products, not sums."
+      },
+      {
+       "value_tex": "55.551",
+       "why": "Kept the decimal places of the MOST precise term."
+      },
+      {
+       "value_tex": "55.55",
+       "why": "Kept one decimal place too many."
+      }
+     ]
+    }
+   ],
+   "seed": 100002,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "28",
+  "question_text": "The mass of the beaker is $m_1 = 73.0\\ \\text{g}$, the mass of the salt is $m_2 = 0.89\\ \\text{g}$ and the mass of the dye is $m_3 = 0.033\\ \\text{g}$. Using $M = m_1 + m_2 + m_3$, what is the total mass reported with the correct number of significant figures?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$73.9\\ \\text{g}$",
+    "$73.92\\ \\text{g}$",
+    "$73.923\\ \\text{g}$",
+    "$74\\ \\text{g}$"
+   ],
+   "correct_answer": "$73.9\\ \\text{g}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$73.9\\ \\text{g}$"
+   },
+   {
+    "label": "B",
+    "text": "$73.92\\ \\text{g}$"
+   },
+   {
+    "label": "C",
+    "text": "$73.923\\ \\text{g}$"
+   },
+   {
+    "label": "D",
+    "text": "$74\\ \\text{g}$"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Calculate the result. $73.9230$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences. $73.9$"
+    }
+   ],
+   "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "sigfig",
+   "variant": "sum",
+   "rule_ids": [
+    "PHY-UM-05"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "operation": "sum",
+    "inputs": 3,
+    "two_rules_in_sequence": false
+   },
+   "signature": "sigfig:sum:lab_mass",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "B",
+     "error_id": "one_extra",
+     "feedback": "Kept one decimal place too many."
+    },
+    {
+     "option": "C",
+     "error_id": "most_precise",
+     "feedback": "Kept the decimal places of the MOST precise term."
+    },
+    {
+     "option": "D",
+     "error_id": "sf_rule",
+     "feedback": "Used the significant-figure rule, which applies to products, not sums."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Calculate the result.",
+     "answer_tex": "73.9230",
+     "slips": []
+    },
+    {
+     "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+     "answer_tex": "73.9",
+     "slips": [
+      {
+       "value_tex": "74",
+       "why": "Used the significant-figure rule, which applies to products, not sums."
+      },
+      {
+       "value_tex": "73.923",
+       "why": "Kept the decimal places of the MOST precise term."
+      },
+      {
+       "value_tex": "73.92",
+       "why": "Kept one decimal place too many."
+      }
+     ]
+    }
+   ],
+   "seed": 100003,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "29",
+  "question_text": "The lengths of a rod, an end cap and a washer in an assembly are $l_1 = 24.4\\ \\text{cm}$, $l_2 = 0.33\\ \\text{cm}$ and $l_3 = 0.038\\ \\text{cm}$. If the total length is given by $L = l_1 + l_2 + l_3$, what is the total length of the assembly reported with the correct number of significant figures?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$24.77\\ \\text{cm}$",
+    "$25\\ \\text{cm}$",
+    "$24.8\\ \\text{cm}$",
+    "$24.768\\ \\text{cm}$"
+   ],
+   "correct_answer": "$24.8\\ \\text{cm}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$24.77\\ \\text{cm}$"
+   },
+   {
+    "label": "B",
+    "text": "$25\\ \\text{cm}$"
+   },
+   {
+    "label": "C",
+    "text": "$24.8\\ \\text{cm}$"
+   },
+   {
+    "label": "D",
+    "text": "$24.768\\ \\text{cm}$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Calculate the result. $24.7680$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences. $24.8$"
+    }
+   ],
+   "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "sigfig",
+   "variant": "sum",
+   "rule_ids": [
+    "PHY-UM-05"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "operation": "sum",
+    "inputs": 3,
+    "two_rules_in_sequence": false
+   },
+   "signature": "sigfig:sum:rod_assembly",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "one_extra",
+     "feedback": "Kept one decimal place too many."
+    },
+    {
+     "option": "B",
+     "error_id": "sf_rule",
+     "feedback": "Used the significant-figure rule, which applies to products, not sums."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "D",
+     "error_id": "most_precise",
+     "feedback": "Kept the decimal places of the MOST precise term."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Calculate the result.",
+     "answer_tex": "24.7680",
+     "slips": []
+    },
+    {
+     "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+     "answer_tex": "24.8",
+     "slips": [
+      {
+       "value_tex": "25",
+       "why": "Used the significant-figure rule, which applies to products, not sums."
+      },
+      {
+       "value_tex": "24.768",
+       "why": "Kept the decimal places of the MOST precise term."
+      },
+      {
+       "value_tex": "24.77",
+       "why": "Kept one decimal place too many."
+      }
+     ]
+    }
+   ],
+   "seed": 100004,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "30",
+  "question_text": "The mass of the beaker is $m_1 = 86.4\\ \\text{g}$, the mass of the salt is $m_2 = 0.63\\ \\text{g}$ and the mass of the dye is $m_3 = 0.019\\ \\text{g}$, with total mass given by $M = m_1 + m_2 + m_3$. What is the total mass, reported with the correct number of significant figures?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$87.049\\ \\text{g}$",
+    "$87\\ \\text{g}$",
+    "$87.05\\ \\text{g}$",
+    "$87.0\\ \\text{g}$"
+   ],
+   "correct_answer": "$87.0\\ \\text{g}$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$87.049\\ \\text{g}$"
+   },
+   {
+    "label": "B",
+    "text": "$87\\ \\text{g}$"
+   },
+   {
+    "label": "C",
+    "text": "$87.05\\ \\text{g}$"
+   },
+   {
+    "label": "D",
+    "text": "$87.0\\ \\text{g}$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Calculate the result. $87.0490$"
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences. $87.0$"
+    }
+   ],
+   "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "sigfig",
+   "variant": "sum",
+   "rule_ids": [
+    "PHY-UM-05"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "operation": "sum",
+    "inputs": 3,
+    "two_rules_in_sequence": false
+   },
+   "signature": "sigfig:sum:lab_mass",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "most_precise",
+     "feedback": "Kept the decimal places of the MOST precise term."
+    },
+    {
+     "option": "B",
+     "error_id": "sf_rule",
+     "feedback": "Used the significant-figure rule, which applies to products, not sums."
+    },
+    {
+     "option": "C",
+     "error_id": "one_extra",
+     "feedback": "Kept one decimal place too many."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Calculate the result.",
+     "answer_tex": "87.0490",
+     "slips": []
+    },
+    {
+     "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+     "answer_tex": "87.0",
+     "slips": [
+      {
+       "value_tex": "87",
+       "why": "Used the significant-figure rule, which applies to products, not sums."
+      },
+      {
+       "value_tex": "87.049",
+       "why": "Kept the decimal places of the MOST precise term."
+      },
+      {
+       "value_tex": "87.05",
+       "why": "Kept one decimal place too many."
+      }
+     ]
+    }
+   ],
+   "seed": 100005,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "31",
+  "question_text": "A dimensionally correct relation $F = a\\,e^{-bx}$ is proposed for a force that changes with distance, where $F$ is a force, $x$ is a distance and $a$, $b$ are constants. What are the dimensions of $ab$?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$[M^{2} L T^{-4}]$",
+    "$[M T^{-2}]$",
+    "$[M L^{2} T^{-2}]$",
+    "$[L^{-1}]$"
+   ],
+   "correct_answer": "$[M T^{-2}]$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$[M^{2} L T^{-4}]$"
+   },
+   {
+    "label": "B",
+    "text": "$[M T^{-2}]$"
+   },
+   {
+    "label": "C",
+    "text": "$[M L^{2} T^{-2}]$"
+   },
+   {
+    "label": "D",
+    "text": "$[L^{-1}]$"
+   }
+  ],
+  "correct_answer": "B",
+  "answer_key": "B",
+  "explanation": {
+   "summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Find the dimensions of the constants, then of ab. $[M T^{-2}]$"
+    }
+   ],
+   "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_const",
+   "variant": "exp_decay",
+   "rule_ids": [
+    "PHY-UM-15"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "exp_decay",
+    "transcendental": true,
+    "combination": "ab",
+    "lhs": "force"
+   },
+   "signature": "dim_const:exp_decay:x:force",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "arg_dimensional",
+     "feedback": "Gave the argument of the function the dimensions of the left-hand side; it must be dimensionless."
+    },
+    {
+     "option": "B",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "C",
+     "error_id": "inverted",
+     "feedback": "Worked out a/b instead of ab."
+    },
+    {
+     "option": "D",
+     "error_id": "lhs_ignored",
+     "feedback": "Took a as dimensionless (ignored the left-hand side)."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Find the dimensions of the constants, then of ab.",
+     "answer_tex": "[M T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[M L^{2} T^{-2}]",
+       "why": "Worked out a/b instead of ab."
+      },
+      {
+       "value_tex": "[M^{2} L T^{-4}]",
+       "why": "Gave the argument of the function the dimensions of the left-hand side; it must be dimensionless."
+      },
+      {
+       "value_tex": "[L^{-1}]",
+       "why": "Took a as dimensionless (ignored the left-hand side)."
+      }
+     ]
+    }
+   ],
+   "seed": 100000,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "32",
+  "question_text": "A dimensionally correct relation $v = a\\,e^{-bt}$ is proposed, where $v$ is a speed, $t$ is a time and $a$, $b$ are constants. What are the dimensions of $ab$?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$[L]$",
+    "$[L^{2} T^{-3}]$",
+    "$[L T^{-2}]$",
+    "$[T^{-1}]$"
+   ],
+   "correct_answer": "$[L T^{-2}]$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$[L]$"
+   },
+   {
+    "label": "B",
+    "text": "$[L^{2} T^{-3}]$"
+   },
+   {
+    "label": "C",
+    "text": "$[L T^{-2}]$"
+   },
+   {
+    "label": "D",
+    "text": "$[T^{-1}]$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Find the dimensions of the constants, then of ab. $[L T^{-2}]$"
+    }
+   ],
+   "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_const",
+   "variant": "exp_decay",
+   "rule_ids": [
+    "PHY-UM-15"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "exp_decay",
+    "transcendental": true,
+    "combination": "ab",
+    "lhs": "speed"
+   },
+   "signature": "dim_const:exp_decay:t:speed",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "inverted",
+     "feedback": "Worked out a/b instead of ab."
+    },
+    {
+     "option": "B",
+     "error_id": "arg_dimensional",
+     "feedback": "Gave the argument of the function the dimensions of the left-hand side; it must be dimensionless."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "D",
+     "error_id": "lhs_ignored",
+     "feedback": "Took a as dimensionless (ignored the left-hand side)."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Find the dimensions of the constants, then of ab.",
+     "answer_tex": "[L T^{-2}]",
+     "slips": [
+      {
+       "value_tex": "[L]",
+       "why": "Worked out a/b instead of ab."
+      },
+      {
+       "value_tex": "[L^{2} T^{-3}]",
+       "why": "Gave the argument of the function the dimensions of the left-hand side; it must be dimensionless."
+      },
+      {
+       "value_tex": "[T^{-1}]",
+       "why": "Took a as dimensionless (ignored the left-hand side)."
+      }
+     ]
+    }
+   ],
+   "seed": 100001,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "33",
+  "question_text": "A dimensionally correct relation $l = \\dfrac{a}{b + x}$ is proposed for a length that varies with distance, where $l$ is a length, $x$ is a distance and $a$, $b$ are constants. What are the dimensions of $ab$?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$[L^{2}]$",
+    "$[L^{3}]$",
+    "$[L^{-3}]$",
+    "$[L]$"
+   ],
+   "correct_answer": "$[L^{3}]$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$[L^{2}]$"
+   },
+   {
+    "label": "B",
+    "text": "$[L^{3}]$"
+   },
+   {
+    "label": "C",
+    "text": "$[L^{-3}]$"
+   },
+   {
+    "label": "D",
+    "text": "$[L]$"
+   }
+  ],
+  "correct_answer": "B",
+  "answer_key": "B",
+  "explanation": {
+   "summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Find the dimensions of the constants, then of ab. $[L^{3}]$"
+    }
+   ],
+   "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_const",
+   "variant": "shift_recip",
+   "rule_ids": [
+    "PHY-UM-14"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "shift_recip",
+    "transcendental": false,
+    "combination": "ab",
+    "lhs": "length"
+   },
+   "signature": "dim_const:shift_recip:x:length",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "one_term_a",
+     "feedback": "Gave a the dimensions of the left-hand side instead of making its term match."
+    },
+    {
+     "option": "B",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "C",
+     "error_id": "all_signs",
+     "feedback": "Got every power with the wrong sign."
+    },
+    {
+     "option": "D",
+     "error_id": "inverted",
+     "feedback": "Worked out a/b instead of ab."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Find the dimensions of the constants, then of ab.",
+     "answer_tex": "[L^{3}]",
+     "slips": [
+      {
+       "value_tex": "[L]",
+       "why": "Worked out a/b instead of ab."
+      },
+      {
+       "value_tex": "[L^{2}]",
+       "why": "Gave a the dimensions of the left-hand side instead of making its term match."
+      },
+      {
+       "value_tex": "[L^{-3}]",
+       "why": "Got every power with the wrong sign."
+      }
+     ]
+    }
+   ],
+   "seed": 100002,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "34",
+  "question_text": "The relation $v = a\\sin(bx - ct)$ is proposed and is dimensionally correct, where $v$ is a speed, $x$ is a distance, $t$ is a time and $a$, $b$ and $c$ are constants. What are the dimensions of $c/b$?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$[L^{-1} T]$",
+    "$[L T^{-2}]$",
+    "$[L T]$",
+    "$[L T^{-1}]$"
+   ],
+   "correct_answer": "$[L T^{-1}]$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$[L^{-1} T]$"
+   },
+   {
+    "label": "B",
+    "text": "$[L T^{-2}]$"
+   },
+   {
+    "label": "C",
+    "text": "$[L T]$"
+   },
+   {
+    "label": "D",
+    "text": "$[L T^{-1}]$"
+   }
+  ],
+  "correct_answer": "D",
+  "answer_key": "D",
+  "explanation": {
+   "summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Find the dimensions of the constants, then of c/b. $[L T^{-1}]$"
+    }
+   ],
+   "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_const",
+   "variant": "wave",
+   "rule_ids": [
+    "PHY-UM-15"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "wave",
+    "transcendental": true,
+    "combination": "c/b",
+    "lhs": "speed"
+   },
+   "signature": "dim_const:wave:x:speed",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "inverted",
+     "feedback": "Worked out b/c instead of c/b."
+    },
+    {
+     "option": "B",
+     "error_id": "arg_dimensional",
+     "feedback": "Gave the argument (bx - ct) the dimensions of the left-hand side."
+    },
+    {
+     "option": "C",
+     "error_id": "sign",
+     "feedback": "Dropped the minus sign of a power."
+    },
+    {
+     "option": "D",
+     "error_id": null,
+     "feedback": "Correct."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Find the dimensions of the constants, then of c/b.",
+     "answer_tex": "[L T^{-1}]",
+     "slips": [
+      {
+       "value_tex": "[L^{-1} T]",
+       "why": "Worked out b/c instead of c/b."
+      },
+      {
+       "value_tex": "[L T^{-2}]",
+       "why": "Gave the argument (bx - ct) the dimensions of the left-hand side."
+      },
+      {
+       "value_tex": "[L T]",
+       "why": "Dropped the minus sign of a power."
+      }
+     ]
+    }
+   ],
+   "seed": 100003,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "35",
+  "question_text": "A dimensionally correct relation $F = ax + bx^2$ is proposed for force varying with distance, where $F$ is a force, $x$ is a distance and $a$, $b$ are constants. What are the dimensions of $a/b$?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$[L]$",
+    "$[L^{-1}]$",
+    "$[M^{2} L^{-1} T^{-4}]$",
+    "$[L^{2}]$"
+   ],
+   "correct_answer": "$[L]$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$[L]$"
+   },
+   {
+    "label": "B",
+    "text": "$[L^{-1}]$"
+   },
+   {
+    "label": "C",
+    "text": "$[M^{2} L^{-1} T^{-4}]$"
+   },
+   {
+    "label": "D",
+    "text": "$[L^{2}]$"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Find the dimensions of the constants, then of a/b. $[L]$"
+    }
+   ],
+   "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_const",
+   "variant": "lin_quad",
+   "rule_ids": [
+    "PHY-UM-14"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "lin_quad",
+    "transcendental": false,
+    "combination": "a/b",
+    "lhs": "force"
+   },
+   "signature": "dim_const:lin_quad:x:force",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "B",
+     "error_id": "inverted",
+     "feedback": "Worked out b/a instead of a/b."
+    },
+    {
+     "option": "C",
+     "error_id": "ratio_product",
+     "feedback": "Worked out ab instead of a/b."
+    },
+    {
+     "option": "D",
+     "error_id": "one_term_a",
+     "feedback": "Gave a the dimensions of the left-hand side instead of making its term match."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Find the dimensions of the constants, then of a/b.",
+     "answer_tex": "[L]",
+     "slips": [
+      {
+       "value_tex": "[L^{-1}]",
+       "why": "Worked out b/a instead of a/b."
+      },
+      {
+       "value_tex": "[L^{2}]",
+       "why": "Gave a the dimensions of the left-hand side instead of making its term match."
+      },
+      {
+       "value_tex": "[M^{2} L^{-1} T^{-4}]",
+       "why": "Worked out ab instead of a/b."
+      }
+     ]
+    }
+   ],
+   "seed": 100004,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "36",
+  "question_text": "A dimensionally correct relation $p = ax + bx^2$ is proposed, where $p$ is a momentum and $x$ is a distance, and $a$, $b$ are constants. What are the dimensions of $a/b$?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "$[L^{-1}]$",
+    "$[M^{2} L^{-1} T^{-2}]$",
+    "$[L]$",
+    "$[L^{2}]$"
+   ],
+   "correct_answer": "$[L]$"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "$[L^{-1}]$"
+   },
+   {
+    "label": "B",
+    "text": "$[M^{2} L^{-1} T^{-2}]$"
+   },
+   {
+    "label": "C",
+    "text": "$[L]$"
+   },
+   {
+    "label": "D",
+    "text": "$[L^{2}]$"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Find the dimensions of the constants, then of a/b. $[L]$"
+    }
+   ],
+   "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_const",
+   "variant": "lin_quad",
+   "rule_ids": [
+    "PHY-UM-14"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "lin_quad",
+    "transcendental": false,
+    "combination": "a/b",
+    "lhs": "momentum"
+   },
+   "signature": "dim_const:lin_quad:x:momentum",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "inverted",
+     "feedback": "Worked out b/a instead of a/b."
+    },
+    {
+     "option": "B",
+     "error_id": "ratio_product",
+     "feedback": "Worked out ab instead of a/b."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct."
+    },
+    {
+     "option": "D",
+     "error_id": "one_term_a",
+     "feedback": "Gave a the dimensions of the left-hand side instead of making its term match."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Find the dimensions of the constants, then of a/b.",
+     "answer_tex": "[L]",
+     "slips": [
+      {
+       "value_tex": "[L^{-1}]",
+       "why": "Worked out b/a instead of a/b."
+      },
+      {
+       "value_tex": "[L^{2}]",
+       "why": "Gave a the dimensions of the left-hand side instead of making its term match."
+      },
+      {
+       "value_tex": "[M^{2} L^{-1} T^{-2}]",
+       "why": "Worked out ab instead of a/b."
+      }
+     ]
+    }
+   ],
+   "seed": 100005,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "37",
+  "question_text": "Which of the following pairs has the same dimensions?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "spring constant $\\times$ extension and force",
+    "force $\\times$ area and energy",
+    "power / time and energy",
+    "mass $\\times$ acceleration and momentum"
+   ],
+   "correct_answer": "spring constant $\\times$ extension and force"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "spring constant $\\times$ extension and force"
+   },
+   {
+    "label": "B",
+    "text": "force $\\times$ area and energy"
+   },
+   {
+    "label": "C",
+    "text": "power / time and energy"
+   },
+   {
+    "label": "D",
+    "text": "mass $\\times$ acceleration and momentum"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of each quantity in every pair."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Compare the powers of M, L and T. $spring constant $\\times$ extension and force$"
+    }
+   ],
+   "common_mistake": "Matching quantities because their names or formulas look related."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_equiv",
+   "variant": "same",
+   "rule_ids": [
+    "PHY-UM-02"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "form": "compound",
+    "true_pairs": 1
+   },
+   "signature": "dim_equiv:same:compound",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Same dimensions: spring constant x extension is [M L T^{-2}]; force is [M L T^{-2}]."
+    },
+    {
+     "option": "B",
+     "error_id": "name_link",
+     "feedback": "Different dimensions: force x area is [M L^{3} T^{-2}]; energy is [M L^{2} T^{-2}]."
+    },
+    {
+     "option": "C",
+     "error_id": "name_link",
+     "feedback": "Different dimensions: power / time is [M L^{2} T^{-4}]; energy is [M L^{2} T^{-2}]."
+    },
+    {
+     "option": "D",
+     "error_id": "name_link",
+     "feedback": "Different dimensions: mass x acceleration is [M L T^{-2}]; momentum is [M L T^{-1}]."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of each quantity in every pair.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Compare the powers of M, L and T.",
+     "answer_tex": "spring constant $\\times$ extension and force",
+     "slips": [
+      {
+       "value_tex": "force $\\times$ area and energy",
+       "why": "Different dimensions: force x area is [M L^{3} T^{-2}]; energy is [M L^{2} T^{-2}]."
+      },
+      {
+       "value_tex": "power / time and energy",
+       "why": "Different dimensions: power / time is [M L^{2} T^{-4}]; energy is [M L^{2} T^{-2}]."
+      },
+      {
+       "value_tex": "mass $\\times$ acceleration and momentum",
+       "why": "Different dimensions: mass x acceleration is [M L T^{-2}]; momentum is [M L T^{-1}]."
+      }
+     ]
+    }
+   ],
+   "seed": 100000,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "38",
+  "question_text": "Which of the following pairs does NOT have the same dimensions?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "surface tension and spring constant",
+    "specific latent heat and gravitational potential",
+    "torque and force",
+    "velocity gradient and frequency"
+   ],
+   "correct_answer": "torque and force"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "surface tension and spring constant"
+   },
+   {
+    "label": "B",
+    "text": "specific latent heat and gravitational potential"
+   },
+   {
+    "label": "C",
+    "text": "torque and force"
+   },
+   {
+    "label": "D",
+    "text": "velocity gradient and frequency"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of each quantity in every pair."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Compare the powers of M, L and T. $torque and force$"
+    }
+   ],
+   "common_mistake": "Matching quantities because their names or formulas look related."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_equiv",
+   "variant": "not_same",
+   "rule_ids": [
+    "PHY-UM-02"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "simple",
+    "true_pairs": 3
+   },
+   "signature": "dim_equiv:not_same:simple",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (both are [M T^{-2}]), so it is not the odd one."
+    },
+    {
+     "option": "B",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (both are [L^{2} T^{-2}]), so it is not the odd one."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Correct: torque has an extra length: [M L^{2} T^{-2}] and [M L T^{-2}]."
+    },
+    {
+     "option": "D",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (both are [T^{-1}]), so it is not the odd one."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of each quantity in every pair.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Compare the powers of M, L and T.",
+     "answer_tex": "torque and force",
+     "slips": [
+      {
+       "value_tex": "surface tension and spring constant",
+       "why": "This pair does have the same dimensions (both are [M T^{-2}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "specific latent heat and gravitational potential",
+       "why": "This pair does have the same dimensions (both are [L^{2} T^{-2}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "velocity gradient and frequency",
+       "why": "This pair does have the same dimensions (both are [T^{-1}]), so it is not the odd one."
+      }
+     ]
+    }
+   ],
+   "seed": 100001,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "39",
+  "question_text": "Which pair does NOT have the same dimensions?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "pressure $\\times$ area and energy",
+    "pressure $\\times$ volume and energy",
+    "spring constant $\\times$ extension and force",
+    "torque $\\times$ angular velocity and power"
+   ],
+   "correct_answer": "pressure $\\times$ area and energy"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "pressure $\\times$ area and energy"
+   },
+   {
+    "label": "B",
+    "text": "pressure $\\times$ volume and energy"
+   },
+   {
+    "label": "C",
+    "text": "spring constant $\\times$ extension and force"
+   },
+   {
+    "label": "D",
+    "text": "torque $\\times$ angular velocity and power"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of each quantity in every pair."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Compare the powers of M, L and T. $pressure $\\times$ area and energy$"
+    }
+   ],
+   "common_mistake": "Matching quantities because their names or formulas look related."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_equiv",
+   "variant": "not_same",
+   "rule_ids": [
+    "PHY-UM-02"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "compound",
+    "true_pairs": 3
+   },
+   "signature": "dim_equiv:not_same:compound",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct: pressure x area is [M L T^{-2}]; energy is [M L^{2} T^{-2}]."
+    },
+    {
+     "option": "B",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (pressure x volume is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+    },
+    {
+     "option": "C",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (spring constant x extension is [M L T^{-2}]; force is [M L T^{-2}]), so it is not the odd one."
+    },
+    {
+     "option": "D",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (torque x angular velocity is [M L^{2} T^{-3}]; power is [M L^{2} T^{-3}]), so it is not the odd one."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of each quantity in every pair.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Compare the powers of M, L and T.",
+     "answer_tex": "pressure $\\times$ area and energy",
+     "slips": [
+      {
+       "value_tex": "pressure $\\times$ volume and energy",
+       "why": "This pair does have the same dimensions (pressure x volume is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "spring constant $\\times$ extension and force",
+       "why": "This pair does have the same dimensions (spring constant x extension is [M L T^{-2}]; force is [M L T^{-2}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "torque $\\times$ angular velocity and power",
+       "why": "This pair does have the same dimensions (torque x angular velocity is [M L^{2} T^{-3}]; power is [M L^{2} T^{-3}]), so it is not the odd one."
+      }
+     ]
+    }
+   ],
+   "seed": 100002,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "40",
+  "question_text": "Which of the following pairs does NOT have the same dimensions?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "impulse and force",
+    "energy density and Young's modulus",
+    "torque and work",
+    "stress and pressure"
+   ],
+   "correct_answer": "impulse and force"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "impulse and force"
+   },
+   {
+    "label": "B",
+    "text": "energy density and Young's modulus"
+   },
+   {
+    "label": "C",
+    "text": "torque and work"
+   },
+   {
+    "label": "D",
+    "text": "stress and pressure"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of each quantity in every pair."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Compare the powers of M, L and T. $impulse and force$"
+    }
+   ],
+   "common_mistake": "Matching quantities because their names or formulas look related."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_equiv",
+   "variant": "not_same",
+   "rule_ids": [
+    "PHY-UM-02"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "simple",
+    "true_pairs": 3
+   },
+   "signature": "dim_equiv:not_same:simple",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct: impulse is force times time: [M L T^{-1}] and [M L T^{-2}]."
+    },
+    {
+     "option": "B",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+    },
+    {
+     "option": "C",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (both are [M L^{2} T^{-2}]), so it is not the odd one."
+    },
+    {
+     "option": "D",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of each quantity in every pair.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Compare the powers of M, L and T.",
+     "answer_tex": "impulse and force",
+     "slips": [
+      {
+       "value_tex": "energy density and Young's modulus",
+       "why": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "torque and work",
+       "why": "This pair does have the same dimensions (both are [M L^{2} T^{-2}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "stress and pressure",
+       "why": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+      }
+     ]
+    }
+   ],
+   "seed": 100003,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "41",
+  "question_text": "Which of the following pairs has the same dimensions?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "force $\\times$ speed and energy",
+    "momentum $\\times$ distance and energy",
+    "torque $\\times$ angular velocity and power",
+    "force $\\times$ area and energy"
+   ],
+   "correct_answer": "torque $\\times$ angular velocity and power"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "force $\\times$ speed and energy"
+   },
+   {
+    "label": "B",
+    "text": "momentum $\\times$ distance and energy"
+   },
+   {
+    "label": "C",
+    "text": "torque $\\times$ angular velocity and power"
+   },
+   {
+    "label": "D",
+    "text": "force $\\times$ area and energy"
+   }
+  ],
+  "correct_answer": "C",
+  "answer_key": "C",
+  "explanation": {
+   "summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of each quantity in every pair."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Compare the powers of M, L and T. $torque $\\times$ angular velocity and power$"
+    }
+   ],
+   "common_mistake": "Matching quantities because their names or formulas look related."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_equiv",
+   "variant": "same",
+   "rule_ids": [
+    "PHY-UM-02"
+   ],
+   "level_target": "L2",
+   "difficulty_drivers": {
+    "form": "compound",
+    "true_pairs": 1
+   },
+   "signature": "dim_equiv:same:compound",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": "name_link",
+     "feedback": "Different dimensions: force x speed is [M L^{2} T^{-3}]; energy is [M L^{2} T^{-2}]."
+    },
+    {
+     "option": "B",
+     "error_id": "name_link",
+     "feedback": "Different dimensions: momentum x distance is [M L^{2} T^{-1}]; energy is [M L^{2} T^{-2}]."
+    },
+    {
+     "option": "C",
+     "error_id": null,
+     "feedback": "Same dimensions: torque x angular velocity is [M L^{2} T^{-3}]; power is [M L^{2} T^{-3}]."
+    },
+    {
+     "option": "D",
+     "error_id": "name_link",
+     "feedback": "Different dimensions: force x area is [M L^{3} T^{-2}]; energy is [M L^{2} T^{-2}]."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of each quantity in every pair.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Compare the powers of M, L and T.",
+     "answer_tex": "torque $\\times$ angular velocity and power",
+     "slips": [
+      {
+       "value_tex": "force $\\times$ speed and energy",
+       "why": "Different dimensions: force x speed is [M L^{2} T^{-3}]; energy is [M L^{2} T^{-2}]."
+      },
+      {
+       "value_tex": "momentum $\\times$ distance and energy",
+       "why": "Different dimensions: momentum x distance is [M L^{2} T^{-1}]; energy is [M L^{2} T^{-2}]."
+      },
+      {
+       "value_tex": "force $\\times$ area and energy",
+       "why": "Different dimensions: force x area is [M L^{3} T^{-2}]; energy is [M L^{2} T^{-2}]."
+      }
+     ]
+    }
+   ],
+   "seed": 100004,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ },
+ {
+  "question_number": "42",
+  "question_text": "Which pair does not have the same dimensions?",
+  "question_type": "mcq",
+  "format": "single_correct",
+  "question_data": {
+   "options": [
+    "momentum $\\times$ distance and energy",
+    "torque $\\times$ angular velocity and power",
+    "density $\\times$ speed$^2$ and pressure",
+    "pressure $\\times$ volume and energy"
+   ],
+   "correct_answer": "momentum $\\times$ distance and energy"
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "momentum $\\times$ distance and energy"
+   },
+   {
+    "label": "B",
+    "text": "torque $\\times$ angular velocity and power"
+   },
+   {
+    "label": "C",
+    "text": "density $\\times$ speed$^2$ and pressure"
+   },
+   {
+    "label": "D",
+    "text": "pressure $\\times$ volume and energy"
+   }
+  ],
+  "correct_answer": "A",
+  "answer_key": "A",
+  "explanation": {
+   "summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+   "definition": "",
+   "steps": [
+    {
+     "step_number": 1,
+     "title": "Step 1",
+     "text": "Write the dimensions of each quantity in every pair."
+    },
+    {
+     "step_number": 2,
+     "title": "Step 2",
+     "text": "Compare the powers of M, L and T. $momentum $\\times$ distance and energy$"
+    }
+   ],
+   "common_mistake": "Matching quantities because their names or formulas look related."
+  },
+  "design": {
+   "pipeline": "qb_rules/v3",
+   "item_model": "dim_equiv",
+   "variant": "not_same",
+   "rule_ids": [
+    "PHY-UM-02"
+   ],
+   "level_target": "L3",
+   "difficulty_drivers": {
+    "form": "compound",
+    "true_pairs": 3
+   },
+   "signature": "dim_equiv:not_same:compound",
+   "distractors": [
+    {
+     "option": "A",
+     "error_id": null,
+     "feedback": "Correct: momentum x distance is [M L^{2} T^{-1}]; energy is [M L^{2} T^{-2}]."
+    },
+    {
+     "option": "B",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (torque x angular velocity is [M L^{2} T^{-3}]; power is [M L^{2} T^{-3}]), so it is not the odd one."
+    },
+    {
+     "option": "C",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (density x speed^2 is [M L^{-1} T^{-2}]; pressure is [M L^{-1} T^{-2}]), so it is not the odd one."
+    },
+    {
+     "option": "D",
+     "error_id": "true_pair",
+     "feedback": "This pair does have the same dimensions (pressure x volume is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+    }
+   ],
+   "guided_steps": [
+    {
+     "say": "Write the dimensions of each quantity in every pair.",
+     "answer_tex": "",
+     "slips": []
+    },
+    {
+     "say": "Compare the powers of M, L and T.",
+     "answer_tex": "momentum $\\times$ distance and energy",
+     "slips": [
+      {
+       "value_tex": "torque $\\times$ angular velocity and power",
+       "why": "This pair does have the same dimensions (torque x angular velocity is [M L^{2} T^{-3}]; power is [M L^{2} T^{-3}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "density $\\times$ speed$^2$ and pressure",
+       "why": "This pair does have the same dimensions (density x speed^2 is [M L^{-1} T^{-2}]; pressure is [M L^{-1} T^{-2}]), so it is not the odd one."
+      },
+      {
+       "value_tex": "pressure $\\times$ volume and energy",
+       "why": "This pair does have the same dimensions (pressure x volume is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+      }
+     ]
+    }
+   ],
+   "seed": 100005,
+   "verification": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  "quality_flags": [],
+  "status": "draft_unreviewed"
+ }
+]

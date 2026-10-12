@@ -1,0 +1,2940 @@
+{
+ "model": "muse-spark-1.3-contributor",
+ "temperature": 0.5,
+ "generator_prompt": "You write ONE original Class 11 physics question for NEET/JEE Main preparation from an abstract design RULE.\nHard requirements:\n1. SKILL: the question must be impossible to answer correctly without performing the rule's micro-skill. Write \"skill_trace\" (the steps a solver must perform)\n   and \"shortcut_check\" (the shortcut a student could try and why this item blocks it). Options that are identical in the quantity being tested do not test it.\n2. DISTRACTORS: each wrong option must come from a named, plausible mistake. \"distractor_table\" gives for EVERY option: option letter, is_correct,\n   error_or_reasoning, and how_value_arises (the exact wrong computation or inference that yields that option). No option may be sillier than the others;\n   no option may be the only one with extra words or a different form.\n3. ORIGINALITY: new physical situation, new quantities, new construct, not a re-numbered version of anything in \"avoid\". Changing numbers is not variation.\n4. REALISM: measured values must be possible readings of the stated instrument (multiples of its least count, inside its range), and magnitudes must be physically sensible. Put each measurement in spec.measurements as {\"name\",\"value\",\"unit\",\"instrument\":\"metre_scale|vernier_caliper|screw_gauge|digital_balance|stopwatch\",\"unc\",\"kind\":\"measured\"|\"derived\"} and tag implausible-risk magnitudes in spec.plausibility as {\"what\":\"solid_density_kg_m3|rice_grain_mass_g|wire_diameter_mm|bulk_food_mass_kg|pendulum_period_s|human_height_m|rod_length_cm|plate_thickness_mm|liquid_density_kg_m3\",\"value\":number} (omit when none applies).\n5. CONVENTIONS: every convention the answer depends on (rounding, trailing zeros, error rule, thresholds) is stated in the stem or assumptions.\n6. SPEC: the \"spec\" object must follow the schema given, be consistent with the stem and options, and be sufficient for independent code to recompute the answer.\nReturn ONLY one JSON object with keys: rule_id, section_number, question_type, stem, options (4), correct_index, answer_text, assumptions (list),\nsolution_steps (list), distractor_table (list of 4), skill_trace (list), shortcut_check, misconception_tag, difficulty_self_rating (1-5),\nscenario_tags (3-6 nouns for the situation), spec, calc ([] allowed), figure_needed (false). Maths in $...$ LaTeX. No commentary, no code fences.",
+ "created": "2026-10-12T18:32:18+00:00",
+ "items": {
+  "PHY-UM-01": {
+   "rule_id": "PHY-UM-01",
+   "draft": {
+    "rule_id": "PHY-UM-01",
+    "section_number": "1.1",
+    "question_type": "classification",
+    "stem": "An automated lab-register validates a $4$-entry starter list as a partial list of SI base quantities if and only if all four entries are names of distinct SI base quantities. A unit name is never accepted as a quantity name, and a derived-quantity or derived-unit name is never accepted as a base-quantity name. The seven SI base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance and luminous intensity. Which starter list will be validated?",
+    "options": [
+     "metre, second, kelvin, mole",
+     "length, mass, kelvin, candela",
+     "length, time, thermodynamic temperature, amount of substance",
+     "electric current, luminous intensity, joule, hertz"
+    ],
+    "correct_index": 2,
+    "answer_text": "Option C: length, time, thermodynamic temperature, amount of substance",
+    "assumptions": [
+     "Use the SI with $7$ base quantities as listed in the stem.",
+     "A quantity name and its unit name are strictly different categories; e.g. $kelvin$ is a base unit, thermodynamic temperature is a base quantity.",
+     "Entries are compared as lower-case singular names with spelling metre.",
+     "All four entries must be distinct; any repetition invalidates the list.",
+     "Exactly one of the four lists satisfies the validation rule."
+    ],
+    "solution_steps": [
+     "Recall the unit-definition table: base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity; metre, second, kelvin, mole, candela are base units; joule, hertz are derived units.",
+     "Check metre, second, kelvin, mole: all four are base-unit names, zero are base-quantity names, so invalid.",
+     "Check length, mass, kelvin, candela: length and mass are base quantities but kelvin and candela are base-unit names, so invalid.",
+     "Check length, time, thermodynamic temperature, amount of substance: each is in the base-quantity list and all four are distinct, so valid.",
+     "Check electric current, luminous intensity, joule, hertz: first two are base quantities but joule and hertz are derived-unit names, so invalid.",
+     "Only the third list has $4$ distinct base-quantity names, so it alone will be validated."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "confusing physical quantity with SI unit: treats base-unit names as base-quantity names",
+      "how_value_arises": "student maps metre to length, second to time, kelvin to temperature, mole to amount and selects the all-unit list as if units count as quantities"
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "confusing physical quantity with SI unit for temperature and light: treats kelvin and candela as quantity names",
+      "how_value_arises": "student correctly accepts length and mass but infers kelvin means thermodynamic temperature and candela means luminous intensity, so keeps this mixed $2$-quantity plus $2$-unit list"
+     },
+     {
+      "option": "C",
+      "is_correct": true,
+      "error_or_reasoning": "correct classification: all four entries are distinct base-quantity names with no unit or derived name",
+      "how_value_arises": "solver checks each entry against the base-quantity definition table and confirms distinctness, yielding validation"
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "confusing physical quantity with SI unit: treats derived-unit names joule and hertz as quantity names",
+      "how_value_arises": "student correctly accepts electric current and luminous intensity but infers joule means energy and hertz means frequency counted as base, so keeps this $2$-quantity plus $2$-derived-unit list"
+     }
+    ],
+    "skill_trace": [
+     "list the $7$ SI base-quantity names from memory or stem",
+     "for each entry in each option, classify as base-quantity vs base-unit vs derived-quantity vs derived-unit using definition table",
+     "enforce quantity-versus-unit distinction even when names are semantically paired",
+     "enforce distinctness of the four entries",
+     "select the only option with count $4$ distinct base quantities"
+    ],
+    "shortcut_check": "A shortcut of selecting any physics-sounding list or matching familiar pairs like second-time and kelvin-temperature without checking quantity-versus-unit category fails, because three options contain familiar unit names paired to quantities and only systematic classification of all $16$ names isolates the one all-quantity distinct list.",
+    "misconception_tag": "confusing physical quantity with SI unit",
+    "difficulty_self_rating": 1,
+    "scenario_tags": [
+     "laboratory",
+     "register",
+     "starter-list",
+     "validation"
+    ],
+    "spec": {
+     "kind": "classify",
+     "target": "base_quantity",
+     "option_items": [
+      [
+       "metre",
+       "second",
+       "kelvin",
+       "mole"
+      ],
+      [
+       "length",
+       "mass",
+       "kelvin",
+       "candela"
+      ],
+      [
+       "length",
+       "time",
+       "thermodynamic temperature",
+       "amount of substance"
+      ],
+      [
+       "electric current",
+       "luminous intensity",
+       "joule",
+       "hertz"
+      ]
+     ],
+     "measurements": []
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver says correct option(s) [2], key 2 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "1 required operations; band for L1 is 1-1"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "structural twin of the earlier item (same pattern signature)"
+    },
+    "_solver": {
+     "ops": 1,
+     "value": "None"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer C, key C, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Yes - must classify each entry as base-quantity name vs base-unit name vs derived name; no shortcut skips it, recalling base units alone still requires rejecting them as quantities."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Treats metre, second, kelvin, mole as base quantities - direct confusion of SI base-unit names with SI base-quantity names.; B: Accepts length, mass correctly but misclassifies kelvin as thermodynamic temperature and candela as luminous intensity - unit name accepted as quantity name.; D: Accepts electric current, luminous intensity correctly but misclassifies joule and hertz (derived units/quantities) as base-quantity names - unit/derived-for-base confusion."
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L1 vs target L1: Direct L1 matching against 7 names listed in stem; no calculation, only quantity-vs-unit classification."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "C",
+     "working": "Only C lists 4 distinct base quantities; A are units, B mixes kelvin/candela units, D has joule/hertz derived units",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "C",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Yes - must classify each entry as base-quantity name vs base-unit name vs derived name; no shortcut skips it, recalling base units alone still requires rejecting them as quantities.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Treats metre, second, kelvin, mole as base quantities - direct confusion of SI base-unit names with SI base-quantity names.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Accepts length, mass correctly but misclassifies kelvin as thermodynamic temperature and candela as luminous intensity - unit name accepted as quantity name.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Accepts electric current, luminous intensity correctly but misclassifies joule and hertz (derived units/quantities) as base-quantity names - unit/derived-for-base confusion.",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L1",
+     "difficulty_note": "Direct L1 matching against 7 names listed in stem; no calculation, only quantity-vs-unit classification."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G09_originality_struct"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  },
+  "PHY-UM-05": {
+   "rule_id": "PHY-UM-05",
+   "draft": {
+    "rule_id": "PHY-UM-05",
+    "section_number": "1.3",
+    "question_type": "single_correct",
+    "stem": "A Class 11 workshop log for a pendulum-stock check lists four entries. $P$: thickness of an aluminium shim as $0.110\\text{ cm}$. $Q$: $200$ identical washers counted for assembly. $R$: mass of sand stock as $4900\\text{ g}$ written without any decimal point and not in scientific notation. $S$: total trial time as $2.00\\times 10^{2}\\text{ s}$. Convention used here: a trailing zero in an integer written without a decimal point and without scientific notation is taken as not significant unless stated otherwise. Counted numbers are exact. What are the numbers of significant figures in $P$, $Q$, $R$, $S$ in order?",
+    "options": [
+     "$P=3, Q=\\text{exact}, R=2, S=3$",
+     "$P=4, Q=3, R=4, S=4$",
+     "$P=3, Q=3, R=4, S=3$",
+     "$P=4, Q=\\text{exact}, R=2, S=4$"
+    ],
+    "correct_index": 0,
+    "answer_text": "$P=3, Q=\\text{exact}, R=2, S=3$",
+    "assumptions": [
+     "Leading zeros are not significant; zeros between non-zero digits are significant; a trailing zero after a decimal point is significant.",
+     "Trailing zeros in an integer written without a decimal point and without scientific notation are not significant.",
+     "A counted number such as $200$ washers is exact and has effectively infinite significant figures.",
+     "In $a\\times 10^{n}$ only digits in $a$ count toward significant figures; the factor $10^{n}$ adds none."
+    ],
+    "solution_steps": [
+     "$P=0.110$: the $0$ before the decimal point is leading and not significant; $1,1$ are significant; final $0$ is trailing after decimal and significant, so $3$.",
+     "$Q=200$ counted: exact quantity, so $\\text{exact}$, not $1$, $2$ or $3$.",
+     "$R=4900$ without decimal point: $4,9$ significant; the two trailing zeros are placeholders by stated convention, so $2$.",
+     "$S=2.00\\times 10^{2}$: mantissa digits $2,0,0$ are all significant; $10^{2}$ adds none, so $3$."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": true,
+      "error_or_reasoning": "correct application of zero-placement and exact-number rules",
+      "how_value_arises": "counts $0.110$ as $3$, $200$ counted as exact, $4900$ as $2$, $2.00\\times 10^{2}$ as $3$"
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "treats all zeros as significant",
+      "how_value_arises": "counts leading $0$ in $0.110$ to get $4$; counts $200$ digits to get $3$; counts both trailing zeros in $4900$ to get $4$; counts mantissa $3$ plus zero in $10^{2}$ to get $4$"
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "treats all zeros as significant for integer entries only",
+      "how_value_arises": "keeps $P=3$ and $S=3$ correct but counts $200$ as $3$ digits and $4900$ trailing zeros as significant to get $4$"
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "treats leading zero and power-of-ten zero as significant",
+      "how_value_arises": "counts leading $0$ in $0.110$ to get $4$; keeps $Q=\\text{exact}$ and $R=2$ correct; counts zero in $10^{2}$ in addition to $2.00$ to get $4$"
+     }
+    ],
+    "skill_trace": [
+     "identify leading zero in $0.110$ as non-significant",
+     "identify trailing zero after decimal in $0.110$ as significant to get $3$",
+     "recognize $200$ counted as exact with infinite figures, not digit count",
+     "apply stated integer-trailing-zero convention to $4900$ to exclude placeholders to get $2$",
+     "count only mantissa digits in $2.00\\times 10^{2}$ and exclude $10^{2}$ to get $3$"
+    ],
+    "shortcut_check": "Counting every written digit character gives $B$ and cannot select $A$; every option differs only in zero handling, so the shortcut is blocked because $P$, $R$ and $S$ require distinguishing leading, placeholder, mantissa and power-of-ten zeros and $Q$ requires distinguishing exact from measured.",
+    "misconception_tag": "treating_all_zeros_as_significant",
+    "difficulty_self_rating": 1,
+    "scenario_tags": [
+     "workshop",
+     "shim",
+     "washers",
+     "sand",
+     "timer"
+    ],
+    "spec": {
+     "kind": "sig_figs",
+     "items": [
+      {
+       "label": "P",
+       "literal": "0.110"
+      },
+      {
+       "label": "Q",
+       "exact": true
+      },
+      {
+       "label": "R",
+       "literal": "4900"
+      },
+      {
+       "label": "S",
+       "literal": "2.00e2"
+      }
+     ],
+     "option_values": [
+      [
+       3,
+       "exact",
+       2,
+       3
+      ],
+      [
+       4,
+       3,
+       4,
+       4
+      ],
+      [
+       3,
+       3,
+       4,
+       3
+      ],
+      [
+       4,
+       "exact",
+       2,
+       4
+      ]
+     ],
+     "measurements": [
+      {
+       "name": "P_thickness",
+       "value": 0.11,
+       "unit": "cm",
+       "instrument": "screw_gauge",
+       "unc": 0.001,
+       "kind": "measured"
+      },
+      {
+       "name": "R_mass",
+       "value": 4900,
+       "unit": "g",
+       "instrument": "digital_balance",
+       "unc": 1,
+       "kind": "measured"
+      },
+      {
+       "name": "S_time",
+       "value": 200,
+       "unit": "s",
+       "instrument": "stopwatch",
+       "unc": 1,
+       "kind": "measured"
+      }
+     ]
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value [3, 'exact', 2, 3]; matches options [0], key 0 (spec-based solver, not the model's calc)"
+    },
+    "G04_givens_in_stem": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "all spec givens appear in the stem"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "1 required operations; band for L1 is 1-1"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "measurements and magnitudes consistent"
+    },
+    "G09_originality_struct": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "structural twin of the earlier item (same pattern signature)"
+    },
+    "_solver": {
+     "ops": 1,
+     "value": "[3, 'exact', 2, 3]"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer A, key A, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Must apply zero-placement rules to each entry: leading zeros non-significant but trailing zero after decimal significant (P=3), counted numbers exact (Q), plain-integer trailing zeros non-significant (R=2), only mantissa counts in a×10^n (S=3). No shortcut skips this; Q=exact narrows to A/D but P/R/S still require the micro-skill."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; B: Treats all zeros as significant: counts leading 0 in 0.110 for P=4, treats counted 200 as measured 3 s.f., treats both trailing zeros in 4900 as significant for R=4; S=4 needs extra miscount beyond that misconception e.g. counting 0 in 10^2/exponent.; C: Partial application of 'all zeros significant': keeps P=3 and S=3 correct but treats counted 200 as 3 s.f. and plain 4900 as 4 s.f.; D: Counts leading zero in 0.110 as significant for P=4 and overcounts 2.00x10^2 as 4 e.g. counting exponent/10 as significant, while correctly getting Q=exact and R=2."
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L1 vs target L1: Direct recall/application of stated sig-fig zero, exact-count, and scientific-notation conventions; four one-step judgments, no calculation."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "A",
+     "working": "P 0.110=3, Q counted exact, R 4900=2 trailing zeros nonsig, S 2.00x10^2=3",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "A",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Must apply zero-placement rules to each entry: leading zeros non-significant but trailing zero after decimal significant (P=3), counted numbers exact (Q), plain-integer trailing zeros non-significant (R=2), only mantissa counts in a×10^n (S=3). No shortcut skips this; Q=exact narrows to A/D but P/R/S still require the micro-skill.",
+     "distractors": [
+      {
+       "option": "B",
+       "error_that_produces_it": "Treats all zeros as significant: counts leading 0 in 0.110 for P=4, treats counted 200 as measured 3 s.f., treats both trailing zeros in 4900 as significant for R=4; S=4 needs extra miscount beyond that misconception e.g. counting 0 in 10^2/exponent.",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Partial application of 'all zeros significant': keeps P=3 and S=3 correct but treats counted 200 as 3 s.f. and plain 4900 as 4 s.f.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Counts leading zero in 0.110 as significant for P=4 and overcounts 2.00x10^2 as 4 e.g. counting exponent/10 as significant, while correctly getting Q=exact and R=2.",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L1",
+     "difficulty_note": "Direct recall/application of stated sig-fig zero, exact-count, and scientific-notation conventions; four one-step judgments, no calculation."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G09_originality_struct"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  },
+  "PHY-UM-02": {
+   "rule_id": "PHY-UM-02",
+   "draft": {
+    "rule_id": "PHY-UM-02",
+    "section_number": "1.6",
+    "question_type": "mcq",
+    "stem": "Consider the usual Class 11 definitions in SI with base dimensions $[M]$, $[L]$, $[T]$ and $[\\Theta]$ for thermodynamic temperature, taking plane angle in radians as dimensionless. Which of the following pairs of quantities has identical dimensional formulae?",
+    "options": [
+     "angular velocity and angular momentum",
+     "strain and stress",
+     "spring constant and surface tension",
+     "gravitational constant and gravitational acceleration"
+    ],
+    "correct_index": 2,
+    "answer_text": "Option C is correct: spring constant and surface tension both have dimensions $[M T^{-2}]$, whereas the pairs in A, B and D have different dimension vectors.",
+    "assumptions": [
+     "Use SI base dimensions $[M]$, $[L]$, $[T]$, $[\\Theta]$; plane angle, strain and refractive index are taken as dimensionless.",
+     "Angular velocity is defined by $\\omega = d\\theta/dt$ and angular momentum by $L = r \\times p$ in the usual classical sense.",
+     "Strain is defined by $e = \\Delta L/L$ and stress by $\\sigma = F/A$.",
+     "Spring constant is defined by $|F| = k|x|$ and surface tension by $S = F/l = E/A$.",
+     "Newtonian gravitation $F = G m_1 m_2/r^2$ defines $G$; gravitational acceleration $g$ is an acceleration.",
+     "No relativistic, quantum or electromagnetic redefinitions are used."
+    ],
+    "solution_steps": [
+     "Write every quantity in base dimensions $[M]$, $[L]$, $[T]$: $[F] = [M L T^{-2}]$.",
+     "For A: $[\\omega] = [T^{-1}]$ from $d\\theta/dt$, while $[L] = [r][p] = [L][M L T^{-1}] = [M L^{2} T^{-1}]$, so vectors differ.",
+     "For B: $[e] = [L]/[L] = [1]$ dimensionless, while $[\\sigma] = [F]/[A] = [M L T^{-2}]/[L^{2}] = [M L^{-1} T^{-2}]$, so vectors differ.",
+     "For C: $[k] = [F]/[x] = [M L T^{-2}]/[L] = [M T^{-2}]$ and $[S] = [F]/[l] = [M L T^{-2}]/[L] = [M T^{-2}]$, so vectors are equal.",
+     "For D: from $G = F r^{2}/m^{2}$, $[G] = [M^{-1} L^{3} T^{-2}]$, while $[g] = [L T^{-2}]$, so vectors differ.",
+     "Hence only the pair in C has identical dimensional formulae."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "equating unrelated physical concepts solely by familiar names: both contain 'angular'",
+      "how_value_arises": "infers same dimensions because both involve rotation and share the word angular, ignoring that $L = r \\times p$ brings $[M L^{2}]$ while $\\omega = d\\theta/dt$ is $[T^{-1}]$"
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "equating unrelated physical concepts solely by familiar names: strain and stress sound alike and both belong to elasticity",
+      "how_value_arises": "infers same dimensions because both describe deformation and share initial letters, ignoring that $e = \\Delta L/L$ is dimensionless while $\\sigma = F/A$ is $[M L^{-1} T^{-2}]$"
+     },
+     {
+      "option": "C",
+      "is_correct": true,
+      "error_or_reasoning": "none: correct match obtained only by dimension-vector derivation",
+      "how_value_arises": "deriving $[k] = [F]/[L] = [M T^{-2}]$ and $[S] = [F]/[l] = [M T^{-2}]$ shows equality despite dissimilar names"
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "equating unrelated physical concepts solely by familiar names: both contain 'gravitational'",
+      "how_value_arises": "infers same dimensions because both refer to gravity, ignoring that $G$ from $F = G m_1 m_2/r^{2}$ is $[M^{-1} L^{3} T^{-2}]$ while $g$ is $[L T^{-2}]$"
+     }
+    ],
+    "skill_trace": [
+     "Recall defining relation for each quantity in the pair.",
+     "Express each defining quantity in SI base dimensions $[M]$, $[L]$, $[T]$.",
+     "Form the dimension vector for each side of each pair.",
+     "Compare vectors pair-wise for equality.",
+     "Select the pair with equal vectors despite dissimilar names."
+    ],
+    "shortcut_check": "Shortcut of choosing by shared name-word (angular-angular, strain-stress, gravitational-gravitational) or by recalled familiar equalities fails because the three name-similar pairs are dimensionally unequal and the correct pair shares no name-word, so only explicit derivation of dimension vectors can identify C.",
+    "misconception_tag": "equating unrelated physical concepts solely by familiar names",
+    "difficulty_self_rating": 2,
+    "scenario_tags": [
+     "spring",
+     "soap-film",
+     "wire",
+     "flywheel",
+     "planet"
+    ],
+    "spec": {
+     "kind": "dim_equal_choice",
+     "option_pairs": [
+      [
+       {
+        "angular velocity": 1
+       },
+       {
+        "angular momentum": 1
+       }
+      ],
+      [
+       {
+        "strain": 1
+       },
+       {
+        "stress": 1
+       }
+      ],
+      [
+       {
+        "spring constant": 1
+       },
+       {
+        "surface tension": 1
+       }
+      ],
+      [
+       {
+        "gravitational constant": 1
+       },
+       {
+        "gravitational acceleration": 1
+       }
+      ]
+     ],
+     "measurements": []
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver says correct option(s) [2], key 2 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "2 required operations; band for L2 is 1-3"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "fail",
+     "trust": "deterministic",
+     "detail": "structural twin of the earlier item (same pattern signature); more than half of the numbers are reused from the earlier item"
+    },
+    "_solver": {
+     "ops": 2,
+     "value": "None"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer C, key C, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Yes - must derive and compare [M L T] vectors for distinct quantities; recalling both are N/m still encodes the same dimensional equivalence and does not skip the micro-skill."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: equating by shared name 'angular' (omega vs angular momentum), assuming same angular nature implies same dimensions, ignoring L=r x p gives M L^2 T^-1 vs T^-1; B: equating by similar names strain/stress and co-occurrence in elasticity/Hooke's law, ignoring e=DeltaL/L dimensionless vs sigma=F/A = M L^-1 T^-2; D: equating by shared name 'gravitational' and symbols G/g, assuming constant and acceleration share dimensions, ignoring G=F r^2/m^2 = M^-1 L^3 T^-2 vs g = L T^-2"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L2 vs target L2: Routine comparison of 4 standard pairs using given [M L T] definitions; no base conversion or compound derivation; matches L2 target."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "C",
+     "working": "k=F/x=[M T^-2], S=F/l=[M T^-2] match; A: T^-1 vs ML^2T^-1, B: dimensionless vs ML^-1T^-2, D: M^-1L^3T^-2 vs LT^-2",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "C",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Yes - must derive and compare [M L T] vectors for distinct quantities; recalling both are N/m still encodes the same dimensional equivalence and does not skip the micro-skill.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "equating by shared name 'angular' (omega vs angular momentum), assuming same angular nature implies same dimensions, ignoring L=r x p gives M L^2 T^-1 vs T^-1",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "equating by similar names strain/stress and co-occurrence in elasticity/Hooke's law, ignoring e=DeltaL/L dimensionless vs sigma=F/A = M L^-1 T^-2",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "equating by shared name 'gravitational' and symbols G/g, assuming constant and acceleration share dimensions, ignoring G=F r^2/m^2 = M^-1 L^3 T^-2 vs g = L T^-2",
+       "plausibility": 2,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L2",
+     "difficulty_note": "Routine comparison of 4 standard pairs using given [M L T] definitions; no base conversion or compound derivation; matches L2 target."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  },
+  "PHY-UM-03": {
+   "rule_id": "PHY-UM-03",
+   "draft": {
+    "rule_id": "PHY-UM-03",
+    "section_number": "1.2",
+    "question_type": "single_correct_mcq",
+    "stem": "A Class 11 group measures the average power for a miniature hoist. The load mass is $m=4.200\\,\\mathrm{kg}$ on a digital balance (least count $1\\,\\mathrm{g}$, range $0$–$5\\,\\mathrm{kg}$), the vertical lift is $h=80.0\\,\\mathrm{cm}$ on a metre scale (least count $0.1\\,\\mathrm{cm}$, range $0$–$100\\,\\mathrm{cm}$) and the lift time is $t=2.00\\,\\mathrm{s}$ on a digital stopwatch (least count $0.01\\,\\mathrm{s}$). With $g=10\\,\\mathrm{m/s^2}$ taken as exact, they obtain $P=mgh/t=16.8\\,\\mathrm{W}$ in SI units. They then adopt a workshop system in which $1\\,\\mathrm{new\\,mass\\,unit}=500\\,\\mathrm{g}$, $1\\,\\mathrm{new\\,length\\,unit}=40\\,\\mathrm{cm}$ and $1\\,\\mathrm{new\\,time\\,unit}=2\\,\\mathrm{s}$. Conversion factors are exact with infinite significant figures. What is $P$ in new power units, expressed to three significant figures in normalized scientific notation $a\\times 10^b$ with $1\\le a<10$?",
+    "options": [
+     "$6.72\\times 10^2$ new power units",
+     "$1.68\\times 10^3$ new power units",
+     "$8.40\\times 10^2$ new power units",
+     "$3.36\\times 10^3$ new power units"
+    ],
+    "correct_index": 1,
+    "answer_text": "$1.68\\times 10^3$ new power units",
+    "assumptions": [
+     "$g=10\\,\\mathrm{m/s^2}$ is exact.",
+     "$P=mgh/t$ defines average useful power; all measured $m$, $h$, $t$ are already corrected and losses are ignored.",
+     "$500\\,\\mathrm{g}=0.5\\,\\mathrm{kg}$, $40\\,\\mathrm{cm}=0.4\\,\\mathrm{m}$ and new time unit $=2\\,\\mathrm{s}$ are exact with infinite significant figures.",
+     "Report to three significant figures in normalized scientific notation $a\\times 10^b$ with $1\\le a<10$."
+    ],
+    "solution_steps": [
+     "Dimensional formula of power is $[M^1L^2T^{-3}]$, so $1\\,\\mathrm{W}=1\\,\\mathrm{kg^1m^2s^{-3}}$.",
+     "Express SI bases in new units: $1\\,\\mathrm{kg}=1/0.5=2$ new mass units, $1\\,\\mathrm{m}=1/0.4=2.5$ new length units, $1\\,\\mathrm{s}=1/2=0.5$ new time units.",
+     "Raise each ratio to its dimensional exponent: $(2)^1\\times(2.5)^2\\times(0.5)^{-3}=2\\times 6.25\\times 8=100$.",
+     "Hence $P=16.8\\times 100=1680=1.68\\times 10^3$ new power units."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "confusing factor scaling and dimensional exponent: scales length linearly instead of squared",
+      "how_value_arises": "$(1/0.5)^1\\times(1/0.4)^1\\times(1/2)^{-3}=2\\times 2.5\\times 8=40$; $16.8\\times 40=672=6.72\\times 10^2$"
+     },
+     {
+      "option": "B",
+      "is_correct": true,
+      "error_or_reasoning": "correct dimensional exponentiation for $[M^1L^2T^{-3}]$",
+      "how_value_arises": "$(1/0.5)^1\\times(1/0.4)^2\\times(1/2)^{-3}=2\\times 6.25\\times 8=100$; $16.8\\times 100=1680=1.68\\times 10^3$"
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "confusing factor scaling and dimensional exponent: uses energy dimensions $[M^1L^2T^{-2}]$ for power, so time exponent $-2$ instead of $-3$",
+      "how_value_arises": "$(1/0.5)^1\\times(1/0.4)^2\\times(1/2)^{-2}=2\\times 6.25\\times 4=50$; $16.8\\times 50=840=8.40\\times 10^2$"
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "confusing factor scaling and dimensional exponent: squares mass factor, using $M^2$ instead of $M^1$",
+      "how_value_arises": "$(1/0.5)^2\\times(1/0.4)^2\\times(1/2)^{-3}=4\\times 6.25\\times 8=200$; $16.8\\times 200=3360=3.36\\times 10^3$"
+     }
+    ],
+    "skill_trace": [
+     "Identify dimensions of power as $M^1L^2T^{-3}$ from $P=mgh/t$.",
+     "Convert each new unit size to SI: $m_0=0.5\\,\\mathrm{kg}$, $l_0=0.4\\,\\mathrm{m}$, $t_0=2\\,\\mathrm{s}$.",
+     "Form inverted ratios $1/m_0$, $1/l_0$, $1/t_0$ for $1\\,\\mathrm{kg}$, $1\\,\\mathrm{m}$, $1\\,\\mathrm{s}$.",
+     "Raise each ratio to its dimensional exponent, including squaring length and cubing inverted time.",
+     "Multiply by $16.8$ and express in normalized scientific notation to three significant figures."
+    ],
+    "shortcut_check": "Scaling once by each ratio without exponents, or copying exponent $1$ to all factors, yields $672$, $840$ or $3360$, not the correct value. Magnitude alone does not select the answer because distractors straddle the correct value on both sides ($10^2$ and $10^3$) and two options share $10^2$ while two share $10^3$, so only correct squaring of length and cubing of time gives $1.68\\times 10^3$.",
+    "misconception_tag": "confusing_factor_scaling_and_dimensional_exponent",
+    "difficulty_self_rating": 2,
+    "scenario_tags": [
+     "hoist",
+     "load",
+     "power",
+     "workshop",
+     "conversion"
+    ],
+    "spec": {
+     "kind": "unit_scale",
+     "value": "16.8",
+     "dims": {
+      "M": 1,
+      "L": 2,
+      "T": -3
+     },
+     "new_units": {
+      "M": "0.5",
+      "L": "0.4",
+      "T": "2"
+     },
+     "option_values": [
+      672,
+      1680,
+      840,
+      3360
+     ],
+     "measurements": [
+      {
+       "name": "load_mass",
+       "value": 4.2,
+       "unit": "kg",
+       "instrument": "digital_balance",
+       "unc": 0.001,
+       "kind": "measured"
+      },
+      {
+       "name": "lift_height",
+       "value": 80.0,
+       "unit": "cm",
+       "instrument": "metre_scale",
+       "unc": 0.1,
+       "kind": "measured"
+      },
+      {
+       "name": "lift_time",
+       "value": 2.0,
+       "unit": "s",
+       "instrument": "stopwatch",
+       "unc": 0.01,
+       "kind": "measured"
+      }
+     ]
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value 1680.0; matches options [1], key 1 (spec-based solver, not the model's calc)"
+    },
+    "G03b_spec_matches_option_text": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "every spec option value appears in its option text"
+    },
+    "G04_givens_in_stem": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "all spec givens appear in the stem"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "4 required operations; band for L2 is 1-3"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "measurements and magnitudes consistent"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.20"
+    },
+    "_solver": {
+     "ops": 4,
+     "value": "1680.0"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer B, key B, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Must apply M^1 L^2 T^-3 transformation: 1 W =2*2.5^2*0.5^-3=100 new units. No shortcut skips it; reusing 16.8 SI value or guessing linear scaling gives distractors."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Uses L^1 instead of L^2: factor 2*2.5*8=40; 16.8*40=672=6.72e2; C: Uses T^-2 (energy dimension) instead of T^-3: factor 2*6.25*4=50; 16.8*50=840=8.40e2; D: Uses T^-4 instead of T^-3: factor 2*6.25*16=200; 16.8*200=3360=3.36e3"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L2: Requires combining three base-unit ratios with squared/cubed exponents to get 100x factor, plus filtering irrelevant least-count/range text; multi-step exponent handling above routine L2 conversion."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "B",
+     "working": "1 new power = (0.5 kg)(0.4 m)^2/(2 s)^3 =0.01 W, so 16.8 W =1680 =1.68x10^3 units",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "B",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Must apply M^1 L^2 T^-3 transformation: 1 W =2*2.5^2*0.5^-3=100 new units. No shortcut skips it; reusing 16.8 SI value or guessing linear scaling gives distractors.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Uses L^1 instead of L^2: factor 2*2.5*8=40; 16.8*40=672=6.72e2",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Uses T^-2 (energy dimension) instead of T^-3: factor 2*6.25*4=50; 16.8*50=840=8.40e2",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Uses T^-4 instead of T^-3: factor 2*6.25*16=200; 16.8*200=3360=3.36e3",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "Requires combining three base-unit ratios with squared/cubed exponents to get 100x factor, plus filtering irrelevant least-count/range text; multi-step exponent handling above routine L2 conversion."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G07_difficulty_band_det"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  },
+  "PHY-UM-06": {
+   "rule_id": "PHY-UM-06",
+   "draft": {
+    "rule_id": "PHY-UM-06",
+    "section_number": "1.3",
+    "question_type": "single_correct",
+    "stem": "Three alloy test pieces have masses measured on a digital balance of least count $0.001\\ \\text{g}$ as $m_1 = 8.445\\ \\text{g}$, $m_2 = 8.375\\ \\text{g}$, $m_3 = 8.447\\ \\text{g}$. Round each value to $3$ significant figures using the round-half-to-even rule: if the first dropped digit is less than $5$ round down, if greater than $5$ round up, if exactly $5$ followed only by zeros round to make the last retained digit even. Retain trailing zeros to show $3$ significant figures. Which list gives the correctly rounded values in order $m_1, m_2, m_3$?",
+    "options": [
+     "$8.44\\ \\text{g}, 8.38\\ \\text{g}, 8.45\\ \\text{g}$",
+     "$8.45\\ \\text{g}, 8.38\\ \\text{g}, 8.45\\ \\text{g}$",
+     "$8.44\\ \\text{g}, 8.37\\ \\text{g}, 8.45\\ \\text{g}$",
+     "$8.44\\ \\text{g}, 8.38\\ \\text{g}, 8.44\\ \\text{g}$"
+    ],
+    "correct_index": 0,
+    "answer_text": "$8.44\\ \\text{g}, 8.38\\ \\text{g}, 8.45\\ \\text{g}$",
+    "assumptions": [
+     "Rounding is to $3$ significant figures using round-half-to-even as stated in the stem.",
+     "Trailing zeros are retained and counted as significant.",
+     "The recorded decimals $8.445$, $8.375$, $8.447$ are treated as exact for the rounding decision.",
+     "Units remain $\\text{g}$ after rounding."
+    ],
+    "solution_steps": [
+     "For $m_1 = 8.445$ to $3$ figures, retained digits are $8,4,4$ and first dropped digit is exactly $5$: exact tie with last retained $4$ even, so stay at $8.44$.",
+     "For $m_2 = 8.375$ to $3$ figures, retained digits are $8,3,7$ and first dropped digit is exactly $5$: exact tie with last retained $7$ odd, so round up to make even: $8.38$.",
+     "For $m_3 = 8.447$ to $3$ figures, retained digits are $8,4,4$ and first dropped digit is $7 > 5$: ordinary round up to $8.45$.",
+     "Hence the ordered rounded list is $8.44, 8.38, 8.45$."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": true,
+      "error_or_reasoning": "Correct application of round-half-to-even to even tie, odd tie and ordinary round-up.",
+      "how_value_arises": "$8.445 \\to 8.44$ by even-tie stay; $8.375 \\to 8.38$ by odd-tie up to even; $8.447 \\to 8.45$ by $7>5$ up."
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "Silently applies round-half-up instead of ties-to-even.",
+      "how_value_arises": "$8.445 \\to 8.45$ by rounding tie up; $8.375 \\to 8.38$ and $8.447 \\to 8.45$ correctly, yielding $8.45, 8.38, 8.45$."
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "Misinterprets ties-to-even as always round ties down.",
+      "how_value_arises": "$8.375 \\to 8.37$ by dropping exact $5$ without making $7$ even; $8.445 \\to 8.44$ and $8.447 \\to 8.45$ correctly, yielding $8.44, 8.37, 8.45$."
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "Truncates non-tie remainder instead of rounding.",
+      "how_value_arises": "$8.447 \\to 8.44$ by dropping $7$ without rounding up; $8.445 \\to 8.44$ and $8.375 \\to 8.38$ correctly, yielding $8.44, 8.38, 8.44$."
+     }
+    ],
+    "skill_trace": [
+     "Count $3$ significant figures and split each value into retained and dropped parts.",
+     "Classify first dropped digit as $<5$, $>5$, or exactly $5$ with no further non-zero digits.",
+     "For exact $5$ ties, inspect parity of last retained digit and apply make-even: stay if even, round up if odd.",
+     "Apply to $8.445$ even-tie, $8.375$ odd-tie and $8.447$ non-tie and match the full ordered list."
+    ],
+    "shortcut_check": "A student trying round-half-up for everything would select $8.45, 8.38, 8.45$, and a student checking only one value cannot eliminate all distractors because each wrong list differs from the correct list in a different position; all three tie versus non-tie decisions must be executed with the stated rule.",
+    "misconception_tag": "rounding half-up versus ties-even silently",
+    "difficulty_self_rating": 2,
+    "scenario_tags": [
+     "alloy",
+     "mass",
+     "balance",
+     "calibration"
+    ],
+    "spec": {
+     "kind": "round_rule",
+     "values": [
+      "8.445",
+      "8.375",
+      "8.447"
+     ],
+     "sig_figs": 3,
+     "rule": "half_even",
+     "option_values": [
+      [
+       "8.44",
+       "8.38",
+       "8.45"
+      ],
+      [
+       "8.45",
+       "8.38",
+       "8.45"
+      ],
+      [
+       "8.44",
+       "8.37",
+       "8.45"
+      ],
+      [
+       "8.44",
+       "8.38",
+       "8.44"
+      ]
+     ],
+     "measurements": [
+      {
+       "name": "m1",
+       "value": 8.445,
+       "unit": "g",
+       "instrument": "digital_balance",
+       "unc": 0.001,
+       "kind": "measured"
+      },
+      {
+       "name": "m2",
+       "value": 8.375,
+       "unit": "g",
+       "instrument": "digital_balance",
+       "unc": 0.001,
+       "kind": "measured"
+      },
+      {
+       "name": "m3",
+       "value": 8.447,
+       "unit": "g",
+       "instrument": "digital_balance",
+       "unc": 0.001,
+       "kind": "measured"
+      }
+     ]
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value ['8.44', '8.38', '8.45']; matches options [0], key 0 (spec-based solver, not the model's calc)"
+    },
+    "G03b_spec_matches_option_text": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "every spec option value appears in its option text"
+    },
+    "G04_givens_in_stem": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "all spec givens appear in the stem"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "2 required operations; band for L2 is 1-3"
+    },
+    "G08_ambiguity_det": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "alternative convention 'other_rule' selects option(s) [1]: the stated convention is what makes the key unique"
+    },
+    "G10_realism": {
+     "status": "fail",
+     "trust": "deterministic",
+     "detail": "m1=8.445 g is not a multiple of the digital_balance least count 0.01 (cm/g/s); REVIEW:m1: uncertainty below the default least count of digital_balance (least count not stated in the stem?); m2=8.375 g is not a multiple of the digital_balance least count 0.01 (cm/g/s); REVIEW:m2: uncertainty below the default least count of digital_balance (least count not stated in the stem?); m3=8.447 g is not a multiple of the digital_balance least count 0.01 (cm/g/s); REVIEW:m3: uncertainty below the default least count of digital_balance (least count not stated in the stem?)"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.43"
+    },
+    "_solver": {
+     "ops": 2,
+     "value": "['8.44', '8.38', '8.45']"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer A, key A, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Requires applying stated round-half-to-even to both tie cases (m1 even-stays, m2 odd-rounds-up). Conventional round-half-up shortcut skips the parity check and yields B (8.445->8.45)."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; B: Applies conventional round-half-up to tie m1: 8.445->8.45 instead of even-stays 8.44; m2 and m3 match by coincidence.; C: Applies round-half-down/truncate to tie m2: 8.375->8.37 instead of odd-rounds-up to 8.38; fails even-parity check.; D: Correct on ties but truncates non-tie m3 with dropped digit 7>5: 8.447->8.44 instead of round-up to 8.45."
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L2 vs target L2: Three direct applications of stated rule: even tie stays (8.445->8.44), odd tie up (8.375->8.38), >5 up (8.447->8.45); no calculation beyond rule."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "A",
+     "working": "m1 8.445 tie->8.44 (4 even); m2 8.375 tie->8.38 (7 odd up); m3 8.447 ->8.45 (>5 up)",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "A",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Requires applying stated round-half-to-even to both tie cases (m1 even-stays, m2 odd-rounds-up). Conventional round-half-up shortcut skips the parity check and yields B (8.445->8.45).",
+     "distractors": [
+      {
+       "option": "B",
+       "error_that_produces_it": "Applies conventional round-half-up to tie m1: 8.445->8.45 instead of even-stays 8.44; m2 and m3 match by coincidence.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Applies round-half-down/truncate to tie m2: 8.375->8.37 instead of odd-rounds-up to 8.38; fails even-parity check.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Correct on ties but truncates non-tie m3 with dropped digit 7>5: 8.447->8.44 instead of round-up to 8.45.",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L2",
+     "difficulty_note": "Three direct applications of stated rule: even tie stays (8.445->8.44), odd tie up (8.375->8.38), >5 up (8.447->8.45); no calculation beyond rule."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [
+     "G10_realism"
+    ],
+    "llm_fail": [],
+    "review_flags": [
+     "G08_ambiguity_det"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": false
+   }
+  },
+  "PHY-UM-12": {
+   "rule_id": "PHY-UM-12",
+   "draft": {
+    "rule_id": "PHY-UM-12",
+    "section_number": "1.3",
+    "question_type": "mcq",
+    "stem": "A rectangular copper plate has length $L = 14.00\\ \\text{cm}$ and breadth $B = 10.00\\ \\text{cm}$ measured with vernier callipers, and thickness $t = 5.00\\ \\text{mm}$ measured with a screw gauge. Take density of copper as $8.96\\ \\text{g cm}^{-3}$, molar mass $63.5\\ \\text{g mol}^{-1}$ and Avogadro number $6.022\\times 10^{23}\\ \\text{mol}^{-1}$. Estimate the order of magnitude of the number of copper atoms in the plate. Use the order-of-magnitude convention: write any positive number as $N = a\\times 10^{b}$ with $1\\le a < 10$ and integer $b$; the order of magnitude is $b$ if $a < 5$ and $b+1$ if $a \\ge 5$.",
+    "options": [
+     "$10^{23}$",
+     "$10^{24}$",
+     "$10^{25}$",
+     "$10^{26}$"
+    ],
+    "correct_index": 2,
+    "answer_text": "$10^{25}$",
+    "assumptions": [
+     "Copper density is uniform at $8.96\\ \\text{g cm}^{-3}$.",
+     "Molar mass $63.5\\ \\text{g mol}^{-1}$ and Avogadro number $6.022\\times 10^{23}\\ \\text{mol}^{-1}$ are exact for estimation.",
+     "Lengths are in consistent units with $5.00\\ \\text{mm}=0.50\\ \\text{cm}$.",
+     "Order-of-magnitude convention uses normalized form $1\\le a<10$ with threshold $5$: order is $b$ if $a<5$, $b+1$ if $a\\ge 5$."
+    ],
+    "solution_steps": [
+     "Convert thickness to cm: $t=5.00\\ \\text{mm}=0.50\\ \\text{cm}$.",
+     "Volume $V=L\\times B\\times t = 14.00\\times 10.00\\times 0.50 = 70.0\\ \\text{cm}^{3}$.",
+     "Mass $m = V\\times \\text{density} = 70.0\\times 8.96 = 627.2\\ \\text{g}$.",
+     "Moles $n = m/63.5 = 627.2/63.5 \\approx 9.88$.",
+     "Number $N = n\\times 6.022\\times 10^{23} \\approx 59.48\\times 10^{23} = 5.95\\times 10^{24}$.",
+     "Normalized form is $a=5.95$, $b=24$ with $1\\le a<10$. Since $a=5.95\\ge 5$, order $=b+1=25$."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "confusing exponent with order-of-magnitude convention: takes exponent of unnormalized form",
+      "how_value_arises": "Computes $\\approx 59.5\\times 10^{23}$ and reports exponent $23$ without normalizing to $1\\le a<10$ and without applying $\\ge 5$ threshold."
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "confusing exponent with order-of-magnitude convention: omits threshold step",
+      "how_value_arises": "Normalizes correctly to $5.95\\times 10^{24}$ but reports exponent $b=24$ as order, forgetting to add $1$ when $a\\ge 5$."
+     },
+     {
+      "option": "C",
+      "is_correct": true,
+      "error_or_reasoning": "correct normalization and threshold application",
+      "how_value_arises": "Normalizes to $5.95\\times 10^{24}$ with $1\\le a<10$ and applies $a\\ge 5 \\Rightarrow$ order $24+1=25$."
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "confusing exponent with order-of-magnitude convention: misapplies threshold to shifted exponent",
+      "how_value_arises": "Writes value as $0.595\\times 10^{25}$ with $a<1$ and then adds $1$ for $\\ge 5$ rule to exponent $25$ to get $26$, instead of normalizing first to $1\\le a<10$."
+     }
+    ],
+    "skill_trace": [
+     "Compute plate volume from measured $L,B,t$ in consistent units to get power-of-ten scale.",
+     "Convert volume to atom count via density, molar mass and Avogadro number to get estimate $\\sim 10^{24}$.",
+     "Normalize estimate to $a\\times 10^{b}$ with $1\\le a<10$ to find $5.95\\times 10^{24}$.",
+     "Apply threshold rule $a\\ge 5 \\Rightarrow$ order $b+1$ to obtain $25$."
+    ],
+    "shortcut_check": "Reading the power of ten or counting digits gives exponent $24$ (option B) and taking the exponent of the unnormalized $59.5\\times 10^{23}$ gives $23$ (option A); neither equals the order without normalizing to $1\\le a<10$ and applying the $a\\ge 5$ threshold, which is required to reach $25$.",
+    "misconception_tag": "confusing exponent with order-of-magnitude convention",
+    "difficulty_self_rating": 2,
+    "scenario_tags": [
+     "copper_plate",
+     "atoms",
+     "callipers",
+     "thickness"
+    ],
+    "spec": {
+     "kind": "order_of_magnitude",
+     "expr": "(14*10*0.5*8.96/63.5)*6.022*10**23",
+     "threshold": 5,
+     "option_values": [
+      23,
+      24,
+      25,
+      26
+     ],
+     "measurements": [
+      {
+       "name": "length",
+       "value": 14.0,
+       "unit": "cm",
+       "instrument": "vernier_caliper",
+       "unc": 0.01,
+       "kind": "measured"
+      },
+      {
+       "name": "breadth",
+       "value": 10.0,
+       "unit": "cm",
+       "instrument": "vernier_caliper",
+       "unc": 0.01,
+       "kind": "measured"
+      },
+      {
+       "name": "thickness",
+       "value": 5.0,
+       "unit": "mm",
+       "instrument": "screw_gauge",
+       "unc": 0.01,
+       "kind": "measured"
+      }
+     ],
+     "plausibility": [
+      {
+       "what": "solid_density_kg_m3",
+       "value": 8960
+      },
+      {
+       "what": "plate_thickness_mm",
+       "value": 5
+      }
+     ]
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value 25; matches options [2], key 2 (spec-based solver, not the model's calc)"
+    },
+    "G03b_spec_matches_option_text": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "every spec option value appears in its option text"
+    },
+    "G04_givens_in_stem": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "values not found verbatim in stem: ['0.5']"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "2 required operations; band for L2 is 1-3"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "measurements and magnitudes consistent"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.28"
+    },
+    "_solver": {
+     "ops": 2,
+     "value": "25"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer C, key C, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Must scale volume->mass->moles->atoms to ~5.9x10^24 and apply normalized a>=5 => b+1 rule; no density/unit shortcut bypasses power-of-ten normalization and threshold."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Takes unnormalized 59.5x10^23 and reports exponent 23 as order, failing to normalize to 1<=a<10 before applying threshold.; B: Normalizes correctly to 5.95x10^24 but reports exponent b=24 as order, ignoring a>=5 => b+1 rule; classic exponent-for-order confusion.; D: Double-counts threshold/mis-normalizes upward, e.g. rounds 5.95x10^24 to 10x10^24=10^25 then adds +1 again to 10^26; alternatively unit slip t=5mm->5cm gives ~5.9x10^25 -> order 26."
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L2: 4-step chain unit-convert + volume->mass->moles->atoms plus normalize/threshold exceeds single-step L2 scaling; numbers cancel to ~10 mol so not L4, but workload is L3."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "C",
+     "working": "V=14*10*0.5=70 cm3, m=627g, mol~9.9, N~5.95x10^24, a>=5 => order 25",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "C",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Must scale volume->mass->moles->atoms to ~5.9x10^24 and apply normalized a>=5 => b+1 rule; no density/unit shortcut bypasses power-of-ten normalization and threshold.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Takes unnormalized 59.5x10^23 and reports exponent 23 as order, failing to normalize to 1<=a<10 before applying threshold.",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Normalizes correctly to 5.95x10^24 but reports exponent b=24 as order, ignoring a>=5 => b+1 rule; classic exponent-for-order confusion.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Double-counts threshold/mis-normalizes upward, e.g. rounds 5.95x10^24 to 10x10^24=10^25 then adds +1 again to 10^26; alternatively unit slip t=5mm->5cm gives ~5.9x10^25 -> order 26.",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "4-step chain unit-convert + volume->mass->moles->atoms plus normalize/threshold exceeds single-step L2 scaling; numbers cancel to ~10 mol so not L4, but workload is L3."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G04_givens_in_stem"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  },
+  "PHY-UM-09": {
+   "rule_id": "PHY-UM-09",
+   "draft": {
+    "rule_id": "PHY-UM-09",
+    "section_number": "1.3",
+    "question_type": "single_correct_mcq",
+    "stem": "A student needs the inner clearance $w$ of a U-shaped aluminium frame. She measures the outer distance between the outer faces as $L = (24.6 \\pm 0.1)\\ \\text{cm}$ with a metre scale of least count $0.1\\ \\text{cm}$, the left-wall thickness as $t_1 = (2.54 \\pm 0.01)\\ \\text{cm}$ with a vernier caliper of least count $0.01\\ \\text{cm}$, and the right-wall thickness as $t_2 = (2.48 \\pm 0.01)\\ \\text{cm}$ with the same vernier caliper. The clearance is defined as $w = L - t_1 - t_2$. Use the worst-case rule that for addition or subtraction absolute uncertainties always add. Report $w$ as $(\\text{value} \\pm \\text{uncertainty})\\ \\text{cm}$ with the uncertainty to two decimal places and the value to the same decimal place. Which result is correct?",
+    "options": [
+     "$(19.58 \\pm 0.08)\\ \\text{cm}$",
+     "$(19.58 \\pm 0.12)\\ \\text{cm}$",
+     "$(19.58 \\pm 0.10)\\ \\text{cm}$",
+     "$(19.58 \\pm 0.09)\\ \\text{cm}$"
+    ],
+    "correct_index": 1,
+    "answer_text": "$(19.58 \\pm 0.12)\\ \\text{cm}$",
+    "assumptions": [
+     "Absolute uncertainties propagate by worst-case addition for both $+$ and $-$: $\\Delta(A \\pm B)=\\Delta A+\\Delta B$.",
+     "Uncertainties are independent and limits are symmetric.",
+     "Final uncertainty is quoted to two decimal places and the value is rounded to the same decimal place.",
+     "Relation $w = L - t_1 - t_2$ is exact for this geometry; units are $\\text{cm}$ throughout."
+    ],
+    "solution_steps": [
+     "Central value: $w = L - t_1 - t_2 = 24.6 - 2.54 - 2.48 = 19.58\\ \\text{cm}$.",
+     "Worst-case absolute uncertainty: $\\Delta w = \\Delta L + \\Delta t_1 + \\Delta t_2 = 0.10 + 0.01 + 0.01 = 0.12\\ \\text{cm}$.",
+     "Decimal matching: $\\Delta w = 0.12$ has two decimal places, so $w$ is kept to two decimal places as $19.58$.",
+     "Result: $(19.58 \\pm 0.12)\\ \\text{cm}$."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "subtracting uncertainties on subtraction",
+      "how_value_arises": "Value $24.6-2.54-2.48=19.58$ correct; uncertainty as $0.10-0.01-0.01=0.08$, carrying both minus signs to uncertainties."
+     },
+     {
+      "option": "B",
+      "is_correct": true,
+      "error_or_reasoning": "correct worst-case addition of absolute uncertainties",
+      "how_value_arises": "Value $24.6-2.54-2.48=19.58$; uncertainty as $0.10+0.01+0.01=0.12$."
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "partial subtracting uncertainties on subtraction",
+      "how_value_arises": "Value $24.6-2.54-2.48=19.58$ correct; uncertainty as $0.10+0.01-0.01=0.10$, adding first wall uncertainty but subtracting second wall uncertainty."
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "subtracting one uncertainty and omitting the other",
+      "how_value_arises": "Value $24.6-2.54-2.48=19.58$ correct; uncertainty as $0.10-0.01=0.09$, subtracting $t_1$ uncertainty and ignoring $t_2$ uncertainty."
+     }
+    ],
+    "skill_trace": [
+     "Parse signs in $w = L - t_1 - t_2$: terms have signs $+1, -1, -1$ for central value.",
+     "Compute central value by subtraction with decimal alignment: $24.6-2.54-2.48=19.58$.",
+     "Apply worst-case rule: ignore $-$ signs for uncertainty and add absolute values $0.10+0.01+0.01$.",
+     "Obtain $0.12$ and match value decimal places to uncertainty to select $(19.58 \\pm 0.12)\\ \\text{cm}$."
+    ],
+    "shortcut_check": "A student may try to carry the minus sign to uncertainties and subtract them, or pick the smallest uncertainty assuming subtraction reduces error, or use only the central value. This item blocks it because all options share the identical central value $19.58$ and differ only by $0.02$ to $0.04$ in uncertainty, so only exact worst-case addition $0.10+0.01+0.01=0.12$ selects the correct option.",
+    "misconception_tag": "subtracting uncertainties on subtraction",
+    "difficulty_self_rating": 3,
+    "scenario_tags": [
+     "frame",
+     "clearance",
+     "walls",
+     "caliper",
+     "scale"
+    ],
+    "spec": {
+     "kind": "abs_uncertainty",
+     "terms": [
+      {
+       "value": 24.6,
+       "unc": 0.1,
+       "sign": 1
+      },
+      {
+       "value": 2.54,
+       "unc": 0.01,
+       "sign": -1
+      },
+      {
+       "value": 2.48,
+       "unc": 0.01,
+       "sign": -1
+      }
+     ],
+     "option_values": [
+      [
+       19.58,
+       0.08
+      ],
+      [
+       19.58,
+       0.12
+      ],
+      [
+       19.58,
+       0.1
+      ],
+      [
+       19.58,
+       0.09
+      ]
+     ],
+     "measurements": [
+      {
+       "name": "outer distance L",
+       "value": 24.6,
+       "unit": "cm",
+       "instrument": "metre_scale",
+       "unc": 0.1,
+       "kind": "measured"
+      },
+      {
+       "name": "left-wall thickness t1",
+       "value": 2.54,
+       "unit": "cm",
+       "instrument": "vernier_caliper",
+       "unc": 0.01,
+       "kind": "measured"
+      },
+      {
+       "name": "right-wall thickness t2",
+       "value": 2.48,
+       "unit": "cm",
+       "instrument": "vernier_caliper",
+       "unc": 0.01,
+       "kind": "measured"
+      }
+     ]
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value (19.58, 0.12); matches options [1], key 1 (spec-based solver, not the model's calc)"
+    },
+    "G03b_spec_matches_option_text": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "every spec option value appears in its option text"
+    },
+    "G04_givens_in_stem": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "all spec givens appear in the stem"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "alternative convention 'quadrature' selects option(s) [2]: the stated convention is what makes the key unique"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "measurements and magnitudes consistent"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.10"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "(19.58, 0.12)"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer B, key B, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Yes - all options share value 19.58, so selection requires computing Dw = DL+Dt1+Dt2. No shortcut skips it; guessing largest uncertainty is just restating the rule."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Computes Dw = DL - Dt1 - Dt2 = 0.1-0.01-0.01 = 0.08, i.e. subtracts absolute uncertainties because w has minus signs - canonical target misconception.; C: Partial-subtraction variant Dw = DL+Dt1-Dt2 = 0.10, or ignoring vernier terms; numerically coincides with quadrature sqrt(0.1^2+0.01^2+0.01^2)~0.10 which is invalid under stated worst-case rule.; D: Subtract-and-omit variant Dw = DL-Dt1 = 0.1-0.01 = 0.09, i.e. subtracts for subtraction and drops Dt2."
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L2 vs target L3: Only requires w=24.6-2.54-2.48=19.58 and Dw=0.1+0.01+0.01=0.12 with no rounding/conversion load; value identical across options so single-step discrimination, below L3 multi-step demand."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "B",
+     "working": "w=24.6-2.54-2.48=19.58, Δw=0.1+0.01+0.01=0.12",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "B",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Yes - all options share value 19.58, so selection requires computing Dw = DL+Dt1+Dt2. No shortcut skips it; guessing largest uncertainty is just restating the rule.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Computes Dw = DL - Dt1 - Dt2 = 0.1-0.01-0.01 = 0.08, i.e. subtracts absolute uncertainties because w has minus signs - canonical target misconception.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Partial-subtraction variant Dw = DL+Dt1-Dt2 = 0.10, or ignoring vernier terms; numerically coincides with quadrature sqrt(0.1^2+0.01^2+0.01^2)~0.10 which is invalid under stated worst-case rule.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Subtract-and-omit variant Dw = DL-Dt1 = 0.1-0.01 = 0.09, i.e. subtracts for subtraction and drops Dt2.",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L2",
+     "difficulty_note": "Only requires w=24.6-2.54-2.48=19.58 and Dw=0.1+0.01+0.01=0.12 with no rounding/conversion load; value identical across options so single-step discrimination, below L3 multi-step demand."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G08_ambiguity_det"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  },
+  "PHY-UM-10": {
+   "rule_id": "PHY-UM-10",
+   "draft": {
+    "rule_id": "PHY-UM-10",
+    "section_number": "1.3",
+    "question_type": "MCQ",
+    "stem": "A student studies a rolling trolley. With a digital balance (least count $0.001\\ \\text{kg}$) she measures mass $m = 1.000\\ \\text{kg}$ with uncertainty $\\Delta m = 0.010\\ \\text{kg}$. With a metre scale (least count $0.001\\ \\text{m}$) she measures travel distance $s = 1.000\\ \\text{m}$ with uncertainty $\\Delta s = 0.005\\ \\text{m}$. With a digital stopwatch (least count $0.01\\ \\text{s}$) she measures travel time $t = 1.00\\ \\text{s}$ with uncertainty $\\Delta t = 0.01\\ \\text{s}$. Assuming uniform speed $v=s/t$, the kinetic energy is $K=\\frac{1}{2}mv^2=\\frac{1}{2}ms^{2}t^{-2}$. Using worst-case (linear-addition) propagation of fractional uncertainties, not statistical quadrature, and reporting the absolute uncertainty to one significant figure with the central value rounded to the same decimal place, what is $K$?",
+    "options": [
+     "$0.50\\ \\text{J} \\pm 0.02\\ \\text{J}$",
+     "$0.50\\ \\text{J} \\pm 0.03\\ \\text{J}$",
+     "$0.50\\ \\text{J} \\pm 0.04\\ \\text{J}$",
+     "$0.50\\ \\text{J} \\pm 0.01\\ \\text{J}$"
+    ],
+    "correct_index": 0,
+    "answer_text": "$0.50\\ \\text{J} \\pm 0.02\\ \\text{J}$",
+    "assumptions": [
+     "Speed is uniform over the interval so $v=s/t$.",
+     "Exact numerical factor $1/2$ has zero uncertainty.",
+     "Worst-case error convention applies: for $K \\propto m^{1}s^{2}t^{-2}$, $\\Delta K/K = 1\\times\\Delta m/m + 2\\times\\Delta s/s + 2\\times\\Delta t/t$.",
+     "Report absolute uncertainty to one significant figure and round the central value to the same decimal place."
+    ],
+    "solution_steps": [
+     "Nominal value: $v=s/t=1.000/1.00=1.00\\ \\text{m s}^{-1}$, $K=0.5\\times 1.000\\times(1.00)^2=0.50\\ \\text{J}$.",
+     "Fractional uncertainties: $\\Delta m/m=0.010/1.000=0.010$, $\\Delta s/s=0.005/1.000=0.005$, $\\Delta t/t=0.01/1.00=0.010$.",
+     "Worst-case weighting by $|\\text{exponent}|$: $\\Delta K/K=1(0.010)+2(0.005)+2(0.010)=0.010+0.010+0.020=0.040$.",
+     "Absolute uncertainty: $\\Delta K=0.50\\times 0.040=0.020\\ \\text{J} \\rightarrow 0.02\\ \\text{J}$ to one significant figure.",
+     "Central value to same decimal (hundredths): $0.50\\ \\text{J}$. Hence $0.50\\ \\text{J} \\pm 0.02\\ \\text{J}$."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": true,
+      "error_or_reasoning": "Correct worst-case fractional propagation with exponent weights.",
+      "how_value_arises": "$\\Delta K/K=0.010+2\\times0.005+2\\times0.010=0.040$; $\\Delta K=0.50\\times0.040=0.020\\rightarrow 0.02$."
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "Adds absolute uncertainties to obtain absolute error for a product.",
+      "how_value_arises": "$\\Delta K=\\Delta m+\\Delta s+\\Delta t=0.010+0.005+0.010=0.025\\rightarrow 0.03$ to one significant figure; reports $0.50\\pm0.03$."
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "Adds absolute uncertainties weighted by exponents but omits conversion to fractional form.",
+      "how_value_arises": "$\\Delta K=\\Delta m+2\\Delta s+2\\Delta t=0.010+0.010+0.020=0.040\\rightarrow 0.04$; reports $0.50\\pm0.04$."
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "Adds absolute uncertainties to form fractional error for a product.",
+      "how_value_arises": "Takes $\\Delta K/K=\\Delta m+\\Delta s+\\Delta t=0.010+0.005+0.010=0.025$; $\\Delta K=0.50\\times0.025=0.0125\\rightarrow 0.01$; reports $0.50\\pm0.01$."
+     }
+    ],
+    "skill_trace": [
+     "Write derived quantity as product of powers: $K \\propto m^{1}s^{2}t^{-2}$.",
+     "Compute each fractional uncertainty $\\Delta m/m$, $\\Delta s/s$, $\\Delta t/t$.",
+     "Multiply each by absolute exponent $|1|$, $|2|$, $|2|$ for worst-case budget.",
+     "Add fractional contributions linearly to get $\\Delta K/K=0.040$.",
+     "Convert to absolute $\\Delta K=K\\times0.040$ and apply one-significant-figure rounding rule."
+    ],
+    "shortcut_check": "All options share central value $0.50\\ \\text{J}$, so computing only the nominal value cannot select the answer. Directly adding absolute uncertainties gives $0.025\\rightarrow0.03$ (option B) and exponent-weighted absolute addition gives $0.040$ (option C); treating that sum as fractional gives $0.0125\\rightarrow0.01$ (option D). Quadrature $\\sqrt{0.01^2+0.01^2+0.02^2}$ also leads to $0.01$. Only worst-case fractional weighting with powers yields $0.02$, and the stem explicitly requires worst-case not quadrature.",
+    "misconception_tag": "adding absolute errors for products",
+    "difficulty_self_rating": 3,
+    "scenario_tags": [
+     "trolley",
+     "distance",
+     "time",
+     "kinetic_energy"
+    ],
+    "spec": {
+     "kind": "frac_error",
+     "measured": [
+      {
+       "name": "m",
+       "value": "1.000",
+       "unc": "0.010"
+      },
+      {
+       "name": "s",
+       "value": "1.000",
+       "unc": "0.005"
+      },
+      {
+       "name": "t",
+       "value": "1.00",
+       "unc": "0.01"
+      }
+     ],
+     "exponents": {
+      "m": 1,
+      "s": 2,
+      "t": -2
+     },
+     "option_values": [
+      [
+       0.5,
+       0.02
+      ],
+      [
+       0.5,
+       0.03
+      ],
+      [
+       0.5,
+       0.04
+      ],
+      [
+       0.5,
+       0.01
+      ]
+     ],
+     "measurements": [
+      {
+       "name": "m",
+       "value": "1.000",
+       "unit": "kg",
+       "instrument": "digital_balance",
+       "unc": "0.010",
+       "kind": "measured"
+      },
+      {
+       "name": "s",
+       "value": "1.000",
+       "unit": "m",
+       "instrument": "metre_scale",
+       "unc": "0.005",
+       "kind": "measured"
+      },
+      {
+       "name": "t",
+       "value": "1.00",
+       "unit": "s",
+       "instrument": "stopwatch",
+       "unc": "0.01",
+       "kind": "measured"
+      }
+     ]
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "fail",
+     "trust": "deterministic",
+     "detail": "solver value (1.0, 0.04); matches options [], key 0 (spec-based solver, not the model's calc)"
+    },
+    "G03b_spec_matches_option_text": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "every spec option value appears in its option text"
+    },
+    "G04_givens_in_stem": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "all spec givens appear in the stem"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "alternative convention 'corner_search' selects option(s) [2]: the stated convention is what makes the key unique; exact worst-case (corner search) differs from first-order rule by 2.1%: rounding of the error may differ between methods; the stem must name the first-order rule"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "measurements and magnitudes consistent"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.16"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "(1.0, 0.04)"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer A, key A, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Must compute relative budgets with exponent weights: ΔK/K=Δm/m+2Δs/s+2Δt/t. No shortcut skips it; all options share central 0.50 J so answer depends only on uncertainty propagation. Adding absolutes or using quadrature gives distractors."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; B: Adds absolute errors ignoring exponent weights: Δm+Δs+Δt=0.010+0.005+0.010=0.025 J -> one sig fig 0.03 J. Invalid: ignores relative nature and powers 2 on s,t and fails to scale by K.; C: Named misconception: adds absolute errors with exponent weights: Δm+2Δs+2Δt=0.010+0.010+0.020=0.040 J. Equivalently sums fractional errors 0.04 but reports as absolute without ×K=0.5. Invalid under product/quotient rule.; D: Uses statistical quadrature instead of stipulated worst-case linear addition: sqrt((0.01)^2+(0.01)^2+(0.02)^2)=0.0245 relative ×0.5=0.012 J -> 0.01 J. Invalid per stated worst-case con"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L3: Multi-step L3: three fractional terms, weight by powers 1,2,2, linear sum to 0.04 relative, convert to absolute 0.02 J, then round to one sig fig with matched decimals."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "A",
+     "working": "K=0.5J, ΔK/K=0.01+2*0.005+2*0.01=0.04 => ΔK=0.02J",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "A",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Must compute relative budgets with exponent weights: ΔK/K=Δm/m+2Δs/s+2Δt/t. No shortcut skips it; all options share central 0.50 J so answer depends only on uncertainty propagation. Adding absolutes or using quadrature gives distractors.",
+     "distractors": [
+      {
+       "option": "B",
+       "error_that_produces_it": "Adds absolute errors ignoring exponent weights: Δm+Δs+Δt=0.010+0.005+0.010=0.025 J -> one sig fig 0.03 J. Invalid: ignores relative nature and powers 2 on s,t and fails to scale by K.",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Named misconception: adds absolute errors with exponent weights: Δm+2Δs+2Δt=0.010+0.010+0.020=0.040 J. Equivalently sums fractional errors 0.04 but reports as absolute without ×K=0.5. Invalid under product/quotient rule.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Uses statistical quadrature instead of stipulated worst-case linear addition: sqrt((0.01)^2+(0.01)^2+(0.02)^2)=0.0245 relative ×0.5=0.012 J -> 0.01 J. Invalid per stated worst-case convention; also matches forgetting powers.",
+       "plausibility": 2,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "Multi-step L3: three fractional terms, weight by powers 1,2,2, linear sum to 0.04 relative, convert to absolute 0.02 J, then round to one sig fig with matched decimals."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [
+     "G03_independent_answer"
+    ],
+    "llm_fail": [],
+    "review_flags": [
+     "G08_ambiguity_det"
+    ],
+    "independently_checked_answer": false,
+    "ready_for_human_review": false
+   }
+  },
+  "PHY-UM-19": {
+   "rule_id": "PHY-UM-19",
+   "draft": {
+    "rule_id": "PHY-UM-19",
+    "section_number": "1.6",
+    "question_type": "assertion_reason",
+    "stem": "Assertion (A): Let $E$ denote energy, $m$ mass, $L$ latent heat per unit mass, $c$ specific heat capacity and $\\Delta T$ temperature difference in SI units. Both $E = mL$ and $E = m c \\Delta T$ are dimensionally homogeneous, so dimensional analysis alone cannot decide which relation correctly describes the energy change for a given heating process without additional physical information about temperature rise versus phase change. Reason (R): The quantity $L$ and the combination $c \\Delta T$ have identical dimensions, so $mL$ and $m c \\Delta T$ both have the dimensions of energy. Select the correct assertion-reason option:",
+    "options": [
+     "Both A and R are true and R is the correct explanation of A.",
+     "Both A and R are true but R is not the correct explanation of A.",
+     "A is true but R is false.",
+     "A is false but R is true."
+    ],
+    "correct_index": 0,
+    "answer_text": "Both A and R are true and R is the correct explanation of A.",
+    "assumptions": [
+     "SI base dimensions are used: $[energy]=ML^2T^{-2}$, $[mass]=M$, $[latent heat per unit mass]=L^2T^{-2}$, $[specific heat capacity]=L^2T^{-2}K^{-1}$, $[temperature]=K$.",
+     "$\\Delta T$ denotes a temperature difference, so its dimension is that of temperature.",
+     "Dimensional homogeneity means every additive term has the same dimensions; pure numerical factors are ignored in the check.",
+     "Physical correctness requires process information: temperature rise without phase change versus isothermal phase change, which is not contained in dimensions.",
+     "No numerical rounding or least-count considerations are involved."
+    ],
+    "solution_steps": [
+     "Write dimensions: $[E]=ML^2T^{-2}$, $[m]=M$, $[L]=L^2T^{-2}$, $[c]=L^2T^{-2}K^{-1}$, $[\\Delta T]=K$.",
+     "Compute $[mL]=M \\times L^2T^{-2}=ML^2T^{-2}=[E]$, so $E=mL$ is dimensionally homogeneous.",
+     "Compute $[m c \\Delta T]=M \\times L^2T^{-2}K^{-1} \\times K=ML^2T^{-2}=[E]$, so $E=m c \\Delta T$ is also dimensionally homogeneous.",
+     "Since both candidates pass, homogeneity alone cannot select between them; the correct choice needs extra physics about whether energy goes into warming or melting.",
+     "Verify R: $[L]=L^2T^{-2}$ and $[c\\Delta T]=L^2T^{-2}K^{-1}\\times K=L^2T^{-2}$, identical, hence both $mL$ and $mc\\Delta T$ share energy dimensions.",
+     "Therefore both A and R are true and the dimensional identity in R is the single step that makes A hold, so R correctly explains A."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": true,
+      "error_or_reasoning": "Correct scope-of-method reasoning: both formulas pass homogeneity but describe different mechanisms, and the shared dimensions explain the undecidability.",
+      "how_value_arises": "By computing $[mL]=[mc\\Delta T]=[E]$ and linking the identity $[L]=[c\\Delta T]$ to the failure to select, yielding both true with explanation."
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "Treats a true dimensional fact as incidental; fails to see explanatory link due to belief that limitation comes only from unknown dimensionless constants.",
+      "how_value_arises": "Correctly finds both relations homogeneous and R true, but infers limitation must be about $2\\pi$-type numbers, so judges R true yet irrelevant and selects both true without explanation."
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "Miscomputes dimensions by omitting temperature dimension in specific heat capacity, thinking different phenomena must have different dimensions.",
+      "how_value_arises": "Writes $[c]=L^2T^{-2}$ forgetting $K^{-1}$, gets $[c\\Delta T]=L^2T^{-2}K \\neq [L]$, rejects R as false while still accepting A from memory of limitations."
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "Core misconception: treating dimensionally valid formula as physically sufficient, so denies undecidability.",
+      "how_value_arises": "Checks $E=mc\\Delta T$ as homogeneous, concludes it must therefore be the unique correct physics and $E=mL$ must be dimensionally wrong, so declares A false while accepting R."
+     }
+    ],
+    "skill_trace": [
+     "Extract dimensions of energy, mass, latent heat per unit mass, specific heat capacity and temperature.",
+     "Compute dimensions of $mL$ and compare to energy.",
+     "Compute dimensions of $m c \\Delta T$ and compare to energy.",
+     "Recognize both pass homogeneity, so method yields two survivors, not one.",
+     "Infer that passing homogeneity does not prove physical sufficiency for a specified process.",
+     "Verify R by checking $[L]=[c\\Delta T]$.",
+     "Judge that R provides the reason for A via shared dimensions."
+    ],
+    "shortcut_check": "A shortcut is to check only one candidate for homogeneity and assume a pass proves it is the unique correct law, or to assume different physical mechanisms must differ dimensionally without computing both. This item blocks it because both $mL$ and $mc\\Delta T$ pass, forcing comparison of two homogeneous formulas, and the options require judging whether R explains A, which is impossible without performing the scope-of-method comparison.",
+    "misconception_tag": "treating dimensionally valid formula as physically sufficient",
+    "difficulty_self_rating": 3,
+    "scenario_tags": [
+     "heating",
+     "melting",
+     "specific heat",
+     "latent heat",
+     "energy"
+    ],
+    "spec": {
+     "kind": "assertion_reason",
+     "assertion": {
+      "truth": true,
+      "atoms": [
+       {
+        "type": "dim_equal",
+        "a": {
+         "latent heat per unit mass": 1
+        },
+        "b": {
+         "specific heat capacity": 1,
+         "temperature": 1
+        },
+        "expected": true
+       },
+       {
+        "type": "dim_homogeneous",
+        "terms": [
+         {
+          "energy": 1
+         },
+         {
+          "mass": 1,
+          "latent heat per unit mass": 1
+         }
+        ],
+        "expected": true
+       },
+       {
+        "type": "dim_homogeneous",
+        "terms": [
+         {
+          "energy": 1
+         },
+         {
+          "mass": 1,
+          "specific heat capacity": 1,
+          "temperature": 1
+         }
+        ],
+        "expected": true
+       }
+      ]
+     },
+     "reason": {
+      "truth": true,
+      "atoms": [
+       {
+        "type": "dim_equal",
+        "a": {
+         "latent heat per unit mass": 1
+        },
+        "b": {
+         "specific heat capacity": 1,
+         "temperature": 1
+        },
+        "expected": true
+       },
+       {
+        "type": "dim_equal",
+        "a": {
+         "mass": 1,
+         "latent heat per unit mass": 1
+        },
+        "b": {
+         "energy": 1
+        },
+        "expected": true
+       },
+       {
+        "type": "dim_equal",
+        "a": {
+         "mass": 1,
+         "specific heat capacity": 1,
+         "temperature": 1
+        },
+        "b": {
+         "energy": 1
+        },
+        "expected": true
+       }
+      ]
+     },
+     "relation_R_explains_A": true,
+     "shared_quantities": [
+      "energy",
+      "mass",
+      "latent heat per unit mass",
+      "specific heat capacity",
+      "temperature"
+     ],
+     "bridge": "Since $L$ and $c\\Delta T$ share dimensions, multiplying by $m$ keeps both candidates dimensionally homogeneous with energy, so homogeneity cannot select the physically appropriate one."
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "relation table gives option 0, key 0 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.20"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "0"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer A, key A, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Student must use scope-of-method reasoning that dimensional homogeneity does not imply physical sufficiency/uniqueness; no shortcut skips it — mere dimensional calculation verifies R but does not by itself judge A or the A-R explanatory link."
+    },
+    "G06b_distractors_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "implausible ['C']; cue leaks []; B: Accepts both statements as dimensionally true but fails to see R as the mechanism for A; thinks correct explanation must explicitly mention phase-change vs sensible-heat physics rather than the dimensional degeneracy L vs cΔT.; C: Accepts A from memory of mL vs mcΔT distinction but mis-derives dimensions, e.g. thinking [L] retains K^-1 or [c] differs, or confusing per-unit-mass with per-mole latent heat.; D: Named misconception: treating dimensionally valid formula as physically sufficient, so rejects A and claims dimensions alone can select the correct heating formula while still computing"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L3: Requires two dimension checks ([L]=L^2T^-2, [cΔT]=L^2T^-2) plus meta-judgment that degeneracy implies need for process information and that R explains A; standard for assertion-reason L3."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "A",
+     "working": "[L]=L^2T^-2, [cΔT]=L^2T^-2K^-1*K=L^2T^-2, so mL and mcΔT both =ML^2T^-2=[E]; both homogeneous so dimensions alone cannot select phase-change vs sensible heating.",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "A",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Student must use scope-of-method reasoning that dimensional homogeneity does not imply physical sufficiency/uniqueness; no shortcut skips it — mere dimensional calculation verifies R but does not by itself judge A or the A-R explanatory link.",
+     "distractors": [
+      {
+       "option": "B",
+       "error_that_produces_it": "Accepts both statements as dimensionally true but fails to see R as the mechanism for A; thinks correct explanation must explicitly mention phase-change vs sensible-heat physics rather than the dimensional degeneracy L vs cΔT.",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Accepts A from memory of mL vs mcΔT distinction but mis-derives dimensions, e.g. thinking [L] retains K^-1 or [c] differs, or confusing per-unit-mass with per-mole latent heat.",
+       "plausibility": 0,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Named misconception: treating dimensionally valid formula as physically sufficient, so rejects A and claims dimensions alone can select the correct heating formula while still computing dimensions correctly in R.",
+       "plausibility": 2,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "Requires two dimension checks ([L]=L^2T^-2, [cΔT]=L^2T^-2) plus meta-judgment that degeneracy implies need for process information and that R explains A; standard for assertion-reason L3."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [
+     "G06b_distractors_llm"
+    ],
+    "review_flags": [],
+    "independently_checked_answer": true,
+    "ready_for_human_review": false
+   }
+  },
+  "PHY-UM-16": {
+   "rule_id": "PHY-UM-16",
+   "draft": {
+    "rule_id": "PHY-UM-16",
+    "section_number": "1.6",
+    "question_type": "mcq",
+    "stem": "Consider the fundamental frequency $f$ of a tuning fork. Assume $f = k E^{a} \\rho^{b} L^{c}$, where $E$ is the coefficient of elasticity of the material, $\\rho$ is its density, $L$ is a characteristic prong length, $k$ is a dimensionless constant that dimensional analysis cannot fix and must remain undetermined, and $a,b,c$ are unknown real exponents to be inferred from dimensional homogeneity in SI base dimensions $[M],[L],[T]$. Which proportionality is dimensionally homogeneous with a unique solution for $(a,b,c)$?",
+    "options": [
+     "$f \\propto E^{1/2} \\rho^{-1/2} L^{-1}$",
+     "$f \\propto E^{1/2} \\rho^{-1/2} L^{+1}$",
+     "$f \\propto E^{1} \\rho^{-1} L^{-2}$",
+     "$f \\propto E^{1/2} \\rho^{+1/2} L^{+2}$"
+    ],
+    "correct_index": 0,
+    "answer_text": "$f \\propto E^{1/2} \\rho^{-1/2} L^{-1}$ with $k$ dimensionless and undetermined",
+    "assumptions": [
+     "$[f]=[M^{0}L^{0}T^{-1}]$",
+     "$[E]=[ML^{-1}T^{-2}]$ for coefficient of elasticity",
+     "$[\\rho]=[ML^{-3}]$",
+     "$[L]=[L]$",
+     "$k$ is dimensionless and cannot be determined by dimensional analysis",
+     "Principle of homogeneity: exponents of $[M],[L],[T]$ must match on both sides, giving a $3\\times 3$ linear system with non-zero determinant and hence a unique solution"
+    ],
+    "solution_steps": [
+     "Write $[f]=[k][E]^{a}[\\rho]^{b}[L]^{c}$ with $[k]=1$.",
+     "Substitute: $[M^{0}L^{0}T^{-1}]=[ML^{-1}T^{-2}]^{a}[ML^{-3}]^{b}[L]^{c}$.",
+     "Equate exponents: $M: a+b=0$, $L: -a-3b+c=0$, $T: -2a=-1$.",
+     "From $T$, $a=1/2$; from $M$, $b=-a=-1/2$; from $L$, $c=a+3b=-1$.",
+     "Determinant of exponent matrix is $-2\\neq 0$, so solution is unique and $k$ remains undetermined.",
+     "Only $E^{1/2}\\rho^{-1/2}L^{-1}$ gives $[M^{0}L^{0}T^{-1}]$; others fail $[M]$, $[L]$ or $[T]$ balance."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": true,
+      "error_or_reasoning": "Correct linear-system solution with $k$ left undetermined; no misconception.",
+      "how_value_arises": "Solving $a+b=0$, $-a-3b+c=0$, $-2a=-1$ gives $(1/2,-1/2,-1)$, which satisfies all three dimension equations."
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "Assumes dimensional analysis fixes a dimensional $k$ to absorb the leftover $[L^{2}]$, i.e. assumes analysis gives numerical coefficient with dimensions instead of enforcing homogeneity.",
+      "how_value_arises": "Keeps $a=1/2$, $b=-1/2$ but writes length balance as $-a-3b-c=0$, yielding $c=+1$; then claims $k\\propto L^{-2}$ will fix dimensions."
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "Assumes the $1/2$ belongs to $k$ (recall $f=v/2L$ where $2$ is in $k$) and that dimensional analysis determines $k=1/2$, so drops the division by $2$ in the exponent.",
+      "how_value_arises": "Solves $-2a=-1$ as $a=1$, then $b=-1$ from $a+b=0$, then $c=-2$ from $-a-3b+c=0$; thinks $k$ supplies the missing $T$ dimension."
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "Assumes $k$ carries $[M^{-1}]$ and is fixed by analysis, so tolerates $M$-inhomogeneity while focusing on remembered $2\\pi$ or $1/2$ coefficient.",
+      "how_value_arises": "Writes mass balance as $a-b=0$ instead of $a+b=0$, giving $b=+1/2$ with $a=1/2$, then $-a-3b+c=0$ gives $c=+2$; assumes $k$ will balance $[M]$."
+     }
+    ],
+    "skill_trace": [
+     "Recall dimensions $[f]$, $[E]$, $[\\rho]$, $[L]$ in $[M],[L],[T]$.",
+     "Form dimensional equation $[M^{0}L^{0}T^{-1}]=[ML^{-1}T^{-2}]^{a}[ML^{-3}]^{b}[L]^{c}$.",
+     "Extract linear system on exponent vectors: $a+b=0$, $-a-3b+c=0$, $-2a=-1$.",
+     "Solve full-rank system to get $a=1/2$, $b=-1/2$, $c=-1$ and check determinant non-zero for uniqueness.",
+     "Retain $k$ as undetermined dimensionless constant and select matching exponent set."
+    ],
+    "shortcut_check": "Shortcut of picking any option with $1/2$ from memory of $\\sqrt{E/\\rho}$ as speed, or assuming $k=1$ or $k=2\\pi$ from SHM memory without solving, is blocked because three options contain $1/2$ with different signs and $L$ powers, and no option lists $k$; only solving all three $M,L,T$ equations and leaving $k$ undetermined distinguishes $A$ from $B,C,D$, all of which are dimensionally inhomogeneous.",
+    "misconception_tag": "assuming dimensional analysis gives numerical coefficient",
+    "difficulty_self_rating": 4,
+    "scenario_tags": [
+     "tuning_fork",
+     "frequency",
+     "elasticity",
+     "density",
+     "prong_length"
+    ],
+    "spec": {
+     "kind": "power_law",
+     "target": "frequency",
+     "factors": [
+      "coefficient of elasticity",
+      "density",
+      "length"
+     ],
+     "option_values": [
+      [
+       0.5,
+       -0.5,
+       -1
+      ],
+      [
+       0.5,
+       -0.5,
+       1
+      ],
+      [
+       1,
+       -1,
+       -2
+      ],
+      [
+       0.5,
+       0.5,
+       2
+      ]
+     ]
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value (Fraction(1, 2), Fraction(-1, 2), Fraction(-1, 1)); matches options [0], key 0 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "4 required operations; band for L4 is 3-6"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "structural twin of the earlier item (same pattern signature)"
+    },
+    "_solver": {
+     "ops": 4,
+     "value": "(Fraction(1, 2), Fraction(-1, 2), Fraction(-1, 1))"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer A, key A, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Requires mapping [M],[L],[T] to exponents and solving a+b=0, -a-3b+c=0, -2a=-1 to get 1/2,-1/2,-1. Shortcut that skips explicit 3x3 solve: verify each option's dimensions by substitution, or recall v=sqrt(E/rho) and f~v/L to guess A without solving system."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; B: keeps correct a=1/2,b=-1/2 but flips L exponent to +1; direct-vs-inverse length confusion or sign slip in -a-3b+c=0; not a numerical-coefficient misconception; C: takes a=1,b=-1,c=-2, i.e. squares correct relation; corresponds to [T^-2] not [T^-1], from solving -2a=-1 as a=1 or equating to f^2; not a numerical-coefficient misconception; D: flips signs to b=+1/2,c=+2; gives [M^1] and [T^-1] mismatch; random sign error, not a numerical-coefficient misconception"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L4: T-equation decouples giving a=1/2 immediately, then b,c follow; all base dimensions are given and homogeneity principle is stated, so routine 3-equation solve, below L4 target; option-wise check further lowers load."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "A",
+     "working": "[f]=T^-1, RHS=M^{a+b}L^{-a-3b+c}T^{-2a}. T:-2a=-1=>a=1/2; M:a+b=0=>b=-1/2; L:-a-3b+c=0=>c=-1.",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "A",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Requires mapping [M],[L],[T] to exponents and solving a+b=0, -a-3b+c=0, -2a=-1 to get 1/2,-1/2,-1. Shortcut that skips explicit 3x3 solve: verify each option's dimensions by substitution, or recall v=sqrt(E/rho) and f~v/L to guess A without solving system.",
+     "distractors": [
+      {
+       "option": "B",
+       "error_that_produces_it": "keeps correct a=1/2,b=-1/2 but flips L exponent to +1; direct-vs-inverse length confusion or sign slip in -a-3b+c=0; not a numerical-coefficient misconception",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "takes a=1,b=-1,c=-2, i.e. squares correct relation; corresponds to [T^-2] not [T^-1], from solving -2a=-1 as a=1 or equating to f^2; not a numerical-coefficient misconception",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "flips signs to b=+1/2,c=+2; gives [M^1] and [T^-1] mismatch; random sign error, not a numerical-coefficient misconception",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "T-equation decouples giving a=1/2 immediately, then b,c follow; all base dimensions are given and homogeneity principle is stated, so routine 3-equation solve, below L4 target; option-wise check further lowers load."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G09_originality_struct"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  }
+ },
+ "usage": [
+  {
+   "tag": "gen:PHY-UM-01",
+   "seconds": 83.7,
+   "prompt_tokens": 3299,
+   "completion_tokens": 8207,
+   "cost_usd": 0.001971
+  },
+  {
+   "tag": "blind:PHY-UM-01",
+   "seconds": 7.2,
+   "prompt_tokens": 284,
+   "completion_tokens": 900,
+   "cost_usd": 0.000208
+  },
+  {
+   "tag": "gen:PHY-UM-02",
+   "seconds": 115.4,
+   "prompt_tokens": 3324,
+   "completion_tokens": 11095,
+   "cost_usd": 0.002551
+  },
+  {
+   "tag": "blind:PHY-UM-02",
+   "seconds": 6.5,
+   "prompt_tokens": 296,
+   "completion_tokens": 903,
+   "cost_usd": 0.00021
+  },
+  {
+   "tag": "review:PHY-UM-01",
+   "seconds": 34.0,
+   "prompt_tokens": 665,
+   "completion_tokens": 2817,
+   "cost_usd": 0.00063
+  },
+  {
+   "tag": "gen:PHY-UM-03",
+   "seconds": 147.8,
+   "prompt_tokens": 3232,
+   "completion_tokens": 13197,
+   "cost_usd": 0.002963
+  },
+  {
+   "tag": "review:PHY-UM-02",
+   "seconds": 29.3,
+   "prompt_tokens": 777,
+   "completion_tokens": 2608,
+   "cost_usd": 0.000599
+  },
+  {
+   "tag": "blind:PHY-UM-03",
+   "seconds": 15.1,
+   "prompt_tokens": 508,
+   "completion_tokens": 1798,
+   "cost_usd": 0.00041
+  },
+  {
+   "tag": "gen:PHY-UM-06",
+   "seconds": 74.5,
+   "prompt_tokens": 3196,
+   "completion_tokens": 8146,
+   "cost_usd": 0.001949
+  },
+  {
+   "tag": "review:PHY-UM-03",
+   "seconds": 49.9,
+   "prompt_tokens": 1007,
+   "completion_tokens": 4425,
+   "cost_usd": 0.000986
+  },
+  {
+   "tag": "blind:PHY-UM-06",
+   "seconds": 12.0,
+   "prompt_tokens": 395,
+   "completion_tokens": 1123,
+   "cost_usd": 0.000264
+  },
+  {
+   "tag": "gen:PHY-UM-05",
+   "seconds": 217.1,
+   "prompt_tokens": 3215,
+   "completion_tokens": 17562,
+   "cost_usd": 0.003834
+  },
+  {
+   "tag": "blind:PHY-UM-05",
+   "seconds": 6.0,
+   "prompt_tokens": 376,
+   "completion_tokens": 978,
+   "cost_usd": 0.000233
+  },
+  {
+   "tag": "review:PHY-UM-06",
+   "seconds": 31.4,
+   "prompt_tokens": 845,
+   "completion_tokens": 3251,
+   "cost_usd": 0.000735
+  },
+  {
+   "tag": "gen:PHY-UM-09",
+   "seconds": 68.5,
+   "prompt_tokens": 3171,
+   "completion_tokens": 6930,
+   "cost_usd": 0.001703
+  },
+  {
+   "tag": "review:PHY-UM-05",
+   "seconds": 63.4,
+   "prompt_tokens": 848,
+   "completion_tokens": 5773,
+   "cost_usd": 0.001239
+  },
+  {
+   "tag": "blind:PHY-UM-09",
+   "seconds": 6.5,
+   "prompt_tokens": 427,
+   "completion_tokens": 856,
+   "cost_usd": 0.000214
+  },
+  {
+   "tag": "gen:PHY-UM-12",
+   "seconds": 158.8,
+   "prompt_tokens": 3181,
+   "completion_tokens": 15138,
+   "cost_usd": 0.003346
+  },
+  {
+   "tag": "blind:PHY-UM-12",
+   "seconds": 6.7,
+   "prompt_tokens": 408,
+   "completion_tokens": 1065,
+   "cost_usd": 0.000254
+  },
+  {
+   "tag": "review:PHY-UM-09",
+   "seconds": 42.5,
+   "prompt_tokens": 929,
+   "completion_tokens": 3968,
+   "cost_usd": 0.000887
+  },
+  {
+   "tag": "gen:PHY-UM-10",
+   "seconds": 130.9,
+   "prompt_tokens": 3197,
+   "completion_tokens": 12338,
+   "cost_usd": 0.002787
+  },
+  {
+   "tag": "blind:PHY-UM-10",
+   "seconds": 12.3,
+   "prompt_tokens": 476,
+   "completion_tokens": 1291,
+   "cost_usd": 0.000306
+  },
+  {
+   "tag": "review:PHY-UM-12",
+   "seconds": 75.5,
+   "prompt_tokens": 882,
+   "completion_tokens": 6076,
+   "cost_usd": 0.001303
+  },
+  {
+   "tag": "gen:PHY-UM-19",
+   "seconds": 129.5,
+   "prompt_tokens": 3558,
+   "completion_tokens": 10971,
+   "cost_usd": 0.00255
+  },
+  {
+   "tag": "blind:PHY-UM-19",
+   "seconds": 6.9,
+   "prompt_tokens": 383,
+   "completion_tokens": 995,
+   "cost_usd": 0.000237
+  },
+  {
+   "tag": "review:PHY-UM-10",
+   "seconds": 48.4,
+   "prompt_tokens": 986,
+   "completion_tokens": 4898,
+   "cost_usd": 0.001078
+  },
+  {
+   "tag": "review:PHY-UM-19",
+   "seconds": 28.5,
+   "prompt_tokens": 889,
+   "completion_tokens": 2506,
+   "cost_usd": 0.00059
+  },
+  {
+   "tag": "gen:PHY-UM-16",
+   "seconds": 226.0,
+   "prompt_tokens": 3322,
+   "completion_tokens": 21580,
+   "cost_usd": 0.004648
+  },
+  {
+   "tag": "blind:PHY-UM-16",
+   "seconds": 10.6,
+   "prompt_tokens": 377,
+   "completion_tokens": 1224,
+   "cost_usd": 0.000282
+  },
+  {
+   "tag": "review:PHY-UM-16",
+   "seconds": 71.1,
+   "prompt_tokens": 828,
+   "completion_tokens": 5266,
+   "cost_usd": 0.001136
+  }
+ ]
+}

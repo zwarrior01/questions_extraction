@@ -1,3 +1,5 @@
+> **Superseded (2026-10-12):** an independent re-review found that the v1-to-v2 improvement reported here does not hold under a fixed rubric, and that most items state the knowledge they test. See `v3/REPORT.md`.
+
 # UM pilot: v1 vs v2 pipeline, quality report (2026-10-12)
 
 Model for generation and LLM judging: `muse-spark-1.3-contributor` (Muse). Terra not run (no `OPENAI_API_KEY`; integration left in `pilot_gen.py`).
