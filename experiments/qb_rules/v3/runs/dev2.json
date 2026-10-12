@@ -1,0 +1,6213 @@
+{
+ "name": "dev2",
+ "created": "2026-10-12T18:10:09+00:00",
+ "seconds": 219.5,
+ "writer": "muse-spark-1.3-contributor",
+ "extractor": "deepseek-v4-flash",
+ "solvers": [
+  "deepseek-v4-flash",
+  "gemini-3.6-flash"
+ ],
+ "critic": "gemini-3.6-flash",
+ "code_sha256_16": {
+  "common.py": "5676fea1c5aa8184",
+  "kb.py": "eac3bdb0313a950f",
+  "llm.py": "fd163a6dcb021b0f",
+  "models/__init__.py": "e3b0c44298fc1c14",
+  "models/abs_unc.py": "d910b33f80be6ef4",
+  "models/dim_const.py": "482353d65dbcbd66",
+  "models/dim_equiv.py": "b29621d35b56965e",
+  "models/dim_power.py": "4958998fd74702be",
+  "models/err_prop.py": "e85729085b45f46f",
+  "models/sigfig.py": "816b8e8daad508a5",
+  "models/unit_sys.py": "b21319c12159852f",
+  "realize.py": "99b56277d569803d",
+  "run.py": "804b1b3314dbb10d",
+  "test_models.py": "e972906541652cfd",
+  "verify.py": "a5308e85236c6227"
+ },
+ "jobs": [
+  [
+   "dim_power",
+   500,
+   null
+  ],
+  [
+   "dim_power",
+   501,
+   null
+  ],
+  [
+   "dim_power",
+   502,
+   null
+  ],
+  [
+   "unit_sys",
+   500,
+   null
+  ],
+  [
+   "unit_sys",
+   501,
+   null
+  ],
+  [
+   "unit_sys",
+   502,
+   null
+  ],
+  [
+   "err_prop",
+   500,
+   null
+  ],
+  [
+   "err_prop",
+   501,
+   null
+  ],
+  [
+   "err_prop",
+   502,
+   null
+  ],
+  [
+   "abs_unc",
+   500,
+   null
+  ],
+  [
+   "abs_unc",
+   501,
+   null
+  ],
+  [
+   "abs_unc",
+   502,
+   null
+  ],
+  [
+   "sigfig",
+   500,
+   null
+  ],
+  [
+   "sigfig",
+   501,
+   null
+  ],
+  [
+   "sigfig",
+   502,
+   null
+  ],
+  [
+   "dim_const",
+   500,
+   null
+  ],
+  [
+   "dim_const",
+   501,
+   null
+  ],
+  [
+   "dim_const",
+   502,
+   null
+  ],
+  [
+   "dim_equiv",
+   500,
+   null
+  ],
+  [
+   "dim_equiv",
+   501,
+   null
+  ],
+  [
+   "dim_equiv",
+   502,
+   null
+  ]
+ ],
+ "items": [
+  {
+   "model": "dim_power",
+   "seed": 500,
+   "problem": {
+    "model": "dim_power",
+    "variant": "exponents",
+    "rule_ids": [
+     "PHY-UM-16"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "coupled_block": 1,
+     "fractional": true,
+     "unfamiliar_quantities": 1,
+     "zero_exponent": false,
+     "n_factors": 3,
+     "recallable_law": false
+    },
+    "signature": "dim_power:exponents:drop_oscillation",
+    "facts": [
+     {
+      "slot": "target",
+      "tex": "frequency $f$",
+      "meaning": "the quantity that depends on the others"
+     },
+     {
+      "slot": "q1",
+      "tex": "surface tension $\\sigma$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "q2",
+      "tex": "density $\\rho$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "q3",
+      "tex": "radius $r$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "law",
+      "tex": "$f = k\\,\\sigma^{a}\\rho^{b}r^{c}$, where $k$ is a dimensionless constant",
+      "meaning": "the assumed power-law form"
+     }
+    ],
+    "ask": "the values of a, b and c",
+    "ask_alternatives": [
+     "the value of the constant k",
+     "the dimensions of frequency",
+     "which quantity has no effect"
+    ],
+    "must_state": [
+     {
+      "id": "power_law_form",
+      "say": "the power-law form with a dimensionless constant (given in the law slot)",
+      "any_of": []
+     },
+     {
+      "id": "only_these",
+      "say": "that the quantity depends only on the listed quantities",
+      "any_of": [
+       "only on",
+       "depends only",
+       "only upon",
+       "solely on",
+       "nothing else"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "dimensions",
+      "say": "the dimensions or SI base units of any quantity",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "\\bL\\s*\\^",
+       "\\bT\\s*\\^\\s*\\{?-",
+       "dimension(al)? formula",
+       "kg\\s*\\\\?,?\\s*m",
+       "\\\\text\\{kg"
+      ]
+     },
+     {
+      "id": "law_name",
+      "say": "the name or formula of the physical law (recalling it bypasses dimensional analysis)",
+      "patterns": [
+       "Stokes",
+       "Kepler",
+       "Poiseuille",
+       "Rayleigh",
+       "Taylor",
+       "Newton",
+       "affinity",
+       "\\\\sqrt"
+      ]
+     },
+     {
+      "id": "exponent_values",
+      "say": "the value of any exponent",
+      "patterns": [
+       "[abc]\\s*=\\s*-?\\d",
+       "square root",
+       "squared",
+       "cube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = -\\tfrac{3}{2}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: equate the powers of M, L and T and solve."
+     },
+     {
+      "text": "$a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = \\tfrac{3}{2}$",
+      "is_key": false,
+      "error_id": "wrong_dim:density",
+      "why": "Multiplied mass by volume instead of dividing."
+     },
+     {
+      "text": "$a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = -\\tfrac{5}{2}$",
+      "is_key": false,
+      "error_id": "wrong_dim:surface tension",
+      "why": "Used the dimensions of energy for surface tension."
+     },
+     {
+      "text": "$a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = -2$",
+      "is_key": false,
+      "error_id": "wrong_dim:surface tension",
+      "why": "Used the dimensions of force for surface tension (forgot 'per unit length')."
+     }
+    ],
+    "key_index": 0,
+    "steps": [
+     {
+      "say": "Write the dimensions of $f$ (frequency).",
+      "answer_tex": "[T^{-1}]",
+      "slips": [
+       {
+        "value_tex": "[T]",
+        "why": "used the dimensions of time period for frequency"
+       }
+      ]
+     },
+     {
+      "say": "Write the dimensions of $\\sigma$ (surface tension).",
+      "answer_tex": "[M T^{-2}]",
+      "slips": [
+       {
+        "value_tex": "[M L T^{-2}]",
+        "why": "used the dimensions of force for surface tension (forgot 'per unit length')"
+       },
+       {
+        "value_tex": "[M L^{2} T^{-2}]",
+        "why": "used the dimensions of energy for surface tension"
+       }
+      ]
+     },
+     {
+      "say": "Write the dimensions of $\\rho$ (density).",
+      "answer_tex": "[M L^{-3}]",
+      "slips": [
+       {
+        "value_tex": "[M L^{3}]",
+        "why": "multiplied mass by volume instead of dividing"
+       }
+      ]
+     },
+     {
+      "say": "Write the dimensions of $r$ (radius).",
+      "answer_tex": "[L]",
+      "slips": []
+     },
+     {
+      "say": "Equate the powers of each base dimension on both sides.",
+      "answer_tex": "M:\\ 1a + 1b = 0;\\quad L:\\ -3b + 1c = 0;\\quad T:\\ -2a = -1",
+      "slips": []
+     },
+     {
+      "say": "Solve the equations.",
+      "answer_tex": "a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = -\\tfrac{3}{2}",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "a small liquid drop wobbling in free fall",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One or two sentences that set the situation, say that the target depends only on the listed quantities through {law}, then ask the question. Do not explain any physics."
+    },
+    "explanation_summary": "Equating powers of the base dimensions gives $a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = -\\tfrac{3}{2}$, so $f = k\\,\\sigma^{a}\\rho^{b}r^{c}$ becomes $f = k\\,\\sigma^{\\tfrac{1}{2}}\\rho^{-\\tfrac{1}{2}}r^{-\\tfrac{3}{2}}$; dimensional analysis cannot give the value of $k$.",
+    "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+   },
+   "realized": {
+    "template": "A small liquid drop wobbles while in free fall. Suppose {target} depends only on {q1}, {q2} and {q3} through {law}. What are the values of a, b and c?",
+    "stem": "A small liquid drop wobbles while in free fall. Suppose frequency $f$ depends only on surface tension $\\sigma$, density $\\rho$ and radius $r$ through $f = k\\,\\sigma^{a}\\rho^{b}r^{c}$, where $k$ is a dimensionless constant. What are the values of a, b and c?",
+    "scenario_words": [
+     "liquid",
+     "drop",
+     "fall",
+     "vibration"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "A small liquid drop wobbles while in free fall. Suppose {target} depends only on {q1}, {q2} and {q3} through {law}. What are the values of a, b and c?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_power",
+   "seed": 501,
+   "problem": {
+    "model": "dim_power",
+    "variant": "drops_out",
+    "rule_ids": [
+     "PHY-UM-16"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "coupled_block": 1,
+     "fractional": true,
+     "unfamiliar_quantities": 0,
+     "zero_exponent": true,
+     "n_factors": 3,
+     "recallable_law": false
+    },
+    "signature": "dim_power:drops_out:deep_water_wave",
+    "facts": [
+     {
+      "slot": "target",
+      "tex": "speed $v$",
+      "meaning": "the quantity that depends on the others"
+     },
+     {
+      "slot": "q1",
+      "tex": "acceleration due to gravity $g$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "q2",
+      "tex": "wavelength $\\lambda$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "q3",
+      "tex": "density $\\rho$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "law",
+      "tex": "$v = k\\,g^{a}\\lambda^{b}\\rho^{c}$, where $k$ is a dimensionless constant",
+      "meaning": "the assumed power-law form"
+     }
+    ],
+    "ask": "which listed quantity the speed cannot depend on",
+    "ask_alternatives": [
+     "the values of a, b and c",
+     "the value of the constant k",
+     "the dimensions of speed"
+    ],
+    "must_state": [
+     {
+      "id": "power_law_form",
+      "say": "the power-law form with a dimensionless constant (given in the law slot)",
+      "any_of": []
+     },
+     {
+      "id": "only_these",
+      "say": "that the quantity depends only on the listed quantities",
+      "any_of": [
+       "only on",
+       "depends only",
+       "only upon",
+       "solely on",
+       "nothing else"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "dimensions",
+      "say": "the dimensions or SI base units of any quantity",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "\\bL\\s*\\^",
+       "\\bT\\s*\\^\\s*\\{?-",
+       "dimension(al)? formula",
+       "kg\\s*\\\\?,?\\s*m",
+       "\\\\text\\{kg"
+      ]
+     },
+     {
+      "id": "law_name",
+      "say": "the name or formula of the physical law (recalling it bypasses dimensional analysis)",
+      "patterns": [
+       "Stokes",
+       "Kepler",
+       "Poiseuille",
+       "Rayleigh",
+       "Taylor",
+       "Newton",
+       "affinity",
+       "\\\\sqrt"
+      ]
+     },
+     {
+      "id": "exponent_values",
+      "say": "the value of any exponent",
+      "patterns": [
+       "[abc]\\s*=\\s*-?\\d",
+       "square root",
+       "squared",
+       "cube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "acceleration due to gravity ($g$)",
+      "is_key": false,
+      "error_id": "wrong_factor",
+      "why": "This quantity's power is not zero when the equations are solved."
+     },
+     {
+      "text": "none: speed depends on all three",
+      "is_key": false,
+      "error_id": "assumed_all_appear",
+      "why": "Assumed that every listed quantity must appear."
+     },
+     {
+      "text": "density ($\\rho$)",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: no other quantity contains M, so the power of density must be zero."
+     },
+     {
+      "text": "wavelength ($\\lambda$)",
+      "is_key": false,
+      "error_id": "wrong_factor",
+      "why": "This quantity's power is not zero when the equations are solved."
+     }
+    ],
+    "key_index": 2,
+    "steps": [
+     {
+      "say": "Write the dimensions of $v$ (speed).",
+      "answer_tex": "[L T^{-1}]",
+      "slips": []
+     },
+     {
+      "say": "Write the dimensions of $g$ (acceleration due to gravity).",
+      "answer_tex": "[L T^{-2}]",
+      "slips": [
+       {
+        "value_tex": "[L T^{-1}]",
+        "why": "used the dimensions of speed for g"
+       }
+      ]
+     },
+     {
+      "say": "Write the dimensions of $\\lambda$ (wavelength).",
+      "answer_tex": "[L]",
+      "slips": []
+     },
+     {
+      "say": "Write the dimensions of $\\rho$ (density).",
+      "answer_tex": "[M L^{-3}]",
+      "slips": [
+       {
+        "value_tex": "[M L^{3}]",
+        "why": "multiplied mass by volume instead of dividing"
+       }
+      ]
+     },
+     {
+      "say": "Equate the powers of each base dimension on both sides.",
+      "answer_tex": "M:\\ 1c = 0;\\quad L:\\ 1a + 1b + -3c = 1;\\quad T:\\ -2a = -1",
+      "slips": []
+     },
+     {
+      "say": "Solve the equations.",
+      "answer_tex": "a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "long ocean swells on deep water",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One or two sentences that set the situation, say that the target depends only on the listed quantities through {law}, then ask the question. Do not explain any physics."
+    },
+    "explanation_summary": "Equating powers of the base dimensions gives $a = \\tfrac{1}{2},\\ b = \\tfrac{1}{2},\\ c = 0$, so $v = k\\,g^{a}\\lambda^{b}\\rho^{c}$ becomes $v = k\\,g^{\\tfrac{1}{2}}\\lambda^{\\tfrac{1}{2}}$; dimensional analysis cannot give the value of $k$.",
+    "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+   },
+   "realized": {
+    "template": "Consider long ocean swells on deep water. If {target} depends only on {q1}, {q2} and {q3} through {law}, which of the listed quantities can it not depend on?",
+    "stem": "Consider long ocean swells on deep water. If speed $v$ depends only on acceleration due to gravity $g$, wavelength $\\lambda$ and density $\\rho$ through $v = k\\,g^{a}\\lambda^{b}\\rho^{c}$, where $k$ is a dimensionless constant, which of the listed quantities can it not depend on?",
+    "scenario_words": [
+     "swells",
+     "ocean",
+     "water"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Consider long ocean swells on deep water. If {target} depends only on {q1}, {q2} and {q3} through {law}, which of the listed quantities can it not depend on?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_power",
+   "seed": 502,
+   "problem": {
+    "model": "dim_power",
+    "variant": "one_exponent",
+    "rule_ids": [
+     "PHY-UM-16"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "coupled_block": 1,
+     "fractional": true,
+     "unfamiliar_quantities": 1,
+     "zero_exponent": false,
+     "n_factors": 3,
+     "recallable_law": false
+    },
+    "signature": "dim_power:one_exponent:capillary_wave_speed:2",
+    "facts": [
+     {
+      "slot": "target",
+      "tex": "speed $v$",
+      "meaning": "the quantity that depends on the others"
+     },
+     {
+      "slot": "q1",
+      "tex": "surface tension $\\sigma$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "q2",
+      "tex": "density $\\rho$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "q3",
+      "tex": "wavelength $\\lambda$",
+      "meaning": "a quantity it depends on"
+     },
+     {
+      "slot": "law",
+      "tex": "$v = k\\,\\sigma^{a}\\rho^{b}\\lambda^{c}$, where $k$ is a dimensionless constant",
+      "meaning": "the assumed power-law form"
+     }
+    ],
+    "ask": "the value of the exponent c (the power of wavelength)",
+    "ask_alternatives": [
+     "the value of the constant k",
+     "the value of the exponent a",
+     "the dimensions of speed"
+    ],
+    "must_state": [
+     {
+      "id": "power_law_form",
+      "say": "the power-law form with a dimensionless constant (given in the law slot)",
+      "any_of": []
+     },
+     {
+      "id": "only_these",
+      "say": "that the quantity depends only on the listed quantities",
+      "any_of": [
+       "only on",
+       "depends only",
+       "only upon",
+       "solely on",
+       "nothing else"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "dimensions",
+      "say": "the dimensions or SI base units of any quantity",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "\\bL\\s*\\^",
+       "\\bT\\s*\\^\\s*\\{?-",
+       "dimension(al)? formula",
+       "kg\\s*\\\\?,?\\s*m",
+       "\\\\text\\{kg"
+      ]
+     },
+     {
+      "id": "law_name",
+      "say": "the name or formula of the physical law (recalling it bypasses dimensional analysis)",
+      "patterns": [
+       "Stokes",
+       "Kepler",
+       "Poiseuille",
+       "Rayleigh",
+       "Taylor",
+       "Newton",
+       "affinity",
+       "\\\\sqrt"
+      ]
+     },
+     {
+      "id": "exponent_values",
+      "say": "the value of any exponent",
+      "patterns": [
+       "[abc]\\s*=\\s*-?\\d",
+       "square root",
+       "squared",
+       "cube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$-\\tfrac{3}{2}$",
+      "is_key": false,
+      "error_id": "wrong_dim:surface tension",
+      "why": "Used the dimensions of energy for surface tension."
+     },
+     {
+      "text": "$-\\tfrac{1}{2}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$\\tfrac{1}{2}$",
+      "is_key": false,
+      "error_id": "inverted",
+      "why": "Inverted the relation (every exponent has the wrong sign)."
+     },
+     {
+      "text": "$\\tfrac{5}{2}$",
+      "is_key": false,
+      "error_id": "wrong_dim:density",
+      "why": "Multiplied mass by volume instead of dividing."
+     }
+    ],
+    "key_index": 1,
+    "steps": [
+     {
+      "say": "Write the dimensions of $v$ (speed).",
+      "answer_tex": "[L T^{-1}]",
+      "slips": []
+     },
+     {
+      "say": "Write the dimensions of $\\sigma$ (surface tension).",
+      "answer_tex": "[M T^{-2}]",
+      "slips": [
+       {
+        "value_tex": "[M L T^{-2}]",
+        "why": "used the dimensions of force for surface tension (forgot 'per unit length')"
+       },
+       {
+        "value_tex": "[M L^{2} T^{-2}]",
+        "why": "used the dimensions of energy for surface tension"
+       }
+      ]
+     },
+     {
+      "say": "Write the dimensions of $\\rho$ (density).",
+      "answer_tex": "[M L^{-3}]",
+      "slips": [
+       {
+        "value_tex": "[M L^{3}]",
+        "why": "multiplied mass by volume instead of dividing"
+       }
+      ]
+     },
+     {
+      "say": "Write the dimensions of $\\lambda$ (wavelength).",
+      "answer_tex": "[L]",
+      "slips": []
+     },
+     {
+      "say": "Equate the powers of each base dimension on both sides.",
+      "answer_tex": "M:\\ 1a + 1b = 0;\\quad L:\\ -3b + 1c = 1;\\quad T:\\ -2a = -1",
+      "slips": []
+     },
+     {
+      "say": "Solve the equations.",
+      "answer_tex": "a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = -\\tfrac{1}{2}",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "very short ripples on the surface of a liquid",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One or two sentences that set the situation, say that the target depends only on the listed quantities through {law}, then ask the question. Do not explain any physics."
+    },
+    "explanation_summary": "Equating powers of the base dimensions gives $a = \\tfrac{1}{2},\\ b = -\\tfrac{1}{2},\\ c = -\\tfrac{1}{2}$, so $v = k\\,\\sigma^{a}\\rho^{b}\\lambda^{c}$ becomes $v = k\\,\\sigma^{\\tfrac{1}{2}}\\rho^{-\\tfrac{1}{2}}\\lambda^{-\\tfrac{1}{2}}$; dimensional analysis cannot give the value of $k$.",
+    "common_mistake": "Using the wrong dimensions for one quantity (for example taking a 'per unit length' quantity as a force) gives a different, wrong set of exponents."
+   },
+   "realized": {
+    "template": "Consider very short ripples on the surface of a liquid. Assume {target} depends only on {q1}, {q2} and {q3} through {law}. What is the value of the exponent c (the power of wavelength)?",
+    "stem": "Consider very short ripples on the surface of a liquid. Assume speed $v$ depends only on surface tension $\\sigma$, density $\\rho$ and wavelength $\\lambda$ through $v = k\\,\\sigma^{a}\\rho^{b}\\lambda^{c}$, where $k$ is a dimensionless constant. What is the value of the exponent c (the power of wavelength)?",
+    "scenario_words": [
+     "ripples",
+     "surface",
+     "liquid"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Consider very short ripples on the surface of a liquid. Assume {target} depends only on {q1}, {q2} and {q3} through {law}. What is the value of the exponent c (the power of wavelength)?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "unit_sys",
+   "seed": 500,
+   "problem": {
+    "model": "unit_sys",
+    "variant": "reverse",
+    "rule_ids": [
+     "PHY-UM-03"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "base_units_converted": 3,
+     "max_power": 2,
+     "inverse_problem": true,
+     "unfamiliar_quantity": false
+    },
+    "signature": "unit_sys:reverse:torque:MLT",
+    "facts": [
+     {
+      "slot": "quantity",
+      "tex": "the torque applied with a spanner to a wheel nut",
+      "meaning": "the physical quantity and its situation"
+     },
+     {
+      "slot": "given",
+      "tex": "$400$ units of torque in the new system",
+      "meaning": "its value"
+     },
+     {
+      "slot": "system",
+      "tex": "the unit of mass is $100\\ \\text{g}$; the unit of length is $5\\ \\text{m}$; the unit of time is $5\\ \\text{s}$",
+      "meaning": "the sizes of the new base units"
+     }
+    ],
+    "ask": "the value of torque in SI units",
+    "ask_alternatives": [
+     "the numerical value of torque in the new system",
+     "the size of the new unit of length",
+     "the dimensions of torque"
+    ],
+    "must_state": [
+     {
+      "id": "unchanged_units",
+      "say": "that any base unit not mentioned is unchanged",
+      "any_of": []
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "dimensions",
+      "say": "the dimensions or SI base-unit form of torque",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "\\bL\\s*\\^",
+       "kg\\s*\\\\?[,;]?\\s*\\\\?\\s*m\\s*\\^",
+       "\\\\text\\{kg\\s*m",
+       "kg\\s*m\\^?\\{?2"
+      ]
+     },
+     {
+      "id": "rule",
+      "say": "the conversion rule",
+      "patterns": [
+       "n_?2\\s*=",
+       "n_?1",
+       "u_?1\\s*/\\s*u_?2",
+       "multiply by",
+       "divide by"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$4.00\\times 10^{1}\\ \\text{N m}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$4.00\\times 10^{2}\\ \\text{N m}$",
+      "is_key": false,
+      "error_id": "skip:M",
+      "why": "Forgot to convert the mass unit."
+     },
+     {
+      "text": "$4.00\\times 10^{3}\\ \\text{N m}$",
+      "is_key": false,
+      "error_id": "inverted",
+      "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+     },
+     {
+      "text": "$2.50\\times 10^{4}\\ \\text{N m}$",
+      "is_key": false,
+      "error_id": "sign_T",
+      "why": "Used the time power with the wrong sign."
+     }
+    ],
+    "key_index": 0,
+    "steps": [
+     {
+      "say": "Write the dimensions of torque.",
+      "answer_tex": "[M L^{2} T^{-2}]",
+      "slips": [
+       {
+        "value_tex": "[M L T^{-2}]",
+        "why": "used the dimensions of force for torque"
+       }
+      ]
+     },
+     {
+      "say": "Write how the numerical value changes with the base units.",
+      "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+      "slips": []
+     },
+     {
+      "say": "Substitute and evaluate.",
+      "answer_tex": "4.00\\times 10^{1}\\ \\text{N m}",
+      "slips": [
+       {
+        "value_tex": "$4.00\\times 10^{2}\\ \\text{N m}$",
+        "why": "Forgot to convert the mass unit."
+       },
+       {
+        "value_tex": "$4.00\\times 10^{3}\\ \\text{N m}$",
+        "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+       },
+       {
+        "value_tex": "$2.50\\times 10^{4}\\ \\text{N m}$",
+        "why": "Used the time power with the wrong sign."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "the torque applied with a spanner to a wheel nut, and a system of units with different base units (only the listed base units differ from SI; others are as in SI)",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One to three sentences: introduce the quantity and its value, describe the new system with {system}, ask the question. Say that base units not listed are unchanged only if needed. No formulas."
+    },
+    "explanation_summary": "The dimensions of torque are $[M L^{2} T^{-2}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+    "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+   },
+   "realized": {
+    "template": "Consider {quantity} with {given}, where {system} and any base unit not mentioned is unchanged from SI. What is the value of torque in SI units?",
+    "stem": "Consider the torque applied with a spanner to a wheel nut with $400$ units of torque in the new system, where the unit of mass is $100\\ \\text{g}$; the unit of length is $5\\ \\text{m}$; the unit of time is $5\\ \\text{s}$ and any base unit not mentioned is unchanged from SI. What is the value of torque in SI units?",
+    "scenario_words": [
+     "torque",
+     "spanner",
+     "nut",
+     "system"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Consider {quantity} with {given}, where {system} and any base unit not mentioned is unchanged from SI. What is the value of torque in SI units?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "unit_sys",
+   "seed": 501,
+   "problem": {
+    "model": "unit_sys",
+    "variant": "reverse",
+    "rule_ids": [
+     "PHY-UM-03"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "base_units_converted": 3,
+     "max_power": 1,
+     "inverse_problem": true,
+     "unfamiliar_quantity": false
+    },
+    "signature": "unit_sys:reverse:momentum:MLT",
+    "facts": [
+     {
+      "slot": "quantity",
+      "tex": "the momentum of a car on a highway",
+      "meaning": "the physical quantity and its situation"
+     },
+     {
+      "slot": "given",
+      "tex": "$1.20\\times 10^{5}$ units of momentum in the new system",
+      "meaning": "its value"
+     },
+     {
+      "slot": "system",
+      "tex": "the unit of mass is $200\\ \\text{g}$; the unit of length is $50\\ \\text{cm}$; the unit of time is $0.5\\ \\text{s}$",
+      "meaning": "the sizes of the new base units"
+     }
+    ],
+    "ask": "the value of momentum in SI units",
+    "ask_alternatives": [
+     "the numerical value of momentum in the new system",
+     "the size of the new unit of length",
+     "the dimensions of momentum"
+    ],
+    "must_state": [
+     {
+      "id": "unchanged_units",
+      "say": "that any base unit not mentioned is unchanged",
+      "any_of": []
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "dimensions",
+      "say": "the dimensions or SI base-unit form of momentum",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "\\bL\\s*\\^",
+       "kg\\s*\\\\?[,;]?\\s*\\\\?\\s*m\\s*\\^",
+       "\\\\text\\{kg\\s*m",
+       "kg\\s*m\\^?\\{?2"
+      ]
+     },
+     {
+      "id": "rule",
+      "say": "the conversion rule",
+      "patterns": [
+       "n_?2\\s*=",
+       "n_?1",
+       "u_?1\\s*/\\s*u_?2",
+       "multiply by",
+       "divide by"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$6.00\\times 10^{3}\\ \\text{kg m s}^{-1}$",
+      "is_key": false,
+      "error_id": "sign_T",
+      "why": "Used the time power with the wrong sign."
+     },
+     {
+      "text": "$2.40\\times 10^{4}\\ \\text{kg m s}^{-1}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$4.80\\times 10^{4}\\ \\text{kg m s}^{-1}$",
+      "is_key": false,
+      "error_id": "skip:L",
+      "why": "Forgot to convert the length unit."
+     },
+     {
+      "text": "$6.00\\times 10^{5}\\ \\text{kg m s}^{-1}$",
+      "is_key": false,
+      "error_id": "inverted",
+      "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+     }
+    ],
+    "key_index": 1,
+    "steps": [
+     {
+      "say": "Write the dimensions of momentum.",
+      "answer_tex": "[M L T^{-1}]",
+      "slips": [
+       {
+        "value_tex": "[M L T^{-2}]",
+        "why": "used the dimensions of force for momentum"
+       }
+      ]
+     },
+     {
+      "say": "Write how the numerical value changes with the base units.",
+      "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+      "slips": []
+     },
+     {
+      "say": "Substitute and evaluate.",
+      "answer_tex": "2.40\\times 10^{4}\\ \\text{kg m s}^{-1}",
+      "slips": [
+       {
+        "value_tex": "$6.00\\times 10^{3}\\ \\text{kg m s}^{-1}$",
+        "why": "Used the time power with the wrong sign."
+       },
+       {
+        "value_tex": "$4.80\\times 10^{4}\\ \\text{kg m s}^{-1}$",
+        "why": "Forgot to convert the length unit."
+       },
+       {
+        "value_tex": "$6.00\\times 10^{5}\\ \\text{kg m s}^{-1}$",
+        "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "the momentum of a car on a highway, and a system of units with different base units (only the listed base units differ from SI; others are as in SI)",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One to three sentences: introduce the quantity and its value, describe the new system with {system}, ask the question. Say that base units not listed are unchanged only if needed. No formulas."
+    },
+    "explanation_summary": "The dimensions of momentum are $[M L T^{-1}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+    "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+   },
+   "realized": {
+    "template": "{quantity} is {given}, where {system}. Any base unit not listed is unchanged from SI. What is the value in SI units?",
+    "stem": "the momentum of a car on a highway is $1.20\\times 10^{5}$ units of momentum in the new system, where the unit of mass is $200\\ \\text{g}$; the unit of length is $50\\ \\text{cm}$; the unit of time is $0.5\\ \\text{s}$. Any base unit not listed is unchanged from SI. What is the value in SI units?",
+    "scenario_words": [
+     "momentum",
+     "car",
+     "highway",
+     "units",
+     "system"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "{quantity} is {given}, where {system}. Any base unit not listed is unchanged from SI. What is the value in SI units?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "unit_sys",
+   "seed": 502,
+   "problem": {
+    "model": "unit_sys",
+    "variant": "forward",
+    "rule_ids": [
+     "PHY-UM-03"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "base_units_converted": 3,
+     "max_power": 2,
+     "inverse_problem": false,
+     "unfamiliar_quantity": true
+    },
+    "signature": "unit_sys:forward:Young's modulus:MLT",
+    "facts": [
+     {
+      "slot": "quantity",
+      "tex": "Young's modulus of steel",
+      "meaning": "the physical quantity and its situation"
+     },
+     {
+      "slot": "given",
+      "tex": "$Y = 2.00\\times 10^{11}\\ \\text{Pa}$",
+      "meaning": "its value"
+     },
+     {
+      "slot": "system",
+      "tex": "the unit of mass is $5\\ \\text{kg}$; the unit of length is $20\\ \\text{cm}$; the unit of time is $2\\ \\text{s}$",
+      "meaning": "the sizes of the new base units"
+     }
+    ],
+    "ask": "the numerical value of Young's modulus in the new system of units",
+    "ask_alternatives": [
+     "the numerical value of Young's modulus in SI units",
+     "the size of the new unit of time",
+     "the dimensions of Young's modulus"
+    ],
+    "must_state": [
+     {
+      "id": "unchanged_units",
+      "say": "that any base unit not mentioned is unchanged",
+      "any_of": []
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "dimensions",
+      "say": "the dimensions or SI base-unit form of Young's modulus",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "\\bL\\s*\\^",
+       "kg\\s*\\\\?[,;]?\\s*\\\\?\\s*m\\s*\\^",
+       "\\\\text\\{kg\\s*m",
+       "kg\\s*m\\^?\\{?2"
+      ]
+     },
+     {
+      "id": "rule",
+      "say": "the conversion rule",
+      "patterns": [
+       "n_?2\\s*=",
+       "n_?1",
+       "u_?1\\s*/\\s*u_?2",
+       "multiply by",
+       "divide by"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$1.60\\times 10^{10}$",
+      "is_key": false,
+      "error_id": "no_powers",
+      "why": "Converted each base unit once, ignoring the powers in the dimensional formula."
+     },
+     {
+      "text": "$3.20\\times 10^{10}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$1.60\\times 10^{11}$",
+      "is_key": false,
+      "error_id": "skip:M",
+      "why": "Forgot to convert the mass unit."
+     },
+     {
+      "text": "$1.25\\times 10^{12}$",
+      "is_key": false,
+      "error_id": "inverted",
+      "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+     }
+    ],
+    "key_index": 1,
+    "steps": [
+     {
+      "say": "Write the dimensions of Young's modulus.",
+      "answer_tex": "[M L^{-1} T^{-2}]",
+      "slips": [
+       {
+        "value_tex": "[M L T^{-2}]",
+        "why": "used the dimensions of force for Young's modulus"
+       }
+      ]
+     },
+     {
+      "say": "Write how the numerical value changes with the base units.",
+      "answer_tex": "n_2 = n_1 \\prod (u_1/u_2)^{d}",
+      "slips": []
+     },
+     {
+      "say": "Substitute and evaluate.",
+      "answer_tex": "3.20\\times 10^{10}",
+      "slips": [
+       {
+        "value_tex": "$1.60\\times 10^{10}$",
+        "why": "Converted each base unit once, ignoring the powers in the dimensional formula."
+       },
+       {
+        "value_tex": "$1.60\\times 10^{11}$",
+        "why": "Forgot to convert the mass unit."
+       },
+       {
+        "value_tex": "$1.25\\times 10^{12}$",
+        "why": "Multiplied by (new unit / old unit) instead of (old unit / new unit): the ratios are inverted."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "Young's modulus of steel, and a system of units with different base units (only the listed base units differ from SI; others are as in SI)",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One to three sentences: introduce the quantity and its value, describe the new system with {system}, ask the question. Say that base units not listed are unchanged only if needed. No formulas."
+    },
+    "explanation_summary": "The dimensions of Young's modulus are $[M L^{-1} T^{-2}]$, so the numerical value scales as $n_2 = n_1 \\prod (u_1/u_2)^{d}$.",
+    "common_mistake": "Inverting the ratio of units (multiplying by new/old instead of old/new) is the commonest mistake."
+   },
+   "realized": {
+    "template": "{quantity} is {given}. In a new system of units, {system}, while all other base units remain unchanged. What is its numerical value in the new system of units?",
+    "stem": "Young's modulus of steel is $Y = 2.00\\times 10^{11}\\ \\text{Pa}$. In a new system of units, the unit of mass is $5\\ \\text{kg}$; the unit of length is $20\\ \\text{cm}$; the unit of time is $2\\ \\text{s}$, while all other base units remain unchanged. What is its numerical value in the new system of units?",
+    "scenario_words": [
+     "steel",
+     "modulus",
+     "system",
+     "units"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "{quantity} is {given}. In a new system of units, {system}, while all other base units remain unchanged. What is its numerical value in the new system of units?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "err_prop",
+   "seed": 500,
+   "problem": {
+    "model": "err_prop",
+    "variant": "percent",
+    "rule_ids": [
+     "PHY-UM-10"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "measured_quantities": 4,
+     "max_abs_power": 2.0,
+     "fractional_power": false,
+     "inverse": false,
+     "interpretive": false
+    },
+    "signature": "err_prop:percent:youngs",
+    "facts": [
+     {
+      "slot": "relation",
+      "tex": "$Y = \\frac{4MgL}{\\pi d^2 e}$",
+      "meaning": "the relation used"
+     },
+     {
+      "slot": "m1",
+      "tex": "$M = (3.73 \\pm 0.01)\\ \\text{kg}$",
+      "meaning": "load"
+     },
+     {
+      "slot": "m2",
+      "tex": "$L = (231.7 \\pm 0.1)\\ \\text{cm}$",
+      "meaning": "length of the wire"
+     },
+     {
+      "slot": "m3",
+      "tex": "$d = (0.76 \\pm 0.01)\\ \\text{mm}$",
+      "meaning": "diameter of the wire"
+     },
+     {
+      "slot": "m4",
+      "tex": "$e = (1.74 \\pm 0.01)\\ \\text{mm}$",
+      "meaning": "extension"
+     }
+    ],
+    "ask": "the maximum percentage error in Young's modulus of the wire",
+    "ask_alternatives": [
+     "the value of Young's modulus of the wire",
+     "the absolute error in Young's modulus of the wire",
+     "the percentage error in load"
+    ],
+    "must_state": [
+     {
+      "id": "maximum",
+      "say": "that the MAXIMUM (worst-case) error is wanted",
+      "any_of": [
+       "maximum",
+       "worst",
+       "largest possible",
+       "greatest possible"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "how errors combine (that relative errors add, weighted by the powers)",
+      "patterns": [
+       "\\\\frac\\{\\\\Delta",
+       "\\\\Delta\\s*\\w+\\s*/",
+       "(relative|fractional|percentage) errors? (are )?add",
+       "add (the )?(relative|fractional|percentage)",
+       "sum of (the )?(relative|fractional|percentage)",
+       "multipl\\w+ by (its|the) (power|exponent)",
+       "times (its|the) power",
+       "quadrature",
+       "root.?sum",
+       "statistical"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$2.2\\%$",
+      "is_key": false,
+      "error_id": "no_powers",
+      "why": "Added the relative errors without multiplying each by its power."
+     },
+     {
+      "text": "$2.7\\%$",
+      "is_key": false,
+      "error_id": "quadrature",
+      "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+     },
+     {
+      "text": "$3.5\\%$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: relative errors add, each multiplied by the size of its power."
+     },
+     {
+      "text": "$6.1\\%$",
+      "is_key": false,
+      "error_id": "power_squared",
+      "why": "Multiplied each relative error by the square of its power."
+     }
+    ],
+    "key_index": 2,
+    "steps": [
+     {
+      "say": "Write the relative error of each measured quantity.",
+      "answer_tex": "\\Delta M/M = 0.002681,\\ \\Delta L/L = 0.0004316,\\ \\Delta d/d = 0.01316,\\ \\Delta e/e = 0.005747",
+      "slips": []
+     },
+     {
+      "say": "Multiply each by the size of its power and add (maximum error).",
+      "answer_tex": "1\\times0.002681 + 1\\times0.0004316 + 2\\times0.01316 + 1\\times0.005747",
+      "slips": [
+       {
+        "value_tex": "0.02202",
+        "why": "Added the relative errors without multiplying each by its power."
+       },
+       {
+        "value_tex": "0.02707",
+        "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+       },
+       {
+        "value_tex": "0.02895",
+        "why": "Subtracted the relative errors of quantities in the denominator."
+       }
+      ]
+     },
+     {
+      "say": "Answer.",
+      "answer_tex": "3.5\\%",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "a Searle's apparatus experiment on a metal wire",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two or three sentences: the situation, the relation {relation}, the measured values, then the question. Ask for the maximum error in words. Do not explain how errors combine."
+    },
+    "explanation_summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 3.52%.",
+    "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+   },
+   "realized": {
+    "template": "In a Searle's apparatus experiment on a metal wire, Young's modulus is found using {relation}. The measured quantities are {m1}, {m2}, {m3} and {m4}. What is the maximum percentage error in Young's modulus of the wire?",
+    "stem": "In a Searle's apparatus experiment on a metal wire, Young's modulus is found using $Y = \\frac{4MgL}{\\pi d^2 e}$. The measured quantities are $M = (3.73 \\pm 0.01)\\ \\text{kg}$, $L = (231.7 \\pm 0.1)\\ \\text{cm}$, $d = (0.76 \\pm 0.01)\\ \\text{mm}$ and $e = (1.74 \\pm 0.01)\\ \\text{mm}$. What is the maximum percentage error in Young's modulus of the wire?",
+    "scenario_words": [
+     "apparatus",
+     "wire",
+     "experiment",
+     "modulus"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "In a Searle's apparatus experiment on a metal wire, Young's modulus is found using {relation}. The measured quantities are {m1}, {m2}, {m3} and {m4}. What is the maximum percentage error in Young's modulus of the wire?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "err_prop",
+   "seed": 501,
+   "problem": {
+    "model": "err_prop",
+    "variant": "absolute",
+    "rule_ids": [
+     "PHY-UM-10"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "measured_quantities": 3,
+     "max_abs_power": 2.0,
+     "fractional_power": false,
+     "inverse": false,
+     "interpretive": false
+    },
+    "signature": "err_prop:absolute:centripetal",
+    "facts": [
+     {
+      "slot": "relation",
+      "tex": "$F = \\frac{mv^2}{r}$",
+      "meaning": "the relation used"
+     },
+     {
+      "slot": "m1",
+      "tex": "$m = (56.7 \\pm 0.1)\\ \\text{g}$",
+      "meaning": "mass of the stopper"
+     },
+     {
+      "slot": "m2",
+      "tex": "$v = (2.37 \\pm 0.05)\\ \\text{m/s}$",
+      "meaning": "speed of the stopper"
+     },
+     {
+      "slot": "m3",
+      "tex": "$r = (58.0 \\pm 0.5)\\ \\text{cm}$",
+      "meaning": "radius of the circle"
+     }
+    ],
+    "ask": "the maximum absolute error in the centripetal force",
+    "ask_alternatives": [
+     "the maximum percentage error in the centripetal force",
+     "the value of mass of the stopper",
+     "the absolute error in mass of the stopper"
+    ],
+    "must_state": [
+     {
+      "id": "maximum",
+      "say": "that the MAXIMUM (worst-case) error is wanted",
+      "any_of": [
+       "maximum",
+       "worst",
+       "largest possible",
+       "greatest possible"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "how errors combine (that relative errors add, weighted by the powers)",
+      "patterns": [
+       "\\\\frac\\{\\\\Delta",
+       "\\\\Delta\\s*\\w+\\s*/",
+       "(relative|fractional|percentage) errors? (are )?add",
+       "add (the )?(relative|fractional|percentage)",
+       "sum of (the )?(relative|fractional|percentage)",
+       "multipl\\w+ by (its|the) (power|exponent)",
+       "times (its|the) power",
+       "quadrature",
+       "root.?sum",
+       "statistical"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$0.017\\ \\text{N}$",
+      "is_key": false,
+      "error_id": "no_powers",
+      "why": "Added the relative errors without multiplying each by its power."
+     },
+     {
+      "text": "$0.019\\ \\text{N}$",
+      "is_key": false,
+      "error_id": "signed",
+      "why": "Subtracted the relative errors of quantities in the denominator."
+     },
+     {
+      "text": "$0.024\\ \\text{N}$",
+      "is_key": false,
+      "error_id": "quadrature",
+      "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+     },
+     {
+      "text": "$0.029\\ \\text{N}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     }
+    ],
+    "key_index": 3,
+    "steps": [
+     {
+      "say": "Write the relative error of each measured quantity.",
+      "answer_tex": "\\Delta m/m = 0.001764,\\ \\Delta v/v = 0.0211,\\ \\Delta r/r = 0.008621",
+      "slips": []
+     },
+     {
+      "say": "Multiply each by the size of its power and add (maximum error).",
+      "answer_tex": "1\\times0.001764 + 2\\times0.0211 + 1\\times0.008621",
+      "slips": [
+       {
+        "value_tex": "0.03148",
+        "why": "Added the relative errors without multiplying each by its power."
+       },
+       {
+        "value_tex": "0.0431",
+        "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+       },
+       {
+        "value_tex": "0.03534",
+        "why": "Subtracted the relative errors of quantities in the denominator."
+       }
+      ]
+     },
+     {
+      "say": "Answer.",
+      "answer_tex": "0.029\\ \\text{N}",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "a rubber stopper whirled in a horizontal circle on a string",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two or three sentences: the situation, the relation {relation}, the measured values, then the question. Ask for the maximum error in words. Do not explain how errors combine."
+    },
+    "explanation_summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 5.26%.",
+    "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+   },
+   "realized": {
+    "template": "A rubber stopper is whirled in a horizontal circle on a string using {relation}, with measured values {m1}, {m2} and {m3}. What is the maximum absolute error in the centripetal force?",
+    "stem": "A rubber stopper is whirled in a horizontal circle on a string using $F = \\frac{mv^2}{r}$, with measured values $m = (56.7 \\pm 0.1)\\ \\text{g}$, $v = (2.37 \\pm 0.05)\\ \\text{m/s}$ and $r = (58.0 \\pm 0.5)\\ \\text{cm}$. What is the maximum absolute error in the centripetal force?",
+    "scenario_words": [
+     "stopper",
+     "circle",
+     "string"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "A rubber stopper is whirled in a horizontal circle on a string using {relation}, with measured values {m1}, {m2} and {m3}. What is the maximum absolute error in the centripetal force?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "D",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "D",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "err_prop",
+   "seed": 502,
+   "problem": {
+    "model": "err_prop",
+    "variant": "absolute",
+    "rule_ids": [
+     "PHY-UM-10"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "measured_quantities": 3,
+     "max_abs_power": 2.0,
+     "fractional_power": false,
+     "inverse": false,
+     "interpretive": false
+    },
+    "signature": "err_prop:absolute:centripetal",
+    "facts": [
+     {
+      "slot": "relation",
+      "tex": "$F = \\frac{mv^2}{r}$",
+      "meaning": "the relation used"
+     },
+     {
+      "slot": "m1",
+      "tex": "$m = (41.8 \\pm 0.1)\\ \\text{g}$",
+      "meaning": "mass of the stopper"
+     },
+     {
+      "slot": "m2",
+      "tex": "$v = (3.31 \\pm 0.05)\\ \\text{m/s}$",
+      "meaning": "speed of the stopper"
+     },
+     {
+      "slot": "m3",
+      "tex": "$r = (42.0 \\pm 0.5)\\ \\text{cm}$",
+      "meaning": "radius of the circle"
+     }
+    ],
+    "ask": "the maximum absolute error in the centripetal force",
+    "ask_alternatives": [
+     "the maximum percentage error in the centripetal force",
+     "the value of mass of the stopper",
+     "the absolute error in mass of the stopper"
+    ],
+    "must_state": [
+     {
+      "id": "maximum",
+      "say": "that the MAXIMUM (worst-case) error is wanted",
+      "any_of": [
+       "maximum",
+       "worst",
+       "largest possible",
+       "greatest possible"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "how errors combine (that relative errors add, weighted by the powers)",
+      "patterns": [
+       "\\\\frac\\{\\\\Delta",
+       "\\\\Delta\\s*\\w+\\s*/",
+       "(relative|fractional|percentage) errors? (are )?add",
+       "add (the )?(relative|fractional|percentage)",
+       "sum of (the )?(relative|fractional|percentage)",
+       "multipl\\w+ by (its|the) (power|exponent)",
+       "times (its|the) power",
+       "quadrature",
+       "root.?sum",
+       "statistical"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$0.023\\ \\text{N}$",
+      "is_key": false,
+      "error_id": "signed",
+      "why": "Subtracted the relative errors of quantities in the denominator."
+     },
+     {
+      "text": "$0.032\\ \\text{N}$",
+      "is_key": false,
+      "error_id": "no_powers",
+      "why": "Added the relative errors without multiplying each by its power."
+     },
+     {
+      "text": "$0.049\\ \\text{N}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$0.081\\ \\text{N}$",
+      "is_key": false,
+      "error_id": "power_squared",
+      "why": "Multiplied each relative error by the square of its power."
+     }
+    ],
+    "key_index": 2,
+    "steps": [
+     {
+      "say": "Write the relative error of each measured quantity.",
+      "answer_tex": "\\Delta m/m = 0.002392,\\ \\Delta v/v = 0.01511,\\ \\Delta r/r = 0.0119",
+      "slips": []
+     },
+     {
+      "say": "Multiply each by the size of its power and add (maximum error).",
+      "answer_tex": "1\\times0.002392 + 2\\times0.01511 + 1\\times0.0119",
+      "slips": [
+       {
+        "value_tex": "0.0294",
+        "why": "Added the relative errors without multiplying each by its power."
+       },
+       {
+        "value_tex": "0.03256",
+        "why": "Combined the errors in quadrature (root-sum-square), which gives a typical, not the maximum, error."
+       },
+       {
+        "value_tex": "0.0207",
+        "why": "Subtracted the relative errors of quantities in the denominator."
+       }
+      ]
+     },
+     {
+      "say": "Answer.",
+      "answer_tex": "0.049\\ \\text{N}",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "a rubber stopper whirled in a horizontal circle on a string",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two or three sentences: the situation, the relation {relation}, the measured values, then the question. Ask for the maximum error in words. Do not explain how errors combine."
+    },
+    "explanation_summary": "For a product of powers, the maximum relative error is the sum of each relative error times the size of its power: here 4.45%.",
+    "common_mistake": "Forgetting to multiply each relative error by its power (for example the 2 of a squared quantity)."
+   },
+   "realized": {
+    "template": "A rubber stopper is whirled in a horizontal circle on a string, where the force follows {relation} with measured values {m1}, {m2} and {m3}. What is the maximum absolute error in the centripetal force in the worst case?",
+    "stem": "A rubber stopper is whirled in a horizontal circle on a string, where the force follows $F = \\frac{mv^2}{r}$ with measured values $m = (41.8 \\pm 0.1)\\ \\text{g}$, $v = (3.31 \\pm 0.05)\\ \\text{m/s}$ and $r = (42.0 \\pm 0.5)\\ \\text{cm}$. What is the maximum absolute error in the centripetal force in the worst case?",
+    "scenario_words": [
+     "stopper",
+     "string",
+     "circle"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "A rubber stopper is whirled in a horizontal circle on a string, where the force follows {relation} with measured values {m1}, {m2} and {m3}. What is the maximum absolute error in the centripetal force in the worst case?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "abs_unc",
+   "seed": 500,
+   "problem": {
+    "model": "abs_unc",
+    "variant": "abs",
+    "rule_ids": [
+     "PHY-UM-09"
+    ],
+    "level_target": "L2",
+    "difficulty_drivers": {
+     "readings": 2,
+     "has_subtraction": true,
+     "multiplier": false,
+     "relative_insight": false
+    },
+    "signature": "abs_unc:abs:temp_rise",
+    "facts": [
+     {
+      "slot": "r1",
+      "tex": "$\\theta_2 = (75.5 \\pm 0.5)\\ ^\\circ\\text{C}$",
+      "meaning": "final temperature"
+     },
+     {
+      "slot": "r2",
+      "tex": "$\\theta_1 = (21.5 \\pm 1.0)\\ ^\\circ\\text{C}$",
+      "meaning": "initial temperature"
+     },
+     {
+      "slot": "relation",
+      "tex": "$\\Delta\\theta = \\theta_2 - \\theta_1$",
+      "meaning": "how the result is formed"
+     }
+    ],
+    "ask": "the temperature rise with its maximum absolute error",
+    "ask_alternatives": [
+     "the percentage error in the temperature rise",
+     "the value of final temperature",
+     "the error in initial temperature"
+    ],
+    "must_state": [
+     {
+      "id": "maximum",
+      "say": "that the MAXIMUM error is wanted",
+      "any_of": [
+       "maximum",
+       "worst",
+       "largest possible",
+       "greatest possible"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "how errors combine in a sum or difference",
+      "patterns": [
+       "(errors|uncertainties) (always )?add",
+       "add(ing)? (the )?(absolute )?(errors|uncertainties)",
+       "never subtract",
+       "\\\\Delta\\s*\\w+\\s*\\+\\s*\\\\Delta",
+       "sum of (the )?(absolute )?(errors|uncertainties)",
+       "quadrature",
+       "root.?sum"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$(54.0 \\pm 0.5)\\ ^\\circ\\text{C}$",
+      "is_key": false,
+      "error_id": "subtract",
+      "why": "Subtracted the error of the reading that is subtracted."
+     },
+     {
+      "text": "$(54.0 \\pm 1.0)\\ ^\\circ\\text{C}$",
+      "is_key": false,
+      "error_id": "largest_only",
+      "why": "Took only the largest single error."
+     },
+     {
+      "text": "$(54.0 \\pm 1.5)\\ ^\\circ\\text{C}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: in a sum or difference the maximum absolute errors add (scaled by any factor)."
+     },
+     {
+      "text": "$(54.0 \\pm 3.0)\\ ^\\circ\\text{C}$",
+      "is_key": false,
+      "error_id": "full_range",
+      "why": "Gave the full spread between the largest and smallest possible results instead of the ± error."
+     }
+    ],
+    "key_index": 2,
+    "steps": [
+     {
+      "say": "Find the temperature rise.",
+      "answer_tex": "\\Delta\\theta = 54.0",
+      "slips": []
+     },
+     {
+      "say": "Combine the maximum errors.",
+      "answer_tex": "0.5 + 1.0",
+      "slips": [
+       {
+        "value_tex": "0.5",
+        "why": "Subtracted the error of the reading that is subtracted."
+       }
+      ]
+     },
+     {
+      "say": "Answer.",
+      "answer_tex": "(54.0 \\pm 1.5)\\ ^\\circ\\text{C}",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "heating water in a calorimeter and reading a thermometer before and after",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two or three sentences: the situation, the readings, how the result is formed ({relation}), then ask for the maximum error. Never say how errors combine."
+    },
+    "explanation_summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+    "common_mistake": "Subtracting the error of a reading that is subtracted."
+   },
+   "realized": {
+    "template": "Water is heated in a calorimeter and the thermometer readings before and after heating are {r2} and {r1}. The rise is found using {relation}. What is the temperature rise with its maximum absolute error?",
+    "stem": "Water is heated in a calorimeter and the thermometer readings before and after heating are $\\theta_1 = (21.5 \\pm 1.0)\\ ^\\circ\\text{C}$ and $\\theta_2 = (75.5 \\pm 0.5)\\ ^\\circ\\text{C}$. The rise is found using $\\Delta\\theta = \\theta_2 - \\theta_1$. What is the temperature rise with its maximum absolute error?",
+    "scenario_words": [
+     "water",
+     "calorimeter",
+     "thermometer",
+     "temperature"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Water is heated in a calorimeter and the thermometer readings before and after heating are {r2} and {r1}. The rise is found using {relation}. What is the temperature rise with its maximum absolute error?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "abs_unc",
+   "seed": 501,
+   "problem": {
+    "model": "abs_unc",
+    "variant": "multiplier",
+    "rule_ids": [
+     "PHY-UM-09"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "readings": 2,
+     "has_subtraction": false,
+     "multiplier": true,
+     "relative_insight": false
+    },
+    "signature": "abs_unc:multiplier:perimeter",
+    "facts": [
+     {
+      "slot": "r1",
+      "tex": "$l = (36.0 \\pm 0.1)\\ \\text{cm}$",
+      "meaning": "length of the sheet"
+     },
+     {
+      "slot": "r2",
+      "tex": "$b = (19.0 \\pm 0.2)\\ \\text{cm}$",
+      "meaning": "breadth of the sheet"
+     },
+     {
+      "slot": "relation",
+      "tex": "$P = 2l + 2b$",
+      "meaning": "how the result is formed"
+     }
+    ],
+    "ask": "the perimeter of the sheet with its maximum absolute error",
+    "ask_alternatives": [
+     "the percentage error in the perimeter of the sheet",
+     "the value of length of the sheet",
+     "the error in breadth of the sheet"
+    ],
+    "must_state": [
+     {
+      "id": "maximum",
+      "say": "that the MAXIMUM error is wanted",
+      "any_of": [
+       "maximum",
+       "worst",
+       "largest possible",
+       "greatest possible"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "how errors combine in a sum or difference",
+      "patterns": [
+       "(errors|uncertainties) (always )?add",
+       "add(ing)? (the )?(absolute )?(errors|uncertainties)",
+       "never subtract",
+       "\\\\Delta\\s*\\w+\\s*\\+\\s*\\\\Delta",
+       "sum of (the )?(absolute )?(errors|uncertainties)",
+       "quadrature",
+       "root.?sum"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$(110.0 \\pm 0.3)\\ \\text{cm}$",
+      "is_key": false,
+      "error_id": "ignore_coeff",
+      "why": "Added the errors but ignored the factor multiplying the readings."
+     },
+     {
+      "text": "$(110.0 \\pm 0.6)\\ \\text{cm}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: in a sum or difference the maximum absolute errors add (scaled by any factor)."
+     },
+     {
+      "text": "$(110.0 \\pm 0.8)\\ \\text{cm}$",
+      "is_key": false,
+      "error_id": "all_largest",
+      "why": "Gave every reading the largest of the stated errors."
+     },
+     {
+      "text": "$(110.0 \\pm 1.2)\\ \\text{cm}$",
+      "is_key": false,
+      "error_id": "full_range",
+      "why": "Gave the full spread between the largest and smallest possible results instead of the ± error."
+     }
+    ],
+    "key_index": 1,
+    "steps": [
+     {
+      "say": "Find the perimeter of the sheet.",
+      "answer_tex": "P = 110.0",
+      "slips": []
+     },
+     {
+      "say": "Combine the maximum errors.",
+      "answer_tex": "2\\times0.1 + 2\\times0.2",
+      "slips": [
+       {
+        "value_tex": "0.6",
+        "why": "Subtracted the error of the reading that is subtracted."
+       }
+      ]
+     },
+     {
+      "say": "Answer.",
+      "answer_tex": "(110.0 \\pm 0.6)\\ \\text{cm}",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "finding the perimeter of a rectangular sheet of card",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two or three sentences: the situation, the readings, how the result is formed ({relation}), then ask for the maximum error. Never say how errors combine."
+    },
+    "explanation_summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+    "common_mistake": "Subtracting the error of a reading that is subtracted."
+   },
+   "realized": {
+    "template": "The length and breadth of a rectangular sheet of card are measured as {r1} and {r2}. The perimeter is obtained using {relation}. What is the perimeter of the sheet with its maximum absolute error?",
+    "stem": "The length and breadth of a rectangular sheet of card are measured as $l = (36.0 \\pm 0.1)\\ \\text{cm}$ and $b = (19.0 \\pm 0.2)\\ \\text{cm}$. The perimeter is obtained using $P = 2l + 2b$. What is the perimeter of the sheet with its maximum absolute error?",
+    "scenario_words": [
+     "perimeter",
+     "sheet",
+     "card"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "The length and breadth of a rectangular sheet of card are measured as {r1} and {r2}. The perimeter is obtained using {relation}. What is the perimeter of the sheet with its maximum absolute error?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "abs_unc",
+   "seed": 502,
+   "problem": {
+    "model": "abs_unc",
+    "variant": "pct_difference",
+    "rule_ids": [
+     "PHY-UM-09"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "readings": 2,
+     "has_subtraction": true,
+     "multiplier": false,
+     "relative_insight": true
+    },
+    "signature": "abs_unc:pct_difference:extension",
+    "facts": [
+     {
+      "slot": "r1",
+      "tex": "$l_2 = (34.0 \\pm 0.1)\\ \\text{cm}$",
+      "meaning": "length of the loaded spring"
+     },
+     {
+      "slot": "r2",
+      "tex": "$l_1 = (31.0 \\pm 0.1)\\ \\text{cm}$",
+      "meaning": "length of the unloaded spring"
+     },
+     {
+      "slot": "relation",
+      "tex": "$x = l_2 - l_1$",
+      "meaning": "how the result is formed"
+     }
+    ],
+    "ask": "the maximum percentage error in the extension of the spring",
+    "ask_alternatives": [
+     "the extension of the spring with its absolute error",
+     "the percentage error in length of the loaded spring",
+     "the value of the extension of the spring"
+    ],
+    "must_state": [
+     {
+      "id": "maximum",
+      "say": "that the MAXIMUM error is wanted",
+      "any_of": [
+       "maximum",
+       "worst",
+       "largest possible",
+       "greatest possible"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "how errors combine in a sum or difference",
+      "patterns": [
+       "(errors|uncertainties) (always )?add",
+       "add(ing)? (the )?(absolute )?(errors|uncertainties)",
+       "never subtract",
+       "\\\\Delta\\s*\\w+\\s*\\+\\s*\\\\Delta",
+       "sum of (the )?(absolute )?(errors|uncertainties)",
+       "quadrature",
+       "root.?sum"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$0.3\\%$",
+      "is_key": false,
+      "error_id": "sum_base",
+      "why": "Divided the error by the sum of the readings."
+     },
+     {
+      "text": "$0.6\\%$",
+      "is_key": false,
+      "error_id": "add_relative",
+      "why": "Added the percentage errors of the two readings, as for a product."
+     },
+     {
+      "text": "$6.7\\%$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: the absolute errors add, then divide by the (small) difference."
+     },
+     {
+      "text": "$13.3\\%$",
+      "is_key": false,
+      "error_id": "full_range",
+      "why": "Used the full spread of possible differences instead of the ± error."
+     }
+    ],
+    "key_index": 2,
+    "steps": [
+     {
+      "say": "Find the extension of the spring.",
+      "answer_tex": "x = 3.0",
+      "slips": []
+     },
+     {
+      "say": "Combine the maximum errors.",
+      "answer_tex": "0.1 + 0.1",
+      "slips": [
+       {
+        "value_tex": "0.0",
+        "why": "Subtracted the error of the reading that is subtracted."
+       }
+      ]
+     },
+     {
+      "say": "Answer.",
+      "answer_tex": "6.7\\%",
+      "slips": []
+     }
+    ],
+    "brief": {
+     "situation": "measuring how far a spring stretches when a load is hung on it",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two or three sentences: the situation, the readings, how the result is formed ({relation}), then ask for the maximum error. Never say how errors combine."
+    },
+    "explanation_summary": "In a sum or a difference the maximum absolute errors always add; a difference of two close readings therefore has a large percentage error.",
+    "common_mistake": "Subtracting the error of a reading that is subtracted."
+   },
+   "realized": {
+    "template": "A spring is hung with a load and its length is measured. The loaded length is {r1} and the unloaded length is {r2}, with extension given by {relation}. What is the maximum percentage error in the extension of the spring?",
+    "stem": "A spring is hung with a load and its length is measured. The loaded length is $l_2 = (34.0 \\pm 0.1)\\ \\text{cm}$ and the unloaded length is $l_1 = (31.0 \\pm 0.1)\\ \\text{cm}$, with extension given by $x = l_2 - l_1$. What is the maximum percentage error in the extension of the spring?",
+    "scenario_words": [
+     "spring",
+     "load",
+     "length",
+     "extension"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "A spring is hung with a load and its length is measured. The loaded length is {r1} and the unloaded length is {r2}, with extension given by {relation}. What is the maximum percentage error in the extension of the spring?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "sigfig",
+   "seed": 500,
+   "problem": {
+    "model": "sigfig",
+    "variant": "mixed",
+    "rule_ids": [
+     "PHY-UM-05"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "operation": "mixed",
+     "inputs": 3,
+     "two_rules_in_sequence": true
+    },
+    "signature": "sigfig:mixed:frame_area",
+    "facts": [
+     {
+      "slot": "m1",
+      "tex": "$l_1 = 20.78\\ \\text{cm}$",
+      "meaning": "length of the first strip"
+     },
+     {
+      "slot": "m2",
+      "tex": "$l_2 = 24.8\\ \\text{cm}$",
+      "meaning": "length of the second strip"
+     },
+     {
+      "slot": "m3",
+      "tex": "$w = 3.39\\ \\text{cm}$",
+      "meaning": "width of the strips"
+     },
+     {
+      "slot": "relation",
+      "tex": "$A = (l_1 + l_2)\\,w$",
+      "meaning": "how the result is calculated"
+     }
+    ],
+    "ask": "the area of the frame strip, reported with the correct number of significant figures",
+    "ask_alternatives": [
+     "the number of significant figures in length of the first strip",
+     "the area of the frame strip rounded to two decimal places",
+     "the percentage error in the area of the frame strip"
+    ],
+    "must_state": [
+     {
+      "id": "sig_figs",
+      "say": "that the result must be reported with the correct number of significant figures / correct precision",
+      "any_of": [
+       "significant figure",
+       "correct precision",
+       "appropriate precision",
+       "correct number of digits",
+       "significant digits"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "the significant-figure or decimal-place rules",
+      "patterns": [
+       "least (number of )?significant",
+       "fewest",
+       "least precise",
+       "decimal places? (as|of) the",
+       "same number of decimal",
+       "least number of decimal",
+       "as many significant",
+       "rule"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$154.6\\ \\text{cm}^2$",
+      "is_key": false,
+      "error_id": "one_extra",
+      "why": "Kept one significant figure too many."
+     },
+     {
+      "text": "$154.5162\\ \\text{cm}^2$",
+      "is_key": false,
+      "error_id": "calculator",
+      "why": "Copied the calculator display."
+     },
+     {
+      "text": "$155\\ \\text{cm}^2$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$154.5\\ \\text{cm}^2$",
+      "is_key": false,
+      "error_id": "most_precise",
+      "why": "Kept as many significant figures as the most precise input."
+     }
+    ],
+    "key_index": 2,
+    "steps": [
+     {
+      "say": "Calculate the result.",
+      "answer_tex": "154.584",
+      "slips": []
+     },
+     {
+      "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+      "answer_tex": "155",
+      "slips": [
+       {
+        "value_tex": "154.5",
+        "why": "Kept as many significant figures as the most precise input."
+       },
+       {
+        "value_tex": "154.5162",
+        "why": "Copied the calculator display."
+       },
+       {
+        "value_tex": "154.6",
+        "why": "Kept one significant figure too many."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "two strips of tape laid end to end; their total area",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two sentences: the measurements, how the result is calculated ({relation}), then ask for the result reported with the correct number of significant figures. Never state any rule about significant figures or decimal places."
+    },
+    "explanation_summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+    "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+   },
+   "realized": {
+    "template": "Tape strips laid end to end have lengths {m1} and {m2} with common width {m3}, and the total area is given by {relation}. What is the area of the frame strip, reported with the correct number of significant figures?",
+    "stem": "Tape strips laid end to end have lengths $l_1 = 20.78\\ \\text{cm}$ and $l_2 = 24.8\\ \\text{cm}$ with common width $w = 3.39\\ \\text{cm}$, and the total area is given by $A = (l_1 + l_2)\\,w$. What is the area of the frame strip, reported with the correct number of significant figures?",
+    "scenario_words": [
+     "tape",
+     "strips",
+     "length",
+     "width",
+     "area"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Tape strips laid end to end have lengths {m1} and {m2} with common width {m3}, and the total area is given by {relation}. What is the area of the frame strip, reported with the correct number of significant figures?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "sigfig",
+   "seed": 501,
+   "problem": {
+    "model": "sigfig",
+    "variant": "sum",
+    "rule_ids": [
+     "PHY-UM-05"
+    ],
+    "level_target": "L2",
+    "difficulty_drivers": {
+     "operation": "sum",
+     "inputs": 3,
+     "two_rules_in_sequence": false
+    },
+    "signature": "sigfig:sum:rod_assembly",
+    "facts": [
+     {
+      "slot": "m1",
+      "tex": "$l_1 = 26.0\\ \\text{cm}$",
+      "meaning": "length of the rod"
+     },
+     {
+      "slot": "m2",
+      "tex": "$l_2 = 0.56\\ \\text{cm}$",
+      "meaning": "length of the end cap"
+     },
+     {
+      "slot": "m3",
+      "tex": "$l_3 = 0.041\\ \\text{cm}$",
+      "meaning": "thickness of the washer"
+     },
+     {
+      "slot": "relation",
+      "tex": "$L = l_1 + l_2 + l_3$",
+      "meaning": "how the result is calculated"
+     }
+    ],
+    "ask": "the total length of the assembly, reported with the correct number of significant figures",
+    "ask_alternatives": [
+     "the number of significant figures in length of the rod",
+     "the total length of the assembly rounded to two decimal places",
+     "the percentage error in the total length of the assembly"
+    ],
+    "must_state": [
+     {
+      "id": "sig_figs",
+      "say": "that the result must be reported with the correct number of significant figures / correct precision",
+      "any_of": [
+       "significant figure",
+       "correct precision",
+       "appropriate precision",
+       "correct number of digits",
+       "significant digits"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "the significant-figure or decimal-place rules",
+      "patterns": [
+       "least (number of )?significant",
+       "fewest",
+       "least precise",
+       "decimal places? (as|of) the",
+       "same number of decimal",
+       "least number of decimal",
+       "as many significant",
+       "rule"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$27\\ \\text{cm}$",
+      "is_key": false,
+      "error_id": "sf_rule",
+      "why": "Used the significant-figure rule, which applies to products, not sums."
+     },
+     {
+      "text": "$26.6\\ \\text{cm}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$26.601\\ \\text{cm}$",
+      "is_key": false,
+      "error_id": "most_precise",
+      "why": "Kept the decimal places of the MOST precise term."
+     },
+     {
+      "text": "$26.60\\ \\text{cm}$",
+      "is_key": false,
+      "error_id": "one_extra",
+      "why": "Kept one decimal place too many."
+     }
+    ],
+    "key_index": 1,
+    "steps": [
+     {
+      "say": "Calculate the result.",
+      "answer_tex": "26.6010",
+      "slips": []
+     },
+     {
+      "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+      "answer_tex": "26.6",
+      "slips": [
+       {
+        "value_tex": "27",
+        "why": "Used the significant-figure rule, which applies to products, not sums."
+       },
+       {
+        "value_tex": "26.601",
+        "why": "Kept the decimal places of the MOST precise term."
+       },
+       {
+        "value_tex": "26.60",
+        "why": "Kept one decimal place too many."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a rod with an end cap and a thin washer, measured with a metre scale, a vernier calliper and a screw gauge",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two sentences: the measurements, how the result is calculated ({relation}), then ask for the result reported with the correct number of significant figures. Never state any rule about significant figures or decimal places."
+    },
+    "explanation_summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+    "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+   },
+   "realized": {
+    "template": "The length of the rod is {m1}, the length of the end cap is {m2} and the thickness of the washer is {m3}. Using {relation}, what is the total length of the assembly, reported with the correct number of significant figures?",
+    "stem": "The length of the rod is $l_1 = 26.0\\ \\text{cm}$, the length of the end cap is $l_2 = 0.56\\ \\text{cm}$ and the thickness of the washer is $l_3 = 0.041\\ \\text{cm}$. Using $L = l_1 + l_2 + l_3$, what is the total length of the assembly, reported with the correct number of significant figures?",
+    "scenario_words": [
+     "rod",
+     "cap",
+     "washer",
+     "assembly"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "The length of the rod is {m1}, the length of the end cap is {m2} and the thickness of the washer is {m3}. Using {relation}, what is the total length of the assembly, reported with the correct number of significant figures?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "sigfig",
+   "seed": 502,
+   "problem": {
+    "model": "sigfig",
+    "variant": "product",
+    "rule_ids": [
+     "PHY-UM-05"
+    ],
+    "level_target": "L2",
+    "difficulty_drivers": {
+     "operation": "product",
+     "inputs": 2,
+     "two_rules_in_sequence": false
+    },
+    "signature": "sigfig:product:stone_density",
+    "facts": [
+     {
+      "slot": "m1",
+      "tex": "$m = 59.27\\ \\text{g}$",
+      "meaning": "mass"
+     },
+     {
+      "slot": "m2",
+      "tex": "$V = 18.9\\ \\text{cm}^3$",
+      "meaning": "volume"
+     },
+     {
+      "slot": "relation",
+      "tex": "$\\rho = m/V$",
+      "meaning": "how the result is calculated"
+     }
+    ],
+    "ask": "the density of the stone, reported with the correct number of significant figures",
+    "ask_alternatives": [
+     "the number of significant figures in mass",
+     "the density of the stone rounded to two decimal places",
+     "the percentage error in the density of the stone"
+    ],
+    "must_state": [
+     {
+      "id": "sig_figs",
+      "say": "that the result must be reported with the correct number of significant figures / correct precision",
+      "any_of": [
+       "significant figure",
+       "correct precision",
+       "appropriate precision",
+       "correct number of digits",
+       "significant digits"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "rule",
+      "say": "the significant-figure or decimal-place rules",
+      "patterns": [
+       "least (number of )?significant",
+       "fewest",
+       "least precise",
+       "decimal places? (as|of) the",
+       "same number of decimal",
+       "least number of decimal",
+       "as many significant",
+       "rule"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$3.14\\ \\text{g cm}^{-3}$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$3.1\\ \\text{g cm}^{-3}$",
+      "is_key": false,
+      "error_id": "decimal_rule",
+      "why": "Used the decimal-place rule, which applies to sums and differences, not products."
+     },
+     {
+      "text": "$3.136\\ \\text{g cm}^{-3}$",
+      "is_key": false,
+      "error_id": "most_precise",
+      "why": "Kept as many significant figures as the MOST precise measurement."
+     },
+     {
+      "text": "$3.135979\\ \\text{g cm}^{-3}$",
+      "is_key": false,
+      "error_id": "calculator",
+      "why": "Copied the calculator display without rounding."
+     }
+    ],
+    "key_index": 0,
+    "steps": [
+     {
+      "say": "Calculate the result.",
+      "answer_tex": "3.13598",
+      "slips": []
+     },
+     {
+      "say": "Decide the precision: significant figures for products and quotients, decimal places for sums and differences.",
+      "answer_tex": "3.14",
+      "slips": [
+       {
+        "value_tex": "3.136",
+        "why": "Kept as many significant figures as the MOST precise measurement."
+       },
+       {
+        "value_tex": "3.1",
+        "why": "Used the decimal-place rule, which applies to sums and differences, not products."
+       },
+       {
+        "value_tex": "3.135979",
+        "why": "Copied the calculator display without rounding."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a pebble weighed on a balance and its volume found by displacement in a measuring cylinder",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "Two sentences: the measurements, how the result is calculated ({relation}), then ask for the result reported with the correct number of significant figures. Never state any rule about significant figures or decimal places."
+    },
+    "explanation_summary": "Products and quotients keep the significant figures of the least precise factor; sums and differences keep the decimal places of the least precise term.",
+    "common_mistake": "Using the significant-figure rule for a sum, or the decimal-place rule for a product."
+   },
+   "realized": {
+    "template": "The mass of a pebble measured on a balance is {m1} and its volume found by displacement is {m2}, with density obtained using {relation}. What is the density of the stone, reported with the correct number of significant figures?",
+    "stem": "The mass of a pebble measured on a balance is $m = 59.27\\ \\text{g}$ and its volume found by displacement is $V = 18.9\\ \\text{cm}^3$, with density obtained using $\\rho = m/V$. What is the density of the stone, reported with the correct number of significant figures?",
+    "scenario_words": [
+     "pebble",
+     "balance",
+     "displacement",
+     "cylinder"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "The mass of a pebble measured on a balance is {m1} and its volume found by displacement is {m2}, with density obtained using {relation}. What is the density of the stone, reported with the correct number of significant figures?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     ""
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_const",
+   "seed": 500,
+   "problem": {
+    "model": "dim_const",
+    "variant": "quad_over",
+    "rule_ids": [
+     "PHY-UM-14"
+    ],
+    "level_target": "L4",
+    "difficulty_drivers": {
+     "form": "quad_over",
+     "transcendental": false,
+     "combination": "a/b",
+     "lhs": "power"
+    },
+    "signature": "dim_const:quad_over:x:power",
+    "facts": [
+     {
+      "slot": "relation",
+      "tex": "$P = \\dfrac{a - x^2}{b\\,t}$",
+      "meaning": "the relation"
+     },
+     {
+      "slot": "lhs",
+      "tex": "$P$ is a power",
+      "meaning": "the left-hand quantity"
+     },
+     {
+      "slot": "var_t",
+      "tex": "$t$ is a time",
+      "meaning": "a variable"
+     },
+     {
+      "slot": "var_x",
+      "tex": "$x$ is a distance",
+      "meaning": "a variable"
+     },
+     {
+      "slot": "constants",
+      "tex": "$a$, $b$ are constants",
+      "meaning": "the unknown constants"
+     }
+    ],
+    "ask": "the dimensions of a/b",
+    "ask_alternatives": [
+     "the dimensions of a",
+     "the dimensions of P",
+     "the numerical value of a/b"
+    ],
+    "must_state": [
+     {
+      "id": "correct_relation",
+      "say": "that the relation is dimensionally correct",
+      "any_of": [
+       "dimensionally correct",
+       "dimensionally consistent",
+       "dimensionally homogeneous",
+       "is correct",
+       "valid"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "principle",
+      "say": "that each term has the same dimensions, or that the argument of a function is dimensionless",
+      "patterns": [
+       "dimensionless",
+       "same dimensions",
+       "each term",
+       "every term",
+       "homogeneity",
+       "argument",
+       "\\[\\s*M",
+       "\\bM\\s*\\^"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$[M^{-1} L^{-2} T^{4}]$",
+      "is_key": false,
+      "error_id": "q_upside",
+      "why": "Multiplied by the left-hand side instead of dividing when finding b."
+     },
+     {
+      "text": "$[M L^{2} T^{-3}]$",
+      "is_key": false,
+      "error_id": "forgot_w",
+      "why": "Forgot the $t$ that multiplies b."
+     },
+     {
+      "text": "$[M L^{2} T^{-2}]$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$[M^{-1} L^{-2} T^{2}]$",
+      "is_key": false,
+      "error_id": "inverted",
+      "why": "Worked out b/a instead of a/b."
+     }
+    ],
+    "key_index": 2,
+    "steps": [
+     {
+      "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+      "answer_tex": "",
+      "slips": []
+     },
+     {
+      "say": "Find the dimensions of the constants, then of a/b.",
+      "answer_tex": "[M L^{2} T^{-2}]",
+      "slips": [
+       {
+        "value_tex": "[M^{-1} L^{-2} T^{2}]",
+        "why": "Worked out b/a instead of a/b."
+       },
+       {
+        "value_tex": "[M^{-1} L^{-2} T^{4}]",
+        "why": "Multiplied by the left-hand side instead of dividing when finding b."
+       },
+       {
+        "value_tex": "[M L^{2} T^{-3}]",
+        "why": "Forgot the $t$ that multiplies b."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a relation proposed for the power of something that changes with distance",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One or two sentences: say that a dimensionally correct relation {relation} describes the quantity, define the symbols with the slots, then ask for the dimensions of the combination. Do not explain dimensional analysis."
+    },
+    "explanation_summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+    "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+   },
+   "realized": {
+    "template": "Consider the dimensionally correct relation {relation} for a quantity that changes with distance, where {lhs}, {var_x}, {var_t} and {constants}. What are the dimensions of the ratio of the constants in the order given?",
+    "stem": "Consider the dimensionally correct relation $P = \\dfrac{a - x^2}{b\\,t}$ for a quantity that changes with distance, where $P$ is a power, $x$ is a distance, $t$ is a time and $a$, $b$ are constants. What are the dimensions of the ratio of the constants in the order given?",
+    "scenario_words": [
+     "power",
+     "distance",
+     "time",
+     "relation"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Consider the dimensionally correct relation {relation} for a quantity that changes with distance, where {lhs}, {var_x}, {var_t} and {constants}. What are the dimensions of the ratio of the constants in the order given?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "C",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_const",
+   "seed": 501,
+   "problem": {
+    "model": "dim_const",
+    "variant": "quad_over",
+    "rule_ids": [
+     "PHY-UM-14"
+    ],
+    "level_target": "L4",
+    "difficulty_drivers": {
+     "form": "quad_over",
+     "transcendental": false,
+     "combination": "a/b",
+     "lhs": "momentum"
+    },
+    "signature": "dim_const:quad_over:t:momentum",
+    "facts": [
+     {
+      "slot": "relation",
+      "tex": "$p = \\dfrac{a - t^2}{b\\,x}$",
+      "meaning": "the relation"
+     },
+     {
+      "slot": "lhs",
+      "tex": "$p$ is a momentum",
+      "meaning": "the left-hand quantity"
+     },
+     {
+      "slot": "var_t",
+      "tex": "$t$ is a time",
+      "meaning": "a variable"
+     },
+     {
+      "slot": "var_x",
+      "tex": "$x$ is a distance",
+      "meaning": "a variable"
+     },
+     {
+      "slot": "constants",
+      "tex": "$a$, $b$ are constants",
+      "meaning": "the unknown constants"
+     }
+    ],
+    "ask": "the dimensions of a/b",
+    "ask_alternatives": [
+     "the dimensions of a",
+     "the dimensions of p",
+     "the numerical value of a/b"
+    ],
+    "must_state": [
+     {
+      "id": "correct_relation",
+      "say": "that the relation is dimensionally correct",
+      "any_of": [
+       "dimensionally correct",
+       "dimensionally consistent",
+       "dimensionally homogeneous",
+       "is correct",
+       "valid"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "principle",
+      "say": "that each term has the same dimensions, or that the argument of a function is dimensionless",
+      "patterns": [
+       "dimensionless",
+       "same dimensions",
+       "each term",
+       "every term",
+       "homogeneity",
+       "argument",
+       "\\[\\s*M",
+       "\\bM\\s*\\^"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$[M L^{2} T^{-1}]$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$[M L T^{-1}]$",
+      "is_key": false,
+      "error_id": "forgot_w",
+      "why": "Forgot the $x$ that multiplies b."
+     },
+     {
+      "text": "$[M^{-1} L^{-2} T]$",
+      "is_key": false,
+      "error_id": "inverted",
+      "why": "Worked out b/a instead of a/b."
+     },
+     {
+      "text": "$[M^{-1} T]$",
+      "is_key": false,
+      "error_id": "q_upside",
+      "why": "Multiplied by the left-hand side instead of dividing when finding b."
+     }
+    ],
+    "key_index": 0,
+    "steps": [
+     {
+      "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+      "answer_tex": "",
+      "slips": []
+     },
+     {
+      "say": "Find the dimensions of the constants, then of a/b.",
+      "answer_tex": "[M L^{2} T^{-1}]",
+      "slips": [
+       {
+        "value_tex": "[M^{-1} L^{-2} T]",
+        "why": "Worked out b/a instead of a/b."
+       },
+       {
+        "value_tex": "[M^{-1} T]",
+        "why": "Multiplied by the left-hand side instead of dividing when finding b."
+       },
+       {
+        "value_tex": "[M L T^{-1}]",
+        "why": "Forgot the $x$ that multiplies b."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a relation proposed for the momentum of something that changes with time",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One or two sentences: say that a dimensionally correct relation {relation} describes the quantity, define the symbols with the slots, then ask for the dimensions of the combination. Do not explain dimensional analysis."
+    },
+    "explanation_summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+    "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+   },
+   "realized": {
+    "template": "A proposed relation {relation} for momentum changing with time is dimensionally correct, where {lhs}, {var_t}, {var_x} and {constants}. What are the dimensions of the ratio of the numerator constant to the denominator constant?",
+    "stem": "A proposed relation $p = \\dfrac{a - t^2}{b\\,x}$ for momentum changing with time is dimensionally correct, where $p$ is a momentum, $t$ is a time, $x$ is a distance and $a$, $b$ are constants. What are the dimensions of the ratio of the numerator constant to the denominator constant?",
+    "scenario_words": [
+     "momentum",
+     "relation",
+     "time"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "A proposed relation {relation} for momentum changing with time is dimensionally correct, where {lhs}, {var_t}, {var_x} and {constants}. What are the dimensions of the ratio of the numerator constant to the denominator constant?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_const",
+   "seed": 502,
+   "problem": {
+    "model": "dim_const",
+    "variant": "lin_quad",
+    "rule_ids": [
+     "PHY-UM-14"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "form": "lin_quad",
+     "transcendental": false,
+     "combination": "a/b",
+     "lhs": "power"
+    },
+    "signature": "dim_const:lin_quad:x:power",
+    "facts": [
+     {
+      "slot": "relation",
+      "tex": "$P = ax + bx^2$",
+      "meaning": "the relation"
+     },
+     {
+      "slot": "lhs",
+      "tex": "$P$ is a power",
+      "meaning": "the left-hand quantity"
+     },
+     {
+      "slot": "var_x",
+      "tex": "$x$ is a distance",
+      "meaning": "a variable"
+     },
+     {
+      "slot": "constants",
+      "tex": "$a$, $b$ are constants",
+      "meaning": "the unknown constants"
+     }
+    ],
+    "ask": "the dimensions of a/b",
+    "ask_alternatives": [
+     "the dimensions of a",
+     "the dimensions of P",
+     "the numerical value of a/b"
+    ],
+    "must_state": [
+     {
+      "id": "correct_relation",
+      "say": "that the relation is dimensionally correct",
+      "any_of": [
+       "dimensionally correct",
+       "dimensionally consistent",
+       "dimensionally homogeneous",
+       "is correct",
+       "valid"
+      ]
+     }
+    ],
+    "must_not_state": [
+     {
+      "id": "principle",
+      "say": "that each term has the same dimensions, or that the argument of a function is dimensionless",
+      "patterns": [
+       "dimensionless",
+       "same dimensions",
+       "each term",
+       "every term",
+       "homogeneity",
+       "argument",
+       "\\[\\s*M",
+       "\\bM\\s*\\^"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "$[L^{2}]$",
+      "is_key": false,
+      "error_id": "one_term_a",
+      "why": "Gave a the dimensions of the left-hand side instead of making its term match."
+     },
+     {
+      "text": "$[L]$",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct."
+     },
+     {
+      "text": "$[M^{0} L^{0} T^{0}]$",
+      "is_key": false,
+      "error_id": "cancel",
+      "why": "Assumed the constants' dimensions cancel, leaving a dimensionless result."
+     },
+     {
+      "text": "$[L^{-1}]$",
+      "is_key": false,
+      "error_id": "inverted",
+      "why": "Worked out b/a instead of a/b."
+     }
+    ],
+    "key_index": 1,
+    "steps": [
+     {
+      "say": "Each added term must have the dimensions of the left-hand side, and the argument of exp, sin or log has no dimensions.",
+      "answer_tex": "",
+      "slips": []
+     },
+     {
+      "say": "Find the dimensions of the constants, then of a/b.",
+      "answer_tex": "[L]",
+      "slips": [
+       {
+        "value_tex": "[L^{-1}]",
+        "why": "Worked out b/a instead of a/b."
+       },
+       {
+        "value_tex": "[L^{2}]",
+        "why": "Gave a the dimensions of the left-hand side instead of making its term match."
+       },
+       {
+        "value_tex": "[M^{0} L^{0} T^{0}]",
+        "why": "Assumed the constants' dimensions cancel, leaving a dimensionless result."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a relation proposed for the power of something that changes with distance",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One or two sentences: say that a dimensionally correct relation {relation} describes the quantity, define the symbols with the slots, then ask for the dimensions of the combination. Do not explain dimensional analysis."
+    },
+    "explanation_summary": "Added terms share the dimensions of the left-hand side; arguments of exponential, trigonometric and logarithmic functions are dimensionless.",
+    "common_mistake": "Giving the argument of a function (or one constant) the dimensions of the left-hand side."
+   },
+   "realized": {
+    "template": "The power varying with distance is described by a dimensionally correct relation {relation}, where {lhs}, {var_x} and {constants}. What are the dimensions of the ratio of the constants in the order listed?",
+    "stem": "The power varying with distance is described by a dimensionally correct relation $P = ax + bx^2$, where $P$ is a power, $x$ is a distance and $a$, $b$ are constants. What are the dimensions of the ratio of the constants in the order listed?",
+    "scenario_words": [
+     "power",
+     "distance",
+     "relation",
+     "constants"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "The power varying with distance is described by a dimensionally correct relation {relation}, where {lhs}, {var_x} and {constants}. What are the dimensions of the ratio of the constants in the order listed?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_equiv",
+   "seed": 500,
+   "problem": {
+    "model": "dim_equiv",
+    "variant": "not_same",
+    "rule_ids": [
+     "PHY-UM-02"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "form": "compound",
+     "true_pairs": 3
+    },
+    "signature": "dim_equiv:not_same:compound",
+    "facts": [],
+    "ask": "which pair does NOT have the same dimensions",
+    "ask_alternatives": [
+     "which pair has the same dimensions",
+     "which quantity is dimensionless",
+     "which pair has the same SI unit name"
+    ],
+    "must_state": [],
+    "must_not_state": [
+     {
+      "id": "dims",
+      "say": "the dimensions or SI units of any quantity",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "kg",
+       "\\\\text\\{(N|J|W|Pa)"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "torque $\\times$ angular velocity and power",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (torque x angular velocity is [M L^{2} T^{-3}]; power is [M L^{2} T^{-3}]), so it is not the odd one."
+     },
+     {
+      "text": "power / time and energy",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: power / time is [M L^{2} T^{-4}]; energy is [M L^{2} T^{-2}]."
+     },
+     {
+      "text": "surface tension $\\times$ area and energy",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (surface tension x area is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+     },
+     {
+      "text": "momentum / time and force",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (momentum / time is [M L T^{-2}]; force is [M L T^{-2}]), so it is not the odd one."
+     }
+    ],
+    "key_index": 1,
+    "steps": [
+     {
+      "say": "Write the dimensions of each quantity in every pair.",
+      "answer_tex": "",
+      "slips": []
+     },
+     {
+      "say": "Compare the powers of M, L and T.",
+      "answer_tex": "power / time and energy",
+      "slips": [
+       {
+        "value_tex": "torque $\\times$ angular velocity and power",
+        "why": "This pair does have the same dimensions (torque x angular velocity is [M L^{2} T^{-3}]; power is [M L^{2} T^{-3}]), so it is not the odd one."
+       },
+       {
+        "value_tex": "surface tension $\\times$ area and energy",
+        "why": "This pair does have the same dimensions (surface tension x area is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+       },
+       {
+        "value_tex": "momentum / time and force",
+        "why": "This pair does have the same dimensions (momentum / time is [M L T^{-2}]; force is [M L T^{-2}]), so it is not the odd one."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a short classroom check on dimensions; no story needed",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One sentence asking the question. The options are added by code; do not list the pairs, define the quantities or give any dimensions."
+    },
+    "explanation_summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+    "common_mistake": "Matching quantities because their names or formulas look related."
+   },
+   "realized": {
+    "template": "Which pair does NOT have the same dimensions?",
+    "stem": "Which pair does NOT have the same dimensions?",
+    "scenario_words": [
+     "classroom",
+     "check",
+     "dimensions"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Which pair does NOT have the same dimensions?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "B",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_equiv",
+   "seed": 501,
+   "problem": {
+    "model": "dim_equiv",
+    "variant": "not_same",
+    "rule_ids": [
+     "PHY-UM-02"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "form": "compound",
+     "true_pairs": 3
+    },
+    "signature": "dim_equiv:not_same:compound",
+    "facts": [],
+    "ask": "which pair does NOT have the same dimensions",
+    "ask_alternatives": [
+     "which pair has the same dimensions",
+     "which quantity is dimensionless",
+     "which pair has the same SI unit name"
+    ],
+    "must_state": [],
+    "must_not_state": [
+     {
+      "id": "dims",
+      "say": "the dimensions or SI units of any quantity",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "kg",
+       "\\\\text\\{(N|J|W|Pa)"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "momentum $\\times$ distance and energy",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: momentum x distance is [M L^{2} T^{-1}]; energy is [M L^{2} T^{-2}]."
+     },
+     {
+      "text": "momentum / time and force",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (momentum / time is [M L T^{-2}]; force is [M L T^{-2}]), so it is not the odd one."
+     },
+     {
+      "text": "force $\\times$ time and momentum",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (force x time is [M L T^{-1}]; momentum is [M L T^{-1}]), so it is not the odd one."
+     },
+     {
+      "text": "Planck constant $\\times$ frequency and energy",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (Planck constant x frequency is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+     }
+    ],
+    "key_index": 0,
+    "steps": [
+     {
+      "say": "Write the dimensions of each quantity in every pair.",
+      "answer_tex": "",
+      "slips": []
+     },
+     {
+      "say": "Compare the powers of M, L and T.",
+      "answer_tex": "momentum $\\times$ distance and energy",
+      "slips": [
+       {
+        "value_tex": "momentum / time and force",
+        "why": "This pair does have the same dimensions (momentum / time is [M L T^{-2}]; force is [M L T^{-2}]), so it is not the odd one."
+       },
+       {
+        "value_tex": "force $\\times$ time and momentum",
+        "why": "This pair does have the same dimensions (force x time is [M L T^{-1}]; momentum is [M L T^{-1}]), so it is not the odd one."
+       },
+       {
+        "value_tex": "Planck constant $\\times$ frequency and energy",
+        "why": "This pair does have the same dimensions (Planck constant x frequency is [M L^{2} T^{-2}]; energy is [M L^{2} T^{-2}]), so it is not the odd one."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a short classroom check on dimensions; no story needed",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One sentence asking the question. The options are added by code; do not list the pairs, define the quantities or give any dimensions."
+    },
+    "explanation_summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+    "common_mistake": "Matching quantities because their names or formulas look related."
+   },
+   "realized": {
+    "template": "Which pair does NOT have the same dimensions?",
+    "stem": "Which pair does NOT have the same dimensions?",
+    "scenario_words": [
+     "classroom",
+     "check",
+     "dimensions"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Which pair does NOT have the same dimensions?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  },
+  {
+   "model": "dim_equiv",
+   "seed": 502,
+   "problem": {
+    "model": "dim_equiv",
+    "variant": "not_same",
+    "rule_ids": [
+     "PHY-UM-02"
+    ],
+    "level_target": "L3",
+    "difficulty_drivers": {
+     "form": "simple",
+     "true_pairs": 3
+    },
+    "signature": "dim_equiv:not_same:simple",
+    "facts": [],
+    "ask": "which pair does NOT have the same dimensions",
+    "ask_alternatives": [
+     "which pair has the same dimensions",
+     "which quantity is dimensionless",
+     "which pair has the same SI unit name"
+    ],
+    "must_state": [],
+    "must_not_state": [
+     {
+      "id": "dims",
+      "say": "the dimensions or SI units of any quantity",
+      "patterns": [
+       "\\[\\s*M",
+       "\\bM\\s*\\^",
+       "kg",
+       "\\\\text\\{(N|J|W|Pa)"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "velocity gradient and acceleration",
+      "is_key": true,
+      "error_id": null,
+      "why": "Correct: both involve a change of velocity, but a velocity gradient is per unit length, not per unit time: [T^{-1}] and [L T^{-2}]."
+     },
+     {
+      "text": "frequency and angular velocity",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (both are [T^{-1}]), so it is not the odd one."
+     },
+     {
+      "text": "pressure and energy density",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+     },
+     {
+      "text": "stress and pressure",
+      "is_key": false,
+      "error_id": "true_pair",
+      "why": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+     }
+    ],
+    "key_index": 0,
+    "steps": [
+     {
+      "say": "Write the dimensions of each quantity in every pair.",
+      "answer_tex": "",
+      "slips": []
+     },
+     {
+      "say": "Compare the powers of M, L and T.",
+      "answer_tex": "velocity gradient and acceleration",
+      "slips": [
+       {
+        "value_tex": "frequency and angular velocity",
+        "why": "This pair does have the same dimensions (both are [T^{-1}]), so it is not the odd one."
+       },
+       {
+        "value_tex": "pressure and energy density",
+        "why": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+       },
+       {
+        "value_tex": "stress and pressure",
+        "why": "This pair does have the same dimensions (both are [M L^{-1} T^{-2}]), so it is not the odd one."
+       }
+      ]
+     }
+    ],
+    "brief": {
+     "situation": "a short classroom check on dimensions; no story needed",
+     "audience": "Class 11, NEET/JEE Main",
+     "write": "One sentence asking the question. The options are added by code; do not list the pairs, define the quantities or give any dimensions."
+    },
+    "explanation_summary": "Compare the full dimensional formula of each quantity; familiar names or linked formulas do not make dimensions equal.",
+    "common_mistake": "Matching quantities because their names or formulas look related."
+   },
+   "realized": {
+    "template": "Which pair does NOT have the same dimensions?",
+    "stem": "Which pair does NOT have the same dimensions?",
+    "scenario_words": [
+     "classroom",
+     "check",
+     "dimensions"
+    ]
+   },
+   "attempts": [
+    {
+     "template": "Which pair does NOT have the same dimensions?",
+     "record_checks": {
+      "R1_slots": [
+       "pass",
+       ""
+      ],
+      "R2_writer_added_maths": [
+       "pass",
+       ""
+      ],
+      "R3_must_state": [
+       "pass",
+       ""
+      ],
+      "R4_no_leak": [
+       "pass",
+       ""
+      ],
+      "R5_dollars": [
+       "pass",
+       ""
+      ]
+     }
+    }
+   ],
+   "generic": {
+    "G1_distinct_options": [
+     "pass",
+     ""
+    ],
+    "G2_unique_form": [
+     "pass",
+     ""
+    ],
+    "G3_longest_key": [
+     "pass",
+     ""
+    ],
+    "G4_convergence": [
+     "pass",
+     "not tuple-valued"
+    ],
+    "G5_key_in_stem": [
+     "pass",
+     ""
+    ],
+    "G6_tex_outside_math": [
+     "pass",
+     ""
+    ]
+   },
+   "record": {
+    "R1_slots": [
+     "pass",
+     ""
+    ],
+    "R2_writer_added_maths": [
+     "pass",
+     ""
+    ],
+    "R3_must_state": [
+     "pass",
+     ""
+    ],
+    "R4_no_leak": [
+     "pass",
+     ""
+    ],
+    "R5_dollars": [
+     "pass",
+     ""
+    ]
+   },
+   "ask_roundtrip": [
+    "pass",
+    ""
+   ],
+   "solves": {
+    "deepseek-v4-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    },
+    "gemini-3.6-flash": {
+     "answer": "A",
+     "unsure": false,
+     "agrees": true
+    }
+   },
+   "critic": {},
+   "decision": {
+    "status": "auto_pass",
+    "hard": [],
+    "cues": [],
+    "solver_disagree": [],
+    "critic_flags": []
+   }
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write:unit_sys:501",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 54.6,
+   "in": 534,
+   "out": 2732,
+   "usd": 0.0006
+  },
+  {
+   "tag": "write:dim_power:501",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 54.6,
+   "in": 572,
+   "out": 2867,
+   "usd": 0.000631
+  },
+  {
+   "tag": "ask:dim_power:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.5,
+   "in": 234,
+   "out": 92,
+   "usd": null
+  },
+  {
+   "tag": "ask:unit_sys:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.6,
+   "in": 250,
+   "out": 152,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_power:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.5,
+   "in": 192,
+   "out": 176,
+   "usd": null
+  },
+  {
+   "tag": "solve:unit_sys:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.6,
+   "in": 257,
+   "out": 185,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_power:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.9,
+   "in": 142,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "solve:unit_sys:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.6,
+   "in": 231,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_power:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.0,
+   "in": 329,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "write:unit_sys:502",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 63.9,
+   "in": 533,
+   "out": 3045,
+   "usd": 0.000662
+  },
+  {
+   "tag": "critic:unit_sys:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.1,
+   "in": 410,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "ask:unit_sys:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.0,
+   "in": 263,
+   "out": 80,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_power:500",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 67.2,
+   "in": 573,
+   "out": 3104,
+   "usd": 0.000678
+  },
+  {
+   "tag": "solve:unit_sys:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 2.4,
+   "in": 225,
+   "out": 340,
+   "usd": null
+  },
+  {
+   "tag": "ask:dim_power:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.0,
+   "in": 231,
+   "out": 66,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_power:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.9,
+   "in": 272,
+   "out": 255,
+   "usd": null
+  },
+  {
+   "tag": "solve:unit_sys:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 5.2,
+   "in": 202,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_power:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.5,
+   "in": 229,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_power:502",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 75.7,
+   "in": 578,
+   "out": 3543,
+   "usd": 0.000766
+  },
+  {
+   "tag": "critic:unit_sys:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.2,
+   "in": 381,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "ask:dim_power:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.3,
+   "in": 242,
+   "out": 100,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_power:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.0,
+   "in": 416,
+   "out": 43,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_power:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.6,
+   "in": 199,
+   "out": 203,
+   "usd": null
+  },
+  {
+   "tag": "write:unit_sys:500",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 81.9,
+   "in": 530,
+   "out": 3927,
+   "usd": 0.000838
+  },
+  {
+   "tag": "solve:dim_power:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.6,
+   "in": 152,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "ask:unit_sys:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.5,
+   "in": 246,
+   "out": 170,
+   "usd": null
+  },
+  {
+   "tag": "solve:unit_sys:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.9,
+   "in": 238,
+   "out": 229,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_power:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.7,
+   "in": 340,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "solve:unit_sys:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.4,
+   "in": 215,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:unit_sys:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.3,
+   "in": 394,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "write:err_prop:501",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 44.8,
+   "in": 537,
+   "out": 1853,
+   "usd": 0.000424
+  },
+  {
+   "tag": "ask:err_prop:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 0.8,
+   "in": 271,
+   "out": 61,
+   "usd": null
+  },
+  {
+   "tag": "solve:err_prop:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 2.6,
+   "in": 230,
+   "out": 512,
+   "usd": null
+  },
+  {
+   "tag": "solve:err_prop:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 7.0,
+   "in": 204,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "write:abs_unc:500",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 42.4,
+   "in": 493,
+   "out": 2180,
+   "usd": 0.000485
+  },
+  {
+   "tag": "ask:abs_unc:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.0,
+   "in": 256,
+   "out": 52,
+   "usd": null
+  },
+  {
+   "tag": "write:err_prop:500",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 57.7,
+   "in": 573,
+   "out": 2278,
+   "usd": 0.000513
+  },
+  {
+   "tag": "ask:err_prop:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 0.9,
+   "in": 299,
+   "out": 62,
+   "usd": null
+  },
+  {
+   "tag": "solve:abs_unc:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.2,
+   "in": 253,
+   "out": 108,
+   "usd": null
+  },
+  {
+   "tag": "write:err_prop:502",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 47.1,
+   "in": 537,
+   "out": 2243,
+   "usd": 0.000502
+  },
+  {
+   "tag": "critic:err_prop:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.3,
+   "in": 382,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "solve:err_prop:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.9,
+   "in": 247,
+   "out": 287,
+   "usd": null
+  },
+  {
+   "tag": "ask:err_prop:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 0.7,
+   "in": 279,
+   "out": 70,
+   "usd": null
+  },
+  {
+   "tag": "solve:abs_unc:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.4,
+   "in": 227,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "solve:err_prop:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 2.5,
+   "in": 238,
+   "out": 454,
+   "usd": null
+  },
+  {
+   "tag": "critic:abs_unc:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.7,
+   "in": 408,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "solve:err_prop:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.5,
+   "in": 209,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:err_prop:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.3,
+   "in": 395,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "solve:err_prop:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 5.3,
+   "in": 212,
+   "out": 11,
+   "usd": null
+  },
+  {
+   "tag": "write:abs_unc:502",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 39.8,
+   "in": 490,
+   "out": 2013,
+   "usd": 0.000452
+  },
+  {
+   "tag": "ask:abs_unc:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.1,
+   "in": 263,
+   "out": 56,
+   "usd": null
+  },
+  {
+   "tag": "solve:abs_unc:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.2,
+   "in": 211,
+   "out": 138,
+   "usd": null
+  },
+  {
+   "tag": "solve:abs_unc:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.4,
+   "in": 165,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:err_prop:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 5.6,
+   "in": 390,
+   "out": 48,
+   "usd": null
+  },
+  {
+   "tag": "critic:abs_unc:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.2,
+   "in": 350,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "write:abs_unc:501",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 56.2,
+   "in": 479,
+   "out": 1954,
+   "usd": 0.000439
+  },
+  {
+   "tag": "ask:abs_unc:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.3,
+   "in": 248,
+   "out": 172,
+   "usd": null
+  },
+  {
+   "tag": "solve:abs_unc:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.3,
+   "in": 239,
+   "out": 148,
+   "usd": null
+  },
+  {
+   "tag": "solve:abs_unc:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.6,
+   "in": 205,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:abs_unc:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.9,
+   "in": 383,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "write:sigfig:502",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 23.2,
+   "in": 486,
+   "out": 1549,
+   "usd": 0.000358
+  },
+  {
+   "tag": "ask:sigfig:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.0,
+   "in": 247,
+   "out": 66,
+   "usd": null
+  },
+  {
+   "tag": "solve:sigfig:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.9,
+   "in": 215,
+   "out": 300,
+   "usd": null
+  },
+  {
+   "tag": "solve:sigfig:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.5,
+   "in": 186,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "write:sigfig:500",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 38.9,
+   "in": 533,
+   "out": 2284,
+   "usd": 0.00051
+  },
+  {
+   "tag": "critic:sigfig:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.4,
+   "in": 365,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "ask:sigfig:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 0.9,
+   "in": 277,
+   "out": 92,
+   "usd": null
+  },
+  {
+   "tag": "solve:sigfig:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 3.1,
+   "in": 236,
+   "out": 527,
+   "usd": null
+  },
+  {
+   "tag": "write:sigfig:501",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 41.3,
+   "in": 548,
+   "out": 2615,
+   "usd": 0.000578
+  },
+  {
+   "tag": "ask:sigfig:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.3,
+   "in": 279,
+   "out": 91,
+   "usd": null
+  },
+  {
+   "tag": "solve:sigfig:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.5,
+   "in": 205,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "solve:sigfig:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.6,
+   "in": 231,
+   "out": 256,
+   "usd": null
+  },
+  {
+   "tag": "solve:sigfig:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.3,
+   "in": 198,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:sigfig:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.6,
+   "in": 383,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "critic:sigfig:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.1,
+   "in": 376,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_equiv:500",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 16.3,
+   "in": 355,
+   "out": 1224,
+   "usd": 0.00028
+  },
+  {
+   "tag": "ask:dim_equiv:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.0,
+   "in": 169,
+   "out": 56,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_equiv:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.6,
+   "in": 132,
+   "out": 184,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_equiv:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.7,
+   "in": 85,
+   "out": 18,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_equiv:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.8,
+   "in": 264,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_equiv:501",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 12.2,
+   "in": 355,
+   "out": 912,
+   "usd": 0.000218
+  },
+  {
+   "tag": "ask:dim_equiv:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 0.9,
+   "in": 169,
+   "out": 93,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_equiv:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.6,
+   "in": 133,
+   "out": 205,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_equiv:502",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 12.7,
+   "in": 355,
+   "out": 1118,
+   "usd": 0.000259
+  },
+  {
+   "tag": "ask:dim_equiv:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 0.8,
+   "in": 169,
+   "out": 61,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_equiv:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.7,
+   "in": 121,
+   "out": 174,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_equiv:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 4.1,
+   "in": 86,
+   "out": 18,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_equiv:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.5,
+   "in": 74,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_equiv:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.1,
+   "in": 266,
+   "out": 43,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_equiv:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.0,
+   "in": 251,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_const:500",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 61.0,
+   "in": 521,
+   "out": 4306,
+   "usd": 0.000913
+  },
+  {
+   "tag": "ask:dim_const:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.2,
+   "in": 229,
+   "out": 162,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_const:500",
+   "model": "deepseek-v4-flash",
+   "seconds": 4.8,
+   "in": 223,
+   "out": 948,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_const:502",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 55.7,
+   "in": 489,
+   "out": 3943,
+   "usd": 0.000838
+  },
+  {
+   "tag": "ask:dim_const:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.5,
+   "in": 214,
+   "out": 143,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_const:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.5,
+   "in": 172,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_const:502",
+   "model": "deepseek-v4-flash",
+   "seconds": 2.0,
+   "in": 189,
+   "out": 322,
+   "usd": null
+  },
+  {
+   "tag": "write:dim_const:501",
+   "model": "muse-spark-1.3-contributor",
+   "seconds": 69.6,
+   "in": 521,
+   "out": 4343,
+   "usd": 0.000921
+  },
+  {
+   "tag": "ask:dim_const:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 1.2,
+   "in": 229,
+   "out": 91,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_const:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.4,
+   "in": 137,
+   "out": 11,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_const:500",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.4,
+   "in": 353,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_const:501",
+   "model": "deepseek-v4-flash",
+   "seconds": 2.2,
+   "in": 211,
+   "out": 278,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_const:502",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.0,
+   "in": 317,
+   "out": 36,
+   "usd": null
+  },
+  {
+   "tag": "solve:dim_const:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 3.4,
+   "in": 161,
+   "out": 12,
+   "usd": null
+  },
+  {
+   "tag": "critic:dim_const:501",
+   "model": "gemini-3.6-flash",
+   "seconds": 2.4,
+   "in": 342,
+   "out": 36,
+   "usd": null
+  }
+ ],
+ "usage_summary": {
+  "write|muse-spark-1.3-contributor": {
+   "calls": 21,
+   "in": 10592,
+   "out": 54033,
+   "usd": 0.011865000000000002,
+   "usd_known": true,
+   "seconds": 1016.8000000000001
+  },
+  "ask|deepseek-v4-flash": {
+   "calls": 21,
+   "in": 5064,
+   "out": 1988,
+   "usd": 0.0,
+   "usd_known": false,
+   "seconds": 23.499999999999996
+  },
+  "solve|deepseek-v4-flash": {
+   "calls": 21,
+   "in": 4492,
+   "out": 6229,
+   "usd": 0.0,
+   "usd_known": false,
+   "seconds": 42.1
+  },
+  "solve|gemini-3.6-flash": {
+   "calls": 21,
+   "in": 3697,
+   "out": 262,
+   "usd": 0.0,
+   "usd_known": false,
+   "seconds": 75.30000000000001
+  },
+  "critic|gemini-3.6-flash": {
+   "calls": 21,
+   "in": 7495,
+   "out": 782,
+   "usd": 0.0,
+   "usd_known": false,
+   "seconds": 72.10000000000001
+  }
+ }
+}
