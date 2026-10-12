@@ -1,0 +1,284 @@
+{
+ "model": "muse-spark-1.3-contributor",
+ "temperature": 0.5,
+ "generator_prompt": "You write ONE original Class 11 physics question for NEET/JEE Main preparation from an abstract design RULE.\nHard requirements:\n1. SKILL: the question must be impossible to answer correctly without performing the rule's micro-skill. Write \"skill_trace\" (the steps a solver must perform)\n   and \"shortcut_check\" (the shortcut a student could try and why this item blocks it). Options that are identical in the quantity being tested do not test it.\n2. DISTRACTORS: each wrong option must come from a named, plausible mistake. \"distractor_table\" gives for EVERY option: option letter, is_correct,\n   error_or_reasoning, and how_value_arises (the exact wrong computation or inference that yields that option). No option may be sillier than the others;\n   no option may be the only one with extra words or a different form.\n3. ORIGINALITY: new physical situation, new quantities, new construct, not a re-numbered version of anything in \"avoid\". Changing numbers is not variation.\n4. REALISM: measured values must be possible readings of the stated instrument (multiples of its least count, inside its range), and magnitudes must be physically sensible. Put each measurement in spec.measurements as {\"name\",\"value\",\"unit\",\"instrument\":\"metre_scale|vernier_caliper|screw_gauge|digital_balance|stopwatch\",\"unc\",\"kind\":\"measured\"|\"derived\"} and tag implausible-risk magnitudes in spec.plausibility as {\"what\":\"solid_density_kg_m3|rice_grain_mass_g|wire_diameter_mm|bulk_food_mass_kg|pendulum_period_s|human_height_m|rod_length_cm|plate_thickness_mm|liquid_density_kg_m3\",\"value\":number} (omit when none applies).\n5. CONVENTIONS: every convention the answer depends on (rounding, trailing zeros, error rule, thresholds) is stated in the stem or assumptions.\n6. SPEC: the \"spec\" object must follow the schema given, be consistent with the stem and options, and be sufficient for independent code to recompute the answer.\nReturn ONLY one JSON object with keys: rule_id, section_number, question_type, stem, options (4), correct_index, answer_text, assumptions (list),\nsolution_steps (list), distractor_table (list of 4), skill_trace (list), shortcut_check, misconception_tag, difficulty_self_rating (1-5),\nscenario_tags (3-6 nouns for the situation), spec, calc ([] allowed), figure_needed (false). Maths in $...$ LaTeX. No commentary, no code fences.",
+ "created": "2026-10-12T15:44:54+00:00",
+ "items": {
+  "PHY-UM-19": {
+   "rule_id": "PHY-UM-19",
+   "draft": {
+    "rule_id": "PHY-UM-19",
+    "section_number": "1.6",
+    "question_type": "assertion_reason",
+    "stem": "Assertion (A): For a thin liquid film of area $A$, the relation $E = k A$, where $E$ is energy and $k$ is spring constant, is dimensionally homogeneous. Reason (R): Surface tension $S$ and spring constant $k$ have identical dimensions, so dimensional homogeneity alone cannot decide whether film energy proportional to area $A$ should involve $S$ or $k$. Decide correctness of A and R and whether R explains A. Use $M$, $L$, $T$ base dimensions to judge homogeneity.",
+    "options": [
+     "Both A and R are true and R is the correct explanation of A.",
+     "Both A and R are true but R is not the correct explanation of A.",
+     "A is true but R is false.",
+     "A is false but R is true."
+    ],
+    "correct_index": 1,
+    "answer_text": "Both A and R are true but R is not the correct explanation of A.",
+    "assumptions": [
+     "$E$ denotes energy, $A$ denotes area, $k$ denotes spring constant defined by $F = k x$, $S$ denotes surface tension defined by $S = F/l$.",
+     "Dimensional homogeneity is judged only by powers of $M$, $L$, $T$ in SI; dimensionless numbers are ignored.",
+     "The system is a thin liquid film at fixed temperature; no coordinate choice or boundary motion affects the dimensional check."
+    ],
+    "solution_steps": [
+     "Check A: $[E]=[M L^2 T^{-2}]$, $[k]=[M T^{-2}]$, $[A]=[L^2]$, so $[k A]=[M T^{-2}][L^2]=[M L^2 T^{-2}]=[E]$. Hence $E = k A$ is dimensionally homogeneous, so A is true.",
+     "Check R: $[S]=[F/l]=[M L T^{-2}]/[L]=[M T^{-2}]$, $[k]=[F/x]=[M L T^{-2}]/[L]=[M T^{-2}]$. Hence $S$ and $k$ have identical dimensions, so interchanging them preserves homogeneity; homogeneity alone cannot select $S$ versus $k$. Hence R is true.",
+     "Test explanation: A asserts why $E = k A$ balances in $M,L,T$. R asserts why balance cannot select the correct physics. R presupposes homogeneity but does not derive the balance claimed in A.",
+     "Therefore both are true and R does not explain A."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "taking a true supporting dimensional fact for the explanation",
+      "how_value_arises": "verifies A true and R true by dimensions, then assumes any true statement about $E$, $k$, $A$ explains A because topics overlap, selecting correct-explanation instead of non-explanation"
+     },
+     {
+      "option": "B",
+      "is_correct": true,
+      "error_or_reasoning": "correct scope-of-method reasoning: homogeneity verified but explanatory link rejected",
+      "how_value_arises": "computes $[kA]=[E]$ and $[S]=[k]$, accepts both as true, then recognises R answers selection-failure not balance, so selects both-true-but-not-explanation"
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "treating dimensionally valid formula as physically sufficient, hence different physics must differ dimensionally",
+      "how_value_arises": "accepts A by check but rejects R, arguing $S$ for liquids and $k$ for springs cannot share dimensions otherwise physics would be ambiguous, so marks R false"
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "treating dimensionally valid formula as physically sufficient run backwards",
+      "how_value_arises": "knows film physics should involve $S$ not $k$, and because homogeneity is taken to mean physical correctness, infers $E = k A$ must be dimensionally inhomogeneous, so marks A false while keeping R true"
+     }
+    ],
+    "skill_trace": [
+     "compute $[E]$ versus $[k][A]$ to decide homogeneity of A without recall of any $E=kA$ formula",
+     "compute $[S]$ versus $[k]$ to decide dimensional identity claimed in R",
+     "recognise that identical dimensions entail preservation of homogeneity and hence non-selectivity, the limit of the method",
+     "distinguish why-homogeneous from why-homogeneity-cannot-select to judge that R does not explain A"
+    ],
+    "shortcut_check": "Shortcut of recalling $E = S A$ for films to declare $E = k A$ dimensionally wrong, or assuming dimensional homogeneity proves physical correctness, or assuming same-topic truth equals explanation, fails because both $E = S A$ and $E = k A$ balance in $M,L,T$ and the choice between correct-explanation and non-explanation turns only on scope logic, not recall.",
+    "misconception_tag": "treating dimensionally valid formula as physically sufficient",
+    "difficulty_self_rating": 3,
+    "scenario_tags": [
+     "film",
+     "energy",
+     "area",
+     "surface tension",
+     "spring constant"
+    ],
+    "spec": {
+     "kind": "assertion_reason",
+     "assertion": {
+      "truth": true,
+      "atoms": [
+       {
+        "type": "dim_equal",
+        "a": {
+         "energy": 1
+        },
+        "b": {
+         "spring constant": 1,
+         "area": 1
+        },
+        "expected": true
+       }
+      ]
+     },
+     "reason": {
+      "truth": true,
+      "atoms": [
+       {
+        "type": "dim_equal",
+        "a": {
+         "surface tension": 1
+        },
+        "b": {
+         "spring constant": 1
+        },
+        "expected": true
+       }
+      ]
+     },
+     "relation_R_explains_A": false,
+     "shared_quantities": [
+      "energy",
+      "spring constant",
+      "area"
+     ],
+     "bridge": "",
+     "measurements": []
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "relation table gives option 1, key 1 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "fail",
+     "trust": "deterministic",
+     "detail": "structural twin of the earlier item (same pattern signature); reuses earlier scenario words ['spring']"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "1"
+    },
+    "G11_blind_solve_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "blind answer A, key B, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Yes: verifying A needs M-L-T check, but verifying R's second clause ('cannot decide S vs k') and the explanation link needs scope-of-method reasoning that same dimensions allow distinct physics. No dimensional-computation shortcut skips it; treating dimensional validity as physical sufficiency skips the skill and pushes to C (or to A as justification)."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Accepts both true but conflates consistency with explanation: thinks citing [S]=[k] fully entails/proves [kA]=[E], or thinks dimensional validity makes E=kA physically correct so R must be its explanation.; C: Named misconception: because E=kA is dimensionally homogeneous, infers dimensions uniquely select k as physically sufficient, so rejects R's 'cannot decide' claim; or mis-derives [S] vs [k] to deny identical dimensions.; D: Conflates physical wrongness with dimensional inhomogeneity: because k is wrong physics for film (should be S) declares E=kA dimensionally false despite matching M"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "alternative correct option: A; 'Correct explanation' is not operationally defined: on a loose causal reading R (k mimics S dimensionally, so wrong-constant formula passes) does explain why A holds, which would make A defensible instead of B."
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L3: Needs two M-L-T derivations plus meta-judgment about indistinguishability (S vs k) and A-R explanation logic; more than rote check but single scope-of-method step, matching L3."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "A",
+     "working": "[E]=ML2T-2, [A]=L2, [k]=F/x=MT-2, [S]=F/l=MT-2; [kA]=ML2T-2=[E] so A true; [k]=[S] so R true and explains A",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "B",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Yes: verifying A needs M-L-T check, but verifying R's second clause ('cannot decide S vs k') and the explanation link needs scope-of-method reasoning that same dimensions allow distinct physics. No dimensional-computation shortcut skips it; treating dimensional validity as physical sufficiency skips the skill and pushes to C (or to A as justification).",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Accepts both true but conflates consistency with explanation: thinks citing [S]=[k] fully entails/proves [kA]=[E], or thinks dimensional validity makes E=kA physically correct so R must be its explanation.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Named misconception: because E=kA is dimensionally homogeneous, infers dimensions uniquely select k as physically sufficient, so rejects R's 'cannot decide' claim; or mis-derives [S] vs [k] to deny identical dimensions.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Conflates physical wrongness with dimensional inhomogeneity: because k is wrong physics for film (should be S) declares E=kA dimensionally false despite matching M-L-T powers; or arithmetic slip for [k] or [E/A].",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [
+      "'Correct explanation' is not operationally defined: on a loose causal reading R (k mimics S dimensionally, so wrong-constant formula passes) does explain why A holds, which would make A defensible instead of B."
+     ],
+     "alternative_correct_option": "A",
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "Needs two M-L-T derivations plus meta-judgment about indistinguishability (S vs k) and A-R explanation logic; more than rote check but single scope-of-method step, matching L3."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [
+     "G11_blind_solve_llm",
+     "G08b_ambiguity_llm"
+    ],
+    "review_flags": [],
+    "independently_checked_answer": false,
+    "ready_for_human_review": false
+   }
+  }
+ },
+ "usage": [
+  {
+   "tag": "gen:PHY-UM-19",
+   "seconds": 243.5,
+   "prompt_tokens": 3723,
+   "completion_tokens": 16696,
+   "cost_usd": 0.003711
+  },
+  {
+   "tag": "blind:PHY-UM-19",
+   "seconds": 24.2,
+   "prompt_tokens": 310,
+   "completion_tokens": 2006,
+   "cost_usd": 0.000432
+  },
+  {
+   "tag": "review:PHY-UM-19",
+   "seconds": 104.4,
+   "prompt_tokens": 815,
+   "completion_tokens": 6640,
+   "cost_usd": 0.001409
+  }
+ ]
+}

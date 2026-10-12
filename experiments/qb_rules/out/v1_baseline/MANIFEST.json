@@ -1,0 +1,130 @@
+{
+ "frozen_at": "2026-10-12",
+ "purpose": "v1 baseline for benchmarking; do not edit",
+ "generation_parameters": {
+  "provider": "meta",
+  "model": "muse-spark-1.3-contributor",
+  "temperature": 0.5,
+  "max_tokens": "provider default",
+  "one_call_per_rule": true,
+  "rules": [
+   "PHY-UM-01",
+   "PHY-UM-05",
+   "PHY-UM-02",
+   "PHY-UM-03",
+   "PHY-UM-06",
+   "PHY-UM-12",
+   "PHY-UM-09",
+   "PHY-UM-10",
+   "PHY-UM-19",
+   "PHY-UM-16"
+  ],
+  "system_prompt": "You write ONE original physics question for Indian Class 11 students preparing for NEET/JEE Main.\nYou get an abstract design RULE and a short outline of the chapter. Design the question yourself from first-principles\nphysics; do not reproduce any textbook, exam or website question. Rules:\n1. Exactly one option is correct under the assumptions you state. Four options (A-D) unless the rule says assertion-reason.\n2. Every wrong option comes from the rule's named misconception (or a close variant) and is plainly false. Say which.\n3. State every needed constant, convention and rounding rule in \"assumptions\".\n4. The numbers must be your own and the situation must be new (not a number-swap of a textbook example).\n5. Maths in $...$ LaTeX. Plain English for a 16-year-old.\n6. \"calc\" is a list of arithmetic checks so code can verify you: each {\"expr\": \"<python arithmetic using + - * / ** sqrt log10 and numbers>\", \"expected\": <number>, \"tol\": <relative tolerance>}.\n   Use [] only for purely conceptual questions. For dimension questions, put exponent arithmetic in calc where possible.\n7. Return ONLY one JSON object with keys:\n \"rule_id\",\"section_number\",\"question_type\"(\"single_correct_mcq\"|\"numerical\"|\"assertion_reason\"),\"stem\",\"options\"(list of 4 strings; for assertion_reason the standard 4 options),\n \"correct_index\"(0-3),\"answer_text\",\"assumptions\"(list),\"solution_steps\"(list of strings),\"distractor_rationales\"(list of 4: why each option is right/wrong and the misconception),\n \"misconception_tag\",\"difficulty_self_rating\"(1-5),\"calc\"(list),\"figure_needed\"(false unless the rule needs a diagram; then \"figure_spec\": a short description).\nNo commentary, no code fences.",
+  "rule_fields_sent": [
+   "rule_id",
+   "topic",
+   "micro_skill",
+   "difficulty_target",
+   "reasoning_pattern",
+   "misconception",
+   "representation",
+   "construction_instructions",
+   "distractor_logic",
+   "verification_method",
+   "answer_uniqueness",
+   "variation_dimensions"
+  ],
+  "context": "chapter outline: section number, summary, <=6 key terms per chunk (UM.context.json)"
+ },
+ "calls": [
+  {
+   "rule_id": "PHY-UM-01",
+   "seconds": 39.8,
+   "prompt_tokens": 2960,
+   "completion_tokens": 2859,
+   "cost_usd": 0.000868,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-05",
+   "seconds": 85.7,
+   "prompt_tokens": 2961,
+   "completion_tokens": 6419,
+   "cost_usd": 0.00158,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-02",
+   "seconds": 79.8,
+   "prompt_tokens": 2965,
+   "completion_tokens": 4951,
+   "cost_usd": 0.001287,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-03",
+   "seconds": 75.8,
+   "prompt_tokens": 2961,
+   "completion_tokens": 4752,
+   "cost_usd": 0.001247,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-06",
+   "seconds": 52.4,
+   "prompt_tokens": 2962,
+   "completion_tokens": 4998,
+   "cost_usd": 0.001296,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-12",
+   "seconds": 63.8,
+   "prompt_tokens": 2964,
+   "completion_tokens": 5645,
+   "cost_usd": 0.001425,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-09",
+   "seconds": 73.9,
+   "prompt_tokens": 2956,
+   "completion_tokens": 6638,
+   "cost_usd": 0.001623,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-10",
+   "seconds": 76.4,
+   "prompt_tokens": 2963,
+   "completion_tokens": 6665,
+   "cost_usd": 0.001629,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-19",
+   "seconds": 113.1,
+   "prompt_tokens": 2965,
+   "completion_tokens": 6811,
+   "cost_usd": 0.001659,
+   "parse_error": null
+  },
+  {
+   "rule_id": "PHY-UM-16",
+   "seconds": 77.6,
+   "prompt_tokens": 2961,
+   "completion_tokens": 4666,
+   "cost_usd": 0.001229,
+   "parse_error": null
+  }
+ ],
+ "sha256": {
+  "UM.context.json": "d2c85184bf092548245ad0e88a6a5eb1b83a878d4a2fe5a4f10498a26c7cbea8",
+  "UM.muse.drafts.json": "58f24bfe13d3fcea58ad8b6dcd5d47d5f71e97403481b5fe9f969e802fcfd01d",
+  "UM.muse.gates.json": "777f311b4747558aea1ca72737f27152939cdc39ebe084712eb001892cb8346f",
+  "UM.muse.review.json": "be111709d5b4b8b2d308873982aff6c7d3be409b480fbec20d0990b302b85728",
+  "physics_rules.json": "b75fa0fb28d9a764ace284e5bcdd169eda54284c9cca94087a6c6a2eb09a4611",
+  "pilot_gen_v1.py": "9788b695f91433d052e3656767ca9dd29ea7c98389a55942b328c01c674eeb51",
+  "verify_v1.py": "2b291df8d2aeb08b00a980210464d3d97f0ee522904839525d842d8946497fdc"
+ }
+}

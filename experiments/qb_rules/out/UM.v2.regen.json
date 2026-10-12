@@ -1,0 +1,856 @@
+{
+ "model": "muse-spark-1.3-contributor",
+ "temperature": 0.5,
+ "generator_prompt": "You write ONE original Class 11 physics question for NEET/JEE Main preparation from an abstract design RULE.\nHard requirements:\n1. SKILL: the question must be impossible to answer correctly without performing the rule's micro-skill. Write \"skill_trace\" (the steps a solver must perform)\n   and \"shortcut_check\" (the shortcut a student could try and why this item blocks it). Options that are identical in the quantity being tested do not test it.\n2. DISTRACTORS: each wrong option must come from a named, plausible mistake. \"distractor_table\" gives for EVERY option: option letter, is_correct,\n   error_or_reasoning, and how_value_arises (the exact wrong computation or inference that yields that option). No option may be sillier than the others;\n   no option may be the only one with extra words or a different form.\n3. ORIGINALITY: new physical situation, new quantities, new construct, not a re-numbered version of anything in \"avoid\". Changing numbers is not variation.\n4. REALISM: measured values must be possible readings of the stated instrument (multiples of its least count, inside its range), and magnitudes must be physically sensible. Put each measurement in spec.measurements as {\"name\",\"value\",\"unit\",\"instrument\":\"metre_scale|vernier_caliper|screw_gauge|digital_balance|stopwatch\",\"unc\",\"kind\":\"measured\"|\"derived\"} and tag implausible-risk magnitudes in spec.plausibility as {\"what\":\"solid_density_kg_m3|rice_grain_mass_g|wire_diameter_mm|bulk_food_mass_kg|pendulum_period_s|human_height_m|rod_length_cm|plate_thickness_mm|liquid_density_kg_m3\",\"value\":number} (omit when none applies).\n5. CONVENTIONS: every convention the answer depends on (rounding, trailing zeros, error rule, thresholds) is stated in the stem or assumptions.\n6. SPEC: the \"spec\" object must follow the schema given, be consistent with the stem and options, and be sufficient for independent code to recompute the answer.\nReturn ONLY one JSON object with keys: rule_id, section_number, question_type, stem, options (4), correct_index, answer_text, assumptions (list),\nsolution_steps (list), distractor_table (list of 4), skill_trace (list), shortcut_check, misconception_tag, difficulty_self_rating (1-5),\nscenario_tags (3-6 nouns for the situation), spec, calc ([] allowed), figure_needed (false). Maths in $...$ LaTeX. No commentary, no code fences.",
+ "created": "2026-10-12T15:32:35+00:00",
+ "items": {
+  "PHY-UM-16": {
+   "rule_id": "PHY-UM-16",
+   "draft": {
+    "rule_id": "PHY-UM-16",
+    "section_number": "1.6",
+    "question_type": "mcq",
+    "stem": "A mechanical engineer hypothesises that the time-averaged acoustic power $P$ radiated by a percussive drill depends only on the peak contact force $F$, the elastic energy density $u$ in the rock (energy per unit volume) and the hammer frequency $f$. Assume a homogeneous power law $P = k F^{a} u^{b} f^{c}$, where $k$ is an undetermined dimensionless constant that dimensional analysis cannot fix. Using dimensional homogeneity in base dimensions $M$, $L$, $T$, which exponent set $(a,b,c)$ in order $(F,u,f)$ follows?",
+    "options": [
+     "$P = k F^{3/2} u^{-1/2} f^{-1}$",
+     "$P = k F^{0} u^{1} f^{1}$",
+     "$P = k F^{3/2} u^{-1/2} f^{1}$",
+     "$P = k F^{3/2} u^{-1/2} f^{0}$"
+    ],
+    "correct_index": 2,
+    "answer_text": "$P = k F^{3/2} u^{-1/2} f^{1}$",
+    "assumptions": [
+     "Form is restricted to $P = k F^{a} u^{b} f^{c}$ with constant exponents.",
+     "$k$ is dimensionless and undetermined; dimensional analysis does not give its numerical value.",
+     "Base dimensions are $M$, $L$, $T$ with $[P]=[M L^{2} T^{-3}]$, $[F]=[M L T^{-2}]$, $[u]=[M L^{-1} T^{-2}]$, $[f]=[T^{-1}]$.",
+     "Dimensional homogeneity requires equality of $M$, $L$ and $T$ exponents separately; the $3\\times 3$ system has a unique solution."
+    ],
+    "solution_steps": [
+     "Write dimensions: $[P]=M^{1}L^{2}T^{-3}$, $[F]=M^{1}L^{1}T^{-2}$, $[u]=M^{1}L^{-1}T^{-2}$, $[f]=M^{0}L^{0}T^{-1}$.",
+     "Insert $P=kF^{a}u^{b}f^{c}$: $M^{1}L^{2}T^{-3}=(M L T^{-2})^{a}(M L^{-1}T^{-2})^{b}(T^{-1})^{c}$.",
+     "Equate exponents: $M$: $a+b=1$, $L$: $a-b=2$, $T$: $-2a-2b-c=-3$.",
+     "Solve $M$ and $L$ together: adding gives $2a=3$, so $a=3/2$, then $b=1-a=-1/2$.",
+     "Use $T$: $-2(a+b)-c=-3$, with $a+b=1$, so $-2-c=-3$, giving $c=1$.",
+     "Uniqueness check: coefficient matrix for $(a,b,c)$ has determinant $-3\\ne 0$, so $(3/2,-1/2,1)$ is the only solution."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "sign slip on frequency dimension",
+      "how_value_arises": "Takes $[f]=[T]$ instead of $[T^{-1}]$, so $T$: $-2a-2b+c=-3$ gives $c=-1$ while $a=3/2$, $b=-1/2$ from $M$, $L$ stay correct, yielding $(3/2,-1/2,-1)$."
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "mis-assigned dimension of energy density as energy",
+      "how_value_arises": "Takes $[u]=[M L^{2} T^{-2}]$ forgetting division by volume, so $M$: $a+b=1$, $L$: $a+2b=2$ gives $a=0$, $b=1$, and $T$ gives $c=1$, yielding $(0,1,1)$ and dropping $F$."
+     },
+     {
+      "option": "C",
+      "is_correct": true,
+      "error_or_reasoning": "correct linear-system solution",
+      "how_value_arises": "Solves $a+b=1$, $a-b=2$, $-2a-2b-c=-3$ to get $a=3/2$, $b=-1/2$, $c=1$."
+     },
+     {
+      "option": "D",
+      "is_correct": false,
+      "error_or_reasoning": "mis-assigned target dimension confusing power with energy",
+      "how_value_arises": "Takes $[P]=[M L^{2} T^{-2}]$ instead of $[M L^{2} T^{-3}]$, so $T$: $-2a-2b-c=-2$ with $a+b=1$ gives $c=0$ while $a=3/2$, $b=-1/2$, yielding $(3/2,-1/2,0)$ and dropping $f$."
+     }
+    ],
+    "skill_trace": [
+     "Recall dimension vectors for $P$, $F$, $u$, $f$ in $M$, $L$, $T$.",
+     "Translate $P=kF^{a}u^{b}f^{c}$ into three linear equations for $a$, $b$, $c$ by equating $M$, $L$, $T$ exponents.",
+     "Solve the coupled $M$–$L$ $2\\times 2$ system for $a$ and $b$.",
+     "Insert $a+b$ into the $T$ equation to obtain $c$.",
+     "Verify full-rank uniqueness so no other set satisfies all three equations."
+    ],
+    "shortcut_check": "No memorised Class 11 formula gives $P$ from $F$, $u$ and $f$, and all options share the same $k$ with different exponents, so guessing $k$ or recalling $P=Fv$ or $W=P\\Delta V$ alone cannot select. Options differ only in exponents $(a,b,c)$, forcing solution of the full $M$-$L$-$T$ system; integer guessing fails because the correct $a$, $b$ are half-integers with opposite signs.",
+    "misconception_tag": "assuming dimensional analysis gives numerical coefficient",
+    "difficulty_self_rating": 4,
+    "scenario_tags": [
+     "drill",
+     "power",
+     "force",
+     "energy",
+     "frequency"
+    ],
+    "spec": {
+     "kind": "power_law",
+     "target": "power",
+     "factors": [
+      "force",
+      "energy density",
+      "frequency"
+     ],
+     "option_values": [
+      [
+       1.5,
+       -0.5,
+       -1
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1.5,
+       -0.5,
+       1
+      ],
+      [
+       1.5,
+       -0.5,
+       0
+      ]
+     ],
+     "measurements": []
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value (Fraction(3, 2), Fraction(-1, 2), Fraction(1, 1)); matches options [2], key 2 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "4 required operations; band for L4 is 3-6"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "fail",
+     "trust": "deterministic",
+     "detail": "structural twin of the earlier item (same pattern signature); reuses earlier scenario words ['density']"
+    },
+    "_solver": {
+     "ops": 4,
+     "value": "(Fraction(3, 2), Fraction(-1, 2), Fraction(1, 1))"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer C, key C, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Solving M/L/T exponent equations is required to get (3/2,-1/2,1). Back-substituting options to check [F^a u^b f^c]=[P] skips formal 3x3 elimination but still requires the same dimensional exponent arithmetic, so micro-skill is not bypassed."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: M and L correct (a=3/2,b=-1/2) but sign error in T-equation, e.g. taking [f]=[T] instead of [T^-1] giving -2a-2b+c=-3 so c=-1; B: Intuitive/physical guess P~u*f with a=0 ignoring F-dependence; matches M and T but fails L (gives L^-1 vs L^2); D: Solves only M-L equations and drops f-dependence or confuses power with energy using [P]=[ML^2T^-2] giving -2a-2b-c=-2 so c=0"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L4: Dimensions are given and M-L equations decouple from T, so a=3/2,b=-1/2 follow in two steps then c=1; routine multi-step for Class 11, below L4 complexity despite fractional exponents."
+    },
+    "G09b_originality_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "reviewer: same underlying construct as the earlier item"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "C",
+     "working": "M:a+b=1, L:a-b=2 => a=3/2,b=-1/2; T:2a+2b+c=3 => c=1",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "C",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Solving M/L/T exponent equations is required to get (3/2,-1/2,1). Back-substituting options to check [F^a u^b f^c]=[P] skips formal 3x3 elimination but still requires the same dimensional exponent arithmetic, so micro-skill is not bypassed.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "M and L correct (a=3/2,b=-1/2) but sign error in T-equation, e.g. taking [f]=[T] instead of [T^-1] giving -2a-2b+c=-3 so c=-1",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Intuitive/physical guess P~u*f with a=0 ignoring F-dependence; matches M and T but fails L (gives L^-1 vs L^2)",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Solves only M-L equations and drops f-dependence or confuses power with energy using [P]=[ML^2T^-2] giving -2a-2b-c=-2 so c=0",
+       "plausibility": 2,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_construct_as_previous": true,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "Dimensions are given and M-L equations decouple from T, so a=3/2,b=-1/2 follow in two steps then c=1; routine multi-step for Class 11, below L4 complexity despite fractional exponents."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [
+     "G09b_originality_llm"
+    ],
+    "review_flags": [],
+    "independently_checked_answer": true,
+    "ready_for_human_review": false
+   },
+   "gates_v2b": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value (Fraction(3, 2), Fraction(-1, 2), Fraction(1, 1)); matches options [2], key 2 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "4 required operations; band for L4 is 3-6"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "structural twin of the earlier item (same pattern signature)"
+    },
+    "_solver": {
+     "ops": 4,
+     "value": "(Fraction(3, 2), Fraction(-1, 2), Fraction(1, 1))"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer C, key C, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Requires equating M,L,T exponents to solve for a,b,c; shortcut of dimension-checking each offered option bypasses setting up/solving the full linear system while still using dimensional homogeneity."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Inverts frequency dimension using [f]=T (period) instead of T^-1, giving -2a-2b+c=-3 so c=-1; not from named k-coefficient misconception.; B: Confuses energy density u with energy and guesses P~u*f with a=0; gives M L^-1 T^-3 missing L^3, not from named k-coefficient misconception.; D: Confuses power [M L^2 T^-3] with energy [M L^2 T^-2], giving -2a-2b-c=-2 so c=0, i.e. drops f; not from named k-coefficient misconception."
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L4: M-L equations decouple to a=3/2,b=-1/2 then T gives c=1; A,C,D share a,b so task reduces to T-check, below L4 target; direct option dimension-check further lowers demand."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw_v2b": {
+    "blind": {
+     "answer": "C",
+     "working": "M:a+b=1, L:a-b=2 => a=3/2,b=-1/2; T:-2a-2b-c=-3 => c=1",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "C",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Requires equating M,L,T exponents to solve for a,b,c; shortcut of dimension-checking each offered option bypasses setting up/solving the full linear system while still using dimensional homogeneity.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Inverts frequency dimension using [f]=T (period) instead of T^-1, giving -2a-2b+c=-3 so c=-1; not from named k-coefficient misconception.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Confuses energy density u with energy and guesses P~u*f with a=0; gives M L^-1 T^-3 missing L^3, not from named k-coefficient misconception.",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Confuses power [M L^2 T^-3] with energy [M L^2 T^-2], giving -2a-2b-c=-2 so c=0, i.e. drops f; not from named k-coefficient misconception.",
+       "plausibility": 2,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "M-L equations decouple to a=3/2,b=-1/2 then T gives c=1; A,C,D share a,b so task reduces to T-check, below L4 target; direct option dimension-check further lowers demand."
+    }
+   },
+   "summary_v2b": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G09_originality_struct"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   }
+  },
+  "PHY-UM-19": {
+   "rule_id": "PHY-UM-19",
+   "draft": {
+    "rule_id": "PHY-UM-19",
+    "section_number": "1.6",
+    "question_type": "assertion_reason",
+    "stem": "Assertion (A): For a circular arc of radius $r$ subtending central angle $\\theta$ in radians at the centre, with arc length $l$, the relation $l = r$ is dimensionally homogeneous and therefore dimensional analysis alone establishes it as the complete and correct formula for $l$. Reason (R): Angle $\\theta$ in radians is dimensionless, so $l$, $r$ and $r\\theta$ all have the dimension of length; both $l = r$ and $l = r\\theta$ are dimensionally homogeneous. Choose the correct option.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true but (R) is not the correct explanation of (A).",
+     "(A) is true but (R) is false.",
+     "(A) is false but (R) is true."
+    ],
+    "correct_index": 3,
+    "answer_text": "(D) (A) is false but (R) is true.",
+    "assumptions": [
+     "$l$ and $r$ are lengths in metre $[L]$ with $r>0$.",
+     "$\\theta$ is central angle in radians, taken as dimensionless $[1]$; $\\theta>0$.",
+     "Dimensional homogeneity means every additive term has the same dimensions.",
+     "Complete and correct means the relation must hold for all $\\theta$, not merely be dimensionally homogeneous.",
+     "The geometrically established arc-length law $l = r\\theta$ for $\\theta$ in radians is taken as the physical reference."
+    ],
+    "solution_steps": [
+     "Write dimensions: $[l]=[L]$, $[r]=[L]$, $[\\theta]=[1]$.",
+     "Check $l=r$: $[L]=[L]$, so dimensionally homogeneous is true.",
+     "Check $l=r\\theta$: $[L]=[L][1]=[L]$, so also dimensionally homogeneous is true.",
+     "Counterexample for completeness: for a semicircle $\\theta=\\pi$, the true length is $l=\\pi r \\ne r$; for $\\theta=2\\pi$, $l=2\\pi r \\ne r$. Hence $l=r$ fails physically despite passing the dimension test.",
+     "Thus the extra claim in (A) that homogeneity alone establishes completeness is false, so (A) as a whole is false.",
+     "Reason (R) correctly states dimensionless $\\theta$ leaves dimensions unchanged, so (R) is true and explains why the dimension test cannot discriminate $r$ from $r\\theta$.",
+     "With (A) false and (R) true, the correct choice is (D)."
+    ],
+    "distractor_table": [
+     {
+      "option": "A",
+      "is_correct": false,
+      "error_or_reasoning": "treating dimensionally valid formula as physically sufficient",
+      "how_value_arises": "Student checks $[l]=[r]=[L]$ and $[r\\theta]=[L]$, finds (R) true, then infers homogeneity proves $l=r$ must be complete and that (R) showing dimensionless $\\theta$ explains why $l=r$ is complete, selecting Both true with explanation."
+     },
+     {
+      "option": "B",
+      "is_correct": false,
+      "error_or_reasoning": "treating dimensionally valid formula as physically sufficient while missing explanatory link",
+      "how_value_arises": "Student checks only homogeneity of $l=r$, declares (A) true, checks (R) true from $[\\theta]=[1]$, but thinks (R) about dimensionless angle is a separate fact not explaining completeness, selecting Both true but no explanation."
+     },
+     {
+      "option": "C",
+      "is_correct": false,
+      "error_or_reasoning": "assigning dimensions to angle and preserving sufficiency belief",
+      "how_value_arises": "Student thinks $\\theta$ in degrees/radians carries its own dimension so omitting it changes dimensions, computes $[r\\theta]=[L][A]\\ne[L]$, declares (R) false, while still accepting $[l]=[r]$ as proof that (A) is true and complete."
+     },
+     {
+      "option": "D",
+      "is_correct": true,
+      "error_or_reasoning": "correct scope-of-method reasoning with counterexample",
+      "how_value_arises": "Student verifies both $l=r$ and $l=r\\theta$ are homogeneous because $[\\theta]=[1]$, then uses $\\theta=\\pi$ giving $l=\\pi r\\ne r$ to show homogeneity does not guarantee completeness, concluding (A) false and (R) true."
+     }
+    ],
+    "skill_trace": [
+     "Parse that (A) makes two claims: homogeneity of $l=r$ and sufficiency of dimensional analysis for completeness.",
+     "Perform dimension check: $[l]=[L]$, $[r]=[L]$, $[\\theta]=[1]$ so $l=r$ is homogeneous.",
+     "Perform second dimension check: $[r\\theta]=[L]$, so homogeneity is non-unique.",
+     "Construct independent counterexample: $\\theta=\\pi$ gives $l=\\pi r$, refuting $l=r$ as complete law.",
+     "Conclude limitation: dimensional analysis cannot detect omission of a dimensionless factor, so (A) is false while (R) stating that limitation is true."
+    ],
+    "shortcut_check": "Shortcut of checking only $[l]=[r]$ and marking (A) true leads to (A) or (B). This item blocks it because (R) explicitly shows $r$ and $r\\theta$ are dimensionally identical, forcing the solver to use the $\\theta=\\pi$ counterexample to see that homogeneity cannot select the complete formula; options that are identical in homogeneity cannot be distinguished without that scope recognition.",
+    "misconception_tag": "treating dimensionally valid formula as physically sufficient",
+    "difficulty_self_rating": 3,
+    "scenario_tags": [
+     "arc",
+     "circle",
+     "radius",
+     "angle",
+     "length"
+    ],
+    "spec": {
+     "kind": "assertion_reason",
+     "assertion": {
+      "truth": false,
+      "atoms": [
+       {
+        "type": "dim_homogeneous",
+        "terms": [
+         {
+          "length": 1
+         },
+         {
+          "radius": 1
+         }
+        ],
+        "expected": true
+       }
+      ]
+     },
+     "reason": {
+      "truth": true,
+      "atoms": [
+       {
+        "type": "dim_equal",
+        "a": {
+         "length": 1
+        },
+        "b": {
+         "radius": 1,
+         "angle": 1
+        },
+        "expected": true
+       }
+      ]
+     },
+     "relation_R_explains_A": false,
+     "shared_quantities": [
+      "length",
+      "radius",
+      "angle"
+     ],
+     "bridge": "",
+     "measurements": []
+    },
+    "calc": [],
+    "figure_needed": false
+   },
+   "raw": null,
+   "status": "draft_unreviewed",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "relation table gives option 3, key 3 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "fail",
+     "trust": "deterministic",
+     "detail": "no single bridging step from R to A recorded"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.15"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "3"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer D, key D, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "Geometric recall of l=rθ as reference suffices to mark (A) false as factually incorrect and dimension-counting suffices to mark (R) true; student can get D without invoking general principle that homogeneity does not imply completeness/sufficiency."
+    },
+    "G06b_distractors_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "implausible ['C']; cue leaks []; A: Accepts l=r as correct because it is dimensionally homogeneous (target misconception: dimensional validity implies physical sufficiency) and reads (R)'s homogeneity claim as justification.; B: Accepts (A) as true via same misconception that dimensional homogeneity establishes correctness, but fails to see (R) as the explanation, e.g., thinks explanation must be geometric not dimensional.; C: Accepts (A) via misconception while rejecting (R), e.g., mistakenly assigning dimension to radian so rθ appears inhomogeneous; not directly produced by target misconception alone and contradicts stated "
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L2 vs target L3: Solvable by recall l=rθ plus [L] check; (R) itself supplies the counterexample, making explanatory judgment trivial, below L3 scope-of-method demand."
+    },
+    "G09b_originality_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "reviewer: same underlying construct as the earlier item"
+    }
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "D",
+     "working": "A false: l=r is [L]=[L] homogeneous but incorrect vs l=rθ; R true: theta dimensionless so both homogeneous. Homogeneity necessary not sufficient.",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "D",
+     "key_agrees": true,
+     "skill_required": false,
+     "skill_note": "Geometric recall of l=rθ as reference suffices to mark (A) false as factually incorrect and dimension-counting suffices to mark (R) true; student can get D without invoking general principle that homogeneity does not imply completeness/sufficiency.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Accepts l=r as correct because it is dimensionally homogeneous (target misconception: dimensional validity implies physical sufficiency) and reads (R)'s homogeneity claim as justification.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Accepts (A) as true via same misconception that dimensional homogeneity establishes correctness, but fails to see (R) as the explanation, e.g., thinks explanation must be geometric not dimensional.",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Accepts (A) via misconception while rejecting (R), e.g., mistakenly assigning dimension to radian so rθ appears inhomogeneous; not directly produced by target misconception alone and contradicts stated assumption theta dimensionless.",
+       "plausibility": 0,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_construct_as_previous": true,
+     "difficulty_estimate": "L2",
+     "difficulty_note": "Solvable by recall l=rθ plus [L] check; (R) itself supplies the counterexample, making explanatory judgment trivial, below L3 scope-of-method demand."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [
+     "G05_skill_alignment_det"
+    ],
+    "llm_fail": [
+     "G05b_skill_alignment_llm",
+     "G06b_distractors_llm",
+     "G09b_originality_llm"
+    ],
+    "review_flags": [],
+    "independently_checked_answer": true,
+    "ready_for_human_review": false
+   },
+   "gates_v2b": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "relation table gives option 3, key 3 (spec-based solver, not the model's calc)"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "each wrong option has a named error and a derivation"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "convention stated; no alternative convention produces another listed option"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "no measurements declared"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.15"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "3"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer D, key D, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "fail",
+     "trust": "llm",
+     "detail": "No; rote recall that geometrically l=rθ for θ in radians suffices to mark (A) factually false (l=r fails for θ≠1) and mark (R) true by [θ]=1, without invoking the scope principle that homogeneity does not imply sufficiency/uniqueness. R itself hands over the both-homogeneous fact."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Treats dimensional homogeneity as sufficient for correctness, so accepts (A) as true, and misreads (R) stating both l=r and l=rθ are homogeneous as supporting rather than refuting (A)'s 'alone establishes' claim.; B: Treats dimensionally valid l=r as physically sufficient, so accepts (A) as true while also accepting (R) as true, but fails to see (R) provides a dimensionally homogeneous rival and thus disproves 'alone establishes'.; C: Treats dimensionally valid l=r as sufficient so holds (A) true, but rejects (R) by thinking radian θ carries dimension of length/angle so rθ is not [L], or th"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L2 vs target L3: Recall of l=rθ plus [θ]=1 decides truth values; R explicitly states both rivals are homogeneous so student need not derive limitation, making it comprehension rather than L3 analysis."
+    },
+    "G09b_originality_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "reviewer: different construct"
+    }
+   },
+   "llm_raw_v2b": {
+    "blind": {
+     "answer": "D",
+     "working": "A is false: l=r is homogeneous [L]=[L] but not correct for all θ; correct is l=rθ. Dimensional homogeneity is necessary not sufficient. R is true: θ dimensionless so rθ has [L], both formulas homogeneous.",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "D",
+     "key_agrees": true,
+     "skill_required": false,
+     "skill_note": "No; rote recall that geometrically l=rθ for θ in radians suffices to mark (A) factually false (l=r fails for θ≠1) and mark (R) true by [θ]=1, without invoking the scope principle that homogeneity does not imply sufficiency/uniqueness. R itself hands over the both-homogeneous fact.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Treats dimensional homogeneity as sufficient for correctness, so accepts (A) as true, and misreads (R) stating both l=r and l=rθ are homogeneous as supporting rather than refuting (A)'s 'alone establishes' claim.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Treats dimensionally valid l=r as physically sufficient, so accepts (A) as true while also accepting (R) as true, but fails to see (R) provides a dimensionally homogeneous rival and thus disproves 'alone establishes'.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "C",
+       "error_that_produces_it": "Treats dimensionally valid l=r as sufficient so holds (A) true, but rejects (R) by thinking radian θ carries dimension of length/angle so rθ is not [L], or that only one formula can be homogeneous.",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_scenario_or_numbers_as_previous": false,
+     "difficulty_estimate": "L2",
+     "difficulty_note": "Recall of l=rθ plus [θ]=1 decides truth values; R explicitly states both rivals are homogeneous so student need not derive limitation, making it comprehension rather than L3 analysis."
+    }
+   },
+   "summary_v2b": {
+    "automated_hard_fail": [],
+    "llm_fail": [
+     "G05b_skill_alignment_llm"
+    ],
+    "review_flags": [],
+    "independently_checked_answer": true,
+    "ready_for_human_review": false
+   }
+  }
+ },
+ "usage": [
+  {
+   "tag": "gen:PHY-UM-19",
+   "seconds": 123.2,
+   "prompt_tokens": 3640,
+   "completion_tokens": 11187,
+   "cost_usd": 0.002601
+  },
+  {
+   "tag": "blind:PHY-UM-19",
+   "seconds": 8.4,
+   "prompt_tokens": 352,
+   "completion_tokens": 933,
+   "cost_usd": 0.000222
+  },
+  {
+   "tag": "review:PHY-UM-19",
+   "seconds": 72.2,
+   "prompt_tokens": 823,
+   "completion_tokens": 5421,
+   "cost_usd": 0.001167
+  },
+  {
+   "tag": "gen:PHY-UM-16",
+   "seconds": 338.9,
+   "prompt_tokens": 3424,
+   "completion_tokens": 33536,
+   "cost_usd": 0.00705
+  },
+  {
+   "tag": "blind:PHY-UM-16",
+   "seconds": 5.3,
+   "prompt_tokens": 398,
+   "completion_tokens": 1011,
+   "cost_usd": 0.000242
+  },
+  {
+   "tag": "review:PHY-UM-16",
+   "seconds": 56.4,
+   "prompt_tokens": 810,
+   "completion_tokens": 4021,
+   "cost_usd": 0.000885
+  }
+ ],
+ "usage_rejudge": [
+  {
+   "tag": "blind:PHY-UM-16",
+   "seconds": 7.3,
+   "prompt_tokens": 398,
+   "completion_tokens": 906,
+   "cost_usd": 0.000221
+  },
+  {
+   "tag": "blind:PHY-UM-19",
+   "seconds": 10.2,
+   "prompt_tokens": 352,
+   "completion_tokens": 936,
+   "cost_usd": 0.000222
+  },
+  {
+   "tag": "review:PHY-UM-16",
+   "seconds": 70.2,
+   "prompt_tokens": 848,
+   "completion_tokens": 4953,
+   "cost_usd": 0.001075
+  },
+  {
+   "tag": "review:PHY-UM-19",
+   "seconds": 73.3,
+   "prompt_tokens": 861,
+   "completion_tokens": 4486,
+   "cost_usd": 0.000983
+  }
+ ]
+}

@@ -1,0 +1,626 @@
+{
+ "note": "gate-driven edits, separate from the four requested",
+ "items": {
+  "PHY-UM-10": {
+   "draft": {
+    "rule_id": "PHY-UM-10",
+    "section_number": "1.3",
+    "question_type": "single_correct_mcq",
+    "stem": "A student makes a small rectangular slab of cast zinc for a school project and wants its mean density. She measures mass $m = 342.0 \\pm 0.5 \\, \\text{g}$, length $l = 12.00 \\pm 0.02 \\, \\text{cm}$, breadth $b = 8.00 \\pm 0.02 \\, \\text{cm}$ and thickness $t = 0.50 \\pm 0.01 \\, \\text{cm}$. The density is $\\rho = m/(l b t)$. Using the worst-case maximum-possible-error convention where fractional errors add for products and quotients, and NOT the statistical quadrature rule, what is $\\rho$ with its absolute error?",
+    "options": [
+     "$7.13 \\pm 0.55\\ \\text{g cm}^{-3}$",
+     "$7.13 \\pm 0.14\\ \\text{g cm}^{-3}$",
+     "$7.13 \\pm 0.18\\ \\text{g cm}^{-3}$",
+     "$7.13 \\pm 0.026\\ \\text{g cm}^{-3}$"
+    ],
+    "correct_index": 2,
+    "answer_text": "$7.13 \\pm 0.18 \\, \\text{g cm}^{-3}$ with about $2.6\\%$ maximum fractional error",
+    "assumptions": [
+     "Use worst-case maximum-possible-error propagation: for $Z = A B C.../D E...$, $\\Delta Z/Z = \\Delta A/A + \\Delta B/B + \\Delta C/C + ... + \\Delta D/D + \\Delta E/E + ...$. Do NOT use statistical quadrature $\\sqrt{(\\Delta A/A)^2+...}$.",
+     "Treat $\\pm$ values as independent absolute uncertainties on each directly measured quantity.",
+     "Exact numbers and unit conversions have zero error.",
+     "Units are $\\text{g}$ for mass, $\\text{cm}$ for lengths, $\\text{g cm}^{-3}$ for density.",
+     "Keep one extra digit in intermediate steps, then round mean density to two decimal places and absolute error to two significant figures for reporting."
+    ],
+    "solution_steps": [
+     "Nominal volume $V = l b t = 12.00 \\times 8.00 \\times 0.50 = 48.0 \\, \\text{cm}^{3}$.",
+     "Nominal density $\\rho = m/V = 342.0/48.0 = 7.125 \\, \\text{g cm}^{-3} \\approx 7.13 \\, \\text{g cm}^{-3}$.",
+     "Fractional errors: $\\Delta m/m = 0.5/342.0 \\approx 0.00146$, $\\Delta l/l = 0.02/12.00 \\approx 0.00167$, $\\Delta b/b = 0.02/8.00 = 0.0025$, $\\Delta t/t = 0.01/0.50 = 0.020$.",
+     "Worst-case for product-quotient $\\rho = m/(l b t)$: $\\Delta \\rho/\\rho = \\Delta m/m + \\Delta l/l + \\Delta b/b + \\Delta t/t \\approx 0.00146+0.00167+0.0025+0.020 \\approx 0.02563 \\approx 2.6\\%$.",
+     "Absolute error $\\Delta \\rho = \\rho \\times (\\Delta \\rho/\\rho) \\approx 7.125 \\times 0.02563 \\approx 0.18 \\, \\text{g cm}^{-3}$. Hence $7.13 \\pm 0.18 \\, \\text{g cm}^{-3}$."
+    ],
+    "distractor_rationales": [
+     "Adds the absolute errors of all four quantities even though they have different units and sizes.",
+     "Combines the fractional errors in quadrature (the statistical rule) instead of adding them.",
+     "Correct: fractional errors add to 2.56%; $7.125 \\times 0.0256 = 0.18$.",
+     "Reports the fractional error 0.0256 as if it were the absolute error in $\\text{g cm}^{-3}$."
+    ],
+    "misconception_tag": "adding absolute errors for products",
+    "difficulty_self_rating": 3,
+    "calc": [
+     {
+      "expr": "12*8*0.5",
+      "expected": 48.0,
+      "tol": 1e-09
+     },
+     {
+      "expr": "342/48",
+      "expected": 7.125,
+      "tol": 1e-09
+     },
+     {
+      "expr": "0.5/342+0.02/12+0.02/8+0.01/0.5",
+      "expected": 0.025628766081871344,
+      "tol": 1e-06
+     },
+     {
+      "expr": "7.125*(0.5/342+0.02/12+0.02/8+0.01/0.5)",
+      "expected": 0.18260495833333332,
+      "tol": 1e-06
+     },
+     {
+      "expr": "0.5+0.02+0.02+0.01",
+      "expected": 0.55,
+      "tol": 1e-09
+     },
+     {
+      "expr": "0.55/362.5",
+      "expected": 0.001517241379310345,
+      "tol": 1e-06
+     },
+     {
+      "expr": "7.125*0.55",
+      "expected": 3.91875,
+      "tol": 1e-09
+     }
+    ],
+    "figure_needed": false,
+    "status": "edited_from_v1_unreviewed",
+    "spec": {
+     "kind": "frac_error",
+     "measured": [
+      {
+       "name": "m",
+       "value": "342.0",
+       "unc": "0.5"
+      },
+      {
+       "name": "l",
+       "value": "12.00",
+       "unc": "0.02"
+      },
+      {
+       "name": "b",
+       "value": "8.00",
+       "unc": "0.02"
+      },
+      {
+       "name": "t",
+       "value": "0.50",
+       "unc": "0.01"
+      }
+     ],
+     "exponents": {
+      "m": 1,
+      "l": -1,
+      "b": -1,
+      "t": -1
+     },
+     "option_values": [
+      [
+       7.13,
+       0.55
+      ],
+      [
+       7.13,
+       0.14
+      ],
+      [
+       7.13,
+       0.18
+      ],
+      [
+       7.13,
+       0.026
+      ]
+     ],
+     "correct": 2,
+     "plausibility": [
+      {
+       "what": "metal_density_kg_m3",
+       "value": 7125
+      }
+     ],
+     "measurements": [
+      {
+       "name": "m",
+       "value": 342.0,
+       "unit": "g",
+       "instrument": "digital_balance",
+       "unc": 0.5,
+       "kind": "measured"
+      },
+      {
+       "name": "l",
+       "value": 12.0,
+       "unit": "cm",
+       "instrument": "vernier_caliper",
+       "unc": 0.02,
+       "kind": "measured"
+      },
+      {
+       "name": "b",
+       "value": 8.0,
+       "unit": "cm",
+       "instrument": "vernier_caliper",
+       "unc": 0.02,
+       "kind": "measured"
+      },
+      {
+       "name": "t",
+       "value": 0.5,
+       "unit": "cm",
+       "instrument": "screw_gauge",
+       "unc": 0.01,
+       "kind": "measured"
+      }
+     ]
+    }
+   },
+   "change_log": "Material changed from recycled plastic (1-1.5 g cm^-3) to cast zinc (7.1 g cm^-3): the computed density was unphysical for the stated material.",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value (7.125, 0.18260416666666665); matches options [2], key 2 (spec-based solver, not the model's calc)"
+    },
+    "G03b_spec_matches_option_text": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "every spec option value appears in its option text"
+    },
+    "G04_givens_in_stem": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "all spec givens appear in the stem"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "no distractor_table in this draft (v1 format)"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "exact worst-case (corner search) differs from first-order rule by 2.1%: rounding of the error may differ between methods; the stem must name the first-order rule"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "measurements and magnitudes consistent"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.12"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "(7.125, 0.18260416666666665)"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer C, key C, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Must add four fractional uncertainties Δm/m+Δl/l+Δb/b+Δt/t and multiply by ρ. Unit check can eliminate A and dominant-term-only (≈2%→0.14) can reach B without full sum, but selecting C over B/D still requires full worst-case relative-budget sum."
+    },
+    "G06b_distractors_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks []; A: Adds absolute uncertainties directly: 0.5+0.02+0.02+0.01=0.55 as Δρ — the named misconception of adding absolute errors for products/quotients.; B: Uses statistical quadrature sqrt(sum(Δx/x)^2)≈0.0203 → Δρ≈0.14 despite explicit NOT-quadrature instruction; also equals thickness-dominant-only estimate 0.02*7.125.; D: Computes correct relative sum ≈0.0256 but reports it directly as absolute error 0.026 without multiplying by ρ=7.125."
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L3 vs target L3: Multi-step calculation: mean 342/48=7.125→7.13 plus four fractional terms dominated by thickness 2%, sum≈0.02563 →Δρ≈0.18. Formula given, but arithmetic-heavy with quadrature and relative-vs-absolute traps."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G06_distractors_struct",
+     "G08_ambiguity_det"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "C",
+     "working": "rho=342/48=7.125->7.13; frac sum=0.5/342+0.02/12+0.02/8+0.01/0.5=0.0256; abs=7.125*0.0256=0.18",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "C",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Must add four fractional uncertainties Δm/m+Δl/l+Δb/b+Δt/t and multiply by ρ. Unit check can eliminate A and dominant-term-only (≈2%→0.14) can reach B without full sum, but selecting C over B/D still requires full worst-case relative-budget sum.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Adds absolute uncertainties directly: 0.5+0.02+0.02+0.01=0.55 as Δρ — the named misconception of adding absolute errors for products/quotients.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Uses statistical quadrature sqrt(sum(Δx/x)^2)≈0.0203 → Δρ≈0.14 despite explicit NOT-quadrature instruction; also equals thickness-dominant-only estimate 0.02*7.125.",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Computes correct relative sum ≈0.0256 but reports it directly as absolute error 0.026 without multiplying by ρ=7.125.",
+       "plausibility": 1,
+       "cue_leak": false
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_construct_as_previous": null,
+     "difficulty_estimate": "L3",
+     "difficulty_note": "Multi-step calculation: mean 342/48=7.125→7.13 plus four fractional terms dominated by thickness 2%, sum≈0.02563 →Δρ≈0.18. Formula given, but arithmetic-heavy with quadrature and relative-vs-absolute traps."
+    }
+   }
+  },
+  "PHY-UM-09": {
+   "draft": {
+    "rule_id": "PHY-UM-09",
+    "section_number": "1.3",
+    "question_type": "single_correct_mcq",
+    "stem": "Anaya joins two decoration ribbons with a small overlap to make one long streamer. She measures with a metre scale: length of ribbon 1 is $L_1 = 68.5 \\pm 0.4\\ \\text{cm}$, length of ribbon 2 is $L_2 = 53.4 \\pm 0.3\\ \\text{cm}$, and the overlapping pasted part is $L_o = 6.2 \\pm 0.2\\ \\text{cm}$. The ribbons lie straight along the same line, so the total streamer length is $L = L_1 + L_2 - L_o$. Using worst-case addition of absolute uncertainties, what is $L$ with its absolute uncertainty?",
+    "options": [
+     "$115.7 \\pm 0.5\\ \\text{cm}$",
+     "$115.7 \\pm 0.7\\ \\text{cm}$",
+     "$115.7 \\pm 0.9\\ \\text{cm}$",
+     "$115.7 \\pm 0.54\\ \\text{cm}$"
+    ],
+    "correct_index": 2,
+    "answer_text": "$115.7 \\pm 0.9\\ \\text{cm}$",
+    "assumptions": [
+     "Use worst-case bound propagation for addition and subtraction: absolute uncertainties always add, $\\Delta(A+B-C)=\\Delta A+\\Delta B+\\Delta C$. Do not use quadrature or percentage method.",
+     "The stated $\\pm$ values already include least-count and reading error; treat measurements as independent with no other systematic error.",
+     "Geometry convention: $L_1$, $L_2$ and $L_o$ are measured along the same straight line, so $L = L_1+L_2-L_o$ holds exactly.",
+     "Report nominal $L$ to one decimal place in $\\text{cm}$ and absolute uncertainty to one decimal place in $\\text{cm}$.",
+     "Maximum possible $L$ occurs at maximum $L_1$, maximum $L_2$ and minimum $L_o$; minimum possible $L$ occurs at minimum $L_1$, minimum $L_2$ and maximum $L_o$."
+    ],
+    "solution_steps": [
+     "Nominal value: $L = 68.5+53.4-6.2 = 115.7\\ \\text{cm}$.",
+     "Worst-case maximum: $L_{max} = 68.9+53.7-6.0 = 116.6\\ \\text{cm}$, because added lengths take upper bounds and subtracted overlap takes lower bound.",
+     "Worst-case minimum: $L_{min} = 68.1+53.1-6.4 = 114.8\\ \\text{cm}$, because added lengths take lower bounds and subtracted overlap takes upper bound.",
+     "Half-range: $116.6-115.7 = 0.9\\ \\text{cm}$ and $115.7-114.8 = 0.9\\ \\text{cm}$, so $\\Delta L = 0.4+0.3+0.2 = 0.9\\ \\text{cm}$.",
+     "Hence $L = 115.7 \\pm 0.9\\ \\text{cm}$. Subtracting any uncertainty would give a range smaller than the true worst-case spread and is invalid."
+    ],
+    "distractor_rationales": [
+     "Option A $115.7 \\pm 0.5\\ \\text{cm}$ is wrong: it uses $0.4+0.3-0.2=0.5$. This is the named misconception of subtracting uncertainties on subtraction because the formula has a minus sign.",
+     "Option B $115.7 \\pm 0.7\\ \\text{cm}$ is wrong: it uses $0.4+0.3=0.7$ and drops $\\Delta L_o$. This is a close variant of the misconception that a subtracted quantity contributes no uncertainty.",
+     "Option C $115.7 \\pm 0.9\\ \\text{cm}$ is correct: it uses $0.4+0.3+0.2=0.9$, adding absolute uncertainties for both addition and subtraction in worst case.",
+     "Combines the three uncertainties in quadrature (0.54), not the worst-case sum the question asks for."
+    ],
+    "misconception_tag": "subtracting uncertainties on subtraction",
+    "difficulty_self_rating": 3,
+    "calc": [
+     {
+      "expr": "68.5+53.4-6.2",
+      "expected": 115.7,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.4+0.3+0.2",
+      "expected": 0.9,
+      "tol": 0.001
+     },
+     {
+      "expr": "68.9+53.7-6.0",
+      "expected": 116.6,
+      "tol": 0.001
+     },
+     {
+      "expr": "68.1+53.1-6.4",
+      "expected": 114.8,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.4+0.3-0.2",
+      "expected": 0.5,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.4+0.3",
+      "expected": 0.7,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.4-0.3+0.2",
+      "expected": 0.3,
+      "tol": 0.001
+     }
+    ],
+    "figure_needed": false,
+    "spec": {
+     "kind": "abs_uncertainty",
+     "terms": [
+      {
+       "value": 68.5,
+       "unc": 0.4,
+       "sign": 1
+      },
+      {
+       "value": 53.4,
+       "unc": 0.3,
+       "sign": 1
+      },
+      {
+       "value": 6.2,
+       "unc": 0.2,
+       "sign": -1
+      }
+     ],
+     "option_values": [
+      [
+       115.7,
+       0.5
+      ],
+      [
+       115.7,
+       0.7
+      ],
+      [
+       115.7,
+       0.9
+      ],
+      [
+       115.7,
+       0.54
+      ]
+     ],
+     "correct": 2,
+     "measurements": [
+      {
+       "name": "L1",
+       "value": 68.5,
+       "unit": "cm",
+       "instrument": "metre_scale",
+       "unc": 0.4,
+       "kind": "measured"
+      },
+      {
+       "name": "L2",
+       "value": 53.4,
+       "unit": "cm",
+       "instrument": "metre_scale",
+       "unc": 0.3,
+       "kind": "measured"
+      },
+      {
+       "name": "Lo",
+       "value": 6.2,
+       "unit": "cm",
+       "instrument": "metre_scale",
+       "unc": 0.2,
+       "kind": "measured"
+      }
+     ]
+    }
+   },
+   "change_log": "Option D (+/-0.3) came from no coherent mistake; replaced by the quadrature result 0.54.",
+   "gates": {
+    "G01_schema": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "required keys, 4 options, valid key"
+    },
+    "G02_options": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "distinct, non-empty, balanced $"
+    },
+    "G03_independent_answer": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver value (115.7, 0.9); matches options [2], key 2 (spec-based solver, not the model's calc)"
+    },
+    "G03b_spec_matches_option_text": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "every spec option value appears in its option text"
+    },
+    "G04_givens_in_stem": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "all spec givens appear in the stem"
+    },
+    "G05_skill_alignment_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "solver-side proxy: the structure forces the intended operation"
+    },
+    "G06_distractors_struct": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "no distractor_table in this draft (v1 format)"
+    },
+    "G07_difficulty_band_det": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "3 required operations; band for L3 is 2-4"
+    },
+    "G08_ambiguity_det": {
+     "status": "review",
+     "trust": "deterministic",
+     "detail": "alternative convention 'quadrature' selects option(s) [3]: the stated convention is what makes the key unique"
+    },
+    "G10_realism": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "measurements and magnitudes consistent"
+    },
+    "G09_originality_struct": {
+     "status": "pass",
+     "trust": "deterministic",
+     "detail": "construct, pattern, scenario and numbers differ; max masked tf-idf 0.12"
+    },
+    "_solver": {
+     "ops": 3,
+     "value": "(115.7, 0.9)"
+    },
+    "G11_blind_solve_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "blind answer C, key C, unsure=False"
+    },
+    "G05b_skill_alignment_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "Requires worst-case addition of absolute uncertainties also on subtraction (Δ=0.4+0.3+0.2). Max-min brute force using Assumption 5 gives same 0.9 but still requires same sign-flip logic, so no bypass; quadrature (D) and percentage methods are explicitly excluded and would be wrong."
+    },
+    "G06b_distractors_llm": {
+     "status": "review",
+     "trust": "llm",
+     "detail": "implausible []; cue leaks ['D']; A: Subtracts overlap uncertainty: 0.4+0.3-0.2=0.5 (target misconception: subtracting uncertainties on subtraction); B: Omits overlap term: 0.4+0.3=0.7, i.e., propagates only L1+L2 and ignores Δo; D: Uses quadrature/RSS sqrt(0.4^2+0.3^2+0.2^2)=0.54 instead of worst-case linear addition"
+    },
+    "G08b_ambiguity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "alternative correct option: None; "
+    },
+    "G12_physics_validity_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "none reported"
+    },
+    "G07b_difficulty_llm": {
+     "status": "pass",
+     "trust": "llm",
+     "detail": "estimate L2 vs target L3: Nominal L is one-step arithmetic and Δ is single addition of three given numbers with rule stated in stem/assumptions; Assumption 5 scaffolds the sign flip, so load is direct application (L2), below L3 target."
+    }
+   },
+   "summary": {
+    "automated_hard_fail": [],
+    "llm_fail": [],
+    "review_flags": [
+     "G06_distractors_struct",
+     "G08_ambiguity_det",
+     "G06b_distractors_llm"
+    ],
+    "independently_checked_answer": true,
+    "ready_for_human_review": true
+   },
+   "llm_raw": {
+    "blind": {
+     "answer": "C",
+     "working": "L=68.5+53.4-6.2=115.7, ΔL=0.4+0.3+0.2=0.9",
+     "unsure": false
+    },
+    "review": {
+     "my_answer": "C",
+     "key_agrees": true,
+     "skill_required": true,
+     "skill_note": "Requires worst-case addition of absolute uncertainties also on subtraction (Δ=0.4+0.3+0.2). Max-min brute force using Assumption 5 gives same 0.9 but still requires same sign-flip logic, so no bypass; quadrature (D) and percentage methods are explicitly excluded and would be wrong.",
+     "distractors": [
+      {
+       "option": "A",
+       "error_that_produces_it": "Subtracts overlap uncertainty: 0.4+0.3-0.2=0.5 (target misconception: subtracting uncertainties on subtraction)",
+       "plausibility": 2,
+       "cue_leak": false
+      },
+      {
+       "option": "B",
+       "error_that_produces_it": "Omits overlap term: 0.4+0.3=0.7, i.e., propagates only L1+L2 and ignores Δo",
+       "plausibility": 1,
+       "cue_leak": false
+      },
+      {
+       "option": "D",
+       "error_that_produces_it": "Uses quadrature/RSS sqrt(0.4^2+0.3^2+0.2^2)=0.54 instead of worst-case linear addition",
+       "plausibility": 1,
+       "cue_leak": true
+      }
+     ],
+     "ambiguities": [],
+     "alternative_correct_option": null,
+     "physics_errors": [],
+     "same_construct_as_previous": null,
+     "difficulty_estimate": "L2",
+     "difficulty_note": "Nominal L is one-step arithmetic and Δ is single addition of three given numbers with rule stated in stem/assumptions; Assumption 5 scaffolds the sign flip, so load is direct application (L2), below L3 target."
+    }
+   }
+  }
+ },
+ "usage": [
+  {
+   "tag": "blind:PHY-UM-10",
+   "seconds": 17.1,
+   "prompt_tokens": 439,
+   "completion_tokens": 1593,
+   "cost_usd": 0.000363
+  },
+  {
+   "tag": "review:PHY-UM-10",
+   "seconds": 55.4,
+   "prompt_tokens": 759,
+   "completion_tokens": 4035,
+   "cost_usd": 0.000883
+  },
+  {
+   "tag": "blind:PHY-UM-09",
+   "seconds": 6.6,
+   "prompt_tokens": 463,
+   "completion_tokens": 933,
+   "cost_usd": 0.000233
+  },
+  {
+   "tag": "review:PHY-UM-09",
+   "seconds": 58.2,
+   "prompt_tokens": 775,
+   "completion_tokens": 4600,
+   "cost_usd": 0.000998
+  }
+ ]
+}
