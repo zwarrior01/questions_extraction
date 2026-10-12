@@ -171,6 +171,7 @@ def masks_sheet(key, im, masks):
         a = np.asarray(im).copy(); a[~m] = (a[~m] * 0.2 + 200).astype(np.uint8)
         t = Image.fromarray(a); t.thumbnail((400, 360))
         c = Image.new('RGB', (404, 384), 'white'); c.paste(t, (2, 22)); ImageDraw.Draw(c).text((4, 4), part, fill='black'); tiles.append(c)
+    if not tiles: return None                                        # a picture with no cut-out parts (background art only)
     cols = 4; rows = (len(tiles) + cols - 1) // cols
     sheet = Image.new('RGB', (cols * 404, rows * 384), '#ddd')
     for i, t in enumerate(tiles): sheet.paste(t, ((i % cols) * 404, (i // cols) * 384))

@@ -1063,16 +1063,384 @@ ${show(gs[abCol])} column: ✓ everywhere → universal recipient`, { size: 14, 
        ========================================================================== */
     add('neuron_structure', {
         title: 'Structure of a neuron',
-        W: 820, H: 760, cols: { left: 184, right: 636, top: 12, bottom: 744, bottomY: 748 },
+        W: 700, H: 800, cols: { left: 220, right: 566, top: 12, bottom: 760, bottomY: 764 },
         parts: {
             dendrites: ['Dendrites', 'left'], nissl_granules: ['Nissl’s granules', 'left'], cell_body: ['Cell body', 'left'],
             nucleus: ['Nucleus', 'right'], schwan_cell: ['Schwan cell', 'left'], axon: ['Axon', 'left'],
             myelin_sheath: ['Myelin sheath', 'right'], node_of_ranvier: ['Node of Ranvier', 'right'],
-            axon_terminal: ['Axon terminal', 'left'], synaptic_knob: ['Synaptic knob', 'right']
+            axon_terminal: ['Axon terminal', 'left'], synaptic_knob: ['Synaptic knob', 'left']
         },
         default_labels: ['dendrites', 'nissl_granules', 'cell_body', 'nucleus', 'schwan_cell', 'axon', 'myelin_sheath',
             'node_of_ranvier', 'axon_terminal', 'synaptic_knob'],
-        draw: id => licensedArt(id, 'neuron_structure', 260, 18, 300, 820, 760)
+        // layout: the art fills the canvas; the cell-body anchor sits low on the soma, clear of the Nissl granule
+        draw(id) {
+            const x = 230, y = 14, w = 330, a = licensedArt(id, 'neuron_structure', x, y, w, 700, 800), vb = F.bio.art.neuron_structure.vb, k = w / vb[2];
+            a.anchors.cell_body = [[x + (207 - vb[0]) * k, y + (103 - vb[1]) * k]];
+            return a;
+        }
+    });
+
+
+    /* ==========================================================================
+       Chapter 16 · Fig 16.4 Malpighian body (renal corpuscle). Vector: Mikael
+       Haggstrom's "Bowman's capsule and glomerulus" (CC0), restyled and tagged
+       by make_figure.py; afferent / efferent arterioles and the glomerulus are
+       separate parts of the same vessel network.
+       ========================================================================== */
+    add('malpighian_body', {
+        title: 'Malpighian body (renal corpuscle)',
+        W: 820, H: 700, cols: { left: 190, right: 630, top: 12, bottom: 688, bottomY: 692 },
+        parts: {
+            afferent_arteriole: ['Afferent arteriole', 'right'], efferent_arteriole: ['Efferent arteriole', 'left'],
+            glomerulus: ['Glomerulus', 'right'], bowmans_capsule: ['Bowman’s capsule', 'left'],
+            proximal_convoluted_tubule: ['Proximal convoluted\ntubule', 'right']
+        },
+        default_labels: ['afferent_arteriole', 'efferent_arteriole', 'bowmans_capsule', 'proximal_convoluted_tubule'],
+        draw: id => licensedArt(id, 'malpighian_body', 250, 14, 320, 820, 700)
+    });
+
+
+    /* Chapter 16 · Fig 16.3 Nephron with its blood vessels and the collecting duct. Vector: Michal Komorniczak's
+       "Nephron" (CC BY 3.0), restyled and tagged by make_figure.py; the vasa recta are added by that config. */
+    add('nephron', {
+        title: 'A nephron with its blood vessels and collecting duct',
+        W: 820, H: 760, cols: { left: 230, right: 590, top: 12, bottom: 748, bottomY: 752 },
+        parts: {
+            afferent_arteriole: ['Afferent arteriole', 'left'], efferent_arteriole: ['Efferent arteriole', 'left'],
+            glomerulus: ['Glomerulus', 'right'], bowmans_capsule: ['Bowman’s capsule', 'right'],
+            proximal_convoluted_tubule: ['Proximal convoluted\ntubule', 'left'], distal_convoluted_tubule: ['Distal convoluted\ntubule', 'right'],
+            loop_of_henle: ['Henle’s loop', 'left'], descending_limb: ['Descending limb\nof loop of Henle', 'left'],
+            ascending_limb: ['Ascending limb\nof loop of Henle', 'right'], vasa_recta: ['Vasa recta', 'left'],
+            collecting_duct: ['Collecting duct', 'right']
+        },
+        default_labels: ['afferent_arteriole', 'efferent_arteriole', 'glomerulus', 'bowmans_capsule', 'proximal_convoluted_tubule',
+            'distal_convoluted_tubule', 'loop_of_henle', 'descending_limb', 'ascending_limb', 'vasa_recta', 'collecting_duct'],
+        draw: id => licensedArt(id, 'nephron', 250, 14, 320, 820, 760)
+    });
+
+
+    /* Chapter 18 · Fig 18.3 Axon terminal and synapse. Vector: Loopy353's "Process of the synaptic bridge"
+       (CC BY 4.0), restyled and tagged by make_figure.py. */
+    add('synapse', {
+        title: 'Axon terminal and synapse',
+        W: 820, H: 760, cols: { left: 230, right: 590, top: 12, bottom: 748, bottomY: 752 },
+        parts: {
+            axon: ['Axon', 'right'], axon_terminal: ['Axon terminal', 'left'], synaptic_vesicles: ['Synaptic vesicles', 'left'],
+            presynaptic_membrane: ['Pre-synaptic\nmembrane', 'left'], synaptic_cleft: ['Synaptic cleft', 'right'],
+            postsynaptic_membrane: ['Post-synaptic\nmembrane', 'left'], receptors: ['Receptors', 'right'],
+            neurotransmitters: ['Neurotransmitters', 'right'], synapse: ['Synapse', 'left']
+        },
+        default_labels: ['axon', 'axon_terminal', 'synaptic_vesicles', 'presynaptic_membrane', 'synaptic_cleft',
+            'postsynaptic_membrane', 'receptors', 'neurotransmitters', 'synapse'],
+        draw: id => licensedArt(id, 'synapse', 250, 14, 320, 820, 760)
+    });
+
+    /* Chapter 18 · Fig 18.4 Sagittal section of the human brain. Vector: DBCLS's mid-sagittal plane of the brain
+       (CC BY 4.0), restyled and tagged by make_figure.py; the book's bracket labels (forebrain, hindbrain, cerebral
+       hemisphere) are regions of the same drawing. */
+    add('brain_sagittal', {
+        title: 'Sagittal section of the human brain',
+        W: 920, H: 700, cols: { left: 170, right: 750, top: 12, bottom: 688, bottomY: 692 },
+        parts: {
+            cerebrum: ['Cerebrum', 'left'], forebrain: ['Forebrain', 'left'], cerebral_hemisphere: ['Cerebral hemisphere', 'right'],
+            corpus_callosum: ['Corpus callosum', 'left'], thalamus: ['Thalamus', 'left'], hypothalamus: ['Hypothalamus', 'left'],
+            midbrain: ['Midbrain', 'left'], hindbrain: ['Hindbrain', 'right'], pons: ['Pons', 'left'], cerebellum: ['Cerebellum', 'right'],
+            medulla: ['Medulla', 'left'], spinal_cord: ['Spinal cord', 'left'], cerebral_aqueduct: ['Cerebral aqueduct', 'right']
+        },
+        default_labels: ['cerebrum', 'forebrain', 'cerebral_hemisphere', 'corpus_callosum', 'thalamus', 'hypothalamus', 'midbrain',
+            'hindbrain', 'pons', 'cerebellum', 'medulla', 'spinal_cord', 'cerebral_aqueduct'],
+        draw: id => licensedArt(id, 'brain_sagittal', 190, 14, 440, 820, 700)
+    });
+
+
+
+    /* ==========================================================================
+       Chapters 16, 18, 19 · schematic figures drawn for this book (no openly licensed art fits the exact
+       figure). Every part is its own tagged shape, so each label lights its own part. The drawings are
+       simplified diagrams of the structures the NCERT figures show, not copies of them.
+       ========================================================================== */
+    const SC = {
+        cortex: 'var(--bio-cortex, #E9B7A6)', medulla: 'var(--bio-medulla, #C9707E)', pelvis: 'var(--bio-pelvis, #F7ECD0)',
+        artery: 'var(--bio-oxy, #C62D58)', vein: 'var(--bio-deoxy, #5B9BD5)', duct: 'var(--bio-duct, #F1C84B)',
+        ureter: 'var(--bio-ureter, #E3B95F)', adrenal: 'var(--bio-adrenal, #E8C04A)', bladder: 'var(--bio-bladder, #F2CF8B)',
+        skin: 'var(--bio-skin, #F6E4D6)', gland: 'var(--bio-gland, #B8689A)', gland2: 'var(--bio-gland2, #6FA8A0)',
+        zoneA: 'var(--bio-zone-a, #E7F0D8)', zoneB: 'var(--bio-zone-b, #D3E3B4)', ink: 'var(--ink, #22357A)'
+    };
+    const path = (d, fill, w = 1.6, extra = '') => `<path d="${d}" style="fill:${fill};stroke:${X.line}" stroke-width="${w}" stroke-linejoin="round"${extra}/>`;
+    const line = (d, col, w = 6, extra = '') => `<path d="${d}" style="fill:none;stroke:${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
+    const txt = (x, y, s, o = {}) => tx(x, y, s, Object.assign({ size: 16, anchor: 'middle' }, o));
+    const mirrorX = (W, body) => `<g transform="translate(${W},0) scale(-1,1)">${body}</g>`;
+    const Mx = (W, [x, y]) => [W - x, y];
+
+    /* ---- Fig 16.1 Human urinary system --------------------------------------------------------------------- */
+    add('urinary_system', {
+        title: 'Human urinary system',
+        W: 820, H: 740, cols: { left: 180, right: 640, top: 12, bottom: 728, bottomY: 732 },
+        parts: {
+            adrenal_gland: ['Adrenal gland', 'left'], inferior_vena_cava: ['Inferior vena cava', 'left'], cortex: ['Cortex', 'right'],
+            medulla: ['Medulla', 'right'], pelvis: ['Pelvis', 'right'], ureter: ['Ureter', 'left'],
+            renal_artery: ['Renal artery', 'left'], renal_vein: ['Renal vein', 'left'], kidney: ['Kidney', 'left'],
+            dorsal_aorta: ['Dorsal aorta', 'right'], urinary_bladder: ['Urinary bladder', 'left'], urethra: ['Urethra', 'right']
+        },
+        default_labels: ['adrenal_gland', 'inferior_vena_cava', 'cortex', 'medulla', 'pelvis', 'ureter', 'renal_artery', 'renal_vein',
+            'kidney', 'dorsal_aorta', 'urinary_bladder', 'urethra'],
+        // AI-generated picture (image_prompts/physiology/fig16_1.md), parts cut out by raster_figure.py
+        // (figs/urinary_system.raster.json). The body's right kidney (viewer's left) is whole, the other is cut open;
+        // cortex and medulla are told apart by colour inside the cut kidney (pale cortex, dark pyramids).
+        draw: id => licensedArt(id, 'urinary_system', 190, 10, 442, 820, 740)
+    });
+
+    /* ---- Fig 16.2 Longitudinal section of the kidney ------------------------------------------------------- */
+    add('kidney_section', {
+        title: 'Longitudinal section of the kidney',
+        W: 870, H: 620, cols: { left: 120, right: 700, top: 12, bottom: 608, bottomY: 612 },
+        parts: {
+            renal_capsule: ['Renal capsule', 'right'], cortex: ['Cortex', 'right'], renal_column: ['Renal column', 'right'],
+            medullary_pyramid: ['Medullary pyramid', 'right'], calyx: ['Calyx', 'right'], renal_pelvis: ['Renal pelvis', 'left'],
+            renal_artery: ['Renal artery', 'left'], renal_vein: ['Renal vein', 'left'], ureter: ['Ureter', 'left']
+        },
+        default_labels: ['renal_capsule', 'cortex', 'renal_column', 'medullary_pyramid', 'calyx', 'renal_pelvis', 'renal_artery', 'renal_vein', 'ureter'],
+        // AI-generated picture (image_prompts/physiology/fig16_2.md, try 1), parts by raster_figure.py
+        // (figs/kidney_section.raster.json): pyramids by clicks; the pelvis, calyces and ureter are the yellow system
+        // split by area; the capsule is the outer band; cortex is the outer zone and renal columns the cortex between pyramids
+        draw: id => licensedArt(id, 'kidney_section', 130, 12, 560, 870, 620)
+    });
+
+    /* ---- Fig 16.5 Reabsorption and secretion along the nephron ----------------------------------------------- */
+    // a short arrow with a head (the shared marker arrow needs the figure's defs; these are self-contained)
+    function arr(x1, y1, x2, y2, col = SC.ink, w = 2) {
+        const a = Math.atan2(y2 - y1, x2 - x1), s = 7, b = [x2 - s * Math.cos(a), y2 - s * Math.sin(a)], n = [-Math.sin(a), Math.cos(a)];
+        return `<path d="M${num(x1, 1)},${num(y1, 1)} L${num(x2, 1)},${num(y2, 1)}" style="fill:none;stroke:${col}" stroke-width="${w}" stroke-linecap="round"/>`
+            + `<path d="M${num(x2, 1)},${num(y2, 1)} L${num(b[0] + n[0] * 3.6, 1)},${num(b[1] + n[1] * 3.6, 1)} L${num(b[0] - n[0] * 3.6, 1)},${num(b[1] - n[1] * 3.6, 1)} Z" style="fill:${col}"/>`;
+    }
+    // Figs 16.5 and 16.6 share one AI-generated picture (image_prompts/physiology/fig16_5_v2.md; parts cut out by
+    // raster_figure.py, figs/nephron_v2.raster.json). nephronArt places it and maps picture px to figure units, so the
+    // SVG arrows and numbers on top are written in picture px; only the parts each figure labels are kept.
+    function nephronArt(id, x, y, h, W, H, keep) {
+        const a = licensedArt(id, 'nephron_v2', x, y, h * 860 / 1420, W, H), k = h / 1420, T = (cx, cy) => [x + cx * k, y + cy * k];
+        const svg = a.svg.replace(new RegExp(`<g data-figpart="${id}:(\\w+)" class="cut">.*?</g>`, 'g'), (m, p) => (keep.includes(p) ? m : ''));
+        const ar = (x1, y1, x2, y2) => { const [p, q] = T(x1, y1), [r, t] = T(x2, y2); return arr(p, q, r, t, SC.ink, 2.2); };
+        return { svg, anchors: a.anchors, T, ar };
+    }
+    add('nephron_transport', {
+        title: 'Reabsorption and secretion of major substances along the nephron',
+        W: 900, H: 660, cols: { left: 290, right: 700, top: 12, bottom: 648, topY: 30, bottomY: 652 },
+        parts: {
+            cortex: ['Cortex', 'left'], medulla: ['Medulla', 'left'],
+            proximal_convoluted_tubule: ['Proximal convoluted\ntubule', 'left'], distal_convoluted_tubule: ['Distal convoluted\ntubule', 'right'],
+            descending_limb: ['Descending limb\nof loop of Henle', 'left'], thick_ascending: ['Thick segment of\nascending limb', 'right'],
+            thin_ascending: ['Thin segment of\nascending limb', 'right'], collecting_duct: ['Collecting duct', 'right'],
+            hco3: ['HCO₃⁻', 'left'], nacl: ['NaCl', 'left'], nutrients: ['Nutrients', 'left'], h2o: ['H₂O', 'left'],
+            k_ion: ['K⁺', 'left'], h_ion: ['H⁺', 'left'], nh3: ['NH₃', 'left'], urea: ['Urea', 'right']
+        },
+        default_labels: ['proximal_convoluted_tubule', 'distal_convoluted_tubule', 'hco3', 'nacl', 'nutrients', 'h2o', 'k_ion', 'h_ion', 'nh3',
+            'cortex', 'descending_limb', 'thick_ascending', 'thin_ascending', 'medulla', 'urea', 'collecting_duct'],
+        // arrows out of a tubule = reabsorption, into it = secretion (book Fig 16.5); each substance is one part
+        draw(id) {
+            const n = nephronArt(id, 300, 10, 640, 900, 660, ['cortex', 'medulla', 'proximal_convoluted_tubule', 'distal_convoluted_tubule',
+                'descending_limb', 'thick_ascending', 'thin_ascending', 'collecting_duct']), ar = n.ar;
+            const svg = n.svg + [
+                g(id, 'hco3', ar(175, 285, 120, 285) + ar(600, 77, 600, 28)),
+                g(id, 'nacl', ar(172, 315, 117, 315) + ar(575, 89, 575, 40) + ar(570, 470, 625, 470) + ar(570, 600, 625, 600) + ar(530, 900, 585, 900) + ar(530, 1150, 585, 1150)),
+                g(id, 'nutrients', ar(182, 345, 127, 345)),
+                g(id, 'h2o', ar(225, 375, 170, 375) + ar(480, 119, 480, 70) + ar(332, 740, 280, 740) + ar(341, 1040, 289, 1040) + ar(728, 760, 672, 760) + ar(726, 1040, 670, 1040)),
+                g(id, 'k_ion', ar(170, 405, 226, 405) + ar(505, 70, 505, 119)),
+                g(id, 'h_ion', ar(200, 430, 256, 430) + ar(630, 38, 630, 86)),
+                g(id, 'nh3', ar(255, 460, 313, 460)),
+                g(id, 'urea', ar(720, 1280, 662, 1280))
+            ].join('');
+            const P = { cortex: [10, 200], proximal_convoluted_tubule: [201, 262], hco3: [147, 285], nacl: [144, 315], nutrients: [154, 345], h2o: [197, 375],
+                k_ion: [198, 405], h_ion: [228, 430], nh3: [284, 460], descending_limb: [338, 900], medulla: [10, 1200],
+                distal_convoluted_tubule: [705, 146], thick_ascending: [566, 520], collecting_duct: [822, 600], thin_ascending: [526, 1100], urea: [690, 1280] };
+            const A = {};
+            Object.entries(P).forEach(([k, [cx, cy]]) => { A[k] = [n.T(cx, cy)]; });
+            return { svg, anchors: A };
+        }
+    });
+
+    /* ---- Fig 16.6 Counter current mechanism -------------------------------------------------------------------- */
+    add('countercurrent', {
+        title: 'A nephron and vasa recta showing the counter current mechanism',
+        W: 860, H: 720, cols: { left: 170, right: 690, top: 12, bottom: 690, bottomY: 712 },
+        parts: {
+            afferent_arteriole: ['Afferent arteriole', 'left'], efferent_arteriole: ['Efferent arteriole', 'right'],
+            bowmans_capsule: ['Bowman’s capsule', 'right'], glomerulus: ['Glomerulus', 'right'],
+            vasa_recta: ['Vasa recta', 'bottom'], nephron: ['Nephron', 'bottom'],
+            cortex: ['Cortex', 'right'], outer_medulla: ['Outer medulla', 'right'], inner_medulla: ['Inner medulla', 'right'],
+            osm_300: ['300 mOsmol L⁻¹', 'left'], osm_600: ['600 mOsmol L⁻¹', 'left'], osm_900: ['900 mOsmol L⁻¹', 'left'], osm_1200: ['1200 mOsmol L⁻¹', 'left'],
+            nacl: ['NaCl', 'right'], h2o: ['H₂O', 'right'], urea: ['Urea', 'right']
+        },
+        label_x: { nephron: 330, vasa_recta: 480 },
+        default_labels: ['afferent_arteriole', 'efferent_arteriole', 'bowmans_capsule', 'glomerulus', 'vasa_recta', 'nephron', 'cortex',
+            'outer_medulla', 'inner_medulla', 'osm_300', 'osm_600', 'osm_900', 'osm_1200', 'nacl', 'h2o', 'urea'],
+        // the interstitial gradient is a bar beside the medulla (300 at the cortex, 1200 at the tip); the numbers by the
+        // limbs are the osmolarity inside the tubule (mOsmol L⁻¹), as in the book
+        draw(id) {
+            const n = nephronArt(id, 230, 20, 660, 860, 720, ['afferent_arteriole', 'efferent_arteriole', 'bowmans_capsule', 'glomerulus',
+                'vasa_recta', 'nephron', 'cortex', 'outer_medulla', 'inner_medulla']), ar = n.ar, T = n.T;
+            const y0 = T(0, 450)[1], y1 = T(0, 1420)[1], step = (y1 - y0) / 4;
+            const band = (i, c, part) => g(id, part, `<rect x="198" y="${num(y0 + i * step, 1)}" width="18" height="${num(step, 1)}" style="fill:${c};stroke:${X.line}" stroke-width="0.8"/>`);
+            const val = (cx, cy, v) => { const [x, y] = T(cx, cy); return `<text x="${num(x, 1)}" y="${num(y + 4, 1)}" font-size="12" font-weight="700" text-anchor="middle" style="fill:${SC.ink}">${v}</text>`; };
+            const svg = n.svg + [
+                band(0, '#EBDDF3', 'osm_300'), band(1, '#CDB1E5', 'osm_600'), band(2, '#A585D2', 'osm_900'), band(3, '#7552B4', 'osm_1200'),
+                val(300, 520, 300), val(300, 760, 600), val(300, 1000, 900), val(300, 1300, 1200),
+                val(580, 1250, 1000), val(580, 1000, 800), val(600, 700, 400), val(600, 480, 200),
+                g(id, 'h2o', ar(332, 650, 280, 650) + ar(341, 1100, 289, 1100) + ar(728, 800, 672, 800) + ar(724, 1150, 668, 1150)),
+                g(id, 'nacl', ar(570, 560, 625, 560) + ar(530, 1100, 585, 1100)),
+                g(id, 'urea', ar(720, 1310, 662, 1310))
+            ].join('');
+            const P = { afferent_arteriole: [47, 45], efferent_arteriole: [360, 22], bowmans_capsule: [332, 130], glomerulus: [303, 150],
+                cortex: [850, 300], nacl: [598, 560], outer_medulla: [850, 700], h2o: [700, 800], inner_medulla: [850, 1100], urea: [690, 1310],
+                nephron: [345, 1250], vasa_recta: [488, 1300] };
+            const A = {};
+            Object.entries(P).forEach(([k, [cx, cy]]) => { A[k] = [T(cx, cy)]; });
+            ['osm_300', 'osm_600', 'osm_900', 'osm_1200'].forEach((k, i) => { A[k] = [[198, y0 + (i + 0.5) * step]]; });
+            return { svg, anchors: A };
+        }
+    });
+
+    /* ---- Fig 18.2 Impulse conduction through an axon (points A and B) ------------------------------------------ */
+    add('impulse_conduction', {
+        title: 'Impulse conduction through an axon at points A and B',
+        W: 820, H: 520, cols: { left: 40, right: 780, top: 24, bottom: 508, topY: 40, bottomY: 508 },
+        parts: {
+            site_a: ['A', 'top'], site_b: ['B', 'bottom'], sodium_ions: ['Na⁺', 'top'],
+            positive_charge: ['+', 'top'], negative_charge: ['−', 'top']
+        },
+        default_labels: ['site_a', 'site_b', 'sodium_ions', 'positive_charge', 'negative_charge'],
+        // The axon is an AI-generated picture (image_prompts/physiology/fig18_2.md, cropped to the band; drawn twice);
+        // the book's charges, Na⁺ arrows, local circuits and the zones at A and B are SVG on top, tagged as parts.
+        draw(id) {
+            const x0 = 90, x1 = 744, step = 46;
+            // one panel at y: the axon picture (membrane y+6..22 and y+79..96), charges outside/inside each segment,
+            // depolarised zones tinted
+            const panel = (y, zones, n) => {
+                const pic = licensedArt(`${id}-p${n}`, 'impulse_conduction', 60, y, 700, 820, 520).svg;
+                let plus = '', minus = '';
+                for (let x = x0 + 14; x < x1; x += step) {
+                    const dep = zones.some(z => x > z.x && x < z.x + z.w);
+                    const out = dep ? '−' : '+', inn = dep ? '+' : '−';
+                    [[y - 4, out], [y + 40, inn], [y + 74, inn], [y + 118, out]].forEach(([yy, ch]) => {
+                        const t = `<text x="${x}" y="${yy}" font-size="19" font-weight="700" text-anchor="middle" style="fill:${SC.ink}">${ch}</text>`;
+                        if (ch === '+') plus += t; else minus += t;
+                    });
+                }
+                const rect = z => `<rect x="${z.x}" y="${y + 22}" width="${z.w}" height="57" style="fill:${z.fill};stroke:none;opacity:0.5"/>`;
+                return { pic, zones: zones.map(rect), plus, minus };
+            };
+            const A1 = { x: 90, w: 130, fill: SC.artery }, B1 = { x: 220, w: 130, fill: 'var(--bio-rbc-2, #F08A9C)' };
+            const p1 = panel(130, [A1], 1), p2 = panel(340, [A1, B1], 2);
+            const na = y => arr(127, y - 36, 127, y + 32, SC.ink, 2.6) + arr(127, y + 132, 127, y + 68, SC.ink, 2.6);
+            const body = [
+                p1.pic, p2.pic,
+                g(id, 'site_a', p1.zones[0] + p2.zones[0]), g(id, 'site_b', p2.zones[1]),
+                g(id, 'positive_charge', p1.plus + p2.plus), g(id, 'negative_charge', p1.minus + p2.minus),
+                g(id, 'sodium_ions', na(130) + na(340)),
+                // local circuits between the active zone and the next segment
+                `<path d="M214,334 q18,-24 40,-4 M214,456 q18,24 40,4 M236,392 q22,-14 44,0" style="fill:none;stroke:${SC.ink}" stroke-width="1.6"/>`
+            ].join('');
+            const A = { site_a: [[100, 180]], site_b: [[285, 390]], sodium_ions: [[127, 100]], positive_charge: [[334, 119]], negative_charge: [[380, 163]] };
+            return { svg: body, anchors: A };
+        }
+    });
+
+    /* ---- Fig 19.1 Location of the endocrine glands ------------------------------------------------------------- */
+    add('endocrine_glands', {
+        title: 'Location of endocrine glands in the human body',
+        W: 920, H: 580, cols: { left: 160, right: 780, top: 12, bottom: 568, bottomY: 572 },
+        parts: {
+            hypothalamus: ['Hypothalamus', 'left'], pituitary: ['Pituitary', 'right'], pineal: ['Pineal', 'right'],
+            thyroid_parathyroid: ['Thyroid and\nParathyroid', 'right'], thymus: ['Thymus', 'left'], pancreas: ['Pancreas', 'right'],
+            adrenal: ['Adrenal', 'left'], ovary: ['Ovary (in female)', 'left'], testis: ['Testis (in male)', 'right']
+        },
+        default_labels: ['hypothalamus', 'pituitary', 'pineal', 'thyroid_parathyroid', 'thymus', 'pancreas', 'adrenal', 'ovary', 'testis'],
+        // AI-generated picture (image_prompts/physiology/fig19_1.md), each gland a MobileSAM cut-out (raster_figure.py,
+        // figs/endocrine_glands.raster.json); the testis inset sits beside the female body, as in the book
+        draw: id => licensedArt(id, 'endocrine_glands', 170, 12, 600, 920, 580)
+    });
+
+    /* ---- Fig 19.2 Pituitary and its relationship with the hypothalamus ---------------------------------------- */
+    add('pituitary_hypothalamus', {
+        title: 'Pituitary and its relationship with the hypothalamus',
+        W: 900, H: 625, cols: { left: 230, right: 770, top: 12, bottom: 613, bottomY: 617 },
+        parts: {
+            hypothalamus: ['Hypothalamus', 'left'], hypothalamic_neurons: ['Hypothalamic neurons', 'left'], portal_circulation: ['Portal circulation', 'left'],
+            posterior_pituitary: ['Posterior pituitary', 'right'], anterior_pituitary: ['Anterior pituitary', 'left']
+        },
+        default_labels: ['hypothalamus', 'hypothalamic_neurons', 'portal_circulation', 'posterior_pituitary', 'anterior_pituitary'],
+        // AI-generated picture (image_prompts/physiology/fig19_2.md), parts cut out by raster_figure.py
+        // (figs/pituitary_hypothalamus.raster.json). One neuron group ends on the portal capillaries (releasing hormones
+        // reach the anterior lobe by the portal veins); the other runs down the stalk into the posterior lobe.
+        draw: id => licensedArt(id, 'pituitary_hypothalamus', 240, 12, 520, 900, 625)
+    });
+
+    /* ---- Fig 19.3 Thyroid and parathyroid (a) ventral and (b) dorsal view ------------------------------------- */
+    add('thyroid_view', {
+        title: 'Position of the thyroid and parathyroid: (a) ventral view, (b) dorsal view',
+        W: 900, H: 530, cols: { left: 160, right: 740, top: 12, bottom: 490, bottomY: 522 },
+        parts: {
+            thyroid: ['Thyroid', 'left'], trachea: ['Trachea', 'right'], vocal_cord: ['Vocal cord', 'left'], parathyroid_glands: ['Parathyroid glands', 'right']
+        },
+        default_labels: ['thyroid', 'trachea', 'vocal_cord', 'parathyroid_glands'],
+        // AI-generated picture (image_prompts/physiology/fig19_3.md), parts cut out by raster_figure.py
+        // (figs/thyroid_view.raster.json): (a) the vocal cords show through a window in the larynx; (b) four parathyroids
+        draw(id) {
+            const a = licensedArt(id, 'thyroid_view', 170, 12, 560, 900, 530);
+            return { svg: a.svg + txt(308, 520, '(a)', { size: 20 }) + txt(588, 520, '(b)', { size: 20 }), anchors: a.anchors };
+        }
+    });
+
+    /* ---- Fig 19.4 Adrenal gland (a) above the kidney (b) section ----------------------------------------------- */
+    add('adrenal_view', {
+        title: 'Adrenal gland: (a) above the kidney, (b) section through the gland',
+        W: 940, H: 400, cols: { left: 140, right: 800, top: 12, bottom: 360, bottomY: 392 },
+        parts: {
+            adrenal_gland: ['Adrenal gland', 'left'], kidney: ['Kidney', 'left'], adrenal_cortex: ['Adrenal cortex', 'right'], adrenal_medulla: ['Adrenal medulla', 'right']
+        },
+        default_labels: ['adrenal_gland', 'kidney', 'adrenal_cortex', 'adrenal_medulla'],
+        // AI-generated picture (image_prompts/physiology/fig19_4.md), parts cut out by raster_figure.py
+        // (figs/adrenal_view.raster.json); the cortex is the section minus the medulla
+        draw(id) {
+            const a = licensedArt(id, 'adrenal_view', 150, 12, 640, 940, 400);
+            return { svg: a.svg + txt(260, 390, '(a)', { size: 20 }) + txt(620, 390, '(b)', { size: 20 }), anchors: a.anchors };
+        }
+    });
+
+    /* ---- Fig 19.5 Mechanism of hormone action: (a) protein hormone, (b) steroid hormone ------------------------- */
+    add('hormone_action', {
+        title: 'Mechanism of hormone action: (a) protein hormone at the cell membrane, (b) steroid hormone in the nucleus',
+        W: 1100, H: 470, cols: { left: 196, right: 892, top: 12, bottom: 462, bottomY: 466 },
+        parts: {
+            hormone_a: ['Hormone\n(e.g., FSH)', 'left'], receptor: ['Receptor', 'left'], ovarian_cell_membrane: ['Ovarian cell\nmembrane', 'left'],
+            second_messenger: ['Response 1 (generation\nof second messenger:\ncyclic AMP or Ca⁺⁺)', 'left'],
+            biochemical_responses: ['Biochemical\nresponses', 'left'], physiological_responses_a: ['Physiological\nresponses (e.g.,\novarian growth)', 'left'],
+            hormone_b: ['Hormone\n(e.g., estrogen)', 'right'], uterine_cell_membrane: ['Uterine cell\nmembrane', 'right'],
+            hormone_receptor_complex: ['Hormone-receptor\ncomplex', 'right'], nucleus: ['Nucleus', 'right'], genome: ['Genome', 'right'],
+            mrna: ['mRNA', 'right'], proteins: ['Proteins', 'right'],
+            physiological_responses_b: ['Physiological responses\n(tissue growth and\ndifferentiation)', 'right']
+        },
+        default_labels: ['hormone_a', 'receptor', 'ovarian_cell_membrane', 'second_messenger', 'biochemical_responses', 'physiological_responses_a',
+            'hormone_b', 'uterine_cell_membrane', 'hormone_receptor_complex', 'nucleus', 'genome', 'mrna', 'proteins', 'physiological_responses_b'],
+        // AI-generated picture (image_prompts/physiology/fig19_5.md), parts cut out by raster_figure.py
+        // (figs/hormone_action.raster.json); the book's arrows, the second messenger and the response boxes are SVG on top
+        draw(id) {
+            const art = licensedArt(id, 'hormone_action', 200, 50, 680, 1100, 470);
+            const pill = (x, y, w, fill) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="12" style="fill:${fill};stroke:${X.line}" stroke-width="1.4"/>`;
+            const msg = [[350, 254], [364, 250], [374, 260], [357, 263]].map(c => dot(c, 3.6, SC.adrenal)).join('');
+            const svg = art.svg + [
+                // (a) receptor → second messenger → biochemical → physiological responses, in the cytoplasm below the membrane
+                g(id, 'second_messenger', arr(361, 228, 361, 244) + msg),
+                g(id, 'biochemical_responses', arr(361, 268, 361, 286) + pill(286, 288, 150, SC.zoneA)),
+                g(id, 'physiological_responses_a', arr(361, 314, 361, 332) + pill(286, 334, 150, SC.zoneB)),
+                // (b) the hormone crosses the membrane, binds its receptor, the complex enters the nucleus
+                arr(592, 66, 628, 111), arr(632, 126, 627, 164), arr(650, 172, 694, 166),
+                g(id, 'physiological_responses_b', arr(752, 350, 728, 404) + pill(634, 408, 170, SC.zoneB)),
+                txt(365, 32, '(a) Protein hormone', { size: 20 }), txt(714, 32, '(b) Steroid hormone', { size: 20 })
+            ].join('');
+            const A = Object.assign({}, art.anchors, { second_messenger: [[350, 254]], biochemical_responses: [[286, 300]],
+                physiological_responses_a: [[286, 346]], physiological_responses_b: [[804, 420]] });
+            return { svg, anchors: A };
+        }
     });
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;

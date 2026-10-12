@@ -41,7 +41,39 @@ const fs = require('fs'), { fileURLToPath } = require('url');
 '''
 
 
+def _py_playwright(args, url):
+    """Same job as PLAYWRIGHT_RUNNER, with Python Playwright and its own Chromium (hosts without /usr/bin/chromium or node playwright)."""
+    from playwright.sync_api import sync_playwright
+    from urllib.parse import unquote, urlparse
+    value = lambda n: next((a[len(n) + 1:] for a in args if a.startswith(n + '=')), None)
+    w, h = (int(v) for v in (value('--window-size') or '1400,1100').split(','))
+    out = b''
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'])
+        pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=float(value('--force-device-scale-factor') or 1))
+        if url.startswith('file:'):
+            pg.set_content(Path(unquote(urlparse(url).path)).read_text('utf-8'), wait_until='load')
+        else:
+            pg.goto(url, wait_until='load')
+        if '--dump-dom' in args:
+            try:
+                pg.wait_for_function("() => { const o = document.querySelector('#out'), e = document.querySelector('#err');"
+                                     " return (o && o.textContent.trim()) || (e && e.textContent.trim()); }",
+                                     timeout=max(1000, int(value('--virtual-time-budget') or 15000)))
+            except Exception:
+                pass
+            out = pg.content().encode('utf-8')
+        shot = value('--screenshot')
+        if shot:
+            pg.evaluate("async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))); }")
+            pg.screenshot(path=shot)
+        b.close()
+    return subprocess.CompletedProcess(args, 0, out, b'')
+
+
 def _browser(args, url, timeout=180):
+    if sys.platform != 'win32' and (os.getenv('QX_PY_PLAYWRIGHT') or (not shutil.which(EDGE) and not os.path.exists(EDGE))):
+        return _py_playwright(args, url)
     if sys.platform != 'win32' and Path(EDGE).name in ('chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable'):
         return subprocess.run(['node', '-e', PLAYWRIGHT_RUNNER, json.dumps(args), url], capture_output=True, timeout=timeout)
     prof = Path(tempfile.mkdtemp(prefix='qx-edge-'))          # own profile per run, so runs can go in parallel

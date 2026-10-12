@@ -1,0 +1,394 @@
+{
+ "key": "kidney_section",
+ "base": "kidney_section",
+ "image": "experiments/notes_gen/art/src/kidney_section_ai.png",
+ "source": "AI-generated (Codex image generation, image_prompts/physiology/fig16_2.md, try 1), checked against NCERT Fig 16.2 labels; cropped to the drawing",
+ "width": 900,
+ "quality": 76,
+ "credit": "",
+ "masks": {
+  "medullary_pyramid": [
+   {
+    "pos": [
+     [
+      355,
+      163
+     ]
+    ]
+   },
+   {
+    "pos": [
+     [
+      246,
+      280
+     ]
+    ]
+   },
+   {
+    "pos": [
+     [
+      537,
+      208
+     ]
+    ]
+   },
+   {
+    "pos": [
+     [
+      619,
+      390
+     ]
+    ]
+   },
+   {
+    "pos": [
+     [
+      628,
+      599
+     ]
+    ]
+   },
+   {
+    "pos": [
+     [
+      574,
+      790
+     ]
+    ]
+   },
+   {
+    "pos": [
+     [
+      374,
+      835
+     ]
+    ]
+   }
+  ],
+  "renal_artery": [
+   {
+    "pos": [
+     [
+      70,
+      470
+     ],
+     [
+      160,
+      470
+     ]
+    ],
+    "neg": [
+     [
+      50,
+      560
+     ],
+     [
+      360,
+      510
+     ]
+    ]
+   }
+  ],
+  "renal_vein": [
+   {
+    "pos": [
+     [
+      40,
+      560
+     ],
+     [
+      160,
+      535
+     ]
+    ],
+    "neg": [
+     [
+      70,
+      470
+     ],
+     [
+      360,
+      510
+     ]
+    ]
+   }
+  ]
+ },
+ "derive": {
+  "_hil": {
+   "within": [
+    [
+     210,
+     310
+    ],
+    [
+     335,
+     310
+    ],
+    [
+     335,
+     460
+    ],
+    [
+     210,
+     460
+    ]
+   ]
+  },
+  "_all": {
+   "within": [
+    [
+     -290,
+     -10
+    ],
+    [
+     1084,
+     -10
+    ],
+    [
+     1084,
+     1135
+    ],
+    [
+     -290,
+     1135
+    ]
+   ]
+  },
+  "_bg": {
+   "colour": "#fefefe",
+   "tol": 30
+  },
+  "_fg": "_all - _bg",
+  "_yellow": "_fg - renal_artery - renal_vein - medullary_pyramid",
+  "_other": "_bg - _bg",
+  "_ysplit": {
+   "split": [
+    "_yellow",
+    "_other"
+   ],
+   "metric": "(r - g < 45) * (g - b > 22) * (g > 150) * 1.0",
+   "threshold": 0.5
+  },
+  "_yc": "close(_yellow, 3)",
+  "_yellow2": "fill(_yc)",
+  "ureter": {
+   "within": [
+    [
+     140,
+     680
+    ],
+    [
+     270,
+     680
+    ],
+    [
+     270,
+     1135
+    ],
+    [
+     140,
+     1135
+    ]
+   ],
+   "within_masks": [
+    "_yellow2"
+   ]
+  },
+  "renal_pelvis": {
+   "within": [
+    [
+     270,
+     410
+    ],
+    [
+     470,
+     410
+    ],
+    [
+     500,
+     550
+    ],
+    [
+     420,
+     635
+    ],
+    [
+     310,
+     680
+    ],
+    [
+     250,
+     590
+    ],
+    [
+     245,
+     490
+    ]
+   ],
+   "within_masks": [
+    "_yellow2"
+   ]
+  },
+  "calyx": "_yellow2 - renal_pelvis - ureter",
+  "_kidm": "_fg - renal_artery - renal_vein - ureter",
+  "_kc": "close(_kidm, 3)",
+  "_kf": "fill(_kc)",
+  "_band": "band(_kf, 9)",
+  "renal_capsule": {
+   "within": [
+    [
+     90,
+     -10
+    ],
+    [
+     1084,
+     -10
+    ],
+    [
+     1084,
+     1135
+    ],
+    [
+     248,
+     1135
+    ],
+    [
+     248,
+     750
+    ],
+    [
+     310,
+     690
+    ],
+    [
+     320,
+     430
+    ],
+    [
+     250,
+     350
+    ],
+    [
+     90,
+     330
+    ]
+   ],
+   "within_masks": [
+    "_band"
+   ],
+   "minus": [
+    "_yellow2",
+    "renal_artery",
+    "renal_vein",
+    "_hil"
+   ]
+  },
+  "_inner": "band(_kf, 95)",
+  "_tissue": "_kf - medullary_pyramid - _yellow2 - renal_artery - renal_vein - renal_capsule",
+  "cortex": {
+   "within": [
+    [
+     90,
+     -10
+    ],
+    [
+     1084,
+     -10
+    ],
+    [
+     1084,
+     1135
+    ],
+    [
+     248,
+     1135
+    ],
+    [
+     248,
+     750
+    ],
+    [
+     310,
+     690
+    ],
+    [
+     320,
+     430
+    ],
+    [
+     250,
+     350
+    ],
+    [
+     90,
+     330
+    ]
+   ],
+   "within_masks": [
+    "_tissue",
+    "_inner"
+   ],
+   "minus": [
+    "_hil"
+   ]
+  },
+  "renal_column": "_tissue - _inner"
+ },
+ "anchors": {
+  "renal_artery": [
+   [
+    22,
+    470
+   ]
+  ],
+  "renal_vein": [
+   [
+    20,
+    560
+   ]
+  ],
+  "renal_pelvis": [
+   [
+    258,
+    630
+   ]
+  ],
+  "ureter": [
+   [
+    188,
+    940
+   ]
+  ],
+  "renal_capsule": [
+   [
+    910,
+    150
+   ]
+  ],
+  "cortex": [
+   [
+    960,
+    320
+   ]
+  ],
+  "medullary_pyramid": [
+   [
+    720,
+    420
+   ]
+  ],
+  "renal_column": [
+   [
+    630,
+    505
+   ]
+  ],
+  "calyx": [
+   [
+    540,
+    650
+   ]
+  ]
+ }
+}

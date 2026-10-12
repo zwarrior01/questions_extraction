@@ -1,0 +1,258 @@
+{
+ "key": "pituitary_hypothalamus",
+ "base": "pituitary_hypothalamus",
+ "image": "experiments/notes_gen/art/src/pituitary_hypothalamus_ai.png",
+ "source": "AI-generated (Codex image generation, image_prompts/physiology/fig19_2.md), checked against NCERT Fig 19.2 labels; cropped to the drawing",
+ "width": 860,
+ "quality": 72,
+ "credit": "",
+ "masks": {
+  "hypothalamus": [
+   {
+    "pos": [
+     [
+      490,
+      210
+     ],
+     [
+      640,
+      190
+     ],
+     [
+      340,
+      230
+     ]
+    ],
+    "neg": [
+     [
+      140,
+      160
+     ],
+     [
+      790,
+      70
+     ],
+     [
+      440,
+      590
+     ],
+     [
+      430,
+      490
+     ],
+     [
+      510,
+      440
+     ],
+     [
+      450,
+      380
+     ],
+     [
+      820,
+      150
+     ]
+    ]
+   }
+  ],
+  "posterior_pituitary": [
+   {
+    "pos": [
+     [
+      590,
+      790
+     ],
+     [
+      520,
+      690
+     ],
+     [
+      640,
+      840
+     ]
+    ],
+    "neg": [
+     [
+      340,
+      770
+     ],
+     [
+      540,
+      290
+     ],
+     [
+      740,
+      190
+     ]
+    ],
+    "box": [
+     470,
+     540,
+     760,
+     915
+    ]
+   }
+  ],
+  "anterior_pituitary": [
+   {
+    "pos": [
+     [
+      290,
+      790
+     ],
+     [
+      200,
+      740
+     ],
+     [
+      360,
+      870
+     ]
+    ],
+    "neg": [
+     [
+      590,
+      790
+     ]
+    ]
+   }
+  ]
+ },
+ "derive": {
+  "_nb": {
+   "colour": "#a088d4",
+   "tol": 70,
+   "within": [
+    [
+     300,
+     70
+    ],
+    [
+     500,
+     70
+    ],
+    [
+     500,
+     276
+    ],
+    [
+     300,
+     276
+    ]
+   ],
+   "grow": 1
+  },
+  "_ny": {
+   "colour": "#f2c850",
+   "tol": 48,
+   "within": [
+    [
+     502,
+     70
+    ],
+    [
+     680,
+     70
+    ],
+    [
+     680,
+     290
+    ],
+    [
+     502,
+     290
+    ]
+   ],
+   "grow": 1
+  },
+  "hypothalamic_neurons": "_nb + _ny",
+  "portal_circulation": {
+   "colour": "#9878cc",
+   "tol": 75,
+   "within": [
+    [
+     280,
+     277
+    ],
+    [
+     520,
+     277
+    ],
+    [
+     500,
+     820
+    ],
+    [
+     230,
+     820
+    ],
+    [
+     230,
+     580
+    ]
+   ],
+   "grow": 2
+  },
+  "_ap": "anterior_pituitary + portal_circulation",
+  "_apc": "close(_ap, 10)",
+  "_apf": "fill(_apc)",
+  "anterior_pituitary": {
+   "within": [
+    [
+     150,
+     578
+    ],
+    [
+     520,
+     578
+    ],
+    [
+     520,
+     955
+    ],
+    [
+     150,
+     955
+    ]
+   ],
+   "within_masks": [
+    "_apf"
+   ],
+   "minus": [
+    "posterior_pituitary"
+   ]
+  }
+ },
+ "anchors": {
+  "hypothalamic_neurons": [
+   [
+    330,
+    115
+   ]
+  ],
+  "hypothalamus": [
+   [
+    330,
+    200
+   ]
+  ],
+  "portal_circulation": [
+   [
+    258,
+    690
+   ]
+  ],
+  "anterior_pituitary": [
+   [
+    210,
+    810
+   ]
+  ],
+  "posterior_pituitary": [
+   [
+    660,
+    790
+   ]
+  ]
+ }
+}

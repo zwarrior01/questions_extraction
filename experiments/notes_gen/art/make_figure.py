@@ -399,7 +399,7 @@ def main():
         if not src_ids or not r.get('poly') or part not in parts: continue
         cid = f'rg{n}'
         clips += f'<clipPath id="{cid}" clipPathUnits="userSpaceOnUse"><path d="M{" L".join(f"{x},{y}" for x, y in r["poly"])} Z"/></clipPath>'
-        copy = ''.join(re.sub(r' data-(i|figpart)="[^"]*"', '', m.group(0)) for m in re.finditer(r'<(\w+)[^>]*?data-i="(\d+)"[^>]*?(?:/>|>\s*</>)', M['flat']) if int(m.group(2)) in src_ids)
+        copy = ''.join(re.sub(r' data-(i|figpart)="[^"]*"', '', m.group(0)) for m in re.finditer(r'<(\w+)\b[^>]*?data-i="(\d+)"[^>]*?(?:/>|>\s*</\1>)', M['flat']) if int(m.group(2)) in src_ids)
         if r.get('mode') == 'stroke': copy = re.sub(r' fill="[^"]*"', ' fill="none"', copy)
         body += f'<g clip-path="url(#{cid})"><g data-figpart="%%{part}">{copy}</g></g>'
     body += cfg.get('extra', '')                      # shapes the source lacks, in source units, tagged data-figpart="%%part"

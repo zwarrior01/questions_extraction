@@ -1,0 +1,513 @@
+{
+ "key": "nephron_v2",
+ "base": "countercurrent",
+ "image": "experiments/notes_gen/art/src/nephron_v2_ai.png",
+ "source": "AI-generated (Codex image generation, image_prompts/physiology/fig16_5_v2.md), shared by Figs 16.5 and 16.6; checked against NCERT Fig 16.5 and 16.6 labels; cropped to the drawing",
+ "transparent_bg": false,
+ "width": 760,
+ "quality": 76,
+ "credit": "",
+ "masks": {
+  "afferent_arteriole": [
+   {
+    "pos": [
+     [
+      80,
+      43
+     ],
+     [
+      150,
+      48
+     ]
+    ],
+    "neg": [
+     [
+      220,
+      140
+     ]
+    ],
+    "box": [
+     30,
+     25,
+     210,
+     115
+    ]
+   }
+  ],
+  "glomerulus": [
+   {
+    "pos": [
+     [
+      220,
+      140
+     ],
+     [
+      195,
+      175
+     ],
+     [
+      250,
+      175
+     ]
+    ],
+    "neg": [
+     [
+      145,
+      140
+     ],
+     [
+      305,
+      115
+     ]
+    ],
+    "box": [
+     160,
+     80,
+     290,
+     230
+    ]
+   }
+  ],
+  "bowmans_capsule": [
+   {
+    "pos": [
+     [
+      142,
+      140
+     ],
+     [
+      165,
+      205
+     ],
+     [
+      310,
+      135
+     ],
+     [
+      220,
+      228
+     ]
+    ],
+    "neg": [
+     [
+      220,
+      140
+     ],
+     [
+      210,
+      175
+     ]
+    ],
+    "box": [
+     120,
+     70,
+     340,
+     250
+    ]
+   }
+  ],
+  "proximal_convoluted_tubule": [
+   {
+    "pos": [
+     [
+      170,
+      290
+     ],
+     [
+      125,
+      270
+     ],
+     [
+      250,
+      360
+     ],
+     [
+      320,
+      420
+     ],
+     [
+      318,
+      510
+     ]
+    ],
+    "neg": [
+     [
+      220,
+      228
+     ]
+    ],
+    "box": [
+     100,
+     240,
+     390,
+     550
+    ]
+   }
+  ],
+  "thick_ascending": [
+   {
+    "pos": [
+     [
+      560,
+      440
+     ],
+     [
+      545,
+      590
+     ],
+     [
+      560,
+      360
+     ]
+    ],
+    "neg": [
+     [
+      570,
+      310
+     ],
+     [
+      520,
+      740
+     ]
+    ],
+    "box": [
+     490,
+     330,
+     600,
+     690
+    ]
+   }
+  ],
+  "distal_convoluted_tubule": [
+   {
+    "pos": [
+     [
+      480,
+      140
+     ],
+     [
+      560,
+      160
+     ],
+     [
+      620,
+      100
+     ],
+     [
+      665,
+      150
+     ],
+     [
+      570,
+      300
+     ],
+     [
+      520,
+      220
+     ]
+    ],
+    "neg": [
+     [
+      560,
+      390
+     ],
+     [
+      770,
+      240
+     ]
+    ],
+    "box": [
+     440,
+     60,
+     720,
+     350
+    ]
+   }
+  ],
+  "collecting_duct": [
+   {
+    "pos": [
+     [
+      770,
+      240
+     ],
+     [
+      770,
+      640
+     ],
+     [
+      770,
+      1040
+     ],
+     [
+      780,
+      1340
+     ],
+     [
+      770,
+      70
+     ]
+    ],
+    "neg": [
+     [
+      680,
+      170
+     ]
+    ],
+    "box": [
+     690,
+     40,
+     840,
+     1400
+    ]
+   }
+  ]
+ },
+ "derive": {
+  "efferent_arteriole": {
+   "colour": "#e0283a",
+   "tol": 80,
+   "within": [
+    [
+     250,
+     40
+    ],
+    [
+     420,
+     40
+    ],
+    [
+     420,
+     275
+    ],
+    [
+     380,
+     275
+    ],
+    [
+     380,
+     100
+    ],
+    [
+     300,
+     85
+    ],
+    [
+     262,
+     110
+    ],
+    [
+     245,
+     100
+    ]
+   ],
+   "minus": [
+    "glomerulus",
+    "afferent_arteriole",
+    "bowmans_capsule"
+   ],
+   "grow": 2
+  },
+  "_dl": {
+   "colour": "#aa69e1",
+   "tol": 60,
+   "within": [
+    [
+     320,
+     535
+    ],
+    [
+     480,
+     535
+    ],
+    [
+     480,
+     1390
+    ],
+    [
+     320,
+     1390
+    ]
+   ],
+   "grow": 2
+  },
+  "descending_limb": "close(_dl, 3)",
+  "_ta": {
+   "colour": "#96d2fc",
+   "tol": 55,
+   "within": [
+    [
+     495,
+     675
+    ],
+    [
+     545,
+     675
+    ],
+    [
+     545,
+     1390
+    ],
+    [
+     420,
+     1390
+    ],
+    [
+     420,
+     1345
+    ],
+    [
+     495,
+     1345
+    ]
+   ],
+   "grow": 2
+  },
+  "_tac": "close(_ta, 3)",
+  "thin_ascending": "_tac - descending_limb",
+  "_vr1": {
+   "colour": "#e0283a",
+   "tol": 75,
+   "within": [
+    [
+     375,
+     270
+    ],
+    [
+     480,
+     270
+    ],
+    [
+     480,
+     1390
+    ],
+    [
+     375,
+     1390
+    ]
+   ],
+   "grow": 2
+  },
+  "_vr2": {
+   "colour": "#0888f0",
+   "tol": 80,
+   "within": [
+    [
+     390,
+     120
+    ],
+    [
+     500,
+     120
+    ],
+    [
+     500,
+     1390
+    ],
+    [
+     390,
+     1390
+    ]
+   ],
+   "grow": 2
+  },
+  "_vr3": {
+   "colour": "#e0283a",
+   "tol": 75,
+   "within": [
+    [
+     375,
+     240
+    ],
+    [
+     480,
+     240
+    ],
+    [
+     480,
+     274
+    ],
+    [
+     375,
+     274
+    ]
+   ],
+   "grow": 2
+  },
+  "_vr": "_vr1 + _vr2 + _vr3",
+  "_vrc": "close(_vr, 2)",
+  "vasa_recta": "_vrc - descending_limb - thin_ascending - efferent_arteriole",
+  "nephron": "proximal_convoluted_tubule + descending_limb + thin_ascending + thick_ascending + distal_convoluted_tubule + bowmans_capsule",
+  "_struct": "organelles + efferent_arteriole + vasa_recta + descending_limb + thin_ascending",
+  "cortex": {
+   "within": [
+    [
+     -80,
+     -60
+    ],
+    [
+     944,
+     -60
+    ],
+    [
+     944,
+     449
+    ],
+    [
+     -80,
+     449
+    ]
+   ],
+   "minus": [
+    "_struct"
+   ]
+  },
+  "outer_medulla": {
+   "within": [
+    [
+     -80,
+     450
+    ],
+    [
+     944,
+     450
+    ],
+    [
+     944,
+     920
+    ],
+    [
+     -80,
+     920
+    ]
+   ],
+   "minus": [
+    "_struct"
+   ]
+  },
+  "inner_medulla": {
+   "within": [
+    [
+     -80,
+     921
+    ],
+    [
+     944,
+     921
+    ],
+    [
+     944,
+     1476
+    ],
+    [
+     -80,
+     1476
+    ]
+   ],
+   "minus": [
+    "_struct"
+   ]
+  },
+  "medulla": "outer_medulla + inner_medulla"
+ }
+}

@@ -861,3 +861,9 @@ body.embed .topic-bar { top: 45px; }
 svg.has-lit .cutbase { opacity: .28; transition: opacity .18s ease; }
 svg.has-lit .cut:not(.lit) { opacity: 0; }
 svg .cut { cursor: pointer; }
+
+/* traced overlays (make_figure.py "extra", class ov): invisible until their part is lit; .ovn ones (a bracket over parts
+   that have their own shapes) are lit only through their label, so they never catch the pointer */
+svg[data-fig] .ov { fill: var(--marker-lit, #F2A900); fill-opacity: 0; stroke: none; cursor: pointer; pointer-events: all; }
+svg[data-fig] .ov.ovn { pointer-events: none; }
+svg[data-fig] .ov.lit, svg[data-fig] .lit > .ov { fill-opacity: .42; stroke: var(--marker-lit, #F2A900); stroke-width: 1.4; }
