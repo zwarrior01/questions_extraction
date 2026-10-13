@@ -1,0 +1,60 @@
+{
+ "about": "USD per million tokens. 'repo' = recorded in this repository's backend code; 'reported' = third-party pricing pages found by web search on 2026-10-13, NOT checked against the provider's own page. Costs computed from 'reported' prices are estimates.",
+ "models": {
+  "muse-spark-1.3-contributor": {
+   "in": 0.1,
+   "out": 0.2,
+   "status": "repo",
+   "source": "backend/services/chunk_verification.py, exemplar_v2.py"
+  },
+  "gpt-6-luna": {
+   "in": 0.1,
+   "out": 0.5,
+   "status": "repo",
+   "source": "backend/services"
+  },
+  "deepseek-v4-flash": {
+   "in": 0.14,
+   "out": 0.28,
+   "status": "reported",
+   "source": "https://zenmux.ai/blog/deepseek-v4-flash-api-pricing ; https://pricepertoken.com/pricing-page/model/deepseek-deepseek-v4-flash"
+  },
+  "gemini-3.6-flash": {
+   "in": 0.75,
+   "out": 3.75,
+   "status": "reported",
+   "note": "introductory rate; reported to rise to 1.50/7.50 on 2027-01-01",
+   "source": "https://anotherwrapper.com/llm-pricing/gemini-3.6-flash ; https://www.chatbase.co/blog/gemini-3-6-flash"
+  },
+  "claude-opus-5-5": {
+   "in": 4.0,
+   "out": 20.0,
+   "cache_read": 0.2,
+   "cache_write_5m": 5.0,
+   "cache_write_1h": 8.0,
+   "status": "reported",
+   "note": "API-equivalent; Claude Code sessions may be billed under a subscription instead",
+   "source": "https://www.eesel.ai/blog/claude-opus-5-5-pricing ; https://metricnexus.ai/blog/claude-opus-5-5-benchmarks-pricing"
+  },
+  "gpt-6.1-sol": {
+   "in": 2.0,
+   "out": 10.0,
+   "status": "reported",
+   "source": "https://anotherwrapper.com/llm-pricing/gpt-6.1-sol (aggregator, 2026-10-11)"
+  },
+  "deepseek-v4-pro": {
+   "in": 0.435,
+   "out": 0.87,
+   "status": "reported",
+   "note": "DeepSeek list price as reported May 2026; third-party hosts cheaper",
+   "source": "https://www.mindstudio.ai/blog/deepseek-v4-pro-pricing-value ; https://pricepertoken.com/pricing-page/model/deepseek-deepseek-v4-pro"
+  },
+  "gpt-5.6-terra": {
+   "in": 2.5,
+   "out": 15.0,
+   "status": "reported",
+   "note": "sources disagree (2.00/12.00 vs 2.50/15.00); the higher is used",
+   "source": "https://anotherwrapper.com/llm-pricing/gpt-5.6-terra ; https://pricepertoken.com/pricing-page/model/openai-gpt-5.6-terra"
+  }
+ }
+}
