@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "v3"))
 import llm  # noqa: E402
 from verify import CRITIC_SYS, SOLVE_SYS  # noqa: E402
-from constructs import CONSTRUCT  # noqa: E402
+from constructs import CONSTRUCT, MAY_STATE  # noqa: E402
 
 EXTRACT_SYS = """You audit physics exam questions. You get a question (with any conditions list) and a statement T of
 the knowledge the question is meant to test, which the student must supply from memory or reasoning.
@@ -28,9 +28,15 @@ method, procedure or classification: anything general that a student might other
 data of this particular problem (values, readings, the situation) or the request itself (what to find, the form of the
 answer, such as 'to the correct number of significant figures' or 'the maximum error').
 Step 2. For each quote, say whether it states T, or a part of T that the student would otherwise have to supply.
+Items in the list MAY_STATE are conventions or instructions the question is allowed to give: a quote that only gives
+one of them does NOT state T.
 
 Return ONLY JSON: {"clauses": [{"quote": "<exact words from the question>", "states_tested_knowledge": true|false,
 "why": "<one short sentence>"}]}. Return {"clauses": []} if there are none."""
+
+CRITIC_MAY = """
+The input also lists may_state: conventions or instructions the question is allowed to give. Stating one of them is NOT
+revealing the tested skill."""
 
 PRIMED_SYS = """You are role-playing a Class 11 student who sincerely believes the following, and applies it whenever it
 seems relevant: "{belief}". Answer the multiple-choice question as this student would. If the question text itself
@@ -49,7 +55,8 @@ def grounded(quote, text):
 
 def critic(row, model):
     T = CONSTRUCT[row["rule"]][0]
-    out, raw = llm.call(model, CRITIC_SYS, json.dumps({"question": row["text"], "key": "ABCD"[row["key_index"]], "skill_tested": T}, ensure_ascii=False),
+    out, raw = llm.call(model, CRITIC_SYS + CRITIC_MAY, json.dumps({"question": row["text"], "key": "ABCD"[row["key_index"]], "skill_tested": T,
+                                                                      "may_state": MAY_STATE.get(row["rule"], [])}, ensure_ascii=False),
                         f"exp2:critic:{row['uid']}", temperature=0 if not model.startswith("gpt") else None)
     if not isinstance(out, dict) or "reveals_tested_skill" not in out:
         return {"status": "error", "flag": None, "evidence": raw[:200]}
@@ -60,7 +67,7 @@ def critic(row, model):
 
 def extract(row, model):
     T = CONSTRUCT[row["rule"]][0]
-    out, raw = llm.call(model, EXTRACT_SYS, json.dumps({"question": row["text"], "T": T}, ensure_ascii=False), f"exp2:extract:{row['uid']}",
+    out, raw = llm.call(model, EXTRACT_SYS, json.dumps({"question": row["text"], "T": T, "MAY_STATE": MAY_STATE.get(row["rule"], [])}, ensure_ascii=False), f"exp2:extract:{row['uid']}",
                         temperature=0 if not model.startswith("gpt") else None)
     if not isinstance(out, dict) or not isinstance(out.get("clauses"), list):
         return {"status": "error", "flag": None, "evidence": raw[:200]}

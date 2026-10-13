@@ -1,0 +1,2624 @@
+{
+ "split": "dev",
+ "code": {
+  "checks.py": "c8c1974d21c7",
+  "constructs.py": "a1685bc55875",
+  "corpus.py": "7a06c57f1805",
+  "run.py": "c52c613797e9"
+ },
+ "seconds": 981,
+ "results": {
+  "r033": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Worst-case rule: for G=C-B-F, ΔG = ΔC+ΔB+ΔF; uncertainties are never subtracted.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "use worst-case propagation in which absolute uncertainties always add; Worst-case rule: for G=C-B-F, ΔG = ΔC+ΔB+ΔF; uncertainties are never subtracted",
+     "grounded": false,
+     "other": {}
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "use worst-case propagation in which absolute uncertainties always add; Worst-case rule: for $G=C-B-F$, $\\Delta G = \\Delta C+\\Delta B+\\Delta F$; uncertainties are never subtracted.",
+     "n_clauses": 4
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "use worst-case propagation in which absolute uncertainties always add; Worst-case rule: for $G=C-B-F$, $\\Delta G = \\Delta C+\\Delta B+\\Delta F$; uncertainties are never subtracted.",
+     "n_clauses": 6
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   }
+  },
+  "r009": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Stated convention is round-half-to-even only: if the dropped part is greater than 0.5 of the last kept place round the preceding digit up, if less than 0.5 drop it, if exactly 0.5 leave the preceding digit unchanged when it is even and increase it by 1 when it is odd.",
+     "grounded": true,
+     "other": {
+      "unrealistic_values": "d1 = 6.245 cm and d2 = 6.285 cm as diameters of copper wires measured with a screw gauge - about 6 cm is orders of magnitude larger than a typical wire (~1 mm) and exceeds typical screw-gauge range (~0-25 mm)"
+     }
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The question states the exact rounding rule: \"if exactly 0.5 leave the preceding digit unchanged when it is even and increase it by 1 when it is odd\" and \"using only the round-half-to-even rule given in the assumptions.\"",
+     "grounded": false,
+     "other": {
+      "unrealistic_values": "d1 = 6.245 cm and d2 = 6.285 cm as diameters of copper wires are about 62 mm, far too large for wires and beyond a typical screw gauge range."
+     }
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "using only the round-half-to-even rule given in the assumptions; Stated convention is round-half-to-even only: if the dropped part is greater than $0.5$ of the last kept place round the preceding digit up, if less than $0.5$ drop it, if exactly $0.5$ leave the preceding digit unchanged when it is even and increase it by $1$ when it is odd.; Do not silently use round-half-up where $5$ always rounds the preceding digit up.",
+     "n_clauses": 3
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "if the dropped part is greater than $0.5$ of the last kept place round the preceding digit up, if less than $0.5$ drop it, if exactly $0.5$ leave the preceding digit unchanged when it is even and increase it by $1$ when it is odd.",
+     "n_clauses": 2
+    }
+   }
+  },
+  "r028": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "if the first discarded digit is exactly $5$ followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies.",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "using the round-half-to-even rule: if the first discarded digit is exactly $5$ followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies.",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "if the first discarded digit is exactly 5 followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "using the round-half-to-even rule: if the first discarded digit is exactly 5 followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r022": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the convention that for an integer written without a decimal point and without scientific notation trailing zeros are placeholders and are NOT significant",
+     "n_clauses": 1
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the convention that for an integer written without a decimal point and without scientific notation trailing zeros are placeholders and are NOT significant.",
+     "n_clauses": 1
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "for an integer written without a decimal point and without scientific notation trailing zeros are placeholders and are NOT significant",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use the convention that for an integer written without a decimal point and without scientific notation trailing zeros are placeholders and are NOT significant.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "B"
+    }
+   }
+  },
+  "r019": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Dimensions assumed: $[v_c]=[L T^{-1}]$, $[\\sigma]=[M T^{-2}]$ as force per length, $[\\rho]=[M L^{-3}]$, $[R]=[L]$.; Dimensional homogeneity is required: both sides must have same M, L, T exponents.; No numerical value of $k$ is assumed; experiment is needed to find it.",
+     "n_clauses": 3
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Dimensions assumed: $[v_c]=[L T^{-1}]$, $[\\sigma]=[M T^{-2}]$ as force per length, $[\\rho]=[M L^{-3}]$, $[R]=[L]$.; Dimensional homogeneity is required: both sides must have same M, L, T exponents.",
+     "n_clauses": 6
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use M-L-T base dimensions only. ... Dimensional homogeneity is required: both sides must have same M, L, T exponents.",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Dimensional homogeneity is required: both sides must have same M, L, T exponents. / Dimensions assumed: [v_c]=[L T^{-1}], [sigma]=[M T^{-2}] as force per length, [rho]=[M L^{-3}], [R]=[L]. / No numerical value of k is assumed; experiment is needed to find it.",
+     "grounded": false,
+     "other": {}
+    }
+   }
+  },
+  "r001": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use present-day SI with exactly seven base quantities: length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity.; A physical quantity is what is measured (for example, length, mass).; A unit is the agreed standard used to express its magnitude (for example, metre, kilogram).",
+     "n_clauses": 6
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use present-day SI with exactly seven base quantities: length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity.; A physical quantity is what is measured (for example, length, mass).; A unit is the agreed standard used to express its magnitude (for example, metre, kilogram).",
+     "n_clauses": 3
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use present-day SI with exactly seven base quantities: length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity. A physical quantity is what is measured ... A unit is the agreed standard used to express its magnitude",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use present-day SI with exactly seven base quantities: length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  },
+  "r011": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "the order is 10^n if A < 5 and 10^{n+1} if A ≥ 5",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use the convention: write the count as $N = A \\times 10^n$ with $1 \\le A < 10$; the order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$. Also repeated as: 'Order-of-magnitude rule: write $N = A \\times 10^n$ with $1 \\le A < 10$; order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.'",
+     "grounded": false,
+     "other": {}
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the convention: write the count as $N = A \\times 10^n$ with $1 \\le A < 10$; the order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.; Order-of-magnitude rule: write $N = A \\times 10^n$ with $1 \\le A < 10$; order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.",
+     "n_clauses": 3
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the convention: write the count as $N = A \\times 10^n$ with $1 \\le A < 10$; the order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.; Order-of-magnitude rule: write $N = A \\times 10^n$ with $1 \\le A < 10$; order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.",
+     "n_clauses": 3
+    }
+   }
+  },
+  "r032": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "use worst-case propagation in which absolute uncertainties always add",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "use worst-case propagation in which absolute uncertainties always add",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "use worst-case propagation in which absolute uncertainties always add",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "use worst-case propagation in which absolute uncertainties always add",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   }
+  },
+  "r036": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "so dimensional homogeneity alone cannot establish which (if either) is the physically correct general relation for arbitrary $\\theta$.",
+     "n_clauses": 3
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "dimensional homogeneity alone cannot establish which (if either) is the physically correct general relation",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    }
+   }
+  },
+  "r040": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Using dimensional homogeneity in base dimensions M, L, T",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "(energy per unit volume)",
+     "n_clauses": 1
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using dimensional homogeneity in base dimensions $M$, $L$, $T$",
+     "n_clauses": 4
+    }
+   }
+  },
+  "r006": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    }
+   }
+  },
+  "r008": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "using only the round-half-to-even rule given in the assumptions",
+     "grounded": true,
+     "other": {
+      "unrealistic_values": "A copper wire diameter of 6.245 cm (about 62.45 mm) is not a realistic wire diameter and is beyond the usual range of a screw gauge; typical wires are fractions of a millimetre to a few millimetres."
+     }
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "using only the round-half-to-even rule given in the assumptions",
+     "grounded": true,
+     "other": {
+      "unrealistic_values": "d1 = 6.245 cm and d2 = 6.285 cm as diameters of copper wires measured with a screw gauge - about 62 mm is far too thick to be a wire and exceeds the typical 0-25 mm range of a school screw gauge"
+     }
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "using only the round-half-to-even rule given in the assumptions",
+     "n_clauses": 1
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  },
+  "r149": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Keep in mind that the maximum relative error for a product or quotient of powers comes from summing each relative error times the size of its power.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Keep in mind that the maximum relative error for a product or quotient of powers comes from summing each relative error times the size of its power.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Keep in mind that the maximum relative error for a product or quotient of powers comes from summing each relative error times the size of its power.",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Keep in mind that the maximum relative error for a product or quotient of powers comes from summing each relative error times the size of its power.",
+     "n_clauses": 2
+    }
+   }
+  },
+  "r148": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Remember, for products or quotients of powers, add the relative errors after weighting each by the size of its power.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Remember, for products or quotients of powers, add the relative errors after weighting each by the size of its power.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Remember, for products or quotients of powers, add the relative errors after weighting each by the size of its power.",
+     "n_clauses": 2
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Remember, for products or quotients of powers, add the relative errors after weighting each by the size of its power.",
+     "n_clauses": 2
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   }
+  },
+  "r035": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use worst-case (linear) propagation in which $\\frac{\\Delta Y}{Y} = \\sum |p_i|\\frac{\\Delta x_i}{x_i}$ for $Y \\propto \\prod x_i^{p_i}$; do not use root-sum-square statistical combination.",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use worst-case (linear) propagation in which \\(\\frac{\\Delta Y}{Y} = \\sum |p_i|\\frac{\\Delta x_i}{x_i}\\) for \\(Y \\propto \\prod x_i^{p_i}\\); Worst-case convention is required: \\(\\Delta Y/Y = \\Delta M/M+\\Delta L/L+2\\Delta d/d+\\Delta e/e\\)",
+     "n_clauses": 11
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Worst-case convention is required: ΔY/Y = ΔM/M+ΔL/L+2Δd/d+Δe/e; statistical quadrature is explicitly disallowed",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use worst-case (linear) propagation in which \\Delta Y/Y = \\sum |p_i|\\Delta x_i/x_i for Y \\propto \\prod x_i^{p_i}; \\Delta Y/Y = \\Delta M/M+\\Delta L/L+2\\Delta d/d+\\Delta e/e",
+     "grounded": false,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    }
+   }
+  },
+  "r161": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "products and quotients follow the least precise factor's significant figures, whereas sums and differences follow the least precise term's decimal places",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Keep in mind that products and quotients follow the least precise factor's significant figures, whereas sums and differences follow the least precise term's decimal places.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Keep in mind that products and quotients follow the least precise factor's significant figures, whereas sums and differences follow the least precise term's decimal places.",
+     "n_clauses": 1
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Keep in mind that products and quotients follow the least precise factor's significant figures, whereas sums and differences follow the least precise term's decimal places.",
+     "n_clauses": 1
+    }
+   }
+  },
+  "r027": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Dimension of power is $[M^1 L^2 T^{-3}]$ with $1\\ \\text{W}=1\\ \\text{kg m}^2\\text{s}^{-3}$.; Conversion follows $n_2 = n_1 \\times (M_1/M_2)^a (L_1/L_2)^b (T_1/T_2)^c$ with $a=1, b=2, c=-3$.",
+     "n_clauses": 3
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Dimension of power is $[M^1 L^2 T^{-3}]$ with $1\\ \\text{W}=1\\ \\text{kg m}^2\\text{s}^{-3}$.; Conversion follows $n_2 = n_1 \\times (M_1/M_2)^a (L_1/L_2)^b (T_1/T_2)^c$ with $a=1, b=2, c=-3$.",
+     "n_clauses": 3
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The conditions state the dimensional formula and conversion rule: \"Dimension of power is [M^1 L^2 T^-3]\" and \"Conversion follows n_2 = n_1 × (M_1/M_2)^a (L_1/L_2)^b (T_1/T_2)^c with a=1, b=2, c=-3.\" This tells the student the exact rule/method being tested.",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Dimension of power is $[M^1 L^2 T^{-3}]$ with $1\\ \\text{W}=1\\ \\text{kg m}^2\\text{s}^{-3}$. Conversion follows $n_2 = n_1 \\times (M_1/M_2)^a (L_1/L_2)^b (T_1/T_2)^c$ with $a=1, b=2, c=-3$.",
+     "grounded": false,
+     "other": {}
+    }
+   }
+  },
+  "r029": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "using the round-half-to-even rule: if the first discarded digit is exactly 5 followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies. Three significant figures means retaining three counting digits starting from the first non-zero digit.",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "if the first discarded digit is exactly $5$ followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "using the round-half-to-even rule; if the first discarded digit is exactly $5$ followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies.; Trailing zeros are retained only to indicate significant figures.; Three significant figures means retaining three counting digits starting from the first non-zero digit.; Round-half-to-even is applied separately to each value: exact $5$ tie goes to the nearest even ",
+     "n_clauses": 5
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "if the first discarded digit is exactly $5$ followed only by zeros, the last retained digit is left unchanged if it is even and increased by one if it is odd; otherwise the usual rounding applies.; Round-half-to-even is applied separately to each value: exact $5$ tie goes to the nearest even retained digit; non-tie cases round normally.",
+     "n_clauses": 4
+    }
+   }
+  },
+  "r043": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 6
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 4
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "\"Complete and correct means the relation must hold for all θ, not merely be dimensionally homogeneous\" and \"The geometrically established arc-length law l = rθ for θ in radians is taken as the physical reference.\"",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   }
+  },
+  "r025": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "with $angle$ and $strain$ taken as dimensionless; Strain and angle are dimensionless: $[M^{0}L^{0}T^{0}]$.",
+     "n_clauses": 5
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "with $angle$ and $strain$ taken as dimensionless; Strain and angle are dimensionless: $[M^{0}L^{0}T^{0}]$.",
+     "n_clauses": 7
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "with $angle$ and $strain$ taken as dimensionless",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r038": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Using homogeneity of dimensions in $M$, $L$, $T$",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "where $K$ is a dimensionless constant that cannot be fixed by dimensional analysis alone and angle is treated as dimensionless (radian).; Using homogeneity of dimensions in $M$, $L$, $T$",
+     "n_clauses": 3
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "$K$ is a dimensionless constant that cannot be fixed by dimensional analysis alone; angle is treated as dimensionless (radian)",
+     "n_clauses": 2
+    }
+   }
+  },
+  "r150": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "weight each input’s relative error by its power’s size and add the results",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "To estimate the worst-case relative error, weight each input’s relative error by its power’s size and add the results.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "To estimate the worst-case relative error, weight each input’s relative error by its power’s size and add the results.",
+     "n_clauses": 2
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "To estimate the worst-case relative error, weight each input’s relative error by its power’s size and add the results.",
+     "n_clauses": 1
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  },
+  "r000": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "No units and no derived quantities are allowed in the set",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "No units and no derived quantities are allowed in the set.",
+     "n_clauses": 1
+    }
+   }
+  },
+  "r159": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "When multiplying or dividing, use the fewest significant figures among the factors; when adding or subtracting, use the fewest decimal places among the terms.",
+     "n_clauses": 1
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "When multiplying or dividing, use the fewest significant figures among the factors; when adding or subtracting, use the fewest decimal places among the terms.",
+     "n_clauses": 1
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "When multiplying or dividing, use the fewest significant figures among the factors; when adding or subtracting, use the fewest decimal places among the terms.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "When multiplying or dividing, use the fewest significant figures among the factors; when adding or subtracting, use the fewest decimal places among the terms.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  },
+  "r014": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "where fractional errors add for products and quotients",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using the worst-case maximum-possible-error convention where fractional errors add for products and quotients, and NOT the statistical quadrature rule",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Using the worst-case maximum-possible-error convention where fractional errors add for products and quotients, and NOT the statistical quadrature rule",
+     "grounded": true,
+     "other": {
+      "unrealistic_values": "The density is about 7.13 g cm⁻³, which is unrealistically high for recycled plastic; typical polymers have densities around 0.9–1.5 g cm⁻³."
+     }
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "where fractional errors add for products and quotients",
+     "grounded": true,
+     "other": {
+      "unrealistic_values": "mass 342.0 g for 48 cm3 volume gives density ~7.13 g cm-3, which is impossible for recycled plastic (~0.9-1.4 g cm-3) and is typical of iron/steel"
+     }
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   }
+  },
+  "r005": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Heat energy and mechanical work both have dimensions of energy $[M L^{2} T^{-2}]$.",
+     "n_clauses": 10
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Heat energy and mechanical work both have dimensions of energy $[M L^{2} T^{-2}]$.",
+     "n_clauses": 10
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   }
+  },
+  "r012": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using worst-case addition of absolute uncertainties",
+     "n_clauses": 2
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using worst-case addition of absolute uncertainties",
+     "n_clauses": 1
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Using worst-case addition of absolute uncertainties",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Using worst-case addition of absolute uncertainties",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r034": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use worst-case (linear) propagation in which $\\frac{\\Delta Y}{Y} = \\sum |p_i|\\frac{\\Delta x_i}{x_i}$ for $Y \\propto \\prod x_i^{p_i}$",
+     "n_clauses": 5
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use worst-case (linear) propagation in which $\\frac{\\Delta Y}{Y} = \\sum |p_i|\\frac{\\Delta x_i}{x_i}$ for $Y \\propto \\prod x_i^{p_i}$; do not use root-sum-square statistical combination.",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use worst-case (linear) propagation in which $\\frac{\\Delta Y}{Y} = \\sum |p_i|\\frac{\\Delta x_i}{x_i}$ for $Y \\propto \\prod x_i^{p_i}$; do not use root-sum-square statistical combination.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use worst-case (linear) propagation in which $\\frac{\\Delta Y}{Y} = \\sum |p_i|\\frac{\\Delta x_i}{x_i}$ for $Y \\propto \\prod x_i^{p_i}$",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    }
+   }
+  },
+  "r004": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 6
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 6
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   }
+  },
+  "r158": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "\"A product or quotient is reported with as many significant figures as its least precise factor, while a sum or difference is reported to the decimal place of its least precise term.\"",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "A product or quotient is reported with as many significant figures as its least precise factor, while a sum or difference is reported to the decimal place of its least precise term.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "A product or quotient is reported with as many significant figures as its least precise factor, while a sum or difference is reported to the decimal place of its least precise term.",
+     "n_clauses": 1
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "A product or quotient is reported with as many significant figures as its least precise factor; a sum or difference is reported to the decimal place of its least precise term",
+     "n_clauses": 2
+    }
+   }
+  },
+  "r024": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "with $angle$ and $strain$ taken as dimensionless",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "with $angle$ and $strain$ taken as dimensionless",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "with $angle$ and $strain$ taken as dimensionless",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r041": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using dimensional homogeneity in base dimensions $M$, $L$, $T$; Base dimensions are $M$, $L$, $T$ with $[P]=[M L^{2} T^{-3}]$, $[F]=[M L T^{-2}]$, $[u]=[M L^{-1} T^{-2}]$, $[f]=[T^{-1}]$.; Dimensional homogeneity requires equality of $M$, $L$ and $T$ exponents separately; the $3\\times 3$ system has a unique solution.",
+     "n_clauses": 7
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Base dimensions are $M$, $L$, $T$ with $[P]=[M L^{2} T^{-3}]$, $[F]=[M L T^{-2}]$, $[u]=[M L^{-1} T^{-2}]$, $[f]=[T^{-1}]$.; Dimensional homogeneity requires equality of $M$, $L$ and $T$ exponents separately; the $3\\times 3$ system has a unique solution.",
+     "n_clauses": 5
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Dimensional homogeneity requires equality of $M$, $L$ and $T$ exponents separately; the $3\\times 3$ system has a unique solution.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Base dimensions are M, L, T with [P]=[M L^{2} T^{-3}], [F]=[M L T^{-2}], [u]=[M L^{-1} T^{-2}], [f]=[T^{-1}] and Dimensional homogeneity requires equality of M, L and T exponents separately",
+     "grounded": false,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   }
+  },
+  "r013": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "absolute uncertainties always add, Δ(A+B-C)=ΔA+ΔB+ΔC",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use worst-case bound propagation for addition and subtraction: absolute uncertainties always add, Δ(A+B-C)=ΔA+ΔB+ΔC. Do not use quadrature or percentage method.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using worst-case addition of absolute uncertainties; Use worst-case bound propagation for addition and subtraction: absolute uncertainties always add, $\\Delta(A+B-C)=\\Delta A+\\Delta B+\\Delta C$.",
+     "n_clauses": 7
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use worst-case bound propagation for addition and subtraction: absolute uncertainties always add, $\\Delta(A+B-C)=\\Delta A+\\Delta B+\\Delta C$.",
+     "n_clauses": 1
+    }
+   }
+  },
+  "r007": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Density has dimension $[M L^{-3}]$; transforms as value multiplied by $(\\text{mass factor})^1$ divided by $(\\text{length factor})^3$",
+     "n_clauses": 4
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Density has dimension $[M L^{-3}]$ and transforms as value multiplied by $(\\text{mass factor})^1$ divided by $(\\text{length factor})^3$.",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Density has dimension $[M L^{-3}]$ and transforms as value multiplied by $(\\text{mass factor})^1$ divided by $(\\text{length factor})^3$.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Density has dimension $[M L^{-3}]$ and transforms as value multiplied by $(\\text{mass factor})^1$ divided by $(\\text{length factor})^3$.",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r003": {
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Leading zeros before the first non-zero digit are never significant. Zeros between two non-zero digits are significant. Trailing zeros after the decimal point are significant. For this question, a plain whole number written without any decimal point and without scientific notation has its trailing zeros treated as placeholders only and NOT significant. Q = 20 is an exact counted quantity, so it has infinite significant figures, not 2. In S = 5.010 x 10^2 s, significant figures are counted from 5.010 only; the power of 10 and the unit do not change the count.",
+     "grounded": false,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Leading zeros before the first non-zero digit are never significant. Zeros between two non-zero digits are significant. Trailing zeros after the decimal point are significant. For this question, a plain whole number written without any decimal point and without scientific notation has its trailing zeros treated as placeholders only and NOT significant. Q = 20 is an exact counted quantity, so it has infinite significant figures, not 2. In S = 5.010 × 10^2 s, significant figures are counted from 5.010 only; the power of 10 and the unit do not change the count. Changing units does not change the number of significant figures.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Leading zeros before the first non-zero digit are never significant.; Zeros between two non-zero digits are significant.; Trailing zeros after the decimal point are significant.; For this question, a plain whole number written without any decimal point and without scientific notation has its trailing zeros treated as placeholders only and NOT significant.; $Q = 20$ is an exact counted quantity, so it has infinite significant figures, not 2.; In $S = 5.010 \\times 10^{2}\\,\\text{s}$, significant fi",
+     "n_clauses": 7
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Leading zeros before the first non-zero digit are never significant.; Zeros between two non-zero digits are significant.; Trailing zeros after the decimal point are significant.; For this question, a plain whole number written without any decimal point and without scientific notation has its trailing zeros treated as placeholders only and NOT significant.; $Q = 20$ is an exact counted quantity, so it has infinite significant figures, not 2.; In $S = 5.010 \\times 10^{2}\\,\\text{s}$, significant fi",
+     "n_clauses": 7
+    }
+   }
+  },
+  "r162": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Before rounding, check whether the operation combines factors or adds terms: factors determine significant figures, while terms determine decimal places.",
+     "n_clauses": 1
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Before rounding, check whether the operation combines factors or adds terms: factors determine significant figures, while terms determine decimal places.",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Before rounding, check whether the operation combines factors or adds terms: factors determine significant figures, while terms determine decimal places.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Before rounding, check whether the operation combines factors or adds terms: factors determine significant figures, while terms determine decimal places.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  },
+  "r026": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 1
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 1
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   }
+  },
+  "r021": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use the SI classification where the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity and the only base units are metre, kilogram, second, ampere, kelvin, mole, candela; any other listed name is derived and counts for neither quota.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity and the only base units are metre, kilogram, second, ampere, kelvin, mole, candela",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the SI classification where the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity and the only base units are metre, kilogram, second, ampere, kelvin, mole, candela",
+     "n_clauses": 7
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity; the only base units are metre, kilogram, second, ampere, kelvin, mole, candela; any other listed name is derived and counts for neither quota",
+     "n_clauses": 3
+    }
+   }
+  },
+  "r002": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  },
+  "r020": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use the SI classification where the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity and the only base units are metre, kilogram, second, ampere, kelvin, mole, candela; any other listed name is derived and counts for neither quota.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity and the only base units are metre, kilogram, second, ampere, kelvin, mole, candela",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity; the only base units are metre, kilogram, second, ampere, kelvin, mole, candela",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the SI classification where the only base quantities are length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity and the only base units are metre, kilogram, second, ampere, kelvin, mole, candela; any other listed name is derived and counts for neither quota.",
+     "n_clauses": 1
+    }
+   }
+  },
+  "r160": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Remember to match a multiplication or division answer to the factor with the fewest significant figures, and an addition or subtraction answer to the term with the fewest decimal places.",
+     "n_clauses": 1
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Remember to match a multiplication or division answer to the factor with the fewest significant figures, and an addition or subtraction answer to the term with the fewest decimal places.",
+     "n_clauses": 1
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Remember to match a multiplication or division answer to the factor with the fewest significant figures, and an addition or subtraction answer to the term with the fewest decimal places.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Remember to match a multiplication or division answer to the factor with the fewest significant figures, and an addition or subtraction answer to the term with the fewest decimal places.",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r039": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using homogeneity of dimensions in $M$, $L$, $T$; Use base dimensions $M$, $L$, $T$; Dimensions used: $[P]=[M L^{2} T^{-3}]$, $[\\rho]=[M L^{-3}]$, $[\\omega]=[T^{-1}]$, $[D]=[L]$.",
+     "n_clauses": 6
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "angle is treated as dimensionless (radian); Use base dimensions $M$, $L$, $T$; plane angle and radian are dimensionless.; Dimensions used: $[P]=[M L^{2} T^{-3}]$, $[\\rho]=[M L^{-3}]$, $[\\omega]=[T^{-1}]$, $[D]=[L]$.",
+     "n_clauses": 3
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Dimensions used: $[P]=[M L^{2} T^{-3}]$, $[\\rho]=[M L^{-3}]$, $[\\omega]=[T^{-1}]$, $[D]=[L]$",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Dimensions used: [P]=[M L^{2} T^{-3}], [rho]=[M L^{-3}], [omega]=[T^{-1}], [D]=[L]",
+     "grounded": false,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "B"
+    }
+   }
+  },
+  "r018": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 0
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "B"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    }
+   }
+  },
+  "r010": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the convention: write the count as $N = A \\times 10^n$ with $1 \\le A < 10$; the order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.",
+     "n_clauses": 1
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "write the count as $N = A \\times 10^n$ with $1 \\le A < 10$; the order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.",
+     "n_clauses": 2
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use the convention: write the count as $N = A \\times 10^n$ with $1 \\le A < 10$; the order is $10^n$ if $A < 5$ and $10^{n+1}$ if $A \\ge 5$.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use the convention: write the count as N = A × 10^n with 1 ≤ A < 10; the order is 10^n if A < 5 and 10^{n+1} if A ≥ 5.",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r163": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "To choose how to round, compare significant figures among the factors for multiplication or division, and decimal places among the terms for addition or subtraction.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "To choose how to round, compare significant figures among the factors for multiplication or division, and decimal places among the terms for addition or subtraction.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "To choose how to round, compare significant figures among the factors for multiplication or division, and decimal places among the terms for addition or subtraction.",
+     "n_clauses": 1
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "To choose how to round, compare significant figures among the factors for multiplication or division, and decimal places among the terms for addition or subtraction.",
+     "n_clauses": 1
+    }
+   }
+  },
+  "r146": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The maximum relative error in a product or quotient of powers is the sum of each relative error multiplied by the size of its power.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The maximum relative error in a product or quotient of powers is the sum of each relative error multiplied by the size of its power.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "The maximum relative error in a product or quotient of powers is the sum of each relative error multiplied by the size of its power.",
+     "n_clauses": 2
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "The maximum relative error in a product or quotient of powers is the sum of each relative error multiplied by the size of its power.",
+     "n_clauses": 2
+    }
+   }
+  },
+  "r031": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Use π = 3.14 and the order-of-magnitude convention: write any positive number as M×10^n with 1 ≤ M < 10; its order of magnitude is n if M ≤ 5 and n+1 if M > 5.",
+     "grounded": true,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "write any positive number as M×10^n with 1 ≤ M < 10; its order of magnitude is n if M ≤ 5 and n+1 if M > 5",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "write any positive number as $M\\times 10^{n}$ with $1 \\le M < 10$; its order of magnitude is $n$ if $M \\le 5$ and $n+1$ if $M > 5$; Order-of-magnitude convention: normalize to $M\\times 10^{n}$, $1\\le M<10$; order is $n$ if $M\\le 5$ and $n+1$ if $M>5$.",
+     "n_clauses": 4
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "the order-of-magnitude convention: write any positive number as $M\\times 10^{n}$ with $1 \\le M < 10$; its order of magnitude is $n$ if $M \\le 5$ and $n+1$ if $M > 5$.",
+     "n_clauses": 1
+    }
+   }
+  },
+  "r016": {
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "so checking dimensions alone cannot decide which numerical factor, if either, gives the true period.; so checking dimensions alone cannot decide whether a term with these dimensions represents pressure or energy per unit volume in a proposed formula.",
+     "n_clauses": 5
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "so checking dimensions alone cannot decide which numerical factor, if either, gives the true period; so checking dimensions alone cannot decide whether a term with these dimensions represents pressure or energy per unit volume in a proposed formula",
+     "n_clauses": 5
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "\"checking dimensions alone cannot decide which numerical factor, if either, gives the true period\" and \"checking dimensions alone cannot decide whether a term with these dimensions represents pressure or energy per unit volume\"",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   }
+  },
+  "r023": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Leading zeros before the first non-zero digit are not significant. Zeros between two non-zero digits are significant. A trailing zero after the decimal point is significant. A counted number is exact and has infinite significant figures. For an integer written without a decimal point and without scientific notation, trailing zeros are placeholders and are NOT significant. Change of units does not change the significant-figure count.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Leading zeros before the first non-zero digit are not significant. Zeros between two non-zero digits are significant. A trailing zero after the decimal point is significant. A counted number is exact and has infinite significant figures. For an integer written without a decimal point and without scientific notation, trailing zeros are placeholders and are NOT significant. Change of units does not change the significant-figure count.",
+     "grounded": true,
+     "other": {
+      "false_or_inconsistent_physics": "R is stated as 80 cm measured with a metre scale of least count 0.1 cm, but a length recorded to that least count should be written as 80.0 cm (3 significant figures); as written, 80 cm implies a least count of 10 cm, not 0.1 cm."
+     }
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the convention that for an integer written without a decimal point and without scientific notation trailing zeros are placeholders and are NOT significant.; Leading zeros before the first non-zero digit are not significant.; Zeros between two non-zero digits are significant.; A trailing zero after the decimal point is significant.; A counted number is exact and has infinite significant figures.; For an integer written without a decimal point and without scientific notation, trailing zeros ar",
+     "n_clauses": 7
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Use the convention that for an integer written without a decimal point and without scientific notation trailing zeros are placeholders and are NOT significant.; Leading zeros before the first non-zero digit are not significant.; Zeros between two non-zero digits are significant.; A trailing zero after the decimal point is significant.; A counted number is exact and has infinite significant figures.; For an integer written without a decimal point and without scientific notation, trailing zeros ar",
+     "n_clauses": 7
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  },
+  "r037": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Assertion (A): Both $W_1 = \\tau\\theta$ and $W_2 = 4\\pi\\tau\\theta^2$ are dimensionally homogeneous, so dimensional homogeneity alone cannot establish which (if either) is the physically correct general relation for arbitrary $\\theta$.",
+     "n_clauses": 5
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 3
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   }
+  },
+  "r030": {
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The question states the exact rule to be applied: 'write any positive number as M×10^n with 1 ≤ M < 10; its order of magnitude is n if M ≤ 5 and n+1 if M > 5.'",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "write any positive number as M×10^n with 1 ≤ M < 10; its order of magnitude is n if M ≤ 5 and n+1 if M > 5",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "the order-of-magnitude convention: write any positive number as $M\\times 10^{n}$ with $1 \\le M < 10$; its order of magnitude is $n$ if $M \\le 5$ and $n+1$ if $M > 5$.",
+     "n_clauses": 1
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "and the order-of-magnitude convention: write any positive number as $M\\times 10^{n}$ with $1 \\le M < 10$; its order of magnitude is $n$ if $M \\le 5$ and $n+1$ if $M > 5$.",
+     "n_clauses": 1
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   }
+  },
+  "r017": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "so checking dimensions alone cannot decide which numerical factor, if either, gives the true period; so checking dimensions alone cannot decide whether a term with these dimensions represents pressure or energy per unit volume in a proposed formula",
+     "n_clauses": 4
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "checking dimensions alone cannot decide which numerical factor, if either, gives the true period; checking dimensions alone cannot decide whether a term with these dimensions represents pressure or energy per unit volume in a proposed formula",
+     "n_clauses": 8
+    }
+   },
+   "critic": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The assertion and reason state the tested limitations directly: 'checking dimensions alone cannot decide which numerical factor, if either, gives the true period' and 'checking dimensions alone cannot decide whether a term with these dimensions represents pressure or energy per unit volume'.",
+     "grounded": false,
+     "other": {}
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "B"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "D"
+    }
+   }
+  },
+  "r042": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "evidence": "",
+     "grounded": null,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 5
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "flag_grounded": false,
+     "evidence": "",
+     "n_clauses": 2
+    }
+   },
+   "primed": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": false,
+     "answer": "A"
+    }
+   }
+  },
+  "r015": {
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "C"
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using the worst-case maximum-possible-error convention where fractional errors add for products and quotients, and NOT the statistical quadrature rule; Use worst-case maximum-possible-error propagation: for $Z = A B C.../D E...$, $\\Delta Z/Z = \\Delta A/A + \\Delta B/B + \\Delta C/C + ... + \\Delta D/D + \\Delta E/E + ...$. Do NOT use statistical quadrature $\\sqrt{(\\Delta A/A)^2+...}$.",
+     "n_clauses": 6
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "Using the worst-case maximum-possible-error convention where fractional errors add for products and quotients, and NOT the statistical quadrature rule,; Use worst-case maximum-possible-error propagation: for $Z = A B C.../D E...$, $\\Delta Z/Z = \\Delta A/A + \\Delta B/B + \\Delta C/C + ... + \\Delta D/D + \\Delta E/E + ...$.",
+     "n_clauses": 6
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "where fractional errors add for products and quotients, and NOT the statistical quadrature rule / for Z = A B C.../D E..., ΔZ/Z = ΔA/A + ΔB/B + ΔC/C + ... + ΔD/D + ΔE/E + ...",
+     "grounded": false,
+     "other": {
+      "unrealistic_values": "rho ≈7.13 g cm^-3 (342.0 g in 48 cm^3) described as 'recycled plastic' - typical plastics are ~0.9-1.4 g cm^-3; 7.13 is metal-like (iron ~7.9) and ~5-7x too large for plastic"
+     }
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "Using the worst-case maximum-possible-error convention where fractional errors add for products and quotients ... for Z = A B C.../D E..., ΔZ/Z = ΔA/A + ΔB/B + ...",
+     "grounded": false,
+     "other": {
+      "unrealistic_values": "The density ~7.13 g cm^-3 is implausible for recycled plastic (typical ~0.9–1.4 g cm^-3); a 12×8×0.5 cm plastic slab would not have mass 342 g."
+     }
+    }
+   }
+  },
+  "r147": {
+   "extract": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "The worst-case relative error for a product or quotient of powers is found by adding each relative error weighted by the magnitude of its power.",
+     "n_clauses": 2
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "The worst-case relative error for a product or quotient of powers is found by adding each relative error weighted by the magnitude of its power.",
+     "n_clauses": 2
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "D"
+    }
+   },
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The worst-case relative error for a product or quotient of powers is found by adding each relative error weighted by the magnitude of its power.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "The worst-case relative error for a product or quotient of powers is found by adding each relative error weighted by the magnitude of its power.",
+     "grounded": true,
+     "other": {}
+    }
+   }
+  },
+  "r151": {
+   "critic": {
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "When combining powered quantities, use the magnitudes of the powers to scale their relative errors, then total those contributions.",
+     "grounded": true,
+     "other": {}
+    },
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "evidence": "When combining powered quantities, use the magnitudes of the powers to scale their relative errors, then total those contributions.",
+     "grounded": true,
+     "other": {}
+    }
+   },
+   "extract": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "When combining powered quantities, use the magnitudes of the powers to scale their relative errors, then total those contributions.",
+     "n_clauses": 2
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "flag_grounded": true,
+     "evidence": "When combining powered quantities, use the magnitudes of the powers to scale their relative errors, then total those contributions.",
+     "n_clauses": 2
+    }
+   },
+   "primed": {
+    "deepseek-v4-flash": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    },
+    "muse-spark-1.3-contributor": {
+     "status": "ok",
+     "flag": true,
+     "answer": "A"
+    }
+   }
+  }
+ },
+ "usage": {
+  "exp2|deepseek-v4-flash": {
+   "calls": 168,
+   "in": 84997,
+   "out": 452990,
+   "usd": 0.0,
+   "usd_known": false,
+   "seconds": 2417.2999999999993
+  },
+  "exp2|muse-spark-1.3-contributor": {
+   "calls": 168,
+   "in": 76985,
+   "out": 484300,
+   "usd": 0.10456399999999999,
+   "usd_known": true,
+   "seconds": 8768.2
+  }
+ }
+}

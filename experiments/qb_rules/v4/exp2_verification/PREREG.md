@@ -51,5 +51,30 @@ reported prices (`ledger/prices.json`).
 - One revision per prompt, recorded below with its reason, before the test split is run.
 - No changes to the corpus, construct statements, models or thresholds.
 
-## Revisions after dev
-(none yet)
+## Revisions after dev (recorded 2026-10-13, before any test-split call)
+
+**What the dev run showed** (`runs/dev.json`, `runs/dev.analysis.json`):
+- All four leak checks found every dev leak: Muse and DeepSeek, critic and extract.
+- False alarms on clean hidden readings were high: Muse critic 4/16, Muse extract 7/16, DeepSeek critic 10/16,
+  DeepSeek extract 10/16.
+- Reading the quoted evidence, most alarms are not plain checker errors:
+  - **Required conventions.** The ambiguous conventions an item must state (order-of-magnitude rounding, trailing zeros
+    of integers, tie-breaking in rounding) were inside my T statements. My labels, however, treated stating them as
+    legitimate. The checks were never told what an item may state.
+  - **Two UM-19 items** (v1, v2fresh) state "checking dimensions alone cannot decide …" in the stem. That arguably IS
+    the tested knowledge, and my labels did not code it as LEAK. The ground truth for these is contested; the owner's
+    audit may settle it.
+  - **UM-16 "using dimensional homogeneity".** This names the method in the request; I count that as allowed.
+
+**Revision (one, applied to both critic and extract):**
+- `constructs.py` gains `MAY_STATE` per rule, the allowed conventions and instructions.
+- The T statements of UM-05, UM-06 and UM-12 are narrowed so that a stated convention is not tested knowledge.
+- Both prompts now receive `MAY_STATE` and are told not to flag it.
+- The pre-registered versions are kept as `constructs_v1_prereg.py` and `checks_v1_prereg.py`.
+
+**This is a deviation.** The pre-registration said construct statements would not change. It is disclosed here and
+made before the test split was run. `primed` and `solve` are unchanged. Corpus, labels, models and thresholds are
+unchanged.
+
+The dev split is re-run with the revision (`runs/dev_r1.json`) for information only. No further revision is allowed
+whatever it shows.

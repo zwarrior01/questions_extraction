@@ -45,7 +45,8 @@ def swapped(row):
     return (row["key_index"] + 1) % 4
 
 
-def main(split):
+def main(split, tag=None):
+    tag = tag or split
     rows = [r for r in json.loads((HERE / "corpus.json").read_text()) if r["split"] == split]
     models = CHEAP + ([STRONG] if split == "test" else [])
     jobs = []
@@ -68,13 +69,13 @@ def main(split):
         out.setdefault(uid, {}).setdefault(check, {})[model] = r
     code = {f: hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:12] for f in ("checks.py", "constructs.py", "corpus.py", "run.py")}
     (HERE / "runs").mkdir(exist_ok=True)
-    (HERE / "runs" / f"{split}.json").write_text(json.dumps({"split": split, "code": code, "seconds": round(time.time() - t0), "results": out,
+    (HERE / "runs" / f"{tag}.json").write_text(json.dumps({"split": split, "code": code, "seconds": round(time.time() - t0), "results": out,
                                                              "usage": llm.usage_summary()}, indent=1, ensure_ascii=False))
-    measure.log_ai_calls("exp2", split, llm.USAGE)
+    measure.log_ai_calls("exp2", tag, llm.USAGE)
     errs = sum(1 for _, _, _, r in res if r.get("status") != "ok")
     print(split, len(jobs), "jobs", errs, "not ok", round(time.time() - t0), "s")
     print(json.dumps(llm.usage_summary(), indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
