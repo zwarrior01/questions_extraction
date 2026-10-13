@@ -76,6 +76,7 @@ const ITEMS = __ITEMS__;
 const SHEET = "__SHEET__";
 const STORE = "qbsheet:" + SHEET;
 const CODES = __CODES__;
+const VERDICTS = __VERDICTS__;
 let st = {started: new Date().toISOString(), cur: 0, r: {}};
 try { const s = localStorage.getItem(STORE); if (s) st = JSON.parse(s); } catch (e) {}
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} }
@@ -84,7 +85,7 @@ let lastInput = Date.now();
 ["mousemove","keydown","click","scroll","touchstart"].forEach(e => addEventListener(e, () => lastInput = Date.now(), {passive:true}));
 setInterval(() => { if (document.visibilityState === "visible" && Date.now() - lastInput < 120000) { rec(ITEMS[st.cur].id).active_seconds += 1; if (Date.now() % 10000 < 1000) save(); } }, 1000);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function complete(it){ const r = st.r[it.id]; return r && r.verdict && (it.kind === "template" || r.key_correct); }
+function complete(it){ const r = st.r[it.id]; return r && r.verdict && (it.kind === "template" || it.kind === "card" || r.key_correct); }
 function dots(){ document.getElementById("dots").innerHTML = ITEMS.map((it,i) => `<div class="dot ${complete(it)?'done':''} ${i===st.cur?'cur':''}" onclick="go(${i})">${i+1}</div>`).join(""); }
 function radio(name, vals, cur){ return vals.map(v => `<label class="r"><input type="radio" name="${name}" value="${esc(v)}" ${cur===v?'checked':''}> ${esc(v)}</label>`).join(""); }
 function render(){
@@ -92,7 +93,9 @@ function render(){
   let body = `<div class="card"><div class="muted small">Item ${st.cur+1} of ${ITEMS.length} &middot; <span class="chip">${esc(it.id)}</span>
     ${it.rule?`<span class="chip">${esc(it.rule)}</span>`:""}${it.target_level?`<span class="chip">target ${esc(it.target_level)}</span>`:""}</div>
     ${it.skill?`<p class="small"><b>Intended skill:</b> ${esc(it.skill)}</p>`:""}${it.context?`<p class="small">${esc(it.context)}</p>`:""}`;
-  if (it.kind === "template") {
+  if (it.kind === "card") {
+    body += `<table>${it.fields.map(f => `<tr><th>${esc(f[0])}</th><td>${Array.isArray(f[1]) ? f[1].map(x => esc(x)).join("<br>") : esc(f[1])}</td></tr>`).join("")}</table></div>`;
+  } else if (it.kind === "template") {
     body += `<pre class="tpl">${esc(it.template)}</pre>${it.slots?`<p class="small muted">Slots filled by code: ${it.slots.map(s=>`<span class="chip">{${esc(s)}}</span>`).join("")}</p>`:""}
       ${it.examples?`<p class="small"><b>Filled examples</b></p>`+it.examples.map(e=>`<p>${esc(e)}</p>`).join(""):""}</div>`;
   } else {
@@ -100,10 +103,11 @@ function render(){
       const L = "ABCD"[i]; return `<button class="opt ${r.chosen===L?'sel':''} ${r.key_shown&&it.key===L?'key':''}" onclick="choose('${L}')"><b>${L}.</b> ${esc(o)}</button>`; }).join("")
       + `<div class="bar">${r.key_shown?`<span>Key: <b>${esc(it.key)}</b>${r.chosen?` &middot; your answer: <b>${r.chosen}</b>`:""}</span>`:`<button onclick="showKey()">Show key</button><span class="muted small">Optional: pick your own answer first.</span>`}</div></div>`;
   }
-  body += `<div class="card">` + (it.kind === "template" ? "" : `<fieldset><legend>Is the key correct?</legend>${radio("key_correct", ["yes","no","unsure"], r.key_correct)}</fieldset>`)
-    + `<fieldset><legend>Verdict</legend>${radio("verdict", ["accept","minor edit","major edit","reject"], r.verdict)}</fieldset>
+  const plain = it.kind === "template" || it.kind === "card";
+  body += `<div class="card">` + (plain ? "" : `<fieldset><legend>Is the key correct?</legend>${radio("key_correct", ["yes","no","unsure"], r.key_correct)}</fieldset>`)
+    + `<fieldset><legend>Verdict</legend>${radio("verdict", VERDICTS, r.verdict)}</fieldset>
     <fieldset><legend>Defects (tick all that apply)</legend>${CODES.map(c => `<label class="c"><input type="checkbox" value="${c[0]}" ${r.codes.includes(c[0])?'checked':''}><span><b>${c[0]}</b> ${esc(c[1])}</span></label>`).join("")}</fieldset>`
-    + (it.kind === "template" ? "" : `<fieldset><legend>Level you judge</legend>${radio("level", ["L1","L2","L3","L4","L5"], r.level)}</fieldset>`)
+    + (plain ? "" : `<fieldset><legend>Level you judge</legend>${radio("level", ["L1","L2","L3","L4","L5"], r.level)}</fieldset>`)
     + `<fieldset><legend>Note (what is wrong, or what you would change)</legend><textarea id="note">${esc(r.note||"")}</textarea></fieldset></div>`;
   document.getElementById("item").innerHTML = body;
   document.querySelectorAll("#item input[type=radio]").forEach(e => e.onchange = () => { rec(it.id)[e.name] = e.value; save(); dots(); status(); });
@@ -139,12 +143,12 @@ def skill_of(rule):
     return f"{r['topic']}: {r['micro_skill']} (main misconception: {r['misconception']})" if r else ""
 
 
-def build(items, out, sheet, title, intro):
+def build(items, out, sheet, title, intro, codes=None, verdicts=None):
     for it in items:
         if it.get("rule") and not it.get("skill"):
             it["skill"] = skill_of(it["rule"])
     page = (PAGE.replace("__TITLE__", title).replace("__SHEET__", sheet).replace("__INTRO__", intro)
-            .replace("__CODES__", json.dumps(CODES)).replace("__ITEMS__", json.dumps(items, ensure_ascii=False).replace("</", "<\\/")))
+            .replace("__CODES__", json.dumps(codes or CODES)).replace("__VERDICTS__", json.dumps(verdicts or ["accept", "minor edit", "major edit", "reject"])).replace("__ITEMS__", json.dumps(items, ensure_ascii=False).replace("</", "<\\/")))
     Path(out).write_text(page)
 
 
