@@ -18,6 +18,12 @@ Every claim carries one of these labels:
 
 ---
 
+> **Erratum (2026-10-13, after commit 1197a83).** The figure "LLM critics found 0 of 14 real leaks phrased as
+> conditions" (Sections 0 and 1) is void: those critic calls had failed with API spending-cap errors that were counted
+> as "no leak found". See the erratum in `v3/REPORT.md`. Whether LLM critics catch real leaks is being re-measured in
+> `v4/exp2_verification/`. The other evidence cited for "judges miss leaks" (v2's skill judge passing leaking items)
+> stands, but is weaker on its own.
+
 ## 0. Bottom line
 
 1. **A "self-expanding teacher" is not achievable reliably with current methods if it means autonomous. A version

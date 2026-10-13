@@ -190,6 +190,15 @@ and each became an offline test or a constraint.
 
 ### 4.2 Leak detection, measured honestly
 
+> **Erratum (2026-10-13, found during the validation experiments).** The critic-on-pilot figures (2/6 hidden, 0/14
+> shown) are **void**. In `runs/critic_on_pilot.json`, 15 of 23 hidden-reading calls and all 23 shown-reading calls
+> returned a Gemini HTTP 429 "spending cap exceeded" error, and the analysis counted an error as "no leak found".
+> What remains valid: the v2 skill judge passed leaking items (v2's own run files), and on paraphrased leaks the critic
+> flagged 39/42. Whether an LLM critic detects real, condition-phrased leaks is **not established**; it is re-measured
+> in `../v4/exp2_verification/`. Separately, v3's `decide()` treats a critic call that errored as a pass (fail-open).
+> No critic call errored in the v3 evaluation run (`runs/eval.json`: 0 errors), so the v3 results are unaffected, but
+> the defect is real; new code fails closed.
+
 | Test | Deterministic patterns | Gemini critic |
 |---|---|---|
 | Leak hints written by another vendor (GPT-6 Luna), 42 inserted sentences | 11/42 | 39/42 |
