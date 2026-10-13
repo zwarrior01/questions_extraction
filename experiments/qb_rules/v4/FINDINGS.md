@@ -200,3 +200,88 @@ decisions before Stage 2 (`plan.md` §0):
 2. Text-only items, plus a free-body-diagram pilot.
 3. Verifier models without Gemini.
 4. Syllabus edges: LOM-08, 32, 37, 38.
+
+## Exp 2: which checks are reliable? (pre-registered, `exp2_verification/PREREG.md`)
+
+**Models:** Muse Spark 1.3 Contributor; DeepSeek-v4-flash; GPT-5.6 Terra (test split only). No Gemini.
+
+**Deviation 1** (disclosed in PREREG before the test run). After dev, `MAY_STATE` conventions were added to the
+construct statements, and three T statements were narrowed (UM-05, 06, 12).
+
+**Deviation 2** (operational). DeepSeek's account ran out of credit during the test run (HTTP 402). Fail-closed
+handling recorded 303 checks as errors, none as passes. DeepSeek results cover only about 46% of test readings, a random
+subset because jobs were shuffled. Muse and Terra are complete.
+
+**[Measured] Key check: blind solve, test split.**
+- Muse alone flagged 72/72 items whose key had been swapped to a computed misconception answer, and 0/72 correct keys.
+  Terra gave the same result.
+- In other words, Muse solved all 72 L2–L3 Units and Measurements items correctly.
+- H5 is met.
+- Cost: Muse $0.02 per 100 items (9 s each); Terra $0.17 per 100 (2 s each).
+- **Not tested:** L4–L5 items, multi-step mechanics, items with figures.
+
+**[Measured] Leak checks, test split** (`runs/test.analysis.json`). "Real" leaks are agent-labelled; paraphrases are
+leaks by construction (but see the caveat below).
+
+| Check | Real leaks, hidden reading (n=15) | Paraphrased leaks (n=30) | False alarms, clean hidden (n=57) | Cost per 100 |
+|---|---|---|---|---|
+| Muse critic | 12/15 = 0.80 | 20/30 = 0.67 | 2/57 = 0.04 | $0.05 |
+| Muse extract | 13/15 = 0.87 | 19/30 = 0.63 | 5/57 = 0.09 | $0.07 |
+| Terra critic | 10/15 = 0.67 | 26/30 = 0.87 | 1/57 = 0.02 | $0.31 |
+| Terra extract | 13/15 = 0.87 | 18/30 = 0.60 | 7/57 = 0.12 | $0.59 |
+| Muse primed solver | 13/15 | 27/30 | 20/57 = 0.35 | $0.08 |
+
+Wilson 95% intervals are in the analysis file. With n=15 they are wide: about ±0.2.
+
+**Pre-registered outcomes:**
+- **No leak check qualifies as a gate.** Paraphrase recall is below 0.80 for every check except Terra critic, and Terra
+  critic misses on real leaks.
+- **Reviewer aids:** Muse critic, Muse extract, Terra critic and Terra extract.
+- **H1 met.** A cheap critic catches real leaks: Muse 0.80.
+- **H2 not supported.** Extract and critic are about equal.
+- **H3 not supported.** The stronger model is not better on real leaks.
+- **H4.** The primed solver separates leak from clean on recall-minus-FP, but its 35% false-alarm rate makes it
+  unusable.
+- **H5 met.**
+
+**Caveats that matter:**
+- **The paraphrase "truth by construction" is partly wrong.**
+  - All 6 dim_equiv hints state the definition of equal dimensions, not the tested formulas.
+  - 2 dim_const hints describe the other rule (UM-14 vs UM-15).
+  - Excluding those 8 (post hoc, exploratory), Muse critic OR extract finds 20/22 paraphrases.
+- **The 2 dim_power paraphrase misses** ("equate the powers of M, L, T") look like my `MAY_STATE` revision being too
+  permissive for UM-16. That is an error in the construct card, not the checker.
+- **Clean shown-reading false alarms are high** (36–64%) on v2 items, whose assumption lists contain many conventions.
+  My labels may be lenient there.
+- **All real-leak truth is my labelling.** The owner's Exp 0 audit covers 26 of these items.
+
+**What this changes** [agent judgement]:
+- The earlier conclusion "LLM critics cannot detect leaks" rested on void data and is withdrawn.
+- Given a precise construct card (tested knowledge plus allowed conventions), a cheap Muse critic finds most real
+  leaks at a low false-alarm rate. It is still not reliable enough to replace construction plus template review. Use it
+  as a pre-screen on templates and new item models, and as a sampling filter at scale.
+- The construct card turned out to be the decisive input: both the dev false alarms and the dim_power misses were card
+  errors. This is the document the owner approves at Gate 1.
+- A stronger model is not justified for leak or key checks on this material. It may be justified for L4–L5 key
+  checks; that is untested.
+
+## Costs recorded so far (`ledger/ledger.jsonl`; reported prices are unverified)
+
+**AI calls in experiment code: $2.49.**
+
+| Item | Calls | Cost |
+|---|---|---|
+| Exp 1, Muse | 53 | $0.04 |
+| Exp 2, Muse | 876 | $0.51 |
+| Exp 2, DeepSeek | 574 successful | $0.49 |
+| Exp 2, Terra | 408 | $1.44 |
+
+**Agent work** (Claude Opus 5.5, API-equivalent at reported prices; the subscription billing may differ):
+
+| Work | Turns | Output tokens | Cache reads | Approx. cost | Notes |
+|---|---|---|---|---|---|
+| Main agent, this validation session | 115 | 137k | 27.1M | $10.2 | |
+| Coverage audit subagent | | | 8.4M | about $3.8 | 257k total tokens; 17.6 min |
+| Laws of Motion Stage 1 subagent | | | 15.8M | about $5.8 | 322k total tokens; 23.4 min |
+
+**Owner review time: 0 so far.** Four sheets are pending, each with its own timer.
