@@ -117,3 +117,86 @@ list without arm labels):
 - Structural diversity comes only from the generator. Neither arm changes it.
 - **Pending:** your review of the 34 templates (`review/templates_sheet.html`) and of 16 blind items
   (`review/items_sheet.html`). Your template review time is the key cost measurement.
+
+## Calculation-engine coverage vs question-design coverage of the 68 rules (independent agent audit)
+
+Method: a fresh subagent that did not build v3 and was not told my earlier "~7 engines cover 66/68" estimate. It scored
+every rule on both axes separately, ran probes for 49 of 68 scores, and wrote `coverage_audit/coverage_68.{json,md}`
+and `scratch/`. Cost: 63 turns, 8.4M cache reads, about 257k total tokens (harness count), 17.6 minutes.
+
+**[Measured, by the audit's own probes; scores are the audit agent's judgement]**
+
+| Axis | Score | Count |
+|---|---|---|
+| Engine | exists | 39 |
+| | small extension | 23 |
+| | new | 5 |
+| | not computable | 1 (MP-26) |
+| Design | exists (a working item model) | 19 (10 UM v3, 9 MP template families) |
+| | configurable | 38 (33 if graph stimuli are required) |
+| | new design | 9 (14 strict) |
+| | hard | 2 (MP-12 pursuit; MP-26 assertion–reason) |
+
+Design coverage by chapter:
+
+| Chapter | exists | configurable | new design | hard |
+|---|---|---|---|---|
+| Units and Measurements | 10 | 7 | 3 | 0 |
+| Motion in a Straight Line | 0 | 17 | 5 | 0 |
+| Motion in a Plane | 9 | 14 | 1 | 2 |
+
+**What this changes in my assessment:**
+1. **"~7 engines" was right as a grouping but wrong as a claim about reusable code.** Only dimension algebra
+   (`v3/kb.py`) is a real shared engine today. The JS vector formulas are tied to one quantity each (velocity-only,
+   length-only). The route-finder solves only linear simultaneous systems. The calculus tool handles cubics only, with
+   no integration and no CAS installed. Measurement numerics are re-implemented inside each v3 model.
+2. **Engine coverage (39 exist, 62 exist or small) is much higher than design coverage (19 exist).** Computing the
+   answer is not the bottleneck. The bottleneck is turning a computable answer into a question that tests the skill.
+3. **Cross-cutting design gaps:**
+   - graph or figure as the question stimulus;
+   - a verified statement or proposition archetype;
+   - a quantity-generic vector module;
+   - a Python-to-JS bridge. The engines are in JS, while the distractor, cue and leak machinery is in Python.
+4. **[Agent check of one audit claim]** The audit reported an "angle quadrant bug". I re-ran the probe: it repurposes
+   the elevation-angle formula `height_distance` with a negative distance. That is not a defect in an existing vector
+   function. The accurate finding is that **no quadrant-aware angle-from-components tool exists**.
+
+## Exp 3 Stage 1: Laws of Motion onboarding by a fresh agent (stopped at Gate 1)
+
+Method: a fresh subagent followed `exp3_lom/ONBOARDING_PROTOCOL.md`. It made no model calls and read no stored
+question text. Deliverables are in `exp3_lom/stage1/`; its log is `exp3_lom/EFFORT.md`. Cost: 90 turns, 15.8M cache
+reads, about 322k total tokens (harness count), 23.4 minutes.
+
+**[Measured, by the agent's probes; scores are the agent's judgement]**
+- **Construct map:** 38 skills and 153 misconceptions. 131 misconceptions have a computable error operator; 22 are
+  non-computable.
+- **Engine coverage:** full 11, partial 15, none 12.
+- **Design coverage:** full 27, partial 11, none 0. "Full" is defined permissively, as key and intermediates exist with
+  only one-line operators to write. Under a strict reading most become partial.
+- 30 of 38 scores were verified by running code. All existing test suites pass.
+
+**Real defects it found in existing (non-production-path) code, which I re-checked:**
+- **Route-finder sign error.** `solve-build`'s route-finder, with no formula list pinned, solved a block-sliding-to-rest
+  record as -16.32 m; the hand answer is 16 m, and pinning the formulas gives 16 m. **[Confirmed by re-running
+  `stage1/scratch/probe_chain.js`.]** This matters for the production solve-record trial (`SOLVE_RECORDS`, off by
+  default) whenever a record omits `formulas`.
+- **Figure labels leak.** Figure SVGs carry the tool title as `aria-label`. For `lift_scale`, `incline_tilt`,
+  `banked_road` and `impulse_catch` that title states the tested formula. **[Confirmed by re-running
+  `probe_leak_aria.js`.]** This is harmless in notes but a leak if a figure is used in a question.
+- **Assertion–reason record.** Built with misnamed verdict fields, it came out `ok: true` with the wrong key. (Not yet
+  re-checked by me.)
+
+**Plan forecast** (`stage1/plan.md`):
+- 17 item models.
+- Reuse-based: 53%, or 41% under a strict count. The Go threshold is 50%, so this is borderline and must be measured
+  in Stage 2.
+- New general engines: friction decision; 2-D equilibrium; momentum bookkeeping; accelerating frame; piecewise-graph
+  area. New archetypes: proposition bank; free-body-diagram choice; figure in item.
+- Estimated owner time for Stage 2: 3.5–4.5 h.
+
+**Gate 1 is pending.** The sheet is `exp3_lom/gate1/gate1_sheet.html`, with 38 cards. The owner also has four
+decisions before Stage 2 (`plan.md` §0):
+1. Keep new physics in Python rather than editing the production JS formula library.
+2. Text-only items, plus a free-body-diagram pilot.
+3. Verifier models without Gemini.
+4. Syllabus edges: LOM-08, 32, 37, 38.

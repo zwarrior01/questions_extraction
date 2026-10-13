@@ -1,0 +1,758 @@
+{
+ "skills": [
+  {
+   "id": "LOM-01",
+   "engine": {
+    "score": "none",
+    "components": [
+     "FIG:galileo_planes (illustration)",
+     "FIG:train_drop"
+    ],
+    "missing": "proposition bank (truth values, reasons, misconception ids) for inertia statements"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)",
+     "SB theory kinds"
+    ],
+    "missing": "statement-bank archetype: verified propositions with stored truth values, a reason and a misconception id per false statement (SB theory kinds already derive the key from verdicts, but the verdicts are supplied by whoever writes the record); path-choice figure"
+   },
+   "verified_by_running": true,
+   "evidence": "No engine decides truth of inertia statements. SB 'statements' derived 'Two' from three verdicts I supplied (probe_theory.js). A malformed assertion_reason record (verdicts under the wrong field names) built with ok=true and the wrong key 'Both A and R are false'; with a_true/r_true it gave the right key."
+  },
+  {
+   "id": "LOM-02",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:body_up",
+     "F:body_down (a = 0)",
+     "FIG:lift_scale"
+    ],
+    "missing": "a small decision: motion description (direction + speeding/slowing) -> sign of a; comparison-option generator (>, =, <)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "body_up with a = 2 gives 720 N and its generic slip 'took ma with the wrong sign' gives 480 N, the velocity-direction misconception (probe_formulas.js). No code turns 'moving down, slowing down' into a sign."
+  },
+  {
+   "id": "LOM-03",
+   "engine": {
+    "score": "full",
+    "components": [
+     "F:newton2",
+     "F:net_force",
+     "F:resultant",
+     "FIG:free_body compute (vector net force, a = F_net/m)"
+    ],
+    "missing": "nothing essential. Note: error operators are input substitutions (applied for net force, weight for mass)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "newton2 a = 3 for F = 12, m = 4 with slips 0.333 and 48; free_body summed three forces on a 30 degree incline to 11.34 N along the slope (a = 2.835 = g(sin - mu cos), my hand value) (probe_formulas.js, probe_figures.js)."
+  },
+  {
+   "id": "LOM-04",
+   "engine": {
+    "score": "full",
+    "components": [
+     "FIG:wall_bounce",
+     "FIG:vector_diagram sum (final minus initial momentum as a sum with the initial vector reversed)",
+     "F:momentum"
+    ],
+    "missing": "nothing essential. Note: the named error operators (scalar subtraction, sin/cos reference, missing 2) are new one-liners"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "wall_bounce angle 30, u 10, m 0.1 gave |J| = 1.732 = 2mu cos30 (angle from the normal); vector_diagram sums verified on three forces (probe_misc2.js)."
+  },
+  {
+   "id": "LOM-05",
+   "engine": {
+    "score": "full",
+    "components": [
+     "F:impulse",
+     "F:impulse_momentum",
+     "F:momentum",
+     "FIG:impulse_catch"
+    ],
+    "missing": "nothing essential. Note: rebound variant needs the vector change of LOM-04; qualitative 'longer time, smaller force' variant needs the statement bank"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": "statement variant: statement-bank archetype: verified propositions with stored truth values, a reason and a misconception id per false statement (SB theory kinds already derive the key from verdicts, but the verdicts are supplied by whoever writes the record)"
+   },
+   "verified_by_running": true,
+   "evidence": "impulse F = 300 N for J = 6, t = 0.02 with slips 0.0033 and 0.12; impulse_catch gave J = 3, 300 N and 30 N for 0.01 s and 0.1 s (my hand values)."
+  },
+  {
+   "id": "LOM-06",
+   "engine": {
+    "score": "none",
+    "components": [
+     "FIG:vt_area (one linear v-t segment only)"
+    ],
+    "missing": "signed area under a piecewise-linear graph (general: also serves v-t and a-t graphs in SL)"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": "a code-generated graph inside the item (plot spec + a figure inside the item: v3 Problem and export.to_q_obj have no figure field; figure-consistency checks exist only for the MP builders in qb-core; question-mode renders must pass opts.label because the default aria-label is the tool title and can state the tested formula)"
+   },
+   "verified_by_running": false,
+   "evidence": "Read only: vt_area's parameters are v0, a, t (one straight segment, v kept >= 0); no piecewise or signed-area tool in math-*.js."
+  },
+  {
+   "id": "LOM-07",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "MOT (position: derivative of a polynomial)"
+    ],
+    "missing": "momentum/force labels (the tool labels results m/s); slope of a p-t graph; vector p(t)"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": "p-t graph in the item (a figure inside the item: v3 Problem and export.to_q_obj have no figure field; figure-consistency checks exist only for the MP builders in qb-core; question-mode renders must pass opts.label because the default aria-label is the tool title and can state the tested formula)"
+   },
+   "verified_by_running": true,
+   "evidence": "position tool: d/dt(2t^2 + 3t) at 2 s = 11, reported as 'v = 11 m/s' (probe_misc.js): right number, wrong quantity label."
+  },
+  {
+   "id": "LOM-08",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "mass-flow force F = v dm/dt and per-minute conversions (no formula; registration API of math-formulas.js is not exported, so new formulas need that production file edited or a Python engine)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "Searched the formula library by id and name: no thrust, rocket or mass-flow formula (probe_formulas.js)."
+  },
+  {
+   "id": "LOM-09",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "interaction model: bodies and interactions -> third-law pairs and balancing pairs (general; the same model can generate free-body diagrams, LOM-14)"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)",
+     "SB theory kinds (eliminate / match the columns)"
+    ],
+    "missing": "statement-bank archetype: verified propositions with stored truth values, a reason and a misconception id per false statement (SB theory kinds already derive the key from verdicts, but the verdicts are supplied by whoever writes the record); match-the-columns assembly from stored pairs"
+   },
+   "verified_by_running": false,
+   "evidence": "Read only: no code represents interactions between bodies; free_body takes a hand-given force list."
+  },
+  {
+   "id": "LOM-10",
+   "engine": {
+    "score": "full",
+    "components": [
+     "PLAN: combine + F:newton2"
+    ],
+    "missing": ""
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "QXMath.solve plan combine(2 kg + 3 kg) -> newton2(a) -> newton2(F on 3 kg) gave 9 N for F = 15 N (probe_contact.js; hand value 9 N)."
+  },
+  {
+   "id": "LOM-11",
+   "engine": {
+    "score": "full",
+    "components": [
+     "FIG:recoil",
+     "FIG:vector_diagram sum"
+    ],
+    "missing": "nothing essential. Note: no momentum-conservation relation in the formula library; three-fragment case only by vector composition"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "recoil M = 4, m = 0.02, v = 400 gave recoil speed 2 m/s; vector_diagram sum of three 10 N forces at 120 degrees = 0, and of two of them = 10 N at 180 degrees (probe_figures.js, probe_misc2.js)."
+  },
+  {
+   "id": "LOM-12",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "PLAN: combine (arithmetic with units)"
+    ],
+    "missing": "momentum-conservation equation with ground/relative velocity bookkeeping (chapter-specific; Python)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "No conservation formula exists (search in probe_formulas.js); only unit-aware arithmetic could be chained."
+  },
+  {
+   "id": "LOM-13",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "proposition bank for system/conservation statements; a = F_ext/M_total is computable by PLAN but is not the skill's core"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)",
+     "SB theory kinds"
+    ],
+    "missing": "statement-bank archetype: verified propositions with stored truth values, a reason and a misconception id per false statement (SB theory kinds already derive the key from verdicts, but the verdicts are supplied by whoever writes the record)"
+   },
+   "verified_by_running": false,
+   "evidence": "Read only."
+  },
+  {
+   "id": "LOM-14",
+   "engine": {
+    "score": "none",
+    "components": [
+     "FIG:free_body (draws and sums a GIVEN force list)"
+    ],
+    "missing": "force-identification model (contacts, strings, fields -> forces with directions) and diagram-mutation error operators (general: any mechanics chapter)"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "FIG:free_body render (question mode hints: false)",
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": "image-option archetype (four diagrams), a figure inside the item: v3 Problem and export.to_q_obj have no figure field; figure-consistency checks exist only for the MP builders in qb-core; question-mode renders must pass opts.label because the default aria-label is the tool title and can state the tested formula"
+   },
+   "verified_by_running": true,
+   "evidence": "free_body validates and renders both a correct incline diagram and a 'wrong' one (N vertical plus a force along the motion) (probe_misc.js), so diagram operators are just parameter edits. With an unknown force, free_body does not solve it: 'forces without mag are drawn but left out of the sums'. The default aria-label of lift_scale, incline_tilt, banked_road and impulse_catch contains the tested formula; passing opts.label removes it (probe_leak_aria.js)."
+  },
+  {
+   "id": "LOM-15",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "FIG:rope_pull (one geometry: weight pulled aside)",
+     "FIG:vector_diagram sum"
+    ],
+    "missing": "component equilibrium for arbitrary string angles (two unknown tensions); SIM needs registered formulas and none exist for this"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "rope_pull with F = 0 gave theta 0 and T1 = T2 = 60 N (probe_figures.js); no general two-string solver."
+  },
+  {
+   "id": "LOM-16",
+   "engine": {
+    "score": "full",
+    "components": [
+     "FIG:vector_diagram sum",
+     "F:resultant",
+     "F:resultant_perp"
+    ],
+    "missing": ""
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "Three 10 N forces at 0/120/240 degrees sum to 0; removing one leaves 10 N at 180 degrees (probe_misc2.js)."
+  },
+  {
+   "id": "LOM-17",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "FIG:friction_ramp (N, f_s,max, f_k only)",
+     "FIG:pulley_blocks (moves flag, static friction)",
+     "F:friction"
+    ],
+    "missing": "a general 'does it move? which friction?' decision for an applied force"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "friction_ramp with F = 15 and F = 30 returned the same {normal 50, static_max 25, kinetic 20}: it does not decide or return the friction for the given F. pulley_blocks did decide: m1 5 kg, mu 0.5, m2 2 kg -> moves false, friction 20 N (my hand values)."
+  },
+  {
+   "id": "LOM-18",
+   "engine": {
+    "score": "full",
+    "components": [
+     "F:normal_pull (its sign slip is the push case)",
+     "F:incline_normal",
+     "F:friction"
+    ],
+    "missing": "nothing essential. Note: the wall case is a one-liner"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "normal_pull m 5, F 20 at 30 degrees: 40 N; slips 60 N (push) and 32.68 N (cos for sin) (probe_formulas.js)."
+  },
+  {
+   "id": "LOM-19",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "F(theta) = mu m g/(cos theta + mu sin theta) and its minimum (chapter-specific)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "Searched the formula library: absent (probe_formulas.js)."
+  },
+  {
+   "id": "LOM-20",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:incline_acc_friction at theta = 0",
+     "F:eq3",
+     "SB"
+    ],
+    "missing": "a level-surface deceleration relation a = mu_k g; formulas must be pinned because the route-finder finds a nonsense chain"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "With formulas pinned, solve-build gave 16 m (u 8, mu 0.2, g 10; hand value 16 m). Unpinned, it gave -16.32 m via mu -> angle_of_repose -> incline_acc -> eq3 (probe_chain.js, probe_chain2.js): the route-finder matches symbols, not physics."
+  },
+  {
+   "id": "LOM-21",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:incline_acc_friction",
+     "F:body_incline_up_rough",
+     "F:body_incline_down_rough",
+     "F:incline_force",
+     "F:angle_of_repose",
+     "FIG:incline_tilt (theta_max only)"
+    ],
+    "missing": "slides-or-not decision and the static friction value; the projected-up case only appears as a generic sign slip"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "incline_acc_friction at 37 degrees, mu 0.25: 4.0216 m/s^2 with slips 8.015 (sign), 5.99 and 4.514 (sin/cos); incline_tilt mu 0.5 gave theta_max 26.57 degrees but nothing for theta = 20 (probe_formulas.js, probe_figures.js). solve-build twin of a rough-incline record produced four options from these slips (probe_solve.js)."
+  },
+  {
+   "id": "LOM-22",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:friction",
+     "F:newton2"
+    ],
+    "missing": "direction-of-relative-motion reasoning (which way friction points)"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": "direction items are statement/diagram items: statement-bank archetype: verified propositions with stored truth values, a reason and a misconception id per false statement (SB theory kinds already derive the key from verdicts, but the verdicts are supplied by whoever writes the record)"
+   },
+   "verified_by_running": false,
+   "evidence": "Read only; a_max = mu_s g is a composition of existing formulas."
+  },
+  {
+   "id": "LOM-23",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "proposition bank for the laws of friction"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)",
+     "SB theory kinds"
+    ],
+    "missing": "statement-bank archetype: verified propositions with stored truth values, a reason and a misconception id per false statement (SB theory kinds already derive the key from verdicts, but the verdicts are supplied by whoever writes the record)"
+   },
+   "verified_by_running": true,
+   "evidence": "SB 'statements' built a friction 'how many are correct' item from verdicts I supplied (probe_theory.js); no stored truth exists."
+  },
+  {
+   "id": "LOM-24",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "two-body friction case analysis (together vs slipping), general enough to reuse for any stacked bodies"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": false,
+   "evidence": "Read only: no stacked-block logic in formulas, figures or route."
+  },
+  {
+   "id": "LOM-25",
+   "engine": {
+    "score": "full",
+    "components": [
+     "PLAN: combine + F:newton2",
+     "F:body_table",
+     "F:body_table_rough",
+     "SIM"
+    ],
+    "missing": "nothing essential. Note: three or more blocks only by composition (no single tool)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "Two-body string systems verified with SIM (14.4 N, hand 14.4 N); the composition pattern verified for contact forces (probe_contact.js)."
+  },
+  {
+   "id": "LOM-26",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:atwood_acc",
+     "F:atwood_tension",
+     "F:body_* + SIM",
+     "FIG:pulley_blocks",
+     "FIG:vector_diagram (force on the pulley)"
+    ],
+    "missing": "direction/at-rest decision for incline-and-hanging systems with friction (pulley_blocks covers table and Atwood only)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "SIM on body_table_rough + body_down: a = 2.8, T = 14.4 (hand values); route-finder planned Atwood 5/3 kg -> T 37.5, a 2.5; pulley_blocks reproduced all three including the at-rest case (probe_formulas.js, probe_route.js, probe_figures.js). Generic slips for atwood_acc give 10 and -10 (sign flips), not the real misconceptions."
+  },
+  {
+   "id": "LOM-27",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:body_movable_up/down",
+     "F:body_free_*",
+     "F:movable_constraint",
+     "SIM"
+    ],
+    "missing": "general string-length constraint builder; direction detection (SIM returns a negative a when the assumed direction is wrong)"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)",
+     "FIG:pulley_blocks (fixed pulley only)"
+    ],
+    "missing": "a code-generated figure of the pulley arrangement (a figure inside the item: v3 Problem and export.to_q_obj have no figure field; figure-consistency checks exist only for the MP builders in qb-core; question-mode renders must pass opts.label because the default aria-label is the tool title and can state the tested formula)"
+   },
+   "verified_by_running": true,
+   "evidence": "SIM body_movable_down (4 kg) + body_free_up (3 kg): aM = -1.25, T = 22.5 N, equal to my hand solution; the negative sign shows the assumed direction was wrong (probe_chain.js)."
+  },
+  {
+   "id": "LOM-28",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "tension along a massive rope (one-liner per case)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": false,
+   "evidence": "Read only."
+  },
+  {
+   "id": "LOM-29",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "FIG:spring_block (F = -kx)"
+    ],
+    "missing": "spring-balance reading logic; no spring formula or k symbol in the formula library"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "spring_block x 0.05, k 200 gave F_s = -10 N (probe_figures.js). (It also reported 'friction mu m g 1.96 N' using g = 9.8: the tool has no g parameter.)"
+  },
+  {
+   "id": "LOM-30",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "instantaneous-acceleration solver (spring forces frozen, string tensions free) for small chains"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": "the arrangement is usually drawn: a figure inside the item: v3 Problem and export.to_q_obj have no figure field; figure-consistency checks exist only for the MP builders in qb-core; question-mode renders must pass opts.label because the default aria-label is the tool title and can state the tested formula"
+   },
+   "verified_by_running": false,
+   "evidence": "Read only."
+  },
+  {
+   "id": "LOM-31",
+   "engine": {
+    "score": "full",
+    "components": [
+     "FIG:lift_scale",
+     "F:body_up",
+     "F:body_down"
+    ],
+    "missing": ""
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "lift_scale m 60, a 2 -> 720 N; a = -10 -> 0 N (free fall); body_up's sign slip gives 480 N, the velocity-direction misconception (probe_figures.js, probe_formulas.js). probe_v3_reuse.py built a full v3 Problem for a lift item and ran record and cue checks on it."
+  },
+  {
+   "id": "LOM-32",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "FIG:train_drop"
+    ],
+    "missing": "pendulum in an accelerating vehicle (tan theta = a/g, T = m sqrt(g^2 + a^2)); wedge condition a = g tan theta"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "train_drop a 2, h 2: lands 0.4 m behind, fall time 0.632 s (my hand values)."
+  },
+  {
+   "id": "LOM-33",
+   "engine": {
+    "score": "none",
+    "components": [],
+    "missing": "proposition bank: situation -> supplying force"
+   },
+   "design": {
+    "score": "partial",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)",
+     "SB theory kinds"
+    ],
+    "missing": "statement-bank archetype: verified propositions with stored truth values, a reason and a misconception id per false statement (SB theory kinds already derive the key from verdicts, but the verdicts are supplied by whoever writes the record); path-choice figure"
+   },
+   "verified_by_running": false,
+   "evidence": "Read only."
+  },
+  {
+   "id": "LOM-34",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:centripetal"
+    ],
+    "missing": "omega form m omega^2 r, rev/min conversion and the friction-limit condition are not in the library"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "centripetal m 2, v 6, r 3: 24 N with slips 4 (forgot square), 0.0417 and 216 (probe_formulas.js)."
+  },
+  {
+   "id": "LOM-35",
+   "engine": {
+    "score": "full",
+    "components": [
+     "FIG:banked_road (level mode)",
+     "F:friction + F:centripetal"
+    ],
+    "missing": ""
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "banked_road level mu 0.4, R 50: v_max 14.142 = sqrt(mu R g) (probe_figures.js)."
+  },
+  {
+   "id": "LOM-36",
+   "engine": {
+    "score": "full",
+    "components": [
+     "F:banking",
+     "F:banking_max",
+     "F:banking_min",
+     "FIG:banked_road (banked mode)"
+    ],
+    "missing": "nothing essential. Note: the N = mg cos(theta) operator is new"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "banking r 90, 30 degrees: 22.795 m/s; banking_max with mu 0.2: 28.124 with sign slips 19.59 and 25.04 (the friction-sign misconception); banked_road theta 15, mu 0.2, R 100: v_max 22.236, v_opt 16.369 (my hand values)."
+  },
+  {
+   "id": "LOM-37",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "F:banking (same relation tan theta = v^2/(r g))"
+    ],
+    "missing": "r = L sin(theta), T = mg/cos(theta), period 2 pi sqrt(L cos(theta)/g)"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "banking formula verified (LOM-36); the conical-pendulum geometry and period are absent (search 'conical' finds only 'banking')."
+  },
+  {
+   "id": "LOM-38",
+   "engine": {
+    "score": "partial",
+    "components": [
+     "FIG:vertical_circle (string: least v0, tension at the bottom, slack angle)"
+    ],
+    "missing": "tension at the top, hump/dip normal force, rod vs string"
+   },
+   "design": {
+    "score": "full",
+    "components": [
+     "V3 (slots, must_not_state, choose_distractors, generic + record checks, export)"
+    ],
+    "missing": ""
+   },
+   "verified_by_running": true,
+   "evidence": "vertical_circle L 1, v0 7, m 0.5: least v0 7.07, bottom tension 29.5 N, string slack at 165 degrees (matches my hand values: v_top^2 = 9 < gL). Its outputs are display strings keyed by labels, so a generator must parse them."
+  }
+ ]
+}

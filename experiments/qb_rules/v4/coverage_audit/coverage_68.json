@@ -1,0 +1,1273 @@
+{
+ "rules": [
+  {
+   "rule_id": "PHY-UM-01",
+   "engine": {
+    "score": "small",
+    "family": "curated fact tables (classification)",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)"
+    ],
+    "note": "Needs a curated table of the 7 SI base quantities and their units. kb.Q has dimensions but no base/derived flag, and dimensions alone misclassify (the probe lists frequency, angular velocity and velocity gradient as single-base-dimension quantities). Correctness then rests on the table, which is definitional and checkable once."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A selection item model on a base-quantity/unit table (the dim_equiv selection archetype with a new truth source). The distractors mix units with quantities, for example 'kelvin' offered as a quantity.",
+    "note": "It is L1 recall, so withholding is trivial and the test is thin. The quantity-vs-unit misconception gives real distractors. A form-cue risk exists: options that are units look different from options that are quantities, which G2 in verify.py would flag."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kb.py: single-base-dimension list != SI base quantities"
+  },
+  {
+   "rule_id": "PHY-UM-02",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/dim_equiv.py"
+    ],
+    "note": "Truth comes from kb dimension vectors."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "dim_equiv (same / not_same). Its false pairs are chosen for name similarity, which is the rule's misconception. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-03",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/unit_sys.py"
+    ],
+    "note": "n2 = n1 * prod(u1/u2)^d, exact fractions."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "unit_sys forward variant. Its error operators are inverted ratios and ignored powers, which is the rule's misconception. Caveat: the systems are hypothetical ('0.5 kg, 20 cm, 2 s'). Real named systems (CGS, km/h, astronomical units) would be new data. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-04",
+   "engine": {
+    "score": "small",
+    "family": "angle units and small-angle geometry",
+    "components": [
+     "math-quantity.js FORMULAS",
+     "math-formulas.js",
+     "figures-phys.js angle_measure"
+    ],
+    "note": "deg->rad conversion works. No arc-length (s = r*theta), parallax-distance or small-angle formula is declared anywhere, and arcsec, AU and light-year are not units the converter knows (probe). Adding these is a few 'mono' formula declarations plus unit entries."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A qx-qb-template family (chain: convert + new formula) or a v3 model. The error operators would be: degrees used as radians, diameter for radius, a missed arcsec conversion.",
+    "note": "A text form tests the skill and the angle_measure figure is illustrative. The rule also asks for 'uncertainty bounds' (small-angle error), which is not designed and not obviously gradeable."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_units.js: 1 deg->rad ok; arcsec, AU, ly not parsed; grep finds no arc/parallax formula"
+  },
+  {
+   "rule_id": "PHY-UM-05",
+   "engine": {
+    "score": "exists",
+    "family": "decimal precision and rounding",
+    "components": [
+     "v3/models/sigfig.py (sf, round_sf)"
+    ],
+    "note": "sf() counts significant figures of a Decimal."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A counting/zero-placement variant whose error operators are the rule's misconception (leading zeros counted, trailing decimal zeros dropped, ambiguous trailing integer zeros).",
+    "note": "The evaluated sigfig model tests the arithmetic precision rules (products, sums, mixed). It deliberately designs out trailing-zero integers, and none of its operators is 'all zeros significant'. So it covers the rule's topic but not its micro-skill or misconception. The same archetype extends easily."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none; read sigfig.py SETUPS and operators"
+  },
+  {
+   "rule_id": "PHY-UM-06",
+   "engine": {
+    "score": "small",
+    "family": "decimal precision and rounding",
+    "components": [
+     "v3/models/sigfig.py (round_sf, is_tie)",
+     "decimal.ROUND_HALF_UP"
+    ],
+    "note": "Tie detection exists (is_tie) and Python's decimal module provides both conventions. Only a half-up operator is needed."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "Tie-case setups plus a half-up versus half-even operator in the sigfig archetype.",
+    "note": "Construct conflict: the rule says 'apply STATED rounding method', and stating the method is the tested knowledge (v3 REPORT: the rule only yields reading-comprehension items). The usable design tests the textbook's tie rule without naming it, which departs from the rule text."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kb.py: round_sf(2.45,2)=2.4 (half-even), half-up gives 2.5, is_tie True"
+  },
+  {
+   "rule_id": "PHY-UM-07",
+   "engine": {
+    "score": "new",
+    "family": "measurement data models (statistics, simulated readings)",
+    "components": [
+     "figures-phys.js target_shots (illustration only)"
+    ],
+    "note": "No code anywhere computes mean, deviation, mean absolute error or bias from repeated readings. The code needed is tiny (stdlib statistics plus a generator of readings with a set bias and spread), but no component exists to extend."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "A data-table representation of readings, and a categorical answer (accurate/precise/both/neither) decided by a stated numeric criterion against a reference value.",
+    "note": "No archetype has a categorical verdict computed from data with a threshold. The threshold must be stated without revealing the concept. A numeric sub-variant (which set has the smaller mean absolute error) would be configurable."
+   },
+   "verified_by_running": false,
+   "evidence": "grep for mean/deviation in v3, qb and solve code: none; target_shots rendered in scratch/probe_figures.js"
+  },
+  {
+   "rule_id": "PHY-UM-08",
+   "engine": {
+    "score": "new",
+    "family": "measurement data models (statistics, simulated readings)",
+    "components": [
+     "figures-phys.js vernier_caliper/screw_gauge (zero error drawn)"
+    ],
+    "note": "Needs a reading simulator (true value + zero offset + random scatter) whose injected error type is known by construction, plus zero-error correction arithmetic. The figures draw zero errors, but no solver exposes the corrected reading or classifies the error."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "An instrument figure (or reading table) as the stimulus, bound to instance data and checked for consistency. The answer is categorical (systematic/random; correct by subtraction or by repetition).",
+    "note": "Cause-based classification (parallax, temperature drift) would need a curated table and is partly judgement."
+   },
+   "verified_by_running": false,
+   "evidence": "read vernier_caliper/screw_gauge params; rendered vernier with zero_error in scratch/probe_figures.js"
+  },
+  {
+   "rule_id": "PHY-UM-09",
+   "engine": {
+    "score": "exists",
+    "family": "uncertainty propagation",
+    "components": [
+     "v3/models/abs_unc.py"
+    ],
+    "note": "Exact fractions; the operators include 'subtract errors when subtracting'."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "abs_unc (abs, multiplier, pct_difference). It names the rule's misconception. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-10",
+   "engine": {
+    "score": "exists",
+    "family": "uncertainty propagation",
+    "components": [
+     "v3/models/err_prop.py"
+    ],
+    "note": "Relative-error algebra."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "err_prop (percent, absolute, dominant, budget). Gap: the rule's named misconception 'adding absolute errors for products' is not one of _errors()' operators (no_powers, quadrature, signed, power_squared, largest_only); adding it is a one-line operator. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none; read err_prop._errors"
+  },
+  {
+   "rule_id": "PHY-UM-11",
+   "engine": {
+    "score": "exists",
+    "family": "uncertainty propagation",
+    "components": [
+     "v3/models/err_prop.py"
+    ],
+    "note": "Log-derivative weights |p|."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "err_prop relative variant. 'Omitting exponent multipliers' is the no_powers operator. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-12",
+   "engine": {
+    "score": "small",
+    "family": "decimal precision and rounding",
+    "components": [
+     "v3/common.py (choose_distractors, num_tex)"
+    ],
+    "note": "Order of magnitude is a few lines on top of num_tex/sig (mantissa and exponent), given a stated boundary (sqrt(10) or 5). No component implements it today."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A numeric MCQ in the v3 archetype. Operators: exponent read as order, boundary misapplied, wrong rounding.",
+    "note": "Same construct conflict as UM-06: the rule says 'specify rounding criterion', and the criterion is the tested knowledge. Real-world estimation inputs (sizes, masses of objects) need curated facts, and their tolerance is judgement."
+   },
+   "verified_by_running": false,
+   "evidence": "grep for order-of-magnitude code in v3, qb and notes: none"
+  },
+  {
+   "rule_id": "PHY-UM-13",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/dim_power.py"
+    ],
+    "note": "solve_exponents with exact Gauss-Jordan."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "dim_power at L2. Operators wrong_dim, sign_T and swap match 'misassigning powers'. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-14",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/dim_const.py"
+    ],
+    "note": "Term-by-term dimensions are hand-coded per form."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "dim_const lin_quad, shift_recip and quad_over (held out in v3: 6/6). The one_term operator is the rule's misconception. Limit: there is a fixed list of forms, not a general expression checker."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-15",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/dim_const.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "dim_const exp_decay, sine and wave. The arg_dimensional operator is the rule's misconception. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-16",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/dim_power.py"
+    ],
+    "note": "Coupled systems are detected (block sizes)."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "dim_power at L3-L4. Gap: the rule's misconception 'dimensional analysis gives the numerical coefficient' is not an operator; it would need an option carrying a constant. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-17",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)"
+    ],
+    "note": "solve_exponents expresses a quantity in a new basis: energy in (F, v, T) = (1,1,1); Planck length from (G, h, c) = (1/2, 1/2, -3/2). A singular basis is rejected, but reported as 'inconsistent' or 'underdetermined' with no explicit rank. That should be fixed before items cite the reason."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "dim_power with the new basis as factors (an exponent-tuple answer). A selection variant ('which set cannot serve as fundamental units') would reuse the dim_equiv selection pattern with a rank check.",
+    "note": "v3 REPORT lists UM-17 as needing a different item model, but the archetype fits: the answer is an exponent tuple, already used with convergence (majority-answer) cue checks."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kb.py: (F,v,T) and (G,h,c) bases solved; (F,m,a) singular -> 'inconsistent'"
+  },
+  {
+   "rule_id": "PHY-UM-18",
+   "engine": {
+    "score": "exists",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/unit_sys.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "unit_sys reverse and base_unit (L4, root). The inverted operator is the rule's misconception. Evaluated in v3."
+   },
+   "verified_by_running": true,
+   "evidence": "ran v3/test_models.py: every variant generates, keys re-derived, options distinct (all ok); kb.validate() none"
+  },
+  {
+   "rule_id": "PHY-UM-19",
+   "engine": {
+    "score": "small",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)",
+     "v3/models/dim_const.py (fixed forms)"
+    ],
+    "note": "The computable core: given candidate formulas that differ by dimensionless factors, swapped trig functions or extra same-dimension terms, kb shows which ones dimensional analysis cannot rule out. This needs a small expression-to-dimension evaluator (only fixed forms exist). The assertion-reason truths about the method's scope are general statements, not computed."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "A 'cannot be ruled out by dimensions' multi-candidate pattern, or a verified-proposition assertion-reason archetype. Neither exists.",
+    "note": "solve-build.js has an assertion_reason format, but its verdicts are LLM-written. Only the multi-candidate variant has a code-owned key."
+   },
+   "verified_by_running": false,
+   "evidence": "read dim_const forms and solve-build theory kinds; no candidate-expression checker exists"
+  },
+  {
+   "rule_id": "PHY-UM-20",
+   "engine": {
+    "score": "small",
+    "family": "dimension-vector algebra",
+    "components": [
+     "v3/kb.py (Q table, solve_exponents)"
+    ],
+    "note": "kb has K, I and N bases, but no electrical or thermal constants or quantities (permittivity, permeability, Boltzmann constant, charge, resistance, capacitance, fields), per the probe. Adding them is data, plus validated relations."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "dim_power, dim_const or dim_equiv with cross-domain kb entries and relations. The defining law must be supplied in the stem when it lies outside Class 11.",
+    "note": "The rule says 'verify the question is solvable from supplied or prerequisite facts'. That is a must_state entry per item, already supported."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kb.py: 8 cross-domain quantities absent from kb.Q"
+  },
+  {
+   "rule_id": "PHY-SL-01",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly)",
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)"
+    ],
+    "note": "The position tool returns distance and displacement over an interval from a polynomial x(t), splitting at turning points. An itinerary of legs is a signed 'sum' chain."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A new qx-qb-template family (itinerary legs; mistake: net displacement reported as the distance, or the reverse).",
+    "note": "No 1-D family exists (MP COVERAGE lists DISP-2D as deferred). The motion diagram is illustrative; the text form tests the skill."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: x=t^3-6t^2+9t on [0,4]: distance 12 m, displacement 4 m"
+  },
+  {
+   "rule_id": "PHY-SL-02",
+   "engine": {
+    "score": "exists",
+    "family": "kinematic state at an instant (signs and directions of v, a)",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly)"
+    ],
+    "note": "For a code-built motion, v, a and the turning time are computed (v=0 with a != 0 at the turn). Truth of instance-specific claims is computable. General claims need a counterexample from such a motion."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "A statement-judgement archetype whose truths are evaluated on a code-generated motion (counterexample search). va_dir's direction choices are the nearest pattern but are hard-coded to projectile/UCM.",
+    "note": "The rule's representation is text and its misconception is propositional ('zero velocity implies zero acceleration'). Generating statements that are not trivially worded needs care."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: turn at t=1 s; a(2 s)=0, v(2 s)=-3"
+  },
+  {
+   "rule_id": "PHY-SL-03",
+   "engine": {
+    "score": "small",
+    "family": "kinematic state at an instant (signs and directions of v, a)",
+    "components": [
+     "qb-core.js (concept_choice va_dir, checkInstance)",
+     "math-motion.js (position tool, QXMath.poly)"
+    ],
+    "note": "Speed increases or decreases with sign(v*a); va_dir applies this rule for projectile/UCM. A 1-D motionAt case is a few lines in qb-core."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A new 1-D variant in va_dir (concept_choice). generateConcept/motionAt are hard-coded per variant, so this is small code, not JSON.",
+    "note": "Varying the axis orientation and sign convention is a parameter. A graph form would be a new design, but the representation allows text."
+   },
+   "verified_by_running": false,
+   "evidence": "read qb-core generateConcept/motionAt; va_dir pools agree with reference.py"
+  },
+  {
+   "rule_id": "PHY-SL-04",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-quantity.js FORMULAS avg_speed, avg_speed_half"
+    ],
+    "note": "The formula 'confusions' already include the arithmetic mean (v1+v2)/2."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A qx-qb-template family (equal distances vs equal times; mistake: arithmetic mean).",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: avg_speed_half(40,60 km/h) = 48 km/h"
+  },
+  {
+   "rule_id": "PHY-SL-05",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-quantity.js FORMULAS eq1/eq2/eq3/eq_avg",
+     "math-route.js (route, simultaneous)"
+    ],
+    "note": "route picks the equation from the givens (u,v,s -> a via eq3; -> t via eq_avg)."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A qx-qb-template family. Mistakes: u taken as 0, the formula's slipped forms (formulaSlips).",
+    "note": "The misconception 'choosing a formula before checking givens' maps to computed slips. An exactly-enough-constraints check is what route does."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: route eq3 / eq_avg"
+  },
+  {
+   "rule_id": "PHY-SL-06",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-route.js (route, simultaneous)"
+    ],
+    "note": "Two cases with the same deceleration (same a@2=a@1) route as eq3 > eq3."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template with a 'linear scaling' mistake (s2 = s1*u2/u1) and a ratio variant.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: route eq3>eq3"
+  },
+  {
+   "rule_id": "PHY-SL-07",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-route.js (route, simultaneous)",
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)"
+    ],
+    "note": "Phases chain by continuity (same u@2 = v@1). Probe: eq1 > eq3."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template per phase topology. Mistake: velocity reset to 0 at the phase boundary.",
+    "note": "Representation is v_time_graph. A text form tests 'join phases'. If the graph form is required this becomes a new design (graph stimulus)."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: two-phase route eq1>eq3"
+  },
+  {
+   "rule_id": "PHY-SL-08",
+   "engine": {
+    "score": "small",
+    "family": "kinematic state at an instant (signs and directions of v, a)",
+    "components": [
+     "qb-core.js (concept_choice va_dir, checkInstance)",
+     "figures-phys.js vertical_throw"
+    ],
+    "note": "a = -g throughout and v = 0 at the apex. va_dir computes the apex directions for an oblique projectile but excludes a straight-up throw."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A vertical variant in va_dir (concept_choice; small qb-core code). Distractor: 'a = 0 at the top'.",
+    "note": ""
+   },
+   "verified_by_running": false,
+   "evidence": "read qb-core va_dir projectile 'top' phase"
+  },
+  {
+   "rule_id": "PHY-SL-09",
+   "engine": {
+    "score": "small",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-quantity.js FORMULAS eq2",
+     "qb templates proj_height (other_root mistake)"
+    ],
+    "note": "eq2 solved for t returns only the smallest positive root (probe: 1 s, not 3 s). Returning both roots, plus the closed forms u = g(t1+t2)/2 and h = g*t1*t2/2, is a small extension. route's simultaneous solver cannot solve this nonlinear pair."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template whose answer uses both roots; mistakes: ascent time only, sum vs difference of times.",
+    "note": "Representation is time_height_graph; same caveat as SL-07 (text form only). 'Do not clone a time-pair template' limits variety."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: eq2 t(u=20,a=-10,s=15) -> 1 s only"
+  },
+  {
+   "rule_id": "PHY-SL-10",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-quantity.js FORMULAS eq2",
+     "math-route.js (route, simultaneous)"
+    ],
+    "note": "Release velocity carried into free fall; eq2 picks the positive root."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template: phase-1 platform motion, then free fall with u = v_release. Mistake: u = 0.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_misc.js: balloon at 30 m rising 5 m/s -> t = 3 s"
+  },
+  {
+   "rule_id": "PHY-SL-11",
+   "engine": {
+    "score": "new",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-route.js (route, simultaneous)"
+    ],
+    "note": "route finds no path for a delayed start with acceleration: the meeting condition x_A(t) = x_B(t - tau) is quadratic and 'simultaneous' only takes linear forms. Needs a two-body, one-time-axis event solver with root selection inside the physical interval."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "Once a meeting formula or tool exists, a template with these mistakes: delay ignored, wrong time origin, root outside the interval.",
+    "note": "Depends on the engine. Validating that the event lies inside the interval is a new check type for the template validator."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: 'no route to t@1'"
+  },
+  {
+   "rule_id": "PHY-SL-12",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-quantity.js FORMULAS s_nth, eq2"
+    ],
+    "note": "The confusions include s_n = un + an^2/2 (the rule's misconception). A general interval of length Delta is an eq2 difference in a chain."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template with an interval-length parameter.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: s_nth(u=2,a=4,n=3) = 12 m"
+  },
+  {
+   "rule_id": "PHY-SL-13",
+   "engine": {
+    "score": "exists",
+    "family": "calculus on motion functions",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly)"
+    ],
+    "note": "v = dx/dt and a = dv/dt for polynomial x(t) up to degree 3. Degree 4 and non-polynomial x(t) are refused (probe). There is no CAS in the venv (no sympy)."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A new item model. The qx-qb-template chain cannot call the position tool, so this is a v3-style Python model (polynomial calculus is trivial) or a chain-DSL extension. Operators: x or a reported for v, wrong time, power-rule slip.",
+    "note": "Function families limited to cubics give a narrow structural space."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_kinematics.js: v(2)=-3, a(2)=0; degree-4 and sin refused"
+  },
+  {
+   "rule_id": "PHY-SL-14",
+   "engine": {
+    "score": "small",
+    "family": "calculus on motion functions",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly) poly (parsePoly, deriv, at, roots)"
+    ],
+    "note": "There is no integration, and the position tool takes x(t), not v(t). Polynomial antiderivative plus splitting at roots of v (roots exist up to quadratic) is small."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A v3-style model with a polynomial v(t). Mistake: the signed integral reported as distance.",
+    "note": "Representation is v_time_graph; under a strict reading this is a new design (graph stimulus, see SL-18)."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_misc.js: QXMath.poly has parsePoly,deriv,at,polyTex,roots only"
+  },
+  {
+   "rule_id": "PHY-SL-15",
+   "engine": {
+    "score": "small",
+    "family": "calculus on motion functions",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly) poly"
+    ],
+    "note": "Same as SL-14: polynomial integration with initial conditions."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A v3-style model. Operators: integration constant omitted, v0 or x0 dropped.",
+    "note": "Representation is a_time_graph; strict reading gives new design."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_misc.js"
+  },
+  {
+   "rule_id": "PHY-SL-16",
+   "engine": {
+    "score": "small",
+    "family": "calculus on motion functions",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly) poly"
+    ],
+    "note": "a = v dv/dx: polynomial v(x) works with poly deriv and a product. Power-law v = k x^n has a closed form. A general v(x) needs a CAS (none in the repo)."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A v3-style model. Operators: dv/dx given as a; v^2 used without the 1/2 (energy-style slip); sign/domain errors.",
+    "note": ""
+   },
+   "verified_by_running": false,
+   "evidence": "read math-motion poly helpers; no v(x) tool"
+  },
+  {
+   "rule_id": "PHY-SL-17",
+   "engine": {
+    "score": "exists",
+    "family": "motion graphs (construct, read, areas, admissibility)",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly)",
+     "figures-phys.js motion_plot, xt_tangent"
+    ],
+    "note": "x(t) -> v(t) computed, and motion_plot renders an x-t curve from a formula with labelled points and hints off (probe)."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "A graph-as-stimulus pattern: the figure is bound to instance data, the labelled points carry the answer, and a perceptual-margin check makes sure slopes and extrema are distinguishable by eye without revealing the answer. qb-generic accepts only 3 figure builders (vector_heading, two_vectors, river).",
+    "note": "va_dir already uses a figure as the stimulus (projectile path with P), so the pattern has one precedent, but none for graphs."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_figures.js: motion_plot x-t with points rendered; scratch/probe_kinematics.js"
+  },
+  {
+   "rule_id": "PHY-SL-18",
+   "engine": {
+    "score": "small",
+    "family": "motion graphs (construct, read, areas, admissibility)",
+    "components": [
+     "figures-phys.js motion_plot (areas)",
+     "math-motion.js (position tool, QXMath.poly)"
+    ],
+    "note": "Areas of a piecewise-linear v-t graph with zero crossings: no tool computes them (vt_area is an illustration for constant a). The geometry is trivial."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "A graph stimulus with gridlines/ticks so that the areas are exactly readable; a read-off verification method; the signed-vs-unsigned area operator.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_figures.js: piecewise v-t with shaded area rendered"
+  },
+  {
+   "rule_id": "PHY-SL-19",
+   "engine": {
+    "score": "small",
+    "family": "motion graphs (construct, read, areas, admissibility)",
+    "components": [
+     "figures-phys.js motion_plot"
+    ],
+    "note": "Area under a-t plus v0: piecewise-linear integration, as SL-18."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "Graph stimulus as SL-18. Operator: the area reported as the final velocity (v0 forgotten).",
+    "note": ""
+   },
+   "verified_by_running": false,
+   "evidence": "same tools as SL-18; not separately run"
+  },
+  {
+   "rule_id": "PHY-SL-20",
+   "engine": {
+    "score": "new",
+    "family": "motion graphs (construct, read, areas, admissibility)",
+    "components": [
+     "figures-phys.js motion_plot"
+    ],
+    "note": "Needs an admissibility checker on code-defined curves: speed >= 0, x single-valued and continuous in t, finite slope, time not reversing. No such checker exists; it is small but new."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "Options that are graphs (multi-graph figure options), a generator of plausible-but-invalid curves by named violation, and a categorical key.",
+    "note": "No item model renders figure options."
+   },
+   "verified_by_running": false,
+   "evidence": "read motion_plot params; no checker exists"
+  },
+  {
+   "rule_id": "PHY-SL-21",
+   "engine": {
+    "score": "exists",
+    "family": "1-D kinematics (formula chains, phases, two bodies, events)",
+    "components": [
+     "math-quantity.js FORMULAS rel_same, rel_opp, speed",
+     "math-route.js (route, simultaneous)"
+    ],
+    "note": "route chains rel_opp > speed for meeting time. The confusions include the sum/difference swap."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template with several starting offsets. Mistake: speeds subtracted when they should be added, or the reverse.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_vectors.js: route rel_opp>speed"
+  },
+  {
+   "rule_id": "PHY-SL-22",
+   "engine": {
+    "score": "small",
+    "family": "calculus on motion functions",
+    "components": [
+     "math-motion.js (position tool, QXMath.poly) poly roots"
+    ],
+    "note": "Critical points of polynomial motion functions (roots up to quadratic) exist. Classifying max/min and comparing with interval endpoints is a little new code."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A v3-style model. Operators: first stationary point taken as the maximum, endpoint ignored, minimum reported.",
+    "note": "L5 'insight' is not produced by this; items will likely land at L3-L4. Physical scenarios (for example closest approach of two bodies) need authoring. Representation equation_and_graph: strict reading gives new design."
+   },
+   "verified_by_running": false,
+   "evidence": "read math-motion roots/turn logic; turn ran in scratch/probe_kinematics.js"
+  },
+  {
+   "rule_id": "PHY-MP-01",
+   "engine": {
+    "score": "small",
+    "family": "curated fact tables (classification)",
+    "components": [],
+    "note": "Curated scalar/vector table (current, pressure and finite angular displacement are the traps). kb.Q has no vector flag."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A selection item model (dim_equiv pattern) on the table. Distractor: 'has a direction, so it is a vector'.",
+    "note": "MP COVERAGE planned QTY-CLASS (authored); it was not built. L1 recall."
+   },
+   "verified_by_running": false,
+   "evidence": "read kb.Q fields; MP COVERAGE row 1"
+  },
+  {
+   "rule_id": "PHY-MP-02",
+   "engine": {
+    "score": "exists",
+    "family": "2-D vector algebra",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js comp_x/comp_y",
+     "experiments/qb/reference.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "vec_comp v2 (find_x/find_y). Operators: swap, sign, swap_sign, whole. vector_heading figure. Numeric-entry with 4 computed wrong answers."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-03",
+   "engine": {
+    "score": "exists",
+    "family": "2-D vector algebra",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js resultant",
+     "experiments/qb/reference.py"
+    ],
+    "note": "Truth by correct_if between |A-B| and A+B."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "vec_resultant possible_R: multi-correct 'which sizes are possible', with rule-checked options. Single-correct form and component-vs-magnitude feasibility (a component exceeding the magnitude) would be configuration."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-04",
+   "engine": {
+    "score": "exists",
+    "family": "2-D vector algebra",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js resultant, resultant_perp",
+     "experiments/qb/reference.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "vec_resultant find_R. Operators add, diff, leg ('adding magnitudes'). two_vectors figure."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-05",
+   "engine": {
+    "score": "small",
+    "family": "2-D vector algebra",
+    "components": [
+     "math-formulas.js comp_x/comp_y",
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)"
+    ],
+    "note": "Rotated-axis components = comp_x/comp_y of (theta - phi). Those formulas are dimension-typed (velocity only): the probe failed for a displacement vector. Chains take cosine only through typed formulas or hand-supplied sin/cos data, so a dimension-generic rotation is a small new piece."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template with a tuple answer and these operators: active rotation used for passive, angle sign, sin/cos swap.",
+    "note": "The active/passive convention must be stated without stating the transformation. Tuple answers need v3's majority-answer cue check, which the JS machinery lacks."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_vectors.js: comp_x refused 'm' (wants velocity)"
+  },
+  {
+   "rule_id": "PHY-MP-06",
+   "engine": {
+    "score": "small",
+    "family": "2-D vector algebra",
+    "components": [
+     "math-formulas.js height_distance (atan)",
+     "pythagoras"
+    ],
+    "note": "Magnitude works for lengths. The angle comes from tan^-1 without quadrant handling: (-3, 4) gives -53.13 deg, not 126.87 deg (probe). Needs an atan2 helper."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template whose operators are the rule's misconception: wrong quadrant, ratio inverted, sign dropped.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_vectors.js: angle(-3,4) = -53.13 deg"
+  },
+  {
+   "rule_id": "PHY-MP-07",
+   "engine": {
+    "score": "small",
+    "family": "2-D vector algebra",
+    "components": [
+     "math-formulas.js work_angle",
+     "figures-phys.js dot_product, cross_product"
+    ],
+    "note": "Magnitude-angle dot product exists only as W = F s cos(theta), typed to force and displacement. Component-form dot products and z-cross products fit the 'sum' formula shape but are not declared."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template. Operators: sin for cos, a vector reported for a scalar, sign for obtuse angles, wrong order in the cross product.",
+    "note": "Options of different types (scalar vs vector) trigger the unique-form cue (verify.py G2) unless all options share a form."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_vectors.js: work_angle(10 N, 5 m, 120 deg) = -25 J"
+  },
+  {
+   "rule_id": "PHY-MP-08",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js pythagoras",
+     "math-quantity.js FORMULAS avg_speed",
+     "experiments/qb/reference.py"
+    ],
+    "note": "Leg components (product with sin/cos data) + sum + pythagoras (length) + divide by time: all chain-expressible, as xy_const displacement does."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A DISP-2D template (deferred in MP COVERAGE). Mistake: average speed reported as average velocity, and the reverse; unit conversion.",
+    "note": "The map diagram is illustrative."
+   },
+   "verified_by_running": false,
+   "evidence": "xy_const pools verified (build_pool --check, reference.py); DISP-2D not built"
+  },
+  {
+   "rule_id": "PHY-MP-09",
+   "engine": {
+    "score": "exists",
+    "family": "2-D vector algebra",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js river_resultant"
+    ],
+    "note": "Component subtraction via sum and the magnitude via river_resultant (velocity-typed, which fits)."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "New rel_vel contexts (car-to-car, aircraft and wind). Mistakes: velocities added instead of subtracted, frame reversed.",
+    "note": "The direction angle inherits MP-06's quadrant gap. Note: MP COVERAGE reports 2-D relative velocity removed from the rationalised NCERT chapter (a syllabus question, not a design one)."
+   },
+   "verified_by_running": false,
+   "evidence": "rel_vel pools verified; general-observer variant not built"
+  },
+  {
+   "rule_id": "PHY-MP-10",
+   "engine": {
+    "score": "exists",
+    "family": "2-D vector algebra",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js river_*",
+     "experiments/qb/reference.py",
+     "figures-phys.js/qb-core river figure"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "rel_vel v2: cross_drift, opposite, can_cross (impossible case). Operators res, width, straight ('ground velocity ignored'). Some variants have only 2 computed wrong answers, enough for numeric entry, not for a 4-option MCQ."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-11",
+   "engine": {
+    "score": "small",
+    "family": "2-D vector algebra",
+    "components": [
+     "math-formulas.js river_upstream (asin), height_distance (atan, length-typed)"
+    ],
+    "note": "The rain-umbrella angle needs tan^-1(v_rel_x / v_rel_y) for velocities. The only atan formula is length-typed, and there is no quadrant handling."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A rel_vel-style template (umbrella or flag angle). Operators: angle from the wrong axis (complement), velocities added.",
+    "note": "Planned in MP COVERAGE (REL-VEL) but not built."
+   },
+   "verified_by_running": false,
+   "evidence": "read formula typing; see MP-06 probe"
+  },
+  {
+   "rule_id": "PHY-MP-12",
+   "engine": {
+    "score": "new",
+    "family": "pursuit by symmetry (ODE)",
+    "components": [],
+    "note": "Closed form for symmetric n-gon pursuit (t = d / (v(1 - cos(2*pi/n)))). An independent check needs an ODE simulation. Nothing exists."
+   },
+   "design": {
+    "score": "hard",
+    "missing": "An insight archetype; novelty beyond the classic polygon setups.",
+    "note": "L5 single-insight item with a tiny structural space (n, side, speed). The originality constraint ('avoid familiar reproduced setups') cannot really be met by any generator, because every instance is the classic problem with new numbers. The straight-path distractor d/v is computable, but the item value is in the insight."
+   },
+   "verified_by_running": false,
+   "evidence": "grep: no pursuit or ODE code"
+  },
+  {
+   "rule_id": "PHY-MP-13",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "experiments/qb/reference.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "proj_level v3 / proj_height. Operators unresolved and full_u ('launch speed as horizontal component'). No figure on proj_level."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-14",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-quantity.js FORMULAS eq2",
+     "experiments/qb/reference.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "proj_level find_T and proj_height find_T. Operators other_root, level and top_only cover 'retaining t = 0' and the wrong root."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-15",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "math-quantity.js FORMULAS eq3",
+     "math-formulas.js proj_height"
+    ],
+    "note": "eq3 with v = 0 gives H (probe)."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A find_H variant. Mistake: total velocity set to 0 at the apex, giving u^2/2g. The apex-speed check reuses va_dir's top phase.",
+    "note": "No family asks for H numerically; proj_compare only compares heights."
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_misc.js: H = 360/49 m"
+  },
+  {
+   "rule_id": "PHY-MP-16",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "experiments/qb/reference.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "proj_height find_R. The 'level' operator is the rule's misconception (equal-height range formula used). Only 2 computed wrong answers: numeric entry yes, 4-option MCQ no."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-17",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "experiments/qb/reference.py"
+    ],
+    "note": "Closed forms on sampled complementary pairs."
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "proj_compare: computed statements about time, height, range and speed at the top. 'Assuming all properties equal' is a live option. Multi-select format."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-18",
+   "engine": {
+    "score": "small",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "math-route.js (route, simultaneous) simultaneous",
+     "qb templates proj_constrained (two_angles)"
+    ],
+    "note": "Two observed points give equations linear in p = tan(theta) and q = g/(2u^2 cos^2(theta)), so the existing linear 'simultaneous' tool applies once a trajectory formula (y = x tan(theta) - g x^2/(2u^2 cos^2(theta))) is declared. Root ambiguity is handled as in proj_constrained."
+   },
+   "design": {
+    "score": "new design",
+    "missing": "Construction of observation sets with a proof of uniqueness (or explicit two-solution answers); an answer type with several valid solutions; distractors from the discarded root.",
+    "note": "proj_constrained two_angles/possible is a partial precedent. L5 'multi-observation' depth is unproven."
+   },
+   "verified_by_running": false,
+   "evidence": "read proj_constrained and route.simultaneous; trajectory formula absent from the FORMULAS list"
+  },
+  {
+   "rule_id": "PHY-MP-19",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js pythagoras"
+    ],
+    "note": "Positions at two times (as in xy_const position), displacement magnitude, then divide by the interval."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template. Operator: mean of the endpoint speeds. 'Path length / time' is not chain-computable (arc length), so that distractor needs new code or is omitted.",
+    "note": ""
+   },
+   "verified_by_running": false,
+   "evidence": "xy_const verified; variant not built"
+  },
+  {
+   "rule_id": "PHY-MP-20",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)"
+    ],
+    "note": "|dp| = m g dt via a product chain (probe). Speeds at two times via eq1 per axis and river_resultant for the 'change in speed' distractor."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template with a magnitude + direction answer. The direction is a choice part. Operator: m*(change in speed), which is 0 for a full level flight (a strong distractor).",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_misc.js: dp = 6 kg m/s"
+  },
+  {
+   "rule_id": "PHY-MP-21",
+   "engine": {
+    "score": "exists",
+    "family": "2-D kinematics and projectiles",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-formulas.js river_resultant"
+    ],
+    "note": "For a projectile: v from its components (river_resultant), a_n = g*v_x/v and R = v^2/a_n are product chains. General differentiable trajectories (the rule's construction) would need calculus beyond what exists."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template (projectile only). Operator: v^2/g (total acceleration used as normal).",
+    "note": "L5 target, but the chain makes it a 3-4 step L3-L4 item; the depth claim is unsupported."
+   },
+   "verified_by_running": false,
+   "evidence": "chain feasibility reasoned from typed formulas; not run"
+  },
+  {
+   "rule_id": "PHY-MP-22",
+   "engine": {
+    "score": "small",
+    "family": "2-D vector algebra",
+    "components": [
+     "math-formulas.js comp_x/comp_y, river_resultant",
+     "figures-phys.js circular_motion"
+    ],
+    "note": "|dv| is chain-computable from velocity components (velocity-typed formulas fit). The direction of dv, which is the rule's focus, needs atan2 or a direction classifier (MP-06 gap). No |dv| = 2v sin(dtheta/2) formula is declared (probe)."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template, plus a va_dir-style direction choice. Operators: dv = 0 ('constant speed means constant velocity'), arc length v*dtheta, 2v.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_misc.js: no chord/dv formula"
+  },
+  {
+   "rule_id": "PHY-MP-23",
+   "engine": {
+    "score": "exists",
+    "family": "circular kinematics",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "experiments/qb/reference.py"
+    ],
+    "note": ""
+   },
+   "design": {
+    "score": "exists",
+    "missing": "",
+    "note": "ucm_num v2 (find_a, find_a_rpm, spot_error) with operators diameter, no_square, no_2pi and no_60. The direction misconception ('acceleration tangent') is covered by va_dir ucm. find_a has only 2 computed wrong answers."
+   },
+   "verified_by_running": true,
+   "evidence": "ran experiments/qb/build_pool.js --check (byte-identical) and reference.py (all instances and hand cases agree); scratch/mp_instances.js printed a seed-3 instance per variant"
+  },
+  {
+   "rule_id": "PHY-MP-24",
+   "engine": {
+    "score": "small",
+    "family": "circular kinematics",
+    "components": [
+     "math-formulas.js pythagoras (length-typed), resultant_perp (force-typed)"
+    ],
+    "note": "There is no formula for the magnitude of an acceleration vector: pythagoras rejects m/s^2 and resultant_perp wants forces (probe). Needs a dimension-generic magnitude or an acceleration-typed declaration. a_t from v(t) needs the poly derivative."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "A template. Operators: radial only, tangential only, magnitudes added.",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_vectors.js: pythagoras/resultant_perp refuse m/s^2"
+  },
+  {
+   "rule_id": "PHY-MP-25",
+   "engine": {
+    "score": "exists",
+    "family": "circular kinematics",
+    "components": [
+     "qb-generic.js (qx-qb-template/v2 chain: formula|product|sum|convert)",
+     "math-quantity.js FORMULAS period"
+    ],
+    "note": "omega = 2*pi*n/60 as a product chain, and T = 1/nu (probe). ucm_num already chains rpm."
+   },
+   "design": {
+    "score": "configurable",
+    "missing": "New ucm_num variants asking for omega, T, f or the angle swept. Operator: 2*pi forgotten (no_2pi exists).",
+    "note": ""
+   },
+   "verified_by_running": true,
+   "evidence": "scratch/probe_misc.js: omega(90 rpm) = 9.4248 rad/s; T(5 Hz) = 0.2 s"
+  },
+  {
+   "rule_id": "PHY-MP-26",
+   "engine": {
+    "score": "not computable",
+    "family": "propositions / assertion-reason",
+    "components": [
+     "solve-build.js (theory kinds, slips, twin) assertion_reason format (LLM verdicts)"
+    ],
+    "note": "The truth of general physical propositions and especially 'R explains A' is judgement. Some individual propositions can be checked by computation or counterexample, but not the explanatory link."
+   },
+   "design": {
+    "score": "hard",
+    "missing": "A verified proposition bank with expert-approved truth and explanation links; a leak-safe A-R generator.",
+    "note": "solve-build derives the option from LLM-written verdicts, which does not make them correct. v3 measured that LLM judges miss real leaks, and the critic re-measurement is pending (exp2). No reliable automated design is known; per-item human review is needed."
+   },
+   "verified_by_running": false,
+   "evidence": "read solve-build.js theory kinds (lines ~1085-1260)"
+  }
+ ]
+}
