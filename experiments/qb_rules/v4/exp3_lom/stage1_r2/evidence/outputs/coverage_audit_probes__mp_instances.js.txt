@@ -1,0 +1,117 @@
+# coverage_audit_probes__mp_instances.js | commit 1265fd4 | 2026-10-14T04:03:06Z | node mp_instances.js
+
+## phys11.mip.vec_comp find_x [fails:]
+Q: A hiker walks $300\ \text{m}$ in a straight line from a camp, heading at an angle $\theta$ north of east, where $\sin\theta = 0.8$ and $\cos\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the east ($x$) component of the hiker's displacement? Give it with its sign.
+A: 180 | wrong: swap=240, sign=-180, swap_sign=-240, whole=300
+choices: $-A\sin\theta$ | $A\sin\theta$ | $-A\cos\theta$ | *$A\cos\theta$
+
+## phys11.mip.vec_comp find_y [fails:]
+Q: A hiker walks $350\ \text{m}$ in a straight line from a camp, heading at an angle $\theta$ east of south, where $\sin\theta = 0.8$ and $\cos\theta = 0.6$. Take east as the positive $x$ direction and north as the positive $y$ direction. What is the north ($y$) component of the hiker's displacement? Give it with its sign.
+A: -210 | wrong: swap=-280, sign=210, swap_sign=280, whole=-350
+choices: $A\sin\theta$ | $-A\sin\theta$ | $A\cos\theta$ | *$-A\cos\theta$
+
+## phys11.mip.vec_resultant find_R [fails:]
+Q: Two ropes are tied to the same metal ring. One rope pulls on the ring with a force of $80\ \text{N}$, the other with $45\ \text{N}$, and the angle between the two ropes, measured at the ring, is $90^\circ$. Both pulls are in one plane. What is the size of the resultant force on the ring? Give it in newtons, to two decimal places.
+A: 91.79 | wrong: add=125.00, diff=35.00, leg=66.14
+choices: $R = F_1 + F_2$ | $R^2 = F_1^2 + F_2^2 - 2F_1F_2\cos\theta$ | *$R^2 = F_1^2 + F_2^2 + 2F_1F_2\cos\theta$ | $R^2 = F_1^2 + F_2^2$
+
+## phys11.mip.vec_resultant possible_R [fails:]
+Q: Two ropes are tied to the same metal ring. One rope pulls on the ring with a force of $35\ \text{N}$, the other with $20\ \text{N}$. The angle between the two ropes, measured at the ring, can be set anywhere from $0^\circ$ to $180^\circ$; both pulls stay in one plane. Which sizes of the resultant force on the ring are possible?
+A: undefined | wrong: 
+choices: when the forces are at right angles | *when the forces point the same way (θ = 0°) | when the forces point opposite ways || when the forces are at right angles | *when the forces point opposite ways (θ = 180°) | when the forces point the same way || $0\ \text{N}$ | $60\ \text{N}$ | *$45\ \text{N}$ | *$20\ \text{N}$ | *$15\ \text{N}$
+
+## phys11.mip.rel_vel cross_drift [fails:]
+Q: A swimmer who swims at $0.75\ \text{m/s}$ relative to the water crosses a river $20\ \text{m}$ wide that flows at $0.45\ \text{m/s}$. The swimmer keeps pointing perpendicular to the banks the whole time. How far downstream of the point directly opposite does the swimmer land? Give the distance in metres, to two decimal places.
+A: 12.00 | wrong: res=10.29, width=20.00, zero=0.00
+choices: Its resultant speed over the ground, $\sqrt{v_b^2 + v_r^2}$ | The river speed $v_r$ | *Its own speed $v_b$ relative to the water, pointed straight across
+
+## phys11.mip.rel_vel opposite [fails:]
+Q: A swimmer who swims at $1.5\ \text{m/s}$ relative to the water wants to cross a river $40\ \text{m}$ wide that flows at $0.9\ \text{m/s}$ and land at the point directly opposite the start. How long does the crossing take? Give the time in seconds, to two decimal places.
+A: 33.33 | wrong: straight=26.67, res=22.87
+choices: Downstream at an angle $\alpha$ from the straight-across line | Upstream at an angle $\alpha$ with $\tan\alpha = v_r / v_b$ | *Upstream at an angle $\alpha$ from the straight-across line, with $\sin\alpha = v_r / v_b$ | Straight across
+
+## phys11.mip.rel_vel can_cross [fails:]
+Q: A swimmer who swims at $1.3\ \text{m/s}$ relative to the water wants to reach the point directly opposite on a river flowing at $0.5\ \text{m/s}$. Can the swimmer land at the point directly opposite?
+A: undefined | wrong: 
+choices: Yes, by pointing straight across, because the current does not change the crossing | No, some drift downstream cannot be avoided | *Yes, by pointing upstream at a suitable angle
+
+## phys11.mip.proj_height find_T [fails:rounding_margin]
+Q: A ball is thrown from a balcony $17\ \text{m}$ above flat ground with speed $6\ \text{m/s}$ at an angle $\theta$ above the horizontal, where $\sin\theta = 0.6$ and $\cos\theta = 0.8$. It lands on the ground. Ignore air resistance and take $g = 9.8\ \text{m/s}^2$. How long is the ball in the air? Give the time in seconds, to two decimal places.
+A: 2.27 | wrong: level=0.73, other_root=-1.53, no_uy=1.86
+choices: $h = u_y T - \tfrac{1}{2} g T^2$ | *$-h = u_y T - \tfrac{1}{2} g T^2$ | $T = \dfrac{2u_y}{g}$
+
+## phys11.mip.proj_height find_R [fails:]
+Q: A ball is thrown from a balcony $15\ \text{m}$ above flat ground with speed $12\ \text{m/s}$ at an angle $\theta$ above the horizontal, where $\sin\theta = 0.8$ and $\cos\theta = 0.6$. It lands on the ground. Ignore air resistance and take $g = 9.8\ \text{m/s}^2$. How far from the point directly below the launch point does the ball land? Give the distance in metres, to two decimal places.
+A: 21.49 | wrong: level=14.11, full_u=35.82
+choices: $h = u_y T - \tfrac{1}{2} g T^2$ | *$-h = u_y T - \tfrac{1}{2} g T^2$ | $T = \dfrac{2u_y}{g}$
+
+## phys11.mip.proj_compare compare [fails:]
+Q: Two footballs, A and B, are kicked from the same level pitch. Ball A is kicked at $20\ \text{m/s}$ at $30^\circ$ above the horizontal. Ball B is kicked at $20\ \text{m/s}$ at $60^\circ$ above the horizontal. Ignore air resistance. Compare the two balls. Which statements are true?
+A: undefined | wrong: 
+choices: A stays in the air for longer. | *B stays in the air for longer. | Both stay in the air for the same time. || A rises higher. | *B rises higher. | Both rise to the same height. || A lands farther away. | B lands farther away. | *Both land the same distance away. || B lands farther away than A. | *At its highest point, A moves faster than B. | A lands farther away than B. | *B rises higher than A. 
+
+## phys11.mip.ucm_num find_a [fails:]
+Q: A rider sits on a fairground ride that carries the rider round a horizontal circle of diameter $12\ \text{m}$ at a steady speed of $8\ \text{m/s}$. What is the size of the centripetal acceleration of the rider? Give your answer in $\text{m/s}^2$ to two decimal places.
+A: 10.67 | wrong: diameter=5.33, no_square=1.33
+choices: $a = 0$, because the speed is constant | *$a = \dfrac{v^2}{r}$ | $a = v^2 r$ | $a = \dfrac{v}{r}$
+
+## phys11.mip.ucm_num find_a_rpm [fails:]
+Q: A fairground ride turns a horizontal circle of diameter $9\ \text{m}$ at a steady 9 revolutions per minute with a rider at the edge. Take $\pi = 3.14$. What is the size of the centripetal acceleration of the rider? Give your answer in $\text{m/s}^2$ to two decimal places.
+A: 3.99 | wrong: no_2pi=0.10, no_60=14375.30, diameter=7.99, no_square=4.24
+choices: 
+
+## phys11.mip.ucm_num spot_error [fails:]
+Q: A fairground ride turns a horizontal circle of diameter $9\ \text{m}$ at a steady 9 revolutions per minute with a rider at the edge. Take $\pi = 3.14$. A student's worked solution is shown below and one line in it has the first mistake. Find that line, correct it and then give the correct final answer.
+A: 3.99 | wrong: student_final=7.99
+choices: *Line 1 | Line 2 | Line 3
+
+## phys11.mip.xy_const velocity [fails:]
+Q: An ice puck slides on a flat frozen lake with friction ignored. At $t = 0$ it is at the point $(4, -5)\ \text{m}$ and moving with velocity $\vec{u} = (6\hat{i} - 6\hat{j})\ \text{m/s}$. A steady wind gives it a constant acceleration $\vec{a} = (0.5\hat{i} + 0.25\hat{j})\ \text{m/s}^2$. Find the velocity components of the puck at $t = 4\ \text{s}$ and its speed to two decimal places.
+A: 9.43 | wrong: initial=8.49
+choices: $v_x = u_x t + \tfrac{1}{2}a_x t^2$ | $v_x = a_x t$ | $v_x = u_x + a_y t$ | *$v_x = u_x + a_x t$
+
+## phys11.mip.xy_const position [fails:]
+Q: An ice puck slides on a flat frozen lake with friction ignored. At $t = 0$ it is at the point $(4, 4)\ \text{m}$ and moving with velocity $\vec{u} = (-3\hat{i} - 4\hat{j})\ \text{m/s}$. A steady wind gives it a constant acceleration $\vec{a} = (0.5\hat{i} - 0.5\hat{j})\ \text{m/s}^2$. What are the coordinates of the puck at $t = 3\ \text{s}$?
+A: -10.25 | wrong: no_half=-12.5, no_start=-14.25, axis_mix=-5.75
+choices: $x = x_0 + (u_x + a_x t)\,t$ | $x = u_x t + \tfrac{1}{2}a_x t^2$ | $x = x_0 + u_x t + a_x t^2$ | *$x = x_0 + u_x t + \tfrac{1}{2}a_x t^2$
+
+## phys11.mip.xy_const displacement [fails:]
+Q: An ice puck slides on a flat frozen lake with friction ignored. At $t = 0$ it is at the point $(-1, -3)\ \text{m}$ and moving with velocity $\vec{u} = (-6\hat{i} + 3\hat{j})\ \text{m/s}$. A steady wind gives it a constant acceleration $\vec{a} = (1\hat{i} - 1\hat{j})\ \text{m/s}^2$. How far is the puck from where it was at $t = 0$, at $t = 2\ \text{s}$? Give the distance in metres to two decimal places.
+A: 10.77 | wrong: from_origin=11.05
+choices: 
+
+## phys11.mip.xy_const parallel [fails:]
+Q: An ice puck slides on a flat frozen lake with friction ignored. At $t = 0$ it is at the point $(2, 2)\ \text{m}$ and moving with velocity $\vec{u} = (5\hat{i} + 3\hat{j})\ \text{m/s}$. A steady wind gives it a constant acceleration $\vec{a} = (-0.75\hat{i} + 0.5\hat{j})\ \text{m/s}^2$. At what time is the puck moving parallel to the $y$-axis? Give the time in seconds to two decimal places.
+A: 6.67 | wrong: other_axis=-6.00
+choices: Both components, so it stops | The acceleration across the axis | The other component | *the $x$ component of the velocity ($v_x$)
+
+## phys11.mip.xy_const spot_error [fails:]
+Q: An ice puck slides on a flat frozen lake with friction ignored. At $t = 0$ it is at the point $(-5, 5)\ \text{m}$ and moving with velocity $\vec{u} = (3\hat{i} + 1\hat{j})\ \text{m/s}$. A steady wind gives it a constant acceleration $\vec{a} = (0.25\hat{i} - 0.75\hat{j})\ \text{m/s}^2$. A student's worked solution for the position at $t = 5\ \text{s}$ is shown below, and one line has the first mistake. Find it and correct that line.
+A: 13.125 | wrong: copied=16.25
+choices: *Line 1 | Line 2
+
+## phys11.mip.proj_constrained clear [fails:limit_physical_yw,limit_physical_left,choices_answer_unique]
+Q: A football is kicked from level ground with a speed of $14\ \text{m/s}$ at an angle $\theta$ above the horizontal, where $\sin\theta = 0.28$ and $\cos\theta = 0.96$. A wall $1.5\ \text{m}$ high stands $25\ \text{m}$ away horizontally in the direction of the kick. Ignore air resistance and take $g = 10\ \text{m/s}^2$. What is its height when it reaches the obstacle, to two decimal places, and does it clear it?
+A: undefined | wrong: 
+choices: *It hits the obstacle or just touches its top | *It lands before it reaches the obstacle | It passes over the top
+
+## phys11.mip.proj_constrained two_angles [fails:]
+Q: A footballer can kick the ball from level ground at $10\ \text{m/s}$. A teammate stands $6\ \text{m}$ away on the same level. Ignore air resistance and take $g = 10\ \text{m/s}^2$. Launch angles are above the horizontal, between $0^\circ$ and $90^\circ$. Find both launch angles that make it land exactly there, each to one decimal place in degrees.
+A: 71.6 | wrong: supplement=161.6, same=18.4
+choices: 
+
+## phys11.mip.proj_constrained possible [fails:]
+Q: A footballer kicks from level ground at $19\ \text{m/s}$ and wants the ball to land $39.71\ \text{m}$ away on the same level. Ignore air resistance and take $g = 10\ \text{m/s}^2$. Launch angles are above the horizontal, between $0^\circ$ and $90^\circ$. How many launch angles between $0^\circ$ and $90^\circ$ give exactly this range: two, one or none?
+A: undefined | wrong: 
+choices: *None. The range is out of reach at this speed | Two angles, $\theta$ and $90^\circ - \theta$ | Exactly one angle, $45^\circ$
+
+## phys11.mip.proj_level find_T [fails:]
+Q: A football is kicked from a level pitch with a speed of $36\ \text{km/h}$ at an angle $\theta$ above the horizontal, where $\sin\theta = 0.8$ and $\cos\theta = 0.6$. It lands back on the pitch. Ignore air resistance and take $g = 10\ \text{m/s}^2$. How long is the ball in the air? Give the time of flight in seconds, to two decimal places.
+A: 1.60 | wrong: top_only=0.80, swap=1.20, unresolved=2.00, no_convert=5.76
+choices: $u_y = u\cos\theta$ | *$u_y = u\sin\theta$ | $u_y = u$ || *$-u_y = u_y - gT$ | $0 = u_y - gT$ | $u_y = u_y - gT$
+
+## phys11.mip.proj_level find_R [fails:]
+Q: A football is kicked from a level pitch with a speed of $36\ \text{km/h}$ at an angle $\theta$ above the horizontal, where $\sin\theta = 0.8$ and $\cos\theta = 0.6$. It lands back on the pitch. Ignore air resistance and take $g = 10\ \text{m/s}^2$. How far from the launch point does the ball land? Give the horizontal range in metres, to two decimal places.
+A: 9.60 | wrong: half_time=4.80, unresolved_R=16.00, no_convert=124.42
+choices: $u_x = u\sin\theta$ | *$u_x = u\cos\theta$ | $u_x = u$ || *$-u_y = u_y - gT$ | $0 = u_y - gT$ | $u_y = u_y - gT$ || $R = u_x \cdot \dfrac{T}{2}$ | *$R = u_x T$ | $R = uT$
+# exit 0

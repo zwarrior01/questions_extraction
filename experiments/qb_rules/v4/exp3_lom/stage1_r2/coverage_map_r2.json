@@ -1,0 +1,1055 @@
+{
+ "status_vocabulary": "IQ implemented and used for questions; IN implemented, never used for questions; EX extension; NEW; DEF deferred",
+ "capabilities": {
+  "K1": {
+   "name": "Numeric MCQ assembly with computed distractors and cue control",
+   "status": "IQ",
+   "evidence": "v3/common.py (choose_distractors, rank balancing), v3/verify.py generic checks; 42 UM items evaluated",
+   "general": "any numeric question in any subject",
+   "transfer_test": "already used in UM; Stage 2 uses it unchanged for LoM"
+  },
+  "K2": {
+   "name": "Quantity-generic vector and force-balance solver (components, net force, equilibrium, springs)",
+   "status": "NEW",
+   "evidence": "JS vector formulas are tied to one quantity each and have no quadrant-aware angle tool (coverage audit probes); free_body adds vectors but checks no physics (FM5)",
+   "general": "Motion in a Plane (vectors), statics, electrostatics (charged bob)",
+   "transfer_test": "Motion in a Plane: vector components and resultant (PHY-MP-02, 04) without code change"
+  },
+  "K3": {
+   "name": "Friction decision engine (moves or not; static value; kinetic acceleration; direction)",
+   "status": "NEW",
+   "evidence": "friction_ramp returns limits but decides nothing; pulley_blocks decides only two cases (Stage 1 probes)",
+   "general": "Work-Energy (friction work), rotation (rolling threshold)",
+   "transfer_test": "none available yet in the three built chapters; checked across LoM skills only (stated limitation)"
+  },
+  "K4": {
+   "name": "Connected-body solver (strings, pulleys, contact; constraints between accelerations)",
+   "status": "EX",
+   "evidence": "two-equation solver handles two bodies only; no constraint builder (Stage 1 probes)",
+   "general": "rotation (pulley with inertia), systems of particles",
+   "transfer_test": "deferred with its skills"
+  },
+  "K5": {
+   "name": "Momentum bookkeeping (conservation along axes, relative velocities, mass flow)",
+   "status": "EX",
+   "evidence": "momentum and impulse formulas exist (IN); no relative-velocity or mass-flow relation",
+   "general": "systems of particles, collisions",
+   "transfer_test": "planned for Stage 3"
+  },
+  "K6": {
+   "name": "Circular-dynamics and accelerating-frame relations (centripetal from real forces; pseudo-force)",
+   "status": "EX",
+   "evidence": "centripetal and banking formulas exist (IN); conical pendulum, vertical circle and pseudo-force relations missing",
+   "general": "rotation, gravitation",
+   "transfer_test": "planned for Stage 3"
+  },
+  "K7": {
+   "name": "Statement bank with stored truth, explanation links and conditions; assembly into statement sets, assertion-reason and classification items",
+   "status": "NEW",
+   "evidence": "solve-build theory kinds compute a key from verdicts but trust the verdicts and accept malformed records (FM2)",
+   "general": "every chapter and subject",
+   "transfer_test": "Units and Measurements conceptual rules (PHY-UM-01, UM-19) and Motion in a Straight Line (PHY-SL-02, 03)"
+  },
+  "K8": {
+   "name": "Free-body-diagram items: interaction model -> valid force set; diagram error operators; physical-validity checker; code-drawn figures with neutral labels",
+   "status": "NEW",
+   "evidence": "free_body draws any arrows and accepts physically invalid diagrams (FM5); default labels leak formulas (FM3)",
+   "general": "every force chapter",
+   "transfer_test": "Motion in a Plane: forces on a projectile at the top and on a body in uniform circular motion (PHY-MP-15, MP-23)"
+  },
+  "K9": {
+   "name": "Graph-stimulus items: piecewise-linear graphs generated from the problem, read slope/area/intercept, leak-safe rendering",
+   "status": "NEW",
+   "evidence": "figure tools render graphs (IN) but no item binds a graph to its data with readability and leak checks (coverage audit)",
+   "general": "Motion in a Straight Line (x-t, v-t, a-t), Work-Energy (F-x), thermodynamics (P-V)",
+   "transfer_test": "Motion in a Straight Line v-t and a-t areas (PHY-SL-18, 19)"
+  },
+  "K10": {
+   "name": "Comparison and scaling items (what happens to X if Y doubles; rank cases)",
+   "status": "NEW",
+   "evidence": "no comparison pattern exists in v3; MP has one compare family (PROJ-COMPARE) built as a template",
+   "general": "every quantitative chapter",
+   "transfer_test": "planned for Stage 3"
+  },
+  "K11": {
+   "name": "Decision items (which case applies: moves or not, slack or taut, contact or not) with the decision computed by an engine",
+   "status": "NEW",
+   "evidence": "none",
+   "general": "mechanics generally",
+   "transfer_test": "planned for Stage 3"
+  }
+ },
+ "skills": [
+  {
+   "id": "LOM-01",
+   "statement": "Predict the motion of a body, or of an unattached object relative to a vehicle, when the net external force on it is zero or is suddenly removed; recognise mass as the measure of inertia.",
+   "stage": "Stage 2",
+   "reason": "conceptual pattern (statement bank)",
+   "capabilities": [
+    "K7"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 0,
+    "choice": 1,
+    "statement": 3,
+    "diagram": 0,
+    "value_executable": 0
+   },
+   "assessment_pattern": [
+    "K7 (NEW)"
+   ],
+   "verification": "NEW: statement-bank review / diagram validity checker"
+  },
+  {
+   "id": "LOM-02",
+   "statement": "Infer an unknown force, or compare a force with the weight, from the state of motion along a straight line: constant velocity means zero net force; speeding up or slowing down fixes the direction of the net force.",
+   "stage": "Stage 3",
+   "reason": "needs the comparison pattern",
+   "capabilities": [
+    "K2",
+    "K10",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 1,
+    "choice": 2,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 1
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K10 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-03",
+   "statement": "Compute the acceleration of one body (or a force, or its mass) from F_net = ma, where the net force is the vector sum of all the forces on it.",
+   "stage": "Stage 2",
+   "reason": "core numeric use of the force-balance engine",
+   "capabilities": [
+    "K2",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-04",
+   "statement": "Find the change in momentum, as a vector, when a body rebounds head-on, strikes a wall obliquely or turns through an angle.",
+   "stage": "Stage 3",
+   "reason": "vector momentum change; follows K2",
+   "capabilities": [
+    "K2",
+    "K5",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K5 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-05",
+   "statement": "Relate impulse, change of momentum, contact time and average force; explain why a longer stopping time lowers the force.",
+   "stage": "Stage 3",
+   "reason": "impulse; qualitative part via K7",
+   "capabilities": [
+    "K5",
+    "K1",
+    "K7"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 0,
+    "statement": 1,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K5 (EX)",
+    "K1 (IQ)",
+    "K7 (NEW)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-06",
+   "statement": "Obtain the impulse, and hence a change or final value of velocity, from the area under a force-time graph, including portions below the axis.",
+   "stage": "Stage 2",
+   "reason": "graph pattern (area)",
+   "capabilities": [
+    "K9",
+    "K1"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K9 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-07",
+   "statement": "Find the force from the rate of change of momentum, F = dp/dt, given p(t) as a formula or a p-t graph.",
+   "stage": "Stage 2",
+   "reason": "graph pattern (slope)",
+   "capabilities": [
+    "K9",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 0,
+    "statement": 1,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K9 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-08",
+   "statement": "Compute the force exerted or needed when mass is gained or ejected at a steady rate: bullets fired per second, a water jet stopped by a wall, sand falling on a moving conveyor belt, rocket thrust.",
+   "stage": "Owner decision",
+   "reason": "variable mass is outside the NEET wording (JEE Advanced); keep or drop",
+   "capabilities": [
+    "K5",
+    "K1"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K5 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-09",
+   "statement": "Identify third-law (action-reaction) force pairs and distinguish them from pairs of forces that balance on one body.",
+   "stage": "Stage 2",
+   "reason": "conceptual and diagram patterns",
+   "capabilities": [
+    "K7",
+    "K8"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 1,
+    "choice": 1,
+    "statement": 2,
+    "diagram": 0,
+    "value_executable": 1
+   },
+   "assessment_pattern": [
+    "K7 (NEW)",
+    "K8 (NEW)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-10",
+   "statement": "Find the common acceleration of blocks in contact pushed by a force and the contact force between two of them.",
+   "stage": "Stage 3",
+   "reason": "connected bodies; follows K4",
+   "capabilities": [
+    "K4",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K4 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-11",
+   "statement": "Apply conservation of linear momentum when an isolated system splits: gun recoil, an explosion into two or three fragments.",
+   "stage": "Stage 3",
+   "reason": "momentum bookkeeping",
+   "capabilities": [
+    "K5",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K5 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-12",
+   "statement": "Use momentum conservation along a chosen direction when masses join or separate during motion: a load dropped vertically onto a moving cart, a person jumping off or running on a trolley or boat, an object sticking to another.",
+   "stage": "Stage 3",
+   "reason": "momentum bookkeeping with relative velocity",
+   "capabilities": [
+    "K5",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K5 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-13",
+   "statement": "Decide which forces are internal and which external for a chosen system, and use this to find the system's acceleration or to decide whether, and along which direction, momentum is conserved.",
+   "stage": "Stage 2",
+   "reason": "conceptual part via K7; numeric part in Stage 3",
+   "capabilities": [
+    "K7",
+    "K4"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 1,
+    "choice": 0,
+    "statement": 3,
+    "diagram": 0,
+    "value_executable": 1
+   },
+   "assessment_pattern": [
+    "K7 (NEW)",
+    "K4 (EX)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-14",
+   "statement": "Draw, or choose, the correct free-body diagram of a chosen body: every force acting on it, none that it exerts, each in the right direction.",
+   "stage": "Stage 2",
+   "reason": "free-body-diagram pattern",
+   "capabilities": [
+    "K8"
+   ],
+   "calculation": "n/a (conceptual)",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 0,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 6,
+    "value_executable": 0
+   },
+   "assessment_pattern": [
+    "K8 (NEW)"
+   ],
+   "verification": "NEW: statement-bank review / diagram validity checker"
+  },
+  {
+   "id": "LOM-15",
+   "statement": "Find unknown tensions or forces on a particle in equilibrium under three or more concurrent forces, e.g. a weight held by two strings at given angles, or a hanging weight pulled aside by a horizontal force.",
+   "stage": "Stage 2",
+   "reason": "equilibrium via K2",
+   "capabilities": [
+    "K2",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-16",
+   "statement": "Find the net force of several concurrent forces, the single force needed for equilibrium, or the net force left when one force of a balanced set is removed.",
+   "stage": "Stage 2",
+   "reason": "resultant and equilibrant via K2",
+   "capabilities": [
+    "K2",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 2,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 2
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-17",
+   "statement": "Decide whether a body at rest starts to move under an applied force, and find the friction force in either case.",
+   "stage": "Stage 2",
+   "reason": "friction decision engine",
+   "capabilities": [
+    "K3",
+    "K11",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K3 (NEW)",
+    "K11 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-18",
+   "statement": "Find the normal force, and hence the limiting friction, when it is not simply mg: a pull or push at an angle, an extra vertical force, an incline, a body pressed against a wall.",
+   "stage": "Stage 2",
+   "reason": "normal force from the perpendicular balance",
+   "capabilities": [
+    "K2",
+    "K3",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 5,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 5
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K3 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-19",
+   "statement": "Find the least force that starts a body moving on a rough horizontal surface when the force may act at any angle, and the angle at which it is least.",
+   "stage": "Stage 3",
+   "reason": "optimisation (best angle); assigned (was unassigned in Stage 1)",
+   "capabilities": [
+    "K2",
+    "K3",
+    "K1"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K3 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-20",
+   "statement": "Find the deceleration, stopping distance or stopping time of a body sliding on a rough horizontal surface, and compare bodies of different mass or speed.",
+   "stage": "Stage 2",
+   "reason": "friction decision engine",
+   "capabilities": [
+    "K3",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K3 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-21",
+   "statement": "For a body on a rough incline, decide whether it slides, find the friction when it does not, and find the acceleration when it slides down, is projected up, or is pushed or held by a force along the incline.",
+   "stage": "Stage 2",
+   "reason": "friction on an incline",
+   "capabilities": [
+    "K3",
+    "K11",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K3 (NEW)",
+    "K11 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-22",
+   "statement": "Determine the direction of static friction from the tendency of relative motion, including cases where friction drives the motion: a box on an accelerating truck, walking, a car's driving wheels.",
+   "stage": "Stage 2",
+   "reason": "friction direction (decision) and limit",
+   "capabilities": [
+    "K3",
+    "K7",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 2,
+    "choice": 1,
+    "statement": 1,
+    "diagram": 0,
+    "value_executable": 2
+   },
+   "assessment_pattern": [
+    "K3 (NEW)",
+    "K7 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-23",
+   "statement": "State and apply the laws of friction, and compare static, kinetic and rolling friction and ways of reducing friction.",
+   "stage": "Stage 2",
+   "reason": "conceptual pattern",
+   "capabilities": [
+    "K7"
+   ],
+   "calculation": "n/a (conceptual)",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 0,
+    "choice": 0,
+    "statement": 5,
+    "diagram": 0,
+    "value_executable": 0
+   },
+   "assessment_pattern": [
+    "K7 (NEW)"
+   ],
+   "verification": "NEW: statement-bank review / diagram validity checker"
+  },
+  {
+   "id": "LOM-24",
+   "statement": "For one block on another with friction between them (and possibly with the ground), and a force on one of them, decide whether they move together and find the accelerations.",
+   "stage": "Stage 3",
+   "reason": "needs K3 and K4 together",
+   "capabilities": [
+    "K3",
+    "K4",
+    "K11",
+    "K1"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K3 (NEW)",
+    "K4 (EX)",
+    "K11 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-25",
+   "statement": "For blocks joined by light strings and pulled along a level surface (smooth, or with one common mu), find the acceleration and the tension in a chosen string.",
+   "stage": "Stage 3",
+   "reason": "connected bodies",
+   "capabilities": [
+    "K4",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K4 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-26",
+   "statement": "For two bodies joined by a light string over a light frictionless fixed pulley (both hanging; one on a table; one on an incline), decide the direction of motion and find the acceleration, the tension and the force on the pulley's support.",
+   "stage": "Stage 3",
+   "reason": "connected bodies with a friction decision",
+   "capabilities": [
+    "K4",
+    "K3",
+    "K11",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 5,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 5
+   },
+   "assessment_pattern": [
+    "K4 (EX)",
+    "K3 (NEW)",
+    "K11 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-27",
+   "statement": "Write and use the constraint between the accelerations of bodies joined by strings over movable pulleys (or along wedges), and the tension multiples it implies.",
+   "stage": "Deferred",
+   "reason": "JEE Advanced constraint problems; needs a constraint builder; low NEET value",
+   "capabilities": [
+    "K4"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K4 (EX)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-28",
+   "statement": "Find how the tension varies along a rope that has mass, when it hangs or pulls a load.",
+   "stage": "Deferred",
+   "reason": "massive rope (continuous mass); JEE level; low NEET value",
+   "capabilities": [
+    "K4"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K4 (EX)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-29",
+   "statement": "Use Hooke's law for the spring force and interpret spring-balance readings at rest and in accelerated systems.",
+   "stage": "Stage 2",
+   "reason": "spring force and balance readings via K2; assigned (was unassigned in Stage 1)",
+   "capabilities": [
+    "K2",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 3,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-30",
+   "statement": "Find the accelerations just after a string, support or spring is cut in a system held at rest by strings and springs.",
+   "stage": "Deferred",
+   "reason": "instantaneous accelerations after a cut; JEE Advanced",
+   "capabilities": [
+    "K4",
+    "K2"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 2
+   },
+   "assessment_pattern": [
+    "K4 (EX)",
+    "K2 (NEW)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-31",
+   "statement": "Find the reading of a weighing scale (the normal force) or the tension in a cable for a body in a vertically accelerating lift, including free fall.",
+   "stage": "Stage 2",
+   "reason": "normal force in an accelerating lift via K2",
+   "capabilities": [
+    "K2",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-32",
+   "statement": "Analyse motion seen from a frame accelerating in a straight line, by adding a pseudo-force -ma or by working in the ground frame: a pendulum in an accelerating vehicle, a block at rest on an accelerating smooth wedge, an object dropped inside an accelerating train.",
+   "stage": "Owner decision",
+   "reason": "pseudo-forces: JEE Advanced syllabus, not NEET/CBSE wording; keep or drop",
+   "capabilities": [
+    "K6",
+    "K2",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 1,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K6 (EX)",
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-33",
+   "statement": "Identify which real force, or combination, supplies the centripetal force in a circular motion, and predict the motion when it is removed.",
+   "stage": "Stage 2",
+   "reason": "conceptual and diagram patterns",
+   "capabilities": [
+    "K7",
+    "K8"
+   ],
+   "calculation": "NEW",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 0,
+    "choice": 1,
+    "statement": 2,
+    "diagram": 1,
+    "value_executable": 0
+   },
+   "assessment_pattern": [
+    "K7 (NEW)",
+    "K8 (NEW)"
+   ],
+   "verification": "NEW: statement-bank review / diagram validity checker"
+  },
+  {
+   "id": "LOM-34",
+   "statement": "Compute the force needed for uniform motion in a horizontal circle (string on a smooth table, coin on a turntable, bead on a rotating rod held by a string or spring), or the limiting speed or angular speed set by a breaking tension or by friction.",
+   "stage": "Stage 3",
+   "reason": "circular dynamics relations",
+   "capabilities": [
+    "K6",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K6 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-35",
+   "statement": "Find the largest safe speed of a vehicle on an unbanked circular road, or the coefficient of friction it needs.",
+   "stage": "Stage 3",
+   "reason": "circular dynamics with friction",
+   "capabilities": [
+    "K6",
+    "K3",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 2,
+    "choice": 1,
+    "statement": 1,
+    "diagram": 0,
+    "value_executable": 2
+   },
+   "assessment_pattern": [
+    "K6 (EX)",
+    "K3 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-36",
+   "statement": "Find the speed at which a banked curve needs no friction, the largest and smallest safe speeds with friction, or the banking angle needed.",
+   "stage": "Stage 3",
+   "reason": "banking",
+   "capabilities": [
+    "K6",
+    "K2",
+    "K1"
+   ],
+   "calculation": "IN",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 3
+   },
+   "assessment_pattern": [
+    "K6 (EX)",
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-37",
+   "statement": "For a bob on a string moving in a horizontal circle (conical pendulum), relate the cone angle, speed, radius, tension and period.",
+   "stage": "Owner decision",
+   "reason": "conical pendulum: not named in any syllabus line; standard in JEE coaching",
+   "capabilities": [
+    "K6",
+    "K2",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K6 (EX)",
+    "K2 (NEW)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  },
+  {
+   "id": "LOM-38",
+   "statement": "Find the tension or normal force at the top and bottom of a vertical circle, the least speed to complete it, and the speed at which a vehicle loses contact on a hump.",
+   "stage": "Owner decision",
+   "reason": "vertical circle: NEET lists it under Work, Energy and Power; hump/dip is Laws of Motion",
+   "capabilities": [
+    "K6",
+    "K1"
+   ],
+   "calculation": "EX",
+   "parameter_construction": "NEW (validity conditions written; no sampler built)",
+   "distractors": {
+    "value": 4,
+    "choice": 0,
+    "statement": 0,
+    "diagram": 0,
+    "value_executable": 4
+   },
+   "assessment_pattern": [
+    "K6 (EX)",
+    "K1 (IQ)"
+   ],
+   "verification": "NEW: independent reference solver per capability (pattern IQ: experiments/qb/reference.py); blind solve IQ for L2-L3 only (Exp 2)"
+  }
+ ],
+ "totals": {
+  "by_stage": {
+   "Stage 2": 18,
+   "Stage 3": 13,
+   "Owner decision": 4,
+   "Deferred": 3
+  },
+  "calculation": {
+   "NEW": 10,
+   "EX": 15,
+   "IN": 11,
+   "n/a (conceptual)": 2
+  }
+ },
+ "misconceptions": {
+  "total": 155,
+  "by_type": {
+   "belief": 87,
+   "procedure": 55,
+   "slip": 13
+  },
+  "by_form": {
+   "statement": 19,
+   "choice": 16,
+   "value": 113,
+   "diagram": 7
+  },
+  "by_status": {
+   "needs the statement bank (K7, not built)": 19,
+   "specified: the wrong option is named; needs an option set in Stage 2": 16,
+   "executable; checked on a hand-worked case and over random valid situations": 109,
+   "not usable as a distractor (see note)": 1,
+   "needs the free-body-diagram capability (K8, not built)": 7,
+   "merged (same answer as another mistake)": 2,
+   "specified in words only": 1
+  }
+ }
+}

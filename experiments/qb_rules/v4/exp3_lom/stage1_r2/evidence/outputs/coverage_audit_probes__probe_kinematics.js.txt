@@ -1,0 +1,17 @@
+# coverage_audit_probes__probe_kinematics.js | commit 1265fd4 | 2026-10-14T04:03:06Z | node probe_kinematics.js
+OK   SL-13 v at t, x=t^3-6t^2+9t, t=2 -> v = -3 m/s
+OK   SL-13 a at t -> a = 0 m/s²
+OK   SL-01/18 distance 0..4 from x(t) -> distance = 12 m
+OK   SL-01 displacement 0..4 -> displacement = 4 m
+OK   turn -> turns back at t = 1 s
+FAIL degree 4 x(t) -> x(t) of degree above 3 is not supported yet
+FAIL non-polynomial x(t)=sin -> position: x must be a polynomial in t, e.g. "t^3 - 6t^2 + 9t" (got "3sin(t)")
+OK   SL-05 route find a given u,v,s -> eq3 cost 1
+OK   SL-05 route find t given u,v,s -> eq_avg
+OK   SL-06 stopping distance case 2 from case 1 -> eq3>eq3
+OK   SL-12 s_nth formula -> sn = 12 m
+OK   SL-09 eq2 t (u=20,a=-10,s=15) -> t = 1 s
+OK   SL-07 two-phase via same u@2=v@1 -> eq1>eq3
+OK   SL-04 avg_speed_half -> vavg = 48 km/h
+FAIL SL-11 simultaneous (meeting) attempt -> no route to t@1 from the givens (formulas tried: speed, avg_speed, avg_speed_half, rel_same, rel_opp, eq1, eq2, eq3, s_nth, eq_avg, simple_interest, amount, profit, profit_pct, pressure, density, newt
+# exit 0

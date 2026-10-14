@@ -1,0 +1,59 @@
+# stage1_probes__probe_figures.js | commit 1265fd4 | 2026-10-14T04:03:03Z | node probe_figures.js
+free_body incline (caller supplies N and f)
+   tool: {"forces":[{"name":"mg","label":"mg","mag":40,"angle_deg":270,"x":0,"y":-40},{"name":"N","label":"N","mag":34.64101615137755,"angle_deg":120,"x":-17.3205,"y":30},{"name":"f","label":"f","mag":8.660254037844387,"angle_deg":30,"x":7.5,"y":4.3301}],"net":{"x":-9.8205,"y":-5.6699,"mag":11.3398,"angle_deg":210.0001},"equilibrium":false,"net_along_surface":-11.3398,"net_perpendicular_to_surface":0,"acceleration":{"x":-2.45
+   hand: a along slope = g(sin - mu cos) = 2.8349 down the slope (negative = down for a slope rising right)
+free_body with an unknown force
+   tool: {"forces":[{"name":"mg","label":"mg","mag":50,"angle_deg":270,"x":0,"y":-50},{"name":"T","label":"T","mag":null,"angle_deg":90,"x":null,"y":null}],"net":{"x":0,"y":-50,"mag":50,"angle_deg":270},"equilibrium":false,"note":"forces without mag are drawn but left out of the sums"}
+   hand: T = 50 N if the tool solved equilibrium
+pulley_blocks table
+   tool: {"acceleration":2.8,"tension":14.4,"moves":true,"friction":6}
+   hand: a = 2.8, T = 14.4
+pulley_blocks stuck
+   tool: {"acceleration":0,"tension":20,"moves":false,"friction":20}
+   hand: mg_hang 20 < mu*m1*g 25: at rest, friction = 20 N (static), T = 20
+pulley_blocks atwood
+   tool: {"acceleration":2.5,"tension":37.5,"moves":true}
+   hand: a = 2.5, T = 37.5
+lift_scale up 2
+   tool: {"reading_N":720,"reading_kg":72,"weight":600}
+   hand: N = 720
+lift_scale free fall
+   tool: {"reading_N":0,"reading_kg":0,"weight":600}
+   hand: N = 0
+banked_road level
+   tool: {"v_max":14.1421}
+   hand: v_max = sqrt(mu R g) = 14.1421
+banked_road banked
+   tool: {"v_max":22.2362,"v_optimum":16.3692}
+   hand: v_max = 22.2362, v_opt = 16.3692
+vertical_circle
+   tool: {"least v₀ for a full circle √(5gL)":"7.07 m/s","tension at A = mv₀²/L + mg":"29.5 N","speed at B √(v₀² − 2gL)":"5.39 m/s","result":"string goes slack at 165° from the bottom"}
+   hand: v_top^2 = 49 - 40 = 9 -> v_top 3, T_top = m(v^2/L - g) = 0.5*(9-10) = -0.5 -> string slack before top; T_bottom = m(g + v0^2/L) = 29.5; min v0 for full circle = sqrt(5gL) = 7.071
+friction_ramp below
+   tool: {"normal":50,"static_max":25,"kinetic":20}
+   hand: static f = 15, at rest
+friction_ramp above
+   tool: {"normal":50,"static_max":25,"kinetic":20}
+   hand: kinetic f = 20, a = 2
+incline_tilt
+   tool: {"theta_max_deg":26.5651}
+   hand: theta_max = atan(0.5) = 26.57 deg; at 20 deg static f = mg sin20 = 6.84
+recoil
+   tool: {"bullet_momentum":8,"recoil_speed":2,"total_momentum":0}
+   hand: V = -2 m/s
+rope_pull
+   tool: {"theta_deg":0,"T1":60,"T2":60}
+   hand: depends on meaning of L1, L2 (read the tool)
+impulse_catch
+   tool: {"impulse":3,"force_still":300,"force_drawn_back":30,"ratio":10}
+   hand: F1 = 300 N, F2 = 30 N
+wall_bounce
+   tool: {"impulse_x":-1.7321,"impulse_y":0,"impulse_mag":1.7321,"direction":"normal to the wall, away from it (on the ball)"}
+   hand: normal impulse = 2 m u cos(angle from normal); depends on angle convention
+spring_block
+   tool: {"F_s = −kx":"−10 N","direction of F_s":"towards the wall (−x)","V = ½kx² (stored energy)":"0.25 J","friction μmg":"1.96 N"}
+   hand: F_s = -10 N
+train_drop
+   tool: {"fall_time":0.6325,"stone_horizontal_distance":6.3246,"train_distance":6.7246,"lands_behind_by":0.4}
+   hand: in the train frame the stone lands a*t^2/2 = 0.4 m behind the release point; t = 0.632 s
+# exit 0

@@ -1,0 +1,10 @@
+# failure_modes__fm5_free_body_no_physics_check.js | commit 1265fd4 | 2026-10-14T04:03:08Z | node fm5_free_body_no_physics_check.js
+control (bad formats: mag "heavy", body "spaceship"): validate() errors = ["body must be one of box, dot, ball, car, block_cylinder, trolley"]
+normal force pointing INTO the surface (pulling): validate() errors = []; renders = true
+friction perpendicular to the surface: validate() errors = []; renders = true
+a separate 'centripetal force' arrow: validate() errors = []; renders = true
+a 'force of motion' along the velocity: validate() errors = []; renders = true
+body stated at rest but forces unbalanced (net 8 N): validate() errors = []; renders = true
+a force the body exerts on the floor drawn on the body: validate() errors = []; renders = true
+REPRODUCED: 6 of 6 physically invalid diagrams accepted (format checks only)
+# exit 0

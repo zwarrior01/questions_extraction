@@ -1,0 +1,13 @@
+# failure_modes__fm4_malformed_check_replies.py | commit 1265fd4 | 2026-10-14T04:03:08Z | python -B fm4_malformed_check_replies.py
+UNSAFE v3 decide, critic call failed: expected needs_review; got auto_pass
+UNSAFE exp2 extract, states_tested_knowledge = 'true' (string): expected flag or error; got status=ok flag=False
+UNSAFE exp2 extract, states_tested_knowledge = 'yes' (string): expected flag or error; got status=ok flag=False
+UNSAFE exp2 extract, states_tested_knowledge = 'True' (string): expected flag or error; got status=ok flag=False
+UNSAFE exp2 extract, clause given as a bare string: expected flag or error; got status=ok flag=False
+ok    exp2 critic, reveals_tested_skill = 'none': expected no leak (or error); got status=ok flag=True
+       note: counted as a leak -> false alarm, not a silent pass
+ok    exp2 critic, reveals_tested_skill = 'N/A': expected no leak (or error); got status=ok flag=True
+       note: counted as a leak -> false alarm, not a silent pass
+ok    exp2 critic, reveals_tested_skill = True (bool): expected error; got exception AttributeError -> recorded as error by run.py
+REPRODUCED: 5 unsafe outcomes (a failure or malformed value turned into 'no problem')
+# exit 0

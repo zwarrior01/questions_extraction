@@ -285,3 +285,44 @@ Wilson 95% intervals are in the analysis file. With n=15 they are wide: about ±
 | Laws of Motion Stage 1 subagent | | | 15.8M | about $5.8 | 322k total tokens; 23.4 min |
 
 **Owner review time: 0 so far.** Four sheets are pending, each with its own timer.
+
+## Stage 1 revision after Astra's review (2026-10-14): `exp3_lom/stage1_r2/`
+
+Point-by-point answers are in `stage1_r2/ASTRA_RESPONSE.md`. The original Stage 1 files and the first Gate 1 sheet
+(`exp3_lom/gate1/`) are kept unchanged; that sheet is **superseded** by `stage1_r2/gate1/`.
+
+**[Measured] Astra's findings:**
+- All seven physics findings confirmed and corrected.
+- I found 10 more cards needing conditions. One was a scenario error: a bead on a smooth rotating rod cannot move
+  in a circle.
+- 26 recorded changes in 19 skills (`CHANGES.md`).
+- All five failure modes reproduced (`evidence/failure_modes/`). One of them is in my own Exp 2 extract check, which
+  makes Exp 2's extract figures lower bounds.
+- The missing probes were caused by `.gitignore` line 36 (`scratch/`). All 22 are preserved and re-run.
+
+**[Measured] Misconception specifications:**
+- 155 classified: 87 beliefs, 55 procedural errors, 13 slips.
+- By form: 113 values, 16 choices, 19 statements, 7 diagrams.
+- 109 of the 113 value-type wrong answers are executable. Each passes a hand-worked check and a deterministic
+  2,000-sample sweep (`evidence/outputs/operators_report.json`).
+- The sweep found:
+  - 2 operators that can never be distractors;
+  - 1 set of 4 beliefs that give identical answers (merged);
+  - 18 operators that come within 5% of the key in at least 10% of valid situations. These are now parameter
+    conditions.
+
+**[Measured] Coverage:**
+- All 38 skills assigned: Stage 2 18, Stage 3 13, deferred 3, owner decision 4.
+- No LoM skill is "implemented and already used for questions" in any dimension.
+- Calculation support: 11 implemented but unused, 15 extension, 10 new, 2 conceptual.
+
+**[Agent judgement] Stage 2 plan** (`STAGE2_PLAN.md`):
+- Five capabilities: K1 existing; new K2 vectors and forces, K3 friction decisions, K7 statement bank, K8
+  free-body diagrams, K9 graphs.
+- Reuse measured on five dimensions from code.
+- A transfer test: each new capability must work in another chapter with no code change.
+- An anti-template guard: more than 40% local code means chapter-specific.
+- Go/stop criteria, including an owner budget of at most 4 h, with a stop above 6 h.
+- K3 cannot be transfer-tested with the chapters built so far.
+
+**[Measured] Cost of this revision** (ledger row `exp3/stage1_revision`): 37 agent turns, 120k output tokens, 17.0M cache reads, about $7.1 API-equivalent, 19 minutes. No model calls were made.

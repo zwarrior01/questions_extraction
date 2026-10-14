@@ -1,0 +1,85 @@
+# stage1_probes__probe_formulas.js | commit 1265fd4 | 2026-10-14T04:03:03Z | node probe_formulas.js
+--- LOM formulas registered:
+rel_same rel_opp eq1 eq2 eq3 s_nth eq_avg newton2 momentum weight photon_energy light_wave de_broglie moles_mass moles_particles molarity impulse impulse_momentum net_force friction centripetal bohr_energy bohr_transition photoelectric molality ideal_gas comp_x comp_y proj_time proj_height proj_range resultant resultant_perp river_resultant river_time river_drift river_upstream incline_force incline_normal incline_acc incline_acc_friction angle_of_repose banking banking_max banking_min normal_pull body_down body_up body_table body_table_rough body_incline_up body_incline_down body_incline_up_rough body_incline_down_rough body_movable_up body_movable_down body_free_down body_free_up body_free_table movable_constraint atwood_acc atwood_tension work_angle
+
+--- single-formula solves and their slips (distractor candidates)
+newton2 find a given {"F":12,"m":4} = 3
+    slip: turned the relation upside down -> 0.3333
+    slip: multiplied by $m$ instead of dividing -> 48
+friction find fr given {"mu":"0.3","Nr":50} = 15
+    slip: turned the relation upside down -> 0.06667
+incline_acc_friction find a given {"g":10,"th":37,"mu":"0.25"} = 4.02156
+    slip: took $\mu g \cos \theta$ with the wrong sign -> 8.015
+    slip: used $\cos \theta$ instead of $\sin \theta$ -> 5.99
+    slip: used $\sin \theta$ instead of $\cos \theta$ -> 4.514
+incline_acc_friction find mu given {"g":10,"th":37,"a":4} = 0.2527
+    slip: took $\mu g \cos \theta$ with the wrong sign -> -0.2527
+    slip: used $\cos \theta$ instead of $\sin \theta$ -> 0.4991
+    slip: used $\sin \theta$ instead of $\cos \theta$ -> 0.3353
+atwood_acc find a given {"m1":3,"m2":5,"g":10} = 2.5
+    slip: took $m_1$ with the wrong sign -> 10
+    slip: took $m_2$ with the wrong sign -> -10
+atwood_tension find Tn given {"m1":3,"m2":5,"g":10} = 37.5
+    slip: took $m_2$ with the wrong sign -> -150
+banking find v given {"r":90,"g":10,"th":30} = 22.7951
+    slip: turned the relation upside down -> 0.04387
+    slip: forgot the square root at the end -> 519.6
+    slip: used $\cot \theta$ instead of $\tan \theta$ -> 39.48
+banking_max find v given {"r":90,"g":10,"th":30,"mu":"0.2"} = 28.1238
+    slip: took $\mu$ with the wrong sign -> 19.59
+    slip: took $\mu\,\tan \theta$ with the wrong sign -> 25.04
+banking_min find v given {"r":90,"g":10,"th":30,"mu":"0.2"} = 17.4488
+    slip: took $\mu$ with the wrong sign -> 25.04
+    slip: took $\mu\,\tan \theta$ with the wrong sign -> 19.59
+centripetal find F given {"m":2,"v":6,"r":3} = 24
+    slip: turned the relation upside down -> 0.04167
+    slip: forgot to square $v$ -> 4
+    slip: multiplied by $r$ instead of dividing -> 216
+normal_pull find Nr given {"m":5,"g":10,"Fa":20,"th":30} = 40
+    slip: took $F_a \sin \theta$ with the wrong sign -> 60
+    slip: used $\cos \theta$ instead of $\sin \theta$ -> 32.68
+impulse find F given {"J":6,"t":"0.02"} = 300
+    slip: turned the relation upside down -> 0.003333
+    slip: multiplied by $t$ instead of dividing -> 0.12
+angle_of_repose find mu given {"th":30} = 0.57735
+    slip: turned the relation upside down -> 1.732
+    slip: used $\cot \theta$ instead of $\tan \theta$ -> 1.732
+body_up find Tn given {"m":60,"g":10,"a":2} = 720
+    slip: took $m\,a$ with the wrong sign -> 480
+body_down find a given {"m":60,"g":10,"Tn":480} = 2
+    slip: took $m\,a$ with the wrong sign -> -2
+body_movable_up find Tn given {"m":4,"g":10,"aM":1} = 22
+    slip: took $m\,a_M$ with the wrong sign -> 18
+resultant find Fres given {"F1":3,"F2":4,"th":60} = 6.08276
+    slip: took $F_2^2$ with the wrong sign -> 2.236
+    slip: took $2 F_1 F_2 \cos \theta$ with the wrong sign -> 3.606
+    slip: used $\sin \theta$ instead of $\cos \theta$ -> 6.766
+    slip: forgot the square root at the end -> 37
+
+--- two bodies on one string (simultaneous): 3 kg on rough table (mu 0.2) pulled by 2 kg hanging
+   a = 2.8 m/s², Tn = 14.4 N
+   independent hand check: a = 2.8, T = 14.4
+
+--- route-finder: Atwood with both bodies, find a and T
+   ["$Tna.a","$Tna.Tn"]
+
+--- three-body chain (3 unknowns a, T1, T2): is there a tool?
+   tools registered: add subtract multiply divide factors prime_factors hcf lcm simplify fraction_add fraction_subtract convert combine formula simultaneous position
+
+--- formulas that do NOT exist (searching by id/name)
+   spring: none
+   hooke: none
+   conservation: none
+   recoil: none
+   apparent: none
+   lift: none
+   pseudo: none
+   vertical_circle: none
+   conical: banking
+   rocket: none
+   thrust: none
+   static: none
+   lami: none
+   wedge: none
+   tension_string: none
+# exit 0
