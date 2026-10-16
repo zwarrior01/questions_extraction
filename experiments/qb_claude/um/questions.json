@@ -1,0 +1,362 @@
+{
+ "chapter": "Units and Measurement (Class 11 Physics)",
+ "author": "Claude Opus 5.5, written in session 2026-10-15",
+ "source_policy": "NCERT Exemplar Ch. 2 (keep302) was read only to list which skills it tests. No stem, scenario, number set or figure is taken from it; similarity.py checks this.",
+ "items": [
+  {
+   "id": "um01",
+   "skill": "significant figures: unit change and trailing zeros",
+   "type": "mcq",
+   "level": "L2",
+   "stem": "Four students record the diameter of the same pencil lead. Which record claims a higher precision than the other three?",
+   "options": [
+    "$0.00508\\ \\text{m}$",
+    "$5.08\\times10^{-3}\\ \\text{m}$",
+    "$0.508\\ \\text{cm}$",
+    "$5.080\\ \\text{mm}$"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Changing the unit or writing a power of ten does not change the number of significant figures: the first three all have 3 (5, 0, 8). In $5.080\\ \\text{mm}$ the final zero after the decimal point is significant, so it has 4 significant figures and claims precision to $0.001\\ \\text{mm}$.",
+   "topic": "T3"
+  },
+  {
+   "id": "um02",
+   "skill": "rounding off with a dropped digit 5",
+   "type": "mcq",
+   "level": "L2",
+   "stem": "A spreadsheet gives three computed times: $6.235\\ \\text{s}$, $6.245\\ \\text{s}$ and $6.2451\\ \\text{s}$. Using the rounding-off rules followed in NCERT, each is rounded to three significant figures. The rounded values, in the same order, are",
+   "options": [
+    "$6.24,\\ 6.24,\\ 6.25$",
+    "$6.24,\\ 6.25,\\ 6.25$",
+    "$6.23,\\ 6.24,\\ 6.24$",
+    "$6.24,\\ 6.24,\\ 6.24$"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "When the dropped part is exactly 5, the preceding digit is raised if it is odd and left unchanged if it is even: $6.235 \\to 6.24$ (3 is odd), $6.245 \\to 6.24$ (4 is even). In $6.2451$ the dropped part $51$ is more than half, so $6.2451 \\to 6.25$.",
+   "topic": "T3"
+  },
+  {
+   "id": "um03",
+   "skill": "significant figures in a sum followed by a quotient",
+   "type": "mcq",
+   "level": "L3",
+   "stem": "The sides of a triangular garden plot are measured as $12.45\\ \\text{m}$, $8.3\\ \\text{m}$ and $10.176\\ \\text{m}$. A child walks once around the plot in $25\\ \\text{s}$. The average speed of the child, reported with the correct number of significant figures, is",
+   "options": [
+    "$1.237\\ \\text{m/s}$",
+    "$1.24\\ \\text{m/s}$",
+    "$1.2\\ \\text{m/s}$",
+    "$1\\ \\text{m/s}$"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Perimeter $= 30.926\\ \\text{m}$; in a sum the result keeps as many decimal places as the least precise term ($8.3$, one decimal place), so $30.9\\ \\text{m}$. Speed $= 30.9/25 = 1.236\\ \\text{m/s}$; in a quotient the result keeps as many significant figures as the least precise factor ($25$ has two), so $1.2\\ \\text{m/s}$.",
+   "topic": "T3"
+  },
+  {
+   "id": "um04",
+   "skill": "relative error of a product with a power",
+   "type": "mcq",
+   "level": "L3",
+   "stem": "The density of a small steel ball is found from $\\rho = \\dfrac{6m}{\\pi d^{3}}$. Its mass is measured with a maximum error of $0.5\\%$, and its diameter is measured as $2.50\\ \\text{mm}$ with a screw gauge of least count $0.01\\ \\text{mm}$. The maximum percentage error in $\\rho$ is",
+   "options": [
+    "$0.9\\%$",
+    "$0.7\\%$",
+    "$1.7\\%$",
+    "$1.2\\%$"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Error in $d$: $0.01/2.50 = 0.4\\%$. For $\\rho \\propto m\\,d^{-3}$ the relative errors add with the powers as weights: $0.5\\% + 3(0.4\\%) = 1.7\\%$. Errors add even though $d$ is in the denominator; $6$ and $\\pi$ are exact.",
+   "topic": "T7"
+  },
+  {
+   "id": "um05",
+   "skill": "error in a difference of two measurements",
+   "type": "mcq",
+   "level": "L3",
+   "stem": "The temperature of water in a beaker is $(21.6 \\pm 0.1)\\ ^{\\circ}\\text{C}$ before heating and $(46.4 \\pm 0.3)\\ ^{\\circ}\\text{C}$ after heating. The percentage error in the rise of temperature is closest to",
+   "options": [
+    "$0.8\\%$",
+    "$1.1\\%$",
+    "$1.2\\%$",
+    "$1.6\\%$"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Rise $= 46.4 - 21.6 = 24.8\\ ^{\\circ}\\text{C}$. In a difference the absolute errors add: $0.1 + 0.3 = 0.4\\ ^{\\circ}\\text{C}$. Percentage error $= 0.4/24.8 \\times 100 \\approx 1.6\\%$.",
+   "revision": "r1: numbers changed after similarity.py flagged 4 shared numbers with Exemplar 2.8 (scenario and wording were already different)",
+   "topic": "T7"
+  },
+  {
+   "id": "um06",
+   "skill": "error propagation through a square root and a derived quantity",
+   "type": "integer",
+   "level": "L4",
+   "stem": "The speed of a wave on a stretched string is $v = \\sqrt{T/\\mu}$, where $T$ is the tension and $\\mu$ is the mass per unit length. The tension is known to within $4\\%$. The value of $\\mu$ is found by weighing a piece of the string (maximum error $1.5\\%$) and measuring its length (maximum error $0.5\\%$). What is the maximum percentage error in $v$?",
+   "options": [],
+   "answer": 3,
+   "tolerance": 0,
+   "solution": "$\\mu = m/l$, so its error is $1.5\\% + 0.5\\% = 2\\%$. For $v = T^{1/2}\\mu^{-1/2}$: $\\tfrac12(4\\%) + \\tfrac12(2\\%) = 3\\%$.",
+   "topic": "T7"
+  },
+  {
+   "id": "um07",
+   "skill": "accuracy vs precision; systematic vs random error",
+   "type": "mcq",
+   "level": "L2",
+   "figure": "um07",
+   "stem": "The figure shows four targets, A to D. Each dot stands for one reading of a quantity, and the centre of the target stands for its true value. Which target shows readings with a large systematic error but a small random error?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Small random error means the readings are close to one another (high precision); a large systematic error shifts all of them the same way from the true value (low accuracy). Only B has a tight group away from the centre. A is spread around the centre, C is spread and shifted, D is tight and centred.",
+   "topic": "T7"
+  },
+  {
+   "id": "um08",
+   "skill": "accuracy vs precision from data; which errors repeat readings remove",
+   "type": "multi",
+   "level": "L3",
+   "stem": "Four groups measure $g$ at a place where its accepted value is $9.80\\ \\text{m s}^{-2}$. Their readings (in $\\text{m s}^{-2}$) are\\n\\nP: $9.62,\\ 9.63,\\ 9.61,\\ 9.62$\\nQ: $9.52,\\ 10.08,\\ 9.91,\\ 9.69$\\nR: $9.79,\\ 9.81,\\ 9.80,\\ 9.80$\\nS: $9.31,\\ 10.27,\\ 9.45,\\ 9.89$\\n\\nWhich of the following statements are correct?",
+   "options": [
+    "Group P's readings are precise but not accurate.",
+    "If group P took many more readings in the same way, their mean would move close to $9.80\\ \\text{m s}^{-2}$.",
+    "Group Q's mean value is accurate even though its readings are not precise.",
+    "Group P's result most likely has a systematic error, for example in how the length or the time was measured."
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "P: spread $0.02$, mean $9.62$, so precise but off by $0.18$, which is a systematic error. Repeating the same procedure averages out random error only, so P's mean stays near $9.62$ (the second statement is wrong). Q: mean $9.80$, spread about $0.56$, so accurate mean, poor precision. (R is both; S is neither, with mean $9.73$.)",
+   "topic": "T7"
+  },
+  {
+   "id": "um09",
+   "skill": "reading vernier callipers with a zero error",
+   "type": "mcq",
+   "level": "L3",
+   "figure": "um09",
+   "stem": "In the vernier callipers shown, $20$ vernier divisions are equal to $19$ main-scale divisions, and $1$ main-scale division is $1\\ \\text{mm}$. Panel (i) shows the jaws closed, and panel (ii) shows a rod held between the jaws; each panel has an enlarged view of the scales. The correct length of the rod is",
+   "options": [
+    "$2.360\\ \\text{cm}$",
+    "$2.375\\ \\text{cm}$",
+    "$2.390\\ \\text{cm}$",
+    "$2.420\\ \\text{cm}$"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Least count $= 1\\ \\text{mm}/20 = 0.05\\ \\text{mm}$. Jaws closed: the vernier zero is to the right of the main zero and the 3rd vernier division coincides, so the zero error is $+3 \\times 0.05 = +0.15\\ \\text{mm}$. With the rod: main-scale reading $23\\ \\text{mm}$, the 15th vernier division coincides, observed $= 23 + 15 \\times 0.05 = 23.75\\ \\text{mm}$. Correct $= 23.75 - 0.15 = 23.60\\ \\text{mm} = 2.360\\ \\text{cm}$.",
+   "topic": "T8"
+  },
+  {
+   "id": "um10",
+   "skill": "reading a screw gauge with a negative zero error",
+   "type": "mcq",
+   "level": "L3",
+   "figure": "um10",
+   "stem": "A screw gauge has a pitch of $0.5\\ \\text{mm}$ and $50$ divisions on its circular scale. On the linear scale, the numbered marks are millimetres and the marks below the line are half-millimetres. Panel (i) shows the gauge with its faces touching, and panel (ii) shows it gripping a wire; the enlarged views show the scales at the reference line. The diameter of the wire is",
+   "options": [
+    "$1.73\\ \\text{mm}$",
+    "$1.80\\ \\text{mm}$",
+    "$1.87\\ \\text{mm}$",
+    "$1.37\\ \\text{mm}$"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Least count $= 0.5/50 = 0.01\\ \\text{mm}$. Faces touching: the circular zero has not reached the reference line; division $43$ is on it, so the zero error is $-(50-43)\\times0.01 = -0.07\\ \\text{mm}$. Wire: linear reading $1.5\\ \\text{mm}$, circular division $30$, observed $= 1.5 + 30\\times0.01 = 1.80\\ \\text{mm}$. Correct $= 1.80 - (-0.07) = 1.87\\ \\text{mm}$.",
+   "revision": "r1: zero error changed from -4 to -7 divisions after the blind solver found the panel (i) zoom showed only one label (45), so 46 could be misread as 44",
+   "topic": "T8"
+  },
+  {
+   "id": "um11",
+   "skill": "least count of a vernier (design, inverse problem)",
+   "type": "integer",
+   "level": "L3",
+   "stem": "A vernier is to be fitted to a main scale marked in half-millimetres so that the instrument can be read to $0.02\\ \\text{mm}$. As usual, $n$ divisions of the vernier have the same total length as $(n-1)$ divisions of the main scale. Find $n$.",
+   "options": [],
+   "answer": 25,
+   "tolerance": 0,
+   "solution": "$1\\ \\text{VSD} = \\frac{n-1}{n}\\ \\text{MSD}$, so least count $= 1\\ \\text{MSD} - 1\\ \\text{VSD} = \\text{MSD}/n$. $0.5/n = 0.02 \\Rightarrow n = 25$.",
+   "topic": "T8"
+  },
+  {
+   "id": "um12",
+   "skill": "measuring below the least count by repetition (winding)",
+   "type": "mcq",
+   "level": "L3",
+   "figure": "um12",
+   "stem": "A thin copper wire is wound in close turns on a pencil as shown, and the length $L$ of the winding is read on a scale marked in centimetres and millimetres. The diameter of the wire, with the uncertainty that comes from the least count of the scale, is",
+   "options": [
+    "$(0.75 \\pm 0.03)\\ \\text{mm}$",
+    "$(0.75 \\pm 1.0)\\ \\text{mm}$",
+    "$(0.075 \\pm 0.003)\\ \\text{mm}$",
+    "$(0.77 \\pm 0.03)\\ \\text{mm}$"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "From the figure, $L = 2.4\\ \\text{cm} = 24\\ \\text{mm}$ for $32$ turns, so $d = 24/32 = 0.75\\ \\text{mm}$. The $1\\ \\text{mm}$ uncertainty in $L$ is shared by $32$ turns: $1/32 \\approx 0.03\\ \\text{mm}$.",
+   "topic": "T8"
+  },
+  {
+   "id": "um13",
+   "skill": "identifying a quantity from its dimensions",
+   "type": "mcq",
+   "level": "L2",
+   "stem": "The quantity $\\dfrac{\\text{pressure} \\times \\text{volume}}{\\text{mass} \\times \\text{temperature}}$ has the same dimensions as",
+   "options": [
+    "Boltzmann constant",
+    "specific heat capacity",
+    "specific latent heat",
+    "thermal conductivity"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Pressure $\\times$ volume is energy, $[ML^{2}T^{-2}]$, so the quantity is $[L^{2}T^{-2}K^{-1}]$: energy per unit mass per kelvin, which is specific heat capacity ($\\text{J kg}^{-1}\\text{K}^{-1}$). Boltzmann constant is $[ML^{2}T^{-2}K^{-1}]$, specific latent heat is $[L^{2}T^{-2}]$, thermal conductivity is $[MLT^{-3}K^{-1}]$.",
+   "topic": "T4"
+  },
+  {
+   "id": "um14",
+   "skill": "deriving a relation by dimensional analysis",
+   "type": "mcq",
+   "level": "L4",
+   "stem": "A small liquid drop, when disturbed, oscillates with a frequency $f$ that depends only on the surface tension $S$ of the liquid, its density $\\rho$ and the radius $r$ of the drop. If $f \\propto S^{a}\\rho^{b}r^{c}$, then $(a, b, c)$ is",
+   "options": [
+    "$\\left(\\tfrac12,\\ -\\tfrac12,\\ -\\tfrac32\\right)$",
+    "$\\left(\\tfrac12,\\ \\tfrac12,\\ -\\tfrac32\\right)$",
+    "$\\left(-\\tfrac12,\\ \\tfrac12,\\ \\tfrac32\\right)$",
+    "$\\left(1,\\ -1,\\ -3\\right)$"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "$[S] = MT^{-2}$, $[\\rho] = ML^{-3}$, $[r] = L$, $[f] = T^{-1}$. M: $a + b = 0$; L: $-3b + c = 0$; T: $-2a = -1$. So $a = \\tfrac12$, $b = -\\tfrac12$, $c = -\\tfrac32$, i.e. $f \\propto \\sqrt{S/(\\rho r^{3})}$.",
+   "topic": "T6"
+  },
+  {
+   "id": "um15",
+   "skill": "dimensions of constants; exponent must be dimensionless",
+   "type": "mcq",
+   "level": "L3",
+   "stem": "The speed of a bead released from rest in a viscous liquid changes with time as $v = \\dfrac{a}{b}\\left(1 - e^{-bt}\\right)$, where $a$ and $b$ are constants. The dimensions of $a$ and $b$ are",
+   "options": [
+    "$[a] = LT^{-2},\\ [b] = T^{-1}$",
+    "$[a] = LT^{-1},\\ [b] = T^{-1}$",
+    "$[a] = LT^{-2},\\ [b] = T$",
+    "$[a] = LT^{-3},\\ [b] = T^{-1}$"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The exponent $bt$ must be dimensionless, so $[b] = T^{-1}$. The bracket is dimensionless, so $[a/b] = [v] = LT^{-1}$, giving $[a] = LT^{-1}\\cdot T^{-1} = LT^{-2}$.",
+   "topic": "T5"
+  },
+  {
+   "id": "um16",
+   "skill": "dimensional formula with a new set of base quantities",
+   "type": "mcq",
+   "level": "L3",
+   "stem": "Suppose speed $(V)$, force $(F)$ and time $(T)$ are chosen as the base quantities instead of length, mass and time. The dimensional formula of pressure in this system is",
+   "options": [
+    "$[F\\,V^{2}\\,T^{-2}]$",
+    "$[F\\,V^{-2}\\,T^{-2}]$",
+    "$[F\\,V^{-1}\\,T^{-1}]$",
+    "$[F\\,V^{-2}\\,T^{2}]$"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Length $= V T$. Pressure $=$ force/area $= F/(VT)^{2} = F\\,V^{-2}T^{-2}$.",
+   "topic": "T5"
+  },
+  {
+   "id": "um17",
+   "skill": "converting a value to a new system of units",
+   "type": "numerical",
+   "level": "L3",
+   "stem": "In a system of units, the unit of length is $1\\ \\text{km}$, the unit of mass is $1\\ \\text{tonne}$ $(1000\\ \\text{kg})$ and the unit of time is $1\\ \\text{minute}$. Taking $g = 9.8\\ \\text{m s}^{-2}$, what is the weight of a $60\\ \\text{kg}$ person in the unit of force of this system? (Give the answer to two decimal places.)",
+   "options": [],
+   "answer": 2.12,
+   "tolerance": 0.01,
+   "solution": "Weight $= 60 \\times 9.8 = 588\\ \\text{N}$. New unit of force $= 1000\\ \\text{kg} \\times 1000\\ \\text{m}/(60\\ \\text{s})^{2} = 277.8\\ \\text{N}$. So the weight is $588/277.8 = 2.12$ units.",
+   "topic": "T6"
+  },
+  {
+   "id": "um18",
+   "skill": "uses and limits of dimensional analysis; dimensionless quantities",
+   "type": "multi",
+   "level": "L2",
+   "stem": "Which of the following statements are correct?",
+   "options": [
+    "An equation can be dimensionally correct and still be physically wrong.",
+    "Dimensional analysis gives the value of a pure number in a relation, such as the $2\\pi$ in the period of a simple pendulum.",
+    "Plane angle has a unit but no dimensions.",
+    "A relation such as $s = ut + \\tfrac12 at^{2}$ can be obtained completely by dimensional analysis alone.",
+    "Strain and refractive index are both dimensionless."
+   ],
+   "answer": [
+    0,
+    2,
+    4
+   ],
+   "solution": "Dimensions cannot detect a wrong pure number or a wrong sign, so a dimensionally correct equation can be wrong, and dimensional analysis cannot give $2\\pi$. It also cannot build a relation that is a sum of terms. Plane angle has the unit radian but is a ratio of lengths. Strain and refractive index are ratios of like quantities.",
+   "topic": "T6"
+  },
+  {
+   "id": "um19",
+   "skill": "stellar parallax; parsec and light year",
+   "type": "mcq",
+   "level": "L3",
+   "stem": "As the earth moves in its orbit, a nearby star shows a parallax angle of $0.38''$, where the parallax angle is the angle that the radius of the earth's orbit $(1\\ \\text{AU})$ subtends at the star. Taking $1\\ \\text{parsec} = 3.26$ light years, the distance of the star is about",
+   "options": [
+    "$4.3$ light years",
+    "$8.6$ light years",
+    "$17$ light years",
+    "$2.6$ light years"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A star whose parallax angle is $1''$ is at $1\\ \\text{pc}$, and distance is inversely proportional to the parallax angle, so $d = 1/0.38 = 2.63\\ \\text{pc} = 2.63 \\times 3.26 \\approx 8.6$ light years.",
+   "topic": null,
+   "status": "out_of_syllabus: stellar parallax and parsec are not in the rationalised NCERT or the NEET/JEE Main syllabus"
+  },
+  {
+   "id": "um20",
+   "skill": "parallax error in reading a scale",
+   "type": "mcq",
+   "level": "L2",
+   "figure": "um20",
+   "stem": "A block rests on a ruler so that its right edge is a little above the scale marks. A student reads the position of the edge by looking from the position of the eye shown. Which statement is correct?",
+   "options": [
+    "The reading is too small; the eye should be directly above the edge.",
+    "The reading is too large; the eye should be directly above the edge.",
+    "The reading is too small; taking the mean of many readings from the same position removes this error.",
+    "The reading is correct, because the line of sight passes through the edge."
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The line of sight from an eye to the right of the edge continues down and to the left, so it meets the scale to the left of the true position, near $3.8\\ \\text{cm}$ instead of $4.3\\ \\text{cm}$. Every reading from the same position is off the same way, so averaging does not help. Looking straight down at the edge removes the error.",
+   "topic": "T7"
+  }
+ ]
+}
