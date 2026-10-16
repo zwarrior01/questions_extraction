@@ -123,6 +123,36 @@ def main():
                       "obtained_from": "official (jeeadv.ac.in archive)"}
             record(qid, source, q.get("topic") or topic_map[qid], q, q["stem"], q["options"], q["qtype"], ans)
 
+    # NEET (UG): NTA publishes keys but not papers, so booklets come from elsewhere (sources.json "neet" says
+    # where); the official answer is looked up in the NTA key for the booklet's code (neet_keys.py output).
+    for f in sorted(glob.glob(os.path.join(d, "raw", "neet_*.json"))):
+        for q in load(f):
+            s = src["neet"][q["booklet"]]
+            code, n = str(q["booklet_code"]), int(q["qno"])
+            keys = load(os.path.join(d, s["key_json"]), {}) if s.get("key_json") else {}
+            off = (keys.get(code) or {}).get(str(n))
+            qid = f"pyq-neet-{int(q['year'])}-{code}-{n:03d}"
+            s2 = second.get(q["ref"])
+            solves = [{"by": "agent (transcriber)", "answer": q.get("our_answer")}]
+            if s2:
+                solves.append({"by": s2.get("by", "agent (independent second solve)"), "answer": s2.get("answer"),
+                               "transcription_issues": s2.get("transcription_issues")})
+            if off is not None:
+                agree = str(q.get("our_answer")) in str(off).split(",")
+                solves[0]["check"] = "agree" if agree else f"disagree: official {off}"
+            ans = {"value": off if off is not None else q.get("our_answer"),
+                   "status": s.get("key_status", "official") if off is not None else "independently_derived",
+                   "official_source": f"{s['key_name']}, booklet code {code}, Q{n}" if off is not None else None,
+                   "convention_note": q.get("convention_note") or None, "solves": solves}
+            source = {"exam": "NEET (UG)", "year": int(q["year"]), "exam_date": q.get("exam_date"),
+                      "booklet_code": code, "question_number": n, "paper_url": s["paper_url"],
+                      "key_url": s.get("key_url"), "obtained_from": s["obtained_from"]}
+            record(qid, source, q.get("topic") or topic_map[qid], q, q["stem"], q["options"], q.get("qtype", "single correct"), ans)
+            out[-1]["review"]["flags"].append("paper_from_third_party_archive: compare the transcription with another "
+                                              "copy of the booklet before use")
+            if ans["status"] == "provisional":
+                out[-1]["review"]["flags"].append("answer_from_provisional_key: no final key published for this booklet")
+
     out.sort(key=lambda r: (r["topic"]["key"], r["source"]["exam"], r["source"]["year"], r["id"]))
     json.dump(out, open(os.path.join(d, "pyq.json"), "w"), indent=1, ensure_ascii=False)
     from collections import Counter

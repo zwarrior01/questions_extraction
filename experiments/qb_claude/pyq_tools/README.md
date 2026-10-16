@@ -11,7 +11,7 @@ Measurement, 2026-10-16) produced `../um/pyq/pyq.json`: 59 questions.
 | JEE Main (jeemain.nta.nic.in, "Question Papers" menu) | image PDFs with a text layer of question and option IDs only | NTA final answer key, matched by question ID and option ID (`jm_keys.py`, `jm_crops.py`) |
 | JEE Advanced 2014 onward (jeeadv.ac.in archive) | text PDFs (some years have answers printed in them) | printed answers, or the year's key PDF on the home page |
 | IIT-JEE / JEE Advanced scans (2007-2013, 2015, 2016, 2019) | scanned PDFs | OCR to find pages; most of these papers print "ANSWER: X" under each question |
-| NEET UG | NTA publishes answer keys only, not papers | see `../um/pyq/NEET_STATUS.md` |
+| NEET UG | NTA publishes keys but not papers; booklets from a third-party archive (docs.aglasem.com) | NTA final or provisional key by booklet code (`neet_keys.py`), checked by the alignment test below |
 
 ## Setup
 
@@ -60,6 +60,19 @@ Below, `W` is the work folder, `C` the chapter's dataset folder (e.g. `experimen
    `prompts/3_second_solve.md` to a fresh agent; save as `C/raw/solve2_*.json`. Two matching solves are a screen,
    not validation: `assemble.py` still flags these answers for expert review.
 
+4b. **NEET**: download the booklets (record the archive URL in `C/sources.json` under `neet`, with
+   `obtained_from`), run `pdf_text.py`, `ocr_scans.py` and `find_pages.py` as for JEE Advanced, and render each
+   booklet's first two pages so the agent can read the booklet code. Parse NTA keys with
+   `PY -I neet_keys.py <key.pdf> <keys.json>` (scanned keys: read them by hand into the same JSON shape).
+   Give `prompts/2_transcribe_pages.md` adapted for NEET (answers as option numbers 1-4, booklet code, no key).
+
+4c. **Key alignment check** (every keyed paper, required): an answer key can belong to another booklet code, or
+   the numbering can be off by one. (1) Compare every transcribed question's own solution with the key; any
+   disagreement is investigated, not overwritten. (2) Have an agent solve about 8 other questions spread through
+   the paper without the key, compare with the key for the identified code, and also against the numbering
+   shifted by one: expect 8/8 against a few. Save the comparison in `C/raw/alignment_*.json` (assemble ignores
+   it) and record the result in the chapter's notes. JEE Main needs only (1): its keys match by question ID.
+
 5. **Figures**: crop each question's figure from its page (`crop_figure.py <page.png> x0 y0 x1 y1 <out>`; look
    at the result) into `C/figures/`, and list it in `C/figures.json` with `origin: cropped_from_official_paper`.
    Tables are written into the stem instead.
@@ -80,11 +93,11 @@ Below, `W` is the work folder, `C` the chapter's dataset folder (e.g. `experimen
     secondary_chapter   the chapter the setting comes from, if different
     source              exam, year, session/date/shift or paper, question_number, paper_url, key_url, obtained_from
     qtype, stem, options, figure (+ origin), figure_note
-    answer              value; status "official" or "independently_derived"; official_source; convention_note;
+    answer              value; status "official", "provisional" or "independently_derived"; official_source; convention_note;
                         solves (who solved it and whether they agreed)
     review              status "pending_review", publish false, flags
 
-Flags: `answer_independently_derived` (no official key: needs an expert), `convention_or_method_note`,
+Flags: `paper_from_third_party_archive` (NEET), `answer_from_provisional_key`, `answer_independently_derived` (no official key: needs an expert), `convention_or_method_note`,
 `solver_disagrees_with_official_key`, `figure_cropped_from_official_paper` (reuse rights, or redraw),
 `reviewer_decision_needed` (from review_notes.json, e.g. borderline scope).
 

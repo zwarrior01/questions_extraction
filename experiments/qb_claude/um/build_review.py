@@ -89,15 +89,19 @@ for t in plan["topics"] + [{"key": None, "db_topics": ["Out of syllabus"], "scop
 
 def pyq_card(n, q):
     so = q["source"]
-    src = (f"{so['exam']} {so['year']} Paper {so['paper']} Q.{so['question_number']}" if so["exam"] != "JEE Main"
-           else f"JEE Main {so['year']} ({so['date']}, shift {so['shift']}) Q.{so['question_number']}")
+    if so["exam"] == "JEE Main":
+        src = f"JEE Main {so['year']} ({so['date']}, shift {so['shift']}) Q.{so['question_number']}"
+    elif so["exam"].startswith("NEET"):
+        src = f"NEET (UG) {so['year']}, booklet {so['booklet_code']}, Q.{so['question_number']}"
+    else:
+        src = f"{so['exam']} {so['year']} Paper {so['paper']} Q.{so['question_number']}"
     fig = ""
     if q.get("figure"):
         png = base64.b64encode(open(os.path.join(HERE, "pyq", q["figure"]["file"]), "rb").read()).decode()
         fig = f'<img alt="figure for {src}" src="data:image/png;base64,{png}">'
     a = q["answer"]
-    tag = ('<b class="ok">official key</b>' if a["status"] == "official"
-           else '<b class="bad">independently derived (needs expert review)</b>')
+    tag = {"official": '<b class="ok">official key</b>',
+           "provisional": '<b class="bad">provisional key only</b>'}.get(a["status"], '<b class="bad">independently derived (needs expert review)</b>')
     flags = "".join(f'<div class="issue">Flag: {esc(f)}</div>' for f in q["review"]["flags"])
     conv = f'<div class="issue">Method note: {esc(a["convention_note"])}</div>' if a.get("convention_note") else ""
     opts = "".join(f"<li>{esc(o)}</li>" for o in q["options"])
@@ -108,7 +112,7 @@ def pyq_card(n, q):
  <ol type="A">{opts}</ol>
  <details><summary>Answer, flags and source</summary>
   <p><b>Answer:</b> {esc(str(a['value']))} · {tag}</p>{flags}{conv}
-  <p class="meta"><b>Source:</b> <a href="{so['paper_url']}">official paper</a> · review: {q['review']['status']} · publish: no</p>
+  <p class="meta"><b>Source:</b> <a href="{so['paper_url']}">{'paper (third-party archive)' if 'third-party' in so['obtained_from'] else 'official paper'}</a> · review: {q['review']['status']} · publish: no</p>
  </details>
  <div class="verdict">
   <label><input type="radio" name="v-{q['id']}" value="keep"> show</label>
@@ -120,8 +124,8 @@ def pyq_card(n, q):
 
 
 if pyqs:
-    cards.append('<h2 id="pyq">Past exam questions (official JEE papers) <span class="count">%d</span></h2>' % len(pyqs))
-    cards.append('<p class="lede">Transcribed from the official papers. Answers marked "official key" come from the examining body. The 15 independently derived answers were solved twice, but that is a screen, not validation: each needs an expert check. Nothing here is published. Mark whether each one should be shown in the app.</p>')
+    cards.append('<h2 id="pyq">Past exam questions (JEE and NEET) <span class="count">%d</span></h2>' % len(pyqs))
+    cards.append('<p class="lede">Transcribed from the official papers. Answers marked "official key" come from the examining body. Independently derived answers were solved twice, but that is a screen, not validation: each needs an expert check. Nothing here is published. Mark whether each one should be shown in the app.</p>')
     for t in plan["topics"]:
         group = [q for q in pyqs if q["topic"]["key"] == t["key"]]
         if group:

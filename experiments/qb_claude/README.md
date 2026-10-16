@@ -14,8 +14,8 @@ batch then goes through four checks before it is used:
 figures), `FIGURES.md` (figure register: originals in Storage vs crops from official papers), `pyq/` (past exam
 questions, below). `build_review.py` builds the owner's review sheet (`review.html`, not committed: regenerate it).
 
-`pyq_tools/` collects past-year questions from official papers (README there). `um/pyq/pyq.json` is the UM
-dataset: 59 questions, kept apart from the production question bank until reviewed.
+`pyq_tools/` collects past-year questions (README there). `um/pyq/pyq.json` is the UM dataset: 86 questions
+(JEE Main 16, JEE Advanced/IIT-JEE 43, NEET 27), kept apart from the production question bank until reviewed.
 
 ## Figures: recommended design
 
@@ -40,7 +40,8 @@ Store the recipe, publish an image, keep the app simple.
 ## Past-year questions (PYQs)
 
 Collected with `pyq_tools/` from official sources only: the JEE Advanced archive (jeeadv.ac.in, 2007-2026) and
-the JEE Main 2026 Session 2 shift papers and final key (jeemain.nta.nic.in). NEET: see `um/pyq/NEET_STATUS.md`.
+the JEE Main 2026 Session 2 shift papers and final key (jeemain.nta.nic.in). NEET booklets come from a
+third-party archive because NTA does not publish them; answers from NTA keys: see `um/pyq/NEET_STATUS.md`.
 
 Presenting PYQs is the owner's decision: the papers are the examining bodies' publications and their reuse terms
 are not stated on these pages. Every record cites its paper and question number, and solutions are our own.
