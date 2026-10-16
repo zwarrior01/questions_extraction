@@ -107,3 +107,17 @@ Flags: `paper_from_third_party_archive` (NEET), `answer_from_provisional_key`, `
   in `source.obtained_from` and still take the answer from the official key.
 - Never copy coaching-institute solutions or explanations; write our own.
 - The dataset stays out of the production question bank and the app until it has been reviewed.
+
+## Loading into the questions table (done for UM on 2026-10-16)
+
+    python upload_pyq_figures.py <C> <C>/figure_map.json [--upload]       # figures -> question-media/figures/
+    python load_pyq.py <C> <C>/load_selection.json <C>/explanations.json <C>/figure_urls.json            # dry run
+    python load_pyq.py <C> ... --insert          # writes <C>/loaded_manifest.json (row IDs)
+    python load_pyq.py <C> --rollback            # deletes exactly the rows in the manifest
+
+`load_selection.json` lists the questions with the verified option index; `explanations.json` holds the checked
+four-part explanations and keywords (written by agents, checked by a third, all answers re-solved);
+`load_overrides.json` records answer overrides (e.g. a wrong provisional key). Question text starts with
+"[exam year (date, shift), Q.n]"; batch is pyq_<exam>_<year>; questions without an official final key or with a
+blocking review flag are inserted with verified = false and verification_data.needs_human_review = true.
+Inserted rows are live to students immediately (the app selects by subtopic only).
