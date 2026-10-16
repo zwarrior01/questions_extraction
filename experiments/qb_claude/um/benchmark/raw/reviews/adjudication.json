@@ -1,0 +1,639 @@
+[
+ {
+  "bid": "Q010",
+  "source": "pyq",
+  "own_answer": [
+   "D"
+  ],
+  "answer_verdict": "key_wrong",
+  "convention": "sig-fig rounding (9.0 cm has 2 s.f.)",
+  "issue_verdicts": [],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": "Change key from B to D (7.7). rho = 5.580/(0.090)^3 = 7654 kg/m^3; side has 2 s.f., so 7.7e3. 7.6 is truncation. Re-check the source NTA key; the provisional B is probably a misread (the scan has pen marks on options 1-3).",
+  "notes": "Both reviewers independently gave D. The question is fine; the stored key is wrong.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q018",
+  "source": "pyq",
+  "own_answer": [
+   "C"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "coincidence hard to read",
+    "verdict": "partly_valid",
+    "reason": "Left panel coincidence (VSD 6) is exact to the pixel. The right panel's VSD 1 vs VSD 2 differ by only ~1 px, but only VSD 1 gives an offered option."
+   },
+   {
+    "reviewer": "B",
+    "issue": "resolution makes coincidence hard",
+    "verdict": "partly_valid",
+    "reason": "Same as above. B's answer A (3.07) = 3.11 - 0.04 is a sign error on the zero error, not a reading problem."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": "yes, marginal. Measured ticks: closed jaws, vernier 6 exactly on a main tick, vernier zero left of main zero, so zero error -0.04 cm. Sphere: MSR 3.1, vernier 1 coincides, so observed 3.11 and correct 3.11+0.04 = 3.15. The right-panel coincidence is tight (1 px), so a higher-res scan would help.",
+  "recommended_fix": "Use a higher-resolution figure if available (the official JEE Adv 2021 image).",
+  "notes": "Matches the JEE Adv 2021 P1 official answer (C). B's 3.07 comes from applying the zero correction with the wrong sign.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q030",
+  "source": "pyq",
+  "own_answer": 4,
+  "answer_verdict": "depends_on_convention",
+  "convention": "Official JEE Adv 2014 key takes the extension error as one least count (1e-5 m over 25e-5 m, i.e. 4%) and treats M, L, A as exact. Taking the error as the sum of both readings' least counts (2 LC) gives 8%.",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "LC vs 2LC ambiguity",
+    "verdict": "valid",
+    "reason": "The extension is a difference of two vernier readings. Strict max-error propagation gives 2 LC = 8%. The official key uses 1 LC."
+   },
+   {
+    "reviewer": "A",
+    "issue": "other quantities' errors not given",
+    "verdict": "partly_valid",
+    "reason": "The implied reading is that they are exact. That is standard but unstated."
+   },
+   {
+    "reviewer": "B",
+    "issue": "LC or 2LC; others unspecified",
+    "verdict": "valid",
+    "reason": "Same point. B answered 8, which is defensible under strict propagation."
+   }
+  ],
+  "question_verdict": "minor_fix",
+  "figure_readable": null,
+  "recommended_fix": "Keep the official key 4 but record the 8 disagreement. If reused, add 'take the error in the extension as one least count and treat M, L, A as exact'.",
+  "notes": "RECORDED DISAGREEMENT: reasonable experts differ (4 official vs 8 strict). The official answer is 4.",
+  "confidence": "high on the official answer, medium on whether it is uniquely correct"
+ },
+ {
+  "bid": "Q109",
+  "source": "pyq",
+  "own_answer": 75.6,
+  "answer_verdict": "key_correct",
+  "convention": "Full least count as the absolute error. b = m*lambda*D/d = 360 um, db/b = 1/100 + 1/5 = 0.21, so db = 75.6 um. The official range [75,79] or [94,95] also accepts alternative treatments.",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "full vs half LC not stated",
+    "verdict": "partly_valid",
+    "reason": "Half LC gives 37.8, which is outside the official ranges. The JEE convention is full LC, and the official key confirms it."
+   },
+   {
+    "reviewer": "B",
+    "issue": "(no issue; answered 10.8)",
+    "verdict": "invalid",
+    "reason": "10.8 matches no consistent propagation. It looks like an arithmetic or unit slip (e.g. dropping the d term or misplacing a factor); B's answer is wrong."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "The official answer accepts ranges. B's 10.8 is simply wrong.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q135",
+  "source": "pyq",
+  "own_answer": [
+   "C"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "divisions 1 and 4 near-coincident",
+    "verdict": "invalid",
+    "reason": "Measured: vernier 1 at x=87.0 vs main 86.5 (0.5 px); vernier 4 at 150.5 vs 147.5 (3 px). Division 1 clearly coincides."
+   },
+   {
+    "reviewer": "A",
+    "issue": "scale ratio not stated",
+    "verdict": "partly_valid",
+    "reason": "Intentional: Fig 1 shows 10 VSD = 7 MSD (vernier 10 aligns with main 7 mm), so VSD = 0.7 mm. Inferring that is the point of the item, but it is hard to read at this size."
+   },
+   {
+    "reviewer": "B",
+    "issue": "resolution low",
+    "verdict": "partly_valid",
+    "reason": "The image is small (440 px) but the ticks resolve. B's 0.11 is not supported."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": "yes. Fig 1: zero aligned, 10 VSD span 7 MSD. Fig 2: vernier zero 40 px (=1.32 mm) past main zero; vernier 1 coincides with main 2 mm, so D = 2 - 0.7 = 1.3 mm = 0.13 cm. A larger render would reduce misreads.",
+  "recommended_fix": "Re-render the figure at higher resolution (2-3x) for display.",
+  "notes": "Non-standard vernier (10 VSD = 7 MSD). Both reviewers misread it; the key (official C) is confirmed by pixel measurement.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q156",
+  "source": "pyq",
+  "own_answer": 1,
+  "answer_verdict": "key_correct",
+  "convention": "Differential (error) propagation through 1/f = 1/u + 1/v, giving df/f^2 = du/u^2 + dv/v^2 and so 1%. This also matches the official JEE Adv 2023 answer.",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "naive 3% defensible",
+    "verdict": "partly_valid",
+    "reason": "3% is a common student method, but it is wrong because u+v is correlated with u and v. It is not a defensible second answer."
+   },
+   {
+    "reviewer": "B",
+    "issue": "(no issue; answered 3)",
+    "verdict": "invalid",
+    "reason": "B used the incorrect naive propagation."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "f = 20/3 cm, df = (400/9)(0.001 + 0.0005) = 0.0667 cm, so 1%. The 3% trap is the intended discriminator.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q081",
+  "source": "pyq",
+  "own_answer": [
+   "B"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "unit cannot equal a speed",
+    "verdict": "valid",
+    "reason": "Dimensionally sloppy. It means the distance light travels in 1 s."
+   },
+   {
+    "reviewer": "A",
+    "issue": "arbitrary distractors",
+    "verdict": "valid",
+    "reason": "The distractors carry little diagnostic value."
+   },
+   {
+    "reviewer": "B",
+    "issue": "shortcut 400 s",
+    "verdict": "valid",
+    "reason": "The item is trivial: 6 min 40 s = 400 s."
+   }
+  ],
+  "question_verdict": "minor_fix",
+  "figure_readable": null,
+  "recommended_fix": "If adapted: 'a unit of length alpha equal to the distance light travels in vacuum in 1 s'. As a PYQ, keep the original text but tag it as low-discrimination.",
+  "notes": "The official JEE Main 2026 wording is kept for PYQ fidelity.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q045",
+  "source": "original",
+  "own_answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": "NCERT rule: trailing zeros in a number without a decimal point are not significant. NCERT order-of-magnitude convention: <=5 rounds to 1, >5 to 10.",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "NCERT treats 4700 trailing zeros as ambiguous",
+    "verdict": "partly_valid",
+    "reason": "NCERT states the rule (not significant) and also notes the ambiguity. The statement's 'counting rules would give' framing already hedges this correctly."
+   },
+   {
+    "reviewer": "B",
+    "issue": "depends on trailing-zero convention",
+    "verdict": "partly_valid",
+    "reason": "Same; the hedge in statement B makes it true as worded."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": "Optional: say 'the NCERT counting rules' in statement B.",
+  "notes": "The key holds under the stated conventions.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q061",
+  "source": "original",
+  "own_answer": [
+   "C"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "25 s as 2 s.f. assumed",
+    "verdict": "invalid",
+    "reason": "25 has no trailing zeros, so it is unambiguously 2 s.f."
+   },
+   {
+    "reviewer": "B",
+    "issue": "25 could be 1 or 2 s.f.",
+    "verdict": "invalid",
+    "reason": "Same; no convention makes 25 a 1 s.f. number."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "Perimeter 30.926 rounds to 30.9; 30.9/25 = 1.236, which rounds to 1.2 m/s.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q112",
+  "source": "original",
+  "own_answer": [
+   "C"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": "Negative zero error, inferred because the linear-scale zero is hidden by the thimble in panel (i).",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "no linear mark in panel (i); sign inferred",
+    "verdict": "partly_valid",
+    "reason": "The missing zero mark is the evidence for a negative error (with +0.43 mm the 0 mark would clearly show). But it is an inference from absence, and Q005 states its counterpart explicitly."
+   },
+   {
+    "reviewer": "B",
+    "issue": "+0.43 vs -0.07 not shown",
+    "verdict": "partly_valid",
+    "reason": "Same. The figure is consistent with -0.07, but nothing explicitly excludes +0.43 (distractor D 1.37)."
+   }
+  ],
+  "question_verdict": "minor_fix",
+  "figure_readable": "yes. Panel (i): division 43 on the reference line (measured). Panel (ii): 1.5 mm half-mark exposed, division 30 on the line, so 1.80 mm observed and 1.87 mm corrected.",
+  "recommended_fix": "Add to the stem, as in Q005: 'in panel (i) the zero mark of the linear scale is hidden just behind the thimble edge'.",
+  "notes": "Both reviewers got C. The fix removes the reliance on reading an absence.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q127",
+  "source": "original",
+  "own_answer": [
+   "D"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": "NCERT: trailing zeros without a decimal point are not significant (30400 has 3 s.f.).",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "30400 ambiguous",
+    "verdict": "partly_valid",
+    "reason": "The convention point is real, but D differs from the 4-s.f. options under either reading (3 or 5 s.f.), so the key is robust."
+   },
+   {
+    "reviewer": "B",
+    "issue": "answer depends on convention",
+    "verdict": "partly_valid",
+    "reason": "Same: the s.f. count depends on convention, the answer does not."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "The answer is robust to the convention.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q028",
+  "source": "original",
+  "own_answer": [
+   "B"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "caption 'ball' vs stem 'rod'",
+    "verdict": "valid",
+    "reason": "The panel (ii) caption reads 'ball between the jaws' while the stem and drawing show a rod."
+   },
+   {
+    "reviewer": "A",
+    "issue": "coincidence lines close",
+    "verdict": "partly_valid",
+    "reason": "Neighbouring divisions are 2 px off at 1200 px, while the true coincidences (17 in (i), 4 in (ii)) are exact. Readable at full resolution."
+   }
+  ],
+  "question_verdict": "minor_fix",
+  "figure_readable": "yes. (i): vernier zero 6 px (0.15 mm) left of main zero, division 17 exact, so zero error -0.15 mm. (ii): MSR 17 mm, division 4 exact, so 17.20 mm observed and 17.35 mm (1.735 cm) corrected.",
+  "recommended_fix": "Change the panel (ii) caption to 'rod between the jaws'.",
+  "notes": "The key is confirmed by pixel measurement.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q031",
+  "source": "original",
+  "own_answer": [
+   "B"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "parallax peripheral/out of syllabus",
+    "verdict": "partly_valid",
+    "reason": "The rationalised NCERT removed the length-measurement/parallax section, and parsec is not in the JEE Main/NEET syllabus text. Still found in older material and coaching banks."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": "Tag as syllabus-peripheral (rationalised NCERT) rather than revise.",
+  "notes": "1/0.38 = 2.63 pc, times 3.26 = 8.6 ly.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q062",
+  "source": "original",
+  "own_answer": 1.25,
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "B",
+    "issue": "solid angle weak exam topic",
+    "verdict": "partly_valid",
+    "reason": "The steradian appears in NCERT Ch1 as a supplementary unit; the topic is low-frequency but in scope."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "2e-4/0.16 = 1.25e-3 sr.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q019",
+  "source": "original",
+  "own_answer": 104,
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "mm scale implies precision answer, format unstated",
+    "verdict": "partly_valid",
+    "reason": "The scale mention is context (it explains the 3 s.f.). The answer 104 is unambiguous; at most add 'nearest micrometre'."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "26.0 mm / 250 = 0.104 mm.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q134",
+  "source": "original",
+  "own_answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "R and S unused",
+    "verdict": "valid",
+    "reason": "They are padding data. Harmless, but an option on R or S would use them."
+   },
+   {
+    "reviewer": "A",
+    "issue": "Q 'accurate' despite large spread",
+    "verdict": "partly_valid",
+    "reason": "This is the standard textbook framing (mean close to true value). The statement says 'mean value is accurate', which is true."
+   },
+   {
+    "reviewer": "B",
+    "issue": "S unused; D 'most likely'",
+    "verdict": "partly_valid",
+    "reason": "The S point is the same. 'Most likely' is appropriate hedging for a diagnosis, not a flaw."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": "Optional: replace one option with a statement about R or S (e.g. 'S is neither precise nor accurate').",
+  "notes": "Means: P 9.62, Q 9.80, S 9.73.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q005",
+  "source": "original",
+  "own_answer": [
+   "C"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "B",
+    "issue": "MSR needs inference",
+    "verdict": "invalid",
+    "reason": "With pitch 1 mm there are no half marks; the 2 mm mark is the last visible one, so MSR = 2 by the standard reading."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": "yes. Panel (i): division 3 on the line with the linear zero visible, so +0.03 mm. Panel (ii): 2 mm, division 50, so 2.50 - 0.03 = 2.47 mm.",
+  "recommended_fix": null,
+  "notes": "",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q009",
+  "source": "original",
+  "own_answer": 20,
+  "answer_verdict": "key_correct",
+  "convention": "Single least-count error on the total time reading.",
+  "issue_verdicts": [
+   {
+    "reviewer": "B",
+    "issue": "single 0.1 s error assumed",
+    "verdict": "invalid",
+    "reason": "Standard convention for one stopwatch reading of the total time. Reaction-time and start/stop doubling are not expected at this level."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "2 x 0.1/(2n) <= 0.005 gives n >= 20.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q027",
+  "source": "original",
+  "own_answer": 1.54,
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "numeric format can't test s.f.",
+    "verdict": "partly_valid",
+    "reason": "A numeric box cannot distinguish 1.54 from 1.540. tol=0 does reject unrounded 1.5402, so it partly tests rounding but not s.f. as such."
+   },
+   {
+    "reviewer": "B",
+    "issue": "grading exactness",
+    "verdict": "partly_valid",
+    "reason": "Same concern; tol=0 is brittle if the grader does a float compare on a value like 1.540."
+   }
+  ],
+  "question_verdict": "minor_fix",
+  "figure_readable": null,
+  "recommended_fix": "Convert to single-correct MCQ with options 1.5 / 1.54 / 1.540 / 1.5402 g cm^-3, or keep numeric with 'to three significant figures' and tol 0.005.",
+  "notes": "rho = 37.8/24.54 = 1.540.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q052",
+  "source": "original",
+  "own_answer": 3,
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "B",
+    "issue": "'known to within' wording",
+    "verdict": "invalid",
+    "reason": "B itself concludes the wording is fine."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "(1/2)(4) + (1/2)(1.5 + 0.5) = 3%.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q065",
+  "source": "original",
+  "own_answer": 3.67,
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "'(not 47)' over-signposts",
+    "verdict": "valid",
+    "reason": "'Zero mark just visible' already fixes the sign; the parenthetical gives the trap away."
+   },
+   {
+    "reviewer": "B",
+    "issue": "'(not 47)' gives away convention",
+    "verdict": "valid",
+    "reason": "Same."
+   }
+  ],
+  "question_verdict": "minor_fix",
+  "figure_readable": null,
+  "recommended_fix": "Delete '(not 47)'.",
+  "notes": "Mean 3.70 - 0.03 = 3.67.",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q078",
+  "source": "original",
+  "own_answer": [
+   "B"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": "NCERT round-half-to-even for an exactly-5 dropped part.",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "naming the rule gives it away",
+    "verdict": "partly_valid",
+    "reason": "Naming it is necessary because common round-half-up gives 0.00729. Without it the item has two defensible answers."
+   },
+   {
+    "reviewer": "B",
+    "issue": "trailing zero after 5",
+    "verdict": "invalid",
+    "reason": "The dropped part '50' is exactly half, which is precisely when the rule applies. The trailing zero makes this explicit."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q079",
+  "source": "original",
+  "own_answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": null,
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "only one false option",
+    "verdict": "partly_valid",
+    "reason": "Easy recall item, but correct."
+   },
+   {
+    "reviewer": "B",
+    "issue": "stem lacks context; angstrom obvious",
+    "verdict": "partly_valid",
+    "reason": "Low difficulty; the stem is acceptable for a conversion-recall item."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": "Optional: harder false option (e.g. 1 fermi = 10^-12 m, or 1 atm = 10^5 Pa exactly).",
+  "notes": "",
+  "confidence": "high"
+ },
+ {
+  "bid": "Q080",
+  "source": "original",
+  "own_answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "answer_verdict": "key_correct",
+  "convention": "Vernier zero right of main zero means positive zero error (standard).",
+  "issue_verdicts": [
+   {
+    "reviewer": "A",
+    "issue": "three of four true",
+    "verdict": "partly_valid",
+    "reason": "Low discrimination, but all statements are correct and D is a good conceptual trap."
+   },
+   {
+    "reviewer": "B",
+    "issue": "sign convention unstated",
+    "verdict": "invalid",
+    "reason": "This is the universal textbook convention, and it is what the item tests."
+   }
+  ],
+  "question_verdict": "sound",
+  "figure_readable": null,
+  "recommended_fix": null,
+  "notes": "",
+  "confidence": "high"
+ }
+]
