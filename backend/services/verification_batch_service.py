@@ -1432,13 +1432,18 @@ def promote_verified_questions(
     mcq_shuffle_stats = {"shuffled": 0, "skipped": 0, "skip_reasons": []}
 
     from backend.services.question_quality import lint_question
+    from backend.services.blind_check import promotion_block
     for r in eligible_rows:
         staged_id = str(r["id"])
         try:
             outer = r.get("question_data") or {}
-            structural = [i for i in lint_question(outer) if i.startswith(("[STRUCTURE]", "[ANSWER_MISMATCH]", "[AMBIGUOUS_STEM]"))]
+            structural = [i for i in lint_question(outer) if i.startswith(("[STRUCTURE]", "[ANSWER_MISMATCH]", "[AMBIGUOUS_STEM]", "[MARKUP]"))]
             if structural:
                 failures.append({"staged_id": staged_id, "error": "Not promoted: " + " ".join(structural)})
+                continue
+            blocked = promotion_block(outer, r.get("verification_data") or {})
+            if blocked:
+                failures.append({"staged_id": staged_id, "error": "Not promoted: " + blocked})
                 continue
             inner = outer.get("question_data") or {}
             raw_q_text = outer.get("question_text") or r.get("question_text") or ""
@@ -1468,9 +1473,12 @@ def promote_verified_questions(
                         correct_answer_text=inner.get("correct_answer", ""),
                         explanation=raw_explanation,
                     )
+                # One answer text, declared as text so an option such as "4" is never read as a label.
                 mapped_q_data = {
                     "options": new_options,
-                    "correct_answer": mcq_correct_text
+                    "correct_answer": mcq_correct_text,
+                    "correct_answer_format": "text",
+                    "top_level_correct_answer_format": "text",
                 }
                 mcq_shuffle_stats["shuffled" if was_shuffled else "skipped"] += 1
                 if skip_reason:
@@ -1573,7 +1581,12 @@ def promote_verified_questions(
                 "section_index": sec_index
             }
 
-            # Step d: Insert into production 'questions' table
+            # Step d: the database's own publication check on the exact row (after LaTeX
+            # normalisation), so a row the app cannot grade is never inserted.
+            issues = publication_issues(client_sb, prod_row)
+            if issues:
+                failures.append({"staged_id": staged_id, "error": "Not promoted: " + ", ".join(issues)})
+                continue
             ins_res = client_sb.table("questions").insert(prod_row).execute()
             if not ins_res.data:
                 raise RuntimeError(f"Insert returned empty response for staged question {staged_id}")
@@ -1619,6 +1632,23 @@ def promote_verified_questions(
         "failures": failures,
         "mcq_option_shuffle": mcq_shuffle_stats
     }
+
+
+def publication_issues(client_sb, row: Dict[str, Any]) -> List[str]:
+    """Issues SQL public.question_content_issues finds in a production row (empty = publishable).
+
+    The same function guards every write to `questions` (SadhanaPath migration 20261019090000).
+    Fails closed: if it cannot be reached, nothing is published."""
+    try:
+        res = client_sb.rpc("question_content_issues", {
+            "p_question_type": row.get("question_type"), "p_question_text": row.get("question_text"),
+            "p_correct_answer": row.get("correct_answer"), "p_correct_option_index": row.get("correct_option_index"),
+            "p_options": row.get("options"), "p_question_data": row.get("question_data") or {},
+        }).execute()
+    except Exception as e:
+        return [f"publication check unavailable ({str(e)[:120]}); apply migration 20261019090000 first"]
+    data = res.data
+    return [str(i) for i in data] if isinstance(data, list) else ([] if data is None else [str(data)])
 
 
 def batch_shuffle_staged_mcq_options(dry_run: bool = False) -> Dict[str, Any]:

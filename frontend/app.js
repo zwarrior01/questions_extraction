@@ -2029,6 +2029,11 @@ function updateSelectedReviewCounts() {
         promoteSelectedBtn.disabled = selectedVerifiedCount === 0;
     }
 
+    const blindCheckBtn = document.getElementById('blind-check-btn');
+    if (blindCheckBtn) {
+        blindCheckBtn.disabled = selectedCount === 0;
+    }
+
     const deleteSelectedBtn = document.getElementById('delete-selected-btn');
     if (deleteSelectedBtn) {
         deleteSelectedBtn.disabled = selectedCount === 0;
@@ -5590,6 +5595,11 @@ function initReviewFilterEvents() {
         promoteSelectedBtn.addEventListener('click', handlePromoteSelectedSubmit);
     }
 
+    const blindCheckBtn = document.getElementById('blind-check-btn');
+    if (blindCheckBtn) {
+        blindCheckBtn.addEventListener('click', handleBlindCheckSubmit);
+    }
+
     const promoteAllBtn = document.getElementById('promote-all-btn');
     if (promoteAllBtn) {
         promoteAllBtn.addEventListener('click', handlePromoteAllVerifiedSubmit);
@@ -6054,6 +6064,47 @@ function showPromotionResult(data) {
     const first = String(failures[0].error || '').replace(/\s+/g, ' ').slice(0, 160);
     showToast(`Promoted ${count}; ${failures.length} failed and stayed in staging. First error: ${first}`, count ? 'warning' : 'danger');
     console.warn('[Promotion] failures', failures);
+}
+
+// Independent solve without the key: the publication gate for MCQ / true-false answer keys.
+async function handleBlindCheckSubmit() {
+    const ids = Array.from(document.querySelectorAll('.q-select-checkbox:checked'))
+        .map(cb => cb.getAttribute('data-id'))
+        .filter(id => id && id.length > 5);
+    if (ids.length === 0) {
+        showToast('Please select at least one question to check.', 'warning');
+        return;
+    }
+    const btn = document.getElementById('blind-check-btn');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Solving...';
+    }
+    try {
+        const res = await fetch(API_BASE_URL + '/api/generation/blind-check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question_ids: ids })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            showToast('Blind check failed: ' + (data.detail || 'Unknown error'), 'danger');
+            return;
+        }
+        const held = (data.disagree || 0) + (data.abstained || 0);
+        showToast(`Blind check (${data.model}): ${data.agree} agree with the key, ${held} held for review`
+            + (data.failed_groups ? `, ${data.failed_groups} request(s) failed` : '') + '.', held || data.failed_groups ? 'warning' : 'success');
+        await loadAllStagedQuestions('all');
+    } catch (err) {
+        console.error('Blind check error:', err);
+        showToast('Error running blind check: ' + err.message, 'danger');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+        }
+    }
 }
 
 async function handlePromoteAllVerifiedSubmit() {
