@@ -18,7 +18,9 @@ def get_supabase_client(fresh: bool = False) -> Client:
     query, measured 2026-10-05) while queries on a live client take ~0.07 s, so every caller reuses one client per
     URL/key. fresh=True returns a new, unshared client (for code that must change auth or headers on it)."""
     url: str = os.getenv("SUPABASE_URL", "")
-    key: str = os.getenv("SUPABASE_ANON_KEY", "")
+    # The pipeline writes question tables, which public (anon) clients may not write once
+    # SadhanaPath migration 20261020090000 is applied: it needs the server key.
+    key: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "") or os.getenv("SUPABASE_ANON_KEY", "")
 
     if not url or not key or url == "YOUR_SUPABASE_URL_HERE":
         raise Exception("Supabase credentials not configured in .env")
@@ -209,12 +211,11 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
         else:
             explanation = None
 
-        # Apply extra escapes for LaTeX rendering in the frontend application
-        question_text = add_extra_escapes(q.get("question_text", ""))
-        if explanation is not None:
-            explanation = add_extra_escapes(explanation)
-        options = add_extra_escapes(q.get("options", []))
-        correct_answer = add_extra_escapes(q.get("answer_key", ""))
+        # LaTeX is stored as written, as promotion does: doubling backslashes here produced the
+        # double-escaped options in the legacy bank, which render as literal text.
+        question_text = q.get("question_text", "")
+        options = q.get("options", [])
+        correct_answer = str(q.get("answer_key") or "")
         
         media_url = q.get("figure_url")
         subtopic_id = q.get("subtopic_id")
@@ -224,6 +225,7 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
         # Determine specific JSON structures based on question type
         question_data = {}
         if question_type == "tof":
+            correct_answer = {"true": "True", "t": "True", "false": "False", "f": "False"}.get(correct_answer.strip().lower(), correct_answer)
             question_data = {
                 "correct_answer": correct_answer
             }
@@ -235,18 +237,25 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
         else:
             # Default MCQ - Flatten options and resolve correct answer text
             options_list = []
-            correct_text = ""
-            
+            matches = []
+
             for opt in options:
                 text = opt.get("text", "")
                 options_list.append(text)
-                # Check if this option matches the answer key (e.g. label "A" == "A")
-                if opt.get("label", "").strip().upper() == correct_answer.strip().upper():
-                    correct_text = text
-                    
+                # The answer key names an option by its label ("A") or by its text.
+                if opt.get("label", "").strip().upper() == correct_answer.strip().upper() or \
+                        " ".join(text.split()) == " ".join(correct_answer.split()):
+                    matches.append(text)
+            if len(set(matches)) != 1:
+                raise ValueError(f"answer key {correct_answer!r} does not name exactly one option")
+
+            # One key: the option text, at both levels, declared as text (never a letter beside it).
+            correct_answer = matches[0]
             question_data = {
                 "options": options_list,
-                "correct_answer": correct_text
+                "correct_answer": correct_answer,
+                "correct_answer_format": "text",
+                "top_level_correct_answer_format": "text",
             }
 
         # Preserve micro-diagnostic keywords and metadata inside question_data JSONB

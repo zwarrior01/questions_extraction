@@ -71,6 +71,12 @@ TASKS: Dict[str, Dict[str, Any]] = {
                      "default": "muse-spark-1.3-contributor", "fallback": "", "env": "VERIFIER_MODEL",
                      "help": "Solves each question cold and checks the key. Any provider: Gemini/OpenAI use their "
                              "Batch API (50% off), Muse/DeepSeek run grouped calls right away."},
+    "blind_verification": {"label": "Blind solve (publication gate)", "group": "Review", "provider": "deepseek",
+                           "providers": ["meta", "deepseek", "openai", "gemini"],
+                           "default": "deepseek-v4-flash", "fallback": "",
+                           "help": "Solves each MCQ / true-false from the stem and shuffled options only, without the key or "
+                                   "explanation. Publishing needs its answer to match the key (or a reviewer's decision). "
+                                   "Pick a model other than Generation and Verification so the check is independent."},
     "extraction": {"label": "Paper extraction (Wizard)", "group": "Extract", "provider": "gemini",
                    "default": "gemini-3.5-flash-lite", "fallback": "gemini-2.5-flash-lite",
                    "help": "Reads scanned exam pages and answer keys."},

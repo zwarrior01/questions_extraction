@@ -137,6 +137,10 @@ class UpdateStagedQuestionRequest(BaseModel):
     verified: Optional[bool] = None
     approve: Optional[bool] = False
     review_notes: Optional[str] = None
+    # Publishing a key the blind solver disagreed with is a separate, named decision:
+    # a plain (or bulk) approval never overrides a disagreement.
+    override_blind_check: Optional[bool] = False
+    reviewed_by: Optional[str] = None
 
 
 def _chapter_available_subtopics(chapter_id: Optional[str]) -> Optional[List[Dict[str, Any]]]:
@@ -589,6 +593,27 @@ def api_auto_fix_bulk(payload: AutoFixBulkRequest):
         raise HTTPException(status_code=500, detail=f"Bulk auto-fix failed: {str(e)}")
 
 
+class BlindCheckRequest(BaseModel):
+    question_ids: List[str] = Field(..., min_length=1, description="Staged question UUIDs to solve blind.")
+    model: Optional[str] = Field(None, description="Solver model; defaults to the 'blind_verification' task model.")
+
+
+@router.post("/blind-check")
+def api_blind_check(payload: BlindCheckRequest):
+    """
+    Solves the selected MCQ / true-false staged questions from stem and shuffled options only
+    (no key, no explanation) and stores the result. Promotion requires the solver to agree with
+    the current key, or a reviewer to approve the key after seeing the disagreement.
+    """
+    try:
+        from backend.services.blind_check import run_blind_check
+        return run_blind_check(payload.question_ids, model=payload.model)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Blind check failed: {str(e)}")
+
+
 @router.post("/promote-to-production")
 def api_promote_to_production(payload: Optional[PromoteQuestionsRequest] = None):
     """
@@ -873,9 +898,27 @@ def api_update_staged_question(staged_id: str, payload: UpdateStagedQuestionRequ
             q_data["explanation"] = payload.explanation
         if payload.subtopic_id is not None:
             q_data["subtopic_id"] = payload.subtopic_id
+        if payload.options is not None or payload.answer_key is not None or payload.question_type is not None:
+            # Publishing reads question_data.options / correct_answer: keep them in step with the edit.
+            from backend.services.question_quality import apply_review_edit
+            try:
+                apply_review_edit(q_data)
+            except ValueError as e:
+                raise HTTPException(status_code=400, detail=str(e))
 
         verified = payload.verified
         if payload.approve:
+            from backend.services.blind_check import content_fingerprint
+            blind = v_data.get("blind_check")
+            if payload.override_blind_check:
+                if not (payload.reviewed_by or "").strip() or not (payload.review_notes or "").strip():
+                    raise HTTPException(status_code=400, detail="Overriding the blind check needs reviewed_by and review_notes (why the key is right)")
+                if not (isinstance(blind, dict) and not blind.get("agrees") and blind.get("fingerprint") == content_fingerprint(q_data)):
+                    raise HTTPException(status_code=400, detail="No current blind-check disagreement to override: run Blind check on this version first")
+                # A named reviewer has seen the blind solver's disagreement and accepts this key.
+                blind["reviewer_approved_at"] = datetime.utcnow().isoformat()
+                blind["reviewer"] = payload.reviewed_by.strip()
+                blind["reviewer_note"] = payload.review_notes.strip()
             verified = True
             v_data["needs_human_review"] = False
             v_data["remarks"] = payload.review_notes or "Manually approved by human reviewer."

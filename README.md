@@ -44,6 +44,22 @@ Generated items are held to an explicit standard (`backend/services/item_writing
 4. **Style anchors and anti-repetition** (`bank_context.py`). The chapter's hardest relevant NCERT Exemplar items are shown as calibration, together with the concepts the bank already covers heavily. This costs about 400 prompt tokens and is cached per chapter.
 5. **Zero-token rigor gate.** Recall stems, give-away keys, catch-all options and thin designs are detected locally. Only those items get one rewrite, sent in the same conversation so the provider's prompt cache covers the prefix. Anything still flagged is stored in `quality_flags` for review. Set `GEN_RIGOR_UPGRADE=0` to turn the rewrite off.
 
+## Publication gate
+
+A question reaches students only through these checks (details: SadhanaPath backend `docs/assessment/grading_reliability.md`):
+
+1. **Lint before verification** (`question_quality.py`): structure, plus corrupted markup. That is a tab, backspace or form feed left by JSON escaping of `\text`, `\beta` or `\frac`; unbalanced braces, `$`, `\( \)` or `\left`/`\right`; or double-escaped commands. Option labels such as "(A)" inside option text are also blocked. Notation style is never checked.
+2. **Blind check** (Review → *Blind check*, `POST /api/generation/blind-check`, `blind_check.py`). For MCQ and true/false, a second model solves each question from the stem and shuffled options only, without the key or the explanation. Choose its model under Settings → Models → *Blind solve*, different from the Generation and Verification models.
+3. **Promotion** requires that the blind answer matches the current key. If it does not, or the solver abstains, the question stays out unless a named reviewer overrides it with a reason (the *Save & Approve* dialog asks; plain, bulk and quick approvals never override). Any later edit to the stem, options or key needs a new blind check.
+4. **Database check:** promotion runs SQL `question_content_issues` on the exact row it will insert (after LaTeX normalisation) and publishes nothing if that check is unavailable. A trigger on `questions` applies the same rules to every other writer, and quarantines anything that fails.
+5. **Tied to the content:** the published row carries the blind check's `content_sha256` (`db_content_sha256`: stem, the set of options, the key). The database recomputes it, so a later change to any of those takes the question out of circulation until it is checked again. A reviewer override is recorded in the database through `approve_question_key`, with the reviewer's name.
+
+The pipeline needs the **server key** (`SUPABASE_SERVICE_ROLE_KEY` in `backend/.env`): public clients cannot write question tables once SadhanaPath migration `20261020090000` is applied.
+
+`scripts/blind_check_live_eval.py --env-file backend/.env` runs the blind check against the real provider on original synthetic questions (wrong keys, numeric options, LaTeX, true/false, no correct option, shuffles), with no database. Tests (`pytest backend/tests`) cannot reach any remote host; see `backend/tests/isolation.py`.
+
+Review-form edits to options or the key are copied into `question_data`, which is what gets published. A key that names no option is refused. The Wizard export writes one text key and stores LaTeX as written.
+
 ## Models per task
 
 `backend/services/model_registry.py` defines every task: generation, planning, taxonomy, exemplar conversion, auto-fix, subtopic linking, verification, paper extraction, exemplar reading and video topic detection. Each has a default and a fallback. Choices made in **Settings → Models** or the header chip are saved to `backend/model_settings.json` (gitignored). A model is resolved in this order: per-request choice, then saved setting, then `<TASK>_MODEL` env var (`VERIFIER_MODEL` and `EXEMPLAR_MODEL` still work), then the built-in default. API: `GET/PUT /api/settings/models`, `POST /api/settings/models/reset`.
