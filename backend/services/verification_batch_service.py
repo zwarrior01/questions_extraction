@@ -1432,7 +1432,8 @@ def promote_verified_questions(
     mcq_shuffle_stats = {"shuffled": 0, "skipped": 0, "skip_reasons": []}
 
     from backend.services.question_quality import lint_question
-    from backend.services.blind_check import promotion_block
+    from backend.services.blind_check import promotion_block, db_content_sha256, BLIND_TYPES
+    needs_approval = []
     for r in eligible_rows:
         staged_id = str(r["id"])
         try:
@@ -1581,6 +1582,12 @@ def promote_verified_questions(
                 "section_index": sec_index
             }
 
+            # The blind solve (checked against the staged content by promotion_block) is tied to
+            # the exact content published; the database accepts it only for that content.
+            blind = vdata.get("blind_check") if raw_q_type in BLIND_TYPES else None
+            if isinstance(blind, dict):
+                blind = vdata["blind_check"] = {**blind, "content_sha256": db_content_sha256(prod_row)}
+
             # Step d: the database's own publication check on the exact row (after LaTeX
             # normalisation), so a row the app cannot grade is never inserted.
             issues = publication_issues(client_sb, prod_row)
@@ -1593,6 +1600,18 @@ def promote_verified_questions(
 
             production_id = ins_res.data[0].get("id")
             _link_question_subtopics(client_sb, production_id, [subtopic_id] + secondary_ids)
+            if isinstance(blind, dict) and not blind.get("agrees"):
+                # The database holds the row out of circulation until the reviewer's override
+                # is recorded there, by name (server key only).
+                try:
+                    client_sb.rpc("approve_question_key", {
+                        "p_question_id": production_id, "p_expected_revision": ins_res.data[0].get("revision") or 0,
+                        "p_reviewer": blind.get("reviewer"),
+                        "p_reason": "blind solver disagreed; reviewer kept the key: " + (blind.get("reviewer_note") or ""),
+                    }).execute()
+                except Exception as approve_err:
+                    needs_approval.append({"staged_id": staged_id, "production_id": production_id,
+                                           "error": f"published but held for review: {str(approve_err)[:160]}"})
 
             # Step e: ONLY on success, remove the row from staging (it now lives in `questions`).
             try:
@@ -1630,6 +1649,7 @@ def promote_verified_questions(
         "promoted_count": len(promoted_records),
         "promoted_questions": promoted_records,
         "failures": failures,
+        "needs_approval": needs_approval,
         "mcq_option_shuffle": mcq_shuffle_stats
     }
 

@@ -13,8 +13,13 @@ its answer is compared with the key here, locally. The result is stored in
      "solver": <model>, "at": <iso time>}
 
 ``promotion_block`` refuses to publish unless the solver agreed with the CURRENT
-key, or a reviewer approved this key after seeing the disagreement. Any edit to
-the stem, options or key drops the result, so it is solved again.
+key, or a named reviewer explicitly overrode the disagreement. Any edit to the
+stem, options or key drops the result, so it is solved again.
+
+The database (SadhanaPath migration 20261020090000) enforces the same rule on the
+published row: a blind check counts only with the ``content_sha256`` of the content
+it confirmed (``db_content_sha256``), and a reviewer override counts only when it is
+recorded through the ``approve_question_key`` RPC.
 """
 
 import hashlib
@@ -150,7 +155,7 @@ def promotion_block(q: Dict[str, Any], vdata: Dict[str, Any]) -> Optional[str]:
         return "no independent blind solve yet (run Blind check)"
     if not key_text(q) or check.get("fingerprint") != content_fingerprint(q):
         return "the question or its key changed after the blind solve (run Blind check again)"
-    if check.get("agrees") or check.get("reviewer_approved_at"):
+    if check.get("agrees") or (check.get("reviewer_approved_at") and check.get("reviewer")):
         return None
     if check.get("answer"):
         return f"blind solver chose {check['answer']!r}, the key is {check.get('key')!r}: a reviewer must decide"
@@ -161,6 +166,26 @@ def content_fingerprint(q: Dict[str, Any]) -> str:
     """What a blind solve depends on; when it changes the stored result no longer applies."""
     return json.dumps([_norm(q.get("question_text")), [_norm(o) for o in _options(q)], key_text(q),
                        _norm(q.get("figure_description"))], ensure_ascii=False)
+
+
+def fingerprint_text(text: Any) -> str:
+    """As SQL public.fingerprint_text: ASCII whitespace runs become one space, trimmed."""
+    return re.sub(r"[ \t\n\r\f\v]+", " ", "" if text is None else str(text)).strip(" ")
+
+
+def db_content_sha256(row: Dict[str, Any]) -> str:
+    """As SQL public.question_content_sha256 for a production row: stem, the SET of options
+    (order-free) and the key. A blind check stored with this hash confirms exactly this content."""
+    qtype = str(row.get("question_type") or "").strip().lower()
+    data = row.get("question_data") if isinstance(row.get("question_data"), dict) else {}
+    options = data.get("options") if isinstance(data.get("options"), list) else []
+    opts = sorted(fingerprint_text(o if isinstance(o, str) else json.dumps(o)) for o in options)
+    key = data.get("correct_answer") if data.get("correct_answer") is not None else row.get("correct_answer")
+    key = fingerprint_text(key)
+    if qtype in ("tof", "true_false", "truefalse"):
+        key = key.lower()
+    payload = fingerprint_text(row.get("question_text")) + "\x1f" + "\x1e".join(opts) + "\x1f" + key
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def run_blind_check(question_ids: List[str], model: Optional[str] = None, group_size: int = 8,

@@ -18,7 +18,9 @@ def get_supabase_client(fresh: bool = False) -> Client:
     query, measured 2026-10-05) while queries on a live client take ~0.07 s, so every caller reuses one client per
     URL/key. fresh=True returns a new, unshared client (for code that must change auth or headers on it)."""
     url: str = os.getenv("SUPABASE_URL", "")
-    key: str = os.getenv("SUPABASE_ANON_KEY", "")
+    # The pipeline writes question tables, which public (anon) clients may not write once
+    # SadhanaPath migration 20261020090000 is applied: it needs the server key.
+    key: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "") or os.getenv("SUPABASE_ANON_KEY", "")
 
     if not url or not key or url == "YOUR_SUPABASE_URL_HERE":
         raise Exception("Supabase credentials not configured in .env")

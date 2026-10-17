@@ -2645,6 +2645,15 @@ function initModal() {
             modal.style.display = 'none';
 
             const stagedId = q.staged_id || q.id;
+            // Keeping a key the blind solver disagreed with is a named decision with a reason.
+            const blind = (q.verification_data || {}).blind_check;
+            let override = {};
+            if (blind && !blind.agrees) {
+                const who = prompt(`The blind solver chose ${JSON.stringify(blind.answer || 'no option')}; the key is ${JSON.stringify(blind.key)}.\n`
+                    + 'To publish this key anyway, enter your name (leave empty to approve without publishing it):');
+                const why = who && who.trim() ? prompt('Why is the key right? This is recorded with your name.') : '';
+                if (who && who.trim() && why && why.trim()) override = { override_blind_check: true, reviewed_by: who.trim(), review_notes: why.trim() };
+            }
             if (stagedId) {
                 try {
                     const res = await fetch(API_BASE_URL + `/api/generation/staged-questions/${stagedId}`, {
@@ -2658,12 +2667,16 @@ function initModal() {
                             explanation: q.explanation,
                             question_type: q.question_type,
                             question_number: q.question_number,
-                            review_notes: 'Approved via Human Review Modal'
+                            review_notes: 'Approved via Human Review Modal',
+                            ...override
                         })
                     });
                     if (res.ok) {
                         showToast(`Question ${q.question_number} saved & approved in Supabase!`, 'success');
                         loadManualReviewQueue();
+                    } else {
+                        const err = await res.json().catch(() => ({}));
+                        showToast(`Not approved: ${err.detail || res.status}`, 'error');
                     }
                 } catch (err) {
                     console.error('Save & Approve sync error:', err);

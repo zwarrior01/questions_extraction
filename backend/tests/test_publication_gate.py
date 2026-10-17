@@ -102,8 +102,73 @@ def test_promotion_requires_agreement_on_the_current_question():
     disagree = {"blind_check": bc.judge(q, order, "ABCD"[order.index(2)])}
     assert "a reviewer must decide" in bc.promotion_block(q, disagree)
     disagree["blind_check"]["reviewer_approved_at"] = "2026-10-17T10:00:00"
+    assert "a reviewer must decide" in bc.promotion_block(q, disagree)      # an override names its reviewer
+    disagree["blind_check"]["reviewer"] = "owner"
     assert bc.promotion_block(q, disagree) is None
     assert bc.promotion_block({"question_type": "theory", "question_data": {}}, {}) is None
+
+
+# The database recomputes this hash (SQL public.question_content_sha256, SadhanaPath migration
+# 20261020090000); the same vectors are asserted in example/tests/sql/key_confirmation.sql.
+SHA_VECTORS = [
+ [
+  {
+   "question_type": "mcq",
+   "question_text": "What is 2 + 2?",
+   "correct_answer": "4",
+   "question_data": {
+    "options": [
+     "3",
+     "4",
+     "5",
+     "22"
+    ],
+    "correct_answer": "4"
+   }
+  },
+  "b22cb71bd7e78584f6e8b74a1943363f49c3194eb46916ec4fd8f85467a20db7"
+ ],
+ [
+  {
+   "question_type": "mcq",
+   "question_text": "Find  $\\frac{1}{2}$\n of\t10 — in kg ",
+   "correct_answer": "$5\\text{ kg}$",
+   "question_data": {
+    "options": [
+     "μ",
+     "$5\\text{ kg}$",
+     "５ kg",
+     "Ä  b"
+    ],
+    "correct_answer": "$5\\text{ kg}$"
+   }
+  },
+  "f340948ce66f2a0bf620f04a4bbd0068f606eb211b7f1a37ae0921429387883a"
+ ],
+ [
+  {
+   "question_type": "tof",
+   "question_text": "Light behaves as a wave.",
+   "correct_answer": "TRUE",
+   "question_data": {}
+  },
+  "b6cc1140868c6b11ed0594cf4fae5ce1c419cf29920678a5930e273f02f1d71a"
+ ]
+]
+
+
+@pytest.mark.parametrize("row, expected", SHA_VECTORS)
+def test_content_hash_matches_the_database(row, expected):
+    assert bc.db_content_sha256(row) == expected
+
+
+def test_content_hash_ignores_option_order_and_whitespace_but_not_content():
+    row = {"question_type": "mcq", "question_text": "What is 2 + 2?", "question_data": {"options": ["3", "4", "5", "22"], "correct_answer": "4"}}
+    same = {"question_type": "mcq", "question_text": " What  is 2 + 2?", "question_data": {"options": ["22", " 4", "5", "3"], "correct_answer": "4"}}
+    rekeyed = copy.deepcopy(row); rekeyed["question_data"]["correct_answer"] = "5"
+    reworded = copy.deepcopy(row); reworded["question_data"]["options"][3] = "2 2"
+    assert bc.db_content_sha256(row) == bc.db_content_sha256(same)
+    assert len({bc.db_content_sha256(x) for x in (row, rekeyed, reworded)}) == 3
 
 
 # --------------------------------------------------------------------------- fakes
@@ -254,6 +319,26 @@ def test_promotion_publishes_only_checked_valid_questions(monkeypatch):
     assert name == "question_content_issues" and args["p_question_data"] == data
 
 
+def test_promotion_ties_the_blind_check_to_the_published_content_and_records_overrides(monkeypatch):
+    agreed = _with_blind(OK, mcq(FLIGHT, "2 s"), "2 s")
+    overridden = _with_blind(WRONG, mcq(FLIGHT, "4 s", "Same throw. Time to reach the top is"), "1 s")
+    overridden["verification_data"]["blind_check"].update(reviewer="owner", reviewer_approved_at="2026-10-17T10:00:00",
+                                                          reviewer_note="variant with a different launch angle")
+    sb, result = _promote(monkeypatch, [agreed, overridden])
+    assert result["promoted_count"] == 2 and result["needs_approval"] == []
+    for published in sb.db["questions"]:
+        check = published["verification_data"]["blind_check"]
+        assert check["content_sha256"] == bc.db_content_sha256(published)          # what the database recomputes
+    approvals = [args for name, args in sb.rpc_calls if name == "approve_question_key"]
+    assert len(approvals) == 1 and approvals[0]["p_reviewer"] == "owner"
+    assert approvals[0]["p_question_id"] == sb.db["questions"][1]["id"] and "different launch angle" in approvals[0]["p_reason"]
+    # If the database refuses the override, the row stays held and the result says so.
+    def validator(args):
+        return RuntimeError("permission denied for function approve_question_key") if "p_reviewer" in args else []
+    sb, result = _promote(monkeypatch, [copy.deepcopy(overridden)], validator=validator)
+    assert result["promoted_count"] == 1 and "held for review" in result["needs_approval"][0]["error"]
+
+
 def test_promotion_obeys_the_database_check_and_fails_closed(monkeypatch):
     row = _with_blind(OK, mcq(FLIGHT, "2 s"), "2 s")
     sb, result = _promote(monkeypatch, [copy.deepcopy(row)], validator=lambda args: ["key_not_one_option"])
@@ -285,11 +370,27 @@ def test_review_endpoint_keeps_published_key_in_step_and_records_blind_decisions
         gen.api_update_staged_question(WRONG, Edit(options=labelled, answer_key="9 s"))
     assert err.value.status_code == 400
 
-    # Approving the unchanged question after seeing the disagreement records the decision.
+    # A plain (or bulk) approval never overrides the disagreement.
     sb.db["staged_questions"][0]["question_data"] = mcq(FLIGHT, "4 s")
-    gen.api_update_staged_question(WRONG, Edit(approve=True, review_notes="checked: 4 s is right for this variant"))
+    gen.api_update_staged_question(WRONG, Edit(approve=True, review_notes="Approved via Bulk Action"))
+    assert "reviewer_approved_at" not in saved["verification_data"]["blind_check"]
+    assert "a reviewer must decide" in bc.promotion_block(saved["question_data"], saved["verification_data"])
+    # An override needs a named reviewer and a reason, and applies to the version that was solved.
+    for bad in (Edit(approve=True, override_blind_check=True, review_notes="checked"),
+                Edit(approve=True, override_blind_check=True, reviewed_by="owner")):
+        with pytest.raises(HTTPException) as err:
+            gen.api_update_staged_question(WRONG, bad)
+        assert err.value.status_code == 400
+    gen.api_update_staged_question(WRONG, Edit(approve=True, override_blind_check=True, reviewed_by="owner",
+                                               review_notes="checked: 4 s is right for this variant"))
     decided = saved["verification_data"]["blind_check"]
-    assert decided["reviewer_approved_at"] and bc.promotion_block(saved["question_data"], saved["verification_data"]) is None
+    assert decided["reviewer"] == "owner" and decided["reviewer_approved_at"]
+    assert bc.promotion_block(saved["question_data"], saved["verification_data"]) is None
+    sb.db["staged_questions"][0]["question_data"] = mcq(FLIGHT, "1 s")          # edited after the solve
+    sb.db["staged_questions"][0]["verification_data"] = row["verification_data"]
+    with pytest.raises(HTTPException) as err:
+        gen.api_update_staged_question(WRONG, Edit(approve=True, override_blind_check=True, reviewed_by="owner", review_notes="x"))
+    assert "run Blind check" in err.value.detail
 
 
 def test_wizard_export_writes_one_text_key_and_single_backslashes(monkeypatch):
