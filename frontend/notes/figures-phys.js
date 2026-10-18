@@ -42,9 +42,10 @@
        shared: cmOf (one centre-of-mass function), MOI (Table 6.1), cross3/torqueZ; vt_area rotation (ω–t, Example 6.11)
 
      Class 11, Mechanical Properties of Solids:
-       stress_body (Figs 8.1 a–d; Examples 8.1, 8.5, Poisson's ratio), stress_strain (8.2, 8.3, 8.9, 8.10; u = ½σε),
-       human_pyramid (8.4, Example 8.3), shear_slab (8.5, Example 8.4), beam_bending (8.6), beam_section (8.7),
-       pillar (8.8), hanging_wires (8.11, Example 8.2, the crane rope of Eq. 8.15); shared: MODULI (Tables 8.1–8.3)
+       elastic_plastic (Section 8.1), stress_body (Figs 8.1 a–d; Examples 8.1, 8.5, Poisson's ratio, atoms inside),
+       stress_strain (8.2, 8.3, 8.9, 8.10; u = ½σε; a tensile test with its wire), human_pyramid (8.4, Example 8.3),
+       shear_slab (8.5, Example 8.4), beam_bending (8.6), beam_section (8.7), pillar (8.8), hanging_wires (8.11,
+       Example 8.2, the crane rope of Eq. 8.15), mountain (Section 8.6); shared: MODULI (Tables 8.1–8.3), loadAt, chips
 
      Class 11, Gravitation:
        kepler_orbit (Figs 7.1 a, 7.2), ellipse_draw (7.1 b), position_vectors_3d (7.3),
@@ -7005,6 +7006,9 @@
        Class 11, Mechanical Properties of Solids (Chapter 8)
        Real strains are 10⁻⁶ to 10⁻², far too small to see, so a drawing magnifies the deformation on a log
        scale (a bigger strain always looks bigger) and the readout gives the true numbers.
+       Played (t), the load goes on smoothly and, where it teaches something, comes off again: an elastic body
+       springs back, a plastic one keeps its set. choose: [...] adds tappable chips (kind, material, …) to a
+       live figure; a question never passes it, so its figure stays the book's.
        ====================================================================== */
     // moduli in GPa: Y from Table 8.1, G from Table 8.2, B from Table 8.3; brass Y from the text of 8.5.1
     // (900 N gives a 0.1 cm² wire a strain of 0.1 %)
@@ -7065,71 +7069,215 @@
     const quad = (pts, fill, c = 'ink', w = 1.8, dash) => `<path d="M${pts.map(q => `${num(q[0], 1)},${num(q[1], 1)}`).join(' L')} Z" style="fill:${fill};stroke:${cvar(c)}" stroke-width="${w}"${dash ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round"/>`;
     const scaled = (x, y, k, body) => `<g transform="translate(${num(x, 1)} ${num(y, 1)}) scale(${k}) translate(${num(-x, 1)} ${num(-y, 1)})">${body}</g>`;
 
+    // played load: rises smoothly to full in RAMP s and holds; released, it comes off again in DROP s
+    const RAMP = 2.5, HOLD = 1, DROP = 1.5;
+    const ease = x => { const u = clamp(x, 0, 1); return u * u * (3 - 2 * u); };
+    function loadAt(t, release) {
+        if (t == null) return 1;   // the still figure: the full load
+        if (t <= RAMP) return ease(t / RAMP);
+        if (!release || t <= RAMP + HOLD) return 1;
+        return 1 - ease((t - RAMP - HOLD) / DROP);
+    }
+    const loadEnd = release => RAMP + (release ? HOLD + DROP + 0.5 : 0.5);
+    const T_PARAM = { type: 'number', min: 0, desc: 'time when played, s: the load goes on (set by Play)' };
+    const RELEASE = { type: 'boolean', desc: 'when played, take the load off again at the end (default true): an elastic body springs back' };
+    // played and past the hold: the load is coming off
+    const unloading = (t, release) => t != null && release && t > RAMP + HOLD;
+    const pct = k => `${Math.round(k * 100)} %`;
+    // a row of tappable chips: [{act, text, on}]; drawn only for choose: [...] (live notes), so questions never show them
+    function chips(x, y, list, title) {
+        let cx = x, s = title ? tx(x, y - 7, title, { size: 15, color: 'pencil' }) : '';
+        list.forEach(c => {
+            const w = Math.max(48, c.text.length * 8.6 + 22);
+            s += `<g data-act="${esc(c.act)}" tabindex="0" role="button" aria-pressed="${c.on ? 'true' : 'false'}" aria-label="${esc(c.text)}" style="cursor:pointer">`
+                + `<rect x="${num(cx, 1)}" y="${num(y, 1)}" width="${num(w, 1)}" height="28" rx="14" style="fill:${c.on ? 'var(--fig-v)' : 'var(--paper, #FCFAF4)'};stroke:${c.on ? 'var(--fig-v)' : 'var(--pencil)'}" stroke-width="1.4"/>`
+                + `<text x="${num(cx + w / 2, 1)}" y="${num(y + 19.5, 1)}" font-size="16" text-anchor="middle" font-family="Inter, system-ui, sans-serif" style="fill:${c.on ? 'var(--paper, #FCFAF4)' : 'var(--ink)'}">${esc(c.text)}</text></g>`;
+            cx += w + 8;
+        });
+        return s;
+    }
+    const CHOOSE = (opts, what) => ({ type: 'array', items: { enum: opts }, desc: `live notes: tappable chips to switch ${what}` });
+    const chose = (p, k) => Array.isArray(p.choose) && p.choose.includes(k);
+    const nice = m => m.replace('_', ' ');
+    // a horizontal meter: a filled bar, its value and a mark for a limit (fraction 0–1 of the bar)
+    function meter(x, y, w, frac, text, o = {}) {
+        const f = clamp(frac, 0, 1), over = o.limit != null && frac > o.limit;
+        return `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(w, 1)}" height="14" rx="3" style="fill:var(--sticky-gray, #EEF0F3);stroke:var(--pencil)" stroke-width="1"/>`
+            + (f > 0 ? `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(w * f, 1)}" height="14" rx="3" style="fill:${cvar(over ? 'a' : o.color || 'v')}"/>` : '')
+            + (o.limit != null ? ln(x + w * o.limit, y - 5, x + w * o.limit, y + 19, 'ink', 2) : '')
+            + tx(x, y - 6, text, { size: 16, color: over ? 'a' : 'ink' });
+    }
+
+    /* ======================================================================
+       Section 8.1  elastic and plastic: a spring returns, putty keeps the dent; the ball-and-spring picture of a solid
+       ====================================================================== */
+    const EP_PULL = 1.6, EP_HOLD = 2.4, EP_BACK = 3.6, EP_END = 4.2;
+    // how deformed now (0–1) and whether the force is on, at time t; null t: the still figure, held deformed
+    function epState(t, plastic) {
+        if (t == null) return { k: 1, on: true, phase: 'held' };
+        if (t <= EP_PULL) return { k: ease(t / EP_PULL), on: true, phase: 'pulling' };
+        if (t <= EP_HOLD) return { k: 1, on: true, phase: 'held' };
+        return { k: plastic ? 1 : 1 - ease((t - EP_HOLD) / (EP_BACK - EP_HOLD)), on: false, phase: 'released' };
+    }
+    reg('elastic_plastic', {
+        title: 'Elastic or plastic: a spring springs back, putty keeps its new shape',
+        use_when: 'Elasticity and plasticity (Section 8.1): a helical spring pulled and let go regains its length (elastic deformation); a lump of putty or mud pressed and let go stays dented (plastic deformation); lattice: atoms joined by spring-like bonds, the picture behind the restoring force.',
+        params: {
+            kind: { type: 'string', required: true, enum: ['compare', 'spring', 'putty', 'lattice'], desc: 'compare: spring and putty side by side; lattice: atoms and bonds stretched' },
+            t: { type: 'number', min: 0, desc: 'time when played, s: pulled or pressed, held, then let go' }
+        },
+        parts: 'spring, putty, force, original, atoms, bonds, restoring',
+        example: { kind: 'compare' },
+        animate: { param: 't', end: () => EP_END, label: 't' },
+        validate(p) { return checkParams(this.params, p); },
+        compute(p) {
+            const s = epState(p.t, false), q = epState(p.t, true);
+            return { phase: s.phase, spring_stretch: s.k, putty_dent: q.k, force_on: s.on };
+        },
+        readout(p) {
+            const c = this.compute(p), rows = [['now', { pulling: 'the force is being applied', held: 'deformed: the force holds it', released: 'the force is removed' }[c.phase]]];
+            if (p.kind !== 'putty') rows.push([p.kind === 'lattice' ? 'atoms' : 'spring', c.phase !== 'released' ? (p.kind === 'lattice' ? 'bonds stretched: they pull back' : 'stretched') : c.spring_stretch < 0.02 ? 'back to its size: elastic' : 'springing back…', c.phase === 'released' ? 'good' : null]);
+            if (p.kind === 'compare' || p.kind === 'putty') rows.push(['putty', c.phase !== 'released' ? 'dented' : 'stays dented: plastic', c.phase === 'released' ? 'bad' : null]);
+            return rows;
+        },
+        render(p, id, label) {
+            const c = this.compute(p), on = c.force_on, W = p.kind === 'compare' ? 620 : 420, H = 300;
+            let body = '';
+            const spring = (x0, y) => {
+                const L0 = 150, L = L0 + 70 * c.spring_stretch, xe = x0 + L, nat = x0 + L0 + 8;
+                let s = wall(x0, y - 50, y + 50);
+                s += part(id, 'original', `${ln(nat, y - 34, nat, y + 34, 'pencil', 1.4, true)}${tx(nat, y + 54, 'natural length', { anchor: 'middle', size: 15, color: 'pencil' })}`);
+                s += part(id, 'spring', coil(x0 + 4, xe, y, 7, 11) + ball(xe + 8, y, 8, 'var(--fig-box, #9CCBEA)'));
+                if (on) s += part(id, 'force', `${arr(id, xe + 18, y, xe + 18 + 26 + 44 * c.spring_stretch, y, 'a', 3)}${tx(xe + 26, y - 14, 'pull', { size: 18, color: 'a' })}`);
+                return s;
+            };
+            const putty = (cx, gy) => {
+                const w = 150, h = 60, dent = 26 * c.putty_dent, top = gy - h;
+                let s = ground(cx - 110, cx + 110, gy);
+                s += part(id, 'original', `<path d="M${cx - w / 2},${gy} L${cx - w / 2},${top} Q${cx},${top - 16} ${cx + w / 2},${top} L${cx + w / 2},${gy}" style="fill:none;stroke:var(--pencil)" stroke-width="1.4" stroke-dasharray="6 5"/>`);
+                s += part(id, 'putty', `<path d="M${cx - w / 2 - 6 * c.putty_dent},${gy} L${cx - w / 2 - 4 * c.putty_dent},${top + 4 * c.putty_dent} Q${cx - 34},${top - 10} ${cx - 26},${num(top + dent * 0.6, 1)} Q${cx},${num(top + dent * 1.4, 1)} ${cx + 26},${num(top + dent * 0.6, 1)} Q${cx + 34},${top - 10} ${cx + w / 2 + 4 * c.putty_dent},${top + 4 * c.putty_dent} L${cx + w / 2 + 6 * c.putty_dent},${gy} Z" style="fill:var(--fig-a);fill-opacity:0.35;stroke:var(--ink)" stroke-width="2"${R(id)}/>`);
+                if (on) s += part(id, 'force', `${arr(id, cx, top - 70, cx, num(top + dent * 0.9 - 8, 1), 'a', 3)}${tx(cx + 10, top - 50, 'press', { size: 18, color: 'a' })}`);
+                return s;
+            };
+            if (p.kind === 'compare') {
+                body += spring(30, 120) + tx(120, 40, 'helical spring', { anchor: 'middle', size: 20 });
+                body += putty(470, 250) + tx(470, 40, 'lump of putty', { anchor: 'middle', size: 20 });
+            } else if (p.kind === 'spring') body += spring(40, 140);
+            else if (p.kind === 'putty') body += putty(210, 240);
+            else {
+                // 4 × 3 atoms; the right column is pulled, the bonds stretch evenly and pull back on the atoms
+                const nx = 4, ny = 3, a0 = 70, x0 = 70, y0 = 80, s = 1 + 0.32 * c.spring_stretch, ax = i => x0 + i * a0 * s, ay = j => y0 + j * a0;
+                let bonds = '', atoms = '', back = '';
+                for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+                    if (i < nx - 1) bonds += coil(ax(i) + 12, ax(i + 1) - 12, ay(j), 4, 6, c.spring_stretch > 0.05 ? 'amber' : 'ink');
+                    if (j < ny - 1) bonds += `<g transform="rotate(90 ${num(ax(i), 1)} ${num(ay(j), 1)})">${coil(ax(i) + 12, ax(i) + a0 - 12, ay(j), 4, 6)}</g>`;
+                    atoms += ball(ax(i), ay(j), 11, 'var(--fig-box, #9CCBEA)');
+                }
+                if (c.spring_stretch > 0.05) for (let j = 0; j < ny; j++) back += arr(id, ax(nx - 1) - 14, ay(j) - 16, ax(nx - 1) - 14 - 30 * c.spring_stretch, ay(j) - 16, 'green', 2.2);
+                body += part(id, 'original', ln(x0 + (nx - 1) * a0, y0 - 30, x0 + (nx - 1) * a0, ay(ny - 1) + 30, 'pencil', 1.4, true));
+                body += part(id, 'bonds', bonds) + part(id, 'atoms', atoms) + part(id, 'restoring', back);
+                if (on) body += part(id, 'force', [0, 1, 2].map(j => arr(id, ax(nx - 1) + 16, ay(j), ax(nx - 1) + 40 + 30 * c.spring_stretch, ay(j), 'a', 2.6)).join('') + tx(ax(nx - 1) + 22, y0 - 26, 'pull', { size: 18, color: 'a' }));
+                body += tx(W - 12, H - 12, 'bonds act like springs', { anchor: 'end', size: 16, color: 'pencil' });
+            }
+            const k = [['spring', 'spring'], ['putty', 'putty'], ['force', 'applied force'], ['original', 'shape before'], ['atoms', 'atoms'], ['bonds', 'interatomic bonds, like springs'], ['restoring', 'restoring forces']];
+            const want = { compare: ['spring', 'putty', 'force', 'original'], spring: ['spring', 'force', 'original'], putty: ['putty', 'force', 'original'], lattice: ['atoms', 'bonds', 'restoring', 'force', 'original'] }[p.kind];
+            return figure(id, W, H, body, label, key(k.filter(q => want.includes(q[0]))));
+        }
+    });
+
     /* ======================================================================
        Fig 8.1 (a)–(d)  a body under tensile, shearing or hydraulic stress
        ====================================================================== */
     const KIND_MOD = { tension: 'Y', compression: 'Y', shear: 'G', book: 'G', hydraulic: 'B' };
+    const KIND_CHIPS = [['tension', 'stretch'], ['compression', 'squeeze'], ['shear', 'shear'], ['hydraulic', 'all round']];
+    const MAT_CHIPS = { Y: ['steel', 'copper', 'aluminium', 'glass', 'bone'], G: ['steel', 'copper', 'aluminium', 'lead'], B: ['steel', 'glass', 'water', 'mercury'] };
+    const bodyArea = p => (p.A != null ? p.A : p.d_mm != null ? Math.PI * (p.d_mm / 2000) ** 2 : null);
     reg('stress_body', {
         title: 'A body under stress: stretched, compressed, sheared or squeezed all round',
-        use_when: 'Stress and strain (Fig 8.1): a cylinder stretched by ΔL or compressed (Young\'s modulus, Example 8.1), a cylinder or a book sheared through an angle θ (shear modulus), a body in a fluid losing volume ΔV (bulk modulus, Example 8.5); Poisson\'s ratio: the stretched rod gets thinner. Moduli from the book\'s Tables 8.1–8.3 by material.',
+        use_when: 'Stress and strain (Fig 8.1): a cylinder stretched by ΔL or compressed (Young\'s modulus, Example 8.1), a cylinder or a book sheared through an angle θ (shear modulus), a body in a fluid losing volume ΔV (bulk modulus, Example 8.5); Poisson\'s ratio: the stretched rod gets thinner; atoms: the bonds inside stretch and pull back (the restoring force). Moduli from the book\'s Tables 8.1–8.3 by material.',
         params: {
             kind: { type: 'string', required: true, enum: ['tension', 'compression', 'shear', 'book', 'hydraulic'], desc: 'tension or compression: a cylinder along its length (Fig 8.1 a); shear: a cylinder sheared through θ (8.1 b); book: a book pushed sideways (8.1 c); hydraulic: a body in a fluid (8.1 d)' },
             F: { type: 'number', min: 0, desc: 'force, N (all kinds but hydraulic)' },
             A: { type: 'number', min: 1e-12, desc: 'area, m²: the cross-section (tension) or the face the force acts along (shear)' },
+            d_mm: { type: 'number', min: 0.01, desc: 'instead of A: the diameter of a round rod, mm (A = πd²/4; gives a diameter slider)' },
             L: { type: 'number', min: 1e-6, desc: 'length (tension) or height (shear), m' },
             p: { type: 'number', min: 0, desc: 'hydraulic: pressure, MPa' },
             V: { type: 'number', min: 1e-12, desc: 'hydraulic: volume, m³ (optional)' },
             material: { type: 'string', enum: Object.keys(MODULI), desc: 'takes Y, G or B from Tables 8.1–8.3' },
             modulus: { type: 'number', min: 1e-6, desc: 'the modulus that applies (Y, G or B), GPa; wins over material' },
             poisson: { type: 'number', min: 0, max: 0.5, desc: 'tension: Poisson\'s ratio — the waist narrows and the readout gives the lateral strain' },
+            atoms: { type: 'boolean', desc: 'an inset: the atoms inside, their bonds stretched (or sheared, squeezed) and pulling back' },
+            choose: CHOOSE(['kind', 'material'], 'the kind of stress or the material'),
+            t: T_PARAM, release: RELEASE,
             values: VALUES
         },
-        parts: 'body, original, force, strain-mark, angle',
+        parts: 'body, original, force, strain-mark, angle, atoms, restoring',
         example: { kind: 'tension', F: 1e5, A: 3.1416e-4, L: 1, material: 'steel' },
+        animate: { param: 't', end: p => loadEnd(p.release !== false), label: 't' },
         controls(p) {
             const sym = KIND_MOD[p.kind], c = [p.kind === 'hydraulic' ? upTo('p', 'p', p.p, 'MPa') : upTo('F', 'F', p.F, 'N')];
+            if (p.kind !== 'hydraulic' && p.A == null && typeof p.d_mm === 'number') c.push(upTo('d_mm', 'diameter d', p.d_mm, 'mm', false));
+            if ((p.kind === 'tension' || p.kind === 'compression') && typeof p.L === 'number' && (p.d_mm != null || p.atoms || p.choose)) c.push(upTo('L', 'length L', p.L, 'm', false));
             if (typeof p.modulus === 'number') c.push(upTo('modulus', sym, p.modulus, 'GPa', false));
             if (typeof p.poisson === 'number') c.push({ param: 'poisson', label: 'Poisson\'s ratio', min: 0, max: 0.5, step: 0.01 });
             return c;
         },
+        tappable: p => chose(p, 'kind') || chose(p, 'material'),
+        act(p, action) {
+            const [what, v] = String(action || '').split(':');
+            if (what === 'mat' && MODULI[v]) { const q = Object.assign({}, p, { material: v }); delete q.modulus; return q; }
+            if (what !== 'kind' || !KIND_MOD[v]) return null;
+            const q = Object.assign({}, p, { kind: v });
+            if (v !== 'tension') delete q.poisson;
+            delete q.modulus;   // a given modulus is the old kind's (Y, G or B); the new kind takes it from the material
+            if (modulusOf(q, KIND_MOD[v]) == null) q.material = 'steel';
+            if (v === 'hydraulic' && q.p == null) q.p = 100;
+            if (v !== 'hydraulic' && (q.F == null || bodyArea(q) == null || q.L == null)) Object.assign(q, { F: 1e5, A: 3.1416e-4, L: 1 });
+            return q;
+        },
         validate(p) {
             const e = checkParams(this.params, p);
-            if (p.kind === 'hydraulic' ? p.p == null : (p.F == null || p.A == null || p.L == null)) e.push(p.kind === 'hydraulic' ? 'hydraulic needs p' : `${p.kind} needs F, A and L`);
+            if (p.kind === 'hydraulic' ? p.p == null : (p.F == null || bodyArea(p) == null || p.L == null)) e.push(p.kind === 'hydraulic' ? 'hydraulic needs p' : `${p.kind} needs F, A (or d_mm) and L`);
             if (modulusOf(p, KIND_MOD[p.kind]) == null) e.push(`give modulus or a material with ${KIND_MOD[p.kind]} in the book's tables`);
             if (p.poisson != null && p.kind !== 'tension') e.push('poisson is for tension only');
             return e;
         },
         compute(p) {
-            const M = modulusOf(p, KIND_MOD[p.kind]) * 1e9;
+            const M = modulusOf(p, KIND_MOD[p.kind]) * 1e9, k = loadAt(p.t, p.release !== false);
             if (p.kind === 'hydraulic') {
-                const vs = -(p.p * 1e6) / M;
-                return { stress: p.p * 1e6, strain: vs, volume_strain: vs, dV: p.V != null ? vs * p.V : null };
+                const vs = -(k * p.p * 1e6) / M;
+                return { load_fraction: k, stress: k * p.p * 1e6, strain: vs, volume_strain: vs, dV: p.V != null ? vs * p.V : null };
             }
-            const stress = p.F / p.A, strain = stress / M;
-            if (p.kind === 'shear' || p.kind === 'book') return { stress, strain, theta: strain, dx: strain * p.L };
+            const A = bodyArea(p), stress = k * p.F / A, strain = stress / M;
+            if (p.kind === 'shear' || p.kind === 'book') return { load_fraction: k, A, stress, strain, theta: strain, dx: strain * p.L };
             const sgn = p.kind === 'compression' ? -1 : 1;
-            return { stress, strain: sgn * strain, dL: sgn * strain * p.L, lateral: p.poisson != null ? -sgn * p.poisson * strain : null };
+            return { load_fraction: k, A, stress, strain: sgn * strain, dL: sgn * strain * p.L, lateral: p.poisson != null ? -sgn * p.poisson * strain : null };
         },
         readout(p) {
-            const c = this.compute(p), M = modulusOf(p, KIND_MOD[p.kind]);
+            const c = this.compute(p), M = modulusOf(p, KIND_MOD[p.kind]), rel = p.release !== false;
+            const now = p.t == null ? [] : [['load now', unloading(p.t, rel) ? `${pct(c.load_fraction)} — coming off` : pct(c.load_fraction), unloading(p.t, rel) ? 'note' : null]];
+            const after = unloading(p.t, rel) && c.load_fraction < 0.02 ? [['load removed', 'back to its original shape and size: elastic', 'good']] : [];
             if (p.kind === 'hydraulic') {
                 const rows = [['hydraulic stress = p', sig(c.stress, 'N m⁻²')], ['ΔV/V = −p/B', sig(c.volume_strain)], ['as a percentage', sig(c.volume_strain * 100, '%')]];
                 if (c.dV != null) rows.push(['ΔV', sig(c.dV, 'm³')]);
-                return rows.concat([['B (bulk modulus)', `${gnum(M)} GPa`, 'note']]);
+                return now.concat(rows, after, [['B (bulk modulus)', `${gnum(M)} GPa${p.material && typeof p.modulus !== 'number' ? ` (${nice(p.material)})` : ''}`, 'note']]);
             }
             if (p.kind === 'shear' || p.kind === 'book') {
-                return [['shearing stress = F/A', sig(c.stress, 'N m⁻²')], ['shearing strain θ = stress/G', sig(c.theta, 'rad')], ['Δx = Lθ (the top moves)', sig(c.dx, 'm')],
-                    ['G (shear modulus)', `${gnum(M)} GPa`, 'note']];
+                return now.concat([['shearing stress = F/A', sig(c.stress, 'N m⁻²')], ['shearing strain θ = stress/G', sig(c.theta, 'rad')], ['Δx = Lθ (the top moves)', sig(c.dx, 'm')]], after,
+                    [['G (shear modulus)', `${gnum(M)} GPa${p.material && typeof p.modulus !== 'number' ? ` (${nice(p.material)})` : ''}`, 'note']]);
             }
             const rows = [[p.kind === 'tension' ? 'tensile stress σ = F/A' : 'compressive stress σ = F/A', sig(c.stress, 'N m⁻²')], ['strain ΔL/L = σ/Y', sig(c.strain)], ['ΔL', sig(c.dL, 'm')]];
+            if (p.A == null && p.d_mm != null) rows.unshift(['A = πd²/4', sig(c.A, 'm²')]);
             if (c.lateral != null) rows.push(['lateral strain Δd/d (Poisson)', sig(c.lateral)]);
-            return rows.concat([['Y (Young\'s modulus)', `${gnum(M)} GPa`, 'note']]);
+            return now.concat(rows, after, [['Y (Young\'s modulus)', `${gnum(M)} GPa${p.material && typeof p.modulus !== 'number' ? ` (${nice(p.material)})` : ''}`, 'note']]);
         },
         render(p, id, label) {
-            const c = this.compute(p), M = modulusOf(p, KIND_MOD[p.kind]), W = 560, H = 350, msym = KIND_MOD[p.kind];
+            const c = this.compute(p), M = modulusOf(p, KIND_MOD[p.kind]), msym = KIND_MOD[p.kind], k = c.load_fraction;
+            const inset = !!p.atoms, rows = (chose(p, 'kind') ? 1 : 0) + (chose(p, 'material') ? 1 : 0), W = 560 + (inset ? 170 : 0), H = 350 + rows * 50;
             let body = '';
             // the given data in a corner; with values: false the figure keeps only its own symbols
-            const quiet = p.values === false, modText = quiet ? '' : tx(18, 34, `${p.material ? p.material.replace('_', ' ') + ': ' : ''}${msym} = ${gnum(M)} GPa`, { size: 19, color: 'pencil' });
+            const quiet = p.values === false, modText = quiet ? '' : tx(18, 34, `${p.material && typeof p.modulus !== 'number' ? nice(p.material) + ': ' : ''}${msym} = ${gnum(M)} GPa`, { size: 19, color: 'pencil' });
+            const fl = (L0, L1) => L0 + (L1 - L0) * k;   // an arrow's length grows with the load
             if (p.kind === 'tension' || p.kind === 'compression') {
                 const top = 80, h = 140, rx = 32, d = magnify(c.strain, 8, 44) * (p.kind === 'tension' ? 1 : -1);
                 const thin = c.lateral != null ? rx * (1 - magnify(c.lateral, 0.03, 0.2)) : rx, x1 = 170, x2 = 370;
@@ -7138,17 +7286,18 @@
                 body += part(id, 'strain-mark', `${ln(x2 - rx - 8, top + h, x2 + rx + 8, top + h, 'pencil', 1.4, true)}${dim(id, x2 + rx + 24, top, x2 + rx + 24, top + h + d, 'v')}`
                     + tx(x2 + rx + 32, top + (h + d) / 2 + 7, p.kind === 'tension' ? 'L + ΔL' : 'L − ΔL', { size: 21, color: 'v' })
                     + (c.lateral != null ? tx(x2 - thin - 10, top + (h + d) / 2 + 6, 'thinner (Δd)', { anchor: 'end', size: 17, color: 'amber' }) : ''));
-                const out = p.kind === 'tension', yb = top + h + d + 9;
-                const fa = out ? arr(id, x2, top - 12, x2, top - 58, 'a', 3) + arr(id, x2, yb + 4, x2, yb + 50, 'a', 3)
-                    : arr(id, x2, top - 58, x2, top - 13, 'a', 3) + arr(id, x2, yb + 50, x2, yb + 5, 'a', 3);
-                body += part(id, 'force', fa + tx(x2 + 14, top - 34, giv(p, 'F', p.F, 'N'), { color: 'a', size: 20 }) + tx(x2 + 14, yb + 38, 'F', { color: 'a', size: 20 }));
-                body += tx(x1, top + h + 40, 'before', { anchor: 'middle', size: 18, color: 'pencil' }) + modText + (quiet ? '' : tx(18, 58, giv(p, 'A', p.A, 'm²'), { size: 19, color: 'pencil' }));
+                const out = p.kind === 'tension', yb = top + h + d + 9, len = fl(0, 46);
+                const fa = k <= 0 ? '' : out ? arr(id, x2, top - 12, x2, top - 12 - len, 'a', 3) + arr(id, x2, yb + 4, x2, yb + 4 + len, 'a', 3)
+                    : arr(id, x2, top - 13 - len, x2, top - 13, 'a', 3) + arr(id, x2, yb + 5 + len, x2, yb + 5, 'a', 3);
+                if (k > 0) body += part(id, 'force', fa + tx(x2 + 14, top - 34, giv(p, 'F', p.F, 'N'), { color: 'a', size: 20 }) + tx(x2 + 14, yb + 38, 'F', { color: 'a', size: 20 }));
+                body += tx(x1, top + h + 40, 'before', { anchor: 'middle', size: 18, color: 'pencil' }) + modText
+                    + (quiet ? '' : tx(18, 58, p.A == null && p.d_mm != null ? giv(p, 'd', p.d_mm, 'mm') : giv(p, 'A', p.A, 'm²'), { size: 19, color: 'pencil' }));
             } else if (p.kind === 'shear') {
                 const top = 104, h = 150, rx = 62, cx = 250, s = magnify(c.theta, 12, 60), b = top + h;
                 body += part(id, 'original', cylinder(cx, top, h, rx, { dash: true }));
                 body += part(id, 'body', `<g${R(id)}>${cylinder(cx, top, h, rx, { shift: s })}</g>`);
-                body += part(id, 'force', `${arr(id, cx + s - 40, top - 26, cx + s + 70, top - 26, 'a', 3)}${tx(cx + s + 78, top - 20, giv(p, 'F', p.F, 'N'), { color: 'a', size: 20 })}`
-                    + `${arr(id, cx + 40, b + 30, cx - 70, b + 30, 'a', 3)}${tx(cx - 78, b + 36, 'F', { color: 'a', size: 20, anchor: 'end' })}`);
+                if (k > 0) body += part(id, 'force', `${arr(id, cx + s + 70 - fl(0, 110), top - 26, cx + s + 70, top - 26, 'a', 3)}${tx(cx + s + 78, top - 20, giv(p, 'F', p.F, 'N'), { color: 'a', size: 20 })}`
+                    + `${arr(id, cx - 70 + fl(0, 110), b + 30, cx - 70, b + 30, 'a', 3)}${tx(cx - 78, b + 36, 'F', { color: 'a', size: 20, anchor: 'end' })}`);
                 const th = Math.atan(s / h) * 180 / Math.PI;
                 body += part(id, 'angle', `${ln(cx - rx, b, cx - rx, top, 'pencil', 1.3, true)}${arc(cx - rx, b, 54, 90 - th, 90, 'amber', 2)}${tx(cx - rx + 4, b - 62, 'θ', { size: 21, color: 'amber' })}`);
                 body += part(id, 'strain-mark', `${dim(id, cx - rx, top - 50, cx - rx + s, top - 50, 'v')}${tx(cx - rx + s + 8, top - 44, 'Δx', { color: 'v', size: 20 })}`);
@@ -7158,46 +7307,82 @@
                 body += ground(60, 500, gy + 8);
                 body += part(id, 'original', quad([[x0, gy], [x0 + w, gy], [x0 + w, y0], [x0, y0]], 'none', 'pencil', 1.4, true));
                 let pages = '';
-                for (let k = 1; k < 9; k++) { const y = gy - k * h / 9, sh = s * k / 9; pages += ln(x0 + sh, y, x0 + w + sh, y, 'pencil', 1); }
+                for (let j = 1; j < 9; j++) { const y = gy - j * h / 9, sh = s * j / 9; pages += ln(x0 + sh, y, x0 + w + sh, y, 'pencil', 1); }
                 body += part(id, 'body', `<g${R(id)}>${quad([[x0, gy + 8], [x0 + w, gy + 8], [x0 + w, gy], [x0, gy]], 'var(--fig-a)', 'ink', 1.4)}${quad([[x0, gy], [x0 + w, gy], [x0 + w + s, y0], [x0 + s, y0]], 'var(--paper, #FCFAF4)')}${pages}${quad([[x0 + s, y0], [x0 + w + s, y0], [x0 + w + s, y0 - 9], [x0 + s, y0 - 9]], 'var(--fig-a)', 'ink', 1.4)}</g>`);
-                body += part(id, 'force', `${arr(id, x0 + s + w / 2 - 50, y0 - 32, x0 + s + w / 2 + 70, y0 - 32, 'a', 3)}${tx(x0 + s + w / 2 + 78, y0 - 26, giv(p, 'F', p.F, 'N'), { color: 'a', size: 20 })}`
-                    + `${arr(id, x0 + w / 2 + 50, gy + 30, x0 + w / 2 - 70, gy + 30, 'a', 3)}${tx(x0 + w / 2 - 78, gy + 36, 'F (from the table)', { color: 'a', size: 18, anchor: 'end' })}`);
+                if (k > 0) body += part(id, 'force', `${arr(id, x0 + s + w / 2 + 70 - fl(0, 120), y0 - 32, x0 + s + w / 2 + 70, y0 - 32, 'a', 3)}${tx(x0 + s + w / 2 + 78, y0 - 26, giv(p, 'F', p.F, 'N'), { color: 'a', size: 20 })}`
+                    + `${arr(id, x0 + w / 2 - 70 + fl(0, 120), gy + 30, x0 + w / 2 - 70, gy + 30, 'a', 3)}${tx(x0 + w / 2 - 78, gy + 36, 'F (from the table)', { color: 'a', size: 18, anchor: 'end' })}`);
                 const th = Math.atan(s / h) * 180 / Math.PI;
                 body += part(id, 'angle', `${arc(x0, gy, 46, 90 - th, 90, 'amber', 2)}${tx(x0 + 6, gy - 52, 'θ', { size: 21, color: 'amber' })}`);
                 body += part(id, 'strain-mark', `${dim(id, x0 + w, y0 - 50, x0 + w + s, y0 - 50, 'v')}${tx(x0 + w + s + 8, y0 - 44, 'Δx', { color: 'v', size: 20 })}`);
                 body += modText;
             } else {
                 const cx = 270, cy = 168, R0 = 92, r = phi => R0 * (1 + 0.16 * Math.cos(2 * phi + 0.6) + 0.07 * Math.sin(3 * phi));
-                const k = magnify(c.volume_strain, 0.05, 0.2), P = (phi, f) => [cx + f * r(phi) * Math.cos(phi), cy + f * r(phi) * Math.sin(phi)];
+                const sq = magnify(c.volume_strain, 0.05, 0.2), P = (phi, f) => [cx + f * r(phi) * Math.cos(phi), cy + f * r(phi) * Math.sin(phi)];
                 const loop = f => 'M' + Array.from({ length: 73 }, (_, i) => P(i * Math.PI / 36, f)).map(q => `${num(q[0], 1)},${num(q[1], 1)}`).join(' L') + ' Z';
                 body += part(id, 'original', `<path d="${loop(1)}" style="fill:none;stroke:var(--pencil)" stroke-width="1.6" stroke-dasharray="6 5"/>`);
-                body += part(id, 'body', `<path d="${loop(1 - k)}" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`);
+                body += part(id, 'body', `<path d="${loop(1 - sq)}" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`);
                 let ars = '';
-                for (let i = 0; i < 14; i++) {
+                for (let i = 0; i < 14 && k > 0; i++) {
                     const phi = i * 2 * Math.PI / 14 + 0.1, a = P(phi - 0.01, 1), b = P(phi + 0.01, 1), q = P(phi, 1);
                     let nx = b[1] - a[1], ny = -(b[0] - a[0]);
                     const L0 = Math.hypot(nx, ny); nx /= L0; ny /= L0;
                     if (nx * (q[0] - cx) + ny * (q[1] - cy) < 0) { nx = -nx; ny = -ny; }
-                    ars += arr(id, q[0] + nx * 52, q[1] + ny * 52, q[0] + nx * 6, q[1] + ny * 6, 'a', 2.4);
+                    ars += arr(id, q[0] + nx * (6 + fl(0, 46)), q[1] + ny * (6 + fl(0, 46)), q[0] + nx * 6, q[1] + ny * 6, 'a', 2.4);
                 }
-                body += part(id, 'force', ars);
+                if (k > 0) body += part(id, 'force', ars);
                 body += part(id, 'strain-mark', tx(cx, cy + 7, 'ΔV < 0', { anchor: 'middle', size: 21 }));
                 body += modText + (quiet ? '' : tx(18, 58, giv(p, 'p', p.p, 'MPa'), { size: 19, color: 'a' }));
             }
-            body += tx(W - 12, H - 10, 'deformation magnified', { anchor: 'end', size: 15, color: 'pencil' });
-            return figure(id, W, H, body, label, key([['body', p.kind === 'hydraulic' ? 'the body, squeezed' : 'the body, deformed'], ['original', 'its shape before'], ['force', p.kind === 'hydraulic' ? 'pressure of the fluid, normal to the surface everywhere' : 'the deforming forces'],
-                ['strain-mark', p.kind === 'hydraulic' ? 'change in volume ΔV' : p.kind === 'shear' || p.kind === 'book' ? 'displacement Δx' : 'change in length ΔL'], ['angle', 'shearing strain θ']].filter(k => k[0] !== 'angle' || p.kind === 'shear' || p.kind === 'book')));
+            body += tx(560 - 12, 340, 'deformation magnified', { anchor: 'end', size: 15, color: 'pencil' });
+            if (inset) {
+                // the atoms inside, 3 × 3, deformed like the body (magnified more) with their bonds; the restoring pulls in green
+                const x0 = 590, y0 = 90, a = 44, e = (p.kind === 'hydraulic' ? -1 : 1) * magnify(c.strain, 0.04, 0.34), sh = p.kind === 'shear' || p.kind === 'book';
+                const at = (i, j) => {
+                    if (sh) return [x0 + i * a + (2 - j) * a * e * 0.6, y0 + j * a];
+                    if (p.kind === 'hydraulic') return [x0 + a + (i - 1) * a * (1 + e), y0 + a + (j - 1) * a * (1 + e)];
+                    const along = p.kind === 'compression' ? -Math.abs(e) : Math.abs(e);
+                    return [x0 + a + (i - 1) * a * (1 - 0.3 * along), y0 + j * a * (1 + along)];
+                };
+                let s = `<rect x="${x0 - 34}" y="${y0 - 52}" width="${2 * a + 68}" height="${2 * a + 130}" rx="10" style="fill:var(--paper, #FCFAF4);stroke:var(--pencil)" stroke-width="1.3" stroke-dasharray="4 4"/>`
+                    + tx(x0 + a, y0 - 30, 'inside: atoms', { anchor: 'middle', size: 17, color: 'pencil' });
+                let bonds = '', dots = '', pull = '';
+                for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
+                    const q = at(i, j);
+                    if (i < 2) { const r = at(i + 1, j); bonds += ln(q[0], q[1], r[0], r[1], Math.abs(e) > 0.02 ? 'amber' : 'pencil', 2.2); }
+                    if (j < 2) { const r = at(i, j + 1); bonds += ln(q[0], q[1], r[0], r[1], Math.abs(e) > 0.02 ? 'amber' : 'pencil', 2.2); }
+                    dots += ball(q[0], q[1], 8, 'var(--fig-box, #9CCBEA)');
+                }
+                if (Math.abs(e) > 0.02) {
+                    const ends = sh ? [[at(0, 0), [-1, 0]], [at(2, 2), [1, 0]]] : p.kind === 'hydraulic' ? [[at(1, 0), [0, 1]], [at(1, 2), [0, -1]], [at(0, 1), [1, 0]], [at(2, 1), [-1, 0]]]
+                        : p.kind === 'compression' ? [[at(1, 0), [0, -1]], [at(1, 2), [0, 1]]] : [[at(1, 0), [0, 1]], [at(1, 2), [0, -1]]];
+                    ends.forEach(([q, u]) => { pull += arr(id, q[0] + u[0] * 10, q[1] + u[1] * 10, q[0] + u[0] * 30, q[1] + u[1] * 30, 'green', 2.2); });
+                }
+                s += part(id, 'atoms', bonds + dots) + part(id, 'restoring', pull);
+                s += tx(x0 + a, y0 + 2 * a + 50, 'bonds pull back:', { anchor: 'middle', size: 15, color: 'green' }) + tx(x0 + a, y0 + 2 * a + 68, 'the restoring force', { anchor: 'middle', size: 15, color: 'green' });
+                body += s;
+            }
+            let cy = 362;
+            if (chose(p, 'kind')) { body += chips(18, cy, KIND_CHIPS.map(([kd, t]) => ({ act: `kind:${kd}`, text: t, on: p.kind === kd || (kd === 'shear' && p.kind === 'book') }))); cy += 50; }
+            if (chose(p, 'material')) body += chips(18, cy, MAT_CHIPS[msym].map(m => ({ act: `mat:${m}`, text: m, on: p.material === m && typeof p.modulus !== 'number' })));
+            const keyList = [['body', p.kind === 'hydraulic' ? 'the body, squeezed' : 'the body, deformed'], ['original', 'its shape before'], ['force', p.kind === 'hydraulic' ? 'pressure of the fluid, normal to the surface everywhere' : 'the deforming forces'],
+                ['strain-mark', p.kind === 'hydraulic' ? 'change in volume ΔV' : p.kind === 'shear' || p.kind === 'book' ? 'displacement Δx' : 'change in length ΔL'], ['angle', 'shearing strain θ']]
+                .filter(q => q[0] !== 'angle' || p.kind === 'shear' || p.kind === 'book').concat(inset ? [['atoms', 'atoms and the bonds between them'], ['restoring', 'restoring forces of the bonds']] : []);
+            return figure(id, W, H, body, label, key(keyList));
         }
     });
 
     /* ======================================================================
        Figs 8.2, 8.3, 8.9, 8.10  stress–strain curves: a point slides along the curve; past the yield point
-       the metal unloads along a line parallel to OA and keeps a permanent set
+       the metal unloads along a line parallel to OA and keeps a permanent set. Played: a tensile test, the
+       point climbs the curve to `at` (to fracture without it) and, with unload, the load comes off again;
+       specimen draws the test wire beside the graph — it lengthens, necks after D and breaks at E.
        ====================================================================== */
     // Fig 8.2 read off the book: strain and stress as fractions of E's strain and D's stress (the book draws it not to scale)
     const METAL = [[0, 0], [0.095, 0.676], [0.152, 0.74], [0.228, 0.772], [0.42, 0.875], [0.62, 0.96], [0.821, 1], [0.93, 0.975], [1, 0.896]];
+    const METAL_PTS = { A: 1, B: 2, C: 3, D: 6, E: 8 };
     // Fig 8.3: stress (10⁶ N m⁻²) = 0.0082 (e^(4.86 ε) − 1), fitted to the book's curve (0.085 at 0.5, about 1.05 at 1.0)
     const TISSUE = Array.from({ length: 52 }, (_, i) => [i * 0.02, 0.0082 * (Math.exp(4.86 * i * 0.02) - 1)]);
+    const SS_UP = 3.6, SS_DOWN = 1.6;
     // a smooth curve (Catmull–Rom) through pts from index s on; pts[0..s] stay straight segments
     function smoothFrom(pts, s = 0, n = 14) {
         const out = pts.slice(0, s + 1);
@@ -7216,14 +7401,28 @@
         return curve[curve.length - 1][1];
     }
     function ssModel(p) {
-        if (p.curve === 'metal') return { pts: METAL, straight: 1, x1: 1.08, y1: 1.14, limit: METAL[2][0], end: 1 };
+        if (p.curve === 'metal') return { pts: METAL, straight: 1, x1: 1.12, y1: 1.34, limit: METAL[2][0], end: 1 };
         if (p.curve === 'tissue') return { pts: TISSUE, straight: TISSUE.length - 1, x1: 1.15, y1: 1.3, limit: 1.02, end: 1.02, xs: 1, ys: 1e6 };
         const pts = p.points || [], s = Math.min(p.straight == null ? 1 : p.straight, pts.length - 1);
         return { pts, straight: s, x1: (p.x || {}).max, y1: (p.y || {}).max, limit: (pts[s] || [0])[0], end: (pts[pts.length - 1] || [0])[0], xs: (p.x || {}).scale, ys: (p.y || {}).scale };
     }
+    // where the point is: the target strain, and when played how far up the curve (or down the unloading line) it is
+    function ssState(p, m, curve) {
+        const slope = m.pts[1][1] / (m.pts[1][0] || 1);
+        const target = p.at == null ? (p.t != null ? m.end : null) : Math.min(p.at, m.end);
+        if (target == null) return null;
+        const yT = yAt(curve, target), elastic = target <= m.limit + 1e-12, set = elastic ? 0 : Math.max(0, target - yT / slope);
+        const st = { target, yT, elastic, set, x: target, y: yT, phase: 'still', reached: target };
+        if (p.t == null) return st;
+        if (p.t <= SS_UP) { const x = target * ease(p.t / SS_UP); return Object.assign(st, { x, y: yAt(curve, x), phase: 'loading', reached: x }); }
+        if (!p.unload || target >= m.end - 1e-9 && p.curve === 'metal') return Object.assign(st, { phase: target >= m.end - 1e-9 && p.curve === 'metal' ? 'broken' : 'held' });
+        const u = ease((p.t - SS_UP) / SS_DOWN);
+        if (elastic) { const x = target * (1 - u); return Object.assign(st, { x, y: yAt(curve, x), phase: u >= 1 ? 'unloaded' : 'unloading' }); }
+        return Object.assign(st, { x: target - u * (target - set), y: yT * (1 - u), phase: u >= 1 ? 'unloaded' : 'unloading' });
+    }
     reg('stress_strain', {
         title: 'Stress–strain curve: Hooke\'s law, yield point, permanent set and fracture',
-        use_when: 'The stress–strain curve of a metal (Fig 8.2: proportional limit A, yield point B, permanent set, ultimate strength D, fracture E), of elastic tissue (Fig 8.3: no linear part), a book\'s data curve to read Young\'s modulus and yield strength from (Fig 8.9), two materials compared (Fig 8.10); elastic energy per volume u = ½σε as the area under the line.',
+        use_when: 'The stress–strain curve of a metal (Fig 8.2: proportional limit A, yield point B, permanent set, ultimate strength D, fracture E), of elastic tissue (Fig 8.3: no linear part), a book\'s data curve to read Young\'s modulus and yield strength from (Fig 8.9), two materials compared (Fig 8.10, or one graph with also); elastic energy per volume u = ½σε as the area under the line. Played: a tensile test with the test wire drawn beside it (specimen).',
         params: {
             curve: { type: 'string', required: true, enum: ['metal', 'tissue', 'points'], desc: 'metal: Fig 8.2; tissue: Fig 8.3 (aorta); points: your own curve' },
             points: { type: 'array', desc: 'points: [[strain, stress], …] in axis units, from [0, 0]' },
@@ -7232,59 +7431,75 @@
             y: { type: 'object', desc: 'points: stress axis {label, max, ticks (step), scale: N m⁻² per unit, e.g. 1e6}' },
             grid: { type: 'boolean', desc: 'graph-paper grid at the ticks (Fig 8.9)' },
             name: { type: 'string', desc: 'a letter written by the curve (Fig 8.10: "A")' },
+            also: { type: 'object', desc: 'points: a second material on the same axes {points, name, straight} (Fig 8.10 as one graph)' },
             at: { type: 'number', min: 0, desc: 'strain of the moving point (axis units; metal: fraction of the strain at fracture)' },
             unload: { type: 'boolean', desc: 'from the point, unload: back along a line parallel to the straight part, leaving a permanent set' },
             energy: { type: 'boolean', desc: 'shade the area under the straight part up to the point: energy per unit volume ½σε' },
-            labels: { type: 'boolean', desc: 'metal: the book\'s names (proportional limit, yield point, fracture point); default true' }
+            labels: { type: 'boolean', desc: 'metal: the book\'s names (proportional limit, yield point, fracture point); default true' },
+            regions: { type: 'boolean', desc: 'metal: shade the elastic region (O to B) and the plastic region (B to E)' },
+            specimen: { type: 'boolean', desc: 'draw the test wire beside the graph: it lengthens with the strain, necks after D, breaks at E, keeps its permanent set' },
+            t: { type: 'number', min: 0, desc: 'time when played, s: the tensile test runs up the curve to at (and back down with unload)' }
         },
-        parts: 'axes, curve, point, unloading, permanent-set, energy, proportional-limit, yield-point, ultimate, fracture',
+        parts: 'axes, curve, point, unloading, permanent-set, energy, proportional-limit, yield-point, ultimate, fracture, elastic-region, plastic-region, specimen, also',
         example: { curve: 'metal', at: 0.45, unload: true },
+        animate: { param: 't', end: p => SS_UP + (p.unload ? SS_DOWN + 0.4 : 0.4), label: 't' },
         controls(p) {
             const m = ssModel(p), end = m.end || 1, step = +(10 ** Math.floor(Math.log10(end / 50))).toPrecision(1);   // a power of ten: the book's points sit on it
-            return [{ param: 'at', label: 'strain', min: 0, max: +(Math.ceil(end / step) * step).toPrecision(6), step }];
+            return p.at == null ? [] : [{ param: 'at', label: 'strain', min: 0, max: +(Math.ceil(end / step) * step).toPrecision(6), step }];
+        },
+        tappable: p => p.curve === 'metal',
+        act(p, action) {
+            const m = /^go:([A-E])$/.exec(action || '');
+            return m && p.curve === 'metal' ? Object.assign({}, p, { at: METAL[METAL_PTS[m[1]]][0] }) : null;
         },
         validate(p) {
             const e = checkParams(this.params, p);
+            const bad = pts => !Array.isArray(pts) || pts.length < 2 || pts.some(q => !Array.isArray(q) || q.length !== 2 || q.some(v => typeof v !== 'number'));
             if (p.curve === 'points') {
-                if (!Array.isArray(p.points) || p.points.length < 2 || p.points.some(q => !Array.isArray(q) || q.length !== 2 || q.some(v => typeof v !== 'number'))) e.push('points needs at least two [strain, stress] pairs');
+                if (bad(p.points)) e.push('points needs at least two [strain, stress] pairs');
                 else if (p.points.some((q, i) => i && q[0] <= p.points[i - 1][0])) e.push('points must go to larger strain');
                 ['x', 'y'].forEach(k => { if (!p[k] || !(p[k].max > 0)) e.push(`points needs ${k}.max`); });
             }
+            if (p.also != null && (p.curve !== 'points' || bad(p.also.points))) e.push('also needs curve: points and its own points');
             return e;
         },
         compute(p) {
-            const m = ssModel(p), curve = smoothFrom(m.pts, m.straight), at = p.at == null ? null : Math.min(p.at, m.end);
+            const m = ssModel(p), curve = smoothFrom(m.pts, m.straight), s = ssState(p, m, curve);
             const r = { region: null };
-            if (at == null) return r;
-            const y = yAt(curve, at), slope = m.pts[1][1] / (m.pts[1][0] || 1);
-            Object.assign(r, { strain: at, stress: y, elastic: at <= m.limit + 1e-12, permanent_set: at > m.limit + 1e-12 ? Math.max(0, at - y / slope) : 0 });
+            if (s == null) return r;
+            const slope = m.pts[1][1] / (m.pts[1][0] || 1);
+            Object.assign(r, { strain: s.x, stress: s.y, elastic: s.elastic, permanent_set: s.elastic ? 0 : s.set, phase: s.phase, target: s.target });
             if (m.xs != null && m.ys != null) {
-                Object.assign(r, { strain_SI: at * m.xs, stress_SI: y * m.ys });
+                Object.assign(r, { strain_SI: s.x * m.xs, stress_SI: s.y * m.ys });
                 if (p.curve === 'points') r.Y = slope * m.ys / m.xs;
-                if (p.curve === 'tissue') r.slope_SI = 0.0082 * 4.86 * Math.exp(4.86 * at) * m.ys;
-                if (r.elastic && p.curve === 'points' && at <= m.pts[m.straight][0]) r.energy_density = 0.5 * r.stress_SI * r.strain_SI;
+                if (p.curve === 'tissue') r.slope_SI = 0.0082 * 4.86 * Math.exp(4.86 * s.x) * m.ys;
+                if (s.x <= m.pts[m.straight][0] + 1e-12 && p.curve === 'points' && s.phase !== 'unloading') r.energy_density = 0.5 * r.stress_SI * r.strain_SI;
             }
-            if (p.curve === 'metal') r.region = at <= METAL[1][0] ? 'OA' : at <= METAL[2][0] ? 'AB' : at < METAL[6][0] ? 'BD' : at < 1 ? 'DE' : 'E';
+            const reach = s.reached;
+            if (p.curve === 'metal') r.region = reach <= METAL[1][0] ? 'OA' : reach <= METAL[2][0] ? 'AB' : reach < METAL[6][0] ? 'BD' : reach < 1 ? 'DE' : 'E';
             return r;
         },
         readout(p) {
             const c = this.compute(p);
             if (c.strain == null) return [];
+            const play = p.t == null ? [] : [['the test', { loading: 'loading: the force goes up step by step', held: 'held at the point', broken: 'the wire has broken', unloading: 'the load is coming off', unloaded: 'load removed' }[c.phase] || '—']];
             if (p.curve === 'metal') {
                 const say = { OA: ['O to A: stress ∝ strain (Hooke\'s law)', 'unloading returns to O'], AB: ['A to B: elastic, but no longer proportional', 'unloading still returns to O'],
                     BD: ['past the yield point B: plastic deformation', 'unloading leaves a permanent set'], DE: ['past D (ultimate tensile strength σᵤ): the wire thins and fractures soon', 'a permanent set remains'],
                     E: ['fracture at E', '—'] }[c.region];
-                return [['where the point is', say[0], c.region === 'OA' || c.region === 'AB' ? 'good' : 'bad'], ['when the load is removed', say[1]], ['scale', 'not to scale: A is under 1 % strain, E near 30 %', 'note']];
+                const good = c.region === 'OA' || c.region === 'AB';
+                const done = c.phase === 'unloaded' ? [['after unloading', c.permanent_set > 0 ? 'longer than before: permanent set' : 'back to its original length', c.permanent_set > 0 ? 'bad' : 'good']] : [];
+                return play.concat([['where the point is', say[0], good ? 'good' : 'bad'], ['when the load is removed', say[1]]], done, [['scale', 'not to scale: A is under 1 % strain, E near 30 %', 'note']]);
             }
-            const rows = [['strain', sig(c.strain_SI)], ['stress', sig(c.stress_SI, 'N m⁻²')]];
+            const rows = c.strain_SI == null ? [] : [['strain', sig(c.strain_SI)], ['stress', sig(c.stress_SI, 'N m⁻²')]];
             if (c.Y != null) rows.push(['slope of the straight part: Y', sig(c.Y, 'N m⁻²')]);
             if (c.slope_SI != null) rows.push(['slope here (stiffening)', sig(c.slope_SI, 'N m⁻²'), 'note'], ['linear part', 'none: tissue does not obey Hooke\'s law', 'note']);
             if (c.energy_density != null && p.energy) rows.push(['u = ½σε (energy per volume)', sig(c.energy_density, 'J m⁻³')]);
             if (p.curve === 'points') rows.push(['state', c.elastic ? 'on the straight part: elastic' : 'beyond the straight part', c.elastic ? 'good' : 'bad']);
-            return rows;
+            return play.concat(rows);
         },
         render(p, id, label) {
-            const m = ssModel(p), W = 560, H = 340, pts = p.curve === 'points';
+            const m = ssModel(p), spec = !!p.specimen, W = spec ? 720 : 560, H = 340, pts = p.curve === 'points';
             const tick = (ax, step) => step ? Array.from({ length: Math.floor(ax.max / step + 1e-9) }, (_, i) => { const v = +((i + 1) * step).toPrecision(6); return { at: v, label: String(v) }; }) : [];
             const o = { id, L: 96, R: 512, T: 44, B: 286, x0: 0, x1: m.x1, y0: 0, y1: m.y1, xLabel: ' ', yLabel: ' ' };
             if (p.curve === 'metal') { o.xTicks = [{ at: 0.065, label: '<1%' }, { at: 0.89, label: '30%' }]; o.yTicks = [{ at: METAL[2][1], label: 'σ_y' }, { at: 1, label: 'σ_u' }]; }
@@ -7298,35 +7513,71 @@
                 o.yTicks.forEach(t => { g += ln(o.L, Y(t.at), o.R, Y(t.at), 'pencil', 0.8); });
                 body += `<g opacity="0.6">${g}${ln(o.L, o.T, o.R, o.T, 'pencil', 0.8)}${ln(o.R, o.T, o.R, o.B, 'pencil', 0.8)}</g>`;
             }
+            if (p.regions && p.curve === 'metal') {
+                const xb = X(METAL[2][0]);
+                body += part(id, 'elastic-region', `<rect x="${o.L}" y="${o.T}" width="${num(xb - o.L, 1)}" height="${o.B - o.T}" style="fill:var(--fig-pos)" opacity="0.55"/>${tx((o.L + xb) / 2 + 3, o.B - 8, 'elastic', { anchor: 'middle', size: 15, color: 'green' })}`);
+                body += part(id, 'plastic-region', `<rect x="${num(xb, 1)}" y="${o.T}" width="${num(X(1) - xb, 1)}" height="${o.B - o.T}" style="fill:var(--fig-neg)" opacity="0.4"/>${tx(X(0.72), Y(0.32), 'plastic region', { anchor: 'middle', size: 17, color: 'a' })}`);
+            }
             const xl = p.curve === 'metal' || p.curve === 'tissue' ? 'Strain' : (p.x.label || 'Strain'), yl = p.curve === 'metal' ? 'Stress' : p.curve === 'tissue' ? 'Stress (10⁶ N m⁻²)' : (p.y.label || 'Stress');
             body += part(id, 'axes', f.body + tx((o.L + o.R) / 2, H - 8, xl, { anchor: 'middle', size: 20 }) + tx(26, (o.T + o.B) / 2, yl, { anchor: 'middle', size: 20, rotate: -90 }));
-            const curve = smoothFrom(m.pts, m.straight), c = this.compute(p);
-            if (p.energy && c.strain != null && c.elastic) body += part(id, 'energy', shade([[X(0), Y(0)], [X(c.strain), Y(c.stress)], [X(c.strain), Y(0)]], 'var(--fig-pos)'));
-            body += part(id, 'curve', `<g${R(id)}>${poly(curve.map(q => [X(q[0]), Y(q[1])]), 'v', 3)}</g>`);
+            const curve = smoothFrom(m.pts, m.straight), c = this.compute(p), s = ssState(p, m, curve);
+            if (p.energy && c.strain != null && c.elastic && c.phase !== 'unloading') body += part(id, 'energy', shade([[X(0), Y(0)], [X(c.strain), Y(c.stress)], [X(c.strain), Y(0)]], 'var(--fig-pos)'));
+            if (p.also && pts) {
+                const a2 = smoothFrom(p.also.points, Math.min(p.also.straight == null ? 1 : p.also.straight, p.also.points.length - 1));
+                const q = a2[Math.floor(a2.length * 0.55)];
+                body += part(id, 'also', poly(a2.map(r => [X(r[0]), Y(r[1])]), 'amber', 3) + (p.also.name ? tx(X(q[0]) + 14, Y(q[1]) - 12, p.also.name, { size: 24, weight: 700, color: 'amber' }) : ''));
+            }
+            // played: the curve so far is drawn bold, the rest faint
+            const traced = s && p.t != null ? curve.filter(q => q[0] <= s.reached + 1e-9).concat([[s.reached, yAt(curve, s.reached)]]) : null;
+            body += part(id, 'curve', traced ? `${poly(curve.map(q => [X(q[0]), Y(q[1])]), 'pencil', 1.6, true)}<g${R(id)}>${poly(traced.map(q => [X(q[0]), Y(q[1])]), 'v', 3)}</g>`
+                : `<g${R(id)}>${poly(curve.map(q => [X(q[0]), Y(q[1])]), 'v', 3)}</g>`);
             if (p.name) { const q = curve[Math.floor(curve.length * 0.55)]; body += tx(X(q[0]) - 18, Y(q[1]) + 40, p.name, { size: 24, weight: 700 }); }
             if (p.curve === 'metal') {
-                const P = i => [X(METAL[i][0]), Y(METAL[i][1])], dot = q => ball(q[0], q[1], 4.5, 'var(--ink)');
+                const P = i => [X(METAL[i][0]), Y(METAL[i][1])], live = true;
+                const dot = (q, L) => live ? `<g data-act="go:${L}" tabindex="0" role="button" aria-label="go to ${L}" style="cursor:pointer"><circle cx="${num(q[0], 1)}" cy="${num(q[1], 1)}" r="13" style="fill:transparent"/>${ball(q[0], q[1], 4.5, 'var(--ink)')}</g>` : ball(q[0], q[1], 4.5, 'var(--ink)');
                 body += `<g opacity="0.8">${ln(o.L, Y(1), P(6)[0], Y(1), 'pencil', 1.2, '3 4')}${ln(o.L, Y(METAL[2][1]), P(2)[0], Y(METAL[2][1]), 'pencil', 1.2, '3 4')}</g>`;
-                const show = p.labels !== false;
-                body += part(id, 'proportional-limit', dot(P(1)) + tx(P(1)[0] + 8, P(1)[1] + 22, 'A', { size: 19 }) + (show ? ln(P(1)[0], P(1)[1], X(0.17), Y(1.115) + 4, 'pencil', 1) + tx(X(0.17) + 4, Y(1.115), 'proportional limit', { size: 17 }) : ''));
-                body += part(id, 'yield-point', dot(P(2)) + tx(P(2)[0] - 2, P(2)[1] + 24, 'B', { size: 19 }) + (show ? ln(P(2)[0], P(2)[1], X(0.3), Y(1.03) + 4, 'pencil', 1) + tx(X(0.3) + 4, Y(1.03), 'yield point', { size: 17 }) : ''));
-                body += dot(P(3)) + tx(P(3)[0] + 4, P(3)[1] + 24, 'C', { size: 19 });
-                body += part(id, 'ultimate', dot(P(6)) + tx(P(6)[0] + 2, P(6)[1] - 10, 'D', { size: 19 }));
-                body += part(id, 'fracture', dot(P(8)) + tx(P(8)[0] + 8, P(8)[1] - 4, 'E', { size: 19 }) + (show ? tx(P(8)[0] - 6, P(8)[1] + 26, 'fracture point', { size: 18, anchor: 'end' }) : ''));
+                const show = p.labels !== false, lx = X(0.24);
+                // the names sit above the curve, clear of the σ_u line, with leaders down to A and B
+                body += part(id, 'proportional-limit', dot(P(1), 'A') + tx(P(1)[0] + 8, P(1)[1] + 22, 'A', { size: 19 }) + (show ? ln(P(1)[0], P(1)[1] - 6, lx - 4, Y(1.235), 'pencil', 1) + tx(lx, Y(1.235) + 6, 'proportional limit', { size: 17 }) : ''));
+                body += part(id, 'yield-point', dot(P(2), 'B') + tx(P(2)[0] - 2, P(2)[1] + 24, 'B', { size: 19 }) + (show ? ln(P(2)[0] + 2, P(2)[1] - 6, lx - 4, Y(1.11), 'pencil', 1) + tx(lx, Y(1.11) + 6, 'yield point (elastic limit)', { size: 17 }) : ''));
+                body += dot(P(3), 'C') + tx(P(3)[0] + 4, P(3)[1] + 24, 'C', { size: 19 });
+                body += part(id, 'ultimate', dot(P(6), 'D') + tx(P(6)[0] + 2, P(6)[1] - 10, 'D', { size: 19 }));
+                body += part(id, 'fracture', dot(P(8), 'E') + tx(P(8)[0] + 8, P(8)[1] - 4, 'E', { size: 19 }) + (show ? tx(P(8)[0], P(8)[1] + 30, 'fracture point', { size: 17, anchor: 'middle' }) : ''));
             }
-            if (c.strain != null) {
-                const q = [X(c.strain), Y(c.stress)];
-                if (p.unload && c.strain > 0) {
-                    const back = c.elastic ? null : X(c.permanent_set);
-                    if (back != null) {
-                        body += part(id, 'unloading', ln(q[0], q[1], back, Y(0), 'amber', 2.2, true) + arr(id, (q[0] + back) / 2 + (q[0] - back) * 0.1, (q[1] + Y(0)) / 2 - (Y(0) - q[1]) * 0.1, (q[0] + back) / 2, (q[1] + Y(0)) / 2, 'amber', 2.2));
-                        body += part(id, 'permanent-set', `${ln(X(0), Y(0) - 3, back, Y(0) - 3, 'amber', 4)}${tx(back + 8, Y(0) - 12, 'permanent set', { size: 17, color: 'amber' })}`);
-                    }
+            if (s != null) {
+                const q = [X(s.x), Y(s.y)], down = p.unload && !s.elastic && s.x > 0 && (p.t == null || s.phase === 'unloading' || s.phase === 'unloaded');
+                if (down) {
+                    const back = X(s.set), tq = [X(s.target), Y(s.yT)];
+                    body += part(id, 'unloading', ln(tq[0], tq[1], back, Y(0), 'amber', 2.2, true) + arr(id, (tq[0] + back) / 2 + (tq[0] - back) * 0.1, (tq[1] + Y(0)) / 2 - (Y(0) - tq[1]) * 0.1, (tq[0] + back) / 2, (tq[1] + Y(0)) / 2, 'amber', 2.2));
+                    if (p.t == null || s.phase === 'unloaded') body += part(id, 'permanent-set', `${ln(X(0), Y(0) - 3, back, Y(0) - 3, 'amber', 4)}${tx(back + 8, Y(0) - 12, 'permanent set', { size: 17, color: 'amber' })}`);
                 }
                 body += part(id, 'point', `${ln(q[0], q[1], q[0], Y(0), 'pencil', 1.1, '3 4')}${ln(q[0], q[1], X(0), q[1], 'pencil', 1.1, '3 4')}${ball(q[0], q[1], 7, 'var(--amber)')}`);
             }
+            if (spec) {
+                // the test wire: clamped at the top, pulled down; its length shows the strain (to the curve's own scale)
+                const cx = 630, top = 58, L0 = 120, w0 = 14, x = s ? s.x : 0, e = (m.end ? x / m.end : 0) * 70, broken = s && p.curve === 'metal' && s.reached >= 1 - 1e-9 && s.phase !== 'loading';
+                const neck = p.curve === 'metal' && s && s.reached > METAL[6][0] ? clamp((s.reached - METAL[6][0]) / (1 - METAL[6][0]), 0, 1) : 0;
+                const yb = top + L0 + e, mid = top + (L0 + e) * 0.55, wn = w0 * (1 - 0.55 * neck);
+                let w = `<rect x="${cx - 26}" y="${top - 22}" width="52" height="22" rx="3" style="fill:var(--pencil)"/>`;
+                w += ln(cx - 30, top + L0 + 2, cx + 30, top + L0 + 2, 'pencil', 1.3, true) + tx(cx - 34, top + L0 + 7, 'end before', { size: 14, color: 'pencil', anchor: 'end' });
+                const side = (y0, y1) => `M${cx - w0 / 2},${num(y0, 1)} L${cx - w0 / 2},${num(mid - 24, 1)} Q${cx - wn / 2},${num(mid, 1)} ${cx - w0 / 2},${num(mid + 24, 1)} L${cx - w0 / 2},${num(y1, 1)} L${cx + w0 / 2},${num(y1, 1)} L${cx + w0 / 2},${num(mid + 24, 1)} Q${cx + wn / 2},${num(mid, 1)} ${cx + w0 / 2},${num(mid - 24, 1)} L${cx + w0 / 2},${num(y0, 1)} Z`;
+                if (broken) {
+                    w += `<path d="M${cx - w0 / 2},${top} L${cx - w0 / 2},${num(mid - 24, 1)} Q${cx - wn / 2},${num(mid - 8, 1)} ${cx - 3},${num(mid - 6, 1)} L${cx + 2},${num(mid - 2, 1)} L${cx + 4},${num(mid - 7, 1)} Q${cx + wn / 2},${num(mid - 8, 1)} ${cx + w0 / 2},${num(mid - 24, 1)} L${cx + w0 / 2},${top} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="1.8"/>`
+                        + `<path d="M${cx - w0 / 2},${num(yb + 16, 1)} L${cx - w0 / 2},${num(mid + 40, 1)} Q${cx - wn / 2},${num(mid + 22, 1)} ${cx - 4},${num(mid + 20, 1)} L${cx},${num(mid + 25, 1)} L${cx + 4},${num(mid + 19, 1)} Q${cx + wn / 2},${num(mid + 22, 1)} ${cx + w0 / 2},${num(mid + 40, 1)} L${cx + w0 / 2},${num(yb + 16, 1)} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="1.8"/>`
+                        + tx(cx + 16, mid + 12, 'broken', { size: 17, color: 'a' });
+                } else w += `<path d="${side(top, yb)}" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="1.8"/>`;
+                const on = s && (s.phase === 'loading' || s.phase === 'held' || s.phase === 'still' || s.phase === 'unloading');
+                w += `<rect x="${cx - 20}" y="${num(yb + (broken ? 16 : 0), 1)}" width="40" height="16" rx="3" style="fill:var(--pencil)"/>`;
+                if (on && x > 0) w += arr(id, cx, yb + (broken ? 32 : 16), cx, yb + (broken ? 32 : 16) + 22 + 24 * (s.y / (m.y1 || 1)), 'a', 3);
+                if (!broken && s && x > 0) w += dim(id, cx + 30, top + L0, cx + 30, yb, s.phase === 'unloaded' ? 'amber' : 'v') + tx(cx + 36, (top + L0 + yb) / 2 + 6, s.phase === 'unloaded' && s.set > 0 ? 'set' : 'ΔL', { size: 17, color: s.phase === 'unloaded' ? 'amber' : 'v' });
+                if (neck > 0.05 && !broken) w += tx(cx - 14, mid + 6, 'necking', { size: 16, color: 'a', anchor: 'end' });
+                body += part(id, 'specimen', w) + tx(cx, H - 40, 'test wire', { anchor: 'middle', size: 17, color: 'pencil' }) + tx(cx, H - 22, '(stretch magnified)', { anchor: 'middle', size: 14, color: 'pencil' });
+            }
             const keyList = [['curve', 'stress–strain curve'], ['point', 'the state now'], ['unloading', 'unloading: parallel to the straight part'], ['permanent-set', 'permanent set'], ['energy', 'area = ½σε, energy stored per unit volume']];
             if (p.curve === 'metal') keyList.push(['proportional-limit', 'A: proportional limit'], ['yield-point', 'B: yield point (σ_y)'], ['ultimate', 'D: ultimate tensile strength (σ_u)'], ['fracture', 'E: fracture point']);
+            if (p.regions && p.curve === 'metal') keyList.push(['elastic-region', 'elastic region, O to B'], ['plastic-region', 'plastic region, B to E']);
+            if (spec) keyList.push(['specimen', 'the test wire']);
+            if (p.also) keyList.push(['also', p.also.name ? `material ${p.also.name}` : 'second material']);
             return figure(id, W, H, body, label, key(keyList));
         }
     });
@@ -7334,90 +7585,114 @@
     /* ======================================================================
        Fig 8.4, Example 8.3  human pyramid: the bottom performer's thighbones are compressed
        ====================================================================== */
+    const PY_STEP = 1.2;
     reg('human_pyramid', {
         title: 'Human pyramid: the load on the bottom performer\'s thighbones',
-        use_when: 'Example 8.3 and Fig 8.4: the whole pyramid rests on the legs of a performer lying on his back; each thighbone (femur) carries half the extra load and is compressed by ΔL = FL/(AY), Y of bone from Table 8.1.',
+        use_when: 'Example 8.3 and Fig 8.4: the whole pyramid rests on the legs of a performer lying on his back; each thighbone (femur) carries half the extra load and is compressed by ΔL = FL/(AY), Y of bone from Table 8.1. Played, the pyramid is built up and the femur shortens.',
         params: {
             M: { type: 'number', required: true, min: 0, desc: 'total mass of everyone and everything, kg (book 280)' },
             m: { type: 'number', required: true, min: 0, desc: 'mass of the performer at the bottom, kg (book 60)' },
             L_cm: { type: 'number', required: true, min: 1, desc: 'length of each thighbone, cm (book 50)' },
             r_cm: { type: 'number', required: true, min: 0.1, desc: 'effective radius of a thighbone, cm (book 2.0)' },
             Y: { type: 'number', min: 0.01, desc: 'Young\'s modulus of bone, GPa (default 9.4, Table 8.1)' },
-            g: { type: 'number', min: 0.1, desc: 'default 9.8' }, values: VALUES
+            g: { type: 'number', min: 0.1, desc: 'default 9.8' },
+            t: { type: 'number', min: 0, desc: 'time when played, s: the performers climb on, two then one' },
+            values: VALUES
         },
-        parts: 'performer, femur, pyramid, load',
+        parts: 'performer, femur, pyramid, load, bone',
         example: { M: 280, m: 60, L_cm: 50, r_cm: 2 },
-        controls: [{ param: 'M', label: 'total mass', min: 100, max: 500, step: 10, unit: 'kg' }, { param: 'r_cm', label: 'femur radius', min: 1, max: 3, step: 0.1, unit: 'cm' }],
+        animate: { param: 't', end: () => 2 * PY_STEP + 0.8, label: 't' },
+        controls: [{ param: 'M', label: 'total mass', min: 100, max: 500, step: 10, unit: 'kg' }, { param: 'r_cm', label: 'femur radius', min: 1, max: 3, step: 0.1, unit: 'cm' },
+            { param: 'L_cm', label: 'femur length', min: 30, max: 60, step: 1, unit: 'cm' }],
         validate(p) { const e = checkParams(this.params, p); if (p.M <= p.m) e.push('M (everything) must be more than m (the bottom performer)'); return e; },
         compute(p) {
-            const g = p.g || G, Y = (p.Y || 9.4) * 1e9, load = (p.M - p.m) * g, F = load / 2, A = Math.PI * (p.r_cm / 100) ** 2;
-            return { load, F, A, stress: F / A, strain: F / A / Y, dL: F * (p.L_cm / 100) / (A * Y) };
+            // played: the lower plank and two performers (two thirds of the load), then the top one
+            const k = p.t == null ? 1 : (2 / 3) * ease(p.t / PY_STEP) + (1 / 3) * ease((p.t - PY_STEP) / PY_STEP);
+            const g = p.g || G, Y = (p.Y || 9.4) * 1e9, load = k * (p.M - p.m) * g, F = load / 2, A = Math.PI * (p.r_cm / 100) ** 2;
+            return { load_fraction: k, load, F, A, stress: F / A, strain: F / A / Y, dL: F * (p.L_cm / 100) / (A * Y) };
         },
         readout(p) {
             const c = this.compute(p);
-            return [['load on the legs (M − m)g', sig(c.load, 'N')], ['force on each femur', sig(c.F, 'N')], ['A = πr²', sig(c.A, 'm²')], ['stress F/A', sig(c.stress, 'N m⁻²')],
-                ['each femur shortens ΔL = FL/(AY)', sig(c.dL, 'm')], ['Y of bone', `${gnum(p.Y || 9.4)} GPa (Table 8.1)`, 'note']];
+            return (p.t == null ? [] : [['on the legs now', pct(c.load_fraction) + ' of the pyramid']]).concat([['load on the legs (M − m)g', sig(c.load, 'N')], ['force on each femur', sig(c.F, 'N')], ['A = πr²', sig(c.A, 'm²')], ['stress F/A', sig(c.stress, 'N m⁻²')],
+                ['each femur shortens ΔL = FL/(AY)', sig(c.dL, 'm')], ['strain ΔL/L', sig(c.strain)], ['Y of bone', `${gnum(p.Y || 9.4)} GPa (Table 8.1)`, 'note']]);
         },
         render(p, id, label) {
-            const c = this.compute(p), W = 560, H = 420, gy = 400, hip = [300, gy - 14], knee = [300, gy - 96], foot = [300, gy - 176], squeeze = magnify(c.strain, 1, 6);
+            const c = this.compute(p), W = 660, H = 420, gy = 400, hip = [300, gy - 14], knee = [300, gy - 96], foot = [300, gy - 176], squeeze = magnify(c.strain, 1, 6);
             let body = ground(40, 520, gy);
             const torso = `<path d="M${hip[0]},${hip[1]} L${hip[0] - 120},${hip[1]}" /><circle cx="${hip[0] - 136}" cy="${hip[1] - 4}" r="13" style="fill:var(--paper)"/><path d="M${hip[0] - 104},${hip[1]} L${hip[0] - 70},${hip[1] - 26} L${hip[0] - 40},${hip[1] - 32}"/>`;
             body += part(id, 'performer', `<g style="fill:none;stroke:var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${torso}<path d="M${knee[0]},${knee[1] + squeeze} L${foot[0]},${foot[1] + squeeze}"/></g>`);
             body += part(id, 'femur', `${ln(hip[0], hip[1], knee[0], knee[1] + squeeze, 'amber', 6)}${ball(knee[0], knee[1] + squeeze, 4, 'var(--ink)')}${dim(id, hip[0] + 22, hip[1], hip[0] + 22, knee[1] + squeeze, 'amber')}`
                 + tx(hip[0] + 32, (hip[1] + knee[1]) / 2 + 2, 'femur', { size: 19, color: 'amber' }) + tx(hip[0] + 32, (hip[1] + knee[1]) / 2 + 24, `${giv(p, 'L', p.L_cm, 'cm')}, ${giv(p, 'r', p.r_cm, 'cm')}`, { size: 17, color: 'amber' }));
-            const py = foot[1] + squeeze, plank = `<rect x="${foot[0] - 90}" y="${num(py - 8, 1)}" width="180" height="8" rx="2" style="fill:var(--pencil)"/>`;
-            const people = [-50, 50].map(dx => scaled(foot[0] + dx, py - 8, 0.66, person(foot[0] + dx, py - 8, 1, 'stand'))).join('')
-                + `<rect x="${foot[0] - 74}" y="${num(py - 100, 1)}" width="148" height="7" rx="2" style="fill:var(--pencil)"/>` + scaled(foot[0], py - 100, 0.6, person(foot[0], py - 100, 1, 'stand'));
-            body += part(id, 'pyramid', plank + people);
-            const len = 34 + 60 * clamp((p.M - p.m) / 400, 0, 1);
-            body += part(id, 'load', `${arr(id, foot[0] + 130, py - 30 - len, foot[0] + 130, py - 4, 'a', 3.2)}${tx(foot[0] + 142, py - 20 - len / 2, '(M − m)g', { size: 19, color: 'a' })}`);
+            // played, each group drops in from above as it climbs on
+            const k1 = p.t == null ? 1 : ease(p.t / PY_STEP), k2 = p.t == null ? 1 : ease((p.t - PY_STEP) / PY_STEP);
+            const py = foot[1] + squeeze, lift1 = (1 - k1) * 60, lift2 = (1 - k2) * 60;
+            const lower = `<rect x="${foot[0] - 90}" y="${num(py - 8, 1)}" width="180" height="8" rx="2" style="fill:var(--pencil)"/>` + [-50, 50].map(dx => scaled(foot[0] + dx, py - 8, 0.66, person(foot[0] + dx, py - 8, 1, 'stand'))).join('');
+            const upper = `<rect x="${foot[0] - 74}" y="${num(py - 100, 1)}" width="148" height="7" rx="2" style="fill:var(--pencil)"/>` + scaled(foot[0], py - 100, 0.6, person(foot[0], py - 100, 1, 'stand'));
+            body += part(id, 'pyramid', (k1 > 0 ? `<g transform="translate(0 ${num(-lift1, 1)})" opacity="${num(0.25 + 0.75 * k1, 2)}">${lower}</g>` : '') + (k2 > 0 ? `<g transform="translate(0 ${num(-lift1 - lift2, 1)})" opacity="${num(0.25 + 0.75 * k2, 2)}">${upper}</g>` : ''));
+            const len = (34 + 60 * clamp((p.M - p.m) / 400, 0, 1)) * c.load_fraction;
+            if (c.load_fraction > 0.02) body += part(id, 'load', `${arr(id, foot[0] + 130, py - 4 - len, foot[0] + 130, py - 4, 'a', 3.2)}${tx(foot[0] + 142, py - 20 - len / 2, '(M − m)g', { size: 19, color: 'a' })}`);
             body += tx(18, 34, giv(p, 'M', p.M, 'kg') + ' (all)', { size: 19, color: 'pencil' }) + tx(18, 58, giv(p, 'm', p.m, 'kg') + ' (lying)', { size: 19, color: 'pencil' });
-            return figure(id, W, H, body, label, key([['performer', 'performer lying on his back'], ['femur', 'thighbone (femur), compressed'], ['pyramid', 'the rest of the pyramid'], ['load', 'load on the legs']]));
+            // inset: one thighbone magnified, before and squeezed
+            const bx = 595, bt = 60, bh = 110 + 2 * clamp(p.L_cm, 20, 60), sq = magnify(c.dL, 4, 40), bone = (y0, y1, dash) => `<path d="M${bx - 9},${num(y0 + 12, 1)} q-14,-16 0,-18 q9,-2 9,8 q0,-10 9,-8 q14,2 0,18 L${bx + 9},${num(y1 - 12, 1)} q14,16 0,18 q-9,2 -9,-8 q0,10 -9,8 q-14,-2 0,-18 Z" style="fill:${dash ? 'none' : 'var(--paper, #FCFAF4)'};stroke:${dash ? 'var(--pencil)' : 'var(--amber)'}" stroke-width="${dash ? 1.4 : 2.4}"${dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+            body += part(id, 'bone', `<rect x="${bx - 52}" y="${bt - 36}" width="104" height="${bh + 92}" rx="10" style="fill:none;stroke:var(--pencil)" stroke-width="1.2" stroke-dasharray="4 4"/>`
+                + tx(bx, bt - 14, 'one femur', { anchor: 'middle', size: 16, color: 'pencil' }) + bone(bt, bt + bh, true) + bone(bt + sq, bt + bh, false)
+                + (sq > 0.5 ? dim(id, bx + 36, bt, bx + 36, bt + sq, 'a') + tx(bx + 30, bt + bh + 28, 'ΔL', { size: 17, color: 'a', anchor: 'middle' }) : '')
+                + tx(bx, bt + bh + 46, '(magnified)', { anchor: 'middle', size: 13, color: 'pencil' }));
+            return figure(id, W, H, body, label, key([['performer', 'performer lying on his back'], ['femur', 'thighbone (femur), compressed'], ['pyramid', 'the rest of the pyramid'], ['load', 'load on the legs'], ['bone', 'one femur, magnified: before and compressed']]));
         }
     });
 
     /* ======================================================================
        Fig 8.5, Example 8.4  a slab riveted to the floor, sheared by a force on its top edge
        ====================================================================== */
+    const SLAB_MATS = ['lead', 'aluminium', 'copper', 'steel'];
     reg('shear_slab', {
         title: 'A slab riveted to the floor, sheared by a force along its top',
-        use_when: 'Shear modulus (Fig 8.5, Example 8.4, Exercise 8.6): a force on the top face, parallel to it, displaces the top by Δx = (F/A)L/G; A is the face the force acts along (side × thickness), L the height.',
+        use_when: 'Shear modulus (Fig 8.5, Example 8.4, Exercise 8.6): a force on the top face, parallel to it, displaces the top by Δx = (F/A)L/G; A is the face the force acts along (side × thickness), L the height. Played, the force goes on and comes off: the slab springs back.',
         params: {
             F: { type: 'number', required: true, min: 0, desc: 'shearing force, N' },
             side: { type: 'number', required: true, min: 1e-4, desc: 'height L of the slab (and its width), m' },
             thickness: { type: 'number', required: true, min: 1e-4, desc: 'thickness, m: A = side × thickness' },
             material: { type: 'string', enum: Object.keys(MODULI).filter(k => MODULI[k].G), desc: 'G from Table 8.2' },
-            G: { type: 'number', min: 1e-3, desc: 'shear modulus, GPa; wins over material' }, values: VALUES
+            G: { type: 'number', min: 1e-3, desc: 'shear modulus, GPa; wins over material' },
+            choose: CHOOSE(['material'], 'the material (Table 8.2)'),
+            t: T_PARAM, release: RELEASE, values: VALUES
         },
         parts: 'floor, slab, original, force, displacement, angle',
         example: { F: 9.0e4, side: 0.5, thickness: 0.1, material: 'lead' },
-        controls(p) { const c = [upTo('F', 'F', p.F, 'N')]; if (typeof p.G === 'number') c.push(upTo('G', 'G', p.G, 'GPa', false)); return c; },
+        animate: { param: 't', end: p => loadEnd(p.release !== false), label: 't' },
+        controls(p) { const c = [upTo('F', 'F', p.F, 'N'), upTo('thickness', 'thickness', p.thickness, 'm', false)]; if (typeof p.G === 'number') c.push(upTo('G', 'G', p.G, 'GPa', false)); return c; },
+        tappable: p => chose(p, 'material'),
+        act(p, action) { const m = /^mat:(\w+)$/.exec(action || ''); if (!m || !(MODULI[m[1]] || {}).G) return null; const q = Object.assign({}, p, { material: m[1] }); delete q.G; return q; },
         validate(p) { const e = checkParams(this.params, p); if (p.G == null && !(MODULI[p.material] || {}).G) e.push('give G or a material from Table 8.2'); return e; },
         compute(p) {
-            const Gm = (p.G != null ? p.G : MODULI[p.material].G) * 1e9, A = p.side * p.thickness, stress = p.F / A, strain = stress / Gm;
-            return { A, stress, strain, dx: strain * p.side, G: Gm };
+            const k = loadAt(p.t, p.release !== false), Gm = (p.G != null ? p.G : MODULI[p.material].G) * 1e9, A = p.side * p.thickness, stress = k * p.F / A, strain = stress / Gm;
+            return { load_fraction: k, A, stress, strain, dx: strain * p.side, G: Gm };
         },
         readout(p) {
-            const c = this.compute(p);
-            return [['A = side × thickness', sig(c.A, 'm²')], ['shearing stress F/A', sig(c.stress, 'N m⁻²')], ['shearing strain Δx/L = stress/G', sig(c.strain)], ['Δx (top edge moves)', sig(c.dx, 'm')],
-                ['G', `${gnum(c.G / 1e9)} GPa${p.G == null ? ' (Table 8.2)' : ''}`, 'note']];
+            const c = this.compute(p), rel = p.release !== false;
+            return (p.t == null ? [] : [['force now', unloading(p.t, rel) ? `${pct(c.load_fraction)} — coming off` : pct(c.load_fraction)]])
+                .concat([['A = side × thickness', sig(c.A, 'm²')], ['shearing stress F/A', sig(c.stress, 'N m⁻²')], ['shearing strain Δx/L = stress/G', sig(c.strain)], ['Δx (top edge moves)', sig(c.dx, 'm')]],
+                    unloading(p.t, rel) && c.load_fraction < 0.02 ? [['force removed', 'the slab springs back: elastic', 'good']] : [],
+                    [['G', `${gnum(c.G / 1e9)} GPa${p.G == null ? ` (${p.material}, Table 8.2)` : ''}`, 'note']]);
         },
         render(p, id, label) {
-            const c = this.compute(p), W = 620, H = 330, x0 = 260, base = 272, s0 = 196, dx = 36, dy = -24, s = magnify(c.strain, 12, 56);
+            const c = this.compute(p), W = 620, H = 330 + (chose(p, 'material') ? 50 : 0), x0 = 260, base = 272, s0 = 196, dx = 36, dy = -24, s = magnify(c.strain, 12, 56), k = c.load_fraction;
             const top = base - s0, f = [[x0, base], [x0 + s0, base], [x0 + s0 + s, top], [x0 + s, top]];
             let body = part(id, 'floor', `${quad([[150, base + 4], [190, base - 22], [610, base - 22], [570, base + 4]], 'var(--sticky-gray, #EEF0F3)', 'ink', 1.6)}${quad([[150, base + 4], [570, base + 4], [570, base + 22], [150, base + 22]], 'var(--pencil)', 'ink', 1.6)}`);
             body += part(id, 'original', `<g style="fill:none;stroke:var(--pencil)" stroke-width="1.5" stroke-dasharray="6 5"><path d="M${x0},${base} V${top} H${x0 + s0} V${base} M${x0},${top} l${dx},${dy} h${s0} l${-dx},${-dy} M${x0 + s0 + dx},${top + dy} V${base + dy}"/></g>`);
             body += part(id, 'slab', `<g${R(id)}>${quad([[x0 + s0, base], [x0 + s0 + dx, base + dy], [x0 + s0 + dx + s, top + dy], [x0 + s0 + s, top]], 'var(--fig-box, #9CCBEA)')}`
                 + `${quad([[x0 + s, top], [x0 + s + dx, top + dy], [x0 + s0 + s + dx, top + dy], [x0 + s0 + s, top]], 'var(--paper, #FCFAF4)')}${quad(f, 'var(--fig-box, #9CCBEA)')}</g>`
-                + [0.2, 0.5, 0.8].map(k => ball(x0 + 6 + k * (s0 - 12), base - 6, 3, 'var(--ink)')).join(''));
-            body += part(id, 'force', `${arr(id, x0 + s - 92, top + 8, x0 + s - 4, top + 8, 'a', 3.2)}${tx(x0 + s - 98, top + 15, giv(p, 'F', p.F, 'N'), { anchor: 'end', color: 'a', size: 20 })}`);
+                + [0.2, 0.5, 0.8].map(q => ball(x0 + 6 + q * (s0 - 12), base - 6, 3, 'var(--ink)')).join(''));
+            if (k > 0) body += part(id, 'force', `${arr(id, x0 + s - 4 - 88 * k, top + 8, x0 + s - 4, top + 8, 'a', 3.2)}${tx(x0 + s - 98, top + 15, giv(p, 'F', p.F, 'N'), { anchor: 'end', color: 'a', size: 20 })}`);
             body += part(id, 'displacement', `${dim(id, x0 + s0 + dx, top + dy - 18, x0 + s0 + dx + s, top + dy - 18, 'v')}${tx(x0 + s0 + dx + s + 8, top + dy - 12, 'Δx', { color: 'v', size: 20 })}`);
             const th = Math.atan(s / s0) * 180 / Math.PI;
             body += part(id, 'angle', `${arc(x0, base, 50, 90 - th, 90, 'amber', 2)}${tx(x0 - 4, base - 58, 'θ', { size: 20, color: 'amber', anchor: 'end' })}`);
             body += dim(id, x0 - 30, base, x0 - 30, top) + tx(x0 - 38, (base + top) / 2 + 7, giv(p, 'L', p.side, 'm'), { anchor: 'end', size: 19 });
             body += tx(x0 + s0 + dx + 14, base + dy - 6, giv(p, 't', p.thickness, 'm'), { size: 18, color: 'pencil' });
             body += tx(18, 30, `${p.material && p.G == null ? p.material + ': ' : ''}${p.values === false ? 'G' : `G = ${gnum(c.G / 1e9)} GPa`}`, { size: 19, color: 'pencil' });
-            body += tx(W - 12, H - 6, 'riveted to the floor; shift magnified', { anchor: 'end', size: 15, color: 'pencil' });
+            body += tx(W - 12, 322, 'riveted to the floor; shift magnified', { anchor: 'end', size: 15, color: 'pencil' });
+            if (chose(p, 'material')) body += chips(18, 340, SLAB_MATS.map(m => ({ act: `mat:${m}`, text: m, on: p.material === m && p.G == null })));
             return figure(id, W, H, body, label, key([['floor', 'floor'], ['slab', 'slab, sheared'], ['original', 'slab before'], ['force', 'shearing force F'], ['displacement', 'displacement Δx of the top edge'], ['angle', 'shearing strain θ = Δx/L']]));
         }
     });
@@ -7425,42 +7700,70 @@
     /* ======================================================================
        Fig 8.6  a beam supported near its ends and loaded at the centre: δ = W l³/(4 b d³ Y)
        ====================================================================== */
+    const BEAM_MATS = ['steel', 'aluminium', 'wood', 'concrete'];
     reg('beam_bending', {
         title: 'A beam supported at its ends and loaded at the centre sags by δ = Wl³/(4bd³Y)',
-        use_when: 'Bending of a beam (Fig 8.6, Eq. 8.16): sag δ = W l³/(4 b d³ Y); depth d matters most (δ ∝ 1/d³), breadth b only as 1/b, span l as l³, so beams are deep and spans short.',
+        use_when: 'Bending of a beam (Fig 8.6, Eq. 8.16): sag δ = W l³/(4 b d³ Y); depth d matters most (δ ∝ 1/d³), breadth b only as 1/b, span l as l³, so beams are deep and spans short. Live: turn the same beam on its side (swap b and d), change the material; played, the load is lowered on.',
         params: {
             W: { type: 'number', required: true, min: 0, desc: 'load at the centre, N' },
             l: { type: 'number', required: true, min: 0.01, desc: 'length (span), m' },
             b: { type: 'number', required: true, min: 1e-4, desc: 'breadth, m' },
             d: { type: 'number', required: true, min: 1e-4, desc: 'depth, m' },
             material: { type: 'string', enum: Object.keys(MODULI).filter(k => MODULI[k].Y), desc: 'Y from Table 8.1' },
-            Y: { type: 'number', min: 0.01, desc: 'Young\'s modulus, GPa; wins over material' }, values: VALUES
+            Y: { type: 'number', min: 0.01, desc: 'Young\'s modulus, GPa; wins over material' },
+            choose: CHOOSE(['material', 'flip'], 'the material, or turn the beam on its side (b ↔ d)'),
+            t: T_PARAM, release: { type: 'boolean', desc: 'when played, lift the load off again at the end (default false)' }, values: VALUES
         },
-        parts: 'beam, original, supports, load, sag, span, depth',
+        parts: 'beam, original, supports, load, sag, span, depth, section',
         example: { W: 500, l: 1, b: 0.04, d: 0.02, material: 'steel' },
+        animate: { param: 't', end: p => loadEnd(p.release === true), label: 't' },
         controls(p) { return [upTo('W', 'W', p.W, 'N'), upTo('d', 'depth d', p.d, 'm', false), upTo('l', 'span l', p.l, 'm', false), upTo('b', 'breadth b', p.b, 'm', false)]; },
+        tappable: p => chose(p, 'material') || chose(p, 'flip'),
+        act(p, action) {
+            if (action === 'flip') return Object.assign({}, p, { b: p.d, d: p.b });
+            const m = /^mat:(\w+)$/.exec(action || '');
+            if (!m || !(MODULI[m[1]] || {}).Y) return null;
+            const q = Object.assign({}, p, { material: m[1] }); delete q.Y; return q;
+        },
         validate(p) { const e = checkParams(this.params, p); if (p.Y == null && !(MODULI[p.material] || {}).Y) e.push('give Y or a material from Table 8.1'); return e; },
-        compute(p) { const Y = (p.Y != null ? p.Y : MODULI[p.material].Y) * 1e9; return { delta: p.W * p.l ** 3 / (4 * p.b * p.d ** 3 * Y), Y }; },
+        compute(p) {
+            const k = loadAt(p.t, p.release === true), Y = (p.Y != null ? p.Y : MODULI[p.material].Y) * 1e9;
+            return { load_fraction: k, delta: k * p.W * p.l ** 3 / (4 * p.b * p.d ** 3 * Y), Y, flat_ratio: (p.d / p.b) ** 2 };
+        },
         readout(p) {
             const c = this.compute(p);
-            return [['δ = Wl³/(4bd³Y)', sig(c.delta, 'm')], ['double the depth d', `δ ÷ 8 → ${sig(c.delta / 8, 'm')}`, 'good'], ['double the breadth b', `δ ÷ 2 → ${sig(c.delta / 2, 'm')}`, 'note'],
-                ['Y', `${gnum(c.Y / 1e9)} GPa${p.Y == null ? ' (Table 8.1)' : ''}`, 'note']];
+            return (p.t == null ? [] : [['load now', pct(c.load_fraction)]]).concat([['δ = Wl³/(4bd³Y)', sig(c.delta, 'm')], ['double the depth d', `δ ÷ 8 → ${sig(c.delta / 8, 'm')}`, 'good'], ['double the breadth b', `δ ÷ 2 → ${sig(c.delta / 2, 'm')}`, 'note'],
+                [p.d >= p.b ? 'standing on edge vs lying flat' : 'lying flat vs on edge', p.d >= p.b ? `sags ${sig(c.flat_ratio)} × less` : `sags ${sig(1 / c.flat_ratio)} × more`, p.d >= p.b ? 'good' : 'bad'],
+                ['Y', `${gnum(c.Y / 1e9)} GPa${p.Y == null ? ` (${p.material}, Table 8.1)` : ''}`, 'note']]);
         },
         render(p, id, label) {
-            const c = this.compute(p), W = 560, H = 330, x1 = 60, x2 = 410, xm = (x1 + x2) / 2, yt = 128, dpx = clamp(16 + 220 * p.d / p.l, 16, 40), s = magnify(c.delta / p.l, 6, 58);
+            const c = this.compute(p), live = chose(p, 'material') || chose(p, 'flip'), W = 680, H = 330 + (live ? 50 : 0), x1 = 60, x2 = 410, xm = (x1 + x2) / 2, yt = 128;
+            const dpx = clamp(16 + 220 * p.d / p.l, 12, 46), s = magnify(c.delta / p.l, 6, 58) * (c.load_fraction > 0 ? 1 : 0), k = c.load_fraction;
             const edge = y => `M${x1},${y} Q${xm},${num(y + 2 * s, 1)} ${x2},${y}`;
             let body = part(id, 'original', `<rect x="${x1}" y="${yt}" width="${x2 - x1}" height="${num(dpx, 1)}" style="fill:none;stroke:var(--pencil)" stroke-width="1.5" stroke-dasharray="6 5"/>`);
             body += part(id, 'beam', `<path d="${edge(yt)} L${x2},${num(yt + dpx, 1)} Q${xm},${num(yt + dpx + 2 * s, 1)} ${x1},${num(yt + dpx, 1)} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`);
             body += part(id, 'supports', [x1 + 12, x2 - 12].map(x => `<path d="M${x},${num(yt + dpx, 1)} l-13,24 h26 Z" style="fill:var(--sticky-gray, #EEF0F3);stroke:var(--ink)" stroke-width="1.6"/>`).join(''));
-            const yb = yt + dpx + s, wy = yb + 64;
-            body += part(id, 'load', `${ln(xm, yb, xm, wy, 'ink', 1.8)}${box(xm - 24, wy, 48, 34)}${tx(xm + 34, wy + 26, giv(p, 'W', p.W, 'N'), { size: 20 })}`);
+            // the load hangs from the middle of the beam; played, it is lowered on (its hanger goes slack until then)
+            const yb = yt + dpx + s, wy = yb + 64 - 30 * (1 - Math.min(1, k * 3));
+            body += part(id, 'load', `${ln(xm, yb, xm, wy, 'ink', 1.8)}${box(xm - 24, wy, 48, 34)}${tx(xm + 34, wy + 26, giv(p, 'W', p.W, 'N'), { size: 20 })}${k > 0.02 && k < 0.98 ? arr(id, xm - 40, wy + 4, xm - 40, wy + 30, 'a', 2.4) : ''}`);
             body += part(id, 'sag', `${dim(id, xm + 40, yt, xm + 40, yt + s, 'amber')}${tx(xm + 48, yt + s / 2 + 8, 'δ', { size: 21, color: 'amber' })}`);
             body += part(id, 'span', `${dim(id, x1, yt - 30, x2, yt - 30)}${tx(xm, yt - 40, giv(p, 'l', p.l, 'm'), { anchor: 'middle', size: 20 })}`);
             body += part(id, 'depth', `${dim(id, x2 + 22, yt, x2 + 22, yt + dpx)}${tx(x2 + 32, yt + dpx / 2 + 7, giv(p, 'd', p.d, 'm'), { size: 19 })}`);
+            // the cross-section to scale, so turning the beam on its side shows
+            const sc = 80 / Math.max(p.b, p.d), cx = 600, cy = 150, bw = p.b * sc, dh = p.d * sc;
+            body += part(id, 'section', `${tx(cx, 66, 'cross-section', { anchor: 'middle', size: 16, color: 'pencil' })}<rect x="${num(cx - bw / 2, 1)}" y="${num(cy - dh / 2, 1)}" width="${num(bw, 1)}" height="${num(dh, 1)}" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"/>`
+                + dim(id, cx - bw / 2, cy + dh / 2 + 14, cx + bw / 2, cy + dh / 2 + 14) + tx(cx, cy + dh / 2 + 34, 'b', { anchor: 'middle', size: 18 })
+                + dim(id, cx + bw / 2 + 14, cy - dh / 2, cx + bw / 2 + 14, cy + dh / 2) + tx(cx + bw / 2 + 22, cy + 6, 'd', { size: 18 })
+                + arr(id, cx, cy - dh / 2 - 34, cx, cy - dh / 2 - 6, 'a', 2.2) + tx(cx + 8, cy - dh / 2 - 22, 'W', { size: 16, color: 'a' }));
             body += tx(18, 30, `${giv(p, 'b', p.b, 'm')} (breadth, into the page)`, { size: 18, color: 'pencil' })
                 + tx(18, 54, p.values === false ? 'Y' : `${p.Y == null && p.material ? p.material + ': ' : ''}Y = ${gnum(c.Y / 1e9)} GPa`, { size: 18, color: 'pencil' });
-            body += tx(W - 12, H - 8, 'sag magnified', { anchor: 'end', size: 15, color: 'pencil' });
-            return figure(id, W, H, body, label, key([['beam', 'beam, bent'], ['original', 'beam unloaded'], ['supports', 'supports near the ends'], ['load', 'load W at the centre'], ['sag', 'sag δ'], ['span', 'length l'], ['depth', 'depth d']]));
+            body += tx(430, 322, 'sag magnified', { anchor: 'end', size: 15, color: 'pencil' });
+            if (live) {
+                const list = (chose(p, 'material') ? BEAM_MATS.map(m => ({ act: `mat:${m}`, text: m, on: p.material === m && p.Y == null })) : [])
+                    .concat(chose(p, 'flip') ? [{ act: 'flip', text: p.d >= p.b ? 'lay it flat' : 'stand it on edge', on: false }] : []);
+                body += chips(18, 340, list);
+            }
+            return figure(id, W, H, body, label, key([['beam', 'beam, bent'], ['original', 'beam unloaded'], ['supports', 'supports near the ends'], ['load', 'load W at the centre'], ['sag', 'sag δ'], ['span', 'length l'], ['depth', 'depth d'], ['section', 'cross-section b × d']]));
         }
     });
 
@@ -7468,23 +7771,37 @@
        Fig 8.7  cross-sections of a beam: a deep bar, a thin bar that buckles, the I-section
        ====================================================================== */
     const iSecond = p => (p.b * p.d ** 3 - (p.b - p.web) * (p.d - 2 * p.flange) ** 3) / 12;
+    const BK_LOAD = 1.6, BK_END = 3.4;
     reg('beam_section', {
         title: 'Cross-section of a beam: deep bar, thin bar that buckles, I-section',
-        use_when: 'Fig 8.7: why load-bearing bars are deep (stiffness ∝ bd³), why a deep thin bar buckles sideways, and why the I-section is used: depth for stiffness, flanges for a wide load-bearing surface, less weight.',
+        use_when: 'Fig 8.7: why load-bearing bars are deep (stiffness ∝ bd³), why a deep thin bar buckles sideways (played: the load grows until the bar suddenly bows out), and why the I-section is used: depth for stiffness, flanges for a wide load-bearing surface, less weight (meter: stiffness and weight against a solid block).',
         params: {
             shape: { type: 'string', required: true, enum: ['bar', 'thin', 'i_section'], desc: 'bar: rectangular section b × d (8.7 a); thin: a thin deep bar and how it buckles (8.7 b); i_section (8.7 c)' },
             b: { type: 'number', min: 0.1, desc: 'breadth, cm (bar, i_section: flange width)' },
             d: { type: 'number', min: 0.1, desc: 'depth, cm' },
             web: { type: 'number', min: 0.05, desc: 'i_section: web thickness, cm' },
             flange: { type: 'number', min: 0.05, desc: 'i_section: flange thickness, cm' },
+            meter: { type: 'boolean', desc: 'bar, i_section: bars for stiffness (∝ I) and weight (∝ area) against a solid b × d block' },
+            choose: CHOOSE(['shape'], 'between the solid bar and the I-section of the same b × d'),
+            t: { type: 'number', min: 0, desc: 'thin, when played, s: the load on top grows; past the critical load the bar buckles' },
             values: VALUES
         },
-        parts: 'section, breadth, depth, buckled',
+        parts: 'section, breadth, depth, buckled, load, stiffness, weight',
         example: { shape: 'bar', b: 4, d: 12 },
+        animate: { param: 't', end: p => (p.shape === 'thin' ? BK_END : 0), label: 't' },
         controls(p) {
             if (p.shape === 'thin') return [];
             const i = p.shape === 'i_section';   // an I-section keeps room for its web and flanges
             return [{ param: 'd', label: 'depth d', min: i ? Math.floor(2 * p.flange) + 1 : 2, max: 30, step: 1, unit: 'cm' }, { param: 'b', label: 'breadth b', min: i ? Math.floor(p.web) + 1 : 2, max: 20, step: 1, unit: 'cm' }];
+        },
+        tappable: p => chose(p, 'shape') && p.shape !== 'thin',
+        act(p, action) {
+            if (action === 'shape:bar' && p.shape === 'i_section') return Object.assign({}, p, { shape: 'bar' });
+            if (action === 'shape:i_section' && p.shape === 'bar') {
+                const web = p.web != null && p.web < p.b ? p.web : Math.max(0.5, Math.round(p.b * 0.15 * 2) / 2), flange = p.flange != null && 2 * p.flange < p.d ? p.flange : Math.max(0.5, Math.round(p.d * 0.1 * 2) / 2);
+                return Object.assign({}, p, { shape: 'i_section', web, flange });
+            }
+            return null;
         },
         validate(p) {
             const e = checkParams(this.params, p);
@@ -7493,35 +7810,55 @@
             return e;
         },
         compute(p) {
-            if (p.shape === 'thin') return {};
+            if (p.shape === 'thin') {
+                const load = p.t == null ? 1 : clamp(p.t / BK_LOAD, 0, 1.6), bow = p.t == null ? 1 : load < 1 ? 0 : ease((p.t - BK_LOAD) / (BK_END - BK_LOAD - 0.4));
+                return { load_fraction_of_critical: Math.min(load, 1.2), buckled: bow > 0.05, bow };
+            }
             const area = p.shape === 'bar' ? p.b * p.d : p.b * p.d - (p.b - p.web) * (p.d - 2 * p.flange), I = p.shape === 'bar' ? p.b * p.d ** 3 / 12 : iSecond(p);
-            return { area, I, flat: p.d * p.b ** 3 / 12, solid_same_area_depth: area * p.d ** 2 / 12 };
+            return { area, I, flat: p.d * p.b ** 3 / 12, solid_same_area_depth: area * p.d ** 2 / 12, block_I: p.b * p.d ** 3 / 12, block_area: p.b * p.d };
         },
         readout(p) {
-            if (p.shape === 'thin') return [['a deep, thin bar', 'stiff against bending, but it buckles sideways unless the load is exactly in place', 'bad'], ['the cure', 'the I-section: depth with wide flanges', 'good']];
+            if (p.shape === 'thin') {
+                const c = this.compute(p);
+                if (p.t != null) return [['load', c.buckled ? 'past the critical load' : 'below the critical load', c.buckled ? 'bad' : 'good'], ['the bar', c.buckled ? 'bows out sideways: it has buckled' : 'stays straight'], ['the cure', 'the I-section: depth with wide flanges', 'note']];
+                return [['a deep, thin bar', 'stiff against bending, but it buckles sideways unless the load is exactly in place', 'bad'], ['the cure', 'the I-section: depth with wide flanges', 'good']];
+            }
             const c = this.compute(p);
             if (p.shape === 'bar') return [['area b × d', sig(c.area, 'cm²')], ['bending stiffness ∝ bd³', sig(p.b * p.d ** 3, 'cm⁴')], ['standing on edge vs lying flat', `${sig(c.I / c.flat)} × stiffer`, 'good']];
-            return [['area', sig(c.area, 'cm²')], ['I = (bd³ − (b − web)(d − 2·flange)³)/12', sig(c.I, 'cm⁴')], ['vs a solid bar of the same area and depth', `${sig(c.I / c.solid_same_area_depth)} × stiffer`, 'good']];
+            return [['area', sig(c.area, 'cm²')], ['I = (bd³ − (b − web)(d − 2·flange)³)/12', sig(c.I, 'cm⁴')], ['vs a solid bar of the same area and depth', `${sig(c.I / c.solid_same_area_depth)} × stiffer`, 'good'],
+                ['vs the solid b × d block', `${pct(c.I / c.block_I)} of its stiffness for ${pct(c.area / c.block_area)} of its weight`, 'good']];
         },
         render(p, id, label) {
-            const W = 420, H = 330, cx = 210, cy = 160;
+            const meter_ = p.meter && p.shape !== 'thin', live = chose(p, 'shape') && p.shape !== 'thin', W = meter_ ? 660 : 420, H = 330 + (live ? 50 : 0), cx = 210, cy = 160;
             let body = '';
             if (p.shape === 'thin') {
-                const h = 230, w = 22, x = cx - w / 2, t = cy - h / 2;
+                const c = this.compute(p), h = 230, w = 22, x = cx - w / 2, t = cy - h / 2, bow = 48 * c.bow;
                 body += part(id, 'section', `<rect x="${x}" y="${t}" width="${w}" height="${h}" style="fill:none;stroke:var(--pencil)" stroke-width="1.5" stroke-dasharray="6 5"/>`);
-                body += part(id, 'buckled', `<path d="M${x},${t} Q${x + 2 * 48},${cy} ${x},${t + h} L${x + w},${t + h} Q${x + w + 2 * 48},${cy} ${x + w},${t} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`
-                    + tx(cx + 88, cy + 6, 'buckles', { size: 19, color: 'a' }));
-                return figure(id, W, H, body, label, key([['section', 'a thin bar, straight'], ['buckled', 'the same bar, buckled sideways']]));
+                body += part(id, 'buckled', `<path d="M${x},${t} Q${num(x + 2 * bow, 1)},${cy} ${x},${t + h} L${x + w},${t + h} Q${num(x + w + 2 * bow, 1)},${cy} ${x + w},${t} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`
+                    + (c.buckled ? tx(cx + 30 + bow, cy + 6, 'buckles', { size: 19, color: 'a' }) : ''));
+                const L = 26 + 30 * Math.min(c.load_fraction_of_critical, 1.2);
+                body += part(id, 'load', `${arr(id, cx, t - 12 - L, cx, t - 6, 'a', 3)}${tx(cx + 12, t - 22, 'load', { size: 18, color: 'a' })}`);
+                body += ln(cx - 60, t + h + 2, cx + 60, t + h + 2, 'ink', 2.4);
+                return figure(id, W, H, body, label, key([['section', 'a thin bar, straight'], ['buckled', 'the same bar, buckled sideways'], ['load', 'the load on top']]));
             }
             const k = 230 / Math.max(p.b, p.d, 1e-9), bw = p.b * k, dh = p.d * k, x = cx - bw / 2, y = cy - dh / 2;
             if (p.shape === 'bar') body += part(id, 'section', `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(bw, 1)}" height="${num(dh, 1)}" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`);
             else {
                 const tw = p.web * k, tf = p.flange * k;
-                body += part(id, 'section', `<path d="M${num(x, 1)},${num(y, 1)} h${num(bw, 1)} v${num(tf, 1)} h${num(-(bw - tw) / 2, 1)} v${num(dh - 2 * tf, 1)} h${num((bw - tw) / 2, 1)} v${num(tf, 1)} h${num(-bw, 1)} v${num(-tf, 1)} h${num((bw - tw) / 2, 1)} v${num(-(dh - 2 * tf), 1)} h${num(-(bw - tw) / 2, 1)} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`);
+                body += part(id, 'section', `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(bw, 1)}" height="${num(dh, 1)}" style="fill:none;stroke:var(--pencil)" stroke-width="1.2" stroke-dasharray="5 4"/>`
+                    + `<path d="M${num(x, 1)},${num(y, 1)} h${num(bw, 1)} v${num(tf, 1)} h${num(-(bw - tw) / 2, 1)} v${num(dh - 2 * tf, 1)} h${num((bw - tw) / 2, 1)} v${num(tf, 1)} h${num(-bw, 1)} v${num(-tf, 1)} h${num((bw - tw) / 2, 1)} v${num(-(dh - 2 * tf), 1)} h${num(-(bw - tw) / 2, 1)} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="2"${R(id)}/>`);
             }
             body += part(id, 'breadth', `${dim(id, x, y + dh + 20, x + bw, y + dh + 20)}${tx(cx, y + dh + 44, giv(p, 'b', p.b, 'cm'), { anchor: 'middle', size: 19 })}`);
             body += part(id, 'depth', `${dim(id, x - 20, y, x - 20, y + dh)}${tx(x - 28, cy + 7, giv(p, 'd', p.d, 'cm'), { anchor: 'end', size: 19 })}`);
-            return figure(id, W, H, body, label, key([['section', p.shape === 'bar' ? 'rectangular section' : 'I-section'], ['breadth', 'breadth b'], ['depth', 'depth d']]));
+            if (meter_) {
+                const c = this.compute(p), mx = 440, mw = 190;
+                body += tx(mx, 70, 'against a solid b × d block', { size: 16, color: 'pencil' });
+                body += part(id, 'stiffness', meter(mx, 112, mw, c.I / c.block_I, `stiffness: ${pct(c.I / c.block_I)}`, { color: 'green' }));
+                body += part(id, 'weight', meter(mx, 172, mw, c.area / c.block_area, `weight: ${pct(c.area / c.block_area)}`, { color: 'amber' }));
+                if (p.shape === 'i_section') body += tx(mx, 232, 'most of the stiffness,', { size: 16, color: 'green' }) + tx(mx, 252, 'a fraction of the weight', { size: 16, color: 'green' });
+            }
+            if (live) body += chips(18, 340, [{ act: 'shape:bar', text: 'solid bar', on: p.shape === 'bar' }, { act: 'shape:i_section', text: 'I-section', on: p.shape === 'i_section' }]);
+            return figure(id, W, H, body, label, key([['section', p.shape === 'bar' ? 'rectangular section' : 'I-section'], ['breadth', 'breadth b'], ['depth', 'depth d']].concat(meter_ ? [['stiffness', 'bending stiffness'], ['weight', 'weight per length']] : [])));
         }
     });
 
@@ -7530,42 +7867,82 @@
        ====================================================================== */
     reg('pillar', {
         title: 'Pillar or column with rounded ends or distributed ends',
-        use_when: 'Fig 8.8: a pillar with distributed (spread-out) ends supports more load than one with rounded ends; the load is spread over a larger area at the ends.',
+        use_when: 'Fig 8.8: a pillar with distributed (spread-out) ends supports more load than one with rounded ends: a rounded end touches the floor over a small patch, so the stress there is large; flared ends spread the load over a larger area. compare: both under the same load, with the stress at the ends.',
         params: {
-            ends: { type: 'string', required: true, enum: ['rounded', 'distributed'] },
+            ends: { type: 'string', required: true, enum: ['rounded', 'distributed', 'compare'], desc: 'compare: both side by side under the same load' },
             W: { type: 'number', min: 0, desc: 'load on the pillar, kN (optional: draws the load and gives the stress at the ends)' },
             D: { type: 'number', min: 0.01, desc: 'diameter of the shaft, m (default 0.5)' },
-            D_end: { type: 'number', min: 0.01, desc: 'distributed: diameter of the ends, m (default 2 × D)' }, values: VALUES
+            D_end: { type: 'number', min: 0.01, desc: 'distributed: diameter of the ends, m (default 2 × D)' },
+            contact: { type: 'number', min: 0.05, max: 1, desc: 'rounded: diameter of the patch that touches, as a fraction of D (default 0.3)' },
+            t: T_PARAM, values: VALUES
         },
-        parts: 'pillar, ends, load',
+        parts: 'pillar, ends, load, contact, stress',
         example: { ends: 'distributed', W: 500, D: 0.5 },
+        animate: { param: 't', end: p => (p.W != null ? loadEnd(false) : 0), label: 't' },
         controls(p) { return typeof p.W === 'number' ? [upTo('W', 'load W', p.W, 'kN')] : []; },
         validate(p) { return checkParams(this.params, p); },
         compute(p) {
-            const D = p.D || 0.5, De = p.ends === 'distributed' ? (p.D_end || 2 * D) : D, A = Math.PI * De * De / 4;
-            return { end_area: A, end_stress: p.W != null ? p.W * 1e3 / A : null, shaft_stress: p.W != null ? p.W * 1e3 / (Math.PI * D * D / 4) : null };
+            const D = p.D || 0.5, k = loadAt(p.t, false), W = p.W != null ? k * p.W * 1e3 : null;
+            const one = ends => {
+                const De = ends === 'distributed' ? (p.D_end || 2 * D) : (p.contact || 0.3) * D, A = Math.PI * De * De / 4;
+                return { end_area: A, end_stress: W != null ? W / A : null };
+            };
+            const shaft = W != null ? W / (Math.PI * D * D / 4) : null;
+            if (p.ends === 'compare') { const r = one('rounded'), d = one('distributed'); return { load_fraction: k, rounded: r, distributed: d, shaft_stress: shaft, ratio: r.end_area ? d.end_area / r.end_area : null }; }
+            return Object.assign({ load_fraction: k, shaft_stress: shaft }, one(p.ends));
         },
         readout(p) {
-            const c = this.compute(p), rows = [['bearing area at each end', sig(c.end_area, 'm²')]];
+            const c = this.compute(p);
+            if (p.ends === 'compare') {
+                const rows = [['bearing area: rounded', sig(c.rounded.end_area, 'm²')], ['bearing area: distributed', sig(c.distributed.end_area, 'm²')]];
+                if (c.shaft_stress != null) rows.push(['stress at a rounded end', sig(c.rounded.end_stress, 'N m⁻²'), 'bad'], ['stress at a distributed end', sig(c.distributed.end_stress, 'N m⁻²'), 'good']);
+                return (p.t == null ? [] : [['load now', pct(c.load_fraction)]]).concat(rows, [['the same load', `${sig(c.ratio)} × less stress with distributed ends`, 'good']]);
+            }
+            const rows = [['bearing area at each end', sig(c.end_area, 'm²')]];
             if (c.end_stress != null) rows.push(['stress where it meets the floor', sig(c.end_stress, 'N m⁻²')], ['stress in the shaft', sig(c.shaft_stress, 'N m⁻²')]);
-            return rows.concat([['why', p.ends === 'distributed' ? 'spread ends share the load over a larger area' : 'the ends bear on no more than the shaft\'s own area', 'note']]);
+            return rows.concat([['why', p.ends === 'distributed' ? 'spread ends share the load over a larger area' : 'a rounded end bears on a small patch: the stress there is large', 'note']]);
         },
         render(p, id, label) {
-            const W = 300, H = 340, cx = 150, top = 96, h = 200, rx = 34, ex = p.ends === 'distributed' ? rx * 1.9 : rx;
+            const c = this.compute(p), cmp = p.ends === 'compare', W = cmp ? 600 : 300, H = cmp ? 420 : 360, rx = 34, top = 96, h = 200, k = c.load_fraction;
             let body = '';
-            body += part(id, 'pillar', `<g${R(id)}>${cylinder(cx, top, h, rx)}</g>`);
-            if (p.ends === 'distributed') {
-                const cap = (y, dir) => `<path d="M${cx - rx},${y + dir * 30} L${cx - ex},${y} A${ex},12 0 0 ${dir > 0 ? 1 : 0} ${cx + ex},${y} L${cx + rx},${y + dir * 30} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="1.8"/>`;
-                body += part(id, 'ends', `${cap(top, 1)}<ellipse cx="${cx}" cy="${top}" rx="${ex}" ry="12" style="fill:var(--paper, #FCFAF4);stroke:var(--ink)" stroke-width="1.8"/>${cap(top + h, -1)}`);
-            } else body += part(id, 'ends', '');
-            if (p.W != null) {
-                let ars = '';
-                const len = clamp(14 + 8 * Math.log10(p.W + 1), 18, 52);   // a heavier load, longer arrows
-                for (let i = 0; i < 5; i++) { const x = cx - ex * 0.8 + i * ex * 0.4; ars += arr(id, x, top - 14 - len, x, top - 14, 'a', 2.2); }
-                body += part(id, 'load', ars + tx(cx, top - 58, giv(p, 'W', p.W, 'kN'), { anchor: 'middle', size: 19, color: 'a' }));
-            }
-            body += ln(cx - 110, top + h + (p.ends === 'distributed' ? 12 : 9), cx + 110, top + h + (p.ends === 'distributed' ? 12 : 9), 'ink', 2);
-            return figure(id, W, H, body, label, key([['pillar', 'pillar'], ['ends', p.ends === 'distributed' ? 'distributed ends' : 'rounded ends'], ['load', 'load W']]));
+            const draw = (cx, ends, info) => {
+                let s = '';
+                const ex = ends === 'distributed' ? rx * 1.9 : rx, gy = top + h + (ends === 'distributed' ? 12 : 9);
+                if (ends === 'rounded') {
+                    // a shaft whose ends are domes: it touches the floor (and the beam above) over a small patch
+                    s += part(id, 'pillar', `<g${R(id)}><path d="M${cx - rx},${top + 16} Q${cx - rx},${top - 18} ${cx},${top - 18} Q${cx + rx},${top - 18} ${cx + rx},${top + 16} L${cx + rx},${top + h - 16} Q${cx + rx},${top + h + 9} ${cx},${top + h + 9} Q${cx - rx},${top + h + 9} ${cx - rx},${top + h - 16} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="1.8"/></g>`);
+                    s += part(id, 'ends', '') + part(id, 'contact', `<rect x="${cx - 8}" y="${top + h + 6}" width="16" height="4" rx="2" style="fill:var(--fig-a)"/>`);
+                } else {
+                    s += part(id, 'pillar', `<g${R(id)}>${cylinder(cx, top, h, rx)}</g>`);
+                    if (ends === 'distributed') {
+                        const cap = (y, dir) => `<path d="M${cx - rx},${y + dir * 30} L${cx - ex},${y} A${ex},12 0 0 ${dir > 0 ? 1 : 0} ${cx + ex},${y} L${cx + rx},${y + dir * 30} Z" style="fill:var(--fig-box, #9CCBEA);stroke:var(--ink)" stroke-width="1.8"/>`;
+                        s += part(id, 'ends', `${cap(top, 1)}<ellipse cx="${cx}" cy="${top}" rx="${ex}" ry="12" style="fill:var(--paper, #FCFAF4);stroke:var(--ink)" stroke-width="1.8"/>${cap(top + h, -1)}`)
+                            + part(id, 'contact', `<rect x="${cx - ex}" y="${gy - 3}" width="${2 * ex}" height="4" rx="2" style="fill:var(--green)"/>`);
+                    } else s += part(id, 'ends', '');
+                }
+                if (p.W != null && k > 0) {
+                    let ars = '';
+                    const len = clamp(14 + 8 * Math.log10(p.W + 1), 18, 52) * k, n = 5, spread = ends === 'rounded' ? 0.15 : 0.8;
+                    for (let i = 0; i < n; i++) { const x = cx - ex * spread + i * ex * spread / 2; ars += arr(id, x, top - 20 - len, x, top - 20, 'a', 2.2); }
+                    s += part(id, 'load', ars + tx(cx, top - 58, giv(p, 'W', p.W, 'kN'), { anchor: 'middle', size: 19, color: 'a' }));
+                    // the floor pushes back over the contact: concentrated under a rounded end, spread under a distributed one
+                    let up = '';
+                    if (ends === 'rounded') up = arr(id, cx, gy + 14 + 40 * k, cx, gy + 6, 'a', 4.2);
+                    else for (let i = 0; i < 7; i++) { const x = cx - ex + i * 2 * ex / 6; up += arr(id, x, gy + 12 + 18 * k, x, gy + 6, 'green', 2); }
+                    s += part(id, 'stress', up);
+                }
+                s += ln(cx - 110, gy, cx + 110, gy, 'ink', 2);
+                if (info) s += tx(cx, 352, info, { anchor: 'middle', size: 18 });
+                return s;
+            };
+            if (cmp) {
+                body += draw(150, 'rounded', 'rounded ends') + draw(450, 'distributed', 'distributed ends');
+                if (c.shaft_stress != null && k > 0) {
+                    const top_ = Math.max(c.rounded.end_stress, c.distributed.end_stress);
+                    body += part(id, 'stress', meter(60, 392, 180, c.rounded.end_stress / top_, `at the end: ${sig(c.rounded.end_stress, 'Pa')}`, { color: 'a' }) + meter(360, 392, 180, c.distributed.end_stress / top_, `at the end: ${sig(c.distributed.end_stress, 'Pa')}`, { color: 'green' }));
+                }
+            } else body += draw(150, p.ends, '');
+            return figure(id, W, H, body, label, key([['pillar', 'pillar'], ['ends', p.ends === 'distributed' ? 'distributed ends' : p.ends === 'rounded' ? 'rounded ends' : 'the ends'], ['contact', 'where it touches the floor'], ['load', 'load W'], ['stress', 'the floor pushing back']]));
         }
     });
 
@@ -7574,20 +7951,33 @@
        ====================================================================== */
     const wireY = w => (w.Y != null ? w.Y : (MODULI[w.material] || {}).Y);
     const one = (p, sym, v, unit) => (p.values === false ? sym : `${sym} = ${Number.isInteger(v) && v < 100 ? v.toFixed(1) : gnum(v)} ${unit}`);
+    const HW_STEP = 1.1;
+    // played: the loads go on one at a time from the bottom up (the lowest mass first), each in HW_STEP s
+    function hwLoads(p) {
+        const ws = p.wires || [], order = [];
+        if (typeof p.F === 'number') order.push('F');
+        for (let i = ws.length - 1; i >= 0; i--) if (typeof ws[i].m === 'number') order.push(i);
+        const on = {};
+        order.forEach((k, j) => { on[k] = p.t == null ? 1 : ease((p.t - j * HW_STEP) / HW_STEP); });
+        return { on, n: order.length };
+    }
     reg('hanging_wires', {
         title: 'Wires hanging one below another, loaded: tension, stress and extension of each',
-        use_when: 'Fig 8.11 (Exercise 8.5: a mass hangs below each wire, so the upper wire carries both), Example 8.2 (two wires end to end carry the same load), a crane rope (Eq. 8.15: stress must stay below the yield strength), one wire stretched by a load; ΔL = TL/(AY) for each wire.',
+        use_when: 'Fig 8.11 (Exercise 8.5: a mass hangs below each wire, so the upper wire carries both), Example 8.2 (two wires end to end carry the same load), a crane rope (Eq. 8.15: stress must stay below the yield strength; a diameter slider), one wire stretched by a load; ΔL = TL/(AY) for each wire. Played, the masses are hung on one at a time.',
         params: {
             wires: { type: 'array', required: true, desc: '1–3 wires from the top: {L (m), d_mm (diameter), material or Y (GPa), name (e.g. "Steel"), m (kg hung at its lower end)}' },
             F: { type: 'number', min: 0, desc: 'a load W pulling the lowest end, N (instead of, or with, the masses)' },
             yield_MPa: { type: 'number', min: 0, desc: 'yield strength to compare the stress with, MPa (crane rope)' },
-            g: { type: 'number', min: 0.1, desc: 'default 9.8' }, values: VALUES
+            g: { type: 'number', min: 0.1, desc: 'default 9.8' },
+            t: { type: 'number', min: 0, desc: 'time when played, s: the loads are hung on one at a time' }, values: VALUES
         },
-        parts: 'ceiling, wire-<n>, mass-<n>, load',
+        parts: 'ceiling, wire-<n>, mass-<n>, load, tension-<n>, original, yield',
         example: { wires: [{ L: 1.5, d_mm: 2.5, material: 'steel', name: 'Steel', m: 4 }, { L: 1.0, d_mm: 2.5, material: 'brass', name: 'Brass', m: 6 }] },
+        animate: { param: 't', end: p => hwLoads(p).n * HW_STEP + 0.5, label: 't' },
         controls(p) {
             const c = (p.wires || []).map((w, i) => (typeof w.m === 'number' ? upTo(`wires.${i}.m`, `mass ${i + 1}`, w.m || 5, 'kg') : null)).filter(Boolean);
             if (typeof p.F === 'number') c.push(upTo('F', 'load W', p.F, 'N'));
+            if (p.yield_MPa && (p.wires || []).length === 1) c.push(upTo('wires.0.d_mm', 'diameter', p.wires[0].d_mm, 'mm', false));
             return c;
         },
         validate(p) {
@@ -7601,9 +7991,9 @@
             return e;
         },
         compute(p) {
-            const g = p.g || G, ws = p.wires;
+            const g = p.g || G, ws = p.wires, on = hwLoads(p).on;
             const out = ws.map((w, i) => {
-                const T = g * ws.slice(i).reduce((a, x) => a + (x.m || 0), 0) + (p.F || 0), A = Math.PI * (w.d_mm / 2000) ** 2, Y = wireY(w) * 1e9;
+                const T = g * ws.slice(i).reduce((a, x, j) => a + (x.m || 0) * (on[i + j] != null ? on[i + j] : 1), 0) + (p.F || 0) * (on.F != null ? on.F : 1), A = Math.PI * (w.d_mm / 2000) ** 2, Y = wireY(w) * 1e9;
                 return { T, A, stress: T / A, strain: T / A / Y, dL: T * w.L / (A * Y) };
             });
             return { wires: out, total_dL: out.reduce((a, x) => a + x.dL, 0) };
@@ -7619,22 +8009,86 @@
             return rows;
         },
         render(p, id, label) {
-            const c = this.compute(p), ws = p.wires, W = 460, H = 360, x = 150, y0 = 40, avail = 230 - 30 * ws.filter(w => typeof w.m === 'number').length;
-            const tot = ws.reduce((a, w) => a + w.L, 0), sc = avail / tot;
-            let body = part(id, 'ceiling', ceiling(50, 250, y0)), y = y0;
+            const c = this.compute(p), ws = p.wires, on = hwLoads(p).on, W = p.yield_MPa ? 520 : 460, H = 380, x = 150, y0 = 40, avail = 230 - 30 * ws.filter(w => typeof w.m === 'number').length;
+            const tot = ws.reduce((a, w) => a + w.L, 0), sc = avail / tot, sub = ['₁', '₂', '₃'];
+            let body = part(id, 'ceiling', ceiling(50, 250, y0)), y = y0, yOrig = y0, orig = '';
             ws.forEach((w, i) => {
-                const len = w.L * sc + magnify(c.wires[i].strain, 2, 14), wd = clamp(w.d_mm * 1.3, 2, 6);
+                const len = w.L * sc + magnify(c.wires[i].strain, 2, 14) * (c.wires[i].T > 0 ? 1 : 0), wd = clamp(w.d_mm * 1.3, 2, 6);
                 body += part(id, `wire-${i + 1}`, `${ln(x, y, x, y + len, i % 2 ? 'amber' : 'ink', wd)}${tx(x + 22, y + len / 2 - 4, one(p, 'L', w.L, 'm'), { size: 19 })}${tx(x + 22, y + len / 2 + 20, w.name || (w.material || ''), { size: 19 })}`);
+                // the tension: the wire pulls up on whatever hangs from it
+                if (c.wires[i].T > 0) body += part(id, `tension-${i + 1}`, `${arr(id, x - 16, y + len - 6, x - 16, y + len - 6 - clamp(18 + 10 * Math.log10(c.wires[i].T + 1), 22, 60), 'green', 2.4)}${tx(x - 24, y + len - 26, `T${ws.length > 1 ? sub[i] : ''}`, { size: 18, color: 'green', anchor: 'end' })}`);
+                yOrig += w.L * sc;
+                orig += ln(x - 30, yOrig, x + 14, yOrig, 'pencil', 1.3, '4 3');
                 y += len;
                 if (typeof w.m === 'number') {
-                    body += part(id, `mass-${i + 1}`, `${box(x - 18, y, 36, 22)}${tx(x + 30, y + 18, one(p, 'm', w.m, 'kg'), { size: 19 })}`);
-                    y += 22;
+                    const k = on[i] != null ? on[i] : 1;
+                    if (k > 0.01) body += part(id, `mass-${i + 1}`, `<g transform="translate(0 ${num(-(1 - k) * 40, 1)})" opacity="${num(0.3 + 0.7 * k, 2)}">${box(x - 18, y, 36, 22)}${tx(x + 30, y + 18, one(p, 'm', w.m, 'kg'), { size: 19 })}</g>`);
+                    else body += box(x - 18, y, 36, 22, null, true);
+                    y += 22; yOrig += 22;
                 }
             });
-            if (typeof p.F === 'number') body += part(id, 'load', `${arr(id, x, y, x, y + 54, 'a', 3)}${tx(x + 14, y + 44, giv(p, 'W', p.F, 'N'), { size: 20, color: 'a' })}`);
+            body += part(id, 'original', orig) + tx(18, H - 8, '┄ ends before stretching', { size: 15, color: 'pencil' });
+            if (typeof p.F === 'number' && (on.F == null || on.F > 0.01)) body += part(id, 'load', `${arr(id, x, y, x, y + 54 * (on.F != null ? on.F : 1), 'a', 3)}${tx(x + 14, y + 44, giv(p, 'W', p.F, 'N'), { size: 20, color: 'a' })}`);
+            if (p.yield_MPa) {
+                const r = c.wires[0].stress / (p.yield_MPa * 1e6);
+                body += part(id, 'yield', meter(300, 110, 200, r / 1.5, `stress ÷ yield: ${sig(r)}`, { limit: 1 / 1.5, color: 'v' }) + tx(300 + 200 / 1.5, 148, 'yield', { anchor: 'middle', size: 15 }));
+            }
             body += tx(W - 12, 30, `${p.values === false ? 'd' : `d = ${gnum(ws[0].d_mm)} mm`}${ws.every(w => w.d_mm === ws[0].d_mm) ? '' : ' …'}`, { anchor: 'end', size: 18, color: 'pencil' });
             body += tx(W - 12, H - 8, 'extension magnified', { anchor: 'end', size: 15, color: 'pencil' });
-            return figure(id, W, H, body, label, key([['ceiling', 'rigid support'], ...ws.map((w, i) => [`wire-${i + 1}`, w.name || `wire ${i + 1}`]), ...ws.map((w, i) => [`mass-${i + 1}`, `mass ${i + 1}`]), ['load', 'load W']]));
+            return figure(id, W, H, body, label, key([['ceiling', 'rigid support'], ...ws.map((w, i) => [`wire-${i + 1}`, w.name || `wire ${i + 1}`]), ...ws.map((w, i) => [`mass-${i + 1}`, `mass ${i + 1}`]), ['load', 'load W'],
+                ...ws.map((w, i) => [`tension-${i + 1}`, `tension in ${w.name || `wire ${i + 1}`}`]), ['original', 'where the ends were before stretching'], ['yield', 'stress against the yield strength']]));
+        }
+    });
+
+    /* ======================================================================
+       Section 8.6  why mountains stop near 10 km: the rock at the base fails in shear when hρg passes its elastic limit
+       ====================================================================== */
+    const MT_GROW = 4;
+    reg('mountain', {
+        title: 'The highest a mountain can be: base stress hρg against the rock\'s elastic limit',
+        use_when: 'Section 8.6: the stress at the base of a mountain of height h is hρg; once it passes the elastic limit of rock (about 30 × 10⁷ N m⁻²) the base flows, so h_max = σ/(ρg) ≈ 10 km, a little above Mt. Everest. Played, the mountain grows until its base gives.',
+        params: {
+            sigma: { type: 'number', min: 0.1, desc: 'elastic limit (critical shear stress) of the rock, 10⁸ N m⁻² (book 3)' },
+            rho: { type: 'number', min: 100, desc: 'density of rock, kg m⁻³ (book 3 × 10³)' },
+            g: { type: 'number', min: 0.1, desc: 'default 10, as in the book' },
+            h_km: { type: 'number', min: 0, desc: 'height drawn, km (default: h_max; a slider to try heights)' },
+            t: { type: 'number', min: 0, desc: 'time when played, s: the mountain grows from nothing' }
+        },
+        parts: 'mountain, base, everest, limit, stress',
+        example: { sigma: 3, rho: 3000 },
+        animate: { param: 't', end: () => MT_GROW + 0.6, label: 't' },
+        controls(p) {
+            const c = [{ param: 'sigma', label: 'elastic limit σ', min: 0.5, max: 6, step: 0.1, unit: '× 10⁸ Pa' }, { param: 'rho', label: 'density ρ', min: 1500, max: 6000, step: 100, unit: 'kg m⁻³' }];
+            if (typeof p.h_km === 'number') c.unshift({ param: 'h_km', label: 'height h', min: 0, max: 20, step: 0.5, unit: 'km' });
+            return c;
+        },
+        validate(p) { return checkParams(this.params, p); },
+        compute(p) {
+            const sg = (p.sigma || 3) * 1e8, rho = p.rho || 3000, g = p.g || 10, hmax = sg / (rho * g);
+            const h = p.t != null ? 1.15 * hmax * ease(p.t / MT_GROW) : p.h_km != null ? p.h_km * 1e3 : hmax;
+            return { h_max: hmax, h, base_stress: h * rho * g, sigma: sg, fails: h * rho * g > sg * (1 + 1e-9) };
+        },
+        readout(p) {
+            const c = this.compute(p);
+            return [['h_max = σ/(ρg)', sig(c.h_max / 1e3, 'km'), 'good'], ['height now', sig(c.h / 1e3, 'km')], ['stress at the base hρg', sig(c.base_stress, 'N m⁻²'), c.fails ? 'bad' : null],
+                ['the base', c.fails ? 'past the elastic limit: the rock flows, the mountain sinks' : 'holds', c.fails ? 'bad' : 'good'], ['Mt. Everest', '8.85 km', 'note']];
+        },
+        render(p, id, label) {
+            const c = this.compute(p), W = 600, H = 360, gy = 300, top = 60, km = (gy - top) / 15, X0 = 120, peak = Math.min(c.h, 15e3) / 1e3 * km;
+            let body = '';
+            // a tick scale of km on the left
+            for (let k = 0; k <= 15; k += 5) body += ln(X0 - 60, gy - k * km, X0 - 54, gy - k * km, 'ink', 1.4) + tx(X0 - 64, gy - k * km + 6, `${k}`, { anchor: 'end', size: 16 });
+            body += ln(X0 - 57, gy, X0 - 57, top - 6, 'ink', 1.4) + tx(X0 - 70, top - 14, 'km', { size: 16 });
+            const mx = 300, half = 40 + peak * 0.9, sag = c.fails ? 6 : 0;
+            body += part(id, 'mountain', peak > 0.5 ? `<path d="M${num(mx - half, 1)},${gy} L${num(mx - half * 0.35, 1)},${num(gy - peak * 0.72, 1)} L${num(mx - 14, 1)},${num(gy - peak + 6, 1)} L${mx},${num(gy - peak, 1)} L${num(mx + 18, 1)},${num(gy - peak + 9, 1)} L${num(mx + half * 0.4, 1)},${num(gy - peak * 0.66, 1)} L${num(mx + half, 1)},${gy} Z" style="fill:var(--sticky-gray, #D9D2C3);stroke:var(--ink)" stroke-width="2"${R(id)}/>`
+                + `<path d="M${num(mx - 14, 1)},${num(gy - peak + 6, 1)} L${mx},${num(gy - peak, 1)} L${num(mx + 18, 1)},${num(gy - peak + 9, 1)} L${num(mx + 8, 1)},${num(gy - peak + 18, 1)} Z" style="fill:var(--paper, #FCFAF4);stroke:var(--ink)" stroke-width="1.2"/>` : '');
+            body += ln(40, gy, 560, gy, 'ink', 2.2);
+            body += part(id, 'base', `<rect x="${num(mx - half * 0.6, 1)}" y="${gy + 2}" width="${num(half * 1.2, 1)}" height="${6 + sag}" rx="3" style="fill:${c.fails ? 'var(--fig-a)' : 'var(--green)'}" opacity="0.75"/>`
+                + (c.fails ? tx(mx, gy + 34, 'the base gives way', { anchor: 'middle', size: 17, color: 'a' }) : tx(mx, gy + 34, 'base holds', { anchor: 'middle', size: 17, color: 'green' })));
+            body += part(id, 'everest', ln(X0 - 50, gy - 8.85 * km, 560, gy - 8.85 * km, 'pencil', 1.3, true) + tx(560, gy - 8.85 * km - 6, 'Mt. Everest 8.85 km', { anchor: 'end', size: 15, color: 'pencil' }));
+            body += part(id, 'limit', ln(X0 - 50, gy - c.h_max / 1e3 * km, 560, gy - c.h_max / 1e3 * km, 'a', 1.6, '8 5') + tx(560, gy - c.h_max / 1e3 * km - 6, `h_max = σ/(ρg) = ${fmt(c.h_max / 1e3)} km`, { anchor: 'end', size: 16, color: 'a' }));
+            body += part(id, 'stress', meter(370, 52, 190, c.base_stress / (1.2 * c.sigma), 'stress at the base, hρg', { limit: 1 / 1.2, color: c.fails ? 'a' : 'v' }) + tx(370 + 190 / 1.2, 86, 'elastic limit', { anchor: 'middle', size: 14 }));
+            return figure(id, W, H, body, label, key([['mountain', 'mountain of height h'], ['base', 'rock at the base'], ['everest', 'height of Mt. Everest'], ['limit', 'highest possible mountain'], ['stress', 'stress at the base against the elastic limit']]));
         }
     });
 

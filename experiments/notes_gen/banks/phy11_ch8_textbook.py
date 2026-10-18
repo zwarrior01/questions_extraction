@@ -135,6 +135,17 @@ FIGURES = [
         "hanging_wires", {"wires": [{"L": 1.5, "d_mm": 2.5, "material": "steel", "name": "Steel", "m": 4.0},
                                     {"L": 1.0, "d_mm": 2.5, "material": "brass", "name": "Brass", "m": 6.0}]}),
     # beyond the book: the worked examples and ideas of the chapter that have no figure of their own
+    fig("elastic-plastic", "8.1", "Elastic or plastic: a spring and a lump of putty",
+        "Pulled and let go, a helical spring regains its length: elastic deformation. Pressed and let go, putty keeps the dent: plastic deformation. "
+        "Play it to see the force put on and taken off.",
+        "elastic_plastic", {"kind": "compare"}, origin="extra"),
+    fig("atoms-springs", "8.1", "Atoms joined by spring-like bonds",
+        "A solid pictured as atoms joined by bonds that act like springs: pulled, the bonds stretch and pull back on the atoms (the restoring force); "
+        "let go, the solid returns to its shape.",
+        "elastic_plastic", {"kind": "lattice"}, origin="extra"),
+    fig("tensile-test", "8.4", "A tensile test: the wire and its stress–strain curve",
+        "Played, the force rises step by step: the point climbs the curve while the test wire beside it lengthens; past D the wire necks, and at E it breaks.",
+        "stress_strain", {"curve": "metal", "specimen": True, "regions": True}, origin="extra"),
     fig("example-8-1", "8.5.1", "A steel rod stretched by 100 kN (Example 8.1)",
         "A structural steel rod of radius 10 mm and length 1.0 m stretched by 100 kN: stress 3.18 × 10⁸ N m⁻², strain 1.59 × 10⁻³, elongation 1.59 mm.",
         "stress_body", ROD, origin="extra"),
@@ -156,6 +167,16 @@ FIGURES = [
         "To lift 10 tonnes without deforming the rope permanently, the stress must stay below the yield strength, about 300 × 10⁶ N m⁻²: "
         "A ≥ Mg/σ_y = 3.3 × 10⁻⁴ m², a radius of about 1 cm. With a safety factor of ten in the load, a radius of about 3 cm is used.",
         "hanging_wires", {"wires": [{"L": 10, "d_mm": 20.5, "material": "steel", "name": "steel rope", "m": 10000}], "yield_MPa": 300}, origin="extra"),
+    fig("i-section-meter", "8.6", "An I-section against a solid block of the same breadth and depth",
+        "The I-section keeps most of the bending stiffness of a solid b × d block for a fraction of its weight: the flanges, far from the middle, do most of the work.",
+        "beam_section", {"shape": "i_section", "b": 10, "d": 20, "web": 1.5, "flange": 2, "meter": True}, origin="extra"),
+    fig("pillar-compare", "8.6", "Rounded ends and distributed ends under the same load",
+        "Under the same 500 kN load, a rounded end touches the floor over a small patch and the stress there is about 44 times that under a distributed end.",
+        "pillar", {"ends": "compare", "W": 500, "D": 0.5}, origin="extra"),
+    fig("mountain-height", "8.6", "Why no mountain is much higher than 10 km",
+        "The rock at the base of a mountain of height h carries a stress hρg. With an elastic limit of about 30 × 10⁷ N m⁻² and ρ = 3 × 10³ kg m⁻³, "
+        "h_max = σ/(ρg) ≈ 10 km, a little above Mt. Everest (8.85 km).",
+        "mountain", {"sigma": 3, "rho": 3000}, origin="extra"),
 ]
 
 

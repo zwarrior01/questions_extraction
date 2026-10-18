@@ -1344,6 +1344,8 @@
        A family may also declare
          act(params, action) → params   parts drawn with data-act="<action>" (and tabindex="0") respond to a tap, a
                    click or Enter: the figure is redrawn with the returned values (e.g. place an electron in a box).
+                   tappable(params) → boolean (optional): whether these values draw anything to tap (the panel's
+                   "tap the figure" hint shows only then).
        A family may also declare
          animate: {param, end(params) → seconds, label}   the figure plays in time: Play / Pause, a time scrubber and a
                    speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
@@ -1391,7 +1393,7 @@
         const art = renderSafe(tool, params, opts);
         const ctl = opts.interactive === false ? [] : liveControls(tool, params, opts.controls);
         const an = opts.interactive === false || opts.animate === false ? null : liveAnim(tool, params);
-        const acts = opts.interactive !== false && typeof (FAMILIES[tool] || {}).act === 'function';
+        const fm = FAMILIES[tool] || {}, acts = opts.interactive !== false && typeof fm.act === 'function' && (typeof fm.tappable !== 'function' || !!fm.tappable(params || {}));
         if (!ctl.length && !an && !acts) return art;
         const sliders = ctl.map(c => {
             const v = getPath(params, c.param);
@@ -1404,7 +1406,7 @@
                 <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
                 <output class="fl-tout">${esc(timeText(an, 0))}</output>
                 <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>` : '';
-        const head = acts && !ctl.length ? 'Try it: tap the figure' : ctl.length ? 'Try it: change the numbers' + (an ? ', then play' : '') : 'Watch it move';
+        const head = ctl.length ? 'Try it: change the numbers' + (acts ? ' or tap the figure' : '') + (an ? ', then play' : '') : acts ? 'Try it: tap the figure' + (an ? ', or play' : '') : 'Watch it move';
         return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
             <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
                 <button type="button" class="fl-reset">Reset</button></div>
