@@ -33,6 +33,26 @@ jobs:
           python experiments/textbook_prep/chem11_ch4.py \
             --url https://ncert.nic.in/textbook/pdf/kech104.pdf \
             --out "$RUNNER_TEMP/chem11-ch4-review"
+      - name: Emit staged JSON to private job log for connector import
+        run: |
+          python - <<'PYCODE'
+          import json
+          import os
+          from pathlib import Path
+          source = Path(os.environ['RUNNER_TEMP']) / 'chem11-ch4-review'
+          for kind, filename in [
+              ('manifest', 'manifest.json'),
+              ('pages', 'pages.json'),
+              ('chunks', 'chunks.json'),
+              ('headings', 'heading_candidates.json'),
+              ('crops', 'figure_candidates.json'),
+          ]:
+              contents = json.loads((source / filename).read_text(encoding='utf-8'))
+              rows = contents if isinstance(contents, list) else [contents]
+              for index, row in enumerate(rows):
+                  print('SADHANA_IMPORT|' + kind + '|' + str(index) + '|' + json.dumps(row, ensure_ascii=True, separators=(',',':')), flush=True)
+          print('SADHANA_IMPORT|report|0|' + json.dumps((source / 'QA_REPORT.md').read_text(encoding='utf-8'), ensure_ascii=True), flush=True)
+          PYCODE
       - name: Upload private review artifact (expires after 7 days)
         if: always()
         uses: actions/upload-artifact@v4
