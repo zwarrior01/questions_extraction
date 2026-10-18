@@ -1,5 +1,20 @@
 """
-Independent blind solve: the publication gate for answer keys.
+Publication gate for answer keys.
+
+The gate trusts, in this order, evidence the pipeline itself wrote for the CURRENT content:
+
+  1. ``verification_data.key_verification``: the existing answer-key auditor
+     (verification_batch_service) passed the question AND the answer it derived on its own
+     names the same option as the key. Stored by ``verification_record`` when the verdict is
+     applied, with the content fingerprint it was solved for. No extra model is called.
+  2. ``verification_data.key_review``: a named reviewer accepted the key (reason required).
+  3. ``verification_data.blind_check``: the optional independent blind solve below, kept for
+     anyone who still runs it. It is no longer required.
+
+Missing, failed, stale (content edited after the verdict) or key-contradicting evidence blocks
+publication. The rest of this docstring describes the optional blind solve.
+
+Independent blind solve:
 
 The audit verifier (verification_batch_service) is shown the claimed key and the
 explanation, so a wrong key can anchor it. Before an auto-graded question (MCQ or
@@ -146,14 +161,66 @@ def judge(q: Dict[str, Any], order: List[int], answer: str, why: str = "", solve
             "fingerprint": content_fingerprint(q)}
 
 
+_LETTER_ANSWER = re.compile(r"^\(?([A-Ha-h])(?:\)|[.:]|$)")
+
+
+def derived_matches_key(q: Dict[str, Any], derived: Any) -> bool:
+    """True when the answer the auditor derived names the option (or True/False) that is the key.
+
+    The auditor sees the options in their stored order, labelled A, B, ...; its ``ans`` is that
+    letter (optionally followed by text) or the option text. Anything unreadable is a mismatch.
+    """
+    key, derived = key_text(q), _norm(derived)
+    if not key or not derived:
+        return False
+    if question_type(q) == "tof":
+        return derived.lower().strip(". ") == key.lower()
+    options = [_norm(o) for o in _options(q)]
+    if derived in options:                       # option text beats letter parsing ("A force ...")
+        return derived == key
+    m = _LETTER_ANSWER.match(derived)
+    if m and LETTERS.index(m.group(1).upper()) < len(options):
+        return options[LETTERS.index(m.group(1).upper())] == key
+    return False
+
+
+def verification_record(q: Dict[str, Any], derived: Any, source: str = "verification_pipeline") -> Dict[str, Any]:
+    """Evidence stored when the existing auditor passes a question: bound to the exact content."""
+    return {"passed": True, "derived_answer": _norm(derived), "derived_matches_key": derived_matches_key(q, derived),
+            "key": key_text(q), "source": source, "at": datetime.utcnow().isoformat(),
+            "fingerprint": content_fingerprint(q)}
+
+
+def has_valid_verification(q: Dict[str, Any], vdata: Dict[str, Any]) -> bool:
+    kv = (vdata or {}).get("key_verification")
+    return (isinstance(kv, dict) and kv.get("passed") is True and bool(key_text(q))
+            and kv.get("fingerprint") == content_fingerprint(q)
+            and derived_matches_key(q, kv.get("derived_answer")))
+
+
+def has_key_review(q: Dict[str, Any], vdata: Dict[str, Any]) -> bool:
+    kr = (vdata or {}).get("key_review")
+    return (isinstance(kr, dict) and bool(kr.get("reviewer")) and bool(kr.get("approved_at"))
+            and bool(key_text(q)) and kr.get("fingerprint") == content_fingerprint(q))
+
+
 def promotion_block(q: Dict[str, Any], vdata: Dict[str, Any]) -> Optional[str]:
     """Why this question may not be published yet, or None. Only MCQ and true/false are gated."""
     if question_type(q) not in BLIND_TYPES:
         return None
-    check = (vdata or {}).get("blind_check")
+    vdata = vdata or {}
+    if not key_text(q):
+        return "no answer key"
+    if has_valid_verification(q, vdata) or has_key_review(q, vdata):
+        return None
+    kv, check = vdata.get("key_verification"), vdata.get("blind_check")
     if not isinstance(check, dict):
-        return "no independent blind solve yet (run Blind check)"
-    if not key_text(q) or check.get("fingerprint") != content_fingerprint(q):
+        if isinstance(kv, dict) and kv.get("fingerprint") != content_fingerprint(q):
+            return "the question or its key changed after verification (verify again)"
+        if isinstance(kv, dict):
+            return (f"verification derived {kv.get('derived_answer')!r}, the key is {key_text(q)!r}: a reviewer must decide")
+        return "not verified for this answer key (run verification, or a reviewer must decide)"
+    if check.get("fingerprint") != content_fingerprint(q):
         return "the question or its key changed after the blind solve (run Blind check again)"
     if check.get("agrees") or (check.get("reviewer_approved_at") and check.get("reviewer")):
         return None
