@@ -17,6 +17,7 @@ def sample_pdf(path):
     # Insert right column first in PDF content stream deliberately.
     pg.insert_text((330, 75), 'This is the right column of the textbook with NaCl.', fontsize=11)
     pg.insert_text((330, 97), 'Ionic bonding involves electron transfer.', fontsize=11)
+    pg.insert_text((330, 45), '4.1.2 Covalent Bonds', fontsize=12)
     pg.insert_text((45, 60), '4.1 KOSSEL LEWIS APPROACH', fontsize=14)
     pg.insert_text((45, 100), 'Valence shell electrons form a chemical bond.', fontsize=11)
     pg.insert_text((45, 123), '4.1.1 Octet Rule', fontsize=12)
@@ -58,6 +59,8 @@ class SourceTests(unittest.TestCase):
         heads, missing = locate_headings(pages, ['4.1', '4.2'])
         self.assertFalse(missing)
         self.assertTrue(any(x['number'] == '4.1.1' for x in heads))
+        self.assertLess([x['number'] for x in heads].index('4.1.1'),
+                        [x['number'] for x in heads].index('4.1.2'))
         chunks = chunk_pages(pages, heads, max_chars=2500)
         self.assertIn('4.1', [x['section'] for x in chunks])
         self.assertIn('4.2', [x['section'] for x in chunks])
