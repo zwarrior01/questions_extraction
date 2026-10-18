@@ -76,7 +76,7 @@ const slopeOA=A[1]/A[0],slopeUnloading=C0[1]/(C0[0]-residual);
 ok('metal unloading slope equals OA slope ±1%',Math.abs(slopeUnloading/slopeOA-1)<.01);
 const grap=F.render('material_stress_strain',records.find(x=>x.tool==='material_stress_strain').example,{id:'g'});
 ok('point B is elastic-limit not linear-region',grap.includes('g:elastic-limit'));
-ok('unloading path actually intercepts computed residual strain',grap.includes(`x1="${106+C0[0]*400}"`)&&grap.includes(`x2="${106+residual*400}"`));
+ok('unloading path actually intercepts computed residual strain',grap.includes(`x1="${F.kit.num(106+C0[0]*400,1)}"`)&&grap.includes(`x2="${F.kit.num(106+residual*400,1)}"`));
 function sagPx(d){const svg=F.render('beam_stiffness',{...bm,depth_cm:d},{id:'b'});
     const group=svg.match(/data-figpart="b:beam"[^>]*>[\s\S]*?<path d="M[^\"]*?Q[\d.]+,([\d.]+)/);
     return group? (+group[1]-190)/2:NaN;}
