@@ -90,7 +90,7 @@ def test_blind_render_hides_the_key_and_explanation_and_shuffles():
 def test_promotion_requires_agreement_on_the_current_question():
     q = mcq(FLIGHT, "2 s")
     _, order = bc.render(q, "Q1", OK)
-    assert "no independent blind solve" in bc.promotion_block(q, {})
+    assert "not verified for this answer key" in bc.promotion_block(q, {})
     agree = {"blind_check": bc.judge(q, order, "ABCD"[order.index(1)])}
     assert bc.promotion_block(q, agree) is None
     edited = copy.deepcopy(q)
@@ -310,7 +310,7 @@ def test_promotion_publishes_only_checked_valid_questions(monkeypatch):
     assert data["correct_answer_format"] == data["top_level_correct_answer_format"] == "text"
     assert "correct_option_index" not in published
     errors = {f.get("staged_id") or f.get("id"): f["error"] for f in result["failures"]}
-    assert "no independent blind solve" in errors[WRONG]
+    assert "not verified for this answer key" in errors[WRONG]
     assert "[MARKUP] control character" in errors[TAB]
     assert "a reviewer must decide" in errors[BRACE]
     assert {r["id"] for r in sb.db["staged_questions"]} == {WRONG, TAB, BRACE}   # stay in staging
@@ -383,14 +383,13 @@ def test_review_endpoint_keeps_published_key_in_step_and_records_blind_decisions
         assert err.value.status_code == 400
     gen.api_update_staged_question(WRONG, Edit(approve=True, override_blind_check=True, reviewed_by="owner",
                                                review_notes="checked: 4 s is right for this variant"))
-    decided = saved["verification_data"]["blind_check"]
-    assert decided["reviewer"] == "owner" and decided["reviewer_approved_at"]
+    decided = saved["verification_data"]["key_review"]
+    assert decided["reviewer"] == "owner" and decided["approved_at"]
     assert bc.promotion_block(saved["question_data"], saved["verification_data"]) is None
-    sb.db["staged_questions"][0]["question_data"] = mcq(FLIGHT, "1 s")          # edited after the solve
-    sb.db["staged_questions"][0]["verification_data"] = row["verification_data"]
-    with pytest.raises(HTTPException) as err:
-        gen.api_update_staged_question(WRONG, Edit(approve=True, override_blind_check=True, reviewed_by="owner", review_notes="x"))
-    assert "run Blind check" in err.value.detail
+    # The decision applies to the version the reviewer saw: an edit afterwards voids it.
+    edited = copy.deepcopy(saved["question_data"])
+    edited["question_data"]["correct_answer"] = "1 s"
+    assert bc.promotion_block(edited, saved["verification_data"]) is not None
 
 
 def test_wizard_export_writes_one_text_key_and_single_backslashes(monkeypatch):
@@ -405,3 +404,118 @@ def test_wizard_export_writes_one_text_key_and_single_backslashes(monkeypatch):
     assert row["question_text"] == "Find $\\frac{t}{2}$" and markup_issues(row["question_data"]["options"][0]) == []
     with pytest.raises(ValueError):
         ss.insert_questions([{"question_type": "mcq", "question_text": "Find t", "options": labelled, "answer_key": "E"}], "wizard")
+
+
+# --------------------------------------------------------------------------- existing verification as the gate
+
+def _auditor_pass(sid, q, derived):
+    """A staged row after the existing auditor's verdict was applied (no blind check, no extra model)."""
+    row = staged(sid, q)
+    vbs.record_key_verification(row["verification_data"], q, True, derived)
+    return row
+
+
+def test_derived_answer_must_name_the_key():
+    q = mcq(FLIGHT, "2 s")
+    assert bc.derived_matches_key(q, "B") and bc.derived_matches_key(q, "(B)") and bc.derived_matches_key(q, "B) 2 s")
+    assert bc.derived_matches_key(q, "2 s")
+    assert not bc.derived_matches_key(q, "C") and not bc.derived_matches_key(q, "4 s") and not bc.derived_matches_key(q, "")
+    assert not bc.derived_matches_key(q, "Z") and not bc.derived_matches_key(q, "E")        # outside the options
+    tricky = mcq(["A force of 2 N", "B is larger", "neither", "both"], "B is larger")
+    assert bc.derived_matches_key(tricky, "B is larger") and not bc.derived_matches_key(tricky, "A force of 2 N")
+    tof = {"question_type": "tof", "question_text": "Range peaks at 45 degrees.", "question_data": {"correct_answer": "True"}}
+    assert bc.derived_matches_key(tof, "True") and bc.derived_matches_key(tof, "true.") and not bc.derived_matches_key(tof, "False")
+
+
+def test_existing_verification_pass_allows_publication_without_any_blind_solve(monkeypatch):
+    def no_model(*a, **k):
+        raise AssertionError("a model was called")
+    monkeypatch.setattr("backend.services.llm_providers.get_chat_client", no_model)          # no DeepSeek or any other call
+    monkeypatch.setattr(bc, "run_blind_check", no_model)
+    row = _auditor_pass(OK, mcq(FLIGHT, "2 s"), "B")
+    assert "blind_check" not in row["verification_data"]
+    sb, result = _promote(monkeypatch, [row])
+    assert result["promoted_count"] == 1 and result["failures"] == []
+    [published] = sb.db["questions"]
+    kv = published["verification_data"]["key_verification"]
+    assert kv["content_sha256"] == bc.db_content_sha256(published)       # what the database recomputes
+    assert not [c for c in sb.rpc_calls if c[0] == "approve_question_key"]
+
+
+def test_failed_missing_or_contradicting_verification_blocks_publication(monkeypatch):
+    failed = staged(OK, mcq(FLIGHT, "2 s"))
+    vbs.record_key_verification(failed["verification_data"], failed["question_data"], False, "B")   # auditor said no
+    missing = staged(WRONG, mcq(FLIGHT, "4 s"))
+    contradicts = _auditor_pass(TAB, mcq(FLIGHT, "4 s", "Same throw. Time to reach the top is"), "A")  # derived 1 s, key 4 s
+    unreadable = _auditor_pass(BRACE, mcq(FLIGHT, "2 s", "Time of flight again"), "")
+    sb, result = _promote(monkeypatch, [failed, missing, contradicts, unreadable])
+    assert result["promoted_count"] == 0 and sb.db["questions"] == []
+    errors = {f.get("staged_id") or f.get("id"): f["error"] for f in result["failures"]}
+    assert "not verified" in errors[OK] and "not verified" in errors[WRONG]
+    assert "a reviewer must decide" in errors[TAB] and "a reviewer must decide" in errors[BRACE]
+
+
+def test_verification_does_not_survive_an_edit_or_a_forged_record(monkeypatch):
+    q = mcq(FLIGHT, "2 s")
+    row = _auditor_pass(OK, q, "B")
+    assert bc.promotion_block(q, row["verification_data"]) is None
+    for edit in (lambda e: e["question_data"].__setitem__("correct_answer", "4 s"),               # key changed after the verdict
+                 lambda e: e["question_data"]["options"].__setitem__(3, "3.6 s"),                  # option changed
+                 lambda e: e.__setitem__("question_text", "A different question")):
+        edited = copy.deepcopy(q)
+        edit(edited)
+        assert "changed after verification" in bc.promotion_block(edited, row["verification_data"])
+    forged = {"key_verification": {"passed": True, "derived_matches_key": True, "derived_answer": "B"}}   # no fingerprint
+    assert bc.promotion_block(q, forged) is not None
+    wrong_key = mcq(FLIGHT, "4 s")
+    lying = {"key_verification": bc.verification_record(wrong_key, "B")}      # says the key matches; B is 2 s, the key 4 s
+    assert lying["key_verification"]["derived_matches_key"] is False and bc.promotion_block(wrong_key, lying) is not None
+    lying["key_verification"]["derived_matches_key"] = True                    # tampered flag: recomputed locally, still blocked
+    assert bc.promotion_block(wrong_key, lying) is not None
+
+
+def test_verdict_application_records_and_clears_the_evidence():
+    q = mcq(FLIGHT, "2 s")
+    vdata = vbs.apply_verification_result(None, True, "Verified.", "B")
+    vbs.record_key_verification(vdata, q, True, "B")
+    assert vdata["key_verification"]["derived_matches_key"] is True and vdata["key_verification"]["fingerprint"] == bc.content_fingerprint(q)
+    vdata["key_review"] = {"reviewer": "owner"}
+    vbs.record_key_verification(vdata, q, False, "C")                           # a later failed audit withdraws everything
+    assert "key_verification" not in vdata and "key_review" not in vdata
+    theory = {"question_type": "theory", "question_text": "Explain.", "question_data": {}}
+    vbs.record_key_verification(vdata, theory, True, "")
+    assert "key_verification" not in vdata                                      # only auto-graded types are gated
+
+
+def test_reviewer_decision_publishes_a_key_the_pipeline_did_not_confirm(monkeypatch):
+    from backend.routers import generation as gen
+    from backend.routers.generation import UpdateStagedQuestionRequest as Edit
+    from fastapi import HTTPException
+
+    q = mcq(FLIGHT, "4 s", "Same throw. Time to reach the top is")
+    row = _auditor_pass(WRONG, q, "A")                                          # auditor derived 1 s: contradicts the key
+    sb, saved = Supabase([row]), {}
+    monkeypatch.setattr(gen, "get_supabase_client", lambda: sb)
+    monkeypatch.setattr(gen, "update_staged_question", lambda staged_id, **kw: saved.update(kw) or True)
+    gen.api_update_staged_question(WRONG, Edit(approve=True, review_notes="Approved via Bulk Action"))   # plain approval
+    assert "a reviewer must decide" in bc.promotion_block(saved["question_data"], saved["verification_data"])
+    for bad in (Edit(approve=True, override_key_check=True, review_notes="checked"), Edit(approve=True, override_key_check=True, reviewed_by="owner")):
+        with pytest.raises(HTTPException) as err:
+            gen.api_update_staged_question(WRONG, bad)
+        assert err.value.status_code == 400
+    gen.api_update_staged_question(WRONG, Edit(approve=True, override_key_check=True, reviewed_by="owner", review_notes="variant: 4 s is right"))
+    assert bc.promotion_block(saved["question_data"], saved["verification_data"]) is None
+    sb2, result = _promote(monkeypatch, [{**row, "question_data": saved["question_data"], "verification_data": saved["verification_data"]}])
+    assert result["promoted_count"] == 1
+    [approval] = [a for n, a in sb2.rpc_calls if n == "approve_question_key"]       # recorded in the database by name
+    assert approval["p_reviewer"] == "owner" and "4 s is right" in approval["p_reason"]
+    # An edit after the decision voids it.
+    edited = copy.deepcopy(saved["question_data"])
+    edited["question_data"]["correct_answer"] = "2 s"
+    assert bc.promotion_block(edited, saved["verification_data"]) is not None
+    # A key the pipeline already confirmed needs no override.
+    good = _auditor_pass(OK, mcq(FLIGHT, "2 s"), "B")
+    sb.db["staged_questions"] = [good]
+    with pytest.raises(HTTPException) as err:
+        gen.api_update_staged_question(OK, Edit(approve=True, override_key_check=True, reviewed_by="owner", review_notes="x"))
+    assert "already confirmed" in err.value.detail

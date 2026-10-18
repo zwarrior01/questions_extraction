@@ -137,8 +137,10 @@ class UpdateStagedQuestionRequest(BaseModel):
     verified: Optional[bool] = None
     approve: Optional[bool] = False
     review_notes: Optional[str] = None
-    # Publishing a key the blind solver disagreed with is a separate, named decision:
-    # a plain (or bulk) approval never overrides a disagreement.
+    # Publishing a key the verification pipeline has not confirmed (or contradicted) is a separate,
+    # named decision: a plain (or bulk) approval never overrides it. override_blind_check is the
+    # older name of the same flag.
+    override_key_check: Optional[bool] = False
     override_blind_check: Optional[bool] = False
     reviewed_by: Optional[str] = None
 
@@ -908,17 +910,16 @@ def api_update_staged_question(staged_id: str, payload: UpdateStagedQuestionRequ
 
         verified = payload.verified
         if payload.approve:
-            from backend.services.blind_check import content_fingerprint
-            blind = v_data.get("blind_check")
-            if payload.override_blind_check:
+            from backend.services.blind_check import content_fingerprint, has_valid_verification
+            if payload.override_key_check or payload.override_blind_check:
                 if not (payload.reviewed_by or "").strip() or not (payload.review_notes or "").strip():
-                    raise HTTPException(status_code=400, detail="Overriding the blind check needs reviewed_by and review_notes (why the key is right)")
-                if not (isinstance(blind, dict) and not blind.get("agrees") and blind.get("fingerprint") == content_fingerprint(q_data)):
-                    raise HTTPException(status_code=400, detail="No current blind-check disagreement to override: run Blind check on this version first")
-                # A named reviewer has seen the blind solver's disagreement and accepts this key.
-                blind["reviewer_approved_at"] = datetime.utcnow().isoformat()
-                blind["reviewer"] = payload.reviewed_by.strip()
-                blind["reviewer_note"] = payload.review_notes.strip()
+                    raise HTTPException(status_code=400, detail="Overriding the key check needs reviewed_by and review_notes (why the key is right)")
+                if has_valid_verification(q_data, v_data):
+                    raise HTTPException(status_code=400, detail="The verification pipeline already confirmed this key; no override is needed")
+                # A named reviewer accepts this exact content as it is now.
+                v_data["key_review"] = {"reviewer": payload.reviewed_by.strip(), "note": payload.review_notes.strip(),
+                                        "approved_at": datetime.utcnow().isoformat(),
+                                        "fingerprint": content_fingerprint(q_data)}
             verified = True
             v_data["needs_human_review"] = False
             v_data["remarks"] = payload.review_notes or "Manually approved by human reviewer."

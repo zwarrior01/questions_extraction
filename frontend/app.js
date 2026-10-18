@@ -2645,14 +2645,18 @@ function initModal() {
             modal.style.display = 'none';
 
             const stagedId = q.staged_id || q.id;
-            // Keeping a key the blind solver disagreed with is a named decision with a reason.
-            const blind = (q.verification_data || {}).blind_check;
+            // Publishing a key the verification pipeline has not confirmed is a named decision with a reason.
+            const vd = q.verification_data || {};
+            const kv = vd.key_verification;
+            const blind = vd.blind_check;
             let override = {};
-            if (blind && !blind.agrees) {
-                const who = prompt(`The blind solver chose ${JSON.stringify(blind.answer || 'no option')}; the key is ${JSON.stringify(blind.key)}.\n`
-                    + 'To publish this key anyway, enter your name (leave empty to approve without publishing it):');
+            if (['mcq', 'tof'].includes(String(q.question_type || 'mcq').toLowerCase()) && !(kv && kv.passed && kv.derived_matches_key) && !(blind && blind.agrees)) {
+                const detail = kv && !kv.derived_matches_key
+                    ? `Verification derived ${JSON.stringify(kv.derived_answer || 'no answer')}; the key is ${JSON.stringify(kv.key)}.\n`
+                    : 'This answer key has not been confirmed by verification.\n';
+                const who = prompt(detail + 'To publish this key anyway, enter your name (leave empty to approve without publishing it):');
                 const why = who && who.trim() ? prompt('Why is the key right? This is recorded with your name.') : '';
-                if (who && who.trim() && why && why.trim()) override = { override_blind_check: true, reviewed_by: who.trim(), review_notes: why.trim() };
+                if (who && who.trim() && why && why.trim()) override = { override_key_check: true, reviewed_by: who.trim(), review_notes: why.trim() };
             }
             if (stagedId) {
                 try {

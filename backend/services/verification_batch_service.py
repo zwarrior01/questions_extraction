@@ -685,6 +685,16 @@ def _response_text(resp: Dict[str, Any]) -> str:
     return "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
 
 
+def record_key_verification(vdata: Dict[str, Any], q_data: Dict[str, Any], passed: bool, derived_answer: Any) -> None:
+    """Stores (or clears) the evidence the publication gate and the database accept for this
+    exact content: the auditor passed it and its own derived answer names the key."""
+    from backend.services.blind_check import BLIND_TYPES, question_type, verification_record
+    vdata.pop("key_verification", None)
+    vdata.pop("key_review", None)
+    if passed and question_type(q_data) in BLIND_TYPES:
+        vdata["key_verification"] = verification_record(q_data, derived_answer)
+
+
 def _apply_verdicts(client_sb, batch_id: str, all_ids: List[str], verdicts: Dict[str, Dict[str, Any]]) -> Dict[str, int]:
     """Writes verdicts to rows still locked by ``batch_id``; rows without a verdict are unlocked for retry."""
     stats = {"passed": 0, "failed": 0, "released": 0}
@@ -703,6 +713,7 @@ def _apply_verdicts(client_sb, batch_id: str, all_ids: List[str], verdicts: Dict
             vdata = apply_verification_result(row.get("verification_data"), passed,
                                               format_verdict_remarks(verdict), verdict["derived_answer"])
             q_data = apply_moderator_level(row.get("question_data") or {}, verdict.get("level"), vdata)
+            record_key_verification(vdata, q_data, passed, verdict.get("derived_answer"))
             _save_verification(client_sb, row, passed, vdata, q_data)
             stats["passed" if passed else "failed"] += 1
         except Exception as item_err:
@@ -1432,7 +1443,8 @@ def promote_verified_questions(
     mcq_shuffle_stats = {"shuffled": 0, "skipped": 0, "skip_reasons": []}
 
     from backend.services.question_quality import lint_question
-    from backend.services.blind_check import promotion_block, db_content_sha256, BLIND_TYPES
+    from backend.services.blind_check import (promotion_block, db_content_sha256, BLIND_TYPES,
+                                               has_valid_verification, has_key_review)
     needs_approval = []
     for r in eligible_rows:
         staged_id = str(r["id"])
@@ -1584,9 +1596,17 @@ def promote_verified_questions(
 
             # The blind solve (checked against the staged content by promotion_block) is tied to
             # the exact content published; the database accepts it only for that content.
+            # Same for the existing auditor's verdict (key_verification) and the optional blind solve.
+            content_sha = db_content_sha256(prod_row)
+            kv = vdata.get("key_verification") if raw_q_type in BLIND_TYPES else None
+            if isinstance(kv, dict) and has_valid_verification(outer, r.get("verification_data") or {}):
+                vdata["key_verification"] = {**kv, "content_sha256": content_sha}
+            else:
+                vdata.pop("key_verification", None)
             blind = vdata.get("blind_check") if raw_q_type in BLIND_TYPES else None
             if isinstance(blind, dict):
-                blind = vdata["blind_check"] = {**blind, "content_sha256": db_content_sha256(prod_row)}
+                blind = vdata["blind_check"] = {**blind, "content_sha256": content_sha}
+            review = vdata.get("key_review") if raw_q_type in BLIND_TYPES else None
 
             # Step d: the database's own publication check on the exact row (after LaTeX
             # normalisation), so a row the app cannot grade is never inserted.
@@ -1600,14 +1620,19 @@ def promote_verified_questions(
 
             production_id = ins_res.data[0].get("id")
             _link_question_subtopics(client_sb, production_id, [subtopic_id] + secondary_ids)
-            if isinstance(blind, dict) and not blind.get("agrees"):
+            override = None
+            if "key_verification" not in vdata:
+                if isinstance(review, dict) and has_key_review(outer, r.get("verification_data") or {}):
+                    override = (review.get("reviewer"), "reviewer accepted the key: " + (review.get("note") or ""))
+                elif isinstance(blind, dict) and not blind.get("agrees"):
+                    override = (blind.get("reviewer"), "blind solver disagreed; reviewer kept the key: " + (blind.get("reviewer_note") or ""))
+            if override:
                 # The database holds the row out of circulation until the reviewer's override
                 # is recorded there, by name (server key only).
                 try:
                     client_sb.rpc("approve_question_key", {
                         "p_question_id": production_id, "p_expected_revision": ins_res.data[0].get("revision") or 0,
-                        "p_reviewer": blind.get("reviewer"),
-                        "p_reason": "blind solver disagreed; reviewer kept the key: " + (blind.get("reviewer_note") or ""),
+                        "p_reviewer": override[0], "p_reason": override[1],
                     }).execute()
                 except Exception as approve_err:
                     needs_approval.append({"staged_id": staged_id, "production_id": production_id,
