@@ -6998,6 +6998,6 @@
 
     /* @@MORE@@ */
 
-    F.phys = { fmt };
+    F.phys = { fmt, given, figure, tx, ln, arr, dim, arc, box, ball, part, poly, ceiling, key, VALUES, frame };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);
