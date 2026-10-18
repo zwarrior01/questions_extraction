@@ -74,19 +74,22 @@ def order_blocks(blocks: list[dict], width: float) -> tuple[list[dict], dict]:
     Raw positioned text stays in pages.json even when this estimate is wrong.
     Two-column pages with full-width blocks require human page-preview review.
     """
-    left = [b for b in blocks if b['bbox'][0] < width * 0.46]
-    right = [b for b in blocks if b['bbox'][0] >= width * 0.46]
+    # PyMuPDF may group lines from both columns into one text block.
+    # Split into individual positioned lines before ordering.
+    lines = [{'bbox': ln['bbox'], 'lines': [ln]} for b in blocks for ln in b['lines']]
+    left = [b for b in lines if b['bbox'][0] < width * 0.46]
+    right = [b for b in lines if b['bbox'][0] >= width * 0.46]
     two = len(left) >= 3 and len(right) >= 2
     def sort(bs):
         return sorted(bs, key=lambda b: (b['bbox'][1], b['bbox'][0]))
     if two:
         # Do not silently reorder wide items; mark them for human checking.
-        wide = [b for b in blocks if b['bbox'][2] - b['bbox'][0] > width * .64]
+        wide = [b for b in lines if b['bbox'][2] - b['bbox'][0] > width * .64]
         result = sort(left) + sort(right)
     else:
         wide = []
-        result = sort(blocks)
-    original = [b['bbox'] for b in blocks]
+        result = sort(lines)
+    original = [b['bbox'] for b in lines]
     chosen = [b['bbox'] for b in result]
     return result, {'two_columns_detected': two,
                     'wide_blocks_on_two_column_page': len(wide),
@@ -101,7 +104,7 @@ def pages_from_pdf(doc: fitz.Document, output: Path) -> list[dict]:
     for i, page in enumerate(doc):
         blocks = block_data(page)
         ordered, order = order_blocks(blocks, page.rect.width)
-        text = '\n\n'.join('\n'.join(line['text'] for line in b['lines']) for b in ordered)
+        text = '\n'.join(line['text'] for b in ordered for line in b['lines'])
         all_lines = [line for b in blocks for line in b['lines']]
         # Preview every source page: confirms what the text layer actually missed.
         preview = previews / f'page_{i+1:02d}.png'
@@ -119,7 +122,8 @@ def pages_from_pdf(doc: fitz.Document, output: Path) -> list[dict]:
 def locate_headings(pages: list[dict], expected: list[str]) -> tuple[list[dict], list[str]]:
     heads = []
     for page in pages:
-        for b in page['blocks']:
+        reading_order, _ = order_blocks(page['blocks'], page['width'])
+        for b in reading_order:
             for line in b['lines']:
                 m = HEAD.match(line['text'])
                 if not m: continue
@@ -129,7 +133,7 @@ def locate_headings(pages: list[dict], expected: list[str]) -> tuple[list[dict],
                 if trailing and not re.search('[A-Za-z]', trailing): continue
                 heads.append({'number': number, 'title_fragment': trailing.strip(),
                               'page': page['page'], 'bbox': line['bbox']})
-    heads.sort(key=lambda h: (h['page'], h['bbox'][1], h['bbox'][0]))
+    # Heading candidates already follow estimated left-column-first reading order.
     present = {h['number'] for h in heads}
     missing = [n for n in expected if n not in present]
     return heads, missing
@@ -219,7 +223,8 @@ def figure_candidates(doc: fitz.Document, pages: list[dict], out: Path, kind: st
             right_column = bbox[0] >= w * .48
             x0 = 24 if left_column else w * .49
             x1 = w * .51 if left_column else w - 24
-            if p['order']['two_columns_detected'] is False:
+            spans_columns = bbox[2] - bbox[0] >= w * 0.42 or (bbox[0] < w * .4 and bbox[2] > w * .6)
+            if not p['order']['two_columns_detected'] or spans_columns:
                 x0, x1 = 24, w - 24
             # A 200-point rectangular candidate above caption; table region below.
             if family == 'figure':
