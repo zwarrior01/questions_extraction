@@ -1,0 +1,1565 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "dc50d588-8.5",
+ "status": "draft",
+ "generated_on": "2026-10-18",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 8 (Mechanical Properties of Solids), Section 8.5",
+ "chapter": {
+  "id": "dc50d588-a261-4d0e-a68c-5cff99b7cd20",
+  "number": 8,
+  "name": "Mechanical Properties of Solids",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "0c8b873a-3104-4b88-a0f0-182c7e8d5822",
+  "number": "8.5",
+  "name": "Elastic moduli"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "moduli": {
+   "label": "Three moduli",
+   "block": "ov-t1",
+   "tip": "Y (length), G (shape), B (volume)."
+  },
+  "young": {
+   "label": "Young's modulus",
+   "block": "yg-der",
+   "tip": "Y = FL/(AΔL); ΔL = FL/(AY)."
+  },
+  "compare-y": {
+   "label": "Comparing materials",
+   "block": "cm-p1",
+   "tip": "Steel needs 2000 N where aluminium needs 690 N."
+  },
+  "series-wires": {
+   "label": "Wires in a line",
+   "block": "wr-p1",
+   "tip": "Same tension if nothing hangs between; extensions add."
+  },
+  "compression-example": {
+   "label": "Human pyramid",
+   "block": "wr-ex2",
+   "tip": "Each femur compressed by 4.55 × 10⁻⁵ m."
+  },
+  "shear-modulus": {
+   "label": "Shear modulus",
+   "block": "sm-der",
+   "tip": "G = FL/(AΔx) = F/(Aθ); G ≈ Y/3."
+  },
+  "shear-example": {
+   "label": "Lead slab",
+   "block": "sm-ex1",
+   "tip": "Δx = 0.16 mm."
+  },
+  "bulk": {
+   "label": "Bulk modulus",
+   "block": "bk-fx",
+   "tip": "B = −p/(ΔV/V), positive."
+  },
+  "compressibility": {
+   "label": "Compressibility",
+   "block": "cp-fx",
+   "tip": "k = 1/B; gases ≫ liquids ≫ solids."
+  },
+  "ocean-example": {
+   "label": "Ocean floor",
+   "block": "cp-ex1",
+   "tip": "ΔV/V = 1.36%."
+  },
+  "poisson": {
+   "label": "Poisson's ratio",
+   "block": "po-fx",
+   "tip": "(Δd/d)/(ΔL/L); steel 0.28–0.30."
+  },
+  "elastic-energy": {
+   "label": "Elastic energy",
+   "block": "pe-der",
+   "tip": "U = ½Fl; u = ½σε."
+  },
+  "energy-area": {
+   "label": "Energy as area",
+   "block": "pe-p2",
+   "tip": "Triangle under the straight line."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "overview",
+   "id": "c46be674-7cb7-4b71-8b3c-3fbc3e62a0bd",
+   "name": "Overview of Elastic Moduli",
+   "blocks": [
+    {
+     "id": "ov-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The proportional region within the elastic limit (OA in Fig. 8.2) matters most for structural and manufacturing design. There, **stress ÷ strain is a constant, the modulus of elasticity**, characteristic of the material. Each kind of stress has its own modulus.",
+     "concepts": [
+      "moduli"
+     ]
+    },
+    {
+     "id": "blk-mod",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "mod",
+     "tool": "stress_body",
+     "params": {
+      "kind": "tension",
+      "F": 100000.0,
+      "d_mm": 20,
+      "L": 1,
+      "material": "steel",
+      "choose": [
+       "kind",
+       "material"
+      ]
+     },
+     "caption": "One body, three moduli. Tap stretch, shear or all round, then tap a material: the readout shows which modulus applies (Y, G or B) and its value from Tables 8.1–8.3. Play to load and unload.",
+     "concepts": [
+      "moduli"
+     ]
+    },
+    {
+     "id": "ov-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Stress",
+      "Strain",
+      "Modulus",
+      "Applies to"
+     ],
+     "rows": [
+      [
+       "Tensile or compressive, $\\sigma = F/A$",
+       "$\\Delta L/L$",
+       "Young's modulus $Y = \\dfrac{FL}{A\\,\\Delta L}$",
+       "Solids"
+      ],
+      [
+       "Shearing, $\\sigma_s = F/A$",
+       "$\\theta$ (pure shear)",
+       "Shear modulus $G = \\dfrac{F}{A\\theta}$",
+       "Solids"
+      ],
+      [
+       "Hydraulic, $p$",
+       "$\\Delta V/V$",
+       "Bulk modulus $B = -\\dfrac{p}{\\Delta V/V}$",
+       "Solids, liquids, gases"
+      ]
+     ],
+     "title": "Stress, strain and the elastic moduli (Table 8.4)",
+     "quick": "Y (length), G (shape), B (volume); only B applies to fluids.",
+     "concepts": [
+      "moduli"
+     ]
+    },
+    {
+     "id": "ov-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Tap {{mod.body|the body}} through the three kinds. Only **bulk modulus** is defined for liquids and gases too: **Young's and shear moduli are relevant only for solids**, because only solids have a length and a shape of their own.",
+     "concepts": [
+      "moduli"
+     ]
+    },
+    {
+     "id": "ov-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "ov-chk-q1",
+       "q": "Which modulus can be defined for a gas?",
+       "options": [
+        "bulk modulus",
+        "shear modulus",
+        "Young's modulus",
+        "none"
+       ],
+       "answer": 0,
+       "why": "Fluids have no shape or length of their own, but they have a volume."
+      },
+      {
+       "id": "ov-chk-q2",
+       "q": "The SI unit of every elastic modulus is:",
+       "options": [
+        "N m",
+        "N m$^{-1}$",
+        "it has none",
+        "N m$^{-2}$"
+       ],
+       "answer": 3,
+       "why": "Stress ÷ (unitless) strain: Pa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "young",
+   "id": "705598d5-2bd0-4b15-b34f-8727eff6d4bf",
+   "name": "Young's Modulus and Longitudinal Extension",
+   "blocks": [
+    {
+     "id": "yg-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Experiment shows that for a given material the **magnitude of the strain is the same whether the stress is tensile or compressive**.",
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "yg-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Young's modulus",
+     "text": "The ratio of **tensile (or compressive) stress** $\\sigma$ to the **longitudinal strain** $\\varepsilon$.",
+     "latex": "Y = \\frac{\\sigma}{\\varepsilon}\\qquad(8.7)",
+     "quick": "Y = longitudinal stress / longitudinal strain.",
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "yg-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Young's modulus in measured quantities",
+     "given": "$\\sigma = F/A$ (8.1), $\\varepsilon = \\Delta L/L$ (8.2)",
+     "steps": [
+      {
+       "latex": "Y = \\frac{F/A}{\\Delta L/L}",
+       "why": "substitute stress and strain"
+      },
+      {
+       "latex": "Y = \\frac{FL}{A\\,\\Delta L}",
+       "why": "simplify"
+      },
+      {
+       "latex": "\\Delta L = \\frac{FL}{AY}",
+       "why": "the extension, rearranged"
+      }
+     ],
+     "result": "Y = \\frac{FL}{A\\,\\Delta L}\\qquad(8.8)",
+     "quick": "$Y = FL/(A\\Delta L)$; $\\Delta L = FL/(AY)$.",
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "yg-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Extension of a rod or wire",
+     "latex": "\\Delta L = \\frac{FL}{AY}",
+     "where": [
+      [
+       "F",
+       "force along the length (N)"
+      ],
+      [
+       "L",
+       "original length (m)"
+      ],
+      [
+       "A",
+       "cross-section, $\\pi r^2$ for a round rod (m$^2$)"
+      ],
+      [
+       "Y",
+       "Young's modulus (Pa)"
+      ]
+     ],
+     "note": "The unit of Y is that of stress, N m$^{-2}$ (Pa), because strain has none.",
+     "quick": "$\\Delta L = FL/(AY)$: more force or length → more stretch; more area or $Y$ → less.",
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "blk-ex81",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "ex81",
+     "tool": "stress_body",
+     "params": {
+      "kind": "tension",
+      "F": 100000.0,
+      "d_mm": 20,
+      "L": 1.0,
+      "material": "steel"
+     },
+     "caption": "Example 8.1: a structural steel rod, radius 10 mm, length 1.0 m, stretched by 100 kN. Play to load it; change the force, diameter or length.",
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "yg-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 8.1** A structural steel rod has a radius of 10 mm and a length of 1.0 m. A 100 kN force stretches it along its length. Find (a) the stress, (b) the elongation and (c) the strain. ($Y = 2.0\\times10^{11}$ N m$^{-2}$)",
+     "steps": [
+      "Assume one end is clamped and $F$ acts at the other, along the rod. $A = \\pi r^2 = 3.14\\times(10^{-2})^2 = 3.14\\times10^{-4}$ m$^2$.",
+      "(a) Stress $= F/A = (100\\times10^3)/(3.14\\times10^{-4}) = 3.18\\times10^{8}$ N m$^{-2}$.",
+      "(b) $\\Delta L = (F/A)L/Y = (3.18\\times10^{8})(1)/(2\\times10^{11}) = 1.59\\times10^{-3}$ m $= 1.59$ mm.",
+      "(c) Strain $= \\Delta L/L = 1.59\\times10^{-3} = 0.16\\%$."
+     ],
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "yg-p2",
+     "type": "para",
+     "level": "core",
+     "text": "In the figure, {{ex81.strain-mark|the change in length}} is drawn much larger than 1.59 mm; the readout gives the true value. Halve the diameter and the stress, strain and $\\Delta L$ all become four times larger.",
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "yg-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Use the **radius** in $A = \\pi r^2$. Example 8.2 gives a **diameter** (3.0 mm), so $r = 1.5$ mm.",
+     "quick": "$A = \\pi r^2$, with $r = d/2$.",
+     "concepts": [
+      "young"
+     ]
+    },
+    {
+     "id": "yg-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "yg-chk-q1",
+       "q": "Two wires of the same material: the second has twice the length and twice the radius. Under the same load, its extension compared with the first is:",
+       "options": [
+        "the same",
+        "double",
+        "half",
+        "one quarter"
+       ],
+       "answer": 2,
+       "why": "$\\Delta L \\propto L/r^2 = 2/4 = 1/2$."
+      },
+      {
+       "id": "yg-chk-q2",
+       "q": "The Young's modulus of a wire depends on:",
+       "options": [
+        "its length",
+        "the material only",
+        "its cross-section",
+        "the load"
+       ],
+       "answer": 1,
+       "why": "$Y$ is a property of the material; $L$, $A$ and $F$ set $\\Delta L$, not $Y$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "compare-y",
+   "id": "b2530214-36c4-4ab4-aa2e-1789fbb9a222",
+   "name": "Comparing Young's Modulus of Materials",
+   "blocks": [
+    {
+     "id": "cm-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Substance",
+      "Density ρ (kg m$^{-3}$)",
+      "Young's modulus Y (10$^9$ N m$^{-2}$)",
+      "Ultimate strength σ$_u$ (10$^6$ N m$^{-2}$)",
+      "Yield strength σ$_y$ (10$^6$ N m$^{-2}$)"
+     ],
+     "rows": [
+      [
+       "Aluminium",
+       "2710",
+       "70",
+       "110",
+       "95"
+      ],
+      [
+       "Copper",
+       "8890",
+       "110",
+       "400",
+       "200"
+      ],
+      [
+       "Iron (wrought)",
+       "7800–7900",
+       "190",
+       "330",
+       "170"
+      ],
+      [
+       "Steel",
+       "7860",
+       "200",
+       "400",
+       "250"
+      ],
+      [
+       "Glass#",
+       "2190",
+       "65",
+       "50",
+       "—"
+      ],
+      [
+       "Concrete",
+       "2320",
+       "30",
+       "40",
+       "—"
+      ],
+      [
+       "Wood#",
+       "525",
+       "13",
+       "50",
+       "—"
+      ],
+      [
+       "Bone#",
+       "1900",
+       "9.4",
+       "170",
+       "—"
+      ],
+      [
+       "Polystyrene",
+       "1050",
+       "3",
+       "48",
+       "—"
+      ]
+     ],
+     "title": "Table 8.1 Young's moduli and yield strengths of some materials",
+     "caption": "# substance tested under compression",
+     "quick": "Steel 200, copper 110, aluminium 70, glass 65, bone 9.4 (× 10⁹ Pa).",
+     "concepts": [
+      "compare-y"
+     ]
+    },
+    {
+     "id": "cm-p1",
+     "type": "para",
+     "level": "core",
+     "text": "For **metals Young's moduli are large**: a large {{cmp.force|force}} produces only a small change in length. To stretch a thin **steel** wire of cross-section 0.1 cm$^2$ by 0.1% needs **2000 N**; aluminium, brass and copper wires of the same area need **690 N, 900 N and 1100 N**.",
+     "concepts": [
+      "compare-y"
+     ]
+    },
+    {
+     "id": "blk-cmp",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "cmp",
+     "tool": "stress_body",
+     "params": {
+      "kind": "tension",
+      "F": 2000,
+      "A": 1e-05,
+      "L": 1,
+      "material": "steel",
+      "choose": [
+       "material"
+      ]
+     },
+     "caption": "A wire of cross-section 0.1 cm$^2$ pulled by 2000 N. Tap a material: the same stress gives steel a strain of 0.1%, copper about 0.18%, aluminium nearly 0.3%.",
+     "concepts": [
+      "compare-y"
+     ]
+    },
+    {
+     "id": "cm-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Tap through the materials under {{cmp.body|the same wire}}: the larger $Y$, the smaller {{cmp.strain-mark|the stretch}}. So **steel is more elastic than copper, brass and aluminium**, and is preferred in heavy-duty machines and structures. **Wood, bone, concrete and glass** have rather small Young's moduli.",
+     "concepts": [
+      "compare-y"
+     ]
+    },
+    {
+     "id": "cm-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "At a fixed stress the strain is $\\sigma/Y$: **larger $Y$, smaller strain**. A steep stress–strain line means a large $Y$, which is **stiffness**, not the same as **strength** (glass has $Y$ close to aluminium's but a far smaller ultimate strength).",
+     "quick": "Large Y = stiff; strength is a different column of Table 8.1.",
+     "concepts": [
+      "compare-y"
+     ]
+    },
+    {
+     "id": "cm-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cm-chk-q1",
+       "q": "Under the same stress, which wire stretches least?",
+       "options": [
+        "steel",
+        "copper",
+        "aluminium",
+        "bone"
+       ],
+       "answer": 0,
+       "why": "Steel has the largest Y in Table 8.1."
+      },
+      {
+       "id": "cm-chk-q2",
+       "q": "Equal stresses act on steel ($Y = 200$ GPa) and aluminium ($Y = 70$ GPa) wires. The ratio of their strains, steel : aluminium, is about:",
+       "options": [
+        "1 : 1",
+        "1 : 3",
+        "20 : 7",
+        "7 : 20"
+       ],
+       "answer": 3,
+       "why": "Strain $= \\sigma/Y$, so the ratio is $70 : 200 = 7 : 20$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "wires",
+   "id": "0b986111-dbad-49a1-832b-0f284d39a756",
+   "name": "Longitudinal Deformation of Rods and Connected Wires",
+   "blocks": [
+    {
+     "id": "wr-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Real loads stretch or squeeze **several pieces** at once. For each piece use $\\Delta L = TL/(AY)$, where $T$ is the force that piece actually carries. Pieces **in a line** (end to end) carry the **same tension** if nothing hangs between them, and their extensions add.",
+     "concepts": [
+      "series-wires"
+     ]
+    },
+    {
+     "id": "blk-pair",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "pair",
+     "tool": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 2.2,
+        "d_mm": 3.0,
+        "material": "copper",
+        "name": "Copper"
+       },
+       {
+        "L": 1.6,
+        "d_mm": 3.0,
+        "material": "steel",
+        "name": "Steel"
+       }
+      ],
+      "F": 180
+     },
+     "caption": "Example 8.2: copper (2.2 m) and steel (1.6 m) wires, both 3.0 mm in diameter, joined end to end and loaded. Play to apply the load; both carry the same tension.",
+     "concepts": [
+      "series-wires"
+     ]
+    },
+    {
+     "id": "wr-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 8.2** A copper wire of length 2.2 m and a steel wire of length 1.6 m, both of diameter 3.0 mm, are connected end to end. Stretched by a load, the net elongation is 0.70 mm. Find the load. ($Y_c = 1.1\\times10^{11}$, $Y_s = 2.0\\times10^{11}$ N m$^{-2}$)",
+     "steps": [
+      "Same tension $W$ and same area $A$ in both, so $W/A = Y_c\\,\\Delta L_c/L_c = Y_s\\,\\Delta L_s/L_s$.",
+      "$\\dfrac{\\Delta L_c}{\\Delta L_s} = \\dfrac{Y_s}{Y_c}\\cdot\\dfrac{L_c}{L_s} = \\dfrac{2.0}{1.1}\\times\\dfrac{2.2}{1.6} = 2.5$.",
+      "$\\Delta L_c + \\Delta L_s = 7.0\\times10^{-4}$ m gives $\\Delta L_c = 5.0\\times10^{-4}$ m, $\\Delta L_s = 2.0\\times10^{-4}$ m.",
+      "$W = \\dfrac{AY_c\\Delta L_c}{L_c} = \\pi(1.5\\times10^{-3})^2\\times\\dfrac{(5.0\\times10^{-4})(1.1\\times10^{11})}{2.2} \\approx 1.8\\times10^{2}$ N."
+     ],
+     "concepts": [
+      "series-wires"
+     ]
+    },
+    {
+     "id": "wr-p2",
+     "type": "para",
+     "level": "core",
+     "text": "In the figure {{pair.wire-1|the copper wire}} stretches more than {{pair.wire-2|the steel wire}}: it is longer **and** has the smaller $Y$. Both carry {{pair.tension-1|the same tension}}, equal to {{pair.load|the load}}.",
+     "concepts": [
+      "series-wires"
+     ]
+    },
+    {
+     "id": "blk-pyr",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "pyr",
+     "tool": "human_pyramid",
+     "params": {
+      "M": 280,
+      "m": 60,
+      "L_cm": 50,
+      "r_cm": 2.0
+     },
+     "caption": "Example 8.3 (Fig. 8.4): the whole pyramid rests on the legs of the performer lying on his back. Play: the performers climb on and his thighbones are squeezed.",
+     "concepts": [
+      "compression-example"
+     ]
+    },
+    {
+     "id": "wr-ex2",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 8.3** In a human pyramid the total mass of the performers, tables and plaques is 280 kg; the performer at the bottom, lying on his back, has a mass of 60 kg. Each of his thighbones (femurs) is 50 cm long with an effective radius of 2.0 cm. By how much is each compressed? ($Y_{\\text{bone}} = 9.4\\times10^9$ N m$^{-2}$)",
+     "steps": [
+      "Mass supported by his legs $= 280 - 60 = 220$ kg; weight $= 220\\times9.8 = 2156$ N.",
+      "Each femur carries $\\tfrac12(2156) = 1078$ N; $A = \\pi(2\\times10^{-2})^2 = 1.26\\times10^{-3}$ m$^2$.",
+      "$\\Delta L = \\dfrac{FL}{YA} = \\dfrac{1078\\times0.5}{9.4\\times10^9\\times1.26\\times10^{-3}} = 4.55\\times10^{-5}$ m.",
+      "Fractional decrease $\\Delta L/L = 0.000091$, i.e. $0.0091\\%$: a very small change."
+     ],
+     "concepts": [
+      "compression-example"
+     ]
+    },
+    {
+     "id": "wr-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Watch {{pyr.load|the load on his legs}} grow as {{pyr.pyramid|the pyramid}} is built; {{pyr.femur|each femur}} carries half of it. {{pyr.bone|The magnified femur}} shows the compression, which in reality is less than a twentieth of a millimetre.",
+     "concepts": [
+      "compression-example"
+     ]
+    },
+    {
+     "id": "blk-f811",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "f811",
+     "tool": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 1.5,
+        "d_mm": 2.5,
+        "material": "steel",
+        "name": "Steel",
+        "m": 4.0
+       },
+       {
+        "L": 1.0,
+        "d_mm": 2.5,
+        "material": "brass",
+        "name": "Brass",
+        "m": 6.0
+       }
+      ]
+     },
+     "caption": "Fig. 8.11 (Exercise 8.5): a 4.0 kg mass hangs below the steel wire and a 6.0 kg mass below the brass wire. Play: the masses are hung on one at a time.",
+     "concepts": [
+      "series-wires"
+     ]
+    },
+    {
+     "id": "wr-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "When a mass hangs **between** two wires, the tensions differ: in Fig. 8.11 {{f811.wire-1|the steel wire}} carries **both** masses (10 kg, 98 N) while {{f811.wire-2|the brass wire}} carries only 6 kg (58.8 N). Play the figure: when only the lower mass is on, {{f811.tension-1|$T_1$}} and {{f811.tension-2|$T_2$}} are equal; hanging the 4 kg mass raises only $T_1$.",
+     "quick": "Each wire carries everything hanging below it.",
+     "concepts": [
+      "series-wires"
+     ]
+    },
+    {
+     "id": "wr-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "wr-chk-q1",
+       "q": "In Fig. 8.11, the tension in the upper steel wire is the weight of:",
+       "options": [
+        "4.0 kg",
+        "6.0 kg",
+        "10.0 kg",
+        "2.0 kg"
+       ],
+       "answer": 2,
+       "why": "It holds both masses."
+      },
+      {
+       "id": "wr-chk-q2",
+       "q": "Two wires of the same material and area, lengths L and 2L, are joined end to end and loaded. Their extensions are in the ratio:",
+       "options": [
+        "1 : 1",
+        "2 : 1",
+        "1 : 2",
+        "1 : 4"
+       ],
+       "answer": 2,
+       "why": "Same $T$, $A$, $Y$: $\\Delta L \\propto L$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "shear-modulus",
+   "id": "d1685c57-15bc-4527-a2e7-e969e27d30ad",
+   "name": "Shear Modulus and Modulus of Rigidity",
+   "blocks": [
+    {
+     "id": "sm-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Shear modulus (modulus of rigidity)",
+     "text": "The ratio of **shearing stress** to the corresponding **shearing strain**, written $G$.",
+     "quick": "G = shearing stress / shearing strain.",
+     "concepts": [
+      "shear-modulus"
+     ]
+    },
+    {
+     "id": "sm-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Shear modulus in measured quantities",
+     "given": "shearing stress $\\sigma_s = F/A$, shearing strain $= \\Delta x/L = \\theta$",
+     "steps": [
+      {
+       "latex": "G = \\frac{F/A}{\\Delta x/L} = \\frac{FL}{A\\,\\Delta x}",
+       "why": "(8.10)"
+      },
+      {
+       "latex": "G = \\frac{F/A}{\\theta} = \\frac{F}{A\\theta}",
+       "why": "(8.11), using strain $= \\theta$"
+      },
+      {
+       "latex": "\\sigma_s = G\\theta",
+       "why": "(8.12), Hooke's law for shear"
+      }
+     ],
+     "result": "\\Delta x = \\frac{FL}{AG}",
+     "quick": "$G = FL/(A\\Delta x) = F/(A\\theta)$; $\\sigma_s = G\\theta$.",
+     "concepts": [
+      "shear-modulus"
+     ]
+    },
+    {
+     "id": "sm-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Material",
+      "G (10$^9$ N m$^{-2}$ or GPa)"
+     ],
+     "rows": [
+      [
+       "Aluminium",
+       "25"
+      ],
+      [
+       "Brass",
+       "36"
+      ],
+      [
+       "Copper",
+       "42"
+      ],
+      [
+       "Glass",
+       "23"
+      ],
+      [
+       "Iron",
+       "70"
+      ],
+      [
+       "Lead",
+       "5.6"
+      ],
+      [
+       "Nickel",
+       "77"
+      ],
+      [
+       "Steel",
+       "84"
+      ],
+      [
+       "Tungsten",
+       "150"
+      ],
+      [
+       "Wood",
+       "10"
+      ]
+     ],
+     "title": "Table 8.2 Shear moduli of some common materials",
+     "quick": "G is generally less than Y; for most materials G ≈ Y/3.",
+     "concepts": [
+      "shear-modulus"
+     ]
+    },
+    {
+     "id": "sm-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The unit of $G$ is N m$^{-2}$ (Pa). Comparing Tables 8.1 and 8.2, the shear modulus is **generally less than Young's modulus**; for most materials $G \\approx Y/3$ (steel: 84 against 200 GPa).",
+     "concepts": [
+      "shear-modulus"
+     ]
+    },
+    {
+     "id": "blk-slab",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "slab",
+     "tool": "shear_slab",
+     "params": {
+      "F": 90000.0,
+      "side": 0.5,
+      "thickness": 0.1,
+      "material": "lead",
+      "choose": [
+       "material"
+      ]
+     },
+     "caption": "Example 8.4 (Fig. 8.5): a lead slab 50 cm square and 10 cm thick, riveted to the floor, with a shearing force on its narrow top face. Play to push and release; tap another material.",
+     "concepts": [
+      "shear-example"
+     ]
+    },
+    {
+     "id": "sm-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 8.4** A square lead slab of side 50 cm and thickness 10 cm is subject to a shearing force (on its narrow face) of $9.0\\times10^4$ N. The lower edge is riveted to the floor. How much will the upper edge be displaced? ($G_{\\text{lead}} = 5.6\\times10^9$ N m$^{-2}$)",
+     "steps": [
+      "The force is parallel to the narrow face, of area $A = 50\\ \\text{cm}\\times10\\ \\text{cm} = 0.5\\times0.1 = 0.05$ m$^2$.",
+      "Stress $= F/A = 9.0\\times10^4/0.05 = 1.80\\times10^6$ N m$^{-2}$.",
+      "Strain $= \\Delta x/L = $ stress$/G$, so $\\Delta x = (\\text{stress}\\times L)/G = (1.8\\times10^6\\times0.5)/(5.6\\times10^9)$.",
+      "$\\Delta x = 1.6\\times10^{-4}$ m $= 0.16$ mm.",
+      "(The book's working prints $9.4\\times10^4$ N in one line; its own stress $1.80\\times10^6$ N m$^{-2}$ and answer 0.16 mm follow from $9.0\\times10^4$ N.)"
+     ],
+     "concepts": [
+      "shear-example"
+     ]
+    },
+    {
+     "id": "sm-p2",
+     "type": "para",
+     "level": "core",
+     "text": "{{slab.force|The force}} acts along the top; {{slab.slab|the slab}} leans so that {{slab.displacement|the top edge moves by $\\Delta x$}} and the sides turn through {{slab.angle|$\\theta = \\Delta x/L$}}. $L$ is the height (50 cm); $A$ is the face the force acts **along**, not the face it acts on.",
+     "concepts": [
+      "shear-example"
+     ]
+    },
+    {
+     "id": "sm-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "In shear, $A$ is the area **parallel** to the {{slab.force|force}} (the face it slides), and $L$ is the distance **perpendicular** to it. Mixing these up is the commonest error in Example 8.4-type problems.",
+     "quick": "Shear: A parallel to F, L perpendicular to it.",
+     "concepts": [
+      "shear-example"
+     ]
+    },
+    {
+     "id": "sm-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sm-chk-q1",
+       "q": "Another name for the shear modulus is:",
+       "options": [
+        "Young's modulus",
+        "modulus of rigidity",
+        "bulk modulus",
+        "compressibility"
+       ],
+       "answer": 1,
+       "why": "Rigidity: resistance to change of shape."
+      },
+      {
+       "id": "sm-chk-q2",
+       "q": "For most materials the shear modulus G is about:",
+       "options": [
+        "Y/3",
+        "Y",
+        "3Y",
+        "Y/10"
+       ],
+       "answer": 0,
+       "why": "G ≈ Y/3, e.g. steel 84 GPa vs 200 GPa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bulk",
+   "id": "461f55eb-3808-43df-b9da-083cdd189702",
+   "name": "Bulk Modulus and Hydraulic Compression",
+   "blocks": [
+    {
+     "id": "bk-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A {{bkf.body|body}} submerged in a fluid undergoes a **hydraulic stress** (equal in magnitude to the hydraulic pressure) and its volume decreases, giving a **volume strain** $\\Delta V/V$ (8.5).",
+     "concepts": [
+      "bulk"
+     ]
+    },
+    {
+     "id": "bk-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Bulk modulus",
+     "text": "The ratio of **hydraulic stress** to the corresponding **hydraulic (volume) strain**.",
+     "latex": "B = -\\frac{p}{\\Delta V/V}\\qquad(8.12)",
+     "quick": "$B = -p/(\\Delta V/V)$; always positive.",
+     "concepts": [
+      "bulk"
+     ]
+    },
+    {
+     "id": "bk-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Bulk modulus",
+     "latex": "B = -\\frac{p}{\\Delta V/V}",
+     "where": [
+      [
+       "p",
+       "increase in pressure (the hydraulic stress)"
+      ],
+      [
+       "\\Delta V/V",
+       "fractional change in volume (negative under compression)"
+      ]
+     ],
+     "note": "An increase in pressure decreases the volume: $p$ positive, $\\Delta V$ negative, so $B > 0$ for a system in equilibrium. Unit: Pa.",
+     "quick": "$B = -p/(\\Delta V/V)$; the minus sign makes $B$ positive.",
+     "concepts": [
+      "bulk"
+     ]
+    },
+    {
+     "id": "blk-bkf",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "bkf",
+     "tool": "stress_body",
+     "params": {
+      "kind": "hydraulic",
+      "p": 100,
+      "material": "water",
+      "choose": [
+       "material"
+      ]
+     },
+     "caption": "A body under 100 MPa of fluid pressure. Tap a material: water shrinks by about 4.5%, glass by about 0.3%, steel by less than 0.1%.",
+     "concepts": [
+      "bulk"
+     ]
+    },
+    {
+     "id": "bk-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Tap through the materials: {{bkf.force|the same pressure}} squeezes {{bkf.body|water}} far more than glass or steel. The readout gives $\\Delta V/V = -p/B$ each time.",
+     "concepts": [
+      "bulk"
+     ]
+    },
+    {
+     "id": "bk-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The minus sign belongs to the **definition**, not to $B$. $B$ itself is always **positive**; it is $\\Delta V$ that is negative when $p$ rises.",
+     "quick": "$B$ is positive; $\\Delta V$ is negative.",
+     "concepts": [
+      "bulk"
+     ]
+    },
+    {
+     "id": "bk-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "bk-chk-q1",
+       "q": "The negative sign in $B = -p/(\\Delta V/V)$ shows that:",
+       "options": [
+        "B is negative",
+        "volume strain has a unit",
+        "the pressure is negative",
+        "an increase in pressure decreases the volume"
+       ],
+       "answer": 3,
+       "why": "$p > 0$ gives $\\Delta V < 0$; the sign keeps $B$ positive."
+      },
+      {
+       "id": "bk-chk-q2",
+       "q": "A liquid of bulk modulus $2\\times10^9$ Pa is put under an extra pressure of $2\\times10^7$ Pa. Its fractional change in volume is:",
+       "options": [
+        "$-10\\%$",
+        "$-0.1\\%$",
+        "$-1\\%$",
+        "$+1\\%$"
+       ],
+       "answer": 2,
+       "why": "$\\Delta V/V = -p/B = -0.01$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "compressibility",
+   "id": "0a905527-74f6-446f-a3cb-c57553b99802",
+   "name": "Compressibility and Material Comparisons",
+   "blocks": [
+    {
+     "id": "cp-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Compressibility",
+     "latex": "k = \\frac{1}{B} = -\\frac{1}{\\Delta p}\\times\\frac{\\Delta V}{V}\\qquad(8.13)",
+     "where": [
+      [
+       "k",
+       "compressibility (Pa$^{-1}$)"
+      ],
+      [
+       "\\Delta p",
+       "increase in pressure"
+      ]
+     ],
+     "quick": "Compressibility $k = 1/B$: fractional change in volume per unit increase in pressure.",
+     "concepts": [
+      "compressibility"
+     ]
+    },
+    {
+     "id": "cp-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "",
+      "Material",
+      "B (10$^9$ N m$^{-2}$ or GPa)"
+     ],
+     "rows": [
+      [
+       "Solids",
+       "Aluminium",
+       "72"
+      ],
+      [
+       "",
+       "Brass",
+       "61"
+      ],
+      [
+       "",
+       "Copper",
+       "140"
+      ],
+      [
+       "",
+       "Glass",
+       "37"
+      ],
+      [
+       "",
+       "Iron",
+       "100"
+      ],
+      [
+       "",
+       "Nickel",
+       "260"
+      ],
+      [
+       "",
+       "Steel",
+       "160"
+      ],
+      [
+       "Liquids",
+       "Water",
+       "2.2"
+      ],
+      [
+       "",
+       "Ethanol",
+       "0.9"
+      ],
+      [
+       "",
+       "Carbon disulphide",
+       "1.56"
+      ],
+      [
+       "",
+       "Glycerine",
+       "4.76"
+      ],
+      [
+       "",
+       "Mercury",
+       "25"
+      ],
+      [
+       "Gases",
+       "Air (at STP)",
+       "$1.0\\times10^{-4}$"
+      ]
+     ],
+     "title": "Table 8.3 Bulk moduli of some common materials",
+     "quick": "Solids ≫ liquids ≫ gases in B.",
+     "concepts": [
+      "compressibility"
+     ]
+    },
+    {
+     "id": "cp-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The bulk moduli of **solids are much larger than those of liquids**, which are again **much larger than that of gases** (air). So solids are the **least compressible** and gases the **most**: gases are about a **million times** more compressible than solids, and their compressibility varies with pressure and temperature.",
+     "concepts": [
+      "compressibility"
+     ]
+    },
+    {
+     "id": "cp-p2",
+     "type": "para",
+     "level": "core",
+     "text": "The reason is how tightly neighbours hold each other: **tight coupling between neighbouring atoms** in solids, weaker binding in liquids, and **very poor coupling** between gas molecules.",
+     "concepts": [
+      "compressibility"
+     ]
+    },
+    {
+     "id": "blk-ocean",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "ocean",
+     "tool": "stress_body",
+     "params": {
+      "kind": "hydraulic",
+      "p": 30,
+      "material": "water"
+     },
+     "caption": "Example 8.5: water at the bottom of the Indian Ocean, under 3000 m of water ($3\\times10^7$ N m$^{-2}$). Play to apply the pressure.",
+     "concepts": [
+      "ocean-example"
+     ]
+    },
+    {
+     "id": "cp-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "**Example 8.5** The average depth of the Indian Ocean is about 3000 m. Find the fractional compression $\\Delta V/V$ of water at the bottom. ($B_{\\text{water}} = 2.2\\times10^9$ N m$^{-2}$, $g = 10$ m s$^{-2}$)",
+     "steps": [
+      "Pressure of the 3000 m column: $p = h\\rho g = 3000\\times1000\\times10 = 3\\times10^{7}$ N m$^{-2}$.",
+      "$\\Delta V/V = $ stress$/B = (3\\times10^7)/(2.2\\times10^9) = 1.36\\times10^{-2}$, i.e. a **1.36%** compression."
+     ],
+     "concepts": [
+      "ocean-example"
+     ]
+    },
+    {
+     "id": "cp-p3",
+     "type": "para",
+     "level": "core",
+     "text": "In the figure, {{ocean.force|the pressure of the water above}} acts normally all round and {{ocean.body|the water at the bottom}} loses about 1.4% of its volume: small, which is why liquids are usually treated as incompressible.",
+     "concepts": [
+      "ocean-example"
+     ]
+    },
+    {
+     "id": "cp-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Example 8.5 quotes the **magnitude**, 1.36%. With signs, $\\Delta V/V = -1.36\\times10^{-2}$ (the volume decreases).",
+     "quick": "Magnitude 1.36%; with sign, $-1.36\\times10^{-2}$.",
+     "concepts": [
+      "ocean-example"
+     ]
+    },
+    {
+     "id": "cp-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cp-chk-q1",
+       "q": "Which is the most compressible?",
+       "options": [
+        "steel",
+        "air",
+        "mercury",
+        "water"
+       ],
+       "answer": 1,
+       "why": "Air has the smallest B, so the largest k = 1/B."
+      },
+      {
+       "id": "cp-chk-q2",
+       "q": "Solids are least compressible because:",
+       "options": [
+        "their atoms are tightly coupled to their neighbours",
+        "they are heavy",
+        "they have no volume strain",
+        "they have a definite colour"
+       ],
+       "answer": 0,
+       "why": "Tight interatomic coupling resists squeezing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "poisson",
+   "id": "c970cf0e-b754-4620-ba32-f23e02a26fdd",
+   "name": "Poisson's Ratio and Lateral Strain",
+   "blocks": [
+    {
+     "id": "po-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A deforming {{poi.force|force}} in one direction can produce strains in other directions too. Stretch a wire and it gets **longer and thinner**. The strain perpendicular to the applied force is the **lateral strain**.",
+     "concepts": [
+      "poisson"
+     ]
+    },
+    {
+     "id": "blk-poi",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "poi",
+     "tool": "stress_body",
+     "params": {
+      "kind": "tension",
+      "F": 100000.0,
+      "d_mm": 20,
+      "L": 1,
+      "material": "steel",
+      "poisson": 0.29
+     },
+     "caption": "A steel rod stretched along its length gets thinner. Play to load it; move Poisson's ratio and the readout gives the lateral strain.",
+     "concepts": [
+      "poisson"
+     ]
+    },
+    {
+     "id": "po-p2",
+     "type": "para",
+     "level": "core",
+     "text": "As {{poi.body|the rod}} lengthens by {{poi.strain-mark|$\\Delta L$}}, its diameter shrinks by $\\Delta d$. Simon Poisson found that, **within the elastic limit, lateral strain is directly proportional to longitudinal strain**.",
+     "concepts": [
+      "poisson"
+     ]
+    },
+    {
+     "id": "po-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Poisson's ratio",
+     "latex": "\\text{Poisson's ratio} = \\frac{\\Delta d/d}{\\Delta L/L} = \\frac{\\Delta d}{\\Delta L}\\times\\frac{L}{d}",
+     "where": [
+      [
+       "\\Delta d/d",
+       "lateral strain (contraction of the diameter)"
+      ],
+      [
+       "\\Delta L/L",
+       "longitudinal strain"
+      ]
+     ],
+     "note": "A ratio of two strains: no units or dimensions; depends only on the material. Steels 0.28–0.30; aluminium alloys about 0.33.",
+     "quick": "Poisson's ratio $= (\\Delta d/d)/(\\Delta L/L)$: a pure number.",
+     "concepts": [
+      "poisson"
+     ]
+    },
+    {
+     "id": "po-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "The steel rod of Example 8.1 (diameter 20 mm) has a longitudinal strain of $1.59\\times10^{-3}$. With Poisson's ratio 0.29, by how much does its diameter shrink?",
+     "steps": [
+      "Lateral strain $= 0.29\\times1.59\\times10^{-3} = 4.6\\times10^{-4}$.",
+      "$\\Delta d = 4.6\\times10^{-4}\\times20$ mm $\\approx 9\\times10^{-3}$ mm, about 9 micrometres."
+     ],
+     "concepts": [
+      "poisson"
+     ]
+    },
+    {
+     "id": "po-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Poisson's ratio is defined with the magnitudes of the two strains (NCERT). The diameter **decreases** while the length increases; one elastic constant ($Y$) cannot describe both, which is why Poisson's ratio is needed.",
+     "quick": "Two strains, two constants: Y and Poisson's ratio.",
+     "concepts": [
+      "poisson"
+     ]
+    },
+    {
+     "id": "po-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "po-chk-q1",
+       "q": "Poisson's ratio has the unit:",
+       "options": [
+        "N m$^{-2}$",
+        "m",
+        "N",
+        "none"
+       ],
+       "answer": 3,
+       "why": "It is a ratio of two strains."
+      },
+      {
+       "id": "po-chk-q2",
+       "q": "A wire with Poisson's ratio 0.3 has a longitudinal strain of 0.002. Its lateral strain is:",
+       "options": [
+        "0.0067",
+        "0.006",
+        "0.0006",
+        "0.3"
+       ],
+       "answer": 2,
+       "why": "$0.3\\times0.002 = 0.0006$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "elastic-energy",
+   "id": "8b714336-517a-4577-bdae-6b8591f70f44",
+   "name": "Elastic Potential Energy of a Stretched Wire",
+   "blocks": [
+    {
+     "id": "pe-p1",
+     "type": "para",
+     "level": "core",
+     "text": "When a wire is put under tensile stress, **work is done against the interatomic forces**. This work is stored in the wire as **elastic potential {{en.energy|energy}}**.",
+     "concepts": [
+      "elastic-energy"
+     ]
+    },
+    {
+     "id": "pe-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Energy stored in a stretched wire",
+     "given": "a wire of length $L$, area $A$, stretched by $l$; from (8.8) $F = YA\\,(l/L)$",
+     "steps": [
+      {
+       "latex": "dW = F\\,dl = \\frac{YA\\,l}{L}\\,dl",
+       "why": "work for a further small stretch dl"
+      },
+      {
+       "latex": "W = \\int_0^{l}\\frac{YA\\,l'}{L}\\,dl' = \\frac{YA}{2L}\\,l^2",
+       "why": "add up from 0 to l"
+      },
+      {
+       "latex": "W = \\tfrac12\\,Y\\left(\\frac{l}{L}\\right)^2 AL",
+       "why": "rearrange; AL is the volume"
+      },
+      {
+       "latex": "W = \\tfrac12\\times\\text{stress}\\times\\text{strain}\\times\\text{volume}",
+       "why": "since Y(l/L) = stress and l/L = strain"
+      }
+     ],
+     "result": "u = \\frac{U}{AL} = \\tfrac12\\,\\sigma\\varepsilon\\qquad(8.14)",
+     "quick": "$U = \\tfrac12 Fl$; per unit volume $u = \\tfrac12\\sigma\\varepsilon$.",
+     "concepts": [
+      "elastic-energy"
+     ]
+    },
+    {
+     "id": "blk-en",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "en",
+     "tool": "stress_strain",
+     "params": {
+      "curve": "points",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0038,
+        285
+       ],
+       [
+        0.004,
+        294
+       ],
+       [
+        0.0041,
+        296
+       ],
+       [
+        0.0042,
+        293
+       ],
+       [
+        0.0043,
+        286
+       ]
+      ],
+      "straight": 1,
+      "x": {
+       "label": "Strain",
+       "max": 0.0045,
+       "ticks": 0.001,
+       "scale": 1
+      },
+      "y": {
+       "label": "Stress (10⁶ N m⁻²)",
+       "max": 330,
+       "ticks": 50,
+       "scale": 1000000.0
+      },
+      "grid": true,
+      "at": 0.002,
+      "energy": true
+     },
+     "caption": "The energy stored per unit volume is the area under the straight part of the stress–strain graph, $\\tfrac12\\times$ stress $\\times$ strain. Play or move the strain.",
+     "concepts": [
+      "energy-area"
+     ]
+    },
+    {
+     "id": "pe-p2",
+     "type": "para",
+     "level": "core",
+     "text": "On the graph, {{en.energy|the shaded triangle}} under {{en.curve|the straight line}} up to {{en.point|the point}} has area $\\tfrac12\\sigma\\varepsilon$: the energy per unit volume. At strain 0.002 and stress $150\\times10^6$ N m$^{-2}$ that is $1.5\\times10^{5}$ J m$^{-3}$.",
+     "concepts": [
+      "energy-area"
+     ]
+    },
+    {
+     "id": "pe-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Elastic energy",
+     "latex": "U = \\tfrac12 F\\,l,\\qquad u = \\tfrac12\\sigma\\varepsilon = \\tfrac12 Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}",
+     "where": [
+      [
+       "U",
+       "energy stored in the whole wire"
+      ],
+      [
+       "u",
+       "energy per unit volume (J m$^{-3}$)"
+      ],
+      [
+       "l",
+       "extension"
+      ]
+     ],
+     "quick": "$U = \\tfrac12Fl$; $u = \\tfrac12\\sigma\\varepsilon = \\sigma^2/(2Y)$.",
+     "concepts": [
+      "elastic-energy"
+     ]
+    },
+    {
+     "id": "pe-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "The steel rod of Example 8.1 ($F = 100$ kN, extension 1.59 mm) is stretched slowly. How much energy does it store?",
+     "steps": [
+      "$U = \\tfrac12 F l = \\tfrac12\\times10^5\\times1.59\\times10^{-3} \\approx 80$ J.",
+      "Check per volume: $u = \\tfrac12\\sigma\\varepsilon = \\tfrac12(3.18\\times10^8)(1.59\\times10^{-3}) = 2.5\\times10^5$ J m$^{-3}$; volume $= 3.14\\times10^{-4}$ m$^3$, so $U \\approx 80$ J."
+     ],
+     "concepts": [
+      "elastic-energy"
+     ]
+    },
+    {
+     "id": "pe-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The stored {{en.energy|energy}} is $\\tfrac12Fl$, **not** $Fl$: the force grows from 0 to $F$ as the wire stretches, so the average force is $F/2$.",
+     "quick": "$U = \\tfrac12 Fl$, not $Fl$.",
+     "concepts": [
+      "elastic-energy"
+     ]
+    },
+    {
+     "id": "pe-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pe-chk-q1",
+       "q": "The elastic potential energy per unit volume of a stretched wire is:",
+       "options": [
+        "$\\sigma\\varepsilon$",
+        "$\\tfrac12\\sigma\\varepsilon$",
+        "$2\\sigma\\varepsilon$",
+        "$\\sigma/\\varepsilon$"
+       ],
+       "answer": 1,
+       "why": "Area of the triangle under the straight line."
+      },
+      {
+       "id": "pe-chk-q2",
+       "q": "A wire's extension is doubled (still elastic). The stored energy becomes:",
+       "options": [
+        "four times",
+        "double",
+        "half",
+        "unchanged"
+       ],
+       "answer": 0,
+       "why": "$U = \\frac{YA}{2L}l^2 \\propto l^2$."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$Y = \\dfrac{F/A}{\\Delta L/L} = \\dfrac{FL}{A\\Delta L}$; the same for tension and compression.",
+  "$G = \\dfrac{F}{A\\theta} = \\dfrac{FL}{A\\Delta x}$; $G \\approx Y/3$; $Y$ and $G$ apply only to solids.",
+  "$B = -\\dfrac{p}{\\Delta V/V} > 0$; compressibility $k = 1/B$; $B$: solids $\\gg$ liquids $\\gg$ gases.",
+  "Poisson's ratio $= \\dfrac{\\Delta d/d}{\\Delta L/L}$, no units (steel 0.28–0.30).",
+  "Elastic energy $U = \\tfrac12 Fl$; per unit volume $u = \\tfrac12\\sigma\\varepsilon$."
+ ]
+}

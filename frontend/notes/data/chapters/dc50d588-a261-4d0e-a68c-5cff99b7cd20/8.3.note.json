@@ -1,0 +1,249 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "dc50d588-8.3",
+ "status": "draft",
+ "generated_on": "2026-10-18",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 8 (Mechanical Properties of Solids), Section 8.3",
+ "chapter": {
+  "id": "dc50d588-a261-4d0e-a68c-5cff99b7cd20",
+  "number": 8,
+  "name": "Mechanical Properties of Solids",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "c77dab56-eb41-4701-abc7-9776a91bb070",
+  "number": "8.3",
+  "name": "Hooke's law"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "hooke": {
+   "label": "Hooke's law",
+   "block": "hk-fx",
+   "tip": "Stress ∝ strain for small deformations."
+  },
+  "modulus": {
+   "label": "Modulus of elasticity",
+   "block": "hk-d1",
+   "tip": "Stress/strain; a property of the material; Pa."
+  },
+  "wire-spring": {
+   "label": "A wire as a spring",
+   "block": "hk-der",
+   "tip": "k = YA/L."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "hooke",
+   "id": "2b028d43-1189-495e-9108-a583f7aba271",
+   "name": "Hooke's Law and Modulus of Elasticity",
+   "blocks": [
+    {
+     "id": "hk-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Stress and strain take different forms in the three situations of Fig. 8.1. In each, **for small deformations stress and strain are proportional**. This is **Hooke's law**.",
+     "concepts": [
+      "hooke"
+     ]
+    },
+    {
+     "id": "hk-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Hooke's law",
+     "latex": "\\text{stress} \\propto \\text{strain}\\quad\\Rightarrow\\quad \\text{stress} = k \\times \\text{strain}\\qquad(8.6)",
+     "where": [
+      [
+       "k",
+       "modulus of elasticity of the material (N m$^{-2}$ = Pa, since strain has no units)"
+      ]
+     ],
+     "quick": "Stress $= k\\times$ strain for small deformations; $k$ = modulus of elasticity.",
+     "concepts": [
+      "hooke",
+      "modulus"
+     ]
+    },
+    {
+     "id": "blk-hk",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "hk",
+     "tool": "stress_strain",
+     "params": {
+      "curve": "points",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.0038,
+        285
+       ],
+       [
+        0.004,
+        294
+       ],
+       [
+        0.0041,
+        296
+       ],
+       [
+        0.0042,
+        293
+       ],
+       [
+        0.0043,
+        286
+       ]
+      ],
+      "straight": 1,
+      "x": {
+       "label": "Strain",
+       "max": 0.0045,
+       "ticks": 0.001,
+       "scale": 1
+      },
+      "y": {
+       "label": "Stress (10⁶ N m⁻²)",
+       "max": 330,
+       "ticks": 50,
+       "scale": 1000000.0
+      },
+      "grid": true,
+      "at": 0.002
+     },
+     "caption": "Stress against strain for a wire (the curve of Exercise 8.2). Play: the load goes up in steps. On the straight part stress $\\propto$ strain; its slope is the modulus.",
+     "concepts": [
+      "hooke"
+     ]
+    },
+    {
+     "id": "hk-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Follow {{hk.point|the point}} up {{hk.curve|the curve}}: while it is on the **straight part**, doubling the stress doubles the strain and the slope (stress ÷ strain) stays the same, here about $7.5\\times10^{10}$ N m$^{-2}$. Beyond the straight part the law no longer holds.",
+     "concepts": [
+      "hooke",
+      "modulus"
+     ]
+    },
+    {
+     "id": "hk-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Modulus of elasticity",
+     "text": "The constant $k$ in stress $= k\\times$ strain: **stress divided by strain** in the proportional region. It is a property of the **material**, with the unit of stress (Pa).",
+     "quick": "Modulus = stress/strain on the straight part; unit Pa.",
+     "concepts": [
+      "modulus"
+     ]
+    },
+    {
+     "id": "hk-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Hooke's law is an **empirical law**: found by experiment and valid for most materials at small deformations. Some materials (rubber, the tissue of the aorta: Section 8.4) **do not** show this linear relationship.",
+     "concepts": [
+      "hooke"
+     ]
+    },
+    {
+     "id": "hk-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "A stretched wire behaves like a spring",
+     "given": "Hooke's law for a wire, $\\dfrac{F}{A} = Y\\dfrac{\\Delta L}{L}$ (Section 8.5)",
+     "steps": [
+      {
+       "latex": "F = \\left(\\frac{YA}{L}\\right)\\Delta L",
+       "why": "multiply both sides by A"
+      },
+      {
+       "latex": "F = k_s\\,\\Delta L,\\quad k_s = \\frac{YA}{L}",
+       "why": "the form of a spring law, F = kx"
+      }
+     ],
+     "result": "k_s = \\frac{YA}{L}",
+     "quick": "A wire acts as a spring of constant $k_s = YA/L$.",
+     "concepts": [
+      "wire-spring"
+     ]
+    },
+    {
+     "id": "hk-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "A steel wire ($Y = 2\\times10^{11}$ N m$^{-2}$) is 1.0 m long with a cross-section of 1.0 mm$^2$. What spring constant does it have, and how much does a 100 N load stretch it?",
+     "steps": [
+      "$k_s = YA/L = (2\\times10^{11})(1\\times10^{-6})/1.0 = 2\\times10^{5}$ N m$^{-1}$.",
+      "$\\Delta L = F/k_s = 100/(2\\times10^{5}) = 5\\times10^{-4}$ m $= 0.5$ mm (strain $5\\times10^{-4}$, well inside the straight part)."
+     ],
+     "concepts": [
+      "wire-spring"
+     ]
+    },
+    {
+     "id": "hk-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The **modulus** ($Y$, a property of the material) is not the **spring constant** of a particular wire ($k_s = YA/L$, which also depends on its size). Cutting a wire in half leaves $Y$ the same but doubles $k_s$.",
+     "quick": "Y belongs to the material; k = YA/L to the wire.",
+     "concepts": [
+      "wire-spring"
+     ]
+    },
+    {
+     "id": "hk-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "hk-chk-q1",
+       "q": "Hooke's law holds:",
+       "options": [
+        "only for small deformations, on the straight part of the stress–strain graph",
+        "for all deformations",
+        "only beyond the yield point",
+        "only for liquids"
+       ],
+       "answer": 0,
+       "why": "It is the proportional (linear) region."
+      },
+      {
+       "id": "hk-chk-q2",
+       "q": "A wire of spring constant $k$ is cut into two equal halves. Each half has spring constant:",
+       "options": [
+        "$k/2$",
+        "$k$",
+        "$4k$",
+        "$2k$"
+       ],
+       "answer": 3,
+       "why": "$k_s = YA/L$; halving $L$ doubles $k_s$."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Hooke's law: stress $\\propto$ strain for small deformations; stress $= k\\times$ strain (8.6).",
+  "$k$ = modulus of elasticity: stress ÷ strain, unit Pa, a property of the material.",
+  "Hooke's law is empirical: valid for most materials at small deformations.",
+  "Rubber and the tissue of the aorta do not obey it.",
+  "A wire acts as a spring of constant $k_s = YA/L$."
+ ]
+}

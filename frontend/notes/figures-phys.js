@@ -7279,7 +7279,7 @@
             const quiet = p.values === false, modText = quiet ? '' : tx(18, 34, `${p.material && typeof p.modulus !== 'number' ? nice(p.material) + ': ' : ''}${msym} = ${gnum(M)} GPa`, { size: 19, color: 'pencil' });
             const fl = (L0, L1) => L0 + (L1 - L0) * k;   // an arrow's length grows with the load
             if (p.kind === 'tension' || p.kind === 'compression') {
-                const top = 80, h = 140, rx = 32, d = magnify(c.strain, 8, 44) * (p.kind === 'tension' ? 1 : -1);
+                const top = 80, h = 140, rx = 32, d = magnify(c.dL, 8, 44) * (p.kind === 'tension' ? 1 : -1);   // ΔL itself: a longer rod stretches more
                 const thin = c.lateral != null ? rx * (1 - magnify(c.lateral, 0.03, 0.2)) : rx, x1 = 170, x2 = 370;
                 body += part(id, 'original', `${cylinder(x1, top, h, rx)}${dim(id, x1 - rx - 22, top, x1 - rx - 22, top + h)}${tx(x1 - rx - 30, top + h / 2 + 7, 'L', { anchor: 'end', size: 21 })}`);
                 body += part(id, 'body', `<g${R(id)}>${cylinder(x2, top, h + d, thin)}</g>`);
@@ -8009,7 +8009,7 @@
             return rows;
         },
         render(p, id, label) {
-            const c = this.compute(p), ws = p.wires, on = hwLoads(p).on, W = p.yield_MPa ? 520 : 460, H = 380, x = 150, y0 = 40, avail = 230 - 30 * ws.filter(w => typeof w.m === 'number').length;
+            const c = this.compute(p), ws = p.wires, on = hwLoads(p).on, W = p.yield_MPa ? 520 : 460, x = 150, y0 = 40, avail = 230 - 30 * ws.filter(w => typeof w.m === 'number').length;
             const tot = ws.reduce((a, w) => a + w.L, 0), sc = avail / tot, sub = ['₁', '₂', '₃'];
             let body = part(id, 'ceiling', ceiling(50, 250, y0)), y = y0, yOrig = y0, orig = '';
             ws.forEach((w, i) => {
@@ -8027,6 +8027,8 @@
                     y += 22; yOrig += 22;
                 }
             });
+            // as tall as the wires at their longest and their loads: fixed, so the figure does not jump while it plays
+            const H = Math.max(260, y0 + avail + 22 * ws.filter(w => typeof w.m === 'number').length + 14 * ws.length + (typeof p.F === 'number' ? 96 : 56));
             body += part(id, 'original', orig) + tx(18, H - 8, '┄ ends before stretching', { size: 15, color: 'pencil' });
             if (typeof p.F === 'number' && (on.F == null || on.F > 0.01)) body += part(id, 'load', `${arr(id, x, y, x, y + 54 * (on.F != null ? on.F : 1), 'a', 3)}${tx(x + 14, y + 44, giv(p, 'W', p.F, 'N'), { size: 20, color: 'a' })}`);
             if (p.yield_MPa) {

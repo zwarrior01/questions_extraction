@@ -1,0 +1,637 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "dc50d588-8.6",
+ "status": "draft",
+ "generated_on": "2026-10-18",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 8 (Mechanical Properties of Solids), Section 8.6",
+ "chapter": {
+  "id": "dc50d588-a261-4d0e-a68c-5cff99b7cd20",
+  "number": 8,
+  "name": "Mechanical Properties of Solids",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "b9627274-411e-4ac6-9e35-99077ff57c52",
+  "number": "8.6",
+  "name": "Applications of elastic behaviour of materials"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "design": {
+   "label": "Elasticity in design",
+   "block": "cr-p1",
+   "tip": "Columns, beams, supports, I-sections."
+  },
+  "rope-design": {
+   "label": "Crane rope",
+   "block": "cr-fx",
+   "tip": "A ≥ Mg/σ_y: r ≈ 1 cm for 10 t."
+  },
+  "safety": {
+   "label": "Safety margin",
+   "block": "cr-ex1",
+   "tip": "×10 in load → r ≈ 3 cm; braided wires."
+  },
+  "beam": {
+   "label": "Beam sag",
+   "block": "bm-fx",
+   "tip": "δ = Wl³/(4bd³Y)."
+  },
+  "depth": {
+   "label": "Depth beats breadth",
+   "block": "bm-ex1",
+   "tip": "On edge: sag ÷ 4 for b = 2d."
+  },
+  "buckling": {
+   "label": "Buckling",
+   "block": "bm-p3",
+   "tip": "A deep thin bar bows sideways."
+  },
+  "i-section": {
+   "label": "I-section",
+   "block": "bm-p4",
+   "tip": "Load-bearing flanges, depth, less weight."
+  },
+  "pillars": {
+   "label": "Pillars",
+   "block": "pl-p1",
+   "tip": "Distributed ends carry more load."
+  },
+  "mountain": {
+   "label": "Mountain height",
+   "block": "mt-der",
+   "tip": "h_max = σ/(ρg) ≈ 10 km."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "crane",
+   "id": "e8e95d82-26c8-44a1-9f65-2172a756d999",
+   "name": "Yield Strength, Cable Design, and Safety Factors",
+   "blocks": [
+    {
+     "id": "cr-p1",
+     "type": "para",
+     "level": "core",
+     "text": "All engineering designs need precise knowledge of elastic behaviour: the columns, beams and supports of a building depend on the **strength of the materials** used. Why do bridge beams have an **I** cross-section? Why does a heap of sand or a hill take a pyramidal shape? Structural engineering answers such questions with the ideas of this chapter.",
+     "concepts": [
+      "design"
+     ]
+    },
+    {
+     "id": "cr-p2",
+     "type": "para",
+     "level": "core",
+     "text": "A **crane** lifts loads on a thick metal rope pulled up by pulleys and motors. Suppose it must lift **10 tonnes** (1 metric ton = 1000 kg). The rope must **not be deformed permanently**, so the stress must stay **below the elastic limit**: for mild steel the {{crane.yield|yield}} strength is about $\\sigma_y = 300\\times10^6$ N m$^{-2}$ (Table 8.1).",
+     "concepts": [
+      "rope-design"
+     ]
+    },
+    {
+     "id": "cr-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Smallest safe cross-section",
+     "latex": "A \\geq \\frac{W}{\\sigma_y} = \\frac{Mg}{\\sigma_y}\\qquad(8.15)",
+     "where": [
+      [
+       "W = Mg",
+       "the load (N)"
+      ],
+      [
+       "\\sigma_y",
+       "yield strength of the rope's material"
+      ]
+     ],
+     "quick": "$A \\geq Mg/\\sigma_y$: the stress must stay below the yield strength.",
+     "concepts": [
+      "rope-design"
+     ]
+    },
+    {
+     "id": "blk-crane",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "crane",
+     "tool": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 10,
+        "d_mm": 20.5,
+        "material": "steel",
+        "name": "steel rope",
+        "m": 10000
+       }
+      ],
+      "yield_MPa": 300
+     },
+     "caption": "A steel rope holding 10 tonnes. Play to hang the load; move the diameter and the mass, and watch the stress against the yield strength.",
+     "concepts": [
+      "rope-design"
+     ]
+    },
+    {
+     "id": "cr-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "How thick must the crane's steel rope be to lift $10^4$ kg without permanent deformation? ($\\sigma_y = 300\\times10^6$ N m$^{-2}$)",
+     "steps": [
+      "$A \\geq \\dfrac{Mg}{\\sigma_y} = \\dfrac{(10^4)(9.8)}{300\\times10^6} = 3.3\\times10^{-4}$ m$^2$.",
+      "For a round rope, $\\pi r^2 = 3.3\\times10^{-4}$ gives $r \\approx 1$ cm.",
+      "A large **margin of safety** (about a factor of ten in the load) is usual, so a rope of radius about **3 cm** is recommended (ten times the area means $\\sqrt{10}\\approx3$ times the radius)."
+     ],
+     "concepts": [
+      "rope-design",
+      "safety"
+     ]
+    },
+    {
+     "id": "cr-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Move the diameter: below about 20 mm {{crane.yield|the stress passes the yield strength}} and the rope would stretch for good; {{crane.tension-1|the tension}} is the same $Mg$ whatever the thickness, only the stress changes.",
+     "concepts": [
+      "rope-design"
+     ]
+    },
+    {
+     "id": "cr-p4",
+     "type": "para",
+     "level": "core",
+     "text": "A single wire 3 cm in radius would practically be a **rigid rod**. Ropes are therefore made of **many thin wires braided together**, like a pigtail, for **ease of manufacture, flexibility and strength**.",
+     "concepts": [
+      "safety"
+     ]
+    },
+    {
+     "id": "cr-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The safety factor of ten is in the **load**, so the area goes up ten times and the radius only $\\sqrt{10}\\approx3.2$ times: 1 cm becomes about 3 cm, not 10 cm.",
+     "quick": "10× load margin → 10× area → ≈3× radius.",
+     "concepts": [
+      "safety"
+     ]
+    },
+    {
+     "id": "cr-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cr-chk-q1",
+       "q": "A rope's cross-section is chosen so that the stress stays below its:",
+       "options": [
+        "yield strength",
+        "density",
+        "Young's modulus",
+        "Poisson's ratio"
+       ],
+       "answer": 0,
+       "why": "Above the yield strength the rope is permanently deformed."
+      },
+      {
+       "id": "cr-chk-q2",
+       "q": "To carry four times the load at the same stress, a rope's radius must be multiplied by:",
+       "options": [
+        "4",
+        "$\\sqrt2$",
+        "16",
+        "2"
+       ],
+       "answer": 3,
+       "why": "Area $\\propto$ load, so $r \\propto \\sqrt{\\text{load}}$: $\\sqrt4 = 2$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "beams",
+   "id": "1a91b2e6-6e9c-46c0-813b-6e043cda2972",
+   "name": "Beam Deflection, Buckling, and I-Sections",
+   "blocks": [
+    {
+     "id": "bm-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A **bridge** must carry its traffic, the force of the wind and its own weight; **buildings** use {{beam.beam|beams}} and columns. In both, the **bending of a beam under a load** is of prime importance: the beam must not bend too much or break.",
+     "concepts": [
+      "beam"
+     ]
+    },
+    {
+     "id": "blk-beam",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "beam",
+     "tool": "beam_bending",
+     "params": {
+      "W": 500,
+      "l": 1.0,
+      "b": 0.04,
+      "d": 0.02,
+      "material": "steel",
+      "choose": [
+       "material",
+       "flip"
+      ]
+     },
+     "caption": "Fig. 8.6: a bar supported near its ends and loaded at the centre. Play to hang the load. Move W, the depth, the span and the breadth; tap “stand it on edge” to turn the same bar round.",
+     "concepts": [
+      "beam"
+     ]
+    },
+    {
+     "id": "bm-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Sag of a beam loaded at the centre",
+     "latex": "\\delta = \\frac{W\\,l^3}{4\\,b\\,d^3\\,Y}\\qquad(8.16)",
+     "where": [
+      [
+       "W",
+       "load at the centre"
+      ],
+      [
+       "l",
+       "length (span) between the supports"
+      ],
+      [
+       "b",
+       "breadth"
+      ],
+      [
+       "d",
+       "depth"
+      ],
+      [
+       "Y",
+       "Young's modulus"
+      ]
+     ],
+     "note": "It can be derived with what you know and a little calculus.",
+     "quick": "$\\delta = Wl^3/(4bd^3Y)$: sag falls as $d^3$, only as $b$.",
+     "concepts": [
+      "beam"
+     ]
+    },
+    {
+     "id": "bm-p2",
+     "type": "para",
+     "level": "core",
+     "text": "To reduce {{beam.sag|the sag $\\delta$}} for a given load: use a material with a **large $Y$**; keep {{beam.span|the span $l$}} short ($\\delta \\propto l^3$); and increase {{beam.depth|the depth $d$}} rather than the breadth, since $\\delta \\propto d^{-3}$ but only $b^{-1}$. Tap **stand it on edge**: {{beam.section|the same bar}} with $b$ and $d$ swapped sags **four times less** here.",
+     "concepts": [
+      "beam",
+      "depth"
+     ]
+    },
+    {
+     "id": "bm-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "A bar 4 cm wide and 2 cm deep sags by $\\delta$ under a centre load. By how much does it sag if it is turned so that it is 2 cm wide and 4 cm deep?",
+     "steps": [
+      "$\\delta \\propto \\dfrac{1}{bd^3}$: flat, $bd^3 = 4\\times2^3 = 32$; on edge, $bd^3 = 2\\times4^3 = 128$.",
+      "The sag becomes $\\delta\\times32/128 = \\delta/4$. Same material, same amount of steel, a quarter of the bending."
+     ],
+     "concepts": [
+      "depth"
+     ]
+    },
+    {
+     "id": "blk-bk",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "bk",
+     "tool": "beam_section",
+     "params": {
+      "shape": "thin"
+     },
+     "caption": "Fig. 8.7(b): a deep, thin bar. Play: the load on top grows; past a critical load the bar suddenly bows out sideways: it buckles.",
+     "concepts": [
+      "buckling"
+     ]
+    },
+    {
+     "id": "bm-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Depth is not free: a **deep, thin bar** may bend sideways unless {{bk.load|the load}} is exactly in the right place (hard to arrange on a bridge with moving traffic). The bar {{bk.buckled|bows out}}: this is **buckling**.",
+     "concepts": [
+      "buckling"
+     ]
+    },
+    {
+     "id": "blk-isec",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "isec",
+     "tool": "beam_section",
+     "params": {
+      "shape": "i_section",
+      "b": 10,
+      "d": 20,
+      "web": 1.5,
+      "flange": 2,
+      "meter": true,
+      "choose": [
+       "shape"
+      ]
+     },
+     "caption": "Fig. 8.7(c): the I-section, against a solid block of the same breadth and depth. Tap solid bar / I-section and move b and d.",
+     "concepts": [
+      "i-section"
+     ]
+    },
+    {
+     "id": "bm-p4",
+     "type": "para",
+     "level": "core",
+     "text": "The common compromise is the **{{isec.section|I-section}}**: wide flanges give a **large load-bearing surface**, and the depth prevents bending. With most of the material far from the middle it keeps {{isec.stiffness|most of the stiffness}} of a solid block for {{isec.weight|a fraction of its weight}}, so it **reduces the weight without sacrificing strength, and so the cost**. Railway tracks and girders use it.",
+     "concepts": [
+      "i-section"
+     ]
+    },
+    {
+     "id": "bm-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Change",
+      "Effect on the sag δ"
+     ],
+     "rows": [
+      [
+       "Double the load W",
+       "δ doubles"
+      ],
+      [
+       "Double the span l",
+       "δ × 8"
+      ],
+      [
+       "Double the breadth b",
+       "δ ÷ 2"
+      ],
+      [
+       "Double the depth d",
+       "δ ÷ 8"
+      ],
+      [
+       "Steel (200 GPa) instead of aluminium (70 GPa)",
+       "δ ÷ 2.9"
+      ]
+     ],
+     "title": "How the sag of a beam responds",
+     "quick": "Depth and span enter cubed; breadth and Y only to the first power.",
+     "concepts": [
+      "beam",
+      "depth"
+     ]
+    },
+    {
+     "id": "bm-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "bm-chk-q1",
+       "q": "To reduce the sag of a beam most effectively for a given amount of material, one should increase its:",
+       "options": [
+        "breadth",
+        "length",
+        "depth",
+        "load"
+       ],
+       "answer": 2,
+       "why": "$\\delta \\propto d^{-3}$."
+      },
+      {
+       "id": "bm-chk-q2",
+       "q": "If the span of a centrally loaded beam is halved, its sag becomes:",
+       "options": [
+        "half",
+        "one eighth",
+        "one quarter",
+        "double"
+       ],
+       "answer": 1,
+       "why": "$\\delta \\propto l^3$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pillars",
+   "id": "f92801be-991c-48ac-8112-79d25783e41d",
+   "name": "Columns and Structural Load Distribution",
+   "blocks": [
+    {
+     "id": "blk-pil",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "pil",
+     "tool": "pillar",
+     "params": {
+      "ends": "compare",
+      "W": 500,
+      "D": 0.5
+     },
+     "caption": "Fig. 8.8: a pillar with rounded ends and one with distributed ends, under the same load. Play to load them; the bars show the stress where each meets the floor.",
+     "concepts": [
+      "pillars"
+     ]
+    },
+    {
+     "id": "pl-p1",
+     "type": "para",
+     "level": "core",
+     "text": "{{pil.pillar|Pillars}} and columns are common in buildings and bridges. A pillar with {{pil.ends|rounded ends}} supports **less {{pil.load|load}}** than one with **distributed (spread-out) ends**. A rounded end meets the floor over {{pil.contact|a small patch}}, so the same load produces a far larger stress there; flared ends spread {{pil.stress|the floor's push}} over a large area.",
+     "concepts": [
+      "pillars"
+     ]
+    },
+    {
+     "id": "pl-p2",
+     "type": "para",
+     "level": "core",
+     "text": "The precise design of a bridge or building must also take into account the **conditions under which it will function, the cost over a long period, and the reliability of the available material**.",
+     "concepts": [
+      "pillars"
+     ]
+    },
+    {
+     "id": "pl-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "In the figure, the shaft is 0.5 m across; a rounded end touches over a patch 0.15 m across and a distributed end over 1.0 m. Compare the stresses at the ends under 500 kN.",
+     "steps": [
+      "Rounded: $A = \\pi(0.075)^2 = 1.77\\times10^{-2}$ m$^2$, stress $= 5\\times10^5/1.77\\times10^{-2} \\approx 2.8\\times10^7$ Pa.",
+      "Distributed: $A = \\pi(0.5)^2 = 0.785$ m$^2$, stress $\\approx 6.4\\times10^5$ Pa.",
+      "About **44 times** less stress under the distributed end: it can carry far more load before the material fails."
+     ],
+     "concepts": [
+      "pillars"
+     ]
+    },
+    {
+     "id": "pl-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "pl-chk-q1",
+       "q": "A pillar with distributed ends supports more load than one with rounded ends because:",
+       "options": [
+        "its ends spread the load over a larger area",
+        "it is heavier",
+        "it has a larger Young's modulus",
+        "it is shorter"
+       ],
+       "answer": 0,
+       "why": "Larger bearing area, smaller stress."
+      },
+      {
+       "id": "pl-chk-q2",
+       "q": "At the same load, halving the bearing area at a pillar's end makes the stress there:",
+       "options": [
+        "half",
+        "the same",
+        "four times",
+        "double"
+       ],
+       "answer": 3,
+       "why": "Stress = F/A."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "mountain",
+   "id": "ffd81ae2-f4f3-45a1-a4ad-a1419b9ae8d2",
+   "name": "Mountain Height and Shearing Strength of Rock",
+   "blocks": [
+    {
+     "id": "mt-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Why is the highest {{mt.mountain|mountain}} on Earth only about 10 km high? The **elastic properties of rock** give the answer. A mountain's {{mt.base|base}} is not under uniform compression; it suffers a **shearing {{mt.stress|stress}}** under which rock can **flow**. The stress from all the material above must stay below the **critical shearing stress** of the rock.",
+     "concepts": [
+      "mountain"
+     ]
+    },
+    {
+     "id": "blk-mt",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "mt",
+     "tool": "mountain",
+     "params": {
+      "sigma": 3,
+      "rho": 3000
+     },
+     "caption": "Play: the mountain grows until the stress at its base, hρg, reaches the elastic limit of rock. Move the rock's elastic limit and density.",
+     "concepts": [
+      "mountain"
+     ]
+    },
+    {
+     "id": "mt-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "The highest a mountain can be",
+     "given": "a mountain of height $h$ and density $\\rho$; the sides are free, so the shear at the base is about $h\\rho g$",
+     "steps": [
+      {
+       "latex": "\\frac{F}{A} = h\\rho g",
+       "why": "weight per unit area at the base"
+      },
+      {
+       "latex": "h\\rho g = 30\\times10^{7}\\ \\text{N m}^{-2}",
+       "why": "set equal to the elastic limit of a typical rock"
+      },
+      {
+       "latex": "h = \\frac{30\\times10^{7}}{(3\\times10^{3})(10)}",
+       "why": "with $\\rho = 3\\times10^3$ kg m$^{-3}$, $g = 10$ m s$^{-2}$"
+      }
+     ],
+     "result": "h_{\\max} = 10^4\\ \\text{m} = 10\\ \\text{km}",
+     "quick": "$h_{\\max} = \\sigma/(\\rho g) \\approx 10$ km.",
+     "concepts": [
+      "mountain"
+     ]
+    },
+    {
+     "id": "mt-p2",
+     "type": "para",
+     "level": "core",
+     "text": "As {{mt.mountain|the mountain}} grows, {{mt.stress|the stress at its base}} rises in proportion; at {{mt.limit|about 10 km}} it reaches the elastic limit and {{mt.base|the base}} starts to flow. That is a little above {{mt.everest|Mt. Everest}} (8.85 km).",
+     "concepts": [
+      "mountain"
+     ]
+    },
+    {
+     "id": "mt-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "This is **not** a case of pressure or bulk compression: the material at the bottom is pushed down from above while the sides are free, so there is a **shear** component, approximately $h\\rho g$ itself.",
+     "quick": "Base of a mountain: shear, not hydraulic compression.",
+     "concepts": [
+      "mountain"
+     ]
+    },
+    {
+     "id": "mt-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "mt-chk-q1",
+       "q": "The stress at the base of a mountain of height h and density ρ is about:",
+       "options": [
+        "$\\rho g/h$",
+        "$h/\\rho g$",
+        "$h\\rho g$",
+        "$h\\rho$"
+       ],
+       "answer": 2,
+       "why": "Weight of the column per unit area."
+      },
+      {
+       "id": "mt-chk-q2",
+       "q": "On a planet with half Earth's g (same rock), the highest possible mountain would be about:",
+       "options": [
+        "5 km",
+        "20 km",
+        "10 km",
+        "40 km"
+       ],
+       "answer": 1,
+       "why": "$h_{\\max} = \\sigma/(\\rho g) \\propto 1/g$."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Crane rope: $A \\geq Mg/\\sigma_y$ ($3.3\\times10^{-4}$ m$^2$, $r \\approx 1$ cm for 10 t); with a safety margin $r \\approx 3$ cm; braided wires.",
+  "Beam: $\\delta = \\dfrac{Wl^3}{4bd^3Y}$; depth matters most ($d^3$), then span ($l^3$).",
+  "Deep thin bars buckle; the I-section gives depth and flanges with less weight.",
+  "Pillars with distributed ends carry more load than rounded ones.",
+  "Mountains: $h\\rho g \\leq$ elastic limit of rock, so $h_{\\max} \\approx 10$ km."
+ ]
+}

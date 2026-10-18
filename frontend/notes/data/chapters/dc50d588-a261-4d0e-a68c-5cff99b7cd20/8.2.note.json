@@ -1,0 +1,670 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "dc50d588-8.2",
+ "status": "draft",
+ "generated_on": "2026-10-18",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 8 (Mechanical Properties of Solids), Section 8.2",
+ "chapter": {
+  "id": "dc50d588-a261-4d0e-a68c-5cff99b7cd20",
+  "number": 8,
+  "name": "Mechanical Properties of Solids",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "9e58c6b1-01c9-4b69-9d34-f2b6ad2c484b",
+  "number": "8.2",
+  "name": "Stress and strain"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "restoring-force": {
+   "label": "Restoring force",
+   "block": "st-p1",
+   "tip": "Equal and opposite to the applied force in equilibrium."
+  },
+  "stress": {
+   "label": "Stress",
+   "block": "st-fx",
+   "tip": "F/A; pascal; [ML⁻¹T⁻²]."
+  },
+  "three-kinds": {
+   "label": "Three kinds of stress",
+   "block": "st-t1",
+   "tip": "Longitudinal, shearing, hydraulic."
+  },
+  "longitudinal-stress": {
+   "label": "Longitudinal stress",
+   "block": "lo-d1",
+   "tip": "Tensile or compressive; forces normal to the section."
+  },
+  "longitudinal-strain": {
+   "label": "Longitudinal strain",
+   "block": "lo-fx",
+   "tip": "ΔL/L, no units."
+  },
+  "shear-stress": {
+   "label": "Shearing stress",
+   "block": "sh-p1",
+   "tip": "Forces parallel to the faces."
+  },
+  "shear-strain": {
+   "label": "Shearing strain",
+   "block": "sh-fx",
+   "tip": "Δx/L = tan θ ≈ θ."
+  },
+  "hydraulic-stress": {
+   "label": "Hydraulic stress",
+   "block": "hy-d1",
+   "tip": "Equals the fluid pressure; shape unchanged."
+  },
+  "volume-strain": {
+   "label": "Volume strain",
+   "block": "hy-fx",
+   "tip": "ΔV/V, no units."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "stress",
+   "id": "877ae086-6870-4960-bb32-1074bc80ad50",
+   "name": "Restoring Force, Stress, and Its Units",
+   "blocks": [
+    {
+     "id": "st-p1",
+     "type": "para",
+     "level": "core",
+     "text": "When {{sb.force|forces}} act on a {{sb.body|body}} that **stays in static equilibrium**, the body is deformed a little (how much depends on the material and the size of the force). Inside it, **{{sb.restoring|restoring}} forces** develop that are **equal in magnitude and opposite** to the applied force, just as stretched bonds pull back in Section 8.1.",
+     "concepts": [
+      "restoring-force"
+     ]
+    },
+    {
+     "id": "blk-sb",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "sb",
+     "tool": "stress_body",
+     "params": {
+      "kind": "tension",
+      "F": 100000.0,
+      "d_mm": 20,
+      "L": 1,
+      "material": "steel",
+      "atoms": true,
+      "choose": [
+       "kind"
+      ]
+     },
+     "caption": "A rod pulled by two equal and opposite forces. Play: the load goes on, the bonds inside stretch and pull back, then the load comes off and the rod springs back. Tap stretch, squeeze, shear or all round to see the other kinds of stress.",
+     "concepts": [
+      "restoring-force",
+      "stress"
+     ]
+    },
+    {
+     "id": "st-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Watch {{sb.force|the applied forces}} grow: {{sb.body|the rod}} lengthens and {{sb.atoms|the bonds inside}} stretch. Their {{sb.restoring|pull back}} is the restoring force. The **restoring force per unit area** is the stress.",
+     "concepts": [
+      "restoring-force",
+      "stress"
+     ]
+    },
+    {
+     "id": "st-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Stress",
+     "text": "The **{{sb.restoring|restoring}} {{sb.force|force}} per unit area**. If a force $F$ acts normal to a cross-section of area $A$, the magnitude of the stress is $F/A$.",
+     "latex": "\\text{stress} = \\frac{F}{A}",
+     "quick": "Stress = restoring force per unit area = F/A.",
+     "concepts": [
+      "stress"
+     ]
+    },
+    {
+     "id": "st-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Stress",
+     "latex": "\\text{stress} = \\frac{F}{A}\\qquad(8.1)",
+     "where": [
+      [
+       "F",
+       "force acting on the area (N)"
+      ],
+      [
+       "A",
+       "area over which it acts (m$^2$)"
+      ]
+     ],
+     "note": "SI unit N m$^{-2}$, the **pascal (Pa)**; dimensional formula $[ML^{-1}T^{-2}]$, the same as pressure.",
+     "quick": "Stress $= F/A$; SI unit N m$^{-2}$ = pascal (Pa); $[ML^{-1}T^{-2}]$.",
+     "concepts": [
+      "stress"
+     ]
+    },
+    {
+     "id": "st-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Kind of stress",
+      "How the forces act",
+      "What changes",
+      "Strain"
+     ],
+     "rows": [
+      [
+       "Tensile or compressive (longitudinal)",
+       "Two equal, opposite {{sb.force|forces}} **normal** to the cross-section",
+       "Length",
+       "$\\Delta L/L$"
+      ],
+      [
+       "Tangential (shearing)",
+       "Two equal, opposite forces **parallel** to the faces",
+       "Shape",
+       "$\\Delta x/L = \\tan\\theta$"
+      ],
+      [
+       "Hydraulic",
+       "Fluid pressure **normal to the surface everywhere**",
+       "Volume (not shape)",
+       "$\\Delta V/V$"
+      ]
+     ],
+     "title": "Three ways a solid changes its dimensions (Fig. 8.1)",
+     "quick": "Longitudinal (length), shearing (shape), hydraulic (volume).",
+     "concepts": [
+      "three-kinds"
+     ]
+    },
+    {
+     "id": "st-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "A wire hanging from the ceiling with a weight $F$ at its end is pulled by $F$ at **both** ends (the ceiling pulls up with $F$). The tension at any cross-section is still $F$, **not $2F$**, so the tensile stress is $F/A$.",
+     "quick": "A wire pulled by F at each end has tension F, not 2F: stress = F/A.",
+     "concepts": [
+      "stress"
+     ]
+    },
+    {
+     "id": "st-tr2",
+     "type": "trap",
+     "level": "more",
+     "text": "Stress has the units of pressure, but **stress is not a vector**: no single direction can be assigned to it. The {{sb.force|force}} on the material on one side of a chosen section does have a direction.",
+     "quick": "Stress is not a vector, although force is.",
+     "concepts": [
+      "stress"
+     ]
+    },
+    {
+     "id": "st-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "st-chk-q1",
+       "q": "The dimensional formula of stress is:",
+       "options": [
+        "$[ML^{-1}T^{-2}]$",
+        "$[MLT^{-2}]$",
+        "$[ML^{2}T^{-2}]$",
+        "$[M^0L^0T^0]$"
+       ],
+       "answer": 0,
+       "why": "Force per area: $[MLT^{-2}]/[L^2] = [ML^{-1}T^{-2}]$, the same as pressure."
+      },
+      {
+       "id": "st-chk-q2",
+       "q": "The same force acts on a wire whose diameter is then doubled. The stress becomes:",
+       "options": [
+        "double",
+        "half",
+        "four times",
+        "one quarter"
+       ],
+       "answer": 3,
+       "why": "Area $\\propto d^2$ grows four times, so $F/A$ falls to a quarter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "longitudinal",
+   "id": "b11461f5-8bf1-42a5-98ca-91ab6172418e",
+   "name": "Longitudinal Stress and Longitudinal Strain",
+   "blocks": [
+    {
+     "id": "blk-fl",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fl",
+     "tool": "stress_body",
+     "params": {
+      "kind": "tension",
+      "F": 100000.0,
+      "d_mm": 20,
+      "L": 1,
+      "material": "steel"
+     },
+     "caption": "Fig. 8.1(a): a cylinder stretched by two equal forces normal to its cross-section. Play to put the load on and take it off; move the force, diameter and length.",
+     "concepts": [
+      "longitudinal-stress",
+      "longitudinal-strain"
+     ]
+    },
+    {
+     "id": "lo-p1",
+     "type": "para",
+     "level": "core",
+     "text": "In Fig. 8.1(a) {{fl.force|two equal forces}} act **normal to the cross-sectional area**. The restoring force per unit area is the **tensile stress**; if the forces push inwards and the cylinder is compressed, it is the **compressive stress**. Either way {{fl.body|the cylinder}} changes length compared with {{fl.original|its length before}}.",
+     "concepts": [
+      "longitudinal-stress"
+     ]
+    },
+    {
+     "id": "lo-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Longitudinal stress",
+     "text": "**Tensile stress** (stretching) or **compressive stress** (compressing), both together called longitudinal stress: the restoring force per unit area when {{fl.force|the deforming forces}} are normal to the cross-section.",
+     "quick": "Tensile or compressive stress = longitudinal stress.",
+     "concepts": [
+      "longitudinal-stress"
+     ]
+    },
+    {
+     "id": "lo-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Longitudinal strain",
+     "latex": "\\text{longitudinal strain} = \\frac{\\Delta L}{L}\\qquad(8.2)",
+     "where": [
+      [
+       "\\Delta L",
+       "change in length"
+      ],
+      [
+       "L",
+       "original length"
+      ]
+     ],
+     "note": "A ratio of two lengths: no units and no dimensions.",
+     "quick": "Longitudinal strain $= \\Delta L/L$, no units.",
+     "concepts": [
+      "longitudinal-strain"
+     ]
+    },
+    {
+     "id": "lo-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Try the sliders. A larger {{fl.force|force}} or a thinner rod gives a larger stress and {{fl.strain-mark|a larger $\\Delta L$}}. Doubling the **length** $L$ doubles $\\Delta L$ but leaves the **strain** $\\Delta L/L$ unchanged: strain describes the material's response to the stress, not the size of the rod.",
+     "concepts": [
+      "longitudinal-strain"
+     ]
+    },
+    {
+     "id": "lo-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "A wire 2.0 m long stretches by 1.0 mm when loaded. Find the longitudinal strain.",
+     "steps": [
+      "$\\Delta L/L = (1.0\\times10^{-3}\\ \\text{m})/(2.0\\ \\text{m}) = 5.0\\times10^{-4}$.",
+      "As a percentage: $0.05\\%$. Real strains in metals are this small; the figure magnifies them."
+     ],
+     "concepts": [
+      "longitudinal-strain"
+     ]
+    },
+    {
+     "id": "lo-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Strain has **no unit**. Writing “strain = 0.002 m” is wrong; it is $0.002$ (or $0.2\\%$).",
+     "quick": "Strain is a pure number.",
+     "concepts": [
+      "longitudinal-strain"
+     ]
+    },
+    {
+     "id": "lo-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "lo-chk-q1",
+       "q": "A 1 m wire stretches by 1 mm. Its longitudinal strain is:",
+       "options": [
+        "1",
+        "0.1",
+        "0.001",
+        "1000"
+       ],
+       "answer": 2,
+       "why": "$\\Delta L/L = 10^{-3}/1 = 0.001$."
+      },
+      {
+       "id": "lo-chk-q2",
+       "q": "Two wires of the same material and thickness carry the same load; one is twice as long. Compared with the short one, the long wire has:",
+       "options": [
+        "twice the strain and the same extension",
+        "the same strain and twice the extension",
+        "half the strain",
+        "the same extension"
+       ],
+       "answer": 1,
+       "why": "Same stress, so same strain; $\\Delta L = (\\text{strain})L$ doubles with $L$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "shear",
+   "id": "b4400e87-5771-40a9-9d20-a34d13721729",
+   "name": "Shearing Stress and Shearing Strain",
+   "blocks": [
+    {
+     "id": "blk-fs",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fs",
+     "tool": "stress_body",
+     "params": {
+      "kind": "shear",
+      "F": 200000.0,
+      "A": 0.01,
+      "L": 0.3,
+      "material": "aluminium",
+      "atoms": true
+     },
+     "caption": "Fig. 8.1(b): equal and opposite forces parallel to the top and bottom faces. Play: the top slides over by $\\Delta x$, the cylinder tilts through $\\theta$, and the bonds inside are sheared.",
+     "concepts": [
+      "shear-stress",
+      "shear-strain"
+     ]
+    },
+    {
+     "id": "sh-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Now {{fs.force|the two equal and opposite forces}} act **parallel** to the cross-sectional area. The opposite faces are displaced relative to each other by {{fs.strain-mark|$\\Delta x$}}, and the cylinder turns through {{fs.angle|the angle $\\theta$}} from {{fs.original|its original position}}. The {{fs.restoring|restoring}} force per unit area is the **tangential** or **shearing stress**.",
+     "concepts": [
+      "shear-stress"
+     ]
+    },
+    {
+     "id": "sh-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Shearing strain",
+     "latex": "\\text{shearing strain} = \\frac{\\Delta x}{L} = \\tan\\theta \\approx \\theta\\qquad(8.3,\\ 8.4)",
+     "where": [
+      [
+       "\\Delta x",
+       "relative displacement of the opposite faces"
+      ],
+      [
+       "L",
+       "distance between those faces (the height)"
+      ],
+      [
+       "\\theta",
+       "angle turned from the vertical, in radians"
+      ]
+     ],
+     "note": "$\\theta$ is usually tiny, so $\\tan\\theta \\approx \\theta$: even at $\\theta = 10°$ they differ by only about 1%.",
+     "quick": "Shearing strain $= \\Delta x/L = \\tan\\theta \\approx \\theta$ ($\\theta$ in radians).",
+     "concepts": [
+      "shear-strain"
+     ]
+    },
+    {
+     "id": "blk-fbk",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fbk",
+     "tool": "stress_body",
+     "params": {
+      "kind": "book",
+      "F": 50,
+      "A": 0.03,
+      "L": 0.04,
+      "modulus": 0.01
+     },
+     "caption": "Fig. 8.1(c): a book pressed with the hand and pushed sideways: its pages slide over one another and its cover tilts through $\\theta$. (The book's text calls this Fig. 8.2(c); it is Fig. 8.1(c).)",
+     "concepts": [
+      "shear-strain"
+     ]
+    },
+    {
+     "id": "sh-p2",
+     "type": "para",
+     "level": "core",
+     "text": "A book shows shear well: the hand pushes {{fbk.force|the top cover sideways}}, {{fbk.body|the pages}} slide over one another and the cover turns through {{fbk.angle|$\\theta$}}; {{fbk.strain-mark|$\\Delta x$}} is how far the top moves.",
+     "concepts": [
+      "shear-strain"
+     ]
+    },
+    {
+     "id": "sh-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "Shear changes the **shape** (a rectangle becomes a parallelogram) but **not the volume**. Hydraulic stress does the opposite.",
+     "quick": "Shear: shape changes, volume does not.",
+     "concepts": [
+      "shear-strain"
+     ]
+    },
+    {
+     "id": "sh-tr2",
+     "type": "trap",
+     "level": "more",
+     "text": "Use $\\theta$ in **radians** in $\\theta = \\Delta x/L$. A shear of 0.5 mm over a height of 5 cm is $\\theta = 0.01$ rad, not 0.01°.",
+     "quick": "$\\theta$ in radians.",
+     "concepts": [
+      "shear-strain"
+     ]
+    },
+    {
+     "id": "sh-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sh-chk-q1",
+       "q": "Shearing stress is produced by forces that act:",
+       "options": [
+        "parallel to the surface",
+        "normal to the surface",
+        "uniformly from all sides",
+        "along the length, outwards"
+       ],
+       "answer": 0,
+       "why": "Tangential forces, parallel to the faces, shear a body."
+      },
+      {
+       "id": "sh-chk-q2",
+       "q": "The top of a 10 cm tall block moves sideways by 1 mm relative to its base. The shearing strain is:",
+       "options": [
+        "0.1",
+        "$10^{-4}$",
+        "1",
+        "0.01"
+       ],
+       "answer": 3,
+       "why": "$\\Delta x/L = 1\\ \\text{mm}/100\\ \\text{mm} = 0.01$ (= $\\theta$ in radians)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hydraulic",
+   "id": "2dfd3830-e77f-45ce-ab45-ccf436c0e8dc",
+   "name": "Hydraulic Stress and Volume Strain",
+   "blocks": [
+    {
+     "id": "blk-fh",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "fh",
+     "tool": "stress_body",
+     "params": {
+      "kind": "hydraulic",
+      "p": 100,
+      "material": "glass",
+      "atoms": true,
+      "choose": [
+       "material"
+      ]
+     },
+     "caption": "Fig. 8.1(d): a solid in a fluid under high pressure, pressed normally at every point. Play: the volume shrinks, the shape does not change. Tap a material.",
+     "concepts": [
+      "hydraulic-stress",
+      "volume-strain"
+     ]
+    },
+    {
+     "id": "hy-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A solid sphere placed in a fluid under high pressure is **compressed uniformly on all sides**: {{fh.force|the fluid's force}} acts **perpendicular to the surface at every point**. The body is under **hydraulic compression**: {{fh.body|its volume decreases}} below {{fh.original|its volume before}} **without any change of geometrical shape**.",
+     "concepts": [
+      "hydraulic-stress"
+     ]
+    },
+    {
+     "id": "hy-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Hydraulic stress",
+     "text": "The internal {{fh.restoring|restoring}} {{fh.force|force}} per unit area of a {{fh.body|body}} compressed by a fluid; **in magnitude it equals the hydraulic pressure** (the applied force per unit area). The body restores its size and shape when taken out of the fluid.",
+     "quick": "Hydraulic stress = hydraulic pressure in magnitude.",
+     "concepts": [
+      "hydraulic-stress"
+     ]
+    },
+    {
+     "id": "hy-fx",
+     "type": "formula",
+     "level": "core",
+     "name": "Volume strain",
+     "latex": "\\text{volume strain} = \\frac{\\Delta V}{V}\\qquad(8.5)",
+     "where": [
+      [
+       "\\Delta V",
+       "change in volume (negative when compressed)"
+      ],
+      [
+       "V",
+       "original volume"
+      ]
+     ],
+     "quick": "Volume strain $= \\Delta V/V$, no units.",
+     "concepts": [
+      "volume-strain"
+     ]
+    },
+    {
+     "id": "hy-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Every strain is a **change in a dimension divided by the {{fh.original|original}} dimension**, so none of them has units or a dimensional formula.",
+     "concepts": [
+      "volume-strain"
+     ]
+    },
+    {
+     "id": "hy-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Stress",
+      "Shape changes?",
+      "Volume changes?",
+      "Strain"
+     ],
+     "rows": [
+      [
+       "Longitudinal",
+       "Yes (length)",
+       "Little",
+       "$\\Delta L/L$"
+      ],
+      [
+       "Shearing",
+       "Yes",
+       "No",
+       "$\\theta$"
+      ],
+      [
+       "Hydraulic",
+       "No",
+       "Yes",
+       "$\\Delta V/V$"
+      ]
+     ],
+     "title": "What each stress changes",
+     "quick": "Shear changes shape only; hydraulic changes volume only.",
+     "concepts": [
+      "three-kinds"
+     ]
+    },
+    {
+     "id": "hy-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "hy-chk-q1",
+       "q": "A body under hydraulic stress undergoes a change in:",
+       "options": [
+        "shape only",
+        "volume only",
+        "both shape and volume",
+        "neither"
+       ],
+       "answer": 1,
+       "why": "Pressure acts normally and equally everywhere: the volume shrinks, the shape stays."
+      },
+      {
+       "id": "hy-chk-q2",
+       "q": "The unit of volume strain is:",
+       "options": [
+        "m$^3$",
+        "N m$^{-2}$",
+        "it has no unit",
+        "m$^{-3}$"
+       ],
+       "answer": 2,
+       "why": "$\\Delta V/V$ is a ratio of volumes."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Stress = restoring force per unit area $= F/A$; unit Pa; $[ML^{-1}T^{-2}]$.",
+  "Longitudinal strain $\\Delta L/L$ (tensile or compressive stress).",
+  "Shearing strain $\\Delta x/L = \\tan\\theta \\approx \\theta$ (forces parallel to the faces): the shape changes.",
+  "Volume strain $\\Delta V/V$ (hydraulic stress = pressure): the volume changes, the shape does not.",
+  "Strains have no units or dimensions."
+ ]
+}

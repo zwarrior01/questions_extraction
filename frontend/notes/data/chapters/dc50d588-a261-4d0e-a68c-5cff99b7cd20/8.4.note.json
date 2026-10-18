@@ -1,0 +1,572 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "dc50d588-8.4",
+ "status": "draft",
+ "generated_on": "2026-10-18",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 8 (Mechanical Properties of Solids), Section 8.4",
+ "chapter": {
+  "id": "dc50d588-a261-4d0e-a68c-5cff99b7cd20",
+  "number": 8,
+  "name": "Mechanical Properties of Solids",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "600b8b2c-7f3f-494a-9738-0c57570a8505",
+  "number": "8.4",
+  "name": "Stress-strain curve"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "claude-opus-5-5",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "tensile-test": {
+   "label": "Tensile test",
+   "block": "tt-p1",
+   "tip": "Force raised in steps; stress plotted against strain."
+  },
+  "proportional-region": {
+   "label": "Proportional limit A",
+   "block": "tt-d1",
+   "tip": "Straight part O to A: Hooke's law; returns to O."
+  },
+  "yield": {
+   "label": "Yield point B",
+   "block": "yd-d1",
+   "tip": "Elastic limit; stress = yield strength σ_y."
+  },
+  "permanent-set": {
+   "label": "Permanent set",
+   "block": "yd-d2",
+   "tip": "Unloaded beyond B, the strain does not return to zero."
+  },
+  "uts": {
+   "label": "Ultimate tensile strength",
+   "block": "fr-d1",
+   "tip": "Maximum stress, at D; fracture at E."
+  },
+  "ductile-brittle": {
+   "label": "Ductile and brittle",
+   "block": "fr-d2",
+   "tip": "D and E far apart: ductile; close: brittle."
+  },
+  "elastomer": {
+   "label": "Elastomers",
+   "block": "el-d1",
+   "tip": "Rubber, aorta tissue: large strains, not Hookean."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "testing",
+   "id": "eda69f5e-b787-4cd1-8f23-45d5bf8d1633",
+   "name": "Stress-Strain Testing and the Elastic Region",
+   "blocks": [
+    {
+     "id": "tt-p1",
+     "type": "para",
+     "level": "core",
+     "text": "The relation between stress and strain for a material under tension is found **by experiment**. In a **tensile test** a test cylinder or wire is stretched by a force that is **increased in steps**; at each step the force and the change in length are recorded. Stress (force ÷ area) is then plotted against strain (fractional change in length).",
+     "concepts": [
+      "tensile-test"
+     ]
+    },
+    {
+     "id": "blk-tt",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "tt",
+     "tool": "stress_strain",
+     "params": {
+      "curve": "metal",
+      "at": 0.45,
+      "unload": true,
+      "specimen": true,
+      "regions": true
+     },
+     "caption": "Fig. 8.2: a typical stress–strain curve for a metal, with the test wire beside it. Play: the force rises, the point climbs to C and the wire stretches; then the load is removed. Move the strain slider, or tap A, B, C, D or E. (Not to scale: A is below 1% strain, E near 30%.)",
+     "concepts": [
+      "tensile-test",
+      "proportional-region"
+     ]
+    },
+    {
+     "id": "tt-p2",
+     "type": "para",
+     "level": "core",
+     "text": "As the test runs, {{tt.point|the point}} climbs {{tt.curve|the curve}} while {{tt.specimen|the test wire}} lengthens. From O to {{tt.proportional-limit|A}} the curve is a **straight line**: Hooke's law is obeyed, and when the force is removed the wire returns to its original length. In this region the solid behaves as an **elastic body**.",
+     "concepts": [
+      "proportional-region"
+     ]
+    },
+    {
+     "id": "tt-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Proportional limit",
+     "text": "The point **A**, where the straight (Hooke's law) part of the curve ends. Up to A, stress $\\propto$ strain.",
+     "quick": "A: end of the straight part (Hooke's law).",
+     "concepts": [
+      "proportional-region"
+     ]
+    },
+    {
+     "id": "tt-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Analogous curves can be drawn for compression and for shear. The curves **vary from material to material**: they show how a given material deforms as the load increases, which is what a designer needs.",
+     "concepts": [
+      "tensile-test"
+     ]
+    },
+    {
+     "id": "tt-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The strain axis is not to scale: in a metal the straight part ends **below 1% strain**, while {{tt.fracture|fracture}} comes near **30%**. The “elastic” part is a tiny sliver of the whole curve.",
+     "quick": "Elastic region: under 1% strain; fracture near 30%.",
+     "concepts": [
+      "proportional-region"
+     ]
+    },
+    {
+     "id": "tt-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "tt-chk-q1",
+       "q": "In the region OA of the stress–strain curve of a metal:",
+       "options": [
+        "stress is proportional to strain",
+        "the wire has broken",
+        "strain increases with no increase in stress",
+        "a permanent set appears"
+       ],
+       "answer": 0,
+       "why": "OA is the straight, Hooke's-law part."
+      },
+      {
+       "id": "tt-chk-q2",
+       "q": "In a tensile test the force is:",
+       "options": [
+        "applied all at once",
+        "applied sideways",
+        "kept constant",
+        "increased gradually in steps while the extension is recorded"
+       ],
+       "answer": 3,
+       "why": "The force is raised step by step and $\\Delta L$ noted each time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "yielding",
+   "id": "9c10c112-b334-44b3-89d8-748d6a6a0ab5",
+   "name": "Yield Point and Permanent Plastic Deformation",
+   "blocks": [
+    {
+     "id": "yd-p1",
+     "type": "para",
+     "level": "core",
+     "text": "From {{tt.proportional-limit|A}} to {{tt.yield-point|B}} stress and strain are **no longer proportional**, yet the body **still returns to its original dimensions** when the load is removed. Tap A and B on the curve and compare.",
+     "concepts": [
+      "yield"
+     ]
+    },
+    {
+     "id": "yd-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Yield point and yield strength",
+     "text": "**B**, the **{{reg.yield-point|yield point}}** (also called the **elastic limit**); the stress there is the **yield strength** $\\sigma_y$ of the material.",
+     "quick": "B = yield point (elastic limit); its stress is the yield strength σ_y.",
+     "concepts": [
+      "yield"
+     ]
+    },
+    {
+     "id": "yd-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Load the wire beyond B and the stress exceeds the yield strength: **strain increases rapidly even for a small change in stress** (the portion from B to D). Now remove the load at a point C between B and D. Play the figure: the point comes down {{tt.unloading|along the unloading line}}, parallel to OA, and reaches zero stress at {{tt.permanent-set|a strain that is not zero}}. The wire beside it ends up longer than it started.",
+     "concepts": [
+      "permanent-set"
+     ]
+    },
+    {
+     "id": "yd-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Permanent set (plastic deformation)",
+     "text": "When a body loaded beyond the {{reg.yield-point|yield point}} is unloaded, it **does not regain its original dimension**: even at zero stress the strain is not zero. The material has a **permanent set**; the deformation is **plastic deformation**.",
+     "quick": "Beyond B, unloading leaves a permanent set: plastic deformation.",
+     "concepts": [
+      "permanent-set"
+     ]
+    },
+    {
+     "id": "blk-reg",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "reg",
+     "tool": "stress_strain",
+     "params": {
+      "curve": "metal",
+      "at": 0.12,
+      "unload": true,
+      "regions": true
+     },
+     "caption": "The same curve with its two regions. Drag the strain from inside the green elastic region to the red plastic region and watch what unloading does.",
+     "concepts": [
+      "yield",
+      "permanent-set"
+     ]
+    },
+    {
+     "id": "yd-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Everything up to B lies in {{reg.elastic-region|the elastic region}}: unloading returns the wire to O. Past B you are in {{reg.plastic-region|the plastic region}}, and every unloading leaves a set.",
+     "concepts": [
+      "yield",
+      "permanent-set"
+     ]
+    },
+    {
+     "id": "yd-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Point",
+      "Name",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "A",
+       "{{reg.proportional-limit|Proportional limit}}",
+       "End of the straight line; Hooke's law holds up to here"
+      ],
+      [
+       "B",
+       "{{reg.yield-point|Yield point}} (elastic limit), stress $\\sigma_y$",
+       "Up to here the wire still returns to O when unloaded"
+      ],
+      [
+       "C",
+       "Any point between B and D",
+       "Unloaded from here: a permanent set remains"
+      ],
+      [
+       "D",
+       "{{reg.ultimate|Ultimate}} tensile strength $\\sigma_u$",
+       "The greatest stress on the curve"
+      ],
+      [
+       "E",
+       "Fracture point",
+       "The wire breaks"
+      ]
+     ],
+     "title": "The points of Fig. 8.2",
+     "quick": "A proportional limit, B yield point, D ultimate strength, E fracture.",
+     "concepts": [
+      "yield"
+     ]
+    },
+    {
+     "id": "yd-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "The **{{reg.proportional-limit|proportional limit}}** (A) and the **elastic limit** (B) are different points. Between them the material is **elastic but does not obey Hooke's law**.",
+     "quick": "A and B differ: between them elastic but not linear.",
+     "concepts": [
+      "yield"
+     ]
+    },
+    {
+     "id": "yd-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "yd-chk-q1",
+       "q": "A wire is loaded to a point between A and B and then unloaded. It:",
+       "options": [
+        "breaks",
+        "keeps a permanent set",
+        "returns to its original length",
+        "becomes shorter than before"
+       ],
+       "answer": 2,
+       "why": "Up to the yield point B the deformation is elastic, even though it is not linear past A."
+      },
+      {
+       "id": "yd-chk-q2",
+       "q": "The stress at the yield point is called:",
+       "options": [
+        "ultimate tensile strength",
+        "yield strength",
+        "breaking stress",
+        "modulus of elasticity"
+       ],
+       "answer": 1,
+       "why": "B is the yield point; its stress is the yield strength $\\sigma_y$."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "fracture",
+   "id": "6fab9462-b7de-406a-93c6-56efd4edc83f",
+   "name": "Ultimate Tensile Strength, Ductility, and Brittleness",
+   "blocks": [
+    {
+     "id": "blk-brk",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "brk",
+     "tool": "stress_strain",
+     "params": {
+      "curve": "metal",
+      "specimen": true
+     },
+     "caption": "Play the test to the end: the wire stretches, thins (necks) after D and breaks at E.",
+     "concepts": [
+      "uts",
+      "ductile-brittle"
+     ]
+    },
+    {
+     "id": "fr-p1",
+     "type": "para",
+     "level": "core",
+     "text": "{{brk.ultimate|The point D}} is the **ultimate tensile strength** $\\sigma_u$: the greatest stress on the curve. Beyond D, additional strain is produced **even by a reduced applied force**: watch {{brk.specimen|the wire}} neck, and fracture occurs at {{brk.fracture|E}}.",
+     "concepts": [
+      "uts"
+     ]
+    },
+    {
+     "id": "fr-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Ultimate tensile strength",
+     "text": "The stress at **D**, the maximum of the {{brk.curve|stress–strain curve}}, written $\\sigma_u$.",
+     "quick": "σ_u: the maximum stress, at D.",
+     "concepts": [
+      "uts"
+     ]
+    },
+    {
+     "id": "fr-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Brittle and ductile",
+     "text": "If the {{brk.ultimate|ultimate}} strength and {{brk.fracture|fracture}} points **D and E are close**, the material is **brittle**; if they are **far apart**, it is **ductile**.",
+     "quick": "D and E close: brittle. Far apart: ductile.",
+     "concepts": [
+      "ductile-brittle"
+     ]
+    },
+    {
+     "id": "fr-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "",
+      "Ductile",
+      "Brittle"
+     ],
+     "rows": [
+      [
+       "D and E on the curve",
+       "Far apart",
+       "Close together"
+      ],
+      [
+       "Plastic stretching before breaking",
+       "Large",
+       "Very little"
+      ],
+      [
+       "Examples",
+       "Copper, aluminium, mild steel, brass",
+       "Glass, cast iron, concrete"
+      ],
+      [
+       "Use",
+       "Drawn into wires, bent into shape",
+       "Breaks without warning"
+      ]
+     ],
+     "title": "Ductile and brittle materials",
+     "quick": "Ductile: long plastic stretch (copper). Brittle: almost none (glass).",
+     "concepts": [
+      "ductile-brittle"
+     ]
+    },
+    {
+     "id": "fr-p2",
+     "type": "para",
+     "level": "core",
+     "text": "This answers one question of Section 8.1: **glass is brittle** (its D and E almost coincide, and from Table 8.1 its {{brk.ultimate|ultimate}} strength is only about $50\\times10^6$ N m$^{-2}$), while **brass is ductile**.",
+     "concepts": [
+      "ductile-brittle"
+     ]
+    },
+    {
+     "id": "fr-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "After D the **force falls** while the wire keeps stretching. This is not the wire recovering: it is thinning (necking) on its way to {{brk.fracture|fracture}}.",
+     "quick": "Past D the force falls but the wire is failing, not recovering.",
+     "concepts": [
+      "uts"
+     ]
+    },
+    {
+     "id": "fr-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "fr-chk-q1",
+       "q": "The maximum stress a wire can withstand on its stress–strain curve is the:",
+       "options": [
+        "ultimate tensile strength",
+        "yield strength",
+        "elastic limit",
+        "proportional limit"
+       ],
+       "answer": 0,
+       "why": "Point D, $\\sigma_u$."
+      },
+      {
+       "id": "fr-chk-q2",
+       "q": "For a brittle material the points D and E are:",
+       "options": [
+        "far apart",
+        "close together",
+        "the same as A and B",
+        "below the yield point"
+       ],
+       "answer": 1,
+       "why": "Little plastic deformation between the maximum stress and fracture."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "elastomers",
+   "id": "a0646646-c827-4c89-a07b-0d0860a7d58e",
+   "name": "Elastomers and Nonlinear Elastic Behaviour",
+   "blocks": [
+    {
+     "id": "blk-ao",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "ao",
+     "tool": "stress_strain",
+     "params": {
+      "curve": "tissue",
+      "at": 0.8,
+      "unload": true,
+      "specimen": true
+     },
+     "caption": "Fig. 8.3: stress–strain curve for the elastic tissue of the aorta, the large vessel carrying blood from the heart. Play: it stretches a lot, stiffens as it stretches, and comes back when the load is removed.",
+     "concepts": [
+      "elastomer"
+     ]
+    },
+    {
+     "id": "el-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Stress–strain behaviour varies from material to material. **Rubber** can be pulled to several times its length and still return to its shape. For the aorta tissue, {{ao.curve|the curve}} shows a **very large elastic region**, yet the material **does not obey Hooke's law** over most of it, and there is **no well-defined plastic region**. {{ao.specimen|The specimen}} comes back after being stretched by 80%.",
+     "concepts": [
+      "elastomer"
+     ]
+    },
+    {
+     "id": "el-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Elastomers",
+     "text": "Substances like **the tissue of the aorta and rubber**, which can be stretched to cause **large strains** (and still return).",
+     "quick": "Elastomers: large elastic strains, not Hookean (rubber, aorta tissue).",
+     "concepts": [
+      "elastomer"
+     ]
+    },
+    {
+     "id": "el-p2",
+     "type": "para",
+     "level": "core",
+     "text": "The slope of {{ao.point|the curve at the point}} grows as the strain grows: the tissue is **easy to stretch at first and stiffens** as it stretches: it gives easily with each heartbeat but resists being over-stretched.",
+     "concepts": [
+      "elastomer"
+     ]
+    },
+    {
+     "id": "el-tr1",
+     "type": "trap",
+     "level": "more",
+     "text": "**Elastic** means “returns when unloaded”; **Hookean** means “stress $\\propto$ strain”. Rubber is elastic over a huge range but not Hookean. And rubber, which deforms more for a given load, is **less** elastic than steel in the physics sense.",
+     "quick": "Elastic and Hookean differ: rubber is elastic but not Hookean, and less elastic than steel.",
+     "concepts": [
+      "elastomer"
+     ]
+    },
+    {
+     "id": "el-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "el-chk-q1",
+       "q": "An elastomer is a material that:",
+       "options": [
+        "breaks soon after its yield point",
+        "has no elastic region",
+        "obeys Hooke's law exactly over a wide range",
+        "can be stretched to large strains and still return"
+       ],
+       "answer": 3,
+       "why": "Rubber and aorta tissue: large elastic strains."
+      },
+      {
+       "id": "el-chk-q2",
+       "q": "The stress–strain curve of the aorta tissue shows:",
+       "options": [
+        "a long straight part",
+        "fracture just after the yield point",
+        "no well-defined plastic region",
+        "a constant slope"
+       ],
+       "answer": 2,
+       "why": "Large elastic region, not linear, and no well-defined plastic region."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "O–A: straight, Hooke's law; A is the proportional limit.",
+  "A–B: elastic but not linear; B = yield point (elastic limit), stress σ_y.",
+  "Beyond B: plastic; unloading leaves a permanent set.",
+  "D: ultimate tensile strength σ_u; E: fracture. D, E close = brittle; far apart = ductile.",
+  "Elastomers (rubber, aorta tissue): large elastic strains, no Hooke's law region."
+ ]
+}
