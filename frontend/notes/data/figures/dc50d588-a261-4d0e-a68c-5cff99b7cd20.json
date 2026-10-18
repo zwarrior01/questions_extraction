@@ -1,0 +1,899 @@
+{
+  "schema": "qx-figure-bank/1",
+  "chapter_id": "dc50d588-a261-4d0e-a68c-5cff99b7cd20",
+  "figures": [
+    {
+      "id": "phy11-08-fig-8-1",
+      "book_ref": "Fig. 8.1",
+      "origin": "textbook",
+      "title": "Tensile, shearing and hydraulic stress",
+      "caption": "(a) A cylindrical body under tensile stress elongates by ΔL. (b) Shearing stress on a cylinder deforming it by an angle θ. (c) A body subjected to shearing stress. (d) A solid body under a stress normal to the surface at every point (hydraulic stress). The volumetric strain is ΔV/V, but there is no change in shape.",
+      "section": "8.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "panels": [
+          {
+            "tool": "stress_body",
+            "caption": "tensile stress",
+            "params": {
+              "kind": "tension",
+              "F": 100000.0,
+              "A": 0.00031416,
+              "L": 1.0,
+              "material": "steel",
+              "values": false
+            }
+          },
+          {
+            "tool": "stress_body",
+            "caption": "shearing stress on a cylinder",
+            "params": {
+              "kind": "shear",
+              "F": 200000.0,
+              "A": 0.01,
+              "L": 0.3,
+              "material": "aluminium",
+              "values": false
+            }
+          },
+          {
+            "tool": "stress_body",
+            "caption": "a book pushed sideways",
+            "params": {
+              "kind": "book",
+              "F": 50,
+              "A": 0.03,
+              "L": 0.04,
+              "modulus": 0.01,
+              "values": false
+            }
+          },
+          {
+            "tool": "stress_body",
+            "caption": "hydraulic stress",
+            "params": {
+              "kind": "hydraulic",
+              "p": 30,
+              "material": "water",
+              "values": false
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-2",
+      "book_ref": "Fig. 8.2",
+      "origin": "textbook",
+      "title": "A typical stress–strain curve for a metal",
+      "caption": "O to A: stress is proportional to strain (Hooke's law); A is the proportional limit. B is the yield point (elastic limit), stress σ_y. Loaded beyond B to C and unloaded, the wire returns along a line parallel to OA and keeps a permanent set. D is the ultimate tensile strength σ_u; the wire fractures at E. Move the point along the curve.",
+      "section": "8.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "stress_strain",
+      "params": {
+        "curve": "metal",
+        "at": 0.45,
+        "unload": true
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-3",
+      "book_ref": "Fig. 8.3",
+      "origin": "textbook",
+      "title": "Stress–strain curve for the elastic tissue of the aorta",
+      "caption": "Stress–strain curve for the elastic tissue of the aorta, the large tube (vessel) carrying blood from the heart. There is no straight part: the tissue stretches a lot under small stress and stiffens as it stretches, and it does not obey Hooke's law.",
+      "section": "8.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "stress_strain",
+      "params": {
+        "curve": "tissue",
+        "at": 0.8
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-4",
+      "book_ref": "Fig. 8.4",
+      "origin": "textbook",
+      "title": "Human pyramid in a circus (Example 8.3)",
+      "caption": "The whole pyramid, 280 kg, rests on the legs of a 60 kg performer lying on his back. Each thighbone, 50 cm long with an effective radius of 2.0 cm, carries half of (280 − 60) × 9.8 N = 2156 N and is compressed by about 4.6 × 10⁻⁵ m. (The book shows a photograph; this is the same situation as a diagram.)",
+      "section": "8.5.1",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "human_pyramid",
+      "params": {
+        "M": 280,
+        "m": 60,
+        "L_cm": 50,
+        "r_cm": 2.0
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-table-8-1",
+      "book_ref": "Table 8.1",
+      "origin": "textbook",
+      "title": "Young's moduli and yield strengths of some materials",
+      "caption": "# Substance tested under compression. For metals Young's moduli are large: a large force gives a small change in length.",
+      "section": "8.5.1",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "table",
+      "params": {
+        "columns": [
+          "Substance",
+          "Density ρ\n(kg m⁻³)",
+          "Young's\nmodulus Y\n(10⁹ N m⁻²)",
+          "Ultimate\nstrength σ_u\n(10⁶ N m⁻²)",
+          "Yield\nstrength σ_y\n(10⁶ N m⁻²)"
+        ],
+        "first_column_bold": true,
+        "rows": [
+          [
+            "Aluminium",
+            "2710",
+            "70",
+            "110",
+            "95"
+          ],
+          [
+            "Copper",
+            "8890",
+            "110",
+            "400",
+            "200"
+          ],
+          [
+            "Iron (wrought)",
+            "7800–7900",
+            "190",
+            "330",
+            "170"
+          ],
+          [
+            "Steel",
+            "7860",
+            "200",
+            "400",
+            "250"
+          ],
+          [
+            "Glass#",
+            "2190",
+            "65",
+            "50",
+            "—"
+          ],
+          [
+            "Concrete",
+            "2320",
+            "30",
+            "40",
+            "—"
+          ],
+          [
+            "Wood#",
+            "525",
+            "13",
+            "50",
+            "—"
+          ],
+          [
+            "Bone#",
+            "1900",
+            "9.4",
+            "170",
+            "—"
+          ],
+          [
+            "Polystyrene",
+            "1050",
+            "3",
+            "48",
+            "—"
+          ]
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-table-8-2",
+      "book_ref": "Table 8.2",
+      "origin": "textbook",
+      "title": "Shear moduli (G) of some common materials",
+      "caption": "G in 10⁹ N m⁻² (GPa). The shear modulus is generally less than Young's modulus; for most materials G ≈ Y/3.",
+      "section": "8.5.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "table",
+      "params": {
+        "columns": [
+          "Material",
+          "G (10⁹ N m⁻²\nor GPa)"
+        ],
+        "first_column_bold": true,
+        "rows": [
+          [
+            "Aluminium",
+            "25"
+          ],
+          [
+            "Brass",
+            "36"
+          ],
+          [
+            "Copper",
+            "42"
+          ],
+          [
+            "Glass",
+            "23"
+          ],
+          [
+            "Iron",
+            "70"
+          ],
+          [
+            "Lead",
+            "5.6"
+          ],
+          [
+            "Nickel",
+            "77"
+          ],
+          [
+            "Steel",
+            "84"
+          ],
+          [
+            "Tungsten",
+            "150"
+          ],
+          [
+            "Wood",
+            "10"
+          ]
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-5",
+      "book_ref": "Fig. 8.5",
+      "origin": "textbook",
+      "title": "A slab riveted to the floor, sheared by a force on its top (Example 8.4)",
+      "caption": "A square lead slab of side 50 cm and thickness 10 cm, its lower edge riveted to the floor, with a shearing force of 9.0 × 10⁴ N on its narrow top face: A = 0.05 m², stress 1.80 × 10⁶ N m⁻², G = 5.6 × 10⁹ N m⁻², so the top edge moves Δx = 1.6 × 10⁻⁴ m = 0.16 mm. (The book's working writes 9.4 × 10⁴ N, a misprint: its 1.80 × 10⁶ N m⁻² and 0.16 mm follow from 9.0 × 10⁴ N.)",
+      "section": "8.5.2",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "shear_slab",
+      "params": {
+        "F": 90000.0,
+        "side": 0.5,
+        "thickness": 0.1,
+        "material": "lead"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-table-8-3",
+      "book_ref": "Table 8.3",
+      "origin": "textbook",
+      "title": "Bulk moduli (B) of some common materials",
+      "caption": "B in 10⁹ N m⁻² (GPa). Solids are the least compressible and gases the most: the bulk modulus of air is about 10⁴ times smaller than water's.",
+      "section": "8.5.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "table",
+      "params": {
+        "columns": [
+          "",
+          "Material",
+          "B (10⁹ N m⁻² or GPa)"
+        ],
+        "first_column_bold": true,
+        "rows": [
+          [
+            "Solids",
+            "Aluminium",
+            "72"
+          ],
+          [
+            "",
+            "Brass",
+            "61"
+          ],
+          [
+            "",
+            "Copper",
+            "140"
+          ],
+          [
+            "",
+            "Glass",
+            "37"
+          ],
+          [
+            "",
+            "Iron",
+            "100"
+          ],
+          [
+            "",
+            "Nickel",
+            "260"
+          ],
+          [
+            "",
+            "Steel",
+            "160"
+          ],
+          [
+            "Liquids",
+            "Water",
+            "2.2"
+          ],
+          [
+            "",
+            "Ethanol",
+            "0.9"
+          ],
+          [
+            "",
+            "Carbon disulphide",
+            "1.56"
+          ],
+          [
+            "",
+            "Glycerine",
+            "4.76"
+          ],
+          [
+            "",
+            "Mercury",
+            "25"
+          ],
+          [
+            "Gases",
+            "Air (at STP)",
+            "1.0 × 10⁻⁴"
+          ]
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-table-8-4",
+      "book_ref": "Table 8.4",
+      "origin": "textbook",
+      "title": "Stress, strain and various elastic moduli",
+      "caption": "The three kinds of stress, the strain each produces, whether shape or volume changes, the modulus and the states of matter it applies to.",
+      "section": "8.5.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "table",
+      "params": {
+        "columns": [
+          "Type of\nstress",
+          "Stress",
+          "Strain",
+          "Change in\nshape",
+          "Change in\nvolume",
+          "Elastic\nmodulus",
+          "Name of\nmodulus",
+          "State of\nmatter"
+        ],
+        "first_column_bold": true,
+        "rows": [
+          [
+            "Tensile or\ncompressive\n(σ = F/A)",
+            "Two equal and\nopposite forces\nperpendicular to\nopposite faces",
+            "Elongation or\ncompression parallel\nto force direction\n(ΔL/L)\n(longitudinal strain)",
+            "Yes",
+            "No",
+            "Y = (F L)/(A ΔL)",
+            "Young's\nmodulus",
+            "Solid"
+          ],
+          [
+            "Shearing\n(σ_s = F/A)",
+            "Two equal and\nopposite forces\nparallel to opposite\nsurfaces; forces in\neach case such that\ntotal force and total\ntorque on the body\nvanishes",
+            "Pure shear, θ",
+            "Yes",
+            "No",
+            "G = F/(A θ)",
+            "Shear modulus\nor modulus\nof rigidity",
+            "Solid"
+          ],
+          [
+            "Hydraulic",
+            "Forces perpendicular\neverywhere to the\nsurface, force per\nunit area (pressure)\nsame everywhere",
+            "Volume change\n(compression or\nelongation)\n(ΔV/V)",
+            "No",
+            "Yes",
+            "B = −p/(ΔV/V)",
+            "Bulk\nmodulus",
+            "Solid, liquid\nand gas"
+          ]
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-6",
+      "book_ref": "Fig. 8.6",
+      "origin": "textbook",
+      "title": "A beam supported at the ends and loaded at the centre",
+      "caption": "A bar of length l, breadth b and depth d loaded at the centre by a load W sags by δ = W l³/(4bd³Y) (Eq. 8.16). Increasing the depth reduces the sag most: δ ∝ 1/d³ but only ∝ 1/b. Try the sliders.",
+      "section": "8.6",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "beam_bending",
+      "params": {
+        "W": 500,
+        "l": 1.0,
+        "b": 0.04,
+        "d": 0.02,
+        "material": "steel",
+        "values": false
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-7",
+      "book_ref": "Fig. 8.7",
+      "origin": "textbook",
+      "title": "Different cross-sectional shapes of a beam",
+      "caption": "(a) Rectangular section of a bar; (b) a thin bar and how it can buckle; (c) commonly used section for a load-bearing bar: enough depth to prevent bending, a large load-bearing surface, and less weight.",
+      "section": "8.6",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 3,
+        "panels": [
+          {
+            "tool": "beam_section",
+            "caption": "rectangular section",
+            "params": {
+              "shape": "bar",
+              "b": 4,
+              "d": 12,
+              "values": false
+            }
+          },
+          {
+            "tool": "beam_section",
+            "caption": "a thin bar buckles",
+            "params": {
+              "shape": "thin"
+            }
+          },
+          {
+            "tool": "beam_section",
+            "caption": "I-section",
+            "params": {
+              "shape": "i_section",
+              "b": 10,
+              "d": 20,
+              "web": 1.5,
+              "flange": 2,
+              "values": false
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-8",
+      "book_ref": "Fig. 8.8",
+      "origin": "textbook",
+      "title": "Pillars or columns",
+      "caption": "(a) A pillar with rounded ends, (b) a pillar with distributed ends. The one with distributed ends supports more load.",
+      "section": "8.6",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "panels": [
+          {
+            "tool": "pillar",
+            "caption": "rounded ends",
+            "params": {
+              "ends": "rounded"
+            }
+          },
+          {
+            "tool": "pillar",
+            "caption": "distributed ends",
+            "params": {
+              "ends": "distributed"
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-9",
+      "book_ref": "Fig. 8.9",
+      "origin": "textbook",
+      "title": "Stress–strain curve of a material (Exercise 8.2)",
+      "caption": "The stress–strain curve for a given material: read Young's modulus from the slope of the straight part and the approximate yield strength from where it ends (Exercise 8.2).",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "stress_strain",
+      "params": {
+        "curve": "points",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.0038,
+            285
+          ],
+          [
+            0.004,
+            294
+          ],
+          [
+            0.0041,
+            296
+          ],
+          [
+            0.0042,
+            293
+          ],
+          [
+            0.0043,
+            286
+          ]
+        ],
+        "straight": 1,
+        "x": {
+          "label": "Strain",
+          "max": 0.0045,
+          "ticks": 0.001,
+          "scale": 1
+        },
+        "y": {
+          "label": "Stress (10⁶ N m⁻²)",
+          "max": 330,
+          "ticks": 50,
+          "scale": 1000000.0
+        },
+        "grid": true,
+        "at": 0.002
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-10",
+      "book_ref": "Fig. 8.10",
+      "origin": "textbook",
+      "title": "Stress–strain graphs of materials A and B (Exercise 8.3)",
+      "caption": "The stress–strain graphs for materials A and B, drawn to the same scale: which has the greater Young's modulus, and which is stronger?",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "panels",
+      "params": {
+        "columns": 2,
+        "letters": false,
+        "panels": [
+          {
+            "tool": "stress_strain",
+            "caption": "A",
+            "params": {
+              "curve": "points",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.107,
+                  0.654
+                ],
+                [
+                  0.164,
+                  0.715
+                ],
+                [
+                  0.27,
+                  0.73
+                ],
+                [
+                  0.45,
+                  0.77
+                ],
+                [
+                  0.63,
+                  0.846
+                ],
+                [
+                  0.68,
+                  0.86
+                ],
+                [
+                  0.72,
+                  0.81
+                ]
+              ],
+              "x": {
+                "label": "Strain",
+                "max": 1
+              },
+              "y": {
+                "label": "Stress",
+                "max": 1
+              },
+              "name": "A"
+            }
+          },
+          {
+            "tool": "stress_strain",
+            "caption": "B",
+            "params": {
+              "curve": "points",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.25,
+                  0.846
+                ],
+                [
+                  0.286,
+                  0.885
+                ],
+                [
+                  0.343,
+                  0.823
+                ],
+                [
+                  0.407,
+                  0.846
+                ],
+                [
+                  0.464,
+                  0.83
+                ],
+                [
+                  0.52,
+                  0.85
+                ]
+              ],
+              "x": {
+                "label": "Strain",
+                "max": 1
+              },
+              "y": {
+                "label": "Stress",
+                "max": 1
+              },
+              "name": "B"
+            }
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-fig-8-11",
+      "book_ref": "Fig. 8.11",
+      "origin": "textbook",
+      "title": "A steel and a brass wire loaded with 4.0 kg and 6.0 kg (Exercise 8.5)",
+      "caption": "Two wires of diameter 0.25 cm: the steel wire, 1.5 m long, carries both masses (10 kg); the brass wire, 1.0 m long, carries 6.0 kg.",
+      "section": "Exercises",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "hanging_wires",
+      "params": {
+        "wires": [
+          {
+            "L": 1.5,
+            "d_mm": 2.5,
+            "material": "steel",
+            "name": "Steel",
+            "m": 4.0
+          },
+          {
+            "L": 1.0,
+            "d_mm": 2.5,
+            "material": "brass",
+            "name": "Brass",
+            "m": 6.0
+          }
+        ]
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-example-8-1",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "A steel rod stretched by 100 kN (Example 8.1)",
+      "caption": "A structural steel rod of radius 10 mm and length 1.0 m stretched by 100 kN: stress 3.18 × 10⁸ N m⁻², strain 1.59 × 10⁻³, elongation 1.59 mm.",
+      "section": "8.5.1",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "stress_body",
+      "params": {
+        "kind": "tension",
+        "F": 100000.0,
+        "A": 0.00031416,
+        "L": 1.0,
+        "material": "steel"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-example-8-2",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "A copper and a steel wire end to end (Example 8.2)",
+      "caption": "A copper wire 2.2 m long and a steel wire 1.6 m long, both 3.0 mm in diameter, connected end to end carry the same load: a load of about 1.8 × 10² N stretches the pair by 0.70 mm.",
+      "section": "8.5.1",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "hanging_wires",
+      "params": {
+        "wires": [
+          {
+            "L": 2.2,
+            "d_mm": 3.0,
+            "material": "copper",
+            "name": "Copper"
+          },
+          {
+            "L": 1.6,
+            "d_mm": 3.0,
+            "material": "steel",
+            "name": "Steel"
+          }
+        ],
+        "F": 180
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-example-8-5",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Water at the bottom of the Indian Ocean (Example 8.5)",
+      "caption": "3000 m of water presses with p = hρg = 3 × 10⁷ N m⁻² on the bottom layer; with B = 2.2 × 10⁹ N m⁻² its fractional compression is ΔV/V = 1.36 × 10⁻².",
+      "section": "8.5.3",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "stress_body",
+      "params": {
+        "kind": "hydraulic",
+        "p": 30,
+        "material": "water"
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-poisson-ratio",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Poisson's ratio: a stretched wire gets thinner",
+      "caption": "The lateral strain Δd/d is proportional to the longitudinal strain ΔL/L; their ratio is Poisson's ratio, 0.28 to 0.30 for steels.",
+      "section": "8.5.4",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "stress_body",
+      "params": {
+        "kind": "tension",
+        "F": 100000.0,
+        "A": 0.00031416,
+        "L": 1.0,
+        "material": "steel",
+        "poisson": 0.29
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-elastic-energy",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "Elastic potential energy per unit volume u = ½σε",
+      "caption": "The energy stored per unit volume of a stretched wire is the area under the straight part of its stress–strain graph, u = ½ × stress × strain (Eq. 8.14).",
+      "section": "8.5.5",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "stress_strain",
+      "params": {
+        "curve": "points",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.0038,
+            285
+          ],
+          [
+            0.004,
+            294
+          ],
+          [
+            0.0041,
+            296
+          ],
+          [
+            0.0042,
+            293
+          ],
+          [
+            0.0043,
+            286
+          ]
+        ],
+        "straight": 1,
+        "x": {
+          "label": "Strain",
+          "max": 0.0045,
+          "ticks": 0.001,
+          "scale": 1
+        },
+        "y": {
+          "label": "Stress (10⁶ N m⁻²)",
+          "max": 330,
+          "ticks": 50,
+          "scale": 1000000.0
+        },
+        "grid": true,
+        "at": 0.002,
+        "energy": true
+      },
+      "status": "checked"
+    },
+    {
+      "id": "phy11-08-crane-rope",
+      "book_ref": null,
+      "origin": "extra",
+      "title": "How thick should a crane's steel rope be? (Eq. 8.15)",
+      "caption": "To lift 10 tonnes without deforming the rope permanently, the stress must stay below the yield strength, about 300 × 10⁶ N m⁻²: A ≥ Mg/σ_y = 3.3 × 10⁻⁴ m², a radius of about 1 cm. With a safety factor of ten in the load, a radius of about 3 cm is used.",
+      "section": "8.6",
+      "topic_id": null,
+      "subtopic_id": null,
+      "tool": "hanging_wires",
+      "params": {
+        "wires": [
+          {
+            "L": 10,
+            "d_mm": 20.5,
+            "material": "steel",
+            "name": "steel rope",
+            "m": 10000
+          }
+        ],
+        "yield_MPa": 300
+      },
+      "status": "checked"
+    }
+  ],
+  "chapter": "Mechanical Properties of Solids",
+  "chapter_number": 8,
+  "class": "Class 11",
+  "subject": "Physics",
+  "unit": null,
+  "book": "NCERT Physics, Class 11 (Part II)"
+}
