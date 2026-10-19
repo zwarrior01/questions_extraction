@@ -1,0 +1,23 @@
+name: PYQ archive validation
+on:
+  pull_request:
+    paths:
+      - "pyq_archive/**"
+      - ".github/workflows/pyq_archive_validate.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifests without network or DB
+        run: python pyq_archive/tools/archive.py validate
+      - name: Test counts and CSV provenance
+        run: python -m unittest discover -s pyq_archive/tests -v
+      - name: Report coverage
+        run: python pyq_archive/tools/archive.py stats
