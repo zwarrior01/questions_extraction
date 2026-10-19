@@ -97,7 +97,11 @@ def run(folder):
         if len(title)<5: title="Subsection "+n+" (review heading)"
         if n not in sub_heads:
             sub_heads[n]={"title":title,"anchor":title,"page":heading["page"]}
+    # Source headings can wrap; these full names are directly checked against the NCERT text.
+    approved_titles={"5.1.4":"The Internal Energy as a State Function",
+                     "5.2.1":"Work"}
     for n,h in sub_heads.items():
+        if n in approved_titles: h["title"]=approved_titles[n]
         base=".".join(n.split(".")[:2])
         sub_ids[n]=ensure_subtopic(session,topic_ids[base],n,h["title"],h["anchor"])
     # End matter starts on PDF page 29 (SUMMARY), exercises from PDF page 30.
