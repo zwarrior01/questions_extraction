@@ -17,6 +17,10 @@
 - **JEE Main 2026:** nine official Session 2 B.Tech question papers are indexed. Session 1 paper files, additional sessions/years, and paper-2 sets still need collection.
 - **NEET 2020:** official archive contains numerous booklet and language variants; only English E1 is indexed so far.
 
+## Additional education-provider research (2026-10-20)
+
+The file `SECONDARY_SOURCES.csv` catalogs year-specific pages and exam archives from AglaSem, Resonance, FIITJEE, Careers360, Vedantu, Physics Wallah, Embibe and ALLEN. See `SECONDARY_RESEARCH.md` for scope limitations and provider-reported collection counts. **These records are landing-page references, not additional verified PDF files or extracted questions.** The original official PDF catalog remains unchanged.
+
 ## Folder structure
 
 ```text
