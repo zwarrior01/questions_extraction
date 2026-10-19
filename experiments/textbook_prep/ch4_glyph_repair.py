@@ -129,6 +129,39 @@ def fetch_existing(s):
     r.raise_for_status()
     return r.json()
 
+def align_original_chunks(session,pages,source_hash):
+    """Use the exact saved 2,644 source positions to preserve all 78 chunk identities."""
+    r=session.get(f"{SUPABASE}/rest/v1/textbook_source_staging",
+                  params={"chapter_id":"eq."+CHAPTER,"select":"source_hash,run_key,chunks","limit":"2"},timeout=65)
+    r.raise_for_status()
+    matches=[x for x in r.json() if x["source_hash"]==source_hash and x["run_key"]==OLD_RUN]
+    if len(matches)!=1:raise RuntimeError("Original source-position manifest missing or source PDF hash differs")
+    src=matches[0]["chunks"]
+    if len(src)!=78:raise RuntimeError("Unexpected source manifest chunk count")
+    lines=collections.defaultdict(list)
+    for page in pages:
+        for b in page["blocks"]:
+            for ln in b["lines"]:
+                key=(page["page"],*tuple(round(float(x),2) for x in ln["bbox"]))
+                lines[key].append(ln["text"])
+    aligned=[]
+    used=0
+    for i,c in enumerate(src):
+        decoded=[]
+        for pos in c["source_positions"]:
+            key=(pos["page"],*tuple(round(float(x),2) for x in pos["bbox"]))
+            hits=lines.get(key,[])
+            if not hits:
+                raise RuntimeError(f"Source line-position mismatch in chunk {i} near {key}")
+            decoded.append(hits.pop(0))
+            used+=1
+        text="\n".join(decoded).replace("\uf001","fi").replace("\uf002","fl")
+        aligned.append({"chunk_index":i,"page_start":c["page_start"],
+          "page_end":c["page_end"],"section":c["section"],
+          "subsection":c.get("subsection"),"text":text})
+    if used!=2644:raise RuntimeError(f"Recovered {used} lines; expected 2644")
+    return aligned,used
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--out",type=Path,required=True)
@@ -153,6 +186,11 @@ def main():
         chunks=chunk_body(pages,heads)
     pdf.unlink()
     for i,c in enumerate(chunks):c["chunk_index"]=i
+    # Prefer original, hash-verified positional boundaries over regenerated
+    # chunk cuts: the recovered exercises contain headings 4.1..4.40.
+    session=supa_session()
+    chunks,aligned_lines=align_original_chunks(session,pages,hash_)
+    print("POSITIONAL_ALIGNMENT",len(chunks),"chunks",aligned_lines,"lines",flush=True)
     # Validate raw source against known problematic phrases and page/exercise coverage.
     all_text="\n".join(p["text"] for p in pages)
     suspect=[r"FoYalent",r"oYerlaS",r"7he",r"e\[Slain",r"Fhlorine",r"\bdiSole\b",r"\b1\+3\b"]
@@ -176,7 +214,7 @@ def main():
     if not args.stage:return 0
     if missing or len(questions)!=40 or counts["remaining_control_chars"]>5:
         raise RuntimeError("Recovered text did not pass initial structure or control-character checks")
-    sess=supa_session()
+    sess=session
     existing=fetch_existing(sess)
     # Row index mapping can change after exercises; only permit direct 1:1 staging.
     if len(existing)!=len(chunks):
@@ -197,7 +235,22 @@ def main():
                     json=payload[start:start+8],
                     headers={"Prefer":"resolution=merge-duplicates,return=minimal"},timeout=50)
         if r.status_code not in (200,201,204):raise RuntimeError(f"Staging failed {r.status_code}: {r.text[:300]}")
+    # Stage the repaired textbook page text under the same new run. Never
+    # overwrite app-facing original pages until database-side atomic switch.
+    all_pages=[{"chapter_id":CHAPTER,"run_id":STAGED_RUN,"page":p["page"],
+        "text":p["text"].replace("\uf001","fi").replace("\uf002","fl"),
+        "figures":[],"model":"ncert-pdf-glyph-id-recovered-v2",
+        "check_status":"needs_review",
+        "problems":["Scientific formula glyphs, chemistry drawings and crop boundaries still need source-page review"]}
+        for p in pages]
+    for start in range(0,len(all_pages),6):
+        r=sess.post(f"{SUPABASE}/rest/v1/textbook_pages?on_conflict=chapter_id,page,run_id",
+            json=all_pages[start:start+6],
+            headers={"Prefer":"resolution=merge-duplicates,return=minimal"},timeout=55)
+        if r.status_code not in (200,201,204):raise RuntimeError(f"Page staging failed {r.status_code}: {r.text[:300]}")
     report["staged_records"]=len(payload)
+    report["staged_pages"]=len(all_pages)
+    report["source_lines_aligned"]=aligned_lines
     (out/"recovery_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print("STAGED",len(payload),"to",STAGED_RUN,flush=True)
     return 0
