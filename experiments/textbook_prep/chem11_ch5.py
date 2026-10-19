@@ -18,7 +18,7 @@ from pathlib import Path
 import fitz
 
 BASE = Path(__file__).resolve().parent
-HEAD = re.compile(r"^\s*(5\.(?:[1-9]\d?)(?:\.\d+)?)\b[.\s]*([^\n]{0,110})")
+HEAD = re.compile(r"^\s*(5\.(?:[1-7])(?:\.\d{1,2})?)(?:[ \t]+|$)([^\n]{0,110})")
 REF = re.compile(r"\b(Fig\.?|Figure|Table)\s*(5\.\d{1,2})\b", re.I)
 CAP = re.compile(r"^\s*(Fig\.?|Figure|Table)\s*(5\.\d{1,2})(?!\d)\b\s*[:.\-]?\s*(.{0,135})", re.I)
 FILE_PDF = 24 * 1024 * 1024  # stop unexpectedly oversized downloads
