@@ -25,7 +25,7 @@ with fitz.open(dest) as doc:
             print(" FONT",repr(f)," | ".join(ss[:8]),flush=True)
     for i in (2,12,21):
         p=doc[i]
-        img=fitz.Pixmap(p,fitz.Matrix(2,2))
+        img=p.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False)
         fn=f"/tmp/ch4_test_{i+1:02}.png";img.save(fn)
         import subprocess
         ocr=subprocess.run(["tesseract",fn,"stdout","-l","eng","--psm","3"],capture_output=True,text=True,timeout=110)
