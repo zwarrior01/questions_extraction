@@ -32,11 +32,11 @@ def main(folder):
     for item in items:
         label = item["label"]
         try:
-            if not re.fullmatch(r"(?:Fig\\.|Table) 4\\.\\d{1,2}", label):
+            if not re.fullmatch(r"(?:Fig\.|Table) 4\.\d{1,2}", label):
                 raise ValueError("Bad label: " + label)
             page = int(item["page"])
             data = (folder / item["candidate_png"]).read_bytes()
-            if not data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+            if not data.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("Not a PNG")
             sha = hashlib.sha256(data).hexdigest()
             stub = label.replace("Fig.", "Fig").replace(".", "_").replace(" ", "_")
