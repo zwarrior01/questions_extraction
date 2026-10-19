@@ -1,0 +1,31 @@
+name: Chapter 4 glyph-based text recovery
+on:
+  push:
+    branches:
+      - fix/chem11-ch4-pdf-font-repair
+    paths:
+      - experiments/textbook_prep/ch4_glyph_repair.py
+      - .github/workflows/ch4-glyph-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'pymupdf>=1.24,<2' requests fonttools
+      - name: Recover glyphs from official NCERT PDF, read-only
+        run: python experiments/textbook_prep/ch4_glyph_repair.py --out "$RUNNER_TEMP/ch4-glyph"
+      - name: Archive repaired candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chem11-ch4-glyph-source
+          path: ${{ runner.temp }}/ch4-glyph/
+          retention-days: 7
+          if-no-files-found: warn
