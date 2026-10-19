@@ -12,6 +12,7 @@ with fitz.open(dest) as doc:
     for i in (0,2,12,21,32,34):
         p=doc[i]
         d=p.get_text("dict")
+        print("FONT_XREF_PAGE",i+1,repr(p.get_fonts(full=True)),flush=True)
         spans=[s for b in d["blocks"] if b["type"]==0 for line in b["lines"] for s in line["spans"]]
         counts=collections.Counter()
         samples=collections.defaultdict(list)
