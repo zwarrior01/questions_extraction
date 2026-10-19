@@ -82,6 +82,18 @@ def run(folder):
     run_id="sourceprep-"+manifest["sha256"][:16]
     session=requests.Session()
     session.headers.update({"apikey":key,"Authorization":"Bearer "+key})
+    # Once the human-edited mapping run is published, do not resurrect the
+    # earlier 67-chunk source run or overwrite its linked figure metadata.
+    mapped_run_id=run_id+"-mapped-v2"
+    existing=api(session,"GET","textbook_chunks_terra",
+                 query=f"?select=id&chapter_id=eq.{CHAPTER}&run_id=eq.{mapped_run_id}&limit=1")
+    if existing:
+        report={"chapter_id":CHAPTER,"run_id":mapped_run_id,
+                "status":"skipped: reviewed topic/subtopic mapping already in standard textbook tables",
+                "notes_generated":False}
+        (folder/"supabase_import_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+        print("SKIPPED: enriched chapter already imported and mapped; refusing to reinsert raw chunks.",flush=True)
+        return 0
     # Create textbook taxonomy, never notes.
     topic_ids={n:ensure_topic(session,n,name) for n,name in SECTIONS.items()}
     sub_ids={}
