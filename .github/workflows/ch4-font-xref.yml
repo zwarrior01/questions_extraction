@@ -1,0 +1,22 @@
+name: Chapter 4 glyph cmap research
+on:
+  push:
+    branches:
+      - fix/chem11-ch4-pdf-font-repair
+    paths:
+      - experiments/textbook_prep/ch4_font_xref_diag.py
+      - .github/workflows/ch4-font-xref.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pymupdf requests fonttools
+      - run: python experiments/textbook_prep/ch4_font_xref_diag.py
