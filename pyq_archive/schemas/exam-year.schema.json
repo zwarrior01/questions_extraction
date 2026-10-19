@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SadhanaPath PYQ year source manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "exam",
+    "year",
+    "coverage",
+    "question_count",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "exam": {
+      "enum": [
+        "jee-advanced",
+        "jee-main",
+        "neet-ug"
+      ]
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2006
+    },
+    "coverage": {
+      "enum": [
+        "incomplete",
+        "reviewed_complete"
+      ]
+    },
+    "question_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "origin",
+        "provider",
+        "role",
+        "document_url",
+        "index_url",
+        "link_status",
+        "workflow_status",
+        "identity",
+        "notes",
+        "qa",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "origin": {
+          "enum": [
+            "exam_authority",
+            "education_provider"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "index_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "link_status": {
+          "enum": [
+            "candidate_pdf_unchecked",
+            "direct_url_missing",
+            "landing_page_unresolved",
+            "excluded_not_pyq",
+            "pdf_link_verified",
+            "link_broken"
+          ]
+        },
+        "workflow_status": {
+          "enum": [
+            "discovered",
+            "resolved",
+            "acquired",
+            "extracted",
+            "verified",
+            "mapped",
+            "ready_for_review"
+          ]
+        },
+        "identity": {
+          "type": "object",
+          "required": [
+            "date",
+            "session",
+            "shift",
+            "paper",
+            "language",
+            "booklet",
+            "question_number"
+          ],
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "session": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "shift": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "paper": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "language": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "booklet": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "question_number": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "string"
+        },
+        "qa": {
+          "type": "object",
+          "required": [
+            "downloaded",
+            "sha256",
+            "byte_size",
+            "pdf_checked",
+            "key_matched",
+            "questions_extracted",
+            "rights"
+          ],
+          "properties": {
+            "downloaded": {
+              "type": "boolean"
+            },
+            "sha256": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "byte_size": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "pdf_checked": {
+              "type": "boolean"
+            },
+            "key_matched": {
+              "type": "boolean"
+            },
+            "questions_extracted": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "rights": {
+              "enum": [
+                "review_required",
+                "approved_for_internal_use",
+                "approved_for_redistribution",
+                "not_permitted"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "file",
+            "row"
+          ],
+          "properties": {
+            "file": {
+              "enum": [
+                "SOURCES.csv",
+                "SECONDARY_SOURCES.csv"
+              ]
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "raw_link_status": {
+              "type": "string"
+            },
+            "raw_review": {
+              "type": "string"
+            },
+            "raw_access": {
+              "type": "string"
+            },
+            "raw_type": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}
