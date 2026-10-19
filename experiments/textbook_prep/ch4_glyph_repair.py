@@ -129,6 +129,38 @@ def fetch_existing(s):
     r.raise_for_status()
     return r.json()
 
+def normalize_source(text):
+    """Normalize the original Bookman private-use glyphs using observed word forms."""
+    exact={
+      "con\uf001iguration":"configuration",
+      "con\uf001gguration":"configuration",
+      "de\uf001nned":"defined","de\uf001ined":"defined",
+      "De\uf001nne":"Define","satis\uf001ies":"satisfies",
+      "satis\uf001eed":"satisfied",
+      "af\uf001nnity":"affinity","in\uf001nnite":"infinite",
+      "dif\uf001iculty":"difficulty","dif\uf001icult":"difficult",
+      "\uf001irst":"first","\uf001rrst":"first",
+      "\uf001llled":"filled","\uf001illed":"filled",
+      "\uf001llling":"filling","\uf001illing":"filling",
+      "\uf001indings":"findings","\uf001ind":"find",
+      "\uf001inds":"finds","\uf001eeld":"field",
+      "\uf001vYe":"five","\uf001vve":"five","\uf001ive":"five",
+      "classi\uf001ied":"classified",
+      "signi\uf001icant":"significant",
+      "signi\uf001ccant":"significant",
+      "signi\uf001cFance":"significance",
+      "signi\uf001icance":"significance",
+      "rede\uf001ined":"redefined","re\uf001nned":"refined",
+    }
+    for a,b in exact.items():text=text.replace(a,b)
+    # Embedded symbol PUA glyphs are standard chemistry/maths marks:
+    # sigma orbitals, standard-state sign, arrow, +,-,= and fl ligature.
+    chars={"\uf002":"fl","\uf001":"f","\uf106":"σ",
+           "\uf056":"°","\uf02d":"−","\uf02b":"+",
+           "\uf0ae":"→","\uf03d":"="}
+    for a,b in chars.items():text=text.replace(a,b)
+    return text
+
 def align_original_chunks(session,pages,source_hash):
     """Use the exact saved 2,644 source positions to preserve all 78 chunk identities."""
     r=session.get(f"{SUPABASE}/rest/v1/textbook_source_staging",
@@ -155,7 +187,7 @@ def align_original_chunks(session,pages,source_hash):
                 raise RuntimeError(f"Source line-position mismatch in chunk {i} near {key}")
             decoded.append(hits.pop(0))
             used+=1
-        text="\n".join(decoded).replace("\uf001","fi").replace("\uf002","fl")
+        text=normalize_source("\n".join(decoded))
         aligned.append({"chunk_index":i,"page_start":c["page_start"],
           "page_end":c["page_end"],"section":c["section"],
           "subsection":c.get("subsection"),"text":text})
@@ -191,6 +223,9 @@ def main():
     session=supa_session()
     chunks,aligned_lines=align_original_chunks(session,pages,hash_)
     print("POSITIONAL_ALIGNMENT",len(chunks),"chunks",aligned_lines,"lines",flush=True)
+    remaining_pua=sum(len(re.findall(r"[\ue000-\uf8ff]",c["text"])) for c in chunks)
+    print("RECOVERY_POSTNORMALIZE_PUA",remaining_pua,flush=True)
+    if remaining_pua: raise RuntimeError(f"Unexpected private-use glyphs remain: {remaining_pua}")
     # Validate raw source against known problematic phrases and page/exercise coverage.
     all_text="\n".join(p["text"] for p in pages)
     suspect=[r"FoYalent",r"oYerlaS",r"7he",r"e\[Slain",r"Fhlorine",r"\bdiSole\b",r"\b1\+3\b"]
@@ -240,7 +275,7 @@ def main():
     # Stage the repaired textbook page text under the same new run. Never
     # overwrite app-facing original pages until database-side atomic switch.
     all_pages=[{"chapter_id":CHAPTER,"run_id":STAGED_RUN,"page":p["page"],
-        "text":p["text"].replace("\uf001","fi").replace("\uf002","fl"),
+        "text":normalize_source(p["text"]),
         "figures":[],"model":"ncert-pdf-glyph-id-recovered-v2",
         "check_status":"needs_review",
         "problems":["Scientific formula glyphs, chemistry drawings and crop boundaries still need source-page review"]}
