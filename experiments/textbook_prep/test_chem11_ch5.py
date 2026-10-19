@@ -8,7 +8,7 @@ from unittest.mock import patch
 import fitz
 
 from chem11_ch5 import (block_data, chunk_pages, figure_candidates, locate_headings,
-                       order_blocks, pages_from_pdf, CAP)
+                       order_blocks, pages_from_pdf, CAP, HEAD)
 
 
 def sample_pdf(path):
@@ -86,6 +86,12 @@ class SourceTests(unittest.TestCase):
             pages = pages_from_pdf(pdf, self.out)
         _, missing = locate_headings(pages, ['5.1', '5.2', '5.3'])
         self.assertEqual(missing, ['5.3'])
+
+    def test_heading_regex_rejects_example_number_continuations(self):
+        self.assertIsNone(HEAD.match('5.2, for 1 mol of an ideal gas'))
+        self.assertIsNotNone(HEAD.match('5.2.1\t Work'))
+        self.assertIsNotNone(HEAD.match('5.2'))
+        self.assertIsNotNone(HEAD.match('5.7 Gibbs energy change and equilibrium'))
 
     def test_caption_regex_does_not_accept_prose_prefix(self):
         self.assertIsNone(CAP.match('In Fig. 5.1 we see the atoms.'))
