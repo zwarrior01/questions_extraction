@@ -10,7 +10,7 @@ with fitz.open(p) as doc:
     item=doc.extract_font(xref)
     ft=TTFont(io.BytesIO(item[3]))
     gorder=ft.getGlyphOrder()
-    best=ft.getBestCmap() or {}
+    best=(ft.getBestCmap() or {}) if 'cmap' in ft else {}
     rev={}
     for k,v in best.items():
       rev.setdefault(v,[]).append(k)
