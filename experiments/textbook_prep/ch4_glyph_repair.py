@@ -195,6 +195,8 @@ def main():
     all_text="\n".join(p["text"] for p in pages)
     suspect=[r"FoYalent",r"oYerlaS",r"7he",r"e\[Slain",r"Fhlorine",r"\bdiSole\b",r"\b1\+3\b"]
     bad_phrases={r:len(re.findall(r,all_text)) for r in suspect}
+    pua_tokens=collections.Counter(re.findall(r"\S{0,11}[\ue000-\uf8ff]\S{0,11}",all_text))
+    print("PUA_TOKENS",repr(pua_tokens.most_common(70)),flush=True)
     exercises="\n".join(p["text"] for p in pages[33:])
     questions=set(map(int,re.findall(r"(?m)^\s*4\.(\d{1,2})(?!\d)",exercises)))
     report={"source_hash":hash_,"total_pages":len(pages),"candidate_chunks":len(chunks),
