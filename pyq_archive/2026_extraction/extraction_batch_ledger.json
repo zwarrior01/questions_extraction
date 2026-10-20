@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-10-20",
+  "source_of_truth": "questions.csv",
+  "paper_tracker": "papers.csv",
+  "review_queue": "2026_candidates_pending_review.jsonl",
+  "rule": "Before ANY transcription, read questions.csv and this ledger; skip exact question IDs already in master. A batch is committed only after all expected IDs and statuses exist, and has a stable batch ID. Existing records are never overwritten or counted again. Do not regard first-pass as final QA.",
+  "baseline": {
+    "master_rows_before_this_batch": 56,
+    "verified_second_pass": 0,
+    "advanced_paper_1_first_pass": 48,
+    "advanced_paper_2_first_pass": 7,
+    "jee_main_first_pass": 1,
+    "remaining_positions": 1651
+  },
+  "batches": [
+    {
+      "id": "2026-10-20-JEEADV-P2-PHYS-05-08",
+      "paper_id": "JEEADV-2026-P2",
+      "subject": "Physics",
+      "question_numbers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "question_ids": [
+        "JEEADV26P2-P05",
+        "JEEADV26P2-P06",
+        "JEEADV26P2-P07",
+        "JEEADV26P2-P08"
+      ],
+      "source_pdf_pages": [
+        13,
+        13,
+        13,
+        14
+      ],
+      "status": "in_progress",
+      "method": "assistant_direct_visual_reading_no_OCR_API",
+      "initial_master_rows": 56,
+      "first_pass_committed": 0,
+      "second_pass_verified": 0,
+      "figure_required": [
+        "JEEADV26P2-P05"
+      ],
+      "source_render_artifact_run": "39366899665",
+      "instruction": "Resume by checking each question_id against canonical questions.csv; do not re-extract existing IDs; preserve original source images and document unsolved official-answer/figure QA."
+    }
+  ],
+  "next_priority": {
+    "paper_id": "JEEADV-2026-P2",
+    "subject": "Physics",
+    "question_start_after_current_batch": 9
+  },
+  "checks": {
+    "no_duplicate_question_id": true,
+    "batch_completion_requires_exact_ids": true,
+    "do_not_mark_paper_finished_until_second_QA": true,
+    "production_data_writes_allowed": false
+  }
+}
