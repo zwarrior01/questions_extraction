@@ -1,0 +1,65 @@
+name: Temporary 2026 PYQ PDF figure extraction
+on:
+  workflow_dispatch:
+    inputs:
+      pdf_url:
+        description: Official PDF URL
+        required: true
+        default: https://jeeadv.ac.in/documents/p1_english.pdf
+      paper_id:
+        description: Safe filename prefix
+        required: true
+        default: jee_advanced_2026_p1
+jobs:
+  crop-source-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check pymupdf
+      - name: Download official PDF to runner temporary directory
+        env:
+          PDF_URL: ${{ inputs.pdf_url }}
+        run: |
+          set -euo pipefail
+          case "$PDF_URL" in
+            https://jeeadv.ac.in/documents/*.pdf) ;;
+            *) echo "Only the official JEE Advanced PDF domain is allowed"; exit 1 ;;
+          esac
+          curl --fail --location --retry 3 --max-time 90 "$PDF_URL" -o "$RUNNER_TEMP/source.pdf"
+          file "$RUNNER_TEMP/source.pdf"
+          python - <<'PY'
+          import os,fitz
+          doc=fitz.open(os.path.join(os.environ["RUNNER_TEMP"],"source.pdf"))
+          assert len(doc)==34, f"Expected 34 pages for Paper 1, got {len(doc)}"
+          print("Verified 34-page source PDF")
+          PY
+      - name: Render reference pages (not automatic text extraction)
+        env:
+          PAPER_ID: ${{ inputs.paper_id }}
+        run: |
+          python - <<'PY'
+          import os,fitz,pathlib,re
+          prefix=os.environ["PAPER_ID"]
+          if not re.fullmatch(r"[a-z0-9_]{1,60}",prefix): raise SystemExit("Invalid paper ID")
+          d=fitz.open(os.path.join(os.environ["RUNNER_TEMP"],"source.pdf"))
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"reference_pages"
+          out.mkdir()
+          for i,page in enumerate(d):
+              page.get_pixmap(matrix=fitz.Matrix(1.6,1.6),alpha=False).save(out/f"{prefix}_page{i+1:02d}.png")
+          print(f"Rendered {len(d)} pages for visual review; question text untouched")
+          PY
+      - name: Upload temporary review images (not PDF)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.paper_id }}-review-pages
+          path: ${{ runner.temp }}/reference_pages/*.png
+          retention-days: 1
+      - name: Delete source PDF and local page images
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/source.pdf"
+          rm -rf "$RUNNER_TEMP/reference_pages"
