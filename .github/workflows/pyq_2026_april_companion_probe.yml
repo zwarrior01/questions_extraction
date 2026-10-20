@@ -1,0 +1,51 @@
+name: Locate companion selectable April JEE Main 2026 sources
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pyq_2026_april_companion_probe.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data/pyq-source-archive-2026-10
+      - name: Probe April shift listings without replacing NTA originals
+        run: |
+          python - <<'PY'
+          import csv,sys,os,json,urllib.parse
+          sys.path.insert(0,"pyq_archive/2026_extraction")
+          from stage_missing_2026_papers import INDEX, anchors, find_english_pdf
+          with open("pyq_archive/2026_extraction/papers.csv",newline="",encoding="utf-8") as stream:
+              papers=[p for p in csv.DictReader(stream) if p["paper_or_session"]=="btech-session-2"]
+          assert len(papers)==9
+          links=anchors(INDEX)
+          reports=[]
+          for p in papers:
+              day=int(p["date"][-2:])
+              ordinal=str(day)+("nd" if day==2 else "th")
+              shift="morning" if p["shift"]=="shift-1" else "evening"
+              token="jee-main-2026-online-"+ordinal+"-april-"+shift+"-shift"
+              found=list(dict.fromkeys(u for u,_ in links if token in u and "/past-years/year-wise/jee/jee-main/" in u))
+              result={"paper_id":p["paper_id"],"official_pdf":p["question_pdf_url"],"match_count":len(found),"landing":found[0] if len(found)==1 else "","companion_pdf":""}
+              if len(found)==1:
+                  try:
+                      result["companion_pdf"]=find_english_pdf(found[0])
+                  except Exception as ex:result["issue"]=str(ex)[:180]
+              print(p["paper_id"],len(found),bool(result["companion_pdf"]),flush=True)
+              reports.append(result)
+          path=os.path.join(os.environ["RUNNER_TEMP"],"april_companion_source_report.json")
+          with open(path,"w",encoding="utf-8") as stream:
+              json.dump(reports,stream,indent=2)
+          PY
+      - name: Upload verified source URL candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: april-2026-selectable-text-source-companion-links
+          path: ${{ runner.temp }}/april_companion_source_report.json
+          retention-days: 7
