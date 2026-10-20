@@ -1,0 +1,34 @@
+name: Refresh 2026 visual QA priority queue
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pyq_2026_qa_priority_index.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data/pyq-source-archive-2026-10
+          persist-credentials: true
+      - name: Triage all remaining raw machine drafts without downloading or re-extracting PDFs
+        run: python pyq_archive/2026_extraction/build_2026_qa_priority_index.py
+      - name: Validate 2026 batch provenance, existing source review and no-duplicate IDs
+        run: python pyq_archive/2026_extraction/validate_extraction_batches.py
+      - name: Commit source-linked priority queue only
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pyq_archive/2026_extraction/2026_qa_priority_index.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Triage all unverified 2026 exam questions and set next visual QA range'
+            git fetch origin data/pyq-source-archive-2026-10
+            git rebase origin/data/pyq-source-archive-2026-10
+            git push origin HEAD:refs/heads/data/pyq-source-archive-2026-10
+          fi
