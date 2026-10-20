@@ -20,6 +20,9 @@ import re
 import sqlite3
 import sys
 import time
+import unicodedata
+import threading
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from urllib import error, parse, request, robotparser
 
 from lxml import etree, html
@@ -36,6 +39,7 @@ FIELDS = [
     "explanation_html", "question_latex_json", "explanation_latex_json",
     "image_urls_json", "source_urls_json", "contexts_json", "quality_flags_json",
     "content_sha256", "scraped_at",
+    "source_question_id", "svg_definitions_html", "answer_html",
 ]
 TYPE_RE = re.compile(r"(?:MCQ\s*\((?:Single|Multiple) Correct Answer\)|Numerical(?:\s+Answer(?:\s+Type)?)?|Integer(?:\s+Answer(?:\s+Type)?)?|Subjective)", re.I)
 LABEL_RE = re.compile(r"^[\(\[]?([A-Ha-h1-8])[\)\].:]?$")
@@ -68,7 +72,8 @@ def canonical(url, base=BASE):
     if path != "/" and not path.startswith("/past-years/"):
         return None
     query = [(k, v) for k, v in parse.parse_qsl(p.query, keep_blank_values=True)
-             if not k.lower().startswith("utm_") and k.lower() not in ("fbclid", "gclid")]
+             if not k.lower().startswith("utm_") and k.lower() not in ("fbclid", "gclid")
+             and not (k == 'lang' and v == 'en')]
     return parse.urlunsplit(("https", HOST, path, parse.urlencode(sorted(query)), ""))
 
 
@@ -95,9 +100,14 @@ def markup(node):
     return html.tostring(node, encoding="unicode", with_tail=False)
 
 
-def text(node):
+def text(node, *, script_markers=True):
     """Human text with one LaTeX representation per equation, not KaTeX duplicates."""
     clone = deepcopy(node)
+    for item in clone.xpath('.//*[local-name()="mjx-container"]'):
+        replacement = html.Element("span")
+        replacement.text = "$" + math_text(item) + "$"
+        replacement.tail = item.tail
+        item.getparent().replace(item, replacement)
     for item in clone.xpath(".//script|.//style|.//noscript|.//template"):
         item.drop_tree()
     candidates = clone.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," katex ") or local-name()="math"]')
@@ -112,11 +122,255 @@ def text(node):
             item.getparent().replace(item, replacement)
     for img in clone.xpath(".//img"):
         img.tail = " [image: " + (img.get("alt") or img.get("src") or "diagram") + "] " + (img.tail or "")
+    if script_markers:
+        for item in clone.xpath('.//sup|.//sub'):
+            replacement = html.Element('span')
+            replacement.text = ('^' if item.tag == 'sup' else '_') + '(' + item.text_content() + ')'
+            replacement.tail = item.tail
+            item.getparent().replace(item, replacement)
     for br in clone.xpath(".//br"):
         br.tail = "\n" + (br.tail or "")
     for block in clone.xpath(".//p|.//div|.//td|.//th|.//tr|.//li"):
         block.tail = " " + (block.tail or "")
     return clean(clone.text_content())
+
+
+def math_text(node):
+    """Readable rendering of the server's semantic SVG tree, not original TeX.
+
+    Lossless SVG plus referenced glyph definitions is exported separately. This
+    helper must not pretend that a reconstructed expression is original LaTeX.
+    """
+    if node.tag == "use" and node.get("data-c"):
+        try:
+            return unicodedata.normalize("NFKC", chr(int(node.get("data-c"), 16)))
+        except ValueError:
+            return "[unknown glyph]"
+    if node.tag in ("defs", "path"):
+        return ""
+    children = [math_text(c) for c in node]
+    children = [v for v in children if v]
+    kind = node.get("data-mml-node", "")
+    if len(children) >= 2 and kind in ("msup", "msub", "mfrac", "mroot"):
+        a, b = children[:2]
+        return {"msup": f"({a})^({b})", "msub": f"({a})_({b})",
+                "mfrac": f"({a})/({b})", "mroot": f"root[{b}]({a})"}[kind]
+    if kind == "msubsup" and len(children) == 3:
+        return f"({children[0]})_({children[1]})^({children[2]})"
+    if kind == "msqrt":
+        return "sqrt(" + "".join(children).lstrip('√') + ")"
+    return (node.text or "") + "".join(children)
+
+
+def class_nodes(node, name):
+    return node.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," ' + name + ' ")]')
+
+
+def first_class(node, name):
+    values = class_nodes(node, name)
+    return values[0] if values else None
+
+
+def rendered_fingerprint(node):
+    # This representation is version-stable across readable exponent formatting.
+    return sha(dumps([text(node, script_markers=False), sorted(node.xpath('.//img/@src|.//img/@data-src'))]))
+
+
+def live_context(doc, url, incoming):
+    ctx = dict(incoming or {})
+    path = parse.urlsplit(url).path
+    if '/year-wise/' in path:
+        ctx.pop('chapter', None)
+        ctx.pop('subject', None)
+    elif not QUESTION_ROUTE.match(path):
+        ctx.pop('paper', None)
+    ctx.update(route_context(url))
+    for script in doc.xpath('//script[@type="application/ld+json"]'):
+        try:
+            data = json.loads(script.text or "null")
+        except ValueError:
+            continue
+        if not isinstance(data, dict) or data.get("@type") != "BreadcrumbList":
+            continue
+        for item in data.get("itemListElement", []):
+            target = item.get("item", "")
+            route = route_context(target)
+            ctx.update(route)
+    return {k: v for k, v in ctx.items() if not k.startswith("_")}
+
+
+def live_links(doc, url, incoming=None):
+    """Navigation with per-question index provenance, not sidebar guesses."""
+    ctx = live_context(doc, url, incoming)
+    area = doc.xpath('//main')
+    area = area[0] if area else doc
+    links = {}
+    language = dict(parse.parse_qsl(parse.urlsplit(url).query)).get('lang', 'en')
+    cards = doc.xpath('//*[@data-question and @data-qid]')
+    # A carried locale can become unavailable after a chapter/paper boundary.
+    # Follow the literal Next link then, rather than creating unsupported locale
+    # URLs indefinitely. All actual per-card language links are still followed.
+    preserve_language = not cards or any(
+        dict(parse.parse_qsl(parse.urlsplit(a.get('href', '')).query)).get('lang') == language
+        for card in cards for a in class_nodes(card, 'lang-item'))
+    for a in area.xpath('.//a[@href]'):
+        if 'lang-item' not in a.get('class', '').split() and 'next' not in a.get('rel', '').split() and any(
+                n.tag in ('aside', 'nav', 'header', 'footer') or n.get('id') == 'side-bar'
+                for n in a.iterancestors()):
+            continue
+        target = canonical(a.get('href'), url)
+        if target is None or target == canonical(url):
+            continue
+        # Next links on translated pages omit the language parameter on the site.
+        if 'next' in a.get('rel', '').split() and language != 'en' and preserve_language:
+            parts = parse.urlsplit(target)
+            query = dict(parse.parse_qsl(parts.query)); query['lang'] = language
+            target = parse.urlunsplit(parts._replace(query=parse.urlencode(sorted(query.items()))))
+        context = dict(ctx)
+        if 'next' in a.get('rel', '').split() or 'lang-item' in a.get('class', '').split():
+            context['_frontier'] = True
+        preview = first_class(a, 'preview-body')
+        if preview is not None:
+            context['_preview_hash'] = rendered_fingerprint(preview)
+            context['_listing_url'] = url
+            index_node = first_class(a, 'preview-index')
+            if index_node is not None and text(index_node) == '1':
+                context['_frontier'] = True
+            meta = first_class(a, 'preview-meta')
+            if meta is not None:
+                context['paper'] = text(meta)
+            section = next((p for p in a.iterancestors() if p.tag == 'section'), None)
+            if section is not None:
+                if 'yp-group' in section.get('class', '').split():
+                    heads = section.xpath('.//h2')
+                    if heads:
+                        context['subject'] = re.sub(r'\s+\d+\s+questions?$', '', text(heads[0]), flags=re.I)
+                    context['_source_question_id'] = parse.urlsplit(target).path.rsplit('/', 1)[-1]
+        links[target] = context
+    # A language switch applies to every advertised card on the page, not only
+    # the focused card. Keep these obligations even when its first ID is known.
+    for card in cards:
+        for anchor in class_nodes(card, 'lang-item'):
+            target = canonical(anchor.get('href', ''), url)
+            if target not in links:
+                continue
+            target_language = dict(parse.parse_qsl(parse.urlsplit(target).query)).get('lang', 'en')
+            links[target].setdefault('_required_native_versions', []).append({
+                'exam': ctx.get('exam', ''), 'source_id': card.get('data-qid'), 'language': target_language})
+            links[target]['_language_proof_sources'] = [url]
+    return links
+
+
+def parse_live_cards(doc, url, incoming):
+    ctx = live_context(doc, url, incoming)
+    cards = doc.xpath('//*[@data-question and @data-qid]')
+    links = live_links(doc, url, incoming)
+    glyphs = {n.get('id'): n for n in doc.xpath('//*[local-name()="defs"]//*[@id]')}
+    rows = []
+    subjects = {}
+    for sidebar in doc.xpath('//*[@id="side-bar"]'):
+        subject = ''
+        for item in sidebar:
+            if 'q-nav-group' in item.get('class', '').split():
+                subject = clean(item[0].text_content()) if len(item) else ''
+            elif item.tag == 'a' and 'q-nav-item' in item.get('class', '').split():
+                subjects[parse.urlsplit(item.get('href', '')).path.rsplit('/', 1)[-1]] = subject
+    query = dict(parse.parse_qsl(parse.urlsplit(url).query))
+    for card in cards:
+        qctx = dict(ctx)
+        if card.get('data-qid') in subjects:
+            qctx['subject'] = subjects[card.get('data-qid')]
+        stem = first_class(card, 'q-body')
+        if stem is None:
+            raise ValueError('Live card has no q-body: ' + card.get('data-qid'))
+        paper = first_class(card, 'q-paper')
+        if paper is not None:
+            qctx['paper'] = text(paper)
+        kindnode = first_class(card, 'q-chip-type')
+        kind = text(kindnode) if kindnode is not None else card.get('data-type', 'unknown')
+        # Adjacent cards without translations stay English even on ?lang=bn/hi.
+        # The actual per-card selector is authoritative, not the page request.
+        language = 'en'
+        active = class_nodes(card, 'lang-item-active')
+        if active:
+            language = dict(parse.parse_qsl(parse.urlsplit(active[0].get('href', '')).query)).get('lang', language)
+        elif query.get('lang', 'en') != 'en':
+            qctx['requested_language'] = query['lang']
+        options = []
+        for i, element in enumerate(card.xpath('.//*[@data-option]')):
+            label = first_class(element, 'option-badge')
+            content = first_class(element, 'option-content')
+            if content is None:
+                raise ValueError('Missing live option content')
+            options.append({'label': text(label) if label is not None else chr(65 + i),
+                            'text': text(content), 'html': markup(content)})
+        solution, answer_node = None, None
+        result = first_class(card, 'q-result')
+        if result is not None:
+            for section in result.xpath('./section'):
+                heading = first_class(section, 'q-section-title')
+                prose = first_class(section, 'q-prose')
+                if heading is not None and text(heading).lower() == 'explanation':
+                    solution = prose
+                elif heading is not None and text(heading).lower() == 'answer':
+                    answer_node = prose
+        etext = text(solution) if solution is not None else ''
+        answer, status, origin = extract_answer(options, card, etext)
+        if answer_node is not None:
+            value = re.sub(r'^Correct answer is\s*', '', text(answer_node), flags=re.I).strip()
+            if value and not options:
+                answer, status, origin = value, 'explicit', 'source Answer section'
+        if card.get('data-type') == 'mcqm' and origin == 'written explanation option key':
+            answer, status, origin = None, 'unresolved', ''
+        flags = []
+        if status == 'unresolved':
+            flags.append('unresolved_answer')
+        if card.get('data-type') in ('mcq', 'mcqm') and len(options) < 2:
+            flags.append('missing_options')
+        if not text(stem) and not stem.xpath('.//img|.//*[local-name()="svg"]'):
+            flags.append('missing_question')
+        if stem.xpath('.//img') and not stem.xpath('.//*[local-name()="svg" or local-name()="math"]'):
+            bare = deepcopy(stem)
+            for image in bare.xpath('.//img'):
+                image.drop_tree()
+            if not clean(bare.text_content()):
+                flags.append('image_only_question')
+        for field in ('exam', 'paper', 'subject', 'chapter'):
+            if not qctx.get(field):
+                flags.append('missing_' + field)
+        used = set(v.lstrip('#') for v in card.xpath('.//*[local-name()="use"]/@*[name()="xlink:href" or name()="href"]') if v.startswith('#'))
+        missing = used - set(glyphs)
+        if missing:
+            flags.append('missing_svg_glyph_definitions')
+        definitions = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>' + ''.join(markup(glyphs[v]) for v in sorted(used & set(glyphs))) + '</defs></svg>' if used else ''
+        qtext = text(stem)
+        fingerprint = sha(dumps([qtext, [(o['label'], o['text']) for o in options],
+                                 sorted(stem.xpath('.//img/@src|.//img/@data-src'))]))
+        source_id = card.get('data-qid')
+        numbernode = first_class(card, 'q-index')
+        number = text(numbernode) if numbernode is not None else ''
+        images = card.xpath('.//img/@src|.//img/@data-src|.//*[local-name()="image"]/@*[name()="href" or name()="xlink:href"]')
+        identity = [qctx.get('exam_group', ''), qctx.get('exam', ''), source_id, language]
+        rows.append({
+            'record_id': sha(dumps(identity)), 'source_question_id': source_id,
+            **{field: qctx.get(field, '') for field in ('exam_group', 'exam', 'subject', 'chapter', 'paper')},
+            'year': next(iter(re.findall(r'\b(?:19|20)\d{2}\b', qctx.get('paper', ''))), ''),
+            'language': language, 'question_type': kind, 'question_number': number,
+            'question_text': qtext, 'question_html': markup(stem), 'options_json': options,
+            **{'option_' + chr(97 + i): options[i]['text'] if i < len(options) else '' for i in range(4)},
+            'answer_json': answer, 'answer_status': status, 'answer_source': origin,
+            'answer_html': markup(answer_node) if answer_node is not None else '',
+            'explanation_text': etext, 'explanation_html': markup(solution) if solution is not None else '',
+            'question_latex_json': latex(stem), 'explanation_latex_json': latex(solution) if solution is not None else [],
+            'svg_definitions_html': definitions,
+            'image_urls_json': sorted(set(parse.urljoin(url, s) for s in images)),
+            'source_urls_json': [url], 'contexts_json': [dict(qctx, source_url=url, question_number=number)],
+            'quality_flags_json': flags, 'content_sha256': fingerprint, 'scraped_at': now(),
+            '_preview_hash': rendered_fingerprint(stem),
+        })
+    return rows, links, {'cards': len(cards), 'parsed': len(rows), 'detail': True,
+                        'listed_question_counts': [], 'title': ''.join(doc.xpath('//title/text()')),
+                        'preview_hashes': {r['record_id']: rendered_fingerprint(first_class(c, 'q-body')) for r, c in zip(rows, cards)}}
 
 
 def latex(node):
@@ -217,8 +471,8 @@ def extract_answer(options, card, explanation):
     labels = [o["label"] for o in options]
     marked = []
     for opt, element in zip(options, option_nodes(card)):
-        if any(n.get("data-correct", "").lower() == "true"
-               or n.get("data-is-correct", "").lower() == "true" for n in element.iter()):
+        if any((n.get("data-correct") or "").lower() == "true"
+               or (n.get("data-is-correct") or "").lower() == "true" for n in element.iter()):
             marked.append(opt["label"])
     if marked:
         return marked, "explicit", "data-correct attribute"
@@ -229,10 +483,30 @@ def extract_answer(options, card, explanation):
         values = list(dict.fromkeys(n.get("data-correct-answer") for n in exact))
         if len(values) == 1:
             return values[0], "explicit", "data-correct-answer attribute"
-    statements = re.findall(
-        r"(?:correct\s+(?:answer|option|choice)(?:\s+is)?|answer\s*[:=]|option\s*[:=])"
-        r"\s*[:=]?\s*(?:option\s+)?[\(\[]?([A-Ha-h1-8])[\)\]]?(?=[\s.:,]|$)",
-        explanation, re.I)
+    # A numerical RESULT is not an option number. In particular Answer: 4.73
+    # and Answer: (3, 6) must not become options D and C. Digits require an
+    # explicit option/choice label; standalone answer keys accept letters only.
+    token = r"[\(\[]?([A-Ha-h1-8])[\)\]]?(?!\w)"
+    patterns = [
+        r"(?:correct\s+(?:option|choice)(?:\s+is)?|correct\s+answer(?:\s+is)?\s+option\s+|(?:option|choice)\s*[:=])\s*[:=]?\s*(?:option\s+)?" + token,
+        r"(?:correct\s+answer(?:\s+is)?|answer\s*[:=])\s*[:=]?\s*(?:option\s+)?[\(\[]?([A-Ha-h])[\)\]]?(?!\w)",
+        r"(?:answer|उत्तर)\s*(?::|=|\bis\b)[^;\n]{0,200}?\(\s*(?:option|विकल्प)\s+([A-Ha-h1-8])\s*\)",
+        r"सही\s+विकल्प\s*(?:है|हैं)?\s*[:=–-]?\s*" + token,
+        r"सही\s+उत्तर\s*(?:है|हैं)?\s*[:=–-]?\s*[\(\[]([A-Ha-h])[\)\]]",
+    ]
+    statements = []
+    for pattern_index, pattern in enumerate(patterns):
+        for match in re.finditer(pattern, explanation, re.I):
+            label = match.group(1)
+            following = explanation[match.end():]
+            if pattern_index in (1, 4) and re.match(r'\s*(?:and\b|&|और|एवं|तथा|,\s*[\(\[]?[A-H1-8])|\s+[A-Za-z]', following, re.I):
+                # Bare answer content like "A and C Only" or "a battery"
+                # does not identify an option. Explicit Option/Choice keys
+                # are handled by the other patterns.
+                continue
+            if label.isdigit() and re.match(r'[.,:]\s*\d', following) and not match.group(0).rstrip().endswith((')', ']')):
+                continue
+            statements.append(label)
     if len(set(s.upper() for s in statements)) == 1 and statements:
         label = statements[0].upper()
         if label not in labels and label.isdigit() and 0 < int(label) <= len(labels):
@@ -244,6 +518,10 @@ def extract_answer(options, card, explanation):
 
 def parse_page(payload, url, incoming=None):
     doc = html.fromstring(payload, parser=html.HTMLParser(encoding="utf-8"), base_url=url)
+    if doc.xpath('//*[@data-question and @data-qid]'):
+        return parse_live_cards(doc, url, incoming)
+    live_index = bool(class_nodes(doc, 'preview-row') or class_nodes(doc, 'exam-card'))
+    enriched_links = live_links(doc, url, incoming) if live_index else None
     for item in doc.xpath("//script|//style|//noscript|//template"):
         item.drop_tree()
     page_ctx = dict(incoming or {})
@@ -374,7 +652,7 @@ def parse_page(payload, url, incoming=None):
     headings_text = " ".join(clean(n.text_content()) for n in area.xpath(".//h1|.//h2"))
     expected = [int(v) for v in re.findall(r"\b(\d+)\s+[Qq]uestions?\b", headings_text)]
     detail = bool(QUESTION_ROUTE.match(path) or ("/year-wise/" in path and len(path.strip("/").split("/")) >= 6))
-    return rows, links, {"cards": len(cards), "parsed": len(rows), "detail": detail,
+    return rows, enriched_links if enriched_links is not None else links, {"cards": len(cards), "parsed": len(rows), "detail": detail,
                          "listed_question_counts": expected, "title": titles[0] if titles else ""}
 
 
@@ -390,12 +668,119 @@ class Store:
                 error TEXT, diagnostics TEXT, updated TEXT);
             CREATE TABLE IF NOT EXISTS questions (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS question_refs (
+                url TEXT, listing_url TEXT, exam TEXT, paper TEXT, preview_hash TEXT,
+                question_id TEXT, context TEXT, PRIMARY KEY(url,listing_url));
+            CREATE INDEX IF NOT EXISTS refs_hash ON question_refs(exam,paper,preview_hash);
+            CREATE INDEX IF NOT EXISTS refs_qid ON question_refs(question_id);
+            CREATE TABLE IF NOT EXISTS extracted_ids (
+                source_id TEXT, language TEXT, record_id TEXT, exam TEXT, paper TEXT, preview_hash TEXT,
+                PRIMARY KEY(record_id));
+            CREATE INDEX IF NOT EXISTS extracted_match ON extracted_ids(exam,paper,preview_hash);
+            CREATE INDEX IF NOT EXISTS extracted_qid ON extracted_ids(source_id,language);
         """)
+        if 'priority' not in {r[1] for r in self.db.execute('PRAGMA table_info(pages)')}:
+            self.db.execute('ALTER TABLE pages ADD COLUMN priority INTEGER NOT NULL DEFAULT 5')
+        self.db.execute('CREATE INDEX IF NOT EXISTS page_queue ON pages(status,priority)')
 
     def enqueue(self, url, context):
-        self.db.execute("INSERT OR IGNORE INTO pages(url,context) VALUES (?,?)", (url, dumps(context)))
+        parts = parse.urlsplit(url).path.strip('/').split('/')
+        language = dict(parse.parse_qsl(parse.urlsplit(url).query)).get('lang', 'en')
+        detail = bool(QUESTION_ROUTE.match(parse.urlsplit(url).path) or ('year-wise' in parts and len(parts) >= 6))
+        priority = (2 if context.get('_frontier') else 10) if detail else 1
+        self.db.execute("INSERT OR IGNORE INTO pages(url,context,priority) VALUES (?,?,?)", (url, dumps(context), priority))
+        if priority == 2:
+            self.db.execute('UPDATE pages SET priority=min(priority,2) WHERE url=?', (url,))
+        if context.get('_required_native_versions'):
+            saved = self.db.execute('SELECT context FROM pages WHERE url=?', (url,)).fetchone()
+            merged = json.loads(saved[0])
+            merged['_required_native_versions'] = [json.loads(v) for v in sorted({dumps(v) for v in merged.get('_required_native_versions', []) + context['_required_native_versions']})]
+            merged['_language_proof_sources'] = sorted(set(merged.get('_language_proof_sources', []) + context.get('_language_proof_sources', [])))
+            self.db.execute('UPDATE pages SET context=? WHERE url=?', (dumps(merged), url))
+            if not self.required_versions_present(merged):
+                self.db.execute("UPDATE pages SET status='pending',diagnostics=NULL,priority=min(priority,2) WHERE url=? AND status='covered'", (url,))
+        if detail:
+            query = dict(parse.parse_qsl(parse.urlsplit(url).query))
+            language = query.get('lang', 'en')
+            source_id = parts[-1] if 'year-wise' in parts else ''
+            if not source_id:
+                base = parse.urlunsplit(parse.urlsplit(url)._replace(query=''))
+                reference = self.db.execute('SELECT question_id FROM question_refs WHERE url=? AND question_id!=? LIMIT 1', (base, '')).fetchone()
+                source_id = reference[0] if reference else ''
+            if source_id and language == 'en':
+                exam = route_context(url).get('exam') or context.get('exam', '')
+                match = self.db.execute('SELECT record_id FROM extracted_ids WHERE source_id=? AND language=? AND exam=? LIMIT 1', (source_id, language, exam)).fetchone()
+                if match:
+                    self.cover_page(url, {'covered_by_record': match[0]})
+        if context.get('_preview_hash'):
+            self.db.execute('INSERT OR IGNORE INTO question_refs VALUES (?,?,?,?,?,?,?)',
+                            (url, context['_listing_url'], context.get('exam', ''), clean(context.get('paper', '')).lower(),
+                             context['_preview_hash'], context.get('_source_question_id', ''), dumps(context)))
+            if language != 'en':
+                # This response can contain several translated adjacent cards.
+                # Knowing only one source ID does not establish page coverage.
+                return
+            ambiguous = self.ambiguous_references(context.get('exam', ''), clean(context.get('paper', '')).lower(), context['_preview_hash'])
+            if ambiguous:
+                self.retract_ambiguous(ambiguous)
+                if QUESTION_ROUTE.match(parse.urlsplit(url).path):
+                    return
+            matches = self.db.execute('SELECT record_id FROM extracted_ids WHERE language=? AND exam=? AND (source_id=? OR (?=\'\' AND paper=? AND preview_hash=?))',
+                                      ('en', context.get('exam', ''), context.get('_source_question_id', ''), context.get('_source_question_id', ''), clean(context.get('paper', '')).lower(), context['_preview_hash'])).fetchall()
+            for match in matches:
+                record = self.db.execute('SELECT payload FROM questions WHERE id=?', (match[0],)).fetchone()
+                row = json.loads(record[0]); self.enrich(row, context)
+                self.db.execute('UPDATE questions SET payload=? WHERE id=?', (dumps(row), row['record_id']))
+                self.cover_page(url, {'covered_by_record': row['record_id'], 'listing_url': context['_listing_url']})
+
+    def required_versions_present(self, context):
+        return all(self.db.execute('SELECT 1 FROM extracted_ids e JOIN questions q ON q.id=e.record_id WHERE e.exam=? AND e.source_id=? AND e.language=? LIMIT 1',
+                                   (item['exam'], item['source_id'], item['language'])).fetchone()
+                   for item in context.get('_required_native_versions', []))
+
+    def cover_page(self, url, diagnostics):
+        page = self.db.execute('SELECT context,status FROM pages WHERE url=?', (url,)).fetchone()
+        if not page or page['status'] != 'pending' or not self.required_versions_present(json.loads(page['context'])):
+            return
+        self.db.execute("UPDATE pages SET status='covered',diagnostics=? WHERE url=? AND status='pending'", (dumps(diagnostics), url))
+
+    def ambiguous_references(self, exam, paper, fingerprint):
+        aliases = [r[0] for r in self.db.execute("SELECT DISTINCT url FROM question_refs WHERE exam=? AND paper=? AND preview_hash=? AND url LIKE '%/question/%'", (exam, paper, fingerprint))]
+        ids = self.db.execute("SELECT count(DISTINCT source_id) FROM extracted_ids WHERE exam=? AND paper=? AND preview_hash=? AND language='en'", (exam, paper, fingerprint)).fetchone()[0]
+        return aliases if len(aliases) > 1 or ids > 1 else []
+
+    def retract_ambiguous(self, aliases):
+        for alias in aliases:
+            # Include translated URLs, but never turn an actually fetched/done
+            # response back into a speculative coverage claim.
+            self.db.execute("UPDATE pages SET status='pending',diagnostics=NULL WHERE (url=? OR substr(url,1,?)=?) AND status='covered'", (alias, len(alias) + 1, alias + '?'))
+            self.db.execute("UPDATE question_refs SET question_id='' WHERE url=?", (alias,))
+
+    def enrich(self, row, context):
+        for field in ('subject', 'chapter'):
+            row[field] = row.get(field) or context.get(field, '')
+        provenance = {k: v for k, v in context.items() if not k.startswith('_')}
+        provenance.update(listing_url=context.get('_listing_url', ''), source_question_id=row.get('source_question_id', ''))
+        row['contexts_json'] = [json.loads(v) for v in sorted({dumps(v) for v in row['contexts_json'] + [provenance]})]
+        row['quality_flags_json'] = [f for f in row['quality_flags_json'] if not (f.startswith('missing_') and row.get(f[8:]))]
 
     def add(self, row):
+        if row.get('source_question_id'):
+            self.db.execute('INSERT OR REPLACE INTO extracted_ids VALUES (?,?,?,?,?,?)',
+                            (row['source_question_id'], row['language'], row['record_id'], row['exam'], clean(row['paper']).lower(), row.get('_preview_hash', '')))
+            ambiguous = self.ambiguous_references(row['exam'], clean(row['paper']).lower(), row.get('_preview_hash', ''))
+            self.retract_ambiguous(ambiguous)
+            refs = self.db.execute('SELECT url,context FROM question_refs WHERE exam=? AND (question_id=? OR (question_id=\'\' AND paper=? AND preview_hash=?))',
+                                   (row['exam'], row['source_question_id'], clean(row['paper']).lower(), row.get('_preview_hash', ''))).fetchall()
+            for ref in refs:
+                if ref['url'] in ambiguous:
+                    continue
+                self.enrich(row, json.loads(ref['context']))
+                self.db.execute('UPDATE question_refs SET question_id=? WHERE url=?', (row['source_question_id'], ref['url']))
+                target = ref['url']
+                target_language = dict(parse.parse_qsl(parse.urlsplit(target).query)).get('lang', 'en')
+                if row['language'] == target_language == 'en':
+                    self.cover_page(target, {'covered_by_record': row['record_id']})
         existing = self.db.execute("SELECT payload FROM questions WHERE id=?", (row["record_id"],)).fetchone()
         if existing:
             old = json.loads(existing[0])
@@ -430,13 +815,16 @@ class Fetcher:
         self.cache, self.delay, self.attempts, self.timeout = cache, delay, attempts, timeout
         self.cache.mkdir(parents=True, exist_ok=True)
         self.last = 0.0
+        self.rate_lock = threading.Lock()
         self.robots = None
         self.opener = request.build_opener(SameHostRedirect())
 
     def raw(self, url):
         for attempt in range(self.attempts):
-            time.sleep(max(0.0, self.last + self.delay - time.monotonic()))
-            self.last = time.monotonic()
+            with self.rate_lock:
+                slot = max(time.monotonic(), self.last + self.delay)
+                self.last = slot
+            time.sleep(max(0.0, slot - time.monotonic()))
             try:
                 req = request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain;q=0.9"})
                 with self.opener.open(req, timeout=self.timeout) as response:
@@ -455,9 +843,9 @@ class Fetcher:
                 if attempt + 1 == self.attempts:
                     raise
                 time.sleep(min(60, max(float(retry) if retry.isdigit() else 0, 2 ** (attempt + 1))))
-            except error.URLError as exc:
+            except (error.URLError, TimeoutError) as exc:
                 if "403" in str(exc) or "denied" in str(exc).lower():
-                    raise Blocked(f"Environment/network access denied for {url}: {exc.reason}") from exc
+                    raise Blocked(f"Environment/network access denied for {url}: {getattr(exc, 'reason', exc)}") from exc
                 if attempt + 1 == self.attempts:
                     raise
                 time.sleep(min(30, 2 ** (attempt + 1)))
@@ -528,39 +916,43 @@ def atomic_json(path, value):
 
 
 def export(store, output):
-    rows = [json.loads(r[0]) for r in store.db.execute("SELECT payload FROM questions")]
-    rows.sort(key=lambda r: tuple(str(r.get(k, "")).lower() for k in
-                                  ("exam_group", "exam", "subject", "chapter", "year", "paper", "language", "record_id")))
+    count = store.db.execute('SELECT COUNT(*) FROM questions').fetchone()[0]
     statuses = store.status()
-    flags = Counter(f for row in rows for f in row["quality_flags_json"])
-    state = "empty" if not rows else "complete_discovery" if statuses.get("pending", 0) + statuses.get("failed", 0) == 0 else "partial"
+    flags, exams, answers = Counter(), Counter(), Counter()
+    state = "empty" if not count else "complete_discovery" if sum(statuses.get(s, 0) for s in ('pending', 'failed', 'running')) == 0 else "partial"
     saved = store.db.execute("SELECT value FROM metadata WHERE key='last_run'").fetchone()
     last_run = json.loads(saved[0]) if saved else {}
     if last_run.get("blocked"):
         state = "blocked"
     elif last_run.get("interrupted"):
         state = "partial"
-    report = {
-        "generated_at": now(), "status": state, "rows": len(rows), "pages": statuses,
-        "exam_counts": dict(Counter(r["exam"] for r in rows)),
-        "answer_status_counts": dict(Counter(r["answer_status"] for r in rows)),
-        "quality_flags": dict(flags), "last_run": last_run,
-        "coverage_note": "Complete discovery means the permitted link queue is exhausted, not independently verified full-site coverage.",
-        "failed_pages": [dict(r) for r in store.db.execute("SELECT url,error FROM pages WHERE status='failed' ORDER BY url")],
-    }
     # A failed / empty crawl must never replace an existing populated archive.
-    if rows or not output.exists():
+    updated = bool(count or not output.exists())
+    if updated:
         output.parent.mkdir(parents=True, exist_ok=True)
         tmp = output.with_suffix(output.suffix + ".tmp")
+        if output.resolve().parent == ROOT / 'data':
+            # Keep multi-gigabyte staging files out of the production data folder.
+            tmp = ROOT / 'work/examside/exports' / (sha(str(output.resolve())) + '.csv.tmp')
+            tmp.parent.mkdir(parents=True, exist_ok=True)
         with tmp.open("w", encoding="utf-8-sig", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=FIELDS, lineterminator="\n")
             writer.writeheader()
-            for row in rows:
-                writer.writerow({k: dumps(row[k]) if k.endswith("_json") else row[k] for k in FIELDS})
+            # Sort only small keys/IDs, not all raw HTML payloads in Python RAM.
+            order = ','.join("lower(coalesce(json_extract(payload,'$." + k + "'),''))" for k in
+                             ('exam_group', 'exam', 'subject', 'chapter', 'year', 'paper', 'language', 'record_id'))
+            for item in store.db.execute('SELECT id FROM questions ORDER BY ' + order):
+                row = json.loads(store.db.execute('SELECT payload FROM questions WHERE id=?', (item[0],)).fetchone()[0])
+                flags.update(row['quality_flags_json']); exams[row['exam']] += 1; answers[row['answer_status']] += 1
+                writer.writerow({k: dumps(row.get(k, [])) if k.endswith("_json") else row.get(k, "") for k in FIELDS})
         tmp.replace(output)
-        report["csv_updated"] = True
-    else:
-        report["csv_updated"] = False
+    report = {
+        "generated_at": now(), "status": state, "rows": count, "pages": statuses,
+        "exam_counts": dict(exams), "answer_status_counts": dict(answers),
+        "quality_flags": dict(flags), "last_run": last_run, 'csv_updated': updated,
+        "coverage_note": "Queue exhaustion must be compared with the saved sitemap/index manifests; unresolved source keys remain provisional.",
+        "failed_pages": [dict(r) for r in store.db.execute("SELECT url,error FROM pages WHERE status='failed' ORDER BY url")],
+    }
     atomic_json(output.with_suffix(".report.json"), report)
     return report
 

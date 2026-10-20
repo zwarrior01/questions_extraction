@@ -132,8 +132,11 @@ Converted items are numbered `<original>-<n>` (e.g. `3.25-1`) and keep `derived_
 The standalone, free ExamSIDE crawler lives in
 [`webscraping/examside/`](webscraping/examside/README.md). It targets one CSV at
 `data/examside_questions.csv` and has its own queue, validation tools and setup.
-The current CSV is header-only because live Python access was blocked by the
-environment proxy; see its validation record before starting a full extraction.
+Live Python access and complete sample-paper comparisons now work. The all-exam
+CSV contains 128,277 rows across 26 exam categories. The pass and retry finished,
+but 190 source URLs return HTTP 404; full-site coverage remains qualified. See
+[data/examside_questions.audit.md](data/examside_questions.audit.md) for measured
+coverage and unresolved source answers.
 
 ```bash
 pytest backend/tests -q

@@ -7,10 +7,15 @@ import json
 from pathlib import Path
 import sys
 
+# Real rendered SVG explanations can legitimately exceed csv's 128 KiB default.
+csv.field_size_limit(sys.maxsize)
+
 
 def audit(path):
     problems = []
     exams, answers, flags = Counter(), Counter(), Counter()
+    languages, question_types = Counter(), Counter()
+    missing_explanations = image_rows = 0
     ids = set()
     count = 0
     with path.open(encoding="utf-8-sig", newline="") as file:
@@ -30,6 +35,10 @@ def audit(path):
             ids.add(row["record_id"])
             exams[row["exam"]] += 1
             answers[row["answer_status"]] += 1
+            languages[row.get('language', '')] += 1
+            question_types[row['question_type']] += 1
+            if row.get('explanation_text', '').strip().lower() in ('', 'currently no explanation available'):
+                missing_explanations += 1
             decoded = {}
             for field in row:
                 if field.endswith("_json"):
@@ -38,6 +47,8 @@ def audit(path):
                     except (json.JSONDecodeError, TypeError):
                         problems.append(prefix + "invalid JSON in " + field)
             options = decoded.get("options_json")
+            if decoded.get('image_urls_json'):
+                image_rows += 1
             quality = decoded.get("quality_flags_json")
             if isinstance(quality, list) and all(isinstance(f, str) for f in quality):
                 flags.update(quality)
@@ -63,6 +74,8 @@ def audit(path):
     if count == 0:
         problems.append("CSV contains zero questions; extraction has not succeeded")
     return {"valid": not problems, "rows": count, "exam_counts": dict(exams),
+            "language_counts": dict(languages), "question_type_counts": dict(question_types),
+            "missing_source_explanations": missing_explanations, "rows_with_image_urls": image_rows,
             "answer_status_counts": dict(answers), "quality_flags": dict(flags),
             "errors": problems}
 
