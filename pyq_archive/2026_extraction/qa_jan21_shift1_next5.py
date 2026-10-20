@@ -48,7 +48,7 @@ D. When 1 mole of \(\mathrm{N_2O_4}\) changes into equilibrium mixture, value of
 E. When 2 moles of \(\mathrm{NO_2}\) change into equilibrium mixture, \(\Delta G^{\ominus}\) for equilibrium mixture is \(-6.24\,\mathrm{kJ\,mol^{-1}}\).
 Choose the correct answer from the options given below.""",
 "options":["C and E only","D and E only","A and D only","B and C only"],
-"crop":(6,(31,113,382,393)),
+"crop":(6,(31,98,430,455)),
 "provisional":""},
 }
 def csv_rows(path):
