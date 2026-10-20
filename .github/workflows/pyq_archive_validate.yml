@@ -22,9 +22,9 @@ jobs:
       - name: Report coverage
         run: python pyq_archive/tools/archive.py stats
 
-      - name: Check master 2026 questions CSV and figure crop helper
+      - name: Validate flat 2026 question master and figure crops
         run: |
-          python -m py_compile pyq_archive/2026_extraction/crop_figure.py
+          python -m py_compile pyq_archive/2026_extraction/crop_figure.py pyq_archive/2026_extraction/crop_p1_figures_from_master.py
           python - <<'PY'
           import csv
           from pathlib import Path
@@ -34,13 +34,25 @@ jobs:
           with (root / "questions.csv").open(newline="", encoding="utf-8") as f:
               questions = list(csv.DictReader(f))
           assert len(papers) == 12
-          assert len(questions) == 48
+          pilot = [q for q in questions if q["paper_id"] == "JEEADV-2026-P1"]
+          assert len(pilot) == 48
           assert len({q["question_id"] for q in questions}) == len(questions)
-          assert sorted(int(q["global_index"]) for q in questions) == list(range(1,49))
-          assert all(q["official_answer"] for q in questions)
-          assert all(q["verbatim_question_status"] == "not_extracted" for q in questions)
-          assert all(q["text_review_status"] == "pending_source_comparison" for q in questions)
+          assert sorted(int(q["global_index"]) for q in pilot) == list(range(1, 49))
+          assert all(q["official_answer"] and q["question_text"] and q["source_pdf_page"] for q in pilot)
+          assert all(q["text_review_status"] == "visually_checked_once_second_pass_pending" for q in pilot)
+          assert all(q["verbatim_question_status"] != "not_extracted" for q in pilot)
+          assert all(q["transcription_passes"] == "1" for q in pilot)
+          assert all(q["option_a"] and q["option_b"] and q["option_c"] and q["option_d"] for q in pilot if not 9 <= int(q["subject_question_number"]) <= 12)
+          figs = [q for q in pilot if q["figure_crop_bbox"]]
+          assert len(figs) == 20
+          assert all(q["figure_status"] == "cropped_pending_independent_second_pass" for q in figs)
+          assert all((root / q["figure_file_name"]).is_file() for q in figs)
+          assert all((root / q["figure_file_name"]).stat().st_size > 1500 for q in figs)
+          p4 = next(q for q in pilot if q["question_id"] == "JEEADV26P1-P04")
+          assert p4["answer_type"] == "accepted_alternatives" and p4["official_answer"] == "A|B"
+          status = next(p for p in papers if p["paper_id"] == "JEEADV-2026-P1")
+          assert status["extracted_file_name"] == "questions.csv"
+          assert status["full_text_extracted"] == "48" and status["figures_cropped"] == "20"
           assert all(p["status"] != "finished" for p in papers)
-          assert next(q for q in questions if q["question_id"] == "JEEADV26P1-P04")["official_answer"] == "A|B"
-          print("Flat master CSV validation passed")
+          print("Master 2026 CSV and 20 figure assets validated; second-pass QA pending")
           PY

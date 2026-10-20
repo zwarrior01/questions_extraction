@@ -1,21 +1,24 @@
-# 2026 PYQ master questions CSV
+# Master CSV extraction workflow
 
-**Canonical question table:** `questions.csv`. One row per question, for **all** exams, years, shifts and papers. Filter by `exam`, `year`, `paper_id`, `subject`, `chapter_candidate`, `pattern_code_proposal`, or review flags. Add new columns here instead of creating a separate CSV for each paper.
+The canonical dataset for every 2026 paper is `questions.csv` (one row per question). `papers.csv` is the paper-level progress tracker. No per-paper CSV files.
 
-**Paper progress:** `papers.csv` remains one row per paper and links to `questions.csv` using `paper_id`. `jee_advanced_2026_p1_index.csv` is a historical snapshot, not the editable question source.
+**Current pilot:** JEE Advanced 2026 Paper 1 has 48 first-pass transcriptions and 20 linked PNG figure crops. The second independent QA pass is still pending. This is **not** production-ready.
 
-**Status:** 48 JEE Advanced 2026 Paper 1 question indexes are migrated. Original question text, options and diagrams remain **unextracted**. Proposed chapters/patterns are **unreviewed**. Do not label this paper complete or import it into Supabase.
+### What counts as extracted
 
-**Accuracy-first extraction:**
-1. Read and transcribe each question using the official PDF visually and verify against its source page. Never accept a blind PDF text dump.
-2. Compare mathematics/chemistry notation, subscripts, fractions, diagrams, options, and any shared passages **before and after** transcription. A second independent verification pass is required for `text_review_status=verified`.
-3. Use Python/PyMuPDF **only for page/figure cropping, positioning, image size and checksum** by default. Do not use it to populate `question_text` or `question_latex`.
-4. Only if explicitly testing text extraction, store raw output separately and mark it unverified; it cannot overwrite reviewed CSV text.
-5. Record figure filenames in `figure_file_name`; use flat names like `jee_advanced_2026_p1_q001_fig01.png` alongside the CSV.
-6. Resolve existing Supabase taxonomy/pattern IDs only after mapping review; keep provisional pattern signatures and duplicate-group identifiers distinct.
-7. Preserve final-key alternative answers and numerical intervals. An answer index is not a verified worked solution.
-8. Update `papers.csv` counts from the canonical CSV; only mark a paper `finished` when every question passes text, option, figure, key, taxonomy and pattern QA.
+- A question is transcribed when `question_text` contains its full written statement, options are populated (except numerical questions), and `source_pdf_page` points to the original page.
+- For structure/graph questions, the linked `figure_file_name` is an essential part of the complete question.
+- A question is verified only after a second visual check of the text, LaTeX, options, figure and official key; the first-pass flag is not verification.
+- A paper is finished only when all of its questions have passed that QA and `papers.csv` records finished.
 
-**Rights:** Public exam papers are not automatically copyright-free. `copyright_status` records review requirements, not permission to republish.
+### Cropping
 
-No production Supabase writes.
+- The `figure_crop_bbox` field holds x0,y0,x1,y1 pixel coordinates in a 1.6x PyMuPDF render.
+- `crop_p1_figures_from_master.py` crops images only, using an authorized local PDF. It does not extract text.
+- The 20 crops were previewed together in a contact sheet before their GitHub Actions commit.
+
+### Next steps
+
+Independently verify the 48 pilot questions and answer keys; resolve any transcription/figure discrepancies; then begin JEE Advanced Paper 2 and other 2026 exams. Keep Supabase untouched and defer taxonomy/pattern mapping.
+
+Public availability and attribution are not blanket republication permission. Rights are tracked in `papers.csv`.
