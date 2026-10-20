@@ -17,7 +17,7 @@ import fitz
 ALLOW = {"pdf.questions.examgoal.com", "pdf-cdn.examgoal.net"}
 HEAD = re.compile(r"(?m)^\s*Q\s*(\d{1,3})\s*[.):]\s*(?:\s*(MCQ|NUMERICAL|INTEGER|MATCH|MULTIPLE|NUMERIC)[^\n]*)?", re.I)
 OPTION = re.compile(r"(?<!\S)\(([ABCD])\)\s*", re.I)
-SECTION = re.compile(r"^\s*(Biology|Chemistry|Physics|Mathematics|Maths)\s+\d{2,3}\s+questions\s*$",re.I)
+SECTION = re.compile(r"^\s*(Biology|Chemistry|Physics|Mathematics|Maths)\s+\d{2,3}\s+questions\s*$",re.I|re.M)
 FOOTER = re.compile(r"^(?:ExamGOAL\s*$|P\s*Y\s*Q\s*P\s*D\s*F\s*$|Open solution\s*$|Keep practising on the ExamGOAL app|Chapter-wise PYQs|JEE Main 2026 \(Online\)|Solutions: questions\.examside\.com|Print it, or work through it|Free previous|GET IT ON|Google Play|NEET.*pdf\.questions\.examgoal\.com)",re.I)
 
 def clean(s):
@@ -56,16 +56,20 @@ def extract(paper,data):
             pages.append((page.number+1,page.get_text("text",sort=True),len(page.get_images(full=True))))
     contexts=[]; found=[]; current=""
     for number,text,images in pages:
-        for line in text.splitlines():
-            m=SECTION.match(line)
-            if m:
+        events=[]
+        for m in SECTION.finditer(text):
+            events.append((m.start(),"section",m))
+        for m in HEAD.finditer(text):
+            events.append((m.start(),"question",m))
+        for _,kind,m in sorted(events,key=lambda x:x[0]):
+            if kind=="section":
                 current=m.group(1).title()
                 if current=="Maths":current="Mathematics"
                 contexts.append((number,current))
-        for m in HEAD.finditer(text):
-            n=int(m.group(1))
-            if 1<=n<=expected:
-                found.append({"number":n,"page":number,"start":m.start(),"end":m.end(),"full_page":text,"subject":("Chemistry" if n<=25 else "Mathematics" if n<=50 else "Physics") if paper["exam"]=="jee_main" else ("Biology" if n<=90 else "Chemistry" if n<=135 else "Physics"),"images":images})
+            else:
+                n=int(m.group(1))
+                if 1<=n<=expected:
+                    found.append({"number":n,"page":number,"start":m.start(),"end":m.end(),"full_page":text,"subject":current,"images":images})
     ordered=[]; seen=set()
     for item in found:
         if item["number"] in seen or (ordered and item["number"]<=ordered[-1]["number"]):continue
@@ -83,7 +87,7 @@ def extract(paper,data):
                 segment+="\n"+nxt["full_page"][:nxt["start"]]
         raw=clean(segment)
         stem,opts,issue=split_options(raw)
-        flags=["needs_independent_visual_qa"]
+        flags=["needs_independent_visual_qa","secondary_question_index_requires_official_ID_matching"]
         if issue:flags.append(issue)
         if len(stem)<12:flags.append("short_or_missing_stem")
         if item["images"]>1:flags.append("source_page_contains_images")
