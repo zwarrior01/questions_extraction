@@ -1,0 +1,78 @@
+{
+  "id": "deriv_kinematic_eqs_vt",
+  "kind": "derivation",
+  "title": "The three equations of motion from one graph",
+  "source": {"chapter": "Motion in a Straight Line", "sections": ["2.3", "2.4"], "eq": ["2.4", "2.5", "2.6", "2.7a", "2.8"]},
+  "facts": {"v": "v_0 + a*t"},
+  "beats": [
+    {"type": "title", "text": "Equations of motion from one graph",
+     "caption": "Every kinematics problem uses three equations.\nLet's build all three from a single picture."},
+
+    {"type": "visual", "template": "vt_graph",
+     "params": {"v0": 2, "a": 1.5, "T": 4},
+     "actions": [
+       {"do": "axes", "caption": "Velocity goes up the side, time along the bottom."},
+       {"do": "line", "caption": "Constant acceleration: velocity rises in a straight line\nfrom v₀ at the start to v at time t."},
+       {"do": "slope", "caption": "The line rises by v − v₀ while time runs for t."},
+       {"do": "rect", "caption": "The area under a v–t graph is the displacement.\nSplit it: first a rectangle, v₀ high and t wide."},
+       {"do": "tri", "caption": "Then a triangle on top: base t, height v − v₀."},
+       {"do": "total", "caption": "Rectangle + triangle = the whole area = displacement x."}
+     ]},
+
+    {"type": "calc", "header": "Equation 1: from the slope",
+     "steps": [
+       {"tex": ["a", "=", "\\frac{v-v_0}{t}"], "colors": {"0": "coef"},
+        "note": ["\\text{slope} = \\text{rise} \\div \\text{run}"], "focus": [2],
+        "caption": "Acceleration is the slope of the line.", "highlight": "slope"},
+       {"tex": ["a", "t", "=", "v-v_0"],
+        "note": ["\\text{multiply both sides by } t"], "focus": [1],
+        "caption": "Multiply both sides by t."},
+       {"tex": ["v", "=", "v_0", "+", "a", "t"], "colors": {"0": "result"},
+        "note": ["\\text{move } v_0 \\text{ to the other side}"], "focus": [2],
+        "caption": "Move v₀ across. That is equation 1."}
+     ]},
+
+    {"type": "calc", "header": "Equation 2: from the area",
+     "steps": [
+       {"tex": ["x", "=", "v_0 t", "+", "\\tfrac12 (v-v_0)\\,t"], "colors": {"2": "var", "4": "coef"},
+        "check": "concept",
+        "note": ["\\text{rectangle} + \\text{triangle}", "\\text{triangle} = \\tfrac12 \\times \\text{base} \\times \\text{height}"],
+        "focus": [2, 4], "caption": "Displacement = rectangle + triangle.", "highlight": "total"},
+       {"tex": ["x", "=", "v_0 t", "+", "\\tfrac12 (a t)\\,t"], "colors": {"2": "var", "4": "coef"},
+        "note": ["\\text{from equation 1:}", "v - v_0 = a t"], "focus": [4],
+        "caption": "From equation 1, the height v − v₀ is just a t."},
+       {"tex": ["x", "=", "v_0 t", "+", "\\tfrac12 a t^2"], "colors": {"0": "result"},
+        "note": ["t \\times t = t^2"], "focus": [4],
+        "caption": "t times t is t². That is equation 2."}
+     ]},
+
+    {"type": "calc", "header": "Equation 3: get rid of t",
+     "steps": [
+       {"tex": ["x", "=", "\\frac{v+v_0}{2}", "\\,t"],
+        "note": ["v_0 t + \\tfrac12 (v - v_0) t", "= \\tfrac12 (v + v_0) t"], "focus": [2],
+        "caption": "First, the area as average velocity × time."},
+       {"tex": ["t", "=", "\\frac{v-v_0}{a}"],
+        "note": ["\\text{equation 1, solved for } t"], "focus": [2],
+        "caption": "Equation 1 tells us t."},
+       {"tex": ["x", "=", "\\frac{v+v_0}{2}", "\\cdot", "\\frac{v-v_0}{a}"],
+        "note": ["\\text{put this } t \\text{ into the line above}"], "focus": [4],
+        "caption": "Replace t by (v − v₀)/a.", "how": "write"},
+       {"tex": ["x", "=", "\\frac{v^2-v_0^2}{2a}"],
+        "note": ["(v+v_0)(v-v_0) = v^2 - v_0^2"], "focus": [2],
+        "caption": "Multiply the tops: (v + v₀)(v − v₀) = v² − v₀²."},
+       {"tex": ["v^2", "=", "v_0^2", "+", "2 a x"], "colors": {"0": "result"},
+        "note": ["\\times 2a, \\text{ then move } v_0^2"], "focus": [4],
+        "caption": "Multiply by 2a and move v₀² across. Equation 3."}
+     ],
+     "summary": "Full working: equation 3"},
+
+    {"type": "answer",
+     "lines": ["v = v_0 + a t", "x = v_0 t + \\tfrac12 a t^2", "v^2 = v_0^2 + 2 a x"],
+     "caption": "The three equations of motion.\nThey hold only when the acceleration is constant."},
+
+    {"type": "recap",
+     "lines": ["Slope of the v–t line = acceleration  →  v = v₀ + at.",
+               "Area under the v–t line = displacement  →  x = v₀t + ½at².",
+               "Remove t between them  →  v² = v₀² + 2ax."]}
+  ]
+}

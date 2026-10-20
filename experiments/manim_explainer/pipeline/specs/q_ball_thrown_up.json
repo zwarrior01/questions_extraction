@@ -1,0 +1,457 @@
+{
+ "id": "q_ball_thrown_up",
+ "kind": "problem",
+ "title": "Ball Thrown Upward from a Building",
+ "source": {
+  "chapter": "Motion in a Straight Line",
+  "example": "Example 2.3"
+ },
+ "givens": [
+  {
+   "sym": "v_0",
+   "tex": "v_0",
+   "value": "20",
+   "unit": "m/s"
+  },
+  {
+   "sym": "y_0",
+   "tex": "y_0",
+   "value": "25",
+   "unit": "m"
+  },
+  {
+   "sym": "g",
+   "tex": "g",
+   "value": "10",
+   "unit": "m/s^2"
+  },
+  {
+   "sym": "a",
+   "tex": "a",
+   "value": "-10",
+   "unit": "m/s^2"
+  }
+ ],
+ "knowns": {
+  "v_0": 20,
+  "y_0": 25,
+  "g": 10,
+  "a": -10,
+  "v": 0,
+  "y": 0,
+  "H": 20,
+  "T": 5
+ },
+ "answers": {
+  "H": 20,
+  "T": 5
+ },
+ "beats": [
+  {
+   "type": "problem",
+   "lines": [
+    "A ball is thrown upward from the top of a building.",
+    "Its initial velocity is $v_0=20\\,\\text{m/s}$ and the launch point is $y_0=25\\,\\text{m}$ above the ground.",
+    "Take $g=10\\,\\text{m/s}^2$. Find the rise $H$ and time $T$ to hit the ground."
+   ],
+   "caption": "Choose upward as positive, with the ground at y = 0.",
+   "givens_caption": "Given: upward is positive, so a = −10 m/s²."
+  },
+  {
+   "type": "visual",
+   "template": "motion_1d",
+   "params": {
+    "axis": "vertical",
+    "range": [
+     0,
+     50
+    ],
+    "platform": 25,
+    "marks": [
+     {
+      "value": 0,
+      "label": "y=0\\,\\text{m}\\ \\text{ground}",
+      "kind": "info"
+     },
+     {
+      "value": 25,
+      "label": "y_0=25\\,\\text{m}",
+      "kind": "given"
+     },
+     {
+      "value": 35,
+      "label": "g=10\\,\\text{m/s}^2\\ \\text{downward}",
+      "kind": "given"
+     },
+     {
+      "value": 45,
+      "label": "y=45\\,\\text{m}",
+      "kind": "answer"
+     }
+    ],
+    "runs": [
+     {
+      "x0": 25,
+      "v0": 20,
+      "a": -10,
+      "label": "ball"
+     }
+    ],
+    "unknowns": [
+     {
+      "sym": "H",
+      "tex": "H",
+      "answer": "20\\,\\text{m}",
+      "run": 0
+     },
+     {
+      "sym": "T",
+      "tex": "T",
+      "answer": "5\\,\\text{s}"
+     }
+    ]
+   },
+   "find_caption": "Find how far above the launch point the ball rises, and when it reaches the ground.",
+   "actions": [
+    {
+     "do": "setup",
+     "caption": "The ball starts 25 m above the ground with an upward velocity.\nGravity gives it a downward acceleration of 10 m/s²."
+    },
+    {
+     "do": "play",
+     "args": {
+      "run": 0,
+      "t_from": 0,
+      "t_to": 5
+     },
+     "caption": "The ball slows while rising, stops briefly at the top,\nand then falls to the ground.",
+     "q_caption": "The ball rises and slows down, stops for an instant at the top,\nthen falls past the roof to the ground."
+    },
+    {
+     "do": "point",
+     "args": {
+      "run": 0,
+      "t": 2,
+      "label": "v=0,\\ H=20\\,\\text{m}"
+     },
+     "caption": "At the highest point, the velocity is zero.",
+     "q_caption": "At the top the velocity is zero. How high above the roof? H = ?"
+    },
+    {
+     "do": "point",
+     "args": {
+      "run": 0,
+      "t": 5,
+      "label": "y=0,\\ T=5\\,\\text{s}"
+     },
+     "caption": "The ball reaches the ground after 5 seconds.",
+     "q_caption": "It hits the ground. How long was the whole flight? T = ?"
+    }
+   ]
+  },
+  {
+   "type": "calc",
+   "summary": "Full working: height above the launch point",
+   "steps": [
+    {
+     "tex": [
+      "v^2",
+      "=",
+      "v_0^2",
+      "+",
+      "2",
+      "\\times",
+      "a",
+      "\\times",
+      "H"
+     ],
+     "colors": {
+      "8": "var"
+     },
+     "note": [
+      "\\text{at the top, } v=0"
+     ],
+     "focus": [
+      8
+     ],
+     "caption": "For the rise H, use the velocity equation at the top.",
+     "highlight": "point0"
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "20",
+      "^2",
+      "+",
+      "2",
+      "\\times",
+      "(",
+      "-10",
+      ")",
+      "\\times",
+      "H"
+     ],
+     "sources": {
+      "2": "v_0",
+      "8": "a"
+     },
+     "note": [
+      "\\text{top velocity is }0"
+     ],
+     "focus": [
+      0,
+      2,
+      8
+     ],
+     "caption": "Put in the initial velocity and downward acceleration."
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "400",
+      "+",
+      "2",
+      "\\times",
+      "(",
+      "-10",
+      ")",
+      "\\times",
+      "H"
+     ],
+     "note": [
+      "20^2=20\\times20=400"
+     ],
+     "focus": [
+      2
+     ],
+     "caption": "Square 20."
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "400",
+      "-",
+      "20",
+      "\\times",
+      "H"
+     ],
+     "note": [
+      "2\\times(-10)=-20"
+     ],
+     "focus": [
+      4
+     ],
+     "caption": "Multiply 2 by −10."
+    },
+    {
+     "tex": [
+      "20",
+      "\\times",
+      "H",
+      "=",
+      "400"
+     ],
+     "note": [
+      "\\text{add }20H\\text{ to both sides}"
+     ],
+     "focus": [
+      0,
+      2
+     ],
+     "caption": "Move the H term to the left."
+    },
+    {
+     "tex": [
+      "H",
+      "=",
+      "20"
+     ],
+     "colors": {
+      "2": "result"
+     },
+     "note": [
+      "400\\div20=20"
+     ],
+     "focus": [
+      2
+     ],
+     "caption": "Divide by 20. The ball rises 20 m above launch."
+    }
+   ]
+  },
+  {
+   "type": "calc",
+   "summary": "Full working: total time to reach the ground",
+   "steps": [
+    {
+     "tex": [
+      "y",
+      "=",
+      "y_0",
+      "+",
+      "v_0",
+      "\\times",
+      "T",
+      "+",
+      "\\tfrac12",
+      "\\times",
+      "a",
+      "\\times",
+      "T^2"
+     ],
+     "note": [
+      "\\text{use the full trip to the ground}"
+     ],
+     "focus": [
+      0,
+      2,
+      4,
+      10
+     ],
+     "caption": "Use one equation for the whole journey from launch to ground.",
+     "highlight": "run0"
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "25",
+      "+",
+      "20",
+      "\\times",
+      "T",
+      "+",
+      "\\tfrac12",
+      "\\times",
+      "(",
+      "-10",
+      ")",
+      "\\times",
+      "T^2"
+     ],
+     "sources": {
+      "2": "y_0",
+      "4": "v_0",
+      "11": "a"
+     },
+     "note": [
+      "\\text{ground coordinate is }0"
+     ],
+     "focus": [
+      0,
+      2,
+      4,
+      11
+     ],
+     "caption": "Put in the start and ground coordinates."
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "25",
+      "+",
+      "20",
+      "\\times",
+      "T",
+      "-",
+      "5",
+      "\\times",
+      "T^2"
+     ],
+     "note": [
+      "\\tfrac12\\times(-10)=-5"
+     ],
+     "focus": [
+      8
+     ],
+     "caption": "Evaluate one-half times −10."
+    },
+    {
+     "tex": [
+      "5",
+      "\\times",
+      "T^2",
+      "-",
+      "20",
+      "\\times",
+      "T",
+      "-",
+      "25",
+      "=",
+      "0"
+     ],
+     "note": [
+      "\\text{multiply both sides by }-1"
+     ],
+     "focus": [
+      0,
+      3,
+      6
+     ],
+     "caption": "Multiply every term by −1 to write the quadratic neatly."
+    },
+    {
+     "tex": [
+      "(",
+      "T",
+      "-",
+      "5",
+      ")",
+      "(",
+      "T",
+      "+",
+      "1",
+      ")",
+      "=",
+      "0"
+     ],
+     "note": [
+      "(T-5)(T+1)=T^2-4T-5"
+     ],
+     "focus": [
+      0,
+      5
+     ],
+     "caption": "Factor the quadratic."
+    },
+    {
+     "tex": [
+      "T",
+      "=",
+      "5"
+     ],
+     "colors": {
+      "2": "result"
+     },
+     "note": [
+      "\\text{other root: }-1\\,\\text{s, negative time}"
+     ],
+     "focus": [
+      2
+     ],
+     "caption": "Reject −1 s because elapsed time cannot be negative."
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "lines": [
+    "H=20\\,\\text{m}",
+    "T=5\\,\\text{s}"
+   ],
+   "caption": "The ball rises 20 m above its launch point.\nIt hits the ground 5 s after being thrown."
+  },
+  {
+   "type": "recap",
+   "lines": [
+    "At the highest point, the ball has zero velocity.",
+    "Use v² = v₀² + 2aH to find the rise above launch.",
+    "Use y = y₀ + v₀T + ½aT² for the complete trip to ground."
+   ]
+  }
+ ]
+}

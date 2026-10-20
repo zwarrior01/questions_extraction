@@ -1,0 +1,450 @@
+{
+ "id": "q_stopping_distance",
+ "kind": "problem",
+ "title": "Stopping distance and speed",
+ "source": {
+  "chapter": "Motion in a Straight Line",
+  "example": "Stopping distance of a vehicle"
+ },
+ "givens": [
+  {
+   "sym": "v_1",
+   "tex": "v_1",
+   "value": "15",
+   "unit": "m/s"
+  },
+  {
+   "sym": "d_1",
+   "tex": "d_1",
+   "value": "20",
+   "unit": "m"
+  },
+  {
+   "sym": "v_2",
+   "tex": "v_2",
+   "value": "30",
+   "unit": "m/s"
+  },
+  {
+   "sym": "v",
+   "tex": "v",
+   "value": "0",
+   "unit": "m/s"
+  }
+ ],
+ "knowns": {
+  "v": 0,
+  "v_1": 15,
+  "v_2": 30,
+  "a": -5.625,
+  "d_1": 20,
+  "d_2": 80
+ },
+ "answers": {
+  "d_2": 80
+ },
+ "beats": [
+  {
+   "type": "problem",
+   "lines": [
+    "A car moving at $15\\,\\text{m/s}$ brakes and stops in $20\\,\\text{m}$.",
+    "With the same deceleration, how far does it travel before stopping from $30\\,\\text{m/s}$?"
+   ],
+   "caption": "First find the braking acceleration from the first car.",
+   "givens_caption": "Both cars stop, so their final velocity is v = 0."
+  },
+  {
+   "type": "visual",
+   "template": "motion_1d",
+   "params": {
+    "axis": "horizontal",
+    "range": [
+     0,
+     80
+    ],
+    "marks": [
+     {
+      "value": 0,
+      "label": "0\\,\\text{m}",
+      "kind": "info"
+     },
+     {
+      "value": 20,
+      "label": "d_1=20\\,\\text{m}",
+      "kind": "given"
+     },
+     {
+      "value": 80,
+      "label": "d_2=80\\,\\text{m}",
+      "kind": "answer"
+     }
+    ],
+    "runs": [
+     {
+      "x0": 0,
+      "v0": 15,
+      "a": -5.625,
+      "label": "car at 15 m/s"
+     },
+     {
+      "x0": 0,
+      "v0": 30,
+      "a": -5.625,
+      "label": "car at 30 m/s"
+     }
+    ],
+    "unknowns": [
+     {
+      "sym": "d_2",
+      "tex": "d_2",
+      "answer": "80\\,\\text{m}",
+      "run": 1
+     }
+    ]
+   },
+   "find_caption": "Find the stopping distance of the faster car using the same braking.",
+   "actions": [
+    {
+     "do": "setup",
+     "caption": "Both cars start together.\nGreen shows the given stopping distance."
+    },
+    {
+     "do": "play",
+     "args": {
+      "run": 0,
+      "t_from": 0,
+      "t_to": 3
+     },
+     "caption": "The 15 m/s car slows down and stops after 20 m."
+    },
+    {
+     "do": "point",
+     "args": {
+      "run": 0,
+      "t": 3,
+      "label": "d_1=20\\,\\text{m}"
+     },
+     "caption": "This stopping distance was given in the question."
+    },
+    {
+     "do": "play",
+     "args": {
+      "run": 1,
+      "t_from": 0,
+      "t_to": 6
+     },
+     "caption": "With the same braking, the 30 m/s car travels farther before stopping."
+    },
+    {
+     "do": "point",
+     "args": {
+      "run": 1,
+      "t": 6,
+      "label": "d_2=80\\,\\text{m}"
+     },
+     "caption": "The faster car stops at the yellow answer mark."
+    }
+   ]
+  },
+  {
+   "type": "calc",
+   "summary": "Full working: braking acceleration",
+   "steps": [
+    {
+     "tex": [
+      "v^2",
+      "=",
+      "v_1^2",
+      "+",
+      "2",
+      "a",
+      "d_1"
+     ],
+     "note": [
+      "\\text{use the constant-acceleration equation}"
+     ],
+     "focus": [
+      0,
+      2,
+      5,
+      6
+     ],
+     "caption": "Use the motion equation for the first car.",
+     "highlight": "run0",
+     "check": "concept"
+    },
+    {
+     "tex": [
+      "0^2",
+      "=",
+      "15^2",
+      "+",
+      "2",
+      "a",
+      "20"
+     ],
+     "sources": {
+      "0": "v",
+      "2": "v_1",
+      "6": "d_1"
+     },
+     "note": [
+      "\\text{the car stops, so } v=0"
+     ],
+     "focus": [
+      0,
+      2,
+      6
+     ],
+     "caption": "Put the first car's values into the equation."
+    },
+    {
+     "tex": [
+      "0^2",
+      "=",
+      "225",
+      "+",
+      "2",
+      "a",
+      "20"
+     ],
+     "note": [
+      "15^2=15\\times15=225"
+     ],
+     "focus": [
+      2
+     ],
+     "caption": "Square 15."
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "225",
+      "+",
+      "2",
+      "a",
+      "20"
+     ],
+     "note": [
+      "0^2=0"
+     ],
+     "focus": [
+      0
+     ],
+     "caption": "Now simplify zero squared."
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "225",
+      "+",
+      "40",
+      "a"
+     ],
+     "note": [
+      "2\\times20=40"
+     ],
+     "focus": [
+      4
+     ],
+     "caption": "Multiply the numerical factors beside a."
+    },
+    {
+     "tex": [
+      "-225",
+      "=",
+      "40",
+      "a"
+     ],
+     "note": [
+      "\\text{subtract }225\\text{ from both sides}"
+     ],
+     "focus": [
+      0
+     ],
+     "caption": "Subtract 225 from both sides."
+    },
+    {
+     "tex": [
+      "a",
+      "=",
+      "-5.625"
+     ],
+     "colors": {
+      "0": "result"
+     },
+     "note": [
+      "-225\\div40=-5.625"
+     ],
+     "focus": [
+      2
+     ],
+     "caption": "Divide by 40 to find the braking acceleration."
+    }
+   ]
+  },
+  {
+   "type": "calc",
+   "summary": "Full working: stopping distance at 30 m/s",
+   "steps": [
+    {
+     "tex": [
+      "v^2",
+      "=",
+      "v_2^2",
+      "+",
+      "2",
+      "a",
+      "d_2"
+     ],
+     "note": [
+      "\\text{use the same equation for car 2}"
+     ],
+     "focus": [
+      0,
+      2,
+      5,
+      6
+     ],
+     "caption": "Now use the equation for the faster car.",
+     "highlight": "run1",
+     "check": "concept"
+    },
+    {
+     "tex": [
+      "0^2",
+      "=",
+      "30^2",
+      "+",
+      "2",
+      "(",
+      "-5.625",
+      ")",
+      "d_2"
+     ],
+     "sources": {
+      "0": "v",
+      "2": "v_2"
+     },
+     "note": [
+      "\\text{use the same braking acceleration}"
+     ],
+     "focus": [
+      0,
+      2,
+      6
+     ],
+     "caption": "Substitute the final speed, initial speed, and acceleration."
+    },
+    {
+     "tex": [
+      "0^2",
+      "=",
+      "900",
+      "+",
+      "2",
+      "(",
+      "-5.625",
+      ")",
+      "d_2"
+     ],
+     "note": [
+      "30^2=30\\times30=900"
+     ],
+     "focus": [
+      2
+     ],
+     "caption": "Square 30."
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "900",
+      "+",
+      "2",
+      "(",
+      "-5.625",
+      ")",
+      "d_2"
+     ],
+     "note": [
+      "0^2=0"
+     ],
+     "focus": [
+      0
+     ],
+     "caption": "Simplify zero squared."
+    },
+    {
+     "tex": [
+      "0",
+      "=",
+      "900",
+      "-",
+      "11.25",
+      "d_2"
+     ],
+     "note": [
+      "2\\times(-5.625)=-11.25"
+     ],
+     "focus": [
+      4
+     ],
+     "caption": "Multiply 2 by the acceleration."
+    },
+    {
+     "tex": [
+      "-900",
+      "=",
+      "-11.25",
+      "d_2"
+     ],
+     "note": [
+      "\\text{subtract }900\\text{ from both sides}"
+     ],
+     "focus": [
+      0
+     ],
+     "caption": "Subtract 900 from both sides."
+    },
+    {
+     "tex": [
+      "d_2",
+      "=",
+      "80"
+     ],
+     "colors": {
+      "0": "result"
+     },
+     "note": [
+      "900\\div11.25=80",
+      "30=2\\times15",
+      "2^2=4"
+     ],
+     "focus": [
+      2
+     ],
+     "caption": "The speed doubled, so the stopping distance becomes four times."
+    }
+   ]
+  },
+  {
+   "type": "answer",
+   "lines": [
+    "d_2 = 80\\,\\text{m}"
+   ],
+   "caption": "At 30 m/s, the car needs 80 m to stop."
+  },
+  {
+   "type": "recap",
+   "lines": [
+    "First use the 15 m/s case to find the braking acceleration.",
+    "The same braking acceleration is used for the 30 m/s case.",
+    "Doubling speed makes stopping distance four times as large."
+   ]
+  }
+ ]
+}
