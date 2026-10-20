@@ -66,7 +66,7 @@ def main():
     # Known official Maths item omitted from third-party April 4 Shift 2 reconstruction.
     shift=results["jee_main"].get("2026-04-04-shift-2",{})
     key=shift.get("question_to_correct_option_id",{}).get("695278387","")
-    results["audit"].append({"missing_reconstruction_question_id":"695278387","official_correct_option_id":key,"known_option_ids":{"A":"695278320","B":"695278321","C":"695278322","D":"695278323"},"mapped_option_letter":"B" if key=="695278321" else "PENDING_OFFICIAL_KEY_MATCH"})
+    results["audit"].append({"missing_reconstruction_question_id":"695278387","official_correct_option_id":key,"known_option_ids":{"A":"6952781320","B":"6952781321","C":"6952781322","D":"6952781323"},"mapped_option_letter":"B" if key=="6952781321" else "PENDING_OFFICIAL_KEY_MATCH"})
     path=Path("pyq_archive/2026_extraction/2026_official_answer_key_ids.json")
     path.write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(results["audit"],indent=2))
