@@ -1,4 +1,4 @@
-name: Stage next 100 PYQ machine drafts in master CSV
+name: Fast-stage remaining 2026 PYQ drafts in 100-question batches
 on:
   push:
     branches: [main]
@@ -13,29 +13,36 @@ concurrency:
 jobs:
   stage:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: data/pyq-source-archive-2026-10
           persist-credentials: true
-      - name: Move next 100 cached candidates into canonical CSV as UNVERIFIED drafts
-        run: python pyq_archive/2026_extraction/stage_fast_batch.py --batch-size 100
-      - name: Validate no duplicates and do not count drafts as complete
-        run: python pyq_archive/2026_extraction/validate_extraction_batches.py
-      - name: Commit one atomic 100-question draft batch to extraction branch
+      - name: Move existing cached candidates to master in 100-question DRAFT batches
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add pyq_archive/2026_extraction/questions.csv \
-            pyq_archive/2026_extraction/papers.csv \
-            pyq_archive/2026_extraction/2026_candidates_pending_review.jsonl \
-            pyq_archive/2026_extraction/2026_candidate_audit.json \
-            pyq_archive/2026_extraction/extraction_batch_ledger.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Stage next 100 preexisting 2026 PYQ drafts with no-redo ledger'
-            git fetch origin data/pyq-source-archive-2026-10
-            git rebase origin/data/pyq-source-archive-2026-10
-            git push origin HEAD:refs/heads/data/pyq-source-archive-2026-10
-          fi
+          for batch in $(seq 1 20); do
+            if ! grep -q . pyq_archive/2026_extraction/2026_candidates_pending_review.jsonl; then
+              echo 'All existing question candidates staged; no OCR or PDF reprocessing needed.'
+              break
+            fi
+            echo "Processing stage batch $batch (max 100 cached drafts)"
+            python pyq_archive/2026_extraction/stage_fast_batch.py --batch-size 100
+            python pyq_archive/2026_extraction/validate_extraction_batches.py
+            git add pyq_archive/2026_extraction/questions.csv \
+              pyq_archive/2026_extraction/papers.csv \
+              pyq_archive/2026_extraction/2026_candidates_pending_review.jsonl \
+              pyq_archive/2026_extraction/2026_candidate_audit.json \
+              pyq_archive/2026_extraction/extraction_batch_ledger.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Fast-stage existing 2026 PYQ draft batch $batch (not verified)"
+              git fetch origin data/pyq-source-archive-2026-10
+              git rebase origin/data/pyq-source-archive-2026-10
+              git push origin HEAD:refs/heads/data/pyq-source-archive-2026-10
+            fi
+          done
+      - name: Final no-repeat audit
+        run: python pyq_archive/2026_extraction/validate_extraction_batches.py
