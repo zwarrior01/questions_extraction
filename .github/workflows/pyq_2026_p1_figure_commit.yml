@@ -1,0 +1,74 @@
+name: 2026 PYQ pilot figure crop commit
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pyq_2026_p1_figure_commit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: jeeadv-2026-p1-figure-crops
+  cancel-in-progress: false
+jobs:
+  crop-and-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout extraction branch
+        uses: actions/checkout@v4
+        with:
+          ref: data/pyq-source-archive-2026-10
+          persist-credentials: true
+      - name: Install image crop dependencies
+        run: python -m pip install --disable-pip-version-check pymupdf pillow
+      - name: Download official source PDF temporarily
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 90 \
+            'https://jeeadv.ac.in/documents/p1_english.pdf' \
+            -o "$RUNNER_TEMP/jee_p1.pdf"
+          python - <<'PY'
+          import os,fitz
+          with fitz.open(os.path.join(os.environ["RUNNER_TEMP"],"jee_p1.pdf")) as doc:
+              assert len(doc) == 34, "Wrong source PDF"
+          print("Official 34-page PDF confirmed")
+          PY
+      - name: Crop figures and update master CSV
+        run: python pyq_archive/2026_extraction/crop_p1_figures_from_master.py --pdf "$RUNNER_TEMP/jee_p1.pdf"
+      - name: Validate outputs
+        run: |
+          python - <<'PY'
+          import csv,pathlib
+          p=pathlib.Path("pyq_archive/2026_extraction")
+          with (p/"questions.csv").open(newline="",encoding="utf-8") as f:
+              q=list(csv.DictReader(f))
+          with (p/"papers.csv").open(newline="",encoding="utf-8") as f:
+              papers=list(csv.DictReader(f))
+          pilot=[x for x in q if x["paper_id"]=="JEEADV-2026-P1"]
+          figures=[x for x in pilot if x["figure_crop_bbox"]]
+          assert len(pilot)==48 and all(x["question_text"] for x in pilot)
+          assert len(figures)==20
+          assert all((p/x["figure_file_name"]).is_file() for x in figures)
+          assert all((p/x["figure_file_name"]).stat().st_size>1500 for x in figures)
+          status=next(x for x in papers if x["paper_id"]=="JEEADV-2026-P1")
+          assert status["figures_cropped"]=="20" and status["full_text_extracted"]=="48"
+          assert status["status"]!="finished"
+          print("48 transcriptions and 20 figure files validated; second-pass QA still pending")
+          PY
+      - name: Commit only figure crops and progress metadata to extraction branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pyq_archive/2026_extraction/questions.csv pyq_archive/2026_extraction/papers.csv
+          git add pyq_archive/2026_extraction/jee_advanced_2026_p1_*_fig01.png
+          if git diff --cached --quiet; then
+            echo "No new figure changes"
+          else
+            git commit -m "Crop 20 JEE Advanced 2026 Paper 1 figures and update CSV progress"
+            git push origin HEAD:refs/heads/data/pyq-source-archive-2026-10
+          fi
+      - name: Delete temporary PDF
+        if: always()
+        run: rm -f "$RUNNER_TEMP/jee_p1.pdf"
