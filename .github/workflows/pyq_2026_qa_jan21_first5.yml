@@ -1,0 +1,73 @@
+name: Visual QA repair January JEE Main Chemistry Q1-5
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pyq_2026_qa_jan21_first5.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pyq-2026-jan21s1-chem-q01-05-visual-review
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data/pyq-source-archive-2026-10
+          persist-credentials: true
+      - name: Install image renderer (no OCR)
+        run: python -m pip install --disable-pip-version-check 'pymupdf==1.24.14'
+      - name: Download source PDF to temporary runner storage
+        run: |
+          python - <<'PY'
+          import csv,os,pathlib,urllib.request,urllib.parse
+          with open("pyq_archive/2026_extraction/papers.csv",newline="",encoding="utf-8") as file:
+              paper=next(p for p in csv.DictReader(file) if p["paper_id"]=="JEEMAIN-2026-S1-2026-01-21-shift-1")
+          src=paper["question_pdf_url"]
+          assert urllib.parse.urlparse(src).hostname=="pdf.questions.examgoal.com"
+          with urllib.request.urlopen(urllib.request.Request(src,headers={"User-Agent":"Mozilla/5.0"}),timeout=90) as response:
+              assert urllib.parse.urlparse(response.geturl()).hostname in ("pdf.questions.examgoal.com","pdf-cdn.examgoal.net")
+              content=response.read(25000000)
+          assert content[:4]==b"%PDF"
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"source.pdf").write_bytes(content)
+          PY
+      - name: Apply image-reviewed Q1-5 transcriptions and crop image-only Q4 molecular options
+        run: python pyq_archive/2026_extraction/qa_jan21_shift1_first5.py
+      - name: Run no duplicate / no false-verification audit
+        run: |
+          python pyq_archive/2026_extraction/validate_extraction_batches.py
+          python - <<'PY'
+          import csv,json,pathlib
+          root=pathlib.Path("pyq_archive/2026_extraction")
+          with (root/"questions.csv").open(newline="",encoding="utf-8") as f: rows=list(csv.DictReader(f))
+          reviewed=[r for r in rows if r["mapping_review_status"]=="2026-10-20-JAN21-SHIFT1-CHEM-VISION-Q01-Q05"]
+          assert len(reviewed)==5
+          assert all(not r["official_answer"] and r["transcription_passes"]=="1" for r in reviewed)
+          assert (root/"jee_main_2026_jan21_shift1_chem_q04_structures.png").stat().st_size>15000
+          assert len(rows)==1707
+          print("QA first pass: 5 source-image reviewed, no official NTA answers invented; second-pass 0")
+          PY
+      - name: Commit one coherent QA batch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pyq_archive/2026_extraction/questions.csv \
+            pyq_archive/2026_extraction/papers.csv \
+            pyq_archive/2026_extraction/extraction_batch_ledger.json \
+            pyq_archive/2026_extraction/2026_candidate_audit.json \
+            pyq_archive/2026_extraction/2026_first_paper_qa_report.json \
+            pyq_archive/2026_extraction/jee_main_2026_jan21_shift1_chem_q04_structures.png
+          if ! git diff --cached --quiet; then
+            git commit -m 'Visual first-pass correct January 21 shift 1 Chemistry Q1-5, preserve formulae and option structures'
+            git fetch origin data/pyq-source-archive-2026-10
+            git rebase origin/data/pyq-source-archive-2026-10
+            git push origin HEAD:refs/heads/data/pyq-source-archive-2026-10
+          fi
+      - name: Delete temporary PDF
+        if: always()
+        run: rm -f "$RUNNER_TEMP/source.pdf"
