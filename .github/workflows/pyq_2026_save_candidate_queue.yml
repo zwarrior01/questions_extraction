@@ -51,8 +51,18 @@ jobs:
           assert len(ids)==len(candidates), "Duplicate source index"
           with (base/"questions.csv").open(newline="",encoding="utf-8") as f:
               existing=list(csv.DictReader(f))
-          assert len(existing)==52 and len({x["question_id"] for x in existing})==52
-          assert sum(x["paper_id"]=="JEEADV-2026-P2" for x in existing)==3
+          assert len(existing)>=56 and len({x["question_id"] for x in existing})==len(existing)
+          covered={
+              (x["paper_id"],x["subject"],int(x["subject_question_number"]))
+              for x in existing if x["paper_id"]=="JEEADV-2026-P2"
+          }
+          # Only official Advanced subject numbering is safe to align by position.
+          # Never align reconstructed JEE Main Q numbers with NTA IDs.
+          candidates=[
+              x for x in candidates
+              if (x["paper_id"],x.get("subject_candidate"),x["question_number"]) not in covered
+          ]
+          assert sum(x["paper_id"]=="JEEADV-2026-P2" for x in existing)>=7
           assert any(x["question_id"]=="JEEMAIN26S2-20260404-S2-NTAQ012" and x["official_answer"]=="B" for x in existing)
           assert len(existing)+len(candidates)==1707
           missing=[r for r in s["reports"] if r["missing_question_numbers"]]
@@ -64,7 +74,7 @@ jobs:
             "generated_date":"2026-10-20",
             "existing_manual_first_pass_question_records":len(existing),
             "machine_candidates_saved":len(candidates),
-            "expected_remaining_positions":1656,
+            "expected_remaining_positions":1707-len(existing),
             "remaining_position_gaps":0,
             "fully_verified_new_questions":0,
             "never_publish_from_candidate_queue":True,
@@ -90,6 +100,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pyq_archive/2026_extraction/2026_candidates_pending_review.jsonl pyq_archive/2026_extraction/2026_candidate_audit.json
           if ! git diff --cached --quiet; then
-            git commit -m "Stage 1655 2026 unverified question text candidates with source QA audit"
+            git commit -m "Refresh pending 2026 QA candidate queue after direct-vision transcriptions"
             git push origin HEAD:refs/heads/data/pyq-source-archive-2026-10
           fi
