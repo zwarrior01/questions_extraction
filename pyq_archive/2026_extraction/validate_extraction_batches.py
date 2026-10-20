@@ -78,7 +78,7 @@ def main():
                 assert q["official_answer"]==ans
                 assert q["answer_source_status"].startswith("official_jee_advanced")
             assert canonical_by_id["JEEADV26P2-P05"]["figure_file_name"] in batch["figure_assets_committed"]
-    advanced_count=sum(q["paper_id"]=="JEEADV-2026-P2" for q in questions)
+    advanced_count=sum(q["paper_id"]=="JEEADV-2026-P2" and q["transcription_method"]!="existing_PDF_text_layer_candidate_not_visual_OCR" for q in questions)
     paper=next(p for p in papers if p["paper_id"]=="JEEADV-2026-P2")
     assert int(paper["full_text_extracted"])==advanced_count
     assert paper["figures_cropped"]=="1"
