@@ -27,6 +27,7 @@ jobs:
           python -m py_compile pyq_archive/2026_extraction/crop_figure.py pyq_archive/2026_extraction/crop_p1_figures_from_master.py
           python - <<'PY'
           import csv
+          import json
           from pathlib import Path
           root = Path("pyq_archive/2026_extraction")
           with (root / "papers.csv").open(newline="", encoding="utf-8") as f:
@@ -66,5 +67,20 @@ jobs:
           assert next(p for p in papers if p["paper_id"] == "NEET-2026-REEXAM")["source_pdf_pages"] == "58"
           assert next(p for p in papers if p["paper_id"] == "NEET-2026-MAY03-CANCELLED")["status"].startswith("excluded")
           assert all(p["question_pdf_url"] or p["source_index_url"] for p in papers)
+          # Machine candidates are a separate blocked QA queue, NOT verified data.
+          assert len(questions) >= 52
+          missing = next(q for q in questions if q["question_id"] == "JEEMAIN26S2-20260404-S2-NTAQ012")
+          assert missing["source_pdf_page"] == "5" and missing["official_answer"] == "B"
+          assert missing["text_review_status"] == "visually_checked_once_second_pass_pending"
+          key_index = json.loads((root / "2026_official_answer_key_ids.json").read_text(encoding="utf-8"))
+          mapping = key_index["audit"][-1]
+          assert mapping["missing_reconstruction_question_id"] == "695278387"
+          assert mapping["official_correct_option_id"] == "6952781321" and mapping["mapped_option_letter"] == "B"
+          assert sum(1 for _ in (root / "2026_candidates_pending_review.jsonl").open(encoding="utf-8")) == 1655
+          audit = json.loads((root / "2026_candidate_audit.json").read_text(encoding="utf-8"))
+          assert audit["machine_candidates_saved"] == 1655 and audit["fully_verified_new_questions"] == 0
+          assert audit["existing_manual_first_pass_question_records"] >= 52
+          assert audit["remaining_position_gaps"] == 0
+
           print("Master 2026 CSV and 20 figure assets validated; second-pass QA pending")
           PY
