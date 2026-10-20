@@ -41,3 +41,11 @@
 - **June NEET re-exam** has 180 questions and official final key https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/20260716131467523.pdf . Published paper candidates: https://pdf.questions.examgoal.com/past-years/year-wise/medical/neet/re-neet-2026 and https://prepp.in/neet-exam/question-paper-2026 . Their actual question PDF bytes have not yet been checked.
 - **No invented questions**: the canonical `questions.csv` still has 51 question rows (48 P1, 3 P2).
 - **Next source acquisition priority:** turn the 11 missing Jan/NEET landing pages into verified full-paper PDFs, match question identity/answer key IDs, then transcribe and independently review. No database writes.
+
+## Source download gap resolved — 2026-10-20
+
+The [missing paper staging run](https://github.com/zwarrior01/questions_extraction/actions/runs/39368871570) **downloaded and rendered 11/11 third-party PDFs**: all ten January JEE Main B.Tech shifts (21–25 pages apiece) and the 58-page June NEET re-exam compilation. URLs now recorded per shift in `papers.csv`; source type is explicitly **third-party reconstruction**. NTA final-key PDFs are recorded separately.
+
+**All 22 active paper sources now have either official (11) or third-party (11) downloaded/rendered evidence.** The fifth column records provenance, and review images have **7-day retention**; their source PDFs were deleted from the runner. Source acquisition is NOT question extraction, answer-key verification or publication permission.
+
+**Remain to do:** compare the third-party paper contents and option IDs against official keys; manually transcribe 2026 questions into the one master CSV, identify diagrams and make independently QA-checked crops. The canonical master still has 51 question records; do not claim the year finished.

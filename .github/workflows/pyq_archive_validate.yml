@@ -58,9 +58,12 @@ jobs:
           apr = [p for p in papers if p["paper_or_session"] == "btech-session-2"]
           expect = {(d, s) for d in ("2026-01-21", "2026-01-22", "2026-01-23", "2026-01-24", "2026-01-28") for s in ("shift-1", "shift-2")}
           assert len(jan) == 10 and {(p["date"], p["shift"]) for p in jan} == expect
-          assert all(p["final_key_pdf_url"] and p["source_index_url"] and not p["question_pdf_url"] for p in jan)
+          assert all(p["final_key_pdf_url"] and p["source_index_url"] and p["question_pdf_url"] for p in jan)
           assert len(apr) == 9 and all(p["question_pdf_status"] == "official_pdf_rendered" for p in apr)
+          assert all(p["source_origin"].startswith("third_party_") and p["source_pdf_pages"].isdigit() for p in jan)
+          assert all(p["source_artifact_run"] == "39368871570" for p in jan)
           assert next(p for p in papers if p["paper_id"] == "NEET-2026-REEXAM")["expected_questions"] == "180"
+          assert next(p for p in papers if p["paper_id"] == "NEET-2026-REEXAM")["source_pdf_pages"] == "58"
           assert next(p for p in papers if p["paper_id"] == "NEET-2026-MAY03-CANCELLED")["status"].startswith("excluded")
           assert all(p["question_pdf_url"] or p["source_index_url"] for p in papers)
           print("Master 2026 CSV and 20 figure assets validated; second-pass QA pending")
