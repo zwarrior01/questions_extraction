@@ -21,7 +21,7 @@ SECTION = re.compile(r"^\s*(Biology|Chemistry|Physics|Mathematics|Maths)\s+\d{2,
 FOOTER = re.compile(r"^(?:ExamGOAL\s*$|P\s*Y\s*Q\s*P\s*D\s*F\s*$|Open solution\s*$|Keep practising on the ExamGOAL app|Chapter-wise PYQs|JEE Main 2026 \(Online\)|Solutions: questions\.examside\.com|Print it, or work through it|Free previous|GET IT ON|Google Play|NEET.*pdf\.questions\.examgoal\.com)",re.I)
 
 def clean(s):
-    return "\n".join(x.strip() for x in s.splitlines() if x.strip() and not FOOTER.search(x.strip()))
+    return "\n".join(x.strip().replace("Open solution", "") for x in s.splitlines() if x.strip() and not FOOTER.search(x.strip()) and not SECTION.match(x.strip()))
 
 def pdf_bytes(url):
     assert urlparse(url).scheme=="https" and urlparse(url).hostname in ALLOW
@@ -65,7 +65,7 @@ def extract(paper,data):
         for m in HEAD.finditer(text):
             n=int(m.group(1))
             if 1<=n<=expected:
-                found.append({"number":n,"page":number,"start":m.start(),"end":m.end(),"full_page":text,"subject":current,"images":images})
+                found.append({"number":n,"page":number,"start":m.start(),"end":m.end(),"full_page":text,"subject":("Chemistry" if n<=25 else "Mathematics" if n<=50 else "Physics") if paper["exam"]=="jee_main" else ("Biology" if n<=90 else "Chemistry" if n<=135 else "Physics"),"images":images})
     ordered=[]; seen=set()
     for item in found:
         if item["number"] in seen or (ordered and item["number"]<=ordered[-1]["number"]):continue
