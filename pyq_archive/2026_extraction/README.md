@@ -18,7 +18,7 @@
 - JEE Advanced 2026 Paper 2: 29 source pages rendered and archived temporarily; first **3/54** Mathematics questions manually transcribed into the same `questions.csv`, with final-key answers. Remaining 51 questions pending.
 - JEE Main 2026 Session 2: **nine official shift papers rendered successfully**; question transcription has not started. GitHub Actions [batch run 39367035445](https://github.com/zwarrior01/questions_extraction/actions/runs/39367035445) succeeded after fixing lowercase shift identifiers.
 - The batch page-image artifacts are **temporary (7-day retention)**, not permanent source storage. They may need to be re-rendered if the review is not finished before expiry.
-- JEE Main Session 1 and NEET 2026 question-paper URLs remain collection gaps; the current 12-paper tracker is not a complete list of every 2026 paper.
+- JEE Main January Session 1 now has **10 shift rows**, each with a verified secondary paper landing page and the NTA official final key, but no confirmed direct question PDF yet. NEET June 21 re-exam (180 Qs) has a published secondary source landing page and the official final key, but no confirmed direct paper PDF. The May 3 cancelled paper is tracked as historical/excluded, not treated as the scored NEET paper.
 - No user needs to manually run each paper's render workflow. Source staging is separate from accurate manual transcription and independent QA.
 
 ## Extraction rules
@@ -32,3 +32,12 @@
 7. Exam PDFs are not automatically copyright-free. Record rights review in the existing `copyright_status` column.
 
 **No production Supabase changes, deployment or merge.**
+
+## Source-first completeness correction — 2026-10-20
+
+- **23 tracker records:** 2 JEE Advanced papers; 19 JEE Main B.Tech shifts (10 January and 9 April); 1 NEET June re-exam; 1 cancelled May NEET historical source (excluded).
+- **11 official question PDFs already rendered:** 2 JEE Advanced plus 9 April JEE Main. Renders are temporary workflow artifacts, not permanent stored PDFs.
+- **10 January shift source landing pages located**; every shift has the same official Jan final key: https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/02/202602161216637872.pdf . A landing page does not equal a verified direct question PDF.
+- **June NEET re-exam** has 180 questions and official final key https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/20260716131467523.pdf . Published paper candidates: https://pdf.questions.examgoal.com/past-years/year-wise/medical/neet/re-neet-2026 and https://prepp.in/neet-exam/question-paper-2026 . Their actual question PDF bytes have not yet been checked.
+- **No invented questions**: the canonical `questions.csv` still has 51 question rows (48 P1, 3 P2).
+- **Next source acquisition priority:** turn the 11 missing Jan/NEET landing pages into verified full-paper PDFs, match question identity/answer key IDs, then transcribe and independently review. No database writes.
