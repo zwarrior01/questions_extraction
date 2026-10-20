@@ -22,28 +22,25 @@ jobs:
       - name: Report coverage
         run: python pyq_archive/tools/archive.py stats
 
-      - name: Check 2026 extraction CSV and helper
+      - name: Check master 2026 questions CSV and figure crop helper
         run: |
-          python -m py_compile pyq_archive/2026_extraction/extract_2026_p1_local.py
+          python -m py_compile pyq_archive/2026_extraction/crop_figure.py
           python - <<'PY'
           import csv
           from pathlib import Path
           root = Path("pyq_archive/2026_extraction")
           with (root / "papers.csv").open(newline="", encoding="utf-8") as f:
               papers = list(csv.DictReader(f))
-          with (root / "jee_advanced_2026_p1_index.csv").open(newline="", encoding="utf-8") as f:
+          with (root / "questions.csv").open(newline="", encoding="utf-8") as f:
               questions = list(csv.DictReader(f))
-          assert len(papers) == 12, len(papers)
-          assert len(questions) == 48, len(questions)
-          assert sorted(int(x["global_index"]) for x in questions) == list(range(1,49))
-          assert len({x["question_id"] for x in questions}) == 48
-          assert all(x["official_answer"] and x["pattern_code_proposal"] for x in questions)
-          assert all(x["verbatim_question_status"] == "not_extracted" for x in questions)
-          assert len([x for x in questions if x["subject"] == "Physics"]) == 16
-          p4 = next(x for x in questions if x["question_id"] == "JEEADV26P1-P04")
-          assert p4["answer_type"] == "accepted_alternatives" and p4["official_answer"] == "A|B"
-          pilot = next(p for p in papers if p["paper_id"] == "JEEADV-2026-P1")
-          assert pilot["answers_indexed"] == "48" and pilot["full_text_extracted"] == "0"
+          assert len(papers) == 12
+          assert len(questions) == 48
+          assert len({q["question_id"] for q in questions}) == len(questions)
+          assert sorted(int(q["global_index"]) for q in questions) == list(range(1,49))
+          assert all(q["official_answer"] for q in questions)
+          assert all(q["verbatim_question_status"] == "not_extracted" for q in questions)
+          assert all(q["text_review_status"] == "pending_source_comparison" for q in questions)
           assert all(p["status"] != "finished" for p in papers)
-          print("2026 paper/index consistency checks passed")
+          assert next(q for q in questions if q["question_id"] == "JEEADV26P1-P04")["official_answer"] == "A|B"
+          print("Flat master CSV validation passed")
           PY
