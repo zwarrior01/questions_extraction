@@ -36,27 +36,44 @@
         13,
         14
       ],
-      "status": "in_progress",
+      "status": "first_pass_committed_figure_crop_pending",
       "method": "assistant_direct_visual_reading_no_OCR_API",
       "initial_master_rows": 56,
-      "first_pass_committed": 0,
+      "first_pass_committed": 4,
       "second_pass_verified": 0,
       "figure_required": [
         "JEEADV26P2-P05"
       ],
       "source_render_artifact_run": "39366899665",
-      "instruction": "Resume by checking each question_id against canonical questions.csv; do not re-extract existing IDs; preserve original source images and document unsolved official-answer/figure QA."
+      "instruction": "Resume by checking each question_id against canonical questions.csv; do not re-extract existing IDs; preserve original source images and document unsolved official-answer/figure QA.",
+      "master_rows_after_batch": 60,
+      "actual_committed_ids": [
+        "JEEADV26P2-P05",
+        "JEEADV26P2-P06",
+        "JEEADV26P2-P07",
+        "JEEADV26P2-P08"
+      ],
+      "figure_assets_pending": [
+        "jee_advanced_2026_p2_p05_fig01.png"
+      ]
     }
   ],
   "next_priority": {
     "paper_id": "JEEADV-2026-P2",
     "subject": "Physics",
-    "question_start_after_current_batch": 9
+    "question_start_after_current_batch": 9,
+    "requirement": "First verify previous batch figure and no duplicated IDs"
   },
   "checks": {
     "no_duplicate_question_id": true,
     "batch_completion_requires_exact_ids": true,
     "do_not_mark_paper_finished_until_second_QA": true,
     "production_data_writes_allowed": false
+  },
+  "totals": {
+    "master_rows": 60,
+    "independent_second_pass_completed": 0,
+    "remaining_machine_review_candidates_before_refresh": 1651,
+    "queue_refresh_required": true
   }
 }
