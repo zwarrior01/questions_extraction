@@ -1,0 +1,83 @@
+name: Stage remaining 2026 PYQ papers for visual extraction
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pyq_2026_batch_render.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.build.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data/pyq-source-archive-2026-10
+      - name: Select pending papers with official PDF URLs
+        id: build
+        run: |
+          python - <<'PY'
+          import csv,json,os
+          from pathlib import Path
+          with Path("pyq_archive/2026_extraction/papers.csv").open(newline="",encoding="utf-8") as f:
+              rows=list(csv.DictReader(f))
+          pending=[{"paper_id":r["paper_id"],"url":r["question_pdf_url"]} for r in rows
+                   if r["year"]=="2026" and r["status"]=="not_started" and r["question_pdf_url"]]
+          assert 1 <= len(pending) <= 30, f"Unexpected pending count: {len(pending)}"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("matrix="+json.dumps({"include":pending},separators=(",",":"))+"\n")
+          print("Preparing",len(pending),"2026 official paper PDFs; no question extraction or DB writes")
+          PY
+  render:
+    needs: discover
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Install PDF rendering dependency
+        run: python -m pip install --disable-pip-version-check pymupdf
+      - name: Download and render official paper in temporary directory
+        env:
+          PAPER_ID: ${{ matrix.paper_id }}
+          SOURCE_URL: ${{ matrix.url }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, pathlib, urllib.parse, urllib.request, re, fitz
+          paper_id=os.environ["PAPER_ID"]
+          url=os.environ["SOURCE_URL"]
+          if not re.fullmatch(r"[A-Z0-9-]{1,70}",paper_id): raise SystemExit("Unsafe paper ID")
+          parsed=urllib.parse.urlparse(url)
+          if parsed.scheme!="https" or parsed.hostname not in ("jeeadv.ac.in","cdnbbsr.s3waas.gov.in") or not parsed.path.endswith(".pdf"):
+              raise SystemExit("Unapproved source URL")
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          pdf=root/"paper.pdf"
+          req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; SadhanaPathPYQ/1.0)"})
+          with urllib.request.urlopen(req,timeout=100) as response, pdf.open("wb") as stream:
+              import shutil
+              shutil.copyfileobj(response,stream)
+          with fitz.open(pdf) as doc:
+              if not 1 <= len(doc) <= 200: raise SystemExit("Unexpected PDF page count")
+              out=root/"review_pages"
+              out.mkdir()
+              for i,page in enumerate(doc):
+                  page.get_pixmap(matrix=fitz.Matrix(1.6,1.6),alpha=False).save(out/f"{paper_id}_page{i+1:03d}.png")
+              print(f"{paper_id}: rendered {len(doc)} pages for manual transcription QA")
+          PY
+      - name: Upload temporary page-image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.paper_id }}-visual-source
+          path: ${{ runner.temp }}/review_pages/*.png
+          retention-days: 7
+      - name: Delete temporary source PDF
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/paper.pdf"
+          rm -rf "$RUNNER_TEMP/review_pages"
