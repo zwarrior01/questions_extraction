@@ -32,7 +32,7 @@ jobs:
           rows=[json.loads(x) for x in (p/"2026_candidate_questions.jsonl").read_text().splitlines() if x]
           summary=json.loads((p/"2026_candidate_qa.json").read_text())
           assert summary["fully_verified"]==0
-          assert len(summary["reports"])==11
+          assert len(summary["reports"])==20
           assert len({(r["paper_id"],r["question_number"]) for r in rows})==len(rows)
           assert all(r["preview_only"] and "needs_independent_visual_qa" in r["qa_flags"] for r in rows)
           print("Detected",len(rows),"DRAFTS; verified=0; no source PDF or question CSV changed")
