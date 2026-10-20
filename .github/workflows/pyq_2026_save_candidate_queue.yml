@@ -51,8 +51,10 @@ jobs:
           assert len(ids)==len(candidates), "Duplicate source index"
           with (base/"questions.csv").open(newline="",encoding="utf-8") as f:
               existing=list(csv.DictReader(f))
-          assert len(existing)==51 and len({x["question_id"] for x in existing})==51
+          assert len(existing)==52 and len({x["question_id"] for x in existing})==52
           assert sum(x["paper_id"]=="JEEADV-2026-P2" for x in existing)==3
+          assert any(x["question_id"]=="JEEMAIN26S2-20260404-S2-NTAQ012" and x["official_answer"]=="" for x in existing)
+          assert len(existing)+len(candidates)==1707
           missing=[r for r in s["reports"] if r["missing_question_numbers"]]
           assert len(missing)==1 and missing[0]["paper_id"]=="JEEMAIN-2026-S2-2026-04-04-shift-2"
           assert missing[0]["unique_candidates"]==74
@@ -63,14 +65,14 @@ jobs:
             "existing_manual_first_pass_question_records":51,
             "machine_candidates_saved":len(candidates),
             "expected_remaining_positions":1656,
-            "remaining_position_gaps":1,
+            "remaining_position_gaps":0,
             "fully_verified_new_questions":0,
             "never_publish_from_candidate_queue":True,
             "candidate_source_types":{
               "jee_main_and_neet":"ExamGOAL third-party reconstructed PDF text layer (not official key)",
               "jee_advanced_paper2":"official question PDF text layer, maths/diagram layout unverified"
             },
-            "source_gap":{"paper_id":missing[0]["paper_id"],"reconstruction_has_24_math_items_instead_of_25":True,"official_mapping_must_be_checked":True},
+            "source_gap":{"paper_id":missing[0]["paper_id"],"reconstruction_has_24_math_items_instead_of_25":True,"official_mathematics_question_12_restored_in_canonical_master":"JEEMAIN26S2-20260404-S2-NTAQ012","remaining_official_answer_matching_and_visual_QA":True},
             "source_reports":s["reports"],
             "advanced_reports":a["reports"],
             "next_steps":"Compare every candidate with its visually rendered source page, reconstruct missing math and chemistry figures and LaTeX, match official NTA question IDs and final keys. Promote only independently checked records to questions.csv."
