@@ -21,6 +21,8 @@ jobs:
           persist-credentials: true
       - name: Drop only completed question IDs from existing machine-review queue
         run: python pyq_archive/2026_extraction/sync_review_queue_from_master.py
+      - name: Validate stable batch IDs, diagram, official key and unique question counts
+        run: python pyq_archive/2026_extraction/validate_extraction_batches.py
       - name: Commit synchronized review checkpoint, without PDF downloads or OCR
         run: |
           set -euo pipefail
