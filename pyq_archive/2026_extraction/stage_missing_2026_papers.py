@@ -91,7 +91,7 @@ def stage_pdf(paper, landing):
     sha=hashlib.sha256()
     with urllib.request.urlopen(req, timeout=100) as response, path.open("wb") as dst:
         if urllib.parse.urlparse(response.geturl()).hostname != HOST:
-            raise ValueError("PDF URL redirected outside allowlist")
+            raise ValueError("PDF URL redirected to: "+str(urllib.parse.urlparse(response.geturl()).hostname))
         while True:
             part=response.read(256*1024)
             if not part:break
