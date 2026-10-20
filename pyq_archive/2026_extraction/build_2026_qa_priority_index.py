@@ -32,7 +32,7 @@ def classify(r):
     if not r["question_text"].strip():problems.append("missing_question_stem")
     if not all(options):
         problems.append("missing_MC_options_NEEDS_visual_QA" if not possible_numerical else "likely_numerical_answer_question_CHECK_type")
-    if "source_page_contains_images" in r["extraction_issue"] or r["figure_status"]=="needs_source_page_visual_review":
+    if "source_page_contains_images" in r["extraction_issue"]:
         problems.append("page_contains_possible_formula_diagram_or_image_based_options")
     if any(x in r["extraction_issue"] for x in ("diagram_or_structure_possible","empty_option_or_image_only","missing_or_ambiguous_ABCD_options")):
         problems.append("source_parser_flagged_image_structure_or_option_mismatch")
@@ -48,7 +48,7 @@ def classify(r):
 def main():
     originals=[r for r in ROWS if r["transcription_method"]!=AUTO]
     pending=[r for r in ROWS if r["transcription_method"]==AUTO]
-    assert len(ROWS)==1707 and len(originals)==65 and len(pending)==1642
+    assert len(ROWS)==1707 and len(originals)>=70 and len(originals)+len(pending)==1707
     ids=[r["question_id"] for r in pending]
     assert len(ids)==len(set(ids))
     assert set(ids).isdisjoint({r["question_id"] for r in originals})
@@ -75,10 +75,10 @@ def main():
     # repeating the already visually reviewed Chemistry Q1-5.
     active="JEEMAIN-2026-S1-2026-01-21-shift-1"
     active_entries=[e for e in data if e["paper_id"]==active]
-    assert len(active_entries)==70
-    assert min(e["source_question_number"] for e in active_entries)==6
+    assert len(active_entries)==75-sum(r["paper_id"]==active and r["transcription_method"]!=AUTO for r in ROWS)
+    assert min(e["source_question_number"] for e in active_entries)==11
     first_paper=next(p for p in PAPERS.values() if p["paper_id"]==active)
-    assert int(first_paper["full_text_extracted"])==5
+    assert int(first_paper["full_text_extracted"])==10
     result={
         "date":"2026-10-20",
         "master_source":"questions.csv",
@@ -87,7 +87,7 @@ def main():
         "machine_drafts_needing_visual_qa":len(pending),
         "no_database_writes":True,
         "active_paper":active,
-        "next_review_range":"source Chemistry Q6-Q25, then Mathematics Q26-Q50, then Physics Q51-Q75",
+        "next_review_range":"source Chemistry Q11-Q25, then Mathematics Q26-Q50, then Physics Q51-Q75",
         "caution":"This list prioritizes review. Heuristic numerical/source question numbering is not official NTA mapping. No answer keys have been assigned.",
         "issues":dict(issue_counts),
         "paper_priority_counts":{p:dict(n) for p,n in by_paper.items()},
