@@ -90,7 +90,7 @@ def stage_pdf(paper, landing):
     size=0
     sha=hashlib.sha256()
     with urllib.request.urlopen(req, timeout=100) as response, path.open("wb") as dst:
-        if urllib.parse.urlparse(response.geturl()).hostname != HOST:
+        if urllib.parse.urlparse(response.geturl()).hostname not in (HOST,"pdf-cdn.examgoal.net"):
             raise ValueError("PDF URL redirected to: "+str(urllib.parse.urlparse(response.geturl()).hostname))
         while True:
             part=response.read(256*1024)
