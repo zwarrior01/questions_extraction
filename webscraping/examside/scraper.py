@@ -1,0 +1,682 @@
+#!/usr/bin/env python3
+"""ExamSIDE public HTML crawler. No accounts, LLMs, API keys or paid services.
+
+Run from any directory: python webscraping/examside/scraper.py --help
+The parser deliberately reports unknown layouts/answers instead of inventing data.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from copy import deepcopy
+import csv
+from datetime import datetime, timezone
+import gzip
+import hashlib
+import json
+import logging
+from pathlib import Path
+import re
+import sqlite3
+import sys
+import time
+from urllib import error, parse, request, robotparser
+
+from lxml import etree, html
+
+BASE = "https://questions.examside.com"
+HOST = "questions.examside.com"
+ROOT = Path(__file__).resolve().parents[2]
+USER_AGENT = "ExamSIDEArchive/1.0 (public PYQ research; sequential, resumable)"
+FIELDS = [
+    "record_id", "exam_group", "exam", "subject", "chapter", "paper", "year",
+    "language", "question_type", "question_number", "question_text", "question_html",
+    "options_json", "option_a", "option_b", "option_c", "option_d",
+    "answer_json", "answer_status", "answer_source", "explanation_text",
+    "explanation_html", "question_latex_json", "explanation_latex_json",
+    "image_urls_json", "source_urls_json", "contexts_json", "quality_flags_json",
+    "content_sha256", "scraped_at",
+]
+TYPE_RE = re.compile(r"(?:MCQ\s*\((?:Single|Multiple) Correct Answer\)|Numerical(?:\s+Answer(?:\s+Type)?)?|Integer(?:\s+Answer(?:\s+Type)?)?|Subjective)", re.I)
+LABEL_RE = re.compile(r"^[\(\[]?([A-Ha-h1-8])[\)\].:]?$")
+QUESTION_ROUTE = re.compile(r"^/past-years/[^/]+/question/[^/]+$")
+LOG = logging.getLogger("examside")
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def dumps(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def clean(value):
+    return re.sub(r"\s+", " ", value or "").strip()
+
+
+def sha(value):
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def canonical(url, base=BASE):
+    """Only crawl the supplied host. Keep language/page/filter query parameters."""
+    p = parse.urlsplit(parse.urljoin(base, url))
+    if p.scheme not in ("http", "https") or p.hostname != HOST or p.username or p.port not in (None, 80, 443):
+        return None
+    path = re.sub(r"/+", "/", p.path).rstrip("/") or "/"
+    if path != "/" and not path.startswith("/past-years/"):
+        return None
+    query = [(k, v) for k, v in parse.parse_qsl(p.query, keep_blank_values=True)
+             if not k.lower().startswith("utm_") and k.lower() not in ("fbclid", "gclid")]
+    return parse.urlunsplit(("https", HOST, path, parse.urlencode(sorted(query)), ""))
+
+
+def route_context(url):
+    parts = parse.urlsplit(url).path.strip("/").split("/")
+    ctx = {}
+    if len(parts) < 3 or parts[0] != "past-years":
+        return ctx
+    paperwise = parts[1] == "year-wise"
+    start = 2 if paperwise else 1
+    if len(parts) > start + 1 and parts[start + 1] != "question":
+        ctx.update(exam_group=parts[start], exam=parts[start + 1])
+        if paperwise and len(parts) > start + 2:
+            ctx["paper"] = parts[start + 2].replace("-", " ")
+        elif not paperwise:
+            if len(parts) > start + 2:
+                ctx["subject"] = parts[start + 2].replace("-", " ")
+            if len(parts) > start + 3:
+                ctx["chapter"] = parts[start + 3].replace("-", " ")
+    return ctx
+
+
+def markup(node):
+    return html.tostring(node, encoding="unicode", with_tail=False)
+
+
+def text(node):
+    """Human text with one LaTeX representation per equation, not KaTeX duplicates."""
+    clone = deepcopy(node)
+    for item in clone.xpath(".//script|.//style|.//noscript|.//template"):
+        item.drop_tree()
+    candidates = clone.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," katex ") or local-name()="math"]')
+    for item in candidates:
+        if item.getparent() is None or not any(a is clone for a in item.iterancestors()):
+            continue
+        annotations = item.xpath('.//*[local-name()="annotation" and @encoding="application/x-tex"]')
+        if annotations:
+            replacement = html.Element("span")
+            replacement.text = "$" + clean(annotations[0].text_content()) + "$"
+            replacement.tail = item.tail
+            item.getparent().replace(item, replacement)
+    for img in clone.xpath(".//img"):
+        img.tail = " [image: " + (img.get("alt") or img.get("src") or "diagram") + "] " + (img.tail or "")
+    for br in clone.xpath(".//br"):
+        br.tail = "\n" + (br.tail or "")
+    for block in clone.xpath(".//p|.//div|.//td|.//th|.//tr|.//li"):
+        block.tail = " " + (block.tail or "")
+    return clean(clone.text_content())
+
+
+def latex(node):
+    return sorted(set(clean(a.text_content()) for a in node.xpath(
+        './/*[local-name()="annotation" and @encoding="application/x-tex"]')))
+
+
+def fragment_between(root, start, stop):
+    """Copy a DOM range by preorder positions; preserve tables, math and images."""
+    nodes = list(root.iter())
+    positions = {n: i for i, n in enumerate(nodes)}
+    bounds = {}
+    for n in reversed(nodes):
+        bounds[n] = max([positions[n]] + [bounds[c] for c in n])
+    output = html.Element("div")
+
+    def copy_part(n):
+        lo, hi = positions[n], bounds[n]
+        if lo >= stop or hi < start:
+            return None
+        result = etree.Element(n.tag, dict(n.attrib)) if isinstance(n.tag, str) else None
+        if result is None:
+            return None
+        if start <= lo < stop:
+            result.text = n.text
+        for child in n:
+            part = copy_part(child)
+            if part is not None:
+                result.append(part)
+            if start <= bounds[child] < stop and child.tail:
+                if len(result):
+                    result[-1].tail = (result[-1].tail or "") + child.tail
+                else:
+                    result.text = (result.text or "") + child.tail
+        return result
+
+    part = copy_part(root)
+    if part is not None:
+        output.append(part)
+    return output
+
+
+def option_nodes(card):
+    """Use semantic option attributes, or isolated labels plus answer UI markers.
+
+    A/B/C/D inside match tables are not options. The literal word 'Correct'
+    appears in EVERY option on the live site and must never be used as a key.
+    """
+    explicit = card.xpath('.//*[@data-option or @data-option-id or @role="radio" or @role="checkbox"]')
+    if explicit:
+        return [n for n in explicit if not any(a in explicit for a in n.iterancestors())]
+    found = []
+    for label in card.iter():
+        if not isinstance(label.tag, str) or len(label) or not LABEL_RE.fullmatch(clean(label.text)):
+            continue
+        parent = label.getparent()
+        while parent is not None and parent is not card:
+            content = clean(parent.text_content())
+            if content.count("Your answer") > 1:
+                break
+            if content.count("Your answer") == 1:
+                found.append(parent)
+                break
+            parent = parent.getparent()
+    return list(dict.fromkeys(found))
+
+
+def explanation_cards(doc):
+    headings = [n for n in doc.xpath("//h2|//h3|//h4|//summary")
+                if clean(n.text_content()).lower() in ("explanation", "solution")]
+    cards = []
+    for heading in headings:
+        candidate = None
+        for parent in heading.iterancestors():
+            if parent.tag in ("body", "html", "main"):
+                break
+            count = sum(h is parent or parent in h.iterancestors() for h in headings)
+            if count != 1:
+                break
+            # A card has its own type/answer controls, unlike the solution-only div.
+            if TYPE_RE.search(clean(parent.text_content())) and (
+                "Check answer" in parent.text_content() or option_nodes(parent)
+                or parent.xpath('.//input[@type="number" or @inputmode="decimal"]')
+            ):
+                candidate = parent
+                break
+        if candidate is not None:
+            cards.append((candidate, heading))
+    return cards
+
+
+def extract_answer(options, card, explanation):
+    """Only explicit machine attributes or an unambiguous written option key.
+
+    Do not guess numeric answers from numbers in the explanation, or interpret
+    CSS colors / hidden generic 'Correct' badges as answer keys.
+    """
+    labels = [o["label"] for o in options]
+    marked = []
+    for opt, element in zip(options, option_nodes(card)):
+        if any(n.get("data-correct", "").lower() == "true"
+               or n.get("data-is-correct", "").lower() == "true" for n in element.iter()):
+            marked.append(opt["label"])
+    if marked:
+        return marked, "explicit", "data-correct attribute"
+    exact = card.xpath('.//*[@data-correct-answer]')
+    if card.get("data-correct-answer") is not None:
+        exact = [card] + exact
+    if exact:
+        values = list(dict.fromkeys(n.get("data-correct-answer") for n in exact))
+        if len(values) == 1:
+            return values[0], "explicit", "data-correct-answer attribute"
+    statements = re.findall(
+        r"(?:correct\s+(?:answer|option|choice)(?:\s+is)?|answer\s*[:=]|option\s*[:=])"
+        r"\s*[:=]?\s*(?:option\s+)?[\(\[]?([A-Ha-h1-8])[\)\]]?(?=[\s.:,]|$)",
+        explanation, re.I)
+    if len(set(s.upper() for s in statements)) == 1 and statements:
+        label = statements[0].upper()
+        if label not in labels and label.isdigit() and 0 < int(label) <= len(labels):
+            label = labels[int(label) - 1]
+        if label in labels:
+            return [label], "explicit", "written explanation option key"
+    return None, "unresolved", ""
+
+
+def parse_page(payload, url, incoming=None):
+    doc = html.fromstring(payload, parser=html.HTMLParser(encoding="utf-8"), base_url=url)
+    for item in doc.xpath("//script|//style|//noscript|//template"):
+        item.drop_tree()
+    page_ctx = dict(incoming or {})
+    page_ctx.update(route_context(url))
+    # Incoming paper provenance must not leak into chapter pages or vice versa.
+    path = parse.urlsplit(url).path
+    if "/year-wise/" not in path and not QUESTION_ROUTE.match(path):
+        page_ctx.pop("paper", None)
+    if "/year-wise/" in path:
+        page_ctx.pop("chapter", None)
+        page_ctx.pop("subject", None)
+    titles = doc.xpath("//title/text()")
+    title_parts = [clean(x) for x in (titles[0] if titles else "").split("|")]
+    if QUESTION_ROUTE.match(path) and len(title_parts) >= 4:
+        page_ctx.update(paper=title_parts[0],
+                        chapter=re.sub(r"\s+Question\s+\d+.*$", "", title_parts[1]),
+                        subject=title_parts[2])
+    main = doc.xpath("//main")
+    area = deepcopy(main[0] if main else doc)
+    for item in area.xpath(".//nav|.//header|.//footer|.//aside"):
+        item.drop_tree()
+    links = {}
+    for anchor in area.xpath(".//a[@href]"):
+        target = canonical(anchor.get("href"), url)
+        if target and target != canonical(url):
+            links[target] = dict(page_ctx)
+    rows = []
+    cards = explanation_cards(area)
+    for index, (card, heading) in enumerate(cards):
+        nodes = list(card.iter())
+        positions = {n: i for i, n in enumerate(nodes)}
+        heading_end = max(positions[n] for n in heading.iter()) + 1
+        explanation = fragment_between(card, heading_end, len(nodes))
+        # Remove a following PDF/promotion block if it was included by an outer wrapper.
+        for n in list(explanation.xpath('.//nav|.//aside|.//button|.//a')):
+            if n.tag != "a" or re.search(r"Download|PDF|Previous|Next", clean(n.text_content()), re.I):
+                n.drop_tree()
+        opts = option_nodes(card)
+        types = [n for n in nodes if isinstance(n.tag, str) and not len(n)
+                 and TYPE_RE.search(clean(n.text))]
+        if not types:
+            # A type can be split over child spans; take the smallest matching element.
+            types = [n for n in nodes if isinstance(n.tag, str) and TYPE_RE.search(clean(n.text_content()))
+                     and not any(TYPE_RE.search(clean(c.text_content())) for c in n)]
+        if not types:
+            continue
+        type_node = types[0]
+        kind = TYPE_RE.search(clean(type_node.text_content())).group(0)
+        start = max(positions[n] for n in type_node.iter()) + 1
+        # Language controls and score badges sit between the type and question.
+        for n in nodes[start:positions[heading]]:
+            if n.tag == "a" and clean(n.text_content()) in ("English", "Hindi", "हिन्दी"):
+                start = max(positions[c] for c in n.iter()) + 1
+        stop = min((positions[n] for n in opts), default=positions[heading])
+        for n in nodes[start:stop]:
+            if n.tag in ("button", "input") and (n.tag == "input" or "Check answer" in n.text_content()):
+                stop = positions[n]
+                break
+        question = fragment_between(card, start, stop)
+        options = []
+        for i, element in enumerate(opts):
+            opt = deepcopy(element)
+            label = opt.get("data-option")
+            labels = [n for n in opt.iter() if isinstance(n.tag, str) and not len(n)
+                      and LABEL_RE.fullmatch(clean(n.text))]
+            if labels:
+                label = LABEL_RE.fullmatch(clean(labels[0].text)).group(1).upper()
+                labels[0].text = ""
+            label = label or chr(65 + i)
+            for n in list(opt.iter()):
+                if isinstance(n.tag, str) and not len(n) and clean(n.text) in ("Correct", "Your answer", "Correct Your answer"):
+                    n.text = ""
+            options.append({"label": label, "text": text(opt), "html": markup(opt)})
+        ctx = dict(page_ctx)
+        before_type = fragment_between(card, 0, positions[type_node])
+        metadata = [clean(s) for s in before_type.itertext() if clean(s)]
+        number = next((s for s in metadata if s.isdigit()), "")
+        paper = next((s for s in reversed(metadata) if re.search(r"\b(?:19|20)\d{2}\b", s)), "")
+        if paper:
+            ctx["paper"] = paper
+        if not ctx.get("paper") and "/year-wise/" in path:
+            h1 = area.xpath(".//h1")
+            if h1:
+                ctx["paper"] = text(h1[0])
+        qtext, etext = text(question), text(explanation)
+        language = dict(parse.parse_qsl(parse.urlsplit(url).query)).get("lang") or dict(parse.parse_qsl(parse.urlsplit(url).query)).get("language")
+        if not language:
+            # Prefer content script to the presence of language toggle links.
+            language = "hi" if len(re.findall(r"[\u0900-\u097f]", qtext)) > 8 else "en"
+        answer, answer_status, answer_source = extract_answer(options, card, etext)
+        flags = []
+        images = sorted(set(parse.urljoin(url, src) for src in card.xpath(".//img/@src|.//img/@data-src")))
+        if not qtext and not question.xpath(".//img|.//*[local-name()='math']"):
+            flags.append("missing_question")
+        if "MCQ" in kind.upper() and len(options) < 2:
+            flags.append("missing_options")
+        if answer_status == "unresolved":
+            flags.append("unresolved_answer")
+        if "Multiple" in kind and answer_source == "written explanation option key":
+            # One letter in a multi-select explanation does not prove the full key.
+            answer, answer_status, answer_source = None, "unresolved", ""
+            flags.append("multiple_answer_requires_explicit_key")
+        for field in ("exam", "paper", "subject", "chapter"):
+            if not ctx.get(field):
+                flags.append("missing_" + field)
+        fingerprint = sha(dumps([qtext, [(o["label"], o["text"]) for o in options],
+                                 sorted(set(parse.urljoin(url, s) for s in question.xpath(".//img/@src|.//img/@data-src")))]))
+        # Chapter and paper numbering differ. Match on content within the same paper,
+        # without erasing distinct appearances in other exams or years.
+        identity = [ctx.get("exam", ""), clean(ctx.get("paper", "")).lower(), language, fingerprint]
+        if not ctx.get("paper") or not ctx.get("exam"):
+            identity.extend([url, index])
+        rows.append({
+            "record_id": sha(dumps(identity)), "exam_group": ctx.get("exam_group", ""),
+            "exam": ctx.get("exam", ""), "subject": ctx.get("subject", ""),
+            "chapter": ctx.get("chapter", ""), "paper": ctx.get("paper", ""),
+            "year": next(iter(re.findall(r"\b(?:19|20)\d{2}\b", ctx.get("paper", ""))), ""),
+            "language": language, "question_type": kind, "question_number": number,
+            "question_text": qtext, "question_html": markup(question),
+            "options_json": options, **{"option_" + chr(97 + i): options[i]["text"] if i < len(options) else "" for i in range(4)},
+            "answer_json": answer, "answer_status": answer_status, "answer_source": answer_source,
+            "explanation_text": etext, "explanation_html": markup(explanation),
+            "question_latex_json": latex(question), "explanation_latex_json": latex(explanation),
+            "image_urls_json": images, "source_urls_json": [url],
+            "contexts_json": [dict(ctx, source_url=url, question_number=number)],
+            "quality_flags_json": sorted(set(flags)), "content_sha256": fingerprint, "scraped_at": now(),
+        })
+    headings_text = " ".join(clean(n.text_content()) for n in area.xpath(".//h1|.//h2"))
+    expected = [int(v) for v in re.findall(r"\b(\d+)\s+[Qq]uestions?\b", headings_text)]
+    detail = bool(QUESTION_ROUTE.match(path) or ("/year-wise/" in path and len(path.strip("/").split("/")) >= 6))
+    return rows, links, {"cards": len(cards), "parsed": len(rows), "detail": detail,
+                         "listed_question_counts": expected, "title": titles[0] if titles else ""}
+
+
+class Store:
+    def __init__(self, path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(path)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript("""
+            PRAGMA journal_mode=WAL;
+            CREATE TABLE IF NOT EXISTS pages (
+                url TEXT PRIMARY KEY, context TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+                error TEXT, diagnostics TEXT, updated TEXT);
+            CREATE TABLE IF NOT EXISTS questions (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+        """)
+
+    def enqueue(self, url, context):
+        self.db.execute("INSERT OR IGNORE INTO pages(url,context) VALUES (?,?)", (url, dumps(context)))
+
+    def add(self, row):
+        existing = self.db.execute("SELECT payload FROM questions WHERE id=?", (row["record_id"],)).fetchone()
+        if existing:
+            old = json.loads(existing[0])
+            row["quality_flags_json"] = sorted(set(old["quality_flags_json"] + row["quality_flags_json"]))
+            for field in ("source_urls_json", "contexts_json", "image_urls_json"):
+                row[field] = [json.loads(v) for v in sorted({dumps(v) for v in old[field] + row[field]})]
+            for field in ("subject", "chapter", "exam_group"):
+                row[field] = row[field] or old[field]
+            if old["answer_status"] == "explicit" and row["answer_status"] != "explicit":
+                for field in ("answer_json", "answer_status", "answer_source"):
+                    row[field] = old[field]
+            elif old["answer_status"] == row["answer_status"] == "explicit" and old["answer_json"] != row["answer_json"]:
+                row["answer_status"] = "conflict"
+                row["quality_flags_json"].append("conflicting_answer_keys")
+            if old["answer_status"] == "conflict":
+                row["answer_status"] = "conflict"
+            row["quality_flags_json"] = [v for v in row["quality_flags_json"]
+                                         if not (v.startswith("missing_") and row.get(v[8:]))
+                                         and not (v == "unresolved_answer" and row["answer_status"] == "explicit")]
+        self.db.execute("INSERT OR REPLACE INTO questions VALUES (?,?)", (row["record_id"], dumps(row)))
+
+    def status(self):
+        return dict(self.db.execute("SELECT status,COUNT(*) FROM pages GROUP BY status").fetchall())
+
+
+class Blocked(RuntimeError):
+    pass
+
+
+class Fetcher:
+    def __init__(self, cache, delay=1.5, attempts=4, timeout=40):
+        self.cache, self.delay, self.attempts, self.timeout = cache, delay, attempts, timeout
+        self.cache.mkdir(parents=True, exist_ok=True)
+        self.last = 0.0
+        self.robots = None
+        self.opener = request.build_opener(SameHostRedirect())
+
+    def raw(self, url):
+        for attempt in range(self.attempts):
+            time.sleep(max(0.0, self.last + self.delay - time.monotonic()))
+            self.last = time.monotonic()
+            try:
+                req = request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain;q=0.9"})
+                with self.opener.open(req, timeout=self.timeout) as response:
+                    payload = response.read(30_000_001)
+                    if len(payload) > 30_000_000:
+                        raise ValueError("Response exceeds the 30 MB safety bound")
+                    return payload
+            except error.HTTPError as exc:
+                if exc.code in (401, 403):
+                    raise Blocked(f"HTTP {exc.code}: access denied for {url}; no access-control bypass attempted") from exc
+                if exc.code not in (429, 500, 502, 503, 504):
+                    raise
+                retry = exc.headers.get("Retry-After", "")
+                if retry.isdigit() and int(retry) > 60:
+                    raise Blocked(f"Server requests a {retry}s pause; resume later") from exc
+                if attempt + 1 == self.attempts:
+                    raise
+                time.sleep(min(60, max(float(retry) if retry.isdigit() else 0, 2 ** (attempt + 1))))
+            except error.URLError as exc:
+                if "403" in str(exc) or "denied" in str(exc).lower():
+                    raise Blocked(f"Environment/network access denied for {url}: {exc.reason}") from exc
+                if attempt + 1 == self.attempts:
+                    raise
+                time.sleep(min(30, 2 ** (attempt + 1)))
+        raise RuntimeError("Request failed")
+
+    def load_robots(self):
+        url = BASE + "/robots.txt"
+        try:
+            body = self.raw(url).decode("utf-8", errors="replace")
+        except error.HTTPError as exc:
+            if exc.code not in (404, 410):
+                raise
+            body = "User-agent: *\nDisallow:\n"
+        if re.search(r"<!doctype\s+html|<html|cf-chl-", body, re.I):
+            raise Blocked("robots.txt returned an HTML page/challenge; refusing to assume crawling is allowed")
+        self.robots = robotparser.RobotFileParser(url)
+        self.robots.parse(body.splitlines())
+        delay = self.robots.crawl_delay(USER_AGENT) or self.robots.crawl_delay("*")
+        if delay:
+            self.delay = max(self.delay, float(delay))
+        return body
+
+    def get(self, url):
+        if self.robots is None:
+            raise RuntimeError("robots.txt must be checked before crawling")
+        if not self.robots.can_fetch(USER_AGENT, url):
+            raise Blocked("robots.txt disallows " + url)
+        path = self.cache / (sha(url) + ".html.gz")
+        if path.exists():
+            return gzip.decompress(path.read_bytes())
+        body = self.raw(url)
+        lowered = body[:200_000].lower()
+        if any(x in lowered for x in (b"<title>just a moment", b"cf-chl-", b"<title>access denied")):
+            raise Blocked("Access challenge received for " + url)
+        temp = path.with_suffix(".tmp")
+        temp.write_bytes(gzip.compress(body))
+        temp.replace(path)
+        return body
+
+
+class SameHostRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = parse.urlsplit(newurl)
+        if parsed.scheme != "https" or parsed.hostname != HOST:
+            raise Blocked("Refusing cross-host or insecure redirect: " + newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def allowed(url, context, seeds, exams):
+    ctx = route_context(url)
+    if exams and (ctx.get("exam") or context.get("exam")) not in exams:
+        return False
+    if not seeds:
+        return True
+    target_path = parse.urlsplit(url).path.rstrip("/")
+    if any(target_path == parse.urlsplit(seed).path.rstrip("/")
+           or target_path.startswith(parse.urlsplit(seed).path.rstrip("/") + "/") for seed in seeds):
+        return True
+    # A paper/chapter may link to the alternate canonical question route.
+    return bool(QUESTION_ROUTE.match(parse.urlsplit(url).path) and context.get("exam"))
+
+
+def atomic_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def export(store, output):
+    rows = [json.loads(r[0]) for r in store.db.execute("SELECT payload FROM questions")]
+    rows.sort(key=lambda r: tuple(str(r.get(k, "")).lower() for k in
+                                  ("exam_group", "exam", "subject", "chapter", "year", "paper", "language", "record_id")))
+    statuses = store.status()
+    flags = Counter(f for row in rows for f in row["quality_flags_json"])
+    state = "empty" if not rows else "complete_discovery" if statuses.get("pending", 0) + statuses.get("failed", 0) == 0 else "partial"
+    saved = store.db.execute("SELECT value FROM metadata WHERE key='last_run'").fetchone()
+    last_run = json.loads(saved[0]) if saved else {}
+    if last_run.get("blocked"):
+        state = "blocked"
+    elif last_run.get("interrupted"):
+        state = "partial"
+    report = {
+        "generated_at": now(), "status": state, "rows": len(rows), "pages": statuses,
+        "exam_counts": dict(Counter(r["exam"] for r in rows)),
+        "answer_status_counts": dict(Counter(r["answer_status"] for r in rows)),
+        "quality_flags": dict(flags), "last_run": last_run,
+        "coverage_note": "Complete discovery means the permitted link queue is exhausted, not independently verified full-site coverage.",
+        "failed_pages": [dict(r) for r in store.db.execute("SELECT url,error FROM pages WHERE status='failed' ORDER BY url")],
+    }
+    # A failed / empty crawl must never replace an existing populated archive.
+    if rows or not output.exists():
+        output.parent.mkdir(parents=True, exist_ok=True)
+        tmp = output.with_suffix(output.suffix + ".tmp")
+        with tmp.open("w", encoding="utf-8-sig", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=FIELDS, lineterminator="\n")
+            writer.writeheader()
+            for row in rows:
+                writer.writerow({k: dumps(row[k]) if k.endswith("_json") else row[k] for k in FIELDS})
+        tmp.replace(output)
+        report["csv_updated"] = True
+    else:
+        report["csv_updated"] = False
+    atomic_json(output.with_suffix(".report.json"), report)
+    return report
+
+
+def run(args):
+    state = args.state.resolve()
+    state.mkdir(parents=True, exist_ok=True)
+    store = Store(state / "crawl.sqlite3")
+    seeds = [canonical(s) for s in args.seed]
+    if any(s is None for s in seeds):
+        raise ValueError("Every seed must be a public questions.examside.com /past-years/ URL")
+    config = {"seeds": seeds, "exams": sorted(args.exam)}
+    previous = store.db.execute("SELECT value FROM metadata WHERE key='scope'").fetchone()
+    if previous and json.loads(previous[0]) != config:
+        raise ValueError("This state directory belongs to a different scope. Use a separate --state directory.")
+    store.db.execute("INSERT OR REPLACE INTO metadata VALUES ('scope',?)", (dumps(config),))
+    if args.retry_failed:
+        store.db.execute("UPDATE pages SET status='pending', error=NULL WHERE status='failed'")
+    for url in seeds or [BASE + "/"]:
+        store.enqueue(url, route_context(url))
+    store.db.commit()
+    fetcher = Fetcher(state / "cache", delay=args.delay, attempts=args.attempts, timeout=args.timeout)
+    processed = 0
+    run_info = {"started_at": now(), "scope": config, "blocked": False}
+    interrupted = False
+    try:
+        (state / "robots.txt").write_text(fetcher.load_robots(), encoding="utf-8")
+        while args.max_pages is None or processed < args.max_pages:
+            page = store.db.execute("SELECT * FROM pages WHERE status='pending' ORDER BY rowid LIMIT 1").fetchone()
+            if page is None:
+                break
+            url = page["url"]
+            try:
+                body = fetcher.get(url)
+                rows, links, diag = parse_page(body, url, json.loads(page["context"]))
+                for target, context in links.items():
+                    if allowed(target, context, seeds, args.exam):
+                        store.enqueue(target, context)
+                if (diag["detail"] and not rows) or diag["cards"] != len(rows):
+                    raise ValueError("Unrecognized question layout; raw HTML cached, no silent success: " + dumps(diag))
+                for row in rows:
+                    store.add(row)
+                broken = [row["record_id"] for row in rows
+                          if {"missing_question", "missing_options"} & set(row["quality_flags_json"])]
+                if broken:
+                    raise ValueError("Structurally incomplete questions retained with quality flags: " + dumps(broken))
+                store.db.execute("UPDATE pages SET status='done',error=NULL,diagnostics=?,updated=? WHERE url=?", (dumps(diag), now(), url))
+                LOG.info("page=%d rows=%d pending=%d %s", processed + 1, len(rows), store.status().get("pending", 0), url)
+            except Blocked:
+                raise
+            except (error.URLError, ValueError, etree.LxmlError, OSError) as exc:
+                store.db.execute("UPDATE pages SET status='failed',error=?,updated=? WHERE url=?", (str(exc), now(), url))
+                LOG.error("FAILED %s: %s", url, exc)
+            store.db.commit()
+            processed += 1
+            if processed % args.checkpoint_every == 0:
+                export(store, args.output)
+    except Blocked as exc:
+        run_info.update(blocked=True, error=str(exc))
+        LOG.error("STOPPED: %s", exc)
+    except (error.URLError, OSError) as exc:
+        run_info.update(blocked=True, error=str(exc))
+        LOG.error("NETWORK FAILURE: %s", exc)
+    except KeyboardInterrupt:
+        interrupted = True
+        LOG.warning("Interrupted. Committed pages are saved; repeat the command to resume.")
+    finally:
+        run_info.update(finished_at=now(), processed_pages=processed, interrupted=interrupted)
+        store.db.execute("INSERT OR REPLACE INTO metadata VALUES ('last_run',?)", (dumps(run_info),))
+        store.db.commit()
+        report = export(store, args.output)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        store.db.close()
+    return 130 if interrupted else 2 if report["status"] in ("empty", "partial", "blocked") or report["pages"].get("failed") else 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", nargs="?", choices=("crawl", "export", "status", "parse-file"), default="crawl")
+    parser.add_argument("--seed", action="append", default=[], help="Repeat for specific chapter/paper roots; default discovers all exams")
+    parser.add_argument("--exam", action="append", default=[], help="Exact exam URL slug, e.g. jee-main, neet, gate-cse; repeatable")
+    parser.add_argument("--output", type=Path, default=ROOT / "data/examside_questions.csv")
+    parser.add_argument("--state", type=Path, default=ROOT / "work/examside/all", help="Persistent queue, cache and checkpoint directory")
+    parser.add_argument("--max-pages", type=int, help="Per-run page budget; omit for entire queue")
+    parser.add_argument("--delay", type=float, default=1.5, help="Minimum seconds between HTTP requests (at least 1)")
+    parser.add_argument("--attempts", type=int, default=4)
+    parser.add_argument("--timeout", type=float, default=40)
+    parser.add_argument("--checkpoint-every", type=int, default=20)
+    parser.add_argument("--retry-failed", action="store_true")
+    parser.add_argument("--html", type=Path, help="Saved HTML to inspect with parse-file")
+    parser.add_argument("--url", help="Original URL of saved HTML")
+    args = parser.parse_args(argv)
+    if args.delay < 1 or args.attempts < 1 or args.timeout <= 0 or args.checkpoint_every < 1 or (args.max_pages is not None and args.max_pages < 1):
+        parser.error("Use delay >= 1 and positive attempts, timeout, checkpoint-every and max-pages")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    if args.command == "parse-file":
+        if not args.html or not args.url or not canonical(args.url):
+            parser.error("parse-file needs --html and a valid --url")
+        rows, links, diagnostics = parse_page(args.html.read_bytes(), args.url)
+        print(json.dumps({"rows": rows, "links": links, "diagnostics": diagnostics}, ensure_ascii=False, indent=2))
+        return 0 if rows else 2
+    if args.command in ("status", "export"):
+        dbpath = args.state / "crawl.sqlite3"
+        if not dbpath.exists():
+            parser.error("No checkpoint exists at " + str(dbpath))
+        store = Store(dbpath)
+        if args.command == "export":
+            report = export(store, args.output)
+        else:
+            report = {"pages": store.status(), "questions": store.db.execute("SELECT COUNT(*) FROM questions").fetchone()[0],
+                      "last_run": [dict(r) for r in store.db.execute("SELECT * FROM metadata WHERE key IN ('last_run','scope')")]}
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        store.db.close()
+        return 0
+    return run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

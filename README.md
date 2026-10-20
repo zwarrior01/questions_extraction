@@ -129,6 +129,12 @@ Converted items are numbered `<original>-<n>` (e.g. `3.25-1`) and keep `derived_
 
 ## Tests
 
+The standalone, free ExamSIDE crawler lives in
+[`webscraping/examside/`](webscraping/examside/README.md). It targets one CSV at
+`data/examside_questions.csv` and has its own queue, validation tools and setup.
+The current CSV is header-only because live Python access was blocked by the
+environment proxy; see its validation record before starting a full extraction.
+
 ```bash
 pytest backend/tests -q
 ```
