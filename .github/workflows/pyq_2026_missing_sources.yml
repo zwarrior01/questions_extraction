@@ -1,0 +1,41 @@
+name: Stage missing January JEE and June NEET PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pyq_2026_missing_sources.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data/pyq-source-archive-2026-10
+      - name: Install PDF renderer
+        run: python -m pip install --disable-pip-version-check 'pymupdf==1.24.14'
+      - name: Download and render source candidates from verified public index
+        run: python pyq_archive/2026_extraction/stage_missing_2026_papers.py
+      - name: Upload short-lived full-page visual review set
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2026-january-jee-june-neet-visual-sources
+          path: ${{ runner.temp }}/2026_source_staging/pages/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload exact URL, checksum and download report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2026-january-jee-june-neet-source-manifest
+          path: ${{ runner.temp }}/2026_source_staging/source_manifest.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Delete temporary downloaded paper PDFs
+        if: always()
+        run: |
+          find "$RUNNER_TEMP/2026_source_staging" -maxdepth 1 -type f -name '*.pdf' -delete || true
