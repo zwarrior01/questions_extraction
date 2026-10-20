@@ -35,6 +35,8 @@ jobs:
           assert len(summary["reports"])==20
           assert len({(r["paper_id"],r["question_number"]) for r in rows})==len(rows)
           assert all(r["preview_only"] and "needs_independent_visual_qa" in r["qa_flags"] for r in rows)
+          assert all("secondary_question_index_requires_official_ID_matching" in r["qa_flags"] for r in rows)
+          assert all(r["subject_candidate"] in ("Chemistry","Mathematics","Physics","Biology") for r in rows)
           print("Detected",len(rows),"DRAFTS; verified=0; no source PDF or question CSV changed")
           PY
       - name: Publish temporary QA candidate preview (NOT database-ready)
