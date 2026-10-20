@@ -76,10 +76,10 @@ jobs:
           mapping = key_index["audit"][-1]
           assert mapping["missing_reconstruction_question_id"] == "695278387"
           assert mapping["official_correct_option_id"] == "6952781321" and mapping["mapped_option_letter"] == "B"
-          assert sum(1 for _ in (root / "2026_candidates_pending_review.jsonl").open(encoding="utf-8")) == 1655
+          assert sum(1 for _ in (root / "2026_candidates_pending_review.jsonl").open(encoding="utf-8")) == 1707 - len(questions)
           audit = json.loads((root / "2026_candidate_audit.json").read_text(encoding="utf-8"))
-          assert audit["machine_candidates_saved"] == 1655 and audit["fully_verified_new_questions"] == 0
-          assert audit["existing_manual_first_pass_question_records"] >= 52
+          assert audit["machine_candidates_saved"] == 1707 - len(questions) and audit["fully_verified_new_questions"] == 0
+          assert audit["existing_manual_first_pass_question_records"] == len(questions)
           assert audit["remaining_position_gaps"] == 0
 
           print("Master 2026 CSV and 20 figure assets validated; second-pass QA pending")
