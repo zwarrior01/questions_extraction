@@ -18,7 +18,7 @@ except ImportError:
 
 FILENAME_PREFIX="jee_advanced_2026_p1"
 PARTS=[("Mathematics",0,10),("Physics",10,24),("Chemistry",24,34)]
-Q_RE=re.compile(r"^\\s*Q\\.\\s*(\\d{1,2})\\b", re.I)
+Q_RE=re.compile(r"^\s*Q\.\s*(\d{1,2})\b", re.I)
 
 def inspect_page(page):
     """Extract each Q.n start from ordered PDF text lines, retaining bounding boxes."""
@@ -77,7 +77,7 @@ def main():
                 "question_id":f"JEEADV26P1-{subject[0].upper()}{q:02d}",
                 "subject":subject,"subject_question_number":q,
                 "pdf_page_start":p+1,"pdf_page_end":next_page+1,
-                "raw_question_text":"\\n".join(fragments),
+                "raw_question_text":"\n".join(fragments),
                 "local_page_crop_files":";".join(crops),
                 "review_status":"needs_manual_text_math_options_and_figure_review"
             })
