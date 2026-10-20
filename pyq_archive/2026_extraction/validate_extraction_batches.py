@@ -32,16 +32,35 @@ def main():
     seen_batch_ids=set()
     seen_draft_ids=set()
     auto_ids={q["question_id"] for q in auto}
+    all_staged_ids={q["question_id"] for q in questions if q["question_id"].startswith("DRAFT-")}
     for draft_batch in ledger.get("machine_draft_batches",[]):
         assert draft_batch["id"] not in seen_batch_ids
         seen_batch_ids.add(draft_batch["id"])
         assert draft_batch["status"]=="machine_drafts_staged_visual_QA_pending"
         assert draft_batch["draft_count"]==len(draft_batch["question_ids"])
         for qid in draft_batch["question_ids"]:
-            assert qid in auto_ids
+            # Keep original staging history when an existing draft is later
+            # promoted by a source-image review; do not generate another ID.
+            assert qid in all_staged_ids
             assert qid not in seen_draft_ids
             seen_draft_ids.add(qid)
-    assert seen_draft_ids==auto_ids
+    assert seen_draft_ids==all_staged_ids
+    promoted=all_staged_ids-auto_ids
+    review_batches=ledger.get("visual_review_batches",[])
+    assert len({b["id"] for b in review_batches})==len(review_batches)
+    reviewed_ids=set()
+    for b in review_batches:
+        assert b["visual_first_pass_completed"]==len(b["question_ids"])
+        for qid in b["question_ids"]:
+            assert qid in promoted and qid not in reviewed_ids
+            reviewed_ids.add(qid)
+            q=next(x for x in questions if x["question_id"]==qid)
+            assert q["transcription_passes"]=="1"
+            assert q["mapping_review_status"]==b["id"]
+            assert q["official_answer"]=="" and q["publication_status"]=="internal_stage_not_publication_ready"
+        for fig in b.get("figure_assets",[]):
+            assert (ROOT/fig).is_file() and (ROOT/fig).stat().st_size>15000
+    assert promoted==reviewed_ids
     assert audit["machine_candidates_saved"]==len(machine)
     assert ledger["totals"]["master_rows"]==len(questions)
     assert ledger["totals"]["unverified_candidate_review_rows"]==len(machine)
