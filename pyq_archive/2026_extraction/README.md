@@ -12,6 +12,15 @@
 - The GitHub Actions run [39365984281](https://github.com/zwarrior01/questions_extraction/actions/runs/39365984281) rendered the 34-page source PDF into temporary review images. The figure-commit run [39366609382](https://github.com/zwarrior01/questions_extraction/actions/runs/39366609382) cropped 20 figure assets and updated both CSVs. Both runs succeeded. No PDF was committed.
 - A failed archive validation run occurred while CI still expected zero transcriptions; the updated CI now checks 48 texts and 20 cropped images.
 
+
+## Other 2026 papers — current extraction queue
+
+- JEE Advanced 2026 Paper 2: 29 source pages rendered and archived temporarily; first **3/54** Mathematics questions manually transcribed into the same `questions.csv`, with final-key answers. Remaining 51 questions pending.
+- JEE Main 2026 Session 2: **nine official shift papers rendered successfully**; question transcription has not started. GitHub Actions [batch run 39367035445](https://github.com/zwarrior01/questions_extraction/actions/runs/39367035445) succeeded after fixing lowercase shift identifiers.
+- The batch page-image artifacts are **temporary (7-day retention)**, not permanent source storage. They may need to be re-rendered if the review is not finished before expiry.
+- JEE Main Session 1 and NEET 2026 question-paper URLs remain collection gaps; the current 12-paper tracker is not a complete list of every 2026 paper.
+- No user needs to manually run each paper's render workflow. Source staging is separate from accurate manual transcription and independent QA.
+
 ## Extraction rules
 
 1. Use the official source visually as the authority. Do not blindly trust Python/PDF text extraction, particularly mathematical fractions, superscripts, molecular structures and graph labels.
