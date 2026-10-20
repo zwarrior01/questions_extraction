@@ -33,7 +33,7 @@ jobs:
               papers = list(csv.DictReader(f))
           with (root / "questions.csv").open(newline="", encoding="utf-8") as f:
               questions = list(csv.DictReader(f))
-          assert len(papers) == 12
+          assert len(papers) == 23
           pilot = [q for q in questions if q["paper_id"] == "JEEADV-2026-P1"]
           assert len(pilot) == 48
           assert len({q["question_id"] for q in questions}) == len(questions)
@@ -54,5 +54,14 @@ jobs:
           assert status["extracted_file_name"] == "questions.csv"
           assert status["full_text_extracted"] == "48" and status["figures_cropped"] == "20"
           assert all(p["status"] != "finished" for p in papers)
+          jan = [p for p in papers if p["paper_or_session"] == "btech-session-1"]
+          apr = [p for p in papers if p["paper_or_session"] == "btech-session-2"]
+          expect = {(d, s) for d in ("2026-01-21", "2026-01-22", "2026-01-23", "2026-01-24", "2026-01-28") for s in ("shift-1", "shift-2")}
+          assert len(jan) == 10 and {(p["date"], p["shift"]) for p in jan} == expect
+          assert all(p["final_key_pdf_url"] and p["source_index_url"] and not p["question_pdf_url"] for p in jan)
+          assert len(apr) == 9 and all(p["question_pdf_status"] == "official_pdf_rendered" for p in apr)
+          assert next(p for p in papers if p["paper_id"] == "NEET-2026-REEXAM")["expected_questions"] == "180"
+          assert next(p for p in papers if p["paper_id"] == "NEET-2026-MAY03-CANCELLED")["status"].startswith("excluded")
+          assert all(p["question_pdf_url"] or p["source_index_url"] for p in papers)
           print("Master 2026 CSV and 20 figure assets validated; second-pass QA pending")
           PY
