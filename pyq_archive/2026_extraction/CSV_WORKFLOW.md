@@ -22,3 +22,10 @@ The canonical dataset for every 2026 paper is `questions.csv` (one row per quest
 Independently verify the 48 pilot questions and answer keys; resolve any transcription/figure discrepancies; then begin JEE Advanced Paper 2 and other 2026 exams. Keep Supabase untouched and defer taxonomy/pattern mapping.
 
 Public availability and attribution are not blanket republication permission. Rights are tracked in `papers.csv`.
+
+
+## All-2026 source-first gate
+
+The `papers.csv` tracker must include all 10 January JEE Main B.Tech shifts, all 9 April shifts, JEE Advanced P1/P2 and the 21 June NEET re-exam. The cancelled 3 May NEET original is tracked as excluded and should not be mistaken for the scored re-examination.
+
+Use `source_index_url`, `question_pdf_status`, `answer_key_status`, `source_evidence` and `source_artifact_run` for source provenance. A secondary archive landing page is not a verified PDF download: leave `question_pdf_url` blank until the file itself has been downloaded and checked for date/shift, question count, page count and readable figures. No per-paper CSV is allowed; all verified questions go to `questions.csv`.
