@@ -25,7 +25,7 @@ jobs:
           with Path("pyq_archive/2026_extraction/papers.csv").open(newline="",encoding="utf-8") as f:
               rows=list(csv.DictReader(f))
           pending=[{"paper_id":r["paper_id"],"url":r["question_pdf_url"]} for r in rows
-                   if r["year"]=="2026" and r["status"]=="not_started" and r["question_pdf_url"]]
+                   if r["year"]=="2026" and r["exam"]=="jee_main" and r["status"]=="not_started" and r["question_pdf_url"]]
           assert 1 <= len(pending) <= 30, f"Unexpected pending count: {len(pending)}"
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               f.write("matrix="+json.dumps({"include":pending},separators=(",",":"))+"\n")
@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Install PDF rendering dependency
-        run: python -m pip install --disable-pip-version-check pymupdf
+        run: python -m pip install --disable-pip-version-check 'pymupdf==1.24.14'
       - name: Download and render official paper in temporary directory
         env:
           PAPER_ID: ${{ matrix.paper_id }}
@@ -52,7 +52,7 @@ jobs:
           import os, pathlib, urllib.parse, urllib.request, re, fitz
           paper_id=os.environ["PAPER_ID"]
           url=os.environ["SOURCE_URL"]
-          if not re.fullmatch(r"[A-Z0-9-]{1,70}",paper_id): raise SystemExit("Unsafe paper ID")
+          if not re.fullmatch(r"[A-Za-z0-9-]{1,70}",paper_id): raise SystemExit("Unsafe paper ID")
           parsed=urllib.parse.urlparse(url)
           if parsed.scheme!="https" or parsed.hostname not in ("jeeadv.ac.in","cdnbbsr.s3waas.gov.in") or not parsed.path.endswith(".pdf"):
               raise SystemExit("Unapproved source URL")
