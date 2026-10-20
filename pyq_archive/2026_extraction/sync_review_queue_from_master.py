@@ -23,7 +23,7 @@ def main():
     assert len(ids)==len(set(ids)), "Duplicate canonical question_id"
     assert len(master)<=1707
     known_advanced={(r["paper_id"],r["subject"],int(r["subject_question_number"]))
-                    for r in master if r["paper_id"]=="JEEADV-2026-P2"}
+                    for r in master if r["paper_id"]=="JEEADV-2026-P2" and r["subject_question_number"].isdigit()}
     queue=[json.loads(s) for s in QUEUE.read_text(encoding="utf-8").splitlines() if s.strip()]
     still_pending=[]
     removed=[]
@@ -50,7 +50,8 @@ def main():
                 f"Completed batch contains missing/duplicate ID: {batch['id']}"
             )
     audit=json.loads(AUDIT.read_text(encoding="utf-8"))
-    audit["existing_manual_first_pass_question_records"]=len(master)
+    audit["existing_manual_first_pass_question_records"]=sum(x["transcription_method"]!="existing_PDF_text_layer_candidate_not_visual_OCR" for x in master)
+    audit["machine_drafts_in_canonical"]=len(master)-audit["existing_manual_first_pass_question_records"]
     audit["canonical_master_question_rows"]=len(master)
     audit["machine_candidates_saved"]=len(still_pending)
     audit["expected_remaining_positions"]=len(still_pending)
@@ -63,13 +64,13 @@ def main():
         {"paper_id":pid,"subject":subject,"question_number":num}
         for pid,subject,num in removed
     ]
-    ledger["totals"]={
+    ledger["totals"].update({
         "master_rows":len(master),
         "unverified_candidate_review_rows":len(still_pending),
         "total_positions":1707,
         "independent_second_pass_completed":0,
         "queue_refresh_required":False,
-    }
+    })
     QUEUE.write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in still_pending),encoding="utf-8")
     AUDIT.write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     LEDGER.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

@@ -23,7 +23,25 @@ def main():
     machine=[json.loads(x) for x in (ROOT/"2026_candidates_pending_review.jsonl").read_text(encoding="utf-8").splitlines() if x]
     assert len({r["question_id"] for r in questions})==len(questions),"DUPLICATE master question IDs"
     assert len(questions)+len(machine)==1707,"Data loss or double-count across canonical and QA"
-    assert audit["existing_manual_first_pass_question_records"]==len(questions)
+    assert audit["canonical_master_question_rows"]==len(questions)
+    original=[q for q in questions if q["transcription_method"]!="existing_PDF_text_layer_candidate_not_visual_OCR"]
+    auto=[q for q in questions if q["transcription_method"]=="existing_PDF_text_layer_candidate_not_visual_OCR"]
+    assert audit["existing_manual_first_pass_question_records"]==len(original)
+    assert audit.get("machine_drafts_in_canonical",0)==len(auto)
+    assert all(not q["official_answer"] and q["transcription_passes"]=="0" and q["publication_status"]=="draft_not_for_publication_or_production" for q in auto)
+    seen_batch_ids=set()
+    seen_draft_ids=set()
+    auto_ids={q["question_id"] for q in auto}
+    for draft_batch in ledger.get("machine_draft_batches",[]):
+        assert draft_batch["id"] not in seen_batch_ids
+        seen_batch_ids.add(draft_batch["id"])
+        assert draft_batch["status"]=="machine_drafts_staged_visual_QA_pending"
+        assert draft_batch["draft_count"]==len(draft_batch["question_ids"])
+        for qid in draft_batch["question_ids"]:
+            assert qid in auto_ids
+            assert qid not in seen_draft_ids
+            seen_draft_ids.add(qid)
+    assert seen_draft_ids==auto_ids
     assert audit["machine_candidates_saved"]==len(machine)
     assert ledger["totals"]["master_rows"]==len(questions)
     assert ledger["totals"]["unverified_candidate_review_rows"]==len(machine)
@@ -31,7 +49,7 @@ def main():
     assert all(x["preview_only"] is True for x in machine)
     canonical_by_id={x["question_id"]:x for x in questions}
     stable_advanced={(x["paper_id"],x["subject"],int(x["subject_question_number"]))
-                     for x in questions if x["paper_id"]=="JEEADV-2026-P2"}
+                     for x in questions if x["paper_id"]=="JEEADV-2026-P2" and x["subject_question_number"].isdigit()}
     assert all(
       (x["paper_id"],x.get("subject_candidate"),int(x["question_number"])) not in stable_advanced
       for x in machine if x["paper_id"]=="JEEADV-2026-P2"
@@ -65,8 +83,10 @@ def main():
     assert int(paper["full_text_extracted"])==advanced_count
     assert paper["figures_cropped"]=="1"
     assert paper["answers_indexed"]=="11"
+    assert sum(int(p.get("machine_drafts_staged") or 0) for p in papers)==len(auto)
+    assert sum(int(p.get("full_text_extracted") or 0) for p in papers)==len(original)
     assert all(p["status"]!="finished" for p in papers)
-    print(f"PASS: {len(questions)} canonical first-pass rows, {len(machine)} pending candidates, "
+    print(f"PASS: {len(original)} human first-pass rows, {len(auto)} unverified machine drafts in master, {len(machine)} pending candidates, "
           f"{len(ledger['batches'])} completed batch(es), no duplicate IDs, "
           "figures present, official answer key preserved, 0 second-pass completed.")
 if __name__=="__main__":
