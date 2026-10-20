@@ -1,0 +1,65 @@
+name: Visual QA repair January JEE Main Chemistry Q6-10
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pyq_2026_qa_jan21_next5.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pyq-2026-jan21s1-chem-q06-10-visual-review
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data/pyq-source-archive-2026-10
+          persist-credentials: true
+      - name: Install renderer, no OCR or AI API
+        run: python -m pip install --disable-pip-version-check 'pymupdf==1.24.14'
+      - name: Download temporarily and verify source PDF
+        run: |
+          python - <<'PY'
+          import csv,os,pathlib,urllib.request,urllib.parse
+          with open("pyq_archive/2026_extraction/papers.csv",newline="",encoding="utf-8") as f:
+              p=next(p for p in csv.DictReader(f) if p["paper_id"]=="JEEMAIN-2026-S1-2026-01-21-shift-1")
+          url=p["question_pdf_url"]
+          assert urllib.parse.urlparse(url).hostname=="pdf.questions.examgoal.com"
+          req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+          with urllib.request.urlopen(req,timeout=110) as response:
+              assert urllib.parse.urlparse(response.geturl()).hostname in ("pdf.questions.examgoal.com","pdf-cdn.examgoal.net")
+              data=response.read(25000000)
+          assert data[:4]==b"%PDF"
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"source.pdf").write_bytes(data)
+          PY
+      - name: Apply visual first-pass Q6-10 and 4 source diagram crops
+        run: python pyq_archive/2026_extraction/qa_jan21_shift1_next5.py
+      - name: Validate draft promotion and preserved NTA answer IDs
+        run: python pyq_archive/2026_extraction/validate_extraction_batches.py
+      - name: Commit one coherent visual QA batch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pyq_archive/2026_extraction/questions.csv \
+            pyq_archive/2026_extraction/papers.csv \
+            pyq_archive/2026_extraction/extraction_batch_ledger.json \
+            pyq_archive/2026_extraction/2026_candidate_audit.json \
+            pyq_archive/2026_extraction/2026_first_paper_qa_report.json \
+            pyq_archive/2026_extraction/jee_main_2026_jan21_shift1_chem_q06_visual.png \
+            pyq_archive/2026_extraction/jee_main_2026_jan21_shift1_chem_q08_visual.png \
+            pyq_archive/2026_extraction/jee_main_2026_jan21_shift1_chem_q09_visual.png \
+            pyq_archive/2026_extraction/jee_main_2026_jan21_shift1_chem_q10_visual.png
+          if ! git diff --cached --quiet; then
+            git commit -m 'Direct-vision Chemistry Q6-10; restore four diagram/structure panels'
+            git fetch origin data/pyq-source-archive-2026-10
+            git rebase origin/data/pyq-source-archive-2026-10
+            git push origin HEAD:refs/heads/data/pyq-source-archive-2026-10
+          fi
+      - name: Remove temporary PDF
+        if: always()
+        run: rm -f "$RUNNER_TEMP/source.pdf"
