@@ -116,7 +116,17 @@ def main():
     arg.add_argument("--limit",type=int,default=0)
     a=arg.parse_args()
     with open(a.papers,newline="",encoding="utf-8") as stream:papers=list(csv.DictReader(stream))
-    selected=[r for r in papers if r["year"]=="2026" and r["source_origin"].startswith("third_party_") and r["question_pdf_url"] and r["status"]!="excluded"]
+    selected=[]
+    for row in papers:
+        if row["year"]!="2026" or row["status"]=="excluded":continue
+        if row["source_origin"].startswith("third_party_") and row["question_pdf_url"]:
+            selected.append(row)
+        elif row["exam"]=="jee_main" and row.get("companion_question_pdf_url"):
+            companion=dict(row)
+            companion["question_pdf_url"]=row["companion_question_pdf_url"]
+            companion["source_origin"]="third_party_companion_to_official_nta"
+            selected.append(companion)
+    selected.sort(key=lambda row:(row["exam"]!="jee_main",row["paper_id"]))
     if a.limit:selected=selected[:a.limit]
     assert selected,"No papers selected"
     reviews=[];reports=[]
