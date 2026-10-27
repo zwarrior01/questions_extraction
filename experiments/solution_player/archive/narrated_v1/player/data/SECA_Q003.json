@@ -1,0 +1,554 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "1.0",
+ "question_id": "SECA_Q003",
+ "source": {
+  "pipeline": "~/manim-test/pipeline2",
+  "module": "q1b_a",
+  "key": "SECA_Q003",
+  "verified_by": "verify_q1b_a.py (sympy, agrees with the book key)",
+  "video": "out_q/M1_V1.2_Easy_SECA_Q003.mp4"
+ },
+ "meta": {
+  "title": "Stress in two wires, radii 2 : 1",
+  "chip": "Model 1 · Variation 1.2 · Ratio and scaling · stress",
+  "chapter": "CH09",
+  "model": "Model 1",
+  "variation": "Variation 1.2 · Ratio and scaling of stretch, stress and strain"
+ },
+ "question": {
+  "stem": [
+   "The ratio of radii of two wires of the same material is $2:1$.",
+   "If these wires are stretched by equal force, the ratio of stresses produced in them is"
+  ],
+  "options": [
+   {
+    "tex": "2:1",
+    "value": "2",
+    "why_wrong": "Copies the radius ratio: no square, and the wrong way up."
+   },
+   {
+    "tex": "1:2",
+    "value": "1/2",
+    "why_wrong": "Right way up, but forgets to square the radius."
+   },
+   {
+    "tex": "1:4",
+    "value": "1/4"
+   },
+   {
+    "tex": "4:1",
+    "value": "4",
+    "why_wrong": "Squares the radius but turns the ratio upside down."
+   }
+  ],
+  "answer": 3
+ },
+ "math": {
+  "symbols": {
+   "r": {
+    "sample": 1
+   },
+   "F": {
+    "sample": 1
+   },
+   "L": {
+    "sample": 1
+   }
+  },
+  "quantities": {
+   "r1": {
+    "expr": "2*r",
+    "tex": "2r",
+    "role": "given",
+    "label": "radius of wire 1"
+   },
+   "r2": {
+    "expr": "r",
+    "tex": "r",
+    "role": "given",
+    "label": "radius of wire 2"
+   },
+   "F1": {
+    "expr": "F",
+    "tex": "F",
+    "role": "given",
+    "label": "force on wire 1"
+   },
+   "F2": {
+    "expr": "F",
+    "tex": "F",
+    "role": "given",
+    "label": "force on wire 2"
+   },
+   "L1": {
+    "expr": "L",
+    "tex": "L",
+    "role": "derived",
+    "label": "length (not given; drawn equal)"
+   },
+   "L2": {
+    "expr": "L",
+    "tex": "L",
+    "role": "derived",
+    "label": "length (not given; drawn equal)"
+   },
+   "A1": {
+    "expr": "pi*r1**2",
+    "tex": "A_1",
+    "role": "derived"
+   },
+   "A2": {
+    "expr": "pi*r2**2",
+    "tex": "A_2",
+    "role": "derived"
+   },
+   "sigma1": {
+    "expr": "F1/A1",
+    "tex": "\\sigma_1",
+    "role": "answer"
+   },
+   "sigma2": {
+    "expr": "F2/A2",
+    "tex": "\\sigma_2",
+    "role": "answer",
+    "relative_to": "sigma1"
+   }
+  },
+  "answer": {
+   "expr": "sigma1/sigma2",
+   "tex": "\\sigma_1:\\sigma_2",
+   "phrases": [
+    "1:4",
+    "1/4",
+    "one to four",
+    "one quarter",
+    "a quarter",
+    "4\\sigma"
+   ]
+  }
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first. Work it out on paper, then check the working."
+ },
+ "figure": {
+  "type": "compare_wires",
+  "caption": "drawn to scale: wire 1 has twice the radius",
+  "wires": [
+   {
+    "id": "A",
+    "name": "wire 1",
+    "material": "steel",
+    "radius": "r1",
+    "length": "L1",
+    "force": "F1",
+    "labels": {
+     "r": "r1",
+     "F": "F1",
+     "stress": "sigma1"
+    }
+   },
+   {
+    "id": "B",
+    "name": "wire 2",
+    "material": "steel",
+    "radius": "r2",
+    "length": "L2",
+    "force": "F2",
+    "labels": {
+     "r": "r2",
+     "F": "F2",
+     "stress": "sigma2"
+    }
+   }
+  ],
+  "states": {
+   "base": [
+    "base"
+   ],
+   "radii": [
+    "base",
+    "r"
+   ],
+   "forces": [
+    "base",
+    "r",
+    "F"
+   ],
+   "dots": [
+    "base",
+    "r",
+    "F",
+    "dots"
+   ],
+   "stress": [
+    "base",
+    "r",
+    "F",
+    "dots",
+    "stress"
+   ]
+  }
+ },
+ "concept": {
+  "label": "How the stretch scales",
+  "video": "CH09-M1",
+  "at": "5:35"
+ },
+ "beats": [
+  {
+   "id": "intro",
+   "kind": "intro",
+   "say": "Variation one point two: ratio and scaling. Here two wires carry the same force, and we compare their stresses.",
+   "audio": {
+    "src": "audio/8db2fa68127f.m4a",
+    "key": "8db2fa68127f",
+    "secs": 9.69,
+    "opus": "audio/8db2fa68127f.webm"
+   }
+  },
+  {
+   "id": "question",
+   "kind": "question",
+   "say": "Two wires of the same material have radii in the ratio two to one. The same force stretches both. What is the ratio of their stresses?",
+   "audio": {
+    "src": "audio/191b5a0c15dd.m4a",
+    "key": "191b5a0c15dd",
+    "secs": 11.33,
+    "opus": "audio/191b5a0c15dd.webm"
+   }
+  },
+  {
+   "id": "gate",
+   "kind": "gate"
+  },
+  {
+   "id": "plan",
+   "kind": "plan",
+   "say": "No numbers here, only ratios. So we write stress in terms of radius, and see what is left after everything common cancels.",
+   "tex": "\\sigma=\\frac{F}{A}",
+   "audio": {
+    "src": "audio/306772bc9b29.m4a",
+    "key": "306772bc9b29",
+    "secs": 11.25,
+    "opus": "audio/306772bc9b29.webm"
+   }
+  },
+  {
+   "id": "given_base",
+   "kind": "given",
+   "say": "Two wires of the same material hang side by side. Wire one is the thick one, wire two is the thin one.",
+   "fig": {
+    "state": "base"
+   },
+   "audio": {
+    "src": "audio/ad8a338ea611.m4a",
+    "key": "ad8a338ea611",
+    "secs": 8.25,
+    "opus": "audio/ad8a338ea611.webm"
+   }
+  },
+  {
+   "id": "given_r",
+   "kind": "given",
+   "say": "Their radii are in the ratio two to one. Wire one has radius two r, and wire two has radius r.",
+   "tex": "r_1:r_2=2r:r",
+   "tex_role": "given",
+   "fig": {
+    "state": "radii"
+   },
+   "equal": [
+    "r1/r2",
+    "2"
+   ],
+   "audio": {
+    "src": "audio/1f6519ebb0d2.m4a",
+    "key": "1f6519ebb0d2",
+    "secs": 11.01,
+    "opus": "audio/1f6519ebb0d2.webm"
+   }
+  },
+  {
+   "id": "given_f",
+   "kind": "given",
+   "say": "The same force F pulls on both.",
+   "tex": "F_1=F_2=F",
+   "tex_role": "given",
+   "fig": {
+    "state": "forces"
+   },
+   "equal": [
+    "F1",
+    "F2",
+    "F"
+   ],
+   "audio": {
+    "src": "audio/04f52017d1d2.m4a",
+    "key": "04f52017d1d2",
+    "secs": 4.05,
+    "opus": "audio/04f52017d1d2.webm"
+   }
+  },
+  {
+   "id": "unknown",
+   "kind": "unknown",
+   "say": "We want the ratio of the stress in wire one to the stress in wire two.",
+   "tex": "\\sigma_1:\\sigma_2=\\ ?",
+   "tex_role": "unknown",
+   "audio": {
+    "src": "audio/60da0cbfc860.m4a",
+    "key": "60da0cbfc860",
+    "secs": 6.41,
+    "opus": "audio/60da0cbfc860.webm"
+   }
+  },
+  {
+   "id": "predict",
+   "kind": "predict",
+   "say": "Before any algebra, think about it. The same force is shared out over the cross section. Which wire spreads it over more area?",
+   "text": "Same force on both wires. Which one has more area to share it?",
+   "reveal": {
+    "text": "Thicker wire: more area, less stress.",
+    "say": "The thicker one. Stress is force per unit area, so more area means less stress on every square millimetre.",
+    "audio": {
+     "src": "audio/76acb8635f59.m4a",
+     "key": "76acb8635f59",
+     "secs": 9.17,
+     "opus": "audio/76acb8635f59.webm"
+    }
+   },
+   "holds": [
+    "A1 == 4*A2"
+   ],
+   "audio": {
+    "src": "audio/1427caf6f9b4.m4a",
+    "key": "1427caf6f9b4",
+    "secs": 11.61,
+    "opus": "audio/1427caf6f9b4.webm"
+   }
+  },
+  {
+   "id": "step1",
+   "kind": "step",
+   "say": "Stress is force divided by area. The cross section of a round wire is a circle, so the area is pi r squared.",
+   "tex": "\\sigma=\\frac{F}{A}=\\frac{F}{\\pi r^{2}}",
+   "fig": {
+    "state": "dots"
+   },
+   "holds": [
+    "sigma1 == F1/(pi*r1**2)",
+    "sigma2 == F2/(pi*r2**2)"
+   ],
+   "audio": {
+    "src": "audio/e04107e37732.m4a",
+    "key": "e04107e37732",
+    "secs": 11.73,
+    "opus": "audio/e04107e37732.webm"
+   }
+  },
+  {
+   "id": "step2",
+   "kind": "step",
+   "say": "The force F and the number pi are the same for both wires. So the stress depends only on one over r squared.",
+   "tex": "\\sigma\\propto\\frac{1}{r^{2}}",
+   "fig": {
+    "fx": "pulse"
+   },
+   "holds": [
+    "sigma1*r1**2 == sigma2*r2**2"
+   ],
+   "audio": {
+    "src": "audio/3d42266a3fd6.m4a",
+    "key": "3d42266a3fd6",
+    "secs": 10.49,
+    "opus": "audio/3d42266a3fd6.webm"
+   }
+  },
+  {
+   "id": "step3",
+   "kind": "step",
+   "say": "Now divide wire one by wire two. The radii turn upside down, because radius sits in the bottom.",
+   "tex": "\\frac{\\sigma_1}{\\sigma_2}=\\frac{r_2^{2}}{r_1^{2}}=\\frac{r^{2}}{(2r)^{2}}",
+   "note": "thin wire's radius goes on top",
+   "equal": [
+    "sigma1/sigma2",
+    "r2**2/r1**2",
+    "r**2/(2*r)**2"
+   ],
+   "audio": {
+    "src": "audio/ced708b8cb65.m4a",
+    "key": "ced708b8cb65",
+    "secs": 9.41,
+    "opus": "audio/ced708b8cb65.webm"
+   }
+  },
+  {
+   "id": "step4",
+   "kind": "step",
+   "say": "Two r squared is four r squared. The r squared cancels, and one quarter is left.",
+   "tex": "\\frac{\\sigma_1}{\\sigma_2}=\\frac{r^{2}}{4r^{2}}=\\frac{1}{4}",
+   "reveals_answer": true,
+   "equal": [
+    "sigma1/sigma2",
+    "r**2/(4*r**2)",
+    "1/4"
+   ],
+   "audio": {
+    "src": "audio/5cc473f429ec.m4a",
+    "key": "5cc473f429ec",
+    "secs": 7.69,
+    "opus": "audio/5cc473f429ec.webm"
+   }
+  },
+  {
+   "id": "step5",
+   "kind": "step",
+   "say": "So the stresses are in the ratio one to four.",
+   "tex": "\\sigma_1:\\sigma_2=1:4",
+   "tex_role": "answer",
+   "fig": {
+    "state": "stress"
+   },
+   "equal": [
+    "sigma1/sigma2",
+    "1/4"
+   ],
+   "audio": {
+    "src": "audio/19782ca85e45.m4a",
+    "key": "19782ca85e45",
+    "secs": 5.41,
+    "opus": "audio/19782ca85e45.webm"
+   }
+  },
+  {
+   "id": "check",
+   "kind": "check",
+   "say": "Check it another way. Wire one has four times the area of wire two, so it should feel one quarter of the stress. That agrees.",
+   "tex": "A_1=4A_2\\ \\Rightarrow\\ \\sigma_1=\\tfrac{1}{4}\\sigma_2",
+   "tex_role": "check",
+   "note": "thicker wire, smaller stress",
+   "holds": [
+    "A1 == 4*A2",
+    "sigma1 == sigma2/4"
+   ],
+   "audio": {
+    "src": "audio/0809608eeb85.m4a",
+    "key": "0809608eeb85",
+    "secs": 11.81,
+    "opus": "audio/0809608eeb85.webm"
+   }
+  },
+  {
+   "id": "answer",
+   "kind": "answer",
+   "say": "The ratio is one to four, option three. Option two forgets to square the radius, and option four turns the ratio upside down.",
+   "audio": {
+    "src": "audio/9533f381c4cb.m4a",
+    "key": "9533f381c4cb",
+    "secs": 10.61,
+    "opus": "audio/9533f381c4cb.webm"
+   }
+  },
+  {
+   "id": "trap",
+   "kind": "trap",
+   "voice": "alt",
+   "say": "Careful. The radii are in the ratio two to one, but the stresses are not. Area grows as the square of the radius, and stress goes as one over the area.",
+   "text": "Radius 2 : 1 does not give stress 2 : 1. Area uses r², stress uses 1/area.",
+   "audio": {
+    "src": "audio/74ee4e36a6a0.m4a",
+    "key": "74ee4e36a6a0",
+    "secs": 11.37,
+    "opus": "audio/74ee4e36a6a0.webm"
+   }
+  },
+  {
+   "id": "takeaway",
+   "kind": "takeaway",
+   "say": "Pattern: with the same force, stress goes as one over radius squared. Double the radius and the stress falls to a quarter.",
+   "text": "Same force:  σ ∝ 1 / r²",
+   "audio": {
+    "src": "audio/30b656da78cc.m4a",
+    "key": "30b656da78cc",
+    "secs": 11.13,
+    "opus": "audio/30b656da78cc.webm"
+   }
+  },
+  {
+   "id": "concept",
+   "kind": "concept",
+   "say": "If this scaling idea still feels shaky, rewatch the section called how the stretch scales, in the Model one video.",
+   "audio": {
+    "src": "audio/72f0b75ab550.m4a",
+    "key": "72f0b75ab550",
+    "secs": 8.65,
+    "opus": "audio/72f0b75ab550.webm"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "summary"
+  }
+ ],
+ "computed": {
+  "built_by": "solspec-1.0",
+  "answer_value": "1/4",
+  "figure": {
+   "wires": [
+    {
+     "id": "A",
+     "name": "wire 1",
+     "material": "steel",
+     "width": 24.0,
+     "length": 104.0,
+     "xsec_r": 22.0,
+     "dots": 12,
+     "labels": {
+      "r": {
+       "tex": "2r",
+       "role": "given",
+       "q": "r1"
+      },
+      "F": {
+       "tex": "F",
+       "role": "given",
+       "q": "F1"
+      },
+      "stress": {
+       "tex": "\\sigma_1",
+       "role": "answer",
+       "q": "sigma1"
+      }
+     }
+    },
+    {
+     "id": "B",
+     "name": "wire 2",
+     "material": "steel",
+     "width": 12.0,
+     "length": 104.0,
+     "xsec_r": 11.0,
+     "dots": 12,
+     "labels": {
+      "r": {
+       "tex": "r",
+       "role": "given",
+       "q": "r2"
+      },
+      "F": {
+       "tex": "F",
+       "role": "given",
+       "q": "F2"
+      },
+      "stress": {
+       "tex": "4\\sigma_1",
+       "role": "answer",
+       "q": "sigma2"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

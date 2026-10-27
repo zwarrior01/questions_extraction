@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qx-solution/1.0",
+  "title": "QX solution spec, version 1.0",
+  "description": "One worked solution for the in-app 'Check solution' player. Authored as questions/<id>.json; tools/build.py checks it and writes player/data/<id>.json with the computed block filled in. Only the authored fields are listed as required; 'computed' is written by the build and must never be typed by hand.",
+  "type": "object",
+  "required": ["schema", "schema_version", "question_id", "meta", "question", "math", "gate", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "qx-solution"},
+    "schema_version": {"const": "1.0"},
+    "question_id": {"type": "string", "pattern": "^[A-Z]{4}_Q[0-9]{3}$"},
+    "source": {
+      "type": "object",
+      "description": "Where the content came from, for traceability.",
+      "additionalProperties": true
+    },
+    "meta": {
+      "type": "object",
+      "required": ["title", "chip"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"},
+        "chip": {"type": "string", "description": "Small label at the top, e.g. 'Model 1 · Variation 1.2 · stress'."},
+        "chapter": {"type": "string"},
+        "model": {"type": "string"},
+        "variation": {"type": "string"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["stem", "options", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "stem": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Lines of text; inline math between $...$."},
+        "options": {
+          "type": "array", "minItems": 2, "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["tex", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "tex": {"type": "string", "description": "Option as TeX, without $."},
+              "value": {"type": "string", "description": "sympy expression for the option's value. A ratio a:b is written as a/b. The checker compares it with math.answer."},
+              "why_wrong": {"type": "string", "description": "One line: the slip that leads to this option. Shown at the answer beat, and first if the student picked it."}
+            }
+          }
+        },
+        "answer": {"type": "integer", "minimum": 1, "description": "1-based index of the correct option."}
+      }
+    },
+    "math": {
+      "type": "object",
+      "required": ["symbols", "quantities", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "symbols": {
+          "type": "object",
+          "description": "Free symbols. 'sample' is the value used only for drawing to scale (e.g. r = 1).",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {"sample": {"type": "number", "exclusiveMinimum": 0}}
+          }
+        },
+        "quantities": {
+          "type": "object",
+          "description": "Named quantities in dependency order. expr may use symbols and earlier quantities.",
+          "additionalProperties": {"$ref": "#/$defs/quantity"}
+        },
+        "answer": {
+          "type": "object",
+          "required": ["expr"],
+          "additionalProperties": false,
+          "properties": {
+            "expr": {"type": "string"},
+            "tex": {"type": "string"},
+            "phrases": {"type": "array", "items": {"type": "string"},
+                        "description": "Ways the answer is written or spoken ('1:4', 'one to four', 'quarter'). None may appear before the beat with reveals_answer."}
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": ["seconds", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {"type": "integer", "minimum": 3, "maximum": 30},
+        "text": {"type": "string"}
+      }
+    },
+    "figure": {"$ref": "#/$defs/figure"},
+    "concept": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string"},
+        "video": {"type": "string", "description": "Model video key, e.g. CH09-M1."},
+        "at": {"type": "string", "pattern": "^[0-9]+:[0-5][0-9]$"}
+      }
+    },
+    "beats": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/beat"}},
+    "computed": {
+      "type": "object",
+      "description": "Written by tools/build.py. The checker recomputes it and fails if it is stale.",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "required": ["expr", "tex", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "expr": {"type": "string"},
+        "tex": {"type": "string", "description": "How the quantity is written in labels."},
+        "role": {"enum": ["given", "unknown", "answer", "derived"], "description": "given = green, unknown/answer = yellow, derived = ink."},
+        "relative_to": {"type": "string", "description": "Label this quantity as a multiple of another quantity (e.g. sigma2 as 4 sigma1). The build computes the factor."},
+        "label": {"type": "string"}
+      }
+    },
+    "audio": {
+      "type": ["object", "null"],
+      "description": "Filled by the build when a clip whose key matches md5(say)[:12] exists in player/audio.",
+      "required": ["src", "key"],
+      "additionalProperties": false,
+      "properties": {
+        "src": {"type": "string", "description": "AAC (.m4a): plays in iOS and Android web views."},
+        "opus": {"type": "string", "description": "Opus (.webm) copy, used when the browser cannot decode AAC."},
+        "key": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+        "secs": {"type": "number"}
+      }
+    },
+    "figure_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {"type": "string"},
+        "fx": {"enum": ["pulse"]}
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "kind": {"enum": ["intro", "question", "gate", "plan", "given", "unknown", "predict", "step", "check", "answer", "trap", "takeaway", "concept", "summary"]},
+        "say": {"type": "string", "description": "Narration text. Always shown on screen. Its md5 key finds the audio clip."},
+        "voice": {"enum": ["main", "alt"], "description": "alt = second voice, used for the common-mistake callout."},
+        "text": {"type": "string", "description": "Short on-screen line (not TeX), e.g. a takeaway or the trap headline."},
+        "tex": {"type": "string", "description": "Display formula. Written in progressively, chunk by chunk at top-level '=' signs."},
+        "tex_role": {"enum": ["given", "unknown", "answer", "check", "ink"]},
+        "note": {"type": "string", "description": "Small handwritten-style note under the formula."},
+        "fig": {"$ref": "#/$defs/figure_ref"},
+        "equal": {
+          "type": "array",
+          "description": "sympy expressions that must all be equal (one per side of the formula). The checker proves it.",
+          "minItems": 2,
+          "items": {"type": "string"}
+        },
+        "holds": {
+          "type": "array",
+          "description": "Equalities 'a == b' stated by this beat; the checker proves each one from the quantities.",
+          "items": {"type": "string", "pattern": "=="}
+        },
+        "reveals_answer": {"type": "boolean", "description": "First beat allowed to show the answer. Exactly one beat sets this."},
+        "reveal": {
+          "type": "object",
+          "description": "predict beats only: the line shown after the student taps 'show'.",
+          "required": ["text", "say"],
+          "additionalProperties": false,
+          "properties": {
+            "text": {"type": "string"},
+            "say": {"type": "string"},
+            "audio": {"$ref": "#/$defs/audio"}
+          }
+        },
+        "audio": {"$ref": "#/$defs/audio"}
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["type", "states"],
+      "properties": {
+        "type": {"enum": ["compare_wires", "stress_strain"]},
+        "caption": {"type": "string"},
+        "states": {
+          "type": "object",
+          "description": "Named states: each lists the layers that are visible in it.",
+          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "compare_wires"}}},
+         "then": {"required": ["wires"], "properties": {"wires": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/wire"}}}}},
+        {"if": {"properties": {"type": {"const": "stress_strain"}}},
+         "then": {"required": ["points", "regions"]}}
+      ]
+    },
+    "wire": {
+      "type": "object",
+      "required": ["id", "name", "radius", "length", "force"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "material": {"enum": ["steel", "copper", "brass", "aluminium"]},
+        "radius": {"type": "string", "description": "quantity name; drawn width and cross-section scale with it"},
+        "length": {"type": "string", "description": "quantity name"},
+        "force": {"type": "string", "description": "quantity name; number of dots in the cross-section scales with it"},
+        "labels": {
+          "type": "object",
+          "description": "layer -> quantity whose tex and role label that layer (r, L, F, stress).",
+          "additionalProperties": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qx-solution/2.0",
+  "title": "QX solution spec, version 2.0 (written, linked; no narration)",
+  "description": "One worked solution for the in-app 'Check solution' player. Authored as questions/<id>.json; tools/solspec.py checks it and writes player/data/<id>.json with the computed block filled in. Formulas are written as sympy chains: the build proves them AND renders the TeX from them, so what the student reads is what was proved. Every quantity in a formula is linked to the figure. 'computed' is written by the build and must never be typed by hand. Version 1.0 (narrated) is kept in archive/narrated_v1.",
+  "type": "object",
+  "required": ["schema", "schema_version", "question_id", "meta", "question", "math", "gate", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "qx-solution"},
+    "schema_version": {"const": "2.0"},
+    "question_id": {"type": "string", "pattern": "^[A-Z]{4}_Q[0-9]{3}$"},
+    "source": {
+      "type": "object",
+      "description": "Where the content came from, for traceability.",
+      "additionalProperties": true
+    },
+    "meta": {
+      "type": "object",
+      "required": ["title", "chip"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"},
+        "chip": {"type": "string", "description": "Small label at the top, e.g. 'Model 1 · Variation 1.2 · stress'."},
+        "chapter": {"type": "string"},
+        "model": {"type": "string"},
+        "variation": {"type": "string"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["stem", "options", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "stem": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Lines of text; inline math between $...$."},
+        "options": {
+          "type": "array", "minItems": 2, "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["tex", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "tex": {"type": "string", "description": "Option as TeX, without $."},
+              "value": {"type": "string", "description": "sympy expression for the option's value. A ratio a:b is written as a/b. The checker compares it with math.answer."},
+              "why_wrong": {"type": "string", "description": "One line: the slip that leads to this option. Shown at the answer beat, and first if the student picked it."}
+            }
+          }
+        },
+        "answer": {"type": "integer", "minimum": 1, "description": "1-based index of the correct option."}
+      }
+    },
+    "math": {
+      "type": "object",
+      "required": ["symbols", "quantities", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "symbols": {
+          "type": "object",
+          "description": "Free letters. 'sample' is the value used only for drawing to scale (e.g. r = 1).",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {"sample": {"type": "number", "exclusiveMinimum": 0}}
+          }
+        },
+        "quantities": {
+          "type": "object",
+          "description": "Named quantities in dependency order. expr may use symbols and earlier quantities. Every quantity can be linked from a formula to the figure.",
+          "additionalProperties": {"$ref": "#/$defs/quantity"}
+        },
+        "answer": {
+          "type": "object",
+          "required": ["expr", "tex"],
+          "additionalProperties": false,
+          "properties": {
+            "expr": {"type": "string"},
+            "tex": {"type": "string", "description": "What is asked, with links, e.g. '\\q{sigma1}:\\q{sigma2}'. Shown as the 'Find' chip."},
+            "phrases": {"type": "array", "items": {"type": "string"},
+                        "description": "Ways the answer is written ('1:4', 'one to four', 'quarter'). None may appear before the beat with reveals_answer."}
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": ["seconds", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {"type": "integer", "minimum": 3, "maximum": 30},
+        "text": {"type": "string"}
+      }
+    },
+    "figure": {"$ref": "#/$defs/figure"},
+    "concept": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string"},
+        "video": {"type": "string", "description": "Model video key, e.g. CH09-M1."},
+        "at": {"type": "string", "pattern": "^[0-9]+:[0-5][0-9]$"}
+      }
+    },
+    "beats": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/beat"}},
+    "computed": {
+      "type": "object",
+      "description": "Written by tools/solspec.py. The checker recomputes it and fails if it is stale.",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "required": ["expr", "sym", "role", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "expr": {"type": "string"},
+        "sym": {"type": "string", "description": "The symbol as TeX, e.g. 'r_1', '\\sigma_1'."},
+        "role": {"enum": ["given", "unknown", "answer", "derived"], "description": "given = green (and a chip under the figure), unknown/answer = yellow, derived = ink."},
+        "label": {"type": "string", "description": "Plain words, shown when the student taps the symbol or its part of the figure: 'radius of wire 1'."},
+        "relative_to": {"type": "string", "description": "Label this quantity in the figure as a multiple of another (sigma2 as 4 sigma1). The build computes the factor."}
+      }
+    },
+    "line": {
+      "type": "object",
+      "description": "One formula line. Either 'eq' (preferred: proved and rendered by the build) or 'tex' (hand TeX for what a chain cannot show, e.g. a ratio a:b or '= ?'), which must carry 'holds' in given/step/check beats.",
+      "additionalProperties": false,
+      "properties": {
+        "eq": {"type": "array", "minItems": 2, "items": {"type": "string"},
+               "description": "sympy expressions that must all be equal, left to right. Quantity names print as their symbol; v(name) prints the quantity's value (linked to it). The TeX is rendered from these."},
+        "tex": {"type": "string", "description": "Hand TeX. \\q{name} prints a quantity's symbol, \\v{name} its value, both linked to the figure."},
+        "holds": {"type": "array", "items": {"type": "string", "pattern": "=="}, "description": "Equalities 'a == b' the hand TeX states; the checker proves each."},
+        "why": {"type": "string", "description": "Short reason, written above the line: why we write it. Inline math between $...$."},
+        "role": {"enum": ["given", "unknown", "answer", "check", "ink"], "description": "answer = the boxed result line."}
+      },
+      "oneOf": [{"required": ["eq"]}, {"required": ["tex"]}]
+    },
+    "figure_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {"type": "string"},
+        "fx": {"enum": ["pulse"]}
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "kind": {"enum": ["question", "gate", "plan", "given", "unknown", "predict", "step", "check", "answer", "trap", "takeaway", "concept", "summary"]},
+        "title": {"type": "string", "description": "Short heading after the kind: 'Step 2 · Cross-section area'."},
+        "text": {"type": "string", "description": "Short on-screen line: the plan, the trap headline, the takeaway, the predict question. Inline math between $...$."},
+        "lines": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/line"}},
+        "fig": {"$ref": "#/$defs/figure_ref"},
+        "reveals_answer": {"type": "boolean", "description": "First beat allowed to show the answer. Exactly one beat sets this."},
+        "compare": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"},
+                    "description": "predict beats: two quantity names. Options are [first larger, second larger, equal]; the build works out which is right."},
+        "options": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}, "description": "predict beats: button labels for [first larger, second larger, equal]."},
+        "reveal": {"type": "string", "description": "predict beats: shown after a tap, or once scrolled past."}
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["type", "states"],
+      "properties": {
+        "type": {"enum": ["compare_wires", "stress_strain"]},
+        "caption": {"type": "string"},
+        "states": {
+          "type": "object",
+          "description": "Named states: each lists the layers that are visible in it.",
+          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "compare_wires"}}},
+         "then": {"required": ["wires"], "properties": {"wires": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/wire"}}}}},
+        {"if": {"properties": {"type": {"const": "stress_strain"}}},
+         "then": {"required": ["points", "regions"]}}
+      ]
+    },
+    "wire": {
+      "type": "object",
+      "required": ["id", "name", "radius", "length", "force"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "material": {"enum": ["steel", "copper", "brass", "aluminium"]},
+        "radius": {"type": "string", "description": "quantity name; drawn width and cross-section scale with it"},
+        "length": {"type": "string", "description": "quantity name"},
+        "force": {"type": "string", "description": "quantity name; number of dots in the cross-section scales with it"},
+        "labels": {
+          "type": "object",
+          "description": "layer -> quantity shown and linked there: r (radius), L (length brace), F (force arrow), A (cross-section area), stress (dots and stress label).",
+          "additionalProperties": {"type": "string"}
+        }
+      }
+    }
+  }
+}

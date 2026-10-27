@@ -1,0 +1,19 @@
+{
+  "type": "stress_strain",
+  "caption": "typical slips: 'breaking point' on the peak, the curve carries on past fracture, elastic region stops at the proportional limit",
+  "x": {"label": "strain"},
+  "y": {"label": "stress"},
+  "points": [
+    {"id": "O", "kind": "origin", "x": 0, "y": 0, "label": "O"},
+    {"id": "A", "kind": "proportional_limit", "x": 1.2, "y": 2.4, "label": "proportional limit"},
+    {"id": "B", "kind": ["elastic_limit", "yield"], "x": 1.7, "y": 2.95, "label": "elastic limit (yield point)"},
+    {"id": "D", "kind": "ultimate", "x": 6.5, "y": 4.0, "label": "breaking point"},
+    {"id": "E", "kind": "fracture", "x": 7.5, "y": 4.1, "label": "fracture point"},
+    {"id": "G", "kind": [], "x": 8.5, "y": 3.3}
+  ],
+  "regions": [
+    {"kind": "elastic", "from": "O", "to": "A"},
+    {"kind": "plastic", "from": "A", "to": "G"}
+  ],
+  "states": {"regions": ["axes", "curve", "points", "regions"]}
+}

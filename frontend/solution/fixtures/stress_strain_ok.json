@@ -1,0 +1,25 @@
+{
+  "type": "stress_strain",
+  "caption": "ductile metal wire (NCERT Fig. 9.3 convention: B is both the yield point and the elastic limit)",
+  "x": {"label": "strain"},
+  "y": {"label": "stress"},
+  "points": [
+    {"id": "O", "kind": "origin", "x": 0, "y": 0, "label": "O"},
+    {"id": "A", "kind": "proportional_limit", "x": 1.2, "y": 2.4, "label": "proportional limit"},
+    {"id": "B", "kind": ["elastic_limit", "yield"], "x": 1.7, "y": 2.95, "label": "elastic limit (yield point)"},
+    {"id": "C1", "kind": [], "x": 4.0, "y": 3.6},
+    {"id": "D", "kind": "ultimate", "x": 6.5, "y": 4.0, "label": "ultimate tensile strength"},
+    {"id": "E", "kind": "fracture", "x": 8.5, "y": 3.3, "label": "fracture point"}
+  ],
+  "regions": [
+    {"kind": "elastic", "from": "O", "to": "B"},
+    {"kind": "plastic", "from": "B", "to": "E"},
+    {"kind": "necking", "from": "D", "to": "E"}
+  ],
+  "states": {
+    "axes": ["axes"],
+    "curve": ["axes", "curve"],
+    "points": ["axes", "curve", "points"],
+    "regions": ["axes", "curve", "points", "regions"]
+  }
+}

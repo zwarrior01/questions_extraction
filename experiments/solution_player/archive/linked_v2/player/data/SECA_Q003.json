@@ -1,0 +1,882 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "2.0",
+ "question_id": "SECA_Q003",
+ "source": {
+  "pipeline": "~/manim-test/pipeline2",
+  "module": "q1b_a",
+  "key": "SECA_Q003",
+  "verified_by": "verify_q1b_a.py (sympy, agrees with the book key)",
+  "video": "out_q/M1_V1.2_Easy_SECA_Q003.mp4",
+  "narrated_v1": "archive/narrated_v1/questions/SECA_Q003.json"
+ },
+ "meta": {
+  "title": "Stress in two wires, radii 2 : 1",
+  "chip": "Model 1 · Variation 1.2 · Ratio and scaling · stress",
+  "chapter": "CH09",
+  "model": "Model 1",
+  "variation": "Variation 1.2 · Ratio and scaling of stretch, stress and strain"
+ },
+ "question": {
+  "stem": [
+   "The ratio of radii of two wires of the same material is $2:1$.",
+   "If these wires are stretched by equal force, the ratio of stresses produced in them is"
+  ],
+  "options": [
+   {
+    "tex": "2:1",
+    "value": "2",
+    "why_wrong": "Copies the radius ratio: no square, and the wrong way up."
+   },
+   {
+    "tex": "1:2",
+    "value": "1/2",
+    "why_wrong": "Right way up, but forgets to square the radius."
+   },
+   {
+    "tex": "1:4",
+    "value": "1/4"
+   },
+   {
+    "tex": "4:1",
+    "value": "4",
+    "why_wrong": "Squares the radius but turns the ratio upside down."
+   }
+  ],
+  "answer": 3
+ },
+ "math": {
+  "symbols": {
+   "r": {
+    "sample": 1
+   },
+   "F": {
+    "sample": 1
+   },
+   "L": {
+    "sample": 1
+   }
+  },
+  "quantities": {
+   "r1": {
+    "expr": "2*r",
+    "sym": "r_1",
+    "role": "given",
+    "label": "radius of wire 1"
+   },
+   "r2": {
+    "expr": "r",
+    "sym": "r_2",
+    "role": "given",
+    "label": "radius of wire 2"
+   },
+   "F1": {
+    "expr": "F",
+    "sym": "F_1",
+    "role": "given",
+    "label": "force pulling wire 1"
+   },
+   "F2": {
+    "expr": "F",
+    "sym": "F_2",
+    "role": "given",
+    "label": "force pulling wire 2"
+   },
+   "L1": {
+    "expr": "L",
+    "sym": "L_1",
+    "role": "derived",
+    "label": "length of wire 1 (not given, drawn equal)"
+   },
+   "L2": {
+    "expr": "L",
+    "sym": "L_2",
+    "role": "derived",
+    "label": "length of wire 2 (not given, drawn equal)"
+   },
+   "A1": {
+    "expr": "pi*r1**2",
+    "sym": "A_1",
+    "role": "derived",
+    "label": "cross-section area of wire 1"
+   },
+   "A2": {
+    "expr": "pi*r2**2",
+    "sym": "A_2",
+    "role": "derived",
+    "label": "cross-section area of wire 2"
+   },
+   "sigma1": {
+    "expr": "F1/A1",
+    "sym": "\\sigma_1",
+    "role": "answer",
+    "label": "stress in wire 1: force on each unit of its area"
+   },
+   "sigma2": {
+    "expr": "F2/A2",
+    "sym": "\\sigma_2",
+    "role": "answer",
+    "label": "stress in wire 2: force on each unit of its area",
+    "relative_to": "sigma1"
+   }
+  },
+  "answer": {
+   "expr": "sigma1/sigma2",
+   "tex": "\\q{sigma1}:\\q{sigma2}=\\ ?",
+   "phrases": [
+    "1:4",
+    "1/4",
+    "one to four",
+    "one quarter",
+    "a quarter",
+    "4\\sigma"
+   ]
+  }
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first. Work it out on paper, then check the working."
+ },
+ "figure": {
+  "type": "compare_wires",
+  "caption": "drawn to scale · tap any part",
+  "wires": [
+   {
+    "id": "A",
+    "name": "wire 1",
+    "material": "steel",
+    "radius": "r1",
+    "length": "L1",
+    "force": "F1",
+    "labels": {
+     "r": "r1",
+     "F": "F1",
+     "A": "A1",
+     "stress": "sigma1"
+    }
+   },
+   {
+    "id": "B",
+    "name": "wire 2",
+    "material": "steel",
+    "radius": "r2",
+    "length": "L2",
+    "force": "F2",
+    "labels": {
+     "r": "r2",
+     "F": "F2",
+     "A": "A2",
+     "stress": "sigma2"
+    }
+   }
+  ],
+  "states": {
+   "base": [
+    "base"
+   ],
+   "radii": [
+    "base",
+    "r"
+   ],
+   "forces": [
+    "base",
+    "r",
+    "F"
+   ],
+   "area": [
+    "base",
+    "r",
+    "F",
+    "A"
+   ],
+   "dots": [
+    "base",
+    "r",
+    "F",
+    "A",
+    "dots"
+   ],
+   "stress": [
+    "base",
+    "r",
+    "F",
+    "A",
+    "dots",
+    "stress"
+   ]
+  }
+ },
+ "concept": {
+  "label": "How the stretch scales",
+  "video": "CH09-M1",
+  "at": "5:35"
+ },
+ "beats": [
+  {
+   "id": "question",
+   "kind": "question"
+  },
+  {
+   "id": "gate",
+   "kind": "gate"
+  },
+  {
+   "id": "plan",
+   "kind": "plan",
+   "fig": {
+    "state": "base"
+   },
+   "text": "No numbers, only ratios. Write the stress in each wire, then divide: whatever the two wires share cancels."
+  },
+  {
+   "id": "given_r",
+   "kind": "given",
+   "title": "Radii",
+   "fig": {
+    "state": "radii"
+   },
+   "lines": [
+    {
+     "tex": "\\q{r1}:\\q{r2}=2:1",
+     "holds": [
+      "r1/r2 == 2"
+     ],
+     "why": "The question gives only the ratio of the radii."
+    },
+    {
+     "eq": [
+      "r1",
+      "v(r1)"
+     ],
+     "why": "So call them $2r$ and $r$. Wire 1 is the thick one."
+    },
+    {
+     "eq": [
+      "r2",
+      "v(r2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "given_f",
+   "kind": "given",
+   "title": "Force",
+   "fig": {
+    "state": "forces"
+   },
+   "lines": [
+    {
+     "eq": [
+      "F1",
+      "F2",
+      "F"
+     ],
+     "why": "\"Stretched by equal force\": the same pull on both."
+    }
+   ]
+  },
+  {
+   "id": "find",
+   "kind": "unknown",
+   "title": "Find",
+   "lines": [
+    {
+     "tex": "\\q{sigma1}:\\q{sigma2}=\\ ?",
+     "role": "unknown",
+     "why": "Stress in the thick wire compared with stress in the thin wire."
+    }
+   ]
+  },
+  {
+   "id": "predict",
+   "kind": "predict",
+   "fig": {
+    "state": "forces"
+   },
+   "text": "Same pull on both wires. Which one is under more stress?",
+   "compare": [
+    "sigma1",
+    "sigma2"
+   ],
+   "options": [
+    "Wire 1 (thick)",
+    "Wire 2 (thin)",
+    "The same"
+   ],
+   "reveal": "Wire 2, the thin one. The same force is spread over less area."
+  },
+  {
+   "id": "area",
+   "kind": "step",
+   "title": "Area of each cross-section",
+   "fig": {
+    "state": "area"
+   },
+   "lines": [
+    {
+     "eq": [
+      "A1",
+      "pi*r1**2",
+      "pi*v(r1)**2",
+      "v(A1)"
+     ],
+     "why": "A wire's cross-section is a circle, so $A = \\pi r^2$."
+    },
+    {
+     "eq": [
+      "A2",
+      "pi*r2**2",
+      "pi*v(r2)**2"
+     ],
+     "why": "Twice the radius gives four times the area."
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "kind": "step",
+   "title": "Stress in each wire",
+   "fig": {
+    "state": "dots"
+   },
+   "lines": [
+    {
+     "eq": [
+      "sigma1",
+      "F1/A1",
+      "v(F1)/v(A1)"
+     ],
+     "why": "Stress is force divided by the area it is spread over."
+    },
+    {
+     "eq": [
+      "sigma2",
+      "F2/A2",
+      "v(F2)/v(A2)"
+     ],
+     "why": "Same number of force dots, packed into a smaller circle."
+    }
+   ]
+  },
+  {
+   "id": "ratio",
+   "kind": "step",
+   "title": "Divide",
+   "reveals_answer": true,
+   "lines": [
+    {
+     "eq": [
+      "sigma1/sigma2",
+      "(v(F1)/v(A1))*(v(A2)/v(F2))",
+      "v(A2)/v(A1)",
+      "1/4"
+     ],
+     "why": "Dividing by $\\sigma_2$ flips it. The same $F$ is on top and bottom, so it cancels, and so does $\\pi r^2$."
+    }
+   ]
+  },
+  {
+   "id": "result",
+   "kind": "step",
+   "title": "Result",
+   "fig": {
+    "state": "stress"
+   },
+   "lines": [
+    {
+     "tex": "\\q{sigma1}:\\q{sigma2}=1:4",
+     "holds": [
+      "sigma1/sigma2 == 1/4"
+     ],
+     "role": "answer",
+     "why": "The thick wire carries a quarter of the thin wire's stress."
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "kind": "check",
+   "title": "Check another way",
+   "fig": {
+    "fx": "pulse"
+   },
+   "lines": [
+    {
+     "eq": [
+      "A1",
+      "4*A2"
+     ],
+     "why": "Wire 1 has four times the area..."
+    },
+    {
+     "eq": [
+      "sigma1",
+      "sigma2/4"
+     ],
+     "why": "...and the same force, so a quarter of the stress. Agrees."
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "kind": "answer"
+  },
+  {
+   "id": "trap",
+   "kind": "trap",
+   "text": "Radius $2:1$ does not give stress $2:1$. Area goes as $r^2$, and stress as $1/\\text{area}$."
+  },
+  {
+   "id": "takeaway",
+   "kind": "takeaway",
+   "text": "Same force: $\\sigma \\propto \\dfrac{1}{r^2}$. Double the radius, a quarter of the stress."
+  },
+  {
+   "id": "concept",
+   "kind": "concept",
+   "text": "If the scaling still feels shaky, rewatch this part of the Model 1 video."
+  },
+  {
+   "id": "summary",
+   "kind": "summary"
+  }
+ ],
+ "computed": {
+  "built_by": "solspec-2.0",
+  "answer_value": "1/4",
+  "quantities": {
+   "r1": {
+    "sym": "r_1",
+    "role": "given",
+    "label": "radius of wire 1",
+    "value": "2 r"
+   },
+   "r2": {
+    "sym": "r_2",
+    "role": "given",
+    "label": "radius of wire 2",
+    "value": "r"
+   },
+   "F1": {
+    "sym": "F_1",
+    "role": "given",
+    "label": "force pulling wire 1",
+    "value": "F"
+   },
+   "F2": {
+    "sym": "F_2",
+    "role": "given",
+    "label": "force pulling wire 2",
+    "value": "F"
+   },
+   "L1": {
+    "sym": "L_1",
+    "role": "derived",
+    "label": "length of wire 1 (not given, drawn equal)",
+    "value": "L"
+   },
+   "L2": {
+    "sym": "L_2",
+    "role": "derived",
+    "label": "length of wire 2 (not given, drawn equal)",
+    "value": "L"
+   },
+   "A1": {
+    "sym": "A_1",
+    "role": "derived",
+    "label": "cross-section area of wire 1",
+    "value": "4 \\pi r^{2}"
+   },
+   "A2": {
+    "sym": "A_2",
+    "role": "derived",
+    "label": "cross-section area of wire 2",
+    "value": "\\pi r^{2}"
+   },
+   "sigma1": {
+    "sym": "\\sigma_1",
+    "role": "answer",
+    "label": "stress in wire 1: force on each unit of its area"
+   },
+   "sigma2": {
+    "sym": "\\sigma_2",
+    "role": "answer",
+    "label": "stress in wire 2: force on each unit of its area"
+   }
+  },
+  "find": "\\htmlData{q=sigma1}{\\sigma_1}:\\htmlData{q=sigma2}{\\sigma_2}=\\ ?",
+  "lines": {
+   "given_r": [
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=r1}{r_1}:\\htmlData{q=r2}{r_2}",
+       "q": [
+        "r1",
+        "r2"
+       ]
+      },
+      {
+       "tex": "=2:1",
+       "q": []
+      }
+     ],
+     "role": "ink",
+     "why": "The question gives only the ratio of the radii."
+    },
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=r1}{r_1}",
+       "q": [
+        "r1"
+       ]
+      },
+      {
+       "tex": "=\\htmlData{q=r1}{2 r}",
+       "q": [
+        "r1"
+       ]
+      }
+     ],
+     "role": "ink",
+     "why": "So call them $2r$ and $r$. Wire 1 is the thick one."
+    },
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=r2}{r_2}",
+       "q": [
+        "r2"
+       ]
+      },
+      {
+       "tex": "=\\htmlData{q=r2}{r}",
+       "q": [
+        "r2"
+       ]
+      }
+     ],
+     "role": "ink"
+    }
+   ],
+   "given_f": [
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=F1}{F_1}",
+       "q": [
+        "F1"
+       ]
+      },
+      {
+       "tex": "=\\htmlData{q=F2}{F_2}",
+       "q": [
+        "F2"
+       ]
+      },
+      {
+       "tex": "=F",
+       "q": []
+      }
+     ],
+     "role": "ink",
+     "why": "\"Stretched by equal force\": the same pull on both."
+    }
+   ],
+   "find": [
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=sigma1}{\\sigma_1}:\\htmlData{q=sigma2}{\\sigma_2}",
+       "q": [
+        "sigma1",
+        "sigma2"
+       ]
+      },
+      {
+       "tex": "=\\ ?",
+       "q": []
+      }
+     ],
+     "role": "unknown",
+     "why": "Stress in the thick wire compared with stress in the thin wire."
+    }
+   ],
+   "area": [
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=A1}{A_1}",
+       "q": [
+        "A1"
+       ]
+      },
+      {
+       "tex": "=\\pi \\htmlData{q=r1}{r_1}^{2}",
+       "q": [
+        "r1"
+       ]
+      },
+      {
+       "tex": "=\\pi \\htmlData{q=r1}{\\left(2 r\\right)}^{2}",
+       "q": [
+        "r1"
+       ]
+      },
+      {
+       "tex": "=\\htmlData{q=A1}{4 \\pi r^{2}}",
+       "q": [
+        "A1"
+       ]
+      }
+     ],
+     "role": "ink",
+     "why": "A wire's cross-section is a circle, so $A = \\pi r^2$."
+    },
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=A2}{A_2}",
+       "q": [
+        "A2"
+       ]
+      },
+      {
+       "tex": "=\\pi \\htmlData{q=r2}{r_2}^{2}",
+       "q": [
+        "r2"
+       ]
+      },
+      {
+       "tex": "=\\pi \\htmlData{q=r2}{r}^{2}",
+       "q": [
+        "r2"
+       ]
+      }
+     ],
+     "role": "ink",
+     "why": "Twice the radius gives four times the area."
+    }
+   ],
+   "stress": [
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=sigma1}{\\sigma_1}",
+       "q": [
+        "sigma1"
+       ]
+      },
+      {
+       "tex": "=\\frac{\\htmlData{q=F1}{F_1}}{\\htmlData{q=A1}{A_1}}",
+       "q": [
+        "F1",
+        "A1"
+       ]
+      },
+      {
+       "tex": "=\\frac{\\htmlData{q=F1}{F}}{\\htmlData{q=A1}{4 \\pi r^{2}}}",
+       "q": [
+        "F1",
+        "A1"
+       ]
+      }
+     ],
+     "role": "ink",
+     "why": "Stress is force divided by the area it is spread over."
+    },
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=sigma2}{\\sigma_2}",
+       "q": [
+        "sigma2"
+       ]
+      },
+      {
+       "tex": "=\\frac{\\htmlData{q=F2}{F_2}}{\\htmlData{q=A2}{A_2}}",
+       "q": [
+        "F2",
+        "A2"
+       ]
+      },
+      {
+       "tex": "=\\frac{\\htmlData{q=F2}{F}}{\\htmlData{q=A2}{\\pi r^{2}}}",
+       "q": [
+        "F2",
+        "A2"
+       ]
+      }
+     ],
+     "role": "ink",
+     "why": "Same number of force dots, packed into a smaller circle."
+    }
+   ],
+   "ratio": [
+    {
+     "chunks": [
+      {
+       "tex": "\\frac{\\htmlData{q=sigma1}{\\sigma_1}}{\\htmlData{q=sigma2}{\\sigma_2}}",
+       "q": [
+        "sigma1",
+        "sigma2"
+       ]
+      },
+      {
+       "tex": "=\\frac{\\htmlData{q=F1}{F}}{\\htmlData{q=A1}{4 \\pi r^{2}}} \\times \\frac{\\htmlData{q=A2}{\\pi r^{2}}}{\\htmlData{q=F2}{F}}",
+       "q": [
+        "F1",
+        "A1",
+        "A2",
+        "F2"
+       ]
+      },
+      {
+       "tex": "=\\frac{\\htmlData{q=A2}{\\pi r^{2}}}{\\htmlData{q=A1}{4 \\pi r^{2}}}",
+       "q": [
+        "A2",
+        "A1"
+       ]
+      },
+      {
+       "tex": "=\\frac{1}{4}",
+       "q": []
+      }
+     ],
+     "role": "ink",
+     "why": "Dividing by $\\sigma_2$ flips it. The same $F$ is on top and bottom, so it cancels, and so does $\\pi r^2$."
+    }
+   ],
+   "result": [
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=sigma1}{\\sigma_1}:\\htmlData{q=sigma2}{\\sigma_2}",
+       "q": [
+        "sigma1",
+        "sigma2"
+       ]
+      },
+      {
+       "tex": "=1:4",
+       "q": []
+      }
+     ],
+     "role": "answer",
+     "why": "The thick wire carries a quarter of the thin wire's stress."
+    }
+   ],
+   "check": [
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=A1}{A_1}",
+       "q": [
+        "A1"
+       ]
+      },
+      {
+       "tex": "=4 \\htmlData{q=A2}{A_2}",
+       "q": [
+        "A2"
+       ]
+      }
+     ],
+     "role": "ink",
+     "why": "Wire 1 has four times the area..."
+    },
+    {
+     "chunks": [
+      {
+       "tex": "\\htmlData{q=sigma1}{\\sigma_1}",
+       "q": [
+        "sigma1"
+       ]
+      },
+      {
+       "tex": "=\\frac{\\htmlData{q=sigma2}{\\sigma_2}}{4}",
+       "q": [
+        "sigma2"
+       ]
+      }
+     ],
+     "role": "ink",
+     "why": "...and the same force, so a quarter of the stress. Agrees."
+    }
+   ]
+  },
+  "predict": {
+   "predict": 1
+  },
+  "figure": {
+   "wires": [
+    {
+     "id": "A",
+     "name": "wire 1",
+     "material": "steel",
+     "width": 24.0,
+     "length": 104.0,
+     "xsec_r": 30.0,
+     "dots": 12,
+     "radius_q": "r1",
+     "labels": {
+      "r": {
+       "tex": "r_1 = 2 r",
+       "role": "given",
+       "q": "r1"
+      },
+      "F": {
+       "tex": "F_1",
+       "role": "given",
+       "q": "F1"
+      },
+      "A": {
+       "tex": "A_1 = 4 \\pi r^{2}",
+       "role": "derived",
+       "q": "A1"
+      },
+      "stress": {
+       "tex": "\\sigma_1",
+       "role": "answer",
+       "q": "sigma1"
+      }
+     }
+    },
+    {
+     "id": "B",
+     "name": "wire 2",
+     "material": "steel",
+     "width": 12.0,
+     "length": 104.0,
+     "xsec_r": 15.0,
+     "dots": 12,
+     "radius_q": "r2",
+     "labels": {
+      "r": {
+       "tex": "r_2 = r",
+       "role": "given",
+       "q": "r2"
+      },
+      "F": {
+       "tex": "F_2",
+       "role": "given",
+       "q": "F2"
+      },
+      "A": {
+       "tex": "A_2 = \\pi r^{2}",
+       "role": "derived",
+       "q": "A2"
+      },
+      "stress": {
+       "tex": "4\\sigma_1",
+       "role": "answer",
+       "q": "sigma2"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

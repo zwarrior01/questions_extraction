@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figure Contact Sheet</title>
+    <meta name="description" content="Every named state of every built solution figure, plus the stress-strain fixtures, for review before publishing.">
+    <script>(function(){var t=new URLSearchParams(location.search).get("theme")||"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="player.css?v=1">
+    <style>
+        .sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+        .sheet .card { margin: 0; }
+        .sheet svg { width: 100%; height: auto; }
+        h2 { font-size: 16px; margin: 22px 0 8px; }
+        .bad { color: var(--bad); } .good { color: var(--given); }
+    </style>
+    <script defer src="figures.js?v=1"></script>
+</head>
+<body>
+<div class="sp" id="out"><h1 class="title">Figure contact sheet</h1><p class="say small">Every named state, in the order a solution uses them. Review here before a spec is published.</p></div>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const out = document.getElementById('out');
+    const tile = (title, fig, comp, layers, cls = '') => {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.innerHTML = `<div class="kind ${cls}">${title}</div><div class="f"></div>`;
+        const f = QXSolFig.create(c.querySelector('.f'), fig, comp);
+        f.setLayers(layers);
+        return c;
+    };
+    const section = (h) => { const e = document.createElement('h2'); e.textContent = h; out.appendChild(e); const g = document.createElement('div'); g.className = 'sheet'; out.appendChild(g); return g; };
+    const { questions } = await (await fetch('data/index.json')).json();
+    for (const id of questions) {
+        const S = await (await fetch(`data/${id}.json`)).json();
+        if (!S.figure) continue;
+        const g = section(`${id} · ${S.figure.type}`);
+        for (const [name, layers] of Object.entries(S.figure.states)) g.appendChild(tile(`state: ${name}`, S.figure, S.computed.figure, layers));
+    }
+    const g = section('stress-strain fixtures (the checker passes only the first)');
+    for (const [f, cls] of [['stress_strain_ok', 'good'], ['stress_strain_bad_m5', 'bad'], ['stress_strain_bad_mixed', 'bad']]) {
+        const fig = await (await fetch(`../fixtures/${f}.json`)).json();
+        const t = tile(`${f}: ${fig.caption}`, fig, null, ['axes', 'curve', 'points', 'regions'], cls);
+        g.appendChild(t);
+    }
+});
+</script>
+</body>
+</html>

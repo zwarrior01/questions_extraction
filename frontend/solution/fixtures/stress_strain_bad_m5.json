@@ -1,0 +1,18 @@
+{
+  "type": "stress_strain",
+  "caption": "M5 CurveFig as drawn in the model video (figs.py): no elastic-limit point; 'elastic' brace ends at the yield point",
+  "x": {"label": "strain"},
+  "y": {"label": "stress"},
+  "points": [
+    {"id": "O", "kind": "origin", "x": 0, "y": 0, "label": "O"},
+    {"id": "A", "kind": "proportional_limit", "x": 1.2, "y": 2.4, "label": "proportional limit"},
+    {"id": "B", "kind": "yield", "x": 1.7, "y": 2.95, "label": "yield point"},
+    {"id": "D", "kind": "ultimate", "x": 6.5, "y": 4.0, "label": "ultimate strength"},
+    {"id": "E", "kind": "fracture", "x": 8.5, "y": 3.3, "label": "fracture"}
+  ],
+  "regions": [
+    {"kind": "elastic", "from": "O", "to": "B"},
+    {"kind": "plastic", "from": "B", "to": "E"}
+  ],
+  "states": {"regions": ["axes", "curve", "points", "regions"]}
+}

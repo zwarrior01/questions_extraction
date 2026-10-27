@@ -1,0 +1,96 @@
+{
+  "schema": "qx-solution",
+  "schema_version": "3.0",
+  "question_id": "SECA_Q003",
+  "source": {
+    "pipeline": "~/manim-test/pipeline2",
+    "module": "q1b_a",
+    "key": "SECA_Q003",
+    "source_key": "AAK_PHY_P03_CH09_SECA_Q003",
+    "verified_by": "verify_q1b_a.py (sympy, agrees with the book key)",
+    "video": "out_q/M1_V1.2_Easy_SECA_Q003.mp4"
+  },
+  "meta": {
+    "title": "Stress in two wires, radii 2 : 1",
+    "chip": "Model 1 · Variation 1.2 · Ratio and scaling",
+    "chapter": "CH09",
+    "model": "Model 1",
+    "variation": "Variation 1.2 · Ratio and scaling of stretch, stress and strain"
+  },
+  "question": {
+    "stem": [
+      "The ratio of radii of two wires of the same material is $2:1$.",
+      "If these wires are stretched by equal force, the ratio of stresses produced in them is"
+    ],
+    "options": [
+      {"tex": "2:1", "value": "2", "why_wrong": "Copies the radius ratio: no square, and the wrong way up."},
+      {"tex": "1:2", "value": "1/2", "why_wrong": "Right way up, but forgets to square the radius."},
+      {"tex": "1:4", "value": "1/4"},
+      {"tex": "4:1", "value": "4", "why_wrong": "Squares the radius but turns the ratio upside down."}
+    ],
+    "answer": 3
+  },
+  "math": {
+    "symbols": {"r": {"sample": 1}, "F": {"sample": 1}, "L": {"sample": 1}},
+    "quantities": {
+      "r1": {"expr": "2*r", "sym": "r_1", "role": "given", "label": "radius of wire 1"},
+      "r2": {"expr": "r", "sym": "r_2", "role": "given", "label": "radius of wire 2"},
+      "F1": {"expr": "F", "sym": "F_1", "role": "given", "label": "force pulling wire 1"},
+      "F2": {"expr": "F", "sym": "F_2", "role": "given", "label": "force pulling wire 2"},
+      "L1": {"expr": "L", "sym": "L_1", "role": "derived", "label": "length of wire 1 (not given)"},
+      "L2": {"expr": "L", "sym": "L_2", "role": "derived", "label": "length of wire 2 (not given)"},
+      "A1": {"expr": "pi*r1**2", "sym": "A_1", "role": "derived", "label": "cross-section area of wire 1"},
+      "A2": {"expr": "pi*r2**2", "sym": "A_2", "role": "derived", "label": "cross-section area of wire 2"},
+      "sigma1": {"expr": "F1/A1", "sym": "\\sigma_1", "role": "answer", "label": "stress in wire 1 (force on each unit of area)"},
+      "sigma2": {"expr": "F2/A2", "sym": "\\sigma_2", "role": "answer", "label": "stress in wire 2 (force on each unit of area)", "relative_to": "sigma1"}
+    },
+    "answer": {
+      "expr": "sigma1/sigma2",
+      "tex": "\\q{sigma1}:\\q{sigma2}",
+      "phrases": ["1:4", "1/4", "one to four", "one quarter", "a quarter", "4\\sigma"]
+    }
+  },
+  "gate": {"seconds": 8},
+  "plan": "Only ratios, no numbers. Write the stress in each wire, then divide: whatever both wires share cancels.",
+  "think": {
+    "ask": "Same pull on both wires. Which one is under more stress?",
+    "compare": ["sigma1", "sigma2"],
+    "options": ["Wire 1 (thick)", "Wire 2 (thin)", "The same"],
+    "reveal": "Wire 2, the thin one: the same force on less area."
+  },
+  "steps": [
+    {"title": "Area of each cross-section",
+     "lines": [
+       {"eq": ["A1", "pi*r1**2", "pi*v(r1)**2", "v(A1)"], "why": "The cut end of a wire is a circle, so $A = \\pi r^2$."},
+       {"eq": ["A2", "pi*r2**2", "pi*v(r2)**2"], "why": "Twice the radius gives four times the area."}
+     ]},
+    {"title": "Stress in each wire",
+     "lines": [
+       {"eq": ["sigma1", "F1/A1", "v(F1)/v(A1)"], "why": "Stress is force divided by the area it is spread over."},
+       {"eq": ["sigma2", "F2/A2", "v(F2)/v(A2)"], "why": "Same force, smaller area."}
+     ]},
+    {"title": "Divide one by the other", "reveals_answer": true,
+     "lines": [
+       {"eq": ["sigma1/sigma2", "(v(F1)/v(A1))*(v(A2)/v(F2))", "v(A2)/v(A1)", "1/4"],
+        "why": "Dividing by a fraction flips it. $F$ and $\\pi r^2$ cancel."}
+     ]},
+    {"title": "Check another way", "kind": "check",
+     "lines": [
+       {"eq": ["A1", "4*A2"], "why": "Wire 1 has four times the area..."},
+       {"eq": ["sigma1", "sigma2/4"], "why": "...and the same force, so a quarter of the stress."}
+     ]}
+  ],
+  "mistake": "Radius $2:1$ does not mean stress $2:1$. Area goes as $r^2$, and stress as $1/\\text{area}$.",
+  "remember": "Same force: $\\sigma \\propto \\dfrac{1}{r^2}$. Double the radius, a quarter of the stress.",
+  "concept": {"label": "How the stretch scales", "video": "CH09-M1", "at": "5:35"},
+  "figure": {
+    "type": "compare_wires",
+    "caption": "Drawn to scale. Tap any part.",
+    "wires": [
+      {"id": "A", "name": "wire 1", "material": "steel", "radius": "r1", "length": "L1", "force": "F1",
+       "labels": {"r": "r1", "F": "F1", "A": "A1", "stress": "sigma1"}},
+      {"id": "B", "name": "wire 2", "material": "steel", "radius": "r2", "length": "L2", "force": "F2",
+       "labels": {"r": "r2", "F": "F2", "A": "A2", "stress": "sigma2"}}
+    ]
+  }
+}
