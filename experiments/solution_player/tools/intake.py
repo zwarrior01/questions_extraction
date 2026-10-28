@@ -460,7 +460,7 @@ def cmd_figure(path, sid, crop=None, render=False):
 
 
 def figure_png(f):
-    """The figure drawn by the page itself (frontend/figure/?spec=...), on white, as PNG bytes."""
+    """The figure drawn by the page itself (frontend/solution/figure.html?spec=...), on white, as PNG bytes."""
     import functools
     import http.server
     import threading
@@ -472,7 +472,7 @@ def figure_png(f):
     handler = functools.partial(Quiet, directory=os.path.join(REPO, "frontend"))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{srv.server_port}/figure/?embed=1&spec={urllib.parse.quote(json.dumps(f, ensure_ascii=False))}"
+    url = f"http://127.0.0.1:{srv.server_port}/solution/figure.html?embed=1&spec={urllib.parse.quote(json.dumps(f, ensure_ascii=False))}"
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()

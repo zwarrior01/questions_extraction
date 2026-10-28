@@ -197,9 +197,9 @@ https://<frontend host>/solution/index.html?q=<question id or source key>&embed=
 notes' figure library. Show it below the question in a web view, always on white:
 
 ```
-https://<frontend host>/figure/?q=<question id>&embed=1
+https://<frontend host>/solution/figure.html?q=<question id>&embed=1
 ```
-- The page reads `GET /api/question-figures/<id>.json` (`backend/routers/question_figures.py`: the question text,
+- The page reads `GET /api/solutions/figures/<id>.json` (`backend/routers/question_figures.py`: the question text,
   options, `figure_spec` and `media_url`, never the key) and draws the figure with `frontend/shared/qfigure.js`; without
   a `figure_spec` it shows `media_url`. It sends `{"type":"qx-figure:ready","height","figure"}` to `QXNotesHost`.
 - `media_url` stays filled with a PNG of the same figure (`intake.py figure <sheet> <id> --render`), for screens that

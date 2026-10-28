@@ -5,7 +5,7 @@
 --   fig      a tool of QXFigures.catalog() (see /notes/figures.html), e.g. "anatomy"
 --   params   that tool's values, e.g. {"base": "plant_cell", "labels": ["nucleus", "vacuole"], "label_mode": "numbers"}
 --   caption  optional, shown under the figure
--- Shown by frontend/shared/qfigure.js (and the page /figure/?q=<question id>), always on a white background.
+-- Shown by frontend/shared/qfigure.js (and the page /solution/figure.html?q=<question id>), always on a white background.
 -- media_url keeps a PNG of the same figure (made by intake.py figure --render) for screens that cannot run the tool.
 -- Checked before it is written (experiments/solution_player/tools/intake.py check): the tool exists, the values are
 -- valid, it draws, and it does not show the answer.

@@ -75,7 +75,7 @@ Edit the work sheet (`intake/<batch>.csv`), never the owner's file.
   prefer it to a picture. Put its values in `figure` as JSON, e.g.
   `{"fig": "anatomy", "params": {"base": "agaricus", "labels": ["pileus", "gills", "annulus", "stipe"], "label_mode": "numbers"}}`.
   The owner may only describe the diagram ("mushroom, parts numbered"): then you choose the tool and its values.
-  Look at it: `/figure/?spec=<the JSON, url-encoded>`. `check` refuses a figure whose tool or values are wrong, and one
+  Look at it: `/solution/figure.html?spec=<the JSON, url-encoded>`. `check` refuses a figure whose tool or values are wrong, and one
   that **shows the answer** (a part's name written on an identify-the-part figure: use `"label_mode": "numbers"` or
   `"blank"`). Then `$PY $T figure $I/<batch>.csv ABCD_Q011 --render` makes its PNG (a copy for screens that cannot draw
   it) into `image_url`; run it again whenever `figure` changes (`check` says so).
@@ -125,7 +125,7 @@ $PY $T load $I/<batch>.csv --dry-run     # what would be written
 $PY $T load $I/<batch>.csv               # each 'solved' row: a questions row + its solution, published and linked
 ```
 The questions row gets the batch, the subtopic (and its `question_subtopics` link), `media_url` = `image_url`,
-`figure_spec` = `figure` (the live figure; the app shows it with `/figure/?q=<db_question_id>&embed=1`, white
+`figure_spec` = `figure` (the live figure; the app shows it with `/solution/figure.html?q=<db_question_id>&embed=1`, white
 background, and falls back to `media_url`), and `explanation = NULL`: a question's explanation is its published
 solution in `question_solutions`. `figure_spec` needs `backend/migrations/20261028_question_figure_spec.sql` applied
 once (the owner runs it in the Supabase SQL editor; `load` says so if it is missing). `figure --render` on a row that

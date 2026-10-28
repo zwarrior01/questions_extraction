@@ -6,9 +6,9 @@
     <title>Question Figure</title>
     <meta name="description" content="A question with its figure, drawn live by the notes' figure library from the values stored with the question.">
     <!--
-      /figure/?q=<question id>          the question, then its figure (questions.figure_spec), from /api/question-figures
-      /figure/?q=LABL_Q001              the same from a built solution next to the solution page (local preview)
-      /figure/?spec=<url-encoded JSON>  just this figure: {"fig": ..., "params": {...}} (preview; intake.py renders the PNG with it)
+      /solution/figure.html?q=<question id>   the question, then its figure (questions.figure_spec), from /api/solutions/figures
+      /solution/figure.html?q=LABL_Q001      the same from a built solution in data/ (local preview)
+      /solution/figure.html?spec=<url-encoded JSON>  just this figure: {"fig": ..., "params": {...}} (preview; intake.py renders the PNG with it)
       &embed=1                          only the figure, nothing around it (for a web view in the app); the page sends
                                         {"type": "qx-figure:ready", "height", "figure": true|false} to the app's
                                         QXNotesHost channel (or postMessage to a parent frame) so the view can fit it;
@@ -48,7 +48,7 @@
     const done = () => {
         document.body.dataset.ready = '1';
         if (!embed) return;
-        const msg = { type: 'qx-figure:ready', height: document.documentElement.scrollHeight, figure: !!document.querySelector('#fig > *') };
+        const msg = { type: 'qx-figure:ready', height: Math.ceil(app.getBoundingClientRect().bottom + scrollY), figure: !!document.querySelector('#fig > *') };
         if (window.QXNotesHost && QXNotesHost.postMessage) QXNotesHost.postMessage(JSON.stringify(msg));
         else if (parent !== window) parent.postMessage(msg, '*');
     };
@@ -61,13 +61,13 @@
         if (qp.get('spec')) {
             q = { figure: JSON.parse(qp.get('spec')) };
         } else if (/^[A-Z]{4}_Q\d{3}$/.test(qp.get('q') || '')) {   // a built solution (local preview)
-            const r = await fetch(`../solution/data/${qp.get('q')}.json`);
+            const r = await fetch(`data/${qp.get('q')}.json`);
             if (r.ok) {
                 const s = (await r.json()).question;
                 q = { text: s.stem.join('\n'), options: (s.options || []).map(o => o.text), figure: s.figure, image: s.image };
             }
         } else if (qp.get('q')) {
-            const r = await fetch(`/api/question-figures/${encodeURIComponent(qp.get('q'))}.json`);
+            const r = await fetch(`/api/solutions/figures/${encodeURIComponent(qp.get('q'))}.json`);
             if (r.ok) {
                 const d = await r.json();
                 q = { text: d.question_text, options: d.options, figure: d.figure_spec, image: d.media_url };
@@ -84,7 +84,11 @@
     app.innerHTML = parts.join('');
     const host = document.getElementById('fig');
     if (q.figure && q.figure.fig) await QXQuestionFigure.mount(host, q.figure);
-    else if (q.image) host.innerHTML = `<img class="pic" src="${esc(q.image)}" alt="Figure for the question">`;
+    else if (q.image) {
+        host.innerHTML = `<img class="pic" src="${esc(q.image)}" alt="Figure for the question">`;
+        const img = host.firstElementChild;   // its height is known only once it has loaded
+        if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; });
+    }
     if (document.fonts) await document.fonts.ready;
     done();
 })();

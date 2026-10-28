@@ -1,4 +1,4 @@
-"""The question-figure page (frontend/figure/) and the question's figure on the solution page: always white, drawn,
+"""The question-figure page (frontend/solution/figure.html) and the question's figure on the solution page: always white, drawn,
 no sideways scroll, the embed shows the figure only, a question without one falls back to its picture.
 
     python3 -m http.server 8027 --directory frontend &
@@ -21,8 +21,8 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={"width": 400, "height": 800}, color_scheme=scheme)
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        for url, what in [(f"/figure/?q=TEST_Q011", "question page"), (f"/figure/?spec={spec}&embed=1", "embed spec"),
-                          ("/figure/?q=TEST_Q003", "picture fallback"), ("/figure/?q=NOPE_Q999", "missing")]:
+        for url, what in [(f"/solution/figure.html?q=TEST_Q011", "question page"), (f"/solution/figure.html?spec={spec}&embed=1", "embed spec"),
+                          ("/solution/figure.html?q=TEST_Q003", "picture fallback"), ("/solution/figure.html?q=NOPE_Q999", "missing")]:
             pg.goto(B + url); pg.wait_for_selector("body[data-ready='1']", timeout=20000)
             bg = pg.evaluate("getComputedStyle(document.body).backgroundColor")
             ok(bg == "rgb(255, 255, 255)", f"{scheme} {what}: white page ({bg})")

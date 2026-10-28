@@ -1,7 +1,7 @@
 """
-A question with its live figure, for the figure page (frontend/figure/) and the app:
+A question with its live figure, for the figure page (frontend/solution/figure.html) and the app:
 
-- GET /api/question-figures/{question_id}.json
+- GET /api/solutions/figures/{question_id}.json   (under /api/solutions/ so the public notes host already serves it)
       {id, question_text, question_type, options, figure_spec, media_url}
 
 figure_spec ({fig, params, caption?}, migration 20261028_question_figure_spec.sql) is drawn on the page by the notes'
@@ -15,7 +15,7 @@ from fastapi import APIRouter, HTTPException
 
 from backend.services import notes_store
 
-router = APIRouter(prefix="/api/question-figures", tags=["Question figures"])
+router = APIRouter(prefix="/api/solutions/figures", tags=["Question figures"])
 
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 COLS = "id,question_text,question_type,question_data,media_url"
@@ -29,7 +29,7 @@ def get_question_figure(question_id: str):
     try:
         rows = sb.table("questions").select(COLS + ",figure_spec").eq("id", question_id).limit(1).execute().data
     except Exception as e:   # the column is not added yet: the question still shows, with its picture
-        print(f"question-figures: figure_spec unavailable ({e}); falling back to media_url")
+        print(f"solutions/figures: figure_spec unavailable ({e}); falling back to media_url")
         rows = sb.table("questions").select(COLS).eq("id", question_id).limit(1).execute().data
     if not rows:
         raise HTTPException(status_code=404, detail="No such question")
