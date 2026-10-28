@@ -142,8 +142,8 @@ def check_links(spec, parts, rep):
     """Every [[part]] names a part of the pinned figure (at any of its steps)."""
     have = set().union(*parts.values()) if parts else set()
     found = [(w, m) for w, s in strings(spec, "") for m in LINK.findall(s)]
-    if found and "figure" not in spec:
-        rep.err(found[0][0], "[[...]] links need a pinned figure (spec.figure)")
+    if found and "fig" not in spec.get("figure", {}):
+        rep.err(found[0][0], "[[...]] links need a pinned figure of the library (spec.figure.fig); a picture has no parts")
         return
     for w, m in found:
         if parts and m not in have:
@@ -213,6 +213,8 @@ def strings(x, path):
 
 def tex_lint(x, rep, path=""):
     for where, s in strings(x, path):
+        if "TODO" in s:
+            rep.err(where, "still says TODO: write it (intake.py stub leaves these for the author)")
         if s.count("$") % 2:
             rep.err(where, f"unpaired $ in {s!r}")
         else:
@@ -244,13 +246,21 @@ def run_checks(spec, name):
         node_items.append({"where": "question.figure", "kind": "figure", "fig": qf["fig"], "params": qf.get("params", {})})
     f = spec.get("figure")
     stage = []
-    if f:   # the pinned figure as it is at the start and at every step that changes it
+    if f and ("fig" in f) == ("image" in f):
+        rep.err("figure", "pin either a figure of the library ('fig' + 'params') or a picture ('image' + 'alt'), not both or neither")
+    elif f and "image" in f:   # a picture (e.g. the paper's own diagram): pinned the same way, but it has no parts to link
+        if "alt" not in f:
+            rep.err("figure.alt", "a pinned picture needs 'alt' (what it shows, for screen readers)")
+        if any("figure" in st for st in spec["steps"]):
+            rep.err("steps", "a step can change a library figure's params, not a picture")
+        f = None
+    elif f:   # the pinned figure as it is at the start and at every step that changes it
         stage.append({"where": "figure", "kind": "figure", "fig": f["fig"], "params": f.get("params", {})})
         for i, st in enumerate(spec["steps"]):
             if "figure" in st:
                 stage.append({"where": f"steps[{i}].figure", "kind": "figure", "fig": f["fig"],
                               "params": {**f.get("params", {}), **st["figure"].get("params", {})}})
-    elif any("figure" in st for st in spec["steps"]):
+    elif "figure" not in spec and any("figure" in st for st in spec["steps"]):
         rep.err("steps", "a step changes the figure, but the spec pins none (spec.figure)")
     parts = check_node(node_items + stage, rep)
     check_links(spec, {k: v for k, v in parts.items() if k == "figure" or k.endswith(".figure") and k != "question.figure"}, rep)

@@ -140,16 +140,21 @@
     // merged over the base), light(parts) lights those parts and the words that name them.
     function stage(host, S) {
         const id = 'stage-fig';
-        let shown = null, lit = [];
+        let shown = null, lit = [], tapped = 0;
         const paramsFor = i => Object.assign({}, S.figure.params || {}, ((S.steps[i] || {}).figure || {}).params || {});
         function step(i) {
             const key = i == null ? 'base' : JSON.stringify(paramsFor(i));
             if (key === shown) return;
             shown = key;
-            host.innerHTML = `<div class="sf-art sf-stage">${draw({ fig: S.figure.fig, params: i == null ? S.figure.params : paramsFor(i) }, id)}</div>${zoom}`;
+            const art = S.figure.image ? `<img src="${esc(S.figure.image)}" alt="${esc(S.figure.alt || 'Figure for the question')}">`
+                : draw({ fig: S.figure.fig, params: i == null ? S.figure.params : paramsFor(i) }, id);
+            host.innerHTML = `<div class="sf-art sf-stage">${art}</div>${zoom}`;
             light(lit);
         }
-        function light(parts, from) {
+        // a tap holds its parts lit for a moment, so a small scroll right after it does not undo it
+        function light(parts, from, tap) {
+            if (tap) tapped = performance.now();
+            else if (performance.now() - tapped < 1200) return;
             lit = parts || [];
             const svg = host.querySelector('svg');
             if (svg) {
@@ -160,7 +165,7 @@
         }
         host.addEventListener('click', e => {
             const p = e.target.closest('[data-figpart]');
-            if (p) light([p.dataset.figpart.split(':').pop()]);
+            if (p) light([p.dataset.figpart.split(':').pop()], null, true);
         });
         current = { step, light, focus() {}, setLayers() {} };
         step(null);
@@ -236,7 +241,7 @@
         const z = e.target.closest('.sf-zoom');
         if (z) { enlarge(z); return; }
         const w = e.target.closest('.fl');
-        if (w && current) { current.light([w.dataset.part], null); return; }
+        if (w && current) { current.light([w.dataset.part], null, true); return; }
         const x = e.target.closest('.fc-x');
         if (x) {
             x.setAttribute('aria-expanded', String(x.getAttribute('aria-expanded') !== 'true'));
@@ -253,6 +258,6 @@
         }
     });
     document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('rx-b')) remeasure(); }, true);
-    document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('.fl'); if (w && (e.key === 'Enter' || e.key === ' ') && current) { e.preventDefault(); current.light([w.dataset.part], null); } });
+    document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('.fl'); if (w && (e.key === 'Enter' || e.key === ' ') && current) { e.preventDefault(); current.light([w.dataset.part], null, true); } });
     window.QXTools = { html, blocksHtml, figureHtml, stage, ready, sync, names: Object.keys(R), notes: '../notes/', inline, km, esc };
 })();

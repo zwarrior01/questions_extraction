@@ -137,12 +137,17 @@ def run(p, qid, size, theme):
     if spec["question"].get("figure"):
         check(page.locator(".qcard .q-fig svg").count() == 1, "the question shows its own figure")
     if spec.get("figure"):
-        check(page.locator(".stage.has-sfig svg[data-fig]").count() == 1 and page.is_visible(".stage"), "the figure is pinned in the stage")
-        check(page.locator(".fig-missing").count() == 0, "the figure from the library draws")
+        if spec["figure"].get("image"):   # the question's own diagram: pinned, and it really loads
+            page.wait_for_function("(() => { const i = document.querySelector('.stage.has-sfig img'); return i && i.complete; })()", timeout=15000)
+            check(page.evaluate("document.querySelector('.stage.has-sfig img').naturalWidth") > 0 and page.is_visible(".stage"), "the picture is pinned in the stage and loads")
+        else:
+            check(page.locator(".stage.has-sfig svg[data-fig]").count() == 1 and page.is_visible(".stage"), "the figure is pinned in the stage")
+            check(page.locator(".fig-missing").count() == 0, "the figure from the library draws")
+    if spec.get("figure") and page.locator(".flow .step .fl").count():
         # the beat that names a part lights it in the figure
         w = page.locator(".flow .step .fl").first
         part = w.get_attribute("data-part")
-        w.scroll_into_view_if_needed()
+        w.evaluate("e => e.scrollIntoView({block: 'center'})")   # not under the pinned figure
         page.wait_for_timeout(400)   # let the page finish its own scroll update first
         w.click()
         lit = page.evaluate("p => [...document.querySelectorAll('.stage svg [data-figpart].lit')].map(n => n.dataset.figpart.split(':').pop())", part)

@@ -1,0 +1,125 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_Q005",
+ "source": {
+  "source_key": "pyq:jee_neet_benchmark:N24T3106",
+  "sheet_row": "pyq:jee_neet_benchmark:N24T3106"
+ },
+ "meta": {
+  "title": "What the dark reaction needs",
+  "chip": "Botany · Photosynthesis in Higher Plants · The Calvin cycle",
+  "subject": "Botany",
+  "class": 11
+ },
+ "question": {
+  "type": "statements",
+  "stem": [
+   "Which of the following are required for the dark reaction of photosynthesis?",
+   "A. Light",
+   "B. Chlorophyll",
+   "C. $\\mathrm{CO_2}$",
+   "D. ATP",
+   "E. NADPH",
+   "Choose the correct answer from the options given below:"
+  ],
+  "options": [
+   {
+    "text": "C, D and E only"
+   },
+   {
+    "text": "D and E only",
+    "why_wrong": "It leaves out $\\mathrm{CO_2}$ (C), the very thing the dark reaction fixes into sugar."
+   },
+   {
+    "text": "A, B and C only",
+    "why_wrong": "Light and chlorophyll belong to the light reaction."
+   },
+   {
+    "text": "B, C and D only",
+    "why_wrong": "Chlorophyll is not needed, and NADPH is left out."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Which of light, chlorophyll, CO₂, ATP and NADPH does the dark reaction need?",
+ "steps": [
+  {
+   "title": "Two stages",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "light",
+        "label": "Light reaction",
+        "color": "amber"
+       },
+       {
+        "id": "dark",
+        "label": "Dark reaction (Calvin cycle)",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "a",
+        "text": "Light falls on chlorophyll",
+        "group": "light",
+        "next": "b"
+       },
+       {
+        "id": "b",
+        "text": "The light reaction makes ATP and NADPH",
+        "group": "light",
+        "detail": "It also splits water and gives off oxygen.",
+        "next": "c",
+        "label": "passed on"
+       },
+       {
+        "id": "c",
+        "text": "The Calvin cycle fixes $\\mathrm{CO_2}$ using ATP and NADPH",
+        "group": "dark",
+        "detail": "It needs no light itself, which is why it is called the dark reaction (in nature it runs in the light, while ATP and NADPH keep coming).",
+        "next": "d"
+       },
+       {
+        "id": "e",
+        "type": "end",
+        "text": "Sugar",
+        "group": "dark"
+       },
+       {
+        "id": "d",
+        "text": "Carbon is reduced step by step",
+        "group": "dark",
+        "next": "e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "So",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The dark reaction needs $\\mathrm{CO_2}$ (C), ATP (D) and NADPH (E).",
+       "Light (A) and chlorophyll (B) are needed by the light reaction, not by the dark reaction itself. Option 1."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "plan": "Split photosynthesis into its two stages and see what each one uses.",
+ "mistake": "Adding light and chlorophyll because photosynthesis needs them. The dark reaction only uses what the light reaction made.",
+ "remember": "Light reaction: light, chlorophyll, water → ATP, NADPH, O₂. Dark reaction: CO₂ + ATP + NADPH → sugar."
+}

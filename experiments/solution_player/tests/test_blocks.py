@@ -74,6 +74,7 @@ broken("LABL_Q001", "a question figure with a wrong base", lambda s: s["question
 broken("LABL_Q001", "a word linked to a part the figure lacks", lambda s: blk(s, 0)["lines"].append("See the [[centriole]]."), "the figure has no part 'centriole'")
 broken("CONC_Q001", "a word link with no pinned figure", lambda s: blk(s, 1)["lines"].append("See the [[nucleus]]."), "need a pinned figure")
 broken("CONC_Q001", "a step that changes a figure that is not there", lambda s: s["steps"][0].update(figure={"params": {}}), "pins none")
+broken("CONC_Q001", "a solution with a TODO left in it", lambda s: s.update(ask="TODO: what is asked"), "still says TODO")
 broken("DEFN_Q001", "a step with no blocks", lambda s: s["steps"][0].update(blocks=[]), "at least 1")
 
 

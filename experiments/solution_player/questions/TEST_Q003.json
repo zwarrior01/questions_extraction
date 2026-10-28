@@ -1,0 +1,120 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_Q003",
+ "source": {
+  "source_key": "pyq:jee_neet_benchmark:N24T3104",
+  "sheet_row": "pyq:jee_neet_benchmark:N24T3104"
+ },
+ "meta": {
+  "title": "The part of a seed that becomes the root",
+  "chip": "Botany · Morphology of Flowering Plants · Structure of a monocotyledonous seed",
+  "subject": "Botany",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Identify the part of the seed from the given figure which is destined to form root when the seed germinates."
+  ],
+  "options": [
+   {
+    "text": "C"
+   },
+   {
+    "text": "D",
+    "why_wrong": "D is the sheath around the radicle (the coleorhiza); it does not become the root."
+   },
+   {
+    "text": "A",
+    "why_wrong": "A is at the shoot end of the embryo."
+   },
+   {
+    "text": "B",
+    "why_wrong": "B is at the shoot end of the embryo."
+   }
+  ],
+  "answer": 1,
+  "image": "https://xuzzwexknlfkifsjkyyy.supabase.co/storage/v1/object/public/question-media/test_questions/TEST_Q003_fig_0fac80e13b.png"
+ },
+ "ask": "Which labelled part of the seed grows into the root?",
+ "steps": [
+  {
+   "title": "Find the embryo's root end",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The embryo lies at one side of the seed. Its axis has a shoot end and a root end.",
+       "The root end is the radicle, the embryonic root. In the figure, C points to it.",
+       "D marks the sheath that covers the radicle (the coleorhiza); A and B point to the shoot end of the embryo."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "What each end becomes",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "root",
+        "label": "Root side",
+        "color": "amber"
+       },
+       {
+        "id": "shoot",
+        "label": "Shoot side",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "g",
+        "type": "decision",
+        "text": "Which end of the embryo axis?",
+        "yes": "rad",
+        "no": "plu",
+        "yes_label": "root end",
+        "no_label": "shoot end"
+       },
+       {
+        "id": "rad",
+        "text": "Radicle (C)",
+        "group": "root",
+        "detail": "It breaks out first and grows down into the soil.",
+        "next": "root"
+       },
+       {
+        "id": "plu",
+        "type": "end",
+        "text": "Plumule: becomes the shoot",
+        "group": "shoot"
+       },
+       {
+        "id": "root",
+        "type": "end",
+        "text": "The primary root",
+        "group": "root"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "plan": "Find the embryo, then its two ends: one becomes the shoot, the other the root.",
+ "mistake": "Picking D because it is the lowest point. D is only the sheath around the radicle; the radicle itself (C) becomes the root.",
+ "remember": "Radicle → root, plumule → shoot.",
+ "figure": {
+  "image": "https://xuzzwexknlfkifsjkyyy.supabase.co/storage/v1/object/public/question-media/test_questions/TEST_Q003_fig_0fac80e13b.png",
+  "alt": "A seed in section with its embryo at one side; arrows A, B, C and D point to parts of the embryo."
+ }
+}

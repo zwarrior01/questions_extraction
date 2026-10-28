@@ -272,9 +272,6 @@
     "figure": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "fig"
-      ],
       "properties": {
         "fig": {
           "type": "string",
@@ -286,6 +283,14 @@
         "caption": {
           "type": "string",
           "maxLength": 120
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^(https://|media/|\\.\\./)\\S+$"
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 200
         }
       }
     }

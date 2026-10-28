@@ -1,0 +1,114 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_Q006",
+ "source": {
+  "source_key": "pyq:jee_neet_benchmark:N24T3107",
+  "sheet_row": "pyq:jee_neet_benchmark:N24T3107"
+ },
+ "meta": {
+  "title": "Parenchyma that divides again",
+  "chip": "Botany · Plant Growth and Development · Dedifferentiation",
+  "subject": "Botany",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Formation of interfascicular cambium from fully developed parenchyma cells is an example for"
+  ],
+  "options": [
+   {
+    "text": "Dedifferentiation"
+   },
+   {
+    "text": "Maturation",
+    "why_wrong": "Maturation is a young cell growing into a mature one, not a mature cell dividing again."
+   },
+   {
+    "text": "Differentiation",
+    "why_wrong": "Differentiation is the opposite direction: a dividing cell becoming mature and specialised."
+   },
+   {
+    "text": "Redifferentiation",
+    "why_wrong": "Redifferentiation comes after: the cambium's daughter cells becoming xylem and phloem."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "What is it called when a mature parenchyma cell becomes a dividing cambium cell?",
+ "steps": [
+  {
+   "title": "Three changes",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "div",
+        "label": "Can divide",
+        "color": "green"
+       },
+       {
+        "id": "mat",
+        "label": "Mature, does not divide",
+        "color": "blue"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "a",
+        "text": "Meristem cell",
+        "group": "div",
+        "next": "b",
+        "label": "differentiation"
+       },
+       {
+        "id": "b",
+        "text": "Mature parenchyma cell",
+        "group": "mat",
+        "detail": "Specialised; it has stopped dividing.",
+        "next": "c",
+        "label": "dedifferentiation"
+       },
+       {
+        "id": "c",
+        "text": "Interfascicular cambium",
+        "group": "div",
+        "detail": "The mature cell has regained the power to divide: this is the step in the question.",
+        "next": "d",
+        "label": "redifferentiation"
+       },
+       {
+        "id": "d",
+        "type": "end",
+        "text": "Secondary xylem and phloem",
+        "group": "mat"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "So",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "A fully developed cell that starts dividing again has dedifferentiated. Option 1."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "plan": "Follow one cell through the three changes plants use.",
+ "mistake": "Choosing redifferentiation. That is the next step: the cambium's new cells becoming xylem and phloem.",
+ "remember": "Differentiation: dividing → mature. Dedifferentiation: mature → dividing again. Redifferentiation: those new cells → mature again."
+}

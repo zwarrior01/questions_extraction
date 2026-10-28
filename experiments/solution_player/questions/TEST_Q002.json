@@ -1,0 +1,141 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_Q002",
+ "source": {
+  "source_key": "pyq:jee_neet_benchmark:N24T3103",
+  "sheet_row": "pyq:jee_neet_benchmark:N24T3103"
+ },
+ "meta": {
+  "title": "Malonate and succinic dehydrogenase",
+  "chip": "Botany · Biomolecules · Enzymes: factors affecting enzyme activity",
+  "subject": "Botany",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Inhibition of Succinic dehydrogenase enzyme by malonate is a classical example of:"
+  ],
+  "options": [
+   {
+    "text": "Competitive inhibition"
+   },
+   {
+    "text": "Enzyme activation",
+    "why_wrong": "Malonate slows the enzyme down; activation would speed it up."
+   },
+   {
+    "text": "Cofactor inhibition",
+    "why_wrong": "No cofactor is involved: malonate blocks the active site itself."
+   },
+   {
+    "text": "Feedback inhibition",
+    "why_wrong": "Feedback inhibition is by a pathway's end product; malonate is a look-alike of the substrate."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "What kind of enzyme inhibition is malonate's effect on succinic dehydrogenase?",
+ "steps": [
+  {
+   "title": "What malonate does",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "inh",
+        "label": "The inhibitor",
+        "color": "red"
+       },
+       {
+        "id": "enz",
+        "label": "The enzyme",
+        "color": "blue"
+       },
+       {
+        "id": "res",
+        "label": "Result",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "a",
+        "text": "Malonate looks very like succinate",
+        "group": "inh",
+        "detail": "Both are small molecules with a $\\mathrm{COO^-}$ group at each end; malonate is one carbon shorter.",
+        "next": "b"
+       },
+       {
+        "id": "b",
+        "text": "It fits into the enzyme's active site",
+        "group": "enz",
+        "next": "c",
+        "label": "so"
+       },
+       {
+        "id": "c",
+        "text": "Succinate cannot bind while malonate sits there",
+        "group": "enz",
+        "next": "d"
+       },
+       {
+        "id": "d",
+        "type": "end",
+        "text": "Inhibitor and substrate compete for the same site: competitive inhibition",
+        "group": "res",
+        "detail": "Adding more succinate wins back the site and the reaction speeds up again."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Not the same as feedback inhibition",
+   "blocks": [
+    {
+     "tool": "compare",
+     "data": {
+      "columns": [
+       "Competitive",
+       "Feedback"
+      ],
+      "rows": [
+       {
+        "aspect": "Inhibitor",
+        "values": [
+         "Looks like the substrate",
+         "The end product of the pathway"
+        ]
+       },
+       {
+        "aspect": "Binds at",
+        "values": [
+         "The active site",
+         "Usually another site of an earlier enzyme"
+        ]
+       },
+       {
+        "aspect": "Example",
+        "values": [
+         "Malonate on succinic dehydrogenase",
+         "Isoleucine stopping its own synthesis"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "plan": "Compare the shapes of malonate and succinate, the enzyme's own substrate.",
+ "mistake": "Calling it feedback inhibition. Malonate is not the end product of any pathway here; it is a look-alike of the substrate.",
+ "remember": "Competitive inhibitor = a substrate look-alike in the active site. More substrate overcomes it."
+}
