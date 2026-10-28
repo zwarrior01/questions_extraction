@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Question Figure</title>
+    <meta name="description" content="A question with its figure, drawn live by the notes' figure library from the values stored with the question.">
+    <!--
+      /figure/?q=<question id>          the question, then its figure (questions.figure_spec), from /api/question-figures
+      /figure/?q=LABL_Q001              the same from a built solution next to the solution page (local preview)
+      /figure/?spec=<url-encoded JSON>  just this figure: {"fig": ..., "params": {...}} (preview; intake.py renders the PNG with it)
+      &embed=1                          only the figure, nothing around it (for a web view in the app); the page sends
+                                        {"type": "qx-figure:ready", "height", "figure": true|false} to the app's
+                                        QXNotesHost channel (or postMessage to a parent frame) so the view can fit it;
+                                        figure false = nothing to draw (no figure_spec and no media_url)
+      Always white. When the page has drawn, <body data-ready="1">.
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="../shared/qfigure.js?v=1"></script>
+    <style>
+        :root { color-scheme: light; }
+        html, body { background: #fff; color: #1f2430; margin: 0; }
+        body { font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        main { max-width: 720px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
+        .q { margin: 0 0 12px; white-space: pre-line; }
+        .opts { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+        .opts li { border: 1px solid #e3e5ea; border-radius: 8px; padding: 8px 12px; }
+        .opts b { color: #555b66; margin-right: 6px; }
+        .pic { display: block; max-width: 100%; margin: 0 auto; }
+        .msg { color: #555b66; }
+        body.embed main { padding: 0; max-width: none; }
+        body.embed .qxf { border-radius: 0; }
+    </style>
+</head>
+<body>
+<main id="app"><p class="msg">Loading…</p></main>
+<script>
+(async function () {
+    const qp = new URLSearchParams(location.search), app = document.getElementById('app');
+    const embed = qp.get('embed') === '1';
+    if (embed) document.body.classList.add('embed');
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const tex = s => esc(s).replace(/\$([^$]+)\$/g, (m, t) => {
+        try { return katex.renderToString(t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'), { throwOnError: false }); }
+        catch (e) { return m; }
+    });
+    const done = () => {
+        document.body.dataset.ready = '1';
+        if (!embed) return;
+        const msg = { type: 'qx-figure:ready', height: document.documentElement.scrollHeight, figure: !!document.querySelector('#fig > *') };
+        if (window.QXNotesHost && QXNotesHost.postMessage) QXNotesHost.postMessage(JSON.stringify(msg));
+        else if (parent !== window) parent.postMessage(msg, '*');
+    };
+    await new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r)));
+    QXQuestionFigure.notes = '../notes/';
+
+    // what to show: {text, options, figure, image}
+    let q = null;
+    try {
+        if (qp.get('spec')) {
+            q = { figure: JSON.parse(qp.get('spec')) };
+        } else if (/^[A-Z]{4}_Q\d{3}$/.test(qp.get('q') || '')) {   // a built solution (local preview)
+            const r = await fetch(`../solution/data/${qp.get('q')}.json`);
+            if (r.ok) {
+                const s = (await r.json()).question;
+                q = { text: s.stem.join('\n'), options: (s.options || []).map(o => o.text), figure: s.figure, image: s.image };
+            }
+        } else if (qp.get('q')) {
+            const r = await fetch(`/api/question-figures/${encodeURIComponent(qp.get('q'))}.json`);
+            if (r.ok) {
+                const d = await r.json();
+                q = { text: d.question_text, options: d.options, figure: d.figure_spec, image: d.media_url };
+            }
+        }
+    } catch (e) { console.error(e); }
+    if (!q) { app.innerHTML = '<p class="msg">No such question.</p>'; done(); return; }
+
+    const parts = [];
+    if (!embed && q.text) parts.push(`<p class="q">${tex(q.text)}</p>`);
+    parts.push('<div id="fig"></div>');
+    if (!embed && q.options && q.options.length)
+        parts.push(`<ol class="opts">${q.options.map((o, i) => `<li><b>(${i + 1})</b>${tex(o)}</li>`).join('')}</ol>`);
+    app.innerHTML = parts.join('');
+    const host = document.getElementById('fig');
+    if (q.figure && q.figure.fig) await QXQuestionFigure.mount(host, q.figure);
+    else if (q.image) host.innerHTML = `<img class="pic" src="${esc(q.image)}" alt="Figure for the question">`;
+    if (document.fonts) await document.fonts.ready;
+    done();
+})();
+</script>
+</body>
+</html>

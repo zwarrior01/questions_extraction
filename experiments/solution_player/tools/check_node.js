@@ -7,7 +7,8 @@
                 included); '<=>' is checked like '->'
 
    stdin:  [{where, kind: "figure", fig, params} | {where, kind: "equation", equation}]
-   stdout: {errors: [{where, error}], parts: {where: [part ids the drawn figure has, for [[part]] links]}}
+   stdout: {errors: [{where, error}], parts: {where: [part ids the drawn figure has, for [[part]] links]},
+            texts: {where: [the words written on the drawn figure, for the answer-leak check of a question's figure]}}
 */
 'use strict';
 const path = require('path');
@@ -29,6 +30,9 @@ function figure(it) {
     let svg;
     try { svg = F.render(it.fig, params, { id: 'f' }); } catch (e) { return [`${it.fig} does not draw: ${e.message}`]; }
     parts[it.where] = [...new Set([...svg.matchAll(/data-figpart="f:([^"]+)"/g)].map(m => m[1]))];
+    texts[it.where] = [...new Set([...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
+        .map(m => m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+            .replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()).filter(Boolean))];
     return [];
 }
 
@@ -44,7 +48,7 @@ function equation(it) {
     return [];
 }
 
-const parts = {};
+const parts = {}, texts = {};
 let input = '';
 process.stdin.on('data', d => { input += d; });
 process.stdin.on('end', () => {
@@ -53,5 +57,5 @@ process.stdin.on('end', () => {
         const errs = it.kind === 'figure' ? figure(it) : equation(it);
         errs.forEach(error => out.push({ where: it.where, error }));
     }
-    process.stdout.write(JSON.stringify({ errors: out, parts }));
+    process.stdout.write(JSON.stringify({ errors: out, parts, texts }));
 });

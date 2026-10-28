@@ -35,6 +35,7 @@ only `question` and `answer` are required, anything else may be blank.
 | `answer` | `2`, `B`, `(2)` or the option's text; `True`/`False`; for `open`, the expected answer |
 | `explanation` | the owner's explanation: **the solution is written from it** |
 | `image_url` | the question's diagram, if it has one (public URL) |
+| `figure` | or a diagram drawn live by the notes' figure library: `{"fig": "anatomy", "params": {...}}` (section 3) |
 
 If the owner shares a Google Drive link, read the file with the Drive connector (`download_file_content`, export
 `text/csv`, then `base64 -d` into a file) or ask the owner to paste or attach the CSV. Do not create files in their Drive.
@@ -70,6 +71,14 @@ Edit the work sheet (`intake/<batch>.csv`), never the owner's file.
 - **A diagram** given as a scan of the whole question: crop it and upload it (bucket `question-media`) with
   `$PY $T figure $I/<batch>.csv ABCD_Q003 --crop x0,y0,x1,y1` (needs `image_path`, the local scan); look at the
   crop. `--none` clears `image_url` when the scan was only text.
+- **A diagram the figure library can draw** (cells, organs, fungi, apparatus, graphs, ...; see `/notes/figures.html`):
+  prefer it to a picture. Put its values in `figure` as JSON, e.g.
+  `{"fig": "anatomy", "params": {"base": "agaricus", "labels": ["pileus", "gills", "annulus", "stipe"], "label_mode": "numbers"}}`.
+  The owner may only describe the diagram ("mushroom, parts numbered"): then you choose the tool and its values.
+  Look at it: `/figure/?spec=<the JSON, url-encoded>`. `check` refuses a figure whose tool or values are wrong, and one
+  that **shows the answer** (a part's name written on an identify-the-part figure: use `"label_mode": "numbers"` or
+  `"blank"`). Then `$PY $T figure $I/<batch>.csv ABCD_Q011 --render` makes its PNG (a copy for screens that cannot draw
+  it) into `image_url`; run it again whenever `figure` changes (`check` says so).
 - `check` again.
 
 ## 4. Write each solution
@@ -101,7 +110,8 @@ and the owner's explanation in `source.explanation`. Never edit the `question` b
 - Worked examples: `questions/TEST_Q001.json` … `TEST_Q010.json` (made from `sample_questions.csv`), and the blueprint
   of each layout: `CONC_Q001` (MCQ), `STMT_Q001` (statements), `ASRN_Q001` (assertion-reason), `MTCH_Q001` (match),
   `TRUF_Q001` / `HIER_Q001` (true/false), `OPEN_Q001` / `DEFN_Q001` (written), `SEQU_Q001` (flowchart),
-  `LABL_Q001` / `BINO_Q001` (library figure with word links), `TEST_Q003` / `TEST_Q009` (the question's own diagram).
+  `LABL_Q001` / `BINO_Q001` (library figure with word links), `TEST_Q003` / `TEST_Q009` (the question's own diagram),
+  `TEST_Q011` (the question's figure drawn live from `figure`, numbered; the solution names the parts).
 
 Build until it passes: `$PY experiments/solution_player/tools/solspec.py build ABCD_Q001`. Fix the solution, never
 the checker. `$PY $T check $I/<batch>.csv` then marks the row `solved`. Look at the page:
@@ -114,8 +124,12 @@ the checker. `$PY $T check $I/<batch>.csv` then marks the row `solved`. Look at 
 $PY $T load $I/<batch>.csv --dry-run     # what would be written
 $PY $T load $I/<batch>.csv               # each 'solved' row: a questions row + its solution, published and linked
 ```
-The questions row gets the batch, the subtopic (and its `question_subtopics` link), `media_url` = `image_url`, and
-`explanation = NULL`: a question's explanation is its published solution in `question_solutions`. `db_question_id`
+The questions row gets the batch, the subtopic (and its `question_subtopics` link), `media_url` = `image_url`,
+`figure_spec` = `figure` (the live figure; the app shows it with `/figure/?q=<db_question_id>&embed=1`, white
+background, and falls back to `media_url`), and `explanation = NULL`: a question's explanation is its published
+solution in `question_solutions`. `figure_spec` needs `backend/migrations/20261028_question_figure_spec.sql` applied
+once (the owner runs it in the Supabase SQL editor; `load` says so if it is missing). `figure --render` on a row that
+is already loaded updates its `figure_spec` and `media_url` too. `db_question_id`
 and `status = loaded` are written back after every row. Commit `intake/<batch>.csv` and `questions/*.json`, and tell
 the owner what was loaded (ids, anything skipped). The app opens `/solution/?q=<db_question_id>`.
 

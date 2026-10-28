@@ -192,5 +192,20 @@ https://<frontend host>/solution/index.html?q=<question id or source key>&embed=
   `{"type":"qx-solution:concept","id","video","at","label"}` (open the model video at that time).
 - Show the "Check solution" button only for ids listed in `/solution/data/index.json`.
 
+**A question's figure, drawn live** (no stored picture to make by hand): `questions.figure_spec`
+(`backend/migrations/20261028_question_figure_spec.sql`, **not applied yet**) holds `{fig, params, caption?}` for the
+notes' figure library. Show it below the question in a web view, always on white:
+
+```
+https://<frontend host>/figure/?q=<question id>&embed=1
+```
+- The page reads `GET /api/question-figures/<id>.json` (`backend/routers/question_figures.py`: the question text,
+  options, `figure_spec` and `media_url`, never the key) and draws the figure with `frontend/shared/qfigure.js`; without
+  a `figure_spec` it shows `media_url`. It sends `{"type":"qx-figure:ready","height","figure"}` to `QXNotesHost`.
+- `media_url` stays filled with a PNG of the same figure (`intake.py figure <sheet> <id> --render`), for screens that
+  cannot run it. Without `&embed=1` the page shows the question, the figure and the options (a preview).
+- Any page can draw one: `QXQuestionFigure.mount(host, figure_spec)` (`frontend/shared/qfigure.js`). The solution page
+  draws `question.figure` on the same white card.
+
 Not done here: the Flutter route and handlers. Later, `data/<id>.json` should come from an authenticated, post-test
 API instead of static files, because it contains the answer (the notes data is public, this is not meant to be).

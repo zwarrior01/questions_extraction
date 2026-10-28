@@ -95,5 +95,20 @@ check(any("does not match" in x for x in e), f"refused: an arrow that is not -> 
 e = reaction("2Mq + O2 -> 2MqO")
 check(bool(e), f"refused: an element that does not exist {e[:1]}")
 
+# the question's own figure must not show the answer
+s = load("TEST_Q011")
+s["question"]["figure"]["params"]["label_mode"] = "text"
+e = errors(s)
+check(any("shows the answer (stipe, pileus, gills, annulus)" in x for x in e),
+      f"refused: a question figure with the parts named {e[:1]}")
+s = load("LABL_Q001")
+s["question"]["figure"]["params"]["label_mode"] = "blank"
+check(not errors(s), "a question figure with blank boxes passes")
+q = {"type": "mcq", "stem": ["x"], "answer": 1, "options": [{"text": "(a) Skeletal - Triceps, (b) Smooth - Stomach"}]}
+check(blocks.figure_leaks(q, ["Triceps (arm)"]) == ["triceps"], "a leak is found inside a longer label")
+check(blocks.figure_leaks(q, ["a", "b", "III"]) == [], "letters and numerals on a figure are no leak")
+check(blocks.figure_leaks({**q, "options": [{"text": "Dedifferentiation"}]}, ["Differentiation"]) == [],
+      "numbering is stripped only before a separator (Dedifferentiation stays whole)")
+
 print("PASS" if not fails else f"FAIL ({len(fails)})")
 sys.exit(1 if fails else 0)

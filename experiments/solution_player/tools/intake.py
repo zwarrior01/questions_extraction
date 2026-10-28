@@ -16,6 +16,9 @@ The whole workflow is in experiments/solution_player/AGENT_GUIDE.md. Run from th
                                              # upload it to the question-media bucket, set image_url
     $PY $T figure intake/test_questions.csv TEST_Q003 --none
                                              # the question has no diagram: clear image_url (the scan was only its text)
+    $PY $T figure intake/test_questions.csv TEST_Q011 --render
+                                             # the row's live figure (column 'figure': {"fig", "params"}) -> its PNG in
+                                             # image_url; a loaded row also gets questions.figure_spec and media_url
     $PY $T stub   intake/test_questions.csv  # a solution spec (questions/<solution_id>.json) for each ready row
     $PY $T load   intake/test_questions.csv [--dry-run]
                                              # solved rows -> a questions row + its published solution, linked
@@ -53,7 +56,7 @@ sys.path.insert(0, HERE)
 
 COLUMNS = ["key", "status", "check", "batch", "exam", "year", "subject", "chapter", "subtopic", "subtopic_id", "question_type",
            "question_text", "option_1", "option_2", "option_3", "option_4", "column_a", "column_b", "answer",
-           "explanation", "image_url", "image_path", "solution_id", "notes", "db_question_id"]
+           "explanation", "image_url", "figure", "image_path", "solution_id", "notes", "db_question_id"]
 TYPES = {"mcq", "statements", "assertion_reason", "match", "true_false", "open"}
 OPTION_TYPES = {"mcq", "statements", "assertion_reason", "match"}
 DB_TYPE = {"mcq": "mcq", "statements": "mcq", "assertion_reason": "mcq", "match": "mtf", "true_false": "tof", "open": "theory"}
@@ -133,7 +136,7 @@ def cmd_pyq(out, ids, batch, prefix):
 
 # the owner's CSV: one question per row. Only question and answer are required; everything else may be blank.
 OWNER = ["id", "question_type", "subject", "class", "chapter", "subtopic", "subtopic_id", "question", "option_1", "option_2",
-         "option_3", "option_4", "column_a", "column_b", "answer", "explanation", "image_url"]
+         "option_3", "option_4", "column_a", "column_b", "answer", "explanation", "image_url", "figure"]
 
 
 def owner_answer(raw, opts, qtype):
@@ -180,7 +183,7 @@ def cmd_import(src, out, batch, prefix):
             "question_text": g.get("question", ""), **{f"option_{k}": opts[k - 1] for k in range(1, 5)},
             "column_a": g.get("column_a", ""), "column_b": g.get("column_b", ""),
             "answer": owner_answer(g.get("answer", ""), opts, qtype), "explanation": g.get("explanation", ""),
-            "image_url": g.get("image_url", ""), "solution_id": f"{prefix}_Q{n:03d}",
+            "image_url": g.get("image_url", ""), "figure": g.get("figure", ""), "solution_id": f"{prefix}_Q{n:03d}",
             "notes": f"from {os.path.basename(src)} row {i}" + (f" (class {g['class']})" if g.get("class") else "")})
     write(out, rows)
     print(f"{out}: {len(rows)} rows ({added} new). Next: check")
@@ -210,7 +213,8 @@ def cmd_specs(out, ids, batch):
             "column_a": "\n".join(f"{c['id']}. {c['text']}" for c in cols.get("left", [])),
             "column_b": "\n".join(f"{c['id']}. {c['text']}" for c in cols.get("right", [])),
             "answer": ("True" if key else "False") if isinstance(key, bool) else str(key if key is not None else spec["answer"].get("model", [""])[0]),
-            "image_url": q.get("image", ""), "solution_id": sid,
+            "image_url": q.get("image", ""), "figure": json.dumps(q["figure"], ensure_ascii=False) if q.get("figure") else "",
+            "solution_id": sid,
             "notes": f"blueprint of the '{q['type']}' layout" + (f", made from questions row {src['question_id']}" if src.get("question_id") else ", a sample (no questions row)")})
     write(out, rows)
     print(f"{out}: {len(rows)} rows. Next: check")
@@ -246,7 +250,50 @@ def problems(r, subtopic_ok):
         p.append("solution_id must look like TEST_Q001 (4 capitals, _Q, 3 digits)")
     if "$" in r["question_text"] and r["question_text"].count("$") % 2:
         p.append("unpaired $ in question_text")
+    if r["figure"] and not p:
+        p += figure_problems(r)
     return p
+
+
+# ---------------------------------------------------------------- the question's live figure (questions.figure_spec)
+def figure_of(r):
+    """The row's 'figure' cell -> {fig, params, caption?} or None. ValueError when it is not that shape."""
+    if not r["figure"]:
+        return None
+    try:
+        f = json.loads(r["figure"])
+    except json.JSONDecodeError as e:
+        raise ValueError(f"figure is not JSON ({e.msg}); write it like {{\"fig\": \"anatomy\", \"params\": {{...}}}}")
+    if not isinstance(f, dict) or not isinstance(f.get("fig"), str) or not isinstance(f.get("params", {}), dict) \
+            or set(f) - {"fig", "params", "caption"}:
+        raise ValueError("figure must be {\"fig\": \"<tool>\", \"params\": {...}, \"caption\": \"...\" (optional)}")
+    return f
+
+
+def figure_png_tag(f):
+    return hashlib.md5(json.dumps(f, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
+
+
+def figure_problems(r):
+    """The tool exists, its values are valid and it draws (tools/check_node.js), it does not show the answer, and the PNG
+    in image_url was made from these exact values."""
+    try:
+        f = figure_of(r)
+    except ValueError as e:
+        return [str(e)]
+    import blocks
+    from solspec import Report
+    rep, texts = Report("figure"), {}
+    blocks.check_node([{"where": "figure", "kind": "figure", "fig": f["fig"], "params": f.get("params", {})}], rep, texts)
+    if rep.errors:
+        return rep.errors
+    leaks = blocks.figure_leaks(spec_question(r), texts.get("figure", []))
+    if leaks:
+        return [f"the figure shows the answer ({', '.join(leaks)}): label the parts with numbers or letters "
+                "(e.g. \"label_mode\": \"numbers\") or leave them blank"]
+    if f"_figure_{figure_png_tag(f)}" not in r["image_url"]:
+        return [f"no PNG of this figure yet (image_url): intake.py figure <sheet> {r['solution_id']} --render"]
+    return []
 
 
 def spec_question(r):
@@ -262,7 +309,10 @@ def spec_question(r):
         q["answer"] = r["answer"] or None
     if t == "match":
         q["columns"] = {"left_title": "Column I", "right_title": "Column II", "left": column(r["column_a"]), "right": column(r["column_b"])}
-    if r["image_url"]:
+    f = figure_of(r)
+    if f:   # drawn live; image_url is only its PNG, for screens that cannot run the figure library
+        q["figure"] = f
+    elif r["image_url"]:
         q["image"] = r["image_url"]
     return q
 
@@ -285,6 +335,8 @@ def drift(r, spec):
         out.append("columns")
     if a.get("image") != b.get("image"):
         out.append("image")
+    if a.get("figure") != b.get("figure"):
+        out.append("figure")
     return out
 
 
@@ -382,11 +434,13 @@ def _all(sb, table, cols):
 
 
 # ---------------------------------------------------------------- a question's diagram
-def cmd_figure(path, sid, crop=None):
+def cmd_figure(path, sid, crop=None, render=False):
     rows = read(path)
     r = next((x for x in rows if x["solution_id"] == sid), None)
     if not r:
         sys.exit(f"{sid}: no such row")
+    if render:
+        return render_figure(path, rows, r)
     if crop is None:
         r["image_url"] = ""
         write(path, rows)
@@ -403,6 +457,71 @@ def cmd_figure(path, sid, crop=None):
     r["image_url"] = sb.storage.from_("question-media").get_public_url(name).rstrip("?")
     write(path, rows)
     print(f"{sid}: {im.size[0]}x{im.size[1]} diagram -> {r['image_url']}")
+
+
+def figure_png(f):
+    """The figure drawn by the page itself (frontend/figure/?spec=...), on white, as PNG bytes."""
+    import functools
+    import http.server
+    import threading
+    import urllib.parse
+    from playwright.sync_api import sync_playwright
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=os.path.join(REPO, "frontend"))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_port}/figure/?embed=1&spec={urllib.parse.quote(json.dumps(f, ensure_ascii=False))}"
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            page = b.new_page(viewport={"width": 640, "height": 900}, device_scale_factor=2, color_scheme="light")
+            page.goto(url)
+            page.wait_for_selector("body[data-ready='1']", timeout=30000)
+            if page.query_selector(".fig-missing") or not page.query_selector(".qxf svg"):
+                sys.exit(f"the figure did not draw: {page.inner_text('#app')[:300]}")
+            png = page.query_selector(".qxf").screenshot()
+            b.close()
+    finally:
+        srv.shutdown()
+    return png
+
+
+def render_figure(path, rows, r):
+    """The row's live figure -> a PNG in the question-media bucket (image_url), named after the exact values. A row
+    already in the database gets its questions row updated too (figure_spec and media_url)."""
+    try:
+        f = figure_of(r)
+    except ValueError as e:
+        sys.exit(f"{r['solution_id']}: {e}")
+    if not f:
+        sys.exit(f"{r['solution_id']}: the row has no figure")
+    sb = db()
+    if r["db_question_id"]:   # it will be written to the questions row: the column must exist before anything is uploaded
+        set_figure(sb, r["db_question_id"], None, None, probe=True)
+    png = figure_png(f)
+    name = f"{r['batch'] or 'intake'}/{r['solution_id']}_figure_{figure_png_tag(f)}.png"
+    sb.storage.from_("question-media").upload(name, png, {"content-type": "image/png", "upsert": "true"})
+    r["image_url"] = sb.storage.from_("question-media").get_public_url(name).rstrip("?")
+    write(path, rows)
+    print(f"{r['solution_id']}: figure '{f['fig']}' -> {r['image_url']}")
+    if r["db_question_id"]:
+        set_figure(sb, r["db_question_id"], f, r["image_url"])
+        print(f"{r['solution_id']}: questions row {r['db_question_id']} updated (figure_spec, media_url)")
+
+
+def set_figure(sb, qid, f, media_url, probe=False):
+    try:
+        if probe:
+            sb.table("questions").select("figure_spec").eq("id", qid).limit(1).execute()
+        else:
+            sb.table("questions").update({"figure_spec": f, "media_url": media_url}).eq("id", qid).execute()
+    except Exception as e:
+        if "figure_spec" in str(e):
+            sys.exit("the questions table has no figure_spec column yet: run backend/migrations/20261028_question_figure_spec.sql "
+                     "in the Supabase SQL editor first")
+        raise
 
 
 # ---------------------------------------------------------------- a spec to write the solution in
@@ -465,6 +584,7 @@ def db_row(r, spec):
     return {
         "question_text": text, "question_type": DB_TYPE[t], "correct_answer": correct, "question_data": qd,
         "subtopic_id": r["subtopic_id"], "batch": r["batch"], "media_url": r["image_url"] or None,
+        **({"figure_spec": figure_of(r)} if r["figure"] else {}),   # only when there is one: loads work before the migration
         "is_ai_generated": False, "explanation": None, "verified": True,
         "verification_data": {"status": "passed", "history": [], "remarks": f"Loaded by intake.py from {r['key']}; the explanation is the "
                               f"published solution in question_solutions ({r['solution_id']})." + (" Official key." if pyq else "")},
@@ -485,7 +605,13 @@ def cmd_load(path, dry=False):
         if dry:
             print(f"{r['solution_id']}: would insert a '{row['question_type']}' question in batch '{r['batch']}' and publish its solution ({r['key']})")
             continue
-        q = sb.table("questions").insert(row).execute().data[0]
+        try:
+            q = sb.table("questions").insert(row).execute().data[0]
+        except Exception as e:
+            if "figure_spec" in str(e):
+                sys.exit("the questions table has no figure_spec column yet: run backend/migrations/20261028_question_figure_spec.sql "
+                         "in the Supabase SQL editor first")
+            raise
         sb.table("question_subtopics").upsert([{"question_id": q["id"], "subtopic_id": r["subtopic_id"]}]).execute()
         old = (built.get("source") or {}).get("question_id")
         built["source"] = {**(built.get("source") or {}), "source_key": r["key"], "question_id": q["id"],
@@ -512,7 +638,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "find":
         cmd_find(a[1], opt("--subject"), opt("--class"))
     elif len(a) >= 3 and a[0] == "figure":
-        cmd_figure(a[1], a[2], None if "--none" in a else opt("--crop"))
+        cmd_figure(a[1], a[2], None if "--none" in a else opt("--crop"), "--render" in a)
     elif len(a) >= 2 and a[0] == "stub":
         cmd_stub(a[1], "--refresh" in a)
     elif len(a) >= 2 and a[0] == "load":

@@ -61,7 +61,7 @@
         const pick = (i, body) => `<li class="${picked === i + 1 ? 'picked' : ''}"><span>(${i + 1})</span><span class="ot">${body}</span></li>`;
         const long = o.some(x => x.text.length > 28) ? ' long' : '';
         const opts = o.length ? `<ol class="opts${long}">${o.map((x, i) => pick(i, tinline(x.text))).join('')}</ol>` : '';
-        const img = (q.image ? `<img class="qimg" src="${esc(q.image)}" alt="Figure for the question">` : '') + (q.figure ? QXTools.figureHtml(q.figure) : '');
+        const img = (q.image ? `<img class="qimg" src="${esc(q.image)}" alt="Figure for the question">` : '') + (q.figure ? `<div class="qfig">${QXTools.figureHtml(q.figure)}</div>` : '');
         if (q.type === 'true_false') return img + `<ol class="opts">${['True', 'False'].map((t, i) => pick(i, t)).join('')}</ol>`;
         const c = q.columns, col = (t, xs) => `<div><span class="lbl">${esc(t)}</span><ol>${xs.map(x => `<li><b>${esc(x.id)}</b><span>${tinline(x.text)}</span></li>`).join('')}</ol></div>`;
         return img + (c ? `<div class="cols">${col(c.left_title || 'Column I', c.left)}${col(c.right_title || 'Column II', c.right)}</div>` : '') + opts;

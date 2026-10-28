@@ -116,8 +116,9 @@ def check_block(b, tools, rep, where, node_items):
         node_items.append({"where": f"{where}.data.equation", "kind": "equation", "equation": b["data"]["equation"]})
 
 
-def check_node(items, rep):
-    """Figures and equations, judged by the page's own JavaScript (tools/check_node.js). Returns each drawn figure's parts."""
+def check_node(items, rep, texts=None):
+    """Figures and equations, judged by the page's own JavaScript (tools/check_node.js). Returns each drawn figure's parts;
+    texts, if given, gets the words written on each drawn figure."""
     if not items:
         return {}
     try:
@@ -132,8 +133,26 @@ def check_node(items, rep):
     res = json.loads(out.stdout)
     for e in res["errors"]:
         rep.err(e["where"], e["error"])
+    if texts is not None:
+        texts.update(res.get("texts", {}))
     return res["parts"]
 
+
+def figure_leaks(question, words):
+    """What the question's own figure gives away: the words of the keyed option that are written on the figure and
+    not already in the stem (e.g. 'chloroplast' on an identify-the-part figure: draw it with label_mode 'numbers')."""
+    t, key, opts = question.get("type"), question.get("answer"), question.get("options") or []
+    if t not in OPTION_TYPES or not isinstance(key, int) or isinstance(key, bool) or not 1 <= key <= len(opts):
+        return []
+    simple = lambda x: re.sub(r"[^a-z0-9]+", " ", str(x).lower()).strip()
+    on_fig = " | ".join(f" {simple(w)} " for w in words)   # "Pileus (cap)" shows "pileus"
+    stem = " " + simple(" ".join(question.get("stem", []))) + " "
+    # the option's pieces without their numbering: "1 chloroplast", "(a) Skeletal - Triceps", "A-III"
+    pieces = re.split(r"[,;]| and | - | – |(?<=[A-Za-z])-(?=[IVX]+\b)", opts[key - 1]["text"])
+    terms = [simple(re.sub(r"^\s*\(?(?:[0-9]{1,2}|[a-hA-H]|[ivxIVX]{1,4})(?:[.)]\s*|\s+|\s*[-:]\s*)", "", p)) for p in pieces]
+    roman = re.compile(r"^[ivx]+$")
+    return [w for w in dict.fromkeys(terms)
+            if sum(c.isalpha() for c in w) >= 3 and not roman.match(w) and f" {w} " in on_fig and f" {w} " not in stem]
 
 LINK = re.compile(r"\[\[([a-z0-9_-]+)(?:\|[^\]]+)?\]\]")
 
@@ -262,7 +281,12 @@ def run_checks(spec, name):
                               "params": {**f.get("params", {}), **st["figure"].get("params", {})}})
     elif "figure" not in spec and any("figure" in st for st in spec["steps"]):
         rep.err("steps", "a step changes the figure, but the spec pins none (spec.figure)")
-    parts = check_node(node_items + stage, rep)
+    texts = {}
+    parts = check_node(node_items + stage, rep, texts)
+    leaks = figure_leaks(spec["question"], texts.get("question.figure", []))
+    if leaks:
+        rep.err("question.figure", f"the question's figure shows the answer ({', '.join(leaks)}): label its parts with "
+                "numbers or letters (e.g. label_mode 'numbers') or leave them blank")
     check_links(spec, {k: v for k, v in parts.items() if k == "figure" or k.endswith(".figure") and k != "question.figure"}, rep)
     check_answer(spec, rep)
     tex_lint(spec, rep)
