@@ -1,0 +1,136 @@
+{
+ "name": "compare",
+ "label": "Compare table",
+ "group": "Compare",
+ "what": "Two or three things side by side, point by point.",
+ "use_when": "'Differentiate between', 'compare', or two ideas students mix up.",
+ "beats": "one row at a time",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "columns",
+   "rows"
+  ],
+  "properties": {
+   "columns": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 24
+    },
+    "minItems": 2,
+    "maxItems": 3
+   },
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "aspect",
+      "values"
+     ],
+     "properties": {
+      "aspect": {
+       "type": "string",
+       "maxLength": 40
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "minItems": 2,
+       "maxItems": 3
+      }
+     }
+    },
+    "minItems": 1,
+    "maxItems": 8
+   },
+   "title": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "examples": [
+  {
+   "class": 9,
+   "subject": "Biology",
+   "topic": "The fundamental unit of life",
+   "data": {
+    "columns": [
+     "Plant cell",
+     "Animal cell"
+    ],
+    "rows": [
+     {
+      "aspect": "Cell wall",
+      "values": [
+       "Present, made of cellulose",
+       "Absent"
+      ]
+     },
+     {
+      "aspect": "Chloroplasts",
+      "values": [
+       "Present",
+       "Absent"
+      ]
+     },
+     {
+      "aspect": "Vacuole",
+      "values": [
+       "One large central vacuole",
+       "Small ones, or none"
+      ]
+     },
+     {
+      "aspect": "Shape",
+      "values": [
+       "Fixed, often box-like",
+       "Irregular, rounded"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "class": 11,
+   "subject": "Physics",
+   "topic": "Motion in a straight line",
+   "data": {
+    "columns": [
+     "Distance",
+     "Displacement"
+    ],
+    "rows": [
+     {
+      "aspect": "Kind of quantity",
+      "values": [
+       "Scalar",
+       "Vector"
+      ]
+     },
+     {
+      "aspect": "Depends on",
+      "values": [
+       "The whole path taken",
+       "Only the start and end points"
+      ]
+     },
+     {
+      "aspect": "After a round trip",
+      "values": [
+       "Not zero",
+       "Zero"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -205,6 +205,25 @@ line.c-given, line.c-unknown, line.c-ink, path.f-brace { fill: none; }
 .r-necking { stroke: var(--bad); fill: var(--bad); } path.r-necking { fill: none; }
 text.f-rlab { stroke: none; }
 
+/* theory (schema 3.2): the question card for every type, the answer; the tools themselves are in tools.css */
+.opts.long { grid-template-columns: 1fr; }
+.opts .ot { min-width: 0; }
+.qimg { display: block; max-width: 100%; margin: 10px auto 0; border-radius: 8px; }
+.cols { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; font-size: 14.5px; }
+.cols ol { list-style: none; margin: 0; padding: 0; }
+.cols li { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); }
+.cols li b { flex: none; width: 18px; color: var(--accent); }
+.gv.ask { cursor: default; font-size: 16px; font-weight: 600; }
+.gf .gv.ask { flex: 1 1 200px; }
+.ans.txt { font-size: 17px; font-weight: 600; line-height: 1.45; }
+.corr { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--given-bg); }
+.answer .tool { margin-top: 4px; }
+.model { margin: 6px 0 0; padding-left: 20px; }
+.model li { margin: 0 0 8px; }
+.full .fw b { display: block; font-size: 14px; margin-top: 4px; }
+.full .fw .tool { font-size: 14px; }
+.step.free .stick { position: static; }
+
 /* wide screens: figure left (sticky), the flow right */
 @media (min-width: 900px) {
     .eq { font-size: 1.3em; }
@@ -213,6 +232,8 @@ text.f-rlab { stroke: none; }
     .stage svg.qxfig { max-height: 60vh; max-width: 480px; }
     .flow { padding-top: 14px; }
     .intro { margin: 0 auto; }
+    .cols { grid-template-columns: 1fr 1fr; }
+    .work.solo:not([hidden]) { display: block; max-width: 720px; margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
     .pc, .why, .qxfig .lay, .qxfig .grow, .blk, .step .dot, .top .bar { transition: none !important; }

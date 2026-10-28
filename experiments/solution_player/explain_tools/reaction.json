@@ -1,0 +1,127 @@
+{
+ "name": "reaction",
+ "label": "Chemical equation",
+ "group": "Chemistry",
+ "what": "A chemical equation written as plain text: formulas with subscripts, names under them, the condition over the arrow, the type of reaction, and a 'Check the balance' table that counts the atoms on each side.",
+ "use_when": "Any question about what reacts and what forms. Write the coefficients; the build refuses an equation that does not balance.",
+ "beats": "reactants, the arrow, the products, then the type and notes",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "equation"
+  ],
+  "properties": {
+   "title": {
+    "type": "string",
+    "maxLength": 80
+   },
+   "equation": {
+    "type": "string",
+    "maxLength": 120,
+    "pattern": "^[^<>]*(->|<=>)[^<>]*$"
+   },
+   "names": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "maxLength": 30
+    }
+   },
+   "over": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "under": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "type": {
+    "type": "string",
+    "maxLength": 80
+   },
+   "notes": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 250
+    },
+    "minItems": 0,
+    "maxItems": 3
+   }
+  }
+ },
+ "examples": [
+  {
+   "class": 10,
+   "subject": "Chemistry",
+   "topic": "Chemical reactions and equations",
+   "data": {
+    "equation": "2Mg(s) + O2(g) -> 2MgO(s)",
+    "names": {
+     "Mg": "magnesium",
+     "O2": "oxygen",
+     "MgO": "magnesium oxide"
+    },
+    "over": "heat",
+    "type": "Combination",
+    "notes": [
+     "It burns with a dazzling white flame. The white ash, MgO, turns red litmus blue: a basic oxide."
+    ]
+   }
+  },
+  {
+   "class": 7,
+   "subject": "Science",
+   "topic": "Physical and chemical changes",
+   "data": {
+    "title": "Baking soda and vinegar",
+    "equation": "NaHCO3 + CH3COOH -> CH3COONa + H2O + CO2↑",
+    "names": {
+     "NaHCO3": "baking soda",
+     "CH3COOH": "acetic acid (vinegar)",
+     "CH3COONa": "sodium acetate",
+     "H2O": "water",
+     "CO2": "carbon dioxide: the fizz"
+    },
+    "type": "A chemical change: a gas forms"
+   }
+  },
+  {
+   "class": 10,
+   "subject": "Chemistry",
+   "topic": "Chemical reactions and equations",
+   "data": {
+    "title": "Iron displaces copper",
+    "equation": "Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s)",
+    "names": {
+     "Fe": "iron",
+     "CuSO4": "copper sulphate (blue)",
+     "FeSO4": "iron sulphate (green)",
+     "Cu": "copper"
+    },
+    "type": "Displacement",
+    "notes": [
+     "Iron is more reactive than copper, so it takes copper's place: the blue solution turns green and a brown coat of copper forms on the iron."
+    ]
+   }
+  },
+  {
+   "class": 11,
+   "subject": "Chemistry",
+   "topic": "Equilibrium",
+   "data": {
+    "title": "Making ammonia (Haber process)",
+    "equation": "N2(g) + 3H2(g) <=> 2NH3(g)",
+    "names": {
+     "N2": "nitrogen",
+     "H2": "hydrogen",
+     "NH3": "ammonia"
+    },
+    "over": "Fe, 500 °C",
+    "under": "200 atm",
+    "type": "Reversible (equilibrium)"
+   }
+  }
+ ]
+}

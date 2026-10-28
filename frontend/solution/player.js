@@ -12,6 +12,10 @@
          step stays pinned under the figure. The newest piece lights up what it names in the figure, and the line
          under the figure says what that is. Tap any symbol, piece or part of the figure to link them. 'Next' moves
          one piece at a time.
+   Theory: a 3.2 spec (any theory question: MCQ, statements, assertion-reason, match, true/false, written) uses the
+         same page and scroll, with no figure. Each step is a list of explanation tools (tools.js: flowchart, cycle,
+         compare, ...), and every beat of a tool is one scroll stop. A step too tall to pin under the top bar scrolls
+         normally instead ('free'), and each of its tools plays its beats as it passes the reading line.
    Host: same pattern as the notes page. Messages go to the Flutter WebView channel QXNotesHost or the parent frame:
          qx-solution:ready | :step {index,id} | :concept {video,at} | :done
 */
@@ -36,7 +40,7 @@
     const inline = t => String(t || '').split('$').map((p, i) => i % 2 ? km(p) : esc(p)).join('');
 
     /* ---------------------------------------------------------------- state */
-    let S, C, Q, fig, blocks = [], active = -1, locked = true;
+    let S, C, Q, T, fig, blocks = [], active = -1, locked = true;
     const qsOf = el => (el.dataset.qs || '').split(' ').filter(Boolean);
 
     function decorate(root) {
@@ -49,6 +53,42 @@
     // a step's lines: the reason, then the formula; moves (substitute, cancel) come from the shared tool
     const linesHtml = lines => lines.map(ln =>
         (ln.why ? `<p class="why">${inline(ln.why)}</p>` : '') + QXMoves.eqHtml(ln.chunks, km)).join('');
+
+    /* ---------------------------------------------------------------- theory (schema 3.2, T set): explanation tools */
+    function questionHtml() {
+        const q = S.question, picked = +qp.get('picked'), o = q.options || [];
+        const pick = (i, body) => `<li class="${picked === i + 1 ? 'picked' : ''}"><span>(${i + 1})</span><span class="ot">${body}</span></li>`;
+        const long = o.some(x => x.text.length > 28) ? ' long' : '';
+        const opts = o.length ? `<ol class="opts${long}">${o.map((x, i) => pick(i, inline(x.text))).join('')}</ol>` : '';
+        const img = (q.image ? `<img class="qimg" src="${esc(q.image)}" alt="Figure for the question">` : '') + (q.figure ? QXTools.figureHtml(q.figure) : '');
+        if (q.type === 'true_false') return img + `<ol class="opts">${['True', 'False'].map((t, i) => pick(i, t)).join('')}</ol>`;
+        const c = q.columns, col = (t, xs) => `<div><span class="lbl">${esc(t)}</span><ol>${xs.map(x => `<li><b>${esc(x.id)}</b><span>${inline(x.text)}</span></li>`).join('')}</ol></div>`;
+        return img + (c ? `<div class="cols">${col(c.left_title || 'Column I', c.left)}${col(c.right_title || 'Column II', c.right)}</div>` : '') + opts;
+    }
+    function askHtml() {
+        return `<section class="blk given" data-fig="given">
+            <div class="gf"><span class="lbl">Asked</span><span class="gv ask">${inline(S.ask)}</span></div>
+            ${S.plan ? `<p class="plan">${inline(S.plan)}</p>` : ''}</section>`;
+    }
+    function toolsAnswerHtml() {
+        const picked = +qp.get('picked') || 0, q = S.question, A = S.answer;
+        const head = lbl => `<section class="blk answer" data-fig="final" id="answer"><span class="lbl">${lbl}</span>`;
+        const note = A.note ? `<p class="sub">${esc(A.note_label || 'Note')}</p><p class="corr">${inline(A.note)}</p>` : '';
+        if (A.model) return head('Model answer · write it like this') + `<ol class="model">${A.model.map(t => `<li>${inline(t)}</li>`).join('')}</ol>${note}</section>`;
+        if (q.type === 'true_false') {
+            const key = q.answer ? 1 : 2;
+            return head('Answer') + `<div class="ans txt">${esc(A.value)}${picked ? `<span class="opt">${picked === key ? 'your pick ✓' : 'not your pick'}</span>` : ''}</div>${note}</section>`;
+        }
+        if (!q.options) return head('Answer') + `<div class="ans txt">${inline(A.value)}</div>${note}</section>`;
+        const key = q.answer;
+        const rows = q.options.map((o, i) => ({ n: i + 1, o })).filter(r => r.o.why_wrong);
+        rows.sort((a, b) => (b.n === picked) - (a.n === picked));
+        return head('Answer') + `<div class="ans txt">${inline(q.options[key - 1].text)}<span class="opt">option (${key})${picked === key ? ' · your pick ✓' : ''}</span></div>${note}
+            ${rows.length ? `<p class="sub">Why not the others</p><ul class="whys">${rows.map(r => `<li class="${r.n === picked ? 'mine' : ''}">
+                <b>(${r.n})</b> ${inline(r.o.text)}${r.n === picked ? ' <em>your pick</em>' : ''}<p class="wt">${inline(r.o.why_wrong)}</p></li>`).join('')}</ul>` : ''}</section>`;
+    }
+    const toolsFullHtml = () => `<details class="full"><summary>All the steps in one place</summary>${S.steps.map(st =>
+        `<div class="fw"><b>${esc(st.title)}</b>${QXTools.blocksHtml(st.blocks, { static: true })}</div>`).join('')}</details>`;
 
     function givenHtml() {
         return `<section class="blk given" data-fig="given">
@@ -69,10 +109,11 @@
             return `<li class="blk step${check ? ' check' : ''}" data-fig="step" data-step="${i}" id="s${i + 1}"><div class="stick">
                 <span class="dot">${check ? '✓' : ++n}</span>
                 <h3>${esc(st.title)}</h3>
-                <div class="body">${linesHtml(C.steps[i].lines)}</div></div></li>`;
+                <div class="body">${T ? QXTools.blocksHtml(st.blocks) : linesHtml(C.steps[i].lines)}</div></div></li>`;
         }).join('')}</ol>`;
     }
     function answerHtml() {
+        if (T) return toolsAnswerHtml();
         const picked = +qp.get('picked') || 0, key = S.question.answer;
         const rows = S.question.options.map((o, i) => ({ n: i + 1, o })).filter(r => r.o.why_wrong);
         rows.sort((a, b) => (b.n === picked) - (a.n === picked));
@@ -87,7 +128,7 @@
             ${S.mistake ? `<div class="note bad"><span class="lbl">Common mistake</span><p>${inline(S.mistake)}</p></div>` : ''}
             ${S.remember ? `<div class="note good"><span class="lbl">Remember</span><p>${inline(S.remember)}</p></div>` : ''}
             ${c ? `<button type="button" class="concept-go">▶ Still unsure? Rewatch “${esc(c.label)}”${c.at ? ` · ${esc(S.meta.model || 'model')} video ${esc(c.at)}` : ''}</button>` : ''}
-            <details class="full"><summary>Full working</summary>${S.steps.map((st, i) => `<div class="fw">${C.steps[i].lines.map(ln => `<div class="eq">${pieces(ln.chunks, true)}</div>`).join('')}</div>`).join('')}</details>
+            ${T ? toolsFullHtml() : `<details class="full"><summary>Full working</summary>${S.steps.map((st, i) => `<div class="fw">${C.steps[i].lines.map(ln => `<div class="eq">${pieces(ln.chunks, true)}</div>`).join('')}</div>`).join('')}</details>`}
             </section>`;
     }
 
@@ -98,13 +139,13 @@
           <div class="intro">
             <h1>${esc(S.meta.title)}</h1>
             <section class="qcard"><div class="stem">${S.question.stem.map(l => `<p>${inline(l)}</p>`).join('')}</div>
-              <ol class="opts">${S.question.options.map((o, i) => `<li class="${+qp.get('picked') === i + 1 ? 'picked' : ''}"><span>(${i + 1})</span>${km(o.tex)}</li>`).join('')}</ol></section>
+              ${T ? questionHtml() : `<ol class="opts">${S.question.options.map((o, i) => `<li class="${+qp.get('picked') === i + 1 ? 'picked' : ''}"><span>(${i + 1})</span>${km(o.tex)}</li>`).join('')}</ol>`}</section>
             <section class="gate" id="gate"><div class="ring"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="17"/><circle class="fg" cx="20" cy="20" r="17"/></svg><b>${(S.gate || {}).seconds || 8}</b></div>
-              <p class="g-text">Try it yourself first.</p><button type="button" class="g-btn">Skip</button></section>
+              <p class="g-text">${esc((S.gate || {}).text || 'Try it yourself first.')}</p><button type="button" class="g-btn">Skip</button></section>
           </div>
           <div class="work" id="work" hidden>
             <div class="stage"><div class="fig" id="fig"></div><div class="tip" id="tip"></div></div>
-            <div class="flow">${givenHtml()}${thinkHtml()}${stepsHtml()}${answerHtml()}${endHtml()}<div class="pad"></div></div>
+            <div class="flow">${T ? askHtml() : givenHtml()}${thinkHtml()}${stepsHtml()}${answerHtml()}${endHtml()}<div class="pad"></div></div>
           </div>
         </main>
         <button type="button" class="next" hidden>Next ↓</button>`;
@@ -112,19 +153,24 @@
         QXMoves.decorate(app);
         blocks = $$('.blk', app);
         blocks.filter(b => b.classList.contains('step')).forEach(b => {
-            b._units = $$('.body .why, .body .pc, .body .mv', b);   // the scroll stops, in reading order
+            b._units = $$('.body .why, .body .pc, .body .mv, .body .bt', b);   // the scroll stops, in reading order
+            b._units.forEach(u => { u._tool = u.closest('.tool'); if (u._tool) u._k = $$('.bt', u._tool).indexOf(u); });
             b.dataset.shown = '0';
             // scroll room: one stop per piece. A spacer, not padding: a sticky element cannot travel into its parent's padding
             const room = document.createElement('div');
             room.className = 'room';
             room.style.height = `${(b._units.length - 1) * STEP_PX}px`;
             b.appendChild(room);
+            b._room = room;
         });
         if (S.figure) {
             fig = QXSolFig.create($('#fig', app), S.figure, C.figure);
             fig.setLayers(layersFor(null));
             fig.onPick(q => { focus([q]); ping(q); });
-        } else $('.stage', app).hidden = true;
+        } else {
+            $('.stage', app).hidden = true;
+            if (T) $('#work', app).classList.add('solo');
+        }
         tip([]);
         progress();
         wire(app);
@@ -220,6 +266,13 @@
         const bar = document.body.classList.contains('embed') ? 0 : 44;   // in the app the top bar is not sticky
         const top = innerWidth >= 900 || !st || st.hidden ? bar + 32 : bar + st.offsetHeight + 10;
         document.documentElement.style.setProperty('--stick', top + 'px');
+        // theory: a step pins only if it fits under the top bar; a taller one scrolls normally
+        if (T) blocks.forEach(b => {
+            if (!b._units) return;
+            const free = $('.stick', b).offsetHeight > innerHeight - top - 40;
+            b.classList.toggle('free', free);
+            b._room.style.height = `${free ? 0 : (b._units.length - 1) * STEP_PX}px`;
+        });
     }
     let pinUntil = 0;
     const smooth = () => (REDUCED ? 'auto' : 'smooth');
@@ -235,6 +288,11 @@
         if (b && b._units) {
             const shown = +b.dataset.shown;
             if (shown < b._units.length) {
+                if (b.classList.contains('free')) {
+                    const u = b._units.find(x => !x.classList.contains('in'));
+                    scrollBy({ top: Math.max(1, u._tool.getBoundingClientRect().top + u._k * STEP_PX + 4 - readingLine()), behavior: smooth() });
+                    return;
+                }
                 const p = readingLine() - b.getBoundingClientRect().top;
                 scrollBy({ top: Math.max(1, shown * STEP_PX + 4 - p), behavior: smooth() });
                 return;
@@ -265,14 +323,27 @@
     function scrub(line) {
         blocks.forEach(b => {
             if (!b._units) return;
+            if (b.classList.contains('free')) return scrubFree(b, line);
             const p = line - b.getBoundingClientRect().top;
             const n = p < 0 ? 0 : Math.min(b._units.length, Math.floor(p / STEP_PX) + 1);
             if (n === +b.dataset.shown) return;
             b._units.forEach((u, j) => u.classList.toggle('in', j < n));
             b.dataset.shown = String(n);
             QXMoves.sync(b, b._units[n - 1]);
+            if (T) QXTools.sync(b);
             if (b === blocks[active]) { showLayers(b); rest(b); }
         });
+    }
+    // a free step: each tool shows one more beat for every STEP_PX its top has passed the reading line
+    function scrubFree(b, line) {
+        b._units.forEach(u => {
+            const p = line - u._tool.getBoundingClientRect().top;
+            u.classList.toggle('in', p >= 0 && u._k < Math.floor(p / STEP_PX) + 1);
+        });
+        const n = b._units.filter(u => u.classList.contains('in')).length;
+        if (n === +b.dataset.shown) return;
+        b.dataset.shown = String(n);
+        QXTools.sync(b);
     }
     function rest(b) {
         const p = b._units ? b._units.filter(u => u.classList.contains('in') && qsOf(u).length).pop() : null;
@@ -283,7 +354,7 @@
         const b = blocks[active];
         let label = '';
         if (locked) label = 'Question';
-        else if (!b || b.classList.contains('given') || b.classList.contains('think')) label = 'Given';
+        else if (!b || b.classList.contains('given') || b.classList.contains('think')) label = T ? 'Asked' : 'Given';
         else if (b.classList.contains('step')) label = b.classList.contains('check') ? 'Check' : `Step ${steps.indexOf(b) + 1} of ${steps.length}`;
         else label = 'Answer';
         $('#prog').textContent = label;
@@ -370,6 +441,8 @@
         }
         C = S.computed;
         Q = C.quantities;
+        T = S.schema_version === '3.2';
+        if (T) await QXTools.ready(S).catch(() => {});   // the figure library or chem-core, only when this solution uses them
         document.title = `${S.meta.title} · Solution`;
         render(app);
         tellHost({ type: 'qx-solution:ready', id });

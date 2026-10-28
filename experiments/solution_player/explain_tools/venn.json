@@ -1,0 +1,148 @@
+{
+ "name": "venn",
+ "label": "Venn diagram",
+ "group": "Compare",
+ "what": "Two overlapping circles: what is only in A, only in B, and in both.",
+ "use_when": "Similarities and differences together: arteries and veins, mitosis and meiosis, metals and non-metals.",
+ "beats": "only A, then only B, then what they share",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "left",
+   "right",
+   "both"
+  ],
+  "properties": {
+   "left": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "items"
+    ],
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 12
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 60
+      },
+      "minItems": 1,
+      "maxItems": 5
+     }
+    }
+   },
+   "right": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "items"
+    ],
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 12
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 60
+      },
+      "minItems": 1,
+      "maxItems": 5
+     }
+    }
+   },
+   "both": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 60
+      },
+      "minItems": 1,
+      "maxItems": 5
+     }
+    }
+   },
+   "title": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "examples": [
+  {
+   "class": 10,
+   "subject": "Biology",
+   "topic": "Life processes: transportation",
+   "data": {
+    "left": {
+     "title": "Arteries",
+     "items": [
+      "Carry blood away from the heart",
+      "Thick, elastic walls",
+      "Blood under high pressure"
+     ]
+    },
+    "right": {
+     "title": "Veins",
+     "items": [
+      "Carry blood to the heart",
+      "Thin walls",
+      "Have valves"
+     ]
+    },
+    "both": {
+     "items": [
+      "Blood vessels with a smooth inner lining",
+      "Part of the closed circulation"
+     ]
+    }
+   }
+  },
+  {
+   "class": 9,
+   "subject": "Biology",
+   "topic": "The fundamental unit of life",
+   "data": {
+    "left": {
+     "title": "Plant cell",
+     "items": [
+      "Cell wall",
+      "Chloroplasts",
+      "One large vacuole"
+     ]
+    },
+    "right": {
+     "title": "Animal cell",
+     "items": [
+      "Centrioles",
+      "Small vacuoles, or none"
+     ]
+    },
+    "both": {
+     "items": [
+      "Nucleus",
+      "Cell membrane",
+      "Mitochondria",
+      "Cytoplasm"
+     ]
+    }
+   }
+  }
+ ]
+}

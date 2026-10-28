@@ -50,7 +50,8 @@ stylesheet and fonts bundled), not on localhost.
 | `tools/moves.py`, `frontend/shared/moves.js`/`.css` | move detection (build) and the shared move animations (page) |
 | `frontend/solution/index.html`, `player.js`, `player.css`, `figures.js` | the page (no build step; KaTeX from the CDN like the notes pages) |
 | `frontend/solution/figlab.html`, `fixtures/stress_strain_*.json` | figure contact sheet; one correct stress-strain curve and two wrong ones |
-| `tests/browser_check.py` | Playwright check at phone and desktop size, light and dark |
+| `tests/browser_check.py` | Playwright check at phone and desktop size, light and dark (numericals) |
+| `explain_tools/`, `tools/blocks.py`, `schema/solution-blocks.schema.json` | theory solutions made of explanation tools (3.2); see below |
 
 ## What the author writes, and what the build works out
 
@@ -117,6 +118,43 @@ matches it; every line proved (and `eq` lines rendered from the proof); every li
 or equals the answer before the revealing step, check steps after it, answer labels in the figure only from it on;
 the think-first answer computed, not typed; sizes drawn to scale from the quantities; stress-strain graphs follow
 the physics (order of points, ultimate is the highest, ends at fracture, elastic/plastic regions, standard names).
+
+## Theory questions: explanation tools (schema 3.2, pilot)
+
+Every question that is not a numerical (conceptual MCQ, statements, assertion-reason, match, true/false, written
+answers, labelled figures) uses `schema/solution-blocks.schema.json` and the checker `tools/blocks.py`;
+`solspec.py build` hands any spec with `"schema_version": "3.2"` to it. Numericals (3.0) never reach it.
+
+A solution is a few **steps**; each step is one to four **blocks** `{"tool": "<name>", "data": {...}}`, picked freely.
+Six tools, kept simple on purpose:
+
+| tool | for | notes |
+|---|---|---|
+| `text` | a short explanation, one line per idea | |
+| `compare` | two or three things side by side, point by point | |
+| `venn` | only A, only B, both | |
+| `flowchart` | processes, cause chains, yes/no tests, sorting keys | colour groups with a key (`groups`: blue, green, amber, red, purple, grey); a box with `detail` opens on a tap; Expand all / Collapse all |
+| `reaction` | a chemical equation as plain text: `"2Mg(s) + O2(g) -> 2MgO(s)"`, `<=>` for equilibrium | names under formulas, condition over/under the arrow, type, notes, "Check the balance"; the build refuses an equation that does not balance **as written** (and says the balanced form), using `frontend/notes/chem-core.js` |
+| `figure` | labelled diagrams and any other figure | any of the notes' figure library tools (`frontend/notes/figures*.js`, 133 tools: `anatomy` cells/organs with `label_mode: "numbers"` for identify-the-part, `taxonomic_hierarchy`, `binomial_name`, `cycle`, `graph`, apparatus ...), checked by `QXFigures.validate` plus "every param is one the tool takes"; on the page it fits the column with an Enlarge button |
+
+A question can carry its own figure too (`question.figure: {fig, params}`), e.g. numbered parts to identify.
+Figures and equations are checked by `tools/check_node.js`, which runs the page's own JavaScript in Node (needs `node`).
+The page loads the figure library / chem-core from `frontend/notes/` only when a solution uses them.
+
+The `answer`: `option` (MCQ-like types, must be the key), `value` (true/false or a word, must be the key), or
+`model` (a written answer's sentences); an optional `note` (e.g. the statement, corrected). Options may carry
+`why_wrong` ("Why not the others"). `mistake` and `remember` are shown at the end.
+
+Files: `explain_tools/<name>.json` (purpose, format with length caps, examples from classes 6 to 12),
+`frontend/solution/tools.js` + `tools.css` (drawing; each beat is a scroll stop), `frontend/solution/tools.html`
+(+ `gallery.js`/`.css`: every tool on its own with its examples and JSON). A new tool: its JSON file, a renderer in
+`tools.js`, styles in `tools.css` (classes prefixed with the tool's short name), then `$PY tools/blocks.py catalog`.
+Changing how a tool looks never touches stored data; add fields rather than rename them.
+
+Pilot specs (real `questions` rows, `source.question_id`, except `LABL_Q001`, a sample): `LABL_Q001` (identify the
+parts, figure), `BINO_Q001` (binomial name, figure), `SEQU_Q001` (sequence, flowchart), `CONC_Q001`, `STMT_Q001`,
+`ASRN_Q001`, `MTCH_Q001`, `TRUF_Q001`, `HIER_Q001`, `OPEN_Q001`, `DEFN_Q001`. Tests: `tests/test_blocks.py` and
+`tests/browser_check_tools.py` (every question and the gallery, phone and desktop, light and dark).
 
 ## In the database
 

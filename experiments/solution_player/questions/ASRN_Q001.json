@@ -1,0 +1,124 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "ASRN_Q001",
+ "source": {
+  "question_id": "c801a070-07a6-40e7-8810-1e7a0b41d097",
+  "batch": "batch_import_6",
+  "subject": "Biology",
+  "question_type": "mcq"
+ },
+ "meta": {
+  "title": "Why herbarium specimens get HgCl₂",
+  "chip": "Biology · The Living World · Herbarium",
+  "subject": "Biology",
+  "chapter": "The Living World",
+  "subtopic": "1.1 Diversity in the Living World",
+  "class": 11
+ },
+ "question": {
+  "type": "assertion_reason",
+  "stem": [
+   "Assertion (A): Dried herbarium specimens are poisoned with HgCl₂.",
+   "Reason (R): HgCl₂ protects the specimens from moisture."
+  ],
+  "options": [
+   {
+    "text": "Both A and R are true, and R is the correct explanation of A",
+    "why_wrong": "R is false, so it cannot explain anything."
+   },
+   {
+    "text": "Both A and R are true, but R is not the correct explanation of A",
+    "why_wrong": "R is false: HgCl₂ is a poison against pests, not a guard against moisture."
+   },
+   {
+    "text": "A is true, but R is false"
+   },
+   {
+    "text": "A is false, but R is true",
+    "why_wrong": "A is true: dried specimens really are treated with HgCl₂."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Is each statement true, and if both are, does R explain A?",
+ "plan": "Judge A and R on their own first. Only when both are true does the 'explanation' question arise.",
+ "steps": [
+  {
+   "title": "Judge A and R",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "A is true: before mounting, dried specimens are treated with mercuric chloride (HgCl₂), a poison.",
+       "R is false: HgCl₂ kills the insects and fungi that would eat the specimen. It does nothing against moisture.",
+       "A is true and R is false, so the question of R explaining A does not arise."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "What each step guards against",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "wet",
+        "label": "Against moisture",
+        "color": "amber"
+       },
+       {
+        "id": "pest",
+        "label": "Against pests",
+        "color": "red"
+       },
+       {
+        "id": "keep",
+        "label": "For keeping",
+        "color": "blue"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "c",
+        "type": "start",
+        "text": "Fresh plant collected",
+        "next": "d"
+       },
+       {
+        "id": "d",
+        "text": "Drying and pressing",
+        "group": "wet",
+        "detail": "Pressed between newspaper sheets: this is what removes the moisture, so the plant does not rot.",
+        "next": "p"
+       },
+       {
+        "id": "p",
+        "text": "Poisoning with HgCl₂",
+        "group": "pest",
+        "detail": "Kills insects and fungi that would otherwise eat the dried plant.",
+        "next": "m"
+       },
+       {
+        "id": "m",
+        "type": "end",
+        "text": "Mounted, labelled and stored",
+        "group": "keep",
+        "detail": "Fixed on a sheet, labelled and kept in the herbarium for years."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "mistake": "Accepting R because it sounds like a reason. HgCl₂ is a poison against pests, not a drying agent.",
+ "remember": "Herbarium: drying and pressing deal with moisture; HgCl₂ deals with insects and fungi."
+}

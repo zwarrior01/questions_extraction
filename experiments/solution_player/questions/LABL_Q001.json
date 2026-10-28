@@ -1,0 +1,120 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "LABL_Q001",
+ "source": {
+  "note": "pilot sample for labelled figures; not in the questions table"
+ },
+ "meta": {
+  "title": "Parts of a plant cell",
+  "chip": "Biology · Cell: The Unit of Life · Plant cell",
+  "subject": "Biology",
+  "chapter": "Cell: The Unit of Life",
+  "subtopic": "Plant cell",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Identify the parts labelled 1, 2, 3 and 4 in the plant cell."
+  ],
+  "figure": {
+   "fig": "anatomy",
+   "params": {
+    "base": "plant_cell",
+    "labels": [
+     "nucleus",
+     "vacuole",
+     "cell_wall",
+     "chloroplast"
+    ],
+    "label_mode": "numbers"
+   }
+  },
+  "options": [
+   {
+    "text": "1 chloroplast, 2 vacuole, 3 cell wall, 4 nucleus"
+   },
+   {
+    "text": "1 mitochondrion, 2 vacuole, 3 cell wall, 4 nucleus",
+    "why_wrong": "Part 1 is green and full of stacked membranes: a chloroplast. A mitochondrion is smaller, with folded inner membranes."
+   },
+   {
+    "text": "1 chloroplast, 2 nucleus, 3 cell wall, 4 vacuole",
+    "why_wrong": "The big clear space in the middle (2) is the vacuole; the nucleus (4) is the round body with a nucleolus."
+   },
+   {
+    "text": "1 chloroplast, 2 vacuole, 3 plasma membrane, 4 nucleus",
+    "why_wrong": "Part 3 is the thick outermost layer, the cell wall; the plasma membrane is the thin layer just inside it."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Which part is each number pointing at?",
+ "plan": "Find the parts that only a plant cell has first, then the rest.",
+ "steps": [
+  {
+   "title": "The same cell, labelled",
+   "blocks": [
+    {
+     "tool": "figure",
+     "data": {
+      "fig": "anatomy",
+      "params": {
+       "base": "plant_cell",
+       "labels": [
+        "nucleus",
+        "vacuole",
+        "cell_wall",
+        "chloroplast"
+       ],
+       "highlight": [
+        "chloroplast",
+        "vacuole",
+        "cell_wall"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "How to tell them apart",
+   "blocks": [
+    {
+     "tool": "venn",
+     "data": {
+      "left": {
+       "title": "Plant cell",
+       "items": [
+        "Cell wall (3)",
+        "Chloroplasts (1)",
+        "One large vacuole (2)"
+       ]
+      },
+      "right": {
+       "title": "Animal cell",
+       "items": [
+        "Centrioles",
+        "Small vacuoles, or none"
+       ]
+      },
+      "both": {
+       "items": [
+        "Nucleus (4)",
+        "Plasma membrane",
+        "Mitochondria",
+        "Cytoplasm"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "mistake": "Calling the outermost layer of a plant cell the plasma membrane. In a plant cell the cell wall lies outside it.",
+ "remember": "Only plant cells: cell wall, chloroplasts, one large central vacuole."
+}

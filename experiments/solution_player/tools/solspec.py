@@ -91,6 +91,8 @@ def validate(inst, schema, root, path, rep):
         rep.err(path, f"{inst!r} not one of {schema['enum']}")
     if isinstance(inst, str) and "pattern" in schema and not re.search(schema["pattern"], inst):
         rep.err(path, f"{inst!r} does not match {schema['pattern']}")
+    if isinstance(inst, str) and "maxLength" in schema and len(inst) > schema["maxLength"]:
+        rep.err(path, f"{len(inst)} characters; at most {schema['maxLength']} (it must fit a phone)")
     if isinstance(inst, (int, float)) and not isinstance(inst, bool):
         if "minimum" in schema and inst < schema["minimum"]:
             rep.err(path, f"below {schema['minimum']}")
@@ -764,6 +766,9 @@ def spec_hash(spec):
 
 
 def run_checks(spec, name):
+    if spec.get("schema_version") == "3.2":   # theory solutions built from explanation tools; numericals never get here
+        import blocks
+        return blocks.run_checks(spec, name)
     rep = Report(name)
     with open(SCHEMA) as fh:
         schema = json.load(fh)

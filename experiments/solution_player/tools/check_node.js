@@ -1,0 +1,54 @@
+/* Checks the parts of a 3.2 solution that only the page's own JavaScript understands, with that same code
+   (tools/blocks.py runs it; nothing here draws a page):
+
+     figure     QXFigures.validate(fig, params) from frontend/notes/figures*.js, plus: every param is one the tool
+                takes, and the figure really draws
+     equation   chem-core.js parses every formula, and the equation balances exactly as written (coefficients
+                included); '<=>' is checked like '->'
+
+   stdin:  [{where, kind: "figure", fig, params} | {where, kind: "equation", equation}]
+   stdout: [{where, error}]   (empty when everything is right)
+*/
+'use strict';
+const path = require('path');
+const NOTES = path.join(__dirname, '..', '..', '..', 'frontend', 'notes');
+const F = require(path.join(NOTES, 'figures.js'));
+['figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js', 'figures-bio-cell.js',
+    'figures-phys.js', 'figures-chem.js'].forEach(f => require(path.join(NOTES, f)));
+const C = require(path.join(NOTES, 'chem-core.js'));
+const TOOLS = Object.fromEntries(F.catalog({}).map(t => [t.tool, t]));
+
+function figure(it) {
+    const t = TOOLS[it.fig];
+    if (!t) return [`no figure tool called "${it.fig}" (see QXFigures.catalog(), or /notes/figures.html)`];
+    const params = it.params || {};
+    const extra = Object.keys(params).filter(k => !(k in t.params));
+    if (extra.length) return [`"${it.fig}" takes no param ${extra.map(k => `"${k}"`).join(', ')} (it takes: ${Object.keys(t.params).join(', ')})`];
+    const errs = F.validate(it.fig, params);
+    if (errs.length) return errs.map(e => `${it.fig}: ${e}`);
+    try { F.render(it.fig, params); } catch (e) { return [`${it.fig} does not draw: ${e.message}`]; }
+    return [];
+}
+
+function equation(it) {
+    const text = it.equation.replace('<=>', '->').replace(/[↑↓]/g, '');
+    let e;
+    try { e = C.equation(text); } catch (x) { return [x.message]; }
+    // chem-core finds the coefficients itself when none are written; the page shows what is written, so it must balance
+    if (!e.species.some(s => s.coef) && e.co.some(c => c !== 1)) {
+        const fix = e.species.map((s, j) => (e.co[j] !== 1 ? e.co[j] : '') + s.formula);
+        return [`"${it.equation}" is not balanced as written; balanced: ${fix.slice(0, e.nR).join(' + ')} -> ${fix.slice(e.nR).join(' + ')}`];
+    }
+    return [];
+}
+
+let input = '';
+process.stdin.on('data', d => { input += d; });
+process.stdin.on('end', () => {
+    const out = [];
+    for (const it of JSON.parse(input || '[]')) {
+        const errs = it.kind === 'figure' ? figure(it) : equation(it);
+        errs.forEach(error => out.push({ where: it.where, error }));
+    }
+    process.stdout.write(JSON.stringify(out));
+});

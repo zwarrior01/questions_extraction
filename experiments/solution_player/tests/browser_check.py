@@ -192,6 +192,8 @@ def run(p, qid, size, theme):
 
 with sync_playwright() as p:
     ids = json.load(open(os.path.join(PAGE, "data", "index.json")))["questions"]
+    # numericals only (3.0); theory solutions (3.2) have tests/browser_check_tools.py
+    ids = [i for i in ids if json.load(open(os.path.join(PAGE, "data", i + ".json")))["schema_version"] == "3.0"]
     for qid in ids:
         for size in ((390, 844), (1280, 800)):
             for theme in ("light", "dark"):

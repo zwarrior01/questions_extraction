@@ -1,0 +1,45 @@
+{
+ "name": "text",
+ "label": "Steps in words",
+ "group": "Explain",
+ "what": "A few short sentences, one idea each.",
+ "use_when": "The reasoning is a plain chain of ideas and no picture would add anything.",
+ "beats": "one sentence at a time",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "lines"
+  ],
+  "properties": {
+   "lines": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 400
+    },
+    "minItems": 1,
+    "maxItems": 6
+   },
+   "title": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "examples": [
+  {
+   "class": 8,
+   "subject": "Physics",
+   "topic": "Friction",
+   "data": {
+    "title": "Why do shoe soles have grooves?",
+    "lines": [
+     "Grooves press into the small bumps on the ground and give the sole more grip: more friction.",
+     "More friction stops the foot slipping backwards when we push off.",
+     "So shoes for wet or icy ground have deep grooves, and worn-out flat soles slip."
+    ]
+   }
+  }
+ ]
+}

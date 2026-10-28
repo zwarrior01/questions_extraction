@@ -1,0 +1,567 @@
+{
+ "groups": [
+  "Explain",
+  "Compare",
+  "Process",
+  "Chemistry",
+  "Figures"
+ ],
+ "tools": [
+  {
+   "name": "text",
+   "label": "Steps in words",
+   "group": "Explain",
+   "what": "A few short sentences, one idea each.",
+   "use_when": "The reasoning is a plain chain of ideas and no picture would add anything.",
+   "beats": "one sentence at a time",
+   "examples": [
+    {
+     "class": 8,
+     "subject": "Physics",
+     "topic": "Friction",
+     "data": {
+      "title": "Why do shoe soles have grooves?",
+      "lines": [
+       "Grooves press into the small bumps on the ground and give the sole more grip: more friction.",
+       "More friction stops the foot slipping backwards when we push off.",
+       "So shoes for wet or icy ground have deep grooves, and worn-out flat soles slip."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "compare",
+   "label": "Compare table",
+   "group": "Compare",
+   "what": "Two or three things side by side, point by point.",
+   "use_when": "'Differentiate between', 'compare', or two ideas students mix up.",
+   "beats": "one row at a time",
+   "examples": [
+    {
+     "class": 9,
+     "subject": "Biology",
+     "topic": "The fundamental unit of life",
+     "data": {
+      "columns": [
+       "Plant cell",
+       "Animal cell"
+      ],
+      "rows": [
+       {
+        "aspect": "Cell wall",
+        "values": [
+         "Present, made of cellulose",
+         "Absent"
+        ]
+       },
+       {
+        "aspect": "Chloroplasts",
+        "values": [
+         "Present",
+         "Absent"
+        ]
+       },
+       {
+        "aspect": "Vacuole",
+        "values": [
+         "One large central vacuole",
+         "Small ones, or none"
+        ]
+       },
+       {
+        "aspect": "Shape",
+        "values": [
+         "Fixed, often box-like",
+         "Irregular, rounded"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "class": 11,
+     "subject": "Physics",
+     "topic": "Motion in a straight line",
+     "data": {
+      "columns": [
+       "Distance",
+       "Displacement"
+      ],
+      "rows": [
+       {
+        "aspect": "Kind of quantity",
+        "values": [
+         "Scalar",
+         "Vector"
+        ]
+       },
+       {
+        "aspect": "Depends on",
+        "values": [
+         "The whole path taken",
+         "Only the start and end points"
+        ]
+       },
+       {
+        "aspect": "After a round trip",
+        "values": [
+         "Not zero",
+         "Zero"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "venn",
+   "label": "Venn diagram",
+   "group": "Compare",
+   "what": "Two overlapping circles: what is only in A, only in B, and in both.",
+   "use_when": "Similarities and differences together: arteries and veins, mitosis and meiosis, metals and non-metals.",
+   "beats": "only A, then only B, then what they share",
+   "examples": [
+    {
+     "class": 10,
+     "subject": "Biology",
+     "topic": "Life processes: transportation",
+     "data": {
+      "left": {
+       "title": "Arteries",
+       "items": [
+        "Carry blood away from the heart",
+        "Thick, elastic walls",
+        "Blood under high pressure"
+       ]
+      },
+      "right": {
+       "title": "Veins",
+       "items": [
+        "Carry blood to the heart",
+        "Thin walls",
+        "Have valves"
+       ]
+      },
+      "both": {
+       "items": [
+        "Blood vessels with a smooth inner lining",
+        "Part of the closed circulation"
+       ]
+      }
+     }
+    },
+    {
+     "class": 9,
+     "subject": "Biology",
+     "topic": "The fundamental unit of life",
+     "data": {
+      "left": {
+       "title": "Plant cell",
+       "items": [
+        "Cell wall",
+        "Chloroplasts",
+        "One large vacuole"
+       ]
+      },
+      "right": {
+       "title": "Animal cell",
+       "items": [
+        "Centrioles",
+        "Small vacuoles, or none"
+       ]
+      },
+      "both": {
+       "items": [
+        "Nucleus",
+        "Cell membrane",
+        "Mitochondria",
+        "Cytoplasm"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "flowchart",
+   "label": "Flowchart",
+   "group": "Process",
+   "what": "Boxes joined by arrows, with yes/no decisions. Boxes are colour-coded by group (with a key), and a box with more to say opens when tapped.",
+   "use_when": "A process or method, a chain of causes, a test with decisions, or a sorting/classifying key.",
+   "beats": "one box at a time, with the arrow that leads to it",
+   "examples": [
+    {
+     "class": 10,
+     "subject": "Chemistry",
+     "topic": "Acids, bases and salts",
+     "data": {
+      "title": "Is it an acid, a base or neutral?",
+      "groups": [
+       {
+        "id": "test",
+        "label": "Test",
+        "color": "amber"
+       },
+       {
+        "id": "acid",
+        "label": "Acid",
+        "color": "red"
+       },
+       {
+        "id": "base",
+        "label": "Base",
+        "color": "blue"
+       },
+       {
+        "id": "neutral",
+        "label": "Neutral",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "s",
+        "type": "start",
+        "text": "Put a drop on blue and on red litmus paper",
+        "group": "test",
+        "next": "d1"
+       },
+       {
+        "id": "d1",
+        "type": "decision",
+        "text": "Does blue litmus turn red?",
+        "group": "test",
+        "yes": "acid",
+        "no": "d2"
+       },
+       {
+        "id": "acid",
+        "type": "end",
+        "text": "Acid",
+        "group": "acid",
+        "detail": "e.g. lemon juice, vinegar, dilute HCl. Acids give H⁺ ions in water."
+       },
+       {
+        "id": "d2",
+        "type": "decision",
+        "text": "Does red litmus turn blue?",
+        "group": "test",
+        "yes": "base",
+        "no": "neutral"
+       },
+       {
+        "id": "base",
+        "type": "end",
+        "text": "Base",
+        "group": "base",
+        "detail": "e.g. soap solution, lime water, NaOH. Bases give OH⁻ ions in water."
+       },
+       {
+        "id": "neutral",
+        "type": "end",
+        "text": "Neutral",
+        "group": "neutral",
+        "detail": "e.g. pure water, sugar solution, salt solution."
+       }
+      ]
+     }
+    },
+    {
+     "class": 7,
+     "subject": "Biology",
+     "topic": "Nutrition in animals",
+     "data": {
+      "title": "The path of food",
+      "groups": [
+       {
+        "id": "mech",
+        "label": "Breaking food up",
+        "color": "blue"
+       },
+       {
+        "id": "chem",
+        "label": "Digesting",
+        "color": "purple"
+       },
+       {
+        "id": "abs",
+        "label": "Absorbing",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "m",
+        "text": "Mouth",
+        "group": "mech",
+        "detail": "Teeth chew the food; saliva starts digesting starch.",
+        "next": "o"
+       },
+       {
+        "id": "o",
+        "text": "Oesophagus",
+        "group": "mech",
+        "detail": "Muscle waves push the food down to the stomach.",
+        "next": "st"
+       },
+       {
+        "id": "st",
+        "text": "Stomach",
+        "group": "chem",
+        "detail": "Acid and digestive juice start digesting proteins.",
+        "next": "si"
+       },
+       {
+        "id": "si",
+        "text": "Small intestine",
+        "group": "chem",
+        "detail": "Digestion is completed; the digested food passes into the blood.",
+        "next": "li"
+       },
+       {
+        "id": "li",
+        "type": "end",
+        "text": "Large intestine",
+        "group": "abs",
+        "detail": "Water is absorbed; what is left leaves the body as waste."
+       }
+      ]
+     }
+    },
+    {
+     "class": 9,
+     "subject": "Physics",
+     "topic": "Inertia",
+     "data": {
+      "title": "Why passengers fall forward when a bus brakes",
+      "groups": [
+       {
+        "id": "cause",
+        "label": "What happens",
+        "color": "amber"
+       },
+       {
+        "id": "result",
+        "label": "Result",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "a",
+        "text": "The bus and the passenger move forward together",
+        "group": "cause",
+        "next": "b",
+        "label": "brakes applied"
+       },
+       {
+        "id": "b",
+        "text": "Friction stops the bus, and the passenger's feet with it",
+        "group": "cause",
+        "next": "c",
+        "label": "but"
+       },
+       {
+        "id": "c",
+        "text": "Nothing stops the upper body at that moment",
+        "group": "cause",
+        "next": "e",
+        "label": "so"
+       },
+       {
+        "id": "e",
+        "type": "end",
+        "text": "The passenger falls forward",
+        "group": "result",
+        "detail": "By inertia the upper body keeps moving forward."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "reaction",
+   "label": "Chemical equation",
+   "group": "Chemistry",
+   "what": "A chemical equation written as plain text: formulas with subscripts, names under them, the condition over the arrow, the type of reaction, and a 'Check the balance' table that counts the atoms on each side.",
+   "use_when": "Any question about what reacts and what forms. Write the coefficients; the build refuses an equation that does not balance.",
+   "beats": "reactants, the arrow, the products, then the type and notes",
+   "examples": [
+    {
+     "class": 10,
+     "subject": "Chemistry",
+     "topic": "Chemical reactions and equations",
+     "data": {
+      "equation": "2Mg(s) + O2(g) -> 2MgO(s)",
+      "names": {
+       "Mg": "magnesium",
+       "O2": "oxygen",
+       "MgO": "magnesium oxide"
+      },
+      "over": "heat",
+      "type": "Combination",
+      "notes": [
+       "It burns with a dazzling white flame. The white ash, MgO, turns red litmus blue: a basic oxide."
+      ]
+     }
+    },
+    {
+     "class": 7,
+     "subject": "Science",
+     "topic": "Physical and chemical changes",
+     "data": {
+      "title": "Baking soda and vinegar",
+      "equation": "NaHCO3 + CH3COOH -> CH3COONa + H2O + CO2↑",
+      "names": {
+       "NaHCO3": "baking soda",
+       "CH3COOH": "acetic acid (vinegar)",
+       "CH3COONa": "sodium acetate",
+       "H2O": "water",
+       "CO2": "carbon dioxide: the fizz"
+      },
+      "type": "A chemical change: a gas forms"
+     }
+    },
+    {
+     "class": 10,
+     "subject": "Chemistry",
+     "topic": "Chemical reactions and equations",
+     "data": {
+      "title": "Iron displaces copper",
+      "equation": "Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s)",
+      "names": {
+       "Fe": "iron",
+       "CuSO4": "copper sulphate (blue)",
+       "FeSO4": "iron sulphate (green)",
+       "Cu": "copper"
+      },
+      "type": "Displacement",
+      "notes": [
+       "Iron is more reactive than copper, so it takes copper's place: the blue solution turns green and a brown coat of copper forms on the iron."
+      ]
+     }
+    },
+    {
+     "class": 11,
+     "subject": "Chemistry",
+     "topic": "Equilibrium",
+     "data": {
+      "title": "Making ammonia (Haber process)",
+      "equation": "N2(g) + 3H2(g) <=> 2NH3(g)",
+      "names": {
+       "N2": "nitrogen",
+       "H2": "hydrogen",
+       "NH3": "ammonia"
+      },
+      "over": "Fe, 500 °C",
+      "under": "200 atm",
+      "type": "Reversible (equilibrium)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "figure",
+   "label": "Figure from the figure library",
+   "group": "Figures",
+   "what": "Any figure of the notes' figure library (133 tools): labelled anatomy and cells (numbered for 'identify the part'), the taxonomic hierarchy, binomial names, cycles, graphs, apparatus and more. The library draws it from a few parameters and checks them.",
+   "use_when": "A labelled diagram, or any figure the library already draws. Browse the library at /notes/figures.html; each tool's parameters are in QXFigures.catalog().",
+   "beats": "the whole figure at once",
+   "examples": [
+    {
+     "class": 8,
+     "subject": "Biology",
+     "topic": "Cell: structure and functions",
+     "data": {
+      "title": "A plant cell",
+      "fig": "anatomy",
+      "params": {
+       "base": "plant_cell",
+       "labels": [
+        "cell_wall",
+        "plasma_membrane",
+        "nucleus",
+        "vacuole",
+        "chloroplast",
+        "mitochondrion"
+       ]
+      },
+      "caption": "The same figure with label_mode \"numbers\" makes an 'identify the parts' question."
+     }
+    },
+    {
+     "class": 11,
+     "subject": "Biology",
+     "topic": "Taxonomic categories",
+     "data": {
+      "fig": "taxonomic_hierarchy",
+      "params": {
+       "examples": [
+        {
+         "name": "Mango",
+         "taxa": [
+          "*Mangifera indica*",
+          "*Mangifera*",
+          "Anacardiaceae",
+          "Sapindales",
+          "Dicotyledonae",
+          "Angiospermae",
+          "Plantae"
+         ]
+        }
+       ],
+       "trend": true
+      }
+     }
+    },
+    {
+     "class": 11,
+     "subject": "Biology",
+     "topic": "Cell cycle",
+     "data": {
+      "fig": "cycle",
+      "params": {
+       "stages": [
+        {
+         "id": "g1",
+         "label": "G₁ phase",
+         "weight": 4
+        },
+        {
+         "id": "s",
+         "label": "S phase",
+         "sub": "DNA synthesis",
+         "weight": 4
+        },
+        {
+         "id": "g2",
+         "label": "G₂ phase",
+         "weight": 3
+        },
+        {
+         "id": "m",
+         "label": "M phase",
+         "sub": "mitosis + cytokinesis",
+         "weight": 1,
+         "color": "a"
+        }
+       ],
+       "center": "Cell cycle",
+       "group": {
+        "label": "Interphase",
+        "stages": [
+         "g1",
+         "s",
+         "g2"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

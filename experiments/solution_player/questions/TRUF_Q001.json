@@ -1,0 +1,147 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TRUF_Q001",
+ "source": {
+  "question_id": "758fc47a-11ae-47ef-9167-2eeec5479806",
+  "batch": "exemplar",
+  "subject": "Physics",
+  "question_type": "tof"
+ },
+ "meta": {
+  "title": "A ball tossed up in a moving car",
+  "chip": "Physics · Motion in a Plane · Frames of reference",
+  "subject": "Physics",
+  "chapter": "Motion in a Plane",
+  "subtopic": "Velocity",
+  "class": 11
+ },
+ "question": {
+  "type": "true_false",
+  "stem": [
+   "True or False: As seen by the stationary observer on the footpath, the ball tossed vertically up in the uniformly moving car has no horizontal velocity and moves only vertically."
+  ],
+  "answer": false
+ },
+ "ask": "Does the person on the footpath see the ball go straight up and down?",
+ "plan": "Follow the ball from the moment it is tossed, then compare what the two people see.",
+ "steps": [
+  {
+   "title": "Follow the ball",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "fwd",
+        "label": "Forward motion",
+        "color": "blue"
+       },
+       {
+        "id": "up",
+        "label": "Up and down",
+        "color": "purple"
+       },
+       {
+        "id": "res",
+        "label": "Result",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "a",
+        "text": "Before the toss the ball moves forward with the car, at speed $v$",
+        "group": "fwd",
+        "next": "b",
+        "label": "tossed up"
+       },
+       {
+        "id": "b",
+        "text": "After release no horizontal force acts on it",
+        "group": "fwd",
+        "detail": "Air resistance is ignored, so nothing pushes the ball forward or back.",
+        "next": "c",
+        "label": "so"
+       },
+       {
+        "id": "c",
+        "text": "By inertia it keeps its forward speed $v$",
+        "group": "fwd",
+        "next": "d",
+        "label": "meanwhile"
+       },
+       {
+        "id": "d",
+        "text": "Gravity takes it up and back down",
+        "group": "up",
+        "detail": "Vertically it moves as if thrown straight up: it slows, stops and falls back under $g$.",
+        "next": "e",
+        "label": "together"
+       },
+       {
+        "id": "e",
+        "type": "end",
+        "text": "From the footpath: a parabola",
+        "group": "res",
+        "detail": "Steady forward motion plus up-and-down motion under gravity is projectile motion."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Two people, two views",
+   "blocks": [
+    {
+     "tool": "compare",
+     "data": {
+      "columns": [
+       "Boy in the car",
+       "Person on the footpath"
+      ],
+      "rows": [
+       {
+        "aspect": "Ball's forward motion",
+        "values": [
+         "None: he moves forward with it",
+         "Steady $v$, the car's speed"
+        ]
+       },
+       {
+        "aspect": "Path they see",
+        "values": [
+         "Straight up and down",
+         "A parabola"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "So the statement is false",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The statement describes what the boy in the car sees, not the person on the footpath.",
+       "From the footpath the ball keeps the car's horizontal velocity and moves along a parabola."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "value": "False",
+  "note_label": "The statement, corrected",
+  "note": "As seen from the footpath, the ball keeps the car's horizontal velocity and moves along a parabola."
+ },
+ "mistake": "Mixing up the two observers. Straight up and down is what the boy in the car sees, not the person on the footpath.",
+ "remember": "Anything thrown from a moving vehicle keeps the vehicle's velocity."
+}

@@ -1,0 +1,118 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "OPEN_Q001",
+ "source": {
+  "question_id": "598d4338-5e9e-4a99-9c2f-644dc3492d40",
+  "batch": "exemplar",
+  "subject": "Physics",
+  "question_type": "theory"
+ },
+ "meta": {
+  "title": "The path of a ball tossed in a moving car",
+  "chip": "Physics · Motion in a Plane · Projectile motion",
+  "subject": "Physics",
+  "chapter": "Motion in a Plane",
+  "subtopic": "3.8 Motion in a plane with constant acceleration",
+  "class": 11
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "A boy in an open car moving on a level road with constant speed tosses a ball vertically up relative to the car and catches it back. What is the shape of the ball's trajectory as seen by a stationary boy standing on the footpath? Explain."
+  ],
+  "answer": null
+ },
+ "ask": "What shape is the ball's path for the boy on the footpath, and why?",
+ "plan": "Split the ball's motion into a horizontal part and a vertical part, and look at each from the ground.",
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "steps": [
+  {
+   "title": "Split the motion",
+   "blocks": [
+    {
+     "tool": "compare",
+     "data": {
+      "columns": [
+       "Horizontal",
+       "Vertical"
+      ],
+      "rows": [
+       {
+        "aspect": "Force on the ball",
+        "values": [
+         "None (ignore air)",
+         "Gravity, $mg$ down"
+        ]
+       },
+       {
+        "aspect": "Motion",
+        "values": [
+         "Steady speed $v$, the car's",
+         "Up, stops, falls back"
+        ]
+       },
+       {
+        "aspect": "Position",
+        "values": [
+         "$x = vt$",
+         "$y = ut - \\tfrac{1}{2}gt^2$"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Put the two together",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Steady motion along $x$ together with uniformly accelerated motion along $y$ is projectile motion.",
+       "So from the footpath the ball moves along a parabola."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "And from inside the car?",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The boy in the car moves forward at the same $v$ as the ball, so for him it has no forward motion: it goes straight up and drops back into his hand."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "As seen from the footpath, the ball moves along a parabola.",
+   "When it is released the ball is already moving forward with the car's speed $v$. No horizontal force acts on it afterwards (air resistance neglected), so it keeps this horizontal velocity.",
+   "Vertically it is thrown up with some speed $u$; it slows, stops and falls back under gravity.",
+   "Uniform motion along $x$ ($x = vt$) together with uniformly accelerated motion along $y$ ($y = ut - \\tfrac{1}{2}gt^2$) gives a parabola, as for any projectile.",
+   "The boy in the car moves forward with the ball at the same speed, so for him it only goes straight up and comes back to his hand."
+  ]
+ },
+ "mistake": "Describing what the boy in the car sees (straight up and down) instead of what the person on the footpath sees.",
+ "remember": "Horizontal and vertical motions are independent; steady plus accelerated gives a parabola.",
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "728422717a3a6949ba1e4187dcf24de7",
+  "quantities": {},
+  "tools": [
+   "compare",
+   "text"
+  ]
+ }
+}

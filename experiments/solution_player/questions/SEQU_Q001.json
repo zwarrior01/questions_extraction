@@ -1,0 +1,144 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "SEQU_Q001",
+ "source": {
+  "question_id": "2d09b799-02ac-474d-90da-e685ea8621ef",
+  "batch": "batch_import_6",
+  "subject": "Biology",
+  "question_type": "mcq"
+ },
+ "meta": {
+  "title": "The steps of the herbarium technique",
+  "chip": "Biology · The Living World · Herbarium",
+  "subject": "Biology",
+  "chapter": "The Living World",
+  "subtopic": "1.1 Diversity in the Living World",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Find the correct sequence of various steps of herbarium technique:",
+   "a. Drying  b. Poisoning  c. Collection  d. Labelling  e. Mounting  f. Deposition  g. Stitching"
+  ],
+  "options": [
+   {
+    "text": "c, a, b, e, g, d, f"
+   },
+   {
+    "text": "c, b, d, e, f, g, a",
+    "why_wrong": "Drying (a) cannot come last: the plant must be dried before anything else is done to it."
+   },
+   {
+    "text": "c, a, b, e, g, f, d",
+    "why_wrong": "Deposition (f) before labelling (d): a sheet is labelled before it is stored."
+   },
+   {
+    "text": "c, a, b, g, e, f, d",
+    "why_wrong": "Stitching (g) before mounting (e), and deposition before labelling."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "In what order is a plant turned into a herbarium sheet?",
+ "plan": "Follow one plant from the field to the herbarium cupboard. Each step needs the one before it.",
+ "steps": [
+  {
+   "title": "From the field to the cupboard",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "prep",
+        "label": "Preparing the plant",
+        "color": "green"
+       },
+       {
+        "id": "sheet",
+        "label": "Making the sheet",
+        "color": "blue"
+       },
+       {
+        "id": "store",
+        "label": "Storing",
+        "color": "purple"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "c",
+        "text": "c · Collection",
+        "group": "prep",
+        "detail": "Collect the plant, ideally with flowers or fruits.",
+        "next": "a"
+       },
+       {
+        "id": "a",
+        "text": "a · Drying",
+        "group": "prep",
+        "detail": "Press it between sheets of newspaper to remove the moisture.",
+        "next": "b"
+       },
+       {
+        "id": "b",
+        "text": "b · Poisoning",
+        "group": "prep",
+        "detail": "Treat the dry plant with HgCl₂ against insects and fungi.",
+        "next": "e"
+       },
+       {
+        "id": "e",
+        "text": "e · Mounting",
+        "group": "sheet",
+        "detail": "Place the plant on a herbarium sheet.",
+        "next": "g"
+       },
+       {
+        "id": "g",
+        "text": "g · Stitching",
+        "group": "sheet",
+        "detail": "Stitch or tape it down so it does not move.",
+        "next": "d"
+       },
+       {
+        "id": "d",
+        "text": "d · Labelling",
+        "group": "sheet",
+        "detail": "Write its name, family, place, date and collector.",
+        "next": "f"
+       },
+       {
+        "id": "f",
+        "type": "end",
+        "text": "f · Deposition",
+        "group": "store",
+        "detail": "Store the labelled sheet in the herbarium."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "So the order is",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "c, a, b, e, g, d, f: collect, dry, poison, mount, stitch, label, deposit."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "mistake": "Putting deposition before labelling. A sheet without a label is useless to anyone who opens the herbarium later.",
+ "remember": "Can Dogs Play Music? Some Love Dancing: collect, dry, poison, mount, stitch, label, deposit."
+}

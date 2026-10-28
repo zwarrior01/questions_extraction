@@ -1,0 +1,310 @@
+{
+ "name": "flowchart",
+ "label": "Flowchart",
+ "group": "Process",
+ "what": "Boxes joined by arrows, with yes/no decisions. Boxes are colour-coded by group (with a key), and a box with more to say opens when tapped.",
+ "use_when": "A process or method, a chain of causes, a test with decisions, or a sorting/classifying key.",
+ "beats": "one box at a time, with the arrow that leads to it",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "nodes"
+  ],
+  "properties": {
+   "title": {
+    "type": "string",
+    "maxLength": 80
+   },
+   "groups": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "label",
+      "color"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "color": {
+       "type": "string",
+       "enum": [
+        "blue",
+        "green",
+        "amber",
+        "red",
+        "purple",
+        "grey"
+       ]
+      }
+     }
+    },
+    "minItems": 1,
+    "maxItems": 6
+   },
+   "nodes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "text"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "text": {
+       "type": "string",
+       "maxLength": 90
+      },
+      "detail": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "group": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "start",
+        "step",
+        "decision",
+        "end"
+       ]
+      },
+      "next": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 20
+      },
+      "yes": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "no": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "yes_label": {
+       "type": "string",
+       "maxLength": 12
+      },
+      "no_label": {
+       "type": "string",
+       "maxLength": 12
+      }
+     }
+    },
+    "minItems": 2,
+    "maxItems": 12
+   }
+  }
+ },
+ "examples": [
+  {
+   "class": 10,
+   "subject": "Chemistry",
+   "topic": "Acids, bases and salts",
+   "data": {
+    "title": "Is it an acid, a base or neutral?",
+    "groups": [
+     {
+      "id": "test",
+      "label": "Test",
+      "color": "amber"
+     },
+     {
+      "id": "acid",
+      "label": "Acid",
+      "color": "red"
+     },
+     {
+      "id": "base",
+      "label": "Base",
+      "color": "blue"
+     },
+     {
+      "id": "neutral",
+      "label": "Neutral",
+      "color": "green"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "s",
+      "type": "start",
+      "text": "Put a drop on blue and on red litmus paper",
+      "group": "test",
+      "next": "d1"
+     },
+     {
+      "id": "d1",
+      "type": "decision",
+      "text": "Does blue litmus turn red?",
+      "group": "test",
+      "yes": "acid",
+      "no": "d2"
+     },
+     {
+      "id": "acid",
+      "type": "end",
+      "text": "Acid",
+      "group": "acid",
+      "detail": "e.g. lemon juice, vinegar, dilute HCl. Acids give H⁺ ions in water."
+     },
+     {
+      "id": "d2",
+      "type": "decision",
+      "text": "Does red litmus turn blue?",
+      "group": "test",
+      "yes": "base",
+      "no": "neutral"
+     },
+     {
+      "id": "base",
+      "type": "end",
+      "text": "Base",
+      "group": "base",
+      "detail": "e.g. soap solution, lime water, NaOH. Bases give OH⁻ ions in water."
+     },
+     {
+      "id": "neutral",
+      "type": "end",
+      "text": "Neutral",
+      "group": "neutral",
+      "detail": "e.g. pure water, sugar solution, salt solution."
+     }
+    ]
+   }
+  },
+  {
+   "class": 7,
+   "subject": "Biology",
+   "topic": "Nutrition in animals",
+   "data": {
+    "title": "The path of food",
+    "groups": [
+     {
+      "id": "mech",
+      "label": "Breaking food up",
+      "color": "blue"
+     },
+     {
+      "id": "chem",
+      "label": "Digesting",
+      "color": "purple"
+     },
+     {
+      "id": "abs",
+      "label": "Absorbing",
+      "color": "green"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "m",
+      "text": "Mouth",
+      "group": "mech",
+      "detail": "Teeth chew the food; saliva starts digesting starch.",
+      "next": "o"
+     },
+     {
+      "id": "o",
+      "text": "Oesophagus",
+      "group": "mech",
+      "detail": "Muscle waves push the food down to the stomach.",
+      "next": "st"
+     },
+     {
+      "id": "st",
+      "text": "Stomach",
+      "group": "chem",
+      "detail": "Acid and digestive juice start digesting proteins.",
+      "next": "si"
+     },
+     {
+      "id": "si",
+      "text": "Small intestine",
+      "group": "chem",
+      "detail": "Digestion is completed; the digested food passes into the blood.",
+      "next": "li"
+     },
+     {
+      "id": "li",
+      "type": "end",
+      "text": "Large intestine",
+      "group": "abs",
+      "detail": "Water is absorbed; what is left leaves the body as waste."
+     }
+    ]
+   }
+  },
+  {
+   "class": 9,
+   "subject": "Physics",
+   "topic": "Inertia",
+   "data": {
+    "title": "Why passengers fall forward when a bus brakes",
+    "groups": [
+     {
+      "id": "cause",
+      "label": "What happens",
+      "color": "amber"
+     },
+     {
+      "id": "result",
+      "label": "Result",
+      "color": "green"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "a",
+      "text": "The bus and the passenger move forward together",
+      "group": "cause",
+      "next": "b",
+      "label": "brakes applied"
+     },
+     {
+      "id": "b",
+      "text": "Friction stops the bus, and the passenger's feet with it",
+      "group": "cause",
+      "next": "c",
+      "label": "but"
+     },
+     {
+      "id": "c",
+      "text": "Nothing stops the upper body at that moment",
+      "group": "cause",
+      "next": "e",
+      "label": "so"
+     },
+     {
+      "id": "e",
+      "type": "end",
+      "text": "The passenger falls forward",
+      "group": "result",
+      "detail": "By inertia the upper body keeps moving forward."
+     }
+    ]
+   }
+  }
+ ]
+}

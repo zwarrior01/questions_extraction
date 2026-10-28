@@ -1,0 +1,197 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MTCH_Q001",
+ "source": {
+  "question_id": "d5c2a79c-382f-4a9e-a254-fcc5b351b431",
+  "batch": "sim_lom_0a159ef24f",
+  "subject": "Physics",
+  "question_type": "mtf"
+ },
+ "meta": {
+  "title": "Springs in accelerating frames",
+  "chip": "Physics · Laws of Motion · Pseudo forces",
+  "subject": "Physics",
+  "chapter": "Laws of Motion",
+  "subtopic": "Ideal Springs and Pseudo Forces",
+  "class": 11
+ },
+ "question": {
+  "type": "match",
+  "stem": [
+   "Match the physical situations involving an ideal spring and pseudo forces in Column-I with their correct consequences in Column-II:"
+  ],
+  "columns": {
+   "left_title": "Column I · situation",
+   "right_title": "Column II · consequence",
+   "left": [
+    {
+     "id": "1",
+     "text": "Block on smooth horizontal floor attached to wall by spring, train accelerating forward with $a_0$"
+    },
+    {
+     "id": "2",
+     "text": "Mass $m$ hanging from spring in elevator accelerating upward with $a_0$"
+    },
+    {
+     "id": "3",
+     "text": "Mass $m$ hanging from spring in elevator in free fall ($a_0 = g$ downward)"
+    },
+    {
+     "id": "4",
+     "text": "Spring-mass oscillator inside train moving with uniform velocity (inertial frame)"
+    }
+   ],
+   "right": [
+    {
+     "id": "A",
+     "text": "Effective weight $m(g+a_0)$, static extension $x = m(g+a_0)/k$, period $T = 2\\pi\\sqrt{m/k}$ unchanged"
+    },
+    {
+     "id": "B",
+     "text": "Backward pseudo force $m a_0$, static shift $x = m a_0/k$ (compression/extension), equilibrium displaced"
+    },
+    {
+     "id": "C",
+     "text": "No pseudo force, $T = 2\\pi\\sqrt{m/k}$ unaffected by uniform motion, extension $m g/k$ if vertical"
+    },
+    {
+     "id": "D",
+     "text": "Apparent weight zero, spring returns to natural length $x=0$"
+    }
+   ]
+  },
+  "options": [
+   {
+    "text": "1-B, 2-A, 3-D, 4-C"
+   },
+   {
+    "text": "1-A, 2-B, 3-C, 4-D",
+    "why_wrong": "Gives the horizontal train the lift's $m(g+a_0)$, but gravity does not stretch a horizontal spring."
+   },
+   {
+    "text": "1-D, 2-C, 3-B, 4-A",
+    "why_wrong": "Makes the accelerating train weightless; only free fall leaves the spring slack."
+   },
+   {
+    "text": "1-C, 2-D, 3-A, 4-B",
+    "why_wrong": "Treats the accelerating train like a uniformly moving one; an accelerating frame needs a pseudo force."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "For each situation, what does the spring do?",
+ "plan": "Ask the same question of every frame: is it accelerating?",
+ "steps": [
+  {
+   "title": "One question for every frame",
+   "blocks": [
+    {
+     "tool": "flowchart",
+     "data": {
+      "groups": [
+       {
+        "id": "q",
+        "label": "Ask",
+        "color": "amber"
+       },
+       {
+        "id": "acc",
+        "label": "Accelerating frame",
+        "color": "red"
+       },
+       {
+        "id": "in",
+        "label": "Inertial frame",
+        "color": "green"
+       }
+      ],
+      "nodes": [
+       {
+        "id": "q",
+        "type": "decision",
+        "text": "Is the frame accelerating?",
+        "group": "q",
+        "yes": "add",
+        "no": "real"
+       },
+       {
+        "id": "add",
+        "text": "Add a pseudo force $-m\\vec a_0$ to the real forces",
+        "group": "acc",
+        "detail": "It points opposite to the frame's acceleration and has size $m a_0$.",
+        "next": "spring"
+       },
+       {
+        "id": "real",
+        "type": "end",
+        "text": "Only the real forces: the spring behaves as on the ground",
+        "group": "in"
+       },
+       {
+        "id": "spring",
+        "type": "end",
+        "text": "The spring balances the total: $kx$ = total force",
+        "group": "acc"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Match each situation",
+   "blocks": [
+    {
+     "tool": "compare",
+     "data": {
+      "columns": [
+       "Extra force",
+       "Spring",
+       "Match"
+      ],
+      "rows": [
+       {
+        "aspect": "1 · Train speeding up",
+        "values": [
+         "$m a_0$ backwards",
+         "Shifts by $m a_0/k$",
+         "1-B"
+        ]
+       },
+       {
+        "aspect": "2 · Lift speeding up, going up",
+        "values": [
+         "$m a_0$ down, adds to $mg$",
+         "Stretches by $m(g+a_0)/k$; period unchanged",
+         "2-A"
+        ]
+       },
+       {
+        "aspect": "3 · Lift in free fall",
+        "values": [
+         "$mg$ up, cancels the weight",
+         "Back to natural length",
+         "3-D"
+        ]
+       },
+       {
+        "aspect": "4 · Train at steady speed",
+        "values": [
+         "None",
+         "As on the ground",
+         "4-C"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "mistake": "Using $m(g - a_0)$ for a lift accelerating upward. Speeding up while going up makes things heavier, so the spring stretches more.",
+ "remember": "Accelerating frame: add $-m\\vec a_0$. Steady velocity: nothing changes."
+}

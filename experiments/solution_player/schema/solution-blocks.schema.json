@@ -1,0 +1,302 @@
+{
+  "$comment": "qx-solution 3.2: a theory solution built from explanation tools. Each block's data is checked against explain_tools/<tool>.json by tools/blocks.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "question_id",
+    "meta",
+    "question",
+    "ask",
+    "steps",
+    "answer"
+  ],
+  "properties": {
+    "schema": {
+      "const": "qx-solution"
+    },
+    "schema_version": {
+      "const": "3.2"
+    },
+    "question_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{4}_Q[0-9]{3}$"
+    },
+    "source": {
+      "type": "object"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "chip",
+        "subject"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 90
+        },
+        "chip": {
+          "type": "string",
+          "maxLength": 90
+        },
+        "subject": {
+          "type": "string"
+        },
+        "chapter": {
+          "type": "string"
+        },
+        "subtopic": {
+          "type": "string"
+        },
+        "class": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 12
+        },
+        "model": {
+          "type": "string"
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "stem",
+        "answer"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "mcq",
+            "statements",
+            "assertion_reason",
+            "match",
+            "true_false",
+            "open",
+            "one_word",
+            "fill_blank"
+          ]
+        },
+        "stem": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "image": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "why_wrong": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          }
+        },
+        "columns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "left",
+            "right"
+          ],
+          "properties": {
+            "left_title": {
+              "type": "string"
+            },
+            "right_title": {
+              "type": "string"
+            },
+            "left": {
+              "$ref": "#/$defs/col"
+            },
+            "right": {
+              "$ref": "#/$defs/col"
+            }
+          }
+        },
+        "answer": {
+          "type": [
+            "integer",
+            "boolean",
+            "string",
+            "null"
+          ]
+        },
+        "figure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fig"
+          ],
+          "properties": {
+            "fig": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "ask": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "plan": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "blocks"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/block"
+            }
+          }
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "option": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "note_label": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "model": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      }
+    },
+    "mistake": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "remember": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "concept": {
+      "type": "object"
+    },
+    "computed": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "data"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "pattern": "^[a-z_]+$"
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "col": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 4
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
