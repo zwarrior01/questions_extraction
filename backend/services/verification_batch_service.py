@@ -1584,9 +1584,11 @@ def promote_verified_questions(
                 "media_url": media_url,
                 "is_ai_generated": outer.get("source_kind") != "ncert_exemplar",
                 "is_simulation_only": is_simulation_only,
-                "explanation": escaped_explanation,
+                # Explanations no longer go to questions.explanation (see supabase_service.insert_questions): the
+                # explanation is the published solution in question_solutions; the draft stays as reference only.
+                "explanation": None,
                 "verified": True,
-                "verification_data": vdata,
+                "verification_data": {**vdata, "draft_explanation": escaped_explanation} if escaped_explanation else vdata,
                 "sources": sources,
                 "required_keywords": req_keywords,
                 "difficulty_level": diff_level,

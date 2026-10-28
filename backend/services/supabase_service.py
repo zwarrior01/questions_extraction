@@ -291,9 +291,11 @@ def insert_questions(questions: List[Dict[str, Any]], batch_name: str) -> int:
             "batch": batch_name,
             "media_url": media_url,
             "is_ai_generated": True,
-            "explanation": explanation,
+            # Explanations no longer go to questions.explanation: a question's explanation is its published solution
+            # in question_solutions (experiments/solution_player). The pipeline's draft stays as reference only.
+            "explanation": None,
             "verified": verified,
-            "verification_data": verification_data,
+            "verification_data": {**verification_data, "draft_explanation": explanation} if explanation else verification_data,
             "sources": sources
         }
         db_rows.append(row)

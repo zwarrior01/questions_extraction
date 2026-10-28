@@ -893,7 +893,14 @@ def api_update_explanation(payload: UpdateExplanationRequest):
                     "common_mistake": ""
                 }
                 
-        res = client.table("questions").update({"explanation": explanation}).eq("id", payload.question_id).execute()
+        # questions.explanation is retired: the explanation students see is the published solution in
+        # question_solutions. An edited draft is kept with the question as reference for writing that solution.
+        row = client.table("questions").select("verification_data").eq("id", payload.question_id).execute().data
+        vdata = (row[0].get("verification_data") if row else None) or {}
+        if not isinstance(vdata, dict):
+            vdata = {"previous": vdata}
+        res = client.table("questions").update({"verification_data": {**vdata, "draft_explanation": explanation}}) \
+            .eq("id", payload.question_id).execute()
         return {"status": "success", "data": res.data}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
