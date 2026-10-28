@@ -7,7 +7,7 @@
                 included); '<=>' is checked like '->'
 
    stdin:  [{where, kind: "figure", fig, params} | {where, kind: "equation", equation}]
-   stdout: [{where, error}]   (empty when everything is right)
+   stdout: {errors: [{where, error}], parts: {where: [part ids the drawn figure has, for [[part]] links]}}
 */
 'use strict';
 const path = require('path');
@@ -26,7 +26,9 @@ function figure(it) {
     if (extra.length) return [`"${it.fig}" takes no param ${extra.map(k => `"${k}"`).join(', ')} (it takes: ${Object.keys(t.params).join(', ')})`];
     const errs = F.validate(it.fig, params);
     if (errs.length) return errs.map(e => `${it.fig}: ${e}`);
-    try { F.render(it.fig, params); } catch (e) { return [`${it.fig} does not draw: ${e.message}`]; }
+    let svg;
+    try { svg = F.render(it.fig, params, { id: 'f' }); } catch (e) { return [`${it.fig} does not draw: ${e.message}`]; }
+    parts[it.where] = [...new Set([...svg.matchAll(/data-figpart="f:([^"]+)"/g)].map(m => m[1]))];
     return [];
 }
 
@@ -42,6 +44,7 @@ function equation(it) {
     return [];
 }
 
+const parts = {};
 let input = '';
 process.stdin.on('data', d => { input += d; });
 process.stdin.on('end', () => {
@@ -50,5 +53,5 @@ process.stdin.on('end', () => {
         const errs = it.kind === 'figure' ? figure(it) : equation(it);
         errs.forEach(error => out.push({ where: it.where, error }));
     }
-    process.stdout.write(JSON.stringify(out));
+    process.stdout.write(JSON.stringify({ errors: out, parts }));
 });

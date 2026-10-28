@@ -7,8 +7,11 @@
                  say opens when tapped ("Expand all" opens every box)
      reaction    a chemical equation: formulas with their names, the condition over the arrow, the type of reaction,
                  and "Check the balance" (atoms on each side, counted by chem-core.js)
-     figure      any figure of the notes' figure library (QXFigures: labelled anatomy, cells, cycles, the taxonomic
-                 hierarchy, graphs, apparatus ...), drawn from its tool name and params
+
+   A figure is not a tool: like a numerical, a solution pins ONE figure (spec.figure: any tool of the notes' figure
+   library, QXFigures) in the sticky stage while the steps scroll, and a step may change its params (step.figure).
+   Words in any text link to the figure's parts: [[nucleus|the round body]] or [[nucleus]]. The newest beat lights
+   the parts it names; tapping a word or a part lights both. stage() draws it; the player drives it.
 
    The formats (and examples) are in experiments/solution_player/explain_tools/<tool>.json; the build checks every
    block against them, figures with QXFigures.validate and equations with chem-core, so a renderer trusts its data.
@@ -25,7 +28,9 @@
     const km = (s, display) => window.katex
         ? katex.renderToString(s, { throwOnError: false, strict: 'ignore', displayMode: !!display })
         : `<code>${esc(s)}</code>`;
-    const inline = t => String(t ?? '').split('$').map((p, i) => i % 2 ? km(p) : esc(p)).join('');
+    // [[part|words]] links words to a part of the pinned figure ([[part]] shows the part's name)
+    const links = t => t.replace(/\[\[([a-z0-9_-]+)(?:\|([^\]]+))?\]\]/g, (m, p, w) => `<span class="fl" data-part="${p}" tabindex="0">${w || p.replace(/[_-]/g, ' ')}</span>`);
+    const inline = t => String(t ?? '').split('$').map((p, i) => i % 2 ? km(p) : links(esc(p))).join('');
     const lbl = (t, cls = '') => `<span class="tl-lbl ${cls}">${esc(t)}</span>`;
     const li = xs => xs.map(x => `<li>${inline(x)}</li>`).join('');
     const COLORS = ['c1', 'c2', 'c3'];
@@ -127,14 +132,59 @@
             ${balance(d.equation)}`;
     };
 
-    /* ---------------------------------------------------------------- figure (the notes' figure library) */
-    // a figure fits the column; Enlarge opens it full screen, where its small labels can be read
+    /* ---------------------------------------------------------------- the pinned figure (the notes' figure library) */
+    // a figure fits its frame; Enlarge opens it full screen, where its small labels can be read
     const zoom = '<button type="button" class="sf-zoom">⤢ Enlarge</button>';
-    R.figure = d => {
-        const F = window.QXFigures;
-        const art = F ? F.renderSafe(d.fig, d.params || {}, { id: `sf${++uid}-${d.fig}` }) : '<p class="fig-missing">The figure library did not load.</p>';
-        return `<figure class="bt sf"><div class="sf-art">${art}</div>${zoom}${d.caption ? `<figcaption>${inline(d.caption)}</figcaption>` : ''}</figure>`;
-    };
+    const draw = (f, id) => (window.QXFigures ? QXFigures.renderSafe(f.fig, f.params || {}, { id }) : '<p class="fig-missing">The figure library did not load.</p>');
+    // stage(host, spec): the figure of spec.figure in the sticky stage. step(i) shows step i's version (its params
+    // merged over the base), light(parts) lights those parts and the words that name them.
+    function stage(host, S) {
+        const id = 'stage-fig';
+        let shown = null, lit = [];
+        const paramsFor = i => Object.assign({}, S.figure.params || {}, ((S.steps[i] || {}).figure || {}).params || {});
+        function step(i) {
+            const key = i == null ? 'base' : JSON.stringify(paramsFor(i));
+            if (key === shown) return;
+            shown = key;
+            host.innerHTML = `<div class="sf-art sf-stage">${draw({ fig: S.figure.fig, params: i == null ? S.figure.params : paramsFor(i) }, id)}</div>${zoom}`;
+            light(lit);
+        }
+        function light(parts, from) {
+            lit = parts || [];
+            const svg = host.querySelector('svg');
+            if (svg) {
+                svg.querySelectorAll('[data-figpart]').forEach(n => n.classList.toggle('lit', lit.includes(n.dataset.figpart.split(':').pop())));
+                svg.classList.toggle('has-lit', lit.length > 0);
+            }
+            document.querySelectorAll('.fl').forEach(n => n.classList.toggle('on', lit.includes(n.dataset.part) && (!from || from.contains(n))));
+        }
+        host.addEventListener('click', e => {
+            const p = e.target.closest('[data-figpart]');
+            if (p) light([p.dataset.figpart.split(':').pop()]);
+        });
+        current = { step, light, focus() {}, setLayers() {} };
+        step(null);
+        return current;
+    }
+    let current = null;
+    // the question's own figure (e.g. numbered parts to identify)
+    const figureHtml = f => `<div class="sf q-fig"><div class="sf-art">${draw(f, `qf-${f.fig}`)}</div>${zoom}</div>`;
+    function enlarge(btn) {
+        const art = btn.parentElement.querySelector('.sf-art');
+        const ov = document.createElement('div');
+        ov.className = 'sf-ov';
+        ov.setAttribute('role', 'dialog');
+        ov.setAttribute('aria-modal', 'true');
+        ov.setAttribute('aria-label', 'Figure, enlarged');
+        ov.innerHTML = `<div class="sf-ov-bar"><span>Scroll or pinch to look closer</span><button type="button" class="sf-ov-x">Close ✕</button></div><div class="sf-ov-art">${art.innerHTML}</div>`;
+        const close = () => { ov.remove(); document.documentElement.classList.remove('sf-lock'); removeEventListener('keydown', onKey); btn.focus(); };
+        const onKey = e => { if (e.key === 'Escape') close(); };
+        ov.querySelector('.sf-ov-x').addEventListener('click', close);
+        addEventListener('keydown', onKey);
+        document.body.appendChild(ov);
+        document.documentElement.classList.add('sf-lock');
+        ov.querySelector('.sf-ov-x').focus();
+    }
 
     /* ---------------------------------------------------------------- loading */
     const FIG_FILES = ['figures.js', 'figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js',
@@ -174,24 +224,6 @@
         return `<div class="tool tool-${b.tool}${opts.static ? ' static' : ''}">${t}${r(b.data)}</div>`;
     }
     const blocksHtml = (bs, opts) => bs.map(b => html(b, opts)).join('');
-    // the question's own figure (e.g. numbered parts to identify)
-    const figureHtml = f => `<div class="sf q-fig"><div class="sf-art">${window.QXFigures ? QXFigures.renderSafe(f.fig, f.params || {}, { id: `qf-${f.fig}` }) : ''}</div>${zoom}</div>`;
-    function enlarge(btn) {
-        const art = btn.parentElement.querySelector('.sf-art');
-        const ov = document.createElement('div');
-        ov.className = 'sf-ov';
-        ov.setAttribute('role', 'dialog');
-        ov.setAttribute('aria-modal', 'true');
-        ov.setAttribute('aria-label', 'Figure, enlarged');
-        ov.innerHTML = `<div class="sf-ov-bar"><span>Scroll or pinch to look closer</span><button type="button" class="sf-ov-x">Close ✕</button></div><div class="sf-ov-art">${art.innerHTML}</div>`;
-        const close = () => { ov.remove(); document.documentElement.classList.remove('sf-lock'); removeEventListener('keydown', esc); btn.focus(); };
-        const esc = e => { if (e.key === 'Escape') close(); };
-        ov.querySelector('.sf-ov-x').addEventListener('click', close);
-        addEventListener('keydown', esc);
-        document.body.appendChild(ov);
-        document.documentElement.classList.add('sf-lock');
-        ov.querySelector('.sf-ov-x').focus();
-    }
     function sync(root) {
         root.querySelectorAll('.tool').forEach(t => t.querySelectorAll('.bt2').forEach(x => {
             const p = t.querySelector(`.bt[data-g="${x.dataset.g}"]`);
@@ -203,6 +235,8 @@
     document.addEventListener('click', e => {
         const z = e.target.closest('.sf-zoom');
         if (z) { enlarge(z); return; }
+        const w = e.target.closest('.fl');
+        if (w && current) { current.light([w.dataset.part], null); return; }
         const x = e.target.closest('.fc-x');
         if (x) {
             x.setAttribute('aria-expanded', String(x.getAttribute('aria-expanded') !== 'true'));
@@ -219,5 +253,6 @@
         }
     });
     document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('rx-b')) remeasure(); }, true);
-    window.QXTools = { html, blocksHtml, figureHtml, ready, sync, names: Object.keys(R), notes: '../notes/', inline, km, esc };
+    document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('.fl'); if (w && (e.key === 'Enter' || e.key === ' ') && current) { e.preventDefault(); current.light([w.dataset.part], null); } });
+    window.QXTools = { html, blocksHtml, figureHtml, stage, ready, sync, names: Object.keys(R), notes: '../notes/', inline, km, esc };
 })();

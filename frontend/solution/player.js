@@ -55,37 +55,38 @@
         (ln.why ? `<p class="why">${inline(ln.why)}</p>` : '') + QXMoves.eqHtml(ln.chunks, km)).join('');
 
     /* ---------------------------------------------------------------- theory (schema 3.2, T set): explanation tools */
+    const tinline = t => QXTools.inline(t);   // also links [[part|words]] to the pinned figure
     function questionHtml() {
         const q = S.question, picked = +qp.get('picked'), o = q.options || [];
         const pick = (i, body) => `<li class="${picked === i + 1 ? 'picked' : ''}"><span>(${i + 1})</span><span class="ot">${body}</span></li>`;
         const long = o.some(x => x.text.length > 28) ? ' long' : '';
-        const opts = o.length ? `<ol class="opts${long}">${o.map((x, i) => pick(i, inline(x.text))).join('')}</ol>` : '';
+        const opts = o.length ? `<ol class="opts${long}">${o.map((x, i) => pick(i, tinline(x.text))).join('')}</ol>` : '';
         const img = (q.image ? `<img class="qimg" src="${esc(q.image)}" alt="Figure for the question">` : '') + (q.figure ? QXTools.figureHtml(q.figure) : '');
         if (q.type === 'true_false') return img + `<ol class="opts">${['True', 'False'].map((t, i) => pick(i, t)).join('')}</ol>`;
-        const c = q.columns, col = (t, xs) => `<div><span class="lbl">${esc(t)}</span><ol>${xs.map(x => `<li><b>${esc(x.id)}</b><span>${inline(x.text)}</span></li>`).join('')}</ol></div>`;
+        const c = q.columns, col = (t, xs) => `<div><span class="lbl">${esc(t)}</span><ol>${xs.map(x => `<li><b>${esc(x.id)}</b><span>${tinline(x.text)}</span></li>`).join('')}</ol></div>`;
         return img + (c ? `<div class="cols">${col(c.left_title || 'Column I', c.left)}${col(c.right_title || 'Column II', c.right)}</div>` : '') + opts;
     }
     function askHtml() {
         return `<section class="blk given" data-fig="given">
-            <div class="gf"><span class="lbl">Asked</span><span class="gv ask">${inline(S.ask)}</span></div>
-            ${S.plan ? `<p class="plan">${inline(S.plan)}</p>` : ''}</section>`;
+            <div class="gf"><span class="lbl">Asked</span><span class="gv ask">${tinline(S.ask)}</span></div>
+            ${S.plan ? `<p class="plan">${tinline(S.plan)}</p>` : ''}</section>`;
     }
     function toolsAnswerHtml() {
         const picked = +qp.get('picked') || 0, q = S.question, A = S.answer;
         const head = lbl => `<section class="blk answer" data-fig="final" id="answer"><span class="lbl">${lbl}</span>`;
-        const note = A.note ? `<p class="sub">${esc(A.note_label || 'Note')}</p><p class="corr">${inline(A.note)}</p>` : '';
-        if (A.model) return head('Model answer · write it like this') + `<ol class="model">${A.model.map(t => `<li>${inline(t)}</li>`).join('')}</ol>${note}</section>`;
+        const note = A.note ? `<p class="sub">${esc(A.note_label || 'Note')}</p><p class="corr">${tinline(A.note)}</p>` : '';
+        if (A.model) return head('Model answer · write it like this') + `<ol class="model">${A.model.map(t => `<li>${tinline(t)}</li>`).join('')}</ol>${note}</section>`;
         if (q.type === 'true_false') {
             const key = q.answer ? 1 : 2;
             return head('Answer') + `<div class="ans txt">${esc(A.value)}${picked ? `<span class="opt">${picked === key ? 'your pick ✓' : 'not your pick'}</span>` : ''}</div>${note}</section>`;
         }
-        if (!q.options) return head('Answer') + `<div class="ans txt">${inline(A.value)}</div>${note}</section>`;
+        if (!q.options) return head('Answer') + `<div class="ans txt">${tinline(A.value)}</div>${note}</section>`;
         const key = q.answer;
         const rows = q.options.map((o, i) => ({ n: i + 1, o })).filter(r => r.o.why_wrong);
         rows.sort((a, b) => (b.n === picked) - (a.n === picked));
-        return head('Answer') + `<div class="ans txt">${inline(q.options[key - 1].text)}<span class="opt">option (${key})${picked === key ? ' · your pick ✓' : ''}</span></div>${note}
+        return head('Answer') + `<div class="ans txt">${tinline(q.options[key - 1].text)}<span class="opt">option (${key})${picked === key ? ' · your pick ✓' : ''}</span></div>${note}
             ${rows.length ? `<p class="sub">Why not the others</p><ul class="whys">${rows.map(r => `<li class="${r.n === picked ? 'mine' : ''}">
-                <b>(${r.n})</b> ${inline(r.o.text)}${r.n === picked ? ' <em>your pick</em>' : ''}<p class="wt">${inline(r.o.why_wrong)}</p></li>`).join('')}</ul>` : ''}</section>`;
+                <b>(${r.n})</b> ${tinline(r.o.text)}${r.n === picked ? ' <em>your pick</em>' : ''}<p class="wt">${tinline(r.o.why_wrong)}</p></li>`).join('')}</ul>` : ''}</section>`;
     }
     const toolsFullHtml = () => `<details class="full"><summary>All the steps in one place</summary>${S.steps.map(st =>
         `<div class="fw"><b>${esc(st.title)}</b>${QXTools.blocksHtml(st.blocks, { static: true })}</div>`).join('')}</details>`;
@@ -125,8 +126,8 @@
     function endHtml() {
         const c = S.concept;
         return `<section class="blk end" data-fig="final">
-            ${S.mistake ? `<div class="note bad"><span class="lbl">Common mistake</span><p>${inline(S.mistake)}</p></div>` : ''}
-            ${S.remember ? `<div class="note good"><span class="lbl">Remember</span><p>${inline(S.remember)}</p></div>` : ''}
+            ${S.mistake ? `<div class="note bad"><span class="lbl">Common mistake</span><p>${(T ? QXTools.inline : inline)(S.mistake)}</p></div>` : ''}
+            ${S.remember ? `<div class="note good"><span class="lbl">Remember</span><p>${(T ? QXTools.inline : inline)(S.remember)}</p></div>` : ''}
             ${c ? `<button type="button" class="concept-go">▶ Still unsure? Rewatch “${esc(c.label)}”${c.at ? ` · ${esc(S.meta.model || 'model')} video ${esc(c.at)}` : ''}</button>` : ''}
             ${T ? toolsFullHtml() : `<details class="full"><summary>Full working</summary>${S.steps.map((st, i) => `<div class="fw">${C.steps[i].lines.map(ln => `<div class="eq">${pieces(ln.chunks, true)}</div>`).join('')}</div>`).join('')}</details>`}
             </section>`;
@@ -163,7 +164,10 @@
             b.appendChild(room);
             b._room = room;
         });
-        if (S.figure) {
+        if (T && S.figure && window.QXTools) {   // theory: a figure of the notes' library, pinned like a numerical's
+            fig = QXTools.stage($('#fig', app), S);
+            $('.stage', app).classList.add('has-sfig');
+        } else if (S.figure) {
             fig = QXSolFig.create($('#fig', app), S.figure, C.figure);
             fig.setLayers(layersFor(null));
             fig.onPick(q => { focus([q]); ping(q); });
@@ -187,6 +191,7 @@
     // on the step that reveals the answer, the answer labels wait for its last piece
     function showLayers(b) {
         if (!fig) return;
+        if (T) { fig.step(b && b.dataset.fig === 'step' ? +b.dataset.step : null); partsLight(b); return; }
         let ls = layersFor(b);
         if (b && b._units && +b.dataset.step === C.reveal_step && +b.dataset.shown < b._units.length)
             ls = ls.filter(l => !((C.layers || {}).answer || []).includes(l));
@@ -256,6 +261,10 @@
     /* ---------------------------------------------------------------- scroll */
     function readingLine() {
         if (innerWidth >= 900) return innerHeight * 0.5;
+        if (T && fig) {   // theory with a pinned figure: measure from where the stage sticks, so 'Next' lands in one go
+            const b = (document.body.classList.contains('embed') ? 0 : 44) + $('.stage').offsetHeight;
+            return b + (innerHeight - b) * 0.38;
+        }
         const st = $('.stage');
         const b = st && !st.hidden ? st.getBoundingClientRect().bottom : 60;
         return b + (innerHeight - b) * 0.38;
@@ -344,6 +353,14 @@
         if (n === +b.dataset.shown) return;
         b.dataset.shown = String(n);
         QXTools.sync(b);
+        if (b === blocks[active]) partsLight(b);
+    }
+    // theory with a pinned figure: the newest beat on screen lights the parts its words name
+    function partsLight(b) {
+        if (!T || !fig) return;
+        const u = b && b._units ? b._units.filter(x => x.classList.contains('in')).pop() : null;
+        const ws = u ? [...u.querySelectorAll('.fl')] : [];
+        fig.light([...new Set(ws.map(w => w.dataset.part))], u);
     }
     function rest(b) {
         const p = b._units ? b._units.filter(u => u.classList.contains('in') && qsOf(u).length).pop() : null;

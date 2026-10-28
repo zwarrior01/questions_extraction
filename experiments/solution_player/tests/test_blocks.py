@@ -66,10 +66,14 @@ broken("TRUF_Q001", "a colour the flowchart does not have", lambda s: blk(s, 0)[
 broken("MTCH_Q001", "a decision without 'no'", lambda s: blk(s, 0)["nodes"][0].pop("no"), "needs 'yes' and 'no'")
 broken("MTCH_Q001", "a match question without columns", lambda s: s["question"].pop("columns"), "needs its two columns")
 broken("OPEN_Q001", "a written answer with no model answer", lambda s: s["answer"].pop("model"), "needs a model answer")
-broken("HIER_Q001", "a figure tool that does not exist", lambda s: blk(s, 0).update(fig="hierarchy"), 'no figure tool called "hierarchy"')
-broken("HIER_Q001", "a figure param the tool does not take", lambda s: blk(s, 0)["params"].update(ranks_shown=7), 'takes no param "ranks_shown"')
-broken("LABL_Q001", "a part the drawing does not have", lambda s: blk(s, 0)["params"]["labels"].append("nucleuss"), '"nucleuss" is not a part of plant_cell')
+broken("HIER_Q001", "a figure tool that does not exist", lambda s: s["figure"].update(fig="hierarchy"), 'no figure tool called "hierarchy"')
+broken("HIER_Q001", "a figure param the tool does not take", lambda s: s["figure"]["params"].update(ranks_shown=7), 'takes no param "ranks_shown"')
+broken("LABL_Q001", "a part the drawing does not have", lambda s: s["figure"]["params"]["labels"].append("nucleuss"), '"nucleuss" is not a part of plant_cell')
+broken("LABL_Q001", "a step's figure params that do not draw", lambda s: s["steps"][2]["figure"]["params"].update(label_mode="letters"), "label_mode")
 broken("LABL_Q001", "a question figure with a wrong base", lambda s: s["question"]["figure"]["params"].update(base="plant_cel"), "base must be one of")
+broken("LABL_Q001", "a word linked to a part the figure lacks", lambda s: blk(s, 0)["lines"].append("See the [[centriole]]."), "the figure has no part 'centriole'")
+broken("CONC_Q001", "a word link with no pinned figure", lambda s: blk(s, 1)["lines"].append("See the [[nucleus]]."), "need a pinned figure")
+broken("CONC_Q001", "a step that changes a figure that is not there", lambda s: s["steps"][0].update(figure={"params": {}}), "pins none")
 broken("DEFN_Q001", "a step with no blocks", lambda s: s["steps"][0].update(blocks=[]), "at least 1")
 
 

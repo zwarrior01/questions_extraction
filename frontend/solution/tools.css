@@ -104,6 +104,18 @@ svg.vn { display: block; width: 100%; max-width: 330px; margin: 0 auto; }
 .rx-b th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .rx-b td:last-child { color: var(--given); font-weight: 700; }
 
+/* words linked to a part of the pinned figure: [[part|words]] */
+.fl { border-bottom: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 2px; cursor: pointer; transition: background-color .25s, border-color .25s; }
+.fl.on { background: var(--accent-bg); border-bottom-color: var(--accent); }
+.fl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the pinned figure in the stage (like a numerical's); its lit parts glow, the rest fade (figures.css) */
+.stage.has-sfig .fig { display: block; position: relative; }
+.stage.has-sfig .tip { display: none; }
+.sf-stage svg { display: block; width: 100%; height: auto; max-height: 27vh; margin: 0 auto; }
+.sf-stage svg [data-figpart].lit { filter: drop-shadow(0 0 3px var(--marker-lit, rgba(255, 190, 40, .75))); }
+.stage .sf-zoom { position: absolute; right: 0; bottom: 2px; margin: 0; padding: 2px 10px; font-size: 12px; opacity: .92; }
+@media (min-width: 900px) { .sf-stage svg { max-height: 64vh; } }
+
 /* figure (the notes' figure library; figures.css gives it its own colour tokens) */
 .sf { margin: 0; }
 .sf-art svg, .q-fig svg { display: block; width: 100%; height: auto; max-height: 62vh; }

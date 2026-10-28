@@ -4,21 +4,25 @@ with schema_version 3.2 here; numericals (3.0) never reach this file.
     $PY tools/solspec.py build DEFN_Q001        # same command as for a numerical
     $PY tools/blocks.py catalog                 # check every tool's examples, write frontend/solution/data/tools.json
 
-A solution is a few steps; each step is a few blocks {"tool": name, "data": {...}}. Six tools, picked freely (the
-question type does not decide them): text, compare, venn, flowchart, reaction, figure. Their formats and examples
-are in explain_tools/<name>.json; the page draws them with frontend/solution/tools.js. 'figure' is any figure of
-the notes' figure library (frontend/notes/figures*.js), so labelled diagrams reuse what the notes already draw.
+A solution is a few steps; each step is a few blocks {"tool": name, "data": {...}}. Five tools, picked freely (the
+question type does not decide them): text, compare, venn, flowchart, reaction. Their formats and examples are in
+explain_tools/<name>.json; the page draws them with frontend/solution/tools.js.
+
+A figure works like a numerical's: the spec pins ONE figure (spec.figure = any tool of the notes' figure library,
+frontend/notes/figures*.js) in the sticky stage, a step may change its params (step.figure.params), and words in any
+text link to its parts with [[part|words]]. The question may carry its own figure too (question.figure).
 
 The checks never look at how the question is worded:
   1. schema    the spec matches schema/solution-blocks.schema.json, and each block's data matches its tool's format
                (text lengths are capped so every tool fits a phone)
   2. tools     flowchart links point at real boxes, every box can be reached, groups exist; a compare row has one
-               value per column; a figure's params are right (checked by the figure library itself) and it draws;
-               an equation's formulas parse and it balances as written (checked by chem-core.js) -- both through
+               value per column; an equation's formulas parse and it balances as written (chem-core.js)
+  3. figure    the figure's params are right (checked by the figure library itself) and it draws, at every step;
+               every [[part]] link names a part the drawn figure has. Equations and figures go through
                tools/check_node.js, so the page's own code decides
-  3. answer    the answer agrees with the question's key: the keyed option, True/False, the expected word, or (for a
+  4. answer    the answer agrees with the question's key: the keyed option, True/False, the expected word, or (for a
                written answer) a model answer
-  4. tex       $ pairs up and braces balance in every text
+  5. tex       $ pairs up and braces balance in every text
 """
 import json
 import os
@@ -36,7 +40,7 @@ TOOLS = os.path.join(ROOT, "explain_tools")
 PAGE = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "frontend", "solution")
 BUILD_VERSION = "solspec-3.2"
 OPTION_TYPES = {"mcq", "statements", "assertion_reason", "match"}
-GROUPS = ["Explain", "Compare", "Process", "Chemistry", "Figures"]
+GROUPS = ["Explain", "Compare", "Process", "Chemistry"]
 
 
 def catalog():
@@ -108,27 +112,44 @@ def check_block(b, tools, rep, where, node_items):
         return
     if b["tool"] in TOOL_RULES:
         TOOL_RULES[b["tool"]](b["data"], rep, f"{where}.data")
-    if b["tool"] == "figure":
-        node_items.append({"where": f"{where}.data", "kind": "figure", "fig": b["data"]["fig"], "params": b["data"].get("params", {})})
     if b["tool"] == "reaction":
         node_items.append({"where": f"{where}.data.equation", "kind": "equation", "equation": b["data"]["equation"]})
 
 
 def check_node(items, rep):
-    """Figures and equations, judged by the page's own JavaScript (tools/check_node.js)."""
+    """Figures and equations, judged by the page's own JavaScript (tools/check_node.js). Returns each drawn figure's parts."""
     if not items:
-        return
+        return {}
     try:
         out = subprocess.run(["node", os.path.join(HERE, "check_node.js")], input=json.dumps(items),
                              capture_output=True, text=True, timeout=120)
     except FileNotFoundError:
         rep.err("figures", "node is not installed; it is needed to check figures and equations")
-        return
+        return {}
     if out.returncode:
         rep.err("figures", f"tools/check_node.js failed: {out.stderr.strip()[-300:]}")
-        return
-    for e in json.loads(out.stdout):
+        return {}
+    res = json.loads(out.stdout)
+    for e in res["errors"]:
         rep.err(e["where"], e["error"])
+    return res["parts"]
+
+
+LINK = re.compile(r"\[\[([a-z0-9_-]+)(?:\|[^\]]+)?\]\]")
+
+
+def check_links(spec, parts, rep):
+    """Every [[part]] names a part of the pinned figure (at any of its steps)."""
+    have = set().union(*parts.values()) if parts else set()
+    found = [(w, m) for w, s in strings(spec, "") for m in LINK.findall(s)]
+    if found and "figure" not in spec:
+        rep.err(found[0][0], "[[...]] links need a pinned figure (spec.figure)")
+        return
+    for w, m in found:
+        if parts and m not in have:
+            rep.err(w, f"[[{m}]]: the figure has no part '{m}' (parts: {', '.join(sorted(have))})")
+    if found:
+        rep.note(f"{len(found)} word links to the figure's parts")
 
 
 # ---------------------------------------------------------------- 3. answer
@@ -221,7 +242,18 @@ def run_checks(spec, name):
     qf = spec["question"].get("figure")
     if qf:
         node_items.append({"where": "question.figure", "kind": "figure", "fig": qf["fig"], "params": qf.get("params", {})})
-    check_node(node_items, rep)
+    f = spec.get("figure")
+    stage = []
+    if f:   # the pinned figure as it is at the start and at every step that changes it
+        stage.append({"where": "figure", "kind": "figure", "fig": f["fig"], "params": f.get("params", {})})
+        for i, st in enumerate(spec["steps"]):
+            if "figure" in st:
+                stage.append({"where": f"steps[{i}].figure", "kind": "figure", "fig": f["fig"],
+                              "params": {**f.get("params", {}), **st["figure"].get("params", {})}})
+    elif any("figure" in st for st in spec["steps"]):
+        rep.err("steps", "a step changes the figure, but the spec pins none (spec.figure)")
+    parts = check_node(node_items + stage, rep)
+    check_links(spec, {k: v for k, v in parts.items() if k == "figure" or k.endswith(".figure") and k != "question.figure"}, rep)
     check_answer(spec, rep)
     tex_lint(spec, rep)
     rep.note(f"tools: {', '.join(dict.fromkeys(used))}")

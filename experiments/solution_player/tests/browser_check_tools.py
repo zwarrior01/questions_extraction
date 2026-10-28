@@ -77,7 +77,7 @@ def run(p, qid, size, theme):
     check(page.evaluate(BEATS_IN) == 0, "no beat shows before its step is reached")
 
     kinds = page.evaluate("[...document.querySelectorAll('.blk')].map(b => b.dataset.fig)")
-    seen, prev_in, prev_act, skipped, shot_k = [], 0, -1, [], 0
+    seen, prev_in, prev_act, skipped, shot_k, bad_light = [], 0, -1, [], 0, []
     page.click(".g-btn")   # 'Show': to the first block
     page.wait_for_timeout(250)
     for tap in range(total + len(kinds) + 10):
@@ -85,6 +85,12 @@ def run(p, qid, size, theme):
         now = page.evaluate(BEATS_IN)
         if act == prev_act and now - prev_in > 1:
             skipped.append((act, prev_in, now))
+        if spec.get("figure") and kinds[act] == "step":
+            want = page.evaluate("""() => { const b = document.querySelectorAll('.blk')[%s]; const u = [...b.querySelectorAll('.bt.in')].pop();
+                return u ? [...new Set([...u.querySelectorAll('.fl')].map(w => w.dataset.part))].sort() : []; }""" % act)
+            got = page.evaluate("[...new Set([...document.querySelectorAll('.stage svg [data-figpart].lit')].map(n => n.dataset.figpart.split(':').pop()))].sort()")
+            if want and not set(want) <= set(got):
+                bad_light.append((tap, want, got))
         if not page.evaluate(PARTNERS):
             check(False, f"tap {tap}: a picture part shows without its beat")
         seen.append(act)
@@ -97,6 +103,8 @@ def run(p, qid, size, theme):
         page.click(".next")
         page.wait_for_timeout(260)
     check(not skipped, f"Next shows beats one at a time {skipped or ''}")
+    if spec.get("figure"):
+        check(not bad_light, f"each line lights the figure parts it names {bad_light[:2]}")
     order = [s for i, s in enumerate(seen) if not i or s != seen[i - 1]]
     check(order == sorted(order) and set(order) >= set(range(1, len(kinds))), f"Next walks every block in order ({len(seen)} taps)")
     check(page.evaluate(BEATS_IN) == total, f"every beat is in at the end ({page.evaluate(BEATS_IN)}/{total})")
@@ -126,16 +134,24 @@ def run(p, qid, size, theme):
         check(tool.locator(".fc-x[aria-expanded='false']").count() == 0, "Expand all opens every box")
         page.locator(".flow .step .fc-all").first.click()
         check(tool.locator(".fc-x[aria-expanded='true']").count() == 0, "Collapse all closes them")
-    if page.locator(".flow .step .tool-figure, .qcard .q-fig").count():
-        check(page.locator(".fig-missing").count() == 0, "every figure from the library draws")
-        zb = page.locator(".flow .step .sf-zoom, .qcard .sf-zoom").first
-        zb.scroll_into_view_if_needed()
+    if spec["question"].get("figure"):
+        check(page.locator(".qcard .q-fig svg").count() == 1, "the question shows its own figure")
+    if spec.get("figure"):
+        check(page.locator(".stage.has-sfig svg[data-fig]").count() == 1 and page.is_visible(".stage"), "the figure is pinned in the stage")
+        check(page.locator(".fig-missing").count() == 0, "the figure from the library draws")
+        # the beat that names a part lights it in the figure
+        w = page.locator(".flow .step .fl").first
+        part = w.get_attribute("data-part")
+        w.scroll_into_view_if_needed()
+        page.wait_for_timeout(400)   # let the page finish its own scroll update first
+        w.click()
+        lit = page.evaluate("p => [...document.querySelectorAll('.stage svg [data-figpart].lit')].map(n => n.dataset.figpart.split(':').pop())", part)
+        check(lit == [part] or part in lit, f"tapping a linked word lights its part ({part})")
+        zb = page.locator(".stage .sf-zoom")
         zb.click()
         check(page.locator(".sf-ov svg").count() == 1, "Enlarge opens the figure full screen")
         page.locator(".sf-ov-x").click()
         check(page.locator(".sf-ov").count() == 0, "Close shuts it")
-    if spec["question"].get("figure"):
-        check(page.locator(".qcard .q-fig svg").count() == 1, "the question shows its own figure")
 
     width = page.evaluate("document.documentElement.scrollWidth")
     check(width <= size[0], f"no horizontal scroll ({width}px)")

@@ -91,7 +91,8 @@
         const GROUP = { Explain: 'Explain', Compare: 'Compare', Process: 'Show a process', Chemistry: 'Chemistry', Figures: 'Figures and labelled diagrams' };
         root.innerHTML = `<header class="gx-top">
             <h1>Explanation tools</h1>
-            <p>${cat.tools.length} simple tools to explain a theory question, for classes 6 to 12. A solution is a few steps; each step uses whichever tools explain it best. Labelled diagrams and other figures come from the notes' figure library, so nothing is drawn twice.</p>
+            <p>${cat.tools.length} simple tools to explain a theory question, for classes 6 to 12. A solution is a few steps; each step uses whichever tools explain it best. </p>
+            <p class="gx-fig"><b>Figures</b> work like the numericals: a question pins one figure from the notes' figure library (labelled cells and organs, the taxonomic hierarchy, binomial names, cycles, graphs, apparatus …) above its steps while you scroll, and words in the steps written <code>[[part|words]]</code> light up that part. A step can change the figure (numbers → names). ${(opts.figDemo ? `<a href="${esc(opts.figDemo)}">See it on a labelled question</a>` : '')}</p>
             <nav aria-label="Tools">${cat.groups.filter(g => by(g).length).map(g => `<div><span>${esc(GROUP[g] || g)}</span>${by(g).map(t => `<a href="#tool-${t.name}">${esc(t.label)}</a>`).join('')}</div>`).join('')}</nav>
           </header>
           ${cat.groups.filter(g => by(g).length).map(g => `<section class="gx-g"><h2 class="gx-gh">${esc(GROUP[g] || g)}</h2>${by(g).map(t => card(t, used[t.name], link)).join('')}</section>`).join('')}`;

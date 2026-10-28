@@ -208,6 +208,18 @@
             "items": {
               "$ref": "#/$defs/block"
             }
+          },
+          "figure": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "params"
+            ],
+            "properties": {
+              "params": {
+                "type": "object"
+              }
+            }
           }
         }
       }
@@ -256,6 +268,26 @@
     },
     "computed": {
       "type": "object"
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fig"
+      ],
+      "properties": {
+        "fig": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "params": {
+          "type": "object"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
     }
   },
   "$defs": {

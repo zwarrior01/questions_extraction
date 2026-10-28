@@ -27,30 +27,16 @@
  "plan": "Put the ranks on a ladder and see what changes as you climb.",
  "steps": [
   {
-   "title": "The ladder of ranks",
+   "title": "Climb the ladder",
    "blocks": [
     {
-     "tool": "figure",
+     "tool": "text",
      "data": {
-      "fig": "taxonomic_hierarchy",
-      "params": {
-       "examples": [
-        {
-         "name": "Lion",
-         "taxa": [
-          "*Panthera leo*",
-          "*Panthera*",
-          "Felidae",
-          "Carnivora",
-          "Mammalia",
-          "Chordata",
-          "Animalia"
-         ]
-        }
-       ],
-       "trend": true
-      },
-      "caption": "The wedges beside the ladder: characters shared (most at species) and organisms included (most at kingdom)."
+      "lines": [
+       "Start at the bottom: the [[species]] Panthera leo is just lions.",
+       "Each rank up holds several groups of the rank below: the [[genus]] Panthera also has tigers and leopards, the [[family]] Felidae all cats.",
+       "At the top, the [[kingdom]] Animalia holds every animal."
+      ]
      }
     }
    ]
@@ -62,8 +48,8 @@
      "tool": "text",
      "data": {
       "lines": [
-       "Going up, shared characters decrease: true. All lions share many features; all mammals share only a few, like hair and milk.",
-       "Going up, the number of individuals increases: true. Each rank holds several groups of the rank below it.",
+       "Going up, the [[shared|shared characters]] decrease: all lions share many features, all animals only a few.",
+       "Going up, the number of [[included|organisms included]] increases.",
        "Both halves hold, so the statement is true."
       ]
      }
@@ -75,5 +61,25 @@
   "value": "True"
  },
  "mistake": "Thinking a higher rank means 'more similar'. It is the opposite: the higher the rank, the broader the group and the fewer features all members share.",
- "remember": "Climb the hierarchy: more organisms, fewer characters in common."
+ "remember": "Climb the hierarchy: more organisms, fewer characters in common.",
+ "figure": {
+  "fig": "taxonomic_hierarchy",
+  "params": {
+   "examples": [
+    {
+     "name": "Lion",
+     "taxa": [
+      "*Panthera leo*",
+      "*Panthera*",
+      "Felidae",
+      "Carnivora",
+      "Mammalia",
+      "Chordata",
+      "Animalia"
+     ]
+    }
+   ],
+   "trend": true
+  }
+ }
 }
