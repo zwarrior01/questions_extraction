@@ -6,6 +6,7 @@ explanation, check it, and load the question and its solution into Supabase. No 
 the author. Run everything from the repo root.
 
 ```
+owner's patterns tab ──patterns──▶ problem_patterns (models > levels > variants of a chapter)
 owner's CSV ──import──▶ intake/<batch>.csv ──check──▶ finish rows ──stub──▶ questions/<id>.json
                                                                               │ write the solution (from 'explanation')
                                                           load ◀── check ◀────┘ (the build must PASS)
@@ -34,11 +35,45 @@ only `question` and `answer` are required, anything else may be blank.
 | `column_a`, `column_b` | match questions: one item per line, `A. Typhoid` / `I. Fungus` |
 | `answer` | `2`, `B`, `(2)` or the option's text; `True`/`False`; for `open`, the expected answer |
 | `explanation` | the owner's explanation: **the solution is written from it** |
+| `pattern` | the main variant the question tests, by its code in the patterns tab (`A1.2`) |
+| `other_patterns` | other variants it also tests: `B2.1, C1.3` (linked as secondary) |
+| `difficulty` | 1–5, separate from the pattern (`questions.difficulty_level`) |
+| `exam`, `year` | past papers: `NEET`, `2023` |
+| `notes` | anything for you; kept in the work sheet's `notes` |
 | `image_url` | the question's diagram, if it has one (public URL) |
 | `figure` | or a diagram drawn live by the notes' figure library: `{"fig": "anatomy", "params": {...}}` (section 3) |
 
 If the owner shares a Google Drive link, read the file with the Drive connector (`download_file_content`, export
 `text/csv`, then `base64 -d` into a file) or ask the owner to paste or attach the CSV. Do not create files in their Drive.
+
+### The patterns tab
+
+The owner groups each chapter's questions into **models** (A), **levels** (A1) and **variants** (A1.2), so a student
+practises every kind of question once instead of many of one kind, and their mistakes show which kind is weak. The
+tab, one row per model, level and variant (format: **`intake/sample_patterns.csv`**):
+
+| column | what goes in it |
+|---|---|
+| `class`, `subject`, `chapter` | the chapter, by name (or `chapter_id`, when the name is in several classes) |
+| `code` | the owner's label: `A`, `A1`, `A1.2`. Only a label: it may be renamed later |
+| `kind` | `model`, `level` or `variant` |
+| `parent` | the code of its parent (a level's model, a variant's level); blank for a model |
+| `name`, `description` | what the pattern is |
+| `common_mistakes` | one per line (`problem_patterns.common_misconceptions`) |
+| `status` | blank = `active`; `draft`; `retired` |
+| `replaced_by` | for a retired pattern: the code of the one that replaces it |
+| `pattern_id` | blank: filled in after the first load; keep it, it is how a renamed code stays the same pattern |
+
+Load it before the questions that use it, and commit the sheet with the ids filled in:
+```bash
+cp <the owner's tab as CSV> $I/<chapter>_patterns.csv
+$PY $T patterns $I/<chapter>_patterns.csv --dry-run    # what would be written; problems in the 'check' column
+$PY $T patterns $I/<chapter>_patterns.csv              # writes problem_patterns, fills pattern_id and chapter_id
+```
+The tree is `parent_id` in the database, never read from the codes. Once a pattern is active, its kind, parent and
+chapter cannot change (the database refuses it): its meaning is fixed, so answers given earlier keep their meaning. To
+change the meaning, set `status` = `retired` on the old row, `replaced_by` = the new code, and add the new pattern
+as a new row (it may reuse the code). Never delete a pattern row from the sheet to change it.
 
 ## 2. Import and check
 
@@ -79,6 +114,9 @@ Edit the work sheet (`intake/<batch>.csv`), never the owner's file.
   that **shows the answer** (a part's name written on an identify-the-part figure: use `"label_mode": "numbers"` or
   `"blank"`). Then `$PY $T figure $I/<batch>.csv ABCD_Q011 --render` makes its PNG (a copy for screens that cannot draw
   it) into `image_url`; run it again whenever `figure` changes (`check` says so).
+- **Pattern:** `pattern` must be a current variant of the chapter of the row's subtopic (`check` says when it is not,
+  or when the chapter has no patterns loaded yet). The owner chooses it; if a row has none, ask the owner rather than
+  guess.
 - `check` again.
 
 ## 4. Write each solution
@@ -124,7 +162,9 @@ the checker. `$PY $T check $I/<batch>.csv` then marks the row `solved`. Look at 
 $PY $T load $I/<batch>.csv --dry-run     # what would be written
 $PY $T load $I/<batch>.csv               # each 'solved' row: a questions row + its solution, published and linked
 ```
-The questions row gets the batch, the subtopic (and its `question_subtopics` link), `media_url` = `image_url`,
+The questions row gets the batch, the subtopic (and its `question_subtopics` link), `difficulty_level` = `difficulty`,
+its variants in `question_pattern_map` (`pattern` as `primary`, `other_patterns` as `secondary`, `mapping_source` =
+`owner`, `review_status` = `approved`), `media_url` = `image_url`,
 `figure_spec` = `figure` (the live figure; the app shows it with `/solution/figure.html?q=<db_question_id>&embed=1`, white
 background, and falls back to `media_url`), and `explanation = NULL`: a question's explanation is its published
 solution in `question_solutions`. `figure_spec` needs `backend/migrations/20261028_question_figure_spec.sql` applied
@@ -137,6 +177,7 @@ the owner what was loaded (ids, anything skipped). The app opens `/solution/?q=<
 ```sql
 delete from question_solutions where question_id in (select id from questions where batch = 'test_questions');
 delete from question_subtopics where question_id in (select id from questions where batch = 'test_questions');
+delete from question_pattern_map where question_id in (select id from questions where batch = 'test_questions');
 delete from questions where batch = 'test_questions';
 ```
 

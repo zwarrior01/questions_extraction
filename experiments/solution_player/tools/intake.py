@@ -9,6 +9,9 @@ The whole workflow is in experiments/solution_player/AGENT_GUIDE.md. Run from th
     $PY $T specs  intake/blueprints.csv --ids CONC_Q001,... --batch delete
                                              # start a sheet from solutions that already exist (e.g. blueprint rows)
     $PY $T check  intake/test_questions.csv  # what is unfinished in each row; sets status and notes
+    $PY $T patterns intake/quad_patterns.csv [--dry-run]
+                                             # the owner's pattern tab (models > levels > variants) -> problem_patterns;
+                                             # questions name their variants in 'pattern' / 'other_patterns' (patterns.py)
     $PY $T find   "water pollination" [--subject Biology] [--class 12]
                                              # subtopic ids for the subtopic_id column
     $PY $T figure intake/test_questions.csv TEST_Q003 --crop 180,250,330,420
@@ -53,10 +56,11 @@ PYQ = os.path.join(REPO, "pyq_dataset", "data", "questions.csv")
 PYQ_IMAGES = os.path.expanduser(os.environ.get("PYQ_STORAGE", "~/pyq_storage"))
 sys.path.insert(0, REPO)
 sys.path.insert(0, HERE)
+import patterns  # noqa: E402
 
-COLUMNS = ["key", "status", "check", "batch", "exam", "year", "subject", "chapter", "subtopic", "subtopic_id", "question_type",
-           "question_text", "option_1", "option_2", "option_3", "option_4", "column_a", "column_b", "answer",
-           "explanation", "image_url", "figure", "image_path", "solution_id", "notes", "db_question_id"]
+COLUMNS = ["key", "status", "check", "batch", "exam", "year", "subject", "chapter", "subtopic", "subtopic_id",
+           "pattern", "other_patterns", "difficulty", "question_type", "question_text", "option_1", "option_2", "option_3",
+           "option_4", "column_a", "column_b", "answer", "explanation", "image_url", "figure", "image_path", "solution_id", "notes", "db_question_id"]
 TYPES = {"mcq", "statements", "assertion_reason", "match", "true_false", "open"}
 OPTION_TYPES = {"mcq", "statements", "assertion_reason", "match"}
 DB_TYPE = {"mcq": "mcq", "statements": "mcq", "assertion_reason": "mcq", "match": "mtf", "true_false": "tof", "open": "theory"}
@@ -136,7 +140,8 @@ def cmd_pyq(out, ids, batch, prefix):
 
 # the owner's CSV: one question per row. Only question and answer are required; everything else may be blank.
 OWNER = ["id", "question_type", "subject", "class", "chapter", "subtopic", "subtopic_id", "question", "option_1", "option_2",
-         "option_3", "option_4", "column_a", "column_b", "answer", "explanation", "image_url", "figure"]
+         "option_3", "option_4", "column_a", "column_b", "answer", "explanation", "pattern", "other_patterns", "difficulty",
+         "image_url", "figure", "exam", "year", "notes"]
 
 
 def owner_answer(raw, opts, qtype):
@@ -180,11 +185,14 @@ def cmd_import(src, out, batch, prefix):
         rows.append({
             "key": key, "status": "todo", "batch": batch, "subject": g.get("subject", ""), "chapter": g.get("chapter", ""),
             "subtopic": g.get("subtopic", ""), "subtopic_id": g.get("subtopic_id", ""), "question_type": qtype,
+            "pattern": g.get("pattern", ""), "other_patterns": g.get("other_patterns", ""), "difficulty": g.get("difficulty", ""),
+            "exam": g.get("exam", ""), "year": g.get("year", ""),
             "question_text": g.get("question", ""), **{f"option_{k}": opts[k - 1] for k in range(1, 5)},
             "column_a": g.get("column_a", ""), "column_b": g.get("column_b", ""),
             "answer": owner_answer(g.get("answer", ""), opts, qtype), "explanation": g.get("explanation", ""),
             "image_url": g.get("image_url", ""), "figure": g.get("figure", ""), "solution_id": f"{prefix}_Q{n:03d}",
-            "notes": f"from {os.path.basename(src)} row {i}" + (f" (class {g['class']})" if g.get("class") else "")})
+            "notes": f"from {os.path.basename(src)} row {i}" + (f" (class {g['class']})" if g.get("class") else "")
+                     + (f": {g['notes']}" if g.get("notes") else "")})
     write(out, rows)
     print(f"{out}: {len(rows)} rows ({added} new). Next: check")
 
@@ -221,7 +229,7 @@ def cmd_specs(out, ids, batch):
 
 
 # ---------------------------------------------------------------- what is unfinished
-def problems(r, subtopic_ok):
+def problems(r, subtopic_ok, variants=None):
     p = []
     t = r["question_type"]
     if not r["batch"]:
@@ -250,6 +258,10 @@ def problems(r, subtopic_ok):
         p.append("solution_id must look like TEST_Q001 (4 capitals, _Q, 3 digits)")
     if "$" in r["question_text"] and r["question_text"].count("$") % 2:
         p.append("unpaired $ in question_text")
+    if r["difficulty"] and r["difficulty"] not in ("1", "2", "3", "4", "5"):
+        p.append("difficulty must be 1-5 (or blank)")
+    if variants and UUID.match(r["subtopic_id"]) and not p:
+        p += variants.problems(r)
     if r["figure"] and not p:
         p += figure_problems(r)
     return p
@@ -359,6 +371,7 @@ def cmd_check(path, quiet=False):
     rows = read(path)
     sb = db()
     known = {}
+    variants = patterns.Variants(sb)
 
     def subtopic_ok(sid):
         if sid not in known:
@@ -368,7 +381,7 @@ def cmd_check(path, quiet=False):
     for r in rows:
         if r["status"] in ("skip", "loaded"):
             continue
-        p = problems(r, subtopic_ok)
+        p = problems(r, subtopic_ok, variants)
         if p:
             r["status"], r["check"] = "todo", "; ".join(p)
             continue
@@ -585,6 +598,7 @@ def db_row(r, spec):
         "question_text": text, "question_type": DB_TYPE[t], "correct_answer": correct, "question_data": qd,
         "subtopic_id": r["subtopic_id"], "batch": r["batch"], "media_url": r["image_url"] or None,
         **({"figure_spec": figure_of(r)} if r["figure"] else {}),   # only when there is one: loads work before the migration
+        **({"difficulty_level": int(r["difficulty"])} if r["difficulty"] else {}),
         "is_ai_generated": False, "explanation": None, "verified": True,
         "verification_data": {"status": "passed", "history": [], "remarks": f"Loaded by intake.py from {r['key']}; the explanation is the "
                               f"published solution in question_solutions ({r['solution_id']})." + (" Official key." if pyq else "")},
@@ -598,12 +612,14 @@ def cmd_load(path, dry=False):
         print("nothing to load: no row is 'solved' (run check)")
         return
     sb = None if dry else db()
+    variants = None if dry else patterns.Variants(sb)
     from backend.services import solutions_store
     for r in todo:
         built = json.load(open(os.path.join(DIST, r["solution_id"] + ".json")))
         row = db_row(r, built)
         if dry:
-            print(f"{r['solution_id']}: would insert a '{row['question_type']}' question in batch '{r['batch']}' and publish its solution ({r['key']})")
+            print(f"{r['solution_id']}: would insert a '{row['question_type']}' question in batch '{r['batch']}' and publish its solution ({r['key']})"
+                  + (f", patterns {', '.join(patterns.codes(r['pattern']) + patterns.codes(r['other_patterns']))}" if r["pattern"] else ""))
             continue
         try:
             q = sb.table("questions").insert(row).execute().data[0]
@@ -613,13 +629,19 @@ def cmd_load(path, dry=False):
                          "in the Supabase SQL editor first")
             raise
         sb.table("question_subtopics").upsert([{"question_id": q["id"], "subtopic_id": r["subtopic_id"]}]).execute()
+        links = variants.links(r)
+        if links:   # the owner's classification: the main variant primary, the others secondary
+            sb.table("question_pattern_map").insert([{"question_id": q["id"], "pattern_id": pid, "role": role,
+                                                     "mapping_source": "owner", "review_status": "approved"}
+                                                    for pid, role in links]).execute()
         old = (built.get("source") or {}).get("question_id")
         built["source"] = {**(built.get("source") or {}), "source_key": r["key"], "question_id": q["id"],
                            **({"copied_from": old} if old and old != q["id"] else {})}
         saved = solutions_store.save_solution(built, r["key"], question_id=q["id"], source_hash=built["computed"]["source_hash"], publish=True)
         r["db_question_id"], r["status"] = q["id"], "loaded"
         r["check"] = f"loaded: questions {q['id']}, solution v{saved['version']} published"
-        print(f"{r['solution_id']}: questions row {q['id']} (batch {r['batch']}), solution v{saved['version']} published")
+        print(f"{r['solution_id']}: questions row {q['id']} (batch {r['batch']}), solution v{saved['version']} published"
+              + (f", {len(links)} pattern link(s)" if links else ""))
         write(path, rows)   # after every row, so a failure halfway leaves an exact record
     write(path, rows)
 
@@ -635,6 +657,8 @@ if __name__ == "__main__":
         cmd_specs(a[1], opt("--ids", ""), opt("--batch", "delete"))
     elif len(a) == 2 and a[0] == "check":
         cmd_check(a[1])
+    elif len(a) >= 2 and a[0] == "patterns":
+        patterns.cmd_patterns(a[1], db(), "--dry-run" in a)
     elif len(a) >= 2 and a[0] == "find":
         cmd_find(a[1], opt("--subject"), opt("--class"))
     elif len(a) >= 3 and a[0] == "figure":
