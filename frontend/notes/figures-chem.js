@@ -30,6 +30,8 @@
      periodic_table     long form (Fig 3.2), s p d f blocks (Fig 3.3), trend arrows (Fig 3.7); colour by the book, block or data
      mendeleev_table    Mendeleev's table as printed (Fig 3.1), his gaps for Ga and Ge, the Te / I swap
      trend_plot         radius, ionization enthalpy or electronegativity against Z (Figs 3.4–3.6); tap a point for the reason
+     bond_radii, resonance, vsepr, h2_bond, orbital_overlap, hybrid_orbitals, mo_diagram, h_bond   Chapter 4 (Figs 4.1–4.22)
+     thermo_system, pv_work, gas_box, calorimeter, enthalpy_diagram, gas_mixing                    Chapter 5 (Figs 5.1–5.11)
 
    Pages load the data first:  QXFigures.chem.setData(await (await fetch('data/elements.json')).json())
    In Node (figtools.js) the data file is read automatically. Species are written "Na", "Na+", "Mg2+", "Cl-", "O2-".
@@ -4933,6 +4935,1225 @@
         }
     });
 
+    /* ================================================================ Chapter 4: chemical bonding
+       bond_radii        bond length R = rA + rB (Fig 4.1); covalent and van der Waals radii of Cl₂ (Fig 4.2)
+       resonance         Lewis structures, canonical forms and the hybrid (Figs 4.3–4.5); formal charges are counted
+       vsepr             shapes from electron pairs, ball and stick or polyhedron (Figs 4.6, 4.17, 4.18)
+       h2_bond           attraction and repulsion as two H atoms meet (Fig 4.7) and the potential energy curve (Fig 4.8)
+       orbital_overlap   positive, negative and zero overlap of s and p orbitals (Fig 4.9)
+       hybrid_orbitals   sp, sp², sp³ hybrids and the molecules they make: BeCl₂, BCl₃, CH₄, NH₃, H₂O, C₂H₄, C₂H₂
+                         (Figs 4.10–4.16)
+       mo_diagram        bonding and antibonding MOs (Figs 4.19, 4.20) and B₂ … Ne₂ occupancy and properties (Fig 4.21)
+       h_bond            intramolecular H bond in o-nitrophenol (Fig 4.22), intermolecular in p-nitrophenol and HF */
+    const BK = { blue: '#8FCBEE', blueDk: '#3E8DC4', grey: '#C9CDD4', greyDk: '#7D8390', ink: '#1E2747', pale: '#FFF8DC' };
+    // an arrow with a filled head, from (x1, y1) to (x2, y2)
+    function arrowTo(x1, y1, x2, y2, col = C.ink, w = 1.6, head = 10) {
+        const a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - head * Math.cos(a), hy = y2 - head * Math.sin(a);
+        const p1 = [hx - head * 0.45 * Math.sin(a), hy + head * 0.45 * Math.cos(a)], p2 = [hx + head * 0.45 * Math.sin(a), hy - head * 0.45 * Math.cos(a)];
+        return line(x1, y1, hx, hy, col, w) + `<path d="M${num(x2, 1)},${num(y2, 1)} L${num(p1[0], 1)},${num(p1[1], 1)} L${num(p2[0], 1)},${num(p2[1], 1)} Z" style="fill:${col}"/>`;
+    }
+    const dblArrow = (x1, y1, x2, y2, col = C.ink, w = 1.6) => arrowTo((x1 + x2) / 2, (y1 + y2) / 2, x2, y2, col, w) + arrowTo((x1 + x2) / 2, (y1 + y2) / 2, x1, y1, col, w);
+    // a p-like lobe from (x, y) pointing at angle a (radians, screen), length L, half-width w
+    function lobePath(x, y, a, L, w) {
+        const c = Math.cos(a), s = Math.sin(a), P = (u, v) => `${num(x + u * c - v * s, 1)},${num(y + u * s + v * c, 1)}`;
+        return `M${P(0, 0)} C${P(L * 0.1, -w * 1.15)} ${P(L * 1.02, -w * 1.05)} ${P(L, 0)} C${P(L * 1.02, w * 1.05)} ${P(L * 0.1, w * 1.15)} ${P(0, 0)} Z`;
+    }
+    const lobe = (x, y, a, L, w, fill, stroke = '#3A4256', extra = '') => `<path d="${lobePath(x, y, a, L, w)}" style="fill:${fill};stroke:${stroke}" stroke-width="1.1"${extra}/>`;
+    function chipRow(x, y, list) {
+        let s = '', xx = x;
+        list.forEach(([act, t, on]) => {
+            const w = t.length * 8.4 + 22;
+            s += `<g data-act="${esc(act)}" tabindex="0" role="button" aria-label="${esc(t)}" style="cursor:pointer"><rect x="${num(xx, 1)}" y="${y}" width="${num(w, 1)}" height="28" rx="14" style="fill:${on ? C.ink : C.paper};stroke:${C.ink}" stroke-width="1.2"/>`
+                + tx(xx + w / 2, y + 19, t, { size: 15, anchor: 'middle', color: on ? C.paper : C.ink, weight: on ? 700 : null }) + '</g>';
+            xx += w + 8;
+        });
+        return s;
+    }
+    // text with a subscript: H_A → H with a lowered A
+    const txs = (x, y, base, sub, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.ink}">${esc(base)}<tspan dy="${num((o.size || 18) * 0.3, 1)}" font-size="${num((o.size || 18) * 0.7, 1)}">${esc(sub)}</tspan></text>`;
+    const sign = (x, y, plus, size = 15) => tx(x, y + size * 0.35, plus ? '+' : '−', { size, anchor: 'middle', weight: 700, color: BK.ink });
+
+    /* ---------------------------------------------------------------- tool: bond_radii (Figs 4.1, 4.2) */
+    // NCERT Table 4.4: covalent radii / pm (single bonds), and Table 4.2: some measured bond lengths / pm
+    const COV_R = { H: 37, C: 77, N: 74, O: 66, F: 64, P: 110, S: 104, Cl: 99, Br: 114, I: 133, Si: 118 };
+    const BOND_LEN = { 'H-H': 74, 'F-F': 144, 'Cl-Cl': 199, 'Br-Br': 228, 'I-I': 267, 'H-F': 92, 'H-Cl': 127, 'H-Br': 141, 'H-I': 160, 'C-H': 107, 'O-H': 96, 'C-C': 154 };
+    function radiiFacts(p) {
+        const a = p.a || 'H', b = p.b || 'Cl', ra = COV_R[a], rb = COV_R[b];
+        const meas = BOND_LEN[`${a}-${b}`] ?? BOND_LEN[`${b}-${a}`] ?? null;
+        return { a, b, r_a_pm: ra, r_b_pm: rb, sum_pm: ra + rb, measured_pm: meas, cl: { covalent_pm: 99, bond_pm: 198, vdw_pm: 180, vdw_contact_pm: 360 } };
+    }
+    F.register('bond_radii', {
+        title: 'Bond length and atomic radii: R = rA + rB; covalent and van der Waals radii of Cl₂',
+        use_when: 'NCERT Figs 4.1 and 4.2: a bond length is the sum of the covalent radii; the van der Waals radius is half the '
+            + 'distance between atoms of neighbouring molecules. Pick two atoms to compare rA + rB with the measured bond length.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['bond_length', 'chlorine'], desc: 'R = rA + rB (Fig 4.1, default) or Cl₂ radii (Fig 4.2)' },
+            a: { type: 'string', enum: Object.keys(COV_R), desc: 'atom A for the bond-length view (drawn to scale when given)' },
+            b: { type: 'string', enum: Object.keys(COV_R), desc: 'atom B' },
+            values: { type: 'boolean', desc: 'show the radii in pm' },
+            chips: { type: 'boolean', desc: 'tap chips: choose a bond (bond-length view) or a radius (chlorine view)' },
+            focus: { type: 'string', enum: ['covalent', 'vdw'], desc: 'chlorine view: the radius to light' }
+        },
+        parts: 'atom_a, atom_b, r_a, r_b (Fig 4.1); covalent, vdw, bond, contact, space_filling (Fig 4.2)',
+        tappable: p => !!p.chips,
+        act(p, a) {
+            const [k, v] = a.split(':');
+            if (k === 'pair') { const [x, y] = v.split('-'); return Object.assign({}, p, { a: x, b: y }); }
+            if (k === 'focus') return Object.assign({}, p, { focus: p.focus === v ? undefined : v });
+            return null;
+        },
+        example: { view: 'bond_length' },
+        validate(p) { return checkParams(this.params, p); },
+        compute: radiiFacts,
+        readout(p) {
+            const f = radiiFacts(p);
+            if (p.view === 'chlorine') return [['covalent radius of Cl', '99 pm (half of the Cl–Cl bond, 198 pm)'], ['van der Waals radius', '180 pm (half of 360 pm between molecules)']];
+            if (!p.a) return [];
+            const rows = [[`r(${f.a}) + r(${f.b})`, `${f.r_a_pm} + ${f.r_b_pm} = ${f.sum_pm} pm (Table 4.4)`]];
+            if (f.measured_pm) rows.push(['measured bond length', `${f.measured_pm} pm (Table 4.2)`, Math.abs(f.measured_pm - f.sum_pm) > 4 ? 'note' : 'good']);
+            if (f.measured_pm && f.sum_pm - f.measured_pm > 4) rows.push(['why shorter', 'a polar bond: the partial charges pull the atoms closer']);
+            return rows;
+        },
+        render(p, id, label) {
+            const W = p.view === 'chlorine' ? 640 : 600, H = p.view === 'chlorine' ? 420 : 440;
+            let s = `<rect x="0" y="0" width="${W}" height="${H}" style="fill:${BK.pale}"/>`;
+            if (p.view === 'chlorine') {
+                // to scale, 0.45 px per pm: atoms 198 pm apart in a molecule, 360 pm apart between molecules
+                const k = 0.45, u = [Math.SQRT1_2, Math.SQRT1_2], n = [-Math.SQRT1_2, Math.SQRT1_2], A1 = [430, 104];
+                const at = (q, d1, d2) => [q[0] + u[0] * d1 + n[0] * d2, q[1] + u[1] * d1 + n[1] * d2];
+                const mols = [[A1, at(A1, 198 * k, 0)], [at(A1, 0, 360 * k), at(A1, 198 * k, 360 * k)]];
+                // left: the same two molecules as space-filling balls
+                s += `<defs>${F.paint.ballDef(`${id}-cl`, '#9C9CE6')}</defs><g data-figpart="${id}:space_filling">`;
+                mols.forEach(m => m.forEach(([x, y]) => { s += F.paint.ball(`${id}-cl`, x - 262, y + 14, 180 * k * 0.6); }));
+                s += '</g>';
+                let vdw = '', cov = '';
+                mols.forEach(m => { m.forEach(([x, y]) => { vdw += circle(x, y, 180 * k, BK.pale, '#3A4256', 1.6); }); m.forEach(([x, y]) => { vdw += circle(x, y, 180 * k - 1.2, BK.pale); }); });
+                mols.flat().forEach(([x, y]) => { const r = 99 * k; cov += circle(x, y, r, '#C9CDD4', '#3A4256', 1.3) + line(x - r * 0.6, y - r * 0.6, x + r * 0.6, y + r * 0.6, '#3A4256', 1.2) + line(x - r * 0.6, y + r * 0.6, x + r * 0.6, y - r * 0.6, '#3A4256', 1.2); });
+                s += `<g data-figpart="${id}:vdw">${vdw}</g><g data-figpart="${id}:covalent">${cov}</g>`;
+                const [p1, p2] = mols[0], [, p4] = mols[1];
+                const off = (q, d) => [q[0] - n[0] * d, q[1] - n[1] * d];            // move to the upper right, away from molecule 2
+                const b1 = off(p1, 120), b2 = off(p2, 120);
+                s += `<g data-figpart="${id}:bond">${dblArrow(b1[0], b1[1], b2[0], b2[1], BK.ink, 1.4)}${line(p1[0], p1[1], b1[0], b1[1], BK.ink, 0.8, '3 4')}${line(p2[0], p2[1], b2[0], b2[1], BK.ink, 0.8, '3 4')}`
+                    + tx((b1[0] + b2[0]) / 2 + 12, (b1[1] + b2[1]) / 2 - 10, '198 pm', { size: 18, weight: 700 }) + '</g>';
+                s += `<g data-figpart="${id}:covalent-label">${txs(p1[0] - 70, p1[1] - 52, 'r', 'c', { size: 18, weight: 700 })}${tx(p1[0] - 52, p1[1] - 52, '= 99 pm', { size: 18, weight: 700 })}${line(p1[0] - 20, p1[1] - 44, p1[0] - 6, p1[1] - 8, BK.ink, 1)}</g>`;
+                const c1 = [p2[0] + u[0] * 60, p2[1] + u[1] * 60], c2 = [p4[0] + u[0] * 60, p4[1] + u[1] * 60], cm = [(c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2];
+                s += `<g data-figpart="${id}:contact">${dblArrow(c1[0], c1[1], c2[0], c2[1], BK.ink, 1.4)}${line(p2[0], p2[1], c1[0], c1[1], BK.ink, 0.8, '3 4')}${line(p4[0], p4[1], c2[0], c2[1], BK.ink, 0.8, '3 4')}`
+                    + tx(cm[0] + 16, cm[1] + 12, '360 pm', { size: 18, weight: 700 }) + txs(cm[0] + 16, cm[1] + 36, 'r', 'vdw', { size: 18, weight: 700 }) + tx(cm[0] + 46, cm[1] + 36, '= 180 pm', { size: 18, weight: 700 }) + '</g>';
+                if (p.chips) s += chipRow(12, 10, [['focus:covalent', 'covalent radius', p.focus === 'covalent'], ['focus:vdw', 'van der Waals radius', p.focus === 'vdw']]);
+                if (p.focus) s = s.replace(`data-figpart="${id}:${p.focus === 'vdw' ? 'covalent' : 'vdw'}"`, `data-figpart="${id}:${p.focus === 'vdw' ? 'covalent' : 'vdw'}" opacity="0.25"`).replace(`data-figpart="${id}:${p.focus === 'vdw' ? 'bond' : 'contact'}"`, `data-figpart="${id}:${p.focus === 'vdw' ? 'bond' : 'contact'}" opacity="0.25"`);
+                return svgWrap(id, W, H, s, label || 'Covalent and van der Waals radii in a chlorine molecule');
+            }
+            // Fig 4.1: two atoms, the radii meeting where the atoms touch
+            const f = radiiFacts(p), scaled = !!p.a, k = scaled ? 118 / Math.max(f.r_a_pm, f.r_b_pm) : 1;
+            const ra = scaled ? f.r_a_pm * k : 62, rb = scaled ? f.r_b_pm * k : 92, cy = 262, xa = 300 - (ra + rb) / 2, xb = xa + ra + rb;
+            s += `<g data-figpart="${id}:atom_a">${circle(xa, cy, ra, 'none', '#22264A', 2)}${tx(xa, cy + ra + 30, scaled ? f.a : 'A', { size: 22, anchor: 'middle' })}</g>`;
+            s += `<g data-figpart="${id}:atom_b">${circle(xb, cy, rb, 'none', '#22264A', 2)}${tx(xb, cy + rb + 30, scaled ? f.b : 'B', { size: 22, anchor: 'middle' })}</g>`;
+            const top = cy - Math.max(ra, rb) - 34;
+            [xa, xa + ra, xb].forEach(x => { s += line(x, top - 10, x, cy, '#22264A', 1.4, '7 5'); });
+            s += `<g data-figpart="${id}:r_a">${line(xa, cy, xa + ra, cy, '#D0442F', 1.8, '7 4')}${dblArrow(xa, top, xa + ra, top, '#D0442F', 1.6)}${scaled && p.values !== false ? tx(xa + ra, top - 30, `r(${f.a}) = ${f.r_a_pm} pm`, { size: 18, anchor: 'end', color: '#D0442F', weight: 700 }) : txs(xa + ra / 2, top - 12, 'r', 'A', { size: 22, anchor: 'middle', color: '#D0442F', weight: 700 })}</g>`;
+            s += `<g data-figpart="${id}:r_b">${line(xa + ra, cy, xb, cy, '#2B59C3', 1.8, '7 4')}${dblArrow(xa + ra, top, xb, top, '#2B59C3', 1.6)}${scaled && p.values !== false ? tx(xa + ra + 8, top - 10, `r(${f.b}) = ${f.r_b_pm} pm`, { size: 18, color: '#2B59C3', weight: 700 }) : txs(xa + ra + rb / 2, top - 12, 'r', 'B', { size: 22, anchor: 'middle', color: '#2B59C3', weight: 700 })}</g>`;
+            s += tx(W / 2, H - 14, scaled ? `R = ${f.r_a_pm} + ${f.r_b_pm} = ${f.sum_pm} pm${f.measured_pm ? `; measured ${f.measured_pm} pm` : ''}` : 'R = rA + rB', { size: 19, anchor: 'middle', weight: 700 });
+            if (p.chips) s += chipRow(12, 10, ['H-H', 'Cl-Cl', 'H-F', 'H-Cl', 'H-Br', 'H-I', 'C-C'].map(k => [`pair:${k}`, k.replace('-', '–'), `${f.a}-${f.b}` === k]));
+            return svgWrap(id, W, H, s, label || 'The bond length in a covalent molecule AB');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: resonance (Figs 4.3, 4.4, 4.5) */
+    // canonical forms: atoms [symbol, x, y, lone pairs], bonds [i, j, order]; valence electrons give the formal charges
+    const VAL_E = { H: 1, C: 4, N: 5, O: 6, F: 7, S: 6, Cl: 7 };
+    const RES = {
+        O3: { name: 'ozone, O₃', atoms: [['O', 0, -40], ['O', -78, 40], ['O', 78, 40]], forms: [
+                { lp: [1, 3, 2], bonds: [[0, 1, 1], [0, 2, 2]] }, { lp: [1, 2, 3], bonds: [[0, 1, 2], [0, 2, 1]] }],
+              lengths: { 1: 148, 2: 121 }, hybrid_pm: 128, note: 'both O–O bonds 128 pm: between a single (148) and a double (121)' },
+        CO3: { name: 'carbonate ion, CO₃²⁻', charge: -2, atoms: [['C', 0, 0], ['O', 0, -74], ['O', -66, 40], ['O', 66, 40]], forms: [
+                { lp: [0, 2, 3, 3], bonds: [[0, 1, 2], [0, 2, 1], [0, 3, 1]] }, { lp: [0, 3, 2, 3], bonds: [[0, 1, 1], [0, 2, 2], [0, 3, 1]] },
+                { lp: [0, 3, 3, 2], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 2]] }], note: 'all three C–O bonds are equal' },
+        CO2: { name: 'carbon dioxide, CO₂', atoms: [['O', -84, 0], ['C', 0, 0], ['O', 84, 0]], forms: [
+                { lp: [2, 0, 2], bonds: [[0, 1, 2], [1, 2, 2]] }, { lp: [3, 0, 1], bonds: [[0, 1, 1], [1, 2, 3]] }, { lp: [1, 0, 3], bonds: [[0, 1, 3], [1, 2, 1]] }],
+              lengths: { 2: 121, 3: 110 }, hybrid_pm: 115, note: 'both C–O bonds 115 pm: between C=O (121) and C≡O (110)' }
+    };
+    function formalCharges(m, form) {
+        return m.atoms.map(([el], i) => {
+            const bonds = form.bonds.reduce((a, [x, y, o]) => a + (x === i || y === i ? o : 0), 0);
+            return VAL_E[el] - 2 * form.lp[i] - bonds;
+        });
+    }
+    function resFacts(p) {
+        const m = RES[p.molecule || 'O3'];
+        const forms = m.forms.map(f => ({ formal: formalCharges(m, f), electrons: f.lp.reduce((a, b) => a + 2 * b, 0) + 2 * f.bonds.reduce((a, b) => a + b[2], 0) }));
+        const order = m.forms[0].bonds.map((b, k) => m.forms.reduce((a, f) => a + f.bonds[k][2], 0) / m.forms.length);
+        const want = m.atoms.reduce((a, [el]) => a + VAL_E[el], 0) - (m.charge || 0);
+        return { molecule: p.molecule || 'O3', name: m.name, forms, valence_electrons: want, average_bond_order: order, hybrid_pm: m.hybrid_pm || null, note: m.note };
+    }
+    // one Lewis structure: atoms, lone-pair dots, bonds as lines (or as pairs of dots), formal charges
+    function lewisSvg(m, form, ox, oy, o = {}) {
+        let s = '';
+        const P = m.atoms.map(([el, x, y]) => [ox + x, oy + y]), gx = P.reduce((a, q) => a + q[0], 0) / P.length, gy = P.reduce((a, q) => a + q[1], 0) / P.length;
+        // a bond length written beside its bond, on the side away from the molecule's centre (above for a straight molecule)
+        const lenLabel = (a, b, nx, ny, t, col) => {
+            const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, out = (mx - gx) * nx + (my - gy) * ny, sg = Math.abs(out) < 1 ? (ny < 0 ? 1 : -1) : out > 0 ? 1 : -1;
+            const x = mx + nx * sg * 24, y = my + ny * sg * 24;
+            return tx(x, y + 5, t, { size: 16, anchor: Math.abs(nx) < 0.3 ? 'middle' : nx * sg > 0 ? 'start' : 'end', color: col });
+        };
+        const fc = form ? formalCharges(m, form) : null;
+        const bonds = form ? form.bonds : m.forms[0].bonds.map((b, k) => [b[0], b[1], null, k]);
+        bonds.forEach(([i, j, ord, k]) => {
+            const [x1, y1] = P[i], [x2, y2] = P[j], L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, cut = 15;
+            const a = [x1 + ux * cut, y1 + uy * cut], b = [x2 - ux * cut, y2 - uy * cut];
+            if (ord == null) {          // the hybrid: one full line and one dashed (a partial second bond)
+                s += line(a[0] + nx * 3, a[1] + ny * 3, b[0] + nx * 3, b[1] + ny * 3, BK.ink, 2) + line(a[0] - nx * 3, a[1] - ny * 3, b[0] - nx * 3, b[1] - ny * 3, BK.ink, 2, '5 4');
+                if (m.hybrid_pm && o.lengths) s += lenLabel(a, b, nx, ny, `${m.hybrid_pm} pm`, C.val);
+                return;
+            }
+            if (o.dots) {
+                for (let q = 0; q < ord; q++) {
+                    const t = 0.5 + (q - (ord - 1) / 2) * 0.16, cx = a[0] + (b[0] - a[0]) * t, cy = a[1] + (b[1] - a[1]) * t;
+                    s += circle(cx + nx * 3.5, cy + ny * 3.5, 2.3, BK.ink) + circle(cx - nx * 3.5, cy - ny * 3.5, 2.3, BK.ink);
+                }
+            } else {
+                for (let q = 0; q < ord; q++) { const off = (q - (ord - 1) / 2) * 6; s += line(a[0] + nx * off, a[1] + ny * off, b[0] + nx * off, b[1] + ny * off, BK.ink, 2); }
+            }
+            if (o.lengths && m.lengths && m.lengths[ord]) s += lenLabel(a, b, nx, ny, `${m.lengths[ord]} pm`, C.pencil);
+        });
+        m.atoms.forEach(([el], i) => {
+            const [x, y] = P[i];
+            s += tx(x, y + 8, el, { size: 24, anchor: 'middle', weight: 700, color: BK.ink });
+            if (!form) return;
+            // lone pairs: placed in the directions away from this atom's bonds
+            const dirs = form.bonds.filter(b => b[0] === i || b[1] === i).map(b => { const j = b[0] === i ? b[1] : b[0]; return Math.atan2(P[j][1] - y, P[j][0] - x); });
+            const cand = [-Math.PI / 2, Math.PI / 2, Math.PI, 0, -Math.PI / 4 * 3, -Math.PI / 4, Math.PI / 4 * 3, Math.PI / 4];
+            const free = cand.map(a => ({ a, gap: Math.min(...dirs.map(d => Math.abs(Math.atan2(Math.sin(a - d), Math.cos(a - d))))) })).sort((u, v) => v.gap - u.gap);
+            free.slice(0, form.lp[i]).forEach(({ a }) => {
+                const cx = x + 17 * Math.cos(a), cy = y + 17 * Math.sin(a) + 1, px = -Math.sin(a) * 4, py = Math.cos(a) * 4;
+                s += circle(cx + px, cy + py, 2.3, BK.ink) + circle(cx - px, cy - py, 2.3, BK.ink);
+            });
+            if (fc && fc[i] && o.charges !== false) s += tx(x + 15, y - 12, fc[i] > 0 ? '+' : fc[i] < -1 ? `${-fc[i]}−` : '−', { size: 17, weight: 700, color: fc[i] > 0 ? C.plus : C.minusC });
+        });
+        return s;
+    }
+    F.register('resonance', {
+        title: 'Resonance: canonical Lewis structures and the resonance hybrid (O₃, CO₃²⁻, CO₂)',
+        use_when: 'NCERT Figs 4.3, 4.4, 4.5 and §4.3.5: one Lewis structure cannot show the real molecule; draw its canonical '
+            + 'forms (formal charges counted from the structure) and the hybrid with its measured bond lengths.',
+        subjects: ['Chemistry'],
+        params: {
+            molecule: { type: 'string', enum: Object.keys(RES), desc: 'O3 (Fig 4.3, default), CO3 (Fig 4.4), CO2 (Fig 4.5)' },
+            show: { type: 'string', enum: ['forms', 'hybrid', 'both'], desc: 'the canonical forms, the hybrid, or both (default: both for O₃, forms otherwise)' },
+            style: { type: 'string', enum: ['lines', 'dots'], desc: 'bonds as lines (default) or as electron-pair dots (Fig 4.5)' },
+            lengths: { type: 'boolean', desc: 'write the bond lengths (O₃, CO₂)' },
+            charges: { type: 'boolean', desc: 'false hides the formal charges' },
+            selected: { type: 'number', min: 0, max: 2, desc: 'a canonical form to ring (a tap selects)' }
+        },
+        parts: 'form-1, form-2, form-3, hybrid',
+        example: { molecule: 'O3' },
+        validate(p) { return checkParams(this.params, p); },
+        tappable: () => true,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'form' ? Object.assign({}, p, { selected: p.selected === +v ? undefined : +v }) : null; },
+        compute: resFacts,
+        readout(p) {
+            const f = resFacts(p), m = RES[f.molecule], rows = [['valence electrons', `${f.valence_electrons} in every form`]];
+            const sel = p.selected != null ? p.selected : null;
+            if (sel != null && f.forms[sel]) rows.push([`form ${['I', 'II', 'III'][sel]}: formal charges`, m.atoms.map(([el], i) => `${el} ${f.forms[sel].formal[i] > 0 ? '+' : ''}${minus(String(f.forms[sel].formal[i]))}`).join(', ')]);
+            rows.push(['average bond order', f.average_bond_order.map(v => num(v, 2)).join(', ')]);
+            rows.push(['the real molecule', f.note]);
+            return rows;
+        },
+        render(p, id, label) {
+            const key = p.molecule || 'O3', m = RES[key], show = p.show || (key === 'O3' ? 'both' : 'forms'), n = m.forms.length;
+            const W = key === 'CO2' ? 900 : 660, H = show === 'both' && n === 2 ? 470 : 250;
+            let s = '';
+            const fx = n === 2 ? [160, 500] : key === 'CO2' ? [140, 450, 760] : [110, 330, 550], fy = 110, o = { lengths: p.lengths !== false && !!m.lengths, dots: p.style === 'dots', charges: p.charges };
+            if (show !== 'hybrid') {
+                m.forms.forEach((form, k) => {
+                    const sel = p.selected === k;
+                    s += `<g data-figpart="${id}:form-${k + 1}" data-act="form:${k}" tabindex="0" role="button" aria-label="form ${k + 1}" style="cursor:pointer"><rect x="${fx[k] - (key === 'CO2' ? 140 : 100)}" y="${fy - 85}" width="${key === 'CO2' ? 280 : 200}" height="170" style="fill:transparent${sel ? `;stroke:${C.val};stroke-width:3` : ''}" rx="10"/>`
+                        + lewisSvg(m, form, fx[k], fy, Object.assign({}, o, { flip: k === 1 })) + tx(fx[k], fy + 110, ['I', 'II', 'III'][k], { size: 20, anchor: 'middle' }) + '</g>';
+                    if (k < n - 1) s += dblArrow(fx[k] + (n === 2 ? 90 : key === 'CO2' ? 116 : 60), fy, fx[k + 1] - (n === 2 ? 90 : key === 'CO2' ? 116 : 60), fy, BK.ink, 2);
+                });
+            }
+            if (show !== 'forms') {
+                const hy = show === 'both' ? 360 : 110;
+                if (show === 'both' && n === 2) s += `<path d="M${fx[0] + 50},${fy + 128} l18,${hy - fy - 190} M${fx[0] + 58},${fy + 128} l18,${hy - fy - 190} M${fx[0] + 66},${fy + 128} l18,${hy - fy - 190}" style="stroke:${BK.ink}" stroke-width="2"/>`
+                    + `<path d="M${fx[1] - 50},${fy + 128} l-18,${hy - fy - 190} M${fx[1] - 58},${fy + 128} l-18,${hy - fy - 190} M${fx[1] - 66},${fy + 128} l-18,${hy - fy - 190}" style="stroke:${BK.ink}" stroke-width="2"/>`;
+                s += `<g data-figpart="${id}:hybrid">${lewisSvg(m, null, W / 2, hy, o)}${tx(W / 2, hy + 80, show === 'both' ? 'III (resonance hybrid)' : 'resonance hybrid', { size: 18, anchor: 'middle' })}</g>`;
+            }
+            return svgWrap(id, W, H, s, label || `Resonance in ${m.name}`);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: vsepr (Figs 4.6, 4.17, 4.18) */
+    // central atom, its valence electrons and monovalent ligands: lone pairs = (valence − ligands) / 2 (NCERT §4.4.3)
+    const VS_MOL = {
+        BeCl2: ['Be', 2, 'Cl', 2], BF3: ['B', 3, 'F', 3], CH4: ['C', 4, 'H', 4], PCl5: ['P', 5, 'Cl', 5], SF6: ['S', 6, 'F', 6],
+        NH3: ['N', 5, 'H', 3], H2O: ['O', 6, 'H', 2], SF4: ['S', 6, 'F', 4], ClF3: ['Cl', 7, 'F', 3], XeF2: ['Xe', 8, 'F', 2], XeF4: ['Xe', 8, 'F', 4], BrF5: ['Br', 7, 'F', 5]
+    };
+    // measured bond angles where NCERT gives them (the lone pairs squeeze the bonds together)
+    const VS_ANGLE = { NH3: 107, H2O: 104.5 };
+    const VS_SHAPE = { '2,0': 'linear', '3,0': 'trigonal planar', '4,0': 'tetrahedral', '5,0': 'trigonal bipyramidal', '6,0': 'octahedral',
+        '3,1': 'trigonal pyramidal', '2,2': 'bent (angular)', '4,1': 'see-saw', '3,2': 'T-shape', '2,3': 'linear', '5,1': 'square pyramidal', '4,2': 'square planar' };
+    const VS_GEOM = { 2: 'linear', 3: 'trigonal planar', 4: 'tetrahedral', 5: 'trigonal bipyramidal', 6: 'octahedral' };
+    function domainDirs(n) {                       // unit vectors, z up
+        const r3 = Math.sqrt(3);
+        if (n === 2) return [[1, 0, 0], [-1, 0, 0]];
+        if (n === 3) return [[1, 0, 0], [-0.5, r3 / 2, 0], [-0.5, -r3 / 2, 0]];
+        if (n === 4) { const t = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v => v.map(c => c / r3)); return [[0, 0, 1]].concat(t.map(v => rotTo(v, t[0]))).slice(1); }
+        if (n === 5) return [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-0.5, r3 / 2, 0], [-0.5, -r3 / 2, 0]];
+        return [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]];
+    }
+    // turn a tetrahedron so its first vertex points straight up (CH₄ drawn as in the book)
+    function rotTo(v, top) {
+        const a = top, b = [0, 0, 1], c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sn = Math.hypot(...c), cs = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        if (sn < 1e-9) return v;
+        const k = c.map(x => x / sn), dot = k[0] * v[0] + k[1] * v[1] + k[2] * v[2], cr = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
+        return v.map((x, i) => x * cs + cr[i] * sn + k[i] * dot * (1 - cs));
+    }
+    function vseprFacts(p) {
+        const key = p.molecule || 'CH4', [cen, val, lig, n] = VS_MOL[key], lp = (val - n) / 2, dom = n + lp;
+        let dirs = domainDirs(dom), lpIdx;
+        // where the lone pairs go: equatorial for five pairs, opposite each other for six, any for fewer
+        if (dom === 5) lpIdx = [2, 3, 4].slice(0, lp).concat(lp > 3 ? [0] : []);
+        else if (dom === 6) lpIdx = lp === 1 ? [0] : lp === 2 ? [0, 1] : [];
+        else lpIdx = dirs.map((_, i) => i).slice(0, lp);
+        let bonds = dirs.filter((_, i) => !lpIdx.includes(i)), lps = dirs.filter((_, i) => lpIdx.includes(i));
+        // NH₃ and H₂O: close the bonds to the measured angle, keeping their symmetry about the lone pairs
+        if (VS_ANGLE[key]) {
+            const axis = lps.reduce((a, v) => a.map((x, i) => x - v[i]), [0, 0, 0]), m = Math.hypot(...axis), ax = axis.map(x => x / m);
+            const target = VS_ANGLE[key] * Math.PI / 180, cur = Math.acos(bonds[0].reduce((a, x, i) => a + x * bonds[1][i], 0));
+            let lo = 0, hi = 1;
+            const squeeze = t => bonds.map(v => { const w = v.map((x, i) => x + ax[i] * t), L = Math.hypot(...w); return w.map(x => x / L); });
+            for (let it = 0; it < 50; it++) { const mid = (lo + hi) / 2, b = squeeze(mid), ang = Math.acos(b[0].reduce((a, x, i) => a + x * b[1][i], 0)); if ((ang > target) === (cur > target)) lo = mid; else hi = mid; }
+            bonds = squeeze((lo + hi) / 2);
+        }
+        const angles = [];
+        for (let i = 0; i < bonds.length; i++) for (let j = i + 1; j < bonds.length; j++) angles.push(+(Math.acos(Math.max(-1, Math.min(1, bonds[i].reduce((a, x, k) => a + x * bonds[j][k], 0)))) * 180 / Math.PI).toFixed(1));
+        return { molecule: key, central: cen, ligand: lig, bond_pairs: n, lone_pairs: lp, electron_pairs: dom, electron_geometry: VS_GEOM[dom], shape: VS_SHAPE[`${n},${lp}`],
+                 angles: [...new Set(angles)].sort((a, b) => a - b), bonds, lps };
+    }
+    F.register('vsepr', {
+        title: 'VSEPR shapes: ball and stick or polyhedron, from bond pairs and lone pairs',
+        use_when: 'NCERT Figs 4.6, 4.17, 4.18 and Tables 4.6–4.8: BeCl₂ linear, BF₃ trigonal planar, CH₄ tetrahedral, PCl₅ '
+            + 'trigonal bipyramidal, SF₆ octahedral, and lone-pair shapes (NH₃, H₂O, SF₄, ClF₃, XeF₂, XeF₄, BrF₅). Lone pairs are '
+            + 'counted from the valence electrons; turn the molecule; angles from the geometry (NH₃ 107°, H₂O 104.5° measured).',
+        subjects: ['Chemistry'],
+        params: {
+            molecule: { type: 'string', enum: Object.keys(VS_MOL), desc: 'which molecule (default CH4)' },
+            view: { type: 'string', enum: ['ball_stick', 'polyhedron'], desc: 'ball and stick (Fig 4.6) or the polyhedron with symbols (Figs 4.17, 4.18)' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'rotation about the vertical axis, degrees' },
+            tilt: { type: 'number', min: -40, max: 60, desc: 'tilt towards the viewer, degrees' },
+            angles: { type: 'boolean', desc: 'false hides the bond-angle marks' },
+            lone_pairs: { type: 'boolean', desc: 'false hides the lone pairs' }
+        },
+        parts: 'central, ligand-1 … ligand-n, lone_pair-1 …, angle',
+        example: { molecule: 'CH4' },
+        validate(p) { return checkParams(this.params, p); },
+        controls: [{ param: 'turn', label: 'turn', min: 0, max: 360, step: 5, unit: '°' }],
+        compute(p) { const f = vseprFacts(p); delete f.bonds; delete f.lps; return f; },
+        readout(p) {
+            const f = vseprFacts(p);
+            return [['electron pairs', `${f.bond_pairs} bond + ${f.lone_pairs} lone = ${f.electron_pairs}: ${f.electron_geometry}`], ['shape', f.shape, 'good'], ['bond angles', f.angles.map(a => `${a}°`).join(', ')]];
+        },
+        render(p, id, label) {
+            const f = vseprFacts(p), poly = p.view === 'polyhedron', W = 360, H = poly ? 380 : 340, R = poly ? 118 : 105;
+            const V3 = labView(p.turn != null ? p.turn : poly ? 20 : 25, p.tilt != null ? p.tilt : 12, R, W / 2, H / 2 - (poly ? 6 : -6));
+            const cen = V3.scr([0, 0, 0]), items = [];
+            let s0 = '';
+            const P = F.paint;
+            let defs = P.ballDef(`${id}-cen`, '#3B8EC4') + P.ballDef(`${id}-lig`, f.ligand === 'H' ? '#E6E6E6' : '#F08A6C');
+            f.bonds.forEach((v, i) => {
+                const q = V3.scr(v);
+                if (poly) items.push({ z: q[2], svg: `<g data-figpart="${id}:ligand-${i + 1}">${tx(q[0] + (q[0] - cen[0]) * 0.12, q[1] + (q[1] - cen[1]) * 0.12 + 8, f.ligand, { size: 22, anchor: 'middle', color: BK.ink })}</g>` });
+                else {
+                    items.push({ z: (q[2] + cen[2]) / 2 + 1e-3, svg: line(cen[0], cen[1], q[0], q[1], '#5D6475', 5) });
+                    items.push({ z: q[2], svg: `<g data-figpart="${id}:ligand-${i + 1}">${P.ball(`${id}-lig`, q[0], q[1], f.ligand === 'H' ? 15 : 17)}</g>` });
+                }
+            });
+            if (poly) {         // the polyhedron: edges between neighbouring ligands (the shortest separations)
+                const B = f.bonds, d = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
+                const min = Math.min(...B.flatMap((a, i) => B.slice(i + 1).map(b => d(a, b))));
+                let e = '';
+                B.forEach((a, i) => B.slice(i + 1).forEach(b => { if (d(a, b) < min * 1.25) { const qa = V3.scr(a), qb = V3.scr(b); e += line(qa[0], qa[1], qb[0], qb[1], '#2A3A8C', 1.6); } }));
+                B.forEach(a => { const q = V3.scr(a); e += line(cen[0], cen[1], q[0], q[1], '#2A3A8C', 1.2); });
+                s0 = `<g data-figpart="${id}:edges">${e}</g>`;
+            }
+            if (p.lone_pairs !== false) f.lps.forEach((v, i) => {
+                const q = V3.scr(v.map(x => x * 0.8)), a = Math.atan2(q[1] - cen[1], q[0] - cen[0]), L = Math.hypot(q[0] - cen[0], q[1] - cen[1]) + 12;
+                items.push({ z: q[2], svg: `<g data-figpart="${id}:lone_pair-${i + 1}">${lobe(cen[0], cen[1], a, Math.max(30, L), 17, 'rgba(143,203,238,.55)', '#3E8DC4')}${circle(cen[0] + Math.cos(a) * L * 0.62 - Math.sin(a) * 4, cen[1] + Math.sin(a) * L * 0.62 + Math.cos(a) * 4, 2.6, BK.ink)}${circle(cen[0] + Math.cos(a) * L * 0.62 + Math.sin(a) * 4, cen[1] + Math.sin(a) * L * 0.62 - Math.cos(a) * 4, 2.6, BK.ink)}</g>` });
+            });
+            items.push({ z: cen[2], svg: `<g data-figpart="${id}:central">${poly ? tx(cen[0], cen[1] + 8, f.central, { size: 24, anchor: 'middle', weight: 700, color: BK.ink }) : P.ball(`${id}-cen`, cen[0], cen[1], 21)}</g>` });
+            let s = `<defs>${defs}</defs>` + (poly ? s0 : '');
+            items.sort((a, b) => b.z - a.z).forEach(it => { s += it.svg; });
+            // one angle mark between two bonds that are not opposite (the book's labels)
+            if (p.angles !== false && !poly && f.bonds.length >= 2) {
+                const idx = f.bonds.length === 5 ? [[2, 3], [0, 2]] : f.bonds.length === 6 ? [[0, 2]] : [[0, 1]];
+                let a = '';
+                idx.forEach(([i, j]) => {
+                    const qa = V3.scr(f.bonds[i].map(x => x * 0.5)), qb = V3.scr(f.bonds[j].map(x => x * 0.5));
+                    const ang = Math.acos(Math.max(-1, Math.min(1, f.bonds[i].reduce((s2, x, k) => s2 + x * f.bonds[j][k], 0)))) * 180 / Math.PI;
+                    const mx = (qa[0] + qb[0]) / 2, my = (qa[1] + qb[1]) / 2, out = Math.abs(ang - 180) < 1 ? [0, -26] : [(mx - cen[0]) * 0.9, (my - cen[1]) * 0.9];
+                    a += `<path d="M${num(qa[0], 1)},${num(qa[1], 1)} Q${num(mx + out[0] * 0.5, 1)},${num(my + out[1] * 0.5, 1)} ${num(qb[0], 1)},${num(qb[1], 1)}" style="fill:none;stroke:${BK.ink}" stroke-width="1.2"/>`
+                        + tx(mx + out[0] * 1.25 + (out[0] >= 0 ? 6 : -6), my + out[1] * 1.25 + 6, `${+ang.toFixed(1)}°`, { size: 20, anchor: out[0] >= 0 ? 'start' : 'end', color: C.val, weight: 700 });
+                });
+                s += `<g data-figpart="${id}:angle">${a}</g>`;
+            }
+            s += tx(W / 2, H - 6, `${subs(f.molecule)}: ${f.shape}`, { size: 18, anchor: 'middle', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${f.molecule}: ${f.shape}`);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: h2_bond (Figs 4.7, 4.8) */
+    // the H₂ curve: a Morse function through the measured minimum, 74 pm and −435.8 kJ mol⁻¹ (NCERT §4.5.1);
+    // a = 0.0194 pm⁻¹ is the Morse width that fits H₂'s vibration (4401 cm⁻¹)
+    const H2 = { re: 74, De: 435.8, a: 0.0194 };
+    const h2E = r => H2.De * (Math.pow(1 - Math.exp(-H2.a * (r - H2.re)), 2) - 1);
+    function h2Facts(p) {
+        const r = p.r_pm != null ? p.r_pm : 74, E = h2E(r), dE = (h2E(r + 0.01) - h2E(r - 0.01)) / 0.02;
+        return { r_pm: r, energy_kJ: +E.toFixed(1), net: Math.abs(r - H2.re) < 2 ? 'balanced: the bond length' : dE > 0 ? 'attraction wins: the atoms pull together' : 'repulsion wins: the atoms push apart',
+                 bond_length_pm: H2.re, bond_enthalpy_kJ: H2.De };
+    }
+    F.register('h2_bond', {
+        title: 'Forming H₂: attraction and repulsion, and the potential energy curve',
+        use_when: 'NCERT §4.5.1, Figs 4.7 and 4.8: as two H atoms approach, new attractions (each nucleus pulls the other '
+            + 'electron) and repulsions (nucleus–nucleus, electron–electron) appear; the energy falls to −435.8 kJ mol⁻¹ at '
+            + '74 pm. Slide the distance and watch the forces and the curve together.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['forces', 'energy', 'both'], desc: 'Fig 4.7, Fig 4.8, or both (default energy)' },
+            r_pm: { type: 'number', min: 40, max: 400, desc: 'distance between the nuclei, pm (marked on the curve)' }
+        },
+        parts: 'nucleus_a, nucleus_b, electron_a, electron_b, attraction, repulsion, curve, minimum, point',
+        example: { view: 'energy' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) { return p.r_pm != null ? [{ param: 'r_pm', label: 'distance', min: 40, max: 400, step: 2, unit: 'pm' }] : []; },
+        compute: h2Facts,
+        readout(p) { const f = h2Facts(p); return p.r_pm == null ? [] : [['energy', `${minus(String(f.energy_kJ))} kJ mol⁻¹`], ['net force', f.net, Math.abs(f.r_pm - 74) < 2 ? 'good' : null]]; },
+        render(p, id, label) {
+            const view = p.view || 'energy', f = h2Facts(p);
+            const forces = (ox, oy, w) => {
+                const d = Math.min(1, Math.max(0.35, (f.r_pm - 40) / 260)), half = w * 0.18 + d * w * 0.22;
+                const A = [ox + w / 2 - half, oy], B = [ox + w / 2 + half, oy], eA = [A[0] + 30, oy - 120 * d - 20], eB = [B[0] - 30, oy + 120 * d + 20];
+                let s = '';
+                const nuc = (q, l, k) => `<g data-figpart="${id}:nucleus_${k}">${circle(q[0], q[1], 13, '#FFFFFF', BK.ink, 1.6)}${tx(q[0], q[1] + 6, '+', { size: 18, anchor: 'middle', weight: 700 })}${txs(q[0] - 6, q[1] + 38, l[0], l.slice(2), { size: 19, anchor: 'middle' })}</g>`;
+                const ele = (q, l, k) => `<g data-figpart="${id}:electron_${k}">${circle(q[0], q[1], 12, '#FFFFFF', BK.ink, 1.6)}${tx(q[0], q[1] + 6, '−', { size: 18, anchor: 'middle', weight: 700 })}${txs(q[0] + 17, q[1] + 6, l[0], l.slice(2), { size: 18 })}</g>`;
+                s += `<g data-figpart="${id}:attraction">${line(A[0], A[1], eA[0], eA[1], BK.ink, 1.4, '6 5')}${line(B[0], B[1], eB[0], eB[1], BK.ink, 1.4, '6 5')}${line(A[0], A[1], eB[0], eB[1], C.plus, 2)}${line(B[0], B[1], eA[0], eA[1], C.plus, 2)}</g>`;
+                s += `<g data-figpart="${id}:repulsion">${line(A[0], A[1], B[0], B[1], C.minusC, 2)}${arrowTo(A[0] - 14, A[1], A[0] - 46, A[1], C.minusC, 2)}${arrowTo(B[0] + 14, B[1], B[0] + 46, B[1], C.minusC, 2)}`
+                    + `${line(eA[0], eA[1], eB[0], eB[1], C.minusC, 2)}${arrowTo(eA[0] - 6, eA[1] - 10, eA[0] - 18, eA[1] - 36, C.minusC, 2)}${arrowTo(eB[0] + 6, eB[1] + 10, eB[0] + 18, eB[1] + 36, C.minusC, 2)}</g>`;
+                s += nuc(A, 'H_A', 'a') + nuc(B, 'H_B', 'b') + ele(eA, 'e_A', 'a') + ele(eB, 'e_B', 'b');
+                s += tx(ox + 10, oy - 150, 'Attractive forces', { size: 17, color: C.plus, weight: 700 }) + tx(ox + 10, oy + 175, 'Repulsive forces', { size: 17, color: C.minusC, weight: 700 });
+                s += line(ox + w - 170, oy - 160, ox + w - 130, oy - 160, BK.ink, 1.4, '6 5') + tx(ox + w - 122, oy - 155, 'old forces', { size: 15 }) + line(ox + w - 170, oy - 136, ox + w - 130, oy - 136, BK.ink, 2) + tx(ox + w - 122, oy - 131, 'new forces', { size: 15 });
+                return s;
+            };
+            const energy = (ox, oy, w, h) => {
+                const r0 = 0, r1 = 400, X = r => ox + 60 + (r - r0) / (r1 - r0) * (w - 80), y0 = oy + 70, Y = E => y0 + (-E / 500) * (h - 110);
+                let s = `<rect x="${ox}" y="${oy}" width="${w}" height="${h}" style="fill:${BK.pale}"/>`;
+                s += line(X(0), Y(-520), X(0), oy + 20, BK.ink, 1.6) + arrowTo(X(0), y0, X(r1) + 10, y0, BK.ink, 1.6);
+                s += `<text transform="translate(${ox + 26} ${num(Y(-250), 1)}) rotate(-90)" font-size="16" text-anchor="middle" style="fill:${BK.ink}">Energy / kJ mol⁻¹</text>`;
+                s += tx(X(0) - 6, y0 + 5, '0', { size: 15, anchor: 'end' }) + tx(X(0) - 6, Y(-435.8) + 5, '−435.8', { size: 15, anchor: 'end' });
+                s += tx(X(r1) - 4, y0 - 10, 'Internuclear distance (pm) →', { size: 16, anchor: 'end' });
+                const pts = []; for (let r = 46; r <= r1; r += 2) { const E = h2E(r); if (E < 120) pts.push(`${num(X(r), 1)},${num(Y(E), 1)}`); }
+                s += `<g data-figpart="${id}:curve"><polyline points="${pts.join(' ')}" style="fill:none;stroke:${C.plus}" stroke-width="2.4"/></g>`;
+                s += `<g data-figpart="${id}:minimum">${line(X(74), Y(-435.8), X(74), oy + 26, BK.ink, 1, '4 4')}${tx(X(74) + 6, Y(-435.8) + 22, 'bond length 74 pm', { size: 15 })}${arrowTo(X(130), Y(-380), X(78), Y(-430), BK.ink, 1.2)}${tx(X(132), Y(-375), 'bond energy', { size: 15 })}</g>`;
+                [74, 160, 300].forEach(r => { const d = (r / 400) * 46; s += circle(X(r) - d / 2, oy + 30, 11, '#5BB7E8', '#2C6FA8', 1) + circle(X(r) + d / 2, oy + 30, 11, '#7CC6EE', '#2C6FA8', 1); });
+                if (p.r_pm != null) s += `<g data-figpart="${id}:point">${circle(X(f.r_pm), Y(Math.min(100, f.energy_kJ)), 7, C.val)}${tx(ox + w - 16, oy + h - 20, `r = ${f.r_pm} pm: E = ${minus(String(Math.round(f.energy_kJ)))} kJ mol⁻¹`, { size: 17, anchor: 'end', color: C.val, weight: 700 })}</g>`;
+                return s;
+            };
+            let s = '', W = 620, H = 440;
+            if (view === 'forces') s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>` + forces(10, 220, 600);
+            else if (view === 'energy') s = energy(0, 0, W, H);
+            else { H = 820; s = `<rect width="${W}" height="400" style="fill:${BK.pale}"/>` + forces(10, 205, 600) + energy(0, 400, W, 420); }
+            return svgWrap(id, W, H, s, label || (view === 'forces' ? 'Forces of attraction and repulsion during the formation of H₂' : 'The potential energy curve for the formation of H₂'));
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: orbital_overlap (Fig 4.9) */
+    // one pair of orbitals on the z axis (left atom at x1, right at x2); phases: +1 / −1 for each lobe set
+    const OV_PAIRS = {
+        s_s: 's and s', s_pz: 's and pz (end on)', pz_pz: 'pz and pz (end on)', py_py: 'py and py (side by side)', s_py: 's and py', pz_py: 'pz and py'
+    };
+    function overlapSign(kind, flip, angle) {
+        if (kind === 's_py' || kind === 'pz_py') return 0;                    // + and − halves cancel: zero overlap
+        const c = kind === 'pz_pz' || kind === 's_pz' ? Math.cos((angle || 0) * Math.PI / 180) : 1;
+        const v = (flip ? -1 : 1) * c;
+        return Math.abs(v) < 0.05 ? 0 : v;
+    }
+    function drawP(x, y, a, L, wd, plusFirst = true) {          // a p orbital: + lobe along a, − lobe opposite
+        return lobe(x, y, a, L, wd, plusFirst ? BK.blue : BK.grey) + lobe(x, y, a + Math.PI, L, wd, plusFirst ? BK.grey : BK.blue)
+            + sign(x + Math.cos(a) * L * 0.6, y + Math.sin(a) * L * 0.6, plusFirst) + sign(x - Math.cos(a) * L * 0.6, y - Math.sin(a) * L * 0.6, !plusFirst);
+    }
+    function overlapPanel(id, k, kind, flip, angle, ox, oy, w) {
+        const y = oy, xa = ox + w * 0.36, xb = ox + w * 0.64, L = 52, wd = 20;
+        let s = arrowTo(ox + 6, y, ox + w - 6, y, '#6B6F7A', 1.2, 8) + tx(ox + w - 4, y - 8, 'z', { size: 15, anchor: 'end', color: C.pencil });
+        const sA = kind.startsWith('s'), plus = !flip;
+        if (sA) s += circle(xa + (kind === 's_s' ? 6 : 10), y, 30, BK.blue, '#3A4256', 1.1) + sign(xa + (kind === 's_s' ? -2 : 4), y, true);
+        else s += drawP(xa, y, 0, L, wd, true);                                       // left: pz with + towards the right
+        const ang = (angle || 0) * Math.PI / 180;
+        if (kind === 's_s') s += circle(xb - 6, y, 30, plus ? BK.blue : BK.grey, '#3A4256', 1.1) + sign(xb + 2, y, plus);
+        else if (kind === 's_pz' || kind === 'pz_pz') s += drawP(xb, y, Math.PI + ang, L, wd, plus);
+        else if (kind === 'py_py') s = arrowTo(ox + 6, y + 60, ox + w - 6, y + 60, '#6B6F7A', 1.2, 8) + drawP(xa, y, -Math.PI / 2, L, wd, true) + drawP(xb, y, -Math.PI / 2, L, wd, plus);
+        else s += drawP(xb - 10, y, -Math.PI / 2, L, wd, true);                     // s_py / pz_py: perpendicular, + above, − below
+        const S = overlapSign(kind, flip, angle);
+        const tag = S > 0 ? 'positive overlap' : S < 0 ? 'negative overlap' : 'zero overlap';
+        return `<g data-figpart="${id}:pair-${k}">${s}${tx(ox + w / 2, oy + 92, `${OV_PAIRS[kind]}`, { size: 15, anchor: 'middle', color: BK.ink })}${tx(ox + w / 2, oy + 112, tag, { size: 15, anchor: 'middle', weight: 700, color: S > 0 ? C.green : S < 0 ? C.plus : C.pencil })}</g>`;
+    }
+    const OV_BOOK = [['Positive overlap (same sign, same direction)', [['s_s', false], ['s_pz', false], ['pz_pz', false], ['py_py', false]]],
+                     ['Negative overlap (opposite sign)', [['s_pz', true], ['pz_pz', true], ['py_py', true]]],
+                     ['Zero overlap (different orientation)', [['s_py', false], ['pz_py', false]]]];
+    F.register('orbital_overlap', {
+        title: 'Overlap of atomic orbitals: positive, negative and zero',
+        use_when: 'NCERT §4.5.3, Fig 4.9: a bond needs positive overlap, the same sign (phase) meeting in the same direction. '
+            + 'Show the book\'s set, or one pair: flip one orbital\'s phase, or turn it until the overlap falls to zero.',
+        subjects: ['Chemistry'],
+        params: {
+            pair: { type: 'string', enum: Object.keys(OV_PAIRS), desc: 'one pair only (default: the book\'s whole set)' },
+            flip: { type: 'boolean', desc: 'one pair: reverse the right orbital\'s phase' },
+            angle: { type: 'number', min: 0, max: 180, desc: 'one end-on pair: turn the right p orbital, degrees (overlap ∝ cos angle)' }
+        },
+        parts: 'pair-1 … (the book set), row-positive, row-negative, row-zero',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) { return p.pair && (p.pair === 'pz_pz' || p.pair === 's_pz') ? [{ param: 'angle', label: 'turn', min: 0, max: 180, step: 5, unit: '°' }] : []; },
+        tappable: p => !!p.pair,
+        act(p, a) { return a === 'flip' ? Object.assign({}, p, { flip: !p.flip }) : null; },
+        compute(p) { if (!p.pair) return { panels: OV_BOOK.reduce((a, r) => a + r[1].length, 0) }; const S = overlapSign(p.pair, p.flip, p.angle); return { pair: p.pair, overlap: +S.toFixed(3), kind: S > 0 ? 'positive' : S < 0 ? 'negative' : 'zero' }; },
+        readout(p) {
+            if (!p.pair) return [];
+            const S = overlapSign(p.pair, p.flip, p.angle);
+            return [['overlap', `${S > 0 ? 'positive' : S < 0 ? 'negative' : 'zero'}${p.angle ? ` (∝ cos ${p.angle}° = ${num(Math.cos(p.angle * Math.PI / 180), 2)})` : ''}`, S > 0 ? 'good' : S < 0 ? 'bad' : null],
+                    ['a bond?', S > 0 ? 'yes: the electron density builds up between the nuclei' : S < 0 ? 'no: opposite signs cancel between the nuclei' : 'no: the + and − parts cancel exactly']];
+        },
+        render(p, id, label) {
+            if (p.pair) {
+                const W = 420, H = 230;
+                let s = overlapPanel(id, 1, p.pair, p.flip, p.angle, 20, 90, 380);
+                s += `<g data-act="flip" tabindex="0" role="button" aria-label="flip the phase" style="cursor:pointer"><rect x="${W - 170}" y="8" width="160" height="30" rx="15" style="fill:${C.paper};stroke:${C.ink}" stroke-width="1.2"/>${tx(W - 90, 28, 'tap: flip the phase', { size: 15, anchor: 'middle' })}</g>`;
+                return svgWrap(id, W, H, s, label || 'Overlap of two atomic orbitals');
+            }
+            const W = 900, cw = 220, H = 3 * 190 + 10;
+            let s = '', k = 0;
+            OV_BOOK.forEach(([title, list], r) => {
+                const y0 = 10 + r * 190;
+                s += `<g data-figpart="${id}:row-${['positive', 'negative', 'zero'][r]}">${tx(10, y0 + 22, title, { size: 17, weight: 700 })}</g>`;
+                list.forEach(([kind, flip], c) => { k++; s += overlapPanel(id, k, kind, flip, 0, 10 + c * cw, y0 + 80, cw - 10); });
+            });
+            return svgWrap(id, W, H, s, label || 'Positive, negative and zero overlaps of s and p atomic orbitals');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: hybrid_orbitals (Figs 4.10–4.16) */
+    const HY_MOL = {
+        BeCl2: { centre: 'Be', type: 'sp', bonds: 2, lp: 0, ligand: 'Cl', angle: 180, config: [['2s', 2], ['2p', 0]], excited: [['2s', 1], ['2p', 1]] },
+        BCl3: { centre: 'B', type: 'sp²', bonds: 3, lp: 0, ligand: 'Cl', angle: 120, config: [['2s', 2], ['2p', 1]], excited: [['2s', 1], ['2p', 2]] },
+        CH4: { centre: 'C', type: 'sp³', bonds: 4, lp: 0, ligand: 'H', angle: 109.5, config: [['2s', 2], ['2p', 2]], excited: [['2s', 1], ['2p', 3]] },
+        NH3: { centre: 'N', type: 'sp³', bonds: 3, lp: 1, ligand: 'H', angle: 107, config: [['2s', 2], ['2p', 3]], excited: null },
+        H2O: { centre: 'O', type: 'sp³', bonds: 2, lp: 2, ligand: 'H', angle: 104.5, config: [['2s', 2], ['2p', 4]], excited: null },
+        C2H4: { centre: 'C', type: 'sp²', bonds: 3, lp: 0, ligand: 'H', angle: 120, config: [['2s', 2], ['2p', 2]], excited: [['2s', 1], ['2p', 3]], pi: 1 },
+        C2H2: { centre: 'C', type: 'sp', bonds: 2, lp: 0, ligand: 'H', angle: 180, config: [['2s', 2], ['2p', 2]], excited: [['2s', 1], ['2p', 3]], pi: 2 }
+    };
+    function hybFacts(p) {
+        const key = p.molecule || 'CH4', m = HY_MOL[key], n = { sp: 2, 'sp²': 3, 'sp³': 4 }[m.type];
+        const sChar = Math.round(100 / n * 10) / 10;
+        return { molecule: key, centre: m.centre, hybridisation: m.type, hybrids: n, s_character_pct: sChar, p_character_pct: +(100 - sChar).toFixed(1),
+                 sigma_bonds: key === 'C2H4' ? 5 : key === 'C2H2' ? 3 : m.bonds, pi_bonds: m.pi || 0, lone_pairs: m.lp, angle: m.angle };
+    }
+    // hybrid directions (z up, x right, y into the page) for each molecule's centre
+    function hybDirs(key) {
+        const m = HY_MOL[key], r3 = Math.sqrt(3);
+        if (m.type === 'sp') return [[1, 0, 0], [-1, 0, 0]];
+        if (m.type === 'sp²') return key === 'C2H4' ? [[1, 0, 0], [-0.5, r3 / 2, 0], [-0.5, -r3 / 2, 0]] : [[0, 0, 1], [r3 / 2, 0, -0.5], [-r3 / 2, 0, -0.5]];
+        const t = vseprFacts({ molecule: key === 'CH4' ? 'CH4' : key });
+        return t.lps.concat(t.bonds).length === 4 ? t.bonds.concat(t.lps) : t.bonds;
+    }
+    // orbital boxes: ground state, promoted, hybridised (why the centre makes this many equal bonds)
+    function hybBoxes(id, key, ox, oy) {
+        const m = HY_MOL[key], f = hybFacts({ molecule: key }), bw = 40, bh = 34;
+        const box = (x, y, n, col) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" style="fill:${col};stroke:${BK.ink}" stroke-width="1.2"/>` + (n ? tx(x + bw / 2, y + 25, n === 2 ? '↑↓' : '↑', { size: 20, anchor: 'middle', weight: 700 }) : '');
+        const row = (y, label, cells) => { let s = tx(ox, y + 24, label, { size: 17, color: C.pencil }), x = ox + 150; cells.forEach(([name, ns, col]) => { s += tx(x, y - 6, name, { size: 16, color: C.pencil }); ns.forEach(n => { s += box(x, y, n, col); x += bw; }); x += 14; }); return s; };
+        const split = (cfg) => cfg.map(([k, c]) => { const n = k.endsWith('s') ? 1 : 3, out = Array(n).fill(0); for (let i = 0; i < c; i++) out[i < n ? i : i - n] += 1; return [k, out, k.endsWith('s') ? 'rgba(14,154,167,.18)' : 'rgba(230,159,0,.18)']; });
+        let s = row(oy, 'ground state', split(m.config));
+        if (m.excited) s += row(oy + 70, 'excited state', split(m.excited));
+        const nh = f.hybrids, elect = m.config.reduce((a, b) => a + b[1], 0), hy = Array(nh).fill(0);
+        const used = (m.pi || 0);
+        for (let i = 0; i < elect - used; i++) hy[i % nh] += 1;
+        const cells = [[`${m.type} hybrids`, hy, 'rgba(126,87,194,.18)']];
+        if (m.pi) cells.push(['unhybridised 2p', Array(m.pi).fill(1), 'rgba(230,159,0,.18)']);
+        s += row(oy + (m.excited ? 140 : 70), 'hybridised', cells);
+        return `<g data-figpart="${id}:boxes">${s}</g>`;
+    }
+    function hybMolecule(id, key, W, H, turn, tilt) {
+        const m = HY_MOL[key], R = key === 'BeCl2' ? 104 : 118, items = [];
+        const two = key === 'C2H4' || key === 'C2H2', sep = two ? (key === 'C2H4' ? 1.0 : 0.9) : 0;
+        const V3 = labView(turn, tilt, R, W / 2, H / 2 + 10);
+        const centres = two ? [[-sep / 2, 0, 0], [sep / 2, 0, 0]] : [[0, 0, 0]];
+        centres.forEach((c0, ci) => {
+            const dirs0 = hybDirs(key).map(v => (two && ci === 1 ? [-v[0], v[1], v[2]] : v));
+            dirs0.forEach((v, i) => {
+                const isLp = !two && i >= m.bonds, toPartner = two && i === 0;
+                const c = V3.scr(c0), tip = V3.scr(c0.map((x, k) => x + v[k] * (toPartner ? sep / 2 : 0.75))), a = Math.atan2(tip[1] - c[1], tip[0] - c[0]);
+                const Lp = Math.max(18, Math.hypot(tip[0] - c[0], tip[1] - c[1]));
+                let g = lobe(c[0], c[1], a, Lp, 19, isLp ? 'rgba(143,203,238,.75)' : BK.blue) + lobe(c[0], c[1], a + Math.PI, Lp * 0.28, 9, BK.grey);
+                if (isLp) g += circle(c[0] + Math.cos(a) * Lp * 0.6 - Math.sin(a) * 4, c[1] + Math.sin(a) * Lp * 0.6 + Math.cos(a) * 4, 2.4, BK.ink) + circle(c[0] + Math.cos(a) * Lp * 0.6 + Math.sin(a) * 4, c[1] + Math.sin(a) * Lp * 0.6 - Math.cos(a) * 4, 2.4, BK.ink) + tx(tip[0] + Math.cos(a) * 12, tip[1] + Math.sin(a) * 12 + 5, 'lp', { size: 15, anchor: 'middle' });
+                else if (!toPartner) {
+                    const lg = V3.scr(c0.map((x, k) => x + v[k] * (m.ligand === 'Cl' ? 1.25 : 1.0)));
+                    if (m.ligand === 'H') g += F.paint.ball(`${id}-h`, lg[0], lg[1], 15) + tx(lg[0] + Math.cos(a) * 24, lg[1] + Math.sin(a) * 24 + 5, 'H', { size: 16, anchor: 'middle' });
+                    else g += lobe(lg[0], lg[1], a + Math.PI, Lp * 0.62, 17, BK.blue) + lobe(lg[0], lg[1], a, Lp * 0.62, 17, BK.grey) + tx(lg[0] + Math.cos(a) * (Lp * 0.62 + 18), lg[1] + Math.sin(a) * (Lp * 0.62 + 18) + 6, 'Cl', { size: 19, anchor: 'middle' });
+                    g += tx((c[0] + lg[0]) / 2 - Math.sin(a) * 18, (c[1] + lg[1]) / 2 + Math.cos(a) * 18 + 5, 'σ', { size: 17, anchor: 'middle', weight: 700, color: C.plus });
+                }
+                items.push({ z: (V3.scr(c0.map((x, k) => x + v[k] * 0.5)))[2], svg: `<g data-figpart="${id}:${isLp ? 'lone_pair' : 'sigma'}">${g}</g>` });
+            });
+            const c = V3.scr(c0);
+            items.push({ z: c[2] - 0.01, svg: `<g data-figpart="${id}:centre">${circle(c[0], c[1], 5, BK.ink)}${tx(c[0] + 8, c[1] - 8, m.centre, { size: 18, weight: 700 })}</g>` });
+        });
+        if (two) {        // the C–C σ label and the π bond(s): unhybridised p orbitals side by side
+            const a = V3.scr(centres[0]), b = V3.scr(centres[1]);
+            items.push({ z: -5, svg: tx((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 12, 'σ', { size: 17, anchor: 'middle', weight: 700, color: C.plus }) });
+            const pdirs = key === 'C2H4' ? [[0, 0, 1]] : [[0, 1, 0], [0, 0, 1]];
+            pdirs.forEach((d, j) => {
+                let g = '';
+                centres.forEach(c0 => { const c = V3.scr(c0), up = V3.scr(c0.map((x, k) => x + d[k] * 0.62)), aa = Math.atan2(up[1] - c[1], up[0] - c[0]), L = Math.max(16, Math.hypot(up[0] - c[0], up[1] - c[1]));
+                    g += lobe(c[0], c[1], aa, L, 15, 'rgba(143,203,238,.85)') + lobe(c[0], c[1], aa + Math.PI, L, 15, 'rgba(201,205,212,.85)'); });
+                const u0 = V3.scr(centres[0].map((x, k) => x + d[k] * 0.5)), u1 = V3.scr(centres[1].map((x, k) => x + d[k] * 0.5));
+                const l0 = V3.scr(centres[0].map((x, k) => x - d[k] * 0.5)), l1 = V3.scr(centres[1].map((x, k) => x - d[k] * 0.5));
+                g += line(u0[0], u0[1], u1[0], u1[1], '#9AA0AA', 6) + line(l0[0], l0[1], l1[0], l1[1], '#9AA0AA', 6);
+                g += tx((u0[0] + u1[0]) / 2, (u0[1] + u1[1]) / 2 - 10, 'π', { size: 18, anchor: 'middle', weight: 700, color: C.minusC }) + tx((l0[0] + l1[0]) / 2, (l0[1] + l1[1]) / 2 + 22, 'π', { size: 18, anchor: 'middle', weight: 700, color: C.minusC });
+                items.push({ z: V3.scr(d)[2] * 0.2 + (j ? -0.3 : 0.3), svg: `<g data-figpart="${id}:pi${pdirs.length > 1 ? `-${j + 1}` : ''}">${g}</g>` });
+            });
+        }
+        let s = `<defs>${F.paint.ballDef(`${id}-h`, '#BFC4CC')}</defs>`;
+        items.sort((a, b) => b.z - a.z).forEach(it => { s += it.svg; });
+        return s;
+    }
+    // the formation picture: s and p outlines → the set of hybrids with its angle (Figs 4.10(a), 4.11, 4.12 top)
+    function hybFormation(id, key, ox, oy) {
+        const m = HY_MOL[key], cx = ox + 110, cy = oy + 110, n = { sp: 1, 'sp²': 2, 'sp³': 3 }[m.type];
+        let s = circle(cx, cy, 40, 'none', '#1C8FD0', 1.6);
+        [0, Math.PI / 2, Math.PI / 4].slice(0, n).forEach(a => { s += `<path d="${lobePath(cx, cy, a, 70, 26)}" style="fill:none;stroke:#1C8FD0" stroke-width="1.4"/><path d="${lobePath(cx, cy, a + Math.PI, 70, 26)}" style="fill:none;stroke:#1C8FD0" stroke-width="1.4"/>`; });
+        s += tx(cx, cy + 112, `s${['', ' + p', ' + 2 p', ' + 3 p'][n]}`, { size: 21, anchor: 'middle', weight: 700 });
+        s += arrowTo(ox + 230, cy, ox + 300, cy, '#1C8FD0', 2.4);
+        const hx = ox + 420, dirs = m.type === 'sp' ? [0, Math.PI] : m.type === 'sp²' ? [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6] : [-Math.PI / 2, 0.35, Math.PI - 0.35, Math.PI / 2 + 0.05];
+        dirs.forEach((a, i) => { const L = m.type === 'sp³' && i === 3 ? 48 : 70; s += lobe(hx, cy, a, L, 20, BK.blue) + lobe(hx, cy, a + Math.PI, L * 0.28, 8, BK.grey); });
+        s += tx(hx, cy + 112, `${m.type} hybrids`, { size: 21, anchor: 'middle', weight: 700 }) + tx(hx + 80, cy - 74, `${m.angle === 180 ? 180 : m.type === 'sp²' ? 120 : 109.5}°`, { size: 21, color: C.val, weight: 700 });
+        return `<g data-figpart="${id}:formation">${s}</g>`;
+    }
+    F.register('hybrid_orbitals', {
+        title: 'Hybrid orbitals (sp, sp², sp³) and the bonds they make',
+        use_when: 'NCERT §4.6, Figs 4.10–4.16: how s and p orbitals mix into equal hybrids, the orbital boxes (promotion, '
+            + 'hybridisation) and the molecule: BeCl₂ (sp), BCl₃ (sp²), CH₄ (sp³), NH₃ and H₂O (sp³ with lone pairs), '
+            + 'C₂H₄ (sp², one π) and C₂H₂ (sp, two π). σ bonds along the axes, π from side-by-side p orbitals.',
+        subjects: ['Chemistry'],
+        params: {
+            molecule: { type: 'string', enum: Object.keys(HY_MOL), desc: 'which molecule (default CH4)' },
+            view: { type: 'string', enum: ['molecule', 'formation', 'boxes', 'all'], desc: 'the bonded molecule (default), s + p → hybrids, the orbital boxes, or all three' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'rotation, degrees' },
+            tilt: { type: 'number', min: -40, max: 60, desc: 'tilt, degrees' }
+        },
+        parts: 'sigma, lone_pair, pi (pi-1, pi-2 for C₂H₂), centre, formation, boxes',
+        example: { molecule: 'CH4' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) { return (p.view || 'molecule') === 'molecule' || p.view === 'all' ? [{ param: 'turn', label: 'turn', min: 0, max: 360, step: 5, unit: '°' }] : []; },
+        compute: hybFacts,
+        readout(p) {
+            const f = hybFacts(p);
+            return [[`${f.centre} in ${subs(f.molecule)}`, `${f.hybridisation}: ${f.hybrids} hybrids, ${f.s_character_pct}% s, ${f.p_character_pct}% p`],
+                    ['bonds', `${f.sigma_bonds} σ${f.pi_bonds ? ` + ${f.pi_bonds} π` : ''}${f.lone_pairs ? `, ${f.lone_pairs} lone pair${f.lone_pairs > 1 ? 's' : ''}` : ''}`], ['bond angle', `${f.angle}°`]];
+        },
+        render(p, id, label) {
+            const key = p.molecule || 'CH4', view = p.view || 'molecule', m = HY_MOL[key];
+            const turn = p.turn != null ? p.turn : key === 'C2H4' || key === 'C2H2' ? 20 : 25, tilt = p.tilt != null ? p.tilt : 15;
+            if (view === 'formation') return svgWrap(id, 560, 260, hybFormation(id, key, 0, 0), label || `Formation of ${m.type} hybrids`);
+            if (view === 'boxes') return svgWrap(id, 560, m.excited ? 220 : 150, hybBoxes(id, key, 10, 30), label || `${m.centre}: orbital boxes and ${m.type} hybridisation`);
+            const mol = hybMolecule(id, key, 560, 400, turn, tilt) + tx(280, 392, `${subs(key)}: ${m.type}`, { size: 19, anchor: 'middle', color: C.pencil });
+            if (view === 'molecule') return svgWrap(id, 560, 400, mol, label || `${subs(key)}: ${m.type} hybrid orbitals`);
+            const s = mol + hybBoxes(id, key, 20, 440);
+            return svgWrap(id, 560, m.excited ? 640 : 570, s, label || `${subs(key)}: ${m.type} hybridisation`);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: mo_diagram (Figs 4.19–4.21) */
+    // second-row homonuclear diatomics (NCERT §4.8, Fig 4.21): valence MOs in energy order; for B₂, C₂, N₂ the π2p pair
+    // lies below σ2pz, from O₂ on above it. Bond energies and lengths as Fig 4.21 prints them.
+    const MO_DIAT = {
+        B2: { ve: 6, be: 290, bl: 159 }, C2: { ve: 8, be: 620, bl: 131 }, N2: { ve: 10, be: 945, bl: 110 },
+        O2: { ve: 12, be: 495, bl: 121 }, F2: { ve: 14, be: 155, bl: 141 }, Ne2: { ve: 16, be: null, bl: null }
+    };
+    const MO_ORDER = { light: [['σ2s', 1], ['σ*2s', 1], ['π2p', 2], ['σ2pz', 1], ['π*2p', 2], ['σ*2pz', 1]],
+                       heavy: [['σ2s', 1], ['σ*2s', 1], ['σ2pz', 1], ['π2p', 2], ['π*2p', 2], ['σ*2pz', 1]] };
+    function moFill(key) {
+        const ord = MO_ORDER[['B2', 'C2', 'N2'].includes(key) ? 'light' : 'heavy'];
+        let e = MO_DIAT[key].ve;
+        const occ = ord.map(([name, deg]) => { const take = Math.min(e, 2 * deg); e -= take; const boxes = Array(deg).fill(0); for (let i = 0; i < take; i++) boxes[i < deg ? i : i - deg] += 1; return { name, deg, electrons: take, boxes }; });
+        const nb = occ.filter(o => !o.name.includes('*')).reduce((a, o) => a + o.electrons, 0) + 4, na = occ.filter(o => o.name.includes('*')).reduce((a, o) => a + o.electrons, 0) + 4;   // + σ1s², σ*1s²
+        const unpaired = occ.reduce((a, o) => a + o.boxes.filter(b => b === 1).length, 0);
+        return { molecule: key, occupancy: occ, bonding: nb, antibonding: na, bond_order: (nb - na) / 2, unpaired, magnetic: unpaired ? 'paramagnetic' : 'diamagnetic',
+                 configuration: occ.filter(o => o.electrons).map(o => `(${o.name})${sup(o.electrons)}`).join(' '), bond_energy: MO_DIAT[key].be, bond_length: MO_DIAT[key].bl };
+    }
+    const MO_PAIR = { H2: 2, 'H2+': 1, He2: 4, 'He2+': 3 };
+    function moPairFacts(key) { const e = MO_PAIR[key], sb = Math.min(2, e), sa = e - sb; return { molecule: key, electrons: e, sigma: sb, sigma_star: sa, bond_order: (sb - sa) / 2 }; }
+    function moShape(kind, cx, cy, s0 = 1) {       // MO / AO outlines for Fig 4.20
+        const B = BK.blue, G = BK.grey, k = s0;
+        const ell = (x, y, rx, ry, f) => `<ellipse cx="${num(x, 1)}" cy="${num(y, 1)}" rx="${num(rx * k, 1)}" ry="${num(ry * k, 1)}" style="fill:${f};stroke:#3A4256" stroke-width="1.1"/>`;
+        const nucl = (dx) => circle(cx + dx * k, cy, 2.6, BK.ink);
+        switch (kind) {
+            case '1s_1s': return ell(cx - 34, cy, 28, 28, B) + ell(cx + 34, cy, 28, 28, B) + nucl(-34) + nucl(34);
+            case 'σ1s': return ell(cx, cy, 64, 34, B) + nucl(-26) + nucl(26);
+            case 'σ*1s': return ell(cx - 40, cy, 30, 30, B) + ell(cx + 40, cy, 30, 30, G) + line(cx, cy - 40, cx, cy + 40, BK.ink, 1.2, '4 4') + nucl(-26) + nucl(26) + sign(cx - 46, cy, true) + sign(cx + 46, cy, false);
+            case '2pz_2pz': return lobe(cx - 40, cy, 0, 34 * k, 13 * k, B) + lobe(cx - 40, cy, Math.PI, 34 * k, 13 * k, G) + lobe(cx + 40, cy, Math.PI, 34 * k, 13 * k, B) + lobe(cx + 40, cy, 0, 34 * k, 13 * k, G);
+            case 'σ2pz': return lobe(cx - 30, cy, Math.PI, 30 * k, 12 * k, G) + lobe(cx + 30, cy, 0, 30 * k, 12 * k, G) + ell(cx, cy, 44, 24, B) + nucl(-26) + nucl(26);
+            case 'σ*2pz': return lobe(cx - 30, cy, Math.PI, 34 * k, 13 * k, G) + lobe(cx - 30, cy, 0, 26 * k, 12 * k, B) + lobe(cx + 30, cy, Math.PI, 26 * k, 12 * k, G) + lobe(cx + 30, cy, 0, 34 * k, 13 * k, B) + line(cx, cy - 40, cx, cy + 40, BK.ink, 1.2, '4 4');
+            case '2px_2px': return lobe(cx - 34, cy, -Math.PI / 2, 34 * k, 14 * k, B) + lobe(cx - 34, cy, Math.PI / 2, 34 * k, 14 * k, G) + lobe(cx + 34, cy, -Math.PI / 2, 34 * k, 14 * k, B) + lobe(cx + 34, cy, Math.PI / 2, 34 * k, 14 * k, G);
+            case 'π2px': return ell(cx, cy - 26, 62, 20, B) + ell(cx, cy + 26, 62, 20, G) + line(cx - 80, cy, cx + 80, cy, BK.ink, 1, '4 4') + nucl(-26) + nucl(26) + sign(cx, cy - 26, true) + sign(cx, cy + 26, false);
+            case 'π*2px': return ell(cx - 32, cy - 26, 26, 20, B) + ell(cx + 32, cy - 26, 26, 20, G) + ell(cx - 32, cy + 26, 26, 20, G) + ell(cx + 32, cy + 26, 26, 20, B) + line(cx, cy - 52, cx, cy + 52, BK.ink, 1.2, '4 4') + line(cx - 70, cy, cx + 70, cy, BK.ink, 1, '4 4');
+        }
+        return '';
+    }
+    F.register('mo_diagram', {
+        title: 'Molecular orbitals: bonding and antibonding, shapes, and B₂ … Ne₂',
+        use_when: 'NCERT §4.7–4.8, Figs 4.19–4.21: two atomic orbitals give a bonding MO (lower) and an antibonding MO '
+            + '(higher); σ and π shapes; the second-row diatomics filled by aufbau, Pauli and Hund, with bond order '
+            + '(Nb − Na)/2 and magnetism computed, bond energies and lengths as the book prints them.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['pair', 'contours', 'second_row'], desc: 'Fig 4.19 (default), Fig 4.20, Fig 4.21' },
+            molecule: { type: 'string', enum: Object.keys(MO_PAIR).concat(Object.keys(MO_DIAT)), desc: 'pair: H2, H2+, He2, He2+; second_row: one to ring' },
+            labels: { type: 'boolean', desc: 'false hides the book\'s explanations' },
+            chips: { type: 'boolean', desc: 'pair view: tap chips to choose H₂, H₂⁺, He₂⁺, He₂' },
+            row: { type: 'string', enum: ['1s', '2pz', '2px'], desc: 'contours: the row to light (a tap selects)' }
+        },
+        parts: 'pair: ao_a, ao_b, sigma, sigma_star; contours: row-1s, row-2pz, row-2px; second_row: col-B2 … col-Ne2, bars',
+        example: { view: 'pair' },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if ((p.view || 'pair') === 'pair' && p.molecule && !MO_PAIR[p.molecule]) e.push('pair view: molecule is H2, H2+, He2 or He2+');
+            return e;
+        },
+        tappable: p => p.view === 'second_row' || !!p.chips || p.view === 'contours',
+        act(p, a) {
+            const [k, v] = a.split(':');
+            if (k === 'mol') return Object.assign({}, p, { molecule: p.molecule === v && p.view === 'second_row' ? undefined : v });
+            if (k === 'row') return Object.assign({}, p, { row: p.row === v ? undefined : v });
+            return null;
+        },
+        compute(p) { const v = p.view || 'pair'; if (v === 'pair') return moPairFacts(p.molecule || 'H2'); if (v === 'second_row') return Object.keys(MO_DIAT).map(moFill); return {}; },
+        readout(p) {
+            const v = p.view || 'pair';
+            if (v === 'pair') { const f = moPairFacts(p.molecule || 'H2'); return [[subs(f.molecule.replace('+', '')) + (f.molecule.endsWith('+') ? '⁺' : ''), `σ${sup(f.sigma)}${f.sigma_star ? ` σ*${sup(f.sigma_star)}` : ''}`], ['bond order', `(${f.sigma} − ${f.sigma_star}) / 2 = ${f.bond_order}`, f.bond_order > 0 ? 'good' : 'bad']]; }
+            if (v === 'contours') return p.row ? [[`${p.row} + ${p.row}`, { '1s': 'σ1s: density piles up between the nuclei; σ*1s: a node between them', '2pz': 'head-on overlap along the axis: σ2pz and σ*2pz, round about the axis', '2px': 'side-by-side overlap: π2px above and below the axis; π*2px adds a node between the nuclei' }[p.row]]] : [['tap a row', 'what each combination gives']];
+            if (v === 'second_row' && p.molecule && MO_DIAT[p.molecule]) { const f = moFill(p.molecule); return [[subs(f.molecule), f.configuration], ['bond order', `(${f.bonding} − ${f.antibonding}) / 2 = ${f.bond_order}`], ['magnetism', `${f.magnetic} (${f.unpaired} unpaired)`, f.unpaired ? 'note' : null]]; }
+            return [];
+        },
+        render(p, id, label) {
+            const v = p.view || 'pair';
+            if (v === 'pair') {
+                const f = moPairFacts(p.molecule || 'H2'), W = 600, H = 420, eA = Math.ceil(f.electrons / 2), eB = f.electrons - eA;
+                const bx = (x, y, n) => `<rect x="${x - 15}" y="${y - 15}" width="30" height="30" style="fill:#F6C6DC;stroke:${BK.ink}" stroke-width="1.2"/>` + (n ? tx(x, y + 8, n === 2 ? '↑↓' : '↑', { size: 18, anchor: 'middle', weight: 700 }) : '');
+                const yA = 230, ys = 330, ya = 130, xA = 110, xB = 490, xM = 300;
+                let s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>` + arrowTo(40, 380, 40, 60, BK.ink, 1.6) + `<text transform="translate(28 220) rotate(-90)" font-size="16" text-anchor="middle" style="fill:${BK.ink}">Increasing energy</text>`;
+                s += `<path d="M${xA + 16},${yA} L${xM - 60},${ya} L${xM + 60},${ya} L${xB - 16},${yA} M${xA + 16},${yA} L${xM - 60},${ys} L${xM + 60},${ys} L${xB - 16},${yA}" style="fill:none;stroke:#1C8FD0" stroke-width="1.6"/>`;
+                s += `<g data-figpart="${id}:ao_a">${bx(xA, yA, eA)}${tx(xA, yA + 34, 'ψA', { size: 18, anchor: 'middle' })}${tx(xA, yA - 60, 'Atomic', { size: 16, anchor: 'middle' })}${tx(xA, yA - 40, 'orbital', { size: 16, anchor: 'middle' })}</g>`;
+                s += `<g data-figpart="${id}:ao_b">${bx(xB, yA, eB ? Math.min(2, eB) : 0).replace('↑<', eB === 1 ? '↓<' : '↑<')}${tx(xB, yA + 34, 'ψB', { size: 18, anchor: 'middle' })}${tx(xB, yA - 60, 'Atomic', { size: 16, anchor: 'middle' })}${tx(xB, yA - 40, 'orbital', { size: 16, anchor: 'middle' })}</g>`;
+                s += `<g data-figpart="${id}:sigma_star">${bx(xM, ya, f.sigma_star)}${tx(xM + 26, ya + 6, 'σ* = ψA − ψB', { size: 18 })}${p.labels !== false ? tx(xM, ya - 66, 'Antibonding orbital: higher energy', { size: 15, anchor: 'middle' }) + tx(xM, ya - 46, 'than the atomic orbitals', { size: 15, anchor: 'middle' }) : ''}${tx(xM, ya - 24, 'Molecular orbitals', { size: 16, anchor: 'middle', weight: 700 })}</g>`;
+                s += `<g data-figpart="${id}:sigma">${bx(xM, ys, f.sigma)}${tx(xM - 26, ys + 40, 'σ = ψA + ψB', { size: 17, anchor: 'end' })}${p.labels !== false ? tx(xM + 30, ys + 38, 'Bonding orbital: lower energy', { size: 15 }) + tx(xM + 30, ys + 58, 'than the atomic orbitals', { size: 15 }) : ''}</g>`;
+                s += tx(W - 12, 24, `${f.molecule.replace(/2/, '₂').replace('+', '⁺')}: bond order ${f.bond_order}`, { size: 17, anchor: 'end', weight: 700, color: f.bond_order > 0 ? C.green : C.plus });
+                if (p.chips) s += chipRow(60, 386, Object.keys(MO_PAIR).map(k => [`mol:${k}`, k.replace(/2/, '₂').replace('+', '⁺'), f.molecule === k]));
+                return svgWrap(id, W, H, s, label || 'Formation of bonding and antibonding molecular orbitals');
+            }
+            if (v === 'contours') {
+                const W = 720, rowH = 170, H = 3 * rowH + 20;
+                let s = '';
+                [['1s', '1s_1s', 'σ1s', 'σ*1s', 'σ1s', 'σ*1s'], ['2pz', '2pz_2pz', 'σ2pz', 'σ*2pz', 'σ2pz', 'σ*2pz'], ['2px', '2px_2px', 'π2px', 'π*2px', 'π2px', 'π*2px']].forEach(([n, ao, b, a, bl, al], r) => {
+                    const y = 20 + r * rowH + 70;
+                    let g = tx(10, y - 56, `(${'abc'[r]}) ${n} + ${n}`, { size: 19, weight: 700 }) + moShape(ao, 130, y) + tx(130, y + 72, `${n}  +  ${n}`, { size: 17, anchor: 'middle', color: C.pencil });
+                    g += arrowTo(240, y - 10, 300, y - 40, BK.ink, 1.4) + arrowTo(240, y + 10, 300, y + 40, BK.ink, 1.4);
+                    g += moShape(a, 410, y - 32, 0.8) + tx(500, y - 26, `${al}: antibonding`, { size: 18 });
+                    g += moShape(b, 410, y + 40, 0.8) + tx(500, y + 46, `${bl}: bonding`, { size: 18 });
+                    s += `<g data-figpart="${id}:row-${n}" data-act="row:${n}" tabindex="0" role="button" aria-label="${n} row" style="cursor:pointer"${p.row && p.row !== n ? ' opacity="0.25"' : ''}><rect x="0" y="${y - 80}" width="${W}" height="${rowH}" style="fill:transparent"/>${g}</g>`;
+                });
+                return svgWrap(id, W, H, s, label || 'Contours of bonding and antibonding molecular orbitals');
+            }
+            // Fig 4.21: B₂ … Ne₂
+            const keys = Object.keys(MO_DIAT), W = 1000, colW = 124, H = 640, levY = [404, 352, 292, 238, 168, 104];
+            let s = `<rect width="${W}" height="${H}" style="fill:#FCE7D6"/>`;
+            const groups = [[keys.slice(0, 3), 'light', 130], [keys.slice(3), 'heavy', 616]];
+            groups.forEach(([ks, kind, gx]) => {
+                MO_ORDER[kind].forEach(([name], i) => { s += tx(gx - 12, levY[i] + 7, name, { size: 18, anchor: 'end' }); });
+                ks.forEach((k, c) => {
+                    const f = moFill(k), x0 = gx + c * colW, sel = p.molecule === k;
+                    let g = `<rect x="${x0}" y="20" width="${colW - 8}" height="${H - 30}" rx="6" style="fill:${sel ? 'rgba(255,190,40,.18)' : 'transparent'};stroke:${sel ? C.val : 'transparent'}" stroke-width="2"/>` + tx(x0 + colW / 2 - 4, 46, subs(k), { size: 20, anchor: 'middle', weight: 700 });
+                    f.occupancy.forEach((o, i) => {
+                        const bw = 36, tot = o.deg * bw, xs = x0 + (colW - 8 - tot) / 2;
+                        o.boxes.forEach((n, j) => { g += `<rect x="${xs + j * bw}" y="${levY[i] - 16}" width="${bw}" height="32" style="fill:#F6C6DC;stroke:${BK.ink}" stroke-width="1.1"/>` + (n ? tx(xs + j * bw + bw / 2, levY[i] + 8, n === 2 ? '↑↓' : '↑', { size: 19, anchor: 'middle', weight: 700 }) : ''); });
+                    });
+                    // bars: bond energy (yellow) and bond length (red), to one scale (the book's 0–900 axis)
+                    const base = 560, sc = 110 / 945;
+                    if (f.bond_energy) g += `<rect x="${x0 + 18}" y="${base - f.bond_energy * sc}" width="34" height="${f.bond_energy * sc}" style="fill:#F8E71C;stroke:${BK.ink}" stroke-width="1"/>` + tx(x0 + 35, base - f.bond_energy * sc - 4, String(f.bond_energy), { size: 16, anchor: 'middle' });
+                    if (f.bond_length) g += `<rect x="${x0 + 58}" y="${base - f.bond_length * sc * 2.6}" width="34" height="${f.bond_length * sc * 2.6}" style="fill:#F28B6E;stroke:${BK.ink}" stroke-width="1"/>` + tx(x0 + 75, base - f.bond_length * sc * 2.6 - 4, String(f.bond_length), { size: 16, anchor: 'middle' });
+                    if (!f.bond_energy) g += tx(x0 + colW / 2 - 4, base - 20, 'not formed', { size: 14, anchor: 'middle', color: C.plus });
+                    g += tx(x0 + colW / 2 - 4, base + 26, `order ${f.bond_order}`, { size: 18, anchor: 'middle', weight: 700 }) + tx(x0 + colW / 2 - 4, base + 50, f.magnetic, { size: 15.5, anchor: 'middle', color: f.unpaired ? C.plus : C.pencil });
+                    s += `<g data-figpart="${id}:col-${k}" data-act="mol:${k}" tabindex="0" role="button" aria-label="${k}" style="cursor:pointer">${g}</g>`;
+                });
+            });
+            s += `<g data-figpart="${id}:bars">${tx(14, 470, 'bond energy', { size: 16, color: '#8A7A00' })}${tx(14, 490, '/ kJ mol⁻¹', { size: 14, color: '#8A7A00' })}${tx(14, 514, 'bond length', { size: 16, color: '#C0392B' })}${tx(14, 534, '/ pm', { size: 14, color: '#C0392B' })}</g>`;
+            return svgWrap(id, W, H, s, label || 'MO occupancy and molecular properties for B₂ through Ne₂');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: h_bond (Fig 4.22) */
+    function hexRing(cx, cy, r, inner = true) {
+        const P = [0, 1, 2, 3, 4, 5].map(i => [cx + r * Math.cos(Math.PI / 6 + i * Math.PI / 3), cy + r * Math.sin(Math.PI / 6 + i * Math.PI / 3)]);
+        let s = `<path d="M${P.map(q => q.map(v => num(v, 1)).join(',')).join(' L')} Z" style="fill:none;stroke:${BK.ink}" stroke-width="2"/>`;
+        if (inner) [0, 2, 4].forEach(i => { const a = P[i], b = P[(i + 1) % 6], k = 0.8; s += line(cx + (a[0] - cx) * k, cy + (a[1] - cy) * k, cx + (b[0] - cx) * k, cy + (b[1] - cy) * k, BK.ink, 2); });
+        return { s, P };
+    }
+    // a nitrophenol: ring, OH at vertex `oh`, NO₂ at vertex `no`; returns the svg and the H and O positions
+    function nitrophenol(id, cx, cy, ohV, noV, tag) {
+        const r = 58, ring = hexRing(cx, cy, r), P = ring.P;
+        let s = ring.s;
+        const out = (i, d) => { const a = Math.atan2(P[i][1] - cy, P[i][0] - cx); return [P[i][0] + d * Math.cos(a), P[i][1] + d * Math.sin(a), a]; };
+        const [ox, oy, aO] = out(ohV, 52), [nx, ny, aN] = out(noV, 52);
+        s += line(P[ohV][0], P[ohV][1], ox - 12 * Math.cos(aO), oy - 12 * Math.sin(aO), BK.ink, 2) + tx(ox, oy + 8, 'O', { size: 22, anchor: 'middle' });
+        s += line(P[noV][0], P[noV][1], nx - 12 * Math.cos(aN), ny - 12 * Math.sin(aN), BK.ink, 2) + tx(nx, ny + 8, 'N', { size: 22, anchor: 'middle' });
+        return { s, O: [ox, oy, aO], N: [nx, ny, aN] };
+    }
+    F.register('h_bond', {
+        title: 'Hydrogen bonds: intramolecular (o-nitrophenol), intermolecular (p-nitrophenol, HF)',
+        use_when: 'NCERT §4.9, Fig 4.22: an H atom between two strongly electronegative atoms (F, O, N). In o-nitrophenol '
+            + 'the H bond is inside one molecule; in p-nitrophenol it joins molecules; in HF it makes zig-zag chains.',
+        subjects: ['Chemistry'],
+        params: { view: { type: 'string', enum: ['ortho', 'para', 'hf'], desc: 'o-nitrophenol (Fig 4.22, default), p-nitrophenol, HF chain' },
+                  chips: { type: 'boolean', desc: 'tap chips to switch between the three' } },
+        parts: 'h_bond, ring, oh, no2',
+        tappable: p => !!p.chips,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'view' ? Object.assign({}, p, { view: v }) : null; },
+        example: { view: 'ortho' },
+        validate(p) { return checkParams(this.params, p); },
+        compute(p) { return { view: p.view || 'ortho', kind: (p.view || 'ortho') === 'ortho' ? 'intramolecular' : 'intermolecular' }; },
+        readout(p) {
+            const v = p.view || 'ortho';
+            return [['H bond', v === 'ortho' ? 'intramolecular: within one molecule' : 'intermolecular: between molecules'],
+                    ['effect', v === 'ortho' ? 'molecules stay apart: o-nitrophenol is more volatile than p-nitrophenol' : v === 'para' ? 'molecules are held together: higher boiling point' : 'HF molecules link into chains: HF boils far above HCl']];
+        },
+        render(p, id, label) {
+            const v = p.view || 'ortho', dot = (x1, y1, x2, y2) => line(x1, y1, x2, y2, C.plus, 2.4, '3 6');
+            const chips = W => (p.chips ? chipRow(12, 8, [['view:ortho', 'o-nitrophenol', v === 'ortho'], ['view:para', 'p-nitrophenol', v === 'para'], ['view:hf', 'HF', v === 'hf']]) : '');
+            if (v === 'hf') {
+                const W = 640, H = 220;
+                let s = '';
+                for (let i = 0; i < 4; i++) {
+                    const x = 60 + i * 150, up = i % 2 === 0, yH = up ? 80 : 140, yF = up ? 140 : 80;
+                    s += tx(x, yH + 8, 'H', { size: 24, anchor: 'middle' }) + tx(x + 60, yF + 8, 'F', { size: 24, anchor: 'middle' }) + line(x + 12, yH + (up ? 8 : -8), x + 46, yF + (up ? -10 : 10), BK.ink, 2.2);
+                    s += tx(x - 2, yH - 14, 'δ+', { size: 15, anchor: 'middle', color: C.plus }) + tx(x + 62, yF + (up ? 32 : -18), 'δ−', { size: 15, anchor: 'middle', color: C.minusC });
+                    if (i < 3) s += `<g data-figpart="${id}:h_bond">${dot(x + 78, yF + (up ? -4 : 4), x + 138, yF + (up ? -52 : 52))}</g>`;
+                }
+                s += tx(W / 2, H - 14, 'hydrogen bonds (dotted) link HF molecules into zig-zag chains', { size: 16, anchor: 'middle', color: C.pencil });
+                s += chips(W); return svgWrap(id, W, H, s, label || 'Intermolecular hydrogen bonding in HF');
+            }
+            if (v === 'para') {
+                const W = 760, H = 300;
+                let s = '';
+                [[150, 150], [520, 150]].forEach(([cx, cy], k) => {
+                    const m = nitrophenol(id, cx, cy, 0, 3);
+                    s += `<g data-figpart="${id}:ring">${m.s}</g>`;
+                    const [ox, oy] = m.O, [nx, ny] = m.N;
+                    s += `<g data-figpart="${id}:oh">${line(ox + 12, oy, ox + 40, oy, BK.ink, 2)}${tx(ox + 52, oy + 8, 'H', { size: 22, anchor: 'middle' })}</g>`;
+                    s += `<g data-figpart="${id}:no2">${line(nx - 8, ny - 12, nx - 26, ny - 44, BK.ink, 2)}${line(nx - 2, ny - 14, nx - 20, ny - 46, BK.ink, 2)}${tx(nx - 28, ny - 52, 'O', { size: 22, anchor: 'middle' })}${line(nx - 8, ny + 12, nx - 26, ny + 44, BK.ink, 2)}${tx(nx - 30, ny + 62, 'O', { size: 22, anchor: 'middle' })}${tx(nx - 12, ny - 30, '+', { size: 15, color: C.plus })}${tx(nx - 46, ny + 70, '−', { size: 17, color: C.minusC })}</g>`;
+                });
+                s += `<g data-figpart="${id}:h_bond">${dot(150 + 58 * Math.cos(Math.PI / 6) + 52 * Math.cos(Math.PI / 6) + 64, 150 + 58 * Math.sin(Math.PI / 6) + 26, 520 - 58 - 52 - 30, 150 + 34)}</g>`;
+                s += tx(W / 2, H - 12, 'p-nitrophenol: the H bond joins two molecules (intermolecular)', { size: 16, anchor: 'middle', color: C.pencil });
+                s += chips(W); return svgWrap(id, W, H, s, label || 'Intermolecular hydrogen bonding in p-nitrophenol');
+            }
+            // Fig 4.22: o-nitrophenol; ring on the left, NO₂ at the upper right vertex, OH at the lower right one
+            const W = 420, H = 340, cx = 140, cy = 175, r = 58, ring = hexRing(cx, cy, r), P = ring.P;
+            let s = `<g data-figpart="${id}:ring">${ring.s}</g>`;
+            const vN = P[5], vO = P[0];
+            const N = [vN[0] + 56, vN[1] - 30], O1 = [N[0], N[1] - 64], O2 = [N[0] + 50, N[1] + 40], Oh = [vO[0] + 56, vO[1] + 30], Hh = [Oh[0] + 48, Oh[1] - 24];
+            s += `<g data-figpart="${id}:no2">${line(vN[0], vN[1], N[0] - 12, N[1] + 6, BK.ink, 2)}${tx(N[0], N[1] + 8, 'N', { size: 22, anchor: 'middle' })}`
+                + `${line(N[0] - 4, N[1] - 14, O1[0] - 4, O1[1] + 14, BK.ink, 2)}${line(N[0] + 4, N[1] - 14, O1[0] + 4, O1[1] + 14, BK.ink, 2)}${tx(O1[0], O1[1] + 6, 'O', { size: 22, anchor: 'middle' })}`
+                + `${arrowTo(N[0] + 10, N[1] + 8, O2[0] - 10, O2[1] - 10, BK.ink, 2, 9)}${tx(O2[0] + 4, O2[1] + 10, 'O', { size: 22, anchor: 'middle' })}</g>`;
+            s += `<g data-figpart="${id}:oh">${line(vO[0], vO[1], Oh[0] - 12, Oh[1] - 6, BK.ink, 2)}${tx(Oh[0], Oh[1] + 8, 'O', { size: 22, anchor: 'middle' })}${line(Oh[0] + 12, Oh[1] - 6, Hh[0] - 10, Hh[1] + 4, BK.ink, 2)}${tx(Hh[0], Hh[1] + 8, 'H', { size: 22, anchor: 'middle' })}</g>`;
+            s += `<g data-figpart="${id}:h_bond">${dot(Hh[0] + 2, Hh[1] - 14, O2[0] + 4, O2[1] + 16)}</g>`;
+            s += tx(W / 2, H - 12, 'o-nitrophenol: the H bond stays inside the molecule', { size: 15, anchor: 'middle', color: C.pencil });
+            s += chips(W); return svgWrap(id, W, H, s, label || 'Intramolecular hydrogen bonding in o-nitrophenol');
+        }
+    });
+
+    /* ================================================================ Chapter 5: thermodynamics
+       thermo_system     system and surroundings; open, closed, isolated, adiabatic and heat-conducting walls (Figs 5.1–5.4)
+       pv_work           pressure–volume work on compression: one step, several steps, reversible (Fig 5.5)
+       gas_box           a gas at V and T, then split: extensive and intensive properties (Fig 5.6)
+       calorimeter       bomb calorimeter (ΔU, Fig 5.7) and constant-pressure coffee-cup calorimeter (ΔH, Fig 5.8)
+       enthalpy_diagram  Born–Haber cycle for NaCl (Fig 5.9); exothermic and endothermic reactions (Fig 5.10)
+       gas_mixing        two gases diffusing into each other: ΔH = 0, entropy rises (Fig 5.11) */
+    const TH = { R: 8.314, water_c: 4.184 };
+    // the book's green "surroundings" blob around a system
+    function blob(cx, cy, rx, ry, id) {
+        const N = 28, pts = [];
+        for (let i = 0; i < N; i++) { const a = i / N * 2 * Math.PI, wob = 1 + 0.06 * Math.sin(5 * a + 1) + 0.04 * Math.sin(9 * a + 2); pts.push([cx + rx * wob * Math.cos(a), cy + ry * wob * Math.sin(a)]); }
+        const d = pts.map((q, i) => { const n = pts[(i + 1) % N], m = [(q[0] + n[0]) / 2, (q[1] + n[1]) / 2]; return `${i ? '' : `M${num(m[0], 1)},${num(m[1], 1)} `}Q${num(n[0], 1)},${num(n[1], 1)} ${num((n[0] + pts[(i + 2) % N][0]) / 2, 1)},${num((n[1] + pts[(i + 2) % N][1]) / 2, 1)}`; }).join(' ');
+        return `<defs><radialGradient id="${id}-sur" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#E9F6D8"/><stop offset="0.7" stop-color="#B9DE8E"/><stop offset="1" stop-color="#7DBB55"/></radialGradient></defs><path d="${d} Z" style="fill:url(#${id}-sur);stroke:#5E9A3C" stroke-width="1.2"/>`;
+    }
+    // a beaker as a cylinder; lid for closed, thick insulation for isolated and adiabatic walls
+    function beaker(id, cx, top, w, h, o = {}) {
+        const ry = w * 0.16, bot = top + h, x0 = cx - w / 2;
+        const fillY = top + h * (o.level != null ? 1 - o.level : 0.45);
+        let s = `<defs><linearGradient id="${id}-gl" x1="0" x2="1"><stop offset="0" stop-color="#2E5FAE" stop-opacity=".55"/><stop offset=".5" stop-color="#9FC3EE" stop-opacity=".35"/><stop offset="1" stop-color="#2E5FAE" stop-opacity=".6"/></linearGradient>`
+            + `<linearGradient id="${id}-liq" x1="0" x2="1"><stop offset="0" stop-color="${o.hot ? '#B4232A' : '#1F4FA0'}"/><stop offset=".5" stop-color="${o.hot ? '#E8455A' : '#4A86D8'}"/><stop offset="1" stop-color="${o.hot ? '#B4232A' : '#1F4FA0'}"/></linearGradient></defs>`;
+        if (o.insulated) s += `<rect x="${x0 - 12}" y="${top - 6}" width="${w + 24}" height="${h + ry + 12}" rx="14" style="fill:#F5E6C8;stroke:#8A6D3B" stroke-width="2"/>` + `<rect x="${x0 - 12}" y="${top - 6}" width="${w + 24}" height="${h + ry + 12}" rx="14" style="fill:url(#${id}-hatch)"/>`
+            + `<defs><pattern id="${id}-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" style="stroke:#C9A86A" stroke-width="2"/></pattern></defs>`;
+        s += `<path d="M${x0},${fillY} L${x0},${bot} A${w / 2},${ry} 0 0 0 ${x0 + w},${bot} L${x0 + w},${fillY} Z" style="fill:url(#${id}-liq)"/>`;
+        s += `<ellipse cx="${cx}" cy="${fillY}" rx="${w / 2}" ry="${ry}" style="fill:${o.hot ? '#F07C8A' : '#6FA3E6'};stroke:#1F4FA0" stroke-width="1"/>`;
+        s += `<path d="M${x0},${top} L${x0},${bot} A${w / 2},${ry} 0 0 0 ${x0 + w},${bot} L${x0 + w},${top}" style="fill:url(#${id}-gl);stroke:#1E3F7A" stroke-width="1.6"/>`;
+        s += `<ellipse cx="${cx}" cy="${top}" rx="${w / 2}" ry="${ry}" style="fill:${o.lid ? '#2F7DD1' : 'rgba(255,255,255,.25)'};stroke:#1E3F7A" stroke-width="1.6"/>`;
+        return s;
+    }
+    // a white block arrow across the wall; blocked = a red cross on it
+    function blockArrow(x1, y1, x2, y2, label, blocked) {
+        const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1), c = Math.cos(a), s0 = Math.sin(a), hw = 8, hh = 16, hl = 16;
+        const P = (u, v) => `${num(x1 + u * c - v * s0, 1)},${num(y1 + u * s0 + v * c, 1)}`;
+        let s = `<path d="M${P(0, 0)} L${P(hl, -hh)} L${P(hl, -hw)} L${P(L - hl, -hw)} L${P(L - hl, -hh)} L${P(L, 0)} L${P(L - hl, hh)} L${P(L - hl, hw)} L${P(hl, hw)} L${P(hl, hh)} Z" style="fill:#FFFFFF;stroke:#2B3550" stroke-width="1.4"/>`;
+        if (blocked) { const mx = x1 + c * L * 0.55, my = y1 + s0 * L * 0.55; s += line(mx - 10, my - 10, mx + 10, my + 10, C.plus, 3.2) + line(mx - 10, my + 10, mx + 10, my - 10, C.plus, 3.2); }
+        if (label) s += tx(x2 + (c >= 0 ? 8 : -8), y2 + 6, label, { size: 17, anchor: c >= 0 ? 'start' : 'end', color: '#1E2747', weight: 700 });
+        return s;
+    }
+    const SYS = {
+        surroundings: { name: 'system and surroundings', matter: null, heat: null, work: null },
+        open: { name: 'open system', matter: true, heat: true, work: true },
+        closed: { name: 'closed system', matter: false, heat: true, work: true, lid: true },
+        isolated: { name: 'isolated system', matter: false, heat: false, work: false, lid: true, insulated: true },
+        adiabatic: { name: 'adiabatic system', matter: false, heat: false, work: true, lid: true, insulated: true },
+        diathermic: { name: 'closed system with conducting walls', matter: false, heat: true, work: true, lid: true }
+    };
+    function sysFacts(p) {
+        const k = p.kind || 'surroundings', S = SYS[k];
+        const q = S.heat === false ? 0 : (p.q || 0), w = S.work === false ? 0 : (p.w || 0), dU = q + w;
+        return { kind: k, name: S.name, exchanges: { matter: !!S.matter, heat: !!S.heat, work: !!S.work }, q_J: q, w_J: w, dU_J: dU,
+                 water_g: 100, dT_K: +(dU / (100 * TH.water_c)).toFixed(2), T_K: +(298.15 + dU / (100 * TH.water_c)).toFixed(2) };
+    }
+    F.register('thermo_system', {
+        title: 'System and surroundings: open, closed, isolated, adiabatic and conducting walls',
+        use_when: 'NCERT §5.1, Figs 5.1–5.4: what the boundary lets through (matter, heat, work). Give heat q and work w to see '
+            + 'the first law ΔU = q + w and the temperature of 100 g of water rise; an adiabatic wall forces q = 0, an isolated '
+            + 'system allows neither.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            kind: { type: 'string', enum: Object.keys(SYS), desc: 'surroundings (Fig 5.1, default), open / closed / isolated (Fig 5.2), adiabatic (5.3), diathermic (5.4)' },
+            q: { type: 'number', min: -4000, max: 4000, desc: 'heat given to the system, J (sliders)' },
+            w: { type: 'number', min: -4000, max: 4000, desc: 'work done on the system, J' }
+        },
+        parts: 'system, surroundings, boundary, matter, heat, work',
+        example: { kind: 'closed' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) {
+            const S = SYS[p.kind || 'surroundings'], c = [];
+            if (p.q != null && S.heat !== false) c.push({ param: 'q', label: 'heat q', min: -4000, max: 4000, step: 100, unit: 'J' });
+            if (p.w != null && S.work !== false) c.push({ param: 'w', label: 'work w', min: -4000, max: 4000, step: 100, unit: 'J' });
+            return c;
+        },
+        compute: sysFacts,
+        readout(p) {
+            const f = sysFacts(p);
+            if (p.q == null && p.w == null) return [];
+            return [['ΔU = q + w', `${minus(String(f.q_J))} + ${minus(String(f.w_J))} = ${minus(String(f.dU_J))} J`], ['100 g of water', `ΔT = ${minus(String(f.dT_K))} K, T = ${f.T_K} K`],
+                    ['the wall lets through', ['matter', 'heat', 'work'].filter(k => f.exchanges[k]).join(', ') || 'nothing']];
+        },
+        render(p, id, label) {
+            const k = p.kind || 'surroundings', S = SYS[k], f = sysFacts(p), W = 440, H = 340, cx = 190, top = 120;
+            let s = `<g data-figpart="${id}:surroundings">${blob(205, 175, 175, 150, id)}${tx(cx, 52, 'Surroundings', { size: 19, anchor: 'middle', color: '#1E2747' })}</g>`;
+            s += `<g data-figpart="${id}:system">${beaker(id, cx, top, 130, 140, { lid: S.lid, insulated: S.insulated, hot: (k === 'adiabatic' || k === 'diathermic') || f.dU_J > 0 })}${tx(cx, top + 120, 'System', { size: 19, anchor: 'middle', color: '#FFFFFF', weight: 700 })}</g>`;
+            const ex = [];
+            if (k !== 'surroundings') {
+                if (S.matter != null) ex.push(['matter', 'Matter', !S.matter]);
+                ex.push(['heat', S.heat ? 'Heat' : 'q = 0', !S.heat]);
+                if (k !== 'diathermic') ex.push(['work', 'Work', !S.work]);
+            }
+            ex.forEach(([key, t, blocked], i) => {
+                const y = top + 30 + i * 46;
+                s += `<g data-figpart="${id}:${key}">${blockArrow(cx + 30, y, cx + 120, y, t, blocked)}</g>`;
+            });
+            if (p.q != null || p.w != null) s += tx(W - 10, H - 12, `ΔU = ${minus(String(f.dU_J))} J, T = ${f.T_K} K`, { size: 17, anchor: 'end', weight: 700, color: C.val });
+            return svgWrap(id, W, H, s, label || S.name);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: pv_work (Fig 5.5) */
+    function pvFacts(p) {
+        const n = 1, T = 298.15, R = 0.08314, Vi = p.Vi || 20, Vf = p.Vf || 10, mode = p.mode || 'single', k = p.steps || 3;
+        const pOf = V => n * R * T / V;
+        let w;
+        if (mode === 'reversible') w = -n * R * T * Math.log(Vf / Vi);
+        else { const N = mode === 'single' ? 1 : k, dV = (Vi - Vf) / N; w = 0; for (let i = 1; i <= N; i++) w += pOf(Vi - i * dV) * dV; }
+        const wrev = -n * R * T * Math.log(Vf / Vi);
+        return { mode, steps: mode === 'steps' ? k : mode === 'single' ? 1 : 'infinite', Vi_L: Vi, Vf_L: Vf, p_final_bar: +pOf(Vf).toFixed(3), work_J: Math.round(w * 100), reversible_work_J: Math.round(wrev * 100) };
+    }
+    F.register('pv_work', {
+        title: 'Pressure–volume work on a gas compressed in a cylinder',
+        use_when: 'NCERT §5.2.1, Fig 5.5: work done on 1 mol of ideal gas (298 K) compressed from Vi to Vf. One step against a '
+            + 'constant pex: w = −pex ΔV, the shaded rectangle. More steps, less work; infinitely many (reversible): '
+            + 'w = −nRT ln(Vf/Vi), the area under the isotherm.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            mode: { type: 'string', enum: ['single', 'steps', 'reversible'], desc: 'one step (Fig 5.5(a), default), several steps, reversible' },
+            steps: { type: 'number', min: 1, max: 30, desc: 'number of steps (mode steps)' },
+            Vi: { type: 'number', min: 5, max: 24, desc: 'initial volume, L (default 20)' },
+            Vf: { type: 'number', min: 2, max: 20, desc: 'final volume, L (default 10)' },
+            isotherm: { type: 'boolean', desc: 'draw the isotherm pV = nRT (default: not in one-step mode)' }
+        },
+        parts: 'area, isotherm, cylinder, piston, axes',
+        example: { mode: 'single' },
+        validate(p) { const e = checkParams(this.params, p); if ((p.Vf || 10) >= (p.Vi || 20)) e.push('compression: Vf must be below Vi'); return e; },
+        controls(p) { return p.mode === 'steps' ? [{ param: 'steps', label: 'steps', min: 1, max: 30, step: 1 }] : []; },
+        compute: pvFacts,
+        readout(p) {
+            const f = pvFacts(p);
+            return [['work done on the gas', `${f.work_J} J`], ['reversible (the least)', `${f.reversible_work_J} J`], ['pex at the end', `${f.p_final_bar} bar`]];
+        },
+        render(p, id, label) {
+            const f = pvFacts(p), W = 560, H = 520, x0 = 90, y0 = 250, w = 420, h = 210, Vmax = 24, pmax = 3;
+            const X = V => x0 + V / Vmax * w, Y = q => y0 - q / pmax * h, R = 0.08314, T = 298.15, pOf = V => R * T / V;
+            let s = '';
+            let a = '';
+            if (f.mode === 'reversible') { const pts = []; for (let V = f.Vf_L; V <= f.Vi_L + 1e-9; V += 0.25) pts.push(`${num(X(V), 1)},${num(Y(pOf(V)), 1)}`); a = `<path d="M${X(f.Vf_L)},${y0} L${pts.join(' L')} L${X(f.Vi_L)},${y0} Z" style="fill:rgba(46,160,90,.28);stroke:#2E8B57" stroke-width="1"/>`; }
+            else { const N = f.steps, dV = (f.Vi_L - f.Vf_L) / N; for (let i = 1; i <= N; i++) { const Va = f.Vi_L - i * dV; a += `<rect x="${num(X(Va), 1)}" y="${num(Y(pOf(Va)), 1)}" width="${num(X(Va + dV) - X(Va), 1)}" height="${num(y0 - Y(pOf(Va)), 1)}" style="fill:rgba(46,160,90,.28);stroke:#2E8B57" stroke-width="1" stroke-dasharray="4 3"/>`; } }
+            s += `<g data-figpart="${id}:area">${a}</g>`;
+            if (p.isotherm || f.mode !== 'single') { const pts = []; for (let V = 6; V <= Vmax; V += 0.25) pts.push(`${num(X(V), 1)},${num(Y(pOf(V)), 1)}`); s += `<g data-figpart="${id}:isotherm"><polyline points="${pts.join(' ')}" style="fill:none;stroke:${C.plus}" stroke-width="2"/>${tx(X(22), Y(pOf(22)) - 10, 'pV = nRT', { size: 15, anchor: 'middle', color: C.plus })}</g>`; }
+            let ax = line(x0, y0, x0 + w, y0, BK.ink, 1.6) + line(x0, y0, x0, y0 - h - 10, BK.ink, 1.6);
+            ax += `<text transform="translate(${x0 - 58} ${y0 - h / 2 - 20}) rotate(-90)" font-size="19" text-anchor="middle" style="fill:${BK.ink}">Pressure, p</text>` + tx(x0 + w, y0 + 50, 'Volume, V →', { size: 19, anchor: 'end' });
+            ax += txs(X(f.Vf_L) - 6, y0 + 26, 'V', 'f', { size: 19, anchor: 'middle' }) + txs(X(f.Vi_L) - 6, y0 + 26, 'V', 'i', { size: 19, anchor: 'middle' });
+            if (f.mode === 'single') { const pe = Y(pOf(f.Vf_L)); ax += line(x0, pe, X(f.Vi_L) + 30, pe, BK.ink, 1.4) + txs(x0 - 40, pe + 6, 'p', 'ex', { size: 19 }) + `<text x="${num((X(f.Vf_L) + X(f.Vi_L)) / 2, 1)}" y="${num((pe + y0) / 2 + 6, 1)}" font-size="19" text-anchor="middle" style="fill:${BK.ink}">Area = p<tspan dy="5" font-size="13">ex</tspan><tspan dy="-5"> ΔV</tspan></text>`; }
+            s += `<g data-figpart="${id}:axes">${ax}</g>`;
+            s += line(X(f.Vf_L), y0, X(f.Vf_L), H - 40, BK.ink, 1, '3 4') + line(X(f.Vi_L), y0, X(f.Vi_L), H - 40, BK.ink, 1, '3 4');
+            // the cylinder: gas from the closed end to the piston at Vf; the piston's starting place dashed
+            const cy = 400, r = 40, xc0 = X(0) + 20;
+            const cyl = (x1, x2, fill) => `<rect x="${x1}" y="${cy - r}" width="${x2 - x1}" height="${2 * r}" style="fill:${fill};stroke:#2B3550" stroke-width="1.4"/>`;
+            let c = cyl(xc0, X(Vmax) + 10, 'rgba(255,255,255,.6)') + cyl(xc0, X(f.Vf_L), '#7FD3D3') + `<ellipse cx="${xc0}" cy="${cy}" rx="14" ry="${r}" style="fill:#3DB3B3;stroke:#2B3550" stroke-width="1.4"/>`;
+            c += `<rect x="${X(f.Vi_L) - 10}" y="${cy - r}" width="20" height="${2 * r}" style="fill:none;stroke:#2B3550" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+            s += `<g data-figpart="${id}:cylinder">${c}</g>`;
+            s += `<g data-figpart="${id}:piston"><rect x="${X(f.Vf_L) - 6}" y="${cy - r}" width="20" height="${2 * r}" style="fill:#4A4F5C"/><rect x="${X(f.Vf_L) + 14}" y="${cy - 8}" width="70" height="16" style="fill:#4A4F5C"/>${arrowTo(X(f.Vf_L) + 150, cy, X(f.Vf_L) + 92, cy, '#1E7B4E', 8, 18)}${txs(X(f.Vf_L) + 104, cy - 20, 'p', 'ex', { size: 19 })}</g>`;
+            s += dblArrow(X(f.Vf_L), H - 32, X(f.Vi_L), H - 32, BK.ink, 1.4) + tx((X(f.Vf_L) + X(f.Vi_L)) / 2, H - 10, 'l', { size: 18, anchor: 'middle' });
+            s += tx(W - 10, 24, `w = ${f.work_J} J${f.mode === 'steps' ? ` (${f.steps} steps)` : f.mode === 'reversible' ? ' (reversible)' : ''}`, { size: 18, anchor: 'end', weight: 700, color: C.val });
+            return svgWrap(id, W, H, s, label || 'Work done on an ideal gas compressed by a constant external pressure');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: gas_box (Fig 5.6) */
+    function rnd(seed) { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+    function boxPath(x, y, w, h, d) {   // a wire box drawn in oblique projection, depth d up and to the right
+        const f = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], b = f.map(([u, v]) => [u + d, v - d * 0.6]);
+        let s = '';
+        [[0, 1], [1, 2], [2, 3], [3, 0]].forEach(([i, j]) => { s += line(f[i][0], f[i][1], f[j][0], f[j][1], '#3A3FA0', 1.6) + line(b[i][0], b[i][1], b[j][0], b[j][1], '#3A3FA0', 1.6); });
+        f.forEach((q, i) => { s += line(q[0], q[1], b[i][0], b[i][1], '#3A3FA0', 1.6); });
+        return s;
+    }
+    F.register('gas_box', {
+        title: 'A gas at volume V and temperature T, split in two: extensive and intensive properties',
+        use_when: 'NCERT §5.1.4(b), Fig 5.6: halve the container with a partition; volume, amount and energy halve (extensive), '
+            + 'temperature, pressure and density stay the same (intensive).',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            partition: { type: 'boolean', desc: 'put the partition in (Fig 5.6(b))' },
+            molecules: { type: 'boolean', desc: 'draw the gas molecules' }
+        },
+        parts: 'box, partition, left, right',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        tappable: () => true,
+        act(p, a) { return a === 'partition' ? Object.assign({}, p, { partition: !p.partition }) : null; },
+        compute(p) { return { partition: !!p.partition, extensive: ['volume', 'amount n', 'mass', 'internal energy U', 'heat capacity'], intensive: ['temperature', 'pressure', 'density', 'molar volume'] }; },
+        readout(p) { return p.partition ? [['each half: halved (extensive)', 'V/2, n/2, mass/2, U/2'], ['each half: unchanged (intensive)', 'T, p, density']] : [['tap the box', 'put a partition in']]; },
+        render(p, id, label) {
+            const W = 460, H = 300, x = 90, y = 110, w = 250, h = 130, d = 70;
+            let s = `<g data-figpart="${id}:box" data-act="partition" tabindex="0" role="button" aria-label="partition" style="cursor:pointer"><rect x="${x}" y="${y - d * 0.6}" width="${w + d}" height="${h + d * 0.6}" style="fill:transparent"/>${boxPath(x, y, w, h, d)}</g>`;
+            if (p.molecules) { const r = rnd(7); let g = ''; for (let i = 0; i < 40; i++) g += circle(x + 10 + r() * (w - 20) + r() * d * 0.8, y + 10 + r() * (h - 20) - r() * d * 0.5, 3.4, '#4A4FC0'); s += g; }
+            if (p.partition) {
+                const xm = x + w / 2;
+                s += `<g data-figpart="${id}:partition"><path d="M${xm},${y} L${xm + d},${y - d * 0.6} L${xm + d},${y + h - d * 0.6} L${xm},${y + h} Z" style="fill:rgba(58,63,160,.18);stroke:#3A3FA0" stroke-width="2"/></g>`;
+                s += `<g data-figpart="${id}:left"><text x="${x + w / 4 + 16}" y="${y + h / 2 + 6}" font-size="20" text-anchor="middle" style="fill:${BK.ink}">V/2, T</text></g>`;
+                s += `<g data-figpart="${id}:right"><text x="${x + 3 * w / 4 + 22}" y="${y + h / 2 + 6}" font-size="20" text-anchor="middle" style="fill:${BK.ink}">V/2, T</text></g>`;
+            } else s += tx(x + w / 2 + d / 2, y + h / 2 + 4, 'V, T', { size: 22, anchor: 'middle' });
+            return svgWrap(id, W, H, s, label || (p.partition ? 'Partition, each part having half the volume of the gas' : 'A gas at volume V and temperature T'));
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: calorimeter (Figs 5.7, 5.8) */
+    // NCERT Problem 5.6: 1 g graphite burnt in a bomb calorimeter (C = 20.7 kJ K⁻¹), temperature 298 → 299 K
+    const CAL = { C_kJ_K: 20.7, dT: 1, mass_g: 1, M: 12 };
+    const CAL_PLAY = 6;
+    function calFacts(p) {
+        const kind = p.kind || 'bomb', u = p.at == null ? 1 : clamp(p.at / CAL_PLAY, 0, 1);
+        if (kind === 'bomb') {
+            const dT = CAL.dT * ease(u), q = -CAL.C_kJ_K * dT;
+            return { kind, measures: 'ΔU (constant volume)', T_K: +(298 + dT).toFixed(2), dT_K: +dT.toFixed(2), q_kJ: +q.toFixed(2), dU_per_mol_kJ: +(-CAL.C_kJ_K * CAL.dT * CAL.M / CAL.mass_g).toFixed(1) };
+        }
+        const exo = (p.reaction || 'exothermic') === 'exothermic';
+        return { kind, measures: 'ΔH (constant pressure)', reaction: exo ? 'exothermic' : 'endothermic', T_change: exo ? 'rises' : 'falls', q_sign: exo ? 'qp < 0, ΔrH < 0' : 'qp > 0, ΔrH > 0', dT_K: +((exo ? 5 : -5) * ease(u)).toFixed(2) };
+    }
+    F.register('calorimeter', {
+        title: 'Calorimeters: bomb calorimeter (ΔU) and coffee-cup calorimeter (ΔH)',
+        use_when: 'NCERT §5.3, Figs 5.7 and 5.8. Bomb: the sample burns in O₂ inside a sealed steel bomb in water: constant '
+            + 'volume, so q = ΔU; Play the book\'s Problem 5.6 (1 g graphite, 20.7 kJ K⁻¹, +1 K: ΔU = −248 kJ mol⁻¹). '
+            + 'Cup: an open polystyrene cup at atmospheric pressure, so q = ΔH; exothermic warms, endothermic cools.',
+        subjects: ['Chemistry'],
+        params: {
+            kind: { type: 'string', enum: ['bomb', 'cup'], desc: 'bomb (Fig 5.7, default) or cup (Fig 5.8)' },
+            reaction: { type: 'string', enum: ['exothermic', 'endothermic'], desc: 'cup: which kind of reaction' },
+            at: { type: 'number', min: 0, desc: 'time when played, s' }
+        },
+        parts: 'bomb: stirrer, firing_leads, oxygen_inlet, thermometer, sample, bomb, water; cup: thermometer, cup, mixture',
+        example: { kind: 'bomb' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => (p.at != null ? CAL_PLAY : 0), label: 't' },
+        tappable: p => p.kind === 'cup' && p.at != null,
+        act(p, a) { return a === 'swap' ? Object.assign({}, p, { reaction: (p.reaction || 'exothermic') === 'exothermic' ? 'endothermic' : 'exothermic' }) : null; },
+        compute: calFacts,
+        readout(p) {
+            const f = calFacts(p);
+            if (p.at == null) return [];
+            if (f.kind === 'bomb') return [['water', `${f.T_K} K (ΔT = ${f.dT_K} K)`], ['q = −C ΔT', `${minus(String(f.q_kJ))} kJ for 1 g of graphite`], ['ΔU per mole (× 12)', `${minus(String(f.dU_per_mol_kJ))} kJ mol⁻¹`, 'good']];
+            return [['reaction', f.reaction], ['temperature', `${f.T_change} (${f.dT_K > 0 ? '+' : ''}${minus(String(f.dT_K))} K)`], ['sign', f.q_sign]];
+        },
+        render(p, id, label) {
+            const f = calFacts(p), kind = f.kind, lab = (x, y, t, x2, y2, key) => `<g data-figpart="${id}:${key}">${line(x2, y2, x + (x < x2 ? 4 : -4), y - 6, BK.ink, 1)}${tx(x, y, t, { size: 17, anchor: x < x2 ? 'end' : 'start' })}</g>`;
+            const therm = (x, y1, y2, level) => `<g data-figpart="${id}:thermometer"><rect x="${x - 4}" y="${y1}" width="8" height="${y2 - y1}" rx="4" style="fill:#F4F6F8;stroke:#6B6F7A" stroke-width="1.2"/><rect x="${x - 2}" y="${num(y2 - (y2 - y1) * level, 1)}" width="4" height="${num((y2 - y1) * level, 1)}" style="fill:${C.plus}"/>${circle(x, y2 + 6, 8, C.plus, '#6B6F7A', 1.2)}</g>`;
+            if (kind === 'bomb') {
+                const W = 560, H = 470, u = p.at == null ? 0 : clamp(p.at / CAL_PLAY, 0, 1), hot = ease(u);
+                let s = `<rect x="100" y="140" width="290" height="300" style="fill:#DCEEFB;stroke:#7CA9CF" stroke-width="1.4"/>` + `<rect x="80" y="122" width="330" height="18" style="fill:#E5E7EB;stroke:#8A8F99" stroke-width="1.2"/>`;
+                s += `<g data-figpart="${id}:water"><rect x="102" y="150" width="286" height="288" style="fill:rgba(${Math.round(150 + 80 * hot)},${Math.round(200 - 40 * hot)},${Math.round(240 - 80 * hot)},.45)"/>${tx(255, 420, 'Water', { size: 18, anchor: 'middle' })}</g>`;
+                s += `<g data-figpart="${id}:bomb"><rect x="180" y="190" width="150" height="190" style="fill:#7E838C;stroke:#4A4F5C" stroke-width="2"/><rect x="196" y="190" width="118" height="174" style="fill:#F3F4F6"/><rect x="164" y="160" width="182" height="30" style="fill:#9AA0AA;stroke:#4A4F5C" stroke-width="1.6"/>${tx(255, 330, 'Oxygen', { size: 16, anchor: 'middle' })}${tx(255, 350, 'under pressure', { size: 16, anchor: 'middle' })}</g>`;
+                s += `<g data-figpart="${id}:sample"><rect x="230" y="276" width="50" height="16" style="fill:${u > 0.05 && u < 0.6 ? '#F2A33A' : '#3E8DC4'};stroke:#2B3550" stroke-width="1"/>${u > 0.05 && u < 0.6 ? `<path d="M240,276 Q245,250 255,262 Q262,240 270,276 Z" style="fill:#F28B2C;opacity:.85"/>` : ''}</g>`;
+                s += `<g data-figpart="${id}:firing_leads">${line(238, 160, 238, 60, '#4A4F5C', 4)}${line(270, 160, 270, 60, '#4A4F5C', 4)}${line(238, 180, 250, 274, '#4A4F5C', 1.6)}${line(270, 180, 258, 274, '#4A4F5C', 1.6)}</g>`;
+                s += `<g data-figpart="${id}:oxygen_inlet">${line(205, 160, 205, 128, '#4A4F5C', 3)}${line(205, 128, 225, 128, '#4A4F5C', 3)}</g>`;
+                s += `<g data-figpart="${id}:stirrer">${line(140, 70, 140, 400, '#4A4F5C', 3)}<rect x="122" y="394" width="36" height="10" style="fill:#4A4F5C"/></g>`;
+                s += therm(360, 50, 400, 0.45 + 0.08 * hot);
+                s += lab(70, 64, 'Stirrer', 140, 80, 'stirrer_label') + lab(210, 40, 'Firing leads', 245, 60, 'leads_label') + lab(104, 186, 'Oxygen inlet', 205, 132, 'inlet_label') + lab(410, 40, 'Thermometer', 362, 70, 'thermometer_label');
+                s += lab(70, 260, 'Sample', 232, 282, 'sample_label') + lab(70, 310, 'Bomb', 182, 300, 'bomb_label');
+                if (p.at != null) s += tx(W - 12, H - 6, `T = ${f.T_K} K`, { size: 19, anchor: 'end', weight: 700, color: C.val });
+                return svgWrap(id, W, H, s, label || 'Bomb calorimeter');
+            }
+            const W = 600, H = 440, u = p.at == null ? 0 : clamp(p.at / CAL_PLAY, 0, 1), exo = f.reaction === 'exothermic';
+            let s = `<g data-figpart="${id}:cup"><path d="M110,110 L340,110 L310,400 L140,400 Z" style="fill:#EEEEF2;stroke:#8A8F99" stroke-width="2"/><ellipse cx="225" cy="110" rx="115" ry="18" style="fill:#F7F7FA;stroke:#8A8F99" stroke-width="2"/><path d="M130,128 L320,128 L292,380 L158,380 Z" style="fill:#E3E4EA;stroke:#A3A8B2" stroke-width="1.2"/></g>`;
+            s += `<g data-figpart="${id}:mixture"><path d="M170,250 L290,250 L282,370 L176,370 Z" style="fill:${p.at == null ? '#A9CFE8' : exo ? `rgba(232,69,90,${0.25 + 0.4 * u})` : `rgba(43,89,195,${0.3 + 0.4 * u})`};stroke:#5B7FA6" stroke-width="1.2"/></g>`;
+            s += therm(232, 20, 330, p.at == null ? 0.5 : 0.5 + (exo ? 0.18 : -0.18) * ease(u));
+            s += lab(360, 60, 'Thermometer', 236, 80, 'thermometer_label') + lab(360, 160, 'Foamed polystyrene cup', 322, 132, 'cup_label') + lab(360, 300, 'Reaction mixture', 286, 300, 'mixture_label');
+            if (p.at != null) s += `<g data-act="swap" tabindex="0" role="button" aria-label="switch reaction" style="cursor:pointer"><rect x="10" y="${H - 44}" width="220" height="32" rx="16" style="fill:${C.paper};stroke:${C.ink}" stroke-width="1.2"/>${tx(120, H - 22, `${f.reaction} (tap)`, { size: 16, anchor: 'middle' })}</g>` + tx(W - 10, H - 20, `temperature ${f.T_change}`, { size: 17, anchor: 'end', weight: 700, color: exo ? C.plus : C.minusC });
+            return svgWrap(id, W, H, s, label || 'Calorimeter for measuring heat changes at constant pressure');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: enthalpy_diagram (Figs 5.9, 5.10) */
+    // Born–Haber cycle for NaCl with the book's values (§5.5(d)); the lattice enthalpy is worked out from them (Hess's law)
+    const BH = { sub: 108.4, ie: 495.6, halfBond: 121, eg: -348.6, f: -411.2 };
+    const RXN = {
+        h2o: { eq: 'H₂(g) + ½O₂(g) → H₂O(l)', dH: -285.8 }, hcl: { eq: '½H₂(g) + ½Cl₂(g) → HCl(g)', dH: -92.32 },
+        no2: { eq: '½N₂(g) + O₂(g) → NO₂(g)', dH: 33.2 }, cs2: { eq: 'C(graphite) + 2S(l) → CS₂(l)', dH: 128.5 }
+    };
+    function bhFacts() {
+        const L = -BH.f + BH.sub + BH.ie + BH.halfBond + BH.eg;
+        return { steps: BH, lattice_kJ: +L.toFixed(1), book_lattice_kJ: 788,
+                 levels: { 'NaCl(s)': 0, 'Na(s) + ½Cl₂(g)': -BH.f, 'Na(g) + ½Cl₂(g)': -BH.f + BH.sub, 'Na⁺(g) + e⁻ + ½Cl₂(g)': -BH.f + BH.sub + BH.ie, 'Na⁺(g) + e⁻ + Cl(g)': -BH.f + BH.sub + BH.ie + BH.halfBond, 'Na⁺(g) + Cl⁻(g)': L } };
+    }
+    const BH_PLAY = 7;
+    F.register('enthalpy_diagram', {
+        title: 'Enthalpy diagrams: the Born–Haber cycle for NaCl; exothermic and endothermic reactions',
+        use_when: 'NCERT §5.5(d) Fig 5.9: the lattice enthalpy of NaCl from Hess\'s law (sublimation, ionization, half the Cl–Cl '
+            + 'bond, electron gain, formation), drawn to scale; Play builds the cycle step by step. §5.6 Fig 5.10: reactants '
+            + 'above products (exothermic, ΔrH < 0) or below (endothermic, ΔrH > 0), with the book\'s reactions to scale.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['born_haber', 'reaction'], desc: 'Fig 5.9 or Fig 5.10 (default born_haber)' },
+            kind: { type: 'string', enum: ['exothermic', 'endothermic'], desc: 'reaction view without numbers: Fig 5.10(a) or (b)' },
+            reaction: { type: 'string', enum: Object.keys(RXN), desc: 'reaction view with a real reaction, to scale' },
+            chips: { type: 'boolean', desc: 'tap chips to choose the reaction' },
+            at: { type: 'number', min: 0, desc: 'Born–Haber: time when played, s (the steps appear one by one)' }
+        },
+        parts: 'born_haber: sublimation, ionization, dissociation, electron_gain, formation, lattice, levels; reaction: reactants, products, delta_h',
+        example: { view: 'born_haber' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => ((p.view || 'born_haber') === 'born_haber' && p.at != null ? BH_PLAY : 0), label: 't' },
+        tappable: p => !!p.chips,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'rxn' ? Object.assign({}, p, { reaction: v }) : null; },
+        compute(p) { if ((p.view || 'born_haber') === 'born_haber') return bhFacts(); const r = RXN[p.reaction]; return r ? { reaction: r.eq, dH_kJ: r.dH, kind: r.dH < 0 ? 'exothermic' : 'endothermic' } : { kind: p.kind || 'exothermic' }; },
+        readout(p) {
+            if ((p.view || 'born_haber') === 'born_haber') { const f = bhFacts(); return [['ΔlatticeH = −ΔfH + ΔsubH + ΔiH + ½ΔbondH + ΔegH', `411.2 + 108.4 + 495.6 + 121 − 348.6 = ${f.lattice_kJ} kJ mol⁻¹`], ['the book', '+788 kJ mol⁻¹', 'good']]; }
+            const r = RXN[p.reaction];
+            return r ? [[r.eq, `ΔrH = ${r.dH > 0 ? '+' : '−'}${Math.abs(r.dH)} kJ mol⁻¹`], ['so', r.dH < 0 ? 'products lie lower: heat is given out (exothermic)' : 'products lie higher: heat is taken in (endothermic)', r.dH < 0 ? 'good' : 'note']] : [];
+        },
+        render(p, id, label) {
+            if ((p.view || 'born_haber') === 'born_haber') {
+                const f = bhFacts(), W = 700, H = 620, y0 = 570, k = 0.42, Y = v => y0 - v * k, Lv = f.levels;
+                const nShow = p.at == null ? 6 : Math.floor(clamp(p.at / BH_PLAY, 0, 1) * 6 + 1e-9);
+                let s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>`;
+                const lev = (name, x1, x2) => line(x1, Y(Lv[name]), x2, Y(Lv[name]), BK.ink, 2) + tx(x1 + 4, Y(Lv[name]) - 8, name, { size: 17 });
+                s += `<g data-figpart="${id}:levels">${lev('NaCl(s)', 60, 670)}${lev('Na(s) + ½Cl₂(g)', 60, 340)}${nShow >= 2 ? lev('Na(g) + ½Cl₂(g)', 60, 340) : ''}${nShow >= 3 ? lev('Na⁺(g) + e⁻ + ½Cl₂(g)', 60, 390) : ''}${nShow >= 4 ? lev('Na⁺(g) + e⁻ + Cl(g)', 370, 640) : ''}${nShow >= 5 ? lev('Na⁺(g) + Cl⁻(g)', 430, 670) : ''}</g>`;
+                const step = (key, x, from, to, t, col) => {
+                    const y1 = Y(from), y2 = Y(to);
+                    return `<g data-figpart="${id}:${key}">${arrowTo(x, y1, x, y2, col, 2.2, 12)}${tx(x + 10, (y1 + y2) / 2 + 6, t, { size: 17, color: col, weight: 700 })}</g>`;
+                };
+                s += step('formation', 230, Lv['Na(s) + ½Cl₂(g)'], 0, 'ΔfH −411.2', C.minusC);
+                if (nShow >= 2) s += step('sublimation', 300, Lv['Na(s) + ½Cl₂(g)'], Lv['Na(g) + ½Cl₂(g)'], 'ΔsubH +108.4', C.plus);
+                if (nShow >= 3) s += step('ionization', 300, Lv['Na(g) + ½Cl₂(g)'], Lv['Na⁺(g) + e⁻ + ½Cl₂(g)'], 'ΔiH +495.6', C.plus);
+                if (nShow >= 4) s += step('dissociation', 380, Lv['Na⁺(g) + e⁻ + ½Cl₂(g)'], Lv['Na⁺(g) + e⁻ + Cl(g)'], '½ΔbondH +121', C.plus);
+                if (nShow >= 5) s += step('electron_gain', 600, Lv['Na⁺(g) + e⁻ + Cl(g)'], Lv['Na⁺(g) + Cl⁻(g)'], '', C.minusC) + tx(590, Y((Lv['Na⁺(g) + e⁻ + Cl(g)'] + Lv['Na⁺(g) + Cl⁻(g)']) / 2) + 6, 'ΔegH −348.6', { size: 17, anchor: 'end', color: C.minusC, weight: 700 });
+                if (nShow >= 6) s += step('lattice', 650, Lv['Na⁺(g) + Cl⁻(g)'], 0, '', '#7E57C2') + tx(640, Y(f.lattice_kJ / 2), `ΔlatticeH`, { size: 17, anchor: 'end', color: '#7E57C2', weight: 700 }) + tx(640, Y(f.lattice_kJ / 2) + 22, `= +${f.lattice_kJ}`, { size: 17, anchor: 'end', color: '#7E57C2', weight: 700 });
+                s += `<text transform="translate(26 ${Y(500)}) rotate(-90)" font-size="17" text-anchor="middle" style="fill:${BK.ink}">enthalpy / kJ mol⁻¹ (to scale)</text>`;
+                return svgWrap(id, W, H, s, label || 'Enthalpy diagram for the lattice enthalpy of NaCl');
+            }
+            const r = RXN[p.reaction], exo = r ? r.dH < 0 : (p.kind || 'exothermic') === 'exothermic', W = 640, H = 380;
+            const hiY = 90, loY = r ? 90 + Math.min(200, Math.abs(r.dH) * 0.62 + 30) : 220, yR = exo ? hiY : loY, yP = exo ? loY : hiY;
+            let s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>` + arrowTo(110, 330, 110, 40, BK.ink, 1.6) + arrowTo(110, 330, 520, 330, BK.ink, 1.6) + tx(100, 190, 'H', { size: 22, anchor: 'end' }) + tx(320, 366, 'Reaction coordinate', { size: 17, anchor: 'middle' });
+            s += `<g data-figpart="${id}:reactants">${line(120, yR, 300, yR, BK.ink, 2.2)}${tx(205, 352, 'Reactants', { size: 17, anchor: 'middle' })}${txs(96, yR + 6, 'H', 'r', { size: 18, anchor: 'end' })}</g>`;
+            s += `<g data-figpart="${id}:products">${line(300, yR, 360, yR, BK.ink, 1.4, '5 4')}${line(360, yP, 500, yP, BK.ink, 2.2)}${tx(430, 352, 'Products', { size: 17, anchor: 'middle' })}${txs(96, yP + 6, 'H', 'p', { size: 18, anchor: 'end' })}</g>`;
+            s += `<g data-figpart="${id}:delta_h">${arrowTo(390, yR, 390, yP, exo ? C.minusC : C.plus, 2.4, 12)}${tx(402, (yR + yP) / 2 - 4, r ? `ΔrH = ${r.dH > 0 ? '+' : '−'}${Math.abs(r.dH)} kJ mol⁻¹` : 'ΔrH', { size: 18, weight: 700, color: exo ? C.minusC : C.plus })}${tx(402, (yR + yP) / 2 + 18, exo ? 'heat evolved' : 'heat absorbed', { size: 16, color: C.pencil })}</g>`;
+            if (r) s += tx(W / 2 + 40, p.chips ? 62 : 30, r.eq, { size: 18, anchor: 'middle', weight: 700 });
+            if (p.chips) s += chipRow(120, 8, Object.keys(RXN).map(k => [`rxn:${k}`, { h2o: 'water', hcl: 'HCl', no2: 'NO₂', cs2: 'CS₂' }[k], p.reaction === k]));
+            return svgWrap(id, W, H, s, label || `Enthalpy diagram for ${exo ? 'exothermic' : 'endothermic'} reactions`);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: gas_mixing (Fig 5.11) */
+    const MIX_N = 24, MIX_PLAY = 8;
+    function mixState(p) {
+        const u = p.at == null ? (p.mixed ? 1 : 0) : 1 - Math.exp(-clamp(p.at, 0, 99) / 2.2), r = rnd(11), parts = [];
+        for (let i = 0; i < 2 * MIX_N; i++) {
+            const A = i < MIX_N, x0 = A ? r() * 0.45 : 0.55 + r() * 0.45, y0 = r(), x1 = r(), y1 = r(), z = r();
+            parts.push({ A, x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, z });
+        }
+        const leftA = parts.filter(q => q.A && q.x < 0.5).length;
+        return { mixed_fraction: +u.toFixed(2), A_on_left: leftA, parts };
+    }
+    F.register('gas_mixing', {
+        title: 'Diffusion of two gases: spontaneous with ΔH = 0, because entropy rises',
+        use_when: 'NCERT §5.6(b), Fig 5.11: gas A (black) and gas B (white) on either side of a partition in an isolated box; '
+            + 'remove it and they mix. No enthalpy change, yet it happens: there are far more mixed arrangements. ΔmixS for '
+            + '1 mol of each = 2R ln 2 = 11.5 J K⁻¹; the chance that all A molecules gather on one side again is (½)ᴺ.',
+        subjects: ['Chemistry'],
+        params: {
+            mixed: { type: 'boolean', desc: 'after mixing (Fig 5.11(b)); default before (a)' },
+            at: { type: 'number', min: 0, desc: 'time when played, s (the partition is lifted at 0)' }
+        },
+        parts: 'box, partition, gas_a, gas_b',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => (p.at != null ? MIX_PLAY : 0), label: 't' },
+        compute(p) { const f = mixState(p); delete f.parts; return Object.assign(f, { dH: 0, dS_mix_J_K: +(2 * TH.R * Math.log(2)).toFixed(2), chance_all_back: Math.pow(0.5, MIX_N) }); },
+        readout(p) {
+            const f = mixState(p);
+            return [['A molecules on the left', `${f.A_on_left} of ${MIX_N}`], ['ΔH', '0: no heat in or out'], ['ΔmixS (1 mol each)', `2R ln 2 = ${num(2 * TH.R * Math.log(2), 3)} J K⁻¹`, 'good'],
+                    ['all A back on the left by chance', `(½)²⁴ ≈ ${num(Math.pow(0.5, MIX_N) * 1e8, 1)} × 10⁻⁸`]];
+        },
+        render(p, id, label) {
+            const f = mixState(p), W = 480, H = 340, x = 110, y = 110, w = 250, h = 140, d = 70, showPart = p.at == null ? !p.mixed : p.at <= 0;
+            let s = blob(240, 175, 225, 160, id);
+            s += `<g data-figpart="${id}:box"><path d="M${x},${y} L${x + d},${y - d * 0.6} L${x + w + d},${y - d * 0.6} L${x + w + d},${y + h - d * 0.6} L${x + w},${y + h} L${x},${y + h} Z" style="fill:rgba(160,170,180,.35)"/>${boxPath(x, y, w, h, d).replace(/#3A3FA0/g, '#4A5266')}</g>`;
+            let a = '', b = '';
+            f.parts.sort((u, v) => v.z - u.z).forEach(q => {
+                const px = x + 8 + q.x * (w - 16) + q.z * d * 0.85, py = y + 8 + q.y * (h - 16) - q.z * d * 0.5;
+                if (q.A) a += circle(px, py, 4.6, '#1B1B1F'); else b += circle(px, py, 4.6, '#FFFFFF', '#1B1B1F', 1.2);
+            });
+            s += `<g data-figpart="${id}:gas_a">${a}</g><g data-figpart="${id}:gas_b">${b}</g>`;
+            if (showPart) { const xm = x + w / 2; s += `<g data-figpart="${id}:partition"><path d="M${xm},${y} L${xm + d},${y - d * 0.6} L${xm + d},${y + h - d * 0.6} L${xm},${y + h} Z" style="fill:rgba(40,170,170,.45);stroke:#1F7A7A" stroke-width="1.6"/></g>`; }
+            if (p.at != null) s += tx(W / 2, H - 10, showPart ? 'gas A | gas B: press Play to lift the partition' : `${f.mixed_fraction >= 0.95 ? 'mixed' : 'mixing'}: A on the left ${f.A_on_left} of ${MIX_N}`, { size: 17, anchor: 'middle', color: BK.ink });
+            return svgWrap(id, W, H, s, label || 'Diffusion of two gases');
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, aufbau: aufbauAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -4946,6 +6167,8 @@
         gas: { scene: gasScene, REACTIONS },
         mole: { sample: moleSample, heapR, COMPOUNDS, DEFAULT: MOLE_DEFAULT },
         crystal: { facts: crystalFacts },
+        thermo: { system: sysFacts, pv: pvFacts, calorimeter: calFacts, bornHaber: bhFacts, RXN, mix: mixState },
+        bonding: { radii: radiiFacts, resonance: resFacts, vsepr: vseprFacts, h2: h2Facts, h2E, overlap: overlapSign, hybrid: hybFacts, mo: moFill, moPair: moPairFacts, COV_R, BOND_LEN },
         periodic: { facts: ptFacts, members: ptMembers, outer: outerConfig, category: ptCategory, mendeleev: MENDELEEV, eka: EKA, trend: trendFacts, why: trendWhy }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
