@@ -5662,26 +5662,26 @@
                     return;
                 }
                 g += `<rect x="${num(xa, 1)}" y="${top}" width="${num(xb - xa, 1)}" height="${bh}" style="fill:#E4E6EA;stroke:var(--ink)" stroke-width="1"/>`;
-                if (short) g += tx((xa + xb) / 2, top + bh / 2 + 6, short, { size: short.length > 10 ? 16 : 18, anchor: 'middle' });
+                if (short) g += tx((xa + xb) / 2, top + bh / 2 + 6, short, { size: short.length > 10 ? 18 : 20, anchor: 'middle' });
             });
             // the radio bracket under FM, AM and the gaps between them
-            g += ln(X(1), top + bh - 16, X(1000), top + bh - 16, 'pencil', 1) + tx((X(1) + X(1000)) / 2, top + bh - 4, 'Radio waves', { size: 13, anchor: 'middle', color: 'pencil' });
+            g += ln(X(1), top + bh - 16, X(1000), top + bh - 16, 'pencil', 1) + tx((X(1) + X(1000)) / 2, top + bh - 4, 'Radio waves', { size: 16, anchor: 'middle', color: 'pencil' });
             s += `<g data-figpart="${id}:regions">${g}</g>`;
             // frequency axis on top (10²⁴ … 10⁰ Hz) and wavelength axis below (10⁻¹⁶ … 10⁸ m), both from c = νλ
             let ax = '';
-            for (let e = 24; e >= 0; e -= 2) { const x = XN(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top - 6, x, top, 'ink', 1) + tx(x, top - 12, p10(e), { size: 15, anchor: 'middle' }); }
-            ax += tx(x1 + 14, top + 4, 'ν (Hz)', { size: 16 });
-            for (let e = -16; e <= 8; e += 2) { const x = X(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top + bh, x, top + bh + 6, 'ink', 1) + tx(x, top + bh + 24, p10(e), { size: 15, anchor: 'middle' }); }
-            ax += tx(x1 + 14, top + bh + 6, 'λ (m)', { size: 16, weight: 700 });
-            s += `<g data-figpart="${id}:axes">${ax}</g>` + tx(18, top + bh / 2 + 6, '(a)', { size: 18 });
+            for (let e = 24; e >= 0; e -= 2) { const x = XN(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top - 6, x, top, 'ink', 1) + tx(x, top - 12, p10(e), { size: 20, anchor: 'middle' }); }
+            ax += tx(x1 + 14, top + 4, 'ν (Hz)', { size: 20 });
+            for (let e = -16; e <= 8; e += 2) { const x = X(Math.pow(10, e)); if (x >= x0 - 1 && x <= x1 + 1) ax += ln(x, top + bh, x, top + bh + 6, 'ink', 1) + tx(x, top + bh + 27, p10(e), { size: 20, anchor: 'middle' }); }
+            ax += tx(x1 + 14, top + bh + 6, 'λ (m)', { size: 20, weight: 700 });
+            s += `<g data-figpart="${id}:axes">${ax}</g>` + tx(14, top + bh / 2 + 7, '(a)', { size: 22 });
             // (b) the visible part, opened out
             if (showVis) {
                 const vy = 250, vx0 = 160, vx1 = 760, VX = nm => vx0 + (nm - 400) / 350 * (vx1 - vx0);
                 let v = ln(X(400e-9), top + bh + 30, vx0, vy - 24, 'pencil', 1, '2 3') + ln(X(750e-9), top + bh + 30, vx1, vy - 24, 'pencil', 1, '2 3');
-                v += tx(vx0, vy - 8, 'Visible spectrum', { size: 17 });
+                v += tx(vx0, vy - 8, 'Visible spectrum', { size: 21 });
                 for (let nm = 400; nm < 750; nm += 2) v += `<rect x="${num(VX(nm), 2)}" y="${vy}" width="${num(VX(nm + 2) - VX(nm) + 0.4, 2)}" height="70" style="fill:${SCI.wavelengthColour(nm)}"/>`;
-                [400, 450, 500, 550, 600, 650, 700, 750].forEach(nm => { v += ln(VX(nm), vy + 70, VX(nm), vy + 78, 'ink', 1) + (nm % 100 === 0 || nm === 750 ? tx(VX(nm), vy + 96, String(nm), { size: 15, anchor: 'middle' }) : ''); });
-                v += tx((vx0 + vx1) / 2, vy + 120, 'Wavelength λ (nanometres)', { size: 15, anchor: 'middle' }) + tx(18, vy + 40, '(b)', { size: 18 });
+                [400, 450, 500, 550, 600, 650, 700, 750].forEach(nm => { v += ln(VX(nm), vy + 70, VX(nm), vy + 78, 'ink', 1) + (nm % 100 === 0 || nm === 750 ? tx(VX(nm), vy + 98, String(nm), { size: 20, anchor: 'middle' }) : ''); });
+                v += tx((vx0 + vx1) / 2, vy + 128, 'Wavelength λ (nanometres)', { size: 20, anchor: 'middle' }) + tx(14, vy + 42, '(b)', { size: 22 });
                 s += `<g data-figpart="${id}:visible_spectrum">${v}</g>`;
             }
             // the marker
@@ -6064,16 +6064,16 @@
             // screen: an ellipse seen at an angle, ±6 cm drawn as ±150 px
             const scx = 660, kpx = 150 / 6;
             s += part(id, 'screen', `<ellipse cx="${scx + 10}" cy="${yb}" rx="58" ry="174" style="fill:#F2B06A"/><ellipse cx="${scx}" cy="${yb}" rx="56" ry="170" style="fill:url(#${id}-scr);stroke:var(--ink)" stroke-width="1.4"/>`
-                + tx(scx + 30, yb + 205, 'Fluorescent screen', { size: 16, anchor: 'middle' }) + ln(scx + 6, yb + 186, scx - 6, yb + 140, 'ink', 1.2));
+                + tx(scx + 30, yb + 205, 'Fluorescent screen', { size: 20, anchor: 'middle' }) + ln(scx + 6, yb + 186, scx - 6, yb + 140, 'ink', 1.2));
             // cathode and anode discs with the battery between them
-            s += part(id, 'cathode', `<ellipse cx="100" cy="${yb}" rx="8" ry="20" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/>` + tx(84, yb - 64, 'Cathode', { size: 16, anchor: 'middle' }) + ln(88, yb - 58, 98, yb - 22, 'ink', 1.1));
-            s += part(id, 'anode', `<ellipse cx="190" cy="${yb}" rx="10" ry="32" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/><ellipse cx="190" cy="${yb}" rx="3" ry="5" style="fill:#555"/>` + tx(200, yb - 64, 'Anode', { size: 16, anchor: 'middle' }) + ln(196, yb - 58, 192, yb - 34, 'ink', 1.1));
+            s += part(id, 'cathode', `<ellipse cx="100" cy="${yb}" rx="8" ry="20" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/>` + tx(84, yb - 64, 'Cathode', { size: 20, anchor: 'middle' }) + ln(88, yb - 58, 98, yb - 22, 'ink', 1.1));
+            s += part(id, 'anode', `<ellipse cx="190" cy="${yb}" rx="10" ry="32" style="fill:url(#${id}-metal);stroke:var(--ink)" stroke-width="1"/><ellipse cx="190" cy="${yb}" rx="3" ry="5" style="fill:#555"/>` + tx(200, yb - 64, 'Anode', { size: 20, anchor: 'middle' }) + ln(196, yb - 58, 192, yb - 34, 'ink', 1.1));
             s += part(id, 'supply', `<path d="M100,${yb + 20} V${yb + 100} H130 M160,${yb + 100} H190 V${yb + 32}" style="fill:none;stroke:var(--ink)" stroke-width="1.4"/>` + APP.cells(134, yb + 100, 3));
             // plates (+ top, blue; − bottom, orange) and the magnet behind them
             const px0 = 330, px1 = 450;
             s += part(id, 'magnet', `<path d="M${px0 - 10},${yb - 70} h40 v-30 h70 v240 h-70 v-30 h-40 Z" style="fill:url(#${id}-mag);stroke:var(--ink)" stroke-width="1"/>`
-                + `<text x="${px0 + 8}" y="${yb - 48}" font-size="19" font-weight="700" style="fill:#fff">N</text><text x="${px0 + 8}" y="${yb + 64}" font-size="19" font-weight="700" style="fill:#fff">S</text>`
-                + tx(px0 + 70, yb + 200, 'Magnet', { size: 16, anchor: 'middle' }));
+                + `<text x="${px0 + 78}" y="${yb - 77}" font-size="19" font-weight="700" style="fill:#fff">N</text><text x="${px0 + 8}" y="${yb + 64}" font-size="19" font-weight="700" style="fill:#fff">S</text>`
+                + tx(px0 + 70, yb + 200, 'Magnet', { size: 20, anchor: 'middle' }));
             s += part(id, 'plates', `<path d="M${px0},${yb - 42} L${px1},${yb - 42} L${px1 + 30},${yb - 60} L${px0 + 30},${yb - 60} Z" style="fill:#62C2F0;stroke:var(--ink)" stroke-width="1"/>`
                 + `<path d="M${px0},${yb + 42} L${px1},${yb + 42} L${px1 + 30},${yb + 24} L${px0 + 30},${yb + 24} Z" style="fill:#F2B31B;stroke:var(--ink)" stroke-width="1"/>`
                 + ln(px0 + 60, yb - 60, px0 + 60, yb - 120, '#2B9BE0', 3) + tx(px0 + 50, yb - 112, '+', { size: 20, anchor: 'end' })

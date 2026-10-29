@@ -2635,21 +2635,21 @@
         const phase = (a, b) => clamp((u - a) / (b - a), 0, 1);
         rows.forEach((kind, ri) => {
             const y0 = 30 + ri * rowH, cy = y0 + 70, em = kind === 'emission';
-            let g = tx(14, y0 + 20, em ? '(a) emission' : '(b) absorption', { size: 16, weight: 700 });
+            let g = tx(14, y0 + 20, em ? '(a) emission' : '(b) absorption', { size: 22, weight: 700 });
             // source
             if (em) {
-                g += `<g data-figpart="${id}:excited_sample"><circle cx="70" cy="${cy}" r="30" style="fill:url(#${id}-glow);stroke:#8E3C72" stroke-width="1.5"/>${line(70, cy - 40, 70, cy + 40, ink, 1.2)}${tx(70, cy + 54, `excited ${SPECIES_NAME[sp]}`, { size: 13, anchor: 'middle' })}</g>`;
+                g += `<g data-figpart="${id}:excited_sample"><circle cx="70" cy="${cy}" r="30" style="fill:url(#${id}-glow);stroke:#8E3C72" stroke-width="1.5"/>${line(70, cy - 40, 70, cy + 40, ink, 1.2)}${tx(70, cy + 56, 'excited', { size: 19, anchor: 'middle' })}${tx(70, cy + 77, SPECIES_NAME[sp], { size: 19, anchor: 'middle' })}</g>`;
             } else {
-                g += `<g data-figpart="${id}:white_light"><rect x="34" y="${cy - 20}" width="40" height="40" rx="3" style="fill:#E6E8EC;stroke:${ink}" stroke-width="1.3"/><circle cx="78" cy="${cy}" r="6" style="fill:url(#${id}-white);stroke:${ink}" stroke-width="1"/>${tx(50, cy + 40, 'white light', { size: 13, anchor: 'middle' })}</g>`;
-                g += `<g data-figpart="${id}:absorbing_sample"><circle cx="150" cy="${cy}" r="18" style="fill:rgba(243,166,211,.25);stroke:${ink}" stroke-width="1.2"/>${tx(150, cy - 26, `cold ${SPECIES_NAME[sp]}`, { size: 13, anchor: 'middle' })}</g>`;
+                g += `<g data-figpart="${id}:white_light"><rect x="34" y="${cy - 20}" width="40" height="40" rx="3" style="fill:#E6E8EC;stroke:${ink}" stroke-width="1.3"/><circle cx="78" cy="${cy}" r="6" style="fill:url(#${id}-white);stroke:${ink}" stroke-width="1"/>${tx(54, cy + 42, 'white', { size: 19, anchor: 'middle' })}${tx(54, cy + 63, 'light', { size: 19, anchor: 'middle' })}</g>`;
+                g += `<g data-figpart="${id}:absorbing_sample"><circle cx="150" cy="${cy}" r="18" style="fill:rgba(243,166,211,.25);stroke:${ink}" stroke-width="1.2"/>${tx(150, cy + 42, 'cold', { size: 19, anchor: 'middle' })}${tx(150, cy + 63, SPECIES_NAME[sp], { size: 19, anchor: 'middle' })}</g>`;
             }
             // slit and prism
-            g += `<g data-figpart="${id}:slit"><rect x="198" y="${cy - 34}" width="10" height="28" style="fill:${slitFill}"/><rect x="198" y="${cy + 6}" width="10" height="28" style="fill:${slitFill}"/>${tx(203, cy + 52, 'slit', { size: 13, anchor: 'middle' })}</g>`;
+            g += `<g data-figpart="${id}:slit"><rect x="198" y="${cy - 34}" width="10" height="28" style="fill:${slitFill}"/><rect x="198" y="${cy + 6}" width="10" height="28" style="fill:${slitFill}"/>${tx(203, cy - 44, 'slit', { size: 19, anchor: 'middle' })}</g>`;
             const P = [[280, cy - 50], [250, cy + 30], [310, cy + 30]];
-            g += `<g data-figpart="${id}:prism"><path d="M${P.map(q => q.join(',')).join(' L')} Z" style="fill:url(#${id}-glass);stroke:${ink}" stroke-width="1.4"/>${tx(280, cy + 50, 'prism', { size: 13, anchor: 'middle' })}</g>`;
+            g += `<g data-figpart="${id}:prism"><path d="M${P.map(q => q.join(',')).join(' L')} Z" style="fill:url(#${id}-glass);stroke:${ink}" stroke-width="1.4"/>${tx(280, cy + 56, 'prism', { size: 19, anchor: 'middle' })}</g>`;
             // film, tilted like the book's
             const fx = 430, fy = cy - 30;
-            g += `<g data-figpart="${id}:film"><path d="M${fx},${fy - 30} l26,-12 v80 l-26,12 z" style="fill:#F4F2EE;stroke:${ink}" stroke-width="1.3"/>${tx(fx + 14, fy - 50, 'film', { size: 13, anchor: 'middle' })}</g>`;
+            g += `<g data-figpart="${id}:film"><path d="M${fx},${fy - 30} l26,-12 v80 l-26,12 z" style="fill:#F4F2EE;stroke:${ink}" stroke-width="1.3"/>${tx(fx + 14, fy - 50, 'film', { size: 19, anchor: 'middle' })}</g>`;
             // light in: source → slit → prism
             const inEnd = lerp(90, 270, phase(0, 0.3));
             g += `<line x1="${em ? 100 : 84}" y1="${cy}" x2="${num(inEnd, 1)}" y2="${cy}" style="stroke:#F2C230" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
@@ -2661,7 +2661,7 @@
             if (f > 0) raySet.forEach(([nm, col, st]) => { const [x2, y2] = rayTo(nm); g += `<line x1="296" y1="${cy + 2}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${col}" stroke-width="${em ? 2.4 : 2}" opacity="${num(em ? 0.4 + 0.6 * st : 0.5, 2)}"/>`; });
             // the strip
             const sy = cy - 20, shown = phase(0.65, 0.95);
-            g += tx(xs + sw / 2, sy - 26, 'increasing wavelength →', { size: 13, anchor: 'middle', color: C.pencil });
+            g += tx(xs + sw / 2, sy - 30, 'increasing wavelength →', { size: 18, anchor: 'middle', color: C.pencil });
             let strip = `<rect x="${xs}" y="${sy}" width="${sw}" height="${sh}" style="fill:#0E0E12"/>`;
             if (!em) for (let nm = nm0; nm < nm1; nm += 2) strip += `<rect x="${num(X(nm), 1)}" y="${sy}" width="${num(X(nm + 2) - X(nm) + 0.5, 2)}" height="${sh}" style="fill:${SCI.wavelengthColour(nm)};opacity:${num(shown, 2)}"/>`;
             lines.forEach((l, i) => {
@@ -2672,12 +2672,12 @@
                 strip += `<g${act}><rect x="${num(x - 7, 1)}" y="${sy - 4}" width="14" height="${sh + 8}" style="fill:transparent"/>${mark}${isSel ? `<rect x="${num(x - 5, 1)}" y="${sy - 4}" width="10" height="${sh + 8}" style="fill:none;stroke:${C.val}" stroke-width="2"/>` : ''}</g>`;
             });
             strip += `<rect x="${xs}" y="${sy}" width="${sw}" height="${sh}" style="fill:none;stroke:${ink}" stroke-width="1"/>`;
-            [400, 500, 600, 700].forEach(nm => { strip += line(X(nm), sy + sh, X(nm), sy + sh + 5, C.pencil, 1) + tx(X(nm), sy + sh + 18, String(nm), { size: 11, anchor: 'middle', color: C.pencil }); });
-            if (p.values !== false && shown > 0.5) lines.filter(l => l.strength > 0.3).forEach(l => { strip += tx(X(l.nm), sy - 6, String(Math.round(l.nm)), { size: 10, anchor: 'middle', color: C.ink }); });
-            g += `<g data-figpart="${id}:${kind}_spectrum">${strip}</g>` + tx(xs + sw / 2, sy + sh + 36, em ? 'Emission spectrum (nm)' : 'Absorption spectrum (nm)', { size: 14, anchor: 'middle' });
+            [400, 500, 600, 700].forEach(nm => { strip += line(X(nm), sy + sh, X(nm), sy + sh + 5, C.pencil, 1) + tx(X(nm), sy + sh + 22, String(nm), { size: 17, anchor: 'middle', color: C.pencil }); });
+            if (p.values !== false && shown > 0.5) lines.filter(l => l.strength > 0.3).forEach(l => { strip += tx(X(l.nm), sy - 6, String(Math.round(l.nm)), { size: 16, anchor: 'middle', color: C.ink }); });
+            g += `<g data-figpart="${id}:${kind}_spectrum">${strip}</g>` + tx(xs + sw / 2, sy + sh + 46, em ? 'Emission spectrum (nm)' : 'Absorption spectrum (nm)', { size: 19, anchor: 'middle' });
             s += g;
         });
-        s += tx(W - 10, H - 6, 'prism fan widened ×8 for clarity (real spread about 1.4°)', { size: 11, anchor: 'end', color: C.pencil });
+        s += tx(W - 10, H - 6, 'prism fan widened ×8 for clarity (real spread about 1.4°)', { size: 16, anchor: 'end', color: C.pencil });
         if (sel) {
             // which jump made the tapped line: a small level ladder
             const y0 = 30 + rows.length * rowH, Z = LINE_SPECIES[sp], top = y0 + 6, bot = y0 + 120, xL = 520, xR = 700;
@@ -2922,7 +2922,7 @@
                 items.push({ z: (A[2] + B[2]) / 2, svg: line(A[0], A[1], B[0], B[1], C.ink, 1.2) });
             }
             const E = scr(d.map(v => v * AX * 1.05));
-            items.push({ z: E[2] - 1e3, svg: tx(E[0] + 4, E[1] + 4, nm, { size: 15 }) });
+            items.push({ z: E[2] - 1e3, svg: tx(E[0] + 4, E[1] + 6, nm, { size: 24 }) });
         });
         if (view === 'surface') {
             const L = (() => { const v = [-0.45, -0.7, 0.55], m = Math.hypot(...v); return v.map(x => x / m); })();   // light from upper-left, front
@@ -2942,7 +2942,7 @@
         let s = `<g stroke-width="0.9" stroke-linejoin="round">${items.map(i => i.svg).join('')}</g>`;
         if (view === 'dots') s = renderDots(M, size, p) ;
         const sub = (p.orbital.slice(2) || '').replace('x2-y2', 'x²−y²').replace(/z2$/, 'z²').replace('z3', 'z³');
-        const title = p.title !== false ? `<text x="14" y="24" font-size="19" font-weight="700" style="fill:var(--red, #C0392B)">${esc(p.orbital.slice(0, 2))}${sub ? `<tspan dy="5" font-size="14">${esc(sub)}</tspan>` : ''}</text>` : '';
+        const title = p.title !== false ? `<text x="12" y="32" font-size="28" font-weight="700" style="fill:var(--red, #C0392B)">${esc(p.orbital.slice(0, 2))}${sub ? `<tspan dy="7" font-size="20">${esc(sub)}</tspan>` : ''}</text>` : '';
         return `<g data-figpart="${id}:${p.orbital}">${s}${title}</g>`;
     }
     // Fig 2.13 a: a slice through the nucleus, dots in proportion to ψ² there, and the 90% boundary for s orbitals
