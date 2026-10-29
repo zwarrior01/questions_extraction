@@ -27,6 +27,9 @@
      ionization         successive ionization enthalpies; pull electrons off the atom one at a time
      size_compare       atoms and ions drawn to one scale, each with its own shells
      electron_transfer  metal + non-metal: the engine moves real electrons, one by one, until both match a noble gas
+     periodic_table     long form (Fig 3.2), s p d f blocks (Fig 3.3), trend arrows (Fig 3.7); colour by the book, block or data
+     mendeleev_table    Mendeleev's table as printed (Fig 3.1), his gaps for Ga and Ge, the Te / I swap
+     trend_plot         radius, ionization enthalpy or electronegativity against Z (Figs 3.4–3.6); tap a point for the reason
 
    Pages load the data first:  QXFigures.chem.setData(await (await fetch('data/elements.json')).json())
    In Node (figtools.js) the data file is read automatically. Species are written "Na", "Na+", "Mg2+", "Cl-", "O2-".
@@ -4296,6 +4299,640 @@
         }
     });
 
+    /* ================================================================ Chapter 3: the periodic table
+       periodic_table    the long form (Fig 3.2), the four blocks (Fig 3.3) and the trends map (Fig 3.7): every cell from
+                         data/elements.json (Z, symbol, outer configuration, block, group, period, NCERT values)
+       mendeleev_table   Mendeleev's table as the book prints it (Fig 3.1), with his gaps (eka-aluminium, eka-silicon),
+                         the Te/I swap and the late noble-gas column
+       trend_plot        a property against Z with labelled points (Figs 3.4–3.6); tap a point for the reason */
+    const PT_INK = '#1E2747';                       // cells are light in both themes, so their text is a fixed dark ink
+    // NCERT Fig 3.3's division: metalloids along the zig-zag line (the text names Si, Ge, As, Sb, Te; the figure also
+    // shades Po and At), non-metals at the top right, noble gases apart; everything else is a metal
+    const PT_METALLOID = new Set(['Si', 'Ge', 'As', 'Sb', 'Te', 'Po', 'At']);
+    const PT_NONMETAL = new Set(['H', 'B', 'C', 'N', 'O', 'F', 'P', 'S', 'Cl', 'Se', 'Br', 'I']);
+    const PT_NOBLE = new Set(['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn', 'Og']);
+    // the book's colours (Figs 3.2 and 3.3): metals blue (s, p), peach (d, lanthanoids), pink (actinoids)
+    const PT_FILL = { s: '#BFE0F2', p_metal: '#BFE0F2', d: '#FAD7A6', lan: '#F8CDB4', act: '#F1BCD7', nonmetal: '#CDE6B5',
+                      metalloid: '#F3A88E', noble: '#F49AB2', none: '#E7EAEF' };
+    const PT_BLOCK_FILL = { s: 'rgba(14,154,167,.30)', p: 'rgba(230,159,0,.32)', d: 'rgba(126,87,194,.28)', f: 'rgba(107,142,35,.30)' };
+    const PT_OLD = { 1: 'IA', 2: 'IIA', 3: 'III A', 4: 'IV A', 5: 'V A', 6: 'VI A', 7: 'VII A', 11: 'I B', 12: 'II B',
+                     13: 'III B', 14: 'IV B', 15: 'V B', 16: 'VI B', 17: 'VII B', 18: '0' };
+    // the properties a table or a graph can show, with NCERT's names and units
+    const PT_PROPS = {
+        atomic_radius: { name: 'atomic radius', unit: 'pm', lo: '#E6F0FF', hi: '#1F5FBF',
+                         get: e => (PT_NOBLE.has(e.symbol) ? null : V(e, 'atomic_radius')), src: e => (e.atomic_radius || {}).source },
+        ie1: { name: 'first ionization enthalpy', unit: 'kJ mol⁻¹', lo: '#FFF4DC', hi: '#C2410C',
+               get: e => V(e, 'ie1') != null ? V(e, 'ie1') : ((V(e, 'ionization_enthalpies') || [])[0] ?? null),
+               src: e => (V(e, 'ie1') != null ? e.ie1.source : (e.ionization_enthalpies || {}).source) },
+        electronegativity: { name: 'electronegativity (Pauling)', unit: '', lo: '#FFEFEF', hi: '#B4232A',
+                             get: e => V(e, 'electronegativity'), src: e => (e.electronegativity || {}).source },
+        electron_gain: { name: 'electron gain enthalpy', unit: 'kJ mol⁻¹', lo: '#E7F6F1', hi: '#0F7A5C', invert: true,
+                         get: e => V(e, 'electron_gain_enthalpy'), src: e => (e.electron_gain_enthalpy || {}).source }
+    };
+    // a short source name for a readout: "NCERT 11, Table 3.6", "PubChem", "NIST"
+    const srcName = k => {
+        const s = (DATA && DATA.meta && DATA.meta.sources && DATA.meta.sources[k]) || '', m = /Class (\d+).*?((?:Table|Fig\.) [\d.]+(?:\s?\([a-z]\))?|§[\d.]+(?:\([a-z]\))?|Appendix \w+)/.exec(s);
+        if (m) return `NCERT ${m[1]}, ${m[2]}`;
+        const t = `${k} ${s}`.toLowerCase();
+        return /pubchem/.test(t) ? 'PubChem' : /nist/.test(t) ? 'NIST' : /slater/.test(t) ? 'Slater 1964' : /pyykk/.test(t) ? 'Pyykkö 2009' : (k || 'data');
+    };
+    const hexMix = (a, b, u) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = h(a), B = h(b);
+        return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, '0')).join(''); };
+    const wrapText = (t, n) => { const out = []; let cur = ''; String(t).split(' ').forEach(w => { if (cur && (cur + ' ' + w).length > n) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }); if (cur) out.push(cur); return out; };
+    const supCfg = c => String(c).replace(/(\d)([spdf])(\d+)/g, (m, n, l, k) => n + l + sup(k));
+    function ptCategory(e) {
+        if (PT_NOBLE.has(e.symbol)) return 'noble';
+        if (PT_METALLOID.has(e.symbol)) return 'metalloid';
+        if (PT_NONMETAL.has(e.symbol)) return 'nonmetal';
+        return 'metal';
+    }
+    function ptFillBook(e) {
+        const c = ptCategory(e), b = V(e, 'block');
+        if (c !== 'metal') return PT_FILL[c];
+        if (b === 'f') return e.z >= 90 ? PT_FILL.act : PT_FILL.lan;
+        if (e.symbol === 'La') return PT_FILL.lan;
+        if (e.symbol === 'Ac') return PT_FILL.act;
+        return b === 'd' ? PT_FILL.d : b === 'p' ? PT_FILL.p_metal : PT_FILL.s;
+    }
+    // where a cell sits: main body (period, group) or one of the two f rows; La and Ac stay in group 3 as in the book
+    function ptSlot(e) {
+        if (e.z >= 58 && e.z <= 71) return { row: 'lan', col: e.z - 58 };
+        if (e.z >= 90 && e.z <= 103) return { row: 'act', col: e.z - 90 };
+        return { row: V(e, 'period'), col: V(e, 'group') - 1 };
+    }
+    // the outer configuration as Fig 3.2 prints it: ns; ns np; (n−1)d ns; (n−2)f (n−1)d ns (5d⁰ shown); none past Z 103
+    function outerConfig(e) {
+        if (e.z > 103) return '';
+        const m = {};
+        e.configuration.subshells.forEach(([k, c]) => { m[k] = c; });
+        if (e.z <= 2) return `1s${sup(e.z)}`;
+        const n = Math.max(...e.configuration.subshells.map(([k]) => +k[0])), b = V(e, 'block');
+        const t = (k, always) => (m[k] || always ? `${k}${sup(m[k] || 0)}` : '');
+        if (b === 's') return t(`${n}s`);
+        if (b === 'p') return t(`${n}s`) + t(`${n}p`);
+        if (b === 'd') return e.symbol === 'Pd' ? '4d¹⁰' : t(`${n - 1}d`) + t(`${n}s`);
+        return t(`${n - 2}f`, true) + t(`${n - 1}d`, true) + t(`${n}s`);
+    }
+    // which named groups a part id stands for (highlight and checks share this)
+    function ptMembers(key) {
+        need();
+        const els = DATA.elements.filter(e => e.z <= 118);
+        let m;
+        if ((m = /^period-(\d)$/.exec(key))) return els.filter(e => V(e, 'period') === +m[1]).map(e => e.symbol);
+        if ((m = /^group-(\d+)$/.exec(key))) return els.filter(e => V(e, 'group') === +m[1]).map(e => e.symbol);
+        if ((m = /^([spdf])_block$/.exec(key))) return els.filter(e => ptBlock(e) === m[1]).map(e => e.symbol);
+        if ((m = /^el-([a-z]+)$/.exec(key))) return els.filter(e => e.symbol.toLowerCase() === m[1]).map(e => e.symbol);
+        const cat = { metals: 'metal', nonmetals: 'nonmetal', metalloids: 'metalloid', noble_gases: 'noble' }[key];
+        if (cat) return els.filter(e => ptCategory(e) === cat).map(e => e.symbol);
+        if (key === 'lanthanoids') return els.filter(e => e.z >= 58 && e.z <= 71).map(e => e.symbol);
+        if (key === 'actinoids') return els.filter(e => e.z >= 90 && e.z <= 103).map(e => e.symbol);
+        return [];
+    }
+    // the block a cell is drawn in: He sits with the p block (full shell, NCERT §3.6); La and Ac in d, Ce–Lu and Th–Lr in f
+    const ptBlock = e => (e.symbol === 'He' ? 'p' : V(e, 'block'));
+    function ptFacts(p) {
+        need();
+        const e = p.selected ? BY[p.selected] : null;
+        const out = { view: p.view || 'long', color: p.color || 'book', count: DATA.elements.filter(x => x.z <= 118).length };
+        if (p.at != null) { out.shown_upto = Math.min(118, Math.floor(p.at * PT_RATE)); out.period_now = out.shown_upto ? V(BY[Math.max(1, out.shown_upto)], 'period') : 0; }
+        if (e) {
+            const vals = {};
+            Object.entries(PT_PROPS).forEach(([k, P]) => { const v = P.get(e); if (v != null) vals[k] = { value: v, unit: P.unit, source: srcName(P.src(e)) }; });
+            Object.assign(out, { symbol: e.symbol, name: V(e, 'name'), Z: e.z, period: V(e, 'period'), group: V(e, 'group'), block: V(e, 'block'),
+                configuration: V(e, 'configuration'), outer: outerConfig(e), category: ptCategory(e), values: vals });
+        }
+        return out;
+    }
+    const PT_RATE = 12;                 // elements a second when the table fills by Play
+    const PT_PERIOD_LEN = [2, 8, 8, 18, 18, 32, 32];
+    function ptHeat(prop) {
+        const P = PT_PROPS[prop], vals = DATA.elements.filter(e => e.z <= 118).map(e => P.get(e)).filter(v => v != null);
+        const lo = Math.min(...vals), hi = Math.max(...vals);
+        return { P, lo, hi, fill: e => { const v = P.get(e); if (v == null) return PT_FILL.none; const u = (v - lo) / (hi - lo || 1); return hexMix(P.lo, P.hi, P.invert ? 1 - u : u); } };
+    }
+    function ptCell(id, e, x, y, w, h, o) {
+        const fill = o.fill(e), sel = o.selected === e.symbol, faded = o.lit && !o.lit.has(e.symbol);
+        const showOuter = o.show === 'config', val = o.show === 'value' && o.heat ? o.heat.P.get(e) : null;
+        let s = `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(w, 1)}" height="${num(h, 1)}" style="fill:${fill};stroke:#5B647A" stroke-width="0.8"/>`;
+        s += `<text x="${num(x + w / 2, 1)}" y="${num(y + 15, 1)}" font-size="13" text-anchor="middle" style="fill:${PT_INK}">${e.z}</text>`;
+        s += `<text x="${num(x + w / 2, 1)}" y="${num(y + h / 2 + (showOuter || val != null ? 9 : 12), 1)}" font-size="${o.symSize || 24}" font-weight="700" text-anchor="middle" style="fill:${PT_INK}">${esc(e.symbol)}</text>`;
+        if (showOuter) {
+            const c = outerConfig(e), fs = Math.min(12.5, (w - 4) / Math.max(1, c.length * 0.5));
+            if (c) s += `<text x="${num(x + w / 2, 1)}" y="${num(y + h - 7, 1)}" font-size="${num(fs, 1)}" text-anchor="middle" style="fill:${PT_INK}">${esc(c)}</text>`;
+        }
+        if (val != null) s += `<text x="${num(x + w / 2, 1)}" y="${num(y + h - 7, 1)}" font-size="13" text-anchor="middle" style="fill:${PT_INK}">${esc(minus(String(+(+val).toFixed(1))))}</text>`;
+        if (sel) s += `<rect x="${num(x - 2, 1)}" y="${num(y - 2, 1)}" width="${num(w + 4, 1)}" height="${num(h + 4, 1)}" style="fill:none;stroke:${C.val}" stroke-width="4"/>`;
+        const act = o.tap ? ` data-act="el:${esc(e.symbol)}" tabindex="0" role="button" aria-label="${esc(V(e, 'name'))}" style="cursor:pointer"` : '';
+        return `<g data-figpart="${id}:el-${e.symbol.toLowerCase()}"${act}${faded ? ' opacity="0.25"' : ''}>${s}</g>`;
+    }
+    function ptOptions(p) {
+        const color = p.color || 'book', heat = PT_PROPS[color] ? ptHeat(color) : null;
+        const fill = heat ? heat.fill : color === 'block' ? (e => PT_BLOCK_FILL[V(e, 'block')] || PT_FILL.none) : ptFillBook;
+        const lit = p.highlight ? new Set([].concat(p.highlight).flatMap(ptMembers)) : null;
+        const upto = p.at != null ? Math.floor(p.at * PT_RATE) : 118;
+        return { fill, heat, lit, upto, selected: p.selected, show: p.show || (heat ? 'value' : 'config'), tap: p.tap !== false };
+    }
+    // a colour key for a heat map, or the book's legend
+    function ptKey(x, y, o, color) {
+        if (o.heat) {
+            const { P, lo, hi } = o.heat, w = 240;
+            let s = `<defs><linearGradient id="ptk-${color}" x1="0" x2="1"><stop offset="0" stop-color="${P.invert ? P.hi : P.lo}"/><stop offset="1" stop-color="${P.invert ? P.lo : P.hi}"/></linearGradient></defs>`;
+            s += tx(x, y - 10, `${P.name}${P.unit ? ` / ${P.unit}` : ''}`, { size: 17, weight: 700 });
+            s += `<rect x="${x}" y="${y}" width="${w}" height="16" style="fill:url(#ptk-${color});stroke:#5B647A" stroke-width="0.8"/>`;
+            s += tx(x, y + 36, minus(String(Math.round(lo * 10) / 10)), { size: 15 }) + tx(x + w, y + 36, minus(String(Math.round(hi * 10) / 10)), { size: 15, anchor: 'end' });
+            s += `<rect x="${x + w + 18}" y="${y}" width="16" height="16" style="fill:${PT_FILL.none};stroke:#5B647A" stroke-width="0.8"/>` + tx(x + w + 40, y + 14, 'no value', { size: 15 });
+            return s;
+        }
+        if (color === 'block') {
+            let s = '', xx = x;
+            ['s', 'p', 'd', 'f'].forEach(b => { s += `<rect x="${xx}" y="${y}" width="22" height="18" style="fill:${PT_BLOCK_FILL[b]};stroke:#5B647A" stroke-width="0.8"/>` + tx(xx + 28, y + 15, `${b}-block`, { size: 16 }); xx += 104; });
+            return s;
+        }
+        const items = [['', PT_FILL.s], ['', PT_FILL.d], ['metals', PT_FILL.act], ['non-metals', PT_FILL.nonmetal], ['metalloids', PT_FILL.metalloid], ['noble gases', PT_FILL.noble]];
+        let s = '', xx = x;
+        items.forEach(([t, f]) => { s += `<rect x="${xx}" y="${y}" width="18" height="18" style="fill:${f};stroke:#5B647A" stroke-width="0.8"/>`; xx += 22; if (t) { s += tx(xx + 2, y + 15, t, { size: 16 }); xx += t.length * 8 + 18; } });
+        return s;
+    }
+    // chips to change the colouring (only in the understanding version: tap = recolour)
+    function ptChips(x, y, color) {
+        const list = [['book', 'book colours'], ['block', 's p d f blocks'], ['atomic_radius', 'atomic radius'], ['ie1', 'ionization enthalpy'], ['electronegativity', 'electronegativity'], ['electron_gain', 'electron gain']];
+        let s = '', xx = x;
+        list.forEach(([k, t]) => {
+            const w = t.length * 8.6 + 22, on = k === color;
+            s += `<g data-act="color:${k}" tabindex="0" role="button" aria-label="colour by ${t}" style="cursor:pointer"><rect x="${num(xx, 1)}" y="${y}" width="${num(w, 1)}" height="30" rx="15" style="fill:${on ? C.ink : C.paper};stroke:${C.ink}" stroke-width="1.2"/>`
+                + tx(xx + w / 2, y + 21, t, { size: 15.5, anchor: 'middle', color: on ? C.paper : C.ink, weight: on ? 700 : null }) + '</g>';
+            xx += w + 8;
+        });
+        return s;
+    }
+    function renderLongTable(p, id, label) {
+        const o = ptOptions(p), CW = 58, CH = 66, X0 = 70, top = p.chips ? 196 : 150, Y = r => top + (r - 1) * CH;
+        const xCol = c => X0 + c * CW, fGap = 26, fy = Y(8) + fGap, W = X0 + 18 * CW + 24;
+        const els = DATA.elements.filter(e => e.z <= 118 && e.z <= o.upto);
+        const H = fy + 2 * CH + 70;
+        let s = p.chips ? ptChips(16, 14, p.color || 'book') : '';
+        const ky = p.chips ? 74 : 28;
+        // headings: group numbers (new over old) above each group's top cell, the book's family labels, period numbers
+        const topRow = g => (g === 1 ? 2 : g === 2 ? 2 : g === 18 ? 1 : g >= 13 ? 2 : 4);
+        for (let g = 1; g <= 18; g++) {
+            const x = xCol(g - 1) + CW / 2, y = Y(topRow(g)) - 10;
+            s += `<g data-figpart="${id}:group-${g}-label">` + tx(x, y - 20, String(g), { size: 18, anchor: 'middle', weight: 700 })
+                + (PT_OLD[g] ? tx(x, y - 2, PT_OLD[g], { size: 14, anchor: 'middle', color: C.pencil }) : '') + '</g>';
+        }
+        s += tx(xCol(8) + CW * 1.5, Y(4) - 12, '← VIII →', { size: 14, anchor: 'middle', color: C.pencil });
+        s += tx(xCol(0), Y(2) - 58, 'Representative elements', { size: 15, color: C.pencil }) + tx(xCol(12), Y(2) - 58, 'Representative elements', { size: 15, color: C.pencil });
+        s += tx(xCol(17) + CW / 2, Y(1) - 50, 'Noble gases', { size: 15, anchor: 'middle', color: C.pencil });
+        s += tx(xCol(2), Y(4) - 50, 'd-Transition elements', { size: 15, color: C.pencil });
+        for (let r = 1; r <= 7; r++) s += `<g data-figpart="${id}:period-${r}-label">${tx(X0 - 14, Y(r) + CH / 2 + 7, String(r), { size: 18, anchor: 'end', weight: 700 })}</g>`;
+        s += `<text transform="translate(22 ${num(Y(4) + CH / 2, 1)}) rotate(-90)" font-size="15" text-anchor="middle" style="fill:${C.pencil}">PERIOD NUMBER</text>`;
+        // cells, nested block > group so a link to "s_block" or "group-17" lights all its cells; H stands apart, as in the book
+        const blocks = { s: {}, p: {}, d: {}, f: { lanthanoids: [], actinoids: [] } };
+        let hCell = '';
+        els.forEach(e => {
+            const sl = ptSlot(e);
+            if (e.symbol === 'H' && p.hydrogen !== 'group1') { hCell = ptCell(id, e, xCol(8), Y(1) + 10, CW, CH, o); return; }
+            if (sl.row === 'lan' || sl.row === 'act') {
+                blocks.f[sl.row === 'lan' ? 'lanthanoids' : 'actinoids'].push(ptCell(id, e, xCol(3 + sl.col), fy + (sl.row === 'act' ? CH : 0), CW, CH, o));
+                return;
+            }
+            const b = ptBlock(e), g = sl.col + 1;
+            (blocks[b][`group-${g}`] = blocks[b][`group-${g}`] || []).push(ptCell(id, e, xCol(sl.col), Y(sl.row), CW, CH, o));
+        });
+        Object.entries(blocks).forEach(([b, gs]) => {
+            s += `<g data-figpart="${id}:${b}_block">` + Object.entries(gs).map(([k, cells]) => (cells.length ? `<g data-figpart="${id}:${k}">${cells.join('')}</g>` : '')).join('') + '</g>';
+        });
+        s += hCell;
+        s += tx(xCol(3), fy - 8, 'f-Inner transition elements', { size: 15, color: C.pencil });
+        s += tx(xCol(3) - 10, fy + CH / 2 - 2, '*Lanthanoids', { size: 16, anchor: 'end' }) + tx(xCol(3) - 10, fy + CH / 2 + 18, '4fⁿ5d⁰⁻¹6s²', { size: 14, anchor: 'end', color: C.pencil });
+        s += tx(xCol(3) - 10, fy + CH * 1.5 - 2, '**Actinoids', { size: 16, anchor: 'end' }) + tx(xCol(3) - 10, fy + CH * 1.5 + 18, '5fⁿ6d⁰⁻²7s²', { size: 14, anchor: 'end', color: C.pencil });
+        if (o.upto >= 57) s += tx(xCol(2) + CW - 6, Y(6) + 14, '*', { size: 18, anchor: 'end' });
+        if (o.upto >= 89) s += tx(xCol(2) + CW - 6, Y(7) + 14, '**', { size: 18, anchor: 'end' });
+        s += ptKey(W - 470, ky, o, p.color || 'book');
+        if (p.at != null) {
+            const n = Math.max(0, Math.min(118, o.upto)), per = n ? V(BY[n], 'period') : 0;
+            const done = PT_PERIOD_LEN.slice(0, per).reduce((a, b) => a + b, 0), inPer = per ? n - (done - PT_PERIOD_LEN[per - 1]) : 0;
+            s += tx(16, H - 22, n ? `Z = ${n} (${V(BY[n], 'name')}): period ${per} has ${inPer} of its ${PT_PERIOD_LEN[per - 1]} elements so far` : 'Play: the elements arrive in order of Z', { size: 19, weight: 700 });
+        }
+        if (p.note) s += tx(W - 12, H - 10, p.note, { size: 14, anchor: 'end', color: C.pencil });
+        return svgWrap(id, W, H, s, label || 'Long form of the Periodic Table');
+    }
+    function renderBlocks(p, id, label) {
+        const o = ptOptions(Object.assign({ show: 'symbol' }, p)), c = 50, W = 1210, H = 700;
+        const els = DATA.elements.filter(e => e.z <= 118);
+        let s = '';
+        const box = (x, y, w, h, title, tx0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:none;stroke:${C.pencil}" stroke-width="1.2"/>` + tx(tx0 != null ? tx0 : x + 12, y + 26, title, { size: 19, weight: 700 });
+        const cell = (e, x, y) => ptCell(id, e, x, y, c, c, Object.assign({}, o, { symSize: 20, show: 'symbol' }));
+        const group = (k, cells) => `<g data-figpart="${id}:${k}">${cells.join('')}</g>`;
+        // s block: groups 1-2, rows 2s … 7s (1s: hydrogen, placed apart)
+        const sx = 70, sy = 180;
+        s += box(sx - 50, sy - 70, 170, 6 * c + 90, 's-BLOCK');
+        s += tx(sx + c / 2, sy - 8, '1', { size: 16, anchor: 'middle' }) + tx(sx + 1.5 * c, sy - 8, '2', { size: 16, anchor: 'middle' });
+        const sCells = { 1: [], 2: [] };
+        els.filter(e => ptBlock(e) === 's' && e.symbol !== 'H').forEach(e => { const g = V(e, 'group'), r = V(e, 'period') - 2; sCells[g].push(cell(e, sx + (g - 1) * c, sy + r * c)); });
+        for (let r = 0; r < 6; r++) s += tx(sx - 10, sy + r * c + 31, `${r + 2}s`, { size: 16, anchor: 'end', color: C.pencil });
+        s += `<g data-figpart="${id}:s_block">${group('group-1', sCells[1])}${group('group-2', sCells[2])}</g>`;
+        // H on its own, as in the book
+        const hx = 480, hy = 120;
+        s += cell(BY.H, hx, hy) + tx(hx + c / 2, hy - 8, '1s', { size: 16, anchor: 'middle', color: C.pencil });
+        // d block: groups 3-12, rows 3d … 6d
+        const dx = 270, dy = 280;
+        s += box(dx - 50, dy - 70, 10 * c + 70, 4 * c + 90, 'd-BLOCK');
+        const dCells = {};
+        els.filter(e => ptBlock(e) === 'd').forEach(e => { const g = V(e, 'group'), r = V(e, 'period') - 4; (dCells[g] = dCells[g] || []).push(cell(e, dx + (g - 3) * c, dy + r * c)); });
+        for (let g = 3; g <= 12; g++) s += tx(dx + (g - 3) * c + c / 2, dy - 8, String(g), { size: 16, anchor: 'middle' });
+        for (let r = 0; r < 4; r++) s += tx(dx - 10, dy + r * c + 31, `${r + 3}d`, { size: 16, anchor: 'end', color: C.pencil });
+        s += `<g data-figpart="${id}:d_block">${Object.entries(dCells).map(([g, cs]) => group(`group-${g}`, cs)).join('')}</g>`;
+        // p block: groups 13-18, rows 2p … 7p, He on top of group 18
+        const px = 870, py = 130;
+        s += box(px - 50, py - 100, 6 * c + 70, 7 * c + 120, 'p-BLOCK');
+        const pCells = {};
+        els.filter(e => ptBlock(e) === 'p').forEach(e => { const g = V(e, 'group'), r = V(e, 'period') - 1; (pCells[g] = pCells[g] || []).push(cell(e, px + (g - 13) * c, py + r * c)); });
+        for (let g = 13; g <= 18; g++) s += tx(px + (g - 13) * c + c / 2, py + (g === 18 ? -8 : c - 8), String(g), { size: 16, anchor: 'middle' });
+        for (let r = 1; r < 7; r++) s += tx(px - 10, py + r * c + 31, `${r + 1}p`, { size: 16, anchor: 'end', color: C.pencil });
+        s += `<g data-figpart="${id}:p_block">${Object.entries(pCells).map(([g, cs]) => group(`group-${g}`, cs)).join('')}</g>`;
+        // f block: lanthanoids 4f, actinoids 5f
+        const fx = 380, fy = 580;
+        s += box(fx - 160, fy - 60, 14 * c + 180, 2 * c + 76, 'f-BLOCK');
+        const fl = els.filter(e => e.z >= 58 && e.z <= 71).map(e => cell(e, fx + (e.z - 58) * c, fy));
+        const fa = els.filter(e => e.z >= 90 && e.z <= 103).map(e => cell(e, fx + (e.z - 90) * c, fy + c));
+        s += tx(fx - 12, fy + 22, 'Lanthanoids', { size: 16, anchor: 'end' }) + tx(fx - 12, fy + 42, '4f', { size: 15, anchor: 'end', color: C.pencil });
+        s += tx(fx - 12, fy + c + 22, 'Actinoids', { size: 16, anchor: 'end' }) + tx(fx - 12, fy + c + 42, '5f', { size: 15, anchor: 'end', color: C.pencil });
+        s += `<g data-figpart="${id}:f_block">${group('lanthanoids', fl)}${group('actinoids', fa)}</g>`;
+        s += ptKey(16, 30, o, p.color || 'book');
+        if (p.note) s += tx(W - 12, H - 10, p.note, { size: 14, anchor: 'end', color: C.pencil });
+        return svgWrap(id, W, H + 20, s, label || 'The s, p, d and f blocks of the Periodic Table');
+    }
+    // Fig 3.7: a small table with the six trend arrows; an arrow points the way the property increases
+    const PT_TRENDS = {
+        electron_gain_enthalpy: { name: 'Electron Gain Enthalpy', col: '#5BB7E8', prop: 'electron_gain' },
+        ionization_enthalpy: { name: 'Ionization Enthalpy', col: '#F2D43A', prop: 'ie1' },
+        atomic_radius: { name: 'Atomic Radius', col: '#F08A2C', prop: 'atomic_radius' },
+        electronegativity: { name: 'Electronegativity', col: '#E8455A', prop: 'electronegativity' },
+        nonmetallic_character: { name: 'Nonmetallic Character', col: '#2BB673', prop: null },
+        metallic_character: { name: 'Metallic Character', col: '#3C7DD9', prop: null }
+    };
+    function renderTrends(p, id, label) {
+        const W = 980, H = 640, c = 26, gx = 260, gy = 230, on = p.trend || null;
+        let s = '';
+        // the grid: the real table's shape; coloured by the chosen trend's data (or metal / non-metal) when one is chosen
+        const T = on ? PT_TRENDS[on] : null, heat = T && T.prop ? ptHeat(T.prop) : null;
+        const fillOf = e => (!T ? '#FFFFFF' : heat ? heat.fill(e) : ({ metal: '#C9DAF5', metalloid: PT_FILL.metalloid, nonmetal: PT_FILL.nonmetal, noble: '#E7EAEF' })[ptCategory(e)]);
+        let g = '';
+        DATA.elements.filter(e => e.z <= 118).forEach(e => {
+            const sl = ptSlot(e);
+            if (sl.row === 'lan' || sl.row === 'act') return;
+            g += `<rect x="${gx + sl.col * c}" y="${gy + (sl.row - 1) * c}" width="${c}" height="${c}" style="fill:${fillOf(e)};stroke:#4A5266" stroke-width="0.9"><title>${esc(e.symbol)}</title></rect>`;
+        });
+        s += `<g data-figpart="${id}:table">${g}</g>`;
+        const gw = 18 * c, gh = 7 * c;
+        // a broad arrow with its name written along it
+        const arrow = (k, x1, y1, x2, y2, wdt = 26) => {
+            const A = PT_TRENDS[k], dx = x2 - x1, dy = y2 - y1, Lr = Math.hypot(dx, dy), ux = dx / Lr, uy = dy / Lr, nx = -uy, ny = ux, hw = wdt / 2, head = 34;
+            const bx = x2 - ux * head, by = y2 - uy * head;
+            const P = [[x1 + nx * hw, y1 + ny * hw], [bx + nx * hw, by + ny * hw], [bx + nx * (hw + 10), by + ny * (hw + 10)], [x2, y2], [bx - nx * (hw + 10), by - ny * (hw + 10)], [bx - nx * hw, by - ny * hw], [x1 - nx * hw, y1 - ny * hw]];
+            let ang = Math.atan2(dy, dx) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+            const mx = (x1 + bx) / 2, my = (y1 + by) / 2;
+            return `<path d="M${P.map(q => `${num(q[0], 1)} ${num(q[1], 1)}`).join('L')}Z" style="fill:${A.col};stroke:#3A4256" stroke-width="1" opacity="0.9"/>`
+                + `<text transform="translate(${num(mx, 1)} ${num(my, 1)}) rotate(${num(ang, 1)})" y="6" font-size="17" text-anchor="middle" style="fill:${PT_INK}">${esc(A.name)}</text>`;
+        };
+        const parts = {
+            electron_gain_enthalpy: [arrow('electron_gain_enthalpy', gx - 10, 48, gx + gw + 60, 48), arrow('electron_gain_enthalpy', W - 50, gy + gh + 120, W - 50, 40)],
+            ionization_enthalpy: [arrow('ionization_enthalpy', gx - 10, 100, gx + gw + 60, 100), arrow('ionization_enthalpy', W - 104, gy + gh + 120, W - 104, 40)],
+            atomic_radius: [arrow('atomic_radius', gx + gw + 60, H - 104, gx - 10, H - 104), arrow('atomic_radius', 136, 40, 136, gy + gh + 120)],
+            electronegativity: [arrow('electronegativity', gx - 10, H - 50, gx + gw + 60, H - 50), arrow('electronegativity', 70, gy + gh + 120, 70, 40)],
+            nonmetallic_character: [arrow('nonmetallic_character', gx + 40, gy + gh - 40, gx + gw - 10, gy + 30)],
+            metallic_character: [arrow('metallic_character', gx + gw + 10, gy + 80, gx + 40, gy + gh + 30)]
+        };
+        Object.entries(parts).forEach(([k, a]) => {
+            const act = p.tap !== false ? ` data-act="trend:${k}" tabindex="0" role="button" aria-label="${esc(PT_TRENDS[k].name)}" style="cursor:pointer"` : '';
+            s += `<g data-figpart="${id}:${k}"${act}${on && on !== k ? ' opacity="0.22"' : ''}>${a.join('')}</g>`;
+        });
+        if (T) {
+            const why = {
+                atomic_radius: 'Across a period the nuclear charge grows while the electrons stay in one shell, so they are pulled in; down a group a new shell is added each period.',
+                ionization_enthalpy: 'Across a period the effective nuclear charge rises, so the outer electron is held more tightly; down a group it is farther out and better shielded.',
+                electron_gain_enthalpy: 'Across a period atoms get smaller and pull harder on an added electron (more negative); down a group the added electron is farther from the nucleus.',
+                electronegativity: 'Electronegativity follows the pull of the nucleus on the bonding pair: up across a period, down a group as the atoms get bigger.',
+                nonmetallic_character: 'Non-metals gain electrons easily: high electronegativity, at the top right.',
+                metallic_character: 'Metals lose electrons easily: low ionization enthalpy, at the bottom left.'
+            }[on];
+            s += tx(gx - 10, gy + gh + 50, heat ? `colours: real ${heat.P.name} (${minus(String(Math.round(heat.lo)))} to ${minus(String(Math.round(heat.hi)))}${heat.P.unit ? ' ' + heat.P.unit : ''}; darker = more)` : 'colours: metals blue, metalloids orange, non-metals green', { size: 15, color: C.pencil });
+            wrapText(why, 72).forEach((l, i) => { s += tx(gx - 10, gy + gh + 74 + i * 20, l, { size: 15 }); });
+        }
+        return svgWrap(id, W, H, s, label || 'The periodic trends of elements in the periodic table');
+    }
+    F.register('periodic_table', {
+        title: 'The Periodic Table: long form, the s p d f blocks, and the periodic trends',
+        use_when: 'NCERT Figs 3.2, 3.3 and 3.7 and any question about where an element sits. Long form with atomic numbers and '
+            + 'outer configurations; the four blocks; the trend arrows. Colour by the book\'s metal / non-metal / metalloid '
+            + 'scheme, by block, or by real data (atomic radius, ionization enthalpy, electronegativity, electron gain enthalpy). '
+            + 'Tap an element for its configuration and values; Play fills the table in order of Z (2, 8, 8, 18, 18, 32, 32).',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['long', 'blocks', 'trends'], desc: 'long form (Fig 3.2, default), the four blocks (Fig 3.3), the trend arrows (Fig 3.7)' },
+            color: { type: 'string', enum: ['book', 'block', 'atomic_radius', 'ie1', 'electronegativity', 'electron_gain'], desc: 'cell colours (default book: metals, non-metals, metalloids, noble gases)' },
+            show: { type: 'string', enum: ['config', 'symbol', 'value'], desc: 'what each cell shows under the symbol (long form)' },
+            highlight: { type: 'array', desc: 'part ids to keep bright, the rest fade: "period-3", "group-17", "s_block", "metalloids", "lanthanoids", "el-na"' },
+            selected: { type: 'string', desc: 'an element symbol, ringed (a tap selects)' },
+            trend: { type: 'string', enum: Object.keys(PT_TRENDS), desc: 'trends view: the trend to light, with the table coloured by its real data' },
+            hydrogen: { type: 'string', enum: ['book', 'group1'], desc: 'H apart above the table (book) or in group 1' },
+            chips: { type: 'boolean', desc: 'show tap chips that recolour the table (understanding version)' },
+            tap: { type: 'boolean', desc: 'false: cells do not respond to taps' },
+            note: { type: 'string', desc: 'a small note at the bottom' },
+            at: { type: 'number', min: 0, desc: 'time when played, s: the table fills in order of Z' }
+        },
+        parts: 'el-<symbol> (el-na), group-1 … group-18, s_block, p_block, d_block, f_block, lanthanoids, actinoids; period-N-label, group-N-label; trends view: atomic_radius, ionization_enthalpy, electron_gain_enthalpy, electronegativity, metallic_character, nonmetallic_character, table',
+        example: { view: 'long' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (p.selected && !BY[p.selected]) errs.push(`unknown element "${p.selected}"`);
+            [].concat(p.highlight || []).forEach(h => { if (!ptMembers(h).length) errs.push(`highlight "${h}" names no elements`); });
+            return errs;
+        },
+        animate: { param: 'at', end: p => ((p.view || 'long') === 'long' && p.at != null ? 118 / PT_RATE + 1 : 0), label: 't' },
+        tappable: p => p.tap !== false,
+        act(p, action) {
+            const [k, v] = action.split(':');
+            if (k === 'el') return Object.assign({}, p, { selected: p.selected === v ? undefined : v });
+            if (k === 'color') return Object.assign({}, p, { color: v, show: PT_PROPS[v] ? 'value' : 'config' });
+            if (k === 'trend') return Object.assign({}, p, { trend: p.trend === v ? undefined : v });
+            return null;
+        },
+        compute(p) { return ptFacts(p); },
+        readout(p) {
+            const f = ptFacts(p);
+            if (!f.symbol) return (p.view || 'long') === 'trends' ? [] : [['tap an element', 'its configuration and values']];
+            const rows = [[`${f.name} (${f.symbol})`, `Z = ${f.Z}, period ${f.period}${f.group ? `, group ${f.group}` : ''}, ${f.block}-block`], ['configuration', f.configuration.replace(/(\d)([spdf])(\d+)/g, (m, n, l, c) => n + l + sup(c))],
+                ['type', { metal: 'metal', nonmetal: 'non-metal', metalloid: 'metalloid', noble: 'noble gas' }[f.category]]];
+            Object.entries(f.values).forEach(([k, v]) => rows.push([PT_PROPS[k].name, `${minus(String(v.value))}${v.unit ? ' ' + v.unit : ''}  (${v.source})`]));
+            return rows;
+        },
+        render(p, id, label) {
+            need();
+            const v = p.view || 'long';
+            return v === 'blocks' ? renderBlocks(p, id, label) : v === 'trends' ? renderTrends(p, id, label) : renderLongTable(p, id, label);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: mendeleev_table (Fig 3.1) */
+    // the table as the book prints it (Mendeleev, 1905): [series, group, name, symbol, atomic weight]; Fe Co Ni etc. share
+    // group VIII. Even series sit to the left of a cell, odd ones (and series 1) to the right, as in the book.
+    const MENDELEEV = [
+        [1, 'I', 'Hydrogen', 'H', '1.008'],
+        [2, '0', 'Helium', 'He', '4.0'], [2, 'I', 'Lithium', 'Li', '7.03'], [2, 'II', 'Beryllium', 'Be', '9.1'], [2, 'III', 'Boron', 'B', '11.0'],
+        [2, 'IV', 'Carbon', 'C', '12.0'], [2, 'V', 'Nitrogen', 'N', '14.04'], [2, 'VI', 'Oxygen', 'O', '16.00'], [2, 'VII', 'Fluorine', 'F', '19.0'],
+        [3, '0', 'Neon', 'Ne', '19.9'], [3, 'I', 'Sodium', 'Na', '23.5'], [3, 'II', 'Magnesium', 'Mg', '24.3'], [3, 'III', 'Aluminium', 'Al', '27.0'],
+        [3, 'IV', 'Silicon', 'Si', '28.4'], [3, 'V', 'Phosphorus', 'P', '31.0'], [3, 'VI', 'Sulphur', 'S', '32.06'], [3, 'VII', 'Chlorine', 'Cl', '35.45'],
+        [4, '0', 'Argon', 'Ar', '38'], [4, 'I', 'Potassium', 'K', '39.1'], [4, 'II', 'Calcium', 'Ca', '40.1'], [4, 'III', 'Scandium', 'Sc', '44.1'],
+        [4, 'IV', 'Titanium', 'Ti', '48.1'], [4, 'V', 'Vanadium', 'V', '51.4'], [4, 'VI', 'Chromium', 'Cr', '52.1'], [4, 'VII', 'Manganese', 'Mn', '55.0'],
+        [4, 'VIII', 'Iron', 'Fe', '55.9'], [4, 'VIII', 'Cobalt', 'Co', '59'], [4, 'VIII', 'Nickel', 'Ni', '59'],
+        [5, 'I', 'Copper', 'Cu', '63.6'], [5, 'II', 'Zinc', 'Zn', '65.4'], [5, 'III', 'Gallium', 'Ga', '70.0'], [5, 'IV', 'Germanium', 'Ge', '72.3'],
+        [5, 'V', 'Arsenic', 'As', '75'], [5, 'VI', 'Selenium', 'Se', '79'], [5, 'VII', 'Bromine', 'Br', '79.95'],
+        [6, '0', 'Krypton', 'Kr', '81.8'], [6, 'I', 'Rubidium', 'Rb', '85.4'], [6, 'II', 'Strontium', 'Sr', '87.6'], [6, 'III', 'Yttrium', 'Y', '89.0'],
+        [6, 'IV', 'Zirconium', 'Zr', '90.6'], [6, 'V', 'Niobium', 'Nb', '94.0'], [6, 'VI', 'Molybdenum', 'Mo', '96.0'],
+        [6, 'VIII', 'Ruthenium', 'Ru', '101.7'], [6, 'VIII', 'Rhodium', 'Rh', '103.0'], [6, 'VIII', 'Palladium', 'Pd', '106.5'],
+        [7, 'I', 'Silver', 'Ag', '107.9'], [7, 'II', 'Cadmium', 'Cd', '112.4'], [7, 'III', 'Indium', 'In', '114.0'], [7, 'IV', 'Tin', 'Sn', '119.0'],
+        [7, 'V', 'Antimony', 'Sb', '120.0'], [7, 'VI', 'Tellurium', 'Te', '127.6'], [7, 'VII', 'Iodine', 'I', '126.9'],
+        [8, '0', 'Xenon', 'Xe', '128'], [8, 'I', 'Caesium', 'Cs', '132.9'], [8, 'II', 'Barium', 'Ba', '137.4'], [8, 'III', 'Lanthanum', 'La', '139'], [8, 'IV', 'Cerium', 'Ce', '140'],
+        [10, 'III', 'Ytterbium', 'Yb', '173'], [10, 'V', 'Tantalum', 'Ta', '183'], [10, 'VI', 'Tungsten', 'W', '184'],
+        [10, 'VIII', 'Osmium', 'Os', '191'], [10, 'VIII', 'Iridium', 'Ir', '193'], [10, 'VIII', 'Platinum', 'Pt', '194.9'],
+        [11, 'I', 'Gold', 'Au', '197.2'], [11, 'II', 'Mercury', 'Hg', '200.0'], [11, 'III', 'Thallium', 'Tl', '204.1'], [11, 'IV', 'Lead', 'Pb', '206.9'], [11, 'V', 'Bismuth', 'Bi', '208'],
+        [12, 'II', 'Radium', 'Ra', '224'], [12, 'IV', 'Thorium', 'Th', '232'], [12, 'VI', 'Uranium', 'U', '239']
+    ];
+    const MEND_GROUPS = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+    const MEND_OXIDE = ['R', 'R₂O', 'RO', 'R₂O₃', 'RO₂', 'R₂O₅', 'RO₃', 'R₂O₇', 'RO₄'];
+    const MEND_HYDRIDE = ['', '', '', '', 'RH₄', 'RH₃', 'RH₂', 'RH', ''];
+    // NCERT Table 3.3: what Mendeleev predicted for the gaps under aluminium and silicon, and what was found
+    const EKA = {
+        Ga: { eka: 'Eka-aluminium', rows: [['atomic weight', '68', '70'], ['density / g cm⁻³', '5.9', '5.94'], ['melting point / K', 'low', '302.93'], ['formula of oxide', 'E₂O₃', 'Ga₂O₃'], ['formula of chloride', 'ECl₃', 'GaCl₃']] },
+        Ge: { eka: 'Eka-silicon', rows: [['atomic weight', '72', '72.6'], ['density / g cm⁻³', '5.5', '5.36'], ['melting point / K', 'high', '1231'], ['formula of oxide', 'EO₂', 'GeO₂'], ['formula of chloride', 'ECl₄', 'GeCl₄']] }
+    };
+    function mendFacts(p) {
+        const gaps = p.gaps ? ['Ga', 'Ge'] : [];
+        const sel = p.selected ? MENDELEEV.find(r => r[3] === p.selected) : null;
+        return { elements: MENDELEEV.length, gaps, noble_column: p.noble !== false,
+                 selected: sel ? { series: sel[0], group: sel[1], name: sel[2], symbol: sel[3], weight: sel[4], eka: gaps.includes(sel[3]) ? EKA[sel[3]] : null } : null,
+                 inversion: { Te: 127.6, I: 126.9, note: 'Te is heavier than I but sits before it: Mendeleev put properties first' } };
+    }
+    F.register('mendeleev_table', {
+        title: 'Mendeleev\'s Periodic Table (as printed in the book, Fig 3.1)',
+        use_when: 'NCERT Fig 3.1, and why Mendeleev mattered: elements by atomic weight in series (rows) and groups 0, I … VIII, '
+            + 'with the higher oxides and hydrides each group forms. Show his gaps for gallium and germanium (eka-aluminium, '
+            + 'eka-silicon) with the predicted and found properties (Table 3.3), the Te / I swap, and that group 0 came later.',
+        subjects: ['Chemistry'],
+        params: {
+            gaps: { type: 'boolean', desc: 'show Ga and Ge as Mendeleev\'s gaps (eka-aluminium, eka-silicon)' },
+            inversion: { type: 'boolean', desc: 'mark tellurium (127.6) placed before iodine (126.9)' },
+            noble: { type: 'boolean', desc: 'false: grey out group 0, added after the noble gases were found in the 1890s' },
+            selected: { type: 'string', desc: 'a symbol in the table (a tap selects; a gap shows its predictions)' },
+            highlight: { type: 'array', desc: 'part ids to keep bright: "group-vii", "series-3", "el-te"' }
+        },
+        parts: 'el-<symbol>, group-0 … group-viii (columns), series-1 … series-12 (row labels), oxides, hydrides, eka_aluminium, eka_silicon, inversion',
+        example: {},
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (p.selected && !MENDELEEV.some(r => r[3] === p.selected)) errs.push(`"${p.selected}" is not in Mendeleev's table`);
+            return errs;
+        },
+        tappable: () => true,
+        act(p, action) { const [k, v] = action.split(':'); return k === 'el' ? Object.assign({}, p, { selected: p.selected === v ? undefined : v }) : null; },
+        compute(p) { return mendFacts(p); },
+        readout(p) {
+            const f = mendFacts(p), s = f.selected;
+            if (!s) return [['tap an element', 'its series, group and atomic weight']];
+            if (s.eka) return [[s.eka.eka, 'predicted → found'], ...s.eka.rows.map(r => [r[0], `${r[1]} → ${r[2]}`])];
+            return [[`${s.name} (${s.symbol})`, `series ${s.series}, group ${s.group}`], ['atomic weight (as printed)', s.weight]];
+        },
+        render(p, id, label) {
+            const f = mendFacts(p), SW = 70, GW = 112, VW = 336, RH = 50, X0 = 16, Y0 = 92;
+            const colX = g => X0 + SW + (g === 'VIII' ? 8 * GW : MEND_GROUPS.indexOf(g) * GW);
+            const colW = g => (g === 'VIII' ? VW : GW);
+            const W = X0 + SW + 8 * GW + VW + 16, rowsY = s => Y0 + (s - 1) * RH, H = Y0 + 12 * RH + 136;
+            const lit = p.highlight ? new Set([].concat(p.highlight)) : null;
+            let s = tx(W / 2, 30, 'PERIODIC SYSTEM OF THE ELEMENTS IN GROUPS AND SERIES', { size: 19, anchor: 'middle', weight: 700 });
+            s += `<rect x="${X0}" y="${Y0 - 46}" width="${W - 2 * X0}" height="${12 * RH + 46 + 2 * 56 - 6}" style="fill:none;stroke:${C.ink}" stroke-width="1.4"/>`;
+            s += tx(X0 + SW / 2, Y0 - 16, 'SERIES', { size: 14, anchor: 'middle', weight: 700 });
+            // columns: header, background, cells (each element nested in its group so "group-vii" lights the column)
+            MEND_GROUPS.forEach((g, gi) => {
+                const x = colX(g), w = colW(g), late = g === '0' && p.noble === false;
+                let col = `<rect x="${x}" y="${Y0 - 46}" width="${w}" height="${12 * RH + 46}" style="fill:${gi % 2 ? '#F5E0EA' : '#DCEBD2'};stroke:${C.ink}" stroke-width="0.8" opacity="${late ? 0.35 : 0.85}"/>`;
+                col += tx(x + w / 2, Y0 - 16, g, { size: 18, anchor: 'middle', weight: 700, color: PT_INK });
+                MENDELEEV.filter(r => r[1] === g).forEach(r => {
+                    const [ser, , name, sym, wt] = r, k = MENDELEEV.filter(q => q[0] === ser && q[1] === g).indexOf(r);
+                    const right = ser === 1 || ser % 2 === 1, cw = g === 'VIII' ? VW / 3 : GW;
+                    const x0 = g === 'VIII' ? x + k * cw : x, y = rowsY(ser);
+                    const anchor = g === 'VIII' ? 'start' : right ? 'end' : 'start', xx = g === 'VIII' ? x0 + 8 : right ? x0 + cw - 8 : x0 + 8;
+                    const gap = f.gaps.includes(sym), sel = p.selected === sym;
+                    let c = '';
+                    if (gap) {
+                        c += `<rect x="${x0 + 4}" y="${y + 3}" width="${cw - 8}" height="${RH - 6}" rx="6" style="fill:#FFF7E0;stroke:${C.val}" stroke-width="2" stroke-dasharray="6 4"/>`
+                            + `<text x="${x0 + cw / 2}" y="${y + 21}" font-size="14" text-anchor="middle" style="fill:${PT_INK}">${EKA[sym].eka}</text>`
+                            + `<text x="${x0 + cw / 2}" y="${y + 40}" font-size="17" font-weight="700" text-anchor="middle" style="fill:${C.val}">? ${EKA[sym].rows[0][1]}</text>`;
+                    } else {
+                        c += `<text x="${xx}" y="${y + 19}" font-size="14" text-anchor="${anchor}" style="fill:${PT_INK}">${esc(name)}</text>`
+                            + `<text x="${xx}" y="${y + 40}" font-size="17" text-anchor="${anchor}" style="fill:${PT_INK}"><tspan font-weight="700">${esc(sym)}</tspan> ${esc(wt)}</text>`;
+                    }
+                    if (sel) c += `<rect x="${x0 + 2}" y="${y + 1}" width="${cw - 4}" height="${RH - 2}" style="fill:none;stroke:${C.val}" stroke-width="3.5"/>`;
+                    const fade = lit && !lit.has(`el-${sym.toLowerCase()}`) && !lit.has(`group-${g.toLowerCase()}`) && !lit.has(`series-${ser}`);
+                    col += `<g data-figpart="${id}:${gap ? (sym === 'Ga' ? 'eka_aluminium' : 'eka_silicon') : `el-${sym.toLowerCase()}`}" data-act="el:${sym}" tabindex="0" role="button" aria-label="${esc(name)}" style="cursor:pointer"${fade ? ' opacity="0.25"' : ''}><rect x="${x0}" y="${y}" width="${cw}" height="${RH}" style="fill:transparent"/>${c}</g>`;
+                });
+                if (g === 'VIII') ['(Cu)', '(Ag)', '(Au)'].forEach((t, i) => { col += tx(x + VW - 6, rowsY([4, 6, 10][i]) + 19, t, { size: 14, anchor: 'end', color: PT_INK }); });
+                s += `<g data-figpart="${id}:group-${g.toLowerCase()}">${col}</g>`;
+            });
+            for (let r = 1; r <= 12; r++) {
+                s += `<g data-figpart="${id}:series-${r}">${tx(X0 + SW / 2, rowsY(r) + 32, String(r), { size: 17, anchor: 'middle' })}</g>`;
+                if ([1, 3, 5, 7, 9, 11, 12].includes(r)) s += line(X0, rowsY(r) + RH, W - X0, rowsY(r) + RH, C.ink, r === 12 ? 1.4 : 0.8);
+            }
+            // the formulas of the higher oxides and hydrides
+            const yo = rowsY(13) + 46, yh = yo + 56;
+            s += `<g data-figpart="${id}:oxides">${tx(W / 2, yo - 24, 'HIGHER SALINE OXIDES', { size: 14, anchor: 'middle', color: C.pencil })}${MEND_GROUPS.map((g, i) => tx(colX(g) + colW(g) / 2, yo, MEND_OXIDE[i], { size: 17, anchor: 'middle' })).join('')}</g>`;
+            s += `<g data-figpart="${id}:hydrides">${tx(W / 2, yh - 24, 'HIGHER GASEOUS HYDROGEN COMPOUNDS', { size: 14, anchor: 'middle', color: C.pencil })}${MEND_GROUPS.map((g, i) => (MEND_HYDRIDE[i] ? tx(colX(g) + colW(g) / 2, yh, MEND_HYDRIDE[i], { size: 17, anchor: 'middle' }) : '')).join('')}</g>`;
+            if (p.inversion) {
+                const xt = colX('VI') + GW - 30, xi = colX('VII') + GW - 30, y = rowsY(7) + RH + 14;
+                s += `<g data-figpart="${id}:inversion">` + `<path d="M${xt},${y - 12} Q${(xt + xi) / 2},${y + 22} ${xi},${y - 12}" style="fill:none;stroke:${C.plus}" stroke-width="2.4"/>`
+                    + `<path d="M${xi - 9},${y - 6} L${xi},${y - 13} L${xi + 1},${y - 2}" style="fill:none;stroke:${C.plus}" stroke-width="2.4"/>`
+                    + tx((xt + xi) / 2, y + 30, 'Te 127.6 before I 126.9: properties first', { size: 15, anchor: 'middle', color: C.plus, weight: 700 }) + '</g>';
+            }
+            if (p.noble === false) s += tx(colX('0') + GW / 2, rowsY(12) + RH - 8, 'added later', { size: 14, anchor: 'middle', color: C.plus, weight: 700 });
+            const sel = f.selected && f.selected.eka;
+            if (sel) {
+                const bx = colX('I') + 6, by = rowsY(9) + 4;
+                let t = `<rect x="${bx}" y="${by}" width="${3 * GW + 40}" height="${RH * 2 - 4}" rx="8" style="fill:${C.paper};stroke:${C.val}" stroke-width="2"/>`;
+                t += tx(bx + 12, by + 22, `${sel.eka}: predicted → found (${f.selected.symbol === 'Ga' ? 'gallium' : 'germanium'})`, { size: 15, weight: 700 });
+                sel.rows.slice(0, 4).forEach((r, i) => { t += tx(bx + 12 + (i % 2) * 188, by + 46 + Math.floor(i / 2) * 22, `${r[0]}: ${r[1]} → ${r[2]}`, { size: 14 }); });
+                s += `<g data-figpart="${id}:prediction">${t}</g>`;
+            }
+            return svgWrap(id, W, H, s, label || 'Mendeleev\'s Periodic Table');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: trend_plot (Figs 3.4–3.6) */
+    // why a point sits where it does, from the configurations (the reasons NCERT §3.7 gives)
+    function trendWhy(prop, e, prev) {
+        const P = V(e, 'period'), G = V(e, 'group'), cfg = supCfg(V(e, 'configuration')), sym = e.symbol;
+        const last = e.configuration.subshells.slice().sort((a, b) => byNL(a[0], b[0])).pop();
+        if (prop === 'ie1') {
+            if (PT_NOBLE.has(sym)) return `${sym} has a closed shell (${cfg}): its electrons are held very tightly, so ΔᵢH is a peak.`;
+            if (G === 1 && sym !== 'H') return `${sym} has a single ${last[0]} electron outside a noble-gas core: far out and well shielded, so it leaves easily (a minimum).`;
+            if (prev && V(prev, 'period') === P) {
+                const pl = prev.configuration.subshells.slice().sort((a, b) => byNL(a[0], b[0])).pop(), up = PT_PROPS.ie1.get(e) > PT_PROPS.ie1.get(prev);
+                if (!up && last[0][1] === 'p' && last[1] === 1) return `${sym} loses a ${last[0]} electron, ${prev.symbol} a ${pl[0]} electron. A p electron penetrates less towards the nucleus and is more shielded, so it is easier to remove, though ${sym} has the larger nuclear charge.`;
+                if (!up && last[0][1] === 'p' && last[1] === 4) return `In ${sym} two of the four ${last[0]} electrons share one orbital. Their repulsion makes one easy to remove; ${prev.symbol} has three unpaired ${pl[0]} electrons (half-filled, Hund's rule).`;
+                if (up) return `Across period ${P}: one more proton, but the new electron joins the same shell, so the effective nuclear charge rises and ΔᵢH goes up.`;
+            }
+            if (prev && V(prev, 'group') === G) return `Down group ${G}: each step adds a shell; the outer electron is farther out and better shielded, so ΔᵢH falls.`;
+        }
+        if (prop === 'atomic_radius') {
+            if (prev && V(prev, 'period') === P) return `Across period ${P}: the electrons stay in shell n = ${P} while the nuclear charge grows, so they are pulled closer: smaller.`;
+            if (prev && V(prev, 'group') === G) return `Down group ${G}: ${sym} has one more shell (n = ${P}) than ${prev.symbol}, so it is larger.`;
+        }
+        if (prop === 'electronegativity') {
+            if (prev && V(prev, 'period') === P) return `Across period ${P}: smaller atoms with a larger effective nuclear charge pull the bonding pair harder.`;
+            if (prev && V(prev, 'group') === G) return `Down group ${G}: a larger atom holds the bonding pair farther from its nucleus, so the pull is weaker.`;
+        }
+        return `${V(e, 'name')}: ${cfg}`;
+    }
+    const tpStep = span => { const r = span / 5, p10 = 10 ** Math.floor(Math.log10(r)), m = r / p10; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p10; };
+    function trendFacts(p) {
+        need();
+        const P = PT_PROPS[p.property || 'ie1'];
+        const series = (p.series || []).map(list => list.map(sym => BY[sym]).filter(Boolean));
+        if (p.z_range) { const [a, b] = p.z_range, list = []; for (let z = a; z <= b; z++) if (BY[z]) list.push(BY[z]); series.push(list); }
+        const pts = series.map(list => list.map(e => ({ symbol: e.symbol, Z: e.z, value: P.get(e), source: srcName(P.src(e)) })).filter(q => q.value != null));
+        const out = { property: p.property || 'ie1', name: P.name, unit: P.unit, series: pts };
+        if (p.selected) {
+            const e = BY[p.selected], si = series.findIndex(l => l.includes(e)), i = si >= 0 ? series[si].indexOf(e) : -1;
+            if (i >= 0) out.selected = { symbol: e.symbol, value: P.get(e), source: srcName(P.src(e)), why: trendWhy(out.property, e, i > 0 ? series[si][i - 1] : null) };
+        }
+        return out;
+    }
+    F.register('trend_plot', {
+        title: 'A periodic property against atomic number (atomic radius, ionization enthalpy, electronegativity)',
+        use_when: 'NCERT Figs 3.4(a), 3.4(b), 3.5, 3.6(a), 3.6(b): atomic radius across period 2 or down groups 1 and 17; first '
+            + 'ionization enthalpy for Z = 1–60, across period 2, down group 1. Values from the data (NCERT first). Tap a point: '
+            + 'the reason (shielding, a new shell, the 2p electron of B, the paired 2p electron of O).',
+        subjects: ['Chemistry'],
+        params: {
+            property: { type: 'string', enum: Object.keys(PT_PROPS), desc: 'what to plot (default ie1)' },
+            series: { type: 'array', desc: 'lists of symbols, one line each, e.g. [["Li","Na","K","Rb","Cs"],["F","Cl","Br","I"]]' },
+            z_range: { type: 'array', desc: '[first Z, last Z]: one line through every element (Fig 3.5)' },
+            labels: { type: 'string', enum: ['symbol', 'value', 'peaks', 'none'], desc: 'point labels: "Li", "Li(520)", only noble gases and alkali metals, none' },
+            x: { type: 'array', desc: '[min, max, step] of the Z axis' },
+            y: { type: 'array', desc: '[min, max, step] of the value axis' },
+            selected: { type: 'string', desc: 'a symbol on the plot (a tap selects; the reason shows)' },
+            note: { type: 'string', desc: 'a small note under the plot (e.g. where the book prints a different value)' }
+        },
+        parts: 'line-1, line-2 (each series), pt-<symbol> (pt-li), axes',
+        example: { property: 'ie1', series: [['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne']], labels: 'value' },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            if (errs.length) return errs;
+            if (!DATA) return ['element data not loaded'];
+            if (!(p.series || []).length && !p.z_range) errs.push('give series or z_range');
+            (p.series || []).forEach(l => l.forEach(s => { if (!BY[s]) errs.push(`unknown element "${s}"`); else if (PT_PROPS[p.property || 'ie1'].get(BY[s]) == null) errs.push(`no ${p.property || 'ie1'} for ${s}`); }));
+            return errs;
+        },
+        tappable: () => true,
+        act(p, action) { const [k, v] = action.split(':'); return k === 'pt' ? Object.assign({}, p, { selected: p.selected === v ? undefined : v }) : null; },
+        compute(p) { return trendFacts(p); },
+        readout(p) {
+            const f = trendFacts(p);
+            if (!f.selected) return [['tap a point', 'why it sits there']];
+            return [[f.selected.symbol, `${minus(String(f.selected.value))}${f.unit ? ' ' + f.unit : ''} (${f.selected.source})`], ['why', f.selected.why]];
+        },
+        render(p, id, label) {
+            const f = trendFacts(p), all = f.series.flat();
+            const W = 680, H = 520, x0 = 104, y0 = 430, w = 530, h = 350;
+            const zs = all.map(q => q.Z), vs = all.map(q => q.value);
+            const xs = p.x || (() => { const st = tpStep(Math.max(...zs) - Math.min(...zs) || 10); return [Math.max(0, Math.floor((Math.min(...zs) - 1) / st) * st), Math.ceil((Math.max(...zs) + 1) / st) * st, st]; })();
+            const ys = p.y || (() => { const st = tpStep(Math.max(...vs) - Math.min(...vs) || 10); return [Math.floor(Math.min(...vs) / st) * st, Math.ceil(Math.max(...vs) / st) * st, st]; })();
+            const X = z => x0 + (z - xs[0]) / (xs[1] - xs[0]) * w, Y = v => y0 - (v - ys[0]) / (ys[1] - ys[0]) * h;
+            let s = `<rect x="${x0}" y="${y0 - h}" width="${w}" height="${h}" style="fill:var(--fig-plot, #FFF8DC)"/>`;
+            let ax = line(x0, y0, x0 + w, y0, C.ink, 1.6) + line(x0, y0, x0, y0 - h - 8, C.ink, 1.6);
+            for (let v = ys[0]; v <= ys[1] + 1e-9; v += ys[2]) ax += line(x0 - 6, Y(v), x0, Y(v), C.ink, 1.2) + tx(x0 - 10, Y(v) + 6, minus(String(+v.toFixed(3))), { size: 17, anchor: 'end' });
+            for (let z = xs[0]; z <= xs[1] + 1e-9; z += xs[2]) ax += line(X(z), y0, X(z), y0 + 6, C.ink, 1.2) + tx(X(z), y0 + 26, String(z), { size: 17, anchor: 'middle' });
+            ax += tx(x0 + w / 2, y0 + 58, 'Atomic number (Z)', { size: 19, anchor: 'middle' });
+            const ylab = f.property === 'atomic_radius' ? 'Atomic radius / pm' : f.property === 'ie1' ? 'ΔᵢH / kJ mol⁻¹' : f.property === 'electron_gain' ? 'ΔegH / kJ mol⁻¹' : 'Electronegativity';
+            ax += `<text transform="translate(${x0 - 70} ${y0 - h / 2}) rotate(-90)" font-size="19" text-anchor="middle" style="fill:${C.ink}">${esc(ylab)}</text>`;
+            s += `<g data-figpart="${id}:axes">${ax}</g>`;
+            const cols = ['var(--chem-minusC, #1F6FB2)', C.plus, C.green];
+            const boxes = [];
+            const free = b => b.x >= x0 + 2 && b.x + b.w <= x0 + w + 60 && b.y >= y0 - h - 30 && b.y + b.h <= y0 - 2 && !boxes.some(q => b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h);
+            // points first (so labels can avoid them), then lines, then labels
+            f.series.forEach(list => list.forEach(q => boxes.push({ x: X(q.Z) - 5, y: Y(q.value) - 5, w: 10, h: 10 })));
+            f.series.forEach((list, si) => {
+                const col = f.series.length > 1 ? cols[si % 3] : C.plus;
+                let g = `<polyline points="${list.map(q => `${num(X(q.Z), 1)},${num(Y(q.value), 1)}`).join(' ')}" style="fill:none;stroke:${col}" stroke-width="2.4" stroke-linejoin="round"/>`;
+                list.forEach((q, i) => {
+                    const e = BY[q.symbol], lab = p.labels || 'symbol';
+                    const show = lab === 'none' ? false : lab === 'peaks' ? (PT_NOBLE.has(q.symbol) || (V(e, 'group') === 1 && q.symbol !== 'H')) : true;
+                    const text = lab === 'value' ? `${q.symbol}(${minus(String(q.value))})` : q.symbol;
+                    const sel = p.selected === q.symbol;
+                    let pt = circle(X(q.Z), Y(q.value), sel ? 7 : 4.5, sel ? C.val : PT_INK, null) + `<circle cx="${num(X(q.Z), 1)}" cy="${num(Y(q.value), 1)}" r="14" style="fill:transparent"/>`;
+                    if (show) {
+                        const fs = lab === 'peaks' ? 16 : 18, tw = text.length * fs * 0.52, th = fs;
+                        const up = i > 0 && i < list.length - 1 ? (q.value >= list[i - 1].value && q.value >= list[i + 1].value) : null;
+                        const cand = [[8, -8], [8, 8 + th], [-8 - tw, -8], [-8 - tw, 8 + th], [-tw / 2, -12], [-tw / 2, 14 + th]];
+                        if (up === true) cand.unshift([-tw / 2, -12]); else if (up === false) cand.unshift([-tw / 2, 14 + th]);
+                        const pick = cand.map(([dx, dy]) => ({ x: X(q.Z) + dx, y: Y(q.value) + dy - th, w: tw, h: th })).find(free) || { x: X(q.Z) + 8, y: Y(q.value) - 8 - th, w: tw, h: th };
+                        boxes.push(pick);
+                        pt += tx(pick.x, pick.y + th - 3, text, { size: fs, color: sel ? C.val : PT_INK, weight: sel ? 700 : null });
+                    }
+                    g += `<g data-figpart="${id}:pt-${q.symbol.toLowerCase()}" data-act="pt:${q.symbol}" tabindex="0" role="button" aria-label="${esc(q.symbol)}" style="cursor:pointer">${pt}</g>`;
+                });
+                s += `<g data-figpart="${id}:line-${si + 1}">${g}</g>`;
+            });
+            if (f.selected) {
+                const ls = wrapText(f.selected.why, 74);
+                ls.forEach((l, i) => { s += tx(16, 22 + i * 19, l, { size: 15, color: C.val, weight: 700 }); });
+            }
+            if (p.note) s += tx(W - 10, H - 8, p.note, { size: 14, anchor: 'end', color: C.pencil });
+            return svgWrap(id, W, H, s, label || `${f.name} against atomic number`);
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, aufbau: aufbauAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
@@ -4308,7 +4945,8 @@
         molecule: { atoms: moleculeAtoms, facts: moleculeFacts, place: placeAtoms, balls: drawBalls, grads: ballGrads, vdw, MOLS },
         gas: { scene: gasScene, REACTIONS },
         mole: { sample: moleSample, heapR, COMPOUNDS, DEFAULT: MOLE_DEFAULT },
-        crystal: { facts: crystalFacts }
+        crystal: { facts: crystalFacts },
+        periodic: { facts: ptFacts, members: ptMembers, outer: outerConfig, category: ptCategory, mendeleev: MENDELEEV, eka: EKA, trend: trendFacts, why: trendWhy }
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);
