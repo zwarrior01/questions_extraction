@@ -1,5 +1,5 @@
 """The owner's pattern tab -> problem_patterns: each chapter's models (A) > levels (A1) > variants (A1.2).
-Questions link to variants (question_pattern_map, written by intake.py load). Format: intake/sample_patterns.csv.
+Questions link to variants (question_pattern_map, written by intake.py load). Format: intake/template_patterns.csv.
 
     $PY $T patterns intake/<chapter>_patterns.csv --dry-run   # what would be written, and what is wrong
     $PY $T patterns intake/<chapter>_patterns.csv             # write it; pattern_id and chapter_id come back into the sheet

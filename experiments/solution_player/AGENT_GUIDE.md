@@ -21,7 +21,9 @@ Setup: `.venv/bin/python` (has supabase, sympy, Pillow), `node` (checks figures 
 
 ## 1. The owner's CSV
 
-The format, with a worked example of every question type: **`intake/sample_questions.csv`**. One question per row;
+The owner fills the sheet as in **`OWNER_SHEET_GUIDE.md`** (templates: `intake/template_patterns.csv`,
+`intake/template_questions.csv`: one example of every question type, with patterns). More worked examples:
+**`intake/sample_questions.csv`**. One question per row;
 only `question` and `answer` are required, anything else may be blank.
 
 | column | what goes in it |
@@ -50,7 +52,7 @@ If the owner shares a Google Drive link, read the file with the Drive connector 
 
 The owner groups each chapter's questions into **models** (A), **levels** (A1) and **variants** (A1.2), so a student
 practises every kind of question once instead of many of one kind, and their mistakes show which kind is weak. The
-tab, one row per model, level and variant (format: **`intake/sample_patterns.csv`**):
+tab, one row per model, level and variant (format: **`intake/template_patterns.csv`**):
 
 | column | what goes in it |
 |---|---|
