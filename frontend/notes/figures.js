@@ -1753,11 +1753,14 @@
         proust: { name: 'Joseph Proust', years: '1754–1826', w: 264, h: 308, file: 'Portret van Louis Joseph Proust, RP-P-1910-6627.jpg', licence: 'CC0 (Rijksmuseum)', by: 'engraving, Rijksmuseum RP-P-1910-6627 (cropped)' },
         gaylussac: { name: 'Joseph Louis Gay-Lussac', years: '1778–1850', w: 500, h: 652, file: 'Joseph Louis Gay-Lussac.jpg', licence: 'Public domain (PD old)', by: 'unknown artist, 1848' },
         avogadro: { name: 'Amedeo Avogadro', years: '1776–1856', w: 500, h: 604, file: 'Amadeo Avogadro.png', licence: 'Public domain (PD old)', by: 'unknown artist, before 1856' },
-        dalton: { name: 'John Dalton', years: '1766–1844', w: 500, h: 617, file: 'John Dalton by Charles Turner.jpg', licence: 'Public domain (PD-old-100)', by: 'Charles Turner after James Lonsdale, 1834' }
+        dalton: { name: 'John Dalton', years: '1766–1844', w: 500, h: 617, file: 'John Dalton by Charles Turner.jpg', licence: 'Public domain (PD-old-100)', by: 'Charles Turner after James Lonsdale, 1834' },
+        // NCERT Chem 11 Ch 6 (record: experiments/notes_gen/chem/sources/portraits_ch6.json)
+        faraday: { name: 'Michael Faraday', years: '1791–1867', w: 500, h: 647, file: 'M Faraday Th Phillips oil 1842.jpg', licence: 'Public domain (PD-old-100)', by: 'Thomas Phillips, oil, 1842' },
+        arrhenius: { name: 'Svante Arrhenius', years: '1859–1927', w: 479, h: 600, file: 'Arrhenius2.jpg', licence: 'Public domain (PD-old)', by: 'photogravure, Meisenbach Riffarth & Co., Leipzig, 1909' }
     };
     FAMILIES.portrait = {
         title: 'Portrait of a scientist (public-domain photograph with its credit)',
-        use_when: 'The side boxes about scientists (NCERT Chem 11 Ch 1: Lavoisier, Proust, Gay-Lussac, Avogadro, Dalton; Ch 2: Planck, Einstein, Bohr, de Broglie, Heisenberg, Schrödinger).',
+        use_when: 'The side boxes about scientists (NCERT Chem 11 Ch 1: Lavoisier, Proust, Gay-Lussac, Avogadro, Dalton; Ch 2: Planck, Einstein, Bohr, de Broglie, Heisenberg, Schrödinger; Ch 6: Faraday, Arrhenius).',
         subjects: ['Chemistry', 'Physics'],
         params: {
             person: { type: 'string', required: true, enum: Object.keys(PORTRAITS), desc: 'who' },
