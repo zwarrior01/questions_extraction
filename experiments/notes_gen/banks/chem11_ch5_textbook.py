@@ -60,10 +60,8 @@ EXPLORE = {
     "Fig. 5.4": ({"kind": "diathermic", "q": 1000},
                  "With conducting walls the same change in temperature can come from heat instead of work: ΔU = q. U is a state "
                  "function: it depends only on the state reached, not on whether we got there by heat or by work."),
-    "Fig. 5.5": ({"mode": "steps", "steps": 3},
-                 "Compressing 1 mol of gas from 20 L to 10 L at 298 K. In one step against the final pressure the work is the "
-                 "whole rectangle, 2479 J. In more steps it shrinks towards the area under the isotherm; done reversibly "
-                 "(infinitely many steps) it is the least possible, w = −nRT ln(Vf/Vi) = 1718 J. Slide the number of steps."),
+    "Fig. 5.5": ({"mode": "single", "pushed": 0, "chips": True},
+                 "Slide 'push the piston' to compress 1 mol of gas from 20 L to 10 L. In one step the outside pressure pex is the final pressure from the start, so it stays above the gas pressure (red, on the isotherm) and the piston moves in until the two are equal; the work done on the gas, w = pex × the volume swept, fills the rectangle (2479 J in all). Tap 3 steps: pex rises in stages and the work is less. Tap reversible: pex is always just above the gas pressure and the work is the least, the area under the curve, 1718 J."),
     "Fig. 5.6": ({"molecules": True},
                  "Tap the box to put a partition in. Each half has half the volume, half the molecules and half the energy "
                  "(extensive properties), but the same temperature, pressure and density (intensive properties)."),

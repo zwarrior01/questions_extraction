@@ -5230,11 +5230,23 @@
         return { molecule: key, central: cen, ligand: lig, bond_pairs: n, lone_pairs: lp, electron_pairs: dom, electron_geometry: VS_GEOM[dom], shape: VS_SHAPE[`${n},${lp}`],
                  angles: [...new Set(angles)].sort((a, b) => a - b), bonds, lps };
     }
+    // Play: the electron pairs start crowded on one side of the central atom and push one another apart until
+    // they are as far apart as they can be (VSEPR, NCERT §4.4.3). u = 0 crowded … 1 settled.
+    const VS_PLAY = 5, VS_REST = 0.9, VS_CHIPS = [['BeCl2', 'BF3', 'CH4', 'PCl5'], ['SF6', 'NH3', 'H2O']];
+    const vsSpread = p => (p.at > 0 && p.at < VS_PLAY ? ease(p.at / (VS_PLAY - VS_REST)) : 1);
+    function vsNow(f, u) {
+        const w = [0.12, -0.3, 0.95], K = 2.4 * (1 - u);
+        const go = v => { const q = v.map((x, i) => x + w[i] * K), L = Math.hypot(...q) || 1; return q.map(x => x / L); };
+        return { bonds: f.bonds.map(go), lps: f.lps.map(go) };
+    }
+    const vsAngle = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.reduce((s2, x, k) => s2 + x * b[k], 0)))) * 180 / Math.PI;
+    function vsMinAngle(dirs) { let m = 180; dirs.forEach((a, i) => dirs.slice(i + 1).forEach(b => { m = Math.min(m, vsAngle(a, b)); })); return m; }
     F.register('vsepr', {
-        title: 'VSEPR shapes: ball and stick or polyhedron, from bond pairs and lone pairs',
+        title: 'VSEPR shapes: electron pairs push apart until they are as far apart as possible',
         use_when: 'NCERT Figs 4.6, 4.17, 4.18 and Tables 4.6–4.8: BeCl₂ linear, BF₃ trigonal planar, CH₄ tetrahedral, PCl₅ '
             + 'trigonal bipyramidal, SF₆ octahedral, and lone-pair shapes (NH₃, H₂O, SF₄, ClF₃, XeF₂, XeF₄, BrF₅). Lone pairs are '
-            + 'counted from the valence electrons; turn the molecule; angles from the geometry (NH₃ 107°, H₂O 104.5° measured).',
+            + 'counted from the valence electrons. Play: the pairs start crowded together and repel one another until they '
+            + 'settle at the shape; angles from the geometry (NH₃ 107°, H₂O 104.5° measured).',
         subjects: ['Chemistry'],
         params: {
             molecule: { type: 'string', enum: Object.keys(VS_MOL), desc: 'which molecule (default CH4)' },
@@ -5242,25 +5254,34 @@
             turn: { type: 'number', min: 0, max: 360, desc: 'rotation about the vertical axis, degrees' },
             tilt: { type: 'number', min: -40, max: 60, desc: 'tilt towards the viewer, degrees' },
             angles: { type: 'boolean', desc: 'false hides the bond-angle marks' },
-            lone_pairs: { type: 'boolean', desc: 'false hides the lone pairs' }
+            lone_pairs: { type: 'boolean', desc: 'false hides the lone pairs' },
+            chips: { type: 'boolean', desc: 'tap chips to choose BeCl₂, BF₃, CH₄, PCl₅, SF₆, NH₃, H₂O' },
+            at: { type: 'number', min: 0, desc: `Play time, s (0–${VS_PLAY}): the pairs push apart from a crowd; 0 or absent draws the settled shape` }
         },
-        parts: 'central, ligand-1 … ligand-n, lone_pair-1 …, angle',
+        parts: 'central, ligand-1 … ligand-n, lone_pair-1 …, angle, push',
         example: { molecule: 'CH4' },
         validate(p) { return checkParams(this.params, p); },
         controls: [{ param: 'turn', label: 'turn', min: 0, max: 360, step: 5, unit: '°' }],
+        animate: { param: 'at', end: p => (p.at != null ? VS_PLAY : 0), label: 't' },
+        tappable: p => !!p.chips,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'mol' && VS_MOL[v] ? Object.assign({}, p, { molecule: v }) : null; },
         compute(p) { const f = vseprFacts(p); delete f.bonds; delete f.lps; return f; },
         readout(p) {
-            const f = vseprFacts(p);
-            return [['electron pairs', `${f.bond_pairs} bond + ${f.lone_pairs} lone = ${f.electron_pairs}: ${f.electron_geometry}`], ['shape', f.shape, 'good'], ['bond angles', f.angles.map(a => `${a}°`).join(', ')]];
+            const f = vseprFacts(p), u = vsSpread(p), rows = [['electron pairs', `${f.bond_pairs} bond + ${f.lone_pairs} lone = ${f.electron_pairs}: ${f.electron_geometry}`]];
+            if (u < 1) { const n = vsNow(f, u); rows.push(['right now', `pairs ${Math.round(vsMinAngle(n.bonds.concat(n.lps)))}° apart and still pushing`, 'bad']); }
+            rows.push(['shape', f.shape, 'good'], ['bond angles', f.angles.map(a => `${a}°`).join(', ')]);
+            if (f.lone_pairs && VS_ANGLE[f.molecule]) rows.push(['why less than 109.5°', `the lone pair${f.lone_pairs > 1 ? 's push' : ' pushes'} harder than a bond pair (lp–bp > bp–bp)`, 'note']);
+            return rows;
         },
         render(p, id, label) {
-            const f = vseprFacts(p), poly = p.view === 'polyhedron', W = 360, H = poly ? 380 : 340, R = poly ? 118 : 105;
-            const V3 = labView(p.turn != null ? p.turn : poly ? 20 : 25, p.tilt != null ? p.tilt : 12, R, W / 2, H / 2 - (poly ? 6 : -6));
+            const f = vseprFacts(p), poly = p.view === 'polyhedron', u = vsSpread(p), now = vsNow(f, u);
+            const top = p.chips ? 84 : 0, gap = p.at != null ? 30 : 0, W = 360, H = (poly ? 380 : 340) + top + gap, R = poly ? 118 : 105;
+            const V3 = labView(p.turn != null ? p.turn : poly ? 20 : 25, p.tilt != null ? p.tilt : 12, R, W / 2, top + gap + (poly ? 380 : 340) / 2 - (poly ? 6 : -6) + (1 - u) * 70);
             const cen = V3.scr([0, 0, 0]), items = [];
             let s0 = '';
             const P = F.paint;
             let defs = P.ballDef(`${id}-cen`, '#3B8EC4') + P.ballDef(`${id}-lig`, f.ligand === 'H' ? '#E6E6E6' : '#F08A6C');
-            f.bonds.forEach((v, i) => {
+            now.bonds.forEach((v, i) => {
                 const q = V3.scr(v);
                 if (poly) items.push({ z: q[2], svg: `<g data-figpart="${id}:ligand-${i + 1}">${tx(q[0] + (q[0] - cen[0]) * 0.12, q[1] + (q[1] - cen[1]) * 0.12 + 8, f.ligand, { size: 22, anchor: 'middle', color: BK.ink })}</g>` });
                 else {
@@ -5268,35 +5289,49 @@
                     items.push({ z: q[2], svg: `<g data-figpart="${id}:ligand-${i + 1}">${P.ball(`${id}-lig`, q[0], q[1], f.ligand === 'H' ? 15 : 17)}</g>` });
                 }
             });
-            if (poly) {         // the polyhedron: edges between neighbouring ligands (the shortest separations)
-                const B = f.bonds, d = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
+            if (poly && u === 1) {         // the polyhedron: edges between neighbouring ligands (the shortest separations)
+                const B = now.bonds, d = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
                 const min = Math.min(...B.flatMap((a, i) => B.slice(i + 1).map(b => d(a, b))));
                 let e = '';
                 B.forEach((a, i) => B.slice(i + 1).forEach(b => { if (d(a, b) < min * 1.25) { const qa = V3.scr(a), qb = V3.scr(b); e += line(qa[0], qa[1], qb[0], qb[1], '#2A3A8C', 1.6); } }));
                 B.forEach(a => { const q = V3.scr(a); e += line(cen[0], cen[1], q[0], q[1], '#2A3A8C', 1.2); });
                 s0 = `<g data-figpart="${id}:edges">${e}</g>`;
-            }
-            if (p.lone_pairs !== false) f.lps.forEach((v, i) => {
+            } else if (poly) now.bonds.forEach(a => { const q = V3.scr(a); s0 += line(cen[0], cen[1], q[0], q[1], '#2A3A8C', 1.2); });
+            if (p.lone_pairs !== false) now.lps.forEach((v, i) => {
                 const q = V3.scr(v.map(x => x * 0.8)), a = Math.atan2(q[1] - cen[1], q[0] - cen[0]), L = Math.hypot(q[0] - cen[0], q[1] - cen[1]) + 12;
                 items.push({ z: q[2], svg: `<g data-figpart="${id}:lone_pair-${i + 1}">${lobe(cen[0], cen[1], a, Math.max(30, L), 17, 'rgba(143,203,238,.55)', '#3E8DC4')}${circle(cen[0] + Math.cos(a) * L * 0.62 - Math.sin(a) * 4, cen[1] + Math.sin(a) * L * 0.62 + Math.cos(a) * 4, 2.6, BK.ink)}${circle(cen[0] + Math.cos(a) * L * 0.62 + Math.sin(a) * 4, cen[1] + Math.sin(a) * L * 0.62 - Math.cos(a) * 4, 2.6, BK.ink)}</g>` });
             });
             items.push({ z: cen[2], svg: `<g data-figpart="${id}:central">${poly ? tx(cen[0], cen[1] + 8, f.central, { size: 24, anchor: 'middle', weight: 700, color: BK.ink }) : P.ball(`${id}-cen`, cen[0], cen[1], 21)}</g>` });
-            let s = `<defs>${defs}</defs>` + (poly ? s0 : '');
+            let s = `<defs>${defs}</defs>` + s0;
             items.sort((a, b) => b.z - a.z).forEach(it => { s += it.svg; });
+            // while the pairs are crowded: red arrows push each pair away from its nearest neighbour
+            if (u < 1) {
+                const all = now.bonds.concat(now.lps), k = 1 - u;
+                let g = '';
+                all.forEach((a, i) => {
+                    let j = -1, best = 1e9;
+                    all.forEach((b, jj) => { if (jj !== i) { const d = vsAngle(a, b); if (d < best) { best = d; j = jj; } } });
+                    const qa = V3.scr(a.map(x => x * (i < now.bonds.length ? 1.22 : 1.02))), qb = V3.scr(all[j]);
+                    const dx = qa[0] - qb[0], dy = qa[1] - qb[1], m = Math.hypot(dx, dy) || 1, L = 14 + 30 * k;
+                    if (m > 2) g += arrowTo(qa[0], qa[1], qa[0] + dx / m * L, qa[1] + dy / m * L, C.plus, 2.6, 10);
+                });
+                s += `<g data-figpart="${id}:push">${g}</g>` + tx(W / 2, top + 24, 'electron pairs repel: they push apart', { size: 17, anchor: 'middle', weight: 700, color: C.plus });
+            }
             // one angle mark between two bonds that are not opposite (the book's labels)
-            if (p.angles !== false && !poly && f.bonds.length >= 2) {
-                const idx = f.bonds.length === 5 ? [[2, 3], [0, 2]] : f.bonds.length === 6 ? [[0, 2]] : [[0, 1]];
+            if (p.angles !== false && !poly && now.bonds.length >= 2 && u > 0.45) {
+                const idx = now.bonds.length === 5 ? [[2, 3], [0, 2]] : now.bonds.length === 6 ? [[0, 2]] : [[0, 1]];
                 let a = '';
                 idx.forEach(([i, j]) => {
-                    const qa = V3.scr(f.bonds[i].map(x => x * 0.5)), qb = V3.scr(f.bonds[j].map(x => x * 0.5));
-                    const ang = Math.acos(Math.max(-1, Math.min(1, f.bonds[i].reduce((s2, x, k) => s2 + x * f.bonds[j][k], 0)))) * 180 / Math.PI;
+                    const qa = V3.scr(now.bonds[i].map(x => x * 0.5)), qb = V3.scr(now.bonds[j].map(x => x * 0.5));
+                    const ang = vsAngle(now.bonds[i], now.bonds[j]);
                     const mx = (qa[0] + qb[0]) / 2, my = (qa[1] + qb[1]) / 2, out = Math.abs(ang - 180) < 1 ? [0, -26] : [(mx - cen[0]) * 0.9, (my - cen[1]) * 0.9];
                     a += `<path d="M${num(qa[0], 1)},${num(qa[1], 1)} Q${num(mx + out[0] * 0.5, 1)},${num(my + out[1] * 0.5, 1)} ${num(qb[0], 1)},${num(qb[1], 1)}" style="fill:none;stroke:${BK.ink}" stroke-width="1.2"/>`
-                        + tx(mx + out[0] * 1.25 + (out[0] >= 0 ? 6 : -6), my + out[1] * 1.25 + 6, `${+ang.toFixed(1)}°`, { size: 20, anchor: out[0] >= 0 ? 'start' : 'end', color: C.val, weight: 700 });
+                        + tx(mx + out[0] * 1.25 + (out[0] >= 0 ? 6 : -6), my + out[1] * 1.25 + 6, `${u < 1 ? Math.round(ang) : +ang.toFixed(1)}°`, { size: 20, anchor: out[0] >= 0 ? 'start' : 'end', color: u < 1 ? C.plus : C.val, weight: 700 });
                 });
                 s += `<g data-figpart="${id}:angle">${a}</g>`;
             }
-            s += tx(W / 2, H - 6, `${subs(f.molecule)}: ${f.shape}`, { size: 18, anchor: 'middle', color: C.pencil });
+            if (p.chips) VS_CHIPS.forEach((row, r) => { s += chipRow(r ? 52 : 18, 8 + r * 36, row.map(k => [`mol:${k}`, subs(k), k === f.molecule])); });
+            s += tx(W / 2, H - 6, u < 1 ? `${subs(f.molecule)}: ${f.electron_pairs} pairs settling …` : `${subs(f.molecule)}: ${f.shape}`, { size: 18, anchor: 'middle', color: u < 1 ? C.plus : C.pencil });
             return svgWrap(id, W, H, s, label || `${f.molecule}: ${f.shape}`);
         }
     });
@@ -5306,29 +5341,47 @@
     // a = 0.0194 pm⁻¹ is the Morse width that fits H₂'s vibration (4401 cm⁻¹)
     const H2 = { re: 74, De: 435.8, a: 0.0194 };
     const h2E = r => H2.De * (Math.pow(1 - Math.exp(-H2.a * (r - H2.re)), 2) - 1);
+    // the two parts of the Morse curve: attraction (−2De e^(−ax)) and repulsion (De e^(−2ax)); their slopes are the
+    // forces on atom B, equal at the bond length. Play: B comes in from far away, gets too close, is pushed back to 74 pm.
+    const h2Att = r => 2 * H2.a * H2.De * Math.exp(-H2.a * (r - H2.re)), h2Rep = r => 2 * H2.a * H2.De * Math.exp(-2 * H2.a * (r - H2.re));
+    const H2_PLAY = 7;
+    function h2R(p) {
+        if (p.at > 0 && p.at < H2_PLAY) { const t = p.at; return t < 4.2 ? lerp(320, 56, ease(t / 4.2)) : lerp(56, 74, ease((t - 4.2) / 1.8)); }
+        return p.r_pm != null ? p.r_pm : 74;
+    }
     function h2Facts(p) {
-        const r = p.r_pm != null ? p.r_pm : 74, E = h2E(r), dE = (h2E(r + 0.01) - h2E(r - 0.01)) / 0.02;
-        return { r_pm: r, energy_kJ: +E.toFixed(1), net: Math.abs(r - H2.re) < 2 ? 'balanced: the bond length' : dE > 0 ? 'attraction wins: the atoms pull together' : 'repulsion wins: the atoms push apart',
+        const r = Math.round(h2R(p) * 10) / 10, E = h2E(r), att = h2Att(r), rep = h2Rep(r);
+        const net = att / h2Att(H2.re) < 0.08 ? 'far apart: almost no force yet' : Math.abs(r - H2.re) < 2 ? 'balanced: the bond length' : att > rep ? 'attraction wins: the atoms pull together' : 'repulsion wins: the atoms push apart';
+        return { r_pm: r, energy_kJ: +E.toFixed(1), attraction: +(att / h2Att(H2.re)).toFixed(3), repulsion: +(rep / h2Att(H2.re)).toFixed(3), net,
                  bond_length_pm: H2.re, bond_enthalpy_kJ: H2.De };
     }
     F.register('h2_bond', {
         title: 'Forming H₂: attraction and repulsion, and the potential energy curve',
         use_when: 'NCERT §4.5.1, Figs 4.7 and 4.8: as two H atoms approach, new attractions (each nucleus pulls the other '
             + 'electron) and repulsions (nucleus–nucleus, electron–electron) appear; the energy falls to −435.8 kJ mol⁻¹ at '
-            + '74 pm. Slide the distance and watch the forces and the curve together.',
+            + '74 pm. With a distance the atoms are drawn above the curve at that distance, with the force arrows on atom B; '
+            + 'Play brings B in from far away, too close, and back to the bond length.',
         subjects: ['Chemistry'],
         params: {
-            view: { type: 'string', enum: ['forces', 'energy', 'both'], desc: 'Fig 4.7, Fig 4.8, or both (default energy)' },
-            r_pm: { type: 'number', min: 40, max: 400, desc: 'distance between the nuclei, pm (marked on the curve)' }
+            view: { type: 'string', enum: ['forces', 'energy', 'both'], desc: 'Fig 4.7, Fig 4.8, or both (default energy); with r_pm every view shows the moving atoms over the curve' },
+            r_pm: { type: 'number', min: 40, max: 400, desc: 'distance between the nuclei, pm (marked on the curve)' },
+            at: { type: 'number', min: 0, desc: `Play time, s (0–${H2_PLAY}); 0 or absent: the distance r_pm` }
         },
-        parts: 'nucleus_a, nucleus_b, electron_a, electron_b, attraction, repulsion, curve, minimum, point',
+        parts: 'nucleus_a, nucleus_b, electron_a, electron_b, attraction, repulsion, curve, minimum, point, net',
         example: { view: 'energy' },
         validate(p) { return checkParams(this.params, p); },
         controls(p) { return p.r_pm != null ? [{ param: 'r_pm', label: 'distance', min: 40, max: 400, step: 2, unit: 'pm' }] : []; },
+        animate: { param: 'at', end: p => (p.at != null && p.r_pm != null ? H2_PLAY : 0), label: 't' },
         compute: h2Facts,
-        readout(p) { const f = h2Facts(p); return p.r_pm == null ? [] : [['energy', `${minus(String(f.energy_kJ))} kJ mol⁻¹`], ['net force', f.net, Math.abs(f.r_pm - 74) < 2 ? 'good' : null]]; },
+        readout(p) {
+            if (p.r_pm == null) return [];
+            const f = h2Facts(p);
+            return [['distance', `${Math.round(f.r_pm)} pm`], ['energy', `${minus(String(Math.round(f.energy_kJ)))} kJ mol⁻¹`],
+                    ['pull vs push on B', `attraction ${num(f.attraction, 2)}, repulsion ${num(f.repulsion, 2)} (1 = each at 74 pm)`],
+                    ['net force', f.net, Math.abs(f.r_pm - 74) < 2 ? 'good' : f.attraction < f.repulsion ? 'bad' : null]];
+        },
         render(p, id, label) {
-            const view = p.view || 'energy', f = h2Facts(p);
+            const view = p.view || 'energy', f = h2Facts(p), live = p.r_pm != null;
             const forces = (ox, oy, w) => {
                 const d = Math.min(1, Math.max(0.35, (f.r_pm - 40) / 260)), half = w * 0.18 + d * w * 0.22;
                 const A = [ox + w / 2 - half, oy], B = [ox + w / 2 + half, oy], eA = [A[0] + 30, oy - 120 * d - 20], eB = [B[0] - 30, oy + 120 * d + 20];
@@ -5343,22 +5396,51 @@
                 s += line(ox + w - 170, oy - 160, ox + w - 130, oy - 160, BK.ink, 1.4, '6 5') + tx(ox + w - 122, oy - 155, 'old forces', { size: 15 }) + line(ox + w - 170, oy - 136, ox + w - 130, oy - 136, BK.ink, 2) + tx(ox + w - 122, oy - 131, 'new forces', { size: 15 });
                 return s;
             };
-            const energy = (ox, oy, w, h) => {
-                const r0 = 0, r1 = 400, X = r => ox + 60 + (r - r0) / (r1 - r0) * (w - 80), y0 = oy + 70, Y = E => y0 + (-E / 500) * (h - 110);
+            const X = (ox, w) => r => ox + 70 + r / 400 * (w - 90);
+            // the moving atoms: A sits at r = 0, B at r, so B stands right above its point on the curve
+            const atoms = (ox, oy, w, h) => {
+                const x = X(ox, w), ya = oy + 80, A = [x(0), ya], B = [x(f.r_pm), ya], eA = [A[0] + 22, ya - 26], eB = [B[0] - 22, ya + 26];
+                const att = f.attraction, rep = f.repulsion, vis = clamp(att * 1.6, 0, 1);
+                const len = v => clamp(46 * Math.sqrt(v), 0, 130);
+                let s = `<rect x="${ox}" y="${oy}" width="${w}" height="${h}" style="fill:#EEF6FB"/>`;
+                s += `<ellipse cx="${num(A[0], 1)}" cy="${ya}" rx="56" ry="42" style="fill:rgba(91,183,232,.35);stroke:#2C6FA8" stroke-width="1"/>`
+                    + `<ellipse cx="${num(B[0], 1)}" cy="${ya}" rx="56" ry="42" style="fill:rgba(124,198,238,.35);stroke:#2C6FA8" stroke-width="1"/>`;
+                // the new forces, as in Fig 4.7: nucleus–other electron (attraction), nucleus–nucleus and electron–electron (repulsion)
+                s += `<g data-figpart="${id}:attraction" opacity="${num(0.15 + 0.85 * vis, 2)}">${line(A[0], A[1], eB[0], eB[1], C.green, 1.6, '5 4')}${line(B[0], B[1], eA[0], eA[1], C.green, 1.6, '5 4')}</g>`;
+                s += `<g data-figpart="${id}:repulsion" opacity="${num(0.15 + 0.85 * clamp(rep * 1.6, 0, 1), 2)}">${line(eA[0], eA[1], eB[0], eB[1], C.plus, 1.6, '5 4')}</g>`;
+                const nuc = (q, k) => `<g data-figpart="${id}:nucleus_${k}">${circle(q[0], q[1], 10, '#FFFFFF', BK.ink, 1.4)}${tx(q[0], q[1] + 5, '+', { size: 15, anchor: 'middle', weight: 700 })}</g>`;
+                const ele = (q, k) => `<g data-figpart="${id}:electron_${k}">${circle(q[0], q[1], 8, '#FFFFFF', BK.ink, 1.2)}${tx(q[0], q[1] + 5, '−', { size: 14, anchor: 'middle', weight: 700 })}</g>`;
+                s += nuc(A, 'a') + nuc(B, 'b') + ele(eA, 'a') + ele(eB, 'b') + txs(A[0], ya + 62, 'H', 'A', { size: 17, anchor: 'middle', weight: 700 }) + txs(B[0], ya + 62, 'H', 'B', { size: 17, anchor: 'middle', weight: 700 });
+                // forces on B: the pull towards A (green) and the push away from A (red), arrow length grows with the force
+                const La = len(att), Lr = len(rep);
+                if (La > 4) s += arrowTo(B[0] - 11, ya, B[0] - 11 - La, ya, C.green, 4, 13);
+                if (Lr > 4) s += arrowTo(B[0] + 11, ya, B[0] + 11 + Lr, ya, C.plus, 4, 13);
+                const tone = Math.abs(f.r_pm - 74) < 2 ? C.green : att < 0.08 ? C.pencil : att > rep ? C.green : C.plus;
+                s += `<g data-figpart="${id}:net">${tx(ox + 12, oy + h - 10, f.net, { size: 16, weight: 700, color: tone })}</g>`;
+                s += tx(ox + w - 12, oy + h - 10, 'on B: green pull, red push', { size: 14, anchor: 'end', color: C.pencil });
+                return s;
+            };
+            const energy = (ox, oy, w, h, top) => {
+                const r0 = 0, r1 = 400, x = X(ox, w), y0 = oy + 70, Y = E => y0 + (-E / 500) * (h - 110);
                 let s = `<rect x="${ox}" y="${oy}" width="${w}" height="${h}" style="fill:${BK.pale}"/>`;
-                s += line(X(0), Y(-520), X(0), oy + 20, BK.ink, 1.6) + arrowTo(X(0), y0, X(r1) + 10, y0, BK.ink, 1.6);
-                s += `<text transform="translate(${ox + 26} ${num(Y(-250), 1)}) rotate(-90)" font-size="16" text-anchor="middle" style="fill:${BK.ink}">Energy / kJ mol⁻¹</text>`;
-                s += tx(X(0) - 6, y0 + 5, '0', { size: 15, anchor: 'end' }) + tx(X(0) - 6, Y(-435.8) + 5, '−435.8', { size: 15, anchor: 'end' });
-                s += tx(X(r1) - 4, y0 - 10, 'Internuclear distance (pm) →', { size: 16, anchor: 'end' });
-                const pts = []; for (let r = 46; r <= r1; r += 2) { const E = h2E(r); if (E < 120) pts.push(`${num(X(r), 1)},${num(Y(E), 1)}`); }
+                s += line(x(0), Y(-520), x(0), oy + 20, BK.ink, 1.6) + arrowTo(x(0), y0, x(r1) + 10, y0, BK.ink, 1.6);
+                s += `<text transform="translate(${ox + 30} ${num(Y(-250), 1)}) rotate(-90)" font-size="16" text-anchor="middle" style="fill:${BK.ink}">Energy / kJ mol⁻¹</text>`;
+                s += tx(x(0) - 6, y0 + 5, '0', { size: 15, anchor: 'end' }) + tx(x(0) - 6, Y(-435.8) + 5, '−435.8', { size: 15, anchor: 'end' });
+                s += tx(x(r1) - 4, y0 - 10, 'Internuclear distance (pm) →', { size: 16, anchor: 'end' });
+                const pts = []; for (let r = 46; r <= r1; r += 2) { const E = h2E(r); if (E < 120) pts.push(`${num(x(r), 1)},${num(Y(E), 1)}`); }
                 s += `<g data-figpart="${id}:curve"><polyline points="${pts.join(' ')}" style="fill:none;stroke:${C.plus}" stroke-width="2.4"/></g>`;
-                s += `<g data-figpart="${id}:minimum">${line(X(74), Y(-435.8), X(74), oy + 26, BK.ink, 1, '4 4')}${tx(X(74) + 6, Y(-435.8) + 22, 'bond length 74 pm', { size: 15 })}${arrowTo(X(130), Y(-380), X(78), Y(-430), BK.ink, 1.2)}${tx(X(132), Y(-375), 'bond energy', { size: 15 })}</g>`;
-                [74, 160, 300].forEach(r => { const d = (r / 400) * 46; s += circle(X(r) - d / 2, oy + 30, 11, '#5BB7E8', '#2C6FA8', 1) + circle(X(r) + d / 2, oy + 30, 11, '#7CC6EE', '#2C6FA8', 1); });
-                if (p.r_pm != null) s += `<g data-figpart="${id}:point">${circle(X(f.r_pm), Y(Math.min(100, f.energy_kJ)), 7, C.val)}${tx(ox + w - 16, oy + h - 20, `r = ${f.r_pm} pm: E = ${minus(String(Math.round(f.energy_kJ)))} kJ mol⁻¹`, { size: 17, anchor: 'end', color: C.val, weight: 700 })}</g>`;
+                s += `<g data-figpart="${id}:minimum">${line(x(74), Y(-435.8), x(74), oy + 26, BK.ink, 1, '4 4')}${tx(x(74) + 6, Y(-435.8) + 22, 'bond length 74 pm', { size: 15 })}${arrowTo(x(130), Y(-380), x(78), Y(-430), BK.ink, 1.2)}${tx(x(132), Y(-375), 'bond energy', { size: 15 })}</g>`;
+                if (!live) [74, 160, 300].forEach(r => { const d = (r / 400) * 46; s += circle(x(r) - d / 2, oy + 30, 11, '#5BB7E8', '#2C6FA8', 1) + circle(x(r) + d / 2, oy + 30, 11, '#7CC6EE', '#2C6FA8', 1); });
+                else {
+                    const py = Y(Math.min(100, f.energy_kJ));
+                    s += line(x(f.r_pm), top, x(f.r_pm), py, C.val, 1.4, '5 4');
+                    s += `<g data-figpart="${id}:point">${circle(x(f.r_pm), py, 8, C.val)}${tx(ox + w - 16, oy + h - 20, `r = ${Math.round(f.r_pm)} pm: E = ${minus(String(Math.round(f.energy_kJ)))} kJ mol⁻¹`, { size: 17, anchor: 'end', color: C.val, weight: 700 })}</g>`;
+                }
                 return s;
             };
             let s = '', W = 620, H = 440;
-            if (view === 'forces') s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>` + forces(10, 220, 600);
+            if (live) { H = 620; s = atoms(0, 0, W, 190) + energy(0, 190, W, 430, 80); }
+            else if (view === 'forces') s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>` + forces(10, 220, 600);
             else if (view === 'energy') s = energy(0, 0, W, H);
             else { H = 820; s = `<rect width="${W}" height="400" style="fill:${BK.pale}"/>` + forces(10, 205, 600) + energy(0, 400, W, 420); }
             return svgWrap(id, W, H, s, label || (view === 'forces' ? 'Forces of attraction and repulsion during the formation of H₂' : 'The potential energy curve for the formation of H₂'));
@@ -5534,6 +5616,143 @@
         s += tx(hx, cy + 112, `${m.type} hybrids`, { size: 21, anchor: 'middle', weight: 700 }) + tx(hx + 80, cy - 74, `${m.angle === 180 ? 180 : m.type === 'sp²' ? 120 : 109.5}°`, { size: 21, color: C.val, weight: 700 });
         return `<g data-figpart="${id}:formation">${s}</g>`;
     }
+    /* the story view (Play): ground state → promote an electron → mix s and p into hybrids → ligands come in and
+       overlap (σ) → the last step: lone pairs squeeze the angle (NH₃, H₂O) or the left-over p orbitals overlap side
+       by side (π, C₂H₄ and C₂H₂). The orbital boxes on top follow the same steps. */
+    const X3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    const HY_MIXP = { BeCl2: [[1, 0, 0]], BCl3: [[0, 0, 1], [1, 0, 0]], CH4: X3, NH3: X3, H2O: X3, C2H4: [[1, 0, 0], [0, 1, 0]], C2H2: [[1, 0, 0]] };
+    const HY_FREE = { C2H4: [[0, 0, 1]], C2H2: [[0, 1, 0], [0, 0, 1]] };
+    const HY_STAGE = ['ground', 'promote', 'mix', 'bond', 'final'];
+    const hyTimeline = key => [['ground', 2.2], ['promote', HY_MOL[key].excited ? 2.4 : 0], ['mix', 3], ['bond', 3], ['final', 3]].filter(x => x[1] > 0);
+    const hyEnd = key => hyTimeline(key).reduce((a, x) => a + x[1], 0) + 0.6;
+    function hyStage(key, at) {
+        const tl = hyTimeline(key);
+        if (at == null) return { stage: 'final', u: 1, step: tl.length, steps: tl.length };
+        let t = at;
+        for (let i = 0; i < tl.length; i++) { if (t < tl[i][1] || i === tl.length - 1) return { stage: tl[i][0], u: clamp(t / tl[i][1], 0, 1), step: i + 1, steps: tl.length }; t -= tl[i][1]; }
+    }
+    function hyProgress(key, at) {
+        const st = hyStage(key, at), k = HY_STAGE.indexOf(st.stage), e = ease(st.u);
+        const at_ = n => (k < n ? 0 : k === n ? e : 1);
+        return Object.assign(st, { so: 1 - at_(2), g: at_(2), a: at_(3), e: at_(4) });
+    }
+    const unit = v => { const L = Math.hypot(...v) || 1; return v.map(x => x / L); };
+    function hybDirsNow(key, e) {
+        const d = hybDirs(key);
+        if (key !== 'NH3' && key !== 'H2O') return d;
+        const m = HY_MOL[key], t = domainDirs(4), lp = m.lp, tet = t.slice(lp).concat(t.slice(0, lp));   // bonds first, then lone pairs
+        return d.map((v, i) => (i < m.bonds ? unit(v.map((x, k) => lerp(tet[i][k], x, e))) : v));
+    }
+    const HY_TEXT = {
+        BeCl2: { ground: 'Be is 2s² 2p⁰: no unpaired electron, yet Be makes two bonds.', bond: 'Each sp hybrid overlaps a Cl p orbital end on: two Be–Cl σ bonds.', final: 'BeCl₂ is linear: Cl–Be–Cl is 180°.' },
+        BCl3: { ground: 'B is 2s² 2p¹: one unpaired electron, yet B makes three bonds.', bond: 'Each sp² hybrid overlaps a Cl p orbital end on: three B–Cl σ bonds.', final: 'BCl₃ is trigonal planar: every Cl–B–Cl angle is 120°.' },
+        CH4: { ground: 'C is 2s² 2p²: two unpaired electrons, yet C makes four bonds.', bond: 'Each sp³ hybrid overlaps an H 1s orbital: four equal C–H σ bonds.', final: 'CH₄ is tetrahedral: every H–C–H angle is 109.5°.' },
+        NH3: { ground: 'N is 2s² 2p³: three unpaired electrons and one pair.', bond: 'Three hybrids overlap H 1s orbitals: three N–H σ bonds. The fourth keeps the lone pair.', final: 'The lone pair repels the bond pairs more than they repel each other: H–N–H closes from 109.5° to 107°. NH₃ is pyramidal.' },
+        H2O: { ground: 'O is 2s² 2p⁴: two unpaired electrons and two pairs.', bond: 'Two hybrids overlap H 1s orbitals: two O–H σ bonds. The other two keep the lone pairs.', final: 'Two lone pairs push harder still: H–O–H closes from 109.5° to 104.5°. H₂O is bent.' },
+        C2H4: { ground: 'Each C is 2s² 2p²: two unpaired electrons, yet C makes four bonds.', bond: 'One sp² hybrid on each C overlaps head on: the C–C σ bond. The other two bond to H: C–H σ bonds.', final: 'The left-over 2p orbitals overlap side by side, above and below the plane: a π bond. C=C is one σ plus one π.' },
+        C2H2: { ground: 'Each C is 2s² 2p²: two unpaired electrons, yet C makes four bonds.', bond: 'One sp hybrid on each C overlaps head on: the C–C σ bond. The other bonds to H: a C–H σ bond.', final: 'Both pairs of left-over 2p orbitals overlap side by side, in two planes at right angles: two π bonds. C≡C is one σ plus two π.' }
+    };
+    function hyCaption(key, stage) {
+        const m = HY_MOL[key], f = hybFacts({ molecule: key }), np = f.hybrids - 1, free = m.pi || 0, T = HY_TEXT[key];
+        if (stage === 'promote') return `One 2s electron moves up into the empty 2p orbital: now ${m.excited.reduce((a, c) => a + c[1], 0)} unpaired electrons, one for each bond.`;
+        if (stage === 'mix') return `The 2s and ${np === 1 ? 'one 2p orbital' : `${['', '', 'two', 'three'][np]} 2p orbitals`} mix into ${f.hybrids} equal ${m.type} hybrids (${f.s_character_pct}% s), as far apart as possible: ${m.type === 'sp' ? 180 : m.type === 'sp²' ? 120 : 109.5}°.`
+            + (free ? ` ${free === 1 ? 'One 2p orbital stays' : 'Two 2p orbitals stay'} unhybridised.` : '');
+        return T[stage];
+    }
+    // the orbital boxes for the current step: ground, excited (with the promotion arrow) or hybridised
+    function hyBoxes(id, key, stage, u, ox, oy) {
+        const m = HY_MOL[key], f = hybFacts({ molecule: key }), bw = 38, bh = 32;
+        const box = (x, y, n, col) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" style="fill:${col};stroke:${BK.ink}" stroke-width="1.2"/>` + (n ? tx(x + bw / 2, y + 24, n === 2 ? '↑↓' : '↑', { size: 19, anchor: 'middle', weight: 700 }) : '');
+        const split = cfg => cfg.map(([k, c]) => { const n = k.endsWith('s') ? 1 : 3, out = Array(n).fill(0); for (let i = 0; i < c; i++) out[i < n ? i : i - n] += 1; return [k, out, k.endsWith('s') ? 'rgba(14,154,167,.18)' : 'rgba(230,159,0,.18)']; });
+        let cells, name;
+        if (stage === 'ground' || (stage === 'promote' && u < 0.45)) { cells = split(m.config); name = 'ground state'; }
+        else if (stage === 'promote') { cells = split(m.excited); name = 'excited state'; }
+        else {
+            const elect = m.config.reduce((a, b) => a + b[1], 0), hy = Array(f.hybrids).fill(0);
+            for (let i = 0; i < elect - (m.pi || 0); i++) hy[i % f.hybrids] += 1;
+            cells = [[`${m.type} hybrids`, hy, 'rgba(126,87,194,.18)']];
+            if (m.pi) cells.push(['2p left', Array(m.pi).fill(1), 'rgba(230,159,0,.18)']);
+            name = 'hybridised';
+        }
+        let s = tx(ox, oy + 22, name, { size: 17, weight: 700, color: C.pencil }), x = ox + 130;
+        const pos = {};
+        cells.forEach(([nm, ns, col]) => { s += tx(x, oy - 6, nm, { size: 15, color: C.pencil }); pos[nm] = x; ns.forEach(n => { s += box(x, oy, n, col); x += bw; }); x += 14; });
+        if (stage === 'promote') {      // the electron's jump: from the 2s box to the first empty 2p box
+            const p0 = m.config[1][1], xs = pos['2s'] + bw / 2, xp = pos['2p'] + p0 * bw + bw / 2;
+            s += `<path d="M${xs},${oy + bh + 4} Q${(xs + xp) / 2},${oy + bh + 40} ${xp},${oy + bh + 4}" style="fill:none;stroke:${C.plus}" stroke-width="2"/>` + arrowTo(xp - 6, oy + bh + 14, xp, oy + bh + 4, C.plus, 2, 9)
+                + tx((xs + xp) / 2, oy + bh + 46, 'promote', { size: 15, anchor: 'middle', color: C.plus, weight: 700 });
+        }
+        return `<g data-figpart="${id}:boxes">${s}</g>`;
+    }
+    const two0 = key => key === 'C2H4' || key === 'C2H2';
+    function hybScene(id, key, W, cy, turn, tilt, pr) {
+        const m = HY_MOL[key], R = key === 'BeCl2' ? 124 : two0(key) ? 128 : 142, items = [];
+        const two = key === 'C2H4' || key === 'C2H2', sep0 = key === 'C2H4' ? 1.0 : 0.9, sep = sep0 + (1 - pr.a) * 0.75;
+        const V3 = labView(turn, tilt, R, W / 2, cy);
+        const centres = two ? [[-sep / 2, 0, 0], [sep / 2, 0, 0]] : [[0, 0, 0]];
+        const dirsAll = hybDirsNow(key, pr.e);
+        centres.forEach((c0, ci) => {
+            const c = V3.scr(c0), flip = v => (two && ci === 1 ? [-v[0], v[1], v[2]] : v);
+            // before mixing: the 2s (circle) and the 2p orbitals that will mix (outlines)
+            if (pr.so > 0.02) {
+                let g = circle(c[0], c[1], R * 0.26, 'rgba(28,143,208,.10)', '#1C8FD0', 1.6);
+                HY_MIXP[key].forEach(v => { const tip = V3.scr(c0.map((x, k) => x + v[k] * 0.62)), a = Math.atan2(tip[1] - c[1], tip[0] - c[0]), L = Math.max(16, Math.hypot(tip[0] - c[0], tip[1] - c[1]));
+                    g += `<path d="${lobePath(c[0], c[1], a, L, 17)}" style="fill:none;stroke:#1C8FD0" stroke-width="1.5"/><path d="${lobePath(c[0], c[1], a + Math.PI, L, 17)}" style="fill:none;stroke:#1C8FD0" stroke-width="1.5"/>`; });
+                if (ci === 0) g += tx(c[0] - R * 0.26 - 4, c[1] + R * 0.26 + 16, '2s', { size: 16, anchor: 'end', color: '#1C8FD0', weight: 700 }) + tx(c[0] + R * 0.62, c[1] - 16, '2p', { size: 16, color: '#1C8FD0', weight: 700 });
+                items.push({ z: 5, svg: `<g data-figpart="${id}:atomic" opacity="${num(pr.so, 2)}">${g}</g>` });
+            }
+            if (pr.g > 0.02) dirsAll.forEach((v0, i) => {
+                const v = flip(v0), isLp = !two && i >= m.bonds, toPartner = two && i === 0;
+                const tip = V3.scr(c0.map((x, k) => x + v[k] * (toPartner ? sep0 / 2 : 0.75))), a = Math.atan2(tip[1] - c[1], tip[0] - c[0]);
+                const Lp = Math.max(18, Math.hypot(tip[0] - c[0], tip[1] - c[1])) * (0.35 + 0.65 * pr.g);
+                let g = lobe(c[0], c[1], a, Lp, 19 * Math.min(1, 0.4 + pr.g), isLp ? 'rgba(143,203,238,.75)' : BK.blue) + lobe(c[0], c[1], a + Math.PI, Lp * 0.28, 9, BK.grey);
+                if (isLp && pr.g > 0.6) g += circle(c[0] + Math.cos(a) * Lp * 0.6 - Math.sin(a) * 4, c[1] + Math.sin(a) * Lp * 0.6 + Math.cos(a) * 4, 2.4, BK.ink) + circle(c[0] + Math.cos(a) * Lp * 0.6 + Math.sin(a) * 4, c[1] + Math.sin(a) * Lp * 0.6 - Math.cos(a) * 4, 2.4, BK.ink) + tx(tip[0] + Math.cos(a) * 14, tip[1] + Math.sin(a) * 14 + 5, 'lone pair', { size: 15, anchor: 'middle' });
+                else if (!isLp && !toPartner && pr.a > 0.01) {
+                    const lg = V3.scr(c0.map((x, k) => x + v[k] * ((m.ligand === 'Cl' ? 1.25 : 1.0) + (1 - pr.a) * 0.5))), op = num(clamp(pr.a * 2.5, 0, 1), 2);
+                    let L = '';
+                    if (m.ligand === 'H') L = F.paint.ball(`${id}-h`, lg[0], lg[1], 15) + tx(lg[0] + Math.cos(a) * 24, lg[1] + Math.sin(a) * 24 + 5, 'H', { size: 16, anchor: 'middle' });
+                    else L = lobe(lg[0], lg[1], a + Math.PI, 40, 15, BK.blue) + lobe(lg[0], lg[1], a, 40, 15, BK.grey) + tx(lg[0] + Math.cos(a) * 58, lg[1] + Math.sin(a) * 58 + 6, 'Cl', { size: 19, anchor: 'middle' });
+                    g += `<g opacity="${op}">${L}</g>`;
+                    if (pr.a > 0.9) g += tx((c[0] + lg[0]) / 2 - Math.sin(a) * 18, (c[1] + lg[1]) / 2 + Math.cos(a) * 18 + 5, 'σ', { size: 18, anchor: 'middle', weight: 700, color: C.plus });
+                }
+                items.push({ z: (V3.scr(c0.map((x, k) => x + v[k] * 0.5)))[2], svg: `<g data-figpart="${id}:${isLp ? 'lone_pair' : 'sigma'}">${g}</g>` });
+            });
+            items.push({ z: c[2] - 0.01, svg: `<g data-figpart="${id}:centre">${circle(c[0], c[1], 5, BK.ink)}${tx(c[0] + 8, c[1] - 8, m.centre, { size: 18, weight: 700 })}</g>` });
+        });
+        if (two) {        // the p orbitals left out of the mixing, and the π bond(s) when they overlap side by side
+            const a0 = V3.scr(centres[0]), b0 = V3.scr(centres[1]);
+            if (pr.a > 0.9) items.push({ z: -5, svg: tx((a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2 - 12, 'σ', { size: 18, anchor: 'middle', weight: 700, color: C.plus }) });
+            HY_FREE[key].forEach((d, j) => {
+                let g = '';
+                centres.forEach(c0 => { const c = V3.scr(c0), up = V3.scr(c0.map((x, k) => x + d[k] * 0.62)), aa = Math.atan2(up[1] - c[1], up[0] - c[0]), L = Math.max(16, Math.hypot(up[0] - c[0], up[1] - c[1]));
+                    g += lobe(c[0], c[1], aa, L, 15, pr.e > 0.5 ? 'rgba(143,203,238,.85)' : 'rgba(240,190,110,.75)') + lobe(c[0], c[1], aa + Math.PI, L, 15, 'rgba(201,205,212,.85)'); });
+                if (pr.e > 0.02) {
+                    const u0 = V3.scr(centres[0].map((x, k) => x + d[k] * 0.5)), u1 = V3.scr(centres[1].map((x, k) => x + d[k] * 0.5));
+                    const l0 = V3.scr(centres[0].map((x, k) => x - d[k] * 0.5)), l1 = V3.scr(centres[1].map((x, k) => x - d[k] * 0.5));
+                    g += `<g opacity="${num(pr.e, 2)}">${line(u0[0], u0[1], u1[0], u1[1], '#9AA0AA', 6)}${line(l0[0], l0[1], l1[0], l1[1], '#9AA0AA', 6)}`
+                        + tx((u0[0] + u1[0]) / 2, (u0[1] + u1[1]) / 2 - 10, 'π', { size: 19, anchor: 'middle', weight: 700, color: C.minusC }) + tx((l0[0] + l1[0]) / 2, (l0[1] + l1[1]) / 2 + 22, 'π', { size: 19, anchor: 'middle', weight: 700, color: C.minusC }) + '</g>';
+                } else if (pr.g > 0.5 && j === 0) { const up = V3.scr(centres[0].map((x, k) => x + d[k] * 0.7)); g += tx(up[0] - 8, up[1] - 6, '2p (not mixed)', { size: 15, anchor: 'end', color: '#A86A12' }); }
+                items.push({ z: V3.scr(d)[2] * 0.2 + (j ? -0.3 : 0.3), svg: `<g data-figpart="${id}:pi${HY_FREE[key].length > 1 ? `-${j + 1}` : ''}">${g}</g>` });
+            });
+        }
+        let s = `<defs>${F.paint.ballDef(`${id}-h`, '#BFC4CC')}</defs>`;
+        items.sort((a, b) => b.z - a.z).forEach(it => { s += it.svg; });
+        return s;
+    }
+    function hybStory(id, key, at, turn, tilt) {
+        const m = HY_MOL[key], pr = hyProgress(key, at), W = 560, H = 600;
+        const names = { ground: 'Ground state', promote: 'Promote an electron', mix: 'Mix: hybrid orbitals', bond: 'Overlap: σ bonds', final: key === 'NH3' || key === 'H2O' ? 'Lone pairs push' : m.pi ? 'Side by side: π bond' + (m.pi > 1 ? 's' : '') : 'The molecule' };
+        let s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>`;
+        s += tx(14, 28, `Step ${pr.step} of ${pr.steps}: ${names[pr.stage]}`, { size: 19, weight: 700, color: C.ink });
+        s += hyBoxes(id, key, pr.stage, pr.u, 14, 66);
+        s += hybScene(id, key, W, 318, turn, tilt, pr);
+        if (pr.g >= 1) {
+            const ang = key === 'NH3' || key === 'H2O' ? lerp(109.5, m.angle, pr.e) : m.type === 'sp' ? 180 : m.type === 'sp²' ? 120 : 109.5;
+            s += `<g data-figpart="${id}:angle">${tx(W - 14, 150, 'bond angle', { size: 15, anchor: 'end', color: C.pencil })}${tx(W - 14, 176, `${+ang.toFixed(1)}°`, { size: 24, anchor: 'end', weight: 700, color: C.val })}</g>`;
+        }
+        wrap(hyCaption(key, pr.stage), 58).forEach((ln, i) => { s += tx(14, 508 + i * 22, ln, { size: 17, color: BK.ink }); });
+        return svgWrap(id, W, H, s, `${subs(key)}: ${m.type} hybridisation, step by step`);
+    }
     F.register('hybrid_orbitals', {
         title: 'Hybrid orbitals (sp, sp², sp³) and the bonds they make',
         use_when: 'NCERT §4.6, Figs 4.10–4.16: how s and p orbitals mix into equal hybrids, the orbital boxes (promotion, '
@@ -5542,14 +5761,16 @@
         subjects: ['Chemistry'],
         params: {
             molecule: { type: 'string', enum: Object.keys(HY_MOL), desc: 'which molecule (default CH4)' },
-            view: { type: 'string', enum: ['molecule', 'formation', 'boxes', 'all'], desc: 'the bonded molecule (default), s + p → hybrids, the orbital boxes, or all three' },
+            view: { type: 'string', enum: ['molecule', 'formation', 'boxes', 'all', 'story'], desc: 'the bonded molecule (default), s + p → hybrids, the orbital boxes, all three, or the story step by step (Play)' },
             turn: { type: 'number', min: 0, max: 360, desc: 'rotation, degrees' },
-            tilt: { type: 'number', min: -40, max: 60, desc: 'tilt, degrees' }
+            tilt: { type: 'number', min: -40, max: 60, desc: 'tilt, degrees' },
+            at: { type: 'number', min: 0, desc: 'story view: Play time, s (ground state → promote → mix → σ bonds → lone pairs or π)' }
         },
-        parts: 'sigma, lone_pair, pi (pi-1, pi-2 for C₂H₂), centre, formation, boxes',
+        parts: 'sigma, lone_pair, pi (pi-1, pi-2 for C₂H₂), centre, formation, boxes, atomic, angle (story)',
         example: { molecule: 'CH4' },
         validate(p) { return checkParams(this.params, p); },
-        controls(p) { return (p.view || 'molecule') === 'molecule' || p.view === 'all' ? [{ param: 'turn', label: 'turn', min: 0, max: 360, step: 5, unit: '°' }] : []; },
+        controls(p) { return ['molecule', 'all', 'story'].includes(p.view || 'molecule') ? [{ param: 'turn', label: 'turn', min: 0, max: 360, step: 5, unit: '°' }] : []; },
+        animate: { param: 'at', end: p => (p.view === 'story' ? hyEnd(p.molecule || 'CH4') : 0), label: 't' },
         compute: hybFacts,
         readout(p) {
             const f = hybFacts(p);
@@ -5559,6 +5780,7 @@
         render(p, id, label) {
             const key = p.molecule || 'CH4', view = p.view || 'molecule', m = HY_MOL[key];
             const turn = p.turn != null ? p.turn : key === 'C2H4' || key === 'C2H2' ? 20 : 25, tilt = p.tilt != null ? p.tilt : 15;
+            if (view === 'story') return hybStory(id, key, p.at, turn, tilt);
             if (view === 'formation') return svgWrap(id, 560, 260, hybFormation(id, key, 0, 0), label || `Formation of ${m.type} hybrids`);
             if (view === 'boxes') return svgWrap(id, 560, m.excited ? 220 : 150, hybBoxes(id, key, 10, 30), label || `${m.centre}: orbital boxes and ${m.type} hybridisation`);
             const mol = hybMolecule(id, key, 560, 400, turn, tilt) + tx(280, 392, `${subs(key)}: ${m.type}`, { size: 19, anchor: 'middle', color: C.pencil });
@@ -5605,6 +5827,75 @@
         }
         return '';
     }
+    /* LCAO, computed (view lcao): ψA and ψB on two nuclei at ±d/2 on the axis, added or subtracted on a grid. The map
+       colours the sign (+ blue, − grey) and the size of ψ; the profile below follows the axis (just above it for 2px,
+       whose axis is a node). The two levels split by an amount that grows with the overlap S, worked out on the same grid.
+       Play brings the atoms in from far apart (no overlap, no splitting) to bonding distance. */
+    const LC_PLAY = 5, LC_D0 = 1.4, LC_FAR = 6;
+    const lcD0 = orb => (orb === '1s' ? LC_D0 : 2.6);
+    const lcD = p => { const d0 = lcD0(p.orbital || '1s'); return p.at > 0 && p.at < LC_PLAY ? lerp(LC_FAR, d0, ease(p.at / (LC_PLAY - 0.8))) : d0; };
+    function lcPsi(orb, x, y, xa, xb) {
+        const ra = Math.hypot(x - xa, y), rb = Math.hypot(x - xb, y);
+        if (orb === '1s') return [Math.exp(-ra), Math.exp(-rb)];
+        const fa = Math.exp(-ra / 1.2), fb = Math.exp(-rb / 1.2);
+        if (orb === '2pz') return [(x - xa) * fa, -(x - xb) * fb];      // each atom's + lobe faces the other atom
+        return [y * fa, y * fb];                                           // 2px: + above the axis on both atoms
+    }
+    const LC_NAME = { '1s': ['σ1s', 'σ*1s'], '2pz': ['σ2pz', 'σ*2pz'], '2px': ['π2px', 'π*2px'] };
+    function lcFacts(p) {
+        const orb = p.orbital || '1s', d = lcD(p), anti = p.combo === 'antibonding';
+        const ov = dd => { let sab = 0, saa = 0; for (let x = -8; x <= 8; x += 0.1) for (let y = -4; y <= 4; y += 0.1) { const [a, b] = lcPsi(orb, x, y, -dd / 2, dd / 2); sab += a * b; saa += a * a; } return Math.abs(sab / saa); };
+        const S = ov(d), rel = Math.min(1, S / ov(lcD0(orb)));
+        return { orbital: orb, separation: +d.toFixed(2), overlap: +S.toFixed(3), combination: anti ? 'ψA − ψB' : 'ψA + ψB', mo: LC_NAME[orb][anti ? 1 : 0],
+                 kind: anti ? 'antibonding' : 'bonding', split: rel > 0.08, splitting: +rel.toFixed(3), node_between: anti };
+    }
+    function lcaoSvg(p, id, label) {
+        const f = lcFacts(p), orb = f.orbital, d = f.separation, anti = f.kind === 'antibonding', xa = -d / 2, xb = d / 2, sg = anti ? -1 : 1;
+        const W = 600, H = 610, mx0 = 250, my0 = 56, mw = 336, mh = 196, ux = mw / 8, uy = mh / 4.6;
+        let s = `<rect width="${W}" height="${H}" style="fill:${BK.pale}"/>`;
+        // the map
+        const cell = 6, vals = [];
+        let mxv = 1e-9;
+        for (let j = 0; j < mh / cell; j++) for (let i = 0; i < mw / cell; i++) {
+            const x = -4 + (i + 0.5) * cell / ux, y = 2.3 - (j + 0.5) * cell / uy, [a, b] = lcPsi(orb, x, y, xa, xb), v = a + sg * b;
+            vals.push([i, j, v]); mxv = Math.max(mxv, Math.abs(v));
+        }
+        let m = '';
+        vals.forEach(([i, j, v]) => { const k = Math.pow(Math.abs(v) / mxv, 0.75); if (k > 0.04) m += `<rect x="${mx0 + i * cell}" y="${my0 + j * cell}" width="${cell + 0.3}" height="${cell + 0.3}" style="fill:${v > 0 ? '#2C8FD6' : '#7D8390'}" opacity="${num(k, 2)}"/>`; });
+        const X = x => mx0 + (x + 4) * ux, Ym = y => my0 + (2.3 - y) * uy;
+        s += `<rect x="${mx0}" y="${my0}" width="${mw}" height="${mh}" style="fill:#FFFFFF;stroke:#B9BEC8"/>`;
+        s += `<g data-figpart="${id}:map">${m}</g>` + line(mx0, Ym(0), mx0 + mw, Ym(0), BK.ink, 0.8, '4 4');
+        s += circle(X(xa), Ym(0), 4, BK.ink) + circle(X(xb), Ym(0), 4, BK.ink) + tx(X(xa), my0 + mh + 18, 'A', { size: 15, anchor: 'middle', weight: 700 }) + tx(X(xb), my0 + mh + 18, 'B', { size: 15, anchor: 'middle', weight: 700 });
+        if (anti && f.split) s += `<g data-figpart="${id}:node">${line(X(0), my0 + 4, X(0), my0 + mh - 4, C.plus, 1.6, '5 4')}${tx(X(0) + 6, my0 + 18, 'node', { size: 15, color: C.plus, weight: 700 })}</g>`;
+        s += tx(mx0, my0 - 12, `${f.split ? `${f.mo}: ${f.combination}` : 'far apart: no overlap'}`, { size: 18, weight: 700 }) + tx(mx0 + mw, my0 - 12, '+ blue  − grey', { size: 14, anchor: 'end', color: C.pencil });
+        // the profile along the axis (2px: along a line just above it)
+        const py0 = 300, ph = 120, yl = orb === '2px' ? 0.9 : 0, Yp = v => py0 + ph / 2 - v / (orb === '1s' ? 1.25 : 0.9) * (ph / 2);
+        const path = fn => { const pts = []; for (let x = -4; x <= 4.001; x += 0.05) pts.push(`${num(X(x), 1)},${num(Yp(fn(x)), 1)}`); return pts.join(' '); };
+        s += `<rect x="${mx0}" y="${py0}" width="${mw}" height="${ph}" style="fill:#FFFFFF;stroke:#B9BEC8"/>` + line(mx0, Yp(0), mx0 + mw, Yp(0), BK.ink, 0.8);
+        s += `<polyline points="${path(x => lcPsi(orb, x, yl, xa, xb)[0])}" style="fill:none;stroke:#7FB3DA" stroke-width="1.6" stroke-dasharray="5 4"/>`
+            + `<polyline points="${path(x => sg * lcPsi(orb, x, yl, xa, xb)[1])}" style="fill:none;stroke:#E39A5B" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+        s += `<g data-figpart="${id}:wave"><polyline points="${path(x => { const [a, b] = lcPsi(orb, x, yl, xa, xb); return a + sg * b; })}" style="fill:none;stroke:${anti ? C.plus : C.green}" stroke-width="2.6"/></g>`;
+        s += tx(mx0, py0 + ph + 17, orb === '2px' ? 'ψ just above the axis' : 'ψ along the axis', { size: 14, color: C.pencil })
+            + tx(mx0 + mw, py0 + ph + 17, `ψA, ${anti ? '−' : '+'}ψB dashed; sum solid`, { size: 14, anchor: 'end', color: C.pencil });
+        // the energy levels: split by the overlap
+        const ex = 20, ew = 210, yA = 220, D = 100 * f.splitting, ys = yA + D, ya = yA - D * 1.15;
+        const bx = (x, y, n, on) => `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" style="fill:#F6C6DC;stroke:${on ? C.val : BK.ink}" stroke-width="${on ? 3 : 1.2}"/>` + (n ? tx(x, y + 7, n === 2 ? '↑↓' : '↑', { size: 16, anchor: 'middle', weight: 700 }) : '');
+        const cx = ex + ew / 2;
+        s += arrowTo(ex, 430, ex, 70, BK.ink, 1.4) + `<text transform="translate(${ex + 14} 250) rotate(-90)" font-size="14" text-anchor="middle" style="fill:${BK.ink}">energy</text>`;
+        if (f.split) s += `<path d="M${ex + 44},${yA} L${cx - 26},${num(ya, 1)} M${ex + 44},${yA} L${cx - 26},${num(ys, 1)} M${ex + ew - 20},${yA} L${cx + 26},${num(ya, 1)} M${ex + ew - 20},${yA} L${cx + 26},${num(ys, 1)}" style="fill:none;stroke:#1C8FD0" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+        s += bx(ex + 44, yA, f.split ? 0 : 1) + bx(ex + ew - 20, yA, f.split ? 0 : 1).replace('↑<', '↓<') + tx(ex + 44, yA + 34, 'ψA', { size: 15, anchor: 'middle' }) + tx(ex + ew - 20, yA + 34, 'ψB', { size: 15, anchor: 'middle' });
+        if (f.split) s += `<g data-figpart="${id}:antibonding" data-act="mo:antibonding" tabindex="0" role="button" aria-label="antibonding" style="cursor:pointer">${bx(cx, ya, 0, anti)}${tx(cx, ya - 22, LC_NAME[orb][1], { size: 16, anchor: 'middle', weight: 700 })}</g>`;
+        if (f.split) s += `<g data-figpart="${id}:bonding" data-act="mo:bonding" tabindex="0" role="button" aria-label="bonding" style="cursor:pointer">${bx(cx, ys, f.split ? 2 : 0, !anti)}${tx(cx, ys + 36, LC_NAME[orb][0], { size: 16, anchor: 'middle', weight: 700 })}</g>`;
+        s += tx(ex, 40, 'tap a level', { size: 14, color: C.pencil });
+        // what it means
+        const say = !f.split ? 'Far apart the orbitals do not overlap: the two levels stay equal and nothing holds the atoms together. Press Play to bring them closer.'
+            : anti ? `ψA − ψB: the waves cancel midway (destructive interference), so there is a node with no electron density between the nuclei. The nuclei repel: an antibonding MO, higher in energy than the atomic orbitals.`
+            : `ψA + ψB: the waves add up between the nuclei (constructive interference), so electron density piles up there and holds both nuclei: a bonding MO, lower in energy than the atomic orbitals.`;
+        const extra = !f.split ? '' : orb === '2px' ? ' π: the density lies above and below the axis, none on it.' : ' σ: the same all round the axis.';
+        wrap(say + extra, 66).forEach((ln, k) => { s += tx(16, 462 + k * 21, ln, { size: 16 }); });
+        s += chipRow(16, 568, [['orb:1s', '1s + 1s', orb === '1s'], ['orb:2pz', '2pz + 2pz', orb === '2pz'], ['orb:2px', '2px + 2px', orb === '2px'], ['mo:bonding', 'ψA + ψB', !anti], ['mo:antibonding', 'ψA − ψB', anti]]);
+        return svgWrap(id, W, H, s, label || 'Bonding and antibonding molecular orbitals from two atomic orbitals');
+    }
     F.register('mo_diagram', {
         title: 'Molecular orbitals: bonding and antibonding, shapes, and B₂ … Ne₂',
         use_when: 'NCERT §4.7–4.8, Figs 4.19–4.21: two atomic orbitals give a bonding MO (lower) and an antibonding MO '
@@ -5612,29 +5903,36 @@
             + '(Nb − Na)/2 and magnetism computed, bond energies and lengths as the book prints them.',
         subjects: ['Chemistry'],
         params: {
-            view: { type: 'string', enum: ['pair', 'contours', 'second_row'], desc: 'Fig 4.19 (default), Fig 4.20, Fig 4.21' },
+            view: { type: 'string', enum: ['pair', 'contours', 'second_row', 'lcao'], desc: 'Fig 4.19 (default), Fig 4.20, Fig 4.21, or lcao: ψA ± ψB computed, with the energy levels and the shapes together (Play brings the atoms in)' },
+            orbital: { type: 'string', enum: ['1s', '2pz', '2px'], desc: 'lcao: which atomic orbitals combine (the rows of Fig 4.20)' },
+            combo: { type: 'string', enum: ['bonding', 'antibonding'], desc: 'lcao: ψA + ψB (default) or ψA − ψB' },
+            at: { type: 'number', min: 0, desc: `lcao: Play time, s (0–${LC_PLAY}); 0 or absent: bonded` },
             molecule: { type: 'string', enum: Object.keys(MO_PAIR).concat(Object.keys(MO_DIAT)), desc: 'pair: H2, H2+, He2, He2+; second_row: one to ring' },
             labels: { type: 'boolean', desc: 'false hides the book\'s explanations' },
             chips: { type: 'boolean', desc: 'pair view: tap chips to choose H₂, H₂⁺, He₂⁺, He₂' },
             row: { type: 'string', enum: ['1s', '2pz', '2px'], desc: 'contours: the row to light (a tap selects)' }
         },
-        parts: 'pair: ao_a, ao_b, sigma, sigma_star; contours: row-1s, row-2pz, row-2px; second_row: col-B2 … col-Ne2, bars',
+        parts: 'pair: ao_a, ao_b, sigma, sigma_star; contours: row-1s, row-2pz, row-2px; second_row: col-B2 … col-Ne2, bars; lcao: map, wave, node, bonding, antibonding',
         example: { view: 'pair' },
         validate(p) {
             const e = checkParams(this.params, p);
             if ((p.view || 'pair') === 'pair' && p.molecule && !MO_PAIR[p.molecule]) e.push('pair view: molecule is H2, H2+, He2 or He2+');
             return e;
         },
-        tappable: p => p.view === 'second_row' || !!p.chips || p.view === 'contours',
+        tappable: p => p.view === 'second_row' || !!p.chips || p.view === 'contours' || p.view === 'lcao',
+        animate: { param: 'at', end: p => (p.view === 'lcao' && p.at != null ? LC_PLAY : 0), label: 't' },
         act(p, a) {
             const [k, v] = a.split(':');
             if (k === 'mol') return Object.assign({}, p, { molecule: p.molecule === v && p.view === 'second_row' ? undefined : v });
             if (k === 'row') return Object.assign({}, p, { row: p.row === v ? undefined : v });
+            if (k === 'mo') return Object.assign({}, p, { combo: v });
+            if (k === 'orb') return Object.assign({}, p, { orbital: v });
             return null;
         },
-        compute(p) { const v = p.view || 'pair'; if (v === 'pair') return moPairFacts(p.molecule || 'H2'); if (v === 'second_row') return Object.keys(MO_DIAT).map(moFill); return {}; },
+        compute(p) { const v = p.view || 'pair'; if (v === 'lcao') return lcFacts(p); if (v === 'pair') return moPairFacts(p.molecule || 'H2'); if (v === 'second_row') return Object.keys(MO_DIAT).map(moFill); return {}; },
         readout(p) {
             const v = p.view || 'pair';
+            if (v === 'lcao') { const f = lcFacts(p); return [['molecular orbital', `${f.mo} = ${f.combination}`], ['overlap S', `${num(f.overlap, 2)}${f.split ? '' : ': too far apart to bond'}`, f.split ? null : 'note'], ['between the nuclei', f.kind === 'bonding' ? 'density piles up: bonding, lower energy' : 'a node: antibonding, higher energy', f.kind === 'bonding' ? 'good' : 'bad']]; }
             if (v === 'pair') { const f = moPairFacts(p.molecule || 'H2'); return [[subs(f.molecule.replace('+', '')) + (f.molecule.endsWith('+') ? '⁺' : ''), `σ${sup(f.sigma)}${f.sigma_star ? ` σ*${sup(f.sigma_star)}` : ''}`], ['bond order', `(${f.sigma} − ${f.sigma_star}) / 2 = ${f.bond_order}`, f.bond_order > 0 ? 'good' : 'bad']]; }
             if (v === 'contours') return p.row ? [[`${p.row} + ${p.row}`, { '1s': 'σ1s: density piles up between the nuclei; σ*1s: a node between them', '2pz': 'head-on overlap along the axis: σ2pz and σ*2pz, round about the axis', '2px': 'side-by-side overlap: π2px above and below the axis; π*2px adds a node between the nuclei' }[p.row]]] : [['tap a row', 'what each combination gives']];
             if (v === 'second_row' && p.molecule && MO_DIAT[p.molecule]) { const f = moFill(p.molecule); return [[subs(f.molecule), f.configuration], ['bond order', `(${f.bonding} − ${f.antibonding}) / 2 = ${f.bond_order}`], ['magnetism', `${f.magnetic} (${f.unpaired} unpaired)`, f.unpaired ? 'note' : null]]; }
@@ -5642,6 +5940,7 @@
         },
         render(p, id, label) {
             const v = p.view || 'pair';
+            if (v === 'lcao') return lcaoSvg(p, id, label);
             if (v === 'pair') {
                 const f = moPairFacts(p.molecule || 'H2'), W = 600, H = 420, eA = Math.ceil(f.electrons / 2), eB = f.electrons - eA;
                 const bx = (x, y, n) => `<rect x="${x - 15}" y="${y - 15}" width="30" height="30" style="fill:#F6C6DC;stroke:${BK.ink}" stroke-width="1.2"/>` + (n ? tx(x, y + 8, n === 2 ? '↑↓' : '↑', { size: 18, anchor: 'middle', weight: 700 }) : '');
@@ -5874,61 +6173,105 @@
     });
 
     /* ---------------------------------------------------------------- tool: pv_work (Fig 5.5) */
+    // the external pressure at volume V during the compression: one step (the final pressure from the start), N equal
+    // steps (each step's end pressure), or reversible (always just above the gas pressure, pex = pin + dp)
+    function pvPex(mode, N, Vi, Vf, V, pOf) {
+        if (mode === 'reversible') return pOf(V);
+        if (mode === 'single') return pOf(Vf);
+        const dV = (Vi - Vf) / N, k = Math.min(N, Math.max(1, Math.ceil((Vi - V) / dV - 1e-9)));
+        return pOf(Vi - k * dV);
+    }
     function pvFacts(p) {
         const n = 1, T = 298.15, R = 0.08314, Vi = p.Vi || 20, Vf = p.Vf || 10, mode = p.mode || 'single', k = p.steps || 3;
-        const pOf = V => n * R * T / V;
-        let w;
-        if (mode === 'reversible') w = -n * R * T * Math.log(Vf / Vi);
-        else { const N = mode === 'single' ? 1 : k, dV = (Vi - Vf) / N; w = 0; for (let i = 1; i <= N; i++) w += pOf(Vi - i * dV) * dV; }
-        const wrev = -n * R * T * Math.log(Vf / Vi);
-        return { mode, steps: mode === 'steps' ? k : mode === 'single' ? 1 : 'infinite', Vi_L: Vi, Vf_L: Vf, p_final_bar: +pOf(Vf).toFixed(3), work_J: Math.round(w * 100), reversible_work_J: Math.round(wrev * 100) };
+        const pOf = V => n * R * T / V, N = mode === 'single' ? 1 : k;
+        const workTo = V => {          // L bar of work done on the gas from Vi down to V
+            if (mode === 'reversible') return n * R * T * Math.log(Vi / V);
+            const dV = (Vi - Vf) / N; let w = 0;
+            for (let i = 1; i <= N; i++) { const hi = Vi - (i - 1) * dV, lo = Vi - i * dV; if (V >= hi) break; w += pOf(lo) * (hi - Math.max(lo, V)); }
+            return w;
+        };
+        const w = workTo(Vf), wrev = -n * R * T * Math.log(Vf / Vi);
+        const out = { mode, steps: mode === 'steps' ? k : mode === 'single' ? 1 : 'infinite', Vi_L: Vi, Vf_L: Vf, p_final_bar: +pOf(Vf).toFixed(3), work_J: Math.round(w * 100), reversible_work_J: Math.round(wrev * 100) };
+        if (p.pushed != null) {
+            const V = Math.max(Vf, Vi - p.pushed);
+            Object.assign(out, { V_L: +V.toFixed(2), p_gas_bar: +pOf(V).toFixed(3), p_ex_bar: +pvPex(mode, N, Vi, Vf, V, pOf).toFixed(3), work_so_far_J: Math.round(workTo(V) * 100), done: V <= Vf + 1e-9 });
+        }
+        return out;
     }
+    const PV_MODES = [['single', 'one step'], ['steps', '3 steps'], ['reversible', 'reversible']];
     F.register('pv_work', {
         title: 'Pressure–volume work on a gas compressed in a cylinder',
         use_when: 'NCERT §5.2.1, Fig 5.5: work done on 1 mol of ideal gas (298 K) compressed from Vi to Vf. One step against a '
             + 'constant pex: w = −pex ΔV, the shaded rectangle. More steps, less work; infinitely many (reversible): '
-            + 'w = −nRT ln(Vf/Vi), the area under the isotherm.',
+            + 'w = −nRT ln(Vf/Vi), the area under the isotherm. With pushed, slide the piston in and watch the area fill.',
         subjects: ['Chemistry', 'Physics'],
         params: {
             mode: { type: 'string', enum: ['single', 'steps', 'reversible'], desc: 'one step (Fig 5.5(a), default), several steps, reversible' },
             steps: { type: 'number', min: 1, max: 30, desc: 'number of steps (mode steps)' },
             Vi: { type: 'number', min: 5, max: 24, desc: 'initial volume, L (default 20)' },
             Vf: { type: 'number', min: 2, max: 20, desc: 'final volume, L (default 10)' },
-            isotherm: { type: 'boolean', desc: 'draw the isotherm pV = nRT (default: not in one-step mode)' }
+            isotherm: { type: 'boolean', desc: 'draw the isotherm pV = nRT (default: not in one-step mode)' },
+            pushed: { type: 'number', min: 0, max: 22, desc: 'how far the piston has been pushed in, L (a slider): the area fills as it moves' },
+            chips: { type: 'boolean', desc: 'tap chips: one step, 3 steps, reversible' }
         },
-        parts: 'area, isotherm, cylinder, piston, axes',
+        parts: 'area, isotherm, cylinder, piston, axes, now',
         example: { mode: 'single' },
         validate(p) { const e = checkParams(this.params, p); if ((p.Vf || 10) >= (p.Vi || 20)) e.push('compression: Vf must be below Vi'); return e; },
-        controls(p) { return p.mode === 'steps' ? [{ param: 'steps', label: 'steps', min: 1, max: 30, step: 1 }] : []; },
+        controls(p) {
+            const c = [];
+            if (p.pushed != null) c.push({ param: 'pushed', label: 'push the piston', min: 0, max: (p.Vi || 20) - (p.Vf || 10), step: 0.25, unit: 'L' });
+            if (p.mode === 'steps') c.push({ param: 'steps', label: 'steps', min: 1, max: 30, step: 1 });
+            return c;
+        },
+        tappable: p => !!p.chips,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'mode' ? Object.assign({}, p, { mode: v }, v === 'steps' && !p.steps ? { steps: 3 } : {}) : null; },
         compute: pvFacts,
         readout(p) {
             const f = pvFacts(p);
-            return [['work done on the gas', `${f.work_J} J`], ['reversible (the least)', `${f.reversible_work_J} J`], ['pex at the end', `${f.p_final_bar} bar`]];
+            if (p.pushed == null) return [['work done on the gas', `${f.work_J} J`], ['reversible (the least)', `${f.reversible_work_J} J`], ['pex at the end', `${f.p_final_bar} bar`]];
+            return [['gas volume', `${num(f.V_L, 2)} L`], ['pressure: outside vs inside', `pex ${num(f.p_ex_bar, 2)} bar, gas ${num(f.p_gas_bar, 2)} bar`],
+                    ['work done on the gas so far', `${f.work_so_far_J} J`, f.done ? 'good' : null], [f.done ? 'total' : 'at the end it will be', `${f.work_J} J (reversible, the least: ${f.reversible_work_J} J)`]];
         },
         render(p, id, label) {
-            const f = pvFacts(p), W = 560, H = 520, x0 = 90, y0 = 250, w = 420, h = 210, Vmax = 24, pmax = 3;
+            const f = pvFacts(p), live = p.pushed != null, top = p.chips ? 44 : 0, W = 560, H = 520 + top, x0 = 90, y0 = 250 + top, w = 420, h = 210, Vmax = 24, pmax = 3;
             const X = V => x0 + V / Vmax * w, Y = q => y0 - q / pmax * h, R = 0.08314, T = 298.15, pOf = V => R * T / V;
+            const Vnow = live ? f.V_L : f.Vf_L, N = f.mode === 'single' ? 1 : f.steps;
             let s = '';
-            let a = '';
-            if (f.mode === 'reversible') { const pts = []; for (let V = f.Vf_L; V <= f.Vi_L + 1e-9; V += 0.25) pts.push(`${num(X(V), 1)},${num(Y(pOf(V)), 1)}`); a = `<path d="M${X(f.Vf_L)},${y0} L${pts.join(' L')} L${X(f.Vi_L)},${y0} Z" style="fill:rgba(46,160,90,.28);stroke:#2E8B57" stroke-width="1"/>`; }
-            else { const N = f.steps, dV = (f.Vi_L - f.Vf_L) / N; for (let i = 1; i <= N; i++) { const Va = f.Vi_L - i * dV; a += `<rect x="${num(X(Va), 1)}" y="${num(Y(pOf(Va)), 1)}" width="${num(X(Va + dV) - X(Va), 1)}" height="${num(y0 - Y(pOf(Va)), 1)}" style="fill:rgba(46,160,90,.28);stroke:#2E8B57" stroke-width="1" stroke-dasharray="4 3"/>`; } }
-            s += `<g data-figpart="${id}:area">${a}</g>`;
-            if (p.isotherm || f.mode !== 'single') { const pts = []; for (let V = 6; V <= Vmax; V += 0.25) pts.push(`${num(X(V), 1)},${num(Y(pOf(V)), 1)}`); s += `<g data-figpart="${id}:isotherm"><polyline points="${pts.join(' ')}" style="fill:none;stroke:${C.plus}" stroke-width="2"/>${tx(X(22), Y(pOf(22)) - 10, 'pV = nRT', { size: 15, anchor: 'middle', color: C.plus })}</g>`; }
+            let a = '', ghost = '';
+            const rect = (lo, hi, q, style) => `<rect x="${num(X(lo), 1)}" y="${num(Y(q), 1)}" width="${num(X(hi) - X(lo), 1)}" height="${num(y0 - Y(q), 1)}" style="${style}"/>`;
+            const FILL = 'fill:rgba(46,160,90,.28);stroke:#2E8B57;stroke-width:1', GHOST = 'fill:none;stroke:#2E8B57;stroke-width:1;stroke-dasharray:4 3';
+            if (f.mode === 'reversible') {
+                const poly = (lo, hi) => { const pts = []; for (let V = lo; V <= hi + 1e-9; V += 0.25) pts.push(`${num(X(V), 1)},${num(Y(pOf(V)), 1)}`); pts.push(`${num(X(hi), 1)},${num(Y(pOf(hi)), 1)}`); return `M${num(X(lo), 1)},${y0} L${pts.join(' L')} L${num(X(hi), 1)},${y0} Z`; };
+                a = `<path d="${poly(Vnow, f.Vi_L)}" style="${FILL}"/>`; if (live && Vnow > f.Vf_L) ghost = `<path d="${poly(f.Vf_L, f.Vi_L)}" style="${GHOST}"/>`;
+            } else {
+                const dV = (f.Vi_L - f.Vf_L) / N;
+                for (let i = 1; i <= N; i++) { const hi = f.Vi_L - (i - 1) * dV, lo = f.Vi_L - i * dV, q = pOf(lo); ghost += live ? rect(lo, hi, q, GHOST) : ''; if (Vnow < hi) a += rect(Math.max(lo, Vnow), hi, q, FILL + (live ? '' : ';stroke-dasharray:4 3')); }
+            }
+            s += ghost + `<g data-figpart="${id}:area">${a}</g>`;
+            if (p.isotherm || f.mode !== 'single' || live) { const pts = []; for (let V = 6; V <= Vmax; V += 0.25) pts.push(`${num(X(V), 1)},${num(Y(pOf(V)), 1)}`); s += `<g data-figpart="${id}:isotherm"><polyline points="${pts.join(' ')}" style="fill:none;stroke:${C.plus}" stroke-width="2"/>${tx(X(22), Y(pOf(22)) - 10, 'gas: pV = nRT', { size: 15, anchor: 'middle', color: C.plus })}</g>`; }
             let ax = line(x0, y0, x0 + w, y0, BK.ink, 1.6) + line(x0, y0, x0, y0 - h - 10, BK.ink, 1.6);
             ax += `<text transform="translate(${x0 - 58} ${y0 - h / 2 - 20}) rotate(-90)" font-size="19" text-anchor="middle" style="fill:${BK.ink}">Pressure, p</text>` + tx(x0 + w, y0 + 50, 'Volume, V →', { size: 19, anchor: 'end' });
             ax += txs(X(f.Vf_L) - 6, y0 + 26, 'V', 'f', { size: 19, anchor: 'middle' }) + txs(X(f.Vi_L) - 6, y0 + 26, 'V', 'i', { size: 19, anchor: 'middle' });
-            if (f.mode === 'single') { const pe = Y(pOf(f.Vf_L)); ax += line(x0, pe, X(f.Vi_L) + 30, pe, BK.ink, 1.4) + txs(x0 - 40, pe + 6, 'p', 'ex', { size: 19 }) + `<text x="${num((X(f.Vf_L) + X(f.Vi_L)) / 2, 1)}" y="${num((pe + y0) / 2 + 6, 1)}" font-size="19" text-anchor="middle" style="fill:${BK.ink}">Area = p<tspan dy="5" font-size="13">ex</tspan><tspan dy="-5"> ΔV</tspan></text>`; }
+            if (f.mode === 'single' && !live) { const pe = Y(pOf(f.Vf_L)); ax += line(x0, pe, X(f.Vi_L) + 30, pe, BK.ink, 1.4) + txs(x0 - 40, pe + 6, 'p', 'ex', { size: 19 }) + `<text x="${num((X(f.Vf_L) + X(f.Vi_L)) / 2, 1)}" y="${num((pe + y0) / 2 + 6, 1)}" font-size="19" text-anchor="middle" style="fill:${BK.ink}">Area = p<tspan dy="5" font-size="13">ex</tspan><tspan dy="-5"> ΔV</tspan></text>`; }
             s += `<g data-figpart="${id}:axes">${ax}</g>`;
+            if (live) {      // where the gas is now: its own pressure on the isotherm, and the outside pressure pushing
+                const pg = Y(f.p_gas_bar), pe = Y(f.p_ex_bar);
+                s += `<g data-figpart="${id}:now">${line(X(Vnow), y0, X(Vnow), 400 + top - 40, C.val, 1.4, '5 4')}${line(x0, pe, X(Vnow), pe, '#1E7B4E', 2)}${txs(x0 - 40, pe + 6, 'p', 'ex', { size: 19, color: '#1E7B4E' })}`
+                    + `${circle(X(Vnow), pe, 6, '#1E7B4E')}${circle(X(Vnow), pg, 6, C.plus)}${tx(X(Vnow) + 10, pg - 8, 'gas', { size: 15, color: C.plus, weight: 700 })}</g>`;
+                s += tx(x0 + 10, top + 20, f.done ? `pex = p of the gas: the piston stops.` : `pex > p of the gas: the piston moves in`, { size: 16, weight: 700, color: f.done ? C.green : '#1E7B4E' });
+            }
             s += line(X(f.Vf_L), y0, X(f.Vf_L), H - 40, BK.ink, 1, '3 4') + line(X(f.Vi_L), y0, X(f.Vi_L), H - 40, BK.ink, 1, '3 4');
-            // the cylinder: gas from the closed end to the piston at Vf; the piston's starting place dashed
-            const cy = 400, r = 40, xc0 = X(0) + 20;
+            // the cylinder: gas from the closed end to the piston; the piston's starting place dashed
+            const cy = 400 + top, r = 40, xc0 = X(0) + 20;
             const cyl = (x1, x2, fill) => `<rect x="${x1}" y="${cy - r}" width="${x2 - x1}" height="${2 * r}" style="fill:${fill};stroke:#2B3550" stroke-width="1.4"/>`;
-            let c = cyl(xc0, X(Vmax) + 10, 'rgba(255,255,255,.6)') + cyl(xc0, X(f.Vf_L), '#7FD3D3') + `<ellipse cx="${xc0}" cy="${cy}" rx="14" ry="${r}" style="fill:#3DB3B3;stroke:#2B3550" stroke-width="1.4"/>`;
+            let c = cyl(xc0, X(Vmax) + 10, 'rgba(255,255,255,.6)') + cyl(xc0, X(Vnow), '#7FD3D3') + `<ellipse cx="${xc0}" cy="${cy}" rx="14" ry="${r}" style="fill:#3DB3B3;stroke:#2B3550" stroke-width="1.4"/>`;
             c += `<rect x="${X(f.Vi_L) - 10}" y="${cy - r}" width="20" height="${2 * r}" style="fill:none;stroke:#2B3550" stroke-width="1.2" stroke-dasharray="4 3"/>`;
             s += `<g data-figpart="${id}:cylinder">${c}</g>`;
-            s += `<g data-figpart="${id}:piston"><rect x="${X(f.Vf_L) - 6}" y="${cy - r}" width="20" height="${2 * r}" style="fill:#4A4F5C"/><rect x="${X(f.Vf_L) + 14}" y="${cy - 8}" width="70" height="16" style="fill:#4A4F5C"/>${arrowTo(X(f.Vf_L) + 150, cy, X(f.Vf_L) + 92, cy, '#1E7B4E', 8, 18)}${txs(X(f.Vf_L) + 104, cy - 20, 'p', 'ex', { size: 19 })}</g>`;
-            s += dblArrow(X(f.Vf_L), H - 32, X(f.Vi_L), H - 32, BK.ink, 1.4) + tx((X(f.Vf_L) + X(f.Vi_L)) / 2, H - 10, 'l', { size: 18, anchor: 'middle' });
-            s += tx(W - 10, 24, `w = ${f.work_J} J${f.mode === 'steps' ? ` (${f.steps} steps)` : f.mode === 'reversible' ? ' (reversible)' : ''}`, { size: 18, anchor: 'end', weight: 700, color: C.val });
+            s += `<g data-figpart="${id}:piston"><rect x="${X(Vnow) - 6}" y="${cy - r}" width="20" height="${2 * r}" style="fill:#4A4F5C"/><rect x="${X(Vnow) + 14}" y="${cy - 8}" width="70" height="16" style="fill:#4A4F5C"/>${arrowTo(X(Vnow) + 150, cy, X(Vnow) + 92, cy, '#1E7B4E', 8, 18)}${txs(X(Vnow) + 104, cy - 20, 'p', 'ex', { size: 19 })}</g>`;
+            if (Vnow < f.Vi_L - 0.2) s += dblArrow(X(Vnow), H - 32, X(f.Vi_L), H - 32, BK.ink, 1.4) + tx((X(Vnow) + X(f.Vi_L)) / 2, H - 10, 'l', { size: 18, anchor: 'middle' });
+            const wNow = live ? f.work_so_far_J : f.work_J;
+            s += tx(W - 10, top + 24 + (live ? 22 : 0), `w = ${wNow} J${f.mode === 'steps' ? ` (${f.steps} steps)` : f.mode === 'reversible' ? ' (reversible)' : ''}`, { size: 18, anchor: 'end', weight: 700, color: C.val });
+            if (p.chips) s = chipRow(10, 8, PV_MODES.map(([k, t]) => [`mode:${k}`, k === 'steps' && p.steps && p.steps !== 3 ? `${p.steps} steps` : t, f.mode === k])) + s;
             return svgWrap(id, W, H, s, label || 'Work done on an ideal gas compressed by a constant external pressure');
         }
     });

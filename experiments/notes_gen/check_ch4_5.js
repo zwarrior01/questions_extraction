@@ -12,6 +12,7 @@ const ok = (name, cond, detail = '') => { if (cond) pass++; else fails.push(`${n
 const eq = (name, got, want) => ok(name, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
 const near = (name, got, want, tol) => ok(name, Math.abs(got - want) <= tol, `got ${got}, want ${want} ± ${tol}`);
 const clean = (name, svg) => ok(`${name}: no NaN / undefined`, !/NaN|undefined/.test(svg));
+const act = (tool, p, a) => F.families[tool].act(p, a);
 const parts = svg => [...svg.matchAll(/data-figpart="chk:([^"]+)"/g)].map(m => m[1]);
 
 /* ---- Ch 4 */
@@ -96,6 +97,53 @@ const parts = svg => [...svg.matchAll(/data-figpart="chk:([^"]+)"/g)].map(m => m
     eq('before mixing all 24 A on the left', m0.A_on_left, 24);
     ok('after mixing about half', m1.A_on_left > 6 && m1.A_on_left < 18, String(m1.A_on_left));
     near('ΔmixS = 2R ln 2', m0.dS_mix_J_K, 11.53, 0.01);
+}
+
+/* ---- the explaining versions: Play / slide, every frame draws, and the physics they show */
+{
+    const frames = (tool, p, end, name) => { for (let t = 0; t <= end + 0.25; t += 0.25) clean(`${name} t=${t}`, F.render(tool, Object.assign({}, p, { at: t }), { id: 'chk' })); };
+    // Fig 4.6: the pairs start crowded and push apart to the VSEPR angles
+    ['BeCl2', 'BF3', 'CH4', 'PCl5', 'SF6', 'NH3', 'H2O'].forEach(m => frames('vsepr', { molecule: m, chips: true }, 5, `vsepr ${m}`));
+    const vs = (m, t) => F.readout('vsepr', { molecule: m, at: t });
+    ok('Fig 4.6 Play: crowded at the start (says still pushing)', vs('CH4', 0.3).some(r => r[0] === 'right now'));
+    ok('Fig 4.6 Play: settled at the end', !vs('CH4', 5).some(r => r[0] === 'right now'));
+    ok('Fig 4.6 Play: draws the push arrows only while moving', parts(F.render('vsepr', { molecule: 'CH4', at: 1 }, { id: 'chk' })).includes('push') && !parts(F.render('vsepr', { molecule: 'CH4', at: 0 }, { id: 'chk' })).includes('push'));
+    eq('Fig 4.6 chips choose the molecule', act('vsepr', { molecule: 'CH4', chips: true }, 'mol:PCl5').molecule, 'PCl5');
+    // Figs 4.7, 4.8: the forces on B follow the curve: attraction wins outside 74 pm, repulsion inside, equal at 74 pm
+    const hf = r => F.compute('h2_bond', { view: 'both', r_pm: r });
+    near('at 74 pm attraction = repulsion', hf(74).attraction - hf(74).repulsion, 0, 1e-9);
+    ok('at 120 pm attraction wins', hf(120).attraction > hf(120).repulsion && /attraction wins/.test(hf(120).net));
+    ok('at 56 pm repulsion wins', hf(56).repulsion > hf(56).attraction && /repulsion wins/.test(hf(56).net));
+    ok('at 300 pm almost no force', /far apart/.test(hf(300).net));
+    near('Play: B gets too close (56 pm) …', F.compute('h2_bond', { view: 'both', r_pm: 74, at: 4.2 }).r_pm, 56, 0.5);
+    near('… and is pushed back to 74 pm', F.compute('h2_bond', { view: 'both', r_pm: 74, at: 6.9 }).r_pm, 74, 0.5);
+    frames('h2_bond', { view: 'both', r_pm: 74 }, 7, 'h2 both'); frames('h2_bond', { view: 'energy', r_pm: 74 }, 7, 'h2 energy');
+    ok('the atoms move with the point: B and the point at one x', (() => { const s = F.render('h2_bond', { view: 'energy', r_pm: 150 }, { id: 'chk' }); const b = s.match(/data-figpart="chk:nucleus_b"><circle cx="([\d.]+)"/), q = s.match(/data-figpart="chk:point"><circle cx="([\d.]+)"/); return b && q && b[1] === q[1]; })());
+    // Figs 4.10–4.16: the step-by-step story
+    const steps = m => { const out = []; for (let t = 0; t < 16; t += 0.2) { const s = F.render('hybrid_orbitals', { molecule: m, view: 'story', at: t }, { id: 'chk' }); const k = (s.match(/Step \d of \d: ([^<]+)</) || [])[1]; if (k && out[out.length - 1] !== k) out.push(k); } return out; };
+    eq('CH₄ story: ground, promote, mix, σ, molecule', steps('CH4'), ['Ground state', 'Promote an electron', 'Mix: hybrid orbitals', 'Overlap: σ bonds', 'The molecule']);
+    eq('NH₃ story has no promotion and ends with the lone pair push', steps('NH3'), ['Ground state', 'Mix: hybrid orbitals', 'Overlap: σ bonds', 'Lone pairs push']);
+    eq('ethyne story ends with π bonds', steps('C2H2').slice(-1), ['Side by side: π bonds']);
+    ok('NH₃ angle closes to 107°, H₂O to 104.5°', />107°</.test(F.render('hybrid_orbitals', { molecule: 'NH3', view: 'story', at: 20 }, { id: 'chk' })) && />104.5°</.test(F.render('hybrid_orbitals', { molecule: 'H2O', view: 'story', at: 20 }, { id: 'chk' })));
+    ok('promotion step shows the excited state', /excited state/.test(F.render('hybrid_orbitals', { molecule: 'BeCl2', view: 'story', at: 3.6 }, { id: 'chk' })));
+    Object.keys(F.chem.bonding.HY_MOL || { BeCl2: 1, BCl3: 1, CH4: 1, NH3: 1, H2O: 1, C2H4: 1, C2H2: 1 }).forEach(m => frames('hybrid_orbitals', { molecule: m, view: 'story' }, 14, `story ${m}`));
+    // Figs 4.19, 4.20: LCAO computed; far apart no overlap, bonded the levels split; ψA − ψB has a node
+    const lc = p => F.compute('mo_diagram', Object.assign({ view: 'lcao' }, p));
+    ok('LCAO far apart: no splitting', !lc({ at: 0.2 }).split);
+    ['1s', '2pz', '2px'].forEach(o => ok(`LCAO ${o} bonded: the levels split`, lc({ orbital: o }).split));
+    eq('LCAO names', ['1s', '2pz', '2px'].flatMap(o => [lc({ orbital: o }).mo, lc({ orbital: o, combo: 'antibonding' }).mo]), ['σ1s', 'σ*1s', 'σ2pz', 'σ*2pz', 'π2px', 'π*2px']);
+    ok('LCAO antibonding draws the node, bonding does not', parts(F.render('mo_diagram', { view: 'lcao', combo: 'antibonding' }, { id: 'chk' })).includes('node') && !parts(F.render('mo_diagram', { view: 'lcao' }, { id: 'chk' })).includes('node'));
+    eq('LCAO taps', [act('mo_diagram', { view: 'lcao' }, 'mo:antibonding').combo, act('mo_diagram', { view: 'lcao' }, 'orb:2px').orbital], ['antibonding', '2px']);
+    ['1s', '2pz', '2px'].forEach(o => ['bonding', 'antibonding'].forEach(c => frames('mo_diagram', { view: 'lcao', orbital: o, combo: c }, 5, `lcao ${o} ${c}`)));
+    // Fig 5.5: push the piston; the work so far is the area swept
+    const pv = p => F.compute('pv_work', p);
+    eq('one step, pushed 4 L: w = pex × 4 L = 992 J', pv({ mode: 'single', pushed: 4 }).work_so_far_J, 992);
+    eq('pushed all the way: one step 2479 J, reversible 1718 J', [pv({ mode: 'single', pushed: 10 }).work_so_far_J, pv({ mode: 'reversible', pushed: 10 }).work_so_far_J], [2479, 1718]);
+    eq('3 steps, all the way, equals the 3-step total', pv({ mode: 'steps', steps: 3, pushed: 10 }).work_so_far_J, pv({ mode: 'steps', steps: 3 }).work_J);
+    ok('one step: pex above the gas until the end', pv({ mode: 'single', pushed: 5 }).p_ex_bar > pv({ mode: 'single', pushed: 5 }).p_gas_bar && pv({ mode: 'single', pushed: 10 }).done);
+    near('reversible: pex = gas pressure all the way', pv({ mode: 'reversible', pushed: 5 }).p_ex_bar - pv({ mode: 'reversible', pushed: 5 }).p_gas_bar, 0, 1e-9);
+    eq('chips switch the mode', act('pv_work', { pushed: 0, chips: true }, 'mode:reversible').mode, 'reversible');
+    for (let v = 0; v <= 10; v += 0.5) ['single', 'steps', 'reversible'].forEach(m => clean(`pv ${m} pushed ${v}`, F.render('pv_work', { mode: m, steps: 3, pushed: v, chips: true }, { id: 'chk' })));
 }
 
 /* ---- the banks: every figure and its explore version draws and validates */

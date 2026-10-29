@@ -88,59 +88,40 @@ EXPLORE = {
                  "The measured C–O bonds in CO₂ are 115 pm, between a C=O double bond (121 pm) and a C≡O triple bond "
                  "(110 pm). So CO₂ is a hybrid of I, II and III. Forms II and III put + and − formal charges on the two "
                  "oxygens; tap a form to see them."),
-    "Fig. 4.6": ({"molecule": "PCl5", "turn": 30},
-                 "Electron pairs around the central atom keep as far apart as they can: 2 pairs give a line (180°), 3 a "
-                 "triangle (120°), 4 a tetrahedron (109.5°), 5 a trigonal bipyramid (90° and 120°). Turn the molecule to "
-                 "see that PCl₅'s axial and equatorial bonds are not alike."),
-    "Fig. 4.7": ({"view": "both", "r_pm": 120},
-                 "When two H atoms come close, new forces appear: each nucleus pulls the other atom's electron (attraction), "
-                 "and the two nuclei, and the two electrons, push apart (repulsion). Slide the distance: far apart "
-                 "attraction wins; at 74 pm the two balance; closer than that repulsion takes over."),
-    "Fig. 4.8": ({"view": "energy", "r_pm": 74},
-                 "The energy falls as the atoms approach and reaches its lowest value, −435.8 kJ mol⁻¹, at 74 pm: that is "
-                 "the bond length, and 435.8 kJ is needed to break one mole of H₂ bonds. Slide the distance to see the "
-                 "energy climb steeply when the nuclei are pushed closer."),
+    "Fig. 4.6": ({"molecule": "CH4", "chips": True, "at": 0},
+                  'VSEPR: the electron pairs round the central atom repel one another, so they move as far apart as they can. Press Play: the pairs start crowded on one side and push apart until they settle: 2 pairs in a line (180°), 3 in a triangle (120°), 4 at the corners of a tetrahedron (109.5°), 5 in a trigonal bipyramid (90° and 120°). Tap another molecule and play again; NH₃ and H₂O show how lone pairs squeeze the angle.'),
+    "Fig. 4.7": ({"view": "both", "r_pm": 74, "at": 0},
+                  "Press Play: atom B comes in from far away. Far apart there is almost no force. Closer, each nucleus pulls the other atom's electron (green: attraction) and the attraction wins, so B is pulled in and the energy falls. Too close, the two nuclei and the two electrons push each other apart (red: repulsion) and B is pushed back. At 74 pm the two balance: that is the bond. B always sits right above its point on the curve; slide the distance yourself too."),
+    "Fig. 4.8": ({"view": "energy", "r_pm": 74, "at": 0},
+                  'The curve is the energy of the two atoms at each distance, and the atoms above it move with the point. Press Play: the energy falls as B approaches, climbs steeply when the nuclei are pushed too close, and settles at the lowest point, −435.8 kJ mol⁻¹ at 74 pm. That depth is the bond enthalpy: 435.8 kJ is needed to pull one mole of H₂ apart.'),
     "Fig. 4.9": ({"pair": "pz_pz", "angle": 0},
                  "A bond forms only where orbitals of the same sign (phase) meet: positive overlap. Opposite signs give "
                  "negative overlap, and an orbital at right angles gives zero overlap because its + and − halves cancel. "
                  "Turn the right orbital: the overlap follows cos θ, falling to zero at 90°. Tap to flip its phase."),
-    "Fig. 4.10": ({"molecule": "BeCl2", "view": "all", "turn": 25},
-                  "Be (2s²) promotes one 2s electron to 2p, then mixes the 2s and one 2p into two equal sp hybrids pointing "
-                  "opposite ways (180°). Each overlaps a Cl 2p orbital end on, giving two σ bonds and a linear BeCl₂."),
-    "Fig. 4.11": ({"molecule": "BCl3", "view": "all", "turn": 25},
-                  "B (2s² 2p¹) promotes one electron and mixes 2s with two 2p orbitals: three sp² hybrids in a plane at "
-                  "120°. Each holds one electron and bonds to a Cl, so BCl₃ is trigonal planar."),
-    "Fig. 4.12": ({"molecule": "CH4", "view": "all", "turn": 25},
-                  "C (2s² 2p²) promotes a 2s electron and mixes 2s with all three 2p orbitals: four sp³ hybrids (25% s, "
-                  "75% p) pointing to the corners of a tetrahedron, 109.5° apart. Each overlaps an H 1s orbital: four equal "
-                  "C–H σ bonds."),
-    "Fig. 4.13": ({"molecule": "NH3", "view": "all", "turn": 25},
-                  "N also uses four sp³ hybrids, but one holds a lone pair. The lone pair repels the bond pairs more than "
-                  "they repel each other, so the H–N–H angle closes from 109.5° to 107°: a pyramid."),
-    "Fig. 4.14": ({"molecule": "H2O", "view": "all", "turn": 25},
-                  "O uses four sp³ hybrids: two hold lone pairs and two bond to H. Two lone pairs push harder still, so the "
-                  "H–O–H angle closes to 104.5°: a bent molecule."),
-    "Fig. 4.15": ({"molecule": "C2H4", "view": "all", "turn": 20},
-                  "Each C is sp²: three hybrids make σ bonds (two to H, one to the other C) in one plane at 120°. The "
-                  "unhybridised 2p orbitals stand up from that plane and overlap side by side above and below it: one π "
-                  "bond. C=C is one σ plus one π."),
-    "Fig. 4.16": ({"molecule": "C2H2", "view": "all", "turn": 20},
-                  "Each C is sp: two hybrids at 180° make the C–H and C–C σ bonds in a line. The two unhybridised 2p "
-                  "orbitals on each C overlap side by side in two planes at right angles: two π bonds. C≡C is one σ plus two π."),
+    "Fig. 4.10": ({"molecule": "BeCl2", "view": "story", "at": 0},
+                  'Be (2s²) promotes one 2s electron to 2p, then mixes the 2s and one 2p into two equal sp hybrids pointing opposite ways (180°). Each overlaps a Cl 2p orbital end on, giving two σ bonds and a linear BeCl₂. Press Play to watch it happen step by step: the orbital boxes on top and the orbitals below change together.'),
+    "Fig. 4.11": ({"molecule": "BCl3", "view": "story", "at": 0},
+                  'B (2s² 2p¹) promotes one electron and mixes 2s with two 2p orbitals: three sp² hybrids in a plane at 120°. Each holds one electron and bonds to a Cl, so BCl₃ is trigonal planar. Press Play to watch it happen step by step: the orbital boxes on top and the orbitals below change together.'),
+    "Fig. 4.12": ({"molecule": "CH4", "view": "story", "at": 0},
+                  'C (2s² 2p²) promotes a 2s electron and mixes 2s with all three 2p orbitals: four sp³ hybrids (25% s, 75% p) pointing to the corners of a tetrahedron, 109.5° apart. Each overlaps an H 1s orbital: four equal C–H σ bonds. Press Play to watch it happen step by step: the orbital boxes on top and the orbitals below change together.'),
+    "Fig. 4.13": ({"molecule": "NH3", "view": "story", "at": 0},
+                  'N also uses four sp³ hybrids, but one holds a lone pair. The lone pair repels the bond pairs more than they repel each other, so the H–N–H angle closes from 109.5° to 107°: a pyramid. Press Play to watch it happen step by step: the orbital boxes on top and the orbitals below change together.'),
+    "Fig. 4.14": ({"molecule": "H2O", "view": "story", "at": 0},
+                  'O uses four sp³ hybrids: two hold lone pairs and two bond to H. Two lone pairs push harder still, so the H–O–H angle closes to 104.5°: a bent molecule. Press Play to watch it happen step by step: the orbital boxes on top and the orbitals below change together.'),
+    "Fig. 4.15": ({"molecule": "C2H4", "view": "story", "at": 0},
+                  'Each C is sp²: three hybrids make σ bonds (two to H, one to the other C) in one plane at 120°. The unhybridised 2p orbitals stand up from that plane and overlap side by side above and below it: one π bond. C=C is one σ plus one π. Press Play to watch it happen step by step: the orbital boxes on top and the orbitals below change together.'),
+    "Fig. 4.16": ({"molecule": "C2H2", "view": "story", "at": 0},
+                  'Each C is sp: two hybrids at 180° make the C–H and C–C σ bonds in a line. The two unhybridised 2p orbitals on each C overlap side by side in two planes at right angles: two π bonds. C≡C is one σ plus two π. Press Play to watch it happen step by step: the orbital boxes on top and the orbitals below change together.'),
     "Fig. 4.17": ({"molecule": "PCl5", "view": "polyhedron", "turn": 20},
                   "P uses five sp³d hybrids. Three equatorial bonds lie in a plane at 120°; two axial bonds stand at 90° to "
                   "it. The axial bonds feel more repulsion, so they are slightly longer and weaker."),
     "Fig. 4.18": ({"molecule": "SF6", "view": "polyhedron", "turn": 20},
                   "S uses six sp³d² hybrids pointing to the corners of an octahedron: every F–S–F angle is 90° (or 180° "
                   "across), and all six S–F bonds are alike."),
-    "Fig. 4.19": ({"view": "pair", "molecule": "He2", "chips": True},
-                  "Two atomic orbitals combine into two molecular orbitals: ψA + ψB (bonding, lower in energy) and ψA − ψB "
-                  "(antibonding, higher). H₂ puts both electrons in σ: bond order 1. Here is He₂: its four electrons fill σ "
-                  "and σ*, so bond order (2 − 2)/2 = 0 and He₂ does not exist. Try H₂⁺ and He₂⁺."),
-    "Fig. 4.20": ({"view": "contours", "row": "2px"},
-                  "Adding the wave functions piles electron density between the nuclei (bonding); subtracting puts a node "
-                  "there (antibonding). Head-on 1s or 2pz overlap gives σ orbitals, round about the axis; side-by-side 2px "
-                  "overlap gives π orbitals, with density above and below the axis."),
+    "Fig. 4.19": ({"view": "lcao", "orbital": "1s", "at": 0},
+                  'Fig. 4.19 shows the energies, Fig. 4.20 the shapes; this view shows both at once, worked out from ψA and ψB. Press Play: far apart the orbitals do not overlap and the two levels stay equal. As the atoms meet, ψA + ψB adds up between the nuclei (density piles up: bonding σ, lower) and ψA − ψB cancels there (a node: antibonding σ*, higher), so the levels split. Tap a level or the chips.'),
+    "Fig. 4.20": ({"view": "lcao", "orbital": "2px", "at": 0},
+                  'Each row of Fig. 4.20 is Fig. 4.19 again for a different pair of atomic orbitals: the same energy diagram, with the shapes beside it. Here they are computed: tap 1s, 2pz or 2px and ψA + ψB or ψA − ψB. Head-on overlap (1s, 2pz) gives σ orbitals, the same all round the axis; side-by-side 2px overlap gives π, with density above and below the axis and none on it. Subtracting always puts a node between the nuclei.'),
     "Fig. 4.21": ({"view": "second_row", "molecule": "O2"},
                   "Fill the MOs in order, two electrons per box, singly first in the π pair (Hund). Bond order = (Nb − Na)/2 "
                   "rises from B₂ (1) to N₂ (3), then falls to Ne₂ (0); bond energy follows it and bond length goes the other "
