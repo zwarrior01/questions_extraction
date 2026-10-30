@@ -707,26 +707,30 @@
             + 'written: the motion shows it. Numbers are worked out as soon as a side is all numbers. A fraction alone '
             + '("12/18", "6ab/3b", "(2+3)/2") is simplified: shared factors light up in one colour and cancel, a number cracks '
             + 'into factors when needed, a factor inside a sum is held back. strategy "decimal" never cancels 10, 100 or 1000 '
-            + 'below the bar: it scales the bottom up to one and writes the decimal (2/10 → 0.2, 3/4 → 75/100 → 0.75).',
+            + 'below the bar: it scales the bottom up to one and writes the decimal (2/10 → 0.2, 3/4 → 75/100 → 0.75). An '
+            + 'improper fraction first becomes a mixed number: the top breaks into copies of the bottom, each copy over the '
+            + 'bottom cancels to 1, and only the proper part is turned into a decimal (7/3 → 2⅓ → 2 + 0.3̄ → 2.3̄). mixed: true '
+            + 'stops at the mixed number in a fraction question.',
         subjects: ['Maths', 'Physics', 'Chemistry'],
         params: {
             equation: { type: 'string', required: true, desc: 'e.g. "x + 7 = 12", "ab + c = d", "v = u + at", or a fraction "12/18"' },
             strategy: { type: 'string', enum: ['fraction', 'decimal'], desc: 'how numbers are simplified (default fraction)' },
             solve: { type: 'string', desc: 'the letter to find (default x)' },
             blocked: { type: 'boolean', desc: 'show a factor trying to leave too early' },
+            mixed: { type: 'boolean', desc: 'end an improper fraction as a mixed number (fraction questions)' },
             at: { type: 'number', min: 0, desc: `Play time, s (${EQ_SEC} s per move)` }
         },
         parts: 'equation',
         example: { equation: 'ab + c = d', solve: 'a', blocked: true },
         validate(p) {
             const e = checkParams(this.params, p);
-            if (!e.length) { try { if (!EQ()) e.push('needs shared/eqmotion.js loaded'); else EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy }); } catch (err) { e.push(err.message); } }
+            if (!e.length) { try { if (!EQ()) e.push('needs shared/eqmotion.js loaded'); else EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed }); } catch (err) { e.push(err.message); } }
             return e;
         },
-        animate: { param: 'at', end: p => (p.at == null ? 0 : EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy }).moves.length * EQ_SEC), label: 't' },
-        compute(p) { const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy }); return { moves: P.moves.map(m => m.kind), steps: P.states.length }; },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed }).moves.length * EQ_SEC), label: 't' },
+        compute(p) { const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed }); return { moves: P.moves.map(m => m.kind), steps: P.states.length }; },
         render(p, id, label) {
-            const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy });
+            const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed });
             const prog = p.at == null ? P.moves.length : p.at / EQ_SEC;
             return EQ().svg(P, prog).replace('<svg ', `<svg data-fig="${esc(id)}" aria-label="${esc(label || p.equation)}" `).replace(' aria-label="equation"', '');
         }

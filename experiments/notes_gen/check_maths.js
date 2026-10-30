@@ -126,9 +126,36 @@ for (let k = 0; k < 400; k++) {
 // decimal questions with a bottom that never makes 10, 100, … end as a repeating decimal (exact value kept)
 [['7/3', '2.3', 1], ['1/6', '0.16', 1], ['5/7', '0.714285', 6], ['2/9', '0.2', 1]].forEach(([t, txt, rec]) => {
     const P = E.plan(t, { strategy: 'decimal' }), f = P.states[P.states.length - 1].L.terms[0].factors[0];
-    ok(P.moves[P.moves.length - 1].kind === 'longdiv' && f.text === txt && f.rec === rec, `${t} decimal: ends ${f.text}~${f.rec}`);
+    ok(P.moves.some(m => m.kind === 'longdiv') && f.text === txt && f.rec === rec, `${t} decimal: ends ${f.text}~${f.rec}`);
 });
-ok(E.plan('3x = 7', { solve: 'x', strategy: 'decimal' }).moves.map(m => m.kind).join() === 'divide,longdiv', '3x = 7 decimal → 2.3 repeating');
+ok(E.plan('3x = 7', { solve: 'x', strategy: 'decimal' }).moves.map(m => m.kind).join() === 'divide,unpack,spread,ones,compute,mixed,longdiv,compute', '3x = 7 decimal → 2⅓ → 2.3 repeating');
+ok(E.plan('7/3', { strategy: 'decimal' }).moves.find(m => m.kind === 'longdiv').n === 1, '7/3: only the proper part 1/3 is divided out');
 ok(E.plan('1/16', { strategy: 'decimal' }).moves.map(m => m.kind).join() === 'scale,decimal', '1/16 scales to 625/10000');
+// improper fractions go through the mixed number: the whole part is the quotient, the proper part is divided alone
+for (let k = 0; k < 120; k++) {
+    const d = 2 + rnd(12), n = d + 1 + rnd(9 * d);
+    [{ strategy: 'decimal' }, { mixed: true }].forEach(o => {
+        const P = E.plan(`${n}/${d}`, o), kinds = P.moves.map(m => m.kind), g = gcdN(n, d), nn = n / g, dd = d / g;
+        P.states.forEach((st, i) => ok(Math.abs(E.value(st, {})[0] - n / d) < 1e-9, `${n}/${d} ${JSON.stringify(o)} state ${i} changed the value`));
+        for (let pp = 0; pp <= P.moves.length; pp += 0.1) { if (/NaN|undefined/.test(E.svg(P, pp))) { ok(false, `${n}/${d} mixed frame NaN at ${pp.toFixed(1)}`); break; } }
+        const pow10 = v => v >= 10 && /^10*$/.test(String(v));
+        if (o.mixed) ok(kinds.includes('unpack') === (nn % dd !== 0), `${n}/${d} mixed: path ${kinds.join()}`);
+        else if (!kinds.includes('unpack') && n % d) {
+            // no mixed number in a decimal question only when the bottom was already 10, 100, …: tenths stay tenths
+            const at = kinds.indexOf('decimal');
+            ok(at >= 0 && !kinds.includes('scale') && pow10(+P.states[at].L.den[0].text), `${n}/${d} decimal: skipped the mixed number (${kinds.join()})`);
+        }
+        if (!kinds.includes('unpack')) return;
+        const u = P.states[kinds.indexOf('unpack')].L, T = +u.terms[0].factors[0].text, D = +u.den[0].text;
+        const ones = P.moves.find(m => m.kind === 'ones'), mixedAt = kinds.indexOf('mixed'), st = P.states[mixedAt + 1].L;
+        ok(ones && ones.pairs.length >= 1, `${n}/${d}: nothing cancelled to 1`);
+        ok(st.terms.length === 2 && +st.terms[0].factors[0].text === Math.floor(T / D) && +st.terms[1].factors[0].text === T % D && st.terms[1].mixed, `${n}/${d}: mixed number ${JSON.stringify(st.terms.map(t => t.factors.map(f => f.text)))}`);
+        if (o.strategy) {
+            const last = P.states[P.states.length - 1].L;
+            const r = LDv.recurring(T % D, D);
+            if (r.pre.length + r.rep.length <= 8) ok(last.terms.length === 1 && !last.den.length && !last.terms[0].den, `${n}/${d} decimal: did not end as one decimal`);
+        }
+    });
+}
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

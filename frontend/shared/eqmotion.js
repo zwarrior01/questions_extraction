@@ -13,8 +13,13 @@
      nocancel    a factor in a sum tries to drop onto its match below; a band from the other term pulls it back
      scale       top and bottom are multiplied by the same number until the bottom is 10, 100 or 1000 (decimal questions)
      decimal     a fraction over 10, 100 or 1000 slides into a decimal
-     longdiv     a fraction whose bottom never scales to a power of 10 is divided out (longdiv.js shows how): 7/3 → 2.3̄;
+     longdiv     a fraction whose bottom never scales to a power of 10 is divided out (longdiv.js shows how): 1/3 → 0.3̄;
                  the repeating digits run on, then fold under one bar
+     unpack      an improper fraction's top breaks into copies of the bottom and what is left: 7/3 → (3 + 3 + 1)/3
+                 (a big quotient is written as one product: 100/3 → (33 × 3 + 1)/3)
+     spread      the bar splits so every piece gets its own copy of the bottom: 3/3 + 3/3 + 1/3
+     ones        every piece that is the bottom over itself cancels to 1 (or q × d / d to q): 1 + 1 + 1/3
+     mixed       the + between the whole number and the proper fraction tucks away: 2 + 1/3 → 2⅓
      compute     numbers merge into their value
 
    Written plainly: "x + 7 = 12", "3x = 12", "ab + c = d", "v = u + at", or an expression alone: "12/18", "(2+3)/2",
@@ -24,7 +29,9 @@
    QXEqMotion.svg(plan, progress)   progress p ∈ [0, moves.length]: integer p rests on states[p]; p = i + u plays move i
    QXEqMotion.value(state, vars)    → [left, right] (right is null for an expression); every state keeps the value
    Strategies: 'fraction' cancels to lowest terms; 'decimal' never cancels a power of 10 below the bar, scales the bottom
-   up to one, then writes the decimal (2/10 → 0.2, 3/4 → 75/100 → 0.75). Runs in the browser and in Node. */
+   up to one, then writes the decimal (2/10 → 0.2, 3/4 → 75/100 → 0.75). An improper fraction first becomes a mixed
+   number, and only its proper part is turned into a decimal (7/3 → 2⅓ → 2 + 0.3̄ → 2.3̄). {mixed: true} stops at the
+   mixed number in a fraction question. Runs in the browser and in Node. */
 (function (root) {
     'use strict';
     const C = { ink: '#22357A', faint: '#9AA3B5', paper: '#FFF8DC', tile: '#E3EBFA', tileEdge: '#C9D6F0', move: '#B7791F',
@@ -97,7 +104,23 @@
     // (a product) each become one number
     function compute(e, k) {
         const n = clone(e), s = n[k];
-        const one = () => { const v = s.terms.reduce((a, t) => a + t.sign * prod(t.factors), 0); return [{ id: `t${++uid}`, sign: v < 0 ? -1 : 1, factors: [fac(fmt(Math.abs(v)))] }]; };
+        const one = (ts = s.terms) => {
+            if (ts.some(t => t.factors.some(f => f.frac)) && ts.every(t => t.factors.length === 1)) {
+                // 2 + 0.3̄: add exactly as fractions, then write the decimal again
+                let N = 0, Dn = 1;
+                ts.forEach(t => { const f = t.factors[0], [a, b] = f.frac || [Number(f.text), 1]; N = N * b + t.sign * a * Dn; Dn *= b; const g = gcd(N, Dn); N /= g; Dn /= g; });
+                return [{ id: `t${++uid}`, sign: N < 0 ? -1 : 1, factors: [decFac(Math.abs(N), Dn)] }];
+            }
+            const v = ts.reduce((a, t) => a + t.sign * prod(t.factors), 0);
+            return [{ id: `t${++uid}`, sign: v < 0 ? -1 : 1, factors: [fac(fmt(Math.abs(v)))] }];
+        };
+        if (!s.den.length && s.terms.some(hasDen)) {
+            // whole numbers merge; the fraction beside them waits
+            const w = s.terms.filter(t => !hasDen(t)), i0 = s.terms.indexOf(w[0]);
+            s.terms = s.terms.filter(t => hasDen(t));
+            s.terms.splice(i0, 0, one(w)[0]);
+            return n;
+        }
         if (!s.den.length) { s.terms = one(); return n; }
         if (s.terms.length > 1 || s.terms[0].factors.length > 1) s.terms = one();
         if (s.den.length > 1) s.den = [fac(fmt(prod(s.den)))];
@@ -117,27 +140,73 @@
         if (t.factors.length > 1) t.factors = t.factors.filter(f => f.text !== '1');
         return n;
     }
-    function scale(e, k, m) {
-        const n = clone(e), s = n[k];
-        s.terms[0].factors[0].text = fmt(Number(s.terms[0].factors[0].text) * m);
-        s.den[0].text = fmt(Number(s.den[0].text) * m);
+    // the fraction a move works on: the whole side over its bar, or one term with its own bar
+    function target(n, k, tid) {
+        const s = n[k];
+        if (!tid) return { t: s.terms[0], den: s.den, done(f) { s.terms = [{ id: `t${++uid}`, sign: s.terms[0].sign, factors: [f] }]; s.den = []; } };
+        const t = s.terms.find(x => x.id === tid);
+        return { t, den: t.den, done(f) { t.factors = [f]; delete t.den; t.mixed = false; } };
+    }
+    function scale(e, k, m, tid) {
+        const n = clone(e), T = target(n, k, tid);
+        T.t.factors[0].text = fmt(Number(T.t.factors[0].text) * m);
+        T.den[0].text = fmt(Number(T.den[0].text) * m);
         return n;
     }
-    function longDecimal(e, k) {
-        const n = clone(e), s = n[k], a = Number(s.terms[0].factors[0].text), d = Number(s.den[0].text), r = recurring(a, d);
-        const f = fac(`${r.int}.${r.pre}${r.rep}`);
-        f.val = a / d;
+    // a fraction as a decimal that remembers its exact value (frac) and how many digits repeat (rec)
+    function decFac(a, d) {
+        const r = recurring(a, d), f = fac(`${r.int}${r.pre + r.rep ? '.' + r.pre + r.rep : ''}`);
+        f.val = a / d; f.frac = [a, d];
         if (r.rep) f.rec = r.rep.length;
-        s.terms = [{ id: `t${++uid}`, sign: s.terms[0].sign, factors: [f] }];
+        return f;
+    }
+    function longDecimal(e, k, tid) {
+        const n = clone(e), T = target(n, k, tid);
+        T.done(decFac(Number(T.t.factors[0].text), Number(T.den[0].text)));
+        return n;
+    }
+    function toDecimal(e, k, tid) {
+        const n = clone(e), T = target(n, k, tid), a = Number(T.t.factors[0].text), d = Number(T.den[0].text), f = fac(fmt(a / d));
+        if (Number.isInteger(a) && Number.isInteger(d)) f.frac = [a, d];
+        T.done(f);
+        return n;
+    }
+    // improper → mixed: the top breaks into copies of the bottom and the rest; then each piece gets its own bar
+    function unpack(e, k, q, r, d) {
+        const n = clone(e), s = n[k], ds = [];
+        const piece = fs => ({ id: `t${++uid}`, sign: 1, factors: fs });
+        const terms = [];
+        if (q <= 4) for (let i = 0; i < q; i++) { const f = fac(d); ds.push(f.id); terms.push(piece([f])); }
+        else { const f = fac(d); ds.push(f.id); terms.push(piece([fac(q), f])); }
+        if (r) terms.push(piece([fac(r)]));
+        s.terms = terms;
+        return { state: n, ds };
+    }
+    function spread(e, k) {
+        const n = clone(e), s = n[k];
+        s.terms.forEach((t, i) => { t.den = i === 0 ? s.den : s.den.map(f => fac(f.text)); });
         s.den = [];
         return n;
     }
-    function toDecimal(e, k) {
-        const n = clone(e), s = n[k], v = Number(s.terms[0].factors[0].text) / Number(s.den[0].text);
-        s.terms = [{ id: `t${++uid}`, sign: s.terms[0].sign, factors: [fac(fmt(v))] }];
-        s.den = [];
+    function onesCancel(e, k) {
+        const n = clone(e), pairs = [];
+        n[k].terms.forEach(t => {
+            if (!t.den || !t.den.length) return;
+            const d = t.den[0], f = t.factors.slice().reverse().find(x => x.text === d.text);
+            if (!f) return;
+            pairs.push({ top: f.id, bot: d.id, term: t.id });
+            t.factors = t.factors.filter(x => x !== f);
+            if (!t.factors.length) t.factors = [fac(1)];
+            delete t.den;
+        });
+        return { state: n, pairs };
+    }
+    function mix(e, k, tid) {
+        const n = clone(e);
+        n[k].terms.find(t => t.id === tid).mixed = true;
         return n;
     }
+    const hasDen = t => !!(t.den && t.den.length);
 
     // simplify one side: merge numbers, show a cancel that is not allowed (a sum on top), split numbers so a shared
     // factor shows, cancel pairs, and for decimal questions scale the bottom up to a power of 10 and write the decimal
@@ -182,6 +251,10 @@
         if (s.terms.length === 1 && allNum(s.den) && ((s.terms[0].factors.length > 1 && allNum(s.terms[0].factors)) || s.den.length > 1)) push({ kind: 'compute', side: k }, compute(e(), k));
         s = e()[k];
         if (!s.den.length || s.terms.length !== 1 || !allNum(s.terms[0].factors) || !allNum(s.den)) return;
+        if (s.terms[0].factors.length === 1 && s.den.length === 1) {
+            const n0 = +s.terms[0].factors[0].text, d0 = +s.den[0].text;
+            if ((decimal ? !isPow10(d0) : opts.mixed) && s.terms[0].sign > 0 && Number.isInteger(n0) && Number.isInteger(d0) && n0 > d0 && n0 % d0) { mixedPath(e, k, n0, d0, decimal, push); return; }
+        }
         if (decimal) {
             const d = +s.den[0].text, p = POW10.find(q => q % d === 0), top = +s.terms[0].factors[0].text;
             if (p && p !== d) push({ kind: 'scale', side: k, by: p / d }, scale(e(), k, p / d));
@@ -191,6 +264,31 @@
                 if (r.pre.length + r.rep.length <= 8) push({ kind: 'longdiv', side: k, n: top, d, rep: r.rep, pre: r.pre }, longDecimal(e(), k));
             }
         }
+    }
+
+    // 7/3 → (3 + 3 + 1)/3 → 3/3 + 3/3 + 1/3 → 1 + 1 + 1/3 → 2 + 1/3 → 2⅓; for decimals the proper part 1/3 alone is
+    // turned into a decimal (scaled, or divided out) and joins the whole number: 2.3̄
+    function mixedPath(e, k, n0, d0, decimal, push) {
+        const q = Math.floor(n0 / d0), r = n0 % d0, s = e()[k];
+        const u = unpack(e(), k, q, r, d0);
+        push({ kind: 'unpack', side: k, id: s.terms[0].factors[0].id, ds: u.ds }, u.state);
+        push({ kind: 'spread', side: k, from: s.den[0].id }, spread(e(), k));
+        const oc = onesCancel(e(), k);
+        push({ kind: 'ones', side: k, pairs: oc.pairs }, oc.state);
+        if (e()[k].terms.filter(t => !hasDen(t)).length > 1) push({ kind: 'compute', side: k }, compute(e(), k));
+        const ft = e()[k].terms.find(hasDen);
+        push({ kind: 'mixed', side: k, term: ft.id }, mix(e(), k, ft.id));
+        if (!decimal) return;
+        const p = POW10.find(x => x % d0 === 0);
+        if (p) {
+            if (p !== d0) push({ kind: 'scale', side: k, by: p / d0, term: ft.id }, scale(e(), k, p / d0, ft.id));
+            push({ kind: 'decimal', side: k, term: ft.id }, toDecimal(e(), k, ft.id));
+        } else {
+            const rr = recurring(r, d0);
+            if (rr.pre.length + rr.rep.length > 8) return;
+            push({ kind: 'longdiv', side: k, term: ft.id, n: r, d: d0, rep: rr.rep, pre: rr.pre }, longDecimal(e(), k, ft.id));
+        }
+        push({ kind: 'compute', side: k }, compute(e(), k));
     }
 
     // equations: move the other terms across, then the factors that multiply the unknown, simplifying the other side
@@ -222,7 +320,7 @@
     }
     function value(e, vars) {
         const val = f => (f.num ? fv(f) : vars[f.text]);
-        const side = s => s.terms.reduce((a, t) => a + t.sign * t.factors.reduce((p, f) => p * val(f), 1), 0) / s.den.reduce((p, f) => p * val(f), 1);
+        const side = s => s.terms.reduce((a, t) => a + t.sign * t.factors.reduce((p, f) => p * val(f), 1) / (t.den || []).reduce((p, f) => p * val(f), 1), 0) / s.den.reduce((p, f) => p * val(f), 1);
         return [side(e.L), e.R ? side(e.R) : null];
     }
 
@@ -245,11 +343,24 @@
         let x = x0;
         const row = [];
         side.terms.forEach((t, i) => {
-            const shown = i > 0 || t.sign < 0, sw = OPW * ts;
-            if (i > 0) x += GAP * ts;
-            row.push({ id: `${t.id}:s`, text: t.sign < 0 ? '−' : '+', cx: x + sw / 2, y: ty, size: ts, op: shown ? 1 : 0, sign: t.sign, term: t.id, kind: 'sign' });
+            const shown = (i > 0 && !t.mixed) || t.sign < 0, sw = OPW * ts;
+            if (i > 0) x += t.mixed ? 0.26 * ts : GAP * ts;
+            row.push({ id: `${t.id}:s`, text: t.sign < 0 ? '−' : '+', cx: x + (shown ? sw / 2 : 0), y: ty, size: ts, op: shown ? 1 : 0, sign: t.sign, term: t.id, kind: 'sign' });
             if (shown) x += sw + GAP * ts;
             const tx0 = x;
+            if (hasDen(t) && !fr) {
+                // a fraction of its own: top and bottom centred on its bar
+                const fs = s * 0.86, nrow = [], drow = [];
+                const nw = factorRow(t.factors, 0, y0 - 0.56 * s, fs, nrow, { term: t.id });
+                const dw = factorRow(t.den, 0, y0 + 0.98 * s, fs, drow, { term: t.id, kind: 'den' });
+                const bw = Math.max(nw, dw) + 0.3 * s;
+                nrow.forEach(it => { it.cx += x + (bw - nw) / 2; row.push(it); });
+                drow.forEach(it => { it.cx += x + (bw - dw) / 2; row.push(it); });
+                out.bars[t.id] = { x1: x, x2: x + bw, y: y0 - 0.3 * s };
+                out.tiles.push({ id: t.id, side: key, x: x - 0.1 * s, y: y0 - 1.3 * s, w: bw + 0.2 * s, h: 2.5 * s });
+                x += bw;
+                return;
+            }
             x = factorRow(t.factors, x, ty, ts, row, { term: t.id });
             out.tiles.push({ id: t.id, side: key, x: tx0 - 0.14 * ts, y: ty - 0.86 * ts, w: x - tx0 + 0.28 * ts, h: 1.12 * ts });
         });
@@ -329,6 +440,11 @@
         return g + glyph(a, { x: tx, y: ty, color: C.move, weight: 700 });
     }
 
+    // the top, bottom and bar a move works on (the side's fraction, or one term's)
+    function picked(st, m) {
+        const s = st[m.side], t = m.term ? s.terms.find(x => x.id === m.term) : s.terms[0], den = m.term ? t.den : s.den;
+        return { topId: t.factors[0].id, botId: den[0].id, bk: m.term || m.side };
+    }
     function svg(P, progress, opts = {}) {
         const W = opts.width || 640, H = opts.height || 340, s = opts.size || 56, y0 = opts.y || 262, beamY = opts.beamY || 104;
         const n = P.moves.length, p = clamp(progress, 0, n);
@@ -340,8 +456,11 @@
         // the trail: the two steps before this one, small and faded at the top (a try that changed nothing is not repeated)
         const done = p >= n ? n : i + (raw >= 1 ? 1 : 0), trail = [];
         for (let k = done - 1; k >= 0 && trail.length < 2; k--) if (!(k > 0 && /blocked|nocancel/.test(P.moves[k - 1].kind))) trail.unshift(k);
-        trail.forEach((k, j) => { body += staticState(P.states[k], W, 30 + j * 34 + (trail.length === 1 ? 34 : 0), 24, j === trail.length - 1 ? 0.8 : 0.5); });
-        if (!P.expr) body += beam(lerp(A.eqX, B.eqX, e), beamY);
+        // fractions are taller: the trail spreads out, and the beam steps down to make room
+        const tall = trail.length > 1 && trail.some(k => ['L', 'R'].some(sd => P.states[k][sd] && (P.states[k][sd].den.length || P.states[k][sd].terms.some(hasDen))));
+        const gapT = tall ? 52 : 34, beamAt = tall && !opts.beamY ? beamY + 26 : beamY;
+        trail.forEach((k, j) => { body += staticState(P.states[k], W, 30 + j * gapT + (trail.length === 1 ? 34 : 0), tall ? 20 : 24, j === trail.length - 1 ? 0.8 : 0.5); });
+        if (!P.expr) body += beam(lerp(A.eqX, B.eqX, e), beamAt);
         if (!m || p >= n) return wrap(W, H, body + still(n ? B : A));
 
         const arcH = opts.arc || 76, arcY = v => -arcH * 4 * v * (1 - v);
@@ -410,10 +529,35 @@
                 if (!b) return;
                 g += glyph(b, { x: lerp(a.cx, b.cx, late), y: lerp(a.y, b.y, late), op: clamp((raw - 0.2) / 0.3, 0, 1), color: id === ib ? C.pair : C.ink, weight: id === ib ? 700 : null });
             });
-        } else if (m.kind === 'cancel') {
+        } else if (m.kind === 'unpack') {
+            // the top cracks into copies of the bottom (coloured like it) and what is left
+            const a = A.items[m.id], den = A.items[P.states[i][m.side].den[0].id], late = ease(clamp((raw - 0.2) / 0.6, 0, 1));
+            A.tiles.forEach(t => { if (!B.tiles.some(x => x.id === t.id)) g += tileSvg(t, { op: 1 - late }); });
+            B.tiles.forEach(t => { if (!A.tiles.some(x => x.id === t.id)) g += tileSvg(t, { op: late }); });
+            g += glideAll(A, B, late, id => id === m.id);
+            g += allBars(A, B, late);
+            g += glyph(a, { op: 1 - clamp(raw / 0.35, 0, 1), scale: 1 + 0.2 * clamp(raw / 0.35, 0, 1) });
+            const lit = clamp((raw - 0.3) / 0.3, 0, 1);
+            if (lit > 0) g += glyph(den, { color: C.pair, weight: 700, op: lit });
+            Object.values(B.items).forEach(b => {
+                if (A.items[b.id]) return;
+                const isD = m.ds.includes(b.id);
+                g += glyph(b, { x: lerp(a.cx, b.cx, late), y: lerp(a.y, b.y, late), op: b.op * clamp((raw - 0.15) / 0.3, 0, 1), color: isD ? C.pair : C.ink, weight: isD ? 700 : null });
+            });
+        } else if (m.kind === 'spread') {
+            // the bar splits under every piece, and copies of the bottom slide out to sit under each one
+            const from = A.items[m.from];
+            g += glideAll(A, B, e);
+            Object.values(B.items).forEach(b => { if (!A.items[b.id]) g += glyph(b, { x: lerp(from.cx, b.cx, e), y: lerp(from.y, b.y, e), size: lerp(from.size, b.size, e), op: clamp(raw * 4, 0, 1), color: raw < 1 ? C.move : C.ink, weight: raw < 1 ? 700 : null }); });
+            Object.keys(B.bars).forEach(key => { g += barSvg(lerpBar(A.bars[key] || A.bars[m.side], B.bars[key], e)); });
+        } else if (m.kind === 'mixed') {
+            g += glideAll(A, B, e);
+            g += allBars(A, B, e);
+        } else if (m.kind === 'cancel' || m.kind === 'ones') {
             // the pair lights up in one colour, both glide towards the bar, a slash crosses each, and they fade; the
-            // rest closes up after they have gone
-            const k = m.side, bar = A.bars[k], gone = [m.top, m.bot].filter(Boolean);
+            // rest closes up after they have gone. "ones": every piece that is the bottom over itself, at once
+            const k = m.side, prs = m.pairs || [{ top: m.top, bot: m.bot, term: k }], gone = [].concat(...prs.map(q => [q.top, q.bot])).filter(Boolean);
+            const barOf = id => A.bars[(prs.find(q => q.top === id || q.bot === id) || {}).term];
             const close = ease(clamp((raw - 0.62) / 0.38, 0, 1)), meet = ease(clamp(raw / 0.6, 0, 1)), fade = clamp((raw - 0.42) / 0.25, 0, 1);
             A.tiles.forEach(t => { const tb = B.tiles.find(x => x.id === t.id); if (tb) g += lerpTile(t, tb, close); });
             Object.values(A.items).forEach(a => {
@@ -423,7 +567,7 @@
                 else g += glyph(a, { op: a.op * (1 - fade) });   // a × that loses its neighbour fades with the pair
             });
             gone.forEach(id2 => {
-                const a = A.items[id2], ty = bar ? lerp(a.y, a.kind === 'den' ? bar.y + a.size * 0.95 : bar.y - a.size * 0.25, meet * 0.5) : a.y;
+                const a = A.items[id2], bar = barOf(id2), ty = bar ? lerp(a.y, a.kind === 'den' ? bar.y + a.size * 0.95 : bar.y - a.size * 0.25, meet * 0.5) : a.y;
                 if (fade < 1) {
                     g += `<rect x="${n1(a.cx - a.size * 0.42)}" y="${n1(ty - a.size * 0.8)}" width="${n1(a.size * 0.84)}" height="${n1(a.size * 0.98)}" rx="8" style="fill:${C.pairBg}" opacity="${n1(meet * (1 - fade) * 100) / 100}"/>`;
                     g += glyph(a, { y: ty, color: C.pair, weight: 700, op: 1 - fade });
@@ -435,7 +579,7 @@
             g += allBars(A, B, close);
         } else if (m.kind === 'scale') {
             // the same × on top and bottom, then both numbers change; the new bottom (10, 100, 1000) glows
-            const k = m.side, side = P.states[i][k], topId = side.terms[0].factors[0].id, botId = side.den[0].id;
+            const k = m.side, { topId, botId } = picked(P.states[i], m);
             const tag = clamp(raw / 0.25, 0, 1) * (1 - clamp((raw - 0.8) / 0.2, 0, 1)), swap = clamp((raw - 0.35) / 0.3, 0, 1);
             g += glideAll(A, B, ease(clamp((raw - 0.35) / 0.4, 0, 1)), id => id === topId || id === botId);
             [topId, botId].forEach(id => {
@@ -447,23 +591,24 @@
             g += allBars(A, B, e);
         } else if (m.kind === 'decimal') {
             // over a power of ten: the bottom and the bar fold away and the top slides into its decimal form
-            const k = m.side, side = P.states[i][k], topId = side.terms[0].factors[0].id, botId = side.den[0].id;
+            const k = m.side, { topId, botId, bk } = picked(P.states[i], m);
             const res = Object.values(B.items).find(b => !A.items[b.id] && b.kind === 'f');
             g += glideAll(A, B, e, id => id === topId || id === botId);
             const a = A.items[topId], d = A.items[botId];
             g += glyph(a, { x: lerp(a.cx, res.cx, e), y: lerp(a.y, res.y, e), size: lerp(a.size, res.size, e), op: 1 - clamp((raw - 0.45) / 0.3, 0, 1) });
-            g += glyph(d, { y: lerp(d.y, A.bars[k].y, e), op: 1 - clamp(raw / 0.5, 0, 1), color: C.dec, weight: 700 });
-            g += barSvg(A.bars[k], C.dec, 2.4, 1 - clamp(raw / 0.6, 0, 1));
+            g += glyph(d, { y: lerp(d.y, A.bars[bk].y, e), op: 1 - clamp(raw / 0.5, 0, 1), color: C.dec, weight: 700 });
+            g += barSvg(A.bars[bk], C.dec, 2.4, 1 - clamp(raw / 0.6, 0, 1));
+            Object.keys(B.bars).forEach(key => { if (key !== bk) g += barSvg(lerpBar(A.bars[key], B.bars[key], e)); });
             g += glyph(res, { op: clamp((raw - 0.45) / 0.3, 0, 1), color: C.dec, weight: 700 });
         } else if (m.kind === 'longdiv') {
             // the fraction folds away into its decimal; the repeating digits run on as ghosts, then fold back under one bar
-            const k = m.side, side = P.states[i][k], topId = side.terms[0].factors[0].id, botId = side.den[0].id;
+            const k = m.side, { topId, botId, bk } = picked(P.states[i], m);
             const res = Object.values(B.items).find(b => !A.items[b.id] && b.kind === 'f');
             g += glideAll(A, B, ease(clamp(raw / 0.4, 0, 1)), id => id === topId || id === botId);
             const a = A.items[topId], d = A.items[botId], fold = ease(clamp(raw / 0.4, 0, 1));
             g += glyph(a, { x: lerp(a.cx, res.cx, fold), y: lerp(a.y, res.y, fold), size: lerp(a.size, res.size, fold), op: 1 - clamp((raw - 0.1) / 0.2, 0, 1) });
-            g += glyph(d, { y: lerp(d.y, A.bars[k].y, fold), op: 1 - clamp(raw / 0.3, 0, 1), color: C.dec, weight: 700 });
-            g += barSvg(A.bars[k], C.dec, 2.4, 1 - clamp(raw / 0.4, 0, 1));
+            g += glyph(d, { y: lerp(d.y, A.bars[bk].y, fold), op: 1 - clamp(raw / 0.3, 0, 1), color: C.dec, weight: 700 });
+            g += barSvg(A.bars[bk], C.dec, 2.4, 1 - clamp(raw / 0.4, 0, 1));
             const shown = clamp((raw - 0.3) / 0.15, 0, 1), barGrow = ease(clamp((raw - 0.7) / 0.25, 0, 1));
             g += glyph(res, { op: shown, color: C.dec, weight: 700, barGrow, barOp: barGrow > 0 ? 1 : 0 });
             if (m.rep) {
@@ -481,7 +626,7 @@
             const k = m.side, st = P.states[i][k];
             const inSide = it => (it.term && st.terms.some(t => t.id === it.term)) || st.den.some(f => it.id.startsWith(f.id));
             const gone = Object.values(A.items).filter(it => !B.items[it.id] && inSide(it)), res = Object.values(B.items).filter(it => !A.items[it.id]);
-            A.tiles.forEach(t => { const tb = B.tiles.find(x => x.id === t.id); if (tb) g += lerpTile(t, tb, e); });
+            A.tiles.forEach(t => { const tb = B.tiles.find(x => x.id === t.id); g += tb ? lerpTile(t, tb, e) : tileSvg(t, { op: 1 - clamp(raw / 0.5, 0, 1) }); });
             Object.values(A.items).forEach(it => {
                 if (gone.includes(it)) {
                     const r = res.find(q => q.kind === (it.kind === 'den' ? 'den' : 'f')) || res[0];
