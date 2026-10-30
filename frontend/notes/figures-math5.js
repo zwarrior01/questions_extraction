@@ -506,7 +506,7 @@
                 if (fly) fly = `<span class="ws-fly" data-from="${escH(fly[0])}" data-to="${escH(fly[1])}" data-u="${clamp(fly[2], 0, 1).toFixed(3)}" data-hint="${escH((/(\d+)(?!.*\d)/.exec(fly[3]) || [])[1] || '')}">${wsText(`$${fly[3]}$`)}</span>`;
             }
             const head = q.problem ? `<p class="ws-q">${wsText(q.problem, qMarks)}</p>` : '';
-            return `<div data-fig="${escH(id)}" class="fig-steps" role="group" aria-label="${escH(label)}">${head}<ol class="ws-list">${items}</ol>${pic}${fly}</div>`;
+            return `<div data-fig="${escH(id)}" class="fig-steps" role="group" aria-label="${escH(label)}">${head}<div class="ws-body"><ol class="ws-list">${items}</ol></div>${pic}${fly}</div>`;
         },
         // the copy in flight is placed between the two spots on the page, eased, and swells a little on the way
         afterPaint(el) {

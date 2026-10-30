@@ -379,8 +379,16 @@ body.rn-on .mk-ul { text-decoration: none; }
 .fig-steps .ws-pic { margin-top: 10px; }
 .fig-steps .ws-pic svg { width: 100%; height: auto; max-height: 42vh; display: block; }
 .example.ex-play .fig-live { max-width: none; }
-/* a played example fills the screen while it plays, like the solution page */
-.example.ex-play .fl-pin { min-height: var(--fl-room, 80vh); }
+/* a played example fills the screen while it plays, like the solution page: exactly one screen tall, the question on
+   top, the picture always in view at the bottom, and the steps between (older steps slide off the top when room runs out) */
+.example.ex-play .fl-pin { height: var(--fl-room, 80vh); display: flex; flex-direction: column; }
+.example.ex-play .fl-pin > .fl-art { flex: 1 1 auto; min-height: 0; }
+.example.ex-play .fl-pin > .fl-hint { flex: none; }
+.example.ex-play .fl-pin .fig-steps { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+.example.ex-play .fl-pin .ws-q { flex: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.example.ex-play .fl-pin .ws-body { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.example.ex-play .fl-pin .ws-pic { flex: none; }
+.example.ex-play .fl-pin .ws-pic svg { max-height: calc(var(--fl-room, 80vh) * 0.5); }
 .fig-steps { position: relative; }
 .fig-steps .ws-q { font-weight: 700; margin: 0 0 10px; }
 .fig-steps .ws-src, .fig-steps .ws-dst { border-radius: 6px; transition: background .2s ease; }
