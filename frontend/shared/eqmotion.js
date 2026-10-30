@@ -13,6 +13,10 @@
      nocancel    a factor in a sum tries to drop onto its match below; a band from the other term pulls it back
      scale       top and bottom are multiplied by the same number until the bottom is 10, 100 or 1000 (decimal questions)
      decimal     a fraction over 10, 100 or 1000 slides into a decimal
+     undivide    the bar under the unknown's side crosses "=" as ×: (x + 3)/2 = 5 → x + 3 = 5 × 2
+     negate      −x = … : both sides change sign
+     A term crossing into a side with a fraction stays beside it (5 crossing into a/b gives a/b − 5); dividing a side
+     that holds fractions divides every term. A sum below a bar is refused: write (x + 3)/2.
      longdiv     a fraction whose bottom never scales to a power of 10 is divided out (longdiv.js shows how): 1/3 → 0.3̄;
                  the repeating digits run on, then fold under one bar
      unpack      an improper fraction's top breaks into copies of the bottom and what is left: 7/3 → (3 + 3 + 1)/3
@@ -68,7 +72,9 @@
     }
     function parseSide(raw) {
         const s = raw.replace(/\s+/g, '').replace(/−/g, '-').replace(/[×·*]/g, '');
-        const k = topLevelSlash(s), top = strip(k < 0 ? s : s.slice(0, k)), den = k < 0 ? [] : facsOf(strip(s.slice(k + 1)));
+        const k = topLevelSlash(s), top = strip(k < 0 ? s : s.slice(0, k)), below = k < 0 ? '' : strip(s.slice(k + 1));
+        if (/[+-]/.test(below)) throw new Error(`"${raw.trim()}": a fraction bar covers its whole side; write a sum as (top)/(product), e.g. (x + 3)/2`);
+        const den = k < 0 ? [] : facsOf(below);
         const parts = top.match(/[+-]?[^+-]+/g) || [];
         return { terms: parts.map(p => ({ id: `t${++uid}`, sign: p[0] === '-' ? -1 : 1, factors: facsOf(p.replace(/^[+-]/, '')) })), den };
     }
@@ -86,10 +92,17 @@
     const fmt = v => String(Math.round(v * 1e9) / 1e9);
 
     /* ---------------------------------------------------------------- moves (each returns the next state) */
+    // a side over one bar → each term over its own copy of the bar (a/b and (a + c)/b = a/b + c/b)
+    function barToTerms(side) {
+        if (!side.den.length) return;
+        side.terms.forEach((t, i) => { t.den = (t.den || []).concat(i === 0 ? side.den : side.den.map(f => fac(f.text))); });
+        side.den = [];
+    }
     function transpose(e, termId) {
         const n = clone(e), k = n.L.terms.some(t => t.id === termId) ? 'L' : 'R', i = n[k].terms.findIndex(t => t.id === termId);
         const [t] = n[k].terms.splice(i, 1);
         t.sign = -t.sign;
+        barToTerms(n[other(k)]);   // 5 crossing into a/b gives a/b − 5, never (a − 5)/b
         n[other(k)].terms.push(t);
         return n;
     }
@@ -97,7 +110,24 @@
         const n = clone(e), k = n.L.terms.some(t => t.factors.some(f => f.id === facId)) ? 'L' : 'R';
         const t = n[k].terms.find(tt => tt.factors.some(f => f.id === facId));
         const [f] = t.factors.splice(t.factors.findIndex(x => x.id === facId), 1);
-        n[other(k)].den.push(f);
+        const o = n[other(k)], put = (list, g) => (g.num && list.some(x => !x.num) ? list.unshift(g) : list.push(g));
+        if (o.terms.some(hasDen)) o.terms.forEach((tt, i) => { tt.den = tt.den || []; put(tt.den, i === 0 ? f : fac(f.text)); });   // a/b − 3 over 2 → a/(2b) − 3/2
+        else put(o.den, f);
+        return n;
+    }
+    // (x + 3)/2 = 5 → x + 3 = 5 × 2: the bar's factors cross "=" and multiply every term of the other side
+    function undivide(e) {
+        const n = clone(e), fs = n.L.den;
+        n.L.den = [];
+        n.R.terms.forEach((t, i) => fs.forEach(f => { const g2 = i === 0 ? f : fac(f.text); if (g2.num && t.factors.some(x => !x.num)) t.factors.unshift(g2); else t.factors.push(g2); }));   // 3a, not a3
+        return n;
+    }
+    // −x = … : both sides change sign
+    function negate(e) {
+        const n = clone(e);
+        ['L', 'R'].forEach(k => n[k].terms.forEach(t => { t.sign = -t.sign; }));
+        const R0 = n.R.terms, i = R0.findIndex(t => t.sign > 0);
+        if (i > 0) R0.unshift(...R0.splice(i, 1));   // 5 − a/b, not −a/b + 5
         return n;
     }
     // numbers merge: a side without a bar becomes one number; with a bar, the top (a sum, or a product) and the bottom
@@ -213,7 +243,7 @@
     function simplify(e, k, opts, push) {
         let s = e()[k];
         if (!s.den.length) {
-            if (s.terms.length > 1 && s.terms.every(t => allNum(t.factors))) push({ kind: 'compute', side: k }, compute(e(), k));
+            if ((s.terms.length > 1 || s.terms[0].factors.length > 1) && s.terms.every(t => allNum(t.factors)) && !s.terms.some(hasDen)) push({ kind: 'compute', side: k }, compute(e(), k));
             return;
         }
         if (opts.blocked !== false && s.terms.length > 1) {
@@ -310,11 +340,18 @@
                 push({ kind: 'blocked', id: extra[extra.length - 1].id, holder: others[0].id }, e);
                 continue;
             }
+            if (L.den.length && !sideHas({ terms: [], den: [] }, v)) {   // the bar under the unknown's side crosses first, as ×
+                push({ kind: 'undivide', ids: L.den.map(f => f.id) }, undivide(e));
+                const R0 = e.R;
+                if (R0.terms.every(t => allNum(t.factors)) && allNum(R0.den) && !R0.terms.some(hasDen)) simplify(cur, 'R', Object.assign({}, opts, { blocked: false }), push);
+                continue;
+            }
             if (others.length) { const t = others[others.length - 1]; push({ kind: 'transpose', id: t.id }, transpose(e, t.id)); }
             else if (extra.length) { const f = extra[0]; push({ kind: 'divide', id: f.id }, divide(e, f.id)); }
+            else if (mine.sign < 0) { push({ kind: 'negate' }, negate(e)); break; }
             else break;
             const R = e.R;
-            if (R.terms.every(t => allNum(t.factors)) && allNum(R.den) && (R.terms.length > 1 || R.den.length)) simplify(cur, 'R', Object.assign({}, opts, { blocked: false }), push);
+            if (R.terms.every(t => allNum(t.factors)) && allNum(R.den) && !R.terms.some(hasDen) && (R.terms.length > 1 || R.den.length)) simplify(cur, 'R', Object.assign({}, opts, { blocked: false }), push);
         }
         return { text, solve: v, states, moves };
     }
@@ -501,6 +538,8 @@
                 g += barSvg(old ? lerpBar(old, bar, e) : { x1: bar.x1, x2: bar.x1 + (bar.x2 - bar.x1) * grow, y: bar.y }, C.div, 3);
             }
             if (A.bars[other(k)]) g += barSvg(lerpBar(A.bars[other(k)], B.bars[other(k)], e));
+            Object.keys(B.bars).forEach(key => { if (key !== 'L' && key !== 'R') g += barSvg(A.bars[key] ? lerpBar(A.bars[key], B.bars[key], e) : B.bars[key]); });
+            Object.values(B.items).forEach(b => { if (!A.items[b.id] && b.id !== m.id) g += glyph(b, { op: clamp((raw - 0.5) / 0.4, 0, 1), color: C.div, weight: 700 }); });
         } else if (m.kind === 'blocked') {
             g += heldBack(A, m, raw, A.eqX + 30, A.items[m.id].y - 88);
         } else if (m.kind === 'nocancel') {
@@ -550,6 +589,29 @@
             g += glideAll(A, B, e);
             Object.values(B.items).forEach(b => { if (!A.items[b.id]) g += glyph(b, { x: lerp(from.cx, b.cx, e), y: lerp(from.y, b.y, e), size: lerp(from.size, b.size, e), op: clamp(raw * 4, 0, 1), color: raw < 1 ? C.move : C.ink, weight: raw < 1 ? 700 : null }); });
             Object.keys(B.bars).forEach(key => { g += barSvg(lerpBar(A.bars[key] || A.bars[m.side], B.bars[key], e)); });
+        } else if (m.kind === 'undivide') {
+            g += glideAll(A, B, e, id => m.ids.includes(id));
+            g += allBars(A, B, e);
+            m.ids.forEach(fid => {
+                const a = A.items[fid], b = B.items[fid];
+                if (!a || !b) return;
+                const x = lerp(a.cx, b.cx, e), y = lerp(a.y, b.y, e) + arcY(e) * 1.3, crossed = x > A.eqX, near = 1 - clamp(Math.abs(x - A.eqX) / 40, 0, 1);
+                g += glyph({ text: crossed ? '×' : '÷', size: a.size * 0.7, op: 1, cx: 0, y: 0 }, { x: x - a.size * 0.62, y: y - a.size * 0.1, op: clamp(raw * 6, 0, 1) * (crossed ? clamp((0.85 - raw) * 5, 0, 1) : 1), color: crossed ? C.times : C.div, weight: 700, scale: 1 + 0.4 * near });
+                g += glyph(a, { x, y, size: lerp(a.size, b.size, e), color: crossed ? C.times : C.move, weight: 700 });
+            });
+            Object.values(B.items).forEach(b => { if (!A.items[b.id] && !m.ids.includes(b.id)) g += glyph(b, { op: b.op * clamp((raw - 0.5) / 0.4, 0, 1), color: b.kind === 'x' ? C.ink : C.times, weight: 700 }); });
+        } else if (m.kind === 'negate') {
+            g += glideAll(A, B, e, id => /:s$/.test(id));
+            g += allBars(A, B, e);
+            Object.values(A.items).forEach(a => {
+                if (a.kind !== 'sign') return;
+                const b = B.items[a.id];
+                if (!b) return;
+                const flip = clamp((raw - 0.3) / 0.4, 0, 1), x = lerp(a.cx, b.cx, e), y = lerp(a.y, b.y, e);
+                const visA = a.op > 0.5 || a.sign < 0, visB = b.op > 0.5 || b.sign < 0;
+                if (visA) g += glyph(a, { x, y, op: 1 - flip, color: a.sign > 0 ? C.plus : C.minus, weight: 700 });
+                if (visB) g += glyph(b, { x, y, op: flip, color: b.sign > 0 ? C.plus : C.minus, weight: 700, scale: 1 + 0.3 * Math.sin(flip * Math.PI) });
+            });
         } else if (m.kind === 'mixed') {
             g += glideAll(A, B, e);
             g += allBars(A, B, e);

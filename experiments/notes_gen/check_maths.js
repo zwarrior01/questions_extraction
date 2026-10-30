@@ -327,5 +327,17 @@ ok(F.compute('hcf_lcm', { a: 6, b: 72, c: 120 }).hcf === 6 && F.compute('hcf_lcm
 ok(F.validate('prime_proof', { show: 'square_divides', a: 6, p: 5 }).length > 0, 'square_divides refuses a prime that does not divide a');
 [2, 3, 5, 7, 11, 13].forEach(n => frames('prime_proof', { show: 'sqrt_irrational', n }, 7.6, `sqrt ${n}`));
 ok(F.validate('prime_proof', { show: 'sqrt_irrational', n: 4 }).length > 0, 'sqrt_irrational refuses 4');
+// equations with fractions: a term crossing into a fraction side stays beside it; a bar under x crosses as ×;
+// a leftover minus is flipped. Every state keeps the value, and x ends alone and positive
+const FQ = [['5 - x = a/b', { a: 7, b: 2 }, 5 - 3.5], ['3x = a/b', { a: 7, b: 2 }, 7 / 6], ['3 + 2x = a/b', { a: 7, b: 2 }, 0.25], ['(x + 3)/2 = 5', {}, 7], ['x/4 = 3', {}, 12],
+    ['(2x - 1)/3 = a', { a: 5 }, 8], ['7 - x = 3', {}, 4], ['a - bx = c', { a: 10, b: 2, c: 4 }, 3], ['(x - 2)/5 = 3', {}, 17]];
+for (let k = 0; k < 30; k++) { const m = 2 + rnd(6), x = rnd(20), c = rnd(9); FQ.push([`(x + ${c})/${m} = ${(x + c) / m}`, {}, x]); FQ.push([`${c + x} - x = ${c}`, {}, x]); }
+FQ.forEach(([eq, vals, xv]) => {
+    const P = E.plan(eq, { solve: 'x' }), last = P.states[P.states.length - 1].L, vv = Object.assign({ x: xv }, vals);
+    P.states.forEach((st, i) => { const [l, r] = E.value(st, vv); ok(Math.abs(l - r) < 1e-9, `${eq} state ${i}: ${l} vs ${r}`); });
+    ok(last.terms.length === 1 && last.terms[0].sign > 0 && last.terms[0].factors.length === 1 && last.terms[0].factors[0].text === 'x' && !last.den.length && !last.terms[0].den, `${eq}: x not alone and positive at the end (${P.moves.map(m => m.kind)})`);
+    for (let pp = 0; pp <= P.moves.length; pp += 0.1) if (/NaN|undefined/.test(E.svg(P, pp))) { ok(false, `${eq} frame NaN`); break; }
+});
+let refused = false; try { E.plan('x/2 + 3 = 5', {}); } catch (e) { refused = true; } ok(refused, 'a sum below a bar is refused');
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
