@@ -11,7 +11,8 @@
        parallelogram_area   the triangle cut off one end slides to the other: a rectangle base × height
        triangle_area        a copy of the triangle turns half a turn and makes a parallelogram: half of base × height
        circle_area          the circle cut into slices unrolls into a near-rectangle πr long and r high
-       pythagoras           four copies of the triangle in a square of side a + b; rearranged, the c² hole becomes a² + b²
+       pythagoras           a square of side a + b holds c² and four triangles; rearranged, it holds a², b² and the
+                            four triangles as two a × b rectangles ((a + b)² = a² + 2ab + b²), so c² = a² + b²
    ========================================================================== */
 (function (root) {
     'use strict';
@@ -34,7 +35,7 @@
     const deg = v => `${Math.round(v * 10) / 10}°`;
 
     const SHOWS = ['angle_measure', 'triangle_angle_sum', 'parallel_transversal', 'parallelogram_area', 'triangle_area', 'circle_area', 'pythagoras'];
-    const ENDS = { angle_measure: 3.6, triangle_angle_sum: 5.2, parallel_transversal: 4.4, parallelogram_area: 4.6, triangle_area: 4.8, circle_area: 5.0, pythagoras: 6.0 };
+    const ENDS = { angle_measure: 3.6, triangle_angle_sum: 5.2, parallel_transversal: 4.4, parallelogram_area: 4.6, triangle_area: 4.8, circle_area: 5.0, pythagoras: 8.8 };
 
     F.register('geometry', {
         title: 'Geometry kit: pieces are cut, slid and turned to show why angle and area facts are true',
@@ -197,10 +198,14 @@
                 const fin = ph(t, 3.9, 4.4);
                 g += say([['Area ≈ ', C.ink], ['π × ' + rr, CA[1]], [' × ', C.ink], [String(rr), CR[1]], [` = π × ${rr}² ≈ ${this.compute(p).area}`, C.good]], fin);
             } else {
-                // a square of side a + b holding four copies of the triangle; slide them and the c² hole becomes a² + b²
-                const a = p.a, b = p.b, S = a + b, U = Math.min(260 / S, 40), x0 = (W - S * U) / 2, y0 = 80, P = (x, y) => [x0 + x * U, y0 + y * U];
-                H = y0 + S * U + 110;
-                const mv = ph(t, 1.6, 3.2);
+                // the whole argument in one square of side a + b:
+                //   before: c² and four triangles fill it            (a + b)² = c² + 4 triangles
+                //   after:  a², b² and two a × b rectangles fill it   (a + b)² = a² + b² + 2 × a × b
+                //   the four triangles are the two rectangles, so c² = a² + b²
+                const a = p.a, b = p.b, S = a + b, U = Math.min(240 / S, 40), x0 = (W - S * U) / 2 + 10, y0 = 96, P = (x, y) => [x0 + x * U, y0 + y * U];
+                H = y0 + S * U + 156;
+                const meet = F.math4.meet, CT = ['#CFFAFE', '#0E7490'];
+                const mv = ph(t, 2.4, 4.0);
                 const tris = [
                     { pts: [[0, 0], [a, 0], [0, b]], d: [0, a] },
                     { pts: [[S, 0], [S, a], [a, 0]], d: [0, 0] },
@@ -208,39 +213,54 @@
                     { pts: [[0, S], [0, b], [b, S]], d: [a, -b] }
                 ];
                 g += rect(x0, y0, S * U, S * U, '#FFFFFF', C.ink, 2.4);
-                const hole = 1 - ph(t, 1.4, 1.7), after = ph(t, 3.2, 3.6);
+                // before: the tilted c² square; "c × c" forms inside it from two of the c sides
+                const hole = 1 - ph(t, 2.1, 2.4), after = ph(t, 4.1, 4.5);
                 g += poly([P(a, 0), P(S, a), P(b, S), P(0, b)], CC[0], CC[1], 2, op2(hole));
-                // each square says where it comes from: its side times its side ("c × c" turns into c²)
-                // the c side of the first triangle (top left) and of the fourth (bottom left) fly in to make c × c
-                const cMid1 = P(a / 2, b / 2), cMid2 = P(b / 2, (b + S) / 2), cen = P(S / 2, S / 2);
-                if (hole > 0) g += `<g${op2(hole)}>${F.math4.meet(t, 0.3, cMid1, cMid2, cen, 'c', 'c', CC[1], CC[1], 'c²', CC[1], 24)}</g>`;
+                if (hole > 0) g += `<g${op2(hole)}>${meet(t, 0.3, P(a / 2, b / 2), P(b / 2, (b + S) / 2), P(S / 2, S / 2), 'c', 'c', CC[1], CC[1], 'c²', CC[1], 24)}</g>`;
+                // after: a² top left, b² bottom right, and two a × b rectangles made of two triangles each
                 g += rect(x0, y0, a * U, a * U, CA[0], CA[1], 2, op2(after)) + rect(x0 + a * U, y0 + a * U, b * U, b * U, CR[0], CR[1], 2, op2(after));
-                let mq = '';
-                if (after > 0) {
-                    // a × a from the a marks above and beside its square; b × b from the b marks below and beside its square
-                    mq += F.math4.meet(t, 3.5, [x0 + a * U / 2, y0 - 16], [x0 - 16, y0 + a * U / 2], [x0 + a * U / 2, y0 + a * U / 2], 'a', 'a', CA[1], CA[1], 'a²', CA[1], Math.min(22, a * U / 3));
-                    mq += F.math4.meet(t, 3.5, [x0 + a * U + b * U / 2, y0 + S * U + 24], [x0 + S * U + 18, y0 + a * U + b * U / 2], [x0 + a * U + b * U / 2, y0 + a * U + b * U / 2], 'b', 'b', CR[1], CR[1], 'b²', CR[1], Math.min(22, b * U / 3));
-                }
-                // and its two sides marked, in its colour, just outside the big square
-                if (after > 0) g += `<g${op2(after)}>${line(x0, y0 - 10, x0 + a * U, y0 - 10, CA[1], 3)}${tx(x0 + a * U / 2, y0 - 16, 'a', { size: 17, anchor: 'middle', weight: 700, color: CA[1] })}`
-                    + `${line(x0 - 10, y0, x0 - 10, y0 + a * U, CA[1], 3)}${tx(x0 - 16, y0 + a * U / 2 + 6, 'a', { size: 17, anchor: 'end', weight: 700, color: CA[1] })}`
-                    + `${line(x0 + a * U, y0 + S * U + 10, x0 + S * U, y0 + S * U + 10, CR[1], 3)}${tx(x0 + a * U + b * U / 2, y0 + S * U + 28, 'b', { size: 17, anchor: 'middle', weight: 700, color: CR[1] })}`
-                    + `${line(x0 + S * U + 10, y0 + a * U, x0 + S * U + 10, y0 + S * U, CR[1], 3)}${tx(x0 + S * U + 16, y0 + a * U + b * U / 2 + 6, 'b', { size: 17, weight: 700, color: CR[1] })}</g>`;
-                // every triangle keeps its sides in the colours of their squares while it slides (pts: right angle, then the
-                // end of side a, then the end of side b), so each one can be followed
                 tris.forEach(tr => {
                     const q = tr.pts.map(([x, y]) => P(x + tr.d[0] * mv, y + tr.d[1] * mv)), mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2];
                     g += poly(q, '#F3F4F6', 'none', 0);
                     g += line(...q[0], ...q[1], CA[1], 3.6) + line(...q[0], ...q[2], CR[1], 3.6) + line(...q[1], ...q[2], CC[1], 3.6);
                     const cen = [(q[0][0] + q[1][0] + q[2][0]) / 3, (q[0][1] + q[1][1] + q[2][1]) / 3];
                     [[mid(q[0], q[1]), 'a', CA[1]], [mid(q[0], q[2]), 'b', CR[1]], [mid(q[1], q[2]), 'c', CC[1]]].forEach(([m, l, col]) => {
-                        const lx = lerp(m[0], cen[0], 0.32), ly = lerp(m[1], cen[1], 0.32);
-                        g += tx(lx, ly + 5, l, { size: 14, anchor: 'middle', weight: 700, color: col });
+                        g += tx(lerp(m[0], cen[0], 0.32), lerp(m[1], cen[1], 0.32) + 5, l, { size: 14, anchor: 'middle', weight: 700, color: col, opacity: 1 - after * 0.6 });
                     });
                 });
+                // the two rectangles, outlined once the triangles have paired up
+                const rectO = ph(t, 5.4, 5.8);
+                g += rect(x0 + a * U, y0, b * U, a * U, 'none', CT[1], 3, ` stroke-dasharray="7 4"${op2(rectO)}`) + rect(x0, y0 + a * U, a * U, b * U, 'none', CT[1], 3, ` stroke-dasharray="7 4"${op2(rectO)}`);
+                // the sides of the big square, marked piece by piece (before: top a then b, left b then a; after: every
+                // side a then b), so each region can take its two sides
+                const mark = (x1, y1, x2, y2, l, col, o, out) => {
+                    if (o <= 0.01) return '';
+                    const horiz = y1 === y2, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+                    return `<g${op2(o)}>${line(x1, y1, x2, y2, col, 3.2)}${tx(horiz ? mx : mx + out, horiz ? my + out + 6 : my + 6, l, { size: 17, anchor: horiz ? 'middle' : out < 0 ? 'end' : 'start', weight: 700, color: col })}</g>`;
+                };
+                const bo = ph(t, 1.0, 1.4) * (1 - after), ao = after;
+                const T0 = y0 - 10, L0 = x0 - 10, B0 = y0 + S * U + 10, R0 = x0 + S * U + 10;
+                g += mark(x0, T0, x0 + a * U, T0, 'a', CA[1], bo, -12) + mark(x0 + a * U, T0, x0 + S * U, T0, 'b', CR[1], bo, -12);
+                g += mark(L0, y0, L0, y0 + b * U, 'b', CR[1], bo, -8) + mark(L0, y0 + b * U, L0, y0 + S * U, 'a', CA[1], bo, -8);
+                g += mark(x0, T0, x0 + a * U, T0, 'a', CA[1], ao, -12) + mark(x0 + a * U, T0, x0 + S * U, T0, 'b', CR[1], ao, -12);
+                g += mark(L0, y0, L0, y0 + a * U, 'a', CA[1], ao, -8) + mark(L0, y0 + a * U, L0, y0 + S * U, 'b', CR[1], ao, -8);
+                g += mark(x0, B0, x0 + a * U, B0, 'a', CA[1], ao, 18) + mark(x0 + a * U, B0, x0 + S * U, B0, 'b', CR[1], ao, 18);
+                g += mark(R0, y0, R0, y0 + a * U, 'a', CA[1], ao, 8) + mark(R0, y0 + a * U, R0, y0 + S * U, 'b', CR[1], ao, 8);
+                // each region forms from its two sides: a × a, b × b, then b × a and a × b in the rectangles
+                let mq = '';
+                if (after > 0) {
+                    const fs = n => Math.max(13, Math.min(22, n * U / 3));
+                    mq += meet(t, 4.4, [x0 + a * U / 2, T0 - 12], [L0 - 12, y0 + a * U / 2], [x0 + a * U / 2, y0 + a * U / 2], 'a', 'a', CA[1], CA[1], 'a²', CA[1], fs(a));
+                    mq += meet(t, 4.4, [x0 + a * U + b * U / 2, B0 + 18], [R0 + 12, y0 + a * U + b * U / 2], [x0 + a * U + b * U / 2, y0 + a * U + b * U / 2], 'b', 'b', CR[1], CR[1], 'b²', CR[1], fs(b));
+                    mq += meet(t, 5.8, [x0 + a * U + b * U / 2, T0 - 12], [R0 + 12, y0 + a * U / 2], [x0 + a * U + b * U / 2, y0 + a * U / 2], 'b', 'a', CR[1], CA[1], 'ab', CT[1], fs(Math.min(a, b)));
+                    mq += meet(t, 5.8, [x0 + a * U / 2, B0 + 18], [L0 - 12, y0 + a * U + b * U / 2], [x0 + a * U / 2, y0 + a * U + b * U / 2], 'a', 'b', CA[1], CR[1], 'ab', CT[1], fs(Math.min(a, b)));
+                }
                 g += mq;
-                const fin = ph(t, 4.9, 5.3);
-                g += say([['c²', CC[1]], [' = ', C.ink], ['a²', CA[1]], [' + ', C.ink], ['b²', CR[1]], [`:  ${a * a + b * b} = ${a * a} + ${b * b},  c = ${this.compute(p).c}`, C.good]], fin);
+                // the working: what fills the square before, what fills it after, and why c² = a² + b²
+                const l1 = ph(t, 1.6, 2.0), l2 = ph(t, 7.2, 7.6), l3 = ph(t, 7.8, 8.2);
+                g += spans(20, H - 94, [['(a + b)² = ', C.ink], ['c²', CC[1]], [' + 4 triangles', '#6B7280']], { size: 21, weight: 700, op: l1 });
+                g += spans(20, H - 62, [['(a + b)² = ', C.ink], ['a²', CA[1]], [' + ', C.ink], ['b²', CR[1]], [' + ', C.ink], ['2 × a × b', CT[1]], ['   (the 4 triangles)', '#6B7280']], { size: 21, weight: 700, op: l2 });
+                g += spans(20, H - 26, [['so ', C.ink], ['c²', CC[1]], [' = ', C.ink], ['a²', CA[1]], [' + ', C.ink], ['b²', CR[1]], [`:  ${a * a + b * b} = ${a * a} + ${b * b},  c = ${this.compute(p).c}`, C.good]], { size: 22, weight: 700, op: l3 });
             }
             return svgWrap(id, W, H, g, label || p.show.replace(/_/g, ' '));
         }
