@@ -7465,6 +7465,610 @@
         }
     });
 
+    /* ==========================================================================
+       Class 10 Science (NCERT), Chemistry Chapters 1–3: the laboratory figures
+         lab_experiment   one experiment per scene, played in time: the apparatus, what you see, the equation and
+                          the kind of reaction (Ch 1 Figs 1.1–1.10, Ch 2 Figs 2.1–2.4, 2.8–2.10, Ch 3 Figs 3.1–3.4,
+                          3.7, 3.8, 3.11–3.13)
+         ph_scale         pH against [H⁺] and [OH⁻] (Fig 2.6) and the universal-indicator colours with the book's
+                          substances (Fig 2.7)
+         metallurgy       the activity series and how each metal is extracted (Fig 3.9), and the extraction flow
+                          chart (Fig 3.10)
+         hazard_sign      the corrosive warning sign (Fig 2.5)
+       Figs 3.5 and 3.6 (forming NaCl and MgCl₂) use electron_transfer.
+       ========================================================================== */
+    const LK = { wood: '#C98A3A', woodDk: '#8A5A1E', metal: '#8E99A8', metalDk: '#4E5A6A', glass: '#5F86A3', acid: 'rgba(250,236,160,.75)',
+                 water: 'rgba(120,185,235,.55)', blue: 'rgba(40,120,220,.75)', ink: '#1E2747' };
+    const lu = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+    const mixC = (c1, c2, u) => { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const a = h(c1), b = h(c2); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], u))).join(',')})`; };
+    const kit = {
+        bench: (x, y, w) => `<path d="M${x},${y} L${x + w},${y} L${x + w - 30},${y + 22} L${x - 30},${y + 22} Z" style="fill:${LK.wood};stroke:${LK.woodDk}" stroke-width="1.4"/><path d="M${x - 30},${y + 22} H${x + w - 30} V${y + 30} H${x - 30} Z" style="fill:${LK.woodDk}"/>`,
+        burner(x, yb, f = 1, t = 0) {
+            let s = `<ellipse cx="${x}" cy="${yb}" rx="34" ry="7" style="fill:#9AA3AE;stroke:${LK.metalDk}"/><rect x="${x - 9}" y="${yb - 108}" width="18" height="104" style="fill:#B8C0CA;stroke:${LK.metalDk}"/>`
+                + `<rect x="${x - 12}" y="${yb - 40}" width="24" height="12" style="fill:#7D8794"/><rect x="${x + 9}" y="${yb - 16}" width="22" height="7" style="fill:#7D8794"/>`;
+            if (f > 0) { const h = 46 * f, w = 9 + Math.sin(t * 9) * 1.2;
+                s += `<path d="M${x - w},${yb - 108} Q${x - w - 2},${yb - 108 - h * 0.5} ${x},${yb - 108 - h} Q${x + w + 2},${yb - 108 - h * 0.5} ${x + w},${yb - 108} Z" style="fill:#F59E0B"/><path d="M${x - 5},${yb - 108} Q${x - 4},${yb - 108 - h * 0.35} ${x},${yb - 108 - h * 0.6} Q${x + 4},${yb - 108 - h * 0.35} ${x + 5},${yb - 108} Z" style="fill:#FDE68A"/>`; }
+            return s;
+        },
+        stand: (x, yb, h = 260) => `<rect x="${x - 50}" y="${yb - 10}" width="100" height="10" rx="2" style="fill:#6B7280"/><rect x="${x - 4}" y="${yb - h}" width="8" height="${h - 10}" style="fill:#9CA3AF;stroke:#6B7280"/>`,
+        clamp: (x, y, x2) => `<rect x="${Math.min(x, x2)}" y="${y - 4}" width="${Math.abs(x2 - x)}" height="8" style="fill:#6B7280"/><rect x="${x - 7}" y="${y - 9}" width="14" height="18" style="fill:#4B5563"/>`,
+        // a test tube: top at (x, y), length L, width w, tilted ang° (positive leans the bottom to the right); contents
+        // from the bottom: o.solid [colour, height px], o.liquid [colour, height px]
+        tube(x, y, L, w, ang = 0, o = {}) {
+            const r = w / 2;
+            let s = `<g transform="translate(${num(x, 1)} ${num(y, 1)}) rotate(${num(-ang, 1)})">`;
+            const body = (h, c) => `<path d="M${-r + 1.5},${L - h} V${L - r} A${r - 1.5},${r - 1.5} 0 0 0 ${r - 1.5},${L - r} V${L - h} Z" style="fill:${c}"/>`;
+            if (o.liquid) s += body(o.liquid[1], o.liquid[0]);
+            if (o.solid) s += body(o.solid[1], o.solid[0]);
+            if (o.gas) s += `<rect x="${-r + 2}" y="2" width="${w - 4}" height="${num(o.gas[1], 1)}" style="fill:${o.gas[0]}"/>`;
+            s += `<path d="M${-r},0 V${L - r} A${r},${r} 0 0 0 ${r},${L - r} V0" style="fill:rgba(255,255,255,.18);stroke:${LK.glass}" stroke-width="1.8"/>`;
+            if (o.cork) s += `<path d="M${-r - 2},-14 H${r + 2} L${r - 1},6 H${-r + 1} Z" style="fill:#C4813F;stroke:#7A4A1A"/>`;
+            if (o.inner) s += o.inner;
+            return s + '</g>';
+        },
+        flask(x, yb, w, h, o = {}) {     // conical flask, base centre (x, yb)
+            const nw = w * 0.28, nh = h * 0.3, top = yb - h, ny = top + nh;
+            const lv = o.level || 0, ly = yb - lv * (h - nh) * 0.9, k = (yb - ly) / (yb - ny), lw = w / 2 - (w / 2 - nw / 2) * k;
+            let s = '';
+            if (lv > 0) s += `<path d="M${num(x - lw, 1)},${num(ly, 1)} L${x - w / 2 + 4},${yb - 4} Q${x - w / 2 + 4},${yb} ${x - w / 2 + 12},${yb} H${x + w / 2 - 12} Q${x + w / 2 - 4},${yb} ${x + w / 2 - 4},${yb - 4} L${num(x + lw, 1)},${num(ly, 1)} Z" style="fill:${o.fill || LK.acid}"/>`;
+            s += `<path d="M${x - nw / 2},${top} V${ny} L${x - w / 2},${yb - 6} Q${x - w / 2},${yb} ${x - w / 2 + 10},${yb} H${x + w / 2 - 10} Q${x + w / 2},${yb} ${x + w / 2},${yb - 6} L${x + nw / 2},${ny} V${top}" style="fill:rgba(255,255,255,.15);stroke:${LK.glass}" stroke-width="2"/>`;
+            if (o.cork) s += `<path d="M${x - nw / 2 - 3},${top - 16} H${x + nw / 2 + 3} L${x + nw / 2 - 1},${top + 14} H${x - nw / 2 + 1} Z" style="fill:#C4813F;stroke:#7A4A1A"/>`;
+            return s;
+        },
+        bubbles(x, y0, y1, w, t, n, seed, r = 3, col = 'rgba(255,255,255,.9)') {      // rising from y0 up to y1 inside width w
+            const R = rnd(seed); let s = '';
+            for (let i = 0; i < n; i++) { const bx = x + (R() - 0.5) * w, sp = 0.4 + R() * 0.6, ph = R(), u = ((t * sp * 0.6) + ph) % 1; s += circle(bx + Math.sin(u * 9 + i) * 2, lerp(y0, y1, u), r * (0.7 + R() * 0.6), col, '#5F86A3', 0.8); }
+            return s;
+        },
+        wisps(x, y, t, n, col, h = 60, seed = 3) {     // smoke or fumes rising and spreading
+            const R = rnd(seed); let s = '';
+            for (let i = 0; i < n; i++) { const ph = R(), u = ((t * 0.35) + ph) % 1, dx = (R() - 0.5) * 40 * u; s += circle(x + dx + Math.sin(u * 6 + i) * 6, y - u * h, 5 + u * 10, col, null, 0, ` opacity="${num(0.65 * (1 - u), 2)}"`); }
+            return s;
+        },
+        tongs: (x1, y1, x2, y2) => `${line(x1, y1, x2, y2 - 3, '#4B5563', 3)}${line(x1, y1 + 4, x2, y2 + 3, '#4B5563', 3)}`,
+        hand: (x, y, flip = 1) => `<g transform="translate(${x} ${y}) scale(${flip} 1)"><path d="M0,0 q-18,-4 -30,6 q-6,8 4,12 q-6,8 4,12 q-4,8 8,10 q16,2 26,-8 q8,-14 -12,-32 Z" style="fill:#F6D2B8;stroke:#9A6B4F" stroke-width="1.2"/></g>`,
+        dish: (x, y, w, fill) => `<path d="M${x - w / 2},${y} Q${x},${y + w * 0.42} ${x + w / 2},${y} Z" style="fill:${fill || '#FFFFFF'};stroke:#55606E" stroke-width="1.6"/>`,
+        tripod: (x, yb, h = 120, w = 120) => `${line(x - w / 2, yb, x - w / 2 + 14, yb - h, '#374151', 4)}${line(x + w / 2, yb, x + w / 2 - 14, yb - h, '#374151', 4)}<rect x="${x - w / 2 + 6}" y="${yb - h - 6}" width="${w - 12}" height="6" style="fill:#9CA3AF;stroke:#6B7280"/>`,
+        battery: (x, y, lbl = '') => `<rect x="${x - 24}" y="${y - 10}" width="48" height="20" rx="3" style="fill:#F28B6E;stroke:#7A2E1A"/>${tx(x, y + 5, lbl || '+  −', { size: 12, anchor: 'middle', weight: 700, color: '#3A1208' })}`,
+        bulb: (x, y, on) => `${on ? circle(x, y, 26, 'rgba(253,224,71,.45)') : ''}${circle(x, y, 12, on ? '#FDE047' : '#F3F4F6', '#6B7280', 1.4)}<rect x="${x - 6}" y="${y + 10}" width="12" height="9" style="fill:#9CA3AF"/>${on ? line(x - 3, y + 2, x + 3, y - 4, '#B45309', 1.4) : line(x - 3, y + 2, x + 3, y - 4, '#6B7280', 1.2)}`,
+        wire: pts => `<polyline points="${pts.map(q => q.map(v => num(v, 1)).join(',')).join(' ')}" style="fill:none;stroke:#1F2937" stroke-width="2.2"/>`,
+        lbl: (x, y, x2, y2, text, anchor) => `${line(x, y, x2, y2, '#1F2937', 1)}${tx(x2 + (anchor === 'end' ? -4 : 4), y2 + 5, text, { size: 15, anchor: anchor || 'start' })}`,
+        heat: (x, y, t) => `<path d="M${x},${y} q6,-8 0,-16 q-6,-8 0,-16" style="fill:none;stroke:#DC2626;stroke-width:2" opacity="${num(0.5 + 0.5 * Math.sin(t * 6), 2)}"/>`
+    };
+
+    /* the scenes: title, equation(s), the kind of reaction, length of play T (s), the moment the book's still is
+       taken (book), the steps shown while it plays [[t, text]], and draw(t, p, id) → svg on a 600 × 400 bench */
+    const LAB_SC = {};
+    // ---------------- Ch 1
+    LAB_SC.mg_burn = { fig: '1.1', title: 'Burning a magnesium ribbon in air', eq: ['2Mg(s) + O₂(g) → 2MgO(s)'], kind: 'combination (an oxide forms)', T: 8, book: 4,
+        steps: [[0, 'A cleaned magnesium ribbon is held in tongs in the flame.'], [1.4, 'It catches fire and burns with a dazzling white light.'], [3, 'White powder, magnesium oxide, falls into the watch-glass.'], [6, 'Magnesium has combined with oxygen from the air.']],
+        draw(t) {
+            const burn = lu(t, 1.4, 6.5), L = 70 * (1 - burn), tip = [228 + L * 0.2, 190 - L * 0.1];
+            let s = kit.bench(80, 370, 460) + kit.burner(200, 365, 1, t) + kit.dish(330, 352, 110, '#F9FAFB');
+            s += kit.tongs(100, 120, 205, 190) + kit.hand(95, 112, 1) + line(208, 190, tip[0], tip[1], '#9CA3AF', 4);
+            if (t >= 1.4 && burn < 1) s += circle(tip[0], tip[1], 26 + Math.sin(t * 20) * 4, 'rgba(255,255,255,.95)', '#FDE68A', 2) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => line(tip[0], tip[1], tip[0] + Math.cos(i * 0.785 + t) * 46, tip[1] + Math.sin(i * 0.785 + t) * 46, '#FDE68A', 2)).join('');
+            if (t >= 1.6) s += kit.wisps(tip[0] + 20, tip[1] + 10, t, 6, '#E5E7EB', -120, 5);
+            const ash = lu(t, 2.5, 7);
+            if (ash > 0) s += `<ellipse cx="330" cy="358" rx="${num(10 + 30 * ash, 1)}" ry="${num(3 + 5 * ash, 1)}" style="fill:#FFFFFF;stroke:#D1D5DB"/>`;
+            s += kit.lbl(150, 160, 120, 92, 'Tongs', 'end') + kit.lbl(240, 192, 300, 150, 'Magnesium ribbon') + kit.lbl(380, 352, 430, 320, 'Watch-glass') + kit.lbl(340, 360, 430, 344, 'Magnesium oxide') + kit.lbl(185, 300, 120, 300, 'Burner', 'end');
+            return s;
+        } };
+    LAB_SC.zn_acid = { fig: '1.2', title: 'Hydrogen from zinc and dilute sulphuric acid', eq: ['Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)'], kind: 'displacement (zinc displaces hydrogen)', T: 8, book: 5,
+        steps: [[0, 'Zinc granules sit in a conical flask with dilute sulphuric acid.'], [1, 'Bubbles of gas form on the zinc: hydrogen.'], [3, 'The gas leaves through the glass tube; the flask feels warm.'], [5.5, 'The zinc slowly dissolves as zinc sulphate.']],
+        draw(t) {
+            const go = lu(t, 0.5, 1.5), zn = 1 - 0.35 * lu(t, 1, 8);
+            let s = kit.bench(80, 370, 460) + kit.flask(240, 362, 190, 260, { level: 0.22, cork: true });
+            s += `<rect x="236" y="70" width="8" height="70" style="fill:rgba(255,255,255,.6);stroke:${LK.glass}"/>`;
+            const R = rnd(4); for (let i = 0; i < 12; i++) s += `<ellipse cx="${num(170 + R() * 140, 1)}" cy="${num(352 - R() * 8, 1)}" rx="${num(7 * zn, 1)}" ry="${num(5 * zn, 1)}" style="fill:#9CA3AF;stroke:#4B5563"/>`;
+            if (go > 0) s += kit.bubbles(240, 352, 318, 140, t, 18, 9) + kit.bubbles(240, 68, -20, 10, t, 6, 13, 3, 'rgba(200,230,255,.9)');
+            if (t > 3) s += kit.heat(335, 330, t) + kit.heat(350, 320, t + 1);
+            s += kit.lbl(245, 100, 330, 90, 'H₂ gas') + kit.lbl(262, 120, 330, 120, 'Glass tube') + kit.lbl(270, 158, 330, 150, 'Cork') + kit.lbl(320, 280, 360, 250, 'Conical flask') + kit.lbl(320, 336, 380, 300, 'Dilute sulphuric acid') + kit.lbl(300, 352, 380, 340, 'Zinc granules');
+            return s;
+        } };
+    LAB_SC.cao_water = { fig: '1.3', title: 'Calcium oxide with water: slaked lime', eq: ['CaO(s) + H₂O(l) → Ca(OH)₂(aq) + heat'], kind: 'combination, exothermic (gives out heat)', T: 7, book: 4.5,
+        steps: [[0, 'A beaker of water.'], [0.8, 'Lumps of calcium oxide (quicklime) are added.'], [2, 'It reacts vigorously, hissing: the beaker becomes hot.'], [4.5, 'Calcium hydroxide (slaked lime) forms, used for whitewashing.']],
+        draw(t) {
+            const add = lu(t, 0.8, 1.6), hot = lu(t, 1.8, 5), T = 30 + 45 * hot;
+            let s = kit.bench(80, 370, 460) + glassBeaker(200, 170, 180, 190, 0.6, mixC('#9CCCF0', '#E8EEF3', lu(t, 1.8, 6)), { stroke: LK.glass });
+            const R = rnd(6); for (let i = 0; i < 9; i++) { const x = 230 + R() * 120, y = lerp(120, 350 - R() * 10, add); s += circle(x, y, 7, '#F5F5F4', '#78716C', 1); }
+            if (t > 1.8) s += kit.bubbles(290, 350, 260, 150, t, 16, 3) + kit.wisps(260, 250, t, 5, '#FFFFFF', 70, 2) + kit.heat(400, 300, t) + kit.heat(415, 270, t + 1);
+            s += `<rect x="350" y="120" width="8" height="220" rx="4" style="fill:#FFFFFF;stroke:#6B7280"/><rect x="351.5" y="${num(330 - T * 2.4, 1)}" width="5" height="${num(T * 2.4, 1)}" style="fill:#DC2626"/>${tx(366, 136, `${Math.round(T)} °C`, { size: 16, weight: 700, color: C.plus })}`;
+            s += kit.hand(195, 300, -1) + kit.lbl(210, 180, 140, 160, 'Beaker', 'end') + kit.lbl(240, 300, 140, 250, 'Water', 'end') + kit.lbl(250, 350, 140, 340, 'Calcium oxide', 'end');
+            return s;
+        } };
+    LAB_SC.feso4_heat = { fig: '1.4', title: 'Heating ferrous sulphate crystals', eq: ['FeSO₄·7H₂O → FeSO₄ + 7H₂O (water lost first)', '2FeSO₄(s) → Fe₂O₃(s) + SO₂(g) + SO₃(g)'], kind: 'decomposition by heat (thermal)', T: 8, book: 5,
+        steps: [[0, 'Green ferrous sulphate crystals are heated in a boiling tube.'], [1.5, 'They lose their water of crystallisation: droplets form on the cool part of the tube.'], [3.5, 'The solid turns reddish-brown (ferric oxide).'], [4.5, 'A smell of burning sulphur: SO₂ and SO₃ gases escape. (Waft the gas gently towards the nose.)']],
+        draw(t) {
+            const c = t < 1.5 ? '#7FB069' : t < 3.5 ? mixC('#7FB069', '#E5E7EB', lu(t, 1.5, 3)) : mixC('#E5E7EB', '#9A3412', lu(t, 3.5, 5.5));
+            let s = kit.bench(80, 370, 460) + kit.burner(300, 365, 1, t);
+            s += kit.tube(245, 140, 130, 22, 27, { solid: [c, 26], inner: t > 1.6 && t < 6 ? [10, 26, 44].map((v, i) => circle(-5 + i * 5, v + 20, 2.4, '#93C5FD')).join('') : '' });
+            s += kit.tongs(200, 160, 268, 182) + kit.hand(196, 150, 1);
+            if (t > 4.5) s += kit.wisps(250, 140, t, 6, '#D6D3D1', 80, 8);
+            s += kit.lbl(320, 210, 380, 200, 'Boiling tube') + kit.lbl(330, 254, 380, 240, 'Ferrous sulphate crystals') + kit.lbl(290, 320, 230, 320, 'Burner', 'end');
+            return s;
+        } };
+    LAB_SC.pbno3_heat = { fig: '1.5', title: 'Heating lead nitrate', eq: ['2Pb(NO₃)₂(s) → 2PbO(s) + 4NO₂(g) + O₂(g)'], kind: 'decomposition by heat (thermal)', T: 8, book: 5,
+        steps: [[0, 'White lead nitrate powder is heated in a boiling tube.'], [1.6, 'It crackles, and brown fumes appear: nitrogen dioxide (NO₂).'], [4, 'Oxygen is given off too; a yellowish lead oxide stays in the tube.']],
+        draw(t) {
+            let s = kit.bench(80, 370, 460) + kit.burner(300, 365, 1, t);
+            s += kit.tube(350, 140, 130, 22, -30, { solid: [mixC('#F9FAFB', '#EAB308', lu(t, 2, 6)), 22], gas: t > 1.6 ? ['rgba(160,82,45,.45)', 100 * lu(t, 1.6, 4)] : null });
+            s += kit.tongs(420, 150, 360, 168) + kit.hand(425, 142, -1);
+            if (t > 1.8) s += kit.wisps(350, 130, t, 9, '#A0522D', 100, 4);
+            s += kit.lbl(372, 168, 440, 196, 'Boiling tube') + kit.lbl(312, 250, 440, 230, 'Lead nitrate') + kit.lbl(292, 320, 230, 320, 'Burner', 'end');
+            return s;
+        } };
+    LAB_SC.electrolysis = { fig: '1.6', title: 'Electrolysis of water', eq: ['2H₂O(l) → 2H₂(g) + O₂(g)'], kind: 'decomposition by electricity (electrolytic)', T: 10, book: 7,
+        steps: [[0, 'Water (with a few drops of acid) in a mug; two test tubes full of water stand over the graphite electrodes.'], [1, 'The current is switched on: bubbles rise from both electrodes.'], [3, 'Gas collects at the top of each tube, pushing the water down.'], [6, 'The tube over the cathode (−) holds twice as much gas as the other: hydrogen : oxygen = 2 : 1.']],
+        draw(t) {
+            const run = lu(t, 1, 10), vH = 130 * run * 0.9, vO = vH / 2;
+            // inverted tubes drawn upright: closed end up
+            const inv = (x, gasH, lab) => `<path d="M${x - 15},260 V${100 + 15} A15,15 0 0 1 ${x + 15},${100 + 15} V260" style="fill:${LK.water};stroke:${LK.glass}" stroke-width="1.8"/><path d="M${x - 13.5},${100 + 15} A13.5,13.5 0 0 1 ${x + 13.5},${100 + 15} V${num(102 + gasH, 1)} H${x - 13.5} Z" style="fill:#FFFFFF"/>${tx(x, 86, lab, { size: 15, anchor: 'middle', weight: 700 })}`;
+            let s = glassBeaker(150, 120, 300, 180, 0.72, LK.water, { stroke: LK.glass }) + `<rect x="226" y="250" width="10" height="70" style="fill:#374151"/><rect x="364" y="250" width="10" height="70" style="fill:#374151"/>` + inv(231, vO, 'Oxygen') + inv(369, vH, 'Hydrogen');
+            if (t > 1) s += kit.bubbles(231, 300, 110 + vO, 16, t, 6, 3, 2.4) + kit.bubbles(369, 300, 110 + vH, 16, t, 10, 7, 2.4);
+            s += kit.wire([[231, 320], [231, 360], [280, 380]]) + kit.wire([[369, 320], [369, 360], [330, 380]]) + kit.battery(305, 380, '6 V');
+            s += tx(170, 390, 'Anode (+)', { size: 15 }) + tx(400, 390, 'Cathode (−)', { size: 15 });
+            if (t > 2) s += tx(470, 150, `H₂ : O₂`, { size: 18, weight: 700, color: C.val }) + tx(470, 176, '2 : 1', { size: 18, weight: 700, color: C.val }) + tx(470, 200, 'by volume', { size: 14, color: C.pencil });
+            return s;
+        } };
+    LAB_SC.agcl_sun = { fig: '1.7', title: 'Silver chloride in sunlight', eq: ['2AgCl(s) → 2Ag(s) + Cl₂(g)   (sunlight)'], kind: 'decomposition by light (photolytic)', T: 7, book: 4,
+        steps: [[0, 'White silver chloride in a china dish is kept in sunlight.'], [1.5, 'It slowly turns grey: silver metal is forming.'], [4.5, 'Light energy breaks silver chloride into silver and chlorine. Black-and-white photography uses this.']],
+        draw(t) {
+            let s = kit.bench(110, 370, 400);
+            s += `<rect x="190" y="60" width="200" height="150" style="fill:#E0F2FE;stroke:#92400E" stroke-width="5"/><line x1="290" y1="60" x2="290" y2="210" style="stroke:#92400E" stroke-width="4"/><line x1="190" y1="135" x2="390" y2="135" style="stroke:#92400E" stroke-width="4"/>`;
+            s += `<path d="M380,70 L250,330 L380,330 Z" style="fill:rgba(253,224,71,${num(0.25 + 0.15 * Math.sin(t * 3), 2)})"/>` + tx(300, 120, 'Sunlight', { size: 18, weight: 700, color: '#B45309' });
+            s += kit.dish(300, 340, 150, mixC('#F9FAFB', '#6B7280', lu(t, 1.2, 6)));
+            s += kit.lbl(370, 340, 430, 330, 'China dish') + kit.lbl(320, 346, 430, 356, 'Silver chloride');
+            return s;
+        } };
+    LAB_SC.fe_cuso4 = { fig: '1.8', title: 'Iron nails in copper sulphate solution', eq: ['Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)'], kind: 'displacement (iron displaces copper)', T: 9, book: 6,
+        steps: [[0, 'Clean iron nails hang by a thread in blue copper sulphate solution.'], [1.5, 'A brown coating of copper forms on the nails.'], [4, 'The blue colour fades towards pale green (iron sulphate).'], [6.5, 'Iron is more reactive than copper, so it displaces copper from its salt.']],
+        draw(t, p) {
+            const u = lu(t, 1, 8), sol = mixC('#2B7BD8', '#B8DDB0', u), nail = mixC('#9CA3AF', '#A0522D', u);
+            let s = kit.bench(80, 370, 460) + kit.stand(220, 362, 320) + kit.clamp(220, 110, 320);
+            s += kit.tube(320, 80, 230, 44, 0, { liquid: [sol, 160] });
+            s += line(305, 80, 312, 160, '#374151', 1) + line(335, 80, 328, 160, '#374151', 1) + `<path d="M310,160 L314,250 L318,160 Z" style="fill:${nail};stroke:#374151"/><path d="M322,160 L326,250 L330,160 Z" style="fill:${nail};stroke:#374151"/>`;
+            if (p.compare || t >= 8.5) {
+                s += `<g transform="translate(400 160)"><rect x="0" y="0" width="190" height="150" rx="8" style="fill:#FFFBEB;stroke:#C98A3A"/>${tx(95, 20, 'before | after', { size: 14, anchor: 'middle', color: C.pencil })}`
+                    + `<path d="M24,40 L28,120 L32,40 Z" style="fill:#9CA3AF;stroke:#374151"/><path d="M54,40 L58,120 L62,40 Z" style="fill:#A0522D;stroke:#374151"/>`
+                    + kit.tube(120, 34, 100, 24, 0, { liquid: ['#2B7BD8', 60] }) + kit.tube(160, 34, 100, 24, 0, { liquid: ['#B8DDB0', 60] }) + tx(120, 146, 'A', { size: 13, anchor: 'middle' }) + tx(160, 146, 'B', { size: 13, anchor: 'middle' }) + '</g>';
+            }
+            s += kit.lbl(342, 100, 400, 90, 'Test tube') + kit.lbl(312, 130, 400, 120, 'Thread') + kit.lbl(340, 210, 400, 140, 'Copper sulphate solution');
+            return s;
+        } };
+    LAB_SC.bacl2 = { fig: '1.9', title: 'Sodium sulphate and barium chloride', eq: ['Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s) + 2NaCl(aq)'], kind: 'double displacement: ions swap partners; a precipitate forms', T: 7, book: 4,
+        steps: [[0, 'Sodium sulphate solution is poured into barium chloride solution.'], [1.4, 'A white solid appears at once: a precipitate of barium sulphate.'], [3.5, 'Ba²⁺ meets SO₄²⁻ and they form insoluble BaSO₄; Na⁺ and Cl⁻ stay dissolved.']],
+        draw(t) {
+            const pour = lu(t, 0.4, 3), ppt = lu(t, 1.2, 5);
+            let s = kit.tube(180, 110, 200, 46, 0, { liquid: ['rgba(200,225,245,.7)', 70 + 40 * pour] }) + kit.hand(150, 210, 1);
+            s += kit.tube(194, 106, 150, 40, -(100 + 22 * pour), { liquid: ['rgba(220,240,255,.8)', 60 * (1 - pour) + 10] });
+            if (pour > 0 && pour < 1) s += line(186, 112, 186, 270, 'rgba(160,200,235,.8)', 4);
+            const R = rnd(9); let d = ''; for (let i = 0; i < Math.round(ppt * 40); i++) d += circle(166 + R() * 28, lerp(240, 300, R()) + ppt * 8, 2.6, '#FFFFFF', '#9CA3AF', 0.6);
+            s += d;
+            // the ions close up
+            s += `<g transform="translate(330 70)"><rect width="250" height="220" rx="12" style="fill:#FFFFFF;stroke:#B9BEC8"/>${tx(125, 22, 'ions in solution', { size: 14, anchor: 'middle', color: C.pencil })}`;
+            const io = (x, y, t2, c) => circle(x, y, 16, c, '#374151', 1) + tx(x, y + 5, t2, { size: 11, anchor: 'middle', weight: 700 });
+            const m = ease(ppt);
+            s += io(lerp(40, 112, m), lerp(60, 180, m), 'Ba²⁺', '#C4B5FD') + io(lerp(200, 140, m), lerp(60, 180, m), 'SO₄²⁻', '#FCD34D') + io(60, 130, 'Na⁺', '#E5E7EB') + io(200, 130, 'Cl⁻', '#A7F3D0') + io(110, 100, 'Na⁺', '#E5E7EB') + io(170, 110, 'Cl⁻', '#A7F3D0');
+            if (m > 0.95) s += tx(126, 210, 'BaSO₄: insoluble, settles', { size: 13, anchor: 'middle', color: C.plus, weight: 700 });
+            s += '</g>' + kit.lbl(210, 290, 260, 360, 'barium chloride') + kit.lbl(110, 66, 60, 24, 'sodium sulphate');
+            return s;
+        } };
+    LAB_SC.cu_heat = { fig: '1.10', title: 'Heating copper powder in air, then passing hydrogen', eq: ['2Cu + O₂ → 2CuO   (heat)', 'CuO + H₂ → Cu + H₂O   (heat)'], kind: 'oxidation (gain of oxygen), then reduction (loss of oxygen)', T: 10, book: 4,
+        steps: [[0, 'Brown copper powder is heated in a china dish.'], [1.5, 'The surface turns black: copper oxide. Copper has gained oxygen (oxidised).'], [5.5, 'Now hydrogen gas is passed over the hot black solid.'], [7, 'It turns brown again: CuO lost oxygen (reduced) and H₂ gained it (oxidised to water). Both together: a redox reaction.']],
+        draw(t) {
+            const black = lu(t, 1.4, 4) * (1 - lu(t, 6.2, 9)), col = mixC('#B45309', '#1F2937', black);
+            let s = kit.bench(80, 370, 460) + kit.burner(300, 365, 1, t) + kit.tripod(300, 365, 140, 150);
+            s += `<rect x="232" y="214" width="136" height="8" style="fill:#CBD5E1;stroke:#64748B" stroke-dasharray="2 2"/>` + kit.dish(300, 200, 130, '#F3F4F6') + `<ellipse cx="300" cy="206" rx="40" ry="7" style="fill:${col}"/>`;
+            if (t > 5.5) s += `<path d="M120,150 H250" style="stroke:#9CA3AF" stroke-width="8"/>${arrowTo(130, 136, 200, 136, '#2563EB', 2.4, 10)}${tx(130, 126, 'H₂ in', { size: 15, weight: 700, color: '#2563EB' })}` + (t > 6.5 ? kit.wisps(330, 190, t, 4, '#BFDBFE', 60, 4) : '');
+            s += kit.lbl(260, 202, 140, 190, 'China dish', 'end') + kit.lbl(370, 218, 440, 216, 'Wire gauze') + kit.lbl(360, 300, 440, 280, 'Tripod stand') + kit.lbl(300, 330, 440, 330, 'Burner');
+            return s;
+        } };
+    // ---------------- Ch 2
+    LAB_SC.h2_test = { fig: '2.1', title: 'Zinc with dilute sulphuric acid: testing the gas', eq: ['Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)', 'Acid + metal → salt + hydrogen'], kind: 'acid + metal: hydrogen is given off', T: 9, book: 6.5,
+        steps: [[0, 'Zinc granules react with dilute sulphuric acid in a test tube.'], [1, 'The gas passes through the delivery tube into soap solution and makes bubbles.'], [3, 'The soap bubbles are filled with the gas and float up.'], [5.8, 'A burning candle near a bubble: the gas burns with a pop sound. The gas is hydrogen.']],
+        draw(t) {
+            let s = kit.stand(110, 370, 300) + kit.clamp(110, 130, 160) + kit.tube(160, 110, 150, 34, 0, { cork: true, liquid: [LK.acid, 60], inner: t > 0.6 ? kit.bubbles(0, 140, 95, 22, t, 8, 2, 2) : '' });
+            const R = rnd(3); for (let i = 0; i < 6; i++) s += circle(152 + R() * 16, 252 - R() * 6, 4, '#9CA3AF', '#4B5563', 0.8);
+            s += `<polyline points="160,96 160,70 260,70 290,330" style="fill:none;stroke:#94A3B8" stroke-width="6"/>` + glassBeaker(220, 280, 150, 80, 0.6, 'rgba(200,225,250,.7)', { stroke: LK.glass });
+            if (t > 1) s += kit.bubbles(290, 330, 300, 30, t, 6, 5, 4);
+            const up = (k, d) => { const u = ((t - 2.5 - d) * 0.25) % 1; return t > 2.5 + d ? circle(320 + k * 40 + Math.sin(u * 7) * 8, 280 - u * 220, 12, 'rgba(219,234,254,.55)', '#93C5FD', 1.2) : ''; };
+            if (t < 5.8 || t > 6.6) s += up(0, 0) + up(1, 0.8) + up(0.5, 1.6);
+            s += `<rect x="440" y="160" width="10" height="60" transform="rotate(-35 445 190)" style="fill:#F3E8FF;stroke:#7E22CE"/>` + `<path d="M418,152 q-6,-14 0,-24 q6,10 0,24 Z" style="fill:#F59E0B"/>`;
+            if (t >= 5.8 && t < 6.8) s += circle(400, 150, 30 * lu(t, 5.8, 6.2) + 6, 'rgba(253,186,116,.85)', '#F97316', 2) + tx(400, 110, 'POP!', { size: 22, anchor: 'middle', weight: 700, color: C.plus });
+            s += kit.lbl(178, 220, 220, 200, 'Dilute sulphuric acid') + kit.lbl(166, 250, 220, 250, 'Zinc granules') + kit.lbl(360, 340, 420, 360, 'Soap solution') + kit.lbl(440, 175, 480, 210, 'Candle');
+            return s;
+        } };
+    LAB_SC.co2_test = { fig: '2.2', title: 'Sodium carbonate with acid: carbon dioxide turns lime water milky', eq: ['Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g)', 'Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s) + H₂O(l)', 'CaCO₃(s) + H₂O(l) + CO₂(g) → Ca(HCO₃)₂(aq)   (excess CO₂)'], kind: 'acid + metal carbonate → salt + water + carbon dioxide', T: 10, book: 5,
+        steps: [[0, 'Dilute HCl is added through the thistle funnel to sodium carbonate.'], [1, 'It fizzes: carbon dioxide gas.'], [2.5, 'The gas bubbles through lime water, which turns milky (calcium carbonate forms).'], [7, 'With much more CO₂ the milkiness clears: soluble calcium hydrogencarbonate forms.']],
+        draw(t) {
+            const milk = lu(t, 2.5, 5) * (1 - lu(t, 7, 9.5));
+            let s = kit.stand(150, 370, 300) + kit.clamp(150, 170, 210) + kit.tube(210, 150, 150, 36, 0, { cork: true, liquid: [LK.acid, 60 * lu(t, 0, 1) + 4], inner: t > 1 ? kit.bubbles(0, 140, 90, 24, t, 10, 4, 2.2) : '' });
+            s += `<rect x="198" y="60" width="6" height="210" style="fill:rgba(255,255,255,.5);stroke:${LK.glass}"/><path d="M188,62 Q201,40 214,62 Z" style="fill:rgba(255,255,255,.6);stroke:${LK.glass}"/>`;
+            const R = rnd(8); for (let i = 0; i < 8; i++) s += circle(200 + R() * 20, 290 - R() * 8, 3, '#F9FAFB', '#9CA3AF', 0.8);
+            s += `<polyline points="220,136 220,100 360,100 360,300" style="fill:none;stroke:#94A3B8" stroke-width="5"/>` + kit.tube(360, 160, 170, 40, 0, { liquid: [`rgba(${Math.round(lerp(220, 245, milk))},${Math.round(lerp(235, 245, milk))},${Math.round(lerp(250, 245, milk))},${num(0.5 + 0.45 * milk, 2)})`, 110] });
+            if (t > 2.5) s += kit.bubbles(360, 318, 222, 14, t, 6, 6, 2.4);
+            s += kit.lbl(200, 60, 140, 60, 'Thistle funnel', 'end') + kit.lbl(212, 290, 150, 300, 'Sodium carbonate', 'end') + kit.lbl(228, 250, 260, 260, 'Dilute HCl') + kit.lbl(380, 280, 420, 280, 'Lime water');
+            s += tx(420, 200, milk > 0.5 ? 'milky' : t > 7 ? 'clears again' : '', { size: 16, weight: 700, color: C.val });
+            return s;
+        } };
+    LAB_SC.conduct = { fig: '2.3', title: 'Does a solution conduct electricity?', eq: ['HCl(aq) → H⁺(aq) + Cl⁻(aq)'], kind: 'acids in water give ions (H⁺), which carry the current', T: 7, book: 5,
+        variants: { key: 'liquid', list: [['hcl', 'dilute HCl'], ['h2so4', 'dilute H₂SO₄'], ['glucose', 'glucose'], ['alcohol', 'alcohol']] },
+        steps: [[0, 'Two nails in a rubber cork stand in the solution, wired to a 6 V battery, a bulb and a switch.'], [1.2, 'The switch is closed.'], [2, 'With an acid the bulb glows: H⁺ and the anion move and carry the current. Glucose and alcohol give no ions, so the bulb stays dark.']],
+        draw(t, p) {
+            const liq = p.liquid || 'hcl', acid = liq === 'hcl' || liq === 'h2so4', on = t >= 1.2;
+            let s = glassBeaker(170, 180, 220, 170, 0.65, acid ? LK.acid : 'rgba(225,235,245,.75)', { stroke: LK.glass });
+            s += `<path d="M230,330 H330 L320,350 H240 Z" style="fill:#B45309"/><rect x="246" y="250" width="5" height="82" style="fill:#4B5563"/><rect x="309" y="250" width="5" height="82" style="fill:#4B5563"/>`;
+            s += kit.wire([[248, 250], [248, 80], [330, 80]]) + kit.wire([[312, 250], [312, 130], [420, 130], [420, 80], [390, 80]]) + kit.battery(280, 80, '6 V') + kit.bulb(360, 80, acid && on) + tx(440, 136, on ? 'switch closed' : 'switch open', { size: 14, color: C.pencil });
+            if (acid && on) { const R = rnd(5); for (let i = 0; i < 10; i++) { const y = 260 + R() * 60, ph = R(), dir = i % 2 ? 1 : -1, x = 280 + dir * (((t * 0.3 + ph) % 1) * 28 - 14); s += circle(x, y, 7, i % 2 ? '#FCA5A5' : '#93C5FD', '#374151', 0.8) + tx(x, y + 4, i % 2 ? 'H⁺' : (liq === 'hcl' ? 'Cl⁻' : 'SO₄²⁻').slice(0, 3), { size: 8, anchor: 'middle', weight: 700 }); } }
+            s += kit.lbl(370, 260, 430, 250, liq === 'hcl' ? 'Dilute HCl solution' : liq === 'h2so4' ? 'Dilute H₂SO₄' : liq === 'glucose' ? 'Glucose solution' : 'Alcohol') + kit.lbl(250, 300, 150, 300, 'Nail', 'end') + kit.lbl(260, 340, 150, 345, 'Rubber cork', 'end');
+            return s;
+        } };
+    LAB_SC.hcl_dry = { fig: '2.4', title: 'Dry HCl gas and litmus paper', eq: ['NaCl(s) + H₂SO₄(conc.) → NaHSO₄ + HCl(g)', 'HCl + H₂O → H₃O⁺ + Cl⁻'], kind: 'an acid shows acidic behaviour only in water (H⁺ ions)', T: 7, book: 5,
+        variants: { key: 'litmus', list: [['dry', 'dry blue litmus'], ['moist', 'moist blue litmus']] },
+        steps: [[0, 'Concentrated sulphuric acid is added to sodium chloride.'], [1.2, 'Hydrogen chloride gas forms; the guard tube of calcium chloride dries it.'], [3, 'The gas reaches the litmus paper.'], [4, 'Dry litmus: no change, because dry HCl gives no H⁺ ions. Moist litmus turns red: in water HCl gives H⁺ (H₃O⁺).']],
+        draw(t, p) {
+            const moist = p.litmus === 'moist', hit = lu(t, 3, 4.5), col = moist ? mixC('#3B82F6', '#DC2626', hit) : '#3B82F6';
+            let s = kit.tube(170, 120, 190, 44, 0, { cork: true, solid: ['#F9FAFB', 30] }) + `<path d="M160,40 L168,108" style="stroke:#6B7280;stroke-width:4"/>` + kit.hand(140, 40, 1);
+            if (t > 0.5 && t < 1.5) s += circle(166, lerp(110, 260, lu(t, 0.5, 1.5)), 3, '#93C5FD');
+            s += `<polyline points="180,106 180,80 300,80" style="fill:none;stroke:#94A3B8" stroke-width="5"/><ellipse cx="340" cy="80" rx="42" ry="16" style="fill:#E5E7EB;stroke:#6B7280"/>`;
+            const R = rnd(2); for (let i = 0; i < 10; i++) s += circle(310 + R() * 60, 74 + R() * 12, 3, '#F9FAFB', '#9CA3AF', 0.6);
+            s += `<polyline points="382,80 420,80" style="fill:none;stroke:#94A3B8" stroke-width="5"/>`;
+            if (t > 1.2) s += kit.wisps(430, 80, t, 5, '#D1D5DB', 40, 3);
+            s += `<rect x="440" y="40" width="24" height="70" style="fill:${col};stroke:#1E3A8A"/>` + tx(452, 130, moist ? 'moist' : 'dry', { size: 14, anchor: 'middle', weight: 700 }) + kit.hand(490, 50, -1);
+            s += kit.lbl(170, 290, 240, 300, 'Sodium chloride') + kit.lbl(340, 96, 340, 150, 'Guard tube (CaCl₂)') + kit.lbl(162, 70, 220, 160, 'conc. H₂SO₄ (dropper)');
+            return s;
+        } };
+    LAB_SC.chlor_alkali = { fig: '2.8', title: 'The chlor-alkali process: electrolysis of brine', eq: ['2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g) + H₂(g)'], kind: 'electrolysis: chlorine at the anode, hydrogen at the cathode, NaOH near the cathode', T: 9, book: 5,
+        steps: [[0, 'Brine (NaCl solution) flows into a cell with a membrane between the electrodes.'], [1, 'The current is switched on.'], [2, 'Chlorine gas rises at the anode (+); hydrogen gas at the cathode (−).'], [4, 'Na⁺ passes through the membrane to the cathode side, where it stays with OH⁻: sodium hydroxide solution flows out.']],
+        draw(t) {
+            const on = t >= 1;
+            let s = `<rect x="110" y="140" width="380" height="180" style="fill:${LK.water};stroke:${LK.glass}" stroke-width="2.4"/>` + line(300, 120, 300, 320, '#475569', 2, '6 5');
+            s += `<rect x="200" y="160" width="26" height="110" style="fill:#1F2937"/><rect x="374" y="160" width="26" height="110" style="fill:#1F2937"/>` + kit.wire([[213, 160], [213, 90], [280, 90]]) + kit.wire([[387, 160], [387, 90], [320, 90]]) + kit.battery(300, 90, '+    −');
+            s += tx(213, 292, 'Anode (+)', { size: 14, anchor: 'middle' }) + tx(387, 292, 'Cathode (−)', { size: 14, anchor: 'middle' });
+            if (on) { s += kit.bubbles(213, 270, 150, 30, t, 8, 3, 3, 'rgba(190,242,100,.9)') + kit.bubbles(387, 270, 150, 30, t, 8, 7, 3); s += arrowTo(160, 130, 160, 40, '#65A30D', 2.4, 10) + tx(168, 50, 'Cl₂', { size: 17, weight: 700, color: '#4D7C0F' }) + arrowTo(440, 130, 440, 40, '#2563EB', 2.4, 10) + tx(448, 50, 'H₂', { size: 17, weight: 700, color: '#1D4ED8' }); }
+            if (t > 4) { const R = rnd(4); for (let i = 0; i < 5; i++) { const ph = R(), u = (t * 0.25 + ph) % 1; s += circle(lerp(260, 340, u), 220 + i * 18, 8, '#E5E7EB', '#374151', 0.8) + tx(lerp(260, 340, u), 224 + i * 18, 'Na⁺', { size: 8, anchor: 'middle', weight: 700 }); } }
+            s += arrowTo(40, 300, 108, 300, '#374151', 2, 10) + tx(40, 292, 'Brine in', { size: 14 }) + arrowTo(492, 300, 570, 300, '#374151', 2, 10) + tx(500, 292, t > 4 ? 'NaOH out' : 'out', { size: 14, weight: t > 4 ? 700 : null });
+            s += tx(300, 340, 'Membrane', { size: 14, anchor: 'middle', color: C.pencil });
+            s += tx(110, 380, 'Cl₂: water treatment, PVC, bleaching powder.  H₂: fuels, margarine, ammonia.', { size: 13, color: C.pencil }) + tx(110, 398, 'NaOH: soaps and detergents, paper making, de-greasing metals, artificial fibres.', { size: 13, color: C.pencil });
+            return s;
+        } };
+    LAB_SC.cuso4_water = { fig: '2.9', title: 'Water of crystallisation in copper sulphate', eq: ['CuSO₄·5H₂O (blue) ⇌ CuSO₄ (white) + 5H₂O'], kind: 'heating removes water of crystallisation; adding water brings back the colour', T: 9, book: 3.5,
+        steps: [[0, 'Blue copper sulphate crystals are heated in a boiling tube.'], [1.2, 'Water droplets appear on the cooler part of the tube.'], [2.5, 'The crystals turn white: they have lost their water of crystallisation.'], [6, 'A few drops of water are added to the cooled white solid: it turns blue again.']],
+        draw(t) {
+            const white = lu(t, 1.5, 4) * (1 - lu(t, 6.2, 7.5)), col = mixC('#2563EB', '#F3F4F6', white), heat = t < 5.5;
+            let s = kit.bench(80, 370, 460) + kit.burner(300, 365, heat ? 1 : 0, t);
+            s += kit.tube(245, 140, 130, 22, 27, { solid: [col, 24], inner: t > 1.2 && t < 5.5 ? [12, 26, 40].map((v, i) => circle(-4 + i * 4, v + 18, 2.4, '#93C5FD')).join('') : '' }) + kit.tongs(200, 160, 268, 182) + kit.hand(196, 150, 1);
+            if (t > 6 && t < 7) s += circle(400, lerp(120, 240, lu(t, 6, 6.8)), 4, '#60A5FA') + tx(410, 116, 'a few drops of water', { size: 14 });
+            s += kit.lbl(320, 210, 380, 200, 'Boiling tube') + kit.lbl(330, 254, 380, 240, 'Copper sulphate crystals') + kit.lbl(290, 320, 230, 320, 'Burner', 'end');
+            return s;
+        } };
+    LAB_SC.extinguisher = { fig: '2.10', title: 'A soda-acid fire extinguisher', eq: ['2NaHCO₃(aq) + H₂SO₄(aq) → Na₂SO₄(aq) + 2H₂O(l) + 2CO₂(g)'], kind: 'acid + hydrogencarbonate → salt + water + carbon dioxide', T: 9, book: 0,
+        steps: [[0, 'A small tube of dilute sulphuric acid hangs by a thread inside a bottle of sodium hydrogencarbonate solution.'], [1.5, 'The bottle is tilted: the acid mixes with the solution.'], [3, 'Carbon dioxide forms quickly and its pressure pushes the liquid out of the nozzle.'], [5.5, 'The spray, with CO₂, cuts off air from the fire, which goes out.']],
+        draw(t) {
+            const tilt = 70 * lu(t, 1.5, 3), fire = 1 - lu(t, 5, 7.5);
+            let s = `<g transform="rotate(${num(tilt, 1)} 230 330)">${glassBeaker(170, 120, 120, 210, 0.55, 'rgba(220,235,250,.8)', { stroke: LK.glass })}<rect x="216" y="104" width="28" height="18" style="fill:#9CA3AF"/>`
+                + line(222, 120, 236, 200, '#374151', 1) + kit.tube(236, 200, 60, 14, 0, { liquid: [LK.acid, tilt > 30 ? 6 : 40] }) + (t > 2.5 ? kit.bubbles(230, 320, 200, 90, t, 14, 5, 3) : '')
+                + `<path d="M230,104 Q236,60 300,50" style="fill:none;stroke:#94A3B8" stroke-width="5"/></g>`;
+            if (t > 3) { const R = rnd(3); for (let i = 0; i < 12; i++) { const u = ((t * 0.8) + R()) % 1; s += circle(lerp(380, 520, u), 300 + Math.sin(u * 3) * 20 - u * 40 + (R() - 0.5) * 20, 3, '#BFDBFE', '#60A5FA', 0.6); } }
+            if (fire > 0.02) s += `<path d="M520,${360 - 60 * fire} q-25,40 -10,60 h40 q15,-20 -10,-60 q0,30 -10,30 q-5,-15 -10,-30 Z" style="fill:#F97316"/><path d="M520,${360 - 30 * fire} q-10,20 -4,30 h12 q6,-10 -8,-30 Z" style="fill:#FDE047"/>`;
+            s += line(470, 362, 580, 362, '#78350F', 6) + tx(170, 380, t < 1.5 ? 'Ignition tube with dilute H₂SO₄ inside the bottle of NaHCO₃' : '', { size: 14, color: C.pencil });
+            return s;
+        } };
+    // ---------------- Ch 3
+    LAB_SC.heat_conduct = { fig: '3.1', title: 'Metals are good conductors of heat', eq: [], kind: 'physical property: heat flows along the metal', T: 9, book: 4,
+        variants: { key: 'metal', list: [['al', 'aluminium wire'], ['cu', 'copper wire']] },
+        steps: [[0, 'A metal wire is clamped at one end; a pin is stuck to the free end with wax.'], [0.6, 'The wire is heated near the clamp.'], [2, 'Heat travels along the wire to the free end (red shows hot).'], [5, 'The wax melts and the pin drops: the metal has conducted heat.']],
+        draw(t, p) {
+            const k = p.metal === 'cu' ? 1.6 : 1, x0 = 160, x1 = 470, fall = p.metal === 'cu' ? 3.6 : 5.2;
+            let s = kit.stand(150, 370, 280) + kit.clamp(150, 170, 170) + kit.burner(250, 360, t > 0.6 ? 1 : 0, t);
+            let g = ''; for (let i = 0; i < 31; i++) { const x = x0 + i * (x1 - x0) / 30, d = Math.abs(x - 250) / 300, T = clamp((t - 0.6) * k * 0.45 - d * 1.6, 0, 1); g += `<rect x="${num(x, 1)}" y="166" width="${num((x1 - x0) / 30 + 0.6, 1)}" height="7" style="fill:${mixC('#B8C0CA', '#DC2626', T)}"/>`; }
+            s += g;
+            const pinY = t < fall ? 174 : 174 + 186 * ease(lu(t, fall, fall + 0.6));
+            s += `<g transform="translate(455 ${num(pinY, 1)})"><rect x="-2" y="0" width="4" height="26" style="fill:#374151"/>${circle(0, 0, 4, '#374151')}</g>` + (t < fall ? `<ellipse cx="455" cy="174" rx="7" ry="4" style="fill:#FEF3C7;stroke:#D97706"/>` : '');
+            s += kit.lbl(330, 166, 330, 120, p.metal === 'cu' ? 'Copper wire' : 'Aluminium wire') + kit.lbl(462, 176, 500, 240, 'Wax and pin') + kit.lbl(150, 170, 80, 140, 'Clamp', 'end') + tx(470, 220, t >= fall ? 'the pin fell' : '', { size: 16, weight: 700, color: C.plus });
+            return s;
+        } };
+    LAB_SC.circuit = { fig: '3.2', title: 'Metals are good conductors of electricity', eq: [], kind: 'physical property: metals (and graphite) conduct; most non-metals do not', T: 5, book: 3,
+        variants: { key: 'sample', list: [['iron', 'iron'], ['copper', 'copper'], ['aluminium', 'aluminium'], ['sulphur', 'sulphur'], ['graphite', 'graphite'], ['wood', 'wood']] },
+        steps: [[0, 'The sample is placed between clips A and B.'], [1, 'The switch is closed.'], [1.6, 'If the bulb glows the sample conducts electricity.']],
+        draw(t, p) {
+            const smp = p.sample || 'iron', cond = ['iron', 'copper', 'aluminium', 'graphite'].includes(smp), on = t >= 1;
+            let s = `<rect x="140" y="60" width="160" height="80" rx="8" style="fill:#F28B6E;stroke:#7A2E1A"/>${tx(220, 106, 'Battery', { size: 18, anchor: 'middle', weight: 700 })}`;
+            s += kit.wire([[300, 100], [440, 100], [440, 150]]) + kit.bulb(440, 168, cond && on) + kit.wire([[440, 186], [440, 300], [400, 300]]) + kit.wire([[140, 100], [100, 100], [100, 300], [250, 300]]);
+            s += `${circle(400, 300, 6, '#1F2937')}${on ? line(380, 300, 400, 300, '#1F2937', 2.4) : line(380, 300, 396, 286, '#1F2937', 2.4)}${tx(392, 330, 'Switch', { size: 14, anchor: 'middle' })}`;
+            const sc = { iron: '#6B7280', copper: '#B45309', aluminium: '#CBD5E1', sulphur: '#FDE047', graphite: '#1F2937', wood: '#A16207' }[smp];
+            s += `<rect x="250" y="294" width="130" height="12" rx="3" style="fill:${sc};stroke:#374151"/>${tx(250, 288, 'A', { size: 15, weight: 700 })}${tx(372, 288, 'B', { size: 15, weight: 700 })}${tx(315, 330, smp, { size: 16, anchor: 'middle', weight: 700 })}`;
+            if (cond && on) { const pts = [[300, 100], [440, 100], [440, 300], [100, 300], [100, 100], [140, 100]]; for (let i = 0; i < 8; i++) { const u = (t * 0.2 + i / 8) % 1, seg = u * 5, k = Math.floor(seg), f = seg - k, a = pts[k], b = pts[k + 1]; s += circle(lerp(a[0], b[0], f), lerp(a[1], b[1], f), 4, '#2563EB'); } }
+            s += tx(470, 170, on ? (cond ? 'glows' : 'no glow') : '', { size: 16, weight: 700, color: cond ? C.green : C.plus });
+            return s;
+        } };
+    LAB_SC.steam = { fig: '3.3', title: 'Action of steam on a metal', eq: ['3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)'], kind: 'metal + water (steam) → metal oxide + hydrogen', T: 9, book: 5,
+        steps: [[0, 'Glass wool soaked in water and a metal sample (iron) are in a horizontal tube.'], [0.8, 'The tube is heated: the water turns to steam, which passes over the hot metal.'], [2.5, 'Hydrogen gas forms and bubbles into the inverted tube, pushing the water down.'], [6, 'The iron becomes black iron oxide (Fe₃O₄). Iron does not react with cold water, only with steam.']],
+        draw(t) {
+            const gas = 120 * lu(t, 2.5, 9);
+            let s = kit.bench(30, 370, 560) + kit.stand(250, 362, 260) + kit.clamp(250, 150, 300);
+            s += `<g transform="translate(160 150) rotate(90)">${kit.tube(0, 0, 140, 30, 0, {})}</g>`;
+            s += `<ellipse cx="44" cy="150" rx="12" ry="11" style="fill:#E5E7EB;stroke:#6B7280"/>` + `<path d="M110,150 q6,-8 12,0 q6,8 12,0" style="fill:none;stroke:${mixC('#6B7280', '#111827', lu(t, 3, 8))};stroke-width:5"/>`;
+            s += kit.burner(110, 365, t > 0.8 ? 1 : 0, t) + (t > 1 ? kit.wisps(80, 140, t, 4, '#E0F2FE', 0, 2) : '');
+            s += `<rect x="160" y="142" width="22" height="16" style="fill:#C4813F"/><polyline points="182,150 300,150 430,330" style="fill:none;stroke:#94A3B8" stroke-width="5"/>`;
+            s += glassBeaker(380, 300, 150, 60, 0.6, LK.water, { stroke: LK.glass }) + `<path d="M435,330 V120 A15,15 0 0 1 465,120 V330" style="fill:${LK.water};stroke:${LK.glass}" stroke-width="1.8"/><path d="M436.5,120 A13.5,13.5 0 0 1 463.5,120 V${num(110 + gas, 1)} H436.5 Z" style="fill:#FFFFFF"/>` + kit.stand(500, 362, 300) + kit.clamp(500, 160, 465);
+            if (t > 2.5) s += kit.bubbles(450, 330, 112 + gas, 16, t, 6, 3, 2.6);
+            s += kit.lbl(44, 140, 30, 90, 'Glass wool soaked in water') + kit.lbl(120, 156, 120, 200, 'Metal sample') + kit.lbl(440, 160, 370, 110, 'Hydrogen gas', 'end');
+            return s;
+        } };
+    LAB_SC.displace = { fig: '3.4', title: 'Reaction of metals with salt solutions', eq: ['Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)', 'Cu(s) + FeSO₄(aq) → no reaction'], kind: 'displacement: a more reactive metal displaces a less reactive one from its salt', T: 8, book: 5,
+        steps: [[0, 'Tube A: an iron nail in copper sulphate. Tube B: copper wire in iron sulphate.'], [1.5, 'In A the nail turns brown and the blue fades: iron displaces copper.'], [4, 'In B nothing happens: copper is less reactive than iron.']],
+        draw(t) {
+            const u = lu(t, 1, 7);
+            let s = `<rect x="150" y="110" width="300" height="220" rx="6" style="fill:#FDE8C8;stroke:${LK.woodDk}" stroke-width="3"/>`;
+            s += kit.tube(240, 70, 230, 46, 0, { cork: true, liquid: [mixC('#2B7BD8', '#B8DDB0', u), 120] }) + kit.tube(360, 70, 230, 46, 0, { cork: true, liquid: ['#F3F7D9', 120] });
+            s += line(240, 70, 240, 170, '#374151', 1) + `<path d="M236,170 L240,260 L244,170 Z" style="fill:${mixC('#9CA3AF', '#A0522D', u)};stroke:#374151"/>` + line(360, 70, 360, 170, '#374151', 1) + `<path d="M358,170 q6,20 0,40 q-6,20 0,40" style="fill:none;stroke:#C2410C;stroke-width:3"/>`;
+            s += tx(240, 320, 'A', { size: 18, anchor: 'middle', weight: 700 }) + tx(360, 320, 'B', { size: 18, anchor: 'middle', weight: 700 });
+            s += kit.lbl(226, 240, 120, 250, 'Copper sulphate', 'end') + kit.lbl(238, 200, 120, 200, 'Iron nail', 'end') + kit.lbl(382, 240, 480, 250, 'Iron sulphate') + kit.lbl(362, 200, 480, 200, 'Copper wire');
+            return s;
+        } };
+    const SALT_MP = [['NaCl', 1074, 1686], ['LiCl', 887, 1600], ['CaCl₂', 1045, 1900], ['CaO', 2850, 3120], ['MgCl₂', 981, 1685]];     // Table 3.4, K
+    LAB_SC.salt_heat = { fig: '3.7', title: 'Heating a salt: ionic compounds melt only at high temperatures', eq: [], kind: 'strong attraction between ions → high melting points (Table 3.4)', T: 8, book: 4,
+        variants: { key: 'salt', list: SALT_MP.map(([n]) => [n.replace('₂', '2'), n]) },
+        steps: [[0, 'A little of the salt on a metal spatula is held in the flame.'], [1, 'The temperature of the sample rises.'], [3, 'It needs a very high temperature to melt: its ions attract each other strongly.']],
+        draw(t, p) {
+            const S = SALT_MP.find(([n]) => n.replace('₂', '2') === (p.salt || 'NaCl')) || SALT_MP[0], Tmax = 1500, T = 300 + (Tmax - 300) * (1 - Math.exp(-lu(t, 0.5, 8) * 2.4)), melted = T >= S[1];
+            let s = kit.burner(200, 360, 1, t) + `<rect x="196" y="196" width="170" height="6" rx="3" style="fill:#9CA3AF;stroke:#4B5563"/>` + kit.hand(380, 206, -1);
+            s += melted ? `<ellipse cx="200" cy="194" rx="16" ry="5" style="fill:#FDE68A;stroke:#B45309"/>` : [0, 1, 2, 3].map(i => `<rect x="${190 + (i % 2) * 10}" y="${182 + Math.floor(i / 2) * 7}" width="9" height="7" style="fill:#F9FAFB;stroke:#9CA3AF"/>`).join('');
+            // a thermometer-style bar against the salt's melting point
+            const gx = 440, gy = 60, gh = 280, Y = v => gy + gh - v / 3200 * gh;
+            s += `<rect x="${gx}" y="${gy}" width="22" height="${gh}" rx="11" style="fill:#FFFFFF;stroke:#6B7280"/><rect x="${gx + 5}" y="${num(Y(T), 1)}" width="12" height="${num(gy + gh - Y(T), 1)}" style="fill:#DC2626"/>`;
+            s += line(gx - 6, Y(S[1]), gx + 30, Y(S[1]), C.val, 2) + tx(gx + 34, Y(S[1]) + 5, `${S[0]} melts ${S[1]} K`, { size: 14, color: C.val, weight: 700 }) + tx(gx - 10, Y(T) + 5, `${Math.round(T)} K`, { size: 14, color: C.plus, anchor: 'end', weight: 700 });
+            s += tx(gx + 34, Y(1500) - 10, 'flame ≈ 1500 K', { size: 12, color: C.pencil }) + tx(200, 120, melted ? 'molten' : t > 1 ? 'still solid' : '', { size: 16, anchor: 'middle', weight: 700, color: melted ? C.green : C.plus });
+            return s;
+        } };
+    LAB_SC.salt_conduct = { fig: '3.8', title: 'Testing the conductivity of a salt solution', eq: ['NaCl(s) → Na⁺(aq) + Cl⁻(aq)   (dissolved)'], kind: 'ionic compounds conduct when molten or dissolved: the ions can move', T: 6, book: 4,
+        variants: { key: 'state', list: [['solution', 'salt solution'], ['solid', 'solid salt'], ['water', 'distilled water']] },
+        steps: [[0, 'Two graphite rods dip into the sample, wired to a battery, bulb and switch.'], [1, 'The switch is closed.'], [1.6, 'Salt solution: the bulb glows, ions move to the rods. Solid salt: no glow, the ions are fixed in the crystal. Distilled water: almost no ions.']],
+        draw(t, p) {
+            const st = p.state || 'solution', on = t >= 1, glow = on && st === 'solution';
+            let s = glassBeaker(180, 180, 220, 170, st === 'solid' ? 0 : 0.6, 'rgba(180,215,245,.6)', { stroke: LK.glass });
+            if (st === 'solid') { for (let i = 0; i < 28; i++) s += `<rect x="${190 + (i % 14) * 14}" y="${320 + Math.floor(i / 14) * 14}" width="12" height="12" style="fill:#F9FAFB;stroke:#CBD5E1"/>`; }
+            s += `<rect x="236" y="150" width="10" height="180" style="fill:#4B5563"/><rect x="334" y="150" width="10" height="180" style="fill:#4B5563"/>`;
+            s += kit.wire([[241, 150], [241, 80], [270, 80]]) + kit.battery(295, 80) + kit.wire([[320, 80], [350, 80]]) + kit.bulb(370, 80, glow) + kit.wire([[390, 80], [420, 80], [420, 130], [339, 130], [339, 150]]);
+            s += tx(450, 134, on ? 'switch closed' : 'switch open', { size: 14, color: C.pencil });
+            if (glow) { const R = rnd(6); for (let i = 0; i < 10; i++) { const y = 250 + R() * 80, ph = R(), na = i % 2 === 0, x = na ? lerp(300, 250, (t * 0.3 + ph) % 1) : lerp(280, 330, (t * 0.3 + ph) % 1); s += circle(x, y, 8, na ? '#E5E7EB' : '#A7F3D0', '#374151', 0.8) + tx(x, y + 3, na ? 'Na⁺' : 'Cl⁻', { size: 8, anchor: 'middle', weight: 700 }); } }
+            s += kit.lbl(390, 240, 460, 230, st === 'solution' ? 'Salt solution' : st === 'solid' ? 'Solid salt' : 'Distilled water') + kit.lbl(246, 190, 150, 190, 'Graphite rod', 'end');
+            return s;
+        } };
+    LAB_SC.thermit = { fig: '3.11', title: 'Thermit welding of railway tracks', eq: ['Fe₂O₃(s) + 2Al(s) → 2Fe(l) + Al₂O₃(s) + heat'], kind: 'displacement: aluminium (more reactive) takes the oxygen from iron oxide; so much heat that iron melts', T: 9, book: 5,
+        steps: [[0, 'A mixture of iron(III) oxide and aluminium powder sits in a crucible above the gap between two rails.'], [1.2, 'It is ignited. The reaction gives out a huge amount of heat.'], [3, 'Molten iron runs down into the gap between the rails.'], [6, 'It cools and joins the rails: thermit welding.']],
+        draw(t) {
+            const glow = lu(t, 1.2, 2.5) * (1 - lu(t, 7, 9)), fill = lu(t, 3, 6), cool = lu(t, 6, 9);
+            let s = `<rect x="40" y="300" width="230" height="30" style="fill:#6B7280;stroke:#374151"/><rect x="330" y="300" width="230" height="30" style="fill:#6B7280;stroke:#374151"/>` + line(20, 340, 580, 340, '#78350F', 10);
+            s += `<rect x="270" y="${num(330 - 30 * fill, 1)}" width="60" height="${num(30 * fill, 1)}" style="fill:${mixC('#F97316', '#6B7280', cool)}"/>`;
+            s += `<path d="M250,120 L350,120 L330,220 L270,220 Z" style="fill:#78716C;stroke:#292524" stroke-width="2"/><path d="M262,140 L338,140 L328,${num(210 - 50 * fill, 1)} L272,${num(210 - 50 * fill, 1)} Z" style="fill:${mixC('#7C2D12', '#FDBA74', glow)}"/>`;
+            if (glow > 0.1) s += circle(300, 160, 70 * glow, 'rgba(253,186,116,.35)') + kit.wisps(300, 120, t, 8, '#FCD34D', 90, 5);
+            if (fill > 0 && fill < 1) s += `<path d="M296,220 Q300,260 300,300" style="fill:none;stroke:#F97316;stroke-width:${num(8, 1)}"/>`;
+            s += kit.lbl(340, 160, 420, 130, 'Fe₂O₃ + Al in a crucible') + kit.lbl(300, 320, 420, 380, 'gap between the rails');
+            return s;
+        } };
+    LAB_SC.refining = { fig: '3.12', title: 'Electrolytic refining of copper', eq: ['At the anode: Cu(s) → Cu²⁺(aq) + 2e⁻', 'At the cathode: Cu²⁺(aq) + 2e⁻ → Cu(s)'], kind: 'electrolysis: pure copper moves from the impure anode to the cathode; impurities fall as anode mud', T: 10, book: 5,
+        steps: [[0, 'Anode: a thick block of impure copper. Cathode: a thin strip of pure copper. Electrolyte: acidified copper sulphate.'], [1, 'Current flows: copper at the anode dissolves as Cu²⁺ ions.'], [2.5, 'Cu²⁺ ions move to the cathode and are deposited as pure copper.'], [5, 'The anode gets thinner, the cathode thicker; insoluble impurities collect below the anode as anode mud.']],
+        draw(t) {
+            const u = lu(t, 1, 10), aw = 34 - 16 * u, cw = 8 + 16 * u;
+            let s = `<path d="M120,140 V340 Q120,360 140,360 H460 Q480,360 480,340 V140" style="fill:rgba(80,160,230,.45);stroke:#374151" stroke-width="5"/>`;
+            s += `<rect x="${num(190 - cw / 2, 1)}" y="110" width="${num(cw, 1)}" height="200" style="fill:#D97706;stroke:#92400E"/><rect x="${num(400 - aw / 2, 1)}" y="110" width="${num(aw, 1)}" height="200" style="fill:#B45309;stroke:#78350F"/>`;
+            s += kit.wire([[190, 110], [190, 60], [270, 60]]) + kit.wire([[400, 110], [400, 60], [330, 60]]) + kit.battery(300, 60, '−    +');
+            s += tx(190, 100, 'Cathode (pure)', { size: 14, anchor: 'end' }) + tx(410, 100, 'Anode (impure)', { size: 14 });
+            if (t > 1) { const R = rnd(3); for (let i = 0; i < 7; i++) { const ph = R(), y = 160 + i * 20, x = lerp(385, 205, (t * 0.18 + ph) % 1); s += circle(x, y, 9, '#93C5FD', '#1E3A8A', 0.8) + tx(x, y + 3, 'Cu²⁺', { size: 7, anchor: 'middle', weight: 700 }); } }
+            s += `<path d="M350,355 Q400,${num(352 - 16 * u, 1)} 450,355 Z" style="fill:#7C2D12"/>` + kit.lbl(400, 350, 520, 330, 'Anode mud') + kit.lbl(150, 300, 160, 380, 'Acidified copper sulphate');
+            return s;
+        } };
+    LAB_SC.rusting = { fig: '3.13', title: 'Conditions under which iron rusts', eq: ['iron + oxygen + water → hydrated iron(III) oxide (rust)'], kind: 'corrosion: iron needs both air and water to rust', T: 8, book: 8,
+        steps: [[0, 'Tube A: nails in water, open to air. Tube B: nails in boiled water under oil (no air). Tube C: nails in dry air (calcium chloride).'], [2, 'A few days pass…'], [4, 'Only the nails in A rust: they have both air and water. B lacks air, C lacks water.']],
+        draw(t) {
+            const d = lu(t, 1.5, 7.5), days = Math.round(d * 7);
+            let s = '';
+            const tb = (x, lab, o) => {
+                let g = kit.tube(x, 70, 260, 50, 0, { cork: true, liquid: o.liquid, inner: o.inner || '' }) + tx(x, 52, lab, { size: 20, anchor: 'middle', weight: 700 });
+                g += `<path d="M${x - 8},150 L${x - 4},300 L${x},150 Z" style="fill:${o.rust ? mixC('#9CA3AF', '#9A3412', d) : '#9CA3AF'};stroke:#374151"/><path d="M${x + 4},150 L${x + 8},300 L${x + 12},150 Z" style="fill:${o.rust ? mixC('#9CA3AF', '#9A3412', d) : '#9CA3AF'};stroke:#374151"/>`;
+                return g;
+            };
+            s += tb(150, 'A', { liquid: [LK.water, 100], rust: true }) + tb(300, 'B', { liquid: [LK.water, 130], inner: `<rect x="-23" y="${260 - 150}" width="46" height="18" style="fill:rgba(253,224,71,.8)"/>` }) + tb(450, 'C', { solid: ['#E5E7EB', 40] });
+            const R = rnd(4); for (let i = 0; i < 16; i++) s += circle(436 + R() * 28, 312 - R() * 26, 5, '#E5E7EB', '#9CA3AF', 0.8);
+            s += tx(196, 160, 'Air', { size: 15 }) + tx(346, 160, 'Air', { size: 15 }) + tx(496, 160, 'Dry air', { size: 15 }) + tx(346, 205, 'oil', { size: 14 });
+            s += tx(300, 372, `day ${days}`, { size: 18, anchor: 'middle', weight: 700, color: C.val });
+            return s;
+        } };
+
+    const LAB_KEYS = Object.keys(LAB_SC);
+    function labFacts(p) {
+        const S = LAB_SC[p.scene || 'mg_burn'], t = p.at != null ? p.at : (S.book != null ? S.book : S.T), step = S.steps.filter(([a]) => t >= a).pop();
+        return { scene: p.scene || 'mg_burn', figure: S.fig, title: S.title, equation: S.eq, kind: S.kind, step: step ? step[1] : '' };
+    }
+    F.register('lab_experiment', {
+        title: 'A school chemistry experiment, played in time: apparatus, what you see, the equation and the type of reaction',
+        use_when: 'NCERT Class 10 Science Ch 1–3 activities: burning magnesium (Fig 1.1), zinc + acid (1.2, 2.1), quicklime + water (1.3), '
+            + 'heating FeSO₄, lead nitrate, copper, copper sulphate (1.4, 1.5, 1.10, 2.9), electrolysis of water (1.6), AgCl in sunlight (1.7), '
+            + 'iron in CuSO₄ (1.8, 3.4), BaCl₂ + Na₂SO₄ (1.9), CO₂ and lime water (2.2), conduction by acids and salts (2.3, 3.8), dry HCl '
+            + 'and litmus (2.4), chlor-alkali (2.8), soda-acid extinguisher (2.10), heat and electrical conduction by metals (3.1, 3.2), '
+            + 'steam on iron (3.3), heating a salt (3.7), thermit welding (3.11), refining copper (3.12), rusting (3.13). Play shows the '
+            + 'experiment step by step; some scenes have chips (the liquid, the metal, the sample).',
+        subjects: ['Chemistry'],
+        params: {
+            scene: { type: 'string', enum: LAB_KEYS, required: true, desc: 'which experiment' },
+            at: { type: 'number', min: 0, desc: 'Play time, s; absent: the book\'s picture' },
+            liquid: { type: 'string', enum: ['hcl', 'h2so4', 'glucose', 'alcohol'], desc: 'conduct: the solution tested' },
+            litmus: { type: 'string', enum: ['dry', 'moist'], desc: 'hcl_dry: the litmus paper' },
+            metal: { type: 'string', enum: ['al', 'cu'], desc: 'heat_conduct: the wire' },
+            sample: { type: 'string', enum: ['iron', 'copper', 'aluminium', 'sulphur', 'graphite', 'wood'], desc: 'circuit: the sample between the clips' },
+            salt: { type: 'string', enum: SALT_MP.map(([n]) => n.replace('₂', '2')), desc: 'salt_heat: the salt (Table 3.4)' },
+            state: { type: 'string', enum: ['solution', 'solid', 'water'], desc: 'salt_conduct: what is tested' },
+            compare: { type: 'boolean', desc: 'fe_cuso4: add the before / after comparison (Fig 1.8(b))' },
+            chips: { type: 'boolean', desc: 'show the chips for the scene\'s choices' }
+        },
+        parts: 'apparatus, steps, equation',
+        example: { scene: 'mg_burn' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => (p.at != null ? LAB_SC[p.scene || 'mg_burn'].T : 0), label: 't' },
+        tappable: p => !!(p.chips && LAB_SC[p.scene || 'mg_burn'].variants),
+        act(p, a) { const [k, v] = a.split(':'); const V2 = LAB_SC[p.scene || 'mg_burn'].variants; return V2 && k === V2.key ? Object.assign({}, p, { [k]: v }) : null; },
+        compute: labFacts,
+        readout(p) {
+            if (p.at == null) return [];
+            const f = labFacts(p), S = LAB_SC[f.scene], done = p.at >= S.T * 0.6;
+            return [['now', f.step], ['type of reaction', f.kind]].concat(done && f.equation.length ? [['equation', f.equation.join(';  ')]] : []);
+        },
+        render(p, id, label) {
+            const key = p.scene || 'mg_burn', S = LAB_SC[key], live = p.at != null, t = live ? p.at : (S.book != null ? S.book : S.T);
+            const W = 600, top = p.chips && S.variants ? 44 : 0;
+            let body = S.draw(t, p, id);
+            if (!live) return svgWrap(id, W, 400, body, label || S.title);
+            const f = labFacts(p), lines = wrap(f.step, 62), done = t >= S.T * 0.6, eqs = done ? S.eq.slice(0, 3) : [], kinds = wrap(S.kind, 78);
+            const H = Math.max(400 + top + 150, 400 + top + 24 + lines.length * 22 + eqs.length * 22 + kinds.length * 18 + 20);
+            let s = `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` + `<g transform="translate(0 ${top})">${body}</g>`;
+            if (top) s += chipRow(10, 8, S.variants.list.map(([k, n]) => [`${S.variants.key}:${k}`, n, (p[S.variants.key] || S.variants.list[0][0]) === k]));
+            let y = 400 + top + 24;
+            lines.forEach(ln => { s += tx(16, y, ln, { size: 17, weight: 700 }); y += 22; });
+            eqs.forEach(e => { s += tx(16, y + 6, e, { size: 16, color: C.val, weight: 700 }); y += 22; });
+            kinds.forEach((k, i) => { s += tx(16, y + 10 + i * 18, k, { size: 14, color: C.pencil }); });
+            return svgWrap(id, W, H, s, label || S.title);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: ph_scale (Figs 2.6, 2.7) */
+    const PH_UNI = ['#E11D48', '#F43F5E', '#F97316', '#FB923C', '#FBBF24', '#FACC15', '#A3E635', '#4ADE80', '#22C55E', '#14B8A6', '#0EA5E9', '#3B82F6', '#4F46E5', '#4338CA', '#312E81'];
+    const PH_BOOK = [['Gastric juice', 1.2], ['Lemon juice', 2.2], ['Pure water', 7], ['Blood', 7.4], ['Milk of magnesia', 10], ['NaOH solution', 14]];
+    F.register('ph_scale', {
+        title: 'The pH scale: [H⁺] and [OH⁻], and the universal-indicator colours of everyday substances',
+        use_when: 'NCERT Class 10 Ch 2, Figs 2.6 and 2.7: pH 0–14; lower pH means more H⁺ (acidic), 7 is neutral, higher pH more OH⁻ '
+            + '(basic); each step of 1 is a tenfold change in [H⁺]. Universal indicator colours with gastric juice (≈1.2), lemon juice '
+            + '(≈2.2), pure water and blood (7, 7.4), milk of magnesia (10), NaOH (≈14). Slide the pH or tap a substance.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['ions', 'indicator'], desc: 'Fig 2.6 (ions, default) or Fig 2.7 (indicator)' },
+            pH: { type: 'number', min: 0, max: 14, desc: 'a pH to mark (a slider)' }
+        },
+        parts: 'scale, marker, h_ion, oh_ion, examples',
+        example: { view: 'ions' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) { return p.pH != null ? [{ param: 'pH', label: 'pH', min: 0, max: 14, step: 0.1 }] : []; },
+        tappable: p => p.pH != null,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'ph' ? Object.assign({}, p, { pH: +v }) : null; },
+        compute(p) { const pH = p.pH != null ? p.pH : 7; return { pH, H_mol_per_L: +Math.pow(10, -pH).toPrecision(2), OH_mol_per_L: +Math.pow(10, pH - 14).toPrecision(2), nature: pH < 7 ? 'acidic' : pH > 7 ? 'basic' : 'neutral', vs_water: +Math.pow(10, 7 - pH).toPrecision(3) }; },
+        readout(p) {
+            if (p.pH == null) return [];
+            const f = this.compute(p), sci = v => { const e = Math.floor(Math.log10(v) + 1e-9), m = v / Math.pow(10, e); return `${num(m, 1)} × 10${sup(String(e))}`; };
+            return [['[H⁺]', `${sci(f.H_mol_per_L)} mol L⁻¹`], ['[OH⁻]', `${sci(f.OH_mol_per_L)} mol L⁻¹`], ['compared with pure water', f.pH < 7 ? `${num(f.vs_water, 3)} times more H⁺` : f.pH > 7 ? `${num(1 / f.vs_water, 3)} times less H⁺` : 'the same'], ['so', f.nature, 'note']];
+        },
+        render(p, id, label) {
+            const view = p.view || 'ions', live = p.pH != null, W = 620, x0 = 30, w = 560, X = v => x0 + v / 14 * w;
+            let s = '';
+            if (view === 'ions') {
+                const y = 60;
+                s += `<defs><linearGradient id="${id}-hg" x1="0" x2="1"><stop offset="0" stop-color="#1D6FB8"/><stop offset="1" stop-color="#E0F2FE"/></linearGradient></defs>`;
+                s += `<g data-figpart="${id}:scale"><path d="M${x0},${y} H${x0 + w} V${y + 50} H${x0} Z" style="fill:#F8FAFC;stroke:#334155"/><path d="M${x0},${y} H${x0 + w} V${y + 6} Z" style="fill:#334155"/><path d="M${x0},${y + 4} L${x0 + w},${y + 44} L${x0},${y + 50} Z" style="fill:url(#${id}-hg)"/></g>`;
+                s += line(X(7), y - 20, X(7), y + 70, BK.ink, 1.2) + tx(X(7), y - 26, 'Neutral 7', { size: 15, anchor: 'middle' }) + tx(x0, y - 8, '0', { size: 14 }) + tx(x0 + w, y - 8, '14', { size: 14, anchor: 'end' });
+                s += tx(X(3.5), y - 8, '← acidic nature increasing', { size: 14, anchor: 'middle' }) + tx(X(10.5), y - 8, 'basic nature increasing →', { size: 14, anchor: 'middle' });
+                s += tx(X(1), y + 36, 'H⁺', { size: 16, weight: 700, color: '#FFFFFF' }) + tx(X(12.5), y + 36, 'OH⁻', { size: 15, weight: 700 }) + tx(X(3.5), y + 76, '← increase in H⁺ concentration', { size: 14, anchor: 'middle' }) + tx(X(10.5), y + 76, 'decrease in H⁺ concentration →', { size: 14, anchor: 'middle' });
+                if (!live) return svgWrap(id, W, 160, s, label || 'Variation of pH with the change in concentration of H⁺ and OH⁻');
+                const f = this.compute(p), nH = Math.round(clamp(10 * Math.pow(10, (7 - p.pH) / 7), 1, 100)), nOH = Math.round(clamp(10 * Math.pow(10, (p.pH - 7) / 7), 1, 100));
+                s += `<g data-figpart="${id}:marker">${line(X(p.pH), y - 4, X(p.pH), y + 56, C.plus, 3)}${tx(X(p.pH), y + 100, `pH ${num(p.pH, 1)}: ${f.nature}`, { size: 18, anchor: 'middle', weight: 700, color: C.plus })}</g>`;
+                // two boxes of ions on a log-like scale (counts grow tenfold over 7 units)
+                const R = rnd(11); let a = '', b = '';
+                for (let i = 0; i < nH; i++) a += circle(40 + R() * 250, 190 + R() * 150, 5, '#F87171', '#7F1D1D', 0.6);
+                for (let i = 0; i < nOH; i++) b += circle(330 + R() * 250, 190 + R() * 150, 5, '#60A5FA', '#1E3A8A', 0.6);
+                s += `<rect x="30" y="180" width="270" height="170" rx="8" style="fill:#FFFFFF;stroke:#CBD5E1"/><rect x="320" y="180" width="270" height="170" rx="8" style="fill:#FFFFFF;stroke:#CBD5E1"/><g data-figpart="${id}:h_ion">${a}</g><g data-figpart="${id}:oh_ion">${b}</g>`;
+                s += tx(40, 372, 'H⁺ (red)', { size: 15, color: '#B91C1C', weight: 700 }) + tx(330, 372, 'OH⁻ (blue)', { size: 15, color: '#1D4ED8', weight: 700 }) + tx(30, 400, 'Drawn on a squeezed scale: each pH step really is ten times more or less H⁺.', { size: 13, color: C.pencil });
+                return svgWrap(id, W, 420, s, label || 'pH and the H⁺ and OH⁻ ions');
+            }
+            // Fig 2.7: universal indicator strip with the book's substances
+            const y = 40, cw = w / 15;
+            for (let k = 0; k <= 14; k++) s += `<rect x="${num(x0 + k * cw, 1)}" y="${y}" width="${num(cw + 0.5, 1)}" height="36" style="fill:${PH_UNI[k]}"/>` + tx(x0 + k * cw + cw / 2, y - 8, String(k), { size: 14, anchor: 'middle' });
+            const Xs = v => x0 + v * cw + cw / 2;
+            PH_BOOK.forEach(([n, v], i) => { const yy = y + 60 + (i % 2) * 34; s += `<g data-figpart="${id}:examples"${live ? ` data-act="ph:${v}" tabindex="0" role="button" aria-label="${n}" style="cursor:pointer"` : ''}>${arrowTo(Xs(v), yy - 6, Xs(v), y + 40, BK.ink, 1.2, 7)}${tx(Xs(v), yy + 10, n, { size: 13, anchor: 'middle' })}${tx(Xs(v), yy + 26, `(${v})`, { size: 13, anchor: 'middle' })}</g>`; });
+            if (!live) return svgWrap(id, W, 190, s, label || 'pH of some common substances shown on a pH paper');
+            const f = this.compute(p);
+            s += `<g data-figpart="${id}:marker">${line(Xs(p.pH), y - 4, Xs(p.pH), y + 40, '#111827', 3)}</g>`;
+            s += `<rect x="30" y="200" width="70" height="90" rx="6" style="fill:${PH_UNI[Math.round(clamp(p.pH, 0, 14))]};stroke:#334155"/>` + tx(115, 230, `pH ${num(p.pH, 1)}: ${f.nature}`, { size: 20, weight: 700, color: f.nature === 'acidic' ? C.plus : f.nature === 'basic' ? C.minusC : C.green }) + tx(115, 258, 'universal indicator colour (a rough guide)', { size: 14, color: C.pencil }) + tx(115, 284, 'Tap a substance above.', { size: 14, color: C.pencil });
+            return svgWrap(id, W, 310, s, label || 'pH of some common substances');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: metallurgy (Figs 3.9, 3.10) */
+    const MET_SERIES = [['K', 'electrolysis'], ['Na', 'electrolysis'], ['Ca', 'electrolysis'], ['Mg', 'electrolysis'], ['Al', 'electrolysis'], ['Zn', 'carbon'], ['Fe', 'carbon'], ['Pb', 'carbon'], ['Cu', 'carbon'], ['Ag', 'native'], ['Au', 'native']];
+    const MET_HOW = { electrolysis: 'very reactive: extracted by electrolysis of the molten chloride or oxide (carbon cannot take the oxygen away)', carbon: 'middle of the series: the sulphide or carbonate is turned into the oxide (roasting or calcination), then reduced with carbon', native: 'least reactive: found free in nature (native state); copper and silver also occur as sulphides and oxides' };
+    const MET_PATH = { high: ['ore', 'conc', 'high', 'electro', 'pure'], medium_carbonate: ['ore', 'conc', 'medium', 'carbonate', 'calcination', 'oxide', 'reduction', 'purify'], medium_sulphide: ['ore', 'conc', 'medium', 'sulphide', 'roasting', 'oxide', 'reduction', 'purify'], low: ['ore', 'conc', 'low', 'lsulphide', 'lroasting', 'lmetal', 'refining'] };
+    F.register('metallurgy', {
+        title: 'Extracting metals: the activity series decides the method',
+        use_when: 'NCERT Class 10 Ch 3, Figs 3.9 and 3.10: K, Na, Ca, Mg, Al by electrolysis; Zn, Fe, Pb, Cu by reducing the oxide with carbon '
+            + '(after roasting a sulphide or calcining a carbonate); Ag, Au found native. The flow chart from ore to pure metal; tap a '
+            + 'metal or a reactivity group to light its path.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['series', 'flow'], desc: 'Fig 3.9 (default) or Fig 3.10' },
+            metal: { type: 'string', enum: MET_SERIES.map(m => m[0]), desc: 'series: a metal to explain (a tap)' },
+            path: { type: 'string', enum: Object.keys(MET_PATH), desc: 'flow: the route to light (a tap)' }
+        },
+        parts: 'metal-<sym>, group-electrolysis, group-carbon, group-native, step-<name>',
+        example: { view: 'series' },
+        validate(p) { return checkParams(this.params, p); },
+        tappable: () => true,
+        act(p, a) { const [k, v] = a.split(':'); if (k === 'metal') return Object.assign({}, p, { metal: p.metal === v ? undefined : v }); if (k === 'path') return Object.assign({}, p, { path: p.path === v ? undefined : v }); return null; },
+        compute(p) { if ((p.view || 'series') === 'series') { const m = MET_SERIES.find(x => x[0] === (p.metal || 'Fe')); return { metal: m[0], position: MET_SERIES.indexOf(m) + 1, method: m[1], why: MET_HOW[m[1]] }; } return { path: p.path || null, steps: p.path ? MET_PATH[p.path] : [] }; },
+        readout(p) {
+            if ((p.view || 'series') === 'series') { if (!p.metal) return [['tap a metal', 'see how it is extracted']]; const f = this.compute(p); return [[`${f.metal}: number ${f.position} in the series`, f.method === 'electrolysis' ? 'electrolysis' : f.method === 'carbon' ? 'reduction using carbon' : 'found in native state'], ['why', f.why, 'note']]; }
+            return p.path ? [['route', { high: 'metals of high reactivity', medium_carbonate: 'medium reactivity, carbonate ore', medium_sulphide: 'medium reactivity, sulphide ore', low: 'metals of low reactivity' }[p.path]]] : [['tap a branch', 'light its route from ore to metal']];
+        },
+        render(p, id, label) {
+            if ((p.view || 'series') === 'series') {
+                const W = 520, H = 470, sel = p.metal, grp = sel ? MET_SERIES.find(m => m[0] === sel)[1] : null;
+                let s = '';
+                MET_SERIES.forEach(([m, g], i) => { const y = 40 + i * 36 + (g === 'carbon' ? 18 : g === 'native' ? 36 : 0), on = sel === m;
+                    s += `<g data-figpart="${id}:metal-${m}" data-act="metal:${m}" tabindex="0" role="button" aria-label="${m}" style="cursor:pointer">${on ? `<rect x="40" y="${y - 22}" width="60" height="30" rx="8" style="fill:rgba(255,190,40,.35);stroke:${C.val}"/>` : ''}${tx(70, y, m, { size: 22, anchor: 'middle', weight: 700, color: '#BE185D' })}</g>`; });
+                [['electrolysis', 0, 4, 'Electrolysis'], ['carbon', 5, 8, 'Reduction using carbon'], ['native', 9, 10, 'Found in native state']].forEach(([g, a, b, t2], k) => {
+                    const ya = 40 + a * 36 + k * 18 - 22, yb = 40 + b * 36 + k * 18 + 6, on = grp === g;
+                    s += `<g data-figpart="${id}:group-${g}">${line(120, ya, 120, yb, on ? C.val : '#0EA5E9', on ? 5 : 3)}${tx(140, (ya + yb) / 2 + 6, t2, { size: 20, color: on ? C.val : '#BE185D', weight: on ? 700 : null })}</g>`; });
+                s += arrowTo(470, 60, 470, 420, BK.ink, 1.6) + `<text transform="translate(494 240) rotate(90)" font-size="15" text-anchor="middle" style="fill:${BK.ink}">reactivity decreases</text>`;
+                return svgWrap(id, W, H, s, label || 'Activity series and related metallurgy');
+            }
+            // Fig 3.10 flow chart
+            const N = { ore: [300, 30, 'Ore'], conc: [300, 80, 'Concentration of ore'], high: [100, 150, 'Metals of high reactivity'], medium: [300, 150, 'Metals of medium reactivity'], low: [500, 150, 'Metals of low reactivity'],
+                electro: [100, 230, 'Electrolysis of molten ore'], pure: [100, 300, 'Pure metal'], carbonate: [230, 230, 'Carbonate ore'], sulphide: [370, 230, 'Sulphide ore'], calcination: [230, 300, 'Calcination'], roasting: [370, 300, 'Roasting'],
+                oxide: [300, 370, 'Oxide of metal'], reduction: [300, 430, 'Reduction to metal'], purify: [300, 490, 'Purification of metal'], lsulphide: [500, 230, 'Sulphide ores'], lroasting: [500, 300, 'Roasting'], lmetal: [500, 370, 'Metal'], refining: [500, 430, 'Refining'] };
+            const E = [['ore', 'conc'], ['conc', 'high'], ['conc', 'medium'], ['conc', 'low'], ['high', 'electro'], ['electro', 'pure'], ['medium', 'carbonate'], ['medium', 'sulphide'], ['carbonate', 'calcination'], ['sulphide', 'roasting'], ['calcination', 'oxide'], ['roasting', 'oxide'], ['oxide', 'reduction'], ['reduction', 'purify'], ['low', 'lsulphide'], ['lsulphide', 'lroasting'], ['lroasting', 'lmetal'], ['lmetal', 'refining']];
+            const lit = p.path ? MET_PATH[p.path] : [], on = k => lit.includes(k), W = 620, H = 530;
+            let s = '';
+            E.forEach(([a, b]) => { const A = N[a], B = N[b], hot = on(a) && on(b); s += arrowTo(A[0], A[1] + 10, B[0], B[1] - 18, hot ? C.val : '#DB2777', hot ? 3 : 1.4, 8); });
+            Object.entries(N).forEach(([k, [x, y, t2]]) => {
+                const act = { high: 'path:high', carbonate: 'path:medium_carbonate', sulphide: 'path:medium_sulphide', low: 'path:low' }[k];
+                s += `<g data-figpart="${id}:step-${k}"${act ? ` data-act="${act}" tabindex="0" role="button" aria-label="${t2}" style="cursor:pointer"` : ''}>${on(k) ? `<rect x="${x - 82}" y="${y - 16}" width="164" height="24" rx="6" style="fill:rgba(255,190,40,.3)"/>` : ''}${tx(x, y + 2, t2, { size: 14, anchor: 'middle', weight: on(k) || k === 'ore' ? 700 : null, color: k === 'ore' ? '#DB2777' : BK.ink })}</g>`; });
+            return svgWrap(id, W, H, s, label || 'Steps involved in the extraction of metals from ores');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: hazard_sign (Fig 2.5) */
+    F.register('hazard_sign', {
+        title: 'Warning sign for corrosive substances (concentrated acids and bases)',
+        use_when: 'NCERT Class 10 Ch 2, Fig 2.5: the corrosive sign on containers of concentrated acids and alkalis: drops from a tube eat '
+            + 'into a surface and into a hand. Mixing a concentrated acid with water gives out so much heat that the acid must always be '
+            + 'added slowly to water, never water to acid. Tap the parts.',
+        subjects: ['Chemistry'],
+        params: { selected: { type: 'string', enum: ['surface', 'hand'], desc: 'a part to explain (a tap)' } },
+        parts: 'sign, surface, hand',
+        example: {},
+        validate(p) { return checkParams(this.params, p); },
+        tappable: () => true,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'part' ? Object.assign({}, p, { selected: p.selected === v ? undefined : v }) : null; },
+        compute(p) { return { meaning: 'corrosive', rule: 'add acid to water slowly, with stirring; never water to acid' }; },
+        readout(p) { const r = [['means', 'corrosive: it destroys materials and burns skin'], ['dilute safely', 'add the acid to water slowly, stirring; never water to acid (the heat can splash it out)']]; if (p.selected) r.push([p.selected === 'hand' ? 'the hand' : 'the bar', p.selected === 'hand' ? 'drops falling on skin cause burns' : 'drops eat into the material they fall on', 'note']); return r; },
+        render(p, id, label) {
+            const W = 360, H = 320, sel = p.selected;
+            let s = `<g data-figpart="${id}:sign"><path d="M180,20 L340,290 L20,290 Z" style="fill:#DC2626" stroke-linejoin="round"/><path d="M180,62 L305,270 L55,270 Z" style="fill:#FDE047"/></g>`;
+            s += `<g transform="rotate(-20 150 150)"><rect x="110" y="140" width="70" height="20" rx="8" style="fill:#7DD3FC;stroke:#0C4A6E"/></g><g transform="rotate(-20 210 130)"><rect x="185" y="125" width="60" height="18" rx="8" style="fill:#7DD3FC;stroke:#0C4A6E"/></g>`;
+            s += [[150, 180], [150, 205], [215, 160], [218, 185]].map(([x, y]) => `<path d="M${x},${y} q-5,8 0,12 q5,-4 0,-12 Z" style="fill:#0EA5E9"/>`).join('');
+            s += `<g data-figpart="${id}:surface" data-act="part:surface" tabindex="0" role="button" aria-label="surface" style="cursor:pointer"><rect x="110" y="232" width="80" height="12" style="fill:#FFFFFF;stroke:#111827"/>${sel === 'surface' ? `<rect x="104" y="226" width="92" height="24" rx="5" style="fill:none;stroke:${C.val}" stroke-width="3"/>` : ''}</g>`;
+            s += `<g data-figpart="${id}:hand" data-act="part:hand" tabindex="0" role="button" aria-label="hand" style="cursor:pointer"><path d="M206,250 L206,222 Q206,214 213,214 L270,214 Q278,214 278,221 L278,250 Z" style="fill:#FFFFFF;stroke:#111827" stroke-width="1.6"/>${[0, 1, 2, 3].map(i => `<rect x="${214 + i * 15}" y="${192 + Math.abs(i - 1.5) * 4}" width="12" height="${28 - Math.abs(i - 1.5) * 4}" rx="6" style="fill:#FFFFFF;stroke:#111827" stroke-width="1.4"/>`).join('')}<path d="M206,236 q-14,-6 -18,-18 q6,-4 12,2 l6,8" style="fill:#FFFFFF;stroke:#111827" stroke-width="1.4"/>${[0, 1, 2].map(i => circle(222 + i * 18, 236, 4, '#0EA5E9')).join('')}${sel === 'hand' ? `<rect x="182" y="184" width="104" height="72" rx="8" style="fill:none;stroke:${C.val}" stroke-width="3"/>` : ''}</g>`;
+            return svgWrap(id, W, H, s, label || 'Warning sign displayed on containers containing concentrated acids and bases');
+        }
+    });
+
     /* ---------------------------------------------------------------- the engine and helpers, for pages and checks */
     F.chem = {
         atom: { make: makeAtom, aufbau: aufbauAtom, remove: removeElectron, add: addElectron, nextSlot, derive, rules, occupancy, toNobleGas, promote, unpairedOuter,
