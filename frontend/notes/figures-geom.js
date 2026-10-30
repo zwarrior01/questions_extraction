@@ -203,7 +203,7 @@
                 //   after:  a², b² and two a × b rectangles fill it   (a + b)² = a² + b² + 2 × a × b
                 //   the four triangles are the two rectangles, so c² = a² + b²
                 const a = p.a, b = p.b, S = a + b, U = Math.min(240 / S, 40), x0 = (W - S * U) / 2 + 10, y0 = 96, P = (x, y) => [x0 + x * U, y0 + y * U];
-                H = y0 + S * U + 156;
+                H = y0 + S * U + 178;
                 const meet = F.math4.meet, CT = ['#CFFAFE', '#0E7490'];
                 const mv = ph(t, 2.4, 4.0);
                 const tris = [
