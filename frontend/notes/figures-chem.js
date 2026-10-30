@@ -7833,8 +7833,15 @@
             let s = `<rect x="110" y="140" width="380" height="180" style="fill:${LK.water};stroke:${LK.glass}" stroke-width="2.4"/>` + line(300, 120, 300, 320, '#475569', 2, '6 5');
             s += `<rect x="200" y="160" width="26" height="110" style="fill:#1F2937"/><rect x="374" y="160" width="26" height="110" style="fill:#1F2937"/>` + kit.wire([[213, 160], [213, 90], [280, 90]]) + kit.wire([[387, 160], [387, 90], [320, 90]]) + kit.battery(300, 90, '+    −');
             s += tx(213, 292, 'Anode (+)', { size: 14, anchor: 'middle' }) + tx(387, 292, 'Cathode (−)', { size: 14, anchor: 'middle' });
-            if (on) { s += kit.bubbles(213, 270, 150, 30, t, 8, 3, 3, 'rgba(190,242,100,.9)') + kit.bubbles(387, 270, 150, 30, t, 8, 7, 3); s += arrowTo(160, 130, 160, 40, '#65A30D', 2.4, 10) + tx(168, 50, 'Cl₂', { size: 17, weight: 700, color: '#4D7C0F' }) + arrowTo(440, 130, 440, 40, '#2563EB', 2.4, 10) + tx(448, 50, 'H₂', { size: 17, weight: 700, color: '#1D4ED8' }); }
-            if (t > 4) { const R = rnd(4); for (let i = 0; i < 5; i++) { const ph = R(), u = (t * 0.25 + ph) % 1; s += circle(lerp(260, 340, u), 220 + i * 18, 8, '#E5E7EB', '#374151', 0.8) + tx(lerp(260, 340, u), 224 + i * 18, 'Na⁺', { size: 8, anchor: 'middle', weight: 700 }); } }
+            if (on) {      // the particles: Cl⁻ gives up its electron at the anode and Cl₂ rises; at the cathode water gives H₂ and OH⁻
+                const tt = t - 1;
+                s += streamSvg([[150, 260], [196, 230], [196, 140], [180, 60]], tt, { n: 4, period: 4, species: 'Cl-', change: [[0.3, 'Cl2']], seed: 2, jitter: 10, k: 1.3 });
+                s += streamSvg([[460, 290], [404, 250], [404, 140], [420, 60]], tt, { n: 4, period: 4, species: 'H2O', change: [[0.32, 'H2']], seed: 3, jitter: 10, k: 1.3 });
+                s += streamSvg([[404, 230], [470, 262]], tt, { n: 3, period: 3, species: 'OH-', seed: 5, jitter: 20, k: 1.3 });
+                s += tx(150, 50, 'Cl₂ gas', { size: 16, weight: 700, color: '#4D7C0F' }) + tx(430, 50, 'H₂ gas', { size: 16, weight: 700, color: '#1D4ED8' });
+                s += tx(150, 128, '2Cl⁻ → Cl₂ + 2e⁻', { size: 12, weight: 700, color: C.plus, anchor: 'middle' }) + tx(470, 128, '2H₂O + 2e⁻ → H₂ + 2OH⁻', { size: 12, weight: 700, color: C.minusC, anchor: 'middle' });
+            }
+            if (t > 3) s += streamSvg([[250, 220], [350, 220]], t, { n: 3, period: 3, species: 'Na+', seed: 4, jitter: 50, k: 1.3 });
             s += arrowTo(40, 300, 108, 300, '#374151', 2, 10) + tx(40, 292, 'Brine in', { size: 14 }) + arrowTo(492, 300, 570, 300, '#374151', 2, 10) + tx(500, 292, t > 4 ? 'NaOH out' : 'out', { size: 14, weight: t > 4 ? 700 : null });
             s += tx(300, 340, 'Membrane', { size: 14, anchor: 'middle', color: C.pencil });
             s += tx(110, 380, 'Cl₂: water treatment, PVC, bleaching powder.  H₂: fuels, margarine, ammonia.', { size: 13, color: C.pencil }) + tx(110, 398, 'NaOH: soaps and detergents, paper making, de-greasing metals, artificial fibres.', { size: 13, color: C.pencil });
@@ -8486,12 +8493,16 @@
             for (let i = 0; i < n; i++) pts.push([L * 0.2 + seg * (i + 0.5), (i % 2 ? -1 : 1) * 7]); pts.push([L * 0.8, 0], [L, 0]);
             const P = pts.map(([u, v]) => [q.x1 + u * Math.cos(a) - v * Math.sin(a), q.y1 + u * Math.sin(a) + v * Math.cos(a)]);
             return kit.wire(P) + (q.text ? tx((q.x1 + q.x2) / 2 + (q.dx || 0), (q.y1 + q.y2) / 2 + (q.dy || -14), q.text, { size: 16, anchor: 'middle', weight: 700 }) : ''); },
-        meter: q => circle(q.x, q.y, q.r || 16, q.fill || '#E9D5FF', BK.ink, 1.4) + tx(q.x, q.y + 6, q.text || 'G', { size: 16, anchor: 'middle', weight: 700 })
+        meter: q => circle(q.x, q.y, q.r || 16, q.fill || '#E9D5FF', BK.ink, 1.4) + tx(q.x, q.y + 6, q.text || 'G', { size: 16, anchor: 'middle', weight: 700 }),
+        // particles: one molecule or ion (H2, O2, Cl2, H2O, OH-, NH3, e, ions such as Na+, SO4, solids such as PbSO4), or a
+        // repeating stream of them along a path, changing species part-way ({path, n, period, species, change: [[u, sp]]})
+        molecule: q => molGlyph(q.species || 'H2O', q.x, q.y, q.k || 1, !!q.label),
+        stream: (q, t) => streamSvg(q.path || [], t, q)
     };
     F.register('lab_setup', {
         title: 'A laboratory set-up from a list of apparatus (any subject), optionally played in time',
         use_when: 'Any apparatus figure that the specialised tools do not already draw: list the pieces (bench, burner, stand, clamp, '
-            + 'tube, flask, beaker, dish, tripod, battery, bulb, wire, electrode, bubbles, fumes, arrow, label, text, rect, circle, line, resistor, meter) '
+            + 'tube, flask, beaker, dish, tripod, battery, bulb, wire, electrode, bubbles, fumes, arrow, label, text, rect, circle, line, resistor, meter, molecule, stream) '
             + 'with positions on a 600 × 400 canvas. Values may change with time ({from, to, t0, t1}) and items may appear for a while '
             + '(show: [t0, t1]); steps give the captions while it plays. Example: an electrode dipping into a beaker with bubbles rising.',
         subjects: ['Chemistry', 'Physics', 'Biology'],
@@ -8536,30 +8547,69 @@
         }
     });
 
+    /* ---------------------------------------------------------------- shared: molecules and particle streams */
+    // small drawings of the species that move in reactions (any figure can use them; lab_setup has 'molecule' and 'stream')
+    const MOL_ION = { 'Zn2+': ['#D1D5DB', 'Zn²⁺'], 'Cu2+': ['#60A5FA', 'Cu²⁺'], 'Fe2+': ['#86EFAC', 'Fe²⁺'], 'Na+': ['#E5E7EB', 'Na⁺'], 'K+': ['#C4B5FD', 'K⁺'], 'Cl-': ['#86EFAC', 'Cl⁻'],
+        'NH4+': ['#FDE68A', 'NH₄⁺'], 'SO4': ['#FDE047', 'SO₄²⁻'], 'H+': ['#FCA5A5', 'H⁺'], 'Zn': ['#9CA3AF', 'Zn'], 'Fe': ['#9CA3AF', 'Fe'], 'Cd': ['#A3A3A3', 'Cd'], 'Pb': ['#6B7280', 'Pb'] };
+    const MOL_SOLID = { PbSO4: ['#FFFFFF', 'PbSO₄'], ZnO: ['#F5F5F4', 'ZnO'], CdO: ['#D6D3D1', 'CdO'], Hg: ['#CBD5E1', 'Hg'], Fe2O3: ['#9A3412', 'rust'], MnOOH: ['#57534E', 'MnO(OH)'], 'NiOH2': ['#86EFAC', 'Ni(OH)₂'] };
+    function molGlyph(sp, x, y, k = 1, label = false) {
+        const b = (dx, dy, r, c, st = '#374151') => circle(x + dx * k, y + dy * k, r * k, c, st, 0.8);
+        switch (sp) {
+            case 'H2': return b(-4, 0, 5, '#E0F2FE', '#1D4ED8') + b(4, 0, 5, '#E0F2FE', '#1D4ED8');
+            case 'O2': return b(-5, 0, 6, '#F87171', '#991B1B') + b(5, 0, 6, '#F87171', '#991B1B');
+            case 'Cl2': return b(-5, 0, 6, '#86EFAC', '#166534') + b(5, 0, 6, '#86EFAC', '#166534');
+            case 'H2O': return b(0, 0, 6, '#F87171', '#991B1B') + b(-6, 5, 3.6, '#FFFFFF') + b(6, 5, 3.6, '#FFFFFF');
+            case 'OH-': return b(0, 0, 6, '#F87171', '#991B1B') + b(7, 3, 3.6, '#FFFFFF') + tx(x - 9 * k, y - 5 * k, '−', { size: 11 * k, weight: 700, color: C.minusC });
+            case 'NH3': return b(0, 0, 6, '#93C5FD', '#1E3A8A') + b(-6, 5, 3.4, '#FFFFFF') + b(6, 5, 3.4, '#FFFFFF') + b(0, 8, 3.4, '#FFFFFF');
+            case 'e': return circle(x, y, 4.5 * k, '#2563EB', '#1E3A8A', 1);
+        }
+        if (MOL_SOLID[sp]) { const [c, t] = MOL_SOLID[sp]; return `<rect x="${num(x - 7 * k, 1)}" y="${num(y - 6 * k, 1)}" width="${num(14 * k, 1)}" height="${num(12 * k, 1)}" rx="2" style="fill:${c};stroke:#374151" stroke-width="0.8"/>` + (label ? tx(x, y + 18 * k, t, { size: 9 * k, anchor: 'middle' }) : ''); }
+        const [c, t] = MOL_ION[sp] || ['#E5E7EB', sp];
+        return circle(x, y, 9 * k, c, '#374151', 0.8) + tx(x, y + 3 * k, t, { size: 7 * k, anchor: 'middle', weight: 700 });
+    }
+    // n particles moving along a path, repeating every period seconds; the species may change part-way (a reaction)
+    function streamSvg(path, t, o = {}) {
+        const n = o.n || 4, per = o.period || 4, R = rnd(o.seed || 7), segs = [];
+        let L = 0; for (let i = 1; i < path.length; i++) { const d = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); segs.push(d); L += d; }
+        let s = '';
+        for (let i = 0; i < n; i++) {
+            const jit = (R() - 0.5) * (o.jitter || 0), u = ((t / per) + i / n + (o.phase || 0)) % 1;
+            let d = u * L, j = 0; while (j < segs.length - 1 && d > segs[j]) { d -= segs[j]; j++; }
+            const a = path[j], b = path[j + 1], f = segs[j] ? d / segs[j] : 0, dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1;
+            const x = lerp(a[0], b[0], f) - dy / m * jit, y = lerp(a[1], b[1], f) + dx / m * jit;
+            let sp = o.species || 'e'; (o.change || []).forEach(([at, s2]) => { if (u >= at) sp = s2; });
+            if (sp) s += molGlyph(sp, x, y, o.k || 1);
+        }
+        return s;
+    }
+    // a growing pile of solid on a surface (count grows with the play time)
+    function pileSvg(x0, y0, dx, dy, n, sp, k = 0.8) { let s = ''; for (let i = 0; i < n; i++) s += molGlyph(sp, x0 + (i % 2) * dx * 0.5 + Math.floor(i / 2) * dx, y0 + (i % 2) * dy + Math.floor(i / 2) * dy * 0.2, k); return s; }
+
     /* ---------------------------------------------------------------- tool: electro_cell (Figs 2.8–2.13) */
-    // commercial cells as cut-away sketches, each with its half-reactions (NCERT §2.6–2.8); Play sends electrons from the
-    // anode through the outside circuit (a bulb) to the cathode while the reactions are lit in turn
+    // each cell drawn as a cross-section with the particles that react: what enters, what crosses the electrolyte, what
+    // forms at each electrode and what leaves (NCERT §2.6–2.8); electrons go round the outside through a bulb
     const EC = {
-        dry: { name: 'Dry cell (Leclanché)', V: '≈ 1.5 V', an: 'Zn(s) → Zn²⁺ + 2e⁻', ca: 'MnO₂ + NH₄⁺ + e⁻ → MnO(OH) + NH₃', note: 'primary cell: once used up it cannot be recharged' },
-        mercury: { name: 'Mercury cell', V: '≈ 1.35 V, constant over its life', an: 'Zn(Hg) + 2OH⁻ → ZnO(s) + H₂O + 2e⁻', ca: 'HgO + H₂O + 2e⁻ → Hg(l) + 2OH⁻', note: 'the overall reaction has no ion whose concentration changes, so the voltage stays steady' },
-        lead: { name: 'Lead storage battery', V: '≈ 2 V per cell (12 V for six)', an: 'Pb + SO₄²⁻ → PbSO₄ + 2e⁻', ca: 'PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O', all: 'Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O', note: 'secondary cell: charging drives the reaction backwards' },
-        nicd: { name: 'Nickel–cadmium cell', V: '≈ 1.2 V', an: 'Cd + 2OH⁻ → CdO + H₂O + 2e⁻', ca: '2Ni(OH)₃ + 2e⁻ → 2Ni(OH)₂ + 2OH⁻', all: 'Cd + 2Ni(OH)₃ → CdO + 2Ni(OH)₂ + H₂O', note: 'rechargeable, longer life than the lead battery' },
-        fuel: { name: 'H₂–O₂ fuel cell', V: '≈ 1.23 V; about 70 % efficient', an: '2H₂ + 4OH⁻ → 4H₂O + 4e⁻', ca: 'O₂ + 2H₂O + 4e⁻ → 4OH⁻', all: '2H₂ + O₂ → 2H₂O', note: 'the fuels are fed in continuously; the product is water (used in the Apollo programme)' },
-        corrosion: { name: 'Rusting of iron', V: 'a tiny electrochemical cell on the metal', an: 'Fe → Fe²⁺ + 2e⁻', ca: 'O₂ + 4H⁺ + 4e⁻ → 2H₂O', all: '2Fe²⁺ + 2H₂O + ½O₂ → Fe₂O₃ + 4H⁺ (rust)', note: 'the anode is under the water drop; the edge, where air is, is the cathode' }
+        dry: { name: 'Dry cell (Leclanché)', V: '≈ 1.5 V', an: 'Zn(s) → Zn²⁺ + 2e⁻', ca: 'MnO₂ + NH₄⁺ + e⁻ → MnO(OH) + NH₃', note: 'primary cell: once used up it cannot be recharged', aN: 'Zinc cup (anode −)', cN: 'Carbon rod (cathode +)', el: 'paste of NH₄Cl, ZnCl₂, MnO₂ + carbon' },
+        mercury: { name: 'Mercury cell', V: '≈ 1.35 V, constant over its life', an: 'Zn(Hg) + 2OH⁻ → ZnO(s) + H₂O + 2e⁻', ca: 'HgO + H₂O + 2e⁻ → Hg(l) + 2OH⁻', all: 'Zn(Hg) + HgO(s) → ZnO(s) + Hg(l)', note: 'OH⁻ and H₂O are made at one electrode and used at the other, so no concentration changes and the voltage stays steady', aN: 'Zn–Hg amalgam (anode −)', cN: 'HgO + carbon (cathode +)', el: 'paste of KOH and ZnO' },
+        lead: { name: 'Lead storage battery', V: '≈ 2 V per cell (12 V for six)', an: 'Pb + SO₄²⁻ → PbSO₄ + 2e⁻', ca: 'PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O', all: 'Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O', note: 'secondary cell: charging drives the reaction backwards; the acid is used up as it discharges', aN: 'Pb plate (anode −)', cN: 'PbO₂ plate (cathode +)', el: '38% sulphuric acid: H⁺ and SO₄²⁻' },
+        nicd: { name: 'Nickel–cadmium cell', V: '≈ 1.2 V', an: 'Cd + 2OH⁻ → CdO + H₂O + 2e⁻', ca: '2Ni(OH)₃ + 2e⁻ → 2Ni(OH)₂ + 2OH⁻', all: 'Cd + 2Ni(OH)₃ → CdO + 2Ni(OH)₂ + H₂O', note: 'rechargeable, longer life than the lead battery', aN: 'Cd plate (anode −)', cN: 'Ni(OH)₃ plate (cathode +)', el: 'moist KOH: OH⁻ ions' },
+        fuel: { name: 'H₂–O₂ fuel cell', V: '≈ 1.23 V; about 70 % efficient', an: '2H₂ + 4OH⁻ → 4H₂O + 4e⁻', ca: 'O₂ + 2H₂O + 4e⁻ → 4OH⁻', all: '2H₂ + O₂ → 2H₂O', note: 'the fuels are fed in all the time; the only product is water (used in the Apollo programme)', aN: 'porous carbon anode (−)', cN: 'porous carbon cathode (+)', el: 'concentrated KOH: OH⁻ ions' },
+        corrosion: { name: 'Rusting of iron', V: 'a tiny electrochemical cell on the metal', an: 'Fe → Fe²⁺ + 2e⁻', ca: 'O₂ + 4H⁺ + 4e⁻ → 2H₂O', all: '2Fe²⁺ + 2H₂O + ½O₂ → Fe₂O₃ + 4H⁺ (rust)', note: 'the anode is under the water drop; at the edge, where air reaches, oxygen is reduced', aN: 'anode', cN: 'cathode' }
     };
-    const EC_PLAY = 8;
+    const EC_PLAY = 10;
     F.register('electro_cell', {
-        title: 'Batteries, the fuel cell and corrosion: where the electrons come from and where they go',
+        title: 'Batteries, the fuel cell and corrosion: the particles that react at each electrode',
         use_when: 'NCERT Class 12 §2.6–2.8, Figs 2.8–2.13: dry cell, mercury cell, lead storage battery (discharge and charging), Ni–Cd '
-            + 'cell, H₂–O₂ fuel cell, and rusting as a little electrochemical cell under a water drop. Play: electrons leave the '
-            + 'anode, light a bulb on the way and reach the cathode; the half-reactions appear at each electrode.',
+            + 'cell, H₂–O₂ fuel cell, and rusting under a water drop. Play shows the particles: H₂ and O₂ molecules entering, OH⁻, '
+            + 'SO₄²⁻ and H⁺ ions crossing the electrolyte, water, NH₃ or Hg forming, solids (PbSO₄, ZnO, rust) building up, and '
+            + 'electrons leaving the anode, lighting a bulb and arriving at the cathode, each where its half-reaction happens.',
         subjects: ['Chemistry'],
         params: {
             kind: { type: 'string', enum: Object.keys(EC), required: true, desc: 'which cell' },
             charging: { type: 'boolean', desc: 'lead, nicd: recharge (the reactions run backwards; a tap toggles)' },
             at: { type: 'number', min: 0, desc: `Play time, s (0–${EC_PLAY})` }
         },
-        parts: 'anode, cathode, electrolyte, electrons, circuit',
+        parts: 'anode, cathode, electrolyte, electrons, circuit, particles',
         example: { kind: 'dry' },
         validate(p) { return checkParams(this.params, p); },
         animate: { param: 'at', end: p => (p.at != null ? EC_PLAY : 0), label: 't' },
@@ -8568,63 +8618,89 @@
         compute(p) { const E = EC[p.kind]; return { name: E.name, voltage: E.V, anode: E.an, cathode: E.ca, overall: E.all || null, charging: !!p.charging }; },
         readout(p) {
             if (p.at == null) return [];
-            const E = EC[p.kind], ch = !!p.charging;
-            return [[ch ? 'negative plate (now cathode)' : 'anode (oxidation)', ch ? E.an.split(' → ').reverse().join(' → ') : E.an], [ch ? 'positive plate (now anode)' : 'cathode (reduction)', ch ? E.ca.split(' → ').reverse().join(' → ') : E.ca], ['voltage', E.V], ['note', E.note, 'note']];
+            const E = EC[p.kind], ch = !!p.charging && (p.kind === 'lead' || p.kind === 'nicd'), rv = q => q.split(' → ').reverse().join(' → ');
+            return [[ch ? 'negative plate (now cathode)' : 'anode (oxidation)', ch ? rv(E.an) : E.an], [ch ? 'positive plate (now anode)' : 'cathode (reduction)', ch ? rv(E.ca) : E.ca], ['voltage', E.V], ['note', E.note, 'note']];
         },
         render(p, id, label) {
-            const k = p.kind, E = EC[k], live = p.at != null, t = live ? p.at : 4, W = 600, H = live ? (k === 'lead' || k === 'nicd' ? 600 : 560) : 420, ch = !!p.charging && (k === 'lead' || k === 'nicd');
+            const S2 = (path, tt0, o) => streamSvg(path, tt0, Object.assign({ k: 1.6 }, o));
+            const k = p.kind, E = EC[k], live = p.at != null, t = live ? p.at : 5, W = 640, H = live ? 680 : 510, ch = !!p.charging && (k === 'lead' || k === 'nicd');
+            const run = live ? t > 0.8 : true, tt = live ? Math.max(0, t - 0.8) : 2.5, grow = n => (live ? Math.round(clamp(tt / 8, 0, 1) * n) : Math.round(n * 0.5));
             let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
-            const flow = (pts, rev) => { if (!live || t < 1) return ''; let e = ''; const L = pts.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
-                for (let i = 0; i < 8; i++) { let d = (((t * 0.16) + i / 8) % 1) * L; if (rev) d = L - d; let j = 0; while (j < pts.length - 2 && d > Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1])) { d -= Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]); j++; } const a = pts[j], b = pts[j + 1], f = d / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1); e += circle(lerp(a[0], b[0], f), lerp(a[1], b[1], f), 5, '#2C8FD6', '#1A4F86', 1); }
-                return `<g data-figpart="${id}:electrons">${e}</g>`; };
+            const top = 150, bot = 400;            // electrolyte band
             if (k === 'corrosion') {
-                s += `<rect x="40" y="250" width="520" height="90" style="fill:#9CA3AF;stroke:#4B5563"/>` + tx(60, 330, 'iron', { size: 16, color: '#FFFFFF', weight: 700 });
-                s += `<path d="M120,250 Q300,120 480,250 Z" style="fill:rgba(120,190,230,.6);stroke:#2563EB" stroke-width="1.6"/>` + tx(300, 200, 'water drop', { size: 15, anchor: 'middle' });
-                s += `<g data-figpart="${id}:anode">${tx(300, 240, 'Fe → Fe²⁺ + 2e⁻', { size: 15, anchor: 'middle', weight: 700, color: C.plus })}${tx(300, 280, 'anode (under the drop)', { size: 13, anchor: 'middle', color: '#FFFFFF' })}</g>`;
-                s += `<g data-figpart="${id}:cathode">${tx(470, 190, 'O₂ + 4H⁺ + 4e⁻ → 2H₂O', { size: 14, anchor: 'middle', weight: 700, color: C.minusC })}${tx(470, 280, 'cathode (edge, air)', { size: 13, anchor: 'middle', color: '#FFFFFF' })}</g>`;
-                s += flow([[300, 300], [470, 300]]);
-                const rust = live ? lu(t, 3, 8) : 1;
-                if (rust > 0) s += `<ellipse cx="120" cy="248" rx="${num(10 + 26 * rust, 1)}" ry="${num(4 + 6 * rust, 1)}" style="fill:#9A3412"/>` + tx(110, 226, 'Fe₂O₃ (rust)', { size: 14, anchor: 'middle', color: '#9A3412', weight: 700 });
-                s += arrowTo(70, 150, 140, 236, BK.ink, 1.2, 8) + tx(40, 140, 'O₂ from air', { size: 14 });
-            } else {
-                // generic cell body on the left, bulb circuit on the right
-                const ax = 170, cx = 330;
-                if (k === 'dry' || k === 'nicd') {
-                    s += `<rect x="120" y="90" width="260" height="290" rx="12" style="fill:#E5E7EB;stroke:#374151" stroke-width="2"/><rect x="132" y="102" width="236" height="266" rx="8" style="fill:${k === 'dry' ? '#9CA3AF' : '#FDE68A'}"/>`;
-                    s += k === 'dry' ? `<rect x="230" y="70" width="40" height="290" rx="6" style="fill:#374151"/><g data-figpart="${id}:electrolyte">${tx(250, 340, 'MnO₂ + C + NH₄Cl paste', { size: 13, anchor: 'middle', color: '#FFFFFF' })}</g>` : [0, 1, 2, 3, 4, 5].map(i => `<rect x="${150 + i * 34}" y="110" width="${i % 2 ? 10 : 14}" height="250" style="fill:${i % 3 === 0 ? '#6B7280' : i % 3 === 1 ? '#E0F2FE' : '#F59E0B'}"/>`).join('');
-                    s += `<g data-figpart="${id}:anode">${tx(110, 400, k === 'dry' ? 'Zinc cup (anode −)' : 'Cd negative plate', { size: 15 })}</g><g data-figpart="${id}:cathode">${tx(250, 60, k === 'dry' ? 'Carbon rod (cathode +)' : 'Ni(OH)₃ positive plate', { size: 15, anchor: 'middle' })}</g>`;
-                    s += kit.wire([[250, 70], [250, 40], [520, 40], [520, 140]]) + kit.bulb(520, 160, live && t > 1) + kit.wire([[520, 180], [520, 400], [380, 400]]);
-                    s += flow([[380, 400], [520, 400], [520, 180], [520, 140], [520, 40], [250, 40], [250, 70]], ch);
-                    if (live && k === 'nicd') s += chipRow(20, H - 46, [['charge', ch ? 'charging: tap to discharge' : 'discharging: tap to charge', ch]]);
-                } else if (k === 'mercury') {
-                    s += `<ellipse cx="250" cy="330" rx="150" ry="40" style="fill:#9CA3AF;stroke:#374151"/><rect x="100" y="230" width="300" height="100" style="fill:#D1D5DB"/><ellipse cx="250" cy="230" rx="150" ry="40" style="fill:#E5E7EB;stroke:#374151"/>`;
-                    s += `<path d="M180,300 L250,240 L320,300 Z" style="fill:#DC2626"/><path d="M180,314 L250,254 L320,314 Z" style="fill:#FACC15"/><path d="M180,328 L250,268 L320,328 Z" style="fill:#1D4ED8"/>`;
-                    s += `<g data-figpart="${id}:anode">${tx(250, 180, 'Anode: Zn–Hg amalgam (red)', { size: 15, anchor: 'middle' })}</g><g data-figpart="${id}:cathode">${tx(250, 400, 'Cathode: HgO + carbon paste (blue); separator yellow', { size: 14, anchor: 'middle' })}</g>`;
-                    s += kit.wire([[250, 200], [250, 120], [500, 120], [500, 160]]) + kit.bulb(500, 180, live && t > 1) + kit.wire([[500, 200], [500, 360], [400, 360]]) + flow([[250, 200], [250, 120], [500, 120], [500, 360], [400, 360]]);
+                s += `<rect x="30" y="300" width="580" height="90" style="fill:#9CA3AF;stroke:#4B5563"/>` + tx(50, 378, 'iron', { size: 16, color: '#FFFFFF', weight: 700 });
+                s += `<path d="M120,300 Q320,140 520,300 Z" style="fill:rgba(120,190,230,.55);stroke:#2563EB" stroke-width="1.6"/>` + tx(320, 200, 'water drop (with dissolved CO₂: H⁺)', { size: 13, anchor: 'middle' });
+                s += `<g data-figpart="${id}:anode">${tx(320, 336, 'anode: Fe → Fe²⁺ + 2e⁻', { size: 14, anchor: 'middle', weight: 700, color: '#FFFFFF' })}</g><g data-figpart="${id}:cathode">${tx(560, 336, 'cathode', { size: 13, anchor: 'end', color: '#FFFFFF', weight: 700 })}</g>`;
+                s += `<ellipse cx="320" cy="300" rx="${num(30 - grow(14), 1)}" ry="6" style="fill:#6B7280"/>`;     // the pit where iron dissolves
+                if (run) s += `<g data-figpart="${id}:particles">${S2([[320, 300], [360, 250], [470, 255]], tt, { n: 4, period: 4, species: 'Fe', change: [[0.15, 'Fe2+'], [0.85, 'Fe2O3']], seed: 3, jitter: 10 })}`
+                    + S2([[600, 140], [520, 230], [495, 286]], tt, { n: 3, period: 3.5, species: 'O2', change: [[0.85, 'H2O']], seed: 5 })
+                    + S2([[420, 240], [490, 286]], tt, { n: 3, period: 3, species: 'H+', seed: 9, jitter: 14 }) + '</g>'
+                    + `<g data-figpart="${id}:electrons">${S2([[330, 318], [500, 318]], tt, { n: 5, period: 2.5, species: 'e' })}</g>`;
+                s += pileSvg(450, 270, 14, -2, grow(8), 'Fe2O3', 1.1) + tx(560, 130, 'O₂ from the air', { size: 14, anchor: 'end' });
+                const lines = [['anode (under the drop): Fe → Fe²⁺ + 2e⁻', C.plus], ['electrons travel through the iron to the edge of the drop', '#2563EB'], ['cathode (edge, air): O₂ + 4H⁺ + 4e⁻ → 2H₂O', C.minusC], ['Fe²⁺ meets O₂ near the edge: 2Fe²⁺ + 2H₂O + ½O₂ → Fe₂O₃ + 4H⁺', '#9A3412']];
+                lines.forEach(([a, c], i) => { if (!live || tt > i * 1.6) s += tx(20, 440 + i * 24, a, { size: 15, weight: 700, color: c }); });
+                if (live) s += tx(20, 548, E.note, { size: 13, color: C.pencil });
+                return svgWrap(id, W, live ? 580 : 540, s, label || E.name);
+            }
+            // a common layout: anode on the left, cathode on the right, electrolyte between, circuit with a bulb on top
+            const aX = 170, cX = 470, ew = 22;
+            const cellBox = k === 'fuel' ? [70, top, 570, bot] : [120, top, 520, bot];
+            s += `<rect x="${cellBox[0]}" y="${cellBox[1]}" width="${cellBox[2] - cellBox[0]}" height="${cellBox[3] - cellBox[1]}" rx="8" style="fill:#F8FAFC;stroke:#374151" stroke-width="2"/>`;
+            const elFill = { dry: '#E7E5E4', mercury: '#E5E7EB', lead: 'rgba(250,236,160,.6)', nicd: 'rgba(220,240,255,.8)', fuel: 'rgba(233,213,183,.7)' }[k];
+            s += `<g data-figpart="${id}:electrolyte"><rect x="${aX + ew / 2}" y="${top + 2}" width="${cX - aX - ew}" height="${bot - top - 4}" style="fill:${elFill}"/>${tx((aX + cX) / 2, bot - 10, E.el, { size: 12, anchor: 'middle', color: C.pencil })}</g>`;
+            const plate = { dry: ['#9CA3AF', '#1F2937'], mercury: ['#B91C1C', '#1D4ED8'], lead: ['#6B7280', '#7C2D12'], nicd: ['#A3A3A3', '#65A30D'], fuel: ['#475569', '#475569'] }[k];
+            s += `<g data-figpart="${id}:anode"><rect x="${aX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[0]};stroke:#111827"/>${tx(aX + 16, top - 10, ch ? `${E.aN.split(' (')[0]} (now cathode)` : E.aN, { size: 13, weight: 700 })}</g>`;
+            s += `<g data-figpart="${id}:cathode"><rect x="${cX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[1]};stroke:#111827"/>${tx(cX - 16, top - 26, ch ? `${E.cN.split(' (')[0]} (now anode)` : E.cN, { size: 13, anchor: 'end', weight: 700 })}</g>`;
+            // the outside circuit: up from each electrode to a bulb (or a charger) in the middle
+            s += `<g data-figpart="${id}:circuit">${kit.wire([[aX, top - 30], [aX, 70], [290, 70]])}${kit.wire([[350, 70], [cX, 70], [cX, top - 30]])}${ch ? kit.battery(320, 70, 'charger') : kit.bulb(320, 62, run && live)}</g>`;
+            if (run) s += `<g data-figpart="${id}:electrons">${S2(ch ? [[cX, top - 30], [cX, 70], [aX, 70], [aX, top - 30]] : [[aX, top - 30], [aX, 70], [cX, 70], [cX, top - 30]], tt, { n: 8, period: 3, species: 'e' })}</g>`;
+            const ys = [210, 260, 310, 350], Y = i => ys[i % ys.length];
+            let P = '';
+            const fwd = (path) => ch ? path.slice().reverse() : path;
+            if (run) {
+                if (k === 'dry') {
+                    // zinc atoms leave the cup as Zn²⁺; NH₄⁺ drifts to the carbon rod and becomes NH₃ (MnO₂ → MnO(OH))
+                    P += S2([[aX + 12, 230], [aX + 90, 240]], tt, { n: 3, period: 3, species: 'Zn', change: [[0.2, 'Zn2+']], seed: 2, jitter: 40 });
+                    P += S2([[300, 300], [cX - 14, 290], [cX - 40, 180]], tt, { n: 4, period: 4, species: 'NH4+', change: [[0.55, 'NH3']], seed: 4, jitter: 30 });
+                    s += pileSvg(cX - 30, 330, -12, -3, grow(6), 'MnOOH', 1.05);
+                } else if (k === 'mercury' || k === 'nicd') {
+                    // OH⁻ made at the cathode crosses to the anode; water made at the anode crosses back
+                    P += S2([[cX - 14, Y(0)], [aX + 14, Y(0) + 10]], tt, { n: 4, period: 4, species: 'OH-', seed: 3, jitter: 18 });
+                    P += S2([[aX + 14, Y(2)], [cX - 14, Y(2) + 10]], tt, { n: 3, period: 4.5, species: 'H2O', seed: 6, jitter: 18 });
+                    s += pileSvg(aX + 20, 340, 12, -3, grow(6), k === 'mercury' ? 'ZnO' : 'CdO', 1.05) + pileSvg(cX - 22, 360, -12, -2, grow(6), k === 'mercury' ? 'Hg' : 'NiOH2', 1.05);
                 } else if (k === 'lead') {
-                    s += `<rect x="100" y="120" width="320" height="250" style="fill:rgba(250,236,160,.6);stroke:#374151" stroke-width="2"/>` + tx(260, 360, '38% sulphuric acid', { size: 14, anchor: 'middle' });
-                    for (let i = 0; i < 6; i++) s += `<rect x="${130 + i * 46}" y="140" width="22" height="200" style="fill:${i % 2 ? '#7C2D12' : '#6B7280'};stroke:#374151"/>`;
-                    s += `<g data-figpart="${id}:anode">${tx(100, 110, 'Pb plates (−, spongy lead)', { size: 14 })}</g><g data-figpart="${id}:cathode">${tx(420, 110, 'PbO₂ plates (+)', { size: 14, anchor: 'end' })}</g>`;
-                    s += kit.wire([[141, 140], [141, 60], [520, 60], [520, 160]]) + (ch ? kit.battery(520, 180, 'charger') : kit.bulb(520, 180, live && t > 1)) + kit.wire([[520, 200], [520, 400], [377, 400], [377, 340]]) + flow([[141, 140], [141, 60], [520, 60], [520, 400], [377, 400], [377, 340]], ch);
-                    const sulf = live ? (ch ? 1 - lu(t, 1, 8) : lu(t, 1, 8)) : 0.3;
-                    for (let i = 0; i < 6; i++) s += `<rect x="${130 + i * 46}" y="${num(340 - 200 * sulf * 0.6, 1)}" width="22" height="${num(200 * sulf * 0.6, 1)}" style="fill:rgba(255,255,255,.55)"/>`;
-                    s += tx(260, 395, `PbSO₄ (white) on the plates: ${ch ? 'removed while charging' : 'grows as it discharges'}`, { size: 13, anchor: 'middle', color: C.pencil });
-                    if (live) s += chipRow(20, H - 46, [['charge', ch ? 'charging: tap to discharge' : 'discharging: tap to charge', ch]]);
+                    // SO₄²⁻ goes to both plates and becomes PbSO₄; H⁺ goes to the PbO₂ plate and becomes water (charging: reversed)
+                    P += S2(fwd([[320, Y(0)], [aX + 16, Y(0)]]), tt, { n: 3, period: 3.5, species: ch ? 'SO4' : 'SO4', seed: 2, jitter: 16 });
+                    P += S2(fwd([[320, Y(1)], [cX - 16, Y(1)]]), tt, { n: 3, period: 3.5, species: 'SO4', seed: 3, jitter: 16 });
+                    P += S2(fwd([[300, Y(2)], [cX - 16, Y(2)], [380, Y(3)]]), tt, { n: 4, period: 4, species: ch ? 'H2O' : 'H+', change: [[0.55, ch ? 'H+' : 'H2O']], seed: 5, jitter: 12 });
+                    const n = ch ? 6 - grow(6) : grow(6);
+                    s += pileSvg(aX + 18, 190, 10, 14, n, 'PbSO4', 1) + pileSvg(cX - 18, 190, -10, 14, n, 'PbSO4', 1);
                 } else if (k === 'fuel') {
-                    s += `<rect x="120" y="100" width="300" height="240" style="fill:#F8FAFC;stroke:#374151" stroke-width="2"/><rect x="200" y="100" width="18" height="240" style="fill:#D9F99D;stroke:#374151"/><rect x="218" y="100" width="104" height="240" style="fill:#E9D5B7"/><rect x="322" y="100" width="18" height="240" style="fill:#DDD6FE;stroke:#374151"/>`;
-                    s += arrowTo(40, 220, 196, 220, '#2563EB', 2.4, 10) + tx(40, 210, 'H₂ in', { size: 16, weight: 700 }) + arrowTo(500, 220, 344, 220, '#DC2626', 2.4, 10) + tx(450, 210, 'O₂ in', { size: 16, weight: 700 }) + arrowTo(270, 100, 270, 50, '#0EA5E9', 2.4, 10) + tx(278, 60, 'H₂O out', { size: 15 });
-                    s += `<g data-figpart="${id}:electrolyte">${tx(270, 230, 'aqueous', { size: 13, anchor: 'middle' })}${tx(270, 246, 'electrolyte', { size: 13, anchor: 'middle' })}</g><g data-figpart="${id}:anode">${tx(170, 90, 'Anode −', { size: 15, anchor: 'middle' })}</g><g data-figpart="${id}:cathode">${tx(370, 90, 'Cathode +', { size: 15, anchor: 'middle' })}</g>`;
-                    s += kit.wire([[209, 340], [209, 400], [500, 400], [500, 330]]) + kit.bulb(500, 310, live && t > 1) + kit.wire([[500, 290], [500, 360], [331, 360], [331, 340]]);
-                    s += flow([[209, 340], [209, 400], [500, 400]]);
-                    if (live && t > 1) s += kit.bubbles(170, 330, 120, 50, t, 6, 3, 3, 'rgba(147,197,253,.9)') + kit.bubbles(380, 330, 120, 50, t, 6, 7, 3, 'rgba(252,165,165,.9)');
+                    // H₂ enters the left chamber and meets OH⁻ at the anode, making water; O₂ enters the right chamber and,
+                    // with water and electrons, makes OH⁻ that crosses back to the anode
+                    s += `<rect x="72" y="${top + 2}" width="${aX - ew / 2 - 72}" height="${bot - top - 4}" style="fill:rgba(219,234,254,.7)"/><rect x="${cX + ew / 2}" y="${top + 2}" width="${568 - cX - ew / 2}" height="${bot - top - 4}" style="fill:rgba(254,226,226,.7)"/>`;
+                    P += S2([[20, 250], [aX - 16, 250]], tt, { n: 4, period: 3, species: 'H2', seed: 2, jitter: 50 });
+                    P += S2([[620, 250], [cX + 16, 250]], tt, { n: 3, period: 3.4, species: 'O2', seed: 3, jitter: 50 });
+                    P += S2([[cX - 16, 280], [aX + 16, 280]], tt, { n: 4, period: 4, species: 'OH-', seed: 4, jitter: 40 });
+                    P += S2([[aX + 18, 230], [aX + 40, 180], [aX + 40, 110]], tt, { n: 3, period: 3, species: 'H2O', seed: 5, jitter: 6 });
+                    s += tx(28, 236, 'H₂ in', { size: 15, weight: 700, color: '#1D4ED8' }) + tx(612, 236, 'O₂ in', { size: 15, anchor: 'end', weight: 700, color: '#B91C1C' }) + tx(aX + 60, 100, 'H₂O out', { size: 14, weight: 700, color: '#0E7490' });
                 }
             }
+            s += `<g data-figpart="${id}:particles">${P}</g>`;
+            const rvq = q => q.split(' → ').reverse().join(' → ');
+            if (!live || tt > 0.6) s += tx(cellBox[0] + 4, bot + 18, `at the ${ch ? 'negative plate' : 'anode'}: ${ch ? rvq(E.an) : E.an}`, { size: 12, weight: 700, color: ch ? C.minusC : C.plus });
+            if (!live || tt > 2.2) s += tx(cellBox[2] - 4, bot + 34, `at the ${ch ? 'positive plate' : 'cathode'}: ${ch ? rvq(E.ca) : E.ca}`, { size: 12, weight: 700, anchor: 'end', color: ch ? C.plus : C.minusC });
             s += tx(20, 24, `${E.name}: ${E.V}`, { size: 17, weight: 700 });
+            // the half-reactions appear one after the other while it plays
+            const rv = q => q.split(' → ').reverse().join(' → ');
+            const ln = [[ch ? 'at the negative plate: ' : 'anode (−), oxidation: ', ch ? rv(E.an) : E.an, C.plus], [ch ? 'at the positive plate: ' : 'cathode (+), reduction: ', ch ? rv(E.ca) : E.ca, C.minusC]];
+            ln.forEach(([a, b, c], i) => { if (!live || tt > 0.6 + i * 1.6) s += tx(20, 478 + i * 24, a + b, { size: 15, weight: 700, color: c }); });
+            if (E.all && (!live || tt > 3.8)) s += tx(20, 528, `overall: ${ch ? rv(E.all) : E.all}`, { size: 15, weight: 700, color: C.val });
             if (live) {
-                const ln = [[ch ? 'charging, at the negative plate: ' : 'anode: ', ch ? E.an.split(' → ').reverse().join(' → ') : E.an, C.plus], [ch ? 'at the positive plate: ' : 'cathode: ', ch ? E.ca.split(' → ').reverse().join(' → ') : E.ca, C.minusC]];
-                ln.forEach(([a, b, c], i) => { if (t > 1.5 + i * 1.2) s += tx(20, 450 + i * 24, a + b, { size: 15, weight: 700, color: c }); });
-                if (E.all && t > 4.2) s += tx(20, 500, `overall: ${ch ? E.all.split(' → ').reverse().join(' → ') : E.all}`, { size: 15, weight: 700, color: C.val });
-                s += tx(20, 524, E.note, { size: 13, color: C.pencil });
+                const key = { dry: 'Zinc atoms leave the cup as Zn²⁺, giving electrons to the wire; at the carbon rod NH₄⁺ and MnO₂ take electrons, giving NH₃ and MnO(OH).', mercury: 'At the anode zinc takes OH⁻ and becomes ZnO, releasing water and electrons; at the cathode HgO takes the water and electrons back, giving mercury and OH⁻ again.', lead: ch ? 'Charging: the charger pushes electrons back; PbSO₄ on both plates turns back into Pb and PbO₂, and SO₄²⁻ and H⁺ return to the acid.' : 'SO₄²⁻ from the acid goes to both plates and turns them into white PbSO₄; H⁺ goes to the PbO₂ plate and becomes water, so the acid is used up.', nicd: ch ? 'Charging reverses both plates: CdO back to Cd, Ni(OH)₂ back to Ni(OH)₃.' : 'OH⁻ made at the nickel plate crosses to the cadmium plate, which becomes CdO and gives up electrons; water crosses back.', fuel: 'H₂ meets OH⁻ at the anode and becomes water, giving up electrons; at the cathode O₂ takes the electrons and water and becomes OH⁻, which crosses back to the anode.' }[k];
+                wrap(key, 72).forEach((l, i) => { s += tx(20, 558 + i * 20, l, { size: 14 }); });
+                s += tx(20, 622, E.note, { size: 12, color: C.pencil });
+                if (k === 'lead' || k === 'nicd') s += chipRow(20, H - 40, [['charge', ch ? 'charging: tap to discharge' : 'discharging: tap to charge', ch]]);
             }
             return svgWrap(id, W, H, s, label || E.name);
         }
