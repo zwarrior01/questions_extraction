@@ -1426,6 +1426,8 @@
                    With scroll: true the time also follows the page: the figure stays pinned on screen while the page
                    scrolls SCROLL_PX per second of motion, so reading on plays it; Play or the scrubber take over
                    until "Follow scroll" is tapped again.
+         afterPaint(el, params)   called after each frame is drawn on the page, for placing what needs the laid-out
+                   page (worked_steps moves a copied number between the words and the picture)
        ========================================================================== */
     const getPath = (o, path) => String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o);
     function setPath(o, path, v) {
@@ -1499,9 +1501,12 @@
             try { st = JSON.parse(box.dataset.live); } catch (e) { return; }
             const base = st.params;
             let params = base, frame = 0;
+            const fam0 = FAMILIES[st.tool] || {};
             const paint = () => {
-                box.querySelector('.fl-art').innerHTML = renderSafe(st.tool, params, st.opts);
+                const art = box.querySelector('.fl-art');
+                art.innerHTML = renderSafe(st.tool, params, st.opts);
                 box.querySelector('.fl-out').innerHTML = readoutHtml(readoutRows(st.tool, params));
+                if (typeof fam0.afterPaint === 'function') { try { fam0.afterPaint(art, params); } catch (e) { /* a placement only */ } }
             };
             const draw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(paint); };
             // animation: params[an.param] is the time shown; playing advances it in real time × speed

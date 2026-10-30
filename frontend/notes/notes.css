@@ -379,6 +379,15 @@ body.rn-on .mk-ul { text-decoration: none; }
 .fig-steps .ws-pic { margin-top: 10px; }
 .fig-steps .ws-pic svg { width: 100%; height: auto; max-height: 42vh; display: block; }
 .example.ex-play .fig-live { max-width: none; }
+/* a played example fills the screen while it plays, like the solution page */
+.example.ex-play .fl-pin { min-height: var(--fl-room, 80vh); }
+.fig-steps { position: relative; }
+.fig-steps .ws-q { font-weight: 700; margin: 0 0 10px; }
+.fig-steps .ws-src, .fig-steps .ws-dst { border-radius: 6px; transition: background .2s ease; }
+.fig-steps .ws-on { background: color-mix(in srgb, var(--amber, #E0A21B) 30%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber, #E0A21B) 30%, transparent); }
+.fig-steps .ws-wait { visibility: hidden; }
+.fig-steps .ws-fly { position: absolute; z-index: 3; pointer-events: none; white-space: nowrap; padding: 1px 8px; font-size: 1.15em;
+    background: var(--paper); border: 2px solid var(--amber, #E0A21B); border-radius: 8px; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35); }
 /* the pinned figure: stays below the sticky bars while its track scrolls past; never taller than the room left */
 .fig-live .fl-track { position: relative; }
 .fig-live .fl-pin { position: sticky; top: var(--fl-top, 8px); z-index: 1; background: var(--paper); border-radius: 10px; padding-bottom: 6px; }

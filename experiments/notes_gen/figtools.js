@@ -40,6 +40,15 @@ if (cmd === 'catalog') {
         }
         if (errors.length) out.push({ block: b.id, tool: b.tool, errors });
     });
+    // a played example (play: one picture spec, list or null per step) is checked as the worked_steps it becomes
+    blocks.filter(b => b.type === 'example' && b.play != null).forEach(b => {
+        if (!Array.isArray(b.play) || b.play.length !== (b.steps || []).length) {
+            out.push({ block: b.id, tool: 'worked_steps', errors: ['play needs one entry (null or a picture) per step'] });
+            return;
+        }
+        const errors = F.validate('worked_steps', { problem: b.problem, steps: b.steps.map((s, i) => (b.play[i] ? { say: s, maths: b.play[i] } : { say: s })) });
+        if (errors.length) out.push({ block: b.id, tool: 'worked_steps', errors });
+    });
     process.stdout.write(JSON.stringify(out));
 } else if (cmd === 'checkbank') {
     const bank = JSON.parse(fs.readFileSync(arg, 'utf8'));

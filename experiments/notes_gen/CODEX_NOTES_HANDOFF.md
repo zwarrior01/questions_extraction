@@ -156,14 +156,22 @@ Rules for maths figures:
 - The caption says what to watch while it plays ("Play: the shared primes meet in the middle; their product is the
   HCF"). It does not restate a rule.
 - Worked examples still show their written working step by step. The figure shows why; it does not replace the steps.
-- Every maths worked example gets a `play` list: one entry per step, in order, `null` for a step that is words only,
-  or the picture for that step. The page then plays the steps one at a time as the reader scrolls, with the step's
-  picture moving under it; Quick revision and the text edition keep the written steps. Picture specs:
-  `{"eq": "5 - x = a/b", "solve": "x"}` (terms cross "=", as in `equation_steps`), `{"longdiv": [1, 7]}` (a fraction
-  as a decimal), `{"tool": "factor_tree", "params": {"n": 6}}` (any maths tool, without `at`). Example:
-  `{"type": "example", "problem": "...", "steps": ["Assume ...", "Get $x$ alone ...", "So ..."],
-  "play": [null, {"eq": "5 - x = a/b", "solve": "x"}, null]}`. Give a step a picture only when it calculates or
-  shows something; a factor tree or equation already shown by a figure just above can be left out.
+- Every maths worked example gets a `play` list: one entry per step, in order: `null` for a step that is words only,
+  or a picture for that step, or a list of pictures. The page then plays the example like the solution page: the
+  question stays on top, the steps appear one at a time as the reader scrolls, and each picture plays under its step.
+  Quick revision and the text edition keep the written steps. Picture specs: `{"eq": "4L = 38784", "solve": "L"}`
+  (terms cross "="), `{"longdiv": [1, 7]}` (a fraction as a decimal), `{"tool": "factor_tree", "params": {"n": 96}}`
+  (any maths tool, without `at`).
+- Tie every picture to the written working with `in` and `out`. `in` is a number written in the question (or else in
+  that step): a copy flies from there into the picture. `out` is the answer exactly as written in that step's maths,
+  in dollars (`"$2^5\\times3$"` for a step containing `$96=2^5\times3$`): when the picture has worked it out, a copy
+  flies back into its place in the step, which stays blank until it lands. Work out every number the step names: if a
+  step factorises 96 and 404, give it two trees. Example:
+  `"problem": "Example 3: find the HCF of 96 and 404, then find their LCM.", "steps": ["$96=2^5\\times3$ and
+  $404=2^2\\times101$.", ...], "play": [[{"tool": "factor_tree", "params": {"n": 96}, "in": "96", "out":
+  "$2^5\\times3$"}, {"tool": "factor_tree", "params": {"n": 404}, "in": "404", "out": "$2^2\\times101$"}], ...]`.
+  The checker refuses an `in` written nowhere and an `out` not written exactly so.
+- A played example replaces the figure that would have shown the same calculation next to it: do not place both.
 - Write fractions as `\dfrac{a}{b}` in running text and `\frac{a}{b}` in display maths, never `a/b`; write
   "$p$ divides $a$" in words, not `p\mid a`.
 - Multiplication between numbers is written `×` (or with brackets), never with a dot: `2 × 3 × 5`, not `2·3·5`.

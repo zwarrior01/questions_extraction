@@ -280,10 +280,10 @@
             case 'example': {
                 // play: one maths spec (or null) per step: the steps play with the scroll, with moving pictures (worked_steps)
                 const play = Array.isArray(b.play) && b.play.length === b.steps.length && QF && QF.families && QF.families.worked_steps;
-                const sol = play ? (QF.renderLive || QF.renderSafe)('worked_steps', { steps: b.steps.map((s, i) => (b.play[i] ? { say: s, maths: b.play[i] } : { say: s })), at: 0 }, { id: `ex-${b.id}`, label: plainLabel(b.problem) })
-                    : `<ol>${b.steps.map(s => `<li>${inline(s)}</li>`).join('')}</ol>`;
-                main = `<div class="example${play ? ' ex-play' : ''}">${label('fa-pen', 'Worked example')}
-                    <p class="prob">${inline(b.problem)}</p>${sol}</div>`;
+                // the question goes inside the played example: it stays on screen and numbers are copied from it
+                const sol = play ? (QF.renderLive || QF.renderSafe)('worked_steps', { problem: b.problem, steps: b.steps.map((s, i) => (b.play[i] ? { say: s, maths: b.play[i] } : { say: s })), at: 0 }, { id: `ex-${b.id}`, label: plainLabel(b.problem) })
+                    : `<p class="prob">${inline(b.problem)}</p><ol>${b.steps.map(s => `<li>${inline(s)}</li>`).join('')}</ol>`;
+                main = `<div class="example${play ? ' ex-play' : ''}">${label('fa-pen', 'Worked example')}${sol}</div>`;
                 break;
             }
             case 'figure': {
