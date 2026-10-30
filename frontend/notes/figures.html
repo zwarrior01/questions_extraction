@@ -22,6 +22,15 @@
     <script defer src="explainers-chem-data.js?v=1"></script>
     <script defer src="chem-core.js?v=1"></script>
     <script defer src="figures-chem.js?v=21"></script>
+    <script defer src="math-core.js?v=1"></script>
+    <script defer src="../shared/eqmotion.js?v=1"></script>
+    <script defer src="../shared/longdiv.js?v=1"></script>
+    <script defer src="figures-math.js?v=1"></script>
+    <script defer src="figures-math2.js?v=1"></script>
+    <script defer src="figures-math3.js?v=1"></script>
+    <script defer src="figures-math4.js?v=1"></script>
+    <script defer src="figures-math5.js?v=1"></script>
+    <script defer src="figures-geom.js?v=1"></script>
 </head>
 <body>
     <header class="nb-bar">
@@ -34,8 +43,10 @@
     </header>
     <main class="dl-page" id="fl-page"><p class="nb-loading">Loading…</p></main>
     <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
         const F = window.QXFigures, esc = F.esc;
+        // the chemistry tools need the element data, as on the notes page
+        if (F.chem && !F.chem.data()) { try { F.chem.setData(await (await fetch('data/elements.json', { cache: 'no-cache' })).json()); } catch (e) { /* chemistry figures show their own error */ } }
         // each tool's own example plus variants: same tool, different values
         const VARIANTS = {
             vectors: [

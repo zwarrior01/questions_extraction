@@ -485,6 +485,12 @@ def _plain_label(x):
     return x
 
 
+# the maths tools (frontend/notes/figures-math*.js, figures-geom.js): placed by the note's author with their own numbers
+MATHS_TOOLS = {"place_value", "add_sub", "multiply_model", "share_divide", "equation_steps", "long_division", "number_names",
+               "integer_ops", "factor_tree", "hcf_lcm", "fraction_bar", "properties", "decimal_place", "ratio_tape",
+               "double_line", "algebra_tiles", "mistake", "geometry"}
+
+
 def v2_problems(note: dict, figs: list) -> list:
     """Spec v2: structure per subtopic, no conversational openers, textbook figures placed as given and referred to."""
     probs, by_id, answers = [], {f["fig_id"]: f for f in figs or []}, []
@@ -508,7 +514,8 @@ def v2_problems(note: dict, figs: list) -> list:
     text = json.dumps({k: note.get(k) for k in ("intro", "subtopics")}, ensure_ascii=False)
     linked = {f for f, _ in re.findall(r"\{\{([\w-]+)\.([\w-]+)\|", text)}
     for fid, b in placed.items():
-        if b.get("tool") == "table":   # a table of values has rows, not parts a sentence would name
+        # a table of values has rows, and a maths tool is a calculation that moves: neither has parts a sentence names
+        if b.get("tool") == "table" or b.get("tool") in MATHS_TOOLS:
             continue
         if not any(f == fid or f.startswith(fid + "-") for f in linked):
             probs.append(f"figures: {fid}: no text refers to this figure; link the words that name its parts "

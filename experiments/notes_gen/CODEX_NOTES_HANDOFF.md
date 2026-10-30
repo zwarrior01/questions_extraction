@@ -90,10 +90,11 @@ parts of the figures.
 
    Don't hand-edit the `.note.json` files: edit your builder modules and rerun `run.py`. Otherwise `--fix` and your
    next build will fight.
-4. **Look at it in a browser:**
+4. **Look at it in a browser.** Serve the whole `frontend/` folder (the notes page loads files from `frontend/shared/`
+   too, as it does in production):
    ```
-   cd frontend/notes && python -m http.server 8000
-   # open http://localhost:8000/index.html?chapter=<chapter_id>&topic=<n.m>
+   cd frontend && python -m http.server 8000
+   # open http://localhost:8000/notes/index.html?chapter=<chapter_id>&topic=<n.m>&src=files
    ```
    Play every figure on the page and make sure the text beside it describes what you see. A screenshot per topic at
    phone width (390 px) helps the owner review.
@@ -122,6 +123,48 @@ owner's review before doing more.
 | 11 | Thermodynamics | 437781cc-2c72-41e0-898a-6485b299668d | 11 |
 | 11 | Equilibrium | 6eaad21a-376c-4b2e-a1ff-a59829d25aa2 | 16 |
 | 11 | Redox Reactions | 8ccab7ab-5797-40a8-bd10-8f510c3ee743 | 5 |
+
+## Maths chapters
+
+Maths has no figure bank. Instead there are **maths tools**: you place them yourself, with the numbers of the text's
+own examples, wherever a calculation or an idea should be seen rather than read. List them with
+`node experiments/notes_gen/figtools.js catalog Maths` (each entry says when to use it and what its params are), and
+see them played at https://claude.ai/artifact/HFL2EVHvfaTMwuExG7nGGZ and
+https://claude.ai/artifact/Q9PG1uL33oKiwcG5xtt34w.
+
+| Tool | Use it for |
+|---|---|
+| `place_value`, `number_names` | place value; large numbers, Indian/international names |
+| `add_sub`, `multiply_model`, `share_divide` | the four operations with blocks, arrays/area, fair sharing beside long division |
+| `integer_ops` | adding and subtracting integers (counters, or a walk on the number line) |
+| `factor_tree`, `hcf_lcm` | prime factorisation; HCF and LCM from shared primes |
+| `fraction_bar` | equivalent fractions; comparing, adding and subtracting fractions |
+| `decimal_place`, `long_division` | decimal place value, ×10 and ÷10, comparing decimals; a fraction as a terminating or repeating decimal |
+| `ratio_tape`, `double_line` | sharing in a ratio; percentages and proportion |
+| `properties` | commutative, associative and distributive properties; why a − b ≠ b − a |
+| `equation_steps` | solving an equation or rearranging a formula, simplifying a fraction (terms cross "=", factors cancel) |
+| `algebra_tiles` | collecting like terms, expanding brackets, factorising |
+| `geometry` | angles, parallel lines, areas of parallelogram, triangle and circle, Pythagoras |
+| `mistake` | a common wrong step tested with a picture, next to the right one: use it in a `trap` |
+
+Rules for maths figures:
+- A figure block is `{"type": "figure", "fig_id": "<short id>", "tool": "<tool>", "params": {...}, "caption": "..."}`.
+  Always put `"at": 0` in `params`: that gives the figure its Play bar. Without it the page shows only the end.
+- Use the numbers of the example the paragraph is about (Example 1's 140 goes into `factor_tree {"n": 140}`). Never
+  invent a separate example for a figure.
+- The caption says what to watch while it plays ("Play: the shared primes meet in the middle; their product is the
+  HCF"). It does not restate a rule.
+- Worked examples still show their written working step by step. The figure shows why; it does not replace the steps.
+- Multiplication between numbers is written `×` (or with brackets), never with a dot: `2 × 3 × 5`, not `2·3·5`.
+- Maths figures need no `{{fig_id.part|words}}` links; the checker does not ask for them.
+- If a maths idea needs a tool that does not exist, or a tool cannot take the textbook's numbers, add an entry to
+  `FIGURE_REQUESTS.md` (`<chapter_id> maths: what the note needs`) and carry on.
+
+**Maths chapter to start with: Class 10 Real Numbers** (`cfdcaeb3-6a9e-47f8-a52b-060540f3fa68`, 3 topics; the
+exercises are left out as usual). Stop after it for the owner's review. The other maths chapters with textbook text
+are Class 10 Polynomials (`3981bc7a-4da4-4947-83ac-759190fca56d`) and Pair of Linear Equations
+(`19d712ff-a39b-4aef-a1c7-f4a640113bc0`), and Class 12 Relations and Functions, Inverse Trigonometric Functions and
+Matrices. The Class 6–8 books have no textbook text in the database yet, so they cannot be written this way.
 
 ## Git
 
