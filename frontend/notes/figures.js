@@ -1423,8 +1423,8 @@
                    speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
                    played in real time at 1×). Without that param the tool draws its still, textbook figure, so a
                    question (render, no param) never moves. A note block can switch it off: animate: false.
-                   With scroll: true the time also follows the page: it runs from 0 to the end while the figure crosses
-                   the screen (centre from 85% down to 30% down), so reading on plays it; Play or the scrubber take over
+                   With scroll: true the time also follows the page: the figure stays pinned on screen while the page
+                   scrolls SCROLL_PX per second of motion, so reading on plays it; Play or the scrubber take over
                    until "Follow scroll" is tapped again.
        ========================================================================== */
     const getPath = (o, path) => String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o);
@@ -1463,6 +1463,7 @@
         try { end = +a.end(params || {}) || 0; } catch (e) { end = 0; }
         return end > 0 ? { param: a.param || 'at', end, label: a.label || 't', scroll: !!a.scroll } : null;
     }
+    const SCROLL_PX = 130;   // page scrolled per second of motion for a scroll-driven figure (animate.scroll)
     const timeText = (an, t) => `${an.label} = ${(Math.round(t * 100) / 100).toFixed(2)} s`;
     function renderLive(tool, params, opts = {}) {
         const art = renderSafe(tool, params, opts);
@@ -1511,6 +1512,11 @@
                 if (v == null) { params = Object.assign({}, params); delete params[an.param]; } else params = setPath(params, an.param, v);
                 bar.value = v || 0;
                 tout.textContent = timeText(an, v || 0);
+                const hint = box.querySelector('.fl-hint');
+                if (hint) {
+                    hint.querySelector('i').style.width = `${Math.round(100 * (v || 0) / (end || 1))}%`;
+                    hint.lastElementChild.textContent = (v || 0) >= end ? 'Done: keep reading' : 'Keep scrolling to play';
+                }
             };
             const setPlaying = on => {
                 playing = on;
@@ -1533,6 +1539,7 @@
                 end = a ? a.end : 0;
                 bar.max = num(end, 3);
                 if (t != null && t > end) setTime(end);
+                sizeTrack();
             };
             if (an) {
                 go.addEventListener('click', () => {
@@ -1545,22 +1552,42 @@
                 });
                 bar.addEventListener('input', () => { setFollow(false); setTime(+bar.value); stop(); draw(); });
             }
-            // scroll: true: the time follows the figure across the screen (centre from 85% down to 30% down) until
-            // Play or the scrubber take over; "Follow scroll" hands it back
+            // scroll: true: the figure is pinned below the page's sticky bars inside a taller track, and the time follows
+            // the scroll through that track (SCROLL_PX of page per second of motion) until Play or the scrubber take
+            // over; "Follow scroll" hands it back. Under the figure a thin bar shows how far it has played. Outside a track (a
+            // docked copy) the scroll has no say.
             const follow = an && an.scroll ? box.querySelector('.fl-follow') : null;
-            let following = !!follow, pend = 0;
+            let following = !!follow, pend = 0, track = null;
             function setFollow(on) {
                 if (!follow) return;
                 following = on;
                 follow.setAttribute('aria-pressed', on ? 'true' : 'false');
             }
+            const stickTop = () => document.querySelectorAll('.nb-bar, .topic-bar').length
+                ? Math.max(0, ...[...document.querySelectorAll('.nb-bar, .topic-bar')].filter(e => /sticky|fixed/.test(getComputedStyle(e).position))
+                    .map(e => e.getBoundingClientRect().bottom)) + 8 : 8;
+            function sizeTrack() {
+                if (!track) return;
+                const top = stickTop();
+                track.style.setProperty('--fl-top', `${top}px`);
+                track.style.setProperty('--fl-room', `${Math.max(200, (window.innerHeight || 600) - top - 16)}px`);
+                track.style.height = `${track.firstElementChild.getBoundingClientRect().height + end * SCROLL_PX}px`;
+            }
+            if (follow && !box.closest('.fig-dock')) {
+                const art = box.querySelector('.fl-art');
+                track = document.createElement('div');
+                track.className = 'fl-track';
+                track.innerHTML = '<div class="fl-pin"><div class="fl-hint" aria-hidden="true"><b><i></i></b><span>Keep scrolling to play</span></div></div>';
+                art.before(track);
+                track.firstElementChild.prepend(art);
+            }
             const fromScroll = () => {
                 pend = 0;
-                if (!box.isConnected) { document.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', onScroll); return; }
-                if (!following || playing || box.closest('.fig-dock')) return;
-                const r = box.querySelector('.fl-art').getBoundingClientRect(), vh = window.innerHeight || 1;
-                if (!r.height) return;
-                const p = Math.max(0, Math.min(1, (vh * 0.85 - (r.top + r.height / 2)) / (vh * 0.55)));
+                if (!box.isConnected) { document.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', onResize); return; }
+                if (!following || playing || !track) return;
+                const r = track.getBoundingClientRect(), h = track.firstElementChild.getBoundingClientRect().height;
+                if (!r.height || r.height <= h) return;
+                const p = Math.max(0, Math.min(1, (stickTop() - r.top) / (r.height - h)));
                 const v = Math.round(p * end * 100) / 100;
                 if (v === t) return;
                 setTime(v);
@@ -1568,9 +1595,11 @@
                 paint();
             };
             function onScroll() { if (!pend) pend = requestAnimationFrame(fromScroll); }
+            function onResize() { sizeTrack(); onScroll(); }
             if (follow) {
+                sizeTrack();
                 document.addEventListener('scroll', onScroll, { passive: true, capture: true });
-                window.addEventListener('resize', onScroll);
+                window.addEventListener('resize', onResize);
                 follow.addEventListener('click', () => { stop(); setFollow(!following); onScroll(); });
                 onScroll();
             }
