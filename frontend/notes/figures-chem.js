@@ -7560,9 +7560,13 @@
             let s = kit.bench(80, 370, 460) + kit.flask(240, 362, 190, 260, { level: 0.22, cork: true });
             s += `<rect x="236" y="70" width="8" height="70" style="fill:rgba(255,255,255,.6);stroke:${LK.glass}"/>`;
             const R = rnd(4); for (let i = 0; i < 12; i++) s += `<ellipse cx="${num(170 + R() * 140, 1)}" cy="${num(352 - R() * 8, 1)}" rx="${num(7 * zn, 1)}" ry="${num(5 * zn, 1)}" style="fill:#9CA3AF;stroke:#4B5563"/>`;
-            if (go > 0) s += kit.bubbles(240, 352, 318, 140, t, 18, 9) + kit.bubbles(240, 68, -20, 10, t, 6, 13, 3, 'rgba(200,230,255,.9)');
+            if (go > 0) {          // bubbles in the acid, and H₂ molecules (pairs) streaming out of the glass tube
+                s += kit.bubbles(240, 352, 318, 140, t, 18, 9);
+                const R = rnd(13); for (let i = 0; i < 8; i++) { const u = ((t * 0.45) + R()) % 1, x = 240 + (R() - 0.5) * 14 * (1 + u * 2), y = lerp(66, 8, u), op = num(go * (1 - u * 0.6), 2); s += `<g opacity="${op}">${circle(x - 3.2, y, 4, '#DBEAFE', '#2563EB', 1)}${circle(x + 3.2, y, 4, '#DBEAFE', '#2563EB', 1)}</g>`; }
+                s += arrowTo(270, 60, 270, 18, '#2563EB', 1.6, 8);
+            }
             if (t > 3) s += kit.heat(335, 330, t) + kit.heat(350, 320, t + 1);
-            s += kit.lbl(245, 100, 330, 90, 'H₂ gas') + kit.lbl(262, 120, 330, 120, 'Glass tube') + kit.lbl(270, 158, 330, 150, 'Cork') + kit.lbl(320, 280, 360, 250, 'Conical flask') + kit.lbl(320, 336, 380, 300, 'Dilute sulphuric acid') + kit.lbl(300, 352, 380, 340, 'Zinc granules');
+            s += kit.lbl(252, 30, 330, 30, 'H₂ gas coming out') + kit.lbl(244, 110, 330, 110, 'Glass tube') + kit.lbl(270, 158, 330, 150, 'Cork') + kit.lbl(320, 280, 360, 250, 'Conical flask') + kit.lbl(320, 336, 380, 300, 'Dilute sulphuric acid') + kit.lbl(300, 352, 380, 340, 'Zinc granules');
             return s;
         } };
     LAB_SC.cao_water = { fig: '1.3', title: 'Calcium oxide with water: slaked lime', eq: ['CaO(s) + H₂O(l) → Ca(OH)₂(aq) + heat'], kind: 'combination, exothermic (gives out heat)', T: 7, book: 4.5,
@@ -8059,12 +8063,12 @@
         compute(p) { return { meaning: 'corrosive', rule: 'add acid to water slowly, with stirring; never water to acid' }; },
         readout(p) { const r = [['means', 'corrosive: it destroys materials and burns skin'], ['dilute safely', 'add the acid to water slowly, stirring; never water to acid (the heat can splash it out)']]; if (p.selected) r.push([p.selected === 'hand' ? 'the hand' : 'the bar', p.selected === 'hand' ? 'drops falling on skin cause burns' : 'drops eat into the material they fall on', 'note']); return r; },
         render(p, id, label) {
-            const W = 360, H = 320, sel = p.selected;
-            let s = `<g data-figpart="${id}:sign"><path d="M180,20 L340,290 L20,290 Z" style="fill:#DC2626" stroke-linejoin="round"/><path d="M180,62 L305,270 L55,270 Z" style="fill:#FDE047"/></g>`;
-            s += `<g transform="rotate(-20 150 150)"><rect x="110" y="140" width="70" height="20" rx="8" style="fill:#7DD3FC;stroke:#0C4A6E"/></g><g transform="rotate(-20 210 130)"><rect x="185" y="125" width="60" height="18" rx="8" style="fill:#7DD3FC;stroke:#0C4A6E"/></g>`;
-            s += [[150, 180], [150, 205], [215, 160], [218, 185]].map(([x, y]) => `<path d="M${x},${y} q-5,8 0,12 q5,-4 0,-12 Z" style="fill:#0EA5E9"/>`).join('');
-            s += `<g data-figpart="${id}:surface" data-act="part:surface" tabindex="0" role="button" aria-label="surface" style="cursor:pointer"><rect x="110" y="232" width="80" height="12" style="fill:#FFFFFF;stroke:#111827"/>${sel === 'surface' ? `<rect x="104" y="226" width="92" height="24" rx="5" style="fill:none;stroke:${C.val}" stroke-width="3"/>` : ''}</g>`;
-            s += `<g data-figpart="${id}:hand" data-act="part:hand" tabindex="0" role="button" aria-label="hand" style="cursor:pointer"><path d="M206,250 L206,222 Q206,214 213,214 L270,214 Q278,214 278,221 L278,250 Z" style="fill:#FFFFFF;stroke:#111827" stroke-width="1.6"/>${[0, 1, 2, 3].map(i => `<rect x="${214 + i * 15}" y="${192 + Math.abs(i - 1.5) * 4}" width="12" height="${28 - Math.abs(i - 1.5) * 4}" rx="6" style="fill:#FFFFFF;stroke:#111827" stroke-width="1.4"/>`).join('')}<path d="M206,236 q-14,-6 -18,-18 q6,-4 12,2 l6,8" style="fill:#FFFFFF;stroke:#111827" stroke-width="1.4"/>${[0, 1, 2].map(i => circle(222 + i * 18, 236, 4, '#0EA5E9')).join('')}${sel === 'hand' ? `<rect x="182" y="184" width="104" height="72" rx="8" style="fill:none;stroke:${C.val}" stroke-width="3"/>` : ''}</g>`;
+            // the ISO 7010 W023 "Warning; Corrosive substance" sign (public domain, Wikimedia Commons), with tap spots
+            const W = 360, k = W / 600, ih = 525 * k, H = ih + 44, sel = p.selected;
+            const spot = (key, x, y, w, h, name) => `<g data-figpart="${id}:${key}" data-act="part:${key}" tabindex="0" role="button" aria-label="${name}" style="cursor:pointer"><rect x="${num(x * k, 1)}" y="${num(y * k, 1)}" width="${num(w * k, 1)}" height="${num(h * k, 1)}" rx="8" style="fill:transparent${sel === key ? `;stroke:${C.val};stroke-width:3` : ''}"/></g>`;
+            let s = `<g data-figpart="${id}:sign"><image href="data/signs/iso7010_w023.svg" x="0" y="0" width="${W}" height="${num(ih, 1)}"/></g>`;
+            s += spot('surface', 112, 395, 168, 72, 'surface') + spot('hand', 228, 336, 248, 128, 'hand');
+            s += tx(W / 2, ih + 20, 'ISO 7010 W023: Warning, corrosive substance', { size: 12, anchor: 'middle', color: C.pencil }) + tx(W / 2, ih + 36, 'Public domain, via Wikimedia Commons', { size: 11, anchor: 'middle', color: C.pencil });
             return svgWrap(id, W, H, s, label || 'Warning sign displayed on containers containing concentrated acids and bases');
         }
     });
