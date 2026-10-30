@@ -117,8 +117,11 @@ button, select, input, textarea { font: inherit; color: inherit; }
 /* handwritten notes: maths in the same hand as the words (letters, digits, operators); KaTeX still draws roots, bars and
    big brackets. The clean style keeps KaTeX's own fonts */
 body:not(.font-clean) .katex, body:not(.font-clean) .katex .mathnormal, body:not(.font-clean) .katex .mathit,
-body:not(.font-clean) .katex .mathrm, body:not(.font-clean) .katex .textrm, body:not(.font-clean) .katex .mathbf { font-family: var(--f-hand); }
-body:not(.font-clean) .katex .mathnormal, body:not(.font-clean) .katex .mathit { font-style: italic; }
+body:not(.font-clean) .katex .mathrm, body:not(.font-clean) .katex .textrm, body:not(.font-clean) .katex .mathbf { font-family: 'Kalam', KaTeX_Main, serif; }
+body:not(.font-clean) .katex .mathnormal, body:not(.font-clean) .katex .mathit { font-style: italic; font-family: 'Kalam', KaTeX_Math, serif; }
+/* a glyph the hand has no shape for (the stroke of ≠, Greek) falls back to KaTeX's own font, never a blank box */
+/* the hand's letters are wider than KaTeX's, so an exponent would touch its letter (b²): nudge it right */
+body:not(.font-clean) .katex .msupsub { margin-left: .13em; }
 
 /* ---------- top bar ---------- */
 .nb-bar {
