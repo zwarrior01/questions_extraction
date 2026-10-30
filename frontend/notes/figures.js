@@ -203,10 +203,11 @@
        A figure can be a template above or a small JSON plot spec (see note_spec.md).
        Formulas are parsed by a tiny grammar, never eval'd: numbers, x, + - * / ^ ( ),
        sin cos tan exp sqrt abs log, pi.                                            */
-    function compileFn(src) {
-        const toks = String(src).replace(/\s+/g, '').match(/\d*\.?\d+(?:e[+-]?\d+)?|[a-z]+|[-+*/^()]/gi) || [];
+    // vars: named numbers the formula may use (a graph's sliders), read when the function runs
+    function compileFn(src, vars) {
+        const toks = String(src).replace(/\s+/g, '').match(/\d*\.?\d+(?:e[+-]?\d+)?|[a-z][a-z0-9_]*|[-+*/^()]/gi) || [];
         if (toks.join('') !== String(src).replace(/\s+/g, '')) throw new Error(`bad formula: ${src}`);
-        const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, sqrt: Math.sqrt, abs: Math.abs, log: Math.log };
+        const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, sqrt: Math.sqrt, abs: Math.abs, log: Math.log, ln: Math.log, lg: Math.log10 };
         let i = 0;
         const peek = () => toks[i], next = () => toks[i++];
         const expr = () => { let f = term(); while (peek() === '+' || peek() === '-') { const op = next(), a = f, b = term(); f = op === '+' ? x => a(x) + b(x) : x => a(x) - b(x); } return f; };
@@ -217,6 +218,7 @@
             const t = next();
             if (t === '(') { const f = expr(); if (next() !== ')') throw new Error('missing )'); return f; }
             if (/^[\d.]/.test(t)) { const v = parseFloat(t); return () => v; }
+            if (vars && Object.prototype.hasOwnProperty.call(vars, t)) return () => +vars[t];
             if (t === 'x' || t === 't') return x => x;
             if (t === 'pi') return () => Math.PI;
             if (FN[t] && peek() === '(') { next(); const f = expr(); if (next() !== ')') throw new Error('missing )'); return x => FN[t](f(x)); }
@@ -228,7 +230,8 @@
     }
     const PLOT_COLOR = { ink: '--ink', v: '--fig-v', a: '--fig-a', amber: '--amber', green: '--green', red: '--red', pos: '--fig-pos', neg: '--fig-neg' };
     function plotSpec(spec, label) {
-        const id = spec.id || 'fig-plot';
+        const id = spec.id || 'fig-plot', vars = spec.vars || {};
+        const val = v => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(vars, v) ? +vars[v] : +v);   // a number or a slider's name
         const xr = spec.x || { min: 0, max: 1 }, yr = spec.y || { min: 0, max: 1 };
         // data graphs (x.ticks / y.ticks given): numbered scales, optional grid, axis titles along the axes
         const scaled = xr.ticks > 0 || yr.ticks > 0;
@@ -237,7 +240,8 @@
         const Y = y => B - (y - yr.min) / ((yr.max - yr.min) || 1) * (B - T);
         const ax = yr.min <= 0 && yr.max >= 0 ? Y(0) : B;      // time axis where y = 0
         const ay = xr.min <= 0 && xr.max >= 0 ? X(0) : L;
-        const col = c => `var(${PLOT_COLOR[c] || '--ink'})`;
+        const FALL = { '--ink': '#22357A', '--fig-v': '#2B59C3', '--fig-a': '#C0392B', '--amber': '#A86A12', '--green': '#1E7B4E', '--red': '#C0392B', '--fig-pos': 'rgba(30,123,78,.22)', '--fig-neg': 'rgba(192,57,43,.22)' };
+        const col = c => (PLOT_COLOR[c] ? `var(${PLOT_COLOR[c]}, ${FALL[PLOT_COLOR[c]]})` : /^#[0-9a-f]{3,8}$|^rgba?\(/i.test(c || '') ? c : 'var(--ink, #22357A)');
         const place = labelPlacer(560, H);
         const steps = (r) => {
             const out = [];
@@ -267,10 +271,13 @@
             body += `<text x="${(L + R) / 2}" y="${B + 54}" font-size="${fit(xr.label || 'x', R - L)}" text-anchor="middle">${richText(xr.label || 'x')}</text>
                 <text x="${L - 58}" y="${(T + B) / 2}" font-size="${fit(yr.label || 'y', B - T + 20)}" text-anchor="middle" transform="rotate(-90 ${L - 58} ${(T + B) / 2})">${richText(yr.label || 'y')}</text>`;
         } else {
-            body += `<text x="${R + 18}" y="${ax - 8}" font-size="22" text-anchor="end">${richText(xr.label || 'x')}</text>
-            <text x="${ay - 10}" y="${T + 4}" font-size="22" text-anchor="end">${richText(yr.label || 'y')}</text>`;
+            // a short y title sits at the top of the axis; a long one runs up beside it (so it is never cut off)
+            const yl = yr.label || 'y', longY = visibleText(yl).length > 6;
+            body += `<text x="${R + 18}" y="${ax - 8}" font-size="22" text-anchor="end">${richText(xr.label || 'x')}</text>`
+                + (longY ? `<text x="${ay - 24}" y="${(T + B) / 2}" font-size="${num(Math.max(14, Math.min(20, (B - T) / (visibleText(yl).length * 0.46))), 1)}" text-anchor="middle" transform="rotate(-90 ${ay - 24} ${(T + B) / 2})">${richText(yl)}</text>`
+                    : `<text x="${ay - 10}" y="${T + 4}" font-size="22" text-anchor="end">${richText(yl)}</text>`);
             place.box(textBox(R + 18, ax - 8, 'end', xr.label || 'x', 22));
-            place.box(textBox(ay - 10, T + 4, 'end', yr.label || 'y', 22));
+            if (!longY) place.box(textBox(ay - 10, T + 4, 'end', yl, 22));
         }
         const items = Array.isArray(spec.items) ? spec.items : [];
 
@@ -280,8 +287,8 @@
         const geo = items.map(it => {
             try {
                 if (it.type === 'curve' || it.type === 'area') {
-                    const f = compileFn(it.fn);
-                    const a = it.type === 'area' ? +it.from : xr.min, b = it.type === 'area' ? +it.to : xr.max;
+                    const f = compileFn(it.fn, vars);
+                    const a = it.type === 'area' ? val(it.from) : it.from != null ? val(it.from) : xr.min, b = it.type === 'area' ? val(it.to) : it.to != null ? val(it.to) : xr.max;
                     const pts = [];
                     for (let k = 0; k <= 80; k++) { const x = a + (b - a) * k / 80, y = f(x); if (isFinite(y) && y >= yr.min - 1e-9 && y <= yr.max + 1e-9) pts.push([X(x), Y(y)]); }
                     if (pts.length < 2) return null;
@@ -289,23 +296,49 @@
                     return { it, pts };
                 }
                 if (it.type === 'line') {
-                    const p1 = [X(it.from[0]), Y(it.from[1])], p2 = [X(it.to[0]), Y(it.to[1])];
+                    const p1 = [X(val(it.from[0])), Y(val(it.from[1]))], p2 = [X(val(it.to[0])), Y(val(it.to[1]))];
                     place.segment(p1[0], p1[1], p2[0], p2[1]);
                     return { it, p1, p2 };
                 }
+                if (it.type === 'points') {          // data points (a book's or an experiment's readings)
+                    const ps = (it.data || []).map(q => [X(val(q[0])), Y(val(q[1]))]);
+                    ps.forEach(q => place.box([q[0] - 6, q[1] - 6, q[0] + 6, q[1] + 6]));
+                    return { it, ps, p: ps[ps.length - 1] };
+                }
+                if (it.type === 'chord') {           // the straight line between two points of a curve (average rate)
+                    const f = compileFn(it.fn, vars), a = val(it.from), b = val(it.to), p1 = [X(a), Y(f(a))], p2 = [X(b), Y(f(b))];
+                    if (![...p1, ...p2].every(isFinite)) return null;
+                    place.segment(p1[0], p1[1], p2[0], p2[1]);
+                    return { it, p1, p2, m: (f(b) - f(a)) / (b - a), p: p2 };
+                }
+                if (it.type === 'marker' || it.type === 'tangent') {     // a point riding on a curve, or the tangent there
+                    const f = compileFn(it.fn, vars), x0 = val(it.at), y0 = f(x0);
+                    if (!isFinite(y0)) return null;
+                    const h = (xr.max - xr.min) * 1e-4, m = (f(x0 + h) - f(x0 - h)) / (2 * h), sp = it.span != null ? val(it.span) : (xr.max - xr.min) * 0.18;
+                    const p = [X(x0), Y(y0)], p1 = [X(x0 - sp), Y(y0 - m * sp)], p2 = [X(x0 + sp), Y(y0 + m * sp)];
+                    place.box([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8]);
+                    return { it, p, p1, p2, x0, y0, m };
+                }
+                if (it.type === 'bars') {            // grouped bars: groups [{label, values}], series [{label, color}]
+                    const G = it.groups || [], n = G.length, S = it.series || [], k = Math.max(1, S.length), slot = (R - L) / Math.max(1, n), bw = slot * 0.7 / k;
+                    const rects = [];
+                    G.forEach((g, gi) => (g.values || []).forEach((v, si) => { const x = L + gi * slot + slot * 0.15 + si * bw, y = Y(val(v)); rects.push({ x, y, w: bw - 2, h: Y(Math.max(yr.min, 0)) - y, c: (S[si] || {}).color || ['v', 'amber', 'green', 'a'][si % 4], v: val(v), gi }); }));
+                    rects.forEach(r => place.box([r.x, r.y, r.x + r.w, r.y + r.h]));
+                    return { it, rects, slot, n };
+                }
                 if (it.type === 'point') {
-                    const p = [X(it.at[0]), Y(it.at[1])];
+                    const p = [X(val(it.at[0])), Y(val(it.at[1]))];
                     place.box([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]);
                     return { it, p };
                 }
-                if (it.type === 'text') return { it, p: [X(it.at[0]), Y(it.at[1])] };
+                if (it.type === 'text') return { it, p: [X(val(it.at[0])), Y(val(it.at[1]))] };
             } catch (e) { console.warn('[notes] plot item skipped', it, e.message); }
             return null;
         });
 
         // pass 2: labels, most specific first (points, then lines, then curves), each where it collides least
         const labels = {};
-        const order = ['point', 'text', 'line', 'curve'];
+        const order = ['point', 'marker', 'tangent', 'chord', 'points', 'text', 'line', 'curve'];
         geo.map((g, i) => [g, i]).filter(([g]) => g && (g.it.label || g.it.type === 'text'))
             .sort((a, b) => order.indexOf(a[0].it.type) - order.indexOf(b[0].it.type))
             .forEach(([g, i]) => {
@@ -315,11 +348,15 @@
                     place.box(textBox(g.p[0], g.p[1], 'start', it.text, size));
                     return;
                 }
+                if (it.type === 'bars') return;
                 let anchors;
-                if (it.type === 'point') anchors = [g.p];
+                if (it.type === 'point' || it.type === 'marker' || it.type === 'points') anchors = [g.p];
+                else if (it.type === 'tangent') anchors = [g.p2, g.p1];
+                else if (it.type === 'chord') anchors = [[(g.p1[0] + g.p2[0]) / 2, (g.p1[1] + g.p2[1]) / 2], g.p2];
                 else if (it.type === 'line') anchors = [0.82, 0.18, 0.65, 0.35, 0.5].map(t => [g.p1[0] + (g.p2[0] - g.p1[0]) * t, g.p1[1] + (g.p2[1] - g.p1[1]) * t]);
                 else anchors = [1, 0.9, 0.8, 0.65].map(t => g.pts[Math.round((g.pts.length - 1) * t)]);
-                labels[i] = place.label(anchors, it.label, size, it.type === 'point' ? 10 : 8);
+                const lt = it.type === 'marker' && it.show !== false ? `${it.label}${it.label ? ': ' : ''}(${num(g.x0, it.digits != null ? it.digits : 2)}, ${num(g.y0, it.digits != null ? it.digits : 2)})` : (it.type === 'tangent' || it.type === 'chord') && it.slope !== false ? `${it.label}${it.label ? ': ' : ''}slope ${num(g.m, it.digits != null ? it.digits : 3)}` : it.label;
+                labels[i] = place.label(anchors, lt, size, ['point', 'marker', 'points'].includes(it.type) ? 10 : 8);
             });
 
         const drawn = geo.map((g, i) => {
@@ -329,11 +366,16 @@
             if (it.type === 'area') {
                 return `<g ${part}><path d="${P([[g.pts[0][0], ax], ...g.pts, [g.pts[g.pts.length - 1][0], ax]])} Z" style="fill:${col(it.color || 'pos')};stroke:none"/></g>`;
             }
-            if (it.type === 'curve') return `<g ${part}><path class="curve" d="${P(g.pts)}" style="stroke:${col(it.color)}"${rough}/>${text}</g>`;
+            if (it.type === 'curve') return `<g ${part}><path class="curve" d="${P(g.pts)}" style="fill:none;stroke:${col(it.color)}"${rough}/>${text}</g>`;
             if (it.type === 'line') {
                 return `<g ${part}><line x1="${g.p1[0]}" y1="${g.p1[1]}" x2="${g.p2[0]}" y2="${g.p2[1]}" style="stroke:${col(it.color)}" stroke-width="2.4" ${it.dashed ? 'stroke-dasharray="6 5"' : ''}/>${text}</g>`;
             }
             if (it.type === 'point') return `<g ${part}><circle cx="${g.p[0]}" cy="${g.p[1]}" r="5" style="fill:${col(it.color)}"/>${text}</g>`;
+            if (it.type === 'points') return `<g ${part}>${g.ps.map(q => `<circle cx="${num(q[0], 1)}" cy="${num(q[1], 1)}" r="5" style="fill:${col(it.color || 'v')};stroke:var(--ink)" stroke-width="0.8"/>`).join('')}${text}</g>`;
+            if (it.type === 'marker') return `<g ${part}>${it.guides === false ? '' : `<line x1="${num(g.p[0], 1)}" y1="${num(g.p[1], 1)}" x2="${num(g.p[0], 1)}" y2="${ax}" style="stroke:${col(it.color || 'amber')}" stroke-width="1.4" stroke-dasharray="4 4"/><line x1="${num(g.p[0], 1)}" y1="${num(g.p[1], 1)}" x2="${ay}" y2="${num(g.p[1], 1)}" style="stroke:${col(it.color || 'amber')}" stroke-width="1.4" stroke-dasharray="4 4"/>`}<circle cx="${num(g.p[0], 1)}" cy="${num(g.p[1], 1)}" r="7" style="fill:${col(it.color || 'amber')}"/>${text}</g>`;
+            if (it.type === 'chord') return `<g ${part}><line x1="${num(g.p1[0], 1)}" y1="${num(g.p1[1], 1)}" x2="${num(g.p2[0], 1)}" y2="${num(g.p2[1], 1)}" style="stroke:${col(it.color || 'green')}" stroke-width="2" stroke-dasharray="7 4"/><circle cx="${num(g.p1[0], 1)}" cy="${num(g.p1[1], 1)}" r="4" style="fill:${col(it.color || 'green')}"/><circle cx="${num(g.p2[0], 1)}" cy="${num(g.p2[1], 1)}" r="4" style="fill:${col(it.color || 'green')}"/>${text}</g>`;
+            if (it.type === 'tangent') return `<g ${part}><line x1="${num(g.p1[0], 1)}" y1="${num(g.p1[1], 1)}" x2="${num(g.p2[0], 1)}" y2="${num(g.p2[1], 1)}" style="stroke:${col(it.color || 'red')}" stroke-width="2.2"/><circle cx="${num(g.p[0], 1)}" cy="${num(g.p[1], 1)}" r="5" style="fill:${col(it.color || 'red')}"/>${text}</g>`;
+            if (it.type === 'bars') return `<g ${part}>${g.rects.map(r => `<rect x="${num(r.x, 1)}" y="${num(r.y, 1)}" width="${num(r.w, 1)}" height="${num(Math.max(0, r.h), 1)}" style="fill:${col(r.c)};stroke:var(--ink)" stroke-width="0.8"/>`).join('')}${(it.groups || []).map((gr, gi) => `<text x="${num(L + gi * g.slot + g.slot / 2, 1)}" y="${ax + 22}" font-size="16" text-anchor="middle">${richText(gr.label || '')}</text>`).join('')}${(it.series || []).map((se, si) => `<rect x="${R - 120}" y="${T + si * 22}" width="14" height="14" style="fill:${col(se.color || ['v', 'amber', 'green', 'a'][si % 4])}"/><text x="${R - 100}" y="${T + 12 + si * 22}" font-size="15">${richText(se.label || '')}</text>`).join('')}</g>`;
             if (it.type === 'text') return `<g ${part}>${text}</g>`;
             return '';
         }).join('');
@@ -888,27 +930,57 @@
 
     /* ---- graph: the plot format (formulas, lines, areas, points) */
     FAMILIES.graph = {
-        title: 'Graph of functions (x–t, v–t, a–t, any y = f(x))',
-        use_when: 'Any graph: motion graphs, areas under curves, chords and tangents, straight-line relations, sketching y = f(x).',
+        title: 'Graph of functions and data (any subject): curves, data points, bars, a moving point, tangents, sliders',
+        use_when: 'Any graph: motion graphs, areas under curves, chords and tangents, straight-line relations, sketching y = f(x), '
+            + 'experimental data with a best-fit line, bar charts. Live: name numbers in vars and use them in the formulas, give '
+            + 'sliders for them (the curves move), play: {var, from, to, seconds} animates one, a marker rides on a curve at x = a var, '
+            + 'a tangent shows the slope there.',
         subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
         params: {
             x: { type: 'object', required: true, desc: '{label, min, max, ticks (optional step for a numbered scale, e.g. 20)}' }, y: { type: 'object', required: true, desc: '{label, min, max, ticks}' },
             grid: { type: 'boolean', desc: 'graph-paper grid at the ticks (data graphs from a book or experiment)' },
-            items: { type: 'array', required: true, desc: 'curve {id, fn: formula in x, color, label} | area {id, fn, from, to, color: pos|neg} | line {id, from:[x,y], to:[x,y], color, dashed, label} | point {id, at:[x,y], label} | text {id, at:[x,y], text}' }
+            items: { type: 'array', required: true, desc: 'curve {id, fn, color, label, from?, to?} | area {id, fn, from, to, color: pos|neg} | line {id, from:[x,y], to:[x,y], color, dashed, label} | point {id, at:[x,y], label} | points {id, data:[[x,y],…], color, label} | marker {id, fn, at, label, digits, guides} | tangent {id, fn, at, span, label, digits} | chord {id, fn, from, to, label} | bars {id, groups:[{label, values}], series:[{label, color}]} | text {id, at:[x,y], text}. Colours: ink v a amber green red pos neg or #hex. Any number may be a var name.' },
+            vars: { type: 'object', desc: 'named numbers used in formulas and positions, e.g. {"k": 0.5, "T": 300}' },
+            sliders: { type: 'array', desc: 'sliders for vars: [{var, label, min, max, step, unit}]' },
+            play: { type: 'object', desc: '{var, from, to, seconds}: Play moves that var from → to' },
+            readout: { type: 'array', desc: 'rows worked out live: [{label, fn (in the vars, no x), unit, digits}] or [{label, marker: item id}] / [{label, tangent: item id}]' },
+            at: { type: 'number', min: 0, desc: 'Play time, s (with play)' }
         },
         parts: 'the id of each item',
         example: { x: { label: 't', min: 0, max: 6 }, y: { label: 'v', min: -6, max: 6 }, items: [{ id: 'line', type: 'curve', fn: '6 - 2*x', label: 'v = 6 − 2t' }, { id: 'pos', type: 'area', fn: '6 - 2*x', from: 0, to: 3, color: 'pos' }, { id: 'neg', type: 'area', fn: '6 - 2*x', from: 3, to: 6, color: 'neg' }] },
         validate(p) {
-            const errs = checkParams(this.params, p);
+            const errs = checkParams(this.params, p), vars = p.vars || {};
             ['x', 'y'].forEach(k => { const r = p[k] || {}; if (!(typeof r.min === 'number' && typeof r.max === 'number' && r.max > r.min)) errs.push(`${k} needs numeric min < max`); });
             (p.items || []).forEach((it, i) => {
-                if (!['curve', 'area', 'line', 'point', 'text'].includes(it.type)) errs.push(`items[${i}].type "${it.type}" is unknown`);
-                if ((it.type === 'curve' || it.type === 'area') && it.fn) { try { compileFn(it.fn); } catch (e) { errs.push(`items[${i}].fn: ${e.message}`); } }
-                if (it.type === 'area' && !(typeof it.from === 'number' && typeof it.to === 'number')) errs.push(`items[${i}] area needs numeric from/to`);
+                if (!['curve', 'area', 'line', 'point', 'points', 'marker', 'tangent', 'chord', 'bars', 'text'].includes(it.type)) errs.push(`items[${i}].type "${it.type}" is unknown`);
+                if (['curve', 'area', 'marker', 'tangent', 'chord'].includes(it.type)) { if (!it.fn) errs.push(`items[${i}] needs fn`); else { try { compileFn(it.fn, vars); } catch (e) { errs.push(`items[${i}].fn: ${e.message}`); } } }
+                if (it.type === 'area' && it.from == null) errs.push(`items[${i}] area needs from/to`);
+                if ((it.type === 'marker' || it.type === 'tangent') && it.at == null) errs.push(`items[${i}] needs at`);
             });
+            (p.sliders || []).forEach((sl, i) => { if (!sl || !(sl.var in vars)) errs.push(`sliders[${i}].var must name one of vars`); });
+            if (p.play && !(p.play.var in vars)) errs.push('play.var must name one of vars');
             return errs;
         },
-        render(p, id, label) { return plotSpec(Object.assign({}, p, { id }), label); }
+        controls(p) { return (p.sliders || []).map(sl => ({ param: `vars.${sl.var}`, label: sl.label || sl.var, min: sl.min, max: sl.max, step: sl.step || (sl.max - sl.min) / 100, unit: sl.unit, digits: sl.digits })); },
+        animate: { param: 'at', end: p => (p.play && p.at != null ? +p.play.seconds || 5 : 0), label: 't' },
+        readout(p) {
+            const vars = this._vars(p), rows = [];
+            (p.readout || []).forEach(r => {
+                try {
+                    if (r.fn) rows.push([r.label, `${num(compileFn(r.fn, vars)(0), r.digits != null ? r.digits : 3)}${r.unit ? ` ${r.unit}` : ''}`]);
+                    const it = (p.items || []).find(q => q.id === (r.marker || r.tangent));
+                    if (it) { const f = compileFn(it.fn, vars), x0 = typeof it.at === 'string' ? +vars[it.at] : +it.at, h = Math.abs((p.x.max - p.x.min) * 1e-4) || 1e-6;
+                        rows.push([r.label, r.tangent ? `slope ${num((f(x0 + h) - f(x0 - h)) / (2 * h), r.digits != null ? r.digits : 3)}${r.unit ? ` ${r.unit}` : ''}` : `${num(f(x0), r.digits != null ? r.digits : 3)}${r.unit ? ` ${r.unit}` : ''}`]); }
+                } catch (e) { /* a row that cannot be worked out is left out */ }
+            });
+            return rows;
+        },
+        _vars(p) {
+            const vars = Object.assign({}, p.vars || {});
+            if (p.play && p.at != null) { const u = Math.max(0, Math.min(1, p.at / (+p.play.seconds || 5))); vars[p.play.var] = p.play.from + (p.play.to - p.play.from) * u; }
+            return vars;
+        },
+        render(p, id, label) { return plotSpec(Object.assign({}, p, { id, vars: this._vars(p) }), label); }
     };
 
     /* ---- table: a data table drawn as a figure (so questions and notes can show the book's tables too) */

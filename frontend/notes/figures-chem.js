@@ -7334,6 +7334,13 @@
     function dcFacts(p) {
         const closed = !!p.closed || (p.at != null && p.at > 1), t = p.at != null ? Math.max(0, p.at - 1) : 0, x = closed ? 0.5 * (1 - Math.exp(-t / 6)) : 0;
         const zn = 1 + x, cu = 1 - x, E = 1.10 - 0.0592 / 2 * Math.log10(zn / cu);
+        if (p.Eext != null) {       // Class 12 Fig 2.2: an external voltage opposes the cell
+            const d = 1.10 - p.Eext, mode = Math.abs(d) < 0.005 ? 'balanced' : d > 0 ? 'galvanic' : 'electrolytic';
+            return { closed: true, E_cell_V: 1.1, Eext_V: p.Eext, mode, Zn2_M: 1, Cu2_M: 1,
+                     electron_flow: mode === 'balanced' ? 'none: no current, no reaction' : mode === 'galvanic' ? 'Zn → wire → Cu (the cell wins)' : 'Cu → wire → Zn (the outside voltage wins)',
+                     current: mode === 'galvanic' ? 'Cu → Zn outside' : mode === 'electrolytic' ? 'Zn → Cu outside' : 'none',
+                     reaction: mode === 'balanced' ? 'none' : mode === 'galvanic' ? 'Zn dissolves at the anode, copper deposits at the cathode' : 'zinc is deposited on the zinc rod and copper dissolves: an electrolytic cell' };
+        }
         return { closed, E_cell_V: +E.toFixed(3), Zn2_M: +zn.toFixed(3), Cu2_M: +cu.toFixed(3), electron_flow: closed ? 'Zn → wire → Cu' : 'none (switch open)', current: closed ? 'Cu → wire → Zn (opposite to the electrons)' : 'none' };
     }
     F.register('daniell_cell', {
@@ -7345,21 +7352,24 @@
         subjects: ['Chemistry', 'Physics'],
         params: {
             closed: { type: 'boolean', desc: 'switch closed (a tap toggles)' },
+            Eext: { type: 'number', min: 0, max: 2, desc: 'an external voltage opposing the cell, V (Class 12 Fig 2.2; a slider): below 1.1 V the cell drives the current, at 1.1 V nothing flows, above it the reaction runs backwards' },
             at: { type: 'number', min: 0, desc: `Play time, s (0–${DC_PLAY}): the switch closes at 1 s and the cell runs` }
         },
         parts: 'anode, cathode, salt_bridge, switch, electrons, current, meter',
         example: {},
         validate(p) { return checkParams(this.params, p); },
+        controls(p) { return p.Eext != null ? [{ param: 'Eext', label: 'external voltage', min: 0, max: 2, step: 0.05, unit: 'V' }] : []; },
         animate: { param: 'at', end: p => (p.at != null ? DC_PLAY : 0), label: 't' },
-        tappable: () => true,
+        tappable: p => p.Eext == null,
         act(p, a) { return a === 'switch' ? Object.assign({}, p, { closed: !p.closed }) : null; },
         compute: dcFacts,
         readout(p) {
             const f = dcFacts(p);
+            if (f.mode) return [['E_ext against E°cell', `${num(f.Eext_V, 2)} V against 1.10 V`], ['electrons', f.electron_flow, f.mode === 'balanced' ? 'good' : null], ['at the electrodes', f.reaction]];
             return [['switch', f.closed ? 'closed: the cell is working' : 'open: no current'], ['electrons', f.electron_flow], ['E (Nernst)', `${num(f.E_cell_V, 3)} V with [Zn²⁺] ${num(f.Zn2_M, 2)} M, [Cu²⁺] ${num(f.Cu2_M, 2)} M`]];
         },
         render(p, id, label) {
-            const f = dcFacts(p), W = 620, H = p.at != null || p.closed != null ? 520 : 440, t = p.at || 0;
+            const f = dcFacts(p), W = 620, H = p.at != null || p.closed != null || p.Eext != null ? 520 : 440, t = p.at || 0;
             let s = p.at != null ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
             const bL = [40, 200], bR = [360, 200], bw = 210, bh = 170;
             s += glassBeaker(bL[0], bL[1], bw, bh, 0.78, 'rgba(225,232,240,.8)', { stroke: '#4E5A6A' }) + glassBeaker(bR[0], bR[1], bw, bh, 0.78, `rgba(80,160,230,${num(0.25 + 0.6 * f.Cu2_M, 2)})`, { stroke: '#4E5A6A' });
@@ -7368,16 +7378,18 @@
             s += `<g data-figpart="${id}:cathode"><rect x="${num(486 - thick / 2, 1)}" y="130" width="${num(26 + thick, 1)}" height="210" style="fill:#C8743E;stroke:#4A4F5C"/>${tx(522, 160, 'Cathode +', { size: 17, weight: 700 })}</g>`;
             s += `<g data-figpart="${id}:salt_bridge"><path d="M220,330 V190 Q220,150 300,150 Q380,150 380,190 V330" style="fill:none;stroke:#7D8390" stroke-width="22"/><path d="M220,330 V190 Q220,150 300,150 Q380,150 380,190 V330" style="fill:none;stroke:#EDEFF3" stroke-width="16"/>${tx(300, 182, 'Salt bridge', { size: 15, anchor: 'middle' })}</g>`;
             // the wire with the switch
-            const sw = f.closed;
+            const sw = f.closed, rev = f.mode === 'electrolytic', still = f.mode === 'balanced';
             s += line(123, 130, 123, 60, '#2B3550', 2.4) + line(123, 60, 330, 60, '#2B3550', 2.4) + line(380, 60, 499, 60, '#2B3550', 2.4) + line(499, 60, 499, 130, '#2B3550', 2.4);
             s += `<g data-figpart="${id}:switch" data-act="switch" tabindex="0" role="button" aria-label="switch" style="cursor:pointer"><rect x="310" y="34" width="90" height="50" style="fill:transparent"/>${circle(330, 60, 4, '#2B3550')}${circle(380, 60, 4, '#2B3550')}${sw ? line(330, 60, 380, 60, '#2B3550', 3) : line(330, 60, 374, 36, '#2B3550', 3)}${tx(355, 28, sw ? 'Switch (closed)' : 'Switch: tap', { size: 14, anchor: 'middle' })}</g>`;
-            if (sw) {
+            if (f.mode) s += `<g data-figpart="${id}:meter"><rect x="318" y="44" width="74" height="32" rx="4" style="fill:#FDE68A;stroke:#92400E"/>${tx(355, 66, `E_ext ${num(f.Eext_V, 2)} V`, { size: 13, anchor: 'middle', weight: 700 })}</g>`;
+            if (sw && !still) {
                 // electrons along the wire: anode → up → across → down to the cathode; ions in the bridge
                 const path = u => { const L1 = 70, L2 = 376, L3 = 70, T = L1 + L2 + L3, d = u * T; return d < L1 ? [123, 130 - d] : d < L1 + L2 ? [123 + (d - L1), 60] : [499, 60 + (d - L1 - L2)]; };
                 let e = '';
-                for (let i = 0; i < 8; i++) { const q = path(((t * 0.18) + i / 8) % 1); e += circle(q[0], q[1], 5, '#2C8FD6', '#1A4F86', 1); }
-                s += `<g data-figpart="${id}:electrons">${e}${arrowTo(200, 46, 270, 46, '#2C8FD6', 2.4, 10)}${tx(235, 40, 'electron flow', { size: 14, anchor: 'middle', color: '#2C8FD6', weight: 700 })}</g>`;
-                s += `<g data-figpart="${id}:current">${arrowTo(470, 86, 410, 86, C.plus, 2.4, 10)}${tx(440, 104, 'current', { size: 14, anchor: 'middle', color: C.plus, weight: 700 })}</g>`;
+                const tt = f.mode ? (t || 0) + 1.7 : t;
+                for (let i = 0; i < 8; i++) { const u = ((tt * 0.18) + i / 8) % 1, q = path(rev ? 1 - u : u); e += circle(q[0], q[1], 5, '#2C8FD6', '#1A4F86', 1); }
+                s += `<g data-figpart="${id}:electrons">${e}${rev ? arrowTo(270, 46, 200, 46, '#2C8FD6', 2.4, 10) : arrowTo(200, 46, 270, 46, '#2C8FD6', 2.4, 10)}${tx(235, 40, 'electron flow', { size: 14, anchor: 'middle', color: '#2C8FD6', weight: 700 })}</g>`;
+                s += `<g data-figpart="${id}:current">${rev ? arrowTo(410, 86, 470, 86, C.plus, 2.4, 10) : arrowTo(470, 86, 410, 86, C.plus, 2.4, 10)}${tx(440, 104, 'current', { size: 14, anchor: 'middle', color: C.plus, weight: 700 })}</g>`;
                 const ions = ((t * 0.15) % 1);
                 s += circle(lerp(300, 236, ions), 160 + Math.sin(ions * 6) * 2, 5, '#5DBB63') + tx(lerp(300, 236, ions), 158, 'Cl⁻', { size: 11, anchor: 'middle' }).replace('y="158"', 'y="146"') + circle(lerp(300, 364, ions), 160, 5, '#B57EDC') + tx(lerp(300, 364, ions), 146, 'K⁺', { size: 11, anchor: 'middle' });
                 // atoms leaving and arriving at the rods
@@ -7385,8 +7397,11 @@
                 s += circle(140 + k * 40, 300 + k * 10, 6, '#B8BEC8', '#4A4F5C') + tx(140 + k * 40, 292 + k * 10, 'Zn²⁺', { size: 11, anchor: 'middle' });
                 s += circle(540 - k * 28, 300, 6, '#C8743E', '#4A4F5C') + tx(540 - k * 28, 292, 'Cu²⁺', { size: 11, anchor: 'middle' });
             }
-            s += tx(123, 400, 'Oxidation', { size: 17, anchor: 'middle' }) + tx(123, 424, 'Zn → Zn²⁺ + 2e⁻', { size: 17, anchor: 'middle' }) + tx(499, 400, 'Reduction', { size: 17, anchor: 'middle' }) + tx(499, 424, 'Cu²⁺ + 2e⁻ → Cu', { size: 17, anchor: 'middle' });
-            if (H > 440) s += `<g data-figpart="${id}:meter">${tx(20, 470, sw ? `E = ${num(f.E_cell_V, 3)} V   ([Zn²⁺] ${num(f.Zn2_M, 2)} M, [Cu²⁺] ${num(f.Cu2_M, 2)} M)` : 'Switch open: no current. Tap it, or press Play.', { size: 17, weight: 700, color: sw ? C.val : C.pencil })}</g>`
+            if (still) s += tx(311, 110, 'no current: I = 0', { size: 16, anchor: 'middle', weight: 700, color: C.green });
+            if (rev) s += tx(123, 400, 'Reduction (now cathode)', { size: 16, anchor: 'middle' }) + tx(123, 424, 'Zn²⁺ + 2e⁻ → Zn', { size: 17, anchor: 'middle' }) + tx(499, 400, 'Oxidation (now anode)', { size: 16, anchor: 'middle' }) + tx(499, 424, 'Cu → Cu²⁺ + 2e⁻', { size: 17, anchor: 'middle' });
+            else s += tx(123, 400, 'Oxidation', { size: 17, anchor: 'middle' }) + tx(123, 424, 'Zn → Zn²⁺ + 2e⁻', { size: 17, anchor: 'middle' }) + tx(499, 400, 'Reduction', { size: 17, anchor: 'middle' }) + tx(499, 424, 'Cu²⁺ + 2e⁻ → Cu', { size: 17, anchor: 'middle' });
+            if (f.mode) s += tx(20, 470, still ? 'E_ext = 1.1 V balances the cell: no electrons flow, no reaction.' : rev ? 'E_ext > 1.1 V: electrons are pushed back; Zn deposits, Cu dissolves.' : 'E_ext < 1.1 V: the cell still drives electrons Zn → Cu.', { size: 16, weight: 700, color: still ? C.green : rev ? C.plus : C.val }) + tx(20, 498, 'Slide the external voltage across 1.1 V.', { size: 15, color: C.pencil });
+            else if (H > 440) s += `<g data-figpart="${id}:meter">${tx(20, 470, sw ? `E = ${num(f.E_cell_V, 3)} V   ([Zn²⁺] ${num(f.Zn2_M, 2)} M, [Cu²⁺] ${num(f.Cu2_M, 2)} M)` : 'Switch open: no current. Tap it, or press Play.', { size: 17, weight: 700, color: sw ? C.val : C.pencil })}</g>`
                 + tx(20, 498, 'Electrons go Zn → Cu outside; ions move in the salt bridge.', { size: 15, color: C.pencil });
             return svgWrap(id, W, H, s, label || 'The set-up for Daniell cell');
         }
@@ -8070,6 +8085,648 @@
             s += spot('surface', 112, 395, 168, 72, 'surface') + spot('hand', 228, 336, 248, 128, 'hand');
             s += tx(W / 2, ih + 20, 'ISO 7010 W023: Warning, corrosive substance', { size: 12, anchor: 'middle', color: C.pencil }) + tx(W / 2, ih + 36, 'Public domain, via Wikimedia Commons', { size: 11, anchor: 'middle', color: C.pencil });
             return svgWrap(id, W, H, s, label || 'Warning sign displayed on containers containing concentrated acids and bases');
+        }
+    });
+
+    /* ==========================================================================
+       Class 12 Chemistry (NCERT Part I and II)
+         henry_law      gas over a liquid under a piston: dissolved gas ∝ pressure (Fig 1.1); HCl in cyclohexane (Fig 1.2)
+         raoult         vapour pressure of solutions: ideal binary (1.3), solute at the surface (1.4), solvent line (1.5),
+                        deviations (1.6), boiling-point elevation (1.7) and freezing-point depression (1.8)
+         osmosis        thistle funnel (1.9), pistons with a semipermeable membrane (1.10), reverse osmosis (1.11)
+         electro_device SHE (2.3), conductivity cells (2.4), bridge (2.5), dry, mercury, lead, Ni–Cd and fuel cells
+                        (2.8–2.12), corrosion of iron (2.13); Figs 2.1, 2.2 use daniell_cell
+         molar_conductivity  Λm against √c: KCl (strong) and acetic acid (weak) (2.6), Kohlrausch's line (2.7)
+         kinetics       rates from curves (3.1, 3.2), zero and first order plots (3.3–3.5), HI intermediate (3.6), energy
+                        profile and catalyst (3.7, 3.11), energy distributions (3.8, 3.9), Arrhenius plot (3.10),
+                        orientation (3.12)
+         haloalkane     boiling points (6.1), SN2 (6.2), steric hindrance (6.3)
+         chirality      chiral and achiral objects (6.4), propan-2-ol and butan-2-ol mirror images (6.5, 6.6), model (6.7)
+         carbonyl       bond parameters of methanol, phenol, methoxymethane (7.1), the carbonyl π bond (8.1),
+                        nucleophilic addition (8.2)
+       ========================================================================== */
+    const GX = (x0, y0, w, h, o) => {     // a plain graph frame: axes, labels; returns {s, X, Y}
+        const X = v => x0 + (v - o.x0) / (o.x1 - o.x0) * w, Y = v => y0 + h - (v - o.y0) / (o.y1 - o.y0) * h;
+        let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" style="fill:${o.paper || '#FFFBEA'}"/>` + line(x0, y0 + h, x0 + w + 6, y0 + h, BK.ink, 1.6) + line(x0, y0 + h, x0, y0 - 6, BK.ink, 1.6);
+        if (o.xl) s += tx(x0 + w / 2, y0 + h + 40, o.xl, { size: 16, anchor: 'middle' });
+        if (o.yl) s += `<text transform="translate(${x0 - 46} ${y0 + h / 2}) rotate(-90)" font-size="16" text-anchor="middle" style="fill:${BK.ink}">${esc(o.yl)}</text>`;
+        (o.xt || []).forEach(v => { s += line(X(v), y0 + h, X(v), y0 + h + 5, BK.ink, 1) + tx(X(v), y0 + h + 20, String(v), { size: 13, anchor: 'middle' }); });
+        (o.yt || []).forEach(v => { s += line(x0 - 5, Y(v), x0, Y(v), BK.ink, 1) + tx(x0 - 8, Y(v) + 4, String(v), { size: 13, anchor: 'end' }); });
+        return { s, X, Y };
+    };
+    const poly = (pts, col, w = 2.4, dash) => `<polyline points="${pts.map(q => q.map(v => num(v, 1)).join(',')).join(' ')}" style="fill:none;stroke:${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+
+    /* ---------------------------------------------------------------- tool: henry_law (Figs 1.1, 1.2) */
+    // Fig 1.2: HCl in cyclohexane at 293 K, p = K_H x with K_H read from the book's line (≈ 41.6 kTorr: 0.024 → 1000 torr)
+    const HCL_KH = 41600, HCL_PTS = [0.0025, 0.0050, 0.0075, 0.0100, 0.0125, 0.0150, 0.0175, 0.0210];
+    F.register('henry_law', {
+        title: "Henry's law: the solubility of a gas is proportional to its pressure",
+        use_when: "NCERT Class 12 §1.3, Figs 1.1 and 1.2: push the piston and the gas above the liquid is squeezed, more molecules hit the "
+            + "surface, and more dissolve until a new equilibrium: x (mole fraction dissolved) = p / K_H. Fig 1.2 plots HCl in cyclohexane "
+            + "at 293 K, a straight line whose slope is K_H. Table 1.2 constants (N₂ 76.48 kbar at 293 K) for comparison.",
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['pistons', 'graph'], desc: 'Fig 1.1 (default) or Fig 1.2' },
+            weights: { type: 'number', min: 1, max: 4, desc: 'pistons: weights on the piston (1 = W₁ as in (a); a slider)' },
+            x: { type: 'number', min: 0, max: 0.024, desc: 'graph: a mole fraction of HCl to mark (a slider)' }
+        },
+        parts: 'piston, gas, dissolved, line, point',
+        example: { view: 'pistons' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) { return (p.view || 'pistons') === 'pistons' ? (p.weights != null ? [{ param: 'weights', label: 'weights on the piston', min: 1, max: 4, step: 1 }] : []) : (p.x != null ? [{ param: 'x', label: 'mole fraction of HCl', min: 0, max: 0.024, step: 0.0005, digits: 4 }] : []); },
+        compute(p) {
+            if ((p.view || 'pistons') === 'graph') { const x = p.x != null ? p.x : 0.01; return { x_HCl: x, p_torr: Math.round(HCL_KH * x), K_H_torr: HCL_KH }; }
+            const w = p.weights || 1; return { weights: w, pressure_ratio: w, dissolved_ratio: w };
+        },
+        readout(p) {
+            if ((p.view || 'pistons') === 'graph') { if (p.x == null) return []; const f = this.compute(p); return [['p = K_H x', `${fmtInt(HCL_KH)} torr × ${num(f.x_HCl, 4)} = ${fmtInt(f.p_torr)} torr`], ['slope of the line', 'K_H: the larger K_H, the less soluble the gas', 'note']]; }
+            if (p.weights == null) return [];
+            const w = p.weights; return [['pressure on the gas', `${w} × that in (a)`], ['gas dissolved', `${w} × as much (x = p / K_H)`, 'good']];
+        },
+        render(p, id, label) {
+            if ((p.view || 'pistons') === 'graph') {
+                const W = 520, H = 380, G = GX(90, 30, 380, 270, { x0: 0, x1: 0.025, y0: 0, y1: 1050, xl: 'Mole fraction of HCl in its solution in cyclohexane', yl: 'Partial pressure of HCl / torr', xt: [0, 0.010, 0.020], yt: [500, 1000] });
+                let s = G.s + `<g data-figpart="${id}:line">${poly([[G.X(0), G.Y(0)], [G.X(0.0245), G.Y(HCL_KH * 0.0245)]], '#2E8B57')}</g>`;
+                HCL_PTS.forEach(x => { s += circle(G.X(x), G.Y(HCL_KH * x), 5, '#3B82F6', '#1E3A8A', 1); });
+                if (p.x != null) { const y = HCL_KH * p.x; s += `<g data-figpart="${id}:point">${line(G.X(p.x), G.Y(0), G.X(p.x), G.Y(y), C.val, 1.2, '4 4')}${line(G.X(0), G.Y(y), G.X(p.x), G.Y(y), C.val, 1.2, '4 4')}${circle(G.X(p.x), G.Y(y), 7, C.val)}${tx(G.X(p.x) + 10, G.Y(y) - 10, `${fmtInt(y)} torr`, { size: 15, color: C.val, weight: 700 })}</g>`; }
+                s += tx(110, 60, `slope = K_H ≈ ${fmtInt(HCL_KH)} torr`, { size: 15, color: '#2E8B57', weight: 700 });
+                return svgWrap(id, W, H, s, label || 'Solubility of HCl gas in cyclohexane at 293 K');
+            }
+            const box = (ox, w, live) => {
+                const top = 60 + (live ? 0 : 0), lvl = 200, gasTop = 70 + (4 - w) * 0, sq = 1 / w, py = lvl - 110 * Math.max(0.35, sq);
+                let s = `<path d="M${ox},50 V300 Q${ox},320 ${ox + 20},320 H${ox + 160} Q${ox + 180},320 ${ox + 180},300 V50" style="fill:none;stroke:#4E5A6A" stroke-width="2.4"/>`;
+                s += `<rect x="${ox + 2}" y="${lvl}" width="176" height="118" style="fill:rgba(120,185,235,.5)"/><rect x="${ox + 2}" y="${num(py, 1)}" width="176" height="${num(lvl - py, 1)}" style="fill:rgba(255,255,255,.4)"/>`;
+                s += `<g data-figpart="${id}:piston"><rect x="${ox + 2}" y="${num(py - 12, 1)}" width="176" height="12" style="fill:#9CA3AF;stroke:#4B5563"/>${Array.from({ length: w }, (_, i) => `<rect x="${ox + 90 - w * 22 + i * 44}" y="${num(py - 40, 1)}" width="40" height="28" style="fill:#FFFFFF;stroke:#374151"/>${tx(ox + 110 - w * 22 + i * 44, py - 20, `W${'₁₂₃₄'[i]}`, { size: 13, anchor: 'middle' })}`).join('')}</g>`;
+                const R = rnd(5 + w); let g = '', d = '';
+                const nGas = 18, nDis = 8 * w;
+                for (let i = 0; i < nGas; i++) g += circle(ox + 12 + R() * 156, py + 4 + R() * Math.max(6, lvl - py - 10), 2.6, '#374151');
+                for (let i = 0; i < nDis; i++) d += circle(ox + 12 + R() * 156, lvl + 8 + R() * 104, 2.6, '#374151');
+                return s + `<g data-figpart="${id}:gas">${g}</g><g data-figpart="${id}:dissolved">${d}</g>`;
+            };
+            if (p.weights == null) {
+                const W = 460, H = 360;
+                let s = box(20, 1) + box(250, 3) + tx(110, 345, '(a)', { size: 15, anchor: 'middle' }) + tx(340, 345, '(b)', { size: 15, anchor: 'middle' });
+                return svgWrap(id, W, H, s, label || 'Effect of pressure on the solubility of a gas');
+            }
+            const W = 460, H = 420;
+            let s = `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` + box(30, p.weights);
+            s += tx(240, 120, `pressure × ${p.weights}`, { size: 18, weight: 700, color: C.plus }) + tx(240, 150, `dissolved gas × ${p.weights}`, { size: 18, weight: 700, color: C.minusC });
+            s += tx(20, 370, 'More weight squeezes the gas: more molecules hit the', { size: 15 }) + tx(20, 392, 'surface and more dissolve, x = p / K_H.', { size: 15 });
+            return svgWrap(id, W, H, s, label || 'Pressure and the solubility of a gas');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: raoult (Figs 1.3–1.8) */
+    // ideal binary: p1 = x1 p1°, p2 = x2 p2°; deviations drawn with a Margules term (positive A > 0, negative A < 0);
+    // colligative: ΔTb = Kb m, ΔTf = Kf m (Table 1.3, water 0.52 and 1.86 K kg mol⁻¹)
+    const RA = { p1: 200, p2: 415 };       // Example 1.5: chloroform 200, dichloromethane 415 mmHg (298 K)
+    const raP = (x2, A) => { const x1 = 1 - x2; return [x1 * RA.p1 * Math.exp(A * x2 * x2), x2 * RA.p2 * Math.exp(A * x1 * x1)]; };
+    const RA_SOLV = { water: [373.15, 0.52, 273.15, 1.86], benzene: [353.3, 2.53, 278.6, 5.12], cyclohexane: [353.74, 2.79, 279.55, 20.0] };
+    F.register('raoult', {
+        title: "Vapour pressure of solutions: Raoult's law, deviations, and the boiling and freezing points",
+        use_when: "NCERT Class 12 §1.4–1.6, Figs 1.3–1.8: in an ideal solution each partial pressure is pᵢ = xᵢ pᵢ° and the total is "
+            + "their sum (straight lines); a non-volatile solute takes up part of the surface, so fewer solvent molecules escape; "
+            + "positive and negative deviations; the solution's lower vapour curve raises the boiling point (ΔTb = Kb m) and lowers the "
+            + "freezing point (ΔTf = Kf m). Slide the mole fraction or the molality.",
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['ideal', 'surface', 'solvent', 'positive', 'negative', 'boiling', 'freezing'], desc: 'Fig 1.3 ideal (default), 1.4 surface, 1.5 solvent, 1.6 positive / negative, 1.7 boiling, 1.8 freezing' },
+            x2: { type: 'number', min: 0, max: 1, desc: 'mole fraction of component 2 (ideal, positive, negative; a slider)' },
+            at: { type: 'number', min: 0, desc: 'surface: Play time, s (0–6): molecules escape from each surface' },
+            molality: { type: 'number', min: 0, max: 3, desc: 'boiling, freezing: molality of the solute, mol kg⁻¹ (a slider)' },
+            solvent: { type: 'string', enum: Object.keys(RA_SOLV), desc: 'boiling, freezing: the solvent (Table 1.3; default water)' }
+        },
+        parts: 'p1, p2, total, solution, solvent, delta',
+        example: { view: 'ideal' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => (p.view === 'surface' && p.at != null ? 6 : 0), label: 't' },
+        controls(p) { const v = p.view || 'ideal'; return ['ideal', 'positive', 'negative'].includes(v) && p.x2 != null ? [{ param: 'x2', label: 'x₂', min: 0, max: 1, step: 0.01 }] : ['boiling', 'freezing'].includes(v) && p.molality != null ? [{ param: 'molality', label: 'molality', min: 0, max: 3, step: 0.1, unit: 'mol/kg' }] : []; },
+        tappable: p => ['boiling', 'freezing'].includes(p.view) && p.molality != null,
+        act(p, a) { const [k, v] = a.split(':'); return k === 'solv' && RA_SOLV[v] ? Object.assign({}, p, { solvent: v }) : null; },
+        compute(p) {
+            const v = p.view || 'ideal';
+            if (v === 'surface') return { solvent_surface_fraction_pure: 1, solvent_surface_fraction_solution: 0.5 };
+            if (['ideal', 'positive', 'negative'].includes(v)) { const x2 = p.x2 != null ? p.x2 : 0.5, A = v === 'positive' ? 0.9 : v === 'negative' ? -0.9 : 0, [a, b] = raP(x2, A), [ia, ib] = raP(x2, 0);
+                return { x1: +(1 - x2).toFixed(2), x2, p1: +a.toFixed(1), p2: +b.toFixed(1), total: +(a + b).toFixed(1), ideal_total: +(ia + ib).toFixed(1), unit: 'mmHg' }; }
+            if (v === 'boiling' || v === 'freezing') { const S = RA_SOLV[p.solvent || 'water'], m = p.molality != null ? p.molality : 1, d = (v === 'boiling' ? S[1] : S[3]) * m;
+                return v === 'boiling' ? { solvent: p.solvent || 'water', Kb: S[1], molality: m, dTb: +d.toFixed(3), Tb: +(S[0] + d).toFixed(2) } : { solvent: p.solvent || 'water', Kf: S[3], molality: m, dTf: +d.toFixed(3), Tf: +(S[2] - d).toFixed(2) }; }
+            return {};
+        },
+        readout(p) {
+            const v = p.view || 'ideal', f = this.compute(p);
+            if (['ideal', 'positive', 'negative'].includes(v)) { if (p.x2 == null) return []; return [['p₁ + p₂', `${num(f.p1, 1)} + ${num(f.p2, 1)} = ${num(f.total, 1)} mmHg`], ['Raoult (ideal) would give', `${num(f.ideal_total, 1)} mmHg`], ['so', v === 'ideal' ? 'ideal: A–B attractions like A–A and B–B' : v === 'positive' ? 'positive deviation: A–B attractions weaker, molecules escape more easily' : 'negative deviation: A–B attractions stronger, molecules held back', 'note']]; }
+            if (v === 'boiling' && p.molality != null) return [['ΔTb = Kb m', `${f.Kb} × ${num(f.molality, 1)} = ${num(f.dTb, 2)} K`], ['boils at', `${num(f.Tb, 2)} K`]];
+            if (v === 'freezing' && p.molality != null) return [['ΔTf = Kf m', `${f.Kf} × ${num(f.molality, 1)} = ${num(f.dTf, 2)} K`], ['freezes at', `${num(f.Tf, 2)} K`]];
+            return [];
+        },
+        render(p, id, label) {
+            const v = p.view || 'ideal', live = p.x2 != null || p.molality != null;
+            if (v === 'surface') {
+                const W = 460, H = 300, jar = (ox, solute) => {
+                    let s = `<path d="M${ox},240 V110 Q${ox},40 ${ox + 90},40 Q${ox + 180},40 ${ox + 180},110 V240" style="fill:#F8FAFC;stroke:#374151" stroke-width="2"/><rect x="${ox}" y="150" width="180" height="90" style="fill:rgba(180,215,245,.6);stroke:#374151"/>` + line(ox - 10, 240, ox + 190, 240, '#374151', 3);
+                    for (let i = 0; i < 12; i++) s += circle(ox + 14 + i * 14, 150, 5.5, solute && i % 2 ? '#86EFAC' : '#4F46E5', '#1E1B4B', 0.8);
+                    const R = rnd(ox), n = p.at != null ? Math.round((solute ? 4 : 8) * clamp(p.at / 5, 0, 1)) : solute ? 4 : 8; for (let i = 0; i < n; i++) s += circle(ox + 30 + R() * 120, 70 + R() * 60, 6, '#4F46E5', '#1E1B4B', 0.8);
+                    if (p.at != null) s += tx(ox + 90, 30, `${n} escaped`, { size: 15, anchor: 'middle', weight: 700, color: solute ? C.plus : C.green });
+                    return s + tx(ox + 90, 200, solute ? '1 mol of solvent' : 'Pure Solvent', { size: 14, anchor: 'middle' }) + (solute ? tx(ox + 90, 218, '1 mol of solute', { size: 14, anchor: 'middle' }) : '');
+                };
+                let s = (p.at != null ? `<rect width="${W}" height="${H + 50}" style="fill:${EQ.pale}"/>` : '') + jar(20, false) + jar(260, true) + (p.at != null ? tx(20, 322, 'Half the solution\'s surface is solute, which does not evaporate:', { size: 14 }) + tx(20, 342, 'fewer solvent molecules escape, so the vapour pressure is lower.', { size: 14 }) : '') + circle(150, 276, 5, '#4F46E5') + tx(160, 281, 'Solvent', { size: 14 }) + circle(240, 276, 5, '#86EFAC') + tx(250, 281, 'Solute', { size: 14 });
+                return svgWrap(id, W, p.at != null ? H + 50 : H, s, label || 'A non-volatile solute lowers the vapour pressure of the solvent');
+            }
+            if (['ideal', 'solvent', 'positive', 'negative'].includes(v)) {
+                const W = 540, H = live ? 470 : 400, solv = v === 'solvent', A = v === 'positive' ? 0.9 : v === 'negative' ? -0.9 : 0;
+                const G = GX(90, 30, 400, 280, { x0: 0, x1: 1, y0: 0, y1: solv ? 1 : 560, yl: 'Vapour pressure', xl: solv ? 'Mole fraction of solvent →' : 'Mole fraction x₂ →' });
+                let s = G.s;
+                if (solv) { s += `<g data-figpart="${id}:solvent">${poly([[G.X(0), G.Y(0)], [G.X(1), G.Y(1)]], '#2E8B57')}</g>` + tx(G.X(0.55), G.Y(0.9), 'Vapour pressure of pure solvent', { size: 15 }) + arrowTo(G.X(0.82), G.Y(0.9) + 6, G.X(0.98), G.Y(0.98), BK.ink, 1.2, 8) + tx(G.X(0), G.Y(0) + 20, '0', { size: 13 }) + tx(G.X(1), G.Y(0) + 20, '1', { size: 13 });
+                    return svgWrap(id, W, H, s, label || 'Vapour pressure against the mole fraction of solvent'); }
+                const pts = k => { const out = []; for (let x = 0; x <= 1.0001; x += 0.02) { const pp = raP(x, A); out.push([G.X(x), G.Y(k === 2 ? pp[0] + pp[1] : pp[k])]); } return out; };
+                const ideal = k => { const out = []; for (let x = 0; x <= 1.0001; x += 0.5) { const pp = raP(x, 0); out.push([G.X(x), G.Y(k === 2 ? pp[0] + pp[1] : pp[k])]); } return out; };
+                if (A) s += poly(ideal(0), '#2E8B57', 1.4, '6 5') + poly(ideal(1), '#2E8B57', 1.4, '6 5') + poly(ideal(2), '#2E8B57', 1.4, '6 5');
+                s += `<g data-figpart="${id}:p1">${poly(pts(0), A ? '#4338CA' : '#2E8B57', 2.2, A ? null : '6 5')}</g><g data-figpart="${id}:p2">${poly(pts(1), A ? '#4338CA' : '#2E8B57', 2.2, A ? null : '6 5')}</g><g data-figpart="${id}:total">${poly(pts(2), A ? '#4338CA' : '#2E8B57', 2.6)}</g>`;
+                s += tx(G.X(0) - 8, G.Y(RA.p1) + 4, 'p₁°', { size: 14, anchor: 'end' }) + tx(G.X(1) + 8, G.Y(RA.p2) + 4, 'p₂°', { size: 14 }) + tx(G.X(0.5), G.Y(raP(0.5, A)[0] + raP(0.5, A)[1]) - 10, A ? 'vapour pressure of solution' : 'p_total = p₁ + p₂', { size: 14, anchor: 'middle' });
+                s += tx(G.X(0.2), G.Y(raP(0.2, A)[0]) + 18, 'p₁', { size: 14 }) + tx(G.X(0.8), G.Y(raP(0.8, A)[1]) + 18, 'p₂', { size: 14 });
+                s += tx(G.X(0), G.Y(0) + 20, 'x₁ = 1, x₂ = 0', { size: 12 }) + tx(G.X(1), G.Y(0) + 20, 'x₁ = 0, x₂ = 1', { size: 12, anchor: 'end' });
+                if (live) { const f = this.compute(p), X = G.X(p.x2); s += line(X, G.Y(0), X, G.Y(f.total), C.val, 1.4, '4 4') + circle(X, G.Y(f.p1), 5, '#2563EB') + circle(X, G.Y(f.p2), 5, '#DC2626') + circle(X, G.Y(f.total), 6, C.val) + tx(20, 420, `x₂ = ${num(p.x2, 2)}:  p₁ = ${num(f.p1, 0)}, p₂ = ${num(f.p2, 0)}, total = ${num(f.total, 0)} mmHg`, { size: 16, weight: 700, color: C.val }) + tx(20, 446, 'chloroform (1) and dichloromethane (2) at 298 K, Example 1.5' + (A ? ' (deviation: illustrative)' : ''), { size: 13, color: C.pencil }); }
+                return svgWrap(id, W, H, s, label || (v === 'ideal' ? 'Vapour pressure and mole fraction of an ideal solution' : v === 'positive' ? 'Positive deviation from Raoult\'s law' : 'Negative deviation from Raoult\'s law'));
+            }
+            // boiling / freezing: vapour-pressure curves against temperature
+            const S = RA_SOLV[p.solvent || 'water'], boil = v === 'boiling', f = this.compute(p), d = boil ? f.dTb : f.dTf, W = 540, H = live ? 470 : 400;
+            const G = GX(90, 30, 400, 280, { x0: 0, x1: 10, y0: 0, y1: 10, yl: 'Vapour pressure', xl: 'Temperature / K →' }), sh = clamp(d / (boil ? 3 : 6), 0, 1) * 2.4 + 0.6;
+            let s = G.s;
+            if (boil) {
+                const curve = dx => { const o = []; for (let x = 1; x <= 9.5; x += 0.25) { const yv = Math.exp((x - dx - 5) * 0.32) * 5; if (yv <= 9.8) o.push([G.X(x), G.Y(yv)]); } return o; };
+                s += `<g data-figpart="${id}:solvent">${poly(curve(0), '#EA580C')}</g><g data-figpart="${id}:solution">${poly(curve(sh), '#4338CA')}</g>` + line(G.X(0), G.Y(5), G.X(9.5), G.Y(5), '#0F766E', 1.2, '6 4') + tx(G.X(0) - 8, G.Y(5) + 4, '1 atm', { size: 13, anchor: 'end' });
+                s += line(G.X(5), G.Y(5), G.X(5), G.Y(0), '#0F766E', 1, '5 4') + line(G.X(5 + sh), G.Y(5), G.X(5 + sh), G.Y(0), '#0F766E', 1, '5 4') + tx(G.X(5), G.Y(0) + 18, 'T_b°', { size: 13, anchor: 'middle' }) + tx(G.X(5 + sh), G.Y(0) + 18, 'T_b', { size: 13, anchor: 'middle' });
+                s += `<g data-figpart="${id}:delta">${dblArrow(G.X(5), G.Y(0.6), G.X(5 + sh), G.Y(0.6), C.val, 1.4)}${tx(G.X(5 + sh / 2), G.Y(0.6) - 8, 'ΔT_b', { size: 14, anchor: 'middle', color: C.val, weight: 700 })}</g>` + tx(G.X(3.6), G.Y(4.2), 'Solvent', { size: 14, color: '#EA580C' }) + tx(G.X(5.5), G.Y(2.6), 'Solution', { size: 14, color: '#4338CA' });
+            } else {
+                const solid = x => 2.2 * Math.exp((x - 4) * 0.6), liq = x => 2.2 * Math.exp((x - 4) * 0.22), k = 1 - clamp(d / 6, 0, 1) * 0.5 - 0.12;
+                let lo = 1, hi = 4; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (solid(m) > k * liq(m)) hi = m; else lo = m; }
+                const xfp = (lo + hi) / 2, sol = [], ls = [], lsol = [];
+                for (let x = 1; x <= 4.001; x += 0.25) sol.push([G.X(x), G.Y(solid(x))]);
+                for (let x = 4; x <= 9.5; x += 0.25) ls.push([G.X(x), G.Y(liq(x))]);
+                for (let x = xfp; x <= 9.5; x += 0.25) lsol.push([G.X(x), G.Y(k * liq(x))]);
+                s += `<g data-figpart="${id}:solvent">${poly(sol, '#111827')}${poly(ls, '#EA580C')}</g><g data-figpart="${id}:solution">${poly(lsol, '#4338CA')}</g>`;
+                s += line(G.X(4), G.Y(solid(4)), G.X(4), G.Y(0), '#0F766E', 1, '5 4') + line(G.X(xfp), G.Y(solid(xfp)), G.X(xfp), G.Y(0), '#0F766E', 1, '5 4') + tx(G.X(4), G.Y(0) + 18, 'T_f°', { size: 13, anchor: 'middle' }) + tx(G.X(xfp), G.Y(0) + 18, 'T_f', { size: 13, anchor: 'middle' });
+                s += `<g data-figpart="${id}:delta">${dblArrow(G.X(xfp), G.Y(0.5), G.X(4), G.Y(0.5), C.val, 1.4)}${tx(G.X((xfp + 4) / 2), G.Y(0.5) - 8, 'ΔT_f', { size: 14, anchor: 'middle', color: C.val, weight: 700 })}</g>` + tx(G.X(1.6), G.Y(solid(2.4)) - 14, 'frozen solvent', { size: 14 }) + tx(G.X(6.6), G.Y(liq(6.6)) - 10, 'liquid solvent', { size: 14, color: '#EA580C' }) + tx(G.X(6.8), G.Y(k * liq(6.8)) + 20, 'solution', { size: 14, color: '#4338CA' });
+            }
+            if (live) { s += tx(20, 412, boil ? `ΔT_b = K_b m = ${S[1]} × ${num(f.molality, 1)} = ${num(f.dTb, 2)} K` : `ΔT_f = K_f m = ${S[3]} × ${num(f.molality, 1)} = ${num(f.dTf, 2)} K`, { size: 17, weight: 700, color: C.val }) + chipRow(20, 428, Object.keys(RA_SOLV).map(k => [`solv:${k}`, k, (p.solvent || 'water') === k])); }
+            return svgWrap(id, W, H, s, label || (boil ? 'Elevation of the boiling point of a solvent in solution' : 'Depression of the freezing point of a solvent in solution'));
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: osmosis (Figs 1.9–1.11) */
+    const OS_PLAY = 8;
+    F.register('osmosis', {
+        title: 'Osmosis and osmotic pressure: solvent passes through a semipermeable membrane',
+        use_when: 'NCERT Class 12 §1.6.4, Figs 1.9–1.11: solvent flows through the membrane into the solution; in a thistle funnel '
+            + 'the level rises until the column\'s pressure hρg equals the osmotic pressure Π = CRT; a pressure equal to Π on the '
+            + 'solution side stops the flow; a larger pressure drives solvent out of the solution (reverse osmosis, desalination). '
+            + 'Play shows the flow; slide the applied pressure.',
+        subjects: ['Chemistry', 'Biology'],
+        params: {
+            view: { type: 'string', enum: ['thistle', 'pistons', 'reverse'], desc: 'Fig 1.9 (default), Fig 1.10, Fig 1.11' },
+            at: { type: 'number', min: 0, desc: `thistle: Play time, s (0–${OS_PLAY})` },
+            applied: { type: 'number', min: 0, max: 2, desc: 'pistons, reverse: extra pressure on the solution as a multiple of Π (a slider)' }
+        },
+        parts: 'membrane, solution, solvent, flow, column',
+        example: { view: 'thistle' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) { return (p.view === 'pistons' || p.view === 'reverse') && p.applied != null ? [{ param: 'applied', label: 'pressure on the solution', min: 0, max: 2, step: 0.05, unit: '× Π' }] : []; },
+        animate: { param: 'at', end: p => ((p.view || 'thistle') === 'thistle' && p.at != null ? OS_PLAY : 0), label: 't' },
+        compute(p) {
+            const v = p.view || 'thistle';
+            if (v === 'thistle') { const u = p.at != null ? 1 - Math.exp(-p.at / 2.2) : 1; return { rise_fraction: +u.toFixed(3), state: u > 0.97 ? 'equilibrium: hρg = Π' : 'solvent flowing in' }; }
+            const a = p.applied != null ? p.applied : 1, flow = Math.abs(a - 1) < 0.02 ? 'none' : a < 1 ? 'solvent → solution (osmosis)' : 'solution → solvent (reverse osmosis)';
+            return { applied_over_PI: a, flow };
+        },
+        readout(p) {
+            const f = this.compute(p);
+            if ((p.view || 'thistle') === 'thistle') return p.at == null ? [] : [['now', f.state], ['osmotic pressure', 'Π = hρg = CRT: measured by the height of the column', 'note']];
+            if (p.applied == null) return [];
+            return [['applied pressure', `${num(f.applied_over_PI, 2)} × Π`], ['solvent flows', f.flow, f.flow === 'none' ? 'good' : null]];
+        },
+        render(p, id, label) {
+            const v = p.view || 'thistle', live = p.at != null || p.applied != null;
+            const dots = (x, y, w, h, n, seed, col = '#1D4ED8') => { const R = rnd(seed); let s = ''; for (let i = 0; i < n; i++) { const a = x + R() * w, b = y + R() * h; s += line(a, b, a + 6, b, col, 1.6); } return s; };
+            if (v === 'thistle') {
+                const f = this.compute(p), W = 460, H = live ? 440 : 380, h = 110 * f.rise_fraction, lv = 210;
+                let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+                s += `<path d="M60,140 V330 Q60,350 80,350 H340 Q360,350 360,330 V140" style="fill:none;stroke:#374151" stroke-width="2.4"/><rect x="62" y="${lv}" width="296" height="138" style="fill:rgba(140,200,240,.55)"/>`;
+                s += `<g data-figpart="${id}:solution"><path d="M195,${num(lv - h, 1)} V270 L170,300 Q200,310 230,300 L205,270 V${num(lv - h, 1)} Z" style="fill:#0EA5E9"/><path d="M193,40 V270 L166,302 M207,40 V270 L234,302" style="fill:none;stroke:#374151" stroke-width="1.8"/></g>`;
+                s += `<g data-figpart="${id}:membrane">${line(166, 302, 234, 302, '#111827', 3, '3 2')}</g>`;
+                if (live && f.rise_fraction < 0.97) for (let i = 0; i < 4; i++) { const u = ((p.at * 0.5) + i / 4) % 1; s += `<g data-figpart="${id}:flow">${arrowTo(200 + (i - 1.5) * 14, 330 - u * 20, 200 + (i - 1.5) * 14, 316 - u * 20, '#1D4ED8', 1.6, 6)}</g>`; }
+                s += `<g data-figpart="${id}:column">${line(210, lv, 250, lv, '#374151', 1, '4 3')}${line(210, lv - h, 250, lv - h, '#374151', 1, '4 3')}${h > 8 ? dblArrow(244, lv - h, 244, lv, BK.ink, 1.2) + tx(252, lv - h / 2 + 5, 'h', { size: 16 }) : ''}${tx(270, lv - h + 8, 'Π = hρg', { size: 16 })}</g>`;
+                s += kit.lbl(320, 230, 370, 200, 'Solvent') + kit.lbl(210, 285, 370, 280, 'Solution') + kit.lbl(200, 304, 60, 372, 'Semipermeable membrane');
+                if (live) s += tx(20, 400, f.state === 'solvent flowing in' ? 'Solvent passes the membrane into the solution: the level rises.' : 'The column now pushes back as hard as osmosis pulls: Π = hρg.', { size: 15, weight: 700 }) + tx(20, 424, 'Only the solvent can pass the membrane; the solute cannot.', { size: 14, color: C.pencil });
+                return svgWrap(id, W, H, s, label || 'Level of solution rises in the thistle funnel due to osmosis of solvent');
+            }
+            const a = p.applied != null ? p.applied : (v === 'reverse' ? 1.5 : 1), W = 560, H = live ? 400 : 330;
+            let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+            if (v === 'pistons') {
+                s += `<path d="M40,80 V280 Q40,300 60,300 H210 Q230,300 230,280 V220 H320 V280 Q320,300 340,300 H490 Q510,300 510,280 V80" style="fill:none;stroke:#374151" stroke-width="2.4"/>`;
+                s += `<rect x="42" y="120" width="186" height="178" style="fill:rgba(140,200,240,.5)"/><rect x="228" y="222" width="94" height="58" style="fill:rgba(140,200,240,.5)"/><rect x="322" y="120" width="186" height="178" style="fill:rgba(160,215,245,.4)"/>`;
+                s += dots(50, 130, 170, 160, 60, 3) + dots(330, 130, 170, 160, 30, 4);
+                s += `<rect x="42" y="110" width="186" height="10" style="fill:#9CA3AF"/><rect x="322" y="110" width="186" height="10" style="fill:#9CA3AF"/>` + arrowTo(135, 40, 135, 106, BK.ink, 1.6, 9) + arrowTo(415, 40, 415, 106, BK.ink, 1.6, 9);
+                s += tx(135, 34, a > 0.02 ? `p_atm + ${num(a, 2)}Π` : 'p_atm', { size: 15, anchor: 'middle' }) + tx(415, 34, 'p_atm', { size: 15, anchor: 'middle' });
+                s += `<g data-figpart="${id}:membrane">${line(275, 222, 275, 280, '#111827', 3, '3 2')}</g>` + tx(275, 320, 'SPM', { size: 14, anchor: 'middle' }) + tx(135, 320, 'Solution', { size: 15, anchor: 'middle' }) + tx(415, 320, 'Solvent', { size: 15, anchor: 'middle' });
+                if (Math.abs(a - 1) > 0.02) s += `<g data-figpart="${id}:flow">${a < 1 ? arrowTo(310, 250, 240, 250, '#1D4ED8', 3, 12) : arrowTo(240, 250, 310, 250, C.plus, 3, 12)}</g>`;
+            } else {
+                s += `<path d="M60,90 V230 H500 V90" style="fill:none;stroke:#374151" stroke-width="2.4"/><rect x="62" y="110" width="218" height="118" style="fill:rgba(170,215,245,.45)"/><rect x="282" y="110" width="216" height="118" style="fill:rgba(120,180,230,.6)"/>`;
+                s += dots(290, 120, 200, 100, 40, 5) + tx(170, 175, 'Fresh water', { size: 16, anchor: 'middle' }) + tx(390, 175, 'Salt water', { size: 16, anchor: 'middle' });
+                s += `<g data-figpart="${id}:membrane">${line(281, 92, 281, 228, '#111827', 3, '3 2')}</g>` + tx(281, 254, 'SPM', { size: 14, anchor: 'middle' }) + `<rect x="300" y="98" width="196" height="12" style="fill:#9CA3AF"/>` + arrowTo(398, 40, 398, 94, BK.ink, 1.6, 9) + tx(398, 34, a > 1 ? 'Pressure > Π' : 'Pressure ≤ Π', { size: 15, anchor: 'middle' });
+                s += `<path d="M60,120 H30 V150" style="fill:none;stroke:#374151" stroke-width="2.4"/>` + (a > 1.02 ? [0, 1, 2, 3].map(i => `<path d="M30,${160 + i * 18} q-4,6 0,9 q4,-3 0,-9 Z" style="fill:#3B82F6"/>`).join('') + tx(30, 260, 'water outlet', { size: 13, anchor: 'middle' }) : '');
+                if (Math.abs(a - 1) > 0.02) s += `<g data-figpart="${id}:flow">${a > 1 ? arrowTo(320, 200, 240, 200, '#1D4ED8', 3, 12) : arrowTo(240, 200, 320, 200, '#1D4ED8', 3, 12)}</g>`;
+            }
+            if (live) { const f = this.compute(p); s += tx(20, H - 46, `applied pressure = ${num(a, 2)} × Π`, { size: 17, weight: 700, color: C.val }) + tx(20, H - 20, f.flow === 'none' ? 'Equal to Π: no net flow.' : a < 1 ? 'Less than Π: solvent still flows into the solution (osmosis).' : 'More than Π: water is pushed out of the solution (reverse osmosis).', { size: 15 }); }
+            return svgWrap(id, W, H, s, label || (v === 'pistons' ? 'Excess pressure equal to the osmotic pressure prevents osmosis' : 'Reverse osmosis'));
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: lab_setup (reusable apparatus) */
+    /* Any experiment from a list of apparatus, for any subject: bench, burner, stand, clamp, test tube, flask, beaker,
+       dish, tripod, battery, bulb, wire, electrode, bubbles, fumes, arrow, label, text, rect. Any number or colour may
+       change in time as {from, to, t0, t1}; show: [t0, t1] limits when an item appears; steps [[t, text]] are the
+       captions while it plays; eq and kind are shown at the end. Canvas 600 × 400 (or w × h). */
+    function lsVal(v, t, T) {
+        if (v && typeof v === 'object' && !Array.isArray(v) && 'from' in v && 'to' in v) {
+            const u = ease(lu(t, v.t0 || 0, v.t1 != null ? v.t1 : T));
+            return typeof v.from === 'number' ? lerp(v.from, v.to, u) : /^#[0-9a-f]{6}$/i.test(v.from) && /^#[0-9a-f]{6}$/i.test(v.to) ? mixC(v.from, v.to, u) : (u < 0.5 ? v.from : v.to);
+        }
+        return Array.isArray(v) ? v.map(q => lsVal(q, t, T)) : v;
+    }
+    const LS_DRAW = {
+        bench: q => kit.bench(q.x, q.y, q.w || 400),
+        burner: (q, t) => kit.burner(q.x, q.y, q.flame != null ? q.flame : 1, t),
+        stand: q => kit.stand(q.x, q.y, q.h || 260),
+        clamp: q => kit.clamp(q.x, q.y, q.x2),
+        tube: q => kit.tube(q.x, q.y, q.len || 150, q.w || 34, q.angle || 0, { liquid: q.liquid, solid: q.solid, gas: q.gas, cork: q.cork }),
+        flask: q => kit.flask(q.x, q.y, q.w || 180, q.h || 240, { level: q.level || 0, fill: q.fill, cork: q.cork }),
+        beaker: q => glassBeaker(q.x, q.y, q.w || 180, q.h || 160, q.level || 0, q.fill || LK.water, { stroke: q.stroke || LK.glass }),
+        dish: q => kit.dish(q.x, q.y, q.w || 120, q.fill),
+        tripod: q => kit.tripod(q.x, q.y, q.h || 120, q.w || 120),
+        battery: q => kit.battery(q.x, q.y, q.text || ''),
+        bulb: q => kit.bulb(q.x, q.y, !!q.on),
+        wire: q => kit.wire(q.points || []),
+        electrode: q => `<rect x="${num(q.x - (q.w || 10) / 2, 1)}" y="${q.y}" width="${q.w || 10}" height="${q.h || 120}" style="fill:${q.fill || '#374151'};stroke:#111827"/>`,
+        bubbles: (q, t) => kit.bubbles(q.x, q.y0, q.y1, q.w || 30, t, q.n || 8, q.seed || 3, q.r || 3, q.fill),
+        fumes: (q, t) => kit.wisps(q.x, q.y, t, q.n || 6, q.fill || '#D1D5DB', q.h || 60, q.seed || 3),
+        arrow: q => arrowTo(q.x1, q.y1, q.x2, q.y2, q.color || BK.ink, q.width || 2, q.head || 10),
+        label: q => kit.lbl(q.x, q.y, q.x2, q.y2, q.text || '', q.anchor),
+        text: q => tx(q.x, q.y, q.text || '', { size: q.size || 16, anchor: q.anchor, color: q.color, weight: q.weight }),
+        rect: q => `<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="${q.r || 0}" style="fill:${q.fill || 'none'};stroke:${q.stroke || 'none'}" stroke-width="${q.sw || 1.4}"/>`,
+        circle: q => circle(q.x, q.y, q.r || 6, q.fill || '#FFFFFF', q.stroke || BK.ink, q.sw || 1.2),
+        line: q => line(q.x1, q.y1, q.x2, q.y2, q.color || BK.ink, q.width || 1.6, q.dash),
+        // circuit symbols: a zig-zag resistor between two points, and a round meter (G, A, V, P …)
+        resistor(q) { const L = Math.hypot(q.x2 - q.x1, q.y2 - q.y1), a = Math.atan2(q.y2 - q.y1, q.x2 - q.x1), n = 6, seg = L * 0.6 / n, pts = [[0, 0], [L * 0.2, 0]];
+            for (let i = 0; i < n; i++) pts.push([L * 0.2 + seg * (i + 0.5), (i % 2 ? -1 : 1) * 7]); pts.push([L * 0.8, 0], [L, 0]);
+            const P = pts.map(([u, v]) => [q.x1 + u * Math.cos(a) - v * Math.sin(a), q.y1 + u * Math.sin(a) + v * Math.cos(a)]);
+            return kit.wire(P) + (q.text ? tx((q.x1 + q.x2) / 2 + (q.dx || 0), (q.y1 + q.y2) / 2 + (q.dy || -14), q.text, { size: 16, anchor: 'middle', weight: 700 }) : ''); },
+        meter: q => circle(q.x, q.y, q.r || 16, q.fill || '#E9D5FF', BK.ink, 1.4) + tx(q.x, q.y + 6, q.text || 'G', { size: 16, anchor: 'middle', weight: 700 })
+    };
+    F.register('lab_setup', {
+        title: 'A laboratory set-up from a list of apparatus (any subject), optionally played in time',
+        use_when: 'Any apparatus figure that the specialised tools do not already draw: list the pieces (bench, burner, stand, clamp, '
+            + 'tube, flask, beaker, dish, tripod, battery, bulb, wire, electrode, bubbles, fumes, arrow, label, text, rect, circle, line, resistor, meter) '
+            + 'with positions on a 600 × 400 canvas. Values may change with time ({from, to, t0, t1}) and items may appear for a while '
+            + '(show: [t0, t1]); steps give the captions while it plays. Example: an electrode dipping into a beaker with bubbles rising.',
+        subjects: ['Chemistry', 'Physics', 'Biology'],
+        params: {
+            items: { type: 'array', required: true, desc: '[{type, …position and look…, show?: [t0, t1]}] drawn in order' },
+            w: { type: 'number', min: 200, max: 900, desc: 'canvas width (default 600)' },
+            h: { type: 'number', min: 150, max: 700, desc: 'canvas height (default 400)' },
+            T: { type: 'number', min: 1, max: 30, desc: 'length of the play, s (default 8)' },
+            steps: { type: 'array', desc: 'captions while it plays: [[t, text], …]' },
+            eq: { type: 'array', desc: 'equations shown at the end of the play' },
+            kind: { type: 'string', desc: 'one line under the captions (the kind of process)' },
+            book: { type: 'number', min: 0, desc: 'the moment drawn as the still figure (default T)' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'the id of each item (item.id)',
+        example: { items: [{ type: 'bench', x: 80, y: 370, w: 460 }, { type: 'beaker', x: 200, y: 180, w: 200, h: 180, level: 0.6 }, { type: 'bubbles', x: 300, y0: 350, y1: 260, w: 120, n: 12 }] },
+        validate(p) {
+            const errs = checkParams(this.params, p);
+            (p.items || []).forEach((q, i) => { if (!q || !LS_DRAW[q.type]) errs.push(`items[${i}].type "${q && q.type}" is unknown`); });
+            return errs;
+        },
+        animate: { param: 'at', end: p => (p.at != null ? p.T || 8 : 0), label: 't' },
+        compute(p) { const T = p.T || 8, t = p.at != null ? p.at : (p.book != null ? p.book : T), step = (p.steps || []).filter(([a]) => t >= a).pop(); return { step: step ? step[1] : '', items: (p.items || []).length }; },
+        readout(p) { if (p.at == null) return []; const f = this.compute(p); return f.step ? [['now', f.step]].concat(p.kind ? [['process', p.kind]] : []) : []; },
+        render(p, id, label) {
+            const T = p.T || 8, live = p.at != null, t = live ? p.at : (p.book != null ? p.book : T), W = p.w || 600, H0 = p.h || 400;
+            let body = '';
+            (p.items || []).forEach(q0 => {
+                if (q0.show && (t < q0.show[0] || t > q0.show[1])) return;
+                const q = {}; Object.keys(q0).forEach(k => { q[k] = k === 'show' || k === 'type' ? q0[k] : lsVal(q0[k], t, T); });
+                const g = LS_DRAW[q.type](q, t);
+                body += q.id ? `<g data-figpart="${id}:${esc(q.id)}">${g}</g>` : g;
+            });
+            if (!live || !(p.steps || []).length) return svgWrap(id, W, H0, body, label || 'Laboratory set-up');
+            const f = this.compute(p), lines = wrap(f.step, 62), done = t >= T * 0.6, eqs = done ? (p.eq || []).slice(0, 3) : [], kinds = p.kind ? wrap(p.kind, 78) : [];
+            const H = Math.max(H0 + 120, H0 + 24 + lines.length * 22 + eqs.length * 22 + kinds.length * 18 + 20);
+            let s = `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` + body, y = H0 + 24;
+            lines.forEach(ln => { s += tx(16, y, ln, { size: 17, weight: 700 }); y += 22; });
+            eqs.forEach(e => { s += tx(16, y + 6, e, { size: 16, color: C.val, weight: 700 }); y += 22; });
+            kinds.forEach((k, i) => { s += tx(16, y + 10 + i * 18, k, { size: 14, color: C.pencil }); });
+            return svgWrap(id, W, H, s, label || 'Laboratory set-up');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: electro_cell (Figs 2.8–2.13) */
+    // commercial cells as cut-away sketches, each with its half-reactions (NCERT §2.6–2.8); Play sends electrons from the
+    // anode through the outside circuit (a bulb) to the cathode while the reactions are lit in turn
+    const EC = {
+        dry: { name: 'Dry cell (Leclanché)', V: '≈ 1.5 V', an: 'Zn(s) → Zn²⁺ + 2e⁻', ca: 'MnO₂ + NH₄⁺ + e⁻ → MnO(OH) + NH₃', note: 'primary cell: once used up it cannot be recharged' },
+        mercury: { name: 'Mercury cell', V: '≈ 1.35 V, constant over its life', an: 'Zn(Hg) + 2OH⁻ → ZnO(s) + H₂O + 2e⁻', ca: 'HgO + H₂O + 2e⁻ → Hg(l) + 2OH⁻', note: 'the overall reaction has no ion whose concentration changes, so the voltage stays steady' },
+        lead: { name: 'Lead storage battery', V: '≈ 2 V per cell (12 V for six)', an: 'Pb + SO₄²⁻ → PbSO₄ + 2e⁻', ca: 'PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O', all: 'Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O', note: 'secondary cell: charging drives the reaction backwards' },
+        nicd: { name: 'Nickel–cadmium cell', V: '≈ 1.2 V', an: 'Cd + 2OH⁻ → CdO + H₂O + 2e⁻', ca: '2Ni(OH)₃ + 2e⁻ → 2Ni(OH)₂ + 2OH⁻', all: 'Cd + 2Ni(OH)₃ → CdO + 2Ni(OH)₂ + H₂O', note: 'rechargeable, longer life than the lead battery' },
+        fuel: { name: 'H₂–O₂ fuel cell', V: '≈ 1.23 V; about 70 % efficient', an: '2H₂ + 4OH⁻ → 4H₂O + 4e⁻', ca: 'O₂ + 2H₂O + 4e⁻ → 4OH⁻', all: '2H₂ + O₂ → 2H₂O', note: 'the fuels are fed in continuously; the product is water (used in the Apollo programme)' },
+        corrosion: { name: 'Rusting of iron', V: 'a tiny electrochemical cell on the metal', an: 'Fe → Fe²⁺ + 2e⁻', ca: 'O₂ + 4H⁺ + 4e⁻ → 2H₂O', all: '2Fe²⁺ + 2H₂O + ½O₂ → Fe₂O₃ + 4H⁺ (rust)', note: 'the anode is under the water drop; the edge, where air is, is the cathode' }
+    };
+    const EC_PLAY = 8;
+    F.register('electro_cell', {
+        title: 'Batteries, the fuel cell and corrosion: where the electrons come from and where they go',
+        use_when: 'NCERT Class 12 §2.6–2.8, Figs 2.8–2.13: dry cell, mercury cell, lead storage battery (discharge and charging), Ni–Cd '
+            + 'cell, H₂–O₂ fuel cell, and rusting as a little electrochemical cell under a water drop. Play: electrons leave the '
+            + 'anode, light a bulb on the way and reach the cathode; the half-reactions appear at each electrode.',
+        subjects: ['Chemistry'],
+        params: {
+            kind: { type: 'string', enum: Object.keys(EC), required: true, desc: 'which cell' },
+            charging: { type: 'boolean', desc: 'lead, nicd: recharge (the reactions run backwards; a tap toggles)' },
+            at: { type: 'number', min: 0, desc: `Play time, s (0–${EC_PLAY})` }
+        },
+        parts: 'anode, cathode, electrolyte, electrons, circuit',
+        example: { kind: 'dry' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => (p.at != null ? EC_PLAY : 0), label: 't' },
+        tappable: p => (p.kind === 'lead' || p.kind === 'nicd') && p.at != null,
+        act(p, a) { return a === 'charge' ? Object.assign({}, p, { charging: !p.charging }) : null; },
+        compute(p) { const E = EC[p.kind]; return { name: E.name, voltage: E.V, anode: E.an, cathode: E.ca, overall: E.all || null, charging: !!p.charging }; },
+        readout(p) {
+            if (p.at == null) return [];
+            const E = EC[p.kind], ch = !!p.charging;
+            return [[ch ? 'negative plate (now cathode)' : 'anode (oxidation)', ch ? E.an.split(' → ').reverse().join(' → ') : E.an], [ch ? 'positive plate (now anode)' : 'cathode (reduction)', ch ? E.ca.split(' → ').reverse().join(' → ') : E.ca], ['voltage', E.V], ['note', E.note, 'note']];
+        },
+        render(p, id, label) {
+            const k = p.kind, E = EC[k], live = p.at != null, t = live ? p.at : 4, W = 600, H = live ? (k === 'lead' || k === 'nicd' ? 600 : 560) : 420, ch = !!p.charging && (k === 'lead' || k === 'nicd');
+            let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+            const flow = (pts, rev) => { if (!live || t < 1) return ''; let e = ''; const L = pts.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
+                for (let i = 0; i < 8; i++) { let d = (((t * 0.16) + i / 8) % 1) * L; if (rev) d = L - d; let j = 0; while (j < pts.length - 2 && d > Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1])) { d -= Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]); j++; } const a = pts[j], b = pts[j + 1], f = d / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1); e += circle(lerp(a[0], b[0], f), lerp(a[1], b[1], f), 5, '#2C8FD6', '#1A4F86', 1); }
+                return `<g data-figpart="${id}:electrons">${e}</g>`; };
+            if (k === 'corrosion') {
+                s += `<rect x="40" y="250" width="520" height="90" style="fill:#9CA3AF;stroke:#4B5563"/>` + tx(60, 330, 'iron', { size: 16, color: '#FFFFFF', weight: 700 });
+                s += `<path d="M120,250 Q300,120 480,250 Z" style="fill:rgba(120,190,230,.6);stroke:#2563EB" stroke-width="1.6"/>` + tx(300, 200, 'water drop', { size: 15, anchor: 'middle' });
+                s += `<g data-figpart="${id}:anode">${tx(300, 240, 'Fe → Fe²⁺ + 2e⁻', { size: 15, anchor: 'middle', weight: 700, color: C.plus })}${tx(300, 280, 'anode (under the drop)', { size: 13, anchor: 'middle', color: '#FFFFFF' })}</g>`;
+                s += `<g data-figpart="${id}:cathode">${tx(470, 190, 'O₂ + 4H⁺ + 4e⁻ → 2H₂O', { size: 14, anchor: 'middle', weight: 700, color: C.minusC })}${tx(470, 280, 'cathode (edge, air)', { size: 13, anchor: 'middle', color: '#FFFFFF' })}</g>`;
+                s += flow([[300, 300], [470, 300]]);
+                const rust = live ? lu(t, 3, 8) : 1;
+                if (rust > 0) s += `<ellipse cx="120" cy="248" rx="${num(10 + 26 * rust, 1)}" ry="${num(4 + 6 * rust, 1)}" style="fill:#9A3412"/>` + tx(110, 226, 'Fe₂O₃ (rust)', { size: 14, anchor: 'middle', color: '#9A3412', weight: 700 });
+                s += arrowTo(70, 150, 140, 236, BK.ink, 1.2, 8) + tx(40, 140, 'O₂ from air', { size: 14 });
+            } else {
+                // generic cell body on the left, bulb circuit on the right
+                const ax = 170, cx = 330;
+                if (k === 'dry' || k === 'nicd') {
+                    s += `<rect x="120" y="90" width="260" height="290" rx="12" style="fill:#E5E7EB;stroke:#374151" stroke-width="2"/><rect x="132" y="102" width="236" height="266" rx="8" style="fill:${k === 'dry' ? '#9CA3AF' : '#FDE68A'}"/>`;
+                    s += k === 'dry' ? `<rect x="230" y="70" width="40" height="290" rx="6" style="fill:#374151"/><g data-figpart="${id}:electrolyte">${tx(250, 340, 'MnO₂ + C + NH₄Cl paste', { size: 13, anchor: 'middle', color: '#FFFFFF' })}</g>` : [0, 1, 2, 3, 4, 5].map(i => `<rect x="${150 + i * 34}" y="110" width="${i % 2 ? 10 : 14}" height="250" style="fill:${i % 3 === 0 ? '#6B7280' : i % 3 === 1 ? '#E0F2FE' : '#F59E0B'}"/>`).join('');
+                    s += `<g data-figpart="${id}:anode">${tx(110, 400, k === 'dry' ? 'Zinc cup (anode −)' : 'Cd negative plate', { size: 15 })}</g><g data-figpart="${id}:cathode">${tx(250, 60, k === 'dry' ? 'Carbon rod (cathode +)' : 'Ni(OH)₃ positive plate', { size: 15, anchor: 'middle' })}</g>`;
+                    s += kit.wire([[250, 70], [250, 40], [520, 40], [520, 140]]) + kit.bulb(520, 160, live && t > 1) + kit.wire([[520, 180], [520, 400], [380, 400]]);
+                    s += flow([[380, 400], [520, 400], [520, 180], [520, 140], [520, 40], [250, 40], [250, 70]], ch);
+                    if (live && k === 'nicd') s += chipRow(20, H - 46, [['charge', ch ? 'charging: tap to discharge' : 'discharging: tap to charge', ch]]);
+                } else if (k === 'mercury') {
+                    s += `<ellipse cx="250" cy="330" rx="150" ry="40" style="fill:#9CA3AF;stroke:#374151"/><rect x="100" y="230" width="300" height="100" style="fill:#D1D5DB"/><ellipse cx="250" cy="230" rx="150" ry="40" style="fill:#E5E7EB;stroke:#374151"/>`;
+                    s += `<path d="M180,300 L250,240 L320,300 Z" style="fill:#DC2626"/><path d="M180,314 L250,254 L320,314 Z" style="fill:#FACC15"/><path d="M180,328 L250,268 L320,328 Z" style="fill:#1D4ED8"/>`;
+                    s += `<g data-figpart="${id}:anode">${tx(250, 180, 'Anode: Zn–Hg amalgam (red)', { size: 15, anchor: 'middle' })}</g><g data-figpart="${id}:cathode">${tx(250, 400, 'Cathode: HgO + carbon paste (blue); separator yellow', { size: 14, anchor: 'middle' })}</g>`;
+                    s += kit.wire([[250, 200], [250, 120], [500, 120], [500, 160]]) + kit.bulb(500, 180, live && t > 1) + kit.wire([[500, 200], [500, 360], [400, 360]]) + flow([[250, 200], [250, 120], [500, 120], [500, 360], [400, 360]]);
+                } else if (k === 'lead') {
+                    s += `<rect x="100" y="120" width="320" height="250" style="fill:rgba(250,236,160,.6);stroke:#374151" stroke-width="2"/>` + tx(260, 360, '38% sulphuric acid', { size: 14, anchor: 'middle' });
+                    for (let i = 0; i < 6; i++) s += `<rect x="${130 + i * 46}" y="140" width="22" height="200" style="fill:${i % 2 ? '#7C2D12' : '#6B7280'};stroke:#374151"/>`;
+                    s += `<g data-figpart="${id}:anode">${tx(100, 110, 'Pb plates (−, spongy lead)', { size: 14 })}</g><g data-figpart="${id}:cathode">${tx(420, 110, 'PbO₂ plates (+)', { size: 14, anchor: 'end' })}</g>`;
+                    s += kit.wire([[141, 140], [141, 60], [520, 60], [520, 160]]) + (ch ? kit.battery(520, 180, 'charger') : kit.bulb(520, 180, live && t > 1)) + kit.wire([[520, 200], [520, 400], [377, 400], [377, 340]]) + flow([[141, 140], [141, 60], [520, 60], [520, 400], [377, 400], [377, 340]], ch);
+                    const sulf = live ? (ch ? 1 - lu(t, 1, 8) : lu(t, 1, 8)) : 0.3;
+                    for (let i = 0; i < 6; i++) s += `<rect x="${130 + i * 46}" y="${num(340 - 200 * sulf * 0.6, 1)}" width="22" height="${num(200 * sulf * 0.6, 1)}" style="fill:rgba(255,255,255,.55)"/>`;
+                    s += tx(260, 395, `PbSO₄ (white) on the plates: ${ch ? 'removed while charging' : 'grows as it discharges'}`, { size: 13, anchor: 'middle', color: C.pencil });
+                    if (live) s += chipRow(20, H - 46, [['charge', ch ? 'charging: tap to discharge' : 'discharging: tap to charge', ch]]);
+                } else if (k === 'fuel') {
+                    s += `<rect x="120" y="100" width="300" height="240" style="fill:#F8FAFC;stroke:#374151" stroke-width="2"/><rect x="200" y="100" width="18" height="240" style="fill:#D9F99D;stroke:#374151"/><rect x="218" y="100" width="104" height="240" style="fill:#E9D5B7"/><rect x="322" y="100" width="18" height="240" style="fill:#DDD6FE;stroke:#374151"/>`;
+                    s += arrowTo(40, 220, 196, 220, '#2563EB', 2.4, 10) + tx(40, 210, 'H₂ in', { size: 16, weight: 700 }) + arrowTo(500, 220, 344, 220, '#DC2626', 2.4, 10) + tx(450, 210, 'O₂ in', { size: 16, weight: 700 }) + arrowTo(270, 100, 270, 50, '#0EA5E9', 2.4, 10) + tx(278, 60, 'H₂O out', { size: 15 });
+                    s += `<g data-figpart="${id}:electrolyte">${tx(270, 230, 'aqueous', { size: 13, anchor: 'middle' })}${tx(270, 246, 'electrolyte', { size: 13, anchor: 'middle' })}</g><g data-figpart="${id}:anode">${tx(170, 90, 'Anode −', { size: 15, anchor: 'middle' })}</g><g data-figpart="${id}:cathode">${tx(370, 90, 'Cathode +', { size: 15, anchor: 'middle' })}</g>`;
+                    s += kit.wire([[209, 340], [209, 400], [500, 400], [500, 330]]) + kit.bulb(500, 310, live && t > 1) + kit.wire([[500, 290], [500, 360], [331, 360], [331, 340]]);
+                    s += flow([[209, 340], [209, 400], [500, 400]]);
+                    if (live && t > 1) s += kit.bubbles(170, 330, 120, 50, t, 6, 3, 3, 'rgba(147,197,253,.9)') + kit.bubbles(380, 330, 120, 50, t, 6, 7, 3, 'rgba(252,165,165,.9)');
+                }
+            }
+            s += tx(20, 24, `${E.name}: ${E.V}`, { size: 17, weight: 700 });
+            if (live) {
+                const ln = [[ch ? 'charging, at the negative plate: ' : 'anode: ', ch ? E.an.split(' → ').reverse().join(' → ') : E.an, C.plus], [ch ? 'at the positive plate: ' : 'cathode: ', ch ? E.ca.split(' → ').reverse().join(' → ') : E.ca, C.minusC]];
+                ln.forEach(([a, b, c], i) => { if (t > 1.5 + i * 1.2) s += tx(20, 450 + i * 24, a + b, { size: 15, weight: 700, color: c }); });
+                if (E.all && t > 4.2) s += tx(20, 500, `overall: ${ch ? E.all.split(' → ').reverse().join(' → ') : E.all}`, { size: 15, weight: 700, color: C.val });
+                s += tx(20, 524, E.note, { size: 13, color: C.pencil });
+            }
+            return svgWrap(id, W, H, s, label || E.name);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: collision_view (Figs 3.6, 3.12) */
+    F.register('collision_view', {
+        title: 'Molecules meeting: the activated complex (H₂ + I₂ → 2HI) and the right orientation (CH₃Br + OH⁻)',
+        use_when: 'NCERT Class 12 §3.4–3.5, Figs 3.6 and 3.12: old bonds break and new ones form through an unstable intermediate '
+            + '(activated complex); a collision gives products only with enough energy and the proper orientation. Play brings the '
+            + 'molecules together; tap the orientation.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['hi', 'orientation'], desc: 'Fig 3.6 (default) or Fig 3.12' },
+            proper: { type: 'boolean', desc: 'orientation: OH⁻ approaches from the side away from Br (default true; a tap toggles)' },
+            at: { type: 'number', min: 0, desc: 'Play time, s (0–6)' }
+        },
+        parts: 'molecules, complex, products',
+        example: { view: 'hi' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => (p.at != null ? 6 : 0), label: 't' },
+        tappable: p => p.view === 'orientation',
+        act(p, a) { return a === 'orient' ? Object.assign({}, p, { proper: p.proper === false }) : null; },
+        compute(p) { const v = p.view || 'hi'; return v === 'hi' ? { reaction: 'H₂ + I₂ → 2HI', via: 'H₂I₂ activated complex' } : { proper: p.proper !== false, products: p.proper !== false ? 'CH₃OH + Br⁻' : 'none: the molecules bounce apart' }; },
+        readout(p) { if (p.at == null) return []; const f = this.compute(p); return (p.view || 'hi') === 'hi' ? [['bonds', 'H–H and I–I weaken while H–I bonds start to form'], ['the intermediate', 'the activated complex sits at the top of the energy barrier', 'note']] : [['orientation', f.proper ? 'proper: OH⁻ hits carbon on the side away from Br' : 'improper: OH⁻ hits the Br end'], ['result', f.products, f.proper ? 'good' : 'bad']]; },
+        render(p, id, label) {
+            const v = p.view || 'hi', live = p.at != null, t = live ? p.at : 6, W = 600, H = live ? 380 : 260;
+            let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+            const at = (x, y, el, r, c) => circle(x, y, r, c, '#374151', 1.2) + tx(x, y + 5, el, { size: 13, anchor: 'middle', weight: 700, color: el === 'I' || el === 'Br' ? '#FFFFFF' : BK.ink });
+            if (v === 'hi') {
+                const u = ease(lu(t, 0.5, 2.5)), w = ease(lu(t, 3, 5)), gap = lerp(90, 34, u), split = w;
+                const Hx = 220, Ix = Hx + gap, y1 = 110, y2 = 190, dy = lerp(0, 40, split);
+                s += line(Hx, y1 - dy, Hx, y2 + dy, '#374151', split > 0.5 ? 0 : 4 * (1 - u * 0.6)) + line(Ix, y1 - dy, Ix, y2 + dy, '#374151', split > 0.5 ? 0 : 4 * (1 - u * 0.6));
+                if (u > 0.3) s += line(Hx, y1 - dy, Ix, y1 - dy, '#374151', 2 + 2 * split, split < 0.5 ? '4 4' : null) + line(Hx, y2 + dy, Ix, y2 + dy, '#374151', 2 + 2 * split, split < 0.5 ? '4 4' : null);
+                s += `<g data-figpart="${id}:molecules">${at(Hx, y1 - dy, 'H', 14, '#FFFFFF')}${at(Hx, y2 + dy, 'H', 14, '#FFFFFF')}${at(Ix, y1 - dy, 'I', 22, '#7C3AED')}${at(Ix, y2 + dy, 'I', 22, '#7C3AED')}</g>`;
+                s += tx(300, 40, u < 0.9 ? 'H₂ and I₂ approach' : split < 0.3 ? 'intermediate (activated complex): bonds half broken, half formed' : '2HI formed', { size: 16, anchor: 'middle', weight: 700, color: split < 0.3 && u >= 0.9 ? C.plus : BK.ink });
+                if (!live) s = tx(60, 150, 'H–H + I–I  →  [H···I / H···I]  →  2 H–I', { size: 20 });
+            } else {
+                const pr = p.proper !== false, u = ease(lu(t, 0.5, 3)), r = pr ? ease(lu(t, 3, 5)) : 0, bounce = !pr && t > 3 ? ease(lu(t, 3, 5)) : 0;
+                const cx = 330, cy = 170;
+                s += `<g data-figpart="${id}:molecules">${line(cx, cy, cx + 60 + 80 * r, cy, '#374151', 3, r > 0.4 ? '4 4' : null)}${at(cx + 60 + 80 * r, cy, 'Br', 20, '#B45309')}`;
+                [[-30, -40], [-30, 40], [-48, 0]].forEach(([dx, dy]) => { const fx = pr ? lerp(dx, -dx, r) : dx; s += line(cx, cy, cx + fx, cy + dy, '#374151', 2) + at(cx + fx, cy + dy, 'H', 11, '#FFFFFF'); });
+                s += at(cx, cy, 'C', 15, '#374151').replace('fill:#374151;stroke', 'fill:#4B5563;stroke');
+                const ox = pr ? lerp(120, cx - 60, u) - 0 : lerp(560, cx + 120, u) + bounce * 120, oy = cy;
+                s += at(ox, oy, 'OH⁻', 18, '#F87171') + '</g>';
+                if (pr && r > 0.4) s += line(ox + 18, oy, cx - 15, cy, '#374151', 3);
+                s += tx(300, 40, pr ? (r > 0.9 ? 'CH₃OH + Br⁻: proper orientation gives products' : 'OH⁻ approaches carbon from the side away from Br') : (bounce > 0.2 ? 'Improper orientation: they bounce apart, no products' : 'OH⁻ approaches the Br end'), { size: 16, anchor: 'middle', weight: 700, color: pr ? C.green : C.plus });
+                if (live) s += chipRow(20, H - 46, [['orient', pr ? 'proper orientation (tap: improper)' : 'improper orientation (tap: proper)', pr]]);
+            }
+            return svgWrap(id, W, H, s, label || (v === 'hi' ? 'Formation of HI through the intermediate' : 'Molecules with proper and improper orientation'));
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: haloalkane (Figs 6.2, 6.3) */
+    const SN2_SUB = [['Methyl', 30, 0], ['Ethyl 1°', 1, 1], ['Isopropyl 2°', 0.02, 2], ['tert-butyl 3°', 0, 3]];
+    F.register('haloalkane', {
+        title: 'SN2: hydroxide attacks from the back as the halide leaves (with inversion); bulky groups block it',
+        use_when: 'NCERT Class 12 §6.7, Figs 6.2 and 6.3: in an SN2 reaction the nucleophile approaches the carbon from the side opposite '
+            + 'the halogen; in one step the C–Nu bond forms as the C–X bond breaks, and the other three groups flip like an umbrella '
+            + '(inversion). Methyl > 1° > 2° > 3° because the groups crowd the back side (relative rates 30 : 1 : 0.02 : 0).',
+        subjects: ['Chemistry'],
+        params: { view: { type: 'string', enum: ['sn2', 'steric'], desc: 'Fig 6.2 (default) or Fig 6.3' }, substrate: { type: 'number', min: 0, max: 3, desc: 'steric: 0 methyl … 3 tert-butyl (a tap)' }, at: { type: 'number', min: 0, desc: 'sn2: Play time, s (0–6)' } },
+        parts: 'nucleophile, carbon, leaving, groups',
+        example: { view: 'sn2' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => ((p.view || 'sn2') === 'sn2' && p.at != null ? 6 : 0), label: 't' },
+        tappable: p => p.view === 'steric',
+        act(p, a) { const [k, v] = a.split(':'); return k === 'sub' ? Object.assign({}, p, { substrate: +v }) : null; },
+        compute(p) { if ((p.view || 'sn2') === 'steric') { const S = SN2_SUB[p.substrate || 0]; return { substrate: S[0], relative_rate: S[1], methyl_groups: S[2] }; } return { mechanism: 'one step, back-side attack, inversion' }; },
+        readout(p) { if ((p.view || 'sn2') === 'steric') { const f = this.compute(p); return [[f.substrate, `relative SN2 rate ${f.relative_rate}`], ['why', f.methyl_groups ? `${f.methyl_groups} methyl group${f.methyl_groups > 1 ? 's' : ''} crowd the back of the carbon` : 'nothing in the way of the nucleophile', 'note']]; } return p.at == null ? [] : [['one step', 'the C–OH bond forms while the C–X bond breaks'], ['inversion', 'the three H flip over like an umbrella in the wind', 'note']]; },
+        render(p, id, label) {
+            const v = p.view || 'sn2', W = 600;
+            if (v === 'sn2') {
+                const live = p.at != null, t = live ? p.at : 3, u = ease(lu(t, 0.5, 2.6)), w = ease(lu(t, 2.6, 4.8)), H = live ? 320 : 220, cx = 300, cy = 120;
+                let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+                const ox = lerp(80, cx - 70, u) + (w > 0 ? 0 : 0), xx = cx + 70 + 160 * w, flip = lerp(-1, 1, w);
+                s += line(ox, cy, cx, cy, '#6B7280', 3, u < 0.95 ? '4 4' : null) + line(cx, cy, xx, cy, '#6B7280', 3, w > 0.1 ? '4 4' : null);
+                [[0, -1], [0.87, 0.5], [-0.87, 0.5]].forEach(([a, b]) => { const hx = cx + 40 * flip * 0.6, hy = cy + 50 * a, hz = b; s += line(cx, cy, hx, cy + 46 * a + 14 * b, '#6B7280', 2.4) + circle(hx, cy + 46 * a + 14 * b, 10, '#F59E0B', '#374151', 1); });
+                s += `<g data-figpart="${id}:carbon">${circle(cx, cy, 15, '#DC2626', '#374151', 1.2)}</g><g data-figpart="${id}:nucleophile">${circle(ox, cy, 16, '#B91C1C', '#374151', 1.2)}${tx(ox, cy + 38, 'OH⁻', { size: 15, anchor: 'middle' })}</g><g data-figpart="${id}:leaving">${circle(xx, cy, 20, '#22C55E', '#14532D', 1.2)}${tx(xx, cy + 42, 'X⁻', { size: 15, anchor: 'middle' })}</g>`;
+                s += tx(300, 26, u < 1 ? 'OH⁻ approaches from the side opposite X' : w < 0.5 ? 'transition state: HO···C···X, the three H in a plane' : 'C–OH formed, X⁻ leaves: inverted', { size: 16, anchor: 'middle', weight: 700 });
+                if (live) s += tx(20, 270, 'Red ball: the incoming OH⁻; green ball: the outgoing halide. Watch the three H flip.', { size: 14, color: C.pencil });
+                return svgWrap(id, W, H, s, label || 'SN2: the incoming hydroxide and the outgoing halide');
+            }
+            const sel = p.substrate || 0, H = 300;
+            let s = '';
+            SN2_SUB.forEach(([n, r, m], i) => {
+                const x0 = 20 + i * 145, cx = x0 + 80, cy = 130, on = sel === i;
+                s += `<g data-figpart="${id}:groups" data-act="sub:${i}" tabindex="0" role="button" aria-label="${n}" style="cursor:pointer"><rect x="${x0}" y="40" width="138" height="200" rx="8" style="fill:${on ? 'rgba(255,190,40,.18)' : '#FFFFFF'};stroke:${on ? C.val : '#CBD5E1'}" stroke-width="${on ? 2.4 : 1}"/>`;
+                s += arrowTo(x0 + 6, cy, x0 + 40, cy, BK.ink, 1.4, 8) + tx(x0 + 8, cy - 8, 'Nu:', { size: 13 }) + circle(cx, cy, 10, '#374151') + line(cx, cy, cx + 44, cy, '#374151', 2) + tx(cx + 50, cy + 5, 'X', { size: 15, weight: 700, color: '#0F766E' });
+                for (let j = 0; j < 3; j++) { const a = [-2.1, 2.1, Math.PI][j], isMe = j < m, gx = cx + Math.cos(a) * 26, gy = cy + Math.sin(a) * 26; s += line(cx, cy, gx, gy, '#374151', 1.6) + (isMe ? `<ellipse cx="${num(gx + Math.cos(a) * 8, 1)}" cy="${num(gy + Math.sin(a) * 8, 1)}" rx="18" ry="14" style="fill:none;stroke:#0EA5E9" stroke-width="1.6"/>` + tx(gx + Math.cos(a) * 8, gy + Math.sin(a) * 8 + 4, 'CH₃', { size: 10, anchor: 'middle' }) : circle(gx, gy, 6, '#FFFFFF', '#374151', 1) + tx(gx, gy + 3, 'H', { size: 8, anchor: 'middle' })); }
+                s += tx(cx - 10, 210, n, { size: 14, anchor: 'middle' }) + tx(cx - 10, 230, `(${r})`, { size: 14, anchor: 'middle', weight: 700, color: C.val }) + '</g>';
+            });
+            s += tx(20, 280, 'Relative SN2 rates in brackets: each methyl group crowds the back side where Nu must attack.', { size: 14, color: C.pencil });
+            return svgWrap(id, W, H, s, label || 'Steric effects in the SN2 reaction');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: chirality (Figs 6.4–6.7) */
+    // a tetrahedral carbon with four groups; the mirror image is reflected in x; turning it about the vertical axis shows
+    // whether it can be laid on the original (superposable: achiral) or not (chiral)
+    const CH_MOL = { propan2ol: { name: 'propan-2-ol', g: ['OH', 'H', 'CH₃', 'CH₃'], c: ['#EF4444', '#F3F4F6', '#22C55E', '#22C55E'] }, butan2ol: { name: 'butan-2-ol', g: ['CH₃', 'C₂H₅', 'OH', 'H'], c: ['#22C55E', '#3B82F6', '#EF4444', '#F3F4F6'] }, model: { name: 'a carbon with four different groups', g: ['a', 'b', 'c', 'd'], c: ['#C026D3', '#84CC16', '#1D4ED8', '#DC2626'] } };
+    F.register('chirality', {
+        title: 'Chirality: is the mirror image superposable on the molecule?',
+        use_when: 'NCERT Class 12 §6.7, Figs 6.4–6.7: hands and feet are chiral (their mirror images cannot be laid on them), a cup or '
+            + 'a glass is not. Propan-2-ol, with two identical CH₃ groups on the central carbon, gives a mirror image that turns '
+            + 'into the original; butan-2-ol, with four different groups, does not: it is chiral and has two enantiomers. Turn the '
+            + 'mirror image with the slider or press Play to rotate it 180°.',
+        subjects: ['Chemistry'],
+        params: {
+            view: { type: 'string', enum: ['objects', 'propan2ol', 'butan2ol', 'model'], desc: 'Fig 6.4 objects (default), 6.5, 6.6, 6.7' },
+            turn: { type: 'number', min: 0, max: 360, desc: 'turn of the mirror image about the vertical axis, degrees (a slider)' },
+            at: { type: 'number', min: 0, desc: 'Play time, s (0–5): the mirror image turns 180°' }
+        },
+        parts: 'original, mirror, rotated, verdict',
+        example: { view: 'objects' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) { return p.view && p.view !== 'objects' && p.turn != null ? [{ param: 'turn', label: 'turn the mirror image', min: 0, max: 360, step: 5, unit: '°' }] : []; },
+        animate: { param: 'at', end: p => (p.at != null ? 5 : 0), label: 't' },
+        compute(p) { const v = p.view || 'objects'; if (v === 'objects') return { chiral: ['hands', 'feet'], achiral: ['glass', 'ball'] }; const M = CH_MOL[v], chiral = new Set(M.g).size === 4; return { molecule: M.name, groups: M.g, chiral, superposable: !chiral }; },
+        readout(p) { const v = p.view || 'objects'; if (v === 'objects') return []; const f = this.compute(p); return [['four groups on carbon', f.groups.join(', ')], ['mirror image', f.superposable ? 'turns into the original: superposable, achiral' : 'can never be laid on the original: chiral (two enantiomers)', f.chiral ? 'note' : 'good']]; },
+        render(p, id, label) {
+            const v = p.view || 'objects', W = 620;
+            if (v === 'objects') {
+                let s = `<rect x="10" y="10" width="600" height="300" rx="10" style="fill:#FFFFFF;stroke:#F59E0B" stroke-width="5"/>` + tx(310, 46, 'CHIRALITY', { size: 24, anchor: 'middle', weight: 700 }) + tx(310, 72, 'An object that cannot be superimposed on its mirror image is called chiral', { size: 14, anchor: 'middle' });
+                const u = p.at != null ? ease(lu(p.at, 0.5, 3.5)) : 0;
+                const hand = (x, y, fl, op = 1) => `<g transform="translate(${x} ${y}) scale(${fl} 1)" opacity="${op}"><path d="M-22,40 L-22,0 Q-22,-8 -16,-8 L-14,-40 Q-12,-46 -8,-40 L-6,-8 L-4,-48 Q-1,-54 2,-48 L4,-8 L6,-44 Q9,-50 12,-44 L12,-6 L16,-34 Q19,-40 22,-34 L22,8 Q22,40 0,44 Q-14,46 -22,40 Z M-22,10 L-40,-6 Q-46,-6 -42,2 L-22,30" style="fill:#111827"/></g>`;
+                s += `<g data-figpart="${id}:original">${hand(110, 140, 1)}${hand(lerp(200, 110, u), 140, -1, u > 0 ? 0.55 : 1)}</g>` + line(155, 90, 155, 270, '#6B7280', 1.2, '4 4') + tx(155, 86, 'mirror', { size: 12, anchor: 'middle', color: C.pencil });
+                s += `<path d="M380,100 Q376,150 400,170 L400,220 L385,230 H415 L400,220 L400,170 Q424,150 420,100 Z" style="fill:none;stroke:#111827" stroke-width="2.4"/><path transform="translate(${num(-100 * u, 1)} 0)" d="M480,100 Q476,150 500,170 L500,220 L485,230 H515 L500,220 L500,170 Q524,150 520,100 Z" style="fill:none;stroke:#111827" stroke-width="2.4"/>` + line(450, 90, 450, 270, '#6B7280', 1.2, '4 4');
+                s += tx(155, 290, 'Chiral: non-superposable mirror images', { size: 14, anchor: 'middle', weight: 700 }) + tx(450, 290, 'Achiral: superposable mirror images', { size: 14, anchor: 'middle', weight: 700 });
+                if (u > 0.95) s += tx(110, 250, 'thumbs on opposite sides: no match', { size: 13, anchor: 'middle', color: C.plus, weight: 700 }) + tx(400, 250, 'lies exactly on it: match', { size: 13, anchor: 'middle', color: C.green, weight: 700 });
+                return svgWrap(id, W, 320, s, label || 'Some common examples of chiral and achiral objects');
+            }
+            const M = CH_MOL[v], live = p.at != null || p.turn != null, turn = p.at != null ? 180 * ease(lu(p.at, 0.5, 4.5)) : p.turn != null ? p.turn : 180, H = live ? 380 : 300;
+            const dirs = [[0, 0, 1], [0.94, 0, -0.33], [-0.47, 0.82, -0.33], [-0.47, -0.82, -0.33]];   // tetrahedral, first up
+            const mol = (cx, cy, mirror, ang) => {
+                const V3 = labView(ang, 15, 70, cx, cy), items = [];
+                dirs.forEach((d0, i) => { const d = mirror ? [-d0[0], d0[1], d0[2]] : d0, q = V3.scr(d); items.push({ z: q[2], s: line(cx, cy, q[0], q[1], '#6B7280', 4) + circle(q[0], q[1], M.g[i] === 'H' ? 12 : 20, M.c[i], '#374151', 1.2) + tx(q[0], q[1] + 5, M.g[i], { size: 12, anchor: 'middle', weight: 700, color: M.c[i] === '#1D4ED8' || M.c[i] === '#C026D3' ? '#FFFFFF' : BK.ink }) }); });
+                items.push({ z: 0, s: circle(cx, cy, 14, '#D1D5DB', '#374151', 1.2) + tx(cx, cy + 5, 'C', { size: 12, anchor: 'middle', weight: 700 }) });
+                return items.sort((a, b) => b.z - a.z).map(o => o.s).join('');
+            };
+            let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+            s += `<g data-figpart="${id}:original">${mol(110, 150, false, 30)}</g>` + tx(110, 260, `${M.name}`, { size: 14, anchor: 'middle' }) + tx(110, 280, '(A) original', { size: 13, anchor: 'middle', color: C.pencil });
+            s += line(215, 50, 215, 260, '#6B7280', 1.2, '5 4') + tx(215, 44, 'mirror', { size: 13, anchor: 'middle', color: C.pencil });
+            s += `<g data-figpart="${id}:mirror">${mol(320, 150, true, -30)}</g>` + tx(320, 280, '(B) mirror image', { size: 13, anchor: 'middle', color: C.pencil });
+            s += `<g data-figpart="${id}:rotated">${mol(510, 150, true, -30 + turn)}</g>` + tx(510, 280, `(C) B turned ${Math.round(turn)}°`, { size: 13, anchor: 'middle', color: C.pencil });
+            const chiral = new Set(M.g).size === 4, match = !chiral && Math.abs(((turn % 360) + 360) % 360 - 180) < 8;
+            if (live) s += `<g data-figpart="${id}:verdict">${tx(20, 330, chiral ? 'However B is turned it never matches A: chiral, A and B are enantiomers.' : match ? 'Turned 180°, B lies exactly on A: superposable, so achiral.' : 'Keep turning B: at 180° it matches A.', { size: 16, weight: 700, color: chiral ? C.plus : match ? C.green : BK.ink })}${tx(20, 354, chiral ? 'The central carbon carries four different groups (a stereocentre).' : 'Two of the groups on carbon are the same (two CH₃).', { size: 14, color: C.pencil })}</g>`;
+            return svgWrap(id, W, H, s, label || `${M.name} and its mirror image`);
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: carbonyl (Figs 7.1, 8.1, 8.2) */
+    F.register('carbonyl', {
+        title: 'Bond parameters of methanol, phenol and methoxymethane; the carbonyl π bond; nucleophilic addition',
+        use_when: 'NCERT Class 12 Figs 7.1, 8.1, 8.2: C–O 142 pm and C–O–H 108.9° in methanol, C–O 136 pm in phenol (partial double-bond '
+            + 'character), C–O–C 111.7° in methoxymethane; the carbonyl carbon is sp², σ bonds in a plane at 120°, the π bond from '
+            + 'side-by-side p orbitals above and below it, polarised C^δ+=O^δ−; a nucleophile attacks that carbon, the π electrons go '
+            + 'to oxygen (tetrahedral alkoxide), and H⁺ completes the addition. Play runs the steps.',
+        subjects: ['Chemistry'],
+        params: { view: { type: 'string', enum: ['bond_params', 'orbitals', 'addition'], desc: 'Fig 7.1, 8.1 (default), 8.2' }, selected: { type: 'string', enum: ['methanol', 'phenol', 'ether'], desc: 'bond_params: one to explain (a tap)' }, at: { type: 'number', min: 0, desc: 'Play time, s (0–6)' } },
+        parts: 'sigma, pi, nucleophile, alkoxide, product, methanol, phenol, ether',
+        example: { view: 'orbitals' },
+        validate(p) { return checkParams(this.params, p); },
+        animate: { param: 'at', end: p => ((p.view || 'orbitals') !== 'bond_params' && p.at != null ? 6 : 0), label: 't' },
+        tappable: p => p.view === 'bond_params',
+        act(p, a) { const [k, v] = a.split(':'); return k === 'mol' ? Object.assign({}, p, { selected: p.selected === v ? undefined : v }) : null; },
+        compute(p) { const v = p.view || 'orbitals'; return v === 'bond_params' ? { methanol: { CO_pm: 142, angle: 108.9 }, phenol: { CO_pm: 136, angle: 109 }, ether: { CO_pm: 141, angle: 111.7 } } : v === 'orbitals' ? { carbon: 'sp²', angle: 120, bonds: '1 σ + 1 π' } : { steps: ['Nu⁻ attacks the δ+ carbon', 'tetrahedral alkoxide', 'H⁺ adds to O'] }; },
+        readout(p) {
+            const v = p.view || 'orbitals';
+            if (v === 'bond_params') { const W2 = { methanol: 'C–O 142 pm; C–O–H 108.9°, a little less than 109.5° (lone pairs on O push)', phenol: 'C–O 136 pm, shorter than in methanol: the O lone pair is partly shared with the ring (partial double bond) and C is sp²', ether: 'C–O–C 111.7°, larger than tetrahedral: the two bulky CH₃ groups push apart' }; return p.selected ? [[p.selected, W2[p.selected], 'note']] : [['tap a molecule', 'see why its numbers differ']]; }
+            if (p.at == null) return [];
+            return v === 'orbitals' ? [['carbonyl carbon', 'sp²: three σ bonds in a plane at 120°'], ['π bond', 'its unhybridised p overlaps oxygen\'s p above and below the plane'], ['polar', 'O pulls the electrons: C^δ+ = O^δ−', 'note']] : [['step 1 (slow)', 'Nu attacks the δ+ carbon, perpendicular to the plane; the π electrons move onto O'], ['step 2 (fast)', 'the alkoxide O⁻ takes H⁺: the addition product']];
+        },
+        render(p, id, label) {
+            const v = p.view || 'orbitals', live = p.at != null, t = live ? p.at : 6, W = 600;
+            if (v === 'bond_params') {
+                const sel = p.selected, H = 260;
+                let s = '';
+                const box = (k, x, inner, name) => `<g data-figpart="${id}:${k}" data-act="mol:${k}" tabindex="0" role="button" aria-label="${name}" style="cursor:pointer"><rect x="${x}" y="20" width="190" height="200" rx="8" style="fill:${sel === k ? 'rgba(255,190,40,.18)' : '#FFFFFF'};stroke:${sel === k ? C.val : '#CBD5E1'}" stroke-width="${sel === k ? 2.4 : 1}"/>${inner}${tx(x + 95, 205, name, { size: 15, anchor: 'middle', weight: 700 })}</g>`;
+                s += box('methanol', 6, `${tx(60, 120, 'H₃C', { size: 18 })}${line(96, 112, 130, 92, BK.ink, 2)}${tx(134, 92, 'Ö', { size: 20, color: '#BE185D', weight: 700 })}${line(150, 90, 170, 110, BK.ink, 2)}${tx(172, 120, 'H', { size: 18 })}${tx(100, 70, '142 pm', { size: 14, color: C.val, weight: 700 })}${tx(118, 150, '108.9°', { size: 14, color: C.val, weight: 700 })}`, 'Methanol');
+                s += box('phenol', 204, `<path d="M240,110 l14,-24 h28 l14,24 l-14,24 h-28 Z" style="fill:none;stroke:${BK.ink}" stroke-width="2"/>${circle(268, 110, 12, 'none', BK.ink, 1.2)}${line(296, 110, 320, 96, BK.ink, 2)}${tx(322, 96, 'Ö', { size: 20, color: '#BE185D', weight: 700 })}${line(338, 92, 356, 80, BK.ink, 2)}${tx(356, 78, 'H', { size: 18 })}${tx(300, 140, '136 pm', { size: 14, color: C.val, weight: 700 })}${tx(330, 62, '109°', { size: 14, color: C.val, weight: 700 })}`, 'Phenol');
+                s += box('ether', 402, `${tx(420, 120, 'H₃C', { size: 18 })}${line(456, 112, 488, 92, BK.ink, 2)}${tx(492, 92, 'Ö', { size: 20, color: '#BE185D', weight: 700 })}${line(508, 92, 540, 112, BK.ink, 2)}${tx(542, 120, 'CH₃', { size: 18 })}${tx(470, 70, '141 pm', { size: 14, color: C.val, weight: 700 })}${tx(498, 150, '111.7°', { size: 14, color: C.val, weight: 700 })}`, 'Methoxymethane');
+                return svgWrap(id, W, H, s, label || 'Structures of methanol, phenol and methoxymethane');
+            }
+            if (v === 'orbitals') {
+                const u = ease(lu(t, 0.5, 2.5)), w = ease(lu(t, 2.8, 4.8)), H = live ? 380 : 300, cx = 230, ox = 380, cy = 160;
+                let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+                s += `<path d="M90,${cy + 40} L170,${cy - 40} H520 L440,${cy + 40} Z" style="fill:#FEF9C3;stroke:#A16207"/>`;
+                s += `<g data-figpart="${id}:sigma">${line(cx, cy, ox, cy, BK.ink, 3)}${line(cx, cy, cx - 60, cy - 30, BK.ink, 3)}${line(cx, cy, cx - 60, cy + 30, BK.ink, 3)}${tx(cx - 72, cy - 34, 'R', { size: 16 })}${tx(cx - 72, cy + 42, 'R′', { size: 16 })}${tx((cx + ox) / 2, cy - 8, 'σ', { size: 16, anchor: 'middle', color: C.plus, weight: 700 })}</g>`;
+                s += tx(cx - 4, cy + 26, 'C', { size: 18, weight: 700 }) + tx(ox + 4, cy + 26, 'O', { size: 18, weight: 700, color: '#BE185D' }) + tx(cx - 50, cy + 6, '120°', { size: 13, color: C.val });
+                const lob = (x, up) => `<path d="${lobePath(x, cy, up ? -Math.PI / 2 : Math.PI / 2, 70, 18)}" style="fill:${up ? 'rgba(124,58,237,.6)' : 'rgba(124,58,237,.35)'};stroke:#4C1D95"/>`;
+                s += `<g data-figpart="${id}:pi">${lob(cx, true)}${lob(cx, false)}${lob(ox, true)}${lob(ox, false)}`;
+                if (w > 0) s += `<path d="M${cx},${cy - 50} Q${(cx + ox) / 2},${cy - 50 - 30 * w} ${ox},${cy - 50}" style="fill:none;stroke:#4C1D95" stroke-width="${num(14 * w, 1)}" opacity=".45"/><path d="M${cx},${cy + 50} Q${(cx + ox) / 2},${cy + 50 + 30 * w} ${ox},${cy + 50}" style="fill:none;stroke:#4C1D95" stroke-width="${num(14 * w, 1)}" opacity=".3"/>` + tx((cx + ox) / 2, cy - 74 - 20 * w, 'π bond', { size: 15, anchor: 'middle', weight: 700, color: '#4C1D95' });
+                s += '</g>';
+                if (t > 5) s += tx(cx - 20, cy - 74, 'δ+', { size: 16, color: C.plus, weight: 700 }) + tx(ox + 18, cy - 74, 'δ−', { size: 16, color: C.minusC, weight: 700 });
+                if (live) s += tx(20, 320, w < 0.2 ? 'C is sp²: its three σ bonds lie in one plane, 120° apart.' : t < 5 ? 'The p orbitals left on C and O overlap side by side: a π bond above and below the plane.' : 'O is more electronegative: the C=O bond is polar, C^δ+ = O^δ−.', { size: 15, weight: 700 }) + tx(20, 344, 'This is why nucleophiles attack the carbonyl carbon (Fig 8.2).', { size: 13, color: C.pencil });
+                return svgWrap(id, W, H, s, label || 'Orbital diagram for the formation of the carbonyl group');
+            }
+            const H = live ? 380 : 320, u = ease(lu(t, 0.5, 2.5)), w = ease(lu(t, 3.2, 5));
+            let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+            const plane = (x, y) => `<path d="M${x},${y + 30} L${x + 30},${y - 30} H${x + 160} L${x + 130},${y + 30} Z" style="fill:#FFFFFF;stroke:${BK.ink}"/>`;
+            s += plane(40, 110) + tx(90, 115, 'a', { size: 14 }) + tx(80, 135, 'b', { size: 14 }) + tx(120, 120, 'C=O', { size: 18, weight: 700 }) + tx(120, 92, 'δ+', { size: 13, color: C.plus }) + tx(150, 92, 'δ−', { size: 13, color: C.minusC }) + tx(110, 170, 'Planar (sp²)', { size: 14, anchor: 'middle' });
+            const nuY = lerp(20, 80, u);
+            s += `<g data-figpart="${id}:nucleophile">${tx(150, nuY, 'Nu⁻', { size: 17, weight: 700, color: '#7C3AED' })}${u < 0.95 ? `<path d="M150,${nuY + 6} Q120,${nuY + 30} 128,${nuY + 46}" style="fill:none;stroke:#7C3AED" stroke-width="1.8"/>` : ''}</g>`;
+            if (u > 0.9) s += `<g data-figpart="${id}:alkoxide">${plane(250, 230)}${tx(290, 235, 'a', { size: 14 })}${tx(282, 255, 'b', { size: 14 })}${tx(320, 238, 'C–O⁻', { size: 18, weight: 700 })}${tx(320, 196, 'Nu', { size: 15, weight: 700, color: '#7C3AED' })}${line(326, 200, 326, 222, BK.ink, 1.6)}${tx(320, 290, 'Tetrahedral intermediate (sp³)', { size: 14, anchor: 'middle' })}</g>` + arrowTo(200, 150, 250, 210, BK.ink, 1.6, 9) + tx(170, 190, 'slow, step 1', { size: 13 });
+            if (w > 0.05) s += `<g data-figpart="${id}:product" opacity="${num(w, 2)}">${plane(420, 110)}${tx(470, 115, 'a', { size: 14 })}${tx(462, 135, 'b', { size: 14 })}${tx(500, 118, 'C–OH', { size: 18, weight: 700 })}${tx(500, 78, 'Nu', { size: 15, weight: 700, color: '#7C3AED' })}${line(506, 82, 506, 100, BK.ink, 1.6)}${tx(500, 170, 'Addition product', { size: 14, anchor: 'middle' })}</g>` + arrowTo(400, 220, 450, 160, BK.ink, 1.6, 9) + tx(420, 220, 'H⁺, fast', { size: 13 });
+            if (live) s += tx(20, 340, u < 0.9 ? 'Step 1: the nucleophile attacks the δ+ carbon from above the plane.' : w < 0.5 ? 'The π electrons move onto oxygen: a tetrahedral alkoxide (C now sp³).' : 'Step 2: O⁻ picks up H⁺: the addition product.', { size: 15, weight: 700 });
+            return svgWrap(id, W, H, s, label || 'Nucleophilic attack on carbonyl carbon');
         }
     });
 
