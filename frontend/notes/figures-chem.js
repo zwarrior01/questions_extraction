@@ -8583,7 +8583,23 @@
         return s;
     }
     // a growing pile of solid on a surface (count grows with the play time)
-    function pileSvg(x0, y0, dx, dy, n, sp, k = 0.8) { let s = ''; for (let i = 0; i < n; i++) s += molGlyph(sp, x0 + (i % 2) * dx * 0.5 + Math.floor(i / 2) * dx, y0 + (i % 2) * dy + Math.floor(i / 2) * dy * 0.2, k); return s; }
+    // a solid product as a named layer that grows where it forms: on a plate face (side 'r' / 'l', grows sideways) or on a floor (side 'u', grows up)
+    function depositSvg({ x, y, w, h, side, f, sp, label, lx, ly, anchor = 'start' }) {
+        f = clamp(f, 0, 1); if (f <= 0.02) return '';
+        const c = (MOL_SOLID[sp] || ['#D6D3D1'])[0], liquid = sp === 'Hg';
+        const r = side === 'u' ? [x, y - h * f, w, h * f] : side === 'l' ? [x - w * f, y, w * f, h] : [x, y, w * f, h];
+        let g = `<rect x="${num(r[0], 1)}" y="${num(r[1], 1)}" width="${num(r[2], 1)}" height="${num(r[3], 1)}" rx="${liquid ? 6 : 1.5}" style="fill:${c};stroke:#374151" stroke-width="${liquid ? 0.9 : 0.6}" ${liquid ? '' : 'stroke-dasharray="2 2"'}/>`;
+        if (!liquid) {                                       // packed grains of the solid, so it reads as a crust of particles and not a painted strip
+            const d = 5;
+            for (let gy = r[1] + d / 2; gy < r[1] + r[3] - 1; gy += d * 0.87) for (let gx = r[0] + d / 2 + (Math.round((gy - r[1]) / (d * 0.87)) % 2) * d / 2; gx < r[0] + r[2] - 1; gx += d)
+                g += `<circle cx="${num(gx, 1)}" cy="${num(gy, 1)}" r="2.1" style="fill:${c};stroke:#4B5563" stroke-width="0.6"/>`;
+        }
+        if (label && f > 0.25) {
+            const ax = side === 'u' ? r[0] + r[2] / 2 : side === 'l' ? r[0] : r[0] + r[2], ay = side === 'u' ? r[1] : ly;
+            g += `<line x1="${num(ax, 1)}" y1="${num(ay, 1)}" x2="${num(lx, 1)}" y2="${num(ly - 4, 1)}" style="stroke:#374151" stroke-width="0.8"/>` + tx(lx + (anchor === 'end' ? -3 : 3), ly, label, { size: 12, weight: 700, anchor, color: '#374151' });
+        }
+        return g;
+    }
 
     /* ---------------------------------------------------------------- tool: electro_cell (Figs 2.8–2.13) */
     // each cell drawn as a cross-section with the particles that react: what enters, what crosses the electrolyte, what
@@ -8632,11 +8648,11 @@
                 s += `<path d="M120,300 Q320,140 520,300 Z" style="fill:rgba(120,190,230,.55);stroke:#2563EB" stroke-width="1.6"/>` + tx(320, 200, 'water drop (with dissolved CO₂: H⁺)', { size: 13, anchor: 'middle' });
                 s += `<g data-figpart="${id}:anode">${tx(320, 336, 'anode: Fe → Fe²⁺ + 2e⁻', { size: 14, anchor: 'middle', weight: 700, color: '#FFFFFF' })}</g><g data-figpart="${id}:cathode">${tx(560, 336, 'cathode', { size: 13, anchor: 'end', color: '#FFFFFF', weight: 700 })}</g>`;
                 s += `<ellipse cx="320" cy="300" rx="${num(30 - grow(14), 1)}" ry="6" style="fill:#6B7280"/>`;     // the pit where iron dissolves
-                if (run) s += `<g data-figpart="${id}:particles">${S2([[320, 300], [360, 250], [470, 255]], tt, { n: 4, period: 4, species: 'Fe', change: [[0.15, 'Fe2+'], [0.85, 'Fe2O3']], seed: 3, jitter: 10 })}`
+                if (run) s += `<g data-figpart="${id}:particles">${S2([[320, 300], [380, 258], [478, 290]], tt, { n: 4, period: 4, species: 'Fe', change: [[0.15, 'Fe2+'], [0.85, 'Fe2O3']], seed: 3, jitter: 10 })}`
                     + S2([[600, 140], [520, 230], [495, 286]], tt, { n: 3, period: 3.5, species: 'O2', change: [[0.85, 'H2O']], seed: 5 })
                     + S2([[420, 240], [490, 286]], tt, { n: 3, period: 3, species: 'H+', seed: 9, jitter: 14 }) + '</g>'
                     + `<g data-figpart="${id}:electrons">${S2([[330, 318], [500, 318]], tt, { n: 5, period: 2.5, species: 'e' })}</g>`;
-                s += pileSvg(450, 270, 14, -2, grow(8), 'Fe2O3', 1.1) + tx(560, 130, 'O₂ from the air', { size: 14, anchor: 'end' });
+                s += depositSvg({ x: 450, y: 300, w: 62, h: 12, side: 'u', f: live ? tt / 8 : 0.6, sp: 'Fe2O3', label: 'rust forms here', lx: 528, ly: 284 }) + tx(560, 130, 'O₂ from the air', { size: 14, anchor: 'end' });
                 const lines = [['anode (under the drop): Fe → Fe²⁺ + 2e⁻', C.plus], ['electrons travel through the iron to the edge of the drop', '#2563EB'], ['cathode (edge, air): O₂ + 4H⁺ + 4e⁻ → 2H₂O', C.minusC], ['Fe²⁺ meets O₂ near the edge: 2Fe²⁺ + 2H₂O + ½O₂ → Fe₂O₃ + 4H⁺', '#9A3412']];
                 lines.forEach(([a, c], i) => { if (!live || tt > i * 1.6) s += tx(20, 440 + i * 24, a, { size: 15, weight: 700, color: c }); });
                 if (live) s += tx(20, 548, E.note, { size: 13, color: C.pencil });
@@ -8655,7 +8671,7 @@
             // the outside circuit: up from each electrode to a bulb (or a charger) in the middle
             s += `<g data-figpart="${id}:circuit">${kit.wire([[aX, top - 30], [aX, 70], [290, 70]])}${kit.wire([[350, 70], [cX, 70], [cX, top - 30]])}${ch ? kit.battery(320, 70, 'charger') : kit.bulb(320, 62, run && live)}</g>`;
             if (run) s += `<g data-figpart="${id}:electrons">${S2(ch ? [[cX, top - 30], [cX, 70], [aX, 70], [aX, top - 30]] : [[aX, top - 30], [aX, 70], [cX, 70], [cX, top - 30]], tt, { n: 8, period: 3, species: 'e' })}</g>`;
-            const ys = [210, 260, 310, 350], Y = i => ys[i % ys.length];
+            const ys = [210, 260, 310, 350], Y = i => ys[i % ys.length], gf = live ? tt / 8 : 0.5;
             let P = '';
             const fwd = (path) => ch ? path.slice().reverse() : path;
             if (run) {
@@ -8663,19 +8679,22 @@
                     // zinc atoms leave the cup as Zn²⁺; NH₄⁺ drifts to the carbon rod and becomes NH₃ (MnO₂ → MnO(OH))
                     P += S2([[aX + 12, 230], [aX + 90, 240]], tt, { n: 3, period: 3, species: 'Zn', change: [[0.2, 'Zn2+']], seed: 2, jitter: 40 });
                     P += S2([[300, 300], [cX - 14, 290], [cX - 40, 180]], tt, { n: 4, period: 4, species: 'NH4+', change: [[0.55, 'NH3']], seed: 4, jitter: 30 });
-                    s += pileSvg(cX - 30, 330, -12, -3, grow(6), 'MnOOH', 1.05);
+                    s += depositSvg({ x: cX - ew / 2, y: 180, w: 12, h: bot - 182, side: 'l', f: gf, sp: 'MnOOH', label: 'MnO(OH) layer', lx: cX - 30, ly: bot - 26, anchor: 'end' });
                 } else if (k === 'mercury' || k === 'nicd') {
                     // OH⁻ made at the cathode crosses to the anode; water made at the anode crosses back
                     P += S2([[cX - 14, Y(0)], [aX + 14, Y(0) + 10]], tt, { n: 4, period: 4, species: 'OH-', seed: 3, jitter: 18 });
                     P += S2([[aX + 14, Y(2)], [cX - 14, Y(2) + 10]], tt, { n: 3, period: 4.5, species: 'H2O', seed: 6, jitter: 18 });
-                    s += pileSvg(aX + 20, 340, 12, -3, grow(6), k === 'mercury' ? 'ZnO' : 'CdO', 1.05) + pileSvg(cX - 22, 360, -12, -2, grow(6), k === 'mercury' ? 'Hg' : 'NiOH2', 1.05);
+                    s += depositSvg({ x: aX + ew / 2, y: top + 30, w: 12, h: bot - top - 32, side: 'r', f: gf, sp: k === 'mercury' ? 'ZnO' : 'CdO', label: k === 'mercury' ? 'ZnO layer' : 'CdO layer', lx: aX + 30, ly: bot - 26 });
+                    s += k === 'mercury' ? depositSvg({ x: cX - ew / 2 - 64, y: bot - 2, w: 64, h: 14, side: 'u', f: gf, sp: 'Hg', label: 'liquid Hg collects', lx: cX - 30, ly: bot - 38, anchor: 'end' })
+                        : depositSvg({ x: cX - ew / 2, y: top + 30, w: 12, h: bot - top - 32, side: 'l', f: gf, sp: 'NiOH2', label: 'Ni(OH)₂ layer', lx: cX - 30, ly: bot - 26, anchor: 'end' });
                 } else if (k === 'lead') {
                     // SO₄²⁻ goes to both plates and becomes PbSO₄; H⁺ goes to the PbO₂ plate and becomes water (charging: reversed)
                     P += S2(fwd([[320, Y(0)], [aX + 16, Y(0)]]), tt, { n: 3, period: 3.5, species: ch ? 'SO4' : 'SO4', seed: 2, jitter: 16 });
                     P += S2(fwd([[320, Y(1)], [cX - 16, Y(1)]]), tt, { n: 3, period: 3.5, species: 'SO4', seed: 3, jitter: 16 });
                     P += S2(fwd([[300, Y(2)], [cX - 16, Y(2)], [380, Y(3)]]), tt, { n: 4, period: 4, species: ch ? 'H2O' : 'H+', change: [[0.55, ch ? 'H+' : 'H2O']], seed: 5, jitter: 12 });
-                    const n = ch ? 6 - grow(6) : grow(6);
-                    s += pileSvg(aX + 18, 190, 10, 14, n, 'PbSO4', 1) + pileSvg(cX - 18, 190, -10, 14, n, 'PbSO4', 1);
+                    const fl = ch ? 1 - gf : gf, lb = ch ? 'PbSO₄ dissolving' : 'PbSO₄ layer';
+                    s += depositSvg({ x: aX + ew / 2, y: top + 20, w: 12, h: bot - top - 22, side: 'r', f: fl, sp: 'PbSO4', label: lb, lx: aX + 30, ly: bot - 26 })
+                        + depositSvg({ x: cX - ew / 2, y: top + 20, w: 12, h: bot - top - 22, side: 'l', f: fl, sp: 'PbSO4', label: lb, lx: cX - 30, ly: bot - 26, anchor: 'end' });
                 } else if (k === 'fuel') {
                     // H₂ enters the left chamber and meets OH⁻ at the anode, making water; O₂ enters the right chamber and,
                     // with water and electrons, makes OH⁻ that crosses back to the anode
