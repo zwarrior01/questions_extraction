@@ -8938,12 +8938,15 @@
     /* ---------------------------------------------------------------- tool: conductivity (Figs 2.4, 2.5) */
     // KCl at 298 K (Table 2.3): Λm 141.0, 129.0, 111.3 S cm² mol⁻¹ at 0.01, 0.1, 1 M; Λm° 150.0. Λm is interpolated in √c,
     // κ = c Λm / 1000 (S cm⁻¹), R = G*/κ with G* = l/A. The bridge: R₃ = R₄ = 100 Ω, so balance is R₁ = R₂.
+    const BR_SWEEP = [2.5, 7];             // bridge Play: when the knob turns
     const KCL_PTS = [[0, 150.0], [0.1, 141.0], [Math.sqrt(0.1), 129.0], [1, 111.3]];
     function kclLm(c) { const x = Math.sqrt(c); for (let i = 1; i < KCL_PTS.length; i++) if (x <= KCL_PTS[i][0]) { const [x0, y0] = KCL_PTS[i - 1], [x1, y1] = KCL_PTS[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 111.3; }
     function condFacts(p) {
         const c = p.c != null ? p.c : 0.1, l = p.l != null ? p.l : 1, A = p.A != null ? p.A : 1, Lm = kclLm(c), kappa = c * Lm / 1000, G = l / A, R = G / kappa;
         const out = { c_M: c, molar_conductivity: +Lm.toFixed(1), kappa_S_per_cm: +kappa.toPrecision(3), cell_constant_per_cm: +G.toFixed(3), R_ohm: +R.toPrecision(4) };
-        if ((p.view || 'cell') === 'bridge') { const R1 = p.R1 != null ? p.R1 : 50, R3 = 100, R4 = 100, need = R * R3 / R4; Object.assign(out, { R1, R3, R4, balance_R1: +need.toPrecision(4), off: +((R1 * R4 / R3 - R) / R).toFixed(3), balanced: Math.abs(R1 * R4 / R3 - R) / R < 0.03 }); }
+        if ((p.view || 'cell') === 'bridge') { const R3 = 100, R4 = 100, need = R * R3 / R4, R0 = p.R1 != null ? p.R1 : 50;
+            // Play turns the knob: R₁ moves (on a log scale) from the slider's value to the balance point
+            const R1 = p.at == null ? R0 : +Math.exp(Math.log(R0) + (Math.log(need) - Math.log(R0)) * ease(lu(p.at, BR_SWEEP[0], BR_SWEEP[1]))).toPrecision(4); Object.assign(out, { R1, R3, R4, balance_R1: +need.toPrecision(4), off: +((R1 * R4 / R3 - R) / R).toFixed(3), balanced: Math.abs(R1 * R4 / R3 - R) / R < 0.03 }); }
         return out;
     }
     F.register('conductivity', {
@@ -8972,7 +8975,7 @@
             else if (p.R1 != null) c.push({ param: 'R1', label: 'R₁ (adjust to balance)', min: 1, max: 1000, step: 1, unit: 'Ω' });
             return c;
         },
-        animate: { param: 'at', end: p => (p.at != null ? 8 : 0), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : (p.view || 'cell') === 'bridge' ? 10 : 8), label: 't' },
         tappable: p => (p.view || 'cell') === 'cell',
         act(p, a) { const [k, v] = a.split(':'); return k === 'design' ? Object.assign({}, p, { design: v }) : null; },
         compute: condFacts,
@@ -9009,17 +9012,57 @@
                 }
                 return svgWrap(id, W, H, s, label || 'Two different types of conductivity cells');
             }
-            // the bridge
-            const H = live ? 500 : 440, T = [300, 60], Lp = [140, 220], Rp = [460, 220], B = [300, 380], R1 = f.R1;
+            // the bridge, told as a story: AC splits into two paths, each middle point sits at some potential, current
+            // crosses the detector while they differ (a tone), turning R₁ brings them level, silence gives R₂ and then κ
+            const H = live ? 620 : 470, T = [300, 70], Lp = [130, 230], Rp = [470, 230], B = [300, 390], R1 = f.R1, R2 = f.R_ohm, play = p.at != null;
+            const VL = 100 / (R2 + 100), VR = 100 / (R1 + 100), dV = VL - VR, amp = clamp(Math.abs(dV) * 2.5, 0, 1), quiet = f.balanced;
+            const IL = 1 / (R2 + 100), IR = 1 / (R1 + 100), Im = Math.max(IL, IR), ac = play ? Math.sin(t * Math.PI * 1.5) : 0;
+            const along = (pts, u) => { const L = []; let tot = 0; for (let k = 1; k < pts.length; k++) { const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); L.push(d); tot += d; }
+                let r = ((u % 1) + 1) % 1 * tot; for (let k = 0; k < L.length; k++) { if (r <= L[k]) { const q = r / L[k]; return [pts[k][0] + (pts[k + 1][0] - pts[k][0]) * q, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * q]; } r -= L[k]; } return pts[pts.length - 1]; };
+            // charges in a wire surge back and forth with the AC; the swing is bigger where more current flows
+            const surge = (pts, n, a, col) => { let g = ''; for (let k = 0; k < n; k++) { const [x, y] = along(pts, (k + 0.5) / n + a * ac * 0.45 / n); g += circle(x, y, 4, col, '#92400E', 0.6); } return g; };
             let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
-            s += LS_DRAW.resistor({ x1: T[0], y1: T[1], x2: Rp[0], y2: Rp[1], text: `R₁ ${live ? num(R1, 0) + ' Ω' : ''}`, dx: 40, dy: -8 }) + LS_DRAW.resistor({ x1: Rp[0], y1: Rp[1], x2: B[0], y2: B[1], text: 'R₃ 100 Ω', dx: 44, dy: 10 }) + LS_DRAW.resistor({ x1: Lp[0], y1: Lp[1], x2: B[0], y2: B[1], text: 'R₄ 100 Ω', dx: -44, dy: 10 });
-            s += `<g data-figpart="${id}:R2">${kit.wire([T, [220, 140]])}${kit.wire([[220, 140], Lp])}${circle(220, 140, 22, '#E9D5FF', BK.ink, 1.4)}${tx(220, 136, 'cell', { size: 12, anchor: 'middle', weight: 700 })}${tx(220, 150, 'R₂', { size: 11, anchor: 'middle' })}</g>`;
-            s += line(Lp[0], Lp[1], 280, 220, '#1F2937', 2) + line(320, 220, Rp[0], Rp[1], '#1F2937', 2);
-            const off = f.off, amp = live ? clamp(Math.abs(off), 0, 1) : 0;
-            s += `<g data-figpart="${id}:detector">${circle(300, 220, 20, '#E9D5FF', BK.ink, 1.4)}${tx(300, 226, 'P', { size: 16, anchor: 'middle', weight: 700 })}`;
-            if (amp > 0.03) for (let k = 1; k <= 3; k++) s += `<path d="M${320 + k * 8},${210 - k * 4} q${6 + k * 2},${10 + k * 4} 0,${20 + k * 8}" style="fill:none;stroke:${C.plus}" stroke-width="2" opacity="${num(Math.min(1, amp * 2) * (1 - k * 0.2), 2)}"/>`;
-            s += '</g>' + kit.wire([B, [300, 420], [260, 420]]) + kit.wire([T, [300, 30], [560, 30], [560, 420], [340, 420]]) + `${circle(300, 420, 16, '#FFFFFF', '#374151', 1.4)}${tx(300, 425, '~', { size: 16, anchor: 'middle' })}` + tx(300, 452, 'AC source (550–5000 Hz)', { size: 13, anchor: 'middle' });
-            if (live) s += tx(20, 476, f.balanced ? `Silent: balanced. R₂ = R₁R₄/R₃ = ${num(R1, 0)} Ω, so κ = G*/R₂ = ${num(f.kappa_S_per_cm, 4)} S cm⁻¹.` : `The detector sounds: R₁R₄/R₃ ≠ R₂. Slide R₁ ${off > 0 ? 'down' : 'up'} until it is silent.`, { size: 15, weight: 700, color: f.balanced ? C.green : C.plus });
+            s += LS_DRAW.resistor({ x1: T[0], y1: T[1], x2: Rp[0], y2: Rp[1], text: `R₁ ${live ? num(R1, 0) + ' Ω' : ''}`, dx: 66, dy: 12 }) + LS_DRAW.resistor({ x1: Rp[0], y1: Rp[1], x2: B[0], y2: B[1], text: 'R₃ 100 Ω', dx: 44, dy: 10 }) + LS_DRAW.resistor({ x1: Lp[0], y1: Lp[1], x2: B[0], y2: B[1], text: 'R₄ 100 Ω', dx: -44, dy: 10 });
+            s += `<g data-figpart="${id}:R1">${arrowTo(352, 196, 414, 120, C.val, 2, 9)}${tx(418, 112, 'turn me', { size: 12, color: C.val, weight: 700 })}</g>`;
+            // the conductivity cell itself is the fourth arm, R₂: two Pt plates in the solution, ions shuttling with the AC
+            const cx0 = 182, cy0 = 128;
+            let cell = kit.wire([T, [228, 112], [228, 124]]) + kit.wire([[204, 124], [204, 112], [168, 112], Lp]);
+            cell += `<rect x="${cx0}" y="${cy0}" width="68" height="50" rx="6" style="fill:rgba(150,210,245,.6);stroke:#374151" stroke-width="1.4"/><rect x="200" y="122" width="8" height="46" style="fill:#9CA3AF;stroke:#111827"/><rect x="224" y="122" width="8" height="46" style="fill:#9CA3AF;stroke:#111827"/>`;
+            const RI = rnd(21); for (let k = 0; k < 4; k++) { const cat = k % 2 === 0, x = 212 + RI() * 8 + (play ? ac * 5 * (cat ? 1 : -1) : 0), y = 136 + k * 9; cell += circle(x, y, 3.6, cat ? '#C4B5FD' : '#86EFAC', '#374151', 0.6); }
+            s += `<g data-figpart="${id}:R2">${cell}${tx(cx0 + 34, 196, 'cell = R₂', { size: 13, anchor: 'middle', weight: 700, color: '#6D28D9' })}${tx(cx0 + 34, 210, live ? `(${num(f.c_M, 3)} M KCl)` : '', { size: 11, anchor: 'middle', color: C.pencil })}</g>`;
+            // the detector across the middle: headphones that sound while the two middle points differ
+            s += line(Lp[0], Lp[1], 278, 230, '#1F2937', 2) + line(322, 230, Rp[0], Rp[1], '#1F2937', 2);
+            s += `<g data-figpart="${id}:detector">${circle(300, 230, 22, quiet ? '#DCFCE7' : '#FFFFFF', BK.ink, 1.4)}<path d="M290,236 v-6 a10,10 0 0 1 20,0 v6" style="fill:none;stroke:${BK.ink}" stroke-width="2"/><rect x="287" y="233" width="6" height="9" rx="2" style="fill:${BK.ink}"/><rect x="307" y="233" width="6" height="9" rx="2" style="fill:${BK.ink}"/>`;
+            if (live && amp > 0.03) for (let k = 1; k <= 3; k++) { const o = num(Math.min(1, amp * 1.6) * (1 - k * 0.22) * (play ? 0.6 + 0.4 * Math.abs(ac) : 1), 2);
+                s += `<path d="M${322 + k * 7},${220 - k * 4} q${5 + k * 2},${10 + k * 4} 0,${20 + k * 8}" style="fill:none;stroke:${C.plus}" stroke-width="2" opacity="${o}"/><path d="M${278 - k * 7},${220 - k * 4} q${-5 - k * 2},${10 + k * 4} 0,${20 + k * 8}" style="fill:none;stroke:${C.plus}" stroke-width="2" opacity="${o}"/>`; }
+            s += tx(300, 272, !live ? 'detector' : quiet ? 'silent' : amp > 0.5 ? 'loud tone' : 'faint tone', { size: 13, anchor: 'middle', weight: 700, color: !live ? BK.ink : quiet ? C.green : C.plus }) + '</g>';
+            s += kit.wire([B, [300, 420], [282, 420]]) + kit.wire([T, [300, 40], [575, 40], [575, 420], [318, 420]]) + `${circle(300, 420, 16, '#FFFFFF', '#374151', 1.4)}${tx(300, 425, '~', { size: 16, anchor: 'middle' })}` + tx(300, 452, 'AC source (550–5000 Hz)', { size: 13, anchor: 'middle' });
+            if (live) {
+                // the potential of each middle point, as a gauge: equal gauges mean nothing crosses the detector
+                const gauge = (x, v, name, jx) => `<g data-figpart="${id}:potential">${kit.wire([[jx, 230], [x + (x < 300 ? 18 : -18), 230]]).replace(/stroke-width="[^"]*"/, 'stroke-width="0.8" stroke-dasharray="3 3"')}<rect x="${x - 9}" y="170" width="18" height="120" rx="3" style="fill:#FFFFFF;stroke:#374151"/><rect x="${x - 9}" y="${num(290 - 120 * v, 1)}" width="18" height="${num(120 * v, 1)}" rx="3" style="fill:${quiet ? '#86EFAC' : '#FCD34D'}"/>${tx(x, 162, name, { size: 12, anchor: 'middle', weight: 700 })}${tx(x, 306, `${num(v, 2)} V₀`, { size: 12, anchor: 'middle', color: C.val, weight: 700 })}</g>`;
+                s += gauge(40, VL, 'left', Lp[0]) + gauge(540, VR, 'right', Rp[0]);
+                s += tx(300, 296, quiet ? 'left = right: nothing crosses' : `left ${dV > 0 ? '>' : '<'} right: current crosses`, { size: 12, anchor: 'middle', color: C.pencil });
+                if (play) {
+                    const nL = Math.max(2, Math.round(7 * IL / Im)), nR = Math.max(2, Math.round(7 * IR / Im));
+                    s += `<g data-figpart="${id}:current">${surge([T, [228, 112], [168, 112], Lp, B], 8, IL / Im, '#FBBF24')}${surge([T, Rp, B], 8, IR / Im, '#FBBF24')}${surge([B, [300, 420]], 1, 1, '#FBBF24')}`;
+                    if (!quiet) s += surge([[154, 230], [276, 230]], 3, amp * Math.sign(dV), '#F97316') + surge([[324, 230], [446, 230]], 3, amp * Math.sign(dV), '#F97316');
+                    s += '</g>';
+                }
+                // the R₁ scale: where the knob is and where the silence is
+                const sx = r => 60 + 480 * Math.log10(clamp(r, 1, 1000)) / 3;
+                s += `<g data-figpart="${id}:scale">${line(60, 584, 540, 584, '#374151', 1.6)}`;
+                [1, 10, 100, 1000].forEach(r => { s += line(sx(r), 579, sx(r), 589, '#374151', 1.2) + tx(sx(r), 604, `${r}`, { size: 11, anchor: 'middle', color: C.pencil }); });
+                s += `<rect x="${num(sx(R2 * 0.97), 1)}" y="576" width="${num(sx(R2 * 1.03) - sx(R2 * 0.97), 1)}" height="16" style="fill:#86EFAC"/>${tx(sx(R2), 572, `silent at ${num(R2, 0)} Ω`, { size: 12, anchor: 'middle', color: C.green, weight: 700 })}`;
+                s += `<path d="M${num(sx(R1), 1)},594 l-6,10 h12 Z" style="fill:${C.val}"/>${tx(60, 568, 'R₁ scale (Ω)', { size: 11, color: C.pencil })}</g>`;
+                const steps = [
+                    ['1. AC current surges back and forth. At the top it splits into two paths:', 'left through the cell (R₂) and R₄, right through R₁ and R₃. (AC, so nothing is electrolysed.)'],
+                    ['2. Each path drops the voltage; the gauges show the two middle points.', `They differ (${num(VL, 2)} vs ${num(VR, 2)} V₀), so current crosses the detector: you hear a tone.`],
+                    ['3. Turn R₁. The right gauge moves towards the left one and the tone gets fainter.', `R₁ is now ${num(R1, 0)} Ω.`],
+                    [`4. Silent: both middle points are level, so R₂ = R₁R₄/R₃ = ${num(R1, 0)} × 100/100 = ${num(R1, 0)} Ω.`, `Then κ = G*/R₂ = ${num(f.cell_constant_per_cm, 2)} cm⁻¹ / ${num(R1, 0)} Ω = ${num(f.kappa_S_per_cm, 4)} S cm⁻¹.`]];
+                const st = play ? (t < 2 ? 0 : t < BR_SWEEP[0] + 0.5 ? 1 : quiet ? 3 : 2) : quiet ? 3 : -1;
+                if (st >= 0) steps[st].forEach((ln, k) => { s += tx(20, 492 + k * 22, ln, { size: k ? 13 : 14, weight: k ? 400 : 700, color: k ? BK.ink : st === 3 ? C.green : BK.ink }); });
+                else s += tx(20, 492, `The detector sounds: R₁R₄/R₃ ≠ R₂. Slide R₁ ${f.off > 0 ? 'down' : 'up'} until it is silent, or press Play.`, { size: 14, weight: 700, color: C.plus });
+            }
             return svgWrap(id, W, H, s, label || 'Arrangement for measurement of resistance of a solution of an electrolyte');
         }
     });
