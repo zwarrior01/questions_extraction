@@ -1,0 +1,488 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "74482fa9-1.4",
+ "status": "draft",
+ "generated_on": "2026-10-30",
+ "reading_level": "class12-neet",
+ "language": "en",
+ "source": "NCERT Chemistry Class 12, Chapter 1 (Solutions), Section 1.4",
+ "chapter": {
+  "id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+  "name": "Solutions",
+  "number": 1,
+  "subject": "Chemistry 1",
+  "class": 12,
+  "unit": null
+ },
+ "topic": {
+  "id": "8bda80c8-f494-425e-b5a3-6d4296c0f183",
+  "number": "1.4",
+  "name": "Vapour Pressure of Liquid Solutions"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "vapour-pressure-of-liquid-liquid-solutio-partial": {
+   "label": "Partial and total vapour pressures",
+   "block": "partial-total",
+   "tip": "Apply Raoult’s law separately, then add partial pressures."
+  },
+  "vapour-pressure-of-liquid-liquid-solutio-composition": {
+   "label": "Liquid versus vapour composition",
+   "block": "vapour-fractions",
+   "tip": "Use liquid mole fractions in Raoult’s law and vapour fractions in Dalton’s law."
+  },
+  "vapour-pressure-of-liquid-liquid-solutio-calculation": {
+   "label": "Binary mixture calculation",
+   "block": "example-1-5",
+   "tip": "Convert masses to moles before calculating liquid composition."
+  },
+  "raoult-s-law-as-a-special-case-of-henry-forms": {
+   "label": "Common pressure–composition form",
+   "block": "law-table",
+   "tip": "Both laws are proportional relations at fixed temperature."
+  },
+  "raoult-s-law-as-a-special-case-of-henry-constant": {
+   "label": "Special-case constant",
+   "block": "special-case",
+   "tip": "Raoult’s law has $K_H=p_i^0$."
+  },
+  "vapour-pressure-of-solutions-of-solids-i-nonvolatility": {
+   "label": "Only solvent contributes vapour",
+   "block": "solvent-law",
+   "tip": "Set solute vapour contribution to zero for a nonvolatile solute."
+  },
+  "vapour-pressure-of-solutions-of-solids-i-lowering": {
+   "label": "Solvent escape and pressure lowering",
+   "block": "surface-explanation",
+   "tip": "Adding solute reduces solvent escaping tendency."
+  },
+  "vapour-pressure-of-solutions-of-solids-i-number": {
+   "label": "Particle quantity rather than identity",
+   "block": "particle-number",
+   "tip": "Compare equal moles in equal solvent amounts, not equal masses."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "vapour-pressure-of-liquid-liquid-solutio",
+   "id": "3f419bc2-7651-4de8-a90d-e0f9e264fcf7",
+   "name": "Vapour Pressure of Liquid- Liquid Solutions",
+   "blocks": [
+    {
+     "id": "volatile-equilibrium",
+     "type": "para",
+     "level": "core",
+     "text": "Liquid solutions can contain gaseous, liquid or solid solutes; the solvent is generally volatile. Two volatile liquids in a closed vessel establish **liquid–vapour equilibrium**. Each liquid component contributes a partial pressure, and its contribution depends on its mole fraction in the liquid."
+    },
+    {
+     "id": "raoult-law",
+     "type": "definition",
+     "level": "core",
+     "term": "Raoult’s law",
+     "text": "At a fixed temperature, the partial vapour pressure of each component of a solution is equal to the vapour pressure of the pure component multiplied by its mole fraction in the liquid.",
+     "latex": "p_i=x_ip_i^0",
+     "quick": "Raoult’s law uses the component’s liquid-phase mole fraction."
+    },
+    {
+     "id": "partial-total",
+     "type": "para",
+     "level": "core",
+     "text": "The {{chem12-01-fig-1-3.p1|partial pressure of component 1}} is $p_1=x_1p_1^0$, and the {{chem12-01-fig-1-3.p2|partial pressure of component 2}} is $p_2=x_2p_2^0$. Dalton’s law gives the {{chem12-01-fig-1-3.total|total vapour pressure}} as $p_{\\rm total}=p_1+p_2$. The pure-component pressures must be taken at the same temperature as the solution.",
+     "concepts": [
+      "vapour-pressure-of-liquid-liquid-solutio-partial"
+     ]
+    },
+    {
+     "id": "blk-chem12-01-fig-1-3",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-3",
+     "tool": "raoult",
+     "params": {
+      "view": "ideal",
+      "x2": 0.3
+     },
+     "caption": "Slide $x_2$. Read each partial pressure and their sum. The pure-component values are 200 and 415 mmHg at 298 K for chloroform and dichloromethane."
+    },
+    {
+     "id": "total-derivation",
+     "type": "derivation",
+     "level": "core",
+     "title": "Total pressure of a binary ideal solution",
+     "given": "Use $x_1+x_2=1$ at fixed temperature.",
+     "steps": [
+      {
+       "latex": "p_{\\rm total}=x_1p_1^0+x_2p_2^0",
+       "why": "Add the two partial pressures."
+      },
+      {
+       "latex": "p_{\\rm total}=(1-x_2)p_1^0+x_2p_2^0",
+       "why": "Replace the first liquid mole fraction by one minus the second."
+      },
+      {
+       "latex": "p_{\\rm total}=p_1^0+(p_2^0-p_1^0)x_2",
+       "why": "Collect terms in the second mole fraction."
+      }
+     ],
+     "result": "p_{\\rm total}=p_1^0+(p_2^0-p_1^0)x_2",
+     "quick": "Total vapour pressure varies linearly between the pure-component pressures."
+    },
+    {
+     "id": "volatility",
+     "type": "para",
+     "level": "core",
+     "text": "The {{chem12-01-fig-1-3.total|total}} pressure lies between the two pure-liquid vapour pressures. It increases as the proportion of the more volatile component increases. A component with higher pure vapour pressure contributes more strongly to the vapour than its liquid mole fraction alone would suggest."
+    },
+    {
+     "id": "vapour-fractions",
+     "type": "formula",
+     "level": "core",
+     "name": "Vapour-phase composition",
+     "latex": "p_i=y_ip_{\\rm total},\\qquad y_i=\\frac{p_i}{p_{\\rm total}}",
+     "where": [
+      [
+       "$x_i$",
+       "Liquid mole fraction"
+      ],
+      [
+       "$y_i$",
+       "Vapour mole fraction"
+      ],
+      [
+       "$p_i$",
+       "Partial vapour pressure"
+      ]
+     ],
+     "quick": "Use $x_i$ for liquid composition and $y_i$ for vapour composition.",
+     "concepts": [
+      "vapour-pressure-of-liquid-liquid-solutio-composition"
+     ]
+    },
+    {
+     "id": "example-1-5",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.5: mix 25.5 g chloroform and 40 g dichloromethane at 298 K. Pure vapour pressures are 200 and 415 mmHg; molar masses are 119.5 and $85\\,\\mathrm{g\\,mol^{-1}}$. Find total pressure and vapour composition.",
+     "steps": [
+      "$n_1=25.5/119.5\\approx0.213\\,\\mathrm{mol}$ and $n_2=40/85\\approx0.47\\,\\mathrm{mol}$.",
+      "$x_1=0.213/(0.213+0.47)\\approx0.312$ and $x_2=0.688$.",
+      "$p_{\\rm total}=200+(415-200)(0.688)=347.9\\,\\mathrm{mmHg}$.",
+      "$p_1=200(0.312)=62.4\\,\\mathrm{mmHg}$; $p_2=415(0.688)=285.5\\,\\mathrm{mmHg}$.",
+      "$y_1=62.4/347.9\\approx0.18$ and $y_2=285.5/347.9\\approx0.82$. The vapour is enriched in the more volatile dichloromethane."
+     ],
+     "concepts": [
+      "vapour-pressure-of-liquid-liquid-solutio-calculation"
+     ]
+    },
+    {
+     "id": "liquid-vapour",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Quantity",
+      "Liquid phase",
+      "Vapour phase"
+     ],
+     "rows": [
+      [
+       "Composition symbol",
+       "$x_i$",
+       "$y_i$"
+      ],
+      [
+       "Relation to partial pressure",
+       "$p_i=x_ip_i^0$",
+       "$p_i=y_ip_{\\rm total}$"
+      ],
+      [
+       "Chloroform fraction in Example 1.5",
+       "0.312",
+       "0.18"
+      ],
+      [
+       "Dichloromethane fraction in Example 1.5",
+       "0.688",
+       "0.82"
+      ]
+     ],
+     "title": "Liquid and vapour compositions differ"
+    },
+    {
+     "id": "phase-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Substituting the vapour mole fraction into $p_i=x_ip_i^0$ confuses two phases. Raoult’s law uses liquid mole fraction; Dalton’s law gives vapour mole fraction from partial pressure divided by {{chem12-01-fig-1-3.total|total}} pressure.",
+     "quick": "Liquid: $p_i=x_ip_i^0$; vapour: $p_i=y_ip_{\\rm total}$."
+    },
+    {
+     "id": "check-liquid",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-liquid-q1",
+       "q": "Which fraction is used in Raoult’s law $p_i=x_ip_i^0$?",
+       "options": [
+        "The liquid mole fraction",
+        "The mass fraction in vapour",
+        "The vapour mole fraction",
+        "The solvent volume fraction"
+       ],
+       "answer": 0,
+       "why": "Raoult’s law relates a component’s partial pressure to its liquid mole fraction."
+      },
+      {
+       "id": "check-liquid-q2",
+       "q": "Why is dichloromethane enriched in the vapour in Example 1.5?",
+       "options": [
+        "Its pure vapour pressure is lower",
+        "Its liquid fraction must be one",
+        "It contributes no vapour",
+        "Its pure vapour pressure is higher"
+       ],
+       "answer": 3,
+       "why": "Its pure vapour pressure is 415 mmHg, compared with 200 mmHg for chloroform."
+      }
+     ],
+     "explain": {
+      "prompt": "Derive total vapour pressure and explain how vapour composition is found.",
+      "key_points": [
+       "Raoult’s law gives each partial pressure as liquid mole fraction times pure-component vapour pressure.",
+       "Dalton’s law adds the partial pressures.",
+       "Using $x_1=1-x_2$ gives a linear expression for total pressure.",
+       "Divide each partial pressure by total pressure to obtain its vapour mole fraction."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "raoult-s-law-as-a-special-case-of-henry-",
+   "id": "53cdd425-d3ad-4a6a-ae76-af6af45e7294",
+   "name": "Raoult’s Law as a special case of Henry’s Law",
+   "blocks": [
+    {
+     "id": "law-comparison",
+     "type": "para",
+     "level": "core",
+     "text": "Henry’s law and Raoult’s law both make the partial pressure proportional to the dissolved component’s mole fraction at fixed temperature. Their proportionality constants are written differently."
+    },
+    {
+     "id": "law-table",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Law",
+      "Pressure relation",
+      "Constant"
+     ],
+     "rows": [
+      [
+       "Henry’s law",
+       "$p=K_Hx$",
+       "$K_H$"
+      ],
+      [
+       "Raoult’s law",
+       "$p_i=x_ip_i^0$",
+       "Pure-component vapour pressure $p_i^0$"
+      ]
+     ],
+     "title": "The same mathematical form",
+     "concepts": [
+      "raoult-s-law-as-a-special-case-of-henry-forms"
+     ]
+    },
+    {
+     "id": "special-case",
+     "type": "para",
+     "level": "core",
+     "text": "**Raoult’s law is a special case of Henry’s law** when the Henry’s-law constant equals the pure-component vapour pressure. Substituting $K_H=p_i^0$ into $p=K_Hx$ gives the Raoult form.",
+     "concepts": [
+      "raoult-s-law-as-a-special-case-of-henry-constant"
+     ]
+    },
+    {
+     "id": "check-special",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-special-q1",
+       "q": "Raoult’s law has the Henry’s-law form when",
+       "options": [
+        "$K_H=0$",
+        "$K_H=x_i$",
+        "$K_H=p_i^0$",
+        "$K_H=p_{\\rm total}$"
+       ],
+       "answer": 2,
+       "why": "The proportionality constant in Raoult’s law is the pure-component vapour pressure."
+      },
+      {
+       "id": "check-special-q2",
+       "q": "What do both laws relate at fixed temperature?",
+       "options": [
+        "Partial pressure and dissolved mole fraction",
+        "Solute mass and solvent volume",
+        "Total pressure and solution mass",
+        "Temperature and molality"
+       ],
+       "answer": 0,
+       "why": "Both laws express proportionality between partial pressure and mole fraction."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain Raoult’s law as a special case of Henry’s law.",
+      "key_points": [
+       "Henry’s law is $p=K_Hx$.",
+       "Raoult’s law is $p_i=x_ip_i^0$.",
+       "Both are proportional relations at fixed temperature.",
+       "Setting $K_H=p_i^0$ makes the forms identical."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "vapour-pressure-of-solutions-of-solids-i",
+   "id": "649ba3f7-2372-403c-a9b9-4b6b538c9c4a",
+   "name": "Vapour Pressure of Solutions of Solids in Liquids",
+   "blocks": [
+    {
+     "id": "solid-liquid-examples",
+     "type": "para",
+     "level": "core",
+     "text": "Solutions of solids in liquids include sodium chloride, glucose, urea or sucrose in water, and iodine or sulfur in carbon disulfide. In the nonvolatile-solute case, the solute contributes no vapour. Only the solvent contributes to the vapour pressure."
+    },
+    {
+     "id": "surface-explanation",
+     "type": "para",
+     "level": "core",
+     "text": "At fixed temperature, a pure solvent establishes equilibrium with its vapour. Adding a nonvolatile solute reduces the solvent’s escaping tendency: solute particles occupy some surface positions that would otherwise contain solvent molecules. Fewer solvent molecules escape, so the equilibrium vapour pressure falls.",
+     "concepts": [
+      "vapour-pressure-of-solutions-of-solids-i-lowering"
+     ]
+    },
+    {
+     "id": "blk-chem12-01-fig-1-4",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-4",
+     "tool": "raoult",
+     "params": {
+      "view": "surface",
+      "at": 0
+     },
+     "caption": "Press Play. Compare solvent molecules escaping from a pure solvent with the reduced escape from a solution whose surface also contains nonvolatile solute particles."
+    },
+    {
+     "id": "particle-number",
+     "type": "para",
+     "level": "core",
+     "text": "Vapour-pressure lowering depends on the quantity of solute particles rather than their chemical identity. Equal moles of urea or sucrose in equal amounts of water produce similar lowering. This dependence on particle number leads to colligative properties.",
+     "concepts": [
+      "vapour-pressure-of-solutions-of-solids-i-number"
+     ]
+    },
+    {
+     "id": "solvent-law",
+     "type": "formula",
+     "level": "core",
+     "name": "Vapour pressure with a nonvolatile solute",
+     "latex": "p_1=x_1p_1^0",
+     "quick": "Only solvent contributes vapour when the solute is nonvolatile.",
+     "concepts": [
+      "vapour-pressure-of-solutions-of-solids-i-nonvolatility"
+     ]
+    },
+    {
+     "id": "solvent-line",
+     "type": "para",
+     "level": "core",
+     "text": "The {{chem12-01-fig-1-5.p1|solvent partial pressure}} is proportional to solvent mole fraction. It is zero at $x_1=0$ and equals $p_1^0$ at $x_1=1$. In the nonvolatile-solute case the solute partial pressure is zero, so total pressure equals solvent pressure. The interactive companion uses the two-volatile-component case: its {{chem12-01-fig-1-5.p2|second-component partial pressure}} and {{chem12-01-fig-1-5.total|total pressure}} follow the binary relations introduced above."
+    },
+    {
+     "id": "blk-chem12-01-fig-1-5",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-5",
+     "tool": "raoult",
+     "params": {
+      "view": "ideal",
+      "x2": 0.5
+     },
+     "caption": "Slide $x_2$ in the two-component companion and follow the solvent partial pressure. For a nonvolatile solute, only the solvent pressure contributes."
+    },
+    {
+     "id": "nonvolatile-steps",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "The solute contributes no vapour.",
+      "The solvent mole fraction is reduced.",
+      "Solvent vapour pressure becomes $x_1p_1^0$, below the pure-solvent value."
+     ],
+     "title": "Why vapour pressure is lowered"
+    },
+    {
+     "id": "check-nonvolatile",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-nonvolatile-q1",
+       "q": "For a binary solution with a nonvolatile solute, what contributes to vapour pressure?",
+       "options": [
+        "Only solute",
+        "Equal contributions from both components",
+        "Neither component",
+        "Only solvent"
+       ],
+       "answer": 3,
+       "why": "The nonvolatile solute contributes no vapour; pressure is $p_1=x_1p_1^0$."
+      },
+      {
+       "id": "check-nonvolatile-q2",
+       "q": "Equal moles of urea and sucrose in separate equal water amounts produce similar lowering because",
+       "options": [
+        "Their molecular identities are identical",
+        "The dissolved particle amounts are equal",
+        "Their masses must be equal",
+        "Their pure vapour pressures are equal"
+       ],
+       "answer": 1,
+       "why": "The lowering depends on particle quantity rather than solute identity."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why a nonvolatile solute lowers solvent vapour pressure.",
+      "key_points": [
+       "The nonvolatile solute does not contribute vapour.",
+       "Its presence reduces solvent escaping tendency.",
+       "Solvent pressure follows $p_1=x_1p_1^0$.",
+       "The lowering depends on dissolved particle amount rather than chemical identity."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "For each volatile component, $p_i=x_ip_i^0$ at fixed temperature.",
+  "Total vapour pressure is the sum of component partial pressures.",
+  "A binary ideal solution has total pressure linear in liquid composition.",
+  "Vapour fractions follow $y_i=p_i/p_{\\rm total}$.",
+  "The more volatile component is enriched in the vapour.",
+  "Raoult’s law is the Henry’s-law case $K_H=p_i^0$.",
+  "A nonvolatile solute lowers solvent vapour pressure; only solvent contributes vapour.",
+  "Pressure lowering depends on dissolved particle amount rather than solute identity."
+ ]
+}
