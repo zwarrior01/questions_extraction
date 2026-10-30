@@ -1,6 +1,6 @@
 # Class 10 Mathematics — Real Numbers
 
-This text edition accompanies the JSON notes and live maths figures. See [the review report](REPORT.md) for validation and source/tool limits.
+This text edition accompanies the JSON notes and live maths figures. See [the review report](REPORT.md) for validation and source notes.
 
 
 ## 1.1 Introduction
@@ -77,11 +77,7 @@ Multiplying primes produces integers, and a prime may be used repeatedly. There 
 | $2^3\times3\times7^3$ | 8232 |
 | $2^2\times3\times7\times11\times23$ | 21252 |
 
-A **factor tree** starts from an integer and splits it into factors, continuing until the factors are prime. For $8232$, the repeated prime factors gather into $2^3\times3\times7^3$. Different splits can produce the same collection of primes; a tree is a method of finding factors, not a new factorisation rule.
-
-**rn-8232-tree**
-
-Play: prime leaves stop splitting, then gather into powers. Tap “split another way” and watch the shape change while the prime factors remain the same.
+A **factor tree** starts from an integer and splits it into factors, continuing until the factors are prime. For $32760$, the repeated prime factors gather into $2^3\times3^2\times5\times7\times13$. Different splits can produce the same collection of primes; a tree is a method of finding factors, not a new factorisation rule.
 
 **Worked example**
 
@@ -92,6 +88,10 @@ Factor $32760$ into primes, following successive divisions.
 3. $4095=3\times1365$ and $1365=3\times455$.
 4. $455=5\times91$ and $91=7\times13$.
 5. The prime leaves are $2,2,2,3,3,5,7,13$, giving $32760=2^3\times3^2\times5\times7\times13$.
+
+**rn-32760-tree**
+
+Play: follow the successive smallest-prime splits of 32760. Watch the prime leaves stop splitting and gather into powers; tap “split another way” to compare a different tree with the same primes.
 
 **Theorem 1.1: Fundamental Theorem of Arithmetic** — Every composite number can be expressed as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur.
 
@@ -110,6 +110,10 @@ Verify the stated prime factorisation of $123456789$.
 3. For $3607$, the prime candidates are $2,3,5,7,11,13,17,19,23$ and $29,31,37,41,43,47,53,59$; none divides it.
 4. For $3803$, test the same candidates and also $61$; none divides it.
 5. Therefore $123456789=3^2\times3607\times3803$, with the primes in nondecreasing order.
+
+**rn-123456789-tree**
+
+Play: watch 123456789 split until the two copies of 3 and the primes 3607 and 3803 remain. At the end, the repeated copies of 3 gather into a power.
 
 An equivalent result occurs in **Euclid’s Elements, Book IX, Proposition 14**. The first correct proof is credited to **Carl Friedrich Gauss (1777–1855)** in **Disquisitiones Arithmeticae**. Gauss is historically known by the epithet “Prince of Mathematicians”.
 
@@ -164,6 +168,10 @@ Example 4: find the HCF and LCM of 6, 72 and 120.
 2. The common primes with their smallest exponents give $\operatorname{HCF}(6,72,120)=2\times3=6$.
 3. The greatest powers of all occurring primes give $\operatorname{LCM}(6,72,120)=2^3\times3^2\times5=360$.
 4. Here $6\times72\times120=51840$, whereas $6\times360=2160$. The two-number product identity cannot be applied automatically to three numbers.
+
+**rn-6-72-120**
+
+Play: watch each prime move into the region shared by exactly the numbers that contain it. The factors in all three circles give HCF 6; all regions together give LCM 360.
 
 **Choose the primes and their powers separately**
 
@@ -248,6 +256,12 @@ That same prime occurs in the factorisation of the original integer.
 
 Result: $p\mid a^2\ \Longrightarrow\ p\mid a$
 
+Using the earlier factorisation $6=2\times3$, take $a=6$ and $p=2$. Squaring repeats the prime factors: $6^2=(2\times3)\times(2\times3)$. The prime 2 dividing the square was already a factor of 6. The written argument above proves this for any prime $p$, not just this illustration.
+
+**rn-prime-square**
+
+Play: watch the prime chips of 6 make two copies for its square. Follow the highlighted prime 2 back to the original chips; squaring has introduced no new prime.
+
 A **proof by contradiction** starts by assuming the opposite of the desired statement and derives an impossibility. To test the rationality of a positive square root, start with a ratio of integers and reduce it to $a/b$ in **lowest terms**. The positive integers $a,b$ then have no common factor greater than 1.
 
 **Theorem 1.3** — The number $\sqrt2$ is irrational.
@@ -282,6 +296,10 @@ This contradicts the assumption that numerator and denominator are coprime.
 
 Result: $\sqrt2\notin\mathbb Q$
 
+**rn-sqrt2-proof**
+
+Play: begin with coprime numerator and denominator bags. Watch the prime 2 be forced into both bags until the “nothing in common” condition breaks; compare each stage with the written $\sqrt2$ proof.
+
 **Worked example**
 
 Example 5: prove that $\sqrt3$ is irrational.
@@ -291,6 +309,10 @@ Example 5: prove that $\sqrt3$ is irrational.
 3. Write $a=3c$. Then $3b^2=(3c)^2=9c^2$, giving $b^2=3c^2$.
 4. Now $3\mid b^2$ gives $3\mid b$. Both $a$ and $b$ have factor 3, contradicting lowest terms.
 5. The rationality assumption is false, so $\sqrt3$ is irrational.
+
+**rn-sqrt3-proof**
+
+Play: follow the prime 3 into the numerator bag and then the denominator bag. Watch the common factor contradict lowest terms, as in the written $\sqrt3$ proof.
 
 **Combining a rational number with an irrational number**
 

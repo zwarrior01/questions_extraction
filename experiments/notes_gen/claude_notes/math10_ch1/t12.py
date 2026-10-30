@@ -4,10 +4,10 @@ BLOCKS=[
  P('building-from-primes','Multiplying primes produces integers, and a prime may be used repeatedly. There are infinitely many primes. The central question is whether every composite integer can be built from primes, and whether its prime factors are determined uniquely.'),
  T('prime-products',['Prime product','Integer'],[
  [r'$7\times11\times23$','1771'],[r'$3\times7\times11\times23$','5313'],[r'$2\times3\times7\times11\times23$','10626'],[r'$2^3\times3\times7^3$','8232'],[r'$2^2\times3\times7\times11\times23$','21252']],title='Building integers, with repeated prime factors allowed'),
- P('factor-tree-idea',r'A **factor tree** starts from an integer and splits it into factors, continuing until the factors are prime. For $8232$, the repeated prime factors gather into $2^3\times3\times7^3$. Different splits can produce the same collection of primes; a tree is a method of finding factors, not a new factorisation rule.'),
- maths_figure('rn-8232-tree','factor_tree',{'n':8232,'split':'smallest','at':0},'Play: prime leaves stop splitting, then gather into powers. Tap “split another way” and watch the shape change while the prime factors remain the same.'),
+ P('factor-tree-idea',r'A **factor tree** starts from an integer and splits it into factors, continuing until the factors are prime. For $32760$, the repeated prime factors gather into $2^3\times3^2\times5\times7\times13$. Different splits can produce the same collection of primes; a tree is a method of finding factors, not a new factorisation rule.'),
  EX('factor-32760','Factor $32760$ into primes, following successive divisions.',[
  r'$32760=2\times16380$.',r'$16380=2\times8190$ and $8190=2\times4095$.',r'$4095=3\times1365$ and $1365=3\times455$.',r'$455=5\times91$ and $91=7\times13$.',r'The prime leaves are $2,2,2,3,3,5,7,13$, giving $32760=2^3\times3^2\times5\times7\times13$.']),
+ maths_figure('rn-32760-tree','factor_tree',{'n':32760,'split':'smallest','at':0},'Play: follow the successive smallest-prime splits of 32760. Watch the prime leaves stop splitting and gather into powers; tap “split another way” to compare a different tree with the same primes.'),
  D('fundamental-theorem','Theorem 1.1: Fundamental Theorem of Arithmetic','Every composite number can be expressed as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur.',quick='Existence: every composite factors into primes. Uniqueness: only the order may differ.'),
  P('uniqueness-meaning',r'The products $2\times3\times5\times7$ and $3\times5\times7\times2$ are the same prime factorisation, because they contain the same primes with the same multiplicities. Sorting primes in nondecreasing order removes the remaining freedom of ordering. Repeated occurrences of a prime can then be combined as a power.'),
  FX('prime-power-form','An ordered prime representation',r'x=p_1\times p_2\times\dots\times p_n,\qquad p_1\le p_2\le\dots\le p_n','Order the prime factors, then collect repeated factors into powers.'),
@@ -17,6 +17,7 @@ BLOCKS=[
  r'For $3607$, the prime candidates are $2,3,5,7,11,13,17,19,23$ and $29,31,37,41,43,47,53,59$; none divides it.',
  r'For $3803$, test the same candidates and also $61$; none divides it.',
  r'Therefore $123456789=3^2\times3607\times3803$, with the primes in nondecreasing order.']),
+ maths_figure('rn-123456789-tree','factor_tree',{'n':123456789,'split':'smallest','at':0},'Play: watch 123456789 split until the two copies of 3 and the primes 3607 and 3803 remain. At the end, the repeated copies of 3 gather into a power.'),
  P('historical-note','An equivalent result occurs in **Euclid’s Elements, Book IX, Proposition 14**. The first correct proof is credited to **Carl Friedrich Gauss (1777–1855)** in **Disquisitiones Arithmeticae**. Gauss is historically known by the epithet “Prince of Mathematicians”.'),
  EX('example-1','Example 1: can $4^n$ end in zero for a natural number $n$?',[
  'A number ending in zero is divisible by five.',r'But $4^n=(2^2)^n=2^{2n}$ has only the prime factor 2.',
@@ -38,6 +39,7 @@ BLOCKS=[
  r'The common primes with their smallest exponents give $\operatorname{HCF}(6,72,120)=2\times3=6$.',
  r'The greatest powers of all occurring primes give $\operatorname{LCM}(6,72,120)=2^3\times3^2\times5=360$.',
  r'Here $6\times72\times120=51840$, whereas $6\times360=2160$. The two-number product identity cannot be applied automatically to three numbers.']),
+ maths_figure('rn-6-72-120','hcf_lcm',{'a':6,'b':72,'c':120,'at':0},'Play: watch each prime move into the region shared by exactly the numbers that contain it. The factors in all three circles give HCF 6; all regions together give LCM 360.'),
  T('hcf-lcm-comparison',['Decision','HCF','LCM'],[['Which primes?','Only those common to every number','Every prime appearing in any number'],['Which exponent?','Smallest among the given numbers','Greatest among the given numbers'],['Example: 6 and 20','2','60'],['Example: 6, 72 and 120','6','360']],title='Choose the primes and their powers separately'),
  TRAP('triple-product-trap',r'Using $\operatorname{HCF}\times\operatorname{LCM}$ as the product of three numbers is not a general rule. Example 4 gives different products. This does not mean equality is impossible for every triple; it means the two-number identity is not universal for triples.',quick='The familiar product identity is universal for two positive integers, not for three.'),
  CHK('check-factorisation',[

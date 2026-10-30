@@ -1,6 +1,6 @@
 # Class 10 Real Numbers: session-written notes
 
-Chapter: `cfdcaeb3-6a9e-47f8-a52b-060540f3fa68`. Topics 1.1–1.3 only. This follows the maths section of `CODEX_NOTES_HANDOFF.md` from `origin/main` at `d2abe3a`.
+Chapter: `cfdcaeb3-6a9e-47f8-a52b-060540f3fa68`. Topics 1.1–1.3 only. This follows the maths section of `CODEX_NOTES_HANDOFF.md` from `origin/main` at `323064d` (merged into this branch for the expanded trees, three-number HCF–LCM and prime proof tools).
 
 `build.py` is the adapted reference block-helper module; `author.py` reads the supplied topic/subtopic identities; `t11.py`, `t12.py`, and `t13.py` hold the handwritten notes. `run.py` writes the JSON without contacting a model, writing the database, or deploying.
 
