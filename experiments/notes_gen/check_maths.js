@@ -5,6 +5,7 @@ const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'math-core.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math2.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math3.js'));
 const P = F.math.plans;
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -209,5 +210,47 @@ for (let k = 0; k < 200; k++) {
     if (k < 10) { frames('fraction_bar', { a, b, c, d, mode: 'compare' }, 4.4, `fcmp ${a}/${b}`); frames('fraction_bar', { a, b, c, d, mode: 'add' }, 6.2, `fadd ${a}/${b}`); frames('fraction_bar', { a, b, mode: 'equivalent', k: 2 + (k % 5) }, 6, `feq ${a}/${b}`); }
 }
 ok(F.validate('fraction_bar', { a: 1, b: 4, c: 1, d: 2, mode: 'subtract' }).length > 0, 'subtract refuses a smaller first fraction');
+// Phase 3. Properties: both sides agree (subtract: they are opposites)
+['commutative_add', 'commutative_mul', 'associative_add', 'distributive', 'subtract'].forEach(law => {
+    for (let k = 0; k < 30; k++) {
+        const a = 1 + rnd(law === 'commutative_mul' ? 10 : 8), b = 1 + rnd(law === 'commutative_mul' ? 10 : 12), c = 1 + rnd(9);
+        if (law === 'subtract' && a === b) continue;
+        const r = F.compute('properties', { law, a, b, c });
+        ok(law === 'subtract' ? r.left === -r.right : r.left === r.right, `${law} ${a},${b},${c}`);
+        if (k < 6) frames('properties', { law, a, b, c }, 4.6, `${law} ${a},${b},${c}`);
+    }
+});
+// decimals: the digits rebuild the number; ×10ᵏ is right; the tenths form has the same value; comparisons
+for (let k = 0; k < 300; k++) {
+    const n = rnd(100000) / 1000, D = F.math3.decDigits(n);
+    ok(Math.abs(Object.entries(D).reduce((s2, [q, d]) => s2 + d * 10 ** +q, 0) - n) < 1e-9, `decimal digits ${n}`);
+    const sh = rnd(7) - 3, f = F.compute('decimal_place', { n, shift: sh || 1 });
+    ok(Math.abs(f.result - n * 10 ** (sh || 1)) < 1e-6, `shift ${n} by ${sh || 1}: ${f.result}`);
+    const [tn, td] = f.tenths_form.split('/').map(Number);
+    ok(Math.abs((td ? tn / td : tn) - n) < 1e-9 && (!td || /^10*$/.test(String(td))), `tenths form ${n}: ${f.tenths_form}`);
+    const m = rnd(100000) / 1000, cmp = F.compute('decimal_place', { n, vs: m }).sign;
+    ok(cmp === (n > m ? '>' : n < m ? '<' : '='), `compare ${n} ${m}`);
+    if (k < 8) { frames('decimal_place', { n }, 4.4, `dec ${n}`); frames('decimal_place', { n, shift: sh || 1 }, 6, `dec shift ${n}`); frames('decimal_place', { n, vs: m }, 5.4, `dec vs ${n}`); }
+}
+// ratio tape: the parts keep the ratio and the known amount
+for (let k = 0; k < 120; k++) {
+    const a = 1 + rnd(12), b = 1 + rnd(12), value = 1 + rnd(500), known = ['total', 'first', 'second', 'difference'][k % 4];
+    if (known === 'difference' && a === b) continue;
+    const f = F.compute('ratio_tape', { a, b, value, known });
+    ok(Math.abs(f.first * b - f.second * a) < 1e-6, `ratio ${a}:${b} keeps the ratio`);
+    const got = { total: f.first + f.second, first: f.first, second: f.second, difference: Math.abs(f.first - f.second) }[known];
+    ok(Math.abs(got - value) < 1e-6, `ratio ${a}:${b} ${known} ${value}: ${got}`);
+    if (k < 8) frames('ratio_tape', { a, b, value, known }, 5.4, `ratio ${a}:${b}`);
+}
+// double number line: the route reaches the target, and the answer keeps the ratio
+for (let k = 0; k < 150; k++) {
+    const a = 1 + rnd(200), b = 1 + rnd(100), target = 1 + rnd(150), on = k % 2 ? 'top' : 'bottom';
+    const kk = on === 'top' ? a : b, route = F.math3.dlRoute(kk, target);
+    const end = route.reduce((v, [op, x]) => (op === '÷' ? v / x : v * x), kk);
+    ok(Math.abs(end - target) < 1e-9, `route ${kk} → ${target}`);
+    const ans = F.compute('double_line', { a, b, target, on }).answer;
+    ok(Math.abs((on === 'top' ? ans / target : target / ans) - b / a) < 1e-3 * (b / a) + 1e-3, `double line ${a}:${b} target ${target} ${on}: ${ans}`);
+    if (k < 8) frames('double_line', { a, b, target, on }, 6, `dl ${a}:${b}`);
+}
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

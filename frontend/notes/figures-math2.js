@@ -577,6 +577,7 @@
         }
     });
 
-    F.math2 = { intPlan, linePlanInt, factorTree, vennPlan, primesOf, isPrime, withCommas, nameParts };
+    F.math2 = { intPlan, linePlanInt, factorTree, vennPlan, primesOf, isPrime, withCommas, nameParts,
+        kit: { spans, wrapParts, ph, gcd, lcm, op2, chip, pcol, PAIR, PAIRBG, POS, NEG } };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);
