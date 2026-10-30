@@ -146,6 +146,7 @@ https://claude.ai/artifact/Q9PG1uL33oKiwcG5xtt34w.
 | `algebra_tiles` | collecting like terms, expanding brackets, factorising |
 | `geometry` | angles, parallel lines, areas of parallelogram, triangle and circle, Pythagoras |
 | `mistake` | a common wrong step tested with a picture, next to the right one: use it in a `trap` |
+| `worked_steps` | a worked example played step by step with the scroll (use it through an example's `play`, below) |
 
 Rules for maths figures:
 - A figure block is `{"type": "figure", "fig_id": "<short id>", "tool": "<tool>", "params": {...}, "caption": "..."}`.
@@ -155,6 +156,16 @@ Rules for maths figures:
 - The caption says what to watch while it plays ("Play: the shared primes meet in the middle; their product is the
   HCF"). It does not restate a rule.
 - Worked examples still show their written working step by step. The figure shows why; it does not replace the steps.
+- Every maths worked example gets a `play` list: one entry per step, in order, `null` for a step that is words only,
+  or the picture for that step. The page then plays the steps one at a time as the reader scrolls, with the step's
+  picture moving under it; Quick revision and the text edition keep the written steps. Picture specs:
+  `{"eq": "5 - x = a/b", "solve": "x"}` (terms cross "=", as in `equation_steps`), `{"longdiv": [1, 7]}` (a fraction
+  as a decimal), `{"tool": "factor_tree", "params": {"n": 6}}` (any maths tool, without `at`). Example:
+  `{"type": "example", "problem": "...", "steps": ["Assume ...", "Get $x$ alone ...", "So ..."],
+  "play": [null, {"eq": "5 - x = a/b", "solve": "x"}, null]}`. Give a step a picture only when it calculates or
+  shows something; a factor tree or equation already shown by a figure just above can be left out.
+- Write fractions as `\dfrac{a}{b}` in running text and `\frac{a}{b}` in display maths, never `a/b`; write
+  "$p$ divides $a$" in words, not `p\mid a`.
 - Multiplication between numbers is written `×` (or with brackets), never with a dot: `2 × 3 × 5`, not `2·3·5`.
 - Maths figures need no `{{fig_id.part|words}}` links; the checker does not ask for them.
 - If a maths idea needs a tool that does not exist, or a tool cannot take the textbook's numbers, add an entry to

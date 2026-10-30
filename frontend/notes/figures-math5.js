@@ -341,6 +341,114 @@
         }
     });
 
+    /* ---- worked_steps: a worked example played step by step. Each step's words appear in turn; a step may carry a maths
+       picture (the same specs as the solution page: {eq, solve, strategy, mixed, blocked} | {longdiv: [a, b], places} |
+       {tool, params}) that plays under the steps while that step is the current one. Words may hold $…$ maths. */
+    const EQ = () => root.QXEqMotion || (inNode ? require('../shared/eqmotion.js') : null);
+    const LD = () => root.QXLongDiv || (inNode ? require('../shared/longdiv.js') : null);
+    const WS = { say: 1.4, lead: 0.6, eq: 1.6, ld: 1.4 };   // seconds: a words-only step, words before a picture, per move
+    const escH = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const texCache = new Map();
+    // words with $…$ maths: KaTeX when the page has it, the source as plain text otherwise (the node checks)
+    function wsText(s) {
+        if (texCache.has(s)) return texCache.get(s);
+        const K = root.katex;
+        const out = String(s).split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(part => {
+            const m = /^\$\$([^$]+)\$\$$/.exec(part) || /^\$([^$]+)\$$/.exec(part);
+            if (!m) return escH(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+            if (!K) return `<span class="ws-tex">${escH(m[1])}</span>`;
+            try { return K.renderToString(m[1], { throwOnError: false, displayMode: part.startsWith('$$') }); } catch (e) { return escH(m[1]); }
+        }).join('');
+        if (K) texCache.set(s, out);
+        return out;
+    }
+    // one step's picture: how many seconds it plays and how to draw it at u (0 → 1)
+    function wsPicture(spec, id) {
+        if (!spec) return null;
+        if (spec.eq) {
+            const E = EQ(), P = E.plan(spec.eq, { solve: spec.solve, strategy: spec.strategy, blocked: spec.blocked, mixed: spec.mixed }), n = Math.max(1, P.moves.length);
+            return { sec: n * WS.eq, draw: u => E.svg(P, u * n) };
+        }
+        if (spec.longdiv) {
+            const L = LD(), P = L.plan(spec.longdiv[0], spec.longdiv[1], { places: spec.places }), n = Math.max(1, P.units.length);
+            return { sec: n * WS.ld, draw: u => L.svg(P, u * n) };
+        }
+        const fam = F.families[spec.tool], a = fam.animate, params = Object.assign({}, spec.params || {});
+        let end = 0;
+        try { end = a ? +a.end(Object.assign({}, params, { [a.param || 'at']: 0 })) || 0 : 0; } catch (e) { end = 0; }
+        return { sec: Math.max(end, WS.say), draw: u => F.render(spec.tool, end > 0 ? Object.assign({}, params, { [a.param || 'at']: u * end }) : params, { id }) };
+    }
+    function wsPlan(q, id) {
+        let t = 0;
+        const steps = (q.steps || []).map((s, i) => {
+            const pic = wsPicture(s.maths, `${id}-p${i}`), t0 = t, len = pic ? WS.lead + pic.sec : WS.say;
+            t += len;
+            return { say: s.say, pic, t0, t1: t };
+        });
+        return { steps, end: t + 0.4 };
+    }
+    function wsMathsProblems(spec, i) {
+        const at = `step ${i + 1}`;
+        if (spec == null) return [];
+        if (typeof spec !== 'object') return [`${at}: maths must be an object`];
+        try {
+            if (spec.eq) { if (typeof spec.eq !== 'string') return [`${at}: eq must be text`]; EQ().plan(spec.eq, { solve: spec.solve, strategy: spec.strategy, blocked: spec.blocked, mixed: spec.mixed }); return []; }
+            if (spec.longdiv) return Array.isArray(spec.longdiv) && spec.longdiv.length === 2 && spec.longdiv.every(v => Number.isInteger(v) && v > 0) ? [] : [`${at}: longdiv must be [a, b], two whole numbers`];
+            if (spec.tool) {
+                if (spec.tool === 'worked_steps') return [`${at}: a step cannot hold another worked_steps`];
+                if (!F.families[spec.tool]) return [`${at}: no figure tool called "${spec.tool}"`];
+                return F.validate(spec.tool, spec.params || {}).map(e => `${at}: ${e}`);
+            }
+        } catch (e) { return [`${at}: ${e.message}`]; }
+        return [`${at}: maths needs eq, longdiv or tool`];
+    }
+    F.register('worked_steps', {
+        title: 'A worked example played step by step, with a moving maths picture for the steps that need one',
+        use_when: 'Any maths worked example or exercise solution: the steps appear one at a time as the reader scrolls (or plays), '
+            + 'and a step can carry a picture: an equation whose terms move across "=" ({eq, solve}), a long division '
+            + '({longdiv: [a, b]}) or any maths figure tool ({tool, params}, e.g. factor_tree, hcf_lcm, prime_proof). '
+            + 'In notes, an example block can use it directly: give the block "play": a list as long as its steps, each null '
+            + '(words only) or a maths spec.',
+        subjects: ['Maths'],
+        params: {
+            steps: { type: 'array', required: true, desc: 'list of {say: "words, may hold $…$ maths", maths?: {eq, solve, strategy, mixed, blocked} | {longdiv: [a, b], places} | {tool, params}}' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'steps, picture',
+        example: { steps: [{ say: 'Assume $5-\\sqrt3=\\dfrac{a}{b}$ with whole numbers $a, b$ and $b\\ne0$.' }, { say: 'Let $x=\\sqrt3$ and get $x$ alone.', maths: { eq: '5 - x = a/b', solve: 'x' } }, { say: 'A whole-number fraction cannot equal $\\sqrt3$, so $5-\\sqrt3$ is irrational.' }] },
+        validate(q) {
+            const e = checkParams(this.params, q);
+            if (e.length) return e;
+            if (!q.steps.length) return ['steps needs at least one step'];
+            if (q.steps.length > 12) e.push('at most 12 steps');
+            q.steps.forEach((s, i) => {
+                if (!s || typeof s.say !== 'string' || !s.say.trim()) e.push(`step ${i + 1} needs words (say)`);
+                else e.push(...wsMathsProblems(s.maths, i));
+            });
+            return e;
+        },
+        animate: { param: 'at', end: q => (q.at == null ? 0 : wsPlan(q, 'ws').end), label: 't', scroll: true },
+        compute(q) { return { steps: q.steps.length, pictures: q.steps.filter(s => s.maths).length }; },
+        render(q, id, label) {
+            const P = wsPlan(q, id), t = q.at == null ? P.end : q.at;
+            // the picture shown is the one of the current step, or of the last step before it that had one
+            let picK = -1;
+            P.steps.forEach((s, k) => { if (s.pic && t >= s.t0) picK = k; });
+            // a step not reached yet takes no room; a finished step more than one behind the current one shrinks to one line
+            const cur = P.steps.reduce((n, s, k) => (t >= s.t0 ? k : n), 0);
+            const items = P.steps.map((s, k) => {
+                const state = t >= s.t1 ? (k < cur - 1 && t < P.end - 0.4 ? 'done ws-old' : 'done') : t >= s.t0 ? 'now' : 'later', o = clamp((t - s.t0) / 0.4, 0, 1);
+                return `<li class="ws-${state}"${state === 'later' ? '' : ` style="opacity:${(state === 'done' ? 0.62 : 0.25 + 0.75 * o).toFixed(2)}"`}>${wsText(s.say)}</li>`;
+            }).join('');
+            let pic = '';
+            if (P.steps.some(s => s.pic)) {
+                const s = P.steps[picK], u = s ? clamp((t - s.t0 - WS.lead) / s.pic.sec, 0, 1) : 0;
+                pic = `<div class="ws-pic">${s ? s.pic.draw(u) : ''}</div>`;
+            }
+            return `<div data-fig="${escH(id)}" class="fig-steps" role="group" aria-label="${escH(label)}"><ol class="ws-list">${items}</ol>${pic}</div>`;
+        }
+    });
+
     F.math5 = { CASES };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

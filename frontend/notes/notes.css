@@ -369,6 +369,16 @@ body.rn-on .mk-ul { text-decoration: none; }
 /* scroll-driven figures (animate.scroll): the time follows the page until Play or the scrubber take over */
 .fig-live .fl-follow { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     border: 1px solid var(--fig-v); border-radius: 999px; padding: 3px 12px; background: transparent; color: var(--fig-v); font: inherit; font-size: 12.5px; }
+/* worked_steps: an example's steps appear one by one as the page scrolls; the current step's picture plays under them */
+.fig-steps { padding: 6px 4px 4px; text-align: left; }
+.fig-steps .ws-list { margin: 0; padding-left: 1.5em; display: grid; gap: 6px; }
+.fig-steps .ws-list li { padding: 2px 6px; border-radius: 8px; transition: background .2s ease; }
+.fig-steps .ws-later { display: none; }
+.fig-steps .ws-old { font-size: .82em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; list-style-position: inside; margin-left: -1.1em; }
+.fig-steps .ws-now { background: color-mix(in srgb, var(--fig-v) 12%, transparent); }
+.fig-steps .ws-pic { margin-top: 10px; }
+.fig-steps .ws-pic svg { width: 100%; height: auto; max-height: 42vh; display: block; }
+.example.ex-play .fig-live { max-width: none; }
 /* the pinned figure: stays below the sticky bars while its track scrolls past; never taller than the room left */
 .fig-live .fl-track { position: relative; }
 .fig-live .fl-pin { position: sticky; top: var(--fl-top, 8px); z-index: 1; background: var(--paper); border-radius: 10px; padding-bottom: 6px; }
