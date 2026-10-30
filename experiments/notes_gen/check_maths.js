@@ -84,5 +84,25 @@ EQS.forEach(([text, v, vars]) => [false, true].forEach(blocked => {
     for (let pp = 0; pp <= P.moves.length; pp += 0.1) { const svg = E.svg(P, pp); if (/NaN|undefined/.test(svg)) { ok(false, `eq ${text} at ${pp.toFixed(1)}: NaN`); break; } }
     ok(!blocked || !/ab \+ c/.test(text) || P.moves[0].kind === 'blocked', `eq ${text}: blocked try first`);
 }));
+// cancelling: the value never changes; fractions end in lowest terms; decimal questions never cancel a power of 10
+const gcdN = (x, y) => { while (y) [x, y] = [y, x % y]; return x; };
+for (let k = 0; k < 120; k++) {
+    const a = 1 + rnd(60), b = 2 + rnd(60);
+    ['fraction', 'decimal'].forEach(strategy => {
+        const P = E.plan(`${a}/${b}`, { strategy }), v0 = a / b;
+        P.states.forEach((st, i) => ok(Math.abs(E.value(st, {})[0] - v0) < 1e-9, `${a}/${b} ${strategy} state ${i} changed the value`));
+        const last = P.states[P.states.length - 1].L, top = last.terms[0].factors, den = last.den;
+        if (strategy === 'fraction' && den.length) ok(gcdN(+top[0].text, +den[0].text) === 1 && top.length === 1 && den.length === 1, `${a}/${b}: not in lowest terms`);
+        if (strategy === 'decimal') {
+            const tenBelow = /^10*$/.test(String(b)) && b >= 10;
+            if (tenBelow) ok(P.moves.length === 1 && P.moves[0].kind === 'decimal', `${a}/${b} decimal: cancelled a power of 10`);
+            const terminates = (() => { let d = b / gcdN(a, b); while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1; })();
+            if (terminates && b / gcdN(a, b) <= 1000 && 1000 % (b / gcdN(a, b)) === 0) ok(!den.length, `${a}/${b} decimal: did not end as a decimal`);
+        }
+        for (let pp = 0; pp <= P.moves.length; pp += 0.1) { if (/NaN|undefined/.test(E.svg(P, pp))) { ok(false, `${a}/${b} ${strategy} frame NaN`); break; } }
+    });
+}
+[['(2+3)/2', 'nocancel'], ['(4+6)/2', 'nocancel'], ['6ab/3b', 'cancel'], ['12/18', 'split']].forEach(([t, kind]) => ok(E.plan(t, {}).moves.some(m => m.kind === kind), `${t}: no ${kind}`));
+ok(E.plan('3x = 12', { solve: 'x' }).moves.map(m => m.kind).join() === 'divide,split,cancel', '3x = 12 cancels 4×3/3');
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
