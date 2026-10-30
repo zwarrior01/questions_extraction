@@ -82,7 +82,7 @@
             return e;
         },
         controls: () => [{ param: 'n', label: 'the number', min: 0, max: 999999999, step: 1 }],
-        animate: { param: 'at', end: p => (p.at != null ? NN_END : 0), label: 't' },
+        animate: { param: 'at', end: p => (p.at != null ? NN_END : 0), label: 't', scroll: true },
         tappable: () => true,
         act(p, a) { const [k, v] = a.split(':'); return k === 'sys' ? Object.assign({}, p, { system: v, at: undefined }) : null; },
         compute(p) {
@@ -233,7 +233,7 @@
             return e;
         },
         controls: () => [{ param: 'a', label: 'first number', min: -12, max: 12, step: 1 }, { param: 'b', label: 'second number', min: -12, max: 12, step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : (p.view === 'line' ? linePlanInt(p.a, p.b, p.op) : intPlan(p.a, p.b, p.op)).end), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : (p.view === 'line' ? linePlanInt(p.a, p.b, p.op) : intPlan(p.a, p.b, p.op)).end), label: 't', scroll: true },
         tappable: () => true,
         act(p, a) { const [k, v] = a.split(':'); return k === 'view' || k === 'op' ? Object.assign({}, p, { [k]: v, at: undefined }) : null; },
         compute(p) { return { result: p.op === 'add' ? p.a + p.b : p.a - p.b }; },
@@ -345,7 +345,7 @@
             return e;
         },
         controls: p => [{ param: 'n', label: 'the number', min: 2, max: Math.max(9999, p.n || 0), step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : (factorTree(p.n, p.split).depth + 1) * FT_STEP + 3.4), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : (factorTree(p.n, p.split).depth + 1) * FT_STEP + 3.4), label: 't', scroll: true },
         tappable: () => true,
         act(p, a) { return a === 'split' ? Object.assign({}, p, { split: p.split === 'smallest' ? 'balanced' : 'smallest', at: undefined }) : null; },
         compute(p) { const ps = primesOf(p.n); return { primes: ps, powers: powers(ps).map(([q, k]) => (k > 1 ? `${q}^${k}` : String(q))).join(' × '), prime: isPrime(p.n) }; },
@@ -385,7 +385,7 @@
                 sorted.forEach((c, k) => {
                     const u = ph(t, tRow + k * 0.08, tRow + k * 0.08 + 0.9);
                     g += chip(lerp(c.x, rx(k), u), lerp(c.y, rowY, u), c.q, 1, 16 * Math.max(0.7, cs));
-                    if (k) g += tx((rx(k) + rx(k - 1)) / 2, rowY + 7, '×', { size: 20, anchor: 'middle', opacity: ph(t, tRow + 0.9, tRow + 1.2) });
+                    if (k) g += tx((rx(k) + rx(k - 1)) / 2, rowY + 7, '×', { size: 26 * Math.max(0.75, cs), weight: 700, anchor: 'middle', opacity: ph(t, tRow + 0.9, tRow + 1.2) });
                 });
             }
             const tPow = tRow + 1.6;
@@ -473,7 +473,7 @@
             return e;
         },
         controls: p => [{ param: 'a', label: 'first number', min: 2, max: 999, step: 1 }, { param: 'b', label: 'second number', min: 2, max: 999, step: 1 }].concat(p.c != null ? [{ param: 'c', label: 'third number', min: 2, max: 999, step: 1 }] : []),
-        animate: { param: 'at', end: p => (p.at == null ? 0 : p.c != null ? venn3Plan([p.a, p.b, p.c]).end : vennPlan(p.a, p.b).end), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : p.c != null ? venn3Plan([p.a, p.b, p.c]).end : vennPlan(p.a, p.b).end), label: 't', scroll: true },
         compute(p) { if (p.c != null) { const v = venn3Plan([p.a, p.b, p.c]); return { hcf: v.hcf, lcm: v.lcm, shared: v.chips.filter(c => c.reg === 'abc').map(c => c.q) }; } const v = vennPlan(p.a, p.b); return { hcf: v.hcf, lcm: v.lcm, shared: v.shared.map(s => s.q) }; },
         readout(p) { if (p.c != null) { const v = venn3Plan([p.a, p.b, p.c]); return [['HCF', String(v.hcf)], ['LCM', String(v.lcm)]]; } const v = vennPlan(p.a, p.b); return [['HCF', String(v.hcf)], ['LCM', String(v.lcm)], ['check', `${p.a} × ${p.b} = ${v.hcf} × ${v.lcm} = ${p.a * p.b}`, 'good']]; },
         render(p, id, label) {
@@ -562,7 +562,7 @@
             return e;
         },
         controls: p => (p.mode === 'equivalent' ? [{ param: 'k', label: 'cut each part into up to', min: 2, max: 6, step: 1 }] : []),
-        animate: { param: 'at', end: p => (p.at == null ? 0 : fbEnd(p)), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : fbEnd(p)), label: 't', scroll: true },
         compute(p) {
             if (p.mode === 'equivalent') return { list: Array.from({ length: p.k || 4 }, (_, i) => `${p.a * (i + 1)}/${p.b * (i + 1)}` ) };
             const L = lcm(p.b, p.d), x = p.a * L / p.b, y = p.c * L / p.d;

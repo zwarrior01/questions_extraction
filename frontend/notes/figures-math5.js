@@ -95,7 +95,7 @@
             if (p.case === 'subtract_negative' && !(whole(a) && whole(b) && Math.abs(a) <= 8 && b >= 1 && b <= 8)) e.push('subtract_negative: whole a −8–8, b 1–8');
             return e;
         },
-        animate: { param: 'at', end: p => (p.at == null ? 0 : endOf(p.case)), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : endOf(p.case)), label: 't', scroll: true },
         compute(p) {
             const { a, b, c, d } = p;
             switch (p.case) {
@@ -277,7 +277,7 @@
             } else if (q.n == null || !isPrime(q.n)) e.push('sqrt_irrational needs a prime n');
             return e;
         },
-        animate: { param: 'at', end: q => (q.at == null ? 0 : PP_END[q.show]), label: 't' },
+        animate: { param: 'at', end: q => (q.at == null ? 0 : PP_END[q.show]), label: 't', scroll: true },
         compute(q) {
             if (q.show === 'square_divides') return { primes_of_a: primesOf(q.a), primes_of_a2: primesOf(q.a * q.a), p_divides_a: q.a % q.p === 0 };
             return { n: q.n, irrational: true };

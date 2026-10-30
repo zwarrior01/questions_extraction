@@ -1423,6 +1423,9 @@
                    speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
                    played in real time at 1×). Without that param the tool draws its still, textbook figure, so a
                    question (render, no param) never moves. A note block can switch it off: animate: false.
+                   With scroll: true the time also follows the page: it runs from 0 to the end while the figure crosses
+                   the screen (centre from 85% down to 30% down), so reading on plays it; Play or the scrubber take over
+                   until "Follow scroll" is tapped again.
        ========================================================================== */
     const getPath = (o, path) => String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o);
     function setPath(o, path, v) {
@@ -1458,7 +1461,7 @@
         if (!a) return null;
         let end = 0;
         try { end = +a.end(params || {}) || 0; } catch (e) { end = 0; }
-        return end > 0 ? { param: a.param || 'at', end, label: a.label || 't' } : null;
+        return end > 0 ? { param: a.param || 'at', end, label: a.label || 't', scroll: !!a.scroll } : null;
     }
     const timeText = (an, t) => `${an.label} = ${(Math.round(t * 100) / 100).toFixed(2)} s`;
     function renderLive(tool, params, opts = {}) {
@@ -1477,8 +1480,10 @@
         const play = an ? `<div class="fl-play"><button type="button" class="fl-go" aria-label="Play"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Play</span></button>
                 <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
                 <output class="fl-tout">${esc(timeText(an, 0))}</output>
-                <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>` : '';
-        const head = ctl.length ? 'Try it: change the numbers' + (acts ? ' or tap the figure' : '') + (an ? ', then play' : '') : acts ? 'Try it: tap the figure' + (an ? ', or play' : '') : 'Watch it move';
+                <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>${an.scroll ? `
+                <button type="button" class="fl-follow" aria-pressed="true"><i class="fa-solid fa-computer-mouse" aria-hidden="true"></i><span>Follow scroll</span></button>` : ''}</div>` : '';
+        const head = ctl.length ? 'Try it: change the numbers' + (acts ? ' or tap the figure' : '') + (an ? (an.scroll ? ', then scroll or play' : ', then play') : '')
+            : acts ? 'Try it: tap the figure' + (an ? ', or play' : '') : an && an.scroll ? 'Scroll to play it, or press Play' : 'Watch it move';
         return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
             <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
                 <button type="button" class="fl-reset">Reset</button></div>
@@ -1532,12 +1537,42 @@
             if (an) {
                 go.addEventListener('click', () => {
                     if (playing) return stop();
+                    setFollow(false);
                     if (t == null || t >= end) setTime(0);
                     setPlaying(true);
                     last = performance.now();
                     loop = requestAnimationFrame(tick);
                 });
-                bar.addEventListener('input', () => { setTime(+bar.value); stop(); draw(); });
+                bar.addEventListener('input', () => { setFollow(false); setTime(+bar.value); stop(); draw(); });
+            }
+            // scroll: true: the time follows the figure across the screen (centre from 85% down to 30% down) until
+            // Play or the scrubber take over; "Follow scroll" hands it back
+            const follow = an && an.scroll ? box.querySelector('.fl-follow') : null;
+            let following = !!follow, pend = 0;
+            function setFollow(on) {
+                if (!follow) return;
+                following = on;
+                follow.setAttribute('aria-pressed', on ? 'true' : 'false');
+            }
+            const fromScroll = () => {
+                pend = 0;
+                if (!box.isConnected) { document.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', onScroll); return; }
+                if (!following || playing || box.closest('.fig-dock')) return;
+                const r = box.querySelector('.fl-art').getBoundingClientRect(), vh = window.innerHeight || 1;
+                if (!r.height) return;
+                const p = Math.max(0, Math.min(1, (vh * 0.85 - (r.top + r.height / 2)) / (vh * 0.55)));
+                const v = Math.round(p * end * 100) / 100;
+                if (v === t) return;
+                setTime(v);
+                setPlaying(false);
+                paint();
+            };
+            function onScroll() { if (!pend) pend = requestAnimationFrame(fromScroll); }
+            if (follow) {
+                document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+                window.addEventListener('resize', onScroll);
+                follow.addEventListener('click', () => { stop(); setFollow(!following); onScroll(); });
+                onScroll();
             }
             box.addEventListener('input', e => {
                 const r = e.target.closest('input[data-param]');
@@ -1582,6 +1617,7 @@
                     r.nextElementSibling.textContent = ctlValue(c, v);
                 });
                 draw();
+                if (follow) { setFollow(true); onScroll(); }
             });
         });
     }
