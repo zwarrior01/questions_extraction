@@ -7,6 +7,8 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js')
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math2.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math3.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math4.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math5.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-geom.js'));
 const P = F.math.plans;
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -281,5 +283,30 @@ for (let b = 0; b <= 10; b++) for (let c = 0; c <= 25; c++) {
     ok(m + n === b && m * n === c, `factor x²+${b}x+${c}: (x+${m})(x+${n})`);
     if (b === 5 && c === 6) frames('algebra_tiles', { mode: 'factor', b, c }, 5, 'factor 5,6');
 }
+// mistake doctor: the slip really is wrong, the fix is right, and every case draws
+const MX = [['transpose_sign', { a: 7, b: 12 }], ['transpose_sign', { a: 3, b: 0 }], ['cancel_sum', { a: 2, b: 6 }], ['cancel_sum', { a: 3, b: 5 }], ['add_fractions', { a: 1, b: 2, c: 1, d: 3 }], ['add_fractions', { a: 3, b: 4, c: 2, d: 3 }],
+    ['decimal_length', { a: 0.45, b: 0.5 }], ['decimal_length', { a: 0.125, b: 0.3 }], ['square_sum', { a: 3, b: 2 }], ['square_sum', { a: 5, b: 7 }], ['decimal_multiply', { a: 0.3, b: 0.2 }], ['decimal_multiply', { a: 0.9, b: 0.7 }],
+    ['subtract_negative', { a: 3, b: 4 }], ['subtract_negative', { a: -5, b: 2 }]];
+MX.forEach(([c, q]) => {
+    const p = Object.assign({ case: c }, q), e = F.validate('mistake', p);
+    ok(!e.length, `mistake ${c} ${JSON.stringify(q)}: ${e}`);
+    if (e.length) return;
+    const r = F.compute('mistake', p);
+    if (c === 'transpose_sign') ok(r.right + q.a === q.b && r.wrong + q.a !== q.b, `${c}: fix balances, slip does not`);
+    if (c === 'cancel_sum') { const x = 2, v = (q.a * x + q.b) / q.a; ok(v !== x + q.b && Math.abs(v - (x + q.b / q.a)) < 1e-9, `${c}: values`); }
+    if (c === 'add_fractions') { const [n, m] = r.right.split('/').map(Number), [wn, wm] = r.wrong.split('/').map(Number); ok(Math.abs(n / m - (q.a / q.b + q.c / q.d)) < 1e-9 && wn / wm < q.a / q.b + q.c / q.d, `${c}: sum`); }
+    if (c === 'square_sum') ok(r.right - r.wrong === r.missing && r.missing === 2 * q.a * q.b, `${c}: missing pieces`);
+    if (c === 'decimal_multiply') ok(Math.abs(r.right - q.a * q.b) < 1e-9 && r.wrong !== r.right, `${c}: product`);
+    if (c === 'subtract_negative') ok(r.right === q.a - (-q.b) && r.wrong !== r.right, `${c}: result`);
+    frames('mistake', p, 5.4, `mistake ${c}`);
+});
+ok(F.validate('mistake', { case: 'decimal_length', a: 0.5, b: 0.45 }).length > 0, 'decimal_length refuses a case that is not the slip');
+// geometry: facts hold and every show draws for a spread of values
+for (let a = 20; a <= 80; a += 15) for (let b = 20; b <= 80; b += 15) { if (a + b > 165) continue; const r = F.compute('geometry', { show: 'triangle_angle_sum', a, b }); ok(a + b + r.c === 180, `angle sum ${a},${b}`); if ((a + b) % 30 === 10) frames('geometry', { show: 'triangle_angle_sum', a, b }, 5.2, `tri ${a},${b}`); }
+['corresponding', 'alternate', 'co_interior'].forEach(relation => [30, 60, 90, 120, 150].forEach(a => { const r = F.compute('geometry', { show: 'parallel_transversal', a, relation }); ok(relation === 'co_interior' ? r.partner + a === 180 : r.partner === a, `${relation} ${a}`); frames('geometry', { show: 'parallel_transversal', a, relation }, 4.4, `par ${relation} ${a}`); }));
+[[6, 4, 2], [3, 5, 0], [10, 2, 4]].forEach(([base, height, slant]) => { ok(F.compute('geometry', { show: 'parallelogram_area', base, height, slant }).area === base * height, 'parallelogram'); ok(F.compute('geometry', { show: 'triangle_area', base, height, slant }).area === base * height / 2, 'triangle'); frames('geometry', { show: 'parallelogram_area', base, height, slant }, 4.6, 'pgram'); frames('geometry', { show: 'triangle_area', base, height, slant }, 4.8, 'tri area'); });
+[[3, 4], [5, 12], [1, 1], [8, 6]].forEach(([a, b]) => { const r = F.compute('geometry', { show: 'pythagoras', a, b }); ok(Math.abs(r.c * r.c - (a * a + b * b)) < 0.01, `pythagoras ${a},${b}`); frames('geometry', { show: 'pythagoras', a, b }, 5, `pyth ${a},${b}`); });
+[8, 16, 32].forEach(slices => frames('geometry', { show: 'circle_area', r: 4, slices }, 5, `circle ${slices}`));
+[30, 90, 135, 180, 250].forEach(a => frames('geometry', { show: 'angle_measure', a }, 3.6, `angle ${a}`));
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

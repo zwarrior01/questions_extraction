@@ -21,7 +21,7 @@ const F = require(path.join(NOTES, 'figures.js'));
 const C = require(path.join(NOTES, 'chem-core.js'));
 // maths: the shared engines and the notes' maths figure packs, exactly what the page loads
 const SHARED = path.join(NOTES, '..', 'shared');
-['math-core.js', 'figures-math.js', 'figures-math2.js', 'figures-math3.js', 'figures-math4.js'].forEach(f => require(path.join(NOTES, f)));
+['math-core.js', 'figures-math.js', 'figures-math2.js', 'figures-math3.js', 'figures-math4.js', 'figures-math5.js', 'figures-geom.js'].forEach(f => require(path.join(NOTES, f)));
 ['eqmotion.js', 'longdiv.js'].forEach(f => require(path.join(SHARED, f)));
 const MM = require(path.join(SHARED, 'mathmotion.js'));
 const TOOLS = Object.fromEntries(F.catalog({}).map(t => [t.tool, t]));

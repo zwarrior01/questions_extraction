@@ -18,6 +18,8 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js')
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math2.js')); // maths tools, Phase 2 (large numbers, integers, primes, fractions)
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math3.js')); // maths tools, Phase 3 (properties, decimals, ratio, percentage)
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math4.js')); // maths tools, Phase 4 (algebra tiles)
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math5.js')); // mistake doctor
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-geom.js'));  // geometry kit
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {
