@@ -780,6 +780,8 @@
         }
     });
 
-    F.math = { words, digitsOf, PV, PVF, plans: { addPlan, subPlan, sharePlan, areaPlan, linePlan } };
+    F.math = { words, digitsOf, PV, PVF, plans: { addPlan, subPlan, sharePlan, areaPlan, linePlan },
+        // the drawing kit, for the later maths packs (figures-math2.js)
+        kit: { C, PV, PVF, FONT, clamp, lerp, ease, lu, tx, rect, line, svgWrap, colorNum, chipRow, wrap, caption, itemAt, go, glide, last } };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

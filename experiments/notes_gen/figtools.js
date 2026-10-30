@@ -15,6 +15,7 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js')
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-chem.js'));   // chemistry tools, drawn from data/elements.json
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'math-core.js'));     // the maths engine (steps and words)
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js'));  // maths tools, Class 6 upwards
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math2.js')); // maths tools, Phase 2 (large numbers, integers, primes, fractions)
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {

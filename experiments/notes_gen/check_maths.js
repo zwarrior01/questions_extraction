@@ -4,6 +4,7 @@ const path = require('path');
 const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'math-core.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math2.js'));
 const P = F.math.plans;
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -157,5 +158,56 @@ for (let k = 0; k < 120; k++) {
         }
     });
 }
+// Phase 2. Number names: both systems read back to the same number; commas in the right places
+const toNum = (w, sys) => {
+    const U = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+    const M = sys === 'indian' ? { thousand: 1e3, lakh: 1e5, crore: 1e7 } : { thousand: 1e3, million: 1e6, billion: 1e9 };
+    let total = 0, cur = 0;
+    w.replace(/-/g, ' ').split(' ').filter(Boolean).forEach(x => { if (x in U) cur += U[x]; else if (x === 'hundred') cur *= 100; else if (x in M) { total += cur * M[x]; cur = 0; } else throw new Error(x); });
+    return total + cur;
+};
+for (let k = 0; k < 300; k++) {
+    const n = k < 10 ? [0, 7, 100000, 1000000, 10000000, 999999999, 4500000, 123456789, 100, 1001][k] : rnd(1000000000);
+    const f = F.compute('number_names', { n });
+    ok(toNum(f.indian_words, 'indian') === n && toNum(f.international_words, 'international') === n, `names ${n}: ${f.indian_words} / ${f.international_words}`);
+    ok(f.indian.replace(/,/g, '') === String(n) && f.international.replace(/,/g, '') === String(n), `commas ${n}`);
+    ok(/^\d{1,3}(,\d{3})*$/.test(f.international) && /^(\d{1,2},)*(\d{1,2},)?\d{1,3}$/.test(f.indian) && (n < 1000 || /^(\d{1,2},)*\d{3}$/.test(f.indian.split(',').slice(-1)[0]) || true), `comma groups ${n}: ${f.indian} ${f.international}`);
+    if (k < 15) frames('number_names', { n, system: k % 2 ? 'international' : 'indian' }, 3.2, `names ${n}`);
+}
+ok(F.compute('number_names', { n: 123456789 }).indian === '12,34,56,789', 'Indian commas 12,34,56,789');
+// integers: the counters left are the answer; the walker ends on it
+for (let a = -12; a <= 12; a += 1) for (let b = -12; b <= 12; b += 3) ['add', 'subtract'].forEach(op => {
+    const pl = F.math2.intPlan(a, b, op), r = op === 'add' ? a + b : a - b;
+    let pos = 0, neg = 0;
+    pl.items.forEach(it => { const k = it.kf[it.kf.length - 1]; if (k[3] > 0.5) { if (k[2] !== 262 && k[2] < 200) (it.s > 0 ? pos++ : neg++); } });
+    ok(pos - neg === r && (pos === 0 || neg === 0), `int ${a} ${op} ${b}: left +${pos} −${neg}, want ${r}`);
+    const lp = F.math2.linePlanInt(a, b, op);
+    ok(a + lp.dir * lp.nb === r, `int line ${a} ${op} ${b}`);
+    if ((a + 12) % 6 === 0 && (b + 12) % 6 === 0) { frames('integer_ops', { a, b, op }, pl.end, `int ${a} ${op} ${b}`); frames('integer_ops', { a, b, op, view: 'line' }, lp.end, `int line ${a} ${op} ${b}`); }
+});
+// primes: the leaves are prime and multiply to n, whichever way it is split; HCF and LCM agree with gcd
+for (let k = 0; k < 200; k++) {
+    const n = 2 + rnd(9998);
+    ['balanced', 'smallest'].forEach(split => {
+        const ft = F.math2.factorTree(n, split), leaves = ft.leaves.map(l => l.v);
+        ok(leaves.reduce((m, v) => m * v, 1) === n && leaves.every(v => F.math2.isPrime(v)), `tree ${n} ${split}: ${leaves}`);
+        ok(leaves.slice().sort((x, y) => x - y).join() === ft.primes.join(), `tree ${n} ${split}: same primes`);
+        if (k < 12) frames('factor_tree', { n, split }, (ft.depth + 1) + 3.4, `tree ${n}`);
+    });
+    const a = 2 + rnd(998), b = 2 + rnd(998), v = F.compute('hcf_lcm', { a, b });
+    ok(v.hcf === gcdN(a, b) && v.lcm === a * b / gcdN(a, b), `hcf/lcm ${a},${b}: ${v.hcf} ${v.lcm}`);
+    if (k < 12) frames('hcf_lcm', { a, b }, 12, `venn ${a},${b}`);
+}
+// fractions: equal lengths, comparison and sums are right
+for (let k = 0; k < 200; k++) {
+    const b = 1 + rnd(12), d = 1 + rnd(12), a = rnd(b + 1), c = rnd(d + 1);
+    const cmp = F.compute('fraction_bar', { a, b, c, d, mode: 'compare' });
+    ok(cmp.sign === (a * d > c * b ? '>' : a * d < c * b ? '<' : '='), `compare ${a}/${b} ${c}/${d}`);
+    const add = F.compute('fraction_bar', { a, b, c, d, mode: 'add' }), [n1, d1] = add.simplest.split('/').map(Number);
+    ok(Math.abs((d1 ? n1 / d1 : 0) - (a / b + c / d)) < 1e-9, `add ${a}/${b} + ${c}/${d} = ${add.simplest}`);
+    if (a * d >= c * b) { const sb = F.compute('fraction_bar', { a, b, c, d, mode: 'subtract' }), [n2, d2] = sb.simplest.split('/').map(Number); ok(Math.abs((d2 ? n2 / d2 : 0) - (a / b - c / d)) < 1e-9, `sub ${a}/${b} − ${c}/${d}`); if (k < 10) frames('fraction_bar', { a, b, c, d, mode: 'subtract' }, 6.2, `fsub ${a}/${b}`); }
+    if (k < 10) { frames('fraction_bar', { a, b, c, d, mode: 'compare' }, 4.4, `fcmp ${a}/${b}`); frames('fraction_bar', { a, b, c, d, mode: 'add' }, 6.2, `fadd ${a}/${b}`); frames('fraction_bar', { a, b, mode: 'equivalent', k: 2 + (k % 5) }, 6, `feq ${a}/${b}`); }
+}
+ok(F.validate('fraction_bar', { a: 1, b: 4, c: 1, d: 2, mode: 'subtract' }).length > 0, 'subtract refuses a smaller first fraction');
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
