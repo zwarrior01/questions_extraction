@@ -8644,13 +8644,14 @@
             }
             // a common layout: anode on the left, cathode on the right, electrolyte between, circuit with a bulb on top
             const aX = 170, cX = 470, ew = 22;
-            const cellBox = k === 'fuel' ? [70, top, 570, bot] : [120, top, 520, bot];
+            const cellBox = k === 'fuel' ? [70, top, 570, bot] : [aX - ew / 2 - 10, top, cX + ew / 2 + 10, bot];     // the case fits round the plates: no empty strips at the sides
             s += `<rect x="${cellBox[0]}" y="${cellBox[1]}" width="${cellBox[2] - cellBox[0]}" height="${cellBox[3] - cellBox[1]}" rx="8" style="fill:#F8FAFC;stroke:#374151" stroke-width="2"/>`;
             const elFill = { dry: '#E7E5E4', mercury: '#E5E7EB', lead: 'rgba(250,236,160,.6)', nicd: 'rgba(220,240,255,.8)', fuel: 'rgba(233,213,183,.7)' }[k];
             s += `<g data-figpart="${id}:electrolyte"><rect x="${aX + ew / 2}" y="${top + 2}" width="${cX - aX - ew}" height="${bot - top - 4}" style="fill:${elFill}"/>${tx((aX + cX) / 2, bot - 10, E.el, { size: 12, anchor: 'middle', color: C.pencil })}</g>`;
             const plate = { dry: ['#9CA3AF', '#1F2937'], mercury: ['#B91C1C', '#1D4ED8'], lead: ['#6B7280', '#7C2D12'], nicd: ['#A3A3A3', '#65A30D'], fuel: ['#475569', '#475569'] }[k];
-            s += `<g data-figpart="${id}:anode"><rect x="${aX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[0]};stroke:#111827"/>${k === 'fuel' ? tx(aX - 14, top - 10, E.aN, { size: 13, weight: 700, anchor: 'end' }) : tx(aX + 16, top - 10, ch ? `${E.aN.split(' (')[0]} (now cathode)` : E.aN, { size: 13, weight: 700 })}</g>`;
-            s += `<g data-figpart="${id}:cathode"><rect x="${cX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[1]};stroke:#111827"/>${tx(cX - 16, top - 26, ch ? `${E.cN.split(' (')[0]} (now anode)` : E.cN, { size: 13, anchor: 'end', weight: 700 })}</g>`;
+            if (k !== 'fuel') s += `<rect x="${cellBox[0] - 4}" y="${top - 8}" width="${cellBox[2] - cellBox[0] + 8}" height="10" rx="3" style="fill:#94A3B8;stroke:#374151"/>`;
+            s += `<g data-figpart="${id}:anode"><rect x="${aX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[0]};stroke:#111827"/>${k === 'fuel' ? tx(aX - 14, top - 10, E.aN, { size: 13, weight: 700, anchor: 'end' }) : tx(aX + 16, top - 22, ch ? `${E.aN.split(' (')[0]} (now cathode)` : E.aN, { size: 13, weight: 700 })}</g>`;
+            s += `<g data-figpart="${id}:cathode"><rect x="${cX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[1]};stroke:#111827"/>${tx(cX - 16, top - 46, ch ? `${E.cN.split(' (')[0]} (now anode)` : E.cN, { size: 13, anchor: 'end', weight: 700 })}</g>`;
             // the outside circuit: up from each electrode to a bulb (or a charger) in the middle
             s += `<g data-figpart="${id}:circuit">${kit.wire([[aX, top - 30], [aX, 70], [290, 70]])}${kit.wire([[350, 70], [cX, 70], [cX, top - 30]])}${ch ? kit.battery(320, 70, 'charger') : kit.bulb(320, 62, run && live)}</g>`;
             if (run) s += `<g data-figpart="${id}:electrons">${S2(ch ? [[cX, top - 30], [cX, 70], [aX, 70], [aX, top - 30]] : [[aX, top - 30], [aX, 70], [cX, 70], [cX, top - 30]], tt, { n: 8, period: 3, species: 'e' })}</g>`;
