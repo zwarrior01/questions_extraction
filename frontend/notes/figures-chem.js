@@ -9043,6 +9043,9 @@
                 s += gauge(40, VL, 'left', Lp[0]) + gauge(540, VR, 'right', Rp[0]);
                 s += tx(300, 296, quiet ? 'left = right: nothing crosses' : `left ${dV > 0 ? '>' : '<'} right: current crosses`, { size: 12, anchor: 'middle', color: C.pencil });
                 if (play) {
+                    // why the charges go to and fro: the source keeps swapping its direction (and the ions in the cell only shuttle)
+                    const dir = ac >= 0 ? 1 : -1;
+                    s += `<g data-figpart="${id}:ac">${arrowTo(dir > 0 ? 160 : 220, 402, dir > 0 ? 220 : 160, 402, C.val, 2, 8)}${tx(190, 392, dir > 0 ? 'this way…' : '…now back', { size: 12, anchor: 'middle', weight: 700, color: C.val })}${tx(190, 418, 'the AC flips direction', { size: 11, anchor: 'middle', color: C.pencil })}${tx(140, 432, 'hundreds of times a second', { size: 11, anchor: 'middle', color: C.pencil })}</g>`;
                     const nL = Math.max(2, Math.round(7 * IL / Im)), nR = Math.max(2, Math.round(7 * IR / Im));
                     s += `<g data-figpart="${id}:current">${surge([T, [228, 112], [168, 112], Lp, B], 8, IL / Im, '#FBBF24')}${surge([T, Rp, B], 8, IR / Im, '#FBBF24')}${surge([B, [300, 420]], 1, 1, '#FBBF24')}`;
                     if (!quiet) s += surge([[154, 230], [276, 230]], 3, amp * Math.sign(dV), '#F97316') + surge([[324, 230], [446, 230]], 3, amp * Math.sign(dV), '#F97316');
@@ -9055,7 +9058,7 @@
                 s += `<rect x="${num(sx(R2 * 0.97), 1)}" y="576" width="${num(sx(R2 * 1.03) - sx(R2 * 0.97), 1)}" height="16" style="fill:#86EFAC"/>${tx(sx(R2), 572, `silent at ${num(R2, 0)} Ω`, { size: 12, anchor: 'middle', color: C.green, weight: 700 })}`;
                 s += `<path d="M${num(sx(R1), 1)},594 l-6,10 h12 Z" style="fill:${C.val}"/>${tx(60, 568, 'R₁ scale (Ω)', { size: 11, color: C.pencil })}</g>`;
                 const steps = [
-                    ['1. AC current surges back and forth. At the top it splits into two paths:', 'left through the cell (R₂) and R₄, right through R₁ and R₃. (AC, so nothing is electrolysed.)'],
+                    ['1. AC: charges only go to and fro, so no ion reaches a plate and gets discharged.', 'DC would electrolyse the solution and change R₂. The current splits: cell + R₄, and R₁ + R₃.'],
                     ['2. Each path drops the voltage; the gauges show the two middle points.', `They differ (${num(VL, 2)} vs ${num(VR, 2)} V₀), so current crosses the detector: you hear a tone.`],
                     ['3. Turn R₁. The right gauge moves towards the left one and the tone gets fainter.', `R₁ is now ${num(R1, 0)} Ω.`],
                     [`4. Silent: both middle points are level, so R₂ = R₁R₄/R₃ = ${num(R1, 0)} × 100/100 = ${num(R1, 0)} Ω.`, `Then κ = G*/R₂ = ${num(f.cell_constant_per_cm, 2)} cm⁻¹ / ${num(R1, 0)} Ω = ${num(f.kappa_S_per_cm, 4)} S cm⁻¹.`]];
