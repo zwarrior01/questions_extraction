@@ -245,6 +245,102 @@
         }
     });
 
+    /* ================================================================ prime_proof */
+    // proofs with prime chips: a number is the bag of its primes. Squaring copies the bag; a shared prime is a chip in
+    // two bags at once
+    const { chip, chipW, pcol, PAIR } = F.math2.kit;
+    const primesOf = F.math2.primesOf, isPrime = F.math2.isPrime;
+    const PP_END = { square_divides: 5.2, sqrt_irrational: 7.6 };
+    F.register('prime_proof', {
+        title: 'Proofs with prime chips: a prime that divides a² divides a; why √n is irrational',
+        use_when: 'Class 10 Real Numbers (Theorem 1.2 and the irrationality proofs). square_divides (a, p): the primes of a '
+            + 'are chips; a² is two copies of them, so a prime p of a² is one of the chips of a itself, and a prime that is not in a '
+            + 'finds no match in a². sqrt_irrational (n prime): a and b are bags of primes with nothing in common; squaring '
+            + 'and the theorem push n into the bag of a, then into the bag of b, and the "nothing in common" wall breaks.',
+        subjects: ['Maths'],
+        params: {
+            show: { type: 'string', enum: ['square_divides', 'sqrt_irrational'], required: true, desc: 'which proof' },
+            a: { type: 'number', min: 2, max: 999, desc: 'square_divides: the number a' },
+            p: { type: 'number', min: 2, max: 97, desc: 'square_divides: a prime that divides a' },
+            n: { type: 'number', min: 2, max: 13, desc: 'sqrt_irrational: the prime under the root' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'chips, bags, working',
+        example: { show: 'sqrt_irrational', n: 2 },
+        validate(q) {
+            const e = checkParams(this.params, q);
+            if (e.length) return e;
+            if (q.show === 'square_divides') {
+                if (!Number.isInteger(q.a) || q.p == null || !Number.isInteger(q.p)) return ['square_divides needs whole numbers a and p'];
+                if (!isPrime(q.p) || q.a % q.p) e.push('p must be a prime that divides a');
+                if (primesOf(q.a).length > 8) e.push('a has too many prime factors to draw (at most 8)');
+            } else if (q.n == null || !isPrime(q.n)) e.push('sqrt_irrational needs a prime n');
+            return e;
+        },
+        animate: { param: 'at', end: q => (q.at == null ? 0 : PP_END[q.show]), label: 't' },
+        compute(q) {
+            if (q.show === 'square_divides') return { primes_of_a: primesOf(q.a), primes_of_a2: primesOf(q.a * q.a), p_divides_a: q.a % q.p === 0 };
+            return { n: q.n, irrational: true };
+        },
+        render(q, id, label) {
+            const W = 640, live = q.at != null, t = live ? q.at : PP_END[q.show];
+            let g = '', H;
+            if (q.show === 'square_divides') {
+                // a's chips; two copies make a²; p in a² points back to a's own p; a prime not in a has nowhere to land
+                const a = q.a, pr = q.p, ps = primesOf(a), gap = 8, r = Math.max(9, Math.min(16, (W - 190) / (2 * ps.length) / 2.5));
+                const ws = ps.map(x => chipW(x, r)), rowW = ws.reduce((s2, w) => s2 + w + gap, -gap);
+                const xsAt = x0 => { const out = []; ws.reduce((x, w) => { out.push(x + w / 2); return x + w + gap; }, x0); return out; };
+                const YA = 92, Y2 = 230, xa = xsAt(W / 2 - rowW / 2), copyGap = 40, mid2 = W / 2 + 60, x2L = xsAt(mid2 - rowW - copyGap / 2), x2R = xsAt(mid2 + copyGap / 2);
+                H = 400;
+                g += tx(40, YA + 7, `a = ${a}`, { size: 22, weight: 700, color: A });
+                ps.forEach((x, i) => { g += chip(xa[i], YA, x, 1, r, x === pr ? Math.sin(clamp((t - 2.2) / 1.0, 0, 1) * Math.PI) : 0); });
+                const cp = ph(t, 0.6, 1.6);
+                g += tx(40, Y2 - 36, `a² = ${a} × ${a} = ${a * a}`, { size: 22, weight: 700, color: A, opacity: cp });
+                [x2L, x2R].forEach(xs => ps.forEach((x, i) => { g += chip(lerp(xa[i], xs[i], cp), lerp(YA, Y2, cp), x, cp > 0 ? 1 : 0, r, x === pr ? Math.sin(clamp((t - 2.0) / 1.0, 0, 1) * Math.PI) : 0); }));
+                if (cp > 0.9) g += tx(mid2, Y2 + 7, '×', { size: 22, anchor: 'middle', weight: 700, opacity: ph(t, 1.4, 1.7) });
+                // p in a² → back to the same chip of a
+                const back = ph(t, 2.2, 2.8) * (1 - ph(t, 3.4, 3.7));
+                if (back > 0) { const i = ps.indexOf(pr); [x2L, x2R].forEach(xs => { g += line(xs[i], Y2 - r - 4, xa[i], YA + r + 4, PAIR, 2.4, '5 4').replace('/>', `${op2(back)}/>`); }); }
+                // a prime that is not in a: it looks for a match in a² and finds none
+                const other = [2, 3, 5, 7, 11, 13, 17, 19].find(x => a % x !== 0);
+                const lo = ph(t, 3.6, 4.0);
+                if (lo > 0) g += chip(W / 2, Y2 + 70, other, lo, r) + mark(W / 2 + chipW(other, r) / 2 + 22, Y2 + 70, false, ph(t, 4.0, 4.3));
+                g += spans(20, H - 44, [[`${pr}`, pcol(pr)], [` divides ${a * a}  →  `, C.ink], [`${pr}`, pcol(pr)], [` divides ${a}`, C.ink]], { size: 21, weight: 700, op: ph(t, 2.6, 3.0) });
+                g += spans(20, H - 14, [[`${other}`, pcol(other)], [` does not divide ${a}  →  ${other} does not divide ${a * a}`, C.ink]], { size: 21, weight: 700, op: ph(t, 4.2, 4.6) });
+                return svgWrap(id, W, H, g, label || `a prime that divides ${a}² divides ${a}`);
+            }
+            // √n: two bags of primes with a wall between; n is pushed into both
+            const n = q.n, NC = P;
+            H = 560;
+            const bagA = [50, 92, 250, 120], bagB = [340, 92, 250, 120], wall = ph(t, 0.4, 0.9);
+            const bag = ([x, y, w, h], col, lbl, o) => `<g${op2(o)}>${rect(x, y, w, h, '#FFFFFF', col, 2.4, ' rx="22"')}${tx(x + w / 2, y - 10, lbl, { size: 18, anchor: 'middle', weight: 700, color: col })}</g>`;
+            g += bag(bagA, A, 'primes of a', wall) + bag(bagB, B, 'primes of b', wall);
+            // unknown primes in each bag
+            [bagA, bagB].forEach(([x, y]) => { [0, 1, 2].forEach(k => { g += `<g${op2(wall * 0.8)}><circle cx="${x + 46 + k * 52}" cy="${y + 78}" r="15" style="fill:#F3F4F6;stroke:#9CA3AF" stroke-width="2"/>${tx(x + 46 + k * 52, y + 84, '?', { size: 16, anchor: 'middle', weight: 700, color: '#6B7280' })}</g>`; }); });
+            // the wall: a and b share no prime (lowest terms); it breaks at the end
+            const broken = ph(t, 5.8, 6.2), wcol = broken > 0 ? BAD : C.pencil;
+            g += line(W / 2, 84, W / 2, 222, wcol, 3 + broken * 2, '7 5').replace('/>', `${op2(wall)}/>`) + tx(W / 2, 244, 'nothing in common', { size: 14, anchor: 'middle', weight: 700, color: wcol, opacity: wall });
+            // n arrives in the bag of a, then in the bag of b
+            const inA = ph(t, 2.6, 3.2), inB = ph(t, 4.8, 5.4), from = [W / 2, 300];
+            const nChip = (to, u, ring) => (u > 0 ? chip(lerp(from[0], to[0], u), lerp(from[1], to[1], u), n, 1, 16, ring) : '');
+            g += nChip([bagA[0] + bagA[2] - 34, bagA[1] + 34], inA, broken + Math.sin(clamp((t - 3.0) / 0.8, 0, 1) * Math.PI));
+            g += nChip([bagB[0] + 34, bagB[1] + 34], inB, broken + Math.sin(clamp((t - 5.2) / 0.8, 0, 1) * Math.PI));
+            if (broken > 0) g += mark(W / 2, 64, false, broken);
+            // the working, line by line
+            const L = [
+                [0.3, [['Suppose ', C.ink], [`√${n}`, NC], [' = ', C.ink], ['a', A], ['/', C.ink], ['b', B], [', with ', C.ink], ['a', A], [' and ', C.ink], ['b', B], [' sharing no prime.', C.ink]]],
+                [1.4, [['Square: ', C.ink], [`${n}`, NC], [' × ', C.ink], ['b²', B], [' = ', C.ink], ['a²', A], [', so ', C.ink], [`${n}`, NC], [' divides ', C.ink], ['a²', A], ['.', C.ink]]],
+                [2.4, [[`${n}`, NC], [' divides ', C.ink], ['a²', A], ['  →  ', C.ink], [`${n}`, NC], [' divides ', C.ink], ['a', A], ['  (Theorem 1.2)', C.pencil]]],
+                [3.6, [['Write ', C.ink], ['a', A], [` = ${n} × c: `, C.ink], [`${n}`, NC], [' × ', C.ink], ['b²', B], [` = ${n * n} × c², so `, C.ink], ['b²', B], [` = ${n} × c².`, C.ink]]],
+                [4.6, [['So ', C.ink], [`${n}`, NC], [' divides ', C.ink], ['b²', B], ['  →  ', C.ink], [`${n}`, NC], [' divides ', C.ink], ['b', B], ['.', C.ink]]],
+                [5.8, [[`${n}`, NC], [' is a prime of both ', BAD], ['a', A], [' and ', BAD], ['b', B], [': impossible.', BAD]]],
+                [6.6, [['So ', C.ink], [`√${n}`, NC], [' is irrational.', GOOD]]]
+            ];
+            L.forEach(([t0, parts], i) => { const o = ph(t, t0, t0 + 0.4); if (o > 0) g += spans(24, 296 + i * 36, parts, { size: 19, weight: 700, op: o * (i === L.length - 1 || t < (L[i + 1] || [99])[0] + 0.4 ? 1 : 0.78) }); });
+            return svgWrap(id, W, H, g, label || `why √${n} is irrational`);
+        }
+    });
+
     F.math5 = { CASES };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

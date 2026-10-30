@@ -1,0 +1,87 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "RNUM_Q004",
+ "source": {
+  "chapter_id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "book": "NCERT Class 10 Mathematics",
+  "exercise": "Exercise 1.1, Q4"
+ },
+ "meta": {
+  "title": "LCM from the HCF",
+  "chip": "Maths · Class 10 · Real Numbers",
+  "subject": "Maths",
+  "chapter": "Real Numbers",
+  "subtopic": "Exercise 1.1, Q4",
+  "class": 10
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "Given that HCF(306, 657) = 9, find LCM(306, 657)."
+  ],
+  "answer": null
+ },
+ "ask": "What is LCM(306, 657) when HCF(306, 657) = 9?",
+ "plan": "Use HCF × LCM = product of the two numbers, then solve for the LCM.",
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first."
+ },
+ "steps": [
+  {
+   "title": "Use the product rule",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "HCF × LCM = 306 × 657 = 201042, and HCF = 9, so with $L$ for the LCM:"
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "9L = 201042",
+      "solve": "L",
+      "caption": "The 9 crosses as ÷9; 201042 cracks into 22338 × 9 and the 9s cancel."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Check with the primes",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "hcf_lcm",
+      "params": {
+       "a": 306,
+       "b": 657
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$306 = 2 \\times 3^2 \\times 17$ and $657 = 3^2 \\times 73$: HCF = $3^2 = 9$, LCM = $2 \\times 3^2 \\times 17 \\times 73 = 22338$."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "HCF × LCM = 306 × 657",
+   "9 × LCM = 201042",
+   "LCM = 201042 ÷ 9 = 22338"
+  ]
+ },
+ "mistake": "Dividing only one of the numbers by the HCF and stopping (306 ÷ 9 = 34): the LCM is the product divided by the HCF.",
+ "remember": "For two numbers: LCM = (product of the numbers) ÷ HCF."
+}

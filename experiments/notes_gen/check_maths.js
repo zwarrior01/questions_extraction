@@ -308,5 +308,36 @@ for (let a = 20; a <= 80; a += 15) for (let b = 20; b <= 80; b += 15) { if (a + 
 [[3, 4], [5, 12], [1, 1], [8, 6]].forEach(([a, b]) => { const r = F.compute('geometry', { show: 'pythagoras', a, b }); ok(Math.abs(r.c * r.c - (a * a + b * b)) < 0.01, `pythagoras ${a},${b}`); frames('geometry', { show: 'pythagoras', a, b }, 5, `pyth ${a},${b}`); });
 [8, 16, 32].forEach(slices => frames('geometry', { show: 'circle_area', r: 4, slices }, 5, `circle ${slices}`));
 [30, 90, 135, 180, 250].forEach(a => frames('geometry', { show: 'angle_measure', a }, 3.6, `angle ${a}`));
+// bigger factor trees (pills for big primes), three-number HCF/LCM, prime proofs
+[32760, 123456789, 999999937, 536870912, 9699690].forEach(n => ['balanced', 'smallest'].forEach(split => {
+    const ft = F.math2.factorTree(n, split), leaves = ft.leaves.map(l => l.v);
+    ok(leaves.reduce((m, v) => m * v, 1) === n && leaves.every(v => F.math2.isPrime(v)), `big tree ${n} ${split}`);
+    frames('factor_tree', { n, split }, (ft.depth + 1) + 3.4, `big tree ${n}`);
+}));
+const lcmN = (x, y) => x / gcdN(x, y) * y;
+for (let k = 0; k < 150; k++) {
+    const a = 2 + rnd(400), b = 2 + rnd(400), c = 2 + rnd(400), v = F.compute('hcf_lcm', { a, b, c });
+    ok(v.hcf === gcdN(gcdN(a, b), c) && v.lcm === lcmN(lcmN(a, b), c), `hcf/lcm ${a},${b},${c}: ${v.hcf} ${v.lcm}`);
+    const pl = F.math2.venn3Plan([a, b, c]);
+    [a, b, c].forEach((n, i) => { const mine = pl.chips.filter(ch => ch.src.some(([j]) => j === i)).map(ch => ch.q).sort((x, y) => x - y); ok(mine.join() === F.math2.primesOf(n).join(), `venn3 ${a},${b},${c}: chips of ${n}`); });
+    if (k < 8) frames('hcf_lcm', { a, b, c }, pl.end, `venn3 ${a},${b},${c}`);
+}
+ok(F.compute('hcf_lcm', { a: 6, b: 72, c: 120 }).hcf === 6 && F.compute('hcf_lcm', { a: 6, b: 72, c: 120 }).lcm === 360, 'Example 4: 6, 72, 120');
+[[6, 3], [36, 2], [360, 5], [210, 7], [97, 97]].forEach(([a, p]) => { ok(!F.validate('prime_proof', { show: 'square_divides', a, p }).length, `square_divides ${a},${p}`); frames('prime_proof', { show: 'square_divides', a, p }, 5.2, `sqdiv ${a}`); });
+ok(F.validate('prime_proof', { show: 'square_divides', a: 6, p: 5 }).length > 0, 'square_divides refuses a prime that does not divide a');
+[2, 3, 5, 7, 11, 13].forEach(n => frames('prime_proof', { show: 'sqrt_irrational', n }, 7.6, `sqrt ${n}`));
+ok(F.validate('prime_proof', { show: 'sqrt_irrational', n: 4 }).length > 0, 'sqrt_irrational refuses 4');
+// equations with fractions: a term crossing into a fraction side stays beside it; a bar under x crosses as ×;
+// a leftover minus is flipped. Every state keeps the value, and x ends alone and positive
+const FQ = [['5 - x = a/b', { a: 7, b: 2 }, 5 - 3.5], ['3x = a/b', { a: 7, b: 2 }, 7 / 6], ['3 + 2x = a/b', { a: 7, b: 2 }, 0.25], ['(x + 3)/2 = 5', {}, 7], ['x/4 = 3', {}, 12],
+    ['(2x - 1)/3 = a', { a: 5 }, 8], ['7 - x = 3', {}, 4], ['a - bx = c', { a: 10, b: 2, c: 4 }, 3], ['(x - 2)/5 = 3', {}, 17]];
+for (let k = 0; k < 30; k++) { const m = 2 + rnd(6), x = rnd(20), c = rnd(9); FQ.push([`(x + ${c})/${m} = ${(x + c) / m}`, {}, x]); FQ.push([`${c + x} - x = ${c}`, {}, x]); }
+FQ.forEach(([eq, vals, xv]) => {
+    const P = E.plan(eq, { solve: 'x' }), last = P.states[P.states.length - 1].L, vv = Object.assign({ x: xv }, vals);
+    P.states.forEach((st, i) => { const [l, r] = E.value(st, vv); ok(Math.abs(l - r) < 1e-9, `${eq} state ${i}: ${l} vs ${r}`); });
+    ok(last.terms.length === 1 && last.terms[0].sign > 0 && last.terms[0].factors.length === 1 && last.terms[0].factors[0].text === 'x' && !last.den.length && !last.terms[0].den, `${eq}: x not alone and positive at the end (${P.moves.map(m => m.kind)})`);
+    for (let pp = 0; pp <= P.moves.length; pp += 0.1) if (/NaN|undefined/.test(E.svg(P, pp))) { ok(false, `${eq} frame NaN`); break; }
+});
+let refused = false; try { E.plan('x/2 + 3 = 5', {}); } catch (e) { refused = true; } ok(refused, 'a sum below a bar is refused');
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

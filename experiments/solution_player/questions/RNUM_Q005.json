@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "RNUM_Q005",
+ "source": {
+  "chapter_id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "book": "NCERT Class 10 Mathematics",
+  "exercise": "Exercise 1.1, Q5"
+ },
+ "meta": {
+  "title": "Can 6ⁿ end with 0?",
+  "chip": "Maths · Class 10 · Real Numbers",
+  "subject": "Maths",
+  "chapter": "Real Numbers",
+  "subtopic": "Exercise 1.1, Q5",
+  "class": 10
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "Check whether $6^n$ can end with the digit 0 for any natural number $n$."
+  ],
+  "answer": null
+ },
+ "ask": "Can any power of 6 end in 0?",
+ "plan": "A number ending in 0 is divisible by 10 = 2 × 5, so it must have the prime 5. Look at the primes of $6^n$.",
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first."
+ },
+ "steps": [
+  {
+   "title": "The primes of a power of 6",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "factor_tree",
+      "params": {
+       "n": 7776
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$6^5 = 7776 = 2^5 \\times 3^5$: only 2s and 3s.",
+       "For every $n$, $6^n = (2 \\times 3)^n = 2^n \\times 3^n$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "No 5, so no final 0",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Ending in 0 needs a factor 5. By the Fundamental Theorem of Arithmetic the primes of $6^n$ are only 2 and 3, and no other factorisation exists.",
+       "So $6^n$ can never end with the digit 0."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "A number ending in 0 is divisible by 5.",
+   "$6^n = 2^n \\times 3^n$ has no prime factor 5.",
+   "Its prime factorisation is unique, so 5 cannot appear: $6^n$ never ends in 0."
+  ]
+ },
+ "mistake": "Checking a few powers (6, 36, 216…) and stopping: a pattern is not a proof. The prime factors prove it for every n.",
+ "remember": "A number ends in 0 only if its primes include both 2 and 5."
+}

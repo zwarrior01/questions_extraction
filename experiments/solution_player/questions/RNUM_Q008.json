@@ -1,0 +1,67 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "RNUM_Q008",
+ "source": {
+  "chapter_id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "book": "NCERT Class 10 Mathematics",
+  "exercise": "Exercise 1.2, Q1"
+ },
+ "meta": {
+  "title": "√5 is irrational",
+  "chip": "Maths · Class 10 · Real Numbers",
+  "subject": "Maths",
+  "chapter": "Real Numbers",
+  "subtopic": "Exercise 1.2, Q1",
+  "class": 10
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "Prove that $\\sqrt5$ is irrational."
+  ],
+  "answer": null
+ },
+ "ask": "Show that √5 cannot be written as a/b.",
+ "plan": "Suppose it can, in lowest terms, and follow where the prime 5 has to go.",
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first."
+ },
+ "steps": [
+  {
+   "title": "Follow the prime 5",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "prime_proof",
+      "params": {
+       "show": "sqrt_irrational",
+       "n": 5
+      },
+      "beats": 6
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The prime 5 is forced into the primes of $a$ and then into the primes of $b$, but $a$ and $b$ share no prime."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "Suppose $\\sqrt5 = a/b$ with $a$, $b$ integers having no common factor, $b \\neq 0$.",
+   "Then $5b^2 = a^2$, so 5 divides $a^2$, and so 5 divides $a$ (Theorem 1.2).",
+   "Write $a = 5c$: $5b^2 = 25c^2$, so $b^2 = 5c^2$, and 5 divides $b^2$, so 5 divides $b$.",
+   "Then 5 divides both $a$ and $b$, a contradiction. So $\\sqrt5$ is irrational."
+  ]
+ },
+ "mistake": "Saying 5 divides a² 'so a is a multiple of 25': the theorem only says 5 divides a.",
+ "remember": "Lowest terms plus 'p divides a² means p divides a' is the whole proof; it works for √p with any prime p."
+}

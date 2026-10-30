@@ -1,0 +1,90 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "RNUM_Q002",
+ "source": {
+  "chapter_id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "book": "NCERT Class 10 Mathematics",
+  "exercise": "Exercise 1.1, Q2"
+ },
+ "meta": {
+  "title": "HCF and LCM of 26 and 91",
+  "chip": "Maths · Class 10 · Real Numbers",
+  "subject": "Maths",
+  "chapter": "Real Numbers",
+  "subtopic": "Exercise 1.1, Q2",
+  "class": 10
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "Find the LCM and HCF of 26 and 91 and verify that LCM × HCF = product of the two numbers."
+  ],
+  "answer": null
+ },
+ "ask": "What are HCF(26, 91) and LCM(26, 91), and does HCF × LCM equal 26 × 91?",
+ "plan": "Write both numbers as primes; shared primes give the HCF, all of them together give the LCM.",
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first."
+ },
+ "steps": [
+  {
+   "title": "Shared primes",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "hcf_lcm",
+      "params": {
+       "a": 26,
+       "b": 91
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$26 = 2 \\times 13$ and $91 = 7 \\times 13$: they share only 13.",
+       "HCF = 13; LCM = $2 \\times 13 \\times 7 = 182$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Check the product",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "HCF × LCM = $13 \\times 182 = 2366$.",
+       "26 × 91 = 2366. The two products are equal."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "$26 = 2 \\times 13$, $91 = 7 \\times 13$",
+   "HCF(26, 91) = 13, LCM(26, 91) = 182",
+   "HCF × LCM = 13 × 182 = 2366 = 26 × 91"
+  ]
+ },
+ "mistake": "Multiplying all the primes of both numbers (2 × 13 × 7 × 13) for the LCM: the shared 13 is counted once.",
+ "remember": "For two numbers, HCF × LCM = the product of the numbers, because the shared primes are counted once in each.",
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "ba9ac8a9ae1a5f112cd50d57b1b6618d",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ }
+}

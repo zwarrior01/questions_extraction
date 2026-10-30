@@ -296,15 +296,19 @@
     const pcol = q => PRIME_COL[q] || '#475569';
     const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
     const primesOf = n => { const out = []; for (let d = 2; d * d <= n; d++) while (n % d === 0) { out.push(d); n /= d; } if (n > 1) out.push(n); return out; };
+    // a prime's chip: a circle, stretched into a pill for primes with three or more digits
+    const chipW = (q, r = 17) => Math.max(2 * r, String(q).length * r * 0.62 + 12);
     function chip(x, y, q, o = 1, r = 17, ring = 0) {
         if (o <= 0.01) return '';
-        const c = pcol(q);
-        return `<g${op2(o)}>${ring > 0.01 ? `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${r + 6}" style="fill:${PAIRBG};stroke:${PAIR}" stroke-width="2.4"${op2(ring)}/>` : ''}<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${r}" style="fill:#FFFFFF;stroke:${c}" stroke-width="2.6"/>${tx(x, y + r * 0.38, String(q), { size: r * (q > 9 ? 0.95 : 1.15), anchor: 'middle', weight: 700, color: c })}</g>`;
+        const c = pcol(q), w = chipW(q, r), fs = r * (q > 99 ? 0.85 : q > 9 ? 0.95 : 1.15);
+        const shape = (pad, style, extra = '') => `<rect x="${num(x - w / 2 - pad, 1)}" y="${num(y - r - pad, 1)}" width="${num(w + 2 * pad, 1)}" height="${num(2 * r + 2 * pad, 1)}" rx="${num(r + pad, 1)}" style="${style}"${extra}/>`;
+        return `<g${op2(o)}>${ring > 0.01 ? shape(6, `fill:${PAIRBG};stroke:${PAIR}`, ` stroke-width="2.4"${op2(ring)}`) : ''}${shape(0, `fill:#FFFFFF;stroke:${c}`, ' stroke-width="2.6"')}${tx(x, y + r * 0.36, String(q), { size: fs, anchor: 'middle', weight: 700, color: c })}</g>`;
     }
     // 2 × 2 × 3 → [[2, 2], [3, 1]]
     const powers = ps => { const out = []; ps.forEach(q => { const l = out[out.length - 1]; if (l && l[0] === q) l[1]++; else out.push([q, 1]); }); return out; };
     const SUP = { 1: '', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-    const powParts = ps => { const out = []; powers(ps).forEach(([q, k], i) => { if (i) out.push([' × ', C.ink]); out.push([`${q}${k === 1 ? '' : SUP[k] || '^' + k}`, pcol(q)]); }); return out; };
+    const sup = k => String(k).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+    const powParts = ps => { const out = []; powers(ps).forEach(([q, k], i) => { if (i) out.push([' × ', C.ink]); out.push([`${q}${k === 1 ? '' : sup(k)}`, pcol(q)]); }); return out; };
     const prodParts = ps => { const out = []; ps.forEach((q, i) => { if (i) out.push([' × ', C.ink]); out.push([String(q), pcol(q)]); }); return out; };
 
     function factorTree(n, mode) {
@@ -329,7 +333,7 @@
             + 'into one row, smallest first, and gather into powers. Tap "split another way": the tree changes, the primes do not.',
         subjects: ['Maths'],
         params: {
-            n: { type: 'number', min: 2, max: 9999, required: true, desc: 'the number' },
+            n: { type: 'number', min: 2, max: 999999999, required: true, desc: 'the number (up to 999 999 999)' },
             split: { type: 'string', enum: ['balanced', 'smallest'], desc: 'first split near the square root (default) or by the smallest prime' },
             at: { type: 'number', min: 0, desc: 'Play time, s' }
         },
@@ -340,19 +344,21 @@
             if (!e.length && !Number.isInteger(p.n)) e.push('n must be a whole number');
             return e;
         },
-        controls: () => [{ param: 'n', label: 'the number', min: 2, max: 9999, step: 1 }],
+        controls: p => [{ param: 'n', label: 'the number', min: 2, max: Math.max(9999, p.n || 0), step: 1 }],
         animate: { param: 'at', end: p => (p.at == null ? 0 : (factorTree(p.n, p.split).depth + 1) * FT_STEP + 3.4), label: 't' },
         tappable: () => true,
         act(p, a) { return a === 'split' ? Object.assign({}, p, { split: p.split === 'smallest' ? 'balanced' : 'smallest', at: undefined }) : null; },
         compute(p) { const ps = primesOf(p.n); return { primes: ps, powers: powers(ps).map(([q, k]) => (k > 1 ? `${q}^${k}` : String(q))).join(' × '), prime: isPrime(p.n) }; },
-        readout(p) { const ps = primesOf(p.n); return [['primes', `${p.n} = ${ps.join(' × ')}`], ['as powers', powers(ps).map(([q, k]) => `${q}${k === 1 ? '' : SUP[k]}`).join(' × '), 'good']]; },
+        readout(p) { const ps = primesOf(p.n); return [['primes', `${p.n} = ${ps.join(' × ')}`], ['as powers', powers(ps).map(([q, k]) => `${q}${k === 1 ? '' : sup(k)}`).join(' × '), 'good']]; },
         render(p, id, label) {
             const W = 640, ft = factorTree(p.n, p.split), live = p.at != null;
             const LH = Math.min(72, 420 / (ft.depth + 1)), top = 46, rowY = top + ft.depth * LH + 76, H = rowY + 150;
             const t = live ? p.at : (ft.depth + 1) * FT_STEP + 3.4;
-            const sw = Math.min(80, (W - 60) / ft.leaves.length), x0 = (W - sw * ft.leaves.length) / 2 + sw / 2;
-            let li = 0;
-            const place = n => { if (!n.kids) { n.x = x0 + sw * li++; return n.x; } n.x = (place(n.kids[0]) + place(n.kids[1])) / 2; return n.x; };
+            // each leaf gets room for its chip (a big prime is a wide pill); everything shrinks to fit the width
+            const lw = ft.leaves.map(l => Math.max(46, chipW(l.v, 18) + 12)), tot = lw.reduce((a, b) => a + b, 0), sc = Math.min(80 / Math.max(...lw) * 1.5, 1, (W - 40) / tot);
+            const lr = Math.min(18, 18 * sc * 1.1);
+            let li = 0, lx = (W - tot * sc) / 2;
+            const place = n => { if (!n.kids) { n.x = lx + lw[li] * sc / 2; lx += lw[li++] * sc; return n.x; } n.x = (place(n.kids[0]) + place(n.kids[1])) / 2; return n.x; };
             place(ft.T);
             let g = '';
             const appear = d => 0.4 + d * FT_STEP;
@@ -361,25 +367,29 @@
                 if (o <= 0) return;
                 const yy = par ? lerp(top + par.d * LH, y, o) : y, xx = par ? lerp(par.x, n.x, o) : n.x;
                 if (par) g += line(par.x, top + par.d * LH + 12, xx, yy - 22, C.pencil, 1.8, null).replace('/>', `${op2(o)}/>`);
-                if (n.prime) g += chip(xx, yy - 6, n.v, o, 18, live ? Math.sin(clamp((t - appear(n.d) - 0.4) / 0.6, 0, 1) * Math.PI) : 0);
-                else g += tx(xx, yy, String(n.v), { size: 26, anchor: 'middle', weight: 700, opacity: o });
+                if (n.prime) g += chip(xx, yy - 6, n.v, o, lr, live ? Math.sin(clamp((t - appear(n.d) - 0.4) / 0.6, 0, 1) * Math.PI) : 0);
+                else g += tx(xx, yy, String(n.v), { size: String(n.v).length > 6 ? 21 : 26, anchor: 'middle', weight: 700, opacity: o });
                 if (n.kids) n.kids.forEach(k => draw(k, n));
             };
             draw(ft.T, null);
             // the primes drop into one row, smallest first, then gather into powers
-            const tRow = (ft.depth + 1) * FT_STEP + 0.3, ps = ft.primes, cw = Math.min(56, (W - 120) / ps.length);
-            const lead = 30 + (String(p.n).length + 2) * 14 + 22, rx = k => lead + k * cw;
+            const tRow = (ft.depth + 1) * FT_STEP + 0.3, ps = ft.primes, lead = 30 + (String(p.n).length + 2) * 13 + 22;
+            // the row of primes: each chip's own width plus room for the × between
+            const cws = ps.map(q => chipW(q, 16) + 18), cs = Math.min(1, (W - 20 - lead) / cws.reduce((a, b) => a + b, 0)), cx0 = [];
+            cws.reduce((x, w) => { cx0.push(x + w * cs / 2); return x + w * cs; }, lead - 18 * cs);
+            const rx = k => cx0[k], cw = 0;
+            void cw;
             const sorted = ft.leaves.filter(l => l.prime).map(l => ({ q: l.v, x: l.x, y: top + l.d * LH - 6 })).sort((u, v) => u.q - v.q || u.x - v.x);
-            if (t >= tRow) {
+            if (t >= tRow && ps.length <= 14) {   // a very long row (2 × 2 × … 29 times) goes straight to powers
                 g += tx(30, rowY + 8, `${p.n} =`, { size: 24, weight: 700, opacity: ph(t, tRow, tRow + 0.5) });
                 sorted.forEach((c, k) => {
                     const u = ph(t, tRow + k * 0.08, tRow + k * 0.08 + 0.9);
-                    g += chip(lerp(c.x, rx(k), u), lerp(c.y, rowY, u), c.q, 1, 16);
-                    if (k) g += tx(rx(k) - cw / 2, rowY + 7, '×', { size: 20, anchor: 'middle', opacity: ph(t, tRow + 0.9, tRow + 1.2) });
+                    g += chip(lerp(c.x, rx(k), u), lerp(c.y, rowY, u), c.q, 1, 16 * Math.max(0.7, cs));
+                    if (k) g += tx((rx(k) + rx(k - 1)) / 2, rowY + 7, '×', { size: 20, anchor: 'middle', opacity: ph(t, tRow + 0.9, tRow + 1.2) });
                 });
             }
             const tPow = tRow + 1.6;
-            if (t >= tPow) g += spans(lead - 22, rowY + 62, [['= ', C.ink], ...powParts(ps)], { size: 28, weight: 700, op: ph(t, tPow, tPow + 0.6) });
+            if (t >= tPow) g += spans(ps.length <= 14 ? lead - 22 : 30, rowY + (ps.length <= 14 ? 62 : 8), [[ps.length <= 14 ? '= ' : `${p.n} = `, C.ink], ...powParts(ps)], { size: 28, weight: 700, op: ph(t, tPow, tPow + 0.6) });
             if (isPrime(p.n)) g += tx(30, H - 50, `${p.n} is prime: it cannot be split.`, { size: 18, weight: 700, color: C.good });
             g += chipRow(20, H - 36, [['split', 'split another way', false]]);
             return svgWrap(id, W, H, g, label || `factor tree of ${p.n}`);
@@ -393,29 +403,81 @@
         const tPair = 1.4, tRest = tPair + shared.length * 0.9 + 0.2, tH = tRest + 1.3, tL = tH + 1.6;
         return { A, B, shared, aOnly, bOnly, tPair, tRest, tH, tL, end: tL + 1.6, hcf: shared.reduce((m, s) => m * s.q, 1), lcm: lcm(a, b) };
     }
+    // three numbers: each prime's copies go to the region of exactly the numbers that share them (all three, two, or
+    // one); the middle region is the HCF, every chip together is the LCM
+    const V3 = { abc: [320, 372], ab: [320, 262], ac: [250, 428], bc: [390, 428], a: [180, 300], b: [460, 300], c: [320, 530] };
+    function venn3Plan(nums) {
+        const P = nums.map(primesOf), qs = [...new Set(P.flat())].sort((x, y) => x - y), chips = [];
+        const next = P.map(() => ({}));   // which row chip of each prime each number gives next
+        const take = (i, q) => { const k = P[i].indexOf(q, next[i][q] == null ? 0 : next[i][q] + 1); next[i][q] = k; return k; };
+        qs.forEach((q, qi) => {
+            const e = P.map(list => list.filter(x => x === q).length), mn = Math.min(...e);
+            const n = { abc: mn, ab: Math.min(e[0], e[1]) - mn, ac: Math.min(e[0], e[2]) - mn, bc: Math.min(e[1], e[2]) - mn };
+            n.a = e[0] - mn - n.ab - n.ac; n.b = e[1] - mn - n.ab - n.bc; n.c = e[2] - mn - n.ac - n.bc;
+            Object.keys(V3).forEach(reg => { for (let j = 0; j < n[reg]; j++) { const who = reg === 'abc' ? [0, 1, 2] : reg.split('').map(ch => 'abc'.indexOf(ch)); chips.push({ q, reg, qi, src: who.map(i => [i, take(i, q)]) }); } });
+        });
+        const tH = 1.3 + qs.length * 1.1 + 0.2, tL = tH + 1.5;
+        const hcf = chips.filter(c => c.reg === 'abc').reduce((m, c) => m * c.q, 1), lcm3 = chips.reduce((m, c) => m * c.q, 1);
+        return { P, qs, chips, tH, tL, end: tL + 1.6, hcf, lcm: lcm3 };
+    }
+    function venn3Render(p, id, label, F2) {
+        const nums = [p.a, p.b, p.c], v = venn3Plan(nums), live = p.at != null, t = live ? p.at : v.end, W = 640, H = 700;
+        const rowY = i => 58 + i * 38, rowX = k => 120 + k * 34, CC = [[245, 330], [395, 330], [320, 455]], R0 = 126;
+        let g = '';
+        const rowO = ph(t, 0.3, 0.9);
+        nums.forEach((n, i) => { g += tx(30, rowY(i) + 7, `${n} =`, { size: 20, weight: 700, opacity: rowO }); v.P[i].forEach((q, k) => { g += chip(rowX(k), rowY(i), q, rowO * 0.35, 13); }); });
+        // the circles, the middle (all three) tinted for the HCF, then everything tinted for the LCM
+        const tint = ph(t, v.tH, v.tH + 0.5), all = ph(t, v.tL, v.tL + 0.5), cid = String(id).replace(/[^\w-]/g, '');
+        g += `<defs><clipPath id="${cid}-ca"><circle cx="${CC[0][0]}" cy="${CC[0][1]}" r="${R0}"/></clipPath><clipPath id="${cid}-cb"><circle cx="${CC[1][0]}" cy="${CC[1][1]}" r="${R0}"/></clipPath></defs>`;
+        CC.forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="${R0}" style="fill:${all > 0 ? '#EDE9FE' : 'none'};stroke:${C.ink}" stroke-width="2"${all > 0 ? ` fill-opacity="${num(all * 0.55, 2)}"` : ''}/>`; });
+        if (tint > 0) g += `<g clip-path="url(#${cid}-ca)"><g clip-path="url(#${cid}-cb)"><circle cx="${CC[2][0]}" cy="${CC[2][1]}" r="${R0}" style="fill:${PAIRBG};stroke:${PAIR}" stroke-width="2.4"${op2(tint)}/></g></g>`;
+        [[150, 222], [490, 222], [320, 608]].forEach(([x, y], i) => { g += tx(x, y, String(nums[i]), { size: 21, anchor: 'middle', weight: 700 }); });
+        // each region's chips sit in a small grid round its anchor
+        const byReg = {};
+        v.chips.forEach(c => { (byReg[c.reg] = byReg[c.reg] || []).push(c); });
+        const slot = c => { const list = byReg[c.reg], k = list.indexOf(c), cols = list.length > 3 ? 2 : 1, rows = Math.ceil(list.length / cols); return [V3[c.reg][0] + ((k % cols) - (cols - 1) / 2) * 30, V3[c.reg][1] + (Math.floor(k / cols) - (rows - 1) / 2) * 30]; };
+        v.chips.forEach(c => {
+            const t0 = 1.3 + c.qi * 1.1, u = ph(t, t0 + 0.2, t0 + 0.8), glow = c.src.length > 1 ? Math.sin(clamp((t - t0) / 1.0, 0, 1) * Math.PI) : 0, [sx, sy] = slot(c);
+            c.src.forEach(([i, k], j) => {
+                const x = lerp(rowX(k), sx, u), y = lerp(rowY(i), sy, u);
+                if (j && t >= t0 && u < 1) g += line(lerp(rowX(c.src[0][1]), sx, u), lerp(rowY(c.src[0][0]), sy, u), x, y, PAIR, 2, null);
+                g += chip(x, y, c.q, rowO * (j ? 1 - ph(t, t0 + 0.7, t0 + 0.85) : 1), 13, glow);
+            });
+        });
+        const prod = list => { const out = []; list.forEach((q, i) => { if (i) out.push([' × ', C.ink]); out.push([String(q), pcol(q)]); }); return out; };
+        const mid = v.chips.filter(c => c.reg === 'abc').map(c => c.q);
+        if (t >= v.tH) g += spans(20, H - 64, mid.length ? [['HCF = ', C.ink], ...prod(mid), [` = ${v.hcf}`, C.ink], ['   (the middle: in all three)', C.pencil]] : [['HCF = 1 (no prime in all three)', C.ink]], { size: 20, weight: 700, op: tint });
+        if (t >= v.tL) g += spans(20, H - 30, [['LCM = ', C.ink], ...prod(v.chips.map(c => c.q)), [` = ${v.lcm}`, C.ink]], { size: 20, weight: 700, op: all });
+        void F2;
+        return svgWrap(id, W, H, g, label || `HCF and LCM of ${nums.join(', ')}`);
+    }
+
     F.register('hcf_lcm', {
         title: 'HCF and LCM from prime factors in two overlapping circles',
         use_when: 'Class 6–7 HCF and LCM (and Class 10 fundamental theorem of arithmetic). Each number is written as its '
             + 'primes. Primes the two numbers share pair up, glow, and meet in the overlap; the rest go to their own side. The '
-            + 'overlap multiplied is the HCF; everything in both circles multiplied is the LCM. 2 to 999.',
+            + 'overlap multiplied is the HCF; everything in both circles multiplied is the LCM. 2 to 999. With c, three '
+            + 'circles: each prime goes to the region of exactly the numbers that share it; the middle (all three) is the HCF.',
         subjects: ['Maths'],
         params: {
             a: { type: 'number', min: 2, max: 999, required: true, desc: 'first number' },
             b: { type: 'number', min: 2, max: 999, required: true, desc: 'second number' },
+            c: { type: 'number', min: 2, max: 999, desc: 'a third number (three circles)' },
             at: { type: 'number', min: 0, desc: 'Play time, s' }
         },
         parts: 'rows, pairs, venn, hcf, lcm',
         example: { a: 84, b: 90 },
         validate(p) {
             const e = checkParams(this.params, p);
-            if (!e.length && (!Number.isInteger(p.a) || !Number.isInteger(p.b))) e.push('a and b must be whole numbers');
+            if (!e.length && (!Number.isInteger(p.a) || !Number.isInteger(p.b) || (p.c != null && !Number.isInteger(p.c)))) e.push('the numbers must be whole numbers');
             return e;
         },
-        controls: () => [{ param: 'a', label: 'first number', min: 2, max: 999, step: 1 }, { param: 'b', label: 'second number', min: 2, max: 999, step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : vennPlan(p.a, p.b).end), label: 't' },
-        compute(p) { const v = vennPlan(p.a, p.b); return { hcf: v.hcf, lcm: v.lcm, shared: v.shared.map(s => s.q) }; },
-        readout(p) { const v = vennPlan(p.a, p.b); return [['HCF', String(v.hcf)], ['LCM', String(v.lcm)], ['check', `${p.a} × ${p.b} = ${v.hcf} × ${v.lcm} = ${p.a * p.b}`, 'good']]; },
+        controls: p => [{ param: 'a', label: 'first number', min: 2, max: 999, step: 1 }, { param: 'b', label: 'second number', min: 2, max: 999, step: 1 }].concat(p.c != null ? [{ param: 'c', label: 'third number', min: 2, max: 999, step: 1 }] : []),
+        animate: { param: 'at', end: p => (p.at == null ? 0 : p.c != null ? venn3Plan([p.a, p.b, p.c]).end : vennPlan(p.a, p.b).end), label: 't' },
+        compute(p) { if (p.c != null) { const v = venn3Plan([p.a, p.b, p.c]); return { hcf: v.hcf, lcm: v.lcm, shared: v.chips.filter(c => c.reg === 'abc').map(c => c.q) }; } const v = vennPlan(p.a, p.b); return { hcf: v.hcf, lcm: v.lcm, shared: v.shared.map(s => s.q) }; },
+        readout(p) { if (p.c != null) { const v = venn3Plan([p.a, p.b, p.c]); return [['HCF', String(v.hcf)], ['LCM', String(v.lcm)]]; } const v = vennPlan(p.a, p.b); return [['HCF', String(v.hcf)], ['LCM', String(v.lcm)], ['check', `${p.a} × ${p.b} = ${v.hcf} × ${v.lcm} = ${p.a * p.b}`, 'good']]; },
         render(p, id, label) {
+            if (p.c != null) return venn3Render(p, id, label);
             const W = 640, H = 520, v = vennPlan(p.a, p.b), live = p.at != null, t = live ? p.at : v.end;
             const RA = 64, RB = 112, cw = 40, rowX = k => 120 + k * cw;
             const VY = 300, CL = 250, CR = 390, R = 128;
@@ -577,7 +639,7 @@
         }
     });
 
-    F.math2 = { intPlan, linePlanInt, factorTree, vennPlan, primesOf, isPrime, withCommas, nameParts,
-        kit: { spans, wrapParts, ph, gcd, lcm, op2, chip, pcol, PAIR, PAIRBG, POS, NEG } };
+    F.math2 = { intPlan, linePlanInt, factorTree, vennPlan, venn3Plan, primesOf, isPrime, withCommas, nameParts,
+        kit: { spans, wrapParts, ph, gcd, lcm, op2, chip, chipW, pcol, PAIR, PAIRBG, POS, NEG } };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);
